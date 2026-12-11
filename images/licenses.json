@@ -3,6 +3,21 @@
   "scope": "data/events.json events[].image; data/turer/*.json steps[].image",
   "images": [
     {
+      "eventId": "228-handelsen",
+      "eventTitle": "228-händelsen",
+      "file": "images/events/228-handelsen.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-228-handelsen",
+        "title": "228 Incident h (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:228_Incident_h.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "a-gruppen-i-nedre-nubien",
       "eventTitle": "A-gruppen i Nedre Nubien",
       "file": "images/events/a-gruppen-i-nedre-nubien.webp",
@@ -1053,6 +1068,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Azul_-_Primera_edici%C3%B3n.JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "babs-helgedom-i-haifa-fardig-1953",
+      "eventTitle": "Bábs helgedom i Haifa står färdig",
+      "file": "images/events/babs-helgedom-i-haifa-fardig-1953.webp",
+      "kind": "historisk",
+      "credit": "Michael Paul Gollmer / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-babs-helgedom-i-haifa-fardig-1953",
+        "title": "Haifa Shrine and Port – Michael Paul Gollmer de:Benutzer:Mipago (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Haifa_Shrine_and_Port.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -3201,6 +3231,21 @@
       }
     },
     {
+      "eventId": "eichmannrattegangen-1961",
+      "eventTitle": "Eichmannrättegången i Jerusalem",
+      "file": "images/events/eichmannrattegangen-1961.webp",
+      "kind": "historisk",
+      "credit": "Israel Government Press Office / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-eichmannrattegangen-1961",
+        "title": "Moshe Bejski at the Eichmann Trial in 1961 – Israel Government Press Office (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Moshe_Bejski_at_the_Eichmann_Trial_in_1961.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "eiffeltornet",
       "eventTitle": "Eiffeltornet står klart",
       "file": "images/events/eiffeltornet.webp",
@@ -3671,6 +3716,21 @@
         "title": "The ring from Forsa – Sven Rosborn (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:The_ring_from_Forsa.jpg",
         "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "forsta-asiatiska-spelen-1951",
+      "eventTitle": "Första asiatiska spelen",
+      "file": "images/events/forsta-asiatiska-spelen-1951.webp",
+      "kind": "historisk",
+      "credit": "The Hindu / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-asiatiska-spelen-1951",
+        "title": "India contingent at the Ist Asian Games, 1951 New Delhi – The Hindu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:India_contingent_at_the_Ist_Asian_Games,_1951_New_Delhi.webp",
+        "license": "Public domain",
         "checked": "2026-12-11"
       }
     },
@@ -5181,6 +5241,21 @@
       }
     },
     {
+      "eventId": "hsinchu-science-park",
+      "eventTitle": "Hsinchu Science Park grundas",
+      "file": "images/events/hsinchu-science-park.webp",
+      "kind": "historisk",
+      "credit": "Peellden / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-hsinchu-science-park",
+        "title": "Hsinchu Science and Industrial Park Administration 20101017 – Peellden (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hsinchu_Science_and_Industrial_Park_Administration_20101017.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "humboldt-i-amerika",
       "eventTitle": "Alexander von Humboldts resa i Amerika",
       "file": "images/events/humboldt-i-amerika.webp",
@@ -5691,6 +5766,21 @@
       }
     },
     {
+      "eventId": "javamannen-hittas-vid-trinil",
+      "eventTitle": "Javamannen hittas vid Trinil",
+      "file": "images/events/javamannen-hittas-vid-trinil.webp",
+      "kind": "historisk",
+      "credit": "Eugène Dubois / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-javamannen-hittas-vid-trinil",
+        "title": "Smithsonian Report (1898), 0528 – Eugène Dubois (1858–1940) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Smithsonian_Report_(1898),_0528.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "jebel-irhoud",
       "eventTitle": "Jebel Irhoud: de äldsta fynden som räknas till Homo sapiens",
       "file": "images/events/jebel-irhoud.webp",
@@ -5901,6 +5991,21 @@
       }
     },
     {
+      "eventId": "jordbavningen-i-kobe-1995",
+      "eventTitle": "Jordbävningen i Kobe (Hanshin–Awaji)",
+      "file": "images/events/jordbavningen-i-kobe-1995.webp",
+      "kind": "historisk",
+      "credit": "Kobe stad / Wikimedia Commons",
+      "license": "CC BY 2.1 JP",
+      "source": {
+        "id": "commons-bild-jordbavningen-i-kobe-1995",
+        "title": "Fire of Great Hanshin earthquake Seen from Portisland – 神戸市 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Fire_of_Great_Hanshin_earthquake_Seen_from_Portisland.jpg",
+        "license": "CC BY 2.1 JP",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "jordbavningen-i-lissabon-1755",
       "eventTitle": "Jordbävningen i Lissabon",
       "file": "images/events/jordbavningen-i-lissabon-1755.webp",
@@ -5958,6 +6063,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Valdivia_after_earthquake%2C_1960.jpg",
         "license": "Public domain",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "jordbavningen-och-tsunamin-i-tohoku-2011",
+      "eventTitle": "Jordbävningen och tsunamin i Tōhoku",
+      "file": "images/events/jordbavningen-och-tsunamin-i-tohoku-2011.webp",
+      "kind": "historisk",
+      "credit": "Steve White, U.S. Navy / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-jordbavningen-och-tsunamin-i-tohoku-2011",
+        "title": "US Navy 110314-N-3997W-062 Debris float in the Pacific Ocean off the coast of Japan after a 9.0 magnitude earthquake and subsequent tsunami struck – U.S. Navy photo by Mass Communication Specialist Seaman Steve White (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:US_Navy_110314-N-3997W-062_Debris_float_in_the_Pacific_Ocean_off_the_coast_of_Japan_after_a_9.0_magnitude_earthquake_and_subsequent_tsunami_struck.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6342,6 +6462,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Moruroa_1971_b%C3%A2che_d%27eau.jpg",
         "license": "CC BY 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "kartarpurkorridoren-oppnas-2019",
+      "eventTitle": "Kartarpurkorridoren öppnas",
+      "file": "images/events/kartarpurkorridoren-oppnas-2019.webp",
+      "kind": "historisk",
+      "credit": "Guglani / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-kartarpurkorridoren-oppnas-2019",
+        "title": "Immigration Terminal (Pakistan Side) – Guglani (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Immigration_Terminal_(Pakistan_Side).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8100,6 +8235,21 @@
       }
     },
     {
+      "eventId": "meijikonstitutionen-1889",
+      "eventTitle": "Meijikonstitutionen utfärdas",
+      "file": "images/events/meijikonstitutionen-1889.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär (The Graphic) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-meijikonstitutionen-1889",
+        "title": "Promulgation of The New Japanese Constitution (1889) – Unknown author Unknown author and signed (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Promulgation_of_The_New_Japanese_Constitution_(1889).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "meijirestaurationen",
       "eventTitle": "Meijirestaurationen i Japan",
       "file": "images/events/meijirestaurationen.webp",
@@ -9096,6 +9246,36 @@
       }
     },
     {
+      "eventId": "olympiska-spelen-i-peking-2008",
+      "eventTitle": "Olympiska sommarspelen i Peking",
+      "file": "images/events/olympiska-spelen-i-peking-2008.webp",
+      "kind": "historisk",
+      "credit": "Richard Giles / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-olympiska-spelen-i-peking-2008",
+        "title": "Usain Bolt Olympics Celebration – Richard Giles (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Usain_Bolt_Olympics_Celebration.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "olympiska-spelen-i-seoul-1988",
+      "eventTitle": "Olympiska sommarspelen i Seoul",
+      "file": "images/events/olympiska-spelen-i-seoul-1988.webp",
+      "kind": "historisk",
+      "credit": "Ken Hackman, U.S. Air Force / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-olympiska-spelen-i-seoul-1988",
+        "title": "Seoul Olympic torch – Ken Hackman, U.S. Air Force (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Seoul_Olympic_torch.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "om-arternas-uppkomst",
       "eventTitle": "Darwins Om arternas uppkomst",
       "file": "images/events/om-arternas-uppkomst.webp",
@@ -9342,6 +9522,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ounjougou_confluence.JPG",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "oversvamningarna-i-pakistan-2022",
+      "eventTitle": "Översvämningarna i Pakistan 2022",
+      "file": "images/events/oversvamningarna-i-pakistan-2022.webp",
+      "kind": "historisk",
+      "credit": "Ali Hyder Junejo / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-oversvamningarna-i-pakistan-2022",
+        "title": "Flood in Sindh 2022 – Ali Hyder Junejo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Flood_in_Sindh_2022.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11685,6 +11880,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Danish_Rescue_Boat_(USHMM).jpg",
         "license": "CC BY 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "rahima-banu-sista-fallet-av-variola-major-1975",
+      "eventTitle": "Rahima Banu, sista kända fallet av variola major",
+      "file": "images/events/rahima-banu-sista-fallet-av-variola-major-1975.webp",
+      "kind": "historisk",
+      "credit": "Stanley O. Foster, CDC/WHO / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-rahima-banu-sista-fallet-av-variola-major-1975",
+        "title": "Rahima Banu – CDC/ World Health Organization Stanley O. Foster M.D., M.P.H. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rahima_Banu.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -15869,6 +16079,21 @@
         "title": "Uluru statement in 2017 – AusHumanRights (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Uluru_statement_in_2017.jpg",
         "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "undantagstillstandet-havs",
+      "eventTitle": "Undantagstillståndet på Taiwan hävs",
+      "file": "images/events/undantagstillstandet-havs.webp",
+      "kind": "historisk",
+      "credit": "Taiwans provinsregering och Taiwans garnisonskommando / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-undantagstillstandet-havs",
+        "title": "Martial law order taiwan may 1949 – Taiwan Provincial Government and Taiwan Garrison Command (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Martial_law_order_taiwan_may_1949.jpg",
+        "license": "Public domain",
         "checked": "2026-12-11"
       }
     },
