@@ -15936,6 +15936,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-acosta-nu",
+      "eventTitle": "Barnens slag vid Acosta Ñu",
+      "file": "images/events/slaget-vid-acosta-nu.webp",
+      "kind": "historisk",
+      "credit": "Pedro Américo / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-acosta-nu",
+        "title": "Batalha de Campo Grande - 1871 – Pedro Américo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Batalha_de_Campo_Grande_-_1871.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-adwa",
       "eventTitle": "Etiopien besegrar Italien vid Adwa",
       "file": "images/events/slaget-vid-adwa.webp",

@@ -2111,3 +2111,26 @@ Två av sjutton händelser fick en bild (`jerusalem-intas-637`, `slaget-vid-uji-
 | `mongolerna-landar-pa-tsushima-1274` | Bara en karta över Qingriket från 1754 (två versioner av samma fil). |
 | `malacka-grundas` | Portugisiska mynt från 1500-talet, inte från sultanatets grundande. |
 | `sukhothairiket-grundas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY 4.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
+
+## Amerika 300 f.Kr.–1881, nya söksätt (#3089, 2026-12-11)
+
+En av sexton händelser fick en bild (`slaget-vid-acosta-nu`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De femton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `chankillo-tretton-torn` | Enda kandidaten visar fästningen i Chankillo, inte de tretton tornen, och är ett mycket smalt panorama. |
+| `san-bartolos-vaggmalningar` | Rätt motiv, men filen är bara cirka 290 px bred och upphovspersonen anges bara som antagen. |
+| `torka-pa-yucatan-150-250` | Bara nutida satellitbilder av bränder 2005 och 2020, som inte visar torkan. |
+| `la-mojarra-stele-1` | Rätt motiv, men filen är bara cirka 290 px bred. |
+| `pachacamac` | Ett mycket smalt nutida panorama där templen knappt syns som låga kullar i sanden; hellre ingen bild. |
+| `tainofolk-nar-bahamas` | Bara en bokillustration från 1884 av ett tropiskt landskap utan koppling till taínofolkets kanotfärder. |
+| `gronland-under-norge` | Bara den omstridda Vinlandskartan och ett foto från Spetsbergen 1907, fel motiv. |
+| `vasterbygden-overges` | Bara bilder från Israel och Grekland, fel plats. |
+| `atahualpa-avrattas` | Senare porträtt av Atahualpa, men filen är bara cirka 355 px bred och visar inte avrättningen. |
+| `san-marcos-universitet-1551` | Bara ett collage av nutida foton av universitetsbyggnaderna. |
+| `sjuarskriget` | Bara en modern karta. |
+| `slaget-vid-vertieres` | Gravyren visar slaget vid Crête-à-Pierrot 1802, inte Vertières, fel motiv. |
+| `slaget-vid-curupayty` | Cándido López målning av slaget passar, men filen är bara 400 px bred. |
+| `humaita-faller-1868` | Bara en modern schematisk karta över operationerna. |
+| `finlay-gula-febern` | Bara ett brev av Walter Reed från 1900, som handlar om bekräftelsen och inte om Finlays teori 1881; tveksamt motiv. |
