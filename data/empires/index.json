@@ -10233,7 +10233,10 @@
      "wd-funj-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Sennar", "en": "Sennar", "de": "Sannar", "es": "Sennar", "fr": "Sennar"}, "wikidata": "Q611867", "at": [33.6, 13.55], "sources": ["wp-funj-sultanate", "wp-sennar", "wd-funj-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Sennar; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Sennar; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Sannar; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Sennar; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Sennar ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "oyoriket",
@@ -10611,7 +10614,10 @@
      "wd-danish-india"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Dansborg", "en": "Fort Dansborg", "de": "Fort Dansborg", "es": "Fort Dansborg", "fr": "Fort de Dansborg"}, "wikidata": "Q11964733", "at": [79.856, 11.025], "sources": ["wp-danish-india", "wp-fort-dansborg", "wd-danish-india", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Dansborg; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Fort Dansborg; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Fort Dansborg; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Fort Dansborg; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Fort de Dansborg ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "danska-guldkusten",
@@ -10696,7 +10702,10 @@
      "wd-danish-gold-coast"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Christiansborg", "en": "Fort Christiansborg", "de": "Christiansborg", "es": "Fuerte Christiansborg", "fr": "Fort Christiansborg"}, "wikidata": "Q1082964", "at": [-0.184, 5.547], "sources": ["wp-danish-gold-coast", "wp-osu-castle", "wd-danish-gold-coast", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger fortet Christiansborg (1658–1850); Wikidata anger stadsdelen Osu i Accra. Läget är fortets i Wikidata.", "en": "Wikipedia gives Fort Christiansborg (1658–1850); Wikidata gives the Osu district of Accra. The location is the fort’s in Wikidata.", "de": "Wikipedia nennt das Fort Christiansborg (1658–1850); Wikidata nennt den Stadtteil Osu in Accra. Die Lage ist die des Forts in Wikidata.", "es": "Wikipedia indica el fuerte Christiansborg (1658–1850); Wikidata indica el barrio de Osu en Acra. La ubicación es la del fuerte en Wikidata.", "fr": "Wikipédia indique le fort Christiansborg (1658–1850) ; Wikidata indique le quartier d’Osu à Accra. La localisation est celle du fort dans Wikidata."}}
+   ]
   },
   {
    "id": "mogulriket",
@@ -38653,6 +38662,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Dublin", "en": "Dublin", "de": "Dublin", "es": "Dublín", "fr": "Dublin"}, "wikidata": "Q1761", "at": [-6.26, 53.35], "sources": ["wp-republic-of-ireland", "wp-dublin", "wd-q27", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia och Wikidata anger Dublin som huvudstad i dag men inte sedan när; ingen av källorna nämner någon annan huvudstad under perioden.", "en": "Wikipedia and Wikidata give Dublin as the capital today but not since when; neither source mentions any other capital during the period.", "de": "Wikipedia und Wikidata nennen Dublin als heutige Hauptstadt, aber nicht seit wann; keine der Quellen nennt eine andere Hauptstadt im Zeitraum.", "es": "Wikipedia y Wikidata indican Dublín como capital actual, pero no desde cuándo; ninguna de las fuentes menciona otra capital durante el periodo.", "fr": "Wikipédia et Wikidata indiquent Dublin comme capitale actuelle, mais pas depuis quand ; aucune des sources ne mentionne une autre capitale pendant la période."}}
    ]
   },
   {
@@ -39629,7 +39641,10 @@
      "natural-earth-omstridda"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tbilisi", "en": "Tbilisi", "de": "Tiflis", "es": "Tiflis", "fr": "Tbilissi"}, "wikidata": "Q994", "at": [44.792, 41.722], "sources": ["wp-georgia-country", "wp-tbilisi", "wd-q230", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Tbilisi som huvudstad i dag men inte sedan när; Wikidata anger Tbilisi som huvudstad sedan 1122 och Kutaisi före det.", "en": "Wikipedia gives Tbilisi as the capital today but not since when; Wikidata gives Tbilisi as the capital since 1122 and Kutaisi before that.", "de": "Wikipedia nennt Tiflis als heutige Hauptstadt, aber nicht seit wann; Wikidata nennt Tiflis als Hauptstadt seit 1122 und davor Kutaissi.", "es": "Wikipedia indica Tiflis como capital actual, pero no desde cuándo; Wikidata indica Tiflis como capital desde 1122 y antes Kutaisi.", "fr": "Wikipédia indique Tbilissi comme capitale actuelle, mais pas depuis quand ; Wikidata indique Tbilissi comme capitale depuis 1122 et Koutaïssi auparavant."}}
+   ]
   },
   {
    "id": "slovakien",
@@ -42514,6 +42529,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Shangjing", "en": "Shangjing", "de": "Shangjing", "es": "Shangjing", "fr": "Shangjing"}, "wikidata": "Q15102448", "at": [119.391, 43.962], "sources": ["wp-liao-dynasty", "wp-linhuangfu", "wd-q4958", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Shangjing; Wikidata anger fem andra huvudstäder också. Källorna skiljer sig.", "en": "Wikipedia gives Shangjing; Wikidata gives five other capitals as well. The sources differ.", "de": "Wikipedia nennt Shangjing; Wikidata nennt auch fünf weitere Hauptstädte. Die Quellen weichen voneinander ab.", "es": "Wikipedia indica Shangjing; Wikidata indica también otras cinco capitales. Las fuentes difieren.", "fr": "Wikipédia indique Shangjing ; Wikidata indique aussi cinq autres capitales. Les sources divergent."}}
    ]
   },
   {
@@ -43610,7 +43628,10 @@
      "wd-dal-riata"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Dunadd", "en": "Dunadd", "de": "Dunadd", "es": "Dunadd", "fr": "Dunadd"}, "wikidata": "Q233579", "at": [-5.479, 56.086], "sources": ["wp-dal-riata", "wp-dunadd", "wd-dal-riata", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Dunadd; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Dunadd; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Dunadd; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Dunadd; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Dunadd ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "strathclyde",
@@ -45904,6 +45925,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Badami", "en": "Badami", "de": "Badami", "es": "Badami", "fr": "Badami"}, "wikidata": "Q590751", "at": [75.677, 15.915], "sources": ["wp-chalukya-dynasty", "wp-badami", "wd-q1395011", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Badami; Wikidata anger Basavakalyan och Manyakheta. Källorna skiljer sig.", "en": "Wikipedia gives Badami; Wikidata gives Basavakalyan and Manyakheta. The sources differ.", "de": "Wikipedia nennt Badami; Wikidata nennt Basavakalyan und Manyakheta. Die Quellen weichen voneinander ab.", "es": "Wikipedia indica Badami; Wikidata indica Basavakalyan y Manyakheta. Las fuentes difieren.", "fr": "Wikipédia indique Badami ; Wikidata indique Basavakalyan et Manyakheta. Les sources divergent."}}
    ]
   },
   {
@@ -46324,6 +46348,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Longcheng", "en": "Longcheng", "de": "Longcheng", "es": "Longcheng", "fr": "Longcheng"}, "wikidata": "Q136236321", "at": [102.561, 48.103], "sources": ["wp-xiongnu", "wp-longcheng-mongolia", "wd-xiongnu", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Longcheng; Wikidata anger Chanyu Ting (utan läge) för -213–91. Källorna skiljer sig.", "en": "Wikipedia gives Longcheng; Wikidata gives Chanyu Ting (without a location) for 214 BC–AD 91. The sources differ.", "de": "Wikipedia nennt Longcheng; Wikidata nennt Chanyu Ting (ohne Lage) für 214 v. Chr.–91 n. Chr.. Die Quellen weichen voneinander ab.", "es": "Wikipedia indica Longcheng; Wikidata indica Chanyu Ting (sin ubicación) para 214 a. C.–91 d. C.. Las fuentes difieren.", "fr": "Wikipédia indique Longcheng ; Wikidata indique Chanyu Ting (sans localisation) pour 214 av. J.-C.–91 apr. J.-C.. Les sources divergent."}}
    ]
   },
   {
@@ -47216,7 +47243,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Zeila", "en": "Zeila", "de": "Zeila", "es": "Zeila", "fr": "Zeilah"}, "wikidata": "Q157800", "at": [43.474, 11.354], "from": 1387, "sources": ["wp-sultanate-of-ifat", "wp-zeila", "wd-ifat-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Zeila som huvudstad 1387–1403 och före det Wafat (1275–1387), ett område utan punkt i källorna. Wikidata anger Zeila utan år.", "en": "Wikipedia gives Zeila as the capital in 1387–1403 and before that Wafat (1275–1387), a region without a point in the sources. Wikidata gives Zeila without years.", "de": "Wikipedia nennt Zeila als Hauptstadt 1387–1403 und davor Wafat (1275–1387), ein Gebiet ohne Punkt in den Quellen. Wikidata nennt Zeila ohne Jahre.", "es": "Wikipedia indica Zeila como capital en 1387–1403 y antes Wafat (1275–1387), una región sin punto en las fuentes. Wikidata indica Zeila sin años.", "fr": "Wikipédia indique Zeilah comme capitale en 1387–1403 et, avant, Wafat (1275–1387), une région sans point dans les sources. Wikidata indique Zeilah sans années."}}
+   ]
   },
   {
    "id": "takrur",
@@ -47721,6 +47751,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Zabid", "en": "Zabid", "de": "Zabid", "es": "Zabid", "fr": "Zabid"}, "wikidata": "Q138986", "at": [43.317, 14.2], "sources": ["wp-rasulid-dynasty", "wp-zabid", "wd-q2132267", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Zabid; Wikidata anger Taiz gamla stad. Källorna skiljer sig.", "en": "Wikipedia gives Zabid; Wikidata gives the Old City of Taiz. The sources differ.", "de": "Wikipedia nennt Zabid; Wikidata nennt die Altstadt von Taiz. Die Quellen weichen voneinander ab.", "es": "Wikipedia indica Zabid; Wikidata indica la ciudad vieja de Taiz. Las fuentes difieren.", "fr": "Wikipédia indique Zabid ; Wikidata indique la vieille ville de Taëz. Les sources divergent."}}
    ]
   },
   {
@@ -48186,7 +48219,10 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Anahilavada (Patan)", "en": "Anahilavada (Patan)", "de": "Anahilavada (Patan)", "es": "Anahilavada (Patan)", "fr": "Anahilavada (Patan)"}, "wikidata": "Q579702", "at": [72.117, 23.85], "sources": ["wp-chaulukya-dynasty", "wp-patan-gujarat", "wd-chaulukya-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Anahilavada (Patan); Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Anahilavada (Patan); Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Anahilavada (Patan); Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Anahilavada (Patan); Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Anahilavada (Patan) ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "aragoniska-kronan",
@@ -49079,7 +49115,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Hamdullahi", "en": "Hamdullahi", "de": "Hamdullahi", "es": "Hamdullahi", "fr": "Hamdallaye"}, "wikidata": "Q3126370", "at": [-4.096, 14.331], "sources": ["wp-en-caliphate-of-hamdullahi", "wp-hamdullahi", "wd-q635394", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Hamdullahi; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Hamdullahi; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Hamdullahi; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Hamdullahi; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Hamdallaye ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "majeerteen",
@@ -49123,7 +49162,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Alula", "en": "Alula", "de": "Aluula", "es": "Alula", "fr": "Calula"}, "wikidata": "Q448076", "at": [50.756, 11.965], "sources": ["wp-en-majeerteen-sultanate", "wp-alula-somalia", "wd-q2257830", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Alula; Wikidata anger Ras Hafun. Källorna skiljer sig.", "en": "Wikipedia gives Alula; Wikidata gives Ras Hafun. The sources differ.", "de": "Wikipedia nennt Aluula; Wikidata nennt Ras Hafun. Die Quellen weichen voneinander ab.", "es": "Wikipedia indica Alula; Wikidata indica Ras Hafun. Las fuentes difieren.", "fr": "Wikipédia indique Calula ; Wikidata indique Ras Hafun. Les sources divergent."}}
+   ]
   },
   {
    "id": "krimkhanatet",
@@ -49939,7 +49981,10 @@
      "wd-trinh-lords"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Hanoi", "en": "Hanoi", "de": "Hanoi", "es": "Hanói", "fr": "Hanoï"}, "wikidata": "Q1858", "at": [105.841, 21.024], "sources": ["wp-trinh-lords", "wp-hanoi", "wd-trinh-lords", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Hanoi; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden. Wikipedia kallar staden Đông Kinh och länkar till Thăng Long, i Wikidata samma post som Hanoi.", "en": "Only Wikipedia gives Hanoi; Wikidata gives no capital for the realm. The location is Wikidata’s for the city. Wikipedia calls the city Đông Kinh and links to Thăng Long, the same Wikidata item as Hanoi.", "de": "Nur Wikipedia nennt Hanoi; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt. Wikipedia nennt die Stadt Đông Kinh und verlinkt auf Thăng Long, in Wikidata derselbe Eintrag wie Hanoi.", "es": "Solo Wikipedia indica Hanói; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad. Wikipedia llama a la ciudad Đông Kinh y enlaza a Thăng Long, en Wikidata el mismo elemento que Hanói.", "fr": "Seule Wikipédia indique Hanoï ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville. Wikipédia nomme la ville Đông Kinh et renvoie à Thăng Long, le même élément Wikidata que Hanoï."}}
+   ]
   },
   {
    "id": "nguyen-herrarna",
@@ -50541,7 +50586,10 @@
      "wd-berar-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Achalpur", "en": "Achalpur", "de": "Achalpur", "es": "Achalpur", "fr": "Achalpur"}, "wikidata": "Q490886", "at": [77.509, 21.257], "sources": ["wp-berar-sultanate", "wp-achalpur", "wd-berar-sultanate", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "madurai-nayakerna",
@@ -52688,7 +52736,10 @@
      "wp-habbari-emirate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Mansura", "en": "Mansura", "de": "Mansura", "es": "Mansura", "fr": "Mansura"}, "wikidata": "Q6751906", "at": [68.777, 25.881], "sources": ["wp-habbari-emirate", "wp-mansura-sindh", "wd-habbari-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Mansura; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Mansura; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Mansura; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Mansura; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Mansura ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "kungariket-hadramawt",
@@ -54381,7 +54432,10 @@
      "wd-kalabhra"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kaveripumpattinam", "en": "Kaveripumpattinam", "de": "Kaveripumpattinam", "es": "Kaveripumpattinam", "fr": "Kaveripumpattinam"}, "wikidata": "Q19895332", "at": [79.855, 11.144], "sources": ["wp-kalabhra-dynasty", "wp-poombuhar", "wd-kalabhra", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kaveripumpattinam och Wikidata Puhar, två poster i Wikidata med samma läge.", "en": "Wikipedia gives Kaveripumpattinam and Wikidata Puhar, two Wikidata items with the same location.", "de": "Wikipedia nennt Kaveripumpattinam und Wikidata Puhar, zwei Wikidata-Einträge mit derselben Lage.", "es": "Wikipedia indica Kaveripumpattinam y Wikidata Puhar, dos elementos de Wikidata con la misma ubicación.", "fr": "Wikipédia indique Kaveripumpattinam et Wikidata Puhar, deux éléments Wikidata ayant la même localisation."}}
+   ]
   },
   {
    "id": "norra-liang",
@@ -55534,7 +55588,10 @@
      "wd-vindobona"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Vindobona", "en": "Vindobona", "de": "Vindobona", "es": "Vindobona", "fr": "Vindobona"}, "wikidata": "Q871525", "at": [16.37, 48.211], "sources": ["wp-rugiland", "wp-vindobona", "wd-rugiland", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Vindobona; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Vindobona; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Vindobona; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Vindobona; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Vindobona ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "staten-teng",
@@ -58932,7 +58989,10 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kokand", "en": "Kokand", "de": "Kokand", "es": "Kokand", "fr": "Kokand"}, "wikidata": "Q489890", "at": [70.942, 40.529], "from": 1740, "sources": ["wp-khanate-of-kokand", "wp-kokand", "wd-khanate-of-kokand", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kokand som huvudstad 1740–1876 och före det Koktonliq Ata (1709–1740), som saknar läge i källorna. Wikidata anger Kokand utan år.", "en": "Wikipedia gives Kokand as the capital in 1740–1876 and before that Koktonliq Ata (1709–1740), which has no location in the sources. Wikidata gives Kokand without years.", "de": "Wikipedia nennt Kokand als Hauptstadt 1740–1876 und davor Koktonliq Ata (1709–1740), das in den Quellen keine Lage hat. Wikidata nennt Kokand ohne Jahre.", "es": "Wikipedia indica Kokand como capital en 1740–1876 y antes Koktonliq Ata (1709–1740), sin ubicación en las fuentes. Wikidata indica Kokand sin años.", "fr": "Wikipédia indique Kokand comme capitale en 1740–1876 et, avant, Koktonliq Ata (1709–1740), sans localisation dans les sources. Wikidata indique Kokand sans années."}}
+   ]
   },
   {
    "id": "kalmuckkhanatet",
@@ -62668,7 +62728,10 @@
      "wp-karakum-desert"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Sabzevar", "en": "Sabzevar", "de": "Sabsevar", "es": "Sabzevar", "fr": "Sabzevar"}, "wikidata": "Q765553", "at": [57.682, 36.212], "sources": ["wp-sarbadars", "wp-sabzevar", "wd-sarbadars", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Sabzevar; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Sabzevar; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Sabsevar; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Sabzevar; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Sabzevar ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "sammadynastin",
@@ -62955,7 +63018,10 @@
      "wp-lanna-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chiang Mai", "en": "Chiang Mai", "de": "Chiang Mai", "es": "Chiang Mai", "fr": "Chiang Mai"}, "wikidata": "Q52028", "at": [98.983, 18.789], "sources": ["wp-lanna-kingdom", "wp-chiang-mai", "wd-lanna", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Chiang Mai; Wikidata anger Chiang Saen. Källorna skiljer sig.", "en": "Wikipedia gives Chiang Mai; Wikidata gives Chiang Saen. The sources differ.", "de": "Wikipedia nennt Chiang Mai; Wikidata nennt Chiang Saen. Die Quellen weichen voneinander ab.", "es": "Wikipedia indica Chiang Mai; Wikidata indica Chiang Saen. Las fuentes difieren.", "fr": "Wikipédia indique Chiang Mai ; Wikidata indique Chiang Saen. Les sources divergent."}}
+   ]
   },
   {
    "id": "vita-horden",
@@ -63626,7 +63692,10 @@
      "wp-ziyadid-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Zabid", "en": "Zabid", "de": "Zabid", "es": "Zabid", "fr": "Zabid"}, "wikidata": "Q138986", "at": [43.317, 14.2], "sources": ["wp-ziyadid-dynasty", "wp-zabid", "wd-ziyadid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Zabid; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Zabid; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Zabid; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Zabid; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Zabid ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "bagratidkungariket-armenien",
@@ -63961,7 +64030,10 @@
      "wp-carantania"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Karnburg", "en": "Karnburg", "de": "Karnburg", "es": "Karnburg", "fr": "Karnburg"}, "wikidata": "Q702126", "at": [14.349, 46.681], "sources": ["wp-carantania", "wp-maria-saal", "wd-carantania", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Karnburg, och länken leder till artikeln om Maria Saal, samma post som Wikidatas huvudstad. Läget är Wikidatas för Maria Saal.", "en": "Wikipedia gives Karnburg, and the link leads to the article on Maria Saal, the same item as Wikidata’s capital. The location is Wikidata’s for Maria Saal.", "de": "Wikipedia nennt Karnburg, und der Link führt zum Artikel über Maria Saal, demselben Eintrag wie die Hauptstadt in Wikidata. Die Lage ist die von Maria Saal in Wikidata.", "es": "Wikipedia indica Karnburg, y el enlace lleva al artículo sobre Maria Saal, el mismo elemento que la capital de Wikidata. La ubicación es la de Maria Saal en Wikidata.", "fr": "Wikipédia indique Karnburg, et le lien mène à l’article sur Maria Saal, le même élément que la capitale de Wikidata. La localisation est celle de Maria Saal dans Wikidata."}}
+   ]
   },
   {
    "id": "furstendomet-kroatien",
@@ -64294,7 +64366,10 @@
      "wp-tahirid-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Zabid", "en": "Zabid", "de": "Zabid", "es": "Zabid", "fr": "Zabid"}, "wikidata": "Q138986", "at": [43.317, 14.2], "sources": ["wp-tahirid-sultanate", "wp-zabid", "wd-tahirid-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Zabid; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Zabid; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Zabid; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Zabid; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Zabid ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "ledynastin",
