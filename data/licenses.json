@@ -536,6 +536,7 @@
         "ics-chart-2026-06",
         "ics-chart-data",
         "inskip-2015-great-chesterford",
+        "itinere",
         "kacar-crvena-stijena",
         "kavanagh-2026-budj-bim",
         "kinaston-2014-uripiv",
@@ -564,6 +565,7 @@
         "oktaviana-2024-karampuang",
         "olli-2026-hons-ostersjon",
         "oppenheimer-2018-eldgja",
+        "paleocoastlines-v7-3",
         "parton-2018-lapaha",
         "pecnik-2026-skyter",
         "pico-2022-missoula",
@@ -1966,6 +1968,7 @@
         "wp-bengal-famine-1943",
         "wp-bengal-sultanate",
         "wp-bengkulu-city",
+        "wp-benguela-railway",
         "wp-beni-hasan",
         "wp-benin",
         "wp-benz-patent-motorwagen",
@@ -2341,6 +2344,7 @@
         "wp-commagene",
         "wp-commonwealth-franchise-act-1902",
         "wp-commonwealth-of-england",
+        "wp-comoros",
         "wp-confederate-states",
         "wp-confederation-of-the-rhine",
         "wp-confessions-augustine",
@@ -2578,6 +2582,7 @@
         "wp-edict-thessalonica",
         "wp-edicts-of-ashoka",
         "wp-edmond-halley",
+        "wp-edo-five-routes",
         "wp-edward-jenner",
         "wp-edwin-smith-papyrus",
         "wp-egypt",
@@ -3768,6 +3773,7 @@
         "wp-kaumualii",
         "wp-kava",
         "wp-kazakhstan",
+        "wp-kdka-am",
         "wp-kebara-cave",
         "wp-kediri-kingdom",
         "wp-keeling-curve",
@@ -5090,6 +5096,7 @@
         "wp-santa-ana-la-florida",
         "wp-santa-fe-new-mexico",
         "wp-santo-domingo",
+        "wp-sao-tome-and-principe",
         "wp-sapaean-kingdom",
         "wp-saqqaq-culture",
         "wp-sarai",
@@ -5851,6 +5858,7 @@
         "wp-tobacco-protest",
         "wp-todai-ji",
         "wp-togo",
+        "wp-tokaido-road",
         "wp-tokaido-shinkansen",
         "wp-tokaj",
         "wp-tokaji",
@@ -8892,6 +8900,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Burundi, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-burundi"
+      ]
+    },
+    {
       "license": "Public domain (PD-Cameroon)",
       "sourceIds": [
         "commons-vapen-kamerun"
@@ -8979,6 +8993,12 @@
       "license": "Public domain (PD-Flag-Germany)",
       "sourceIds": [
         "commons-flagga-ddr"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Gabon, PD-ineligible, PD-shape)",
+      "sourceIds": [
+        "commons-flagga-gabon"
       ]
     },
     {
@@ -9132,6 +9152,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Mozambique)",
+      "sourceIds": [
+        "commons-flagga-mozambique"
+      ]
+    },
+    {
       "license": "Public domain (PD-Namibia)",
       "sourceIds": [
         "commons-flagga-namibia"
@@ -9186,6 +9212,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-OpenClipart, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-equatorial-guinea"
+      ]
+    },
+    {
       "license": "Public domain (PD-OpenClipart, PD-shape)",
       "sourceIds": [
         "commons-flagga-djibouti"
@@ -9219,6 +9251,12 @@
       "license": "Public domain (PD-RU-exempt, sigill)",
       "sourceIds": [
         "commons-sigill-ivan-3"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Republic of the Congo, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-republic-of-the-congo"
       ]
     },
     {
@@ -9304,6 +9342,12 @@
       "license": "Public domain (PD-Thailand, PD-shape)",
       "sourceIds": [
         "commons-flagga-thailand"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Togo)",
+      "sourceIds": [
+        "commons-flagga-togo"
       ]
     },
     {
@@ -9413,10 +9457,12 @@
         "commons-flagga-greece-1822",
         "commons-flagga-gronland",
         "commons-flagga-kosovo",
+        "commons-flagga-lesotho",
         "commons-flagga-palau",
         "commons-flagga-papua-nya-guinea",
         "commons-flagga-qatar",
         "commons-flagga-salomonoarna",
+        "commons-flagga-sierra-leone",
         "commons-flagga-tanzania",
         "commons-flagga-vanuatu"
       ]
@@ -9437,6 +9483,12 @@
       "license": "Public domain (PD-ineligible, PD-US-1978-89)",
       "sourceIds": [
         "commons-flagga-belize"
+      ]
+    },
+    {
+      "license": "Public domain (PD-ineligible, PD-shape)",
+      "sourceIds": [
+        "commons-flagga-ivory-coast"
       ]
     },
     {
@@ -9467,17 +9519,24 @@
     {
       "license": "Public domain (PD-shape)",
       "sourceIds": [
+        "commons-flagga-benin",
         "commons-flagga-burkina-faso",
+        "commons-flagga-cape-verde",
+        "commons-flagga-comoros",
         "commons-flagga-danmark",
         "commons-flagga-gambia",
+        "commons-flagga-guinea",
         "commons-flagga-guinea-bissau",
         "commons-flagga-kuwait",
+        "commons-flagga-madagascar",
+        "commons-flagga-malawi",
         "commons-flagga-mauritius",
         "commons-flagga-niger",
         "commons-flagga-norge",
         "commons-flagga-saint-vincent",
         "commons-flagga-sao-tome-and-principe",
         "commons-flagga-senegal",
+        "commons-flagga-seychelles",
         "commons-flagga-singapore",
         "commons-flagga-somalia",
         "commons-flagga-sverige",
