@@ -2109,7 +2109,7 @@ async function run(browser, vp) {
       li.querySelector('.tour-group-title') ? `#${li.querySelector('.tour-group-title').textContent.trim()}` : li.querySelector('.tour-pick')?.dataset.tour)));
     // Turerna ligger under rubriker (#1573): Källkritik, Krig, Samtidigt i världen och Hur föll det?, en tät rad per tur
     const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'historiebruk-1911-1938', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forintelsen', 'forsta-varldskriget',
-      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'inkariket-fall'];
+      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'];
     if (rows.join() !== want.join()) throw new Error(`Turer-menyn har fel rubriker eller ordning: ${rows.join(', ')}`);
     if (await page.locator('#tour-list > li[role="presentation"]').count() !== 4) throw new Error('rubrikraderna ska vara role=presentation (fyra)');
     // Raderna är hopfällda och ryms: start- och lektionsknapparna syns först när raden fälls ut
@@ -15522,9 +15522,9 @@ async function run(browser, vp) {
       const rows = await mp.evaluate(() => [...document.querySelectorAll('#tour-menu .tour-lesson-row')].filter(r => r.querySelector('.tour-lesson-meta')?.textContent.trim()).map(r => ({
         meta: r.querySelector('.tour-lesson-meta')?.textContent.trim(), tour: r.querySelector('.tour-lesson-start')?.dataset.tour,
         label: r.querySelector('.tour-lesson-start')?.getAttribute('aria-label') })));
-      if (rows.length !== 9) throw new Error(`${rows.length} lektioner märkta i menyn, väntade 9`);
-      // Turerna om rikens fall är lektioner för årskurs 7–9 (#1279, #3056)
-      for (const id of ['vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'inkariket-fall']) {
+      if (rows.length !== 10) throw new Error(`${rows.length} lektioner märkta i menyn, väntade 10`);
+      // Turerna om rikens fall är lektioner för årskurs 7–9 (#1279, #3055, #3056)
+      for (const id of ['vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall']) {
         const r = rows.find(x => x.tour === id);
         if (!r || !/Lektion · årskurs 7–9 · \d+ min/.test(r.meta)) throw new Error(`fall-turen ${id} märks inte som lektion för årskurs 7–9: ${JSON.stringify(r)}`);
       }
@@ -15545,7 +15545,7 @@ async function run(browser, vp) {
     } finally {
       await mp.close();
     }
-    return 'nio lektioner märkta (årskurs och tid), fall-turerna för årskurs 7–9, Starta som lektion ger bandet, steg 1 och 1939, m=lektion i adressen; vanliga turer utan lektionsknapp; Hur vet vi det här först och en Starta turen-knapp på varje tur (#1002)';
+    return 'tio lektioner märkta (årskurs och tid), fall-turerna för årskurs 7–9, Starta som lektion ger bandet, steg 1 och 1939, m=lektion i adressen; vanliga turer utan lektionsknapp; Hur vet vi det här först och en Starta turen-knapp på varje tur (#1002)';
   });
   // #994 och #995: raden under årtalet säger århundradet och fönstret i klartext, och det som ligger före eller efter året
   // säger hur långt ("4 år före (1912)", "om 21 år") i stället för "slut 1912"
@@ -18099,7 +18099,7 @@ async function run(browser, vp) {
       const A4_WIDTH = 680;
       const A4_HEIGHT = 1039;
       const LANGS = ['sv', 'en', 'de', 'es', 'fr'];
-      const TOURS = ['andra-varldskriget', 'vikingatiden-och-varlden', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'inkariket-fall']; // fall-turerna sedan #1279, Inkariket sedan #3056
+      const TOURS = ['andra-varldskriget', 'vikingatiden-och-varlden', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall']; // fall-turerna sedan #1279, Aztekriket och Inkariket sedan #3055 och #3056
       // Firefox kan skriva familjenamnet med citattecken i document.fonts (#888): jämför utan dem
       const hasWebFont = fonts => fonts.some(f => f.replace(/"/g, '') === 'Instrument Sans');
       const measure = async (lang, tour, fallback) => {
@@ -18158,10 +18158,10 @@ async function run(browser, vp) {
             if (fallback && (used || !got.bodyFont.replace(/"/g, '').startsWith('DejaVu Sans'))) throw new Error(`${tour} ${lang}: reservmätningen använder fel typsnitt (${got.bodyFont}, webbtypsnitt: ${used})`);
             const max = Math.max(...got.heights);
             const lim = limit[fallback ? 'fallback' : 'web'];
-            // Andra världskriget, Songhai och Inkariket har Källdetektiven (#742, #1279, #3056) och därmed ett blad till, och andra världskriget och
+            // Andra världskriget, Songhai, Aztekriket och Inkariket har Källdetektiven (#742, #1279, #3055, #3056) och därmed ett blad till, och andra världskriget och
             // vikingatiden har förväntade svar på ett eget svarsblad (#1316); varje blad har en h1
             const answered = ['andra-varldskriget', 'vikingatiden-och-varlden'].includes(tour);
-            const sheets = 2 + (['andra-varldskriget', 'songhairikets-fall', 'inkariket-fall'].includes(tour) ? 1 : 0) + (answered ? 1 : 0);
+            const sheets = 2 + (['andra-varldskriget', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'].includes(tour) ? 1 : 0) + (answered ? 1 : 0);
             if (got.answers !== (answered ? 1 : 0)) throw new Error(`${tour} ${lang}: ${got.answers} svarsblad`);
             // Lektionens uppdrag (#3050): de två lektionerna med eget uppdrag har en rad om det på elev- och lärarbladet, och den räknas in i höjden
             const missions = ['andra-varldskriget', 'vikingatiden-och-varlden'].includes(tour) ? 1 : 0; // lesson i data/uppdrag.json
