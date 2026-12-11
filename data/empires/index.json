@@ -36955,7 +36955,10 @@
       "review": "source-checked"
      }
     }
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Muskat", "en": "Muscat", "de": "Maskat", "es": "Mascate", "fr": "Mascate"}, "wikidata": "Q3826", "at": [58.592, 23.614], "from": 1856, "sources": ["wp-muscat-and-oman", "wp-oman", "wd-muscat-and-oman", "wd-q842", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Muskat för Muskat och Oman från 1856, Wikidata från 1820; här används Wikipedias år. Källorna anger ingen huvudstad för tiden före.", "en": "Wikipedia gives Muscat for Muscat and Oman from 1856, Wikidata from 1820; Wikipedia’s year is used here. The sources give no capital for the earlier period.", "de": "Wikipedia nennt Maskat für Maskat und Oman ab 1856, Wikidata ab 1820; hier wird das Jahr der Wikipedia verwendet. Für die Zeit davor nennen die Quellen keine Hauptstadt.", "es": "Wikipedia indica Mascate para Mascate y Omán desde 1856 y Wikidata desde 1820; aquí se usa el año de Wikipedia. Las fuentes no indican capital para el periodo anterior.", "fr": "Wikipédia indique Mascate pour Mascate et Oman à partir de 1856, Wikidata à partir de 1820 ; c’est ici l’année de Wikipédia. Les sources n’indiquent pas de capitale pour la période antérieure."}}
+   ]
   },
   {
    "id": "italien",
@@ -37838,6 +37841,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Phnom Penh", "en": "Phnom Penh", "de": "Phnom Penh", "es": "Nom Pen", "fr": "Phnom Penh"}, "wikidata": "Q1850", "at": [104.921, 11.57], "sources": ["wp-cambodia", "wd-q424", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -41188,7 +41194,10 @@
      "commons-flagga-albania-1946"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tirana", "en": "Tirana", "de": "Tirana", "es": "Tirana", "fr": "Tirana"}, "wikidata": "Q19689", "at": [19.818, 41.328], "from": 1920, "sources": ["wp-albania", "wd-albania", "wd-q19689", "wikidata"], "review": "source-checked", "note": {"sv": "Tiranas post i Wikidata anger staden som huvudstad för Albaniens stater från 1920; källorna anger ingen huvudstad för 1912–1920.", "en": "Tirana’s Wikidata item gives the city as the capital of the Albanian states from 1920; the sources give no capital for 1912–1920.", "de": "Tiranas Wikidata-Eintrag nennt die Stadt ab 1920 als Hauptstadt der albanischen Staaten; für 1912–1920 nennen die Quellen keine Hauptstadt.", "es": "El elemento de Wikidata sobre Tirana la indica como capital de los Estados albaneses desde 1920; las fuentes no indican capital para 1912–1920.", "fr": "L’élément Wikidata de Tirana l’indique comme capitale des États albanais à partir de 1920 ; les sources n’indiquent pas de capitale pour 1912–1920."}}
+   ]
   },
   {
    "id": "moldavien",
@@ -43943,7 +43952,10 @@
      "wp-sweyn-ii"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Winchester", "en": "Winchester", "de": "Winchester", "es": "Winchester", "fr": "Winchester"}, "wikidata": "Q172157", "at": [-1.309, 51.063], "sources": ["wp-north-sea-empire", "wd-nordsjovaldet", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Winchester, Wikidata Ribe; källorna skiljer sig. Här visas Wikipedias stad.", "en": "Wikipedia gives Winchester, Wikidata Ribe; the sources differ. Wikipedia’s city is shown here.", "de": "Wikipedia nennt Winchester, Wikidata Ribe; die Quellen weichen voneinander ab. Hier wird die Stadt der Wikipedia gezeigt.", "es": "Wikipedia indica Winchester y Wikidata Ribe; las fuentes difieren. Aquí se muestra la ciudad de Wikipedia.", "fr": "Wikipédia indique Winchester, Wikidata Ribe ; les sources divergent. C’est ici la ville de Wikipédia."}}
+   ]
   },
   {
    "id": "kungariket-skottland",
@@ -52399,7 +52411,10 @@
      "wp-federal-league"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Montevideo", "en": "Montevideo", "de": "Montevideo", "es": "Montevideo", "fr": "Montevideo"}, "wikidata": "Q1335", "at": [-56.191, -34.906], "sources": ["wp-federal-league", "wd-federal-league", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger också lägret Purificación som provisorisk huvudstad; det saknar läge i källorna.", "en": "Wikipedia also gives Camp Purificación as a provisional capital; it has no location in the sources.", "de": "Wikipedia nennt auch das Lager Purificación als provisorische Hauptstadt; es hat in den Quellen keine Lage.", "es": "Wikipedia también indica el campamento de Purificación como capital provisional; no tiene ubicación en las fuentes.", "fr": "Wikipédia indique aussi le camp de Purificación comme capitale provisoire ; il n’a pas de localisation dans les sources."}}
+   ]
   },
   {
    "id": "lachmiderna",
@@ -54215,7 +54230,10 @@
      "wp-nanyue"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Panyu (Guangzhou)", "en": "Panyu (Guangzhou)", "de": "Panyu (Guangzhou)", "es": "Panyu (Cantón)", "fr": "Panyu (Canton)"}, "wikidata": "Q16572", "at": [113.26, 23.13], "sources": ["wp-nanyue", "wd-nanyue", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Panyu och länkar till dagens Guangzhou; Wikidata anger Panyu härad, utan läge. Läget är Wikidatas för Guangzhou.", "en": "Wikipedia gives Panyu and links to present-day Guangzhou; Wikidata gives Panyu County, without a location. The location is Wikidata’s for Guangzhou.", "de": "Wikipedia nennt Panyu und verweist auf das heutige Guangzhou; Wikidata nennt den Kreis Panyu ohne Lage. Die Lage stammt aus Wikidatas Eintrag zu Guangzhou.", "es": "Wikipedia indica Panyu y enlaza a la actual Cantón; Wikidata indica el condado de Panyu, sin ubicación. La ubicación es la de Wikidata para Cantón.", "fr": "Wikipédia indique Panyu et renvoie à l’actuelle Canton ; Wikidata indique le district de Panyu, sans localisation. La localisation est celle de Wikidata pour Canton."}}
+   ]
   },
   {
    "id": "numidien",
@@ -55280,7 +55298,10 @@
      "wd-western-qin"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Jincheng (Lanzhou)", "en": "Jincheng (Lanzhou)", "de": "Jincheng (Lanzhou)", "es": "Jincheng (Lanzhou)", "fr": "Jincheng (Lanzhou)"}, "wikidata": "Q183584", "at": [103.832, 36.062], "from": 388, "to": 395, "sources": ["wp-western-qin", "wd-western-qin", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Jincheng (Lanzhou) 388–395 och åtta andra huvudstäder som saknar läge i källorna; Wikidata anger Lanzhou utan år.", "en": "Wikipedia gives Jincheng (Lanzhou) in 388–395 and eight other capitals that have no location in the sources; Wikidata gives Lanzhou without years.", "de": "Wikipedia nennt Jincheng (Lanzhou) 388–395 und acht weitere Hauptstädte ohne Lage in den Quellen; Wikidata nennt Lanzhou ohne Jahre.", "es": "Wikipedia indica Jincheng (Lanzhou) en 388–395 y otras ocho capitales sin ubicación en las fuentes; Wikidata indica Lanzhou sin años.", "fr": "Wikipédia indique Jincheng (Lanzhou) en 388–395 et huit autres capitales sans localisation dans les sources ; Wikidata indique Lanzhou sans années."}}
+   ]
   },
   {
    "id": "senare-liang",
@@ -59476,7 +59497,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Riyadh", "en": "Riyadh", "de": "Riad", "es": "Riad", "fr": "Riyad"}, "wikidata": "Q3692", "at": [46.715, 24.638], "sources": ["wp-third-saudi-state", "wd-third-saudi-state", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Riyadh; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Riyadh; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Riad; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Riad; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Riyad ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "jabal-shammar",
@@ -61963,7 +61987,10 @@
      "wp-ganzhou-uyghur-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Zhangye", "en": "Zhangye", "de": "Zhangye", "es": "Zhangye", "fr": "Zhangye"}, "wikidata": "Q197402", "at": [100.455, 38.935], "sources": ["wp-ganzhou-uyghur-kingdom", "wd-ganzhou-uyghur-kingdom", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Zhangye; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Zhangye; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Zhangye; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Zhangye; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Zhangye ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "asukaperiodens-japan",
@@ -62869,7 +62896,10 @@
      "wp-later-han-five-dynasties"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kaifeng", "en": "Kaifeng", "de": "Kaifeng", "es": "Kaifeng", "fr": "Kaifeng"}, "wikidata": "Q208471", "at": [114.345, 34.795], "sources": ["wp-later-han-five-dynasties", "wd-later-han-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Kaifeng; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Kaifeng; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Kaifeng; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Kaifeng; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Kaifeng ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "senare-zhou",
@@ -64222,7 +64252,10 @@
      "wp-yashovarman"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kannauj", "en": "Kannauj", "de": "Kannauj", "es": "Kannauj", "fr": "Kânnauj"}, "wikidata": "Q614890", "at": [79.922, 27.031], "sources": ["wp-varman-dynasty-kannauj", "wd-varman-dynasty-of-kannauj", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Kannauj; Wikidata anger ingen huvudstad för riket. Läget är Wikidatas för staden.", "en": "Only Wikipedia gives Kannauj; Wikidata gives no capital for the realm. The location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Kannauj; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Kannauj; Wikidata no indica capital para el reino. La ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Kânnauj ; Wikidata n’indique pas de capitale pour le royaume. La localisation est celle de Wikidata pour la ville."}}
+   ]
   },
   {
    "id": "dabuyiderna",
