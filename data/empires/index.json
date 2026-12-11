@@ -37503,6 +37503,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Katmandu", "en": "Kathmandu", "de": "Kathmandu", "es": "Katmandú", "fr": "Katmandou"}, "wikidata": "Q3037", "at": [85.32, 27.71], "sources": ["wp-nepal", "wp-kathmandu", "wd-q837", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia och Wikidata anger Katmandu som huvudstad i dag men inte sedan när; ingen av källorna nämner någon annan huvudstad under perioden. Wikidata anger Katmandu också för Kungariket Nepal.", "en": "Wikipedia and Wikidata give Kathmandu as the capital today but not since when; neither source mentions any other capital during the period. Wikidata also gives Kathmandu for the Kingdom of Nepal.", "de": "Wikipedia und Wikidata nennen Kathmandu als heutige Hauptstadt, aber nicht seit wann; keine der Quellen nennt eine andere Hauptstadt im Zeitraum. Wikidata nennt Kathmandu auch für das Königreich Nepal.", "es": "Wikipedia y Wikidata indican Katmandú como capital actual, pero no desde cuándo; ninguna de las fuentes menciona otra capital durante el periodo. Wikidata también indica Katmandú para el Reino de Nepal.", "fr": "Wikipédia et Wikidata indiquent Katmandou comme capitale actuelle, mais pas depuis quand ; aucune des sources ne mentionne une autre capitale pendant la période. Wikidata indique aussi Katmandou pour le royaume du Népal."}}
    ]
   },
   {
@@ -37720,6 +37723,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Managua", "en": "Managua", "de": "Managua", "es": "Managua", "fr": "Managua"}, "wikidata": "Q131546626", "at": [-86.274, 12.155], "sources": ["wp-nicaragua", "wd-q811", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia och Wikidata anger Managua som huvudstad i dag men inte sedan när; ingen av källorna nämner någon annan huvudstad under perioden.", "en": "Wikipedia and Wikidata give Managua as the capital today but not since when; neither source mentions any other capital during the period.", "de": "Wikipedia und Wikidata nennen Managua als heutige Hauptstadt, aber nicht seit wann; keine der Quellen nennt eine andere Hauptstadt im Zeitraum.", "es": "Wikipedia y Wikidata indican Managua como capital actual, pero no desde cuándo; ninguna de las fuentes menciona otra capital durante el periodo.", "fr": "Wikipédia et Wikidata indiquent Managua comme capitale actuelle, mais pas depuis quand ; aucune des sources ne mentionne une autre capitale pendant la période."}}
    ]
   },
   {
@@ -38442,6 +38448,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Monrovia", "en": "Monrovia", "de": "Monrovia", "es": "Monrovia", "fr": "Monrovia"}, "wikidata": "Q3748", "at": [-10.805, 6.311], "sources": ["wp-liberia", "wp-monrovia", "wd-q1014", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia och Wikidata anger Monrovia som huvudstad i dag men inte sedan när; ingen av källorna nämner någon annan huvudstad under perioden.", "en": "Wikipedia and Wikidata give Monrovia as the capital today but not since when; neither source mentions any other capital during the period.", "de": "Wikipedia und Wikidata nennen Monrovia als heutige Hauptstadt, aber nicht seit wann; keine der Quellen nennt eine andere Hauptstadt im Zeitraum.", "es": "Wikipedia y Wikidata indican Monrovia como capital actual, pero no desde cuándo; ninguna de las fuentes menciona otra capital durante el periodo.", "fr": "Wikipédia et Wikidata indiquent Monrovia comme capitale actuelle, mais pas depuis quand ; aucune des sources ne mentionne une autre capitale pendant la période."}}
    ]
   },
   {
@@ -59580,7 +59589,10 @@
      "natural-earth-lander"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Andorra la Vella", "en": "Andorra la Vella", "de": "Andorra la Vella", "es": "Andorra la Vieja", "fr": "Andorre-la-Vieille"}, "wikidata": "Q1863", "at": [1.522, 42.507], "sources": ["wp-andorra", "wp-andorra-la-vella", "wd-q228", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia och Wikidata anger Andorra la Vella som huvudstad i dag men inte sedan när; ingen av källorna nämner någon annan huvudstad under perioden.", "en": "Wikipedia and Wikidata give Andorra la Vella as the capital today but not since when; neither source mentions any other capital during the period.", "de": "Wikipedia und Wikidata nennen Andorra la Vella als heutige Hauptstadt, aber nicht seit wann; keine der Quellen nennt eine andere Hauptstadt im Zeitraum.", "es": "Wikipedia y Wikidata indican Andorra la Vieja como capital actual, pero no desde cuándo; ninguna de las fuentes menciona otra capital durante el periodo.", "fr": "Wikipédia et Wikidata indiquent Andorre-la-Vieille comme capitale actuelle, mais pas depuis quand ; aucune des sources ne mentionne une autre capitale pendant la période."}}
+   ]
   },
   {
    "id": "monaco",
@@ -59645,7 +59657,10 @@
      "natural-earth-lander"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Monaco", "en": "Monaco", "de": "Monaco", "es": "Mónaco", "fr": "Monaco"}, "wikidata": "Q235", "at": [7.42, 43.731], "sources": ["wp-monaco", "wd-q235", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia: Monaco är en stadsstat och har ingen egen huvudstad; Wikidata anger Monaco. Källorna anger inte sedan när.", "en": "Wikipedia: Monaco is a city-state and has no distinct capital; Wikidata gives Monaco. The sources do not say since when.", "de": "Wikipedia: Monaco ist ein Stadtstaat und hat keine eigene Hauptstadt; Wikidata nennt Monaco. Seit wann, geben die Quellen nicht an.", "es": "Wikipedia: Mónaco es una ciudad-Estado y no tiene una capital propia; Wikidata indica Mónaco. Las fuentes no indican desde cuándo.", "fr": "Wikipédia : Monaco est une cité-État et n’a pas de capitale distincte ; Wikidata indique Monaco. Les sources n’indiquent pas depuis quand."}}
+   ]
   },
   {
    "id": "saint-kitts-och-nevis",
@@ -59911,7 +59926,10 @@
      "wp-land-liechtenstein"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Vaduz", "en": "Vaduz", "de": "Vaduz", "es": "Vaduz", "fr": "Vaduz"}, "wikidata": "Q1844", "at": [9.522, 47.141], "sources": ["wp-land-liechtenstein", "wp-vaduz", "wd-q347", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia och Wikidata anger Vaduz som huvudstad i dag men inte sedan när; ingen av källorna nämner någon annan huvudstad under perioden.", "en": "Wikipedia and Wikidata give Vaduz as the capital today but not since when; neither source mentions any other capital during the period.", "de": "Wikipedia und Wikidata nennen Vaduz als heutige Hauptstadt, aber nicht seit wann; keine der Quellen nennt eine andere Hauptstadt im Zeitraum.", "es": "Wikipedia y Wikidata indican Vaduz como capital actual, pero no desde cuándo; ninguna de las fuentes menciona otra capital durante el periodo.", "fr": "Wikipédia et Wikidata indiquent Vaduz comme capitale actuelle, mais pas depuis quand ; aucune des sources ne mentionne une autre capitale pendant la période."}}
+   ]
   },
   {
    "id": "maldiverna",
@@ -60158,7 +60176,10 @@
      "wp-land-san-marino"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "San Marino", "en": "San Marino", "de": "San Marino", "es": "San Marino", "fr": "Saint-Marin"}, "wikidata": "Q1848", "at": [12.448, 43.932], "sources": ["wp-land-san-marino", "wp-city-of-san-marino", "wd-q238", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia och Wikidata anger San Marino som huvudstad i dag men inte sedan när; ingen av källorna nämner någon annan huvudstad under perioden.", "en": "Wikipedia and Wikidata give San Marino as the capital today but not since when; neither source mentions any other capital during the period.", "de": "Wikipedia und Wikidata nennen San Marino als heutige Hauptstadt, aber nicht seit wann; keine der Quellen nennt eine andere Hauptstadt im Zeitraum.", "es": "Wikipedia y Wikidata indican San Marino como capital actual, pero no desde cuándo; ninguna de las fuentes menciona otra capital durante el periodo.", "fr": "Wikipédia et Wikidata indiquent Saint-Marin comme capitale actuelle, mais pas depuis quand ; aucune des sources ne mentionne une autre capitale pendant la période."}}
+   ]
   },
   {
    "id": "tonga",
