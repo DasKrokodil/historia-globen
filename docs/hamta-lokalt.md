@@ -142,7 +142,17 @@ Skriptet läser urvalsfilerna i `docs/utkast/issue-<N>/`. Det tar Wikidata-id p�
 
 Skriv sedan till Claude Code: "Grenen `inkommande/teman-1` finns".
 
-Om du bara vill ta ett av temana, ge urvalsfilen efter `--teman`, till exempel `--teman docs/utkast/issue-2655/urval-krigare.md`.
+Om du bara vill ta ett av temana, ge urvalsfilen efter `--teman`, till exempel `--teman docs/utkast/issue-2655/urval-krigare.md`. `--teman 1` tar bara de sju första.
+
+### Omgång 2: himlen, miljöhistoria, transport och mat (#3263, 2026-12-11)
+
+Urvalen för himlen (#2641), miljöhistoria (#2658), transport och kommunikation (#2659) och mat och grödor (#2660) godkändes 2026-12-11. Ett kommando hämtar underlaget för alla fyra:
+
+```bash
+python3 tools/hamta_lokalt.py --namn teman-2 --teman 2 --push
+```
+
+Det blir 187 poster: fem frågor till Wikidata och Wikipedia-artiklarna i första varvet, sedan fler artiklar och högst två bilder per post i andra varvet. Räkna med ungefär en halvtimme. Avbryts den, kör samma kommando igen. Skriv sedan till Claude Code: "Grenen `inkommande/teman-2` finns".
 
 Skriptet väljer ingenting och skriver ingen data. Agenten öppnar källorna, jämför Wikidata och Wikipedia enligt källpolicyn och kontrollerar varje bilds licens och motiv själv innan något hamnar på globen. Sedan tar agenten bort mappen i sin pull request.
 
