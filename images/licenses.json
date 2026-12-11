@@ -2877,6 +2877,21 @@
       "source": null
     },
     {
+      "eventId": "columbus-manformorkelse-1504",
+      "eventTitle": "Columbus förutsäger en månförmörkelse på Jamaica",
+      "file": "images/events/columbus-manformorkelse-1504.webp",
+      "kind": "historisk",
+      "credit": "SockPuppetForTomruen at English Wikipedia / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-columbus-manformorkelse-1504",
+        "title": "Lunar eclipse chart close-1504Mar01 – SockPuppetForTomruen at English Wikipedia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lunar_eclipse_chart_close-1504Mar01.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "cook-gar-i-land-turanganui",
       "eventTitle": "Cook går i land vid Tūranganui-a-Kiwa",
       "file": "images/events/cook-gar-i-land-turanganui.webp",
@@ -4797,6 +4812,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Garima-Gospels-1.jpg",
         "license": "Public domain",
         "checked": "2026-12-03"
+      }
+    },
+    {
+      "eventId": "gaststjarnan-1054",
+      "eventTitle": "Gäststjärnan som blev Krabbnebulosan",
+      "file": "images/events/gaststjarnan-1054.webp",
+      "kind": "historisk",
+      "credit": "NASA , ESA , J. Hester and A. Loll (Arizona State University) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gaststjarnan-1054",
+        "title": "Crab Nebula – NASA , ESA , J. Hester and A. Loll (Arizona State University) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -9726,6 +9756,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Lake_Mungo%E2%80%99s_Geological_and_Archaeological_Treasures_(153686).jpg",
         "license": "Public domain",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "murchisonmeteoriten-faller",
+      "eventTitle": "Murchisonmeteoriten faller i Australien",
+      "file": "images/events/murchisonmeteoriten-faller.webp",
+      "kind": "historisk",
+      "credit": "United States Department of Energy / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-murchisonmeteoriten-faller",
+        "title": "Murchison-meteorite-ANL – United States Department of Energy (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Murchison-meteorite-ANL.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -16470,6 +16515,21 @@
       }
     },
     {
+      "eventId": "stora-kometen-1577-i-istanbul",
+      "eventTitle": "Den stora kometen 1577 iakttas i Konstantinopel",
+      "file": "images/events/stora-kometen-1577-i-istanbul.webp",
+      "kind": "historisk",
+      "credit": "Georgium Jacobum von Datschitz / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-stora-kometen-1577-i-istanbul",
+        "title": "Great comet 1577 – Georgium Jacobum von Datschitz (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Great_comet_1577.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "stora-mosken-i-djenne",
       "eventTitle": "Den första stora moskén i Djenné byggs",
       "file": "images/events/stora-mosken-i-djenne.webp",
@@ -17148,6 +17208,21 @@
       }
     },
     {
+      "eventId": "tenskwatawas-solformorkelse-1806",
+      "eventTitle": "Tenskwatawa förutsäger en solförmörkelse",
+      "file": "images/events/tenskwatawas-solformorkelse-1806.webp",
+      "kind": "historisk",
+      "credit": "Mabel Loomis Todd ; José Joaquín de Ferrer (illustration) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-tenskwatawas-solformorkelse-1806",
+        "title": "Solar eclipse 1806Jun16-Corona-Ferrer – Mabel Loomis Todd ; José Joaquín de Ferrer (illustration) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Solar_eclipse_1806Jun16-Corona-Ferrer.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "teotihuacan",
       "eventTitle": "Teotihuacan",
       "file": "images/events/teotihuacan.webp",
@@ -17748,6 +17823,21 @@
       }
     },
     {
+      "eventId": "tunguskaexplosionen",
+      "eventTitle": "Tunguskaexplosionen",
+      "file": "images/events/tunguskaexplosionen.webp",
+      "kind": "historisk",
+      "credit": "Leonid Kulik, the expedition to the Tunguska event / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-tunguskaexplosionen",
+        "title": "Tunguska Ereignis-1 – Leonid Kulik, the expedition to the Tunguska event (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tunguska_Ereignis-1.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "tupac-amaru-avrattas",
       "eventTitle": "Den siste inkan, Túpac Amaru, avrättas",
       "file": "images/events/tupac-amaru-avrattas.webp",
@@ -17790,6 +17880,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Inside_Pharaoh_Tutankhamun%27s_tomb,_18th_dynasty.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "tycho-brahe-ser-nya-stjarnan-1572",
+      "eventTitle": "Tycho Brahe ser en ny stjärna vid Herrevad",
+      "file": "images/events/tycho-brahe-ser-nya-stjarnan-1572.webp",
+      "kind": "historisk",
+      "credit": "NASA/CXC/Rutgers/J.Warren & J.Hughes et al. / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-tycho-brahe-ser-nya-stjarnan-1572",
+        "title": "Tycho-supernova-xray – NASA/CXC/Rutgers/J.Warren & J.Hughes et al. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tycho-supernova-xray.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
