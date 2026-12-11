@@ -1519,3 +1519,18 @@ Fem av tjugo händelser fick en bild (`meijikonstitutionen-1889`, `javamannen-hi
 | `regeringen-retirerar-till-taiwan` | Bara en modern karta och en målning av den serbiska reträtten 1915. |
 | `slaget-vid-chamdo-1950` | Bara en modern karta och ett foto från Lhasa 1938, inte från Chamdo 1950. |
 | `forsta-allmanna-valet-i-indien` | Valaffischfotot anges som uppladdarens eget verk trots okänd fotograf 1952, och det andra är ett foto från 2017 av en person som poserar. |
+
+
+## Europa 1051–1290, nya söksätt (#3124, 2026-12-11)
+
+Tretton av tjugo händelser fick en bild (`petjerskaklostret-i-kyiv`, `klostret-i-alcobaca`, `urnes-stavkyrka`, `vaxjo-stift-bildas`, `lapphyttan`, `riseberga-kloster`, `beginerna-i-flandern`, `saltgruvan-i-wieliczka`, `slaget-vid-lyndanise`, `montsegur-1244`, `staronova-synagogan`, `slaget-pa-marchfeld`, `varbergs-fastning`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sju nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `boris-och-glebs-kyrka-i-hrodna` | Den ena bilden visar församlingsbyggnader, inte kyrkan, och den andra är en annan Boris och Glebs kyrka i Navahrudak. |
+| `venderna-branner-kungahalla` | Bara ett nutida foto av en informationsskylt vid Ragnhildsholmen, en annan borg än Kungahälla. |
+| `normanderna-landstiger-pa-irland` | Bara nutida gatufoton från Kildare (en pub och en gata), inte Bannow Bay eller landstigningen. |
+| `julita-kloster` | Bara ett foto av den senare herrgården Julita gård; inget av klostret syns och det är osäkert vad bilden visar av klosterplatsen. |
+| `riga-grundas` | Bara nutida foton av Svarthuvudenas hus fasad och en staty av Barclay de Tolly, inget med Rigas grundande att göra. |
+| `kopparberget-i-falun-i-skrift` | Bara ett nutida foto av gruvmuseets byggnad med flaggor, inte gruvan eller Kopparberget. |
+| `judarna-fordrivs-ur-england` | Den ena bilden är ett japanskt påbud från 1587 (fel motiv) och den andra ett mynt av Edvard I som inte visar förvisningen. |
