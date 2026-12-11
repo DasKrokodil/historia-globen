@@ -1450,3 +1450,29 @@ Två av nitton händelser fick en bild (`anglo-zuluiska-kriget`, `slaget-vid-amb
 | `freden-i-addis-abeba-1896` | Bara nutida foton från Afrikanska unionen 2015 och 2017, inte från freden. |
 | `massakern-vid-monte-arruit` | Filsidan säger att fotot visar resterna efter slaget vid Annual, så platsen Monte Arruit är osäker. |
 | `digerdoden-i-egypten` | Bara ett gatufoto från Kairo omkring 1870, drygt 500 år efter pesten; det visar staden men inte händelsen. |
+
+
+## Afrika 1944–2011, nya söksätt (#3087, 2026-12-11)
+
+En av nitton händelser fick en bild (`slaget-om-alger`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De arton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `ancs-ungdomsforbund-grundas-1944` | Bara ett nutida foto av Chris Hani Baragwanath-sjukhuset i Soweto, en annan byggnad än händelsens. |
+| `brazzavillekonferensen-1944` | Bara brasilianska frimärken om Brasília och homeopati, fel motiv och för smala. |
+| `ethiopian-airlines-grundas-1945` | Bara ett foto av ett flygplan i Peking från 2025, inget från grundandet 1945. |
+| `algeriska-frihetskriget` | Bara ett collage av stillbilder gjort 2010. |
+| `afrikas-ar-1960` | Bara en modern karta över självständighetsdatum. |
+| `generalskuppen-1961` | Bara en karta över Alger från 1830. |
+| `enugu-faller-1967` | Bara nutida gatufoton från 2017 med människor, inget samband med Enugu 1967. |
+| `port-harcourt-1968` | Bara nutida foton från 2023 och 2024 av en höghusbyggnad och en solnedgång, inget från 1968. |
+| `torkan-i-sahel` | Bara en nederbördskarta för 1995–2006. |
+| `operation-tail-wind` | Bara en gravyr från 1850 av ett kulthus i Västafrika, fel plats och tid. |
+| `slaget-vid-kinesiska-farmen` | Bara en karta över operationen. |
+| `angolas-inbordeskrig` | Fotot av en kubansk stridsvagn har okänd fotograf och licensen PD-USGov-Military vilar bara på att det tryckts i en CIA-rapport, så licensen är osäker. |
+| `sowetoupproret` | Sam Nzimas foto är public domain bara i USA (PD-US-no notice); enligt filsidan upphör den sydafrikanska upphovsrätten först vid utgången av 2026. |
+| `svalten-i-etiopien-1983-1985` | Enda kandidaten, ett flygplan som släpper förnödenheter 1985, är bara 500 px bred. |
+| `afrikanska-unionen-bildas` | Bara en mudderpråm från 1911 och ett foto från BRICS-mötet i Durban 2013, fel motiv. |
+| `sydsudan-blir-sjalvstandigt` | Bara en topografisk karta. |
+| `mordet-pa-laurent-desire-kabila` | Bara ett officiellt porträtt av Kabila från 1998, där han poserar; det visar inte händelsen. |
+| `jom-kippurkriget` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |

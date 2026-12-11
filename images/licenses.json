@@ -12591,6 +12591,21 @@
       }
     },
     {
+      "eventId": "slaget-om-alger",
+      "eventTitle": "Slaget om Alger",
+      "file": "images/events/slaget-om-alger.webp",
+      "kind": "historisk",
+      "credit": "Saber68 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-slaget-om-alger",
+        "title": "Casbah-cache-Ali-lapointe – Saber68 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Casbah-cache-Ali-lapointe.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-om-guadalcanal",
       "eventTitle": "Slaget om Guadalcanal",
       "file": "images/events/slaget-om-guadalcanal.webp",
