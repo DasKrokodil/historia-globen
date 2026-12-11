@@ -138,6 +138,21 @@
       }
     },
     {
+      "eventId": "ajantagrottorna-1819",
+      "eventTitle": "En brittisk officer kommer till Ajantagrottorna",
+      "file": "images/events/ajantagrottorna-1819.webp",
+      "kind": "historisk",
+      "credit": "Arian Zwegers / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-ajantagrottorna-1819",
+        "title": "Ajanta, cave 9, chaitya-griha, with stupa (9842167554) – Arian Zwegers from Brussels, Belgium (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ajanta,_cave_9,_chaitya-griha,_with_stupa_(9842167554).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "akahoya-utbrottet-i-kikai",
       "eventTitle": "Akahoyautbrottet drabbar södra Kyushu",
       "file": "images/events/akahoya-utbrottet-i-kikai.webp",
@@ -2433,6 +2448,21 @@
       }
     },
     {
+      "eventId": "chor-minor-byggs-i-buchara",
+      "eventTitle": "Chor Minor byggs i Buchara",
+      "file": "images/events/chor-minor-byggs-i-buchara.webp",
+      "kind": "historisk",
+      "credit": "Dan Lundberg / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-chor-minor-byggs-i-buchara",
+        "title": "20140929 Uzbekistan 0528 Bukhara (16072474667) – Dan Lundberg (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:20140929_Uzbekistan_0528_Bukhara_(16072474667).jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "claudius-tunnel-vid-fucinosjon",
       "eventTitle": "Claudius tunnel ska sänka Fucinosjön",
       "file": "images/events/claudius-tunnel-vid-fucinosjon.webp",
@@ -2664,6 +2694,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Daisenryo_Kofun_zenkei-2.jpg",
         "license": "CC0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "dar-ul-funun-grundas",
+      "eventTitle": "Dar ul-Funun grundas i Teheran",
+      "file": "images/events/dar-ul-funun-grundas.webp",
+      "kind": "historisk",
+      "credit": "Sanaei Mehdi / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-dar-ul-funun-grundas",
+        "title": "Dar ul-Funun Courtyard 20120326-112041 – Sanaei Mehdi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Dar_ul-Funun_Courtyard_20120326-112041.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -5316,6 +5361,21 @@
       }
     },
     {
+      "eventId": "indian-museum-grundas",
+      "eventTitle": "Indian Museum grundas i Calcutta",
+      "file": "images/events/indian-museum-grundas.webp",
+      "kind": "historisk",
+      "credit": "Iamarnab369 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-indian-museum-grundas",
+        "title": "Indian Musium, Kolkata – Iamarnab369 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Indian_Musium,_Kolkata.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "indiens-sjalvstandighet",
       "eventTitle": "Indien blir självständigt",
       "file": "images/events/indiens-sjalvstandighet.webp",
@@ -7935,6 +7995,21 @@
       }
     },
     {
+      "eventId": "mayon-begraver-cagsawa-1814",
+      "eventTitle": "Mayon begraver staden Cagsawa",
+      "file": "images/events/mayon-begraver-cagsawa-1814.webp",
+      "kind": "historisk",
+      "credit": "Rauxilian / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-mayon-begraver-cagsawa-1814",
+        "title": "Cagsawa Church Ruins Daraga Albay – Rauxilian (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cagsawa_Church_Ruins_Daraga_Albay.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "megafaunan-forsvinner-i-amerika",
       "eventTitle": "Megafaunan försvinner i Amerika",
       "file": "images/events/megafaunan-forsvinner-i-amerika.webp",
@@ -8271,6 +8346,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mezquita_de_Córdoba_desde_el_aire_(Córdoba,_España).jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-07"
+      }
+    },
+    {
+      "eventId": "mouhot-besoker-angkor",
+      "eventTitle": "Henri Mouhot besöker Angkor",
+      "file": "images/events/mouhot-besoker-angkor.webp",
+      "kind": "historisk",
+      "credit": "Okänd gravör efter John Thomson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-mouhot-besoker-angkor",
+        "title": "Western facade of the Temple of Ongau Wat ILN0-1868-0201-0004 – ILN staff after Mr. J. Thomson of Bangkok (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Western_facade_of_the_Temple_of_Ongau_Wat_ILN0-1868-0201-0004.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -12093,6 +12183,21 @@
       }
     },
     {
+      "eventId": "schliemann-graver-i-hisarlik",
+      "eventTitle": "Schliemann gräver i Hisarlik, platsen för Troja",
+      "file": "images/events/schliemann-graver-i-hisarlik.webp",
+      "kind": "historisk",
+      "credit": "Jorge Láscar / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-schliemann-graver-i-hisarlik",
+        "title": "Troy archeological site (8708437345) – Jorge Láscar from Australia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Troy_archeological_site_(8708437345).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "sechin-bajo",
       "eventTitle": "Ett runt torg i Sechin Bajo",
       "file": "images/events/sechin-bajo.webp",
@@ -12315,6 +12420,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:WadiSuraSingleSwimmer.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "singaporefordraget-1819",
+      "eventTitle": "Singaporefördraget: det moderna Singapore grundas",
+      "file": "images/events/singaporefordraget-1819.webp",
+      "kind": "historisk",
+      "credit": "Stamford Raffles, Temenggong Abdul Rahman och sultan Hussein / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-singaporefordraget-1819",
+        "title": "1819 Singapore Treaty (signature page) - 1819年新加坡條約 (簽署頁) – Sir Raffles , Temenggong Abdul Rahman, Sultan Hussein (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1819_Singapore_Treaty_(signature_page)_-_1819%E5%B9%B4%E6%96%B0%E5%8A%A0%E5%9D%A1%E6%A2%9D%E7%B4%84_(%E7%B0%BD%E7%BD%B2%E9%A0%81).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {

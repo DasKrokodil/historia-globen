@@ -1476,3 +1476,23 @@ En av nitton händelser fick en bild (`slaget-om-alger`). Kandidaterna kom från
 | `sydsudan-blir-sjalvstandigt` | Bara en topografisk karta. |
 | `mordet-pa-laurent-desire-kabila` | Bara ett officiellt porträtt av Kabila från 1998, där han poserar; det visar inte händelsen. |
 | `jom-kippurkriget` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
+
+## Asien 1806–1871, nya söksätt (#3117, 2026-12-11)
+
+Åtta av tjugo händelser fick en bild (`chor-minor-byggs-i-buchara`, `indian-museum-grundas`, `mayon-begraver-cagsawa-1814`, `ajantagrottorna-1819`, `singaporefordraget-1819`, `dar-ul-funun-grundas`, `mouhot-besoker-angkor`, `schliemann-graver-i-hisarlik`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tolv nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `botaniska-tradgarden-i-bogor-1817` | Bara två växtplanscher ur trädgårdens bulletin från 1918, som visar enskilda växter och inte trädgården. |
+| `jordbavningen-i-aleppo-1822` | Bara nutida foton av citadellet i Aleppo (ett smalt panorama och ett av poserande män i dräkt), inget som visar jordbävningen. |
+| `den-stora-vagen-vid-kanagawa` | Bara en nutida affisch (remix med reklamtext) av träsnittet, inte själva verket. |
+| `assurbanipals-bibliotek-hittas` | Bara en bokteckning från 1905 av en relief från Kuyunjik med ett fälttåg, inte biblioteket eller kilskriftstavlorna; för osäkert som motiv. |
+| `forsta-passagerartaget-i-indien` | Bara ett nutida foto av ett tempel vid en annan järnvägsstation, fel motiv. |
+| `semjonov-utforskar-tian-shan-1856` | Bara sovjetiska minnesbrevkort med frimärke från 1977. |
+| `donghak-grundas-1860` | Bara en nutida staty av Choe Je-u (minnesmonument) och ett foto av cheondoismens tempel i Seoul, en annan byggnad och plats. |
+| `forsta-cricketmatchen-i-japan-1863` | Kandidaterna visar fjärilar och en folkmassa ur gamla böcker, inget med cricketmatchen eller Yokohama att göra. |
+| `gia-dinh-bao-1865` | Bara andra och senare vietnamesiska tidningar (1926 och 1931), inte Gia Định báo. |
+| `syrian-protestant-college-oppnar-1866` | Bara växtplanscher ur en flora från 1896, fel motiv. |
+| `forsta-teodlingen-pa-ceylon-1867` | Bara ett nutida foto av en teplantage i Sri Lanka där filsidan inte säger att det är Loolecondera. |
+| `afghanistans-forsta-frimarken-1871` | Bara afghanska frimärken från 1965 och 1974, inte de första från 1871. |
