@@ -1350,6 +1350,21 @@
       }
     },
     {
+      "eventId": "beginerna-i-flandern",
+      "eventTitle": "Beginerna och beginhoven",
+      "file": "images/events/beginerna-i-flandern.webp",
+      "kind": "historisk",
+      "credit": "Nervafilip / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-beginerna-i-flandern",
+        "title": "Beguinage OLV Ter Hoyen – Nervafilip (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Beguinage_OLV_Ter_Hoyen.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "behring-kitasato-antitoxin-1890",
       "eventTitle": "Behring och Kitasato tar fram antitoxiner mot difteri och stelkramp",
       "file": "images/events/behring-kitasato-antitoxin-1890.webp",
@@ -6804,6 +6819,21 @@
       }
     },
     {
+      "eventId": "klostret-i-alcobaca",
+      "eventTitle": "Cistercienserna i Alcobaça",
+      "file": "images/events/klostret-i-alcobaca.webp",
+      "kind": "historisk",
+      "credit": "Daniel Villafruela / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-klostret-i-alcobaca",
+        "title": "Alcobaça-Monsteiro de Santa Maria-Refeitório-Pulpito-20140915 – Daniel VILLAFRUELA . (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Alcoba%C3%A7a-Monsteiro_de_Santa_Maria-Refeit%C3%B3rio-Pulpito-20140915.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "koch-tuberkelbakterien",
       "eventTitle": "Koch presenterar tuberkelbakterien",
       "file": "images/events/koch-tuberkelbakterien.webp",
@@ -7575,6 +7605,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:PortVilaLapita.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-09"
+      }
+    },
+    {
+      "eventId": "lapphyttan",
+      "eventTitle": "Masugnen vid Lapphyttan",
+      "file": "images/events/lapphyttan.webp",
+      "kind": "historisk",
+      "credit": "Dependability / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-lapphyttan",
+        "title": "Nya Lapphyttan blast furnace – Dependability (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nya_Lapphyttan_blast_furnace.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8676,6 +8721,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ozone_Hole%2C_1987_%2850700749751%29.jpg",
         "license": "Public domain",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "montsegur-1244",
+      "eventTitle": "Katarernas sista fäste Montségur faller",
+      "file": "images/events/montsegur-1244.webp",
+      "kind": "historisk",
+      "credit": "Émile Bayard / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-montsegur-1244",
+        "title": "Heretics of Montsegur, 1244 (É. Bayard) – Émile Bayard (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Heretics_of_Montsegur,_1244_(%C3%89._Bayard).png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11679,6 +11739,21 @@
       }
     },
     {
+      "eventId": "petjerskaklostret-i-kyiv",
+      "eventTitle": "Petjerskaklostret i Kyiv",
+      "file": "images/events/petjerskaklostret-i-kyiv.webp",
+      "kind": "historisk",
+      "credit": "KyivMax / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-petjerskaklostret-i-kyiv",
+        "title": "Києво-Печерська Лавра в ранковому тумані – KyivMax (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%94%D0%B2%D0%BE-%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D1%8C%D0%BA%D0%B0_%D0%9B%D0%B0%D0%B2%D1%80%D0%B0_%D0%B2_%D1%80%D0%B0%D0%BD%D0%BA%D0%BE%D0%B2%D0%BE%D0%BC%D1%83_%D1%82%D1%83%D0%BC%D0%B0%D0%BD%D1%96.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "piilani-enar-maui",
       "eventTitle": "Piʻilani enar Maui",
       "file": "images/events/piilani-enar-maui.webp",
@@ -12288,6 +12363,21 @@
       }
     },
     {
+      "eventId": "riseberga-kloster",
+      "eventTitle": "Riseberga kloster",
+      "file": "images/events/riseberga-kloster.webp",
+      "kind": "historisk",
+      "credit": "AleWi / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-riseberga-kloster",
+        "title": "Riseberga Abbey - 20241012 - 13 – AleWi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Riseberga_Abbey_-_20241012_-_13.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "rivoniarattegangen",
       "eventTitle": "Rivoniarättegången mot Mandela",
       "file": "images/events/rivoniarattegangen.webp",
@@ -12540,6 +12630,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:A-Hallstatt-salzw-eingang-stollen.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "saltgruvan-i-wieliczka",
+      "eventTitle": "Saltgruvan i Wieliczka",
+      "file": "images/events/saltgruvan-i-wieliczka.webp",
+      "kind": "historisk",
+      "credit": "C messier / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-saltgruvan-i-wieliczka",
+        "title": "Αλατωρυχεία Βιελίτσκα 5021 – C messier (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%CE%91%CE%BB%CE%B1%CF%84%CF%89%CF%81%CF%85%CF%87%CE%B5%CE%AF%CE%B1_%CE%92%CE%B9%CE%B5%CE%BB%CE%AF%CF%84%CF%83%CE%BA%CE%B1_5021.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -13311,6 +13416,21 @@
       }
     },
     {
+      "eventId": "slaget-pa-marchfeld",
+      "eventTitle": "Slaget på Marchfeld",
+      "file": "images/events/slaget-pa-marchfeld.webp",
+      "kind": "historisk",
+      "credit": "Jörg Breu den yngre / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-pa-marchfeld",
+        "title": "Battle on the Marchfeld (Ehrenspiegel des Hauses Österreich, 1555) – Jörg Breu the Younger (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Battle_on_the_Marchfeld_(Ehrenspiegel_des_Hauses_%C3%96sterreich,_1555).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-adwa",
       "eventTitle": "Etiopien besegrar Italien vid Adwa",
       "file": "images/events/slaget-vid-adwa.webp",
@@ -13962,6 +14082,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Gustav_II_Adolph_of_Sweden_dies_1632_by_Carl_Wahlbom_1855.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "slaget-vid-lyndanise",
+      "eventTitle": "Slaget vid Lyndanise",
+      "file": "images/events/slaget-vid-lyndanise.webp",
+      "kind": "historisk",
+      "credit": "Christian August Lorentzen / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-slaget-vid-lyndanise",
+        "title": "Danmarks flag 1219 Lorentzen – Christian August Lorentzen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Danmarks_flag_1219_Lorentzen.jpg",
+        "license": "CC0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14952,6 +15087,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Star_wars_cinema_1977.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "staronova-synagogan",
+      "eventTitle": "Staronova synagogan i Prag",
+      "file": "images/events/staronova-synagogan.webp",
+      "kind": "historisk",
+      "credit": "Jerzy Strzelecki / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-staronova-synagogan",
+        "title": "Old New Synagogue 01(js) – Jerzy Strzelecki (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Old_New_Synagogue_01(js).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -16482,6 +16632,21 @@
       }
     },
     {
+      "eventId": "urnes-stavkyrka",
+      "eventTitle": "Urnes stavkyrka byggs",
+      "file": "images/events/urnes-stavkyrka.webp",
+      "kind": "historisk",
+      "credit": "Superbass / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-urnes-stavkyrka",
+        "title": "2023-07-04-Stabkirche Urnes-6781 – Superbass (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:2023-07-04-Stabkirche_Urnes-6781.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "usa-gar-in-i-forsta-varldskriget",
       "eventTitle": "USA går in i kriget",
       "file": "images/events/usa-gar-in-i-forsta-varldskriget.webp",
@@ -16602,6 +16767,21 @@
       }
     },
     {
+      "eventId": "varbergs-fastning",
+      "eventTitle": "Borgen i Varberg byggs",
+      "file": "images/events/varbergs-fastning.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf, vykort från Almquist & Cöster / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-varbergs-fastning",
+        "title": "Varberg Fortress, Halland, Sweden (10974928675) – Swedish National Heritage Board from Sweden (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Varberg_Fortress,_Halland,_Sweden_(10974928675).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "varldsungdomsdagen-i-sydney-2008",
       "eventTitle": "Världsungdomsdagen i Sydney",
       "file": "images/events/varldsungdomsdagen-i-sydney-2008.webp",
@@ -16674,6 +16854,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Barbegal_aqueduct_01.jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "vaxjo-stift-bildas",
+      "eventTitle": "Växjö blir biskopssäte",
+      "file": "images/events/vaxjo-stift-bildas.webp",
+      "kind": "historisk",
+      "credit": "Clemensfranz / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-vaxjo-stift-bildas",
+        "title": "Växjö Domkirche Frontansicht – Clemensfranz (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:V%C3%A4xj%C3%B6_Domkirche_Frontansicht.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {

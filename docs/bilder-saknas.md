@@ -1606,3 +1606,18 @@ Kandidaterna hämtades hemifrån (`inkommande/kandidater-amerika`; `inkommande/k
 | `humaita-faller-1868` | Bara en nutida schematisk karta. |
 | `slaget-vid-acosta-nu` | Kandidaten är Pedro Américos målning ”Slaget vid Campo Grande” (1871, public domain). Att Campo Grande är samma slag som Acosta Ñu står inte i händelsens text eller på filsidan, och Wikipedia och Wikidata svarade 429 när det skulle kontrolleras. Kan tas i en senare omgång. |
 | `finlay-gula-febern` | Ett brev från Walter Reed, inte Finlay. |
+
+
+## Europa 1051–1290, nya söksätt (#3124, 2026-12-11)
+
+Tretton av tjugo händelser fick en bild (`petjerskaklostret-i-kyiv`, `klostret-i-alcobaca`, `urnes-stavkyrka`, `vaxjo-stift-bildas`, `lapphyttan`, `riseberga-kloster`, `beginerna-i-flandern`, `saltgruvan-i-wieliczka`, `slaget-vid-lyndanise`, `montsegur-1244`, `staronova-synagogan`, `slaget-pa-marchfeld`, `varbergs-fastning`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sju nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `boris-och-glebs-kyrka-i-hrodna` | Den ena bilden visar församlingsbyggnader, inte kyrkan, och den andra är en annan Boris och Glebs kyrka i Navahrudak. |
+| `venderna-branner-kungahalla` | Bara ett nutida foto av en informationsskylt vid Ragnhildsholmen, en annan borg än Kungahälla. |
+| `normanderna-landstiger-pa-irland` | Bara nutida gatufoton från Kildare (en pub och en gata), inte Bannow Bay eller landstigningen. |
+| `julita-kloster` | Bara ett foto av den senare herrgården Julita gård; inget av klostret syns och det är osäkert vad bilden visar av klosterplatsen. |
+| `riga-grundas` | Bara nutida foton av Svarthuvudenas hus fasad och en staty av Barclay de Tolly, inget med Rigas grundande att göra. |
+| `kopparberget-i-falun-i-skrift` | Bara ett nutida foto av gruvmuseets byggnad med flaggor, inte gruvan eller Kopparberget. |
+| `judarna-fordrivs-ur-england` | Den ena bilden är ett japanskt påbud från 1587 (fel motiv) och den andra ett mynt av Edvard I som inte visar förvisningen. |
