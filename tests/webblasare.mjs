@@ -1731,6 +1731,70 @@ async function run(browser, vp) {
     } finally { await fresh.close(); }
   });
 
+  // #3415 (U-30): Börja om under Mer nollställer år, zoom, paneler och kort, med en Tillbaka-rad (jump-back, #997). I en tur eller lektion
+  // (låst reglage) görs ingenting och besked-raden säger varför. Egen sida; startåret och startkameran läses ur appens egna källor.
+  await check('Börja om under Mer: år, zoom, paneler och kort nollställs, och Tillbaka går att trycka (#3415)', async () => {
+    const fresh = await context.newPage();
+    try {
+      await fresh.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring */ } });
+      await fresh.goto(`${BASE}#y=1325&l=events,funfacts`);
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const home = await fresh.evaluate(async () => {
+        const { startView, WIDE_QUERY } = await import('./js/start-view.js');
+        const views = await (await fetch('data/vyer.json')).json();
+        return { year: views.startYear, cam: startView({ wide: matchMedia(WIDE_QUERY).matches }) };
+      });
+      const restart = async () => {
+        if (await fresh.isHidden('#btn-restart') && await fresh.isVisible('#more-toggle')) await fresh.click('#more-toggle');
+        if (await fresh.isHidden('#btn-restart') && await fresh.isVisible('#btn-more')) await fresh.click('#btn-more');
+        await fresh.click('#btn-restart');
+      };
+      const label = (await fresh.textContent('#btn-restart')).trim();
+      if (label !== 'Börja om') throw new Error(`knappen heter "${label}"`);
+      // Öppna Samtidigt och ett kort, flytta året och zooma in
+      if (await fresh.locator('#panel.open').count() === 0) await fresh.click('#btn-panel');
+      await fresh.waitForSelector('#event-list .event-btn', { timeout: T.step });
+      await fresh.locator('#event-list .event-btn').first().click();
+      await fresh.waitForSelector('#detail', { state: 'visible', timeout: T.step });
+      await fresh.evaluate(() => { location.hash = '#y=1889&c=10,20,2.5&l=events,funfacts'; });
+      await fresh.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1889', null, { timeout: T.step });
+      await fresh.waitForFunction(() => /c=10,20,2\.5/.test(location.hash), null, { timeout: T.step }).catch(() => {}); // kameran skrivs om i adressen efter en stund
+      await restart();
+      await fresh.waitForFunction(y => document.getElementById('year-big').textContent.trim() === String(y), home.year, { timeout: T.step });
+      if (!(await fresh.isHidden('#detail'))) throw new Error('kortet låg kvar efter Börja om');
+      if (await fresh.locator('#panel.open').count()) throw new Error('Samtidigt-listan låg kvar öppen efter Börja om');
+      if (await fresh.isVisible('#more-menu') && await fresh.isVisible('#extra-menu')) throw new Error('Mer-menyn låg kvar öppen');
+      // Kameran: tillbaka till startbilden (adressen följer kameran, c=lat,lon,zoom)
+      await fresh.waitForFunction(({ lat, lon, zoom }) => {
+        const m = /[#&]c=([-\d.]+),([-\d.]+),([-\d.]+)/.exec(location.hash);
+        return !!m && Math.abs(Number(m[1]) - lat) < 1 && Math.abs(Number(m[2]) - lon) < 1 && Math.abs(Number(m[3]) - zoom) < 0.06;
+      }, home.cam, { timeout: T.step }).catch(async () => { throw new Error(`kameran gick inte tillbaka till ${JSON.stringify(home.cam)}: ${await fresh.evaluate(() => location.hash)}`); });
+      // Tillbaka-raden: "Från 1889 · Tillbaka" återställer året
+      await fresh.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
+      const row = (await fresh.textContent('#jump-back')).replace(/\s+/g, ' ').trim();
+      if (!/^Från 1889\s*·\s*Tillbaka$/.test(row)) throw new Error(`raden säger "${row}"`);
+      await fresh.click('#jump-back-button');
+      await fresh.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1889', null, { timeout: T.step });
+      // Redan på startåret: Börja om stänger det som är öppet men erbjuder ingen Tillbaka-rad
+      await restart();
+      await fresh.waitForFunction(y => document.getElementById('year-big').textContent.trim() === String(y), home.year, { timeout: T.step });
+      await restart();
+      if (await fresh.isVisible('#jump-back')) throw new Error('Tillbaka-raden visas fast året redan stod på startåret');
+      if (await fresh.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+      // I en tur är reglaget låst: ingenting nollställs och besked-raden säger varför
+      await fresh.evaluate(() => { location.hash = '#t=forsta-varldskriget'; });
+      await fresh.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      const inTour = await fresh.evaluate(() => document.getElementById('year-big').textContent.trim());
+      await restart();
+      await fresh.waitForSelector('#link-notice-card', { state: 'visible', timeout: T.step });
+      const said = (await fresh.textContent('#link-notice-text')).trim();
+      if (said !== 'Avsluta turen eller lektionen först, så kan du börja om.') throw new Error(`beskedet i en tur säger "${said}"`);
+      if ((await fresh.textContent('#year-big')).trim() !== inTour) throw new Error('Börja om ändrade året i en tur');
+      if (!(await fresh.isVisible('#tour-card'))) throw new Error('Börja om stängde turen');
+      return `år 1889 → ${home.year}, kort, lista och kamera nollställda, "${row}" visas, ingen rad på startåret, och beskedet "${said}" i en tur`;
+    } finally { await fresh.close(); }
+  });
+
   // Samtidighetsjakten (#741): starta från Mer, lägg händelser i jakten från faktarutan, samma världsdel ger besked,
   // tre världsdelar ger frågan och källorna, uppdraget står i adressen, Escape avslutar och fokus kommer tillbaka
   await check('Samtidighetsjakten räknar världsdelar och år ur datan (#741)', async () => {

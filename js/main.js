@@ -50,6 +50,7 @@ import { createRegion } from './controllers/region.js';
 import { createGround } from './controllers/ground.js';
 import { createAddress } from './controllers/address.js';
 import { createJumpBack } from './controllers/jump-back.js';
+import { createRestart } from './controllers/restart.js';
 import { createLinkNotice } from './controllers/link-notice.js';
 import { createPresentation } from './controllers/presentation.js';
 import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView, saveView } from './start-view.js';
@@ -805,6 +806,7 @@ async function start() {
   };
   panel.onReport = report;
   routePop.onReport = report;
+  const homeYear = views?.startYear ?? timeline.year; // Börja om (#3415) går hit
   timeline.init(takeReturnYear() ?? views?.startYear ?? timeline.year); // året finns kvar efter byte av språk; startåret står i data/vyer.json (#2559)
   // Språkväljaren i översta raden (#1167). Adressen skapas längre ned; beforeReload anropas först vid byte.
   const langPicker = setupLangPicker({
@@ -833,6 +835,7 @@ async function start() {
     onTask: () => $('track').focus({ preventScroll: true }),
     fallbackFocus: () => $('btn-more'),
   });
+  createRestart(app, { jumpBack, startYear: homeYear }); // Börja om under Mer (#3415)
   const introButton = $('btn-intro');
   introButton.hidden = !intro.ready;
   introButton.textContent = introData?.labels?.start ? t(introData.labels.start) : introButton.textContent;
