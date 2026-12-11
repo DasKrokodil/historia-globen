@@ -984,7 +984,7 @@ body {
 .ff-reserve-top { display: flex; align-items: center; gap: 6px; }
 .ff-pic .ff-reserve-icon { width: 30px; height: 30px; object-fit: contain; background: none; opacity: .88; }
 .ff-reserve-year { font: 600 13px/1 var(--f-mono); color: var(--card-ink); }
-.ff-reserve-category { font: 600 9px/1 var(--f-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--card-ink); opacity: .8; }
+.ff-reserve-category { font: 600 12px/1 var(--f-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--card-ink); opacity: .8; }
 .ff-pic.ff-reserve .ff-cap { position: static; align-items: center; gap: 4px; padding: 0; background: none; }
 .ff-pic.ff-reserve .ff-name { align-self: center; text-align: center; color: var(--card-ink); text-shadow: none; font-family: var(--f-display); font-size: 14px; }
 .ff-symbol.ff-pic { height: 96px; }
