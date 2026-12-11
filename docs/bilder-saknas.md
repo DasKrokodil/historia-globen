@@ -2066,3 +2066,25 @@ Tre av nitton händelser fick en bild (`slaget-vid-quingua`, `svalten-i-bengalen
 | `nanjingmassakern` | Den enda fria bilden visar döda kroppar; för drastisk för en glob som också används av elever. |
 | `operation-yoav` | Fotot är fritt i Israel (PD-Israel) men skyddat i USA (URAA); lämnas tills en människa bedömt det, som tidigare. |
 | `operation-uvda` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
+
+## Amerika 1900–2022, nya söksätt (#3090, 2026-12-11)
+
+Fyra av arton händelser fick en bild (`slaget-vid-palonegro`, `mont-pelee-1902`, `bingham-vid-machu-picchu`, `vandringsduvan-dor-ut`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `mexikanska-revolutionen` | Bara en modern karta från 2010. |
+| `decena-tragica` | Fotot från 1913 är taget ur en skolbok och har bara en GFDL-licens från uppladdaren (migrerad till CC BY-SA), som inte kan ha rätt att licensiera det; licensen är oklar. |
+| `slaget-vid-zacatecas-1914` | Målningen är från 1965 av Ángel Boliver (död 1993) och fortfarande upphovsrättsskyddad; uppladdarens egen CC BY-SA gäller bara fotot av den. |
+| `slaget-vid-celaya` | Mexikanskt foto från 1915 med okänd fotograf och bara mallen PD-old; i Mexiko gäller 100 år efter upphovspersonens död, så licensen i ursprungslandet är osäker. |
+| `ostgronlandsmalet` | Bara Lindberghs flygplan på museum och en kokkastrull från hans flygningar, inget som visar Östgrönlandsmålet. |
+| `gabriela-mistral-nobelpris-1945` | Porträttet har tillåten licens (PD-Sweden-photo) men filen är bara 280 px bred, för smal. |
+| `gronland-upphor-vara-koloni` | Bara en allmän grönländsk byscen ur en bok från 1911, drygt 40 år före händelsen och utan koppling till grundlagen 1953. |
+| `cites-washingtonkonventionen` | Bara ett nutida foto av ett leopardskinn med en otydlig stämpel och en italiensk förklaringsskylt om kaviaretiketter, ingenting från avtalet 1973. |
+| `operation-condor` | Bara en modern karta. |
+| `gronland-lamnar-eg` | Bara en modern animerad karta över EU:s utvidgningar. |
+| `klimatkonventionen-rio-1992` | Bara ett nutida foto från 2014 av sekretariatets kontorshus i Bonn, inte Rio 1992. |
+| `obama-valjs-till-president` | Bara en gruppbild av anställda som skålar dagen efter valet och ett foto av Obama och Trump från 2016, inget från valet eller segertalet. |
+| `os-i-rio-2016` | Bara ett foto från 2009 av politiker som poserar med kandidaturflaggan i Genève, inte från spelen. |
+| `fn-resolution-es-11-1` | Bara en modern karta över omröstningen. |

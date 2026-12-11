@@ -2040,6 +2040,21 @@
       }
     },
     {
+      "eventId": "bingham-vid-machu-picchu",
+      "eventTitle": "Hiram Bingham kommer till Machu Picchu",
+      "file": "images/events/bingham-vid-machu-picchu.webp",
+      "kind": "historisk",
+      "credit": "Jorge Láscar / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-bingham-vid-machu-picchu",
+        "title": "Lascar Machu Picchu (4548080603) – Jorge Láscar from Australia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lascar_Machu_Picchu_(4548080603).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "bjorkebaten",
       "eventTitle": "Björkebåten",
       "file": "images/events/bjorkebaten.webp",
@@ -10539,6 +10554,21 @@
       }
     },
     {
+      "eventId": "mont-pelee-1902",
+      "eventTitle": "Mont Pelée förstör Saint-Pierre",
+      "file": "images/events/mont-pelee-1902.webp",
+      "kind": "historisk",
+      "credit": "George Varian / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-mont-pelee-1902",
+        "title": "The National geographic magazine (1902) (14595295848) – Internet Archive Book Images (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_National_geographic_magazine_(1902)_(14595295848).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "monte-alban-grundas",
       "eventTitle": "Monte Albán grundas",
       "file": "images/events/monte-alban-grundas.webp",
@@ -16869,6 +16899,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-palonegro",
+      "eventTitle": "Slaget vid Palonegro",
+      "file": "images/events/slaget-vid-palonegro.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-palonegro",
+        "title": "Visperas batalla palonegro (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Visperas_batalla_palonegro.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-pichincha",
       "eventTitle": "Slaget vid Pichincha",
       "file": "images/events/slaget-vid-pichincha.webp",
@@ -19913,6 +19958,21 @@
         "title": "Whale Vertebrae with Imbedded Harpoon Mark – 오모군 (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Whale_Vertebrae_with_Imbedded_Harpoon_Mark.jpg",
         "license": "CC BY 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "vandringsduvan-dor-ut",
+      "eventTitle": "Martha, den sista vandringsduvan, dör",
+      "file": "images/events/vandringsduvan-dor-ut.webp",
+      "kind": "historisk",
+      "credit": "Enno Meyer / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-vandringsduvan-dor-ut",
+        "title": "Martha last passenger pigeon 1912 – Enno Meyer (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Martha_last_passenger_pigeon_1912.jpg",
+        "license": "Public domain",
         "checked": "2026-12-11"
       }
     },
