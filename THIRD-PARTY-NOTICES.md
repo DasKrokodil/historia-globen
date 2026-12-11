@@ -64,6 +64,12 @@ Platskortens flaggor och vapen (`emblems` i `data/platser.json`, filerna i `img/
 | `blekinge-arms.svg` | Blekinges landskapsvapen | Lokal_Profil | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), [filsidan](https://commons.wikimedia.org/wiki/File:Blekinge_vapen.svg); märkt insignia. Ändring: viewBox tillagd så att bilden skalas |
 | `bohuslan-arms.svg` | Bohusläns landskapsvapen | Lokal_Profil | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), [filsidan](https://commons.wikimedia.org/wiki/File:Bohusl%C3%A4n_vapen.svg); märkt insignia. Ändring: viewBox tillagd så att bilden skalas |
 | `oland-arms.svg` | Ölands landskapsvapen | Lokal_Profil | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), [filsidan](https://commons.wikimedia.org/wiki/File:%C3%96land_vapen.svg); märkt insignia. Ändring: viewBox tillagd så att bilden skalas |
+| `ghana-arms.svg` | Ghanas riksvapen | Sodacan | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) eller public domain (PD-GHAGov), [filsidan](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ghana.svg); märkt insignia. Ändring: `viewBox` tillagd så att bilden skalas |
+| `niger-arms.svg` | Nigers riksvapen | Pbroks13 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [filsidan](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Niger.svg); märkt insignia. Ingen ändring |
+| `mauretanien-arms.svg` | Mauretaniens nationella sigill | Jelloud Najem | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) eller public domain (PD-Mauritania), [filsidan](https://commons.wikimedia.org/wiki/File:National_Seal_of_Mauritania.svg); märkt insignia. Ingen ändring |
+| `senegal-arms.svg` | Senegals riksvapen | Senegals regering | Public domain (PD-Senegal), [filsidan](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Senegal_(official_version).svg); märkt insignia. Ingen ändring |
+| `kamerun-arms.svg` | Kameruns riksvapen | Connormah | Public domain (PD-Cameroon), [filsidan](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Cameroon.svg); märkt insignia. Ingen ändring |
+| `tchad-arms.svg` | Tchads riksvapen | Milenioscuro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [filsidan](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Chad.svg); märkt insignia. Ändring: `viewBox` tillagd så att bilden skalas |
 
 ## Bilder
 

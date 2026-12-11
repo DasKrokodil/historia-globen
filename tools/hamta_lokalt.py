@@ -38,6 +38,14 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  (wikipedia-id-*.json), och Wikidata ger varje kandidats etikett, beskrivning, typ och år
                  (wikidata-kandidater-*.json). Kandidaternas huvudstäder och artiklar hämtas som för andra riken;
                  agenten avgör vilken kandidat som är riket
+  --huvudstader-sedan ID,ID eller FIL eller kvar
+                 sedan när staden är huvudstad (#3359, del av #3074), för stater vars källor bara anger dagens huvudstad.
+                 kvar tar de moderna stater (modernState) som ännu saknar huvudstad. Stater utan Wikidata-källa får först
+                 kandidater som för --huvudstader. En SPARQL-fråga per 20 stater ger alla städer som har varit statens eller
+                 föregångarens (P1365, P155) huvudstad: P36 med alla ranger och städer med P1376, med start- och sluttid,
+                 läge, namn på fem språk och engelsk artikel (wikidata-huvudstader-sedan-*.json). Sedan hämtas hela artikeln
+                 om varje sådan stad (wikipedia-hel__*.json), där det oftast står när staden blev huvudstad. Agenten
+                 sammanställer med tools/huvudstader_lokalt.py; verktyget väljer ingen huvudstad och inget år
   --teman [FIL … | N]
                  de godkända temaurvalen. Omgång 1 (beslut 2026-12-10): byggnadsverk #2646, utbildning #2648, teknik och
                  medicin #2663, politik #2649, kulturpaketet #2651, krigare #2655 och personerna #2643. Omgång 2 (#3263,
@@ -77,6 +85,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
     python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
+    python3 tools/hamta_lokalt.py --namn huvudstader-sedan --huvudstader-sedan kvar --push
     python3 tools/hamta_lokalt.py --namn teman-1 --teman 1 --push
     python3 tools/hamta_lokalt.py --namn teman-2 --teman 2 --push
     python3 tools/hamta_lokalt.py --namn lander-1 --lander kvar --regioner --push
@@ -647,6 +656,119 @@ def skriv_manifest(mapp, riken, idag=None):
          'kandidatFiler': [f + '.json' for f, _ in kandidat_bitar(riken)],
          'riken': [dict(r, wikipediaFiler=[wikipedia_filnamn(t) + '.json' for t in r['wikipedia']]) for r in riken]}
     (Path(mapp) / MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+
+# ---------------------------------------------------------------- huvudstäder: sedan när (#3359)
+SEDAN_FIL = 'wikidata-huvudstader-sedan'
+SEDAN_MANIFEST = 'huvudstader-sedan.json'
+SEDAN_BIT = 20           # så många stater (eller kandidater) per SPARQL-fråga; frågan har fyra delar och blir annars lång
+SEDAN_HEL = 'wikipedia-hel__'
+
+
+def sedan_rikesid(rot=None):
+    """--huvudstader-sedan kvar: de moderna stater (modernState) som ännu saknar huvudstad, i filens ordning. Deras källor anger
+    bara dagens huvudstad, och perioden på kartan kan börja innan staden blev huvudstad (#3359)."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    grupper = {g['id']: g for g in json.loads((rot / 'data' / 'empires' / 'index.json').read_text(encoding='utf-8'))['groups']}
+    return [i for i in kvar_rikesid(rot) if grupper[i].get('modernState')]
+
+
+def las_sedan_id(varden, rot=None):
+    """Statens id ur --huvudstader-sedan: som las_rikesid, men ordet kvar tar de moderna stater som saknar huvudstad."""
+    ids = []
+    for v in varden:
+        for i in (sedan_rikesid(rot) if v.strip() == KVAR else las_rikesid([v], rot)):
+            if i not in ids:
+                ids.append(i)
+    return ids
+
+
+def sedan_qids(riken):
+    """Statens eget Wikidata-id, eller alla kandidaters (#3303) när staten saknar wd-källa."""
+    ut = []
+    for r in riken:
+        for q in [r['qid']] if r['qid'] else [k['qid'] for k in r.get('kandidater', [])]:
+            if q not in ut:
+                ut.append(q)
+    return ut
+
+
+def sedan_fraga(qids):
+    """En fråga om alla städer som har varit statens huvudstad, med år: statens huvudstad (P36, alla ranger), städer som är
+    huvudstad i (P1376) staten, och samma två för föregångarna (ersatte P1365, föregås av P155). via säger vilken väg raden kom,
+    fore vilken föregångare. Städernas läge, namn på fem språk och engelska artikel följer med."""
+    varden = ' '.join(f'wd:{q}' for q in qids)
+    namn = ' '.join(f'OPTIONAL {{ ?stad rdfs:label ?{l} FILTER(LANG(?{l}) = "{l}") }}' for l in SPRAK)
+    # Rang och år hör till varje gren: står ?st wikibase:rank efter UNION börjar Wikidata med alla uttalanden och frågan
+    # avbryts efter 60 sekunder (500/502/tidsgräns, som i första hämtningen 2026-12-11)
+    st = '?st wikibase:rank ?rang. OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?slut }'
+    return (f'SELECT ?land ?via ?fore ?stad ?rang ?start ?slut ?koord ?artikel {" ".join("?" + l for l in SPRAK)} WHERE {{ '
+            f'VALUES ?land {{ {varden} }} '
+            f'{{ ?land p:P36 ?st. ?st ps:P36 ?stad. {st} BIND("P36" AS ?via) }} '
+            f'UNION {{ ?stad p:P1376 ?st. ?st ps:P1376 ?land. {st} BIND("P1376" AS ?via) }} '
+            f'UNION {{ ?land wdt:P1365|wdt:P155 ?fore. ?fore p:P36 ?st. ?st ps:P36 ?stad. {st} BIND("fore-P36" AS ?via) }} '
+            f'UNION {{ ?land wdt:P1365|wdt:P155 ?fore. ?stad p:P1376 ?st. ?st ps:P1376 ?fore. {st} BIND("fore-P1376" AS ?via) }} '
+            'OPTIONAL { ?stad wdt:P625 ?koord } '
+            f'OPTIONAL {{ ?artikel schema:about ?stad; schema:isPartOf <https://en.wikipedia.org/> }} {namn} }}')
+
+
+def sedan_bitar(riken):
+    q = sedan_qids(riken)
+    bitar = [q[i:i + SEDAN_BIT] for i in range(0, len(q), SEDAN_BIT)]
+    return [(f'{SEDAN_FIL}-{n}', b) for n, b in enumerate(bitar, 1)]
+
+
+def sedan_poster(riken):
+    """Första varvet med kända Wikidata-id: SPARQL-frågorna och inledningen (faktarutan) för statens Wikipedia-artiklar."""
+    poster = [{'ref': WIKIDATA_SPARQL + '?format=json&query=' + urllib.parse.quote(sedan_fraga(b)), 'id': None, 'passa': False,
+               'filnamn': f, 'typ': 'json'} for f, b in sedan_bitar(riken)]
+    sedda = set()
+    for r in riken:
+        for t in r['wikipedia']:
+            if t not in sedda:
+                sedda.add(t)
+                poster.append({'ref': wikipedia_url(t), 'id': r['id'], 'passa': False, 'filnamn': wikipedia_filnamn(t), 'typ': 'json'})
+    return poster
+
+
+def hel_artikel_url(titel):
+    """Hela artikeln som wikitext (inte bara inledningen): när staden blev huvudstad står oftast i avsnittet om historien."""
+    return (WIKIPEDIA_API + '?action=parse&format=json&prop=wikitext&redirects=1&page='
+            + urllib.parse.quote(titel.replace(' ', '_'), safe=''))
+
+
+def hel_artikel_filnamn(titel):
+    return SEDAN_HEL + sakert_filnamn(titel.replace('.', '_'))
+
+
+def sedan_stader(mapp, riken):
+    """{stadens qid: engelsk artikeltitel} för städerna i de hämtade SPARQL-svaren, i svarens ordning."""
+    ut = {}
+    for namn, _ in sedan_bitar(riken):
+        f = Path(mapp) / (namn + '.json')
+        if not f.exists():
+            continue
+        for b in json.loads(f.read_text(encoding='utf-8')).get('results', {}).get('bindings', []):
+            url, stad = b.get('artikel', {}).get('value', ''), b.get('stad', {}).get('value', '').rsplit('/', 1)[-1]
+            if stad and stad not in ut and url.startswith(ENWIKI):
+                ut[stad] = urllib.parse.unquote(url[len(ENWIKI):]).replace('_', ' ')
+    return ut
+
+
+def sedan_stadsartiklar(mapp, riken):
+    """Andra varvet: hela engelska artikeln för varje stad som har varit huvudstad (kräver SPARQL-svaren)."""
+    return [{'ref': hel_artikel_url(t), 'id': q, 'passa': False, 'filnamn': hel_artikel_filnamn(t), 'typ': 'json'}
+            for q, t in sedan_stader(mapp, riken).items()]
+
+
+def skriv_sedan_manifest(mapp, riken, idag=None):
+    """huvudstader-sedan.json för tools/huvudstader_lokalt.py: staterna, SPARQL-filerna och städernas artiklar."""
+    d = {'schema': 'historia-globen/huvudstader-sedan-inkommande@1', 'datum': idag or date.today().isoformat(),
+         'sparqlFiler': [f + '.json' for f, _ in sedan_bitar(riken)],
+         'kandidatFiler': [f + '.json' for f, _ in kandidat_bitar(riken)],
+         'stader': [{'stad': q, 'titel': t, 'fil': hel_artikel_filnamn(t) + '.json'} for q, t in sedan_stader(mapp, riken).items()],
+         'riken': [dict(r, wikipediaFiler=[wikipedia_filnamn(t) + '.json' for t in r['wikipedia']]) for r in riken]}
+    (Path(mapp) / SEDAN_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
 # ---------------------------------------------------------------- teman (#2643, #2646, #2648, #2649, #2651, #2655, #2663)
@@ -1328,6 +1450,8 @@ def main(argv=None):
     ap.add_argument('--per-handelse', type=int, default=2, help='med --bildkandidater och --bildsok: högst så många kandidater per händelse (standard 2)')
     ap.add_argument('--huvudstader', action='append', default=[], metavar='ID,ID|FIL|kvar',
                     help='källorna för rikenas huvudstäder: rikenas id (kommaseparerade) eller en fil med ett id per rad, eller kvar för alla riken som saknar huvudstad (#3181)')
+    ap.add_argument('--huvudstader-sedan', action='append', default=[], metavar='ID,ID|FIL|kvar',
+                    help='sedan när staden är huvudstad (#3359): alla städer som har varit statens huvudstad, med år, och städernas hela artiklar; kvar = de moderna stater som saknar huvudstad')
     ap.add_argument('--teman', nargs='*', metavar='FIL|N',
                     help='de godkända temaurvalen (omgång 1: #2643, #2646, #2648, #2649, #2651, #2655, #2663; omgång 2: #2641, #2658, #2659, #2660): Wikidata, Wikipedia-inledning och bilder per post; ge urvalsfiler för att bara ta dem, eller ett tal för en omgång')
     ap.add_argument('--lander', metavar='kvar|alla|SE,NO',
@@ -1391,6 +1515,21 @@ def main(argv=None):
             poster += id_poster(riken)
         else:
             poster += huvudstad_poster(riken)
+    sedan = []
+    if a.huvudstader_sedan:
+        if a.huvudstader:
+            ap.error('--huvudstader och --huvudstader-sedan körs var för sig (de skriver olika manifest)')
+        try:
+            sedan = rike_kallor(las_sedan_id(a.huvudstader_sedan))
+        except ValueError as e:
+            ap.error(str(e))
+        if not sedan:
+            ap.error('inga stater att hämta: alla moderna stater har redan huvudstad')
+        if any(not r['qid'] for r in sedan):
+            print(f'{sum(not r["qid"] for r in sedan)} stater saknar Wikidata-källa; först slås deras Wikidata-id upp via engelska Wikipedia.')
+            poster += id_poster(sedan)
+        else:
+            poster += sedan_poster(sedan)
     teman = []
     if a.teman is not None:
         try:
@@ -1414,7 +1553,7 @@ def main(argv=None):
               f'Läget står i {mapp / BILDSOK_MANIFEST}; kör samma kommando igen senare om sökningen stoppades.')
         return 0
     if not poster:
-        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --teman, --lander, --jordens-historia, --bildbacklogg, --bildkandidater eller --bildsok (eller så finns inget kvar att hämta)')
+        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --huvudstader-sedan, --teman, --lander, --jordens-historia, --bildbacklogg, --bildkandidater eller --bildsok (eller så finns inget kvar att hämta)')
     sedda, unika = set(), []
     for p in poster:
         if p['ref'] not in sedda:
@@ -1446,6 +1585,21 @@ def main(argv=None):
                 unika += nya
                 index = kor(unika, mapp, hamtare, paus=a.paus)
             skriv_manifest(mapp, riken)
+        if sedan:
+            # #3359: efter id-varvet kandidaterna och SPARQL-frågorna, sedan hela artiklarna om städerna i svaren
+            varv = [lambda: sedan_stadsartiklar(mapp, sedan)]
+            if any(not r['qid'] for r in sedan):
+                varv.insert(0, lambda: kandidater_fran_id(mapp, sedan) + sedan_poster(sedan))
+            for v in varv:
+                if index.get('stoppad'):
+                    break
+                nya = [p for p in v() if p['ref'] not in sedda]
+                if nya:
+                    sedda.update(p['ref'] for p in nya)
+                    print(f'Hämtar {len(nya)} filer till om staterna och deras huvudstäder.')
+                    unika += nya
+                    index = kor(unika, mapp, hamtare, paus=a.paus)
+            skriv_sedan_manifest(mapp, sedan)
         if teman:
             # Andra varvet: artiklarna och bilderna som Wikidata pekar på (kräver SPARQL-svaren från första varvet)
             nya = [p for p in tema_andra_varvet(mapp, teman) if p['ref'] not in sedda]
