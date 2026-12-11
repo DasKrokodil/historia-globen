@@ -1222,3 +1222,14 @@ Fyra av arton händelser fick en bild (`kompaniets-tradgard-1652`, `zemene-mesaf
 | `vicekungadomet-peru-1542` | Ett vapen från 1616 och en tidskriftssida från 1927 om silverföremål; inget av dem visar händelsen. |
 | `pueblorevolten-1680` | En väggmålning från 1936 som är så bred (960 × 291) att 4:3-utsnittet bara visar en liten del, och en modern karta. |
 | `jordbavningen-i-lima-och-callao-1746` | Målningen visar enligt filsidan skadorna efter jordbävningen 1687 och en händelse 1711, inte 1746; den andra filen är en nutida tsunamiskylt. |
+
+## Asien förhistoria–1206, nya kandidater (#3115, 2026-12-11)
+
+Sexton av tjugo händelser fick en bild (`meteoritkratern-elgygytgyn`, `airakalderan-bildas`, `baxian-grottorna`, `lerkarlen-i-odai-yamamoto`, `schamanens-grav-i-hilazon-tachtit`, `valfangst-vid-ulsan`, `shahr-e-sukhteh-vaxer-fram`, `indusskriften`, `brottare-i-brons-fran-khafajah`, `shuowen-jiezi`, `sigiriya-kassapas-huvudstad`, `bamiyans-buddhastatyer-huggs-ut`, `todai-ji-stora-buddha-752`, `kailasa-templet-i-ellora`, `skeletten-i-roopkund`, `paektus-millennieutbrott-946`). Kandidatfilerna hämtades hemifrån (gren `inkommande/nya-asien-2`) och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`) 2026-12-11. De fyra nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `en-sjo-i-gobioknen` | Bara två moderna kartor över ekoregionen Gobi Lakes Valley, inte sjön vid Arts Bogd. |
+| `proto-sinaitisk-skrift` | Teckningen av inskrift 351 (Gardiner, publicerad 1916) har bara mallen PD-1923, som gäller i USA; statusen i ursprungslandet är inte prövad. Den andra filen är en satellitbild med en pil, som fungerar som en karta. |
+| `smittkoppor-i-japan-735` | Fel motiv: ett träsnitt från 1890 om Minamoto no Tametomo som driver bort demoner, och ett nutida foto av en tempelhall i Tōdai-ji. |
+| `delhisultanatet-bildas` | En modern karta över sultanatet omkring 1320–1330 (inte 1206) och ett foto från ett ministermöte i New Delhi 2014. |
