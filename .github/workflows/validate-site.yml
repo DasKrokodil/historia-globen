@@ -34,6 +34,8 @@ jobs:
         run: python3 -I tests/validate-schema-test.py
       - name: Kontrollera att redigeringsfilerna för händelser stoppar medvetna fel (#394)
         run: python3 -I tests/dela-data-test.py
+      - name: Testa kontrollen av filmtipsens länkar med testdata, utan nätverk (#2620)
+        run: python3 -I tests/filmlankar-test.py
       - name: Testa täckningsrapporten med en liten testdata (#563)
         run: python3 -I tests/tackning-test.py
       - name: Kontrollera att significance sitter på exakt de godkända händelserna (#1021)

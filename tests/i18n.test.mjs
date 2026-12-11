@@ -185,6 +185,9 @@ const identicalUiExceptions = {
   'space.north': ['en', 'de', 'es', 'fr'], // N för nord på alla fem språken (#1527).
   'space.south': ['en', 'de', 'es', 'fr'], // S för syd på alla fem språken (#1527).
   'layers.opacityValue': ['de', 'es', 'fr'], // Bara platshållare, hårt mellanrum och procenttecken (#2694); engelskan har inget mellanrum.
+  'watch.channel.ur': ['en', 'de', 'es', 'fr'], // Kanalnamnet UR översätts inte (#2620).
+  'watch.channel.svt': ['en', 'de', 'es', 'fr'], // Kanalnamnet SVT översätts inte (#2620).
+  'watch.channel.nasa': ['en'], // NASA utan artikel på engelska; de, es och fr har artikel (#2620).
 };
 
 const properNameExceptions = [

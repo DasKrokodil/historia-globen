@@ -2008,6 +2008,104 @@ async function run(browser, vp) {
       await ip.close();
     }
   });
+  // #2620: filmtipsen (fältet watch, #2619) i faktarutan. Inga riktiga filmer i data/ ännu (urvalet är #2621), så testdata ur
+  // tests/fixtures/filmtips.json läggs på Apollo 11 i periodfilen i minnet (page.route). Filmsidan på example.org svaras av
+  // testet självt, så att ingen riktig sida öppnas: den nya fliken ska sakna window.opener (noopener) och referrer (noreferrer).
+  await check('faktarutan: filmtips öppnas i ny flik och märks som tips, inte källa (#2620)', async () => {
+    const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/filmtips.json', import.meta.url), 'utf8'));
+    const watch = fixture.events.find(e => e.id === 'apollo-11').watch;
+    const wp = await context.newPage();
+    const wpAw = abortWatch(wp);
+    const errs = [];
+    wp.on('pageerror', e => { if (!wpAw.defer(e.message)) errs.push(e.message); });
+    const filmHost = u => new URL(u.href).hostname.endsWith('example.org');
+    const filmRoute = r => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Testfilm</title><p>Testfilm</p>' });
+    await context.route(filmHost, filmRoute);
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await wp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await wp.route(u => isFont(u.href), r => r.abort());
+      }
+      await wp.route(u => new URL(u.href).pathname.endsWith('/data/genererat/handelser-1946-1979.json'), async route => {
+        const res = await route.fetch();
+        const doc = await res.json();
+        if (!doc.events?.['apollo-11']) throw new Error('apollo-11 saknas i periodfilen 1946–1979');
+        doc.events['apollo-11'].watch = watch;
+        await route.fulfill({ response: res, json: doc });
+      });
+      await wpAw.goto(`${BASE}?film=2620#y=1969`);
+      await wp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const open = async id => {
+        if (await wp.isHidden('#panel')) await wp.click('#btn-panel');
+        await (await panelEvent(wp, { id })).click({ timeout: T.step });
+        await wp.waitForFunction(i => document.getElementById('detail')?.dataset.eventId === i && !document.querySelector('#detail .detail-loading'), id, { timeout: T.step });
+        // Mobilens halva läge: fäll ut kortet som en användare (pil upp på handtaget)
+        if (await wp.evaluate(() => document.getElementById('detail').dataset.sheet === 'half')) {
+          await wp.focus('#detail-handle');
+          await wp.keyboard.press('ArrowUp');
+        }
+      };
+      await open('apollo-11');
+      const box = wp.locator('#detail .detail-watch');
+      await box.waitFor({ state: 'attached', timeout: T.step });
+      await box.scrollIntoViewIfNeeded();
+      const got = await wp.evaluate(() => {
+        const detail = document.getElementById('detail');
+        const links = [...detail.querySelectorAll('.detail-watch .watch-link')];
+        return {
+          links: links.map(a => ({ href: a.href, target: a.target, rel: a.rel, channel: a.dataset.watchChannel, text: a.textContent.replace(/\s+/g, ' ').trim(),
+            visible: (c => { c.querySelectorAll('.sr-only').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); })(a.cloneNode(true)), h: Math.round(a.getBoundingClientRect().height) })),
+          tips: [...detail.querySelectorAll('.detail-watch .watch-tip')].map(x => x.textContent.trim()),
+          checked: [...detail.querySelectorAll('.detail-watch .watch-checked')].map(x => x.textContent.trim()),
+          note: detail.querySelector('.detail-watch .watch-note')?.textContent.trim() ?? '',
+          embeds: detail.querySelectorAll('iframe, video, embed, object').length,
+          inSources: !!detail.querySelector('.detail-about .watch-link'),
+          wide: detail.scrollWidth > detail.clientWidth + 1 || document.scrollingElement.scrollWidth > innerWidth + 1,
+          boxRight: Math.round(detail.querySelector('.detail-watch').getBoundingClientRect().right), detailRight: Math.round(detail.getBoundingClientRect().right),
+        };
+      });
+      if (got.links.length !== 2) throw new Error(`väntade två filmlänkar, fick ${got.links.length}`);
+      if (got.links[0].channel !== 'ur') throw new Error('den svenska filmen står inte först');
+      for (const [i, a] of got.links.entries()) {
+        if (a.href !== watch[i].url) throw new Error(`fel adress: ${a.href}`);
+        if (a.target !== '_blank') throw new Error('länken öppnas inte i ny flik');
+        if (!/\bnoopener\b/.test(a.rel) || !/\bnoreferrer\b/.test(a.rel)) throw new Error(`rel saknar noopener noreferrer: "${a.rel}"`);
+        if (a.visible !== 'Se film om händelsen ↗') throw new Error(`länktexten är "${a.visible}"`);
+        if (!a.text.includes(watch[i].title) || !a.text.includes('öppnas i en ny flik')) throw new Error(`skärmläsarnamnet saknar titel eller ny flik: "${a.text}"`);
+        if (a.h < 44) throw new Error(`länken är ${a.h} px hög (minst 44 px)`);
+      }
+      if (got.tips.join(' | ') !== 'Tips: film från UR | Tips: film från NASA') throw new Error(`märkningen är "${got.tips.join(' | ')}"`);
+      if (got.checked.join(' | ') !== 'Länken kontrollerad 10 december 2026 | Länken kontrollerad 2 november 2026') throw new Error(`kontrolldatum: "${got.checked.join(' | ')}"`);
+      if (!/tips och ingen källa/.test(got.note)) throw new Error(`raden om att filmen inte är en källa saknas: "${got.note}"`);
+      if (got.embeds) throw new Error('faktarutan har en inbäddad spelare');
+      if (got.inSources) throw new Error('filmen står bland källorna');
+      if (got.wide || got.boxRight > got.detailRight + 1) throw new Error('filmrutan ger horisontell scroll');
+      // Klicket öppnar en ny flik utan koppling tillbaka till sidan
+      const [popup] = await Promise.all([context.waitForEvent('page', { timeout: T.step }), wp.locator('#detail .watch-link').first().click()]);
+      await popup.waitForLoadState('domcontentloaded', { timeout: T.step });
+      const tab = await popup.evaluate(() => ({ opener: window.opener === null, referrer: document.referrer, url: location.href }));
+      await popup.close();
+      if (tab.url !== watch[0].url) throw new Error(`den nya fliken öppnade ${tab.url}`);
+      if (!tab.opener) throw new Error('den nya fliken når sidan genom window.opener');
+      if (tab.referrer) throw new Error(`den nya fliken fick referrer ${tab.referrer}`);
+      if (wp.url().includes('example.org')) throw new Error('sidan själv lämnades');
+      // En händelse utan filmtips har ingen filmruta
+      const other = await wp.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].map(b => b.dataset.id).find(id => id && id !== 'apollo-11'));
+      if (other) {
+        await wp.click('#detail [data-close]');
+        await wp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
+        await open(other);
+        if (await wp.locator('#detail .detail-watch').count()) throw new Error(`${other} visar en filmruta utan filmtips`);
+      }
+      errs.push(...wpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return `två länkar (UR först), ny flik utan opener och referrer, märkta som tips med kontrolldatum${other ? `; ${other} utan filmruta` : ''}`;
+    } finally {
+      await context.unroute(filmHost, filmRoute).catch(() => {});
+      await wp.close();
+    }
+  });
   // Quizet (#65): tre svar ur datan, rätt eller fel med årtal och källor, nästa fråga, bara tangentbord och Escape
   await check('quizet ställer frågor ur fun facts och går att svara på med tangentbordet (#65)', async () => {
     // Fallerar kontrollen stängs quizet, så att rutan inte täcker sidan för kontrollerna efter
