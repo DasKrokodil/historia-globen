@@ -11,6 +11,7 @@ import { tourProblems, LOW_WINDOW } from '../tour-format.js';
 import { teacherLink } from './print-sheet.js';
 import { ui } from '../i18n.js';
 import { takeawaysHtml } from './panel.js';
+import { fitAboveTimebar } from './timebar-room.js';
 
 /** Längsta tid (sekunder) som uppspelningen får ta mellan två steg; längre avstånd blir ett hopp. */
 const PLAY_SECONDS = 4;
@@ -228,6 +229,7 @@ export class TourPlayer {
     this.menu.style.maxHeight = `calc(100dvh - ${r.bottom + 24}px)`;
     for (const d of this.list.querySelectorAll('details.tour-row[open]')) d.open = false; // menyn börjar alltid hopfälld (#1573)
     this.menu.hidden = false;
+    fitAboveTimebar(this.menu); // slutar ovanför tidsreglaget och rullar internt (#3418)
     this.button.setAttribute('aria-expanded', 'true');
     this.onOpen?.();
     this.menu.querySelector('.tour-pick')?.focus({ preventScroll: true });
