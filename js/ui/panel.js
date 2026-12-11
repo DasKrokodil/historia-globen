@@ -1,7 +1,7 @@
 // "Samtidigt i världen": lista över synliga händelser per världsdel, kategorifilter
 // (i lagermenyn, #120, och som chips ovanför listan, #311) och faktarutan.
 import { buildAreaCurve } from './areacurve.js';
-import { CATEGORIES, CAT, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, edtfHasDays, formatYear, formatDate, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
+import { CATEGORIES, CAT, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { say } from './status.js';
 import { MIN_YEAR, MAX_YEAR } from '../state.js';
@@ -983,6 +983,7 @@ export class Panel {
    *   action   valfri knapp direkt efter inledningen, { text, label, run } (platsens Visa i Platt karta, #1161); label är knappens aria-label och ska börja med text
    *   notes    de fasta raderna under inledningen (att filtren inte gäller, att linjen är dagens gräns)
    *   exit     texten på knappen som lämnar urvalet; utan text finns ingen knapp (platsens kort i en turs steg, #1163, där inget Fokus pågår)
+   *   eventPeriods  landskortets årsgränser från händelseindexet, i stigande ordning
    *   summary  rubriken för listan ("14 händelser")
    *   events   händelserna i tidsordning, som knappar som öppnar faktarutan. En händelse före tidslinjens
    *            början (#942) märks, eftersom reglaget inte når dit
@@ -995,7 +996,7 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, onGlossary = null, placeId = null, capitals = [] }) {
+  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [] }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
@@ -1032,7 +1033,18 @@ export class Panel {
     // Raderna är knappar med data-theme-event i händelsernas ordning. Regionvyn (js/controllers/region.js, #1642) läser dem: den sätter
     // markörernas nummer först på raderna och en ram på den markerade raden, och följer kortet med en MutationObserver. Ändras
     // markupen här ändras regionvyn också (provet i tests/regionvy-markorer.test.mjs fallerar då)
-    const items = events.map(e => `<li><button type="button" class="theme-event" data-theme-event="${esc(e.id)}"><span class="theme-event-year">${esc(formatEventTime(e))}</span> <span${langAttr(e.title)}>${esc(t(e.title))}</span>${beforeHumanDomain(e.start) ? ` <span class="theme-event-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</button></li>`).join('');
+    const eventItem = e => `<li><button type="button" class="theme-event" data-theme-event="${esc(e.id)}"><span class="theme-event-year">${esc(formatEventTime(e))}</span> <span${langAttr(e.title)}>${esc(t(e.title))}</span>${beforeHumanDomain(e.start) ? ` <span class="theme-event-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</button></li>`;
+    const eventList = rows => `<ul class="theme-events">${rows.map(eventItem).join('')}</ul>`;
+    // Landskortens årsgränser kommer från händelseindexet. En händelse hör till perioden där den börjar.
+    const lists = eventPeriods.length > 1 ? eventPeriods.map(({ from }, i) => {
+      const next = eventPeriods[i + 1]?.from ?? Infinity;
+      const rows = events.filter(e => e.start >= from && e.start < next);
+      if (!rows.length) return '';
+      const heading = !Number.isFinite(from) ? ui('place.eventsBefore', { year: yearParts(next).filter(Boolean).join(' ') })
+        : !Number.isFinite(next) ? ui('place.eventsFrom', { year: formatYear(from) })
+        : rangeText(from, next - 1);
+      return `<h3 class="place-event-period">${esc(heading)}</h3>${eventList(rows)}`;
+    }).join('') : eventList(events);
     const actionHtml = action ? `<button type="button" class="chip-btn theme-exit place-flat" data-selection-action aria-label="${esc(action.label ?? action.text)}">${esc(action.text)}</button>` : '';
     const notesHtml = notes.map(note => `<p class="theme-filter-note">${esc(note)}</p>`).join('\n      ');
     // Platsens kort: Sluta följa platsen är en textlänk sist (Avsluta lät som att kortet stängs), temats kort har sin knapp som förut
@@ -1042,7 +1054,7 @@ export class Panel {
     const eventsOpen = placeCard ? (this._placeEventsOpen?.get(placeId) ?? false) : !!open;
     const eventsHtml = `<details class="theme-event-list${placeCard ? ' place-event-list' : ''}"${eventsOpen ? ' open' : ''}>
         <summary${placeCard ? ` aria-expanded="${eventsOpen}"` : ''}>${esc(summary)}</summary>
-        <ul class="theme-events">${items}</ul>
+        ${lists}
       </details>`;
     // Om kartan och källor (#1790): flaggans källa, kartanteckningarna och källorna, hopfällt längst ned i platsens kort
     const credits = shown.filter(em => !needsCredit(em)).map(em => `<p class="place-credit">${esc(t(em.caption))}: ${esc(em.credit)} · ${esc(em.license)}</p>`).join('');
