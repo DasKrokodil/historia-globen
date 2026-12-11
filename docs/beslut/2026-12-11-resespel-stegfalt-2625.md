@@ -1,17 +1,38 @@
-# FÖRSLAG: stegfältet `task` för resespelet (#2625)
+# Stegfältet `task` för resespelet (#2625)
 
-> **Det här är ett förslag, inte ett beslut.** Inget i filen gäller förrän DasKrokodil har svarat på frågorna längst ned. Ingen kod, inget schema och ingen data ändras förrän dess. När svaren finns skrivs filen om till ett vanligt beslut (rubrikerna Beslut, Varför, Berör) i samma pull request som svaren, eller ersätts av en ny beslutsfil.
-
-**Datum:** 2026-12-11 (förslag)
+**Datum:** 2026-12-11. **Beslut (DasKrokodil, PR 3248):** "ja till alla rekommendationer utom 10, jag kommer inte göra något prov med barn. Vi bygger och sen kan man ändra om man får feedback."
 **Bygger på:** [2026-12-01-resespel-9-10-ar-2624.md](2026-12-01-resespel-9-10-ar-2624.md), [2026-11-01-turformat-47.md](2026-11-01-turformat-47.md), [2026-11-08-tilltal-efter-alder.md](2026-11-08-tilltal-efter-alder.md), granskningen i PR 2637 (`docs/granskningar/2026-12-01-resespel-2624.md`, #2624), #472.
+**Ersätter** punkten "barnprov med vuxen på skisserna" före bygge i beslutet 2026-12-01. Övrigt där gäller.
+
+## Beslut i korthet
+
+1. Stegfältet `task` (`goToYear`, `openEvent`, `answerFromChoices`) införs i turformatet enligt formatet nedan.
+2. En resa får `group: "resa"` och en egen grupp sist under Turer. Ingen ny knapp i huvudmenyn och ingen ny flagga. Rubrikens text bestäms i bygget (arbetsnamn "Resor genom tiden").
+3. Jakt och lektion hålls borta under en resa med en spärr i gränssnittet, utan ändrad `MODE_RULES` och utan sjätte läge.
+4. `openEmpire` ingår inte i första versionen.
+5. Ingen egen typografi; appens typsnitt behålls, men resekortet får större text och radavstånd.
+6. "Res från början" kräver bekräftelse, "Avsluta resan" gör det inte.
+7. `s=` i en delad länk ignoreras för resor.
+8. Framsteg sparas lokalt i `hg-resa`, med **Res från början** som förstaval och **Fortsätt där du var** som separat val.
+9. Passmärket är bara gränssnitt, utan datafält och bild.
+10. **Inget barnprov före bygge.** Vi bygger och ändrar efter den återkoppling som kommer.
+11. Byggordningen nedan gäller.
+
+## Varför
+
+Formatet för uppgifterna ändrar datamodellen och måste beslutas före kod (beslut 2026-12-01). Förslaget följer granskningarnas rekommendationer. Barnprovet stryks för att det inte blir av; återkoppling efter bygget får styra ändringar i stället.
+
+## Berör
+
+`data/turer/`, `data/turer/index.json`, `schemas/tour.schema.json`, `js/tour-format.js`, turspelaren, `scripts/validate-site.py`, `tests/tour.test.mjs`, `data/ui/*.json`, #2625, #2624.
 
 ## Bakgrund
 
-DasKrokodil beslutade 2026-12-01 att resespelet görs för 9–10 år först, byggs på turformatet och inte blir ett sjätte läge i `MODES`. Beslutet säger att ett valfritt stegfält (till exempel `task` med `choices` och `correct`) och en eventuell ny grupp i menyn ändrar datamodellen och kräver en egen beslutsfil före kod. Det här är förslaget till den filen.
+DasKrokodil beslutade 2026-12-01 att resespelet görs för 9–10 år först, byggs på turformatet och inte blir ett sjätte läge i `MODES`. Beslutet säger att ett valfritt stegfält (till exempel `task` med `choices` och `correct`) och en eventuell ny grupp i menyn ändrar datamodellen och kräver en egen beslutsfil före kod. Det här är den filen.
 
 Minsta första steg (#2625): en kort tur med tre verifierbara uppgifter och ett enkelt passmärke när den är klar. Dagens turformat kan redan styra år, kamera, lager och faktarutor, och har `question` och `answer` för lektioner, men saknar svarsalternativ och "vänta tills barnet har gjort något".
 
-## Förslag: fältet `task` i ett turs steg
+## Fältet `task` i ett turs steg
 
 Ett steg i `data/turer/<id>.json` får ett valfritt fält `task`. Ett steg med `task` väntar på barnet: turspelaren går inte vidare förrän uppgiften är klar, och då visas **Fortsätt**. Tre sorter (`kind`) i första versionen:
 
@@ -84,7 +105,7 @@ Exempel (alla värden är platshållare, även år, kamera och lager; inga histo
 
 Fälten:
 
-- `kind` (krävs): `goToYear`, `openEvent` eller `answerFromChoices`. `openEmpire` ingår inte i första versionen (se frågorna).
+- `kind` (krävs): `goToYear`, `openEvent` eller `answerFromChoices`. `openEmpire` ingår inte i första versionen.
 - `prompt` (krävs): uppmaningen per språk, du-form i alla fem språk (beslutet om tilltal efter ålder).
 - `hint` (valfri): ledtråd per språk. Avslöjar inte svaret.
 - `goToYear` mål är stegets egen `at` (heltal). Inget eget årsfält, så att två värden inte kan skilja sig. Turspelaren sätter kamera och lager men låter året stå kvar tills barnet har tryckt.
@@ -106,7 +127,7 @@ Fälten:
 
 ## Jakt och lektion under en resa
 
-Inget sjätte läge och ingen ändring i `MODE_RULES`. En resa är läget `tur`. Förslaget är en spärr i gränssnittet:
+Inget sjätte läge och ingen ändring i `MODE_RULES`. En resa är läget `tur`. Det blir en spärr i gränssnittet:
 
 - Under en resa är Samtidighetsjakten (under Mer) och lektionsstart inte valbara; knappen säger kort varför.
 - Startas en resa medan en lektion eller jakt pågår visas två val: **Avsluta det du gör och börja resan** eller **Tillbaka**. Inget avslutas tyst.
@@ -122,11 +143,11 @@ Inget sjätte läge och ingen ändring i `MODE_RULES`. En resa är läget `tur`.
 
 ## Delningslänken
 
-Befintliga `t=` och `s=`, inget nytt adressfält. `#t=<tur-id>` öppnar resans startkort. `s=` ignoreras för en resa (se frågorna), så att en länk aldrig kan hoppa över uppgifter. Barnets svar och framsteg följer aldrig med länken.
+Befintliga `t=` och `s=`, inget nytt adressfält. `#t=<tur-id>` öppnar resans startkort. `s=` ignoreras för en resa, så att en länk aldrig kan hoppa över uppgifter. Barnets svar och framsteg följer aldrig med länken.
 
 ## Var i menyn
 
-Under **Turer** (under Utforska), som egen grupp med rubriken `group-resa`. Ingen ny knapp i huvudmenyn. Lärare delar i första hand länken `#t=<tur-id>`.
+Under **Turer** (under Utforska), som egen grupp med rubriken `group-resa`. Ingen ny knapp i huvudmenyn. Gruppen står sist. Lärare delar i första hand länken `#t=<tur-id>`.
 
 ## Tillgänglighet (ur beslutet 2026-12-01 och granskningen)
 
@@ -150,57 +171,10 @@ Under **Turer** (under Utforska), som egen grupp med rubriken `group-resa`. Inge
 - Nya historiska händelser eller påståenden. Historikern väljer tur och händelser med källa i en separat pull request.
 - Bild eller ritat passmärke som data.
 
-## Byggordning (om förslaget godkänns)
+## Byggordning
 
-1. Barnprov med vuxen på skisserna (uppdaterade för 9–10 år). Bygget börjar inte före.
-2. Schema, `tour-format.js`, `validate-site.py` och tester, med en provtur i testerna (inte i menyn).
-3. Turspelaren med uppgifter, spärren och passmärket, utan lagring och ljud.
-4. Lagring (`hg-resa`).
-5. Talsyntes ("Lyssna").
-6. Den första riktiga resan (historiker, källa per steg, fem språk). Ingen release förrän punkt 1–6 och proven på surfplatta, mobil och tangentbord är klara.
-
-## Inte beslutat – frågor till DasKrokodil
-
-1. **Stegfältet `task`** med `kind`, `prompt`, `hint`, `choices`, `correct` och `explain`, enligt formatet ovan. Målet för `goToYear` och `openEvent` hämtas ur stegets `at` och `open` i stället för egna fält.
-   Rekommendation: ja.
-   Svar: _ja / nej / annat_
-
-2. **Markering och menyn:** en resa får `group: "resa"` och en egen rubrik under Turer, ingen ny knapp i huvudmenyn och ingen ny flagga.
-   Rekommendation: ja. Rubrikens text (till exempel "Resor genom tiden") och om gruppen står först eller sist bestämmer du; jag föreslår sist.
-   Svar: _ja / nej / annat_
-
-3. **Jakt och lektion under en resa:** en spärr i gränssnittet, utan ändrad `MODE_RULES` och utan sjätte läge.
-   Rekommendation: ja, som arkitekten föreslog.
-   Svar: _ja / nej / annat_
-
-4. **`openEmpire` i första versionen** (öppna rikeskort; läraren tyckte "rike" är svårt).
-   Rekommendation: nej, utesluts i första versionen (gäller redan enligt beslutet 2026-12-01 tills du säger annat).
-   Svar: _ja / nej / annat_
-
-5. **Typografi:** får resespelet avvika typografiskt från resten av appen?
-   Rekommendation: nej. Behåll appens typsnitt (Instrument Sans är redan läsvänlig sans; IM Fell English bara i rubriker), men tillåt större textstorlek och radavstånd inne i resekortet.
-   Svar: _ja / nej / annat_
-
-6. **Bekräftelse vid "Avsluta resan" och "Res från början":**
-   Rekommendation: "Res från början" kräver en bekräftelse, eftersom den raderar framsteget. "Avsluta resan" kräver ingen, eftersom framsteget sparas och resan kan fortsätta.
-   Svar: _ja / nej / annat_
-
-7. **`s=` i en delad länk till en resa:**
-   Rekommendation: ignorera `s=` helt för resor (länken öppnar alltid startkortet, och sparat framsteg erbjuds som "Fortsätt där du var"). Enklast och kan inte hoppa över uppgifter.
-   Svar: _ja / nej / annat_
-
-8. **Lagring på delade skolenheter:**
-   Rekommendation: spara lokalt i `hg-resa`, men med **Res från början** som förstaval och **Fortsätt där du var** som separat val.
-   Svar: _ja / nej / annat_
-
-9. **Passmärket** som gränssnitt (märke med turens titel på slutkortet), utan datafält och utan bild i första versionen.
-   Rekommendation: ja.
-   Svar: _ja / nej / annat_
-
-10. **Barnprovet före bygge:** skisserna från #2624 är gjorda för 7–8 år och ska ses över för 9–10 år, och sedan provas av ett barn i 9–10-årsåldern tillsammans med en vuxen innan någon kod skrivs. Vem gör provet, och räcker ett barn?
-    Rekommendation: ja, provet krävs före punkt 2 i byggordningen. Du (eller en vuxen du väljer) gör det med minst ett barn på skisserna; en agent uppdaterar först skisserna och skriver ett kort provprotokoll med frågor att ställa. Inga personuppgifter om barnet skrivs i repot.
-    Svar: _ja / nej / annat_
-
-11. **Byggordningen** ovan (format och tester först, sedan spelare, lagring och talsyntes, sist den riktiga resan; ingen release förrän allt är klart och provat).
-    Rekommendation: ja.
-    Svar: _ja / nej / annat_
+1. Schema, `tour-format.js`, `validate-site.py` och tester, med en provtur i testerna (inte i menyn). Skisserna och mikrotexterna ses över för 9–10 år i samma veva, utan barnprov.
+2. Turspelaren med uppgifter, spärren och passmärket, utan lagring och ljud.
+3. Lagring (`hg-resa`).
+4. Talsyntes ("Lyssna").
+5. Den första riktiga resan (historiker, källa per steg, fem språk). Ingen release förrän punkt 1–5 och proven på surfplatta, mobil och tangentbord är klara. Efter release ändras resan efter den återkoppling som kommer.
