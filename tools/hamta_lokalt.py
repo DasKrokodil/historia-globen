@@ -699,13 +699,15 @@ def sedan_fraga(qids):
     fore vilken föregångare. Städernas läge, namn på fem språk och engelska artikel följer med."""
     varden = ' '.join(f'wd:{q}' for q in qids)
     namn = ' '.join(f'OPTIONAL {{ ?stad rdfs:label ?{l} FILTER(LANG(?{l}) = "{l}") }}' for l in SPRAK)
+    # Rang och år hör till varje gren: står ?st wikibase:rank efter UNION börjar Wikidata med alla uttalanden och frågan
+    # avbryts efter 60 sekunder (500/502/tidsgräns, som i första hämtningen 2026-12-11)
+    st = '?st wikibase:rank ?rang. OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?slut }'
     return (f'SELECT ?land ?via ?fore ?stad ?rang ?start ?slut ?koord ?artikel {" ".join("?" + l for l in SPRAK)} WHERE {{ '
             f'VALUES ?land {{ {varden} }} '
-            '{ { ?land p:P36 ?st. ?st ps:P36 ?stad. BIND("P36" AS ?via) } '
-            'UNION { ?stad p:P1376 ?st. ?st ps:P1376 ?land. BIND("P1376" AS ?via) } '
-            'UNION { ?land wdt:P1365|wdt:P155 ?fore. ?fore p:P36 ?st. ?st ps:P36 ?stad. BIND("fore-P36" AS ?via) } '
-            'UNION { ?land wdt:P1365|wdt:P155 ?fore. ?stad p:P1376 ?st. ?st ps:P1376 ?fore. BIND("fore-P1376" AS ?via) } } '
-            '?st wikibase:rank ?rang. OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?slut } '
+            f'{{ ?land p:P36 ?st. ?st ps:P36 ?stad. {st} BIND("P36" AS ?via) }} '
+            f'UNION {{ ?stad p:P1376 ?st. ?st ps:P1376 ?land. {st} BIND("P1376" AS ?via) }} '
+            f'UNION {{ ?land wdt:P1365|wdt:P155 ?fore. ?fore p:P36 ?st. ?st ps:P36 ?stad. {st} BIND("fore-P36" AS ?via) }} '
+            f'UNION {{ ?land wdt:P1365|wdt:P155 ?fore. ?stad p:P1376 ?st. ?st ps:P1376 ?fore. {st} BIND("fore-P1376" AS ?via) }} '
             'OPTIONAL { ?stad wdt:P625 ?koord } '
             f'OPTIONAL {{ ?artikel schema:about ?stad; schema:isPartOf <https://en.wikipedia.org/> }} {namn} }}')
 
