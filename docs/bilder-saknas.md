@@ -1747,3 +1747,25 @@ Sex av tjugo händelser fick en bild (`korsika-blir-franskt`, `slaget-vid-kvistr
 | `kapitulationen-i-kalix` | Adlercreutz bild från 1898 passade, men licensen kunde inte läsas (429). |
 | `statskuppen-1809-borjar-i-karlstad` | Etsningen visar arresteringen av kungen i Stockholm och är bara 242 px bred, och upphov och datum saknas på filsidan. |
 | `tredje-maj-konstitutionen` | Handskriften finns bara i 554 px bredd, under gränsen på cirka 600 px. |
+
+
+## Europa 1853–1877, nya söksätt (#3132, 2026-12-11)
+
+Fem av nitton händelser fick en bild (`forstlingen`, `roda-korset-grundas`, `mendels-arftlighetsforsok`, `forsta-landskampen-i-fotboll`, `balastugan`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `uppenbarelserna-i-lourdes-1858` | Bara ett nutida foto (2014) av Mariastatyn i grottan, alltså ett konstverk och inte händelsen. |
+| `savojen-och-nice-blir-franska` | Bara en karta ur en bok från 1906. |
+| `universitetet-i-iasi` | Bara ett collage och ett nutida foto av en byst vid universitetet. |
+| `matica-slovenska-grundas` | Nutida foto av litteraturmuseet i Martin; filsidan kopplar inte byggnaden till Matica slovenská. |
+| `hungersnoden-i-finland-1866-1868` | Bara minnesmärken över andra hungersnöder (Finland 1697 och Irland). |
+| `forsta-estniska-sangfestivalen` | Bara en minnestavla från 1988 över en annan händelse. |
+| `gavle-brinner-1869` | Bara foton av Gävlebocken, fel motiv. |
+| `alsace-lorraine-blir-tyskt` | Bara en minnesplatta i Paris om återlämnandet 1918 och en karta. |
+| `budapest-bildas` | Bara nutida foton av senare byggnader i Budapest, inte sammanslagningen. |
+| `forsta-lettiska-sangfestivalen` | Bara ett foto av jubileumskonserten 1923, inte festivalen 1873. |
+| `frans-josefs-land-upptacks-1873` | En karta och en satellitbild från 2011 med delat amerikanskt-japanskt upphov (licensrisk). |
+| `jarnvagsstationen-i-mitrovica` | Båda bilderna visar stationen i Sremska Mitrovica i Serbien, fel ort. |
+| `forsta-wimbledon-1877` | Bara foton av spelare från 2013. |
+| `forsta-vatikankonciliet` | Filsidan anger både PD-old och Free Art License och källan är en blogg, så licensen är oklar. |

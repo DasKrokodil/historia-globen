@@ -1200,6 +1200,21 @@
       "source": null
     },
     {
+      "eventId": "balastugan",
+      "eventTitle": "Sveriges första friluftsmuseum",
+      "file": "images/events/balastugan.webp",
+      "kind": "historisk",
+      "credit": "Maukie / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-balastugan",
+        "title": "Bexellska stugan – Maukie (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bexellska_stugan.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "bamiyan-buddhorna-forstors",
       "eventTitle": "Buddhastatyerna i Bamiyan förstörs",
       "file": "images/events/bamiyan-buddhorna-forstors.webp",
@@ -4155,6 +4170,21 @@
       }
     },
     {
+      "eventId": "forsta-landskampen-i-fotboll",
+      "eventTitle": "Den första landskampen i fotboll",
+      "file": "images/events/forsta-landskampen-i-fotboll.webp",
+      "kind": "historisk",
+      "credit": "William Ralston / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-landskampen-i-fotboll",
+        "title": "1872 engl v scotland ralston – William Ralston (1848-1911) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1872_engl_v_scotland_ralston.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "forsta-missionen-rangihoua",
       "eventTitle": "Den första kristna missionen i Nya Zeeland",
       "file": "images/events/forsta-missionen-rangihoua.webp",
@@ -4242,6 +4272,21 @@
         "url": "https://www.loc.gov/item/2005697193/",
         "license": "No known restrictions on publication",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "forstlingen",
+      "eventTitle": "Sveriges första ånglok",
+      "file": "images/events/forstlingen.webp",
+      "kind": "historisk",
+      "credit": "MichaelPhilip / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forstlingen",
+        "title": "Förstlingen II – MichaelPhilip (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:F%C3%B6rstlingen_II.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8970,6 +9015,21 @@
       }
     },
     {
+      "eventId": "mendels-arftlighetsforsok",
+      "eventTitle": "Mendel lägger fram sina ärtförsök",
+      "file": "images/events/mendels-arftlighetsforsok.webp",
+      "kind": "historisk",
+      "credit": "Gregor Mendel / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-mendels-arftlighetsforsok",
+        "title": "Mendel paper – Gregor Mendel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mendel_paper.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "meroe-blir-huvudstad",
       "eventTitle": "Meroë blir Kushrikets huvudstad",
       "file": "images/events/meroe-blir-huvudstad.webp",
@@ -13110,6 +13170,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "roda-korset-grundas",
+      "eventTitle": "Röda korset grundas i Genève",
+      "file": "images/events/roda-korset-grundas.webp",
+      "kind": "historisk",
+      "credit": "Torbjorn Toby Jorgensen / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-roda-korset-grundas",
+        "title": "International Committee of the Red Cross, Geneva (46907115094) – Torbjorn Toby Jorgensen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:International_Committee_of_the_Red_Cross,_Geneva_(46907115094).jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
