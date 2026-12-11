@@ -530,7 +530,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `sandebud-fran-rom-via-rinan` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `gaststjarnan-sn-185` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `slaget-vid-vita-vargens-berg` | 2026-11-26: Enda kandidaten är en modern karta (End of Han Dynasty Warlords.png); används inte. |
-| `yingpanmannen` | 2026-11-26: Händelsen gäller en man begravd med en mumie (mänskliga kvarlevor och grav); bilder av kvarlevor avstås och ingen sökning gjordes. |
 | `aksums-mynt` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `antoniusklostret` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `aksums-stora-steler` | 2026-11-26: Kandidaten (Aksum, stele 3, Sailko, CC BY 3.0) kunde inte öppnas på Commons med den angivna filnamnsskrivningen (HTTP 404 på filsidan) och användes därför inte. |
@@ -557,7 +556,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `jalalikalendern` | 2026-11-26: Händelsen saknades i den automatiska listan (verktyget hoppade över den); ingen egen sökning hann göras. |
 | `shen-kuo-magnetkompassen` | 2026-11-26: Träffarna är bara skannade bokvolymer (PDF) av Mengxi bitan; ingen bild som visar kompassen eller Shen Kuo, så ingen används. |
 | `zagwedynastin` | 2026-11-26: Händelsen saknades i den automatiska listan. Egen sökning gav en karta (ZagweMap.jpg, CC0 för en karta ur en bok från 1972, osäker licens) och foton på levande kyrkor i Lalibela; ingen används utan närmare bedömning. |
-| `genpeikriget` | 2026-11-26: Händelsen saknades i den automatiska listan; ingen egen sökning hann göras (slagen i kriget har egna bilder: Kurikara, Ichi-no-Tani, Yashima). |
 | `slaget-vid-uji-1180` | 2026-11-26: Enda kandidaten (Fenixhallen i Byōdō-in) används i stället för händelsen `byodo-in-blir-tempel`; samma fil används inte för två händelser. En bild som visar slaget återstår att söka. |
 | `mongolerna-anfaller-vastra-xia` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `mongolerna-intar-buchara` | 2026-11-26: Ingen kandidat i listan; sökningen efter Kalyanminareten stoppades av HTTP 429. |
@@ -1506,6 +1504,30 @@ Tre av nitton händelser fick en bild (`den-syriska-elefanten`, `pazyrykgravarna
 | `cuju-bollspel-i-kina` | Ett amulettmynt från Songdynastin (960–1279), mer än tusen år efter händelsen och med okänt upphov. |
 | `qins-enandekrig` | Bara en modern karta. |
 | `chu-han-kriget` | Bara en modern karta. |
+
+## Asien 204 f.Kr.–1400, kandidater på disk (#3092, 2026-12-11)
+
+Två av nitton händelser fick en bild (`genpeikriget`, `yingpanmannen`; för den senare ett tygstycke ur dräkten, inga kvarlevor). Kandidaterna hämtades hemifrån (grenarna `inkommande/kandidater-asien` och `inkommande/kandidater-nya-satt`, som hade samma filer för de här händelserna, utom en extra kopia av fotot av Gula flodens gamla lopp), och licensen lästes i varje vald filsidas wikitext. De här sjutton prövades igen och lämnas:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `slaget-vid-weifloden` | Målningen visar enligt filsidan Dunganupproret (1862–1877); den andra är ett nutida foto av en staty i Virginia. Fel motiv. |
+| `slaget-vid-gindarus` | Bara två atlaskartor från 1900-talets början. |
+| `jordbavningen-i-judeen-31-fkr` | En litografi av Tiberias (David Roberts) utan koppling till jordbävningen och en bokbild med licensen "No restrictions", som inte är en tillåten mall. |
+| `gula-floden-byter-lopp-ar-11` | En satellitbild av dagens delta och ett foto (2012) av ett gammalt flodlopp där filsidan inte säger vilket. |
+| `vita-hastens-tempel` | Bara nutida foton av det thailändska templet i tempelområdet, inte det ursprungliga templet. |
+| `rabatakinskriften` | Båda kandidaterna visar inskriften från Surkh Kotal, en annan inskrift. |
+| `slaget-vid-vita-vargens-berg` | Bara en modern karta. |
+| `jordbavningarna-i-galileen-363` | Foton av två synagogruiner som filsidorna inte kopplar till jordbävningarna. |
+| `arabiska-erovringarna` | Bara en modern karta. |
+| `jerusalem-intas-637` | Ett foto av Al-Aqsa-moskén (1982) utan stöd för kopplingen till kapitulationen. |
+| `slaget-vid-jalula` | Två stridsdiagram ritade av en Wikimedia-användare utan källa. |
+| `slaget-vid-zab` | En illustration från 1962 med svag proveniens. |
+| `slaget-vid-uji-1180` | Fenixhallen i Byōdō-in visar inte slaget och används redan för `byodo-in-blir-tempel`. |
+| `sukhothairiket-grundas` | Fotot av Wat Mahathat (CC BY 4.0 enligt API:et) har licensen i en användarmall (`User:Argenberg/License`) som verktyget inte känner igen och som är föreslagen för radering; enligt rutinen avstås hellre. Templet grundades dessutom på 1300-talet enligt filsidan. Den andra kandidaten är en karta. |
+| `forsta-slaget-i-hakatabukten` | Försvarsmuren vid Hakata ur Mōko Shūrai Ekotoba; filsidan säger inte att muren fanns 1274. |
+| `mongolerna-landar-pa-tsushima-1274` | Bara en kinesisk karta från 1754. |
+| `malacka-grundas` | Portugisiska tennmynt från 1500-talet, utan koppling till grundandet. |
 
 ## Asien 1872–1953, nya söksätt (#3118, 2026-12-11)
 
