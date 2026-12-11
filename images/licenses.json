@@ -2817,6 +2817,21 @@
       }
     },
     {
+      "eventId": "den-syriska-elefanten",
+      "eventTitle": "Den syriska elefanten",
+      "file": "images/events/den-syriska-elefanten.webp",
+      "kind": "historisk",
+      "credit": "Nina de Garis Davies (Metropolitan Museum of Art) / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-den-syriska-elefanten",
+        "title": "Syrians Bringing an Elephant and a Bear, Tomb of Rekhmire MET DP161256 – Nina de Garis Davies (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Syrians_Bringing_an_Elephant_and_a_Bear,_Tomb_of_Rekhmire_MET_DP161256.jpg",
+        "license": "CC0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "denisovaner",
       "eventTitle": "Denisovaner, en grupp människor som påvisats genom DNA",
       "file": "images/events/denisovaner.webp",
@@ -3047,6 +3062,21 @@
         "title": "The Cession of the District of Matavai in the Island of Otaheite to Captain James Wilson for the Use of the Missionaries Sent Thither by that Society in the Ship Duff, 1801 – Francesco Bartolozzi (1727–1815) (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:The_Cession_of_the_District_of_Matavai_in_the_Island_of_Otaheite_to_Captain_James_Wilson_for_the_Use_of_the_Missionaries_Sent_Thither_by_that_Society_in_the_Ship_Duff,_1801.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "dujiangyan",
+      "eventTitle": "Dujiangyan, bevattning som används än i dag",
+      "file": "images/events/dujiangyan.webp",
+      "kind": "historisk",
+      "credit": "xiquinhosilva / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-dujiangyan",
+        "title": "Dujiangyan Scenic Area 36653-Dujiangyan (49067677038) – xiquinhosilva (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Dujiangyan_Scenic_Area_36653-Dujiangyan_(49067677038).jpg",
+        "license": "CC BY 2.0",
         "checked": "2026-12-11"
       }
     },
@@ -9471,6 +9501,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_du_Palais_des_Papes.jpg",
         "license": "CC BY-SA 2.0 FR",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "pazyrykgravarna",
+      "eventTitle": "Pazyrykgravarna i Altaj",
+      "file": "images/events/pazyrykgravarna.webp",
+      "kind": "historisk",
+      "credit": "Ninara / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-pazyrykgravarna",
+        "title": "Pazyryk carpet (10169022503) – Ninara (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pazyryk_carpet_(10169022503).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
