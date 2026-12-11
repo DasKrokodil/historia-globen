@@ -57,6 +57,49 @@ test('Tillbaka återställer år och kamera, sparar historiken och lämnar synli
   } finally { globalThis.document = oldDocument; globalThis.window = oldWindow; }
 });
 
+test('defer och release: hoppet görs först, "Från 1325 · Tillbaka" visas först när introduktionen stängs (#3404)', () => {
+  const oldDocument = globalThis.document, oldWindow = globalThis.window;
+  const doc = new EventTarget();
+  globalThis.document = doc;
+  globalThis.window = new EventTarget();
+  class Element extends EventTarget {
+    hidden = true; textContent = '';
+    contains(target) { return target === this; }
+    focus() { doc.activeElement = this; }
+  }
+  const elements = Object.fromEntries(['jump-back', 'jump-back-text', 'jump-back-button', 'year-jump'].map(id => [id, new Element()]));
+  const timeline = Object.assign(new EventTarget(), { year: 1325, pause() {}, play() {} });
+  const globe = { view: { lat: 1, lon: 2, zoom: 1 }, flyTo() {}, setZoom() {} };
+  const app = { $: id => elements[id], timeline, globe, refresh() {}, address: { flush() {} } };
+  try {
+    const back = createJumpBack(app, { schedule: () => 1, cancel: () => {} });
+    const jump = year => () => { timeline.year = year; timeline.dispatchEvent(new Event('change')); };
+    back.defer(jump(1889));
+    assert.equal(timeline.year, 1889, 'året flyttas direkt');
+    assert.equal(elements['jump-back'].hidden, true, 'ingen rad medan introduktionen är öppen');
+    // Escape och klick stänger introduktionen och får inte tappa utgångsläget
+    doc.dispatchEvent(Object.assign(new Event('keydown'), { key: 'Escape' }));
+    back.release();
+    assert.equal(elements['jump-back'].hidden, false);
+    assert.equal(elements['jump-back-text'].textContent, 'Från 1325');
+    elements['jump-back-button'].dispatchEvent(new Event('click'));
+    assert.equal(timeline.year, 1325, 'Tillbaka återställer utgångsåret');
+    assert.equal(elements['jump-back'].hidden, true);
+    // Hoppar introduktionen till samma år som besökaren redan stod på finns inget att gå tillbaka till
+    back.defer(jump(1325));
+    back.release();
+    assert.equal(elements['jump-back'].hidden, true);
+    // Flyttar något annat året medan introduktionen är öppen gäller det året, inte det gamla utgångsläget
+    back.defer(jump(1889));
+    timeline.year = 1900;
+    timeline.dispatchEvent(new Event('change'));
+    back.release();
+    assert.equal(elements['jump-back'].hidden, true);
+    back.release(); // utan sparat läge händer ingenting
+    assert.equal(elements['jump-back'].hidden, true);
+  } finally { globalThis.document = oldDocument; globalThis.window = oldWindow; }
+});
+
 test('förhandsvisningen av nästa fun fact förbrukar inte regionbalansen (#997)', async () => {
   const oldMatch = globalThis.matchMedia;
   globalThis.matchMedia = () => ({ matches: false });

@@ -808,6 +808,9 @@ body {
   cursor: pointer;
 }
 .detail h3 { margin: 0 0 2px; font: 400 19px/1.2 var(--f-display); text-wrap: balance; }
+/* Raden "Från 1324 · du står nu på 1889" (#3413): året har flyttats sedan kortet öppnades, så kortet gäller inte "nu". Dold när året står kvar. */
+.detail .detail-year-note { margin: 2px 0 6px; padding: 3px 8px; font: 500 11.5px/1.4 var(--f-mono); color: var(--card-ink, var(--parchment)); background: color-mix(in srgb, var(--card-accent, var(--brass)) 14%, transparent); border-left: 3px solid var(--card-accent, var(--brass)); border-radius: 0 6px 6px 0; }
+.detail .detail-year-note[hidden] { display: none; }
 .detail .meta { font: 400 11.5px/1.4 var(--f-mono); color: var(--card-accent, var(--brass)); }
 /* Vad tecknet i rikets rubrik är (#1148): flagga, symbol eller modern återgivning */
 .detail .symbol-kind { margin: -2px 0 8px; font: 400 12px/1.4 var(--f-body); font-style: italic; color: var(--card-dim, var(--parchment-dim)); }

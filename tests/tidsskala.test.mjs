@@ -55,12 +55,12 @@ test('segmentAt ger segmentet för ett år, och gränsåret hör till det segmen
   }
 });
 
-test('skalraden: samma segment ger "Här är …", ett segmentbyte ger "Ny skala … (förut …)"', () => {
+test('skalraden: samma segment ger "Här är …", ett segmentbyte ger "Nu är … (förut …)"', () => {
   const here = scaleText(1325);
-  assert.match(here, /^Här är en tiondel av tidslinjen ≈ 420 år$/);
+  assert.match(here, /^Här är en tiondel av reglaget cirka 420 år$/);
   assert.equal(scaleText(1325, segmentAt(1325)), here); // ingen skarv: samma text
   const crossed = scaleText(1325, segmentAt(500));
-  assert.match(crossed, /^Ny skala: en tiondel ≈ 420 år \(förut 790\)$/);
+  assert.match(crossed, /^Nu är en tiondel av reglaget ≈ 420 år \(förut 790\)$/);
   assert.match(scaleText(-50000, segmentAt(-2000)), /≈ 18\s000 år \(förut 1200\)/);
   assert.match(scaleText(-5000, segmentAt(-2000)), /≈ 1400 år \(förut 1200\)/); // över gränsen mellan reglagen
 });
