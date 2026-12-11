@@ -8865,6 +8865,7 @@
     {"id": "wp-kdka-am", "title": "KDKA (AM) – Wikipedia", "url": "https://en.wikipedia.org/wiki/KDKA_(AM)", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wp-benguela-railway", "title": "Benguela railway – Wikipedia", "url": "https://en.wikipedia.org/wiki/Benguela_railway", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wp-tokaido-road", "title": "Tōkaidō (road) – Wikipedia", "url": "https://en.wikipedia.org/wiki/T%C5%8Dkaid%C5%8D_(road)", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
-    {"id": "wp-edo-five-routes", "title": "Edo Five Routes – Wikipedia", "url": "https://en.wikipedia.org/wiki/Edo_Five_Routes", "license": "CC BY-SA 4.0", "checked": "2026-12-11"}
+    {"id": "wp-edo-five-routes", "title": "Edo Five Routes – Wikipedia", "url": "https://en.wikipedia.org/wiki/Edo_Five_Routes", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "itinere", "title": "Itiner-e: A High-Resolution Dataset of Roads of the Roman Empire, static version 2024 (de Soto, Pažout, Brughmans m.fl., Zenodo, doi:10.5281/zenodo.17122148); Via Appias sträcka Rom–Capua (Appius Claudius Caecus, 312 f.Kr.)", "url": "https://zenodo.org/records/17122148", "license": "CC BY 4.0", "checked": "2026-12-11"}
   ]
 }

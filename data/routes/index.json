@@ -9,6 +9,7 @@
   "data/routes/vikingar.json",
   "data/routes/kryddvagarna.json",
   "data/routes/cook.json", "data/routes/ibn-battuta.json",
-  "data/routes/slavhandeln.json"
+  "data/routes/slavhandeln.json",
+  "data/routes/transport.json"
  ]
 }
