@@ -8839,6 +8839,7 @@
     {"id": "wp-mbabane", "title": "Mbabane – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mbabane", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wd-q1050", "title": "Eswatini (Q1050) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1050", "license": "CC0", "checked": "2026-12-11"},
     {"id": "commons-bild-kejsarsnitt-i-kahura-1879", "title": "Uganda cesarean section – en:Robert William Felkin (Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:Uganda_cesarean_section.gif", "license": "Public domain", "checked": "2026-12-11", "note": "Filsidan har mallen PD-USGov-HHS-NIH (bilden kommer från National Library of Medicines utställning), men anger Robert William Felkin (1853–1926) som upphov och 1879 som datum, publicerad i Edinburgh Medical Journal 1884; mallen är tveksam men teckningen är fri genom ålder, 707 × 427 px. Flaggat för granskaren (filsidans mall PD-USGov är fel; fri genom ålder, Felkin 1853–1926; operationsteckning, bedöm för elever)."},
-    {"id": "wd-q39", "title": "Switzerland (Q39) – Wikidata", "url": "https://www.wikidata.org/wiki/Q39", "license": "CC0", "checked": "2026-12-11"}
+    {"id": "wd-q39", "title": "Switzerland (Q39) – Wikidata", "url": "https://www.wikidata.org/wiki/Q39", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "pbdb", "title": "The Paleobiology Database (PBDB Data Service: tidsskala, släkten och fynd)", "url": "https://paleobiodb.org/data1.2/", "license": "CC0", "checked": "2026-12-11"}
   ]
 }
