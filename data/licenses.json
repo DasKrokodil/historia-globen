@@ -4338,6 +4338,7 @@
         "wp-mongol-khwarazm",
         "wp-mongol-song",
         "wp-mongol-western-xia",
+        "wp-mongolia",
         "wp-monrovia",
         "wp-monte-alban",
         "wp-monte-alegre-state-park",
@@ -8906,6 +8907,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-CambodiaGov, PD-OpenClipart, PD-Pre1978)",
+      "sourceIds": [
+        "commons-flagga-cambodia"
+      ]
+    },
+    {
       "license": "Public domain (PD-Cameroon)",
       "sourceIds": [
         "commons-vapen-kamerun"
@@ -9112,6 +9119,12 @@
       "license": "Public domain (PD-MD-exempt)",
       "sourceIds": [
         "commons-flagga-moldova"
+      ]
+    },
+    {
+      "license": "Public domain (PD-MM-exempt)",
+      "sourceIds": [
+        "commons-flagga-myanmar"
       ]
     },
     {
@@ -9486,6 +9499,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-ineligible, PD-self, PD-shape)",
+      "sourceIds": [
+        "commons-flagga-east-timor"
+      ]
+    },
+    {
       "license": "Public domain (PD-ineligible, PD-shape)",
       "sourceIds": [
         "commons-flagga-ivory-coast"
@@ -9497,6 +9516,7 @@
         "commons-flagga-cameroon-1957",
         "commons-flagga-cameroon-1961",
         "commons-flagga-greece-1863",
+        "commons-flagga-laos",
         "commons-flagga-skane",
         "commons-flagga-spanska-republiken",
         "commons-flagga-sudan-1956",
