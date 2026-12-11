@@ -467,6 +467,8 @@ För huvudstäderna i omgång 15 av #3074 (#3347, 62 historiska riken) är städ
 
 För huvudstäderna i omgång 16 av #3074 (#3353, 11 riken och stater) är städerna kontrollerade på samma sätt mot engelska Wikipedias artiklar och mot rikenas och några huvudstäders poster i [Wikidata](https://www.wikidata.org/) (CC0), med 7 nya källposter i `data/sources.json` (Wikipedia, CC BY-SA 4.0, länkade faktakällor).
 
+För huvudstäderna i omgång 17 av #3074 (#3359, 8 moderna stater) är städerna och åren kontrollerade mot engelska Wikipedias artiklar om staterna och städerna och mot [Wikidata](https://www.wikidata.org/) (CC0), med 24 nya källposter i `data/sources.json` (Wikipedia, CC BY-SA 4.0, länkade faktakällor).
+
 För huvudstäderna i omgång 2 av #3074 (#3176) är årtalen och städerna kontrollerade mot engelska Wikipedias artiklar [Phrygia](https://en.wikipedia.org/wiki/Phrygia), [Lu (state)](https://en.wikipedia.org/wiki/Lu_(state)) och [Song (state)](https://en.wikipedia.org/wiki/Song_(state)) (Wikipedia, CC BY-SA 4.0, länkade faktakällor) och rikenas befintliga källor. Städernas Wikidata-id och koordinater kommer från [Wikidata](https://www.wikidata.org/) (CC0).
 
 För Nordmakedoniens landskort kommer dateringen av träpålarna vid Ohridsjön från [Bolliger m.fl.](https://zenodo.org/records/7882159) (CC BY 4.0) och fyndplatsens läge från [Holguin m.fl.](https://eprints.whiterose.ac.uk/id/eprint/225136/) (CC BY). Kortets övriga nya händelser bygger på Wikidata (CC0) och Europeiska kommissionen (CC BY 4.0). GeoNames punkt för Skopje (CC BY 4.0) används för landsomfattande händelser och urvalet av rikesperioder.
