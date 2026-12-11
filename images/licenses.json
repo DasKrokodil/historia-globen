@@ -1545,6 +1545,21 @@
       }
     },
     {
+      "eventId": "bessemerstal-i-edsken",
+      "eventTitle": "Bessemerstål i Edsken",
+      "file": "images/events/bessemerstal-i-edsken.webp",
+      "kind": "historisk",
+      "credit": "Axel Johan Josef Guinchard / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-bessemerstal-i-edsken",
+        "title": "Edsken. Das erste Bessemerwerk der Welt (1858) – Axel Johan Josef Guinchard (1873-1934) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Edsken._Das_erste_Bessemerwerk_der_Welt_(1858).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "biafrakriget",
       "eventTitle": "Biafrakriget (nigerianska inbördeskriget)",
       "file": "images/events/biafrakriget.webp",
@@ -4245,6 +4260,21 @@
       }
     },
     {
+      "eventId": "grundlagen-i-tarnovo",
+      "eventTitle": "En grundlag i Tarnovo",
+      "file": "images/events/grundlagen-i-tarnovo.webp",
+      "kind": "historisk",
+      "credit": "Bulgarian Constituent Assembly / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-grundlagen-i-tarnovo",
+        "title": "BASA-173K-6-3116-Tarnovo Constitution – Bulgarian Constituent Assembly (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:BASA-173K-6-3116-Tarnovo_Constitution.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "gruvarbetarna-i-copiapo-raddas",
       "eventTitle": "De 33 gruvarbetarna i Chile räddas",
       "file": "images/events/gruvarbetarna-i-copiapo-raddas.webp",
@@ -6436,6 +6466,21 @@
       "credit": "AI-genererad med ChatGPT, 2026-10-29",
       "license": "CC BY 4.0",
       "source": null
+    },
+    {
+      "eventId": "kongobyn-i-tervuren-1897",
+      "eventTitle": "”Kongobyn” i Tervuren",
+      "file": "images/events/kongobyn-i-tervuren-1897.webp",
+      "kind": "historisk",
+      "credit": "Alphonse Gautier / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kongobyn-i-tervuren-1897",
+        "title": "Congolese village at 1897 Brussels International Exposition (Alphonse Gautier) – Alphonse Gautier (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Congolese_village_at_1897_Brussels_International_Exposition_(Alphonse_Gautier).png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
     },
     {
       "eventId": "konstantinopels-fall",
@@ -16152,6 +16197,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ethiopian_warriors_during_the_Zemene_Mesafint.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "zetski-dom-oppnar",
+      "eventTitle": "Teatern Zetski dom i Cetinje (1888)",
+      "file": "images/events/zetski-dom-oppnar.webp",
+      "kind": "historisk",
+      "credit": "Qasinka / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-zetski-dom-oppnar",
+        "title": "2023 Cetinje theatre – Qasinka (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:2023_Cetinje_theatre.jpg",
+        "license": "CC0",
+        "checked": "2026-12-11"
       }
     },
     {
