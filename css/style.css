@@ -248,7 +248,7 @@ body {
   border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0,0,0,.5);
 }
 .jump-pop[hidden] { display: none; }
-.jump-label { display: block; margin-bottom: 8px; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.jump-label { display: block; margin-bottom: 8px; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .jump-row { display: flex; gap: 6px; align-items: stretch; }
 .jump-input {
   flex: 1 1 0; min-width: 0; height: 38px; padding: 0 10px;
@@ -260,7 +260,7 @@ body {
   font: 500 12px/1 var(--f-mono); color: var(--parchment); background: var(--night); border: 0; cursor: pointer;
 }
 .jump-era { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
-.jump-era > span { margin-right: auto; font: 500 11px/1.3 var(--f-mono); color: var(--parchment-dim); }
+.jump-era > span { margin-right: auto; font: 500 12px/1.3 var(--f-mono); color: var(--parchment-dim); }
 .jump-era-btn { padding: 0 10px; border: 1px solid var(--control-line); border-radius: 8px; }
 .jump-era .jump-era-btn { min-height: 44px; }
 .jump-era-btn[aria-pressed="true"] { background: var(--brass); color: var(--night); }
@@ -274,7 +274,7 @@ body {
 }
 .jump-epoch:hover { border-color: var(--brass-deep); }
 .jump-epoch-name { font: 400 12px/1.25 var(--f-body); }
-.jump-epoch-year { font: 500 11px/1 var(--f-mono); color: var(--brass); }
+.jump-epoch-year { font: 500 12px/1 var(--f-mono); color: var(--brass); }
 /* Datumresultatet (#551, #590): raderna är knappar som öppnar händelsen */
 .jump-date-result p { margin: 10px 0 6px; font: 500 12px/1.4 var(--f-mono); color: var(--parchment-dim); }
 .jump-date-result ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
@@ -485,14 +485,14 @@ body {
 .focus-tabs.has-more-left { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
 .focus-tabs.has-more-left.has-more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
 .focus-sort { align-items: center; margin-bottom: 0; }
-.focus-sort .chip-btn { padding: 4px 8px; font-size: 11.5px; background: transparent; }
+.focus-sort .chip-btn { padding: 4px 8px; font-size: 12px; background: transparent; }
 .focus-sort .chip-btn[aria-pressed="true"] { background: var(--night-3); color: var(--brass); border-color: var(--brass-deep); }
-.focus-sort-label { flex: none; margin-right: 2px; font: 600 10.5px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--parchment-dim); }
+.focus-sort-label { flex: none; margin-right: 2px; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--parchment-dim); }
 /* Fokusgrupper (#507): bara en innehållsgrupp är öppen samtidigt. */
 .focus-group { border-top: 1px solid var(--line); }
 .focus-group-toggle {
   display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 40px; padding: 9px 10px;
-  color: var(--brass); background: transparent; border: 0; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-align: left; text-transform: uppercase; cursor: pointer;
+  color: var(--brass); background: transparent; border: 0; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-align: left; text-transform: uppercase; cursor: pointer;
 }
 .focus-group-toggle:hover { background: var(--night-3); }
 .focus-group-count { color: var(--parchment-dim); }
@@ -528,8 +528,8 @@ body {
 .focus-item .focus-name { flex: 1 1 0; min-width: 0; overflow-wrap: break-word; } /* långa namn bryts inom raden, inte under färgen */
 .focus-also { color: var(--brass); }
 .focus-note { max-width: 320px; } /* förklaring under rubrikerna i Fokus (#138) */
-.layer-heading { margin: 8px 10px 2px; padding-top: 8px; border-top: 1px solid var(--line); font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
-.layer-note { flex-basis: 100%; padding-left: 26px; font: 400 11px/1.3 var(--f-mono); color: var(--parchment-dim); }
+.layer-heading { margin: 8px 10px 2px; padding-top: 8px; border-top: 1px solid var(--line); font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.layer-note { flex-basis: 100%; padding-left: 26px; font: 400 12px/1.3 var(--f-mono); color: var(--parchment-dim); }
 /* Raden under ett påslaget lager som saknar data i året (#1960): vanlig text under raden, ingen dämpning av lagret */
 .layer-coverage { margin: -5px 10px 6px 36px; font: 400 11px/1.3 var(--f-mono); color: var(--parchment-dim); overflow-wrap: anywhere; }
 .layer-coverage[hidden] { display: none; }
@@ -552,7 +552,7 @@ body {
   .layer-opacity input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; }
 }
 /* Grupper och förinställda vyer i Lager (#357) */
-.layer-subheading { margin: 8px 10px 2px; font: 500 10.5px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment-dim); }
+.layer-subheading { margin: 8px 10px 2px; font: 500 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment-dim); }
 .view-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px 10px 8px; }
 /* Förvalen som kort (#1574): namnet och en mening om vad vyn visar på kartan */
 .view-chip {
@@ -561,7 +561,7 @@ body {
   background: transparent; border: 1px solid var(--control-line); border-radius: 10px; cursor: pointer;
 }
 .view-chip-name { font-weight: 600; }
-.view-chip-desc { font: 400 11px/1.3 var(--f-body); color: var(--parchment-dim); }
+.view-chip-desc { font: 400 12px/1.3 var(--f-body); color: var(--parchment-dim); }
 .view-chip:hover { background: var(--night-3); border-color: var(--brass-deep); }
 .view-chip[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: var(--night); }
 .view-chip[aria-pressed="true"] .view-chip-desc { color: color-mix(in srgb, var(--night) 80%, transparent); }
@@ -730,6 +730,8 @@ body {
   color: var(--parchment-dim);
 }
 .event-item.is-near .ttl { color: var(--parchment-dim); font-weight: 500; }
+/* Kategorin som text (#3409, U-27): först i metaraden på bred skärm, så att den som inte ser färgpricken kan läsa den. I smal skärm är raden trång: där står namnet bara i knappens namn (aria-label). */
+@media (max-width: 760px) { .event-btn .meta .cat { display: none; } }
 .empty-note { padding: 12px 10px; color: var(--parchment-dim); font-size: 13px; line-height: 1.45; }
 
 /* ---------- Samtidigt-panelen i faktarutans stil (#1317, del 3) ----------
@@ -922,7 +924,7 @@ body {
 }
 .ff-tab .count { /* siffran på fliken: luft, rundning och en variabel i stället för en hårdkodad färg (#1387) */
   display: inline-block; min-width: 18px; margin-left: 4px; padding: 2px 6px; border-radius: 999px;
-  background: var(--ff-ink-soft); color: var(--parchment); font: 600 11px/1 var(--f-mono); text-align: center;
+  background: var(--ff-ink-soft); color: var(--parchment); font: 600 12px/1 var(--f-mono); text-align: center;
 }
 .ff-peek-count { display: none; } /* siffran i den stängda panelen i smal skärm ("Visste du? 4", #1867) */
 .ff-text { margin: 8px 0 10px; font: 400 19px/1.32 var(--f-display); text-wrap: pretty; }
@@ -982,7 +984,7 @@ body {
 .ff-reserve-top { display: flex; align-items: center; gap: 6px; }
 .ff-pic .ff-reserve-icon { width: 30px; height: 30px; object-fit: contain; background: none; opacity: .88; }
 .ff-reserve-year { font: 600 13px/1 var(--f-mono); color: var(--card-ink); }
-.ff-reserve-category { font: 600 9px/1 var(--f-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--card-ink); opacity: .8; }
+.ff-reserve-category { font: 600 12px/1 var(--f-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--card-ink); opacity: .8; }
 .ff-pic.ff-reserve .ff-cap { position: static; align-items: center; gap: 4px; padding: 0; background: none; }
 .ff-pic.ff-reserve .ff-name { align-self: center; text-align: center; color: var(--card-ink); text-shadow: none; font-family: var(--f-display); font-size: 14px; }
 .ff-symbol.ff-pic { height: 96px; }
@@ -1039,7 +1041,7 @@ body {
 @media (max-width: 760px) { .settings-card { width: auto; } .settings-card .panel-x { min-width: 44px; min-height: 44px; } .settings-rows .layer-row { min-height: 44px; } }
 .teacher-intro, .teacher-text { margin: 8px 0 0; font: 400 13px/1.45 var(--f-body); color: var(--parchment-dim); }
 .teacher-section { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
-.teacher-h { margin: 0; font: 500 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.teacher-h { margin: 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .teacher-section .teacher-text { margin-top: 4px; }
 .teacher-more { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; }
 .teacher-more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font: 600 13px/1.4 var(--f-body); color: var(--brass); }
@@ -1050,7 +1052,7 @@ body {
 .teacher-lesson { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding: 8px 0; }
 .teacher-lesson + .teacher-lesson { border-top: 1px solid var(--line); }
 .teacher-lesson-title { grid-column: 1; font: 400 17px/1.2 var(--f-display); color: var(--parchment); }
-.teacher-lesson-meta { grid-column: 1; font: 500 11px/1.3 var(--f-mono); letter-spacing: .06em; color: var(--brass); }
+.teacher-lesson-meta { grid-column: 1; font: 500 12px/1.3 var(--f-mono); letter-spacing: .06em; color: var(--brass); }
 .teacher-lesson-start { grid-column: 2; grid-row: 1 / span 2; }
 .teacher-lesson-copy { grid-column: 1 / -1; justify-self: start; min-height: 24px; font-size: 12.5px; }
 @media (max-width: 760px) { .teacher-lesson-copy { min-height: 44px; } }
@@ -1085,12 +1087,12 @@ body {
 .intro-dialog[hidden] { display: none; }
 .intro-box, .quiz-box { box-sizing: border-box; width: min(480px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 18px; border: 1px solid var(--brass-deep); border-radius: var(--r); background: var(--night-2); box-shadow: 0 16px 42px rgba(0, 0, 0, .55); animation: intro-in .24s ease-out; }
 .intro-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.intro-progress { margin: 0; font: 500 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.intro-progress { margin: 0; font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .intro-head .panel-x { flex: none; }
 .intro-title { margin: 10px 0 0; font: 400 25px/1.1 var(--f-display); color: var(--parchment); }
 .intro-text { margin: 8px 0 0; font: 400 15px/1.45 var(--f-body); color: var(--parchment-dim); }
 .intro-event { margin-top: 14px; padding: 13px 14px; border: 1px solid var(--control-line); border-radius: 10px; background: color-mix(in srgb, var(--night) 72%, transparent); }
-.intro-event-label { margin: 0; font: 500 10.5px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.intro-event-label { margin: 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .intro-event-title { margin: 6px 0 0; font: 400 20px/1.15 var(--f-display); color: var(--parchment); }
 .intro-event-meta { margin: 5px 0 0; font: 400 12px/1.4 var(--f-mono); color: var(--parchment-dim); }
 .intro-funfact { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font: 400 14px/1.5 var(--f-body); color: var(--parchment); }
@@ -1202,6 +1204,10 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .app.lesson .view-mode, .app.lesson .style-mode, .app.lesson #btn-layers, .app.lesson #btn-focus, .app.lesson #btn-tour, .app.lesson #btn-intro,
 .app.lesson #filters, .app.lesson #panel-filters, .app.lesson .focus-btn, .app.lesson [data-follow-war],
 .app.lesson #btn-teacher, .app.lesson .help-teacher, .app.lesson #btn-support, .app.lesson .app.lesson #tour-close, .app.lesson #tour-end, .app.lesson .story-tour { display: none !important; }
+/* Tomma rubriker i lektionsläget (#3407, U-10): raderna ovan döljs, men rubriken över dem stod kvar ("För skolan" över ingenting; "Utforska" i mobil, där Samtidigt
+   ligger i översta raden och gruppen bara har rubriken kvar). Bara rubriker utan synligt innehåll döljs; "Lär dig", "Anpassa" och "Hjälp projektet" har kvar sina rader. */
+.app.lesson .extra-label:has(+ #btn-teacher) { display: none; }
+.app.lesson .action-group:has(> #ag-explore):not(:has(> #btn-panel)) { display: none; }
 .tour-lesson-end { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--control-line); }
 .tour-lesson-end[hidden] { display: none; }
 .tour-lesson-end-label { margin: 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
@@ -1439,7 +1445,7 @@ html.calm .year-tip { animation: none; }
 @media (prefers-reduced-motion: reduce) { .year-tip { animation: none; } }
 /* Teckenförklaring under tidslinjen (#1003): samma tecken som på linjen, hopfällbar */
 /* Raden ligger i tidsradens nedre marginal (12 px) och gör den bara 2 px högre: korten ovanför ligger på fasta avstånd från tidsraden */
-.timeline-legend { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 14px; height: 14px; margin: 0 0 -12px; white-space: nowrap; overflow-x: clip; overflow-y: visible; font: 400 11px/14px var(--f-mono); color: var(--parchment-dim); }
+.timeline-legend { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 14px; height: 14px; margin: 0 0 -12px; white-space: nowrap; overflow-x: clip; overflow-y: visible; font: 400 12px/14px var(--f-mono); color: var(--parchment-dim); }
 .timeline-legend summary { position: relative; cursor: pointer; color: var(--brass); display: inline-flex; align-items: center; padding-inline: 3px; margin-inline-end: -6px; } /* 3 px luft för den inåtvända fokusringen (#2128); marginalen tar tillbaka den plats raden annars skulle förlora, så att posterna efter ligger som förut */
 .timeline-legend summary::before { content: ""; position: absolute; inset: 0 -8px -10px; } /* tryckyta på minst 24 px (#1138), nedåt så att den inte tar yta från reglaget; ramen klipps inte */
 .timeline-legend summary:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; border-radius: 4px; } /* inåt: raden ligger längst ner, och en ring utanför klipptes av fönstrets underkant och gick över årtalen (#2128) */
@@ -1450,7 +1456,7 @@ html.calm .year-tip { animation: none; }
 .tl-diamond { width: 8px; height: 8px; transform: rotate(45deg); border-radius: 1px; }
 .tl-bar { width: 3px; height: 12px; border-radius: 2px; }
 .app.lesson .timeline-legend { display: none; }
-.timeline-scale-note { pointer-events: none; /* bara text över reglagets nedre kant: ett tryck där ska hoppa till året */ display: flex; align-items: center; height: 14px; margin: 0 0 -14px; white-space: nowrap; overflow: hidden; font: 400 11px/14px var(--f-mono); color: var(--brass); }
+.timeline-scale-note { pointer-events: none; /* bara text över reglagets nedre kant: ett tryck där ska hoppa till året */ display: flex; align-items: center; height: 14px; margin: 0 0 -14px; white-space: nowrap; overflow: hidden; font: 400 12px/14px var(--f-mono); color: var(--brass); }
 .timeline-scale-note[hidden] { display: none; }
 .timeline-scale-note:not([hidden]) + .timeline-legend:not(:focus-within) { visibility: hidden; } /* samma lucka: teckenförklaringen döljs medan skalraden syns, som vid engångstipset */
 /* Men "Tecken" ska gå att nå med Tab från reglaget, som visar skalraden när det får fokus (#2128): en dold förälder tar bort fokus från alla barn, så
@@ -1513,7 +1519,16 @@ html.calm .year-tip { animation: none; }
   .presentation-mode .level-switch { bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); min-height: 40px; }
   .presentation-mode .level-btn { height: 40px; border-radius: 20px; font-size: 14px; }
 }
-.timeline-mark-note { pointer-events: none; /* noten är bara text och ligger över reglagets nedre kant: ett tryck där ska hoppa till året */ margin: -2px 0 0; min-height: 16px; font: 400 11px/1.3 var(--f-mono); color: var(--parchment-dim); }
+.timeline-mark-note { pointer-events: none; /* noten är bara text och ligger över reglagets nedre kant: ett tryck där ska hoppa till året */ margin: -2px 0 0; min-height: 16px; font: 400 12px/1.3 var(--f-mono); color: var(--parchment-dim); }
+/* Bara en rad åt gången i bottenremsan (#3407, U-11): markeringsnoten, skalraden, engångstipset och teckenförklaringen delar samma rad och låg förut över varandra.
+   Ordningen är markeringsnot, skalrad, tips, teckenförklaring: den som kommer först döljer de efter sig (visibility, så att inget flyttas). Markeringsnoten döljs av
+   js/timeline.js efter fyra sekunder. "Tecken" ska gå att nå med Tab även då (samma lösning som för skalraden ovan), och får "Tecken" fokus tonas noten ned i stället för
+   att försvinna, så att skärmläsaren ändå får den. */
+.timebar:has(.timeline-mark-note:not([hidden])) :is(.timeline-scale-note, .year-tip) { visibility: hidden; }
+.timebar:has(.timeline-mark-note:not([hidden])) .timeline-legend:not(:focus-within) { visibility: hidden; }
+.timebar:has(.timeline-mark-note:not([hidden])) .timeline-legend:not(:focus-within) summary { visibility: visible; opacity: 0; pointer-events: none; }
+.timebar:has(.timeline-legend:focus-within) .timeline-mark-note { opacity: 0; }
+.timebar:has(.timeline-scale-note:not([hidden])) .year-tip { visibility: hidden; }
 .thumb {
   position: absolute; top: 4px; width: 0; height: 28px;
   pointer-events: none;
@@ -1528,7 +1543,7 @@ html.calm .year-tip { animation: none; }
 .tick {
   position: absolute; top: 0;
   transform: translateX(-50%);
-  font: 400 10.5px/1 var(--f-mono);
+  font: 400 12px/1 var(--f-mono);
   color: var(--parchment-dim);
   white-space: nowrap;
   padding-top: 6px;
@@ -1817,7 +1832,7 @@ html.calm .year-tip { animation: none; }
 .src-table-wrap { overflow-x: auto; }
 .src-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .src-table th, .src-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.src-table th { font: 500 11px/1.2 var(--f-mono); color: var(--parchment-dim); text-transform: uppercase; letter-spacing: .05em; }
+.src-table th { font: 500 12px/1.2 var(--f-mono); color: var(--parchment-dim); text-transform: uppercase; letter-spacing: .05em; }
 .src-table td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .src-table a { color: var(--brass); }
 .used-by { color: var(--parchment-dim); }
@@ -1839,7 +1854,7 @@ html.calm .year-tip { animation: none; }
 .src-group[aria-pressed="true"] { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); }
 .src-group:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .src-group-name { font: 400 17px/1.15 var(--f-display); }
-.src-group-meta { font: 500 11px/1.3 var(--f-mono); color: var(--parchment-dim); }
+.src-group-meta { font: 500 12px/1.3 var(--f-mono); color: var(--parchment-dim); }
 .src-bar { display: flex; height: 5px; border-radius: 3px; overflow: hidden; background: var(--line); }
 .src-group-status { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; color: var(--parchment-dim); }
 .lv-txt { display: inline-flex; align-items: center; gap: 5px; }
@@ -1848,7 +1863,7 @@ html.calm .year-tip { animation: none; }
 .lv-two { background: var(--brass); }
 .lv-draft { background: var(--parchment-dim); }
 .src-search { display: flex; align-items: center; gap: 8px; }
-.src-search label { font: 500 11px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--parchment-dim); }
+.src-search label { font: 500 12px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--parchment-dim); }
 .src-search input {
   flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--parchment);
   background: var(--night); border: 1px solid var(--control-line); border-radius: 8px; padding: 8px 10px;
@@ -1869,12 +1884,12 @@ html.calm .year-tip { animation: none; }
   background: var(--night); border: 1px solid var(--control-line); border-radius: 8px; padding: 7px 8px;
 }
 .src-status select:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-.sheet-body .src-hits { font: 500 11.5px/1.4 var(--f-mono); color: var(--parchment-dim); margin: 8px 0 4px; }
+.sheet-body .src-hits { font: 500 12px/1.4 var(--f-mono); color: var(--parchment-dim); margin: 8px 0 4px; }
 .src-section h4 { font: 400 18px/1.2 var(--f-display); color: var(--parchment); margin: 16px 0 4px; }
-.src-sub { font: 500 11px/1.2 var(--f-mono); color: var(--parchment-dim); text-transform: uppercase; letter-spacing: .05em; margin: 12px 0 2px; }
+.src-sub { font: 500 12px/1.2 var(--f-mono); color: var(--parchment-dim); text-transform: uppercase; letter-spacing: .05em; margin: 12px 0 2px; }
 .src-ph { font: 500 10px/1 var(--f-mono); color: var(--brass); border: 1px solid var(--brass-deep); border-radius: 3px; padding: 1px 4px; text-transform: uppercase; }
 .src-images td:first-child { overflow-wrap: anywhere; }
-.src-n { font: 500 11px/1 var(--f-mono); color: var(--parchment-dim); margin-left: 4px; }
+.src-n { font: 500 12px/1 var(--f-mono); color: var(--parchment-dim); margin-left: 4px; }
 .src-table td:first-child { overflow-wrap: anywhere; }
 .used-by mark { background: color-mix(in srgb, var(--brass) 30%, transparent); color: var(--parchment); border-radius: 2px; }
 details.used-by summary { cursor: pointer; }
@@ -2268,7 +2283,7 @@ details.used-by summary:hover { color: var(--parchment); }
    står en gång i raden ("cirka" i datumet och märket); knappen har ett namn och leder till raden */
 .unc-mark { margin-left: 4px; vertical-align: middle; }
 .uncertainty-row:focus { outline: 2px solid var(--card-accent); outline-offset: 3px; border-radius: 3px; }
-@media (max-width: 760px) { .detail-fig img { aspect-ratio: 16 / 9; } }
+@media (max-width: 760px) { .detail-fig img { aspect-ratio: 16 / 9; max-height: 35vh; } } /* max-height: bilden tar aldrig mer än en tredjedel av höjden (#3407, U-16) */
 
 /* ---------- ramar efter tidsålder (#129) ----------
    Ramen följer händelsens tid och fungerar även utan bild. */
@@ -2469,7 +2484,7 @@ details.used-by summary:hover { color: var(--parchment); }
   display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 28px;
   margin: 0; padding: 0; background: none; border: 0; cursor: pointer; text-align: left;
 }
-.religion-legend .rl-title { font: 400 11px/1.3 var(--f-mono); color: var(--brass); }
+.religion-legend .rl-title { font: 400 12px/1.3 var(--f-mono); color: var(--brass); }
 .religion-legend .rl-chev { width: 6px; height: 6px; border: solid var(--brass); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
 .religion-legend .rl-toggle[aria-expanded="true"] .rl-chev { transform: rotate(-135deg) translateY(-1px); }
 .religion-legend .rl-body { overflow-y: auto; overscroll-behavior: contain; padding-top: 2px; }
@@ -2479,7 +2494,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .religion-legend li { display: flex; align-items: center; gap: 7px; padding: 1px 0; }
 .religion-legend em { font-style: normal; color: var(--parchment-dim); }
 .religion-legend .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
-.religion-legend .rl-note { display: flex; align-items: center; gap: 7px; margin: 5px 0 0; font: 400 11px/1.3 var(--f-mono); color: var(--parchment-dim); }
+.religion-legend .rl-note { display: flex; align-items: center; gap: 7px; margin: 5px 0 0; font: 400 12px/1.3 var(--f-mono); color: var(--parchment-dim); }
 .religion-legend .rl-unsure { background: rgba(236, 223, 194, .25); border: 1px dashed var(--parchment-dim); box-sizing: border-box; }
 .religion-legend .rl-inherited { background: rgba(236, 223, 194, .15); border: 1px dotted var(--parchment-dim); box-sizing: border-box; }
 .religion-legend .rl-areas { margin-top: 2px; }
@@ -2526,7 +2541,7 @@ details.used-by summary:hover { color: var(--parchment); }
   margin: 2px 0 5px; padding: 5px 8px; border-left: 2px solid var(--brass-deep); background: var(--night-3);
   border-radius: 0 var(--r) var(--r) 0; font: 400 11.5px/1.38 var(--f-body); color: var(--parchment);
 }
-.religion-legend .rl-coverage { margin: 3px 0 2px; color: var(--brass); font: 600 11px/1.35 var(--f-mono); }
+.religion-legend .rl-coverage { margin: 3px 0 2px; color: var(--brass); font: 600 12px/1.35 var(--f-mono); }
 .religion-legend .rl-coverage-note { display: block; margin-top: 0; }
 .religion-legend .rl-credit { display: block; }
 .religion-legend .rl-credit a { color: var(--brass); }
@@ -2534,7 +2549,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .religion-legend .rl-sect { margin: 4px 0 0; border-top: 1px solid var(--line); }
 .religion-legend .rl-sect > summary {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; cursor: pointer; list-style: none;
-  font: 600 11px/1.3 var(--f-mono); color: var(--brass);
+  font: 600 12px/1.3 var(--f-mono); color: var(--brass);
 }
 .religion-legend .rl-sect > summary::-webkit-details-marker { display: none; }
 .religion-legend .rl-sect > summary::after {
@@ -2786,7 +2801,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .empire-legend .el-toggle { padding-right: 24px; }
 .empire-legend .el-heading { margin: 3px 0 3px; color: var(--parchment-dim); font: 500 10.5px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
 .empire-legend .el-more { margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--line); }
-.empire-legend .el-more summary { cursor: pointer; color: var(--brass); font: 400 11px/1.35 var(--f-mono); }
+.empire-legend .el-more summary { cursor: pointer; color: var(--brass); font: 400 12px/1.35 var(--f-mono); }
 .empire-legend .el-more ul { margin-top: 4px; }
 .empire-legend li[data-empire] { cursor: pointer; border-radius: 4px; margin: 0 -4px; padding: 1px 4px; }
 .empire-legend li[data-empire]:hover, .empire-legend li.on { background: var(--night-3); }
@@ -2862,7 +2877,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .lang-item[aria-current="true"] { color: var(--brass); border-color: color-mix(in srgb, var(--brass-deep) 60%, transparent); }
 .lang-beta {
   flex: none; padding: 2px 6px; border: 1px solid var(--line); border-radius: 999px;
-  font: 500 10.5px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment-dim);
+  font: 500 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment-dim);
 }
 .help-lang { margin: 6px 0 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -2967,7 +2982,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .extra-open .extra-menu { display: flex; }
 .extra-menu .chip-btn { text-align: left; }
 /* Mer i grupper (#1575): små rubriker över raderna; Stöd är en länk men ser ut som de andra */
-.extra-label { padding: 6px 4px 0; font: 500 10.5px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
+.extra-label { padding: 6px 4px 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
 .extra-label:first-child { padding-top: 0; }
 .extra-menu a.chip-btn { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
 .place-row { display: none; }
@@ -3362,8 +3377,9 @@ span.theme-event:hover { background: none; outline: none; }
    faktarutan visade bara rubrik och bild, och turkortet blev 28 px högt med Nästa utanför skärmen. Reglerna gäller bara låg höjd,
    så den vanliga stora skärmen (1400 × 900 och uppåt) och mobil stående (400 × 800) är oförändrade. */
 
-/* Bärbar dator: faktarutan får mer höjd och bilden mindre, så att texten syns under bilden. Krysset är redan "sticky" och följer med vid rullning. */
-@media (min-width: 761px) and (max-height: 880px) {
+/* Dator: faktarutan får mer höjd och bilden mindre, så att texten syns under bilden. Krysset är redan "sticky" och följer med vid rullning.
+   Gäller alla höjder (#3407, U-16): förut bara upp till 880 px, och i 1400 × 900 fyllde bilden (294 px) hela rutan så att texten låg gömd under den. */
+@media (min-width: 761px) {
   .detail-card { max-height: max(150px, min(56vh, calc(100dvh - 330px))); scrollbar-width: thin; scrollbar-color: var(--brass-deep) var(--night-3); }
   .detail-fig img { aspect-ratio: auto; height: clamp(110px, 22vh, 220px); }
 }
@@ -3595,7 +3611,7 @@ span.theme-event:hover { background: none; outline: none; }
   .rpile::before { inset: -9px; }
   .rbrick::before { inset: -9px -4px; }
   .facts-section > summary, .help-card details > summary, .detail-myth .myth-origin > summary, .detail-selection .theme-event-list > summary,
-  .place-about > summary, .detail .rp-disc > summary { min-height: 44px; padding-block: 14px; }
+  .place-about > summary, .detail .rp-disc > summary, details.used-by > summary { min-height: 44px; padding-block: 14px; } /* used-by: Används för N uppgifter i Källor (#3408) */
   /* Länkarna ligger tätt (24 px mellan raderna) och en osynlig förlängning räcker inte när grannen ligger över: raden själv är 44 px */
   .detail .war-list .link-btn, .detail .empire-list .link-btn, .detail .places-jump .link-btn { min-height: 44px; }
   .detail .evidence-group li > a { min-height: 44px; padding-block: 14px; }
@@ -3634,6 +3650,22 @@ span.theme-event:hover { background: none; outline: none; }
   /* Samtidigt-fliken är själv 44 px hög (som i smal skärm): en osynlig ::after på 44 px låg över årtalsknappen och stal trycket (#1713, uppföljning) */
   .ff-tab { min-height: 44px; padding-top: 0; padding-bottom: 0; }
   .settings-rows .layer-row { min-height: 44px; }
+}
+
+/* Osynliga träffytor till 44 × 44 px på pekskärm och i smal skärm (#3408, U-12). Utseendet är oförändrat: ytan är ett ::after (::before på klungorna, vars ::after visar
+   innehållet). Kollisionskartan mäter bara elementets egen ruta, så före och efter provtrycktes också 20 px från mitten (tools/anvandartest, agentens mätning).
+   Språkraderna har 2 px mellan sig, så ytorna möts utan att ligga över varandra. Med flit utan utvidgning: tidslinjens märken och nivåknapparna (se #1138 och
+   #1959 ovan), kartetiketterna (de ligger tätt) och årsfältet (ett textfält, som tar fokus var man än trycker). */
+@media (max-width: 760px), (pointer: coarse) {
+  .lang-item, .jump-go { position: relative; }
+  .lang-item::after { content: ""; position: absolute; inset: -2px 0; }
+  .jump-go::after { content: ""; position: absolute; inset: -4px -3px; }
+  .gcluster::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+}
+@media (min-width: 761px) and (pointer: coarse) {
+  .ff-min, .religion-legend .rl-toggle { position: relative; }
+  .ff-min::after { content: ""; position: absolute; inset: -9px; } /* i smal skärm har den redan 44 px (regeln vid .ff-min ovan) */
+  .religion-legend .rl-toggle::after { content: ""; position: absolute; inset: -8px 0; }
 }
 
 /* ---------- Liggande telefon: regionvyn lämnar kartan fri (#1952) ----------

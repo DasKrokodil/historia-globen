@@ -976,6 +976,7 @@
   "tlegend.title": "Légende",
   "tlegend.event": "événement",
   "tlegend.funfact": "Le saviez-vous ?",
+  "tlegend.funfactAt": "Le saviez-vous ? · {when}",
   "tlegend.route": "voyage",
   "tlegend.seam": "autre échelle",
   "time.rateYears": "{rate} ans/s",

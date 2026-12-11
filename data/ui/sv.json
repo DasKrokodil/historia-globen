@@ -735,6 +735,7 @@
   "tlegend.title": "Tecken",
   "tlegend.event": "händelse",
   "tlegend.funfact": "Visste du?",
+  "tlegend.funfactAt": "Visste du? · {when}",
   "tlegend.route": "resa",
   "tlegend.seam": "ny skala",
   "time.rateYears": "{rate} år/s",

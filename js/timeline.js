@@ -130,6 +130,7 @@ const ICON_AGAIN = 'M8 2.5V0L4.2 3.6 8 7.2V4.5a3.5 3.5 0 1 1-3.5 3.5h-2A5.5 5.5 
 const fmtDays = r => { const n = fmtNum(r * DAYS_PER_YEAR); return ui('time.rateDays', { rate: n, unit: dayUnit(n) }); };
 
 const SCALE_NOTE_MS = 5000; // så länge skalraden står kvar efter sista flytten (#1313)
+const MARK_NOTE_MS = 4000; // så länge markeringsnoten står kvar efter ett tryck på en markering (#3407, U-11)
 const DENSITY_LIMIT = 80; // fler händelsemärken än så blir ett täthetsband i översikten (#1000)
 
 /**
@@ -162,7 +163,7 @@ export class Timeline extends EventTarget {
     // Hastighet i år per sekund (#164). Det gamla sparade värdet ('hg-speed', ×-faktor) ignoreras.
     this.speed = this.scale.defaultSpeed;
     try { const v = Number(localStorage.getItem('hg-speed-ars')); if (this.scale.speeds.includes(v)) this.speed = v; } catch { /* utan lagring */ }
-    this.dotsEl = dots; this.ffEl = ffMarks; this.chaptersEl = chapters; this.warEl = warMarks; this.markNote = markNote; this.scaleNoteEl = scaleNote; this._scaleTimer = 0;
+    this.dotsEl = dots; this.ffEl = ffMarks; this.chaptersEl = chapters; this.warEl = warMarks; this.markNote = markNote; this.scaleNoteEl = scaleNote; this._scaleTimer = 0; this._markTimer = 0;
     this._story = null; // kapitel och markeringar när man följer ett krig (#244)
     this._drawScale();
     addEventListener('resize', () => { if (this.focus) { this._drawScale(); this._drawStory(); } else this._hideOverlaps(); }); // antal årtal beror på bredden
@@ -661,6 +662,9 @@ export class Timeline extends EventTarget {
       if (!this.markNote) return;
       this.markNote.textContent = mark.label;
       this.markNote.hidden = false;
+      // Noten står kvar bara en stund (#3407, U-11): annars låg en gammal rad kvar i bottenremsan för alltid och krockade med skalraden och tipset
+      clearTimeout(this._markTimer);
+      this._markTimer = setTimeout(() => { this.markNote.hidden = true; this.markNote.textContent = ''; }, MARK_NOTE_MS);
     };
     // Översikten (#1000): många händelser blir ett lugnt täthetsband i stället för hundratals knappar.
     // Romberna (samband) ligger kvar; resornas streck döljs i bandet. Fokus, tur, tema, intervall och
