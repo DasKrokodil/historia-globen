@@ -7821,6 +7821,11 @@
     {"id": "wp-titu-cusi", "title": "Titu Cusi – Wikipedia (Titu Cusi Yupanqui leder hit)", "url": "https://en.wikipedia.org/wiki/Titu_Cusi", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
     {"id": "wp-garcilaso", "title": "Inca Garcilaso de la Vega – Wikipedia", "url": "https://en.wikipedia.org/wiki/Inca_Garcilaso_de_la_Vega", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
     {"id": "lacaille-stjarnkatalog-1847", "title": "Lacaille: A Catalogue of 9766 Stars in the Southern Hemisphere, titelbladet till 1847 års utgåva", "url": "https://archive.org/details/catalogueof9766s00lacarich", "license": "Public domain", "checked": "2026-12-10"},
-    {"id": "encyclopedie-paris-1751", "title": "Diderot och d’Alembert: Encyclopédie, första upplagan, band I, Paris 1751 (faksimil)", "url": "https://commons.wikimedia.org/wiki/File:Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu", "license": "Public domain", "checked": "2026-12-10"}
+    {"id": "encyclopedie-paris-1751", "title": "Diderot och d’Alembert: Encyclopédie, första upplagan, band I, Paris 1751 (faksimil)", "url": "https://commons.wikimedia.org/wiki/File:Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu", "license": "Public domain", "checked": "2026-12-10"},
+    {"id": "wd-sultanate-of-mogadishu", "title": "Sultanate of Mogadishu (Q861784) – Wikidata", "url": "https://www.wikidata.org/wiki/Q861784", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "wd-mogadishu", "title": "Mogadishu (Q2449) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2449", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "wp-sultanate-of-mogadishu", "title": "Sultanate of Mogadishu – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Sultanate_of_Mogadishu", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "wp-sv-sultanate-of-mogadishu", "title": "Sultanatet Mogadishu – Wikipedia (svenska)", "url": "https://sv.wikipedia.org/wiki/Sultanatet_Mogadishu", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "wikidata-help-dates", "title": "Help:Dates – Wikidata (hur precision 7, århundrade, tolkas)", "url": "https://www.wikidata.org/wiki/Help:Dates", "license": "CC BY-SA 4.0", "checked": "2026-12-11"}
   ]
 }
