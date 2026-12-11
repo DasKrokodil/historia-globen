@@ -159,6 +159,14 @@ def main():
     check(('by-sa', 'CC BY-SA 3.0') in {(m[1], m[2]) for m in r}, f'GFDL med migration=relicense ska ge CC BY-SA 3.0: {r}')
     check(('by-sa', 'CC BY-SA 3.0') not in {(m[1], m[2]) for m in bh.licensmallar('{{GFDL-user-en|Exempel|migration=not-eligible}}')[0]},
           'GFDL utan migrering ska inte bli CC BY-SA')
+    # {{self|…}} med en inbäddad attributionsmall (#3262, Mike Peels mönster i File:Clovis spear point, British Museum.jpg)
+    peel = '{{self|cc-by-sa-4.0|attribution={{User:Mike Peel/Attribution|other_authors=}}}}'
+    r = bh.licensmallar(peel)[0]
+    check([(m[1], m[2]) for m in r] == [('by-sa', 'CC BY-SA 4.0')], f'self med inbäddad mall ska ge CC BY-SA 4.0: {r}')
+    bed = bh.bedom_commons({'LicenseShortName': {'value': 'CC BY-SA 4.0'}}, peel, IDAG)
+    check(bed['status'] == 'godkand' and bed['licens'] == 'CC BY-SA 4.0', f'self med inbäddad mall ska godkännas: {bed}')
+    check(bh.licensmallar('{{MAE-license}}')[0] == [], 'en okänd egen mall ska fortfarande inte kännas igen')
+    check(bh.licensmallar('{{self|{{some-template}}|cc-by-nc-4.0}}')[0][0][1] == 'nc', 'NC i self med inbäddad mall ska fortfarande hittas')
     r = bh.licensmallar('{{self|GFDL|cc-by-sa-all}}')[0]
     check(('by-sa', 'CC BY-SA') in {(m[1], m[2]) for m in r}, f'cc-by-sa-all ska kännas igen: {r}')
     bed = bh.bedom_commons({'LicenseShortName': {'value': 'CC BY-SA 3.0'}}, '{{self|GFDL|cc-by-sa-all}}', IDAG)
