@@ -8,6 +8,7 @@ import { MIN_YEAR, MAX_YEAR } from '../state.js';
 import { clampYear } from '../year-clamp.js';
 import { eventCitation } from './citation.js';
 import { splitParagraphs } from '../paragraphs.js';
+import { watchLinks, checkedDate } from '../watch-links.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -63,6 +64,22 @@ export function mythsHtml(list, srcById, pending = false, young = false) {
     </aside>`;
   }).join('');
 }
+/**
+ * Filmtips (#2620, fältet watch från #2619): en vanlig länk i ny flik, ingen inbäddad spelare (inga externa skript eller kakor).
+ * Märkt som tips från kanalen och inte som källa; kontrolldatumet står vid varje länk. Kanalens namn står i data/ui
+ * (watch.channel.<id>), och en kanal utan namn visas inte. tools/filmlankar.py hittar filmer som tagits bort.
+ */
+function watchHtml(e) {
+  const links = watchLinks(e.watch, id => ui(`watch.channel.${id}`) !== `watch.channel.${id}`);
+  if (!links.length) return '';
+  return `<section class="detail-watch" aria-label="${esc(ui('watch.label'))}"><ul>${links.map(v => {
+    const checked = checkedDate(v.checked, LANG);
+    return `<li class="watch-item"><a class="watch-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" data-watch-channel="${esc(v.channel)}">${esc(ui('watch.link'))}<span aria-hidden="true"> ↗</span><span class="sr-only">, ${esc(v.title)} ${esc(ui('common.opensNewTab'))}</span></a>
+      <span class="watch-meta"><span class="watch-tip">${esc(ui('watch.tip', { channel: ui(`watch.channel.${v.channel}`) }))}</span> · <cite${v.lang ? ` lang="${esc(v.lang)}"` : ''}>${esc(v.title)}</cite></span>
+      ${checked ? `<span class="watch-checked">${esc(ui('watch.checked', { date: checked }))}</span>` : ''}</li>`;
+  }).join('')}</ul><p class="watch-note">${esc(ui('watch.notSource'))}</p></section>`;
+}
+
 const EVIDENCE_FIELDS = ['summary', 'date', 'location', 'image', 'uncertainty'];
 // Det viktigaste att ta med sig (#500, Rikards beslut 2026-11-03): krigets story.takeaways, grupperade efter
 // vad källorna säger. Rubrikerna är vanlig svenska, så att osäkerheten förklaras i ord och inte med en symbol.
@@ -1320,6 +1337,7 @@ export class Panel {
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
       ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
+      ${loading ? '' : watchHtml(e)}
       ${e._war ? `<p class="war-link">${esc(ui('detail.partOf'))} <button type="button" class="link-btn" data-goto="${esc(e._war.id)}">${esc(t(e._war.title))}</button></p>` : ''}
       ${e.kind === 'war' ? `<button type="button" class="chip-btn focus-btn" data-focus="${esc(e.id)}">▶ ${esc(ui('detail.followWar'))}</button>` : ''}
       ${e._battles?.length ? `<div class="war-list"><h4>${esc(ui('detail.battles'))}</h4><ol>${e._battles.map(b =>
