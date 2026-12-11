@@ -25,6 +25,12 @@
       ]
     },
     {
+      "license": "Bara länkad källa (FN), ingen text kopierad",
+      "sourceIds": [
+        "untc-clrtap"
+      ]
+    },
+    {
       "license": "Bara länkad källa (USGS)",
       "sourceIds": [
         "usgs-plafker-1971"
@@ -68,6 +74,12 @@
       "license": "Bara länkad källa (universitetets webbplats)",
       "sourceIds": [
         "udep-kene-2024"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (© Natural History Museum), ingen text kopierad",
+      "sourceIds": [
+        "nhm-carolina-parakeet-2021"
       ]
     },
     {
@@ -228,6 +240,7 @@
         "commons-bild-chinchorromumier",
         "commons-bild-clonmacnoise-grundas",
         "commons-bild-de-tre-ravinernas-damm-byggs",
+        "commons-bild-deepwater-horizon-2010",
         "commons-bild-diamanterna-i-kimberley",
         "commons-bild-djurristningarna-i-coadalen",
         "commons-bild-dujiangyan",
@@ -884,6 +897,7 @@
         "commons-bild-everest-bestigs-1953",
         "commons-bild-grito-de-dolores",
         "commons-bild-hansan-pa-bryggen",
+        "commons-bild-incas-sista-karolinaparakiten-dor-1918",
         "commons-bild-maji-maji-upproret",
         "commons-bild-pony-express-startar-1860",
         "commons-bild-venus-fran-dolni-vestonice",
@@ -1472,6 +1486,7 @@
         "wp-1983-1985-famine-in-ethiopia",
         "wp-1985-mexico-city-earthquake",
         "wp-1989-polish-election",
+        "wp-1991-pinatubo-eruption",
         "wp-1993-russian-constitutional-crisis",
         "wp-1994-south-african-election",
         "wp-1995-great-hanshin-earthquake",
@@ -2100,6 +2115,7 @@
         "wp-carlos-finlay",
         "wp-carnac-stones",
         "wp-carnuntum",
+        "wp-carolina-parakeet",
         "wp-carthage",
         "wp-carthaginian-coinage",
         "wp-casa-grande-ruins",
@@ -2231,6 +2247,7 @@
         "wp-clovis",
         "wp-clovis-culture",
         "wp-clovis-i",
+        "wp-clrtap",
         "wp-clt-brazil",
         "wp-cnut",
         "wp-co-loa-citadel",
@@ -2396,6 +2413,7 @@
         "wp-declaration-of-arbroath",
         "wp-decorated-farmhouses-of-halsingland",
         "wp-deekshabhoomi",
+        "wp-deepwater-horizon-oil-spill",
         "wp-defenestrations-prague",
         "wp-defense-brest-fortress",
         "wp-dejima",
@@ -3431,6 +3449,7 @@
         "wp-inauguration-of-the-commonwealth",
         "wp-inca-civil-war",
         "wp-inca-empire",
+        "wp-incas-parakeet",
         "wp-independence-day-ghana",
         "wp-independence-day-india",
         "wp-independence-i-culture",
@@ -3810,6 +3829,7 @@
         "wp-kutubiyya-mosque",
         "wp-kuwae",
         "wp-kuwait",
+        "wp-kuwaiti-oil-fires",
         "wp-kwabulawayo",
         "wp-kyiv",
         "wp-kyiv-metro",
@@ -6193,6 +6213,7 @@
         "wd-bosporan-kingdom",
         "wd-bosra",
         "wd-buguldejka",
+        "wd-burgan-field",
         "wd-buyid-dynasty",
         "wd-byzantine-empire",
         "wd-cameroon",
@@ -6217,6 +6238,7 @@
         "wd-chor-minor",
         "wd-christiansborg",
         "wd-chu-state",
+        "wd-cincinnati-zoo",
         "wd-classic-veracruz-culture",
         "wd-colchis",
         "wd-cologne",
@@ -6354,6 +6376,7 @@
         "wd-idrisid-dynasty",
         "wd-ifat-sultanate",
         "wd-illyrian-kingdom",
+        "wd-incas-parakeet",
         "wd-india",
         "wd-indo-greek-kingdom",
         "wd-indo-parthian-kingdom",
@@ -7802,6 +7825,7 @@
         "commons-bild-kubanska-revolutionen",
         "commons-bild-kuk-jordbruk",
         "commons-bild-kungadomet-kongo-grundas",
+        "commons-bild-kuwaits-oljebrander-1991",
         "commons-bild-kvinnor-forbjuds-i-kabuki-1629",
         "commons-bild-kyrkomotet-i-clermont",
         "commons-bild-lagen-om-rostratt-1965",
@@ -7985,6 +8009,7 @@
         "commons-bild-person-william-shakespeare",
         "commons-bild-person-winston-churchill",
         "commons-bild-person-wolfgang-amadeus-mozart",
+        "commons-bild-pinatubos-utbrott-1991",
         "commons-bild-pitea-brinner-1666",
         "commons-bild-piye-erovrar-egypten",
         "commons-bild-plan-de-ayala",
@@ -8372,6 +8397,12 @@
       "license": "Public domain (Maltas regering enligt filsidan; CC Public Domain Mark 1.0)",
       "sourceIds": [
         "commons-flagga-malta"
+      ]
+    },
+    {
+      "license": "Public domain (NOAA)",
+      "sourceIds": [
+        "noaa-deepwater-horizon"
       ]
     },
     {
@@ -9079,6 +9110,12 @@
         "nps-lincoln-memorial-dedication",
         "nps-wupatki-pueblo",
         "nps-yellowstone-establishment"
+      ]
+    },
+    {
+      "license": "Public domain (USGS)",
+      "sourceIds": [
+        "usgs-fs-113-97-pinatubo"
       ]
     },
     {

@@ -2339,6 +2339,7 @@
 "hejazbanan-nar-medina-1908":{"place":{"fr":"Médine, Empire ottoman (aujourd’hui Arabie saoudite)"},"title":{"fr":"Le chemin de fer du Hedjaz atteint Médine"}},
 "southern-cross-over-stilla-havet-1928":{"place":{"fr":"Oakland, États-Unis - Brisbane, Australie"},"title":{"fr":"Le Southern Cross traverse le Pacifique"}},
 "huian-ses-for-sista-gangen-1907":{"place":{"fr":"Chaîne Tararua, île du Nord, Nouvelle-Zélande"},"title":{"fr":"Le huia est vu pour la dernière fois"},"note":{"title":{"fr":"Les sources divergent"}}},
+"incas-sista-karolinaparakiten-dor-1918":{"place":{"fr":"Zoo de Cincinnati, Ohio, États-Unis"},"title":{"fr":"Mort d’Incas, la dernière conure de Caroline"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s’applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -2591,6 +2592,7 @@
 "chipko-i-mandal-1973":{"place":{"fr":"Le village de Mandal, Inde (le point est la ville de Gopeshwar, où les bûcherons arrivèrent d’abord)"},"title":{"fr":"Chipko : les villageois de Mandal arrêtent l’abattage"},"note":{"title":{"fr":"À propos du lieu"}}},
 "sevesoolyckan-1976":{"place":{"fr":"Meda et Seveso, au nord de Milan, Italie"},"title":{"fr":"La catastrophe de Seveso"},"note":{"title":{"fr":"À propos des chiffres"}}},
 "mesopotamiens-traskmarker-toms":{"place":{"fr":"Les marais de Mésopotamie, sur l’Euphrate et le Tigre, sud de l’Irak"},"title":{"fr":"Les marais de Mésopotamie sont asséchés"},"note":{"title":{"fr":"À propos des chiffres"}}},
+"konventionen-om-langvaga-luftfororeningar-1979":{"place":{"fr":"Genève, Suisse"},"title":{"fr":"La Convention sur la pollution atmosphérique transfrontière à longue distance"},"note":{"title":{"fr":"À propos des sources"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "glasnost-i-sovjetunionen":{"place":{"fr":"Union soviétique (Moscou)"},"title":{"fr":"Glasnost : l’Union soviétique devient plus ouverte"},"note":{"title":{"fr":"Usage de l’histoire en Union soviétique"}}},
@@ -2892,5 +2894,8 @@
 "grona-muren-antas-2007":{"place":{"fr":"Le Sahel, de Dakar au Sénégal à Djibouti (le point est celui de Wikidata pour le projet)"},"title":{"fr":"L’Union africaine adopte la Grande Muraille verte"},"note":{"title":{"fr":"À propos des chiffres"}}},
 "vastafrikansk-svart-noshorning-forklaras-utdod":{"place":{"fr":"Cameroun"},"title":{"fr":"Le rhinocéros noir d’Afrique de l’Ouest est déclaré éteint"}},
 "kigalitillagget-2016":{"place":{"fr":"Kigali, Rwanda"},"title":{"fr":"L’amendement de Kigali au protocole de Montréal"},"note":{"title":{"fr":"À propos des chiffres"}}},
-"black-summer-australien-2019":{"place":{"fr":"Sud-est de l’Australie, surtout la Nouvelle-Galles du Sud et le Victoria (le point est la Nouvelle-Galles du Sud)"},"title":{"fr":"Black Summer : les feux de brousse en Australie"},"note":{"title":{"fr":"Les sources divergent"}}}
+"black-summer-australien-2019":{"place":{"fr":"Sud-est de l’Australie, surtout la Nouvelle-Galles du Sud et le Victoria (le point est la Nouvelle-Galles du Sud)"},"title":{"fr":"Black Summer : les feux de brousse en Australie"},"note":{"title":{"fr":"Les sources divergent"}}},
+"kuwaits-oljebrander-1991":{"place":{"fr":"Champs pétroliers du Koweït (le point est le champ de Burgan)"},"title":{"fr":"Les incendies de puits de pétrole au Koweït"},"note":{"title":{"fr":"Les chiffres divergent"}}},
+"pinatubos-utbrott-1991":{"place":{"fr":"Mont Pinatubo, Luçon, Philippines"},"title":{"fr":"L’éruption du Pinatubo"},"note":{"title":{"fr":"À propos des chiffres"}}},
+"deepwater-horizon-2010":{"place":{"fr":"Puits Macondo, golfe du Mexique, au sud de la Louisiane, États-Unis"},"title":{"fr":"Deepwater Horizon : la marée noire dans le golfe du Mexique"},"note":{"title":{"fr":"Les sources divergent"}}}
 }}
