@@ -1730,3 +1730,23 @@ Fjorton av tjugo händelser fick en bild (`nederlulea-kyrka-invigs`, `stenkyrkan
 | `belagringen-av-malta-1565` | Ett nutida nattfoto av Senglea och en målning från 1919–1922 av Stora hamnen med Vallettas senare bastioner; inget visar belägringen säkert. |
 | `valletta-grundas` | Bara ett gatufoto från 1980 och ett nutida foto av ett försörjningsfartyg i hamnen. |
 | `ostroh-akademin` | Båda kandidaterna visar en kyrklig högskola i Belgrad från 1993, fel plats och fel motiv. |
+
+
+## Europa 1812–1849, nya söksätt (#3131, 2026-12-11)
+
+Åtta av tjugo händelser fick en bild (`norges-grundlag-1814`, `frankenstein-pa-villa-diodati`, `brukenthalmuseet-i-sibiu`, `motala-verkstad-grundas`, `belgiska-revolutionen`, `stora-svalten-pa-irland`, `neptunus-upptacks-1846`, `kedjebron-oppnas`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tolv nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `grundlagen-i-cadiz` | Bara nutida foton från 2015 av en modern bro och av minnesmonumentet över grundlagen. |
+| `malta-blir-brittiskt` | Kandidaterna visar Världsutställningen 1851 och ett bokband, inte Malta eller Parisfreden 1814. |
+| `beethovens-nionde-symfoni` | Notbladet är relevant men filen är bara cirka 500 px bred, för smal. |
+| `forsta-kapprodden-oxford-cambridge-1829` | Fel händelse: fotot visar damernas kapprodd i Oxford 1927. |
+| `nationalbibliotekets-rotter-i-chisinau` | Bara nutida foton av en annan biblioteksfilial och av en inskription på en husvägg. |
+| `kalevala-ges-ut` | Bara nutida foton av en minnessten och dess minnestavla. |
+| `haparanda-blir-stad` | Bara ett nutida, mycket brett panoramafoto av stadshotellet som säger lite om 1842 och passar dåligt i formatet. |
+| `revolutionen-i-pest-1848` | Kandidaten är ett collage av flera bilder. |
+| `schweiz-blir-forbundsstat-1848` | Fel motiv: amerikansk ambassadörsed i Washington 2014. |
+| `slaveriet-avskaffas-1848` | Bara ett tryck från 1794 om det första förbudet, inte dekretet 1848. |
+| `pilsner-1842` | Bara ett nutida foto av ett ölglas med varumärke, som ligger nära reklam. |
+| `nationalforsamlingen-i-frankfurt` | Bara ett foto av en äldre kolorerad bild där konstnär och år saknas, så licensen för förlagan är oklar. |
