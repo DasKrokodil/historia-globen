@@ -374,7 +374,17 @@ async function start() {
   // Fokus (att följa ett krig, rike, en religion eller resa) stoppas av lektionsläget (#795) och av de andra lägen som
   // tabellen MODE_RULES i js/state.js säger (#893): en länk i en faktaruta eller en gammal adress kan inte släppa låset
   const startFocus = (key, opts) => (store.canEnter('fokus') ? focusCtl.startFocus(key, opts) : Promise.resolve(false));
-  Object.assign(app, { startFocus, endFocus: focusCtl.endFocus, founding: focusCtl.founding, focusMenu: focusCtl.focusMenu, showFocusFacts: focusCtl.showFacts, clearFocusNotice: focusCtl.clearNotice });
+  // Platskortet göms i litet läge medan platsens karta är öppen i stående mobil (css/style.css, #3345): att be om det (Om platsen, ett tryck på
+  // platsen, Enter) ska då också lyfta arket, annars hände ingenting synligt
+  const showFocusFacts = () => {
+    const wasHidden = narrow.matches && $('app').classList.contains('region-view') && !$('detail').hidden && detailSheet.state === 'closed';
+    if (wasHidden) detailTitle = ''; // kortet har inte setts: rubriken läses upp som när det öppnas (panel.onDetailChange)
+    focusCtl.showFacts();
+    if (!wasHidden) return;
+    detailSheet.set('half');
+    $('detail').querySelector('h3')?.focus({ preventScroll: true }); // fokus på rubriken som för ett nyöppnat platskort (#1260); ritades medan kortet var dolt
+  };
+  Object.assign(app, { startFocus, endFocus: focusCtl.endFocus, founding: focusCtl.founding, focusMenu: focusCtl.focusMenu, showFocusFacts, clearFocusNotice: focusCtl.clearNotice });
   const render = createRender(app);
   Object.assign(app, { render, refresh: render.refresh, syncNameScale: render.syncNameScale, storyFor: render.storyFor });
   const jumpBack = createJumpBack(app);
@@ -427,7 +437,7 @@ async function start() {
     if (selection) $('btn-focus').focus({ preventScroll: true });
   });
   // Knappen Fakta i fokusraden öppnar faktarutan eller kortet för det man följer igen (#170); posten i js/focus/ vet vilket
-  $('focus-facts').addEventListener('click', () => focusCtl.showFacts());
+  $('focus-facts').addEventListener('click', () => showFocusFacts());
   panel.onThemeEvent = id => app.select(id, !app.tour?.active); // i en tur styr steget året: en rad i platsens kort hoppar inte (#1163)
   panel.onEndTheme = () => {
     app.endFocus();

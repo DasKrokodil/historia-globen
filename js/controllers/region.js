@@ -54,6 +54,12 @@ const GUT = 16, ZOOM_TOP = 12, ZOOM_GAP = 12;
  * (2 × 44 + 4 px, 3 × 44 + 2 × 4 px), smal layout en kolumn (Affisch cirka 66 px bred, 4 × 44 + 3 × 4 px).
  */
 const ZOOM_LOW = { narrow: { w: 66, h: 188 }, wide: { w: 92, h: 140 } }, ZOOM_TOP_LOW = 4;
+/**
+ * Hjälpraderna i rutan (hur man trycker, vad den streckade ringen är) i stående mobil (#3345): öppna första gången platsens karta visas, sedan bakom
+ * ?-knappen. Att de har setts sparas i localStorage (som tipset i legend.js); utan lagring visas de varje gång.
+ */
+const HINT_KEY = 'hg-region-hint';
+const hintSeen = () => { try { return localStorage.getItem(HINT_KEY) === '1'; } catch { return false; } };
 
 export function createRegion(app) {
   const { $, state, data, flatMap, globe, store, surfaces } = app;
@@ -72,8 +78,8 @@ export function createRegion(app) {
   };
   /** Rutan med vilken plats som visas och vägen ut: i Platt vy och på globen var sin, med samma texter. */
   const chips = {
-    flat: { chip: $('flat-region'), title: $('flat-region-name'), note: $('flat-region-note'), context: $('flat-region-context'), tap: $('flat-region-tap'), back: $('flat-region-back'), legend: $('flat-region-legend-text'), next: $('flat-region-next') },
-    globe: { chip: $('globe-region-chip'), title: $('globe-region-name'), note: $('globe-region-note'), context: $('globe-region-context'), tap: $('globe-region-tap'), back: $('globe-region-back'), legend: $('globe-region-legend-text'), next: $('globe-region-next') },
+    flat: { chip: $('flat-region'), title: $('flat-region-name'), note: $('flat-region-note'), context: $('flat-region-context'), tap: $('flat-region-tap'), back: $('flat-region-back'), legend: $('flat-region-legend-text'), next: $('flat-region-next'), help: $('flat-region-help') },
+    globe: { chip: $('globe-region-chip'), title: $('globe-region-name'), note: $('globe-region-note'), context: $('globe-region-context'), tap: $('globe-region-tap'), back: $('globe-region-back'), legend: $('globe-region-legend-text'), next: $('globe-region-next'), help: $('globe-region-help') },
   };
   const chip = chips.flat.chip;
   /** Är vyn öppen för platsen just nu? */
@@ -161,6 +167,7 @@ export function createRegion(app) {
     probe.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     probe.removeAttribute('id');
     probe.hidden = false;
+    probe.classList.toggle('hint-open', !hintSeen()); // rutan som den blir när den öppnas: hjälpraderna först första gången
     probe.setAttribute('aria-hidden', 'true');
     probe.style.visibility = 'hidden';
     probe.style.pointerEvents = 'none';
@@ -404,6 +411,10 @@ export function createRegion(app) {
     c.context.textContent = ui('place.mapContext'); // kort och synlig också där den långa raden är dold (#1956)
     c.tap.textContent = ui('regionView.tap'); // hur man får fakta, synlig där den långa raden är dold (#1978)
     c.legend.textContent = ui('regionView.legend');
+    const hint = !hintSeen(); // hjälpraderna syns första gången, sedan bakom ?-knappen (mobil, css/style.css)
+    c.chip.classList.toggle('hint-open', hint);
+    c.help.setAttribute('aria-expanded', String(hint));
+    try { localStorage.setItem(HINT_KEY, '1'); } catch { /* utan lagring */ }
     $('app').classList.add('region-view'); // före rutans läge: i en låg liggande yta mäts rutan i regionvyns kompakta form (#1952)
     c.chip.hidden = false; // först: rutan tar plats, och ramen räknas utan den
     if (w === 'globe') placeGlobeChip();
@@ -544,6 +555,10 @@ export function createRegion(app) {
   flatMap.onRegionReset = () => { if (place) say(ui('regionView.reset', { place: t(place.name) }), 'plats', { priority: 2, immediate: true }); };
   chips.flat.back.addEventListener('click', leave);
   chips.globe.back.addEventListener('click', leave);
+  // ?-knappen i rutan fäller ut och in hjälpraderna (mobil); kartans ram räknas om av ResizeObserver nedan när rutan ändrar höjd
+  for (const c of Object.values(chips)) {
+    c.help.addEventListener('click', () => c.help.setAttribute('aria-expanded', String(c.chip.classList.toggle('hint-open'))));
+  }
   // Platt vy eller Upptäcktsresor öppnas medan globen visar regionvyn: vyn hör till globen och lämnas tyst
   const onToggle = flatMap.onToggle;
   flatMap.onToggle = open => { if (open && where === 'globe') closeGlobe(); onToggle?.(open); };
@@ -564,6 +579,7 @@ export function createRegion(app) {
       }, 200);
     });
     for (const id of ['detail', 'focus-bar']) if ($(id)) ro.observe($(id));
+    for (const c of Object.values(chips)) ro.observe(c.chip); // hjälpraderna fälls ut och in (#3345)
     if (document.querySelector('.masthead')) ro.observe(document.querySelector('.masthead')); // årtalets ruta växer (#1644)
   }
   // ---- genvägen i fokusraden (#2514) -------------------------------------------------------------------------------
@@ -574,8 +590,26 @@ export function createRegion(app) {
   const shortcut = $('focus-region');
   /** Platsen man följer, om den får platsens karta; annars null. */
   const followedEligible = () => { const p = state.focus?.type === 'place' ? state.focus.place : null; return p && eligible(p) ? p : null; };
+  /**
+   * De två utgångarna ska inte se likadana ut (#3345): medan platsens karta är öppen stänger "Stäng platsens karta" kartan (platsen följs kvar) och
+   * utgången i fokusraden säger att man slutar följa platsen. Annars heter den som förut (Tillbaka till hela tiden). data-i18n tas bort medan
+   * texten är egen, så att språkfunktionen inte skriver över den; språkbyte laddar om sidan.
+   */
+  function syncExitLabel() {
+    const exit = $('focus-exit');
+    if (!exit) return;
+    const name = isOpen() && state.focus?.type === 'place' && place ? t(place.name) : null;
+    if (name) {
+      exit.removeAttribute('data-i18n');
+      exit.textContent = ui('focus.exitPlace', { place: name });
+    } else if (!exit.hasAttribute('data-i18n')) {
+      exit.setAttribute('data-i18n', 'focus.exit');
+      exit.textContent = ui('focus.exit');
+    }
+  }
   /** Knappen i fokusraden: text och namn för skärmläsare efter om vyn är öppen, och dold när platsen inte får vyn. */
   function syncShortcut() {
+    syncExitLabel();
     if (!shortcut) return;
     const p = followedEligible();
     shortcut.hidden = !p;
@@ -637,7 +671,7 @@ export function createRegion(app) {
       marks.closeFan();
       return;
     }
-    const open = OVERLAY_IDS.some(id => { const el = $(id); return el && !el.hidden; })
+    const open = OVERLAY_IDS.some(id => { const el = $(id); return el && !el.hidden && el.getClientRects().length > 0; }) // inte ett kort som göms i stående mobil (#3345)
       || ['dialog', 'popover', 'uppdrag', 'besked', 'meny'].some(g => surfaces.anyOpen(g))
       || $('app').classList.contains('panel-open') || $('tour-card')?.contains(document.activeElement);
     if (open) return;
