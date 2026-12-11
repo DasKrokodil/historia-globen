@@ -2454,6 +2454,21 @@
       }
     },
     {
+      "eventId": "canal-du-midi-oppnas",
+      "eventTitle": "Canal du Midi öppnas",
+      "file": "images/events/canal-du-midi-oppnas.webp",
+      "kind": "historisk",
+      "credit": "Christian Ferrer / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-canal-du-midi-oppnas",
+        "title": "Canal du Midi, Vias 2018 (05) – Christian Ferrer (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Canal_du_Midi,_Vias_2018_(05).jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "canterbury-college-1873",
       "eventTitle": "Canterbury College grundas i Christchurch",
       "file": "images/events/canterbury-college-1873.webp",
@@ -4781,6 +4796,21 @@
         "title": "Saratogaracetrack – Toni Frissell (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Saratogaracetrack.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "galtstroms-bruk",
+      "eventTitle": "Järnbruket i Galtström",
+      "file": "images/events/galtstroms-bruk.webp",
+      "kind": "historisk",
+      "credit": "Hans Lindqvist / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-galtstroms-bruk",
+        "title": "Galtströms bruk 20 – Hans Lindqvist (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Galtstr%C3%B6ms_bruk_20.JPG",
+        "license": "CC BY-SA 3.0",
         "checked": "2026-12-11"
       }
     },
@@ -7863,6 +7893,21 @@
       }
     },
     {
+      "eventId": "kosta-glasbruk-grundas",
+      "eventTitle": "Kosta glasbruk grundas",
+      "file": "images/events/kosta-glasbruk-grundas.webp",
+      "kind": "historisk",
+      "credit": "Bernt Fransson / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-kosta-glasbruk-grundas",
+        "title": "003Kosta glasbruk – Bernt Fransson,Lindås (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:003Kosta_glasbruk.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "koster-hundgravar",
       "eventTitle": "Amerikas äldsta kända hundgravar",
       "file": "images/events/koster-hundgravar.webp",
@@ -8652,6 +8697,21 @@
       "source": null
     },
     {
+      "eventId": "linne-fods-i-rashult",
+      "eventTitle": "Carl von Linné föds i Råshult",
+      "file": "images/events/linne-fods-i-rashult.webp",
+      "kind": "historisk",
+      "credit": "Alexander Roslin / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-linne-fods-i-rashult",
+        "title": "Carl von Linné – Alexander Roslin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Carl_von_Linn%C3%A9.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "lister-antiseptik",
       "eventTitle": "Lister behandlar sår med karbolsyra",
       "file": "images/events/lister-antiseptik.webp",
@@ -8679,6 +8739,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_05.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "londons-stora-brand",
+      "eventTitle": "Londons stora brand",
+      "file": "images/events/londons-stora-brand.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-londons-stora-brand",
+        "title": "Great Fire London (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Great_Fire_London.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -10974,6 +11049,21 @@
       }
     },
     {
+      "eventId": "palatset-i-mogosoaia",
+      "eventTitle": "Palatset i Mogoșoaia",
+      "file": "images/events/palatset-i-mogosoaia.webp",
+      "kind": "historisk",
+      "credit": "Andrei Stroe / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-palatset-i-mogosoaia",
+        "title": "RO IF Mogosoaia Palace watchtower 1 – Andrei Stroe (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:RO_IF_Mogosoaia_Palace_watchtower_1.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "palboplatsen-vid-ploca-micov-grad",
       "eventTitle": "En boplats på pålar vid Ohridsjön",
       "file": "images/events/palboplatsen-vid-ploca-micov-grad.webp",
@@ -12894,6 +12984,21 @@
       }
     },
     {
+      "eventId": "pitea-brinner-1666",
+      "eventTitle": "Gamla Piteå brinner",
+      "file": "images/events/pitea-brinner-1666.webp",
+      "kind": "historisk",
+      "credit": "Sven Brandel / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-pitea-brinner-1666",
+        "title": "Piteå landsförsamlings kyrka (Öjebyns kyrka) - kmb.16000200150594 – Sven Brandel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pite%C3%A5_landsf%C3%B6rsamlings_kyrka_(%C3%96jebyns_kyrka)_-_kmb.16000200150594.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "piye-erovrar-egypten",
       "eventTitle": "Piye från Kush erövrar Egypten",
       "file": "images/events/piye-erovrar-egypten.webp",
@@ -13131,6 +13236,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Popocatepetl_1.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "portugisiska-synagogan-i-amsterdam",
+      "eventTitle": "Portugisiska synagogan invigs",
+      "file": "images/events/portugisiska-synagogan-i-amsterdam.webp",
+      "kind": "historisk",
+      "credit": "Massimo Catarinella / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-portugisiska-synagogan-i-amsterdam",
+        "title": "EsnogaAmsterdam – Massimo Catarinella (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:EsnogaAmsterdam.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -13380,6 +13500,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Rangitoto02.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "regalskeppet-kronan-sjunker",
+      "eventTitle": "Regalskeppet Kronan sjunker vid Öland",
+      "file": "images/events/regalskeppet-kronan-sjunker.webp",
+      "kind": "historisk",
+      "credit": "Francis Sheldon / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-regalskeppet-kronan-sjunker",
+        "title": "Kronan, akterspegel F Sheldon – Francis Sheldon (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kronan,_akterspegel_F_Sheldon.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -13680,6 +13815,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:00_1100_Ruapehu_volcano.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "rundale-slott-byggs",
+      "eventTitle": "Rundāle slott byggs",
+      "file": "images/events/rundale-slott-byggs.webp",
+      "kind": "historisk",
+      "credit": "Scotch Mist / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-rundale-slott-byggs",
+        "title": "Rundāle Palace 05 – Scotch Mist (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rund%C4%81le_Palace_05.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -15135,6 +15285,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-halmstad",
+      "eventTitle": "Slaget vid Halmstad",
+      "file": "images/events/slaget-vid-halmstad.webp",
+      "kind": "historisk",
+      "credit": "Johan Philip Lemke / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-halmstad",
+        "title": "Slaghalm1676 – Johann Philipp Lemke (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Slaghalm1676.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-hattin",
       "eventTitle": "Slaget vid Hattin",
       "file": "images/events/slaget-vid-hattin.webp",
@@ -16050,6 +16215,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:The_fall_and_death_of_Ahmad_Gragn.png",
         "license": "CC0 1.0",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "slaget-vid-wien-1683",
+      "eventTitle": "Slaget vid Wien",
+      "file": "images/events/slaget-vid-wien-1683.webp",
+      "kind": "historisk",
+      "credit": "Juliusz Kossak / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-wien-1683",
+        "title": "Juliusz Kossak Sobieski pod Wiedniem – Juliusz Kossak (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Juliusz_Kossak_Sobieski_pod_Wiedniem.jpeg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
