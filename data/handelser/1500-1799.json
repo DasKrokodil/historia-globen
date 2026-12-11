@@ -3078,6 +3078,21 @@
      "fr": "Wikipédia indique le 14 juillet 1677. Wikidata indique deux dates, le 14 et le 24 juillet 1677. L’écart de dix jours tient probablement à ce que la date a été calculée selon des calendriers différents (julien et grégorien). Nous indiquons la date telle que Wikipédia l’écrit."
     }
    },
+   "image": {
+    "file": "images/events/slaget-vid-landskrona.webp",
+    "kind": "historisk",
+    "style": "barock",
+    "caption": {
+     "sv": "Slaget utanför Landskrona den 14 juli 1677, målat av Johan Philip Lemke (1631–1711), som levde samtidigt med slaget. Licens: Public domain.",
+     "en": "The battle outside Landskrona on 14 July 1677, painted by Johan Philip Lemke (1631–1711), who lived at the time of the battle. Licence: Public domain.",
+     "de": "Die Schlacht vor Landskrona am 14. Juli 1677, gemalt von Johan Philip Lemke (1631–1711), einem Zeitgenossen der Schlacht. Lizenz: gemeinfrei.",
+     "es": "La batalla a las afueras de Landskrona el 14 de julio de 1677, pintada por Johan Philip Lemke (1631–1711), contemporáneo de la batalla. Licencia: dominio público.",
+     "fr": "La bataille aux abords de Landskrona, le 14 juillet 1677, peinte par Johan Philip Lemke (1631–1711), contemporain de la bataille. Licence : domaine public."
+    },
+    "credit": "Johan Philip Lemke / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-slaget-vid-landskrona"
+   },
    "wikidata": "Q2889107",
    "sources": [
     "wp-battle-landskrona",
