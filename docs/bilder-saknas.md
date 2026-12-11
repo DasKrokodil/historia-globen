@@ -1621,3 +1621,19 @@ Tretton av tjugo händelser fick en bild (`petjerskaklostret-i-kyiv`, `klostret-
 | `riga-grundas` | Bara nutida foton av Svarthuvudenas hus fasad och en staty av Barclay de Tolly, inget med Rigas grundande att göra. |
 | `kopparberget-i-falun-i-skrift` | Bara ett nutida foto av gruvmuseets byggnad med flaggor, inte gruvan eller Kopparberget. |
 | `judarna-fordrivs-ur-england` | Den ena bilden är ett japanskt påbud från 1587 (fel motiv) och den andra ett mynt av Edvard I som inte visar förvisningen. |
+
+
+## Europa 800–1050, nya söksätt (#3123, 2026-12-11)
+
+Tolv av tjugo händelser fick en bild (`rokstenen`, `osebergskeppet`, `devin-i-stora-mahren`, `pragborgen-grundlaggs`, `fordraget-i-saint-clair-sur-epte`, `eldgja-utbrottet-939`, `polens-dop-966`, `karlevistenen`, `sofiakatedralen-i-kyiv`, `slaget-vid-clontarf`, `frosostenen`, `nastastenen`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De åtta nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `pribinas-kyrka-i-nitra` | Bara ett nutida foto av Peter och Pauls kyrka vid Pribinatorget, en senare kyrka och inte Pribinas kyrka från 828. |
+| `vikingarna-i-dublin` | Bara ett nutida foto av Dubh Linn-trädgården vid Dublins slott, som inte visar vikingabasen. |
+| `magyarerna-tar-karpaterbackenet` | Bara en animerad modern karta. |
+| `motet-i-gniezno-1000` | Bara ett nutida foto av ett minnesmonument (konstverk) i Kołobrzeg. |
+| `sigurdsristningen` | Det enda fotot visar berghällen där ristningen knappt syns, så motivet går inte att känna igen. |
+| `synagogan-i-worms` | Bara ett nutida foto av en tillbyggnad för kvinnor, inte själva synagogan från 1034. |
+| `overhogdalsbonaderna` | Helbilden är ett sammanställt foto av alla fem bonaderna med en upphovsrättsmärkt webbkälla (© Vatla), och detaljbilden har bara GFDL med migration=relicense, så licensen är för osäker. |
+| `pannonhalma-grundas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 2.5" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
