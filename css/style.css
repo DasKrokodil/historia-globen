@@ -851,6 +851,10 @@ body {
 /* Förklaringen står direkt under märket (#786); Rapportera faktafel flyttas efter den */
 .review-explain { flex: 1 0 100%; order: 1; margin: 0; font: 400 12px/1.4 var(--f-body); color: var(--card-dim, var(--parchment-dim)); }
 .detail-actions .report-btn { order: 2; }
+/* Rapportera faktafel under raden Källor, utanför det hopfällda avsnittet (#3405, U-15) */
+.detail-report-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+/* Mobil: tryckytan (::after) får inte flyttas upp över raden Källor ovanför; regeln för alla knappar i faktarutan (#1309) sätter också en transform */
+@media (max-width: 760px) { #detail .detail-report-row .report-btn::after { transform: none; } }
 .review-help {
   flex: 1 0 100%; order: 9; box-sizing: border-box; margin: 2px 0 0; padding: 6px 10px 4px;
   border-left: 2px solid var(--card-accent, var(--brass)); border-radius: 0 6px 6px 0;
@@ -3571,6 +3575,12 @@ span.theme-event:hover { background: none; outline: none; }
 .src-about { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; color: var(--parchment-dim); }
 .src-about a { color: var(--brass); }
 .src-about a:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+/* Om projektet överst i Om källorna (#3405, U-13): avsändare, licens och en länk till urvalet före källistan */
+.src-topnote { margin: 0 0 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--night-3); }
+.sheet-body .src-topnote p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--parchment); }
+.sheet-body .src-topnote .src-topnote-links { margin-top: 4px; color: var(--parchment-dim); }
+.src-topnote .link-btn { font-size: 13px; }
+.src-topnote .link-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 
 /* ---------- Träffytor och text i korten och regionvyn, omgång 2 (#1713) ----------
    Mätt i Playwright i 400 × 800 med pekning, 800 × 360 med pekning (bred layout) och 1280 × 800 med mus. Det som var under kravet

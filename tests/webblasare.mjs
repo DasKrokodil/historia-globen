@@ -14339,6 +14339,109 @@ async function run(browser, vp) {
     return `3 rader i sammanfattningen, filtret ger ${after} av ${before} rader, tomt resultat tydligt`;
   });
 
+  // #3405 (U-13): avsändare, licens och urval ska gå att hitta överst i Om källorna, utan att fälla ut Hur vi kontrollerar källor
+  await check('Källor öppnas: Om projektet står överst med länkar till licens och urval (#3405)', async () => {
+    await clickView('#btn-sources');
+    await visible('#sources-dialog');
+    try {
+      const note = page.locator('#sources-body .src-topnote');
+      await note.waitFor({ state: 'visible', timeout: T.step });
+      const text = (await note.innerText()).replace(/\s+/g, ' ');
+      for (const part of ['hobbyprojekt', 'GPL-3.0', 'CC BY 4.0']) if (!text.includes(part)) throw new Error(`raden överst saknar "${part}": ${text}`);
+      if (/sources\.topnote/.test(text)) throw new Error(`raden överst visar en rå textnyckel: ${text}`);
+      const layout = await page.evaluate(() => {
+        const body = document.getElementById('sources-body'), n = body.querySelector('.src-topnote');
+        const list = body.querySelector('.src-list'), box = n.getBoundingClientRect(), view = body.getBoundingClientRect();
+        return {
+          beforeList: !!(n.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING),
+          inView: box.top >= view.top - 1 && box.bottom <= view.bottom + 1,
+          methodClosed: !body.querySelector('.src-method:not(.src-news)').open,
+          wide: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        };
+      });
+      if (!layout.beforeList || !layout.inView) throw new Error(`raden står inte överst och synlig utan rullning: ${JSON.stringify(layout)}`);
+      if (!layout.methodClosed) throw new Error('Hur vi kontrollerar källor är öppen från början');
+      if (layout.wide) throw new Error('raden överst ger horisontell scroll');
+      // Båda länkarna fäller ut metodtexten, rullar målet i bild och flyttar fokus dit
+      for (const [selector, target] of [['[data-jump=".src-about"]', '.src-about'], ['[data-jump=".src-urval h3"]', '.src-urval h3']]) {
+        await page.locator(`#sources-body .src-topnote ${selector}`).click();
+        const where = await page.evaluate(sel => {
+          const body = document.getElementById('sources-body'), el = body.querySelector(sel), box = el.getBoundingClientRect(), view = body.getBoundingClientRect();
+          return { open: body.querySelector('.src-method:not(.src-news)').open, focused: document.activeElement === el, visible: box.bottom > view.top && box.top < view.bottom };
+        }, target);
+        if (!where.open || !where.focused || !where.visible) throw new Error(`länken till ${target} fällde inte ut, rullade inte eller flyttade inte fokus: ${JSON.stringify(where)}`);
+        await page.locator('#sources-body').evaluate(el => { el.scrollTop = 0; });
+      }
+      return 'texten har hobbyprojekt, GPL-3.0 och CC BY 4.0 före källistan, och båda länkarna hoppar till rätt avsnitt';
+    } finally {
+      await page.click('#sources-close');
+      await hidden('#sources-dialog');
+    }
+  });
+
+  // #3405 (U-15): Rapportera faktafel syns utan att något fälls ut, och en utfälld källista rullas in i bild
+  await check('Källor öppnas: Rapportera faktafel syns utan utfällning och källistan rullas in (#3405)', async () => {
+    const dp = await context.newPage();
+    const dpAw = abortWatch(dp);
+    const errs = [];
+    dp.on('pageerror', e => { if (!dpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        await dp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await dp.route(u => isFont(u.href), r => r.abort());
+      }
+      await dpAw.goto(`${BASE}?ny=3405#y=-2599`);
+      await dp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await dp.isHidden('#panel')) await dp.click('#btn-panel');
+      await dp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+      const event = await panelEvent(dp, { text: 'Cheopspyramiden' });
+      await event.waitFor({ state: 'visible', timeout: T.step });
+      await event.click();
+      await dp.waitForSelector('#detail details.detail-about', { state: 'visible', timeout: T.step });
+      const about = dp.locator('#detail details.detail-about');
+      if (await about.evaluate(d => d.open)) throw new Error('Källor och osäkerhet är öppen från början, så kontrollen mäter fel sak');
+      // 1. Rapportera faktafel syns med Källor hopfälld, och ligger inte inne i avsnittet
+      const report = dp.locator('#detail .report-btn');
+      await report.waitFor({ state: 'visible', timeout: T.step });
+      const name = (await report.innerText()).trim();
+      if (!name || /detail\.report/.test(name)) throw new Error(`knappen visar en tom text eller en rå nyckel: "${name}"`);
+      if (await report.evaluate(el => !!el.closest('details'))) throw new Error('Rapportera faktafel ligger kvar inne i det hopfällda avsnittet');
+      // Raden Källor ska fortfarande gå att trycka: knappens tryckyta får inte täcka den
+      await about.locator(':scope > summary').scrollIntoViewIfNeeded();
+      const overlap = await dp.evaluate(() => {
+        const s = document.querySelector('#detail details.detail-about > summary').getBoundingClientRect();
+        const hit = document.elementFromPoint(s.left + s.width / 2, s.top + s.height / 2);
+        return hit?.closest('summary') ? '' : `${hit?.tagName}.${hit?.className}`;
+      });
+      if (overlap) throw new Error(`Rapportera faktafel täcker raden Källor: ${overlap}`);
+      // 2. Ett tryck på raden Källor rullar in avsnittet i kortets synliga del
+      await about.locator(':scope > summary').click();
+      await dp.waitForFunction(() => {
+        const d = document.getElementById('detail'), a = d.querySelector('details.detail-about'), box = d.getBoundingClientRect();
+        const last = [...a.querySelectorAll('.src a, .review-explain, .detail-actions')].at(-1)?.getBoundingClientRect();
+        if (!a.open || !last) return false;
+        const top = Math.max(box.top, 0), bottom = Math.min(box.bottom, innerHeight);
+        const s = a.querySelector('summary').getBoundingClientRect();
+        // Hela avsnittet syns, eller (i ett lågt kort) rubriken är överst och innehållet börjar synas
+        return (last.bottom <= bottom + 1 && s.top >= top - 1) || (s.top >= top - 1 && s.top <= top + 4);
+      }, null, { timeout: T.step });
+      const src = dp.locator('#detail details.detail-about .src a').first();
+      await src.waitFor({ state: 'visible', timeout: T.step });
+      const inside = await src.evaluate(a => { const b = a.getBoundingClientRect(), c = document.getElementById('detail').getBoundingClientRect(); return b.top >= c.top - 1 && b.bottom <= c.bottom + 1 && b.bottom <= innerHeight; });
+      if (!inside) throw new Error('källistan ligger under kortets nedre kant efter att den fällts ut');
+      // 3. Rapportera faktafel öppnar formuläret, och Escape lämnar fokus på en synlig knapp
+      await report.click();
+      await dp.waitForSelector('#feedback:not([hidden])', { timeout: T.step });
+      await dp.keyboard.press('Escape');
+      await dp.waitForSelector('#feedback', { state: 'hidden', timeout: T.step });
+      const focus = await dp.evaluate(() => { const a = document.activeElement; return a && a.getClientRects().length > 0 && /^(BUTTON|A|SUMMARY)$/.test(a.tagName) ? a.className : ''; });
+      if (!focus) throw new Error('fokus hamnade inte på en synlig knapp efter att formuläret stängdes');
+      errs.push(...dpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `"${name}" syns med Källor hopfälld och källistan ligger i bild efter utfällning`;
+    } finally { await dp.close(); }
+  });
+
   if (vp.name === 'dator') {
     await check('versionsraden döljs om versionsfilen saknas', async () => {
       const fallbackPage = await context.newPage();
