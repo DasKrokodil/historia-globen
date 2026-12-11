@@ -466,6 +466,47 @@
       ],
       "sources": [],
       "review": "source-checked"
+    },
+    {
+      "id": "transport-kommunikation",
+      "name": {
+        "sv": "Transport och kommunikation",
+        "en": "Transport and communication",
+        "de": "Verkehr und Kommunikation",
+        "es": "Transporte y comunicación",
+        "fr": "Transports et communications"
+      },
+      "intro": {
+        "sv": "Ett handplockat urval, inte en heltäckande lista, av vägar, kanaler, järnvägar, telegraflinjer, kablar, radio och resor som har knutit ihop världen, från Kungsvägen i Perserriket på 400-talet f.Kr. till fiberkabeln SAT-3/WASC kring 2001. Följ dem i tidsordning och se vad som hände samtidigt på andra håll i världen. Varje händelse är än så länge en punkt, ofta vid ena änden av vägen eller kabeln; sträckningarna kan ritas som linjer senare. Där källorna anger olika år visas ett spann, och skillnaden står i faktarutan.",
+        "en": "A hand-picked selection, not a complete list, of roads, canals, railways, telegraph lines, cables, radio and voyages that have tied the world together, from the Royal Road of the Persian Empire in the 5th century BC to the SAT-3/WASC fibre cable around 2001. Follow them in time order and see what was happening at the same time elsewhere in the world. For now each event is a point, often at one end of the road or cable; the routes may be drawn as lines later. Where the sources give different years, a span is shown and the difference is explained in the fact box.",
+        "de": "Eine handverlesene Auswahl (keine vollständige Liste) von Straßen, Kanälen, Eisenbahnen, Telegrafenlinien, Kabeln, Funk und Reisen, die die Welt verbunden haben, von der Königsstraße des Perserreichs im 5. Jahrhundert v. Chr. bis zum Glasfaserkabel SAT-3/WASC um 2001. Verfolgen Sie sie zeitlich und sehen Sie, was gleichzeitig anderswo auf der Welt geschah. Vorerst ist jedes Ereignis ein Punkt, oft an einem Ende der Straße oder des Kabels; die Strecken können später als Linien gezeichnet werden. Wo die Quellen unterschiedliche Jahre nennen, wird eine Spanne angezeigt, und der Unterschied steht im Infokasten.",
+        "es": "Una selección escogida a mano, no una lista exhaustiva, de caminos, canales, ferrocarriles, líneas telegráficas, cables, radio y viajes que han unido el mundo, desde el Camino Real del Imperio persa en el siglo V a. C. hasta el cable de fibra SAT-3/WASC hacia 2001. Sígalos en orden cronológico y vea qué ocurría al mismo tiempo en otras partes del mundo. Por ahora cada suceso es un punto, a menudo en un extremo del camino o del cable; los trazados podrán dibujarse como líneas más adelante. Cuando las fuentes dan años distintos, se muestra un intervalo y la diferencia se explica en la ficha.",
+        "fr": "Une sélection choisie à la main, et non une liste exhaustive, de routes, canaux, chemins de fer, lignes télégraphiques, câbles, radio et voyages qui ont relié le monde, de la route royale de l’Empire perse au Ve siècle av. J.-C. au câble à fibre optique SAT-3/WASC vers 2001. Suivez-les dans l’ordre chronologique et voyez ce qui se passait au même moment ailleurs dans le monde. Pour l’instant, chaque événement est un point, souvent à une extrémité de la route ou du câble ; les tracés pourront être dessinés en lignes plus tard. Lorsque les sources donnent des années différentes, un intervalle est affiché et la différence est expliquée dans la fiche."
+      },
+      "events": [
+        "kungsvagen-susa-sardes",
+        "via-appia-byggs",
+        "kejsarkanalen-fullbordas",
+        "chappes-telegraf-paris-lille",
+        "morses-telegraf-washington-baltimore-1844",
+        "egyptens-forsta-jarnvag",
+        "panamajarnvagen-1855",
+        "atlantkabeln-1858",
+        "pony-express-startar-1860",
+        "telegraflinjen-genom-australien",
+        "ugandabanan-nar-kisumu",
+        "marconis-radiosignal-over-atlanten-1901",
+        "stillahavskabeln-blir-klar-1902",
+        "hejazbanan-nar-medina-1908",
+        "southern-cross-over-stilla-havet-1928",
+        "tokaido-shinkansen-1964",
+        "tazara-jarnvagen-blir-klar",
+        "hokulea-seglar-till-tahiti-1976",
+        "sat-3-wasc-fiberkabel",
+        "qhapaq-nan-varldsarv-2014"
+      ],
+      "sources": [],
+      "review": "source-checked"
     }
   ]
 }
