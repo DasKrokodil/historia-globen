@@ -8854,7 +8854,10 @@
      "whe-ghana-empire"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Koumbi Saleh", "en": "Koumbi Saleh", "de": "Koumbi Saleh", "es": "Kumbi Saleh", "fr": "Koumbi Saleh"}, "wikidata": "Q682728", "at": [-7.971, 15.756], "sources": ["wp-ghana-empire", "wd-q206789", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia: Koumbi Saleh var troligen en senare huvudstad.", "en": "Wikipedia: Koumbi Saleh was probably a later capital.", "de": "Wikipedia: Koumbi Saleh war wahrscheinlich eine spätere Hauptstadt.", "es": "Wikipedia: Kumbi Saleh fue probablemente una capital posterior.", "fr": "Wikipédia : Koumbi Saleh fut probablement une capitale tardive."}}
+   ]
   },
   {
    "id": "maliriket",
@@ -15899,7 +15902,12 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"polity": "rhenforbundet", "name": {"sv": "Frankfurt am Main", "en": "Frankfurt", "de": "Frankfurt am Main", "es": "Fráncfort del Meno", "fr": "Francfort-sur-le-Main"}, "wikidata": "Q1794", "at": [8.682, 50.111], "sources": ["wp-confederation-of-the-rhine", "wd-q154741", "wikidata"], "review": "two-sources"},
+    {"polity": "tyska-forbundet", "name": {"sv": "Frankfurt am Main", "en": "Frankfurt am Main", "de": "Frankfurt am Main", "es": "Fráncfort del Meno", "fr": "Francfort-sur-le-Main"}, "wikidata": "Q704300", "at": [8.682, 50.11], "sources": ["wp-german-confederation", "wd-q151624", "wikidata"], "review": "two-sources"},
+    {"polity": "nordtyska-forbundet", "name": {"sv": "Berlin", "en": "Berlin", "de": "Berlin", "es": "Berlín", "fr": "Berlin"}, "wikidata": "Q64", "at": [13.383, 52.517], "sources": ["wp-north-german-confederation", "wd-q150981", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "tyska-riket",
@@ -21556,7 +21564,10 @@
      "wp-neutral-moresnet"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kelmis", "en": "Kelmis", "de": "Kelmis", "es": "Kelmis", "fr": "La Calamine"}, "wikidata": "Q16216319", "at": [6.014, 50.716], "sources": ["wp-neutral-moresnet", "wd-neutral-moresnet", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "sultanatet-kilwa",
@@ -43286,6 +43297,11 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Neyshabur", "en": "Nishapur", "de": "Nischapur", "es": "Nishapur", "fr": "Nishapur"}, "wikidata": "Q131350", "at": [58.796, 36.213], "to": 1043, "sources": ["wp-seljuk-empire", "wd-q3708094", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Rayy", "en": "Ray", "de": "Ray", "es": "Rayy", "fr": "Ray"}, "wikidata": "Q636188", "at": [51.434, 35.597], "from": 1043, "to": 1051, "sources": ["wp-seljuk-empire", "wd-q3708094", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Esfahan", "en": "Isfahan", "de": "Isfahan", "es": "Isfahán", "fr": "Ispahan"}, "wikidata": "Q42053", "at": [51.675, 32.653], "from": 1051, "to": 1118, "sources": ["wp-seljuk-empire", "wd-q3708094", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger därefter Merv (1118–1153, östra) och Hamadan (1118–1194, västra) samtidigt.", "en": "Wikipedia then gives Merv (1118–1153, eastern) and Hamadan (1118–1194, western) at the same time.", "de": "Wikipedia nennt danach gleichzeitig Merw (1118–1153, östlich) und Hamadan (1118–1194, westlich).", "es": "Wikipedia indica después a la vez Merv (1118–1153, oriental) y Hamadán (1118–1194, occidental).", "fr": "Wikipédia indique ensuite simultanément Merv (1118–1153, à l’est) et Hamadan (1118–1194, à l’ouest)."}}
    ]
   },
   {
@@ -43346,6 +43362,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Palembang", "en": "Palembang", "de": "Palembang", "es": "Palembang", "fr": "Palembang"}, "wikidata": "Q8131", "at": [104.764, -2.983], "sources": ["wp-srivijaya", "wd-q234197", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -43376,6 +43395,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Novgorod", "en": "Novgorod", "de": "Nowgorod", "es": "Nóvgorod", "fr": "Novgorod"}, "wikidata": "Q2235", "at": [31.276, 58.521], "sources": ["wp-novgorod-republic", "wd-q151536", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -43576,6 +43598,11 @@
      "from": 990,
      "to": 1138
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Paris", "en": "Paris", "de": "Paris", "es": "París", "fr": "Paris"}, "wikidata": "Q90", "at": [2.352, 48.857], "to": 1682, "sources": ["wp-kingdom-of-france", "wd-q70972", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Versailles", "en": "Versailles", "de": "Versailles", "es": "Versalles", "fr": "Versailles"}, "wikidata": "Q621", "at": [2.135, 48.805], "from": 1682, "to": 1789, "sources": ["wp-kingdom-of-france", "wd-q70972", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia: Versailles var huvudstad inofficiellt.", "en": "Wikipedia: Versailles was the capital unofficially.", "de": "Wikipedia: Versailles war inoffiziell Hauptstadt.", "es": "Wikipedia: Versalles fue la capital de manera no oficial.", "fr": "Wikipédia : Versailles fut la capitale de manière officieuse."}},
+    {"name": {"sv": "Paris", "en": "Paris", "de": "Paris", "es": "París", "fr": "Paris"}, "wikidata": "Q90", "at": [2.352, 48.857], "from": 1789, "sources": ["wp-kingdom-of-france", "wd-q70972", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -43702,7 +43729,11 @@
       "review": "source-checked"
      }
     }
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Winchester", "en": "Winchester", "de": "Winchester", "es": "Winchester", "fr": "Winchester"}, "wikidata": "Q172157", "at": [-1.309, 51.063], "to": 1066, "sources": ["wp-kingdom-of-england", "wd-q179876", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Winchester 927–1066 och London 1066–1707; Wikidata byter till London år 1100. Här används Wikipedias år.", "en": "Wikipedia gives Winchester in 927–1066 and London in 1066–1707; Wikidata switches to London in 1100. Wikipedia’s years are used here.", "de": "Wikipedia nennt Winchester 927–1066 und London 1066–1707; bei Wikidata erfolgt der Wechsel nach London 1100. Hier werden die Jahre der Wikipedia verwendet.", "es": "Wikipedia indica Winchester en 927–1066 y Londres en 1066–1707; Wikidata pasa a Londres en 1100. Aquí se usan los años de Wikipedia.", "fr": "Wikipédia indique Winchester en 927–1066 et Londres en 1066–1707 ; Wikidata passe à Londres en 1100. Ce sont ici les années de Wikipédia."}},
+    {"name": {"sv": "London", "en": "London", "de": "London", "es": "Londres", "fr": "Londres"}, "wikidata": "Q84", "at": [-0.128, 51.507], "from": 1066, "sources": ["wp-kingdom-of-england", "wd-q179876", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Winchester 927–1066 och London 1066–1707; Wikidata byter till London år 1100. Här används Wikipedias år.", "en": "Wikipedia gives Winchester in 927–1066 and London in 1066–1707; Wikidata switches to London in 1100. Wikipedia’s years are used here.", "de": "Wikipedia nennt Winchester 927–1066 und London 1066–1707; bei Wikidata erfolgt der Wechsel nach London 1100. Hier werden die Jahre der Wikipedia verwendet.", "es": "Wikipedia indica Winchester en 927–1066 y Londres en 1066–1707; Wikidata pasa a Londres en 1100. Aquí se usan los años de Wikipedia.", "fr": "Wikipédia indique Winchester en 927–1066 et Londres en 1066–1707 ; Wikidata passe à Londres en 1100. Ce sont ici les années de Wikipédia."}}
+   ]
   },
   {
    "id": "norgesvaldet",
@@ -44561,6 +44592,11 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Mahdia", "en": "Mahdia", "de": "Mahdia", "es": "Mahdía", "fr": "Mahdia"}, "wikidata": "Q466054", "at": [11.062, 35.505], "to": 948, "sources": ["wp-fatimid-caliphate", "wd-q160307", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Raqqada 909–921 (saknar läge i källorna) och Mahdia 921–948; Wikidata anger Mahdia 909–948.", "en": "Wikipedia gives Raqqada in 909–921 (no location in the sources) and Mahdia in 921–948; Wikidata gives Mahdia in 909–948.", "de": "Wikipedia nennt Raqqada 909–921 (ohne Lage in den Quellen) und Mahdia 921–948; Wikidata nennt Mahdia 909–948.", "es": "Wikipedia indica Raqqada en 909–921 (sin ubicación en las fuentes) y Mahdia en 921–948; Wikidata indica Mahdia en 909–948.", "fr": "Wikipédia indique Raqqada en 909–921 (sans localisation dans les sources) et Mahdia en 921–948 ; Wikidata indique Mahdia en 909–948."}},
+    {"name": {"sv": "al-Mansuriya", "en": "Al-Mansuriya", "de": "al-Mansuriya", "es": "Al-Mansuriya", "fr": "Al-Mansuriya"}, "wikidata": "Q289618", "at": [10.114, 35.658], "from": 948, "to": 973, "sources": ["wp-fatimid-caliphate", "wd-q160307", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Kairo", "en": "Cairo", "de": "Kairo", "es": "El Cairo", "fr": "Le Caire"}, "wikidata": "Q85", "at": [31.236, 30.044], "from": 973, "sources": ["wp-fatimid-caliphate", "wd-q160307", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -44634,6 +44670,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Aghmat", "en": "Aghmat", "de": "Aghmat", "es": "Agmat", "fr": "Aghmat"}, "wikidata": "Q2826842", "at": [-7.801, 31.422], "from": 1058, "to": 1070, "sources": ["wp-almoravid-dynasty", "wd-q75613", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Marrakech", "en": "Marrakech", "de": "Marrakesch", "es": "Marrakech", "fr": "Marrakech"}, "wikidata": "Q101625", "at": [-7.981, 31.629], "from": 1070, "to": 1147, "sources": ["wp-almoravid-dynasty", "wd-q75613", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -44664,6 +44704,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Damaskus", "en": "Damascus", "de": "Damaskus", "es": "Damasco", "fr": "Damas"}, "wikidata": "Q3766", "at": [36.292, 33.513], "to": 1218, "sources": ["wp-ayyubid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Damaskus (1174–1218); läget är Wikidatas för staden.", "en": "Only Wikipedia gives Damascus (1174–1218); the location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Damaskus (1174–1218); die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Damasco (1174–1218); la ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Damas (1174–1218) ; la localisation est celle de Wikidata pour la ville."}},
+    {"name": {"sv": "Kairo", "en": "Cairo", "de": "Kairo", "es": "El Cairo", "fr": "Le Caire"}, "wikidata": "Q85", "at": [31.236, 30.044], "from": 1218, "sources": ["wp-ayyubid-dynasty", "wd-q180114", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kairo 1171–1174 och 1218–1250 och Damaskus 1174–1218; Wikidata anger Kairo utan år.", "en": "Wikipedia gives Cairo in 1171–1174 and 1218–1250 and Damascus in 1174–1218; Wikidata gives Cairo without years.", "de": "Wikipedia nennt Kairo 1171–1174 und 1218–1250 und Damaskus 1174–1218; Wikidata nennt Kairo ohne Jahre.", "es": "Wikipedia indica El Cairo en 1171–1174 y 1218–1250 y Damasco en 1174–1218; Wikidata indica El Cairo sin años.", "fr": "Wikipédia indique Le Caire en 1171–1174 et 1218–1250, et Damas en 1174–1218 ; Wikidata indique Le Caire sans années."}}
    ]
   },
   {
@@ -44772,6 +44816,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Córdoba", "en": "Córdoba", "de": "Córdoba", "es": "Córdoba", "fr": "Cordoue"}, "wikidata": "Q5818", "at": [-4.78, 37.89], "sources": ["wp-umayyad-state-of-cordoba", "wd-q1337854", "wikidata"], "review": "source-checked", "note": {"sv": "Wikidatas post gäller emiratet (756–929); Wikipedias artikel om den umayyadiska staten i Córdoba omfattar både emiratet och kalifatet (756–1031) och anger Córdoba.", "en": "Wikidata’s item is for the emirate (756–929); Wikipedia’s article on the Umayyad state of Córdoba covers both the emirate and the caliphate (756–1031) and gives Córdoba.", "de": "Der Wikidata-Eintrag gilt dem Emirat (756–929); der Wikipedia-Artikel über den umayyadischen Staat von Córdoba umfasst Emirat und Kalifat (756–1031) und nennt Córdoba.", "es": "El elemento de Wikidata corresponde al emirato (756–929); el artículo de Wikipedia sobre el Estado omeya de Córdoba abarca el emirato y el califato (756–1031) e indica Córdoba.", "fr": "L’élément Wikidata concerne l’émirat (756–929) ; l’article de Wikipédia sur l’État omeyyade de Cordoue couvre l’émirat et le califat (756–1031) et indique Cordoue."}}
    ]
   },
   {
@@ -44802,6 +44849,12 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Pliska", "en": "Pliska", "de": "Pliska", "es": "Pliska", "fr": "Pliska"}, "wikidata": "Q318889", "at": [27.125, 43.362], "to": 893, "sources": ["wp-first-bulgarian-empire", "wd-q203817", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Preslav", "en": "Preslav", "de": "Preslaw", "es": "Preslav", "fr": "Preslav"}, "wikidata": "Q243616", "at": [26.812, 43.161], "from": 893, "to": 972, "sources": ["wp-first-bulgarian-empire", "wd-q203817", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Preslav 893–968 eller 972.", "en": "Wikipedia gives Preslav in 893–968 or 972.", "de": "Wikipedia nennt Preslaw 893–968 oder 972.", "es": "Wikipedia indica Preslav en 893–968 o 972.", "fr": "Wikipédia indique Preslav en 893–968 ou 972."}},
+    {"name": {"sv": "Skopje", "en": "Skopje", "de": "Skopje", "es": "Skopie", "fr": "Skopje"}, "wikidata": "Q384", "at": [21.432, 41.996], "from": 972, "to": 992, "sources": ["wp-first-bulgarian-empire", "wd-q203817", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Ohrid", "en": "Ohrid", "de": "Ohrid", "es": "Ohrid", "fr": "Ohrid"}, "wikidata": "Q1223508", "at": [20.802, 41.117], "from": 992, "to": 1015, "sources": ["wp-first-bulgarian-empire", "wd-q203817", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -44875,6 +44928,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Gniezno", "en": "Gniezno", "de": "Gniezno", "es": "Gniezno", "fr": "Gniezno"}, "wikidata": "Q51432", "at": [17.6, 52.533], "to": 1038, "sources": ["wp-kingdom-of-poland", "wd-q8890160", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger 1025–1038 för Gniezno, Wikidata 966–1025; här används Wikipedias år.", "en": "Wikipedia gives 1025–1038 for Gniezno, Wikidata 966–1025; Wikipedia’s years are used here.", "de": "Wikipedia nennt für Gniezno 1025–1038, Wikidata 966–1025; hier werden die Jahre der Wikipedia verwendet.", "es": "Wikipedia indica 1025–1038 para Gniezno y Wikidata 966–1025; aquí se usan los años de Wikipedia.", "fr": "Wikipédia indique 1025–1038 pour Gniezno, Wikidata 966–1025 ; ce sont ici les années de Wikipédia."}},
+    {"name": {"sv": "Kraków", "en": "Kraków", "de": "Krakau", "es": "Cracovia", "fr": "Cracovie"}, "wikidata": "Q31487", "at": [19.937, 50.061], "from": 1038, "sources": ["wp-kingdom-of-poland", "wd-q8890160", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -44953,6 +45010,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Balasagun", "en": "Balasagun", "de": "Balasagun", "es": "Balasagun", "fr": "Balasagun"}, "wikidata": "Q1764282", "at": [75.248, 42.748], "sources": ["wp-qara-khitai", "wd-q862304", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -44983,6 +45043,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Kairo", "en": "Cairo", "de": "Kairo", "es": "El Cairo", "fr": "Le Caire"}, "wikidata": "Q85", "at": [31.236, 30.044], "sources": ["wp-mamluk-sultanate", "wd-q282428", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -45199,6 +45262,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Lhasa", "en": "Lhasa", "de": "Lhasa", "es": "Lhasa", "fr": "Lhassa"}, "wikidata": "Q5869", "at": [91.141, 29.646], "sources": ["wp-tibetan-empire", "wd-q2431480", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -45229,6 +45295,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Moskva", "en": "Moscow", "de": "Moskau", "es": "Moscú", "fr": "Moscou"}, "wikidata": "Q649", "at": [37.617, 55.751], "sources": ["wp-grand-principality-of-moscow", "wd-q170770", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -45304,6 +45373,11 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Kernavė", "en": "Kernavė", "de": "Kernavė", "es": "Kernavė", "fr": "Kernavė"}, "wikidata": "Q215315", "at": [24.85, 54.883], "from": 1279, "to": 1321, "sources": ["wp-grand-duchy-of-lithuania", "wd-q49683", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kernavė från efter 1279 till före 1316 eller 1321 och Trakai cirka 1316–1323; Wikidata anger Kernavė 1279–1321 och Trakai 1321–1323. Här används Wikidatas år.", "en": "Wikipedia gives Kernavė from after 1279 to before 1316 or 1321 and Trakai c. 1316–1323; Wikidata gives Kernavė in 1279–1321 and Trakai in 1321–1323. Wikidata’s years are used here.", "de": "Wikipedia nennt Kernavė von nach 1279 bis vor 1316 oder 1321 und Trakai etwa 1316–1323; Wikidata nennt Kernavė 1279–1321 und Trakai 1321–1323. Hier werden die Jahre von Wikidata verwendet.", "es": "Wikipedia indica Kernavė desde después de 1279 hasta antes de 1316 o 1321, y Trakai hacia 1316–1323; Wikidata indica Kernavė en 1279–1321 y Trakai en 1321–1323. Aquí se usan los años de Wikidata.", "fr": "Wikipédia indique Kernavė d’après 1279 à avant 1316 ou 1321, et Trakai vers 1316–1323 ; Wikidata indique Kernavė en 1279–1321 et Trakai en 1321–1323. Ce sont ici les années de Wikidata."}},
+    {"name": {"sv": "Trakai", "en": "Trakai", "de": "Trakai", "es": "Trakai", "fr": "Trakai"}, "wikidata": "Q191015", "at": [24.933, 54.633], "from": 1321, "to": 1323, "sources": ["wp-grand-duchy-of-lithuania", "wd-q49683", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kernavė från efter 1279 till före 1316 eller 1321 och Trakai cirka 1316–1323; Wikidata anger Kernavė 1279–1321 och Trakai 1321–1323. Här används Wikidatas år.", "en": "Wikipedia gives Kernavė from after 1279 to before 1316 or 1321 and Trakai c. 1316–1323; Wikidata gives Kernavė in 1279–1321 and Trakai in 1321–1323. Wikidata’s years are used here.", "de": "Wikipedia nennt Kernavė von nach 1279 bis vor 1316 oder 1321 und Trakai etwa 1316–1323; Wikidata nennt Kernavė 1279–1321 und Trakai 1321–1323. Hier werden die Jahre von Wikidata verwendet.", "es": "Wikipedia indica Kernavė desde después de 1279 hasta antes de 1316 o 1321, y Trakai hacia 1316–1323; Wikidata indica Kernavė en 1279–1321 y Trakai en 1321–1323. Aquí se usan los años de Wikidata.", "fr": "Wikipédia indique Kernavė d’après 1279 à avant 1316 ou 1321, et Trakai vers 1316–1323 ; Wikidata indique Kernavė en 1279–1321 et Trakai en 1321–1323. Ce sont ici les années de Wikidata."}},
+    {"name": {"sv": "Vilnius", "en": "Vilnius", "de": "Vilnius", "es": "Vilna", "fr": "Vilnius"}, "wikidata": "Q216", "at": [25.28, 54.687], "from": 1323, "sources": ["wp-grand-duchy-of-lithuania", "wd-q49683", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -45410,6 +45484,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Ordu Baliq", "en": "Ordu-Baliq", "de": "Karabalgasun", "es": "Ordu-Baliq", "fr": "Ordu-Baliq"}, "wikidata": "Q2475401", "at": [102.659, 47.431], "sources": ["wp-uyghur-khaganate", "wd-q831218", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Ötüken och senare Ordu-Baliq, utan år; Wikidata anger Ordu-Baliq.", "en": "Wikipedia gives Ötüken and later Ordu-Baliq, without years; Wikidata gives Ordu-Baliq.", "de": "Wikipedia nennt Ötüken und später Ordu-Baliq, ohne Jahre; Wikidata nennt Ordu-Baliq.", "es": "Wikipedia indica Ötüken y más tarde Ordu-Baliq, sin años; Wikidata indica Ordu-Baliq.", "fr": "Wikipédia indique Ötüken puis Ordu-Baliq, sans années ; Wikidata indique Ordu-Baliq."}}
    ]
   },
   {
@@ -45530,6 +45607,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Suyab", "en": "Suyab", "de": "Ak-Beschim", "es": "Suyab", "fr": "Suyab"}, "wikidata": "Q413452", "at": [75.267, 42.8], "sources": ["wp-western-turkic-khaganate", "wd-q874357", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Suyab som huvudstad och Navekat som sommarhuvudstad.", "en": "Wikipedia gives Suyab as the principal capital and Navekat as the summer capital.", "de": "Wikipedia nennt Suyab als Hauptstadt und Navekat als Sommerhauptstadt.", "es": "Wikipedia indica Suyab como capital principal y Navekat como capital de verano.", "fr": "Wikipédia indique Suyab comme capitale principale et Navekat comme capitale d’été."}}
    ]
   },
   {
@@ -45590,6 +45670,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Suyab", "en": "Suyab", "de": "Ak-Beschim", "es": "Suyab", "fr": "Suyab"}, "wikidata": "Q413452", "at": [75.267, 42.8], "sources": ["wp-turgesh", "wd-q1277895", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger också Taraz, utan år.", "en": "Wikipedia also gives Taraz, without years.", "de": "Wikipedia nennt auch Taras, ohne Jahre.", "es": "Wikipedia también indica Taraz, sin años.", "fr": "Wikipédia indique aussi Taraz, sans années."}}
    ]
   },
   {
@@ -45650,6 +45733,11 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Toulouse", "en": "Toulouse", "de": "Toulouse", "es": "Toulouse", "fr": "Toulouse"}, "wikidata": "Q7880", "at": [1.443, 43.604], "to": 507, "sources": ["wp-visigothic-kingdom", "wd-q126936", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Barcelona", "en": "Barcelona", "de": "Barcelona", "es": "Barcelona", "fr": "Barcelone"}, "wikidata": "Q1492", "at": [2.177, 41.383], "from": 507, "to": 542, "sources": ["wp-visigothic-kingdom", "wd-q126936", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Toledo", "en": "Toledo", "de": "Toledo", "es": "Toledo", "fr": "Tolède"}, "wikidata": "Q5836", "at": [-4.033, 39.867], "from": 542, "sources": ["wp-visigothic-kingdom", "wd-q126936", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -45743,6 +45831,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Soba", "en": "Soba", "de": "Soba", "es": "Soba", "fr": "Soba"}, "wikidata": "Q1247214", "at": [32.681, 15.524], "sources": ["wp-alodia", "wd-q449639", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -45773,6 +45864,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Córdoba", "en": "Córdoba", "de": "Córdoba", "es": "Córdoba", "fr": "Cordoue"}, "wikidata": "Q5818", "at": [-4.78, 37.89], "sources": ["wp-umayyad-state-of-cordoba", "wd-q1337854", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -45803,6 +45897,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Daxing (Chang'an)", "en": "Daxing (Chang'an)", "de": "Daxing (Chang’an)", "es": "Daxing (Chang'an)", "fr": "Daxing (Chang'an)"}, "wikidata": "Q6501000", "at": [108.858, 34.308], "to": 605, "sources": ["wp-sui-dynasty", "wd-q7405", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Luoyang", "en": "Luoyang", "de": "Luoyang", "es": "Luoyang", "fr": "Luoyang"}, "wikidata": "Q187136", "at": [112.424, 34.659], "from": 605, "sources": ["wp-sui-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Luoyang (605–618); läget är Wikidatas för staden.", "en": "Only Wikipedia gives Luoyang (605–618); the location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Luoyang (605–618); die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Luoyang (605–618); la ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Luoyang (605–618) ; la localisation est celle de Wikidata pour la ville."}}
    ]
   },
   {
@@ -45863,6 +45961,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Jiankang", "en": "Jiankang", "de": "Jiankang", "es": "Jiankang", "fr": "Jiankang"}, "wikidata": "Q1330294", "at": [118.796, 32.058], "sources": ["wp-southern-qi", "wd-q62456", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46054,6 +46155,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "al-Qata'i", "en": "Al-Qata'i", "de": "al-Qata'i", "es": "Al-Qata'i", "fr": "Al-Qataï"}, "wikidata": "Q4119512", "at": [31.233, 30.017], "sources": ["wp-tulunids", "wd-q726798", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46084,6 +46188,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Tahert (Tiaret)", "en": "Tahert (Tiaret)", "de": "Tahert (Tiaret)", "es": "Tahert (Tiaret)", "fr": "Tahert (Tiaret)"}, "wikidata": "Q565568", "at": [1.317, 35.367], "sources": ["wp-rustamid-dynasty", "wd-q940123", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46114,6 +46221,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Tunis", "en": "Tunis", "de": "Tunis", "es": "Túnez", "fr": "Tunis"}, "wikidata": "Q3572", "at": [10.18, 36.801], "sources": ["wp-hafsid-dynasty", "wd-q752662", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46144,6 +46254,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Kairouan", "en": "Kairouan", "de": "Kairouan", "es": "Keruán", "fr": "Kairouan"}, "wikidata": "Q179570", "at": [10.1, 35.683], "sources": ["wp-aghlabid-dynasty", "wd-q207600", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kairouan, med hovet i al-Abbasiyya (800–876) och Raqqada (876–909).", "en": "Wikipedia gives Kairouan, with the royal court at al-Abbasiyya (800–876) and Raqqada (876–909).", "de": "Wikipedia nennt Kairouan, mit dem Hof in al-Abbasiyya (800–876) und Raqqada (876–909).", "es": "Wikipedia indica Cairuán, con la corte en al-Abbasiyya (800–876) y Raqqada (876–909).", "fr": "Wikipédia indique Kairouan, la cour étant à al-Abbassiya (800–876) puis à Raqqada (876–909)."}}
    ]
   },
   {
@@ -46204,6 +46317,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Manyakheta", "en": "Manyakheta", "de": "Manyakheta", "es": "Manyakheta", "fr": "Malkhed"}, "wikidata": "Q191771", "at": [77.161, 17.195], "sources": ["wp-rashtrakuta-empire", "wd-q856691", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46234,6 +46350,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Fuqi", "en": "Fuqi", "de": "Fuqi", "es": "Fuqi", "fr": "Fuqi"}, "wikidata": "Q10885263", "at": [99.583, 37.026], "sources": ["wp-tuyuhun", "wd-q1196201", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46294,6 +46413,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Pingcheng", "en": "Pingcheng", "de": "Pingcheng", "es": "Pingcheng", "fr": "Pingcheng"}, "wikidata": "Q1070000", "at": [113.276, 40.081], "from": 398, "to": 493, "sources": ["wp-northern-wei", "wd-q875305", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Shengle 386–398, Pingcheng 398–493, Luoyang 493–534 och Chang'an 534–535; Wikidata anger bara Pingcheng.", "en": "Wikipedia gives Shengle in 386–398, Pingcheng in 398–493, Luoyang in 493–534 and Chang'an in 534–535; Wikidata gives only Pingcheng.", "de": "Wikipedia nennt Shengle 386–398, Pingcheng 398–493, Luoyang 493–534 und Chang’an 534–535; Wikidata nennt nur Pingcheng.", "es": "Wikipedia indica Shengle en 386–398, Pingcheng en 398–493, Luoyang en 493–534 y Chang'an en 534–535; Wikidata solo indica Pingcheng.", "fr": "Wikipédia indique Shengle en 386–398, Pingcheng en 398–493, Luoyang en 493–534 et Chang'an en 534–535 ; Wikidata n’indique que Pingcheng."}},
+    {"name": {"sv": "Luoyang", "en": "Luoyang", "de": "Luoyang", "es": "Luoyang", "fr": "Luoyang"}, "wikidata": "Q187136", "at": [112.424, 34.659], "from": 493, "sources": ["wp-northern-wei", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Luoyang (493–534); läget är Wikidatas för staden.", "en": "Only Wikipedia gives Luoyang (493–534); the location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Luoyang (493–534); die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Luoyang (493–534); la ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Luoyang (493–534) ; la localisation est celle de Wikidata pour la ville."}}
    ]
   },
   {
@@ -46401,6 +46524,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Faras (Pachoras)", "en": "Faras (Pachoras)", "de": "Faras (Pachoras)", "es": "Faras (Pachoras)", "fr": "Faras (Pachoras)"}, "wikidata": "Q584387", "at": [31.46, 22.2], "sources": ["wp-nobatia", "wd-q568523", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46491,6 +46617,11 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Siret", "en": "Siret", "de": "Sereth", "es": "Siret", "fr": "Siret"}, "wikidata": "Q587746", "at": [26.06, 47.95], "to": 1388, "sources": ["wp-moldavia", "wd-q10957559", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Baia/Siret 1343–1388; Wikidata anger Baia 1343–1354 och Siret 1354–1388.", "en": "Wikipedia gives Baia/Siret in 1343–1388; Wikidata gives Baia in 1343–1354 and Siret in 1354–1388.", "de": "Wikipedia nennt Baia/Siret 1343–1388; Wikidata nennt Baia 1343–1354 und Siret 1354–1388.", "es": "Wikipedia indica Baia/Siret en 1343–1388; Wikidata indica Baia en 1343–1354 y Siret en 1354–1388.", "fr": "Wikipédia indique Baia/Siret en 1343–1388 ; Wikidata indique Baia en 1343–1354 et Siret en 1354–1388."}},
+    {"name": {"sv": "Suceava", "en": "Suceava", "de": "Suceava", "es": "Suceava", "fr": "Suceava"}, "wikidata": "Q46400", "at": [26.256, 47.651], "from": 1388, "to": 1564, "sources": ["wp-moldavia", "wd-q10957559", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Iași", "en": "Iași", "de": "Iași", "es": "Iași", "fr": "Iași"}, "wikidata": "Q46852", "at": [27.589, 47.162], "from": 1564, "sources": ["wp-moldavia", "wd-q10957559", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46521,6 +46652,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Medina", "en": "Medina", "de": "Medina", "es": "Medina", "fr": "Médine"}, "wikidata": "Q35484", "at": [39.61, 24.47], "to": 656, "sources": ["wp-rashidun-caliphate", "wd-q12490507", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Kufa", "en": "Kufa", "de": "Kufa", "es": "Kufa", "fr": "Koufa"}, "wikidata": "Q186234", "at": [44.4, 32.03], "from": 656, "sources": ["wp-rashidun-caliphate", "wd-q12490507", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46551,6 +46686,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Trowulan", "en": "Trowulan", "de": "Trowulan", "es": "Trowulan", "fr": "Trowulan"}, "wikidata": "Q962410", "at": [112.367, -7.55], "sources": ["wp-majapahit", "wd-q49326", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46719,6 +46857,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Yangjumie (Dali)", "en": "Yangjumie (Dali)", "de": "Yangjumie (Dali)", "es": "Yangjumie (Dali)", "fr": "Yangjumie (Dali)"}, "wikidata": "Q855228", "at": [100.3, 25.681], "sources": ["wp-dali-kingdom", "wd-q26472", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46749,6 +46890,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Delhi", "en": "Delhi", "de": "Delhi", "es": "Delhi", "fr": "Delhi"}, "wikidata": "Q1353", "at": [77.217, 28.667], "sources": ["wp-tughlaq-dynasty", "wd-q1124402", "wikidata"], "review": "source-checked", "note": {"sv": "Wikidata anger också Deogiri, utan år.", "en": "Wikidata also gives Deogiri, without years.", "de": "Wikidata nennt auch Deogiri, ohne Jahre.", "es": "Wikidata también indica Deogiri, sin años.", "fr": "Wikidata indique aussi Deogiri, sans années."}}
    ]
   },
   {
@@ -46809,6 +46953,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Xingqing (Yinchuan)", "en": "Xingqing (Yinchuan)", "de": "Xingqing (Yinchuan)", "es": "Xingqing (Yinchuan)", "fr": "Xingqing (Yinchuan)"}, "wikidata": "Q211243", "at": [106.225, 38.485], "sources": ["wp-western-xia", "wd-western-xia", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -46869,6 +47016,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Yangjumie (Dali)", "en": "Yangjumie (Dali)", "de": "Yangjumie (Dali)", "es": "Yangjumie (Dali)", "fr": "Yangjumie (Dali)"}, "wikidata": "Q855228", "at": [100.3, 25.681], "from": 779, "sources": ["wp-nanzhao", "wd-q1045322", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Taihe före 779, som saknar läge i källorna; båda ligger i dagens Dali.", "en": "Wikipedia gives Taihe before 779, which has no location in the sources; both are in present-day Dali.", "de": "Wikipedia nennt Taihe vor 779, das in den Quellen keine Lage hat; beide liegen im heutigen Dali.", "es": "Wikipedia indica Taihe antes de 779, sin ubicación en las fuentes; ambas están en la actual Dali.", "fr": "Wikipédia indique Taihe avant 779, sans localisation dans les sources ; toutes deux se trouvent dans l’actuelle Dali."}}
    ]
   },
   {
@@ -46955,6 +47105,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Ravenna", "en": "Ravenna", "de": "Ravenna", "es": "Ravena", "fr": "Ravenne"}, "wikidata": "Q13364", "at": [12.202, 44.416], "to": 540, "sources": ["wp-ostrogothic-kingdom", "wd-q583038", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Pavia", "en": "Pavia", "de": "Pavia", "es": "Pavía", "fr": "Pavie"}, "wikidata": "Q6259", "at": [9.155, 45.185], "from": 540, "sources": ["wp-ostrogothic-kingdom", "wd-q583038", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -47154,6 +47308,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Alexandria", "en": "Alexandria", "de": "Alexandria", "es": "Alejandría", "fr": "Alexandrie"}, "wikidata": "Q87", "at": [29.892, 31.198], "sources": ["wp-ptolemaic-kingdom", "wd-q2320005", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -48313,6 +48470,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Manyakheta", "en": "Manyakheta", "de": "Manyakheta", "es": "Manyakheta", "fr": "Malkhed"}, "wikidata": "Q191771", "at": [77.161, 17.195], "sources": ["wp-western-chalukya-empire", "wd-q14624218", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger också Basavakalyan, utan år.", "en": "Wikipedia also gives Basavakalyan, without years.", "de": "Wikipedia nennt auch Basavakalyan, ohne Jahre.", "es": "Wikipedia también indica Basavakalyan, sin años.", "fr": "Wikipédia indique aussi Basavakalyan, sans années."}}
    ]
   },
   {
@@ -48343,6 +48503,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Pagan", "en": "Bagan", "de": "Bagan", "es": "Bagan", "fr": "Bagan"}, "wikidata": "Q29317", "at": [94.86, 21.172], "to": 1287, "sources": ["wp-pagan-kingdom", "wd-q888574", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -49637,7 +49800,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Alger", "en": "Algiers", "de": "Algier", "es": "Argel", "fr": "Alger"}, "wikidata": "Q3561", "at": [3.059, 36.776], "sources": ["wp-en-regency-of-algiers", "wd-q3045696", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "segou-riket",
@@ -49681,7 +49847,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ségou", "en": "Ségou", "de": "Ségou", "es": "Segú", "fr": "Ségou"}, "wikidata": "Q333476", "at": [-6.216, 13.432], "sources": ["wp-en-segou-empire", "wd-q762084", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "massinariket",
@@ -49857,7 +50026,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Taungoo", "en": "Taungoo", "de": "Taungoo", "es": "Taungoo", "fr": "Taungû"}, "wikidata": "Q1193412", "at": [96.433, 18.933], "from": 1510, "to": 1539, "sources": ["wp-en-first-toungoo-empire", "wd-q23039102", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Bago", "en": "Bago", "de": "Bago", "es": "Pegu", "fr": "Pégou"}, "wikidata": "Q800122", "at": [96.498, 17.343], "from": 1539, "to": 1599, "sources": ["wp-en-first-toungoo-empire", "wd-q23039102", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "lan-xang",
@@ -49901,7 +50074,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Louang Prabang", "en": "Luang Prabang", "de": "Luang Prabang", "es": "Lūang Phabāng", "fr": "Luang Prabang"}, "wikidata": "Q190165", "at": [102.135, 19.89], "to": 1560, "sources": ["wp-en-lan-xang", "wd-q853477", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Vientiane", "en": "Vientiane", "de": "Vientiane", "es": "Vientián", "fr": "Vientiane"}, "wikidata": "Q9326", "at": [102.63, 17.98], "from": 1560, "sources": ["wp-en-lan-xang", "wd-q853477", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "zanddynastin",
@@ -49946,7 +50123,12 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Shiraz", "en": "Shiraz", "de": "Schiras", "es": "Shiraz", "fr": "Chiraz"}, "wikidata": "Q6397066", "at": [52.531, 29.61], "from": 1762, "to": 1781, "sources": ["wp-en-zand-iran", "wd-q146597", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Isfahan", "en": "Isfahan", "de": "Isfahan", "es": "Isfahán", "fr": "Ispahan"}, "wikidata": "Q42053", "at": [51.675, 32.653], "from": 1781, "to": 1785, "sources": ["wp-en-zand-iran", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Isfahan (1781–1785); läget är Wikidatas för staden.", "en": "Only Wikipedia gives Isfahan (1781–1785); the location is Wikidata’s for the city.", "de": "Nur Wikipedia nennt Isfahan (1781–1785); die Lage stammt aus Wikidatas Eintrag zur Stadt.", "es": "Solo Wikipedia indica Isfahán (1781–1785); la ubicación es la de Wikidata para la ciudad.", "fr": "Seule Wikipédia indique Ispahan (1781–1785) ; la localisation est celle de Wikidata pour la ville."}},
+    {"name": {"sv": "Shiraz", "en": "Shiraz", "de": "Schiras", "es": "Shiraz", "fr": "Chiraz"}, "wikidata": "Q6397066", "at": [52.531, 29.61], "from": 1785, "to": 1792, "sources": ["wp-en-zand-iran", "wd-q146597", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "afsharidernas-iran",
@@ -49991,7 +50173,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Mashhad", "en": "Mashhad", "de": "Maschhad", "es": "Mashhad", "fr": "Machhad"}, "wikidata": "Q121157", "at": [59.606, 36.297], "sources": ["wp-en-afsharid-iran", "wd-q63149558", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "sur-riket",
@@ -50079,7 +50264,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Bijapur (Vijayapura)", "en": "Bijapur (Vijayapura)", "de": "Bijapur (Vijayapura)", "es": "Bijapur (Vijayapura)", "fr": "Bijapur (Vijayapura)"}, "wikidata": "Q3636023", "at": [75.715, 16.824], "sources": ["wp-en-bijapur-sultanate", "wd-q83821", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "golcondasultanatet",
@@ -50123,7 +50311,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Golkonda", "en": "Golconda", "de": "Golkonda", "es": "Golconda", "fr": "Golkonda"}, "wikidata": "Q4141623", "at": [78.404, 17.383], "to": 1591, "sources": ["wp-en-golconda-sultanate", "wd-q19805959", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Hyderabad", "en": "Hyderabad", "de": "Hyderabad", "es": "Haidrābād", "fr": "Hyderabad"}, "wikidata": "Q1361", "at": [78.475, 17.362], "from": 1591, "sources": ["wp-en-golconda-sultanate", "wd-q19805959", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "gorkha",
@@ -50211,7 +50403,12 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Shwebo", "en": "Shwebo", "de": "Shwebo", "es": "Shwebo", "fr": "Shwebo"}, "wikidata": "Q27405", "at": [95.7, 22.567], "from": 1752, "to": 1760, "sources": ["wp-en-konbaung-dynasty", "wd-q1062422", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Ava (Inwa)", "en": "Ava (Inwa)", "de": "Ava (Inwa)", "es": "Ava (Inwa)", "fr": "Ava (Inwa)"}, "wikidata": "Q2199759", "at": [95.985, 21.858], "from": 1765, "to": 1783, "sources": ["wp-en-konbaung-dynasty", "wd-q1062422", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Sagaing 1760–1765, som saknar läge i källorna; åren är Wikipedias, och Wikidata anger städerna utan år.", "en": "Wikipedia gives Sagaing in 1760–1765, which has no location in the sources; the years are Wikipedia’s, and Wikidata gives the cities without years.", "de": "Wikipedia nennt Sagaing 1760–1765, das in den Quellen keine Lage hat; die Jahre stammen aus Wikipedia, Wikidata nennt die Städte ohne Jahre.", "es": "Wikipedia indica Sagaing en 1760–1765, que no tiene ubicación en las fuentes; los años son de Wikipedia y Wikidata indica las ciudades sin años.", "fr": "Wikipédia indique Sagaing en 1760–1765, sans localisation dans les sources ; les années sont celles de Wikipédia, et Wikidata indique les villes sans années."}},
+    {"name": {"sv": "Amarapura", "en": "Amarapura", "de": "Amarapura", "es": "Amarapura", "fr": "Amarapura"}, "wikidata": "Q454949", "at": [96.046, 21.9], "from": 1783, "sources": ["wp-en-konbaung-dynasty", "wd-q1062422", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "sultanatet-johor",
@@ -50332,6 +50529,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Banten (Gamla Banten)", "en": "Banten (Old Banten)", "de": "Banten (Alt-Banten)", "es": "Banten (Antiguo Banten)", "fr": "Banten (Vieux Banten)"}, "wikidata": "Q2086056", "at": [106.162, -6.037], "sources": ["wp-banten-sultanate", "wd-q734867", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -50409,6 +50609,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Launggyet", "en": "Launggyet", "de": "Launggyet", "es": "Launggyet", "fr": "Launggyet"}, "wikidata": "Q6498493", "at": [93.167, 20.617], "to": 1430, "sources": ["wp-kingdom-of-mrauk-u", "wd-q10791211", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Mrauk U", "en": "Mrauk U", "de": "Mrauk U", "es": "Mrauk U", "fr": "Mrauk U"}, "wikidata": "Q1951490", "at": [93.192, 20.59], "from": 1430, "sources": ["wp-kingdom-of-mrauk-u", "wd-q10791211", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -58355,7 +58559,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Fès", "en": "Fez", "de": "Fès", "es": "Fez", "fr": "Fès"}, "wikidata": "Q80985", "at": [-5.003, 34.043], "sources": ["wp-wattasid-dynasty", "wd-q970799", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "sultanatet-palembang",
@@ -58710,7 +58917,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kiev", "en": "Kyiv", "de": "Kiew", "es": "Kiev", "fr": "Kiev"}, "wikidata": "Q1899", "at": [30.524, 50.45], "sources": ["wp-ukrainian-peoples-republic", "wd-q243610", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikidata anger Kiev, utan år; Wikipedias faktaruta anger ingen huvudstad.", "en": "Only Wikidata gives Kyiv, without years; Wikipedia’s infobox gives no capital.", "de": "Nur Wikidata nennt Kyjiw, ohne Jahre; der Infokasten der Wikipedia nennt keine Hauptstadt.", "es": "Solo Wikidata indica Kiev, sin años; la ficha de Wikipedia no indica capital.", "fr": "Seul Wikidata indique Kiev, sans années ; l’infobox de Wikipédia n’indique pas de capitale."}}
+   ]
   },
   {
    "id": "forsta-republiken-armenien",
@@ -58754,7 +58964,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Jerevan", "en": "Yerevan", "de": "Jerewan", "es": "Ereván", "fr": "Erevan"}, "wikidata": "Q1953", "at": [44.514, 40.181], "sources": ["wp-first-republic-of-armenia", "wd-q139670", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "azerbajdzjanska-demokratiska-republiken",
@@ -58798,7 +59011,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ganja", "en": "Ganja", "de": "Gəncə", "es": "Ganyá", "fr": "Gandja"}, "wikidata": "Q131290", "at": [46.361, 40.683], "to": 1918, "sources": ["wp-azerbaijan-democratic-republic", "wd-q206411", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Baku", "en": "Baku", "de": "Baku", "es": "Bakú", "fr": "Bakou"}, "wikidata": "Q9248", "at": [49.835, 40.367], "from": 1918, "sources": ["wp-azerbaijan-democratic-republic", "wd-q206411", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "ryssland-1917-1921",
@@ -58858,7 +59075,12 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"polity": "ryska-republiken", "name": {"sv": "Petrograd", "en": "Petrograd", "de": "Petrograd", "es": "Petrogrado", "fr": "Petrograd"}, "wikidata": "Q656", "at": [30.317, 59.95], "sources": ["wp-russian-republic", "wd-russian-republic", "wikidata"], "review": "two-sources"},
+    {"polity": "sovjetryssland", "name": {"sv": "Petrograd", "en": "Petrograd", "de": "Petrograd", "es": "Petrogrado", "fr": "Petrograd"}, "wikidata": "Q656", "at": [30.317, 59.95], "to": 1918, "sources": ["wp-russian-sfsr", "wd-q2184", "wikidata"], "review": "two-sources"},
+    {"polity": "sovjetryssland", "name": {"sv": "Moskva", "en": "Moscow", "de": "Moskau", "es": "Moscú", "fr": "Moscou"}, "wikidata": "Q649", "at": [37.617, 55.751], "from": 1918, "sources": ["wp-russian-sfsr", "wd-q2184", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Moskva från 1918, Wikidata från 1922; här används Wikipedias år.", "en": "Wikipedia gives Moscow from 1918, Wikidata from 1922; Wikipedia’s years are used here.", "de": "Wikipedia nennt Moskau ab 1918, Wikidata ab 1922; hier werden die Jahre der Wikipedia verwendet.", "es": "Wikipedia indica Moscú desde 1918 y Wikidata desde 1922; aquí se usan los años de Wikipedia.", "fr": "Wikipédia indique Moscou à partir de 1918, Wikidata à partir de 1922 ; ce sont ici les années de Wikipédia."}}
+   ]
   },
   {
    "id": "egypten-muhammad-ali",
