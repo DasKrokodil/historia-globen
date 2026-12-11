@@ -14039,6 +14039,69 @@ async function run(browser, vp) {
     }
   });
 
+  // #3410 (U-20): språkbytet laddar om sidan och Platt karta blev glob igen. Ytan sparas i sessionStorage (som året); adressen bär den inte.
+  // Upptäcktsresor står i adressens l=, och provas här så att det inte försvinner. Egen sida; det sparade språket städas bort i finally.
+  await check('språkbyte behåller Platt karta och Upptäcktsresor (#3410)', async () => {
+    const pp = await context.newPage();
+    const errors = [];
+    const ppAw = abortWatch(pp); // avbrutna hämtningar under sidbyte (#1393)
+    pp.on('pageerror', e => { if (!ppAw.defer(e.message)) errors.push(e.message); });
+    pp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) errors.push(m.text()); });
+    const clickIn = async sel => { // knapparna ligger i mobilens meny Meny
+      if (await pp.isHidden(sel) && await pp.isVisible('#more-toggle')) await pp.click('#more-toggle');
+      await pp.click(sel);
+    };
+    const state = () => pp.evaluate(() => ({
+      flat: !document.getElementById('flat-view').hidden, flatPressed: document.getElementById('btn-flat').getAttribute('aria-pressed'),
+      discovery: document.getElementById('btn-discovery').getAttribute('aria-pressed'), lang: document.documentElement.lang,
+    }));
+    const switchTo = async lang => {
+      await pp.click('#btn-lang');
+      await ppAw.nav(() => Promise.all([pp.waitForEvent('load', { timeout: T.load }), pp.click(`#lang-menu [data-lang="${lang}"]`)])); // appens omladdning vid språkbyte
+      await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pp.waitForFunction(l => document.documentElement.lang === l && document.querySelectorAll('#lang-menu [data-lang]').length > 1, lang, { timeout: T.load });
+    };
+    try {
+      if (THREE_LOCAL) {
+        await pp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await pp.route(u => isFont(u.href), r => r.abort());
+      }
+      await ppAw.goto(`${BASE}?lang=sv`);
+      await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pp.waitForSelector('#lang-menu [data-lang]', { state: 'attached', timeout: T.step });
+      await clickIn('#btn-flat');
+      await pp.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
+      await clickIn('#btn-discovery');
+      await pp.waitForFunction(() => document.getElementById('btn-discovery').getAttribute('aria-pressed') === 'true', null, { timeout: T.step });
+      // Glob → Platt karta + Upptäcktsresor, byt till engelska: båda ligger kvar
+      await switchTo('en');
+      let s = await state();
+      if (s.lang !== 'en') throw new Error(`språket blev ${s.lang}, inte en`);
+      if (!s.flat || s.flatPressed !== 'true') throw new Error(`Platt karta låg inte kvar efter språkbytet: ${JSON.stringify(s)}`);
+      if (s.discovery !== 'true') throw new Error(`Upptäcktsresor låg inte kvar efter språkbytet: ${JSON.stringify(s)}`);
+      if (await pp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll efter språkbytet');
+      // Tillbaka till glob och byt språk igen: ytan följer med, ingen Platt karta kommer av sig själv
+      await clickIn('#btn-globe');
+      await pp.waitForSelector('#flat-view', { state: 'hidden', timeout: T.step });
+      await switchTo('sv');
+      s = await state();
+      if (s.flat || s.flatPressed !== 'false') throw new Error(`Platt karta öppnades av ett språkbyte från globen: ${JSON.stringify(s)}`);
+      if (s.discovery !== 'true') throw new Error(`Upptäcktsresor försvann vid byte från globen: ${JSON.stringify(s)}`);
+      // Nyckeln för sparad yta är engångs: en omladdning utan språkbyte återställer inget
+      await clickIn('#btn-flat');
+      await pp.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
+      await ppAw.reload();
+      await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if ((await state()).flat) throw new Error('en vanlig omladdning öppnade Platt karta (ytan är bara till för språkbyte)');
+      errors.push(...ppAw.settle());
+      if (errors.length) throw new Error(errors[0]);
+      return 'Platt karta och Upptäcktsresor ligger kvar efter byte sv → en; globen förblir glob; en vanlig omladdning återställer inget';
+    } finally {
+      try { await pp.evaluate(() => { localStorage.removeItem('hg-lang'); sessionStorage.removeItem('hg-lang-view'); }); } catch { /* sidan är redan stängd */ }
+      await pp.close();
+    }
+  });
+
   // Upplysningen efter byte till de, es eller fr ska aldrig ligga över en knapp, när knappraden blir två rader (#1378).
   // Namnet börjar som kontrollen ovan, så att den ligger i samma CI-jobb (tests/jobb.json).
   await check('reservspråket: upplysning vid språkbyte täcker inga knappar i dator- och surfplattebredd (#1378)', async () => {

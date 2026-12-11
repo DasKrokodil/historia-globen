@@ -6,7 +6,7 @@ import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRo
 import { capitalPointsNear, nearestCapitalPoint, isCapitalPointGroup, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
 import { buildIndex, search as searchIndex } from './search-index.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
-import { applyStatic, setupLangPicker, takeReturnYear, LANG_INFO, ui } from './i18n.js';
+import { applyStatic, setupLangPicker, takeReturnYear, takeReturnView, LANG_INFO, ui } from './i18n.js';
 import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
 import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
@@ -808,7 +808,7 @@ async function start() {
   timeline.init(takeReturnYear() ?? views?.startYear ?? timeline.year); // året finns kvar efter byte av språk; startåret står i data/vyer.json (#2559)
   // Språkväljaren i översta raden (#1167). Adressen skapas längre ned; beforeReload anropas först vid byte.
   const langPicker = setupLangPicker({
-    toggle: $('btn-lang'), menu: $('lang-menu'), getYear: () => timeline.year,
+    toggle: $('btn-lang'), menu: $('lang-menu'), getYear: () => timeline.year, getView: () => ({ flat: !flatMap.hidden }),
     beforeReload: () => app.address?.flush(), onOpen: () => surfaces.opened('lang'),
   });
   surfaces.register('lang', 'meny', () => langPicker.close());
@@ -993,6 +993,8 @@ async function start() {
   const address = createAddress(app);
   app.address = address;
   await address.start();
+  // Språkbytet (#3410) laddar om sidan: Platt karta, som adressen inte bär, öppnas igen (Upptäcktsresor står i adressens l=)
+  if (takeReturnView()?.flat) app.viewMode.setSurface('flat');
   // Startvyn (#2559) är kortet och dess egna händelser: står sidan i den när adressen är läst (nytt besök, eller en länk eller ett
   // språkbyte med samma lager), öppnas kortet utan att det sparas som besökarens val. Inte i en tur eller lektion.
   if (views?.defaultView && layers.currentView() === views.defaultView && !tour.active && ff.openForStart()) app.refresh?.();
