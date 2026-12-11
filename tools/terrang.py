@@ -24,7 +24,7 @@ Höjdläge (#3019): med --hojd görs skivan i stället ur GEBCO_2026 (15 bågsek
 upplösning), för landskap och andra små platser där Natural Earth blir en uppskalad sudd. GEBCO är public domain (användarvillkor:
 https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use, källan ska anges); marken ovanför 60° N och söder om 60° S har
 andra källor, inom 60° S–60° N är landets höjder SRTM15+ V2.8. Utsnittet hämtas som OPeNDAP-delmängd ur CEDA (några MB, inte hela
-rutnätet), skuggas av verktyget själv (hillshade från nordväst, höjdlägesfaktor HOJD_Z) och går sedan samma väg som Natural Earth-bilden:
+rutnätet; en stor ram som remsor av rader), skuggas av verktyget själv (hillshade från nordväst, höjdlägesfaktor HOJD_Z) och går sedan samma väg som Natural Earth-bilden:
 samma sepiaton, samma landmask (ne_10m_land), samma WebP-bilder. Marginalen och rutan är oförändrade, så skivans bounds är desamma.
 
 Kör från projektets rot:
@@ -91,7 +91,8 @@ ALPHA_QUALITY = 70
 GEBCO_URL = 'https://dap.ceda.ac.uk/thredds/dodsC/bodc/gebco/global/gebco_2026/ice_surface_elevation/netcdf/GEBCO_2026.nc'
 GEBCO_PPD = 240.0
 GEBCO_ROWS, GEBCO_COLS = 43200, 86400
-GEBCO_MAX_CELLS = 4_000_000    # högst så många celler per hämtning (ungefär 12 MB text): större ramar delar vi inte, de hör till Natural Earth
+GEBCO_BAND_CELLS = 1_500_000   # högst så många celler per OPeNDAP-förfrågan (ungefär 7 MB text): en stor ram hämtas som flera remsor av rader
+GEBCO_MAX_CELLS = 20_000_000   # högst så många celler per ram (hela Lappland är cirka 13 miljoner): större ramar hör till Natural Earth
 HOJD_Z = 8.0                   # höjdlägesfaktor (vertikal överdrift) i skuggningen: lågland som Skåne blir annars en platt grå yta (4 ger knappt synlig relief, 10 ger brus i norr); berg kräver lägre, --hojd-z
 HOJD_ALT, HOJD_AZ = 45.0, 315.0   # ljuset från nordväst, 45 grader över horisonten, som Natural Earths skuggning
 HOJD_GAIN = 170.0              # gråtonssteg per enhet skuggning: den starkaste skuggan når tone():s fulla täckning (SHADOW_RANGE)
@@ -129,16 +130,24 @@ def gebco_parse(text, rows, cols):
     return z
 
 
+def gebco_remsor(rows, cols, max_celler=GEBCO_BAND_CELLS):
+    """Delar rader 0..rows i remsor [(rad0, rad1), ...] (halvöppna) med högst max_celler celler vardera, minst en rad."""
+    per = max(1, max_celler // max(1, cols))
+    return [(r, min(rows, r + per)) for r in range(0, rows, per)]
+
+
 def gebco_hamta(fr):
-    """(höjder, [väst, syd, öst, nord] för cellernas kanter) för ramen fr, norr uppåt, ur GEBCO_2026."""
+    """(höjder, [väst, syd, öst, nord] för cellernas kanter) för ramen fr, norr uppåt, ur GEBCO_2026. En stor ram hämtas som flera
+    remsor av rader (gebco_remsor) som sätts ihop."""
     r0, r1, c0, c1 = gebco_index(fr)
     rows, cols = r1 - r0, c1 - c0
     if rows * cols > GEBCO_MAX_CELLS:
         sys.exit(f'Ramen {fr} är för stor för GEBCO-läget ({rows * cols} celler, högst {GEBCO_MAX_CELLS}): använd Natural Earth')
-    url = f'{GEBCO_URL}.ascii?elevation[{r0}:1:{r1 - 1}][{c0}:1:{c1 - 1}]'
-    text = fetch(url).decode('ascii')
-    z = gebco_parse(text, rows, cols)[::-1]  # norr uppåt
-    return z, [-180 + c0 / GEBCO_PPD, -90 + r0 / GEBCO_PPD, -180 + c1 / GEBCO_PPD, -90 + r1 / GEBCO_PPD]
+    z = np.empty((rows, cols), np.int16)
+    for a, b in gebco_remsor(rows, cols):
+        url = f'{GEBCO_URL}.ascii?elevation[{r0 + a}:1:{r0 + b - 1}][{c0}:1:{c1 - 1}]'
+        z[a:b] = gebco_parse(fetch(url).decode('ascii'), b - a, cols)
+    return z[::-1], [-180 + c0 / GEBCO_PPD, -90 + r0 / GEBCO_PPD, -180 + c1 / GEBCO_PPD, -90 + r1 / GEBCO_PPD]  # norr uppåt
 
 
 def hillshade(z, lat0, zfaktor=None):

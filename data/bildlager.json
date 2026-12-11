@@ -203,7 +203,7 @@
       "kind": "grund",
       "group": "perspective",
       "name": { "sv": "Terräng (modern relief)", "en": "Terrain (modern relief)", "de": "Gelände (moderne Reliefschummerung)", "es": "Terreno (relieve moderno)", "fr": "Relief (moderne)" },
-      "note": { "sv": "dagens relief under platsens karta; just nu Öland, Polen, Egypten, Cypern, Island, Kenya, Taiwan, Danmark, Nederländerna, Belgien, Schweiz, Österrike, Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina, Moldavien, Serbien, Irland, Slovakien, Litauen, Kroatien, Bulgarien, Estland, Tjeckien, Ungern, Grekland, Lettland, Rumänien, Belarus, Tyskland, Nigeria, Italien, Frankrike, Storbritannien, Etiopien, Finland, Ukraina, Sverige, Montenegro, Senegal, Ghana, Kamerun, Mauretanien, Skåne, Blekinge, Gotland, Halland, Småland, Bohuslän, Dalsland, Närke, Östergötland, Västergötland, Södermanland, Gästrikland, Uppland, Västmanland, Hälsingland, Härjedalen, Medelpad, Värmland, Västerbotten, Ångermanland och Dalarna", "en": "today’s relief beneath the place map; for now Öland, Poland, Egypt, Cyprus, Iceland, Kenya, Taiwan, Denmark, the Netherlands, Belgium, Switzerland, Austria, North Macedonia, Albania, Slovenia, Bosnia and Herzegovina, Moldova, Serbia, Ireland, Slovakia, Lithuania, Croatia, Bulgaria, Estonia, Czech Republic, Hungary, Greece, Latvia, Romania, Belarus, Germany, Nigeria, Italy, France, the United Kingdom, Ethiopia, Finland, Ukraine, Sweden, Montenegro, Senegal, Ghana, Cameroon, Mauritania, Scania, Blekinge, Gotland, Halland, Småland, Bohuslän, Dalsland, Närke, Östergötland, Västergötland, Södermanland, Gästrikland, Uppland, Västmanland, Hälsingland, Härjedalen, Medelpad, Värmland, Västerbotten, Ångermanland and Dalarna", "de": "heutiges Relief unter der Karte des Ortes; vorerst Öland, Polen, Ägypten, Zypern, Island, Kenia, Taiwan, Dänemark, die Niederlande, Belgien, die Schweiz, Österreich, Nordmazedonien, Albanien, Slowenien, Bosnien und Herzegowina, die Republik Moldau, Serbien, Irland, die Slowakei, Litauen, Kroatien, Bulgarien, Estland, Tschechien, Ungarn, Griechenland, Lettland, Rumänien, Belarus, Deutschland, Nigeria, Italien, Frankreich, das Vereinigte Königreich, Äthiopien, Finnland, die Ukraine, Schweden, Montenegro, Senegal, Ghana, Kamerun, Mauretanien, Schonen, Blekinge, Gotland, Halland, Småland, Bohuslän, Dalsland, Närke, Östergötland, Västergötland, Södermanland, Gästrikland, Uppland, Västmanland, Hälsingland, Härjedalen, Medelpad, Värmland, Västerbotten, Ångermanland und Dalarna", "es": "relieve actual bajo el mapa del lugar; por ahora Öland, Polonia, Egipto, Chipre, Islandia, Kenia, Taiwán, Dinamarca, los Países Bajos, Bélgica, Suiza, Austria, Macedonia del Norte, Albania, Eslovenia, Bosnia y Herzegovina, Moldavia, Serbia, Irlanda, Eslovaquia, Lituania, Croacia, Bulgaria, Estonia, República Checa, Hungría, Grecia, Letonia, Rumanía, Bielorrusia, Alemania, Nigeria, Italia, Francia, el Reino Unido, Etiopía, Finlandia, Ucrania, Suecia, Montenegro, Senegal, Ghana, Camerún, Mauritania, Escania, Blekinge, la Isla de Gotland, Halland, Småland, Bahusia, Dalsland, Närke, Östergötland, Västergötland, Södermanland, Gestricia, Uppland, Vestmania, Helsingia, Härjedalen, Medelpadia, Värmland, Vestrobotnia, Angermania y Dalecarlia", "fr": "relief actuel sous la carte du lieu ; pour l’instant Öland, la Pologne, l’Égypte, Chypre, l’Islande, le Kenya, Taïwan, le Danemark, les Pays-Bas, la Belgique, la Suisse, l’Autriche, la Macédoine du Nord, l’Albanie, la Slovénie, la Bosnie-Herzégovine, la Moldavie, la Serbie, l’Irlande, la Slovaquie, la Lituanie, la Croatie, la Bulgarie, l’Estonie, la Tchéquie, la Hongrie, la Grèce, la Lettonie, la Roumanie, la Biélorussie, l’Allemagne, le Nigeria, l’Italie, la France, le Royaume-Uni, l’Éthiopie, la Finlande, l’Ukraine, la Suède, le Monténégro, le Sénégal, le Ghana, le Cameroun, la Mauritanie, la Scanie, la Blekinge, Gotland, Halland, Småland, Bohuslän, Dalsland, Närke, Östergötland, Västergötland, Södermanland, Gästrikland, Uppland, Västmanland, Hälsingland, Härjedalen, Medelpad, Värmland, Västerbotten, Ångermanland et Dalécarlie" },
+      "note": { "sv": "dagens relief under platsens karta; just nu Öland, Polen, Egypten, Cypern, Island, Kenya, Taiwan, Danmark, Nederländerna, Belgien, Schweiz, Österrike, Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina, Moldavien, Serbien, Irland, Slovakien, Litauen, Kroatien, Bulgarien, Estland, Tjeckien, Ungern, Grekland, Lettland, Rumänien, Belarus, Tyskland, Nigeria, Italien, Frankrike, Storbritannien, Etiopien, Finland, Ukraina, Sverige, Montenegro, Senegal, Ghana, Kamerun, Mauretanien, Skåne, Blekinge, Gotland, Halland, Småland, Bohuslän, Dalsland, Närke, Östergötland, Västergötland, Södermanland, Gästrikland, Uppland, Västmanland, Hälsingland, Härjedalen, Medelpad, Värmland, Västerbotten, Ångermanland, Dalarna, Jämtland, Norrbotten och Lappland", "en": "today’s relief beneath the place map; for now Öland, Poland, Egypt, Cyprus, Iceland, Kenya, Taiwan, Denmark, the Netherlands, Belgium, Switzerland, Austria, North Macedonia, Albania, Slovenia, Bosnia and Herzegovina, Moldova, Serbia, Ireland, Slovakia, Lithuania, Croatia, Bulgaria, Estonia, Czech Republic, Hungary, Greece, Latvia, Romania, Belarus, Germany, Nigeria, Italy, France, the United Kingdom, Ethiopia, Finland, Ukraine, Sweden, Montenegro, Senegal, Ghana, Cameroon, Mauritania, Scania, Blekinge, Gotland, Halland, Småland, Bohuslän, Dalsland, Närke, Östergötland, Västergötland, Södermanland, Gästrikland, Uppland, Västmanland, Hälsingland, Härjedalen, Medelpad, Värmland, Västerbotten, Ångermanland, Dalarna, Jämtland, Norrbotten and Lapland", "de": "heutiges Relief unter der Karte des Ortes; vorerst Öland, Polen, Ägypten, Zypern, Island, Kenia, Taiwan, Dänemark, die Niederlande, Belgien, die Schweiz, Österreich, Nordmazedonien, Albanien, Slowenien, Bosnien und Herzegowina, die Republik Moldau, Serbien, Irland, die Slowakei, Litauen, Kroatien, Bulgarien, Estland, Tschechien, Ungarn, Griechenland, Lettland, Rumänien, Belarus, Deutschland, Nigeria, Italien, Frankreich, das Vereinigte Königreich, Äthiopien, Finnland, die Ukraine, Schweden, Montenegro, Senegal, Ghana, Kamerun, Mauretanien, Schonen, Blekinge, Gotland, Halland, Småland, Bohuslän, Dalsland, Närke, Östergötland, Västergötland, Södermanland, Gästrikland, Uppland, Västmanland, Hälsingland, Härjedalen, Medelpad, Värmland, Västerbotten, Ångermanland, Dalarna, Jämtland, Norrbotten und Lappland", "es": "relieve actual bajo el mapa del lugar; por ahora Öland, Polonia, Egipto, Chipre, Islandia, Kenia, Taiwán, Dinamarca, los Países Bajos, Bélgica, Suiza, Austria, Macedonia del Norte, Albania, Eslovenia, Bosnia y Herzegovina, Moldavia, Serbia, Irlanda, Eslovaquia, Lituania, Croacia, Bulgaria, Estonia, República Checa, Hungría, Grecia, Letonia, Rumanía, Bielorrusia, Alemania, Nigeria, Italia, Francia, el Reino Unido, Etiopía, Finlandia, Ucrania, Suecia, Montenegro, Senegal, Ghana, Camerún, Mauritania, Escania, Blekinge, la Isla de Gotland, Halland, Småland, Bahusia, Dalsland, Närke, Östergötland, Västergötland, Södermanland, Gestricia, Uppland, Vestmania, Helsingia, Härjedalen, Medelpadia, Värmland, Vestrobotnia, Angermania, Dalecarlia, Jämtland, Norrbotten y la Laponia sueca", "fr": "relief actuel sous la carte du lieu ; pour l’instant Öland, la Pologne, l’Égypte, Chypre, l’Islande, le Kenya, Taïwan, le Danemark, les Pays-Bas, la Belgique, la Suisse, l’Autriche, la Macédoine du Nord, l’Albanie, la Slovénie, la Bosnie-Herzégovine, la Moldavie, la Serbie, l’Irlande, la Slovaquie, la Lituanie, la Croatie, la Bulgarie, l’Estonie, la Tchéquie, la Hongrie, la Grèce, la Lettonie, la Roumanie, la Biélorussie, l’Allemagne, le Nigeria, l’Italie, la France, le Royaume-Uni, l’Éthiopie, la Finlande, l’Ukraine, la Suède, le Monténégro, le Sénégal, le Ghana, le Cameroun, la Mauritanie, la Scanie, la Blekinge, Gotland, Halland, Småland, Bohuslän, Dalsland, Närke, Östergötland, Västergötland, Södermanland, Gästrikland, Uppland, Västmanland, Hälsingland, Härjedalen, Medelpad, Värmland, Västerbotten, Ångermanland, la Dalécarlie, Jämtland, Norrbotten et la Laponie" },
       "label": { "sv": "Terräng i dag: skuggad relief ur modern höjddata, inte landskapet vid årets tid", "en": "Terrain today: shaded relief from modern elevation data, not the landscape of the year shown", "de": "Gelände heute: Schummerung aus modernen Höhendaten, nicht die Landschaft des gezeigten Jahres", "es": "Terreno actual: relieve sombreado a partir de datos de elevación modernos, no el paisaje del año mostrado", "fr": "Relief actuel : ombrage issu de données d’altitude modernes, et non le paysage de l’année affichée" },
       "slices": [
         {
@@ -1034,6 +1034,45 @@
           "small": { "file": "images/karta/terrang-dalarna-small.webp", "width": 800, "height": 404 },
           "from": -99999,
           "bounds": [9.644, 58.647, 19.199, 63.475],
+          "sources": ["gebco-2026"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-jamtland",
+          "format": "raster",
+          "file": "images/karta/terrang-jamtland.webp",
+          "width": 1200,
+          "height": 596,
+          "small": { "file": "images/karta/terrang-jamtland-small.webp", "width": 800, "height": 397 },
+          "from": -99999,
+          "bounds": [8.772, 60.862, 20.202, 66.538],
+          "sources": ["gebco-2026"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-norrbotten",
+          "format": "raster",
+          "file": "images/karta/terrang-norrbotten.webp",
+          "width": 1200,
+          "height": 602,
+          "small": { "file": "images/karta/terrang-norrbotten-small.webp", "width": 800, "height": 401 },
+          "from": -99999,
+          "bounds": [15.739, 63.52, 28.045, 69.698],
+          "sources": ["gebco-2026"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-lappland",
+          "format": "raster",
+          "file": "images/karta/terrang-lappland.webp",
+          "width": 1200,
+          "height": 567,
+          "small": { "file": "images/karta/terrang-lappland-small.webp", "width": 800, "height": 378 },
+          "from": -99999,
+          "bounds": [7.838, 61.29, 29.774, 71.65],
           "sources": ["gebco-2026"],
           "review": "source-checked",
           "license": "Public domain, bearbetad"
