@@ -1907,3 +1907,21 @@ Elva av tjugo händelser fick en bild (`szent-gyorgyi-och-c-vitaminet`, `adalsha
 | `sovjetunionen-ockuperar-lettland` | Ett nutida foto från Klaipėda i Litauen och ett foto av balttyskar som flyttar från Riga 1939, inget visar ockupationen 1940. |
 | `sovjetunionen-ockuperar-litauen` | Bara en karta över 1600-talets Polen-Litauen och ett nutida foto av en kyrka i Vilnius. |
 | `anschluss-1938` | Bundesarchiv-bilden finns bara i cirka 550 px bredd, och den andra kandidaten är bara fri i USA. |
+
+
+## Europa 1941–1944, nya söksätt (#3137, 2026-12-11)
+
+Tio av tjugo händelser fick en bild (`babyn-jar-1941`, `februaristrejken-1941`, `gettot-i-theresienstadt`, `deportationerna-fran-nederlanderna-1942`, `sajmiste-lagret-vid-belgrad`, `georgskorset-till-malta`, `wannseekonferensen-1942`, `upproret-i-warszawas-getto`, `dodsmarscherna-1944-1945`, `forintelsen-i-ungern`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tio nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `chelmno-massmordet-borjar` | Bara ett nutida foto av ett minnesmonument vid lägret. |
+| `junideportationen-estland-1941` | Bara nutida foton från minnesceremonier 2023 och 2024, inga bilder från deportationen. |
+| `massakern-i-paneriai` | Bara nutida foton av minnesmonument från 2006. |
+| `rumbulamassakern` | Bara nutida foton av minnesplatsen i Rumbulaskogen. |
+| `deportationerna-fran-warszawas-getto-1942` | Fotot ur Stroop-rapporten är från upproret 1943, inte från deportationerna 1942, och den andra kandidaten är en modern karta. |
+| `generalstrejken-i-luxemburg-1942` | Fel motiv: båda kandidaterna är foton från en skolstrejk i Tyskland 2025. |
+| `lagret-i-lety` | Bara ett nutida foto av ett minnesmonument. |
+| `razzian-vid-vel-dhiv` | Bara nutida foton av minnestavlor. |
+| `treblinka-forintelselagret` | Ett nutida foto av minnesmonumentet och ett museifoto av en skylt med licens GFDL ensam. |
+| `razzian-i-roms-getto-1943` | Bara en nutida minnestavla och en modern karta. |

@@ -1221,6 +1221,21 @@
       }
     },
     {
+      "eventId": "babyn-jar-1941",
+      "eventTitle": "Massmordet i Babyn Jar",
+      "file": "images/events/babyn-jar-1941.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-babyn-jar-1941",
+        "title": "Babyn Yar. General view of the place of massacres – Автор невідомий (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Babyn_Yar._General_view_of_the_place_of_massacres.jpg",
+        "license": "CC0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "badarikulturen",
       "eventTitle": "Badarikulturen i Övre Egypten",
       "file": "images/events/badarikulturen.webp",
@@ -3387,6 +3402,21 @@
       }
     },
     {
+      "eventId": "deportationerna-fran-nederlanderna-1942",
+      "eventTitle": "Deportationerna från Nederländerna",
+      "file": "images/events/deportationerna-fran-nederlanderna-1942.webp",
+      "kind": "historisk",
+      "credit": "Rudolf Breslauer / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-deportationerna-fran-nederlanderna-1942",
+        "title": "Westerbork, Netherlands, Jews boarding a deportation train to Auschwitz – Rudolf Breslauer (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Westerbork,_Netherlands,_Jews_boarding_a_deportation_train_to_Auschwitz.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "deportationerna-fran-saloniki-1943",
       "eventTitle": "Deportationerna från Thessaloníki",
       "file": "images/events/deportationerna-fran-saloniki-1943.webp",
@@ -3558,6 +3588,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Great_Isaiah_Scroll_Ch53.jpg",
         "license": "Public domain",
         "checked": "2026-11-12"
+      }
+    },
+    {
+      "eventId": "dodsmarscherna-1944-1945",
+      "eventTitle": "Dödsmarscherna",
+      "file": "images/events/dodsmarscherna-1944-1945.webp",
+      "kind": "historisk",
+      "credit": "Stanisław Mucha / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-dodsmarscherna-1944-1945",
+        "title": "Bundesarchiv B 285 Bild-04413, KZ Auschwitz, Einfahrt – Stanisław Mucha (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_285_Bild-04413,_KZ_Auschwitz,_Einfahrt.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -4110,6 +4155,21 @@
       }
     },
     {
+      "eventId": "februaristrejken-1941",
+      "eventTitle": "Februaristrejken i Amsterdam",
+      "file": "images/events/februaristrejken-1941.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf (Rijksvoorlichtingsdienst) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-februaristrejken-1941",
+        "title": "Duitse razzia op het Jonas Daniël Meijerplein te Amsterdam – Fotocollectie Rijksvoorlichtingsdienst, Fotograaf onbekend (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Duitse_razzia_op_het_Jonas_Dani%C3%ABl_Meijerplein_te_Amsterdam.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "feniciska-alfabetet",
       "eventTitle": "Det feniciska alfabetet",
       "file": "images/events/feniciska-alfabetet.webp",
@@ -4376,6 +4436,21 @@
         "title": "La Normandie Jules Janin illustration 06 – Man vyi (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:La_Normandie_Jules_Janin_illustration_06.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "forintelsen-i-ungern",
+      "eventTitle": "Förintelsen i Ungern",
+      "file": "images/events/forintelsen-i-ungern.webp",
+      "kind": "historisk",
+      "credit": "Lissák Tivadar (Fortepan) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-forintelsen-i-ungern",
+        "title": "Hungary, Budapest Fortepan 72743 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hungary,_Budapest_Fortepan_72743.jpg",
+        "license": "CC BY-SA 3.0",
         "checked": "2026-12-11"
       }
     },
@@ -5185,6 +5260,36 @@
         "id": "commons-bild-gentaltaret",
         "title": "Ghent Altarpiece Google Art Project – Jan van Eyck / Presumably Hubert van Eyck (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Ghent_Altarpiece_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "georgskorset-till-malta",
+      "eventTitle": "Malta får Georgskorset",
+      "file": "images/events/georgskorset-till-malta.webp",
+      "kind": "historisk",
+      "credit": "F. G. Roper / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-georgskorset-till-malta",
+        "title": "Malta Gc First Anniversary. 15 April 1943, Valletta Celebrates the 1st Anniversary Celebrations of the Award of the Georges Cross To Malta by His Majesty the King on the 15th April 1942. the Cross Was Ceremonia A16222 – Roper, F G (Lt) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Malta_Gc_First_Anniversary._15_April_1943,_Valletta_Celebrates_the_1st_Anniversary_Celebrations_of_the_Award_of_the_Georges_Cross_To_Malta_by_His_Majesty_the_King_on_the_15th_April_1942._the_Cross_Was_Ceremonia_A16222.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "gettot-i-theresienstadt",
+      "eventTitle": "Gettot i Theresienstadt",
+      "file": "images/events/gettot-i-theresienstadt.webp",
+      "kind": "historisk",
+      "credit": "Bedřich Fritta / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gettot-i-theresienstadt",
+        "title": "In the Living Quarters – Bedřich Fritta (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:In_the_Living_Quarters.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
       }
@@ -14403,6 +14508,21 @@
       }
     },
     {
+      "eventId": "sajmiste-lagret-vid-belgrad",
+      "eventTitle": "Lägret Sajmište vid Belgrad",
+      "file": "images/events/sajmiste-lagret-vid-belgrad.webp",
+      "kind": "historisk",
+      "credit": "MareBG / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-sajmiste-lagret-vid-belgrad",
+        "title": "Belgrade Old fairground central tower 2024 – MareBG (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Belgrade_Old_fairground_central_tower_2024.jpg",
+        "license": "CC0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "sakoku-japan-stanger",
       "eventTitle": "Japan stänger sig (sakoku)",
       "file": "images/events/sakoku-japan-stanger.webp",
@@ -19032,6 +19152,21 @@
       "source": null
     },
     {
+      "eventId": "upproret-i-warszawas-getto",
+      "eventTitle": "Upproret i Warszawas getto",
+      "file": "images/events/upproret-i-warszawas-getto.webp",
+      "kind": "historisk",
+      "credit": "Okänd tysk fotograf (Stroop-rapporten) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-upproret-i-warszawas-getto",
+        "title": "Ghetto Uprising Warsaw2 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ghetto_Uprising_Warsaw2.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "uppsala-universitet-grundas",
       "eventTitle": "Uppsala universitet grundas",
       "file": "images/events/uppsala-universitet-grundas.webp",
@@ -19599,6 +19734,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Rock_painting_of_Wandjina_from_Bachsten_Camp.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "wannseekonferensen-1942",
+      "eventTitle": "Wannseekonferensen",
+      "file": "images/events/wannseekonferensen-1942.webp",
+      "kind": "historisk",
+      "credit": "Reinhard Heydrich / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-wannseekonferensen-1942",
+        "title": "Heydrich-Endlosung – Reinhard Heydrich (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Heydrich-Endlosung.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
