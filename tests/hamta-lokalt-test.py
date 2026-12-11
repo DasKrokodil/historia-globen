@@ -673,6 +673,9 @@ def huvudstader_sedan():
             q = urllib.parse.unquote(poster[0]['ref'])
             check(poster[0]['filnamn'] == hl.SEDAN_FIL + '-1' and 'wd:Q783 wd:Q837' in q and 'P1376' in q and 'P1365' in q
                   and 'pq:P580' in q and 'p:P36' in q, 'sedan: en fråga med P36, P1376, föregångare och år')
+            grenar = q.split(' UNION ')
+            check(len(grenar) == 4 and all('wikibase:rank' in g and 'pq:P580' in g for g in grenar)
+                  and 'wikibase:rank' not in grenar[-1].split('BIND', 1)[1], 'sedan: rang och år inne i varje gren (annars tidsgräns hos Wikidata)')
             check([p['filnamn'] for p in poster[1:]] == [hl.wikipedia_filnamn('Honduras')], 'sedan: statens artikel (inledningen)')
             e = 'http://www.wikidata.org/entity/'
             b = lambda stad, via, artikel, start=None, slut=None, fore=None: {k: {'value': v} for k, v in {
