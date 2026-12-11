@@ -8800,7 +8800,8 @@ async function run(browser, vp) {
       if (!(await tp.locator('#detail .place-flat').count())) throw new Error('Fokus-kortet saknar Visa i Platt karta');
       const notes = await tp.locator('#detail .theme-filter-note').allTextContents();
       if (notes.length !== 2 || !/dagens gräns/.test(notes[0]) || !/oavsett/.test(notes[1])) throw new Error(`Fokus-kortets noter är fel: ${notes.join(' | ')}`);
-      if (!/^Plats$/.test((await tp.textContent('#detail .story-label')).trim())) throw new Error('Fokus-kortets etikett är inte Plats');
+      // I Fokus följer man platsen och etiketten är "Det här följer du"; "Plats" står bara i turens platssteg (beslut 2026-12-07, #2470, #3231)
+      if (!/^Det här följer du$/.test((await tp.textContent('#detail .story-label')).trim())) throw new Error('Fokus-kortets etikett är inte Det här följer du');
       if (await tp.getAttribute('#detail', 'aria-label') !== 'Om platsen') throw new Error('Fokus-kortet heter inte Om platsen för skärmläsare');
       // Adressen skrivs när den läses av nästa gång (var 700:e ms, js/controllers/address.js), inte direkt: vänta på den.
       // Firefox och WebKit hann annars inte, och provet läste adressen från turen (#1174).
@@ -15687,9 +15688,10 @@ async function run(browser, vp) {
       // 50 000 f.Kr.: minsta fönstret, 10 000 år åt varje håll (reglagets 1,2 % är bara cirka 2160 år, #1958)
       const a3 = await text('#y=-49999');
       if (!/ · även 10\s000 år före och efter$/.test(a3.row)) throw new Error(`50 000 f.Kr.: raden säger "${a3.row}"`);
-      // 501 f.Kr.: segmentgräns med 120 år före och 70 år efter (det historiska reglaget, cirka 125 och 75 år före avrundning)
+      // 501 f.Kr.: segmentgräns med 150 år före och 90 år efter (det historiska reglaget, cirka 150 och 95 år före avrundning;
+      // delarna fördelas efter antalet händelser sedan #3031, så delen före 500 f.Kr. är glesare än förut, #3231)
       const b = await text('#y=-500');
-      if (!/ · 120 år före, 70 år efter$/.test(b.row)) throw new Error(`501 f.Kr.: raden säger "${b.row}"`);
+      if (!/ · 150 år före, 90 år efter$/.test(b.row)) throw new Error(`501 f.Kr.: raden säger "${b.row}"`);
       // Inne i ett segment är sidorna lika långa och raden är som förut
       const c = await text('#y=1325');
       // (raden skrivs i ord sedan #1307: "även 40 år före och efter"; den röda kontrollen på main sa "±40 år" och väntade på det gamla)
