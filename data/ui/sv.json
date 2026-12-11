@@ -39,7 +39,7 @@
   "time.error.date": "Ogiltigt datum: datumet finns inte.",
   "share.button": "Dela",
   "share.title": "Kopiera en länk till den här vyn",
-  "share.copied": "Länken är kopierad",
+  "share.copied": "Länken är kopierad. Klistra in den i ett meddelande.",
   "share.manual": "Kopiera länken",
   "share.prompt": "Kopiera länken till den här vyn:",
   "citation.copy": "Kopiera källhänvisning",

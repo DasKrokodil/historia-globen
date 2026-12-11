@@ -1637,6 +1637,49 @@ async function run(browser, vp) {
     } finally { await fresh.close(); }
   });
 
+  // #3406 (U-05): Dela ger en synlig bekräftelse. Knappen ligger i en meny som stängs av klicket, så bekräftelsen står i besked-raden
+  // (#link-notice) i 4 s, med samma text som skärmläsaren får. Länken fångas i stället för den riktiga urklippet; mobilgrenen (delningsarket) rörs inte.
+  await check('Dela: bekräftelsen syns i besked-raden när länken kopierats (#3406)', async () => {
+    const fresh = await context.newPage();
+    try {
+      await fresh.addInitScript(() => {
+        window.__shared = [];
+        Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.__shared.push(text); } }, configurable: true });
+      });
+      await fresh.goto(BASE);
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const share = async () => {
+        if (await fresh.isHidden('#btn-share') && await fresh.isVisible('#more-toggle')) await fresh.click('#more-toggle');
+        if (await fresh.isHidden('#btn-share') && await fresh.isVisible('#btn-more')) await fresh.click('#btn-more');
+        await fresh.click('#btn-share');
+      };
+      if (await fresh.isVisible('#link-notice-card')) throw new Error('besked-raden syns innan något delats');
+      await share();
+      await fresh.waitForSelector('#link-notice-card', { state: 'visible', timeout: T.step });
+      const said = (await fresh.textContent('#link-notice-text')).trim();
+      if (said !== 'Länken är kopierad. Klistra in den i ett meddelande.') throw new Error(`bekräftelsen säger "${said}"`);
+      if (/^share\./.test(said)) throw new Error('en rå språknyckel syns');
+      if (!(await fresh.evaluate(() => window.__shared.length === 1 && /^https?:\/\//.test(window.__shared[0])))) throw new Error('länken kopierades inte');
+      // Skärmläsaren får texten i statusraden en gång, och besked-raden läser inte upp den igen
+      if ((await fresh.getAttribute('#link-notice', 'aria-live')) !== 'off') throw new Error('besked-raden läser upp texten en gång till för skärmläsaren');
+      const box = await fresh.locator('#link-notice-card').boundingBox();
+      const vw = await fresh.evaluate(() => innerWidth);
+      if (!box || box.x < 0 || box.x + box.width > vw + 0.5) throw new Error(`raden ligger utanför skärmen: ${JSON.stringify(box)} i ${vw} px`);
+      if (await fresh.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+      // Raden försvinner av sig själv efter några sekunder (högst 10 s: den ska inte ligga kvar som ett fel)
+      const t0 = Date.now();
+      await fresh.waitForSelector('#link-notice-card', { state: 'hidden', timeout: 10000 });
+      const shownMs = Date.now() - t0;
+      // Stäng tar bort raden direkt vid ett andra klick på Dela
+      await share();
+      await fresh.waitForSelector('#link-notice-card', { state: 'visible', timeout: T.step });
+      await fresh.click('#link-notice-close');
+      await fresh.waitForSelector('#link-notice-card', { state: 'hidden', timeout: T.step });
+      return `"${said}" syns i besked-raden och försvinner av sig själv efter cirka ${Math.round(shownMs / 1000)} s (Stäng tar bort den direkt)`;
+    } finally { await fresh.close(); }
+  });
+
   // Samtidighetsjakten (#741): starta från Mer, lägg händelser i jakten från faktarutan, samma världsdel ger besked,
   // tre världsdelar ger frågan och källorna, uppdraget står i adressen, Escape avslutar och fokus kommer tillbaka
   await check('Samtidighetsjakten räknar världsdelar och år ur datan (#741)', async () => {

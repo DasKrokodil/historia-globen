@@ -291,7 +291,7 @@
   "common.loading": "Cargando el globo…",
   "share.button": "Compartir",
   "share.title": "Copiar un enlace a esta vista",
-  "share.copied": "Enlace copiado",
+  "share.copied": "El enlace está copiado. Péguelo en un mensaje.",
   "share.manual": "Copiar el enlace",
   "share.prompt": "Copie el enlace a esta vista:",
   "citation.copy": "Copiar referencia",

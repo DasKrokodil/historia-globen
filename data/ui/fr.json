@@ -291,7 +291,7 @@
   "common.loading": "Chargement du globe…",
   "share.button": "Partager",
   "share.title": "Copier un lien vers cette vue",
-  "share.copied": "Lien copié",
+  "share.copied": "Le lien est copié. Collez-le dans un message.",
   "share.manual": "Copier le lien",
   "share.prompt": "Copiez le lien vers cette vue :",
   "citation.copy": "Copier la référence",

@@ -996,14 +996,12 @@ async function start() {
   // Startvyn (#2559) är kortet och dess egna händelser: står sidan i den när adressen är läst (nytt besök, eller en länk eller ett
   // språkbyte med samma lager), öppnas kortet utan att det sparas som besökarens val. Inte i en tur eller lektion.
   if (views?.defaultView && layers.currentView() === views.defaultView && !tour.active && ff.openForStart()) app.refresh?.();
-  const shareBtn = $('btn-share');
-  let shareTimer = 0;
-  shareBtn.addEventListener('click', () => address.share(text => {
-    const label = shareBtn.textContent;
-    shareBtn.textContent = text;
+  // Dela (#64): bekräftelsen visas i besked-raden (#3406, U-05), där ögat är. Knappen ligger i en meny som stängs av klicket, så texten på knappen syntes aldrig.
+  // Skärmläsaren får samma text i statusraden (say), och raden läses därför inte upp en gång till (announce: false). Ingen rad när länken ska kopieras för hand: då visar webbläsaren en egen ruta.
+  const SHARE_NOTICE_MS = 4000;
+  $('btn-share').addEventListener('click', () => address.share((text, kind) => {
     say(text, 'dela', { priority: 1, immediate: true });
-    clearTimeout(shareTimer);
-    shareTimer = setTimeout(() => { shareBtn.textContent = label; }, 2500);
+    if (kind === 'copied') app.linkNotice.showText(text, { ms: SHARE_NOTICE_MS, announce: false });
   }));
 }
 
