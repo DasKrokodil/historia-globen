@@ -8827,6 +8827,9 @@
     {"id": "wd-q792", "title": "El Salvador (Q792) – Wikidata", "url": "https://www.wikidata.org/wiki/Q792", "license": "CC0", "checked": "2026-12-11"},
     {"id": "wp-switzerland", "title": "Switzerland – Wikipedia", "url": "https://en.wikipedia.org/wiki/Switzerland", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wp-bern", "title": "Bern – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bern", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
-    {"id": "wd-q39", "title": "Switzerland (Q39) – Wikidata", "url": "https://www.wikidata.org/wiki/Q39", "license": "CC0", "checked": "2026-12-11"}
+    {"id": "wd-q39", "title": "Switzerland (Q39) – Wikidata", "url": "https://www.wikidata.org/wiki/Q39", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "commons-flagga-iran", "title": "Flag of Iran – Irans flagga, SVG av SiBr4 efter konstruktionen från ISIRI och Hamid Nadimis formgivning (Wikimedia Commons, filsida; filen oförändrad förutom att fast storlek ersatts av viewBox; märkt insignia och shahada)", "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Iran.svg", "license": "Public domain (PD-Iran, PD-trivial)", "checked": "2026-12-11", "note": "Flaggan på kortet (img/flags/iran.svg) är Commons-filens bild bild för bild; bara width och height är ersatta av viewBox. Licensen enligt filsidans mallar, kontrollerad 2026-12-11."},
+    {"id": "wp-palestine", "title": "Palestine – Wikipedia", "url": "https://en.wikipedia.org/wiki/Palestine", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "commons-flagga-syria", "title": "Flag of Syria (2025-) – Syriens flagga, SVG av AnonMoos efter en annan fil i det fria (Wikimedia Commons, filsida; filen oförändrad förutom att fast storlek ersatts av viewBox; märkt insignia)", "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Syria_(2025-).svg", "license": "Public domain (PD-self, PD-shape)", "checked": "2026-12-11", "note": "Flaggan på kortet (img/flags/syria.svg) är Commons-filens bild bild för bild; bara width och height är ersatta av viewBox. Licensen enligt filsidans mallar, kontrollerad 2026-12-11."}
   ]
 }
