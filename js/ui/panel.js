@@ -457,11 +457,13 @@ function capitalNowHtml(list) {
 
 /**
  * Huvudstad okänd (#3429, capitalUnknown i empires/index.json): källorna nämner flera städer men inga år, så kartan visar ingen
- * huvudstad. Kortet nämner städerna och säger kort varför.
+ * huvudstad. Kortet nämner städerna och säger kort varför. Med reason "location" (#3433) är det läget som är okänt eller omstritt,
+ * och källornas not står under.
  */
 function capitalUnknownHtml(cu) {
+  const why = cu.reason === 'location' ? 'facts.capitalUnknownLocation' : 'facts.capitalUnknown';
   return `<dl class="religion-facts capital-now capital-unknown"><dt>${esc(ui('facts.capitalPoint.capital'))}</dt><dd>${esc(cu.names.join(', '))}</dd></dl>
-    <p class="lineage-note">${esc(ui('facts.capitalUnknown'))}</p>`;
+    <p class="lineage-note">${esc(ui(why))}</p>${cu.note ? `<p class="lineage-note">${esc(cu.note)}</p>` : ''}`;
 }
 
 /**

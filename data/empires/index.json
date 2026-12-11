@@ -8189,7 +8189,8 @@
      "whe-mali-empire"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"reason": "location", "cities": [{"sv": "Niani", "en": "Niani", "de": "Niani", "es": "Niani", "fr": "Niani"}, {"sv": "Kangaba", "en": "Kangaba", "de": "Kangaba", "es": "Kangaba", "fr": "Kangaba"}], "note": {"sv": "Var huvudstaden låg är omstritt. Äldre forskning pekar ut Niani, som flera senare historiker avvisar; muntlig tradition knyter Sundiata till Dakajalan nära Kangaba, och Wikidata anger Kangaba. Källorna skiljer sig.", "en": "Where the capital was is disputed. Older scholarship points to Niani, which several later historians reject; oral tradition links Sundiata to Dakajalan near Kangaba, and Wikidata gives Kangaba. The sources differ.", "de": "Wo die Hauptstadt lag, ist umstritten. Ältere Forschung nennt Niani, was mehrere spätere Historiker ablehnen; mündliche Überlieferung verbindet Sundiata mit Dakajalan bei Kangaba, und Wikidata nennt Kangaba. Die Quellen weichen voneinander ab.", "es": "La ubicación de la capital es discutida. La investigación antigua señala Niani, que varios historiadores posteriores rechazan; la tradición oral vincula a Sundiata con Dakajalan, cerca de Kangaba, y Wikidata indica Kangaba. Las fuentes difieren.", "fr": "L’emplacement de la capitale est discuté. Les travaux anciens désignent Niani, que plusieurs historiens ultérieurs rejettent ; la tradition orale associe Soundiata à Dakajalan, près de Kangaba, et Wikidata indique Kangaba. Les sources divergent."}, "sources": ["wp-mali-empire", "wd-mali-empire"], "review": "source-checked"}
   },
   {
    "id": "kievriket",
@@ -42440,7 +42441,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"reason": "location", "cities": [{"sv": "Imakia", "en": "Imakia", "de": "Imakia", "es": "Imakia", "fr": "Imakia"}, {"sv": "Tamim", "en": "Tamim", "de": "Tamim", "es": "Tamim", "fr": "Tamim"}], "note": {"sv": "Khanens sommarresidens låg i Imakia vid Irtysj, som en mening i Wikipedia likställer med Pavlodar, och vinterhuvudstaden Tamim vid Balchasjsjöns södra strand. Tamims läge anges inte närmare, och källan anger inga år.", "en": "The khan’s summer residence was at Imakia on the Irtysh, which one sentence in Wikipedia equates with Pavlodar, and the winter capital Tamim on the southern shore of Lake Balkhash. Tamim’s location is not given more precisely, and the source gives no years.", "de": "Die Sommerresidenz des Khans lag in Imakia am Irtysch, das ein Satz in der Wikipedia mit Pawlodar gleichsetzt, die Winterhauptstadt Tamim am Südufer des Balchaschsees. Die Lage Tamims wird nicht genauer angegeben, und die Quelle nennt keine Jahre.", "es": "La residencia de verano del kan estaba en Imakia, junto al Irtish, que una frase de Wikipedia identifica con Pavlodar, y la capital de invierno, Tamim, en la orilla sur del lago Baljash. No se precisa la ubicación de Tamim y la fuente no indica años.", "fr": "La résidence d’été du khan se trouvait à Imakia, sur l’Irtych, qu’une phrase de Wikipédia identifie à Pavlodar, et la capitale d’hiver, Tamim, sur la rive sud du lac Balkhach. L’emplacement de Tamim n’est pas précisé et la source n’indique pas d’années."}, "sources": ["wp-kimak-kipchak-confederation"], "review": "source-checked"}
   },
   {
    "id": "ghaznaviderna",
@@ -44847,7 +44849,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"reason": "location", "cities": [{"sv": "Mumocheng", "en": "Mumocheng", "de": "Mumocheng", "es": "Mumocheng", "fr": "Mumocheng"}], "note": {"sv": "Enligt Wikipedia låg khanens läger först nordväst om Gansu. Senare var Mumocheng huvudstad, men dess läge är omstritt och inga spår av staden har hittats.", "en": "According to Wikipedia, the khan’s camp was first northwest of Gansu. Later Mumocheng was the capital, but its location is disputed and no traces of the town have been found.", "de": "Laut Wikipedia lag das Lager des Khans zunächst nordwestlich von Gansu. Später war Mumocheng die Hauptstadt, doch ihre Lage ist umstritten, und es wurden keine Spuren der Stadt gefunden.", "es": "Según Wikipedia, el campamento del kan estuvo primero al noroeste de Gansu. Más tarde la capital fue Mumocheng, pero su ubicación es discutida y no se han hallado restos de la ciudad.", "fr": "Selon Wikipédia, le camp du khan se trouvait d’abord au nord-ouest du Gansu. Plus tard, Mumocheng fut la capitale, mais son emplacement est discuté et aucune trace de la ville n’a été retrouvée."}, "sources": ["wp-rouran-khaganate", "wp-mumocheng"], "review": "source-checked"}
   },
   {
    "id": "vastturkiska-khaganatet",
@@ -44910,7 +44913,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"reason": "location", "cities": [{"sv": "Ötüken", "en": "Ötüken", "de": "Ötüken", "es": "Ötüken", "fr": "Ötüken"}, {"sv": "Ordu-Baliq", "en": "Ordu-Baliq", "de": "Ordu-Baliq", "es": "Ordu-Baliq", "fr": "Ordu-Baliq"}], "note": {"sv": "Wikipedia anger Ötüken, ett område i nuvarande Mongoliet som aldrig har lokaliserats exakt. Wikidata anger i stället Ordu-Baliq. Källorna skiljer sig.", "en": "Wikipedia gives Ötüken, an area in present-day Mongolia that has never been located precisely. Wikidata gives Ordu-Baliq instead. The sources differ.", "de": "Wikipedia nennt Ötüken, ein Gebiet in der heutigen Mongolei, das nie genau lokalisiert wurde. Wikidata nennt stattdessen Ordu-Baliq. Die Quellen weichen voneinander ab.", "es": "Wikipedia indica Ötüken, una zona de la actual Mongolia que nunca se ha localizado con precisión. Wikidata indica en cambio Ordu-Baliq. Las fuentes difieren.", "fr": "Wikipédia indique Ötüken, une région de l’actuelle Mongolie qui n’a jamais été localisée avec précision. Wikidata indique plutôt Ordu-Baliq. Les sources divergent."}, "sources": ["wp-eastern-turkic-khaganate", "wp-otuken", "wd-eastern-turkic-khaganate"], "review": "source-checked"}
   },
   {
    "id": "turgesh",
@@ -45269,7 +45273,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"reason": "location", "cities": [{"sv": "Balanjar", "en": "Balanjar", "de": "Balanjar", "es": "Balanjar", "fr": "Balanjar"}, {"sv": "Samandar", "en": "Samandar", "de": "Samandar", "es": "Samandar", "fr": "Samandar"}, {"sv": "Atil", "en": "Atil", "de": "Atil", "es": "Atil", "fr": "Atil"}], "note": {"sv": "Enligt Wikipedia var Balanjar huvudstad omkring 650–720, Samandar 720–750 och Atil 750 till omkring 965–969. Ingen av städernas lägen är fastställd; Atil låg vid Volgas delta, men resterna har inte identifierats säkert.", "en": "According to Wikipedia, Balanjar was the capital around 650–720, Samandar 720–750 and Atil from 750 to around 965–969. None of the towns has an established location; Atil lay in the Volga delta, but its remains have not been positively identified.", "de": "Laut Wikipedia war Balanjar etwa 650–720 Hauptstadt, Samandar 720–750 und Atil von 750 bis etwa 965–969. Für keine der Städte ist die Lage gesichert; Atil lag im Wolgadelta, doch seine Überreste wurden nicht sicher identifiziert.", "es": "Según Wikipedia, Balanjar fue la capital hacia 650–720, Samandar en 720–750 y Atil desde 750 hasta hacia 965–969. La ubicación de ninguna de las ciudades está establecida; Atil estaba en el delta del Volga, pero sus restos no se han identificado con seguridad.", "fr": "Selon Wikipédia, Balanjar fut la capitale vers 650–720, Samandar en 720–750 et Atil de 750 à vers 965–969. L’emplacement d’aucune de ces villes n’est établi ; Atil se trouvait dans le delta de la Volga, mais ses vestiges n’ont pas été identifiés avec certitude."}, "sources": ["wp-khazars", "wp-atil", "wp-balanjar", "wp-samandar-city", "wd-khazars"], "review": "source-checked"}
   },
   {
    "id": "ghuriderna",
@@ -45299,7 +45304,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"reason": "location", "cities": [{"sv": "Firozkoh", "en": "Firozkoh", "de": "Firozkoh", "es": "Firozkoh", "fr": "Firozkoh"}, {"sv": "Herat", "en": "Herat", "de": "Herat", "es": "Herat", "fr": "Hérat"}, {"sv": "Ghazni", "en": "Ghazni", "de": "Ghazni", "es": "Gazni", "fr": "Ghazni"}], "note": {"sv": "Firozkoh var huvudstaden enligt Wikipedia och Wikidata (artikeln om staden kallar den sommarhuvudstad), men stadens läge har gått förlorat. Wikipedias faktaruta nämner också Herat och Ghazni, där Muhammad av Ghor styrde den östra delen från 1170-talet.", "en": "Firozkoh was the capital according to Wikipedia and Wikidata (the article on the town calls it a summer capital), but the town’s location has been lost. Wikipedia’s infobox also names Herat and Ghazni, from where Muhammad of Ghor ruled the eastern part from the 1170s.", "de": "Laut Wikipedia und Wikidata war Firozkoh die Hauptstadt (der Artikel über die Stadt nennt sie Sommerhauptstadt), doch die Lage der Stadt ist verloren gegangen. Die Infobox der Wikipedia nennt auch Herat und Ghazni, von wo Muhammad von Ghur ab den 1170er-Jahren den östlichen Teil regierte.", "es": "Según Wikipedia y Wikidata, Firozkoh fue la capital (el artículo sobre la ciudad la llama capital de verano), pero se ha perdido la ubicación de la ciudad. La ficha de Wikipedia también menciona Herat y Gazni, desde donde Muhammad de Ghor gobernó la parte oriental a partir de la década de 1170.", "fr": "Selon Wikipédia et Wikidata, Firozkoh était la capitale (l’article sur la ville la qualifie de capitale d’été), mais l’emplacement de la ville s’est perdu. L’infobox de Wikipédia cite aussi Hérat et Ghazni, d’où Muhammad de Ghor gouvernait la partie orientale à partir des années 1170."}, "sources": ["wp-ghurid-dynasty", "wp-firozkoh", "wd-ghurid-dynasty"], "review": "source-checked"}
   },
   {
    "id": "jindynastin-jurchen",
@@ -46691,7 +46697,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"reason": "location", "cities": [{"sv": "Wulei", "en": "Wulei", "de": "Wulei", "es": "Wulei", "fr": "Wulei"}, {"sv": "Taqian", "en": "Taqian", "de": "Taqian", "es": "Taqian", "fr": "Taqian"}, {"sv": "Gaochang", "en": "Gaochang", "de": "Gaochang", "es": "Gaochang", "fr": "Gaochang"}], "note": {"sv": "Protektoratets högkvarter låg i Wulei, vars läge historiker och arkeologer är oense om. Ett tag flyttades det till Taqian nära Kucha, och från 335 låg det i Gaochang. Källan anger inte alla år.", "en": "The protectorate’s headquarters were at Wulei, whose location historians and archaeologists disagree on. For a time they moved to Taqian near Kucha, and from 335 they were at Gaochang. The source does not give all the years.", "de": "Das Hauptquartier des Protektorats lag in Wulei, über dessen Lage Historiker und Archäologen uneins sind. Zeitweise wurde es nach Taqian bei Kucha verlegt, ab 335 lag es in Gaochang. Die Quelle nennt nicht alle Jahre.", "es": "La sede del protectorado estaba en Wulei, cuya ubicación discuten historiadores y arqueólogos. Durante un tiempo se trasladó a Taqian, cerca de Kucha, y desde 335 estuvo en Gaochang. La fuente no indica todos los años.", "fr": "Le siège du protectorat se trouvait à Wulei, dont l’emplacement est discuté par les historiens et les archéologues. Il fut un temps transféré à Taqian, près de Kucha, puis à partir de 335 à Gaochang. La source n’indique pas toutes les années."}, "sources": ["wp-western-regions"], "review": "source-checked"}
   },
   {
    "id": "chu",
@@ -47072,7 +47079,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"reason": "location", "cities": [{"sv": "Vyadhapura", "en": "Vyadhapura", "de": "Vyadhapura", "es": "Vyadhapura", "fr": "Vyadhapura"}, {"sv": "Angkor Borei", "en": "Angkor Borei", "de": "Angkor Borei", "es": "Angkor Borei", "fr": "Angkor Borei"}], "note": {"sv": "Forskarna är oense om var huvudstaden låg. En teori placerar den vid Ba Phnom, en annan i Vyadhapura, som troligen låg i samma trakt och som Wikidata anger; Angkor Borei kan ha varit huvudstad under en stor del av tiden. Källorna skiljer sig.", "en": "Scholars disagree on where the capital was. One theory places it near Ba Phnom, another at Vyadhapura, which probably lay in the same area and which Wikidata gives; Angkor Borei may have been the capital for much of the period. The sources differ.", "de": "Die Forschung ist uneins, wo die Hauptstadt lag. Eine Theorie verortet sie bei Ba Phnom, eine andere in Vyadhapura, das wahrscheinlich in derselben Gegend lag und das Wikidata nennt; Angkor Borei könnte lange Zeit Hauptstadt gewesen sein. Die Quellen weichen voneinander ab.", "es": "Los investigadores no coinciden en dónde estaba la capital. Una teoría la sitúa cerca de Ba Phnom, otra en Vyadhapura, que probablemente estaba en la misma zona y que indica Wikidata; Angkor Borei pudo ser la capital durante buena parte del periodo. Las fuentes difieren.", "fr": "Les chercheurs ne s’accordent pas sur l’emplacement de la capitale. Une théorie la situe près de Ba Phnom, une autre à Vyadhapura, probablement dans la même région et indiquée par Wikidata ; Angkor Borei a pu être la capitale pendant une grande partie de la période. Les sources divergent."}, "sources": ["wp-funan", "wp-vyadhapura", "wp-angkor-borei", "wd-funan"], "review": "source-checked"}
   },
   {
    "id": "cao-wei",
@@ -55797,7 +55805,8 @@
      "wd-bekasi"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"reason": "location", "cities": [{"sv": "Sundapura", "en": "Sundapura", "de": "Sundapura", "es": "Sundapura", "fr": "Sundapura"}], "note": {"sv": "Wikipedia placerar Sundapura mellan nuvarande norra Jakarta och Bekasi, utan exakt läge; lokala historiker tror att den låg i eller nära Bekasi.", "en": "Wikipedia places Sundapura between present-day North Jakarta and Bekasi, without an exact location; local historians believe it lay in or near Bekasi.", "de": "Wikipedia verortet Sundapura zwischen dem heutigen Nord-Jakarta und Bekasi, ohne genaue Lage; lokale Historiker vermuten es in oder bei Bekasi.", "es": "Wikipedia sitúa Sundapura entre el actual Yakarta Norte y Bekasi, sin ubicación exacta; los historiadores locales creen que estaba en Bekasi o cerca.", "fr": "Wikipédia situe Sundapura entre l’actuel Jakarta-Nord et Bekasi, sans localisation exacte ; les historiens locaux pensent qu’elle se trouvait à Bekasi ou à proximité."}, "sources": ["wp-tarumanagara"], "review": "source-checked"}
   },
   {
    "id": "rugiland",
@@ -57956,7 +57965,8 @@
      "wd-akkadian-empire"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"reason": "location", "cities": [{"sv": "Akkad", "en": "Akkad", "de": "Akkad", "es": "Acad", "fr": "Akkad"}], "note": {"sv": "Wikipedia och Wikidata anger Akkad som huvudstad, men stadens läge är okänt; den har inte hittats.", "en": "Wikipedia and Wikidata give Akkad as the capital, but the city’s location is unknown; it has not been found.", "de": "Wikipedia und Wikidata nennen Akkad als Hauptstadt, doch die Lage der Stadt ist unbekannt; sie wurde nicht gefunden.", "es": "Wikipedia y Wikidata indican Acad como capital, pero se desconoce la ubicación de la ciudad; no se ha encontrado.", "fr": "Wikipédia et Wikidata indiquent Akkad comme capitale, mais l’emplacement de la ville est inconnu ; elle n’a pas été retrouvée."}, "sources": ["wp-akkadian-empire", "wp-akkad-city", "wd-akkadian-empire"], "review": "source-checked"}
   },
   {
    "id": "nedre-egypten",
@@ -60331,7 +60341,8 @@
      "wd-first-turkic-khaganate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"reason": "location", "cities": [{"sv": "Ötüken", "en": "Ötüken", "de": "Ötüken", "es": "Ötüken", "fr": "Ötüken"}, {"sv": "Suyab", "en": "Suyab", "de": "Suyab", "es": "Suyab", "fr": "Suyab"}], "note": {"sv": "Enligt Wikipedia var Ötüken den östra och Suyab den västra huvudstaden. Ötüken är ett område i nuvarande Mongoliet som aldrig har lokaliserats exakt; Wikidata anger bara Suyab. Ingen visas på kartan eftersom den östra huvudstaden saknar läge.", "en": "According to Wikipedia, Ötüken was the eastern and Suyab the western capital. Ötüken is an area in present-day Mongolia that has never been located precisely; Wikidata gives only Suyab. Neither is shown on the map because the eastern capital has no location.", "de": "Laut Wikipedia war Ötüken die östliche und Suyab die westliche Hauptstadt. Ötüken ist ein Gebiet in der heutigen Mongolei, das nie genau lokalisiert wurde; Wikidata nennt nur Suyab. Keine wird auf der Karte gezeigt, da die östliche Hauptstadt keine Lage hat.", "es": "Según Wikipedia, Ötüken fue la capital oriental y Suyab la occidental. Ötüken es una zona de la actual Mongolia que nunca se ha localizado con precisión; Wikidata solo indica Suyab. Ninguna se muestra en el mapa porque la capital oriental no tiene ubicación.", "fr": "Selon Wikipédia, Ötüken était la capitale orientale et Suyab la capitale occidentale. Ötüken est une région de l’actuelle Mongolie qui n’a jamais été localisée avec précision ; Wikidata n’indique que Suyab. Aucune n’est affichée sur la carte, car la capitale orientale n’a pas de localisation."}, "sources": ["wp-first-turkic-khaganate", "wp-otuken", "wd-first-turkic-khaganate"], "review": "source-checked"}
   },
   {
    "id": "koryo",

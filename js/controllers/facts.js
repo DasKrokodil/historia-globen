@@ -163,13 +163,14 @@ export function createFacts(app) {
   /** Huvudstäderna (#3076, capitals): en rad per stad i tidsordning, med åren den gällde och källornas not, så att flyttarna syns
    *  och raden stämmer vilket år man än står på. En stat utan känd gräns har sin huvudstad i capitalPoint och visar den där.
    *  Huvudstad okänd (#3429, capitalUnknown): källorna nämner flera städer utan år, så ingen visas på kartan; kortet nämner dem.
+   *  Med reason "location" (#3433) vet källorna inte säkert var huvudstaden låg; kortet säger det och visar källornas not.
    *  ownPolity = ett rike i gruppen med egen faktaruta (#301): bara dess huvudstäder, och aldrig gruppens capitalUnknown. */
   function empireCapitals(g, ownPolity, capitalPoint) {
     const capitalNow = capitalPoint ? [] : (g.capitals ?? []).filter(c => isVisibleReview(c.review) && (!ownPolity || !c.polity || c.polity === ownPolity.id))
       .sort((a, b) => (a.from ?? g.from) - (b.from ?? g.from))
       .map(c => ({ name: t(c.name), span: formatYearSpan(c.from ?? g.from, c.to ?? g.to), note: t(c.note), sources: c.sources ?? [] }));
     const cu = !capitalPoint && !capitalNow.length && !ownPolity && isVisibleReview(g.capitalUnknown?.review) ? g.capitalUnknown : null;
-    const capitalUnknown = cu ? { names: (cu.cities ?? []).map(c => t(c)), sources: cu.sources ?? [] } : null;
+    const capitalUnknown = cu ? { names: (cu.cities ?? []).map(c => t(c)), reason: cu.reason ?? 'years', note: t(cu.note), sources: cu.sources ?? [] } : null;
     return { capitalNow, capitalUnknown };
   }
   /** Inflytandet runt riket (#75) i rutan Om kartan: lydriken och vasaller enligt Cliopatrias relationer. */

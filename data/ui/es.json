@@ -692,6 +692,7 @@
   "facts.capitalPoint.capital": "Capital",
   "facts.capitalNow": "Capital {span}",
   "facts.capitalUnknown": "Las fuentes mencionan varias capitales, pero no cuándo lo fueron, por lo que no se muestra ninguna en el mapa.",
+  "facts.capitalUnknownLocation": "Las fuentes no establecen dónde estaba la capital, por lo que no se muestra ninguna en el mapa.",
   "review.subject.Staten": "Estado",
   "review.subject.Årtal och huvudstad": "Fechas y capital",
   "review.subjectHelp.Staten": "El estado se refiere a la ficha del Estado. Las fechas y la capital tienen su propio estado, indicado junto a ellas.",

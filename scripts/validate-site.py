@@ -265,6 +265,25 @@ CAPITAL_POINT_FORBIDDEN = ('file', 'vanished', 'areaKind', 'symbol', 'flags', 'c
                            'lineage', 'labelAt', 'uncertainBorder', 'homeland', 'influence')
 
 
+def capital_unknown_problems(g):
+    """Huvudstad okänd (#3429, capitalUnknown): utan reason (eller med "years") minst två städer; med reason "location"
+    (läget okänt eller omstritt, #3433) räcker en stad men en not krävs. Tom lista när gruppen är rätt."""
+    cu = g.get('capitalUnknown')
+    if not isinstance(cu, dict):
+        return []
+    where = f"data/empires/index.json ({g.get('id')})"
+    found = []
+    if g.get('capitals'):
+        found.append(f'{where}: capitalUnknown och capitals används inte tillsammans')
+    cities = cu.get('cities') if isinstance(cu.get('cities'), list) else []
+    if cu.get('reason', 'years') == 'location':
+        if not isinstance(cu.get('note'), dict) or not cu['note'].get('sv'):
+            found.append(f'{where}: capitalUnknown med reason "location" ska ha en not (note) som förklarar läget')
+    elif len(cities) < 2:
+        found.append(f'{where}: capitalUnknown utan reason "location" ska ha minst två städer')
+    return found
+
+
 def capital_point_problems(g):
     """Det som schemat inte kan uttrycka för en grupp med capitalPoint (#2930), som text. Tom lista när gruppen är rätt."""
     cp = g.get('capitalPoint')
@@ -426,6 +445,8 @@ for g in (empires or {}).get('groups', []):
     if 'file' in g or not (v.get('point') or 'capitalPoint' in g):
         exists(g.get('file', ''), f"data/empires/index.json ({g.get('id')})")
     for problem in capital_point_problems(g):
+        err(problem)
+    for problem in capital_unknown_problems(g):
         err(problem)
     # Föregångare och efterträdare som är riken pekar på en grupp som finns (#72)
     ln = g.get('lineage') or {}  # släktband för ett rike som finns kvar (#1116)

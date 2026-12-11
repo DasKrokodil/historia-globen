@@ -692,6 +692,7 @@
   "facts.capitalPoint.capital": "Hauptstadt",
   "facts.capitalNow": "Hauptstadt {span}",
   "facts.capitalUnknown": "Die Quellen nennen mehrere Hauptstädte, aber nicht, wann sie es waren; daher wird auf der Karte keine gezeigt.",
+  "facts.capitalUnknownLocation": "Die Quellen legen nicht fest, wo die Hauptstadt lag; daher wird auf der Karte keine gezeigt.",
   "review.subject.Staten": "Staat",
   "review.subject.Årtal och huvudstad": "Jahreszahlen und Hauptstadt",
   "review.subjectHelp.Staten": "Der Status gilt für das Faktenfeld des Staates. Jahreszahlen und Hauptstadt haben einen eigenen Status, der daneben steht.",
