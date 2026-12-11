@@ -1567,3 +1567,21 @@ Elva av tjugo händelser fick en bild (`forbundsbrevet-1291`, `bohus-fastning-by
 | `digerdoden-nar-norge` | Två foton från Nansens polarexpedition på 1890-talet, fel motiv. |
 | `karlsbron-borjar-byggas` | Fotot har bara Free Art License (FAL), som inte finns bland de tillåtna licenserna. |
 | `grote-mandrenke-1362` | Bara kartor från 1600-talet. |
+
+
+## Europa 1365–1492, nya söksätt (#3126, 2026-12-11)
+
+Tio av tjugo händelser fick en bild (`wiens-universitet-grundas`, `slaget-vid-asle`, `gravstenarna-i-radimlja`, `astronomiska-uret-i-prag`, `slaget-vid-grunwald`, `defenestrationen-1419`, `elisabethfloden-1421`, `belagringen-av-orleans-1429`, `gentaltaret`, `mustafa-pashas-moske-i-skopje`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tio nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `kilkennystatuterna` | Bara en karta från 1799 och en 1800-talsteckning av en statyett av Lionel av Clarence, som inte visar lagarna eller Kilkenny. |
+| `litauen-kristnas` | Bara en karta över Polen och Litauen från omkring 1700. |
+| `den-medeltida-fastningen-i-soroca` | Bara ett frimärksark från 2018. |
+| `universitetet-i-leuven-grundas` | Två teckningar från 1900-talet av Klein Begijnhof och Kardinaal Mercierplaats, inte av universitetet, och tecknaren dog 1985. |
+| `filip-den-gode-tar-luxemburg` | Bara nutida foton av monument på Martyrernas torg i Bryssel, fel plats och fel motiv. |
+| `forslavade-afrikaner-i-lagos` | Bara ett nutida foto av ett minnesmärke i Badagry i Nigeria, inte Lagos i Algarve. |
+| `motet-i-lezhe` | Bara en modern karta och ett nutida foto av en minnestavla. |
+| `gavle-far-stadsprivilegier` | Bara ett nutida foto av rådhuset från 1784–1790, som inte säger något om privilegierna 1446. |
+| `basels-universitet-grundas` | Nutida foto vars licens är Commons egen Attribution-mall, som inte finns bland de tillåtna licenserna. |
+| `venedig-tar-over-cypern` | Bara en karta ur en bok från 1893. |

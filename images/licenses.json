@@ -861,6 +861,21 @@
       }
     },
     {
+      "eventId": "astronomiska-uret-i-prag",
+      "eventTitle": "Det astronomiska uret i Prag",
+      "file": "images/events/astronomiska-uret-i-prag.webp",
+      "kind": "historisk",
+      "credit": "Steve Collis / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-astronomiska-uret-i-prag",
+        "title": "Astronomical Clock (8341899828) – Steve Collis from Melbourne, Australia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Astronomical_Clock_(8341899828).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "atlantiska-slavhandeln",
       "eventTitle": "Den transatlantiska slavhandeln",
       "file": "images/events/atlantiska-slavhandeln.webp",
@@ -1527,6 +1542,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Townshend,_Khalil_Pasha_after_Fall_of_Kut.jpg",
         "license": "Public domain (PD-US, publicerad 1919)",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "belagringen-av-orleans-1429",
+      "eventTitle": "Jeanne d’Arc och belägringen av Orléans",
+      "file": "images/events/belagringen-av-orleans-1429.webp",
+      "kind": "historisk",
+      "credit": "Jules Eugène Lenepveu / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-belagringen-av-orleans-1429",
+        "title": "Lenepveu, Jeanne d'Arc au siège d'Orléans – Eugène Lenepveu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lenepveu,_Jeanne_d%27Arc_au_si%C3%A8ge_d%27Orl%C3%A9ans.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -2817,6 +2847,21 @@
       }
     },
     {
+      "eventId": "defenestrationen-1419",
+      "eventTitle": "Hussiterna: den första defenestrationen i Prag",
+      "file": "images/events/defenestrationen-1419.webp",
+      "kind": "historisk",
+      "credit": "Adolf Liebscher / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-defenestrationen-1419",
+        "title": "Adolf Liebscher - První pražská defenestrace, 1419 (Historie českého národa v obrazech, obr. 037) retouched – Adolf Liebscher (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Adolf_Liebscher_-_Prvn%C3%AD_pra%C5%BEsk%C3%A1_defenestrace,_1419_(Historie_%C4%8Desk%C3%A9ho_n%C3%A1roda_v_obrazech,_obr._037)_retouched.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "defenestrationen-1618",
       "eventTitle": "Defenestrationen i Prag",
       "file": "images/events/defenestrationen-1618.webp",
@@ -3318,6 +3363,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Aepyornis_maximus_eggs_Zooth%C3%A8que_MNHN.jpg",
         "license": "CC BY 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "elisabethfloden-1421",
+      "eventTitle": "Elisabethfloden",
+      "file": "images/events/elisabethfloden-1421.webp",
+      "kind": "historisk",
+      "credit": "Master of the St Elizabeth Panels / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-elisabethfloden-1421",
+        "title": "Vondeling Sint Elisabethsvloed 1421 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vondeling_Sint_Elisabethsvloed_1421.jpeg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -4350,6 +4410,21 @@
       }
     },
     {
+      "eventId": "gentaltaret",
+      "eventTitle": "Gentaltaret invigs",
+      "file": "images/events/gentaltaret.webp",
+      "kind": "historisk",
+      "credit": "Hubert och Jan van Eyck / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gentaltaret",
+        "title": "Ghent Altarpiece Google Art Project – Jan van Eyck / Presumably Hubert van Eyck (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ghent_Altarpiece_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "ghanas-sjalvstandighet",
       "eventTitle": "Ghana blir självständigt",
       "file": "images/events/ghanas-sjalvstandighet.webp",
@@ -4526,6 +4601,21 @@
         "title": "Researchers announce LIGO detection of gravitational waves (26515506803) – National Science Foundation (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Researchers_announce_LIGO_detection_of_gravitational_waves_(26515506803).jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "gravstenarna-i-radimlja",
+      "eventTitle": "Gravstenarna i Radimlja",
+      "file": "images/events/gravstenarna-i-radimlja.webp",
+      "kind": "historisk",
+      "credit": "Prof saxx / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-gravstenarna-i-radimlja",
+        "title": "Radimlja knight tombestones – Prof saxx (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Radimlja_knight_tombestones.jpg",
+        "license": "CC BY 4.0",
         "checked": "2026-12-11"
       }
     },
@@ -8811,6 +8901,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:MaoriWardanceKahuroa.jpg",
         "license": "Public domain",
         "checked": "2026-12-09"
+      }
+    },
+    {
+      "eventId": "mustafa-pashas-moske-i-skopje",
+      "eventTitle": "Mustafa paschas moské byggs",
+      "file": "images/events/mustafa-pashas-moske-i-skopje.webp",
+      "kind": "historisk",
+      "credit": "E-heritage Macedonia / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-mustafa-pashas-moske-i-skopje",
+        "title": "MUSTAFA PASHA`s MOSQUE - south-eastern wall – E-heritage Macedonia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:MUSTAFA_PASHA%60s_MOSQUE_-_south-eastern_wall.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -13371,6 +13476,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-asle",
+      "eventTitle": "Slaget vid Åsle",
+      "file": "images/events/slaget-vid-asle.webp",
+      "kind": "historisk",
+      "credit": "V. R. / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-asle",
+        "title": "Danmarks, Norges og Sverigs historie - Alfred of Mecklenburg kneeing in front of Margaret of Denmark – V. R. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Danmarks,_Norges_og_Sverigs_historie_-_Alfred_of_Mecklenburg_kneeing_in_front_of_Margaret_of_Denmark.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-austerlitz",
       "eventTitle": "Slaget vid Austerlitz",
       "file": "images/events/slaget-vid-austerlitz.webp",
@@ -13677,6 +13797,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Charles_Le_Brun,_Le_Passage_du_Granique,_1665.png",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "slaget-vid-grunwald",
+      "eventTitle": "Slaget vid Grunwald",
+      "file": "images/events/slaget-vid-grunwald.webp",
+      "kind": "historisk",
+      "credit": "Jan Matejko / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-grunwald",
+        "title": "Grunwald Witold – Jan Matejko (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Grunwald_Witold.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -17003,6 +17138,21 @@
         "title": "Franz Kollarž - Jewish persecution in Wien, 1420-1421 – Franz Kollarž (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Franz_Kollar%C5%BE_-_Jewish_persecution_in_Wien,_1420-1421.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "wiens-universitet-grundas",
+      "eventTitle": "Wiens universitet grundas",
+      "file": "images/events/wiens-universitet-grundas.webp",
+      "kind": "historisk",
+      "credit": "C.Stadler/Bwag / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-wiens-universitet-grundas",
+        "title": "Wien - Universität (2) – C.Stadler/Bwag (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Wien_-_Universit%C3%A4t_(2).JPG",
+        "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
       }
     },
