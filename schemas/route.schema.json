@@ -12,7 +12,7 @@
         "properties": {
           "id": { "type": "string", "pattern": ".+" },
           "kind": { "type": "string", "enum": ["voyage", "trade"] },
-          "category": { "type": "string", "enum": ["upptackter", "ekonomi"] },
+          "category": { "type": "string", "enum": ["upptackter", "ekonomi", "vetenskap"] },
           "title": { "type": "object", "required": ["sv"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
           "summary": { "type": "object", "required": ["sv"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
           "start": { "type": "integer" },
