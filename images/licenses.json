@@ -123,6 +123,21 @@
       }
     },
     {
+      "eventId": "airakalderan-bildas",
+      "eventTitle": "Airakalderan bildas",
+      "file": "images/events/airakalderan-bildas.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-airakalderan-bildas",
+        "title": "Sakura-jima from space – NASA/JPL-Caltech (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sakura-jima_from_space.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "akahoya-utbrottet-i-kikai",
       "eventTitle": "Akahoyautbrottet drabbar södra Kyushu",
       "file": "images/events/akahoya-utbrottet-i-kikai.webp",
@@ -876,6 +891,21 @@
       }
     },
     {
+      "eventId": "ayutthaya-grundas-1351",
+      "eventTitle": "Ayutthaya grundas",
+      "file": "images/events/ayutthaya-grundas-1351.webp",
+      "kind": "historisk",
+      "credit": "Don Ramey Logan / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-ayutthaya-grundas-1351",
+        "title": "Phra Nakhon Si Ayutthaya (city) by Don Ramey Logan – Don Ramey Logan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Phra_Nakhon_Si_Ayutthaya_(city)_by_Don_Ramey_Logan.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "az-zaytuna-larosate",
       "eventTitle": "Az-Zaytunamoskén i Tunis blir ett lärdomscentrum",
       "file": "images/events/az-zaytuna-larosate.webp",
@@ -1020,6 +1050,21 @@
       }
     },
     {
+      "eventId": "bamiyans-buddhastatyer-huggs-ut",
+      "eventTitle": "Buddhastatyerna i Bamiyan huggs ut",
+      "file": "images/events/bamiyans-buddhastatyer-huggs-ut.webp",
+      "kind": "historisk",
+      "credit": "EFarid / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-bamiyans-buddhastatyer-huggs-ut",
+        "title": "11- Buddha – EFarid (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:11-_Buddha.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "bantuexpansionen",
       "eventTitle": "Bantuexpansionen",
       "file": "images/events/bantuexpansionen.webp",
@@ -1107,6 +1152,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mount_Batur_Caldera_-_panoramio.jpg",
         "license": "CC BY 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "baxian-grottorna",
+      "eventTitle": "Baxian-grottorna: människor på Taiwan",
+      "file": "images/events/baxian-grottorna.webp",
+      "kind": "historisk",
+      "credit": "Bernard Gagnon / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-baxian-grottorna",
+        "title": "Bashian Caves 01 – Bernard Gagnon (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bashian_Caves_01.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -1380,6 +1440,21 @@
       }
     },
     {
+      "eventId": "bencao-gangmu-trycks-1596",
+      "eventTitle": "Bencao gangmu trycks i Nanjing",
+      "file": "images/events/bencao-gangmu-trycks-1596.webp",
+      "kind": "historisk",
+      "credit": "Wellcome Collection / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-bencao-gangmu-trycks-1596",
+        "title": "First edition of Bencao Gangmu; Chinese, 1590 Wellcome L0039328 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:First_edition_of_Bencao_Gangmu;_Chinese,_1590_Wellcome_L0039328.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "berlinkonferensen",
       "eventTitle": "Berlinkonferensen om Afrika",
       "file": "images/events/berlinkonferensen.webp",
@@ -1437,6 +1512,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:1968_10_Nigeria_CDC.png",
         "license": "Public domain",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "bibi-khanym-moskeen-i-samarkand",
+      "eventTitle": "Bibi Khonym-moskén i Samarkand",
+      "file": "images/events/bibi-khanym-moskeen-i-samarkand.webp",
+      "kind": "historisk",
+      "credit": "Petar Milošević / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-bibi-khanym-moskeen-i-samarkand",
+        "title": "Southern dome of Bibi-Khanym Mosque, Samarkand, Uzbekistan (2025) – Petar Milošević (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Southern_dome_of_Bibi-Khanym_Mosque,_Samarkand,_Uzbekistan_(2025).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -1761,6 +1851,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Egyptmotionseries.jpg",
         "license": "Public domain",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "brottare-i-brons-fran-khafajah",
+      "eventTitle": "Brottare i brons från Khafajah",
+      "file": "images/events/brottare-i-brons-fran-khafajah.webp",
+      "kind": "historisk",
+      "credit": "Osama Shukir Muhammed Amin FRCP(Glasg) / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-brottare-i-brons-fran-khafajah",
+        "title": "Copper-bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. The Iraq Museum, Baghdad – Osama Shukir Muhammed Amin FRCP(Glasg) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Copper-bronze_cast,_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah,_Iraq._Early_Dynastic_period,_2600-2370_BCE._The_Iraq_Museum,_Baghdad.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -3240,6 +3345,21 @@
       }
     },
     {
+      "eventId": "forbjudna-staden-1420",
+      "eventTitle": "Förbjudna staden i Peking",
+      "file": "images/events/forbjudna-staden-1420.webp",
+      "kind": "historisk",
+      "credit": "kallgan / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-forbjudna-staden-1420",
+        "title": "Sunset of the Forbidden City 2006 – User:kallgan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sunset_of_the_Forbidden_City_2006.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "forsta-flottan-sydney",
       "eventTitle": "Första flottan når Sydney",
       "file": "images/events/forsta-flottan-sydney.webp",
@@ -3945,6 +4065,21 @@
       }
     },
     {
+      "eventId": "grona-moskeen-i-bursa",
+      "eventTitle": "Gröna moskén i Bursa",
+      "file": "images/events/grona-moskeen-i-bursa.webp",
+      "kind": "historisk",
+      "credit": "Dosseman / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-grona-moskeen-i-bursa",
+        "title": "Bursa Green Mosque from a distance in 2003 0829 – Dosseman (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bursa_Green_Mosque_from_a_distance_in_2003_0829.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "gronland-far-egen-biskop",
       "eventTitle": "Grönland får en egen biskop",
       "file": "images/events/gronland-far-egen-biskop.webp",
@@ -3972,6 +4107,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mina_San_Jos%C3%A9_de_Copiap%C3%B3_en_2010.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "gujin-tushu-jicheng-1725",
+      "eventTitle": "Gujin tushu jicheng, en jättelik encyklopedi, blir klar",
+      "file": "images/events/gujin-tushu-jicheng-1725.webp",
+      "kind": "historisk",
+      "credit": "Chen Menglei et al. / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gujin-tushu-jicheng-1725",
+        "title": "Gujin Tushu Jicheng - Xiaoxue sample – Chen Menglei et al. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gujin_Tushu_Jicheng_-_Xiaoxue_sample.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -4077,6 +4227,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Operation_Desert_Storm_22.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "gur-e-amir-i-samarkand",
+      "eventTitle": "Gur-e Amir i Samarkand",
+      "file": "images/events/gur-e-amir-i-samarkand.webp",
+      "kind": "historisk",
+      "credit": "Petar Milošević / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-gur-e-amir-i-samarkand",
+        "title": "Arches in Gur-e Amir, Samarkand (Amir Temur maqbarasi, Гур-Эмир) – Petar Milošević (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Arches_in_Gur-e_Amir,_Samarkand_(Amir_Temur_maqbarasi,_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -4881,6 +5046,21 @@
       }
     },
     {
+      "eventId": "indusskriften",
+      "eventTitle": "Indusskriften",
+      "file": "images/events/indusskriften.webp",
+      "kind": "historisk",
+      "credit": "ALFGRN / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-indusskriften",
+        "title": "Indus script – ALFGRN (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Indus_script.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "institut-degypte-grundas",
       "eventTitle": "Institut d’Égypte grundas i Kairo",
       "file": "images/events/institut-degypte-grundas.webp",
@@ -5466,6 +5646,21 @@
       }
     },
     {
+      "eventId": "kailasa-templet-i-ellora",
+      "eventTitle": "Kailasa-templet huggs ut ur berget vid Ellora",
+      "file": "images/events/kailasa-templet-i-ellora.webp",
+      "kind": "historisk",
+      "credit": "Rohit Sharma / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-kailasa-templet-i-ellora",
+        "title": "Courtyard and Mahabharata Reliefs at the Kailasa Temple, Ellora 01 – Rohit Sharma (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Courtyard_and_Mahabharata_Reliefs_at_the_Kailasa_Temple,_Ellora_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "kairo-grundas",
       "eventTitle": "Fatimiderna grundar Kairo",
       "file": "images/events/kairo-grundas.webp",
@@ -5478,6 +5673,21 @@
         "url": "https://www.loc.gov/item/2004668148/",
         "license": "No known restrictions on publication",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "kaitai-shinsho-1774",
+      "eventTitle": "Kaitai shinsho, Japans första översatta anatomibok",
+      "file": "images/events/kaitai-shinsho-1774.webp",
+      "kind": "historisk",
+      "credit": "Wellcome Collection / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-kaitai-shinsho-1774",
+        "title": "Japanese Manuscript MS 32 Wellcome L0027031 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Japanese_Manuscript_MS_32_Wellcome_L0027031.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -5862,6 +6072,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Te_Paki_o_Matariki_door_Turanga-waewae_Marae.jpg",
         "license": "Public domain",
         "checked": "2026-12-09"
+      }
+    },
+    {
+      "eventId": "kinkaku-ji-i-kyoto",
+      "eventTitle": "Kinkaku-ji i Kyoto",
+      "file": "images/events/kinkaku-ji-i-kyoto.webp",
+      "kind": "historisk",
+      "credit": "Basile Morin / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-kinkaku-ji-i-kyoto",
+        "title": "Water reflection of Kinkaku-ji Temple a sunny day, Kyoto, Japan – Basile Morin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day,_Kyoto,_Japan.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6708,6 +6933,21 @@
       }
     },
     {
+      "eventId": "lerkarlen-i-odai-yamamoto",
+      "eventTitle": "Lerkärlen i Ōdai Yamamoto",
+      "file": "images/events/lerkarlen-i-odai-yamamoto.webp",
+      "kind": "historisk",
+      "credit": "Mccunicano / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-lerkarlen-i-odai-yamamoto",
+        "title": "Odai Yamamoto I potsherds – Mccunicano (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Odai_Yamamoto_I_potsherds.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "lewis-och-clarks-expedition",
       "eventTitle": "Lewis och Clarks expedition",
       "file": "images/events/lewis-och-clarks-expedition.webp",
@@ -7377,6 +7617,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mesa-Verde---Cliff-Palace-in_1891_-_edit1.jpg",
         "license": "Public domain",
         "checked": "2026-11-07"
+      }
+    },
+    {
+      "eventId": "meteoritkratern-elgygytgyn",
+      "eventTitle": "Meteoritkratern El'gygytgyn i Sibirien",
+      "file": "images/events/meteoritkratern-elgygytgyn.webp",
+      "kind": "historisk",
+      "credit": "NASA / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-meteoritkratern-elgygytgyn",
+        "title": "Lake El'gygytgyn Russia lansat 7 image – NASA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lake_El%27gygytgyn_Russia_lansat_7_image.gif",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8499,6 +8754,21 @@
       }
     },
     {
+      "eventId": "paektus-millennieutbrott-946",
+      "eventTitle": "Millennieutbrottet i Paektusan",
+      "file": "images/events/paektus-millennieutbrott-946.webp",
+      "kind": "historisk",
+      "credit": "NASA / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-paektus-millennieutbrott-946",
+        "title": "Paektu-san – NASA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Paektu-san.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "pakal-i-palenque",
       "eventTitle": "Pakal den store styr Palenque",
       "file": "images/events/pakal-i-palenque.webp",
@@ -8571,6 +8841,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Paquim%C3%A9_(ruinas)_(3451489543).jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "paradesi-synagogan-i-kochi",
+      "eventTitle": "Paradesi-synagogan byggs i Kochi",
+      "file": "images/events/paradesi-synagogan-i-kochi.webp",
+      "kind": "historisk",
+      "credit": "Galib Tufan / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-paradesi-synagogan-i-kochi",
+        "title": "Paradesi Synagogue, Kochi, Kerala, 2026-09-07 – Galib Tufan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Paradesi_Synagogue,_Kochi,_Kerala,_2026-09-07.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11268,6 +11553,21 @@
       }
     },
     {
+      "eventId": "schamanens-grav-i-hilazon-tachtit",
+      "eventTitle": "En schamans grav i Hilazon Tachtit",
+      "file": "images/events/schamanens-grav-i-hilazon-tachtit.webp",
+      "kind": "historisk",
+      "credit": "נפתלי הילגר / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-schamanens-grav-i-hilazon-tachtit",
+        "title": "HILAZON (334) – נפתלי הילגר (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:HILAZON_(334).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "sechin-bajo",
       "eventTitle": "Ett runt torg i Sechin Bajo",
       "file": "images/events/sechin-bajo.webp",
@@ -11358,6 +11658,21 @@
       }
     },
     {
+      "eventId": "shahr-e-sukhteh-vaxer-fram",
+      "eventTitle": "Shahr-e Sukhteh, den brända staden",
+      "file": "images/events/shahr-e-sukhteh-vaxer-fram.webp",
+      "kind": "historisk",
+      "credit": "Saeedrahdari (سعید راهداری) / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-shahr-e-sukhteh-vaxer-fram",
+        "title": "کاخ سوخته شهر سوحته – Saeedrahdari (سعید راهداری) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%DA%A9%D8%A7%D8%AE_%D8%B3%D9%88%D8%AE%D8%AA%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AD%D8%AA%D9%87.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "shakespeare-dor",
       "eventTitle": "Shakespeare dör",
       "file": "images/events/shakespeare-dor.webp",
@@ -11370,6 +11685,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "shuowen-jiezi",
+      "eventTitle": "Shuowen Jiezi, den första ordboken över kinesiska tecken",
+      "file": "images/events/shuowen-jiezi.webp",
+      "kind": "historisk",
+      "credit": "Xu Shen (1st century), Xu Xuan (10th century) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-shuowen-jiezi",
+        "title": "Shuowen-Shuo – Xu Shen (1st century), Xu Xuan (10th century) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Shuowen-Shuo.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11400,6 +11730,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:10.1371.journal.pone.0098359.g002.jpg",
         "license": "CC BY 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "sigiriya-kassapas-huvudstad",
+      "eventTitle": "Kung Kassapa I bygger sin huvudstad på Sigiriya",
+      "file": "images/events/sigiriya-kassapas-huvudstad.webp",
+      "kind": "historisk",
+      "credit": "Cherubino / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-sigiriya-kassapas-huvudstad",
+        "title": "Sigiriya lion gate 04 – Cherubino (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sigiriya_lion_gate_04.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11646,6 +11991,21 @@
       }
     },
     {
+      "eventId": "skeletten-i-roopkund",
+      "eventTitle": "Skeletten i sjön Roopkund",
+      "file": "images/events/skeletten-i-roopkund.webp",
+      "kind": "historisk",
+      "credit": "Schwiki / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-skeletten-i-roopkund",
+        "title": "Roopkund Lake – Schwiki (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Roopkund_Lake.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "skotten-i-sarajevo",
       "eventTitle": "Skotten i Sarajevo",
       "file": "images/events/skotten-i-sarajevo.webp",
@@ -11778,6 +12138,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Campaign_of_the_Battle_of_Ain_Jalut_1260.svg",
         "license": "CC BY 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "slaget-vid-ankara-1402",
+      "eventTitle": "Slaget vid Ankara",
+      "file": "images/events/slaget-vid-ankara-1402.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär (Zafarnama, 1436) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-ankara-1402",
+        "title": "Timur Review His Troops Before the Battle of Ankara, Zafarnama 1436 – 1436 painting (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Timur_Review_His_Troops_Before_the_Battle_of_Ankara,_Zafarnama_1436.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14298,6 +14673,21 @@
       }
     },
     {
+      "eventId": "todai-ji-stora-buddha-752",
+      "eventTitle": "Den stora Buddhastatyn i Tōdai-ji invigs",
+      "file": "images/events/todai-ji-stora-buddha-752.webp",
+      "kind": "historisk",
+      "credit": "TANAKA Juuyoh (田中十洋) / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-todai-ji-stora-buddha-752",
+        "title": "Tōdai-ji Temple, Nara; November 2010 (32) – TANAKA Juuyoh (田中十洋) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:T%C5%8Ddai-ji_Temple,_Nara;_November_2010_(32).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "torressundsoarna-befolkas",
       "eventTitle": "Torressundsöarna befolkas",
       "file": "images/events/torressundsoarna-befolkas.webp",
@@ -14478,6 +14868,21 @@
       }
     },
     {
+      "eventId": "tughlaqabad-fortet-byggs",
+      "eventTitle": "Tughlaqabad-fortet i Delhi",
+      "file": "images/events/tughlaqabad-fortet-byggs.webp",
+      "kind": "historisk",
+      "credit": "SpeakingArch / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-tughlaqabad-fortet-byggs",
+        "title": "Dilapidated watchtower, Tughlaqabad Fort, Delhi – SpeakingArch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Dilapidated_watchtower,_Tughlaqabad_Fort,_Delhi.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "tuhuas-utbrott",
       "eventTitle": "Utbrottet på Tūhua",
       "file": "images/events/tuhuas-utbrott.webp",
@@ -14613,6 +15018,21 @@
       }
     },
     {
+      "eventId": "ulugh-begs-observatorium",
+      "eventTitle": "Ulugh Begs observatorium byggs i Samarkand",
+      "file": "images/events/ulugh-begs-observatorium.webp",
+      "kind": "historisk",
+      "credit": "Bgag / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-ulugh-begs-observatorium",
+        "title": "Ulugh Beg Observatory 02 – Bgag (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_02.jpg",
+        "license": "CC0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "ungernrevolten-1956",
       "eventTitle": "Ungernrevolten",
       "file": "images/events/ungernrevolten-1956.webp",
@@ -14739,6 +15159,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:ISS-66_Atmospheric_plume_from_2022_Hunga_Tonga_eruption_-_edited.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "valfangst-vid-ulsan",
+      "eventTitle": "Valfångst vid Ulsan",
+      "file": "images/events/valfangst-vid-ulsan.webp",
+      "kind": "historisk",
+      "credit": "오모군 / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-valfangst-vid-ulsan",
+        "title": "Whale Vertebrae with Imbedded Harpoon Mark – 오모군 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Whale_Vertebrae_with_Imbedded_Harpoon_Mark.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14934,6 +15369,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:B%E1%BA%A3n_Tuy%C3%AAn_ng%C3%B4n_%C4%91%E1%BB%99c_l%E1%BA%ADp_c%E1%BB%A7a_n%C6%B0%E1%BB%9Bc_Vi%E1%BB%87t_Nam_D%C3%A2n_ch%E1%BB%A7_C%E1%BB%99ng_h%C3%B2a._-_Trung_t%C3%A2m_L%C6%B0u_tr%E1%BB%AF_qu%E1%BB%91c_gia_III._Ph%C3%B4ng_Ph%E1%BB%A7_Th%E1%BB%A7_t%C6%B0%E1%BB%9Bng,_h%E1%BB%93_s%C6%A1_586,_t%E1%BB%9D_s%E1%BB%91_1_%E2%80%93_3.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "vijaya-stambha-i-chittorgarh",
+      "eventTitle": "Segermonumentet Vijaya Stambha",
+      "file": "images/events/vijaya-stambha-i-chittorgarh.webp",
+      "kind": "historisk",
+      "credit": "RAVEANJU / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-vijaya-stambha-i-chittorgarh",
+        "title": "Vijaya Stambha ( Tower of Victory), Chittorgarh Fort – RAVEANJU (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vijaya_Stambha_(_Tower_of_Victory),_Chittorgarh_Fort.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
