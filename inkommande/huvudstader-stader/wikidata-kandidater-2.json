@@ -1,0 +1,1386 @@
+{
+  "head" : {
+    "vars" : [ "item", "etikett", "beskrivning", "typ", "typnamn", "start", "slut" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8436"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "family"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1929987"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ruling dynasty of Ottoman Tripolitania from 1711 to 1832"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Karamanli dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1711-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q417175"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178665"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "state in northern Syria and south-east Anatolia from ca. 1500 BC–1300 BC"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mitanni"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-1649-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-1259-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q417175"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q241790"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "c. 1070 BCE – c. CE 350 / kingdom in Nubia (modern-day Sudan), northeast Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Kush"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-2179-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0350-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331644"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "khanate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1433867"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "former Islamic monarchy in Central Asia, a successor to the Golden Horde"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kazakh Khanate"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1465-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1847-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q417175"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3332217"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "former kingdom located in present-day western Nepal"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gorkha Kingdom"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1559-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1768-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331644"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "khanate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10921634"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tibetan kingdom from 1642-1717"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Khoshut Khanate"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1650-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1724-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1345055"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "horde"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q631210"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Turkic confederation north of the Caspian Sea (1440–1634)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nogai Horde"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1440-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1634-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q164950"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "dynasty"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1136188"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ruling dynasty (1549-1659)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saadi dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1549-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1659-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q164950"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "dynasty"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1395011"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "classical Indian dynasty (543–753)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chalukya dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0543-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0753-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q164950"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "dynasty"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1395011"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "classical Indian dynasty (543–753)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chalukya dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0543-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1200-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1250464"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "realm"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2132267"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yemeni Muslim dynasty"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rasulid dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1229-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1454-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5257"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Indian dynasty (2nd century BCE–Early 3rd century CE)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Satavahana dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-0229-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0220-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5324"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "dynasty that ruled northern India from 6th to 11th century"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gurjara-Pratihara"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0800-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1036-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25979"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "empire in Central and South Asia (30–375 AD)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kushan Empire"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0030-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0375-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q160440"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "former state at the Crimean Peninsula until April 1783"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Crimean Khanate"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1441-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1783-04-19T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178665"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "state in northern Syria and south-east Anatolia from ca. 1500 BC–1300 BC"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mitanni"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-1649-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-1259-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q188836"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ancient steppe empire north of China"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiongnu"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-0300-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0500-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q241790"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "c. 1070 BCE – c. CE 350 / kingdom in Nubia (modern-day Sudan), northeast Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Kush"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-2179-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0350-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q373650"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "empire of Pashtun origin who ruled a large territory in Northern part of South Asia between 1540 and 1556"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sur Empire"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1540-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1556-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q555994"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical state that ruled Eastern Anatolia, Azerbaijan, and Iran (1378–1503)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Aq Qoyunlu"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1378-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1508-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q631210"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Turkic confederation north of the Caspian Sea (1440–1634)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nogai Horde"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1440-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1634-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635394"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "former country"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Massina Empire"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1819-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1862-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q668412"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom In North India"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pala Empire"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0750-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1174-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1136188"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ruling dynasty (1549-1659)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saadi dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1549-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1659-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1395011"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "classical Indian dynasty (543–753)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chalukya dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0543-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0753-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1395011"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "classical Indian dynasty (543–753)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chalukya dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0543-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1200-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1433867"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "former Islamic monarchy in Central Asia, a successor to the Golden Horde"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kazakh Khanate"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1465-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1847-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1796223"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "pre-colonial African confederation of states in what is now the Democratic Republic of Congo, Angola and Zambia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Lunda"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1665-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1884-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2132267"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yemeni Muslim dynasty"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rasulid dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1229-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1454-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3332217"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "former kingdom located in present-day western Nepal"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gorkha Kingdom"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1559-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1768-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4332415"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Confederation of Oirat tribes of Western Mongolia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Four Oirats"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1399-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1628-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6806806"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South Indian kingdom (848 CE–1070 CE)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chola Empire"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0848-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1279-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10921634"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tibetan kingdom from 1642-1717"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Khoshut Khanate"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1650-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1724-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4204501"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical ethnic group"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q188836"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ancient steppe empire north of China"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiongnu"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-0300-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0500-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5312628"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "protectorate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911440"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "region of Han dynasty suzerainty over previously independent states"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Protectorate of the Western Regions"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3117863"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "isolated human group"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3402317"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ethnic group"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tumed"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13417114"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "noble family"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5324"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "dynasty that ruled northern India from 6th to 11th century"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gurjara-Pratihara"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0800-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1036-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11514315"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical period"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5324"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "dynasty that ruled northern India from 6th to 11th century"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gurjara-Pratihara"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0800-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1036-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12759805"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sultanate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2132267"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yemeni Muslim dynasty"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rasulid dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1229-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1454-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12759805"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sultanate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2257830"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "̈1500s–1927 northeastern Somali kingdom"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Majeerteen Sultanate"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1927-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23037160"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "quasi-state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4278672"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "16th–17th-century Nogai territory in Kuban, Eastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lesser Nogai Horde"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17524420"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "aspect of history"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q521263"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "aspect of history"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "history of Tibet"
+      }
+    } ]
+  }
+}
