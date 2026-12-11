@@ -4487,6 +4487,21 @@
     "de": "Am 5.–6. September 1634 besiegen kaiserliche und spanische Truppen die Schweden und ihre deutschen Verbündeten.",
     "es": "Los días 5 y 6 de septiembre de 1634, tropas imperiales y españolas derrotan a los suecos y a sus aliados alemanes."
    },
+   "image": {
+    "file": "images/events/slaget-vid-nordlingen-1634.webp",
+    "kind": "historisk",
+    "style": "barock",
+    "caption": {
+     "sv": "Målning av Jacques Courtois från 1648, alltså en senare avbildning av slaget. Den finns i LWL-museet för konst och kultur i Münster. Licens: Public domain.",
+     "en": "Painting by Jacques Courtois from 1648, so a later depiction of the battle. It is held by the LWL Museum of Art and Culture in Münster. Licence: Public domain.",
+     "de": "Gemälde von Jacques Courtois aus dem Jahr 1648, also eine spätere Darstellung der Schlacht. Es befindet sich im LWL-Museum für Kunst und Kultur in Münster. Lizenz: gemeinfrei.",
+     "es": "Pintura de Jacques Courtois de 1648, es decir, una representación posterior de la batalla. Se conserva en el Museo LWL de Arte y Cultura de Münster. Licencia: dominio público.",
+     "fr": "Peinture de Jacques Courtois datée de 1648, donc une représentation postérieure de la bataille. Elle est conservée au musée LWL d’art et de culture de Münster. Licence : domaine public."
+    },
+    "credit": "Jacques Courtois / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-slaget-vid-nordlingen-1634"
+   },
    "wikidata": "Q312212",
    "sources": [
     "wp-nordlingen-1634",
@@ -4584,6 +4599,21 @@
     "en": "On 19 May 1643, French troops defeat a Spanish army at Rocroi.",
     "de": "Am 19. Mai 1643 besiegen französische Truppen bei Rocroi eine spanische Armee.",
     "es": "El 19 de mayo de 1643, tropas francesas derrotan a un ejército español en Rocroi."
+   },
+   "image": {
+    "file": "images/events/slaget-vid-rocroi.webp",
+    "kind": "historisk",
+    "style": "barock",
+    "caption": {
+     "sv": "Målning av Sauveur Le Conte (död 1694) av Condés seger vid Rocroi, alltså en senare avbildning ur en serie om hans bedrifter. Den finns i Musée Condé i Chantilly. Licens: Public domain.",
+     "en": "Painting by Sauveur Le Conte (died 1694) of Condé's victory at Rocroi, a later depiction from a series on his deeds. It is in the Musée Condé in Chantilly. Licence: Public domain.",
+     "de": "Gemälde von Sauveur Le Conte (gest. 1694) von Condés Sieg bei Rocroi, eine spätere Darstellung aus einer Reihe über seine Taten. Es befindet sich im Musée Condé in Chantilly. Lizenz: gemeinfrei.",
+     "es": "Pintura de Sauveur Le Conte (fallecido en 1694) sobre la victoria de Condé en Rocroi, una representación posterior de una serie sobre sus hazañas. Se encuentra en el Museo Condé de Chantilly. Licencia: dominio público.",
+     "fr": "Peinture de Sauveur Le Conte (mort en 1694) représentant la victoire de Condé à Rocroi, une représentation postérieure issue d’une série sur ses actions. Elle se trouve au musée Condé de Chantilly. Licence : domaine public."
+    },
+    "credit": "Sauveur Le Conte / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-slaget-vid-rocroi"
    },
    "wikidata": "Q728480",
    "sources": [
@@ -8629,6 +8659,21 @@
      "es": "Den Store Danske y Wikidata indican el 27 de mayo de 1660. Den Store Danske no dice a qué calendario corresponde la fecha, y Wikidata la marca como gregoriana.",
      "fr": "Den Store Danske et Wikidata indiquent le 27 mai 1660. Den Store Danske ne précise pas le calendrier, et Wikidata marque la date comme grégorienne."
     }
+   },
+   "image": {
+    "file": "images/events/freden-i-kopenhamn-1660.webp",
+    "kind": "historisk",
+    "style": "barock",
+    "caption": {
+     "sv": "Gravyr ur Samuel Pufendorfs verk om Karl X Gustavs bedrifter, här i en svensk utgåva från 1915. Den visar danska och svenska tält utanför Köpenhamn i samband med freden. Licens: Public domain.",
+     "en": "Engraving from Samuel Pufendorf's work on the deeds of Charles X Gustav, here in a Swedish edition of 1915. It shows Danish and Swedish tents outside Copenhagen in connection with the peace. Licence: Public domain.",
+     "de": "Stich aus Samuel Pufendorfs Werk über die Taten Karls X. Gustav, hier in einer schwedischen Ausgabe von 1915. Er zeigt dänische und schwedische Zelte vor Kopenhagen im Zusammenhang mit dem Frieden. Lizenz: gemeinfrei.",
+     "es": "Grabado de la obra de Samuel Pufendorf sobre las hazañas de Carlos X Gustavo, aquí en una edición sueca de 1915. Muestra tiendas danesas y suecas a las afueras de Copenhague en relación con la paz. Licencia: dominio público.",
+     "fr": "Gravure tirée de l’ouvrage de Samuel Pufendorf sur les exploits de Charles X Gustave, ici dans une édition suédoise de 1915. Elle montre des tentes danoises et suédoises devant Copenhague, en lien avec la paix. Licence : domaine public."
+    },
+    "credit": "Okänd gravör (plansch i Samuel Pufendorfs verk) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-freden-i-kopenhamn-1660"
    },
    "wikidata": "Q829702",
    "sources": [
