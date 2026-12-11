@@ -99,6 +99,10 @@ def image_layer_cases():
         ('small utan fil', lambda d: part(d)['small'].update(file='images/lager/finns-inte.webp'), 'finns-inte.webp saknas i dist/'),
         ('small utan storlek', lambda d: part(d)['small'].pop('width'), "obligatoriska fältet 'width' saknas"),
         ('credit utan franska', lambda d: part(d)['credit'].pop('fr'), "obligatoriska fältet 'fr' saknas"),
+        # En grundkarta som byter hela kartan (#1420): vektorskivor utan bounds kräver domains, och domains ska vara kända värden
+        ('grundkarta utan domains', lambda d: row(d, 1).pop('domains'), 'en grundkarta med vektorskivor ska ange domains'),
+        ('domains med okänd domän', lambda d: row(d, 1).update(domains=['mars']), "'mars' finns inte i enum"),
+        ('tom domains', lambda d: row(d, 1).update(domains=[]), 'ska ha minst 1 post'),
         ('reglage på en kartbotten', lambda d: row(d, 1).update(opacityControl=True), 'opacityControl gäller bara kind "lager"'),
     ]
 

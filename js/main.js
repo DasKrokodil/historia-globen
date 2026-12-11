@@ -29,7 +29,7 @@ import { Intro, loadIntro } from './ui/intro.js';
 import { TourPlayer, loadTours } from './ui/tour.js';
 import { LessonMode } from './ui/lesson.js';
 import { FlatMap } from './ui/flatmap.js';
-import { downloadPoster } from './ui/poster.js';
+import { downloadPoster, baseMapNoteText } from './ui/poster.js';
 import { Feedback } from './ui/feedback.js';
 import { Sheet } from './ui/sheet.js';
 import { ViewMenu, ExtraMenu } from './ui/viewmenu.js';
@@ -97,10 +97,10 @@ async function start() {
     // Regionvyns skarpa grundkarta (#1641): samma ritning som globens utsnitt, med den finare kusten när den har laddats
     // I den skarpa kartan vid stark inzoomning (#2572, widths.fine) hämtas den finare kusten första gången och kartan ritas om med den
     base: (ctx, W, H, widths) => {
-      if (widths.fine && !globe.detail.fineLand) globe.detail.loadFineLand()?.then(land => { if (land) flatMap.regionLayersChanged(); });
+      if (widths.fine && globe.baseIsToday !== false && !globe.detail.fineLand) globe.detail.loadFineLand()?.then(land => { if (land) flatMap.regionLayersChanged(); });
       // Platsens karta (#2699): papperskartans yta och vatten; sjöarna och floderna hämtas första gången och kartan ritas om med dem
       if (widths.region && !waterLoaded()) loadWater().then(w => { if (w) flatMap.regionLayersChanged(); });
-      const land = globe.detail.fineLand ?? globe._land;
+      const land = globe.baseLand();
       if (land) (widths.region ? paintRegionBase : paintBase)(ctx, W, H, land, widths);
     },
     onToggle: open => {
@@ -658,6 +658,7 @@ async function start() {
       await downloadPoster({
         baseCanvas: globe.baseCanvas, overlayCanvas: globe.overlayCanvas,
         year: Math.floor(timeline.year), events: data.events.filter(event => isVisibleReview(event.review) && !isPerson(event)), srcById: data.srcById, // personer bara i temat (#2644)
+        mapNote: baseMapNoteText(registry.legend(state).baseNote), // märkningen när grundkartan inte är dagens (#1420)
       });
     } catch (err) {
       console.error(err);

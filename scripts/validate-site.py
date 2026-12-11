@@ -733,7 +733,8 @@ for path, tour in tours:
     validate_schema_file(path, tour, 'tour.schema.json')
 
 # 8b2. Bildlager (#54, formatet @2 i #1325): schemat och det som den lilla schemakontrollen inte kan uttrycka.
-IMAGE_ROW_KEYS = {'id', 'kind', 'aliases', 'group', 'name', 'note', 'label', 'keys', 'opacityControl', 'slices'}
+IMAGE_ROW_KEYS = {'id', 'kind', 'aliases', 'group', 'name', 'note', 'label', 'keys', 'opacityControl', 'slices', 'domains'}
+TIME_DOMAINS = ('human', 'geologic')  # samma värden som TIME_DOMAINS i js/state.js (#1513)
 IMAGE_SLICE_KEYS = {'id', 'title', 'format', 'file', 'mask', 'width', 'height', 'small', 'from', 'to', 'fixed', 'bounds',
                     'opacity', 'caveat', 'credit', 'sources', 'review', 'license'}
 IMAGE_MAX_PIXELS = 4096 * 2048  # en avkodad bild på 4096 × 2048 tar cirka 32 MB i minnet
@@ -759,6 +760,12 @@ def image_layer_problems(doc, reserved, groups):
         ground = row.get('kind') == 'grund'
         if ground and 'label' not in row:
             found.append(f'({rid}): kind "grund" kräver label (en växlande grundkarta är alltid märkt)')
+        domains = row.get('domains')
+        if domains is not None and (not isinstance(domains, list) or not domains or any(d not in TIME_DOMAINS for d in domains)):
+            found.append(f'({rid}): domains ska vara en lista med {" och/eller ".join(TIME_DOMAINS)}')
+        # En grundkarta som byter hela kartan (vektorskivor utan bounds, #1420) byter den bara i de domäner den listar
+        if ground and domains is None and any(isinstance(x, dict) and x.get('format') == 'vektor' and 'bounds' not in x for x in row.get('slices', []) if isinstance(row.get('slices'), list)):
+            found.append(f'({rid}): en grundkarta med vektorskivor ska ange domains (den byter inte kartan i människans historia, #1420)')
         if ground and row.get('opacityControl'):
             found.append(f'({rid}): opacityControl gäller bara kind "lager" (reglaget står i Lager, #2694)')
         parts = [x for x in row['slices'] if isinstance(x, dict)] if isinstance(row.get('slices'), list) else []

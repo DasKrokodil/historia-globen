@@ -225,7 +225,9 @@ export function createRender(app) {
     if (routePop.route && !routes.active.some(a => a.route === routePop.route)) routePop.hide(); // vägen syns inte längre
     const legend = registry.legend(state);
     relLegend.update(legend.items ?? [], { areas: !!legend.areas, war: !!legend.war, fadable: registry.fadable(state).map(e => e.name), keep: !!layers.on.keep,
-      discovery: legend.discovery ?? null, spread: legend.spread ?? null, images: legend.images ?? null });
+      discovery: legend.discovery ?? null, spread: legend.spread ?? null,
+      // Märkningen av en annan grundkarta (#1420) står först och alltid, före bildlagrens egna noter
+      images: legend.baseNote || legend.images ? [...(legend.baseNote ? [legend.baseNote] : []), ...(legend.images ?? [])] : null });
     empireLegend.update(legend.empires ?? [], views?.empireLegend ?? {});
     empireLegendButton.hidden = !layers.on.areas || !(legend.empires?.length);
     if (empireLegendButton.hidden && !$('empire-legend').hidden) empireLegend.onClose();
