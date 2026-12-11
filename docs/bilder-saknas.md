@@ -479,7 +479,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `torka-vid-mare-aux-songes` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `dilmun-handelsplats` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `mumierna-i-xiaohe` | 2026-11-26: Händelsen gäller mumier (mänskliga kvarlevor och gravar); bilder av kvarlevor avstås. |
-| `den-syriska-elefanten` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `lapitakulturen-i-bismarckarkipelagen` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `ambumstenen` | 2026-11-26: Händelsen saknades i granskningslistan; ingen egen sökning hann göras. |
 | `stort-utbrott-i-witori` | 2026-11-26: Ingen kandidat i listan; sökningen på Witori gav bara orelaterade träffar. |
@@ -500,11 +499,9 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `mahavira` | 2026-11-26: Händelsen saknades i granskningslistan; sökningen på statyer av Mahavira gav inga träffar. |
 | `skylax-seglar-nerfor-indus` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `kungsvagen-susa-sardes` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
-| `pazyrykgravarna` | 2026-11-26: Händelsen gäller gravar med människor och hästar; bilder av gravar och kvarlevor avstås och ingen sökning gjordes. |
 | `belagringen-av-tyros` | 2026-11-26: Enda kandidaten är en karta på 738 × 563 px (Siege tryre.gif); en egen sökning gav bara böcker utan användbar bild. |
 | `nearchos-flotta-fran-indus` | 2026-11-26: Enda kandidaten är en bokbild med licensen "No restrictions", som programmet inte kan avgöra. |
 | `cuju-bollspel-i-kina` | 2026-11-26: Enda kandidaten är ett kinesiskt fotbollsamulett (mynt) av oklar datering och upphov ("Unknown authorship"); används inte. |
-| `dujiangyan` | 2026-11-26: Händelsen saknades i granskningslistan; sökningen på Dujiangyan gav inga träffar. |
 | `qins-enandekrig` | 2026-11-26: Enda kandidaten är en karta (Hou Xuanxuan, CC BY-SA 4.0); en karta visar inte händelsen och används inte när något bättre kan finnas. |
 | `qin-erovrar-han` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `handan-faller-228-fkr` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
@@ -1486,6 +1483,29 @@ En av nitton händelser fick en bild (`slaget-om-alger`). Kandidaterna kom från
 | `syrian-protestant-college-oppnar-1866` | Bara växtplanscher ur en flora från 1896, fel motiv. |
 | `forsta-teodlingen-pa-ceylon-1867` | Bara ett nutida foto av en teplantage i Sri Lanka där filsidan inte säger att det är Loolecondera. |
 | `afghanistans-forsta-frimarken-1871` | Bara afghanska frimärken från 1965 och 1974, inte de första från 1871. |
+
+## Asien förhistoria till 206 f.Kr., kandidater på disk (#3091, 2026-12-11)
+
+Tre av nitton händelser fick en bild (`den-syriska-elefanten`, `pazyrykgravarna`, `dujiangyan`). Kandidaterna hämtades hemifrån (grenarna `inkommande/kandidater-asien` och `inkommande/kandidater-nya-satt`, som hade samma filer för de här händelserna), och licensen lästes i varje vald filsidas wikitext. De här sexton prövades igen och lämnas:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `baishiya-denisovaner` | Enda kandidaten är ett diagram över genetisk härkomst, inte platsen eller fynden. |
+| `neandertalare` | Bara foton av nutida museimodeller (rekonstruktioner) i Naturhistorisches Museum i Wien; en modell är ett nutida konstverk och ingen avbildning från tiden. |
+| `tam-pa-ling` | En vetenskaplig figur med grottans lagerföljd och ett collage om tafonomi; ingen bild av grottan eller fynden. |
+| `havet-bryter-igenom-vid-berings-sund` | Bara en satellitbild med licensen CC BY-SA 3.0 IGO, som inte är tillåten. |
+| `torka-i-mesopotamien-4-2` | Bara ett diagram med mätdata från Gol-e-Zard-grottan. |
+| `mumierna-i-xiaohe` | Bara två diagram ur en genetisk studie; bilder av kvarlevor avstås. |
+| `bronsalderns-kollaps` | En modern karta och ett fynd från England (Portable Antiquities Scheme) som inte hör till kollapsen. |
+| `mahavira` | Ett nutida foto av en tempelstaty med besökare i bild (okänd skulptör och ålder) och en härledd teckning; ingen säker eller samtida avbildning. |
+| `joniska-upproret` | Bara en karta över Mindre Asien. |
+| `perserkrigen` | Bara en modern karta. |
+| `slaget-vid-lade` | Bara en liten karta. |
+| `belagringen-av-tyros` | Bara en karta. |
+| `nearchos-flotta-fran-indus` | Kandidaten är en bokillustration av en festscen vid ett hov, inte flottan, och licensen ("No restrictions") är ingen tillåten licensmall. |
+| `cuju-bollspel-i-kina` | Ett amulettmynt från Songdynastin (960–1279), mer än tusen år efter händelsen och med okänt upphov. |
+| `qins-enandekrig` | Bara en modern karta. |
+| `chu-han-kriget` | Bara en modern karta. |
 
 ## Asien 1872–1953, nya söksätt (#3118, 2026-12-11)
 
