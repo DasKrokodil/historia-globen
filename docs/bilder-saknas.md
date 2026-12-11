@@ -2182,6 +2182,8 @@ Två av fjorton händelser fick en bild (`irak-invaderar-kuwait`, `slaget-vid-kh
 | `talibanerna-intar-kabul-2021` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "Public domain" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
 
 
+
+
 ## Europa förhistoria, nya söksätt (#3097, 2026-12-11)
 
 Nio av sjutton händelser fick en bild (`pessekanoten`, `barumkvinnan`, `ilumetsakratrarna`, `varna-gravfaltet`, `ggantija`, `otzi`, `newgrange`, `meteoritkratrarna-i-morasko`, `kopparbrytning-i-kargaly`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De åtta nedan fick ingen bild:
