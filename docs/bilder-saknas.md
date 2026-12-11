@@ -1348,3 +1348,20 @@ Sex av arton händelser fick en bild (`flimsskredet`, `saltstaden-solnitsata`, `
 | `angra-atlanthamn` | Bara nutida foton från Paraty i Brasilien, fel plats. |
 | `spisstaderna-pantsatts-till-polen` | Bara en modern karta över de pantsatta Spišstäderna. |
 | `agios-nikolaos-tis-stegis` | Fotot visar ärkeängeln Mikaels kyrka i Pedoulas, en annan av Troodos målade kyrkor, inte Agios Nikolaos tis Stegis; den andra filen är en fresk i Asinou. |
+
+
+## Europa 1500–1899, nya söksätt (#3228, 2026-12-11)
+
+Fyra av tretton händelser fick en bild (`bessemerstal-i-edsken`, `grundlagen-i-tarnovo`, `zetski-dom-oppnar`, `kongobyn-i-tervuren-1897`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De nio nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `ordonnansen-i-villers-cotterets` | Bara en världskarta från 1794 och en italiensk renässansmålning av de tre vise männen, ingen av dem har med lagen att göra. |
+| `den-sista-uroxen-dor-1627` | Bara en etsning från 1889 av en bronsskulptur där en orm angriper en urox, en fantasiscen som inte visar den sista uroxen eller Jaktorówskogen. |
+| `halland-blir-svenskt` | Bara ett foto från en bilbana i Roskilde 1958 (dessutom smalare än 600 px) och en karta över nordiska sjuårskriget. |
+| `bohuslan-blir-svenskt` | Bara ett foto från 1890 av två barn i folkdräkt i Lysekil, som inte har med freden 1658 att göra. |
+| `portvinet-i-alto-douro` | Bara en satellitbild av Azorerna, alltså fel plats. |
+| `helvetiska-republiken-utropas` | Bara en modern karta och ett nutida foto av parlamentshuset i Bern. |
+| `forsta-angsagen-i-tunadal` | Bara ett foto från Obbola ångsåg 1904, fel plats och smalare än 600 px. |
+| `gaa-grundas` | Bara gatubilder från Cashel och Kilmallock, inte Hayes’ Hotel i Thurles. |
+| `pasteurs-vaccin-mot-rabies` | Båda porträtten av Joseph Meister är för små (300 och 500 px breda). |
