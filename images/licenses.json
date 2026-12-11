@@ -12654,6 +12654,21 @@
       }
     },
     {
+      "eventId": "penny-black-1840",
+      "eventTitle": "Penny Black, världens första frimärke",
+      "file": "images/events/penny-black-1840.webp",
+      "kind": "historisk",
+      "credit": "General Post Office / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-penny-black-1840",
+        "title": "Penny black – General Post Office of the United Kingdom of Great Britain and Ireland (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Penny_black.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "persepolis-byggs",
       "eventTitle": "Bygget av Persepolis börjar",
       "file": "images/events/persepolis-byggs.webp",
@@ -20070,6 +20085,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Kazanlak-tomb-fresco-1.jpg",
         "license": "CC BY 2.5",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "transaustraliska-jarnvagen-1917",
+      "eventTitle": "Transaustraliska järnvägen blir klar",
+      "file": "images/events/transaustraliska-jarnvagen-1917.webp",
+      "kind": "historisk",
+      "credit": "W. Bulach / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-transaustraliska-jarnvagen-1917",
+        "title": "00 3363 Passengers at Rawlinna on the Trans-Australian Railway – W. Bulach (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:00_3363_Passengers_at_Rawlinna_on_the_Trans-Australian_Railway.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
