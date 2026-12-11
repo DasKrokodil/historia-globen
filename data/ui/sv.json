@@ -155,6 +155,8 @@
   "place.exit": "Sluta följa platsen",
   "place.about": "Om kartan och källor",
   "place.events": "Händelser på platsen ({count})",
+  "place.eventsBefore": "Före {year}",
+  "place.eventsFrom": "Från {year}",
   "place.emptyYear": "Inga händelser på platsen det här året.",
   "place.emptyYearNext": "Inga händelser på platsen det här året. Nästa: {next}.",
   "place.unavailable": "Platsen är inte tillgänglig. Välj en annan plats i Sök och följ.",

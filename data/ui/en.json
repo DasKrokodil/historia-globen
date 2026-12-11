@@ -404,6 +404,8 @@
   "place.exit": "Stop following the place",
   "place.about": "About the map and sources",
   "place.events": "Events in the place ({count})",
+  "place.eventsBefore": "Before {year}",
+  "place.eventsFrom": "From {year}",
   "place.emptyYear": "No events in the place this year.",
   "place.emptyYearNext": "No events in the place this year. Next: {next}.",
   "place.unavailable": "The place is not available. Choose another place in Search and follow.",

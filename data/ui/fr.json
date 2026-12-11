@@ -404,6 +404,8 @@
   "place.exit": "Ne plus suivre le lieu",
   "place.about": "À propos de la carte et des sources",
   "place.events": "Événements dans le lieu ({count})",
+  "place.eventsBefore": "Avant {year}",
+  "place.eventsFrom": "À partir de {year}",
   "place.emptyYear": "Aucun événement dans le lieu cette année.",
   "place.emptyYearNext": "Aucun événement dans le lieu cette année. Suivant : {next}.",
   "place.unavailable": "Le lieu n’est pas disponible. Choisissez un autre lieu dans « Chercher et suivre ».",

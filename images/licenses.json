@@ -213,6 +213,21 @@
       }
     },
     {
+      "eventId": "akademin-i-gundishapur",
+      "eventTitle": "Akademin i Gundishapur grundas",
+      "file": "images/events/akademin-i-gundishapur.webp",
+      "kind": "historisk",
+      "credit": "Alireza.heydear / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-akademin-i-gundishapur",
+        "title": "Ancient City of Gandhi Shapour 01 – Alireza.heydear (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ancient_City_of_Gandhi_Shapour_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "akahoya-utbrottet-i-kikai",
       "eventTitle": "Akahoyautbrottet drabbar södra Kyushu",
       "file": "images/events/akahoya-utbrottet-i-kikai.webp",
@@ -8502,6 +8517,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Charles_David_Keeling_and_John_Chin_at_Mauna_Loa_Observatory_in_1997.jpg",
         "license": "Public domain",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "kejsarsnitt-i-kahura-1879",
+      "eventTitle": "Ett kejsarsnitt i Kahura",
+      "file": "images/events/kejsarsnitt-i-kahura-1879.webp",
+      "kind": "historisk",
+      "credit": "Robert William Felkin / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kejsarsnitt-i-kahura-1879",
+        "title": "Uganda cesarean section – en:Robert William Felkin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Uganda_cesarean_section.gif",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -21222,6 +21252,21 @@
       }
     },
     {
+      "eventId": "venuspassagen-1769-pa-tahiti",
+      "eventTitle": "Venuspassagen 1769 observeras på Tahiti",
+      "file": "images/events/venuspassagen-1769-pa-tahiti.webp",
+      "kind": "historisk",
+      "credit": "William Hodges / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-venuspassagen-1769-pa-tahiti",
+        "title": "'View from Point Venus, Island of Otaheite (Tahiti)' RMG BHC1938 – William Hodges (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%27View_from_Point_Venus,_Island_of_Otaheite_(Tahiti)%27_RMG_BHC1938.tiff",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "versaillesfreden",
       "eventTitle": "Versaillesfreden",
       "file": "images/events/versaillesfreden.webp",
@@ -21324,6 +21369,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Vijayanagara,_Hampi.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "vikramashila-grundas",
+      "eventTitle": "Klosteruniversitetet Vikramashila grundas",
+      "file": "images/events/vikramashila-grundas.webp",
+      "kind": "historisk",
+      "credit": "Rakesh Ranjan / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-vikramashila-grundas",
+        "title": "Vikramshila-7 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vikramshila-7.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
