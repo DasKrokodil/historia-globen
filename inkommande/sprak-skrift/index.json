@@ -1,0 +1,259 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Vaiscript-fiveexamples.svg",
+   "id": "vai-skriften",
+   "status": "ok",
+   "fil": "vai-skriften__Vaiscript-fiveexamples.png",
+   "bytes": 18555,
+   "sha256": "b1749ca017d23fd09eb59a139bfa60319b20aaceb5bb98a2d442085a86893a58",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vaiscript-fiveexamples.svg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Vai Syllabary Chart.svg",
+   "id": "vai-skriften",
+   "status": "ok",
+   "fil": "vai-skriften__Vai_Syllabary_Chart.png",
+   "bytes": 186153,
+   "sha256": "a96f4931d2cbf8c0a6da04146f1947ec840a1b3f6f70f63d5e84351a05a7c5bf",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vai_Syllabary_Chart.svg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Architect and engineer (1933) (14595088530).jpg",
+   "id": "mayaskriften-tydd",
+   "status": "ok",
+   "fil": "mayaskriften-tydd__Architect_and_engineer_(1933)_(14595088530).jpg",
+   "bytes": 237137,
+   "sha256": "dbd349dc2b46f5e062fc6549cded5fb0fbc2ab44ddcdac6216a5d88a730696b9",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Architect_and_engineer_%281933%29_%2814595088530%29.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:The American Museum journal (c1900-(1918)) (17537330754).jpg",
+   "id": "mayaskriften-tydd",
+   "status": "ok",
+   "fil": "mayaskriften-tydd__The_American_Museum_journal_(c1900-(1918))_(17537330754).jpg",
+   "bytes": 326893,
+   "sha256": "a892ace6fbb76e678d9f6693ebe67a5c2feecaa79c92c1b9a7e0d3e2b91915ac",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_American_Museum_journal_%28c1900-%281918%29%29_%2817537330754%29.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Cascajal-text.svg",
+   "id": "cascajalblocket",
+   "status": "ok",
+   "fil": "cascajalblocket__Cascajal-text.png",
+   "bytes": 180812,
+   "sha256": "3c8c653cec793aec87e99fe9212a252ec15395bc42b5387ab969633316759381",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cascajal-text.svg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Zapotec Carved Stone Relief.jpg",
+   "id": "zapotekisk-skrift",
+   "status": "ok",
+   "fil": "zapotekisk-skrift__Zapotec_Carved_Stone_Relief.jpg",
+   "bytes": 236931,
+   "sha256": "f1f91ec752839834a9faf02469ab5e4626da464aec0c270c64ad31de5ad3170c",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Zapotec_Carved_Stone_Relief.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Monument 3, San Jose Mogote.JPG",
+   "id": "zapotekisk-skrift",
+   "status": "ok",
+   "fil": "zapotekisk-skrift__Monument_3,_San_Jose_Mogote.jpg",
+   "bytes": 23514,
+   "sha256": "e1355b6389488ce0c082316244c1f383f2e0554a88225a6c7dcae59b64410126",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monument_3%2C_San_Jose_Mogote.JPG?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Gail Borden, Jr. Residence (8477680444).jpg",
+   "id": "forsta-boktryckeriet-i-amerika",
+   "status": "ok",
+   "fil": "forsta-boktryckeriet-i-amerika__Gail_Borden,_Jr._Residence_(8477680444).jpg",
+   "bytes": 148544,
+   "sha256": "808dcf7e4c6079b17c7e8333b8629834c1cdb3675868dbcf5170f280b603f831",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gail_Borden%2C_Jr._Residence_%288477680444%29.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:A Rabbi Speaks! Foretells Gentile Doom.jpg",
+   "id": "forsta-boktryckeriet-i-amerika",
+   "status": "ok",
+   "fil": "forsta-boktryckeriet-i-amerika__A_Rabbi_Speaks_Foretells_Gentile_Doom.jpg",
+   "bytes": 479407,
+   "sha256": "e1cad78fe149bea0297e11dcfd244cbf6957d1c60eb60664412ed9a2d4f5c74b",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Rabbi_Speaks%21_Foretells_Gentile_Doom.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Tibetan script on wall fragment, Shangri-La.JPG",
+   "id": "tibetansk-skrift",
+   "status": "ok",
+   "fil": "tibetansk-skrift__Tibetan_script_on_wall_fragment,_Shangri-La.jpg",
+   "bytes": 218939,
+   "sha256": "746328ecdadf87a9c2365082b64b01f0e739b790e2a87dd9fd66c3d7093a5417",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tibetan_script_on_wall_fragment%2C_Shangri-La.JPG?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Tibetan script on wall fragments, Shangri-La.JPG",
+   "id": "tibetansk-skrift",
+   "status": "ok",
+   "fil": "tibetansk-skrift__Tibetan_script_on_wall_fragments,_Shangri-La.jpg",
+   "bytes": 243658,
+   "sha256": "206cbd5689e587e0b2f4464fe76fc848988fafaa17f66412599f22b1c1651098",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tibetan_script_on_wall_fragments%2C_Shangri-La.JPG?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Hangeul-basic.png",
+   "id": "hangul-skapas",
+   "status": "ok",
+   "fil": "hangul-skapas__Hangeul-basic.png",
+   "bytes": 54395,
+   "sha256": "9d23f477ad90f007bd7beb2405300d6255b1a1f6aad391811a996a159e87b19e",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hangeul-basic.png?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Songganggasa15-2.jpg",
+   "id": "hangul-skapas",
+   "status": "ok",
+   "fil": "hangul-skapas__Songganggasa15-2.jpg",
+   "bytes": 241125,
+   "sha256": "39e24716ee6700fde1776b8a32f21236cfa127d689b81bf30748b30415007556",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Songganggasa15-2.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Michael Ventris 1922-1956 Architect and Decipherer of Linear B script lived here.jpg",
+   "id": "linear-b-tydd",
+   "status": "ok",
+   "fil": "linear-b-tydd__Michael_Ventris_1922-1956_Architect_and_Decipherer_of_Linear_B_script_lived_here.jpg",
+   "bytes": 509649,
+   "sha256": "af626067371b680bc9045456939fff06268fb2901f1acffcf741b0f735151fd5",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Ventris_1922-1956_Architect_and_Decipherer_of_Linear_B_script_lived_here.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Michael Ventris 1922-1956 Architect and Decipherer of Linear B script lived here (2).jpg",
+   "id": "linear-b-tydd",
+   "status": "ok",
+   "fil": "linear-b-tydd__Michael_Ventris_1922-1956_Architect_and_Decipherer_of_Linear_B_script_lived_here_(2).jpg",
+   "bytes": 451417,
+   "sha256": "76d5d55a1fc0f25185ba1089844405ac3abd602b94cf353e7c2d0bfd83a35b43",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Ventris_1922-1956_Architect_and_Decipherer_of_Linear_B_script_lived_here_%282%29.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Kam-med-runer-fra-Vimose DO-4148 2000.jpg",
+   "id": "runorna-fran-vimose",
+   "status": "ok",
+   "fil": "runorna-fran-vimose__Kam-med-runer-fra-Vimose_DO-4148_2000.jpg",
+   "bytes": 147625,
+   "sha256": "d9d3c068e93b512104b205c5b6b427a635ee9bc193b5dff1d3d9ba3ed8823d42",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kam-med-runer-fra-Vimose_DO-4148_2000.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Kam-med-runer-fra-Vimose DO-4148 2000 (cropped).jpg",
+   "id": "runorna-fran-vimose",
+   "status": "ok",
+   "fil": "runorna-fran-vimose__Kam-med-runer-fra-Vimose_DO-4148_2000_(cropped).jpg",
+   "bytes": 315024,
+   "sha256": "fe0f943241cbf097bb317c4208604b282d3bb0e31da240f578400f7ffcb4e290",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kam-med-runer-fra-Vimose_DO-4148_2000_%28cropped%29.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Ogham stone in Oweynagat.png",
+   "id": "ogham-inskrifterna",
+   "status": "ok",
+   "fil": "ogham-inskrifterna__Ogham_stone_in_Oweynagat.png",
+   "bytes": 1003403,
+   "sha256": "8e84b86268a65585edb2b4e9e62ff39daca6071f80e948fb972ae92545cb6abd",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ogham_stone_in_Oweynagat.png?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Churchclara Church ogham stone.jpg",
+   "id": "ogham-inskrifterna",
+   "status": "ok",
+   "fil": "ogham-inskrifterna__Churchclara_Church_ogham_stone.jpg",
+   "bytes": 225426,
+   "sha256": "e9ce7412df4e2a0041a7b2c01c198f18947018e280e205f6ed7b401ced9c72c3",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Churchclara_Church_ogham_stone.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Aluksne.png",
+   "id": "bibeln-oversatts-till-lettiska",
+   "status": "ok",
+   "fil": "bibeln-oversatts-till-lettiska__Aluksne.png",
+   "bytes": 41519,
+   "sha256": "f6edb66106ed4b40c033bd7273ded5a7a50cb935e8f54899a810758c9b75b6cf",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aluksne.png?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:WappenAluksne.png",
+   "id": "bibeln-oversatts-till-lettiska",
+   "status": "ok",
+   "fil": "bibeln-oversatts-till-lettiska__WappenAluksne.png",
+   "bytes": 25122,
+   "sha256": "aa83f73431c8912a7fe38b6e6bc2d1730736b08affad2bdb7c90c14e56558603",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/WappenAluksne.png?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Submission on the New Zealand Sign Language Bill (16984050221).jpg",
+   "id": "maori-officiellt-sprak",
+   "status": "ok",
+   "fil": "maori-officiellt-sprak__Submission_on_the_New_Zealand_Sign_Language_Bill_(16984050221).jpg",
+   "bytes": 212568,
+   "sha256": "d4a90586d45c5e6d7161e36a1bc6c9c2ba6aefb00362f9bf7800783077473c43",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Submission_on_the_New_Zealand_Sign_Language_Bill_%2816984050221%29.jpg?width=960",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Another Puff from Whakaari (153818).jpg",
+   "id": "maori-officiellt-sprak",
+   "status": "ok",
+   "fil": "maori-officiellt-sprak__Another_Puff_from_Whakaari_(153818).jpg",
+   "bytes": 66500,
+   "sha256": "c08f8e847e63db58afabd3e137a7e1fdee6a449ead3ec03759df6bca240e7d96",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Another_Puff_from_Whakaari_%28153818%29.jpg?width=960",
+   "datum": "2026-12-11"
+  }
+ ],
+ "stoppad": null
+}
