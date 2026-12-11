@@ -182206,7 +182206,10 @@
     "unesco-mostar",
     "wp-lazzarettos-of-dubrovnik"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 6 händelser (minst 12)."
+   }
   },
   {
    "id": "serbien",
@@ -186419,7 +186422,10 @@
     "vinca-belo-brdo-slut",
     "eu-novi-sad-2022"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 7 händelser (minst 12)."
+   }
   },
   {
    "id": "spanien",
@@ -202399,7 +202405,10 @@
     "plos-loka-bivax",
     "eu-nova-gorica-2025"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 6 händelser (minst 12), 3 sekler (minst 4)."
+   }
   },
   {
    "id": "usa",
@@ -236634,7 +236643,10 @@
     "eu-bosnien-grans-2026",
     "eu-kroatien-prevlaka"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 7 händelser (minst 12)."
+   }
   },
   {
    "id": "montenegro",
@@ -238073,7 +238085,10 @@
     "wd-q11171809",
     "eu-utvidgning-montenegro"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 10 händelser (minst 12)."
+   }
   },
   {
    "id": "nordmakedonien",
@@ -320253,6 +320268,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 10 händelser (minst 12)."
    }
   },
   {
@@ -324594,6 +324612,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 6 händelser (minst 12)."
    }
   },
   {
@@ -327909,6 +327930,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 7 händelser (minst 12)."
    }
   },
   {
@@ -330986,6 +331010,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 6 händelser (minst 12)."
    }
   },
   {
@@ -334808,6 +334835,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 5 händelser (minst 12)."
    }
   },
   {
@@ -338466,6 +338496,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 5 händelser (minst 12)."
    }
   },
   {
@@ -341605,6 +341638,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 3 händelser (minst 12), 3 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -343405,6 +343441,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 3 händelser (minst 12), 2 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -347279,6 +347318,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 6 händelser (minst 12)."
    }
   },
   {
@@ -356203,6 +356245,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 3 händelser (minst 12), 2 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -358589,6 +358634,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 3 händelser (minst 12), 2 sekler (minst 4)."
    }
   },
   {
@@ -360570,6 +360618,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 4 händelser (minst 12), 3 sekler (minst 4), 1 kategorier utöver krig (minst 3), krigsandel 75 % (högst 50 %)."
    }
   },
   {
@@ -376905,6 +376956,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 5 händelser (minst 12)."
    }
   },
   {
@@ -385278,6 +385332,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 3 händelser (minst 12), 3 sekler (minst 4)."
    }
   },
   {
@@ -387947,6 +388004,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 3 händelser (minst 12), 3 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -390244,6 +390304,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 4 händelser (minst 12), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -390427,6 +390490,9 @@
     },
     "neighbourKm": 30,
     "neighbours": []
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 4 händelser (minst 12)."
    }
   },
   {
@@ -403650,6 +403716,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 6 händelser (minst 12), 2 sekler (minst 4), 2 kategorier utöver krig (minst 3), krigsandel 67 % (högst 50 %)."
    }
   },
   {
@@ -404372,6 +404441,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 3 händelser (minst 12), 3 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -405170,6 +405242,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 11 händelser (minst 12)."
    }
   },
   {
@@ -420469,6 +420544,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 4 händelser (minst 12)."
    }
   },
   {
@@ -425827,6 +425905,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 2 kategorier utöver krig (minst 3), krigsandel 58 % (högst 50 %)."
    }
   },
   {
@@ -429839,6 +429920,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 9 händelser (minst 12), 2 sekler (minst 4), 2 kategorier utöver krig (minst 3), krigsandel 67 % (högst 50 %)."
    }
   },
   {
@@ -435641,6 +435725,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 3 händelser (minst 12), 3 sekler (minst 4)."
    }
   },
   {
@@ -447548,6 +447635,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 7 händelser (minst 12)."
    }
   },
   {
@@ -448039,6 +448129,9 @@
     },
     "neighbourKm": 30,
     "neighbours": []
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 5 händelser (minst 12), 3 sekler (minst 4)."
    }
   },
   {
@@ -461500,6 +461593,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 9 händelser (minst 12)."
    }
   },
   {
@@ -463488,6 +463584,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 2 händelser (minst 12), 2 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -466813,6 +466912,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 2 händelser (minst 12), 1 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -469074,6 +469176,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 2 händelser (minst 12), 2 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -471042,6 +471147,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -471304,6 +471412,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -473091,6 +473202,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -475154,6 +475268,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -475601,6 +475718,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -479829,6 +479949,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 2 händelser (minst 12), 2 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -482496,6 +482619,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -487798,6 +487924,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -489273,6 +489402,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -489472,6 +489604,9 @@
     },
     "neighbourKm": 30,
     "neighbours": []
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -490763,6 +490898,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -492876,6 +493014,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 0 kategorier utöver krig (minst 3), krigsandel 100 % (högst 50 %)."
    }
   },
   {
@@ -496746,6 +496887,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -500447,6 +500591,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -503732,6 +503879,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -504215,6 +504365,9 @@
     },
     "neighbourKm": 30,
     "neighbours": []
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -504927,6 +505080,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -507334,6 +507490,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -508283,6 +508442,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -512093,6 +512255,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -512743,6 +512908,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -514021,6 +514189,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -514276,6 +514447,9 @@
     },
     "neighbourKm": 30,
     "neighbours": []
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -514749,6 +514923,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -515928,6 +516105,9 @@
     },
     "neighbourKm": 30,
     "neighbours": []
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 2 händelser (minst 12), 2 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -518819,6 +518999,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -523409,6 +523592,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -523548,6 +523734,9 @@
     },
     "neighbourKm": 30,
     "neighbours": []
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -524870,6 +525059,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 2 händelser (minst 12), 2 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -526801,6 +526993,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -530635,6 +530830,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 1 händelser (minst 12), 1 sekler (minst 4), 1 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -530834,6 +531032,9 @@
     },
     "neighbourKm": 30,
     "neighbours": []
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 2 händelser (minst 12), 2 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -531364,6 +531565,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -533195,6 +533399,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 0 händelser (minst 12), 0 sekler (minst 4), 0 kategorier utöver krig (minst 3)."
    }
   },
   {
@@ -537651,6 +537858,9 @@
       }
      }
     ]
+   },
+   "thin": {
+    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 2 händelser (minst 12), 2 sekler (minst 4), 2 kategorier utöver krig (minst 3)."
    }
   },
   {
