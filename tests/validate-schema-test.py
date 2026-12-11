@@ -236,6 +236,27 @@ for name, problems, expected in perspective_cases:
     if not any(expected in problem for problem in problems):
         raise SystemExit(f'Perspektiv, {name}: underkändes inte av rätt skäl: {problems}')
 
+# Vändpunkt (#2612): ett påhittat testexempel (ingen riktig data) godkänns, och fel underkänns av rätt skäl.
+turning_point_problems = helpers['turning_point_problems']
+turn = copy.deepcopy(event_doc['events'][0])
+turn['turningPoint'] = {'text': {'sv': 'Exempeltext.'}, 'sources': [turn['sources'][0]]}
+if schema_errors({'schema': event_doc['schema'], 'events': [turn]}, event_schema) or turning_point_problems(turn, src_ids):
+    raise SystemExit('En giltig vändpunkt ska godkännas av schemat och valideringen.')
+other_source = next(s for s in sorted(src_ids) if s not in turn['sources'])
+turn_unknown = copy.deepcopy(turn); turn_unknown['turningPoint']['sources'] = ['finns-inte']
+turn_outside = copy.deepcopy(turn); turn_outside['turningPoint']['sources'] = [other_source]
+turn_no_text = copy.deepcopy(turn); del turn_no_text['turningPoint']['text']
+turn_empty = copy.deepcopy(turn); turn_empty['turningPoint']['sources'] = []
+turning_cases = [
+    ('okänd källa', turning_point_problems(turn_unknown, src_ids), 'källan finns-inte finns inte i sources.json'),
+    ('källan utanför händelsen', turning_point_problems(turn_outside, src_ids), f'källan {other_source} saknas i händelsens sources'),
+    ('saknad text', schema_errors({'schema': event_doc['schema'], 'events': [turn_no_text]}, event_schema), "obligatoriska fältet 'text' saknas"),
+    ('ingen källa', schema_errors({'schema': event_doc['schema'], 'events': [turn_empty]}, event_schema), 'sources'),
+]
+for name, problems, expected in turning_cases:
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Vändpunkt, {name}: underkändes inte av rätt skäl: {problems}')
+
 # Dagens citat (#2616): ett påhittat testexempel (inga riktiga citat) godkänns, och fel underkänns av rätt skäl.
 citat_problems = helpers['citat_problems']
 citat_schema = json.loads((ROOT / 'schemas' / 'citat.schema.json').read_text(encoding='utf-8'))

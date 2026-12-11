@@ -38,12 +38,14 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ review: 'draft' })] }])), [], 'utkast visas inte');
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ bounds: [15, 55, 12, 57] })] }])), [], 'ogiltig ruta hoppas över');
   assert.deepEqual(groundRows(null), []);
-  // Den riktiga filen har en kartbotten, terrängpiloten (#2703): skivor för Öland, Polen, Egypten, Cypern, Island, Kenya och Taiwan, sedan omgång 1 (#3018) Danmark, Nederländerna, Belgien, Schweiz och Österrike och omgång 2 Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina och Moldavien
+  // Den riktiga filen har en kartbotten, terrängpiloten (#2703): skivor för Öland, Polen, Egypten, Cypern, Island, Kenya och Taiwan, sedan omgång 1 (#3018) Danmark, Nederländerna, Belgien, Schweiz och Österrike och omgång 2 Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina och Moldavien, omgång 3 Serbien, Irland, Slovakien, Litauen och Kroatien, omgång 4 Bulgarien, Estland, Tjeckien och Ungern, omgång 5 Grekland och Lettland
   const real = groundRows(read('data/bildlager.json'));
   assert.deepEqual(real.map(r => r.id), ['terrang']);
   assert.deepEqual(real[0].slices.map(x => x.id), ['terrang-oland', 'terrang-polen', 'terrang-egypten', 'terrang-island', 'terrang-kenya', 'terrang-taiwan', 'terrang-cypern',
     'terrang-danmark', 'terrang-nederlanderna', 'terrang-belgien', 'terrang-schweiz', 'terrang-osterrike',
-    'terrang-nordmakedonien', 'terrang-albanien', 'terrang-slovenien', 'terrang-bosnien-och-hercegovina', 'terrang-moldavien']);
+    'terrang-nordmakedonien', 'terrang-albanien', 'terrang-slovenien', 'terrang-bosnien-och-hercegovina', 'terrang-moldavien',
+    'terrang-serbien', 'terrang-irland', 'terrang-slovakien', 'terrang-litauen', 'terrang-kroatien',
+    'terrang-bulgarien', 'terrang-estland', 'terrang-tjeckien', 'terrang-ungern', 'terrang-grekland', 'terrang-lettland']);
   for (const x of real[0].slices) {
     const ratio = (x.bounds[2] - x.bounds[0]) / (x.bounds[3] - x.bounds[1]);
     assert.ok(Math.abs(x.width / x.height / ratio - 1) < 0.005, `${x.id}: bildens form följer bounds (lika många bildpunkter per grad i båda led)`);
@@ -55,7 +57,7 @@ test('varje terrängskiva väljs för sin egen plats och täcker hela platsens r
   const { placeBounds } = await import('../js/place-geo.js');
   const places = read('data/platser.json').places;
   const slices = groundRows(read('data/bildlager.json')).find(r => r.id === 'terrang').slices;
-  assert.ok(slices.length >= 17);
+  assert.ok(slices.length >= 28);
   for (const x of slices) {
     const id = x.id.replace(/^terrang-/, '');
     const place = places.find(p => p.id === id);
@@ -83,14 +85,14 @@ test('täckningen är andelen av platsens ruta som skivan täcker, också förbi
   assert.equal(boundsCover([12, 55, 15, 57], null), 0);
 });
 
-test('skivan väljs efter år och plats: mest täckning, sedan den minsta rutan, och ingen som inte når platsen', () => {
+test('skivan väljs efter år och plats: mest täckning, sedan den vars mitt ligger närmast platsens mitt, och ingen som inte når platsen', () => {
   const skane = slice({ id: 'skane', bounds: [12.3, 55.2, 14.7, 56.6] });
   const oland = slice({ id: 'oland', bounds: [16.2, 56.0, 17.3, 57.5] });
   const sverige = slice({ id: 'sverige', bounds: [10, 55, 25, 70] });
   const halv = slice({ id: 'halv', bounds: [13.5, 55, 15, 57] });
   const senare = slice({ id: 'senare', from: 1701, to: undefined, bounds: [12.3, 55.2, 14.7, 56.6] });
   const all = [sverige, halv, oland, skane, senare];
-  assert.equal(groundSliceFor(all, 1650, SKANE).id, 'skane', 'hela Skåne i den minsta rutan');
+  assert.equal(groundSliceFor(all, 1650, SKANE).id, 'skane', 'hela Skåne i skivan med mitten närmast Skåne');
   assert.equal(groundSliceFor(all, 1650, OLAND).id, 'oland');
   assert.equal(groundSliceFor([sverige, halv], 1650, SKANE).id, 'sverige', 'hel täckning före halv, fast rutan är större');
   assert.equal(groundSliceFor([halv], 1650, SKANE).id, 'halv', 'en skiva som når en del av platsen duger när ingen annan finns');
@@ -99,6 +101,20 @@ test('skivan väljs efter år och plats: mest täckning, sedan den minsta rutan,
   assert.equal(groundSliceFor([oland], 1650, SKANE), null, 'en skiva som inte når platsen väljs inte');
   assert.equal(groundSliceFor(all, 1650, null), null, 'utan öppen platsens karta ingen skiva');
   assert.equal(groundSliceFor(all, null, SKANE), null);
+});
+
+test('vid lika täckning väljs skivan vars mitt ligger närmast platsen, också när en grann-skiva är mindre (#3342)', () => {
+  // Som Litauen och Lettland: grannens ruta är mindre men täcker hela platsens ruta, och platsens egen skiva är större och centrerad på platsen
+  const granne = slice({ id: 'granne', bounds: [18, 52.2, 29.7, 58.1] });
+  const egen = slice({ id: 'egen', bounds: [17.4, 53.7, 31.8, 60.0] });
+  const plats = { west: 21.0, south: 55.7, east: 28.2, north: 58.0 };
+  assert.equal(boundsCover(granne.bounds, plats), 1);
+  assert.equal(boundsCover(egen.bounds, plats), 1);
+  assert.equal(groundSliceFor([granne, egen], 1650, plats).id, 'egen');
+  assert.equal(groundSliceFor([egen, granne], 1650, plats).id, 'egen', 'ordningen spelar ingen roll');
+  // Över datumlinjen: platsens mitt räknas runt samma varv som skivans
+  const ostlig = slice({ id: 'ostlig', bounds: [172, -20, 180, -10] }), vastlig = slice({ id: 'vastlig', bounds: [-180, -20, -170, -10] });
+  assert.equal(groundSliceFor([vastlig, ostlig], 1650, { west: 178, south: -19, east: 182, north: -16 }).id, 'ostlig', 'lika täckning (halva rutan var), östra skivans mitt (176) ligger närmare än den västra (−175 = 185)');
 });
 
 test('kartbotten ritas bara i platsens karta i Platt vy, i skivans ruta på den stora bilden', () => {
