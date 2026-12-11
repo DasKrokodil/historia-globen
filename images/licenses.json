@@ -8424,6 +8424,21 @@
       }
     },
     {
+      "eventId": "moche-kulturen",
+      "eventTitle": "Mochekulturen och Señor de Sipán",
+      "file": "images/events/moche-kulturen.webp",
+      "kind": "historisk",
+      "credit": "Bernard Gagnon / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-moche-kulturen",
+        "title": "Tomb of Lord of Sipán 03 – Bernard Gagnon (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tomb_of_Lord_of_Sip%C3%A1n_03.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "mogollonkulturen",
       "eventTitle": "Mogollonkulturen växer fram",
       "file": "images/events/mogollonkulturen.webp",
