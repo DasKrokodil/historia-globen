@@ -1650,6 +1650,21 @@
       }
     },
     {
+      "eventId": "belgiska-revolutionen",
+      "eventTitle": "Belgiska revolutionen",
+      "file": "images/events/belgiska-revolutionen.webp",
+      "kind": "historisk",
+      "credit": "Gustave Wappers / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-belgiska-revolutionen",
+        "title": "Gustave Wappers - Episode of the September Days 1830, on the Grand Place of Brussels - Google Art Project – Gustaaf Wappers (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gustave_Wappers_-_Episode_of_the_September_Days_1830,_on_the_Grand_Place_of_Brussels_-_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "bencao-gangmu-trycks-1596",
       "eventTitle": "Bencao gangmu trycks i Nanjing",
       "file": "images/events/bencao-gangmu-trycks-1596.webp",
@@ -2135,6 +2150,21 @@
         "title": "Copper-bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. The Iraq Museum, Baghdad – Osama Shukir Muhammed Amin FRCP(Glasg) (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Copper-bronze_cast,_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah,_Iraq._Early_Dynastic_period,_2600-2370_BCE._The_Iraq_Museum,_Baghdad.jpg",
         "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "brukenthalmuseet-i-sibiu",
+      "eventTitle": "Brukenthalmuseet öppnar",
+      "file": "images/events/brukenthalmuseet-i-sibiu.webp",
+      "kind": "historisk",
+      "credit": "Chainwit. / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-brukenthalmuseet-i-sibiu",
+        "title": "Brukenthal-Museum Sibiu - Innere (2023) - img 23 – Chainwit. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Brukenthal-Museum_Sibiu_-_Innere_(2023)_-_img_23.jpg",
+        "license": "CC BY 4.0",
         "checked": "2026-12-11"
       }
     },
@@ -4257,6 +4287,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Virgin_Mary_with_Infant_Jesus_and_Her_Fifteen_Mysteries,_Loyola_and_Francis_Xavier_Kyoto_University_Museum.png",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "frankenstein-pa-villa-diodati",
+      "eventTitle": "Frankenstein tar form på Villa Diodati",
+      "file": "images/events/frankenstein-pa-villa-diodati.webp",
+      "kind": "historisk",
+      "credit": "Robertgrassi / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-frankenstein-pa-villa-diodati",
+        "title": "Villa diodati 2008.07.27 rg 5 – Robertgrassi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Villa_diodati_2008.07.27_rg_5.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6975,6 +7020,21 @@
       }
     },
     {
+      "eventId": "kedjebron-oppnas",
+      "eventTitle": "Kedjebron öppnas",
+      "file": "images/events/kedjebron-oppnas.webp",
+      "kind": "historisk",
+      "credit": "Alireza Javaheri / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-kedjebron-oppnas",
+        "title": "Budapest - Chain Bridge - panoramio – Alireza Javaheri (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Budapest_-_Chain_Bridge_-_panoramio.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "keelingkurvan",
       "eventTitle": "Koldioxiden mäts på Mauna Loa: Keelingkurvan",
       "file": "images/events/keelingkurvan.webp",
@@ -9189,6 +9249,21 @@
       }
     },
     {
+      "eventId": "motala-verkstad-grundas",
+      "eventTitle": "Motala verkstad grundas",
+      "file": "images/events/motala-verkstad-grundas.webp",
+      "kind": "historisk",
+      "credit": "Artifex / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-motala-verkstad-grundas",
+        "title": "Lokverkstaden Motala verkstad – Artifex (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lokverkstaden_Motala_verkstad.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "mouhot-besoker-angkor",
       "eventTitle": "Henri Mouhot besöker Angkor",
       "file": "images/events/mouhot-besoker-angkor.webp",
@@ -9633,6 +9708,21 @@
       }
     },
     {
+      "eventId": "neptunus-upptacks-1846",
+      "eventTitle": "Neptunus hittas där den räknats fram",
+      "file": "images/events/neptunus-upptacks-1846.webp",
+      "kind": "historisk",
+      "credit": "NASA / Voyager 2 / Ardenau4 / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-neptunus-upptacks-1846",
+        "title": "Neptune Voyager2 color calibrated – NASA / Voyager 2 / PDS / OPUS / Ardenau4 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Neptune_Voyager2_color_calibrated.png",
+        "license": "CC0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "nero-och-korinthkanalen",
       "eventTitle": "Nero börjar gräva en kanal genom Korinthiska näset",
       "file": "images/events/nero-och-korinthkanalen.webp",
@@ -9759,6 +9849,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Qassiarsuk,_Greenland_(ASTER).jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "norges-grundlag-1814",
+      "eventTitle": "Norges grundlag skrivs under på Eidsvoll",
+      "file": "images/events/norges-grundlag-1814.webp",
+      "kind": "historisk",
+      "credit": "Oscar Wergeland / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-norges-grundlag-1814",
+        "title": "Eidsvoll riksraad 1814 – Oscar Wergeland (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Eidsvoll_riksraad_1814.jpeg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -15955,6 +16060,21 @@
         "id": "commons-bild-stora-orkanen-1780",
         "title": "Representation of the Distressed Situation of His Majesty's Ships Ruby, Hector, Berwick and Bristol when Dismasted in the Great Hurricane October 6th 1780 RMG PY0733 – Lieutenant William Elliott; Valentine Green (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Representation_of_the_Distressed_Situation_of_His_Majesty%27s_Ships_Ruby,_Hector,_Berwick_and_Bristol_when_Dismasted_in_the_Great_Hurricane_October_6th_1780_RMG_PY0733.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "stora-svalten-pa-irland",
+      "eventTitle": "Den stora svälten på Irland",
+      "file": "images/events/stora-svalten-pa-irland.webp",
+      "kind": "historisk",
+      "credit": "Okänd tecknare (The Illustrated London News) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-stora-svalten-pa-irland",
+        "title": "Irish potato famine Bridget O'Donnel – Illustrated London News, December 22, 1849 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Irish_potato_famine_Bridget_O%27Donnel.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
       }
