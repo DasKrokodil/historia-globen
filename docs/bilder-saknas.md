@@ -1404,3 +1404,24 @@ Två av fjorton händelser fick en bild (`nationalparken-belavezjskaja-pusjtja`,
 | `forsta-ansiktstransplantationen-2005` | Enda kandidaten är en bokillustration av händer från 1917, fel motiv. |
 | `nordmakedonien-blir-kandidatland` | Bara två porträtt av Ukrainas president från 2022, fel land och fel motiv. |
 | `centralradet-for-sinti-och-romer` | Fotot från 1982 visar erkännandet av folkmordet, inte grundandet, och licensen (PD-user) bygger bara på att uppladdarens konto företräder dokumentationscentrumet; vi avstår hellre. |
+
+
+## Afrika förhistoria till 1200-talet, nya söksätt (#3085, 2026-12-11)
+
+Sex av nitton händelser fick en bild (`kyrene-grundas`, `cyprianus-pest`, `antoniusklostret`, `aksums-stora-steler`, `kairouan-grundas`, `zagwedynastin`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tretton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `panga-ya-saidi-grav` | Fel motiv: en gravsten på en nutida kyrkogård och dogonskulpturer från Mali, inget från Panga ya Saidi. |
+| `jebel-sahaba` | Bara en karta över utgrävningen. |
+| `victoriasjon-fylls-pa-nytt` | Fel motiv: en karta över Nordamerika och en gravyr av en park i Leicester. |
+| `dufunakanoten` | Bara ett collage av två bilder med oklart ursprung från en webbplats. |
+| `lag-nil-och-svalt-2150-fkr` | Bara nutida foton av Assuanhöga dammen, som inte har med händelsen att göra. |
+| `djenne-djenno` | Fel plats: stora moskén i Djenné, inte utgrävningsplatsen Djenné-Djenno. |
+| `eratosthenes-mater-jordens-omkrets` | Porträttgravyren har bara PD-art utan upphovsperson eller datum på filsidan, så åldern går inte att kontrollera. |
+| `karthago-forstors` | Flygfotot från 1950 visar romerska villor, alltså byggnader från tiden efter förstörelsen, inte det puniska Karthago. |
+| `arabiska-erovringen-av-egypten` | Bara en modern karta från 1986. |
+| `sungbos-eredo` | Fotot är enligt filsidan hämtat ur en publikation om Nigerias nationalmonument men laddat upp som eget verk, så licensen är osäker. |
+| `mapungubwe-riket` | Bara ett collage av guldföremål från flera riken och en modern symbolgrafik från Kongo. |
+| `slaget-vid-kirina` | Fel plats och händelse: en skylt vid Kurukan Fuga, mötesplatsen för Maliförbundet, inte slagfältet vid Kirina. |
+| `salomoniska-dynastin-tar-makten` | Målningens datering till 1600-talet och PD-licensen vilar bara på uppladdarens uppgift med ett webbforum som källa; bilden ser dessutom hopfogad ut. |
