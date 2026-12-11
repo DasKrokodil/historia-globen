@@ -1637,3 +1637,20 @@ Tolv av tjugo händelser fick en bild (`rokstenen`, `osebergskeppet`, `devin-i-s
 | `synagogan-i-worms` | Bara ett nutida foto av en tillbyggnad för kvinnor, inte själva synagogan från 1034. |
 | `overhogdalsbonaderna` | Helbilden är ett sammanställt foto av alla fem bonaderna med en upphovsrättsmärkt webbkälla (© Vatla), och detaljbilden har bara GFDL med migration=relicense, så licensen är för osäker. |
 | `pannonhalma-grundas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 2.5" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
+
+## Europa 1291–1364, nya söksätt (#3125, 2026-12-11)
+
+Elva av tjugo händelser fick en bild (`forbundsbrevet-1291`, `bohus-fastning-byggs`, `nykopings-gastabud`, `klostret-visoki-decani`, `magdalenafloden-1342`, `vadstena-kloster`, `karlsuniversitetet-grundas`, `bockstensmannen`, `hansan-pa-bryggen`, `slaget-vid-visby`, `universitetet-i-krakow-grundas`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De nio nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `pragergroschen` | Båda mynten finns bara i 177 px, för små för att användas. |
+| `guldsporreslaget` | Reliefen på Kortrijk-kistan är rätt motiv, men filsidan har bara PD-Art för ett tredimensionellt föremål och anger inte fotografen, så fotots licens är oklar. |
+| `judarna-fordrivs-ur-frankrike-1306` | Fel händelser: en målning av fördrivningen ur Spanien 1492 och en miniatyr om fördrivningen ur England 1290. |
+| `arbroathdeklarationen` | Filsidan säger Tyninghame-exemplaret (ett enskilt brev), men bilden visar en inbunden handskrift i en monter, så motivet är osäkert. |
+| `vilnius-namns-1323` | Bara nutida foton av rådhuset, som nämns först 1432 och inte har med brevet 1323 att göra. |
+| `sankt-gorans-natts-uppror` | Fel plats (ett foto från Saint Paul i USA) och en modern karta. |
+| `digerdoden-nar-norge` | Två foton från Nansens polarexpedition på 1890-talet, fel motiv. |
+| `karlsbron-borjar-byggas` | Fotot har bara Free Art License (FAL), som inte finns bland de tillåtna licenserna. |
+| `grote-mandrenke-1362` | Bara kartor från 1600-talet. |
