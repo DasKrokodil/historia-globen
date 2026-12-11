@@ -3198,12 +3198,17 @@ details.used-by summary:hover { color: var(--parchment); }
   .print-curriculum > li, .print-questions-short > li { margin-bottom: 4pt; }
   /* Lärarbladet (#888): på tyska i reservtypsnittet (DejaVu Sans) mätte det 1037 px i Chromium och 1040 px i Firefox mot
      A4:s 1039 px, alltså på gränsen. Lite tätare listor ger marginal i båda; elevbladen är orörda */
-  .print-teacher .print-curriculum > li, .print-teacher .print-questions-short > li { margin-bottom: 2.5pt; }
+  .print-teacher .print-curriculum > li, .print-teacher .print-questions-short > li { margin-bottom: 2pt; }
   /* Lärarfältet i andra världskrigets lektion fick en rad om bilderna från Auschwitz och atombomberna (#2018), och lärarbladet blev
      cirka 60 px för högt (franska med webbtypsnitt 1011 px, tyska med DejaVu Sans 1063 px, gränserna 1007 och 1038, #1940).
      Lärarbladet får något mindre text, 10 pt i stället för 10,5, och tätare rader; minsta texten är fortfarande över 8 pt.
      Texten är densamma och elevbladen är orörda */
-  .print-teacher { font-size: 10pt; line-height: 1.33; }
+  .print-teacher { font-size: 9.5pt; line-height: 1.3; }
+  /* Bladen och A4 (#3221): elevbladet för andra världskriget på engelska med webbtypsnitt blev 1009 px mot gränsen 1007 px när uppdragsraden
+     kom (#3050), och lärarbladet för Songhai på tyska med DejaVu Sans blev 1123 px mot 1038 px när lärarfältet kom (#3051; kontrollen
+     stannar vid första felet, så det syntes inte förut). Lärarbladet får 9,5 pt och lite tätare rubriker och listor, elevbladets frågor
+     står tätare (skrivraderna är orörda). Texten är densamma; minsta texten är fortfarande 8 pt */
+  .print-teacher h2 { margin: 5pt 0 2pt; }
   /* Ordförklaringarna på elevbladet för åk 4–6 (#1316): två spalter med ordet i fetstil först på raden, tätt, så att bladet
      fortfarande ryms på ett A4 */
   .print-glossary { break-inside: avoid; }
@@ -3228,6 +3233,7 @@ details.used-by summary:hover { color: var(--parchment); }
      gränsen 1007 px, så skrivraderna på elevbladet blir en halv punkt lägre (12 pt) för att raden ska få plats */
   .print-mission { margin: 1.5pt 0 0; font: 500 8.5pt/1.2 var(--f-mono); }
   .print-student .print-line { height: 12pt; }
+  .print-student .print-questions > li { margin-bottom: 0; }
   .print-teacher .print-facts dd.print-mission-fact { font-size: 8.5pt; line-height: 1.25; }
 }
 
