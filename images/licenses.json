@@ -1935,6 +1935,21 @@
       }
     },
     {
+      "eventId": "borgholms-slott-brinner",
+      "eventTitle": "Borgholms slott blir ruin efter en brand",
+      "file": "images/events/borgholms-slott-brinner.webp",
+      "kind": "historisk",
+      "credit": "Håkan Dahlström / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-borgholms-slott-brinner",
+        "title": "Borgholm castle ruin – Håkan Dahlström (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Borgholm_castle_ruin.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "borobudur-byggs",
       "eventTitle": "Borobudur byggs på Java",
       "file": "images/events/borobudur-byggs.webp",
@@ -2469,6 +2484,21 @@
       }
     },
     {
+      "eventId": "ceres-upptacks-1801",
+      "eventTitle": "Piazzi upptäcker Ceres",
+      "file": "images/events/ceres-upptacks-1801.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, bearbetad av Justin Cowart / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-ceres-upptacks-1801",
+        "title": "Ceres - RC3 - Haulani Crater (22381131691) (cropped) – Justin Cowart (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "cervantes-dor",
       "eventTitle": "Cervantes dör",
       "file": "images/events/cervantes-dor.webp",
@@ -2654,6 +2684,21 @@
         "title": "Momia cultura chinchorro año 3000 AC – Pablo Trincado (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Momia_cultura_chinchorro_a%C3%B1o_3000_AC.jpg",
         "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "chopin-fods",
+      "eventTitle": "Fryderyk Chopin föds",
+      "file": "images/events/chopin-fods.webp",
+      "kind": "historisk",
+      "credit": "Louis-Auguste Bisson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-chopin-fods",
+        "title": "Frederic Chopin photo – Louis-Auguste Bisson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_photo.jpeg",
+        "license": "Public domain",
         "checked": "2026-12-11"
       }
     },
@@ -7485,6 +7530,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Cristo_crucificado.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "korsika-blir-franskt",
+      "eventTitle": "Korsika blir franskt",
+      "file": "images/events/korsika-blir-franskt.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-korsika-blir-franskt",
+        "title": "Bataille de Ponte Novu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bataille_de_Ponte_Novu.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14805,6 +14865,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-kvistrum",
+      "eventTitle": "Slaget vid Kvistrum",
+      "file": "images/events/slaget-vid-kvistrum.webp",
+      "kind": "historisk",
+      "credit": "Anthon Christoffer Rüde / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-kvistrum",
+        "title": "Affæren ved Quistrumbro – Anthon Christoffer Rüde (1744–1815) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Aff%C3%A6ren_ved_Quistrumbro.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-lund",
       "eventTitle": "Slaget vid Lund",
       "file": "images/events/slaget-vid-lund.webp",
@@ -15246,6 +15321,21 @@
         "url": "https://www.loc.gov/item/2004670056/",
         "license": "No known restrictions on publication in the U.S.",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "slaget-vid-savar",
+      "eventTitle": "Slaget vid Sävar",
+      "file": "images/events/slaget-vid-savar.webp",
+      "kind": "historisk",
+      "credit": "Johan Tirén / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-savar",
+        "title": "Battle of Sävar – Johan Tirén (1853–1911) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Battle_of_S%C3%A4var.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {

@@ -1725,3 +1725,25 @@ Fjorton av tjugo händelser fick en bild (`nederlulea-kyrka-invigs`, `stenkyrkan
 | `slaveriet-avskaffas-1848` | Bara ett tryck från 1794 om det första förbudet, inte dekretet 1848. |
 | `pilsner-1842` | Bara ett nutida foto av ett ölglas med varumärke, som ligger nära reklam. |
 | `nationalforsamlingen-i-frankfurt` | Bara ett foto av en äldre kolorerad bild där konstnär och år saknas, så licensen för förlagan är oklar. |
+
+
+## Europa 1747–1810, nya söksätt (#3130, 2026-12-11)
+
+Sex av tjugo händelser fick en bild (`korsika-blir-franskt`, `slaget-vid-kvistrum`, `ceres-upptacks-1801`, `borgholms-slott-brinner`, `slaget-vid-savar`, `chopin-fods`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `stora-sillperioden` | Båda kandidaterna är hästmålningar av John Frederick Herring, fel motiv (namnet Herring, inte sill). |
+| `johnsons-ordbok` | Bara nutida foton av statyn av Johnsons katt Hodge och en minnesplakett från 1997, inte ordboken. |
+| `mozart-fods-i-salzburg` | Båda kandidaterna är nutida foton av minnestavlan på födelsehuset, inte av huset eller händelsen. |
+| `bergsakademin-i-banska-stiavnica` | Nutida foton av en minnesbyst och en park i botaniska trädgården; kopplingen till akademin syns inte och är osäker. |
+| `polens-delningar` | Chełmońskis målning från 1875 visar Pułaski vid Częstochowa under Barkonfederationen, inte delningarna. |
+| `ostersund-grundas` | Bara ett nutida foto av rådhuset från 1912, som inte har med grundandet att göra. |
+| `judarna-blir-medborgare-1791` | Fel motiv: en hästannons ur en amerikansk tidskrift från 1898. |
+| `napoleon-intar-malta` | Ett nutida foto av en segelbåt och ett porträtt av den brittiske kaptenen Ball, inte av Napoleons intagande. |
+| `trollhatte-kanal-oppnas` | Bara nutida foton av järnvägs- och svängbroar från 2025, inte av kanalen från 1800. |
+| `unionen-storbritannien-irland-1801` | Bara en karta från 1907 och ett nutida foto av en engelsk landsväg. |
+| `universitetet-i-charkiv` | Fel lärosäten: ett foto från ett annat universitet i Charkiv och en skärmbild med text. |
+| `kapitulationen-i-kalix` | Adlercreutz bild från 1898 passade, men licensen kunde inte läsas (429). |
+| `statskuppen-1809-borjar-i-karlstad` | Etsningen visar arresteringen av kungen i Stockholm och är bara 242 px bred, och upphov och datum saknas på filsidan. |
+| `tredje-maj-konstitutionen` | Handskriften finns bara i 554 px bredd, under gränsen på cirka 600 px. |
