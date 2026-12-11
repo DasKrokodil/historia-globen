@@ -88,6 +88,20 @@ def main():
     check('oland' not in ut.split('\n', 1)[1] and 'polen' not in ut.split('\n', 1)[1], 'visa-kvar: de som har terräng står inte med')
     kod, _ = kor('--kvar', '2', '--plats', 'oland')
     check(kod == 2, f'--kvar och --plats ska ge användarfel, fick {kod}')
+    kod, _ = kor('--kvar', '1', '--push', 'felaktigt namn')
+    check(kod == 2, f'--push med ogiltigt namn ska ge användarfel före nedladdningen, fick {kod}')
+
+    # Manifestet för --push: skivornas bounds och filer, så att agenten kan skriva raderna i data/bildlager.json
+    with tempfile.TemporaryDirectory() as tmp:
+        a, b = Path(tmp) / 'terrang-x.webp', Path(tmp) / 'terrang-x-small.webp'
+        a.write_bytes(b'1' * 10)
+        b.write_bytes(b'2' * 4)
+        post = {'id': 'x', 'bounds': [1, 2, 3, 4], 'synlig': 0.5, **t.skivfil(a, 100, 50), 'small': t.skivfil(b, 80, 40)}
+        d = t.skriv_manifest(Path(tmp) / 'ut', [post], idag='2026-12-11')
+        lagrad = json.loads((Path(tmp) / 'ut' / 'terrang.json').read_text(encoding='utf-8'))
+        check(lagrad == d and d['schema'] == 'historia-globen/terrang-inkommande@1' and d['skivor'][0]['small'] ==
+              {'file': 'terrang-x-small.webp', 'width': 80, 'height': 40, 'bytes': 4} and d['skivor'][0]['bytes'] == 10,
+              f'manifest: {d}')
     print('terrang-test: ok')
 
 

@@ -208,17 +208,18 @@ Skriptet godkänner ingen bild. Agenten öppnar varje filsida, kontrollerar lice
 
 ## Terräng till platsens karta (#3018)
 
-`tools/terrang.py` hämtar själv reliefbilden (44 MB, `naciscdn.org`) och gör skivor. Är adressen spärrad i molnet, kör du det hemifrån:
+Reliefbilden (44 MB, `naciscdn.org`) är spärrad i vissa molnmiljöer, så terrängen hämtas hemifrån (DasKrokodil 2026-12-11). Ett kommando gör skivorna för alla länder som återstår och laddar upp dem:
 
 ```bash
-python3 tools/terrang.py --visa-kvar
-python3 tools/terrang.py --kvar 5 --typ country
+python3 tools/terrang.py --kvar 99 --typ country --push terrang-1
 ```
 
-- `--visa-kvar` listar platserna med ram på 5–15 grader som saknar terräng, minst ram först, utan nedladdning.
-- `--kvar N` tar de N första (standard 5). Samma kommando räcker omgång efter omgång.
-- Innan bilderna görs varnar skriptet för skivor vars rutor överlappar delvis med varandra eller med de som redan finns. `scripts/validate-site.py` tillåter det inte förrän #3018 ändrat valideringen.
-- Skivorna ligger i `images/karta/`; raderna i `data/bildlager.json` skrivs av agenten med de bounds skriptet skriver ut. Pusha bilderna på en `inkommande/`-gren eller lägg dem i en pull request.
+- `--kvar N` tar de N minsta platserna med ram på 5–15 grader som saknar terräng (`--kvar 99` tar alla; med `--typ country` är det 19 länder, utan filtret 28 inklusive landskap). Samma kommando kan köras om.
+- Skivorna hamnar i `inkommande/terrang-1/` (inte i `images/karta/`) och laddas upp på grenen `inkommande/terrang-1`. Mappen har också `terrang.json` med varje skivas bounds, mått och filstorlek, så att agenten kan skriva raderna i `data/bildlager.json` utan att köra om. Det tar ungefär en minut per ett par länder, plus nedladdningen av reliefbilden.
+- Reliefbilden hämtas och packas upp tillfälligt och tas bort automatiskt.
+- Skriv sedan till Claude Code: "Grenen `inkommande/terrang-1` finns". Agenten lägger in skivorna i omgångar om högst fem, med mätning av filstorlek och minne (#3021), och tar bort mappen i sin pull request.
+- `python3 tools/terrang.py --visa-kvar` listar bara vad som återstår, utan nedladdning.
+- Skriptet varnar för skivor vars rutor överlappar delvis. `scripts/validate-site.py` tillåter det inte förrän valideringen ändrats i #3018.
 
 ## Odlad mark ur HYDE (#8)
 
