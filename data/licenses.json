@@ -247,6 +247,7 @@
         "commons-bild-mayastadernas-nedgang",
         "commons-bild-muhammeds-forsta-uppenbarelse",
         "commons-bild-operan-i-tbilisi-oppnar-1851",
+        "commons-bild-oversvamningarna-i-pakistan-2022",
         "commons-bild-paquime",
         "commons-bild-parisavtalet",
         "commons-bild-person-ashoka",
@@ -264,6 +265,12 @@
         "commons-bild-uluru-uttalandet-fran-hjartat-2017",
         "commons-bild-vattenkvarnarna-i-barbegal",
         "commons-bild-yellowstone-nationalpark"
+      ]
+    },
+    {
+      "license": "CC BY 2.1 JP",
+      "sourceIds": [
+        "commons-bild-jordbavningen-i-kobe-1995"
       ]
     },
     {
@@ -775,6 +782,7 @@
         "commons-bild-mount-mazama-crater-lake",
         "commons-bild-mount-st-helens-yn-utbrottet",
         "commons-bild-murujugas-hallristningar",
+        "commons-bild-olympiska-spelen-i-peking-2008",
         "commons-bild-osterbygden-overges",
         "commons-bild-pakal-i-palenque",
         "commons-bild-person-franciskus",
@@ -1089,6 +1097,7 @@
         "commons-bild-herkules-torn-i-a-coruna",
         "commons-bild-homo-luzonensis",
         "commons-bild-hopewell-jordverken",
+        "commons-bild-hsinchu-science-park",
         "commons-bild-idrottande-kvinnor-i-villa-romana-del-casale",
         "commons-bild-ilopango-utbrottet",
         "commons-bild-imenkovokulturen-vid-volga",
@@ -1101,6 +1110,7 @@
         "commons-bild-jordbavningen-i-christchurch-2011",
         "commons-bild-jordbrukets-borjan",
         "commons-bild-kailasa-templet-i-ellora",
+        "commons-bild-kartarpurkorridoren-oppnas-2019",
         "commons-bild-kermariket",
         "commons-bild-kinkaku-ji-i-kyoto",
         "commons-bild-kisaliska-gravarna",
@@ -7108,6 +7118,7 @@
         "commons-bild-dust-bowl",
         "commons-bild-ebola-upptacks-i-yambuku",
         "commons-bild-edwin-smith-papyrusen",
+        "commons-bild-eichmannrattegangen-1961",
         "commons-bild-elmina-slott-byggs",
         "commons-bild-encyclopedien-ges-ut",
         "commons-bild-eterdagen-1846",
@@ -7185,6 +7196,7 @@
         "commons-bild-jordbavningen-i-port-royal-1692",
         "commons-bild-jordbavningen-i-san-juan-1944",
         "commons-bild-jordbavningen-i-valdivia-1960",
+        "commons-bild-jordbavningen-och-tsunamin-i-tohoku-2011",
         "commons-bild-juneteenth-1865",
         "commons-bild-justinianska-pesten-nar-egypten",
         "commons-bild-kabuki-borjar-1603",
@@ -7279,6 +7291,7 @@
         "commons-bild-oktoberrevolutionen",
         "commons-bild-olympiska-sommarspelen-i-sydney-2000",
         "commons-bild-olympiska-spelen-1896",
+        "commons-bild-olympiska-spelen-i-seoul-1988",
         "commons-bild-om-arternas-uppkomst",
         "commons-bild-operation-badr-1973",
         "commons-bild-operation-barbarossa",
@@ -7394,6 +7407,7 @@
         "commons-bild-polynesier-pa-raoul",
         "commons-bild-queiros-pa-espiritu-santo",
         "commons-bild-rabindranath-tagore-dor-1941",
+        "commons-bild-rahima-banu-sista-fallet-av-variola-major-1975",
         "commons-bild-rangitoto-bildas",
         "commons-bild-revolutionerna-1848",
         "commons-bild-rhind-papyrusen",
@@ -7549,6 +7563,7 @@
         "commons-bild-tyska-kejsardomet-utropas",
         "commons-bild-tysklands-kapitulation",
         "commons-bild-ulleungdos-kaldera-bildas",
+        "commons-bild-undantagstillstandet-havs",
         "commons-bild-utbrotten-i-ksudach",
         "commons-bild-utbrottet-i-hunga-tonga-2022",
         "commons-bild-vapenstillestandet-1918",

@@ -1519,3 +1519,19 @@ Fem av tjugo händelser fick en bild (`meijikonstitutionen-1889`, `javamannen-hi
 | `regeringen-retirerar-till-taiwan` | Bara en modern karta och en målning av den serbiska reträtten 1915. |
 | `slaget-vid-chamdo-1950` | Bara en modern karta och ett foto från Lhasa 1938, inte från Chamdo 1950. |
 | `forsta-allmanna-valet-i-indien` | Valaffischfotot anges som uppladdarens eget verk trots okänd fotograf 1952, och det andra är ett foto från 2017 av en person som poserar. |
+
+
+## Asien 1958–2022, nya söksätt (#3119, 2026-12-11)
+
+Tio av arton händelser fick en bild (`eichmannrattegangen-1961`, `rahima-banu-sista-fallet-av-variola-major-1975`, `hsinchu-science-park`, `undantagstillstandet-havs`, `olympiska-spelen-i-seoul-1988`, `jordbavningen-i-kobe-1995`, `olympiska-spelen-i-peking-2008`, `jordbavningen-och-tsunamin-i-tohoku-2011`, `kartarpurkorridoren-oppnas-2019`, `oversvamningarna-i-pakistan-2022`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De åtta nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `andra-sundskrisen-1958` | Båda kandidaterna visar amerikanska styrkor på andra platser (Filippinska sjön och Taoyuan på Taiwan), inte Kinmen. |
+| `olympiska-spelen-tokyo-1964` | Båda kandidaterna gäller spelen i Tokyo 2020, inte 1964. |
+| `bhopalolyckan-1984` | Bara en minnesstaty och en nutida teckning från 2025, inget foto från olyckan eller fabriken. |
+| `jiji-jordbavningen` | Den enda kandidaten är bara 500 px bred. |
+| `kinas-wto-medlemskap` | Bara en japansk affisch från 1930-talet och ett amerikanskt diagram, inget som visar inträdet. |
+| `skogsrattighetslagen-i-indien` | Bara en paradvagn från 2011 och ett porträtt av en minister, inget som visar lagen. |
+| `indien-forklaras-poliofritt` | Bara gatubilder från Delhi 1954 utan koppling till poliofriheten 2014. |
+| `aktenskap-for-par-av-samma-kon` | Båda kandidaterna är från Pride i London 2016, alltså fel plats. |
