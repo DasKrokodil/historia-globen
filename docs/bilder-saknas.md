@@ -1384,3 +1384,23 @@ Tre av fjorton händelser fick en bild (`aktion-t4-1939`, `deportationerna-fran-
 | `llaiko-vima-i-gjirokaster` | En modern karta över walesiska tidningar och en engelskspråkig tidning från 1917, inte Llaiko Vima. |
 | `forsta-hennes-butiken` | Två nutida foton från ett bibliotek i Oslo, fel motiv och plats. |
 | `folkmordskonventionen-1948` | Ett foto från 1886 av en jakt i Eldslandet, fel motiv för konventionen 1948. |
+
+
+## Europa 1900-talet, del 2 och 2000-talet, nya söksätt (#3230, 2026-12-11)
+
+Två av fjorton händelser fick en bild (`nationalparken-belavezjskaja-pusjtja`, `chagallmuseet-i-vitsebsk`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tolv nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `rundabordskonferensen-1949` | Båda kandidaterna är foton från en Nato-ceremoni i Polen 2024, fel händelse och fel plats. |
+| `flyktingkonventionen-1951` | Bara två foton från en flyktingdemonstration i Melbourne 2013, inte från konventionen eller Genève. |
+| `kol-och-stalgemenskapen-i-luxemburg` | Enda kandidaten är ett nutida foto av bankhuset vid Place de Metz, inte stadshuset; filsidan påstår att första mötet hölls där, vilket strider mot händelsens källa. |
+| `cyperns-sjalvstandighet` | Bara två träsnitt om Indien ur Münsters Cosmographia från 1500-talet, fel motiv. |
+| `kantonen-jura-bildas` | Bara en modern karta och ett nutida landskapsfoto av byn Montsevelier, som inte visar händelsen eller Delémont. |
+| `ses-grundas-i-betzdorf` | Bara produktfoton från 2008 av en parabol och en mottagare, inte Betzdorf eller SES grundande. |
+| `valet-i-polen-1989` | Valaffischerna från 1989 är fotograferade och licensierade som eget verk av uppladdaren, men affischernas egen upphovsrätt är oklar (licens-risk). |
+| `meankieli-blir-minoritetssprak` | Bara en modern karta och ett nutida foto av en skylt på en förskola i Stockholm. |
+| `europeiska-varmeboljan-2003` | Bara två temperaturkartor från värmeböljan 2019, inte 2003. |
+| `forsta-ansiktstransplantationen-2005` | Enda kandidaten är en bokillustration av händer från 1917, fel motiv. |
+| `nordmakedonien-blir-kandidatland` | Bara två porträtt av Ukrainas president från 2022, fel land och fel motiv. |
+| `centralradet-for-sinti-och-romer` | Fotot från 1982 visar erkännandet av folkmordet, inte grundandet, och licensen (PD-user) bygger bara på att uppladdarens konto företräder dokumentationscentrumet; vi avstår hellre. |
