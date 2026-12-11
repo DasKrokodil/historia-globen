@@ -479,7 +479,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `torka-vid-mare-aux-songes` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `dilmun-handelsplats` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `mumierna-i-xiaohe` | 2026-11-26: Händelsen gäller mumier (mänskliga kvarlevor och gravar); bilder av kvarlevor avstås. |
-| `den-syriska-elefanten` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `lapitakulturen-i-bismarckarkipelagen` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `ambumstenen` | 2026-11-26: Händelsen saknades i granskningslistan; ingen egen sökning hann göras. |
 | `stort-utbrott-i-witori` | 2026-11-26: Ingen kandidat i listan; sökningen på Witori gav bara orelaterade träffar. |
@@ -500,11 +499,9 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `mahavira` | 2026-11-26: Händelsen saknades i granskningslistan; sökningen på statyer av Mahavira gav inga träffar. |
 | `skylax-seglar-nerfor-indus` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `kungsvagen-susa-sardes` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
-| `pazyrykgravarna` | 2026-11-26: Händelsen gäller gravar med människor och hästar; bilder av gravar och kvarlevor avstås och ingen sökning gjordes. |
 | `belagringen-av-tyros` | 2026-11-26: Enda kandidaten är en karta på 738 × 563 px (Siege tryre.gif); en egen sökning gav bara böcker utan användbar bild. |
 | `nearchos-flotta-fran-indus` | 2026-11-26: Enda kandidaten är en bokbild med licensen "No restrictions", som programmet inte kan avgöra. |
 | `cuju-bollspel-i-kina` | 2026-11-26: Enda kandidaten är ett kinesiskt fotbollsamulett (mynt) av oklar datering och upphov ("Unknown authorship"); används inte. |
-| `dujiangyan` | 2026-11-26: Händelsen saknades i granskningslistan; sökningen på Dujiangyan gav inga träffar. |
 | `qins-enandekrig` | 2026-11-26: Enda kandidaten är en karta (Hou Xuanxuan, CC BY-SA 4.0); en karta visar inte händelsen och används inte när något bättre kan finnas. |
 | `qin-erovrar-han` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `handan-faller-228-fkr` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
@@ -547,7 +544,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `arabiska-erovringarna` | 2026-11-26: Enda kandidaten är en karta (Map of expansion of Caliphate.svg); används inte. |
 | `jerusalem-intas-637` | 2026-11-26: Enda kandidaten visar Al-Aqsa-moskén (foto 1982, dubbellicens); kopplingen till kapitulationen är otydlig och platsen helig, så den används inte utan bedömning. |
 
-
 ## Asien 637–1521 (#2064 och #2065, 2026-11-26)
 
 20 av 40 händelser fick bild i den här omgången. Följande 20 lämnas utan bild; granskningslistan och valen finns i `data/utkast/bildbatch/asien-5.md`. Det här är sökningens resultat, inte ett påstående att fria bilder inte kan finnas. Flera står som "ingen egen sökning hann göras": Wikimedia nekade upprepat med HTTP 429, och de kan tas om i en senare omgång.
@@ -574,7 +570,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `malacka-grundas` | 2026-11-26: Kandidaterna är portugisiska tennmynt från Malacka (1500-talet) och har ingen koppling till sultanatets grundande; används inte. |
 | `safaviderna-tar-makten-1501` | 2026-11-26: Träffarna är porträtt av Ismail I (Behzad, Altissimo m.fl.) men alla är mindre än 800 px och skulle bli suddiga i kortet; en större bild återstår att söka. |
 | `funjsultanatet-grundas` | 2026-11-26: Sökningen gav inga träffar; ingen egen vidare sökning hann göras. |
-
 
 ## Asien 1526–1853 (#2066 och #2067, 2026-11-26)
 
@@ -608,7 +603,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `andra-slaget-vid-chuanbi` | 2026-11-26: Kandidaterna (Attack and Capture of Chuenpee, Nemesis in Anson's Bay) hör enligt bildtexterna till striderna i januari 1841 och är inte uttryckligen kopplade till det andra slaget; används inte utan säker koppling. |
 | `bab-framtrader-1844` | 2026-11-26: Ingen kandidat i listan; Báb avbildas inte (bilder av Báb behandlas med vördnad inom bahá'í) och ingen sökning gjordes. |
 | `norra-expeditionen-taiping` | 2026-11-26: Enda träffen är ett foto av Chiang Kai-shek vid en grav (fel motiv); används inte. |
-
 
 ## Asien 1856–1950 (#2068 och #2069, 2026-11-26)
 
@@ -646,7 +640,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `operation-uvda` | 2026-11-26: Enda kandidaten (Raising the Ink Flag at Umm Rashrash) har licensflagga och är ett senare, uppsatt foto; används inte. |
 | `operation-yoav` | 2026-11-26: Kandidaten (Beersheba 1948.jpg, Israels statliga presskontor, PD-Israel) är fri enligt israelisk lag men fotot från 1948 kan fortfarande vara upphovsrättsskyddat i USA (URAA); används inte tills en människa bedömt det. |
 
-
 ## Asien 1950–1975 (#2070 och #2071, 2026-11-26)
 
 13 av 40 händelser fick bild i den här omgången. Följande 27 lämnas utan bild; granskningslistan och valen finns i `data/utkast/bildbatch/asien-8.md`. Det här är sökningens resultat, inte ett påstående att fria bilder inte kan finnas. Flera står som "ingen egen sökning hann göras": Wikimedia nekade upprepat med HTTP 429, och de kan tas om i en senare omgång.
@@ -680,7 +673,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `aryabhata-indiens-forsta-satellit` | 2026-11-26: Enda kandidaten (Aryabhata Satellite.jpg) är bara 484 × 381 px; används inte. |
 | `folkmordet-i-kambodja` | 2026-11-26: Enda kandidaten visar skallar från "killing fields" (mänskliga kvarlevor); bilder av kvarlevor avstås. |
 
-
 ## Asien 1978–2021 (#2072 och #2073, 2026-11-26)
 
 13 av 38 händelser fick bild i den här omgången. Följande 25 lämnas utan bild; granskningslistan och valen finns i `data/utkast/bildbatch/asien-9.md`. Det här är sökningens resultat, inte ett påstående att fria bilder inte kan finnas. Flera står som "ingen egen sökning hann göras": Wikimedia nekade upprepat med HTTP 429, och de kan tas om i en senare omgång.
@@ -712,7 +704,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `saddam-hussein-tillfangatas` | 2026-11-26: Enda kandidaten (SaddamSpiderHole.jpg) är 640 × 480 px och blir suddig i kortet; används inte. |
 | `folkomrostning-om-bougainvilles-sjalvstandighet` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `talibanerna-intar-kabul-2021` | 2026-11-26: Enda kandidaten (Crowds in front of Kabul International Airport) har licensflagga; används inte. |
-
 
 ## Amerika 21500 f.Kr.–600 (#2091 och #2094, 2026-11-26)
 
@@ -747,7 +738,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `tainofolk-nar-bahamas` | 2026-11-26: Enda kandidaten ("The merchant vessel", 1884) hör inte till Taínofolkets färder och har licensflagga; används inte. |
 | `wari-riket` | 2026-11-26: Ingen kandidat i listan; sökningen efter Pikillacta gav inga träffar. |
 
-
 ## Amerika 1520–1914 (#2097 och #2100, 2026-11-26)
 
 13 av 40 händelser fick bild i den här omgången. Följande 27 lämnas utan bild; granskningslistan och valen finns i `data/utkast/bildbatch/amerika-2.md`. Det här är sökningens resultat, inte ett påstående att fria bilder inte kan finnas. Flera står som "ingen egen sökning hann göras": Wikimedia nekade upprepat med HTTP 429, och de kan tas om i en senare omgång.
@@ -780,7 +770,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `decena-tragica` | 2026-11-26: Kandidaten (Decena trágica.JPG: 1913 års foto av Osuna) har enligt filsidan licensen GFDL/CC BY-SA 3.0 satt av uppladdaren på ett foto från 1913; licensen är overifierad och bilden används inte. |
 | `slaget-vid-zacatecas-1914` | 2026-11-26: Enda kandidaten (TakingofZacatecas.JPG) är ett verk från 1965 (en senare avbildning, troligen ett modernt konstverk); används inte. |
 | `vandringsduvan-dor-ut` | 2026-11-26: Enda kandidaten (Martha, den sista vandringsduvan, 1912) har licensrisk (PD-US); verktyget flaggade att fotot kanske bara är fritt i USA; används inte utan närmare kontroll. |
-
 
 ## Europa 208000 f.Kr.–3600 f.Kr. (#2074 och #2076, 2026-11-26)
 
@@ -818,7 +807,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `majkopkurganen` | 2026-11-26: Händelsen saknades i den automatiska listan; gäller en gravhög; ingen egen sökning hann göras. |
 | `ggantija` | 2026-11-26: Händelsen saknades i den automatiska listan; sökningen gav inga träffar. |
 
-
 ## Europa 3500 f.Kr.–800 f.Kr. (#2077 och #2078, 2026-11-26)
 
 13 av 40 händelser fick bild i den här omgången. Följande 27 lämnas utan bild; granskningslistan och valen finns i `data/utkast/bildbatch/europa-2.md`. Det här är sökningens resultat, inte ett påstående att fria bilder inte kan finnas. Flera står som "ingen egen sökning hann göras": Wikimedia nekade upprepat med HTTP 429, och de kan tas om i en senare omgång.
@@ -852,7 +840,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `hastutrustningen-fran-eskelhem` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `faltnabbmus-i-aalborg` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `barnsten-och-brons-i-kukuliskiai` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
-
 
 ## Europa 748 f.Kr.–1 (#2079 och #2080, 2026-11-26)
 
@@ -888,7 +875,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `slaget-vid-gindarus` | 2026-11-26: Kandidaterna är kartor; används inte. |
 | `damhjortar-fors-till-britannien` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `gravar-av-estnisk-typ-vid-kroggardsmalmen` | 2026-11-26: Ingen kandidat i listan; gäller gravar; ingen egen sökning hann göras. |
-
 
 ## Europa 1–670 (#2081 och #2082, 2026-11-26)
 
@@ -926,7 +912,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `vesuvius-472` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras (sökningen efter Vesuvius gav bara bokskanningar). |
 | `justinianska-pesten-541` | 2026-11-26: Kandidaterna (Barberinidiptyken och en bild av pestbakterien, 600 × 441 px) hör inte till pestens förlopp eller är för små; pest, bilder avstås tills en människa bedömt dem. |
 | `kairouan-grundas` | 2026-11-26: Enda kandidaten (vy över Kairouan från 1899) är bara 600 × 443 px; används inte. |
-
 
 ## Europa 705–1494 (#2083 och #2084, 2026-11-26)
 
@@ -1064,7 +1049,6 @@ Bilder som först gav HTTP 429 hämtades i Actions (arbetsflödet `bild-ej-hamta
 | `slaget-vid-qadisiyya` | Shahnameh-miniatyr, British Library (PD-Art) |
 
 Avstämning av de 14 ursprungslistorna i [#2342](https://github.com/DasKrokodil/historia-globen/issues/2342): 31 av 32 unika händelser har bild. För `ambryms-kaldera` kvarstår skälet i tillägget för #2113: satellitbilden visar mest moln och en askplym som skymmer kalderan.
-
 
 ## Språk och skrift i Afrika, #2462 (2026-11-30)
 
@@ -1293,7 +1277,6 @@ Sju av sexton händelser fick en bild (`faras-katedralens-malningar`, `duff-nar-
 | `forsta-afrikanska-mastarskapet-i-fotboll` | Bara nutida bilder: en arena 2013 och ett förstadagskuvert från 2019. |
 | `uluru-aterlamnas-1985` | Ett nutida foto av startpunkten för klättringen på Uluru, inte överlämnandet 1985. |
 
-
 ## Amerika och Asien före 1800, nya söksätt (#3225, 2026-12-11)
 
 Tre av sjutton händelser fick en bild (`galoppbanan-i-saratoga-1863`, `tangdynastin-grundas`, `kvinnor-forbjuds-i-kabuki-1629`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
@@ -1315,7 +1298,6 @@ Tre av sjutton händelser fick en bild (`galoppbanan-i-saratoga-1863`, `tangdyna
 | `cricket-vid-cambay-1721` | En tidningssida från Texas 1910 och ett för smalt foto av Bradmans slagträ, fel motiv. |
 | `dream-of-the-red-chamber-1791` | Fel verk: omslaget till en Ming-utgåva av Västra kammaren, inte Drömmar om röda gemak. |
 
-
 ## Asien 1800–2000, nya söksätt (#3226, 2026-12-11)
 
 Fem av elva händelser fick en bild (`kaghaz-e-akhbar-forsta-tidningen-i-iran-1837`, `operan-i-tbilisi-oppnar-1851`, `akinchi-forsta-azerbajdzjanska-tidningen-1875`, `hungersnoden-i-indien-1876`, `alam-ara-har-premiar-1931`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sex nedan fick ingen bild:
@@ -1328,7 +1310,6 @@ Fem av elva händelser fick en bild (`kaghaz-e-akhbar-forsta-tidningen-i-iran-18
 | `gevorgianska-seminariet-oppnar-1874` | Bara ett litet foto (640 px) från 2006 som främst visar en nutida port och ett friluftsaltare, inte seminariet tydligt. |
 | `gula-flodens-oversvamning-1887` | Bara en satellitbild från 2020 av flodens delta (fel plats) och ett foto av översvämningen 1938, en annan händelse. |
 | `forsta-damfotbolls-vm-1991` | Bara en karta över VM-värdländer och ett foto från en kvalmatch 2025 på Rarotonga, fel turnering och plats. |
-
 
 ## Europa före 1500, nya söksätt (#3227, 2026-12-11)
 
@@ -1349,7 +1330,6 @@ Sex av arton händelser fick en bild (`flimsskredet`, `saltstaden-solnitsata`, `
 | `spisstaderna-pantsatts-till-polen` | Bara en modern karta över de pantsatta Spišstäderna. |
 | `agios-nikolaos-tis-stegis` | Fotot visar ärkeängeln Mikaels kyrka i Pedoulas, en annan av Troodos målade kyrkor, inte Agios Nikolaos tis Stegis; den andra filen är en fresk i Asinou. |
 
-
 ## Europa 1500–1899, nya söksätt (#3228, 2026-12-11)
 
 Fyra av tretton händelser fick en bild (`bessemerstal-i-edsken`, `grundlagen-i-tarnovo`, `zetski-dom-oppnar`, `kongobyn-i-tervuren-1897`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De nio nedan fick ingen bild:
@@ -1365,7 +1345,6 @@ Fyra av tretton händelser fick en bild (`bessemerstal-i-edsken`, `grundlagen-i-
 | `forsta-angsagen-i-tunadal` | Bara ett foto från Obbola ångsåg 1904, fel plats och smalare än 600 px. |
 | `gaa-grundas` | Bara gatubilder från Cashel och Kilmallock, inte Hayes’ Hotel i Thurles. |
 | `pasteurs-vaccin-mot-rabies` | Båda porträtten av Joseph Meister är för små (300 och 500 px breda). |
-
 
 ## Europa 1900-talet, del 1, nya söksätt (#3229, 2026-12-11)
 
@@ -1384,7 +1363,6 @@ Tre av fjorton händelser fick en bild (`aktion-t4-1939`, `deportationerna-fran-
 | `llaiko-vima-i-gjirokaster` | En modern karta över walesiska tidningar och en engelskspråkig tidning från 1917, inte Llaiko Vima. |
 | `forsta-hennes-butiken` | Två nutida foton från ett bibliotek i Oslo, fel motiv och plats. |
 | `folkmordskonventionen-1948` | Ett foto från 1886 av en jakt i Eldslandet, fel motiv för konventionen 1948. |
-
 
 ## Europa 1900-talet, del 2 och 2000-talet, nya söksätt (#3230, 2026-12-11)
 
@@ -1405,6 +1383,18 @@ Två av fjorton händelser fick en bild (`nationalparken-belavezjskaja-pusjtja`,
 | `nordmakedonien-blir-kandidatland` | Bara två porträtt av Ukrainas president från 2022, fel land och fel motiv. |
 | `centralradet-for-sinti-och-romer` | Fotot från 1982 visar erkännandet av folkmordet, inte grundandet, och licensen (PD-user) bygger bara på att uppladdarens konto företräder dokumentationscentrumet; vi avstår hellre. |
 
+## Europa förhistoria, nya kandidater (#3120, 2026-12-11)
+
+Fjorton av tjugo händelser fick en bild. Kandidaterna hämtades hemifrån (grenen `inkommande/nya-europa-5`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sex nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `samu-i-vertesszolos` | Båda kandidaterna är fel motiv: en rugbyspelare som heter Samu och ett foto från 1967 från byn As-Samu på Västbanken. |
+| `venus-fran-moravany` | Enda kandidaten har licensmallen {{attribution}} på filsidan, som inte är någon av de tillåtna licenserna; vi avstår hellre. |
+| `gravfaltet-i-zvejnieki` | Enda kandidaten är en rekonstruktion av en grav från sydvästra Sverige på Trelleborgs museum, fel plats. |
+| `bagarna-fran-holmegards-mosse` | Den ena filen visar "ett exempel på en båge av Holmegårdstyp" utan att säga om det är fyndet eller en kopia, den andra en monter i Holmegaard Værk där bågen inte syns tydligt; osäkert motiv. |
+| `palbyggnader-runt-alperna` | Enda kandidaten är en nutida rekonstruktion av en bronsåldersby ute i vattnet i Unteruhldingen, medan händelsens källa säger att husen oftast stod på sank mark vid stranden och inte ute i vattnet; bilden skulle ge fel bild. |
+| `pest-vid-vasiljevskij-kordon` | Bara en karta över Romarriket år 395 och en satellitbild av skogsbränder i Kanada, fel motiv. |
 
 ## Afrika förhistoria till 1200-talet, nya söksätt (#3085, 2026-12-11)
 
@@ -1425,7 +1415,6 @@ Sex av nitton händelser fick en bild (`kyrene-grundas`, `cyprianus-pest`, `anto
 | `mapungubwe-riket` | Bara ett collage av guldföremål från flera riken och en modern symbolgrafik från Kongo. |
 | `slaget-vid-kirina` | Fel plats och händelse: en skylt vid Kurukan Fuga, mötesplatsen för Maliförbundet, inte slagfältet vid Kirina. |
 | `salomoniska-dynastin-tar-makten` | Målningens datering till 1600-talet och PD-licensen vilar bara på uppladdarens uppgift med ett webbforum som källa; bilden ser dessutom hopfogad ut. |
-
 
 ## Afrika 1347–1921, nya söksätt (#3086, 2026-12-11)
 
@@ -1450,7 +1439,6 @@ Två av nitton händelser fick en bild (`anglo-zuluiska-kriget`, `slaget-vid-amb
 | `freden-i-addis-abeba-1896` | Bara nutida foton från Afrikanska unionen 2015 och 2017, inte från freden. |
 | `massakern-vid-monte-arruit` | Filsidan säger att fotot visar resterna efter slaget vid Annual, så platsen Monte Arruit är osäker. |
 | `digerdoden-i-egypten` | Bara ett gatufoto från Kairo omkring 1870, drygt 500 år efter pesten; det visar staden men inte händelsen. |
-
 
 ## Afrika 1944–2011, nya söksätt (#3087, 2026-12-11)
 
@@ -1477,7 +1465,6 @@ En av nitton händelser fick en bild (`slaget-om-alger`). Kandidaterna kom från
 | `mordet-pa-laurent-desire-kabila` | Bara ett officiellt porträtt av Kabila från 1998, där han poserar; det visar inte händelsen. |
 | `jom-kippurkriget` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
 
-
 ## Asien 1806–1871, nya söksätt (#3117, 2026-12-11)
 
 Åtta av tjugo händelser fick en bild (`chor-minor-byggs-i-buchara`, `indian-museum-grundas`, `mayon-begraver-cagsawa-1814`, `ajantagrottorna-1819`, `singaporefordraget-1819`, `dar-ul-funun-grundas`, `mouhot-besoker-angkor`, `schliemann-graver-i-hisarlik`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tolv nedan fick ingen bild:
@@ -1497,6 +1484,28 @@ En av nitton händelser fick en bild (`slaget-om-alger`). Kandidaterna kom från
 | `forsta-teodlingen-pa-ceylon-1867` | Bara ett nutida foto av en teplantage i Sri Lanka där filsidan inte säger att det är Loolecondera. |
 | `afghanistans-forsta-frimarken-1871` | Bara afghanska frimärken från 1965 och 1974, inte de första från 1871. |
 
+## Asien förhistoria till 206 f.Kr., kandidater på disk (#3091, 2026-12-11)
+
+Tre av nitton händelser fick en bild (`den-syriska-elefanten`, `pazyrykgravarna`, `dujiangyan`). Kandidaterna hämtades hemifrån (grenarna `inkommande/kandidater-asien` och `inkommande/kandidater-nya-satt`, som hade samma filer för de här händelserna), och licensen lästes i varje vald filsidas wikitext. De här sexton prövades igen och lämnas:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `baishiya-denisovaner` | Enda kandidaten är ett diagram över genetisk härkomst, inte platsen eller fynden. |
+| `neandertalare` | Bara foton av nutida museimodeller (rekonstruktioner) i Naturhistorisches Museum i Wien; en modell är ett nutida konstverk och ingen avbildning från tiden. |
+| `tam-pa-ling` | En vetenskaplig figur med grottans lagerföljd och ett collage om tafonomi; ingen bild av grottan eller fynden. |
+| `havet-bryter-igenom-vid-berings-sund` | Bara en satellitbild med licensen CC BY-SA 3.0 IGO, som inte är tillåten. |
+| `torka-i-mesopotamien-4-2` | Bara ett diagram med mätdata från Gol-e-Zard-grottan. |
+| `mumierna-i-xiaohe` | Bara två diagram ur en genetisk studie; bilder av kvarlevor avstås. |
+| `bronsalderns-kollaps` | En modern karta och ett fynd från England (Portable Antiquities Scheme) som inte hör till kollapsen. |
+| `mahavira` | Ett nutida foto av en tempelstaty med besökare i bild (okänd skulptör och ålder) och en härledd teckning; ingen säker eller samtida avbildning. |
+| `joniska-upproret` | Bara en karta över Mindre Asien. |
+| `perserkrigen` | Bara en modern karta. |
+| `slaget-vid-lade` | Bara en liten karta. |
+| `belagringen-av-tyros` | Bara en karta. |
+| `nearchos-flotta-fran-indus` | Kandidaten är en bokillustration av en festscen vid ett hov, inte flottan, och licensen ("No restrictions") är ingen tillåten licensmall. |
+| `cuju-bollspel-i-kina` | Ett amulettmynt från Songdynastin (960–1279), mer än tusen år efter händelsen och med okänt upphov. |
+| `qins-enandekrig` | Bara en modern karta. |
+| `chu-han-kriget` | Bara en modern karta. |
 
 ## Asien 1872–1953, nya söksätt (#3118, 2026-12-11)
 
@@ -1520,7 +1529,6 @@ Fem av tjugo händelser fick en bild (`meijikonstitutionen-1889`, `javamannen-hi
 | `slaget-vid-chamdo-1950` | Bara en modern karta och ett foto från Lhasa 1938, inte från Chamdo 1950. |
 | `forsta-allmanna-valet-i-indien` | Valaffischfotot anges som uppladdarens eget verk trots okänd fotograf 1952, och det andra är ett foto från 2017 av en person som poserar. |
 
-
 ## Asien 1958–2022, nya söksätt (#3119, 2026-12-11)
 
 Tio av arton händelser fick en bild (`eichmannrattegangen-1961`, `rahima-banu-sista-fallet-av-variola-major-1975`, `hsinchu-science-park`, `undantagstillstandet-havs`, `olympiska-spelen-i-seoul-1988`, `jordbavningen-i-kobe-1995`, `olympiska-spelen-i-peking-2008`, `jordbavningen-och-tsunamin-i-tohoku-2011`, `kartarpurkorridoren-oppnas-2019`, `oversvamningarna-i-pakistan-2022`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De åtta nedan fick ingen bild:
@@ -1535,3 +1543,20 @@ Tio av arton händelser fick en bild (`eichmannrattegangen-1961`, `rahima-banu-s
 | `skogsrattighetslagen-i-indien` | Bara en paradvagn från 2011 och ett porträtt av en minister, inget som visar lagen. |
 | `indien-forklaras-poliofritt` | Bara gatubilder från Delhi 1954 utan koppling till poliofriheten 2014. |
 | `aktenskap-for-par-av-samma-kon` | Båda kandidaterna är från Pride i London 2016, alltså fel plats. |
+## Amerika förhistoria, omgång 1 av 3 (#3088, 2026-12-11)
+
+Kandidaterna hämtades hemifrån (`inkommande/kandidater-amerika`; samma filer finns i `inkommande/kandidater-nya-satt`). Sju av arton händelser fick bild. De här elva lämnades:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `clovis-kulturen` | Fotot av en Clovisspets på British Museum (Mike Peel) är bra, och filsidan anger CC BY-SA 4.0 i mallen `self`, men verktyget känner inte igen licensen när mallen har en inbäddad mall (attributionsraden), så licensen flaggades. En människa kan godkänna den (filsidan: CC BY-SA 4.0). |
+| `lapa-do-santo-begravningar` | Licensen är museets egen mall `{{MAE-license}}` (CC BY-SA 4.0 enligt mallen), som verktyget inte känner igen. Bilden är en figur ur en vetenskaplig artikel (flygfoto och skelettet efter ett femårigt barn); vi avstår hellre tills en människa har bedömt den. |
+| `kopparkulturen-vid-stora-sjoarna` | Enda kandidaten är ett kopparstick från cirka 1685 av lustparken i Enghien nära Bryssel, fel motiv. |
+| `chinchorro-tatuering` | Den ena kandidaten (ett nutida foto av en rappare) gick inte att hämta och är fel motiv; den andra är en sida om Haidakonst ur en amerikansk rapport från 1888, inte Chinchorrokulturen. |
+| `el-manati-offermossen` | Bara en modern karta över olmekernas kärnområde. |
+| `paso-de-la-amada-bollplan` | Enda kandidaten, en figur av en bollspelare i Walters Art Museum, är bara 160 px bred. |
+| `cascajalblocket` | En nutida teckning som enligt filsidan bara är ”löst” baserad på ett lågupplöst pressfoto av blocket, så den återger inte tecknen säkert. |
+| `trepanation-i-paracaskulturen` | Kandidaterna är samma foto av avlånga skallar som `paracaskulturen` fick (och ett utsnitt av det); ingen trepanation syns. |
+| `el-mirador` | Fotot av pyramiden El Tigre är bara 400 × 300 px. |
+| `dorsetkulturen` | Bara två nutida bilder av ekoregioner på Grönland, inte Dorsetkulturen eller Kinngait. |
+| `saladoider-nar-antillerna` | En nutida schematisk teckning (570 px) av en hällristning på Martinique; filsidan kopplar den inte till saladoiderna. |

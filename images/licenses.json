@@ -2304,6 +2304,21 @@
       }
     },
     {
+      "eventId": "ceidefalten",
+      "eventTitle": "Stenmurarna vid Céide",
+      "file": "images/events/ceidefalten.webp",
+      "kind": "historisk",
+      "credit": "Gunther Tschuch / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-ceidefalten",
+        "title": "Céide Fields 05 – Gunther Tschuch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:C%C3%A9ide_Fields_05.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "celsius-temperaturskala",
       "eventTitle": "Anders Celsius föreslår sin temperaturskala",
       "file": "images/events/celsius-temperaturskala.webp",
@@ -2424,6 +2439,21 @@
       }
     },
     {
+      "eventId": "cheddarmannen",
+      "eventTitle": "Cheddarmannen",
+      "file": "images/events/cheddarmannen.webp",
+      "kind": "historisk",
+      "credit": "Geni / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-cheddarmannen",
+        "title": "Cheddar man skull – Photo by user:geni (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cheddar_man_skull.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "cheopspyramiden",
       "eventTitle": "Cheopspyramiden byggs",
       "file": "images/events/cheopspyramiden.webp",
@@ -2475,6 +2505,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-07"
+      }
+    },
+    {
+      "eventId": "chinchorromumier",
+      "eventTitle": "Chinchorromumierna",
+      "file": "images/events/chinchorromumier.webp",
+      "kind": "historisk",
+      "credit": "Pablo Trincado / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-chinchorromumier",
+        "title": "Momia cultura chinchorro año 3000 AC – Pablo Trincado (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Momia_cultura_chinchorro_a%C3%B1o_3000_AC.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -2847,6 +2892,21 @@
       }
     },
     {
+      "eventId": "den-syriska-elefanten",
+      "eventTitle": "Den syriska elefanten",
+      "file": "images/events/den-syriska-elefanten.webp",
+      "kind": "historisk",
+      "credit": "Nina de Garis Davies (Metropolitan Museum of Art) / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-den-syriska-elefanten",
+        "title": "Syrians Bringing an Elephant and a Bear, Tomb of Rekhmire MET DP161256 – Nina de Garis Davies (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Syrians_Bringing_an_Elephant_and_a_Bear,_Tomb_of_Rekhmire_MET_DP161256.jpg",
+        "license": "CC0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "denisovaner",
       "eventTitle": "Denisovaner, en grupp människor som påvisats genom DNA",
       "file": "images/events/denisovaner.webp",
@@ -2976,6 +3036,21 @@
       }
     },
     {
+      "eventId": "djurristningarna-i-coadalen",
+      "eventTitle": "Djur ristades i Côadalen",
+      "file": "images/events/djurristningarna-i-coadalen.webp",
+      "kind": "historisk",
+      "credit": "Pedro Caetano / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-djurristningarna-i-coadalen",
+        "title": "Look closer (28034103212) – Pedro from Maia (Porto), Portugal (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Look_closer_(28034103212).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "dna-strukturen",
       "eventTitle": "DNA-molekylens dubbelspiral",
       "file": "images/events/dna-strukturen.webp",
@@ -3077,6 +3152,21 @@
         "title": "The Cession of the District of Matavai in the Island of Otaheite to Captain James Wilson for the Use of the Missionaries Sent Thither by that Society in the Ship Duff, 1801 – Francesco Bartolozzi (1727–1815) (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:The_Cession_of_the_District_of_Matavai_in_the_Island_of_Otaheite_to_Captain_James_Wilson_for_the_Use_of_the_Missionaries_Sent_Thither_by_that_Society_in_the_Ship_Duff,_1801.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "dujiangyan",
+      "eventTitle": "Dujiangyan, bevattning som används än i dag",
+      "file": "images/events/dujiangyan.webp",
+      "kind": "historisk",
+      "credit": "xiquinhosilva / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-dujiangyan",
+        "title": "Dujiangyan Scenic Area 36653-Dujiangyan (49067677038) – xiquinhosilva (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Dujiangyan_Scenic_Area_36653-Dujiangyan_(49067677038).jpg",
+        "license": "CC BY 2.0",
         "checked": "2026-12-11"
       }
     },
@@ -3555,6 +3645,21 @@
       }
     },
     {
+      "eventId": "flintgruvorna-i-krzemionki",
+      "eventTitle": "Flintgruvorna i Krzemionki",
+      "file": "images/events/flintgruvorna-i-krzemionki.webp",
+      "kind": "historisk",
+      "credit": "Slawianin / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-flintgruvorna-i-krzemionki",
+        "title": "Rysunek węglem krzemionki – Slawianin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rysunek_w%C4%99glem_krzemionki.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "flintgruvorna-i-spiennes",
       "eventTitle": "Flintgruvorna i Spiennes",
       "file": "images/events/flintgruvorna-i-spiennes.webp",
@@ -3897,6 +4002,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_2010_Spain_with_cup.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "fotsparen-vid-happisburgh",
+      "eventTitle": "Fotspåren vid Happisburgh",
+      "file": "images/events/fotsparen-vid-happisburgh.webp",
+      "kind": "historisk",
+      "credit": "Simon Parfitt, i Ashton m.fl. 2014 (PLoS ONE) / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-fotsparen-vid-happisburgh",
+        "title": "Photographs of Area A at Happisburgh (2) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Photographs_of_Area_A_at_Happisburgh_(2).png",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6918,6 +7038,21 @@
       }
     },
     {
+      "eventId": "koster-hundgravar",
+      "eventTitle": "Amerikas äldsta kända hundgravar",
+      "file": "images/events/koster-hundgravar.webp",
+      "kind": "historisk",
+      "credit": "Arthur Greenberg / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-koster-hundgravar",
+        "title": "College students work with archaeologists at \"Koster dig\" an ancient Indian burial site – Arthur Greenberg, NARA 552495 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:COLLEGE_STUDENTS_WORK_WITH_ARCHAEOLOGISTS_AT_%22KOSTER_DIG%22_AN_ANCIENT_INDIAN_BURIAL_SITE_-_NARA_-_552495.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "kot-diji",
       "eventTitle": "Kot Diji före Indusstäderna",
       "file": "images/events/kot-diji.webp",
@@ -7674,6 +7809,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Los_Millares_Muralla.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "loschbourmannen",
+      "eventTitle": "Loschbourmannen",
+      "file": "images/events/loschbourmannen.webp",
+      "kind": "historisk",
+      "credit": "Ingozwank / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-loschbourmannen",
+        "title": "Loschbur-Mann IMG 4779 – (iz). Ingozwank at de.wikipedia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Loschbur-Mann_IMG_4779.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8454,6 +8604,36 @@
       }
     },
     {
+      "eventId": "monte-alban-grundas",
+      "eventTitle": "Monte Albán grundas",
+      "file": "images/events/monte-alban-grundas.webp",
+      "kind": "historisk",
+      "credit": "Hajor / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-monte-alban-grundas",
+        "title": "Monte Albán archeological site, Oaxaca – Hajor (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Monte_Alb%C3%A1n_archeological_site,_Oaxaca.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "monte-verde",
+      "eventTitle": "Boplatsen Monte Verde i Chile",
+      "file": "images/events/monte-verde.webp",
+      "kind": "historisk",
+      "credit": "Rodolfo Ditzel Lacoa / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-monte-verde",
+        "title": "Monte Verde 3 – Rodolfo Ditzel Lacoa (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Monte_Verde_3.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "montrealprotokollet",
       "eventTitle": "Montrealprotokollet skyddar ozonlagret",
       "file": "images/events/montrealprotokollet.webp",
@@ -8853,6 +9033,21 @@
       }
     },
     {
+      "eventId": "neandertalbarnet-i-engis",
+      "eventTitle": "Neandertalbarnet från Engis",
+      "file": "images/events/neandertalbarnet-i-engis.webp",
+      "kind": "historisk",
+      "credit": "Ur Philippe-Charles Schmerling, Recherches sur les ossemens fossiles…, 1833–1834 / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-neandertalbarnet-i-engis",
+        "title": "Schmerling Planche I – illisible (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Schmerling_Planche_I.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "nederlandarna-till-dejima",
       "eventTitle": "Nederländarna flyttas till Dejima",
       "file": "images/events/nederlandarna-till-dejima.webp",
@@ -9159,6 +9354,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:After_the_capture_of_the_Winter_Palace_26_October_1917.jpg",
         "license": "Public domain",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "olmekerna-san-lorenzo",
+      "eventTitle": "Olmekernas San Lorenzo och kolossalhuvudena",
+      "file": "images/events/olmekerna-san-lorenzo.webp",
+      "kind": "historisk",
+      "credit": "Fotografen namnges inte på filsidan / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-olmekerna-san-lorenzo",
+        "title": "CabezaColosal1 MuseoXalapa v1.1 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:CabezaColosal1_MuseoXalapa_v1.1.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -9624,6 +9834,21 @@
       }
     },
     {
+      "eventId": "paracaskulturen",
+      "eventTitle": "Paracaskulturen och dess textilier",
+      "file": "images/events/paracaskulturen.webp",
+      "kind": "historisk",
+      "credit": "Marcin Tlustochowicz / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-paracaskulturen",
+        "title": "ParacasSkullsIcaMuseum – Marcin Tlustochowicz (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:ParacasSkullsIcaMuseum.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "paradesi-synagogan-i-kochi",
       "eventTitle": "Paradesi-synagogan byggs i Kochi",
       "file": "images/events/paradesi-synagogan-i-kochi.webp",
@@ -9666,6 +9891,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_du_Palais_des_Papes.jpg",
         "license": "CC BY-SA 2.0 FR",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "pazyrykgravarna",
+      "eventTitle": "Pazyrykgravarna i Altaj",
+      "file": "images/events/pazyrykgravarna.webp",
+      "kind": "historisk",
+      "credit": "Ninara / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-pazyrykgravarna",
+        "title": "Pazyryk carpet (10169022503) – Ninara (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pazyryk_carpet_(10169022503).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11694,6 +11934,21 @@
       }
     },
     {
+      "eventId": "pulli-boplatsen",
+      "eventTitle": "Boplatsen i Pulli",
+      "file": "images/events/pulli-boplatsen.webp",
+      "kind": "historisk",
+      "credit": "Oskar.susi / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-pulli-boplatsen",
+        "title": "Pulli kiviaja asulakoht – Oskar.susi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pulli_kiviaja_asulakoht.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "pungvargen-forsvinner-fran-fastlandet",
       "eventTitle": "Pungvargen och pungdjävulen dör ut på fastlandet",
       "file": "images/events/pungvargen-forsvinner-fran-fastlandet.webp",
@@ -12360,6 +12615,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Sankore_Moske_Timboektoe.JPG",
         "license": "CC BY 2.5 NL",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "saqqaqkulturen",
+      "eventTitle": "Saqqaqkulturen på Grönland",
+      "file": "images/events/saqqaqkulturen.webp",
+      "kind": "historisk",
+      "credit": "Christian Pingel, 1843 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-saqqaqkulturen",
+        "title": "Artefact saqqaquien baie Disko 3 – Christian Pingel, 1843 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Artefact_saqqaquien_baie_Disko_3.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14601,6 +14871,21 @@
       }
     },
     {
+      "eventId": "spjuten-fran-schoningen",
+      "eventTitle": "Spjuten från Schöningen",
+      "file": "images/events/spjuten-fran-schoningen.webp",
+      "kind": "historisk",
+      "credit": "P. Pfarr, Niedersächsisches Landesamt für Denkmalpflege / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 DE",
+      "source": {
+        "id": "commons-bild-spjuten-fran-schoningen",
+        "title": "Schöningen Speer VII im Sediment 1997 © P. Pfarr NLD – P. Pfarr NLD (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6ningen_Speer_VII_im_Sediment_1997_%C2%A9_P._Pfarr_NLD.jpg",
+        "license": "CC BY-SA 3.0 DE",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "sputnik",
       "eventTitle": "Sputnik 1, första satelliten",
       "file": "images/events/sputnik.webp",
@@ -14637,6 +14922,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Star_wars_cinema_1977.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "stenraderna-i-carnac",
+      "eventTitle": "Stenraderna i Carnac",
+      "file": "images/events/stenraderna-i-carnac.webp",
+      "kind": "historisk",
+      "credit": "Myrabella / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-stenraderna-i-carnac",
+        "title": "Alignement Menec Carnac – Myrabella (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Alignement_Menec_Carnac.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -15222,6 +15522,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Taung_-_MCN_4141.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "tautavelmanniskan",
+      "eventTitle": "Tautavelmänniskan i Aragogrottan",
+      "file": "images/events/tautavelmanniskan.webp",
+      "kind": "historisk",
+      "credit": "Gerbil / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-tautavelmanniskan",
+        "title": "Caune de l'Arago 012 – Gerbil (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Caune_de_l%27Arago_012.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -16038,6 +16353,21 @@
       }
     },
     {
+      "eventId": "underkaken-fran-mauer",
+      "eventTitle": "Underkäken från Mauer",
+      "file": "images/events/underkaken-fran-mauer.webp",
+      "kind": "historisk",
+      "credit": "Gerbil / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-underkaken-fran-mauer",
+        "title": "Unterkiefer von Mauer (Replika) – Gerbil (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Unterkiefer_von_Mauer_(Replika).JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "ungernrevolten-1956",
       "eventTitle": "Ungernrevolten",
       "file": "images/events/ungernrevolten-1956.webp",
@@ -16314,6 +16644,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Barbegal_aqueduct_01.jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "venus-fran-dolni-vestonice",
+      "eventTitle": "Venus från Dolní Věstonice",
+      "file": "images/events/venus-fran-dolni-vestonice.webp",
+      "kind": "historisk",
+      "credit": "Petr Novák (che) / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-venus-fran-dolni-vestonice",
+        "title": "Vestonicka venuse edit (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vestonicka_venuse_edit.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "venus-fran-willendorf",
+      "eventTitle": "Venus från Willendorf",
+      "file": "images/events/venus-fran-willendorf.webp",
+      "kind": "historisk",
+      "credit": "Matthias Kabel / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-venus-fran-willendorf",
+        "title": "Venus von Willendorf 01 – User:MatthiasKabel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Venus_von_Willendorf_01.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-11"
       }
     },
     {
