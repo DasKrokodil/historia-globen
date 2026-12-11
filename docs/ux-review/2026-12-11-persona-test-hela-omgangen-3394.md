@@ -19,7 +19,7 @@ Datum: 2026-12-11. Del av issue #3394. Förstudie: [docs/forstudier/2026-12-11-a
 ## Observationer om mätningarna
 
 - 15 respektive 19 konsolfel (HTTP 400) i `p11-skeptikern` och `p7-kalle` kommer från en begäran till `challenges.cloudflare.com` (Cloudflares Turnstile) när förslagsformuläret öppnas. Det är en tredjepartsbegäran som avvisas i testmiljön, inte ett fel i sidan. Att formuläret laddar ett externt skript först när det öppnas kan vara värt att nämnas under Om dina uppgifter, men det är en fråga, inte ett fynd.
-- Kollisionskartan över övriga skärmstorlekar (iPhone liggande, Android, iPad liggande, iPad Pro, dator 1280/1366/125 %, projektor, zoom 200 %) körs separat; se [kollisionskarta-fler-storlekar.md](persona-omgang-2026-12-11/kollisionskarta-fler-storlekar.md) om den finns.
+- Kollisionskartan för övriga nio skärmstorlekar (168 lägen) är körd: [kollisionskarta-fler-storlekar.md](persona-omgang-2026-12-11/kollisionskarta-fler-storlekar.md). Ingen horisontell scroll, inga konsolfel, inget utanför skärmen. Den bekräftar U-08 (text under 12 px på alla datorstorlekar), U-14 (paneler täcker tidsreglaget på iPad liggande och Pro) och U-22 (iPhone liggande: ca 11 % fri glob, 2 % i Platt karta).
 
 ## Begränsningar (läs innan du litar på något)
 
