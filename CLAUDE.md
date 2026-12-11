@@ -34,7 +34,7 @@ Full text: [docs/referens/arkitektur-beslut.md](docs/referens/arkitektur-beslut.
 1. **Inget byggsteg.** Vanliga ES-moduler, inga ramverk, ingen bundler, ingen server-backend; `python3 -m http.server` räcker. Enda undantaget är `functions/api/feedback.js` (beslut 2026-10-30).
 2. **Data skild från kod.** Allt innehåll ligger i `data/*.json`; hårdkoda aldrig händelser, texter eller årtal i JS.
 3. **Ett år styr allt.** `Timeline` äger året och skickar `change`; lager och paneler lyssnar och ritar om (även tidsintervallet, de två tidsreglagen och fokusläget för korta krig, se arkitektur-beslut.md).
-4. **Ekvirektangulär rendering.** Allt på klotet ritas först på en ekvirektangulär canvas (4096×2048) som läggs på sfären; klickbara markörer och bågar är 3D-objekt ovanpå. Bryt inte detta (regionvyn #1641 är en skärmbunden tredje ritväg som inte bryter mot det).
+4. **Ekvirektangulär rendering.** Allt på klotet ritas först på en ekvirektangulär canvas (4096×2048) som läggs på sfären; klickbara markörer och bågar är 3D-objekt ovanpå. Grundkartan ritas om när skivan byts (en annan grundkarta, #1420; i dag ritas den en gång, i övrigt oförändrat). Bryt inte detta (regionvyn #1641 är en skärmbunden tredje ritväg som inte bryter mot det).
 5. **Lager som moduler.** Fem lagertyper (punkt, linje, område, bildlager, tur) med samma gränssnitt, `update(state)` och `drawOverlay(ctx, W, H)`, anmälda i `js/layers/registry.js`.
 6. **three.js 0.160.0** från jsDelivr, exakt version. Inga andra externa beroenden utan att fråga.
 

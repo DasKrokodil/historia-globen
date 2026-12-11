@@ -103,6 +103,25 @@ def main():
         check(lagrad == d and d['schema'] == 'historia-globen/terrang-inkommande@1' and d['skivor'][0]['small'] ==
               {'file': 'terrang-x-small.webp', 'width': 80, 'height': 40, 'bytes': 4} and d['skivor'][0]['bytes'] == 10,
               f'manifest: {d}')
+
+    # Höjdläget (#3019): GEBCO_2026 via OPeNDAP. Inget nätverk: bara indexeringen, tolkningen av svaret och skuggningen.
+    check(t.gebco_index([-180, -90, -179.5, -89.5]) == (0, 121, 0, 121), f'cellindex vid hörnet: {t.gebco_index([-180, -90, -179.5, -89.5])}')
+    r0, r1, c0, c1 = t.gebco_index([11.388, 54.748, 15.652, 57.13])
+    check(c0 / 240 - 180 <= 11.388 and c1 / 240 - 180 >= 15.652 and r0 / 240 - 90 <= 54.748 and r1 / 240 - 90 >= 57.13, 'cellerna täcker ramen')
+    svar = 'Dataset {\n}\n---------\nelevation.elevation[2][3]\n[0], -3, 4, 5\n[1], 6, 7, -8\n\nelevation.lat[2]\n1, 2\n'
+    z = t.gebco_parse(svar, 2, 3)
+    check(z.tolist() == [[-3, 4, 5], [6, 7, -8]], f'tolkningen av .ascii: {z}')
+    import numpy as np
+    plan = np.zeros((20, 20))
+    check(abs(t.hillshade(plan, 56.0).max() - t.hillshade(plan, 56.0).min()) < 1e-6 and abs(t.hillshade(plan, 56.0)[5, 5] - 0.7071) < 1e-3, 'platt mark ger sin(45°)')
+    ramp = np.tile(np.arange(20, dtype=float) * 40, (20, 1))   # stiger åt öster: sluttningen vetter åt väst, mot ljuset från nordväst
+    check(t.hillshade(ramp, 56.0)[10, 10] > t.hillshade(plan, 56.0)[10, 10], 'sluttning mot ljuset blir ljusare än platt mark')
+    check(t.hillshade(ramp[:, ::-1], 56.0)[10, 10] < t.hillshade(plan, 56.0)[10, 10], 'sluttning från ljuset blir mörkare än platt mark')
+    check(t.hillshade(np.full((9, 9), -500.0), 56.0).min() == t.hillshade(plan[:9, :9], 56.0).min(), 'havsbotten klipps till 0')
+    ppd, w, h = t.size_for([11.388, 54.748, 15.652, 57.13], t.GEBCO_PPD)
+    check(ppd == 240 and (w, h) == (1023, 572), f'GEBCO: högst källans egen upplösning: {ppd} {w} {h}')
+    check(t.size_for([-3.5, 48.5, 38.8, 75.9], t.GEBCO_PPD)[0] < 240, 'stora ramar begränsas av LONG_SIDE')
+    check(t.size_for([0, 0, 10, 10])[0] == 120.0, 'Natural Earth: högst tre gånger källan (oförändrat)')
     print('terrang-test: ok')
 
 
