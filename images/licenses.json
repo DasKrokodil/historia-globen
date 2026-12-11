@@ -48,6 +48,21 @@
       }
     },
     {
+      "eventId": "adalshandelserna-1931",
+      "eventTitle": "Skotten i Ådalen",
+      "file": "images/events/adalshandelserna-1931.webp",
+      "kind": "historisk",
+      "credit": "Sten Sjöberg (IBL) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-adalshandelserna-1931",
+        "title": "1led0513adalen – Sten Sjöberg/IBL (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1led0513adalen.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "adenakulturen",
       "eventTitle": "Adenakulturen bygger gravhögar",
       "file": "images/events/adenakulturen.webp",
@@ -2364,6 +2379,21 @@
       }
     },
     {
+      "eventId": "bymuseet-i-bukarest",
+      "eventTitle": "Bymuseet i Bukarest öppnar",
+      "file": "images/events/bymuseet-i-bukarest.webp",
+      "kind": "historisk",
+      "credit": "Strainu / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-bymuseet-i-bukarest",
+        "title": "Atelier de olărie din Horezu, Vâlcea – Strainu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Atelier_de_ol%C4%83rie_din_Horezu,_V%C3%A2lcea.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "byodo-in-blir-tempel",
       "eventTitle": "Byōdō-in i Uji blir buddhistiskt tempel",
       "file": "images/events/byodo-in-blir-tempel.webp",
@@ -3966,6 +3996,21 @@
       }
     },
     {
+      "eventId": "evian-konferensen-1938",
+      "eventTitle": "Evian-konferensen",
+      "file": "images/events/evian-konferensen-1938.webp",
+      "kind": "historisk",
+      "credit": "Nick3333333 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-evian-konferensen-1938",
+        "title": "RoyalhotelEvian – Nick3333333 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:RoyalhotelEvian.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "eviansavtalen",
       "eventTitle": "Éviansavtalen: Algeriet blir fritt",
       "file": "images/events/eviansavtalen.webp",
@@ -4525,6 +4570,21 @@
         "id": "commons-bild-forsta-vinter-os-1924",
         "title": "Finland chamonix 1924 – Halme, Yrjö / Otava (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Finland_chamonix_1924.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "forsta-wienskiljedomen",
+      "eventTitle": "Första Wienskiljedomen",
+      "file": "images/events/forsta-wienskiljedomen.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-wienskiljedomen",
+        "title": "First Vienna Award Negotiations – anonymous (ed. Zdeněk Tobolka) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:First_Vienna_Award_Negotiations.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
       }
@@ -6636,6 +6696,21 @@
       }
     },
     {
+      "eventId": "j-stampeln-1938",
+      "eventTitle": "J-stämpeln i tyska judars pass",
+      "file": "images/events/j-stampeln-1938.webp",
+      "kind": "historisk",
+      "credit": "Hans Grunert (Jüdisches Museum der Schweiz) / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-j-stampeln-1938",
+        "title": "J-stamped passport – LGJMS (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:J-stamped_passport.tif",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "jamaica-blir-sjalvstandigt",
       "eventTitle": "Jamaica blir självständigt",
       "file": "images/events/jamaica-blir-sjalvstandigt.webp",
@@ -7680,6 +7755,21 @@
       }
     },
     {
+      "eventId": "kindertransport-1938",
+      "eventTitle": "Kindertransport: judiska barn tas till Storbritannien",
+      "file": "images/events/kindertransport-1938.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf (Bundesarchiv, Bild 183-S69279) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 DE",
+      "source": {
+        "id": "commons-bild-kindertransport-1938",
+        "title": "Bundesarchiv Bild 183-S69279, London, Ankunft jüdische Flüchtlinge (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-S69279,_London,_Ankunft_j%C3%BCdische_Fl%C3%BCchtlinge.jpg",
+        "license": "CC BY-SA 3.0 DE",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "kingitanga-forsta-maorikungen",
       "eventTitle": "Kīngitanga: den förste maorikungen kröns",
       "file": "images/events/kingitanga-forsta-maorikungen.webp",
@@ -7941,6 +8031,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Nieul-autise_champ-durand_07.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "koncentrationslagret-mauthausen",
+      "eventTitle": "Koncentrationslägret Mauthausen",
+      "file": "images/events/koncentrationslagret-mauthausen.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf (Bundesarchiv, Bild 192-269) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 DE",
+      "source": {
+        "id": "commons-bild-koncentrationslagret-mauthausen",
+        "title": "Bundesarchiv Bild 192-269, KZ Mauthausen, Häftlinge im Steinbruch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_192-269,_KZ_Mauthausen,_H%C3%A4ftlinge_im_Steinbruch.jpg",
+        "license": "CC BY-SA 3.0 DE",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -16713,6 +16818,21 @@
       }
     },
     {
+      "eventId": "slovakiska-staten-1939",
+      "eventTitle": "Slovakiska staten",
+      "file": "images/events/slovakiska-staten-1939.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slovakiska-staten-1939",
+        "title": "Slovak military parade in Spišské Podhradie (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Slovak_military_parade_in_Spi%C5%A1sk%C3%A9_Podhradie.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "smittkoppor-sydney-1789",
       "eventTitle": "Smittkoppor drabbar eora-folket vid Sydney",
       "file": "images/events/smittkoppor-sydney-1789.webp",
@@ -17295,6 +17415,21 @@
       }
     },
     {
+      "eventId": "sudetlandet-blir-tyskt-1938",
+      "eventTitle": "Münchenöverenskommelsen: Sudetlandet blir tyskt",
+      "file": "images/events/sudetlandet-blir-tyskt-1938.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf (Bundesarchiv, Bild 183-R69173) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 DE",
+      "source": {
+        "id": "commons-bild-sudetlandet-blir-tyskt-1938",
+        "title": "Munich Agreement Bundesarchiv Bild 183-R69173 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Munich_Agreement_Bundesarchiv_Bild_183-R69173.jpg",
+        "license": "CC BY-SA 3.0 DE",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "suezkanalen-oppnas",
       "eventTitle": "Suezkanalen öppnas",
       "file": "images/events/suezkanalen-oppnas.webp",
@@ -17471,6 +17606,21 @@
         "title": "Sofia Synagogue 11c – Plamen Agov (Пламен Агов) (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Sofia_Synagogue_11c.jpg",
         "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "szent-gyorgyi-och-c-vitaminet",
+      "eventTitle": "Szent-Györgyi och C-vitaminet",
+      "file": "images/events/szent-gyorgyi-och-c-vitaminet.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-szent-gyorgyi-och-c-vitaminet",
+        "title": "Szentgyorgyi Albert es a c vitamin keplete 1937 okt 31 Pesti Naplo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Szentgyorgyi_Albert_es_a_c_vitamin_keplete_1937_okt_31_Pesti_Naplo.jpg",
+        "license": "Public domain",
         "checked": "2026-12-11"
       }
     },
@@ -19388,6 +19538,21 @@
         "title": "Akt Konfederacji Warszawskiej – Unknown Unknown from Warsaw (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Akt_Konfederacji_Warszawskiej.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "warszawas-getto-stangs-1940",
+      "eventTitle": "Warszawas getto stängs av",
+      "file": "images/events/warszawas-getto-stangs-1940.webp",
+      "kind": "historisk",
+      "credit": "Ludwig Knobloch (Bundesarchiv, Bild 101I-134-0791-29A) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 DE",
+      "source": {
+        "id": "commons-bild-warszawas-getto-stangs-1940",
+        "title": "Bundesarchiv Bild 101I-134-0791-29A, Polen, Ghetto Warschau, Ghettomauer – Ludwig Knobloch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-134-0791-29A,_Polen,_Ghetto_Warschau,_Ghettomauer.jpg",
+        "license": "CC BY-SA 3.0 DE",
         "checked": "2026-12-11"
       }
     },
