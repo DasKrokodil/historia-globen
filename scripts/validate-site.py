@@ -205,6 +205,23 @@ def perspective_problems(event, src_ids):
     return found
 
 
+def turning_point_problems(event, src_ids):
+    """Vändpunkt (#465, #2612): varje källa finns i sources.json och står i händelsens sources, så att den räknas under Om uppgifterna."""
+    tp = event.get('turningPoint')
+    if not isinstance(tp, dict):
+        return []
+    found = []
+    where = f"data/events.json ({event.get('id', '?')}, turningPoint)"
+    for s in tp.get('sources') or []:
+        if not isinstance(s, str):
+            continue  # JSON Schema ger ett tydligare formfel.
+        if s not in src_ids:
+            found.append(f"{where}: källan {s} finns inte i sources.json")
+        elif s not in (event.get('sources') or []):
+            found.append(f"{where}: källan {s} saknas i händelsens sources")
+    return found
+
+
 QUOTE_SHORT_MAX = 300  # tecken i original.text för rights short-quote (citaträtten, #566)
 
 
@@ -512,6 +529,8 @@ for e in events['events']:
     for problem in watch_problems(e['id'], e.get('watch'), watch_channel_ids):
         err(problem)
     for problem in perspective_problems(e, src_ids):
+        err(problem)
+    for problem in turning_point_problems(e, src_ids):
         err(problem)
     for s in e.get('sources', []) + (e.get('story') or {}).get('sources', []):
         if s not in src_ids:

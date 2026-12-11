@@ -637,6 +637,7 @@
   "detail.showPlace": "Montrer sur le globe",
   "detail.showPlaceLabel": "{place} : montrer sur le globe",
   "detail.partOf": "Fait partie de :",
+  "detail.turningPoint.title": "Tournant selon la source",
   "detail.myth.title": "Idée fausse courante",
   "detail.myth.claim": "Beaucoup croient :",
   "detail.myth.truth": "Ce que disent les sources :",

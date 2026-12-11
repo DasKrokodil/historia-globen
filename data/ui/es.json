@@ -637,6 +637,7 @@
   "detail.showPlace": "Mostrar en el globo",
   "detail.showPlaceLabel": "{place}: mostrar en el globo",
   "detail.partOf": "Parte de:",
+  "detail.turningPoint.title": "Punto de inflexión según la fuente",
   "detail.myth.title": "Idea errónea frecuente",
   "detail.myth.claim": "Mucha gente cree:",
   "detail.myth.truth": "Lo que dicen las fuentes:",
