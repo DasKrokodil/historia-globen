@@ -2821,6 +2821,7 @@
         "wp-federal-hall",
         "wp-federal-league",
         "wp-federal-republic-of-central-america",
+        "wp-federated-states-of-micronesia",
         "wp-federation-of-australia",
         "wp-fertile-crescent",
         "wp-fespaco",
@@ -3386,6 +3387,7 @@
         "wp-history-of-albania",
         "wp-history-of-alexandria",
         "wp-history-of-algeria",
+        "wp-history-of-andorra",
         "wp-history-of-angola",
         "wp-history-of-antigua-and-barbuda",
         "wp-history-of-argentina",
@@ -3424,6 +3426,7 @@
         "wp-history-of-eritrea",
         "wp-history-of-estonia",
         "wp-history-of-ethiopia",
+        "wp-history-of-federated-states-of-micronesia",
         "wp-history-of-fiji",
         "wp-history-of-finland",
         "wp-history-of-france",
@@ -3448,20 +3451,24 @@
         "wp-history-of-japan",
         "wp-history-of-jews-in-switzerland",
         "wp-history-of-kenya",
+        "wp-history-of-kiribati",
         "wp-history-of-kosovo",
         "wp-history-of-kuwait",
         "wp-history-of-latvia",
         "wp-history-of-liberia",
         "wp-history-of-libya",
+        "wp-history-of-liechtenstein",
         "wp-history-of-lima",
         "wp-history-of-lithuania",
         "wp-history-of-luxembourg",
         "wp-history-of-malaria",
         "wp-history-of-mali",
         "wp-history-of-malta",
+        "wp-history-of-marshall-islands",
         "wp-history-of-mauritania",
         "wp-history-of-mexico",
         "wp-history-of-moldova",
+        "wp-history-of-monaco",
         "wp-history-of-montenegro",
         "wp-history-of-morocco",
         "wp-history-of-nauru",
@@ -3472,6 +3479,7 @@
         "wp-history-of-north-macedonia",
         "wp-history-of-norway",
         "wp-history-of-pakistan-1947",
+        "wp-history-of-palau",
         "wp-history-of-panama",
         "wp-history-of-paper",
         "wp-history-of-papua-new-guinea",
@@ -3482,16 +3490,20 @@
         "wp-history-of-portugal",
         "wp-history-of-riga",
         "wp-history-of-romania",
+        "wp-history-of-russia",
         "wp-history-of-rwanda",
         "wp-history-of-saint-kitts-and-nevis",
         "wp-history-of-saint-lucia",
         "wp-history-of-saint-vincent-and-the-grenadines",
+        "wp-history-of-samoa",
+        "wp-history-of-san-marino",
         "wp-history-of-senegal",
         "wp-history-of-serbia",
         "wp-history-of-skiing",
         "wp-history-of-slovakia",
         "wp-history-of-slovenia",
         "wp-history-of-smallpox",
+        "wp-history-of-solomon-islands",
         "wp-history-of-south-africa",
         "wp-history-of-south-african-wine",
         "wp-history-of-spain",
@@ -3520,10 +3532,12 @@
         "wp-history-of-trinidad-and-tobago",
         "wp-history-of-tuberculosis",
         "wp-history-of-tunisia",
+        "wp-history-of-tuvalu",
         "wp-history-of-uganda",
         "wp-history-of-ukraine",
         "wp-history-of-uruguay",
         "wp-history-of-vanuatu",
+        "wp-history-of-vatican-city",
         "wp-history-of-venezuela",
         "wp-history-of-wine",
         "wp-hittites",
@@ -3967,6 +3981,7 @@
         "wp-kinshasa",
         "wp-kintampo-culture",
         "wp-kiplingcotes-derby",
+        "wp-kiribati",
         "wp-kirikongo",
         "wp-kiruna",
         "wp-kisalian-graves",
@@ -4183,6 +4198,7 @@
         "wp-library-of-ashurbanipal",
         "wp-library-of-pergamum",
         "wp-libya",
+        "wp-liechtenstein",
         "wp-lighthouse-of-alexandria",
         "wp-ligo",
         "wp-lima",
@@ -4332,6 +4348,7 @@
         "wp-marquesas-islands",
         "wp-marrakesh",
         "wp-mars-orbiter-mission",
+        "wp-marshall-islands",
         "wp-martha-passenger-pigeon",
         "wp-martial-law-in-taiwan",
         "wp-martianus-capella",
@@ -5220,6 +5237,7 @@
         "wp-san-juan-earthquake-1944",
         "wp-san-lorenzo-tenochtitlan",
         "wp-san-marcos",
+        "wp-san-marino",
         "wp-san-salvador",
         "wp-sandline-affair",
         "wp-sangkulirang-mangkalihat",
@@ -6020,6 +6038,7 @@
         "wp-toltec",
         "wp-toltec-empire",
         "wp-tomb-of-tutankhamun",
+        "wp-tonga",
         "wp-tongeren",
         "wp-tongnip-sinmun",
         "wp-tonsberg",
@@ -6116,6 +6135,7 @@
         "wp-turkmenistan",
         "wp-turku-cathedral",
         "wp-tushpa",
+        "wp-tuvalu",
         "wp-tuyuhun",
         "wp-tuyuti",
         "wp-twenty-second-dynasty-of-egypt",
@@ -6219,6 +6239,7 @@
         "wp-vasaloppet",
         "wp-vasco-da-gama",
         "wp-vasco-nunez-de-balboa",
+        "wp-vatican-city",
         "wp-vel-dhiv-roundup",
         "wp-velodrome-dhiver",
         "wp-velvet-revolution",
@@ -9213,7 +9234,8 @@
     {
       "license": "Public domain (PD-Fiji)",
       "sourceIds": [
-        "commons-flagga-fiji"
+        "commons-flagga-fiji",
+        "commons-flagga-fiji-kort"
       ]
     },
     {
@@ -9232,6 +9254,12 @@
       "license": "Public domain (PD-Flag-Germany)",
       "sourceIds": [
         "commons-flagga-ddr"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Flag-Liechtenstein)",
+      "sourceIds": [
+        "commons-flagga-liechtenstein"
       ]
     },
     {
@@ -9384,6 +9412,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Marshall Islands)",
+      "sourceIds": [
+        "commons-flagga-marshall-islands"
+      ]
+    },
+    {
       "license": "Public domain (PD-Mauritania, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-mauretanien",
@@ -9475,6 +9509,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-OpenClipart, PD-flag)",
+      "sourceIds": [
+        "commons-flagga-tuvalu-kort"
+      ]
+    },
+    {
       "license": "Public domain (PD-OpenClipart, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-equatorial-guinea"
@@ -9539,6 +9579,12 @@
       "license": "Public domain (PD-SCGGov; Montenegros upphovsrättslag, status antagen enligt filsidan)",
       "sourceIds": [
         "commons-flagga-montenegro"
+      ]
+    },
+    {
+      "license": "Public domain (PD-SanMarino)",
+      "sourceIds": [
+        "commons-flagga-san-marino"
       ]
     },
     {
@@ -9617,6 +9663,12 @@
       "license": "Public domain (PD-Togo)",
       "sourceIds": [
         "commons-flagga-togo"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Tonga, PD-shape, PD-OpenClipart)",
+      "sourceIds": [
+        "commons-flagga-tonga-kort"
       ]
     },
     {
@@ -9745,16 +9797,19 @@
         "commons-flagga-greece",
         "commons-flagga-greece-1822",
         "commons-flagga-gronland",
+        "commons-flagga-kiribati",
         "commons-flagga-kosovo",
         "commons-flagga-lesotho",
         "commons-flagga-nicaragua",
         "commons-flagga-palau",
         "commons-flagga-papua-nya-guinea",
+        "commons-flagga-papua-nya-guinea-kort",
         "commons-flagga-qatar",
         "commons-flagga-salomonoarna",
         "commons-flagga-sierra-leone",
         "commons-flagga-tanzania",
-        "commons-flagga-vanuatu"
+        "commons-flagga-vanuatu",
+        "commons-flagga-vanuatu-kort"
       ]
     },
     {
@@ -9792,6 +9847,18 @@
       "sourceIds": [
         "commons-flagga-honduras",
         "commons-flagga-ivory-coast"
+      ]
+    },
+    {
+      "license": "Public domain (PD-old-100)",
+      "sourceIds": [
+        "commons-flagga-andorra"
+      ]
+    },
+    {
+      "license": "Public domain (PD-retouched-user)",
+      "sourceIds": [
+        "commons-flagga-vatican-city"
       ]
     },
     {
@@ -9837,11 +9904,17 @@
         "commons-flagga-madagascar",
         "commons-flagga-malawi",
         "commons-flagga-mauritius",
+        "commons-flagga-micronesia",
+        "commons-flagga-monaco",
+        "commons-flagga-nauru",
         "commons-flagga-niger",
         "commons-flagga-norge",
+        "commons-flagga-palau-kort",
         "commons-flagga-saint-kitts-and-nevis",
         "commons-flagga-saint-lucia",
         "commons-flagga-saint-vincent",
+        "commons-flagga-salomonoarna-kort",
+        "commons-flagga-samoa",
         "commons-flagga-sao-tome-and-principe",
         "commons-flagga-senegal",
         "commons-flagga-seychelles",
@@ -9885,7 +9958,8 @@
     {
       "license": "Public domain (PD-shape, PD-RU-exempt, PD-flag)",
       "sourceIds": [
-        "commons-flagga-russia"
+        "commons-flagga-russia",
+        "commons-flagga-russia-kort"
       ]
     },
     {

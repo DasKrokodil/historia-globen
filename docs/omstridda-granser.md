@@ -43,12 +43,14 @@ DasKrokodil beslutade 2026-11-29 att kartan följer Cliopatrias linje längs Don
 - **Källor:** [Ukraina, regeringen.se](https://www.regeringen.se/sveriges-regering/utrikesdepartementet/sveriges-forbindelser-med-omvarlden/europa-och-centralasien/ukraina/) och [UD:s uttalande 30 september 2022](https://www.regeringen.se/uttalanden/20222/09/sverige-erkanner-inte-och-kommer-inte-att-erkanna-rysslands-illegala-annekteringar-av-ukrainskt-territorium/) (adressen innehåller "20222", så står den på regeringen.se), kontrollerade 2026-11-06.
 - **Cliopatria:** Krim hör till både Ukraina och Ryska federationen 2014–2023 och bara till Ryssland 2024. Vår `ryska-federationen` ritar därför Krim som ryskt från 2014, och `ukraina` visas utan Krim 2024 (fyndet i kommentaren på #644).
 - **Gjort (2026-11-06):** Krim och Sevastopol ritas som Ukraina 2014–2024 och är borttagna ur Ryska federationen (`DISPUTED` i `tools/riken.py`; området är Ukrainas gräns 2013 minus Ukrainas gräns 2024 i Cliopatria, vilket är exakt halvön). Rutan Om kartan för båda länderna och för nyckelåret 2014 säger att gränsen är omstridd och att kartan följer Sveriges officiella hållning enligt UD (kontrollerad 2026-11-06), och UD:s två sidor står bland källorna. Faktarutornas texter om annekteringen är oförändrade, eftersom de beskriver vad som hände.
+- **Landskortet för Ryssland (2026-12-11):** Rysslands kontur (Natural Earth) innehåller inte Krim och Sevastopol; kortets not säger att Sverige räknar dem som en del av Ukraina, enligt UD (kontrollerad 2026-11-06).
 
 ### 2. Donetsk, Luhansk, Cherson och Zaporizjzja
 - **Sveriges hållning:** samma uttalande som fall 1: regionerna är en del av Ukraina, och annekteringarna saknar folkrättslig giltighet.
 - **Källa:** [UD:s uttalande 30 september 2022](https://www.regeringen.se/uttalanden/20222/09/sverige-erkanner-inte-och-kommer-inte-att-erkanna-rysslands-illegala-annekteringar-av-ukrainskt-territorium/), kontrollerad 2026-11-06.
 - **Cliopatria:** områdena hör till Ukraina 2022–2024. Vår `ukraina` säger redan i sin ruta att de ockuperade områdena visas som en del av Ukraina.
 - **Gjort (2026-11-06):** ingen gränsändring. Rutan Om kartan för Ukraina säger nu att detta stämmer med både Cliopatria och Sveriges hållning, och UD-uttalandet står som källa vid nyckelåret 2022.
+- **Landskortet för Ryssland (2026-12-11):** regionerna ligger i Ukrainas kontur och inte i Rysslands; kortets not säger det, med UD-uttalandet som källa.
 
 ### 3. Västbanken, Östra Jerusalem och Gaza
 - **Sveriges hållning:** Sverige erkände Staten Palestina 30 oktober 2014. UD skriver att EU:s avtal med Israel gäller staten Israel inom 1967 års gränser och inte Västbanken, Östra Jerusalem, Gaza eller Golanhöjderna, att dessa är ockuperade områden, och att EU och Sverige anser att bosättningarna på Västbanken och i Östra Jerusalem strider mot folkrätten.
@@ -78,6 +80,7 @@ DasKrokodil beslutade 2026-11-29 att kartan följer Cliopatrias linje längs Don
 - **Cliopatria:** posten "Russian-occupied territories" (1992–2024) räknas som en del av Ryska federationen (fältet MemberOf). Vår `ryska-federationen` bygger bara på posten "Russian Federation" och tar inte med dem, så kartan visar dem inte som ryska i dag. En punkt i Abchazien (Suchumi) hör inte till någon stat 2013–2024, och en punkt vid Tschinvali hör till Georgien.
 - **Förslag:** när Georgien läggs in ritas Abchazien och Sydossetien som en del av Georgien, med noten "Området kontrolleras inte av Georgiens regering. Sverige stöder Georgiens territoriella integritet, och kartan följer Sveriges officiella hållning enligt UD (kontrollerad …)". Posten "Russian-occupied territories" läggs aldrig till Ryssland.
 - **Gjort (2026-11-06):** Georgien är inlagt (tionde omgången nutida stater, 1918–1921 och från 1992) med Abchazien och Sydossetien ur Natural Earths omstridda områden (`DISPUTED` i `tools/riken.py`), och noten i rutan Om kartan på alla fem språken.
+- **Landskortet för Ryssland (2026-12-11):** Abchazien och Sydossetien ligger i Georgiens kontur och inte i Rysslands; kortets not säger det.
 
 ### 7. Transnistrien
 - **Sveriges hållning:** UD nämner Transnistrien och Gagauzien som regioner i Moldavien (i samband med rysk påverkan), men har ingen uttalad hållning om Transnistriens status på sidan.
@@ -165,6 +168,7 @@ DasKrokodil beslutade 2026-11-29 att kartan följer Cliopatrias linje längs Don
 - **Vad vi ritar:** Japans kontur i `data/platser.json` kommer ur Natural Earth admin 0 (public domain, de facto-linjen). Ett punktprov mot den inlästa konturen (2026-11-28) visar att Kunashir (145,8° Ö, 43,9° N) och Iturup (147,9° Ö, 45,0° N) ligger utanför Japan, och Rishiri (141,2° Ö, 45,2° N) innanför. Cliopatria har inte kontrollerats för området.
 - **Förslag (som för Kashmir och Taiwan, fall 10 och 11):** konturen behålls, och landskortet för Japan har en not om att gränsen mot Ryssland i Kurilerna är omstridd, att kortet visar den linje kartdatan visar (vem som kontrollerar området) och inte vem det tillhör, och att Sverige inte har någon uttalad hållning som vi hittat. Inga händelser läggs på de fyra öarna.
 - **Beslut av DasKrokodil:** 2026-11-28 sa ja till att Japan är med i piloten (fråga 1 i #1267) och till undvikandelistan (fråga 2). Förslaget i den här punkten väntar på hans ok när pull requesten slås ihop.
+- **Landskortet för Ryssland (2026-12-11):** de södra Kurilerna ligger i Rysslands kontur (Kunashir och Iturup innanför, punktprov mot konturen). Kortets not säger att kortet visar den linje kartdatan visar (vem som kontrollerar området) och att Sverige inte har någon uttalad hållning som vi hittat.
 
 ### 16. Dokdo/Takeshima (Liancourt Rocks) (#1267, 2026-11-28)
 - **Sveriges hållning:** ingen uttalad hållning hittad på samma sidor som fall 15 (Tokyo och Seoul inräknade). Utrikesdeklarationen 2026 nämner inte klipporna.

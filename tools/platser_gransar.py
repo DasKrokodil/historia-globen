@@ -14,6 +14,7 @@ perliedman/svenska-landskap (Lantmäteriets Distriktsindelning, CC0), fastlåst 
 nedladdad kopia kan ges med --landskap=<fil>. Landskapet klipps mot Natural Earth 1:10m (data/land-10m.json, public domain),
 förenklas till LANDSKAP_FORENKLA grader och avrundas till tre decimaler; delar mindre än LANDSKAP_MIN_DEL grader² tas bort.
 Kör bara de platser som anges med --plats=<id>[,<id>] (annars alla); övriga platser rörs inte. Kräver shapely, som de andra verktygen.
+Ett land som saknas i 50m-filen (Tuvalu) läses i stället ur 1:10m i samma paket.
 Ringar som korsar datumlinjen (±180°, till exempel Ryssland och Fiji) delas vid 180° med nya sömpunkter, så att varje delring ligger
 på ena sidan och ingen ring har ett hopp större än 180° i längdgrad (#1268). Delningen är data: schemat är oförändrat, och
 js/place-geo.js och scripts/validate-site.py skyddar ändå mot en ring som hoppar.
@@ -26,6 +27,8 @@ import contextlib, io, json, math, re, sys, urllib.request
 from pathlib import Path
 
 URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json'
+# Reserv: ett land som saknas i 50m-filen (hittills bara Tuvalu, ISO 798) läses ur samma paket i 1:10m. Ingen ny datakälla.
+URL_10M = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-10m.json'
 # Län och delstater (boundary.admin1 = adm1_code): Natural Earth 1:10m admin 1, version 5.1.2, public domain.
 # Skåne finns bara i 1:10m. Koordinaterna avrundas till tre decimaler (cirka 100 m).
 ADMIN1_URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson'
@@ -447,7 +450,7 @@ def own_country(countries, place):
     """Landets post i world-atlas för platsen: landet med id boundary.ne, eller för ett län (boundary.admin1) det land som rymmer
     flest av gränsens punkter. Ger None om inget land rymmer en enda av dem."""
     if 'ne' in place['boundary']:
-        return next(g for g, _ in countries if country_matches(g, place['boundary']['ne']))
+        return next((g for g, _ in countries if country_matches(g, place['boundary']['ne'])), None)   # None: landet saknas i 50m (Tuvalu)
     pts = [p for poly in place['boundary']['geometry']['coordinates'] for p in poly[0]]
     best, most = None, 0
     for g, rings in countries:
@@ -542,7 +545,13 @@ def main():
                         admin1 = json.load(r)
             b['geometry'] = admin1_geometry(admin1, b['admin1'])
         else:
-            b['geometry'] = geometry(topo, plats_arcs, b['ne'], b.get('exclude', []))
+            try:
+                b['geometry'] = geometry(topo, plats_arcs, b['ne'], b.get('exclude', []))
+            except StopIteration:   # landet finns inte i 50m (Tuvalu): samma land ur 1:10m
+                with urllib.request.urlopen(URL_10M, timeout=120) as r:
+                    topo10 = json.load(r)
+                b['geometry'] = geometry(topo10, decode(topo10), b['ne'], b.get('exclude', []))
+                print(f"  (1:10m: {place['id']} saknas i 50m)")
         n = sum(len(p[0]) for p in b['geometry']['coordinates'])
         print(f"{place['id']}: {len(b['geometry']['coordinates'])} polygoner, {n} punkter")
         b['neighbourKm'] = NEIGHBOUR_KM
