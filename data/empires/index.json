@@ -1087,7 +1087,8 @@
     ],
     "review": "source-checked"
    },
-   "symbol": "eagle-standard"
+   "symbol": "eagle-standard",
+   "capitalUnknown": {"cities": [{"sv": "Babylon", "en": "Babylon", "de": "Babylon", "es": "Babilonia", "fr": "Babylone"}, {"sv": "Pasargad", "en": "Pasargadae", "de": "Pasargadae", "es": "Pasargada", "fr": "Pasargades"}, {"sv": "Ekbatana", "en": "Ecbatana", "de": "Ekbatana", "es": "Ecbatana", "fr": "Ecbatane"}, {"sv": "Susa", "en": "Susa", "de": "Susa", "es": "Susa", "fr": "Suse"}, {"sv": "Persepolis", "en": "Persepolis", "de": "Persepolis", "es": "Persépolis", "fr": "Persépolis"}], "sources": ["wp-achaemenid-empire", "wd-achaemenid-empire", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "alexanders-rike",
@@ -4388,7 +4389,8 @@
     ],
     "review": "two-sources"
    },
-   "symbol": "archer"
+   "symbol": "archer",
+   "capitalUnknown": {"cities": [{"sv": "Ktesifon", "en": "Ctesiphon", "de": "Seleukia-Ktesiphon", "es": "Ctesifonte", "fr": "Ctésiphon"}, {"sv": "Ekbatana", "en": "Ecbatana", "de": "Ekbatana", "es": "Ecbatana", "fr": "Ecbatane"}, {"sv": "Hecatompylos", "en": "Hecatompylos", "de": "Schahr-e Qumis", "es": "Hecatompylos", "fr": "Shahr-e Qumis"}, {"sv": "Susa", "en": "Susa", "de": "Susa", "es": "Susa", "fr": "Suse"}, {"sv": "Nisa", "en": "Nisa", "de": "Nisa", "es": "Nisa", "fr": "Nisa"}, {"sv": "Asaak", "en": "Asaak", "de": "Asaak", "es": "Asaak", "fr": "Asaak"}, {"sv": "Rayy", "en": "Ray", "de": "Ray", "es": "Rayy", "fr": "Ray"}], "sources": ["wp-parthian-empire", "wd-q1986139", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sasanidriket",
@@ -43744,7 +43746,8 @@
      "wd-strathclyde"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Dumbarton", "en": "Dumbarton", "de": "Dumbarton", "es": "Dumbarton", "fr": "Dumbarton"}, {"sv": "Govan", "en": "Govan", "de": "Govan", "es": "Govan", "fr": "Govan"}], "sources": ["wp-kingdom-of-strathclyde", "wd-strathclyde", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "jamtland",
@@ -45181,7 +45184,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Kunduz", "en": "Kunduz", "de": "Kundus", "es": "Kunduz", "fr": "Kondôz"}, {"sv": "Balkh", "en": "Balkh", "de": "Balch", "es": "Balj", "fr": "Balkh"}], "sources": ["wp-hephthalites", "wd-q26576", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sodra-qidynastin",
@@ -45375,7 +45379,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Gaochang", "en": "Gaochang", "de": "Kocho", "es": "Ruinas de Gaochang", "fr": "Gaochang"}, {"sv": "Beiting", "en": "Beiting", "de": "Beiting", "es": "Beiting", "fr": "Beiting"}], "sources": ["wp-qocho", "wd-q2662180", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "tulunider",
@@ -45537,7 +45542,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Chimgi-Tura", "en": "Chimgi-Tura", "de": "Tschingi-Tura", "es": "Chimgi-Tura", "fr": "Chimgi-Tura"}, {"sv": "Qashliq", "en": "Isker", "de": "Qashliq", "es": "Qashliq", "fr": "Qashliq"}], "sources": ["wp-khanate-of-sibir", "wd-q190513", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "rashtrakutariket",
@@ -45750,7 +45756,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Volodymyr", "en": "Volodymyr", "de": "Wolodymyr", "es": "Volodímir", "fr": "Volodymyr"}, {"sv": "Halytj", "en": "Halych", "de": "Halytsch", "es": "Halych", "fr": "Halytch"}], "sources": ["wp-kingdom-of-galicia-volhynia", "wd-q239502", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kungariket-nobatia",
@@ -46016,7 +46023,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Ujjain", "en": "Ujjain", "de": "Ujjain", "es": "Ujjain", "fr": "Ujjain"}, {"sv": "Kannauj", "en": "Kannauj", "de": "Kannauj", "es": "Kannauj", "fr": "Kânnauj"}], "sources": ["wp-pratihara-dynasty", "wd-q5324", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kara-khanid",
@@ -46522,7 +46530,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Paithan", "en": "Paithan", "de": "Paithan", "es": "Paithan", "fr": "Paithan"}, {"sv": "Amaravathi", "en": "Amaravathi", "de": "Amaravati", "es": "Amarāvatī", "fr": "Amaravati"}, {"sv": "Pauni", "en": "Pauni", "de": "Pauni", "es": "Pauni", "fr": "Pauni"}, {"sv": "Junnar", "en": "Junnar", "de": "Junnar", "es": "Junnar", "fr": "Junnar"}], "sources": ["wp-satavahana-dynasty", "wd-q5257", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kush",
@@ -46552,7 +46561,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Kerma", "en": "Kerma", "de": "Kerma", "es": "Kerma", "fr": "Kerma"}, {"sv": "Napata", "en": "Napata", "de": "Napata", "es": "Napata", "fr": "Napata"}, {"sv": "Meroë", "en": "Meroë", "de": "Meroe", "es": "Meroe", "fr": "Méroé"}], "sources": ["wp-kingdom-of-kush", "wd-q241790", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "ptolemaiska-riket",
@@ -46738,7 +46748,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Ujjain", "en": "Ujjain", "de": "Ujjain", "es": "Ujjain", "fr": "Ujjain"}, {"sv": "Bharuch", "en": "Bharuch", "de": "Bharuch", "es": "Bharuch", "fr": "Bharuch"}, {"sv": "Minnagara", "en": "Minnagara", "de": "Minnagara", "es": "Minnagara", "fr": "Minnagara"}], "sources": ["wp-western-satraps", "wd-western-satraps", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "zhoudynastin",
@@ -47119,7 +47130,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Balkh", "en": "Balkh", "de": "Balch", "es": "Balj", "fr": "Balkh"}, {"sv": "Ai Khanoum", "en": "Ai-Khanoum", "de": "Ai Chanum", "es": "Alejandría de Oxiana", "fr": "Aï Khanoum"}], "sources": ["wp-greco-bactrian-kingdom", "wd-greco-bactrian-kingdom", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "shangdynastin",
@@ -47260,7 +47272,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Volubilis", "en": "Volubilis", "de": "Volubilis", "es": "Volubilis", "fr": "Oualili"}, {"sv": "Cherchell", "en": "Cherchell", "de": "Cherchell", "es": "Cherchell", "fr": "Cherchell"}], "sources": ["wp-mauretania", "wd-mauretania", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sultanatet-ifat",
@@ -47855,7 +47868,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Pazhayarai", "en": "Pazhayarai", "de": "Pazhayarai", "es": "Pazhayarai", "fr": "Pazhayarai"}, {"sv": "Thanjavur", "en": "Thanjavur", "de": "Thanjavur", "es": "Thanjavur", "fr": "Tanjavûr"}, {"sv": "Gangaikonda Cholapuram", "en": "Gangaikonda Cholapuram", "de": "Gangaikonda Cholapuram", "es": "Templo Gangaikondacholisvaram", "fr": "Gangaikondacholapuram"}], "sources": ["wp-chola-empire", "wd-q6806806", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kamarupariket",
@@ -47900,7 +47914,8 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Pragjyotishpura", "en": "Pragjyotishpura", "de": "Pragjyotishpura", "es": "Pragjyotishpura", "fr": "Pragjyotishpura"}, {"sv": "Haruppeswara (Tezpur)", "en": "Haruppeswara (Tezpur)", "de": "Haruppeswara (Tezpur)", "es": "Haruppeswara (Tezpur)", "fr": "Haruppeswara (Tezpur)"}, {"sv": "Durjaya", "en": "Durjaya", "de": "Durjaya", "es": "Durjaya", "fr": "Durjaya"}], "sources": ["wp-kamarupa", "wd-kamarupa", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "vijayanagar",
@@ -48207,7 +48222,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Nashik", "en": "Nashik", "de": "Nashik", "es": "Nashik", "fr": "Nasik"}, {"sv": "Ahmednagar", "en": "Ahilyanagar", "de": "Ahmednagar", "es": "Ahmednagar", "fr": "Ahmadnagar"}, {"sv": "Devagiri", "en": "Devagiri", "de": "Devagiri", "es": "Devagiri", "fr": "Devagiri"}], "sources": ["wp-seuna-dynasty", "wd-seuna-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "mamlukdynastin-i-delhi",
@@ -49536,7 +49552,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Sasaram", "en": "Sasaram", "de": "Sasaram", "es": "Sasaram", "fr": "Sasaram"}, {"sv": "Delhi", "en": "Delhi", "de": "Delhi", "es": "Delhi", "fr": "Delhi"}], "sources": ["wp-en-sur-empire", "wd-q373650", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "bijapursultanatet",
@@ -52016,7 +52033,8 @@
      "wd-hittites"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Hattusa", "en": "Hattusa", "de": "Hattuša", "es": "Hattusa", "fr": "Hattusa"}, {"sv": "Šamuḫa", "en": "Šamuḫa", "de": "Šamuḫa", "es": "Šamuḫa", "fr": "Šamuḫa"}, {"sv": "Tarḫuntašša", "en": "Tarḫuntašša", "de": "Tarhuntašša", "es": "Tarhuntassa", "fr": "Tarhuntassa"}], "sources": ["wp-hittites", "wd-hittites", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "xianbei",
@@ -52150,7 +52168,8 @@
      "wd-indo-scythians"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Ujjain", "en": "Ujjain", "de": "Ujjain", "es": "Ujjain", "fr": "Ujjain"}, {"sv": "Mathura", "en": "Mathura", "de": "Mathura", "es": "Mathura", "fr": "Mathura"}, {"sv": "Taxila", "en": "Taxila", "de": "Taxila", "es": "Taxila", "fr": "Taxila"}], "sources": ["wp-indo-scythian-kingdom", "wd-indo-scythians", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "avarkhanatet",
@@ -52473,7 +52492,8 @@
      "wd-kingdom-of-asturias"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Cangas de Onís", "en": "Cangues d'Onís", "de": "Cangas de Onís", "es": "Cangas de Onís", "fr": "Cangas de Onís"}, {"sv": "San Martín del Rey Aurelio", "en": "Samartín del Rei Aurelio", "de": "San Martín del Rey Aurelio", "es": "San Martín del Rey Aurelio", "fr": "San Martín del Rey Aurelio"}, {"sv": "Pravia", "en": "Pravia", "de": "Pravia", "es": "Pravia", "fr": "Pravia"}, {"sv": "Oviedo", "en": "Oviedo", "de": "Oviedo", "es": "Oviedo", "fr": "Oviedo"}], "sources": ["wp-kingdom-of-asturias", "wd-kingdom-of-asturias", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "bosporanska-riket",
@@ -52890,7 +52910,8 @@
      "wp-kingdom-of-hadhramaut"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Shabwa", "en": "Shabwa", "de": "Schabwat", "es": "Shabwa", "fr": "Chabwa"}, {"sv": "Shibam", "en": "Shibam", "de": "Schibam", "es": "Shibam", "fr": "Chibam"}], "sources": ["wp-kingdom-of-hadhramaut", "wd-kingdom-of-hadhramaut", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "anuradhapurska-kungariket",
@@ -53249,7 +53270,8 @@
      "wd-principality-of-hungary"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Esztergom", "en": "Esztergom", "de": "Esztergom", "es": "Esztergom", "fr": "Esztergom"}, {"sv": "Székesfehérvár", "en": "Székesfehérvár", "de": "Székesfehérvár", "es": "Székesfehérvár", "fr": "Székesfehérvár"}], "sources": ["wp-principality-of-hungary", "wd-principality-of-hungary", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kungariket-arles",
@@ -53481,7 +53503,8 @@
      "wd-indo-greek-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Taxila (Sirkap)", "en": "Taxila (Sirkap)", "de": "Taxila (Sirkap)", "es": "Taxila (Sirkap)", "fr": "Taxila (Sirkap)"}, {"sv": "Sagala", "en": "Sagala", "de": "Sangala", "es": "Sagala", "fr": "Sagala"}], "sources": ["wp-indo-greek-kingdom", "wd-indo-greek-kingdom", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kidariterna",
@@ -53681,7 +53704,8 @@
      "wp-de-albania-kaukasus"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Kabalak (Qabala)", "en": "Kabalak (Qabala)", "de": "Kabalak (Qabala)", "es": "Kabalak (Qabala)", "fr": "Kabalak (Qabala)"}, {"sv": "Partaw (Barda)", "en": "Partaw (Barda)", "de": "Partaw (Barda)", "es": "Partaw (Barda)", "fr": "Partaw (Barda)"}], "sources": ["wp-caucasian-albania", "wd-caucasian-albania", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "atropatene",
@@ -53868,7 +53892,8 @@
      "wd-kingdom-of-iberia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Armazi", "en": "Armazi", "de": "Armazi", "es": "Armazi", "fr": "Armazi"}, {"sv": "Mtscheta", "en": "Mtskheta", "de": "Mzcheta", "es": "Mtsjeta", "fr": "Mtskheta"}, {"sv": "Tbilisi", "en": "Tbilisi", "de": "Tiflis", "es": "Tiflis", "fr": "Tbilissi"}], "sources": ["wp-kingdom-of-iberia", "wd-kingdom-of-iberia", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "grekiska-stadsstater",
@@ -53957,7 +53982,8 @@
      "wd-minyue"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Dongye (Fuzhou)", "en": "Dongye (Fuzhou)", "de": "Dongye (Fuzhou)", "es": "Dongye (Fuzhou)", "fr": "Dongye (Fuzhou)"}, {"sv": "Minwangcheng (Wuyishan)", "en": "Minwangcheng (Wuyishan)", "de": "Minwangcheng (Wuyishan)", "es": "Minwangcheng (Wuyishan)", "fr": "Minwangcheng (Wuyishan)"}], "sources": ["wp-minyue", "wd-minyue", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "saba",
@@ -54002,7 +54028,8 @@
      "wp-sheba"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Marib", "en": "Marib", "de": "Ma'rib", "es": "Ma'rib", "fr": "Marib"}, {"sv": "Sanaa", "en": "Sanaa", "de": "Sanaa", "es": "Saná", "fr": "Sanaa"}], "sources": ["wp-sheba", "wd-sheba", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "senare-yan",
@@ -54138,7 +54165,8 @@
      "wd-ji-beijing"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Ji", "en": "Ji", "de": "Ji", "es": "Ji", "fr": "Ji"}, {"sv": "Xiadu", "en": "Xiadu", "de": "Xiadu", "es": "Xiadu", "fr": "Xiadu"}], "sources": ["wp-yan-state", "wd-yan-state", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "nabatea",
@@ -54344,7 +54372,8 @@
      "wd-twenty-third-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Thebe", "en": "Thebes", "de": "Theben", "es": "Tebas", "fr": "Thèbes"}, {"sv": "Herakleopolis", "en": "Herakleopolis Magna", "de": "Herakleopolis Magna", "es": "Heracleópolis Magna", "fr": "Héracléopolis Magna"}], "sources": ["wp-twenty-third-dynasty-of-egypt", "wd-twenty-third-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "olmeker",
@@ -54736,7 +54765,8 @@
      "wd-antigonid-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Antigonia", "en": "Antigonia", "de": "Antigonia", "es": "Antigonia", "fr": "Antigonie (Syrie)"}, {"sv": "Demetrias", "en": "Demetrias", "de": "Demetrias", "es": "Demetríade", "fr": "Démétrias"}, {"sv": "Pella", "en": "Pella", "de": "Pella", "es": "Pela", "fr": "Pella"}], "sources": ["wp-antigonid-dynasty", "wd-antigonid-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "fenicien",
@@ -55194,7 +55224,8 @@
      "wd-chera-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Vanchi (Karur)", "en": "Vanchi (Karur)", "de": "Vanchi (Karur)", "es": "Vanchi (Karur)", "fr": "Vanchi (Karur)"}, {"sv": "Muchiri (Muziris)", "en": "Muchiri (Muziris)", "de": "Muchiri (Muziris)", "es": "Muchiri (Muziris)", "fr": "Muchiri (Muziris)"}, {"sv": "Thondi", "en": "Thondi", "de": "Thondi", "es": "Thondi", "fr": "Thondi"}], "sources": ["wp-chera-dynasty", "wd-chera-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "jin-korea",
@@ -55382,7 +55413,8 @@
      "wp-zhengzhou"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Zheng", "en": "Zheng", "de": "Zheng", "es": "Zheng", "fr": "Zheng"}, {"sv": "Xinzheng", "en": "Xinzheng", "de": "Xinzheng", "es": "Xinzheng", "fr": "Xinzheng"}], "sources": ["wp-zheng-state", "wd-zheng-state", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sodra-yan",
@@ -55569,7 +55601,8 @@
      "wd-carcathiocerta"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Karkathiokerta", "en": "Karkathiokerta", "de": "Karkathiokerta", "es": "Karkathiokerta", "fr": "Karkathiokerta"}, {"sv": "Arsamosata", "en": "Arsamosata", "de": "Arsamosata", "es": "Arsamosata", "fr": "Arsamosate"}], "sources": ["wp-kingdom-of-sophene", "wd-kingdom-of-sophene", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "thrakiska-kungariket",
@@ -55907,7 +55940,8 @@
      "wd-kannauj"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Ahichatra", "en": "Ahichatra", "de": "Ahichatra", "es": "Ajichatra", "fr": "Ahicchatrâ"}, {"sv": "Kampilya", "en": "Kampilya", "de": "Kampilya", "es": "Kampilya", "fr": "Kampilya"}], "sources": ["wp-panchala", "wd-panchala", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "wang-mangs-interregnum",
@@ -56200,7 +56234,8 @@
      "wp-vidisha"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Pataliputra", "en": "Pataliputra", "de": "Pataliputra", "es": "Pataliputra", "fr": "Pataliputra"}, {"sv": "Besnagara (Vidisha)", "en": "Besnagara (Vidisha)", "de": "Besnagara (Vidisha)", "es": "Besnagara (Vidisha)", "fr": "Besnagara (Vidisha)"}], "sources": ["wp-kanva-dynasty", "wd-kanva-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "indo-partiska-riket",
@@ -56646,7 +56681,8 @@
      "wp-pataliputra"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Rajagriha (Rajgir)", "en": "Rajagriha (Rajgir)", "de": "Rajagriha (Rajgir)", "es": "Rajagriha (Rajgir)", "fr": "Rajagriha (Rajgir)"}, {"sv": "Pataliputra", "en": "Pataliputra", "de": "Pataliputra", "es": "Pataliputra", "fr": "Pataliputra"}], "sources": ["wp-haryanka-dynasty", "wd-haryanka-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "lazica",
@@ -56983,7 +57019,8 @@
      "wp-rhizon"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Rhizon", "en": "Rhizon", "de": "Rhizon", "es": "Rhizon", "fr": "Rhizon"}, {"sv": "Skodra", "en": "Skodra", "de": "Skodra", "es": "Skodra", "fr": "Skodra"}], "sources": ["wp-illyrian-kingdom", "wd-illyrian-kingdom", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sumer",
@@ -57394,7 +57431,8 @@
      "wd-jin-chinese-state"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Tang", "en": "Tang", "de": "Tang", "es": "Tang", "fr": "Tang"}, {"sv": "Quwo", "en": "Quwo", "de": "Quwo", "es": "Quwo", "fr": "Quwo"}, {"sv": "Jiang", "en": "Jiang", "de": "Jiang", "es": "Jiang", "fr": "Jiang"}, {"sv": "Xintian", "en": "Xintian", "de": "Xintian", "es": "Xintian", "fr": "Xintian"}], "sources": ["wp-jin-chinese-state", "wd-jin-chinese-state", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "staten-wu",
@@ -57673,7 +57711,8 @@
      "wd-twenty-second-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Bubastis", "en": "Bubastis", "de": "Bubastis", "es": "Bubastis", "fr": "Tell Basta"}, {"sv": "Tanis", "en": "Tanis", "de": "Tanis", "es": "Tanis", "fr": "Tanis"}], "sources": ["wp-twenty-second-dynasty-of-egypt", "wd-twenty-second-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "odrysiska-riket",
@@ -57761,7 +57800,8 @@
      "wd-early-dynastic-period-egypt"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Thinis", "en": "Thinis", "de": "Thinis", "es": "Tinis", "fr": "Thinis"}, {"sv": "Memfis", "en": "Memphis", "de": "Memphis", "es": "Menfis", "fr": "Memphis"}], "sources": ["wp-early-dynastic-period-of-egypt", "wd-early-dynastic-period-egypt", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "akkadiska-riket",
@@ -58265,7 +58305,8 @@
      "wd-talpur-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Hyderabad", "en": "Hyderabad", "de": "Hyderabad", "es": "Hyderabad", "fr": "Hyderâbâd"}, {"sv": "Khairpur", "en": "Khairpur", "de": "Khairpur", "es": "Khairpur", "fr": "Khayrpur"}, {"sv": "Mirpur Khas", "en": "Mirpur Khas", "de": "Mirpur Khas", "es": "Mirpur Khas", "fr": "Mirpur Khas"}], "sources": ["wp-talpur-dynasty", "wd-talpur-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "ukrainska-folkrepubliken",
@@ -60497,7 +60538,8 @@
      "wd-volga-bulgaria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Bolghar", "en": "Bolghar", "de": "Bolghar", "es": "Bolghar", "fr": "Bolghar"}, {"sv": "Bilär", "en": "Bilär", "de": "Bilär", "es": "Bilär", "fr": "Bilär"}], "sources": ["wp-volga-bulgaria", "wd-volga-bulgaria", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "zengiddynastin",
@@ -60589,7 +60631,8 @@
      "wd-paramara-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Dhar", "en": "Dhar", "de": "Dhar", "es": "Dhar", "fr": "Dhâr"}, {"sv": "Māndu", "en": "Mandu", "de": "Mandu", "es": "Mandu", "fr": "Mândû"}], "sources": ["wp-paramara-dynasty", "wd-paramara-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "liangdynastin",
@@ -60816,7 +60859,8 @@
      "wp-puri-city"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Kalinganagara", "en": "Kalinganagara", "de": "Kalinganagara", "es": "Kalinganagara", "fr": "Kalinganagara"}, {"sv": "Dantapura", "en": "Dantapura", "de": "Dantapura", "es": "Dantapura", "fr": "Dantapura"}, {"sv": "Kataka (Cuttack)", "en": "Kataka (Cuttack)", "de": "Kataka (Cuttack)", "es": "Kataka (Cuttack)", "fr": "Kataka (Cuttack)"}, {"sv": "Paralākhemundi", "en": "Paralakhemundi", "de": "Paralakhemundi", "es": "Paralakhemundi", "fr": "Paralakhemundi"}], "sources": ["wp-eastern-ganga-dynasty", "wd-eastern-ganga-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "maitrakadynastin",
@@ -60962,7 +61006,8 @@
      "wp-sambor-prei-kuk"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Shrestapura", "en": "Shrestapura", "de": "Shrestapura", "es": "Shrestapura", "fr": "Shrestapura"}, {"sv": "Isanapura", "en": "Isanapura", "de": "Isanapura", "es": "Isanapura", "fr": "Isanapura"}, {"sv": "Sambhupura", "en": "Sambhupura", "de": "Sambhupura", "es": "Sambhupura", "fr": "Sambhupura"}], "sources": ["wp-chenla", "wd-chenla", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "senadynastin",
@@ -61009,7 +61054,8 @@
      "wp-nabadwip"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Gauda (Lakhnauti)", "en": "Gauda (Lakhnauti)", "de": "Gauda (Lakhnauti)", "es": "Gauda (Lakhnauti)", "fr": "Gauda (Lakhnauti)"}, {"sv": "Bikrampur", "en": "Bikrampur", "de": "Bikrampur", "es": "Bikrampur", "fr": "Bikrampur"}, {"sv": "Nabadwip", "en": "Nabadwip", "de": "Nabadwip", "es": "Nabadwip", "fr": "Nabadwip"}], "sources": ["wp-sena-dynasty", "wd-sena-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sundariket",
@@ -61722,7 +61768,8 @@
      "wp-kingdom-of-ava"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Sagaing", "en": "Sagaing", "de": "Sagaing", "es": "Sagaing", "fr": "Sagaing"}, {"sv": "Pinya", "en": "Pinya", "de": "Pinya", "es": "Pinya", "fr": "Pinya"}, {"sv": "Ava (Inwa)", "en": "Ava (Inwa)", "de": "Ava (Inwa)", "es": "Ava (Inwa)", "fr": "Ava (Inwa)"}], "sources": ["wp-kingdom-of-ava", "wd-ava-kingdom", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kashmirsultanatet",
@@ -61820,7 +61867,8 @@
      "wp-chandela-empire"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Khajuraho", "en": "Khajuraho", "de": "Khajuraho", "es": "Khajuraho", "fr": "Khajurâho"}, {"sv": "Kalanjara", "en": "Kalanjara", "de": "Kalanjara", "es": "Kalanjara", "fr": "Kalanjara"}, {"sv": "Mahoba", "en": "Mahoba", "de": "Mahoba", "es": "Mahoba", "fr": "Mahoba"}], "sources": ["wp-chandela-empire", "wd-chandela", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "gahadavaladynastin",
@@ -61865,7 +61913,8 @@
      "wp-gahadavala-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Varanasi", "en": "Varanasi", "de": "Varanasi", "es": "Benarés", "fr": "Bénarès"}, {"sv": "Kannauj", "en": "Kannauj", "de": "Kannauj", "es": "Kannauj", "fr": "Kânnauj"}], "sources": ["wp-gahadavala-dynasty", "wd-gahadavala", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "maukharidynastin",
@@ -62102,7 +62151,8 @@
      "wp-duchy-of-brittany"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Nantes", "en": "Nantes", "de": "Nantes", "es": "Nantes", "fr": "Nantes"}, {"sv": "Rennes", "en": "Rennes", "de": "Rennes", "es": "Rennes", "fr": "Rennes"}, {"sv": "Vannes", "en": "Vannes", "de": "Vannes", "es": "Vannes", "fr": "Vannes"}], "sources": ["wp-duchy-of-brittany", "wd-duchy-of-brittany", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "senare-liangdynastin",
@@ -62690,7 +62740,8 @@
      "wp-yangzhou"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Jinling (Nanjing)", "en": "Jinling (Nanjing)", "de": "Jinling (Nanjing)", "es": "Jinling (Nanjing)", "fr": "Jinling (Nanjing)"}, {"sv": "Guangling (Yangzhou)", "en": "Guangling (Yangzhou)", "de": "Guangling (Yangzhou)", "es": "Guangling (Yangzhou)", "fr": "Guangling (Yangzhou)"}, {"sv": "Nanchang", "en": "Nanchang", "de": "Nanchang", "es": "Nanchang", "fr": "Nanchang"}], "sources": ["wp-southern-tang", "wd-southern-tang", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "wu-tio-rikena",
@@ -63616,7 +63667,8 @@
      "wp-thanesar"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Sthanvishvara (Thanesar)", "en": "Sthanvishvara (Thanesar)", "de": "Sthanvishvara (Thanesar)", "es": "Sthanvishvara (Thanesar)", "fr": "Sthanvishvara (Thanesar)"}, {"sv": "Kanyakubja (Kannauj)", "en": "Kanyakubja (Kannauj)", "de": "Kanyakubja (Kannauj)", "es": "Kanyakubja (Kannauj)", "fr": "Kanyakubja (Kannauj)"}], "sources": ["wp-pushyabhuti-dynasty", "wd-pushyabhuti-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "varmandynastin-kannauj",
@@ -64045,7 +64097,8 @@
      "wp-solin-croatia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Nin", "en": "Nin", "de": "Nin", "es": "Nin", "fr": "Nin"}, {"sv": "Biograd na Moru", "en": "Biograd na Moru", "de": "Biograd na Moru", "es": "Biograd na Moru", "fr": "Biograd na Moru"}, {"sv": "Solin", "en": "Solin", "de": "Solin", "es": "Solin", "fr": "Solin"}, {"sv": "Knin", "en": "Knin", "de": "Knin", "es": "Knin", "fr": "Knin"}], "sources": ["wp-kingdom-of-croatia-925-1102", "wd-kingdom-of-croatia-925-1102", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "hammadider",
@@ -64872,7 +64925,8 @@
      "wd-malatya"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Sivas", "en": "Sivas", "de": "Sivas", "es": "Sivas", "fr": "Sivas"}, {"sv": "Niksar", "en": "Niksar", "de": "Niksar", "es": "Niksar", "fr": "Niksar"}], "sources": ["wp-danishmendids", "wd-danishmendids", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "lilla-armenien",
