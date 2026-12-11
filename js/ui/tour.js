@@ -172,7 +172,12 @@ export class TourPlayer {
     const head = document.createElement('summary');
     head.className = 'tour-pick'; head.dataset.tour = tour.id;
     const name = document.createElement('span'); name.className = 'tour-pick-title'; name.textContent = t(tour.title);
-    head.append(name);
+    if (tour.lesson) { // årskurs och tid syns redan på den hopfällda raden (#3417), så att en lärare ser vilka turer som är lektioner utan att fälla ut
+      const text = document.createElement('span'); text.className = 'tour-pick-text';
+      const lesson = document.createElement('span'); lesson.className = 'tour-pick-lesson'; lesson.textContent = this.lessonMeta(tour);
+      text.append(name, lesson);
+      head.append(text);
+    } else head.append(name);
     const body = document.createElement('div'); body.className = 'tour-row-body';
     if (tour.summary) {
       const meta = document.createElement('p'); meta.className = 'tour-pick-meta'; meta.textContent = t(tour.summary);

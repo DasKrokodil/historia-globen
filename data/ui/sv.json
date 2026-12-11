@@ -694,6 +694,7 @@
   "tour.teacherLinkCopied": "Lärarlänken är kopierad",
   "tour.teacherLinkPrompt": "Kopiera lärarlänken till den här lektionen:",
   "tour.lessonStartLabel": "Starta som lektion: {title}",
+  "tour.lessonNote": "En tur bläddrar du i själv. En lektion är samma tur i klassrummet: menyerna döljs, tiden stannar inom lektionens år och läraren kan skriva ut elev- och lärarblad.",
   "range.title": "Tidsintervall",
   "range.open": "Välj ett tidsintervall",
   "range.from": "Från",

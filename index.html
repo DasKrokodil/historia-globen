@@ -197,7 +197,11 @@
       <div class="extra-wrap">
         <button id="btn-more" class="chip-btn extra-toggle" type="button" aria-expanded="false" aria-controls="extra-menu" title="Källor, hjälp och dela" data-i18n-title="top.moreTitle"><span class="extra-dots" aria-hidden="true"></span><span data-i18n="top.more">Mer</span></button>
         <div id="extra-menu" class="extra-menu" role="group" aria-label="Mer" data-i18n-aria-label="top.more">
-          <!-- Mer i tre grupper (#1575): Lär dig, För skolan och Hjälp projektet. Stöd och Lämna förslag är egna, lågmälda rader. -->
+          <!-- Mer i grupper (#1575): För skolan, Lär dig, Anpassa och Hjälp projektet (För skolan överst sedan #3417). Stöd och Lämna förslag är egna, lågmälda rader. -->
+          <!-- För skolan står överst (#3417): en lärare ska hitta För lärare utan att leta -->
+          <span class="extra-label" data-i18n="more.school">För skolan</span>
+          <!-- För lärare (#1315): lektioner, utskrift, quiz, jakt och presentationsläge på ett ställe (js/ui/teacher.js). Quiz (#65) och Samtidighetsjakten (#741) har bara den ingången (#1575). -->
+          <button id="btn-teacher" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="teacher" title="Lektioner, utskrift, quiz och storskärm" data-i18n-title="top.teacherTitle" data-i18n="top.teacher">För lärare</button>
           <span class="extra-label" data-i18n="more.learn">Lär dig</span>
           <!-- Kom igång (#996): introduktionen i tre stilla steg; öppnas aldrig av sig själv (#516) -->
           <button id="btn-intro" class="chip-btn" type="button" aria-controls="intro"></button>
@@ -207,9 +211,6 @@
           <button id="btn-about" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="about" data-i18n="about.title">Om projektet</button>
           <!-- Dagens citat (#2617, del av #566): ett citat per dag ur data/citat.json; urvalet i js/citat-rules.js -->
           <button id="btn-quote" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="quote" data-i18n="quote.title">Dagens citat</button>
-          <span class="extra-label" data-i18n="more.school">För skolan</span>
-          <!-- För lärare (#1315): lektioner, utskrift, quiz, jakt och presentationsläge på ett ställe (js/ui/teacher.js). Quiz (#65) och Samtidighetsjakten (#741) har bara den ingången (#1575). -->
-          <button id="btn-teacher" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="teacher" title="Lektioner, utskrift, quiz och storskärm" data-i18n-title="top.teacherTitle" data-i18n="top.teacher">För lärare</button>
           <span class="extra-label" data-i18n="more.customize">Anpassa</span>
           <!-- Inställningar (#1574): Lugn rörelse och Pausa vid, flyttade från Lager -->
           <button id="btn-settings" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings" data-i18n="top.settings">Inställningar</button>
@@ -521,6 +522,8 @@
   <div id="tour-menu" class="layer-menu tour-menu" hidden role="group" aria-labelledby="tour-menu-title">
     <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>
     <p id="tour-menu-title" class="layer-heading"></p>
+    <!-- Tur eller lektion (#3417): samma tur, olika sätt att använda den; texten följer hur lektionsläget fungerar (js/ui/lesson.js) -->
+    <p class="tour-lesson-note" data-i18n="tour.lessonNote">En tur bläddrar du i själv. En lektion är samma tur i klassrummet: menyerna döljs, tiden stannar inom lektionens år och läraren kan skriva ut elev- och lärarblad.</p>
     <ul id="tour-list" class="tour-list"></ul>
   </div>
 

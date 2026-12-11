@@ -941,6 +941,7 @@
   "tour.teacherLinkCopied": "Le lien enseignant a été copié",
   "tour.teacherLinkPrompt": "Copiez le lien enseignant de cette leçon :",
   "tour.lessonStartLabel": "Commencer comme leçon : {title}",
+  "tour.lessonNote": "Un parcours, vous le parcourez vous-même. Une leçon est le même parcours pour la classe : les menus sont masqués, le temps reste dans les années de la leçon et l’enseignant peut imprimer les fiches élève et enseignant.",
   "range.title": "Intervalle de temps",
   "range.open": "Choisir un intervalle de temps",
   "range.from": "Du",

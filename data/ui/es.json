@@ -941,6 +941,7 @@
   "tour.teacherLinkCopied": "El enlace para docentes se ha copiado",
   "tour.teacherLinkPrompt": "Copie el enlace para docentes de esta lección:",
   "tour.lessonStartLabel": "Empezar como lección: {title}",
+  "tour.lessonNote": "Un recorrido lo sigue usted a su ritmo. Una lección es el mismo recorrido para el aula: se ocultan los menús, el tiempo se mantiene dentro de los años de la lección y el profesorado puede imprimir las hojas del alumnado y del profesorado.",
   "range.title": "Intervalo de tiempo",
   "range.open": "Elegir un intervalo de tiempo",
   "range.from": "Desde",

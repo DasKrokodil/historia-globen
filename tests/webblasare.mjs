@@ -3831,7 +3831,7 @@ async function run(browser, vp) {
     }
   });
 
-  // #1575: Mer är ordnad i grupper (Lär dig, För skolan, Hjälp projektet); Lämna förslag och Stöd är egna rader, Stöd är en länk som
+  // #1575: Mer är ordnad i grupper (sedan #3417 För skolan, Lär dig, Anpassa, Hjälp projektet); Lämna förslag och Stöd är egna rader, Stöd är en länk som
   // öppnas i en ny flik, och raden om projektet finns sist i Om källorna med licenser, förslag, stöd och källkod.
   await check('Mer: grupper med Lämna förslag och Stöd, och en rad om projektet i Om källorna (#1575)', async () => {
     const lp = await context.newPage();
@@ -3847,7 +3847,7 @@ async function run(browser, vp) {
       if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle'); else await lp.click('#btn-more');
       await lp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
       const labels = await lp.locator('#extra-menu .extra-label').allTextContents();
-      if (labels.map(x => x.trim()).join('|') !== 'Lär dig|För skolan|Anpassa|Hjälp projektet') throw new Error(`grupprubrikerna är ${labels.join('|')}`);
+      if (labels.map(x => x.trim()).join('|') !== 'För skolan|Lär dig|Anpassa|Hjälp projektet') throw new Error(`grupprubrikerna är ${labels.join('|')}`);
       const support = lp.locator('#btn-support');
       if (!(await support.isVisible())) throw new Error('Stöd syns inte i Mer');
       if ((await support.getAttribute('target')) !== '_blank' || !/noopener/.test(await support.getAttribute('rel')) || !/^https:\/\//.test(await support.getAttribute('href'))) throw new Error('Stöd är ingen säker länk som öppnas i en ny flik');
@@ -14451,7 +14451,7 @@ async function run(browser, vp) {
       await visible('#about');
       const label = await text('#btn-about');
       if (label !== 'Om projektet') throw new Error(`menyvalet heter "${label}"`);
-      // Menyvalet ligger i gruppen Lär dig, före För skolan
+      // Menyvalet ligger i gruppen Lär dig (sedan #3417 efter För skolan)
       const group = await page.evaluate(() => {
         const labels = [...document.querySelectorAll('#extra-menu .extra-label')], btn = document.getElementById('btn-about');
         const before = labels.filter(l => l.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1);
@@ -16363,6 +16363,79 @@ async function run(browser, vp) {
       await mp.close();
     }
     return 'tio lektioner märkta (årskurs och tid), fall-turerna för årskurs 7–9, Starta som lektion ger bandet, steg 1 och 1939, m=lektion i adressen; vanliga turer utan lektionsknapp; Hur vet vi det här först och en Starta turen-knapp på varje tur (#1002)';
+  });
+  // #3417: lärarvägen: årskurs och tid syns redan på den hopfällda turraden, en rad förklarar tur kontra lektion, och För lärare
+  // står överst i Mer (gruppen För skolan före Lär dig). Allt är text ur språkfilerna, inte råa nycklar.
+  await check('Lärarvägen: årskurs och tid på hopfällda turrader, en rad om tur och lektion och För lärare överst i Mer (#3417)', async () => {
+    const lp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=3417`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      // Mer: För skolan är första gruppen och För lärare första knappen
+      if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle'); else await lp.click('#btn-more');
+      await lp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
+      const order = await lp.evaluate(() => {
+        const kids = [...document.querySelectorAll('#extra-menu > .extra-label, #extra-menu > .chip-btn')].filter(e => e.offsetParent !== null);
+        return { first: kids[0]?.textContent.trim(), second: kids[1]?.id, labels: [...document.querySelectorAll('#extra-menu .extra-label')].map(e => e.textContent.trim()) };
+      });
+      if (order.first !== 'För skolan' || order.second !== 'btn-teacher') throw new Error(`Mer börjar med ${JSON.stringify(order)}, väntade För skolan och För lärare`);
+      await lp.click('#btn-teacher');
+      await lp.waitForSelector('#teacher:not([hidden])', { timeout: T.step });
+      await lp.keyboard.press('Escape');
+      await lp.waitForSelector('#teacher', { state: 'hidden', timeout: T.step });
+      // Turer: raden om tur kontra lektion, och årskurs och tid på de hopfällda lektionsraderna
+      if (await lp.isHidden('#btn-tour') && await lp.isVisible('#more-toggle')) await lp.click('#more-toggle');
+      if (await lp.isHidden('#btn-tour') && await lp.isVisible('#btn-more')) await lp.click('#btn-more');
+      await lp.click('#btn-tour');
+      await lp.waitForSelector('#tour-menu:not([hidden])', { state: 'visible', timeout: T.step });
+      const note = (await lp.textContent('#tour-menu .tour-lesson-note')).replace(/\s+/g, ' ').trim();
+      if (!/^En tur bläddrar du i själv\. En lektion är samma tur i klassrummet/.test(note) || !/elev- och lärarblad/.test(note)) throw new Error(`raden om tur och lektion saknas eller är fel: ${note}`);
+      if (/\btour\.[a-zA-Z]+/.test(note)) throw new Error('raden visar en rå textnyckel');
+      if (!(await lp.locator('#tour-menu .tour-lesson-note').isVisible())) throw new Error('raden om tur och lektion syns inte');
+      const rows = await lp.evaluate(() => [...document.querySelectorAll('#tour-menu details.tour-row')].map(d => {
+        const sum = d.querySelector(':scope > summary'), meta = sum.querySelector('.tour-pick-lesson');
+        return { tour: d.dataset.tour, open: d.open, lesson: !!d.querySelector('.tour-lesson-start'), meta: meta?.textContent.trim() ?? null, shown: meta ? meta.offsetParent !== null : false, h: Math.round(sum.getBoundingClientRect().height) };
+      }));
+      if (rows.some(r => r.open)) throw new Error('en tur är utfälld när menyn öppnas');
+      const lessons = rows.filter(r => r.lesson);
+      if (lessons.length < 5) throw new Error(`bara ${lessons.length} lektionsrader`);
+      for (const r of lessons) if (!/^Lektion · årskurs (\d+–\d+|[\wå]+) · \d+ min$/.test(r.meta ?? '') || !r.shown) throw new Error(`lektionsraden ${r.tour} visar inte årskurs och tid hopfälld: ${JSON.stringify(r)}`);
+      if (lessons.find(r => r.tour === 'vikingatiden-och-varlden')?.meta !== 'Lektion · årskurs 4–6 · 30 min') throw new Error('Vikingatiden och världen märks inte som lektion för årskurs 4–6, 30 min');
+      for (const r of rows.filter(x => !x.lesson)) if (r.meta) throw new Error(`en vanlig tur (${r.tour}) har fått årskurs och tid: ${r.meta}`);
+      if (lessons.some(r => r.h < 44)) throw new Error('en lektionsrad är lägre än 44 px');
+      // Utfälld: uppgiften står en gång (i raden med knapparna), inte två
+      await lp.click('#tour-menu details.tour-row[data-tour="vikingatiden-och-varlden"] > summary');
+      const open = await lp.evaluate(() => { const d = document.querySelector('#tour-menu details.tour-row[data-tour="vikingatiden-och-varlden"]'); return { sum: d.querySelector('.tour-pick-lesson').offsetParent !== null, body: d.querySelector('.tour-lesson-meta').offsetParent !== null }; });
+      if (open.sum || !open.body) throw new Error(`utfälld rad visar uppgiften ${open.sum ? 'i rubriken' : 'inte alls'}`);
+      const noScroll = await lp.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
+      if (!noScroll) throw new Error('horisontell scroll med Turer öppen');
+      await lp.screenshot({ path: path.join(OUT, `${vp.name}-3417-turer.png`) });
+      // Övriga språk: raden finns översatt (fem språkfiler) och ingen rå nyckel visas
+      if (vp.name === 'dator') {
+        for (const [lang, start] of [['en', /^A tour is something you page through yourself/], ['de', /^Eine Tour blättern Sie selbst durch/], ['es', /^Un recorrido lo sigue usted/], ['fr', /^Un parcours, vous le parcourez vous-même/]]) {
+          const q = await context.newPage();
+          try {
+            if (THREE_LOCAL) {
+              const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+              await q.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+              await q.route(u => isFont(u.href), r => r.abort());
+            }
+            await q.goto(`${BASE}?lang=${lang}&ny=3417${lang}`);
+            await q.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+            const txt = await q.evaluate(() => document.querySelector('#tour-menu .tour-lesson-note')?.textContent.replace(/\s+/g, ' ').trim());
+            if (!start.test(txt ?? '')) throw new Error(`${lang}: raden om tur och lektion är "${txt}"`);
+          } finally { await q.close(); }
+        }
+      }
+    } finally {
+      await lp.close();
+    }
+    return 'För skolan och För lärare överst i Mer, raden om tur och lektion överst i Turer, årskurs och tid på varje hopfälld lektionsrad (inte på vanliga turer), uppgiften inte dubbel när raden är utfälld, översatt';
   });
   // #994 och #995: raden under årtalet säger århundradet och fönstret i klartext, och det som ligger före eller efter året
   // säger hur långt ("4 år före (1912)", "om 21 år") i stället för "slut 1912"

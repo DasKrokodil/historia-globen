@@ -941,6 +941,7 @@
   "tour.teacherLinkCopied": "The teacher link is copied",
   "tour.teacherLinkPrompt": "Copy the teacher link to this lesson:",
   "tour.lessonStartLabel": "Start as a lesson: {title}",
+  "tour.lessonNote": "A tour is something you page through yourself. A lesson is the same tour for the classroom: the menus are hidden, time stays within the lesson’s years and the teacher can print student and teacher sheets.",
   "range.title": "Time range",
   "range.open": "Choose a time range",
   "range.from": "From",

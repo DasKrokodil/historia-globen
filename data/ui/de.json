@@ -941,6 +941,7 @@
   "tour.teacherLinkCopied": "Der Link für die Lehrkraft wurde kopiert",
   "tour.teacherLinkPrompt": "Kopieren Sie den Link für die Lehrkraft zu dieser Unterrichtseinheit:",
   "tour.lessonStartLabel": "Als Unterricht starten: {title}",
+  "tour.lessonNote": "Eine Tour blättern Sie selbst durch. Eine Unterrichtsstunde ist dieselbe Tour für den Unterricht: Die Menüs sind ausgeblendet, die Zeit bleibt innerhalb der Jahre der Stunde, und die Lehrkraft kann Schüler- und Lehrerblätter ausdrucken.",
   "range.title": "Zeitraum",
   "range.open": "Einen Zeitraum wählen",
   "range.from": "Von",
