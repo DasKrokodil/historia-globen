@@ -457,3 +457,20 @@ test('platskortet visar introNotes först i den hopfällda raden Om kartan och k
   assert.ok(!card.slice(0, card.indexOf('place-about')).includes('Romarna'), 'rikesstycket står inte i inledningen');
   assert.ok(card.includes('Loschbourmannen'), 'inledningen finns kvar');
 });
+
+test('landskortet grupperar efter startår, även vid årsskiftet 1 f.Kr. till 1 e.Kr. (#2475)', () => {
+  globalThis.matchMedia ??= () => ({ matches: false });
+  const element = { addEventListener() {}, focus() {} };
+  const detail = { querySelector: () => element, querySelectorAll: () => [] };
+  const panel = { detail, srcById: {}, setDetailOpen() {} };
+  const events = [0, 1, 1500].map(start => ({ id: String(start), start, end: 1550, title: { sv: 'Prov' } }));
+  const eventPeriods = [-Infinity, 1, 1000, 1500].map(from => ({ from }));
+  const options = { name: {}, intro: {}, events, countryCard: true, eventPeriods, focus: false };
+  Panel.prototype.showSelection.call(panel, options);
+  const groups = [...detail.innerHTML.matchAll(/<h3 class="place-event-period">([^<]+)<\/h3><ul[^>]*>(.*?)<\/ul>/gs)];
+  assert.deepEqual(groups.map(g => g[1]), ['Före 1 e.Kr.', '1–999 e.Kr.', 'Från 1500']);
+  assert.deepEqual(groups.map(g => [...g[2].matchAll(/data-theme-event="([^"]+)"/g)].map(m => m[1])), [['0'], ['1'], ['1500']]);
+  Panel.prototype.showSelection.call(panel, { ...options, countryCard: false, eventPeriods: [] });
+  assert.doesNotMatch(detail.innerHTML, /place-event-period/);
+  assert.equal((detail.innerHTML.match(/data-theme-event=/g) ?? []).length, events.length);
+});
