@@ -2109,7 +2109,7 @@ async function run(browser, vp) {
       li.querySelector('.tour-group-title') ? `#${li.querySelector('.tour-group-title').textContent.trim()}` : li.querySelector('.tour-pick')?.dataset.tour)));
     // Turerna ligger under rubriker (#1573): Källkritik, Krig, Samtidigt i världen och Hur föll det?, en tät rad per tur
     const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'historiebruk-1911-1938', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forintelsen', 'forsta-varldskriget',
-      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'];
+      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', 'kolonierna', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'];
     if (rows.join() !== want.join()) throw new Error(`Turer-menyn har fel rubriker eller ordning: ${rows.join(', ')}`);
     if (await page.locator('#tour-list > li[role="presentation"]').count() !== 4) throw new Error('rubrikraderna ska vara role=presentation (fyra)');
     // Raderna är hopfällda och ryms: start- och lektionsknapparna syns först när raden fälls ut
@@ -3988,6 +3988,40 @@ async function run(browser, vp) {
   });
 
   // #1582: i smal skärm krymper turkortet till steg och Nästa medan faktarutan är öppen, så att Nästa går att nå
+  await check('kolonialismens tur: första och sista steget öppnar sina händelser, och turen står under Samtidigt i världen (#2657)', async () => {
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      const narrow = (lp.viewportSize()?.width ?? 1400) <= 760;
+      const seen = [];
+      for (const [step, title] of [['goa-1510', 'Portugal erövrar Goa'], ['eviansavtalen', 'Éviansavtalen']]) {
+        await lp.goto(`${BASE}?ny=2657#t=kolonierna&s=${step}`);
+        await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await lp.waitForSelector('#tour-card:not([hidden])', { timeout: T.step });
+        const card = await lp.textContent('#tour-card');
+        if (!card.includes(title)) throw new Error(`steget ${step} visar inte ${title}: ${card.slice(0, 200)}`);
+        if (narrow) {
+          await lp.waitForSelector('#tour-read', { state: 'visible', timeout: T.step });
+          await lp.click('#tour-read');
+        }
+        await lp.waitForSelector('#detail:not([hidden]) h3', { timeout: T.step });
+        const h = (await lp.textContent('#detail h3')).trim();
+        if (!h.includes(title)) throw new Error(`faktarutan i steget ${step} visar ${h}, inte ${title}`);
+        seen.push(h);
+      }
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return `turen kolonierna öppnar ${seen.join(' och ')}`;
+    } finally {
+      await lp.close();
+    }
+  });
+
   await check('mobil: faktarutan täcker inte Nästa i en tur (#1582)', async () => {
     if (vp.width > 760) return 'gäller smal skärm; i bred skärm ligger faktarutan på högersidan';
     const lp = await context.newPage();
