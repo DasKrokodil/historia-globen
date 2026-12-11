@@ -1365,3 +1365,22 @@ Fyra av tretton händelser fick en bild (`bessemerstal-i-edsken`, `grundlagen-i-
 | `forsta-angsagen-i-tunadal` | Bara ett foto från Obbola ångsåg 1904, fel plats och smalare än 600 px. |
 | `gaa-grundas` | Bara gatubilder från Cashel och Kilmallock, inte Hayes’ Hotel i Thurles. |
 | `pasteurs-vaccin-mot-rabies` | Båda porträtten av Joseph Meister är för små (300 och 500 px breda). |
+
+
+## Europa 1900-talet, del 1, nya söksätt (#3229, 2026-12-11)
+
+Tre av fjorton händelser fick en bild (`aktion-t4-1939`, `deportationerna-fran-saloniki-1943`, `nurnbergrattegangen-1945`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De elva nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `solvaykonferensen-1911` | Båda kandidaterna är från senare konferenser (1913 och 1927), och licensen är tveksam: 1913 bara PD-US för ett belgiskt foto, 1927 PD-because trots att fotografen Couprie dog 1962. |
+| `abf-bildas-1912` | Ett nutida foto av ett annat bildningsförbund i Nya Zeeland och en badstrand i Indiana, inget av dem ABF. |
+| `attatimmarsdagen-blir-lag-1919` | Två gravyrer ur Illustrated London News 1854 och 1862 om Nilen och ett skeppsbrott, fel motiv. |
+| `olympiska-spelen-1920` | Bara två kollage med många händelser från 1920. |
+| `lemaitre-universum-vaxer-1927` | Ett nutida foto av en skulptur i Washington och en modern ikon, inget som visar Lemaître eller hans arbete. |
+| `skansen-hultet` | Två nutida foton av en snöplog i Norge, fel motiv och plats. |
+| `deportationerna-fran-slovakien-1942` | Fotot har okänd källa och upphovsperson och daterat 1941, så det går inte att belägga att det visar deportationerna 1942; den andra kandidaten är ett nutida foto av en minnestavla. |
+| `republiken-island-utropas` | Bara ett abchaziskt frimärke med en islandshäst, smalare än 600 px. |
+| `llaiko-vima-i-gjirokaster` | En modern karta över walesiska tidningar och en engelskspråkig tidning från 1917, inte Llaiko Vima. |
+| `forsta-hennes-butiken` | Två nutida foton från ett bibliotek i Oslo, fel motiv och plats. |
+| `folkmordskonventionen-1948` | Ett foto från 1886 av en jakt i Eldslandet, fel motiv för konventionen 1948. |
