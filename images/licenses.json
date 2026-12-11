@@ -5175,6 +5175,21 @@
       }
     },
     {
+      "eventId": "freden-i-kopenhamn-1660",
+      "eventTitle": "Freden i Köpenhamn",
+      "file": "images/events/freden-i-kopenhamn-1660.webp",
+      "kind": "historisk",
+      "credit": "Okänd gravör (plansch i Samuel Pufendorfs verk) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-freden-i-kopenhamn-1660",
+        "title": "Sju bocker om konung Carl X Gustafs bragder. 2 1915 (151982553) – Samuel Pufendorf (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sju_bocker_om_konung_Carl_X_Gustafs_bragder._2_1915_(151982553).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "freden-i-nystad",
       "eventTitle": "Freden i Nystad",
       "file": "images/events/freden-i-nystad.webp",
@@ -16740,6 +16755,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-hastings",
+      "eventTitle": "Slaget vid Hastings",
+      "file": "images/events/slaget-vid-hastings.webp",
+      "kind": "historisk",
+      "credit": "Okänd (Bayeuxtapeten), foto Myrabella / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-hastings",
+        "title": "Bayeux Tapestry scene57 Harold death – Myrabella (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene57_Harold_death.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-hattin",
       "eventTitle": "Slaget vid Hattin",
       "file": "images/events/slaget-vid-hattin.webp",
@@ -17205,6 +17235,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-nordlingen-1634",
+      "eventTitle": "Slaget vid Nördlingen",
+      "file": "images/events/slaget-vid-nordlingen-1634.webp",
+      "kind": "historisk",
+      "credit": "Jacques Courtois / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-nordlingen-1634",
+        "title": "Battle of Nordlingen in 1634 by Jacques Courtois – Jacques Courtois (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Nordlingen_in_1634_by_Jacques_Courtois.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-nuuanu",
       "eventTitle": "Slaget vid Nuʻuanu",
       "file": "images/events/slaget-vid-nuuanu.webp",
@@ -17391,6 +17436,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:The_repulse_of_the_royal_navy_storming_party_rangiriri_pa.jpg",
         "license": "Public domain",
         "checked": "2026-11-09"
+      }
+    },
+    {
+      "eventId": "slaget-vid-rocroi",
+      "eventTitle": "Slaget vid Rocroi",
+      "file": "images/events/slaget-vid-rocroi.webp",
+      "kind": "historisk",
+      "credit": "Sauveur Le Conte / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-rocroi",
+        "title": "La Bataille de Rocroi – Sauveur Lecomte (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:La_Bataille_de_Rocroi.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -19713,6 +19773,21 @@
       }
     },
     {
+      "eventId": "tornet-i-pisa-grundlaggs",
+      "eventTitle": "Grunden till tornet i Pisa läggs",
+      "file": "images/events/tornet-i-pisa-grundlaggs.webp",
+      "kind": "historisk",
+      "credit": "Chabe01 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-tornet-i-pisa-grundlaggs",
+        "title": "Campanile Dôme - Pise (IT52) - 2022-08-31 - 20 – Chabe01 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Campanile_D%C3%B4me_-_Pise_(IT52)_-_2022-08-31_-_20.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "torressundsoarna-befolkas",
       "eventTitle": "Torressundsöarna befolkas",
       "file": "images/events/torressundsoarna-befolkas.webp",
@@ -20634,6 +20709,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Gold_Solidus_of_Romulus_Augustulus.jpg",
         "license": "CC0",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "vattengraven-i-levanluhta",
+      "eventTitle": "Vattengraven i Levänluhta",
+      "file": "images/events/vattengraven-i-levanluhta.webp",
+      "kind": "historisk",
+      "credit": "Daderot / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-vattengraven-i-levanluhta",
+        "title": "Leväluhta bog, Merovingian age bones - National Museum of Finland - DSC04176 – Daderot (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lev%C3%A4luhta_bog,_Merovingian_age_bones_-_National_Museum_of_Finland_-_DSC04176.JPG",
+        "license": "CC0",
+        "checked": "2026-12-11"
       }
     },
     {
