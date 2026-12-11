@@ -1810,3 +1810,22 @@ Tolv av tjugo händelser fick en bild (`canal-du-midi-oppnas`, `londons-stora-br
 | `ronneby-brunn` | Bara Direktörsvillan från 1884 i brunnsparken, som inte visar källan från 1705. |
 | `trakyrkan-i-bodruzal` | Bildverktyget godkände inte filen (('flaggad', ['licensen är inte tillåten: fair ({{Self|Cc-by-sa-3.0}}, {{Copyrighted free use}}; API: "CC BY-SA 3.0")', 'motsägelse: en tillåten och en otillåten licens anges'])). |
 | `karlskrona-grundas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
+
+## Europa 1903–1918, nya söksätt (#3134, 2026-12-11)
+
+Nio av tjugo händelser fick en bild (`karlstadskonferensen-1905`, `stora-synagogan-i-hrodna`, `alfabetskongressen-i-bitola`, `sonfjallets-nationalpark`, `synagogan-i-sofia`, `vittoriano-invigs-1911`, `porjus-kraftverk-1915`, `gasattacken-vid-ypern-1915`, `paskupproret`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De elva nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `forsta-tour-de-france-1903` | Bara två nutida foton från Tour de France 2019, inte från det första loppet. |
+| `pogromen-i-kisinjov-1903` | Bara ett frankerat brevkort med frimärke från 2003 och ett nutida foto av ett minnesmärke. |
+| `unionsupplosningen-1905` | Bara ett museifoto av en hovvagn från 1800-talet utan koppling till unionsupplösningen. |
+| `astrid-lindgren-fods` | Bara ett porträtt där hon poserar omkring 1960, inte från födelsen eller gården Näs, och för smalt (402 px). |
+| `arbed-1911` | Båda bilderna visar en senare huvudkontorsbyggnad i staden Luxemburg, inte Esch-sur-Alzette eller bolagsbildningen 1911; för osäkert. |
+| `albaniens-sjalvstandighet` | Bara ett tackvykort från 1920 och en osmansk karta över Montenegro från 1875. |
+| `domowina-grundas` | Bara ett nutida foto av Serbski dom i Bautzen, inte grundandeorten Hoyerswerda. |
+| `estlands-sjalvstandighetsforklaring` | Bara nutida foton av ett minnesmonument i Pärnu. |
+| `kvinnlig-rostratt-tyskland-1918` | Fel motiv: foton från en amerikansk sångtävling 2008. |
+| `lettlands-sjalvstandighetsforklaring` | Fel motiv: nutida foton från Litauen, inte Riga. |
+| `litauens-sjalvstandighetsakt` | Bara 1990 års akt om återupprättad självständighet, inte akten från 1918. |
