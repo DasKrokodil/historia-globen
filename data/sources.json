@@ -8878,6 +8878,7 @@
     {"id": "ics-chart-2026-06", "title": "International Chronostratigraphic Chart, v2026/06 – International Commission on Stratigraphy (Cohen m.fl., Episodes 2025;48:105–115)", "url": "https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf", "license": "CC BY 4.0", "checked": "2026-12-11"},
     {"id": "ics-chart-data", "title": "ICS Chronostratigraphic Chart som data (chart.ttl) – International Commission on Stratigraphy", "url": "https://github.com/i-c-stratigraphy/chart", "license": "CC BY 4.0", "checked": "2026-12-11"},
     {"id": "macrostrat-intervals", "title": "Macrostrat API: defs/intervals (ICS-skalans perioder, eror och eoner)", "url": "https://macrostrat.org/api/v2/defs/intervals", "license": "CC BY 4.0", "checked": "2026-12-11"},
-    {"id": "wp-sv-geologiska-tidsskalan", "title": "Geologiska tidsskalan – Wikipedia (svenska namn på tidsenheterna)", "url": "https://sv.wikipedia.org/wiki/Geologiska_tidsskalan", "license": "CC BY-SA 4.0", "checked": "2026-12-11"}
+    {"id": "wp-sv-geologiska-tidsskalan", "title": "Geologiska tidsskalan – Wikipedia (svenska namn på tidsenheterna)", "url": "https://sv.wikipedia.org/wiki/Geologiska_tidsskalan", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "paleocoastlines-v7-3", "title": "PaleoMAP PaleoCoastlines data 7.3 – Kocsis & Scotese (kustlinjer, plattmodell v19o_r1c och plattpolygoner; Zenodo)", "url": "https://zenodo.org/records/7994000", "license": "CC BY 4.0", "checked": "2026-12-11"}
   ]
 }
