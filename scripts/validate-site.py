@@ -28,7 +28,8 @@ Kontroller:
      ligger i fel periodfil och id som finns två gånger.
  11. Licensmanifesten (#393) stämmer med data/sources.json och bilduppgifterna i data/events.json.
  12. Mjuka varningar (stoppar inte bygget): teman med få världsdelar och länder som är för tunna enligt
-     hållbarhetsriktlinjen (#1269, COUNTRY_* nedan).
+     hållbarhetsriktlinjen (#1269, COUNTRY_* nedan). Ett land märkt thin i data/platser.json (#3424) varnas som
+     "känd tunn", ett tunt land utan märkning som "omärkt" och ett märkt land som håller riktlinjen som "föråldrad märkning".
 
 Användning: python3 scripts/validate-site.py [dist]
 """
@@ -1341,9 +1342,22 @@ if places_doc is not None:
         for e in inside_all if pl.get('review') in VISIBLE else []:  # som loadPlaces i js/model.js: bara platser som får visas
             if e.get('scope') in ('place', 'wide'):
                 scoped_in.add(e['id'])
+        if pl.get('thin') is not None and pl.get('type') != 'country':
+            err(f'{where}: thin (känt tunt land, #3424) får bara stå på en plats av typen country')
         if pl.get('type') == 'country':
-            for why in country_warnings(inside):
-                print(f'validate-site: VARNING: {where}: hållbarhetsriktlinjen (#1269): {why}', file=sys.stderr)
+            # Märkningen thin (#3424, beslut 2026-12-11) gör inte varningen tystare, bara etiketten: "känd tunn" för ett märkt land,
+            # "omärkt" för ett land som ingen har märkt, och en egen varning när ett märkt land håller riktlinjen (ta bort thin).
+            # tests/hallbarhet-test.py gör de två senare röda.
+            whys = country_warnings(inside)
+            label = 'känd tunn' if pl.get('thin') is not None else 'omärkt'
+            for why in whys:
+                print(f'validate-site: VARNING ({label}): {where}: hållbarhetsriktlinjen (#1269): {why}', file=sys.stderr)
+            if whys and pl.get('thin') is None:
+                print(f'validate-site: VARNING (omärkt): {where}: hållbarhetsriktlinjen (#1269): landet är tunt men saknar thin '
+                      f'i data/platser.json; märk det (#3424) eller fyll på med händelser', file=sys.stderr)
+            if not whys and pl.get('thin') is not None:
+                print(f'validate-site: VARNING (föråldrad märkning): {where}: hållbarhetsriktlinjen (#1269): landet håller riktlinjen '
+                      f'men är märkt thin; ta bort thin ur data/platser.json (#3424)', file=sys.stderr)
 
     # Ett scope ("place", #1674, eller "wide", #1806) som inte ligger i någon plats säger ingenting och är troligen ett fel
     for e in ev_all:

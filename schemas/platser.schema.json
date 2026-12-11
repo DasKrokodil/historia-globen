@@ -114,7 +114,16 @@
           },
           "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
           "review": { "enum": ["draft", "source-checked", "two-sources"] },
-          "placeholder": { "type": "boolean" }
+          "placeholder": { "type": "boolean" },
+          "thin": {
+            "type": "object",
+            "description": "Känt tunt land (#3424, beslut 2026-12-11): landet bryter hållbarhetsriktlinjen (#1269) och det är känt. Bara på type country. Läses inte av appen, bara av scripts/validate-site.py (varningen märks \"känd tunn\" i stället för \"omärkt\") och tests/hallbarhet-test.py (ett omärkt tunt land och en märkning på ett land som håller riktlinjen gör testet rött). reason är ett kort internt skäl på svenska: vad som saknas.",
+            "required": ["reason"],
+            "additionalProperties": false,
+            "properties": {
+              "reason": { "type": "string", "pattern": "\\S", "maxLength": 300 }
+            }
+          }
         }
       }
     }
