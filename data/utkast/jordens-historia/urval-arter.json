@@ -1,0 +1,3475 @@
+{
+ "schema": "historia-globen/jordens-historia-urval-arter@1",
+ "status": "utkast: läses inte av appen; inget visas på globen före tidsmodellen i #397 (beslut 2026-12-10)",
+ "kalla": {
+  "namn": "The Paleobiology Database",
+  "licens": "Creative Commons CC0",
+  "licens_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "hamtad": "Fri 2026-12-11 06:26:53 GMT",
+  "id_i_sources": "pbdb"
+ },
+ "anmarkningar": [
+  "Åldrarna är PBDB:s egna, i miljoner år (Ma) och för släktet som helhet: aldst = äldre gränsen för intervallet i släktets första förekomst (PBDB:s fea), yngst = yngre gränsen för intervallet i den sista (lla). Det är spann, inte årtal, och ändras när PBDB uppdateras.",
+  "Fynd av dinosaurier ligger skevt (Nordamerika är överrepresenterat i PBDB); urvalet är därför spritt över världsdelar, inte proportionellt.",
+  "Forntida koordinater (plats_forntida) är PBDB:s GPlates-beräkning med den modell som anges; olika modeller ger olika platser, särskilt i längdled.",
+  "Några släkten har fynd långt utanför kärnområdet eller tidsspannet (till exempel Elasmosaurus i Asien och Mosasaurus i danium); det kan vara osäkra bestämningar. Kontrollera mot källan innan en uppgift används.",
+  "Perioden är beräknad ur PBDB:s tidsskala (ICS) för den äldsta och yngsta åldern; ett släkte kan sträcka sig över flera perioder."
+ ],
+ "tidsskala": {
+  "antal_intervall": 171,
+  "hamtad": "Fri 2026-12-11 06:26:32 GMT"
+ },
+ "arter": [
+  {
+   "namn": "Herrerasaurus",
+   "auktor": "Reig 1963",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38511",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 11,
+   "fynd_i_filen": 11,
+   "alder_ma": {
+    "aldst": 237,
+    "yngst": 227.3,
+    "forsta_intervallets_yngre_grans": 227.3,
+    "sista_intervallets_aldre_grans": 233.6
+   },
+   "intervall": {
+    "aldst": "Carnian",
+    "yngst": "Carnian"
+   },
+   "period": {
+    "aldst": "Triassic",
+    "yngst": "Triassic"
+   },
+   "varldsdelar": {
+    "Sydamerika": 11
+   },
+   "lander": {
+    "AR": 11
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:256435",
+     "samling": "col:24877",
+     "land": "AR",
+     "delstat": "San Juan",
+     "plats_nu": {
+      "lng": -68.904999,
+      "lat": -31.10111
+     },
+     "plats_forntida": {
+      "lng": -27.45,
+      "lat": -37.31,
+      "modell": "gplates",
+      "platta": "291"
+     },
+     "intervall": "Tuvalian",
+     "alder_ma": {
+      "aldst": 233.6,
+      "yngst": 227.3
+     },
+     "formation": "Ischigualasto"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38511&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Herrerasaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38511"
+   }
+  },
+  {
+   "namn": "Eoraptor",
+   "auktor": "Sereno et al. 1993",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:57453",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 1,
+   "fynd_i_filen": 1,
+   "alder_ma": {
+    "aldst": 233.6,
+    "yngst": 227.3,
+    "forsta_intervallets_yngre_grans": 227.3,
+    "sista_intervallets_aldre_grans": 233.6
+   },
+   "intervall": {
+    "aldst": "Carnian",
+    "yngst": "Carnian"
+   },
+   "period": {
+    "aldst": "Triassic",
+    "yngst": "Triassic"
+   },
+   "varldsdelar": {
+    "Sydamerika": 1
+   },
+   "lander": {
+    "AR": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:256434",
+     "samling": "col:24877",
+     "land": "AR",
+     "delstat": "San Juan",
+     "plats_nu": {
+      "lng": -68.904999,
+      "lat": -31.10111
+     },
+     "plats_forntida": {
+      "lng": -27.45,
+      "lat": -37.31,
+      "modell": "gplates",
+      "platta": "291"
+     },
+     "intervall": "Tuvalian",
+     "alder_ma": {
+      "aldst": 233.6,
+      "yngst": 227.3
+     },
+     "formation": "Ischigualasto"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:57453&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Eoraptor&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "57453"
+   }
+  },
+  {
+   "namn": "Coelophysis",
+   "auktor": "Cope 1889",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38520",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 26,
+   "fynd_i_filen": 25,
+   "alder_ma": {
+    "aldst": 227.3,
+    "yngst": 192.9,
+    "forsta_intervallets_yngre_grans": 205.7,
+    "sista_intervallets_aldre_grans": 201.4
+   },
+   "intervall": {
+    "aldst": "Norian",
+    "yngst": "Sinemurian"
+   },
+   "period": {
+    "aldst": "Triassic",
+    "yngst": "Jurassic"
+   },
+   "varldsdelar": {
+    "Nordamerika": 25
+   },
+   "lander": {
+    "US": 25
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:477082",
+     "samling": "col:47198",
+     "land": "US",
+     "delstat": "Connecticut",
+     "plats_nu": {
+      "lng": -72.76667,
+      "lat": 41.397221
+     },
+     "plats_forntida": {
+      "lng": -9.48,
+      "lat": 19.3,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Hettangian",
+     "alder_ma": {
+      "aldst": 201.4,
+      "yngst": 199.5
+     },
+     "formation": "Shuttle Meadow"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38520&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Coelophysis&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38520"
+   }
+  },
+  {
+   "namn": "Plateosaurus",
+   "auktor": "Meyer 1837",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38644",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 36,
+   "fynd_i_filen": 36,
+   "alder_ma": {
+    "aldst": 227.3,
+    "yngst": 199.5,
+    "forsta_intervallets_yngre_grans": 211.18,
+    "sista_intervallets_aldre_grans": 201.4
+   },
+   "intervall": {
+    "aldst": "Norian",
+    "yngst": "Hettangian"
+   },
+   "period": {
+    "aldst": "Triassic",
+    "yngst": "Jurassic"
+   },
+   "varldsdelar": {
+    "Europa": 33,
+    "Nordamerika": 1,
+    "Afrika": 1,
+    "Sydamerika": 1
+   },
+   "lander": {
+    "DE": 22,
+    "FR": 6,
+    "CH": 3,
+    "GL": 1,
+    "UK": 1,
+    "O2": 1,
+    "ZA": 1,
+    "AR": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1390020",
+     "samling": "col:191140",
+     "land": "DE",
+     "delstat": "Bayern",
+     "plats_nu": {
+      "lng": 11.085229,
+      "lat": 50.287254
+     },
+     "plats_forntida": {
+      "lng": 19.31,
+      "lat": 39.08,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Hettangian",
+     "alder_ma": {
+      "aldst": 201.4,
+      "yngst": 199.5
+     },
+     "formation": "Bamberg"
+    },
+    {
+     "fynd": "occ:486128",
+     "samling": "col:36106",
+     "land": "FR",
+     "delstat": "Lorraine",
+     "plats_nu": {
+      "lng": 6.332844,
+      "lat": 48.615555
+     },
+     "plats_forntida": {
+      "lng": 16.68,
+      "lat": 34.23,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Rhaetian",
+     "alder_ma": {
+      "aldst": 205.7,
+      "yngst": 201.4
+     },
+     "formation": "Grès à Avicula contorta"
+    },
+    {
+     "fynd": "occ:220070",
+     "samling": "col:22680",
+     "land": "CH",
+     "delstat": "Aargau",
+     "plats_nu": {
+      "lng": 8.016667,
+      "lat": 47.5
+     },
+     "plats_forntida": {
+      "lng": 21.05,
+      "lat": 28.61,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Norian",
+     "alder_ma": {
+      "aldst": 227.3,
+      "yngst": 205.7
+     },
+     "formation": "Klettgau"
+    },
+    {
+     "fynd": "occ:527467",
+     "samling": "col:53829",
+     "land": "UK",
+     "delstat": "England",
+     "plats_nu": {
+      "lng": -0.810833,
+      "lat": 53.034721
+     },
+     "plats_forntida": {
+      "lng": 9.29,
+      "lat": 36.08,
+      "modell": "gplates",
+      "platta": "315"
+     },
+     "intervall": "Rhaetian",
+     "alder_ma": {
+      "aldst": 205.7,
+      "yngst": 201.4
+     },
+     "formation": "Westbury"
+    },
+    {
+     "fynd": "occ:604143",
+     "samling": "col:64316",
+     "land": "O2",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 2.171667,
+      "lat": 61.512501
+     },
+     "plats_forntida": {
+      "lng": 5.75,
+      "lat": 44.28,
+      "modell": "gplates",
+      "platta": "313"
+     },
+     "intervall": "Rhaetian",
+     "alder_ma": {
+      "aldst": 205.7,
+      "yngst": 201.4
+     },
+     "formation": "Lunde"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38644&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Plateosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38644"
+   }
+  },
+  {
+   "namn": "Massospondylus",
+   "auktor": "Owen 1854",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38642",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 80,
+   "fynd_i_filen": 80,
+   "alder_ma": {
+    "aldst": 237,
+    "yngst": 174.7,
+    "forsta_intervallets_yngre_grans": 227.3,
+    "sista_intervallets_aldre_grans": 192.9
+   },
+   "intervall": {
+    "aldst": "Carnian",
+    "yngst": "Toarcian"
+   },
+   "period": {
+    "aldst": "Triassic",
+    "yngst": "Jurassic"
+   },
+   "varldsdelar": {
+    "Afrika": 80
+   },
+   "lander": {
+    "ZA": 61,
+    "ZW": 14,
+    "LS": 4,
+    "NA": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:150174",
+     "samling": "col:13326",
+     "land": "ZA",
+     "delstat": "Free State",
+     "plats_nu": {
+      "lng": 28.623056,
+      "lat": -28.509443
+     },
+     "plats_forntida": {
+      "lng": 16.95,
+      "lat": -42.91,
+      "modell": "gplates",
+      "platta": "701"
+     },
+     "intervall": "Hettangian",
+     "alder_ma": {
+      "aldst": 201.4,
+      "yngst": 192.9
+     },
+     "formation": "Elliot"
+    },
+    {
+     "fynd": "occ:372892",
+     "samling": "col:35296",
+     "land": "ZW",
+     "delstat": "Matabeleland North",
+     "plats_nu": {
+      "lng": 28.917299,
+      "lat": -19.8939
+     },
+     "plats_forntida": {
+      "lng": 20.79,
+      "lat": -34.83,
+      "modell": "gplates",
+      "platta": "701"
+     },
+     "intervall": "Hettangian",
+     "alder_ma": {
+      "aldst": 201.4,
+      "yngst": 192.9
+     },
+     "formation": "Forest Sandstone"
+    },
+    {
+     "fynd": "occ:534941",
+     "samling": "col:55343",
+     "land": "LS",
+     "delstat": "Quthing",
+     "plats_nu": {
+      "lng": 27.516666,
+      "lat": -30.4
+     },
+     "plats_forntida": {
+      "lng": 14.8,
+      "lat": -44.36,
+      "modell": "gplates",
+      "platta": "701"
+     },
+     "intervall": "Hettangian",
+     "alder_ma": {
+      "aldst": 201.4,
+      "yngst": 192.9
+     },
+     "formation": "Elliot"
+    },
+    {
+     "fynd": "occ:1528952",
+     "samling": "col:214424",
+     "land": "NA",
+     "delstat": "Otjozondupa",
+     "plats_nu": {
+      "lng": 17.3319,
+      "lat": -20.3936
+     },
+     "plats_forntida": {
+      "lng": 7.7,
+      "lat": -29.38,
+      "modell": "gplates",
+      "platta": "701"
+     },
+     "intervall": "Early Jurassic",
+     "alder_ma": {
+      "aldst": 201.4,
+      "yngst": 174.7
+     },
+     "formation": "Etjo"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38642&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Massospondylus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38642"
+   }
+  },
+  {
+   "namn": "Dilophosaurus",
+   "auktor": "Welles 1970",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38522",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 14,
+   "fynd_i_filen": 14,
+   "alder_ma": {
+    "aldst": 201.4,
+    "yngst": 184.2,
+    "forsta_intervallets_yngre_grans": 192.9,
+    "sista_intervallets_aldre_grans": 192.9
+   },
+   "intervall": {
+    "aldst": "Hettangian",
+    "yngst": "Pliensbachian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Jurassic"
+   },
+   "varldsdelar": {
+    "Nordamerika": 13,
+    "Asien": 1
+   },
+   "lander": {
+    "US": 13,
+    "IN": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1528640",
+     "samling": "col:214349",
+     "land": "US",
+     "delstat": "Arizona",
+     "plats_nu": {
+      "lng": -110.701401,
+      "lat": 36.998402
+     },
+     "plats_forntida": {
+      "lng": -39.37,
+      "lat": 14.35,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Hettangian",
+     "alder_ma": {
+      "aldst": 201.4,
+      "yngst": 192.9
+     },
+     "formation": "Kayenta"
+    },
+    {
+     "fynd": "occ:706068",
+     "samling": "col:68621",
+     "land": "IN",
+     "delstat": "Andhra Pradesh",
+     "plats_nu": {
+      "lng": 79.533333,
+      "lat": 19.25
+     },
+     "plats_forntida": {
+      "lng": 47.22,
+      "lat": -25.93,
+      "modell": "gplates",
+      "platta": "501"
+     },
+     "intervall": "Hettangian",
+     "alder_ma": {
+      "aldst": 201.4,
+      "yngst": 192.9
+     },
+     "formation": "Dharmaram"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38522&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Dilophosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38522"
+   }
+  },
+  {
+   "namn": "Cryolophosaurus",
+   "auktor": "Hammer and Hickerson 1994",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:64371",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 1,
+   "fynd_i_filen": 1,
+   "alder_ma": {
+    "aldst": 199.5,
+    "yngst": 184.2,
+    "forsta_intervallets_yngre_grans": 184.2,
+    "sista_intervallets_aldre_grans": 199.5
+   },
+   "intervall": {
+    "aldst": "Sinemurian",
+    "yngst": "Pliensbachian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Jurassic"
+   },
+   "varldsdelar": {
+    "Antarktis": 1
+   },
+   "lander": {
+    "AQ": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:475133",
+     "samling": "col:47135",
+     "land": "AQ",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 166.449997,
+      "lat": -84.333336
+     },
+     "plats_forntida": {
+      "lng": 51.97,
+      "lat": -53.72,
+      "modell": "gplates",
+      "platta": "802"
+     },
+     "intervall": "Sinemurian",
+     "alder_ma": {
+      "aldst": 199.5,
+      "yngst": 184.2
+     },
+     "formation": "Hanson"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:64371&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Cryolophosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "64371"
+   }
+  },
+  {
+   "namn": "Allosaurus",
+   "auktor": "Marsh 1877",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38590",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 147,
+   "fynd_i_filen": 147,
+   "alder_ma": {
+    "aldst": 161.5,
+    "yngst": 137.05,
+    "forsta_intervallets_yngre_grans": 152.21,
+    "sista_intervallets_aldre_grans": 143.1
+   },
+   "intervall": {
+    "aldst": "Oxfordian",
+    "yngst": "Berriasian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Nordamerika": 137,
+    "Europa": 10
+   },
+   "lander": {
+    "US": 137,
+    "PT": 8,
+    "FR": 1,
+    "DE": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1396903",
+     "samling": "col:22650",
+     "land": "US",
+     "delstat": "Wyoming",
+     "plats_nu": {
+      "lng": -108.120003,
+      "lat": 43.380001
+     },
+     "plats_forntida": {
+      "lng": -40.87,
+      "lat": 30.53,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Late Kimmeridgian",
+     "alder_ma": {
+      "aldst": 152.21,
+      "yngst": 149.2
+     },
+     "formation": "Morrison"
+    },
+    {
+     "fynd": "occ:1096564",
+     "samling": "col:138442",
+     "land": "PT",
+     "delstat": "Centro",
+     "plats_nu": {
+      "lng": -9.334167,
+      "lat": 39.283611
+     },
+     "plats_forntida": {
+      "lng": 7.26,
+      "lat": 23.91,
+      "modell": "gplates",
+      "platta": "304"
+     },
+     "intervall": "Early Tithonian",
+     "alder_ma": {
+      "aldst": 149.2,
+      "yngst": 145.06
+     },
+     "formation": "Lourinhã"
+    },
+    {
+     "fynd": "occ:1523588",
+     "samling": "col:213292",
+     "land": "DE",
+     "delstat": "Lower Saxony",
+     "plats_nu": {
+      "lng": 10.067778,
+      "lat": 51.778332
+     },
+     "plats_forntida": {
+      "lng": 22.35,
+      "lat": 34.93,
+      "modell": "gplates",
+      "platta": "315"
+     },
+     "intervall": "Late Kimmeridgian",
+     "alder_ma": {
+      "aldst": 152.21,
+      "yngst": 149.2
+     },
+     "formation": "Lepidotus Beds"
+    },
+    {
+     "fynd": "occ:1254496",
+     "samling": "col:166080",
+     "land": "FR",
+     "delstat": "Rhone-Alpes",
+     "plats_nu": {
+      "lng": 6.159888,
+      "lat": 46.131725
+     },
+     "plats_forntida": {
+      "lng": 23.25,
+      "lat": 28.93,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Berriasian",
+     "alder_ma": {
+      "aldst": 143.1,
+      "yngst": 137.05
+     },
+     "formation": null
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38590&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Allosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38590"
+   }
+  },
+  {
+   "namn": "Diplodocus",
+   "auktor": "Marsh 1878",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38669",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 66,
+   "fynd_i_filen": 66,
+   "alder_ma": {
+    "aldst": 157.9,
+    "yngst": 143.1,
+    "forsta_intervallets_yngre_grans": 152.21,
+    "sista_intervallets_aldre_grans": 149.2
+   },
+   "intervall": {
+    "aldst": "Oxfordian",
+    "yngst": "Tithonian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Jurassic"
+   },
+   "varldsdelar": {
+    "Nordamerika": 66
+   },
+   "lander": {
+    "US": 66
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:225582",
+     "samling": "col:21852",
+     "land": "US",
+     "delstat": "Utah",
+     "plats_nu": {
+      "lng": -109.300552,
+      "lat": 40.441387
+     },
+     "plats_forntida": {
+      "lng": -43.88,
+      "lat": 29.36,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Early Tithonian",
+     "alder_ma": {
+      "aldst": 149.2,
+      "yngst": 145.06
+     },
+     "formation": "Morrison"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38669&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Diplodocus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38669"
+   }
+  },
+  {
+   "namn": "Stegosaurus",
+   "auktor": "Marsh 1877",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38814",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 86,
+   "fynd_i_filen": 84,
+   "alder_ma": {
+    "aldst": 161.5,
+    "yngst": 93.9,
+    "forsta_intervallets_yngre_grans": 149.2,
+    "sista_intervallets_aldre_grans": 100.5
+   },
+   "intervall": {
+    "aldst": "Oxfordian",
+    "yngst": "Cenomanian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Nordamerika": 81,
+    "Europa": 2,
+    "Asien": 1
+   },
+   "lander": {
+    "US": 81,
+    "PT": 2,
+    "CN": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:225585",
+     "samling": "col:21852",
+     "land": "US",
+     "delstat": "Utah",
+     "plats_nu": {
+      "lng": -109.300552,
+      "lat": 40.441387
+     },
+     "plats_forntida": {
+      "lng": -43.88,
+      "lat": 29.36,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Early Tithonian",
+     "alder_ma": {
+      "aldst": 149.2,
+      "yngst": 145.06
+     },
+     "formation": "Morrison"
+    },
+    {
+     "fynd": "occ:1569278",
+     "samling": "col:91397",
+     "land": "PT",
+     "delstat": "Centro",
+     "plats_nu": {
+      "lng": -9.2,
+      "lat": 39.169998
+     },
+     "plats_forntida": {
+      "lng": 8.17,
+      "lat": 24.13,
+      "modell": "gplates",
+      "platta": "304"
+     },
+     "intervall": "Late Kimmeridgian",
+     "alder_ma": {
+      "aldst": 152.21,
+      "yngst": 149.2
+     },
+     "formation": "Praia da Amoreira-Porto Novo"
+    },
+    {
+     "fynd": "occ:2063721",
+     "samling": "col:278664",
+     "land": "CN",
+     "delstat": "Gansu",
+     "plats_nu": {
+      "lng": 103.782219,
+      "lat": 35.794445
+     },
+     "plats_forntida": {
+      "lng": 117.43,
+      "lat": 32.03,
+      "modell": "gplates",
+      "platta": "604"
+     },
+     "intervall": "Barremian",
+     "alder_ma": {
+      "aldst": 125.77,
+      "yngst": 113.2
+     },
+     "formation": "Upper"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38814&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Stegosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38814"
+   }
+  },
+  {
+   "namn": "Giraffatitan",
+   "auktor": "(Paul 1988)",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:67847",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 42,
+   "fynd_i_filen": 42,
+   "alder_ma": {
+    "aldst": 161.5,
+    "yngst": 143.1,
+    "forsta_intervallets_yngre_grans": 154.8,
+    "sista_intervallets_aldre_grans": 149.2
+   },
+   "intervall": {
+    "aldst": "Oxfordian",
+    "yngst": "Tithonian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Jurassic"
+   },
+   "varldsdelar": {
+    "Afrika": 42
+   },
+   "lander": {
+    "TZ": 42
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:475162",
+     "samling": "col:47148",
+     "land": "TZ",
+     "delstat": "Lindi",
+     "plats_nu": {
+      "lng": 39.229034,
+      "lat": -9.675514
+     },
+     "plats_forntida": {
+      "lng": 31.29,
+      "lat": -37.94,
+      "modell": "gplates",
+      "platta": "701"
+     },
+     "intervall": "Late Kimmeridgian",
+     "alder_ma": {
+      "aldst": 152.21,
+      "yngst": 149.2
+     },
+     "formation": "Tendaguru"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:67847&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Giraffatitan&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "67847"
+   }
+  },
+  {
+   "namn": "Kentrosaurus",
+   "auktor": "Hennig 1915",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38811",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 27,
+   "fynd_i_filen": 27,
+   "alder_ma": {
+    "aldst": 161.5,
+    "yngst": 143.1,
+    "forsta_intervallets_yngre_grans": 154.8,
+    "sista_intervallets_aldre_grans": 149.2
+   },
+   "intervall": {
+    "aldst": "Oxfordian",
+    "yngst": "Tithonian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Jurassic"
+   },
+   "varldsdelar": {
+    "Afrika": 27
+   },
+   "lander": {
+    "TZ": 27
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:475241",
+     "samling": "col:47151",
+     "land": "TZ",
+     "delstat": "Lindi",
+     "plats_nu": {
+      "lng": 39.213799,
+      "lat": -9.679919
+     },
+     "plats_forntida": {
+      "lng": 31.27,
+      "lat": -37.94,
+      "modell": "gplates",
+      "platta": "701"
+     },
+     "intervall": "Late Kimmeridgian",
+     "alder_ma": {
+      "aldst": 152.21,
+      "yngst": 149.2
+     },
+     "formation": "Tendaguru"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38811&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Kentrosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38811"
+   }
+  },
+  {
+   "namn": "Mamenchisaurus",
+   "auktor": "Young 1954",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38670",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 24,
+   "fynd_i_filen": 24,
+   "alder_ma": {
+    "aldst": 168.2,
+    "yngst": 113.2,
+    "forsta_intervallets_yngre_grans": 161.5,
+    "sista_intervallets_aldre_grans": 119.57
+   },
+   "intervall": {
+    "aldst": "Bathonian",
+    "yngst": "Aptian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Asien": 24
+   },
+   "lander": {
+    "CN": 15,
+    "MN": 7,
+    "TH": 2
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:384334",
+     "samling": "col:36569",
+     "land": "CN",
+     "delstat": "Xinjiang",
+     "plats_nu": {
+      "lng": 90.048332,
+      "lat": 44.80389
+     },
+     "plats_forntida": {
+      "lng": 92.81,
+      "lat": 48.73,
+      "modell": "gplates",
+      "platta": "401"
+     },
+     "intervall": "Early Oxfordian",
+     "alder_ma": {
+      "aldst": 161.5,
+      "yngst": 159
+     },
+     "formation": "Shishugou"
+    },
+    {
+     "fynd": "occ:646884",
+     "samling": "col:69913",
+     "land": "MN",
+     "delstat": "Govi-Altay",
+     "plats_nu": {
+      "lng": 95.791664,
+      "lat": 44.133331
+     },
+     "plats_forntida": {
+      "lng": 96.03,
+      "lat": 49.82,
+      "modell": "gplates",
+      "platta": "401"
+     },
+     "intervall": "Tithonian",
+     "alder_ma": {
+      "aldst": 149.2,
+      "yngst": 143.1
+     },
+     "formation": "Ulan Malgait"
+    },
+    {
+     "fynd": "occ:735725",
+     "samling": "col:78979",
+     "land": "TH",
+     "delstat": "Mukdahan",
+     "plats_nu": {
+      "lng": 104.433296,
+      "lat": 16.26667
+     },
+     "plats_forntida": {
+      "lng": 121.19,
+      "lat": 21.24,
+      "modell": "gplates",
+      "platta": "615"
+     },
+     "intervall": "Tithonian",
+     "alder_ma": {
+      "aldst": 149.2,
+      "yngst": 137.05
+     },
+     "formation": "Phu Kradung"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38670&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Mamenchisaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38670"
+   }
+  },
+  {
+   "namn": "Archaeopteryx",
+   "auktor": "Meyer 1861",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:39240",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 10,
+   "fynd_i_filen": 9,
+   "alder_ma": {
+    "aldst": 149.2,
+    "yngst": 121.4,
+    "forsta_intervallets_yngre_grans": 145.06,
+    "sista_intervallets_aldre_grans": 125.77
+   },
+   "intervall": {
+    "aldst": "Tithonian",
+    "yngst": "Barremian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Europa": 9
+   },
+   "lander": {
+    "DE": 8,
+    "ES": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:520475",
+     "samling": "col:53034",
+     "land": "DE",
+     "delstat": "Bayern",
+     "plats_nu": {
+      "lng": 11.203056,
+      "lat": 48.993889
+     },
+     "plats_forntida": {
+      "lng": 23.9,
+      "lat": 32.17,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Early Tithonian",
+     "alder_ma": {
+      "aldst": 149.2,
+      "yngst": 145.06
+     },
+     "formation": "Altmühltal"
+    },
+    {
+     "fynd": "occ:1002844",
+     "samling": "col:122078",
+     "land": "ES",
+     "delstat": "Cuenca",
+     "plats_nu": {
+      "lng": -1.885278,
+      "lat": 40.224445
+     },
+     "plats_forntida": {
+      "lng": 21.41,
+      "lat": 27.04,
+      "modell": "gplates",
+      "platta": "304"
+     },
+     "intervall": "Early Barremian",
+     "alder_ma": {
+      "aldst": 125.77,
+      "yngst": 121.4
+     },
+     "formation": "Camarillas"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:39240&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Archaeopteryx&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "39240"
+   }
+  },
+  {
+   "namn": "Compsognathus",
+   "auktor": "Wagner 1861",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38538",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 4,
+   "fynd_i_filen": 4,
+   "alder_ma": {
+    "aldst": 154.8,
+    "yngst": 145.06,
+    "forsta_intervallets_yngre_grans": 149.2,
+    "sista_intervallets_aldre_grans": 149.2
+   },
+   "intervall": {
+    "aldst": "Kimmeridgian",
+    "yngst": "Tithonian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Jurassic"
+   },
+   "varldsdelar": {
+    "Europa": 4
+   },
+   "lander": {
+    "FR": 2,
+    "PT": 1,
+    "DE": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:372429",
+     "samling": "col:35262",
+     "land": "FR",
+     "delstat": "Provence-Alpes-Côte d'Azur",
+     "plats_nu": {
+      "lng": 6.37315,
+      "lat": 43.705021
+     },
+     "plats_forntida": {
+      "lng": 21.19,
+      "lat": 26.39,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Early Tithonian",
+     "alder_ma": {
+      "aldst": 149.2,
+      "yngst": 145.06
+     },
+     "formation": null
+    },
+    {
+     "fynd": "occ:557162",
+     "samling": "col:57682",
+     "land": "DE",
+     "delstat": "Bayern",
+     "plats_nu": {
+      "lng": 11.983056,
+      "lat": 49.024723
+     },
+     "plats_forntida": {
+      "lng": 24.49,
+      "lat": 32.5,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Late Kimmeridgian",
+     "alder_ma": {
+      "aldst": 152.21,
+      "yngst": 149.2
+     },
+     "formation": "Painten"
+    },
+    {
+     "fynd": "occ:403130",
+     "samling": "col:24563",
+     "land": "PT",
+     "delstat": "Centro",
+     "plats_nu": {
+      "lng": -8.8,
+      "lat": 39.700001
+     },
+     "plats_forntida": {
+      "lng": 9.32,
+      "lat": 24.71,
+      "modell": "gplates",
+      "platta": "304"
+     },
+     "intervall": "Kimmeridgian",
+     "alder_ma": {
+      "aldst": 154.8,
+      "yngst": 149.2
+     },
+     "formation": "Alcobaça"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38538&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Compsognathus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38538"
+   }
+  },
+  {
+   "namn": "Rhamphorhynchus",
+   "auktor": "Meyer 1847",
+   "grupp": "Pterosauria",
+   "pbdb_id": "txn:38476",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 30,
+   "fynd_i_filen": 30,
+   "alder_ma": {
+    "aldst": 159,
+    "yngst": 143.1,
+    "forsta_intervallets_yngre_grans": 157.9,
+    "sista_intervallets_aldre_grans": 149.2
+   },
+   "intervall": {
+    "aldst": "Oxfordian",
+    "yngst": "Tithonian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Jurassic"
+   },
+   "varldsdelar": {
+    "Europa": 29,
+    "Afrika": 1
+   },
+   "lander": {
+    "DE": 25,
+    "PT": 3,
+    "TZ": 1,
+    "UK": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:758414",
+     "samling": "col:59175",
+     "land": "DE",
+     "delstat": "Bayern",
+     "plats_nu": {
+      "lng": 11.584697,
+      "lat": 48.918259
+     },
+     "plats_forntida": {
+      "lng": 24.22,
+      "lat": 32.34,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Late Kimmeridgian",
+     "alder_ma": {
+      "aldst": 152.21,
+      "yngst": 149.2
+     },
+     "formation": "Painten"
+    },
+    {
+     "fynd": "occ:645206",
+     "samling": "col:69698",
+     "land": "PT",
+     "delstat": "Leiria",
+     "plats_nu": {
+      "lng": -8.95391,
+      "lat": 39.909184
+     },
+     "plats_forntida": {
+      "lng": 10.28,
+      "lat": 25.36,
+      "modell": "gplates",
+      "platta": "304"
+     },
+     "intervall": "Middle Oxfordian",
+     "alder_ma": {
+      "aldst": 159,
+      "yngst": 157.9
+     },
+     "formation": "Cabaços"
+    },
+    {
+     "fynd": "occ:818739",
+     "samling": "col:89996",
+     "land": "TZ",
+     "delstat": "Lindi",
+     "plats_nu": {
+      "lng": 39.22842,
+      "lat": -9.704556
+     },
+     "plats_forntida": {
+      "lng": 31.25,
+      "lat": -38.8,
+      "modell": "gplates",
+      "platta": "701"
+     },
+     "intervall": "Tithonian",
+     "alder_ma": {
+      "aldst": 149.2,
+      "yngst": 143.1
+     },
+     "formation": "Tendaguru"
+    },
+    {
+     "fynd": "occ:1328953",
+     "samling": "col:178843",
+     "land": "UK",
+     "delstat": "England",
+     "plats_nu": {
+      "lng": -2.08047,
+      "lat": 50.59539
+     },
+     "plats_forntida": {
+      "lng": 13.11,
+      "lat": 32.32,
+      "modell": "gplates",
+      "platta": "315"
+     },
+     "intervall": "Tithonian",
+     "alder_ma": {
+      "aldst": 149.2,
+      "yngst": 143.1
+     },
+     "formation": "Kimmeridge Clay"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38476&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Rhamphorhynchus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38476"
+   }
+  },
+  {
+   "namn": "Ichthyosaurus",
+   "auktor": "Koenig 1818",
+   "grupp": "Ichthyosauria",
+   "pbdb_id": "txn:36558",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 101,
+   "fynd_i_filen": 101,
+   "alder_ma": {
+    "aldst": 227.3,
+    "yngst": 100.5,
+    "forsta_intervallets_yngre_grans": 215.38,
+    "sista_intervallets_aldre_grans": 106.3
+   },
+   "intervall": {
+    "aldst": "Norian",
+    "yngst": "Albian"
+   },
+   "period": {
+    "aldst": "Triassic",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Europa": 82,
+    "Nordamerika": 9,
+    "Sydamerika": 9,
+    "Asien": 1
+   },
+   "lander": {
+    "UK": 59,
+    "FR": 13,
+    "CL": 8,
+    "US": 6,
+    "DE": 4,
+    "BE": 4,
+    "CH": 2,
+    "CA": 1,
+    "AR": 1,
+    "MX": 1,
+    "GL": 1,
+    "RU": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:821646",
+     "samling": "col:90448",
+     "land": "UK",
+     "delstat": "England",
+     "plats_nu": {
+      "lng": -0.7,
+      "lat": 54.533333
+     },
+     "plats_forntida": {
+      "lng": 16.46,
+      "lat": 42.89,
+      "modell": "gplates",
+      "platta": "315"
+     },
+     "intervall": "Early Toarcian",
+     "alder_ma": {
+      "aldst": 184.2,
+      "yngst": 182.9
+     },
+     "formation": "Whitby Mudstone"
+    },
+    {
+     "fynd": "occ:1134531",
+     "samling": "col:122732",
+     "land": "FR",
+     "delstat": null,
+     "plats_nu": {
+      "lng": -0.51,
+      "lat": 49.035
+     },
+     "plats_forntida": {
+      "lng": 18.85,
+      "lat": 37.7,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Early Toarcian",
+     "alder_ma": {
+      "aldst": 184.2,
+      "yngst": 182.9
+     },
+     "formation": null
+    },
+    {
+     "fynd": "occ:1581428",
+     "samling": "col:223385",
+     "land": "CL",
+     "delstat": "Huasco",
+     "plats_nu": {
+      "lng": -69.940002,
+      "lat": -28.200001
+     },
+     "plats_forntida": {
+      "lng": -23.66,
+      "lat": -29.33,
+      "modell": "gplates",
+      "platta": "291"
+     },
+     "intervall": "Bajocian",
+     "alder_ma": {
+      "aldst": 170.9,
+      "yngst": 168.2
+     },
+     "formation": "Lautaro"
+    },
+    {
+     "fynd": "occ:908188",
+     "samling": "col:102275",
+     "land": "US",
+     "delstat": "Oregon",
+     "plats_nu": {
+      "lng": -124.404442,
+      "lat": 42.591946
+     },
+     "plats_forntida": {
+      "lng": -57.21,
+      "lat": 32.25,
+      "modell": "gplates",
+      "platta": "129"
+     },
+     "intervall": "Tithonian",
+     "alder_ma": {
+      "aldst": 149.2,
+      "yngst": 143.1
+     },
+     "formation": "Otter Point"
+    },
+    {
+     "fynd": "occ:1134529",
+     "samling": "col:139781",
+     "land": "DE",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 9.51,
+      "lat": 48.630001
+     },
+     "plats_forntida": {
+      "lng": 27.0,
+      "lat": 39.43,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Falciferum",
+     "alder_ma": {
+      "aldst": 184.2,
+      "yngst": 182.9
+     },
+     "formation": null
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:36558&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Ichthyosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "36558"
+   }
+  },
+  {
+   "namn": "Yutyrannus",
+   "auktor": "Xu et al. 2012",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:230946",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 1,
+   "fynd_i_filen": 1,
+   "alder_ma": {
+    "aldst": 125.77,
+    "yngst": 119.57,
+    "forsta_intervallets_yngre_grans": 119.57,
+    "sista_intervallets_aldre_grans": 125.77
+   },
+   "intervall": {
+    "aldst": "Barremian",
+    "yngst": "Aptian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Asien": 1
+   },
+   "lander": {
+    "CN": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1032618",
+     "samling": "col:126447",
+     "land": "CN",
+     "delstat": "Liaoning",
+     "plats_nu": {
+      "lng": 120.756104,
+      "lat": 41.469719
+     },
+     "plats_forntida": {
+      "lng": 131.06,
+      "lat": 40.57,
+      "modell": "gplates",
+      "platta": "604"
+     },
+     "intervall": "Late Barremian",
+     "alder_ma": {
+      "aldst": 125.77,
+      "yngst": 119.57
+     },
+     "formation": "Yixian"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:230946&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Yutyrannus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "230946"
+   }
+  },
+  {
+   "namn": "Psittacosaurus",
+   "auktor": "Osborn 1923",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38844",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 70,
+   "fynd_i_filen": 70,
+   "alder_ma": {
+    "aldst": 137.05,
+    "yngst": 100.5,
+    "forsta_intervallets_yngre_grans": 125.77,
+    "sista_intervallets_aldre_grans": 110.1
+   },
+   "intervall": {
+    "aldst": "Valanginian",
+    "yngst": "Albian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Asien": 70
+   },
+   "lander": {
+    "CN": 42,
+    "MN": 19,
+    "RU": 7,
+    "TH": 2
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:458362",
+     "samling": "col:45167",
+     "land": "CN",
+     "delstat": "Gansu",
+     "plats_nu": {
+      "lng": 97.966667,
+      "lat": 41.466667
+     },
+     "plats_forntida": {
+      "lng": 111.34,
+      "lat": 36.39,
+      "modell": "gplates",
+      "platta": "604"
+     },
+     "intervall": "Early Albian",
+     "alder_ma": {
+      "aldst": 113.2,
+      "yngst": 110.1
+     },
+     "formation": "Zhonggou"
+    },
+    {
+     "fynd": "occ:514934",
+     "samling": "col:52127",
+     "land": "MN",
+     "delstat": "Ovorhangai",
+     "plats_nu": {
+      "lng": 101.733887,
+      "lat": 45.395
+     },
+     "plats_forntida": {
+      "lng": 113.15,
+      "lat": 41.46,
+      "modell": "gplates",
+      "platta": "401"
+     },
+     "intervall": "Aptian",
+     "alder_ma": {
+      "aldst": 121.4,
+      "yngst": 113.2
+     },
+     "formation": "Döshuul"
+    },
+    {
+     "fynd": "occ:410874",
+     "samling": "col:39680",
+     "land": "RU",
+     "delstat": "Kemerovo",
+     "plats_nu": {
+      "lng": 87.957779,
+      "lat": 55.903332
+     },
+     "plats_forntida": {
+      "lng": 97.36,
+      "lat": 49.46,
+      "modell": "gplates",
+      "platta": "401"
+     },
+     "intervall": "Aptian",
+     "alder_ma": {
+      "aldst": 121.4,
+      "yngst": 113.2
+     },
+     "formation": "Ilek"
+    },
+    {
+     "fynd": "occ:844049",
+     "samling": "col:93886",
+     "land": "TH",
+     "delstat": "Khon Kaen",
+     "plats_nu": {
+      "lng": 102.933296,
+      "lat": 16.383329
+     },
+     "plats_forntida": {
+      "lng": 123.3,
+      "lat": 9.54,
+      "modell": "gplates",
+      "platta": "615"
+     },
+     "intervall": "Aptian",
+     "alder_ma": {
+      "aldst": 121.4,
+      "yngst": 100.5
+     },
+     "formation": "Khok Kruat"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38844&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Psittacosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38844"
+   }
+  },
+  {
+   "namn": "Iguanodon",
+   "auktor": "Mantell 1825",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38749",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 133,
+   "fynd_i_filen": 132,
+   "alder_ma": {
+    "aldst": 154.8,
+    "yngst": 66,
+    "forsta_intervallets_yngre_grans": 149.2,
+    "sista_intervallets_aldre_grans": 83.6
+   },
+   "intervall": {
+    "aldst": "Kimmeridgian",
+    "yngst": "Maastrichtian"
+   },
+   "period": {
+    "aldst": "Jurassic",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Europa": 128,
+    "Asien": 2,
+    "Afrika": 1,
+    "Nordamerika": 1
+   },
+   "lander": {
+    "UK": 70,
+    "ES": 42,
+    "DE": 6,
+    "FR": 5,
+    "PT": 4,
+    "BE": 1,
+    "SD": 1,
+    "US": 1,
+    "IN": 1,
+    "CN": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:831822",
+     "samling": "col:36581",
+     "land": "UK",
+     "delstat": "England",
+     "plats_nu": {
+      "lng": 0.2,
+      "lat": 52.116699
+     },
+     "plats_forntida": {
+      "lng": 25.93,
+      "lat": 40.01,
+      "modell": "gplates",
+      "platta": "315"
+     },
+     "intervall": "Early Aptian",
+     "alder_ma": {
+      "aldst": 121.4,
+      "yngst": 119.57
+     },
+     "formation": "Woburn Sand"
+    },
+    {
+     "fynd": "occ:458322",
+     "samling": "col:45150",
+     "land": "ES",
+     "delstat": "Valenciana",
+     "plats_nu": {
+      "lng": -0.143333,
+      "lat": 40.591667
+     },
+     "plats_forntida": {
+      "lng": 23.39,
+      "lat": 28.1,
+      "modell": "gplates",
+      "platta": "304"
+     },
+     "intervall": "Early Aptian",
+     "alder_ma": {
+      "aldst": 121.4,
+      "yngst": 119.57
+     },
+     "formation": "Capas Rojas"
+    },
+    {
+     "fynd": "occ:986561",
+     "samling": "col:118324",
+     "land": "DE",
+     "delstat": "Niedersachsen",
+     "plats_nu": {
+      "lng": 9.110278,
+      "lat": 52.260555
+     },
+     "plats_forntida": {
+      "lng": 24.31,
+      "lat": 35.2,
+      "modell": "gplates",
+      "platta": "315"
+     },
+     "intervall": "Late Berriasian",
+     "alder_ma": {
+      "aldst": 139.1,
+      "yngst": 137.05
+     },
+     "formation": "Bückeberg"
+    },
+    {
+     "fynd": "occ:1434593",
+     "samling": "col:200129",
+     "land": "FR",
+     "delstat": "Hauts-de-France",
+     "plats_nu": {
+      "lng": 1.605115,
+      "lat": 50.78104
+     },
+     "plats_forntida": {
+      "lng": 17.31,
+      "lat": 33.08,
+      "modell": "gplates",
+      "platta": "315"
+     },
+     "intervall": "Late Tithonian",
+     "alder_ma": {
+      "aldst": 145.06,
+      "yngst": 141
+     },
+     "formation": null
+    },
+    {
+     "fynd": "occ:343542",
+     "samling": "col:32320",
+     "land": "PT",
+     "delstat": "Lisboa",
+     "plats_nu": {
+      "lng": -9.383333,
+      "lat": 38.799999
+     },
+     "plats_forntida": {
+      "lng": 15.5,
+      "lat": 30.64,
+      "modell": "gplates",
+      "platta": "304"
+     },
+     "intervall": "Early Aptian",
+     "alder_ma": {
+      "aldst": 121.4,
+      "yngst": 119.57
+     },
+     "formation": "Camadas de Almargem"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38749&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Iguanodon&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38749"
+   }
+  },
+  {
+   "namn": "Spinosaurus",
+   "auktor": "Stromer 1915",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38598",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 44,
+   "fynd_i_filen": 44,
+   "alder_ma": {
+    "aldst": 125.77,
+    "yngst": 72.2,
+    "forsta_intervallets_yngre_grans": 110.1,
+    "sista_intervallets_aldre_grans": 83.6
+   },
+   "intervall": {
+    "aldst": "Barremian",
+    "yngst": "Campanian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Afrika": 44
+   },
+   "lander": {
+    "MA": 22,
+    "EG": 6,
+    "NE": 5,
+    "TN": 5,
+    "DZ": 5,
+    "KE": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:262179",
+     "samling": "col:25325",
+     "land": "MA",
+     "delstat": "Drâa-Tafilalet",
+     "plats_nu": {
+      "lng": -4.836939,
+      "lat": 30.505667
+     },
+     "plats_forntida": {
+      "lng": 6.52,
+      "lat": 25.22,
+      "modell": "gplates",
+      "platta": "714"
+     },
+     "intervall": "Early Cenomanian",
+     "alder_ma": {
+      "aldst": 100.5,
+      "yngst": 93.9
+     },
+     "formation": "Gara Sbaa"
+    },
+    {
+     "fynd": "occ:259976",
+     "samling": "col:25127",
+     "land": "EG",
+     "delstat": "Matruh",
+     "plats_nu": {
+      "lng": 28.914782,
+      "lat": 28.43112
+     },
+     "plats_forntida": {
+      "lng": 34.83,
+      "lat": 12.94,
+      "modell": "gplates",
+      "platta": "715"
+     },
+     "intervall": "Early Cenomanian",
+     "alder_ma": {
+      "aldst": 100.5,
+      "yngst": 93.9
+     },
+     "formation": "Baharîje"
+    },
+    {
+     "fynd": "occ:561842",
+     "samling": "col:58577",
+     "land": "NE",
+     "delstat": "Agadez",
+     "plats_nu": {
+      "lng": 5.616667,
+      "lat": 17.933332
+     },
+     "plats_forntida": {
+      "lng": 10.74,
+      "lat": 9.98,
+      "modell": "gplates",
+      "platta": "714"
+     },
+     "intervall": "Early Cenomanian",
+     "alder_ma": {
+      "aldst": 100.5,
+      "yngst": 93.9
+     },
+     "formation": "Echkar"
+    },
+    {
+     "fynd": "occ:1588637",
+     "samling": "col:224512",
+     "land": "DZ",
+     "delstat": "Béchar",
+     "plats_nu": {
+      "lng": -2.4257,
+      "lat": 31.554899
+     },
+     "plats_forntida": {
+      "lng": 9.08,
+      "lat": 25.34,
+      "modell": "gplates",
+      "platta": "714"
+     },
+     "intervall": "Cenomanian",
+     "alder_ma": {
+      "aldst": 100.5,
+      "yngst": 93.9
+     },
+     "formation": "Grès rouges"
+    },
+    {
+     "fynd": "occ:624187",
+     "samling": "col:67203",
+     "land": "TN",
+     "delstat": "Médenine",
+     "plats_nu": {
+      "lng": 10.255789,
+      "lat": 33.172859
+     },
+     "plats_forntida": {
+      "lng": 24.26,
+      "lat": 18.95,
+      "modell": "gplates",
+      "platta": "715"
+     },
+     "intervall": "Late Aptian",
+     "alder_ma": {
+      "aldst": 119.57,
+      "yngst": 110.1
+     },
+     "formation": "Aïn el Guettar"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38598&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Spinosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38598"
+   }
+  },
+  {
+   "namn": "Giganotosaurus",
+   "auktor": "Coria and Salgado 1995",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:54540",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 4,
+   "fynd_i_filen": 4,
+   "alder_ma": {
+    "aldst": 113.2,
+    "yngst": 106.3,
+    "forsta_intervallets_yngre_grans": 110.1,
+    "sista_intervallets_aldre_grans": 110.1
+   },
+   "intervall": {
+    "aldst": "Albian",
+    "yngst": "Albian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Sydamerika": 4
+   },
+   "lander": {
+    "AR": 4
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:297301",
+     "samling": "col:28460",
+     "land": "AR",
+     "delstat": "Neuquén",
+     "plats_nu": {
+      "lng": -68.75,
+      "lat": -39.516388
+     },
+     "plats_forntida": {
+      "lng": -33.76,
+      "lat": -38.33,
+      "modell": "gplates",
+      "platta": "291"
+     },
+     "intervall": "Early Albian",
+     "alder_ma": {
+      "aldst": 113.2,
+      "yngst": 110.1
+     },
+     "formation": "Candeleros"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:54540&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Giganotosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "54540"
+   }
+  },
+  {
+   "namn": "Argentinosaurus",
+   "auktor": "Bonaparte and Coria 1993",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:66645",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 1,
+   "fynd_i_filen": 1,
+   "alder_ma": {
+    "aldst": 110.1,
+    "yngst": 106.3,
+    "forsta_intervallets_yngre_grans": 106.3,
+    "sista_intervallets_aldre_grans": 110.1
+   },
+   "intervall": {
+    "aldst": "Albian",
+    "yngst": "Albian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Sydamerika": 1
+   },
+   "lander": {
+    "AR": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:513500",
+     "samling": "col:51981",
+     "land": "AR",
+     "delstat": "Neuquén",
+     "plats_nu": {
+      "lng": -69.059998,
+      "lat": -38.916672
+     },
+     "plats_forntida": {
+      "lng": -35.6,
+      "lat": -38.34,
+      "modell": "gplates",
+      "platta": "291"
+     },
+     "intervall": "Middle Albian",
+     "alder_ma": {
+      "aldst": 110.1,
+      "yngst": 106.3
+     },
+     "formation": "Huincul"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:66645&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Argentinosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "66645"
+   }
+  },
+  {
+   "namn": "Muttaburrasaurus",
+   "auktor": "Bartholomai and Molnar 1981",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38750",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 3,
+   "fynd_i_filen": 3,
+   "alder_ma": {
+    "aldst": 106.3,
+    "yngst": 93.9,
+    "forsta_intervallets_yngre_grans": 93.9,
+    "sista_intervallets_aldre_grans": 106.3
+   },
+   "intervall": {
+    "aldst": "Albian",
+    "yngst": "Cenomanian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Oceanien": 3
+   },
+   "lander": {
+    "AU": 3
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:474481",
+     "samling": "col:47058",
+     "land": "AU",
+     "delstat": "Queensland",
+     "plats_nu": {
+      "lng": 143.800003,
+      "lat": -20.883329
+     },
+     "plats_forntida": {
+      "lng": 138.99,
+      "lat": -61.46,
+      "modell": "gplates",
+      "platta": "801"
+     },
+     "intervall": "Late Albian",
+     "alder_ma": {
+      "aldst": 106.3,
+      "yngst": 93.9
+     },
+     "formation": "Allaru Mudstone"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38750&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Muttaburrasaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38750"
+   }
+  },
+  {
+   "namn": "Leaellynasaura",
+   "auktor": "Rich and Vickers-Rich 1989",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:57101",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 4,
+   "fynd_i_filen": 4,
+   "alder_ma": {
+    "aldst": 113.2,
+    "yngst": 110.1,
+    "forsta_intervallets_yngre_grans": 110.1,
+    "sista_intervallets_aldre_grans": 113.2
+   },
+   "intervall": {
+    "aldst": "Albian",
+    "yngst": "Albian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Oceanien": 4
+   },
+   "lander": {
+    "AU": 4
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:401697",
+     "samling": "col:38534",
+     "land": "AU",
+     "delstat": "Victoria",
+     "plats_nu": {
+      "lng": 143.403885,
+      "lat": -38.781387
+     },
+     "plats_forntida": {
+      "lng": 114.67,
+      "lat": -80.63,
+      "modell": "gplates",
+      "platta": "801"
+     },
+     "intervall": "Early Albian",
+     "alder_ma": {
+      "aldst": 113.2,
+      "yngst": 110.1
+     },
+     "formation": "Eumeralla"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:57101&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Leaellynasaura&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "57101"
+   }
+  },
+  {
+   "namn": "Deinonychus",
+   "auktor": "Ostrom 1969",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38562",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 47,
+   "fynd_i_filen": 47,
+   "alder_ma": {
+    "aldst": 143.1,
+    "yngst": 93.9,
+    "forsta_intervallets_yngre_grans": 125.77,
+    "sista_intervallets_aldre_grans": 100.5
+   },
+   "intervall": {
+    "aldst": "Berriasian",
+    "yngst": "Cenomanian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Nordamerika": 46,
+    "Sydamerika": 1
+   },
+   "lander": {
+    "US": 46,
+    "BR": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1620755",
+     "samling": "col:14376",
+     "land": "US",
+     "delstat": "Maryland",
+     "plats_nu": {
+      "lng": -76.868889,
+      "lat": 39.070557
+     },
+     "plats_forntida": {
+      "lng": -18.18,
+      "lat": 37.81,
+      "modell": "gplates",
+      "platta": "109"
+     },
+     "intervall": "Late Aptian",
+     "alder_ma": {
+      "aldst": 119.57,
+      "yngst": 113.2
+     },
+     "formation": "Arundel Clay"
+    },
+    {
+     "fynd": "occ:1375643",
+     "samling": "col:187920",
+     "land": "BR",
+     "delstat": "Paraíba",
+     "plats_nu": {
+      "lng": -38.316666,
+      "lat": -6.733333
+     },
+     "plats_forntida": {
+      "lng": 3.55,
+      "lat": -10.85,
+      "modell": "gplates",
+      "platta": "201"
+     },
+     "intervall": "Berriasian",
+     "alder_ma": {
+      "aldst": 143.1,
+      "yngst": 125.77
+     },
+     "formation": "Sousa"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38562&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Deinonychus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38562"
+   }
+  },
+  {
+   "namn": "Velociraptor",
+   "auktor": "Osborn 1924",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38564",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 20,
+   "fynd_i_filen": 20,
+   "alder_ma": {
+    "aldst": 89.8,
+    "yngst": 66,
+    "forsta_intervallets_yngre_grans": 83.6,
+    "sista_intervallets_aldre_grans": 83.6
+   },
+   "intervall": {
+    "aldst": "Coniacian",
+    "yngst": "Maastrichtian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Asien": 19,
+    "Nordamerika": 1
+   },
+   "lander": {
+    "MN": 15,
+    "CN": 3,
+    "CA": 1,
+    "KZ": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:220090",
+     "samling": "col:22685",
+     "land": "MN",
+     "delstat": "Omnogov",
+     "plats_nu": {
+      "lng": 103.333336,
+      "lat": 44.25
+     },
+     "plats_forntida": {
+      "lng": 98.4,
+      "lat": 39.15,
+      "modell": "gplates",
+      "platta": "628"
+     },
+     "intervall": "Late Campanian",
+     "alder_ma": {
+      "aldst": 83.6,
+      "yngst": 72.2
+     },
+     "formation": "Djadokhta"
+    },
+    {
+     "fynd": "occ:778835",
+     "samling": "col:83719",
+     "land": "CN",
+     "delstat": "Nei Mongol",
+     "plats_nu": {
+      "lng": 106.723892,
+      "lat": 41.788055
+     },
+     "plats_forntida": {
+      "lng": 102.29,
+      "lat": 37.14,
+      "modell": "gplates",
+      "platta": "604"
+     },
+     "intervall": "Campanian",
+     "alder_ma": {
+      "aldst": 83.6,
+      "yngst": 72.2
+     },
+     "formation": "Bayan Mandahu"
+    },
+    {
+     "fynd": "occ:557946",
+     "samling": "col:53132",
+     "land": "KZ",
+     "delstat": "Turkistan",
+     "plats_nu": {
+      "lng": 68.535004,
+      "lat": 42.761002
+     },
+     "plats_forntida": {
+      "lng": 72.63,
+      "lat": 35.43,
+      "modell": "gplates",
+      "platta": "402"
+     },
+     "intervall": "Coniacian",
+     "alder_ma": {
+      "aldst": 89.8,
+      "yngst": 83.6
+     },
+     "formation": "Dabrazhin"
+    },
+    {
+     "fynd": "occ:220011",
+     "samling": "col:22657",
+     "land": "CA",
+     "delstat": "Alberta",
+     "plats_nu": {
+      "lng": -111.524582,
+      "lat": 50.727234
+     },
+     "plats_forntida": {
+      "lng": -65.73,
+      "lat": 60.92,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Late Campanian",
+     "alder_ma": {
+      "aldst": 83.6,
+      "yngst": 72.2
+     },
+     "formation": "Dinosaur Park"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38564&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Velociraptor&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38564"
+   }
+  },
+  {
+   "namn": "Tyrannosaurus",
+   "auktor": "Osborn 1905",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38613",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 85,
+   "fynd_i_filen": 85,
+   "alder_ma": {
+    "aldst": 83.6,
+    "yngst": 66,
+    "forsta_intervallets_yngre_grans": 72.2,
+    "sista_intervallets_aldre_grans": 72.2
+   },
+   "intervall": {
+    "aldst": "Campanian",
+    "yngst": "Maastrichtian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Nordamerika": 85
+   },
+   "lander": {
+    "US": 78,
+    "CA": 6,
+    "MX": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:280101",
+     "samling": "col:26760",
+     "land": "US",
+     "delstat": "Wyoming",
+     "plats_nu": {
+      "lng": -104.456505,
+      "lat": 43.489639
+     },
+     "plats_forntida": {
+      "lng": -65.56,
+      "lat": 53.97,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Late Maastrichtian",
+     "alder_ma": {
+      "aldst": 72.2,
+      "yngst": 66
+     },
+     "formation": "Lance"
+    },
+    {
+     "fynd": "occ:139292",
+     "samling": "col:11917",
+     "land": "CA",
+     "delstat": "Alberta",
+     "plats_nu": {
+      "lng": -113.0289,
+      "lat": 51.906399
+     },
+     "plats_forntida": {
+      "lng": -68.22,
+      "lat": 64.06,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Late Maastrichtian",
+     "alder_ma": {
+      "aldst": 72.2,
+      "yngst": 66
+     },
+     "formation": "Scollard"
+    },
+    {
+     "fynd": "occ:1199943",
+     "samling": "col:155214",
+     "land": "MX",
+     "delstat": "Sonora",
+     "plats_nu": {
+      "lng": -109.0,
+      "lat": 31.0
+     },
+     "plats_forntida": {
+      "lng": -77.03,
+      "lat": 43.75,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Maastrichtian",
+     "alder_ma": {
+      "aldst": 72.2,
+      "yngst": 66
+     },
+     "formation": "Lomas Coloradas"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38613&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Tyrannosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38613"
+   }
+  },
+  {
+   "namn": "Triceratops",
+   "auktor": "Marsh 1889",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38862",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 166,
+   "fynd_i_filen": 159,
+   "alder_ma": {
+    "aldst": 83.6,
+    "yngst": 66,
+    "forsta_intervallets_yngre_grans": 72.2,
+    "sista_intervallets_aldre_grans": 72.2
+   },
+   "intervall": {
+    "aldst": "Campanian",
+    "yngst": "Maastrichtian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Nordamerika": 159
+   },
+   "lander": {
+    "US": 142,
+    "CA": 17
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:256118",
+     "samling": "col:24851",
+     "land": "US",
+     "delstat": "North Dakota",
+     "plats_nu": {
+      "lng": -104.021111,
+      "lat": 46.466389
+     },
+     "plats_forntida": {
+      "lng": -62.8,
+      "lat": 56.52,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Late Maastrichtian",
+     "alder_ma": {
+      "aldst": 72.2,
+      "yngst": 66
+     },
+     "formation": "Hell Creek"
+    },
+    {
+     "fynd": "occ:463049",
+     "samling": "col:45675",
+     "land": "CA",
+     "delstat": "Saskatchewan",
+     "plats_nu": {
+      "lng": -106.596603,
+      "lat": 49.036098
+     },
+     "plats_forntida": {
+      "lng": -63.48,
+      "lat": 59.59,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Late Maastrichtian",
+     "alder_ma": {
+      "aldst": 72.2,
+      "yngst": 66
+     },
+     "formation": "Frenchman"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38862&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Triceratops&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38862"
+   }
+  },
+  {
+   "namn": "Majungasaurus",
+   "auktor": "Lavocat 1955",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38582",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 25,
+   "fynd_i_filen": 25,
+   "alder_ma": {
+    "aldst": 72.2,
+    "yngst": 66,
+    "forsta_intervallets_yngre_grans": 66,
+    "sista_intervallets_aldre_grans": 72.2
+   },
+   "intervall": {
+    "aldst": "Maastrichtian",
+    "yngst": "Maastrichtian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Afrika": 25
+   },
+   "lander": {
+    "MG": 25
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:343957",
+     "samling": "col:32366",
+     "land": "MG",
+     "delstat": "Mahajanga",
+     "plats_nu": {
+      "lng": 46.582222,
+      "lat": -15.907778
+     },
+     "plats_forntida": {
+      "lng": 43.75,
+      "lat": -36.57,
+      "modell": "gplates",
+      "platta": "702"
+     },
+     "intervall": "Maastrichtian",
+     "alder_ma": {
+      "aldst": 72.2,
+      "yngst": 66
+     },
+     "formation": "Maevarano"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38582&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Majungasaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38582"
+   }
+  },
+  {
+   "namn": "Therizinosaurus",
+   "auktor": "Maleev 1954",
+   "grupp": "Dinosauria",
+   "pbdb_id": "txn:38553",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 2,
+   "fynd_i_filen": 2,
+   "alder_ma": {
+    "aldst": 72.2,
+    "yngst": 66,
+    "forsta_intervallets_yngre_grans": 66,
+    "sista_intervallets_aldre_grans": 72.2
+   },
+   "intervall": {
+    "aldst": "Maastrichtian",
+    "yngst": "Maastrichtian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Asien": 2
+   },
+   "lander": {
+    "MN": 2
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:809200",
+     "samling": "col:88554",
+     "land": "MN",
+     "delstat": "Omnogov",
+     "plats_nu": {
+      "lng": 101.275002,
+      "lat": 43.491669
+     },
+     "plats_forntida": {
+      "lng": 94.52,
+      "lat": 36.55,
+      "modell": "gplates",
+      "platta": "628"
+     },
+     "intervall": "Maastrichtian",
+     "alder_ma": {
+      "aldst": 72.2,
+      "yngst": 66
+     },
+     "formation": "Nemegt"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38553&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Therizinosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38553"
+   }
+  },
+  {
+   "namn": "Pteranodon",
+   "auktor": "Marsh 1876",
+   "grupp": "Pterosauria",
+   "pbdb_id": "txn:38502",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 43,
+   "fynd_i_filen": 43,
+   "alder_ma": {
+    "aldst": 89.8,
+    "yngst": 72.2,
+    "forsta_intervallets_yngre_grans": 83.6,
+    "sista_intervallets_aldre_grans": 83.6
+   },
+   "intervall": {
+    "aldst": "Coniacian",
+    "yngst": "Campanian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Nordamerika": 43
+   },
+   "lander": {
+    "US": 43
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:785636",
+     "samling": "col:84697",
+     "land": "US",
+     "delstat": "Kansas",
+     "plats_nu": {
+      "lng": -100.866669,
+      "lat": 38.799999
+     },
+     "plats_forntida": {
+      "lng": -61.64,
+      "lat": 46.77,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Santonian",
+     "alder_ma": {
+      "aldst": 85.7,
+      "yngst": 83.6
+     },
+     "formation": "Niobrara"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38502&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Pteranodon&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38502"
+   }
+  },
+  {
+   "namn": "Elasmosaurus",
+   "auktor": "Cope 1868",
+   "grupp": "Plesiosauria",
+   "pbdb_id": "txn:36469",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 9,
+   "fynd_i_filen": 9,
+   "alder_ma": {
+    "aldst": 93.9,
+    "yngst": 72.2,
+    "forsta_intervallets_yngre_grans": 89.8,
+    "sista_intervallets_aldre_grans": 83.6
+   },
+   "intervall": {
+    "aldst": "Turonian",
+    "yngst": "Campanian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Cretaceous"
+   },
+   "varldsdelar": {
+    "Asien": 7,
+    "Nordamerika": 2
+   },
+   "lander": {
+    "JP": 7,
+    "US": 2
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:851377",
+     "samling": "col:94682",
+     "land": "JP",
+     "delstat": "Hokkaido",
+     "plats_nu": {
+      "lng": 141.833328,
+      "lat": 43.166668
+     },
+     "plats_forntida": {
+      "lng": 136.57,
+      "lat": 51.34,
+      "modell": "gplates",
+      "platta": "610"
+     },
+     "intervall": "Early Santonian",
+     "alder_ma": {
+      "aldst": 85.7,
+      "yngst": 83.6
+     },
+     "formation": null
+    },
+    {
+     "fynd": "occ:720541",
+     "samling": "col:77321",
+     "land": "US",
+     "delstat": "Kansas",
+     "plats_nu": {
+      "lng": -101.373848,
+      "lat": 39.013397
+     },
+     "plats_forntida": {
+      "lng": -62.32,
+      "lat": 47.34,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Early Campanian",
+     "alder_ma": {
+      "aldst": 83.6,
+      "yngst": 72.2
+     },
+     "formation": "Pierre Shale"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:36469&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Elasmosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "36469"
+   }
+  },
+  {
+   "namn": "Mosasaurus",
+   "auktor": "Parkinson 1822",
+   "grupp": "Mosasauridae",
+   "pbdb_id": "txn:36402",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 130,
+   "fynd_i_filen": 128,
+   "alder_ma": {
+    "aldst": 100.5,
+    "yngst": 61.66,
+    "forsta_intervallets_yngre_grans": 89.8,
+    "sista_intervallets_aldre_grans": 72.2
+   },
+   "intervall": {
+    "aldst": "Cenomanian",
+    "yngst": "Danian"
+   },
+   "period": {
+    "aldst": "Cretaceous",
+    "yngst": "Paleogene"
+   },
+   "varldsdelar": {
+    "Nordamerika": 63,
+    "Europa": 31,
+    "Asien": 16,
+    "Afrika": 8,
+    "Oceanien": 4,
+    "Sydamerika": 3,
+    "Antarktis": 3
+   },
+   "lander": {
+    "US": 59,
+    "SY": 8,
+    "UK": 4,
+    "MA": 4,
+    "NZ": 4,
+    "PL": 4,
+    "NL": 4,
+    "BE": 4,
+    "ES": 4,
+    "RU": 3,
+    "JP": 3,
+    "DK": 3,
+    "IT": 3,
+    "AQ": 3,
+    "CA": 2,
+    "FR": 2,
+    "CU": 2,
+    "BR": 2,
+    "TR": 1,
+    "BG": 1,
+    "SE": 1,
+    "AO": 1,
+    "CD": 1,
+    "JO": 1,
+    "ZA": 1,
+    "NE": 1,
+    "AR": 1,
+    "DE": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:934266",
+     "samling": "col:107505",
+     "land": "US",
+     "delstat": "Mississippi",
+     "plats_nu": {
+      "lng": -88.4925,
+      "lat": 33.512501
+     },
+     "plats_forntida": {
+      "lng": -49.58,
+      "lat": 37.58,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Santonian",
+     "alder_ma": {
+      "aldst": 85.7,
+      "yngst": 83.6
+     },
+     "formation": "Eutaw"
+    },
+    {
+     "fynd": "occ:983545",
+     "samling": "col:117849",
+     "land": "SY",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 37.666668,
+      "lat": 34.333332
+     },
+     "plats_forntida": {
+      "lng": 39.76,
+      "lat": 12.23,
+      "modell": "gplates",
+      "platta": "503"
+     },
+     "intervall": "Late Campanian",
+     "alder_ma": {
+      "aldst": 83.6,
+      "yngst": 66
+     },
+     "formation": null
+    },
+    {
+     "fynd": "occ:894705",
+     "samling": "col:99159",
+     "land": "MA",
+     "delstat": null,
+     "plats_nu": {
+      "lng": -6.633333,
+      "lat": 32.883331
+     },
+     "plats_forntida": {
+      "lng": 2.19,
+      "lat": 21.07,
+      "modell": "gplates",
+      "platta": "707"
+     },
+     "intervall": "Late Maastrichtian",
+     "alder_ma": {
+      "aldst": 72.2,
+      "yngst": 66
+     },
+     "formation": "Couche III"
+    },
+    {
+     "fynd": "occ:978720",
+     "samling": "col:27818",
+     "land": "PL",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 21.966667,
+      "lat": 51.333332
+     },
+     "plats_forntida": {
+      "lng": 28.06,
+      "lat": 37.8,
+      "modell": "gplates",
+      "platta": "302"
+     },
+     "intervall": "Late Maastrichtian",
+     "alder_ma": {
+      "aldst": 72.2,
+      "yngst": 66
+     },
+     "formation": "Opoka"
+    },
+    {
+     "fynd": "occ:1098524",
+     "samling": "col:138726",
+     "land": "NL",
+     "delstat": "Limburg",
+     "plats_nu": {
+      "lng": 5.683333,
+      "lat": 50.816666
+     },
+     "plats_forntida": {
+      "lng": 15.08,
+      "lat": 38.41,
+      "modell": "gplates",
+      "platta": "315"
+     },
+     "intervall": "Late Maastrichtian",
+     "alder_ma": {
+      "aldst": 72.2,
+      "yngst": 66
+     },
+     "formation": "Maastricht"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:36402&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Mosasaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "36402"
+   }
+  },
+  {
+   "namn": "Paradoxides",
+   "auktor": "Brongniart 1822",
+   "grupp": "Trilobita",
+   "pbdb_id": "txn:19422",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 147,
+   "fynd_i_filen": 122,
+   "alder_ma": {
+    "aldst": 516.2,
+    "yngst": 497,
+    "forsta_intervallets_yngre_grans": 508.2,
+    "sista_intervallets_aldre_grans": 500.5
+   },
+   "intervall": {
+    "aldst": "Stage 3",
+    "yngst": "Guzhangian"
+   },
+   "period": {
+    "aldst": "Cambrian",
+    "yngst": "Cambrian"
+   },
+   "varldsdelar": {
+    "Europa": 84,
+    "Asien": 24,
+    "Nordamerika": 14
+   },
+   "lander": {
+    "CZ": 32,
+    "TR": 17,
+    "ES": 15,
+    "FR": 9,
+    "CA": 9,
+    "SE": 8,
+    "RU": 7,
+    "PL": 7,
+    "US": 5,
+    "NO": 5,
+    "UK": 4,
+    "DK": 3,
+    "IT": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:627876",
+     "samling": "col:67708",
+     "land": "CZ",
+     "delstat": "Bohemia",
+     "plats_nu": {
+      "lng": 13.966667,
+      "lat": 49.783333
+     },
+     "plats_forntida": {
+      "lng": 9.04,
+      "lat": -57.53,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Amgan",
+     "alder_ma": {
+      "aldst": 508.2,
+      "yngst": 504.5
+     },
+     "formation": "Jince"
+    },
+    {
+     "fynd": "occ:1202389",
+     "samling": "col:155479",
+     "land": "TR",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 37.75,
+      "lat": 37.799999
+     },
+     "plats_forntida": {
+      "lng": 62.45,
+      "lat": -57.72,
+      "modell": "gplates",
+      "platta": "504"
+     },
+     "intervall": "Boomerangian",
+     "alder_ma": {
+      "aldst": 500.5,
+      "yngst": 499
+     },
+     "formation": "Sosink"
+    },
+    {
+     "fynd": "occ:822491",
+     "samling": "col:90553",
+     "land": "ES",
+     "delstat": "Zaragoza",
+     "plats_nu": {
+      "lng": -1.766667,
+      "lat": 41.658333
+     },
+     "plats_forntida": {
+      "lng": -4.91,
+      "lat": -70.78,
+      "modell": "gplates",
+      "platta": "304"
+     },
+     "intervall": "Solvan",
+     "alder_ma": {
+      "aldst": 508.2,
+      "yngst": 504.5
+     },
+     "formation": "Murero"
+    },
+    {
+     "fynd": "occ:1698581",
+     "samling": "col:240657",
+     "land": "CA",
+     "delstat": "New Brunswick",
+     "plats_nu": {
+      "lng": -65.658333,
+      "lat": 45.424999
+     },
+     "plats_forntida": {
+      "lng": -120.73,
+      "lat": -42.49,
+      "modell": "gplates",
+      "platta": "108"
+     },
+     "intervall": "Drumian",
+     "alder_ma": {
+      "aldst": 504.5,
+      "yngst": 500.5
+     },
+     "formation": "Manuel River"
+    },
+    {
+     "fynd": "occ:542173",
+     "samling": "col:56727",
+     "land": "FR",
+     "delstat": null,
+     "plats_nu": {
+      "lng": -0.251111,
+      "lat": 47.085556
+     },
+     "plats_forntida": {
+      "lng": -5.98,
+      "lat": -65.87,
+      "modell": "gplates",
+      "platta": "305"
+     },
+     "intervall": "Middle Cambrian",
+     "alder_ma": {
+      "aldst": 506.5,
+      "yngst": 497
+     },
+     "formation": "Quartzites et Poudingues de Trémentines"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:19422&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Paradoxides&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "19422"
+   }
+  },
+  {
+   "namn": "Olenellus",
+   "auktor": "(Hall 1861)",
+   "grupp": "Trilobita",
+   "pbdb_id": "txn:19149",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 353,
+   "fynd_i_filen": 332,
+   "alder_ma": {
+    "aldst": 521,
+    "yngst": 486.85,
+    "forsta_intervallets_yngre_grans": 516,
+    "sista_intervallets_aldre_grans": 497
+   },
+   "intervall": {
+    "aldst": "Stage 3",
+    "yngst": "Stage 10"
+   },
+   "period": {
+    "aldst": "Cambrian",
+    "yngst": "Cambrian"
+   },
+   "varldsdelar": {
+    "Nordamerika": 327,
+    "Europa": 4,
+    "Sydamerika": 1
+   },
+   "lander": {
+    "US": 258,
+    "CA": 63,
+    "GL": 5,
+    "SJ": 4,
+    "MX": 1,
+    "AR": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1556870",
+     "samling": "col:219700",
+     "land": "US",
+     "delstat": "California",
+     "plats_nu": {
+      "lng": -115.476593,
+      "lat": 34.541073
+     },
+     "plats_forntida": {
+      "lng": -138.55,
+      "lat": 30.21,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Delamaran",
+     "alder_ma": {
+      "aldst": 509.7,
+      "yngst": 505.3
+     },
+     "formation": "Cadiz"
+    },
+    {
+     "fynd": "occ:1277",
+     "samling": "col:187",
+     "land": "CA",
+     "delstat": "British Columbia",
+     "plats_nu": {
+      "lng": -119.25,
+      "lat": 52.833332
+     },
+     "plats_forntida": {
+      "lng": -119.05,
+      "lat": 39.62,
+      "modell": "gplates",
+      "platta": "101"
+     },
+     "intervall": "Delamaran",
+     "alder_ma": {
+      "aldst": 509.7,
+      "yngst": 505.3
+     },
+     "formation": "Mount Whyte"
+    },
+    {
+     "fynd": "occ:495139",
+     "samling": "col:50036",
+     "land": "GL",
+     "delstat": "Freuchen Land",
+     "plats_nu": {
+      "lng": -42.0,
+      "lat": 82.0
+     },
+     "plats_forntida": {
+      "lng": -84.45,
+      "lat": 26.14,
+      "modell": "gplates",
+      "platta": "102"
+     },
+     "intervall": "Dyeran",
+     "alder_ma": {
+      "aldst": 515.3,
+      "yngst": 509.7
+     },
+     "formation": "Henson Gletscher"
+    },
+    {
+     "fynd": "occ:1520705",
+     "samling": "col:212581",
+     "land": "SJ",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 15.946667,
+      "lat": 76.849724
+     },
+     "plats_forntida": {
+      "lng": -59.62,
+      "lat": 25.02,
+      "modell": "gplates",
+      "platta": "309"
+     },
+     "intervall": "Furongian",
+     "alder_ma": {
+      "aldst": 497,
+      "yngst": 486.85
+     },
+     "formation": "Sofiekammen"
+    },
+    {
+     "fynd": "occ:129560",
+     "samling": "col:10684",
+     "land": "MX",
+     "delstat": null,
+     "plats_nu": {
+      "lng": -111.933334,
+      "lat": 30.424999
+     },
+     "plats_forntida": {
+      "lng": -143.96,
+      "lat": 30.19,
+      "modell": "gplates",
+      "platta": "104"
+     },
+     "intervall": "Dyeran",
+     "alder_ma": {
+      "aldst": 515.3,
+      "yngst": 509.7
+     },
+     "formation": "Buelna"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:19149&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Olenellus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "19149"
+   }
+  }
+ ]
+}

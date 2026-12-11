@@ -202,6 +202,8 @@ python3 tools/hamta_lokalt.py --namn jordens-historia-1 --jordens-historia --pus
 
 Skriptet hämtar allt; urvalet (20–40 välkända arter) görs av agenten efteråt. Inget visas på globen förrän tidsmodellen i #397 är bestämd.
 
+**Urvalet (utkast):** `python3 tools/jordens_urval.py <mapp med pbdb-filerna>` (grenen `inkommande/jordens-historia-1`, läs in den med `git checkout origin/inkommande/jordens-historia-1 -- inkommande/jordens-historia-1`) skriver `data/utkast/jordens-historia/urval-arter.json` för de 36 släkten som står i skriptet. Allt utom listan med släktesnamn är PBDB:s egna värden. Händelserna står i `urval-handelser.json` (för hand, med jämförelse mellan Wikipedia, Wikidata och PBDB:s tidsskala). Båda läses inte av appen.
+
 Skriv sedan till Claude Code: "Grenen `inkommande/jordens-historia-1` finns".
 
 ## Sök och hämta bilder till händelser som saknar bild (#2463–#2467)

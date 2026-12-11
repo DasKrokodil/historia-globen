@@ -1,0 +1,268 @@
+{
+ "schema": "historia-globen/jordens-historia-urval-handelser@1",
+ "status": "utkast: läses inte av appen; inget visas på globen före tidsmodellen i #397 (beslut 2026-12-10). Granskas av forhistoriker innan något byggs.",
+ "review": "draft",
+ "hamtat": "2026-12-11 (grenen inkommande/jordens-historia-1, tools/hamta_lokalt.py --jordens-historia)",
+ "regler": [
+  "Tider är år före nutid i miljoner år (Ma) som spann; inga egna uppgifter. Varje rad anger vilken källa värdet kommer från.",
+  "Wikipedia-inledningarna lästes och värdena skrevs av här i egna ord (ingen text kopierad). Mallar som {{Ma|…}} som inte fylls i i API-svaret är markerade 'mall utan värde i hämtningen'.",
+  "PBDB:s tidsskala (ICS-skalan som PBDB återger, CC0) ger gränsvärden för perioder; Wikidata (CC0) ger händelsetid där den finns (P585 tidpunkt, P580/P582 start/slut, P571 bildades) med Wikidatas precision.",
+  "Där källorna skiljer sig står det i 'skiljer'. Inget har höjts över draft."
+ ],
+ "kallor": {
+  "pbdb_tidsskala": "pbdb-tidsskala.json, hämtad 2026-12-11, licens CC0 (https://creativecommons.org/publicdomain/zero/1.0/)",
+  "wikidata": "wikidata-teman-1.json, hämtad 2026-12-11, licens CC0",
+  "wikipedia": "engelska Wikipedia, artikelns inledning, hämtad 2026-12-11 (sekundärkälla; CC BY-SA, inget kopierat)"
+ },
+ "handelser": [
+  {
+   "id": "mansken",
+   "namn_en": "Giant-impact hypothesis",
+   "namn_sv": "kollisionsteorin",
+   "qid": "Q723219",
+   "typ": "hypotes (månens uppkomst)",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": "cirka 4 500", "anm": "tidiga hadeikum, cirka 20–100 miljoner år efter solsystemets bildande"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 4567, "yngst": 4031}, "anm": "Hadeikum (eon)"}
+   ],
+   "skiljer": null,
+   "bilder": ["File:Artist's concept of collision at HD 172555.jpg", "File:Giant impact.jpg"]
+  },
+  {
+   "id": "syresattning",
+   "namn_en": "Great Oxidation Event",
+   "qid": "Q837561",
+   "typ": "förändring av atmosfären",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": {"aldst": 2460, "yngst": 2060}, "anm": "började cirka 2,46–2,426 miljarder år sedan (siderium), slutade cirka 2,06 miljarder år sedan (rhyacium)"},
+    {"kalla": "Wikidata", "alder_ma": "2 450", "anm": "P585, precision tiotals miljoner år"}
+   ],
+   "skiljer": "Mindre skillnad: Wikidata anger en tidpunkt (2 450), Wikipedia ett spann (2 460 till 2 060). Spannet följer.",
+   "bilder": []
+  },
+  {
+   "id": "snobollsjorden",
+   "namn_en": "Snowball Earth",
+   "namn_sv": "Snöbollsjorden",
+   "qid": "Q214689",
+   "typ": "hypotes (global nedisning), omstridd",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": {"sturtiska": "cirka 717–660", "marinoiska": "cirka 650–635"}, "anm": "två nedisningsperioder under kryogenium"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 720, "yngst": 635}, "anm": "Kryogenium (period)"}
+   ],
+   "skiljer": "Omstritt: hypotesen om att jorden var helt frusen bestrids av en del forskare (isfri ekvatorzon eller 'slushball'). Märks 'Omstritt' enligt #1518.",
+   "bilder": ["File:Snowball Huronian.jpg"]
+  },
+  {
+   "id": "rodinia",
+   "namn_en": "Rodinia",
+   "qid": "Q185161",
+   "typ": "superkontinent",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": {"bildades": "1 260–900", "splittrades": "750–633"}, "anm": "att 'bildades' och 'splittrades' är spann, inte ögonblick"}
+   ],
+   "skiljer": "Wikidatas slutdatum (P582) är 'okänt värde' och används inte. Kontinentens form är dåligt känd: paleomagnetiken ger breddgrad men inte längdgrad.",
+   "bilder": ["File:Rodinia 900Ma.jpg"]
+  },
+  {
+   "id": "ediacarafaunan",
+   "namn_en": "Ediacaran biota",
+   "namn_sv": "Ediacarafauna",
+   "qid": "Q723846",
+   "typ": "organismgrupp",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": {"aldst": 635, "yngst": 538.8}, "anm": "levde under ediacarium; en föreslagen snabb diversifiering ('Avalon-explosionen') cirka 575"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 635, "yngst": 538.8}, "anm": "Ediacarium (period)"}
+   ],
+   "skiljer": null,
+   "bilder": ["File:DickinsoniaCostata.jpg"]
+  },
+  {
+   "id": "kambriska-explosionen",
+   "namn_en": "Cambrian explosion",
+   "namn_sv": "Kambriska explosionen",
+   "qid": "Q32919",
+   "typ": "evolutionär strålning",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": "cirka 538,8", "anm": "början i tidiga kambrium; varade 13–25 miljoner år"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": 538.8, "anm": "kambriums början"},
+    {"kalla": "Wikidata", "alder_ma": "543", "anm": "P585, precision miljoner år"}
+   ],
+   "skiljer": "Källorna skiljer sig: Wikidata anger 543 Ma, vilket är den äldre gränsen för kambrium; den nuvarande ICS-skalan (PBDB, Wikipedia) har 538,8. 538,8 följer.",
+   "bilder": []
+  },
+  {
+   "id": "ordovicisk-diversifiering",
+   "namn_en": "Great Ordovician Biodiversification Event",
+   "qid": "Q5599717",
+   "typ": "evolutionär strålning",
+   "tid": [
+    {"kalla": "Wikidata", "alder_ma": {"aldst": 497.05, "yngst": 467.33}, "anm": "P580/P582 start och slut, precision tiotusentals år"},
+    {"kalla": "Wikipedia", "alder_ma": "under hela ordovicium", "anm": "cirka 40 miljoner år efter den kambriska explosionen; skedde inte samtidigt överallt"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 486.85, "yngst": 443.1}, "anm": "Ordovicium (period)"}
+   ],
+   "skiljer": "Wikidatas start (497,05) ligger i kambrium, före ordovicium (486,85). Wikipedia säger 'under ordovicium'. Ska avgöras av forhistoriker.",
+   "bilder": []
+  },
+  {
+   "id": "sen-ordovicisk-utdoende",
+   "namn_en": "Late Ordovician mass extinction",
+   "namn_sv": "Ordovicium-silur-utdöendet",
+   "qid": "Q1065985",
+   "typ": "massutdöende (ett av 'de fem stora')",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": "cirka 445"},
+    {"kalla": "Wikidata", "alder_ma": "443,8", "anm": "P585, precision hundratusentals år"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 445.2, "yngst": 443.1}, "anm": "Hirnantium"}
+   ],
+   "skiljer": "Mindre skillnad (443,8 mot cirka 445). Båda ligger inom hirnantium, så ett spann 445,2–443,1 är ärligast.",
+   "bilder": ["File:Ordovician extinction.jpg"]
+  },
+  {
+   "id": "sen-devonskt-utdoende",
+   "namn_en": "Late Devonian mass extinction",
+   "namn_sv": "Devonska utdöendet",
+   "qid": "Q678023",
+   "typ": "massutdöende (ett av 'de fem stora')",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": {"kellwasser": 372.15, "hangenberg": 358.86}, "anm": "två skeden cirka 13 miljoner år isär; hur länge det pågick är osäkert (0,5–25 miljoner år)"},
+    {"kalla": "Wikidata", "alder_ma": "372,2", "anm": "P585, precision hundratusentals år"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": {"frasnium_famennium": 372.15, "devon_karbon": 358.86}}
+   ],
+   "skiljer": "Stämmer. Wikidata har bara det första skedet; ska skrivas som två skeden med osäkerheten öppen.",
+   "bilder": []
+  },
+  {
+   "id": "karbonskogens-kollaps",
+   "namn_en": "Carboniferous rainforest collapse",
+   "qid": "Q5038049",
+   "typ": "mindre utdöende",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": "cirka 305", "anm": "slutet av moscovium, in i tidiga kasimovium"},
+    {"kalla": "Wikidata", "alder_ma": "307", "anm": "P585, precision miljoner år"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": {"moscovium_kasimovium": 307}}
+   ],
+   "skiljer": "Källorna skiljer sig något (305 mot 307). Skrivs som 'cirka 305–307 miljoner år sedan'.",
+   "bilder": []
+  },
+  {
+   "id": "pangaea",
+   "namn_en": "Pangaea",
+   "namn_sv": "Pangaea",
+   "qid": "Q4398",
+   "typ": "superkontinent",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": {"samlades": "cirka 335 (karbon)", "bryts_upp": "cirka 175 (början av jura)"}},
+    {"kalla": "Wikidata", "alder_ma": "175", "anm": "P582 slut, precision miljoner år"}
+   ],
+   "skiljer": "Wikidata har bara slutet (175). PBDB:s jura börjar 201,4; Wikipedia och Wikidata säger 175. Uppbrottet var ett långt förlopp, inte ett ögonblick.",
+   "bilder": ["File:Pangea animation 03.gif"]
+  },
+  {
+   "id": "perm-trias-utdoendet",
+   "namn_en": "Permian–Triassic extinction event",
+   "namn_sv": "Perm–trias-utdöendet",
+   "qid": "Q141118",
+   "typ": "massutdöende (det största)",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": "cirka 251,902", "anm": "huvudpulsen i havet under 60 000–100 000 år; om landlivet följde samtidigt är omstritt"},
+    {"kalla": "Wikidata", "alder_ma": "251,9", "anm": "P585, precision hundratusentals år"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": 251.902, "anm": "gräns perm–trias"}
+   ],
+   "skiljer": "Stämmer. Andelarna i artikeln (till exempel 81 % av havets arter) hör till den artikelns uppskattning och ska följa med som 'uppskattning'.",
+   "bilder": []
+  },
+  {
+   "id": "trias-jura-utdoendet",
+   "namn_en": "Triassic–Jurassic extinction event",
+   "qid": null,
+   "typ": "massutdöende (ett av 'de fem stora')",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": "gränsen trias–jura (mall utan värde i hämtningen)"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": 201.4, "anm": "gräns trias–jura"}
+   ],
+   "skiljer": null,
+   "anm": "Hittades inte som Wikidata-post i hämtningen (ingen Q-id). Slås upp separat före bygget.",
+   "bilder": []
+  },
+  {
+   "id": "gondwana",
+   "namn_en": "Gondwana",
+   "namn_sv": "Gondwana",
+   "qid": "Q80583",
+   "typ": "paleokontinent",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": {"bildades": "cirka 800–650 till 600–530", "gick_ihop_med_Laurasia": "karbon", "bryts_upp": "från trias, fragmenteras från cirka 180 (tidig jura)"}},
+    {"kalla": "Wikidata", "alder_ma": {"start": "600 (precision hundratals miljoner år)", "slut": "335"}}
+   ],
+   "skiljer": "Källorna skiljer sig: Wikidatas slut (335 Ma) är tiden då Gondwana gick ihop med Laurasia till Pangaea, inte uppbrottet (cirka 180 Ma enligt Wikipedia). Wikidatas start 600 har bara hundratals miljoner års precision. Wikipedias beskrivning följer.",
+   "bilder": []
+  },
+  {
+   "id": "krita-paleogen",
+   "namn_en": "Cretaceous–Paleogene extinction event",
+   "namn_sv": "Krita/Tertiär-gränsen",
+   "qid": "Q55811",
+   "typ": "massutdöende (ett av 'de fem stora')",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": "cirka 66"},
+    {"kalla": "Wikidata", "alder_ma": "66", "anm": "P585, precision miljoner år"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": 66, "anm": "gräns krita–paleogen"}
+   ],
+   "skiljer": "Stämmer. Det finns forskare som tillmäter vulkanismen (Dekkan) en roll vid sidan av nedslaget; öppet i texten.",
+   "bilder": ["File:Impact event.jpg", "File:KT-impact.jpg"]
+  },
+  {
+   "id": "chicxulub",
+   "namn_en": "Chicxulub crater",
+   "namn_sv": "Chicxulubkratern",
+   "qid": "Q55816",
+   "typ": "nedslagskrater",
+   "plats": {"lng": -89.516666666, "lat": 21.4, "kalla": "Wikidata P625; kratern ligger begravd under Yucatánhalvön, Mexiko (Wikipedia)"},
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": "något över 66"},
+    {"kalla": "Wikidata", "alder_ma": "66", "anm": "P571 bildades, precision miljoner år"}
+   ],
+   "skiljer": null,
+   "bilder": ["File:Chicxulub.jpg", "File:Chicxulub Impact Crater, Gulf of Mexico (33789560443).jpg"]
+  },
+  {
+   "id": "petm",
+   "namn_en": "Paleocene–Eocene Thermal Maximum",
+   "qid": null,
+   "typ": "hastig global uppvärmning",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": "cirka 56", "anm": "varade cirka 200 000 år"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": 56, "anm": "gräns paleocen–eocen"}
+   ],
+   "skiljer": null,
+   "anm": "Hittades inte som Wikidata-post i hämtningen (ingen Q-id). Slås upp separat före bygget.",
+   "bilder": []
+  },
+  {
+   "id": "kvartara-istider",
+   "namn_en": "Quaternary glaciation",
+   "qid": "Q1040770",
+   "typ": "följd av istider och mellanistider",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": {"aldst": 2.58, "yngst": 0}, "anm": "började för cirka 2,58 miljoner år sedan och pågår, i en mellanistid"},
+    {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 2.58, "yngst": 0}, "anm": "Kvartär (period)"}
+   ],
+   "skiljer": null,
+   "bilder": []
+  },
+  {
+   "id": "senaste-istidsmaximum",
+   "namn_en": "Last Glacial Maximum",
+   "qid": "Q1979625",
+   "typ": "klimathändelse",
+   "tid": [
+    {"kalla": "Wikipedia", "alder_ma": {"aldst": 0.026, "yngst": 0.020}, "anm": "inlandsisarna som störst för 26 000–20 000 år sedan"},
+    {"kalla": "Wikidata", "alder_ma": "årtal -19000 (före vår tideräkning), precision tusen år", "anm": "P585; ett kalenderår, inte 'år före nutid'"}
+   ],
+   "skiljer": "Källorna skiljer sig om hur tiden anges: Wikidata ger ett kalenderår (cirka 21 000 år sedan om -19000 läses som år), Wikipedia ett spann (26 000–20 000 år sedan). Inte samma tidsmodell som dagens heltalsår; avgörs i #397.",
+   "bilder": []
+  }
+ ],
+ "bilder_anm": "Alla bilder ligger i grenen inkommande/jordens-historia-1 (inte i den här pull requesten). Licens och motiv kontrolleras per fil när en bild används (CLAUDE.md, Bilder)."
+}
