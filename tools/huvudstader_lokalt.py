@@ -7,6 +7,10 @@ och skriver per rike vad källorna säger:
     tideräkning får +1), stadens Wikidata-id, koordinater [longitud, latitud] och namn på sv, en, de, es och fr;
   - Wikipedia: faktarutans rad Capital och raderna för start- och slutår, som de står i artikeln (wikitext).
 
+Riken utan Wikidata-källa (#3303) får i stället kandidater: Wikidata-id som Wikipedias API gav för rikets Wikipedia-källor
+och engelska namn, med kandidatens etikett, beskrivning, typ, år och huvudstäder. Agenten avgör vilken kandidat som är riket
+(inte en flagga, ett slag eller en stad) innan huvudstaden används.
+
 Verktyget skriver aldrig i data/ och väljer ingen huvudstad. Agenten läser sammanställningen, öppnar vid behov artikeln,
 jämför källorna och skriver capitals själv enligt källpolicyn (oense källor öppet i note, högst source-checked utan andra källa).
 
@@ -83,6 +87,26 @@ def faktaruta(wikitext):
     return ut
 
 
+def kandidat_info(sparql):
+    """{qid: {etikett, beskrivning, typer: [namn], start, slut}} ur kandidatfrågan (hamta_lokalt.kandidat_fraga)."""
+    ut = {}
+    for b in sparql.get('results', {}).get('bindings', []):
+        v = lambda k: b.get(k, {}).get('value')
+        q = v('item').rsplit('/', 1)[-1]
+        d = ut.setdefault(q, {'etikett': None, 'beskrivning': None, 'typer': [], 'start': None, 'slut': None})
+        for k, f in (('etikett', 'etikett'), ('beskrivning', 'beskrivning')):
+            if v(f) and not d[k]:
+                d[k] = v(f)
+        typ = v('typnamn') or (v('typ') or '').rsplit('/', 1)[-1] or None
+        if typ and typ not in d['typer']:
+            d['typer'].append(typ)
+        for k in ('start', 'slut'):
+            ar = wikidata_ar(v(k))
+            if ar is not None and d[k] is None:
+                d[k] = ar
+    return ut
+
+
 def sammanstall(mapp):
     """Lista med ett objekt per rike i huvudstader.json: wikidata (som wikidata_per_rike) och wikipedia [{titel, faktaruta}]."""
     mapp = Path(mapp)
@@ -94,6 +118,12 @@ def sammanstall(mapp):
         if sp.exists():
             rader += json.loads(sp.read_text(encoding='utf-8')).get('results', {}).get('bindings', [])
     wd = wikidata_per_rike({'results': {'bindings': rader}})
+    krader = []
+    for fil in man.get('kandidatFiler', []):
+        f = mapp / fil
+        if f.exists():
+            krader += json.loads(f.read_text(encoding='utf-8')).get('results', {}).get('bindings', [])
+    info = kandidat_info({'results': {'bindings': krader}})
     ut = []
     for r in man['riken']:
         wp = []
@@ -104,22 +134,37 @@ def sammanstall(mapp):
                 continue
             d = json.loads(f.read_text(encoding='utf-8')).get('parse', {})
             wp.append({'titel': d.get('title', t), 'faktaruta': faktaruta('\n' + d.get('wikitext', {}).get('*', ''))})
-        ut.append({'id': r['id'], 'namn': r.get('namn'), 'from': r.get('from'), 'to': r.get('to'), 'qid': r.get('qid'),
-                   'wikidata': wd.get(r.get('qid'), {'artikel': None, 'huvudstader': []}), 'wikipedia': wp})
+        post = {'id': r['id'], 'namn': r.get('namn'), 'from': r.get('from'), 'to': r.get('to'), 'qid': r.get('qid'),
+                'wikidata': wd.get(r.get('qid'), {'artikel': None, 'huvudstader': []}), 'wikipedia': wp}
+        if not r.get('qid'):
+            post['kandidater'] = [dict(k, **info.get(k['qid'], {}), huvudstader=wd.get(k['qid'], {}).get('huvudstader', []))
+                                  for k in r.get('kandidater', [])]
+        ut.append(post)
     return ut
+
+
+def huvudstad_rader(hs, prefix):
+    if not hs:
+        return [f'{prefix}: ingen huvudstad (P36)']
+    rader = []
+    for h in hs:
+        ar = f'{h["from"] if h["from"] is not None else "…"}–{h["to"] if h["to"] is not None else "…"}'
+        namn = ', '.join(f'{l}: {h["name"][l]}' for l in SPRAK if l in h['name'])
+        rader.append(f'{prefix}: {h["stad"]} {ar} (rang {h["rang"]}) at {h["at"] or "saknas"} | {namn}')
+    return rader
 
 
 def text(riken):
     rader = []
     for r in riken:
         rader.append(f'== {r["id"]} ({r["namn"]}), {r["from"]}–{r["to"]}, Wikidata {r["qid"] or "saknas"}')
-        hs = r['wikidata']['huvudstader']
-        if not hs:
-            rader.append('  Wikidata: ingen huvudstad (P36)')
-        for h in hs:
-            ar = f'{h["from"] if h["from"] is not None else "…"}–{h["to"] if h["to"] is not None else "…"}'
-            namn = ', '.join(f'{l}: {h["name"][l]}' for l in SPRAK if l in h['name'])
-            rader.append(f'  Wikidata: {h["stad"]} {ar} (rang {h["rang"]}) at {h["at"] or "saknas"} | {namn}')
+        if r['qid'] or not r.get('kandidater'):
+            rader += huvudstad_rader(r['wikidata']['huvudstader'], '  Wikidata')
+        for k in r.get('kandidater', []):
+            ar = f'{k.get("start") if k.get("start") is not None else "…"}–{k.get("slut") if k.get("slut") is not None else "…"}'
+            rader.append(f'  Kandidat {k["qid"]} ({k["kalla"]} "{k["titel"]}" → {k["artikel"]}): {k.get("etikett")}, '
+                         f'{k.get("beskrivning")}; typ {", ".join(k.get("typer") or []) or "saknas"}; {ar}')
+            rader += huvudstad_rader(k['huvudstader'], '    Wikidata')
         for w in r['wikipedia']:
             if w.get('saknas'):
                 rader.append(f'  Wikipedia {w["titel"]}: inte hämtad')

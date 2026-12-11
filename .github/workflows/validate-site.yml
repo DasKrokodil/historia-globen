@@ -82,6 +82,12 @@ jobs:
           python3 -m pip install pillow
           python3 -I tests/bild-hamta-test.py
           python3 -I tests/hamta-lokalt-test.py
+      - name: Kontrollera att terrang.py --kvar väljer platser med ram på 5–15 grader som saknar terräng och varnar för delvis överlapp (#3018)
+        run: |
+          python3 -m pip install pillow numpy
+          python3 -I tests/terrang-test.py
+      - name: Kontrollera att hyde_forstudie.py väljer tidssteg med --kvar och --bara och slår ihop resultatrader (#8)
+        run: python3 -I tests/hyde-test.py
       - name: Kontrollera att religionslagret räknar rubriker som Official och State and majority som officiell religion (#1609)
         run: python3 -I tests/religioner-test.py
       - name: Översätt samtidigt - inga nya oöversatta texter och inga inaktuella översättningar (#675)

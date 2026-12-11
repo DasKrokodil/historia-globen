@@ -17,6 +17,15 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
   --urls FIL     en rad per fil, "adress<TAB>filnamn" (filnamn är valfritt): för andra källor än Commons
   --bildbacklogg alla bilder i data/utkast/bildbatch/ (både *-ej-hamtade.txt och godkända rader i *-lista.txt) vars händelse
                  ännu saknar images/events/<id>.webp: allt som väntar på en nedladdning, utan att du letar upp listorna
+  --bildsok TEMA|ID,ID|alla
+                 söker OCH hämtar bilder i ett kommando (#2463–#2467): för händelserna i ett tema i data/teman.json (till exempel
+                 sprak-skrift), för några händelse-id, eller för alla, som saknar bild (images/events/<id>.webp) och inte är
+                 draft. Skriptet söker Commons själv (tools/bildkandidater.py, med samma cache och väntan på 429), hoppar över
+                 händelser som redan har kandidater, och hämtar sedan de två främsta kandidaterna per händelse. Kandidaternas
+                 licens, upphovsperson och filsida sparas i bildsok.json bredvid bilderna, så att agenten kan bedöma licens och
+                 motiv utan att söka om. Begränsa med --region, --limit N och --per-handelse N; --sok-om söker även händelser som
+                 redan har kandidater. Händelser vars sökning stoppades av 429 tas om vid nästa körning av samma kommando.
+                 Verktyget godkänner ingen bild och väljer inget motiv
   --huvudstader ID,ID eller FIL
                  källorna för rikenas huvudstäder (#3181, del av #3074): rikenas id i data/empires/index.json, kommaseparerade
                  eller en fil med ett id per rad (# är kommentar). Hämtar Wikidatas huvudstad (P36) med årtal och städernas
@@ -24,7 +33,11 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  med faktarutan för varje rike. Sparas oförändrat som JSON; agenten sammanställer med tools/huvudstader_lokalt.py
                  och skriver datan själv. Verktyget väljer ingen huvudstad. Ordet kvar i stället för id tar alla riken som ännu
                  saknar huvudstad (inte stater utan känd gräns eller områden som inte är stater); Wikidata frågas då i bitar
-                 om 40 riken
+                 om 40 riken. Riken utan Wikidata-källa i faktarutan (#3303) får först sina kandidater: Wikipedias API
+                 slår upp Wikidata-id för rikets engelska Wikipedia-källor och för rikets och delarnas engelska namn
+                 (wikipedia-id-*.json), och Wikidata ger varje kandidats etikett, beskrivning, typ och år
+                 (wikidata-kandidater-*.json). Kandidaternas huvudstäder och artiklar hämtas som för andra riken;
+                 agenten avgör vilken kandidat som är riket
   --teman [FIL … | N]
                  de godkända temaurvalen. Omgång 1 (beslut 2026-12-10): byggnadsverk #2646, utbildning #2648, teknik och
                  medicin #2663, politik #2649, kulturpaketet #2651, krigare #2655 och personerna #2643. Omgång 2 (#3263,
@@ -61,6 +74,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn bilder --bildbacklogg --push
     python3 tools/hamta_lokalt.py --namn kandidater-afrika --bildkandidater --region Afrika --push
     python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt --push
+    python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
     python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
     python3 tools/hamta_lokalt.py --namn teman-1 --teman 1 --push
@@ -74,6 +88,7 @@ Mappen blir inkommande/<namn>/ med filerna och index.json. Kör du samma kommand
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -271,10 +286,10 @@ def redan_hamtade(foralder):
     return ref
 
 
-def bildkandidater(rot=None, region=None, per_handelse=2, hoppa_over=()):
+def bildkandidater(rot=None, region=None, per_handelse=2, hoppa_over=(), ids=None):
     """Poster ur data/utkast/bildkandidater/*.json för händelser som saknar images/events/<id>.webp.
     Högst per_handelse kandidater per händelse: licens 'trolig' före 'flagga' (aldrig 'avvisad'), bredare bilder före smala,
-    i filens ordning i övrigt. Samma fil till flera händelser hämtas en gång."""
+    i filens ordning i övrigt. Samma fil till flera händelser hämtas en gång. Med ids bara de händelserna."""
     rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
     poster, sedda = [], set(hoppa_over)
     klara_id = set()
@@ -282,6 +297,8 @@ def bildkandidater(rot=None, region=None, per_handelse=2, hoppa_over=()):
         d = json.loads(fil.read_text(encoding='utf-8'))
         for h in d.get('handelser', []):
             if h['id'] in klara_id or (rot / 'images' / 'events' / f'{h["id"]}.webp').exists():
+                continue
+            if ids is not None and h['id'] not in ids:
                 continue
             if region and h.get('varldsdel', '').lower() != region.lower():
                 continue
@@ -296,6 +313,87 @@ def bildkandidater(rot=None, region=None, per_handelse=2, hoppa_over=()):
     return poster
 
 
+# ---------------------------------------------------------------- sök och hämta bilder i ett kommando (#2463–#2467)
+BILDSOK_MANIFEST = 'bildsok.json'
+BILDSOK_ALLA = 'alla'
+
+
+def bildkandidater_modul():
+    """tools/bildkandidater.py som modul (sökningen på Wikidata och Commons, licensklassningen och cachen)."""
+    spec = importlib.util.spec_from_file_location('bildkandidater', Path(__file__).resolve().parent / 'bildkandidater.py')
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def bildsok_handelser(val, rot=None, region=None, limit=None):
+    """Händelserna som --bildsok gäller: de som saknar bild och inte är draft (tools/bildkandidater.valj), i tidsordning.
+    val är 'alla', ett tema-id i data/teman.json eller händelse-id åtskilda med komma. ValueError för ett okänt tema eller id."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    bk = bildkandidater_modul()
+    alla = bk.las_handelser(rot / 'data' / 'handelser')
+    val = (val or '').strip()
+    if not val:
+        raise ValueError('--bildsok behöver ett tema, händelse-id eller alla')
+    if val.lower() == BILDSOK_ALLA:
+        ids = None
+    else:
+        teman = {t['id']: t['events'] for t in json.loads((rot / 'data' / 'teman.json').read_text(encoding='utf-8'))['themes']}
+        if val in teman:
+            ids = list(teman[val])
+        else:
+            ids = [x.strip() for x in val.split(',') if x.strip()]
+            kanda = {e['id'] for e in alla}
+            okanda = [i for i in ids if i not in kanda]
+            if okanda:
+                raise ValueError(f'okänt tema eller okänd händelse: {", ".join(okanda)} (teman: {", ".join(sorted(teman))})')
+    if ids is not None and not ids:
+        return []
+    return bk.valj(alla, region=region, ids=ids, limit=limit, region_av=bk.region_funktion() if region else None)
+
+
+def bildsok_att_soka(handelser, rot=None, om=False):
+    """Händelserna som ännu inte är sökta: de utan post i data/utkast/bildkandidater/, och de vars sökning stoppades (ej_hamtad).
+    En händelse som söktes utan träff söks inte om (cachen gör det billigt, men svaret blir detsamma); --sok-om söker alla."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    bk = bildkandidater_modul()
+    redan = bk.las_mapp(rot / 'data' / 'utkast' / 'bildkandidater')
+    return [h for h in handelser if om or h['id'] not in redan or 'ej_hamtad' in redan[h['id']]]
+
+
+def bildsok_sok(handelser, val, rot=None, klient=None, logg=print):
+    """Söker kandidater på Wikidata och Commons och sparar dem i data/utkast/bildkandidater/ (bit för bit, så att ett avbrott inte
+    tappar det som redan är sökt). Returnerar {id: post}."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    bk = bildkandidater_modul()
+    klient = klient or bk.Klient(cache_dir=bk.cache_katalog(), log=logg)
+    poster, _ = bk.kor_och_spara(handelser, klient, rot / 'data' / 'utkast' / 'bildkandidater', f'bildsok={val}', log=logg)
+    return poster
+
+
+def skriv_bildsok_manifest(mapp, val, handelser, index=None, rot=None, idag=None):
+    """bildsok.json: för varje sökt händelse kandidaterna med licensklass, upphovsperson och filsida, och vilka som hämtades."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    bk = bildkandidater_modul()
+    kand = bk.las_mapp(rot / 'data' / 'utkast' / 'bildkandidater')
+    hamtade = {f['ref']: f.get('fil') for f in (index or {}).get('filer', []) if f.get('status') == 'ok'}
+    ut = []
+    for h in handelser:
+        p = kand.get(h['id'], {})
+        post = {'id': h['id'], 'titel': (h.get('title') or {}).get('sv'), 'start': h['start'], 'varldsdel': p.get('varldsdel'),
+                'kandidater': [dict(c, hamtad_fil=hamtade.get(c['fil'])) for c in p.get('kandidater', [])]}
+        for nyckel in ('ej_hamtad', 'soktext', 'anmarkningar'):
+            if p.get(nyckel):
+                post[nyckel] = p[nyckel]
+        ut.append(post)
+    d = {'schema': 'historia-globen/bildsok-inkommande@1', 'datum': idag or date.today().isoformat(), 'urval': val,
+         'anmarkning': 'FÖRSLAG, inte beslut: licens och motiv bedöms av en agent som öppnar filsidan (docs/bilder-riktiga.md). '
+                       'Händelser utan kandidater eller med ej_hamtad är inte avgjorda; ingen slutsats om att en fri bild saknas.',
+         'handelser': ut}
+    (Path(mapp) / BILDSOK_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return d
+
+
 # ---------------------------------------------------------------- huvudstäder (#3181)
 WIKIDATA_SPARQL = 'https://query.wikidata.org/sparql'
 WIKIPEDIA_API = 'https://en.wikipedia.org/w/api.php'
@@ -304,6 +402,9 @@ SPARQL_FIL = 'wikidata-huvudstader'
 MANIFEST = 'huvudstader.json'
 SPARQL_BIT = 40          # så många riken per SPARQL-fråga; fler delas i flera frågor (wikidata-huvudstader-1, -2 …), så att ingen fråga blir för lång
 KVAR = 'kvar'            # --huvudstader kvar: alla riken som ännu saknar huvudstad
+ID_FIL = 'wikipedia-id'  # #3303: Wikipedias API slår upp Wikidata-id för titlar (riken utan wd-källa)
+ID_BIT = 50              # så många titlar tar Wikipedias API i en fråga
+KANDIDAT_FIL = 'wikidata-kandidater'
 
 
 def kvar_rikesid(rot=None):
@@ -351,9 +452,117 @@ def rike_kallor(ids, rot=None):
                 t = urllib.parse.unquote(m.group(1)).replace('_', ' ')
                 if t not in titlar:
                     titlar.append(t)
+        namn_en = []
+        for n in [g.get('name')] + [p.get('name') for p in g.get('polities') or []]:
+            n = (n or {}).get('en') if isinstance(n, dict) else None
+            if n and n not in namn_en:
+                namn_en.append(n)
         ut.append({'id': i, 'namn': (g.get('name') or {}).get('sv'), 'from': g.get('from'), 'to': g.get('to'), 'qid': qid,
-                   'wikipedia': titlar})
+                   'wikipedia': titlar, 'namnEn': namn_en, 'kandidater': []})
     return ut
+
+
+def id_titlar(riken):
+    """Titlarna att slå upp för riken utan Wikidata-id (#3303): rikets engelska Wikipedia-källor och rikets och delarnas
+    engelska namn, i den ordningen och utan dubbletter, för alla sådana riken tillsammans."""
+    ut = []
+    for r in riken:
+        if not r['qid']:
+            for t in r['wikipedia'] + r.get('namnEn', []):
+                if t not in ut:
+                    ut.append(t)
+    return ut
+
+
+def id_url(titlar):
+    """Wikipedias API: Wikidata-id (pageprops wikibase_item) för upp till ID_BIT titlar, med omdirigeringar."""
+    return (WIKIPEDIA_API + '?action=query&format=json&redirects=1&prop=pageprops&ppprop=wikibase_item&titles='
+            + urllib.parse.quote('|'.join(titlar), safe=''))
+
+
+def id_bitar(riken):
+    t = id_titlar(riken)
+    bitar = [t[i:i + ID_BIT] for i in range(0, len(t), ID_BIT)]
+    return [(f'{ID_FIL}-{n}', b) for n, b in enumerate(bitar, 1)]
+
+
+def id_poster(riken):
+    """Första varvet för riken utan Wikidata-id: en fråga till Wikipedias API per ID_BIT titlar."""
+    return [{'ref': id_url(b), 'id': None, 'passa': False, 'filnamn': f, 'typ': 'json'} for f, b in id_bitar(riken)]
+
+
+def kandidat_fraga(qids):
+    """Vad kandidaten är: engelsk etikett och beskrivning, typ (P31) med engelskt namn, grundad (P571) och upplöst (P576)."""
+    varden = ' '.join(f'wd:{q}' for q in qids)
+    return ('SELECT ?item ?etikett ?beskrivning ?typ ?typnamn ?start ?slut WHERE { '
+            f'VALUES ?item {{ {varden} }} '
+            'OPTIONAL { ?item rdfs:label ?etikett FILTER(LANG(?etikett) = "en") } '
+            'OPTIONAL { ?item schema:description ?beskrivning FILTER(LANG(?beskrivning) = "en") } '
+            'OPTIONAL { ?item wdt:P31 ?typ. OPTIONAL { ?typ rdfs:label ?typnamn FILTER(LANG(?typnamn) = "en") } } '
+            'OPTIONAL { ?item wdt:P571 ?start } OPTIONAL { ?item wdt:P576 ?slut } }')
+
+
+def kandidat_qids(riken):
+    ut = []
+    for r in riken:
+        for k in r.get('kandidater', []):
+            if k['qid'] not in ut:
+                ut.append(k['qid'])
+    return ut
+
+
+def kandidat_bitar(riken):
+    q = kandidat_qids(riken)
+    bitar = [q[i:i + SPARQL_BIT] for i in range(0, len(q), SPARQL_BIT)]
+    return [(f'{KANDIDAT_FIL}-{n}', b) for n, b in enumerate(bitar, 1)]
+
+
+def kandidater_fran_id(mapp, riken):
+    """Läser svaren från Wikipedias API (id_poster) och ger varje rike utan Wikidata-id sina kandidater
+    [{titel, artikel, qid, kalla}] (kalla: 'källa' för rikets Wikipedia-källor, 'namn' för de engelska namnen), en per qid.
+    Artiklar som inte redan finns bland rikets källor läggs till i rikets lista, så att faktarutan hämtas. Returnerar nya
+    poster: kandidaternas artiklar och en SPARQL-fråga om kandidaterna per SPARQL_BIT id. Verktyget väljer ingen kandidat."""
+    karta = {}  # sökt titel -> (artikelns titel, qid)
+    for namn, titlar in id_bitar(riken):
+        f = Path(mapp) / (namn + '.json')
+        if not f.exists():
+            continue
+        q = json.loads(f.read_text(encoding='utf-8')).get('query', {})
+        steg = {}  # normaliserad titel och omdirigering: från -> till
+        for n in q.get('normalized', []) + q.get('redirects', []):
+            steg[n['from']] = n['to']
+        sidor = {s.get('title'): s for s in (q.get('pages') or {}).values()}
+        for t in titlar:
+            mal, sedda = t, set()
+            while mal in steg and mal not in sedda:
+                sedda.add(mal)
+                mal = steg[mal]
+            sida = sidor.get(mal)
+            if sida and (sida.get('pageprops') or {}).get('wikibase_item'):
+                karta[t] = (mal, sida['pageprops']['wikibase_item'])
+    alla = {t for r in riken for t in r['wikipedia']}
+    nya = []
+    for r in riken:
+        if r['qid']:
+            continue
+        r['kandidater'] = []
+        kallor = list(r['wikipedia'])
+        for t in kallor + r.get('namnEn', []):
+            if t not in karta:
+                continue
+            artikel, qid = karta[t]
+            if any(k['qid'] == qid for k in r['kandidater']):
+                continue
+            r['kandidater'].append({'titel': t, 'artikel': artikel, 'qid': qid, 'kalla': 'källa' if t in kallor else 'namn'})
+            if artikel not in r['wikipedia'] and t not in r['wikipedia']:
+                r['wikipedia'].append(artikel)
+                if artikel not in alla:
+                    alla.add(artikel)
+                    nya.append({'ref': wikipedia_url(artikel), 'id': r['id'], 'passa': False, 'filnamn': wikipedia_filnamn(artikel),
+                                'typ': 'json'})
+    nya += [{'ref': WIKIDATA_SPARQL + '?format=json&query=' + urllib.parse.quote(kandidat_fraga(b)), 'id': None, 'passa': False,
+             'filnamn': f, 'typ': 'json'} for f, b in kandidat_bitar(riken)]
+    return nya
 
 
 def sparql_fraga(qids):
@@ -385,7 +594,11 @@ def wikipedia_filnamn(titel):
 def sparql_bitar(riken):
     """[(filnamn, qids)]: rikenas Wikidata-id i bitar om SPARQL_BIT. En enda bit heter wikidata-huvudstader som förut, flera
     wikidata-huvudstader-1, -2 …."""
-    qids = [r['qid'] for r in riken if r['qid']]
+    qids = []
+    for r in riken:  # rikets eget id, eller kandidaternas (#3303)
+        for q in [r['qid']] if r['qid'] else [k['qid'] for k in r.get('kandidater', [])]:
+            if q not in qids:
+                qids.append(q)
     bitar = [qids[i:i + SPARQL_BIT] for i in range(0, len(qids), SPARQL_BIT)]
     return [(SPARQL_FIL if len(bitar) == 1 else f'{SPARQL_FIL}-{n}', b) for n, b in enumerate(bitar, 1)]
 
@@ -431,6 +644,7 @@ def skriv_manifest(mapp, riken, idag=None):
     """huvudstader.json: vilka riken omgången gäller, med Wikidata-id och artiklar, för tools/huvudstader_lokalt.py."""
     d = {'schema': 'historia-globen/huvudstader-inkommande@1', 'datum': idag or date.today().isoformat(),
          'sparql': SPARQL_FIL + '.json', 'sparqlFiler': [f + '.json' for f, _ in sparql_bitar(riken)],
+         'kandidatFiler': [f + '.json' for f, _ in kandidat_bitar(riken)],
          'riken': [dict(r, wikipediaFiler=[wikipedia_filnamn(t) + '.json' for t in r['wikipedia']]) for r in riken]}
     (Path(mapp) / MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
@@ -1106,8 +1320,12 @@ def main(argv=None):
     ap.add_argument('--urls', action='append', default=[], metavar='FIL', help='adress<TAB>filnamn per rad, för andra källor än Commons')
     ap.add_argument('--bildbacklogg', action='store_true', help='alla bilder i data/utkast/bildbatch/ som ännu saknar images/events/<id>.webp')
     ap.add_argument('--bildkandidater', action='store_true', help='kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild')
-    ap.add_argument('--region', help='med --bildkandidater: bara en världsdel (Afrika, Amerika, Asien, Europa, Oceanien)')
-    ap.add_argument('--per-handelse', type=int, default=2, help='med --bildkandidater: högst så många kandidater per händelse (standard 2)')
+    ap.add_argument('--bildsok', metavar='TEMA|ID,ID|alla',
+                    help='söker och hämtar bilder i ett kommando för händelser som saknar bild: ett tema i data/teman.json, händelse-id eller alla (#2463–#2467)')
+    ap.add_argument('--sok-om', action='store_true', help='med --bildsok: sök även händelser som redan har kandidater')
+    ap.add_argument('--limit', type=int, help='med --bildsok: högst så många händelser')
+    ap.add_argument('--region', help='med --bildkandidater och --bildsok: bara en världsdel (Afrika, Amerika, Asien, Europa, Oceanien)')
+    ap.add_argument('--per-handelse', type=int, default=2, help='med --bildkandidater och --bildsok: högst så många kandidater per händelse (standard 2)')
     ap.add_argument('--huvudstader', action='append', default=[], metavar='ID,ID|FIL|kvar',
                     help='källorna för rikenas huvudstäder: rikenas id (kommaseparerade) eller en fil med ett id per rad, eller kvar för alla riken som saknar huvudstad (#3181)')
     ap.add_argument('--teman', nargs='*', metavar='FIL|N',
@@ -1138,16 +1356,41 @@ def main(argv=None):
         poster += bildbacklogg()
     if a.bildkandidater:
         poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut))
+    sokta = []
+    if a.bildsok:
+        if a.push:
+            try:
+                kontrollera_git_identitet(Path.cwd())  # före sökningen, som kan ta lång tid
+            except RuntimeError as e:
+                print(f'\nKan inte använda --push än: {e}')
+                return 2
+        try:
+            sokta = bildsok_handelser(a.bildsok, region=a.region, limit=a.limit)
+        except ValueError as e:
+            ap.error(str(e))
+        att_soka = bildsok_att_soka(sokta, om=a.sok_om)
+        print(f'{len(sokta)} händelser saknar bild ({a.bildsok}); {len(att_soka)} behöver sökas på Commons.')
+        if att_soka:
+            try:
+                bildsok_sok(att_soka, a.bildsok)
+            except KeyboardInterrupt:
+                print('\nAvbrutet. Det som redan är sökt är sparat; kör samma kommando igen för att fortsätta.')
+                return 130
+        poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut),
+                                 ids={h['id'] for h in sokta})
     riken = []
     if a.huvudstader:
         try:
             riken = rike_kallor(las_rikesid(a.huvudstader))
         except ValueError as e:
             ap.error(str(e))
-        for r in riken:
-            if not r['qid']:
-                print(f'Obs: {r["id"]} har ingen Wikidata-källa (wd-…) i faktarutan; bara Wikipedia hämtas för det riket.')
-        poster += huvudstad_poster(riken)
+        utan = [r['id'] for r in riken if not r['qid']]
+        if utan:
+            # #3303: id:t slås först upp via engelska Wikipedia; SPARQL-frågorna byggs när kandidaterna är kända
+            print(f'{len(utan)} riken saknar Wikidata-källa i faktarutan; först slås kandidaternas Wikidata-id upp via engelska Wikipedia.')
+            poster += id_poster(riken)
+        else:
+            poster += huvudstad_poster(riken)
     teman = []
     if a.teman is not None:
         try:
@@ -1163,8 +1406,15 @@ def main(argv=None):
         ap.error('--regioner hör ihop med --lander')
     if a.lander:
         poster += lander_poster()
+    if not poster and a.bildsok:
+        mapp = Path(a.ut) / a.namn
+        mapp.mkdir(parents=True, exist_ok=True)
+        skriv_bildsok_manifest(mapp, a.bildsok, sokta)
+        print(f'Inga kandidater att hämta för {a.bildsok}: antingen saknar händelserna fria kandidater eller så har sökningen stoppats (ej_hamtad). '
+              f'Läget står i {mapp / BILDSOK_MANIFEST}; kör samma kommando igen senare om sökningen stoppades.')
+        return 0
     if not poster:
-        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --teman, --lander, --jordens-historia, --bildbacklogg eller --bildkandidater (eller så finns inget kvar att hämta)')
+        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --teman, --lander, --jordens-historia, --bildbacklogg, --bildkandidater eller --bildsok (eller så finns inget kvar att hämta)')
     sedda, unika = set(), []
     for p in poster:
         if p['ref'] not in sedda:
@@ -1181,6 +1431,13 @@ def main(argv=None):
     hamtare = Hamtare(max_vanta=a.max_vanta, max_mb=a.max_mb)
     try:
         index = kor(unika, mapp, hamtare, original=a.original, bredd=0 if a.original else a.bredd, paus=a.paus)
+        if riken and any(not r['qid'] for r in riken) and not index.get('stoppad'):
+            # Efter id-varvet (#3303): kandidaterna, deras SPARQL-frågor och artiklar, och resten av första varvet
+            nya = [p for p in kandidater_fran_id(mapp, riken) + huvudstad_poster(riken) if p['ref'] not in sedda]
+            sedda.update(p['ref'] for p in nya)
+            print(f'Hämtar {len(nya)} filer till om rikena och kandidaterna.')
+            unika += nya
+            index = kor(unika, mapp, hamtare, paus=a.paus)
         if riken:
             # Andra varvet: Wikidatas engelska artikel för riken vars källor saknar den (kräver SPARQL-svaret från första varvet)
             nya = [p for p in artiklar_fran_sparql(mapp, riken) if p['ref'] not in sedda]
@@ -1200,6 +1457,8 @@ def main(argv=None):
             skriv_tema_manifest(mapp, teman, index)
         if a.jordens_historia:
             skriv_jord_manifest(mapp, index)
+        if a.bildsok:
+            skriv_bildsok_manifest(mapp, a.bildsok, sokta, index)
         if a.lander:
             # Andra och tredje varvet kräver listan över länder från första varvet
             befintliga = befintliga_landnummer()
