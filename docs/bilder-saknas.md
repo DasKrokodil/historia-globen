@@ -1237,3 +1237,18 @@ Nio av sjutton händelser fick en bild (`stora-orkanen-1780`, `jordbavningen-i-c
 | `lincoln-memorial-invigs-1922` | Fel motiv (ett minnesmärke över flygare i Leek i England). |
 | `indian-citizenship-act-1924` | Personer som poserar med presidenten, och osäkert motiv: filsidan daterar fotot till 1925-02-18 och en annan version av samma foto säger att männen ”möjligen” kom från Platåområdet, inte att de var osage. Den andra filen är ett dollarmynt från 2024. |
 | `brittiska-imperiespelen-1930` | Ett porträtt av en enskild idrottare, inte spelen, och en modern karta. |
+
+## Amerika 1935–2015, nya kandidater (#3114, 2026-12-11)
+
+Åtta av sexton händelser fick en bild (`social-security-act-1935`, `natos-grundande-1949`, `lagen-om-rostratt-1965`, `inf-avtalet-1987`, `sipan-graven-upptacks-1987`, `torkan-i-kalifornien-2011`, `ensamme-george-dor-2012`, `gravitationsvagor-observeras-2015`). Kandidatfilerna hämtades hemifrån (gren `inkommande/nya-amerika-1`) och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`) 2026-12-11. De åtta nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `panamerikanska-spelen-1951` | Ett färglagt foto av Perón och Eva Perón som hälsar på laget (färgläggningen är inte från 1951) och ett collage av byggnader i Buenos Aires. |
+| `brown-mot-skolstyrelsen-1954` | Det samtida fotot är bara 244 px brett; det andra är ett nutida foto av en ny väggmålning (konstverk utan bedömd upphovsrätt). |
+| `olympiska-spelen-i-mexico-city-1968` | Ett nutida foto av en guldmedalj; medaljens formgivning är ett konstverk vars upphovsrätt inte är bedömd. |
+| `ockupationen-av-alcatraz-1969` | Nutida foton (2022) av byggnader på Alcatraz, och licensen kunde inte avgöras. |
+| `alaska-native-claims-settlement-act-1971` | Personer som poserar (1971) och en modern karta. |
+| `jordbavningen-i-mexico-city-1985` | Fel motiv (postpalatsets glastak 2013 och ett konstverk i Christchurch). |
+| `zapatistupproret-1994` | Fotot från 1994 har anonym upphovsperson och anonym källa, så licensen går inte att lita på; det andra är ett nutida foto från en minneshögtid 2018. |
+| `daytonavtalet-1995` | Ett foto från en konsert 2025 och en karta. |
