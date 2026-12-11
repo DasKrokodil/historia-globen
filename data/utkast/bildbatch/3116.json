@@ -1,0 +1,2143 @@
+{
+  "schema": "historia-globen/bildbatch@1",
+  "status": "förslag",
+  "namn": "3116",
+  "datum": "2026-12-11",
+  "urval": "ids=20 licens=strikt",
+  "redan_bild_eller_utkast": [],
+  "handelser": [
+    {
+      "id": "tughlaqabad-fortet-byggs",
+      "titel": "Tughlaqabad-fortet i Delhi",
+      "start": 1321,
+      "plats": "Delhi, Indien",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Dilapidated watchtower, Tughlaqabad Fort, Delhi.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Dilapidated_watchtower,_Tughlaqabad_Fort,_Delhi.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "SpeakingArch",
+          "datum": "2026-12-06",
+          "datum_original": "2026-12-06",
+          "datum_fil": "2026-12-06 17:10:10",
+          "kredit": "Own work",
+          "beskrivning": "Dilapidated watchtower, Tughlaqabad Fort, Delhi",
+          "bredd": 1200,
+          "hojd": 800,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Dilapidated_watchtower%2C_Tughlaqabad_Fort%2C_Delhi.jpg/960px-Dilapidated_watchtower%2C_Tughlaqabad_Fort%2C_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Delhi",
+            "Tughlaqabad Fort",
+            "Urban decay",
+            "Watch towers"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:One of the tunnels of the Tughlaqabad Fort, Delhi.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:One_of_the_tunnels_of_the_Tughlaqabad_Fort,_Delhi.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "SpeakingArch",
+          "datum": "2026-12-07",
+          "datum_original": "2026-12-07",
+          "datum_fil": "2026-12-07 10:08:53",
+          "kredit": "Own work",
+          "beskrivning": "One of the tunnels of the Tughlaqabad Fort, Delhi.",
+          "bredd": 1080,
+          "hojd": 1080,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/One_of_the_tunnels_of_the_Tughlaqabad_Fort%2C_Delhi.jpg/960px-One_of_the_tunnels_of_the_Tughlaqabad_Fort%2C_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "17th century",
+            "Delhi",
+            "Tughlaqabad Fort"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Ruins of Tughlaqabad Fort, built by Ghiyas-ud-din, Delhi.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ruins_of_Tughlaqabad_Fort,_built_by_Ghiyas-ud-din,_Delhi.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "SpeakingArch",
+          "datum": "2026-12-07",
+          "datum_original": "2026-12-07",
+          "datum_fil": "2026-12-07 09:59:40",
+          "kredit": "Own work",
+          "beskrivning": "Ruins of Tughlaqabad Fort, built by Ghiyas-ud-din, Delhi.",
+          "bredd": 1080,
+          "hojd": 1080,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ruins_of_Tughlaqabad_Fort%2C_built_by_Ghiyas-ud-din%2C_Delhi.jpg/960px-Ruins_of_Tughlaqabad_Fort%2C_built_by_Ghiyas-ud-din%2C_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Delhi",
+            "Ghiyath al-Din Tughluq",
+            "Ruins",
+            "Tughlaqabad Fort"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "miniatyr"
+    },
+    {
+      "id": "ayutthaya-grundas-1351",
+      "titel": "Ayutthaya grundas",
+      "start": 1351,
+      "plats": "Ayutthaya, Thailand",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Phra Nakhon Si Ayutthaya (city) by Don Ramey Logan.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Phra_Nakhon_Si_Ayutthaya_(city)_by_Don_Ramey_Logan.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Don Ramey Logan",
+          "datum": "2025-07-29 11:07:00",
+          "datum_original": "2025-07-29 11:07:00",
+          "datum_fil": "2026-03-26 04:29:51",
+          "kredit": "Own work",
+          "beskrivning": "Phra Nakhon Si Ayutthaya (city) by Don Ramey Logan",
+          "bredd": 11648,
+          "hojd": 8736,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Phra_Nakhon_Si_Ayutthaya_%28city%29_by_Don_Ramey_Logan.jpg/960px-Phra_Nakhon_Si_Ayutthaya_%28city%29_by_Don_Ramey_Logan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ayutthaya (city)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY 4.0",
+            "skal": [
+              "flera licenser: CC BY 4.0, CC BY-SA 4.0"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{Cc-by-4.0}}, {{self|cc-by-sa-4.0}}. Commons API (LicenseShortName): \"CC BY 4.0\". Flera licenser anges (CC BY 4.0 och CC BY-SA 4.0); bilden används under CC BY 4.0. Kontrollera vilken licens som gäller vilken del (verk respektive foto).",
+            "risker": [],
+            "mallar": [
+              "Cc-by-4.0",
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Ayutthaya Historical Park 3.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ayutthaya_Historical_Park_3.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Mr.Peerapong Prasutr",
+          "datum": "2015-01-15 22:27:14",
+          "datum_original": "2015-01-15 22:27:14",
+          "datum_fil": "2015-02-03 04:32:24",
+          "kredit": "Work created under contract with the Department of Tourism, Ministry of Tourism and Sports. Published with author's permission",
+          "beskrivning": "The Ayutthaya Historical Park is located on the main island in PhraNakorn Si Ayutthaya district. An area of approximately 1,810 rais is surrounded by three major rivers: Lopburi River, Pa Sak River, and Chao Phraya River. In 1991, UNESCO declared the place a world cultural heritage site. There are 95 significant ancient sites found in the Ayutthaya Historical Park, including: The ancient palace: Originally located at WatPhra Si Sanphet, this place was a royal residence. Afterwards, King Trailokanat relocated the palace to the north of the Lopburi River in 1448. The palace is divided in 3 sections; outer, middle and inner section. Wat Phra Si Sanphet: The temple was an area for religion-related activities to carry out the city’s major ceremonies. There are 3 bell-shaped chedis, which contain bone ash of King Trailokanat, King Borom Rachathirat II and King Borom Rachathirat II in each chedi. Wat Rachaburana: This monastery was built by King Borom Rachathirat II (Chao Sam Praya). In 1956, the Department of Fine Arts initiated the restoration, and discovered vast amounts of treasure, including goldware, Presently, these items are kept at the Chao Sam Phraya National Museum which is open to the public. Wat Mahathat: This temple was built before the Ayutthaya era and was reconstructed in the reign of King Borom Rachathirat I, but was completed in the reign of King Ramesuan. Housing Buddha’s relics, the temple was the most important centre of Buddhism in the Ayutthaya Kingdom. In addition, the place was a residence of some supreme patriarchs.",
+          "bredd": 2734,
+          "hojd": 1798,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ayutthaya_Historical_Park_3.jpg/960px-Ayutthaya_Historical_Park_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Halls of Wat Ratchaburana (Ayutthaya)",
+            "Prangs of Wat Ratchaburana (Ayutthaya)",
+            "Wat Ratchaburana (Ayutthaya) in 2015"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Wat Phra Si Sanphet Ayutthaya Thailand by Don Ramey Logan.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Wat_Phra_Si_Sanphet_Ayutthaya_Thailand_by_Don_Ramey_Logan.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Don Ramey Logan",
+          "datum": "2025-07-29 11:48:27",
+          "datum_original": "2025-07-29 11:48:27",
+          "datum_fil": "2026-04-14 03:37:06",
+          "kredit": "Own work",
+          "beskrivning": "Wat Phra Si Sanphet Ayutthaya Thailand by Don Ramey Logan",
+          "bredd": 11058,
+          "hojd": 8172,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Wat_Phra_Si_Sanphet_Ayutthaya_Thailand_by_Don_Ramey_Logan.jpg/960px-Wat_Phra_Si_Sanphet_Ayutthaya_Thailand_by_Don_Ramey_Logan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ayutthaya (city)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY 4.0",
+            "skal": [
+              "flera licenser: CC BY 4.0, CC BY-SA 4.0"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{Cc-by-4.0}}, {{self|cc-by-sa-4.0}}. Commons API (LicenseShortName): \"CC BY 4.0\". Flera licenser anges (CC BY 4.0 och CC BY-SA 4.0); bilden används under CC BY 4.0. Kontrollera vilken licens som gäller vilken del (verk respektive foto).",
+            "risker": [],
+            "mallar": [
+              "Cc-by-4.0",
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "medeltid"
+    },
+    {
+      "id": "joseon-grundas",
+      "titel": "Joseondynastin grundas",
+      "start": 1392,
+      "plats": "Seoul, Korea",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:I think I found Hwoarang's Tekken 3 background stage. (16127222644).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:I_think_I_found_Hwoarang%27s_Tekken_3_background_stage._(16127222644).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Johnny Silvercloud",
+          "datum": "2015-03-06 16:08",
+          "datum_original": "2015-03-06 16:08",
+          "datum_fil": "2020-02-26 01:30:34",
+          "kredit": "I think I found Hwoarang's Tekken 3 background stage.",
+          "beskrivning": "Gyeonghui Palace was a palace located in Seoul, South Korea. It was one of the \"Five Grand Palaces\" built by the Joseon Dynasty. Address: 45 Saemunan-ro, Jongno-gu, Seoul Phone: 02-724-0274",
+          "bredd": 5493,
+          "hojd": 3090,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/I_think_I_found_Hwoarang%27s_Tekken_3_background_stage._%2816127222644%29.jpg/960px-I_think_I_found_Hwoarang%27s_Tekken_3_background_stage._%2816127222644%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Sungjeongjeon"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:100-mun stamp 1885 - The emblem of the Kingdom in red and blue.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:100-mun_stamp_1885_-_The_emblem_of_the_Kingdom_in_red_and_blue.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "The government of the Kingdom of Joseon.",
+          "datum": "1885",
+          "datum_original": "1885",
+          "datum_fil": "2021-07-05 09:59:18",
+          "kredit": "KOREA - The Kojong Era (1864-1907) and Japanese Rule , De Rode Leeuw . 100-mun stamp 1885 - The emblem of the Kingdom in red and blue , De Rode Leeuw . Flags of Maritime Nations. Prepared by the Bureau of Equipment Department of the Navy. - Washington, 1899. , De Rode Leeuw . 1 & 2 銭 (chon), stamps 1900 - Showing the national emblem (mirror-wise) - 1 , De Rode Leeuw . 1 & 2 銭 (chon), stamps 1900 - Showing the national emblem (mirror-wise) - 2 , De Rode Leeuw . Achievement of Government, 1897/’99-1905 , De Rode Leeuw . The achievement is an illustration of the Russian political influence in Korea. It was applied on coins issued 1901-1903 and on stamps. - An explication of the phoenix on coins reads: ‘When Russia gained influence over Korea while several world powers were competing in Korea in the late Yi Dynasty, Alexieff, who was an advisor of the Takjibu (Finance Bureau), established the Korea-Russia bank in March of the 2nd ruling year of Emperor Kwangmu (Kojong) in order to overturn influence of the Japan First Bank. However, the bank was closed on May 9th of the same year because of the anti-Russia movement of the Korean Independence Association. At that time, silver coins, Ojeon white copper coins, and Iljeon brass coins that were decorated with a phoenix design were distributed. Afterwards, when Japan took over Korea these coins were collected. Only a few of these coins are left today.’ , De Rode Leeuw . An early version of the new shape of the eum-yang emblem was on the star of the Kumch'ok Taehunjang (the Grand Order of the Golden Ruler), founded by Emperor Kwangmu on 17 April 1900. , De Rode Leeuw . Flag of the Korean Empire - Hugo G. Ströhl at the Royal Korean Consulate in Hamburg , De Rode Leeuw . National Emblem of Korea as on banknotes, 1945-1947. , De Rode Leeuw . Achievement of the Japanese Government of Korea as on banknotes, 1944-‘45. , De Rode Leeuw . 1 won stamp, 1946 - In December 1945, a conference was convened in Moscow to discuss the future of Korea and it was decided that the sovereign state of Korea would be restored. The de jure sovereignty was deemed to pass from the Joseon (Yi) Dynasty to the Provisional Government of the Republic of Korea. A 5-year trusteeship was discussed, and a joint Soviet-American commission was established. The commission met intermittently in Seoul but deadlocked over the issue of establishing a national government. In September 1947, with no solution in sight, the United States submitted the Korean question to the UN General Assembly. - In that time stamps were issued showing the eum-yang emblem surrounded by four kwae. , De Rode Leeuw .",
+          "beskrivning": "A stamp issued by the Kingdom of Joseon denominated in Mun depicting the national emblem of the Kingdom.",
+          "bredd": 244,
+          "hojd": 269,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/6d/100-mun_stamp_1885_-_The_emblem_of_the_Kingdom_in_red_and_blue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "1885 stamps of Korea",
+            "Stamps of Joseon"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Korea"
+            ]
+          }
+        },
+        {
+          "fil": "File:Stamp showing the achievement of the Korean Empire (early 1900's).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Stamp_showing_the_achievement_of_the_Korean_Empire_(early_1900%27s).png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "The government of the Korean Empire.",
+          "datum": "1900s date QS:P,+1900-00-00T00:00:00Z/8",
+          "datum_original": "1900s date QS:P,+1900-00-00T00:00:00Z/8",
+          "datum_fil": "2021-07-05 16:10:56",
+          "kredit": "KOREA - The Kojong Era (1864-1907) and Japanese Rule , De Rode Leeuw . 100-mun stamp 1885 - The emblem of the Kingdom in red and blue , De Rode Leeuw . Flags of Maritime Nations. Prepared by the Bureau of Equipment Department of the Navy. - Washington, 1899. , De Rode Leeuw . 1 & 2 銭 (chon), stamps 1900 - Showing the national emblem (mirror-wise) - 1 , De Rode Leeuw . 1 & 2 銭 (chon), stamps 1900 - Showing the national emblem (mirror-wise) - 2 , De Rode Leeuw . Achievement of Government, 1897/’99-1905 , De Rode Leeuw . The achievement is an illustration of the Russian political influence in Korea. It was applied on coins issued 1901-1903 and on stamps. - An explication of the phoenix on coins reads: ‘When Russia gained influence over Korea while several world powers were competing in Korea in the late Yi Dynasty, Alexieff, who was an advisor of the Takjibu (Finance Bureau), established the Korea-Russia bank in March of the 2nd ruling year of Emperor Kwangmu (Kojong) in order to overturn influence of the Japan First Bank. However, the bank was closed on May 9th of the same year because of the anti-Russia movement of the Korean Independence Association. At that time, silver coins, Ojeon white copper coins, and Iljeon brass coins that were decorated with a phoenix design were distributed. Afterwards, when Japan took over Korea these coins were collected. Only a few of these coins are left today.’ , De Rode Leeuw . An early version of the new shape of the eum-yang emblem was on the star of the Kumch'ok Taehunjang (the Grand Order of the Golden Ruler), founded by Emperor Kwangmu on 17 April 1900. , De Rode Leeuw . Flag of the Korean Empire - Hugo G. Ströhl at the Royal Korean Consulate in Hamburg , De Rode Leeuw . National Emblem of Korea as on banknotes, 1945-1947. , De Rode Leeuw . Achievement of the Japanese Government of Korea as on banknotes, 1944-‘45. , De Rode Leeuw . 1 won stamp, 1946 - In December 1945, a conference was convened in Moscow to discuss the future of Korea and it was decided that the sovereign state of Korea would be restored. The de jure sovereignty was deemed to pass from the Joseon (Yi) Dynasty to the Provisional Government of the Republic of Korea. A 5-year trusteeship was discussed, and a joint Soviet-American commission was established. The commission met intermittently in Seoul but deadlocked over the issue of establishing a national government. In September 1947, with no solution in sight, the United States submitted the Korean question to the UN General Assembly. - In that time stamps were issued showing the eum-yang emblem surrounded by four kwae. , De Rode Leeuw .",
+          "beskrivning": "A stamp issued by the Korean Empire showing the country's national achievement.",
+          "bredd": 136,
+          "hojd": 222,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Stamp_showing_the_achievement_of_the_Korean_Empire_%28early_1900%27s%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Stamps of the Korean Empire"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Korea"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "korea-joseon"
+    },
+    {
+      "id": "kinkaku-ji-i-kyoto",
+      "titel": "Kinkaku-ji i Kyoto",
+      "start": 1397,
+      "plats": "Kyoto, Japan",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Water reflection of Kinkaku-ji Temple a sunny day, Kyoto, Japan.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day,_Kyoto,_Japan.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Basile Morin",
+          "datum": "Taken on 13 June 2019, 09:03:32",
+          "datum_original": "Taken on 13 June 2019, 09:03:32",
+          "datum_fil": "2019-08-13 10:52:30",
+          "kredit": "Own work",
+          "beskrivning": "Wide-frame view and water reflection of Kinkaku-ji Temple, a sunny day, Kyoto , Japan .",
+          "bredd": 5928,
+          "hojd": 3335,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day%2C_Kyoto%2C_Japan.jpg/960px-Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day%2C_Kyoto%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Clouds and blue sky in Japan (landscape)",
+            "Lake islands of Japan",
+            "Published photographs by Basile Morin",
+            "Reflections of buildings in still water",
+            "Reflections of trees in still water",
+            "Water reflections of clouds in Japan",
+            "Water reflections of the Golden Pavilion",
+            "Water reflections of trees in Japan",
+            "Wide-frame views of the Golden Pavilion"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Kinkaku-ji the Golden Temple in Kyoto overlooking the lake - high rez.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kinkaku-ji_the_Golden_Temple_in_Kyoto_overlooking_the_lake_-_high_rez.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Jaycangel",
+          "datum": "2013-11-28 03:51:46",
+          "datum_original": "2013-11-28 03:51:46",
+          "datum_fil": "2014-06-24 08:53:44",
+          "kredit": "Own work",
+          "beskrivning": "Kinkaku-ji / Golden Temple in Kyoto",
+          "bredd": 4608,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Kinkaku-ji_the_Golden_Temple_in_Kyoto_overlooking_the_lake_-_high_rez.JPG/960px-Kinkaku-ji_the_Golden_Temple_in_Kyoto_overlooking_the_lake_-_high_rez.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Wide-frame views of the Golden Pavilion"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Shariden, Kinkaku-ji, Kyoto, East View 20130811 1.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Shariden,_Kinkaku-ji,_Kyoto,_East_View_20130811_1.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "DXR",
+          "datum": "2013-08-11",
+          "datum_original": "2013-08-11",
+          "datum_fil": "2014-08-18 10:59:15",
+          "kredit": "Own work",
+          "beskrivning": "The Golden Pavillon, Kinkaku-ji , as seen from East",
+          "bredd": 4107,
+          "hojd": 2567,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Shariden%2C_Kinkaku-ji%2C_Kyoto%2C_East_View_20130811_1.jpg/960px-Shariden%2C_Kinkaku-ji%2C_Kyoto%2C_East_View_20130811_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2013 at Kinkaku-ji",
+            "August 2013 in Kyoto",
+            "Wide-frame views of the Golden Pavilion"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa 3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "medeltid"
+    },
+    {
+      "id": "slaget-vid-ankara-1402",
+      "titel": "Slaget vid Ankara",
+      "start": 1402,
+      "plats": "Ankara, Turkiet",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Battle of Ankara, Ahmet Rasim.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Battle_of_Ankara,_Ahmet_Rasim.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Ahmet Rasim",
+          "datum": "1908",
+          "datum_original": "1908",
+          "datum_fil": "2023-10-24 17:54:25",
+          "kredit": "Rasim, Ahmet (1908) (in Ottoman Turkish) رسملى و خريطه لى عثمانلى تاريخى (Resmli ve ḫarîṭalı 'Os̱mânlı târîḫi) , 1-2, Şems Matbaası, p. 68",
+          "beskrivning": "Cartographic depiction of the Battle of Ankara provided by Ahmet Rasim in his Resimli ve haritalı Osmanlı tarihi book.",
+          "bredd": 1536,
+          "hojd": 1086,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Battle_of_Ankara%2C_Ahmet_Rasim.png/960px-Battle_of_Ankara%2C_Ahmet_Rasim.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Battle of Ankara",
+            "Maps of battles of the Ottoman Empire",
+            "Resmli ve ḫarîṭalı Osmanli tarihi (book series)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-70-1923"
+            ]
+          }
+        },
+        {
+          "fil": "File:Timur Review His Troops Before the Battle of Ankara, Zafarnama 1436.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Timur_Review_His_Troops_Before_the_Battle_of_Ankara,_Zafarnama_1436.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "1436 painting",
+          "datum": "1436-12-31",
+          "datum_original": "1436-12-31",
+          "datum_fil": "2024-12-08 21:29:51",
+          "kredit": "[1]",
+          "beskrivning": "Timur Review His Troops Before the Battle of Ankara, Zafarnama 1436",
+          "bredd": 2197,
+          "hojd": 3154,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Timur_Review_His_Troops_Before_the_Battle_of_Ankara%2C_Zafarnama_1436.jpg/960px-Timur_Review_His_Troops_Before_the_Battle_of_Ankara%2C_Zafarnama_1436.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Battle of Ankara",
+            "Portraits of Timur",
+            "Zafarnama, 1435-36, Shiraz"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        },
+        {
+          "fil": "File:Folio 413. Bayazid I brought before Timur after the battle of Ankara (1402). Zafarnama, 1552 (British Library, Or. 1359).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Folio_413._Bayazid_I_brought_before_Timur_after_the_battle_of_Ankara_(1402)._Zafarnama,_1552_(British_Library,_Or._1359).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "1533 Safavid artist",
+          "datum": "1533",
+          "datum_original": "1533",
+          "datum_fil": "2026-05-27 17:48:57",
+          "kredit": "[1]",
+          "beskrivning": "Bayazid I brought before Timur after the battle of Ankara (1402). Zafarnama, 1533 (British Library, I.O. Islamic 137)",
+          "bredd": 1880,
+          "hojd": 2520,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Folio_413._Bayazid_I_brought_before_Timur_after_the_battle_of_Ankara_%281402%29._Zafarnama%2C_1552_%28British_Library%2C_Or._1359%29.jpg/960px-Folio_413._Bayazid_I_brought_before_Timur_after_the_battle_of_Ankara_%281402%29._Zafarnama%2C_1552_%28British_Library%2C_Or._1359%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Battle of Ankara",
+            "Bayezid I in miniatures",
+            "Zafarnama, 1552, Shiraz"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "miniatyr"
+    },
+    {
+      "id": "gur-e-amir-i-samarkand",
+      "titel": "Gur-e Amir i Samarkand",
+      "start": 1403,
+      "plats": "Samarkand, Uzbekistan",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Gur-e Amir 01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gur-e_Amir_01.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Bgag",
+          "datum": "2023-09-29",
+          "datum_original": "2023-09-29",
+          "datum_fil": "2024-01-13 15:21:25",
+          "kredit": "Own work",
+          "beskrivning": "Gur-e Amir, Samarkand, Uzbekistan",
+          "bredd": 3908,
+          "hojd": 2247,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Gur-e_Amir_01.jpg/960px-Gur-e_Amir_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Exterior of Gur-e Amir"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-zero"
+            ]
+          }
+        },
+        {
+          "fil": "File:Timurid minaret Gur-e-Emir (Мавзолей Гур-Эмир, Goʻri Amir), Samarkand.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Timurid_minaret_Gur-e-Emir_(%D0%9C%D0%B0%D0%B2%D0%B7%D0%BE%D0%BB%D0%B5%D0%B9_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80,_Go%CA%BBri_Amir),_Samarkand.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Petar Milošević",
+          "datum": "2025-09-08 11:49:10",
+          "datum_original": "2025-09-08 11:49:10",
+          "datum_fil": "2025-10-11 16:21:48",
+          "kredit": "Own work",
+          "beskrivning": "Western Timurid minaret; Gur-e-Emir, Samarkand, Uzbekistan Contains Ali 'Imran: 26 قُلِ ٱللَّهُمَّ مَٰلِكَ ٱلْمُلْكِ تُؤْتِي ٱلْمُلْكَ مَن تَشَآءُ وَتَنزِعُ ٱلْمُلْكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُۖ بِيَدِكَ ٱلْخَيْرُۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءࣲ قَدِيرࣱ Say, \"O Allāh, Owner of Sovereignty, You give sovereignty to whom You will and You take sovereignty away from whom You will. You honor whom You will and You humble whom You will. In Your hand is [all] good. Indeed, You are over all things competent.",
+          "bredd": 7632,
+          "hojd": 10368,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Timurid_minaret_Gur-e-Emir_%28%D0%9C%D0%B0%D0%B2%D0%B7%D0%BE%D0%BB%D0%B5%D0%B9_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80%2C_Go%CA%BBri_Amir%29%2C_Samarkand.jpg/960px-Timurid_minaret_Gur-e-Emir_%28%D0%9C%D0%B0%D0%B2%D0%B7%D0%BE%D0%BB%D0%B5%D0%B9_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80%2C_Go%CA%BBri_Amir%29%2C_Samarkand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Al Imran",
+            "Allah in calligraphy",
+            "Banna'i",
+            "Minarets of Gur-e Amir",
+            "September 2025 in Uzbekistan"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Arches in Gur-e Amir, Samarkand (Amir Temur maqbarasi, Гур-Эмир).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Arches_in_Gur-e_Amir,_Samarkand_(Amir_Temur_maqbarasi,_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Petar Milošević",
+          "datum": "2025-09-09 15:58:14",
+          "datum_original": "2025-09-09 15:58:14",
+          "datum_fil": "2025-10-01 10:03:13",
+          "kredit": "Own work",
+          "beskrivning": "Gate of Gur-e-Amir, Samarkand, Uzbekistan",
+          "bredd": 3328,
+          "hojd": 4496,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Arches_in_Gur-e_Amir%2C_Samarkand_%28Amir_Temur_maqbarasi%2C_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80%29.jpg/960px-Arches_in_Gur-e_Amir%2C_Samarkand_%28Amir_Temur_maqbarasi%2C_%D0%93%D1%83%D1%80-%D0%AD%D0%BC%D0%B8%D1%80%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Arches in Gur-e Amir",
+            "September 2025 in Uzbekistan"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "miniatyr"
+    },
+    {
+      "id": "bibi-khanym-moskeen-i-samarkand",
+      "titel": "Bibi Khonym-moskén i Samarkand",
+      "start": 1404,
+      "plats": "Samarkand, Uzbekistan",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Bibi-Khanym Mosque interior, Samarkand (мечеть Биби-Ханум, Северный зал мечети).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque_interior,_Samarkand_(%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%91%D0%B8%D0%B1%D0%B8-%D0%A5%D0%B0%D0%BD%D1%83%D0%BC,_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D0%B8).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Petar Milošević",
+          "datum": "2025-09-06 15:49:55",
+          "datum_original": "2025-09-06 15:49:55",
+          "datum_fil": "2025-12-13 18:28:37",
+          "kredit": "Own work",
+          "beskrivning": "Bibi-Khanym Mosque interior, Samarkand, Uzbekistan",
+          "bredd": 4384,
+          "hojd": 3448,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Bibi-Khanym_Mosque_interior%2C_Samarkand_%28%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%91%D0%B8%D0%B1%D0%B8-%D0%A5%D0%B0%D0%BD%D1%83%D0%BC%2C_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D0%B8%29.jpg/960px-Bibi-Khanym_Mosque_interior%2C_Samarkand_%28%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%91%D0%B8%D0%B1%D0%B8-%D0%A5%D0%B0%D0%BD%D1%83%D0%BC%2C_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D0%B8%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Exterior of Bibi-Khanym Mosque",
+            "September 2025 in Uzbekistan"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Bibi-Khanym Mosque, Samarkand.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque,_Samarkand.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Bgag",
+          "datum": "2023-09-30",
+          "datum_original": "2023-09-30",
+          "datum_fil": "2023-12-11 19:59:20",
+          "kredit": "Own work",
+          "beskrivning": "Courtyard of Bibi-Khanym Mosque, Samarkand, Uzbekistan",
+          "bredd": 7044,
+          "hojd": 3862,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bibi-Khanym_Mosque%2C_Samarkand.jpg/960px-Bibi-Khanym_Mosque%2C_Samarkand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Courtyard of Bibi-Khanym Mosque"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-zero"
+            ]
+          }
+        },
+        {
+          "fil": "File:Southern dome of Bibi-Khanym Mosque, Samarkand, Uzbekistan (2025).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Southern_dome_of_Bibi-Khanym_Mosque,_Samarkand,_Uzbekistan_(2025).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Petar Milošević",
+          "datum": "2025-09-06 15:31:05",
+          "datum_original": "2025-09-06 15:31:05",
+          "datum_fil": "2026-10-25 17:09:20",
+          "kredit": "Own work",
+          "beskrivning": "Southern dome of Bibi-Khanym Mosque, Samarkand, Uzbekistan (2025)",
+          "bredd": 6753,
+          "hojd": 9595,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Southern_dome_of_Bibi-Khanym_Mosque%2C_Samarkand%2C_Uzbekistan_%282025%29.jpg/960px-Southern_dome_of_Bibi-Khanym_Mosque%2C_Samarkand%2C_Uzbekistan_%282025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "September 2025 Uzbekistan photographs",
+            "Southern dome of Bibi-Khanym Mosque"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "miniatyr"
+    },
+    {
+      "id": "grona-moskeen-i-bursa",
+      "titel": "Gröna moskén i Bursa",
+      "start": 1412,
+      "plats": "Bursa, Turkiet",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Bursa Green Mosque from a distance in 2018 7544.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bursa_Green_Mosque_from_a_distance_in_2018_7544.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Dosseman",
+          "datum": "2018-10-10 10:10:58",
+          "datum_original": "2018-10-10 10:10:58",
+          "datum_fil": "2024-10-04 08:49:19",
+          "kredit": "Own work",
+          "beskrivning": "One of some pictures taken from a distance.",
+          "bredd": 3326,
+          "hojd": 2214,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Bursa_Green_Mosque_from_a_distance_in_2018_7544.jpg/960px-Bursa_Green_Mosque_from_a_distance_in_2018_7544.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Green Mosque"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Bursa Green Mosque from a distance in 2018 9859.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bursa_Green_Mosque_from_a_distance_in_2018_9859.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Dosseman",
+          "datum": "2018-12-17 13:33:15",
+          "datum_original": "2018-12-17 13:33:15",
+          "datum_fil": "2024-10-04 08:49:23",
+          "kredit": "Own work",
+          "beskrivning": "One of some pictures taken from a distance.",
+          "bredd": 4928,
+          "hojd": 3280,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Bursa_Green_Mosque_from_a_distance_in_2018_9859.jpg/960px-Bursa_Green_Mosque_from_a_distance_in_2018_9859.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Green Mosque"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Yeşil Cami - Minaret.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ye%C5%9Fil_Cami_-_Minaret.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Bernard Gagnon",
+          "datum": "2014-06-03",
+          "datum_original": "2014-06-03",
+          "datum_fil": "2015-08-27 02:53:00",
+          "kredit": "Own work",
+          "beskrivning": "Minaret of the Yeşil Cami (Green Mosque), Bursa, Turkey",
+          "bredd": 2299,
+          "hojd": 3539,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Ye%C5%9Fil_Cami_-_Minaret.jpg/960px-Ye%C5%9Fil_Cami_-_Minaret.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Green Mosque exterior",
+            "Minarets in Bursa"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{self|GFDL}}, {{self|cc-by-sa-3.0,2.5,2.0,1.0}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "self|GFDL",
+              "self|cc-by-sa-3.0,2.5,2.0,1.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "miniatyr"
+    },
+    {
+      "id": "forbjudna-staden-1420",
+      "titel": "Förbjudna staden i Peking",
+      "start": 1420,
+      "plats": "Peking, Kina",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Sunset of the Forbidden City 2006.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sunset_of_the_Forbidden_City_2006.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "User:kallgan",
+          "datum": "2006-06-09 18:38",
+          "datum_original": "2006-06-09 18:38",
+          "datum_fil": "2006-06-24 14:21:25",
+          "kredit": "Own work",
+          "beskrivning": "Sunset of the northwest corner of the Forbidden City.",
+          "bredd": 2304,
+          "hojd": 1728,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Sunset_of_the_Forbidden_City_2006.JPG/960px-Sunset_of_the_Forbidden_City_2006.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Clouds in Beijing",
+            "June 2006 in Beijing",
+            "North-western corner tower of the Forbidden City"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{Self|GFDL}}, {{Self|Cc-by-sa-3.0-migrated}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "Self|GFDL",
+              "Self|Cc-by-sa-3.0-migrated"
+            ]
+          }
+        },
+        {
+          "fil": "File:Beijing forbidden city Belvedere of Embodying Benevolence-20071018-RM-142403.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Beijing_forbidden_city_Belvedere_of_Embodying_Benevolence-20071018-RM-142403.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Ermell",
+          "datum": "2007-10-18",
+          "datum_original": "2007-10-18",
+          "datum_fil": "2022-04-06 10:32:33",
+          "kredit": "Own work",
+          "beskrivning": "Belvedere of Embodying Benevolence in the forbidden city in Beijing",
+          "bredd": 3648,
+          "hojd": 2491,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Beijing_forbidden_city_Belvedere_of_Embodying_Benevolence-20071018-RM-142403.jpg/960px-Beijing_forbidden_city_Belvedere_of_Embodying_Benevolence-20071018-RM-142403.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2007 in Beijing",
+            "Belvedere of Embodying Benevolence",
+            "October 2007 China photographs"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:The Forbidden City - View from Coal Hill.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Pixelflake",
+          "datum": "2012-02-03",
+          "datum_original": "2012-02-03",
+          "datum_fil": "2012-06-22 12:31:54",
+          "kredit": "Own work",
+          "beskrivning": "A (HDR-) photograph shot from the Jingshan Park (aka Coal Hill or Prospect Hill).",
+          "bredd": 4092,
+          "hojd": 2046,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/The_Forbidden_City_-_View_from_Coal_Hill.jpg/960px-The_Forbidden_City_-_View_from_Coal_Hill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "HDR images",
+            "Sunrises of Beijing",
+            "Views of the Forbidden City from Jingshan Park",
+            "Winter at the Forbidden City"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "kina-tusch"
+    },
+    {
+      "id": "ulugh-begs-observatorium",
+      "titel": "Ulugh Begs observatorium byggs i Samarkand",
+      "start": 1420,
+      "plats": "Samarkand, Uzbekistan",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Ulugh Beg Observatory Museum 02.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_Museum_02.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Bgag",
+          "datum": "2023-10-01",
+          "datum_original": "2023-10-01",
+          "datum_fil": "2024-01-25 15:27:04",
+          "kredit": "Own work",
+          "beskrivning": "Ulugh Beg Observatory Museum, Samarkand , Uzbekistan",
+          "bredd": 4657,
+          "hojd": 3102,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Ulugh_Beg_Observatory_Museum_02.jpg/960px-Ulugh_Beg_Observatory_Museum_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ulugh Beg Observatory museum"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-zero"
+            ]
+          }
+        },
+        {
+          "fil": "File:Ulugh Beg Observatory 02.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_02.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Bgag",
+          "datum": "2023-10-01",
+          "datum_original": "2023-10-01",
+          "datum_fil": "2024-01-24 18:54:20",
+          "kredit": "Own work",
+          "beskrivning": "Ulugh Beg Observatory, Samarkand, Uzbekistan",
+          "bredd": 4592,
+          "hojd": 2871,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Ulugh_Beg_Observatory_02.jpg/960px-Ulugh_Beg_Observatory_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ulugh Beg Observatory"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-zero"
+            ]
+          }
+        },
+        {
+          "fil": "File:Museum Ulugh Beg Observatory, Samarkand (Uzbekistan).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Museum_Ulugh_Beg_Observatory,_Samarkand_(Uzbekistan).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Petar Milošević",
+          "datum": "2025-09-08 10:00:56",
+          "datum_original": "2025-09-08 10:00:56",
+          "datum_fil": "2026-12-10 09:17:50",
+          "kredit": "Own work",
+          "beskrivning": "Museum Ulugh Beg Observatory , Samarkand (Uzbekistan)",
+          "bredd": 8104,
+          "hojd": 5864,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Museum_Ulugh_Beg_Observatory%2C_Samarkand_%28Uzbekistan%29.jpg/960px-Museum_Ulugh_Beg_Observatory%2C_Samarkand_%28Uzbekistan%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "September 2025 in Uzbekistan",
+            "Ulugh Beg Observatory museum"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "miniatyr"
+    },
+    {
+      "id": "vijaya-stambha-i-chittorgarh",
+      "titel": "Segermonumentet Vijaya Stambha",
+      "start": 1448,
+      "plats": "Chittorgarh, Indien",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Vijaya Stambha, Chittorgarh 2016-01-09.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Vijaya_Stambha,_Chittorgarh_2016-01-09.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Ritukejai",
+          "datum": "2016-01-09 15:16:09",
+          "datum_original": "2016-01-09 15:16:09",
+          "datum_fil": "2016-09-18 17:10:45",
+          "kredit": "Own work",
+          "beskrivning": "Vijaya Stambha (victory tower) at Chittorgarh, Rajasthan",
+          "bredd": 5152,
+          "hojd": 3864,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Vijaya_Stambha%2C_Chittorgarh_2016-01-09.jpg/960px-Vijaya_Stambha%2C_Chittorgarh_2016-01-09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Vijaya Stambha"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Vijaya Stambha and temple, Chittorgarh 2016-01-09.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Vijaya_Stambha_and_temple,_Chittorgarh_2016-01-09.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Ritukejai",
+          "datum": "2016-01-09 15:14:56",
+          "datum_original": "2016-01-09 15:14:56",
+          "datum_fil": "2016-09-28 03:56:44",
+          "kredit": "Own work",
+          "beskrivning": "A temple (foreground) and Vijaya Stambha (victory tower) at Chittorgarh, Rajasthan",
+          "bredd": 5152,
+          "hojd": 3864,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Vijaya_Stambha_and_temple%2C_Chittorgarh_2016-01-09.jpg/960px-Vijaya_Stambha_and_temple%2C_Chittorgarh_2016-01-09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Temples at Chittorgarh Fort",
+            "Vijaya Stambha"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Vijaya Stambha of chittorgarh fort.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Vijaya_Stambha_of_chittorgarh_fort.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Deeksha vyas",
+          "datum": "2021-09-30",
+          "datum_original": "2021-09-30",
+          "datum_fil": "2022-01-02 21:03:20",
+          "kredit": "Own work",
+          "beskrivning": "The Vijaya Stambha (Tower of Victory) an expression of triumph of Chittorgarh Fort. This picture is clicked by my one plus 7t phone on 1st January 2021",
+          "bredd": 3684,
+          "hojd": 4943,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Vijaya_Stambha_of_chittorgarh_fort.jpg/960px-Vijaya_Stambha_of_chittorgarh_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Vijaya Stambha"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "miniatyr"
+    },
+    {
+      "id": "paradesi-synagogan-i-kochi",
+      "titel": "Paradesi-synagogan byggs i Kochi",
+      "start": 1568,
+      "plats": "Mattancherry i Kochi, Kerala, Indien",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Paradesi Synagogue, Kochi, Kerala, 2026-09-07 (6).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Paradesi_Synagogue,_Kochi,_Kerala,_2026-09-07_(6).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Galib Tufan",
+          "datum": "2026-09-07 07:17:15",
+          "datum_original": "2026-09-07 07:17:15",
+          "datum_fil": "2026-09-24 14:26:49",
+          "kredit": "Own work",
+          "beskrivning": "Paradesi Synagogue (also known as the Mattancherry Synagogue) in Jew Town, Kochi, Kerala, India. Built in 1568 by Samuel Castiel, David Belila, and Joseph Levi for the Paradesi Jewish community, it is the oldest active synagogue in the Commonwealth of Nations. The complex stands on land granted by the Raja of Kochi, Rama Varma, and shares a wall with the adjacent Mattancherry Palace temple.",
+          "bredd": 6000,
+          "hojd": 4000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07_%286%29.jpg/960px-Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Clock tower of the Paradesi Synagogue",
+            "Cultural heritage monuments in Kerala",
+            "Exteriors of synagogues",
+            "Kochi 'Jew Town'"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Paradesi Synagogue, Kochi, Kerala, 2026-09-07 (2).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Paradesi_Synagogue,_Kochi,_Kerala,_2026-09-07_(2).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Galib Tufan",
+          "datum": "2026-09-07 07:18:18",
+          "datum_original": "2026-09-07 07:18:18",
+          "datum_fil": "2026-09-24 14:26:50",
+          "kredit": "Own work",
+          "beskrivning": "Paradesi Synagogue (also known as the Mattancherry Synagogue) in Jew Town, Kochi, Kerala, India. Built in 1568 by Samuel Castiel, David Belila, and Joseph Levi for the Paradesi Jewish community, it is the oldest active synagogue in the Commonwealth of Nations. The complex stands on land granted by the Raja of Kochi, Rama Varma, and shares a wall with the adjacent Mattancherry Palace temple.",
+          "bredd": 3667,
+          "hojd": 5533,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07_%282%29.jpg/960px-Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Clock tower of the Paradesi Synagogue",
+            "Cultural heritage monuments in Kerala",
+            "Exteriors of synagogues",
+            "Kochi 'Jew Town'"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Paradesi Synagogue, Kochi, Kerala, 2026-09-07.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Paradesi_Synagogue,_Kochi,_Kerala,_2026-09-07.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Galib Tufan",
+          "datum": "2026-09-07 07:18:18",
+          "datum_original": "2026-09-07 07:18:18",
+          "datum_fil": "2026-09-29 05:23:09",
+          "kredit": "Own work",
+          "beskrivning": "Paradesi Synagogue (also known as the Mattancherry Synagogue) in Jew Town, Kochi, Kerala, India. Built in 1568 by Samuel Castiel, David Belila, and Joseph Levi for the Paradesi Jewish community, it is the oldest active synagogue in the Commonwealth of Nations. The complex stands on land granted by the Raja of Kochi, Rama Varma, and shares a wall with the adjacent Mattancherry Palace temple.",
+          "bredd": 4000,
+          "hojd": 5671,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07.jpg/960px-Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Clock tower of the Paradesi Synagogue",
+            "Cultural heritage monuments in Kerala",
+            "Exteriors of synagogues",
+            "Kochi 'Jew Town'"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "miniatyr"
+    },
+    {
+      "id": "bencao-gangmu-trycks-1596",
+      "titel": "Bencao gangmu trycks i Nanjing",
+      "start": 1596,
+      "plats": "Nanjing, Kina",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:First edition of Bencao Gangmu; Chinese, 1590 Wellcome L0039328.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:First_edition_of_Bencao_Gangmu;_Chinese,_1590_Wellcome_L0039328.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": null,
+          "datum": "2014-07-12 18:06:06",
+          "datum_original": null,
+          "datum_fil": "2014-07-12 18:06:06",
+          "kredit": "https://wellcomeimages.org/indexplus/obf_images/33/e1/f120b925164c35a8b897322aee0f.jpg (hi-res image) Gallery: https://wellcomeimages.org/indexplus/image/L0039328.html Wellcome Collection gallery (2018-03-29): https://wellcomecollection.org/works/x6pjksz3 CC-BY-4.0",
+          "beskrivning": "First page of the first edition ofBencao Gangmu(Systematic Materia Medica), woodblock print; held in held in the Rare Books collection of theLibrary of Zhongguo zhongyi yanjiu yuan(China Academy of Traditional Chinese Medicine.Li Shizhen completed his monumental pharmaceutical encyclopedia, Bencao gangmu, in 1578 at the age of 60. The first edition - known as the Jinling edition - was engraved by Hu Chenglong at Jinling (present-day Nanjing) in 1590. This is the first half-folio ofjuan(volume/fascicle) 1.Juan1 is devoted to a historical survey of the literature on materia medica. It includes an annotated bibliography and sections on key concepts of Chinese medicine and pharmacology. The bibliography begins with an introduction to the two ancient classicsShen Nong bencao jing(The Divine Farmer' s Canon of Materia Medica) andMingyi bielu(Additional Records of Famous Physicians) and concludes withBencao gangmuitself. Woodcut",
+          "bredd": 2083,
+          "hojd": 3125,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/First_edition_of_Bencao_Gangmu%3B_Chinese%2C_1590_Wellcome_L0039328.jpg/960px-First_edition_of_Bencao_Gangmu%3B_Chinese%2C_1590_Wellcome_L0039328.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Wellcome Rare Books Collection",
+            "Woodcut illustrations in the Wellcome Collection"
+          ],
+          "smal": false,
+          "flaggor": [
+            "datum-osakert",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "kina-tusch"
+    },
+    {
+      "id": "fort-zeelandia-byggs",
+      "titel": "Holländarna bygger Fort Zeelandia",
+      "start": 1624,
+      "plats": "Fort Zeelandia, Anping, Tainan",
+      "wikidata": "Q20706255",
+      "kandidater": [
+        {
+          "fil": "File:Tainan Taiwan Fort-Zeelandia-01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tainan_Taiwan_Fort-Zeelandia-01.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "CEphoto, Uwe Aranas",
+          "datum": "2015-12-29",
+          "datum_original": "2015-12-29",
+          "datum_fil": "2016-01-14 19:22:01",
+          "kredit": "Own work",
+          "beskrivning": "An Ping, Tainan, Taiwan: Former Dutch fortification \"Fort Zeelandia\" .",
+          "bredd": 5193,
+          "hojd": 3462,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tainan_Taiwan_Fort-Zeelandia-01.jpg/960px-Tainan_Taiwan_Fort-Zeelandia-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2015 photographs of Tainan",
+            "Brick stairs in Taiwan",
+            "Fort Zeelandia Observation Tower",
+            "Trees in Tainan"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "API:et säger \"CC BY-SA 3.0\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "kina-tusch"
+    },
+    {
+      "id": "kangxi-ordboken-1716",
+      "titel": "Kangxi-ordboken ges ut",
+      "start": 1716,
+      "plats": "Kina (Qingdynastin)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Kangxi Dictionary WDL291.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kangxi_Dictionary_WDL291.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Chen, Tingjing, 1639-1712",
+          "datum": "1716 date QS:P571,+1716-00-00T00:00:00Z/9",
+          "datum_original": "1716 date QS:P571,+1716-00-00T00:00:00Z/9",
+          "datum_fil": "2014-03-01 22:09:02",
+          "kredit": "http://www.wdl.org/media/291/service/thumbnail/6000x6000/1/1.jpg Gallery: http://www.wdl.org/en/item/291/",
+          "beskrivning": "This book was compiled by Zhang Yushu, Chen Tingjing, and other famous philologists and linguists from all over China in response to an edict from Emperor Shengzu in the 49th year of the Kangxi era. The work was completed in the 55th year of the Kangxi era. Through diplomats, missionaries, and the 1904 Saint Louis World Exposition, the Library of Congress acquired editions of the Kangxi Dictionary published in 1716, 1780, 1827, and 1878. Qing dynasty, 1644-1911",
+          "bredd": 1719,
+          "hojd": 1024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Kangxi_Dictionary_WDL291.jpg/960px-Kangxi_Dictionary_WDL291.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Kangxi Dictionary"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "kina-tusch"
+    },
+    {
+      "id": "forsta-kamtjatkaexpeditionen-1725",
+      "titel": "Första Kamtjatkaexpeditionen under Vitus Bering",
+      "start": 1725,
+      "plats": "Kamtjatka, Ryssland",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:This Chart was Compiled on the Siberian Expedition under the Command of Navy Captain Bering from Tobolsk to the Chukotkan Corner WDL2572.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:This_Chart_was_Compiled_on_the_Siberian_Expedition_under_the_Command_of_Navy_Captain_Bering_from_Tobolsk_to_the_Chukotkan_Corner_WDL2572.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bering, Vitus Jonassen (1681-1741)",
+          "datum": "between 1725 and 1730 date QS:P571,+1750-00-00T00:00:00Z/7,P1319,+1725-00-00T00:00:00Z/9,P1326,+1730-00-00T00:00:00Z/9",
+          "datum_original": "between 1725 and 1730 date QS:P571,+1750-00-00T00:00:00Z/7,P1319,+1725-00-00T00:00:00Z/9,P1326,+1730-00-00T00:00:00Z/9",
+          "datum_fil": "2014-03-11 05:45:52",
+          "kredit": "http://dl.wdl.org/2572.png Gallery: http://www.wdl.org/en/item/2572/",
+          "beskrivning": "Vitus Jonassen Bering (1681–1741) was born in Denmark but spent most of his adult life in the Russian navy. In 1725, Tsar Peter I (Peter the Great) instructed Bering to undertake an expedition to find the point at which Siberia connected to America. In what became known as the First Kamchatka Expedition (1725–30), Bering traveled overland from St. Petersburg via Tobolsk to the Kamchatka Peninsula, where he had a ship, the Saint Gabriel , constructed. In 1728 he sailed north along the coast of the Kamchatka Peninsula. In August of that year he passed between the two continents through the strait that would later bear his name, but he never spotted the Alaskan coast and was unable to determine whether Asia and North America were connected or separated by water. Upon his return to St. Petersburg, Bering presented to Empress Anna (reigned 1730–40) the maps prepared during the expedition. Unlike other maps of the expedition, this hand-drawn map contains ethnographic drawings, some of the first images of the inhabitants of Siberia. Peoples represented on the map include the Yakuts, Koriaks, Chukchi, Evenks (formerly known as the Tungus or Tunguz), Kamchadal (or Itelmen), and the Ainu people of the Kuril Islands. The Second Kamchatka Expedition of 1733–43, also led by Bering, finally resulted in the European discovery of Alaska and confirmation that Siberia and Alaska were indeed separated by water. Discovery and exploration; Indigenous peoples",
+          "bredd": 2338,
+          "hojd": 1024,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/This_Chart_was_Compiled_on_the_Siberian_Expedition_under_the_Command_of_Navy_Captain_Bering_from_Tobolsk_to_the_Chukotkan_Corner_WDL2572.png/960px-This_Chart_was_Compiled_on_the_Siberian_Expedition_under_the_Command_of_Navy_Captain_Bering_from_Tobolsk_to_the_Chukotkan_Corner_WDL2572.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "18th-century maps of Siberia",
+            "Bering expeditions",
+            "Church Slavonic-language maps",
+            "Fur clothing of Itelmen people",
+            "Indigenous people of Siberia in art",
+            "Skoropis"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        },
+        {
+          "fil": "File:1st Kamchatka Expedition Bergh.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:1st_Kamchatka_Expedition_Bergh.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Васи́лий Никола́евич Берх (1781—1834)",
+          "datum": "19 th century date QS:P,+1850-00-00T00:00:00Z/7",
+          "datum_original": "19 th century date QS:P,+1850-00-00T00:00:00Z/7",
+          "datum_fil": "2013-07-07 09:44:04",
+          "kredit": "[1]",
+          "beskrivning": "The path of the w:First Kamchatka Expedition , by Vasily Berkh (Berg) (1781–1834).",
+          "bredd": 980,
+          "hojd": 592,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/1st_Kamchatka_Expedition_Bergh.jpg/960px-1st_Kamchatka_Expedition_Bergh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "19th-century maps of the Russian Empire",
+            "Bering expeditions",
+            "History of Kamchatka Krai"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-100"
+            ]
+          }
+        },
+        {
+          "fil": "File:L'Amerique Suivant Le R P Charlevoix Jte Mr De La Condamine et Plusieurs autres Nouvle Observations (MAPS 120).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:L%27Amerique_Suivant_Le_R_P_Charlevoix_Jte_Mr_De_La_Condamine_et_Plusieurs_autres_Nouvle_Observations_(MAPS_120).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Georges Louis Le Rouge",
+          "datum": "1746",
+          "datum_original": "1746",
+          "datum_fil": "2022-06-26 15:42:40",
+          "kredit": "World and Regional Maps Collection",
+          "beskrivning": "Copper engraving handcolored with watercolor. Paper contains watermarks.< Full color. Relief shown pictorially. Printed in the upper left corner in cartouche: \"L'Amerique Suivant Le R. P. Charlevoix Jte. Mr. De La Condamine. et Plusieurs autres Nouvle. Observations A Paris. Par le Sr. Le Rouge Ing. Geographe du Roy. rue des Grs. Augustins 1746.\" Printed in lower left corner is a table describing how the Americas have been divided up among owning European nations including France, Spain, Portugal, England and Denmark. The key shows which countries are in North America and South America. Also includes notes about which religions (Catholic, Protestant, Worship of the Sun, and the Cult of Idols) dominate in which regions. Printed in lower right corner is a numbered list of particular changes in this map: \"Changements de Cette Carte. 1o. Dans la Baye d'Hudson la baye Repulsée la Riviere de Vager et l'Isle decouverte par les Anglois en 1742. 2o. les Cinq Lacs au Nord du Lac Superieur le Fleuve de l'Ouest & par le R. P. Charlevoix 3o. la Riviere des Amazones par Mr. de la Condamine avec la Comunication a l'Orinoque par Rio 4o. les Cotes et les Isles sont prises sur les Cartes Marines que Mr. de Maurepas a fait faire.\" Printed in upper left corner in Northern Pacific Ocean are the tracks of Alexei Tchirkow's expedition from Kamchatka to the coast of Alaska in 1741. Depicts entire Western Hemisphere including North America, South America, Greenland, and the West Indies. Also includes part of western Africa, part of western Europe and some islands in the South Pacific including the Solomon Islands. North America has been divided into Canada, California, New Mexico, Florida, Carolina, and New England. South America has been divided into Terre Ferme, Mission Portugaises, Bresil, Paraguay, Terre Magellanique, Chili, and Peru. Shows the mythical Sea of the West, a River of the West running into it and the mythical kingdom of Quivira in the northwest coast of North America. Of note, the outline of Alaska is misshapen and much of the northwest portion of North America has been left blank or is distorted. Includes notes throughout on various discoveries of islands or places. The title cartouche is an decorated with flora, bows and arrows, a pitchfork and a parasol at the top. Prime Meridian: Ferro. Scale: ca. 1:19,000,000-40,000,000. George-Louis Le Rouge (fl. 1741-79) was a French cartographer and publisher. He also served as the \"Ingenieur Géographe du Roi\" in France. His 1778 atlas, \"Atlas Américain Septentrional\" was \"one of the best French collections of North American maps\" at the time of publication. His other works include \"Atlas General\" (1741-62), \"Recueil des Cartes Nouvelles (1742), \"Guerre en Europe (1743), \"Atlas Portatif\" (1748), and Recueil des Plans de l'Amerique Septentrional (1755) (Tooley, 389; Portinaro and Knirsch, 316). Pierre Francois-Xavier de Charlevoix was a Jesuit missionary who was commissioned by France in 1720 to explore the area west of the Great Lakes in Canada. During his expedition he saw Niagara and Detroit. He also followed the Mississippi River south. He believed the Missouri River headed west and subscribed to the belief in the mythical Sea of the West. His memoirs of his travels are highly descriptive and though he wrote them in 1723, they were not published until 1744 (Howgego, 217). Charles Marie de la Condamine was a French geographer and mathematician. In 1735, he was sent on an expedition to Peru to work determining distances between degrees of latitude. On his return, he explored parts of Brazil along the Amazon (Howgego, 583-4). Alaska was first discovered and mapped by Russian explorers in the eighteenth century. Peter the Great sent out his Danish captain, Vitus Bering in 1728. Bering left from Kamchatka Peninsula and heading east but had little luck in finding land in America. In 1732, Mikhail Gvozdev saw the eastern coast of the Diomede Islands in what is now modern-day Bering Strait, prompting more exploration. In spring of 1741, the Second Kamchatka Expedition began in which Bering was able to explore the Aleutian Islands. During this expedition, Bering and his fellow commander, Aleksei Chirikov (or Tschirikov), attempted to explored the northwest coast of Alaska. Chirikov had little luck, however, landing at Baker Island and coasting north towards Baranof Island. After an exploration boat from his voyage did not return, he decided to return to Kamchatka. Bering's voyage went worse. He was able to explore a little further south and land at Kayak Island during which time the major naturalist and scientist, Georg Steller, hurriedly conducted research on the island. On his return to Kamchatka, Bering wrecked on what is now modern-day Bering Island and died during the crew's stay on the island. After nearly a year, the remaining crew was able to build a ship from the wreckage of the first ship and sail back to Kamchatka, arriving in September of 1742 (Hayes, 102-5). This map is indicative of Tchirikow's exploration in 1741 and 1742 as well as expeditions by Charlevoix and La Condamine. Source(s): Hayes, Derek. \"America Discovered: A Historical Atlas of North American Exploration. Vancouver: Douglas and McIntyre, 2004. Portinaro, Pierluigi and Franco Knirsch. \"The Cartography of North America 1500-1800.\" New York: Facts on File, Inc., 1987. Tooley, Ronald Vere. \"Tooley's Dictionary of Mapmakers.\" Hertfordshire: Map Collector Publications Limited, 1979. Subjects (LCSH): America -- Discovery and exploration -- Maps -- Early works to 1800 ; Western Hemisphere -- Maps -- Early works to 1800 ; America--Maps--Early works to 1800.; Chirikov, Aleksei Il'ich, 1703-1748 -- Discovery and exploration. Categories: Exploration and Discovery; Mythical Places; Quivira; Cartographic Curiosa",
+          "bredd": 7106,
+          "hojd": 5551,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/L%27Amerique_Suivant_Le_R_P_Charlevoix_Jte_Mr_De_La_Condamine_et_Plusieurs_autres_Nouvle_Observations_%28MAPS_120%29.jpg/960px-L%27Amerique_Suivant_Le_R_P_Charlevoix_Jte_Mr_De_La_Condamine_et_Plusieurs_autres_Nouvle_Observations_%28MAPS_120%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1740s maps of the Americas",
+            "18th-century maps of the Pacific Ocean",
+            "Maps by Georges Louis Le Rouge"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-auto-expired"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "barock"
+    },
+    {
+      "id": "gujin-tushu-jicheng-1725",
+      "titel": "Gujin tushu jicheng, en jättelik encyklopedi, blir klar",
+      "start": 1725,
+      "plats": "Kina (Qingdynastin)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Gujin Tushu Jicheng - Xiaoxue sample.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gujin_Tushu_Jicheng_-_Xiaoxue_sample.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Chen Menglei et al.",
+          "datum": "between 1700 and 1725 date QS:P,+1750-00-00T00:00:00Z/7,P1319,+1700-00-00T00:00:00Z/9,P1326,+1725-00-00T00:00:00Z/9",
+          "datum_original": "between 1700 and 1725 date QS:P,+1750-00-00T00:00:00Z/7,P1319,+1700-00-00T00:00:00Z/9,P1326,+1725-00-00T00:00:00Z/9",
+          "datum_fil": "2025-03-11 05:56:50",
+          "kredit": "Scan downloaded from http://pan.baidu.com",
+          "beskrivning": "The Gujin Tushu Jicheng (simplified Chinese: 古今图书集成; traditional Chinese: 古今圖書集成 ; pinyin: Gǔjīn Túshū Jíchéng; Wade–Giles: Ku-chin t'u-shu chi-ch'eng; literally: \"Complete Collection of Illustrations and Writings from the Earliest to Current Times\"), also known as the Imperial Encyclopaedia, is a vast encyclopaedic work written in China during the reigns of the Qing Dynasty emperors Kangxi and Yongzheng. It was begun in 1700 and completed in 1725. The work was headed initially by scholar Chen Menglei (陳夢雷), and later by Jiang Tingxi.",
+          "bredd": 3293,
+          "hojd": 1764,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Gujin_Tushu_Jicheng_-_Xiaoxue_sample.jpg/960px-Gujin_Tushu_Jicheng_-_Xiaoxue_sample.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gujin Tushu Jicheng"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-scan"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "kina-tusch"
+    },
+    {
+      "id": "kaitai-shinsho-1774",
+      "titel": "Kaitai shinsho, Japans första översatta anatomibok",
+      "start": 1774,
+      "plats": "Japan",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Japanese Manuscript MS 32 Wellcome L0027031.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Japanese_Manuscript_MS_32_Wellcome_L0027031.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": null,
+          "datum": "2014-10-09 20:23:05",
+          "datum_original": null,
+          "datum_fil": "2014-10-09 20:23:05",
+          "kredit": "https://wellcomeimages.org/indexplus/obf_images/57/a8/89b5c4e922647413f79b50d892f3.jpg Gallery: https://wellcomeimages.org/indexplus/image/L0027031.html Wellcome Collection gallery (2018-03-30): https://wellcomecollection.org/works/suk25bhq CC-BY-4.0",
+          "beskrivning": "Kaitai Shinso, first edition 1774 The first translation into Japanese of the western medical book, Anatomische Tabellen composed by Johann Adam Kulmus (1699-1745) of Breslau. Anatomical engraving of male and female. Asian Collection Keywords: Anatomy; Johann Adam Kulmus",
+          "bredd": 3348,
+          "hojd": 5164,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Japanese_Manuscript_MS_32_Wellcome_L0027031.jpg/960px-Japanese_Manuscript_MS_32_Wellcome_L0027031.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Anatomy of the human abdomen",
+            "Japanese manuscripts, Wellcome Collection",
+            "Johann Adam Kulmus",
+            "Kaitai Shinsho"
+          ],
+          "smal": false,
+          "flaggor": [
+            "datum-osakert",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "japan-ukiyoe"
+    },
+    {
+      "id": "trigonometriska-kartlaggningen-av-indien-1802",
+      "titel": "Den stora trigonometriska kartläggningen av Indien börjar",
+      "start": 1802,
+      "plats": "St. Thomas Mount nära Madras (Chennai), Indien",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Map of the Northern Part of the Punjab and of Kashmir, also of the frontiers of Ladak and Little Tibet- compiled from the (IA dr map-of-the-northern-part-of-the-punjab-and-of-kashmir-also-of-the-frontier-13305002).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Map_of_the_Northern_Part_of_the_Punjab_and_of_Kashmir,_also_of_the_frontiers_of_Ladak_and_Little_Tibet-_compiled_from_the_(IA_dr_map-of-the-northern-part-of-the-punjab-and-of-kashmir-also-of-the-frontier-13305002).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Walker, John Vigne, G. T. Snderson, J. Wade, C. Durand, H. M.",
+          "datum": "2026-06-26 19:39:09",
+          "datum_original": null,
+          "datum_fil": "2026-06-26 19:39:09",
+          "kredit": "Internet Archive identifier: dr_map-of-the-northern-part-of-the-punjab-and-of-kashmir-also-of-the-frontier-13305002 https://archive.org/download/dr_map-of-the-northern-part-of-the-punjab-and-of-kashmir-also-of-the-frontier-13305002/13305002.jpg",
+          "beskrivning": "Zoomable full resolution image available at davidrumsey.com . This image 13305.002 is a part of image group 13305.000 . Engraved outline color map on sheet 98x68, with inset: and in the lower part covers Punjab, with inset map \". Engraved outline color map on sheet 98x68, dissected and folded into red embossed covers with title \"Kashmir Punjab &C.\" in gold on front cover. Map centered on the Vale of Kashmir, divided by colored lines into Himalayan uplands of Kashmir and Ladak and in the lower part covers Punjab, with inset map \"Sketch map of countries north of Iskardo and Ladak\". Map labels roads, trails, mountain passes, cities, villages forts and mountain ranges. Includes annotations from explorers on the nature of the terrain, vegetation, geology and sources of great rivers. Relief shown by hachures. Notes on the map from Alex Johnson: \"An exceedingly rare, large format map published by for the private use of the East India Company directors and senior civil and military officials depicting Northern Punjab, Jammu & Kashmir as well as great arch of the Western Himalayas, predicated upon the very best available sources, created just as the British were gaining victory during the First Anglo-Sikh War; the map was a vital tool in Britain’s successful quest to gain mastery over North-western India; the present example owned by Johann Detleff Prochnow, a prominent missionary and explorer operating the Himalayas. Copper engraving with original outline hand colour, dissected into 30 sections and mounted upon original linen, folding into original red cloth covers with Greek Key blindstamped borders and gilt-debossed title, manuscript owner’s inscription of “J.D. Prochnow” [Johann Detleff Prochnow] in ink to front endpaper (Excellent condition, map clean and crisp, just some very slight marginal wear to covers), 98 x 67.5 cm (38.5 x 67.5 inches). This important and impressive map was issued on the orders of the directors of the East India Company (EIC) for high-level official use in the immediate wake of the First Anglo-Sikh War (1845-6). During this conflict, which occurred within the context of the ‘Great Game’ (Britain’s cold war with Russia over control of the heart of Asia), Britain and the once mighty Sikh Empire, which controlled the Punjab and the Kashmir, came to blows. Britain ended up defeating the Sikhs and gaining control of Kashmir and the Bist Doab, the prosperous area southeast of the Sikh capital, the great city of Lahore. From that point onwards, Britain would continue to apply further pressure on the Sikh Empire, until finally vanquishing it and annexing its lands during the Second Anglo-Sikh War (1848-9). The map was issued by the EIC’s official geographer John Walker in London to not only show the theatre of the First Anglo-Sikh War but to give senior officials an idea of the territories they hoped to conqueror or otherwise control in the near future (the map was printed on March 30, 1846, before news of the end of the war had reached London, but after initial British victories made Whitehall reasonably confident of victory). While the map is composite work, with a very diverse quality of geographic coverage, it importantly brings together the very best available sources on the mapping of the Northern Punjab, Kashmir and as the adjacent Himalayan region together in a single map for the first time, including new intelligence fresh from the battle theatre. The great rarity of the map – the present offering seems to be 1 of only 2 known examples – is due the fact that it was a private issue reserved for the use of high-level officials (i.e. British politicians, EIC Directors and military officers); there is no evidence that it was offered for sale on the public market. Walker would have executed only a very small print run, and the survival rate of such large maps is very low. The present example of the map belonged to Johann Detelff Prochnow, one of the most important Protestant missionaries in India through the 1840s and ‘50s, as well as an explorer of the Western Himalayas, who resided in in Kothgar, near Shimla. He was likely able to obtain an example of the map from one of his many contacts in the EIC hierarchy. The map is divided into Punjab (generally fertile lowlands) and the Himalayan uplands (Kashmir, Ladakh, Gilgit, etc.) by coloured lines that run across the scene about a third of the way up from the bottom (pink borders Punjab, while green borders the Himalayan zone). The map embraces a considerable amount of territory, extending from just below 31°N to just below 38°N latitude, and from 72°E to 79°E longitude. Roughly centred on the Vale of Kashmir, it embraces the Punjab down as far as Ferozepur and Ludhiana, and extends as far north as the Pamirs in what is today Tajikistan; the map ranges, in the west from Attock (the northernmost tip of Punjab) as far east as part of what it today Himachal Pradesh, with the key hill station of Shimla (the future ‘summer capital’ the British Raj), being located in the lower right corner. The map is a composite of the best available sources, created before any part of the region was subject to systematic trigonometric surveys. It shows that some areas were reasonably well known to the British, while others were still complete enigmas; consequently, some parts of the map are impressively accurate, while other places are products of conjecture, or event left blank. The map labels innumerable roads, trails, mountain passes, cities, villages and forts, while some mountain ranges are expressed through hachures, while others are faint conjectural lines. The map features many fascinating annotations from explores on the nature of the terrain, its vegetation, geology and the mysterious sources of great rivers. The depiction of the Vale of Kashmir is quite well formed, while the depiction of the Himalayan areas beyond is less precise, based on fragmentary intelligence collected during various exploring expeditions. Much of the information on the montane regions was compiled by Godfrey Vigne (1801-63), an extraordinary Early Victorian figure. Educated at Harrow, before training as a lawyer at Lincoln’s Inn, he gained fame as a professional cricket player. However, bored with aristocratic life in England, in 1831 he travelled to Persia and then India. From 1835 to 1838, he extensively explored Kashmir and Ladakh, making numerous sketch maps, including of the Vale of Kashmir’s mountain passes. Vigne also made a politically consequential trip to Afghanistan. His memoirs of his time in Asia were published as Travels in Kashmir, Ladak, Iskardo, the countries adjoining the mountain-course of the Indus, and the Himalaya, north of the Panjab, 2 vols. (London, 1842), accompanied by large map, of which we will discuss later. Vigne, in turn based much of his information on the Himalayan region from the excellent maps from the expedition of William Moorcroft (1767-1825), a famed veterinarian and equestrian and who between 1819 and 1825 travelled through what it today Himachal Pradesh, Ladakh, Kashmir, Peshawar, Afghanistan and Bokhara (Uzbekistan), in search of fine Central Asian horses for the use of the East India Company. Moorcroft’s cartographer was the youthful, but exceedingly talented, George Trebeck (1800-25), who made some of the finest expedition sketch maps ever made in India or Central Asia. While both men sadly perished during the mission, their papers and maps were safely delivered to Calcutta, where then were disseminated to the right people and later, in part, published. John Arrowsmith notably created a fine overview map of Moorcroft and Trebeck’s discoveries, Himalayan provinces of Hindustan and the Panjab, in Ladakh and Kashmir; in Peshawar, Kabul, Kunduz, and Bokhara (1841). The depiction of the Punjab, the fertile lowlands below the Himalayas, is derived from several recent, high quality sources. The great river systems (Punjab means the “Land of Five Waters” referring to the rivers Jhelum, Chenab, Ravi, Sutlej and Beas) is, in good part, derived from Captain Claude Wade’s map Indus and Punjab Rivers (1833). Wade was a diplomat and explorer, who maintained stellar relations with the Sikh court of Ranjt Singh, which allowed him the opportunity to map much of the Punjab. The coverage of the Punjab’s main transport corridors, densely packed with cities and villages connected by roads, running diagonally from the southeast to the northwest, from ‘Lodeana’ (Ludhiana) through Lahore to ‘Kuller Kahar’ (Kallar Kahar), is largely derived from the itinerary surveys conducted by Lieutenants John Anderson (1810-57) and Henry Durand (1812-71), the official cartographers of the Army of the Indus, the massive British force that traversed the Punjab on their way to invade Afghanistan in 1838-9. However, as will be discussed later, the coverage of the area features many important new details mapped by British officials and soldiers in the years since. The cartographic inset in the upper left corner of the composition showcases the vast region extending from Skardu (today in Pakistani Kashmir) up and over the Karakorum Range as far as Kashgar (today in Xinjiang, China). The Story Behind the Map’s Publication In 1841, When George Vigne returned to London from his decade of travels in India, Persia and Central Asia, he procced to write his grand memoir of his travels. Vigne, a high-society figure was personal friends with many of the EIC Directors, who were naturally eager to learn from Vigne’s experiences. It seems that the directors put Vigne in touch with John Walker (1787 - 1873), the Official Geographer to the East India Company. Walker, a partner in the firm of J. & C. Walker, was a prominent figure in the British cartography scene; he was also the official chart engraver for the Admiralty. Vigne and Walker worked together to fashion a grand map of Northern Punjab, Kashmir and the Western Himalayan region from the excellent sources described above. The EIC agreed to pay for the publication of the map, entitled Map of Kashmir with its passes; Ladak & Little Tibet, the mountain course of the Indus and the Alpine Punjab generally taken principally from the MSS. Surveys of G.T. Vigne, Esqr. F.G.S., which was issued loose within a pocket in the back of the first volume of Vigne’s 1842 memoirs. Please view a scan of the Vigne-Walker map from the collection of the American Geographical Society at the University of Wisconsin-Milwaukee: https://collections.lib.uwm.edu Vigne and Walker’s work was a masterpiece of frontier cartography that revealed the general geographic nature of the Northern Punjab and Kashmir for the first time on a single map, as well as giving a fragmentary, yet valuable, depiction of the Western Himalayan region beyond. It was an excellent starting point for further discovery. However, by the time of the First Anglo-Sikh War, the EIC Directors urgently needed better information on the geography of the Northern Punjab; the British territories immediately to the west; as well as the territory between the Punjab and Kashmir. This information was vital for planning where to station and deploy troops; where to set up headquarters of civil administration; and where to fund infrastructure (road and bridge building) projects; and, of course, were to draw future political boundaries. The depiction of the areas that were the theatre of the First AngloSikh War, taking up roughly the southern third of the Vigne map, were now seen as inadequate for the director’s requirements. As they hoped that the war was concluding int their favour, the directors commissioned Walker to provide them with an improved map. The Vigne map was an excellent piece of cartography, and Walker still possessed the original copperplate, which remained the legal property of the EIC. As there were very few new discoveries in the region that made of the upper two thirds of the map (Kashmir and northwards), to create the new and improved map Walker decided to use the Vigne plate, but to rework its lower third. In converting the Vigne map into the present work, beyond the fact that Walker changed and moved the title from the lower-left to the upper right, the map shows revisions in the lower third of the map that are so extensive as to make the resulting work an entirely new and different map. To begin with, in what is today Himachal Pradesh and western Kashmir (below Ladakh), which are shown in only the vaguest forms on Vigne’s map, have been extensively filled in with fresh information, gained both from a more detailed study of Moorcroft and Trebeck’s maps, as well as very recent mapping conducted by the Indian Army. While much more surveying would need to occur, the present map ensures that these areas are no longer enigmas. Importantly, the present map features a wealth of new new information on the main settlement corridors of Northern Punjab; the main rivers and key roads are now showcased in great detail, along with the precise placement of hundreds of villages that were not present on Vigne’s map. This area was and would continue to be the main theatre of the Anglo-Sikh conflict, and senior administrators and army officers would have considered it mapping to be of vital importance. Notably, the present map shows that London was by this time well aware of the key British victory over the Sikhs at Ferozeshah (December 21-22, 1845), which is engraved just below the middle of the bottom neatline (near the British cantonment of Ferozepore. The map also features information on travel corridors between the Punjab and Jammu & Kashmir. Importantly, the present map would have been critically useful during the interbellum period, as well as during the Second Anglo-Sikh War whereby the EIC conquered all the Punjab, adding the final large Indian jewel to the British imperial crown. Curiously, one will notice that the map features only a partial left-hand neatline, while some incomplete portions of words are engraved entering the map in the upper left. These details were present on the original Vigne plate and remained unchanged in the publication of the present map. To be clear, the present map is complete as issued; however, for reasons unknown, it seems that Walker may have once considered making the plate into part of a map that extended further westwards but, for reasons unknown, abandoned the project. The present map would not be generally superseded until teams of the Great Trigonometrical Survey (GTS) under William Johnson completed advanced scientific systematic surveys of Northern Punjab all the way to Attock in 1854. Kashmir would be revealed in its full modern geographical form following the surveys conducted by Captain Thomas George Montgomerie between 1857 and 1860, an endeavour that is rightly considered to be one of the greatest technical feats of surveying of the 19th Century. The Provenance of the Present Map: Johann Prochnow – Missionary and Explorer in the Himalayas The present example of the map bears the manuscript owner’s inscription inside the front cover of “J.D. Prochnow”, being Reverend Dr. Johann Detleff Prochnow (1814 - 1888), one of the most prominent Protestant missionaries in the Himalayan regions of India, as well as an acclaimed explorer. After being accused by the authorities in his native Prussia of ‘anti-government activities’, Prochnow travelled to India in 1840 to join the Gossner Missionary Society. He later joined the Himalayan chapter of the leading British Protestant organisation in India, the Christian Missionary Society (CMS), eventually becoming its director. Based in in Kotghar (labelled on the present map as ‘Kotghur’ in the lower right corner), Prochnow extensively explored the Western Himalayas, on long, dangerous high-altitude treks in search of villages that might be receptive to his religious message. While many EIC officers viewed missionaries with great scepticism, Prochnow was well-liked and highly respected by the authorities in India. His close connections and ‘street cred’ as an explorer would have allowed him to obtain the present map, which was otherwise not publicly available. Prochnow would have been intensely interested in the map, as it not only showed his base region in amazing new detail, but it revealed new horizons for possible missionary activity in Kashmir and the Punjab (although these largely Muslim regions would never be particularly receptive to missionaries). Prochnow, who returned to Germany in 1858, was also a fine author who wrote valuable memoirs of his time in India as well as analysis of the Hindi language. A Note of Rarity Befitting such a large map issued in a small print run for a high-level private consumption, the present map is exceedingly rare. We can trace only a single institutional example, at the British Library. We cannot trace a sales record for another example since a listing in a 1905 Arthur Probsthain catalogue. Historical Context: The British Conquest North-western India The Directors of the East India Company commissioned the present map at a critical juncture during a transformative decade (1839-49) of British aggression and expansion in the Indian Subcontinent. By 1818, the EIC, upon vanquishing the Maratha Confederacy, controlled almost all of India (either directly or via allied ‘princely states’). The last major region of the Subcontinent not under their control was the Northwest and the far north, including Baluchistan, the Sindh, Punjab, Kashmir and Jammu. The Punjab was the heart of the Sikh Empire (1799-1849), a powerful and culturally sophisticated state ruled by Maharajah Ranjit Singh, a strong and wise leader, backed by the Khalsa, a modern Western-trained army. The Sikhs recently conquered Kashmir and were allied with the British. Since 1820, Jammu had been ruled by Raja Gulab Singh, of the Hindu Dogra Dynasty, likewise a British ally. The Sindh was ruled by the Talpur Dynasty, a Shia regime that had been in power since 1783. Baluchistan, a wild transitional area between India and Persia, was controlled by several tribal kingdoms. Through the 1820s, the EEC felt little motivation to expand their power beyond the Sutlej (the river the Punjab than marked the Anglo-Sikh boundary). Both the Sikhs and the Dogra were reliable and strong allies, while the entities beyond were too remote to be considered troublesome. Things began to change in the 1830s, due to two mutually reinforcing factors. First, the East India Company, a commercial enterprise, found the costs of the civil administration of the subcontinent to be unexpectedly burdensome. While some provinces such as Bengal were highly profitable, much of India was a financial drain on the Company’s coffers. Punjab, the ‘Breadbasket of India’ was an immensely wealthy land, anchored by the great cultural and commercial centre of Lahore. Many key figures came to believe that the British Empire in India would not be complete without the Punjab which had the ability to export food across the subcontinent, while providing millions of rupees annually to the EIC Treasury. Second, Russia was aggressively conquering parts of the Caucuses and Central Asia, and many came to believe that St. Petersburg’s ultimate goal to make a run on India. Encouraged by jingoistic writers, many officials in Calcutta and London were becoming downright paranoid, and by the early 1830s the Anglo-Russian rivalry was deemed the ‘Great Game’. However, the Russian term for the showdown, the ‘Torment of Shadows’ was perhaps more apt, as the contest was largely a ‘cold war’, fueled by overreactions to rumors, as opposed to genuine threats to India. In any event, the mere missive of any Russian action anywhere in Asia, sent British officials into a frenzy, often motivating them to pursue extreme measures totally out of proportion to the matter at hand. In this climate, the Northwest of India and, by extension, Afghanistan, was seen as the firewall protecting India from Russian aggression. Of course, it also must be recognized that some EIC officials who merely wanted Britain to conquer all of India (but privately though the Great Game to be silly), cynically wound up their ‘Russia-paranoid’ colleagues in support of their expansionist objectives. Russian interference in Afghanistan during the Persian Siege of Herat (1837-8) convinced the Great Game ‘hawks’ that Russia was poised to take over Afghanistan, and that they would be upon the gates of India in short order. This motivated the EIC to mount the breathtakingly stupid invasion of Afghanistan in the what became known as the First Anglo-Afghan War (1839-42). This venture resulted in what is often described as worst defeat in the history of the British Empire, highlighted by the fact that only a single soldier from the British garrison in Kabul made it home alive. The British failure to take Afghanistan, far from discouraging further aggression, heightened the EIC’s desire to conquer the Northwest of India, as the Sindh and the Punjab were seen as the Subcontinent’s last lines of defense. The British made short work of the Sindh, toppling the Talpur Dynasty and annexing the province in 1843. This gave them control of the mouths of the Indus and great seaport of Karachi. Meanwhile, the state of play had radically changed in the Sikh Empire. The death of Ranjit Singh created a power vacuum, as the country was ruled by rapid succession of incompetent, weak, debauched and eventually adolescent leaders. The powerful Khalsa army became listless, as the once formidable British ally became a rogue state that was a danger to itself and a liability to Britain (especially if the Russians ever appeared at the Khyber Pass). This played into the hands of the expansionists in the EIC hierarchy who coveted the green fields and wealthy merchant towns of the Punjab. Indeed, many British officials and military commanders had been given a chance to view this valuable country first-hand as their troops were stationed there during the late Afghan War. The exact causes of the what became known as the First Anglo-Sikh War (December 11, 1845 – March 9, 1846) are still a matter of debate. It seems that the British instigated the conflict and even bribed several Sikh commanders to sabotage their own cause before and during the conflict. In any event, on December 11, 1845 the Khalsa, having been provoked by the EIC, invaded British territory, crossing the Sutlej River and attacking that key British cantonment of Ferozepore. The British initially had great difficulty containing the situation, and the Sikh army made its way some miles into British territory until the two sides met at the Battle of Ferozeshah (December 21-22, 1845). Here the British won a victory that halted the Sikh invasion, even though the messy and chaotic performance of the British forces led many to question its ‘match fitness’. The British went on to invade the Sikh Punjab, winning the Battle of Aliwal (January 28, 1846) and the decisive Battle of Sobraon (February 10,1846), during which the main Sikh Army was crushed. The British then marched into Lahore, where they demanded a hard bargain. At the Treaty of Lahore (March 9, 1846), the British demanded that the Sikhs surrender the Bist Doab (labelled on the present map as the ‘Doab of Baree’), a precious strip of territory between the Sutlej and Beas Rivers. They also required that the Sikhs pay Britain an indemnity of 15 million gold rupees, a sum so high as be unpayable. In lieu of clearing the debt, the British compelled the Sikhs to surrender Kashmir. This left the British with a geostrategic chokehold on the ailing Sikh state, as they now controlled the territory leading to the gates of Lahore, as well as the Himalayan highlands above the Punjabi plains. At the Treaty of Amritsar (March 16, 1846), the British sold Kashmir to Gulab Singh, the ruler of Jammu, for 7.5 million rupees. This refilled the EIC’s sorely depleted treasury and transferred the expensive future responsibilities of governing a vast Himalayan territory to a diehard British ally. The British spent the next two years meddling in the affairs of the ailing Sikh Empire, which provoked the Second Anglo-Sikh War (April 18, 1848 – March 30, 1849). During that conflict the British utterly vanquished the Sikhs, dissolving their empire and annexing the Punjab to British India. While some peripheral areas of the subcontinent were still to be conquered, Britain had now completed the task of controlling all of India, an achievement that had eluded all the other historical empires that had attempted the same. References: British Library: Cartographic Items Maps 57540.(7.); Probsthain’s Oriental Catalogue, no. VII (London, 1905), no. 322 (p. 13); F. S. Aijazuddin, Rare maps of Pakistan (2000), p. xiv. Cf. R.H. Phillimore, Historical Records of the Survey of India, vol. IV (Dehra Dun, 1958), pp. 219, 240, 246, 282, 290, 292, 360, 389, 417, 446. Subjects:",
+          "bredd": 12837,
+          "hojd": 18365,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Map_of_the_Northern_Part_of_the_Punjab_and_of_Kashmir%2C_also_of_the_frontiers_of_Ladak_and_Little_Tibet-_compiled_from_the_%28IA_dr_map-of-the-northern-part-of-the-punjab-and-of-kashmir-also-of-the-frontier-13305002%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "David Rumsey Historical Map Collection"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "datum-osakert",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-100-expired"
+            ]
+          }
+        },
+        {
+          "fil": "File:(Covers to) Map of the Northern Part of the Punjab and of Kashmir, also of the frontiers of Ladak and Little Tibet- compiled (IA dr covers-to-map-of-the-northern-part-of-the-punjab-and-of-kashmir-also-of-13305001).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:(Covers_to)_Map_of_the_Northern_Part_of_the_Punjab_and_of_Kashmir,_also_of_the_frontiers_of_Ladak_and_Little_Tibet-_compiled_(IA_dr_covers-to-map-of-the-northern-part-of-the-punjab-and-of-kashmir-also-of-13305001).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Walker, John Vigne, G. T. Snderson, J. Wade, C. Durand, H. M.",
+          "datum": "2026-06-26 16:03:00",
+          "datum_original": null,
+          "datum_fil": "2026-06-26 16:03:00",
+          "kredit": "Internet Archive identifier: dr_covers-to-map-of-the-northern-part-of-the-punjab-and-of-kashmir-also-of-13305001 https://archive.org/download/dr_covers-to-map-of-the-northern-part-of-the-punjab-and-of-kashmir-also-of-13305001/13305001.jpg",
+          "beskrivning": "Zoomable full resolution image available at davidrumsey.com . This image 13305.001 is a part of image group 13305.000 . Engraved outline color map on sheet 98x68, dissected and folded into red embossed covers with title \"Kashmir Punjab &C.\" in gold on front cover. Engraved outline color map on sheet 98x68, dissected and folded into red embossed covers with title \"Kashmir Punjab &C.\" in gold on front cover. Map centered on the Vale of Kashmir, divided by colored lines into Himalayan uplands of Kashmir and Ladak and in the lower part covers Punjab, with inset map \"Sketch map of countries north of Iskardo and Ladak\". Map labels roads, trails, mountain passes, cities, villages forts and mountain ranges. Includes annotations from explorers on the nature of the terrain, vegetation, geology and sources of great rivers. Relief shown by hachures. Notes on the map from Alex Johnson: \"An exceedingly rare, large format map published by for the private use of the East India Company directors and senior civil and military officials depicting Northern Punjab, Jammu & Kashmir as well as great arch of the Western Himalayas, predicated upon the very best available sources, created just as the British were gaining victory during the First Anglo-Sikh War; the map was a vital tool in Britain’s successful quest to gain mastery over North-western India; the present example owned by Johann Detleff Prochnow, a prominent missionary and explorer operating the Himalayas. Copper engraving with original outline hand colour, dissected into 30 sections and mounted upon original linen, folding into original red cloth covers with Greek Key blindstamped borders and gilt-debossed title, manuscript owner’s inscription of “J.D. Prochnow” [Johann Detleff Prochnow] in ink to front endpaper (Excellent condition, map clean and crisp, just some very slight marginal wear to covers), 98 x 67.5 cm (38.5 x 67.5 inches). This important and impressive map was issued on the orders of the directors of the East India Company (EIC) for high-level official use in the immediate wake of the First Anglo-Sikh War (1845-6). During this conflict, which occurred within the context of the ‘Great Game’ (Britain’s cold war with Russia over control of the heart of Asia), Britain and the once mighty Sikh Empire, which controlled the Punjab and the Kashmir, came to blows. Britain ended up defeating the Sikhs and gaining control of Kashmir and the Bist Doab, the prosperous area southeast of the Sikh capital, the great city of Lahore. From that point onwards, Britain would continue to apply further pressure on the Sikh Empire, until finally vanquishing it and annexing its lands during the Second Anglo-Sikh War (1848-9). The map was issued by the EIC’s official geographer John Walker in London to not only show the theatre of the First Anglo-Sikh War but to give senior officials an idea of the territories they hoped to conqueror or otherwise control in the near future (the map was printed on March 30, 1846, before news of the end of the war had reached London, but after initial British victories made Whitehall reasonably confident of victory). While the map is composite work, with a very diverse quality of geographic coverage, it importantly brings together the very best available sources on the mapping of the Northern Punjab, Kashmir and as the adjacent Himalayan region together in a single map for the first time, including new intelligence fresh from the battle theatre. The great rarity of the map – the present offering seems to be 1 of only 2 known examples – is due the fact that it was a private issue reserved for the use of high-level officials (i.e. British politicians, EIC Directors and military officers); there is no evidence that it was offered for sale on the public market. Walker would have executed only a very small print run, and the survival rate of such large maps is very low. The present example of the map belonged to Johann Detelff Prochnow, one of the most important Protestant missionaries in India through the 1840s and ‘50s, as well as an explorer of the Western Himalayas, who resided in in Kothgar, near Shimla. He was likely able to obtain an example of the map from one of his many contacts in the EIC hierarchy. The map is divided into Punjab (generally fertile lowlands) and the Himalayan uplands (Kashmir, Ladakh, Gilgit, etc.) by coloured lines that run across the scene about a third of the way up from the bottom (pink borders Punjab, while green borders the Himalayan zone). The map embraces a considerable amount of territory, extending from just below 31°N to just below 38°N latitude, and from 72°E to 79°E longitude. Roughly centred on the Vale of Kashmir, it embraces the Punjab down as far as Ferozepur and Ludhiana, and extends as far north as the Pamirs in what is today Tajikistan; the map ranges, in the west from Attock (the northernmost tip of Punjab) as far east as part of what it today Himachal Pradesh, with the key hill station of Shimla (the future ‘summer capital’ the British Raj), being located in the lower right corner. The map is a composite of the best available sources, created before any part of the region was subject to systematic trigonometric surveys. It shows that some areas were reasonably well known to the British, while others were still complete enigmas; consequently, some parts of the map are impressively accurate, while other places are products of conjecture, or event left blank. The map labels innumerable roads, trails, mountain passes, cities, villages and forts, while some mountain ranges are expressed through hachures, while others are faint conjectural lines. The map features many fascinating annotations from explores on the nature of the terrain, its vegetation, geology and the mysterious sources of great rivers. The depiction of the Vale of Kashmir is quite well formed, while the depiction of the Himalayan areas beyond is less precise, based on fragmentary intelligence collected during various exploring expeditions. Much of the information on the montane regions was compiled by Godfrey Vigne (1801-63), an extraordinary Early Victorian figure. Educated at Harrow, before training as a lawyer at Lincoln’s Inn, he gained fame as a professional cricket player. However, bored with aristocratic life in England, in 1831 he travelled to Persia and then India. From 1835 to 1838, he extensively explored Kashmir and Ladakh, making numerous sketch maps, including of the Vale of Kashmir’s mountain passes. Vigne also made a politically consequential trip to Afghanistan. His memoirs of his time in Asia were published as Travels in Kashmir, Ladak, Iskardo, the countries adjoining the mountain-course of the Indus, and the Himalaya, north of the Panjab, 2 vols. (London, 1842), accompanied by large map, of which we will discuss later. Vigne, in turn based much of his information on the Himalayan region from the excellent maps from the expedition of William Moorcroft (1767-1825), a famed veterinarian and equestrian and who between 1819 and 1825 travelled through what it today Himachal Pradesh, Ladakh, Kashmir, Peshawar, Afghanistan and Bokhara (Uzbekistan), in search of fine Central Asian horses for the use of the East India Company. Moorcroft’s cartographer was the youthful, but exceedingly talented, George Trebeck (1800-25), who made some of the finest expedition sketch maps ever made in India or Central Asia. While both men sadly perished during the mission, their papers and maps were safely delivered to Calcutta, where then were disseminated to the right people and later, in part, published. John Arrowsmith notably created a fine overview map of Moorcroft and Trebeck’s discoveries, Himalayan provinces of Hindustan and the Panjab, in Ladakh and Kashmir; in Peshawar, Kabul, Kunduz, and Bokhara (1841). The depiction of the Punjab, the fertile lowlands below the Himalayas, is derived from several recent, high quality sources. The great river systems (Punjab means the “Land of Five Waters” referring to the rivers Jhelum, Chenab, Ravi, Sutlej and Beas) is, in good part, derived from Captain Claude Wade’s map Indus and Punjab Rivers (1833). Wade was a diplomat and explorer, who maintained stellar relations with the Sikh court of Ranjt Singh, which allowed him the opportunity to map much of the Punjab. The coverage of the Punjab’s main transport corridors, densely packed with cities and villages connected by roads, running diagonally from the southeast to the northwest, from ‘Lodeana’ (Ludhiana) through Lahore to ‘Kuller Kahar’ (Kallar Kahar), is largely derived from the itinerary surveys conducted by Lieutenants John Anderson (1810-57) and Henry Durand (1812-71), the official cartographers of the Army of the Indus, the massive British force that traversed the Punjab on their way to invade Afghanistan in 1838-9. However, as will be discussed later, the coverage of the area features many important new details mapped by British officials and soldiers in the years since. The cartographic inset in the upper left corner of the composition showcases the vast region extending from Skardu (today in Pakistani Kashmir) up and over the Karakorum Range as far as Kashgar (today in Xinjiang, China). The Story Behind the Map’s Publication In 1841, When George Vigne returned to London from his decade of travels in India, Persia and Central Asia, he procced to write his grand memoir of his travels. Vigne, a high-society figure was personal friends with many of the EIC Directors, who were naturally eager to learn from Vigne’s experiences. It seems that the directors put Vigne in touch with John Walker (1787 - 1873), the Official Geographer to the East India Company. Walker, a partner in the firm of J. & C. Walker, was a prominent figure in the British cartography scene; he was also the official chart engraver for the Admiralty. Vigne and Walker worked together to fashion a grand map of Northern Punjab, Kashmir and the Western Himalayan region from the excellent sources described above. The EIC agreed to pay for the publication of the map, entitled Map of Kashmir with its passes; Ladak & Little Tibet, the mountain course of the Indus and the Alpine Punjab generally taken principally from the MSS. Surveys of G.T. Vigne, Esqr. F.G.S., which was issued loose within a pocket in the back of the first volume of Vigne’s 1842 memoirs. Please view a scan of the Vigne-Walker map from the collection of the American Geographical Society at the University of Wisconsin-Milwaukee: https://collections.lib.uwm.edu Vigne and Walker’s work was a masterpiece of frontier cartography that revealed the general geographic nature of the Northern Punjab and Kashmir for the first time on a single map, as well as giving a fragmentary, yet valuable, depiction of the Western Himalayan region beyond. It was an excellent starting point for further discovery. However, by the time of the First Anglo-Sikh War, the EIC Directors urgently needed better information on the geography of the Northern Punjab; the British territories immediately to the west; as well as the territory between the Punjab and Kashmir. This information was vital for planning where to station and deploy troops; where to set up headquarters of civil administration; and where to fund infrastructure (road and bridge building) projects; and, of course, were to draw future political boundaries. The depiction of the areas that were the theatre of the First AngloSikh War, taking up roughly the southern third of the Vigne map, were now seen as inadequate for the director’s requirements. As they hoped that the war was concluding int their favour, the directors commissioned Walker to provide them with an improved map. The Vigne map was an excellent piece of cartography, and Walker still possessed the original copperplate, which remained the legal property of the EIC. As there were very few new discoveries in the region that made of the upper two thirds of the map (Kashmir and northwards), to create the new and improved map Walker decided to use the Vigne plate, but to rework its lower third. In converting the Vigne map into the present work, beyond the fact that Walker changed and moved the title from the lower-left to the upper right, the map shows revisions in the lower third of the map that are so extensive as to make the resulting work an entirely new and different map. To begin with, in what is today Himachal Pradesh and western Kashmir (below Ladakh), which are shown in only the vaguest forms on Vigne’s map, have been extensively filled in with fresh information, gained both from a more detailed study of Moorcroft and Trebeck’s maps, as well as very recent mapping conducted by the Indian Army. While much more surveying would need to occur, the present map ensures that these areas are no longer enigmas. Importantly, the present map features a wealth of new new information on the main settlement corridors of Northern Punjab; the main rivers and key roads are now showcased in great detail, along with the precise placement of hundreds of villages that were not present on Vigne’s map. This area was and would continue to be the main theatre of the Anglo-Sikh conflict, and senior administrators and army officers would have considered it mapping to be of vital importance. Notably, the present map shows that London was by this time well aware of the key British victory over the Sikhs at Ferozeshah (December 21-22, 1845), which is engraved just below the middle of the bottom neatline (near the British cantonment of Ferozepore. The map also features information on travel corridors between the Punjab and Jammu & Kashmir. Importantly, the present map would have been critically useful during the interbellum period, as well as during the Second Anglo-Sikh War whereby the EIC conquered all the Punjab, adding the final large Indian jewel to the British imperial crown. Curiously, one will notice that the map features only a partial left-hand neatline, while some incomplete portions of words are engraved entering the map in the upper left. These details were present on the original Vigne plate and remained unchanged in the publication of the present map. To be clear, the present map is complete as issued; however, for reasons unknown, it seems that Walker may have once considered making the plate into part of a map that extended further westwards but, for reasons unknown, abandoned the project. The present map would not be generally superseded until teams of the Great Trigonometrical Survey (GTS) under William Johnson completed advanced scientific systematic surveys of Northern Punjab all the way to Attock in 1854. Kashmir would be revealed in its full modern geographical form following the surveys conducted by Captain Thomas George Montgomerie between 1857 and 1860, an endeavour that is rightly considered to be one of the greatest technical feats of surveying of the 19th Century. The Provenance of the Present Map: Johann Prochnow – Missionary and Explorer in the Himalayas The present example of the map bears the manuscript owner’s inscription inside the front cover of “J.D. Prochnow”, being Reverend Dr. Johann Detleff Prochnow (1814 - 1888), one of the most prominent Protestant missionaries in the Himalayan regions of India, as well as an acclaimed explorer. After being accused by the authorities in his native Prussia of ‘anti-government activities’, Prochnow travelled to India in 1840 to join the Gossner Missionary Society. He later joined the Himalayan chapter of the leading British Protestant organisation in India, the Christian Missionary Society (CMS), eventually becoming its director. Based in in Kotghar (labelled on the present map as ‘Kotghur’ in the lower right corner), Prochnow extensively explored the Western Himalayas, on long, dangerous high-altitude treks in search of villages that might be receptive to his religious message. While many EIC officers viewed missionaries with great scepticism, Prochnow was well-liked and highly respected by the authorities in India. His close connections and ‘street cred’ as an explorer would have allowed him to obtain the present map, which was otherwise not publicly available. Prochnow would have been intensely interested in the map, as it not only showed his base region in amazing new detail, but it revealed new horizons for possible missionary activity in Kashmir and the Punjab (although these largely Muslim regions would never be particularly receptive to missionaries). Prochnow, who returned to Germany in 1858, was also a fine author who wrote valuable memoirs of his time in India as well as analysis of the Hindi language. A Note of Rarity Befitting such a large map issued in a small print run for a high-level private consumption, the present map is exceedingly rare. We can trace only a single institutional example, at the British Library. We cannot trace a sales record for another example since a listing in a 1905 Arthur Probsthain catalogue. Historical Context: The British Conquest North-western India The Directors of the East India Company commissioned the present map at a critical juncture during a transformative decade (1839-49) of British aggression and expansion in the Indian Subcontinent. By 1818, the EIC, upon vanquishing the Maratha Confederacy, controlled almost all of India (either directly or via allied ‘princely states’). The last major region of the Subcontinent not under their control was the Northwest and the far north, including Baluchistan, the Sindh, Punjab, Kashmir and Jammu. The Punjab was the heart of the Sikh Empire (1799-1849), a powerful and culturally sophisticated state ruled by Maharajah Ranjit Singh, a strong and wise leader, backed by the Khalsa, a modern Western-trained army. The Sikhs recently conquered Kashmir and were allied with the British. Since 1820, Jammu had been ruled by Raja Gulab Singh, of the Hindu Dogra Dynasty, likewise a British ally. The Sindh was ruled by the Talpur Dynasty, a Shia regime that had been in power since 1783. Baluchistan, a wild transitional area between India and Persia, was controlled by several tribal kingdoms. Through the 1820s, the EEC felt little motivation to expand their power beyond the Sutlej (the river the Punjab than marked the Anglo-Sikh boundary). Both the Sikhs and the Dogra were reliable and strong allies, while the entities beyond were too remote to be considered troublesome. Things began to change in the 1830s, due to two mutually reinforcing factors. First, the East India Company, a commercial enterprise, found the costs of the civil administration of the subcontinent to be unexpectedly burdensome. While some provinces such as Bengal were highly profitable, much of India was a financial drain on the Company’s coffers. Punjab, the ‘Breadbasket of India’ was an immensely wealthy land, anchored by the great cultural and commercial centre of Lahore. Many key figures came to believe that the British Empire in India would not be complete without the Punjab which had the ability to export food across the subcontinent, while providing millions of rupees annually to the EIC Treasury. Second, Russia was aggressively conquering parts of the Caucuses and Central Asia, and many came to believe that St. Petersburg’s ultimate goal to make a run on India. Encouraged by jingoistic writers, many officials in Calcutta and London were becoming downright paranoid, and by the early 1830s the Anglo-Russian rivalry was deemed the ‘Great Game’. However, the Russian term for the showdown, the ‘Torment of Shadows’ was perhaps more apt, as the contest was largely a ‘cold war’, fueled by overreactions to rumors, as opposed to genuine threats to India. In any event, the mere missive of any Russian action anywhere in Asia, sent British officials into a frenzy, often motivating them to pursue extreme measures totally out of proportion to the matter at hand. In this climate, the Northwest of India and, by extension, Afghanistan, was seen as the firewall protecting India from Russian aggression. Of course, it also must be recognized that some EIC officials who merely wanted Britain to conquer all of India (but privately though the Great Game to be silly), cynically wound up their ‘Russia-paranoid’ colleagues in support of their expansionist objectives. Russian interference in Afghanistan during the Persian Siege of Herat (1837-8) convinced the Great Game ‘hawks’ that Russia was poised to take over Afghanistan, and that they would be upon the gates of India in short order. This motivated the EIC to mount the breathtakingly stupid invasion of Afghanistan in the what became known as the First Anglo-Afghan War (1839-42). This venture resulted in what is often described as worst defeat in the history of the British Empire, highlighted by the fact that only a single soldier from the British garrison in Kabul made it home alive. The British failure to take Afghanistan, far from discouraging further aggression, heightened the EIC’s desire to conquer the Northwest of India, as the Sindh and the Punjab were seen as the Subcontinent’s last lines of defense. The British made short work of the Sindh, toppling the Talpur Dynasty and annexing the province in 1843. This gave them control of the mouths of the Indus and great seaport of Karachi. Meanwhile, the state of play had radically changed in the Sikh Empire. The death of Ranjit Singh created a power vacuum, as the country was ruled by rapid succession of incompetent, weak, debauched and eventually adolescent leaders. The powerful Khalsa army became listless, as the once formidable British ally became a rogue state that was a danger to itself and a liability to Britain (especially if the Russians ever appeared at the Khyber Pass). This played into the hands of the expansionists in the EIC hierarchy who coveted the green fields and wealthy merchant towns of the Punjab. Indeed, many British officials and military commanders had been given a chance to view this valuable country first-hand as their troops were stationed there during the late Afghan War. The exact causes of the what became known as the First Anglo-Sikh War (December 11, 1845 – March 9, 1846) are still a matter of debate. It seems that the British instigated the conflict and even bribed several Sikh commanders to sabotage their own cause before and during the conflict. In any event, on December 11, 1845 the Khalsa, having been provoked by the EIC, invaded British territory, crossing the Sutlej River and attacking that key British cantonment of Ferozepore. The British initially had great difficulty containing the situation, and the Sikh army made its way some miles into British territory until the two sides met at the Battle of Ferozeshah (December 21-22, 1845). Here the British won a victory that halted the Sikh invasion, even though the messy and chaotic performance of the British forces led many to question its ‘match fitness’. The British went on to invade the Sikh Punjab, winning the Battle of Aliwal (January 28, 1846) and the decisive Battle of Sobraon (February 10,1846), during which the main Sikh Army was crushed. The British then marched into Lahore, where they demanded a hard bargain. At the Treaty of Lahore (March 9, 1846), the British demanded that the Sikhs surrender the Bist Doab (labelled on the present map as the ‘Doab of Baree’), a precious strip of territory between the Sutlej and Beas Rivers. They also required that the Sikhs pay Britain an indemnity of 15 million gold rupees, a sum so high as be unpayable. In lieu of clearing the debt, the British compelled the Sikhs to surrender Kashmir. This left the British with a geostrategic chokehold on the ailing Sikh state, as they now controlled the territory leading to the gates of Lahore, as well as the Himalayan highlands above the Punjabi plains. At the Treaty of Amritsar (March 16, 1846), the British sold Kashmir to Gulab Singh, the ruler of Jammu, for 7.5 million rupees. This refilled the EIC’s sorely depleted treasury and transferred the expensive future responsibilities of governing a vast Himalayan territory to a diehard British ally. The British spent the next two years meddling in the affairs of the ailing Sikh Empire, which provoked the Second Anglo-Sikh War (April 18, 1848 – March 30, 1849). During that conflict the British utterly vanquished the Sikhs, dissolving their empire and annexing the Punjab to British India. While some peripheral areas of the subcontinent were still to be conquered, Britain had now completed the task of controlling all of India, an achievement that had eluded all the other historical empires that had attempted the same. References: British Library: Cartographic Items Maps 57540.(7.); Probsthain’s Oriental Catalogue, no. VII (London, 1905), no. 322 (p. 13); F. S. Aijazuddin, Rare maps of Pakistan (2000), p. xiv. Cf. R.H. Phillimore, Historical Records of the Survey of India, vol. IV (Dehra Dun, 1958), pp. 219, 240, 246, 282, 290, 292, 360, 389, 417, 446. Subjects:",
+          "bredd": 5977,
+          "hojd": 8521,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/%28Covers_to%29_Map_of_the_Northern_Part_of_the_Punjab_and_of_Kashmir%2C_also_of_the_frontiers_of_Ladak_and_Little_Tibet-_compiled_%28IA_dr_covers-to-map-of-the-northern-part-of-the-punjab-and-of-kashmir-also-of-13305001%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "David Rumsey Historical Map Collection"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "datum-osakert",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-100-expired"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "miniatyr"
+    },
+    {
+      "id": "kejsarstaden-i-hue-byggs",
+      "titel": "Kejsarstaden i Huế byggs",
+      "start": 1804,
+      "plats": "Huế, Vietnam",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:One of the scores of inner shrines in the Imperial Citadel complex (31801613275).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:One_of_the_scores_of_inner_shrines_in_the_Imperial_Citadel_complex_(31801613275).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "shankar s. from Dubai, united arab emirates",
+          "datum": "2016-11-01 00:00",
+          "datum_original": "2016-11-01 00:00",
+          "datum_fil": "2018-02-20 16:00:40",
+          "kredit": "One of the scores of inner shrines in the Imperial Citadel complex",
+          "beskrivning": "One of the scores of gorgeously embellished inner shrines of the Imperial Citadel complex in Hue, Central Vietnam. Also called the Imperial City or simply The Citadel, the Imperial City (Vietnamese: Kinh thành Huế) is a walled fortress and palace in the city of Huế, the former imperial capital of Vietnam. The complex is built in several layers. The grounds of the Imperial City are protected by fortified ramparts 2 kilometers by 2 kilometers, and ringed by a moat. The water in the moat is routed from the Huong River (Perfume River) through a series of sluice gates. This enclosure is the Citadel (Kinh thành). Inside the Citadel is the Imperial City (Hoàng thành), with a perimeter wall some 2.5 kilometers in length. Within the Imperial City is the Purple Forbidden City (Tử cấm thành), a term similar to the Forbidden City in Beijing. Access to the innermost enclosure was restricted to the Nguyễn imperial family. (Hue, Central Vietnam, Nov. 2016)",
+          "bredd": 6000,
+          "hojd": 4000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/One_of_the_scores_of_inner_shrines_in_the_Imperial_Citadel_complex_%2831801613275%29.jpg/960px-One_of_the_scores_of_inner_shrines_in_the_Imperial_Citadel_complex_%2831801613275%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Citadel of Huế"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:كريد جزيره سى ختيطه سى （Map of the Island Krete）. (IA dr ---map-of-the-island-krete-10874000).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%D9%83%D8%B1%D9%8A%D8%AF_%D8%AC%D8%B2%D9%8A%D8%B1%D9%87_%D8%B3%D9%89_%D8%AE%D8%AA%D9%8A%D8%B7%D9%87_%D8%B3%D9%89_%EF%BC%88Map_of_the_Island_Krete%EF%BC%89._(IA_dr_---map-of-the-island-krete-10874000).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Ottoman War Ministry Press",
+          "datum": "2026-06-23 13:15:34",
+          "datum_original": null,
+          "datum_fil": "2026-06-23 13:15:34",
+          "kredit": "Internet Archive identifier: dr_-----map-of-the-island-krete-10874000 https://archive.org/download/dr_-----map-of-the-island-krete-10874000/10874000.jpg",
+          "beskrivning": "Zoomable full resolution image available at davidrumsey.com . This image 10874.000 is a part of image group 10874.000 . Dated 1307 [1891]. \"An extremely rare and highly unusual work that is probably the first accurate military map of Crete; it was made when control of the island was hotly contested between the Ottomans and its Greek majority population; printed for the use of the Ottoman high command, it was published by the War Ministry Press in Istanbul, employing extraordinary colour lithographic techniques indicative of the new German influence instilled by the great military reformer ‘Goltz Pasha’. Crete, the large island strategically guarding the approaches to the Eastern Mediterranean, and home to fabled ancient civilizations, came under Ottoman rule in 1669. While a large percentage of the indigenous Greek population converted to Islam and embraced Turkish rule, the majority of Cretans retained the Orthodox Christian faith and increasingly came to resent the Sublime Porte’s regime. Beginning in 1770, the Greek Cretans mounted a series of armed rebellions against the Ottomans, only to see their dreams repeatedly crushed by the sultan’s vastly superior forces. The rise of the Kingdom of Greece in the 1820s, in the Peloponnese, which gained its independence upon successfully rebelling against the Ottomans, encouraged the Greek Cretans to redouble their efforts towards gaining their self-determination. While the growing restlessness of the island’s Christian community, combined with international pressure from the major European powers, compelled the Ottomans to make significant political concessions to the Greek Cretans, they succeeded in reestablishing their heavy-handed rule over the island. The present map was published in 1891, just as the Ottomans were consolidating their final attempt to impose direct autocratic rule over Crete. In 1878, the island began to enjoy a wide degree of political autonomy, but in 1889 the Ottoman governor revoked these privileges, renewing a regime of oppressive rule which sparked rebellion of Greek Cretans, as well as fomenting sectarian violence between the island’s Christian and Muslim communities. The map would have been made for the exclusive use of senior Ottoman administrators and military commanders as they marshalled resources and troops to reimpose their authority over the island. They were not aware that their efforts represented the beginning of the final act of the Ottomans’ 229 year-long presence on Crete, for an alliance of the great European great powers, in league with Greek interests, would expel the Ottomans from Crete forever, in 1898. The large format map (executed to scale of 1:292,000) embraces the entire island of Crete, and accurately showcases all the features necessarily to guide strategic military planning. The island’s extreme topography, with mountains rising up beyond 8,000 feet above sea level, is expressed through carefully lithographed shading. Crete is show divided into its various districts, which are bordered by both lithographed and hand-coloured lines in bright hues, while the district names are lithographed in bright yellow characters. Predicated upon scientific military surveys, the map labels the locations of every village, including the many remote mountains hamlets where rebel activity persisted, as well as outlining the fortified walls of the major coastal cities. All roads of note are delineated, while the map carefully labels the locations of forts, windmills and rural Christian monasteries (especially important details, as these strongly built, and often fortified, edifices were habitually used as key bases by the Greek insurgents fighting Ottoman rule). The German Connection to Ottoman Military Cartography: A Worthy Topic for Further Research The present work is perhaps the first accurate printed military map of Crete, predicated upon innumerable scientific surveys and reconnaissance missions conducted by the Ottoman Army in recent years. The map is remarkable in many ways, due to its unusual design and the printing techniques employed; in these respects, it bears the hallmarks of the rising German influence upon the Ottoman military and it cartographic operations. By the early 1880s, Sultan Abdul Hamid II had become disenchanted with his traditional Western allies, Britain and France. These powers had failed to protect his empire from what he saw as Russian aggression and the insubordinate behavior of its Slavic and Greek vassals. He also balked at the severe Anglo-French interference in the Ottoman economy brought about by the Sublime Porte’s high levels of foreign debt. Germany promised to step into the void, pledging great financial, technical and military assistance, without the ‘imperialist’ strings attached. In 1883, Germany dispatched the military modernizer General Wilhelm Leopold Colmar Freiherr von der Goltz (1843 – 1916) to Istanbul to reform the Ottoman Army; he remained there until 1895. He introduced Prussian discipline and battle tactics, the most modern German equipment, as well as giving the sultan sound strategic advice as to how deal with his enemies both foreign and domestic. This had enormous effects upon the Ottoman military, giving rise the ‘Goltz Generation’ of Ottoman officers that would distinguish themselves in future military campaigns. A near hero figure in the Ottoman lands, he known by his honorific title as ‘Goltz Pasha’. He would return to the Sublime Porte’s service for his final act during World War I, where he led the sultan’s armies to great success in Iraq. Goltz, who had a keen understanding of the importance of modern scientific surveying and cartography to military success, played a key role in radically transforming the Ottoman Army’s engineering corps and its map drafting and printed operations at the Erkan-ı Harbiye-i Umumiye Matbaası (Ottoman War Ministry Press). Goltz was known to had brought German military engineers and printing technicians to Istanbul to instruct the Ottomans on how to create and reproduce scientific military surveys of the highest calibre for strategic and operational use. Up this point, the Ottoman military had some advanced cartographic capabilities, largely influenced by French techniques and styles, but these skills was unevenly applied. In some cases, the Ottoman engineers made stellar maps, done to the best European specifications, in other cases the mapping was desultory, consisting of crude sketches done to the whims of untrained amateurs. The present map was carefully compiled from a composite of scientific surveys, integrated into an accurate, picture, by Ottoman cartographers at the Erkan-ı Harbiye-i Umumiye Matbaası, but likely to the specifications, if not under the direct supervision of German mapmakers. Indeed, the map’s overall style is in line with the crisp and clear signature form of the great cartographic masters of Eastern Germany, such as Heinrich Kiepert and of the Gotha school. The map’s printing quality is very usual for Ottoman cartography of the time, in that is executed by complex overlaid layers of colour lithography, with the topographic shading over a beige background, district boundaries in printed bright colours, and regional names printed in yellow characters, while the seas appear in bold blue and with the margins in sharply contrasting bold beige. Additionally, the district borders are hand coloured in bright hues of watercolour. This technically demanding and visually arresting manner of printing is reminiscent of the style of colour lithography practiced in Leipzig. The Erkan-ı Harbiye-i Umumiye Matbaası produced further maps following the style and techniques employed upon in this work, although they tended to be more subdued. As such, the present map appears to be a fascinating transitional work, in which these styles were ‘experimented’ upon by Ottomans under German guidance. While the German role in the making of the present map is obvious, the precise nature of Goltz’s reforms upon Ottoman military cartography is not known and deserves to be a subject of further academic research. The present map is extremely rare; we have not been able to trace any other examples in institutional collections, nor are we aware of any sales records. This is not surprising, as the map would have been issued in only a very small print run for the exclusive use of senior Ottoman officials and officers; it was never for public distribution. Moreover, its large size and practical purpose, as an active strategic aid, ensured a low survival rate. Crete was home to many great ancient civilizations, and being a large, fertile island, strategically guarding the approaches to the Eastern Mediterranean, it was always fought over by the Mediterranean’s great powers. It was famously the centre of the Minoan Civilization (c.3000 – c.1100 BC), as well as a domain of various ancient Greek and Roman regimes, before coming under Byzantine rule. Crete was first ruled by Muslims, when subjects of the Abbasid Caliphate conquered the island in the 820s AD, forming the Emirate of Crete. The island subsequently retuned to Byzantine administration, from 961 to 1205, until the island came under Venetian rule. While the Cretan economy and local Greek culture flourished under the Serene Republic, the Venetians were highly oppressive and unpopular. Perhaps to the surprise of people today, many Greek Orthodox Cretans were relieved when the Ottomans conquered Crete in 1669, following the lengthy Cretan War (1645-69). While they may not have been thrilled about being ruled by a Muslim power, the Sublime Porte had traditionally shown a high degree of tolerance towards Greek Christians in their existing realm (the Greek Orthodox Church was the largest single landowner in the Ottoman Empire!). Initially, Ottoman rule on Crete was quite mild, as they left the Greek Orthodox Church to control their own affairs, while the local merchants prospered from the new trade routes that had opened up to the east. That being said, Greek Cretans were still second-class citizens on their own island, and this increasingly caused resentment. In the first decades of Ottoman rule, large portions of the indigenous Greek Orthodox population converted Islam, and it is estimated that by the mid 18th century as much as 50% of Cretans were Muslim. This mirrors the pattern in some other parts of the Ottoman Empire, such as Bosnia, where indigenous Slavs converted to Islam, but stands in contrast to the situation in other areas, such as Bulgaria, where most of the Muslim population consisted of colonists who had migrated from Anatolia. Thus, it must be noted that the Turkish Cretans were part of the true fabric of the island, and in no way ‘foreign’. In the early years, the Muslim Cretans developed their own distinct customs and culture, and while tensions developed in some places, in many cases they got along well with their Christian neighbours (it helped that Greek remained the mother tongue of all Cretans). During the first century of Ottoman rule on Crete there was no serious question of challenging the regime, as the sultan’s army and navy were so powerful that they could instantly crush any insurrection. Yet the desire of many in the Greek Cretan population to gain their self-determination never died, and a powerful underground independence movement developed. By the 1760s, the overall military strength of the Ottoman Empire was in decline. Its awesomely powerful, but large, cumbersome armies were no longer able to cope with the rapidly mobile field artillery detachments employed by their European opponents, while Western navies had developed infinitely better capabilities predicated upon new vessel design and improved tactics. Russia had a strong connection to Greece, seeing it as its true cultural antecedent. Led by Catherine the Great, Russia throttled the Ottomans during the Russo-Turkish War of 1768–1774. It was during this time that the Greek underground in Crete saw its first opportunity to mount a credible challenge against the Sultan’s rule. During Easter 1770, Greeks in some areas rebelled, in the expectation that a Russian fleet would arrive to back them up. While the rebels managed to temporarily gain control over parts of the island, the Russian forces never arrived, and the Ottomans crushed the insurrection. The severity of the Sublime Porte’s response alienated Greek Cretan moderates from the Sublime Porte; from that point onwards, relations between Crete’s Muslim and Christian communities were increasingly acrimonious. The Greek Cretans came to view their Muslim neighbors as ‘foreigners’, even though they shared the same ancient ancestry. From the Ottoman perspective, about half of the island was Muslim (and thus partial to the Sultan’s rule), while Crete occupied a key role in the imperial economic establishment. Far from being a far-flung colony, it was a highly valued, integral part of the empire. This was underlined by the fact that many Muslim Cretans held key roles at the Sublime Porte, creating a permanent high-level lobbying group in favour of Istanbul dedicating serious resources to preserving their rule over the island. Despite the inter-ethnic tensions, the main Cretan cities, such of Heraklion, Chania and Rethymno were extremely vibrant and prosperous trading ports, where Muslims, Christians and Jews all enjoyed a relatively high degree of freedom. The Greek War of Independence (1821-29) marked a watershed moment for Crete and the greater Ottoman Empire. Greece’s attainment of independence during the conflict (albeit controlling only on a rump of territory barely extending beyond the Peloponnese) served as an oracle to all Greek peoples - their eventual liberation from Ottoman rule was a matter of destiny! For the Ottomans, it was devastating blow, severely damaging their authority, which had been predicated upon their air of ‘invincibility’. However, despite the hopes of many Greek Cretans, there was no realistic possibility that their island would join Greece at this stage; the Ottomans made it clear that they would fight to retain Crete, while the pro-Greek European powers (Britain, France and Russia) were unwilling to act to liberate the island. Yet the independence of Greece and the dream of Enosis (‘union’ with Greece) encouraged the Cretan Greeks to continuously push for more rights, leading on a path towards their full self-determination. After a spell of Egyptian rule over Crete (the Egyptians were technically vassals of the Sublime Porte, but for a time challenged its authority, taking over large parts of the empire), the Greek Cretans rebelled in 1841, causing the sultan to grant concessions, granting the Greek community many privileges. Another uprising in 1858, compelled the sultan to award Greek Cretans full citizenship rights on the same level as Muslims. Meanwhile, the Muslim Cretans felt increasingly threatened by the Greek resurgence, and many left the island for other parts of the Ottoman Empire, fearing that Crete’s union with Greece was simply a matter of time. Cretan Muslims declined from accounting for 47% of the population in 1821 to 22% in 1858. The Greek community staged a massive uprising, known as the Great Cretan Revolt (1866-9), and while the insurgents captured large parts of the island, the Ottoman forces progressively moved in to restore control. Notably, the Ottomans massacred over 700 Greek civilians who were sheltered with the rebels at the Arkadia Monastery, which had the effect of turning global opinion sharply against the Ottomans. While the Sublime Porte vanquished the rebellion, they had to henceforth contend with constant foreign interference in their Cretan affairs. During the Russo-Turkish War of 1877-8, the Ottomans were throttled. This gave the international community the leverage to compel the Sublime Porte to grant Crete limited autonomy within the Ottoman Empire, and a comprehensive power-sharing deal for the Greek Cretans (including the appointment of the island’s first Christian Governor-General). These principles were enshrined in the Halepa Charter (October 27, 1878), signed under the supervision of a British envoy. The Halepa Charter cooled tensions for a time. However, in 1889, Crete’s Muslim governor, Shakir Pasha, used the excuse of a local factional disagreement to instate martial law throughout the island, abrogating the privileges of the Greek community. This sparked a sharp two year-long rebellion against Ottoman rule, that saw horrific intercommunal violence. The present map was made for the use of the Ottoman high command in 1891, just as the sultan’s men were gaining the upper hand over the Greek insurgency yet faced the certain prospect of even great resistance in the near future. At the beginning of 1897, the Greek Cretans, once again, rebelled, but this time were supported by the great European powers, who finally had enough of what they regarded as the Sublime Porte’s unjust oppression of that the considered to be a ‘Christian’ island. In February 1897, a multinational force made up of troops from Great Britain, France, Italy, Russia, Germany and Austro-Hungary landed on Crete to restore order and to enforce a new political settlement (Germany and Austria-Hungary soon withdrew from the coalition). The occupying powers compelled Sultan Abdul Hamid II to (very reluctantly) agree to grant Crete its full internal autonomy within the Ottoman Empire on terms that exceeded that of the Halepa Charter. However, in what became known as the Candia Massacre (September 6, 1898), a group of irregular Muslim troops, in the service of the sultan, turned against the Greek community in Heraklion, killing between 500 and 800 Greek Cretans, as well as 14 British soldiers. This caused the occupying powers to order the complete expulsion of the Ottoman presence on Crete, bringing an end to the 229-year-old regime. While Crete was to technically remain a de jure part of the Ottoman Empire, Ottoman officials or troops were not allowed to even step foot on the island, which was declared the ‘Cretan State’, a fully autonomous land dominated by its Greek community. Prince George of Greece was appointed as the island’s High Commissioner (essentially governor), who ruled as an autocrat, resisting Crete’s union with Greece. Tensions broke out between factions under Prince George, on one hand, and Eleftherios Venizelos (the future Greek prime minister), who advocated Enosis (by 1906 the latter side gained the upper hand). Meanwhile, Muslim Cretans continued to leave the island, as while that were not formally expelled, they felt increasingly unwelcome in what was the only home they or their ancestors had ever known. In 1908, the pro-Enosis forces won out, as turmoil in Istanbul caused by the Young Turk Rebellion, allowed the Cretan leadership to formally sever all ties with the Ottoman Empire and to declare their island a part of the Kingdom of Greece. However, international recognition of Enosis had to wait until 1913, in the wake of the First Balkan War (1912-3), when an alliance of Greece and the Slavic Balkan powers throttled the Ottoman Army. Since that time, Crete has remained an important and integral component of the modern Greek state, with many Cretans attaining roles of great prominence in Athens (notably including Eleftherios Venizelos, who served as Greek prime minister on several occasions between 1910 and 1933). The Treaty of Lausanne (1923) that sought to resolve all outstanding issues in the wake of the World War I and the Greco-Turkish War (1919-22), enacted the cruel Greco-Turkish Population Exchange (1923), whereby all ethnic Turks and Muslims had to leave Greece, while all ethnic Greeks had to leave Turkey. Thus, the remaining Cretan Muslims, who then accounted for 7% of the island’s population, were forced to suddenly leave their homeland. Most of these refugees settled in Turkey, where many of their ancestors have retained their distinct cultural identity. Even today, it is not unusual to meet Turks living in Istanbul who describe themselves as ‘Cretans’, even though they have never set foot upon the island.\" (Alexander Johnson, 2021) Subjects:",
+          "bredd": 1536,
+          "hojd": 716,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/%D9%83%D8%B1%D9%8A%D8%AF_%D8%AC%D8%B2%D9%8A%D8%B1%D9%87_%D8%B3%D9%89_%D8%AE%D8%AA%D9%8A%D8%B7%D9%87_%D8%B3%D9%89_%EF%BC%88Map_of_the_Island_Krete%EF%BC%89._%28IA_dr_---map-of-the-island-krete-10874000%29.jpg/960px-%D9%83%D8%B1%D9%8A%D8%AF_%D8%AC%D8%B2%D9%8A%D8%B1%D9%87_%D8%B3%D9%89_%D8%AE%D8%AA%D9%8A%D8%B7%D9%87_%D8%B3%D9%89_%EF%BC%88Map_of_the_Island_Krete%EF%BC%89._%28IA_dr_---map-of-the-island-krete-10874000%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "David Rumsey Historical Map Collection"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "datum-osakert",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-100-expired"
+            ]
+          }
+        },
+        {
+          "fil": "File:Yung Ting Men, Front View Of The Two Towers & The Barbican (1924) Osvald Siren (RESTORED) (4120426163).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Yung_Ting_Men,_Front_View_Of_The_Two_Towers_%26_The_Barbican_(1924)_Osvald_Siren_(RESTORED)_(4120426163).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "ralph repo",
+          "datum": "2009-11-20 20:25",
+          "datum_original": "2009-11-20 20:25",
+          "datum_fil": "2014-06-16 01:50:04",
+          "kredit": "Yung Ting Men, Front View Of The Two Towers & The Barbican [1924] Osvald Siren [RESTORED] , Photonumber, Östasiatiska museet: 004870",
+          "beskrivning": "Entitled: Yung Ting Men, Front View Of The Two Towers & The Barbican [1924] O Siren [RESTORED] Light retouching of minor spots and scratches, I also whited out the sky and added a false gradation. The water in the original just didn't look like water; I smoothed out the surface and gave it a flow impression, then restored a false soft reflection. The photograph was scanned from a book published in 1924. Thus, the image was probably taken at least several years before. It shows Yung Ting Men Gate 永定門, built during the Ming Dynasty in 1553, one of the many that allowed access through the city walls of Peking. At the time, Peking (now Beijing) was a walled city divided into two main sections; the southern, \"outer\" city for the Chinese, and the northern, \"inner\" (or Tartar) city for their Manchurian overlords. The inner city also contained a secondary walled off central section called the Imperial City; and within the Imperial city was finally, a tertiary walled off area otherwise known as the Forbidden City; like three concentric rings. Yung Ting Men (now Yongdingmen), was the central gate that entered the outer city from the south. It was also the largest of the many gated towers that dotted the wall of the outer city. Following in a straight line through the gate and to the north, would be several other gates, but otherwise a direct path into the Forbidden City. A very nice general map of the gates can be seen in Wiki: upload.wikimedia.org/wikipedia/commons/f/fb/Beijing_city_... Sadly, the original double tower gate was removed in 1957 for urban renewal, and a single tower reconstruction (visually an approximation of the inner gate, but bypassed on either side by the actual road system) was built on the same site in 2005. The new gate reportedly was rebuilt using traditional wood assembly techniques without the use of nails. Despite this however, I myself still would have preferred the original. Beijing currently is completing a park plaza directly south of the reconstructed gate. en.wikipedia.org/wiki/File:Yongdinggate.jpg This image was found on what may be the best site for a wide range of historic images of China. Thomas H. Hahn's Docu-Images: hahn.zenfolio.com/#guestbook ...and its sister site: gatheringmountains.net/Photoweb/ ...are, in my personal opinion, the most in depth and extensive historic image resource for China on the net. In terms of type of material, and the obscure and rare nature of many of his images, I would put his site on a par with the Library of Congress. At any rate, the original and many more can be seen here: hahn.zenfolio.com/p397084802 About the photos Mr. Hahn writes: \"A selection of photographs and architectural drawings from Osvald Siren's monumental volume on \"The Walls and Gates of Peking\", published in London by John Lane and the Bodley Head in 1924. Overall the book contains 109 photographs and 50 drawings. They are printed in half-tone on heavy stock paper with a soft, but \"fluffy\" fiber, so the photographs may in some cases appear like paintings in fact. All images have been scanned with a bit of a border, and do include the original captions underneath each item. Note that images come in two types of sepia tones (some brown, others have a more grayish hue). Scanned with an Epson Perfection at 300 and/or 600 dpi. Some post-processing, mainly minor sharpening and brightness/contrast adjustment. Thomas H. Hahn Ithaca, NY\" For those that haven't yet seen Mr. Hahn's site, if you care anything at all about the history of photography in China, do visit and give yourself a treat. Like me, you'll likely find yourself returning again and again to use it as both a continuing reference and invaluable resource.",
+          "bredd": 2132,
+          "hojd": 1485,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Yung_Ting_Men%2C_Front_View_Of_The_Two_Towers_%26_The_Barbican_%281924%29_Osvald_Siren_%28RESTORED%29_%284120426163%29.jpg/960px-Yung_Ting_Men%2C_Front_View_Of_The_Two_Towers_%26_The_Barbican_%281924%29_Osvald_Siren_%28RESTORED%29_%284120426163%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Photographs by Osvald Sirén in Östasiatiska museet, Stockholm",
+            "Yongdingmen"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    }
+  ],
+  "utan_kandidat": []
+}
