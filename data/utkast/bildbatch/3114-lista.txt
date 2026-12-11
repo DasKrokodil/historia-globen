@@ -1,0 +1,10 @@
+# Indata till python3 tools/bild_hamta.py --lista (#2183). En rad per händelse: referens, tabb, händelse-id.
+# Ta bort # på de rader som är godkända i granskningslistan; byt fil om en annan kandidat valdes.
+File:Signing Of The Social Security Act.jpg	social-security-act-1935
+File:Photograph of President Truman signing the document implementing the North Atlantic Treaty at his desk in the Oval... - NARA - 200163.jpg	natos-grundande-1949
+File:LyndonJohnson signs Voting Rights Act of 1965.jpg	lagen-om-rostratt-1965
+File:President Ronald Reagan and Mikhail Gorbachev at The Signing Ceremony for The Ratification of Intermediate Range Nuclear Forces Inf Treaty - DPLA - 89e01a0ab9d3e5bc7ba3a74672cea285.jpg	inf-avtalet-1987
+File:Tomb of El Sacerdote, Sipan, Peru.jpg	sipan-graven-upptacks-1987
+File:Dried Lakebed (Novato, CA) 2.jpg	torkan-i-kalifornien-2011
+File:Lonesome George -Pinta giant tortoise -Santa Cruz.jpg	ensamme-george-dor-2012
+File:Researchers announce LIGO detection of gravitational waves (26515506803).jpg	gravitationsvagor-observeras-2015
