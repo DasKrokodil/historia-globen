@@ -7437,8 +7437,8 @@ async function run(browser, vp) {
           const i = (y * canvas.width + x) * 4; n++;
           if (Math.abs(d[i] - c[0]) < 20 && Math.abs(d[i + 1] - c[1]) < 25 && Math.abs(d[i + 2] - c[2]) < 20) hit++;
         }
-        const line = document.getElementById('flat-region-ground');
-        return { share: n ? hit / n : 0, ground: fv.ground ?? null, held: fv.groundHeld ?? null, region: fv.region ?? null,
+        const line = document.getElementById('flat-region-ground'), badge = document.getElementById('flat-ground-badge');
+        return { share: n ? hit / n : 0, ground: fv.ground ?? null, held: fv.groundHeld ?? null, region: fv.region ?? null, badge: badge.hidden ? null : badge.textContent,
           line: line.hidden ? null : line.textContent, links: [...line.querySelectorAll('a')].map(a => a.href) };
       }, COLOR);
       const off = await state();
@@ -7454,6 +7454,15 @@ async function run(browser, vp) {
       if (on.held !== '1') throw new Error(`kartbottnen håller ${on.held} bilder, väntade 1`);
       if (!/Testkarta, bara i testet \(sv\)/.test(on.line) || !/Källa:/.test(on.line) || !/Testlicens/.test(on.line)) throw new Error(`märkningen säger ${on.line}`);
       if (!on.links.length) throw new Error('källan är ingen länk');
+      // Märket "Relief i dag" på kartytan (#3021): syns så länge en kartbotten ritas, ligger inom skärmen och täcker varken zoomknapparna eller platsens ruta
+      if (on.badge !== 'Relief i dag') throw new Error(`märket på kartytan säger ${JSON.stringify(on.badge)}, väntade "Relief i dag"`);
+      if (off.badge) throw new Error(`märket syns fast raden är avslagen: ${off.badge}`);
+      const badgeBox = await tp.evaluate(() => {
+        const r = id => { const b = (document.getElementById(id) ?? document.querySelector(`.${id}`)).getBoundingClientRect(); return { x0: b.left, y0: b.top, x1: b.right, y1: b.bottom }; };
+        const b = r('flat-ground-badge'), hit = o => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0;
+        return { b, inside: b.x0 >= 0 && b.x1 <= innerWidth && b.y0 >= 0 && b.y1 <= innerHeight, zoom: hit(r('flat-zoom')), card: hit(r('flat-region')) };
+      });
+      if (!badgeBox.inside || badgeBox.zoom || badgeBox.card) throw new Error(`märket "Relief i dag" syns inte helt eller täcker annat: ${JSON.stringify(badgeBox)}`);
       const box = await tp.evaluate(() => {
         const r = document.getElementById('flat-region-ground').getBoundingClientRect();
         return { w: r.width, h: r.height, right: r.right, scroll: document.documentElement.scrollWidth > innerWidth };
@@ -7464,7 +7473,7 @@ async function run(browser, vp) {
       await tp.click('#flat-region-back');
       await tp.waitForFunction(() => !document.getElementById('flat-view').dataset.region, null, { timeout: T.step });
       const after = await state();
-      if (after.ground || after.held !== '0' || after.line) throw new Error(`efter Lämna platsens karta: ${JSON.stringify(after)}`);
+      if (after.ground || after.held !== '0' || after.line || after.badge) throw new Error(`efter Lämna platsens karta: ${JSON.stringify(after)}`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `testbilden täcker ${(on.share * 100).toFixed(0)} % av Skånes ruta, märkningen "${on.line}", släppt efter Lämna platsens karta`;
     } finally { await tctx.close(); }
