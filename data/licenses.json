@@ -3386,26 +3386,40 @@
         "wp-history-of-alexandria",
         "wp-history-of-algeria",
         "wp-history-of-angola",
+        "wp-history-of-antigua-and-barbuda",
+        "wp-history-of-argentina",
         "wp-history-of-australia",
         "wp-history-of-austria",
+        "wp-history-of-barbados",
         "wp-history-of-belarus",
         "wp-history-of-belgium",
+        "wp-history-of-belize",
+        "wp-history-of-bolivia",
         "wp-history-of-bosnia-and-herzegovina",
+        "wp-history-of-brazil",
         "wp-history-of-bulgaria",
         "wp-history-of-burkina-faso",
         "wp-history-of-cameroon",
+        "wp-history-of-canada",
         "wp-history-of-chad",
+        "wp-history-of-chile",
         "wp-history-of-china",
         "wp-history-of-chocolate",
         "wp-history-of-coffee",
         "wp-history-of-colombia",
+        "wp-history-of-costa-rica",
         "wp-history-of-cricket-in-india-to-1918",
         "wp-history-of-cricket-in-the-west-indies-to-1918",
         "wp-history-of-cricket-to-1725",
         "wp-history-of-croatia",
+        "wp-history-of-cuba",
         "wp-history-of-cyprus",
         "wp-history-of-denmark",
+        "wp-history-of-dominica",
+        "wp-history-of-dominican-republic",
+        "wp-history-of-ecuador",
         "wp-history-of-egypt",
+        "wp-history-of-el-salvador",
         "wp-history-of-eritrea",
         "wp-history-of-estonia",
         "wp-history-of-ethiopia",
@@ -3417,13 +3431,19 @@
         "wp-history-of-golf",
         "wp-history-of-greece",
         "wp-history-of-greenland",
+        "wp-history-of-grenada",
         "wp-history-of-guam",
+        "wp-history-of-guatemala",
+        "wp-history-of-guyana",
+        "wp-history-of-haiti",
         "wp-history-of-hawaii",
+        "wp-history-of-honduras",
         "wp-history-of-hungary",
         "wp-history-of-iceland",
         "wp-history-of-india",
         "wp-history-of-ireland",
         "wp-history-of-italy",
+        "wp-history-of-jamaica",
         "wp-history-of-japan",
         "wp-history-of-jews-in-switzerland",
         "wp-history-of-kenya",
@@ -3445,13 +3465,16 @@
         "wp-history-of-morocco",
         "wp-history-of-nauru",
         "wp-history-of-new-zealand",
+        "wp-history-of-nicaragua",
         "wp-history-of-niger",
         "wp-history-of-nigeria",
         "wp-history-of-north-macedonia",
         "wp-history-of-norway",
         "wp-history-of-pakistan-1947",
+        "wp-history-of-panama",
         "wp-history-of-paper",
         "wp-history-of-papua-new-guinea",
+        "wp-history-of-paraguay",
         "wp-history-of-penicillin",
         "wp-history-of-peru",
         "wp-history-of-poland",
@@ -3459,6 +3482,9 @@
         "wp-history-of-riga",
         "wp-history-of-romania",
         "wp-history-of-rwanda",
+        "wp-history-of-saint-kitts-and-nevis",
+        "wp-history-of-saint-lucia",
+        "wp-history-of-saint-vincent-and-the-grenadines",
         "wp-history-of-senegal",
         "wp-history-of-serbia",
         "wp-history-of-skiing",
@@ -3470,12 +3496,14 @@
         "wp-history-of-spain",
         "wp-history-of-sport",
         "wp-history-of-surfing",
+        "wp-history-of-suriname",
         "wp-history-of-sweden",
         "wp-history-of-sweden-800-1521",
         "wp-history-of-switzerland",
         "wp-history-of-taiwan",
         "wp-history-of-tanzania",
         "wp-history-of-tea",
+        "wp-history-of-the-bahamas",
         "wp-history-of-the-czech-lands",
         "wp-history-of-the-democratic-republic-of-the-congo",
         "wp-history-of-the-jews-in-cologne",
@@ -3488,11 +3516,14 @@
         "wp-history-of-the-united-states",
         "wp-history-of-tibet",
         "wp-history-of-tonga",
+        "wp-history-of-trinidad-and-tobago",
         "wp-history-of-tuberculosis",
         "wp-history-of-tunisia",
         "wp-history-of-uganda",
         "wp-history-of-ukraine",
+        "wp-history-of-uruguay",
         "wp-history-of-vanuatu",
+        "wp-history-of-venezuela",
         "wp-history-of-wine",
         "wp-hittites",
         "wp-hjul-och-axel",
@@ -5154,6 +5185,7 @@
         "wp-saimaa",
         "wp-saint-boniface",
         "wp-saint-domingue-expedition",
+        "wp-saint-kitts-and-nevis",
         "wp-saint-lucia",
         "wp-saint-sophia-cathedral-kyiv",
         "wp-saint-vincent-and-the-grenadines",
@@ -8986,6 +9018,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Argentina, PD-old-70-1923)",
+      "sourceIds": [
+        "commons-flagga-argentina"
+      ]
+    },
+    {
       "license": "Public domain (PD-Art, PD-old-100)",
       "sourceIds": [
         "commons-gelre-dannebrog"
@@ -9031,6 +9069,12 @@
       "license": "Public domain (PD-Bhutan, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-bhutan"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Bolivia, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-bolivia"
       ]
     },
     {
@@ -9096,6 +9140,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Chile, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-chile"
+      ]
+    },
+    {
       "license": "Public domain (PD-Coa-Hungary, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-hungary"
@@ -9105,6 +9155,18 @@
       "license": "Public domain (PD-Coa-Mexico)",
       "sourceIds": [
         "commons-flagga-mexiko"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Colombia, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-colombia"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Costa Rica, PD-flag, PD/1923)",
+      "sourceIds": [
+        "commons-flagga-costa-rica"
       ]
     },
     {
@@ -9120,9 +9182,21 @@
       ]
     },
     {
+      "license": "Public domain (PD-Dominica)",
+      "sourceIds": [
+        "commons-flagga-dominica"
+      ]
+    },
+    {
       "license": "Public domain (PD-Dominican Republic, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-dominikanska-republiken"
+      ]
+    },
+    {
+      "license": "Public domain (PD-EC-exempt, PD-OpenClipart)",
+      "sourceIds": [
+        "commons-flagga-ecuador"
       ]
     },
     {
@@ -9171,6 +9245,24 @@
       "license": "Public domain (PD-Ghana, PD-shape, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-ghana"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Grenada, PD-ineligible, PD-shape)",
+      "sourceIds": [
+        "commons-flagga-grenada"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Guatemala)",
+      "sourceIds": [
+        "commons-flagga-guatemala"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Haiti, PD-US-1978-89, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-haiti"
       ]
     },
     {
@@ -9402,6 +9494,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Panama, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-panama"
+      ]
+    },
+    {
       "license": "Public domain (PD-Paraguay, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-paraguay"
@@ -9566,6 +9664,18 @@
       ]
     },
     {
+      "license": "Public domain (PD-Uruguay, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-uruguay"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Venezuela, PD-shape)",
+      "sourceIds": [
+        "commons-flagga-venezuela"
+      ]
+    },
+    {
       "license": "Public domain (PD-Vietnam, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-vietnam"
@@ -9599,13 +9709,20 @@
     {
       "license": "Public domain (PD-flag)",
       "sourceIds": [
-        "commons-flagga-brunei"
+        "commons-flagga-brunei",
+        "commons-flagga-canada"
       ]
     },
     {
       "license": "Public domain (PD-flag, PD-USGov)",
       "sourceIds": [
         "commons-flagga-usa"
+      ]
+    },
+    {
+      "license": "Public domain (PD-flag, PD-shape)",
+      "sourceIds": [
+        "commons-flagga-jamaica"
       ]
     },
     {
@@ -9617,6 +9734,7 @@
     {
       "license": "Public domain (PD-ineligible)",
       "sourceIds": [
+        "commons-flagga-barbados",
         "commons-flagga-cyprus",
         "commons-flagga-cyprus-1960",
         "commons-flagga-greece",
@@ -9624,6 +9742,7 @@
         "commons-flagga-gronland",
         "commons-flagga-kosovo",
         "commons-flagga-lesotho",
+        "commons-flagga-nicaragua",
         "commons-flagga-palau",
         "commons-flagga-papua-nya-guinea",
         "commons-flagga-qatar",
@@ -9652,6 +9771,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-ineligible, PD-old-50-1923)",
+      "sourceIds": [
+        "commons-flagga-el-salvador"
+      ]
+    },
+    {
       "license": "Public domain (PD-ineligible, PD-self, PD-shape)",
       "sourceIds": [
         "commons-flagga-east-timor"
@@ -9660,6 +9785,7 @@
     {
       "license": "Public domain (PD-ineligible, PD-shape)",
       "sourceIds": [
+        "commons-flagga-honduras",
         "commons-flagga-ivory-coast"
       ]
     },
@@ -9692,6 +9818,8 @@
     {
       "license": "Public domain (PD-shape)",
       "sourceIds": [
+        "commons-flagga-antigua-and-barbuda",
+        "commons-flagga-bahamas",
         "commons-flagga-benin",
         "commons-flagga-burkina-faso",
         "commons-flagga-cape-verde",
@@ -9706,6 +9834,8 @@
         "commons-flagga-mauritius",
         "commons-flagga-niger",
         "commons-flagga-norge",
+        "commons-flagga-saint-kitts-and-nevis",
+        "commons-flagga-saint-lucia",
         "commons-flagga-saint-vincent",
         "commons-flagga-sao-tome-and-principe",
         "commons-flagga-senegal",
@@ -9713,6 +9843,7 @@
         "commons-flagga-singapore",
         "commons-flagga-somalia",
         "commons-flagga-sverige",
+        "commons-flagga-trinidad-and-tobago",
         "commons-flagga-upper-volta"
       ]
     },
