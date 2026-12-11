@@ -3840,6 +3840,21 @@
       }
     },
     {
+      "eventId": "galoppbanan-i-saratoga-1863",
+      "eventTitle": "Galopplöpningarna i Saratoga börjar",
+      "file": "images/events/galoppbanan-i-saratoga-1863.webp",
+      "kind": "historisk",
+      "credit": "Toni Frissell / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-galoppbanan-i-saratoga-1863",
+        "title": "Saratogaracetrack – Toni Frissell (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Saratogaracetrack.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "ganggriften-i-rossberga",
       "eventTitle": "Gånggriften i Rössberga",
       "file": "images/events/ganggriften-i-rossberga.webp",
@@ -6690,6 +6705,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:The_1893_Women%27s_Suffrage_Petition_%2816734429368%29.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "kvinnor-forbjuds-i-kabuki-1629",
+      "eventTitle": "Kvinnor förbjuds att spela kabuki",
+      "file": "images/events/kvinnor-forbjuds-i-kabuki-1629.webp",
+      "kind": "historisk",
+      "credit": "Torii Kiyonaga / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kvinnor-forbjuds-i-kabuki-1629",
+        "title": "The actors Sawamura Sojuro III as Minamoto no Yoritomo, Yamashita Mangiku as Mas (5759418418) – thesandiegomuseumofartcollection (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_actors_Sawamura_Sojuro_III_as_Minamoto_no_Yoritomo,_Yamashita_Mangiku_as_Mas_(5759418418).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14292,6 +14322,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Panorama_Mount_Tambora_caldera.jpg",
         "license": "CC BY 4.0",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "tangdynastin-grundas",
+      "eventTitle": "Tangdynastin grundas",
+      "file": "images/events/tangdynastin-grundas.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-tangdynastin-grundas",
+        "title": "TangGaozu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:TangGaozu.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
