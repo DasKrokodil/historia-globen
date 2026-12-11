@@ -1659,6 +1659,7 @@
         "wp-antikythera-mechanism",
         "wp-antikythera-wreck",
         "wp-antioch",
+        "wp-antoine-augustin-parmentier",
         "wp-antonie-van-leeuwenhoek",
         "wp-antonine-plague",
         "wp-antrea-net",
@@ -2252,6 +2253,7 @@
         "wp-coat-of-arms-ukraine",
         "wp-coatit",
         "wp-cocoa-bean",
+        "wp-cocoa-production-in-sao-tome-and-principe",
         "wp-cocoliztli",
         "wp-cod-fishery-collapse",
         "wp-code-of-hammurabi",
@@ -2259,7 +2261,9 @@
         "wp-codex-regius",
         "wp-codex-zouche-nuttall",
         "wp-coelacanth",
+        "wp-coffee-production-in-brazil",
         "wp-coffee-production-in-indonesia",
+        "wp-coffeehouse",
         "wp-colchis",
         "wp-coligny-calendar",
         "wp-cologne-cathedral",
@@ -3161,6 +3165,7 @@
         "wp-haiti",
         "wp-haitian-declaration-independence",
         "wp-haitian-revolution",
+        "wp-hajji-firuz-tepe",
         "wp-hal-saflieni-hypogeum",
         "wp-halabja-massacre",
         "wp-halaib-triangle",
@@ -4632,6 +4637,7 @@
         "wp-portuguese-synagogue-amsterdam",
         "wp-postage-stamps-afghanistan",
         "wp-potato",
+        "wp-potato-edict",
         "wp-potosi",
         "wp-poverty-point",
         "wp-prachuap-khiri-khan-province",
@@ -7777,6 +7783,7 @@
         "commons-bild-kapkolonin-1652",
         "commons-bild-karl-den-store-krons",
         "commons-bild-karl-xii-stupar-1718",
+        "commons-bild-kartoffelbefehl-1756",
         "commons-bild-kauai-underkastar-sig",
         "commons-bild-keelingkurvan",
         "commons-bild-khorramshahr-aterorovras-1982",
@@ -7891,6 +7898,7 @@
         "commons-bild-paektus-millennieutbrott-946",
         "commons-bild-pakistan-kapitulerar-i-dhaka",
         "commons-bild-palmyras-tulltaxa",
+        "commons-bild-parmentier-och-potatisen-1772",
         "commons-bild-paskupproret",
         "commons-bild-penicillinet-upptacks",
         "commons-bild-persiska-viken-fylls",
@@ -9417,6 +9425,12 @@
       "license": "© Choctaw Nation of Oklahoma (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "choctaw-nation-iti-fabvssa-stickball"
+      ]
+    },
+    {
+      "license": "© Deutschlandmuseum (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "deutschlandmuseum-kartoffelbefehl-1756"
       ]
     },
     {

@@ -8325,6 +8325,21 @@
       }
     },
     {
+      "eventId": "kartoffelbefehl-1756",
+      "eventTitle": "Fredrik den store påbjuder potatisodling",
+      "file": "images/events/kartoffelbefehl-1756.webp",
+      "kind": "historisk",
+      "credit": "Robert Warthmüller / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kartoffelbefehl-1756",
+        "title": "Robert Warthmüller - Der König überall (1886) – Robert Warthmüller (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Robert_Warthm%C3%BCller_-_Der_K%C3%B6nig_%C3%BCberall_(1886).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "kauai-underkastar-sig",
       "eventTitle": "Kauaʻi går upp i kungariket Hawaiʻi",
       "file": "images/events/kauai-underkastar-sig.webp",
@@ -12546,6 +12561,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:COP21_participants_-_30_Nov_2015_(23430273715).jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "parmentier-och-potatisen-1772",
+      "eventTitle": "Läkarfakulteten i Paris förklarar potatisen ätlig",
+      "file": "images/events/parmentier-och-potatisen-1772.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-parmentier-och-potatisen-1772",
+        "title": "Antoine-Auguste Parmentier (1737-1813), agronome et philanthrope – okänd konstnär (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Antoine-Auguste_Parmentier_(1737-1813),_agronome_et_philanthrope.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
