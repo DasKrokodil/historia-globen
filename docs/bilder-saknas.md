@@ -2303,7 +2303,7 @@ Sex av sjutton händelser fick en bild (`vattengraven-i-levanluhta`, `slaget-vid
 | `florinen-praglas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 2.5" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
 
 
-## blandade händelser, sökning hemifrån (#3081, 2026-12-11)
+## Blandade händelser, sökning hemifrån (#3081, 2026-12-11)
 
 Fyra av 26 händelser fick en bild (`akademin-i-gundishapur`, `vikramashila-grundas`, `venuspassagen-1769-pa-tahiti`, `kejsarsnitt-i-kahura-1879`). Kandidaterna söktes och hämtades hemifrån med `--bildsok alla` (grenen `inkommande/bildsok-kvar`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De 22 nedan fick ingen bild:
 
