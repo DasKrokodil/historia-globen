@@ -30,7 +30,8 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 |---|---|---|
 | f.Kr. | `BC` | `v. Chr.` | `a. C.` (med mellanrum, "2000 a. C.") | `av. J.-C.` ("2000 av. J.-C.") |
 | e.Kr. | `AD` | `n. Chr.` | `d. C.` (skrivs bara när det behövs för att undvika missförstånd) | `apr. J.-C.` (samma) |
-| Århundrade | `18th century` | `18. Jahrhundert` | `siglo XVIII` (romerska versaler) | `XVIIIe siècle` (romerska siffror, `e` upphöjt eller vanlig `e`; `1er` för första) |
+| Århundrade | `18th century` | `18. Jahrhundert` | `siglo XVIII` (romerska versaler) | `XVIIIᵉ siècle` (romerska siffror; ordningstalets `ᵉ` är upphöjt tecken U+1D49, så att versaler i CSS inte gör det till `E`, #3411; `Iᵉʳ` för första) |
+| Fun fact (U-21, #3411) | fun fact | `Kuriosität` (inte "Fun Fact"; kortet och knappen heter *Wussten Sie?*) | `curiosidad` | `anecdote` | `review.subject.Fun facten` m.fl. |
 | Årtusende | `millennium` | `Jahrtausend` | `milenio` | `millénaire` |
 | Årtionde | `the 1960s` | `die 1960er Jahre` | `década de 1960` | `années 1960` |
 
@@ -1152,3 +1153,5 @@ Genomfört i 18 händelser (`riksbanken-grundas`, `riksdagen-i-vasteras-1527`, `
 - **Per cent:** alltid *per cent* (britisk stavning) i löpande text, aldrig *percent*; åtta fält i sju händelser rättade. Platshållaren `{percent}%` i `data/ui/en.json` är en variabel och rörs inte.
 - **BC:** aldrig *BCE* (`boplatsen-carbuna-negrub`).
 - **Apostrof:** typografisk `’` i löpande text och possessiv efter plural (*Athens’*, *the empires’*, *the students’*; fem fält rättade). Raka apostrofer står kvar i namn: *mit'a*, *Ba'athist*, *Ra'iatea*, *Ge'ez*, *Matå'pang*, *al-Sa'di*, *Wu Cheng'en*, *d'Alembert*, *M'banza-Kongo*, *D'Entrecasteaux*, *Maz'un*, *Musta'sim*, *Te' K'inich*, *K'ak' Tiliw*, *Jami'*, *Rub' al Khali*, *Yatha'*, *Kievan Rus'*, *'Eua*, *L'Anse aux Meadows*.
+
+- **Tilltal i skärmläsartexter och ordförråd (#3411, U-21):** knappars och markeringars etiketter som uppmanar besökaren (*Abra la ficha*, *Ouvrez la fiche*) följer artigt tilltal (usted, vous), inte tú/tu; jakten (`hunt.*`, `theme.huntImpossible`) är elevtext och behåller du-form. *Mansa Musa* skrivs *Mansa Moussa* i all fransk text. Tyska *neue Skala* (`tlegend.seam`) och knapparnas radbrytning i de/en samt språkknappens BETA-märke är inte ändrade i #3411, se pull requesten.

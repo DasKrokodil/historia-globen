@@ -58,11 +58,11 @@ test('decimaltecknet i farten följer språket', () => {
 test('romerska siffror räcker till femtionde och hundrade århundradet (spanska och franska)', () => {
   // 5000 f.Kr. (astronomiskt -4999) ligger i "5000-talet f.Kr.", det 51:a århundradet i räkningen (centuryOf): LI, inte XXXXXI
   assert.equal(run('es', 'm.formatCentury(-4999)'), 'siglo LI a. C.');
-  assert.equal(run('fr', 'm.formatCentury(-4999)'), 'LIe siècle av. J.-C.');
+  assert.equal(run('fr', 'm.formatCentury(-4999)'), 'LIᵉ siècle av. J.-C.');
   assert.equal(run('es', 'm.formatCentury(-3999)'), 'siglo XLI a. C.');
-  assert.equal(run('fr', 'm.formatCentury(-9799)'), 'XCIXe siècle av. J.-C.');
-  assert.equal(run('fr', 'm.formatCentury(-9899)'), 'Ce siècle av. J.-C.');
-  assert.equal(run('fr', 'm.formatCentury(1325)'), 'XIVe siècle'); // oförändrat
+  assert.equal(run('fr', 'm.formatCentury(-9799)'), 'XCIXᵉ siècle av. J.-C.');
+  assert.equal(run('fr', 'm.formatCentury(-9899)'), 'Cᵉ siècle av. J.-C.');
+  assert.equal(run('fr', 'm.formatCentury(1325)'), 'XIVᵉ siècle');
   assert.equal(run('es', 'm.formatCentury(-549)'), 'siglo VI a. C.');
 });
 
@@ -72,7 +72,7 @@ test('tidsfönstret visar år före 3000 f.Kr. och på skarven, sedan århundrad
     en: ['5000 BC', '3000 BC', '30th century BC'],
     de: ['5000 v. Chr.', '3000 v. Chr.', '30. Jahrhundert v. Chr.'], // formatYear grupperar först från fem siffror (#1085)
     es: ['5000 a. C.', '3000 a. C.', 'siglo XXX a. C.'],
-    fr: ['5000 av. J.-C.', '3000 av. J.-C.', 'XXXe siècle av. J.-C.'],
+    fr: ['5000 av. J.-C.', '3000 av. J.-C.', 'XXXᵉ siècle av. J.-C.'],
   };
   for (const l of LANGS) assert.deepEqual(run(l, '[-4999, -2999, -2997].map(m.formatWindowYear)'), want[l], l);
 });
