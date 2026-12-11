@@ -52,13 +52,12 @@ def main():
             (Path(tmp) / namn).write_bytes(b'x')
         check(t.har_terrang(tmp) == {'a', 'b-c'}, f'har_terrang: {t.har_terrang(tmp)}')
 
-    # Delvis överlapp: samma regel som scripts/validate-site.py (nästlat är tillåtet, delvis och identiskt inte, rutor som bara rör vid varandra möts inte)
-    inre, yttre = [1, 1, 2, 2], [0, 0, 5, 5]
+    # Bara identiska rutor är fel (beslut 2026-12-11): nästlade, delvis överlappande och isärliggande rutor är tillåtna
+    yttre, inre = [0, 0, 10, 10], [2, 2, 5, 5]
     check(not t.delvis(inre, yttre) and not t.delvis(yttre, inre), 'delvis: nästlade rutor är tillåtna')
-    check(t.delvis([0, 0, 3, 3], [2, 2, 5, 5]) and t.delvis(yttre, yttre), 'delvis: delvis överlapp och identiska rutor är fel')
-    check(not t.delvis([0, 0, 2, 2], [2, 0, 4, 2]) and not t.delvis([0, 0, 1, 1], [5, 5, 6, 6]), 'delvis: rutor som bara rör vid varandra eller är isär')
-    par = t.overlappar({'a': [0, 0, 3, 3], 'b': [2, 2, 5, 5]}, {'c': [2.5, 2.5, 4, 4], 'd': [10, 10, 11, 11], 'e': [-1, -1, 9, 9]})
-    check(par == [('a', 'b'), ('a', 'c')], f'overlappar: nya mot varandra och mot befintliga; nästlade och isärliggande är inga fel: {par}')
+    check(not t.delvis([0, 0, 3, 3], [2, 2, 5, 5]) and t.delvis(yttre, yttre), 'delvis: delvis överlapp är tillåtet, identiska rutor är fel')
+    par = t.overlappar({'a': [0, 0, 3, 3], 'b': [2, 2, 5, 5], 'f': [0, 0, 3, 3]}, {'c': [2.5, 2.5, 4, 4], 'd': [10, 10, 11, 11], 'e': [0, 0, 3, 3]})
+    check(par == [('a', 'f'), ('a', 'e'), ('f', 'e')], f'overlappar: bara identiska rutor, nya mot varandra och mot befintliga: {par}')
     check(t.overlappar({'a': [0, 0, 3, 3]}, {'a': [0, 0, 3, 3]}) == [], 'overlappar: en skiva som görs om jämförs inte med sig själv')
 
     # Rutorna ur data/bildlager.json

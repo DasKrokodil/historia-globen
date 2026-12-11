@@ -188,6 +188,7 @@
   "regionView.placePrefix": ["norr om ", "väster om ", "öster om ", "söder om ", "nära ", "vid "],
   "regionView.legend": "Streckad ring: ungefärlig plats",
   "regionView.groundSource": "Källa:",
+  "regionView.groundBadge": "Relief i dag",
   "regionView.pileApprox": ["varav {n} med ungefärlig plats", "varav {n} med ungefärlig plats"],
   "regionView.pileApproxPlace": "Ungefärlig plats i {place}",
   "regionView.fanOpen": ["{name} utfälld, {n} händelse", "{name} utfälld, {n} händelser"],

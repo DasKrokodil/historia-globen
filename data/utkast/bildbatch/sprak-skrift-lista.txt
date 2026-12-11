@@ -1,0 +1,7 @@
+# Indata till tools/bild_hamta.py --lista --lokal-mapp inkommande/sprak-skrift (bildsok sprak-skrift, 2026-12-11).
+File:Kam-med-runer-fra-Vimose DO-4148 2000.jpg	runorna-fran-vimose
+File:Michael Ventris 1922-1956 Architect and Decipherer of Linear B script lived here.jpg	linear-b-tydd	passa-in
+File:Songganggasa15-2.jpg	hangul-skapas	passa-in
+File:Tibetan script on wall fragment, Shangri-La.JPG	tibetansk-skrift
+File:Vai Syllabary Chart.svg	vai-skriften	passa-in
+File:Cascajal-text.svg	cascajalblocket	passa-in

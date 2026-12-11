@@ -28,8 +28,8 @@ Kör från projektets rot:
                                              och uppladdade på grenen inkommande/terrang-1 (#3018, beslutet att hämta hemifrån)
 --kvar hittar själv vad som återstår (platserna i data/platser.json utan images/karta/terrang-<id>.webp), minst ram först, så att
 samma kommando räcker omgång efter omgång och kan köras om efter ett avbrott (beslutet 2026-12-10, punkt 2). Innan bilderna görs
-varnar verktyget för skivor vars rutor överlappar delvis med varandra eller med de som redan står i data/bildlager.json:
-scripts/validate-site.py tillåter bara nästlade rutor (beslutet 2026-12-07) tills #3018 ändrar det.
+varnar verktyget för skivor vars rutor är identiska med varandra eller med de som redan står i data/bildlager.json:
+scripts/validate-site.py underkänner det, men tillåter nästlade och delvis överlappande rutor (beslutet 2026-12-11, #3018).
 Saknas --relief hämtas SR_HR.zip (44 MB) från naciscdn.org och packas upp i en temporär mapp som tas bort direkt; saknas --land hämtas
 ne_10m_land.geojson ur natural-earth-vector v5.1.2. Indata behandlas som data, inte som kod. Kräver numpy och Pillow, som
 tools/istidens_kust.py: inga nya beroenden.
@@ -60,10 +60,10 @@ LAND_URL = ortnamn.BASE + 'ne_10m_land.geojson'
 SRC_PPD = 60.0                 # källans bildpunkter per grad: 21 600 / 360
 SRC_W, SRC_H = 21600, 10800
 # Marginal runt platsens ruta, andel av längsta sidan (ortnamn.frame), per plats. Rutor får ligga inom varandra (Ölands ruta inom Polens; Ölands marginal är 0,45 så att dess norrkant ligger söder om Polens,
-# beslutet 2026-12-07, punkt 5): groundSliceFor väljer mest täckning och sedan minsta ruta. Delvis överlappande rutor tillåts inte av
-# scripts/validate-site.py.
+# beslutet 2026-12-07, punkt 5): groundSliceFor väljer mest täckning och sedan minsta ruta. Delvis överlappande rutor tillåts sedan
+# beslutet 2026-12-11 (#3018); identiska rutor underkänns av scripts/validate-site.py.
 PLATSER = {'oland': 0.45, 'polen': 0.5, 'egypten': 0.5, 'island': 0.5, 'kenya': 0.5, 'taiwan': 0.5, 'cypern': 0.5}
-MARGINAL = 0.3                 # marginal för platser som inte står i PLATSER (andel av längsta sidan)
+MARGINAL = 0.5                 # marginal för platser som inte står i PLATSER (andel av längsta sidan); samma som pilotens 0,5: med 0,3 syns skivans kant i datorfönstret (#3018)
 KVAR_MIN, KVAR_MAX, KVAR_ANTAL = 5.0, 15.0, 5   # --kvar: ramens längsta sida i grader och antal per omgång (#3018)
 LONG_SIDE = 1600               # högst så många bildpunkter på längsta sidan (källan har bara 60 per grad)
 MAX_UPSCALE = 3                # högst så många gånger källans upplösning: mer ger bara en suddigare bild
@@ -199,15 +199,13 @@ def har_terrang(out=OUT):
 
 
 def delvis(a, b):
-    """Möts rutorna [väst, syd, öst, nord] utan att den ena ligger helt inom den andra (eller är lika)? Samma regel som
-    boxes_meet och boxes_nested i scripts/validate-site.py."""
-    om = lambda x, y: x[0] >= y[0] and x[1] >= y[1] and x[2] <= y[2] and x[3] <= y[3]
-    möts = a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
-    return möts and (a == b or not (om(a, b) or om(b, a)))
+    """Är rutorna [väst, syd, öst, nord] identiska? Delvis överlapp är tillåtet sedan beslutet 2026-12-11 (#3018), men
+    scripts/validate-site.py underkänner fortfarande identiska rutor. Namnet kvar för att tidigare anrop ska fungera."""
+    return a == b
 
 
 def overlappar(nya, befintliga):
-    """Par (id, id) av skivor vars rutor överlappar delvis eller är identiska: nya mot varandra och nya mot befintliga.
+    """Par (id, id) av skivor vars rutor är identiska: nya mot varandra och nya mot befintliga.
     nya och befintliga är {id: ruta}."""
     par = []
     ids = sorted(nya)
@@ -284,7 +282,7 @@ def main():
         print(f'Omgång om {len(ids)} platser: {", ".join(f"{pid} ({span:.1f}°)" for pid, span in omgang)}')
         nya = {pid: ram(places[pid], pid) for pid in ids}
         for a, b in overlappar(nya, befintliga_rutor()):
-            print(f'OBS: rutorna för {a} och {b} överlappar delvis; scripts/validate-site.py tillåter det inte förrän #3018 ändrat valideringen.')
+            print(f'OBS: rutorna för {a} och {b} är identiska; scripts/validate-site.py underkänner det (delvis överlapp är tillåtet).')
     else:
         ids = args.plats or list(PLATSER)
     out = OUT

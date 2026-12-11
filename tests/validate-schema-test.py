@@ -91,7 +91,6 @@ def image_layer_cases():
         ('bounds med fem tal', lambda d: part(d, 1, 1).update(bounds=[12, 55, 14, 56, 0]), 'ska ha högst 4 poster'),
         ('grund-raster utan bounds', lambda d: part(d, 1, 1).pop('bounds'), 'kräver bounds'),
         ('identiska grund-rutor i tid', lambda d: part(d, 1, 2).update(bounds=part(d, 1, 1)['bounds']), 'överlappar i tid och på kartan'),
-        ('grund-skivor som möts i tid och på kartan', lambda d: part(d, 1, 2).update(bounds=[14, 55.5, 17, 57]), 'överlappar i tid och på kartan'),
         # Historisk karta (#2694): fast tidsskiva, mindre bild för smal skärm och reglage för genomskinlighet
         ('fast skiva bland flera', lambda d: part(d).update(fixed=True), 'ska vara radens enda skiva'),
         ('fast skiva med to', lambda d: row(d).update(slices=[part(d)]) or part(d).update(fixed=True), 'har bara kartans år i from, inte to'),
@@ -118,6 +117,12 @@ with tempfile.TemporaryDirectory() as tmp:
     result = run(good)
     if result.returncode != 0:
         raise SystemExit(f'{IMAGE_FIXTURE.name} ska godkännas:\n{result.stderr}')
+    # Delvis överlapp i tid och på kartan är tillåtet för en kartbotten (#3018, beslut 2026-12-11): grannländer som Danmark och Polen
+    doc = copy.deepcopy(good)
+    doc['layers'][1]['slices'][2]['bounds'] = [14, 55.5, 17, 57]
+    result = run(doc)
+    if result.returncode != 0:
+        raise SystemExit(f'Bildlager, grund-skivor med delvis överlapp ska godkännas:\n{result.stderr}')
     cases = image_layer_cases()
     for name, change, expected in cases:
         doc = copy.deepcopy(good)

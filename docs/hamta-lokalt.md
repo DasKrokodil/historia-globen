@@ -225,7 +225,8 @@ python3 tools/terrang.py --kvar 99 --typ country --push terrang-1
 - Reliefbilden hämtas och packas upp tillfälligt och tas bort automatiskt.
 - Skriv sedan till Claude Code: "Grenen `inkommande/terrang-1` finns". Agenten lägger in skivorna i omgångar om högst fem, med mätning av filstorlek och minne (#3021), och tar bort mappen i sin pull request.
 - `python3 tools/terrang.py --visa-kvar` listar bara vad som återstår, utan nedladdning.
-- Skriptet varnar för skivor vars rutor överlappar delvis. `scripts/validate-site.py` tillåter det inte förrän valideringen ändrats i #3018.
+- Marginalen runt varje land är 0,5 (som i piloten); skivor gjorda med 0,3 gav synliga kanter i datorfönstret och används inte (beslutet 2026-12-11). Körningen tar bara någon minut, så en omgång om fem länder kan lika gärna göras i molnet: `python3 tools/terrang.py --kvar 5 --typ country`.
+- Skriptet varnar för skivor vars rutor är identiska. Delvis överlapp är tillåtet sedan beslutet 2026-12-11 (#3018); `scripts/validate-site.py` underkänner bara identiska rutor.
 
 ## Odlad mark ur HYDE (#8)
 
