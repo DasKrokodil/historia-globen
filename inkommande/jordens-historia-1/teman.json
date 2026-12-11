@@ -1,0 +1,200 @@
+{
+ "schema": "historia-globen/teman-inkommande@1",
+ "datum": "2026-12-11",
+ "sparqlFiler": [
+  "wikidata-teman-1.json"
+ ],
+ "teman": [
+  {
+   "issue": 3206,
+   "fil": "tools/hamta_lokalt.py (JORD_TITLAR)",
+   "poster": [
+    {
+     "post": "Giant-impact hypothesis",
+     "qid": "Q723219",
+     "enwiki": "Giant-impact hypothesis",
+     "wikipediaFil": "wikipedia__Giant-impact_hypothesis.json",
+     "bilder": [
+      {
+       "commons": "File:Artist's concept of collision at HD 172555.jpg",
+       "fil": "Q723219__Artist_s_concept_of_collision_at_HD_172555.jpg"
+      },
+      {
+       "commons": "File:Giant impact.jpg",
+       "fil": "Q723219__Giant_impact.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Great Oxidation Event",
+     "qid": "Q837561",
+     "enwiki": "Great Oxidation Event",
+     "wikipediaFil": "wikipedia__Great_Oxidation_Event.json",
+     "bilder": []
+    },
+    {
+     "post": "Snowball Earth",
+     "qid": "Q214689",
+     "enwiki": "Snowball Earth",
+     "wikipediaFil": "wikipedia__Snowball_Earth.json",
+     "bilder": [
+      {
+       "commons": "File:Snowball Huronian.jpg",
+       "fil": "Q214689__Snowball_Huronian.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Rodinia",
+     "qid": "Q185161",
+     "enwiki": "Rodinia",
+     "wikipediaFil": "wikipedia__Rodinia.json",
+     "bilder": [
+      {
+       "commons": "File:Rodinia 900Ma.jpg",
+       "fil": "Q185161__Rodinia_900Ma.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Ediacaran biota",
+     "qid": "Q723846",
+     "enwiki": "Ediacaran biota",
+     "wikipediaFil": "wikipedia__Ediacaran_biota.json",
+     "bilder": [
+      {
+       "commons": "File:DickinsoniaCostata.jpg",
+       "fil": "Q723846__DickinsoniaCostata.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Cambrian explosion",
+     "qid": "Q32919",
+     "enwiki": "Cambrian explosion",
+     "wikipediaFil": "wikipedia__Cambrian_explosion.json",
+     "bilder": []
+    },
+    {
+     "post": "Great Ordovician Biodiversification Event",
+     "qid": "Q5599717",
+     "enwiki": "Great Ordovician Biodiversification Event",
+     "wikipediaFil": "wikipedia__Great_Ordovician_Biodiversification_Event.json",
+     "bilder": []
+    },
+    {
+     "post": "Late Ordovician mass extinction",
+     "qid": "Q1065985",
+     "enwiki": "Late Ordovician mass extinction",
+     "wikipediaFil": "wikipedia__Late_Ordovician_mass_extinction.json",
+     "bilder": [
+      {
+       "commons": "File:Ordovician extinction.jpg",
+       "fil": "Q1065985__Ordovician_extinction.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Late Devonian mass extinction",
+     "qid": "Q678023",
+     "enwiki": "Late Devonian mass extinction",
+     "wikipediaFil": "wikipedia__Late_Devonian_mass_extinction.json",
+     "bilder": []
+    },
+    {
+     "post": "Carboniferous rainforest collapse",
+     "qid": "Q5038049",
+     "enwiki": "Carboniferous rainforest collapse",
+     "wikipediaFil": "wikipedia__Carboniferous_rainforest_collapse.json",
+     "bilder": []
+    },
+    {
+     "post": "Pangaea",
+     "qid": "Q4398",
+     "enwiki": "Pangaea",
+     "wikipediaFil": "wikipedia__Pangaea.json",
+     "bilder": [
+      {
+       "commons": "File:Pangea animation 03.gif",
+       "fil": "Q4398__Pangea_animation_03.gif"
+      }
+     ]
+    },
+    {
+     "post": "Permian–Triassic extinction event",
+     "qid": "Q141118",
+     "enwiki": "Permian–Triassic extinction event",
+     "wikipediaFil": "wikipedia__Permian_Triassic_extinction_event.json",
+     "bilder": []
+    },
+    {
+     "post": "Triassic–Jurassic extinction event",
+     "qid": null,
+     "enwiki": "Triassic–Jurassic extinction event",
+     "wikipediaFil": "wikipedia__Triassic_Jurassic_extinction_event.json",
+     "bilder": []
+    },
+    {
+     "post": "Gondwana",
+     "qid": "Q80583",
+     "enwiki": "Gondwana",
+     "wikipediaFil": "wikipedia__Gondwana.json",
+     "bilder": []
+    },
+    {
+     "post": "Cretaceous–Paleogene extinction event",
+     "qid": "Q55811",
+     "enwiki": "Cretaceous–Paleogene extinction event",
+     "wikipediaFil": "wikipedia__Cretaceous_Paleogene_extinction_event.json",
+     "bilder": [
+      {
+       "commons": "File:Impact event.jpg",
+       "fil": "Q55811__Impact_event.jpg"
+      },
+      {
+       "commons": "File:KT-impact.jpg",
+       "fil": "Q55811__KT-impact.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Chicxulub crater",
+     "qid": "Q55816",
+     "enwiki": "Chicxulub crater",
+     "wikipediaFil": "wikipedia__Chicxulub_crater.json",
+     "bilder": [
+      {
+       "commons": "File:Chicxulub Impact Crater, Gulf of Mexico (33789560443).jpg",
+       "fil": "Q55816__Chicxulub_Impact_Crater,_Gulf_of_Mexico_(33789560443).jpg"
+      },
+      {
+       "commons": "File:Chicxulub.jpg",
+       "fil": "Q55816__Chicxulub.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Paleocene–Eocene Thermal Maximum",
+     "qid": null,
+     "enwiki": "Paleocene–Eocene Thermal Maximum",
+     "wikipediaFil": "wikipedia__Paleocene_Eocene_Thermal_Maximum.json",
+     "bilder": []
+    },
+    {
+     "post": "Quaternary glaciation",
+     "qid": "Q1040770",
+     "enwiki": "Quaternary glaciation",
+     "wikipediaFil": "wikipedia__Quaternary_glaciation.json",
+     "bilder": []
+    },
+    {
+     "post": "Last Glacial Maximum",
+     "qid": "Q1979625",
+     "enwiki": "Last Glacial Maximum",
+     "wikipediaFil": "wikipedia__Last_Glacial_Maximum.json",
+     "bilder": []
+    }
+   ]
+  }
+ ]
+}

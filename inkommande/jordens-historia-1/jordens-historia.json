@@ -1,0 +1,98 @@
+{
+ "schema": "historia-globen/jordens-historia-inkommande@1",
+ "datum": "2026-12-11",
+ "pbdb": [
+  {
+   "fil": "pbdb-tidsskala.json",
+   "adress": "https://paleobiodb.org/data1.2/intervals/list.json?scale_id=1&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 171
+  },
+  {
+   "fil": "pbdb-fynd-dinosauria.json",
+   "adress": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Dinosauria&show=coords,paleoloc,class,loc,strat&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 37936
+  },
+  {
+   "fil": "pbdb-slakten-dinosauria.json",
+   "adress": "https://paleobiodb.org/data1.2/taxa/list.json?base_name=Dinosauria&rank=genus&show=app,common,attr&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 4231
+  },
+  {
+   "fil": "pbdb-fynd-pterosauria.json",
+   "adress": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Pterosauria&show=coords,paleoloc,class,loc,strat&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 1163
+  },
+  {
+   "fil": "pbdb-slakten-pterosauria.json",
+   "adress": "https://paleobiodb.org/data1.2/taxa/list.json?base_name=Pterosauria&rank=genus&show=app,common,attr&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 248
+  },
+  {
+   "fil": "pbdb-fynd-ichthyosauria.json",
+   "adress": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Ichthyosauria&show=coords,paleoloc,class,loc,strat&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 675
+  },
+  {
+   "fil": "pbdb-slakten-ichthyosauria.json",
+   "adress": "https://paleobiodb.org/data1.2/taxa/list.json?base_name=Ichthyosauria&rank=genus&show=app,common,attr&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 113
+  },
+  {
+   "fil": "pbdb-fynd-plesiosauria.json",
+   "adress": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Plesiosauria&show=coords,paleoloc,class,loc,strat&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 1171
+  },
+  {
+   "fil": "pbdb-slakten-plesiosauria.json",
+   "adress": "https://paleobiodb.org/data1.2/taxa/list.json?base_name=Plesiosauria&rank=genus&show=app,common,attr&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 174
+  },
+  {
+   "fil": "pbdb-fynd-mosasauridae.json",
+   "adress": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Mosasauridae&show=coords,paleoloc,class,loc,strat&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 849
+  },
+  {
+   "fil": "pbdb-slakten-mosasauridae.json",
+   "adress": "https://paleobiodb.org/data1.2/taxa/list.json?base_name=Mosasauridae&rank=genus&show=app,common,attr&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 78
+  },
+  {
+   "fil": "pbdb-fynd-trilobita.json",
+   "adress": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Trilobita&show=coords,paleoloc,class,loc,strat&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 57141
+  },
+  {
+   "fil": "pbdb-slakten-trilobita.json",
+   "adress": "https://paleobiodb.org/data1.2/taxa/list.json?base_name=Trilobita&rank=genus&show=app,common,attr&limit=all&datainfo",
+   "licens": "Creative Commons CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "poster": 4136
+  }
+ ],
+ "handelser": "teman.json (samma format som --teman, issue 3206)"
+}
