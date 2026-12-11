@@ -8854,6 +8854,7 @@
     {"id": "wd-q238", "title": "San Marino (Q238) – Wikidata", "url": "https://www.wikidata.org/wiki/Q238", "license": "CC0", "checked": "2026-12-11"},
     {"id": "wp-monaco", "title": "Monaco – Wikipedia", "url": "https://en.wikipedia.org/wiki/Monaco", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wd-q235", "title": "Monaco (Q235) – Wikidata", "url": "https://www.wikidata.org/wiki/Q235", "license": "CC0", "checked": "2026-12-11"},
-    {"id": "wd-q39", "title": "Switzerland (Q39) – Wikidata", "url": "https://www.wikidata.org/wiki/Q39", "license": "CC0", "checked": "2026-12-11"}
+    {"id": "wd-q39", "title": "Switzerland (Q39) – Wikidata", "url": "https://www.wikidata.org/wiki/Q39", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "pbdb", "title": "The Paleobiology Database (PBDB Data Service: tidsskala, släkten och fynd)", "url": "https://paleobiodb.org/data1.2/", "license": "CC0", "checked": "2026-12-11"}
   ]
 }
