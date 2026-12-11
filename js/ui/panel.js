@@ -304,6 +304,27 @@ export function markBrokenImage(img) {
 /** Diskret knapp "Rapportera faktafel" nedtill i faktarutan, bredvid granskningsstatusen. */
 const reportBtn = ({ type, id, label }) => `<button type="button" class="link-btn report-btn" data-report-type="${esc(type)}" data-report-id="${esc(id)}" data-report-label="${esc(label)}" aria-haspopup="dialog" aria-controls="feedback">${esc(ui('detail.report'))}</button>`;
 
+/**
+ * Rapportera faktafel direkt under raden Källor (#3405, U-15): knappen låg längst ned inne i det hopfällda avsnittet och hittades
+ * först efter flera handlingar. Raden står utanför avsnittet och syns därför också när det är hopfällt.
+ */
+const reportRow = html => `<div class="detail-report-row">${html}</div>`;
+
+/**
+ * Ett avsnitt i faktarutan som fälls ut (Källor, Hur vet vi det, Källor och karta) rullas in i bild (#3405, U-15): annars fälls listan ut
+ * under kortets nedre kant och det ser ut som att inget händer. 'nearest' rör inte kortet om avsnittet redan syns.
+ */
+function bindSourceScroll(detail) {
+  // Klicket på rubriken (mus, tryck och tangentbord ger alla ett klick), inte toggle-händelsen: den kommer också när ett kort ritas om med avsnittet öppet
+  detail.addEventListener('click', ev => {
+    const d = ev.target.closest?.('summary')?.parentElement;
+    if (!d?.matches?.('details.detail-about, details.how-know, details.facts-section')) return;
+    requestAnimationFrame(() => {
+      if (d.open) d.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+}
+
 let speechBinding = null;
 
 function stopReadAloud() {
@@ -550,6 +571,7 @@ export class Panel {
     for (const e of events) for (const tag of (isVisibleReview(e.review) ? eventTags(e) : [])) this.tagCounts.set(tag, (this.tagCounts.get(tag) ?? 0) + 1);
     // Bilden i faktarutan som inte laddas (#884): error bubblar inte, så lyssnaren fångar på vägen ned
     detail.addEventListener('error', ev => { if (ev.target?.tagName === 'IMG') markBrokenImage(ev.target); }, true);
+    bindSourceScroll(detail);
     this.onSelect = () => {};
     this.onFilter = () => {};
     this.onSources = () => {};
@@ -1235,11 +1257,13 @@ export class Panel {
     const sourcesAndMap = `${mapNote ? `<aside class="detail-note"><h4>${esc(ui('facts.aboutMap'))}</h4><p>${esc(mapNote)}</p>${empireMapKey}</aside>` : ''}
       ${srcLine(srcs, pending)}
       ${pending ? '' : howWeKnowRow(srcs, f.review, f.note?.kind === 'disagreement', this.howTour?.())}
-      <div class="detail-actions">${reviewRow(f.review, subj)}${this.onReport && report ? reportBtn(report) : ''}</div>`;
+      <div class="detail-actions">${reviewRow(f.review, subj)}${this.onReport && report && !isEmpire ? reportBtn(report) : ''}</div>`;
+    // Ett riks Källor och karta är ett hopfällt avsnitt: Rapportera faktafel står under det, som i händelsekortet (#3405)
+    const reportBelow = isEmpire && this.onReport && report ? reportRow(reportBtn(report)) : '';
     const body = isEmpire ? `
       ${hasOverview ? `<details class="facts-section" open><summary>${esc(ui('facts.overview'))}</summary>${overview}</details>` : ''}
       ${development ? `<details class="facts-section"><summary>${esc(ui('facts.development'))}</summary>${development}</details>` : ''}
-      <details class="facts-section"${hasOverview ? '' : ' open'}><summary>${esc(ui('facts.sourcesMap'))}</summary>${sourcesAndMap}</details>` : `
+      <details class="facts-section"${hasOverview ? '' : ' open'}><summary>${esc(ui('facts.sourcesMap'))}</summary>${sourcesAndMap}</details>${reportBelow}` : `
       ${overview}
       ${origin ? `<p class="war-link">${symbol ? ui('facts.originSymbol', { symbol: symbol.replace('rel-sym-h', 'rel-sym-in') }) : esc(ui('facts.origin'))} <button type="button" class="link-btn" data-goto="${esc(origin.id)}">${esc(t(origin.title))}</button> <span class="meta">${esc(formatEventTime(origin))} · ${esc(t(origin.place))}</span></p>` : ''}
       ${development}
@@ -1421,9 +1445,9 @@ export class Panel {
         <div class="detail-actions">
           ${reviewRow(e.review, 'Händelsen')}
           ${loading ? '' : `<button type="button" class="link-btn" data-citation>${esc(ui('citation.copy'))}</button><span data-citation-status role="status" aria-live="polite"></span>`}
-          ${this.onReport ? reportBtn({ type: 'event', id: e.id, label: t(e.title) }) : ''}
         </div>
-      </details>`;
+      </details>
+      ${this.onReport ? reportRow(reportBtn({ type: 'event', id: e.id, label: t(e.title) })) : ''}`;
     // En källhänvisning [n] i texten pekar på en rad i Om uppgifterna: öppna avsnittet först, så att länken har något att hoppa till
     for (const a of this.detail.querySelectorAll('.evidence-ref a')) a.addEventListener('click', () => { this.detail.querySelector('details.detail-about')?.setAttribute('open', ''); });
     for (const tag of keepOpen) this.detail.querySelector(`details.tag-mark[data-tag="${CSS.escape(tag)}"]`)?.setAttribute('open', '');

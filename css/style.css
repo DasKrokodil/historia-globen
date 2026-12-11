@@ -580,6 +580,12 @@ body {
 /* Räknaren kan få en andra del ("· 1 saknar data här", #1960) och bryter då rad i stället för att tränga ut pilen */
 .layer-sect-title, .layer-sect > summary::after { flex: none; }
 .layer-group:has(.layer-sect) .layer-heading { display: none; }
+/* Vad betyder symbolerna? sist i Lager (#3416): medaljerna är samma små teckningar som i Hjälp (.hm) */
+.layer-symbols-list { list-style: none; margin: 0; padding: 0 6px 8px; }
+.layer-symbols-list li { display: flex; align-items: center; gap: 8px; padding: 4px 0; font: 400 12.5px/1.4 var(--f-body); color: var(--parchment-dim); }
+.layer-symbols-list li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.layer-symbols-list li > .hm + .hm { margin-left: -4px; }
+@media (max-width: 760px) { .layer-symbols-list li { font-size: 12.5px; } }
 .view-custom { grid-column: 1 / -1; align-items: center; cursor: default; border-style: dashed; border-color: var(--brass-deep); color: var(--brass); font-style: italic; }
 .view-custom[hidden] { display: none; }
 .layer-customize {
@@ -856,6 +862,10 @@ body {
 /* Förklaringen står direkt under märket (#786); Rapportera faktafel flyttas efter den */
 .review-explain { flex: 1 0 100%; order: 1; margin: 0; font: 400 12px/1.4 var(--f-body); color: var(--card-dim, var(--parchment-dim)); }
 .detail-actions .report-btn { order: 2; }
+/* Rapportera faktafel under raden Källor, utanför det hopfällda avsnittet (#3405, U-15) */
+.detail-report-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+/* Mobil: tryckytan (::after) får inte flyttas upp över raden Källor ovanför; regeln för alla knappar i faktarutan (#1309) sätter också en transform */
+@media (max-width: 760px) { #detail .detail-report-row .report-btn::after { transform: none; } }
 .review-help {
   flex: 1 0 100%; order: 9; box-sizing: border-box; margin: 2px 0 0; padding: 6px 10px 4px;
   border-left: 2px solid var(--card-accent, var(--brass)); border-radius: 0 6px 6px 0;
@@ -1029,6 +1039,14 @@ body {
 @media (max-width: 760px) { .teacher-card { width: auto; } .teacher-card .panel-x { min-width: 44px; min-height: 44px; } }
 /* Inställningar (#1574): öppnas ur Mer som För lärare och ligger i menylagret; raderna är samma som i Lager */
 .settings-card { z-index: var(--z-meny); width: min(380px, calc(100vw - 32px)); }
+/* Om projektet (#3414): öppnas ur Mer som Inställningar och För lärare; texterna använder lärarkortets rubrik- och textstil */
+.about-card { z-index: var(--z-meny); width: min(400px, calc(100vw - 32px)); }
+.about-card .teacher-text { overflow-wrap: anywhere; }
+.about-card .about-links { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.about-card .about-links a { color: var(--brass); }
+.about-card .about-links a:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+@media (max-width: 760px) { .about-card { width: auto; } .about-card .panel-x { min-width: 44px; min-height: 44px; } }
+.app.lesson .about-support { display: none; } /* Stöd döljs för elever i lektionsläget, som i Mer */
 .quote-card { z-index: var(--z-meny); width: min(400px, calc(100vw - 32px)); }
 .quote-fig { margin: 0; }
 .quote-original { margin: 0 0 8px; font-family: var(--f-display); font-size: 1.12rem; line-height: 1.4; overflow-wrap: anywhere; }
@@ -1344,6 +1362,12 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .tour-row[open] > .tour-pick::after { transform: rotate(-135deg) translateY(-1px); }
 .tour-pick:hover { background: color-mix(in srgb, var(--brass) 14%, transparent); }
 .tour-pick-title { font: 400 17px/1.2 var(--f-display); }
+/* Tur eller lektion (#3417): årskurs och tid under rubriken på den hopfällda raden, och en rad överst som säger vad en lektion är */
+.tour-pick-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tour-pick-lesson { font: 500 11px/1.3 var(--f-mono); letter-spacing: .06em; color: var(--brass); }
+.tour-row[open] .tour-pick-lesson { display: none; } /* samma uppgift står i raden med knapparna när raden är utfälld */
+.tour-lesson-note { margin: 0 0 8px; padding: 0 10px; font: 400 13px/1.4 var(--f-body); color: var(--parchment-dim); }
+@media (max-width: 760px) { .tour-pick-lesson { font-size: 12px; } }
 .tour-pick-meta { margin: 0; padding: 0 10px 4px; font: 400 13px/1.4 var(--f-body); color: var(--parchment-dim); }
 .tour-pick-audience { margin: 0; padding: 0 10px 4px; font: 500 12px/1.35 var(--f-body); color: var(--brass); }
 .tour-row-body { padding-bottom: 4px; }
@@ -3590,6 +3614,12 @@ span.theme-event:hover { background: none; outline: none; }
 .src-about { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; color: var(--parchment-dim); }
 .src-about a { color: var(--brass); }
 .src-about a:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+/* Om projektet överst i Om källorna (#3405, U-13): avsändare, licens och en länk till urvalet före källistan */
+.src-topnote { margin: 0 0 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--night-3); }
+.sheet-body .src-topnote p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--parchment); }
+.sheet-body .src-topnote .src-topnote-links { margin-top: 4px; color: var(--parchment-dim); }
+.src-topnote .link-btn { font-size: 13px; }
+.src-topnote .link-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 
 /* ---------- Träffytor och text i korten och regionvyn, omgång 2 (#1713) ----------
    Mätt i Playwright i 400 × 800 med pekning, 800 × 360 med pekning (bred layout) och 1280 × 800 med mus. Det som var under kravet
