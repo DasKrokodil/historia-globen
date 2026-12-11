@@ -976,6 +976,7 @@
   "tlegend.title": "Zeichen",
   "tlegend.event": "Ereignis",
   "tlegend.funfact": "Wussten Sie?",
+  "tlegend.funfactAt": "Wussten Sie? · {when}",
   "tlegend.route": "Reise",
   "tlegend.seam": "neue Skala",
   "time.rateYears": "{rate} J./s",

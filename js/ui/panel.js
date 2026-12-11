@@ -809,10 +809,12 @@ export class Panel {
       const fine = !!labels?.fine, whole = Math.floor(year);
       return [formatOffset(when, fine ? dist : when === 'past' ? whole - e.end : e.start - whole, fine)];
     };
-    const row = (v, name = '') => { const { e, inside, partial } = v; return `
+    // Kategorin som text (#3409, U-27): färgpricken ensam når inte den som inte ser färgen. Namnet står i knappens namn (skärmläsare) och som liten text först i
+    // metaraden på bred skärm (.cat, css döljer den i smal skärm, där raden är trång)
+    const row = (v, name = '') => { const { e, inside, partial } = v; const cat = CAT[e.category] ? t(CAT[e.category].name) : ''; return `
           <li class="event-item${inside ? '' : ' is-near'}${partial ? ' is-partial' : ''}${e.id === this.selectedId ? ' is-selected' : ''}">
-            <button type="button" class="event-btn" data-id="${esc(e.id)}" aria-label="${esc([...offset(v), `${formatEventTime(e)}, ${t(e.title)}${name ? `, ${regionName(name)}` : ''}`, ...notes(e, partial), reviewLabel(e.review, 'Händelsen')].join(', '))}"${e.id === this.selectedId ? ' aria-current="true"' : ''}>
-              <span class="dot" style="background:${CAT[e.category]?.color}"></span><span class="ttl"${langAttr(e.title)}>${esc(t(e.title))}</span><span class="meta">${esc([...offset(v), formatEventTime(e), t(e.place), ...notes(e, partial)].join(' · '))}</span>
+            <button type="button" class="event-btn" data-id="${esc(e.id)}" aria-label="${esc([...offset(v), `${formatEventTime(e)}, ${t(e.title)}${cat ? `, ${cat}` : ''}${name ? `, ${regionName(name)}` : ''}`, ...notes(e, partial), reviewLabel(e.review, 'Händelsen')].join(', '))}"${e.id === this.selectedId ? ' aria-current="true"' : ''}>
+              <span class="dot" style="background:${CAT[e.category]?.color}"></span><span class="ttl"${langAttr(e.title)}>${esc(t(e.title))}</span><span class="meta">${cat ? `<span class="cat">${esc(cat)} · </span>` : ''}${esc([...offset(v), formatEventTime(e), t(e.place), ...notes(e, partial)].join(' · '))}</span>
             </button>
           </li>`; };
     const present = [...groups].filter(([, vs]) => vs.length);

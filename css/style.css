@@ -730,6 +730,8 @@ body {
   color: var(--parchment-dim);
 }
 .event-item.is-near .ttl { color: var(--parchment-dim); font-weight: 500; }
+/* Kategorin som text (#3409, U-27): först i metaraden på bred skärm, så att den som inte ser färgpricken kan läsa den. I smal skärm är raden trång: där står namnet bara i knappens namn (aria-label). */
+@media (max-width: 760px) { .event-btn .meta .cat { display: none; } }
 .empty-note { padding: 12px 10px; color: var(--parchment-dim); font-size: 13px; line-height: 1.45; }
 
 /* ---------- Samtidigt-panelen i faktarutans stil (#1317, del 3) ----------

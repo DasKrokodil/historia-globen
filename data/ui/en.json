@@ -976,6 +976,7 @@
   "tlegend.title": "Key",
   "tlegend.event": "event",
   "tlegend.funfact": "Did you know?",
+  "tlegend.funfactAt": "Did you know? · {when}",
   "tlegend.route": "journey",
   "tlegend.seam": "new scale",
   "time.rateYears": "{rate} yr/s",
