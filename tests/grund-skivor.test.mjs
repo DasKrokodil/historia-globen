@@ -38,7 +38,7 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ review: 'draft' })] }])), [], 'utkast visas inte');
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ bounds: [15, 55, 12, 57] })] }])), [], 'ogiltig ruta hoppas över');
   assert.deepEqual(groundRows(null), []);
-  // Den riktiga filen har en kartbotten, terrängpiloten (#2703): skivor för Öland, Polen, Egypten, Cypern, Island, Kenya och Taiwan, sedan omgång 1 (#3018) Danmark, Nederländerna, Belgien, Schweiz och Österrike och omgång 2 Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina och Moldavien, omgång 3 Serbien, Irland, Slovakien, Litauen och Kroatien, omgång 4 Bulgarien, Estland, Tjeckien och Ungern, omgång 5 Grekland och Lettland, omgång 7 Rumänien, Belarus, Tyskland, Nigeria och Italien
+  // Den riktiga filen har en kartbotten, terrängpiloten (#2703): skivor för Öland, Polen, Egypten, Cypern, Island, Kenya och Taiwan, sedan omgång 1 (#3018) Danmark, Nederländerna, Belgien, Schweiz och Österrike och omgång 2 Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina och Moldavien, omgång 3 Serbien, Irland, Slovakien, Litauen och Kroatien, omgång 4 Bulgarien, Estland, Tjeckien och Ungern, omgång 5 Grekland och Lettland, omgång 7 Rumänien, Belarus, Tyskland, Nigeria och Italien, omgång 8 Frankrike, Storbritannien, Etiopien, Finland och Ukraina, omgång 9 Sverige och Montenegro
   const real = groundRows(read('data/bildlager.json'));
   assert.deepEqual(real.map(r => r.id), ['terrang']);
   assert.deepEqual(real[0].slices.map(x => x.id), ['terrang-oland', 'terrang-polen', 'terrang-egypten', 'terrang-island', 'terrang-kenya', 'terrang-taiwan', 'terrang-cypern',
@@ -46,7 +46,9 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
     'terrang-nordmakedonien', 'terrang-albanien', 'terrang-slovenien', 'terrang-bosnien-och-hercegovina', 'terrang-moldavien',
     'terrang-serbien', 'terrang-irland', 'terrang-slovakien', 'terrang-litauen', 'terrang-kroatien',
     'terrang-bulgarien', 'terrang-estland', 'terrang-tjeckien', 'terrang-ungern', 'terrang-grekland', 'terrang-lettland',
-    'terrang-rumanien', 'terrang-belarus', 'terrang-tyskland', 'terrang-nigeria', 'terrang-italien']);
+    'terrang-rumanien', 'terrang-belarus', 'terrang-tyskland', 'terrang-nigeria', 'terrang-italien',
+    'terrang-frankrike', 'terrang-storbritannien', 'terrang-etiopien', 'terrang-finland', 'terrang-ukraina',
+    'terrang-sverige', 'terrang-montenegro']);
   for (const x of real[0].slices) {
     const ratio = (x.bounds[2] - x.bounds[0]) / (x.bounds[3] - x.bounds[1]);
     assert.ok(Math.abs(x.width / x.height / ratio - 1) < 0.005, `${x.id}: bildens form följer bounds (lika många bildpunkter per grad i båda led)`);
@@ -58,7 +60,7 @@ test('varje terrängskiva väljs för sin egen plats och täcker hela platsens r
   const { placeBounds } = await import('../js/place-geo.js');
   const places = read('data/platser.json').places;
   const slices = groundRows(read('data/bildlager.json')).find(r => r.id === 'terrang').slices;
-  assert.ok(slices.length >= 33);
+  assert.ok(slices.length >= 40);
   for (const x of slices) {
     const id = x.id.replace(/^terrang-/, '');
     const place = places.find(p => p.id === id);

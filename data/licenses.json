@@ -236,6 +236,7 @@
         "commons-bild-bockstensmannen",
         "commons-bild-bollplanerna-i-el-tajin",
         "commons-bild-borgholms-slott-brinner",
+        "commons-bild-caesars-komet-i-rom",
         "commons-bild-catalhoyuk",
         "commons-bild-chinchorromumier",
         "commons-bild-clonmacnoise-grundas",
@@ -371,6 +372,7 @@
         "commons-bild-vanuatu-blir-sjalvstandigt",
         "commons-bild-vinkallaren-i-areni-1",
         "commons-bild-zagwedynastin",
+        "commons-vapen-tchad",
         "cp-millan-rodrigo-sahel-2014",
         "cp-nowaczyk-2013-elgygytgyn",
         "cramp-2014-mjolk",
@@ -449,6 +451,7 @@
         "commons-bild-sammetsrevolutionen",
         "commons-bild-sibudu-pil-och-bage",
         "commons-bild-tambora-1815",
+        "commons-bild-tjeljabinskmeteoren-2013",
         "commons-bild-tureholmsskatten",
         "commons-bild-u-137-gar-pa-grund",
         "commons-bild-vinter-os-i-innsbruck-1964",
@@ -881,6 +884,7 @@
       "license": "CC BY-SA 2.0 DE",
       "sourceIds": [
         "commons-bild-bohus-fastning-byggs",
+        "commons-bild-ensisheimmeteoriten-1492",
         "commons-bild-person-moder-teresa"
       ]
     },
@@ -936,6 +940,7 @@
         "commons-bild-al-mustansiriya-grundas",
         "commons-bild-aldsta-langa-rakningen-chiapa-de-corzo",
         "commons-bild-alexanders-faltag",
+        "commons-bild-allendemeteoriten-1969",
         "commons-bild-amazigher-befolkar-kanarieoarna",
         "commons-bild-andra-vatikankonciliet",
         "commons-bild-ariane-1-forsta-uppskjutningen",
@@ -1066,6 +1071,7 @@
         "commons-bild-sechin-bajo",
         "commons-bild-sesklo",
         "commons-bild-shwezigonpagoden",
+        "commons-bild-sichote-alin-meteoriten-1947",
         "commons-bild-sigiriya-kassapas-huvudstad",
         "commons-bild-silvret-i-sala",
         "commons-bild-simmarnas-grotta",
@@ -1118,7 +1124,8 @@
         "commons-bild-visby-blir-varldsarv",
         "commons-bild-vulkanutbrottet-pa-thera",
         "commons-bild-xianrendong-keramik",
-        "commons-bild-xitle-begraver-cuicuilco"
+        "commons-bild-xitle-begraver-cuicuilco",
+        "commons-vapen-niger"
       ]
     },
     {
@@ -1187,6 +1194,12 @@
       "license": "CC BY-SA 3.0 eller GFDL",
       "sourceIds": [
         "commons-vapen-kastilien-1400-tal"
+      ]
+    },
+    {
+      "license": "CC BY-SA 3.0 eller public domain (PD-GHAGov)",
+      "sourceIds": [
+        "commons-vapen-ghana"
       ]
     },
     {
@@ -1422,6 +1435,7 @@
         "dewp-landkreis-lindau",
         "dewp-landkreis-wangen",
         "dewp-loewenmensch",
+        "dewp-prohlis",
         "dewp-saargebiet",
         "dewp-wurttemberg-hohenzollern",
         "dewp-zentralrat-sinti-roma",
@@ -1614,6 +1628,7 @@
         "wp-ali-maow-maalin",
         "wp-all-red-line",
         "wp-all-saints-church-wittenberg",
+        "wp-allende-meteorite",
         "wp-allied-control-commission",
         "wp-allied-occupied-austria",
         "wp-allied-occupied-germany",
@@ -2077,6 +2092,7 @@
         "wp-caculo-cabaca",
         "wp-caelius-aurelianus",
         "wp-caesarean-section",
+        "wp-caesars-comet",
         "wp-cagsawa-ruins",
         "wp-caguana",
         "wp-cahokia",
@@ -2187,6 +2203,7 @@
         "wp-chauvet-cave",
         "wp-chavin-de-huantar",
         "wp-cheddar-man",
+        "wp-chelyabinsk-meteor",
         "wp-chen-dynasty",
         "wp-cheng-han",
         "wp-chengdu",
@@ -2529,6 +2546,7 @@
         "wp-eastern-wu",
         "wp-ebola",
         "wp-ecbatana",
+        "wp-eclipse-of-thales",
         "wp-economic-liberalisation-in-india",
         "wp-economy-of-the-han-dynasty",
         "wp-ecuador",
@@ -2673,6 +2691,7 @@
         "wp-enduleni",
         "wp-engis-2",
         "wp-enkapune-ya-muto",
+        "wp-ensisheim-meteorite",
         "wp-equatorial-guinea",
         "wp-eratosthenes",
         "wp-eridu",
@@ -3121,6 +3140,7 @@
         "wp-great-green-wall",
         "wp-great-hungarian-plain",
         "wp-great-hurricane-of-1780",
+        "wp-great-january-comet-1910",
         "wp-great-leap-forward",
         "wp-great-moravia",
         "wp-great-mosque-djenne",
@@ -3301,6 +3321,7 @@
         "wp-history-of-belgium",
         "wp-history-of-bosnia-and-herzegovina",
         "wp-history-of-bulgaria",
+        "wp-history-of-burkina-faso",
         "wp-history-of-cameroon",
         "wp-history-of-chad",
         "wp-history-of-china",
@@ -3338,6 +3359,7 @@
         "wp-history-of-kosovo",
         "wp-history-of-kuwait",
         "wp-history-of-latvia",
+        "wp-history-of-liberia",
         "wp-history-of-lima",
         "wp-history-of-lithuania",
         "wp-history-of-luxembourg",
@@ -3464,6 +3486,7 @@
         "wp-ibn-al-haytham",
         "wp-ibn-battuta",
         "wp-ibn-khaldun",
+        "wp-ibrahim-ibn-muhammad",
         "wp-iceland",
         "wp-icelandic-commonwealth",
         "wp-icelandic-financial-crisis",
@@ -3491,6 +3514,7 @@
         "wp-independence-day-ghana",
         "wp-independence-day-india",
         "wp-independence-i-culture",
+        "wp-independence-missouri",
         "wp-independence-of-brazil",
         "wp-india",
         "wp-india-pakistan-war-1971",
@@ -3612,6 +3636,7 @@
         "wp-jintian-uprising",
         "wp-jinzhou",
         "wp-joao-i-portugal",
+        "wp-johann-georg-palitzsch",
         "wp-johann-sebastian-bach",
         "wp-john-calvin",
         "wp-john-hawkins",
@@ -3716,6 +3741,7 @@
         "wp-kennewick-man",
         "wp-kenya",
         "wp-kepaniwai",
+        "wp-keplers-supernova",
         "wp-kerma-culture",
         "wp-kernave",
         "wp-khadga-dynasty",
@@ -3814,6 +3840,7 @@
         "wp-kit-carson-colorado",
         "wp-kitasato-shibasaburo",
         "wp-kition",
+        "wp-kizilirmak-river",
         "wp-klaipeda-region",
         "wp-klaipeda-revolt",
         "wp-knossos",
@@ -3994,6 +4021,7 @@
         "wp-leith-links",
         "wp-lendbreen",
         "wp-lenggong",
+        "wp-leonids",
         "wp-lepenski-vir",
         "wp-lesotho",
         "wp-let-them-eat-cake",
@@ -4008,6 +4036,7 @@
         "wp-liber-abaci",
         "wp-liberation-of-kherson",
         "wp-liberation-of-kuwait",
+        "wp-liberia",
         "wp-liberian-declaration-of-independence",
         "wp-library-of-alexandria",
         "wp-library-of-ashurbanipal",
@@ -4184,6 +4213,7 @@
         "wp-meankieli",
         "wp-medellin-1968",
         "wp-median-kingdom",
+        "wp-medina",
         "wp-medracen",
         "wp-meerkat",
         "wp-meerut",
@@ -4309,6 +4339,7 @@
         "wp-mughal-empire",
         "wp-muhammad-ahmad",
         "wp-muhammad-ali-of-egypt",
+        "wp-muhammads-eclipse",
         "wp-mujibnagar",
         "wp-mulavarman",
         "wp-mulifanua",
@@ -4438,6 +4469,7 @@
         "wp-nobel-prize",
         "wp-noche-triste",
         "wp-nogai-horde",
+        "wp-nogata-meteorite",
         "wp-nok-culture",
         "wp-nordlingen-1634",
         "wp-norfolk-island",
@@ -4882,6 +4914,7 @@
         "wp-romani-people-in-slovakia",
         "wp-romania",
         "wp-romansh",
+        "wp-rome",
         "wp-romulus-augustulus",
         "wp-ronald-ross",
         "wp-rongelap",
@@ -5147,6 +5180,7 @@
         "wp-sikh-confederacy",
         "wp-sikh-empire",
         "wp-sikhism",
+        "wp-sikhote-alin-meteorite",
         "wp-silbo-gomero",
         "wp-silchar",
         "wp-silk-road",
@@ -5195,6 +5229,7 @@
         "wp-sn-185",
         "wp-snowy-mountains-scheme",
         "wp-sobibor",
+        "wp-sobral",
         "wp-social-security-act",
         "wp-society-islands",
         "wp-socrates",
@@ -5204,8 +5239,10 @@
         "wp-sofia-university",
         "wp-sohag",
         "wp-sokoto-caliphate",
+        "wp-solar-eclipse-1715",
         "wp-solar-eclipse-1806",
         "wp-solar-eclipse-1868",
+        "wp-solar-eclipse-1879",
         "wp-solar-eclipse-1882",
         "wp-solar-eclipse-1919",
         "wp-solidarity-trade-union",
@@ -5881,6 +5918,7 @@
         "wp-unga-es-11-1",
         "wp-unified-silla",
         "wp-union-buildings",
+        "wp-union-observatory",
         "wp-union-of-brittany-and-france",
         "wp-union-of-lublin",
         "wp-union-of-utrecht",
@@ -6068,6 +6106,7 @@
         "wp-william-rowan-hamilton",
         "wp-willibrord",
         "wp-windover",
+        "wp-winter-count",
         "wp-winter-palace",
         "wp-wittstock",
         "wp-wittstock-battle",
@@ -6175,6 +6214,12 @@
         "wp-zuiderzee",
         "wp-zulu-kingdom",
         "wp-zvejnieki-burial-ground"
+      ]
+    },
+    {
+      "license": "CC BY-SA 4.0 eller public domain (PD-Mauritania)",
+      "sourceIds": [
+        "commons-vapen-mauretanien"
       ]
     },
     {
@@ -7457,6 +7502,7 @@
     {
       "license": "Chandra hävdar ingen upphovsrätt för eget material (NASA/CXC/SAO)",
       "sourceIds": [
+        "chandra-kepler",
         "chandra-sn-1006",
         "chandra-tycho"
       ]
@@ -7590,7 +7636,11 @@
     {
       "license": "Inte upphovsrättsskyddat (NASA/JPL, NASA:s riktlinjer för media)",
       "sourceIds": [
-        "jpl-sbdb-c1577-v1"
+        "jpl-fireball-2013",
+        "jpl-sbdb-1p-halley",
+        "jpl-sbdb-c-43-k1",
+        "jpl-sbdb-c1577-v1",
+        "jpl-sbdb-c1910-a1"
       ]
     },
     {
@@ -7907,6 +7957,7 @@
         "commons-bild-forbundsbrevet-1291",
         "commons-bild-forbundsrepubliken-bildas",
         "commons-bild-fordraget-i-saint-clair-sur-epte",
+        "commons-bild-formorkelsen-i-sobral-1919",
         "commons-bild-forsta-asiatiska-spelen-1951",
         "commons-bild-forsta-flottan-sydney",
         "commons-bild-forsta-hjarttransplantationen",
@@ -7956,6 +8007,7 @@
         "commons-bild-guldrushen-i-victoria",
         "commons-bild-gulfkriget",
         "commons-bild-haitis-sjalvstandighet",
+        "commons-bild-halleys-solformorkelse-1715",
         "commons-bild-hallristningarna-i-tanum",
         "commons-bild-hanaoka-narkos-1804",
         "commons-bild-hangul-skapas",
@@ -8013,6 +8065,7 @@
         "commons-bild-kartoffelbefehl-1756",
         "commons-bild-kauai-underkastar-sig",
         "commons-bild-keelingkurvan",
+        "commons-bild-kepler-foljer-nya-stjarnan-1604",
         "commons-bild-khorramshahr-aterorovras-1982",
         "commons-bild-kievrus-kristnas",
         "commons-bild-kingitanga-forsta-maorikungen",
@@ -8369,6 +8422,7 @@
         "commons-bild-smittkoppor-utrotas",
         "commons-bild-social-security-act-1935",
         "commons-bild-sokotokalifatet-grundas",
+        "commons-bild-solformorkelsen-nar-ibrahim-dog-632",
         "commons-bild-southern-cross-over-stilla-havet-1928",
         "commons-bild-spanska-erovringen-av-inkariket",
         "commons-bild-spanska-inbordeskriget",
@@ -8377,6 +8431,7 @@
         "commons-bild-stockholmskonferensen-1972",
         "commons-bild-stora-barriarrevets-marinpark",
         "commons-bild-stora-chicagobranden-1871",
+        "commons-bild-stora-januarikometen-1910",
         "commons-bild-stora-kometen-1577-i-istanbul",
         "commons-bild-stora-nordiska-kriget",
         "commons-bild-stora-orkanen-1780",
@@ -8723,6 +8778,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Cameroon)",
+      "sourceIds": [
+        "commons-vapen-kamerun"
+      ]
+    },
+    {
       "license": "Public domain (PD-Cameroon, PD-shape); filens kod är dessutom CC BY-SA 4.0",
       "sourceIds": [
         "commons-flagga-kamerun"
@@ -9045,6 +9106,12 @@
       "license": "Public domain (PD-Saudi Arabia, PD-US-no notice, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-saudi-arabia"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Senegal)",
+      "sourceIds": [
+        "commons-vapen-senegal"
       ]
     },
     {
