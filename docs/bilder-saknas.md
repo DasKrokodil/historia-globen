@@ -711,7 +711,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 |---|---|
 | `bonnevillefloden` | 2026-11-26: Händelsen saknades i den automatiska listan; ingen egen sökning hann göras. |
 | `monte-verde` | 2026-11-26: Enda kandidaten (Monte Verde 3.JPG, CC BY-SA 3.0) visar enligt filsidan "ett nationalmonument i Chile" men bilden är en park med en vattenspegel utan synliga lämningar; kopplingen till boplatsen är oklar och bilden används inte. |
-| `clovis-kulturen` | 2026-11-26: Enda kandidaten (Clovis spear point, British Museum, CC BY-SA 4.0) flaggades av verktyget (ingen igenkänd licensmall på filsidan); används inte. |
 | `havet-bryter-igenom-vid-berings-sund` | 2026-11-26: Kandidaterna är kartor och en satellitbild med licensen CC BY-SA 3.0 IGO (inte en tillåten licens); används inte. |
 | `pumpan-tams-i-guila-naquitz` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `lapa-do-santo-begravningar` | 2026-11-26: Enda kandidaten visar en utgrävd begravning med skelett (mänskliga kvarlevor); bilder av kvarlevor avstås. |
@@ -1567,11 +1566,10 @@ Tio av arton händelser fick en bild (`eichmannrattegangen-1961`, `rahima-banu-s
 | `aktenskap-for-par-av-samma-kon` | Båda kandidaterna är från Pride i London 2016, alltså fel plats. |
 ## Amerika förhistoria, omgång 1 av 3 (#3088, 2026-12-11)
 
-Kandidaterna hämtades hemifrån (`inkommande/kandidater-amerika`; samma filer finns i `inkommande/kandidater-nya-satt`). Sju av arton händelser fick bild. De här elva lämnades:
+Kandidaterna hämtades hemifrån (`inkommande/kandidater-amerika`; samma filer finns i `inkommande/kandidater-nya-satt`). Sju av arton händelser fick bild; `clovis-kulturen` fick sin bild efteråt, när verktyget rättats (#3262). De här tio lämnades:
 
 | Händelse (id) | Varför ingen bild |
 |---|---|
-| `clovis-kulturen` | Fotot av en Clovisspets på British Museum (Mike Peel) är bra, och filsidan anger CC BY-SA 4.0 i mallen `self`, men verktyget känner inte igen licensen när mallen har en inbäddad mall (attributionsraden), så licensen flaggades. En människa kan godkänna den (filsidan: CC BY-SA 4.0). |
 | `lapa-do-santo-begravningar` | Licensen är museets egen mall `{{MAE-license}}` (CC BY-SA 4.0 enligt mallen), som verktyget inte känner igen. Bilden är en figur ur en vetenskaplig artikel (flygfoto och skelettet efter ett femårigt barn); vi avstår hellre tills en människa har bedömt den. |
 | `kopparkulturen-vid-stora-sjoarna` | Enda kandidaten är ett kopparstick från cirka 1685 av lustparken i Enghien nära Bryssel, fel motiv. |
 | `chinchorro-tatuering` | Den ena kandidaten (ett nutida foto av en rappare) gick inte att hämta och är fel motiv; den andra är en sida om Haidakonst ur en amerikansk rapport från 1888, inte Chinchorrokulturen. |
