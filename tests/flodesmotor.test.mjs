@@ -1,0 +1,160 @@
+// Flödesmotorn (#399, beslut 2026-12-11): antalet prickar kommer ur datan (etappens flow och vägens flowUnit), flödet är av tills det
+// slås på, registret ritar bara lager som anmäler drawFlow, och provdatan ligger utanför data/ och är märkt. Webbläsarkontrollen
+// "flödesprovet (#399)" i tests/webblasare.mjs provar ritningen på klotet och i Platt vy, paus och minskad rörelse.
+// node --test tests/flodesmotor.test.mjs
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync, readdirSync } from 'node:fs';
+import { register } from 'node:module';
+import { LayerRegistry, FADE } from '../js/layers/registry.js';
+import { flowProvOn, createFlow, FLOW_PROV_URL } from '../js/controllers/flow.js';
+
+// Linjelagret importerar moduler som hämtar three.js från en adress; här byts den mot en tom modul (ingenting ritas)
+register('data:text/javascript,' + encodeURIComponent(`
+  export async function resolve(specifier, context, next) {
+    if (specifier.startsWith('https://')) return { url: 'data:text/javascript,export default {}', shortCircuit: true };
+    return next(specifier, context);
+  }
+`));
+const { LinesLayer } = await import('../js/layers/lines.js');
+
+const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
+
+// Syntetiska värden, bara för provet: en handelsväg med två perioder, den andra med ett spann
+const route = (flow, flowUnit = 1000) => ({
+  id: 'prov-vag', kind: 'trade', category: 'ekonomi', review: 'source-checked', title: { sv: 'Prov' }, flowUnit,
+  legs: [{ from: 1700, to: 1800, path: [[0, 0], [-40, 10]], flow }],
+});
+const PERIODS = [{ from: 1700, to: 1750, people: 500000 }, { from: 1751, to: 1800, people: [200000, 400000] }];
+
+/** En ritsyta som räknar anropen och sparar rektanglarnas mitt. */
+function fakeCtx() {
+  const rects = [];
+  return {
+    rects, fills: 0, globalAlpha: 1, fillStyle: '',
+    save() {}, restore() {}, beginPath() {},
+    rect(x, y, w, h) { rects.push([x + w / 2, y + h / 2]); },
+    fill() { this.fills++; },
+  };
+}
+
+test('flödet är av tills det slås på', () => {
+  const l = new LinesLayer([route(PERIODS)]);
+  l.update({ year: 1720 });
+  assert.equal(l.flowCount(), 0);
+  assert.deepEqual(l.flowLegend(), {});
+  assert.equal(l.drawFlow(fakeCtx(), 1024, 512, 0), 0);
+});
+
+test('antalet prickar är periodens människor delat med flowUnit, och spannets lägsta värde', () => {
+  const l = new LinesLayer([route(PERIODS)]);
+  l.flowOn = true;
+  l.update({ year: 1720 });
+  assert.equal(l.flowCount(), 500);
+  assert.deepEqual(l.flowLegend(), { flow: { units: [1000], prov: false } });
+  l.update({ year: 1760 });
+  assert.equal(l.flowCount(), 200, 'ett spann ger det lägsta värdet, aldrig mer än källorna säger säkert');
+  l.update({ year: 1650 });
+  assert.equal(l.flowCount(), 0, 'vägen syns inte före etappen');
+  l.enabled = false;
+  l.update({ year: 1720 });
+  assert.equal(l.flowCount(), 0, 'avslaget lager har inget flöde');
+});
+
+test('utan flowUnit eller utan flow blir det inga prickar', () => {
+  for (const r of [route(PERIODS, null), route(undefined)]) {
+    const l = new LinesLayer([r]);
+    l.flowOn = true;
+    l.update({ year: 1720 });
+    assert.equal(l.flowCount(), 0);
+  }
+});
+
+test('drawFlow ritar varje prick två gånger (kant och prick) i två fill, och rör prickarna bara när klockan går', () => {
+  const l = new LinesLayer([route(PERIODS)]);
+  l.flowOn = true;
+  l.update({ year: 1720 });
+  const a = fakeCtx(), b = fakeCtx(), c = fakeCtx();
+  assert.equal(l.drawFlow(a, 1024, 512, 0), 500);
+  assert.equal(a.rects.length, 1000);
+  assert.equal(a.fills, 2);
+  l.drawFlow(b, 1024, 512, 0);
+  assert.deepEqual(a.rects, b.rects, 'samma klocka, samma platser');
+  l.drawFlow(c, 1024, 512, 1.5);
+  assert.notDeepEqual(a.rects, c.rects, 'klockan flyttar prickarna');
+  for (const [x, y] of a.rects) {
+    assert.ok(x > -10 && x < 1034 && y > -10 && y < 522, `pricken ${x},${y} ligger på bilden`);
+  }
+  // Etappen går från 0° till 40° väst: prickarna ligger mellan longitud -40 och 0 (plus spridningen åt sidan)
+  for (const [x] of a.rects) assert.ok(x > 395 && x < 516, `pricken x=${x} ligger längs etappen`);
+});
+
+test('provdatan läggs ovanpå vägarna utan att ändra dem, med etappens index som nyckel', () => {
+  const r = route(undefined, null);
+  const l = new LinesLayer([r]);
+  l.flowOn = true;
+  l.setFlowOverlay({ provdata: true, perParticle: 500, routes: { 'prov-vag': { 0: [{ from: 1700, to: 1800, people: 100000 }] } } });
+  l.update({ year: 1720 });
+  assert.equal(l.flowCount(), 200);
+  assert.deepEqual(l.flowLegend(), { flow: { units: [500], prov: true } });
+  assert.equal(r.legs[0].flow, undefined, 'vägens data är orörd');
+});
+
+test('registret ritar bara lager med drawFlow och flowing, i z-ordning, och dämpar ett dämpat lager', () => {
+  const reg = new LayerRegistry();
+  const calls = [];
+  reg.add({ id: 'utan', z: 1, drawOverlay() {} });
+  reg.add({ id: 'b', z: 20, flowing: () => true, drawFlow: (ctx, W, H, t) => { calls.push(['b', ctx.globalAlpha, t]); return 3; } });
+  reg.add({ id: 'a', z: 10, flowing: () => true, drawFlow: (ctx) => { calls.push(['a', ctx.globalAlpha]); return 2; } });
+  reg.add({ id: 'stilla', z: 5, flowing: () => false, drawFlow: () => { calls.push(['stilla']); return 9; } });
+  assert.equal(reg.flowing(), true);
+  const ctx = { globalAlpha: 1, save() { this._a = this.globalAlpha; }, restore() { this.globalAlpha = this._a; } };
+  const n = reg.drawFlow(ctx, 1024, 512, { faded: new Set(['b']) }, 2.5);
+  assert.equal(n, 5);
+  assert.deepEqual(calls, [['a', 1], ['b', FADE, 2.5]]);
+  const tom = new LayerRegistry();
+  tom.add({ id: 'x', drawOverlay() {} });
+  assert.equal(tom.flowing(), false);
+  assert.equal(tom.animating(), false, 'flödet gör inte att lagerbilden ritas om varje bildruta');
+});
+
+test('provläget slås bara på med ?flodesprov=1, och utan det skapas ingenting', () => {
+  assert.equal(flowProvOn('?flodesprov=1'), true);
+  assert.equal(flowProvOn(''), false);
+  assert.equal(flowProvOn('?flodesprov=0'), false);
+  assert.equal(flowProvOn('?flow=1000'), false);
+  const app = new Proxy({}, { get: () => { throw new Error('createFlow rörde appen utan provparametern'); } });
+  assert.equal(createFlow(app, { search: '' }), null);
+});
+
+test('provdatan ligger utanför data/, är märkt som provdata och pekar på slavhandelns etapper', () => {
+  assert.ok(!FLOW_PROV_URL.startsWith('data/'), 'provdatan får inte ligga i data/');
+  const prov = read(FLOW_PROV_URL);
+  assert.equal(prov.provdata, true);
+  assert.match(prov.note, /PROVDATA/);
+  assert.ok(prov.perParticle > 0);
+  const routes = new Map(read('data/routes/slavhandeln.json').routes.map(r => [r.id, r]));
+  for (const [id, legs] of Object.entries(prov.routes)) {
+    assert.ok(routes.has(id), `vägen ${id} finns`);
+    for (const i of Object.keys(legs)) assert.ok(routes.get(id).legs[Number(i)], `${id} har etappen ${i}`);
+  }
+});
+
+test('flöde i data/routes/ har källor för varje period och en flowUnit (inga siffror utan källa)', () => {
+  const sources = new Set(read('data/sources.json').sources?.map(s => s.id) ?? read('data/sources.json').map(s => s.id));
+  for (const f of readdirSync(new URL('../data/routes/', import.meta.url)).filter(n => n.endsWith('.json') && n !== 'index.json')) {
+    for (const r of read(`data/routes/${f}`).routes) {
+      const flows = r.legs.filter(l => l.flow);
+      if (!flows.length) continue;
+      assert.ok(r.flowUnit > 0, `${r.id}: flow kräver flowUnit`);
+      for (const l of flows) for (const p of l.flow) {
+        assert.ok(Number.isFinite(p.from) && Number.isFinite(p.to) && p.from <= p.to, `${r.id}: perioden har from och to`);
+        const okPeople = Number.isInteger(p.people) ? p.people >= 0
+          : Array.isArray(p.people) && p.people.length === 2 && p.people.every(n => Number.isInteger(n) && n >= 0) && p.people[0] <= p.people[1];
+        assert.ok(okPeople, `${r.id}: people är ett heltal eller ett spann [lägst, högst]`);
+        assert.ok(p.sources?.length, `${r.id}: varje period i flow har källor`);
+        for (const s of p.sources) assert.ok(sources.has(s), `${r.id}: källan ${s} finns i sources.json`);
+      }
+    }
+  }
+});

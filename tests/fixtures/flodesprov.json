@@ -1,0 +1,18 @@
+{
+  "schema": "historia-globen/flodesprov@1",
+  "provdata": true,
+  "note": "PROVDATA, INTE HISTORISKA SIFFROR. Syntetiska värden för att prova flödesmotorn (#399): alla etapper har samma runda tal under hela vägens tid. De säger ingenting om hur många människor som fördes längs vägarna. Läses bara i provläget ?flodesprov=1 (js/controllers/flow.js) och publiceras inte (tests/ kopieras inte till dist/). Riktiga siffror kräver öppnade källor med tillåten licens och historikerns godkännande; se docs/flodesmotor.md.",
+  "perParticle": 1000,
+  "routes": {
+    "slavhandel-triangeln": {
+      "1": [{ "from": 1525, "to": 1867, "people": 500000 }]
+    },
+    "slavhandel-angola-brasilien": {
+      "0": [{ "from": 1540, "to": 1850, "people": 500000 }],
+      "1": [{ "from": 1540, "to": 1850, "people": 500000 }]
+    },
+    "slavhandel-indiska-oceanen": {
+      "0": [{ "from": 850, "to": 1873, "people": 500000 }]
+    }
+  }
+}

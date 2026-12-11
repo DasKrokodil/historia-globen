@@ -2,6 +2,9 @@
 // som sedan läggs på klotet. Samma bilder visas i Platt vy (ui/flatmap.js) och kan skickas till en fysisk glob.
 //   baseCanvas    – grundkartan (hav, gradnät, land), ritas en gång
 //   overlayCanvas – lagrens bild, ritas om när året ändras
+//   flowCanvas    – flödesbilden (#399, beslut 2026-12-11): en liten genomskinlig bild för animerade flöden, 1024 × 512
+//                   (högst 2048 × 1024), som ensam ritas om och laddas upp medan flödet rör sig. Skapas bara när ett flöde
+//                   slås på (enableFlow); annars finns varken bilden eller sfären
 // Klickbara markörer och bågar ligger som 3D-objekt ovanpå.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { GlobeDetail } from './globe-detail.js';
@@ -22,6 +25,9 @@ const MAX_TILT_REGION = 85 * Math.PI / 180;
 /** Regionvyns zoom (#1644): så här mycket ut och in från ramen. */
 const REGION_ZOOM = [0.4, 3];
 const MOBILE_GLOBE_TEXTURE = 2048;
+/** Flödesbildens bredd (#399): 1024 × 512 som standard, högst 2048 × 1024 (beslutet 2026-12-11). */
+export const FLOW_TEXTURE = 1024;
+export const FLOW_TEXTURE_MAX = 2048;
 
 /** Latitud/longitud till punkt på klotet, i samma system som klotets bildkoordinater. */
 export function latLonToVec3(lat, lon, r = R) {
@@ -182,6 +188,49 @@ export class Globe {
     return ctx;
   }
   commitOverlay() { this.overlayTex.needsUpdate = true; this.invalidate(); }
+
+  // ---------- Flödesbilden (#399) ----------
+  /**
+   * Skapar flödesbilden och en egen genomskinlig sfär strax utanför lagerbildens (och det skarpa utsnittets), så att flödet syns
+   * ovanpå lagren. width = bildens bredd (höjden är hälften), mellan 256 och FLOW_TEXTURE_MAX. Bilden laddas upp utan mipmaps:
+   * den byts varje bildruta medan flödet rör sig, och mipmaps skulle göra varje uppladdning dyrare. Görs bara en gång.
+   */
+  enableFlow(width = FLOW_TEXTURE) {
+    if (this.flowCanvas) return this.flowCanvas;
+    const w = Math.max(256, Math.min(FLOW_TEXTURE_MAX, 2 * Math.round((Number(width) || FLOW_TEXTURE) / 2)));
+    this.flowCanvas = document.createElement('canvas');
+    this.flowCanvas.width = w; this.flowCanvas.height = w / 2;
+    this.flowTex = new THREE.CanvasTexture(this.flowCanvas);
+    this.flowTex.colorSpace = THREE.SRGBColorSpace;
+    this.flowTex.generateMipmaps = false;
+    this.flowTex.minFilter = THREE.LinearFilter;
+    this.flowMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(R * 1.0035, 128, 64),
+      new THREE.MeshBasicMaterial({ map: this.flowTex, transparent: true, depthWrite: false }),
+    );
+    this.flowMesh.renderOrder = 1; // efter lagerbilden och det skarpa utsnittet
+    this.flowMesh.visible = false;
+    this.group.add(this.flowMesh);
+    return this.flowCanvas;
+  }
+
+  /** Flödesbildens rityta, tömd. */
+  flowContext() {
+    const ctx = this.flowCanvas.getContext('2d');
+    ctx.clearRect(0, 0, this.flowCanvas.width, this.flowCanvas.height);
+    return ctx;
+  }
+
+  /**
+   * Lägger den nyritade flödesbilden på klotet. on = falskt när inget flöde ritades: sfären döljs då och inget laddas upp. Medan
+   * Platt vy är öppen ritas klotet inte om för flödets skull (det syns inte); bilden laddas upp nästa gång klotet ritas.
+   */
+  commitFlow(on) {
+    if (!this.flowMesh) return;
+    if (on) this.flowTex.needsUpdate = true;
+    if ((on || this.flowMesh.visible) && !this._flatView) this.invalidate();
+    this.flowMesh.visible = !!on;
+  }
   /** Ritar ett lager dämpat på lagerbilden (#235): först på en egen bild i samma storlek, som sedan
    *  läggs på med genomskinlighet alpha. Lagren sätter själva globalAlpha, så det går inte att dämpa direkt. */
   drawFaded(draw, alpha) {
