@@ -1672,3 +1672,18 @@ Tio av tjugo händelser fick en bild (`wiens-universitet-grundas`, `slaget-vid-a
 | `gavle-far-stadsprivilegier` | Bara ett nutida foto av rådhuset från 1784–1790, som inte säger något om privilegierna 1446. |
 | `basels-universitet-grundas` | Nutida foto vars licens är Commons egen Attribution-mall, som inte finns bland de tillåtna licenserna. |
 | `venedig-tar-over-cypern` | Bara en karta ur en bok från 1893. |
+
+
+
+## Europa 122–796, nya kandidater (#3122, 2026-12-11)
+
+Fjorton av tjugo händelser fick en bild (`hadrianus-mur`, `marcus-aurelius-i-carnuntum`, `romersk-inskription-i-trencin`, `anundshog`, `musmosaiken-i-vichten`, `bjorkebaten`, `tureholmsskatten`, `nekropolen-i-sopianae`, `fornborgen-pa-rogstaklippen`, `storhogarna-i-hogom`, `klodvig-dops-i-reims`, `clonmacnoise-grundas`, `bjorketorpsstenen`, `klostret-i-echternach`). Kandidaterna hämtades hemifrån (grenarna `inkommande/nya-europa-5` och `inkommande/nya-europa-6`; `inkommande/kandidater-nya-satt` hade inga andra filer för de här händelserna), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sex nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `judarna-i-koln-321` | Enda kandidaten är stadsvapen från Nottingham och Essex i England, fel motiv. |
+| `avarerna-i-karpaterbackenet` | Bara två moderna kartor (en rysk karta från 2007 och uppslag ur en historisk atlas från 1976, vars upphovsrätt dessutom är oklar). |
+| `augustinus-mission-till-kent` | Enda kandidaten är ett porträtt av drottning Henrietta Maria, fel motiv. |
+| `handelsplatsen-dorestad` | Enda kandidaten är en modern karta över Frisland år 716. |
+| `bonifatius-dodas-vid-dokkum` | Enda kandidaten är en gravyr av Cornelis Bloemaert med Bonifatius som stående helgon, varken samtida eller en bild av händelsen. |
+| `pfalzkapellet-i-aachen` | Fotot av domen i Aachen har licensen CC BY-SA 3.0 i en mall med eget krav på attribution som verktyget inte kände igen; enligt rutinen avstår vi hellre än godkänner en licensmall för hand. |
