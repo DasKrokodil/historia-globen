@@ -258,6 +258,7 @@
         "commons-bild-terrakottaarmen",
         "commons-bild-tjurhoppning-pa-knossos",
         "commons-bild-todai-ji-stora-buddha-752",
+        "commons-bild-uluru-uttalandet-fran-hjartat-2017",
         "commons-bild-vattenkvarnarna-i-barbegal",
         "commons-bild-yellowstone-nationalpark"
       ]
@@ -741,6 +742,7 @@
         "commons-bild-bronsgjutare-i-ban-chiang",
         "commons-bild-caral",
         "commons-bild-copans-kungaatt-grundas",
+        "commons-bild-ensamme-george-dor-2012",
         "commons-bild-folkrepubliken-kina-utropas",
         "commons-bild-forsta-missionen-rangihoua",
         "commons-bild-fotbolls-vm-2010",
@@ -774,6 +776,7 @@
         "commons-bild-rotoitiutbrottet",
         "commons-bild-samoa-blir-sjalvstandigt",
         "commons-bild-senegambiska-stencirklar",
+        "commons-bild-sipan-graven-upptacks-1987",
         "commons-bild-slaget-vid-eurymedon",
         "commons-bild-slaget-vid-maipu",
         "commons-bild-star-wars",
@@ -976,6 +979,12 @@
       ]
     },
     {
+      "license": "CC BY-SA 3.0 FR",
+      "sourceIds": [
+        "commons-bild-sahelanthropus-hittas-i-tchad"
+      ]
+    },
+    {
       "license": "CC BY-SA 3.0 IGO",
       "sourceIds": [
         "commons-bild-kratersjon-i-trou-au-natron",
@@ -1135,6 +1144,7 @@
         "commons-bild-san-agustins-statyer",
         "commons-bild-schamanens-grav-i-hilazon-tachtit",
         "commons-bild-shahr-e-sukhteh-vaxer-fram",
+        "commons-bild-shembe-grundar-nazaretkyrkan-1913",
         "commons-bild-skeletten-i-roopkund",
         "commons-bild-slaget-vid-salamis",
         "commons-bild-soltemplet-i-konark",
@@ -1149,6 +1159,8 @@
         "commons-bild-teotihuacan",
         "commons-bild-teotihuacan-solpyramiden",
         "commons-bild-tikal-vaxer-fram",
+        "commons-bild-torkan-i-kalifornien-2011",
+        "commons-bild-torkan-i-vastra-kapprovinsen-2015",
         "commons-bild-tughlaqabad-fortet-byggs",
         "commons-bild-tutankhamons-grav-hittas",
         "commons-bild-tygerna-i-tjortovy-vorota",
@@ -1457,6 +1469,7 @@
         "wp-arnekhamani",
         "wp-arpad-stripes",
         "wp-arpanet",
+        "wp-arquebus",
         "wp-arrest-of-prince-diponegoro",
         "wp-arsaces-i",
         "wp-arslantepe",
@@ -2415,6 +2428,7 @@
         "wp-fedchenko-glacier",
         "wp-federal-charter-1291",
         "wp-federal-hall",
+        "wp-federal-league",
         "wp-federation-of-australia",
         "wp-fertile-crescent",
         "wp-fespaco",
@@ -2680,6 +2694,7 @@
         "wp-ganzhou-uyghur-kingdom",
         "wp-gao-saney",
         "wp-garamantes",
+        "wp-garcilaso",
         "wp-gardar-greenland",
         "wp-garima-gospels",
         "wp-garrison-savannah",
@@ -3064,6 +3079,7 @@
         "wp-huaricanga",
         "wp-huarochiri-manuscript",
         "wp-huarochiri-province",
+        "wp-huayna-capac",
         "wp-huayuankou",
         "wp-huazhou-district",
         "wp-hubbles-law",
@@ -4664,6 +4680,7 @@
         "wp-sigeberht-east-anglia",
         "wp-sigiriya",
         "wp-sigmund-freud",
+        "wp-sikh-confederacy",
         "wp-sikh-empire",
         "wp-sikhism",
         "wp-silbo-gomero",
@@ -5219,6 +5236,7 @@
         "wp-tirana-railway-station",
         "wp-titanic",
         "wp-titelberg",
+        "wp-titu-cusi",
         "wp-tiwanaku",
         "wp-tiwi-islands",
         "wp-tlacopan",
@@ -5684,6 +5702,7 @@
         "wd-altai-flood",
         "wd-alvastra-palbyggnad",
         "wd-amal",
+        "wd-amritsar",
         "wd-ancestral-puebloans",
         "wd-anderaccha",
         "wd-angara",
@@ -5811,6 +5830,7 @@
         "wd-falu-koppargruva",
         "wd-falun-och-kopparbergslagen",
         "wd-farjestaden",
+        "wd-federal-league",
         "wd-federal-republic-of-central-america",
         "wd-federal-republic-of-yugoslavia",
         "wd-fifteenth-dynasty",
@@ -6449,6 +6469,7 @@
         "wd-shunga-empire",
         "wd-sigurdsristningen",
         "wd-sikatji-aljan",
+        "wd-sikh-confederacy",
         "wd-silla",
         "wd-sindorskoje",
         "wd-singapore-cricket-club",
@@ -7022,6 +7043,7 @@
         "commons-bild-caesar-mordas",
         "commons-bild-cahokia",
         "commons-bild-cai-lun-papper",
+        "commons-bild-carlisle-indian-industrial-school-1879",
         "commons-bild-carranza-dodas-1920",
         "commons-bild-celsius-temperaturskala",
         "commons-bild-cervantes-dor",
@@ -7038,6 +7060,7 @@
         "commons-bild-curie-polonium-radium",
         "commons-bild-d-dagen",
         "commons-bild-darwin-fods",
+        "commons-bild-dawes-act-1887",
         "commons-bild-defenestrationen-1618",
         "commons-bild-den-sista-pungvargen-dor",
         "commons-bild-diamantsutran-trycks",
@@ -7045,6 +7068,7 @@
         "commons-bild-dodahavsrullarna",
         "commons-bild-dresdenkodexen",
         "commons-bild-dronten-sista-gangen",
+        "commons-bild-duff-nar-tahiti-1797",
         "commons-bild-dunmores-proklamation",
         "commons-bild-dust-bowl",
         "commons-bild-ebola-upptacks-i-yambuku",
@@ -7054,6 +7078,7 @@
         "commons-bild-eterdagen-1846",
         "commons-bild-etiopisk-adalska-kriget",
         "commons-bild-explorer-1",
+        "commons-bild-faras-katedralens-malningar",
         "commons-bild-faxians-pilgrimsresa",
         "commons-bild-fibonaccis-liber-abaci",
         "commons-bild-florentinerkodexen-blir-klar-1569",
@@ -7077,6 +7102,7 @@
         "commons-bild-gladzors-universitet",
         "commons-bild-glagolitiska-alfabetet",
         "commons-bild-goa-1510",
+        "commons-bild-gravitationsvagor-observeras-2015",
         "commons-bild-gronland-far-egen-biskop",
         "commons-bild-gujin-tushu-jicheng-1725",
         "commons-bild-gulag",
@@ -7103,6 +7129,7 @@
         "commons-bild-imjinkriget",
         "commons-bild-indiens-sjalvstandighet",
         "commons-bild-indonesiens-sjalvstandighet",
+        "commons-bild-inf-avtalet-1987",
         "commons-bild-invasionen-av-afghanistan-2001",
         "commons-bild-invasionen-av-irak-2003",
         "commons-bild-irakkriget",
@@ -7111,7 +7138,9 @@
         "commons-bild-jamaica-blir-sjalvstandigt",
         "commons-bild-japans-kapitulation",
         "commons-bild-jikji",
+        "commons-bild-johnstownfloden-1889",
         "commons-bild-jordbavningen-i-basel-1356",
+        "commons-bild-jordbavningen-i-caracas-1812",
         "commons-bild-jordbavningen-i-lissabon-1755",
         "commons-bild-jordbavningen-i-port-royal-1692",
         "commons-bild-jordbavningen-i-san-juan-1944",
@@ -7135,6 +7164,7 @@
         "commons-bild-kolera-i-kopenhamn-1853",
         "commons-bild-kommunistiska-manifestet",
         "commons-bild-konstantinopels-fall",
+        "commons-bild-konstitutionen-1857",
         "commons-bild-kopernikus-de-revolutionibus",
         "commons-bild-koreakriget",
         "commons-bild-korsfastelsen",
@@ -7145,9 +7175,11 @@
         "commons-bild-kuk-jordbruk",
         "commons-bild-kungadomet-kongo-grundas",
         "commons-bild-kyrkomotet-i-clermont",
+        "commons-bild-lagen-om-rostratt-1965",
         "commons-bild-landstigningen-vid-alhucemas",
         "commons-bild-landstigningen-vid-inchon",
         "commons-bild-larda-i-timbuktu-sankore",
+        "commons-bild-laveran-malariaparasiten-1880",
         "commons-bild-lewis-och-clarks-expedition",
         "commons-bild-lexington-och-concord",
         "commons-bild-lincoln-fods",
@@ -7185,6 +7217,7 @@
         "commons-bild-nanjingfordraget",
         "commons-bild-napoleonkrigen",
         "commons-bild-natet-fran-antrea",
+        "commons-bild-natos-grundande-1949",
         "commons-bild-newtons-principia",
         "commons-bild-nintendo",
         "commons-bild-noche-triste",
@@ -7334,6 +7367,7 @@
         "commons-bild-sista-amerikanska-trupperna-lamnar-irak",
         "commons-bild-sista-karibiska-sengangarna",
         "commons-bild-sista-silfiumstjalken",
+        "commons-bild-sjalvstandigheten-utropas-i-lima-1821",
         "commons-bild-sjalvstandighetsforklaringen",
         "commons-bild-sjoslaget-vid-dan-no-ura",
         "commons-bild-sjoslaget-vid-hango-udd",
@@ -7417,12 +7451,15 @@
         "commons-bild-slavupproret-1791",
         "commons-bild-smittkoppor-sydney-1789",
         "commons-bild-smittkoppor-utrotas",
+        "commons-bild-social-security-act-1935",
         "commons-bild-sokotokalifatet-grundas",
         "commons-bild-spanska-erovringen-av-inkariket",
         "commons-bild-spanska-inbordeskriget",
         "commons-bild-stadsstaten-cusco-grundas",
         "commons-bild-stora-barriarrevets-marinpark",
+        "commons-bild-stora-chicagobranden-1871",
         "commons-bild-stora-nordiska-kriget",
+        "commons-bild-stora-orkanen-1780",
         "commons-bild-stora-zimbabwe",
         "commons-bild-stormningen-av-bastiljen",
         "commons-bild-stormningen-av-dybbol",
@@ -7452,6 +7489,7 @@
         "commons-bild-tlaxcala-forbund-1519",
         "commons-bild-tobautbrottet",
         "commons-bild-toussaint-louverture-kapitulerar",
+        "commons-bild-transkontinentala-jarnvagen-1869",
         "commons-bild-tredje-slaget-vid-panipat",
         "commons-bild-trieste-nar-challengerdjupet",
         "commons-bild-tryckforbudet-i-litauen",
@@ -7571,6 +7609,7 @@
         "md-monumentregister",
         "md-museiregister",
         "md-sjalvstandighetsforklaring",
+        "nara-declaration-transcript",
         "nasa-apollo11-goss-377",
         "nasa-apollo11-presskonferens",
         "nasa-apollo11-sp4029",
@@ -7611,6 +7650,12 @@
       "license": "Public domain (Emerging Infectious Diseases, CDC)",
       "sourceIds": [
         "eid-acuna-soto-2002"
+      ]
+    },
+    {
+      "license": "Public domain (FN-dokument enligt ST/AI/189/Add.9/Rev.2); Wikisources text CC BY-SA 4.0",
+      "sourceIds": [
+        "ws-en-udhr"
       ]
     },
     {
@@ -8292,6 +8337,12 @@
       ]
     },
     {
+      "license": "Public domain (Project Gutenberg License)",
+      "sourceIds": [
+        "gutenberg-tagore-gitanjali"
+      ]
+    },
+    {
       "license": "Public domain (US-regeringens verk)",
       "sourceIds": [
         "loc-et-19c",
@@ -8327,15 +8378,77 @@
       ]
     },
     {
+      "license": "Public domain (talet enligt sidan); sidan © Abraham Lincoln Online, bara länkad",
+      "sourceIds": [
+        "alo-gettysburg-address"
+      ]
+    },
+    {
+      "license": "Public domain (talet); bara länkad",
+      "sourceIds": [
+        "loc-gettysburg-nicolay"
+      ]
+    },
+    {
+      "license": "Public domain (talet); sidan © Ashbrook Center, bara länkad",
+      "sourceIds": [
+        "tah-douglass-fourth-of-july"
+      ]
+    },
+    {
+      "license": "Public domain (verket); Darwin Online: citat med hänvisning kräver inget tillstånd",
+      "sourceIds": [
+        "darwin-online-origin-1859"
+      ]
+    },
+    {
+      "license": "Public domain (verket); Wikisource-text",
+      "sourceIds": [
+        "ws-de-kant-aufklaerung"
+      ]
+    },
+    {
       "license": "Public domain (verket); Wikisources text CC BY-SA 4.0",
       "sourceIds": [
-        "wikisource-lee-1829-ibn-batuta"
+        "wikisource-lee-1829-ibn-batuta",
+        "ws-es-respuesta-sor-filotea",
+        "ws-fr-de-gouges-1791",
+        "ws-ja-oku-no-hosomichi",
+        "ws-la-de-revolutionibus-1",
+        "ws-la-magna-carta-bemont",
+        "ws-te-tiriti-o-waitangi",
+        "ws-zh-daodejing-wangbi",
+        "ws-zh-lunyu-weizheng"
+      ]
+    },
+    {
+      "license": "Public domain (verket); sidans licens inte angiven, bara länkad",
+      "sourceIds": [
+        "latinlibrary-augustinus-confessiones-1"
+      ]
+    },
+    {
+      "license": "Public domain (verket); webbplatsens texter fritt återgivbara med källhänvisning enligt mentions légales",
+      "sourceIds": [
+        "conseil-constitutionnel-ddhc-1789"
       ]
     },
     {
       "license": "Public domain enligt Library of Congress",
       "sourceIds": [
         "loc-theatrum-1570"
+      ]
+    },
+    {
+      "license": "Public domain enligt sidan (släppt av upphovsrättshavaren); Wikisources text CC BY-SA 4.0",
+      "sourceIds": [
+        "ws-en-pafmeca-1962"
+      ]
+    },
+    {
+      "license": "Public domain i Indonesien enligt sidan (UU 28/2014 art. 42); Wikisources text CC BY-SA 4.0",
+      "sourceIds": [
+        "ws-id-proklamasi-1945"
       ]
     },
     {
@@ -8349,6 +8462,12 @@
       "sourceIds": [
         "nasa-black-marble-2016",
         "nasa-media-guidelines"
+      ]
+    },
+    {
+      "license": "Public domain i Vietnam enligt sidan (officiellt dokument); Wikisources text CC BY-SA 4.0",
+      "sourceIds": [
+        "ws-vi-tuyen-ngon-doc-lap-1945"
       ]
     },
     {
@@ -8816,6 +8935,12 @@
       "license": "© Nelson Mandela Bay Tourism (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nmbt-st-georges-park"
+      ]
+    },
+    {
+      "license": "© Nelson Mandela Foundation; kort citat med källhänvisning (citaträtt), ingen annan text kopierad",
+      "sourceIds": [
+        "nmf-prepared-to-die"
       ]
     },
     {

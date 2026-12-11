@@ -22,6 +22,7 @@ import { LayerMenu, loadViews } from './ui/layers.js';
 import { ReligionLegend, EmpireLegend, EmpireAreaPop } from './ui/legend.js';
 import { RoutePop } from './ui/routepop.js';
 import { Help } from './ui/help.js';
+import { QuoteCard } from './ui/citat.js';
 import { Quiz } from './ui/quiz.js';
 import { Hunt, loadMissions } from './ui/uppdrag.js';
 import { Intro, loadIntro } from './ui/intro.js';
@@ -764,6 +765,21 @@ async function start() {
   };
   // Inställningar (#1574): rörelse och pauser, flyttade från Lager till Mer
   const settingsCard = new Help({ root: $('settings'), button: $('btn-settings'), close: $('settings-close') });
+  // Dagens citat (#2617, del av #566): kortet ritas när knappen trycks (QuoteCard före Help), och knappen hoppar till citatets år.
+  // Har citatet en händelse öppnas faktarutan för den, annars visas bara året. I en tur eller lektion med låst tid hoppar knappen inte.
+  const quoteCard = new QuoteCard({ root: $('quote'), body: $('quote-body'), button: $('btn-quote') }, data,
+    { canGo: () => !timeline.locked && !timeline.focusLocked });
+  const quoteHelp = new Help({ root: $('quote'), button: $('btn-quote'), close: $('quote-close') });
+  quoteCard.onGo = q => {
+    if (timeline.locked || timeline.focusLocked) return;
+    quoteHelp.close(false);
+    timeline.pause();
+    app.endFocus(false);
+    app.range?.close();
+    timeline.year = q.year;
+    if (q.event && data.byId[q.event]) app.select(q.event, false);
+    else app.refresh();
+  };
   // Besökarnas förslag (docs/feedback.md): från Hjälp och från faktarutans "Rapportera faktafel"
   const feedback = new Feedback($('feedback'));
   $('help-feedback').addEventListener('click', () => { help.close(false); feedback.open({ opener: $('btn-help') }); });

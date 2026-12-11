@@ -2109,7 +2109,7 @@ async function run(browser, vp) {
       li.querySelector('.tour-group-title') ? `#${li.querySelector('.tour-group-title').textContent.trim()}` : li.querySelector('.tour-pick')?.dataset.tour)));
     // Turerna ligger under rubriker (#1573): Källkritik, Krig, Samtidigt i världen och Hur föll det?, en tät rad per tur
     const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'historiebruk-1911-1938', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forintelsen', 'forsta-varldskriget',
-      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall'];
+      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'];
     if (rows.join() !== want.join()) throw new Error(`Turer-menyn har fel rubriker eller ordning: ${rows.join(', ')}`);
     if (await page.locator('#tour-list > li[role="presentation"]').count() !== 4) throw new Error('rubrikraderna ska vara role=presentation (fyra)');
     // Raderna är hopfällda och ryms: start- och lektionsknapparna syns först när raden fälls ut
@@ -3802,11 +3802,81 @@ async function run(browser, vp) {
     }
   });
 
+  // #2617: Dagens citat under Mer. Samma citat hela dagen och ett annat nästa dag (klockan styrs med page.clock), originalet med
+  // rätt lang, märkt översättning, källa med exakt plats, och knappen hoppar till citatets år och öppnar faktarutan för händelsen.
+  await check('Dagens citat: samma citat hela dagen, ett annat nästa dag, och hopp till året (#2617)', async () => {
+    const notes = [];
+    for (const width of [1280, 400]) {
+      const lp = await context.newPage();
+      const errs = [];
+      lp.on('pageerror', e => errs.push(e.message));
+      lp.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+      try {
+        if (THREE_LOCAL) {
+          const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+          await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+          await lp.route(u => isFont(u.href), r => r.abort());
+        }
+        await lp.addInitScript(stubbaTurnstile);
+        await lp.setViewportSize({ width, height: 800 });
+        await lp.clock.install({ time: new Date(2026, 11, 11, 9, 0) });
+        await lp.goto(`${BASE}?ny=2617-${width}`);
+        await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const openQuote = async () => {
+          if (await lp.isVisible('#quote')) return;
+          if (!(await lp.isVisible('#btn-quote'))) { if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle'); else await lp.click('#btn-more'); }
+          await lp.click('#btn-quote');
+          await lp.waitForSelector('#quote:not([hidden]) .quote-original', { timeout: T.step });
+        };
+        const read = () => lp.evaluate(() => {
+          const card = document.getElementById('quote');
+          const q = card.querySelector('.quote-original'), go = card.querySelector('.quote-go');
+          return {
+            text: q.textContent, lang: q.lang, title: document.getElementById('quote-title').textContent.trim(),
+            translation: card.querySelector('.quote-translation')?.textContent ?? '', source: card.querySelector('.quote-source')?.textContent ?? '',
+            link: card.querySelector('.quote-source a')?.href ?? '', year: go?.dataset.year, event: go?.dataset.event ?? null,
+            overflow: document.documentElement.scrollWidth > innerWidth, cardRight: card.getBoundingClientRect().right,
+          };
+        });
+        await openQuote();
+        const first = await read();
+        if (first.title !== 'Dagens citat') throw new Error(`rubriken är ${first.title}`);
+        if (!first.text || !first.lang) throw new Error('originalet saknas eller saknar lang');
+        if (first.lang !== 'sv' && !/^Översättning/.test(first.translation)) throw new Error(`översättningen är inte märkt: ${first.translation}`);
+        if (!/^Källa:/.test(first.source) || !/^https:\/\//.test(first.link) || !first.source.includes(',')) throw new Error(`källraden är ${first.source}`);
+        if (first.overflow || first.cardRight > width) throw new Error(`${width} px: kortet går utanför sidan`);
+        // Samma dag på kvällen: samma citat. Nästa dag: ett annat.
+        await lp.keyboard.press('Escape');
+        await lp.clock.setSystemTime(new Date(2026, 11, 11, 23, 30));
+        await openQuote();
+        if ((await read()).text !== first.text) throw new Error('citatet byttes under dagen');
+        await lp.keyboard.press('Escape');
+        await lp.clock.setSystemTime(new Date(2026, 11, 12, 0, 30));
+        await openQuote();
+        const next = await read();
+        if (next.text === first.text) throw new Error('samma citat två dagar i rad');
+        // Knappen hoppar till året och öppnar faktarutan när citatet har en händelse
+        await lp.click('#quote .quote-go');
+        await lp.waitForSelector('#quote', { state: 'hidden', timeout: T.step });
+        await lp.waitForFunction(y => document.getElementById('track').getAttribute('aria-valuenow') === y, next.year, { timeout: T.step })
+          .catch(async () => { throw new Error(`året blev ${await lp.getAttribute('#track', 'aria-valuenow')}, inte ${next.year}`); });
+        if (next.event) {
+          await lp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
+        }
+        if (errs.length) throw new Error(`${width} px: ${errs.join('; ')}`);
+        notes.push(`${width} px: ${first.lang} → ${next.lang ?? ''}${next.event ? ' med faktaruta' : ''}`);
+      } finally {
+        await lp.close();
+      }
+    }
+    return `samma citat hela dagen, annat nästa dag, märkt översättning, källa med plats; ${notes.join(', ')}`;
+  });
+
   // #1712: den fristående Mer-menyn i 800 px bred vy och mobilens Meny i 640 px bred vy får inte
   // lägga de sista valen under nederkanten. Varje val rullas fram, mäts i fönstret och trycks med riktig touch.
   await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#1712)', async () => {
     const actions = [
-      ['#btn-intro', '#intro'], ['#btn-help', '#help'], ['#btn-sources', '#sources-dialog'], ['#btn-teacher', '#teacher'],
+      ['#btn-intro', '#intro'], ['#btn-help', '#help'], ['#btn-sources', '#sources-dialog'], ['#btn-quote', '#quote'], ['#btn-teacher', '#teacher'],
       ['#btn-settings', '#settings'], ['#btn-share', null], ['#btn-feedback', '#feedback'], ['#btn-support', 'popup'],
     ];
     const notes = [];
@@ -3860,7 +3930,7 @@ async function run(browser, vp) {
         notes.push(`${size.width}×${size.height}`);
       } finally { await tctx.close(); }
     }
-    return `${notes.join(' och ')}: Kom igång, Hjälp, Källor, För lärare, Inställningar, Dela, Lämna förslag och Stöd rullas fram och trycks med touch`;
+    return `${notes.join(' och ')}: Kom igång, Hjälp, Källor, Dagens citat, För lärare, Inställningar, Dela, Lämna förslag och Stöd rullas fram och trycks med touch`;
   });
 
   // #1572: i lektionsläget skalas text och kort för projektor från 1 600 px
@@ -8800,7 +8870,8 @@ async function run(browser, vp) {
       if (!(await tp.locator('#detail .place-flat').count())) throw new Error('Fokus-kortet saknar Visa i Platt karta');
       const notes = await tp.locator('#detail .theme-filter-note').allTextContents();
       if (notes.length !== 2 || !/dagens gräns/.test(notes[0]) || !/oavsett/.test(notes[1])) throw new Error(`Fokus-kortets noter är fel: ${notes.join(' | ')}`);
-      if (!/^Plats$/.test((await tp.textContent('#detail .story-label')).trim())) throw new Error('Fokus-kortets etikett är inte Plats');
+      // I Fokus följer man platsen och etiketten är "Det här följer du"; "Plats" står bara i turens platssteg (beslut 2026-12-07, #2470, #3231)
+      if (!/^Det här följer du$/.test((await tp.textContent('#detail .story-label')).trim())) throw new Error('Fokus-kortets etikett är inte Det här följer du');
       if (await tp.getAttribute('#detail', 'aria-label') !== 'Om platsen') throw new Error('Fokus-kortet heter inte Om platsen för skärmläsare');
       // Adressen skrivs när den läses av nästa gång (var 700:e ms, js/controllers/address.js), inte direkt: vänta på den.
       // Firefox och WebKit hann annars inte, och provet läste adressen från turen (#1174).
@@ -15522,9 +15593,9 @@ async function run(browser, vp) {
       const rows = await mp.evaluate(() => [...document.querySelectorAll('#tour-menu .tour-lesson-row')].filter(r => r.querySelector('.tour-lesson-meta')?.textContent.trim()).map(r => ({
         meta: r.querySelector('.tour-lesson-meta')?.textContent.trim(), tour: r.querySelector('.tour-lesson-start')?.dataset.tour,
         label: r.querySelector('.tour-lesson-start')?.getAttribute('aria-label') })));
-      if (rows.length !== 9) throw new Error(`${rows.length} lektioner märkta i menyn, väntade 9`);
-      // Turerna om rikens fall är lektioner för årskurs 7–9 (#1279, #3055)
-      for (const id of ['vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall']) {
+      if (rows.length !== 10) throw new Error(`${rows.length} lektioner märkta i menyn, väntade 10`);
+      // Turerna om rikens fall är lektioner för årskurs 7–9 (#1279, #3055, #3056)
+      for (const id of ['vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall']) {
         const r = rows.find(x => x.tour === id);
         if (!r || !/Lektion · årskurs 7–9 · \d+ min/.test(r.meta)) throw new Error(`fall-turen ${id} märks inte som lektion för årskurs 7–9: ${JSON.stringify(r)}`);
       }
@@ -15545,7 +15616,7 @@ async function run(browser, vp) {
     } finally {
       await mp.close();
     }
-    return 'nio lektioner märkta (årskurs och tid), fall-turerna för årskurs 7–9, Starta som lektion ger bandet, steg 1 och 1939, m=lektion i adressen; vanliga turer utan lektionsknapp; Hur vet vi det här först och en Starta turen-knapp på varje tur (#1002)';
+    return 'tio lektioner märkta (årskurs och tid), fall-turerna för årskurs 7–9, Starta som lektion ger bandet, steg 1 och 1939, m=lektion i adressen; vanliga turer utan lektionsknapp; Hur vet vi det här först och en Starta turen-knapp på varje tur (#1002)';
   });
   // #994 och #995: raden under årtalet säger århundradet och fönstret i klartext, och det som ligger före eller efter året
   // säger hur långt ("4 år före (1912)", "om 21 år") i stället för "slut 1912"
@@ -15687,9 +15758,10 @@ async function run(browser, vp) {
       // 50 000 f.Kr.: minsta fönstret, 10 000 år åt varje håll (reglagets 1,2 % är bara cirka 2160 år, #1958)
       const a3 = await text('#y=-49999');
       if (!/ · även 10\s000 år före och efter$/.test(a3.row)) throw new Error(`50 000 f.Kr.: raden säger "${a3.row}"`);
-      // 501 f.Kr.: segmentgräns med 120 år före och 70 år efter (det historiska reglaget, cirka 125 och 75 år före avrundning)
+      // 501 f.Kr.: segmentgräns med 150 år före och 90 år efter (det historiska reglaget, cirka 150 och 95 år före avrundning;
+      // delarna fördelas efter antalet händelser sedan #3031, så delen före 500 f.Kr. är glesare än förut, #3231)
       const b = await text('#y=-500');
-      if (!/ · 120 år före, 70 år efter$/.test(b.row)) throw new Error(`501 f.Kr.: raden säger "${b.row}"`);
+      if (!/ · 150 år före, 90 år efter$/.test(b.row)) throw new Error(`501 f.Kr.: raden säger "${b.row}"`);
       // Inne i ett segment är sidorna lika långa och raden är som förut
       const c = await text('#y=1325');
       // (raden skrivs i ord sedan #1307: "även 40 år före och efter"; den röda kontrollen på main sa "±40 år" och väntade på det gamla)
@@ -18099,7 +18171,7 @@ async function run(browser, vp) {
       const A4_WIDTH = 680;
       const A4_HEIGHT = 1039;
       const LANGS = ['sv', 'en', 'de', 'es', 'fr'];
-      const TOURS = ['andra-varldskriget', 'vikingatiden-och-varlden', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall']; // fall-turerna sedan #1279, Aztekriket sedan #3055
+      const TOURS = ['andra-varldskriget', 'vikingatiden-och-varlden', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall']; // fall-turerna sedan #1279, Aztekriket och Inkariket sedan #3055 och #3056
       // Firefox kan skriva familjenamnet med citattecken i document.fonts (#888): jämför utan dem
       const hasWebFont = fonts => fonts.some(f => f.replace(/"/g, '') === 'Instrument Sans');
       const measure = async (lang, tour, fallback) => {
@@ -18158,10 +18230,10 @@ async function run(browser, vp) {
             if (fallback && (used || !got.bodyFont.replace(/"/g, '').startsWith('DejaVu Sans'))) throw new Error(`${tour} ${lang}: reservmätningen använder fel typsnitt (${got.bodyFont}, webbtypsnitt: ${used})`);
             const max = Math.max(...got.heights);
             const lim = limit[fallback ? 'fallback' : 'web'];
-            // Andra världskriget, Songhai och Aztekriket har Källdetektiven (#742, #1279, #3055) och därmed ett blad till, och andra världskriget och
+            // Andra världskriget, Songhai, Aztekriket och Inkariket har Källdetektiven (#742, #1279, #3055, #3056) och därmed ett blad till, och andra världskriget och
             // vikingatiden har förväntade svar på ett eget svarsblad (#1316); varje blad har en h1
             const answered = ['andra-varldskriget', 'vikingatiden-och-varlden'].includes(tour);
-            const sheets = 2 + (['andra-varldskriget', 'songhairikets-fall', 'aztekriket-fall'].includes(tour) ? 1 : 0) + (answered ? 1 : 0);
+            const sheets = 2 + (['andra-varldskriget', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'].includes(tour) ? 1 : 0) + (answered ? 1 : 0);
             if (got.answers !== (answered ? 1 : 0)) throw new Error(`${tour} ${lang}: ${got.answers} svarsblad`);
             // Lektionens uppdrag (#3050): de två lektionerna med eget uppdrag har en rad om det på elev- och lärarbladet, och den räknas in i höjden
             const missions = ['andra-varldskriget', 'vikingatiden-och-varlden'].includes(tour) ? 1 : 0; // lesson i data/uppdrag.json

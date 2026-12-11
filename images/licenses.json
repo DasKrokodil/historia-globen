@@ -2079,6 +2079,21 @@
       }
     },
     {
+      "eventId": "carlisle-indian-industrial-school-1879",
+      "eventTitle": "Carlisle Indian Industrial School öppnar",
+      "file": "images/events/carlisle-indian-industrial-school-1879.webp",
+      "kind": "historisk",
+      "credit": "William Allen Rogers / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-carlisle-indian-industrial-school-1879",
+        "title": "Carlisle Indian Students at Parade, 1887 – William Allen Rogers (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Carlisle_Indian_Students_at_Parade,_1887.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "carranza-dodas-1920",
       "eventTitle": "President Carranza dödas",
       "file": "images/events/carranza-dodas-1920.webp",
@@ -2517,6 +2532,21 @@
       }
     },
     {
+      "eventId": "dawes-act-1887",
+      "eventTitle": "Dawes Act delar upp urfolks stamland",
+      "file": "images/events/dawes-act-1887.webp",
+      "kind": "historisk",
+      "credit": "USA:s 49:e kongress / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-dawes-act-1887",
+        "title": "Dawes Act - First Page – 49th Congress of the U.S. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Dawes_Act_-_First_Page.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "defenestrationen-1618",
       "eventTitle": "Defenestrationen i Prag",
       "file": "images/events/defenestrationen-1618.webp",
@@ -2796,6 +2826,21 @@
       }
     },
     {
+      "eventId": "duff-nar-tahiti-1797",
+      "eventTitle": "Missionsskeppet Duff når Tahiti",
+      "file": "images/events/duff-nar-tahiti-1797.webp",
+      "kind": "historisk",
+      "credit": "Francesco Bartolozzi efter Robert Smirke / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-duff-nar-tahiti-1797",
+        "title": "The Cession of the District of Matavai in the Island of Otaheite to Captain James Wilson for the Use of the Missionaries Sent Thither by that Society in the Ship Duff, 1801 – Francesco Bartolozzi (1727–1815) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Cession_of_the_District_of_Matavai_in_the_Island_of_Otaheite_to_Captain_James_Wilson_for_the_Use_of_the_Missionaries_Sent_Thither_by_that_Society_in_the_Ship_Duff,_1801.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "dunmores-proklamation",
       "eventTitle": "Dunmores proklamation",
       "file": "images/events/dunmores-proklamation.webp",
@@ -3006,6 +3051,21 @@
       }
     },
     {
+      "eventId": "ensamme-george-dor-2012",
+      "eventTitle": "Ensamme George dör",
+      "file": "images/events/ensamme-george-dor-2012.webp",
+      "kind": "historisk",
+      "credit": "putneymark / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-ensamme-george-dor-2012",
+        "title": "Lonesome George -Pinta giant tortoise -Santa Cruz – putneymark (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lonesome_George_-Pinta_giant_tortoise_-Santa_Cruz.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "erik-den-rode-utforskar-gronland",
       "eventTitle": "Erik den röde utforskar Grönland",
       "file": "images/events/erik-den-rode-utforskar-gronland.webp",
@@ -3102,6 +3162,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ignition_of_Jupiter-C_with_Explorer_1.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "faras-katedralens-malningar",
+      "eventTitle": "Väggmålningarna i katedralen i Faras",
+      "file": "images/events/faras-katedralens-malningar.webp",
+      "kind": "historisk",
+      "credit": "Okänd (Faras) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-faras-katedralens-malningar",
+        "title": "Faras Saint Anne – Anonymous ( Faras ) Unknown author (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Faras_Saint_Anne.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -4017,6 +4092,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:LAnseAmourNHSC.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "gravitationsvagor-observeras-2015",
+      "eventTitle": "Gravitationsvågor fångas upp för första gången",
+      "file": "images/events/gravitationsvagor-observeras-2015.webp",
+      "kind": "historisk",
+      "credit": "National Science Foundation / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gravitationsvagor-observeras-2015",
+        "title": "Researchers announce LIGO detection of gravitational waves (26515506803) – National Science Foundation (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Researchers_announce_LIGO_detection_of_gravitational_waves_(26515506803).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -5031,6 +5121,21 @@
       }
     },
     {
+      "eventId": "inf-avtalet-1987",
+      "eventTitle": "USA och Sovjetunionen undertecknar INF-avtalet",
+      "file": "images/events/inf-avtalet-1987.webp",
+      "kind": "historisk",
+      "credit": "White House Photographic Office / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-inf-avtalet-1987",
+        "title": "President Ronald Reagan and Mikhail Gorbachev at The Signing Ceremony for The Ratification of Intermediate Range Nuclear Forces Inf Treaty - DPLA - 89e01a0ab9d3e5bc7ba3a74672cea285 – President (1981-1989 : Reagan). White House Photographic Office. 1981-1989 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_and_Mikhail_Gorbachev_at_The_Signing_Ceremony_for_The_Ratification_of_Intermediate_Range_Nuclear_Forces_Inf_Treaty_-_DPLA_-_89e01a0ab9d3e5bc7ba3a74672cea285.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "institut-degypte-grundas",
       "eventTitle": "Institut d’Égypte grundas i Kairo",
       "file": "images/events/institut-degypte-grundas.webp",
@@ -5361,6 +5466,21 @@
       }
     },
     {
+      "eventId": "johnstownfloden-1889",
+      "eventTitle": "Johnstownfloden",
+      "file": "images/events/johnstownfloden-1889.webp",
+      "kind": "historisk",
+      "credit": "Francis Schell och Thomas Hogan / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-johnstownfloden-1889",
+        "title": "After the Flood at Johnstown -- Main Street – Francis Schell and Thomas Hogan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:After_the_Flood_at_Johnstown_--_Main_Street.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "jordbavningen-i-basel-1356",
       "eventTitle": "Jordbävningen i Basel",
       "file": "images/events/jordbavningen-i-basel-1356.webp",
@@ -5373,6 +5493,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Erdbeben_Basel_Jauslin.JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "jordbavningen-i-caracas-1812",
+      "eventTitle": "Jordbävningen i Caracas",
+      "file": "images/events/jordbavningen-i-caracas-1812.webp",
+      "kind": "historisk",
+      "credit": "L. H. Young / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-jordbavningen-i-caracas-1812",
+        "title": "Terremoto de Caracas de 1812 – L.H. Young (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Terremoto_de_Caracas_de_1812.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6198,6 +6333,21 @@
       }
     },
     {
+      "eventId": "konstitutionen-1857",
+      "eventTitle": "Konstitutionen 1857",
+      "file": "images/events/konstitutionen-1857.webp",
+      "kind": "historisk",
+      "credit": "Daniel Utrillo / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-konstitutionen-1857",
+        "title": "DIPUTADOS JURAN LA CONSTITUCIÓN DE 1857 – Daniel Utrillo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:DIPUTADOS_JURAN_LA_CONSTITUCI%C3%93N_DE_1857.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "kopenhamns-universitet-invigs",
       "eventTitle": "Köpenhamns universitet invigs",
       "file": "images/events/kopenhamns-universitet-invigs.webp",
@@ -6618,6 +6768,21 @@
       }
     },
     {
+      "eventId": "lagen-om-rostratt-1965",
+      "eventTitle": "Lagen om rösträtt 1965",
+      "file": "images/events/lagen-om-rostratt-1965.webp",
+      "kind": "historisk",
+      "credit": "Yoichi Okamoto / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-lagen-om-rostratt-1965",
+        "title": "LyndonJohnson signs Voting Rights Act of 1965 – Yoichi Okamoto (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:LyndonJohnson_signs_Voting_Rights_Act_of_1965.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "lakekonst-i-mawangdui",
       "eventTitle": "Läkekonst i gravarna vid Mawangdui",
       "file": "images/events/lakekonst-i-mawangdui.webp",
@@ -6780,6 +6945,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Latte_Stones_in_Latte_Stone_Park,_Guam.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-09"
+      }
+    },
+    {
+      "eventId": "laveran-malariaparasiten-1880",
+      "eventTitle": "Laveran upptäcker malariaparasiten",
+      "file": "images/events/laveran-malariaparasiten-1880.webp",
+      "kind": "historisk",
+      "credit": "Charles Alphonse Laveran / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-laveran-malariaparasiten-1880",
+        "title": "Laveran malaria drawings – Charles Alphonse Laveran (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Laveran_malaria_drawings.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8055,6 +8235,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:AntreaNet.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "natos-grundande-1949",
+      "eventTitle": "Nordatlantiska fördraget undertecknas",
+      "file": "images/events/natos-grundande-1949.webp",
+      "kind": "historisk",
+      "credit": "Abbie Rowe / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-natos-grundande-1949",
+        "title": "Photograph of President Truman signing the document implementing the North Atlantic Treaty at his desk in the Oval... - NARA - 200163 – Abbie Rowe (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Photograph_of_President_Truman_signing_the_document_implementing_the_North_Atlantic_Treaty_at_his_desk_in_the_Oval..._-_NARA_-_200163.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11313,6 +11508,21 @@
       }
     },
     {
+      "eventId": "sahelanthropus-hittas-i-tchad",
+      "eventTitle": "Skallen Toumaï hittas i Tchad",
+      "file": "images/events/sahelanthropus-hittas-i-tchad.webp",
+      "kind": "historisk",
+      "credit": "Rama / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 FR",
+      "source": {
+        "id": "commons-bild-sahelanthropus-hittas-i-tchad",
+        "title": "Sahelenthropus tchadensis-MGL 95214-P4150633-black – Rama (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sahelenthropus_tchadensis-MGL_95214-P4150633-black.jpg",
+        "license": "CC BY-SA 3.0 FR",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "said-bin-sultan-flyttar-till-zanzibar",
       "eventTitle": "Said bin Sultan flyttar sin huvudstad till Zanzibar",
       "file": "images/events/said-bin-sultan-flyttar-till-zanzibar.webp",
@@ -11613,6 +11823,21 @@
       }
     },
     {
+      "eventId": "shembe-grundar-nazaretkyrkan-1913",
+      "eventTitle": "Isaiah Shembe grundar Nazaretkyrkan",
+      "file": "images/events/shembe-grundar-nazaretkyrkan-1913.webp",
+      "kind": "historisk",
+      "credit": "Matshepo Khumalo / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-shembe-grundar-nazaretkyrkan-1913",
+        "title": "Shembe Congregation leaders – Matshepo Khumalo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Shembe_Congregation_leaders.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "shuowen-jiezi",
       "eventTitle": "Shuowen Jiezi, den första ordboken över kinesiska tecken",
       "file": "images/events/shuowen-jiezi.webp",
@@ -11718,6 +11943,21 @@
       }
     },
     {
+      "eventId": "sipan-graven-upptacks-1987",
+      "eventTitle": "Gravarna i Sipán upptäcks",
+      "file": "images/events/sipan-graven-upptacks-1987.webp",
+      "kind": "historisk",
+      "credit": "Bruno Girin / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-sipan-graven-upptacks-1987",
+        "title": "Tomb of El Sacerdote, Sipan, Peru – Bruno Girin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tomb_of_El_Sacerdote,_Sipan,_Peru.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "sirleaf-valjs-i-liberia",
       "eventTitle": "Ellen Johnson Sirleaf väljs till Liberias president",
       "file": "images/events/sirleaf-valjs-i-liberia.webp",
@@ -11814,6 +12054,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:CAPPELLA_SISTINA_Ceiling.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "sjalvstandigheten-utropas-i-lima-1821",
+      "eventTitle": "Perus självständighet utropas",
+      "file": "images/events/sjalvstandigheten-utropas-i-lima-1821.webp",
+      "kind": "historisk",
+      "credit": "Juan Lepiani / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sjalvstandigheten-utropas-i-lima-1821",
+        "title": "La Independencia del Perú – Juan Lepiani (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:La_Independencia_del_Per%C3%BA.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -13443,6 +13698,21 @@
       }
     },
     {
+      "eventId": "social-security-act-1935",
+      "eventTitle": "Lagen om social trygghet 1935",
+      "file": "images/events/social-security-act-1935.webp",
+      "kind": "historisk",
+      "credit": "Social Security Online / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-social-security-act-1935",
+        "title": "Signing Of The Social Security Act – Social Security Online (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Signing_Of_The_Social_Security_Act.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "sokotokalifatet-grundas",
       "eventTitle": "Usman dan Fodio grundar Sokotokalifatet",
       "file": "images/events/sokotokalifatet-grundas.webp",
@@ -13680,6 +13950,21 @@
       }
     },
     {
+      "eventId": "stora-chicagobranden-1871",
+      "eventTitle": "Den stora branden i Chicago",
+      "file": "images/events/stora-chicagobranden-1871.webp",
+      "kind": "historisk",
+      "credit": "John R. Chapin / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-stora-chicagobranden-1871",
+        "title": "Chicago-fire1 – John R. Chapin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Chicago-fire1.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "stora-mosken-i-djenne",
       "eventTitle": "Den första stora moskén i Djenné byggs",
       "file": "images/events/stora-mosken-i-djenne.webp",
@@ -13707,6 +13992,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Narva_(Gustaf_Cederstr%C3%B6m)_-_Nationalmuseum_-_18638.tif",
         "license": "Public domain",
         "checked": "2026-11-21"
+      }
+    },
+    {
+      "eventId": "stora-orkanen-1780",
+      "eventTitle": "Den stora orkanen 1780",
+      "file": "images/events/stora-orkanen-1780.webp",
+      "kind": "historisk",
+      "credit": "William Elliott och Valentine Green / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-stora-orkanen-1780",
+        "title": "Representation of the Distressed Situation of His Majesty's Ships Ruby, Hector, Berwick and Bristol when Dismasted in the Great Hurricane October 6th 1780 RMG PY0733 – Lieutenant William Elliott; Valentine Green (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Representation_of_the_Distressed_Situation_of_His_Majesty%27s_Ships_Ruby,_Hector,_Berwick_and_Bristol_when_Dismasted_in_the_Great_Hurricane_October_6th_1780_RMG_PY0733.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14568,6 +14868,36 @@
       }
     },
     {
+      "eventId": "torkan-i-kalifornien-2011",
+      "eventTitle": "Kaliforniens torka 2011–2017",
+      "file": "images/events/torkan-i-kalifornien-2011.webp",
+      "kind": "historisk",
+      "credit": "AnonymousEditor95 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-torkan-i-kalifornien-2011",
+        "title": "Dried Lakebed (Novato, CA) 2 – AnonymousEditor95 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Dried_Lakebed_(Novato,_CA)_2.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "torkan-i-vastra-kapprovinsen-2015",
+      "eventTitle": "Torkan och vattenkrisen i Kapstaden",
+      "file": "images/events/torkan-i-vastra-kapprovinsen-2015.webp",
+      "kind": "historisk",
+      "credit": "Axxter99 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-torkan-i-vastra-kapprovinsen-2015",
+        "title": "Cape Town - Drough – Axxter99 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cape_Town_-_Drough.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "torressundsoarna-befolkas",
       "eventTitle": "Torressundsöarna befolkas",
       "file": "images/events/torressundsoarna-befolkas.webp",
@@ -14640,6 +14970,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Kazanlak-tomb-fresco-1.jpg",
         "license": "CC BY 2.5",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "transkontinentala-jarnvagen-1869",
+      "eventTitle": "Den första transkontinentala järnvägen blir klar",
+      "file": "images/events/transkontinentala-jarnvagen-1869.webp",
+      "kind": "historisk",
+      "credit": "Henry T. Williams / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-transkontinentala-jarnvagen-1869",
+        "title": "The Pacific tourist – Williams’ illustrated trans-continental guide of travel (14574417930) – Henry T. Williams (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Pacific_tourist_-_Williams%27_illustrated_trans-continental_guide_of_travel,_from_the_Atlantic_to_the_Pacific_Ocean_-_containing_full_descriptions_of_railroad_routes_A_complete_traveler%27s_guide_of_(14574417930).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14894,6 +15239,21 @@
         "title": "Ulugh Beg Observatory 02 – Bgag (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_02.jpg",
         "license": "CC0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "uluru-uttalandet-fran-hjartat-2017",
+      "eventTitle": "Uluru-uttalandet från hjärtat",
+      "file": "images/events/uluru-uttalandet-fran-hjartat-2017.webp",
+      "kind": "historisk",
+      "credit": "AusHumanRights / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-uluru-uttalandet-fran-hjartat-2017",
+        "title": "Uluru statement in 2017 – AusHumanRights (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Uluru_statement_in_2017.jpg",
+        "license": "CC BY 2.0",
         "checked": "2026-12-11"
       }
     },

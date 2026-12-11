@@ -1,0 +1,904 @@
+{
+  "schema": "historia-globen/citat@1",
+  "notes": "Dagens citat (#566). Datamodell: docs/beslut/2026-12-03-dagens-citat-datamodell.md. Originalet visas alltid exakt som i källan; översättningarna är Historia-globens egna. Varje citat har en öppnad källa med exakt plats (sources[].locator).",
+  "citat": [
+    {
+      "id": "konfucius-att-veta",
+      "original": {
+        "lang": "zh-Hant",
+        "text": "子曰：「由，誨女知之乎！知之爲知之，不知爲不知，是知也。」"
+      },
+      "translation": {
+        "sv": "Mästaren sade: ”You, ska jag lära dig vad det är att veta? Att räkna det du vet som vetande och det du inte vet som icke-vetande, det är att veta.”",
+        "en": "The Master said: “You, shall I teach you what knowing is? To count what you know as knowing and what you do not know as not knowing: that is knowing.”",
+        "de": "Der Meister sagte: „You, soll ich dich lehren, was Wissen ist? Was man weiß, als Wissen gelten zu lassen, und was man nicht weiß, als Nichtwissen: Das ist Wissen.“",
+        "es": "El Maestro dijo: «You, ¿te enseño lo que es saber? Tener por sabido lo que sabes y por no sabido lo que no sabes: eso es saber».",
+        "fr": "Le Maître dit : « You, vais-je t’enseigner ce qu’est savoir ? Tenir pour su ce que l’on sait et pour non su ce que l’on ne sait pas : voilà ce qu’est savoir. »"
+      },
+      "person": {
+        "sv": "Konfucius",
+        "en": "Confucius",
+        "de": "Konfuzius",
+        "es": "Confucio",
+        "fr": "Confucius"
+      },
+      "work": {
+        "sv": "Analekterna (Lunyu), bok 2",
+        "en": "The Analects (Lunyu), book 2",
+        "de": "Die Gespräche (Lunyu), Buch 2",
+        "es": "Analectas (Lunyu), libro 2",
+        "fr": "Entretiens (Lunyu), livre 2"
+      },
+      "year": -514,
+      "edtf": "-0550~/-0478~",
+      "event": "konfucius",
+      "sources": [
+        {
+          "id": "ws-zh-lunyu-weizheng",
+          "locator": "爲政第二, avsnitt 二之十七 (2:17)"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Årtalen är Konfucius ungefärliga livstid; när orden skrevs ned är osäkert.",
+        "en": "The dates are Confucius’s approximate lifetime; when the words were written down is uncertain.",
+        "de": "Die Jahreszahlen geben die ungefähre Lebenszeit des Konfuzius an; wann die Worte aufgeschrieben wurden, ist unsicher.",
+        "es": "Las fechas son la vida aproximada de Confucio; no se sabe con certeza cuándo se pusieron por escrito sus palabras.",
+        "fr": "Les dates sont la vie approximative de Confucius ; on ne sait pas avec certitude quand ses paroles ont été mises par écrit."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "daodejing-tusen-li",
+      "original": {
+        "lang": "zh-Hant",
+        "text": "合抱之木，生於毫末；九層之臺，起於累土；千里之行，始於足下。"
+      },
+      "translation": {
+        "sv": "Ett träd som fyller famnen växer ur ett hårfint skott; ett torn i nio våningar reser sig ur högar av jord; en resa på tusen li börjar under fötterna.",
+        "en": "A tree that fills one’s arms grows from a tiny shoot; a tower of nine storeys rises from heaped earth; a journey of a thousand li begins beneath one’s feet.",
+        "de": "Ein Baum, der die Arme füllt, wächst aus einem haarfeinen Spross; ein Turm von neun Stockwerken erhebt sich aus aufgehäufter Erde; eine Reise von tausend Li beginnt unter den Füßen.",
+        "es": "Un árbol que llena los brazos nace de un brote finísimo; una torre de nueve pisos se alza sobre tierra amontonada; un viaje de mil li empieza bajo los pies.",
+        "fr": "Un arbre qui emplit les bras naît d’une pousse menue ; une tour de neuf étages s’élève de terre amoncelée ; un voyage de mille li commence sous les pieds."
+      },
+      "person": {
+        "sv": "Laozi",
+        "en": "Laozi",
+        "de": "Laozi",
+        "es": "Laozi",
+        "fr": "Laozi"
+      },
+      "work": {
+        "sv": "Daodejing, kapitel 64",
+        "en": "Daodejing, chapter 64",
+        "de": "Daodejing, Kapitel 64",
+        "es": "Daodejing, capítulo 64",
+        "fr": "Daodejing, chapitre 64"
+      },
+      "year": -550,
+      "edtf": "-0598~/-0499~",
+      "event": "person-lao-zi",
+      "sources": [
+        {
+          "id": "ws-zh-daodejing-wangbi",
+          "locator": "六十四章 (kapitel 64), Wang Bis utgåva (王弼本)"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Ett li är ett kinesiskt längdmått. Källan anger Laozi som upphovsman. Årtalen följer Laozis ungefärliga livstid och är osäkra.",
+        "en": "A li is a Chinese unit of length. The source names Laozi as the author. The dates follow Laozi’s approximate lifetime and are uncertain.",
+        "de": "Ein Li ist ein chinesisches Längenmaß. Die Quelle nennt Laozi als Verfasser. Die Jahreszahlen folgen seiner ungefähren Lebenszeit und sind unsicher.",
+        "es": "El li es una medida china de longitud. La fuente atribuye la obra a Laozi. Las fechas siguen su vida aproximada y son inciertas.",
+        "fr": "Le li est une mesure de longueur chinoise. La source nomme Laozi comme auteur. Les dates suivent sa vie approximative et sont incertaines."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "basho-manader-och-dagar",
+      "original": {
+        "lang": "ja",
+        "text": "月日は百代の過客にしてゆきかふ年も又旅人なり"
+      },
+      "translation": {
+        "sv": "Månader och dagar är gäster på genomresa genom hundra släktled, och åren som kommer och går är också resenärer.",
+        "en": "Months and days are passing guests of a hundred generations, and the years that come and go are travellers too.",
+        "de": "Monate und Tage sind Gäste auf der Durchreise durch hundert Generationen, und die Jahre, die kommen und gehen, sind ebenfalls Reisende.",
+        "es": "Los meses y los días son huéspedes de paso de cien generaciones, y los años que van y vienen también son viajeros.",
+        "fr": "Les mois et les jours sont les hôtes de passage de cent générations, et les années qui vont et viennent sont elles aussi des voyageurs."
+      },
+      "person": {
+        "sv": "Matsuo Bashō",
+        "en": "Matsuo Bashō",
+        "de": "Matsuo Bashō",
+        "es": "Matsuo Bashō",
+        "fr": "Matsuo Bashō"
+      },
+      "work": {
+        "sv": "Oku no hosomichi (Den smala vägen mot norr), inledningen",
+        "en": "Oku no Hosomichi (The Narrow Road to the Deep North), opening",
+        "de": "Oku no hosomichi (Auf schmalen Pfaden durchs Hinterland), Anfang",
+        "es": "Oku no hosomichi (Sendas de Oku), comienzo",
+        "fr": "Oku no hosomichi (La Sente étroite du bout du monde), début"
+      },
+      "year": 1689,
+      "edtf": "1689",
+      "event": "basho-oku-no-hosomichi-1689",
+      "sources": [
+        {
+          "id": "ws-ja-oku-no-hosomichi",
+          "locator": "Verkets första mening, före 舟の上に生涯をうかべ"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Årtalet är resan som boken skildrar.",
+        "en": "The year is that of the journey the book describes.",
+        "de": "Die Jahreszahl ist die der Reise, die das Buch schildert.",
+        "es": "El año es el del viaje que narra el libro.",
+        "fr": "L’année est celle du voyage que raconte le livre."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "tagore-dar-tanken-ar-utan-fruktan",
+      "original": {
+        "lang": "en",
+        "text": "Where the mind is without fear and the head is held high; Where knowledge is free; […] Into that heaven of freedom, my Father, let my country awake."
+      },
+      "translation": {
+        "sv": "Där tanken är utan fruktan och huvudet hålls högt; där kunskapen är fri; […] in i den frihetens himmel, min Fader, låt mitt land vakna.",
+        "de": "Wo der Geist ohne Furcht ist und der Kopf hoch getragen wird; wo das Wissen frei ist; […] in diesen Himmel der Freiheit, mein Vater, lass mein Land erwachen.",
+        "es": "Donde la mente está sin temor y la cabeza se lleva alta; donde el saber es libre; […] a ese cielo de libertad, Padre mío, haz que despierte mi país.",
+        "fr": "Là où l’esprit est sans crainte et où la tête se tient haute ; là où le savoir est libre ; […] dans ce ciel de liberté, mon Père, fais que mon pays s’éveille."
+      },
+      "person": {
+        "sv": "Rabindranath Tagore",
+        "en": "Rabindranath Tagore",
+        "de": "Rabindranath Tagore",
+        "es": "Rabindranath Tagore",
+        "fr": "Rabindranath Tagore"
+      },
+      "work": {
+        "sv": "Gitanjali (Song Offerings), dikt 35",
+        "en": "Gitanjali (Song Offerings), poem 35",
+        "de": "Gitanjali (Song Offerings), Gedicht 35",
+        "es": "Gitanjali (Song Offerings), poema 35",
+        "fr": "Gitanjali (Song Offerings), poème 35"
+      },
+      "year": 1912,
+      "edtf": "1912",
+      "event": "person-rabindranath-tagore",
+      "sources": [
+        {
+          "id": "gutenberg-tagore-gitanjali",
+          "locator": "Dikt 35, första, andra och sista raden"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Den engelska texten är Tagores egen prosaöversättning från bengali enligt titelbladet. Årtalet är inledningen, som är daterad september 1912. […] markerar utelämnade rader.",
+        "en": "The English text is Tagore’s own prose translation from Bengali, according to the title page. The year is that of the introduction, dated September 1912. […] marks omitted lines.",
+        "de": "Der englische Text ist laut Titelblatt Tagores eigene Prosaübersetzung aus dem Bengalischen. Die Jahreszahl ist die der Einleitung vom September 1912. […] kennzeichnet ausgelassene Zeilen.",
+        "es": "Según la portada, el texto inglés es la propia traducción en prosa de Tagore desde el bengalí. El año es el de la introducción, fechada en septiembre de 1912. […] indica versos omitidos.",
+        "fr": "Selon la page de titre, le texte anglais est la propre traduction en prose de Tagore depuis le bengali. L’année est celle de l’introduction, datée de septembre 1912. […] signale des vers omis."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "vietnam-alla-manniskor-fods-jamlika",
+      "original": {
+        "lang": "vi",
+        "text": "« Tất cả mọi người đều sinh ra bình đẳng. Tạo-hóa cho họ những quyền không ai có thể xâm-phạm được, trong những quyền ấy, có quyền được sống, quyền tự-do và quyền mưu cầu hạnh-phúc. »"
+      },
+      "translation": {
+        "sv": "”Alla människor är födda jämlika. Skaparen har gett dem rättigheter som ingen kan kränka; bland dessa rättigheter finns rätten att leva, rätten till frihet och rätten att söka lycka.”",
+        "en": "“All people are born equal. The Creator has given them rights that no one can violate; among these rights are the right to live, the right to freedom and the right to pursue happiness.”",
+        "de": "„Alle Menschen sind gleich geboren. Der Schöpfer hat ihnen Rechte gegeben, die niemand verletzen kann; zu diesen Rechten gehören das Recht zu leben, das Recht auf Freiheit und das Recht, nach Glück zu streben.“",
+        "es": "«Todas las personas nacen iguales. El Creador les ha dado derechos que nadie puede violar; entre esos derechos están el derecho a vivir, el derecho a la libertad y el derecho a buscar la felicidad».",
+        "fr": "« Tous les hommes naissent égaux. Le Créateur leur a donné des droits que nul ne peut violer ; parmi ces droits, il y a le droit de vivre, le droit à la liberté et le droit de rechercher le bonheur. »"
+      },
+      "person": {
+        "sv": "Hồ Chí Minh",
+        "en": "Hồ Chí Minh",
+        "de": "Hồ Chí Minh",
+        "es": "Hồ Chí Minh",
+        "fr": "Hồ Chí Minh"
+      },
+      "work": {
+        "sv": "Vietnams självständighetsförklaring, Hanoi",
+        "en": "Vietnam’s Declaration of Independence, Hanoi",
+        "de": "Vietnams Unabhängigkeitserklärung, Hanoi",
+        "es": "Declaración de independencia de Vietnam, Hanói",
+        "fr": "Déclaration d’indépendance du Viêt Nam, Hanoï"
+      },
+      "year": 1945,
+      "edtf": "1945-09-02",
+      "event": "vietnams-sjalvstandighetsforklaring-1945",
+      "sources": [
+        {
+          "id": "ws-vi-tuyen-ngon-doc-lap-1945",
+          "locator": "Förklaringens första stycke (efter Cứu Quốc nr 36, 5 september 1945)"
+        }
+      ],
+      "rights": "short-quote",
+      "note": {
+        "sv": "Förklaringen säger själv att meningen kommer ur USA:s självständighetsförklaring 1776.",
+        "en": "The declaration itself says that the sentence comes from the United States Declaration of Independence of 1776.",
+        "de": "Die Erklärung sagt selbst, dass der Satz aus der Unabhängigkeitserklärung der Vereinigten Staaten von 1776 stammt.",
+        "es": "La propia declaración dice que la frase procede de la Declaración de Independencia de Estados Unidos de 1776.",
+        "fr": "La déclaration indique elle-même que la phrase vient de la Déclaration d’indépendance des États-Unis de 1776."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "indonesien-proklamationen",
+      "original": {
+        "lang": "id",
+        "text": "Kami bangsa Indonesia dengan ini menjatakan kemerdekaan Indonesia."
+      },
+      "translation": {
+        "sv": "Vi, Indonesiens folk, förklarar härmed Indonesiens självständighet.",
+        "en": "We, the people of Indonesia, hereby declare the independence of Indonesia.",
+        "de": "Wir, das Volk Indonesiens, erklären hiermit die Unabhängigkeit Indonesiens.",
+        "es": "Nosotros, el pueblo de Indonesia, declaramos por la presente la independencia de Indonesia.",
+        "fr": "Nous, le peuple indonésien, déclarons par la présente l’indépendance de l’Indonésie."
+      },
+      "person": {
+        "sv": "Soekarno och Hatta",
+        "en": "Soekarno and Hatta",
+        "de": "Soekarno und Hatta",
+        "es": "Soekarno y Hatta",
+        "fr": "Soekarno et Hatta"
+      },
+      "work": {
+        "sv": "Indonesiens självständighetsproklamation, Jakarta",
+        "en": "Proclamation of Indonesian Independence, Jakarta",
+        "de": "Unabhängigkeitsproklamation Indonesiens, Jakarta",
+        "es": "Proclamación de la independencia de Indonesia, Yakarta",
+        "fr": "Proclamation de l’indépendance de l’Indonésie, Jakarta"
+      },
+      "year": 1945,
+      "edtf": "1945-08-17",
+      "event": "indonesiens-sjalvstandighet",
+      "sources": [
+        {
+          "id": "ws-id-proklamasi-1945",
+          "locator": "Proklamationens första mening; undertecknad ”Soekarno/Hatta”"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Originalet har den äldre stavningen (menjatakan, Djakarta).",
+        "en": "The original uses the older spelling (menjatakan, Djakarta).",
+        "de": "Das Original verwendet die ältere Schreibweise (menjatakan, Djakarta).",
+        "es": "El original usa la ortografía antigua (menjatakan, Djakarta).",
+        "fr": "L’original suit l’ancienne orthographe (menjatakan, Djakarta)."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "augustinus-orolig-ar-vart-hjarta",
+      "original": {
+        "lang": "la",
+        "text": "… quia fecisti nos ad te et inquietum est cor nostrum donec requiescat in te."
+      },
+      "translation": {
+        "sv": "… ty du har skapat oss till dig, och vårt hjärta är oroligt tills det får vila i dig.",
+        "en": "… for you have made us for yourself, and our heart is restless until it rests in you.",
+        "de": "… denn du hast uns zu dir hin geschaffen, und unruhig ist unser Herz, bis es ruht in dir.",
+        "es": "… porque nos hiciste para ti, y nuestro corazón está inquieto hasta que descanse en ti.",
+        "fr": "… car tu nous as faits pour toi, et notre cœur est sans repos tant qu’il ne repose pas en toi."
+      },
+      "person": {
+        "sv": "Augustinus av Hippo",
+        "en": "Augustine of Hippo",
+        "de": "Augustinus von Hippo",
+        "es": "Agustín de Hipona",
+        "fr": "Augustin d’Hippone"
+      },
+      "work": {
+        "sv": "Bekännelser (Confessiones), bok 1",
+        "en": "Confessions (Confessiones), book 1",
+        "de": "Bekenntnisse (Confessiones), Buch 1",
+        "es": "Confesiones (Confessiones), libro 1",
+        "fr": "Confessions (Confessiones), livre 1"
+      },
+      "year": 398,
+      "edtf": "0397/0400",
+      "event": "augustinus-skriver-bekannelser",
+      "sources": [
+        {
+          "id": "latinlibrary-augustinus-confessiones-1",
+          "locator": "Bok 1, avsnitt 1.1.1, meningens slut"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Augustinus skrev i Hippo i Nordafrika. … markerar att meningen börjar tidigare.",
+        "en": "Augustine wrote in Hippo in North Africa. … marks that the sentence begins earlier.",
+        "de": "Augustinus schrieb in Hippo in Nordafrika. … zeigt an, dass der Satz früher beginnt.",
+        "es": "Agustín escribió en Hipona, en el norte de África. … indica que la frase empieza antes.",
+        "fr": "Augustin écrivait à Hippone, en Afrique du Nord. … indique que la phrase commence plus haut."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "mandela-ett-ideal",
+      "original": {
+        "lang": "en",
+        "text": "I have cherished the ideal of a democratic and free society in which all persons live together in harmony and with equal opportunities. It is an ideal which I hope to live for and to achieve. But if needs be, it is an ideal for which I am prepared to die."
+      },
+      "translation": {
+        "sv": "Jag har hyllat idealet om ett demokratiskt och fritt samhälle där alla människor lever tillsammans i harmoni och med lika möjligheter. Det är ett ideal som jag hoppas få leva för och förverkliga. Men om det behövs är det ett ideal som jag är beredd att dö för.",
+        "de": "Ich habe das Ideal einer demokratischen und freien Gesellschaft hochgehalten, in der alle Menschen in Harmonie und mit gleichen Chancen zusammenleben. Es ist ein Ideal, für das ich zu leben und das ich zu verwirklichen hoffe. Doch wenn es sein muss, ist es ein Ideal, für das ich zu sterben bereit bin.",
+        "es": "He defendido el ideal de una sociedad democrática y libre en la que todas las personas convivan en armonía y con igualdad de oportunidades. Es un ideal por el que espero vivir y que espero alcanzar. Pero, si es necesario, es un ideal por el que estoy dispuesto a morir.",
+        "fr": "J’ai chéri l’idéal d’une société démocratique et libre dans laquelle tous vivraient ensemble en harmonie et avec des chances égales. C’est un idéal pour lequel j’espère vivre et que j’espère atteindre. Mais, s’il le faut, c’est un idéal pour lequel je suis prêt à mourir."
+      },
+      "person": {
+        "sv": "Nelson Mandela",
+        "en": "Nelson Mandela",
+        "de": "Nelson Mandela",
+        "es": "Nelson Mandela",
+        "fr": "Nelson Mandela"
+      },
+      "work": {
+        "sv": "Tal från de anklagades bänk i Rivoniarättegången, Pretoria",
+        "en": "Statement from the dock at the Rivonia Trial, Pretoria",
+        "de": "Erklärung von der Anklagebank im Rivonia-Prozess, Pretoria",
+        "es": "Declaración desde el banquillo en el juicio de Rivonia, Pretoria",
+        "fr": "Déclaration depuis le banc des accusés au procès de Rivonia, Pretoria"
+      },
+      "year": 1964,
+      "edtf": "1964-04-20",
+      "event": "rivoniarattegangen",
+      "sources": [
+        {
+          "id": "nmf-prepared-to-die",
+          "locator": "Talets avslutande ord, återgivna på sidan, 20 april 1964"
+        }
+      ],
+      "rights": "short-quote",
+      "review": "source-checked"
+    },
+    {
+      "id": "haile-selassie-afrikansk-enhet",
+      "original": {
+        "lang": "en",
+        "text": "The Africans have advanced the concept of Pan-Africanism as the best method of resolving African problems and of further strengthening African Independence and Unity."
+      },
+      "translation": {
+        "sv": "Afrikanerna har lagt fram tanken på panafrikanism som den bästa vägen att lösa Afrikas problem och att ytterligare stärka Afrikas självständighet och enhet.",
+        "de": "Die Afrikaner haben die Idee des Panafrikanismus als besten Weg vorgebracht, Afrikas Probleme zu lösen und die Unabhängigkeit und Einheit Afrikas weiter zu stärken.",
+        "es": "Los africanos han propuesto el panafricanismo como el mejor método para resolver los problemas de África y fortalecer aún más la independencia y la unidad africanas.",
+        "fr": "Les Africains ont avancé l’idée du panafricanisme comme le meilleur moyen de résoudre les problèmes africains et de renforcer encore l’indépendance et l’unité africaines."
+      },
+      "person": {
+        "sv": "Haile Selassie",
+        "en": "Haile Selassie",
+        "de": "Haile Selassie",
+        "es": "Haile Selassie",
+        "fr": "Hailé Sélassié"
+      },
+      "work": {
+        "sv": "Tal till konferensen för PAFMECA (Pan-African Freedom Movement of East and Central Africa), Addis Abeba",
+        "en": "Speech to the PAFMECA conference (Pan-African Freedom Movement of East and Central Africa), Addis Ababa",
+        "de": "Rede vor der Konferenz der PAFMECA (Pan-African Freedom Movement of East and Central Africa), Addis Abeba",
+        "es": "Discurso ante la conferencia de la PAFMECA (Pan-African Freedom Movement of East and Central Africa), Adís Abeba",
+        "fr": "Discours à la conférence du PAFMECA (Pan-African Freedom Movement of East and Central Africa), Addis-Abeba"
+      },
+      "year": 1962,
+      "edtf": "1962-02-02",
+      "sources": [
+        {
+          "id": "ws-en-pafmeca-1962",
+          "locator": "Avsnittet om panafrikanismen"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Texten är den engelska version som Haile Selassie I Press gav ut.",
+        "en": "The text is the English version published by the Haile Selassie I Press.",
+        "de": "Der Text ist die englische Fassung, die die Haile Selassie I Press herausgab.",
+        "es": "El texto es la versión inglesa publicada por la Haile Selassie I Press.",
+        "fr": "Le texte est la version anglaise publiée par la Haile Selassie I Press."
+      },
+      "context": {
+        "sv": "Haile Selassie var Etiopiens kejsare. Han avsattes av militärrådet Derg 1974.",
+        "en": "Haile Selassie was Emperor of Ethiopia. He was deposed by the Derg military council in 1974.",
+        "de": "Haile Selassie war Kaiser von Äthiopien. Er wurde 1974 vom Militärrat Derg abgesetzt.",
+        "es": "Haile Selassie fue emperador de Etiopía. El consejo militar Derg lo derrocó en 1974.",
+        "fr": "Hailé Sélassié était empereur d’Éthiopie. Il fut déposé par le conseil militaire du Derg en 1974."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "magna-carta-ingen-fri-man",
+      "original": {
+        "lang": "la",
+        "text": "Nullus liber homo capiatur, vel imprisonetur, aut disseisiatur, aut utlagetur, aut exuletur, aut aliquo modo destruatur, nec super eum ibimus, nec super eum mittemus, nisi per legale judicium parium suorum vel per legem terre."
+      },
+      "translation": {
+        "sv": "Ingen fri man får gripas eller fängslas, berövas sin egendom, förklaras fredlös eller landsförvisas eller på något annat sätt förgöras, och vi ska inte gå emot honom eller sända någon emot honom, utom genom laglig dom av hans likar eller enligt landets lag.",
+        "en": "No free man shall be seized or imprisoned, or stripped of his possessions, or outlawed or exiled, or in any other way destroyed, nor will we proceed against him or send others against him, except by the lawful judgement of his peers or by the law of the land.",
+        "de": "Kein freier Mann soll ergriffen oder eingekerkert, seines Besitzes beraubt, geächtet oder verbannt oder auf irgendeine Weise zugrunde gerichtet werden, und wir werden nicht gegen ihn vorgehen oder gegen ihn ausschicken, außer aufgrund eines rechtmäßigen Urteils seiner Standesgenossen oder nach dem Recht des Landes.",
+        "es": "Ningún hombre libre será detenido ni encarcelado, ni despojado de sus bienes, ni declarado fuera de la ley, ni desterrado, ni perjudicado de cualquier otro modo, ni iremos contra él ni enviaremos a nadie contra él, sino por juicio legal de sus pares o por la ley del país.",
+        "fr": "Aucun homme libre ne sera arrêté ni emprisonné, ni dépouillé de ses biens, ni mis hors la loi, ni exilé, ni lésé de quelque autre manière, et nous n’irons pas contre lui ni n’enverrons personne contre lui, sinon par le jugement légal de ses pairs ou selon la loi du pays."
+      },
+      "work": {
+        "sv": "Magna Carta, artikel 39",
+        "en": "Magna Carta, clause 39",
+        "de": "Magna Carta, Artikel 39",
+        "es": "Carta Magna, cláusula 39",
+        "fr": "Magna Carta, article 39"
+      },
+      "year": 1215,
+      "edtf": "1215-06-15",
+      "event": "magna-carta",
+      "sources": [
+        {
+          "id": "ws-la-magna-carta-bemont",
+          "locator": "Artikel 39 i Bémonts utgåva (1892)"
+        }
+      ],
+      "rights": "public-domain",
+      "review": "source-checked"
+    },
+    {
+      "id": "kopernikus-solen-i-mitten",
+      "original": {
+        "lang": "la",
+        "text": "In medio vero omnium residet Sol. Quis enim in hoc pulcherrimo templo lampadem hanc in alio vel meliori loco poneret, quam unde totum simul possit illuminare?"
+      },
+      "translation": {
+        "sv": "Men i mitten av allt vilar solen. Ty vem skulle i detta skönaste tempel ställa denna lampa på en annan eller bättre plats än där den kan lysa upp allt på en gång?",
+        "en": "But in the middle of all rests the Sun. For who in this most beautiful temple would place this lamp in another or better place than where it can light up the whole at once?",
+        "de": "In der Mitte von allem aber ruht die Sonne. Denn wer würde in diesem schönsten Tempel diese Leuchte an einen anderen oder besseren Ort stellen als dorthin, von wo sie das Ganze zugleich erleuchten kann?",
+        "es": "Pero en medio de todo reposa el Sol. Pues ¿quién, en este templo bellísimo, pondría esta lámpara en otro lugar o en uno mejor que aquel desde donde puede iluminarlo todo a la vez?",
+        "fr": "Mais au milieu de tout réside le Soleil. Qui donc, dans ce temple très beau, placerait cette lampe en un autre lieu ou en un meilleur que celui d’où elle peut tout éclairer à la fois ?"
+      },
+      "person": {
+        "sv": "Nicolaus Copernicus",
+        "en": "Nicolaus Copernicus",
+        "de": "Nikolaus Kopernikus",
+        "es": "Nicolás Copérnico",
+        "fr": "Nicolas Copernic"
+      },
+      "work": {
+        "sv": "De revolutionibus orbium coelestium, bok 1, kapitel 10",
+        "en": "De revolutionibus orbium coelestium, book 1, chapter 10",
+        "de": "De revolutionibus orbium coelestium, Buch 1, Kapitel 10",
+        "es": "De revolutionibus orbium coelestium, libro 1, capítulo 10",
+        "fr": "De revolutionibus orbium coelestium, livre 1, chapitre 10"
+      },
+      "year": 1543,
+      "edtf": "1543",
+      "event": "kopernikus-de-revolutionibus",
+      "sources": [
+        {
+          "id": "ws-la-de-revolutionibus-1",
+          "locator": "Liber primus, Cap. X ”De ordine caelestium orbium”"
+        }
+      ],
+      "rights": "public-domain",
+      "review": "source-checked"
+    },
+    {
+      "id": "kant-sapere-aude",
+      "original": {
+        "lang": "de",
+        "text": "Aufklärung ist der Ausgang des Menschen aus seiner selbst verschuldeten Unmündigkeit. […] Sapere aude! Habe Muth dich deines eigenen Verstandes zu bedienen! ist also der Wahlspruch der Aufklärung."
+      },
+      "translation": {
+        "sv": "Upplysning är människans utträde ur hennes självförvållade omyndighet. […] Sapere aude! Ha mod att använda ditt eget förstånd! är alltså upplysningens valspråk.",
+        "en": "Enlightenment is man’s emergence from his self-incurred immaturity. […] Sapere aude! Have courage to use your own understanding! is therefore the motto of enlightenment.",
+        "es": "La Ilustración es la salida del ser humano de su minoría de edad, de la que él mismo es culpable. […] Sapere aude! ¡Ten valor para servirte de tu propio entendimiento!, es, pues, el lema de la Ilustración.",
+        "fr": "Les Lumières, c’est la sortie de l’homme hors de l’état de minorité dont il est lui-même responsable. […] Sapere aude ! Aie le courage de te servir de ton propre entendement ! Voilà donc la devise des Lumières."
+      },
+      "person": {
+        "sv": "Immanuel Kant",
+        "en": "Immanuel Kant",
+        "de": "Immanuel Kant",
+        "es": "Immanuel Kant",
+        "fr": "Emmanuel Kant"
+      },
+      "work": {
+        "sv": "Svar på frågan: Vad är upplysning? (Berlinische Monatsschrift)",
+        "en": "An Answer to the Question: What Is Enlightenment? (Berlinische Monatsschrift)",
+        "de": "Beantwortung der Frage: Was ist Aufklärung? (Berlinische Monatsschrift)",
+        "es": "Respuesta a la pregunta: ¿Qué es la Ilustración? (Berlinische Monatsschrift)",
+        "fr": "Réponse à la question : Qu’est-ce que les Lumières ? (Berlinische Monatsschrift)"
+      },
+      "year": 1784,
+      "edtf": "1784-12",
+      "event": "kant-vad-ar-upplysning",
+      "sources": [
+        {
+          "id": "ws-de-kant-aufklaerung",
+          "locator": "Första stycket, Berlinische Monatsschrift 4 (1784), s. 481"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "[…] och … markerar utelämnad text; resten står exakt som i källan.",
+        "en": "[…] and … mark omitted text; the rest is exactly as in the source.",
+        "de": "[…] und … kennzeichnen ausgelassenen Text; der Rest steht genau wie in der Quelle.",
+        "es": "[…] y … indican texto omitido; el resto figura exactamente como en la fuente.",
+        "fr": "[…] et … signalent un passage omis ; le reste est exactement comme dans la source."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "fransk-deklaration-fria-och-jamlika",
+      "original": {
+        "lang": "fr",
+        "text": "Les hommes naissent et demeurent libres et égaux en droits. Les distinctions sociales ne peuvent être fondées que sur l'utilité commune."
+      },
+      "translation": {
+        "sv": "Människorna föds och förblir fria och jämlika i rättigheter. Sociala skillnader får bara grundas på den gemensamma nyttan.",
+        "en": "Men are born and remain free and equal in rights. Social distinctions may be founded only upon the common good.",
+        "de": "Die Menschen werden frei und gleich an Rechten geboren und bleiben es. Gesellschaftliche Unterschiede dürfen nur auf den gemeinsamen Nutzen gegründet sein.",
+        "es": "Los hombres nacen y permanecen libres e iguales en derechos. Las distinciones sociales solo pueden fundarse en la utilidad común."
+      },
+      "work": {
+        "sv": "Deklarationen om människans och medborgarens rättigheter, artikel 1",
+        "en": "Declaration of the Rights of Man and of the Citizen, Article 1",
+        "de": "Erklärung der Menschen- und Bürgerrechte, Artikel 1",
+        "es": "Declaración de los Derechos del Hombre y del Ciudadano, artículo 1",
+        "fr": "Déclaration des droits de l’homme et du citoyen, article 1er"
+      },
+      "year": 1789,
+      "edtf": "1789-08-26",
+      "sources": [
+        {
+          "id": "conseil-constitutionnel-ddhc-1789",
+          "locator": "Article 1er"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Olympe de Gouges skrev 1791 en egen version för kvinnor (se det citatet).",
+        "en": "In 1791 Olympe de Gouges wrote her own version for women (see that quotation).",
+        "de": "Olympe de Gouges schrieb 1791 eine eigene Fassung für Frauen (siehe jenes Zitat).",
+        "es": "En 1791 Olympe de Gouges escribió su propia versión para las mujeres (véase esa cita).",
+        "fr": "En 1791, Olympe de Gouges en écrivit sa propre version pour les femmes (voir cette citation)."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "de-gouges-kvinnan-fods-fri",
+      "original": {
+        "lang": "fr",
+        "text": "La Femme naît libre et demeure égale à l’homme en droits. Les distinctions sociales ne peuvent être fondées que sur l’utilité commune."
+      },
+      "translation": {
+        "sv": "Kvinnan föds fri och förblir mannens jämlike i rättigheter. Sociala skillnader får bara grundas på den gemensamma nyttan.",
+        "en": "Woman is born free and remains equal to man in rights. Social distinctions may be founded only upon the common good.",
+        "de": "Die Frau wird frei geboren und bleibt dem Mann an Rechten gleich. Gesellschaftliche Unterschiede dürfen nur auf den gemeinsamen Nutzen gegründet sein.",
+        "es": "La mujer nace libre y permanece igual al hombre en derechos. Las distinciones sociales solo pueden fundarse en la utilidad común."
+      },
+      "person": {
+        "sv": "Olympe de Gouges",
+        "en": "Olympe de Gouges",
+        "de": "Olympe de Gouges",
+        "es": "Olympe de Gouges",
+        "fr": "Olympe de Gouges"
+      },
+      "work": {
+        "sv": "Deklarationen om kvinnans och medborgarinnans rättigheter, artikel 1",
+        "en": "Declaration of the Rights of Woman and of the Female Citizen, Article 1",
+        "de": "Erklärung der Rechte der Frau und Bürgerin, Artikel 1",
+        "es": "Declaración de los Derechos de la Mujer y de la Ciudadana, artículo 1",
+        "fr": "Déclaration des droits de la femme et de la citoyenne, article premier"
+      },
+      "year": 1791,
+      "edtf": "1791",
+      "sources": [
+        {
+          "id": "ws-fr-de-gouges-1791",
+          "locator": "Article premier (Les Droits de la femme, 1791, s. 6–11)"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Texten följer artikel 1 i deklarationen från 1789 men talar om kvinnan.",
+        "en": "The text follows Article 1 of the 1789 declaration but speaks of woman.",
+        "de": "Der Text folgt Artikel 1 der Erklärung von 1789, spricht aber von der Frau.",
+        "es": "El texto sigue el artículo 1 de la declaración de 1789, pero habla de la mujer.",
+        "fr": "Le texte suit l’article 1er de la déclaration de 1789, mais parle de la femme."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "darwin-storhet-i-denna-syn",
+      "original": {
+        "lang": "en",
+        "text": "There is grandeur in this view of life, […] from so simple a beginning endless forms most beautiful and most wonderful have been, and are being, evolved."
+      },
+      "translation": {
+        "sv": "Det finns storhet i denna syn på livet, […] ur en så enkel början har oändligt många former, de vackraste och mest underbara, utvecklats och utvecklas fortfarande.",
+        "de": "Es liegt Größe in dieser Auffassung vom Leben, […] aus einem so einfachen Anfang haben sich endlos viele Formen, die schönsten und wunderbarsten, entwickelt und entwickeln sich noch.",
+        "es": "Hay grandeza en esta visión de la vida, […] a partir de un comienzo tan sencillo, infinitas formas, las más bellas y maravillosas, han evolucionado y siguen evolucionando.",
+        "fr": "Il y a de la grandeur dans cette conception de la vie, […] à partir d’un commencement si simple, des formes sans nombre, les plus belles et les plus merveilleuses, ont évolué et évoluent encore."
+      },
+      "person": {
+        "sv": "Charles Darwin",
+        "en": "Charles Darwin",
+        "de": "Charles Darwin",
+        "es": "Charles Darwin",
+        "fr": "Charles Darwin"
+      },
+      "work": {
+        "sv": "Om arternas uppkomst (On the Origin of Species), första upplagan, sista meningen",
+        "en": "On the Origin of Species, first edition, final sentence",
+        "de": "Über die Entstehung der Arten (On the Origin of Species), erste Auflage, letzter Satz",
+        "es": "El origen de las especies (On the Origin of Species), primera edición, última frase",
+        "fr": "De l’origine des espèces (On the Origin of Species), première édition, dernière phrase"
+      },
+      "year": 1859,
+      "edtf": "1859-11-24",
+      "event": "om-arternas-uppkomst",
+      "sources": [
+        {
+          "id": "darwin-online-origin-1859",
+          "locator": "Kapitel XIV, s. 490, sista meningen"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "[…] och … markerar utelämnad text; resten står exakt som i källan.",
+        "en": "[…] and … mark omitted text; the rest is exactly as in the source.",
+        "de": "[…] und … kennzeichnen ausgelassenen Text; der Rest steht genau wie in der Quelle.",
+        "es": "[…] y … indican texto omitido; el resto figura exactamente como en la fuente.",
+        "fr": "[…] et … signalent un passage omis ; le reste est exactement comme dans la source."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "usa-sjalvstandighetsforklaring-alla-skapade-jamlika",
+      "original": {
+        "lang": "en",
+        "text": "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness."
+      },
+      "translation": {
+        "sv": "Vi håller dessa sanningar för självklara: att alla människor är skapade jämlika, att de av sin Skapare har fått vissa omistliga rättigheter, och att bland dessa finns liv, frihet och strävan efter lycka.",
+        "de": "Wir halten diese Wahrheiten für selbstverständlich: dass alle Menschen gleich geschaffen sind, dass sie von ihrem Schöpfer mit gewissen unveräußerlichen Rechten ausgestattet sind, und dass dazu Leben, Freiheit und das Streben nach Glück gehören.",
+        "es": "Sostenemos como evidentes estas verdades: que todos los hombres son creados iguales, que su Creador los ha dotado de ciertos derechos inalienables, y que entre ellos están la vida, la libertad y la búsqueda de la felicidad.",
+        "fr": "Nous tenons pour évidentes ces vérités : que tous les hommes sont créés égaux, que leur Créateur les a dotés de certains droits inaliénables, et que parmi ceux-ci figurent la vie, la liberté et la recherche du bonheur."
+      },
+      "work": {
+        "sv": "USA:s självständighetsförklaring",
+        "en": "United States Declaration of Independence",
+        "de": "Unabhängigkeitserklärung der Vereinigten Staaten",
+        "es": "Declaración de Independencia de Estados Unidos",
+        "fr": "Déclaration d’indépendance des États-Unis"
+      },
+      "year": 1776,
+      "edtf": "1776-07-04",
+      "event": "sjalvstandighetsforklaringen",
+      "sources": [
+        {
+          "id": "nara-declaration-transcript",
+          "locator": "Andra stycket, första meningen"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Frederick Douglass frågade 1852 vad den fjärde juli betydde för de förslavade (se det citatet).",
+        "en": "In 1852 Frederick Douglass asked what the Fourth of July meant to the enslaved (see that quotation).",
+        "de": "Frederick Douglass fragte 1852, was der 4. Juli für die Versklavten bedeute (siehe jenes Zitat).",
+        "es": "En 1852 Frederick Douglass preguntó qué significaba el 4 de julio para los esclavizados (véase esa cita).",
+        "fr": "En 1852, Frederick Douglass demanda ce que le 4 Juillet signifiait pour les esclaves (voir cette citation)."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "sor-juana-om-aristoteles-hade-lagat-mat",
+      "original": {
+        "lang": "es",
+        "text": "Bien dijo Lupercio Leonardo, que bien se puede filosofar y aderezar la cena. Si Aristóteles hubiera guisado, mucho más hubiera escrito."
+      },
+      "translation": {
+        "sv": "Lupercio Leonardo hade rätt i att man mycket väl kan filosofera och laga middag. Om Aristoteles hade lagat mat skulle han ha skrivit mycket mer.",
+        "en": "Lupercio Leonardo was right to say that one can well philosophise and prepare supper. Had Aristotle cooked, he would have written much more.",
+        "de": "Lupercio Leonardo hatte recht: Man kann sehr wohl philosophieren und das Abendessen zubereiten. Hätte Aristoteles gekocht, hätte er viel mehr geschrieben.",
+        "fr": "Lupercio Leonardo avait raison de dire qu’on peut fort bien philosopher et préparer le souper. Si Aristote avait fait la cuisine, il aurait écrit bien davantage."
+      },
+      "person": {
+        "sv": "Sor Juana Inés de la Cruz",
+        "en": "Sor Juana Inés de la Cruz",
+        "de": "Sor Juana Inés de la Cruz",
+        "es": "Sor Juana Inés de la Cruz",
+        "fr": "Sor Juana Inés de la Cruz"
+      },
+      "work": {
+        "sv": "Svar till syster Filotea de la Cruz, Mexiko",
+        "en": "Reply to Sister Filotea de la Cruz, Mexico City",
+        "de": "Antwort an Schwester Filotea de la Cruz, Mexiko-Stadt",
+        "es": "Respuesta a sor Filotea de la Cruz, Ciudad de México",
+        "fr": "Réponse à sœur Filotea de la Cruz, Mexico"
+      },
+      "year": 1691,
+      "edtf": "1691-03-01",
+      "event": "sor-juana-respuesta-1691",
+      "sources": [
+        {
+          "id": "ws-es-respuesta-sor-filotea",
+          "locator": "Stycket som börjar ”Pues ¿qué os pudiera contar, Señora, de los secretos naturales…”; brevet är daterat 1 mars 1691"
+        }
+      ],
+      "rights": "public-domain",
+      "review": "source-checked"
+    },
+    {
+      "id": "douglass-vad-ar-fjarde-juli",
+      "original": {
+        "lang": "en",
+        "text": "What, to the American slave, is your 4th of July? I answer: a day that reveals to him, more than all other days in the year, the gross injustice and cruelty to which he is the constant victim."
+      },
+      "translation": {
+        "sv": "Vad är er fjärde juli för den amerikanske slaven? Jag svarar: en dag som mer än alla andra dagar på året visar honom den grova orättvisa och grymhet som han ständigt utsätts för.",
+        "de": "Was ist für den amerikanischen Sklaven euer 4. Juli? Ich antworte: ein Tag, der ihm mehr als alle anderen Tage des Jahres das schreiende Unrecht und die Grausamkeit vor Augen führt, deren ständiges Opfer er ist.",
+        "es": "¿Qué es para el esclavo estadounidense vuestro 4 de julio? Respondo: un día que le revela, más que todos los demás días del año, la flagrante injusticia y la crueldad de las que es víctima constante.",
+        "fr": "Qu’est-ce que votre 4 Juillet pour l’esclave américain ? Je réponds : un jour qui lui révèle, plus que tous les autres jours de l’année, l’injustice flagrante et la cruauté dont il est la victime constante."
+      },
+      "person": {
+        "sv": "Frederick Douglass",
+        "en": "Frederick Douglass",
+        "de": "Frederick Douglass",
+        "es": "Frederick Douglass",
+        "fr": "Frederick Douglass"
+      },
+      "work": {
+        "sv": "Talet ”Vad är fjärde juli för slaven?” i Rochester, New York",
+        "en": "The speech ‘What to the Slave Is the Fourth of July?’ in Rochester, New York",
+        "de": "Die Rede „Was ist der 4. Juli für den Sklaven?“ in Rochester, New York",
+        "es": "El discurso «¿Qué es el 4 de julio para el esclavo?» en Rochester, Nueva York",
+        "fr": "Le discours « Qu’est-ce que le 4 Juillet pour l’esclave ? » à Rochester, New York"
+      },
+      "year": 1852,
+      "edtf": "1852-07-05",
+      "sources": [
+        {
+          "id": "tah-douglass-fourth-of-july",
+          "locator": "Avsnittet ”Document”, efter stycket som börjar ”There is not a man beneath the canopy of heaven”"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Talet hölls inför Ladies’ Anti-Slavery Society i Rochester.",
+        "en": "The speech was given to the Ladies’ Anti-Slavery Society of Rochester.",
+        "de": "Die Rede wurde vor der Ladies’ Anti-Slavery Society in Rochester gehalten.",
+        "es": "El discurso se pronunció ante la Ladies’ Anti-Slavery Society de Rochester.",
+        "fr": "Le discours fut prononcé devant la Ladies’ Anti-Slavery Society de Rochester."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "lincoln-gettysburg-folkets-styre",
+      "original": {
+        "lang": "en",
+        "text": "… that government of the people, by the people, for the people, shall not perish from the earth."
+      },
+      "translation": {
+        "sv": "… att folkets styre, genom folket och för folket, inte ska försvinna från jorden.",
+        "de": "… dass die Regierung des Volkes, durch das Volk und für das Volk nicht von der Erde verschwinden wird.",
+        "es": "… que el gobierno del pueblo, por el pueblo y para el pueblo no desaparecerá de la tierra.",
+        "fr": "… que le gouvernement du peuple, par le peuple et pour le peuple ne disparaîtra pas de la terre."
+      },
+      "person": {
+        "sv": "Abraham Lincoln",
+        "en": "Abraham Lincoln",
+        "de": "Abraham Lincoln",
+        "es": "Abraham Lincoln",
+        "fr": "Abraham Lincoln"
+      },
+      "work": {
+        "sv": "Talet i Gettysburg, sista meningen (Bliss-avskriften)",
+        "en": "Gettysburg Address, final sentence (Bliss copy)",
+        "de": "Gettysburg-Rede, letzter Satz (Bliss-Abschrift)",
+        "es": "Discurso de Gettysburg, última frase (copia Bliss)",
+        "fr": "Discours de Gettysburg, dernière phrase (copie Bliss)"
+      },
+      "year": 1863,
+      "edtf": "1863-11-19",
+      "event": "slaget-vid-gettysburg",
+      "sources": [
+        {
+          "id": "alo-gettysburg-address",
+          "locator": "Bliss-avskriften, sista stycket"
+        },
+        {
+          "id": "loc-gettysburg-nicolay",
+          "locator": "Nicolay-avskriften, sista stycket"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Lincolns egna avskrifter skiljer sig något: Nicolay-avskriften saknar kommatecknen, och Hay-avskriften har ”this government”.",
+        "en": "Lincoln’s own copies differ slightly: the Nicolay copy lacks the commas, and the Hay copy has ‘this government’.",
+        "de": "Lincolns eigene Abschriften weichen leicht voneinander ab: Der Nicolay-Abschrift fehlen die Kommas, die Hay-Abschrift hat „this government“.",
+        "es": "Las copias del propio Lincoln difieren algo: la copia Nicolay no tiene las comas y la copia Hay dice «this government».",
+        "fr": "Les copies de Lincoln diffèrent un peu : la copie Nicolay n’a pas les virgules et la copie Hay porte « this government »."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "fn-alla-manniskor-fods-fria",
+      "original": {
+        "lang": "en",
+        "text": "All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood."
+      },
+      "translation": {
+        "sv": "Alla människor är födda fria och lika i värdighet och rättigheter. De har förnuft och samvete och bör handla mot varandra i en anda av broderskap.",
+        "de": "Alle Menschen sind frei und gleich an Würde und Rechten geboren. Sie sind mit Vernunft und Gewissen begabt und sollen einander im Geist der Brüderlichkeit begegnen.",
+        "es": "Todos los seres humanos nacen libres e iguales en dignidad y derechos. Están dotados de razón y conciencia y deben comportarse fraternalmente los unos con los otros.",
+        "fr": "Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité."
+      },
+      "work": {
+        "sv": "FN:s allmänna förklaring om de mänskliga rättigheterna, artikel 1",
+        "en": "Universal Declaration of Human Rights, Article 1",
+        "de": "Allgemeine Erklärung der Menschenrechte, Artikel 1",
+        "es": "Declaración Universal de los Derechos Humanos, artículo 1",
+        "fr": "Déclaration universelle des droits de l’homme, article premier"
+      },
+      "year": 1948,
+      "edtf": "1948-12-10",
+      "event": "manskliga-rattigheter-1948",
+      "sources": [
+        {
+          "id": "ws-en-udhr",
+          "locator": "Artikel 1"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Översättningarna här är Historia-globens egna, inte FN:s officiella texter.",
+        "en": "The translations here are Historia-globen’s own, not the official UN texts.",
+        "de": "Die Übersetzungen hier sind die von Historia-globen, nicht die amtlichen UN-Fassungen.",
+        "es": "Las traducciones son de Historia-globen, no los textos oficiales de la ONU.",
+        "fr": "Les traductions sont celles d’Historia-globen, pas les textes officiels de l’ONU."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "te-tiriti-tino-rangatiratanga",
+      "original": {
+        "lang": "mi",
+        "text": "Ko te tuarua Ko te Kuini o Ingarani ka wakarite ka wakaae ki nga Rangatira ki nga hapu – ki nga tangata katoa o Nu Tirani te tino rangatiratanga o o ratou wenua o ratou kainga me o ratou taonga katoa."
+      },
+      "translation": {
+        "sv": "Den andra: Drottningen av England ordnar och samtycker till att hövdingarna, stammarna (hapu) och alla Nya Zeelands människor behåller fullt hövdingavälde (tino rangatiratanga) över sina land, sina boplatser och alla sina skatter (taonga).",
+        "en": "The second: the Queen of England arranges and agrees that the chiefs, the sub-tribes (hapū) and all the people of New Zealand keep full chieftainship (tino rangatiratanga) over their lands, their villages and all their treasures (taonga).",
+        "de": "Der zweite: Die Königin von England ordnet an und stimmt zu, dass die Häuptlinge, die Stämme (hapū) und alle Menschen Neuseelands die volle Häuptlingsherrschaft (tino rangatiratanga) über ihr Land, ihre Dörfer und alle ihre Schätze (taonga) behalten.",
+        "es": "El segundo: la Reina de Inglaterra dispone y acepta que los jefes, las tribus (hapū) y todas las personas de Nueva Zelanda conserven la plena jefatura (tino rangatiratanga) sobre sus tierras, sus aldeas y todos sus tesoros (taonga).",
+        "fr": "Le deuxième : la Reine d’Angleterre dispose et accepte que les chefs, les tribus (hapū) et tous les habitants de la Nouvelle-Zélande conservent la pleine chefferie (tino rangatiratanga) sur leurs terres, leurs villages et tous leurs trésors (taonga)."
+      },
+      "work": {
+        "sv": "Waitangifördraget (Te Tiriti o Waitangi), maoriska texten, artikel 2",
+        "en": "Treaty of Waitangi (Te Tiriti o Waitangi), Māori text, Article 2",
+        "de": "Vertrag von Waitangi (Te Tiriti o Waitangi), Māori-Text, Artikel 2",
+        "es": "Tratado de Waitangi (Te Tiriti o Waitangi), texto maorí, artículo 2",
+        "fr": "Traité de Waitangi (Te Tiriti o Waitangi), texte maori, article 2"
+      },
+      "year": 1840,
+      "edtf": "1840-02-06",
+      "event": "waitangifordraget",
+      "sources": [
+        {
+          "id": "ws-te-tiriti-o-waitangi",
+          "locator": "Ko te tuarua (artikel 2), första meningen, Waitangiarket"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Den maoriska och den engelska texten skiljer sig åt; de flesta hövdingar skrev under den maoriska. Översättningen är Historia-globens egen, och nyckelorden står kvar på maoriska.",
+        "en": "The Māori and English texts differ; most chiefs signed the Māori one. The translation is Historia-globen’s own, and the key words are left in Māori.",
+        "de": "Der Māori-Text und der englische Text weichen voneinander ab; die meisten Häuptlinge unterzeichneten den Māori-Text. Die Übersetzung stammt von Historia-globen, die Schlüsselwörter bleiben auf Māori.",
+        "es": "Los textos maorí e inglés difieren; la mayoría de los jefes firmó el maorí. La traducción es de Historia-globen y las palabras clave quedan en maorí.",
+        "fr": "Les textes maori et anglais diffèrent ; la plupart des chefs ont signé le texte maori. La traduction est celle d’Historia-globen, et les mots clés restent en maori."
+      },
+      "review": "source-checked"
+    }
+  ]
+}

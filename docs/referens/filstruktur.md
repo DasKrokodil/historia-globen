@@ -64,6 +64,8 @@ js/ui/viewmenu.js     mobilmenyn Meny (Lager, Fokus, Turer, Platt vy, Kom igång
 js/ui/zoomlevels.js   vad som syns på vilken zoomnivå: tre nivåer och tröskelvärden (#358)
 js/ui/areacurve.js    rikets yta över tid som SVG-kurva i faktarutan (#77)
 js/ui/citation.js     kopierbara hänvisningar till händelsens registrerade källor (#844)
+js/ui/citat.js        kortet Dagens citat under Mer (#2617)
+js/citat-rules.js     urvalet av dagens citat efter datum, spritt över världsdelar och tider (#2617)
 js/ui/legend.js       teckenförklaring, klickruta för religioner och information om dämpade lager (#166, #235)
 js/ui/level-switch.js nivåväxlaren: en rad knappar för nivåer i ordning med en dörr (pil) vid kanten; används för tidsreglagen "Före 3000 f.Kr." och "3000 f.Kr.–i dag" och delas med lägesväxlaren i #1517 (#1959)
 js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för faktarutans rubrik (#1419)
@@ -114,6 +116,7 @@ data/intro.json       introduktionens steg och referenser till befintliga hände
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
 data/turer/           guidade turer: index.json och en fil per tur (#47, beslut 2026-11-01)
 data/sources.json     källregister
+data/citat.json       Dagens citat: original, egna översättningar och exakt plats i källan (#566, #2618)
 data/version.json     versionsnummer och länk till releaserna
 data/affisch-a.json   godkända blad för affisch A: vilka händelser och källor år 1000 har (#2582, #2586)
 data/licenses.json    genererat register över källornas licensuppgifter (#393)

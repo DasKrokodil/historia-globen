@@ -1,0 +1,450 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "inkariket-fall",
+  "title": {
+    "sv": "Hur föll Inkariket?",
+    "en": "How did the Inca Empire fall?",
+    "fr": "Comment l'Empire inca est-il tombé ?",
+    "de": "Wie fiel das Inkareich?",
+    "es": "¿Cómo cayó el Imperio inca?"
+  },
+  "summary": {
+    "sv": "Från farsoten och brödrakriget till Cajamarca 1532, Vilcabamba 1572 och vems röster som finns kvar.",
+    "en": "From the epidemic and the war between the brothers to Cajamarca in 1532, Vilcabamba in 1572 and whose voices have survived.",
+    "fr": "De l'épidémie et de la guerre entre les frères à Cajamarca en 1532, à Vilcabamba en 1572 et aux voix qui nous sont parvenues.",
+    "de": "Von der Seuche und dem Bruderkrieg über Cajamarca 1532 bis Vilcabamba 1572, und wessen Stimmen erhalten geblieben sind.",
+    "es": "De la epidemia y la guerra entre hermanos a Cajamarca en 1532, Vilcabamba en 1572 y las voces que se han conservado."
+  },
+  "empire": "inkariket",
+  "review": "source-checked",
+  "lesson": {
+    "grades": "7-9",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 7–9, Samhällsomvandlingar: högkulturer i olika delar av världen, här Anderna. Turen visar hur ett sådant rike föll.",
+          "en": "Linked to Lgr22, history in years 7–9, Social transformations: advanced civilisations in different parts of the world, here the Andes. The tour shows how such an empire fell.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l'école obligatoire), histoire en classes 7 à 9 (numérotation suédoise), transformations des sociétés : les grandes civilisations dans différentes parties du monde, ici les Andes. La visite montre comment un tel empire est tombé.",
+          "de": "Bezogen auf Lgr22, Geschichte in den Klassen 7–9, gesellschaftlicher Wandel: Hochkulturen in verschiedenen Teilen der Welt, hier die Anden. Die Tour zeigt, wie ein solches Reich fiel.",
+          "es": "Vinculado a Lgr22, historia en los cursos 7–9, transformaciones sociales: altas culturas en distintas partes del mundo, aquí los Andes. El recorrido muestra cómo cayó un imperio así."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      },
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 7–9: att tolka historiska källor och granska dem källkritiskt.",
+          "en": "Linked to Lgr22, history in years 7–9: interpreting historical sources and examining them critically.",
+          "fr": "En lien avec Lgr22, histoire en classes 7 à 9 : interpréter des sources historiques et les examiner de façon critique.",
+          "de": "Bezogen auf Lgr22, Geschichte in den Klassen 7–9: historische Quellen deuten und quellenkritisch prüfen.",
+          "es": "Vinculado a Lgr22, historia en los cursos 7–9: interpretar fuentes históricas y examinarlas con espíritu crítico."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Inga särskilda. Visa gärna Anderna, Cusco och Quito på globen innan turen börjar.",
+      "en": "None in particular. You may want to show the Andes, Cusco and Quito on the globe before the tour starts.",
+      "fr": "Aucun en particulier. Montrez de préférence les Andes, Cusco et Quito sur le globe avant le début de la visite.",
+      "de": "Keine besonderen. Zeigen Sie am besten die Anden, Cusco und Quito auf dem Globus, bevor die Tour beginnt.",
+      "es": "Ninguno en especial. Conviene mostrar los Andes, Cusco y Quito en el globo antes de empezar el recorrido."
+    },
+    "teacher": {
+      "sv": "Gör så här: öppna För lärare, välj Starta som lektion och välj Hur föll Inkariket? under Hur föll det?. Visa turen med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Turen har 8 steg, från 1527 till 1615. Be eleverna titta på märkningen i varje kort, som säger vad källorna vet. Stanna vid de fem frågorna (Två bröder, en tron, Manco Inca och Cusco, Hur många dog?, Vilcabamba faller och Vems röster finns kvar?) och låt eleverna prata i par. Begrepp: inka används både om härskaren och om folket; inkafolket själva kallade riket Tawantinsuyu. Cusco var huvudstaden. Vicekung är den som styr ett land i kungens ställe, här i Peru för den spanske kungen. En krönika är här en historiebok skriven av någon som levde nära händelserna. Mestis var ordet i det spanska kolonialsamhället för en person med en spansk och en inhemsk förälder. Att veta: inkafolket höll räkning med knutna snören, khipu, men skrev inte böcker. Därför kommer nästan allt vi läser från spanjorer eller från personer som skrev på spanska efter erövringen. Svarsriktning: När föll riket? Det går att argumentera för båda åren. Guaman Poma: krönikan låg i ett bibliotek i Danmark, och kungen den var skriven till fick den aldrig. Tid: 5 minuter start, 20 minuter tur och 5 minuter exit ticket.",
+      "en": "How to: open Teacher tools, choose Start as a lesson and choose How did the Inca Empire fall? under How did it fall?. Use the Presentation mode button or let the students go through it in pairs. The tour has 8 steps, from 1527 to 1615. Ask the students to look at the label on each card, which says what the sources know. Stop at the five questions (Two brothers, one throne, Manco Inca and Cusco, How many died?, Vilcabamba falls and Whose voices have survived?) and let the students talk in pairs. Terms: Inca is used both for the ruler and for the people; the Incas themselves called the empire Tawantinsuyu. Cusco was the capital. A viceroy is someone who rules a country in place of the king, here in Peru for the Spanish king. A chronicle is here a history book written by someone who lived close to the events. Mestizo was the word in Spanish colonial society for a person with one Spanish and one Indigenous parent. Good to know: the Incas kept records with knotted cords, khipu, but did not write books. That is why almost everything we read comes from Spaniards or from people who wrote in Spanish after the conquest. Answer direction: When did the empire fall? Both years can be argued for. Guaman Poma: the chronicle lay in a library in Denmark, and the king it was written to never received it. Timing: 5 minutes to start, 20 minutes of tour and 5 minutes of exit ticket.",
+      "fr": "Déroulement : ouvrez Pour les enseignants, choisissez Commencer comme leçon puis « Comment l'Empire inca est-il tombé ? » sous « Comment est-il tombé ? ». Utilisez le bouton Mode présentation ou laissez les élèves la parcourir en binômes. La visite compte 8 étapes, de 1527 à 1615. Demandez aux élèves de regarder l'étiquette de chaque carte, qui indique ce que savent les sources. Arrêtez-vous aux cinq questions (Deux frères, un trône, Manco Inca et Cusco, Combien sont morts ?, Vilcabamba tombe et Quelles voix nous sont parvenues ?) et laissez les élèves en parler en binômes. Notions : Inca désigne à la fois le souverain et le peuple ; les Incas eux-mêmes appelaient l'empire Tawantinsuyu. Cusco était la capitale. Un vice-roi gouverne un pays à la place du roi, ici au Pérou pour le roi d'Espagne. Une chronique est ici un livre d'histoire écrit par quelqu'un qui a vécu près des événements. Métis était le mot employé dans la société coloniale espagnole pour une personne ayant un parent espagnol et un parent autochtone. Bon à savoir : les Incas tenaient leurs comptes avec des cordelettes nouées, les khipus, mais n'écrivaient pas de livres. C'est pourquoi presque tout ce que nous lisons vient d'Espagnols ou de personnes qui ont écrit en espagnol après la conquête. Pistes de réponse : Quand l'empire est-il tombé ? On peut défendre les deux dates. Guaman Poma : la chronique se trouvait dans une bibliothèque au Danemark, et le roi à qui elle était destinée ne la reçut jamais. Durée : 5 minutes d'introduction, 20 minutes de visite et 5 minutes de ticket de sortie.",
+      "de": "So geht es: Öffnen Sie „Für Lehrkräfte“, wählen Sie „Als Unterricht starten“ und dann „Wie fiel das Inkareich?“ unter „Wie kam es zum Fall?“. Verwenden Sie die Schaltfläche „Präsentationsmodus“ oder lassen Sie die Klasse sie zu zweit durchgehen. Die Tour hat 8 Schritte, von 1527 bis 1615. Lassen Sie die Klasse auf die Kennzeichnung jeder Karte achten: Sie sagt, was die Quellen wissen. Halten Sie bei den fünf Fragen an (Zwei Brüder, ein Thron, Manco Inca und Cusco, Wie viele starben?, Vilcabamba fällt und Wessen Stimmen sind erhalten?) und lassen Sie die Klasse zu zweit darüber sprechen. Begriffe: Inka bezeichnet sowohl den Herrscher als auch das Volk; die Inka selbst nannten das Reich Tawantinsuyu. Cusco war die Hauptstadt. Ein Vizekönig regiert ein Land an Stelle des Königs, hier in Peru für den spanischen König. Eine Chronik ist hier ein Geschichtsbuch, das jemand schrieb, der den Ereignissen nahe war. Mestize war in der spanischen Kolonialgesellschaft das Wort für eine Person mit einem spanischen und einem indigenen Elternteil. Gut zu wissen: Die Inka führten Buch mit geknoteten Schnüren, Khipu, schrieben aber keine Bücher. Deshalb stammt fast alles, was wir lesen, von Spaniern oder von Menschen, die nach der Eroberung auf Spanisch schrieben. Antwortrichtung: Wann fiel das Reich? Für beide Jahre gibt es Argumente. Guaman Poma: Die Chronik lag in einer Bibliothek in Dänemark, und der König, an den sie gerichtet war, erhielt sie nie. Zeit: 5 Minuten Einstieg, 20 Minuten Tour, 5 Minuten Exit-Ticket.",
+      "es": "Cómo hacerlo: abra Para docentes, elija Empezar como lección y elija «¿Cómo cayó el Imperio inca?» en «¿Cómo cayó?». Use el botón Modo presentación o deje que los alumnos lo recorran por parejas. El recorrido tiene 8 pasos, de 1527 a 1615. Pida a los alumnos que se fijen en la etiqueta de cada tarjeta, que dice lo que saben las fuentes. Deténgase en las cinco preguntas (Dos hermanos, un trono, Manco Inca y Cusco, ¿Cuántos murieron?, Cae Vilcabamba y ¿Qué voces se han conservado?) y deje que los alumnos hablen por parejas. Conceptos: inca se usa tanto para el soberano como para el pueblo; los propios incas llamaban al imperio Tawantinsuyu. Cusco era la capital. Un virrey gobierna un país en lugar del rey, aquí en el Perú para el rey de España. Una crónica es aquí un libro de historia escrito por alguien que vivió cerca de los hechos. Mestizo era la palabra de la sociedad colonial española para una persona con un progenitor español y otro indígena. Conviene saber: los incas llevaban sus cuentas con cuerdas anudadas, los quipus, pero no escribían libros. Por eso casi todo lo que leemos procede de españoles o de personas que escribieron en español después de la conquista. Orientación para las respuestas: ¿Cuándo cayó el imperio? Se puede argumentar a favor de las dos fechas. Guaman Poma: la crónica estaba en una biblioteca de Dinamarca y el rey al que iba dirigida nunca la recibió. Tiempo: 5 minutos de inicio, 20 minutos de recorrido y 5 minutos de ticket de salida."
+    },
+    "exitTicket": {
+      "sv": "Ge två saker som gjorde Inkariket svagare innan spanjorerna kom, och en sak som källorna är oense om.",
+      "en": "Give two things that made the Inca Empire weaker before the Spaniards came, and one thing that the sources disagree about.",
+      "fr": "Donnez deux éléments qui ont affaibli l'Empire inca avant l'arrivée des Espagnols, et un point sur lequel les sources ne s'accordent pas.",
+      "de": "Nennen Sie zwei Dinge, die das Inkareich schwächten, bevor die Spanier kamen, und eine Sache, über die die Quellen uneins sind.",
+      "es": "Dé dos cosas que debilitaron el Imperio inca antes de que llegaran los españoles y una cosa en la que no coinciden las fuentes."
+    },
+    "sourceDetective": [
+      {
+        "event": "atahualpa-avrattas",
+        "questions": [
+          {
+            "sv": "Rutan i faktarutan nämner två datum för Atahualpas död. Vilka är de, och vilken källa anger vilket?",
+            "en": "The box in the fact box mentions two dates for Atahualpa's death. What are they, and which source gives which?",
+            "fr": "L'encadré de la fiche mentionne deux dates pour la mort d'Atahualpa. Lesquelles, et quelle source donne laquelle ?",
+            "de": "Der Kasten im Faktenfeld nennt zwei Daten für Atahualpas Tod. Welche sind es, und welche Quelle nennt welches?",
+            "es": "El recuadro de la ficha menciona dos fechas para la muerte de Atahualpa. ¿Cuáles son y qué fuente da cada una?"
+          },
+          {
+            "sv": "Vad kan förklara att en källa har ett annat datum, när den andra källan säger att han begravdes det datumet?",
+            "en": "What might explain that one source has a different date, when the other source says that he was buried on that date?",
+            "fr": "Qu'est-ce qui pourrait expliquer qu'une source donne une autre date, alors que l'autre source dit qu'il fut enterré ce jour-là ?",
+            "de": "Was könnte erklären, dass eine Quelle ein anderes Datum nennt, während die andere sagt, er sei an diesem Tag begraben worden?",
+            "es": "¿Qué podría explicar que una fuente dé otra fecha, cuando la otra fuente dice que fue enterrado ese día?"
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "farsoten",
+      "at": 1527,
+      "camera": {
+        "lat": -5.0,
+        "lon": -78.0,
+        "zoom": 1.0
+      },
+      "chapter": {
+        "sv": "Sjukdomen",
+        "en": "The disease",
+        "fr": "La maladie",
+        "de": "Die Krankheit",
+        "es": "La enfermedad"
+      },
+      "title": {
+        "sv": "En farsot före erövrarna, 1527",
+        "en": "An epidemic before the conquerors, 1527",
+        "fr": "Une épidémie avant les conquérants, 1527",
+        "de": "Eine Seuche vor den Eroberern, 1527",
+        "es": "Una epidemia antes que los conquistadores, 1527"
+      },
+      "status": "omtvistat",
+      "text": {
+        "sv": "En epidemi når Anderna på 1520-talet, flera år innan spanjorerna marscherar in i riket. Inkan Huayna Capac dör i den, liksom sonen Ninan Cuyochi, som var utsedd att efterträda honom. Källorna anger 1527 eller 1528. Forskare är oense om vilken sjukdom det var: de flesta tror på smittkoppor, men andra har föreslagit mässling, malaria eller en sjukdom som redan fanns i Anderna.",
+        "en": "An epidemic reaches the Andes in the 1520s, several years before the Spaniards march into the empire. The Inca Huayna Capac dies in it, as does his son Ninan Cuyochi, who had been chosen to succeed him. The sources give 1527 or 1528. Researchers disagree about which disease it was: most think it was smallpox, but others have suggested measles, malaria or a disease that already existed in the Andes.",
+        "fr": "Une épidémie atteint les Andes dans les années 1520, plusieurs années avant que les Espagnols n'entrent dans l'empire. L'Inca Huayna Capac en meurt, de même que son fils Ninan Cuyochi, qui avait été désigné pour lui succéder. Les sources donnent 1527 ou 1528. Les chercheurs ne s'accordent pas sur la maladie : la plupart pensent à la variole, mais d'autres ont proposé la rougeole, le paludisme ou une maladie qui existait déjà dans les Andes.",
+        "de": "Eine Seuche erreicht die Anden in den 1520er-Jahren, mehrere Jahre bevor die Spanier in das Reich einmarschieren. Der Inka Huayna Capac stirbt daran, ebenso sein Sohn Ninan Cuyochi, der als Nachfolger bestimmt war. Die Quellen nennen 1527 oder 1528. Die Forschung ist uneins, um welche Krankheit es sich handelte: Die meisten denken an Pocken, andere haben Masern, Malaria oder eine Krankheit vorgeschlagen, die es in den Anden schon gab.",
+        "es": "Una epidemia llega a los Andes en la década de 1520, varios años antes de que los españoles entren en el imperio. El inca Huayna Capac muere a causa de ella, igual que su hijo Ninan Cuyochi, que había sido designado para sucederle. Las fuentes dan 1527 o 1528. Los investigadores no coinciden en qué enfermedad fue: la mayoría cree que fue la viruela, pero otros han propuesto el sarampión, la malaria o una enfermedad que ya existía en los Andes."
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "sources": [
+        "wp-huayna-capac",
+        "wp-inca-civil-war",
+        "wp-conquest-inca"
+      ]
+    },
+    {
+      "id": "inbordeskriget",
+      "at": 1532,
+      "camera": {
+        "lat": -8.0,
+        "lon": -76.0,
+        "zoom": 0.9
+      },
+      "chapter": {
+        "sv": "Bröderna",
+        "en": "The brothers",
+        "fr": "Les frères",
+        "de": "Die Brüder",
+        "es": "Los hermanos"
+      },
+      "title": {
+        "sv": "Två bröder, en tron, 1529–1532",
+        "en": "Two brothers, one throne, 1529–1532",
+        "fr": "Deux frères, un trône, 1529–1532",
+        "de": "Zwei Brüder, ein Thron, 1529–1532",
+        "es": "Dos hermanos, un trono, 1529–1532"
+      },
+      "status": "belagt",
+      "text": {
+        "sv": "Efter Huayna Capacs död har adeln i Cusco Huáscar som inka, medan hans bror Atahualpa har den gamla armén i norr, där hans anhängare gör Quito till en ny huvudstad. Ett inbördeskrig börjar, enligt en källa 1529. I januari 1532 förintas Huáscars armé vid Quipaipan nära Cusco, och Huáscar tas till fånga. Kriget har beskrivits som en viktig orsak till att spanjorerna sedan kunde erövra riket.",
+        "en": "After Huayna Capac's death the nobility in Cusco support Huáscar as Inca, while his brother Atahualpa has the old army in the north, where his supporters make Quito a new capital. A civil war begins, according to one source in 1529. In January 1532 Huáscar's army is wiped out at Quipaipan near Cusco, and Huáscar is captured. The war has been described as an important reason why the Spaniards were then able to conquer the empire.",
+        "fr": "Après la mort de Huayna Capac, la noblesse de Cusco soutient Huáscar comme Inca, tandis que son frère Atahualpa dispose de l'ancienne armée du nord, où ses partisans font de Quito une nouvelle capitale. Une guerre civile commence, en 1529 selon une source. En janvier 1532, l'armée de Huáscar est anéantie à Quipaipan, près de Cusco, et Huáscar est fait prisonnier. Cette guerre a été décrite comme une raison importante pour laquelle les Espagnols purent ensuite conquérir l'empire.",
+        "de": "Nach dem Tod Huayna Capacs unterstützt der Adel in Cusco Huáscar als Inka, während sein Bruder Atahualpa das alte Heer im Norden hat, wo seine Anhänger Quito zu einer neuen Hauptstadt machen. Ein Bürgerkrieg beginnt, laut einer Quelle 1529. Im Januar 1532 wird Huáscars Heer bei Quipaipan nahe Cusco, vernichtet, und Huáscar wird gefangen genommen. Der Krieg wurde als ein wichtiger Grund beschrieben, warum die Spanier das Reich danach erobern konnten.",
+        "es": "Tras la muerte de Huayna Capac, la nobleza de Cusco apoya a Huáscar como inca, mientras que su hermano Atahualpa tiene el antiguo ejército del norte, donde sus partidarios hacen de Quito una nueva capital. Comienza una guerra civil, según una fuente en 1529. En enero de 1532 el ejército de Huáscar es aniquilado en Quipaipan, cerca de Cusco, y Huáscar es capturado. La guerra se ha descrito como una razón importante por la que los españoles pudieron después conquistar el imperio."
+      },
+      "question": {
+        "sv": "Varför kan ett inbördeskrig göra ett rike lättare att erövra?",
+        "en": "Why can a civil war make an empire easier to conquer?",
+        "fr": "Pourquoi une guerre civile peut-elle rendre un empire plus facile à conquérir ?",
+        "de": "Warum kann ein Bürgerkrieg ein Reich leichter eroberbar machen?",
+        "es": "¿Por qué una guerra civil puede hacer que un imperio sea más fácil de conquistar?"
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "sources": [
+        "wp-inca-civil-war",
+        "wp-huayna-capac"
+      ]
+    },
+    {
+      "id": "cajamarca",
+      "at": 1532,
+      "camera": {
+        "lat": -7.157,
+        "lon": -78.517,
+        "zoom": 1.6
+      },
+      "chapter": {
+        "sv": "Mötet",
+        "en": "The meeting",
+        "fr": "La rencontre",
+        "de": "Die Begegnung",
+        "es": "El encuentro"
+      },
+      "title": {
+        "sv": "Cajamarca, 1532",
+        "en": "Cajamarca, 1532",
+        "fr": "Cajamarca, 1532",
+        "de": "Cajamarca, 1532",
+        "es": "Cajamarca, 1532"
+      },
+      "status": "belagt",
+      "text": {
+        "sv": "Den 16 november 1532 möter Atahualpa spanjorerna på torget i Cajamarca. Han har omkring 6 000 följeslagare med sig, de flesta obeväpnade, medan hans stora armé är kvar längre söderut. Francisco Pizarros 168 män anfaller. Tusentals dödas, och Atahualpa tas till fånga.",
+        "en": "On 16 November 1532 Atahualpa meets the Spaniards in the square at Cajamarca. He has about 6,000 followers with him, most of them unarmed, while his large army has stayed further south. Francisco Pizarro's 168 men attack. Thousands are killed, and Atahualpa is captured.",
+        "fr": "Le 16 novembre 1532, Atahualpa rencontre les Espagnols sur la place de Cajamarca. Il est accompagné d'environ 6 000 personnes, pour la plupart sans armes, tandis que sa grande armée est restée plus au sud. Les 168 hommes de Francisco Pizarro attaquent. Des milliers de personnes sont tuées, et Atahualpa est fait prisonnier.",
+        "de": "Am 16. November 1532 trifft Atahualpa die Spanier auf dem Platz von Cajamarca. Er hat etwa 6 000 Begleiter dabei, die meisten unbewaffnet, während sein großes Heer weiter südlich geblieben ist. Die 168 Männer Francisco Pizarros greifen an. Tausende werden getötet, und Atahualpa wird gefangen genommen.",
+        "es": "El 16 de noviembre de 1532, Atahualpa se encuentra con los españoles en la plaza de Cajamarca. Lleva consigo unos 6000 acompañantes, la mayoría desarmados, mientras su gran ejército se ha quedado más al sur. Los 168 hombres de Francisco Pizarro atacan. Miles de personas mueren y Atahualpa es capturado."
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "slaget-vid-cajamarca",
+      "sources": [
+        "wp-cajamarca-1532",
+        "wp-conquest-inca"
+      ]
+    },
+    {
+      "id": "losen",
+      "at": 1533,
+      "camera": {
+        "lat": -7.157,
+        "lon": -78.517,
+        "zoom": 1.4
+      },
+      "chapter": {
+        "sv": "Härskaren",
+        "en": "The ruler",
+        "fr": "Le souverain",
+        "de": "Der Herrscher",
+        "es": "El soberano"
+      },
+      "title": {
+        "sv": "Lösensumman, 1533",
+        "en": "The ransom, 1533",
+        "fr": "La rançon, 1533",
+        "de": "Das Lösegeld, 1533",
+        "es": "El rescate, 1533"
+      },
+      "status": "belagt",
+      "text": {
+        "sv": "Atahualpa erbjuder sig att fylla ett stort rum med guld och dubbelt så mycket silver. Skatterna förs till Cajamarca, men Pizarro friger honom inte. Från fångenskapen ger Atahualpa order om att Huáscar ska dödas. Efter en skenrättegång, där han bland annat anklagas för avgudadyrkan, stryps Atahualpa 1533. Källorna anger olika dagar, den 26 juli eller den 29 augusti.",
+        "en": "Atahualpa offers to fill a large room with gold and twice as much with silver. The treasure is brought to Cajamarca, but Pizarro does not release him. From captivity Atahualpa orders Huáscar to be killed. After a show trial, in which he is accused of idolatry among other things, Atahualpa is strangled in 1533. The sources give different days, 26 July or 29 August.",
+        "fr": "Atahualpa propose de remplir une grande salle d'or et deux fois plus d'argent. Les trésors sont apportés à Cajamarca, mais Pizarro ne le libère pas. De sa captivité, Atahualpa ordonne que Huáscar soit tué. Après un simulacre de procès, où il est notamment accusé d'idolâtrie, Atahualpa est étranglé en 1533. Les sources donnent des jours différents, le 26 juillet ou le 29 août.",
+        "de": "Atahualpa bietet an, einen großen Raum mit Gold und doppelt so viel mit Silber zu füllen. Die Schätze werden nach Cajamarca gebracht, aber Pizarro lässt ihn nicht frei. Aus der Gefangenschaft befiehlt Atahualpa, Huáscar zu töten. Nach einem Schauprozess, in dem er unter anderem des Götzendienstes beschuldigt wird, wird Atahualpa 1533 erdrosselt. Die Quellen nennen verschiedene Tage, den 26. Juli oder den 29. August.",
+        "es": "Atahualpa ofrece llenar una gran sala de oro y dos veces más de plata. Los tesoros se llevan a Cajamarca, pero Pizarro no lo libera. Desde su cautiverio, Atahualpa ordena matar a Huáscar. Tras un juicio fingido, en el que se le acusa, entre otras cosas, de idolatría, Atahualpa es estrangulado en 1533. Las fuentes dan días distintos, el 26 de julio o el 29 de agosto."
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "atahualpa-avrattas",
+      "sources": [
+        "wp-conquest-inca",
+        "wp-atahualpa",
+        "wp-inca-civil-war"
+      ]
+    },
+    {
+      "id": "cusco",
+      "at": 1536,
+      "camera": {
+        "lat": -13.517,
+        "lon": -71.979,
+        "zoom": 1.5
+      },
+      "chapter": {
+        "sv": "De förbundna",
+        "en": "The allies",
+        "fr": "Les alliés",
+        "de": "Die Verbündeten",
+        "es": "Los aliados"
+      },
+      "title": {
+        "sv": "Manco Inca och Cusco, 1536",
+        "en": "Manco Inca and Cusco, 1536",
+        "fr": "Manco Inca et Cusco, 1536",
+        "de": "Manco Inca und Cusco, 1536",
+        "es": "Manco Inca y Cusco, 1536"
+      },
+      "status": "belagt",
+      "text": {
+        "sv": "Spanjorerna gör Manco Inca till inka, men 1536 gör han uppror och belägrar Cusco med en armé på 40 000–100 000 krigare. Spanjorerna har stöd av folk som hade egna skäl att vara emot inkafolkets härskare, som kañari och chachapoya. De håller staden, och efter tio månader drar sig Manco Inca tillbaka till Vilcabamba i bergen. Källorna anger att belägringen började i april eller den 6 maj.",
+        "en": "The Spaniards make Manco Inca the Inca, but in 1536 he rebels and lays siege to Cusco with an army of 40,000–100,000 warriors. The Spaniards are supported by peoples who had their own reasons to oppose the Inca rulers, such as the Cañari and the Chachapoya. They hold the city, and after ten months Manco Inca withdraws to Vilcabamba in the mountains. The sources say that the siege began in April or on 6 May.",
+        "fr": "Les Espagnols font de Manco Inca l'Inca, mais en 1536 il se révolte et assiège Cusco avec une armée de 40 000 à 100 000 guerriers. Les Espagnols sont soutenus par des peuples qui avaient leurs propres raisons de s'opposer aux souverains incas, comme les Cañaris et les Chachapoyas. Ils tiennent la ville, et au bout de dix mois Manco Inca se retire à Vilcabamba, dans les montagnes. Selon les sources, le siège commença en avril ou le 6 mai.",
+        "de": "Die Spanier machen Manco Inca zum Inka, doch 1536 erhebt er sich und belagert Cusco mit einem Heer von 40 000 bis 100 000 Kriegern. Die Spanier werden von Völkern unterstützt, die eigene Gründe hatten, sich gegen die Inka-Herrscher zu stellen, etwa den Cañari und den Chachapoya. Sie halten die Stadt, und nach zehn Monaten zieht sich Manco Inca nach Vilcabamba in die Berge zurück. Laut den Quellen begann die Belagerung im April oder am 6. Mai.",
+        "es": "Los españoles nombran inca a Manco Inca, pero en 1536 se subleva y asedia Cusco con un ejército de 40 000 a 100 000 guerreros. Los españoles cuentan con el apoyo de pueblos que tenían sus propios motivos para oponerse a los soberanos incas, como los cañaris y los chachapoyas. Mantienen la ciudad y, al cabo de diez meses, Manco Inca se retira a Vilcabamba, en las montañas. Según las fuentes, el asedio comenzó en abril o el 6 de mayo."
+      },
+      "question": {
+        "sv": "Varför tror du att en del folk i Anderna valde att hjälpa spanjorerna?",
+        "en": "Why do you think some peoples in the Andes chose to help the Spaniards?",
+        "fr": "Pourquoi pensez-vous que certains peuples des Andes ont choisi d'aider les Espagnols ?",
+        "de": "Warum haben sich Ihrer Meinung nach manche Völker in den Anden entschieden, den Spaniern zu helfen?",
+        "es": "¿Por qué cree que algunos pueblos de los Andes decidieron ayudar a los españoles?"
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "belagringen-av-cusco-1536",
+      "sources": [
+        "wp-conquest-inca",
+        "wp-siege-cusco"
+      ]
+    },
+    {
+      "id": "dodstalen",
+      "at": 1570,
+      "camera": {
+        "lat": -12.0,
+        "lon": -75.0,
+        "zoom": 0.9
+      },
+      "chapter": {
+        "sv": "Det vi inte vet",
+        "en": "What we do not know",
+        "fr": "Ce que nous ne savons pas",
+        "de": "Was wir nicht wissen",
+        "es": "Lo que no sabemos"
+      },
+      "title": {
+        "sv": "Hur många dog?",
+        "en": "How many died?",
+        "fr": "Combien sont morts ?",
+        "de": "Wie viele starben?",
+        "es": "¿Cuántos murieron?"
+      },
+      "status": "omtvistat",
+      "text": {
+        "sv": "Källorna skiljer sig. Före epidemierna anges befolkningen till mellan 6 och 15 miljoner människor. En uppskattning är att den hade sjunkit till under 3 miljoner 1570. De flesta dog av sjukdomar, inte i strid. Eftersom inkafolket inte hade lika stark skrifttradition som aztekerna och mayafolket är det svårt att räkna ut hur stor minskningen var.",
+        "en": "The sources differ. Before the epidemics the population is given as between 6 and 15 million people. One estimate is that it had fallen to under 3 million by 1570. Most died of disease, not in battle. Because the Incas did not have as strong a writing tradition as the Aztecs and the Maya, it is hard to work out how great the decline was.",
+        "fr": "Les sources divergent. Avant les épidémies, la population est estimée entre 6 et 15 millions de personnes. Selon une estimation, elle était tombée à moins de 3 millions en 1570. La plupart moururent de maladies, et non au combat. Comme les Incas n'avaient pas une tradition écrite aussi forte que les Aztèques et les Mayas, il est difficile d'évaluer l'ampleur du déclin.",
+        "de": "Die Quellen unterscheiden sich. Vor den Seuchen wird die Bevölkerung auf 6 bis 15 Millionen Menschen beziffert. Nach einer Schätzung war sie bis 1570 auf unter 3 Millionen gesunken. Die meisten starben an Krankheiten, nicht im Kampf. Weil die Inka keine so starke Schrifttradition hatten wie die Azteken und die Maya, ist schwer zu berechnen, wie groß der Rückgang war.",
+        "es": "Las fuentes difieren. Antes de las epidemias, la población se cifra entre 6 y 15 millones de personas. Según una estimación, había bajado a menos de 3 millones en 1570. La mayoría murió de enfermedades, no en combate. Como los incas no tenían una tradición escrita tan fuerte como los aztecas y los mayas, es difícil calcular cuánto disminuyó."
+      },
+      "question": {
+        "sv": "Hur kan man ta reda på hur många som levde i ett land där ingen skrev ner det?",
+        "en": "How can we find out how many people lived in a country where nobody wrote it down?",
+        "fr": "Comment savoir combien de personnes vivaient dans un pays où personne ne l'a noté par écrit ?",
+        "de": "Wie kann man herausfinden, wie viele Menschen in einem Land lebten, in dem niemand es aufgeschrieben hat?",
+        "es": "¿Cómo se puede saber cuántas personas vivían en un país donde nadie lo dejó por escrito?"
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "sources": [
+        "wp-conquest-inca",
+        "wp-inca-civil-war"
+      ]
+    },
+    {
+      "id": "vilcabamba",
+      "at": 1572,
+      "camera": {
+        "lat": -12.903,
+        "lon": -73.206,
+        "zoom": 1.5
+      },
+      "chapter": {
+        "sv": "Det sista riket",
+        "en": "The last kingdom",
+        "fr": "Le dernier royaume",
+        "de": "Das letzte Reich",
+        "es": "El último reino"
+      },
+      "title": {
+        "sv": "Vilcabamba faller, 1572",
+        "en": "Vilcabamba falls, 1572",
+        "fr": "Vilcabamba tombe, 1572",
+        "de": "Vilcabamba fällt, 1572",
+        "es": "Cae Vilcabamba, 1572"
+      },
+      "status": "belagt",
+      "text": {
+        "sv": "I Vilcabamba lever en ny inkastat vidare i bergen i 35 år. 1572 förklarar vicekungen Francisco de Toledo krig. Den 24 juni tar sig spanjorerna in i staden och finner den övergiven. Den siste inkan, Túpac Amaru, tas till fånga efter en lång jakt och halshuggs i Cusco den 24 september 1572.",
+        "en": "In Vilcabamba a new Inca state lives on in the mountains for 35 years. In 1572 the viceroy Francisco de Toledo declares war. On 24 June the Spaniards enter the town and find it abandoned. The last Inca, Túpac Amaru, is captured after a long hunt and beheaded in Cusco on 24 September 1572.",
+        "fr": "À Vilcabamba, un nouvel État inca survit dans les montagnes pendant 35 ans. En 1572, le vice-roi Francisco de Toledo déclare la guerre. Le 24 juin, les Espagnols entrent dans la ville et la trouvent abandonnée. Le dernier Inca, Túpac Amaru, est capturé après une longue traque et décapité à Cusco le 24 septembre 1572.",
+        "de": "In Vilcabamba lebt ein neuer Inka-Staat 35 Jahre lang in den Bergen weiter. 1572 erklärt der Vizekönig Francisco de Toledo den Krieg. Am 24. Juni dringen die Spanier in die Stadt ein und finden sie verlassen. Der letzte Inka, Túpac Amaru, wird nach langer Jagd gefangen genommen und am 24. September 1572 in Cusco enthauptet.",
+        "es": "En Vilcabamba sobrevive un nuevo estado inca en las montañas durante 35 años. En 1572 el virrey Francisco de Toledo declara la guerra. El 24 de junio los españoles entran en la ciudad y la encuentran abandonada. El último inca, Túpac Amaru, es capturado tras una larga persecución y decapitado en Cusco el 24 de septiembre de 1572."
+      },
+      "question": {
+        "sv": "Föll Inkariket 1533, när Atahualpa dödades, eller 1572? Vad talar för vart och ett?",
+        "en": "Did the Inca Empire fall in 1533, when Atahualpa was killed, or in 1572? What speaks for each?",
+        "fr": "L'Empire inca est-il tombé en 1533, quand Atahualpa fut tué, ou en 1572 ? Quels arguments plaident pour chacune de ces dates ?",
+        "de": "Fiel das Inkareich 1533, als Atahualpa getötet wurde, oder 1572? Was spricht jeweils dafür?",
+        "es": "¿Cayó el Imperio inca en 1533, cuando mataron a Atahualpa, o en 1572? ¿Qué habla a favor de cada fecha?"
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "tupac-amaru-avrattas",
+      "sources": [
+        "wp-neo-inca-state",
+        "wp-tupac-amaru",
+        "wp-conquest-inca"
+      ]
+    },
+    {
+      "id": "vems-roster",
+      "at": 1615,
+      "camera": {
+        "lat": -13.517,
+        "lon": -71.979,
+        "zoom": 1.2
+      },
+      "chapter": {
+        "sv": "Källorna",
+        "en": "The sources",
+        "fr": "Les sources",
+        "de": "Die Quellen",
+        "es": "Las fuentes"
+      },
+      "title": {
+        "sv": "Vems röster finns kvar?",
+        "en": "Whose voices have survived?",
+        "fr": "Quelles voix nous sont parvenues ?",
+        "de": "Wessen Stimmen sind erhalten?",
+        "es": "¿Qué voces se han conservado?"
+      },
+      "status": "belagt",
+      "text": {
+        "sv": "Det mesta skrevs ner av spanjorer, men tre röster från Anderna finns kvar. Titu Cusi, inka i Vilcabamba, berättade 1570 om erövringen för en spansk munk. Inca Garcilaso de la Vega, son till en erövrare och en inkaprinsessa, gav ut sin bok om inkafolket 1609, byggd på släktingarnas berättelser. Guaman Poma, en adelsman från Anderna, skrev till 1615 en krönika på nästan 1 200 sidor med nästan 400 teckningar, som kritiserar det spanska styret. Kungen fick den aldrig, och den blev känd först 1908.",
+        "en": "Most was written down by Spaniards, but three voices from the Andes have survived. Titu Cusi, Inca in Vilcabamba, told a Spanish friar about the conquest in 1570. Inca Garcilaso de la Vega, son of a conquistador and an Inca princess, published his book about the Incas in 1609, based on his relatives' stories. Guaman Poma, a nobleman from the Andes, wrote a chronicle of almost 1,200 pages with almost 400 drawings by 1615, criticising Spanish rule. The king never received it, and it only became known in 1908.",
+        "fr": "L'essentiel fut écrit par des Espagnols, mais trois voix des Andes nous sont parvenues. Titu Cusi, Inca à Vilcabamba, raconta la conquête à un frère espagnol en 1570. L'Inca Garcilaso de la Vega, fils d'un conquistador et d'une princesse inca, publia en 1609 son livre sur les Incas, fondé sur les récits de sa famille. Guaman Poma, un noble des Andes, écrivit jusqu'en 1615 une chronique de près de 1 200 pages et de près de 400 dessins, qui critique la domination espagnole. Le roi ne la reçut jamais, et elle ne fut connue qu'en 1908.",
+        "de": "Das meiste schrieben Spanier auf, aber drei Stimmen aus den Anden sind erhalten. Titu Cusi, Inka in Vilcabamba, erzählte 1570 einem spanischen Mönch von der Eroberung. Inca Garcilaso de la Vega, Sohn eines Eroberers und einer Inka-Prinzessin, veröffentlichte 1609 sein Buch über die Inka, das auf den Erzählungen seiner Verwandten beruht. Guaman Poma, ein Adliger aus den Anden, schrieb bis 1615 eine Chronik von fast 1 200 Seiten mit fast 400 Zeichnungen, die die spanische Herrschaft kritisiert. Der König erhielt sie nie, und sie wurde erst 1908 bekannt.",
+        "es": "La mayor parte la escribieron españoles, pero se han conservado tres voces de los Andes. Titu Cusi, inca en Vilcabamba, contó la conquista a un fraile español en 1570. El Inca Garcilaso de la Vega, hijo de un conquistador y de una princesa inca, publicó en 1609 su libro sobre los incas, basado en los relatos de sus parientes. Guaman Poma, un noble de los Andes, escribió hasta 1615 una crónica de casi 1200 páginas con casi 400 dibujos, que critica el dominio español. El rey nunca la recibió, y no se conoció hasta 1908."
+      },
+      "question": {
+        "sv": "Varför tror du att Guaman Pomas krönika var okänd i nästan 300 år, och vad betyder det för vad vi vet?",
+        "en": "Why do you think Guaman Poma's chronicle was unknown for almost 300 years, and what does that mean for what we know?",
+        "fr": "Pourquoi pensez-vous que la chronique de Guaman Poma est restée inconnue pendant près de 300 ans, et qu'est-ce que cela signifie pour ce que nous savons ?",
+        "de": "Warum war die Chronik von Guaman Poma Ihrer Meinung nach fast 300 Jahre lang unbekannt, und was bedeutet das für unser Wissen?",
+        "es": "¿Por qué cree que la crónica de Guaman Poma fue desconocida durante casi 300 años, y qué significa eso para lo que sabemos?"
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "sources": [
+        "wp-titu-cusi",
+        "wp-garcilaso",
+        "wp-guaman-poma"
+      ]
+    }
+  ]
+}
