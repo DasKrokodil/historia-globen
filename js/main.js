@@ -997,8 +997,8 @@ async function start() {
   app.address = address;
   await address.start();
   // Startvyn (#2559) är kortet och dess egna händelser: står sidan i den när adressen är läst (nytt besök, eller en länk eller ett
-  // språkbyte med samma lager), öppnas kortet utan att det sparas som besökarens val. Inte i en tur eller lektion.
-  if (views?.defaultView && layers.currentView() === views.defaultView && !tour.active && ff.openForStart()) app.refresh?.();
+  // språkbyte med samma lager), öppnas kortet utan att det sparas som besökarens val. Inte i en tur eller lektion, och inte i smal skärm (#3412).
+  if (views?.defaultView && layers.currentView() === views.defaultView && !tour.active && ff.openForStart(true)) app.refresh?.();
   const shareBtn = $('btn-share');
   let shareTimer = 0;
   shareBtn.addEventListener('click', () => address.share(text => {

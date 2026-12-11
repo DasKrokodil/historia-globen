@@ -203,8 +203,14 @@ export class FunFacts {
   /**
    * Startvyn (#2559): vyn Visste du? visar bara kortet och dess egna händelser, och utan öppet kort vore kartan tom. Kortet öppnas
    * därför på samma villkor som vid Spela: inte sparat, och inte när besökaren själv har öppnat eller fällt ihop kortet (`chosen`).
+   * Vid själva starten (initial) i smal skärm öppnas inget (#3412).
    */
-  openForStart() { return this.openForPlay(); }
+  openForStart(initial = false) {
+    // I smal skärm (högst 760 px) börjar kortet hopfällt (#3412, ändrar punkt 4 i beslutet 2026-12-10 för små skärmar): globen ska synas först,
+    // och handtaget visar "Visste du? 1". Det gäller bara själva starten (initial); väljer besökaren vyn Visste du? i Lager öppnas kortet som förut.
+    if (initial && narrow.matches) return false;
+    return this.openForPlay();
+  }
 
   /** Fäll ihop kortet till en flik, eller öppna det igen. Valet sparas. */
   setMinimized(on) {

@@ -2727,6 +2727,12 @@ async function run(browser, vp) {
       if (await fp.isVisible('#intro')) await fp.click('#intro-close');
     };
     const ready = () => fp.waitForFunction(() => !!document.getElementById('funfact').dataset.funfactId, null, { timeout: T.step });
+    // Smal skärm (#3412): kortet börjar hopfällt som stängd panel. Ett tryck på handtaget öppnar det (och sparar då ett eget val i hg-ff-min).
+    const reveal = async () => {
+      if (!mobile || (await state()).card) return;
+      await fp.click('#ff-handle');
+      await fp.waitForFunction(() => !document.getElementById('funfact').classList.contains('ff-s-closed'), null, { timeout: T.step });
+    };
     try {
       if (THREE_LOCAL) {
         await fp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
@@ -2736,11 +2742,20 @@ async function run(browser, vp) {
       // 1. Nytt besök på svenska
       await load();
       await ready();
-      const s0 = await state();
+      let s0 = await state();
       if (s0.year !== doc.startYear) throw new Error(`året är ${s0.year}, väntade startåret ${doc.startYear} ur data/vyer.json`);
       if (s0.pressed.join() !== startId) throw new Error(`vald vy i Lager: ${s0.pressed.join() || 'ingen'}, väntade ${startId}`);
       if (s0.on.join() !== 'funfacts') throw new Error(`lager på vid start: ${s0.on.join(', ')}; bara Visste du? ska vara på`);
-      if (!s0.card) throw new Error(`kortet är inte öppet vid start (${mobile ? 'mobil' : 'dator'})`);
+      // Dator: kortet är öppet vid start. Smal skärm (#3412): hopfällt som stängd panel med "Visste du?" och antalet, utan att det sparas
+      if (mobile) {
+        if (s0.card) throw new Error('kortet är öppet vid start i smal skärm (#3412): det ska börja hopfällt');
+        const closed = await fp.evaluate(() => { const ff = document.getElementById('funfact'); return { shown: !ff.hidden && ff.getClientRects().length > 0, text: ff.innerText.replace(/\s+/g, ' ').trim(), count: document.getElementById('ff-peek-count')?.textContent.trim() }; });
+        if (!closed.shown || !/Visste du\?/i.test(closed.text) || !/^\d+$/.test(closed.count ?? '')) throw new Error(`den hopfällda panelen vid start saknar rubrik eller antal: ${JSON.stringify(closed)}`);
+        if (s0.ffMin !== null || s0.saved !== null) throw new Error(`startläget sparades som ett val: hg-ff-min=${s0.ffMin}, hg-vy=${s0.saved}`);
+        await reveal();
+        s0 = { ...(await state()), ffMin: s0.ffMin, saved: s0.saved };
+      }
+      if (!s0.card) throw new Error(`kortet är inte öppet vid start (${mobile ? 'mobil, efter tryck på handtaget' : 'dator'})`);
       const fact = await fp.evaluate(async ([id, y]) => (await (await fetch('data/funfacts.json')).json()).funfacts.find(f => f.id === id && f.show[0] <= y && f.show[1] >= y), [s0.factId, s0.year]);
       if (!fact) throw new Error(`kortet ${s0.factId} gäller inte året ${s0.year}`);
       // Kortets egna händelser syns på globen, inga andra (lagret Händelser är av)
@@ -2760,6 +2775,7 @@ async function run(browser, vp) {
       await load();
       await ready();
       if ((await state()).on.join() !== 'funfacts') throw new Error('ett nytt besök efter Visa riken började inte i startvyn');
+      await reveal();
       await fp.locator('#ff-start-layers').scrollIntoViewIfNeeded();
       await fp.click('#ff-start-layers');
       await fp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
@@ -2783,6 +2799,7 @@ async function run(browser, vp) {
         const ui = await (await fetch(`${BASE}data/ui/${lang}.json`)).json();
         await load(`&lang=${lang}`);
         await ready();
+        await reveal();
         const s = await state();
         const want = [ui['ff.start'], ui['ff.startEmpires'], ui['ff.startLayers']];
         if (!want.every(Boolean)) throw new Error(`${lang}: texterna för raden saknas i data/ui/${lang}.json`);
