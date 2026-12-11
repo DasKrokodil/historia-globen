@@ -375,6 +375,8 @@
   "sources.topnote.label": "Om projektet",
   "sources.topnote.license": "Licens och öppen källkod",
   "sources.topnote.urval": "Hur urvalet görs",
+  "about.title": "Om projektet",
+  "about.close": "Stäng Om projektet",
   "sources.sourceCode": "Källkod",
   "detail.aboutData": ["Källor och osäkerhet · {n} källa", "Källor och osäkerhet · {n} källor"],
   "detail.imageCredit": "Bild:",

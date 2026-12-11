@@ -613,6 +613,8 @@
   "sources.topnote.label": "Sobre el proyecto",
   "sources.topnote.license": "Licencia y código abierto",
   "sources.topnote.urval": "Cómo se hace la selección",
+  "about.title": "Sobre el proyecto",
+  "about.close": "Cerrar Sobre el proyecto",
   "sources.sourceCode": "Código fuente",
   "detail.aboutData": ["Fuentes e incertidumbre · {n} fuente", "Fuentes e incertidumbre · {n} fuentes"],
   "detail.imageCredit": "Imagen:",

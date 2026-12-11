@@ -203,6 +203,8 @@
           <button id="btn-intro" class="chip-btn" type="button" aria-controls="intro"></button>
           <button id="btn-help" class="chip-btn" type="button" aria-expanded="false" aria-controls="help" data-i18n="top.help">Hjälp</button>
           <button id="btn-sources" class="chip-btn" type="button" title="Om källorna: källpolicy och källregister" data-i18n-title="top.sourcesTitle" data-i18n="top.sources">Källor</button>
+          <!-- Om projektet (#3414, beslut 6 i #3394): vem som står bakom, licenser och hur urvalet görs; texterna är samma som överst i Om källorna (js/ui/sources.js) -->
+          <button id="btn-about" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="about" data-i18n="about.title">Om projektet</button>
           <!-- Dagens citat (#2617, del av #566): ett citat per dag ur data/citat.json; urvalet i js/citat-rules.js -->
           <button id="btn-quote" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="quote" data-i18n="quote.title">Dagens citat</button>
           <span class="extra-label" data-i18n="more.school">För skolan</span>
@@ -290,6 +292,32 @@
       <label class="layer-row"><input type="checkbox" data-pause="route" checked> <span data-i18n="layers.pRoute">Stopp när man följer en resa</span> <span class="layer-note" data-i18n="layers.pRouteNote">platser med datum i resans data</span></label>
       <label class="layer-row"><input type="checkbox" data-pause="theme" checked> <span data-i18n="layers.pTheme">Händelser när man följer en plats eller ett tema</span> <span class="layer-note" data-i18n="layers.pThemeNote">de viktiga först; finns inga, alla</span></label>
     </div>
+  </aside>
+
+  <!-- Om projektet (#3414): samma kort som Hjälp (js/ui/help.js). Texterna är de som redan finns i Om källorna (sources.about, sources.urval.*); inga personuppgifter. -->
+  <aside id="about" class="help-card about-card" role="dialog" aria-modal="false" aria-labelledby="about-title" hidden>
+    <div class="help-head">
+      <h2 id="about-title" class="help-title" data-i18n="about.title">Om projektet</h2>
+      <button id="about-close" class="panel-x" type="button" aria-label="Stäng Om projektet" data-i18n-aria-label="about.close">×</button>
+    </div>
+    <p class="teacher-intro" data-i18n="sources.urval.p1">Globen visar ett urval, inte allt som har hänt. Urvalet görs av en person som har skapat sidan som ett hobbyprojekt, utan redaktion.</p>
+    <section class="teacher-section" aria-labelledby="about-license-h">
+      <h3 id="about-license-h" class="teacher-h" data-i18n="sources.topnote.license">Licens och öppen källkod</h3>
+      <p class="teacher-text" data-i18n="sources.about">Ett hobbyprojekt med öppen källkod (GPL-3.0). Data under CC BY 4.0.</p>
+    </section>
+    <section class="teacher-section" aria-labelledby="about-urval-h">
+      <h3 id="about-urval-h" class="teacher-h" data-i18n="sources.urval.title">Om urvalet</h3>
+      <p class="teacher-text" data-i18n="sources.urval.p2">Att något finns med är inget ställningstagande. Sidan tar inte ställning i politiska eller omstridda frågor. Där en gräns eller status är omstridd följer kartan den svenska regeringens officiella hållning, som den står på regeringen.se (Utrikesdepartementet), med en källa för varje fall.</p>
+      <p class="teacher-text" data-i18n="sources.urval.p3">Det som kommer med ska vara belagt i en öppen källa och ha betydelse enligt etablerade referensverk. Helst visar det också ett oväntat samband, fyller ett glapp i tid eller plats eller hör till skolans ämnen.</p>
+      <p class="teacher-text" data-i18n="sources.urval.p4">Vissa delar av världen och vissa tider är fortfarande tunnare än andra. Det jämnas ut efter hand.</p>
+      <p class="teacher-text" data-i18n="sources.urval.p5">Saknar du något eller har du hittat ett fel? Använd Rapportera faktafel i faktarutan eller Lämna förslag i Hjälp. Förslag är välkomna, men det är sidans skapare som bestämmer vad som tas med.</p>
+    </section>
+    <p class="teacher-text about-links">
+      <button id="about-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button> ·
+      <button id="about-sources" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="sources-dialog" data-i18n="sources.title">Om källorna</button> ·
+      <span class="about-support"><a href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="Stöd Historia-globen på Ko-fi (öppnas i en ny flik)" data-i18n-aria-label="help.kofiLabel"><span data-i18n="more.support">Stöd</span><span aria-hidden="true"> ↗</span></a> · </span>
+      <a href="https://github.com/DasKrokodil/historia-globen" target="_blank" rel="noopener noreferrer"><span data-i18n="sources.sourceCode">Källkod</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
+    </p>
   </aside>
 
   <!-- För lärare (#1315): samma kort som Hjälp (js/ui/help.js, js/ui/teacher.js). Lektionerna fylls i ur turerna. -->

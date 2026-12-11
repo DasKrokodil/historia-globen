@@ -1028,6 +1028,14 @@ body {
 @media (max-width: 760px) { .teacher-card { width: auto; } .teacher-card .panel-x { min-width: 44px; min-height: 44px; } }
 /* Inställningar (#1574): öppnas ur Mer som För lärare och ligger i menylagret; raderna är samma som i Lager */
 .settings-card { z-index: var(--z-meny); width: min(380px, calc(100vw - 32px)); }
+/* Om projektet (#3414): öppnas ur Mer som Inställningar och För lärare; texterna använder lärarkortets rubrik- och textstil */
+.about-card { z-index: var(--z-meny); width: min(400px, calc(100vw - 32px)); }
+.about-card .teacher-text { overflow-wrap: anywhere; }
+.about-card .about-links { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.about-card .about-links a { color: var(--brass); }
+.about-card .about-links a:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+@media (max-width: 760px) { .about-card { width: auto; } .about-card .panel-x { min-width: 44px; min-height: 44px; } }
+.app.lesson .about-support { display: none; } /* Stöd döljs för elever i lektionsläget, som i Mer */
 .quote-card { z-index: var(--z-meny); width: min(400px, calc(100vw - 32px)); }
 .quote-fig { margin: 0; }
 .quote-original { margin: 0 0 8px; font-family: var(--f-display); font-size: 1.12rem; line-height: 1.4; overflow-wrap: anywhere; }

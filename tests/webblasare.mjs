@@ -14442,6 +14442,76 @@ async function run(browser, vp) {
     } finally { await dp.close(); }
   });
 
+  // #3414 (beslut 6 i #3394): Om projektet är ett eget menyval under Lär dig, med samma texter som överst i Om källorna
+  await check('Om projektet: menyvalet under Lär dig öppnar kortet och ersätts av andra paneler (#3414)', async () => {
+    const text = sel => page.locator(sel).textContent().then(x => x.replace(/\s+/g, ' ').trim()); // textContent: rubrikerna visas med versaler i CSS
+    const focusOk = () => page.evaluate(() => { const a = document.activeElement; return !!a && a !== document.body && a.getClientRects().length > 0 && getComputedStyle(a).visibility !== 'hidden'; });
+    try {
+      await clickView('#btn-about');
+      await visible('#about');
+      const label = await text('#btn-about');
+      if (label !== 'Om projektet') throw new Error(`menyvalet heter "${label}"`);
+      // Menyvalet ligger i gruppen Lär dig, före För skolan
+      const group = await page.evaluate(() => {
+        const labels = [...document.querySelectorAll('#extra-menu .extra-label')], btn = document.getElementById('btn-about');
+        const before = labels.filter(l => l.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1);
+        return before?.textContent.trim();
+      });
+      if (group !== 'Lär dig') throw new Error(`Om projektet ligger under "${group}", inte Lär dig`);
+      const body = await text('#about');
+      for (const part of ['Om projektet', 'hobbyprojekt', 'GPL-3.0', 'CC BY 4.0', 'Om urvalet', 'Licens och öppen källkod', 'Lämna förslag', 'Om källorna', 'Källkod']) {
+        if (!body.includes(part)) throw new Error(`Om projektet saknar "${part}": ${body.slice(0, 200)}`);
+      }
+      if (/\b(about|sources|help|legend|more)\.[a-zA-Z]+/.test(body)) throw new Error(`kortet visar en rå textnyckel: ${body}`);
+      if (await page.locator('#about .teacher-section:nth-of-type(2) p').count() !== 4) throw new Error('Om urvalet har inte fyra stycken i kortet');
+      const code = await page.locator('#about a[href^="https://github.com/DasKrokodil/"]').first().evaluate(a => ({ target: a.target, rel: a.rel }));
+      if (code.target !== '_blank' || !/noopener/.test(code.rel)) throw new Error('länken till källkoden öppnas inte säkert i en ny flik');
+      if (await page.evaluate(() => document.activeElement?.id) !== 'about-close') throw new Error('fokus hamnade inte på Stäng när kortet öppnades från menyn');
+      if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error('Om projektet ger horisontell scroll');
+      await shot('3414-om-projektet');
+      // En annan panel ersätter kortet, och kortet ersätter den
+      await clickView('#btn-help');
+      await visible('#help');
+      if (!(await page.locator('#about').isHidden())) throw new Error('Om projektet ligger kvar när Hjälp öppnas');
+      await clickView('#btn-about');
+      await visible('#about');
+      if (!(await page.locator('#help').isHidden())) throw new Error('Hjälp ligger kvar när Om projektet öppnas');
+      await clickView('#btn-settings');
+      await visible('#settings');
+      if (!(await page.locator('#about').isHidden())) throw new Error('Om projektet ligger kvar när Inställningar öppnas');
+      // Escape stänger kortet och fokus hamnar på en synlig knapp
+      await clickView('#btn-about');
+      await visible('#about');
+      await page.keyboard.press('Escape');
+      await hidden('#about');
+      if (!(await focusOk())) throw new Error('fokus hamnade inte på en synlig knapp när Om projektet stängdes med Escape');
+      // Om källorna: kortet stängs, dialogen öppnas med texten överst, och fokus går tillbaka till en synlig knapp när den stängs
+      await clickView('#btn-about');
+      await visible('#about');
+      await page.click('#about-sources');
+      await visible('#sources-dialog');
+      if (!(await page.locator('#about').isHidden())) throw new Error('Om projektet ligger kvar bakom Om källorna');
+      await page.waitForSelector('#sources-body .src-topnote', { state: 'visible', timeout: T.step });
+      await page.click('#sources-close');
+      await hidden('#sources-dialog');
+      if (!(await focusOk())) throw new Error('fokus hamnade inte på en synlig knapp när Om källorna stängdes');
+      // Lämna förslag: formuläret öppnas, och Escape lämnar fokus på en synlig knapp
+      await clickView('#btn-about');
+      await visible('#about');
+      await page.click('#about-feedback');
+      await page.waitForSelector('#feedback:not([hidden])', { timeout: T.step });
+      if (!(await page.locator('#about').isHidden())) throw new Error('Om projektet ligger kvar bakom förslagsformuläret');
+      await page.keyboard.press('Escape');
+      await hidden('#feedback');
+      if (!(await focusOk())) throw new Error('fokus hamnade inte på en synlig knapp när förslagsformuläret stängdes');
+      return 'under Lär dig, texten som i Om källorna, ersätts av Hjälp och Inställningar, Escape och länkarna lämnar fokus på en synlig knapp';
+    } finally {
+      for (const id of ['about', 'help', 'settings', 'feedback', 'sources-dialog']) {
+        if (await page.locator(`#${id}`).isVisible()) await page.keyboard.press('Escape');
+      }
+    }
+  });
+
   if (vp.name === 'dator') {
     await check('versionsraden döljs om versionsfilen saknas', async () => {
       const fallbackPage = await context.newPage();
