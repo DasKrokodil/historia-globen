@@ -10815,6 +10815,7 @@
   {
    "id": "safaviderna-tar-makten-1501",
    "category": "civilisationer",
+   "major": true,
    "start": 1501,
    "end": 1501,
    "precision": 9,

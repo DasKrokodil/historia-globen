@@ -4643,6 +4643,7 @@
         "wp-palais-de-chaillot",
         "wp-palau",
         "wp-palermo",
+        "wp-palestine",
         "wp-palio-di-siena",
         "wp-pallava-dynasty",
         "wp-palmares",
@@ -8952,6 +8953,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Iran, PD-trivial)",
+      "sourceIds": [
+        "commons-flagga-iran"
+      ]
+    },
+    {
       "license": "Public domain (PD-Iraq, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-iraq",
@@ -9378,6 +9385,12 @@
         "commons-flagga-sudan-1956",
         "commons-flagga-timor-leste",
         "commons-vapen-gronland"
+      ]
+    },
+    {
+      "license": "Public domain (PD-self, PD-shape)",
+      "sourceIds": [
+        "commons-flagga-syria"
       ]
     },
     {
