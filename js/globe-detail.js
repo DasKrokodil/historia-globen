@@ -208,7 +208,7 @@ export class GlobeDetail {
     const c = this.region, t = c.texelPerCss;
     const ctx = this.baseCanvas.getContext('2d');
     this._paint(ctx, (cx, W, H) => {
-      const land = this.fineLand ?? this.globe._land;
+      const land = this.globe.baseLand(); // dagens finare kust, eller en annan grundkarta (#1420), som då ritas lika skarpt som den är
       // paintBase ritar kustlinjen i land-bildens enheter; coast anges där i bildpunkter på bilden W × H
       this.paintBase(cx, W, H, land, { grid: LINE_PX.grid * t, equator: LINE_PX.equator * t, coast: LINE_PX.coast * t });
     });

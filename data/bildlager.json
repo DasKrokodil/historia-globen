@@ -203,7 +203,7 @@
       "kind": "grund",
       "group": "perspective",
       "name": { "sv": "Terräng (modern relief)", "en": "Terrain (modern relief)", "de": "Gelände (moderne Reliefschummerung)", "es": "Terreno (relieve moderno)", "fr": "Relief (moderne)" },
-      "note": { "sv": "dagens relief under platsens karta; just nu Öland, Polen, Egypten, Cypern, Island, Kenya, Taiwan, Danmark, Nederländerna, Belgien, Schweiz, Österrike, Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina, Moldavien, Serbien, Irland, Slovakien, Litauen, Kroatien, Bulgarien, Estland, Tjeckien, Ungern, Grekland, Lettland, Rumänien, Belarus, Tyskland, Nigeria, Italien, Frankrike, Storbritannien, Etiopien, Finland, Ukraina, Sverige, Montenegro, Senegal, Ghana, Kamerun och Mauretanien", "en": "today’s relief beneath the place map; for now Öland, Poland, Egypt, Cyprus, Iceland, Kenya, Taiwan, Denmark, the Netherlands, Belgium, Switzerland, Austria, North Macedonia, Albania, Slovenia, Bosnia and Herzegovina, Moldova, Serbia, Ireland, Slovakia, Lithuania, Croatia, Bulgaria, Estonia, Czech Republic, Hungary, Greece, Latvia, Romania, Belarus, Germany, Nigeria, Italy, France, the United Kingdom, Ethiopia, Finland, Ukraine, Sweden, Montenegro, Senegal, Ghana, Cameroon and Mauritania", "de": "heutiges Relief unter der Karte des Ortes; vorerst Öland, Polen, Ägypten, Zypern, Island, Kenia, Taiwan, Dänemark, die Niederlande, Belgien, die Schweiz, Österreich, Nordmazedonien, Albanien, Slowenien, Bosnien und Herzegowina, die Republik Moldau, Serbien, Irland, die Slowakei, Litauen, Kroatien, Bulgarien, Estland, Tschechien, Ungarn, Griechenland, Lettland, Rumänien, Belarus, Deutschland, Nigeria, Italien, Frankreich, das Vereinigte Königreich, Äthiopien, Finnland, die Ukraine, Schweden, Montenegro, Senegal, Ghana, Kamerun und Mauretanien", "es": "relieve actual bajo el mapa del lugar; por ahora Öland, Polonia, Egipto, Chipre, Islandia, Kenia, Taiwán, Dinamarca, los Países Bajos, Bélgica, Suiza, Austria, Macedonia del Norte, Albania, Eslovenia, Bosnia y Herzegovina, Moldavia, Serbia, Irlanda, Eslovaquia, Lituania, Croacia, Bulgaria, Estonia, República Checa, Hungría, Grecia, Letonia, Rumanía, Bielorrusia, Alemania, Nigeria, Italia, Francia, el Reino Unido, Etiopía, Finlandia, Ucrania, Suecia, Montenegro, Senegal, Ghana, Camerún y Mauritania", "fr": "relief actuel sous la carte du lieu ; pour l’instant Öland, la Pologne, l’Égypte, Chypre, l’Islande, le Kenya, Taïwan, le Danemark, les Pays-Bas, la Belgique, la Suisse, l’Autriche, la Macédoine du Nord, l’Albanie, la Slovénie, la Bosnie-Herzégovine, la Moldavie, la Serbie, l’Irlande, la Slovaquie, la Lituanie, la Croatie, la Bulgarie, l’Estonie, la Tchéquie, la Hongrie, la Grèce, la Lettonie, la Roumanie, la Biélorussie, l’Allemagne, le Nigeria, l’Italie, la France, le Royaume-Uni, l’Éthiopie, la Finlande, l’Ukraine, la Suède, le Monténégro, le Sénégal, le Ghana, le Cameroun et la Mauritanie" },
+      "note": { "sv": "dagens relief under platsens karta; just nu Öland, Polen, Egypten, Cypern, Island, Kenya, Taiwan, Danmark, Nederländerna, Belgien, Schweiz, Österrike, Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina, Moldavien, Serbien, Irland, Slovakien, Litauen, Kroatien, Bulgarien, Estland, Tjeckien, Ungern, Grekland, Lettland, Rumänien, Belarus, Tyskland, Nigeria, Italien, Frankrike, Storbritannien, Etiopien, Finland, Ukraina, Sverige, Montenegro, Senegal, Ghana, Kamerun, Mauretanien, Skåne och Blekinge", "en": "today’s relief beneath the place map; for now Öland, Poland, Egypt, Cyprus, Iceland, Kenya, Taiwan, Denmark, the Netherlands, Belgium, Switzerland, Austria, North Macedonia, Albania, Slovenia, Bosnia and Herzegovina, Moldova, Serbia, Ireland, Slovakia, Lithuania, Croatia, Bulgaria, Estonia, Czech Republic, Hungary, Greece, Latvia, Romania, Belarus, Germany, Nigeria, Italy, France, the United Kingdom, Ethiopia, Finland, Ukraine, Sweden, Montenegro, Senegal, Ghana, Cameroon, Mauritania, Scania and Blekinge", "de": "heutiges Relief unter der Karte des Ortes; vorerst Öland, Polen, Ägypten, Zypern, Island, Kenia, Taiwan, Dänemark, die Niederlande, Belgien, die Schweiz, Österreich, Nordmazedonien, Albanien, Slowenien, Bosnien und Herzegowina, die Republik Moldau, Serbien, Irland, die Slowakei, Litauen, Kroatien, Bulgarien, Estland, Tschechien, Ungarn, Griechenland, Lettland, Rumänien, Belarus, Deutschland, Nigeria, Italien, Frankreich, das Vereinigte Königreich, Äthiopien, Finnland, die Ukraine, Schweden, Montenegro, Senegal, Ghana, Kamerun, Mauretanien, Schonen und Blekinge", "es": "relieve actual bajo el mapa del lugar; por ahora Öland, Polonia, Egipto, Chipre, Islandia, Kenia, Taiwán, Dinamarca, los Países Bajos, Bélgica, Suiza, Austria, Macedonia del Norte, Albania, Eslovenia, Bosnia y Herzegovina, Moldavia, Serbia, Irlanda, Eslovaquia, Lituania, Croacia, Bulgaria, Estonia, República Checa, Hungría, Grecia, Letonia, Rumanía, Bielorrusia, Alemania, Nigeria, Italia, Francia, el Reino Unido, Etiopía, Finlandia, Ucrania, Suecia, Montenegro, Senegal, Ghana, Camerún, Mauritania, Escania y Blekinge", "fr": "relief actuel sous la carte du lieu ; pour l’instant Öland, la Pologne, l’Égypte, Chypre, l’Islande, le Kenya, Taïwan, le Danemark, les Pays-Bas, la Belgique, la Suisse, l’Autriche, la Macédoine du Nord, l’Albanie, la Slovénie, la Bosnie-Herzégovine, la Moldavie, la Serbie, l’Irlande, la Slovaquie, la Lituanie, la Croatie, la Bulgarie, l’Estonie, la Tchéquie, la Hongrie, la Grèce, la Lettonie, la Roumanie, la Biélorussie, l’Allemagne, le Nigeria, l’Italie, la France, le Royaume-Uni, l’Éthiopie, la Finlande, l’Ukraine, la Suède, le Monténégro, le Sénégal, le Ghana, le Cameroun, la Mauritanie, la Scanie et la Blekinge" },
       "label": { "sv": "Terräng i dag: skuggad relief ur modern höjddata, inte landskapet vid årets tid", "en": "Terrain today: shaded relief from modern elevation data, not the landscape of the year shown", "de": "Gelände heute: Schummerung aus modernen Höhendaten, nicht die Landschaft des gezeigten Jahres", "es": "Terreno actual: relieve sombreado a partir de datos de elevación modernos, no el paisaje del año mostrado", "fr": "Relief actuel : ombrage issu de données d’altitude modernes, et non le paysage de l’année affichée" },
       "slices": [
         {
@@ -770,6 +770,30 @@
           "from": -99999,
           "bounds": [-23.782, 8.465, 1.902, 33.565],
           "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-skane",
+          "format": "raster",
+          "file": "images/karta/terrang-skane.webp",
+          "width": 1023,
+          "height": 572,
+          "from": -99999,
+          "bounds": [11.388, 54.748, 15.652, 57.13],
+          "sources": ["gebco-2026"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-blekinge",
+          "format": "raster",
+          "file": "images/karta/terrang-blekinge.webp",
+          "width": 802,
+          "height": 343,
+          "from": -99999,
+          "bounds": [13.555, 55.54, 16.896, 56.968],
+          "sources": ["gebco-2026"],
           "review": "source-checked",
           "license": "Public domain, bearbetad"
         }
