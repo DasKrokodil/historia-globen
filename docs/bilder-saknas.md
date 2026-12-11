@@ -2160,3 +2160,16 @@ En av nitton händelser fick en bild (`belagringen-av-khe-sanh`). Kandidaterna k
 | `folkmordet-i-kambodja` | Licensen är oklar: filen laddades upp 2005 av en annan än fotografen (källa justinsomnia.org) med PD-release, nu märkt PD-self, och källsidans villkor kunde inte läsas. |
 | `saigons-fall` | Bara en modern karta. |
 | `iran-irak-kriget` | Bara ett collage, 380 px brett. |
+
+## Språk och skrift: bildsökning hemifrån (2026-12-11)
+
+Sökningen `--bildsok sprak-skrift` (grenen `inkommande/sprak-skrift`) gav bild till `runorna-fran-vimose`, `linear-b-tydd`, `hangul-skapas`, `tibetansk-skrift`, `vai-skriften` och `cascajalblocket`. Granskningslistan står i `data/utkast/bildbatch/sprak-skrift-lista.txt`. De här fick ingen bild. Att ingen kandidat hittades betyder inte att en fri bild saknas.
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `zapotekisk-skrift` | Bilden av Monument 3 är en liten linjeteckning (309 × 390 px, liggande) och relieffet från museet i Mexico City är inte från San José Mogote. |
+| `ogham-inskrifterna` | Fotona visar stenarna, men inskriften syns inte (Churchclara) eller bilden är mörk och roterad (Oweynagat). Övriga kandidater är nutida ogham-stenar och hämtades inte. |
+| `mayaskriften-tydd` | Bara bilder ur Internet Archive-böcker från 1914 och 1933 om ruiner, inte om tydningen, och licensetiketten "No restrictions" kan inte godkännas av ett program. |
+| `bibeln-oversatts-till-lettiska` | Bara stadsvapnet för Alūksne; filsidan kopplar det inte till översättningen. |
+| `forsta-boktryckeriet-i-amerika`, `maori-officiellt-sprak` | Fel motiv (ett hus i Illinois och en antisemitisk tidning; ett lagförslag om teckenspråk och en satellitbild av en vulkan). |
+| `kyrilliska-skriften`, `latgaliskan-forbjuds-i-tryck`, `hawaiianska-forbjuds-som-undervisningssprak`, `ned-maddrell-dor`, `punana-leo-forsta-forskolan`, `tevfik-esenc-dor`, `marie-smith-jones-dor`, `silbo-gomero-kulturarv` | Inga kandidater hittades. |
