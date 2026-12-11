@@ -36422,7 +36422,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Harare", "en": "Harare", "de": "Harare", "es": "Harare", "fr": "Harare"}, "wikidata": "Q3921", "at": [31.052, -17.829], "sources": ["wp-zimbabwe", "wd-zimbabwe", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Harare, med en not om att parlamentet sitter i Mount Hampden; Wikipedias artikel om Zimbabwe Rhodesia anger Salisbury och länkar till Harare. Wikidata anger Harare.", "en": "Wikipedia gives Harare, with a note that Parliament sits at Mount Hampden; Wikipedia’s article on Zimbabwe Rhodesia gives Salisbury and links to Harare. Wikidata gives Harare.", "de": "Wikipedia nennt Harare mit dem Hinweis, dass das Parlament in Mount Hampden tagt; der Wikipedia-Artikel über Simbabwe-Rhodesien nennt Salisbury und verweist auf Harare. Wikidata nennt Harare.", "es": "Wikipedia indica Harare, con una nota de que el Parlamento tiene su sede en Mount Hampden; el artículo de Wikipedia sobre Zimbabue-Rodesia indica Salisbury y enlaza con Harare. Wikidata indica Harare.", "fr": "Wikipédia indique Harare, avec une note précisant que le Parlement siège à Mount Hampden ; l’article de Wikipédia sur le Zimbabwe-Rhodésie indique Salisbury et renvoie à Harare. Wikidata indique Harare."}}
+   ]
   },
   {
    "id": "tyskland",
@@ -43038,6 +43041,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Ghazni", "en": "Ghazni", "de": "Ghazni", "es": "Gazni", "fr": "Ghazni"}, "wikidata": "Q173731", "at": [68.423, 33.549], "to": 1163, "sources": ["wp-ghaznavid-empire", "wd-ghaznavid-empire", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Lahore", "en": "Lahore", "de": "Lahore", "es": "Lahore", "fr": "Lahore"}, "wikidata": "Q11739", "at": [74.344, 31.55], "from": 1163, "sources": ["wp-ghaznavid-empire", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Lahore som huvudstad 1163–1186; Wikidata anger bara Ghazni.", "en": "Only Wikipedia gives Lahore as the capital in 1163–1186; Wikidata gives only Ghazni.", "de": "Nur Wikipedia nennt Lahore als Hauptstadt 1163–1186; Wikidata nennt nur Ghazni.", "es": "Solo Wikipedia indica Lahore como capital en 1163–1186; Wikidata indica solo Gazni.", "fr": "Seule Wikipédia indique Lahore comme capitale en 1163–1186 ; Wikidata n’indique que Ghazni."}}
    ]
   },
   {
@@ -44692,7 +44699,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Old Dongola", "en": "Old Dongola", "de": "Alt Dunqula", "es": "Vieja Dongola", "fr": "Vieux Dongola"}, "wikidata": "Q433112", "at": [30.744, 18.223], "to": 1365, "sources": ["wp-makuria", "wd-makuria", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Dongola från 400-talet till 1365 och Gebel Adda därefter; Wikidata anger bara Old Dongola. Gebel Adda visas inte, eftersom de källor som öppnats här saknar dess läge.", "en": "Wikipedia gives Dongola from the 5th century until 1365 and Gebel Adda after that; Wikidata gives only Old Dongola. Gebel Adda is not shown, because the sources opened here do not give its location.", "de": "Wikipedia nennt Dongola vom 5. Jahrhundert bis 1365 und danach Gebel Adda; Wikidata nennt nur Alt Dunqula. Gebel Adda wird nicht gezeigt, weil die hier geöffneten Quellen seine Lage nicht angeben.", "es": "Wikipedia indica Dongola desde el siglo V hasta 1365 y después Gebel Adda; Wikidata indica solo Vieja Dongola. Gebel Adda no se muestra porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Dongola du Ve siècle à 1365, puis Gebel Adda ; Wikidata n’indique que Vieux Dongola. Gebel Adda n’est pas affichée, car les sources consultées ici ne donnent pas son emplacement."}}
+   ]
   },
   {
    "id": "kara-khitan",
@@ -48528,7 +48538,10 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Delhi", "en": "Delhi", "de": "Delhi", "es": "Delhi", "fr": "Delhi"}, "wikidata": "Q1353", "at": [77.217, 28.667], "from": 1214, "sources": ["wp-mamluk-dynasty-delhi", "wd-mamluk-dynasty-delhi", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Lahore (1206–1210), Badayun (1210–1214) och Delhi (1214–1290); Wikidata anger Delhi. Badayun visas inte, eftersom de källor som öppnats här saknar dess läge.", "en": "Wikipedia gives Lahore (1206–1210), Badayun (1210–1214) and Delhi (1214–1290); Wikidata gives Delhi. Badayun is not shown, because the sources opened here do not give its location.", "de": "Wikipedia nennt Lahore (1206–1210), Badayun (1210–1214) und Delhi (1214–1290); Wikidata nennt Delhi. Badayun wird nicht gezeigt, weil die hier geöffneten Quellen seine Lage nicht angeben.", "es": "Wikipedia indica Lahore (1206–1210), Badayun (1210–1214) y Delhi (1214–1290); Wikidata indica Delhi. Badayun no se muestra porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Lahore (1206–1210), Badayun (1210–1214) et Delhi (1214–1290) ; Wikidata indique Delhi. Badayun n’est pas affichée, car les sources consultées ici ne donnent pas son emplacement."}}
+   ]
   },
   {
    "id": "chaulukyadynastin",
@@ -51308,7 +51321,12 @@
      "wd-papal-states"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Rom", "en": "Rome", "de": "Rom", "es": "Roma", "fr": "Rome"}, "wikidata": "Q220", "at": [12.483, 41.893], "to": 1308, "sources": ["wp-papal-states", "wd-papal-states", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Avignon", "en": "Avignon", "de": "Avignon", "es": "Aviñón", "fr": "Avignon"}, "wikidata": "Q6397", "at": [4.808, 43.949], "from": 1309, "to": 1376, "sources": ["wp-papal-states", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Avignon (1309–1376) och länkar då till artikeln om påvedömet i Avignon; Wikidata anger bara Rom. Platsen är Wikidatas post för staden Avignon.", "en": "Only Wikipedia gives Avignon (1309–1376), linking to the article on the Avignon Papacy; Wikidata gives only Rome. The location is Wikidata’s item for the city of Avignon.", "de": "Nur Wikipedia nennt Avignon (1309–1376) und verweist dabei auf den Artikel über das Papsttum in Avignon; Wikidata nennt nur Rom. Die Lage stammt aus dem Wikidata-Eintrag für die Stadt Avignon.", "es": "Solo Wikipedia indica Aviñón (1309–1376) y enlaza con el artículo sobre el papado de Aviñón; Wikidata indica solo Roma. La ubicación es la del elemento de Wikidata para la ciudad de Aviñón.", "fr": "Seule Wikipédia indique Avignon (1309–1376), avec un lien vers l’article sur la papauté d’Avignon ; Wikidata n’indique que Rome. L’emplacement est celui de l’élément Wikidata de la ville d’Avignon."}},
+    {"name": {"sv": "Rom", "en": "Rome", "de": "Rom", "es": "Roma", "fr": "Rome"}, "wikidata": "Q220", "at": [12.483, 41.893], "from": 1376, "sources": ["wp-papal-states", "wd-papal-states", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "valakiet",
@@ -56138,7 +56156,11 @@
      "wp-changan"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chang'an", "en": "Chang'an", "de": "Chang’an", "es": "Chang'an", "fr": "Chang'an"}, "wikidata": "Q6501000", "at": [108.858, 34.308], "to": 385, "sources": ["wp-former-qin", "wd-former-qin", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Taiyuan", "en": "Taiyuan", "de": "Taiyuan", "es": "Taiyuan", "fr": "Taiyuan"}, "wikidata": "Q72778", "at": [112.542, 37.873], "from": 385, "to": 386, "sources": ["wp-former-qin", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Jinyang (dagens Taiyuan) som huvudstad 385–386; Wikidata anger bara Chang’an. Wikipedia anger sedan Nan’an (386–387), Fort Hukong (387–394) och Huangzhong (394), som saknar läge i källorna och inte visas.", "en": "Only Wikipedia gives Jinyang (present-day Taiyuan) as the capital in 385–386; Wikidata gives only Chang’an. Wikipedia then gives Nan’an (386–387), Fort Hukong (387–394) and Huangzhong (394), which have no location in the sources and are not shown.", "de": "Nur Wikipedia nennt Jinyang (das heutige Taiyuan) als Hauptstadt 385–386; Wikidata nennt nur Chang’an. Danach nennt Wikipedia Nan’an (386–387), Fort Hukong (387–394) und Huangzhong (394), die in den Quellen keine Lage haben und nicht gezeigt werden.", "es": "Solo Wikipedia indica Jinyang (la actual Taiyuan) como capital en 385–386; Wikidata indica solo Chang’an. Después Wikipedia indica Nan’an (386–387), Fort Hukong (387–394) y Huangzhong (394), que no tienen ubicación en las fuentes y no se muestran.", "fr": "Seule Wikipédia indique Jinyang (l’actuelle Taiyuan) comme capitale en 385–386 ; Wikidata n’indique que Chang’an. Wikipédia indique ensuite Nan’an (386–387), Fort Hukong (387–394) et Huangzhong (394), qui n’ont pas d’emplacement dans les sources et ne sont pas affichées."}}
+   ]
   },
   {
    "id": "trettionde-dynastin",
@@ -56570,7 +56592,11 @@
      "wp-trier"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Köln", "en": "Cologne", "de": "Köln", "es": "Colonia", "fr": "Cologne"}, "wikidata": "Q365", "at": [6.958, 50.942], "to": 271, "sources": ["wp-gallic-empire", "wd-gallic-empire", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Trier", "en": "Trier", "de": "Trier", "es": "Tréveris", "fr": "Trèves"}, "wikidata": "Q3138", "at": [6.639, 49.756], "from": 271, "sources": ["wp-gallic-empire", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Trier (Augusta Treverorum) som huvudstad 271–274; Wikidata anger bara Köln.", "en": "Only Wikipedia gives Trier (Augusta Treverorum) as the capital in 271–274; Wikidata gives only Cologne.", "de": "Nur Wikipedia nennt Trier (Augusta Treverorum) als Hauptstadt 271–274; Wikidata nennt nur Köln.", "es": "Solo Wikipedia indica Tréveris (Augusta Treverorum) como capital en 271–274; Wikidata indica solo Colonia.", "fr": "Seule Wikipédia indique Trèves (Augusta Treverorum) comme capitale en 271–274 ; Wikidata n’indique que Cologne."}}
+   ]
   },
   {
    "id": "senare-zhao",
@@ -60643,6 +60669,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Mosul", "en": "Mosul", "de": "Mossul", "es": "Mosul", "fr": "Mossoul"}, "wikidata": "Q83317", "at": [43.129, 36.342], "to": 990, "sources": ["wp-hamdanid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Mosul (905–990, i Irak) vid sidan av Aleppo (944–1002, i Syrien); Wikidata anger bara Aleppo.", "en": "Only Wikipedia gives Mosul (905–990, in Iraq) alongside Aleppo (944–1002, in Syria); Wikidata gives only Aleppo.", "de": "Nur Wikipedia nennt Mossul (905–990, im Irak) neben Aleppo (944–1002, in Syrien); Wikidata nennt nur Aleppo.", "es": "Solo Wikipedia indica Mosul (905–990, en Irak) junto a Alepo (944–1002, en Siria); Wikidata indica solo Alepo.", "fr": "Seule Wikipédia indique Mossoul (905–990, en Irak) à côté d’Alep (944–1002, en Syrie) ; Wikidata n’indique qu’Alep."}},
+    {"name": {"sv": "Aleppo", "en": "Aleppo", "de": "Aleppo", "es": "Alepo", "fr": "Alep"}, "wikidata": "Q41183", "at": [37.16, 36.2], "from": 944, "to": 1002, "sources": ["wp-hamdanid-dynasty", "wd-hamdanid-dynasty", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -61107,7 +61137,11 @@
      "wp-eastern-wei"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Luoyang", "en": "Luoyang", "de": "Luoyang", "es": "Luoyang", "fr": "Luoyang"}, "wikidata": "Q187136", "at": [112.424, 34.659], "to": 534, "sources": ["wp-eastern-wei", "wd-eastern-wei", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Ye", "en": "Ye", "de": "Ye", "es": "Ye", "fr": "Ye"}, "wikidata": "Q1274372", "at": [114.4, 36.275], "from": 534, "sources": ["wp-eastern-wei", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Yecheng (Ye) som huvudstad 534–550; Wikidata anger bara Luoyang.", "en": "Only Wikipedia gives Yecheng (Ye) as the capital in 534–550; Wikidata gives only Luoyang.", "de": "Nur Wikipedia nennt Yecheng (Ye) als Hauptstadt 534–550; Wikidata nennt nur Luoyang.", "es": "Solo Wikipedia indica Yecheng (Ye) como capital en 534–550; Wikidata indica solo Luoyang.", "fr": "Seule Wikipédia indique Yecheng (Ye) comme capitale en 534–550 ; Wikidata n’indique que Luoyang."}}
+   ]
   },
   {
    "id": "norra-qidynastin",
@@ -61579,7 +61613,10 @@
      "wp-pandya-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Madurai", "en": "Madurai", "de": "Madurai", "es": "Madurai", "fr": "Madurai"}, "wikidata": "Q228405", "at": [78.119, 9.92], "sources": ["wp-pandya-dynasty", "wd-pandya-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Madurai (till 1335) men också hamnen Korkai under tidig historisk tid och Tenkasi 1422–1618; Wikidata anger Madurai.", "en": "Wikipedia gives Madurai (until 1335) but also the port of Korkai in the early historic period and Tenkasi in 1422–1618; Wikidata gives Madurai.", "de": "Wikipedia nennt Madurai (bis 1335), aber auch den Hafen Korkai in frühhistorischer Zeit und Tenkasi 1422–1618; Wikidata nennt Madurai.", "es": "Wikipedia indica Madurai (hasta 1335), pero también el puerto de Korkai en la época histórica temprana y Tenkasi en 1422–1618; Wikidata indica Madurai.", "fr": "Wikipédia indique Madurai (jusqu’en 1335), mais aussi le port de Korkai au début de la période historique et Tenkasi en 1422–1618 ; Wikidata indique Madurai."}}
+   ]
   },
   {
    "id": "kungariket-ava",
@@ -61948,7 +61985,10 @@
      "wp-hoysala-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Halebīd", "en": "Halebidu", "de": "Halebid", "es": "Halebidu", "fr": "Halebid"}, "wikidata": "Q1013556", "at": [75.992, 13.217], "to": 1300, "sources": ["wp-hoysala-kingdom", "wd-hoysala-empire", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Halebidu 1062–1300 och Tiruvannamalai 1300–1343; Wikidata anger bara Halebidu. Tiruvannamalai visas inte, eftersom de källor som öppnats här saknar dess läge.", "en": "Wikipedia gives Halebidu in 1062–1300 and Tiruvannamalai in 1300–1343; Wikidata gives only Halebidu. Tiruvannamalai is not shown, because the sources opened here do not give its location.", "de": "Wikipedia nennt Halebid 1062–1300 und Tiruvannamalai 1300–1343; Wikidata nennt nur Halebid. Tiruvannamalai wird nicht gezeigt, weil die hier geöffneten Quellen seine Lage nicht angeben.", "es": "Wikipedia indica Halebidu en 1062–1300 y Tiruvannamalai en 1300–1343; Wikidata indica solo Halebidu. Tiruvannamalai no se muestra porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Halebid en 1062–1300 et Tiruvannamalai en 1300–1343 ; Wikidata n’indique que Halebid. Tiruvannamalai n’est pas affichée, car les sources consultées ici ne donnent pas son emplacement."}}
+   ]
   },
   {
    "id": "hertigdomet-bretagne",
@@ -62040,7 +62080,11 @@
      "wp-later-tang"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Luoyang", "en": "Luoyang", "de": "Luoyang", "es": "Luoyang", "fr": "Luoyang"}, "wikidata": "Q187136", "at": [112.424, 34.659], "to": 913, "sources": ["wp-later-liang-five-dynasties", "wd-later-liang-dynasty", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Kaifeng", "en": "Kaifeng", "de": "Kaifeng", "es": "Kaifeng", "fr": "Kaifeng"}, "wikidata": "Q208471", "at": [114.345, 34.795], "from": 913, "sources": ["wp-later-liang-five-dynasties", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Kaifeng som huvudstad 913–923; Wikidata anger bara Luoyang.", "en": "Only Wikipedia gives Kaifeng as the capital in 913–923; Wikidata gives only Luoyang.", "de": "Nur Wikipedia nennt Kaifeng als Hauptstadt 913–923; Wikidata nennt nur Luoyang.", "es": "Solo Wikipedia indica Kaifeng como capital en 913–923; Wikidata indica solo Luoyang.", "fr": "Seule Wikipédia indique Kaifeng comme capitale en 913–923 ; Wikidata n’indique que Luoyang."}}
+   ]
   },
   {
    "id": "senare-tangdynastin",
@@ -62086,7 +62130,10 @@
      "wp-former-shu"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Luoyang", "en": "Luoyang", "de": "Luoyang", "es": "Luoyang", "fr": "Luoyang"}, "wikidata": "Q187136", "at": [112.424, 34.659], "sources": ["wp-later-tang", "wikidata"], "review": "source-checked", "note": {"sv": "Källorna skiljer sig: Wikipedia anger Daming (923) och Luoyang (923–936); Wikidata anger Daming. Kartan visar riket 926–935, då Luoyang var huvudstad enligt Wikipedia.", "en": "The sources differ: Wikipedia gives Daming (923) and Luoyang (923–936); Wikidata gives Daming County. The map shows the state in 926–935, when Luoyang was the capital according to Wikipedia.", "de": "Die Quellen weichen ab: Wikipedia nennt Daming (923) und Luoyang (923–936); Wikidata nennt Daming. Die Karte zeigt das Reich 926–935, als laut Wikipedia Luoyang Hauptstadt war.", "es": "Las fuentes difieren: Wikipedia indica Daming (923) y Luoyang (923–936); Wikidata indica Daming. El mapa muestra el Estado en 926–935, cuando Luoyang era la capital según Wikipedia.", "fr": "Les sources divergent : Wikipédia indique Daming (923) et Luoyang (923–936) ; Wikidata indique le xian de Daming. La carte montre l’État en 926–935, quand Luoyang était la capitale selon Wikipédia."}}
+   ]
   },
   {
    "id": "senare-jindynastin",
@@ -62131,7 +62178,12 @@
      "wp-later-jin-five-dynasties"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Taiyuan", "en": "Taiyuan", "de": "Taiyuan", "es": "Taiyuan", "fr": "Taiyuan"}, "wikidata": "Q72778", "at": [112.542, 37.873], "to": 936, "sources": ["wp-later-jin-five-dynasties", "wd-later-jin-dynasty", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Luoyang", "en": "Luoyang", "de": "Luoyang", "es": "Luoyang", "fr": "Luoyang"}, "wikidata": "Q187136", "at": [112.424, 34.659], "from": 937, "to": 937, "sources": ["wp-later-jin-five-dynasties", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Luoyang (937) och Kaifeng (937–947); Wikidata anger bara Taiyuan.", "en": "Only Wikipedia gives Luoyang (937) and Kaifeng (937–947); Wikidata gives only Taiyuan.", "de": "Nur Wikipedia nennt Luoyang (937) und Kaifeng (937–947); Wikidata nennt nur Taiyuan.", "es": "Solo Wikipedia indica Luoyang (937) y Kaifeng (937–947); Wikidata indica solo Taiyuan.", "fr": "Seule Wikipédia indique Luoyang (937) et Kaifeng (937–947) ; Wikidata n’indique que Taiyuan."}},
+    {"name": {"sv": "Kaifeng", "en": "Kaifeng", "de": "Kaifeng", "es": "Kaifeng", "fr": "Kaifeng"}, "wikidata": "Q208471", "at": [114.345, 34.795], "from": 937, "sources": ["wp-later-jin-five-dynasties", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Luoyang (937) och Kaifeng (937–947); Wikidata anger bara Taiyuan.", "en": "Only Wikipedia gives Luoyang (937) and Kaifeng (937–947); Wikidata gives only Taiyuan.", "de": "Nur Wikipedia nennt Luoyang (937) und Kaifeng (937–947); Wikidata nennt nur Taiyuan.", "es": "Solo Wikipedia indica Luoyang (937) y Kaifeng (937–947); Wikidata indica solo Taiyuan.", "fr": "Seule Wikipédia indique Luoyang (937) et Kaifeng (937–947) ; Wikidata n’indique que Taiyuan."}}
+   ]
   },
   {
    "id": "senare-han",
@@ -62658,7 +62710,10 @@
      "wp-wuyue"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Hangzhou", "en": "Hangzhou", "de": "Hangzhou", "es": "Hangzhou", "fr": "Hangzhou"}, "wikidata": "Q4970", "at": [120.168, 30.25], "sources": ["wp-wuyue", "wd-wuyue", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Qiantang (dagens Hangzhou) som huvudstad och huvudhov, och Yuezhou (dagens Shaoxing) som östra hov; Wikidata anger Hangzhou.", "en": "Wikipedia gives Qiantang (present-day Hangzhou) as the capital and main court, and Yuezhou (present-day Shaoxing) as the eastern court; Wikidata gives Hangzhou.", "de": "Wikipedia nennt Qiantang (das heutige Hangzhou) als Hauptstadt und Haupthof und Yuezhou (das heutige Shaoxing) als östlichen Hof; Wikidata nennt Hangzhou.", "es": "Wikipedia indica Qiantang (la actual Hangzhou) como capital y corte principal, y Yuezhou (la actual Shaoxing) como corte oriental; Wikidata indica Hangzhou.", "fr": "Wikipédia indique Qiantang (l’actuelle Hangzhou) comme capitale et cour principale, et Yuezhou (l’actuelle Shaoxing) comme cour orientale ; Wikidata indique Hangzhou."}}
+   ]
   },
   {
    "id": "min-tio-rikena",
@@ -64436,7 +64491,10 @@
      "wd-sabi"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Wiryeseong", "en": "Wiryeseong", "de": "Wiryeseong", "es": "Wiryeseong", "fr": "Wiryeseong"}, "wikidata": "Q623880", "at": [127.117, 37.531], "to": 475, "sources": ["wp-baekje", "wd-baekje", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Wirye till 475, Ungjin 476–538 och Sabi 538–660; Wikidata anger bara Wiryeseong. Ungjin och Sabi visas inte, eftersom de källor som öppnats här saknar deras läge.", "en": "Wikipedia gives Wirye until 475, Ungjin in 476–538 and Sabi in 538–660; Wikidata gives only Wiryeseong. Ungjin and Sabi are not shown, because the sources opened here do not give their location.", "de": "Wikipedia nennt Wirye bis 475, Ungjin 476–538 und Sabi 538–660; Wikidata nennt nur Wiryeseong. Ungjin und Sabi werden nicht gezeigt, weil die hier geöffneten Quellen ihre Lage nicht angeben.", "es": "Wikipedia indica Wirye hasta 475, Ungjin en 476–538 y Sabi en 538–660; Wikidata indica solo Wiryeseong. Ungjin y Sabi no se muestran porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Wirye jusqu’en 475, Ungjin en 476–538 et Sabi en 538–660 ; Wikidata n’indique que Wiryeseong. Ungjin et Sabi ne sont pas affichées, car les sources consultées ici ne donnent pas leur emplacement."}}
+   ]
   },
   {
    "id": "singhasari",
