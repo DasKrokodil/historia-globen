@@ -1041,6 +1041,21 @@
       }
     },
     {
+      "eventId": "atlantkabeln-1858",
+      "eventTitle": "Första telegrafkabeln över Atlanten",
+      "file": "images/events/atlantkabeln-1858.webp",
+      "kind": "historisk",
+      "credit": "Museums Victoria / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-atlantkabeln-1858",
+        "title": "Deep-water and shore-end specimens of the 1865 Atlantic telegraph cable (Museums Victoria ST 5685) – Museums Victoria (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Deep-water_and_shore-end_specimens_of_the_1865_Atlantic_telegraph_cable_(Museums_Victoria_ST_5685).jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "atombomberna-hiroshima-nagasaki",
       "eventTitle": "Atombomberna mot Hiroshima och Nagasaki",
       "file": "images/events/atombomberna-hiroshima-nagasaki.webp",
@@ -2886,6 +2901,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Chan_Chan,_2023_(32).jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-07"
+      }
+    },
+    {
+      "eventId": "chappes-telegraf-paris-lille",
+      "eventTitle": "Chappes optiska telegraf mellan Paris och Lille",
+      "file": "images/events/chappes-telegraf-paris-lille.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-chappes-telegraf-paris-lille",
+        "title": "Chappe semaphore – okänd konstnär, 1800-talet (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Chappe_semaphore.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6591,6 +6621,21 @@
       }
     },
     {
+      "eventId": "hokulea-seglar-till-tahiti-1976",
+      "eventTitle": "Hōkūleʻa seglar till Tahiti utan instrument",
+      "file": "images/events/hokulea-seglar-till-tahiti-1976.webp",
+      "kind": "historisk",
+      "credit": "Phil Uhl / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-hokulea-seglar-till-tahiti-1976",
+        "title": "Hokule'a – Phil Uhl (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hokule%27a.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "homo-erectus-ngandong",
       "eventTitle": "Homo erectus vid Ngandong på Java",
       "file": "images/events/homo-erectus-ngandong.webp",
@@ -9972,6 +10017,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Marco_Polo_traveling.JPG",
         "license": "Public domain",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "marconis-radiosignal-over-atlanten-1901",
+      "eventTitle": "En radiosignal över Atlanten",
+      "file": "images/events/marconis-radiosignal-over-atlanten-1901.webp",
+      "kind": "historisk",
+      "credit": "Gibson & Sons / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-marconis-radiosignal-over-atlanten-1901",
+        "title": "Poldhu radio station – Gibson & Sons (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Poldhu_radio_station.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14169,6 +14229,21 @@
       }
     },
     {
+      "eventId": "pony-express-startar-1860",
+      "eventTitle": "Pony Express startar",
+      "file": "images/events/pony-express-startar-1860.webp",
+      "kind": "historisk",
+      "credit": "Americasroof / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-pony-express-startar-1860",
+        "title": "Pony-express-joseph – Americasroof (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pony-express-joseph.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "popocatepetl-begraver-tetimpa",
       "eventTitle": "Popocatépetl begraver byn Tetimpa",
       "file": "images/events/popocatepetl-begraver-tetimpa.webp",
@@ -17637,6 +17712,21 @@
       }
     },
     {
+      "eventId": "southern-cross-over-stilla-havet-1928",
+      "eventTitle": "Southern Cross flyger över Stilla havet",
+      "file": "images/events/southern-cross-over-stilla-havet-1928.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-southern-cross-over-stilla-havet-1928",
+        "title": "StateLibQld 1 139254 Landing the aircraft, Southern Cross in Brisbane, Queensland, ca. 1928 – okänd fotograf (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:StateLibQld_1_139254_Landing_the_aircraft,_Southern_Cross_in_Brisbane,_Queensland,_ca._1928.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "sovjetunionens-upplosning",
       "eventTitle": "Sovjetunionen upplöses",
       "file": "images/events/sovjetunionens-upplosning.webp",
@@ -17862,6 +17952,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Neolithic_polished_stone_axe_fragment,_Langdale_stone_(FindID_430451).jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "stillahavskabeln-blir-klar-1902",
+      "eventTitle": "Telegrafkabeln över Stilla havet blir klar",
+      "file": "images/events/stillahavskabeln-blir-klar-1902.webp",
+      "kind": "historisk",
+      "credit": "Shiftchange / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-stillahavskabeln-blir-klar-1902",
+        "title": "Southport Cable Hut – Shiftchange (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Southport_Cable_Hut.jpg",
+        "license": "CC0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -18641,6 +18746,21 @@
         "title": "Caune de l'Arago 012 – Gerbil (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Caune_de_l%27Arago_012.JPG",
         "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "tazara-jarnvagen-blir-klar",
+      "eventTitle": "TAZARA-järnvägen blir klar",
+      "file": "images/events/tazara-jarnvagen-blir-klar.webp",
+      "kind": "historisk",
+      "credit": "Richard Stupart / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-tazara-jarnvagen-blir-klar",
+        "title": "Tazara crossing bridge – Richard Stupart (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tazara_crossing_bridge.jpg",
+        "license": "CC BY 2.0",
         "checked": "2026-12-11"
       }
     },
@@ -20154,6 +20274,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Destruction_of_Pompeii_and_Herculaneum.jpg",
         "license": "Public domain",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "via-appia-byggs",
+      "eventTitle": "Via Appia börjar byggas",
+      "file": "images/events/via-appia-byggs.webp",
+      "kind": "historisk",
+      "credit": "Livioandronico2013 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-via-appia-byggs",
+        "title": "Appian Way – Livioandronico2013 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Appian_Way.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {

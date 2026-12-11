@@ -22,6 +22,12 @@ Skivorna i data/bildlager.json (raden "terrang") skrivs för hand efter körning
 
 Kör från projektets rot:
     python3 tools/terrang.py [--relief SR_HR.tif] [--land ne_10m_land.geojson] [--plats oland polen egypten]
+    python3 tools/terrang.py --kvar [N] [--typ country]   de N (standard 5) minsta platserna med ram på 5–15 grader som saknar terräng (#3018)
+    python3 tools/terrang.py --visa-kvar     bara listan över dem som återstår, utan nedladdning
+--kvar hittar själv vad som återstår (platserna i data/platser.json utan images/karta/terrang-<id>.webp), minst ram först, så att
+samma kommando räcker omgång efter omgång och kan köras om efter ett avbrott (beslutet 2026-12-10, punkt 2). Innan bilderna görs
+varnar verktyget för skivor vars rutor överlappar delvis med varandra eller med de som redan står i data/bildlager.json:
+scripts/validate-site.py tillåter bara nästlade rutor (beslutet 2026-12-07) tills #3018 ändrar det.
 Saknas --relief hämtas SR_HR.zip (44 MB) från naciscdn.org och packas upp i en temporär mapp; saknas --land hämtas
 ne_10m_land.geojson ur natural-earth-vector v5.1.2. Indata behandlas som data, inte som kod. Kräver numpy och Pillow, som
 tools/istidens_kust.py: inga nya beroenden.
@@ -52,6 +58,8 @@ SRC_W, SRC_H = 21600, 10800
 # beslutet 2026-12-07, punkt 5): groundSliceFor väljer mest täckning och sedan minsta ruta. Delvis överlappande rutor tillåts inte av
 # scripts/validate-site.py.
 PLATSER = {'oland': 0.45, 'polen': 0.5, 'egypten': 0.5, 'island': 0.5, 'kenya': 0.5, 'taiwan': 0.5, 'cypern': 0.5}
+MARGINAL = 0.3                 # marginal för platser som inte står i PLATSER (andel av längsta sidan)
+KVAR_MIN, KVAR_MAX, KVAR_ANTAL = 5.0, 15.0, 5   # --kvar: ramens längsta sida i grader och antal per omgång (#3018)
 LONG_SIDE = 1600               # högst så många bildpunkter på längsta sidan (källan har bara 60 per grad)
 MAX_UPSCALE = 3                # högst så många gånger källans upplösning: mer ger bara en suddigare bild
 SMALL_SIDE = 800               # längsta sidan på bilden för smal skärm
@@ -153,22 +161,107 @@ def save(rgba, path, w, h):
     Image.fromarray(rgba, 'RGBA').resize((w, h), Image.LANCZOS).save(path, 'WEBP', quality=QUALITY, alpha_quality=ALPHA_QUALITY, method=6)
 
 
+def ram(place, pid):
+    """Ramen [väst, syd, öst, nord] avrundad som den skrivs i data/bildlager.json."""
+    return [round(v, 3) for v in ortnamn.frame(place, PLATSER.get(pid, MARGINAL))[0]]
+
+
+def langsta_sida(fr):
+    return max(fr[2] - fr[0], fr[3] - fr[1])
+
+
+def kvar_platser(places, finns, antal=KVAR_ANTAL, min_grader=KVAR_MIN, max_grader=KVAR_MAX, typ=None):
+    """[(id, längsta sida i grader)] för platserna vars ram har längsta sidan min_grader–max_grader och som saknar terräng (id inte i
+    finns), minsta ram först och sedan id. antal=None tar alla. typ begränsar till en platstyp (country, landskap …). places är
+    {id: plats} ur data/platser.json."""
+    kand = []
+    for pid, plats in places.items():
+        if pid in finns or not plats.get('boundary') or (typ and plats.get('type') != typ):
+            continue
+        span = langsta_sida(ram(plats, pid))
+        if min_grader <= span <= max_grader:
+            kand.append((pid, span))
+    kand.sort(key=lambda x: (x[1], x[0]))
+    return kand if antal is None else kand[:antal]
+
+
+def har_terrang(out=OUT):
+    """Id för platserna som redan har en terrängskiva i images/karta/."""
+    return {f.name[len('terrang-'):-len('.webp')] for f in Path(out).glob('terrang-*.webp') if not f.name.endswith('-small.webp')}
+
+
+def delvis(a, b):
+    """Möts rutorna [väst, syd, öst, nord] utan att den ena ligger helt inom den andra (eller är lika)? Samma regel som
+    boxes_meet och boxes_nested i scripts/validate-site.py."""
+    om = lambda x, y: x[0] >= y[0] and x[1] >= y[1] and x[2] <= y[2] and x[3] <= y[3]
+    möts = a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+    return möts and (a == b or not (om(a, b) or om(b, a)))
+
+
+def overlappar(nya, befintliga):
+    """Par (id, id) av skivor vars rutor överlappar delvis eller är identiska: nya mot varandra och nya mot befintliga.
+    nya och befintliga är {id: ruta}."""
+    par = []
+    ids = sorted(nya)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            if delvis(nya[a], nya[b]):
+                par.append((a, b))
+        for b in sorted(befintliga):
+            if b not in nya and delvis(nya[a], befintliga[b]):
+                par.append((a, b))
+    return par
+
+
+def befintliga_rutor(path=ROOT / 'data' / 'bildlager.json'):
+    """{plats-id: ruta} för skivorna i raden "terrang" i data/bildlager.json (skivans id är terrang-<plats>)."""
+    d = json.loads(Path(path).read_text(encoding='utf-8'))
+    rad = next((x for x in d['layers'] if x['id'] == 'terrang'), {'slices': []})
+    return {x['id'][len('terrang-'):]: x['bounds'] for x in rad['slices'] if x.get('bounds')}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--relief', help='SR_HR.tif (annars hämtas SR_HR.zip)')
     ap.add_argument('--land', help='ne_10m_land.geojson (annars hämtas den)')
-    ap.add_argument('--plats', nargs='+', default=list(PLATSER), help='id i data/platser.json; marginalen står i PLATSER')
+    ap.add_argument('--plats', nargs='+', help='id i data/platser.json; marginalen står i PLATSER (standard: de som står där)')
+    ap.add_argument('--kvar', nargs='?', type=int, const=KVAR_ANTAL, metavar='N',
+                    help=f'de N (standard {KVAR_ANTAL}) minsta platserna med ram på {KVAR_MIN:g}–{KVAR_MAX:g} grader som saknar terräng')
+    ap.add_argument('--typ', help='med --kvar och --visa-kvar: bara en platstyp i data/platser.json (till exempel country)')
+    ap.add_argument('--visa-kvar', action='store_true', help='skriv bara ut vilka som återstår och avsluta (ingen nedladdning)')
     args = ap.parse_args()
     places = {p['id']: p for p in json.loads((ROOT / 'data' / 'platser.json').read_text(encoding='utf-8'))['places']}
+    if args.kvar is not None and args.plats:
+        ap.error('--kvar och --plats går inte att kombinera')
+    if args.visa_kvar:
+        kvar = kvar_platser(places, har_terrang(), antal=None, typ=args.typ)
+        print(f'{len(kvar)} platser med ram på {KVAR_MIN:g}–{KVAR_MAX:g} grader saknar terräng, minst ram först:')
+        for pid, span in kvar:
+            print(f'  {pid}\t{span:.1f} grader')
+        if kvar:
+            print(f'Nästa omgång: python3 tools/terrang.py --kvar {KVAR_ANTAL}')
+        return
+    if args.kvar is not None:
+        omgang = kvar_platser(places, har_terrang(), antal=args.kvar, typ=args.typ)
+        if not omgang:
+            print('Inget kvar: alla platser med ram på 5–15 grader har redan terräng.')
+            return
+        ids = [pid for pid, _ in omgang]
+        print(f'Omgång om {len(ids)} platser: {", ".join(f"{pid} ({span:.1f}°)" for pid, span in omgang)}')
+        nya = {pid: ram(places[pid], pid) for pid in ids}
+        for a, b in overlappar(nya, befintliga_rutor()):
+            print(f'OBS: rutorna för {a} och {b} överlappar delvis; scripts/validate-site.py tillåter det inte förrän #3018 ändrat valideringen.')
+    else:
+        ids = args.plats or list(PLATSER)
     relief = open_relief(args.relief)
     polys = land_polygons(args.land)
     OUT.mkdir(parents=True, exist_ok=True)
     total = 0
-    for pid in args.plats:
+    avkodat = 0.0
+    for pid in ids:
         if pid not in places:
             sys.exit(f'Okänd plats: {pid}')
-        fr, box, _ = ortnamn.frame(places[pid], PLATSER.get(pid, 0.3))
-        fr = [round(v, 3) for v in fr]
+        fr = ram(places[pid], pid)
         ppd, w, h = size_for(fr)
         gray = np.asarray(crop(relief, fr))
         rgba = tone(gray, land_mask(polys, fr, w, h))
@@ -188,8 +281,9 @@ def main():
         for k, (p, fw, fh) in files.items():
             size = p.stat().st_size
             total += size
+            avkodat += fw * fh * 4 / 2**20
             print(f'  {k}: {p.relative_to(ROOT)} {fw} x {fh}, {size / 1024:.0f} kB, {fw * fh * 4 / 2**20:.1f} MiB avkodad')
-    print(f'Summa {total / 1024:.0f} kB')
+    print(f'Summa {total / 1024:.0f} kB, {avkodat:.1f} MiB avkodat (följ summan i #3021: minnestaket på mobil)')
 
 
 if __name__ == '__main__':
