@@ -33,11 +33,14 @@
 //               avslutar intervallet (lägeskontraktet), sätter året till slutåret och lägger intervallet i f.closedRange
 //               (och året fokuset börjar på i f.startYear) så att kortet kan säga det. Utan fältet börjar typen som förut
 //   movedKey    valfritt: ui-nyckeln för orsaken i "Tiden flyttades till …"; annars focus.movedStart med namnet
+//   domains     valfritt (#1513): vilka tidsdomäner typen gäller i, en lista ur TIME_DOMAINS i state.js. Utan fältet gäller typen
+//               människans historia (standard), så ingen befintlig typ ändras. Sök och följ listar bara typer som gäller i domänen
+//               (menu(domain), available(domain)); `domain` skrivs inte i tillståndet än, så anropen utan argument ger standarden
 //   empty       krävs för urvalstyper: { year, next }, ui-nycklarna för ett år utan händelser i urvalet
 //
 // Posterna importerar bara model.js, i18n.js, state.js, place-geo.js, uppdrag-rules.js, controllers/facts.js
 // (formatYearSpan) och util.js här, aldrig controllers/focus.js (cirkel) eller något som drar in globen och three.js.
-import { FOCUS_TYPES } from '../state.js';
+import { FOCUS_TYPES, DEFAULT_DOMAIN, appliesIn, domainsProblem } from '../state.js';
 
 /** Grunderna ett urval får välja med i Fokus. Tidsspannet saknas med flit: det är läget intervall. */
 export const SELECTS_BY = ['events', 'geometry'];
@@ -56,6 +59,8 @@ export function focusTypeProblems(post) {
   for (const fn of OPTIONAL_FUNCTIONS) if (post[fn] != null && typeof post[fn] !== 'function') problems.push(`${name}: ${fn} ska vara en funktion.`);
   if (post.facts != null && (typeof post.facts.has !== 'function' || typeof post.facts.show !== 'function')) problems.push(`${name}: facts ska ha has() och show().`);
   if (post.startsAtRangeEnd != null && typeof post.startsAtRangeEnd !== 'boolean') problems.push(`${name}: startsAtRangeEnd ska vara true eller false.`);
+  const domains = domainsProblem(post);
+  if (domains) problems.push(`${name}: ${domains}`);
   if (post.movedKey != null && typeof post.movedKey !== 'string') problems.push(`${name}: movedKey ska vara en ui-nyckel.`);
   if (post.selectsBy && (typeof post.empty?.year !== 'string' || typeof post.empty?.next !== 'string')) problems.push(`${name}: en urvalstyp ska ha empty.year och empty.next.`);
   return problems;
@@ -80,6 +85,8 @@ export function createFocusTypes(posts) {
     of: focus => (focus ? byType.get(focus.type) ?? null : null),
     /** Alla poster i menyns ordning. */
     all: () => [...byType.values()],
+    /** Posterna som gäller i en tidsdomän (#1513), i menyns ordning; utan argument människans historia. */
+    available: (domain = DEFAULT_DOMAIN) => [...byType.values()].filter(post => appliesIn(post, domain)),
     /**
      * Fokuset som en post har laddat stämmer med postens deklaration: en urvalstyp ger händelserna, de andra inte.
      * Resten av koden frågar fokuset (eventIds, themeEvents), så en post som ljuger skulle bete sig som fel typ.
@@ -90,7 +97,7 @@ export function createFocusTypes(posts) {
       for (const k of ['title', 'short']) if (typeof f[k] !== 'string') throw new Error(`Fokustyp: ${post.type} gav ingen ${k}.`);
       if (![f.from, f.to, f.zoom, f.center?.[0], f.center?.[1]].every(Number.isFinite) || f.from > f.to) throw new Error(`Fokustyp: ${post.type} gav inget giltigt spann eller ingen plats.`);
     },
-    /** Grupperna i Sök och följ, i posternas ordning. */
-    menu: () => [...byType.values()].flatMap(post => post.menu()),
+    /** Grupperna i Sök och följ, i posternas ordning, bara från typer som gäller i domänen (#1513). */
+    menu: (domain = DEFAULT_DOMAIN) => [...byType.values()].filter(post => appliesIn(post, domain)).flatMap(post => post.menu()),
   };
 }

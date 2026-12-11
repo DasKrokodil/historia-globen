@@ -96,6 +96,27 @@ export const RESERVED_STATE_KEYS = ['domain', 'body'];
 export const CELESTIAL_BODIES = ['earth', 'moon'];
 /** Himlakroppen för ett värde ur en länk eller ett sparat tillstånd: ett känt värde, annars jorden (#1527). */
 export const celestialBody = value => (CELESTIAL_BODIES.includes(value) ? value : CELESTIAL_BODIES[0]);
+/**
+ * Tidsdomänerna (#1513, #397): vilken tidsskala globen visar. `human` är människans historia (standard, och det enda läget
+ * som finns i dag), `geologic` är jordens historia (version 8). Värdena är preliminära; #1516 avgör dem slutgiltigt när
+ * `domain` skrivs i tillståndet och `d` i adressen. Ett okänt värde räknas som standard (timeDomain), som för himlakropparna.
+ */
+export const TIME_DOMAINS = ['human', 'geologic'];
+export const DEFAULT_DOMAIN = TIME_DOMAINS[0];
+export const timeDomain = value => (TIME_DOMAINS.includes(value) ? value : DEFAULT_DOMAIN);
+/**
+ * Gäller en post (ett lager eller en fokustyp) i domänen? Fältet `domains` är valfritt: en post utan det gäller i människans
+ * historia, så inget befintligt lager eller ingen befintlig typ ändras. `domain` skrivs inte i tillståndet än, så tillståndet
+ * läses mot standardvärdet.
+ */
+export const appliesIn = (post, domain = DEFAULT_DOMAIN) => (post?.domains ?? [DEFAULT_DOMAIN]).includes(timeDomain(domain));
+/** Det som är fel med fältet `domains` på en post, som en mening, eller null (ett fält som saknas är inget fel). */
+export function domainsProblem(post) {
+  const d = post?.domains;
+  if (d == null) return null;
+  if (!Array.isArray(d) || !d.length || d.some(v => !TIME_DOMAINS.includes(v))) return `domains ska vara en lista med ${TIME_DOMAINS.join(' och/eller ')}.`;
+  return null;
+}
 export const FOCUS_TYPES = ['war', 'empire', 'religion', 'route', 'theme', 'place']; // theme (#398) och place (#579): ett tema och en plats är fokus, inget eget läge; varje typ har en post i js/focus/ (#1327)
 
 // ---------------------------------------------------------------------------------------------------------
