@@ -35775,7 +35775,10 @@
      "ud-vastsahara"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Rabat", "en": "Rabat", "de": "Rabat", "es": "Rabat", "fr": "Rabat"}, "wikidata": "Q3551", "at": [-6.841, 34.021], "from": 1912, "sources": ["wp-morocco", "wp-rabat", "wd-q1028", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia: Rabat ersatte Fès som huvudstad 1912, under franska protektoratet, och förblev huvudstad vid självständigheten 1956. Wikidata anger Rabat för protektoratet 1912–1956 och för Marocko från 1956. Källorna anger inte sedan när Fès var huvudstad.", "en": "Wikipedia: Rabat replaced Fez as the capital in 1912, under the French protectorate, and remained the capital at independence in 1956. Wikidata gives Rabat for the protectorate in 1912–1956 and for Morocco from 1956. The sources do not say since when Fez was the capital.", "de": "Wikipedia: Rabat löste 1912 unter dem französischen Protektorat Fès als Hauptstadt ab und blieb es bei der Unabhängigkeit 1956. Wikidata nennt Rabat für das Protektorat 1912–1956 und für Marokko ab 1956. Seit wann Fès Hauptstadt war, geben die Quellen nicht an.", "es": "Wikipedia: Rabat sustituyó a Fez como capital en 1912, bajo el protectorado francés, y siguió siéndolo con la independencia en 1956. Wikidata indica Rabat para el protectorado en 1912–1956 y para Marruecos desde 1956. Las fuentes no indican desde cuándo Fez fue capital.", "fr": "Wikipédia : Rabat remplaça Fès comme capitale en 1912, sous le protectorat français, et le resta à l’indépendance en 1956. Wikidata indique Rabat pour le protectorat en 1912–1956 et pour le Maroc à partir de 1956. Les sources n’indiquent pas depuis quand Fès était la capitale."}}
+   ]
   },
   {
    "id": "zimbabwe",
@@ -38119,6 +38122,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Tegucigalpa", "en": "Tegucigalpa", "de": "Tegucigalpa", "es": "Tegucigalpa", "fr": "Tegucigalpa"}, "wikidata": "Q3238", "at": [-87.205, 14.106], "from": 1880, "sources": ["wp-honduras", "wp-tegucigalpa", "wd-q783", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia och Wikidata anger Tegucigalpa från 1880. Före 1880 växlade huvudstaden enligt Wikipedia mellan Tegucigalpa och Comayagua; Comayagua saknar läge i källorna.", "en": "Wikipedia and Wikidata give Tegucigalpa from 1880. Before 1880, according to Wikipedia, the capital alternated between Tegucigalpa and Comayagua; Comayagua has no location in the sources.", "de": "Wikipedia und Wikidata nennen Tegucigalpa ab 1880. Vor 1880 wechselte die Hauptstadt laut Wikipedia zwischen Tegucigalpa und Comayagua; Comayagua hat in den Quellen keine Lage.", "es": "Wikipedia y Wikidata indican Tegucigalpa desde 1880. Antes de 1880, según Wikipedia, la capital alternaba entre Tegucigalpa y Comayagua; Comayagua no tiene ubicación en las fuentes.", "fr": "Wikipédia et Wikidata indiquent Tegucigalpa à partir de 1880. Avant 1880, selon Wikipédia, la capitale alternait entre Tegucigalpa et Comayagua ; Comayagua n’a pas de localisation dans les sources."}}
    ]
   },
   {
@@ -38378,6 +38384,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Guatemala City", "en": "Guatemala City", "de": "Guatemala-Stadt", "es": "Ciudad de Guatemala", "fr": "Guatemala"}, "wikidata": "Q1555", "at": [-90.513, 14.642], "sources": ["wp-guatemala", "wp-guatemala-city", "wd-q774", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -39438,6 +39447,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "San José", "en": "San José", "de": "San José", "es": "San José", "fr": "San José"}, "wikidata": "Q3070", "at": [-84.08, 9.933], "sources": ["wp-costa-rica", "wp-san-jose-costa-rica", "wd-q800", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -39515,7 +39527,10 @@
      "commons-flagga-dominikanska-republiken"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Santo Domingo", "en": "Santo Domingo", "de": "Santo Domingo", "es": "Santo Domingo", "fr": "Saint-Domingue"}, "wikidata": "Q34820", "at": [-69.936, 18.462], "sources": ["wp-dominican-republic", "wp-santo-domingo", "wd-q786", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kroatien",
@@ -40119,6 +40134,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Thimphu", "en": "Thimphu", "de": "Thimphu", "es": "Timbu", "fr": "Thimphou"}, "wikidata": "Q9270", "at": [89.634, 27.471], "from": 1955, "sources": ["wp-bhutan", "wp-thimphu", "wd-q917", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia: Thimphu ersatte Punakha som huvudstad 1955 och blev officiellt huvudstad 1961; Wikidata anger Thimphu utan år. Punakha saknar läge i källorna.", "en": "Wikipedia: Thimphu replaced Punakha as the capital in 1955 and officially became the capital in 1961; Wikidata gives Thimphu without years. Punakha has no location in the sources.", "de": "Wikipedia: Thimphu löste 1955 Punakha als Hauptstadt ab und wurde 1961 offiziell Hauptstadt; Wikidata nennt Thimphu ohne Jahre. Punakha hat in den Quellen keine Lage.", "es": "Wikipedia: Timbu sustituyó a Punakha como capital en 1955 y fue capital oficial desde 1961; Wikidata indica Timbu sin años. Punakha no tiene ubicación en las fuentes.", "fr": "Wikipédia : Thimphou remplaça Punakha comme capitale en 1955 et devint officiellement la capitale en 1961 ; Wikidata indique Thimphou sans années. Punakha n’a pas de localisation dans les sources."}}
    ]
   },
   {
@@ -40226,6 +40244,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Bern", "en": "Bern", "de": "Bern", "es": "Berna", "fr": "Berne"}, "wikidata": "Q70", "at": [7.447, 46.948], "from": 1848, "sources": ["wp-switzerland", "wp-bern", "wd-q39", "wikidata"], "review": "source-checked", "note": {"sv": "Wikidata anger Bern från 1848. Wikipedia: Schweiz har ingen huvudstad enligt lag, men Bern är huvudstad i praktiken. Källorna anger ingen huvudstad före 1848.", "en": "Wikidata gives Bern from 1848. Wikipedia: Switzerland has no capital de jure, but Bern is the de facto capital. The sources give no capital before 1848.", "de": "Wikidata nennt Bern ab 1848. Wikipedia: Die Schweiz hat rechtlich keine Hauptstadt, Bern ist faktisch die Hauptstadt. Vor 1848 nennen die Quellen keine Hauptstadt.", "es": "Wikidata indica Berna desde 1848. Wikipedia: Suiza no tiene capital de iure, pero Berna es la capital de facto. Las fuentes no indican capital antes de 1848.", "fr": "Wikidata indique Berne à partir de 1848. Wikipédia : la Suisse n’a pas de capitale de jure, mais Berne est la capitale de facto. Les sources n’indiquent pas de capitale avant 1848."}}
    ]
   },
   {
@@ -41126,6 +41147,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "San Salvador", "en": "San Salvador", "de": "San Salvador", "es": "San Salvador", "fr": "San Salvador"}, "wikidata": "Q3110", "at": [-89.191, 13.698], "from": 1841, "sources": ["wp-el-salvador", "wp-san-salvador", "wd-q792", "wikidata"], "review": "source-checked", "note": {"sv": "Wikidata anger San Salvador som huvudstad från 1841; för 1840 anger källorna ingen huvudstad. Enligt Wikipedia flyttades huvudstaden tillfälligt till Santa Tecla efter jordbävningarna 1917.", "en": "Wikidata gives San Salvador as the capital from 1841; the sources give no capital for 1840. According to Wikipedia, the capital was temporarily moved to Santa Tecla after the 1917 earthquakes.", "de": "Wikidata nennt San Salvador ab 1841 als Hauptstadt; für 1840 nennen die Quellen keine Hauptstadt. Laut Wikipedia wurde die Hauptstadt nach den Erdbeben von 1917 vorübergehend nach Santa Tecla verlegt.", "es": "Wikidata indica San Salvador como capital desde 1841; las fuentes no indican capital para 1840. Según Wikipedia, la capital se trasladó temporalmente a Santa Tecla tras los terremotos de 1917.", "fr": "Wikidata indique San Salvador comme capitale à partir de 1841 ; les sources n’indiquent pas de capitale pour 1840. Selon Wikipédia, la capitale fut provisoirement transférée à Santa Tecla après les séismes de 1917."}}
    ]
   },
   {
