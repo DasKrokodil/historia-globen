@@ -15,6 +15,10 @@ Mappar från --huvudstader-sedan (#3359, huvudstader-sedan.json) sammanställs p
 eller föregångarens huvudstad (via: P36 eller P1376, fore-P36 eller fore-P1376 för föregångaren), med år, läge och namn, och för
 varje stad de meningar i hela artikeln som nämner capital tillsammans med ett årtal. Hela artikeln finns i wikipedia-hel__*.json.
 
+Mappar från --huvudstader --stader (#3384) har också städerna som faktarutornas fält capital, capital_exile och seat länkar
+till: under varje artikel står varje länk med stadens Wikidata-id, läge och namn på fem språk (wikipedia-stader-*.json och
+wikidata-stader-*.json). Länken säger vad Wikipedia pekar på; årtalen står i fältets text.
+
 Verktyget skriver aldrig i data/ och väljer ingen huvudstad. Agenten läser sammanställningen, öppnar vid behov artikeln,
 jämför källorna och skriver capitals själv enligt källpolicyn (oense källor öppet i note, högst source-checked utan andra källa).
 
@@ -34,6 +38,7 @@ from pathlib import Path
 
 SPRAK = ('sv', 'en', 'de', 'es', 'fr')
 FALT = ('capital', 'capital_exile', 'seat', 'year_start', 'year_end', 'date_start', 'date_end')
+STADSFALT = ('capital', 'capital_exile', 'seat')
 
 
 def wikidata_ar(varde):
@@ -91,6 +96,55 @@ def faktaruta(wikitext):
     return ut
 
 
+def faktaruta_lankar(fr):
+    """[(fält, titel)] för länkarna i faktarutans huvudstadsfält (#3384), skrivna som Wikipedia skriver titlar."""
+    ut = []
+    for f in STADSFALT:
+        for lank in re.findall(r'\[\[([^\]|#]+)', fr.get(f, '')):
+            t = ' '.join(lank.replace('_', ' ').split())
+            if t and not re.match(r'(?i)(file|image|category|wikt|wiktionary)\s*:', t):
+                t = t[0].upper() + t[1:]
+                if (f, t) not in ut:
+                    ut.append((f, t))
+    return ut
+
+
+def titel_till_qid(svar):
+    """{titel: qid} ur Wikipedias API-svar (pageprops), där titeln också kan vara den normaliserade formen eller en omdirigering."""
+    ut = {}
+    for d in svar:
+        q = d.get('query', {})
+        sidor = q.get('pages', {})
+        per_titel = {s.get('title'): (s.get('pageprops') or {}).get('wikibase_item')
+                     for s in (sidor.values() if isinstance(sidor, dict) else sidor)}
+        steg = {x['from']: x['to'] for x in q.get('normalized', []) + q.get('redirects', [])}
+        for t in set(per_titel) | set(steg):
+            m, sedda = t, set()
+            while m in steg and m not in sedda:
+                sedda.add(m)
+                m = steg[m]
+            if per_titel.get(m):
+                ut[t] = per_titel[m]
+    return ut
+
+
+def stader_info(sparql):
+    """{qid: {at: [[lon, lat], …], name: {språk: namn}, artikel}} ur wikidata-stader-*.json."""
+    ut = {}
+    for b in sparql.get('results', {}).get('bindings', []):
+        v = lambda k: b.get(k, {}).get('value')
+        d = ut.setdefault(v('stad').rsplit('/', 1)[-1], {'at': [], 'name': {}, 'artikel': None})
+        pt = punkt(v('koord'))
+        if pt and pt not in d['at']:
+            d['at'].append(pt)
+        for l in SPRAK:
+            if v(l) and l not in d['name']:
+                d['name'][l] = v(l)
+        if v('artikel') and not d['artikel']:
+            d['artikel'] = v('artikel')
+    return ut
+
+
 def kandidat_info(sparql):
     """{qid: {etikett, beskrivning, typer: [namn], start, slut}} ur kandidatfrågan (hamta_lokalt.kandidat_fraga)."""
     ut = {}
@@ -128,6 +182,11 @@ def sammanstall(mapp):
         if f.exists():
             krader += json.loads(f.read_text(encoding='utf-8')).get('results', {}).get('bindings', [])
     info = kandidat_info({'results': {'bindings': krader}})
+    # #3384: städerna som faktarutorna länkar till (bara i mappar från --stader)
+    las = lambda fil: json.loads((mapp / fil).read_text(encoding='utf-8')) if (mapp / fil).exists() else {}
+    stadsid = titel_till_qid([las(f) for f in man.get('staderIdFiler', [])])
+    stadsrader = [b for f in man.get('staderFiler', []) for b in las(f).get('results', {}).get('bindings', [])]
+    stadsdata = stader_info({'results': {'bindings': stadsrader}})
     ut = []
     for r in man['riken']:
         wp = []
@@ -137,7 +196,14 @@ def sammanstall(mapp):
                 wp.append({'titel': t, 'saknas': True})
                 continue
             d = json.loads(f.read_text(encoding='utf-8')).get('parse', {})
-            wp.append({'titel': d.get('title', t), 'faktaruta': faktaruta('\n' + d.get('wikitext', {}).get('*', ''))})
+            post = {'titel': d.get('title', t), 'faktaruta': faktaruta('\n' + d.get('wikitext', {}).get('*', ''))}
+            if 'staderIdFiler' in man:
+                post['stader'] = []
+                for f, lank in faktaruta_lankar(post['faktaruta']):
+                    q = stadsid.get(lank)
+                    post['stader'].append(dict({'falt': f, 'lank': lank, 'qid': q},
+                                               **stadsdata.get(q, {'at': [], 'name': {}, 'artikel': None})))
+            wp.append(post)
         post = {'id': r['id'], 'namn': r.get('namn'), 'from': r.get('from'), 'to': r.get('to'), 'qid': r.get('qid'),
                 'wikidata': wd.get(r.get('qid'), {'artikel': None, 'huvudstader': []}), 'wikipedia': wp}
         if not r.get('qid'):
@@ -289,6 +355,10 @@ def text(riken):
                 continue
             fr = w['faktaruta']
             rader.append(f'  Wikipedia {w["titel"]}: ' + ('; '.join(f'{k} = {" ".join(v.split())[:300]}' for k, v in fr.items()) or 'ingen huvudstad i faktarutan'))
+            for st in w.get('stader', []):
+                namn = ', '.join(f'{l}: {st["name"][l]}' for l in SPRAK if l in st['name'])
+                rader.append(f'    Länk {st["falt"]} [[{st["lank"]}]] → {st["qid"] or "inget Wikidata-id"} '
+                             f'at {st["at"] or "saknas"} | {namn}')
     return '\n'.join(rader)
 
 

@@ -137,6 +137,14 @@ python3 tools/hamta_lokalt.py --namn huvudstader-sedan --huvudstader-sedan kvar 
 
 `kvar` tar de moderna stater som ännu saknar huvudstad (i december 2026 var det 23, varav 14 börjar före 1900). Stater utan Wikidata-källa slås först upp via engelska Wikipedia, som i omgången med `--huvudstader kvar`. Sedan frågar skriptet Wikidata om alla städer som har varit statens eller föregångarens huvudstad, med år, läge och namn, och hämtar hela den engelska artikeln om varje sådan stad, där det oftast står när den blev huvudstad. Det blir ungefär 100 filer och tar några minuter. Agenten sammanställer med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-sedan`, som visar städerna med år och de meningar i artiklarna som nämner huvudstaden tillsammans med ett årtal. Den första körningen (2026-12-11) fick tidsgräns i Wikidata-frågan, eftersom frågan var felbyggd; efter rättelsen (#3359) räcker det att köra samma kommando igen. Det som redan är hämtat hoppas över.
 
+**Läget för städerna i faktarutorna (#3384):** många riken har en faktaruta som länkar till en eller flera städer, men Wikidata anger inte alltid staden som rikets huvudstad, och då saknas stadens läge. Kör då:
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-stader --huvudstader kvar --stader --push
+```
+
+Först hämtas allt som för `--huvudstader kvar`. Sedan läser skriptet länkarna i faktarutans fält `capital`, `capital_exile` och `seat` och slår upp varje stads Wikidata-id via Wikipedias API (`wikipedia-stader-*.json`). Därefter hämtar det varje stads läge, namn på fem språk och engelska artikel ur Wikidata (`wikidata-stader-*.json`, 100 städer per fråga). `data/utkast/huvudstader/extra-titlar.txt` lägger till artiklar för riken vars källor pekar fel (Irland, Georgien och Kina). Riken i `data/utkast/huvudstader/utan-huvudstad.txt` räknas inte till `kvar` ([beslut 2026-12-11](beslut/2026-12-11-huvudstader-stader-och-rekommendationer.md)). Det blir några hundra filer och tar ungefär en halvtimme med tre sekunders paus. `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-stader` visar varje länk med stadens id, läge och namn under artikeln.
+
 Skriptet väljer ingen huvudstad. Agenten sammanställer källorna med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3`, jämför Wikipedia och Wikidata och skriver datan enligt källpolicyn, och tar bort mappen i sin pull request.
 
 ## Källor och bilder för de godkända temana (beslut 2026-12-10)
