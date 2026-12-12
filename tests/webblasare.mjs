@@ -19320,7 +19320,7 @@ async function run(browser, vp) {
         if (mer.helpGrupp !== 'Hjälp och guide' || mer.introGrupp !== 'Hjälp och guide') throw new Error(`${label}: Hjälp och Kom igång ligger under "${mer.helpGrupp}" och "${mer.introGrupp}"`);
         if (mer.restartGrupp === mer.introGrupp) throw new Error(`${label}: Börja om ligger i samma grupp som Kom igång`);
         if (mer.linje !== '1px' || mer.sepOver < 0 || mer.sepOver > 12) throw new Error(`${label}: linjen före Börja om saknas eller ligger fel: ${JSON.stringify(mer)}`);
-        if (mer.restartText !== 'Börja om' || !/startåret/.test(mer.restartTitle)) throw new Error(`${label}: Börja om har ändrats: ${mer.restartText} / ${mer.restartTitle}`);
+        if (mer.restartText !== 'Återställ vyn' || !/startåret/.test(mer.restartTitle)) throw new Error(`${label}: Återställ vyn har ändrats: ${mer.restartText} / ${mer.restartTitle}`);
         if (mer.doc) throw new Error(`${label}: Mer ger horisontell scroll`);
         await tp.click('#btn-help');
         await tp.waitForSelector('#help:not([hidden])', { state: 'visible', timeout: T.step });
