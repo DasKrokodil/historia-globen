@@ -5582,6 +5582,21 @@ async function run(browser, vp) {
     }
   });
 
+  // Länderna som alltid ska stå under Europa i fliken Länder och landskap (#1947), i namnordning. Nya länder får tillkomma: listan ska innehålla
+  // dessa i ordning och i övrigt vara sorterad i namnordning enligt namnen i data/platser.json (sv, som i menyn), inte vara exakt lika lång.
+  const EUROPA_KARNA = ['albanien', 'belarus', 'belgien', 'bosnien-och-hercegovina', 'bulgarien', 'cypern', 'danmark', 'estland', 'finland', 'frankrike', 'grekland', 'irland', 'island', 'italien', 'kosovo', 'kroatien', 'lettland', 'litauen', 'luxemburg', 'malta', 'moldavien', 'montenegro', 'nederlanderna', 'nordmakedonien', 'norge', 'polen', 'portugal', 'rumanien', 'schweiz', 'serbien', 'slovakien', 'slovenien', 'spanien', 'storbritannien', 'sverige', 'tjeckien', 'tyskland', 'ukraina', 'ungern', 'osterrike'].map(id => `place:${id}`);
+  const platsNamnSv = new Map(JSON.parse(fs.readFileSync(new URL('../data/platser.json', import.meta.url), 'utf8')).places.map(p => [`place:${p.id}`, p.name.sv]));
+  /** Felet som text, eller null när raderna innehåller kärnländerna i ordning och står i namnordning. */
+  const europaIOrdning = rows => {
+    const saknas = EUROPA_KARNA.filter(k => !rows.includes(k));
+    if (saknas.length) return `saknar ${saknas.join(', ')}`;
+    if (rows.filter(k => EUROPA_KARNA.includes(k)).join() !== EUROPA_KARNA.join()) return `kärnländerna står inte i ordning: ${rows.join(', ')}`;
+    const namn = rows.map(k => platsNamnSv.get(k) ?? k);
+    const sorterat = [...namn].sort((a, b) => a.localeCompare(b, 'sv'));
+    if (namn.join() !== sorterat.join()) return `raderna står inte i namnordning: ${namn.join(', ')}`;
+    return null;
+  };
+
   // #1947, #1953: Sök och följ har fliken Länder och landskap direkt efter Alla och Nära en plats sist. Listan är ett träd världsdel → land →
   // landskap, med knappar som har aria-expanded (inte role="tree"), världsdelarna i Samtidigts ordning (REGIONS) och landskapen ihopfällda
   // under sitt land ("Landskap i Sverige", landets namn ur datan). Gruppens antal är träffarna under en sökning, inte hela gruppen.
@@ -5605,7 +5620,8 @@ async function run(browser, vp) {
       if (order.join() !== want.join()) throw new Error(`världsdelarna står ${order.join(', ')}, inte i Samtidigts ordning ${want.join(', ')}`);
       if (tree.regions.some(r => r.expanded !== 'true')) throw new Error('en världsdel är ihopfälld från början');
       const europa = tree.regions.find(r => r.id === 'Europa');
-      if (europa?.rows.join() !== 'place:albanien,place:belarus,place:belgien,place:bosnien-och-hercegovina,place:bulgarien,place:cypern,place:danmark,place:estland,place:finland,place:frankrike,place:grekland,place:irland,place:island,place:italien,place:kosovo,place:kroatien,place:lettland,place:litauen,place:luxemburg,place:malta,place:moldavien,place:montenegro,place:nederlanderna,place:nordmakedonien,place:norge,place:polen,place:portugal,place:rumanien,place:schweiz,place:serbien,place:slovakien,place:slovenien,place:spanien,place:storbritannien,place:sverige,place:tjeckien,place:tyskland,place:ukraina,place:ungern,place:osterrike') throw new Error(`Europa visar ${europa?.rows.join(', ')}, inte Albanien, Belgien, Bosnien och Hercegovina, Bulgarien, Cypern, Danmark, Estland, Finland, Frankrike, Grekland, Irland, Island, Italien, Lettland, Litauen, Luxemburg, Nederländerna, Norge, Polen, Portugal, Rumänien, Schweiz, Slovakien, Storbritannien, Sverige, Tjeckien, Tyskland, Ukraina, Ungern och Österrike i namnordning`);
+      const europaFel = europaIOrdning(europa?.rows || []);
+      if (europaFel) throw new Error(`Europa: ${europaFel}`);
       if (tree.regions.find(r => r.id === 'Amerika')?.rows.join() !== 'place:gronland,place:mexiko,place:peru,place:usa') throw new Error('Grönland, Mexiko, Peru och USA står inte under Amerika (som i Samtidigt)');
       // Landskapen är ihopfällda under sitt land, och knappen säger landets namn ur datan
       const kids = tp.locator('#focus-menu [data-node="c:sverige:landskap"]');
@@ -5656,7 +5672,10 @@ async function run(browser, vp) {
       const at = () => tp.evaluate(() => { const a = document.activeElement; return a?.dataset.key ?? (a?.dataset.node ? `nod ${a.dataset.node}` : a?.className); });
       const walk = async keys => { const out = []; for (const k of keys) { await tp.keyboard.press(k); out.push(await at()); } return out; };
       await tp.locator('#focus-menu [data-node="r:Europa"]').focus();
-      const want = ['place:albanien', 'place:belarus', 'place:belgien', 'place:bosnien-och-hercegovina', 'place:bulgarien', 'place:cypern', 'place:danmark', 'place:estland', 'place:finland', 'place:frankrike', 'place:grekland', 'place:irland', 'place:island', 'place:italien', 'place:kosovo', 'place:kroatien', 'place:lettland', 'place:litauen', 'place:luxemburg', 'place:malta', 'place:moldavien', 'place:montenegro', 'place:nederlanderna', 'place:nordmakedonien', 'place:norge', 'place:polen', 'place:portugal', 'place:rumanien', 'place:schweiz', 'place:serbien', 'place:slovakien', 'place:slovenien', 'place:spanien', 'place:storbritannien', 'place:sverige', 'nod c:sverige:landskap', 'place:tjeckien', 'place:tyskland', 'place:ukraina', 'place:ungern', 'place:osterrike', 'nod r:Asien', 'place:indien', 'place:japan', 'place:kina'];
+      // Raderna under Europa som de står i listan (länderna, inte de ihopfällda landskapen), i namnordning och med de länder som alltid ska finnas
+      const want = await tp.evaluate(() => { const b = document.querySelector('#focus-menu [data-node="r:Europa"]'); return [...document.getElementById(b.getAttribute('aria-controls')).querySelectorAll(':scope > [data-key]')].map(x => x.dataset.key); });
+      const wantFel = europaIOrdning(want);
+      if (wantFel) throw new Error(`Europa: ${wantFel}`);
       const down = await walk(Array(want.length).fill('ArrowDown'));
       if (down.join() !== want.join()) throw new Error(`pil ner gick ${down.join(' → ')}, inte ${want.join(' → ')} (Skåne är ihopfällt och ska hoppas över)`);
       // Fäll ut landskapen med Enter: nu kommer Skåne efter knappen
@@ -5769,8 +5788,9 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage();
     try {
       const doc = await (await tctx.request.get(`${BASE}data/platser.json`)).json();
-      const absent = ['Peru', 'Bolivia', 'Paraguay'].find(n => !doc.places.some(p => Object.values(p.name).some(v => v.toLowerCase().includes(n.toLowerCase()))));
-      if (!absent) throw new Error('alla provländerna har fått kort; välj ett nytt land som saknas');
+      // Ett påhittat landsnamn i stället för ett verkligt land som ännu saknar kort: kontrollen ska inte falla när kortet kommer (#1174, lärdom av #1996)
+      const absent = 'Atlantis';
+      if (doc.places.some(p => Object.values(p.name).some(v => v.toLowerCase().includes(absent.toLowerCase())))) throw new Error(`provnamnet ${absent} finns som plats; välj ett namn som aldrig blir ett land`);
       await openLander(tp, '#y=1600', 'saknas1261');
       const message = tp.locator('#focus-menu .focus-missing p');
       for (const query of ['stockholm', 'zzz', absent]) {
@@ -8237,7 +8257,9 @@ async function run(browser, vp) {
       await regionSettled(tp);
       let s = await regionMarksState(tp);
       const total = s.rows.length;
-      if (!/^Platsens karta: Skåne, 22 händelser/.test(s.status) || total !== 22) throw new Error(`år 2000: ${total} rader, statusraden: ${s.status}`);
+      // Antalet följer datan (Skåne får fler händelser, #1174): listan ska ha lika många rader som statusraden säger, och aldrig färre än de 22 som fanns när kontrollen skrevs
+      const statusN = Number(/^Platsens karta: Skåne, (\d+) händelser/.exec(s.status)?.[1]);
+      if (!statusN || statusN !== total || total < 22) throw new Error(`år 2000: ${total} rader, statusraden: ${s.status}`);
       // Tidslinjens början (Hem): bara den första händelsen har börjat, men listan har alla rader och numren står kvar
       await tp.focus('#track');
       await tp.keyboard.press('Home');
