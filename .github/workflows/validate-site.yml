@@ -91,6 +91,8 @@ jobs:
           python3 -I tests/terrang-test.py
       - name: Kontrollera att hyde_forstudie.py väljer tidssteg med --kvar och --bara och slår ihop resultatrader (#8)
         run: python3 -I tests/hyde-test.py
+      - name: Kontrollera odlad mark ur HYDE (blocksummering, klasser, längdkodning, summorna mot artikelns tabeller, källposten) utan nätverk (#3451)
+        run: python3 -I tests/hyde-odling-test.py
       - name: Kontrollera att religionslagret räknar rubriker som Official och State and majority som officiell religion (#1609)
         run: python3 -I tests/religioner-test.py
       - name: Översätt samtidigt - inga nya oöversatta texter och inga inaktuella översättningar (#675)
