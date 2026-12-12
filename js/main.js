@@ -398,6 +398,13 @@ async function start() {
   Object.assign(app, { render, refresh: render.refresh, syncNameScale: render.syncNameScale, storyFor: render.storyFor });
   // Flödesmotorn (#399): bara i provläget ?flodesprov=1, annars null och ingenting skapas (js/controllers/flow.js, docs/flodesmotor.md)
   app.flow = createFlow(app);
+  // Jämför två tider, steg 1 (#3484): bara med ?jamfor=<år> på dator, annars null och ingenting skapas (js/controllers/compare.js).
+  // Koden hämtas bara när parametern finns, så att startsträckan för besökare är oförändrad
+  app.compare = null;
+  if (/[?&]jamfor=/.test(location.search)) {
+    import('./controllers/compare.js').then(m => { app.compare = m.createCompare(app); if (app.compare) app.refresh(); })
+      .catch(err => console.error('Jämförelsen kunde inte laddas', err));
+  }
   const jumpBack = createJumpBack(app);
   ff.onSurprise = fact => jumpBack.run(() => {
     timeline.pause();
@@ -674,16 +681,19 @@ async function start() {
   // Tidslinjen, Samtidigt, Lager och Fokus fungerar som vanligt medan den är öppen.
   // Vyväljaren (#651): Glob, Platt karta och Upptäcktsresor
   app.viewMode = new ViewMode({ globe: $('btn-globe'), flat: $('btn-flat'), discovery: $('btn-discovery') }, { flatMap, layers });
+  const POSTER_NOTICE_MS = 8000;
   posterButton.addEventListener('click', async () => {
     if (!poster) return;
     posterButton.disabled = true;
     try {
       await Promise.all([loadSources(), loadAllEventDetails()]);
-      await downloadPoster({
+      const { filename } = await downloadPoster({
         baseCanvas: globe.baseCanvas, overlayCanvas: globe.overlayCanvas,
         year: Math.floor(timeline.year), events: data.events.filter(event => isVisibleReview(event.review) && !isPerson(event)), srcById: data.srcById, // personer bara i temat (#2644)
         mapNote: baseMapNoteText(registry.legend(state).baseNote), // märkningen när grundkartan inte är dagens (#1420)
       });
+      // Nedladdningen startar utan något annat tecken (#3496): besked-raden (#1324) säger vad som sparas och var det hamnar
+      app.linkNotice.showText(ui('poster.saved', { name: filename }), { ms: POSTER_NOTICE_MS });
     } catch (err) {
       console.error(err);
       window.alert(ui('poster.error'));
