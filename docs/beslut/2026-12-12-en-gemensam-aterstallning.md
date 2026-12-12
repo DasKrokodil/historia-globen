@@ -31,7 +31,9 @@ Efter Återställ vyn är läget detsamma som vid ett första besök utan sparad
 
 Texterna `justnu.reset`, `justnu.resetTitle` och `justnu.resetDone` är borttagna; raden använder `restart.button` och `restart.title`, och beskedet till skärmläsare är `restart.done` på båda ställena. Fem språk, artigt tilltal, franskt hårt blanksteg före kolon. Förklaringen säger startförvalet (inte "startvyn i Lager"), enligt namnen i #3468.
 
-## Öppet för DasKrokodil
+## Namnet (beslutat av DasKrokodil 2026-12-12: behåll Återställ vyn)
+Beslut: namnet **Återställ vyn** behålls. Skälet: det säger vad knappen gör (det du ser ställs tillbaka), "Återställ" är tydligare än "Börja om" i raden Just nu, och förklaringen säger vad som står kvar. Frågan "Vad tror du händer om du trycker på Återställ vyn?" tas med i provet med människor i #3502. Bakgrund:
+
 Namnet **Återställ vyn** kommer från issuet och från knappen i Just nu. Enligt #3468 betyder ordet Vy numera bara Glob / Platt karta, och just den lämnar återställningen orörd. Namnet kan därför läsas som att ytan byts. Förklaringen (hovring och skärmläsare) säger uttryckligen att Glob eller Platt karta står kvar. Vill du ha ett namn utan "vy" (till exempel "Börja från början" eller "Återställ allt") är det en textändring i `restart.button` på fem språk; funktionen påverkas inte. De andra texterna i raden Just nu som säger "vy i Lager" (`justnu.viewTitle`, `justnu.viewSr`, `justnu.removeView`) hör till mikrotexterna i #3499 och är inte ändrade här.
 
 ## Prov
