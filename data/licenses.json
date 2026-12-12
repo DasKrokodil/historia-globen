@@ -379,6 +379,7 @@
         "cramp-2014-mjolk",
         "egu-schultze-2014-tenoumer",
         "ia-warren-field-2013",
+        "klein-goldewijk-2017-essd",
         "pleiades-ulpiana"
       ]
     },
@@ -7815,6 +7816,12 @@
       "license": "CC0 1.0 och public domain (PD-flag)",
       "sourceIds": [
         "commons-flagga-tuvalu"
+      ]
+    },
+    {
+      "license": "CC0-1.0 (DANS-posten) och CC BY 3.0 (datamängdens readme); kreditera enligt CC BY 3.0",
+      "sourceIds": [
+        "hyde-3-2-1"
       ]
     },
     {
