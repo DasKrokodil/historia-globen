@@ -6353,6 +6353,22 @@ async function run(browser, vp) {
     }
   });
 
+  // Länderna som alltid ska stå under Europa i fliken Länder och landskap (#1947), i namnordning. Nya länder får tillkomma: listan ska innehålla
+  // dessa i ordning och i övrigt vara sorterad i namnordning enligt namnen i data/platser.json (sv, som i menyn), inte vara exakt lika lång.
+  const EUROPA_KARNA = ['albanien', 'belarus', 'belgien', 'bosnien-och-hercegovina', 'bulgarien', 'cypern', 'danmark', 'estland', 'finland', 'frankrike', 'grekland', 'irland', 'island', 'italien', 'kosovo', 'kroatien', 'lettland', 'litauen', 'luxemburg', 'malta', 'moldavien', 'montenegro', 'nederlanderna', 'nordmakedonien', 'norge', 'polen', 'portugal', 'rumanien', 'schweiz', 'serbien', 'slovakien', 'slovenien', 'spanien', 'storbritannien', 'sverige', 'tjeckien', 'tyskland', 'ukraina', 'ungern', 'osterrike'].map(id => `place:${id}`);
+  const platsNamnSv = new Map(JSON.parse(fs.readFileSync(new URL('../data/platser.json', import.meta.url), 'utf8')).places.map(p => [`place:${p.id}`, p.name.sv]));
+  const AMERIKA_KARNA = ['gronland', 'mexiko', 'peru', 'usa'].map(id => `place:${id}`);
+  /** Felet som text, eller null när raderna innehåller kärnländerna i ordning och står i namnordning. */
+  const landerIOrdning = (rows, karna) => {
+    const saknas = karna.filter(k => !rows.includes(k));
+    if (saknas.length) return `saknar ${saknas.join(', ')}`;
+    if (rows.filter(k => karna.includes(k)).join() !== karna.join()) return `kärnländerna står inte i ordning: ${rows.join(', ')}`;
+    const namn = rows.map(k => platsNamnSv.get(k) ?? k);
+    const sorterat = [...namn].sort((a, b) => a.localeCompare(b, 'sv'));
+    if (namn.join() !== sorterat.join()) return `raderna står inte i namnordning: ${namn.join(', ')}`;
+    return null;
+  };
+
   // #1947, #1953: Sök och följ har fliken Länder och landskap direkt efter Alla och Nära en plats sist. Listan är ett träd världsdel → land →
   // landskap, med knappar som har aria-expanded (inte role="tree"), världsdelarna i Samtidigts ordning (REGIONS) och landskapen ihopfällda
   // under sitt land ("Landskap i Sverige", landets namn ur datan). Gruppens antal är träffarna under en sökning, inte hela gruppen.
@@ -6376,8 +6392,10 @@ async function run(browser, vp) {
       if (order.join() !== want.join()) throw new Error(`världsdelarna står ${order.join(', ')}, inte i Samtidigts ordning ${want.join(', ')}`);
       if (tree.regions.some(r => r.expanded !== 'true')) throw new Error('en världsdel är ihopfälld från början');
       const europa = tree.regions.find(r => r.id === 'Europa');
-      if (europa?.rows.join() !== 'place:albanien,place:belarus,place:belgien,place:bosnien-och-hercegovina,place:bulgarien,place:cypern,place:danmark,place:estland,place:finland,place:frankrike,place:grekland,place:irland,place:island,place:italien,place:kosovo,place:kroatien,place:lettland,place:litauen,place:luxemburg,place:malta,place:moldavien,place:montenegro,place:nederlanderna,place:nordmakedonien,place:norge,place:polen,place:portugal,place:rumanien,place:schweiz,place:serbien,place:slovakien,place:slovenien,place:spanien,place:storbritannien,place:sverige,place:tjeckien,place:tyskland,place:ukraina,place:ungern,place:osterrike') throw new Error(`Europa visar ${europa?.rows.join(', ')}, inte Albanien, Belgien, Bosnien och Hercegovina, Bulgarien, Cypern, Danmark, Estland, Finland, Frankrike, Grekland, Irland, Island, Italien, Lettland, Litauen, Luxemburg, Nederländerna, Norge, Polen, Portugal, Rumänien, Schweiz, Slovakien, Storbritannien, Sverige, Tjeckien, Tyskland, Ukraina, Ungern och Österrike i namnordning`);
-      if (tree.regions.find(r => r.id === 'Amerika')?.rows.join() !== 'place:gronland,place:mexiko,place:peru,place:usa') throw new Error('Grönland, Mexiko, Peru och USA står inte under Amerika (som i Samtidigt)');
+      const europaFel = landerIOrdning(europa?.rows || [], EUROPA_KARNA);
+      if (europaFel) throw new Error(`Europa: ${europaFel}`);
+      const amerikaFel = landerIOrdning(tree.regions.find(r => r.id === 'Amerika')?.rows || [], AMERIKA_KARNA);
+      if (amerikaFel) throw new Error(`Grönland, Mexiko, Peru och USA står inte under Amerika (som i Samtidigt): ${amerikaFel}`);
       // Landskapen är ihopfällda under sitt land, och knappen säger landets namn ur datan
       const kids = tp.locator('#focus-menu [data-node="c:sverige:landskap"]');
       const kidsText = (await kids.textContent()).replace(/\s+/g, ' ').trim();
@@ -6395,8 +6413,9 @@ async function run(browser, vp) {
         const sec = b.closest('.focus-group');
         return [b.dataset.group, { count: Number(b.querySelector('.focus-group-count').textContent.replace(/\D/g, '')), rows: sec.querySelectorAll('[data-key]').length }];
       })));
-      // #1953: under en sökning är antalet träffarna. Platserna är fem; "skå" träffar bara Skåne, som står under Sverige (landet som rad till landskapet)
-      await tp.fill('#focus-menu .focus-search', 'skå');
+      // #1953: under en sökning är antalet träffarna. "skåne" träffar bara Skåne, som står under Sverige (landet som rad till landskapet). Hela namnet i stället för "skå":
+      // sökningen är en delsträng, och "skå" träffar också Madagaskar och Centralafrikanska republiken när fler länder fått kort (#1174)
+      await tp.fill('#focus-menu .focus-search', 'skåne');
       await tp.waitForFunction(() => /\(1\)/.test(document.querySelector('#focus-menu [data-group="Platser"]')?.textContent ?? ''), null, { timeout: T.step });
       const node = await tp.evaluate(() => ({
         region: document.querySelector('#focus-menu [data-node="r:Europa"]')?.textContent.replace(/\s+/g, ' ').trim(),
@@ -6407,16 +6426,16 @@ async function run(browser, vp) {
       if (node.kids !== 'true') throw new Error('landskapen fälls inte ut när sökningen träffar ett landskap');
       if (node.others.join() !== 'r:Europa') throw new Error(`världsdelar utan träff står kvar: ${node.others.join(', ')}`);
       if (!(await tp.locator('#focus-menu [data-key="place:skane"]').isVisible())) throw new Error('Skåne syns inte vid sökningen');
-      // Alla flikar: varje grupps antal är lika med raderna den visar (Platser: "dan" träffar bara landet Danmark)
+      // Alla flikar: varje grupps antal är lika med raderna den visar (Platser: "danmark" träffar bara landet Danmark; "dan" träffar också Sudan och Jordanien, #1174)
       await tp.click('#focus-menu [data-tab="Alla"]');
-      await tp.fill('#focus-menu .focus-search', 'dan');
+      await tp.fill('#focus-menu .focus-search', 'danmark');
       await tp.waitForFunction(() => document.querySelector('#focus-menu [data-group="Platser"]'), null, { timeout: T.step });
       const all = await counts();
       const wrong = Object.entries(all).filter(([, v]) => v.count !== v.rows);
       if (wrong.length) throw new Error(`antalet stämmer inte med raderna: ${wrong.map(([g, v]) => `${g} (${v.count}) visar ${v.rows}`).join('; ')}`);
-      if (all.Platser?.count !== 1) throw new Error(`Platser säger (${all.Platser?.count}) vid sökningen "dan", inte (1)`);
+      if (all.Platser?.count !== 1) throw new Error(`Platser säger (${all.Platser?.count}) vid sökningen "danmark", inte (1)`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
-      return `flikarna ${tabs.slice(0, 2).map(t => t[1]).join(', ')} … ${tabs.at(-1)[1]}; världsdelarna ${order.join(', ')}; "skå" ger Europa (1); "dan": ${Object.entries(all).map(([g, v]) => `${g} ${v.count}`).join(', ')}`;
+      return `flikarna ${tabs.slice(0, 2).map(t => t[1]).join(', ')} … ${tabs.at(-1)[1]}; världsdelarna ${order.join(', ')}; "skåne" ger Europa (1); "danmark": ${Object.entries(all).map(([g, v]) => `${g} ${v.count}`).join(', ')}`;
     } finally { await tctx.close(); }
   });
 
@@ -6427,7 +6446,12 @@ async function run(browser, vp) {
       const at = () => tp.evaluate(() => { const a = document.activeElement; return a?.dataset.key ?? (a?.dataset.node ? `nod ${a.dataset.node}` : a?.className); });
       const walk = async keys => { const out = []; for (const k of keys) { await tp.keyboard.press(k); out.push(await at()); } return out; };
       await tp.locator('#focus-menu [data-node="r:Europa"]').focus();
-      const want = ['place:albanien', 'place:belarus', 'place:belgien', 'place:bosnien-och-hercegovina', 'place:bulgarien', 'place:cypern', 'place:danmark', 'place:estland', 'place:finland', 'place:frankrike', 'place:grekland', 'place:irland', 'place:island', 'place:italien', 'place:kosovo', 'place:kroatien', 'place:lettland', 'place:litauen', 'place:luxemburg', 'place:malta', 'place:moldavien', 'place:montenegro', 'place:nederlanderna', 'place:nordmakedonien', 'place:norge', 'place:polen', 'place:portugal', 'place:rumanien', 'place:schweiz', 'place:serbien', 'place:slovakien', 'place:slovenien', 'place:spanien', 'place:storbritannien', 'place:sverige', 'nod c:sverige:landskap', 'place:tjeckien', 'place:tyskland', 'place:ukraina', 'place:ungern', 'place:osterrike', 'nod r:Asien', 'place:indien', 'place:japan', 'place:kina'];
+      // Raderna under Europa som de står i listan (länderna, inte de ihopfällda landskapen), i namnordning och med de länder som alltid ska finnas
+      const europaRader = await tp.evaluate(() => { const b = document.querySelector('#focus-menu [data-node="r:Europa"]'); return [...document.getElementById(b.getAttribute('aria-controls')).querySelectorAll(':scope > [data-key]')].map(x => x.dataset.key); });
+      const wantFel = landerIOrdning(europaRader, EUROPA_KARNA);
+      if (wantFel) throw new Error(`Europa: ${wantFel}`);
+      // Pil ner stannar också på knappen för Sveriges ihopfällda landskap, som står efter Sverige
+      const want = europaRader.flatMap(k => k === 'place:sverige' ? [k, 'nod c:sverige:landskap'] : [k]);
       const down = await walk(Array(want.length).fill('ArrowDown'));
       if (down.join() !== want.join()) throw new Error(`pil ner gick ${down.join(' → ')}, inte ${want.join(' → ')} (Skåne är ihopfällt och ska hoppas över)`);
       // Fäll ut landskapen med Enter: nu kommer Skåne efter knappen
@@ -6540,8 +6564,9 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage();
     try {
       const doc = await (await tctx.request.get(`${BASE}data/platser.json`)).json();
-      const absent = ['Peru', 'Bolivia', 'Paraguay'].find(n => !doc.places.some(p => Object.values(p.name).some(v => v.toLowerCase().includes(n.toLowerCase()))));
-      if (!absent) throw new Error('alla provländerna har fått kort; välj ett nytt land som saknas');
+      // Ett påhittat landsnamn i stället för ett verkligt land som ännu saknar kort: kontrollen ska inte falla när kortet kommer (#1174, lärdom av #1996)
+      const absent = 'Atlantis';
+      if (doc.places.some(p => Object.values(p.name).some(v => v.toLowerCase().includes(absent.toLowerCase())))) throw new Error(`provnamnet ${absent} finns som plats; välj ett namn som aldrig blir ett land`);
       await openLander(tp, '#y=1600', 'saknas1261');
       const message = tp.locator('#focus-menu .focus-missing p');
       for (const query of ['stockholm', 'zzz', absent]) {
@@ -9174,7 +9199,9 @@ async function run(browser, vp) {
       await regionSettled(tp);
       let s = await regionMarksState(tp);
       const total = s.rows.length;
-      if (!/^Platsens karta: Skåne, 22 händelser/.test(s.status) || total !== 22) throw new Error(`år 2000: ${total} rader, statusraden: ${s.status}`);
+      // Antalet följer datan (Skåne får fler händelser, #1174): listan ska ha lika många rader som statusraden säger, och aldrig färre än de 22 som fanns när kontrollen skrevs
+      const statusN = Number(/^Platsens karta: Skåne, (\d+) händelser/.exec(s.status)?.[1]);
+      if (!statusN || statusN !== total || total < 22) throw new Error(`år 2000: ${total} rader, statusraden: ${s.status}`);
       // Tidslinjens början (Hem): bara den första händelsen har börjat, men listan har alla rader och numren står kvar
       await tp.focus('#track');
       await tp.keyboard.press('Home');
@@ -18118,6 +18145,7 @@ async function run(browser, vp) {
   // #889: lektionerna märks i Turer-menyn och startas som lektion med en knapp; vanliga turer får ingen sådan knapp
   await check('Turer-menyn märker lektionerna och startar dem som lektion (#889)', async () => {
     const mp = await context.newPage();
+    let antalLektioner = 0;
     try {
       if (THREE_LOCAL) {
         const body = fs.readFileSync(THREE_LOCAL, 'utf8');
@@ -18137,7 +18165,12 @@ async function run(browser, vp) {
       const rows = await mp.evaluate(() => [...document.querySelectorAll('#tour-menu .tour-lesson-row')].filter(r => r.querySelector('.tour-lesson-meta')?.textContent.trim()).map(r => ({
         meta: r.querySelector('.tour-lesson-meta')?.textContent.trim(), tour: r.querySelector('.tour-lesson-start')?.dataset.tour,
         label: r.querySelector('.tour-lesson-start')?.getAttribute('aria-label') })));
-      if (rows.length !== 10) throw new Error(`${rows.length} lektioner märkta i menyn, väntade 10`);
+      // Antalet lektioner räknas ur turdatan (turer i data/turer/index.json med fältet lesson), inte ett fast tal: en ny lektion ska inte fälla kontrollen (#1174)
+      const turIds = JSON.parse(fs.readFileSync(new URL('../data/turer/index.json', import.meta.url), 'utf8')).tours;
+      const lektionsIds = turIds.filter(id => JSON.parse(fs.readFileSync(new URL(`../data/turer/${id}.json`, import.meta.url), 'utf8')).lesson);
+      antalLektioner = lektionsIds.length;
+      const menyIds = rows.map(r => r.tour).sort();
+      if (JSON.stringify(menyIds) !== JSON.stringify([...lektionsIds].sort())) throw new Error(`${rows.length} lektioner märkta i menyn (${menyIds.join(', ')}), väntade ${lektionsIds.length} ur datan (${[...lektionsIds].sort().join(', ')})`);
       // Turerna om rikens fall är lektioner för årskurs 7–9 (#1279, #3055, #3056)
       for (const id of ['vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall']) {
         const r = rows.find(x => x.tour === id);
@@ -18160,7 +18193,7 @@ async function run(browser, vp) {
     } finally {
       await mp.close();
     }
-    return 'tio lektioner märkta (årskurs och tid), fall-turerna för årskurs 7–9, Starta som lektion ger bandet, steg 1 och 1939, m=lektion i adressen; vanliga turer utan lektionsknapp; Hur vet vi det här först och en Starta turen-knapp på varje tur (#1002)';
+    return `${antalLektioner} lektioner märkta (årskurs och tid), fall-turerna för årskurs 7–9, Starta som lektion ger bandet, steg 1 och 1939, m=lektion i adressen; vanliga turer utan lektionsknapp; Hur vet vi det här först och en Starta turen-knapp på varje tur (#1002)`;
   });
   // #3417: lärarvägen: årskurs och tid syns redan på den hopfällda turraden, en rad förklarar tur kontra lektion, och För lärare
   // står i Mer som egen grupp direkt efter Hjälp och guide (#3500: Hjälp är överst, För skolan är grupp två). Allt är text ur språkfilerna, inte råa nycklar.
@@ -20811,6 +20844,181 @@ async function run(browser, vp) {
     }
     if (fel.length) throw new Error(fel.join(' | '));
     return `0 anmälda ytor utan synligt stängsätt; ${delar.join('; ')}`;
+  });
+  // #3518 (stängregeln del 3, beslut av DasKrokodil): (a) Lager (gruppen meny) och Hoppa till år (popover) är aldrig öppna samtidigt när de öppnas med
+  // tangentbordet (Enter på knapparna, utan pointerdown, som "tryck utanför" annars skulle ta hand om), (b) en dialog som öppnas med Lager öppen stänger
+  // Lager (Hjälp, Källor och Inställningar; knapparna ligger bakom Mer/Meny, som stänger Lager, så dialogen öppnas med ett skriptklick), (c) på 400 px
+  // har Hjälp, Om projektet, Inställningar och För lärare ett fast "Stäng" längst ned som syns också när kortet rullats, inte täcks, är minst 44 px
+  // och stänger kortet, men det är dolt på dator, och (d) knapparna för Källor, Kom igång och Lämna förslag (liksom de andra dialogknapparna) har
+  // aria-expanded som är "true" medan dialogen är öppen och "false" annars. Körs i datorjobbet med egna sidor på 1280, 810 och 400 px.
+  await check('stängregler: Lager och Hoppa till år stänger varandra med tangentbord, en dialog stänger Lager, Stäng längst ned på mobil, aria-expanded (#3518)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 1280, 810 och 400 px)';
+    const fel = [], delar = [];
+    for (const size of [{ width: 1280, height: 800, touch: false }, { width: 810, height: 1080, touch: true }, { width: 400, height: 800, touch: true }]) {
+      const smal = size.width <= 760, tag = `${size.width}px`;
+      const { tp, tctx, errs } = await touchPage({ width: size.width, height: size.height }, { hasTouch: size.touch });
+      tp.setDefaultTimeout(T.step);
+      try {
+        const ladda = async () => {
+          await tp.goto(`${BASE}?lang=sv#y=1325`);
+          await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        };
+        // Är elementet öppet (inte hidden)? Ordning som ids
+        const oppna = ids => tp.evaluate(ids => ids.map(id => { const e = document.getElementById(id); return !!e && !e.hidden; }), ids);
+        const synligKnapp = async sel => {
+          if (await tp.isVisible(sel)) return;
+          if (await tp.isVisible('#more-toggle')) await tp.click('#more-toggle'); else if (await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+        };
+        const klick = async sel => { await synligKnapp(sel); await tp.click(sel, { timeout: T.step }); };
+        const enter = async sel => { await tp.focus(sel); await tp.keyboard.press('Enter'); };
+        const tomt = async () => {
+          if ((await oppna(['layer-menu', 'jump-pop', 'help', 'settings', 'sources-dialog', 'about', 'teacher'])).some(Boolean)) await ladda();
+        };
+        // Lager med tangentbord: på mobil ligger knappen bakom Meny, som öppnas med klick och sedan lämnar fokus till Lager
+        const lagerMedTangentbord = async () => {
+          if (smal) await klick('#more-toggle');
+          await enter('#btn-layers');
+          await tp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
+        };
+        await ladda();
+
+        // (a) Lager och Hoppa till år
+        const steg = async (namn, hanteras, forvantat) => {
+          await hanteras();
+          await tp.waitForTimeout(150);
+          const [lager, hopp] = await oppna(['layer-menu', 'jump-pop']);
+          if (lager && hopp) fel.push(`${tag}: ${namn}: Lager och Hoppa till år är öppna samtidigt`);
+          else if (lager !== forvantat[0] || hopp !== forvantat[1]) fel.push(`${tag}: ${namn}: Lager ${lager ? 'öppet' : 'stängt'}, Hoppa till år ${hopp ? 'öppet' : 'stängt'} (väntat ${forvantat[0] ? 'öppet' : 'stängt'} och ${forvantat[1] ? 'öppet' : 'stängt'})`);
+        };
+        await steg('Enter på Lager', lagerMedTangentbord, [true, false]);
+        await steg('Enter på Hoppa till år med Lager öppet', () => enter('#year-jump'), [false, true]);
+        // Med Hoppa till år öppet: på mobil ligger Lager bakom Meny (som öppnas med Enter och numera själv anmäler sig som öppnad, #3533)
+        await steg('Enter på Lager med Hoppa till år öppet', async () => { if (smal) await enter('#more-toggle'); await enter('#btn-layers'); }, [true, false]);
+        await tp.keyboard.press('Escape');
+
+        // (a2, #3533) Meny (mobil) och Mer (dator) anmäler sig som öppnade: Enter på knappen stänger en öppen Hoppa till år (förut stod den kvar, bara
+        // tryck utanför hjälpte). På mobil dessutom: Lager öppnas ur Meny som förut (Meny stänger sig, Lager öppnas och står kvar, och Meny öppnas igen).
+        const menyKnapp = smal ? '#more-toggle' : '#btn-more';
+        await tomt();
+        await enter('#year-jump');
+        await tp.waitForSelector('#jump-pop', { state: 'visible', timeout: T.step });
+        await enter(menyKnapp);
+        await tp.waitForTimeout(150);
+        {
+          const [hopp] = await oppna(['jump-pop']);
+          const ae = await tp.getAttribute(menyKnapp, 'aria-expanded');
+          if (hopp) fel.push(`${tag}: Enter på ${smal ? 'Meny' : 'Mer'} lämnade Hoppa till år öppet`);
+          if (ae !== 'true') fel.push(`${tag}: ${smal ? 'Meny' : 'Mer'} har aria-expanded="${ae}" efter Enter (ska vara öppen)`);
+        }
+        // Escape stänger Meny/Mer
+        await tp.keyboard.press('Escape');
+        await tp.waitForTimeout(100);
+        if ((await tp.getAttribute(menyKnapp, 'aria-expanded')) !== 'false') fel.push(`${tag}: Escape stängde inte ${smal ? 'Meny' : 'Mer'}`);
+        if (smal) {
+          await tp.click('#more-toggle');
+          await tp.click('#btn-layers', { timeout: T.step });
+          await tp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(150);
+          const m = await tp.getAttribute('#more-toggle', 'aria-expanded');
+          if (m !== 'false') fel.push(`${tag}: Meny stängdes inte när Lager öppnades ur den (aria-expanded="${m}")`);
+          if (!(await oppna(['layer-menu']))[0]) fel.push(`${tag}: Lager stängdes direkt efter att ha öppnats ur Meny`);
+          await tp.click('#more-toggle');
+          await tp.waitForTimeout(150);
+          const [lager2] = await oppna(['layer-menu']);
+          const m2 = await tp.getAttribute('#more-toggle', 'aria-expanded');
+          if (m2 !== 'true') fel.push(`${tag}: Meny öppnades inte med Lager öppet (aria-expanded="${m2}")`);
+          if (lager2) fel.push(`${tag}: Lager stod kvar när Meny öppnades`);
+          await tp.keyboard.press('Escape');
+        }
+
+        // (b) en dialog stänger Lager
+        for (const [dialog, knapp] of [['help', '#btn-help'], ['settings', '#btn-settings'], ['sources-dialog', '#btn-sources']]) {
+          await tomt();
+          await lagerMedTangentbord();
+          // Knappen ligger i Mer eller Meny, som stänger Lager när den öppnas; skriptklicket gör det tangentbord eller skript gör utan pointerdown
+          await tp.evaluate(sel => document.querySelector(sel).click(), knapp);
+          await tp.waitForSelector(`#${dialog}`, { state: 'visible', timeout: T.step });
+          const [lager, d] = await oppna(['layer-menu', dialog]);
+          if (!d) fel.push(`${tag}: ${dialog} öppnades inte`);
+          if (lager) fel.push(`${tag}: ${dialog} öppnad med Lager öppet lämnade Lager öppet`);
+          await tp.keyboard.press('Escape');
+        }
+
+        // (c) "Stäng" längst ned i fyra dialoger: på mobil ett fast Stäng, på dator dolt
+        for (const [dialog, knapp, oppnare] of [['help', '#btn-help', '#btn-help'], ['about', '#btn-about', '#btn-about'], ['settings', '#btn-settings', '#btn-settings'], ['teacher', '#btn-teacher', '#btn-teacher']]) {
+          await tomt();
+          const namn = `${tag} ${dialog}`;
+          await klick(knapp);
+          await tp.waitForSelector(`#${dialog}`, { state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(450); // kortet glider in
+          const m = await tp.evaluate(id => {
+            const kort = document.getElementById(id), f = kort.querySelector('.help-foot-close');
+            if (!f) return null;
+            const matt = el => {
+              const b = el.getBoundingClientRect();
+              const mitt = [b.left + b.width / 2, b.top + b.height / 2];
+              const top = document.elementFromPoint(...mitt);
+              return { w: b.width, h: b.height, top: b.top, bottom: b.bottom, visas: el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden', tackt: !!top && !f.contains(top) ? (top.closest('[id]')?.id || top.className || top.tagName) : null };
+            };
+            const kb = kort.getBoundingClientRect();
+            const rullar = kort.scrollHeight > kort.clientHeight + 1;
+            const iBild = r => r.visas && r.top >= kb.top - 0.5 && r.bottom <= kb.bottom + 0.5 && r.top >= 0 && r.bottom <= innerHeight + 0.5;
+            const rader = {};
+            for (const [namn, y] of [['överst', 0], ['nederst', kort.scrollHeight]]) { kort.scrollTop = y; rader[namn] = matt(f); rader[namn].iBild = iBild(rader[namn]); }
+            kort.scrollTop = 0;
+            return { rullar, ...rader, text: f.textContent.trim() };
+          }, dialog);
+          if (!m) { fel.push(`${namn}: kortet saknar .help-foot-close`); await tp.keyboard.press('Escape'); continue; }
+          if (smal) {
+            for (const lage of ['överst', 'nederst']) {
+              const r = m[lage];
+              if (!r.visas) fel.push(`${namn}: Stäng längst ned syns inte (kortet rullat ${lage})`);
+              else {
+                if (!r.iBild) fel.push(`${namn}: Stäng ligger utanför kortet eller skärmen när kortet är rullat ${lage} (${Math.round(r.top)}–${Math.round(r.bottom)} px)`);
+                if (r.w < 43.5 || r.h < 43.5) fel.push(`${namn}: Stäng är ${Math.round(r.w)}×${Math.round(r.h)} px (minst 44×44)`);
+                if (r.tackt) fel.push(`${namn}: Stäng täcks av ${r.tackt} (kortet rullat ${lage})`);
+              }
+            }
+            if (m.text !== 'Stäng') fel.push(`${namn}: texten är "${m.text}", väntad "Stäng" (common.close)`);
+            await tp.locator(`#${dialog} .help-foot-close`).click({ timeout: T.step });
+            await tp.waitForSelector(`#${dialog}`, { state: 'hidden', timeout: T.step }).catch(() => fel.push(`${namn}: ett tryck på Stäng längst ned stängde inte kortet`));
+            const ae = await tp.getAttribute(oppnare, 'aria-expanded');
+            if (ae !== 'false') fel.push(`${namn}: ${oppnare} har aria-expanded="${ae}" efter Stäng längst ned`);
+          } else {
+            if (m['överst'].visas) fel.push(`${namn}: Stäng längst ned syns på ${size.width} px (ska bara finnas på mobil)`);
+            await tp.keyboard.press('Escape');
+          }
+        }
+
+        // (d) aria-expanded på dialogknapparna, de tre som saknade det först (Källor, Kom igång, Lämna förslag) och de andra
+        await tomt();
+        const dialoger = [['#btn-sources', 'sources-dialog'], ['#btn-intro', 'intro'], ['#btn-feedback', 'feedback'], ['#btn-help', 'help'], ['#btn-teacher', 'teacher'], ['#btn-about', 'about'], ['#btn-settings', 'settings']];
+        const ae = sel => tp.getAttribute(sel, 'aria-expanded');
+        for (const [knapp, dialog] of dialoger) {
+          if (await tp.locator(knapp).evaluate(el => el.hidden)) continue; // Kom igång döljs om introduktionen saknas
+          if ((await ae(knapp)) !== 'false') fel.push(`${tag}: ${knapp} saknar aria-expanded="false" när ${dialog} är stängd (${await ae(knapp)})`);
+          await tp.evaluate(sel => document.querySelector(sel).click(), knapp);
+          await tp.waitForSelector(`#${dialog}`, { state: 'visible', timeout: T.step });
+          if ((await ae(knapp)) !== 'true') fel.push(`${tag}: ${knapp} har aria-expanded="${await ae(knapp)}" medan ${dialog} är öppen`);
+          await tp.keyboard.press('Escape');
+          await tp.waitForSelector(`#${dialog}`, { state: 'hidden', timeout: T.step }).catch(() => fel.push(`${tag}: Escape stängde inte ${dialog}`));
+          if ((await ae(knapp)) !== 'false') fel.push(`${tag}: ${knapp} har aria-expanded="${await ae(knapp)}" efter att ${dialog} stängts med Escape`);
+        }
+        // Lämna förslag öppnas också från Hjälp: knappen i Mer märks då också
+        await tp.evaluate(() => document.getElementById('btn-help').click());
+        await tp.waitForSelector('#help', { state: 'visible', timeout: T.step });
+        await tp.evaluate(() => document.getElementById('help-feedback').click());
+        await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+        if ((await ae('#btn-feedback')) !== 'true') fel.push(`${tag}: #btn-feedback har aria-expanded="${await ae('#btn-feedback')}" när Lämna förslag öppnats från Hjälp`);
+        await tp.keyboard.press('Escape');
+        if (errs.length) fel.push(`${tag}: sidfel ${errs[0]}`);
+        delar.push(`${tag}: Lager/Hoppa till år, ${smal ? 'Meny' : 'Mer'} stänger Hoppa till år, dialog över Lager, aria-expanded${smal ? ', Stäng längst ned i fyra dialoger' : ', Stäng längst ned dolt'}`);
+      } catch (e) {
+        fel.push(`${tag}: ${e.message.split('\n').slice(0, 2).join(' ')}`);
+      } finally { await stangSida(tctx); }
+    }
+    if (fel.length) throw new Error(fel.join(' | '));
+    return delar.join('; ');
   });
   // #3497 (stängregeln del 2, beslut D1): varje rullgardinsknapp (Lager, Sök och följ, Teman, Turer, Mer eller Meny, Språk, Samtidigt och Hoppa till år)
   // sätter aria-expanded="true" när den är öppen och får då den gemensamma öppen-stilen: en fyllning (bakgrund) som skiljer sig från den stängda knappens

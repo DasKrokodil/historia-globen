@@ -1125,6 +1125,16 @@ body {
   font: 400 14px/1 var(--f-display); color: var(--brass);
 }
 .help-steps b { display: block; font: 600 13.5px/1.3 var(--f-body); color: var(--parchment); }
+/* Fast "Stäng" längst ned i Hjälp, Inställningar, Om projektet och För lärare på mobil (#3518, stängregeln del 3). Korten rullar och × är
+   `position: relative`, så det rullar bort med texten; raden ligger kvar i kortets underkant (sticky) som Källors Stäng i sin fasta rad. Dold över 760 px. */
+.help-foot { display: none; }
+@media (max-width: 760px) {
+  .help-foot {
+    display: block; position: sticky; bottom: -12px; z-index: 2; box-sizing: border-box; margin: 10px -14px -12px -16px; padding: 8px 14px 12px 16px;
+    background: color-mix(in srgb, var(--night-2) 98%, transparent); border-top: 1px solid var(--line);
+  }
+  .help-foot-close { width: 100%; min-height: 44px; box-sizing: border-box; justify-content: center; }
+}
 /* För lärare (#1315): samma kort som hjälpen. Lektionerna, utskriften och de tre knapparna (quiz, jakt, presentationsläge). */
 .help-teacher { margin: 8px 0 0; border-top: 1px solid var(--line); padding-top: 6px; font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim); }
 .help-teacher .link-btn { font-size: 12.5px; padding: 2px 0; }
@@ -3921,6 +3931,10 @@ span.theme-event:hover { background: none; outline: none; }
   .app.region-view .focus-bar { flex-wrap: nowrap; }
   .app.region-view .focus-bar .focus-title { flex: 1 1 0; min-width: 0; }
   .app.region-view .focus-bar :is(.focus-state, .focus-action, .chip-btn) { flex: none; }
+  /* Liggande telefon (800 × 360): "Sluta följa {plats}" (#3345) tog 230 px och pressade rubriken till 146 px, så en lång rubrik fick tre rader och fokusraden 76 px
+     (kravet är en rad, högst 70 px, #1952). Utgången kortas med ellips (knappens namn för skärmläsare är hela texten) och rubriken får två rader som i smal layout (#2781). */
+  .app.region-view .focus-bar .focus-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .app.region-view .focus-bar #focus-exit { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* Genvägen till platsens karta (#2514) behövs inte här: rutan har redan Lämna platsens karta, och fokusraden ryms på en rad */
   .app.region-view .focus-bar #focus-region { display: none; }
 }
