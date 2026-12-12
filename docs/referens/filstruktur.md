@@ -141,6 +141,8 @@ data/textlangd.json   spärren mot långa faktatexter: sammanfattningar över 30
 data/upptackt.json    upptäcktsvyn: perspektivrad, dimma och kartbilder (#101)
 data/ortnamn/         ortnamn för regionvyn (#1643): en fil per plats med orter, grannländer och hav på fem språk ur Natural Earth; skrivs av tools/ortnamn.py, redigeras inte
 data/vatten.json      sjöar och floder för platsens karta (#2699): Natural Earth 1:10m, public domain, banor i bildrymden 4096 × 2048; laddas först när platsens karta öppnas; skrivs av tools/vatten.py, redigeras inte för hand
+tools/hyde_forstudie.py förstudien om odlad mark och bete ur HYDE 3.2.1 (#8): hämtar ur DANS-zippen med Range-anrop, har en egen Deflate64-uppackare; kräver numpy och Pillow; utdata i data/utkast/hyde/
+tools/hyde_odling.py  odlad mark ur HYDE 3.2.1 som grova rutnät (0,5°, fyra klasser) per tidssteg i data/hyde/ (#3451); bara standardbiblioteket; bygger på hyde_forstudie.py
 tools/terrang.py      gör terrängskivorna (skuggad relief) för platsens karta ur Natural Earth Shaded Relief 1:10m (#2703); skivorna är raden "terrang" (kind grund) i data/bildlager.json
 data/spridning.json   människans spridning: områden och vågor med platser ur händelser och Wikidata (#1094)
 data/rymd.json        platser på andra himlakroppar (händelse, punkt på månen, källor) och månkartan, schema i schemas/rymd.schema.json (#1527)
@@ -150,6 +152,7 @@ data/ui/              gränssnittets texter: sprak.json (språken, vem som över
 data/religions.json   religioner som områden (statsreligion per rike ur Cliopatria) och faktarutor
 data/religions-polities.json  rikenas områden per religion och period, laddas vid klick (tools/religioner_riken.py)
 data/styles.json      bildstilar efter tidsålder och plats (ramar och promptar)
+data/hyde/            odlad mark över tid ur HYDE 3.2.1 (#3451): odling-<steg>.json (längdkodade rutnät 720 × 360, klass 0–3) och odling-summor.json (summor mot artikelns tabeller, filstorlekar); skrivs av tools/hyde_odling.py, läses inte av appen än och publiceras inte (bildlagret byggs i #3452)
 data/utkast/          utkast från massimport (draft), läses inte av appen; data/utkast/minne/ är utkast ur minnet som ska jämföras med källa med tools/kalla_hamta.py innan de flyttas (beslut 2026-12-01); hced.json byggs med tools/hced.py, bildkandidater/ med tools/bildkandidater.py och bildbatch/ med tools/bildbatch.py (granskningslistor, #2183) och fakta/ med tools/faktakandidater.py (#2583); program skriver bara hit (beslut 2026-11-22)
 images/events/        bilder till händelser, <händelse-id>.webp, 800 × 600
 images/licenses.json  genererat register över händelsebildernas licenser (#393)
