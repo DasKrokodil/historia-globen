@@ -592,7 +592,7 @@
   "status.hits": ["{n} event", "{n} events"],
   "status.noCard": "No “Did you know?” card for this year.",
   "panel.near": "{count} more within {within}",
-  "panel.countNote": "The number on the Meanwhile button counts only what is under way at exactly that time. Events close in time are listed but not counted.",
+  "panel.countNote": "The numbers on the tabs count what is under way and what is close in time. The number on the Meanwhile button counts only what is under way.",
   "panel.earlier": ["{n} year before", "{n} years before"],
   "panel.later": ["in {n} year", "in {n} years"],
   "panel.earlierDays": ["{n} day before", "{n} days before"],
