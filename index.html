@@ -210,13 +210,13 @@
           <span class="extra-label" data-i18n="more.help">Hjälp och guide</span>
           <button id="btn-help" class="chip-btn" type="button" aria-expanded="false" aria-controls="help" data-i18n="top.help">Hjälp</button>
           <!-- Kom igång (#996): introduktionen i tre stilla steg; öppnas aldrig av sig själv (#516) -->
-          <button id="btn-intro" class="chip-btn" type="button" aria-controls="intro"></button>
+          <button id="btn-intro" class="chip-btn" type="button" aria-expanded="false" aria-controls="intro"></button>
           <!-- För skolan (#3417): en lärare ska hitta För lärare utan att leta -->
           <span class="extra-label" data-i18n="more.school">För skolan</span>
           <!-- För lärare (#1315): lektioner, utskrift, quiz, jakt och presentationsläge på ett ställe (js/ui/teacher.js). Quiz (#65) och Samtidighetsjakten (#741) har bara den ingången (#1575). -->
           <button id="btn-teacher" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="teacher" title="Lektioner, utskrift, quiz och storskärm" data-i18n-title="top.teacherTitle" data-i18n="top.teacher">För lärare</button>
           <span class="extra-label" data-i18n="more.learn">Läs mer</span>
-          <button id="btn-sources" class="chip-btn" type="button" title="Om källorna: källpolicy och källregister" data-i18n-title="top.sourcesTitle" data-i18n="top.sources">Källor</button>
+          <button id="btn-sources" class="chip-btn" type="button" aria-expanded="false" aria-controls="sources-dialog" title="Om källorna: källpolicy och källregister" data-i18n-title="top.sourcesTitle" data-i18n="top.sources">Källor</button>
           <!-- Om projektet (#3414, beslut 6 i #3394): vem som står bakom, licenser och hur urvalet görs; texterna är samma som överst i Om källorna (js/ui/sources.js) -->
           <button id="btn-about" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="about" data-i18n="about.title">Om projektet</button>
           <!-- Dagens citat (#2617, del av #566): ett citat per dag ur data/citat.json; urvalet i js/citat-rules.js -->
@@ -227,7 +227,7 @@
           <span class="extra-label" data-i18n="more.project">Dela och bidra</span>
           <!-- Dela (#64): länken till vyn som den ser ut nu, med år, kamera, fokus, lager och kategorier (#501) -->
           <button id="btn-share" class="chip-btn" type="button" title="Kopiera en länk till den här vyn" data-i18n-title="share.title" data-i18n="share.button">Dela</button>
-          <button id="btn-feedback" class="chip-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button>
+          <button id="btn-feedback" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button>
           <!-- Stöd (#1575): flyttat hit från Hjälp; en länk ut ur sidan, öppnas i en ny flik och döljs för elever i lektionsläget -->
           <a id="btn-support" class="chip-btn" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="Stöd Historia-globen på Ko-fi (öppnas i en ny flik)" data-i18n-aria-label="help.kofiLabel"><span data-i18n="more.support">Stöd</span><span aria-hidden="true"> ↗</span></a>
           <!-- Återställ vyn (#3501, ersätter Börja om från #3415): den enda återställningen, samma funktion som knappen i raden Just nu; läget blir som vid ett första besök, språk, Glob/Platt karta och Inställningar står kvar (js/controllers/restart.js). Egen grupp sist, avskild med en linje (#3500). -->
@@ -282,6 +282,8 @@
     <details class="help-marks jump-date-result" data-today-history hidden><summary></summary><ol></ol></details>
     <p class="help-teacher" data-i18n="help.teacher">Undervisar du? <button id="help-teacher" class="link-btn" type="button" aria-controls="teacher" data-i18n="help.teacherBtn">Öppna För lärare</button></p>
     <p class="help-feedback" data-i18n="help.feedback">Saknar du något eller har du hittat ett fel? <button id="help-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button></p>
+    <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
+    <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
   </aside>
 
   <!-- Inställningar (#1574): rörelse och vad uppspelningen pausar vid. Flyttat hit från Lager; samma kort som Hjälp (js/ui/help.js).
@@ -313,6 +315,8 @@
       <label class="layer-row"><input type="checkbox" data-pause="route" checked> <span data-i18n="layers.pRoute">Stopp när man följer en resa</span> <span class="layer-note" data-i18n="layers.pRouteNote">platser med datum i resans data</span></label>
       <label class="layer-row"><input type="checkbox" data-pause="theme" checked> <span data-i18n="layers.pTheme">Händelser när man följer en plats eller ett tema</span> <span class="layer-note" data-i18n="layers.pThemeNote">de viktiga först; finns inga, alla</span></label>
     </div>
+    <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
+    <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
   </aside>
 
   <!-- Om projektet (#3414): samma kort som Hjälp (js/ui/help.js). Texterna är de som redan finns i Om källorna (sources.about, sources.urval.*); inga personuppgifter. -->
@@ -339,6 +343,8 @@
       <span class="about-support"><a href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="Stöd Historia-globen på Ko-fi (öppnas i en ny flik)" data-i18n-aria-label="help.kofiLabel"><span data-i18n="more.support">Stöd</span><span aria-hidden="true"> ↗</span></a> · </span>
       <a href="https://github.com/DasKrokodil/historia-globen" target="_blank" rel="noopener noreferrer"><span data-i18n="sources.sourceCode">Källkod</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
     </p>
+    <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
+    <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
   </aside>
 
   <!-- För lärare (#1315): samma kort som Hjälp (js/ui/help.js, js/ui/teacher.js). Lektionerna fylls i ur turerna. -->
@@ -382,6 +388,8 @@
       <h3 class="teacher-h teacher-h-print" data-i18n="teacher.print">Utskrift</h3>
       <p class="teacher-text" data-i18n="teacher.printText">Starta en lektion ovan och välj Skriv ut elev- och lärarblad i bandet överst. Elevbladet har frågor med plats för svar. Lärarbladet har årskurs, tid, förkunskaper, instruktion, koppling till läroplanen och frågorna. Knappen finns bara för dig som lärare, och den försvinner om du laddar om sidan under lektionen. Vill du ha en länk som ger knappen: välj Kopiera lärarlänk vid lektionen ovan.</p>
     </details>
+    <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
+    <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
   </aside>
 
   <aside id="intro" class="intro-dialog" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>

@@ -21,15 +21,16 @@
 //   uppdrag   Samtidighetsjakten (#1323): ett kort som inte stänger något annat, men som Escape stänger centralt
 //   besked    raden om en trasig länk (#1324): ett kort som inte stänger något, men som Escape stänger centralt och som
 //             stängs av varje annan grupp som öppnas (en öppnad meny, panel, popover, dialog eller jakt)
-// CLOSES säger vilka grupper en öppnad yta i gruppen stänger. En meny stänger de andra menyerna, sidopanelen och korten (#3522),
+// CLOSES säger vilka grupper en öppnad yta i gruppen stänger. En meny stänger de andra menyerna, popoverna, sidopanelen och korten (#3522),
+// en popover stänger de andra popoverna och menyerna (Lager och Hoppa till år är aldrig öppna samtidigt, #3518, också med tangentbord),
 // en sidopanel stänger menyerna och korten (men inte sig själv: det finns en), ett platskort stänger sidopanelen och en dialog
-// stänger de andra dialogerna, sidopanelen och korten (#3495, #3522).
+// stänger de andra dialogerna, menyerna, popoverna, sidopanelen och korten (#3495, #3518, #3522).
 export const CLOSES = {
-  meny: ['meny', 'sidopanel', 'kort', 'besked'],
+  meny: ['meny', 'popover', 'sidopanel', 'kort', 'besked'],
   sidopanel: ['meny', 'kort', 'besked'],
   kort: ['sidopanel', 'besked'],
-  popover: ['popover', 'besked'],
-  dialog: ['dialog', 'sidopanel', 'kort', 'besked'],
+  popover: ['popover', 'meny', 'besked'],
+  dialog: ['dialog', 'meny', 'popover', 'sidopanel', 'kort', 'besked'],
   uppdrag: ['besked'],
   besked: [],
 };

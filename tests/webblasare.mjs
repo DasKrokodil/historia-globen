@@ -20657,6 +20657,146 @@ async function run(browser, vp) {
     if (fel.length) throw new Error(fel.join(' | '));
     return `0 anmälda ytor utan synligt stängsätt; ${delar.join('; ')}`;
   });
+  // #3518 (stängregeln del 3, beslut av DasKrokodil): (a) Lager (gruppen meny) och Hoppa till år (popover) är aldrig öppna samtidigt när de öppnas med
+  // tangentbordet (Enter på knapparna, utan pointerdown, som "tryck utanför" annars skulle ta hand om), (b) en dialog som öppnas med Lager öppen stänger
+  // Lager (Hjälp, Källor och Inställningar; knapparna ligger bakom Mer/Meny, som stänger Lager, så dialogen öppnas med ett skriptklick), (c) på 400 px
+  // har Hjälp, Om projektet, Inställningar och För lärare ett fast "Stäng" längst ned som syns också när kortet rullats, inte täcks, är minst 44 px
+  // och stänger kortet, men det är dolt på dator, och (d) knapparna för Källor, Kom igång och Lämna förslag (liksom de andra dialogknapparna) har
+  // aria-expanded som är "true" medan dialogen är öppen och "false" annars. Körs i datorjobbet med egna sidor på 1280, 810 och 400 px.
+  await check('stängregler: Lager och Hoppa till år stänger varandra med tangentbord, en dialog stänger Lager, Stäng längst ned på mobil, aria-expanded (#3518)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 1280, 810 och 400 px)';
+    const fel = [], delar = [];
+    for (const size of [{ width: 1280, height: 800, touch: false }, { width: 810, height: 1080, touch: true }, { width: 400, height: 800, touch: true }]) {
+      const smal = size.width <= 760, tag = `${size.width}px`;
+      const { tp, tctx, errs } = await touchPage({ width: size.width, height: size.height }, { hasTouch: size.touch });
+      tp.setDefaultTimeout(T.step);
+      try {
+        const ladda = async () => {
+          await tp.goto(`${BASE}?lang=sv#y=1325`);
+          await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        };
+        // Är elementet öppet (inte hidden)? Ordning som ids
+        const oppna = ids => tp.evaluate(ids => ids.map(id => { const e = document.getElementById(id); return !!e && !e.hidden; }), ids);
+        const synligKnapp = async sel => {
+          if (await tp.isVisible(sel)) return;
+          if (await tp.isVisible('#more-toggle')) await tp.click('#more-toggle'); else if (await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+        };
+        const klick = async sel => { await synligKnapp(sel); await tp.click(sel, { timeout: T.step }); };
+        const enter = async sel => { await tp.focus(sel); await tp.keyboard.press('Enter'); };
+        const tomt = async () => {
+          if ((await oppna(['layer-menu', 'jump-pop', 'help', 'settings', 'sources-dialog', 'about', 'teacher'])).some(Boolean)) await ladda();
+        };
+        // Lager med tangentbord: på mobil ligger knappen bakom Meny, som öppnas med klick och sedan lämnar fokus till Lager
+        const lagerMedTangentbord = async () => {
+          if (smal) await klick('#more-toggle');
+          await enter('#btn-layers');
+          await tp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
+        };
+        await ladda();
+
+        // (a) Lager och Hoppa till år
+        const steg = async (namn, hanteras, forvantat) => {
+          await hanteras();
+          await tp.waitForTimeout(150);
+          const [lager, hopp] = await oppna(['layer-menu', 'jump-pop']);
+          if (lager && hopp) fel.push(`${tag}: ${namn}: Lager och Hoppa till år är öppna samtidigt`);
+          else if (lager !== forvantat[0] || hopp !== forvantat[1]) fel.push(`${tag}: ${namn}: Lager ${lager ? 'öppet' : 'stängt'}, Hoppa till år ${hopp ? 'öppet' : 'stängt'} (väntat ${forvantat[0] ? 'öppet' : 'stängt'} och ${forvantat[1] ? 'öppet' : 'stängt'})`);
+        };
+        await steg('Enter på Lager', lagerMedTangentbord, [true, false]);
+        await steg('Enter på Hoppa till år med Lager öppet', () => enter('#year-jump'), [false, true]);
+        // Med Hoppa till år öppet: på mobil ligger Lager bakom Meny (som öppnas med Enter, utan att Meny själv anmäler sig som öppnad)
+        await steg('Enter på Lager med Hoppa till år öppet', async () => { if (smal) await enter('#more-toggle'); await enter('#btn-layers'); }, [true, false]);
+        await tp.keyboard.press('Escape');
+
+        // (b) en dialog stänger Lager
+        for (const [dialog, knapp] of [['help', '#btn-help'], ['settings', '#btn-settings'], ['sources-dialog', '#btn-sources']]) {
+          await tomt();
+          await lagerMedTangentbord();
+          // Knappen ligger i Mer eller Meny, som stänger Lager när den öppnas; skriptklicket gör det tangentbord eller skript gör utan pointerdown
+          await tp.evaluate(sel => document.querySelector(sel).click(), knapp);
+          await tp.waitForSelector(`#${dialog}`, { state: 'visible', timeout: T.step });
+          const [lager, d] = await oppna(['layer-menu', dialog]);
+          if (!d) fel.push(`${tag}: ${dialog} öppnades inte`);
+          if (lager) fel.push(`${tag}: ${dialog} öppnad med Lager öppet lämnade Lager öppet`);
+          await tp.keyboard.press('Escape');
+        }
+
+        // (c) "Stäng" längst ned i fyra dialoger: på mobil ett fast Stäng, på dator dolt
+        for (const [dialog, knapp, oppnare] of [['help', '#btn-help', '#btn-help'], ['about', '#btn-about', '#btn-about'], ['settings', '#btn-settings', '#btn-settings'], ['teacher', '#btn-teacher', '#btn-teacher']]) {
+          await tomt();
+          const namn = `${tag} ${dialog}`;
+          await klick(knapp);
+          await tp.waitForSelector(`#${dialog}`, { state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(450); // kortet glider in
+          const m = await tp.evaluate(id => {
+            const kort = document.getElementById(id), f = kort.querySelector('.help-foot-close');
+            if (!f) return null;
+            const matt = el => {
+              const b = el.getBoundingClientRect();
+              const mitt = [b.left + b.width / 2, b.top + b.height / 2];
+              const top = document.elementFromPoint(...mitt);
+              return { w: b.width, h: b.height, top: b.top, bottom: b.bottom, visas: el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden', tackt: !!top && !f.contains(top) ? (top.closest('[id]')?.id || top.className || top.tagName) : null };
+            };
+            const kb = kort.getBoundingClientRect();
+            const rullar = kort.scrollHeight > kort.clientHeight + 1;
+            const iBild = r => r.visas && r.top >= kb.top - 0.5 && r.bottom <= kb.bottom + 0.5 && r.top >= 0 && r.bottom <= innerHeight + 0.5;
+            const rader = {};
+            for (const [namn, y] of [['överst', 0], ['nederst', kort.scrollHeight]]) { kort.scrollTop = y; rader[namn] = matt(f); rader[namn].iBild = iBild(rader[namn]); }
+            kort.scrollTop = 0;
+            return { rullar, ...rader, text: f.textContent.trim() };
+          }, dialog);
+          if (!m) { fel.push(`${namn}: kortet saknar .help-foot-close`); await tp.keyboard.press('Escape'); continue; }
+          if (smal) {
+            for (const lage of ['överst', 'nederst']) {
+              const r = m[lage];
+              if (!r.visas) fel.push(`${namn}: Stäng längst ned syns inte (kortet rullat ${lage})`);
+              else {
+                if (!r.iBild) fel.push(`${namn}: Stäng ligger utanför kortet eller skärmen när kortet är rullat ${lage} (${Math.round(r.top)}–${Math.round(r.bottom)} px)`);
+                if (r.w < 43.5 || r.h < 43.5) fel.push(`${namn}: Stäng är ${Math.round(r.w)}×${Math.round(r.h)} px (minst 44×44)`);
+                if (r.tackt) fel.push(`${namn}: Stäng täcks av ${r.tackt} (kortet rullat ${lage})`);
+              }
+            }
+            if (m.text !== 'Stäng') fel.push(`${namn}: texten är "${m.text}", väntad "Stäng" (common.close)`);
+            await tp.locator(`#${dialog} .help-foot-close`).click({ timeout: T.step });
+            await tp.waitForSelector(`#${dialog}`, { state: 'hidden', timeout: T.step }).catch(() => fel.push(`${namn}: ett tryck på Stäng längst ned stängde inte kortet`));
+            const ae = await tp.getAttribute(oppnare, 'aria-expanded');
+            if (ae !== 'false') fel.push(`${namn}: ${oppnare} har aria-expanded="${ae}" efter Stäng längst ned`);
+          } else {
+            if (m['överst'].visas) fel.push(`${namn}: Stäng längst ned syns på ${size.width} px (ska bara finnas på mobil)`);
+            await tp.keyboard.press('Escape');
+          }
+        }
+
+        // (d) aria-expanded på dialogknapparna, de tre som saknade det först (Källor, Kom igång, Lämna förslag) och de andra
+        await tomt();
+        const dialoger = [['#btn-sources', 'sources-dialog'], ['#btn-intro', 'intro'], ['#btn-feedback', 'feedback'], ['#btn-help', 'help'], ['#btn-teacher', 'teacher'], ['#btn-about', 'about'], ['#btn-settings', 'settings']];
+        const ae = sel => tp.getAttribute(sel, 'aria-expanded');
+        for (const [knapp, dialog] of dialoger) {
+          if (await tp.locator(knapp).evaluate(el => el.hidden)) continue; // Kom igång döljs om introduktionen saknas
+          if ((await ae(knapp)) !== 'false') fel.push(`${tag}: ${knapp} saknar aria-expanded="false" när ${dialog} är stängd (${await ae(knapp)})`);
+          await tp.evaluate(sel => document.querySelector(sel).click(), knapp);
+          await tp.waitForSelector(`#${dialog}`, { state: 'visible', timeout: T.step });
+          if ((await ae(knapp)) !== 'true') fel.push(`${tag}: ${knapp} har aria-expanded="${await ae(knapp)}" medan ${dialog} är öppen`);
+          await tp.keyboard.press('Escape');
+          await tp.waitForSelector(`#${dialog}`, { state: 'hidden', timeout: T.step }).catch(() => fel.push(`${tag}: Escape stängde inte ${dialog}`));
+          if ((await ae(knapp)) !== 'false') fel.push(`${tag}: ${knapp} har aria-expanded="${await ae(knapp)}" efter att ${dialog} stängts med Escape`);
+        }
+        // Lämna förslag öppnas också från Hjälp: knappen i Mer märks då också
+        await tp.evaluate(() => document.getElementById('btn-help').click());
+        await tp.waitForSelector('#help', { state: 'visible', timeout: T.step });
+        await tp.evaluate(() => document.getElementById('help-feedback').click());
+        await tp.waitForSelector('#feedback', { state: 'visible', timeout: T.step });
+        if ((await ae('#btn-feedback')) !== 'true') fel.push(`${tag}: #btn-feedback har aria-expanded="${await ae('#btn-feedback')}" när Lämna förslag öppnats från Hjälp`);
+        await tp.keyboard.press('Escape');
+        if (errs.length) fel.push(`${tag}: sidfel ${errs[0]}`);
+        delar.push(`${tag}: Lager/Hoppa till år, dialog över Lager, aria-expanded${smal ? ', Stäng längst ned i fyra dialoger' : ', Stäng längst ned dolt'}`);
+      } catch (e) {
+        fel.push(`${tag}: ${e.message.split('\n').slice(0, 2).join(' ')}`);
+      } finally { await stangSida(tctx); }
+    }
+    if (fel.length) throw new Error(fel.join(' | '));
+    return delar.join('; ');
+  });
   // #3497 (stängregeln del 2, beslut D1): varje rullgardinsknapp (Lager, Sök och följ, Teman, Turer, Mer eller Meny, Språk, Samtidigt och Hoppa till år)
   // sätter aria-expanded="true" när den är öppen och får då den gemensamma öppen-stilen: en fyllning (bakgrund) som skiljer sig från den stängda knappens
   // med minst 3:1, text som är läsbar mot fyllningen (4,5:1), och ingen ändrad storlek. Ett valt läge (Glob, Platt karta: aria-pressed) får inte se ut som
