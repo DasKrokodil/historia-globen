@@ -3649,7 +3649,8 @@ async function run(browser, vp) {
       };
       const muren = await step('kinesiska-muren');
       if (muren.mark !== 'Kinesiska muren') throw new Error(`steget om muren har markören "${muren.mark}"`);
-      if (muren.events !== false || muren.count !== '–') throw new Error(`steget om muren visar händelser (lager ${muren.events}, räknare ${muren.count})`);
+      // Märket säger "av" när lagret är av (#3498, beslut D2 a), inte ett streck
+      if (muren.events !== false || muren.count !== 'av') throw new Error(`steget om muren visar händelser (lager ${muren.events}, räknare ${muren.count})`);
       const ny = await step('washingtons-tander');
       if (ny.mark !== 'Federal Hall, New York' || ny.events !== false) throw new Error(`steget om Washington: markören "${ny.mark}", händelser ${ny.events}`);
       const frankrike = await step('lat-dem-ata-kakor');
@@ -9603,13 +9604,17 @@ async function run(browser, vp) {
       return 'årtalet och Lämna platsens karta går att nå';
     } }));
 
-  await check('platskartan har läsbart stängt ark och fri karta i halvt läge (#2154)', () =>
+  // Stående mobil (#3345, beslut 2026-12-11): medan platsens karta är öppen göms platskortet i litet läge (namnet står i fokusraden), och Om platsen
+  // i fokusraden lyfter arket till halvt läge med rubriken läsbar och fokuserad. Kartan ska vara fri i halvt läge.
+  await check('platskartan har läsbart ark och fri karta i halvt läge (#2154, #3345)', () =>
     provaPlatskarta({ width: 400, height: 800, place: 'skane', touch: true, test: async (pg, open, clear) => {
       await open('flat-region-back');
-      const title = pg.locator('#detail[data-sheet="closed"] .place-head h3');
+      await pg.locator('#detail[data-sheet="closed"]').waitFor({ state: 'hidden', timeout: T.step }); // göms i litet läge (#3345)
+      await clear('#focus-facts');
+      await pg.locator('#focus-facts').press('Enter');
+      const title = pg.locator('#detail[data-sheet="half"] .place-head h3');
       await title.waitFor({ state: 'visible', timeout: T.step });
-      if ((await title.innerText()).trim() !== 'Skåne') throw new Error('platsnamnet saknas i stängt ark');
-      await pg.locator('#detail-handle').press('ArrowUp');
+      if ((await title.innerText()).trim() !== 'Skåne') throw new Error('platsnamnet saknas i arket');
       await pg.waitForFunction(() => {
         const card = document.querySelector('#detail[data-sheet="half"]');
         const flat = document.querySelector('#flat-view');
@@ -14581,9 +14586,9 @@ async function run(browser, vp) {
                   b.left < 0 || b.right > innerWidth ? `${id} ligger utanför skärmen` : null].filter(Boolean);
         }));
         if (bad.length) throw new Error(`${size.width} px: ${bad.join('; ')}`);
-        // Ramknappen: tillgängligt namn kvar, men hjälptexten säger vad den gör
+        // Ramknappen: hjälptexten säger vad den gör, och det tillgängliga namnet är detsamma (#3522: ett namn, inte två)
         const reset = await page.evaluate(() => { const e = document.getElementById('flat-reset'); return { label: e.getAttribute('aria-label'), title: e.title }; });
-        if (reset.label !== 'Återställ kartan' || reset.title !== 'Hela världen') throw new Error(`ramknappen: ${JSON.stringify(reset)}`);
+        if (reset.label !== 'Hela världen' || reset.title !== 'Hela världen') throw new Error(`ramknappen: ${JSON.stringify(reset)}`);
         // "−" är inaktiv vid minimal zoom och gör inget; "+" blir inaktiv vid maximal zoom
         if (!(await off('flat-out'))) throw new Error(`${size.width} px: "−" är inte inaktiv vid minimal zoom`);
         if (await off('flat-in')) throw new Error(`${size.width} px: "+" är inaktiv vid minimal zoom`);
@@ -18098,7 +18103,8 @@ async function run(browser, vp) {
         await wp.waitForSelector('#event-list .event-item', { state: 'attached', timeout: T.step });
       };
       const row = () => wp.evaluate(() => document.getElementById('year-segment').textContent.trim());
-      const metas = () => wp.evaluate(() => [...document.querySelectorAll('#event-list .event-item .meta')].map(m => m.textContent));
+      // Metaraden börjar med kategorin som text (.cat, #3409, U-27); riktningen kommer efter den, så .cat räknas bort här
+      const metas = () => wp.evaluate(() => [...document.querySelectorAll('#event-list .event-item .meta')].map(m => { const c = m.cloneNode(true); c.querySelectorAll('.cat').forEach(n => n.remove()); return c.textContent; }));
       const labels = () => wp.evaluate(() => [...document.querySelectorAll('#labels .glabel')].map(l => l.textContent));
       const want = async (hash, pattern) => {
         await open(hash);
@@ -18124,7 +18130,7 @@ async function run(browser, vp) {
       if ((sub.match(/pågår/g) ?? []).length !== 1 || /träffar/.test(sub)) throw new Error(`panelens sammanfattning upprepar sig: ${sub}`);
       await wp.click('#btn-panel');
       const nearButton = wp.locator('#event-list .event-item.is-near .event-btn:visible').first();
-      const direction = (await nearButton.locator('.meta').textContent()).split(' · ')[0];
+      const direction = (await nearButton.locator('.meta').evaluate(m => { const c = m.cloneNode(true); c.querySelectorAll('.cat').forEach(n => n.remove()); return c.textContent; })).split(' · ')[0];
       // Knappens aria-label sätter det tillgängliga namnet (och ersätter den synliga texten): riktningen står där exakt en gång.
       // ariaSnapshot() räknas inte: den skriver både namnet och barntexten och visar därför frasen två gånger utan att den läses två gånger.
       const spoken = (await nearButton.getAttribute('aria-label')) ?? '';
@@ -20006,11 +20012,12 @@ async function run(browser, vp) {
           };
         });
         const delar = [];
-        // (c) Textstorleken i vila (skalraden syns inte): minst 12 px med pekning, oförändrat 11 px med mus på dator
+        // (c) Textstorleken i vila (skalraden syns inte): minst 12 px, med pekning och med mus. Golvet på 12 px gäller sedan #3408 (UX-genomgången, beslut 2026-12-11)
+        // också på dator; förut var texten 11 px med mus.
         const vila = await form();
-        const vantad = pek ? 12 : 11;
+        const vantad = 12;
         const storlekar = [vila.font, vila.summaryFont, ...vila.itemFonts].map(parseFloat);
-        if (pek ? storlekar.some(f => f < vantad) : storlekar.some(f => f !== vantad)) throw new Error(`teckenförklaringens text är ${[...new Set(storlekar)].join(', ')} px, ska vara ${pek ? 'minst' : 'oförändrat'} ${vantad} px ${pek ? 'med pekning' : 'med mus'}`);
+        if (storlekar.some(f => f < vantad)) throw new Error(`teckenförklaringens text är ${[...new Set(storlekar)].join(', ')} px, ska vara minst ${vantad} px ${pek ? 'med pekning' : 'med mus'}`);
         delar.push(`text ${[...new Set(storlekar)].join('/')} px ${pek ? 'med pekning' : 'med mus'}`);
         // (a) Tab från reglaget. Skalraden visas efter ett byte över en skarv (#3499; Home går över alla) och döljer då teckenförklaringen för ögat men inte för tangentbordet.
         await tp.focus('#track');
@@ -20119,7 +20126,7 @@ async function run(browser, vp) {
         if (stal.length) throw new Error(`${namn}: ${tillstand.join(' och ') || 'Samtidigt'} tar trycket på datumknappen vid ${stal.map(p => `${p.fx},${p.fy}`).join(' ')}`);
         if (namn === 'utan fokus' && m.punkter[0].traff !== 'knappen') throw new Error(`${namn}: datumknappens mitt träffar ${m.punkter[0].traff}`);
         if (m.card && !tillstand.includes('flik')) { // kortet var öppet från början: fäll ihop det och mät fliken
-          await tp.click('#ff-min');
+          await tp.locator('#ff-min').tap();
           await tp.waitForFunction(() => { const e = document.getElementById('ff-tab'); return !e.hidden && e.getClientRects().length > 0; }, null, { timeout: T.step });
           await tp.waitForTimeout(500);
           m = await mata();
@@ -20530,6 +20537,13 @@ async function run(browser, vp) {
       themes: { oppna: p => klick(p, '#btn-themes'), stang: '#theme-menu .menu-x', kryss: true },
       panel: { oppna: p => p.click('#btn-panel'), stang: '#panel-close', kryss: true },
       'place-card': { oppna: async p => { await p.evaluate(h => window[h].app.focusMenu.onPick('place:sverige'), '__stangregler'); await p.waitForSelector('#detail.detail-place', { state: 'visible', timeout: T.step }); }, stang: '#detail .detail-close', kryss: true },
+      // Händelsekortet (#3522): en rad i Samtidigt-listan öppnar det; krysset är detsamma som platskortets
+      'event-card': { oppna: async p => {
+        if (!(await p.isVisible('#panel.open'))) await p.click('#btn-panel');
+        await p.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
+        await p.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].find(e => e.getClientRects().length).click());
+        await p.waitForSelector('#detail:not([hidden]):not(.detail-place)', { timeout: T.step });
+      }, stang: '#detail .detail-close', kryss: true },
       help: { dialog: true, oppna: p => klick(p, '#btn-help'), stang: '#help-close', kryss: true },
       settings: { dialog: true, oppna: p => klick(p, '#btn-settings'), stang: '#settings-close', kryss: true },
       about: { dialog: true, oppna: p => klick(p, '#btn-about'), stang: '#about-close', kryss: true },
@@ -20878,6 +20892,164 @@ async function run(browser, vp) {
     } finally { await stangSida(tctx); }
     if (fel.length) throw new Error(fel.join(' | '));
     return `${rader.length} rullgardinsknappar fyllda när de är öppna (${rader.join(', ')}); valt läge Glob skiljs från öppen-stilen`;
+  });
+  // #3522 (stängregeln del 3): kort utanför registret. Händelsekortet står i stängregistret (gruppen kort): en öppnad meny eller dialog
+  // (Hjälp, Lager, Sök och följ) stänger det, så att det inte står kvar bakom med ett täckt kryss, men Källor som öppnas inifrån kortet
+  // (Om källorna under (i)) låter det stå kvar. Turkortet stängs inte av en meny (läget tur) men dess Lämna turen ligger fritt med Lager
+  // öppen. Ramknappen i Platt karta har ett namn (aria-label = title). På mobil (400 px): Visste du?-kortets Dölj syns i halvt läge och
+  // fäller ihop arket, besked-radens Stäng och Följ-bandets knapp har minst 44 × 44 px träffyta (mätt med elementFromPoint, så att den
+  // osynliga ::after-ytan räknas), och turkortets Läs om händelsen rullas fram ovanför den fastklistrade raden när den får fokus.
+  // Körs i datorjobbet (1280) och mobiljobbet (400).
+  await check('stängregeln del 3: händelsekortet stängs av menyer och dialoger, turens utgång fri under Lager, Dölj och 44 px på mobil (#3522)', async () => {
+    const smal = vp.width <= 760;
+    const marker = '  // Tillståndet i adressen (#501) och knappen Dela (#64).';
+    const mainSrc = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+    if (!mainSrc.includes(marker)) throw new Error('main.js har flyttat kommentaren som provet använder för att nå stängregistret');
+    const patched = mainSrc.replace(marker, `window.__stang3 = { app };\n${marker}`);
+    const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height }, { hasTouch: smal });
+    const fel = [], delar = [];
+    // Träffytan kring elementets mitt: hur långt åt varje håll elementFromPoint ger elementet (::after räknas, det som ligger över räknas bort)
+    const traff = sel => tp.evaluate(s => {
+      const el = [...document.querySelectorAll(s)].find(e => e.getClientRects().length);
+      if (!el) return null;
+      const b = el.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      const hit = (x, y) => { const t = document.elementFromPoint(x, y); return !!t && (t === el || el.contains(t)); };
+      if (!hit(cx, cy)) { const t = document.elementFromPoint(cx, cy); return { w: 0, h: 0, tackt: t ? (t.closest('[id]')?.id || t.className || t.tagName) : 'utanför skärmen' }; }
+      const ext = (dx, dy) => { let n = 0; for (let k = 1; k <= 60; k++) { if (!hit(cx + dx * k, cy + dy * k)) break; n = k; } return n; };
+      return { w: ext(-1, 0) + ext(1, 0) + 1, h: ext(0, -1) + ext(0, 1) + 1, tackt: null };
+    }, sel);
+    try {
+      tp.setDefaultTimeout(T.step);
+      await tp.addInitScript(() => {
+        Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true });
+      });
+      await tp.route(/\/js\/main\.js(\?.*)?$/, route => route.fulfill({ status: 200, contentType: 'application/javascript', body: patched }));
+      const ladda = async () => {
+        await tp.goto('about:blank'); // en adress som bara skiljer i fragmentet laddar inte om sidan
+        await tp.goto(`${BASE}?lang=sv#y=1325`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => !!window.__stang3, null, { timeout: T.step });
+      };
+      const visa = async sel => {
+        if (await tp.isVisible(sel)) return;
+        if (await tp.isVisible('#more-toggle')) await tp.click('#more-toggle'); else if (await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      };
+      const klick = async sel => { await visa(sel); await tp.click(sel); };
+      const oppnaKort = async () => {
+        if (!(await tp.isVisible('#panel.open'))) await tp.click('#btn-panel');
+        await tp.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
+        await tp.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].find(e => e.getClientRects().length).click());
+        await tp.waitForSelector('#detail:not([hidden]):not(.detail-place)', { timeout: T.step });
+        await tp.waitForTimeout(400);
+      };
+      const registret = () => tp.evaluate(() => window.__stang3.app.surfaces.list().filter(y => y.open).map(y => y.id));
+      await ladda();
+      if (!(await tp.evaluate(() => window.__stang3.app.surfaces.list().some(y => y.id === 'event-card' && y.group === 'kort')))) fel.push('händelsekortet är inte anmält i stängregistret (event-card, gruppen kort)');
+      // 1. Händelsekortet och en meny eller dialog: kortet stängs (inget täckt kryss bakom)
+      for (const [namn, sel, id] of [['Hjälp', '#btn-help', 'help'], ['Lager', '#btn-layers', 'layers'], ['Sök och följ', '#btn-focus', 'focus']]) {
+        await oppnaKort();
+        await klick(sel);
+        await tp.waitForFunction(i => window.__stang3.app.surfaces.list().find(y => y.id === i)?.open, id, { timeout: T.step });
+        await tp.waitForTimeout(300);
+        const kvar = await tp.evaluate(() => !document.getElementById('detail').hidden);
+        if (kvar) { const t = await traff('#detail [data-close]'); fel.push(`${namn}: händelsekortet står kvar bakom${t?.tackt ? ` (krysset täcks av ${t.tackt})` : ''}`); }
+        const reg = await registret();
+        if (reg.includes('event-card')) fel.push(`${namn}: registret säger att händelsekortet är öppet (${reg.join(', ')})`);
+        if (id === 'help') { // Hjälpens kryss: hela 44 × 44 px (stegen under rubriken låg förut 3 px över krysset)
+          const x = await traff('#help-close');
+          if (!x || x.tackt || x.w < 43.5 || x.h < 43.5) fel.push(`Hjälpens kryss har ${x?.w ?? 0}×${x?.h ?? 0} px träffyta${x?.tackt ? ` (täcks av ${x.tackt})` : ''} (minst 44 × 44)`);
+          else delar.push(`Hjälpens kryss ${x.w}×${x.h} px`);
+        }
+        await tp.keyboard.press('Escape');
+        await tp.waitForFunction(i => !window.__stang3.app.surfaces.list().find(y => y.id === i)?.open, id, { timeout: T.step }).catch(() => fel.push(`${namn}: Escape stängde inte ytan`));
+      }
+      delar.push('händelsekortet stängs av Hjälp, Lager och Sök och följ');
+      // 2. Källor inifrån kortet: kortet står kvar under dialogen, och Escape lämnar fokus i kortet
+      await oppnaKort();
+      await tp.evaluate(() => { document.querySelector('#detail [data-review-info]').click(); document.querySelector('#detail [data-review-sources]').click(); });
+      await tp.waitForSelector('#sources-dialog', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(300);
+      if (await tp.isHidden('#detail')) fel.push('Källor som öppnades inifrån kortet stängde kortet');
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#sources-dialog', { state: 'hidden', timeout: T.step });
+      if (!(await tp.evaluate(() => document.getElementById('detail').contains(document.activeElement)))) fel.push('fokus gick inte tillbaka till kortet när Källor stängdes');
+      await tp.keyboard.press('Escape'); // stänger kortet
+      // 3. Turkortet och Lager: turen fortsätter och Lämna turen är nåbar
+      await ladda();
+      await klick('#btn-tour');
+      await tp.evaluate(() => [...document.querySelectorAll('#tour-menu button')].find(b => b.getClientRects().length && !b.classList.contains('menu-x')).click());
+      await tp.waitForSelector('#tour-card:not([hidden])', { timeout: T.step });
+      await tp.waitForTimeout(600);
+      await klick('#btn-layers');
+      await tp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(400);
+      if (await tp.isHidden('#tour-card')) fel.push('Lager avslutade turen');
+      const ut = await traff('#tour-end');
+      if (!ut || ut.tackt) fel.push(`Lämna turen täcks med Lager öppen${ut?.tackt ? ` (av ${ut.tackt})` : ''}`);
+      else if (smal && (ut.w < 43.5 || ut.h < 43.5)) fel.push(`Lämna turen har ${ut.w}×${ut.h} px träffyta med Lager öppen`);
+      else {
+        await tp.click('#tour-end');
+        await tp.waitForSelector('#tour-card', { state: 'hidden', timeout: T.step }).catch(() => fel.push('ett klick på Lämna turen med Lager öppen avslutade inte turen'));
+      }
+      delar.push(`Lämna turen fri under Lager (${ut?.w ?? 0}×${ut?.h ?? 0} px)`);
+      // 4. Läs om händelsen (mobil): fokus rullar fram den ovanför den fastklistrade raden med Nästa och Lämna turen
+      if (smal) {
+        await ladda();
+        await klick('#btn-tour');
+        await tp.evaluate(() => [...document.querySelectorAll('#tour-menu button')].find(b => b.getClientRects().length && !b.classList.contains('menu-x')).click());
+        await tp.waitForSelector('#tour-card:not([hidden])', { timeout: T.step });
+        await tp.waitForTimeout(600);
+        if (await tp.isVisible('#tour-read')) {
+          await tp.focus('#tour-read');
+          await tp.waitForTimeout(400);
+          const las = await traff('#tour-read');
+          if (!las || las.tackt) fel.push(`Läs om händelsen täcks med fokus på den${las?.tackt ? ` (av ${las.tackt})` : ''}`);
+          else delar.push('Läs om händelsen nås med fokus');
+        } else delar.push('turens första steg har ingen Läs om händelsen');
+      }
+      // 5. Mobil: Visste du?-kortets Dölj, besked-radens Stäng och Följ-bandets knapp
+      if (smal) {
+        // Ett första besök (#1867): testkontextens förval hg-ff-min = 0 (kortet öppet) tas bort på den här sidan, som i kontrollerna för startläget
+        await tp.addInitScript(() => { try { localStorage.removeItem('hg-ff-min'); } catch { /* utan lagring */ } });
+        await ladda();
+        if (await tp.evaluate(() => !document.getElementById('funfact').classList.contains('ff-s-closed'))) fel.push('Visste du?-kortet är öppet vid start på mobil (första besöket)');
+        const fore = await tp.evaluate(() => document.getElementById('funfact').className);
+        await tp.locator('#ff-handle').tap();
+        await tp.waitForFunction(() => document.getElementById('funfact').classList.contains('ff-s-half'), null, { timeout: T.step })
+          .catch(async e => { throw new Error(`handtaget öppnade inte Visste du?-kortet (före ${fore}, efter ${await tp.evaluate(() => document.getElementById('funfact').className)}): ${e.message.split('\n')[0]}`); });
+        await tp.waitForTimeout(400);
+        const dolj = await traff('#ff-min');
+        if (!dolj || dolj.tackt) fel.push(`Visste du?-kortets Dölj syns inte i halvt läge${dolj?.tackt ? ` (täcks av ${dolj.tackt})` : ''}`);
+        else {
+          if (dolj.w < 43.5 || dolj.h < 43.5) fel.push(`Dölj har ${dolj.w}×${dolj.h} px träffyta (minst 44 × 44)`);
+          await tp.locator('#ff-min').tap();
+          await tp.waitForFunction(() => document.getElementById('funfact').classList.contains('ff-s-closed'), null, { timeout: T.step }).catch(() => fel.push('Dölj fällde inte ihop Visste du?-kortet'));
+        }
+        await tp.evaluate(() => window.__stang3.app.linkNotice.showText('Prov', { ms: 60000 }));
+        await tp.waitForSelector('#link-notice-close', { state: 'visible', timeout: T.step });
+        const stang = await traff('#link-notice-close');
+        if (!stang || stang.tackt || stang.w < 43.5 || stang.h < 43.5) fel.push(`besked-radens Stäng har ${stang?.w ?? 0}×${stang?.h ?? 0} px träffyta${stang?.tackt ? ` (täcks av ${stang.tackt})` : ''} (minst 44 × 44)`);
+        await tp.click('#link-notice-close');
+        await tp.evaluate(() => window.__stang3.app.focusMenu.onPick('place:sverige'));
+        await tp.waitForSelector('#focus-bar:not([hidden])', { timeout: T.step });
+        await tp.keyboard.press('Escape'); // platskortet stängs, Följ-bandet står kvar
+        await tp.waitForTimeout(600);
+        const folj = await traff('#focus-exit');
+        if (!folj || folj.tackt || folj.w < 43.5 || folj.h < 43.5) fel.push(`Följ-bandets knapp har ${folj?.w ?? 0}×${folj?.h ?? 0} px träffyta${folj?.tackt ? ` (täcks av ${folj.tackt})` : ''} (minst 44 × 44)`);
+        delar.push(`Dölj ${dolj?.w}×${dolj?.h}, Stäng ${stang?.w}×${stang?.h}, Följ-bandet ${folj?.w}×${folj?.h} px`);
+      }
+      // 6. Ramknappen i Platt karta: ett och samma namn
+      await ladda();
+      await klick('#btn-flat');
+      await tp.waitForSelector('#flat-reset', { state: 'visible', timeout: T.step });
+      const ram = await tp.evaluate(() => { const e = document.getElementById('flat-reset'); return { label: e.getAttribute('aria-label'), title: e.title }; });
+      if (!ram.label || ram.label !== ram.title) fel.push(`ramknappen har två namn: ${JSON.stringify(ram)}`);
+      else delar.push(`ramknappen heter "${ram.label}"`);
+      if (errs.length) fel.push(`sidfel ${errs[0]}`);
+    } finally { await stangSida(tctx); }
+    if (fel.length) throw new Error(fel.join(' | '));
+    return `${vp.width}px: ${delar.join('; ')}`;
   });
   // #1436: fokus flyttas direkt när faktarutan stängs, inte i nästa bildruta. Firefox lät det dolda Stäng-elementet vara aktivt i cirka
   // 1,7 s tills sidans requestAnimationFrame körde; en tangentbordsanvändare hamnade då utan synligt fokus. Här stängs requestAnimationFrame

@@ -15,8 +15,10 @@ Glob och Platt karta (och Upptäcktsresor, som står i samma rad) var fyllda i m
 
 ### Mönstret: tre sorters ytor, en regel var
 1. **Rullgardin** (Mer/Meny, Språk, Hoppa till år, Lager, Sök och följ, Turer, Teman): knappen är fylld och har `aria-expanded`; ytan stänger med knappen, ×, Escape och tryck utanför; högst en åt gången.
-2. **Sidopanel och kort** (Samtidigt, händelse-, plats-, rike- och religionskort): × (44 px på mobil); Escape stänger det översta; tryck på kartan stänger inte (avsiktligt); i smal skärm högst ett.
+2. **Sidopanel och kort** (Samtidigt, händelse-, plats-, rike- och religionskort): × (44 px på mobil); Escape stänger det översta; tryck på kartan stänger inte Samtidigt-panelen (avsiktligt); i smal skärm högst ett; en öppnad meny eller dialog stänger korten (sedan [del 3](2026-12-12-stangregel-del-3-kort.md), #3522). **Undantag (del 3, beslut av DasKrokodil):** platskortet stängs av ett tryck på tom karta (trycket avmarkerar platsen), och händelsekortet gör likadant (trycket väljer det som ligger där, eller inget). **Turkortet** följer inte gruppens regel: det hör till läget tur och stängs inte av en meny eller dialog. Menyer och dialoger ligger över det, och menyerna lämnar dess Lämna turen fri i smal skärm.
 3. **Dialog och ark** (Hjälp, Källor, Om, Citat, Inställningar, För lärare, Förslag, Kom igång): ×, Escape och "Stäng" längst ned i långa texter; ligger överst och stänger rullgardiner, sidopanel och kort; en åt gången.
+
+**Utanför de tre sorterna (del 3):** Visste du?-kortet (innehåll, med Dölj) och Följ-bandet (ett läge med synlig utgång) stängs inte med Escape; det är uttalade undantag.
 
 Nya ytor (till exempel kommande rullgardiner) följer sin sorts regel och anmäls i registret med `isOpen` och en knapp (`opener`); provet "stängregler" kräver det.
 

@@ -214,6 +214,44 @@ test('platskortet kan stå kvar när dialogen öppnades inifrån kortet: close f
   assert.equal(cardOpen, false, 'Hjälp från knappen stänger kortet');
 });
 
+// Stängregeln del 3 (#3522): händelsekortet står i gruppen kort, och en öppnad meny eller dialog stänger korten, så att inget kort står kvar
+// bakom med ett täckt kryss. Turkortet är inte med (läget tur): det finns ingen yta som en meny skulle stänga
+test('en öppnad meny stänger korten (händelsekortet och platskortet), och close får menyns id (#3522)', () => {
+  const s = createSurfaces();
+  const open = new Set(['event-card', 'place-card']), by = {};
+  for (const id of ['event-card', 'place-card']) s.register(id, 'kort', (refocus, who) => { open.delete(id); by[id] = who; }, { isOpen: () => open.has(id), central: false });
+  s.register('layers', 'meny', () => open.delete('layers'), { isOpen: () => open.has('layers') });
+  open.add('layers'); s.opened('layers');
+  assert.deepEqual([...open], ['layers'], 'Lager stängde båda korten');
+  assert.deepEqual(by, { 'event-card': 'layers', 'place-card': 'layers' });
+});
+
+test('en öppnad dialog stänger händelsekortet, utom när dialogen öppnades inifrån kortet (#3522)', () => {
+  const s = createSurfaces();
+  const inside = { id: 'om-kallorna-i-kortet' }, card = { contains: el => el === inside };
+  let cardOpen = true, opener = inside;
+  s.register('event-card', 'kort', (refocus, by) => { if (by && card.contains(s.openerOf(by))) return; cardOpen = false; }, { isOpen: () => cardOpen, central: false });
+  s.register('sources', 'dialog', () => {}, { isOpen: () => true, opener: () => opener });
+  s.opened('sources');
+  assert.equal(cardOpen, true, 'Källor från kortet låter kortet stå kvar');
+  opener = { id: 'btn-sources' };
+  s.opened('sources');
+  assert.equal(cardOpen, false, 'Källor från Mer stänger kortet');
+});
+
+test('händelsekortet stänger inget och tas inte med i det centrala Escape; anyOpen("kort") ser det (#3522)', () => {
+  const s = createSurfaces();
+  const log = [], open = new Set(['layers', 'panel']);
+  for (const [id, g] of [['layers', 'meny'], ['panel', 'sidopanel'], ['help', 'dialog']]) s.register(id, g, () => { open.delete(id); log.push(id); }, { isOpen: () => open.has(id) });
+  s.register('event-card', 'kort', () => { open.delete('event-card'); log.push('event-card'); }, { isOpen: () => open.has('event-card'), central: false });
+  open.add('event-card');
+  assert.equal(s.anyOpen('kort'), true);
+  assert.deepEqual(log, [], 'kortet anropar inte opened() och stänger inget');
+  open.delete('layers');
+  assert.equal(s.escape(), false, 'Escape för kortet ligger i panel.js, inte i registret');
+  assert.ok(open.has('event-card'));
+});
+
 test('anyOpen() utan grupp säger om någon anmäld yta är öppen, och list() visar ytorna (#3495)', () => {
   const s = createSurfaces();
   const open = new Set();

@@ -27,3 +27,31 @@ export function fitAboveTimebar(el, gap = 8) {
   el.style.maxHeight = `${Math.floor(limit - top - extra)}px`;
   return true;
 }
+
+/**
+ * Turkortets utgång fri (#3522, stängregeln del 3): i smal skärm är menyerna ark som täcker allt, men under en tur ligger turkortet kvar under
+ * en öppnad meny (turen avslutas inte av en meny, läget tur i MODE_RULES), och då ska dess "Lämna turen" gå att nå. Menyn slutar `gap` px ovanför
+ * turkortets fot och rullar internt. Kortets nederkant står fast (--tour-card-b), så foten ligger på samma ställe; är foten dold (faktarutan är
+ * öppen ovanför ett hopfällt turkort, som menyn just stänger) räknas den om i nästa bildruta. Gör inget utanför en tur eller i bred skärm.
+ * @param {HTMLElement} el menyn som ska sluta ovanför turkortets fot
+ * @param {number} [gap] luft mellan menyns nederkant och foten, px
+ * @returns {boolean} sant om höjden sattes
+ */
+export function fitAboveTourExit(el, gap = 8, again = true) {
+  if (!el || el.hidden || innerWidth > 760) return false;
+  const card = document.getElementById('tour-card'), foot = card?.querySelector('.tour-foot');
+  if (!card || card.hidden || !foot) return false;
+  if (again) requestAnimationFrame(() => fitAboveTourExit(el, gap, false));
+  if (!foot.getClientRects().length) return false;
+  const limit = foot.getBoundingClientRect().top - gap;
+  const top = el.getBoundingClientRect().top;
+  if (top >= limit - 120) return false; // ingen plats att korta: menyn ligger kvar som förut
+  const cs = getComputedStyle(el);
+  const extra = cs.boxSizing === 'border-box' ? 0
+    : ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce((sum, k) => sum + (parseFloat(cs[k]) || 0), 0);
+  const now = parseFloat(cs.maxHeight);
+  const want = Math.floor(limit - top - extra);
+  if (Number.isFinite(now) && now <= want) return false;
+  el.style.maxHeight = `${want}px`;
+  return true;
+}

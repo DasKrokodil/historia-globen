@@ -44,7 +44,7 @@ export function tolkaYta(m, { pekenhet }) {
   }
   if (m.primar && m.primar.tackt) p.push('primar-tackt');
   if (m.kryssKlick && m.kryssKlick.stanger === false) p.push('kryss-stanger-inte');
-  if (m.escape && m.escape.stanger === false) p.push('esc-stanger-inte');
+  if (m.escape && m.escape.stanger === false && !m.escUndantag) p.push('esc-stanger-inte'); // escUndantag: ytan är ett beslutat undantag (#3522)
   if (m.utanfor && m.utanfor.forvantat != null && m.utanfor.stanger != null && m.utanfor.forvantat !== m.utanfor.stanger) p.push('utanfor-avviker');
   if (m.fokusOppning && m.fokusOppning.ok === false) p.push('fokus-oppning');
   const tillbaka = [m.escape?.fokusTillbaka, m.kryssKlick?.fokusTillbaka].filter((v) => v != null);
@@ -57,7 +57,10 @@ export function tolkaYta(m, { pekenhet }) {
 
 /** Förväntat beteende vid tryck utanför per ytgrupp (js/surfaces.js; åtgärdsförslaget i docs/ux-review/2026-12-12-gnallpass-atgardsforslag-3489.md). */
 export function forvantanUtanfor(grupp, id) {
-  if (id === 'panel' || id === 'place-card') return false; // tryck på kartan stänger inte Samtidigt och platskortet, med flit
+  if (id === 'panel') return false; // tryck på kartan stänger inte Samtidigt-panelen, med flit
+  // Platskortet och händelsekortet stängs av ett tryck på tom karta: trycket väljer det som ligger där, eller inget (uttalat undantag,
+  // stängregeln del 3, #3522, docs/beslut/2026-12-12-stangregel-del-3-kort.md)
+  if (id === 'place-card' || id === 'event-card') return true;
   if (grupp === 'meny' || grupp === 'popover') return true;
   return null; // dialoger, uppdrag och besked: ingen gemensam regel (formulär och Källor stänger inte), mäts men bedöms inte
 }
@@ -131,7 +134,8 @@ export function tabellForEnhet(enhet, rader) {
     const fokUt = [r.escape?.fokusTillbaka, r.kryssKlick?.fokusTillbaka].filter((v) => v != null);
     const fut = fokUt.length ? (fokUt.every(Boolean) ? 'ja' : 'NEJ') : '–';
     const utan = r.utanfor ? `${ja(r.utanfor.stanger)}${r.utanfor.forvantat != null && r.utanfor.forvantat !== r.utanfor.stanger ? ' (avviker)' : ''}` : '–';
-    ut.push(`| ${cell(r.id)} | ${cell(r.grupp)} | ${stang} | ${storlek(s)} | ${cell(s?.tackt || '')} | ${ja(r.escape?.stanger)} | ${utan} | ${fok} | ${fut} | ${r.oppnaTotalt ?? '–'} | ${r.tecken ?? '–'} | ${r.problem.map((k) => k).join(', ') || '–'} |`);
+    const esc = `${ja(r.escape?.stanger)}${r.escUndantag && r.escape?.stanger === false ? ' (undantag)' : ''}`;
+    ut.push(`| ${cell(r.id)} | ${cell(r.grupp)} | ${stang} | ${storlek(s)} | ${cell(s?.tackt || '')} | ${esc} | ${utan} | ${fok} | ${fut} | ${r.oppnaTotalt ?? '–'} | ${r.tecken ?? '–'} | ${r.problem.map((k) => k).join(', ') || '–'} |`);
   }
   return ut.join('\n');
 }
@@ -148,7 +152,7 @@ export function rapportMarkdown({ meta, enheter, par, namn }) {
   ut.push('', '**Problemkoder:**', '');
   for (const [k, t] of Object.entries(PROBLEM)) ut.push(`- \`${k}\`: ${t}`);
   ut.push('');
-  ut.push('## Per yta', '', '**Öppna** = antal ytor som är öppna samtidigt när ytan har öppnats: stängregistret plus kort och band utanför det, också sådant som redan var öppet vid start (på mobil Visste du?-kortet, se "Öppet vid start" sist). **Tryck utanför** = ett tryck på en tom kartplats; "–" betyder att ingen tom kartplats fanns eller att ytan inte har någon regel. **Fokus ut** = fokus tillbaka på knappen som öppnade ytan; "–" = inte mätt (knappen syns inte eller ytan öppnas inte av en knapp).', '');
+  ut.push('## Per yta', '', '**Storlek** = träffytan kring stängsättets mitt, mätt med elementFromPoint (en osynlig ::after-yta räknas, det som ligger över räknas bort; #3522). **Esc** "nej (undantag)" = ytan stänger med flit inte med Escape (Visste du?-kortet och Följ-bandet, stängregeln del 3). **Öppna** = antal ytor som är öppna samtidigt när ytan har öppnats: stängregistret plus kort och band utanför det, också sådant som redan var öppet vid start (Visste du?-kortet räknas inte i mobilens stängda läge, en rad med handtaget, som datorns flik; se "Öppet vid start" sist). **Tryck utanför** = ett tryck på en tom kartplats; "–" betyder att ingen tom kartplats fanns eller att ytan inte har någon regel. **Fokus ut** = fokus tillbaka på knappen som öppnade ytan; "–" = inte mätt (knappen syns inte eller ytan öppnas inte av en knapp).', '');
   for (const e of enheter) ut.push(tabellForEnhet(e, e.rader), '');
   if (par?.length) {
     ut.push('## Staplade ytor (öppna A, sedan B utan att stänga A)', '', '| Enhet | A | B | Öppna efter A | Öppna efter B | Stängsätt täckt efter B |', '|---|---|---|---|---|---|');

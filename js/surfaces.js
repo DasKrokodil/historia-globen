@@ -8,7 +8,11 @@
 //   sidopanel Samtidigt-panelen
 //   kort      platskortet (#1865): ligger i samma yta som Samtidigt-panelen, så en öppnad panel stänger kortet och ett öppnat kort
 //             stänger panelen, den som öppnas sist vinner (i bred skärm också, där de annars la sig över varandra). Kortet stängs
-//             som med krysset: platsen följs kvar och Om platsen öppnar kortet igen. Faktarutan för en händelse är inte med
+//             som med krysset: platsen följs kvar och Om platsen öppnar kortet igen. Händelsekortet (faktarutan för en händelse, ett
+//             rike eller en religion, #3522) är med sedan stängregeln del 3: en öppnad meny eller dialog stänger det, så att det inte
+//             står kvar bakom med ett täckt kryss. Det öppnar själv inget (i bred skärm delar det läsyta med Samtidigt-panelen, #998),
+//             och Samtidigt-panelen stänger det bara i smal skärm (där de annars ligger på varandra). Turkortet är inte med: det är
+//             läget tur (MODE_RULES i js/state.js), inte en yta som en meny stänger; menyerna lämnar dess utgång fri (timebar-room.js)
 //   popover   årshoppet och intervallformuläret (#1141): de ligger i lagret --z-poppa ovanför menyerna och stänger varandra
 //   dialog    Källor, Hjälp, Kom igång, Quiz, förslagsformuläret (#1323) och månvyn (#1527): bara en åt gången. En öppen dialog pausar
 //             uppspelningen och nedräkningen, och de fortsätter inte av sig själva (onDialogOpen). Stängregeln (#3495): en dialog ligger
@@ -17,12 +21,12 @@
 //   uppdrag   Samtidighetsjakten (#1323): ett kort som inte stänger något annat, men som Escape stänger centralt
 //   besked    raden om en trasig länk (#1324): ett kort som inte stänger något, men som Escape stänger centralt och som
 //             stängs av varje annan grupp som öppnas (en öppnad meny, panel, popover, dialog eller jakt)
-// CLOSES säger vilka grupper en öppnad yta i gruppen stänger. En meny stänger de andra menyerna, popoverna och sidopanelen,
+// CLOSES säger vilka grupper en öppnad yta i gruppen stänger. En meny stänger de andra menyerna, popoverna, sidopanelen och korten (#3522),
 // en popover stänger de andra popoverna och menyerna (Lager och Hoppa till år är aldrig öppna samtidigt, #3518, också med tangentbord),
-// en sidopanel stänger menyerna och platskortet (men inte sig själv: det finns en), ett platskort stänger sidopanelen och en dialog
-// stänger de andra dialogerna, menyerna, popoverna, sidopanelen och platskortet (#3495, #3518).
+// en sidopanel stänger menyerna och korten (men inte sig själv: det finns en), ett platskort stänger sidopanelen och en dialog
+// stänger de andra dialogerna, menyerna, popoverna, sidopanelen och korten (#3495, #3518, #3522).
 export const CLOSES = {
-  meny: ['meny', 'popover', 'sidopanel', 'besked'],
+  meny: ['meny', 'popover', 'sidopanel', 'kort', 'besked'],
   sidopanel: ['meny', 'kort', 'besked'],
   kort: ['sidopanel', 'besked'],
   popover: ['popover', 'meny', 'besked'],
