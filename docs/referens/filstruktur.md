@@ -23,6 +23,7 @@ js/url-state.js       adressformatet för delbara länkar och Bakåt/Framåt (#5
 js/search-index.js    sökningens index och matchning (#570)
 js/religion-card.js   tro utan stat som kort (en post i data/religions.json utan snapshots): tidlöst kort med raderna Tidsram, Status och Källurval, delas med testerna (#2615)
 js/place-search.js    "Vad hände här?": platsförslag och händelser inom 300 km, i tidsordning (#15)
+js/footprint.js       händelsens yta (fältet footprint, en Polygon): kontrollen av ringen och träffen för ett klick (#3461)
 js/global-events.js   händelser som gäller hela jorden (scope "global"): isGlobal, hasPoint, splitGlobal och urvalet för rutan Hela jorden (#3386)
 js/region-frame.js    regionvyns ramning: vilka platser som får vyn (högst 15 grader på marken i Platt vy sedan #2700, 15–60 grader på globen), den fria ytan, skalan med cos(mittbredden) och globflygets ram; delas med testerna (#1641, #1644)
 js/region-markers.js  regionvyns markörer: numrering i listans ordning, brickan för hela platsen, högar, solfjäder och ortnamn utan krockar; delas med testerna (#1642)

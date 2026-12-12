@@ -545,6 +545,14 @@ async function start() {
   // Klick nära en väg eller resa som syns (#38) visar klickrutan; den närmaste linjen inom träffytan i skärmpixlar väljs (#3463,
   // js/controllers/linjer.js). Sant om en väg träffades.
   const routeClick = (ll, x, y, pointerType) => !!app.routeView.pick(ll, x, y, pointerType);
+  // Händelsens yta (footprint, #3461, beslut 2026-12-12): ett klick i en yta som syns öppnar händelsens faktaruta. Ytan ritas inte i
+  // platsens karta (regionvyn), så där tar den inget klick. Sant om en yta träffades.
+  const footprintClick = ll => {
+    if (!ll || app.region?.globeOpen || (!flatMap.hidden && flatMap.region)) return false;
+    const e = layer.footprintAt(ll.lon, ll.lat);
+    if (e) app.select(e.id);
+    return !!e;
+  };
   const pickEmpireArea = (ll, x, y, tol = null) => {
     showEmpireAreaTip(null);
     const choices = empireChoicesAt(ll, tol);
@@ -614,6 +622,7 @@ async function start() {
     showEmpireAreaTip(null);
     relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); popClick++;
     if (routeClick(ll, x, y, pointerType)) return;
+    if (footprintClick(ll)) return; // händelsens yta (#3461); ritas inte i platsens karta, så den tar inget klick där
     const rh = ll && religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat);
     if (rh) { showReligionPop(rh, ll, x, y); return; }
     // sist: platsens kort (#1161). Platt vy har inget dubbeltryck som zoomar, men med finger väntar trycket ändå lite (#1978): kortet
@@ -631,6 +640,8 @@ async function start() {
     const ll = globe.pickLatLon(x, y);
     // Händelsemarkörer har företräde, sedan vägar och resor (de ritas ovanpå områdena)
     if (!hit && routes.active.length && routeClick(ll, x, y, pointerType)) return;
+    // Händelsens yta (#3461): skuggbandet 1919 öppnar händelsens faktaruta, som markören. Markörer och vägar har företräde
+    if (!hit && footprintClick(ll)) return;
     // Annars: vilken religion ligger under klicket? (#166)
     let rh = null;
     if (!hit && religions.enabled && !state.faded.has('religions') && religions.active.length) {
