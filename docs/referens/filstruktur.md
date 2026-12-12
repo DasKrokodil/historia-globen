@@ -141,8 +141,8 @@ data/textlangd.json   spärren mot långa faktatexter: sammanfattningar över 30
 data/upptackt.json    upptäcktsvyn: perspektivrad, dimma och kartbilder (#101)
 data/ortnamn/         ortnamn för regionvyn (#1643): en fil per plats med orter, grannländer och hav på fem språk ur Natural Earth; skrivs av tools/ortnamn.py, redigeras inte
 data/vatten.json      sjöar och floder för platsens karta (#2699): Natural Earth 1:10m, public domain, banor i bildrymden 4096 × 2048; laddas först när platsens karta öppnas; skrivs av tools/vatten.py, redigeras inte för hand
-tools/hyde_forstudie.py förstudien om odlad mark och bete ur HYDE 3.2.1 (#8): hämtar ur DANS-zippen med Range-anrop, har en egen Deflate64-uppackare; kräver numpy och Pillow; utdata i data/utkast/hyde/
-tools/hyde_odling.py  odlad mark ur HYDE 3.2.1 som grova rutnät (0,5°, fyra klasser) per tidssteg i data/hyde/ (#3451); bara standardbiblioteket; bygger på hyde_forstudie.py
+tools/hyde_forstudie.py förstudien om odlad mark och bete ur HYDE 3.2.1 (#8): hämtar ur DANS-zippen med Range-anrop, har en egen Deflate64-uppackare; kräver numpy och Pillow; utdata i data/utkast/hyde/ rensades i #3452
+tools/hyde_odling.py  odlad mark ur HYDE 3.2.1 som grova rutnät (0,5°, fyra klasser) per tidssteg i data/hyde/ (#3451) och, med steget bilder, de åtta PNG-bilderna till bildlagret i images/lager/odlad-mark-*.png (#3452); bara standardbiblioteket; bygger på hyde_forstudie.py
 tools/terrang.py      gör terrängskivorna (skuggad relief) för platsens karta ur Natural Earth Shaded Relief 1:10m (#2703); skivorna är raden "terrang" (kind grund) i data/bildlager.json
 data/spridning.json   människans spridning: områden och vågor med platser ur händelser och Wikidata (#1094)
 data/rymd.json        platser på andra himlakroppar (händelse, punkt på månen, källor) och månkartan, schema i schemas/rymd.schema.json (#1527)
@@ -157,7 +157,7 @@ data/utkast/          utkast från massimport (draft), läses inte av appen; dat
 images/events/        bilder till händelser, <händelse-id>.webp, 800 × 600
 images/licenses.json  genererat register över händelsebildernas licenser (#393)
 images/karta/         kartbilder till upptäcktsvyn (public domain, ur gamla kartor) och terrängskivorna terrang-<plats>.webp för platsens karta (Natural Earth, #2703)
-images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)
+images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), odlad mark ur HYDE 3.2.1, en PNG per tidssteg (#3452), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)
 images/rymd/          månkartan i månvyn: LROC WAC Global Morphology Mosaic, 2048 × 1024 WebP (#1527)
 images/incoming/      Rikards nya bilder, innan de konverteras
 img/                  sidans ikon, markörernas symboler i icons/ och rikesflaggorna i flags/

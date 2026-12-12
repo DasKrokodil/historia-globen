@@ -24,6 +24,7 @@ Steg:
   python3 -I tools/hyde_odling.py hamta     (bara hämtningen)
   python3 -I tools/hyde_odling.py rakna     (bara beräkningen; kräver att hamta har körts)
   python3 -I tools/hyde_odling.py kontrollera   (läser de incheckade filerna: summorna mot artikelns tabeller, utan nätverk)
+  python3 -I tools/hyde_odling.py bilder    (ritar bilderna till bildlagret ur de incheckade rutnäten, utan nätverk; #3452)
 
 `alla` är standard. Med --kvar tas bara de steg som saknar odling-<steg>.json i --ut (beslutet 2026-12-10: skriptet hittar själv
 vad som återstår, så att ett och samma kommando räcker och kan köras om efter ett avbrott). Arbetskatalogen (standard
@@ -41,8 +42,10 @@ import importlib.util
 import itertools
 import json
 import math
+import struct
 import sys
 import time
+import zlib
 from pathlib import Path
 
 HAR = Path(__file__).resolve().parent
@@ -93,6 +96,14 @@ BLOCK = 6            # 5 bågminuter x 6 = 0,5°
 BREDD, HOJD = 720, 360
 # HYDE:s filer: baseline/asc/<steg>_lu/cropland<steg>.asc, och regionsummorna baseline/txt/cropland_r.txt
 SUMMOR = "odling-summor.json"
+
+# Bilderna till bildlagret (#3452): en PNG per steg, 3 x 3 bildpunkter per 0,5°-ruta (2160 x 1080), så att rutorna förblir skarpa
+# när lagerbilden skalas (4096 x 2048 på dator, 2048 x 1024 på mobil) och filerna blir små. Klass 0 är genomskinlig. Färgerna är
+# samma som --odling-1..3 i css/style.css (teckenförklaringen) och är valda mot kartans land (--land, #c8b48a): 3,2 / 4,4 / 6,5 : 1.
+BILD_FAKTOR = 3
+BILD_FARGER = {1: (0x52, 0x66, 0x0F), 2: (0x2F, 0x53, 0x16), 3: (0x0F, 0x37, 0x1A)}
+BILD_MAPP = "images/lager"
+BILD_PREFIX = "odlad-mark-"
 
 
 def logg(*a):
@@ -258,6 +269,72 @@ def rutor_per_klass(klasser):
     return antal
 
 
+def bildnamn(steg):
+    """Filnamnet för ett steg i images/lager/: odlad-mark-4000bc.png, odlad-mark-0ad.png, ..."""
+    return f"{BILD_PREFIX}{steg.lower()}.png"
+
+
+def _png_chunk(typ, data):
+    return struct.pack(">I", len(data)) + typ + data + struct.pack(">I", zlib.crc32(typ + data) & 0xFFFFFFFF)
+
+
+def rita_png(klasser, faktor=BILD_FAKTOR):
+    """Ett rutnät (listor av klass 0-3) som en palett-PNG, varje ruta faktor x faktor bildpunkter. Klass 0 är genomskinlig.
+    Bara standardbiblioteket, och samma indata ger samma bytes (ingen tid och inga slumptal i filen)."""
+    h, b = len(klasser), len(klasser[0])
+    pal = bytes(sum(([0, 0, 0] if k == 0 else list(BILD_FARGER[k]) for k in range(len(KLASSER))), []))
+    rader = bytearray()
+    for rad in klasser:
+        rutrad = bytes(0) + bytes(k for k in rad for _ in range(faktor))
+        rader += (b"\x00" + rutrad) * faktor
+    ihdr = struct.pack(">IIBBBBB", b * faktor, h * faktor, 8, 3, 0, 0, 0)
+    return (b"\x89PNG\r\n\x1a\n" + _png_chunk(b"IHDR", ihdr) + _png_chunk(b"PLTE", pal)
+            + _png_chunk(b"tRNS", bytes([0, 255, 255, 255])) + _png_chunk(b"IDAT", zlib.compress(bytes(rader), 9))
+            + _png_chunk(b"IEND", b""))
+
+
+def las_png(data):
+    """Motsatsen till rita_png för provet: (bredd, höjd, palett, alfa, klassindex per bildpunkt som listor) ur våra egna PNG-filer."""
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    pos, delar, idat = 8, {}, b""
+    while pos < len(data):
+        n = struct.unpack(">I", data[pos:pos + 4])[0]
+        typ, kropp = data[pos + 4:pos + 8], data[pos + 8:pos + 8 + n]
+        if zlib.crc32(typ + kropp) & 0xFFFFFFFF != struct.unpack(">I", data[pos + 8 + n:pos + 12 + n])[0]:
+            raise ValueError(f"PNG: fel kontrollsumma i {typ!r}")
+        if typ == b"IDAT":
+            idat += kropp
+        else:
+            delar[typ] = kropp
+        pos += 12 + n
+    b, h = struct.unpack(">II", delar[b"IHDR"][:8])
+    raw = zlib.decompress(idat)
+    rader = []
+    for y in range(h):
+        rad = raw[y * (b + 1):(y + 1) * (b + 1)]
+        if rad[0] != 0:
+            raise ValueError("PNG: bara filter 0 stöds")
+        rader.append(list(rad[1:]))
+    pal = [tuple(delar[b"PLTE"][i:i + 3]) for i in range(0, len(delar[b"PLTE"]), 3)]
+    return b, h, pal, list(delar[b"tRNS"]), rader
+
+
+def bilder(ut, bildmapp, steg):
+    """Ritar bilden för varje steg ur den incheckade rutnätsfilen. Rutnätet avkodas och kontrolleras (måtten) innan något skrivs."""
+    bildmapp.mkdir(parents=True, exist_ok=True)
+    for namn, _, _ in steg:
+        fil = ut / namn_pa(namn)
+        if not fil.is_file():
+            raise SystemExit(f"{fil} saknas: kör först hela skriptet (alla) för steget {namn}")
+        d = json.loads(fil.read_text(encoding="utf-8"))
+        klasser = avkodar_rader(d["rader"], d["bredd"])
+        if len(klasser) != d["hojd"]:
+            raise SystemExit(f"{fil}: {len(klasser)} rader, väntade {d['hojd']}")
+        png = rita_png(klasser)
+        (bildmapp / bildnamn(namn)).write_bytes(png)
+        logg(f"{namn:7} {bildnamn(namn)}  {len(png) / 1024:.1f} KB")
+
+
 def regionsumma_total(txt, hyde_ar):
     """HYDE:s egen globala summa (raden Total) ur cropland_r.txt för ett år, i Mha (filen är i km²)."""
     rader = [r.split() for r in txt.splitlines() if r.strip()]
@@ -405,11 +482,12 @@ def kontrollera(mapp):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("steg", nargs="?", default="alla", choices=["alla", "hamta", "rakna", "kontrollera"])
+    ap.add_argument("steg", nargs="?", default="alla", choices=["alla", "hamta", "rakna", "kontrollera", "bilder"])
     ap.add_argument("--kvar", action="store_true", help="bara de tidssteg som saknar odling-<steg>.json")
     ap.add_argument("--bara", help="bara dessa tidssteg, kommaseparerade, till exempel 4000BC,2000AD")
     ap.add_argument("--arbete", default="/tmp/hyde-odling", help="arbetskatalog utanför repot")
     ap.add_argument("--ut", default="data/hyde", help="katalog för rutnät och summor")
+    ap.add_argument("--bilder", default=BILD_MAPP, help="katalog för bilderna till bildlagret (steget bilder)")
     a = ap.parse_args(argv)
     ut = Path(a.ut)
     if a.steg == "kontrollera":
@@ -418,6 +496,12 @@ def main(argv=None):
         for f in fel:
             print("FEL:", f)
         return 1 if fel else 0
+    if a.steg == "bilder":
+        try:
+            bilder(ut, Path(a.bilder), steg_val([x.strip() for x in a.bara.split(",") if x.strip()] if a.bara else None, False, ut))
+        except ValueError as e:
+            ap.error(str(e))
+        return 0
     try:
         steg = steg_val([x.strip() for x in a.bara.split(",") if x.strip()] if a.bara else None, a.kvar, ut)
     except ValueError as e:
