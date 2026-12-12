@@ -19416,6 +19416,70 @@ async function run(browser, vp) {
     return delar.join('; ');
   });
 
+  // #3519: stegraden (−100 −10 −1 ▶ +1 +10 +100 25/s) var bredare än skärmen på de smalaste telefonerna: åtta knappar à 44 px är 374 px, men raden är bara
+  // skärmbredden minus 2 × 16 px. På 320 px gick raden från −27 till 347 px och på 360 px från −7 till 367 px, så −100 och 25/s klipptes av skärmkanten. Sidan
+  // fick ändå ingen horisontell scroll (knapparna ligger i en rad som centreras), så provet för sidscroll såg det inte. Provet mäter varje knapps egen ruta:
+  // inom 0 till skärmbredden (och inom tidsradens kanter, 16 px in), minst 44 px hög, ett tryck i mitten och nära var sida träffar knappen själv (ingen
+  // grannes osynliga yta täcker den) och etiketten ryms i knappen. Bredden av tryckytan kan inte vara 44 px för alla åtta på 320 px (288 px rad) och krävs inte.
+  // Dator och 400 px och uppåt är inte med här: 400 × 800 mäts i #2272 (minst 44 × 44). Körs i mobiljobbet (egna sidor med egen bredd).
+  await check('stegknapparna ryms på 320–390 px och är minst 44 px höga (#3519)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const delar = [];
+    for (const width of [320, 360, 375, 390]) {
+      for (const [ar, forhistoria] of [[1325, false], [-30000, true]]) {
+        const label = `${width} px, ${ar > 0 ? ar : `${-ar} f.Kr.`}`;
+        const { tp, tctx, errs } = await touchPage({ width, height: 740 }, { isMobile: true });
+        try {
+          await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+          await tp.goto(`${BASE}?lang=sv&ny=steg3519${width}#y=${ar}`);
+          await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          if (!(await tp.evaluate(() => matchMedia('(pointer: coarse)').matches))) throw new Error(`${label}: sidan har inte pointer: coarse`);
+          await tp.waitForSelector('#btn-play', { state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(500);
+          const m = await tp.evaluate(() => {
+            const rad = document.querySelector('.controls');
+            const knappar = [...rad.querySelectorAll('.step, .play')].filter(e => e.getClientRects().length && !e.closest('[hidden]'));
+            return {
+              forhistoria: rad.classList.contains('prehistory'),
+              bredd: innerWidth,
+              sidan: document.documentElement.scrollWidth,
+              knappar: knappar.map(e => {
+                const r = e.getBoundingClientRect();
+                const at = (x, y) => { const t = document.elementFromPoint(x, y); return !!t && (t === e || e.contains(t)); };
+                const mx = r.left + r.width / 2, my = r.top + r.height / 2;
+                return {
+                  namn: e.id || e.getAttribute('data-step') || e.textContent.trim(), left: r.left, right: r.right, w: r.width, h: r.height,
+                  traffar: at(mx, my) && at(r.left + 3, my) && at(r.right - 3, my),
+                  // Innehållets ruta (texten eller pilen) ska ligga innanför knappens kantlinjer; scrollWidth duger inte, den räknar med den osynliga ::after
+                  klippt: (() => { const g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(); return t.width > 0 && (t.left < r.left + 0.5 || t.right > r.right - 0.5); })(),
+                };
+              }),
+            };
+          });
+          if (m.forhistoria !== forhistoria) throw new Error(`${label}: stegraden är ${m.forhistoria ? '' : 'inte '}förhistoriens`);
+          if (m.knappar.length < (forhistoria ? 6 : 8)) throw new Error(`${label}: bara ${m.knappar.length} knappar mättes, provet mäter inte det det ska`);
+          const ut = m.knappar.filter(k => k.left < 0 || k.right > m.bredd);
+          if (ut.length) throw new Error(`${label}: utanför skärmen (0–${m.bredd}): ${ut.map(k => `"${k.namn}" ${Math.round(k.left)}–${Math.round(k.right)}`).join(', ')}`);
+          const lag = m.knappar.filter(k => k.h < 43.5);
+          if (lag.length) throw new Error(`${label}: lägre än 44 px: ${lag.map(k => `"${k.namn}" ${Math.round(k.h)} px`).join(', ')}`);
+          const tatt = m.knappar.filter(k => !k.traffar);
+          if (tatt.length) throw new Error(`${label}: ett tryck i mitten eller nära kanten träffar inte knappen själv: ${tatt.map(k => `"${k.namn}"`).join(', ')}`);
+          if (!forhistoria) {
+            const klippt = m.knappar.filter(k => k.klippt);
+            if (klippt.length) throw new Error(`${label}: etiketten klipps i knappen: ${klippt.map(k => `"${k.namn}"`).join(', ')}`);
+            const gutter = m.knappar.filter(k => k.left < 15.5 || k.right > m.bredd - 15.5);
+            if (gutter.length) throw new Error(`${label}: raden går utanför tidsradens kanter (16 px in): ${gutter.map(k => `"${k.namn}" ${Math.round(k.left)}–${Math.round(k.right)}`).join(', ')}`);
+          }
+          if (m.sidan > m.bredd + 1) throw new Error(`${label}: sidan scrollar i sidled (${m.sidan} > ${m.bredd})`);
+          if (errs.length) throw new Error(`${label}: sidfel ${errs[0]}`);
+          const smal = Math.min(...m.knappar.map(k => k.w));
+          delar.push(`${label}: ${m.knappar.length} knappar, smalaste ${Math.round(smal)} px`);
+        } finally { await stangSida(tctx); }
+      }
+    }
+    return delar.join('; ');
+  });
+
   // #3500 (del av #3489, #3460): Hjälp i två nivåer och en omgjord Mer-meny. Dator (1280 × 800, mus och tangentbord): tangentbordsraderna syns när
   // de hopfällda raderna är öppna. Mobil (390 × 844 och 400 × 800, pekskärm med isMobile, alltså hover: none och pointer: coarse): inga
   // tangentbordsord syns ens med alla rader öppna, de tre första stegen rymms utan rullning, och "Mer om tidslinjen" är hopfälld och öppnas
