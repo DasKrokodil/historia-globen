@@ -54,6 +54,7 @@ import { createGround } from './controllers/ground.js';
 import { createAddress } from './controllers/address.js';
 import { createJumpBack } from './controllers/jump-back.js';
 import { createRestart } from './controllers/restart.js';
+import { createJustNu } from './ui/justnu.js';
 import { createLinkNotice } from './controllers/link-notice.js';
 import { createPresentation } from './controllers/presentation.js';
 import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView, saveView } from './start-view.js';
@@ -392,6 +393,7 @@ async function start() {
   Object.assign(app, { startFocus, endFocus: focusCtl.endFocus, founding: focusCtl.founding, focusMenu: focusCtl.focusMenu, showFocusFacts, clearFocusNotice: focusCtl.clearNotice });
   // Rutan Hela jorden (#3386): en rad öppnar faktarutan; året står redan rätt
   app.globalBox = createGlobalBox({ onSelect: id => app.select(id, false) });
+  app.justNu = createJustNu(app); // raden Just nu ersätter underrubriken i Fokus (#3466); ritas av omritningen nedan
   const render = createRender(app);
   Object.assign(app, { render, refresh: render.refresh, syncNameScale: render.syncNameScale, storyFor: render.storyFor });
   // Flödesmotorn (#399): bara i provläget ?flodesprov=1, annars null och ingenting skapas (js/controllers/flow.js, docs/flodesmotor.md)

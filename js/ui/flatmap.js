@@ -256,7 +256,7 @@ export class FlatMap {
     // I mobilens platskarta ligger rutan en bit under kartans överkant (css: .flat-region { top }). Den ska ligga minst en teckenstorlek under
     // tidsraden, så kartan flyttas bara ned så mycket som saknas, inte hela rubrikytan (#2720; hela rubrikytan bröt regionvyns ramning, #1713).
     if (this._region && !free && innerWidth <= 760) {
-      const note = document.getElementById('year-segment'), chip = document.getElementById('flat-region');
+      const note = document.querySelector('#just-nu:not([hidden])') ?? document.getElementById('year-segment'), chip = document.getElementById('flat-region'); // raden Just nu ersätter underrubriken i Fokus (#3466)
       if (note && chip && !chip.hidden) top = Math.max(top, Math.ceil(note.getBoundingClientRect().bottom + parseFloat(getComputedStyle(note).fontSize) - (parseFloat(getComputedStyle(chip).top) || 0)));
     }
     const bottom = document.querySelector('.timebar .controls').getBoundingClientRect().top - 8;
