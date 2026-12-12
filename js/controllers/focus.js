@@ -9,7 +9,6 @@ import { formatYear, groupDigits, placesLoadStatus } from '../model.js';
 import { FocusMenu } from '../ui/focusmenu.js';
 import { ThemeMenu } from '../ui/thememenu.js';
 import { ui } from '../i18n.js';
-import { OVERLAY_IDS } from '../surfaces.js';
 import { warStory } from './story.js';
 import { buildWarp } from '../focus-warp.js';
 import { formatYearSpan } from './facts.js';
@@ -261,7 +260,7 @@ export function createFocus(app) {
   /** Escape stänger först det som ligger ovanpå. När temakortet redan är stängt lämnar nästa Escape temat, och likadant resan. */
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !(isSelection() || isRoute())) return;
-    const overlay = OVERLAY_IDS.some(id => { const el = $(id); return el && !el.hidden; });
+    const overlay = app.surfaces.anyOpen() || !$('detail').hidden; // stängregistrets ytor (#3495) och faktarutan
     if (overlay || $('app').classList.contains('panel-open')) return;
     e.preventDefault();
     endFocus();

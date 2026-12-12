@@ -59,7 +59,7 @@ import { createLinkNotice } from './controllers/link-notice.js';
 import { createPresentation } from './controllers/presentation.js';
 import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView, saveView } from './start-view.js';
 import { TeacherGuide } from './ui/teacher.js';
-import { createSurfaces, OVERLAY_IDS } from './surfaces.js';
+import { createSurfaces } from './surfaces.js';
 import { areaAt } from './area-lookup.js';
 
 const $ = id => document.getElementById(id);
@@ -245,6 +245,15 @@ async function start() {
   layers.onChoose = id => {
     saveView(id);
     if ((id ?? views?.defaultView) === views?.defaultView && ff.openForStart()) app.refresh?.();
+  };
+  // Återställ vyn (#3501): startförvalet som vid ett första besök. Som Återställ i Lager, men Visste du?-kortet öppnas som vid starten
+  // (hopfällt i smal skärm), så att läget efteråt är detsamma som när sidan öppnas utan sparat val
+  app.restoreStartPreset = () => {
+    if (!views) return;
+    layers.applyView(views.defaultView ?? 'standard', true);
+    layers.restoreUncontrolled(); // Mina lager (Behåll mina lager, ögonblick) som vid starten; en länk kan ha slagit av dem
+    saveView(null);
+    if (ff.openForStart(true)) app.refresh?.();
   };
   $('ff-start-empires').addEventListener('click', () => { layers.set('areas', true); layers.onChange('areas', true); });
   $('ff-start-layers').addEventListener('click', () => layers.open());
@@ -711,10 +720,11 @@ async function start() {
     const opener = x && { 'layer-menu': 'btn-layers', 'focus-menu': 'btn-focus', 'theme-menu': 'btn-themes', 'tour-menu': 'btn-tour' }[x.closest('.layer-menu')?.id];
     if (opener) $(opener).click();
   });
-  // Escape stänger Platt vy, men först det som ligger ovanpå (menyer, Hjälp, förslagsformuläret, panelen, faktarutan)
+  // Escape stänger Platt vy, men först det som ligger ovanpå: varje yta i stängregistret (menyer, Hjälp, förslagsformuläret, panelen,
+  // popoverna; #3495 ersatte den handskrivna listan, som saknade Språk, Meny, Mer och Turer) och faktarutan, som inte är anmäld
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || flatMap.hidden) return;
-    const open = OVERLAY_IDS.some(id => !$(id).hidden);
+    const open = app.surfaces.anyOpen() || !$('detail').hidden;
     // Escape i turens kort avslutar turen (js/ui/tour.js), inte Platt vy
     if (open || $('app').classList.contains('panel-open') || $('tour-card').contains(document.activeElement)) return;
     flatMap.setOpen(false);
@@ -743,15 +753,29 @@ async function start() {
   const mapOpener = () => !$('flat-view').hidden ? $('flat-canvas') : $('globe-canvas');
   empireAreaPop.onClose = () => { empireAreaPop.hide(); mapOpener().focus({ preventScroll: true }); };
   surfaces.watch('empire-pop', $('empire-pop'), 'popover', () => empireAreaPop.hide(), { opener: mapOpener });
-  // Platskortet (#1865) stänger som krysset (platsen följs kvar) och har egen Escape-lyssnare i panel.js, så det är inte med i det centrala Escape
+  // Religionens och vägens ruta på kartan är popovers som rikets (#3495): de stod förut bara i den handskrivna listan OVERLAY_IDS
+  surfaces.watch('religion-pop', $('religion-pop'), 'popover', () => relLegend.hidePop(), { opener: mapOpener });
+  surfaces.watch('route-pop', $('route-pop'), 'popover', () => routePop.hide(), { opener: mapOpener });
+  // Platskortet (#1865) stänger som krysset (platsen följs kvar) och har egen Escape-lyssnare i panel.js, så det är inte med i det centrala Escape.
+  // En dialog stänger kortet (#3495), utom när den öppnades inifrån kortet (Hjälpens ordförklaringar #2471, Förslag om platsen)
   const placeCardOpen = () => !$('detail').hidden && $('detail').classList.contains('detail-place');
-  surfaces.register('place-card', 'kort', () => { if (placeCardOpen()) app.select(null, false); }, { isOpen: placeCardOpen, central: false });
-  surfaces.register('layers', 'meny', () => layers.close());
-  surfaces.register('focus', 'meny', () => app.focusMenu.close());
+  surfaces.register('place-card', 'kort', (refocus, by) => {
+    if (!placeCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
+    app.select(null, false);
+  }, { isOpen: placeCardOpen, central: false });
+  // Menyerna stängs av det centrala Escape (#3495; förut egna lyssnare i varje meny) och lägger då fokus på sin knapp som förut.
+  // isOpen gör att lägena (Platt vy, Fokus, regionvyn) ser dem genom surfaces.anyOpen().
+  const menu = (id, isOpen, close, button) => surfaces.register(id, 'meny', refocus => {
+    if (!isOpen()) return;
+    close();
+    if (refocus) $(button).focus({ preventScroll: true });
+  }, { isOpen, central: true });
+  menu('layers', () => !$('layer-menu').hidden, () => layers.close(), 'btn-layers');
+  menu('focus', () => !$('focus-menu').hidden, () => app.focusMenu.close(), 'btn-focus');
   surfaces.register('themes', 'meny', () => focusCtl.themeMenu.close(false), { isOpen: () => focusCtl.themeMenu.isOpen, opener: $('btn-themes'), central: true }); // Teman (#3465)
   // Mobilens Meny och datorns Mer stängs när en annan meny öppnas, till exempel språklistan (#1167)
-  surfaces.register('viewmenu', 'meny', () => { if (viewMenu.isOpen) viewMenu.set(false); });
-  surfaces.register('extra', 'meny', () => { if (extraMenu.isOpen) extraMenu.set(false); });
+  menu('viewmenu', () => viewMenu.isOpen, () => viewMenu.set(false), 'more-toggle');
+  menu('extra', () => extraMenu.isOpen, () => extraMenu.set(false), 'btn-more');
   panel.onOpen = () => { surfaces.opened('panel'); app.orientToPanelHighlight(); };
   layers.onOpen = () => surfaces.opened('layers');
   // Under en tur väntar Samtidigt (#1865): knappen är inaktiv så länge klassen touring står på sidan (turen, lektionen och slutkortet)
@@ -876,14 +900,14 @@ async function start() {
   };
   panel.onReport = report;
   routePop.onReport = report;
-  const homeYear = views?.startYear ?? timeline.year; // Börja om (#3415) går hit
+  const homeYear = views?.startYear ?? timeline.year; // Återställ vyn (#3415, #3501) går hit
   timeline.init(takeReturnYear() ?? views?.startYear ?? timeline.year); // året finns kvar efter byte av språk; startåret står i data/vyer.json (#2559)
   // Språkväljaren i översta raden (#1167). Adressen skapas längre ned; beforeReload anropas först vid byte.
   const langPicker = setupLangPicker({
     toggle: $('btn-lang'), menu: $('lang-menu'), getYear: () => timeline.year, getView: () => ({ flat: !flatMap.hidden }),
     beforeReload: () => app.address?.flush(), onOpen: () => surfaces.opened('lang'),
   });
-  surfaces.register('lang', 'meny', () => langPicker.close());
+  menu('lang', () => !$('lang-menu').hidden, () => langPicker.close(), 'btn-lang');
   // Startkameran (#1317): på dator börjar globen på lägsta zoom så att kortets händelser ligger fria från Visste du?-kortet; en delad adress anger själv kameran
   const start = startView({ hash: location.hash, search: location.search, wide: matchMedia(WIDE_QUERY).matches });
   globe.flyTo(start.lat, start.lon, 1600);
@@ -912,7 +936,7 @@ async function start() {
     onTask: () => $('track').focus({ preventScroll: true }),
     fallbackFocus: () => $('btn-more'),
   });
-  createRestart(app, { jumpBack, startYear: homeYear }); // Börja om under Mer (#3415)
+  app.restart = createRestart(app, { jumpBack, startYear: homeYear }); // Återställ vyn i Mer och i raden Just nu, samma funktion (#3501)
   const introButton = $('btn-intro');
   introButton.hidden = !intro.ready;
   introButton.textContent = introData?.labels?.start ? t(introData.labels.start) : introButton.textContent;
@@ -1018,7 +1042,7 @@ async function start() {
   surfaces.watch('sources', $('sources-dialog'), 'dialog', () => sources.hide(), { opener: $('btn-sources') });
   surfaces.watch('intro', $('intro'), 'dialog', refocus => intro.close(refocus !== false), { opener: $('btn-intro') });
   surfaces.watch('quiz', $('quiz'), 'dialog', refocus => quiz.close(refocus !== false), { opener: $('btn-teacher') });
-  surfaces.watch('feedback', $('feedback'), 'dialog', () => feedback.close());
+  surfaces.watch('feedback', $('feedback'), 'dialog', () => feedback.close(), { opener: () => feedback.opener });
   // Månvyn (#1527): Visa på månen i faktarutan öppnar en platt månkarta i en dialog. Knappen finns bara när händelsen har en post i
   // data/rymd.json, som laddas efter starten (loadSpace); kartbilden laddas först när dialogen öppnas. Escape (centralt) och Tillbaka
   // till jorden stänger på samma sätt, och fokus går tillbaka till knappen. Dialogen döljer faktarutan och Samtidigt-kortet medan den är öppen.

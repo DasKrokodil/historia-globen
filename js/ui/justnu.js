@@ -4,9 +4,10 @@
 // de kontroller som redan finns. Raden äger inget tillstånd och har ingen egen åtgärd: varje × och Återställ vyn anropar det som kontrollen
 // redan gör (docs/beslut/2026-12-12-just-nu-rad.md).
 //   × på det man följer      samma som knappen Tillbaka till hela tiden i fokusraden (#focus-exit)
-//   × på vyn i Lager         samma som Återställ i Lager: startvyn (data/vyer.json, defaultView)
+//   × på förvalet i Lager    samma som Återställ i Lager: startförvalet (data/vyer.json, defaultView)
 //   × på kategorierna        samma som Visa alla kategorier i Samtidigt (Panel.setFilters)
-//   Återställ vyn            de tre ovan, i den ordningen; året och kameran står kvar
+//   Återställ vyn            samma som Återställ vyn i Mer: den enda återställningen (js/controllers/restart.js, #3501), som också
+//                            flyttar året (med Tillbaka) och kameran
 // Utan fokus syns underrubriken (#year-segment) som förut och raden är dold. Medan raden syns är underrubriken dold (hidden), men texten sätts
 // som vanligt i js/controllers/render.js, så att allt som läser den fortfarande får samma text.
 import { ui } from '../i18n.js';
@@ -42,11 +43,11 @@ export function createJustNu(app) {
   };
 
   /** Kör en åtgärd och lämnar fokus på en knapp som finns kvar, så att tangentbordet inte hamnar överst på sidan när märket försvinner. */
-  function run(fn, message) {
+  function run(fn, message = null) {
     const buttons = [...root.querySelectorAll('button')];
     const index = buttons.indexOf(document.activeElement);
     fn();
-    say(message, 'justnu', { immediate: true });
+    if (message) say(message, 'justnu', { immediate: true });
     if (index < 0 || root.contains(document.activeElement)) return;
     if (document.activeElement && document.activeElement !== document.body) return; // åtgärden satte själv fokus (till exempel på Sök och följ)
     const left = [...root.querySelectorAll('button')];
@@ -88,15 +89,8 @@ export function createJustNu(app) {
     return li;
   }
 
-  reset.addEventListener('click', () => {
-    run(() => {
-      if (state.focus) actions.focus();
-      const view = currentView();
-      if (view && !view.isDefault) actions.view();
-      const { panel } = app;
-      if (panel.filters.size !== panel.allCategories.size) actions.categories();
-    }, ui('justnu.resetDone'));
-  });
+  // Återställ vyn är samma funktion som i Mer (#3501): beskedet till skärmläsaren och låset i tur och lektion sköts där
+  reset.addEventListener('click', () => run(() => app.restart?.run(reset)));
 
   /**
    * Ritar om raden efter varje omritning (render.js). input: { fine, window, placeMapYear }: tidsfönstret (n år eller, för korta krig, dagar åt

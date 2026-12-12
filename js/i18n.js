@@ -151,7 +151,7 @@ export function takeReturnView() {
 
 /**
  * Språkväljaren (#63, synlig i översta raden sedan #1167): en knapp med en jordglob och språkets kod (SV, EN …)
- * som öppnar en kort lista med språkens egna namn. Ofärdiga översättningar har märket "beta" i listan. Inga
+ * som öppnar en kort lista med språkens egna namn. Ofärdiga översättningar har märket "beta" i listan, som förklaras av en rad under språken (#3499). Inga
  * flaggor: flaggor är länder, inte språk (beslut i #1167).
  * Byte sparar valet, kommer ihåg året och ytan (Glob eller Platt karta, #3410) och laddar om sidan (?lang= tas bort ur adressen, så att det sparade valet
  * gäller). beforeReload() anropas först och ska skriva vyn i adressen (address.flush, #882). onOpen() anropas när
@@ -207,12 +207,21 @@ export function setupLangPicker({ toggle, menu, getYear, getView, beforeReload, 
       beta.className = 'lang-beta';
       beta.textContent = l.beta ?? 'beta';
       b.append(' ', beta);
+      if (hasUi('lang.betaNote')) b.setAttribute('aria-describedby', 'lang-note');
     }
     if (l.id === LANG) b.setAttribute('aria-current', 'true');
     b.addEventListener('click', () => (l.id === LANG ? set(false, true) : choose(l.id)));
     li.append(b);
     return li;
   });
+  // Märket "beta" förklaras i listan (#3499): en rad under språken, på det språk besökaren läser nu. Märket i sig behåller varje språks egen stavning.
+  if (LANGUAGES.some(l => !l.complete) && hasUi('lang.betaNote')) {
+    const note = document.createElement('li');
+    note.id = 'lang-note';
+    note.className = 'lang-note';
+    note.textContent = ui('lang.betaNote');
+    items.push(note);
+  }
   menu.replaceChildren(...items);
   const buttons = () => [...menu.querySelectorAll('button')];
   showBetaNotice(wrap);
@@ -232,9 +241,9 @@ export function setupLangPicker({ toggle, menu, getYear, getView, beforeReload, 
   toggle.addEventListener('click', () => set(!isOpen()));
   document.addEventListener('pointerdown', e => { if (isOpen() && !wrap.contains(e.target)) set(false); });
   wrap.addEventListener('focusout', e => { if (isOpen() && e.relatedTarget && !wrap.contains(e.relatedTarget)) set(false); });
+  // Escape stänger listan centralt (stängregistret i js/main.js, #3495), så att Platt vy inte stängs i samma tryck
   wrap.addEventListener('keydown', e => {
     if (!isOpen()) return;
-    if (e.key === 'Escape') { e.stopPropagation(); set(false, true); return; }
     const list = buttons(), i = list.indexOf(document.activeElement);
     const to = e.key === 'ArrowDown' ? (i + 1) % list.length : e.key === 'ArrowUp' ? (i - 1 + list.length) % list.length
       : e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : -1;
