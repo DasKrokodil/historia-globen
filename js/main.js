@@ -775,7 +775,7 @@ async function start() {
     key: `event:${e.id}`, label: t(e.title), approximate,
     sub: [formatEventTime(e), t(e.place)].filter(Boolean).join(' · '), color: CAT[e.category]?.color ?? 'var(--brass)',
   }));
-  // Väljer man en linje i sökningen (#3462) slås Resor och handelsvägar på, tiden flyttas till linjens början, kameran vrids mot linjens
+  // Väljer man en linje i sökningen (#3462) slås lagret Linjer på, tiden flyttas till linjens början, kameran vrids mot linjens
   // mitt och linjens ruta öppnas mitt i bilden: samma ruta som ett klick på linjen ger. Linjer har inget eget fokus (js/focus/route.js gäller resor).
   const showLine = async id => {
     const route = (routeList ?? await loadRoutes()).find(r => r.id === id);

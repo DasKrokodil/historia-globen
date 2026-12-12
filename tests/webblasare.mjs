@@ -11982,15 +11982,15 @@ async function run(browser, vp) {
       if (await page.locator('#layer-custom').isHidden()) await page.click('#layer-customize');
       await visible('#layer-custom');
       await page.evaluate(() => localStorage.setItem('hg-vy', 'standard')); // ett sparat vyval som återställningen ska ta bort (#2559)
-      await page.getByRole('button', { name: 'Återställ startvyn' }).click();
+      await page.getByRole('button', { name: 'Återställ startförvalet' }).click();
       // Återställ går till startvyn (defaultView i data/vyer.json, Visste du? sedan #2559), inte till förvalet Standard (#1579)
       const startId = await page.evaluate(() => fetch('data/vyer.json').then(response => response.json()).then(doc => doc.defaultView));
       if (startId === 'standard') throw new Error('startvyn är Standard; kontrollen kan då inte skilja dem åt');
       await page.waitForFunction(id => document.querySelector(`#layer-menu [data-view="${id}"]`)?.getAttribute('aria-pressed') === 'true', startId, { timeout: T.step });
-      if ((await page.locator('.layer-action-status').textContent()).trim() !== 'Startvyn är återställd.') {
+      if ((await page.locator('.layer-action-status').textContent()).trim() !== 'Startförvalet är återställt.') {
         throw new Error('statusraden bekräftar inte återställningen');
       }
-      if (await page.evaluate(() => localStorage.getItem('hg-vy')) !== null) throw new Error('Återställ startvyn tog inte bort det sparade vyvalet (#2559)');
+      if (await page.evaluate(() => localStorage.getItem('hg-vy')) !== null) throw new Error('Återställ startförvalet tog inte bort det sparade vyvalet (#2559)');
       const expected = await page.evaluate(id => fetch('data/vyer.json').then(response => response.json()).then(doc => doc.views.find(view => view.id === id).layers), startId);
       const standardStates = await page.locator('#layer-custom input[data-layer]').evaluateAll(inputs =>
         Object.fromEntries(inputs.filter(input => input.closest('[data-group]')?.dataset.group !== 'settings').map(input => [input.dataset.layer, input.checked])));
@@ -12070,7 +12070,7 @@ async function run(browser, vp) {
       await waitShown('spread', false);
       if (await page.locator(layerRow('spread')).getAttribute('aria-describedby')) throw new Error('rutan pekar fortfarande på en dold rad');
       const gone = await expectGroup('spread', 'spridningen år 20 000 f.Kr.');
-      // Resor och handelsvägar i samma grupp saknar data före år 129 f.Kr.; spridningen har data och räknas inte med
+      // Linjer (före #3468: Resor och handelsvägar) i samma grupp saknar data före år 129 f.Kr.; spridningen har data och räknas inte med
       const routesRow = (await coverage('routes').count()) > 0 && await coverage('routes').evaluate(el => !el.hidden);
       if (gone.rows !== (routesRow ? 1 : 0)) throw new Error(`räknaren räknar ${gone.rows} rader (${gone.ids}) när spridningen har data och vägarna ${routesRow ? 'saknar' : 'har'} data: "${gone.text}"`);
       // Riken saknas före sin början
@@ -14158,7 +14158,7 @@ async function run(browser, vp) {
     await hidden('#layer-menu');
     await page.mouse.move(1, 1);
     await shot(`6-platt-vy-${ROUTE_YEAR}`);
-    return `${n} pixlar ändras när Resor och handelsvägar slås på`;
+    return `${n} pixlar ändras när Linjer slås på`;
   });
 
   // Flödesmotorn (#399, beslut 2026-12-11): flödet är av för besökare (ingen flödesbild, ingen hämtning av provdatan). Med provparametern
