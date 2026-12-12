@@ -10,6 +10,8 @@ export class Help {
     Object.assign(this, { root, button, closeBtn: close, events, onHistoryEvent, canShowHistory });
     button.addEventListener('click', () => (root.hidden ? this.open(true) : this.close()));
     close.addEventListener('click', () => this.close());
+    // Det fasta Stäng längst ned i kortet (mobil, #3518): samma stängning som ×
+    for (const foot of root.querySelectorAll('[data-help-foot-close]')) foot.addEventListener('click', () => this.close());
     // Första interaktionen någon annanstans på sidan stänger hjälpen: ett tryck, ett klick, hjulet eller
     // en tangent (utom Tab, så att man kan gå till Stäng med tangentbordet).
     const away = e => {

@@ -1043,6 +1043,13 @@ async function start() {
   surfaces.watch('intro', $('intro'), 'dialog', refocus => intro.close(refocus !== false), { opener: $('btn-intro') });
   surfaces.watch('quiz', $('quiz'), 'dialog', refocus => quiz.close(refocus !== false), { opener: $('btn-teacher') });
   surfaces.watch('feedback', $('feedback'), 'dialog', () => feedback.close(), { opener: () => feedback.opener });
+  // Källor, Kom igång och Lämna förslag märker sin knapp med aria-expanded som de andra dialogknapparna (#3518): sätts när dialogen öppnas
+  // och nollställs när den stängs, oavsett vilken knapp eller länk som öppnade den (Lämna förslag öppnas också från Hjälp och Om projektet)
+  for (const [dialog, button] of [['sources-dialog', 'btn-sources'], ['intro', 'btn-intro'], ['feedback', 'btn-feedback']]) {
+    const sync = () => $(button).setAttribute('aria-expanded', String(!$(dialog).hidden));
+    new MutationObserver(sync).observe($(dialog), { attributes: true, attributeFilter: ['hidden'] });
+    sync();
+  }
   // Månvyn (#1527): Visa på månen i faktarutan öppnar en platt månkarta i en dialog. Knappen finns bara när händelsen har en post i
   // data/rymd.json, som laddas efter starten (loadSpace); kartbilden laddas först när dialogen öppnas. Escape (centralt) och Tillbaka
   // till jorden stänger på samma sätt, och fokus går tillbaka till knappen. Dialogen döljer faktarutan och Samtidigt-kortet medan den är öppen.

@@ -9,10 +9,10 @@ function setup() {
   return { s, log };
 }
 
-test('en öppnad meny stänger den andra menyn och sidopanelen, inte sig själv', () => {
+test('en öppnad meny stänger den andra menyn, popoverna och sidopanelen, inte sig själv (#3518: Lager och Hoppa till år)', () => {
   const { s, log } = setup();
   s.opened('layers');
-  assert.deepEqual(log.sort(), ['focus', 'panel']); // popoverna rörs inte
+  assert.deepEqual(log.sort(), ['focus', 'jump', 'panel', 'range']);
 });
 
 test('en öppnad sidopanel stänger menyerna', () => {
@@ -42,16 +42,16 @@ test('closeAll stänger menyerna, och sidopanelen bara när narrow är sann (#11
   assert.deepEqual(log.sort(), ['focus', 'layers', 'panel']);
 });
 
-test('en öppnad popover stänger den andra popovern men varken menyer eller sidopanel (#1141)', () => {
+test('en öppnad popover stänger den andra popovern och menyerna men inte sidopanelen (#1141, #3518)', () => {
   const { s, log } = setup();
   s.opened('range');
-  assert.deepEqual(log, ['jump']);
+  assert.deepEqual(log.sort(), ['focus', 'jump', 'layers']);
   log.length = 0;
   s.opened('jump');
-  assert.deepEqual(log, ['range']);
+  assert.deepEqual(log.sort(), ['focus', 'layers', 'range']);
   log.length = 0;
   s.closeAll();
-  assert.ok(!log.includes('jump') && !log.includes('range'));
+  assert.ok(!log.includes('jump') && !log.includes('range'), 'closeAll rör inte popoverna');
 });
 
 test('okänd yta eller grupp ger ett fel i stället för att tigas ihjäl', () => {
@@ -84,7 +84,7 @@ test('en öppnad dialog stänger de andra dialogerna men inga andra ytor, och pa
 
 test('Escape stänger det senast öppnade i den första gruppen som har något öppet', () => {
   const { s, log, open, show } = dialogSetup();
-  show('jump'); show('hunt'); show('sources');
+  show('sources'); show('jump'); show('hunt'); // en dialog som öppnas stänger årshoppet (#3518), så dialogen öppnas först
   assert.equal(s.escape(), true);
   assert.deepEqual(log, ['sources'], 'dialogen först');
   assert.equal(s.escape(), true);
@@ -226,4 +226,44 @@ test('anyOpen() utan grupp säger om någon anmäld yta är öppen, och list() v
   assert.deepEqual(s.list().map(m => `${m.id}:${m.group}:${m.open}`), ['lang:meny:true', 'help:dialog:false', 'panel:sidopanel:false', 'route-pop:popover:false', 'utan:meny:null']);
   assert.equal(s.escape(), true, 'en central meny stängs av Escape');
   assert.equal(s.anyOpen(), false);
+});
+
+// Stängregeln del 3 (#3518): Lager och Hoppa till år stänger varandra, och en dialog stänger rullgardinerna
+function oppnaSetup() {
+  const log = [], open = new Set();
+  const s = createSurfaces();
+  const add = (id, group) => s.register(id, group, () => { open.delete(id); log.push(id); }, { isOpen: () => open.has(id), central: true });
+  add('layers', 'meny'); add('extra', 'meny'); add('jump', 'popover'); add('range', 'popover'); add('help', 'dialog'); add('sources', 'dialog'); add('panel', 'sidopanel');
+  const show = id => { open.add(id); s.opened(id); };
+  return { s, log, open, show };
+}
+
+test('Lager och Hoppa till år är aldrig öppna samtidigt, i vilken ordning de än öppnas (#3518)', () => {
+  const { open, show } = oppnaSetup();
+  show('layers');
+  show('jump');
+  assert.deepEqual([...open], ['jump'], 'årshoppet stängde inte Lager');
+  show('layers');
+  assert.deepEqual([...open], ['layers'], 'Lager stängde inte årshoppet');
+  show('range');
+  assert.deepEqual([...open], ['range'], 'intervallformuläret stängde inte Lager');
+});
+
+test('en öppnad dialog stänger öppna rullgardiner (Lager, Mer) och popovers, inte bara andra dialoger (#3518)', () => {
+  const { open, show } = oppnaSetup();
+  for (const dialog of ['help', 'sources']) {
+    open.add('layers'); open.add('extra'); open.add('jump'); // uppe samtidigt (som med skript): dialogen ska stänga alla tre
+    show(dialog);
+    assert.deepEqual([...open], [dialog], `${dialog} lämnade en rullgardin eller popover öppen`);
+    open.clear();
+  }
+});
+
+test('CLOSES: meny och popover stänger varandra och dialog stänger meny och popover; sidopanelen stänger inte popovers (#3518)', async () => {
+  const { CLOSES } = await import('../js/surfaces.js');
+  assert.ok(CLOSES.meny.includes('popover') && CLOSES.popover.includes('meny'));
+  assert.ok(CLOSES.dialog.includes('meny') && CLOSES.dialog.includes('popover'));
+  assert.ok(CLOSES.dialog.includes('dialog') && CLOSES.dialog.includes('sidopanel') && CLOSES.dialog.includes('kort') && CLOSES.dialog.includes('besked'));
+  assert.ok(!CLOSES.sidopanel.includes('popover'), 'oförändrat: Samtidigt stänger inte rutorna på kartan');
+  assert.ok(!CLOSES.dialog.includes('uppdrag'), 'oförändrat: jakten står kvar');
 });
