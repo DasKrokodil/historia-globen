@@ -534,7 +534,7 @@
   "layer.wars": "Zonas de guerra",
   "layer.warsNote": "la zona donde hay una guerra · visible cuando Acontecimientos está activado",
   "layer.routes": "Líneas",
-  "layer.routesNote": "viajes, rutas comerciales, cables, ferrocarriles y la sombra del eclipse · discontinua = ruta incierta",
+  "layer.routesNote": "viajes, rutas comerciales, cables y ferrocarriles · discontinua = ruta incierta",
   "layer.discovery": "Viajes de descubrimiento",
   "layer.discoveryNote": "estilo de mapa antiguo con veleros, monstruos marinos y niebla basada en la evidencia cartográfica",
   "discovery.coverage": "Cobertura de los datos cartográficos actuales de los Viajes de descubrimiento: {percent} %",

@@ -285,7 +285,7 @@
   "layer.wars": "Krigsområden",
   "layer.warsNote": "området där ett krig pågår · syns när Händelser är på",
   "layer.routes": "Linjer",
-  "layer.routesNote": "resor, handelsvägar, kablar, järnvägar och förmörkelsens skugga · streckad = osäker väg",
+  "layer.routesNote": "resor, handelsvägar, kablar och järnvägar · streckad = osäker väg",
   "layer.discovery": "Upptäcktsresor",
   "layer.discoveryNote": "gammal kartstil med segelskepp, havsmonster och dimma från kartunderlaget",
   "discovery.coverage": "Täckning i nuvarande kartunderlag för Upptäcktsresor: {percent} %",

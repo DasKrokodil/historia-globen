@@ -534,7 +534,7 @@
   "layer.wars": "War zones",
   "layer.warsNote": "the area where a war is going on · shown when Events is on",
   "layer.routes": "Lines",
-  "layer.routesNote": "journeys, trade routes, cables, railways and the eclipse shadow · dashed = uncertain route",
+  "layer.routesNote": "journeys, trade routes, cables and railways · dashed = uncertain route",
   "layer.discovery": "Voyages of discovery",
   "layer.discoveryNote": "old map style with sailing ships, sea monsters and fog based on the map evidence",
   "discovery.coverage": "Coverage in the current map data for Voyages of discovery: {percent}%",

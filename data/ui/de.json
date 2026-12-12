@@ -534,7 +534,7 @@
   "layer.wars": "Kriegsgebiete",
   "layer.warsNote": "das Gebiet, in dem ein Krieg stattfindet · sichtbar, wenn Ereignisse an ist",
   "layer.routes": "Linien",
-  "layer.routesNote": "Reisen, Handelswege, Kabel, Eisenbahnen und der Schatten der Finsternis · gestrichelt = unsichere Strecke",
+  "layer.routesNote": "Reisen, Handelswege, Kabel und Eisenbahnen · gestrichelt = unsichere Strecke",
   "layer.discovery": "Entdeckungsreisen",
   "layer.discoveryNote": "alter Kartenstil mit Segelschiffen, Seeungeheuern und Nebel nach dem Kartenuntergrund",
   "discovery.coverage": "Abdeckung in der aktuellen Kartengrundlage der Entdeckungsreisen: {percent} %",

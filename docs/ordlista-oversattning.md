@@ -90,7 +90,7 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Framsteg (vy och tagg, #555; förklaringsraden #1379 skriver samma ord, de: *Fortschritt*) | Progress | Progreso | Progrès |
 | Upptäcktsresor (vy och lager; inte kategorin) | Voyages of discovery | Viajes de descubrimiento | Grandes découvertes |
 | Förval (de åtta knapparna överst i Lager, #3468; inte *Vy*) | Presets (de: *Voreinstellungen*) | Preajustes | Préréglages |
-| Linjer (lagret `routes`: resor, handelsvägar, kablar, järnvägar, förmörkelsens skugga, #3468; samma ord som fliken Linjer i sökningen) | Lines | Líneas | Lignes |
+| Linjer (lagret `routes`: resor, handelsvägar, kablar, järnvägar, #3468; samma ord som fliken Linjer i sökningen) | Lines | Líneas | Lignes |
 | Linjer och resor (förvalet `resor`, #3468) | Lines and journeys | Líneas y viajes | Lignes et voyages |
 | Vy (gruppen Glob / Platt karta, bara den; #3468) | View (de: *Ansicht*) | Vista | Vue |
 | Föregående stopp / Nästa stopp (resa, #1380) | Previous stop / Next stop (de: *Vorherige Station* / *Nächste Station*) | Parada anterior / Parada siguiente | Étape précédente / Étape suivante |
