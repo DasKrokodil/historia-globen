@@ -136,6 +136,12 @@
     <p id="year-segment" class="segment-note"></p>
     <!-- Förklaringen av tidsfönstret för skärmläsare (#1191): tonade markörer är nära i tid, inte samtida -->
     <span id="year-window-note" class="sr-only"></span>
+    <!-- "Just nu"-raden (#3466): ersätter underrubriken ovan medan man följer något (js/ui/justnu.js); märkena och knapparna byggs där -->
+    <div id="just-nu" class="just-nu" role="group" aria-labelledby="just-nu-title" hidden>
+      <span id="just-nu-title" class="just-nu-title" data-i18n="justnu.title">Just nu</span>
+      <ul id="just-nu-list" class="just-nu-list" role="list"></ul>
+      <button id="just-nu-reset" class="just-nu-reset" type="button"></button>
+    </div>
     <div id="jump-back" class="jump-back" role="status" hidden>
       <span id="jump-back-text"></span><span aria-hidden="true">·</span>
       <button id="jump-back-button" class="link-btn" type="button" data-i18n="jumpBack.back">Tillbaka</button>
