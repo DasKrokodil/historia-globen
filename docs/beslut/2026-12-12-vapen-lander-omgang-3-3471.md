@@ -3,9 +3,9 @@
 **Datum:** 2026-12-12. Sista omgången efter [omgång 1](2026-12-12-vapen-lander-omgang-1-3471.md) och [omgång 2](2026-12-12-vapen-lander-omgang-2-3471.md), med samma metod och samma hämtade underlag (`inkommande/vapen-lander`). DasKrokodil bad om att resterande länder skulle läggas i samma pull request som omgång 2.
 
 ## Vad som gjordes
-Vapnet eller emblemet för 75 länder lades in på samma sätt som tidigare (`emblems`, `img/flags/<id>-arms.svg`, källpost `commons-vapen-<id>`, `data/licenses.json`, `THIRD-PARTY-NOTICES.md`). Alla filsidor lästes som wikitext på Commons 2026-12-12 och bedömdes en och en. SVG:erna kontrollerades efter skript, händelseattribut, externa länkar, inbäddade bilder och `<!ENTITY>`; inget hittades. Filer utan `viewBox` fick ett (bredd och höjd är oförändrade). Alla 75 filer ritas i webbläsaren, och ett stickprov (Iran, Malaysia, Kazakstan, Chile, Palestina, Ryssland, Monaco, Afghanistan) kontrollerades på dator och i 400 px bredd: bilderna laddas, inga konsolfel, ingen sidledes scroll. Afghanistan har egen bildtext ("Vapen som talibanstyret använder"), eftersom landets flagga redan har den formuleringen.
+Vapnet eller emblemet för 76 länder lades in på samma sätt som tidigare (`emblems`, `img/flags/<id>-arms.svg`, källpost `commons-vapen-<id>`, `data/licenses.json`, `THIRD-PARTY-NOTICES.md`). Alla filsidor lästes som wikitext på Commons 2026-12-12 och bedömdes en och en. SVG:erna kontrollerades efter skript, händelseattribut, externa länkar, inbäddade bilder och `<!ENTITY>`; inget hittades. Filer utan `viewBox` fick ett (bredd och höjd är oförändrade). Alla 75 filer ritas i webbläsaren, och ett stickprov (Iran, Malaysia, Kazakstan, Chile, Palestina, Ryssland, Monaco, Afghanistan) kontrollerades på dator och i 400 px bredd: bilderna laddas, inga konsolfel, ingen sidledes scroll. Afghanistan har egen bildtext ("Vapen som talibanstyret använder"), eftersom landets flagga redan har den formuleringen.
 
-Licensregeln är den från #3471: CC0, public domain, CC BY eller CC BY-SA, utan raderingsbegäran, utan uttrycklig begränsning som gäller oss och utan skript eller inbäddat innehåll i SVG:en. Filer över 1 MB läggs inte in (beslut av DasKrokodil, se omgång 2).
+Licensregeln är den från #3471: CC0, public domain, CC BY eller CC BY-SA, utan raderingsbegäran, utan uttrycklig begränsning som gäller oss och utan skript eller inbäddat innehåll i SVG:en. Filer över 1 MB läggs inte in (beslut av DasKrokodil, se omgång 2). DasKrokodil svarade 2026-12-12 att 1 MB är 1 048 576 byte, och därför lades Jamaica (1 009 kB) in.
 
 | Land | Upphovsperson | Licens enligt filsidan |
 |---|---|---|
@@ -44,6 +44,7 @@ Licensregeln är den från #3471: CC0, public domain, CC BY eller CC BY-SA, utan
 | Kazakstan | Kazakstans regering; SVG: Bingread | Public domain (PD-KZ-exempt) |
 | Kirgizistan | A. Abdraev och S. Dubanaev (1994); standardiserad version: Nurbek Nasyr | Public domain (PD-KG-exempt) |
 | Kongo-Kinshasa | SVG-image-maker | CC BY-SA 4.0 |
+| Jamaica | William Sancroft (enligt filsidan) | Public domain (PD-UKGov, PD-US-not renewed) |
 | Kuba | Miguel Teurbe Tolón (1849) | Public domain (PD-Cuba, PD-old) |
 | Libanon | Zscout370 | CC BY-SA 2.5 eller GFDL |
 | Liberia | FXXX | Public domain (PD-self) |
@@ -92,7 +93,6 @@ Licensregeln är den från #3471: CC0, public domain, CC BY eller CC BY-SA, utan
 - **Libyen:** filen är sigillet för enhetsregeringen (Government of National Unity), inte landets statsemblem.
 - **Bahamas:** licensen `PD-old` är orimlig för ett vapen från 1964 med känd SVG-upphovsperson.
 - **Dominika och Nicaragua:** bara mallen `Attribution` finns (för Dominika utan namngiven upphovsperson); villkoren är för oklara.
-- **Jamaica:** 1 009 kB, alltså strax över 1 MB räknat i 1 000-tal. Läggs in om DasKrokodil räknar 1 MB som 1 048 576 byte.
 - **Utelämnade i tidigare omgångar:** Togo, Oman, Indonesien, Zimbabwe, Tanzania, Maldiverna och de sju filerna över 1 MB (Elfenbenskusten, São Tomé och Príncipe, Venezuela, Saint Lucia, Bhutan, Myanmar, Nordkorea). Sverige och Danmark har inget riksvapen på kortet av rättsliga skäl (beslut 2026-11-14).
 
 ## Osäkerhet att känna till

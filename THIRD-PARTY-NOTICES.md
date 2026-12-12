@@ -186,6 +186,7 @@ Platskortens flaggor och vapen (`emblems` i `data/platser.json`, filerna i `img/
 | `sudan-arms.svg` | Sudans statsemblem | Thommy | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [filsidan](https://commons.wikimedia.org/wiki/File:Emblem_of_Sudan.svg); märkt insignia. Ändring: `viewBox` tillagd så att bilden skalas |
 | `swaziland-arms.svg` | Swazilands riksvapen | RoyFocker 12 | Public domain (PD-self), [filsidan](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Eswatini.svg); märkt insignia. Ingen ändring |
 | `palestina-arms.svg` | Palestinas riksvapen | Colohisto | Public domain (PD-State of Palestine), [filsidan](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Palestine.svg); märkt insignia. Ändring: `viewBox` tillagd så att bilden skalas |
+| `jamaica-arms.svg` | Jamaicas riksvapen | William Sancroft (enligt filsidan) | Public domain (PD-UKGov, PD-US-not renewed), [filsidan](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Jamaica.svg); märkt insignia. Ändring: `viewBox` tillagd så att bilden skalas |
 
 ## Bilder
 

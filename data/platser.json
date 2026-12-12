@@ -611843,6 +611843,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-jamaica"
+    },
+    {
+     "kind": "arms",
+     "file": "jamaica-arms",
+     "caption": {
+      "sv": "Jamaicas riksvapen",
+      "en": "Coat of arms of Jamaica",
+      "de": "Wappen Jamaikas",
+      "es": "Escudo de Jamaica",
+      "fr": "Armoiries de la Jamaïque"
+     },
+     "credit": "William Sancroft (enligt filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-UKGov, PD-US-not renewed)",
+     "source": "commons-vapen-jamaica"
     }
    ],
    "capitals": [
