@@ -4259,10 +4259,10 @@ async function run(browser, vp) {
 
   // #3463 (del av #3460, etapp 1): händelsens kort och linjens ruta länkar till varandra via route.event, den valda linjen visar sitt namn
   // vid mitten på globen och i Platt vy, rutan slutar ovanför fokusraden (och täcker aldrig namnet), och i smal skärm riktas kameran mot
-  // linjens mitt. Temat Himlen år 1919: händelsen eddingtons-formorkelse-pa-principe och linjen solformorkelsen-1919-mittlinje.
+  // linjens mitt. Temat Transport och kommunikation år 1858: händelsen atlantkabeln-1858 och linjen atlantkabeln-1858-linje (skuggbandet 1919 är sedan #3461 en yta på händelsen, inte en linje).
   await check('händelse och linje länkar till varandra: Visa linjen på kartan, linjens namn och rutan ovanför fokusraden (#3463)', async () => {
-    const EVENT = 'eddingtons-formorkelse-pa-principe', LINE = 'solformorkelsen-1919-mittlinje';
-    const routeFiles = JSON.parse(fs.readFileSync(new URL('../data/routes/himlen.json', import.meta.url), 'utf8')).routes;
+    const EVENT = 'atlantkabeln-1858', LINE = 'atlantkabeln-1858-linje';
+    const routeFiles = JSON.parse(fs.readFileSync(new URL('../data/routes/transport.json', import.meta.url), 'utf8')).routes;
     // Alla händelser som har en linje (route.event), så att kontrollen kan välja en annan händelse i listan som saknar den
     const LINKED = JSON.parse(fs.readFileSync(new URL('../data/routes/index.json', import.meta.url), 'utf8')).files
       .flatMap(f => JSON.parse(fs.readFileSync(new URL(`../${f.includes('/') ? f : `data/routes/${f}`}`, import.meta.url), 'utf8')).routes.map(r => r.event)).filter(Boolean);
@@ -4277,7 +4277,7 @@ async function run(browser, vp) {
         await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
         await lp.route(u => isFont(u.href), r => r.abort());
       }
-      await lp.goto(`${BASE}?ny=3463#y=1919&f=theme:himlen`);
+      await lp.goto(`${BASE}?ny=3463#y=1858&f=theme:transport-kommunikation`);
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await lp.waitForFunction(id => document.querySelector(`#event-list [data-id="${id}"]`), EVENT, { timeout: T.step });
       const openEvent = async id => {
@@ -4303,7 +4303,7 @@ async function run(browser, vp) {
         if (await lp.locator('#detail [data-show-route]').count()) throw new Error(`${name}: en händelse utan linje har knappen Visa linjen på kartan`);
         await openEvent(EVENT);
         const btn = lp.locator('#detail [data-show-route]');
-        if (await btn.count() !== 1) throw new Error(`${name}: Eddingtons kort saknar knappen Visa linjen på kartan`);
+        if (await btn.count() !== 1) throw new Error(`${name}: kortet saknar knappen Visa linjen på kartan`);
         const text = (await btn.textContent()).trim();
         if (text !== 'Visa linjen på kartan') throw new Error(`${name}: knappens text är "${text}"`);
         if (!(await btn.getAttribute('aria-label')).includes(lineTitle)) throw new Error(`${name}: knappens namn nämner inte linjen`);
@@ -4382,7 +4382,7 @@ async function run(browser, vp) {
         const mainSrc = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
         if (!mainSrc.includes(marker)) throw new Error('main.js skapar inte routePop på den väntade raden; uppdatera kontrollen');
         await bp.route(/\/js\/main\.js(\?.*)?$/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: mainSrc.replace(marker, `${marker} window.__routePop = routePop; window.__routes = routes;`) }));
-        await bp.goto(`${BASE}?ny=3463b#y=1919&f=theme:himlen`);
+        await bp.goto(`${BASE}?ny=3463b#y=1858&f=theme:transport-kommunikation`);
         await bp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await bp.waitForFunction(id => window.__routes?.active.some(a => a.route.id === id), LINE, { timeout: T.step });
         await bp.evaluate(id => {
