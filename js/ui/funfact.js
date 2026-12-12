@@ -446,7 +446,9 @@ export class FunFacts {
     const rv = REVIEW[f.review] ?? REVIEW.draft;
     this.review.className = `review-badge ${rv.cls}`;
     const subject = story ? (f.vanished ? 'Landet' : f.area ? 'Området' : 'Riket') : f.kind === 'war' ? 'Kriget' : 'Fun facten';
-    this.review.textContent = reviewLabel(f.review, subject);
+    // På Visste du?-kortet är kortet själv det statusen gäller: "Källkontrollerad" räcker, utan "Fun facten:" framför (#3499). Vad den gäller står i förklaringen (title).
+    // Kriget, Riket och Landet behåller sitt ämne, eftersom kortet där också rymmer händelser som har egen status.
+    this.review.textContent = subject === 'Fun facten' ? rv.label : reviewLabel(f.review, subject);
     this.review.title = REVIEW_SUBJECT_HELP[subject] ?? ui(`review.subjectHelp.${subject}`); // Området (#1300) har ingen post i model.js
     this.pager.textContent = this.active.length > 1 ? ui('ff.pager', { n: this.index + 1, total: this.active.length }) : '';
     this.next.hidden = this.active.length < 2;

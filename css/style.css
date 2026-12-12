@@ -975,9 +975,9 @@ body {
 .ff-pager { white-space: nowrap; } /* "1 av 4" delas aldrig (#1859) */
 .ff-kind { color: #22190c; }
 .ff-sep { opacity: .6; }
-.ff-min {
-  width: 26px; height: 26px; margin: -6px -6px -6px 0; border-radius: 50%;
-  font: 500 16px/1 var(--f-body); color: #7a5a1f;
+.ff-min { /* knappen heter Dölj (#3499): en rund knapp med bara "–" sa inte vad den gjorde */
+  min-width: 26px; height: 26px; padding: 0 10px; margin: -6px -6px -6px 0; border-radius: 999px; white-space: nowrap;
+  font: 500 12px/1 var(--f-body); color: #7a5a1f;
   background: rgba(34,25,12,.07); border: 1px solid rgba(34,25,12,.18);
   cursor: pointer;
 }
@@ -2967,6 +2967,9 @@ details.used-by summary:hover { color: var(--parchment); }
 @media (max-width: 760px) {
   /* Språkknappen sitter till vänster i mobil: upplysningen läggs över hela bredden i stället (#1308) */
   .lang-notice { position: fixed; top: 56px; left: 16px; right: 16px; width: auto; }
+  /* Listan hänger inte vid knappens högerkant: knappen ligger olika långt åt vänster på olika språk, och på spanska och franska hamnade listan 26–35 px utanför
+     skärmen i 400 px (#3504). Den läggs vid vänsterkanten som upplysningen ovan. */
+  .lang-menu { position: fixed; top: 56px; left: 16px; right: auto; }
 }
 .lang-item {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 40px; padding: 6px 10px;
@@ -2978,6 +2981,10 @@ details.used-by summary:hover { color: var(--parchment); }
 .lang-beta {
   flex: none; padding: 2px 6px; border: 1px solid var(--line); border-radius: 999px;
   font: 500 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment-dim);
+}
+.lang-note { /* förklaringen av "beta" under språken (#3499); width 0 + min-width 100% gör att texten bryts vid listans bredd i stället för att göra listan bredare */
+  box-sizing: border-box; width: 0; min-width: 100%; margin: 2px 0 0; padding: 8px 6px 2px; border-top: 1px solid var(--line);
+  font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim);
 }
 .help-lang { margin: 6px 0 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
