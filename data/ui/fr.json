@@ -660,6 +660,8 @@
   "detail.empiresInWar": "Empires dans la guerre",
   "detail.showPlace": "Montrer sur le globe",
   "detail.showPlaceLabel": "{place} : montrer sur le globe",
+  "detail.showRoute": "Montrer la ligne sur la carte",
+  "detail.showRouteLabel": "Montrer la ligne sur la carte : {title}",
   "detail.partOf": "Fait partie de :",
   "detail.fromYear": "De {when} · vous êtes maintenant à {now}",
   "detail.turningPoint.title": "Tournant selon la source",
