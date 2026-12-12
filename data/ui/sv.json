@@ -1056,7 +1056,7 @@
   "common.loading": "Laddar globen…",
   "common.opensNewTab": "(öppnas i en ny flik)",
   "route.kind.voyage": "Resa",
-  "route.kind.trade": "Handelsväg",
+  "route.kind.trade": "Väg eller linje",
   "route.approx": "cirka ",
   "route.leg": "Etapp",
   "route.uncertain": "osäker väg (streckad)",

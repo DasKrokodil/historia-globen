@@ -1213,7 +1213,7 @@
   "teacher.shareText": "El alumnado recibe la lección mediante el enlace de la hoja del profesorado o con Compartir, en Más: si comparte en mitad de la lección, empezarán en el mismo paso. La barra superior tiene Salir de la lección: entonces termina la lección y el sitio vuelve a ser el habitual, en el mismo año.",
   "common.opensNewTab": "(se abre en una pestaña nueva)",
   "route.kind.voyage": "Viaje",
-  "route.kind.trade": "Ruta comercial",
+  "route.kind.trade": "Ruta o línea",
   "route.approx": "hacia ",
   "route.leg": "Tramo",
   "route.uncertain": "ruta incierta (discontinua)",

@@ -139,6 +139,7 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | andra världskriget | Segunda Guerra Mundial | Seconde Guerre mondiale |
 | istiden | Edad de Hielo / era glacial | ère glaciaire |
 | handelsväg | ruta comercial | route commerciale |
+| Väg eller linje (etikett för linjetypen trade i linjerutan, #3449) | Ruta o línea | Route ou ligne |
 | Sidenvägen | Ruta de la Seda | route de la soie |
 | pyramiderna | las pirámides | les pyramides |
 | mammutar | mamuts | mammouths |

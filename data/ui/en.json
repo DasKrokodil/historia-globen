@@ -1213,7 +1213,7 @@
   "teacher.shareText": "Students get the lesson through the link on the teacher sheet, or through Share under More: if you share in the middle of a lesson, they start at the same step. The bar at the top has Leave the lesson: the lesson then ends and the site becomes the ordinary one, at the same year.",
   "common.opensNewTab": "(opens in a new tab)",
   "route.kind.voyage": "Voyage",
-  "route.kind.trade": "Trade route",
+  "route.kind.trade": "Route or line",
   "route.approx": "about ",
   "route.leg": "Leg",
   "route.uncertain": "uncertain route (dashed)",
