@@ -37,6 +37,7 @@ test('raden har märken i ordningen läge, vy, tidsfönster, kategorier och en �
   assert.equal(model.chips[2].text, 'Visar 83 år före och efter');
   assert.equal(model.chips[3].text, 'Alla kategorier');
   assert.equal(model.reset.text, 'Återställ vyn');
+  assert.equal(model.reset.text, textFor('sv').ui('restart.button'), 'samma knapptext som Återställ vyn i Mer (#3501)');
 });
 
 test('bara märken med en egen kontroll har ×: det man följer alltid, vyn och kategorierna bara när de avviker', () => {
@@ -121,4 +122,24 @@ test('åtgärderna är de befintliga kontrollernas egna', () => {
   assert.match(justnu, /layers\.applyView\(layers\.views\.defaultView \?\? 'standard', true\);\s*layers\.onChoose\(null\);/, 'vyn återgår som Återställ i Lager');
   assert.match(panel, /this\.setFilters\(this\.allCategories\);/);
   assert.match(justnu, /app\.panel\.setFilters\(app\.panel\.allCategories\)/, 'kategorierna återgår som Visa alla kategorier');
+});
+
+// En enda återställning (#3501, beslut D4): Återställ vyn i raden Just nu och i Mer är samma funktion (js/controllers/restart.js), och
+// menyn har ingen annan återställning kvar (Börja om är borta som namn).
+test('Återställ vyn i Just nu och i Mer är samma funktion', () => {
+  const justnu = read('js/ui/justnu.js'), restart = read('js/controllers/restart.js'), main = read('js/main.js'), index = read('index.html');
+  assert.match(justnu, /reset\.addEventListener\('click', \(\) => run\(\(\) => app\.restart\?\.run\(reset\)\)\)/, 'knappen i raden anropar app.restart.run');
+  assert.match(restart, /button\.addEventListener\('click', \(\) => run\(button\)\)/, 'knappen i Mer anropar samma run');
+  assert.match(main, /app\.restart = createRestart\(/);
+  const more = index.slice(index.indexOf('id="extra-menu"'), index.indexOf('id="btn-support"'));
+  assert.equal((more.match(/id="btn-restart"/g) ?? []).length, 1, 'en återställning i Mer');
+  assert.ok(!/Börja om</.test(more), 'Börja om finns inte kvar som knapp i Mer');
+  for (const step of ['app.range?.close()', 'app.endFocus(false)', 'app.restoreStartPreset', 'panel.setFilters(panel.allCategories)', 'timeline.resetSpeed()', 'timeline.year = startYear', 'app.select(null)', 'surfaces.closeAll()', 'globe.flyTo(start.lat']) {
+    assert.ok(restart.includes(step), `återställningen saknar ${step}`);
+  }
+  for (const lang of LANGS) {
+    const d = JSON.parse(read(`data/ui/${lang}.json`));
+    for (const key of ['restart.button', 'restart.title', 'restart.locked', 'restart.done']) assert.ok(typeof d[key] === 'string' && d[key].trim(), `${lang}: ${key} saknas`);
+    assert.equal(d['justnu.reset'], undefined, `${lang}: justnu.reset ersätts av restart.button`);
+  }
 });

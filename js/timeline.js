@@ -383,6 +383,13 @@ export class Timeline extends EventTarget {
     band.classList.toggle('clip-end', range.to > sc.to);
   }
 
+  /** Farten som vid ett första besök (Återställ vyn, #3501): standardfarten, och det sparade valet tas bort. */
+  resetSpeed() {
+    this.speed = this.scale.defaultSpeed;
+    try { localStorage.removeItem('hg-speed-ars'); } catch { /* utan lagring */ }
+    this._labelSpeed();
+  }
+
   /** Fokusläge: zooma in tidslinjen på ett spann, eller null för hela tiden. */
   setFocus(range) {
     this.pause();

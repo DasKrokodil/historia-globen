@@ -64,7 +64,7 @@ export function justNuModel({ focus, view = null, window, categories }, text) {
     title: ignoredKey ? text.ui(ignoredKey) : '',
     remove: all ? null : { action: 'categories', label: text.ui('justnu.removeCategories', { what: categoriesText }) },
   });
-  return { chips, reset: { text: text.ui('justnu.reset'), title: text.ui('justnu.resetTitle') } };
+  return { chips, reset: { text: text.ui('restart.button'), title: text.ui('restart.title') } }; // samma knapptext som i Mer (#3501)
 }
 
 /** Tidsfönstret i klartext: "Visar 83 år före och efter", med förklaringen som titel och som dold text för skärmläsare. */

@@ -76,6 +76,7 @@ export class LayerMenu {
         this.onChange(input.dataset.layer, input.checked);
       });
     }
+    this.initial = { ...this.on }; // lagren som menyn börjar med, före startförvalet: Återställ vyn (#3501) ställer tillbaka Mina lager hit
     this.buildViews(views);
     // Vad uppspelningen ska pausa vid (#114). Valen sparas till nästa besök.
     this.pause = {};
@@ -139,6 +140,16 @@ export class LayerMenu {
       if (gap || off) input.setAttribute('aria-describedby', line.id); else input.removeAttribute('aria-describedby');
     }
     this.syncGroups();
+  }
+
+  /** Lagren som förvalen inte styr (Mina lager) som när sidan öppnades (Återställ vyn, #3501); onChange anropas för varje lager som ändras. */
+  restoreUncontrolled() {
+    const controlled = new Set(this.views?.controlled ?? []);
+    for (const [name, on] of Object.entries(this.initial)) {
+      if (controlled.has(name) || !!this.on[name] === on) continue;
+      this.set(name, on);
+      this.onChange(name, on);
+    }
   }
 
   /** Sätter ett lager av eller på utifrån, till exempel "keep" från teckenförklaringen (#235). */

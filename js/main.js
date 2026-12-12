@@ -246,6 +246,15 @@ async function start() {
     saveView(id);
     if ((id ?? views?.defaultView) === views?.defaultView && ff.openForStart()) app.refresh?.();
   };
+  // Återställ vyn (#3501): startförvalet som vid ett första besök. Som Återställ i Lager, men Visste du?-kortet öppnas som vid starten
+  // (hopfällt i smal skärm), så att läget efteråt är detsamma som när sidan öppnas utan sparat val
+  app.restoreStartPreset = () => {
+    if (!views) return;
+    layers.applyView(views.defaultView ?? 'standard', true);
+    layers.restoreUncontrolled(); // Mina lager (Behåll mina lager, ögonblick) som vid starten; en länk kan ha slagit av dem
+    saveView(null);
+    if (ff.openForStart(true)) app.refresh?.();
+  };
   $('ff-start-empires').addEventListener('click', () => { layers.set('areas', true); layers.onChange('areas', true); });
   $('ff-start-layers').addEventListener('click', () => layers.open());
   // Raden "Översikt: ett urval … Visa alla" (#1139) gör samma sak som Standard i Lager: alla händelser, samma lager
@@ -869,7 +878,7 @@ async function start() {
   };
   panel.onReport = report;
   routePop.onReport = report;
-  const homeYear = views?.startYear ?? timeline.year; // Börja om (#3415) går hit
+  const homeYear = views?.startYear ?? timeline.year; // Återställ vyn (#3415, #3501) går hit
   timeline.init(takeReturnYear() ?? views?.startYear ?? timeline.year); // året finns kvar efter byte av språk; startåret står i data/vyer.json (#2559)
   // Språkväljaren i översta raden (#1167). Adressen skapas längre ned; beforeReload anropas först vid byte.
   const langPicker = setupLangPicker({
@@ -905,7 +914,7 @@ async function start() {
     onTask: () => $('track').focus({ preventScroll: true }),
     fallbackFocus: () => $('btn-more'),
   });
-  createRestart(app, { jumpBack, startYear: homeYear }); // Börja om under Mer (#3415)
+  app.restart = createRestart(app, { jumpBack, startYear: homeYear }); // Återställ vyn i Mer och i raden Just nu, samma funktion (#3501)
   const introButton = $('btn-intro');
   introButton.hidden = !intro.ready;
   introButton.textContent = introData?.labels?.start ? t(introData.labels.start) : introButton.textContent;
