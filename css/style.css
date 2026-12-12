@@ -3687,8 +3687,10 @@ span.theme-event:hover { background: none; outline: none; }
     bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
     max-height: calc(100dvh - var(--tour-top) - 8px - env(safe-area-inset-bottom, 0px));
   }
-  /* Det som arket täcker går inte heller att nå med Tab eller skärmläsare medan arket är helt (WCAG 2.4.11); layouten ändras inte */
-  .app.app.app:not(.touring):has(#detail[data-sheet="full"]:not([hidden])) :is(.timebar, #focus-bar, #pause-note, .religion-legend) { visibility: hidden; }
+  /* Det som arket täcker går inte heller att nå med Tab eller skärmläsare medan arket är helt (WCAG 2.4.11); layouten ändras inte.
+     "Just nu"-raden (#3466) ligger i menyraden (y 54–90 vid 640 × 360) och arket börjar vid y 60, så arket täckte dess × och Återställ vyn (#3526).
+     I läget halvt och litet ligger arket nedanför raden och den går att nå som förut; raden är tillbaka när arket fälls ihop. */
+  .app.app.app:not(.touring):has(#detail[data-sheet="full"]:not([hidden])) :is(.timebar, #focus-bar, #pause-note, .religion-legend, .just-nu) { visibility: hidden; }
 }
 
 /* ---------- Låg yta: knappen i platskortet direkt under rubriken (#1693) ----------
