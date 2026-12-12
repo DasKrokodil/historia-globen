@@ -318,6 +318,7 @@ body {
 .range-actions { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
 .range-actions .jump-go { min-height: 38px; }
 .range-pop { box-sizing: border-box; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); overflow-y: auto; overscroll-behavior: contain; } /* epokknapparna gör formuläret högt: det rullar i stället för att gå utanför skärmen */
+.range-pop .range-x { z-index: 1; } /* krysset står fast överst när formuläret rullar (#3495); .panel-x ger sticky och float */
 .range-presets { margin-top: 8px; }
 .range-preset-group { margin-bottom: 10px; }
 .range-preset-head { margin: 0; font: 500 12px/1.3 var(--f-mono); color: var(--brass-light); }
@@ -984,9 +985,9 @@ body {
 .ff-pager { white-space: nowrap; } /* "1 av 4" delas aldrig (#1859) */
 .ff-kind { color: #22190c; }
 .ff-sep { opacity: .6; }
-.ff-min {
-  width: 26px; height: 26px; margin: -6px -6px -6px 0; border-radius: 50%;
-  font: 500 16px/1 var(--f-body); color: #7a5a1f;
+.ff-min { /* knappen heter Dölj (#3499): en rund knapp med bara "–" sa inte vad den gjorde */
+  min-width: 26px; height: 26px; padding: 0 10px; margin: -6px -6px -6px 0; border-radius: 999px; white-space: nowrap;
+  font: 500 12px/1 var(--f-body); color: #7a5a1f;
   background: rgba(34,25,12,.07); border: 1px solid rgba(34,25,12,.18);
   cursor: pointer;
 }
@@ -1157,6 +1158,12 @@ body {
 .help-marks ul { list-style: none; margin: 4px 0 0; padding: 0; max-height: min(48vh, 360px); overflow-y: auto; }
 .help-marks li { display: flex; align-items: center; gap: 6px; padding: 4px 0; font: 400 12.5px/1.35 var(--f-body); color: var(--parchment-dim); }
 .help-marks li span { flex: 1; min-width: 0; }
+/* Hjälp i två nivåer (#3500): de hopfällda raderna "Läs om en plats" och "Mer om tidslinjen" har löpande text under rubriken. Tangentbordsraderna
+   (.help-kbd) göms om inte besökaren har mus och tangentbord: på pekskärm (hover: none eller pointer: coarse) syns inga tangentbordsord. */
+.help-more { margin: 4px 0 2px; font: 400 12.5px/1.4 var(--f-body); color: var(--parchment-dim); }
+.help-more b { display: block; font: 600 13px/1.3 var(--f-body); color: var(--parchment); }
+.help-kbd { display: none; }
+@media (hover: hover) and (pointer: fine) { .help-kbd { display: inline; } }
 /* Frivilligt stöd via Ko-fi: en vanlig länk sist i hjälpen, ingen widget */
 .help-support { margin: 8px 0 0; border-top: 1px solid var(--line); padding-top: 8px; font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim); }
 .help-support a { display: block; width: fit-content; margin-top: 4px; padding: 2px 0; font: 600 13px/1.4 var(--f-body); color: var(--brass); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--brass) 45%, transparent); }
@@ -2994,6 +3001,9 @@ details.used-by summary:hover { color: var(--parchment); }
 @media (max-width: 760px) {
   /* Språkknappen sitter till vänster i mobil: upplysningen läggs över hela bredden i stället (#1308) */
   .lang-notice { position: fixed; top: 56px; left: 16px; right: 16px; width: auto; }
+  /* Listan hänger inte vid knappens högerkant: knappen ligger olika långt åt vänster på olika språk, och på spanska och franska hamnade listan 26–35 px utanför
+     skärmen i 400 px (#3504). Den läggs vid vänsterkanten som upplysningen ovan. */
+  .lang-menu { position: fixed; top: 56px; left: 16px; right: auto; }
 }
 .lang-item {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 40px; padding: 6px 10px;
@@ -3005,6 +3015,10 @@ details.used-by summary:hover { color: var(--parchment); }
 .lang-beta {
   flex: none; padding: 2px 6px; border: 1px solid var(--line); border-radius: 999px;
   font: 500 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment-dim);
+}
+.lang-note { /* förklaringen av "beta" under språken (#3499); width 0 + min-width 100% gör att texten bryts vid listans bredd i stället för att göra listan bredare */
+  box-sizing: border-box; width: 0; min-width: 100%; margin: 2px 0 0; padding: 8px 6px 2px; border-top: 1px solid var(--line);
+  font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim);
 }
 .help-lang { margin: 6px 0 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -3111,6 +3125,8 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Mer i grupper (#1575): små rubriker över raderna; Stöd är en länk men ser ut som de andra */
 .extra-label { padding: 6px 4px 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
 .extra-label:first-child { padding-top: 0; }
+/* Börja om (#3500): sist i Mer, avskild från Kom igång överst med en linje */
+.extra-sep { flex: none; width: 100%; height: 0; margin: 8px 0 2px; border-top: 1px solid var(--line); }
 .extra-menu a.chip-btn { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
 .place-row { display: none; }
 #detail > .sheet-handle { display: none; }
@@ -3487,16 +3503,31 @@ span.theme-event:hover { background: none; outline: none; }
   .view-chips { gap: 6px; }
   .focus-search { min-height: 44px; }
   .place-flat, .theme-exit, .place-exit, .theme-scope-actions .chip-btn { min-height: 44px; } /* knapparna i tema- och platskorten (#1161, #3465) */
-  /* Stängknappen i Lager, Sök och följ och Turer: menyerna fyller nästan hela skärmen och har annars bara Escape och knappen bakom */
-  .menu-x {
-    display: grid; place-items: center; float: right; position: sticky; top: 0; z-index: 1;
-    width: 44px; height: 44px; margin: -6px -6px 0 0; padding: 0;
-    font: 500 24px/1 var(--f-body); color: var(--parchment);
-    background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 0; border-radius: var(--r); cursor: pointer;
+  /* Kryssen i Samtidigt, Hjälp, Förslag, jakten, faktarutan och rutorna på kartan: en riktig 44 × 44 px knapp på mobil (stängregeln, #3495;
+     förut 30 × 30 med en osynlig ::after). Som på datorn (#2781) är den synliga cirkeln fortfarande 30 px: genomskinlig kant 7 px och
+     ringen som skugga, och marginalerna är 7 px mindre så att inget i layouten flyttar sig. Korten som redan har 44 px synligt kryss
+     (För lärare, Om, Citat, Inställningar) behåller det. */
+  :is(.panel-x, .detail-close):not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *) {
+    width: 44px; height: 44px; box-sizing: border-box; border: 7px solid transparent; background-clip: padding-box;
+    box-shadow: inset 0 0 0 1px var(--control-line); margin: -11px -13px -7px 1px;
   }
-  .menu-x:hover, .menu-x:focus-visible { color: var(--brass); outline: 2px solid var(--brass); outline-offset: -4px; }
+  :is(.panel-x, .detail-close):not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *)::after { content: none; }
+  :is(.panel-x, .detail-close):not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *):focus-visible { outline-offset: -7px; }
+  .panel .panel-x { box-shadow: inset 0 0 0 1px var(--pn-control); }
+  .panel-head .panel-x { top: 5px; right: 5px; margin: 0; }
+  .help-card .panel-x:not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *) { margin: -11px -13px -11px -7px; }
+  .tour-head .panel-x { margin: -11px -13px -7px -7px; }
+  #detail .detail-close { top: 0; margin: -44px -13px 0 auto; }
 }
-@media (min-width: 761px) { .menu-x { display: none; } }
+/* Stängknappen i Lager, Sök och följ och Turer (#1309): på alla bredder och på pekskärm (stängregeln, #3495). Förut dold över 761 px,
+   så att iPad (810 px) och dator bara hade Escape och knappen bakom menyn. */
+.menu-x {
+  display: grid; place-items: center; float: right; position: sticky; top: 0; z-index: 1;
+  width: 44px; height: 44px; margin: -6px -6px 0 0; padding: 0;
+  font: 500 24px/1 var(--f-body); color: var(--parchment);
+  background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 0; border-radius: var(--r); cursor: pointer;
+}
+.menu-x:hover, .menu-x:focus-visible { color: var(--brass); outline: 2px solid var(--brass); outline-offset: -4px; }
 /* Låg skärm (#1951): Sök och följ ligger över knapparna, också över sin egen knapp, så stängknappen behövs där som i smal skärm.
    Gruppens rubrik på gruppens egen flik upprepar fliken och raden "N resultat · Filter" och tar en av de få raderna; den döljs där. */
 .focus-menu-low .menu-x {

@@ -27,7 +27,6 @@ import { regionEligible, regionSize, freeArea, globeRegionEligible, globeFrame, 
 import { GlobeRegion } from '../ui/globe-region.js';
 import { regionItems, startedBy } from '../region-markers.js';
 import { visibleEvents, flatAction } from '../focus/place.js';
-import { OVERLAY_IDS } from '../surfaces.js';
 import { t, loadOrtnamn, pluralUi, loadedPlaces, formatEventTime } from '../model.js';
 import { ui } from '../i18n.js';
 import { say } from '../ui/status.js';
@@ -661,7 +660,7 @@ export function createRegion(app) {
     if (place && marks.active && placeEventsOf(place).map(e => e.id).join() !== marks.content.all.join()) { sync(); decorate(); }
   });
 
-  // Escape lämnar regionvyn, men först det som ligger ovanpå (OVERLAY_IDS och stängregistrets grupper). Lyssnaren ligger på
+  // Escape lämnar regionvyn, men först det som ligger ovanpå (faktarutan och stängregistrets grupper, #3495). Lyssnaren ligger på
   // window i fångstfasen, så den går före dokumentets lyssnare som annars skulle avsluta Fokus och stänga Platt vy i samma tryck
   addEventListener('keydown', e => {
     if (e.key !== 'Escape' || e.defaultPrevented || !isOpen() || (where === 'flat' && flatMap.hidden)) return;
@@ -671,8 +670,9 @@ export function createRegion(app) {
       marks.closeFan();
       return;
     }
-    const open = OVERLAY_IDS.some(id => { const el = $(id); return el && !el.hidden && el.getClientRects().length > 0; }) // inte ett kort som göms i stående mobil (#3345)
-      || ['dialog', 'popover', 'uppdrag', 'besked', 'meny'].some(g => surfaces.anyOpen(g))
+    const detail = $('detail');
+    const open = (!detail.hidden && detail.getClientRects().length > 0) // inte ett kort som göms i stående mobil (#3345)
+      || ['dialog', 'popover', 'uppdrag', 'besked', 'meny', 'sidopanel'].some(g => surfaces.anyOpen(g))
       || $('app').classList.contains('panel-open') || $('tour-card')?.contains(document.activeElement);
     if (open) return;
     e.preventDefault();

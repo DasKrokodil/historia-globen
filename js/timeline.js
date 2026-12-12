@@ -41,15 +41,21 @@ export function yearsPerTenth(s) {
 /** Skarvarna: lägena på tidslinjen där ett segment slutar och nästa börjar, med skalan på var sida. */
 export const SEAMS = HUMAN_SCALES.flatMap(s => s.seams);
 const fmtScale = s => groupDigits(yearsPerTenth(s));
-/** Skalraden för ett år: "Här är en tiondel av tidslinjen ≈ 370 år", eller vid ett segmentbyte "Ny skala: en tiondel ≈ 370 år (förut 690)". */
-export function scaleText(y, from = null, scale = scaleForYear(y), name = '') {
-  const s = segmentAt(y, scale), f = from && from !== s ? from : null;
-  if (f) return ui('scale.new', { n: fmtScale(s), m: fmtScale(f) });
-  // Med reglagets namn (#1959): "Före 3000 f.Kr.: en tiondel ≈ 490 år", så att raden säger i text vilket reglage man är på
-  return name ? ui('scale.hereIn', { name, n: fmtScale(s) }) : ui('scale.here', { n: fmtScale(s) });
+/**
+ * Skalbytet i vardagsord (#3499): när besökaren flyttar året över en skarv säger skalraden om tiden nu går snabbare ("varje steg är längre")
+ * eller långsammare, i stället för det gamla "en tiondel ≈ 370 år" som ingen förstod. Riktningen räknas ur samma tal som förut
+ * (`yearsPerTenth`, ur segmentens egna fält); inget tal visas. Är skillnaden liten (skarven mellan reglagen, 1400 mot 1250 år, och bara cirka 12 %)
+ * märks den inte på reglaget och inget sägs. Ingen mening finns utan ett byte: skalraden är inte längre en ständig rad.
+ */
+export const SCALE_NOTE_MIN_RATIO = 1.25;
+export function scaleText(y, from = null, scale = scaleForYear(y)) {
+  const s = segmentAt(y, scale);
+  if (!from || from === s) return '';
+  const ratio = yearsPerTenth(s) / yearsPerTenth(from);
+  if (ratio >= SCALE_NOTE_MIN_RATIO) return ui('scale.faster');
+  if (ratio <= 1 / SCALE_NOTE_MIN_RATIO) return ui('scale.slower');
+  return '';
 }
-/** Samma för skärmläsare, med hela meningen. */
-export const scaleTextFull = (y, from, scale = scaleForYear(y)) => ui('scale.newFull', { n: fmtScale(segmentAt(y, scale)), m: fmtScale(from) });
 const segForPos = (p, scale) => scale.segments.find(s => p <= s.b) ?? scale.segments.at(-1);
 
 /**
@@ -190,8 +196,6 @@ export class Timeline extends EventTarget {
     };
     track.addEventListener('pointerdown', e => { if (this.locked) return; track.setPointerCapture(e.pointerId); this._held = true; this.pause(); setFromX(e.clientX); });
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) track.addEventListener(ev, () => { this._held = false; });
-    // Tangentbordet (#1313): reglaget som får fokus visar skalan vid året, så att den som aldrig drar också ser den
-    track.addEventListener('focus', () => { if (!this.locked && !this.focus && !this.range) this._showScale(segFor(this._year, this.scale)); });
     track.addEventListener('pointermove', e => { if (track.hasPointerCapture(e.pointerId)) setFromX(e.clientX); });
     track.addEventListener('keydown', e => {
       if (this.locked) return;
@@ -229,30 +233,33 @@ export class Timeline extends EventTarget {
     const segBefore = this.focus || this.range ? null : segFor(this._year, this.scale);
     const scaleBefore = this.scale;
     this.year = l?.from != null ? clampYear(y, l) : y;
-    this._showScale(this.scale === scaleBefore ? segBefore : null); // byter reglage visar raden det nya reglagets namn i stället för "ny skala" (#1959)
+    this._showScale(this.scale === scaleBefore ? segBefore : null); // byter reglage säger växlaren och statusraden det (#1959); skalraden gäller skarvarna inom ett reglage
     // Ny upplösning efter ett drag, en tangent eller en stegknapp (#1089): skärmläsaren får veta hur långt ett steg nu är.
     // Beskedet läses i statusraden tillsammans med året (takeStepNote, js/controllers/render.js), så att det inte skrivs över.
     if (before != null && stepAt(this._year, this.scale) !== before) this._stepNote = pluralUi('time.stepNow', stepAt(this._year, this.scale), { n: groupDigits(stepAt(this._year, this.scale)) }); // "1 år", "100 år" (#1101)
     // Ny skala efter ett drag över en skarv (#1313): sägs också för skärmläsaren, i samma rad som året
-    // Byter reglaget säger meddelandet "Tidslinjen visar nu …" redan att skalan är en annan: då hoppar vi över "Ny skala …" (en rad, inte tre, #1958)
-    if (segBefore && this.scale === scaleBefore && segFor(this._year, this.scale) !== segBefore) this._stepNote = [scaleTextFull(this._year, segBefore, this.scale), this._stepNote].filter(Boolean).join(' ');
+    // Byter reglaget säger meddelandet "Tidslinjen visar nu …" redan att skalan är en annan: då hoppar vi över meningen om skalan (en rad, inte tre, #1958)
+    if (segBefore && this.scale === scaleBefore && segFor(this._year, this.scale) !== segBefore) this._stepNote = [scaleText(this._year, segBefore, this.scale), this._stepNote].filter(Boolean).join(' ');
   }
   /**
-   * Skalraden (#1313): en rad under tidslinjen, i samma lucka som teckenförklaringen (som tonas ned medan raden syns), som säger vad en tiondel av
-   * tidslinjen är vid året besökaren står på, och vid en skarv att skalan ändras. Den visas när besökaren flyttar året
-   * (drag, tangent, stegknapp, hopp) eller när uppspelningen passerar en skarv, och försvinner efter en stund, men inte medan
-   * fingret ligger kvar. Visas aldrig i fokusläge eller intervall, som har egna skalor. Raden är dold för skärmläsare (aria-hidden):
-   * de får samma sak i statusraden (takeStepNote).
+   * Skalraden (#1313, omgjord i #3499): en rad under tidslinjen, i samma lucka som teckenförklaringen (som tonas ned medan raden syns), som
+   * säger i vardagsord att tiden går snabbare eller långsammare när besökaren flyttar året över en skarv ("Här går tiden snabbare: varje steg
+   * är längre."). Den är inte längre en ständig rad med "en tiondel ≈ N år" som visades vid varje drag: den syns bara vid ett byte och
+   * försvinner efter en stund, men inte medan fingret ligger kvar. Den visas när besökaren flyttar året över en skarv (drag, tangent,
+   * stegknapp, hopp) och när uppspelningen passerar en. Visas aldrig i fokusläge eller intervall, som har egna skalor. Raden är dold för
+   * skärmläsare (aria-hidden): de får samma mening i statusraden (takeStepNote).
    */
   _showScale(segBefore) {
     const el = this.scaleNoteEl;
     if (!el) return;
     if (this.focus || this.range) { this._hideScale(); return; }
     const now = segFor(this._year, this.scale);
-    // Efter en skarv står "Ny skala … (förut …)" kvar medan raden syns, även om draget fortsätter i det nya segmentet
+    // Efter en skarv står meningen kvar medan raden syns, även om draget fortsätter i det nya segmentet
     if (segBefore && segBefore !== now) this._scaleFrom = segBefore;
     else if (el.hidden) this._scaleFrom = null;
-    el.textContent = scaleText(this._year, this._scaleFrom, this.scale, this.scaleName(this.scale));
+    const text = this._scaleFrom ? scaleText(this._year, this._scaleFrom, this.scale) : '';
+    if (!text) { this._hideScale(); return; }
+    el.textContent = text;
     el.hidden = false;
     clearTimeout(this._scaleTimer);
     this._scaleTimer = setTimeout(() => (this._held ? this._showScale(segFor(this._year, this.scale)) : this._hideScale()), SCALE_NOTE_MS); // ligger fingret kvar står raden kvar

@@ -61,9 +61,9 @@ await check('bottenremsan: markeringsnot, skalrad, tips och teckenförklaring sy
     await page.waitForFunction(() => !document.getElementById('year-tip').hidden, null, { timeout: 15000 });
     let r = await synligaRader(page);
     if (!r.tip || antalSynliga(r) !== 1) throw new Error(`vid första besöket ska bara tipset synas: ${JSON.stringify(r)}`);
-    // Ett tangenttryck på reglaget flyttar året och visar skalraden, som tar över från tipset
+    // Ett tangenttryck på reglaget som flyttar året över en skarv (Home går till reglagets första år, över alla skarvar) visar skalraden ("Här går tiden snabbare …", #3499), som tar över från tipset
     await page.focus('#track');
-    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Home');
     await page.waitForFunction(() => !document.getElementById('timeline-scale-note').hidden, null, { timeout: 15000 });
     r = await synligaRader(page);
     if (!r.scale || antalSynliga(r) !== 1) throw new Error(`skalraden ska synas ensam (tipset och teckenförklaringen döljs): ${JSON.stringify(r)}`);
