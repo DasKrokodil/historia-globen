@@ -10918,6 +10918,13 @@
       ]
     },
     {
+      "license": "© WMO (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "wmo-2024-varmaste-aret",
+        "wmo-state-of-global-climate-2024"
+      ]
+    },
+    {
       "license": "© författaren, länkad källa (ingen text kopieras)",
       "sourceIds": [
         "ari-vickery-champa-revised"
@@ -10941,6 +10948,12 @@
       "license": "© transkription (originalet public domain): länkad källa för datum och position, ingen text kopierad",
       "sourceIds": [
         "cook-dagbok-1769-08-15-southseas"
+      ]
+    },
+    {
+      "license": "Återgivning tillåten med källangivelse enligt C3S/ECMWF:s villkor (climate.copernicus.eu/disclaimer-privacy); bara länkad, ingen text kopierad",
+      "sourceIds": [
+        "c3s-global-climate-highlights-2024"
       ]
     }
   ]

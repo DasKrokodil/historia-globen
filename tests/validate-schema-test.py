@@ -15,11 +15,12 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-event.json'
 EVIDENCE_FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-evidence.json'
+GLOBAL_FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-global.json'
 
 if not DIST.is_dir():
     subprocess.run(['bash', 'scripts/build-site.sh'], cwd=ROOT, check=True)
 
-def rejects(fixture, expected):
+def rejects(fixture, *expected):
     with tempfile.TemporaryDirectory() as tmp:
         broken = Path(tmp) / 'dist'
         shutil.copytree(DIST, broken)
@@ -32,11 +33,16 @@ def rejects(fixture, expected):
         )
     if result.returncode == 0:
         raise SystemExit(f'Förväntade att {fixture.name} underkänns.')
-    if expected not in result.stderr:
-        raise SystemExit(f'{fixture.name} underkändes av fel skäl:\n{result.stderr}')
+    for one in expected:
+        if one not in result.stderr:
+            raise SystemExit(f'{fixture.name} underkändes av fel skäl (saknar {one!r}):\n{result.stderr}')
 
 rejects(FIXTURE, "obligatoriska fältet 'title' saknas")
 rejects(EVIDENCE_FIXTURE, "evidence.date använder källan cliopatria, som saknas i händelsens sources")
+# Hela jorden (#3386): bara scope "global" får sakna plats, och en global händelse har ingen punkt
+rejects(GLOBAL_FIXTURE, "medvetet-utan-plats): location saknas (bara en global händelse",
+        "medvetet-global-med-plats): scope \"global\" får inte ha location",
+        "schemafel: $.events[0]: obligatoriska fältet 'location' saknas", "schemafel: $.events[1]: får inte matcha")
 
 # Resetecken (#2598): mode är frivilligt och första versionen tillåter bara källbelagt skepp.
 with tempfile.TemporaryDirectory() as tmp:

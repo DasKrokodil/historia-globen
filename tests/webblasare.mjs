@@ -778,6 +778,72 @@ async function run(browser, vp) {
     }
   });
 
+  // Hela jorden (#3386, beslut 2026-12-11): en händelse med scope "global" har ingen markör och står i rutan Hela jorden när året stämmer.
+  // Året och händelsen tas ur datan (den första globala händelsen som syns), inte hårdkodat. Egen flik med egen konsolbevakning.
+  await check('rutan Hela jorden: en global händelse syns sitt år men inte grannåren och öppnar faktarutan (#3386)', async () => {
+    const tab = await context.newPage();
+    const fel = [];
+    tab.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) fel.push(`konsol: ${m.text()}`); });
+    tab.on('pageerror', e => fel.push(`sidfel: ${e.message}`));
+    try {
+      const doc = await (await tab.request.get(`${BASE}data/genererat/handelser.json`)).json();
+      const g = doc.events.filter(e => e.scope === 'global' && ['source-checked', 'two-sources'].includes(e.review)).sort((a, b) => a.start - b.start)[0];
+      if (!g) throw new Error('datan har ingen synlig global händelse');
+      if (g.location || g.place) throw new Error(`${g.id}: en global händelse har plats i datan`);
+      await tab.goto(`${BASE}#y=${g.start}`);
+      await tab.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const box = tab.locator('#global-box');
+      await box.waitFor({ state: 'visible', timeout: T.step });
+      const ui = await (await tab.request.get(`${BASE}data/ui/sv.json`)).json();
+      const läge = await tab.evaluate(id => {
+        const b = document.getElementById('global-box'), r = b.getBoundingClientRect(), head = document.getElementById(b.getAttribute('aria-labelledby'));
+        return { title: head?.textContent.replace(/\s+/g, ' ').trim(), rows: [...b.querySelectorAll('[data-global-event]')].map(x => x.dataset.globalEvent),
+          text: b.querySelector(`[data-global-event="${id}"]`)?.textContent.replace(/\s+/g, ' ').trim(), right: r.right, width: innerWidth,
+          scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) };
+      }, g.id);
+      if (!läge.title?.startsWith(ui['global.title'])) throw new Error(`rubriken är "${läge.title}", väntade ${ui['global.title']}`);
+      if (!läge.rows.includes(g.id) || !läge.text?.includes(g.title.sv)) throw new Error(`raden för ${g.id} saknas: ${JSON.stringify(läge)}`);
+      if (läge.right > läge.width || läge.scroll > läge.width) throw new Error(`rutan går utanför sidan (höger ${läge.right}, scroll ${läge.scroll}, bredd ${läge.width})`);
+      // Dölj fäller ihop rutan (aria-expanded), Visa fäller ut den, och Escape i rutan fäller ihop den med fokus kvar på knappen
+      const toggle = box.locator('[data-global-toggle]');
+      if (await toggle.getAttribute('aria-expanded') !== 'true' || (await toggle.textContent()).trim() !== ui['global.hide']) throw new Error('rutan börjar inte utfälld med knappen Dölj');
+      await toggle.click();
+      await box.locator('#global-box-body').waitFor({ state: 'hidden', timeout: T.step });
+      if (await toggle.getAttribute('aria-expanded') !== 'false') throw new Error('Dölj sätter inte aria-expanded till false');
+      await toggle.click();
+      await box.locator(`[data-global-event="${g.id}"]`).focus();
+      await tab.keyboard.press('Escape');
+      await box.locator('#global-box-body').waitFor({ state: 'hidden', timeout: T.step });
+      if (!await toggle.evaluate(el => el === document.activeElement)) throw new Error('Escape lämnar inte fokus på knappen Visa');
+      await toggle.press('Enter');
+      // En rad öppnar den vanliga faktarutan, med Hela jorden som plats och utan knappen Visa på globen
+      await box.locator(`[data-global-event="${g.id}"]`).click();
+      await tab.locator('#detail h3').filter({ hasText: g.title.sv }).waitFor({ state: 'visible', timeout: T.step });
+      const ruta = await tab.evaluate(() => ({ place: document.querySelector('#detail .meta-place')?.textContent.trim(), show: !!document.querySelector('#detail [data-show-place]') }));
+      if (ruta.place !== ui['global.place'] || ruta.show) throw new Error(`faktarutan: ${JSON.stringify(ruta)}`);
+      await tab.click('#detail [data-close]');
+      // Grannåren: rutan visas bara när året stämmer (start–slut), inte i tidsfönstret runt året
+      const stepTo = async (step, y, state) => {
+        await tab.click(`.step[data-step="${step}"]`);
+        await tab.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === String(v), y, { timeout: T.step });
+        await box.waitFor({ state, timeout: T.step });
+      };
+      if (g.start === g.end) {
+        await stepTo('1', g.end + 1, 'hidden');
+        await stepTo('-1', g.start, 'visible');
+        await stepTo('-1', g.start - 1, 'hidden');
+      } else {
+        await tab.goto(`${BASE}#y=${g.start - 1}`); await tab.reload();
+        await tab.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await box.waitFor({ state: 'hidden', timeout: T.step });
+      }
+      if (fel.length) throw new Error(fel.slice(0, 3).join(' | '));
+      return `${g.id} (${g.start}) i rutan, faktarutan öppnas, rutan dold år ${g.start - 1} och ${g.end + 1}`;
+    } finally {
+      await stangSida(tab);
+    }
+  });
+
   // För lärare (#1315): en ingång under Mer till lektioner, utskrift, quiz, jakt och presentationsläget
   await check('För lärare: kortet öppnas från Mer och från Hjälp, stängs med Escape och lämnar Platt vy kvar', async () => {
     const returnTo = vp.width > 760 ? 'btn-more' : 'more-toggle'; // knappen ligger i den stängda menyn Mer (#651) eller Meny (#530)

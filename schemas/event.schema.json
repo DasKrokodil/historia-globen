@@ -10,7 +10,10 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "category", "start", "end", "precision", "edtf", "location", "place", "title", "summary", "sources", "review"],
+        "required": ["id", "category", "start", "end", "precision", "edtf", "title", "summary", "sources", "review"],
+        "if": { "required": ["scope"], "properties": { "scope": { "const": "global" } } },
+        "then": { "not": { "anyOf": [{ "required": ["location"] }, { "required": ["place"] }, { "required": ["locationPrecision"] }] } },
+        "else": { "required": ["location", "place"] },
         "properties": {
           "id": { "type": "string", "pattern": ".+" },
           "category": { "type": "string", "enum": ["natur", "manniskan", "civilisationer", "religion", "vetenskap", "upptackter", "krig", "kultur", "sport", "ekonomi", "halsa", "klimat", "katastrofer", "rymden"] },
@@ -41,7 +44,7 @@
           },
           "significance": { "type": "integer", "enum": [1] },
           "locationPrecision": { "type": "string", "enum": ["region", "country"] },
-          "scope": { "type": "string", "enum": ["place", "wide"] },
+          "scope": { "description": "Valfritt. place (#1674): händelsen gäller hela platsen punkten ligger i. wide (#1806): ett större område än platsen. global (#3386, beslut 2026-12-11): hela jorden, utan location, place och locationPrecision; visas i rutan Hela jorden och aldrig som markör.", "type": "string", "enum": ["place", "wide", "global"] },
           "tags": { "type": "array", "uniqueItems": true, "minItems": 1, "items": { "type": "string", "enum": ["framsteg"] } },
           "evidence": {
             "type": "object",

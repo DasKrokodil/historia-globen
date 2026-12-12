@@ -118,6 +118,7 @@ js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt 
 js/url-state.js       adressformatet för delbara länkar och Bakåt/Framåt (#501, #64)
 js/search-index.js    sökningens index och matchning (#570)
 js/place-search.js    "Vad hände här?": platsförslag och händelser inom 300 km, i tidsordning (#15)
+js/global-events.js   händelser som gäller hela jorden (scope "global"): isGlobal, hasPoint, splitGlobal och urvalet för rutan Hela jorden (#3386)
 js/date-events.js     återanvändbart urval av händelser för år eller exakt datum (#483, #489, #485)
 js/route-steps.js     stegningen mellan en resas stopp: Föregående och Nästa stopp i pausraden (#1380)
 js/theme-stops.js     stoppen när man följer en plats eller ett tema: urval och ordning, flera samma år köas (#1255, #1620)
@@ -138,6 +139,7 @@ js/tour-format.js     turformatets kontroll, delas med testerna (#47)
 js/ui/flatmap.js      Platt vy: platt karta med zoom och panorering (knappen Platt vy)
 js/ui/region-marks.js regionvyns numrerade markörer, bricka, högar och ortnamn som knappar och på kartans canvas (#1642)
 js/ui/places-here.js   raden "Länder och landskap här": knappar för platserna under mitten av vyn när konturerna syns (#1954)
+js/ui/global-box.js    rutan "Hela jorden": globala händelser för året eller intervallet, utan markör; en rad öppnar faktarutan (#3386)
 js/ui/globe-region.js samma markörer ovanpå globen när den har flugit in till en stor plats (regionvyn på globen, #1644)
 js/ui/poster.js       A4-affisch som PNG från Platt vy (knappen Affisch)
 js/affisch-a.js       utskriftsvyn för affisch A: läser år, språk och papper ur adressen och bygger bladet med karta, sex kort och numrerade källor (#2582)
@@ -318,6 +320,8 @@ För temat Mat och grödor (#2660) är de nya händelserna kontrollerade mot eng
 För temat Transport och kommunikation (#2659) är de nya händelserna kontrollerade mot engelska Wikipedia (CC BY-SA 4.0, länkade faktakällor, en källpost `wp-*` per artikel) och Wikidata (CC0) för årtal och koordinater. Linjerna i `data/routes/transport.json` (#3389) dras mellan ändpunkter ur Wikidata (CC0). Via Appias sträcka Rom–Capua kommer ur [Itiner-e, static version 2024](https://zenodo.org/records/17122148) (de Soto, Pažout, Brughmans m.fl., CC BY 4.0), förenklad. OpenStreetMap (ODbL) används inte. Händelsetexterna och linjernas texter är projektets egna.
 
 För temat Miljöhistoria (#2658) är de nya händelserna kontrollerade mot engelska Wikipedia (CC BY-SA 4.0, länkade faktakällor, en källpost `wp-*` per artikel) och Wikidata (CC0, en källpost `wd-*` per plats eller `wikidata` för händelsens egen post), som ger datum och koordinater. I den andra omgången är datum och siffror även jämförda med FN:s fördragssamling, USGS och NOAA (public domain) och Natural History Museum i London (länkade källor). Femton bilder kommer från Wikimedia Commons under public domain, CC BY 2.0, CC BY-SA 2.0, CC BY-SA 2.5 och CC BY-SA 3.0, med en källpost per filsida. Ingen text eller data är kopierad; händelsetexterna är projektets egna.
+
+Temats första globala händelse (#3386), att 2024 blev det första kalenderåret över 1,5 °C, är kontrollerad mot [Copernicus Climate Change Service: Global Climate Highlights 2024](https://climate.copernicus.eu/global-climate-highlights-2024) (C3S/ECMWF; villkoren tillåter återgivning med källangivelse) och WMO:s [pressmeddelande 10 januari 2025](https://wmo.int/media/press-release/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level) och [State of the Global Climate 2024](https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2024) (© WMO). Alla tre är länkade faktakällor; ingen text eller data är kopierad, och händelsetexten är projektets egen.
 
 Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna](THIRD-PARTY-NOTICES.md) och de maskinläsbara manifesten `data/licenses.json` och `images/licenses.json`.
 

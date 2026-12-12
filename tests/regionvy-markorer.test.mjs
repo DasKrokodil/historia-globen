@@ -96,9 +96,14 @@ test('brickan: händelser med scope "place" och ungefärlig plats; andra ungefä
     ['stavnsbandet-upphavs', 'grundloven-1849', 'kvinnlig-rostratt-danmark-1915', 'danmark-gar-med-i-eg']);
   assert.ok(dk.some(it => it.approx && !it.whole), 'Danmark har ungefärliga händelser på en del av landet');
   // Varje händelse med scope ("place" eller "wide", #1806) i datan är ungefärlig (validate-site.py kräver det)
-  for (const e of events.filter(e => e.scope)) {
+  // En global händelse (scope "global", #3386) har ingen plats alls och kontrolleras för sig nedan
+  for (const e of events.filter(e => e.scope && e.scope !== 'global')) {
     assert.ok(['place', 'wide'].includes(e.scope), `${e.id}: okänt scope ${e.scope}`);
     assert.ok(['region', 'country'].includes(e.locationPrecision), `${e.id}: scope "${e.scope}" kräver locationPrecision`);
+  }
+  for (const e of events.filter(e => e.scope === 'global')) {
+    assert.ok(!e.location && !e.place && !e.locationPrecision, `${e.id}: scope "global" har ingen plats`);
+    for (const p of places) assert.equal(listOf(p.id).some(x => x.id === e.id), false, `${e.id} står i ${p.id}s lista`);
   }
 });
 

@@ -10,10 +10,12 @@ import { founding } from '../js/focus/religion.js';
 import { selectionSpan, pointCenter, huntImpossible, warnHuntImpossible } from '../js/focus/util.js';
 import { placeEvents } from '../js/place-geo.js';
 import { isVisibleReview } from '../js/model.js';
+import { splitGlobal } from '../js/global-events.js';
 import { ui } from '../js/i18n.js';
 
 const json = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url)));
-const events = json('data/events.json').events;
+// Som loadAll i js/model.js: en global händelse (#3386) har ingen punkt och står inte i data.events
+const events = splitGlobal(json('data/events.json').events).local;
 const byId = Object.fromEntries(events.map(e => [e.id, e]));
 for (const e of events) { [e._lon, e._lat] = e.location.coordinates; }
 for (const e of events) if (e.kind === 'war') e._battles = events.filter(b => b.partOf === e.id);

@@ -1,0 +1,31 @@
+{
+  "schema": "historia-globen/events@1",
+  "events": [
+    {
+      "id": "medvetet-utan-plats",
+      "category": "klimat",
+      "start": 1969,
+      "end": 1969,
+      "precision": 9,
+      "edtf": "1969",
+      "title": { "sv": "Testpost utan plats och utan scope" },
+      "summary": { "sv": "Den här testposten saknar medvetet location och place men är inte global (#3386)." },
+      "sources": ["wikidata"],
+      "review": "draft"
+    },
+    {
+      "id": "medvetet-global-med-plats",
+      "category": "klimat",
+      "start": 1970,
+      "end": 1970,
+      "precision": 9,
+      "edtf": "1970",
+      "scope": "global",
+      "location": { "type": "Point", "coordinates": [18.0, 59.0] },
+      "title": { "sv": "Global testpost med plats" },
+      "summary": { "sv": "Den här testposten är global men har medvetet en punkt (#3386)." },
+      "sources": ["wikidata"],
+      "review": "draft"
+    }
+  ]
+}

@@ -60,6 +60,7 @@ function synthesize(doc, factor) {
       const dy = Math.round((rand() * 2 - 1) * 40);
       c.start = e.start + dy; c.end = e.end + dy;
       c.edtf = c.start === c.end ? String(c.start) : `${c.start}/${c.end}`;
+      if (!e.location) { out.events.push(c); continue; } // en global händelse (#3386) har ingen punkt att flytta
       const [lon, lat] = e.location.coordinates;
       c.location = { type: 'Point', coordinates: [
         Math.max(-180, Math.min(180, +(lon + (rand() * 2 - 1) * 4).toFixed(3))),

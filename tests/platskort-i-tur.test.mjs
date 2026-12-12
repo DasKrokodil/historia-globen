@@ -9,9 +9,11 @@ import { Panel } from '../js/ui/panel.js';
 import { selectionSpan } from '../js/focus/util.js';
 import { entry as placesLayer } from '../js/layers/places.js';
 import { ui } from '../js/i18n.js';
+import { splitGlobal } from '../js/global-events.js';
 
 const json = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
-const events = json('data/events.json').events;
+// Som loadAll i js/model.js: en global händelse (#3386) har ingen punkt och står inte i data.events
+const events = splitGlobal(json('data/events.json').events).local;
 for (const e of events) [e._lon, e._lat] = e.location.coordinates;
 const places = json('data/platser.json').places;
 const LANGS = ['sv', 'en', 'de', 'es', 'fr'];

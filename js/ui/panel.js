@@ -9,6 +9,7 @@ import { clampYear } from '../year-clamp.js';
 import { eventCitation } from './citation.js';
 import { splitParagraphs } from '../paragraphs.js';
 import { watchLinks, checkedDate } from '../watch-links.js';
+import { isGlobal } from '../global-events.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -963,7 +964,7 @@ export class Panel {
     this.detail.className = `detail detail-card frame-${styleFor(e, this.styles).frame}`;
     delete this.detail.dataset?.facts; // inget rikeskort längre: dess huvudstad syns inte (#3076)
     this.detail.innerHTML = `<button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
-      <h3${langAttr(e.title)}>${esc(t(e.title))}</h3><div class="meta">${esc(formatEventTime(e))} · ${esc(t(e.place))}</div>${loadingHtml()}`;
+      <h3${langAttr(e.title)}>${esc(t(e.title))}</h3><div class="meta">${esc(formatEventTime(e))} · ${esc(isGlobal(e) ? ui('global.place') : t(e.place))}</div>${loadingHtml()}`;
     this.setDetailOpen(true);
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
   }
@@ -1418,7 +1419,8 @@ export class Panel {
     const agoYear = (e.edtf ?? '').startsWith('../') ? e.end : e.start;
     const agoN = inDeepTime({ start: agoYear }) ? groupDigits(Math.round((MAX_YEAR - agoYear) / 1000) * 1000) : '';
     const ago = agoN ? ui('detail.yearsAgoShort', { n: agoN }) : '';
-    const placeText = t(e.place), placeLong = placeText.length > 70;
+    // En global händelse (#3386) har ingen plats: datumraden säger Hela jorden, och knappen Visa på globen finns inte
+    const global = isGlobal(e), placeText = global ? ui('global.place') : t(e.place), placeLong = placeText.length > 70;
     const summaryText = t(e.summary);
     // Delarna slutar ofta på punkt ("f.Kr.", "cirka 2600 f.Kr."): ta bort den före skiljetecknet så att rösten inte läser "f.Kr.. Giza" (#2781)
     const speechText = [t(e.title), formatEventTime(e), placeText, summaryText].filter(Boolean).map(x => String(x).trim().replace(/(?<!\.)\.$/, '')).join('. ') + '.';
@@ -1430,7 +1432,7 @@ export class Panel {
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
       <div class="meta meta-where"><span class="meta-place">${esc(placeText)}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
       ${tagMarks(e, this.tags)}
-      ${this.onShowPlace ? `<button type="button" class="place-row" data-show-place aria-label="${esc(ui('detail.showPlaceLabel', { place: t(e.place) }))}"><span class="place-pin" aria-hidden="true"></span><span class="place-go">${esc(ui('detail.showPlace'))}</span></button>` : ''}
+      ${this.onShowPlace && !global ? `<button type="button" class="place-row" data-show-place aria-label="${esc(ui('detail.showPlaceLabel', { place: t(e.place) }))}"><span class="place-pin" aria-hidden="true"></span><span class="place-go">${esc(ui('detail.showPlace'))}</span></button>` : ''}
       ${(() => {
         // Spela ögonblick (#2605) och Visa på månen (#1527) delar en rad, högt i kortet så att den syns utan rullning (UX-granskningen, #2605), och så att de två knapparna aldrig ligger över varandra (apollo-11 har båda)
         const moment = this.momentFor?.(e) ? momentButton(e, this.momentFor(e)) : '', moon = this.moonFor?.(e)

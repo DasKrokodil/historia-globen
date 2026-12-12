@@ -2,6 +2,7 @@
 import { loadThemes, t, isVisibleReview } from '../model.js';
 import { ui } from '../i18n.js';
 import { formatYearSpan } from '../controllers/facts.js';
+import { hasPoint } from '../global-events.js';
 import { langs, pointCenter, selectionSpan, warnHuntImpossible } from './util.js';
 
 export function entry(app) {
@@ -27,8 +28,9 @@ export function entry(app) {
       // Saknas alla händelser börjar inget tema
       if (!evs.length) return { unavailable: 'theme.unavailable' };
       const { from, to, lastEnd } = selectionSpan(evs);
+      // Mitten räknas på händelserna med en punkt: en global händelse (#3386) har ingen
       return { title: `${t(theme.name)} · ${formatYearSpan(evs[0].start, lastEnd)}`, short: t(theme.name), from, to,
-        center: pointCenter(evs), zoom: 1, theme, themeEvents: evs, eventIds: new Set(evs.map(e => e.id)) };
+        center: pointCenter(evs.filter(hasPoint)), zoom: 1, theme, themeEvents: evs, eventIds: new Set(evs.map(e => e.id)) };
     },
     // Temats vy slås på före urvalet; lagren står kvar när temat slutar, som efter ett krig eller ett rike (#398)
     prepare: f => { if (f.theme.view) layers.applyView(f.theme.view); },
