@@ -281,6 +281,8 @@ async function start() {
   relLegend.names = new Map(data.polities.map(p => [p.name.en, t(p.name)]));
   // Visa som vanligt / Dämpa i teckenförklaringen ändrar valet "Behåll mina lager" i Lager (#235)
   relLegend.onKeep = on => { layers.set('keep', on); app.refresh(); };
+  // Välj lager i rutan Lager medan du följer, under ett tema (#3467): öppnar Lager, samma meny och samma val som annars
+  relLegend.onChooseLayers = () => layers.open();
   // Markering när man pekar (#271): musen eller tangentbordets fokus på en religion i undermenyn, i Fokus eller i
   // teckenförklaringen lyser upp religionens områden och tonar ner de andra. I mobilen trycker man på religionen i
   // teckenförklaringen (tryck i Lager och Fokus gör redan något annat); markeringen ligger kvar tills man trycker igen.
@@ -406,6 +408,7 @@ async function start() {
       .catch(err => console.error('Jämförelsen kunde inte laddas', err));
   }
   const jumpBack = createJumpBack(app);
+  app.jumpBack = jumpBack; // ett tema som börjar vid sin första händelse erbjuder vägen tillbaka (#3467, js/controllers/focus.js)
   ff.onSurprise = fact => jumpBack.run(() => {
     timeline.pause();
     timeline.year = fact.show[0];

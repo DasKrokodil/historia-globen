@@ -32,6 +32,9 @@
 //   startsAtRangeEnd  valfritt: true när typen börjar vid slutåret om ett tidsintervall pågick (platsen, #1163). Styrningen
 //               avslutar intervallet (lägeskontraktet), sätter året till slutåret och lägger intervallet i f.closedRange
 //               (och året fokuset börjar på i f.startYear) så att kortet kan säga det. Utan fältet börjar typen som förut
+//   startsAtFirst  valfritt: true när typen börjar vid sin första händelse när besökaren väljer den i en meny (temat, #3467). Styrningen
+//               flyttar då året till spannets början och kameran till första händelsen med en punkt, och raden "Vi hoppade från … till …
+//               · Tillbaka till …" (jump-back, #997) ger vägen tillbaka. Inte ur en adress, en turs utgång eller ett tidsintervall
 //   movedKey    valfritt: ui-nyckeln för orsaken i "Tiden flyttades till …"; annars focus.movedStart med namnet
 //   domains     valfritt (#1513): vilka tidsdomäner typen gäller i, en lista ur TIME_DOMAINS i state.js. Utan fältet gäller typen
 //               människans historia (standard), så ingen befintlig typ ändras. Sök och följ listar bara typer som gäller i domänen
@@ -59,6 +62,7 @@ export function focusTypeProblems(post) {
   for (const fn of OPTIONAL_FUNCTIONS) if (post[fn] != null && typeof post[fn] !== 'function') problems.push(`${name}: ${fn} ska vara en funktion.`);
   if (post.facts != null && (typeof post.facts.has !== 'function' || typeof post.facts.show !== 'function')) problems.push(`${name}: facts ska ha has() och show().`);
   if (post.startsAtRangeEnd != null && typeof post.startsAtRangeEnd !== 'boolean') problems.push(`${name}: startsAtRangeEnd ska vara true eller false.`);
+  if (post.startsAtFirst != null && typeof post.startsAtFirst !== 'boolean') problems.push(`${name}: startsAtFirst ska vara true eller false.`);
   const domains = domainsProblem(post);
   if (domains) problems.push(`${name}: ${domains}`);
   if (post.movedKey != null && typeof post.movedKey !== 'string') problems.push(`${name}: movedKey ska vara en ui-nyckel.`);

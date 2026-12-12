@@ -1,7 +1,7 @@
 // Tillståndets åtgärder, prenumeration och JSON (#403). Körs med node --test 'tests/*.test.mjs'.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createStore, createState, toJSON, fromJSON, STATE_VERSION, MODES, MODE_RULES, modeRelation, exitRestore, timeLock } from '../js/state.js';
+import { createStore, createState, toJSON, fromJSON, STATE_VERSION, MODES, MODE_RULES, modeRelation, exitRestore, restoreFields, timeLock, FOCUS_TYPES } from '../js/state.js';
 
 test('åtgärderna ändrar tillståndet och meddelar prenumeranterna', () => {
   const store = createStore();
@@ -76,7 +76,55 @@ test('lägestabellen är hel och använder bara kända värden', () => {
     for (const v of Object.values(rule.when)) assert.ok(values.has(v), `${mode}: okänt värde ${v}`);
     for (const f of [...rule.restore, ...rule.takes]) assert.ok(fields.has(f), `${mode}: okänt fält ${f}`);
     assert.ok(!rule.restore.includes('year'), 'året står alltid kvar vid en utgång');
+    // restoreFor (#3467): bara kända fält, aldrig året, och för Fokus bara kända fokustyper
+    for (const [kind, list] of Object.entries(rule.restoreFor ?? {})) {
+      if (mode === 'fokus') assert.ok(FOCUS_TYPES.includes(kind), `${mode}: okänd fokustyp ${kind}`);
+      for (const f of list) assert.ok(fields.has(f), `${mode}.${kind}: okänt fält ${f}`);
+      assert.ok(!list.includes('year'), `${mode}.${kind}: året står alltid kvar vid en utgång`);
+    }
   }
+});
+
+// #3467 (del av #3460): ett tema återställer lager, kamera och vyns urval när det slutar, som en tur; övriga fokustyper återställer
+// som förut inget, och turen och lektionen är oförändrade.
+test('ett tema återställer lager och kamera vid utgången, andra fokus gör det inte (#3467)', () => {
+  assert.deepEqual(MODE_RULES.fokus.restore, [], 'Fokus utan tema återställer inget');
+  assert.deepEqual(MODE_RULES.fokus.takes, ['focus', 'camera']);
+  assert.deepEqual(restoreFields({ mode: 'fokus', kind: 'theme' }), ['layers', 'camera', 'tag']);
+  for (const kind of FOCUS_TYPES.filter(k => k !== 'theme')) assert.deepEqual(restoreFields({ mode: 'fokus', kind }), [], `${kind} återställer inget`);
+  assert.deepEqual(restoreFields({ mode: 'fokus' }), [], 'ett fokus utan sort återställer inget');
+  assert.deepEqual(restoreFields({ mode: 'tur', kind: 'theme' }), MODE_RULES.tur.restore, 'sorten gäller bara Fokus');
+  assert.deepEqual(MODE_RULES.tur.restore, ['layers', 'focus', 'camera', 'tag'], 'turen är oförändrad');
+  assert.deepEqual(MODE_RULES.lektion.restore, ['layers', 'camera', 'tag'], 'lektionen är oförändrad');
+
+  const before = { year: 1325, layers: { areas: true, events: true, routes: false }, focus: null, camera: { lat: 10, lon: 20, zoom: 1.3 }, tag: 'oversikt' };
+  // Besökaren avslutar temat: lager, kamera och urval blir som innan, året står kvar
+  assert.deepEqual(exitRestore([{ mode: 'fokus', kind: 'theme', snapshot: before }], ['fokus']), { layers: before.layers, camera: before.camera, tag: 'oversikt' });
+  // En plats eller ett krig återställer inget, med samma bild
+  assert.deepEqual(exitRestore([{ mode: 'fokus', kind: 'place', snapshot: before }], ['fokus']), {});
+  assert.deepEqual(exitRestore([{ mode: 'fokus', kind: 'war', snapshot: before }], ['fokus']), {});
+  // En tur avslutar temat och tar över lager, fokus och kamera: bara urvalet återställs (turens egen bild återställer resten)
+  assert.deepEqual(exitRestore([{ mode: 'fokus', kind: 'theme', snapshot: before }], ['fokus'], 'tur'), { tag: 'oversikt' });
+  // Ett intervall avslutar temat och tar över fokus: lagren och kameran återställs
+  assert.deepEqual(exitRestore([{ mode: 'fokus', kind: 'theme', snapshot: before }], ['fokus'], 'intervall'), { layers: before.layers, camera: before.camera, tag: 'oversikt' });
+  // Ett tema utan bild återställer inget
+  assert.deepEqual(exitRestore([{ mode: 'fokus', kind: 'theme', snapshot: null }], ['fokus']), {});
+});
+
+test('store.enter sparar fokustypen, och bilden tas efter att lägena som avslutas har slutat (#3467)', () => {
+  const store = createStore();
+  const layers = { now: 'tur' };
+  store.onExit('tur', by => { layers.now = 'före turen'; store.leave(['tur'], by); });
+  store.enter('tur', { layers: { routes: true } });
+  let taken = null;
+  assert.equal(store.enter('fokus', () => (taken = { layers: { what: layers.now }, camera: { lat: 0, lon: 0, zoom: 1 } }), { kind: 'theme' }), true);
+  assert.deepEqual(taken.layers, { what: 'före turen' }, 'bilden togs när turen redan hade slutat och lämnat tillbaka sina lager');
+  assert.deepEqual(store.state.modes.map(x => [x.mode, x.kind]), [['fokus', 'theme']]);
+  assert.deepEqual(store.leave(['fokus']), { layers: { what: 'före turen' }, camera: { lat: 0, lon: 0, zoom: 1 } });
+  // Utan sort är posten som förut ({ mode, snapshot }), och utgången återställer inget
+  store.enter('fokus');
+  assert.deepEqual(store.state.modes, [{ mode: 'fokus', snapshot: null }]);
+  assert.deepEqual(store.leave(['fokus']), {});
 });
 
 test('lägestabellen säger det som #755 och #881 kräver', () => {
@@ -211,8 +259,9 @@ test('fromJSON tar emot ett tema som fokus (#398), och avvisar ett okänt', () =
   assert.equal(fromJSON({ v: STATE_VERSION, year: 1, focus: 'theme:teknik' }).focus, 'theme:teknik');
   assert.equal(fromJSON(toJSON({ ...createState(), year: 1, focus: { type: 'theme', id: 'teknik' } })).focus, 'theme:teknik');
   assert.throws(() => fromJSON({ v: STATE_VERSION, year: 1, focus: 'tema:teknik' }), /Okänt fokus/);
-  // Ett tema är fokus och inget eget läge: MODE_RULES har ingen post för det
+  // Ett tema är fokus och inget eget läge: MODE_RULES har ingen post för det (temats återställning står i MODE_RULES.fokus.restoreFor, #3467)
   assert.equal(Object.hasOwn(MODE_RULES, 'tema'), false);
+  assert.equal(Object.hasOwn(MODE_RULES, 'theme'), false);
 });
 
 test('tidslåset: en tur låser reglaget, en lektion håller det inom sina år (#1322)', () => {
