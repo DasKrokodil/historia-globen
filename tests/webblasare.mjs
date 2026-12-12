@@ -20704,9 +20704,44 @@ async function run(browser, vp) {
         };
         await steg('Enter på Lager', lagerMedTangentbord, [true, false]);
         await steg('Enter på Hoppa till år med Lager öppet', () => enter('#year-jump'), [false, true]);
-        // Med Hoppa till år öppet: på mobil ligger Lager bakom Meny (som öppnas med Enter, utan att Meny själv anmäler sig som öppnad)
+        // Med Hoppa till år öppet: på mobil ligger Lager bakom Meny (som öppnas med Enter och numera själv anmäler sig som öppnad, #3533)
         await steg('Enter på Lager med Hoppa till år öppet', async () => { if (smal) await enter('#more-toggle'); await enter('#btn-layers'); }, [true, false]);
         await tp.keyboard.press('Escape');
+
+        // (a2, #3533) Meny (mobil) och Mer (dator) anmäler sig som öppnade: Enter på knappen stänger en öppen Hoppa till år (förut stod den kvar, bara
+        // tryck utanför hjälpte). På mobil dessutom: Lager öppnas ur Meny som förut (Meny stänger sig, Lager öppnas och står kvar, och Meny öppnas igen).
+        const menyKnapp = smal ? '#more-toggle' : '#btn-more';
+        await tomt();
+        await enter('#year-jump');
+        await tp.waitForSelector('#jump-pop', { state: 'visible', timeout: T.step });
+        await enter(menyKnapp);
+        await tp.waitForTimeout(150);
+        {
+          const [hopp] = await oppna(['jump-pop']);
+          const ae = await tp.getAttribute(menyKnapp, 'aria-expanded');
+          if (hopp) fel.push(`${tag}: Enter på ${smal ? 'Meny' : 'Mer'} lämnade Hoppa till år öppet`);
+          if (ae !== 'true') fel.push(`${tag}: ${smal ? 'Meny' : 'Mer'} har aria-expanded="${ae}" efter Enter (ska vara öppen)`);
+        }
+        // Escape stänger Meny/Mer
+        await tp.keyboard.press('Escape');
+        await tp.waitForTimeout(100);
+        if ((await tp.getAttribute(menyKnapp, 'aria-expanded')) !== 'false') fel.push(`${tag}: Escape stängde inte ${smal ? 'Meny' : 'Mer'}`);
+        if (smal) {
+          await tp.click('#more-toggle');
+          await tp.click('#btn-layers', { timeout: T.step });
+          await tp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(150);
+          const m = await tp.getAttribute('#more-toggle', 'aria-expanded');
+          if (m !== 'false') fel.push(`${tag}: Meny stängdes inte när Lager öppnades ur den (aria-expanded="${m}")`);
+          if (!(await oppna(['layer-menu']))[0]) fel.push(`${tag}: Lager stängdes direkt efter att ha öppnats ur Meny`);
+          await tp.click('#more-toggle');
+          await tp.waitForTimeout(150);
+          const [lager2] = await oppna(['layer-menu']);
+          const m2 = await tp.getAttribute('#more-toggle', 'aria-expanded');
+          if (m2 !== 'true') fel.push(`${tag}: Meny öppnades inte med Lager öppet (aria-expanded="${m2}")`);
+          if (lager2) fel.push(`${tag}: Lager stod kvar när Meny öppnades`);
+          await tp.keyboard.press('Escape');
+        }
 
         // (b) en dialog stänger Lager
         for (const [dialog, knapp] of [['help', '#btn-help'], ['settings', '#btn-settings'], ['sources-dialog', '#btn-sources']]) {
@@ -20789,7 +20824,7 @@ async function run(browser, vp) {
         if ((await ae('#btn-feedback')) !== 'true') fel.push(`${tag}: #btn-feedback har aria-expanded="${await ae('#btn-feedback')}" när Lämna förslag öppnats från Hjälp`);
         await tp.keyboard.press('Escape');
         if (errs.length) fel.push(`${tag}: sidfel ${errs[0]}`);
-        delar.push(`${tag}: Lager/Hoppa till år, dialog över Lager, aria-expanded${smal ? ', Stäng längst ned i fyra dialoger' : ', Stäng längst ned dolt'}`);
+        delar.push(`${tag}: Lager/Hoppa till år, ${smal ? 'Meny' : 'Mer'} stänger Hoppa till år, dialog över Lager, aria-expanded${smal ? ', Stäng längst ned i fyra dialoger' : ', Stäng längst ned dolt'}`);
       } catch (e) {
         fel.push(`${tag}: ${e.message.split('\n').slice(0, 2).join(' ')}`);
       } finally { await stangSida(tctx); }

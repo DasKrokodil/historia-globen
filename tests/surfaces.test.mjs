@@ -271,7 +271,7 @@ function oppnaSetup() {
   const log = [], open = new Set();
   const s = createSurfaces();
   const add = (id, group) => s.register(id, group, () => { open.delete(id); log.push(id); }, { isOpen: () => open.has(id), central: true });
-  add('layers', 'meny'); add('extra', 'meny'); add('jump', 'popover'); add('range', 'popover'); add('help', 'dialog'); add('sources', 'dialog'); add('panel', 'sidopanel');
+  add('layers', 'meny'); add('viewmenu', 'meny'); add('extra', 'meny'); add('jump', 'popover'); add('range', 'popover'); add('help', 'dialog'); add('sources', 'dialog'); add('panel', 'sidopanel');
   const show = id => { open.add(id); s.opened(id); };
   return { s, log, open, show };
 }
@@ -295,6 +295,25 @@ test('en öppnad dialog stänger öppna rullgardiner (Lager, Mer) och popovers, 
     assert.deepEqual([...open], [dialog], `${dialog} lämnade en rullgardin eller popover öppen`);
     open.clear();
   }
+});
+
+test('Meny och Mer anmäler sig som öppnade: de stänger Hoppa till år och andra menyer men inte sig själva (#3533)', () => {
+  for (const meny of ['viewmenu', 'extra']) {
+    const { open, show, log } = oppnaSetup();
+    open.add('jump'); open.add('layers'); open.add(meny === 'viewmenu' ? 'extra' : 'viewmenu');
+    show(meny);
+    assert.deepEqual([...open], [meny], `${meny} lämnade en popover eller en annan meny öppen`);
+    assert.ok(!log.includes(meny), `${meny} stängde sig själv när den öppnades`);
+  }
+  // Mobil: Lager öppnas ur Meny; Lager stänger Meny (som förut, #1167) och Meny stänger Lager när den öppnas igen, utan slinga
+  const { open, show, log } = oppnaSetup();
+  show('viewmenu');
+  show('layers');
+  assert.deepEqual([...open], ['layers']);
+  assert.deepEqual(log, ['viewmenu']);
+  show('viewmenu');
+  assert.deepEqual([...open], ['viewmenu']);
+  assert.deepEqual(log, ['viewmenu', 'layers']);
 });
 
 test('CLOSES: meny och popover stänger varandra och dialog stänger meny och popover; sidopanelen stänger inte popovers (#3518)', async () => {
