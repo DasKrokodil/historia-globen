@@ -14337,6 +14337,86 @@ async function run(browser, vp) {
     } finally { await kp.close(); }
   });
 
+  // Odlad mark (#3452, #8): HYDE 3.2.1 som en rad i bildlagret. Närmaste modellsteg utan toning (1500 ger 1500-bilden, 1000 ger 1000-bilden),
+  // märkningen "modellerad uppskattning (HYDE 3.2)" i teckenförklaringens rubrik (som syns även hopfälld i mobil) och i raden i Lager,
+  // klasserna med ord, krediten och källorna, och inget sidledsscroll vid 400 px. Texterna läses ur datan; testet hittar inte på några egna.
+  await check('odlad mark: rätt steg per år, märkning, klasser, kredit och bilden', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      await cpAw.goto(`${BASE}#y=1500&l=odlad-mark`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await cp.waitForFunction(() => document.querySelector('#layer-menu input[data-layer="odlad-mark"]')?.checked, null, { timeout: T.step });
+      const want = await cp.evaluate(async () => {
+        const { t } = await import('./js/model.js');
+        const row = (await (await fetch('data/bildlager.json')).json()).layers.find(r => r.id === 'odlad-mark');
+        const at = y => row.slices.find(x => y >= x.from && (x.to == null || y <= x.to));
+        const pick = y => { const x = at(y); return { id: x.id, file: x.file, title: t(x.title), caveat: t(x.caveat), credit: t(x.credit), opacity: x.opacity }; };
+        return { name: t(row.name), note: t(row.note), keys: row.keys.map(k => ({ swatch: k.swatch, text: t(k.text) })), y1500: pick(1500), y1000: pick(1000), y1900: pick(1900), yFore: pick(-3000), y1: pick(1) };
+      });
+      // Raden i Lager: namnet med "uppskattning" och märkningen i radens anmärkning
+      const menu = await cp.evaluate(() => {
+        const input = document.querySelector('#layer-menu input[data-layer="odlad-mark"]');
+        const row = input?.closest('label, li, .layer-row, div');
+        return { text: (row?.textContent ?? '').replace(/\s+/g, ' ').trim() };
+      });
+      if (!menu.text.includes(want.name) || !menu.text.includes(want.note)) throw new Error(`raden i Lager saknar namn eller märkning: "${menu.text}"`);
+      await cp.waitForFunction(title => document.querySelector('#religion-legend .rl-title')?.textContent === title, want.y1500.title, { timeout: T.step });
+      const legend = await cp.evaluate(() => {
+        const lg = document.getElementById('religion-legend');
+        const title = lg.querySelector('.rl-title');
+        const tb = title.getBoundingClientRect();
+        return { hidden: lg.hidden, titleText: title.textContent, titleVisible: tb.width > 0 && tb.height > 0, titleSize: parseFloat(getComputedStyle(title).fontSize), expanded: lg.querySelector('.rl-toggle')?.getAttribute('aria-expanded'),
+          note: lg.querySelector('[data-image-note="odlad-mark"]')?.textContent ?? '', credit: lg.querySelector('[data-image-credit]')?.textContent ?? '',
+          links: lg.querySelectorAll('[data-image-note="odlad-mark"] a[href^="https://"]').length,
+          keys: [...lg.querySelectorAll('[data-image-key]')].map(k => ({ swatch: k.getAttribute('data-image-key'), text: k.textContent.trim(), cls: !!k.querySelector(`.swatch.rl-${k.getAttribute('data-image-key')}`) })) };
+      });
+      if (legend.hidden) throw new Error('teckenförklaringen är dold');
+      if (!legend.titleVisible || legend.titleSize < 12) throw new Error(`rubriken syns inte eller är under 12 px (${legend.titleSize} px)`);
+      if (legend.titleText !== want.y1500.title || !legend.titleText.includes('HYDE 3.2')) throw new Error(`rubriken saknar märkningen om HYDE 3.2: "${legend.titleText}"`);
+      if (!legend.note.includes(want.y1500.caveat)) throw new Error(`teckenförklaringen saknar texten om uppskattningen: "${legend.note.slice(0, 120)}"`);
+      if (legend.credit !== want.y1500.credit) throw new Error(`kreditraden stämmer inte: "${legend.credit}"`);
+      if (legend.links !== 2) throw new Error(`${legend.links} källänkar, väntade 2 (HYDE och artikeln)`);
+      if (JSON.stringify(legend.keys.map(k => [k.swatch, k.text, k.cls])) !== JSON.stringify(want.keys.map(k => [k.swatch, k.text, true]))) throw new Error(`klasserna i teckenförklaringen stämmer inte: ${JSON.stringify(legend.keys)}`);
+      // Bilden per år: samma 2160 × 1080-bild på dator och mobil (en storlek), Indien 1900 i en klassfärg och haven genomskinliga
+      const px = await cp.evaluate(async files => {
+        const out = {};
+        for (const [k, file] of Object.entries(files)) {
+          const img = new Image(); img.src = file; await img.decode();
+          const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+          const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+          const a = (lat, lon) => ctx.getImageData(Math.floor((lon + 180) / 360 * c.width), Math.floor((90 - lat) / 180 * c.height), 1, 1).data;
+          out[k] = { size: [c.width, c.height], india: [...a(24.2, 80.2)], pacific: [...a(0, -140)], sahara: [...a(23, 10)] };
+        }
+        return out;
+      }, { y1900: want.y1900.file, y1000: want.y1000.file });
+      if (px.y1900.size.join('×') !== '2160×1080') throw new Error(`bilden är ${px.y1900.size.join('×')}, väntade 2160×1080`);
+      const odlingsfarger = ['82,102,15', '47,83,22', '15,55,26']; // --odling-1..3 i css/style.css
+      if (px.y1900.india[3] !== 255 || !odlingsfarger.includes(px.y1900.india.slice(0, 3).join(','))) throw new Error(`Indien 1900 är inte täckt i en av de tre klassfärgerna: ${px.y1900.india}`);
+      if (px.y1900.pacific[3] !== 0 || px.y1900.sahara[3] !== 0) throw new Error('Stilla havet och Sahara är inte genomskinliga 1900');
+      // Närmaste steg: åren väljer rätt bild, utan toning mellan stegen, och bilden före år 1 är nedtonad (opacity)
+      if (want.y1500.id !== 'odlad-mark-1500ad' || want.y1000.id !== 'odlad-mark-1000ad' || want.y1900.id !== 'odlad-mark-1900ad') throw new Error(`fel skiva per år: ${want.y1000.id}, ${want.y1500.id}, ${want.y1900.id}`);
+      if (!(want.yFore.opacity < 1 && want.y1.opacity === 1)) throw new Error(`nedtoningen före år 1 stämmer inte: före ${want.yFore.opacity}, år 1 ${want.y1.opacity}`);
+      // Året byts till 1000: teckenförklaringens rubrik följer och lagret laddar 1000-bilden
+      await cp.evaluate(() => { location.hash = location.hash.replace(/y=-?\d+/, 'y=1000'); });
+      await cp.waitForFunction(title => document.querySelector('#religion-legend .rl-title')?.textContent === title, want.y1000.title, { timeout: T.step });
+      const loaded = await cp.evaluate(file => performance.getEntriesByType('resource').some(e => e.name.endsWith(file)), want.y1000.file);
+      if (!loaded) throw new Error(`lagret laddade inte ${want.y1000.file} vid år 1000`);
+      const overflow = await cp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (overflow > 0) throw new Error(`sidledsscroll: ${overflow} px`);
+      errs.push(...cpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `${cp.viewportSize().width} px: rubriken "${want.y1500.title}" (${legend.titleSize} px), ${legend.keys.length} klasser med ord, kredit och ${legend.links} källor, rätt steg för 1000, 1500 och 1900`;
+    } finally { await cp.close(); }
+  });
+
   // Historisk karta (#2694): Ortelius världskarta 1570 som bildlager med fast tidsskiva, reglage för genomskinlighet, kreditrad och
   // inramning. Texterna läses ur datan och språkfilerna; testet hittar inte på några egna. Pixlarna mäts på Platt vys karta.
   const orteliusRow = JSON.parse(fs.readFileSync(new URL('../data/bildlager.json', import.meta.url), 'utf8')).layers.find(r => r.id === 'ortelius-1570');

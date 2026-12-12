@@ -127,6 +127,25 @@ def main():
         check(d['kalla'] == h.KALLA_ID and d['variabel'] == 'cropland' and (d['bredd'], d['hojd']) == (720, 360), f'{n}: huvudfälten')
         check(d['rutor_per_klass'][0] > 200000, f'{n}: de flesta rutor är klass 0 (hav, öken, is, lite eller ingen odling)')
         check(sum(d['rutor_per_klass']) == 720 * 360, f'{n}: alla rutor räknas')
+    # 5. Bilderna till bildlagret (#3452): rutnätet ritas om till PNG, rutorna blir 3 x 3 bildpunkter och klass 0 är genomskinlig
+    liten = [[0, 1, 2, 3], [3, 2, 1, 0]]
+    b, hh, pal, alfa, bild = h.las_png(h.rita_png(liten, faktor=2))
+    check((b, hh) == (8, 4), f'rita_png: måtten {(b, hh)}')
+    check(pal[1:] == [h.BILD_FARGER[1], h.BILD_FARGER[2], h.BILD_FARGER[3]] and alfa == [0, 255, 255, 255], f'rita_png: palett och alfa {pal} {alfa}')
+    check(bild == [[0, 0, 1, 1, 2, 2, 3, 3]] * 2 + [[3, 3, 2, 2, 1, 1, 0, 0]] * 2, f'rita_png: bildpunkterna {bild}')
+    check(h.rita_png(liten) == h.rita_png(liten), 'rita_png: samma indata ger samma bytes')
+    check(h.bildnamn('4000BC') == 'odlad-mark-4000bc.png' and h.bildnamn('0AD') == 'odlad-mark-0ad.png', 'bildnamn')
+    for n in namn:
+        grid = h.avkodar_rader(json.loads((mapp / h.namn_pa(n)).read_text(encoding='utf-8'))['rader'])
+        fil = ROOT / h.BILD_MAPP / h.bildnamn(n)
+        check(fil.is_file(), f'{fil} saknas: kör python3 -I tools/hyde_odling.py bilder')
+        check(fil.read_bytes() == h.rita_png(grid), f'{fil.name} är inte ritad ur data/hyde/odling-{n}.json (kör bilder igen)')
+    # Färgerna i bilden är samma som i css/style.css (teckenförklaringen); kontrasten mot landet provas i tests/odlad-mark.test.mjs
+    css = (ROOT / 'css' / 'style.css').read_text(encoding='utf-8')
+    import re
+    for k in (1, 2, 3):
+        hexv = re.search(rf'--odling-{k}:\s*#([0-9a-fA-F]{{6}})', css).group(1)
+        check(tuple(int(hexv[i:i + 2], 16) for i in (0, 2, 4)) == h.BILD_FARGER[k], f'--odling-{k} i css/style.css är inte samma som bildens färg')
     # Källposterna finns, med båda licenserna och anteckningen "Källorna skiljer sig"
     ks = {s['id']: s for s in json.loads((ROOT / 'data' / 'sources.json').read_text(encoding='utf-8'))['sources']}
     k = ks.get(h.KALLA_ID)

@@ -19,6 +19,9 @@
   --shelf-ink: #503a19;     /* istidens kust: snedstreck och kustlinje */
   --ice: #f1f4f6;           /* istidens kust (#1564): inlandsis i modellen, samma ton som i bilderna */
   --ice-edge: #788a96;      /* istidens kust: isens kant mot isfritt land */
+  --odling-1: #52660f;      /* odlad mark (#3452): 5-20 % av rutan, samma färg som i images/lager/odlad-mark-*.png (tools/hyde_odling.py); 3,2:1 mot --land */
+  --odling-2: #2f5316;      /* odlad mark: 20-50 % av rutan, 4,4:1 mot --land */
+  --odling-3: #0f371a;      /* odlad mark: minst 50 % av rutan, 6,5:1 mot --land */
   --danger: #e0675a;
   --ok: #8fc48e;
   --medal: #10202c;        /* markörernas botten (#242), samma som GROUND i layers/events.js */
@@ -2572,6 +2575,11 @@ details.used-by summary:hover { color: var(--parchment); }
 .religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 1px; background: var(--parchment); box-shadow: 0 0 0 1.5px var(--night); }
 .religion-legend .rl-shelf { border-bottom: 2px solid var(--shelf-ink); box-sizing: border-box; background: repeating-linear-gradient(45deg, var(--shelf-ink) 0 1.2px, var(--shelf) 1.2px 5px); }
 .religion-legend .rl-ice { border: 1px solid var(--ice-edge); box-sizing: border-box; background: var(--ice); }
+/* odlad mark (#3452): tre gröna steg med ljus kant, så att den mörkaste rutan syns mot panelen */
+.religion-legend :is(.rl-crop1, .rl-crop2, .rl-crop3) { border: 1px solid var(--parchment-dim); box-sizing: border-box; }
+.religion-legend .rl-crop1 { background: var(--odling-1); }
+.religion-legend .rl-crop2 { background: var(--odling-2); }
+.religion-legend .rl-crop3 { background: var(--odling-3); }
 .religion-legend .rl-fade { display: block; margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
 .religion-legend .rl-fade .link-btn { font: inherit; padding: 0; }
 .religion-legend .rl-body > .rl-fade:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
