@@ -13,29 +13,30 @@ const css = read('css/style.css').replace(/\/\*[\s\S]*?\*\//g, ''); // utan komm
 const html = read('index.html');
 const THEME_WORD = { sv: /teman/i, en: /themes/i, de: /Themen/, es: /temas/i, fr: /thèmes/i };
 
-test('Kom igång nämner teman och Sök och följ på alla fem språk', () => {
+test('Kom igång nämner teman och knappen Teman på alla fem språk (#3465: knappen ersätter vägen via Sök och följ)', () => {
   const step = intro.steps.find(s => s.kind === 'choices');
   for (const l of LANGS) {
     assert.match(step.text[l], THEME_WORD[l], `${l}: Kom igång nämner inte teman`);
-    assert.ok(step.text[l].includes(dicts[l]['top.focus']), `${l}: Kom igång ska säga var temana finns (${dicts[l]['top.focus']})`);
+    assert.ok(step.text[l].includes(dicts[l]['top.themes']), `${l}: Kom igång ska säga var temana finns (knappen ${dicts[l]['top.themes']})`);
   }
 });
 
-test('Hjälp nämner teman och Sök och följ på alla fem språk, och index.html har samma svenska text', () => {
+test('Hjälp nämner teman, knappen Teman och Sök och följ på alla fem språk, och index.html har samma svenska text', () => {
   for (const l of LANGS) {
     const text = dicts[l]['help.s3t'];
     assert.match(text, THEME_WORD[l], `${l}: Hjälp nämner inte teman`);
-    assert.ok(text.includes(dicts[l]['top.focus']), `${l}: Hjälp ska säga var temana finns`);
+    assert.ok(text.includes(dicts[l]['top.focus']), `${l}: Hjälp ska fortfarande säga var krig, riken och religioner finns`);
+    assert.ok(text.includes(dicts[l]['top.themes']), `${l}: Hjälp ska säga var temana finns (knappen ${dicts[l]['top.themes']})`);
   }
   assert.ok(html.includes(`>${dicts.sv['help.s3t']}</span>`), 'den svenska reservtexten i index.html ska vara samma som sv.json');
 });
 
-test('Sök och följ har en mening om att teman finns och var, på alla fem språk', () => {
+test('Sök och följ har en mening om att teman finns och var (knappen Teman), på alla fem språk', () => {
   for (const l of LANGS) {
     const text = dicts[l]['focus.themesHint'];
     assert.ok(text && text.length > 20, `${l}: saknar focus.themesHint`);
     assert.match(text, THEME_WORD[l], `${l}: meningen nämner inte teman`);
-    assert.ok(text.includes(dicts[l]['focus.tab.themes']), `${l}: meningen ska nämna fliken (${dicts[l]['focus.tab.themes']})`);
+    assert.ok(text.includes(dicts[l]['top.themes']), `${l}: meningen ska nämna knappen (${dicts[l]['top.themes']})`);
   }
   const menu = read('js/ui/focusmenu.js');
   assert.match(menu, /ui\('focus\.themesHint'\)/, 'focusmenu.js ska visa meningen');
