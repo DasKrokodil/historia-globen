@@ -77,13 +77,24 @@ check(any('kategorier' in x for x in warn(land(cats=2, n=10) + [ev(900, 'natur',
 check(len(warn([ev(-5), ev(5)])) == 3, f'två händelser, två sekler och en kategori ska ge tre varningar: {warn([ev(-5), ev(5)])}')
 check(len({e['start'] // 100 for e in [ev(-5), ev(5)]}) == 2, 'ett år före och ett efter år 0 ska vara olika sekler')
 
+# Globala händelser (#3386, scope "global") saknar location och räknas inte till något land: de hoppas över, alla övriga räknas som förut (#3448)
+def synliga_punkter(events):
+    return [e for e in events
+            if e.get('review') in ('source-checked', 'two-sources') and (e.get('location') or {}).get('type') == 'Point']
+
+
+_punkt = {'id': 'p', 'review': 'source-checked', 'location': {'type': 'Point', 'coordinates': [10, 50]}}
+_global = {'id': 'g', 'review': 'source-checked', 'scope': 'global'}  # ingen location, ingen place
+_utkast = {'id': 'u', 'review': 'draft', 'location': {'type': 'Point', 'coordinates': [11, 51]}}
+check(synliga_punkter([_punkt, _global, _utkast]) == [_punkt],
+      'en global händelse utan location ska hoppas över utan att krascha, och en vanlig synlig händelse ska räknas')
+
 # 2. Hela valideringen mot en kopia av dist/
 dist = ROOT / 'dist'
 if not (dist / 'data' / 'platser.json').is_file():
     fel.append('dist/ saknas: kör bash scripts/build-site.sh först')
 else:
-    events = [e for e in json.loads((dist / 'data' / 'events.json').read_text(encoding='utf-8'))['events']
-              if e.get('review') in ('source-checked', 'two-sources') and e['location']['type'] == 'Point']
+    events = synliga_punkter(json.loads((dist / 'data' / 'events.json').read_text(encoding='utf-8'))['events'])
     pts = [e['location']['coordinates'][:2] for e in events]
     # Ruta runt en händelse med 5–11 händelser inom rutan (och inom en säkerhetsmarginal på 0,5° för kustmarginalen)
     box = None
