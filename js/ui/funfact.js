@@ -218,6 +218,7 @@ export class FunFacts {
     try { localStorage.setItem('hg-ff-min', on ? '1' : '0'); } catch { /* utan lagring */ }
     this._show();
     if (!narrow.matches) (on ? this.tab : this.min).focus?.();
+    else if (on && this.root.contains(document.activeElement) && this.handle) this.handle.focus({ preventScroll: true }); // Dölj i arket (#3522): fokus till handtaget, inte till en knapp som döljs
   }
 
   /** Faktarutan ersätter kortet i bred skärm, men aldrig mobilens ark. */

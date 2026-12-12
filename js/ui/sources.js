@@ -144,14 +144,14 @@ export class SourcesDialog {
    * subject (#1860): vad urvalet gäller, så att raden överst säger rätt ord: 'funfact' (fun fact, standard), 'card'
    * (Samtidigt-kortet när det är ett krig eller ett rikes berättelse) eller 'tour' (ett steg i en tur).
    */
-  open(highlightIds = null, subject = 'funfact') {
+  open(highlightIds = null, subject = 'funfact', opener = null) {
     const token = this.opening = {};
     if (!this.prepared) {
       this.body.innerHTML = `<p class="detail-loading" role="status">${esc(ui('sources.loading'))}</p>`;
-      this._reveal();
+      this._reveal(opener);
       loadForSources().then(() => {
         this.prepared = true;
-        if (this.opening === token && !this.root.hidden) this.open(highlightIds, subject);
+        if (this.opening === token && !this.root.hidden) this.open(highlightIds, subject, opener);
       }).catch(err => { console.error(err); this.body.innerHTML = `<p>${esc(ui('sources.loadFailed'))}</p>`; });
       return;
     }
@@ -241,7 +241,7 @@ export class SourcesDialog {
     this.render();
     this.showVersion();
     this.showNews();
-    this._reveal();
+    this._reveal(opener);
     // Religionsdatan laddas först när den behövs; religionernas källor fylls i när den har kommit
     if (!religionsDoc) {
       loadReligions().then(doc => {
@@ -343,9 +343,15 @@ export class SourcesDialog {
     }).catch(err => console.error('Versionsinformationen kunde inte laddas', err));
   }
 
-  /** Visar dialogen och flyttar fokus in i den (#246); returnTo = det som hade fokus innan. */
-  _reveal() {
-    this.returnTo = this.root.hidden ? document.activeElement : this.returnTo;
+  /**
+   * Visar dialogen och flyttar fokus in i den (#246); returnTo = knappen som öppnade den (`opener`, #3522: en pekskärm ger inte knappen fokus,
+   * och stängregistret läser den för att låta ett kort stå kvar under dialogen), annars det som hade fokus innan.
+   */
+  _reveal(opener = null) {
+    if (this.root.hidden) {
+      this.returnTo = opener ?? document.activeElement;
+      this.returnHost = this.returnTo?.closest?.('#detail') ?? null; // kortet kan ritas om medan Källor är öppen: då går fokus till dess kryss
+    }
     this.root.hidden = false;
     this.body.scrollTop = 0;
     this.root.querySelector('#sources-close')?.focus({ preventScroll: true }); // fokus in i dialogen (#246)
@@ -446,9 +452,11 @@ export class SourcesDialog {
   hide() {
     this.root.hidden = true;
     // Fokus tillbaka dit den var, normalt knappen Om källorna (#246)
-    const to = this.returnTo?.isConnected ? this.returnTo : this.openBtn;
-    this.returnTo = null;
+    const host = this.returnHost?.isConnected && !this.returnHost.hidden ? this.returnHost.querySelector('[data-close]') : null;
+    const to = this.returnTo?.isConnected && this.returnTo.getClientRects().length ? this.returnTo : host ?? this.openBtn;
+    this.returnTo = null; this.returnHost = null;
     to?.focus?.({ preventScroll: true });
+    if (host && document.activeElement !== to) host.focus({ preventScroll: true }); // knappen tog inte emot fokus: kortets kryss i stället (#3522)
   }
 }
 

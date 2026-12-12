@@ -508,8 +508,8 @@ async function start() {
   // när dialogen visar dem (Om källorna laddar alla händelsers källor först)
   ff.onSources = f => sources.open(() => f.kind === 'empire' ? f.sources
     : [...new Set(f.events.flatMap(id => data.byId[id]?.sources ?? []))], f.kind ? 'card' : 'funfact'); // rätt ord överst (#1860)
-  panel.onSources = () => sources.open(); // knappen Om källorna under (i) vid granskningsstatusen (#310)
-  panel.onAboutSources = () => sources.open(null, 'card');
+  panel.onSources = opener => sources.open(null, 'funfact', opener); // knappen Om källorna under (i) vid granskningsstatusen (#310)
+  panel.onAboutSources = opener => sources.open(null, 'card', opener); // knappen i kortet: kortet står kvar under Källor (#3522)
   sources.onSettings = (...a) => app.refresh(...a);
 
   // Mobilpanelen (#239): när man drar i globen stängs Samtidigt-kortet, så att globen syns. Ett tryck räknas inte.
@@ -763,6 +763,16 @@ async function start() {
     if (!placeCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
     app.select(null, false);
   }, { isOpen: placeCardOpen, central: false });
+  // Händelsekortet (faktarutan för en händelse, ett rike eller en religion; #3522, stängregeln del 3) står i samma grupp: en öppnad meny
+  // eller dialog stänger det, så att det inte står kvar bakom med ett täckt kryss. Som platskortet står det kvar när dialogen öppnades
+  // inifrån kortet (månvyn, Hjälpens ordförklaringar, Förslag, Om källorna), och Escape och krysset är dess egna (panel.js). Samtidigt-
+  // panelen stänger det bara i smal skärm: i bred skärm delar de läsyta (#998). Kortet anropar inte opened(), så det stänger inget själv.
+  const eventCardOpen = () => !$('detail').hidden && !$('detail').classList.contains('detail-place');
+  surfaces.register('event-card', 'kort', (refocus, by) => {
+    if (!eventCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
+    if (by === 'panel' && !narrow.matches) return;
+    app.select(null, false);
+  }, { isOpen: eventCardOpen, central: false });
   // Menyerna stängs av det centrala Escape (#3495; förut egna lyssnare i varje meny) och lägger då fokus på sin knapp som förut.
   // isOpen gör att lägena (Platt vy, Fokus, regionvyn) ser dem genom surfaces.anyOpen().
   const menu = (id, isOpen, close, button) => surfaces.register(id, 'meny', refocus => {
@@ -1039,7 +1049,9 @@ async function start() {
   surfaces.watch('settings', $('settings'), 'dialog', refocus => settingsCard.close(refocus !== false), { opener: $('btn-settings') });
   surfaces.watch('about', $('about'), 'dialog', refocus => aboutCard.close(refocus !== false), { opener: $('btn-about') });
   surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: $('btn-teacher') });
-  surfaces.watch('sources', $('sources-dialog'), 'dialog', () => sources.hide(), { opener: $('btn-sources') });
+  // Källor: knappen är den som öppnade dialogen (sources.returnTo, till exempel Om källorna i ett kort), annars Om källorna i Mer, så att
+  // ett kort som dialogen öppnades ifrån står kvar under den (#3522)
+  surfaces.watch('sources', $('sources-dialog'), 'dialog', () => sources.hide(), { opener: () => (sources.returnTo?.isConnected ? sources.returnTo : $('btn-sources')) });
   surfaces.watch('intro', $('intro'), 'dialog', refocus => intro.close(refocus !== false), { opener: $('btn-intro') });
   surfaces.watch('quiz', $('quiz'), 'dialog', refocus => quiz.close(refocus !== false), { opener: $('btn-teacher') });
   surfaces.watch('feedback', $('feedback'), 'dialog', () => feedback.close(), { opener: () => feedback.opener });

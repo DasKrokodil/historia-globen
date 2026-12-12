@@ -4,7 +4,7 @@
 import { t, tagViewNote, formatYear, pluralUi } from '../model.js';
 import { coverageYear, countMissing } from '../layer-coverage.js';
 import { ui } from '../i18n.js';
-import { fitAboveTimebar } from './timebar-room.js';
+import { fitAboveTimebar, fitAboveTourExit } from './timebar-room.js';
 
 async function getJSON(path) {
   const res = await fetch(path);
@@ -430,6 +430,7 @@ export class LayerMenu {
     this.menu.style.maxHeight = `calc(100dvh - ${r.bottom + 24}px)`; // lång meny rullar i stället
     this.menu.hidden = false;
     fitAboveTimebar(this.menu); // slutar ovanför tidsreglaget (#3418)
+    fitAboveTourExit(this.menu); // och under en tur i smal skärm ovanför turkortets Lämna turen (#3522)
     this.button.setAttribute('aria-expanded', 'true');
     this.onOpen();
     // Fokus in i menyn (#246): första synliga kontrollen. Kryssknappen är dold på dator och kan inte få fokus (#1578)

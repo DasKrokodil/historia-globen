@@ -316,7 +316,7 @@ export class FlatMap {
   /**
    * Knapparna efter zoomen (#3496): "+" och "−" är aria-disabled (dämpade, men kvar i tabbordningen så att tangentbordet inte tappar
    * sin plats) vid zoomens gräns, och Återställ säger "Hela världen" i vanlig Platt karta men "Återställ kartan" i regionvyn, där
-   * den ramar in platsen igen. Det tillgängliga namnet är alltid "Återställ kartan"; hjälptexten är det som ögat får.
+   * den ramar in platsen igen. Knappen har ett och samma namn (#3522): det tillgängliga namnet (aria-label) är detsamma som hjälptexten (title).
    */
   _syncZoomButtons() {
     const { zoomIn, zoomOut, reset } = this._zoomButtons;
@@ -326,6 +326,7 @@ export class FlatMap {
     set(zoomOut, this.zoom <= lo + 1e-6);
     const help = ui(this._region ? 'flat.reset' : 'flat.world');
     if (reset.title !== help) reset.title = help;
+    if (reset.getAttribute('aria-label') !== help) reset.setAttribute('aria-label', help);
   }
 
   /** Zooma med faktorn f kring punkten at (i kartans skärmkoordinater, standard mitten). */
