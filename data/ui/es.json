@@ -592,7 +592,7 @@
   "status.hits": ["{n} acontecimiento", "{n} acontecimientos"],
   "status.noCard": "No hay tarjeta «¿Sabía que…?» para este año.",
   "panel.near": "{count} más en {within}",
-  "panel.countNote": "El número del botón Al mismo tiempo cuenta solo lo que está en curso justo en ese momento. Los acontecimientos cercanos en el tiempo aparecen en la lista, pero no se cuentan.",
+  "panel.countNote": "Los números de las pestañas cuentan lo que está en curso y lo que está cerca en el tiempo. El número del botón Al mismo tiempo cuenta solo lo que está en curso.",
   "panel.earlier": ["hace {n} año", "hace {n} años"],
   "panel.later": ["dentro de {n} año", "dentro de {n} años"],
   "panel.earlierDays": ["hace {n} día", "hace {n} días"],

@@ -560,7 +560,6 @@
       <button id="panel-close" type="button" class="panel-x" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
       <h2 data-i18n="panel.title">Samtidigt i världen</h2>
       <p id="panel-sub" class="panel-sub"></p>
-      <p id="panel-count-note" class="panel-count-note" data-i18n="panel.countNote" hidden>Talet på knappen Samtidigt räknar bara det som pågår just då. Det som ligger nära i tid står i listan men räknas inte.</p>
     </div>
     <!-- Urvalsmarkeringen (#1139): syns bara när vyn Översikt är på; texten och knappen sätts av js/ui/panel.js -->
     <p id="panel-tag-note" class="panel-tag-note" hidden><span id="panel-tag-text"></span> <button id="panel-tag-all" type="button" class="link-btn"></button></p>
@@ -570,6 +569,8 @@
     <div id="panel-filters" class="filters panel-filters" role="group" aria-label="Kategorier i listan och på globen" data-i18n-aria-label="panel.filters" hidden></div>
     <!-- En flik per världsdel (beslut i #1782, alternativ C); fylls av js/ui/panel.js -->
     <div id="panel-tabs" class="panel-tabs" role="tablist" aria-label="Världsdel" data-i18n-aria-label="panel.regionsLabel" hidden></div>
+    <!-- Förklarar flikarnas siffror mot talet på knappen (#2956); står direkt under flikarna, där siffrorna syns (#3498) -->
+    <p id="panel-count-note" class="panel-count-note" data-i18n="panel.countNote" hidden>Flikarnas siffror räknar det som pågår och det som ligger nära i tid. Talet på knappen Samtidigt räknar bara det som pågår.</p>
     <div id="event-list" class="event-list"></div>
   </aside>
 
