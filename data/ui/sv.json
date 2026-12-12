@@ -388,6 +388,7 @@
   "layers.coverageBeforeApprox": "Ingen data för året · data från cirka {year}",
   "layers.coverageAfter": "Ingen data för året · data till {year}",
   "layers.coverageAfterApprox": "Ingen data för året · data till cirka {year}",
+  "layers.compareOff": "Av i jämförelsen av två tider · stöds inte där än",
   "layers.groupMissing": ["{n} saknar data här", "{n} saknar data här"],
   "layers.fixedYear": "Kartans år: {year}. Den följer inte tidsreglaget.",
   "layers.opacity": "Genomskinlighet",
