@@ -3649,7 +3649,8 @@ async function run(browser, vp) {
       };
       const muren = await step('kinesiska-muren');
       if (muren.mark !== 'Kinesiska muren') throw new Error(`steget om muren har markören "${muren.mark}"`);
-      if (muren.events !== false || muren.count !== '–') throw new Error(`steget om muren visar händelser (lager ${muren.events}, räknare ${muren.count})`);
+      // Märket säger "av" när lagret är av (#3498, beslut D2 a), inte ett streck
+      if (muren.events !== false || muren.count !== 'av') throw new Error(`steget om muren visar händelser (lager ${muren.events}, räknare ${muren.count})`);
       const ny = await step('washingtons-tander');
       if (ny.mark !== 'Federal Hall, New York' || ny.events !== false) throw new Error(`steget om Washington: markören "${ny.mark}", händelser ${ny.events}`);
       const frankrike = await step('lat-dem-ata-kakor');
@@ -9603,13 +9604,17 @@ async function run(browser, vp) {
       return 'årtalet och Lämna platsens karta går att nå';
     } }));
 
-  await check('platskartan har läsbart stängt ark och fri karta i halvt läge (#2154)', () =>
+  // Stående mobil (#3345, beslut 2026-12-11): medan platsens karta är öppen göms platskortet i litet läge (namnet står i fokusraden), och Om platsen
+  // i fokusraden lyfter arket till halvt läge med rubriken läsbar och fokuserad. Kartan ska vara fri i halvt läge.
+  await check('platskartan har läsbart ark och fri karta i halvt läge (#2154, #3345)', () =>
     provaPlatskarta({ width: 400, height: 800, place: 'skane', touch: true, test: async (pg, open, clear) => {
       await open('flat-region-back');
-      const title = pg.locator('#detail[data-sheet="closed"] .place-head h3');
+      await pg.locator('#detail[data-sheet="closed"]').waitFor({ state: 'hidden', timeout: T.step }); // göms i litet läge (#3345)
+      await clear('#focus-facts');
+      await pg.locator('#focus-facts').press('Enter');
+      const title = pg.locator('#detail[data-sheet="half"] .place-head h3');
       await title.waitFor({ state: 'visible', timeout: T.step });
-      if ((await title.innerText()).trim() !== 'Skåne') throw new Error('platsnamnet saknas i stängt ark');
-      await pg.locator('#detail-handle').press('ArrowUp');
+      if ((await title.innerText()).trim() !== 'Skåne') throw new Error('platsnamnet saknas i arket');
       await pg.waitForFunction(() => {
         const card = document.querySelector('#detail[data-sheet="half"]');
         const flat = document.querySelector('#flat-view');
@@ -18098,7 +18103,8 @@ async function run(browser, vp) {
         await wp.waitForSelector('#event-list .event-item', { state: 'attached', timeout: T.step });
       };
       const row = () => wp.evaluate(() => document.getElementById('year-segment').textContent.trim());
-      const metas = () => wp.evaluate(() => [...document.querySelectorAll('#event-list .event-item .meta')].map(m => m.textContent));
+      // Metaraden börjar med kategorin som text (.cat, #3409, U-27); riktningen kommer efter den, så .cat räknas bort här
+      const metas = () => wp.evaluate(() => [...document.querySelectorAll('#event-list .event-item .meta')].map(m => { const c = m.cloneNode(true); c.querySelectorAll('.cat').forEach(n => n.remove()); return c.textContent; }));
       const labels = () => wp.evaluate(() => [...document.querySelectorAll('#labels .glabel')].map(l => l.textContent));
       const want = async (hash, pattern) => {
         await open(hash);
@@ -18124,7 +18130,7 @@ async function run(browser, vp) {
       if ((sub.match(/pågår/g) ?? []).length !== 1 || /träffar/.test(sub)) throw new Error(`panelens sammanfattning upprepar sig: ${sub}`);
       await wp.click('#btn-panel');
       const nearButton = wp.locator('#event-list .event-item.is-near .event-btn:visible').first();
-      const direction = (await nearButton.locator('.meta').textContent()).split(' · ')[0];
+      const direction = (await nearButton.locator('.meta').evaluate(m => { const c = m.cloneNode(true); c.querySelectorAll('.cat').forEach(n => n.remove()); return c.textContent; })).split(' · ')[0];
       // Knappens aria-label sätter det tillgängliga namnet (och ersätter den synliga texten): riktningen står där exakt en gång.
       // ariaSnapshot() räknas inte: den skriver både namnet och barntexten och visar därför frasen två gånger utan att den läses två gånger.
       const spoken = (await nearButton.getAttribute('aria-label')) ?? '';
