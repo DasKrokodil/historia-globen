@@ -1449,9 +1449,16 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
   background: var(--parchment); transform: rotate(45deg); border-radius: 1px;
 }
 .troute { position: absolute; top: 10px; width: 3px; height: 16px; margin-left: -1.5px; border-radius: 2px; }
-/* Markeringarna (#1138): de är små (6, 9 och 3 px) men får ingen utökad osynlig träffyta. De stoppar pointerdown (se timeline.js), så en
-   yta på 24 px skulle stjäla drag och klick i reglaget intill varje markering (två befintliga kontroller föll när det prövades).
-   WCAG 2.5.8 godtar det som "likvärdig kontroll": varje markering har ett alternativ i Samtidigt-listan, och reglaget är tabbstoppet (#1003). */
+/* Markeringarna är små (6, 9 och 3 px) och får ingen utökad yta på sig själva (#1138): ett ::after på märket kunde täcka grannmärket eller stjäla drag och klick
+   i reglaget intill. Temamärkena (.tdot) och Visste du?-märkena (.tff) får i stället osynliga träffytor i ett eget skikt under märkena (#3464,
+   js/timeline.js, _drawZones): minst 24 × 24 px, upp till 44 px breda där grannen ligger längre bort. Utseendet är oförändrat. Märket är alltid
+   överst, så en yta kan inte ta ett tryck från ett märke, ett spann eller reglaget; trycket på ytan visar märkets not och går vidare till reglaget.
+   Ytan för Visste du? ligger över prickraden (upp till stegknapparnas underkant, 8 px över reglaget) och temamärkets ytan under den. */
+.track-zones { position: absolute; left: 0; right: 0; top: 0; height: 30px; pointer-events: none; }
+.tz { position: absolute; display: block; width: clamp(24px, calc(var(--g, 1) * 100%), 44px); height: 24px; transform: translateX(-50%); pointer-events: auto; cursor: pointer; }
+.tz-dot { top: 6px; }
+.tz-ff { top: -8px; }
+.track.storied .tz-ff { top: 14px; } /* i ett krig sitter Visste du?-märket nere på linjen (6 px, 23 px från överkanten) */
 .tdot:focus-visible, .tspan:focus-visible, .tff:focus-visible, .troute:focus-visible { outline: 2px solid var(--parchment); outline-offset: 3px; z-index: 2; }
 /* Engångstips vid tidslinjen (#996). Tipset ligger över tidsradens nedersta rad, där teckenförklaringen står, och tar ingen höjd (#1302):
    som rad i flödet gjorde det tidsraden 22 px högre medan det syntes, så att stegknapparna täckte Samtidigt-kortet (mobil) och fokusraden låg över
@@ -2102,9 +2109,9 @@ details.used-by summary:hover { color: var(--parchment); }
   border: 1px solid var(--brass-deep);
   border-radius: 999px;
 }
-.focus-label { font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.focus-label { font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .focus-title { font: 400 16px/1.2 var(--f-display); }
-.focus-state { font: 400 11px/1 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
+.focus-state { font: 400 12px/1 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
 .focus-action {
   font: 600 12px/1 var(--f-mono); color: var(--night); background: var(--brass);
   border: 1px solid var(--brass); border-radius: 999px; padding: 7px 11px; cursor: pointer; white-space: nowrap;
@@ -2259,7 +2266,7 @@ details.used-by summary:hover { color: var(--parchment); }
   .focus-label { display: none; }
   /* Rubriken får två rader i stället för att klippas i mitten av namnet eller årsspannet (#2781) */
   .focus-title { flex: 1 1 64px; font-size: 14px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; min-width: 0; }
-  .focus-state { font-size: 10px; }
+  .focus-state { font-size: 12px; }
   .focus-action { padding: 7px 10px; font-size: 12px; }
   .focus-bar .chip-btn { white-space: nowrap; padding: 7px 10px; font-size: 12px; }
   #focus-bar .focus-event-step { min-height: 44px; }

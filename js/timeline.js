@@ -131,6 +131,11 @@ const fmtDays = r => { const n = fmtNum(r * DAYS_PER_YEAR); return ui('time.rate
 
 const SCALE_NOTE_MS = 5000; // så länge skalraden står kvar efter sista flytten (#1313)
 const MARK_NOTE_MS = 4000; // så länge markeringsnoten står kvar efter ett tryck på en markering (#3407, U-11)
+/** Avståndet (andel av reglaget) från varje plats till närmaste annan plats av samma slag; Infinity om den är ensam. Samma plats räknas en gång (#3464). */
+export function nearestGaps(positions) {
+  const xs = [...new Set(positions)].sort((p, q) => p - q);
+  return new Map(xs.map((x, i) => [x, Math.min(i ? x - xs[i - 1] : Infinity, i < xs.length - 1 ? xs[i + 1] - x : Infinity)]));
+}
 const DENSITY_LIMIT = 80; // fler händelsemärken än så blir ett täthetsband i översikten (#1000)
 
 /**
@@ -138,7 +143,7 @@ const DENSITY_LIMIT = 80; // fler händelsemärken än så blir ett täthetsband
  * Reglaget som visas räknas ur året (`scale`): ingen annan del av tillståndet säger vilket det är, så `y=` och gamla länkar fungerar som förut.
  */
 export class Timeline extends EventTarget {
-  constructor({ track, thumb, segs, ticks, dots, ffMarks, chapters, warMarks, markNote, scaleNote, playBtn, playIcon, stepBtns, speedBtn, pauseNote, pauseText, pauseGo, status }, scales = HUMAN_SCALES) {
+  constructor({ track, thumb, segs, ticks, zones, dots, ffMarks, chapters, warMarks, markNote, scaleNote, playBtn, playIcon, stepBtns, speedBtn, pauseNote, pauseText, pauseGo, status }, scales = HUMAN_SCALES) {
     super();
     this.scales = Array.isArray(scales) ? scales : [scales];
     this._year = this.clampYear(1325);
@@ -163,6 +168,7 @@ export class Timeline extends EventTarget {
     // Hastighet i år per sekund (#164). Det gamla sparade värdet ('hg-speed', ×-faktor) ignoreras.
     this.speed = this.scale.defaultSpeed;
     try { const v = Number(localStorage.getItem('hg-speed-ars')); if (this.scale.speeds.includes(v)) this.speed = v; } catch { /* utan lagring */ }
+    this.zonesEl = zones ?? null; // osynliga träffytor under märkena (#3464); utan skiktet ritas inga
     this.dotsEl = dots; this.ffEl = ffMarks; this.chaptersEl = chapters; this.warEl = warMarks; this.markNote = markNote; this.scaleNoteEl = scaleNote; this._scaleTimer = 0; this._markTimer = 0;
     this._story = null; // kapitel och markeringar när man följer ett krig (#244)
     this._drawScale();
@@ -658,6 +664,8 @@ export class Timeline extends EventTarget {
     this._marks = [all, { curated }]; // alla märken, så att ett byte av reglage eller Fokus kan välja om
     this.dotsEl.replaceChildren();
     this.ffEl.replaceChildren();
+    this.zonesEl?.replaceChildren();
+    const zones = []; // { kind: 'dot' | 'ff', at: plats 0–1, mark } för märkena som får en osynlig träffyta (#3464)
     const show = mark => {
       if (!this.markNote) return;
       this.markNote.textContent = mark.label;
@@ -694,6 +702,33 @@ export class Timeline extends EventTarget {
       d.addEventListener('focus', () => show(mark));
       d.addEventListener('click', e => { e.stopPropagation(); show(mark); });
       (mark.type === 'funfact' ? this.ffEl : this.dotsEl).append(d);
+      if (d.classList.contains('tdot')) zones.push({ kind: 'dot', at: a, mark });
+      else if (d.classList.contains('tff')) zones.push({ kind: 'ff', at: a, mark });
+    }
+    this._drawZones(zones, show);
+  }
+
+  /**
+   * Osynliga träffytor under märkena (#3464): temamärkena (tdot, 6 × 6 px) och Visste du?-märkena (tff, cirka 13 × 13 px) är för små att träffa,
+   * så varje märke får en yta av minst 24 × 24 px (WCAG 2.5.8) och upp till 44 px bred där grannen ligger längre bort. Ytorna ligger i ett eget
+   * skikt UNDER märkena, inte som ::after på dem: då kan en yta aldrig täcka ett grannmärke, och märkena, spannen, kapitelbanden och reglaget
+   * behåller sina egna tryckytor. Ett tryck på en yta gör det märket gör (visar noten) och går vidare till reglaget, som hoppar till året vid
+   * fingret. Bredden räknas som andel av reglaget (--g, avstånd till närmaste granne av samma slag), så den följer med när fönstret ändrar storlek.
+   */
+  _drawZones(zones, show) {
+    if (!this.zonesEl) return;
+    for (const kind of ['dot', 'ff']) {
+      const mine = zones.filter(z => z.kind === kind);
+      const gap = nearestGaps(mine.map(z => z.at));
+      for (const z of mine) {
+        const el = document.createElement('span');
+        el.className = `tz tz-${kind}`;
+        el.style.left = `${z.at * 100}%`;
+        const g = gap.get(z.at);
+        if (Number.isFinite(g)) el.style.setProperty('--g', g.toFixed(5));
+        el.addEventListener('pointerdown', () => show(z.mark));
+        this.zonesEl.append(el);
+      }
     }
   }
 

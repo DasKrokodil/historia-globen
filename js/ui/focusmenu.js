@@ -280,6 +280,10 @@ export class FocusMenu {
     </div>` : '';
     const intro = !q && relevance && tm && groups.some(g => !g.all && !g.tree)
       ? `<div class="layer-note pad">${esc(ui('focus.nearFirst', { window: tm.label }))}</div>` : '';
+    // Teman hittas inte av dem som inte öppnar fliken (#3464, del av #3460): en mening överst i Alla säger att de finns och var. Texten är ett eget nyckelvärde,
+    // så att den lätt byts mot en hänvisning till en egen Teman-knapp när den kommer.
+    const themesHint = !q && this.tab === 'Alla' && this.groups.some(g => g.title === 'Teman' && g.items.length)
+      ? `<div class="layer-note pad focus-themes-hint">${esc(ui('focus.themesHint'))}</div>` : '';
     // Länder och landskap (#1261): urvalsraden står överst (inte sist bakom rullningen). N är länderna på nivån land i trädet, räknade ur de
     // laddade platserna, inte träffarna; ett landskap vars land saknas räknas som eget land, som i treeHtml. Ingen siffra för alla länder (saknar källa).
     const places = this.groups.find(g => g.title === PLACES);
@@ -324,7 +328,7 @@ export class FocusMenu {
     const placeStatus = placeError
       ? `<div class="focus-missing"><p class="layer-note pad" aria-hidden="true">${esc(placeError)}</p><button type="button" class="focus-clear focus-missing-link" data-retry-places>${esc(ui('focus.places.retry'))}</button></div>`
       : placeLoading ? `<p class="layer-note pad" aria-hidden="true">${esc(ui('focus.loading'))}</p>` : '';
-    this.body.innerHTML = sample + activeRow + intro + (placeStatus || groups.map(g => {
+    this.body.innerHTML = sample + activeRow + intro + themesHint + (placeStatus || groups.map(g => {
       const expanded = q || (this.tab !== 'Alla' ? true : this.openGroup === g.title);
       return `<section class="focus-group"><button type="button" class="focus-group-toggle" data-group="${esc(g.title)}" aria-expanded="${expanded}"><span>${esc(tabName(g.title))} <span class="focus-group-count">(${g.total})</span></span><span class="focus-group-chev" aria-hidden="true"></span></button>
       ${g.note && own && !g.tree ? `<div class="layer-note pad focus-note">${esc(g.note)}</div>` : ''}${groupItems(g, expanded)}${g.note && own && g.tree ? `<div class="layer-note pad focus-note">${esc(g.note)}</div>` : ''}</section>`;
