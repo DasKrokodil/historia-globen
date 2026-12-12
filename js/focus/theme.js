@@ -44,14 +44,21 @@ export function entry(app) {
   function syncScope(f) {
     if (app.state.focus === f) panel.setSelectionScope(scopeOf(f));
   }
-  /** Börja vid första händelsen (#3465): tiden går till temats första år (timeline klämmer det mot fokusspannet) och globen vänder sig dit. */
+  /**
+   * Börja vid första händelsen (#3465): tiden går till temats första år (timeline klämmer det mot fokusspannet) och globen vänder sig dit.
+   * Flyttas året visas raden "Vi hoppade från … till … · Tillbaka till …" (jump-back, #997, #3467), som när temat börjar.
+   */
   function startAtFirst(f) {
-    app.timeline.pause?.();
-    app.playback.startAt(Math.round(f.from));
-    app.timeline.year = Math.round(f.from);
-    const first = f.themeEvents.find(hasPoint);
-    if (first) { app.globe.flyTo(first._lat, first._lon); app.flatMap.reveal?.(first._lat, first._lon); }
-    app.refresh();
+    const go = () => {
+      app.timeline.pause?.();
+      app.playback.startAt(Math.round(f.from));
+      app.timeline.year = Math.round(f.from);
+      const first = f.themeEvents.find(hasPoint);
+      if (first) { app.globe.flyTo(first._lat, first._lon); app.flatMap.reveal?.(first._lat, first._lon); }
+      app.refresh();
+    };
+    if (!app.jumpBack || Math.abs(app.timeline.year - Math.round(f.from)) < 0.5) { go(); return; }
+    app.jumpBack.run(go, $('detail').querySelector('[data-scope-start]') ?? undefined, { fromTo: true });
   }
   /**
    * Växeln Visa temats linjer / Visa alla linjer (#3465). Visa temats linjer slår också på lagret Resor och handelsvägar om det är av,
@@ -90,7 +97,10 @@ export function entry(app) {
         center: pointCenter(evs.filter(hasPoint)), zoom: 1, theme, themeEvents: evs, eventIds,
         routeIds, linesOnly: routeIds.size > 0 };
     },
-    // Temats vy slås på före urvalet; lagren står kvar när temat slutar, som efter ett krig eller ett rike (#398)
+    // Temat börjar vid sin första händelse när det väljs i en meny, med vägen tillbaka under årtalet (#3467, js/controllers/focus.js)
+    startsAtFirst: true,
+    // Temats vy slås på före urvalet. Lagren, vyns urval och kameran blir som innan när temat slutar (#3467, MODE_RULES.fokus.restoreFor
+    // i js/state.js; ersätter "lagren står kvar efteråt" från #398)
     prepare: f => { if (f.theme.view) layers.applyView(f.theme.view); },
     start(f) {
       watchLayers();
@@ -103,7 +113,7 @@ export function entry(app) {
     // Ett tema visas med antal synliga händelser och spann ("12 händelser · 2200 f.Kr.–1989", #398).
     // Teman är en egen ingång högst upp under Alla (#1113), men fortfarande en del av Sök och följ.
     // Sökningen hittar teman på namnet och på nyckelord ur temats egen inledning (#3462); frågan "tema" visar hela gruppen (byTabName).
-    menu: () => [{ title: 'Teman', note: ui('focus.note.themes'), loading: !list, byTabName: true, items: !list ? [] : list.map(th => {
+    menu: () => [{ title: 'Teman', note: `${ui('focus.note.themes')} ${ui('theme.jumpNote')}`, loading: !list, byTabName: true, items: !list ? [] : list.map(th => {
       const evs = visible(th);
       if (!evs.length) return null;
       const to = Math.max(...evs.map(e => e.end));

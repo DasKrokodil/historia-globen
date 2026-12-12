@@ -237,7 +237,9 @@ export function createRender(app) {
     // Märkningen av en annan grundkarta (#1420) står först och alltid, före bildlagrens egna noter
     const images = [...(legend.baseNote ? [legend.baseNote] : []), ...(legend.images ?? []), ...flowNotes];
     relLegend.update(legend.items ?? [], { areas: !!legend.areas, war: !!legend.war, fadable: registry.fadable(state).map(e => e.name), keep: !!layers.on.keep,
-      discovery: legend.discovery ?? null, spread: legend.spread ?? null, images: images.length ? images : null });
+      discovery: legend.discovery ?? null, spread: legend.spread ?? null, images: images.length ? images : null,
+      // Lager medan du följer ett tema (#3467): lagren i Lager som är på (inte inställningarna), med Lagers egna namn
+      theme: state.focus?.type === 'theme' ? { layers: registry.entries.filter(e => registry.viewLayers(views?.groups).includes(e.id) && layers.on[e.id]).map(e => e.name) } : null });
     empireLegend.update(legend.empires ?? [], views?.empireLegend ?? {});
     empireLegendButton.hidden = !layers.on.areas || !(legend.empires?.length);
     if (empireLegendButton.hidden && !$('empire-legend').hidden) empireLegend.onClose();

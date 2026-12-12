@@ -64,6 +64,25 @@ test('Tillbaka återställer år och kamera, sparar historiken och lämnar synli
     assert.equal(timeline.year, 1325);
     assert.deepEqual(globe.view, camera);
     assert.equal(elements['jump-back'].hidden, true);
+    // Ett tema som flyttar året (#3467): raden säger hela hoppet och knappen året man kommer tillbaka till; back anropas före året sätts
+    timeline.year = -762;
+    const calls = [];
+    back.offer({ year: 1325, camera }, elements.source, { to: -762, back: saved => calls.push([saved.year, timeline.year]) });
+    assert.equal(elements['jump-back-text'].textContent, 'Vi hoppade från 1325 till 763 f.Kr.');
+    assert.equal(elements['jump-back-button'].textContent, 'Tillbaka till 1325');
+    elements['jump-back-button'].dispatchEvent(new Event('click'));
+    assert.deepEqual(calls, [[1325, -762]], 'back anropas en gång, innan året sätts tillbaka');
+    assert.equal(timeline.year, 1325);
+    assert.equal(elements['jump-back-button'].textContent, 'Tillbaka', 'knappen får sin vanliga text igen');
+    // run med fromTo: hoppet räknas ur året efter handlingen; utan fromTo är raden som förut
+    back.run(jump, elements.source, { fromTo: true });
+    assert.equal(elements['jump-back-text'].textContent, 'Vi hoppade från 1325 till 1500.');
+    assert.equal(elements['jump-back-button'].textContent, 'Tillbaka till 1325');
+    back.offer({ year: 1325, camera }, elements.source);
+    assert.equal(elements['jump-back-text'].textContent, 'Från 1325');
+    assert.equal(elements['jump-back-button'].textContent, 'Tillbaka');
+    elements['jump-back-button'].dispatchEvent(new Event('click'));
+    assert.deepEqual(calls.length, 1, 'en äldre back anropas inte av en senare rad');
   } finally { globalThis.document = oldDocument; globalThis.window = oldWindow; }
 });
 

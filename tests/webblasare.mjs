@@ -5959,6 +5959,12 @@ async function run(browser, vp) {
       if ((await lp.textContent('[data-scope-lines]')).trim() !== 'Visa alla linjer') throw new Error('växeln heter inte Visa alla linjer när temats linjer visas');
       if (!/Temats linjer syns i full styrka/.test(await lp.textContent('[data-scope-note]'))) throw new Error('raden om linjerna säger inte att temats linjer syns i full styrka');
       for (const sel of ['[data-theme-scope]', '[data-scope-start]', '[data-scope-lines]']) if (/\b(theme|top|focus)\.[a-z]+/i.test(await lp.textContent(sel))) throw new Error(`en rå textnyckel syns i ${sel}`);
+      // #3467: valet i menyn flyttade året till temats första händelse, och raden under årtalet ger vägen tillbaka till året linjerna provas i
+      await lp.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
+      if ((await lp.textContent('#jump-back-button')).trim() !== `Tillbaka till ${year}`) throw new Error(`raden under årtalet säger "${(await lp.textContent('#jump-back')).trim()}", väntade Tillbaka till ${year}`);
+      await lp.click('#jump-back-button');
+      await lp.waitForFunction(y => document.getElementById('year-big').textContent.trim() === String(y), year, { timeout: T.step });
+      if (await lp.evaluate(() => document.getElementById('focus-bar').hidden)) throw new Error(`Tillbaka till ${year} avslutade temat, fast året ligger inom temats spann`);
 
       // 4. I smal skärm startar kortet halvhögt, så att globen syns, och rutan med vad som ingår ligger synlig i kortet
       if (narrow) {
@@ -5999,6 +6005,137 @@ async function run(browser, vp) {
       if (await lp.isHidden('[data-theme-scope]')) throw new Error('temakortet försvann när året flyttades');
       if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
       return `${rows.length} teman i listan; ${theme.id}: ${n} händelser · ${mine.length} linjer, ${st.active.filter(a => a.dim).length} av ${st.active.length} linjer dämpade ${year}${narrow ? '; kortet halvhögt' : ''}`;
+    } finally { await lp.close(); }
+  });
+
+  // #3467 (del av #3460, rad 2, 3 och 13): ett tema som väljs i en meny flyttar året till sin första händelse med förvarning (texten i Teman)
+  // och raden "Vi hoppade från 1325 till … · Tillbaka till 1325" (jump-back, #997, samma rad som efter Kom igång, #3404); kameran står vid
+  // första händelsen och Samtidigt visar inte 0. Tillbaka ger året och kameran, och temat pågår. Rutan "Lager medan du följer" (samma ruta som
+  // platsen har) säger vad temat visar, Välj lager öppnar Lager, och ett val där syns i rutan. Avslut återställer lagren och kameran
+  // (MODE_RULES.fokus.restoreFor); året står kvar. Ligger året man kom från utanför temats spann avslutar Tillbaka temat. En plats
+  // återställer som förut inget och har inte temats rader. Riktiga texter, ingen horisontell scroll och inga sidfel.
+  await check('temat flyttar året med förvarning och Tillbaka, Lager medan du följer, avslut återställer lager och kamera (#3467)', async () => {
+    const readJson = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
+    const byId = Object.fromEntries(readJson('data/events.json').events.map(e => [e.id, e]));
+    const visibleEvents = th => th.events.map(id => byId[id]).filter(e => e && isVisibleReview(e.review)).sort((a, b) => a.start - b.start);
+    const views = readJson('data/vyer.json').views;
+    // Ett tema med vy (så att temat byter lager) vars första händelse inte ligger vid 1325, och ett år efter temats sista händelse
+    const theme = readJson('data/teman.json').themes.find(t => t.review !== 'draft' && t.view && visibleEvents(t).length && visibleEvents(t)[0].start !== 1325);
+    if (!theme) throw new Error('datan har ändrats: inget tema har en vy (data/teman.json, view); uppdatera kontrollen');
+    const evs = visibleEvents(theme), lastEnd = Math.max(...evs.map(e => e.end));
+    const viewLayers = views.find(v => v.id === theme.view)?.layers ?? [];
+    if (!viewLayers.includes('routes') || viewLayers.includes('areas')) throw new Error(`vyn ${theme.view} slår inte på Linjer och av Riken; uppdatera kontrollen`);
+    const outside = Math.floor(lastEnd) + 30;
+    if (outside > 2020 || 1325 > lastEnd || 1325 < evs[0].start) throw new Error(`temat ${theme.id} rymmer inte 1325 eller slutar för sent (${lastEnd}); uppdatera kontrollen`);
+    const before = ['areas', 'events', 'funfacts'], cam = '10,20,1.5';
+    const narrow = vp.width <= 760;
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=3467#y=1325&c=${cam}&l=${before.join(',')}`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const noHScroll = what => lp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1).then(ok => { if (!ok) throw new Error(`horisontell scroll ${what}`); });
+      const on = () => lp.evaluate(() => [...document.querySelectorAll('#layer-menu input[data-layer]')].filter(i => i.checked).map(i => i.dataset.layer));
+      const yearText = () => lp.evaluate(() => `${document.getElementById('year-big').textContent.trim()} ${document.getElementById('year-era').textContent.trim()}`.trim());
+      const formatYear = y => lp.evaluate(async v => (await import('./js/model.js')).formatYear(v), y);
+      const pick = async () => {
+        if (narrow) await lp.click('#more-toggle');
+        await lp.click('#btn-themes');
+        await lp.waitForSelector(`#theme-list [data-key="theme:${theme.id}"]`, { state: 'visible', timeout: T.step });
+        // Förvarningen står i Teman innan något har flyttats
+        const note = (await lp.textContent('#theme-menu [data-i18n="theme.jumpNote"]'))?.trim() ?? '';
+        if (!/^Temat börjar vid sin första händelse\. Du kan hoppa tillbaka/.test(note) || !(await lp.isVisible('#theme-menu [data-i18n="theme.jumpNote"]'))) throw new Error(`förvarningen i Teman saknas eller säger "${note}"`);
+        await lp.click(`#theme-list [data-key="theme:${theme.id}"]`);
+        await lp.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
+      };
+
+      // 1. Temat börjar vid första händelsen, och raden säger hoppet och vägen tillbaka; fokusraden har ingen egen rad om flytten
+      await pick();
+      const firstText = await formatYear(Math.round(Math.min(...evs.map(e => e.start))));
+      await lp.waitForFunction(t => `${document.getElementById('year-big').textContent.trim()} ${document.getElementById('year-era').textContent.trim()}`.trim() === t, firstText, { timeout: T.step })
+        .catch(async () => { throw new Error(`året flyttades inte till temats första händelse ${firstText} (står på ${await yearText()})`); });
+      const rowText = (await lp.textContent('#jump-back-text')).trim(), backText = (await lp.textContent('#jump-back-button')).trim();
+      const wantRow = `Vi hoppade från 1325 till ${firstText}.`.replace(/\.\.$/, '.');
+      if (rowText !== wantRow) throw new Error(`raden säger "${rowText}", väntade "${wantRow}"`);
+      if (backText !== 'Tillbaka till 1325') throw new Error(`knappen heter "${backText}", väntade Tillbaka till 1325`);
+      if (await lp.isVisible('#focus-moved')) throw new Error('fokusraden säger också att tiden flyttades: två rader om samma hopp');
+      const count = (await lp.textContent('#panel-count')).trim();
+      if (count === '0') throw new Error('Samtidigt visar 0 vid temats första händelse');
+      const firstPoint = evs.find(e => e.location?.coordinates);
+      await lp.waitForFunction(([lon, lat]) => { const c = /[#&]c=([^&]+)/.exec(location.hash)?.[1].split(',').map(Number); return c && Math.abs(c[0] - lat) < 3 && Math.abs(((c[1] - lon + 540) % 360) - 180) < 3; },
+        firstPoint.location.coordinates, { timeout: T.step }).catch(async () => { throw new Error(`kameran står inte vid första händelsen ${firstPoint.id} (adressen ${await lp.evaluate(() => location.hash)})`); });
+      const themeLayers = await on();
+      if (!themeLayers.includes('routes') || themeLayers.includes('areas')) throw new Error(`temats vy slog inte på sina lager: ${themeLayers.join(',')}`);
+      await noHScroll('med raden om hoppet');
+
+      // 2. Tillbaka ger året och kameran; temat pågår eftersom 1325 ligger inom spannet
+      await lp.click('#jump-back-button');
+      await lp.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1325', null, { timeout: T.step });
+      await lp.waitForFunction(c => location.hash.includes(`c=${c}`), cam, { timeout: T.step })
+        .catch(async () => { throw new Error(`Tillbaka gav inte kameran tillbaka (adressen ${await lp.evaluate(() => location.hash)})`); });
+      if (await lp.evaluate(() => document.getElementById('focus-bar').hidden)) throw new Error('Tillbaka avslutade temat fast 1325 ligger inom spannet');
+      if (await lp.isVisible('#jump-back')) throw new Error('raden står kvar efter Tillbaka');
+
+      // 3. Lager medan du följer: rutan finns (i smal skärm när kortet är stängt), säger vad temat visar och att lagren blir som innan
+      if (narrow) await lp.click('#detail [data-close]');
+      await lp.waitForSelector('#religion-legend', { state: 'visible', timeout: T.step });
+      const title = (await lp.textContent('#religion-legend .rl-title')).trim();
+      if (title !== 'Lager medan du följer') throw new Error(`rutan heter "${title}"`);
+      if (await lp.getAttribute('#religion-legend .rl-toggle', 'aria-expanded') !== 'true') await lp.click('#religion-legend .rl-toggle');
+      await lp.waitForSelector('#religion-legend [data-choose-layers]', { state: 'visible', timeout: T.step })
+        .catch(() => { throw new Error('Välj lager syns inte i rutan Lager medan du följer'); });
+      const legendText = (await lp.textContent('#religion-legend [data-theme-layers]')).replace(/\s+/g, ' ').trim();
+      if (!/^Temat visar: .*Linjer.*\. Välj lager När du avslutar temat blir lagren och kartans läge som innan\.$/.test(legendText) || /Stater och områden/.test(legendText)) throw new Error(`rutan säger "${legendText}"`);
+      if (/\b(legend|theme|jumpBack)\.[a-z]+/i.test(legendText + rowText + backText)) throw new Error('en rå textnyckel syns');
+      await lp.click('#religion-legend [data-choose-layers]');
+      await lp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step }).catch(() => { throw new Error('Välj lager öppnar inte Lager'); });
+      // Ett val i Lager medan temat pågår: Riken slås på och syns i rutan (dämpade, med Visa som vanligt, som för platsen)
+      await lp.evaluate(() => document.querySelector('#layer-menu input[data-layer="areas"]').click());
+      await lp.keyboard.press('Escape');
+      await lp.waitForSelector('#layer-menu', { state: 'hidden', timeout: T.step });
+      await lp.waitForFunction(() => /Stater och områden/.test(document.querySelector('#religion-legend [data-theme-layers]')?.textContent ?? ''), null, { timeout: T.step })
+        .catch(() => { throw new Error('rutan följer inte valet i Lager'); });
+      if (!/är dämpade medan du följer det här/.test(await lp.textContent('#religion-legend'))) throw new Error('raden om dämpade lager (Visa som vanligt) saknas för temat');
+      await noHScroll('med rutan Lager medan du följer');
+
+      // 4. Avslut: lagren och kameran blir som innan temat, året står kvar, och rutan försvinner
+      await lp.click('#focus-exit');
+      await lp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      await lp.waitForFunction(want => JSON.stringify([...document.querySelectorAll('#layer-menu input[data-layer]')].filter(i => i.checked).map(i => i.dataset.layer).filter(l => want.includes(l) || ['routes', 'wars', 'religions'].includes(l)).sort()) === JSON.stringify([...want].sort()), before, { timeout: T.step })
+        .catch(async () => { throw new Error(`lagren blev inte som innan temat: ${(await on()).join(',')}, väntade ${before.join(',')}`); });
+      await lp.waitForFunction(c => location.hash.includes(`c=${c}`), cam, { timeout: T.step })
+        .catch(async () => { throw new Error(`kameran blev inte som innan temat (adressen ${await lp.evaluate(() => location.hash)})`); });
+      if (await yearText() !== '1325') throw new Error(`året står inte kvar efter avslutet (${await yearText()})`);
+      if (await lp.locator('#religion-legend [data-theme-layers]').count()) throw new Error('rutan säger fortfarande vad temat visar');
+
+      // 5. Från ett år efter temats sista händelse: Tillbaka avslutar temat (året ryms inte i spannet) och lagren blir som innan
+      await lp.evaluate(([y, c, l]) => { location.hash = `#y=${y}&c=${c}&l=${l}`; }, [outside, cam, before.join(',')]);
+      await lp.waitForFunction(y => document.getElementById('year-big').textContent.trim() === String(y), outside, { timeout: T.step });
+      await pick();
+      if ((await lp.textContent('#jump-back-button')).trim() !== `Tillbaka till ${outside}`) throw new Error(`knappen heter "${(await lp.textContent('#jump-back-button')).trim()}"`);
+      await lp.click('#jump-back-button');
+      await lp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step })
+        .catch(() => { throw new Error(`Tillbaka till ${outside} avslutade inte temat fast året ligger efter temats spann`); });
+      await lp.waitForFunction(y => document.getElementById('year-big').textContent.trim() === String(y), outside, { timeout: T.step });
+      const after = await on();
+      if (after.includes('routes') || !before.every(l => after.includes(l))) throw new Error(`lagren blev inte som innan temat efter Tillbaka: ${after.join(',')}`);
+
+      // 6. En plats återställer som förut inget och har inte temats rader i rutan
+      await lp.evaluate(c => { location.hash = `#y=1000&c=${c}&l=areas,events&f=place:gronland`; }, cam);
+      await lp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Grönland/.test(document.getElementById('focus-title').textContent), null, { timeout: T.step });
+      if (await lp.locator('#religion-legend [data-theme-layers]').count()) throw new Error('platsen har temats rader i Lager medan du följer');
+      await lp.evaluate(() => document.querySelector('#layer-menu input[data-layer="routes"]').click());
+      await lp.click('#focus-exit');
+      await lp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      if (!(await on()).includes('routes')) throw new Error('platsen återställde lagren när den slutade (platsen ska bete sig som förut)');
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return `${theme.id}: 1325 → ${firstText} med raden och Tillbaka, Lager medan du följer med Välj lager, avslut gav ${before.join(',')} och c=${cam}; Tillbaka från ${outside} avslutade temat; platsen oförändrad`;
     } finally { await lp.close(); }
   });
 

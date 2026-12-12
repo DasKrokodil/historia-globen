@@ -148,12 +148,17 @@ export const MODES = ['fokus', 'tur', 'lektion', 'jakt', 'intervall'];
  *   'avslutar' (det andra slutar först), 'stoppas' (läget börjar inte), 'samtidigt' (båda pågår) eller
  *   'villkor' (beror på år eller tur och kontrolleras i lägets egen modul; förklaringen står i docs/arkitektur.md).
  * - restore: vad en utgång återställer ur ögonblicksbilden från när läget började. Året står alltid kvar.
+ * - restoreFor (valfri): restore för en viss sort av läget (för Fokus fokustypen, #3467); saknas sorten gäller restore.
  * - takes: vad läget tar över när det avslutar ett annat läge; de fälten återställs då inte.
  */
 export const MODE_RULES = {
   fokus: {
     when: { tur: 'avslutar', lektion: 'stoppas', jakt: 'samtidigt', intervall: 'avslutar' },
     restore: [], takes: ['focus', 'camera'],
+    // Ett tema äger sina lager och sin kamera medan det pågår och återställer dem när det slutar, samma princip som turen (#3467,
+    // beslut 2026-12-12-tema-forvarning-och-aterstallning.md; ersätter "lagren står kvar efteråt" från #398). Övriga fokustyper
+    // (krig, rike, religion, resa, plats) återställer som förut inget. Fokustypen står i lägets post ({ mode, snapshot, kind }).
+    restoreFor: { theme: ['layers', 'camera', 'tag'] },
   },
   tur: {
     when: { fokus: 'avslutar', lektion: 'samtidigt', jakt: 'samtidigt', intervall: 'avslutar' },
@@ -199,6 +204,12 @@ export function modeRelation(mode, other) {
   return MODE_RULES[mode]?.when?.[other] ?? 'samtidigt';
 }
 
+/** Vad ett pågående läge ({ mode, kind }) får återställa: restoreFor för lägets sort när den finns (#3467), annars restore. */
+export function restoreFields(x) {
+  const rule = MODE_RULES[x?.mode];
+  return (x?.kind != null ? rule?.restoreFor?.[x.kind] : null) ?? rule?.restore ?? [];
+}
+
 /**
  * Vad en utgång återställer (regel 2). active: de pågående lägena [{ mode, snapshot }] i den ordning de började;
  * leaving: lägena som slutar nu; takenBy: läget som avslutade dem, eller null när besökaren själv lämnade.
@@ -210,8 +221,8 @@ export function exitRestore(active, leaving, takenBy = null) {
   if (!outer) return {};
   const taken = new Set(takenBy ? MODE_RULES[takenBy]?.takes ?? [] : []);
   // Det strängaste läget bestämmer: ett fält återställs bara när alla lägen som slutar (och har en bild) tillåter det
-  const fields = (MODE_RULES[outer.mode]?.restore ?? [])
-    .filter(f => going.every(x => (MODE_RULES[x.mode]?.restore ?? []).includes(f)) && !taken.has(f));
+  const fields = restoreFields(outer)
+    .filter(f => going.every(x => restoreFields(x).includes(f)) && !taken.has(f));
   return Object.fromEntries(fields.filter(f => outer.snapshot[f] !== undefined).map(f => [f, outer.snapshot[f]]));
 }
 
@@ -239,11 +250,13 @@ export function createStore(state = createState()) {
     /** Får läget börja nu? Nej när ett läge som pågår stoppar det. */
     canEnter(mode) { return !state.modes.some(x => x.mode !== mode && modeRelation(mode, x.mode) === 'stoppas'); },
     /**
-     * Läget börjar. snapshot är ögonblicksbilden från före läget (år, lager, fokus, kamera, kategorier), eller null.
+     * Läget börjar. snapshot är ögonblicksbilden från före läget (år, lager, fokus, kamera, kategorier), eller null; en funktion
+     * anropas först när lägena som det avslutar har slutat (#3467), så att bilden inte får med ett avslutat lägets lager.
+     * kind (valfri) är lägets sort, för Fokus fokustypen ('theme', 'place' …), som väljer restoreFor (#3467).
      * Lägen som det avslutar slutar först, genom sina onExit. Pågår läget redan behålls den första bilden (till
      * exempel Bakåt och Framåt i samma tur). Ger false när ett annat läge stoppar det.
      */
-    enter(mode, snapshot = null) {
+    enter(mode, snapshot = null, { kind = null } = {}) {
       if (!this.canEnter(mode)) return false;
       for (const x of [...state.modes]) {
         if (x.mode === mode || modeRelation(mode, x.mode) !== 'avslutar') continue;
@@ -251,7 +264,10 @@ export function createStore(state = createState()) {
         if (isActive(x.mode)) this.leave([x.mode], mode); // om gränssnittet inte lämnade läget själv
       }
       epoch++; enteredAt[mode] = epoch; bump(mode);
-      if (!isActive(mode)) state.modes.push({ mode, snapshot: snapshot ?? null });
+      if (!isActive(mode)) {
+        const bild = typeof snapshot === 'function' ? snapshot() : snapshot;
+        state.modes.push({ mode, snapshot: bild ?? null, ...(kind != null ? { kind } : {}) });
+      }
       notify('mode');
       return true;
     },
