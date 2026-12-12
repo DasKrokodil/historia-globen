@@ -20579,6 +20579,102 @@ async function run(browser, vp) {
     if (fel.length) throw new Error(fel.join(' | '));
     return `0 anmälda ytor utan synligt stängsätt; ${delar.join('; ')}`;
   });
+  // #3497 (stängregeln del 2, beslut D1): varje rullgardinsknapp (Lager, Sök och följ, Teman, Turer, Mer eller Meny, Språk, Samtidigt och Hoppa till år)
+  // sätter aria-expanded="true" när den är öppen och får då den gemensamma öppen-stilen: en fyllning (bakgrund) som skiljer sig från den stängda knappens
+  // med minst 3:1, text som är läsbar mot fyllningen (4,5:1), och ingen ändrad storlek. Ett valt läge (Glob, Platt karta: aria-pressed) får inte se ut som
+  // en öppen meny: dess bakgrund och ram ska skilja sig från öppen-stilen, och det valda läget ska skilja sig från det ovalda. Körs i dator- och mobiljobbet
+  // (1280 och 400 px); i smal skärm ligger menyknapparna bakom Meny, och knappens beräknade stil mäts oavsett om menyn är stängd igen.
+  await check('öppen-stil: öppna rullgardinsknappar är fyllda, skiljer sig från stängda och från valda lägen (#3497)', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height });
+    const fel = [], rader = [];
+    try {
+      tp.setDefaultTimeout(T.step);
+      await tp.goto(`${BASE}?lang=sv#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      // Stilen som provet jämför: färger, ram och mått. Genomskinlig bakgrund (årtalet) räknas som den yta som syns bakom, och färgerna
+      // kan komma som rgb() eller color(srgb …) (color-mix), så båda läses.
+      const las = sel => tp.evaluate(s => {
+        const el = document.querySelector(s);
+        const rgba = c => {
+          const m = c.match(/^(?:rgba?|color)\((?:srgb )?([^)]+)\)/);
+          if (!m) return { r: 0, g: 0, b: 0, a: 0 };
+          const d = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+          const f = c.startsWith('color(') ? 255 : 1;
+          return { r: d[0] * f, g: d[1] * f, b: d[2] * f, a: d[3] ?? 1 };
+        };
+        const effBg = e => {
+          const lag = [];
+          for (let n = e; n; n = n.parentElement) { const c = rgba(getComputedStyle(n).backgroundColor); if (c.a > 0) { lag.push(c); if (c.a >= 1) break; } }
+          let r = 11, g = 18, b = 25; // --night
+          for (const c of lag.reverse()) { r = c.r * c.a + r * (1 - c.a); g = c.g * c.a + g * (1 - c.a); b = c.b * c.a + b * (1 - c.a); }
+          return { r, g, b };
+        };
+        const lum = ({ r, g, b }) => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const kontrast = (x, y) => { const [a, b] = [lum(x), lum(y)].sort((p, q) => q - p); return (a + 0.05) / (b + 0.05); };
+        const cs = getComputedStyle(el), b = el.getBoundingClientRect();
+        const text = el.querySelector('.year-big') ?? el;
+        const bg = effBg(el), fg = rgba(getComputedStyle(text).color);
+        return { bg, ram: cs.borderTopColor, skugga: cs.boxShadow, expanded: el.getAttribute('aria-expanded'), pressed: el.getAttribute('aria-pressed'),
+          w: b.width, h: b.height, textMotBg: kontrast({ r: fg.r, g: fg.g, b: fg.b }, bg), bgKey: `${Math.round(bg.r)},${Math.round(bg.g)},${Math.round(bg.b)}` };
+      }, sel);
+      const kontrast = (x, y) => tp.evaluate(([p, q]) => {
+        const lum = ({ r, g, b }) => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const [a, b] = [lum(p), lum(q)].sort((m, n) => n - m);
+        return (a + 0.05) / (b + 0.05);
+      }, [x, y]);
+      const visa = async sel => { if (!await tp.isVisible(sel) && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle'); };
+      const knappar = [
+        ['Språk', '#btn-lang'], [smal ? 'Meny' : 'Mer', smal ? '#more-toggle' : '#btn-more'], ['Samtidigt', '#btn-panel'], ['Teman', '#btn-themes'],
+        ['Sök och följ', '#btn-focus'], ['Turer', '#btn-tour'], ['Lager', '#btn-layers'], ['Hoppa till år', '#year-jump'],
+      ];
+      const oppna = async sel => { await visa(sel); await tp.click(sel, { timeout: T.step }); };
+      const oppna3 = async () => tp.evaluate(() => [...document.querySelectorAll('#btn-lang, #more-toggle, #btn-more, #btn-panel, #btn-themes, #btn-focus, #btn-tour, #btn-layers, #year-jump')]
+        .filter(b => b.getAttribute('aria-expanded') === 'true').map(b => b.id));
+      // Valt läge (Glob) mot ovalt (Platt karta)
+      const glob = await las('#btn-globe'), platt = await las('#btn-flat');
+      if (glob.pressed !== 'true' || platt.pressed !== 'false') fel.push(`Glob/Platt: aria-pressed ${glob.pressed}/${platt.pressed} (väntat true/false)`);
+      if (glob.ram === platt.ram && glob.skugga === platt.skugga && glob.bgKey === platt.bgKey) fel.push('Glob (valt) och Platt karta (ovalt) ser likadana ut');
+      if (glob.skugga === 'none') fel.push('det valda läget Glob har ingen markering utöver färgen (ingen inre ram)');
+      for (const [namn, sel] of knappar) {
+        try {
+          if (await tp.evaluate(() => !!document.querySelector('#year-jump[aria-expanded="true"], .more-open, .lang-open, .extra-open'))) await tp.keyboard.press('Escape');
+          await tp.evaluate(() => document.activeElement?.blur?.());
+          if (await tp.evaluate(s => document.querySelector(s)?.hidden, sel)) throw new Error('knappen är dold');
+          const stangd = await las(sel);
+          if (stangd.expanded !== 'false') throw new Error(`aria-expanded är ${stangd.expanded} när knappen är stängd (väntat false)`);
+          await oppna(sel);
+          await tp.waitForFunction(s => document.querySelector(s)?.getAttribute('aria-expanded') === 'true', sel, { timeout: T.step });
+          await tp.waitForTimeout(250); // övergångar
+          const oppnad = await las(sel);
+          const samtidigt = await oppna3();
+          if (samtidigt.length > 1) fel.push(`${namn}: ${samtidigt.join(' och ')} är öppna samtidigt (högst en åt gången)`);
+          const k = await kontrast(oppnad.bg, stangd.bg);
+          if (oppnad.bgKey === stangd.bgKey || k < 3) fel.push(`${namn}: den öppna knappens fyllning ${oppnad.bgKey} har kontrasten ${k.toFixed(2)}:1 mot den stängdas ${stangd.bgKey} (minst 3:1)`);
+          if (oppnad.textMotBg < 4.5) fel.push(`${namn}: texten på den öppna knappen har kontrasten ${oppnad.textMotBg.toFixed(2)}:1 mot fyllningen (minst 4,5:1)`);
+          if (Math.abs(oppnad.w - stangd.w) > 0.6 || Math.abs(oppnad.h - stangd.h) > 0.6) fel.push(`${namn}: knappen ändrade storlek när den öppnades (${stangd.w.toFixed(1)}×${stangd.h.toFixed(1)} → ${oppnad.w.toFixed(1)}×${oppnad.h.toFixed(1)})`);
+          // Öppen-stilen är inte det valda lägets stil (bakgrund och ram), och är samma fyllning för alla rullgardinsknappar
+          if (oppnad.bgKey === glob.bgKey && oppnad.ram === glob.ram && oppnad.skugga === glob.skugga) fel.push(`${namn}: den öppna knappen ser ut som det valda läget Glob`);
+          rader.push(`${namn} ${oppnad.bgKey}`);
+          await tp.keyboard.press('Escape');
+          await tp.waitForFunction(s => document.querySelector(s)?.getAttribute('aria-expanded') === 'false', sel, { timeout: T.step })
+            .catch(() => fel.push(`${namn}: aria-expanded blev inte false efter Escape`));
+          await tp.waitForTimeout(150);
+          const igen = await las(sel);
+          if (igen.bgKey !== stangd.bgKey) fel.push(`${namn}: knappen är kvar fylld (${igen.bgKey}) efter att menyn stängts`);
+        } catch (e) {
+          fel.push(`${namn}: ${e.message.split('\n')[0]}`);
+          await tp.keyboard.press('Escape').catch(() => {});
+        }
+      }
+      // Alla öppna rullgardinsknappar har samma fyllning (en gemensam regel), utom årtalet som lånar plats utanför sin ruta
+      const fyllningar = new Set(rader.filter(r => !r.startsWith('Hoppa')).map(r => r.split(' ').pop()));
+      if (fyllningar.size > 1) fel.push(`rullgardinsknapparna har olika fyllning: ${[...fyllningar].join(' | ')}`);
+      if (errs.length) fel.push(`sidfel ${errs[0]}`);
+    } finally { await stangSida(tctx); }
+    if (fel.length) throw new Error(fel.join(' | '));
+    return `${rader.length} rullgardinsknappar fyllda när de är öppna (${rader.join(', ')}); valt läge Glob skiljs från öppen-stilen`;
+  });
   // #1436: fokus flyttas direkt när faktarutan stängs, inte i nästa bildruta. Firefox lät det dolda Stäng-elementet vara aktivt i cirka
   // 1,7 s tills sidans requestAnimationFrame körde; en tangentbordsanvändare hamnade då utan synligt fokus. Här stängs requestAnimationFrame
   // (körs aldrig) precis före klicket, så kontrollen faller om rättningen bara ligger i en bildruta, i vilken webbläsare som helst.

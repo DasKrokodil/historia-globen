@@ -256,6 +256,10 @@ body {
   color: var(--brass); opacity: 0; transition: opacity .15s ease-out; pointer-events: none;
 }
 .year-jump:hover .year-pen, .year-jump:focus-visible .year-pen, .year-jump[aria-expanded="true"] .year-pen { opacity: .85; }
+/* Öppen-stil för årtalet (#3497): fylld i mässing som de andra rullgardinsknapparna. Fyllningen lånar plats utanför knappen med box-shadow, så att årtalet och
+   raderna under inte flyttar sig; mörk text i stället för pergament och mässing. */
+.year-jump[aria-expanded="true"] { background: var(--brass); border-radius: 6px; box-shadow: 0 0 0 5px var(--brass); }
+.year-jump[aria-expanded="true"] .year-big, .year-jump[aria-expanded="true"] .year-era, .year-jump.fine[aria-expanded="true"] .year-era { color: var(--night); text-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .year-pen { transition: none; } }
 .jump-pop {
   position: absolute; top: 100%; left: 0; z-index: var(--z-poppa); margin-top: 10px; pointer-events: auto;
@@ -440,7 +444,19 @@ body {
   cursor: pointer;
 }
 .chip-btn:hover { border-color: var(--brass-deep); }
-.chip-btn[aria-pressed="true"], .chip-btn[data-speaking="true"], #btn-layers[aria-expanded="true"] { background: var(--brass); color: var(--night); border-color: var(--brass); }
+.chip-btn[aria-pressed="true"], .chip-btn[data-speaking="true"] { background: var(--brass); color: var(--night); border-color: var(--brass); }
+/* Öppen-stilen (#3497, stängregeln del 2, beslut D1): varje rullgardinsknapp som är öppen (aria-expanded="true") är fylld i mässing, som Lager var ensam om
+   förut. Samma regel för Lager, Sök och följ, Teman, Turer, Mer och Meny, Språk och Samtidigt (och Hoppa till år, nedan). Ingen ändrad storlek: bara färgerna
+   byts. Mönstret: docs/beslut/2026-12-12-stangregel-del-2-oppen-stil.md. */
+.chip-btn[aria-expanded="true"] { background: var(--brass); color: var(--night); border-color: var(--brass); }
+.chip-btn[aria-expanded="true"] .count { background: var(--night); color: var(--brass); }
+.chip-btn[aria-expanded="true"] .count.is-off { background: transparent; color: var(--night); box-shadow: inset 0 0 0 1px var(--night); }
+/* Valda lägen (Glob, Platt karta, Upptäcktsresor) står bland rullgardinsknapparna och var också fyllda i mässing, så en öppen meny och ett valt läge
+   gick inte att skilja åt. Ett valt läge är nu en ram i stället för en fyllning: mässingstext, dubbel mässingsram (ram plus inre linje, så att storleken
+   är oförändrad) och en något ljusare botten. Det ovalda läget har kvar sin tunna grå kontrollram och pergamenttext. */
+.view-mode .chip-btn[aria-pressed="true"], .style-mode .chip-btn[aria-pressed="true"] {
+  background: var(--night-3); color: var(--brass); border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass);
+}
 /* Samtidigt väntar under en tur (#1865): nedtonad och utan hoverton, men kvar i tabbordningen så att förklaringen når tangentbord och skärmläsare */
 .panel-toggle.is-waiting { color: var(--parchment-dim); border-color: var(--line); cursor: default; } /* dämpad text och ram i stället för genomskinlighet, så att kartan inte lyser igenom knappen */
 .panel-toggle.is-waiting:hover { border-color: var(--line); }
@@ -2970,7 +2986,6 @@ details.used-by summary:hover { color: var(--parchment); }
 .lang-wrap { position: relative; display: flex; align-items: center; }
 .lang-toggle { display: inline-flex; align-items: center; gap: 5px; font-family: var(--f-mono); letter-spacing: .04em; }
 .lang-globe { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.1; }
-.lang-open .lang-toggle { border-color: var(--brass); color: var(--brass); }
 .lang-toggle:focus-visible, .lang-item:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .lang-menu {
   position: absolute; z-index: var(--z-meny); top: calc(100% + 8px); right: 0;
@@ -3110,7 +3125,6 @@ details.used-by summary:hover { color: var(--parchment); }
 .extra-wrap { position: relative; display: flex; align-items: center; }
 .extra-toggle { display: inline-flex; align-items: center; gap: 6px; }
 .extra-dots::before { content: "\22EF"; font-size: 15px; line-height: 0; }
-.extra-open .extra-toggle { border-color: var(--brass); color: var(--brass); }
 .extra-menu {
   display: none; position: absolute; z-index: var(--z-meny); top: calc(100% + 8px); right: 0;
   flex-direction: column; align-items: stretch; gap: 4px; min-width: 190px; padding: 6px;
@@ -3161,7 +3175,8 @@ details.used-by summary:hover { color: var(--parchment); }
   .more-toggle { display: inline-flex; align-items: center; gap: 6px; }
   .more-chev { width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
   .more-open .more-chev { transform: rotate(-135deg) translateY(-1px); }
-  .more-open .more-toggle, .top-actions:has(#btn-flat[aria-pressed="true"], #btn-discovery[aria-pressed="true"]) .more-toggle { border-color: var(--brass); color: var(--brass); }
+  /* Stängd Meny med ett valt läge (Platt karta, Upptäcktsresor) bär det valda lägets ram; öppen Meny är fylld (öppen-stilen, #3497) */
+  .top-actions:has(#btn-flat[aria-pressed="true"], #btn-discovery[aria-pressed="true"]) .more-toggle:not([aria-expanded="true"]) { border-color: var(--brass); color: var(--brass); }
   .more-menu {
     display: none; position: absolute; z-index: var(--z-meny); top: calc(100% + 8px); right: 0;
     flex-direction: column; gap: 10px; width: 260px; max-width: calc(100vw - 2 * var(--gut-r)); padding: 8px;
