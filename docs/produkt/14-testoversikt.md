@@ -15,8 +15,8 @@
 | **Kontrolltäckning** (`scripts/kontrolltackning.mjs`) | Samma körning | Att varje webbläsarkontroll ligger i exakt ett jobb, så att ingen faller bort | – |
 | **Webbläsartest, Firefox och WebKit** | Varje söndag, på begäran (`alla-webblasare` som indata) eller en pull request med etiketten `alla-webbläsare`; **inte längre automatiskt på release-PR:en** (arbetsflödets kommentar, beslut 2026-11-23) | Samma kontroller i två motorer till | **WebKit är inte Safari**: ett grönt WebKit-prov är en bra indikation, inte ett bevis för Safari på iPad eller iPhone |
 | **Kandidatflöden** (`faktakandidater.yml`, `temakandidater.yml`, `bildkandidater.yml`, `bild-ej-hamtade.yml`) | Bara på begäran (`workflow_dispatch`) | Att kandidater och råmaterial hämtas och hamnar som utkast under `data/utkast/` på en ny gren; inga hemligheter | Att något av det är sant eller färdigt för globen: allt är `draft` eller listor tills en människa eller agent öppnat källan |
-| **Etikettkontroll** | Vid etikettändring | Att regeln "ett issue, en ägare" hålls | – |
-| **Orkesterns versionskontroll** | Dagligen | Att installerad orkesterversion jämförs med upstream | – |
+| **Etikettkontroll** | Dagligen och när en pull request stängs (inte längre vid varje etikettändring, beslut 2026-12-12) | Att regeln "ett issue, en ägare" hålls | – |
+| **Orkesterns versionskontroll** | Varje måndag (beslut 2026-12-12) | Att installerad orkesterversion jämförs med upstream | – |
 | **Kontrollera produktionen** (`production-check.yml`) | Efter release, och för hand | Att publicerad `js/main.js` är densamma som i `production`, att `Cache-Control: no-cache` gäller, och att ett rökprov av grundfunktionerna (datorbredd) fungerar på **historiagloben.se** | Att allt innehåll är rätt; att alla webbläsare fungerar |
 | **Cloudflare Pages** (Cloudflares egen kontroll) | Varje commit till `main` och `production` | Att Cloudflare kan bygga och publicera | – |
 

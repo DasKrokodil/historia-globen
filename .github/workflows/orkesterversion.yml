@@ -1,4 +1,4 @@
-# Orkesterns versionskontroll: en gång om dagen jämförs den installerade versionen av dirigenten och orkestern
+# Orkesterns versionskontroll: en gång i veckan (måndag, beslut 2026-12-12) jämförs den installerade versionen av dirigenten och orkestern
 # (raden "Installerad version" i .orchestra/project.md) med de stabila taggarna i upstream-repot.
 # Finns en nyare version skapas ett issue, eller så uppdateras det som redan är öppet. Ingenting importeras
 # automatiskt: uppdateringen görs för hand enligt .orchestra/shared/INSTALL.md när Rikard godkänner.
@@ -7,7 +7,7 @@ name: Orkesterns version
 
 on:
   schedule:
-    - cron: '41 4 * * *'
+    - cron: '41 4 * * 1'
   workflow_dispatch:
 
 permissions:
