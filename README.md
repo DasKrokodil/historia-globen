@@ -80,7 +80,7 @@ js/time-scale.js      människans två skalposter (Före 3000 f.Kr., 3000 f.Kr.�
 js/layers/events.js   lager: händelser som punkter
 js/layers/areas.js    lager: riken som områden som ändras över tid
 js/layers/area-style.js  mjuk kant för osäkra gränser och prickat inflytande (lydriken)
-js/layers/area-transition.js  mjuk övergång när ett rike byter period, delas eller slås ihop (#78)
+js/layers/area-transition.js  mjuk övergång när ett rike byter period, delas eller slås ihop (#78), och områdenas minne per vy (#3484)
 js/layers/borders.js  lager: dagens landsgränser (av som standard)
 js/layers/places.js   lager: konturen av platsen man följer i Fokus (#579) och de prickade konturerna runt platser med kort när man har zoomat in (#1161)
 js/layers/spread.js   lager: människans spridning, antagna områden och vågor i förhistorien (#1094)
@@ -142,6 +142,8 @@ js/ui/flatmap.js      Platt vy: platt karta med zoom och panorering (knappen Pla
 js/ui/region-marks.js regionvyns numrerade markörer, bricka, högar och ortnamn som knappar och på kartans canvas (#1642)
 js/ui/places-here.js   raden "Länder och landskap här": knappar för platserna under mitten av vyn när konturerna syns (#1954)
 js/ui/global-box.js    rutan "Hela jorden": globala händelser för året eller intervallet, utan markör; en rad öppnar faktarutan (#3386)
+js/ui/justnu.js       raden "Just nu" under årtalet medan man följer något: märken för läge, vy, tidsfönster och kategorier, × och Återställ vyn (#3466)
+js/just-nu-rules.js   vad märkena i raden Just nu säger (rena funktioner, prövade i tests/just-nu-rules.test.mjs, #3466)
 js/ui/globe-region.js samma markörer ovanpå globen när den har flugit in till en stor plats (regionvyn på globen, #1644)
 js/ui/poster.js       A4-affisch som PNG från Platt vy (knappen Affisch)
 js/affisch-a.js       utskriftsvyn för affisch A: läser år, språk och papper ur adressen och bygger bladet med karta, sex kort och numrerade källor (#2582)
@@ -240,7 +242,7 @@ data/spridning.json   människans spridning: antagna områden och vågor som tol
 data/rymd.json        platser på andra himlakroppar: Apollo 11:s landningsplats på månen och månkartan (#1527)
 data/moments.json     ögonblick: tre händelser (Giza, Xi'an, Kennedy Space Center) som har ett kort sken på kartan, utan egna fakta eller texter (#2605)
 data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från början (#872); byggs med tools/europa_dimma.py ur Natural Earth
-data/vyer.json        grupperna och de förinställda vyerna i Lager (#357)
+data/vyer.json        grupperna och förvalen (förut förinställda vyer) i Lager (#357, #3468)
 data/ui/              gränssnittets texter: sprak.json och en fil per språk (#63)
 data/religions.json   religioner över tid: varje rikes religion (Cliopatria + Wikipedia)
 data/religions-polities.json  varje rikes gräns i religionslagret, för klickrutan (Cliopatria)

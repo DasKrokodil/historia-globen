@@ -192,10 +192,12 @@ export function createRender(app) {
     const factsKey = !panel.detail.hidden && panel.detail.dataset.facts;
     state.factsGroup = factsKey ? factsKey.split(':')[0] : null;
     const eventsOn = layers.on.events;
+    // Jämför två tider (#3484, bara med ?jamfor=<år>): den andra tiden ritas på den andra bilden först, så att huvudtiden uppdateras sist
+    app.compare?.paint(state, globeView(), { ...zoomView(globe, flatMap), keepouts: [], markers: [] });
     // Alla lager väljer vad som syns (beslut 2), i registrets ordning
     visible = registry.update(state).events;
     timeline.setMarks(registry.marks(state), { curated: !!state.tag });
-    layers.setCoverage(registry.coverage(state)); // raden i Lager om påslagna lager som saknar data i året (#1960)
+    layers.setCoverage(registry.coverage(state), registry.unsupported(state)); // raden i Lager om påslagna lager som saknar data i året (#1960)
     prefetchDetails();
     const rangeLabel = range && rangeText(range.from, range.to);
     // Ett tema (#398) och en plats (#579) är urval av händelser: ett år utan träff förklaras, med nästa händelse
@@ -258,6 +260,8 @@ export function createRender(app) {
       : asym ? ui('time.windowYearsAsym', { where: formatWindowYear(year), ...spanVars })
       // Tidsfönstret ska vara begripligt också på skärmen, inte bara i den dolda skärmläsartexten (#1307).
       : pluralUi('time.windowYearsWords', roundWindow(window), { where: formatWindowYear(year), n: groupDigits(roundWindow(window)) });
+    // "Just nu"-raden (#3466) ersätter underrubriken medan man följer något; utan fokus dold (js/ui/justnu.js)
+    app.justNu?.update({ fine, window, placeMapYear: placeMap ? areaYear : null });
     // Tonade markörer är nära i tid, inte samtida (#1191): förklaringen står i title och som dold text för skärmläsare
     const windowNote = range || focus ? '' : asym ? ui('time.windowNoteAsym', spanVars)
       : pluralUi('time.windowNote', roundWindow(window), { n: groupDigits(roundWindow(window)) });

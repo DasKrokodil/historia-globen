@@ -422,7 +422,7 @@ export class LinesLayer {
   }
 
   /**
-   * De delar av alla vägar (resor och handelsvägar som visas, oavsett kategorifilter och om lagret är på)
+   * De delar av alla vägar (resor, handelsvägar, kablar och järnvägar som visas, oavsett kategorifilter och om lagret är på)
    * som har ritats fram till året: listor med punkter [lon, lat]. Det som en gång har ritats ingår även när
    * resan har bleknat bort. Används av dimman i upptäcktsvyn (#101).
    */

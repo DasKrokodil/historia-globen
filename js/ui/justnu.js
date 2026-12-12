@@ -1,0 +1,126 @@
+// "Just nu"-raden (#3466, del av #3460, etapp 2): ersätter underrubriken under årtalet ("Följer Himlen · visar 83 år före och efter") medan man följer
+// något (Fokus: tema, plats, krig, rike, religion eller resa). Raden visar märken för det som styr kartan just nu och en knapp som återställer allt.
+// Innehållet räknas i js/just-nu-rules.js (rena funktioner, prövade i tests/just-nu-rules.test.mjs); här ritas raden och knapparna kopplas till
+// de kontroller som redan finns. Raden äger inget tillstånd och har ingen egen åtgärd: varje × och Återställ vyn anropar det som kontrollen
+// redan gör (docs/beslut/2026-12-12-just-nu-rad.md).
+//   × på det man följer      samma som knappen Tillbaka till hela tiden i fokusraden (#focus-exit)
+//   × på vyn i Lager         samma som Återställ i Lager: startvyn (data/vyer.json, defaultView)
+//   × på kategorierna        samma som Visa alla kategorier i Samtidigt (Panel.setFilters)
+//   Återställ vyn            de tre ovan, i den ordningen; året och kameran står kvar
+// Utan fokus syns underrubriken (#year-segment) som förut och raden är dold. Medan raden syns är underrubriken dold (hidden), men texten sätts
+// som vanligt i js/controllers/render.js, så att allt som läser den fortfarande får samma text.
+import { ui } from '../i18n.js';
+import { groupDigits, pluralUi, formatYear } from '../model.js';
+import { say } from './status.js';
+import { justNuModel, removedMessage } from '../just-nu-rules.js';
+
+const TEXT = { ui, plural: pluralUi, group: groupDigits };
+
+export function createJustNu(app) {
+  const { $, state } = app;
+  const root = $('just-nu'), list = $('just-nu-list'), reset = $('just-nu-reset'), segment = $('year-segment');
+  let shownKey = null;
+
+  /** Vyn i Lager som stämmer med valen, eller null när Lager saknar vyer. */
+  function currentView() {
+    const views = app.layers?.views;
+    if (!views) return null;
+    const id = app.layers.currentView();
+    const found = views.views.find(v => v.id === id);
+    return { id, name: found ? found.name : views.custom, isDefault: id !== null && id === (views.defaultView ?? 'standard') };
+  }
+
+  // Det ×:en gör. Varje åtgärd är den befintliga kontrollens egen väg (se rubriken), inte en ny.
+  const actions = {
+    focus: () => $('focus-exit').click(),
+    view: () => {
+      const { layers } = app;
+      layers.applyView(layers.views.defaultView ?? 'standard', true);
+      layers.onChoose(null);
+    },
+    categories: () => app.panel.setFilters(app.panel.allCategories),
+  };
+
+  /** Kör en åtgärd och lämnar fokus på en knapp som finns kvar, så att tangentbordet inte hamnar överst på sidan när märket försvinner. */
+  function run(fn, message) {
+    const buttons = [...root.querySelectorAll('button')];
+    const index = buttons.indexOf(document.activeElement);
+    fn();
+    say(message, 'justnu', { immediate: true });
+    if (index < 0 || root.contains(document.activeElement)) return;
+    if (document.activeElement && document.activeElement !== document.body) return; // åtgärden satte själv fokus (till exempel på Sök och följ)
+    const left = [...root.querySelectorAll('button')];
+    (root.hidden || !left.length ? $('year-jump') : left[Math.min(index, left.length - 1)]).focus({ preventScroll: true });
+  }
+
+  function chipElement(chip) {
+    const li = document.createElement('li');
+    li.className = 'just-nu-chip';
+    li.dataset.chip = chip.id;
+    if (!chip.remove) li.classList.add('is-plain');
+    if (chip.title) li.title = chip.title;
+    const label = document.createElement('span');
+    label.className = 'just-nu-text';
+    if (chip.srPrefix) {
+      const prefix = document.createElement('span');
+      prefix.className = 'sr-only'; prefix.textContent = chip.srPrefix;
+      label.append(prefix);
+    }
+    label.append(document.createTextNode(chip.text));
+    li.append(label);
+    // Förklaringen på märken utan egen kontroll läses av skärmläsare som vanlig text efter märket (title på ett element utan fokus läses inte)
+    if (chip.title && !chip.remove) {
+      const note = document.createElement('span');
+      note.className = 'sr-only'; note.textContent = `. ${chip.title}`;
+      li.append(note);
+    }
+    if (chip.remove) {
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'just-nu-x';
+      x.setAttribute('aria-label', chip.remove.label); x.title = chip.remove.label;
+      x.dataset.action = chip.remove.action;
+      const mark = document.createElement('span');
+      mark.setAttribute('aria-hidden', 'true'); mark.textContent = '×';
+      x.append(mark);
+      x.addEventListener('click', () => run(actions[chip.remove.action], removedMessage(chip, TEXT)));
+      li.append(x);
+    }
+    return li;
+  }
+
+  reset.addEventListener('click', () => {
+    run(() => {
+      if (state.focus) actions.focus();
+      const view = currentView();
+      if (view && !view.isDefault) actions.view();
+      const { panel } = app;
+      if (panel.filters.size !== panel.allCategories.size) actions.categories();
+    }, ui('justnu.resetDone'));
+  });
+
+  /**
+   * Ritar om raden efter varje omritning (render.js). input: { fine, window, placeMapYear }: tidsfönstret (n år eller, för korta krig, dagar åt
+   * vardera hållet) eller året som platsens karta visar händelser till. Raden byggs bara om när texterna ändras, så att tangentbordsfokus
+   * på en knapp inte förloras vid varje bildruta under uppspelning.
+   */
+  function update({ fine, window, placeMapYear }) {
+    const focus = state.focus;
+    const model = focus && justNuModel({
+      focus: { type: focus.type, name: focus.short },
+      view: currentView(),
+      window: placeMapYear != null ? { placeMapYear: formatYear(placeMapYear) } : { fine, n: Math.round(fine ? window * 365.25 : window) },
+      categories: { on: app.panel.filters.size, total: app.panel.allCategories.size },
+    }, TEXT);
+    root.hidden = !model;
+    segment.hidden = !!model;
+    if (!model) { shownKey = null; return; }
+    const key = JSON.stringify(model);
+    if (key === shownKey) return;
+    shownKey = key;
+    list.replaceChildren(...model.chips.map(chipElement));
+    reset.textContent = model.reset.text;
+    reset.title = model.reset.title;
+  }
+
+  return { update };
+}
