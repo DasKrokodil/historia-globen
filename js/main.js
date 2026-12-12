@@ -705,7 +705,7 @@ async function start() {
   // knappen som öppnade menyn, så att stängregistret och fokus beter sig som vid ett vanligt stängande.
   document.addEventListener('click', e => {
     const x = e.target.closest?.('.menu-x');
-    const opener = x && { 'layer-menu': 'btn-layers', 'focus-menu': 'btn-focus', 'tour-menu': 'btn-tour' }[x.closest('.layer-menu')?.id];
+    const opener = x && { 'layer-menu': 'btn-layers', 'focus-menu': 'btn-focus', 'theme-menu': 'btn-themes', 'tour-menu': 'btn-tour' }[x.closest('.layer-menu')?.id];
     if (opener) $(opener).click();
   });
   // Escape stänger Platt vy, men först det som ligger ovanpå (menyer, Hjälp, förslagsformuläret, panelen, faktarutan)
@@ -745,6 +745,7 @@ async function start() {
   surfaces.register('place-card', 'kort', () => { if (placeCardOpen()) app.select(null, false); }, { isOpen: placeCardOpen, central: false });
   surfaces.register('layers', 'meny', () => layers.close());
   surfaces.register('focus', 'meny', () => app.focusMenu.close());
+  surfaces.register('themes', 'meny', () => focusCtl.themeMenu.close(false), { isOpen: () => focusCtl.themeMenu.isOpen, opener: $('btn-themes'), central: true }); // Teman (#3465)
   // Mobilens Meny och datorns Mer stängs när en annan meny öppnas, till exempel språklistan (#1167)
   surfaces.register('viewmenu', 'meny', () => { if (viewMenu.isOpen) viewMenu.set(false); });
   surfaces.register('extra', 'meny', () => { if (extraMenu.isOpen) extraMenu.set(false); });
