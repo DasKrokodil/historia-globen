@@ -27,7 +27,7 @@ export function entry({ data, refresh }) {
   layer.onMask = () => refresh(); // masken laddad: rita om, nu klippt mot istidens kust
   let loading = null;
   return {
-    id: 'spread', name: ui('layer.spread'), group: 'movement', layer, z: Z.spread,
+    id: 'spread', name: ui('layer.spread'), group: 'movement', layer, z: Z.spread, noCompare: true, // masken ur en enda fil i taget (#3484)
     menu: { on: false, note: ui('layer.spreadNote') },
     fade: { own: () => false },
     enabled: s => s.layers.spread,

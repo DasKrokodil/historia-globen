@@ -174,7 +174,7 @@ function imageEntries({ data, refreshSoon }) {
     if (row.opacityControl) menu.opacity = opacityControl(row, layer, refreshSoon);
     return {
       id: row.id, name: t(row.name), group: row.group ?? 'perspective', layer,
-      menu, z: Z.images,
+      menu, z: Z.images, noCompare: true, // en enda aktiv bild per lager (#3484)
       enabled: s => s.layers[row.id],
       // En bild är ett tillstånd, som rikena: i ett tidsintervall visas slutåret (#756)
       update: s => layer.update(s.areaYear),
@@ -214,7 +214,7 @@ export function groundEntries({ data, refreshSoon }) {
     layer.onLoad = refreshSoon;
     layer.row = row;
     return {
-      id: row.id, name: t(row.name), group: row.group ?? 'perspective', layer, ground: true,
+      id: row.id, name: t(row.name), group: row.group ?? 'perspective', layer, ground: true, noCompare: true,
       menu: { on: false, note: row.note ? t(row.note) : '' }, z: Z.ground,
       enabled: s => s.layers[row.id],
       update: s => layer.update(s.areaYear),

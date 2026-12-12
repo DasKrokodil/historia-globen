@@ -7,6 +7,7 @@
 // spannet, säger vad kortet visar och ger sin grupp i menyn. Här står bara det som är lika för alla typer.
 import { formatYear, groupDigits, placesLoadStatus } from '../model.js';
 import { FocusMenu } from '../ui/focusmenu.js';
+import { ThemeMenu } from '../ui/thememenu.js';
 import { ui } from '../i18n.js';
 import { warStory } from './story.js';
 import { buildWarp } from '../focus-warp.js';
@@ -274,6 +275,20 @@ export function createFocus(app) {
     app.detailFocus?.pickFromMenu(true);
     try { return await startFocus(key); } finally { app.detailFocus?.pickFromMenu(false); }
   };
+  // Knappen Teman (#3465, del av #3460): samma teman som fliken Teman i Sök och följ, som en egen kortlista. Ett val startar temat med startFocus,
+  // och kortet hör till knappen Teman (Escape och Stäng ger fokus tillbaka dit).
+  const themeMenu = new ThemeMenu({ button: $('btn-themes'), menu: $('theme-menu'), list: $('theme-list') });
+  themeMenu.onOpen = async () => {
+    app.surfaces.opened('themes');
+    if (!pendingPlaceNotice) clearNotice();
+    const post = types.get('theme');
+    await post.menuLoad?.();
+    themeMenu.setItems(post.menu().flatMap(g => g.items));
+  };
+  themeMenu.onPick = async key => {
+    app.detailFocus?.pickFromMenu(true, 'btn-themes');
+    try { return await startFocus(key); } finally { app.detailFocus?.pickFromMenu(false); }
+  };
   focusMenu.onRetryPlaces = async () => {
     const request = types.get('place').menuLoad({ retry: true });
     focusMenu.setGroups(types.menu());
@@ -282,5 +297,5 @@ export function createFocus(app) {
     focusMenu.setGroups(types.menu());
   };
 
-  return { startFocus, endFocus, founding, focusMenu, showFacts, isSelection, clearNotice };
+  return { startFocus, endFocus, founding, focusMenu, themeMenu, showFacts, isSelection, clearNotice };
 }

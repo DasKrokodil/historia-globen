@@ -68,7 +68,7 @@ export function entry({ data, refresh, registry }) {
     get sources() { return sourceIds.map(id => data.srcById[id]).filter(Boolean); },
   };
   return {
-    id: 'discovery', name: ui('layer.discovery'), group: 'perspective', layer,
+    id: 'discovery', name: ui('layer.discovery'), group: 'perspective', layer, noCompare: true, // en enda cachad dimbild (#3484)
     menu: { on: false, note: ui('layer.discoveryNote') },
     enabled: s => s.layers.discovery && !!data.discovery,
     apply: s => { if (s.on.discovery && !sourcesReady()) loadSources().then(() => refresh()).catch(err => console.error(err)); },

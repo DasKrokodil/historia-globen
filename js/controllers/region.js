@@ -41,12 +41,12 @@ const LOW_LANDSCAPE = '(max-height: 480px) and (orientation: landscape)';
 export { MIN_FREE };
 /**
  * Zoomknapparna är inte uppe när platskortet ritas, så deras mått räknas inte ur sidan utan ur dessa mått (uppmätta i Playwright
- * 2026-11-16): 44 × 194 px i mobil och 65 × 178 px på dator; de ligger 12 px under kartans överkant och 16 px från sidans kant (på
+ * 2026-11-16, mobilens bredd rättad 2026-12-12 när Affisch fick plats, #3496): 66 × 194 px i mobil och 65 × 178 px på dator; de ligger 12 px under kartans överkant och 16 px från sidans kant (på
  * dator 12 px till vänster om kortet medan det är öppet, css/style.css .flat-zoom). Regionvyns ruta mäts i stället på en osynlig
  * kopia (chipRect), eftersom raderna i den bryts olika efter språk och bredd. Bara knappens text hänger på måtten: beslutet när
  * vyn öppnas mäter de riktiga elementen.
  */
-const ZOOM = { narrow: { w: 44, h: 194 }, wide: { w: 65, h: 178 } };
+const ZOOM = { narrow: { w: 66, h: 194 }, wide: { w: 65, h: 178 } };
 const GUT = 16, ZOOM_TOP = 12, ZOOM_GAP = 12;
 /**
  * Zoomknapparna i en låg liggande yta (#1952), 4 px från kanten: bred layout i två kolumner på 44 px med Affisch över båda

@@ -245,15 +245,81 @@ export class Globe {
     if ((on || this.flowMesh.visible) && !this._flatView) this.invalidate();
     this.flowMesh.visible = !!on;
   }
+  // ---------- Jämför två tider: den andra lagerbilden (#3484, del av #248) ----------
+  /**
+   * Skapar den andra lagerbilden för jämförelsen av två tider och slår på delningen av klotet. Bilden är lika stor som lagerbilden
+   * (bredden följer _setTextureSize) och laddas upp med mipmaps som den, eftersom den byts bara när lagren ritas om (inte varje
+   * bildruta som flödesbilden). Den andra tiden ritas på en egen sfär strax ovanför lagerbilden; ett klippplan genom klotets mitt
+   * (jämförelsens provlösning, tills reglaget kommer i steg 3, #3485) visar lagerbilden på vänster halva och den andra bilden på
+   * höger. Det skarpa utsnittet är av så länge jämförelsen är på: det har bara ett år (beslutet 2026-12-12). Bara på dator:
+   * den som anropar står för att mobil inte slås på (+78 MB på dator, +22 MB med mobilens bild, docs/granskningar/2026-12-12-...).
+   */
+  enableCompare() {
+    if (this.compareCanvas) return this.compareCanvas;
+    const w = this.overlayCanvas.width;
+    this.compareCanvas = document.createElement('canvas');
+    this.compareCanvas.width = w; this.compareCanvas.height = w / 2;
+    this.compareTex = new THREE.CanvasTexture(this.compareCanvas);
+    this.compareTex.colorSpace = THREE.SRGBColorSpace;
+    this.compareTex.anisotropy = this.overlayTex.anisotropy;
+    // Klippplanen ligger i världen och klotets vridning rör bara bilderna: skiljelinjen står still mitt på skärmen medan klotet snurrar
+    this._cmpPlaneA = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0); // behåller x ≤ 0: lagerbilden, första tiden
+    this._cmpPlaneB = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);  // behåller x ≥ 0: den andra bilden
+    this.compareMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(R * 1.0025, 128, 64),
+      new THREE.MeshBasicMaterial({ map: this.compareTex, transparent: true, depthWrite: false, clippingPlanes: [this._cmpPlaneB] }),
+    );
+    this.compareMesh.renderOrder = 0.5; // efter lagerbilden, före flödet
+    this.group.add(this.compareMesh);
+    this.renderer.localClippingEnabled = true; // bara medan jämförelsen är på: besökare utan läget renderar som förut
+    this.overlayMesh.material.clippingPlanes = [this._cmpPlaneA];
+    this.overlayMesh.material.needsUpdate = true;
+    this.detail?.reset(); // ett skarpt utsnitt som redan syns döljs (detailAllowed är nu falskt)
+    this.invalidate();
+    return this.compareCanvas;
+  }
+
+  /** Den andra lagerbildens rityta, tömd. */
+  compareContext() {
+    const ctx = this.compareCanvas.getContext('2d');
+    ctx.clearRect(0, 0, this.compareCanvas.width, this.compareCanvas.height);
+    return ctx;
+  }
+
+  /** Den andra bilden är nyritad: ladda upp den. */
+  commitCompare() { this.compareTex.needsUpdate = true; this.invalidate(); }
+
+  /** Är jämförelsen på? Då är den andra bilden skapad. */
+  get comparing() { return !!this.compareCanvas; }
+
+  /** Ritas klotet med mobilens halva upplösning? (Jämförelsen är bara på dator, #3484.) */
+  get mobileTexture() { return this._textureWidth === MOBILE_GLOBE_TEXTURE; }
+
+  /** Stänger jämförelsen: sfären, texturen och bilden frigörs (GPU-minnet ges tillbaka) och klotet visas som förut. */
+  disableCompare() {
+    if (!this.compareCanvas) return;
+    this.group.remove(this.compareMesh);
+    this.compareMesh.geometry.dispose(); this.compareMesh.material.dispose();
+    this.compareTex.dispose();
+    this.compareMesh = this.compareTex = null;
+    this.compareCanvas.width = this.compareCanvas.height = 0; // släpper bildens minne direkt
+    this.compareCanvas = null;
+    this.overlayMesh.material.clippingPlanes = null;
+    this.renderer.localClippingEnabled = false;
+    this.overlayMesh.material.needsUpdate = true;
+    this.detail?.reset();
+    this.invalidate();
+  }
+
   /** Ritar ett lager dämpat på lagerbilden (#235): först på en egen bild i samma storlek, som sedan
    *  läggs på med genomskinlighet alpha. Lagren sätter själva globalAlpha, så det går inte att dämpa direkt. */
-  drawFaded(draw, alpha) {
+  drawFaded(draw, alpha, target = null) {
     const W = this.overlayCanvas.width, H = this.overlayCanvas.height;
     if (!this.fadeCanvas) { this.fadeCanvas = document.createElement('canvas'); this.fadeCanvas.width = W; this.fadeCanvas.height = H; }
     const f = this.fadeCanvas.getContext('2d');
     f.clearRect(0, 0, W, H);
     draw(f, W, H);
-    const ctx = this.overlayCanvas.getContext('2d');
+    const ctx = target ?? this.overlayCanvas.getContext('2d'); // target: jämförelsens andra bild (enableCompare)
     ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(this.fadeCanvas, 0, 0); ctx.restore();
   }
 
@@ -313,7 +379,7 @@ export class Globe {
   }
 
   /** Utsnittet får användas om inget annat ställer sig i vägen. main.js byter ut den (upptäcktsvyn). */
-  detailAllowed() { return true; }
+  detailAllowed() { return !this.compareCanvas; } // i jämförelsen (#3484) är det av: utsnittet har bara ett år
 
   /** Lugn rörelse stannar också eventuell utrullning och ber om en sista, stilla bild. */
   setCalm(on) { this.calm = on; this.invalidate(); }
@@ -722,7 +788,8 @@ export class Globe {
     this.baseTex?.dispose();
     this.overlayTex?.dispose();
     this._textureWidth = width;
-    for (const canvas of [this.baseCanvas, this.overlayCanvas]) { canvas.width = width; canvas.height = width / 2; }
+    this.compareTex?.dispose();
+    for (const canvas of [this.baseCanvas, this.overlayCanvas, this.compareCanvas].filter(Boolean)) { canvas.width = width; canvas.height = width / 2; }
     this.fadeCanvas = null;
     if (this._land) this.drawBase(this._land);
     this.detail?.reset();
