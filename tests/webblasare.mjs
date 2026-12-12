@@ -16764,6 +16764,7 @@ async function run(browser, vp) {
   // #889: lektionerna märks i Turer-menyn och startas som lektion med en knapp; vanliga turer får ingen sådan knapp
   await check('Turer-menyn märker lektionerna och startar dem som lektion (#889)', async () => {
     const mp = await context.newPage();
+    let antalLektioner = 0;
     try {
       if (THREE_LOCAL) {
         const body = fs.readFileSync(THREE_LOCAL, 'utf8');
@@ -16783,7 +16784,12 @@ async function run(browser, vp) {
       const rows = await mp.evaluate(() => [...document.querySelectorAll('#tour-menu .tour-lesson-row')].filter(r => r.querySelector('.tour-lesson-meta')?.textContent.trim()).map(r => ({
         meta: r.querySelector('.tour-lesson-meta')?.textContent.trim(), tour: r.querySelector('.tour-lesson-start')?.dataset.tour,
         label: r.querySelector('.tour-lesson-start')?.getAttribute('aria-label') })));
-      if (rows.length !== 10) throw new Error(`${rows.length} lektioner märkta i menyn, väntade 10`);
+      // Antalet lektioner räknas ur turdatan (turer i data/turer/index.json med fältet lesson), inte ett fast tal: en ny lektion ska inte fälla kontrollen (#1174)
+      const turIds = JSON.parse(fs.readFileSync(new URL('../data/turer/index.json', import.meta.url), 'utf8')).tours;
+      const lektionsIds = turIds.filter(id => JSON.parse(fs.readFileSync(new URL(`../data/turer/${id}.json`, import.meta.url), 'utf8')).lesson);
+      antalLektioner = lektionsIds.length;
+      const menyIds = rows.map(r => r.tour).sort();
+      if (JSON.stringify(menyIds) !== JSON.stringify([...lektionsIds].sort())) throw new Error(`${rows.length} lektioner märkta i menyn (${menyIds.join(', ')}), väntade ${lektionsIds.length} ur datan (${[...lektionsIds].sort().join(', ')})`);
       // Turerna om rikens fall är lektioner för årskurs 7–9 (#1279, #3055, #3056)
       for (const id of ['vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall']) {
         const r = rows.find(x => x.tour === id);
@@ -16806,7 +16812,7 @@ async function run(browser, vp) {
     } finally {
       await mp.close();
     }
-    return 'tio lektioner märkta (årskurs och tid), fall-turerna för årskurs 7–9, Starta som lektion ger bandet, steg 1 och 1939, m=lektion i adressen; vanliga turer utan lektionsknapp; Hur vet vi det här först och en Starta turen-knapp på varje tur (#1002)';
+    return `${antalLektioner} lektioner märkta (årskurs och tid), fall-turerna för årskurs 7–9, Starta som lektion ger bandet, steg 1 och 1939, m=lektion i adressen; vanliga turer utan lektionsknapp; Hur vet vi det här först och en Starta turen-knapp på varje tur (#1002)`;
   });
   // #3417: lärarvägen: årskurs och tid syns redan på den hopfällda turraden, en rad förklarar tur kontra lektion, och För lärare
   // står överst i Mer (gruppen För skolan före Lär dig). Allt är text ur språkfilerna, inte råa nycklar.
