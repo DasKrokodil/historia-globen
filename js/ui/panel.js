@@ -757,20 +757,27 @@ export class Panel {
     if (this.tabs) this.tabs.hidden = true; // visas igen när listan har världsdelar att välja mellan
     if (this.countNote) this.countNote.hidden = true; // visas när det finns händelser som ligger nära men inte räknas i märket
     if (!eventsOn) {
-      this.count.textContent = '–'; // inte 0: det läses som "här finns inget" (#3404, U-01); aria-label säger att lagret är av
+      // Märket säger "av" i stället för 0 (det läses som "här finns inget", #3404) eller ett streck (det förklarar inget, #3498, beslut D2 a):
+      // en förstagångsbesökare ser utan att öppna panelen att lagret är av. Märket tonas ned (.is-off) så att det inte ser ut som ett antal.
+      this.count.textContent = t(this.copy.badgeOff) || 'av';
+      this.count.classList?.add('is-off');
       this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOff)));
       this.sub.textContent = t(this.copy.eventsOff);
       const help = document.createElement('p');
-      help.className = 'empty-note';
+      help.className = 'empty-note panel-off-help';
       help.textContent = t(this.copy.eventsOffHelp);
+      // Den enda åtgärden i den tomma listan är en tydlig ifylld knapp (#3498). Samtidigt slår inte på Händelser själv: lager ändras bara av besökaren.
       const enable = document.createElement('button');
       enable.type = 'button';
-      enable.className = 'link-btn panel-enable-events';
+      enable.className = 'panel-enable-events';
       enable.textContent = t(this.copy.enableEvents);
-      enable.setAttribute('aria-label', t(this.copy.enableEventsLabel));
+      enable.setAttribute('aria-label', t(this.copy.enableEventsLabel)); // börjar med den synliga texten (WCAG 2.5.3)
       enable.addEventListener('click', () => {
         this.onEnableEvents();
-        this.toggle.focus({ preventScroll: true });
+        // Knappen försvinner när listan ritas om. Fokus till den valda världsdelens flik (eller första raden) i den nya listan, så att
+        // tangentbordet står där listan börjar och inte flyttas till Samtidigt-knappen utanför panelen (#3498, p8a); utan lista blir det knappen.
+        const next = this.tabs?.hidden === false ? this.tabs.querySelector('[role="tab"][aria-selected="true"]') : this.list.querySelector('.event-btn');
+        (next ?? this.toggle).focus({ preventScroll: true });
       });
       this.list.replaceChildren(help, enable);
       return;
@@ -785,6 +792,7 @@ export class Panel {
     const summaryText = summary.replace('{count}', visible.length).replace('{inside}', inside).replace('{near}', near);
     // Märket räknar bara det som pågår (#1320, beslut 2026-11-13): det som bara ligger nära i tid står i raden och listan
     this.count.textContent = String(inside);
+    this.count.classList?.remove('is-off');
     if (this.countNote) this.countNote.hidden = !(near > 0);
     this.toggle.setAttribute('aria-label', this.accessibleName(summaryText));
     // at = "år 1879" eller "den 3 maj 1940" (fokusläget för korta krig, #204); bare = samma tid utan "år"/"den"

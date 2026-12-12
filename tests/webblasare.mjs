@@ -1757,13 +1757,67 @@ async function run(browser, vp) {
       await fresh.click('#btn-panel');
       await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
       const sub = (await fresh.textContent('#panel-sub')).trim(), help = (await fresh.textContent('#event-list .empty-note')).trim();
-      if (sub !== 'Händelser är avstängda, så här visas ingenting ännu.') throw new Error(`panelens rubrik säger "${sub}"`);
-      if (help !== 'Slå på Händelser så ser du vad som pågick samtidigt.') throw new Error(`hjälptexten säger "${help}"`);
+      if (sub !== 'Händelser är avstängda, så listan är tom.') throw new Error(`panelens rubrik säger "${sub}"`);
+      if (help !== 'Listan visar bara lagret Händelser, som är av. Markeringarna från Visste du?-kortet hör inte hit.') throw new Error(`hjälptexten säger "${help}"`);
       if (/\b(panel|top|scale|tip)\.[a-zA-Z]/.test(`${sub} ${help} ${tip}`)) throw new Error('en rå språknyckel syns');
-      await fresh.getByRole('button', { name: 'Slå på händelselagret' }).click();
+      await fresh.getByRole('button', { name: 'Slå på Händelser' }).click();
       await fresh.waitForFunction(() => /^\d+$/.test(document.getElementById('panel-count').textContent.trim()), null, { timeout: T.step });
       return `märket "${start.badge}" i stället för 0, panelen och tipset har de nya texterna, och märket blir en siffra när Händelser slås på`;
     } finally { await fresh.close(); }
+  });
+
+  // #3498 (P4, beslut D2 a): Samtidigt första gången. Märket säger "av" i stället för ett streck, panelen har en ifylld knapp som
+  // slår på Händelser, och efter ett tryck till är listan där (två tryck från Samtidigt). Samtidigt slår inte på Händelser själv.
+  // Förklaringen av flikarnas siffror står direkt under flikarna. Egen sida per storlek: dator 1280, mobil 400 och iPhone 390.
+  await check('Samtidigt-panelen första gången: märket säger av, en ifylld knapp och en lista på två tryck (#3498)', async () => {
+    const smal = page.viewportSize().width <= 760;
+    const sizes = smal ? [{ width: 400, height: 800 }, { width: 390, height: 844 }] : [{ width: 1280, height: 800 }];
+    const rapport = [];
+    for (const size of sizes) {
+      const fresh = await context.newPage();
+      const bredd = `${size.width} px`;
+      try {
+        await fresh.setViewportSize(size);
+        await fresh.goto(BASE);
+        await fresh.evaluate(() => { try { localStorage.removeItem('hg-vy'); localStorage.removeItem('hg-year-tip'); } catch { /* */ } });
+        await fresh.reload();
+        await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        // 1. Märket har en text vid första besöket, inte ett antal och inte ett streck
+        const start = await fresh.evaluate(() => { const c = document.getElementById('panel-count'); return { badge: c.textContent.trim(), off: c.classList.contains('is-off'), label: document.getElementById('btn-panel').getAttribute('aria-label') }; });
+        if (start.badge !== 'av' || !start.off) throw new Error(`${bredd}: märket säger "${start.badge}" (is-off: ${start.off}), inte "av"`);
+        if (!/^Samtidigt, .*avstängda/.test(start.label ?? '')) throw new Error(`${bredd}: knappens namn säger "${start.label}"`);
+        // 2. Tryck 1: panelen öppnas. Händelser är fortfarande av (Samtidigt slår inte på något själv) och knappen är ifylld
+        await fresh.click('#btn-panel');
+        await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+        const knapp = fresh.locator('#event-list .panel-enable-events');
+        await knapp.waitFor({ state: 'visible', timeout: T.step });
+        if ((await knapp.textContent()).trim() !== 'Slå på Händelser') throw new Error(`${bredd}: knappen säger "${await knapp.textContent()}"`);
+        const look = await knapp.evaluate(el => { const cs = getComputedStyle(el), r = el.getBoundingClientRect(); return { bg: cs.backgroundColor, h: r.height, w: r.width, tag: el.tagName, panel: document.getElementById('panel').getBoundingClientRect().width }; });
+        if (/rgba\(0, 0, 0, 0\)|transparent/.test(look.bg)) throw new Error(`${bredd}: knappen är inte ifylld (${look.bg})`);
+        if (look.h < 44) throw new Error(`${bredd}: knappen är ${Math.round(look.h)} px hög, under 44`);
+        if (await fresh.locator('#event-list .event-btn').count() !== 0) throw new Error(`${bredd}: listan har händelser innan Händelser slagits på`);
+        if ((await fresh.textContent('#panel-count')).trim() !== 'av') throw new Error(`${bredd}: Samtidigt ändrade märket innan Händelser slagits på`);
+        const help = (await fresh.textContent('#event-list .panel-off-help')).trim();
+        if (!/Händelser/.test(help) || /^panel\./.test(help)) throw new Error(`${bredd}: hjälptexten säger "${help}"`);
+        // 3. Tryck 2: listan är där, märket är en siffra och fokus står kvar i panelen (inte på Samtidigt-knappen utanför)
+        await knapp.click();
+        await fresh.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
+        const efter = await fresh.evaluate(() => {
+          const a = document.activeElement, tabs = document.getElementById('panel-tabs'), note = document.getElementById('panel-count-note');
+          return { badge: document.getElementById('panel-count').textContent.trim(), off: document.getElementById('panel-count').classList.contains('is-off'),
+            inPanel: document.getElementById('panel').contains(a), focus: a?.id || a?.className || a?.tagName, items: document.querySelectorAll('#event-list .event-btn').length,
+            noteAfterTabs: tabs.nextElementSibling === note, label: document.getElementById('btn-panel').getAttribute('aria-label') };
+        });
+        if (!/^\d+$/.test(efter.badge) || efter.off) throw new Error(`${bredd}: märket säger "${efter.badge}" efter att Händelser slagits på`);
+        if (!efter.items) throw new Error(`${bredd}: listan är tom efter två tryck`);
+        if (!efter.inPanel) throw new Error(`${bredd}: fokus lämnade panelen (${efter.focus})`);
+        if (/avstängda/.test(efter.label ?? '')) throw new Error(`${bredd}: knappens namn säger fortfarande avstängt`);
+        // 4. Förklaringen av flikarnas siffror står direkt efter flikarna, inte uppe i rubriken
+        if (!efter.noteAfterTabs) throw new Error(`${bredd}: förklaringsraden ligger inte direkt efter flikarna`);
+        rapport.push(`${size.width} px: ${efter.items} rader efter två tryck`);
+      } finally { await fresh.close(); }
+    }
+    return rapport.join('; ');
   });
 
   await check('introduktionen säger i förväg att året flyttas och ger en Tillbaka-rad när den stängs (#3404)', async () => {
@@ -12268,12 +12322,13 @@ async function run(browser, vp) {
       await hidden('#layer-menu');
       await page.click('#btn-panel');
       await visible('#panel');
-      if ((await page.locator('#panel-sub').textContent()).trim() !== 'Händelser är avstängda, så här visas ingenting ännu.') {
+      if ((await page.locator('#panel-sub').textContent()).trim() !== 'Händelser är avstängda, så listan är tom.') {
         throw new Error('Samtidigt förklarar inte att händelselagret är avstängt');
       }
-      await page.getByRole('button', { name: 'Slå på händelselagret' }).click();
+      await page.getByRole('button', { name: 'Slå på Händelser' }).click();
       if (!await page.locator(layerRow('events')).isChecked()) throw new Error('panelen slog inte på händelselagret');
-      if (await page.evaluate(() => document.activeElement?.id) !== 'btn-panel') throw new Error('fokus hamnade inte på den synliga panelknappen');
+      // Fokus står kvar i panelen, på den valda världsdelens flik, i stället för att hoppa ut till Samtidigt-knappen (#3498)
+      if (!await page.evaluate(() => document.getElementById('panel').contains(document.activeElement))) throw new Error('fokus lämnade panelen när Händelser slogs på');
       await page.click('#btn-panel');
       await clickView('#btn-layers');
       await visible('#layer-menu');
@@ -14277,6 +14332,72 @@ async function run(browser, vp) {
     if (poster.website !== 'historiagloben.se') throw new Error('affischen saknar webbplatsrad från vydata');
     await jumpTo(ROUTE_YEAR);
     return `${header.readUInt32BE(16)} × ${header.readUInt32BE(20)}; ${poster.ids.length} händelser; ${download.suggestedFilename()}`;
+  });
+
+  // #3496 (gnällpasset #3489): tre knappar i Platt karta uppfattades som döda. Affisch klipptes i mobil (53 px text i en 42 px knapp) och gav
+  // inget besked, "−" gjorde inget vid minimal zoom utan att visa det, och ramknappen (visa hela världen) lästes som helskärm.
+  await check('Affisch sparas från Platt vy: knapparna ryms, beskedet visas och minus är inaktiv (#3496)', async () => {
+    const sizes = vp.width <= 760 ? [{ width: 360, height: 740 }, { width: vp.width, height: vp.height }] : [{ width: vp.width, height: vp.height }];
+    const off = id => page.evaluate(i => { const e = document.getElementById(i); return e.disabled || e.getAttribute('aria-disabled') === 'true'; }, id);
+    const zoomOf = () => page.evaluate(() => Number(document.getElementById('flat-view').dataset.view.split(',')[2]));
+    const seen = [];
+    try {
+      for (const size of sizes) {
+        await page.setViewportSize(size);
+        await visible('#flat-poster');
+        await page.click('#flat-reset'); await settleFlat();
+        // Ingen knapptext är klippt eller utanför skärmen
+        const bad = await page.evaluate(() => ['flat-in', 'flat-out', 'flat-reset', 'flat-poster'].flatMap(id => {
+          const e = document.getElementById(id), b = e.getBoundingClientRect();
+          return [e.scrollWidth > e.clientWidth ? `${id}: texten är ${e.scrollWidth} px i en knapp på ${e.clientWidth} px` : null,
+                  b.left < 0 || b.right > innerWidth ? `${id} ligger utanför skärmen` : null].filter(Boolean);
+        }));
+        if (bad.length) throw new Error(`${size.width} px: ${bad.join('; ')}`);
+        // Ramknappen: tillgängligt namn kvar, men hjälptexten säger vad den gör
+        const reset = await page.evaluate(() => { const e = document.getElementById('flat-reset'); return { label: e.getAttribute('aria-label'), title: e.title }; });
+        if (reset.label !== 'Återställ kartan' || reset.title !== 'Hela världen') throw new Error(`ramknappen: ${JSON.stringify(reset)}`);
+        // "−" är inaktiv vid minimal zoom och gör inget; "+" blir inaktiv vid maximal zoom
+        if (!(await off('flat-out'))) throw new Error(`${size.width} px: "−" är inte inaktiv vid minimal zoom`);
+        if (await off('flat-in')) throw new Error(`${size.width} px: "+" är inaktiv vid minimal zoom`);
+        const z0 = await zoomOf();
+        await page.click('#flat-out', { force: true }); await settleFlat(); // Playwright väntar annars på en knapp som inte är inaktiv
+        if (await zoomOf() !== z0) throw new Error('"−" ändrade zoomen vid minimal zoom');
+        await page.click('#flat-in');
+        await page.waitForFunction(() => document.getElementById('flat-out').getAttribute('aria-disabled') !== 'true', null, { timeout: T.step });
+        for (let i = 0; i < 10 && !(await off('flat-in')); i++) {
+          const before = await zoomOf();
+          await page.click('#flat-in');
+          await page.waitForFunction(z => Number(document.getElementById('flat-view').dataset.view.split(',')[2]) > z, before, { timeout: T.step });
+        }
+        if (!(await off('flat-in'))) throw new Error('"+" blir inte inaktiv vid maximal zoom');
+        if (await off('flat-out')) throw new Error('"−" är inaktiv vid maximal zoom');
+        await page.click('#flat-reset');
+        await page.waitForFunction(() => document.getElementById('flat-out').getAttribute('aria-disabled') === 'true' && document.getElementById('flat-in').getAttribute('aria-disabled') !== 'true', null, { timeout: T.step });
+        // Affisch: beskedet visas när nedladdningen startar och ligger inte över zoomknapparna
+        const [download] = await Promise.all([page.waitForEvent('download', { timeout: T.step }), page.click('#flat-poster')]);
+        await page.waitForFunction(() => !document.getElementById('link-notice-card').hidden, null, { timeout: T.step });
+        const note = await page.evaluate(() => {
+          const card = document.getElementById('link-notice-card'), c = card.getBoundingClientRect();
+          return {
+            text: document.getElementById('link-notice-text').textContent,
+            covers: ['flat-in', 'flat-out', 'flat-reset', 'flat-poster'].filter(id => {
+              const b = document.getElementById(id).getBoundingClientRect();
+              return b.left < c.right && b.right > c.left && b.top < c.bottom && b.bottom > c.top;
+            }),
+          };
+        });
+        if (!note.text.startsWith('Affischen sparas som ') || !note.text.includes(download.suggestedFilename())) throw new Error(`beskedet efter Affisch: "${note.text}"`);
+        if (note.covers.length) throw new Error(`${size.width} px: beskedet täcker ${note.covers.join(', ')}`);
+        await shot(`6c-affisch-besked-${size.width}`);
+        await page.click('#link-notice-close');
+        await page.waitForSelector('#link-notice-card', { state: 'hidden', timeout: T.step });
+        seen.push(`${size.width} px: ryms, besked, minus inaktiv`);
+      }
+    } finally {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await settleFlat();
+    }
+    return seen.join('; ');
   });
 
   await check('källhänvisning kan kopieras från händelsen och finns på affischen (#844)', async () => {
