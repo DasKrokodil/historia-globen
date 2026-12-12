@@ -4,7 +4,7 @@
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
 import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, isPerson, CAT } from './model.js';
 import { capitalPointsNear, nearestCapitalPoint, isCapitalPointGroup, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
-import { buildIndex, search as searchIndex } from './search-index.js';
+import { buildIndex, search as searchIndex, isGroupQuery } from './search-index.js';
 import { isGlobal, hasPoint } from './global-events.js';
 import { createGlobalBox } from './ui/global-box.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
@@ -741,6 +741,20 @@ async function start() {
       sub: [formatEventTime(it.ref), it.place || (isGlobal(it.ref) ? ui('global.place') : '')].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
     }));
   };
+  // Linjer (#3462): handelsvägar, kablar, järnvägar och skuggband söks på namnet och på orden i den kopplade händelsen (route.event).
+  // Resorna (kind voyage) har sin egen grupp under Resor och finns inte här. Vägarna hämtas efter starten; tills de har kommit finns inga träffar.
+  let routeList = null, lineIndex = null;
+  loadRoutes().then(list => { routeList = list; lineIndex = null; }).catch(err => console.error(err));
+  app.focusMenu.searchLines = q => {
+    if (!routeList) return [];
+    lineIndex ??= buildIndex({ routes: routeList, events: [...data.events, ...data.globalEvents] }, { t, visible: isVisibleReview, eventById: id => data.byId[id] }).filter(it => it.type === 'line');
+    // Frågan "linjer" är gruppens eget namn: då visas alla linjer, i tidsordning
+    const hits = isGroupQuery(q, ui('focus.tab.lines')) ? [...lineIndex].sort((a, b) => a.start - b.start) : searchIndex(lineIndex, q, 30);
+    return hits.map(it => ({
+      key: `line:${it.id}`, label: it.title, from: it.start, to: it.end,
+      sub: [ui(`route.kind.${it.ref.kind}`), formatEventTime(it.ref)].join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
+    }));
+  };
   // Vad hände här? (#15): fliken Plats söker i platsnamnen som redan finns i händelserna och listar händelserna inom radien
   app.focusMenu.radiusKm = RADIUS_KM;
   app.focusMenu.searchPlaces = q => placeSuggestions(data.events, q, { t, visible: isVisibleReview });
@@ -748,8 +762,24 @@ async function start() {
     key: `event:${e.id}`, label: t(e.title), approximate,
     sub: [formatEventTime(e), t(e.place)].filter(Boolean).join(' · '), color: CAT[e.category]?.color ?? 'var(--brass)',
   }));
+  // Väljer man en linje i sökningen (#3462) slås Resor och handelsvägar på, tiden flyttas till linjens början, kameran vrids mot linjens
+  // mitt och linjens ruta öppnas mitt i bilden: samma ruta som ett klick på linjen ger. Linjer har inget eget fokus (js/focus/route.js gäller resor).
+  const showLine = async id => {
+    const route = (routeList ?? await loadRoutes()).find(r => r.id === id);
+    if (!route) return;
+    timeline.pause();
+    if (!layers.on.routes) { layers.set('routes', true); layers.onChange('routes', true); }
+    if (!panel.filters.has(route.category)) $('filters').querySelector(`[data-cat="${route.category}"]`)?.click();
+    if (state.focus) app.endFocus(false);
+    timeline.year = route.start;
+    const path = route.legs.flatMap(leg => leg.path), mid = path[Math.floor(path.length / 2)];
+    if (mid) { globe.flyTo(mid[1], mid[0]); flatMap.reveal(mid[1], mid[0]); }
+    // Rutan öppnas när linjen har ritats för det nya året; ritas den för tidigt döljer omritningen den, eftersom vägen då inte syns än
+    requestAnimationFrame(() => requestAnimationFrame(() => routePop.show({ route, leg: route.legs[0] }, innerWidth / 2, innerHeight / 2)));
+  };
   const follow = app.focusMenu.onPick;
   app.focusMenu.onPick = key => {
+    if (key.startsWith('line:')) return showLine(key.slice(5));
     if (!key.startsWith('event:')) return follow(key);
     const e = data.byId[key.slice(6)];
     if (!e) return;
