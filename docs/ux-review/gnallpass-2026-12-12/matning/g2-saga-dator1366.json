@@ -1,0 +1,107 @@
+{
+ "enhet": "dator1366",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 0,
+ "handlingar": 25,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 226,
+ "sista_mått": {
+  "vyn": "1366×768",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 70,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 kulturhände\"",
+    "tacks_av": "p#ff-text.ff-text \"1324 når Mansa Musa Kairo på väg till Me\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "span.ff-badge \"Illustration\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "section#funfact.funfact.ff-has-pics \"Visste du?-kortet\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "img",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 1 religiös hä\"",
+    "tacks_av": "section#funfact.funfact.ff-has-pics \"Visste du?-kortet\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "span.ff-cap \"TenochtitlanLäs mer ›\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 1 kulturhände\"",
+    "tacks_av": "span.ff-name \"Tenochtitlan\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Polynesier på Raoul Island, cirka 1301–1\"",
+    "tacks_av": "button.ff-chip \"Mansa Musa i Kairo\"",
+    "rutor": "173×24"
+   },
+   {
+    "knapp": "button.glabel \"Polynesier bor på Henderson och Pitcairn\"",
+    "tacks_av": "p#ff-text.ff-text \"1324 når Mansa Musa Kairo på väg till Me\"",
+    "rutor": "258×24"
+   },
+   {
+    "knapp": "button.glabel \"Fiskdammen ʻAlekoko byggs på Kauaʻi, 130\"",
+    "tacks_av": "span.ff-cap \"Mansa Musa i KairoLäs mer ›\"",
+    "rutor": "241×24"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel \"Polynesier på Raoul Island, cirka 1301–1\"",
+    "b": "section#funfact.funfact.ff-has-pics \"Visste du?-kortet\"",
+    "yta": 4148
+   },
+   {
+    "a": "button.glabel \"Polynesier bor på Henderson och Pitcairn\"",
+    "b": "section#funfact.funfact.ff-has-pics \"Visste du?-kortet\"",
+    "yta": 6193
+   },
+   {
+    "a": "button.glabel \"Fiskdammen ʻAlekoko byggs på Kauaʻi, 130\"",
+    "b": "section#funfact.funfact.ff-has-pics \"Visste du?-kortet\"",
+    "yta": 5741
+   },
+   {
+    "a": "button.glabel \"Fiskdammen ʻAlekoko byggs på Kauaʻi, 130\"",
+    "b": "span.ff-cap \"Mansa Musa i KairoLäs mer ›\"",
+    "yta": 3008
+   },
+   {
+    "a": "button.glabel \"Fiskdammen ʻAlekoko byggs på Kauaʻi, 130\"",
+    "b": "span.ff-cap \"Ibn Battuta ger sig avLäs mer ›\"",
+    "yta": 2685
+   }
+  ],
+  "fri_glob_procent": 46
+ }
+}
