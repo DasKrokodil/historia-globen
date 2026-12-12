@@ -2043,6 +2043,11 @@ html.calm .year-tip { animation: none; }
 .src-images td:first-child { overflow-wrap: anywhere; }
 .src-n { font: 500 12px/1 var(--f-mono); color: var(--parchment-dim); margin-left: 4px; }
 .src-table td:first-child { overflow-wrap: anywhere; }
+/* Registret i omgångar (#3529): raden under listan med hur många rader som visas och knappen Visa fler */
+.src-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0 4px; }
+.src-more[hidden] { display: none; }
+.sheet-body .src-more-status { margin: 0; font: 500 12px/1.4 var(--f-mono); color: var(--parchment-dim); }
+.src-more-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .used-by mark { background: color-mix(in srgb, var(--brass) 30%, transparent); color: var(--parchment); border-radius: 2px; }
 details.used-by summary { cursor: pointer; }
 details.used-by summary:hover { color: var(--parchment); }
@@ -3825,7 +3830,7 @@ span.theme-event:hover { background: none; outline: none; }
   /* Hjälpkortets två länkar (24 px höga) har 44 px yta var: med 8 px mellan raderna överlappade ytorna cirka 5 px (#1713, uppföljning) */
   .help-feedback { margin-top: 14px; }
   .detail .focus-btn { min-height: 44px; }
-  :is(#sources-close, #src-q, #src-status) { min-height: 44px; box-sizing: border-box; }
+  :is(#sources-close, #src-q, #src-status, .src-more-btn) { min-height: 44px; box-sizing: border-box; }
   .layer-customize, .panel-filter-toggle, .focus-group-toggle { min-height: 44px; }
   /* Text på minst 12 px (förut 9,5–11,5 px) */
   .detail .meta, .detail .story-label, .detail .story h4, .detail dt, .detail .war-list h4, .detail .war-list .meta, .detail .scale-note,

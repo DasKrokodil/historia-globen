@@ -103,6 +103,23 @@ const isFont = url => { try { return FONT_HOSTS.includes(new URL(url).hostname);
 // bero på att luckan finns i data/. Hämtningarna fångas med page.route och svaren ändras i minnet; ingenting i data/ rörs, och kravet
 // på sidan är detsamma som förut. Anropas före pp.goto().
 /**
+ * Källor ritar bara de första raderna (#3529). Trycker Visa fler tills allt är ritat och ger antalet tryck.
+ * Varje tryck ska ge fler rader och lägga fokus på en rad i listan; annars kastas ett fel.
+ */
+async function visaAllaKallor(pg) {
+  const knapp = pg.locator('#sources-body .src-more:not([hidden]) .src-more-btn');
+  for (let tryck = 0; tryck < 60; tryck++) {
+    if (!(await knapp.count())) return tryck;
+    const before = await pg.locator('#sources-body .src-list tbody tr').count();
+    await knapp.click();
+    const after = await pg.locator('#sources-body .src-list tbody tr').count();
+    if (after <= before) throw new Error(`Visa fler gav inga fler rader (${before} före, ${after} efter)`);
+    if (!(await pg.evaluate(() => !!document.activeElement?.closest('#sources-body .src-list')))) throw new Error('fokus ligger inte kvar i listan efter Visa fler');
+  }
+  throw new Error('Visa fler tar aldrig slut i Källor');
+}
+
+/**
  * Tar bort den tyska (eller annat språks) titeln på varannan händelse, så att sidan måste falla tillbaka på engelska för dem.
  * Ger mängden av id:n som fått sin titel borttagen. Språkfilen heter data/genererat/handelser.<språk>.json (titlarna ligger där, #675).
  */
@@ -15882,6 +15899,7 @@ async function run(browser, vp) {
       await bp.waitForSelector('.src-group[data-group="maps"]', { timeout: T.load });
       await bp.click('.src-group[data-group="maps"]');
       await bp.waitForSelector('.src-section[data-group="maps"]', { timeout: T.step });
+      await visaAllaKallor(bp); // listan ritas i omgångar (#3529): hela gruppen ska vara ritad innan texten läses
       // textContent och inte innerText: en källa med fler än åtta användningar fälls ihop i <details> (MAX_USES i sources.js),
       // till exempel istidens kust med nio skivor (#1096), och då läser innerText inte listan
       const text = await bp.locator('.src-section[data-group="maps"]').evaluate(el => el.textContent);
@@ -15962,11 +15980,16 @@ async function run(browser, vp) {
     await page.focus('#src-q');
     await page.keyboard.press('Tab');
     if (await page.evaluate(() => document.activeElement?.id) !== 'src-status') throw new Error('statusfiltret nås inte med Tab från sökrutan');
-    const before = await page.locator('.src-list tbody tr').count();
+    // Listan ritas i omgångar (#3529): antalet rader i listan är "av N" i raden Listan visar …, inte antalet ritade rader
+    const rowTotal = async () => {
+      const m = /Listan visar (\d+) av (\d+) rader/.exec(await page.textContent('.src-hits'));
+      return m ? Number(m[2]) : await page.locator('.src-list tbody tr').count();
+    };
+    const before = await rowTotal();
     await page.selectOption('#src-status', 'two');
     const hits = await page.textContent('.src-hits');
     if (!hits.includes('Två källor stämmer')) throw new Error(`träffraden nämner inte filtret: ${hits}`);
-    const after = await page.locator('.src-list tbody tr').count();
+    const after = await rowTotal();
     if (!after || after >= before) throw new Error(`filtret Två källor stämmer gav ${after} rader av ${before}`);
     await shot('517-kallor-filter');
     // Tomt resultat: ett sökord som inget matchar ger en tydlig rad i stället för en tom lista
@@ -15980,6 +16003,138 @@ async function run(browser, vp) {
     await page.click('#sources-close');
     await hidden('#sources-dialog');
     return `3 rader i sammanfattningen, filtret ger ${after} av ${before} rader, tomt resultat tydligt`;
+  });
+
+  // #3529: Källor ritar bara de första raderna i registret (förut alla 10 948 rader, 64 000 DOM-noder och 1,3 miljoner tecken).
+  // Resten läses in med Visa fler, och varje källa ska fortfarande gå att nå: med Visa fler, med sökningen och från ett kort eller ett steg i en tur.
+  await check('Källor: första vyn är kort, Visa fler läser in resten och varje källa går att nå (#3529)', async () => {
+    await clickView('#btn-sources');
+    await visible('#sources-dialog');
+    const sp = await context.newPage();
+    const spAw = abortWatch(sp);
+    const errs = [];
+    sp.on('pageerror', e => { if (!spAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await page.waitForSelector('#sources-body .src-list tbody tr', { timeout: T.step });
+      // Religionerna laddas efter första ritningen och lägger till rader: vänta tills de är med, så att antalen är slutgiltiga
+      await page.waitForFunction(() => {
+        const card = document.querySelector('.src-group[data-group="religions"]');
+        return card && !/Laddar/.test(card.textContent);
+      }, null, { timeout: T.load });
+      const measure = () => page.evaluate(async () => {
+        const { FIRST_ROWS } = await import('./js/ui/sources-batches.js');
+        const root = document.getElementById('sources-dialog'), body = document.getElementById('sources-body');
+        const more = root.querySelector('.src-more');
+        return {
+          FIRST_ROWS, rows: root.querySelectorAll('.src-list tbody tr').length, nodes: root.querySelectorAll('*').length,
+          chars: root.innerText.replace(/\s+/g, ' ').trim().length, moreShown: !more.hidden,
+          status: more.querySelector('.src-more-status').textContent, label: more.querySelector('.src-more-btn').textContent,
+          live: root.querySelector('.src-hits').getAttribute('aria-live'), hits: root.querySelector('.src-hits').textContent,
+          wide: document.documentElement.scrollWidth > document.documentElement.clientWidth || body.scrollWidth > body.clientWidth + 1,
+        };
+      });
+      // 1. Första vyn: högst en handfull rader, få noder och lite text (förut 10 948 rader, 64 339 noder och 1 338 280 tecken)
+      const first = await measure();
+      if (first.rows !== first.FIRST_ROWS || first.rows > 10) throw new Error(`första vyn har ${first.rows} rader (väntat ${first.FIRST_ROWS}, högst 10)`);
+      if (first.nodes > 1500) throw new Error(`första vyn har ${first.nodes} noder (högst 1 500)`);
+      if (first.chars > 4000) throw new Error(`första vyn har ${first.chars} synliga tecken (högst 4 000)`);
+      if (first.wide) throw new Error('första vyn har horisontell scroll');
+      if (first.live !== 'polite') throw new Error('träffraden är ingen aria-live-yta, så Visa fler läses inte upp');
+      const m = /^Listan visar (\d+) av (\d+) rader\.$/.exec(first.status);
+      if (!m || Number(m[1]) !== first.rows) throw new Error(`raden under listan säger inte hur många rader som visas: "${first.status}"`);
+      const total = Number(m[2]);
+      if (total < 5000) throw new Error(`registret har bara ${total} rader, så provet mäter inget`);
+      if (!first.hits.includes(first.status)) throw new Error(`träffraden (aria-live) saknar antalet rader: "${first.hits}"`);
+      const step = Number((/^Visa fler \((\d+)\)$/.exec(first.label.trim()) ?? [])[1]);
+      if (!step) throw new Error(`knappen Visa fler saknar antal: "${first.label}"`);
+      // 2. Tangentbord: Enter på Visa fler ritar exakt så många rader som knappen lovar och flyttar fokus till den första nya raden
+      await page.focus('#sources-body .src-more-btn');
+      await page.keyboard.press('Enter');
+      const afterOne = await measure();
+      if (afterOne.rows !== first.rows + step) throw new Error(`Visa fler (${step}) gav ${afterOne.rows - first.rows} rader`);
+      const focus = await page.evaluate(first => {
+        const row = document.querySelectorAll('#sources-body .src-list tbody tr')[first], a = document.activeElement;
+        return { inRow: !!a && row.contains(a), isRow: a === row, tag: a?.tagName };
+      }, first.rows);
+      if (!focus.inRow) throw new Error(`fokus hamnade inte på den första nya raden efter Visa fler: ${JSON.stringify(focus)}`);
+      if (!(await page.locator('#sources-body .src-hits').textContent()).includes(`Listan visar ${afterOne.rows} av ${total} rader`)) throw new Error('träffraden uppdaterades inte efter Visa fler');
+      // 3. Allt går att nå: tryck Visa fler tills knappen försvinner (varje tryck ger fler rader och behåller fokus i listan)
+      const presses = await visaAllaKallor(page);
+      const all = await measure();
+      if (all.rows !== total) throw new Error(`efter Visa fler finns ${all.rows} rader av ${total}`);
+      if (all.moreShown) throw new Error('Visa fler står kvar fast alla rader visas');
+      if (all.wide) throw new Error('hela registret ger horisontell scroll');
+      if (presses > 25) throw new Error(`${presses} tryck för att nå hela registret (högst 25)`);
+      const reach = await page.evaluate(async () => {
+        const reg = (await (await fetch('data/sources.json')).json()).sources;
+        const have = new Set([...document.querySelectorAll('#sources-body .src-list .src-table:not(.src-images) tbody td:first-child > a')]
+          .map(a => `${a.getAttribute('href')}\n${a.textContent}`));
+        const missing = reg.filter(x => !have.has(`${x.url}\n${x.title}`)).map(x => x.id);
+        return { all: reg.length, missing: missing.length, sample: missing.slice(0, 5) };
+      });
+      if (reach.missing) throw new Error(`${reach.missing} av ${reach.all} källor går inte att nå i listan, till exempel ${reach.sample.join(', ')}`);
+      // 4. Sökningen når en källa långt ned direkt, och att rensa den ger första vyn igen
+      const last = await page.evaluate(async () => (await (await fetch('data/sources.json')).json()).sources.at(-1));
+      await page.fill('#src-q', last.id);
+      const hit = page.locator('#sources-body .src-list .src-table:not(.src-images) tbody td:first-child > a').filter({ hasText: last.title });
+      if (!(await hit.count()) || await hit.first().getAttribute('href') !== last.url) throw new Error(`sökningen på ${last.id} hittar inte den sista källan i registret`);
+      await page.fill('#src-q', '');
+      const cleared = await measure();
+      if (cleared.rows !== first.rows) throw new Error(`efter rensad sökning visas ${cleared.rows} rader i stället för första vyn (${first.rows})`);
+      // Ett gruppkort ger också första vyn av just den gruppen, och Visa fler hör till den
+      await page.click('.src-group[data-group="maps"]');
+      const grp = await measure();
+      if (grp.rows > grp.FIRST_ROWS) throw new Error(`gruppen Kartdata visar ${grp.rows} rader i första vyn`);
+      await page.click('.src-group[data-group="maps"]');
+      // 5. Öppnas dialogen på nytt börjar den om med första vyn
+      await page.click('#sources-close');
+      await hidden('#sources-dialog');
+      await clickView('#btn-sources');
+      await visible('#sources-dialog');
+      const reopened = await measure();
+      if (reopened.rows !== first.rows) throw new Error(`dialogen öppnades med ${reopened.rows} rader efter omstart (väntat ${first.rows})`);
+      await shot('3529-kallor-forsta-vyn');
+      await page.click('#sources-close');
+      await hidden('#sources-dialog');
+
+      // 6. Från ett steg i en tur: bara stegets källor, alla ritade, fast de ligger långt ned i registret; Visa alla källor ger första vyn
+      if (THREE_LOCAL) {
+        await sp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await sp.route(u => isFont(u.href), r => r.abort());
+      }
+      await spAw.goto(`${BASE}?ny=3529#t=det-har-har-du-hort&s=washingtons-tander`);
+      await sp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await sp.waitForSelector('#tour-card:not([hidden])', { timeout: T.load });
+      await sp.evaluate(() => document.getElementById('tour-sources').click());
+      await sp.waitForSelector('#sources-dialog:not([hidden]) #sources-body .src-list a', { timeout: T.load });
+      const tour = await sp.evaluate(async () => {
+        const reg = (await (await fetch('data/sources.json')).json()).sources;
+        const { FIRST_ROWS } = await import('./js/ui/sources-batches.js');
+        const titles = [...document.querySelectorAll('#sources-body .src-list tbody td:first-child > a')].map(a => a.textContent);
+        return { FIRST_ROWS, titles, deep: titles.map(t => reg.findIndex(x => x.title === t)), more: !document.querySelector('#sources-body .src-more').hidden,
+          nodes: document.querySelectorAll('#sources-dialog *').length, wide: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+      });
+      if (!tour.titles.length) throw new Error('turens steg visar inga källor');
+      if (tour.more) throw new Error('Visa fler visas i ett urval, där alla rader ska ritas');
+      if (tour.deep.some(i => i < tour.FIRST_ROWS * 10)) throw new Error(`turens källor ligger inte långt ned i registret (platser ${tour.deep.join(', ')}), så provet mäter inget`);
+      if (tour.wide) throw new Error('turens källor ger horisontell scroll');
+      await sp.click('#sources-body [data-all]');
+      await sp.waitForFunction(() => !document.querySelector('#sources-body [data-all]') && document.querySelectorAll('#sources-body .src-list tbody tr').length > 0, null, { timeout: T.step });
+      const everything = await sp.evaluate(() => ({ rows: document.querySelectorAll('#sources-body .src-list tbody tr').length,
+        titles: [...document.querySelectorAll('#sources-body .src-list tbody td:first-child > a')].map(a => a.textContent), more: !document.querySelector('#sources-body .src-more').hidden }));
+      if (everything.rows !== tour.FIRST_ROWS || !everything.more) throw new Error(`Visa alla källor gav ${everything.rows} rader utan första vyn (väntat ${tour.FIRST_ROWS})`);
+      if (tour.titles.some(t => everything.titles.includes(t))) throw new Error('turens källor ligger redan i första vyn av hela registret, så provet mäter inget');
+      // ... men en av dem nås direkt med sökningen
+      await sp.fill('#src-q', tour.titles[0]);
+      if (!(await sp.locator('#sources-body .src-list tbody td:first-child > a').filter({ hasText: tour.titles[0] }).count())) throw new Error(`sökningen hittar inte "${tour.titles[0]}" ur turens steg`);
+      await sp.click('#sources-close');
+      errs.push(...spAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `första vyn ${first.rows} rader, ${first.nodes} noder, ${first.chars} tecken (av ${total} rader); ${presses} tryck på Visa fler nådde alla ${reach.all} källor; turens ${tour.titles.length} källor ritas alla`;
+    } finally {
+      await stangSida(sp);
+      if (await page.isVisible('#sources-dialog')) await page.click('#sources-close');
+    }
   });
 
   // #3405 (U-13): avsändare, licens och urval ska gå att hitta överst i Om källorna, utan att fälla ut Hur vi kontrollerar källor
