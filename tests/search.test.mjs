@@ -68,11 +68,11 @@ const byId = new Map(events.map(e => [e.id, e]));
 const full = buildIndex({ events, empireGroups, routes, themes }, { t, visible, eventById: id => byId.get(id) });
 const ids = (query, type) => search(full, query, 200).filter(h => !type || h.type === type).map(h => h.id);
 
-test('"förmörkelse" hittar temat Himlen och skuggbandet 1919', () => {
+test('"förmörkelse" hittar temat Himlen och förmörkelsen 1919 (bandet är en yta på händelsen, #3461)', () => {
   assert.ok(ids('förmörkelse', 'theme').includes('himlen'));
-  // Skuggbandets namn säger "mittlinje"; ordet kommer ur den kopplade händelsens titel (route.event): "… under en solförmörkelse"
-  assert.ok(ids('förmörkelse', 'line').includes('solformorkelsen-1919-mittlinje'));
-  assert.ok(!normalize('Totalitetens mittlinje 29 maj 1919').includes('formorkelse'));
+  // Skuggbandet är sedan #3461 ingen linje utan fältet footprint på händelsen, så det hittas som händelse
+  assert.ok(ids('förmörkelse', 'event').includes('eddingtons-formorkelse-pa-principe'));
+  assert.ok(byId.get('eddingtons-formorkelse-pa-principe').footprint);
 });
 
 test('temat Himlen hittas på sitt namn, och en sökning på ett nyckelord visar vilket tema som menas', () => {
@@ -144,11 +144,12 @@ test('linjer hittas på namn: kablar, järnvägar och handelsvägar', () => {
 });
 
 test('linjer hittas på orden i den kopplade händelsens titel och plats, men inte på utkast', () => {
-  const r = routes.find(x => x.id === 'solformorkelsen-1919-mittlinje');
-  const ev = byId.get(r.event);
-  assert.ok(ev && visible(ev.review));
-  assert.ok(ids('eddington', 'line').includes(r.id), 'händelsens titel');
-  assert.ok(ids('principe', 'line').includes(r.id), 'händelsens plats');
+  // En linje vars händelsetitel har ett ord som linjens eget namn saknar: ordet ska ändå leda till linjen
+  const words = s => normalize(t(s)).split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 6);
+  const found = routes.filter(r => r.kind !== 'voyage' && r.event && visible(r.review) && byId.get(r.event) && visible(byId.get(r.event).review))
+    .map(r => ({ r, word: words(byId.get(r.event).title).find(w => !normalize(t(r.title)).includes(w)) })).find(x => x.word);
+  assert.ok(found, 'ingen linje har ett händelseord som saknas i namnet');
+  assert.ok(ids(found.word, 'line').includes(found.r.id), `händelsens titel: ${found.word}`);
   // En händelse som inte får visas läcker inte ut genom linjen
   const hidden = buildIndex({ routes: [{ id: 'l', kind: 'trade', title: { sv: 'Linjen' }, event: 'e', review: 'source-checked' }] },
     { t, visible, eventById: () => ({ id: 'e', title: { sv: 'Hemlig händelse' }, review: 'draft' }) });
