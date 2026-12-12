@@ -15,6 +15,7 @@ js/main.js            startar allt och kopplar ihop delarna
 js/controllers/       main.js uppdelad i val, fokus, faktarutor, omritning, uppspelning, berättelse, etiketter (#402), adressen (#501), tidsintervallet (range.js, #755), raden om en trasig länk (link-notice.js, #1324), återgång efter hopp (jump-back.js, #997), Börja om under Mer (restart.js, #3415), tryck på platsens kontur (places.js, #1161), fokus när faktarutan stängs (detail-focus.js, #1436) och presentationsläget (presentation.js, #488, #1315)
 js/controllers/region.js regionvyn i Platt vy: knappen "Visa i regionvy", ramen, rutan, markörerna och listan som hör ihop, Escape och vägen ut (#1641, #1642)
 js/controllers/flow.js   flödesmotorn: flödesbilden på klotet och i Platt vy och flödets klocka; bara i provläget ?flodesprov=1 (#399, docs/flodesmotor.md)
+js/controllers/compare.js jämför två tider, steg 1: den andra lagerbilden och ritningen av den andra tiden; bara i provläget ?jamfor=<år> på dator (#3484, docs/beslut/2026-12-12-jamfor-tva-tider-ritvag.md)
 js/controllers/ground.js kartbotten i platsens karta: ger raderna med kind "grund" i data/bildlager.json platsens ruta, släpper bilden när vyn stängs och visar märkningen med källa och licens (#2702)
 js/controllers/linjer.js vald linje, linjens namn vid dess mitt, knappen Visa linjen på kartan i händelsens kort och kameran mot linjens mitt i smal skärm; klick och hovring räknas i skärmpixlar (#3463, del av #3460)
 js/model.js           språk, kategorier, granskningsstatus, tidsformat, laddning
@@ -46,7 +47,7 @@ js/layers/registry.js lagerregistret: ritordning, Lager-menyn, uppdatering och t
 js/layers/index.js    listan över lagren i Lager-menyns ordning; ett nytt lager läggs till här (#338)
 js/focus/             fokustyperna som poster (#1327): registry.js (registret och kontraktet), index.js (listan) och en fil per typ (krig, rike, religion, resa, tema, plats)
 js/layers/area-style.js  mjuk kant för osäkra gränser och prickat inflytande (lydriken)
-js/layers/area-transition.js  mjuk övergång när ett rike byter period, delas eller slås ihop (#78)
+js/layers/area-transition.js  mjuk övergång när ett rike byter period, delas eller slås ihop (#78), och områdenas minne per vy (AreaViews, #3484)
 js/layers/areas.js    lager: riken som områden som ändras över tid
 js/layers/borders.js  lager: dagens landsgränser (av som standard)
 js/layers/empiremarks.js rikenas symboler mitt i områdena, som klickbara markörer (#301)
@@ -151,7 +152,7 @@ tools/terrang.py      gör terrängskivorna (skuggad relief) för platsens karta
 data/spridning.json   människans spridning: områden och vågor med platser ur händelser och Wikidata (#1094)
 data/rymd.json        platser på andra himlakroppar (händelse, punkt på månen, källor) och månkartan, schema i schemas/rymd.schema.json (#1527)
 data/moments.json     ögonblick (händelse, typ pulse, längd, replay), inga fakta eller texter, schema i schemas/moments.schema.json (#2605)
-data/vyer.json        grupperna och de förinställda vyerna i Lager (#357)
+data/vyer.json        grupperna och förvalen (förut förinställda vyer) i Lager (#357, #3468)
 data/ui/              gränssnittets texter: sprak.json (språken, vem som översatte och granskade) och en fil per språk (#63)
 data/religions.json   religioner som områden (statsreligion per rike ur Cliopatria) och faktarutor
 data/religions-polities.json  rikenas områden per religion och period, laddas vid klick (tools/religioner_riken.py)

@@ -4259,10 +4259,10 @@ async function run(browser, vp) {
 
   // #3463 (del av #3460, etapp 1): händelsens kort och linjens ruta länkar till varandra via route.event, den valda linjen visar sitt namn
   // vid mitten på globen och i Platt vy, rutan slutar ovanför fokusraden (och täcker aldrig namnet), och i smal skärm riktas kameran mot
-  // linjens mitt. Temat Himlen år 1919: händelsen eddingtons-formorkelse-pa-principe och linjen solformorkelsen-1919-mittlinje.
+  // linjens mitt. Temat Transport och kommunikation år 1858: händelsen atlantkabeln-1858 och linjen atlantkabeln-1858-linje (skuggbandet 1919 är sedan #3461 en yta på händelsen, inte en linje).
   await check('händelse och linje länkar till varandra: Visa linjen på kartan, linjens namn och rutan ovanför fokusraden (#3463)', async () => {
-    const EVENT = 'eddingtons-formorkelse-pa-principe', LINE = 'solformorkelsen-1919-mittlinje';
-    const routeFiles = JSON.parse(fs.readFileSync(new URL('../data/routes/himlen.json', import.meta.url), 'utf8')).routes;
+    const EVENT = 'atlantkabeln-1858', LINE = 'atlantkabeln-1858-linje';
+    const routeFiles = JSON.parse(fs.readFileSync(new URL('../data/routes/transport.json', import.meta.url), 'utf8')).routes;
     // Alla händelser som har en linje (route.event), så att kontrollen kan välja en annan händelse i listan som saknar den
     const LINKED = JSON.parse(fs.readFileSync(new URL('../data/routes/index.json', import.meta.url), 'utf8')).files
       .flatMap(f => JSON.parse(fs.readFileSync(new URL(`../${f.includes('/') ? f : `data/routes/${f}`}`, import.meta.url), 'utf8')).routes.map(r => r.event)).filter(Boolean);
@@ -4277,7 +4277,7 @@ async function run(browser, vp) {
         await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
         await lp.route(u => isFont(u.href), r => r.abort());
       }
-      await lp.goto(`${BASE}?ny=3463#y=1919&f=theme:himlen`);
+      await lp.goto(`${BASE}?ny=3463#y=1858&f=theme:transport-kommunikation`);
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await lp.waitForFunction(id => document.querySelector(`#event-list [data-id="${id}"]`), EVENT, { timeout: T.step });
       const openEvent = async id => {
@@ -4303,7 +4303,7 @@ async function run(browser, vp) {
         if (await lp.locator('#detail [data-show-route]').count()) throw new Error(`${name}: en händelse utan linje har knappen Visa linjen på kartan`);
         await openEvent(EVENT);
         const btn = lp.locator('#detail [data-show-route]');
-        if (await btn.count() !== 1) throw new Error(`${name}: Eddingtons kort saknar knappen Visa linjen på kartan`);
+        if (await btn.count() !== 1) throw new Error(`${name}: kortet saknar knappen Visa linjen på kartan`);
         const text = (await btn.textContent()).trim();
         if (text !== 'Visa linjen på kartan') throw new Error(`${name}: knappens text är "${text}"`);
         if (!(await btn.getAttribute('aria-label')).includes(lineTitle)) throw new Error(`${name}: knappens namn nämner inte linjen`);
@@ -4382,7 +4382,7 @@ async function run(browser, vp) {
         const mainSrc = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
         if (!mainSrc.includes(marker)) throw new Error('main.js skapar inte routePop på den väntade raden; uppdatera kontrollen');
         await bp.route(/\/js\/main\.js(\?.*)?$/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: mainSrc.replace(marker, `${marker} window.__routePop = routePop; window.__routes = routes;`) }));
-        await bp.goto(`${BASE}?ny=3463b#y=1919&f=theme:himlen`);
+        await bp.goto(`${BASE}?ny=3463b#y=1858&f=theme:transport-kommunikation`);
         await bp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await bp.waitForFunction(id => window.__routes?.active.some(a => a.route.id === id), LINE, { timeout: T.step });
         await bp.evaluate(id => {
@@ -12144,15 +12144,15 @@ async function run(browser, vp) {
       if (await page.locator('#layer-custom').isHidden()) await page.click('#layer-customize');
       await visible('#layer-custom');
       await page.evaluate(() => localStorage.setItem('hg-vy', 'standard')); // ett sparat vyval som återställningen ska ta bort (#2559)
-      await page.getByRole('button', { name: 'Återställ startvyn' }).click();
+      await page.getByRole('button', { name: 'Återställ startförvalet' }).click();
       // Återställ går till startvyn (defaultView i data/vyer.json, Visste du? sedan #2559), inte till förvalet Standard (#1579)
       const startId = await page.evaluate(() => fetch('data/vyer.json').then(response => response.json()).then(doc => doc.defaultView));
       if (startId === 'standard') throw new Error('startvyn är Standard; kontrollen kan då inte skilja dem åt');
       await page.waitForFunction(id => document.querySelector(`#layer-menu [data-view="${id}"]`)?.getAttribute('aria-pressed') === 'true', startId, { timeout: T.step });
-      if ((await page.locator('.layer-action-status').textContent()).trim() !== 'Startvyn är återställd.') {
+      if ((await page.locator('.layer-action-status').textContent()).trim() !== 'Startförvalet är återställt.') {
         throw new Error('statusraden bekräftar inte återställningen');
       }
-      if (await page.evaluate(() => localStorage.getItem('hg-vy')) !== null) throw new Error('Återställ startvyn tog inte bort det sparade vyvalet (#2559)');
+      if (await page.evaluate(() => localStorage.getItem('hg-vy')) !== null) throw new Error('Återställ startförvalet tog inte bort det sparade vyvalet (#2559)');
       const expected = await page.evaluate(id => fetch('data/vyer.json').then(response => response.json()).then(doc => doc.views.find(view => view.id === id).layers), startId);
       const standardStates = await page.locator('#layer-custom input[data-layer]').evaluateAll(inputs =>
         Object.fromEntries(inputs.filter(input => input.closest('[data-group]')?.dataset.group !== 'settings').map(input => [input.dataset.layer, input.checked])));
@@ -12232,7 +12232,7 @@ async function run(browser, vp) {
       await waitShown('spread', false);
       if (await page.locator(layerRow('spread')).getAttribute('aria-describedby')) throw new Error('rutan pekar fortfarande på en dold rad');
       const gone = await expectGroup('spread', 'spridningen år 20 000 f.Kr.');
-      // Resor och handelsvägar i samma grupp saknar data före år 129 f.Kr.; spridningen har data och räknas inte med
+      // Linjer (före #3468: Resor och handelsvägar) i samma grupp saknar data före år 129 f.Kr.; spridningen har data och räknas inte med
       const routesRow = (await coverage('routes').count()) > 0 && await coverage('routes').evaluate(el => !el.hidden);
       if (gone.rows !== (routesRow ? 1 : 0)) throw new Error(`räknaren räknar ${gone.rows} rader (${gone.ids}) när spridningen har data och vägarna ${routesRow ? 'saknar' : 'har'} data: "${gone.text}"`);
       // Riken saknas före sin början
@@ -14320,7 +14320,7 @@ async function run(browser, vp) {
     await hidden('#layer-menu');
     await page.mouse.move(1, 1);
     await shot(`6-platt-vy-${ROUTE_YEAR}`);
-    return `${n} pixlar ändras när Resor och handelsvägar slås på`;
+    return `${n} pixlar ändras när Linjer slås på`;
   });
 
   // Flödesmotorn (#399, beslut 2026-12-11): flödet är av för besökare (ingen flödesbild, ingen hämtning av provdatan). Med provparametern
@@ -14404,6 +14404,126 @@ async function run(browser, vp) {
       await rctx.close();
     }
     return note;
+  });
+
+  // Jämför två tider, steg 1 (#3484, beslut 2026-12-12): en andra lagerbild för den andra tiden, bara med ?jamfor=<år> och bara på dator.
+  // Utan parametern, och på mobil, skapas ingenting. Med den ritas två år på var sin bild utan att blandas. Provet jämför i samma sida
+  // (rikena laddas i olika ordning i olika sidor, och gränserna blir då lite olika i kanterna, så två sidor går inte att jämföra pixel för
+  // pixel): huvudtiden 1110 och den andra tiden 1111 ritas, huvudtiden flyttas till 1111 och ska då ge samma bild som den andra tiden hade,
+  // jämförelsen stängs och den rena ritningen av 1111 ska vara lika, och sist 1110 ritas rent och ska vara lika med huvudtidens första bild
+  await check('jämför två tider (#3484): två år på var sin bild utan att blandas, av för besökare och på mobil', async () => {
+    const vanlig = await page.evaluate(() => ({ cmp: document.getElementById('globe-canvas').dataset.compare ?? null, hook: !!window.__jamfor }));
+    if (vanlig.cmp !== null || vanlig.hook) throw new Error(`jämförelsen syns utan provparametern: ${JSON.stringify(vanlig)}`);
+    const pg = await context.newPage();
+    const fel = [];
+    pg.on('pageerror', e => fel.push(e.message));
+    pg.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) fel.push(m.text()); });
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await pg.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await pg.route(u => isFont(u.href), r => r.abort());
+    }
+    try {
+      await pg.goto(`${BASE}?jamfor=1111#y=1110&l=areas`);
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (vp.name === 'mobil') {
+        await pg.waitForTimeout(800);
+        const m = await pg.evaluate(() => ({ cmp: document.getElementById('globe-canvas').dataset.compare ?? null, hook: !!window.__jamfor }));
+        if (m.cmp !== null || m.hook) throw new Error(`jämförelsen är på i mobilbredd: ${JSON.stringify(m)}`);
+        if (fel.length) throw new Error(`fel i provsidan: ${fel.join(' | ')}`);
+        return 'ingen andra bild på mobil';
+      }
+      await pg.waitForFunction(() => !!window.__jamfor, null, { timeout: T.step }); // compare.js hämtas först när parametern finns
+      // Pixlarnas kontrollsumma (SHA-256) och antal ritade pixlar för bilden a (huvudtiden) och b (den andra tiden), när de har stannat
+      const settle = () => pg.evaluate(async () => {
+        const j = window.__jamfor;
+        const read = async c => {
+          if (!c) return null;
+          const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+          let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+          const h = new Uint8Array(await crypto.subtle.digest('SHA-256', d));
+          return { n, hash: [...h].map(x => x.toString(16).padStart(2, '0')).join('') };
+        };
+        let prev = '', stable = 0;
+        for (let i = 0; i < 60; i++) {
+          await new Promise(r => setTimeout(r, 500));
+          const a = await read(j.a), b = await read(j.b), moving = j.app.registry.animating();
+          const key = `${a?.hash}|${b?.hash}`;
+          stable = key === prev && a?.n > 0 && !moving ? stable + 1 : 0;
+          prev = key;
+          if (stable >= 2) return { a, b, size: document.getElementById('globe-canvas').dataset.compare ?? null };
+        }
+        throw new Error('bilderna blev inte stilla');
+      });
+      const setYear = y => pg.evaluate(y => { const j = window.__jamfor; j.app.timeline.year = y; j.app.refresh(); }, y);
+      const p1 = await settle();
+      if (!p1.size?.startsWith('1111,4096x2048,')) throw new Error(`den andra bilden har fel år eller storlek: ${p1.size}`);
+      if (p1.a.hash === p1.b.hash) throw new Error('de två åren ger samma bild: provet kan inte skilja dem åt');
+      // Det skarpa utsnittet är av så länge jämförelsen är på (det har bara ett år), och klotet delas av ett klippplan
+      const on = await pg.evaluate(() => ({ detail: window.__jamfor.app.globe.detailAllowed(), planes: window.__jamfor.app.globe.overlayMesh.material.clippingPlanes?.length ?? 0 }));
+      if (on.detail !== false || on.planes !== 1) throw new Error(`utsnittet är inte av i jämförelsen: ${JSON.stringify(on)}`);
+      // Upptäcktsvyns dimma stöds inte i jämförelsen (en enda cachad bild): lagret är av och raden i Lager säger varför. Stängs jämförelsen
+      // kommer lagret tillbaka. Egen sida, så att huvudsidans bilder jämförs utan dimman
+      const dpg = await context.newPage();
+      try {
+        if (THREE_LOCAL) {
+          const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+          await dpg.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+          await dpg.route(u => isFont(u.href), r => r.abort());
+        }
+        await dpg.goto(`${BASE}?jamfor=1111#y=1110&l=areas,discovery,nattljus,spread`);
+        await dpg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await dpg.waitForFunction(() => !!window.__jamfor && !!document.getElementById('layer-coverage-discovery') && !!document.getElementById('layer-coverage-spread'), null, { timeout: T.step });
+        const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
+        // Lager med en enda cachad bild eller aktiv fil (dimman, bildlagren, spridningen) stöds inte: de är av och raden säger varför
+        const NOCOMPARE = ['discovery', 'nattljus', 'spread'];
+        const readOff = () => dpg.evaluate(ids => ids.map(id => {
+          const line = document.getElementById(`layer-coverage-${id}`), j = window.__jamfor;
+          return { id, text: line?.textContent ?? null, hidden: line?.hidden ?? true, described: document.querySelector(`input[data-layer="${id}"]`).getAttribute('aria-describedby'),
+            on: !!j.app.state.on[id], paints: Number(document.getElementById('globe-canvas').dataset.compare?.split(',')[2]) };
+        }), NOCOMPARE);
+        const d = await readOff();
+        for (const r of d) if (r.hidden || r.text !== sv['layers.compareOff'] || r.described !== `layer-coverage-${r.id}` || r.on) throw new Error(`${r.id} är inte av med en förklaring i jämförelsen: ${JSON.stringify(r)}`);
+        // Ingen omritningsloop (ett lager som laddar om sin bild i varje refresh skulle ge en): den andra tiden ritas högst några gånger på 1,5 s
+        await dpg.waitForTimeout(1500);
+        const later = await readOff();
+        if (later[0].paints - d[0].paints > 3) throw new Error(`den andra tiden ritas om hela tiden: ${d[0].paints} → ${later[0].paints}`);
+        await dpg.evaluate(() => window.__jamfor.stop());
+        await dpg.waitForTimeout(500);
+        const e = await dpg.evaluate(ids => ids.map(id => { const l = document.getElementById(`layer-coverage-${id}`); return { id, text: l.hidden ? '' : l.textContent, on: !!window.__jamfor.app.state.on[id] }; }), NOCOMPARE);
+        for (const r of e) if (r.text === sv['layers.compareOff'] || !r.on) throw new Error(`${r.id} kom inte tillbaka när jämförelsen stängdes: ${JSON.stringify(r)}`);
+      } finally { await dpg.close(); }
+      // Ett kort steg i huvudtiden (1110 → 1111) tonar mjukt som vanligt; när det är klart är huvudtidens bild lika med den andra tidens
+      // bild av samma år, och den andra bilden är orörd: ingenting blev kvar av 1110
+      await setYear(1111);
+      const p2 = await settle();
+      if (p2.a.hash !== p1.b.hash) throw new Error(`efter steget till 1111 skiljer sig huvudtiden från den andra tidens bild av 1111 (${p2.a.n} mot ${p1.b.n} ritade pixlar)`);
+      if (p2.b.hash !== p1.b.hash) throw new Error('den andra tidens bild ändrades när huvudtiden flyttades');
+      // Stänger jämförelsen: bilden och sfären släpps, klotet ritas som förut, och den rena ritningen av 1111 är lika med den andra bilden
+      await pg.evaluate(() => window.__jamfor.stop());
+      await pg.waitForTimeout(800);
+      const off = await pg.evaluate(async () => {
+        const j = window.__jamfor, g = j.app.globe, a = j.a;
+        const d = a.getContext('2d').getImageData(0, 0, a.width, a.height).data;
+        const h = new Uint8Array(await crypto.subtle.digest('SHA-256', d));
+        return { b: j.b, flag: document.getElementById('globe-canvas').dataset.compare ?? null, hash: [...h].map(x => x.toString(16).padStart(2, '0')).join(''),
+          detail: g.detailAllowed(), planes: g.overlayMesh.material.clippingPlanes?.length ?? 0, mesh: g.compareMesh ?? null };
+      });
+      if (off.b !== null || off.flag !== null || off.mesh !== null || off.detail !== true || off.planes !== 0) throw new Error(`jämförelsen släpptes inte: ${JSON.stringify({ ...off, hash: undefined })}`);
+      if (off.hash !== p1.b.hash) throw new Error('den rena ritningen av 1111 skiljer sig från den andra tidens bild av 1111');
+      // Och 1110 ritad rent är lika med huvudtidens första bild, den som ritades medan 1111 låg på den andra bilden
+      await setYear(1110);
+      await pg.waitForTimeout(800);
+      const clean = await pg.evaluate(async () => {
+        const a = window.__jamfor.a, d = a.getContext('2d').getImageData(0, 0, a.width, a.height).data;
+        return [...new Uint8Array(await crypto.subtle.digest('SHA-256', d))].map(x => x.toString(16).padStart(2, '0')).join('');
+      });
+      if (clean !== p1.a.hash) throw new Error('den rena ritningen av 1110 skiljer sig från huvudtidens bild i jämförelsen');
+      if (fel.length) throw new Error(`fel i provsidan: ${fel.join(' | ')}`);
+      return `1110 och 1111 på var sin bild (${p1.a.n} och ${p1.b.n} ritade pixlar), 0 pixlar skiljer mot en ren ritning av samma år`;
+    } finally {
+      await pg.close();
+    }
   });
 
   await check('nattljus syns från 2016', async () => {

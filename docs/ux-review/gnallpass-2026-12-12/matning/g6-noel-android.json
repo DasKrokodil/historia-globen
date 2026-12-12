@@ -1,0 +1,207 @@
+{
+ "enhet": "android",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 89,
+ "möjliga_döda_klick": 6,
+ "konsolfel": 0,
+ "tid_s": 504,
+ "sista_mått": {
+  "vyn": "360×740",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 32,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"27 händelser nära varandra: 8 riken och \"",
+    "tacks_av": "button#sources-close.chip-btn \"Stäng\"",
+    "rutor": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "div#sources-dialog.sheet \"Om källorna Stäng Om projektet: ett hobb\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 1 katastrof, \"",
+    "tacks_av": "p \"Om projektet: ett hobbyprojekt av en per\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 2 katastrofer\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "div#sources-body.sheet-body \"Om projektet: ett hobbyprojekt av en per\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Frankrike (tredje republiken): rikets fl\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Finlay: en mygga sprider gula febern, 18\"",
+    "tacks_av": "h3 \"Läget just nu\"",
+    "rutor": "316×24"
+   },
+   {
+    "knapp": "button#year-jump.year-jump \"1889\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button#btn-lang.chip-btn.lang-toggle \"Språk: Svenska\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "51×44"
+   },
+   {
+    "knapp": "button#btn-panel.chip-btn.panel-toggle \"Samtidigt, 16 pågår, 65 nära\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "106×44"
+   },
+   {
+    "knapp": "button#more-toggle.chip-btn.more-toggle \"Meny\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "61×44"
+   },
+   {
+    "knapp": "button#detail-handle.sheet-handle \"Faktarutan, halvt. Tryck för att visa me\"",
+    "tacks_av": "p.src-total \"4565 uppgifter har kontrollerad källa, o\"",
+    "rutor": "328×44"
+   },
+   {
+    "knapp": "button.detail-close \"Stäng\"",
+    "tacks_av": "p.src-total \"4565 uppgifter har kontrollerad källa, o\"",
+    "rutor": "30×30"
+   },
+   {
+    "knapp": "button.place-row \"Gettysburg, Pennsylvania: visa på globen\"",
+    "tacks_av": "p.src-intro \"Källorna är grupperade efter vad de anvä\"",
+    "rutor": "122×44"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "tacks_av": "div#sources-body.sheet-body \"Om projektet: ett hobbyprojekt av en per\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "tacks_av": "span.src-group-meta \"1379 källor · 2074 uppgifter\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "tacks_av": "span.src-group-meta \"1379 källor · 2074 uppgifter\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button#btn-play.play \"Spela upp tiden\"",
+    "tacks_av": "span.src-group-meta \"1379 källor · 2074 uppgifter\"",
+    "rutor": "46×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "tacks_av": "span.src-group-meta \"1379 källor · 2074 uppgifter\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "tacks_av": "span.src-group-meta \"1379 källor · 2074 uppgifter\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "tacks_av": "span.src-group-meta \"1379 källor · 2074 uppgifter\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button#btn-speed.step.speed \"Uppspelningshastighet: 25 år/s. Tryck fö\"",
+    "tacks_av": "div#sources-body.sheet-body \"Om projektet: ett hobbyprojekt av en per\"",
+    "rutor": "50×44"
+   },
+   {
+    "knapp": "button.level-btn.is-door \"←Före 3000 f.Kr.\"",
+    "tacks_av": "button.src-group \"Stater och områden 1379 källor · 2074 up\"",
+    "rutor": "113×44"
+   },
+   {
+    "knapp": "button.level-btn \"3000 f.Kr.–i dag\"",
+    "tacks_av": "button.src-group \"Stater och områden 1379 källor · 2074 up\"",
+    "rutor": "101×44"
+   },
+   {
+    "knapp": "div#track.track \"År, 3000 f.Kr.–i dag\"",
+    "tacks_av": "span.src-group-meta \"44 källor · 49 uppgifter\"",
+    "rutor": "328×48"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "tacks_av": "div#sources-dialog.sheet \"Om källorna Stäng Om projektet: ett hobb\"",
+    "rutor": "49×14"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"27 händelser nära varandra: 8 riken och \"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 1 katastrof, \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 2 katastrofer\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Frankrike (tredje republiken): rikets fl\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Finlay: en mygga sprider gula febern, 18\"",
+    "storlek": "316×24"
+   },
+   {
+    "knapp": "button.detail-close \"Stäng\"",
+    "storlek": "30×30"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   },
+   {
+    "knapp": "button.link-btn \"Licens och öppen källkod\"",
+    "storlek": "151×24"
+   },
+   {
+    "knapp": "button.link-btn \"Hur urvalet görs\"",
+    "storlek": "96×24"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "p.detail-year-note \"Från 1863 · du står nu på 1889\"",
+    "storlek": "11.5 px",
+    "text": "Från 1863 · du står nu på 1889"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 0
+ }
+}
