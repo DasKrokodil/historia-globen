@@ -89,6 +89,34 @@ def global_with_point(events):
 
 rejects('händelse utan plats och utan scope "global"', edit_period('1800-1899', drop_location), 'location saknas (bara scope "global"')
 rejects('global händelse med punkt', edit_period('1980-', global_with_point), 'scope "global" får inte ha location')
+
+
+# Händelsens yta (#3461, beslut 2026-12-12): footprint är en sluten Polygon; bandet 1919 ligger på Eddingtons händelse
+def band(events):
+    return next(e for e in events if e['id'] == 'eddingtons-formorkelse-pa-principe')['footprint']
+
+
+def open_ring(events):
+    band(events)['coordinates'][0].pop()
+
+
+def too_few(events):
+    band(events)['coordinates'] = [[[0, 0], [1, 0], [0, 0]]]
+
+
+def multipolygon(events):
+    band(events)['type'] = 'MultiPolygon'
+
+
+def global_with_footprint(events):
+    g = next(e for e in events if e.get('scope') == 'global')
+    g['footprint'] = {'type': 'Polygon', 'coordinates': [[[0, 0], [1, 0], [1, 1], [0, 0]]]}
+
+
+rejects('yta med öppen ring', edit_period('1900-1945', open_ring), 'footprint: ringen är inte sluten')
+rejects('yta med för få punkter', edit_period('1900-1945', too_few), 'minst 4 krävs')
+rejects('yta som MultiPolygon', edit_period('1900-1945', multipolygon), 'bara type "Polygon" stöds')
+rejects('global händelse med yta', edit_period('1980-', global_with_footprint), 'footprint får inte stå på en global händelse')
 # Område som inte är en stat (#1300): areaKind förs vidare till riken.json, utan att hamna i språkfilerna
 _g = {'id': 'prov-omrade', 'areaKind': 'city-states', 'name': {'sv': 'Prov', 'en': 'Test', 'de': 'Probe'},
       'facts': {'sv': 'Faktaruta', 'de': 'Faktenfeld'}, 'polities': []}

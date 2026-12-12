@@ -5,6 +5,7 @@ import { CAT, formatYear, isLongRunning, isVisibleReview, isPerson, t, eventTags
 import { Z } from './registry.js';
 import { ui } from '../i18n.js';
 import { selectEventsForRange, markersToHide, DEFAULT_RANGE_MARKER_LIMIT } from '../date-events.js';
+import { footprintBox, inFootprint } from '../footprint.js';
 
 // Ikonfamiljen (#242): alla markörer är samma mässingsmedalj. Mörk botten, mässingsring och en inre
 // cirkel i kategorins färg; bara symbolen i mitten (img/icons/, egna teckningar) skiljer. Händelser
@@ -342,7 +343,11 @@ export function entry({ globe, data }) {
     marks: s => layer.marks({ ...s, theme: themeOf(s) }),
     frame: (now, s) => layer.frame(now, s.selectedId),
     frameAnimating: s => !s.calm && layer.hasSelected(s.selectedId),
-    drawOverlay: (ctx, W, H, view) => layer.drawOverlay(ctx, W, H, view, layer.heat),
+    // Två ritningar (#3461): händelsernas ytor (footprint) under vägarna, resorna och krigsområdena, och skenet på sin vanliga plats
+    passes: [
+      { z: Z.footprints, draw: (ctx, W, H, view) => layer.drawFootprints(ctx, W, H, view) },
+      { z: Z.events, draw: (ctx, W, H, view) => layer.drawOverlay(ctx, W, H, view, layer.heat) },
+    ],
   };
 }
 
@@ -370,6 +375,8 @@ export class EventsLayer {
     // Markörgränsen i intervalläget (#756): en inställning, inte ett fast tal. Infinity stänger av den.
     this.rangeMarkerLimit = DEFAULT_RANGE_MARKER_LIMIT;
     this.capped = null; // { shown, total } när gränsen döljer markörer i intervallet, annars null
+    // Händelser med en yta (#3461, fältet footprint): ramen räknas en gång, och ytans väg i bildpunkter sparas per bildstorlek
+    this.footprints = events.filter(e => e.footprint).map(e => ({ e, box: footprintBox(e.footprint), paths: new Map() }));
     for (const e of events) {
       const [lon, lat] = e.location.coordinates;
       e._lat = lat; e._lon = lon;
@@ -499,6 +506,51 @@ export class EventsLayer {
     }
   }
 
+  /** Ytorna (#3461) som ritas just nu: händelsens markör syns och året (eller intervallet) ligger inom händelsen, som för skenet. */
+  shownFootprints() {
+    return this.footprints.filter(({ e }) => { const st = this.state.get(e.id); return st && st.activity > 0 && st.inside; });
+  }
+
+  /**
+   * Händelsens yta (footprint, #3461, beslut 2026-12-12) på lagerbilden: fyllning och tunn kontur i kategorins färg, under markörerna.
+   * Ritas bara när lagerbilden ritas om (refresh), inte varje bildruta; vägen i bildpunkter sparas per bildstorlek. Konturen är
+   * cirka 1,5 skärmpixlar i de skarpa utsnitten (view.unit i Platt karta, view.px på globen) och skalas annars med bilden.
+   */
+  drawFootprints(ctx, W, H, view = null) {
+    const shown = this.shownFootprints();
+    if (!shown.length) return;
+    const k = W / 2048, screen = view?.unit ?? view?.px;
+    const line = screen ? 1.5 * screen : 1.6 * k;
+    ctx.save();
+    ctx.lineJoin = 'round';
+    for (const f of shown) {
+      const key = `${W}x${H}`;
+      let path = f.paths.get(key);
+      if (!path) {
+        if (f.paths.size > 6) f.paths.clear();
+        path = new Path2D();
+        f.e.footprint.coordinates[0].forEach(([lon, lat], i) => {
+          const x = (lon + 180) / 360 * W, y = (90 - lat) / 180 * H;
+          if (i) path.lineTo(x, y); else path.moveTo(x, y);
+        });
+        path.closePath();
+        f.paths.set(key, path);
+      }
+      const col = CAT[f.e.category]?.color ?? '#ffffff', a = this.state.get(f.e.id).opacity;
+      ctx.fillStyle = hexA(col, FOOTPRINT_FILL * a); ctx.fill(path);
+      // Mörk kant under konturen, så att den syns mot både pergamentet och havet
+      ctx.strokeStyle = hexA('#0b1219', 0.55 * a); ctx.lineWidth = line * 2.2; ctx.stroke(path);
+      ctx.strokeStyle = hexA(col, 0.9 * a); ctx.lineWidth = line; ctx.stroke(path);
+    }
+    ctx.restore();
+  }
+
+  /** Händelsen vars yta som ritas just nu ligger under punkten (lon, lat), eller null (#3461). Ytan tar klicket bara när ingen markör gör det. */
+  footprintAt(lon, lat) {
+    if (!Number.isFinite(lon) || !Number.isFinite(lat)) return null;
+    return this.shownFootprints().find(({ e, box }) => inFootprint(e.footprint, lon, lat, box))?.e ?? null;
+  }
+
   /**
    * Varje bildruta: storlek på skärmen och detaljnivå (#242). Markören är minst MIN_PX–MIN_PX + 6 px stor (mer
    * för aktuella händelser), växer med zoomen upp till MAX_PX och ritas som hel medalj från FULL_PX. Vald händelse pulserar.
@@ -518,6 +570,9 @@ export class EventsLayer {
     }
   }
 }
+
+/** Ytans fyllning (#3461): måttlig, så att land, hav och riken syns igenom. */
+export const FOOTPRINT_FILL = 0.3;
 
 function hexA(hex, a) {
   const n = parseInt(hex.slice(1), 16);

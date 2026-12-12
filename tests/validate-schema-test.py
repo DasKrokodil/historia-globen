@@ -16,6 +16,7 @@ DIST = ROOT / 'dist'
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-event.json'
 EVIDENCE_FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-evidence.json'
 GLOBAL_FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-global.json'
+FOOTPRINT_FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-footprint.json'
 
 if not DIST.is_dir():
     subprocess.run(['bash', 'scripts/build-site.sh'], cwd=ROOT, check=True)
@@ -43,6 +44,11 @@ rejects(EVIDENCE_FIXTURE, "evidence.date använder källan cliopatria, som sakna
 rejects(GLOBAL_FIXTURE, "medvetet-utan-plats): location saknas (bara en global händelse",
         "medvetet-global-med-plats): scope \"global\" får inte ha location",
         "schemafel: $.events[0]: obligatoriska fältet 'location' saknas", "schemafel: $.events[1]: får inte matcha")
+# Händelsens yta (#3461): footprint är en sluten Polygon utan självkorsning och utan datumgränsen, och aldrig på en global händelse
+rejects(FOOTPRINT_FIXTURE, "medvetet-oppen-ring): footprint: ringen är inte sluten",
+        "medvetet-multipolygon): footprint: bara type \"Polygon\" stöds", "$.events[1].footprint.type: 'MultiPolygon' finns inte i enum",
+        "medvetet-sjalvkorsning): footprint: ringen korsar sig själv", "medvetet-datumgransen): footprint: sträckan före position 1 korsar datumgränsen",
+        "medvetet-global-med-yta): footprint får inte stå på en global händelse")
 
 # Resetecken (#2598): mode är frivilligt och första versionen tillåter bara källbelagt skepp.
 with tempfile.TemporaryDirectory() as tmp:

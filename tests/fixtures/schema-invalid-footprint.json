@@ -1,0 +1,261 @@
+{
+  "schema": "historia-globen/events@1",
+  "events": [
+    {
+      "id": "medvetet-oppen-ring",
+      "category": "rymden",
+      "start": 1919,
+      "end": 1919,
+      "precision": 9,
+      "edtf": "1919",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          7.4,
+          1.617
+        ]
+      },
+      "place": {
+        "sv": "Testplats"
+      },
+      "title": {
+        "sv": "Testpost med fel yta"
+      },
+      "summary": {
+        "sv": "Den här testposten har medvetet en felaktig footprint (#3461)."
+      },
+      "sources": [
+        "wikidata"
+      ],
+      "review": "draft",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "medvetet-multipolygon",
+      "category": "rymden",
+      "start": 1919,
+      "end": 1919,
+      "precision": 9,
+      "edtf": "1919",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          7.4,
+          1.617
+        ]
+      },
+      "place": {
+        "sv": "Testplats"
+      },
+      "title": {
+        "sv": "Testpost med fel yta"
+      },
+      "summary": {
+        "sv": "Den här testposten har medvetet en felaktig footprint (#3461)."
+      },
+      "sources": [
+        "wikidata"
+      ],
+      "review": "draft",
+      "footprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                5
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "medvetet-sjalvkorsning",
+      "category": "rymden",
+      "start": 1919,
+      "end": 1919,
+      "precision": 9,
+      "edtf": "1919",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          7.4,
+          1.617
+        ]
+      },
+      "place": {
+        "sv": "Testplats"
+      },
+      "title": {
+        "sv": "Testpost med fel yta"
+      },
+      "summary": {
+        "sv": "Den här testposten har medvetet en felaktig footprint (#3461)."
+      },
+      "sources": [
+        "wikidata"
+      ],
+      "review": "draft",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "medvetet-datumgransen",
+      "category": "rymden",
+      "start": 1919,
+      "end": 1919,
+      "precision": 9,
+      "edtf": "1919",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          7.4,
+          1.617
+        ]
+      },
+      "place": {
+        "sv": "Testplats"
+      },
+      "title": {
+        "sv": "Testpost med fel yta"
+      },
+      "summary": {
+        "sv": "Den här testposten har medvetet en felaktig footprint (#3461)."
+      },
+      "sources": [
+        "wikidata"
+      ],
+      "review": "draft",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              170,
+              0
+            ],
+            [
+              -170,
+              0
+            ],
+            [
+              -170,
+              5
+            ],
+            [
+              170,
+              5
+            ],
+            [
+              170,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "medvetet-global-med-yta",
+      "category": "rymden",
+      "start": 1919,
+      "end": 1919,
+      "precision": 9,
+      "edtf": "1919",
+      "title": {
+        "sv": "Testpost med fel yta"
+      },
+      "summary": {
+        "sv": "Den här testposten har medvetet en felaktig footprint (#3461)."
+      },
+      "sources": [
+        "wikidata"
+      ],
+      "review": "draft",
+      "scope": "global",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

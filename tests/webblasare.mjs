@@ -844,6 +844,108 @@ async function run(browser, vp) {
     }
   });
 
+  // Händelsens yta (#3461, beslut 2026-12-12): totalitetsbandet 1919 (footprint på Eddingtons händelse) syns i temat Himlen år 1919 på
+  // Glob och i Platt karta, ett klick i bandet öppnar händelsens faktaruta, och 1918 och 1920 har inget band. Bandet hittas som den största
+  // sammanhängande ytan som skiljer bilden 1919 från 1918 (samma kamera); klicket görs mitt i den, på en punkt där kartan själv ligger överst.
+  await check('skuggbandet 1919: bandet syns på Glob och Platt karta, ett klick öppnar händelsen och grannåren saknar band (#3461)', async () => {
+    const tab = await context.newPage();
+    const fel = [];
+    tab.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) fel.push(`konsol: ${m.text()}`); });
+    tab.on('pageerror', e => fel.push(`sidfel: ${e.message}`));
+    const ID = 'eddingtons-formorkelse-pa-principe';
+    try {
+      const doc = await (await tab.request.get(`${BASE}data/genererat/handelser.json`)).json();
+      const ev = doc.events.find(x => x.id === ID);
+      if (!ev?.footprint) throw new Error(`${ID} saknar footprint i handelser.json`);
+      // Kameran över Atlanten (4,5° N, 15° V), där bandet går mellan Sobral och Príncipe
+      await tab.goto(`${BASE}?ny=band3461#y=1919&c=4.5,-15,1.1&f=theme:himlen`);
+      await tab.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const closeDetail = async () => { if (await tab.isVisible('#detail [data-close]')) await tab.click('#detail [data-close]'); await tab.locator('#detail').waitFor({ state: 'hidden', timeout: T.step }); };
+      await closeDetail(); // temakortet
+      const settle = () => tab.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 400)))));
+      const goYear = async y => {
+        await tab.evaluate(v => { location.hash = location.hash.replace(/y=-?\d+/, `y=${v}`); }, y);
+        await tab.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === String(v), y, { timeout: T.step });
+        await settle();
+      };
+      const grab = async sel => {
+        const r = await tab.locator(sel).boundingBox();
+        const clip = { x: Math.max(0, r.x), y: Math.max(0, r.y), width: Math.min(r.width, vp.width - Math.max(0, r.x)), height: Math.min(r.height, vp.height - Math.max(0, r.y)) };
+        return { clip, png: PNG.sync.read(await tab.screenshot({ clip })) };
+      };
+      // Pixlar som skiljer två bilder (steg 2 px), och den största sammanhängande ytan av dem
+      const diff = (a, b) => {
+        const W = Math.floor(a.png.width / 2), H = Math.floor(a.png.height / 2), mask = new Uint8Array(W * H);
+        let n = 0;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+          const i = ((y * 2) * a.png.width + x * 2) * 4;
+          const d = Math.abs(a.png.data[i] - b.png.data[i]) + Math.abs(a.png.data[i + 1] - b.png.data[i + 1]) + Math.abs(a.png.data[i + 2] - b.png.data[i + 2]);
+          if (d > 40) { mask[y * W + x] = 1; n++; }
+        }
+        return { W, H, mask, n };
+      };
+      const largest = ({ W, H, mask }) => {
+        const seen = new Uint8Array(W * H); let best = [];
+        for (let s0 = 0; s0 < W * H; s0++) {
+          if (!mask[s0] || seen[s0]) continue;
+          const comp = [], stack = [s0]; seen[s0] = 1;
+          while (stack.length) {
+            const k = stack.pop(); comp.push(k);
+            const x = k % W, y = (k - x) / W;
+            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              const nx = x + dx, ny = y + dy, j = ny * W + nx;
+              if (nx >= 0 && ny >= 0 && nx < W && ny < H && mask[j] && !seen[j]) { seen[j] = 1; stack.push(j); }
+            }
+          }
+          if (comp.length > best.length) best = comp;
+        }
+        return best.map(k => [(k % W) * 2, Math.floor(k / W) * 2]);
+      };
+      const results = [];
+      for (const [view, sel, btn] of [['Glob', '#globe-canvas', '#btn-globe'], ['Platt karta', '#flat-canvas', '#btn-flat']]) {
+        if (await tab.locator(btn).getAttribute('aria-pressed') !== 'true') {
+          if (await tab.isHidden(btn) && await tab.isVisible('#more-toggle')) await tab.click('#more-toggle');
+          if (await tab.isHidden(btn) && await tab.isVisible('#btn-more')) await tab.click('#btn-more');
+          await tab.click(btn);
+          await tab.waitForFunction(b => document.querySelector(b).getAttribute('aria-pressed') === 'true', btn, { timeout: T.step });
+        }
+        await goYear(1919); const y1919 = await grab(sel);
+        await goYear(1918); const y1918 = await grab(sel);
+        await goYear(1920); const y1920 = await grab(sel);
+        const band = largest(diff(y1919, y1918));
+        // Bandets pixlar år 1920 ska se ut som år 1918 (andra delar av bilden får ändras: tidsbågar, siffror)
+        const d20 = diff(y1920, y1918), still = band.filter(([x, y]) => d20.mask[(y / 2) * d20.W + x / 2]).length;
+        // Bandet: en lång yta (bredare än hög) på minst några hundra pixlar; 1920 skiljer sig från 1918 mycket mindre än 1919
+        const xs = band.map(p => p[0]), ys = band.map(p => p[1]);
+        const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+        if (band.length * 4 < 400 || w < 2 * h) throw new Error(`${view}: inget band år 1919 (yta ${band.length * 4} px, ${w}×${h})`);
+        if (still > band.length * 0.2) throw new Error(`${view}: ${Math.round(100 * still / band.length)} % av bandets pixlar skiljer sig också år 1920, bandet syns utanför 1919`);
+        // Klick mitt i bandet år 1919, på en punkt där kartans canvas ligger överst (inte en etikett eller knapp)
+        await goYear(1919);
+        const sorted = [...band].sort((a, b) => a[0] - b[0]);
+        let opened = null;
+        for (const q of [0.5, 0.42, 0.58, 0.35, 0.65]) {
+          const x0 = sorted[Math.floor(sorted.length * q)][0], col = band.filter(p => Math.abs(p[0] - x0) <= 2).map(p => p[1]).sort((a, b) => a - b);
+          const pt = { x: y1919.clip.x + x0, y: y1919.clip.y + col[Math.floor(col.length / 2)] };
+          const top = await tab.evaluate(({ x, y, s }) => document.elementFromPoint(x, y) === document.querySelector(s), { ...pt, s: sel });
+          if (!top) continue;
+          await tab.mouse.click(pt.x, pt.y);
+          await tab.locator('#detail h3').filter({ hasText: ev.title.sv }).waitFor({ state: 'visible', timeout: T.step });
+          opened = pt; break;
+        }
+        if (!opened) throw new Error(`${view}: ingen fri punkt i bandet att klicka på`);
+        await closeDetail();
+        results.push(`${view}: band ${band.length * 4} px (${w}×${h}), klick (${Math.round(opened.x)}, ${Math.round(opened.y)}) öppnar händelsen`);
+      }
+      const scroll = await tab.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth);
+      if (scroll > 0) throw new Error(`horisontell scroll ${scroll} px`);
+      if (fel.length) throw new Error(fel.slice(0, 3).join(' | '));
+      return results.join('; ');
+    } finally {
+      await stangSida(tab);
+    }
+  });
+
   // För lärare (#1315): en ingång under Mer till lektioner, utskrift, quiz, jakt och presentationsläget
   await check('För lärare: kortet öppnas från Mer och från Hjälp, stängs med Escape och lämnar Platt vy kvar', async () => {
     const returnTo = vp.width > 760 ? 'btn-more' : 'more-toggle'; // knappen ligger i den stängda menyn Mer (#651) eller Meny (#530)

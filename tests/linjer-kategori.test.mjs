@@ -43,30 +43,12 @@ test('en linje kopplad till en händelse har händelsens kategori när den är t
   }
 });
 
-// Skuggbandet 1919 som linje (pilot, #3387, docs/beslut/2026-12-11-skuggband-pilot-1919.md): mittlinjen ur NASA:s
-// bantabell, högst source-checked, kategori vetenskap, inget flöde, och temat Himlen slår på vyn Resor.
-test('skuggbandets mittlinje 1919 är en källbelagd linje som syns i temat Himlen', () => {
-  const r = routes.find(x => x.id === 'solformorkelsen-1919-mittlinje');
-  assert.ok(r, 'linjen finns i en fil som index.json listar');
-  assert.equal(r.category, 'vetenskap');
-  assert.equal(r.review, 'source-checked');
-  assert.equal(r.start, 1919); assert.equal(r.end, 1919); assert.equal(r.edtf, '1919-05-29');
-  assert.ok(events.has(r.event), `händelsen ${r.event} finns`);
-  const src = new Set(read('data/sources.json').sources.map(s => s.id));
-  for (const id of [...r.sources, ...r.legs.flatMap(l => l.sources)]) assert.ok(src.has(id), `källan ${id} finns`);
-  assert.ok(r.sources.includes('nasa-espenak-se1919-bantabell'));
-  for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
-    assert.ok(r.title[lang] && r.summary[lang] && r.note.text[lang], `text på ${lang}`);
-    assert.ok(r.summary[lang].length <= 300, `summary ${lang} högst 300 tecken`);
-  }
-  assert.equal(r.legs.length, 1);
-  const [leg] = r.legs;
-  assert.equal(leg.flow, undefined, 'inget flöde');
-  // Bantabellen: ändpunkt vid soluppgång, en punkt per minut 11.30–14.47 och ändpunkt vid solnedgång
-  assert.equal(leg.path.length, 200);
-  assert.deepEqual(leg.path[0], [-75.105, -19.7133]);
-  assert.deepEqual(leg.path.at(-1), [42.4933, -12.4117]);
-  for (let i = 1; i < leg.path.length; i++) assert.ok(leg.path[i][0] > leg.path[i - 1][0], 'mittlinjen går österut');
+// Skuggbandet 1919 (#3387, #3461): piloten med mittlinjen ersattes av bandet som yta på händelsen (fältet footprint,
+// docs/beslut/2026-12-12-footprint-pa-handelse.md, prov i tests/footprint.test.mjs). Ingen linje får komma tillbaka för förmörkelsen,
+// och temat Himlen slår inte längre på vyn Resor.
+test('skuggbandet 1919 är ingen linje längre, och temat Himlen behöver inte vyn Resor', () => {
+  assert.ok(!routes.some(x => x.id === 'solformorkelsen-1919-mittlinje' || x.event === 'eddingtons-formorkelse-pa-principe'));
+  assert.ok(events.get('eddingtons-formorkelse-pa-principe')?.footprint, 'bandet ligger på händelsen');
   const himlen = read('data/teman.json').themes.find(th => th.id === 'himlen');
-  assert.equal(himlen.view, 'resor');
+  assert.equal(himlen.view, undefined);
 });

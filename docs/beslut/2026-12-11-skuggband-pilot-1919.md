@@ -13,3 +13,6 @@
 
 ## Berör
 #3387, #2641, #2640, #2604. Arkitekturen, datamodellen och lagertyperna är oförändrade.
+
+## Ersatt 2026-12-12
+Linjen ersattes av bandet (#3461, [2026-12-12-footprint-pa-handelse.md](2026-12-12-footprint-pa-handelse.md)): totalitetsbandet ritas som en yta (fältet `footprint` på `eddingtons-formorkelse-pa-principe`), linjen `solformorkelsen-1919-mittlinje` och `data/routes/himlen.json` är borttagna, och temat Himlen har inte längre `"view": "resor"`.
