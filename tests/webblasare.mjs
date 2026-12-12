@@ -737,8 +737,9 @@ async function run(browser, vp) {
     if ((await helpButton.getAttribute('aria-expanded')) !== 'true') throw new Error('Hjälp-knappen visar inte att hjälpen är öppen');
     if (await page.evaluate(() => document.activeElement?.id !== 'help-close')) throw new Error('fokus flyttas inte till Stäng när hjälpen öppnas');
     await shot('1-hjalp-oppnas');
-    // #1454: den fjärde raden förklarar att de prickade konturerna går att trycka på, och vad Enter gör
-    const placeStep = (await page.textContent('#help .help-steps li:nth-child(4)')).replace(/\s+/g, ' ');
+    // #1454, #3500: raden "Läs om en plats" förklarar att de prickade konturerna går att trycka på, och (med mus och tangentbord) vad Enter gör.
+    // Sedan #3500 ligger den hopfälld under de tre första stegen; texten finns i sidan (textContent) men Enter syns bara med mus och tangentbord.
+    const placeStep = (await page.textContent('#help-place')).replace(/\s+/g, ' ');
     if (!/Läs om en plats/.test(placeStep) || !/prickad kontur/.test(placeStep) || !/Enter/.test(placeStep)) throw new Error(`hjälpen förklarar inte konturerna runt platser: ${placeStep}`);
     if (await help.evaluate(el => el.scrollWidth > el.clientWidth)) throw new Error('hjälpen rullar i sidled');
     await page.keyboard.press('Escape');
@@ -4406,7 +4407,7 @@ async function run(browser, vp) {
     }
   });
 
-  // #1575: Mer är ordnad i grupper (sedan #3417 För skolan, Lär dig, Anpassa, Hjälp projektet); Lämna förslag och Stöd är egna rader, Stöd är en länk som
+  // #1575: Mer är ordnad i grupper (sedan #3500 Hjälp och guide, För skolan, Läs mer, Anpassa, Dela och bidra); Lämna förslag och Stöd är egna rader, Stöd är en länk som
   // öppnas i en ny flik, och raden om projektet finns sist i Om källorna med licenser, förslag, stöd och källkod.
   await check('Mer: grupper med Lämna förslag och Stöd, och en rad om projektet i Om källorna (#1575)', async () => {
     const lp = await context.newPage();
@@ -4422,7 +4423,7 @@ async function run(browser, vp) {
       if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle'); else await lp.click('#btn-more');
       await lp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
       const labels = await lp.locator('#extra-menu .extra-label').allTextContents();
-      if (labels.map(x => x.trim()).join('|') !== 'För skolan|Lär dig|Anpassa|Hjälp projektet') throw new Error(`grupprubrikerna är ${labels.join('|')}`);
+      if (labels.map(x => x.trim()).join('|') !== 'Hjälp och guide|För skolan|Läs mer|Anpassa|Dela och bidra') throw new Error(`grupprubrikerna är ${labels.join('|')}`);
       const support = lp.locator('#btn-support');
       if (!(await support.isVisible())) throw new Error('Stöd syns inte i Mer');
       if ((await support.getAttribute('target')) !== '_blank' || !/noopener/.test(await support.getAttribute('rel')) || !/^https:\/\//.test(await support.getAttribute('href'))) throw new Error('Stöd är ingen säker länk som öppnas i en ny flik');
@@ -4469,7 +4470,7 @@ async function run(browser, vp) {
       const about = await lp.evaluate(() => { const p = document.querySelector('#sources-body .src-about'); return { text: p.textContent, links: [...p.querySelectorAll('a')].map(a => a.href), button: !!p.querySelector('[data-open-feedback]') }; });
       if (!/GPL-3\.0/.test(about.text) || !/CC BY 4\.0/.test(about.text)) throw new Error('raden om projektet nämner inte licenserna');
       if (!about.button || about.links.length !== 2) throw new Error(`raden om projektet har ${about.links.length} länkar och ${about.button ? 'en' : 'ingen'} förslagsknapp`);
-      return 'fyra grupper i Mer, Inställningar som eget kort utanför Lager, Stöd som säker länk, Lämna förslag öppnar formuläret, raden om projektet i Om källorna';
+      return 'fem grupper i Mer (Hjälp och guide överst), Inställningar som eget kort utanför Lager, Stöd som säker länk, Lämna förslag öppnar formuläret, raden om projektet i Om källorna';
     } finally {
       await lp.close();
     }
@@ -15595,8 +15596,8 @@ async function run(browser, vp) {
     } finally { await dp.close(); }
   });
 
-  // #3414 (beslut 6 i #3394): Om projektet är ett eget menyval under Lär dig, med samma texter som överst i Om källorna
-  await check('Om projektet: menyvalet under Lär dig öppnar kortet och ersätts av andra paneler (#3414)', async () => {
+  // #3414 (beslut 6 i #3394): Om projektet är ett eget menyval under Läs mer (hette Lär dig före #3500), med samma texter som överst i Om källorna
+  await check('Om projektet: menyvalet under Läs mer öppnar kortet och ersätts av andra paneler (#3414)', async () => {
     const text = sel => page.locator(sel).textContent().then(x => x.replace(/\s+/g, ' ').trim()); // textContent: rubrikerna visas med versaler i CSS
     const focusOk = () => page.evaluate(() => { const a = document.activeElement; return !!a && a !== document.body && a.getClientRects().length > 0 && getComputedStyle(a).visibility !== 'hidden'; });
     try {
@@ -15604,13 +15605,13 @@ async function run(browser, vp) {
       await visible('#about');
       const label = await text('#btn-about');
       if (label !== 'Om projektet') throw new Error(`menyvalet heter "${label}"`);
-      // Menyvalet ligger i gruppen Lär dig (sedan #3417 efter För skolan)
+      // Menyvalet ligger i gruppen Läs mer (sedan #3500 efter Hjälp och guide och För skolan)
       const group = await page.evaluate(() => {
         const labels = [...document.querySelectorAll('#extra-menu .extra-label')], btn = document.getElementById('btn-about');
         const before = labels.filter(l => l.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1);
         return before?.textContent.trim();
       });
-      if (group !== 'Lär dig') throw new Error(`Om projektet ligger under "${group}", inte Lär dig`);
+      if (group !== 'Läs mer') throw new Error(`Om projektet ligger under "${group}", inte Läs mer`);
       const body = await text('#about');
       for (const part of ['Om projektet', 'hobbyprojekt', 'GPL-3.0', 'CC BY 4.0', 'Om urvalet', 'Licens och öppen källkod', 'Lämna förslag', 'Om källorna', 'Källkod']) {
         if (!body.includes(part)) throw new Error(`Om projektet saknar "${part}": ${body.slice(0, 200)}`);
@@ -15657,7 +15658,7 @@ async function run(browser, vp) {
       await page.keyboard.press('Escape');
       await hidden('#feedback');
       if (!(await focusOk())) throw new Error('fokus hamnade inte på en synlig knapp när förslagsformuläret stängdes');
-      return 'under Lär dig, texten som i Om källorna, ersätts av Hjälp och Inställningar, Escape och länkarna lämnar fokus på en synlig knapp';
+      return 'under Läs mer, texten som i Om källorna, ersätts av Hjälp och Inställningar, Escape och länkarna lämnar fokus på en synlig knapp';
     } finally {
       for (const id of ['about', 'help', 'settings', 'feedback', 'sources-dialog']) {
         if (await page.locator(`#${id}`).isVisible()) await page.keyboard.press('Escape');
@@ -17518,8 +17519,8 @@ async function run(browser, vp) {
     return 'tio lektioner märkta (årskurs och tid), fall-turerna för årskurs 7–9, Starta som lektion ger bandet, steg 1 och 1939, m=lektion i adressen; vanliga turer utan lektionsknapp; Hur vet vi det här först och en Starta turen-knapp på varje tur (#1002)';
   });
   // #3417: lärarvägen: årskurs och tid syns redan på den hopfällda turraden, en rad förklarar tur kontra lektion, och För lärare
-  // står överst i Mer (gruppen För skolan före Lär dig). Allt är text ur språkfilerna, inte råa nycklar.
-  await check('Lärarvägen: årskurs och tid på hopfällda turrader, en rad om tur och lektion och För lärare överst i Mer (#3417)', async () => {
+  // står i Mer som egen grupp direkt efter Hjälp och guide (#3500: Hjälp är överst, För skolan är grupp två). Allt är text ur språkfilerna, inte råa nycklar.
+  await check('Lärarvägen: årskurs och tid på hopfällda turrader, en rad om tur och lektion och För lärare som andra grupp i Mer (#3417, #3500)', async () => {
     const lp = await context.newPage();
     try {
       if (THREE_LOCAL) {
@@ -17529,14 +17530,17 @@ async function run(browser, vp) {
       }
       await lp.goto(`${BASE}?ny=3417`);
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      // Mer: För skolan är första gruppen och För lärare första knappen
+      // Mer (#3500): Hjälp och guide är första gruppen och Hjälp första knappen; För skolan är andra gruppen och För lärare dess knapp
       if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle'); else await lp.click('#btn-more');
       await lp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
       const order = await lp.evaluate(() => {
         const kids = [...document.querySelectorAll('#extra-menu > .extra-label, #extra-menu > .chip-btn')].filter(e => e.offsetParent !== null);
-        return { first: kids[0]?.textContent.trim(), second: kids[1]?.id, labels: [...document.querySelectorAll('#extra-menu .extra-label')].map(e => e.textContent.trim()) };
+        const teacher = kids.findIndex(e => e.id === 'btn-teacher');
+        return { first: kids[0]?.textContent.trim(), second: kids[1]?.id, teacherLabel: kids[teacher - 1]?.textContent.trim(), teacherAt: teacher, labels: [...document.querySelectorAll('#extra-menu .extra-label')].map(e => e.textContent.trim()) };
       });
-      if (order.first !== 'För skolan' || order.second !== 'btn-teacher') throw new Error(`Mer börjar med ${JSON.stringify(order)}, väntade För skolan och För lärare`);
+      if (order.first !== 'Hjälp och guide' || order.second !== 'btn-help') throw new Error(`Mer börjar med ${JSON.stringify(order)}, väntade Hjälp och guide och Hjälp`);
+      // För lärare står kvar högt upp (grupp två, före Källor, Inställningar och Dela) under rubriken För skolan
+      if (order.teacherLabel !== 'För skolan' || order.teacherAt > 5) throw new Error(`För lärare ligger inte som första val under För skolan direkt efter Hjälp och Kom igång: ${JSON.stringify(order)}`);
       await lp.click('#btn-teacher');
       await lp.waitForSelector('#teacher:not([hidden])', { timeout: T.step });
       await lp.keyboard.press('Escape');
@@ -17588,7 +17592,7 @@ async function run(browser, vp) {
     } finally {
       await lp.close();
     }
-    return 'För skolan och För lärare överst i Mer, raden om tur och lektion överst i Turer, årskurs och tid på varje hopfälld lektionsrad (inte på vanliga turer), uppgiften inte dubbel när raden är utfälld, översatt';
+    return 'Hjälp och guide först och För skolan med För lärare som andra grupp i Mer, raden om tur och lektion överst i Turer, årskurs och tid på varje hopfälld lektionsrad (inte på vanliga turer), uppgiften inte dubbel när raden är utfälld, översatt';
   });
   // #994 och #995: raden under årtalet säger århundradet och fönstret i klartext, och det som ligger före eller efter året
   // säger hur långt ("4 år före (1912)", "om 21 år") i stället för "slut 1912"
@@ -18923,6 +18927,111 @@ async function run(browser, vp) {
         }
         if (errs.length) throw new Error(`${label}: sidfel ${errs[0]}`);
         delar.push(`${label}: ${m.antal} knappar`);
+      } finally { await stangSida(tctx); }
+    }
+    return delar.join('; ');
+  });
+
+  // #3500 (del av #3489, #3460): Hjälp i två nivåer och en omgjord Mer-meny. Dator (1280 × 800, mus och tangentbord): tangentbordsraderna syns när
+  // de hopfällda raderna är öppna. Mobil (390 × 844 och 400 × 800, pekskärm med isMobile, alltså hover: none och pointer: coarse): inga
+  // tangentbordsord syns ens med alla rader öppna, de tre första stegen rymms utan rullning, och "Mer om tidslinjen" är hopfälld och öppnas
+  // med tangentbordet (fokus på rubriken, Enter). Inget ger horisontell scroll. Mer: Hjälp och guide överst, Börja om sist, avskild med en linje.
+  await check('Hjälp i två nivåer och Mer-menyn: tre steg, tangentbordsraderna bara med mus, hopfälld rad och nya grupper (#3500)', async () => {
+    const konfig = vp.width > 760
+      ? [{ width: 1280, height: 800, mus: true }]
+      : [{ width: 390, height: 844, mus: false }, { width: 400, height: 800, mus: false }];
+    const TANGENT = /tangentbord|piltangent|\bEnter\b|\bTab\b|\bHome\b|\bEnd\b/;
+    const delar = [];
+    for (const { width, height, mus } of konfig) {
+      const label = `${width} × ${height}${mus ? ' med mus' : ' med pekning'}`;
+      const { tp, tctx, errs } = await touchPage({ width, height }, mus ? { hasTouch: false } : { isMobile: true });
+      try {
+        await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+        await tp.goto(`${BASE}?lang=sv&ny=3500${width}#y=1325`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const medMus = await tp.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches);
+        if (medMus !== mus) throw new Error(`${label}: (hover: hover) and (pointer: fine) är ${medMus}`);
+
+        // Mer-menyn: grupperna i ordning, Hjälp först, Börja om sist och avskild från Kom igång
+        await tp.click(await tp.isVisible('#more-toggle') ? '#more-toggle' : '#btn-more');
+        await tp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
+        const mer = await tp.evaluate(() => {
+          const kids = [...document.querySelectorAll('#extra-menu > .extra-label, #extra-menu > .chip-btn, #extra-menu > .extra-sep')].filter(e => e.getClientRects().length);
+          const namn = e => e.classList.contains('extra-sep') ? '---' : e.classList.contains('extra-label') ? `## ${e.textContent.trim()}` : e.id;
+          const grupp = id => { const i = kids.findIndex(e => e.id === id); return kids.slice(0, i).reverse().find(e => e.classList.contains('extra-label'))?.textContent.trim() ?? null; };
+          const sep = kids.find(e => e.classList.contains('extra-sep')), restart = document.getElementById('btn-restart');
+          const sr = sep.getBoundingClientRect(), rr = restart.getBoundingClientRect(), ir = document.getElementById('btn-intro').getBoundingClientRect();
+          return {
+            ordning: kids.map(namn), introGrupp: grupp('btn-intro'), helpGrupp: grupp('btn-help'), restartGrupp: grupp('btn-restart'),
+            sepOver: Math.round(rr.top - sr.bottom), linje: getComputedStyle(sep).borderTopWidth, introNedre: Math.round(ir.bottom), restartOvre: Math.round(rr.top), sepY: Math.round(sr.top),
+            restartText: restart.textContent.trim(), restartTitle: restart.getAttribute('title'),
+            doc: document.documentElement.scrollWidth > innerWidth + 1,
+          };
+        });
+        const vantat = ['## Hjälp och guide', 'btn-help', 'btn-intro', '## För skolan', 'btn-teacher', '## Läs mer', 'btn-sources', 'btn-about', 'btn-quote', '## Anpassa', 'btn-settings', '## Dela och bidra', 'btn-share', 'btn-feedback', 'btn-support', '---', 'btn-restart'];
+        if (mer.ordning.join(' ') !== vantat.join(' ')) throw new Error(`${label}: Mer har ordningen ${mer.ordning.join(' ')}`);
+        if (mer.helpGrupp !== 'Hjälp och guide' || mer.introGrupp !== 'Hjälp och guide') throw new Error(`${label}: Hjälp och Kom igång ligger under "${mer.helpGrupp}" och "${mer.introGrupp}"`);
+        if (mer.restartGrupp === mer.introGrupp) throw new Error(`${label}: Börja om ligger i samma grupp som Kom igång`);
+        if (mer.linje !== '1px' || mer.sepOver < 0 || mer.sepOver > 12) throw new Error(`${label}: linjen före Börja om saknas eller ligger fel: ${JSON.stringify(mer)}`);
+        if (mer.restartText !== 'Börja om' || !/startåret/.test(mer.restartTitle)) throw new Error(`${label}: Börja om har ändrats: ${mer.restartText} / ${mer.restartTitle}`);
+        if (mer.doc) throw new Error(`${label}: Mer ger horisontell scroll`);
+        await tp.click('#btn-help');
+        await tp.waitForSelector('#help:not([hidden])', { state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(500); // inträdesanimationen (ff-in) är klar
+
+        // Nivå 1: tre steg, och de rymms utan rullning
+        const h = await tp.evaluate(() => {
+          const card = document.getElementById('help'), cr = card.getBoundingClientRect();
+          const steps = [...card.querySelectorAll('.help-steps li')];
+          const last = steps.at(-1).getBoundingClientRect();
+          const rader = ['help-place', 'help-timeline', 'help-glossary'].map(id => { const d = document.getElementById(id); const kropp = d.querySelector(':scope > p, :scope > ul'); return { id, open: d.open, kropp: kropp && (kropp.checkVisibility ? kropp.checkVisibility() : d.open) ? 1 : 0 }; }); // checkVisibility: texten i en stängd <details> är dold (innerHTML finns, men ritas inte)
+          return {
+            steg: steps.length, rubriker: steps.map(x => x.querySelector('b').textContent.trim()), stegNederkant: Math.round(last.bottom), kortNederkant: Math.round(cr.bottom),
+            kortRullar: card.scrollHeight > card.clientHeight + 1, scrollTop: card.scrollTop, sidled: card.scrollWidth > card.clientWidth,
+            doc: document.documentElement.scrollWidth > innerWidth + 1, rader,
+            teman: /teman/.test(steps[2].textContent),
+          };
+        });
+        if (h.steg !== 3 || h.rubriker.join('|') !== 'Dra globen|Byt år|Följ en berättelse') throw new Error(`${label}: stegen är ${h.rubriker.join('|')}`);
+        if (h.stegNederkant > h.kortNederkant - 1 || h.scrollTop !== 0) throw new Error(`${label}: de tre stegen rymms inte utan rullning: ${JSON.stringify(h)}`);
+        if (!h.teman) throw new Error(`${label}: steg 3 nämner inte teman längre`);
+        if (h.sidled || h.doc) throw new Error(`${label}: Hjälp ger horisontell scroll`);
+        if (h.rader.some(r => r.open || r.kropp)) throw new Error(`${label}: en hopfälld rad är öppen eller visar sin text från början: ${JSON.stringify(h.rader)}`);
+        // Vad som syns innan något fälls ut: inga tangentbordsord alls
+        const stangd = await tp.evaluate(() => document.getElementById('help').innerText);
+        if (TANGENT.test(stangd)) throw new Error(`${label}: hjälpen nämner en tangent redan hopfälld: ${stangd.match(TANGENT)[0]}`);
+
+        // Nivå 2: fäll ut allt. Med pekskärm syns fortfarande inga tangentbordsord; med mus och tangentbord syns raderna.
+        await tp.evaluate(() => document.querySelectorAll('#help details').forEach(d => { d.open = true; }));
+        const utfalld = await tp.evaluate(() => ({
+          text: document.getElementById('help').innerText,
+          kbd: [...document.querySelectorAll('#help .help-kbd')].map(e => ({ key: e.dataset.i18n, syns: e.getClientRects().length > 0 })),
+        }));
+        if (mus) {
+          for (const ord of ['piltangenterna', 'Enter', 'Home och End', 'Tab']) if (!utfalld.text.includes(ord)) throw new Error(`${label}: tangentbordsraden med "${ord}" syns inte med mus och tangentbord`);
+          if (utfalld.kbd.length !== 3 || utfalld.kbd.some(k => !k.syns)) throw new Error(`${label}: ${JSON.stringify(utfalld.kbd)}`);
+        } else {
+          if (TANGENT.test(utfalld.text)) throw new Error(`${label}: tangentbordsord syns på pekskärm: ${utfalld.text.match(TANGENT)[0]}`);
+          if (utfalld.kbd.length !== 3 || utfalld.kbd.some(k => k.syns)) throw new Error(`${label}: tangentbordsraderna syns på pekskärm: ${JSON.stringify(utfalld.kbd)}`);
+          // Det som är kvar för alla: konturerna, reglagens gräns och klungans förklaring
+          for (const del of ['prickad kontur', 'Före 3000 f.Kr.', 'Klunga: siffran är antalet händelser']) if (!utfalld.text.includes(del)) throw new Error(`${label}: "${del}" saknas på pekskärm`);
+        }
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1 || document.getElementById('help').scrollWidth > document.getElementById('help').clientWidth)) throw new Error(`${label}: utfälld hjälp ger horisontell scroll`);
+        await tp.evaluate(() => { document.querySelectorAll('#help details').forEach(d => { d.open = false; }); document.getElementById('help').scrollTop = 0; });
+
+        // "Mer om tidslinjen" öppnas med tangentbordet: fokus på rubriken, Enter fäller ut, Enter igen fäller ihop
+        await tp.evaluate(() => document.querySelector('#help-timeline > summary').focus());
+        if (await tp.evaluate(() => document.activeElement?.parentElement?.id) !== 'help-timeline') throw new Error(`${label}: rubriken "Mer om tidslinjen" går inte att fokusera`);
+        await tp.keyboard.press('Enter');
+        const oppen = await tp.evaluate(() => { const d = document.getElementById('help-timeline'); return { open: d.open, text: d.innerText.replace(/\s+/g, ' ') }; });
+        if (!oppen.open || !/Två reglage/.test(oppen.text) || !/Före 3000 f\.Kr\./.test(oppen.text)) throw new Error(`${label}: Enter på "Mer om tidslinjen" fäller inte ut raden: ${JSON.stringify(oppen)}`);
+        if (!mus && TANGENT.test(oppen.text)) throw new Error(`${label}: den utfällda raden nämner en tangent på pekskärm: ${oppen.text}`);
+        await tp.keyboard.press('Enter');
+        if (await tp.evaluate(() => document.getElementById('help-timeline').open)) throw new Error(`${label}: Enter igen fäller inte ihop raden`);
+        // Ordlistan öppnas fortfarande direkt från landskortet (#2471): den ligger kvar som egen rad
+        if (!await tp.evaluate(() => !!document.querySelector('#help-glossary > summary') && document.getElementById('help-glossary').parentElement.id === 'help')) throw new Error(`${label}: ordlistan har flyttat ur sin plats`);
+        if (errs.length) throw new Error(`${label}: sidfel ${errs[0]}`);
+        delar.push(`${label}: tre steg rymms (${h.stegNederkant} av ${h.kortNederkant} px), ${mus ? 'tangentbordsraderna syns' : 'inga tangentbordsord'}`);
       } finally { await stangSida(tctx); }
     }
     return delar.join('; ');
