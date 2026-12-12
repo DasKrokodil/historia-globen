@@ -20,7 +20,7 @@ Inget påhittat ska hamna på globen. Den här sidan beskriver hur uppgifter kon
 
 Det är källkontrollen som gäller. Ingen människa granskar uppgifterna i efterhand; vi litar på det källorna säger (beslut 2026-10-30, #252). Är källorna oense skrivs det öppet, till exempel i händelsens `note` ("Källorna skiljer sig"), och nivån höjs inte till `two-sources`.
 
-Nivån syns i faktarutan och under Om källorna, inte som eget märke på globen. Statusraden säger bara källnivån, till exempel "Händelsen: två källor stämmer" eller "Fun facten: källkontrollerad".
+Nivån syns i faktarutan och under Om källorna, inte som eget märke på globen. Statusraden säger bara källnivån, till exempel "Händelsen: två källor stämmer" eller, på Visste du?-kortet, bara "Källkontrollerad" (#3499).
 
 ## Källor vi använder
 
