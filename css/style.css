@@ -410,6 +410,14 @@ body {
   .just-nu :is(.just-nu-title, .just-nu-chip, .just-nu-reset) { flex: none; }
   .just-nu-chip { max-width: none; white-space: nowrap; }
 }
+/* Platsens karta och regionvy i smal stående layout: raden "Just nu" (#3466) tog tre rader (94 px) och flyttade ned rutan så att kartan bara fick 47 % av höjden
+   mellan rutan och fokusraden (kravet är minst 50 %, #3345). Samma enradiga, sidoscrollande rad som i låg liggande yta ovan: 30 px, kanten tonar ut åt höger. */
+@media (max-width: 760px) {
+  .app.region-view .just-nu { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding: 3px; margin: 3px 0 0 -3px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
+  .app.region-view .just-nu::-webkit-scrollbar { display: none; }
+  .app.region-view .just-nu :is(.just-nu-title, .just-nu-chip, .just-nu-reset) { flex: none; }
+  .app.region-view .just-nu-chip { max-width: none; white-space: nowrap; }
+}
 
 .top-actions {
   position: absolute;
@@ -1568,7 +1576,8 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .track-zones { position: absolute; left: 0; right: 0; top: 0; height: 30px; pointer-events: none; }
 .tz { position: absolute; display: block; width: clamp(24px, calc(var(--g, 1) * 100%), 44px); height: 24px; transform: translateX(-50%); pointer-events: auto; cursor: pointer; }
 .tz-dot { top: 6px; }
-.tz-ff { top: -8px; }
+.tz-ff { top: -4px; } /* 24 × 24 px kvar (#5b676a119) och en bit över märket (#3464), men inte över växlarknappen intill tidsraden: ytan började 8 px över raden och gick 4 px in i knappen i mobil (#1959) */
+@media (max-height: 480px) and (orientation: landscape) { .tz-ff { top: 0; } } /* i låg liggande yta ligger växlarknappen direkt mot raden (0 px), så ytan börjar vid radens topp (#1959) */
 .track.storied .tz-ff { top: 14px; } /* i ett krig sitter Visste du?-märket nere på linjen (6 px, 23 px från överkanten) */
 .tdot:focus-visible, .tspan:focus-visible, .tff:focus-visible, .troute:focus-visible { outline: 2px solid var(--parchment); outline-offset: 3px; z-index: 2; }
 /* Engångstips vid tidslinjen (#996). Tipset ligger över tidsradens nedersta rad, där teckenförklaringen står, och tar ingen höjd (#1302):
