@@ -232,9 +232,9 @@ export function setupLangPicker({ toggle, menu, getYear, getView, beforeReload, 
   toggle.addEventListener('click', () => set(!isOpen()));
   document.addEventListener('pointerdown', e => { if (isOpen() && !wrap.contains(e.target)) set(false); });
   wrap.addEventListener('focusout', e => { if (isOpen() && e.relatedTarget && !wrap.contains(e.relatedTarget)) set(false); });
+  // Escape stänger listan centralt (stängregistret i js/main.js, #3495), så att Platt vy inte stängs i samma tryck
   wrap.addEventListener('keydown', e => {
     if (!isOpen()) return;
-    if (e.key === 'Escape') { e.stopPropagation(); set(false, true); return; }
     const list = buttons(), i = list.indexOf(document.activeElement);
     const to = e.key === 'ArrowDown' ? (i + 1) % list.length : e.key === 'ArrowUp' ? (i - 1 + list.length) % list.length
       : e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : -1;

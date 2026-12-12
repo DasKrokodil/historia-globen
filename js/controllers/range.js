@@ -105,7 +105,10 @@ export function createRange(app) {
   actions.append(show, cancel);
   const presets = document.createElement('div');
   presets.id = 'range-presets'; presets.className = 'range-presets';
-  pop.append(title, presets, fromField.row, toField.row, msg, actions);
+  // Krysset (stängregeln, #3495): formuläret rullar, och Avbryt längst ned syntes inte utan att rulla. Krysset står fast överst (befintlig text common.close)
+  const closeX = document.createElement('button');
+  closeX.type = 'button'; closeX.className = 'panel-x range-x'; closeX.textContent = '×'; closeX.setAttribute('aria-label', ui('common.close'));
+  pop.append(closeX, title, presets, fromField.row, toField.row, msg, actions);
   $('jump-pop').after(pop);
 
   // Länken i årshoppet öppnar formuläret
@@ -230,6 +233,7 @@ export function createRange(app) {
   app.surfaces.register('range', 'popover', () => closeForm(false), { isOpen: () => !pop.hidden, opener: openBtn });
   openBtn.addEventListener('click', openForm);
   cancel.addEventListener('click', () => closeForm());
+  closeX.addEventListener('click', () => closeForm());
   pop.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeForm(); } });
   document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !openBtn.contains(e.target)) closeForm(false); });
   pop.addEventListener('submit', e => {

@@ -318,6 +318,7 @@ body {
 .range-actions { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
 .range-actions .jump-go { min-height: 38px; }
 .range-pop { box-sizing: border-box; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); overflow-y: auto; overscroll-behavior: contain; } /* epokknapparna gör formuläret högt: det rullar i stället för att gå utanför skärmen */
+.range-pop .range-x { z-index: 1; } /* krysset står fast överst när formuläret rullar (#3495); .panel-x ger sticky och float */
 .range-presets { margin-top: 8px; }
 .range-preset-group { margin-bottom: 10px; }
 .range-preset-head { margin: 0; font: 500 12px/1.3 var(--f-mono); color: var(--brass-light); }
@@ -3453,16 +3454,31 @@ span.theme-event:hover { background: none; outline: none; }
   .view-chips { gap: 6px; }
   .focus-search { min-height: 44px; }
   .place-flat, .theme-exit, .place-exit { min-height: 44px; } /* knapparna i tema- och platskorten (#1161) */
-  /* Stängknappen i Lager, Sök och följ och Turer: menyerna fyller nästan hela skärmen och har annars bara Escape och knappen bakom */
-  .menu-x {
-    display: grid; place-items: center; float: right; position: sticky; top: 0; z-index: 1;
-    width: 44px; height: 44px; margin: -6px -6px 0 0; padding: 0;
-    font: 500 24px/1 var(--f-body); color: var(--parchment);
-    background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 0; border-radius: var(--r); cursor: pointer;
+  /* Kryssen i Samtidigt, Hjälp, Förslag, jakten, faktarutan och rutorna på kartan: en riktig 44 × 44 px knapp på mobil (stängregeln, #3495;
+     förut 30 × 30 med en osynlig ::after). Som på datorn (#2781) är den synliga cirkeln fortfarande 30 px: genomskinlig kant 7 px och
+     ringen som skugga, och marginalerna är 7 px mindre så att inget i layouten flyttar sig. Korten som redan har 44 px synligt kryss
+     (För lärare, Om, Citat, Inställningar) behåller det. */
+  :is(.panel-x, .detail-close):not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *) {
+    width: 44px; height: 44px; box-sizing: border-box; border: 7px solid transparent; background-clip: padding-box;
+    box-shadow: inset 0 0 0 1px var(--control-line); margin: -11px -13px -7px 1px;
   }
-  .menu-x:hover, .menu-x:focus-visible { color: var(--brass); outline: 2px solid var(--brass); outline-offset: -4px; }
+  :is(.panel-x, .detail-close):not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *)::after { content: none; }
+  :is(.panel-x, .detail-close):not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *):focus-visible { outline-offset: -7px; }
+  .panel .panel-x { box-shadow: inset 0 0 0 1px var(--pn-control); }
+  .panel-head .panel-x { top: 5px; right: 5px; margin: 0; }
+  .help-card .panel-x:not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *) { margin: -11px -13px -11px -7px; }
+  .tour-head .panel-x { margin: -11px -13px -7px -7px; }
+  #detail .detail-close { top: 0; margin: -44px -13px 0 auto; }
 }
-@media (min-width: 761px) { .menu-x { display: none; } }
+/* Stängknappen i Lager, Sök och följ och Turer (#1309): på alla bredder och på pekskärm (stängregeln, #3495). Förut dold över 761 px,
+   så att iPad (810 px) och dator bara hade Escape och knappen bakom menyn. */
+.menu-x {
+  display: grid; place-items: center; float: right; position: sticky; top: 0; z-index: 1;
+  width: 44px; height: 44px; margin: -6px -6px 0 0; padding: 0;
+  font: 500 24px/1 var(--f-body); color: var(--parchment);
+  background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 0; border-radius: var(--r); cursor: pointer;
+}
+.menu-x:hover, .menu-x:focus-visible { color: var(--brass); outline: 2px solid var(--brass); outline-offset: -4px; }
 /* Låg skärm (#1951): Sök och följ ligger över knapparna, också över sin egen knapp, så stängknappen behövs där som i smal skärm.
    Gruppens rubrik på gruppens egen flik upprepar fliken och raden "N resultat · Filter" och tar en av de få raderna; den döljs där. */
 .focus-menu-low .menu-x {

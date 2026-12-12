@@ -19610,6 +19610,151 @@ async function run(browser, vp) {
       return `pausad bakom Källor (${t0}), Escape stänger årshoppet, fokus tillbaka till ${where.id || 'raden'}`;
     } finally { await wp.close(); }
   });
+  // #3495 (stängregeln del 1, gnällpasset #3489): varje yta som är anmäld i stängregistret (js/surfaces.js) prövas på dator 1280, iPad 810
+  // (pekskärm) och mobil 400. Ytan öppnas som en besökare gör det; registret ska då säga att den är öppen, den ska ha ett synligt kryss eller
+  // en stängknapp (för rullgardinerna Språk, Mer, Meny och årshoppet är det knappen som öppnade dem) som ingen annan ruta täcker
+  // (elementFromPoint), kryssen ska vara minst 44 × 44 px på mobil, och Escape ska stänga ytan. Dialogerna öppnas med Samtidigt-panelen
+  // redan öppen: dialogen ska stänga panelen och ligga överst (Hjälp hamnade förut under panelen, z-index 14 mot 15). Sist: Escape i
+  // Platt karta med Språk, Mer (Meny på mobil) eller Turer öppna stänger menyn och lämnar kartan kvar (förut saknades de i OVERLAY_IDS).
+  // Listan med ytor läses ur registret (surfaces.list()), så en ny yta utan recept här fäller kontrollen: lägg då till hur den öppnas.
+  // Visste du?-kortet, Följ-bandet och rutan Hela jorden ligger utanför registret med flit och prövas inte här.
+  await check('stängregler: varje anmäld yta har synligt kryss eller stängknapp, Escape stänger och inget täcker ett kryss, på dator, iPad och mobil (#3495)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 1280, 810 och 400 px)';
+    const marker = '  // Tillståndet i adressen (#501) och knappen Dela (#64).';
+    const mainSrc = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+    if (!mainSrc.includes(marker)) throw new Error('main.js har flyttat kommentaren som provet använder för att nå stängregistret');
+    const patched = mainSrc.replace(marker, `window.__stangregler = { app, empireAreaPop, relLegend, routePop, showLine };\n${marker}`);
+    const H = 'window.__stangregler';
+    const visa = async (p, sel) => {
+      if (await p.isVisible(sel)) return;
+      if (await p.isVisible('#more-toggle')) await p.click('#more-toggle'); else if (await p.isVisible('#btn-more')) await p.click('#btn-more');
+    };
+    const klick = async (p, sel) => { await visa(p, sel); await p.click(sel, { timeout: T.step }); };
+    const lärare = async p => { await klick(p, '#btn-teacher'); await p.waitForSelector('#teacher', { state: 'visible', timeout: T.step }); };
+    // id → hur ytan öppnas, vilket element som stänger den, och om den bara finns i smal (smal: true) eller bred skärm (smal: false).
+    // dialog: öppnas med Samtidigt-panelen öppen. kryss: stängsättet är ett × (mäts till 44 px på mobil).
+    const recept = {
+      lang: { oppna: p => klick(p, '#btn-lang'), stang: '#btn-lang' },
+      viewmenu: { smal: true, oppna: p => p.click('#more-toggle'), stang: '#more-toggle' },
+      extra: { smal: false, oppna: p => p.click('#btn-more'), stang: '#btn-more' },
+      layers: { oppna: p => klick(p, '#btn-layers'), stang: '#layer-menu .menu-x', kryss: true },
+      focus: { oppna: p => klick(p, '#btn-focus'), stang: '#focus-menu .menu-x', kryss: true },
+      tours: { oppna: p => klick(p, '#btn-tour'), stang: '#tour-menu .menu-x', kryss: true },
+      panel: { oppna: p => p.click('#btn-panel'), stang: '#panel-close', kryss: true },
+      'place-card': { oppna: async p => { await p.evaluate(h => window[h].app.focusMenu.onPick('place:sverige'), '__stangregler'); await p.waitForSelector('#detail.detail-place', { state: 'visible', timeout: T.step }); }, stang: '#detail .detail-close', kryss: true },
+      help: { dialog: true, oppna: p => klick(p, '#btn-help'), stang: '#help-close', kryss: true },
+      settings: { dialog: true, oppna: p => klick(p, '#btn-settings'), stang: '#settings-close', kryss: true },
+      about: { dialog: true, oppna: p => klick(p, '#btn-about'), stang: '#about-close', kryss: true },
+      teacher: { dialog: true, oppna: lärare, stang: '#teacher-close', kryss: true },
+      sources: { dialog: true, oppna: p => klick(p, '#btn-sources'), stang: '#sources-close' },
+      intro: { dialog: true, oppna: p => klick(p, '#btn-intro'), stang: '#intro-close', kryss: true },
+      quiz: { dialog: true, oppna: async p => { await lärare(p); await p.click('#teacher-quiz'); }, stang: '#quiz-close', kryss: true },
+      feedback: { dialog: true, oppna: async p => { await klick(p, '#btn-help'); await p.click('#help-feedback'); }, stang: '#fb-close', kryss: true },
+      moon: { dialog: true, oppna: async p => {
+        await p.evaluate(h => { window[h].app.timeline.year = 1969; }, '__stangregler');
+        if (!(await p.isVisible('#panel.open'))) await p.click('#btn-panel');
+        await (await panelEvent(p, { id: 'apollo-11' })).click();
+        const knapp = p.locator('#detail [data-moon]');
+        await knapp.waitFor({ state: 'attached', timeout: T.step });
+        await knapp.evaluate(el => el.click()); // i mobilens halva ark ligger knappen nedanför kanten; den nås där genom att arket dras upp
+      }, stang: '#moon-back' },
+      hunt: { oppna: async p => { await lärare(p); await p.click('#teacher-hunt'); }, stang: '#hunt-close', kryss: true },
+      jump: { oppna: p => p.click('#year-jump'), stang: '#year-jump' },
+      range: { oppna: async p => { await p.click('#year-jump'); await p.click('#range-open', { timeout: T.step }); }, stang: '#range-pop .range-x', kryss: true },
+      'empire-pop': { oppna: p => p.evaluate(h => window[h].empireAreaPop.show([{ label: 'A', color: '#888' }, { label: 'B', color: '#888' }], innerWidth / 2, innerHeight / 2), '__stangregler'), stang: '#empire-pop [data-close]', kryss: true },
+      'religion-pop': { oppna: p => p.evaluate(h => window[h].relLegend.showPop({ religion: { id: 'prov', name: { sv: 'Prov' }, color: '#888' }, snapshot: {}, polities: [], loading: true }, innerWidth / 2, innerHeight / 2), '__stangregler'), stang: '#religion-pop [data-close]', kryss: true },
+      'route-pop': { oppna: p => p.evaluate(h => window[h].showLine('atlantkabeln-1858-linje'), '__stangregler'), stang: '#route-pop [data-close]', kryss: true },
+      'link-notice': { oppna: p => klick(p, '#btn-share'), stang: '#link-notice-close' },
+    };
+    const fel = [], delar = [];
+    for (const size of [{ width: 1280, height: 800, touch: false }, { width: 810, height: 1080, touch: true }, { width: 400, height: 800, touch: true }]) {
+      const smal = size.width <= 760;
+      const { tp, tctx, errs } = await touchPage({ width: size.width, height: size.height }, { hasTouch: size.touch });
+      const tag = `${size.width}px`;
+      tp.setDefaultTimeout(T.step);
+      try {
+        await tp.addInitScript(() => {
+          Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+          Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true });
+        });
+        await tp.route(/\/js\/main\.js(\?.*)?$/, route => route.fulfill({ status: 200, contentType: 'application/javascript', body: patched }));
+        const ladda = async () => {
+          await tp.goto(`${BASE}?lang=sv#y=1325`);
+          await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          await tp.waitForFunction(h => !!window[h], '__stangregler', { timeout: T.step });
+        };
+        await ladda();
+        const lista = () => tp.evaluate(h => window[h].app.surfaces.list(), '__stangregler');
+        const ytor = await lista();
+        const utanRecept = ytor.filter(y => !recept[y.id]).map(y => y.id);
+        if (utanRecept.length) fel.push(`${tag}: anmälda ytor utan recept i provet: ${utanRecept.join(', ')}`);
+        const utanIsOpen = ytor.filter(y => y.open === null).map(y => y.id);
+        if (utanIsOpen.length) fel.push(`${tag}: anmälda ytor utan isOpen (syns inte för lägenas Escape): ${utanIsOpen.join(', ')}`);
+        const oppen = async id => (await lista()).find(y => y.id === id)?.open;
+        let provade = 0;
+        for (const y of ytor) {
+          const r = recept[y.id];
+          if (!r || (r.smal != null && r.smal !== smal)) continue;
+          const namn = `${tag} ${y.id}`;
+          try {
+            // Börja från en tom sida: inget öppet, inget fokus (platskortet lämnar platsen följd) och året 1325 (linjens ruta och månvyn flyttar det)
+            if (await tp.evaluate(h => window[h].app.surfaces.anyOpen() || document.getElementById('app').classList.contains('focusing')
+              || document.getElementById('year-big').textContent.replace(/\s/g, '') !== '1325', '__stangregler')) await ladda();
+            if (r.dialog) { await tp.click('#btn-panel'); await tp.waitForSelector('#panel.open', { timeout: T.step }); }
+            await r.oppna(tp);
+            await tp.waitForFunction(([h, id]) => window[h].app.surfaces.list().find(m => m.id === id)?.open, ['__stangregler', y.id], { timeout: T.step });
+            await tp.waitForTimeout(450); // paneler och kort glider in (och Samtidigt ut)
+            if (r.dialog && await tp.evaluate(() => document.getElementById('panel').classList.contains('open'))) fel.push(`${namn}: dialogen stängde inte Samtidigt-panelen`);
+            const x = await tp.evaluate(sel => {
+              const el = [...document.querySelectorAll(sel)].find(e => e.getClientRects().length);
+              if (!el) return null;
+              const b = el.getBoundingClientRect(), mitt = [b.left + b.width / 2, b.top + b.height / 2];
+              const inne = mitt[0] >= 0 && mitt[1] >= 0 && mitt[0] < innerWidth && mitt[1] < innerHeight;
+              const top = inne ? document.elementFromPoint(...mitt) : null;
+              const tackt = top && !el.contains(top) ? (top.closest('[id]')?.id || top.className || top.tagName) : null;
+              return { w: b.width, h: b.height, inne, tackt, synlig: getComputedStyle(el).visibility !== 'hidden' && Number(getComputedStyle(el).opacity) > 0.1 };
+            }, r.stang);
+            if (!x) fel.push(`${namn}: inget synligt stängsätt (${r.stang})`);
+            else {
+              if (!x.inne || !x.synlig) fel.push(`${namn}: stängsättet ${r.stang} syns inte (utanför skärmen eller dolt)`);
+              if (x.tackt) fel.push(`${namn}: stängsättet ${r.stang} täcks av ${x.tackt}`);
+              if (r.kryss && smal && (x.w < 43.5 || x.h < 43.5)) fel.push(`${namn}: krysset är ${Math.round(x.w)}×${Math.round(x.h)} px (minst 44×44 på mobil)`);
+            }
+            // Hjälps kryss går att klicka med Samtidigt öppen (acceptansen i #3495): ett riktigt klick stänger Hjälp
+            if (y.id === 'help' && x && !x.tackt) {
+              await tp.click('#help-close', { timeout: T.step });
+              if (await oppen('help')) fel.push(`${namn}: ett klick på Hjälps kryss stängde inte Hjälp`);
+              await tp.click('#btn-panel').catch(() => {}); await visa(tp, '#btn-help'); await tp.click('#btn-help');
+              await tp.waitForSelector('#help', { state: 'visible', timeout: T.step });
+            }
+            await tp.keyboard.press('Escape');
+            await tp.waitForFunction(([h, id]) => !window[h].app.surfaces.list().find(m => m.id === id)?.open, ['__stangregler', y.id], { timeout: T.step })
+              .catch(() => fel.push(`${namn}: Escape stängde inte ytan`));
+            provade++;
+          } catch (e) {
+            fel.push(`${namn}: ${e.message.split('\n').filter((rad, i) => i === 0 || /waiting for|locator\(/.test(rad)).slice(0, 2).join(' ').trim()}`);
+            await ladda().catch(() => {});
+          }
+        }
+        // Escape i Platt karta med en meny öppen: menyn stängs, kartan står kvar (3 av 3)
+        await ladda();
+        let kvar = 0;
+        for (const [namn, oppna, id] of [['Språk', p => klick(p, '#btn-lang'), 'lang'], [smal ? 'Meny' : 'Mer', p => p.click(smal ? '#more-toggle' : '#btn-more'), smal ? 'viewmenu' : 'extra'], ['Turer', p => klick(p, '#btn-tour'), 'tours']]) {
+          if (await tp.isHidden('#flat-view')) { await klick(tp, '#btn-flat'); await tp.waitForSelector('#flat-view', { state: 'visible', timeout: T.step }); }
+          await oppna(tp);
+          await tp.waitForFunction(([h, i]) => window[h].app.surfaces.list().find(m => m.id === i)?.open, ['__stangregler', id], { timeout: T.step });
+          await tp.keyboard.press('Escape');
+          await tp.waitForTimeout(250);
+          if (await oppen(id)) fel.push(`${tag}: Escape stängde inte ${namn} i Platt karta`);
+          if (await tp.isVisible('#flat-view')) kvar++; else fel.push(`${tag}: Escape med ${namn} öppen i Platt karta bytte till Glob`);
+        }
+        if (errs.length) fel.push(`${tag}: sidfel ${errs[0]}`);
+        delar.push(`${tag}: ${provade} ytor, Platt kvar ${kvar} av 3`);
+      } finally { await stangSida(tctx); }
+    }
+    if (fel.length) throw new Error(fel.join(' | '));
+    return `0 anmälda ytor utan synligt stängsätt; ${delar.join('; ')}`;
+  });
   // #1436: fokus flyttas direkt när faktarutan stängs, inte i nästa bildruta. Firefox lät det dolda Stäng-elementet vara aktivt i cirka
   // 1,7 s tills sidans requestAnimationFrame körde; en tangentbordsanvändare hamnade då utan synligt fokus. Här stängs requestAnimationFrame
   // (körs aldrig) precis före klicket, så kontrollen faller om rättningen bara ligger i en bildruta, i vilken webbläsare som helst.
