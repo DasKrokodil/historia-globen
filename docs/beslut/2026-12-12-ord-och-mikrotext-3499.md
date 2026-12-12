@@ -14,4 +14,4 @@ Del av #3489 (gnällpasset) och #3460 (UX-genomgången), punkt P5. Underlag: `do
 
 ## Berör
 
-`js/timeline.js`, `js/i18n.js`, `js/ui/funfact.js`, `index.html`, `css/style.css`, `data/ui/*.json` (fem språk), `data/oversattning.json`, tester, `docs/arkitektur.md`, `docs/kallor.md`.
+`js/timeline.js`, `js/i18n.js`, `js/ui/funfact.js`, `index.html`, `css/style.css`, `data/ui/*.json` (fem språk; `data/oversattning.json` är oförändrad eftersom gränssnittstexterna inte ingår i den), tester, `docs/arkitektur.md`, `docs/kallor.md`.
