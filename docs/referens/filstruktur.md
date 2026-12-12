@@ -81,6 +81,7 @@ js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för f
 js/ui/panel.js        "Samtidigt i världen" per världsdel, filter, detaljvy
 js/ui/funfact.js      Samtidigt-kortet (fun facts m.m.) och bågar
 js/ui/sources.js      sidan Om källorna
+js/ui/sources-batches.js  källregistret i omgångar: första vyn kort, Visa fler (#3529)
 js/ui/moon.js         månvyn: Visa på månen öppnar en platt månkarta i en dialog, ingen ny renderingsväg (#1527)
 js/ui/flatmap.js      Platt vy: platt karta med zoom och panorering
 js/ui/region-marks.js regionvyns numrerade markörer, bricka, högar och ortnamn som knappar och på kartans canvas (#1642)

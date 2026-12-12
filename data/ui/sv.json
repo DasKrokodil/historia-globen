@@ -895,6 +895,8 @@
   "sources.inGroup": " i {group}",
   "sources.showing": "Visar {items}{where}.",
   "sources.sourceFraction": "{n} av {all} källor",
+  "sources.listShown": "Listan visar {shown} av {total} rader.",
+  "sources.more": "Visa fler ({n})",
   "sources.join": " och ",
   "sources.noMatch": "Ingen källa matchar{query}{where}.",
   "sources.query": " ”{query}”",
