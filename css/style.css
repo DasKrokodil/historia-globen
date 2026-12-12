@@ -1722,8 +1722,12 @@ html.calm .year-tip { animation: none; }
   cursor: pointer;
 }
 .flat-zbtn:hover { border-color: var(--brass); color: var(--brass); }
-.flat-poster { width: auto; min-width: 44px; padding: 0 10px; font-size: 13px; }
-@media (max-width: 760px) { .flat-zbtn { width: 44px; height: 44px; } }
+/* + eller − vid zoomens gräns (#3496): dämpad och utan hovring; knappen är kvar i tabbordningen (aria-disabled) */
+.flat-zbtn[aria-disabled="true"] { opacity: .42; cursor: default; }
+.flat-zbtn[aria-disabled="true"]:hover { border-color: var(--brass-deep); color: var(--parchment); }
+/* Affisch är bredare än 44 px. Regeln @media (max-width: 760px) { .flat-zbtn { width: 44px } } stod förut efter den här och klippte texten i mobil
+   (#3496: 53 px text i en 42 px knapp); 44 px gäller redan alla zoomknappar, så regeln är borta. */
+.flat-poster { width: auto; min-width: 44px; padding: 0 10px; font-size: 13px; white-space: nowrap; }
 /* Zoomknapparna täcks aldrig av faktarutan (#1660). På dator ligger kortet vid högerkanten och kan vara högre än avståndet till
    knapparna, så så länge det är öppet flyttas knapparna till vänster om det: kortets yttre bredd + 12 px luft. Bredden på
    .detail-card gäller innehållet (content-box), så fyllningen och kanten läggs till: 2 × 16 + 2 px i vanligt läge, 2 × 22 + 2 px i
@@ -2226,6 +2230,8 @@ details.used-by summary:hover { color: var(--parchment); }
   .app.lesson .link-notice { top: calc(env(safe-area-inset-top, 0px) + 152px); }
   .app.lesson-teacher .link-notice { top: calc(env(safe-area-inset-top, 0px) + 182px); }
   .app.lesson-notice .link-notice { top: calc(env(safe-area-inset-top, 0px) + 202px); }
+  /* Platt karta (#3496, beskedet efter Affisch): raden täcker inte zoomknapparna uppe till höger (Affisch är 66 px bred, 16 px från kanten, + 12 px luft) */
+  .app:has(.flat-view:not([hidden])) .link-notice { left: var(--gut); transform: none; max-width: calc(100vw - var(--gut) - var(--gut-r) - 78px); }
 }
 .link-notice-text { margin: 0; flex: 1 1 auto; }
 .link-notice-card .link-btn { flex: none; min-height: 32px; font: inherit; white-space: nowrap; }

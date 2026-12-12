@@ -14143,6 +14143,72 @@ async function run(browser, vp) {
     return `${header.readUInt32BE(16)} × ${header.readUInt32BE(20)}; ${poster.ids.length} händelser; ${download.suggestedFilename()}`;
   });
 
+  // #3496 (gnällpasset #3489): tre knappar i Platt karta uppfattades som döda. Affisch klipptes i mobil (53 px text i en 42 px knapp) och gav
+  // inget besked, "−" gjorde inget vid minimal zoom utan att visa det, och ramknappen (visa hela världen) lästes som helskärm.
+  await check('Affisch sparas från Platt vy: knapparna ryms, beskedet visas och minus är inaktiv (#3496)', async () => {
+    const sizes = vp.width <= 760 ? [{ width: 360, height: 740 }, { width: vp.width, height: vp.height }] : [{ width: vp.width, height: vp.height }];
+    const off = id => page.evaluate(i => { const e = document.getElementById(i); return e.disabled || e.getAttribute('aria-disabled') === 'true'; }, id);
+    const zoomOf = () => page.evaluate(() => Number(document.getElementById('flat-view').dataset.view.split(',')[2]));
+    const seen = [];
+    try {
+      for (const size of sizes) {
+        await page.setViewportSize(size);
+        await visible('#flat-poster');
+        await page.click('#flat-reset'); await settleFlat();
+        // Ingen knapptext är klippt eller utanför skärmen
+        const bad = await page.evaluate(() => ['flat-in', 'flat-out', 'flat-reset', 'flat-poster'].flatMap(id => {
+          const e = document.getElementById(id), b = e.getBoundingClientRect();
+          return [e.scrollWidth > e.clientWidth ? `${id}: texten är ${e.scrollWidth} px i en knapp på ${e.clientWidth} px` : null,
+                  b.left < 0 || b.right > innerWidth ? `${id} ligger utanför skärmen` : null].filter(Boolean);
+        }));
+        if (bad.length) throw new Error(`${size.width} px: ${bad.join('; ')}`);
+        // Ramknappen: tillgängligt namn kvar, men hjälptexten säger vad den gör
+        const reset = await page.evaluate(() => { const e = document.getElementById('flat-reset'); return { label: e.getAttribute('aria-label'), title: e.title }; });
+        if (reset.label !== 'Återställ kartan' || reset.title !== 'Hela världen') throw new Error(`ramknappen: ${JSON.stringify(reset)}`);
+        // "−" är inaktiv vid minimal zoom och gör inget; "+" blir inaktiv vid maximal zoom
+        if (!(await off('flat-out'))) throw new Error(`${size.width} px: "−" är inte inaktiv vid minimal zoom`);
+        if (await off('flat-in')) throw new Error(`${size.width} px: "+" är inaktiv vid minimal zoom`);
+        const z0 = await zoomOf();
+        await page.click('#flat-out', { force: true }); await settleFlat(); // Playwright väntar annars på en knapp som inte är inaktiv
+        if (await zoomOf() !== z0) throw new Error('"−" ändrade zoomen vid minimal zoom');
+        await page.click('#flat-in');
+        await page.waitForFunction(() => document.getElementById('flat-out').getAttribute('aria-disabled') !== 'true', null, { timeout: T.step });
+        for (let i = 0; i < 10 && !(await off('flat-in')); i++) {
+          const before = await zoomOf();
+          await page.click('#flat-in');
+          await page.waitForFunction(z => Number(document.getElementById('flat-view').dataset.view.split(',')[2]) > z, before, { timeout: T.step });
+        }
+        if (!(await off('flat-in'))) throw new Error('"+" blir inte inaktiv vid maximal zoom');
+        if (await off('flat-out')) throw new Error('"−" är inaktiv vid maximal zoom');
+        await page.click('#flat-reset');
+        await page.waitForFunction(() => document.getElementById('flat-out').getAttribute('aria-disabled') === 'true' && document.getElementById('flat-in').getAttribute('aria-disabled') !== 'true', null, { timeout: T.step });
+        // Affisch: beskedet visas när nedladdningen startar och ligger inte över zoomknapparna
+        const [download] = await Promise.all([page.waitForEvent('download', { timeout: T.step }), page.click('#flat-poster')]);
+        await page.waitForFunction(() => !document.getElementById('link-notice-card').hidden, null, { timeout: T.step });
+        const note = await page.evaluate(() => {
+          const card = document.getElementById('link-notice-card'), c = card.getBoundingClientRect();
+          return {
+            text: document.getElementById('link-notice-text').textContent,
+            covers: ['flat-in', 'flat-out', 'flat-reset', 'flat-poster'].filter(id => {
+              const b = document.getElementById(id).getBoundingClientRect();
+              return b.left < c.right && b.right > c.left && b.top < c.bottom && b.bottom > c.top;
+            }),
+          };
+        });
+        if (!note.text.startsWith('Affischen sparas som ') || !note.text.includes(download.suggestedFilename())) throw new Error(`beskedet efter Affisch: "${note.text}"`);
+        if (note.covers.length) throw new Error(`${size.width} px: beskedet täcker ${note.covers.join(', ')}`);
+        await shot(`6c-affisch-besked-${size.width}`);
+        await page.click('#link-notice-close');
+        await page.waitForSelector('#link-notice-card', { state: 'hidden', timeout: T.step });
+        seen.push(`${size.width} px: ryms, besked, minus inaktiv`);
+      }
+    } finally {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await settleFlat();
+    }
+    return seen.join('; ');
+  });
+
   await check('källhänvisning kan kopieras från händelsen och finns på affischen (#844)', async () => {
     if (await page.locator('#detail').isVisible()) await page.locator('#detail [data-close]').click();
     const event = page.locator('#ff-events .ff-chip').first();
