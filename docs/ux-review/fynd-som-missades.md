@@ -4,7 +4,7 @@ Varje gång DasKrokodil hittar något som ser konstigt ut och som genomgångarna
 #1799): vad han såg, vilken yta, och vilken fråga eller vilket tillstånd i genomgången per yta som hade fångat det. Högst en rad
 per fynd. Loggen ersätter inte issuet för själva felet, och agenten läser den före varje genomgång.
 
-De fem frågorna: **1 Förväntan**, **2 Först**, **3 Ointressant**, **4 Tillstånd**, **5 Läsbarhet och mobil**.
+De sex frågorna: **1 Förväntan**, **2 Först**, **3 Ointressant**, **4 Tillstånd**, **5 Läsbarhet och mobil**, **6 Vad är öppet, och hur stänger jag det?** (lades till 2026-12-12, #3489).
 
 | Datum | Yta | Vad som sågs | Fråga eller tillstånd som hade fångat det | Issue |
 |---|---|---|---|---|
@@ -15,6 +15,7 @@ De fem frågorna: **1 Förväntan**, **2 Först**, **3 Ointressant**, **4 Tillst
 | 2026-11-15 | Samtidigt-panelen | Menyn var oöverskådlig. | 2 Först: vad syns i första synfältet. | #1782 |
 | 2026-11-15 | Kartan över Europa | Danska flaggan hamnade i havet. | 4 Tillstånd: symbolen ligger utanför områdets yta. | |
 | 2026-11-16 | Menyerna, vägen till länder och regionvyn | Vyn kändes bra, men vägen dit kändes inte logisk i menyerna. | 1 Förväntan, börjat före ytan: från startbilden, utan att veta vad ytan heter, vilka ord och hur många tryck leder dit? | #1853 |
+| 2026-12-11 | Alla paneler, menyer och dialoger (Hjälp bakom Samtidigt, kryss saknas på dator och iPad, Escape i Platt karta bytte vy, flera rutor över varandra) | Öppna fönster man inte vet hur man stänger. Genomgången ställde fem frågor per yta, men ingen av dem mätte stängsättet: synligt kryss, Escape, tryck utanför, fokus. Fråga 4 nämnde "en annan yta öppen" men gjordes för hand, för några ytor, aldrig som ett pass över alla ytor och par av ytor. | 6 Vad är öppet, och hur stänger jag det? per yta. `tools/anvandartest/stangmatning.mjs` mäter nu detta på dator och mobil efter varje release. | #3489, #3495 |
 
 ## Frågor som lagts till efter baslinjen (2026-11-16)
 
@@ -23,3 +24,4 @@ Se [baslinjegenomgången](2026-11-16-baslinje-per-yta.md), avsnittet "Vad genomg
 - **Fråga 2 (Först):** vilken text syns i kortet utan rullning, och finns en signal om att det finns mer?
 - **Fråga 3 (Ointressant):** använder två ytor samma ord för olika saker (till exempel "Samtidigt")?
 - **Fråga 4 (Tillstånd):** nollställs rullningen när innehållet byts, och vad händer när en annan yta öppnas medan den här är öppen?
+- **Fråga 6 (Vad är öppet, och hur stänger jag det?, 2026-12-12, #3489):** per yta: vad är öppet samtidigt, finns ett synligt kryss eller en stängknapp (minst 44 px på pekskärm), stänger Escape och tryck utanför det som ska, var hamnar fokus vid öppning och stängning, ligger något över något annat? Mäts av `tools/anvandartest/stangmatning.mjs` efter varje release; baslinje i [2026-12-12-stangmatning-baslinje.md](2026-12-12-stangmatning-baslinje.md).
