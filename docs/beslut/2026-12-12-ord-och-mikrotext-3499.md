@@ -9,7 +9,8 @@ Del av #3489 (gnällpasset) och #3460 (UX-genomgången), punkt P5. Underlag: `do
 3. **"–" på Visste du?-kortet heter "Dölj"** (`ff.min`, med skärmläsartexten `ff.minLabel` omskriven så att den börjar med det synliga ordet). Kortet kan fortfarande fällas ihop och öppnas igen med fliken.
 4. **BETA förklaras i språklistan** med en rad under språken (`lang.betaNote`): "Beta: översättningen är inte färdig. En del text visas på engelska eller svenska." Märket behåller varje språks egen stavning (beta, bêta, Beta). Den föreslagna texten "inte färdiggranskad" ändrades till "inte färdig", eftersom märket i `data/ui/sprak.json` visas när översättningen är ofullständig (`complete: false`), inte när den saknar granskning (fr, de och es är markerade som granskade).
 5. **`focus.nearFirst`** skrivs om till "Vi visar händelser från ett bredare tidsfönster än det som syns på globen." och **`focus.note.empires`** säger "Cliopatria (forskningsdata om riken)".
-6. **Inte med:** "Börja om" (P7, #3501) och Samtidigt-märket (P4, #3498).
+6. **Språklistan i smal skärm** läggs vid skärmens vänsterkant (`position: fixed`, som upplysningen efter ett språkbyte). Den hängde vid språkknappens högerkant och låg 26–35 px utanför skärmen på spanska och franska i 400 px (mätt på main före ändringen, #3504); den nya beta-raden är inte orsaken men gjorde att kontrollen mätte den.
+7. **Inte med:** "Börja om" (P7, #3501) och Samtidigt-märket (P4, #3498).
 
 ## Berör
 
