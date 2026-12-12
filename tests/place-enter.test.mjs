@@ -81,12 +81,17 @@ test('varje läge som kan hindra en plats har en text på alla fem språken', ()
   }
 });
 
-test('hjälpen har raden om konturerna på alla språk, med Enter eller språkets namn på tangenten', () => {
-  assert.match(read('index.html'), /data-i18n="help\.s4t"[^>]*>[^<]*prickad kontur[^<]*Enter/);
-  const enter = { en: /Enter/, de: /Eingabetaste/, es: /Intro/, fr: /Entrée/ };
+test('hjälpen har raden om konturerna på alla språk, och Enter eller språkets namn på tangenten i tangentbordsraden (#3500)', () => {
+  // Raden om konturerna ligger sedan #3500 hopfälld under "Läs om en plats"; tangentbordsdelen (help.s4k) visas bara med mus och tangentbord
+  const html = read('index.html');
+  assert.match(html, /data-i18n="help\.s4t"[^>]*>[^<]*prickad kontur/);
+  assert.match(html, /class="help-kbd" data-i18n="help\.s4k"[^>]*>[^<]*Enter/);
+  assert.doesNotMatch(html.match(/data-i18n="help\.s4t"[^>]*>[^<]*/)[0], /Enter|piltangent/, 'touch-delen nämner tangenter');
+  const enter = { sv: /Enter/, en: /Enter/, de: /Eingabetaste/, es: /Intro/, fr: /Entrée/ };
   for (const [l, re] of Object.entries(enter)) {
     const d = json(`data/ui/${l}.json`);
-    assert.ok(d['help.s4'] && d['help.s4t'], `${l}.json saknar help.s4 eller help.s4t`);
-    assert.match(d['help.s4t'], re, `${l}: raden nämner inte tangenten`);
+    assert.ok(d['help.s4'] && d['help.s4t'] && d['help.s4k'], `${l}.json saknar help.s4, help.s4t eller help.s4k`);
+    assert.match(d['help.s4k'], re, `${l}: tangentbordsraden nämner inte tangenten`);
+    assert.doesNotMatch(d['help.s4t'], re, `${l}: raden för alla enheter nämner tangenten`);
   }
 });

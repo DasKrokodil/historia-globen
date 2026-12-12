@@ -1,0 +1,121 @@
+// Hjälp i två nivåer och Mer-menyn (#3500, del av #3489 och #3460, docs/beslut/2026-12-12-hjalp-tva-nivaer.md).
+// Nivå 1: tre korta steg. Nivå 2: hopfällda rader ("Läs om en plats", "Mer om tidslinjen", ordlistan, markörerna).
+// Tangentbordsraderna (.help-kbd) visas bara med mus och tangentbord; ingen text som visas på pekskärm nämner tangenter.
+// Mer-menyn: Hjälp och guide överst, Börja om sist och avskild. Webbläsarprovet för mått och pekskärm ligger i tests/webblasare.mjs
+// ("Hjälp i två nivåer och Mer-menyn (#3500)").
+// Kör: node --test 'tests/*.test.mjs'
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+const json = p => JSON.parse(read(p));
+const LANGS = ['sv', 'en', 'de', 'es', 'fr'];
+const dicts = Object.fromEntries(LANGS.map(l => [l, json(`data/ui/${l}.json`)]));
+const html = read('index.html');
+const css = read('css/style.css');
+const helpHtml = html.slice(html.indexOf('<aside id="help"'), html.indexOf('</aside>', html.indexOf('<aside id="help"')));
+const menuHtml = html.slice(html.indexOf('<div id="extra-menu"'), html.indexOf('<aside id="help"'));
+
+// Tangentbordsord per språk. Texter som visas på pekskärm får inte innehålla något av dem.
+const KEYBOARD = {
+  sv: /tangentbord|piltangent|\bEnter\b|\bTab\b|\bHome\b|\bEnd\b/,
+  en: /keyboard|arrow keys|\bEnter\b|\bTab\b|\bHome\b|\bEnd\b/,
+  de: /Tastatur|Pfeiltasten|Eingabetaste|\bTab\b|\bPos1\b|\bEnde\b/,
+  es: /teclado|flechas?\b|\bIntro\b|\bTab\b|\bInicio y Fin\b/,
+  fr: /clavier|fléchées|\bEntrée\b|\bTab\b|\bDébut et Fin\b/,
+};
+
+/** Nycklarna på elementen i Hjälp som alltid syns (inte .help-kbd), med de hopfällda raderna öppna. */
+function visibleHelpKeys() {
+  const withoutKbd = helpHtml.replace(/<span class="help-kbd"[^>]*>.*?<\/span>/gs, '');
+  return [...withoutKbd.matchAll(/data-i18n="(help\.[^"]+)"/g)].map(m => m[1]);
+}
+
+test('Hjälp börjar med tre korta steg, och resten ligger i hopfällda rader som är stängda från början', () => {
+  const steps = helpHtml.match(/<ol class="help-steps">.*?<\/ol>/s)[0];
+  assert.equal((steps.match(/<li>/g) ?? []).length, 3, 'Hjälp ska börja med exakt tre steg');
+  for (const key of ['help.s1', 'help.s2', 'help.s3']) assert.ok(steps.includes(`data-i18n="${key}"`), `${key} är ett av de tre stegen`);
+  for (const id of ['help-place', 'help-timeline', 'help-glossary']) {
+    const tag = new RegExp(`<details id="${id}"[^>]*>`).exec(helpHtml)?.[0];
+    assert.ok(tag, `${id} är en <details> (tangentbordsbar, hopfälld)`);
+    assert.doesNotMatch(tag, /\sopen[\s>=]/, `${id} är stängd från början`);
+  }
+  // Ingen förklaring har tagits bort, bara flyttats: steg 4 och 5 och ordlistan finns kvar i Hjälp
+  for (const key of ['help.s4', 'help.s4t', 'help.s5', 'help.s5t', 'help.moreTimeline', 'help.glossary.title', 'help.glossary.countryText', 'help.m5', 'help.m5k']) {
+    assert.ok(helpHtml.includes(`data-i18n="${key}"`), `${key} finns kvar i Hjälp`);
+  }
+  // "Mer om tidslinjen" innehåller steg 5 (Två reglage)
+  const timeline = helpHtml.match(/<details id="help-timeline".*?<\/details>/s)[0];
+  assert.ok(timeline.includes('data-i18n="help.moreTimeline"') && timeline.includes('data-i18n="help.s5t"'));
+  // Texten om teman (#3464) ligger kvar i steg 3
+  assert.match(steps, /teman/i, 'steg 3 nämner fortfarande teman');
+});
+
+test('tangentbordsraderna har egna nycklar och göms utom med mus och tangentbord (hover: hover och pointer: fine)', () => {
+  const kbd = [...helpHtml.matchAll(/class="help-kbd" data-i18n="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(kbd.sort(), ['help.m5k', 'help.s4k', 'help.s5k']);
+  assert.match(css, /\.help-kbd \{ display: none; \}/, 'tangentbordsraderna är dolda som grundregel');
+  assert.match(css, /@media \(hover: hover\) and \(pointer: fine\) \{ \.help-kbd \{ display: inline; \} \}/, 'och visas bara med mus och tangentbord');
+  for (const l of LANGS) for (const k of kbd) assert.ok(dicts[l][k]?.length > 20, `${l}: ${k} saknas`);
+});
+
+for (const l of LANGS) test(`${l}: texterna som visas på pekskärm nämner inga tangentbordsord, tangentbordsraderna gör det`, () => {
+  const d = dicts[l];
+  for (const key of visibleHelpKeys()) {
+    if (key === 'help.title') continue;
+    assert.doesNotMatch(d[key], KEYBOARD[l], `${l}: ${key} visas på pekskärm men nämner en tangent: ${d[key]}`);
+  }
+  for (const k of ['help.s4k', 'help.s5k', 'help.m5k']) assert.match(d[k], KEYBOARD[l], `${l}: ${k} är tangentbordsraden men nämner ingen tangent`);
+  // Fakta och innebörd är desamma: gränsen, knapparnas namn och "Platt karta" finns kvar i de delar som visas för alla
+  assert.match(d['help.s5t'], /3000/, `${l}: help.s5t nämner gränsen`);
+  assert.ok(d['help.s5t'].length > 200, `${l}: help.s5t`);
+  assert.ok(d['help.s4t'].includes(d['place.flatMap']), `${l}: help.s4t använder knappens namn`);
+  assert.match(d['help.m5'], /\d|[:：]/, `${l}: help.m5 har klungans förklaring`);
+});
+
+test('franskan har hårt blanksteg före kolon i de nya texterna', () => {
+  for (const k of ['help.s4k', 'help.s4t', 'help.m5', 'help.moreTimeline', 'more.help', 'more.learn', 'more.project']) {
+    assert.doesNotMatch(dicts.fr[k], /\S :/, `fr: ${k} har ett vanligt blanksteg före kolon`);
+  }
+  assert.match(dicts.fr['help.s4k'], /clavier :/);
+});
+
+test('artigt tilltal i de nya hjälptexterna: Sie, usted och vous (inte du, tú och tu)', () => {
+  const joined = l => ['help.s4k', 'help.s5k', 'help.m5k', 'help.s4t', 'help.s5t'].map(k => dicts[l][k]).join(' ');
+  assert.doesNotMatch(joined('de'), /\b(du|dich|dein\w*|Tippe|Bewege|drücke)\b/);
+  assert.doesNotMatch(joined('es'), /\b(tú|tienes|mueve|pulsa|toca|acerca)\b/i);
+  assert.doesNotMatch(joined('fr'), /\b(tu|toi|ton|ta|déplace|appuie|touche|zoome)\b/);
+  assert.match(dicts.de['help.s4k'], /Bewegen Sie/);
+  assert.match(dicts.es['help.s4k'], /\bmueva\b/);
+  assert.match(dicts.fr['help.s4k'], /\bdéplacez\b/);
+});
+
+test('Mer-menyn: Hjälp och guide överst, Börja om sist och avskild från Kom igång', () => {
+  const order = [...menuHtml.matchAll(/<(span|button|a) id="(btn-[a-z]+)"|<span class="extra-label"[^>]*data-i18n="([^"]+)"|<span class="extra-sep"/g)]
+    .map(m => m[2] ?? (m[3] ? `label:${m[3]}` : 'sep'));
+  assert.deepEqual(order, [
+    'label:more.help', 'btn-help', 'btn-intro',
+    'label:more.school', 'btn-teacher',
+    'label:more.learn', 'btn-sources', 'btn-about', 'btn-quote',
+    'label:more.customize', 'btn-settings',
+    'label:more.project', 'btn-share', 'btn-feedback', 'btn-support',
+    'sep', 'btn-restart',
+  ]);
+  // Börja om är oförändrad: samma id, samma nycklar för namn och förklaring
+  assert.match(menuHtml, /<button id="btn-restart"[^>]*data-i18n-title="restart\.title" data-i18n="restart\.button">Börja om<\/button>/);
+  assert.match(css, /\.extra-sep \{[^}]*border-top: 1px solid var\(--line\)/, 'linjen före Börja om syns');
+});
+
+test('gruppnamnen i Mer finns på alla fem språk och skiljer sig från knapparna', () => {
+  for (const l of LANGS) {
+    const d = dicts[l];
+    const names = ['more.help', 'more.school', 'more.learn', 'more.customize', 'more.project'].map(k => d[k]);
+    assert.equal(new Set(names).size, names.length, `${l}: gruppnamnen är unika`);
+    for (const n of names) assert.ok(n?.length > 3, `${l}: gruppnamn saknas`);
+    assert.notEqual(d['more.help'], d['top.help'], `${l}: gruppen Hjälp och guide ska inte heta som knappen Hjälp`);
+    assert.notEqual(d['more.project'], d['top.help'], `${l}: Dela och bidra ska inte låta som Hjälp`);
+  }
+  assert.deepEqual(['more.help', 'more.school', 'more.learn', 'more.customize', 'more.project'].map(k => dicts.sv[k]),
+    ['Hjälp och guide', 'För skolan', 'Läs mer', 'Anpassa', 'Dela och bidra']);
+});
