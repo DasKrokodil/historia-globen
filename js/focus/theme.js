@@ -4,10 +4,12 @@ import { ui } from '../i18n.js';
 import { formatYearSpan } from '../controllers/facts.js';
 import { hasPoint } from '../global-events.js';
 import { langs, pointCenter, selectionSpan, warnHuntImpossible } from './util.js';
+import { themeKeywords } from '../search-index.js';
 
 export function entry(app) {
   const { $, data, panel, layers } = app;
   let list = null; // temana, hämtade första gången menyn öppnas
+  let keywords = new Map(); // temats id → nyckelorden (#3462), räknade när temana har hämtats
   // Temat visar bara händelser som syns (draft räknas inte)
   const visible = theme => theme.events.map(i => data.byId[i]).filter(e => e && isVisibleReview(e.review)).sort((a, b) => a.start - b.start);
   /** Temats introduktionskort (#398), med händelserna i tidsordning. Knappen Fakta i fokusraden öppnar det igen. */
@@ -40,14 +42,15 @@ export function entry(app) {
       warnHuntImpossible(app.hunt, f.themeEvents, 'theme.huntImpossible');
     },
     facts: { has: () => true, show: showCard },
-    async menuLoad() { list ??= await loadThemes(); },
+    async menuLoad() { if (!list) { list = await loadThemes(); keywords = themeKeywords(list); } },
     // Ett tema visas med antal synliga händelser och spann ("12 händelser · 2200 f.Kr.–1989", #398).
     // Teman är en egen ingång högst upp under Alla (#1113), men fortfarande en del av Sök och följ.
-    menu: () => [{ title: 'Teman', note: ui('focus.note.themes'), loading: !list, items: !list ? [] : list.map(th => {
+    // Sökningen hittar teman på namnet och på nyckelord ur temats egen inledning (#3462); frågan "tema" visar hela gruppen (byTabName).
+    menu: () => [{ title: 'Teman', note: ui('focus.note.themes'), loading: !list, byTabName: true, items: !list ? [] : list.map(th => {
       const evs = visible(th);
       if (!evs.length) return null;
       const to = Math.max(...evs.map(e => e.end));
-      return { key: `theme:${th.id}`, label: t(th.name), terms: langs(th.name), sub: `${ui('focus.themeCount', { count: evs.length })} · ${formatYearSpan(evs[0].start, to)}`, from: evs[0].start, to };
+      return { key: `theme:${th.id}`, label: t(th.name), terms: langs(th.name), keywords: keywords.get(th.id), sub: `${ui('focus.themeCount', { count: evs.length })} · ${formatYearSpan(evs[0].start, to)}`, from: evs[0].start, to };
     }).filter(Boolean) }],
   };
 }
