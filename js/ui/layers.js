@@ -76,6 +76,7 @@ export class LayerMenu {
         this.onChange(input.dataset.layer, input.checked);
       });
     }
+    this.initial = { ...this.on }; // lagren som menyn börjar med, före startförvalet: Återställ vyn (#3501) ställer tillbaka Mina lager hit
     this.buildViews(views);
     // Vad uppspelningen ska pausa vid (#114). Valen sparas till nästa besök.
     this.pause = {};
@@ -109,7 +110,7 @@ export class LayerMenu {
     document.addEventListener('pointerdown', e => {
       if (!menu.hidden && !menu.contains(e.target) && !button.contains(e.target)) this.close();
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { this.close(); button.focus(); } });
+    // Escape stänger menyn centralt (stängregistret i js/main.js, #3495), före lägena Platt vy, Fokus och regionvyn
   }
 
   /**
@@ -117,26 +118,38 @@ export class LayerMenu {
    * gaps = registry.coverage(state), en Map från lagrets id till { side, limit, approx }. Raden är vanlig text i menyn och hör till
    * lagrets ruta via aria-describedby (den ligger utanför etiketten, så att den inte blir en del av rutans namn). Texten sätts bara
    * om när den ändras och raden är ingen live-region, så att skärmläsaren inte läser upp den varje gång året ändras.
+   * unsupported = registry.unsupported(state) (#3484): lager som är valda men av för att jämförelsen av två tider är på och inte stöder
+   * dem; raden säger det i stället. De räknas inte som saknad data i gruppernas räknare.
    */
-  setCoverage(gaps) {
+  setCoverage(gaps, unsupported = new Set()) {
     this.coverageLines ??= new Map();
     this.coverageGaps = gaps; // gruppernas räknare (syncGroups) räknar ur samma svar som raderna
     for (const input of this.menu.querySelectorAll('input[data-layer]')) {
-      const id = input.dataset.layer, gap = gaps.get(id);
+      const id = input.dataset.layer, gap = gaps.get(id), off = unsupported.has(id); // off: lagret stöds inte i jämförelsen av två tider (#3484)
       let line = this.coverageLines.get(id);
       if (!line) {
-        if (!gap) continue;
+        if (!gap && !off) continue;
         line = document.createElement('div');
         line.className = 'layer-coverage'; line.id = `layer-coverage-${id}`; line.hidden = true;
         input.closest('label').after(line);
         this.coverageLines.set(id, line);
       }
-      const text = gap ? ui(`layers.coverage${gap.side === 'before' ? 'Before' : 'After'}${gap.approx ? 'Approx' : ''}`, { year: coverageYear(gap.limit, formatYear) }) : '';
+      const text = off ? ui('layers.compareOff') : gap ? ui(`layers.coverage${gap.side === 'before' ? 'Before' : 'After'}${gap.approx ? 'Approx' : ''}`, { year: coverageYear(gap.limit, formatYear) }) : '';
       if (line.textContent !== text) line.textContent = text;
-      line.hidden = !gap;
-      if (gap) input.setAttribute('aria-describedby', line.id); else input.removeAttribute('aria-describedby');
+      line.hidden = !gap && !off;
+      if (gap || off) input.setAttribute('aria-describedby', line.id); else input.removeAttribute('aria-describedby');
     }
     this.syncGroups();
+  }
+
+  /** Lagren som förvalen inte styr (Mina lager) som när sidan öppnades (Återställ vyn, #3501); onChange anropas för varje lager som ändras. */
+  restoreUncontrolled() {
+    const controlled = new Set(this.views?.controlled ?? []);
+    for (const [name, on] of Object.entries(this.initial)) {
+      if (controlled.has(name) || !!this.on[name] === on) continue;
+      this.set(name, on);
+      this.onChange(name, on);
+    }
   }
 
   /** Sätter ett lager av eller på utifrån, till exempel "keep" från teckenförklaringen (#235). */

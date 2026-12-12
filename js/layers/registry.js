@@ -46,6 +46,13 @@
 //               ritas om medan flödet rör sig; lagerbilden ritas som förut bara vid refresh. t = flödets klocka i sekunder (står still
 //               när uppspelningen är pausad och vid minskad rörelse). Returnerar antalet prickar. Lager utan fältet berörs inte
 //   flowing()   sant när lagret har ett flöde att rita just nu (krävs tillsammans med drawFlow)
+//   noCompare   (#3484) sant för ett lager som inte stöds i jämförelsen av två tider: det är av medan jämförelsen är på (registry.apply;
+//               raden i Lager säger varför, registry.unsupported) och hoppas över för den andra tiden. Gäller lager som håller en
+//               enda cachad bild eller en enda aktiv fil och därför skulle blanda de två åren: upptäcktsvyns dimma, bildlagren,
+//               kartbottnarna, spridningens masker och grundkartan. Rikeslagret stöds (minnet per vy, AreaViews). Övriga lager
+//               skriver om sina fält vid varje update och är utan minne om året; kontrollera det för ett nytt lager
+//   (Jämförelsen anropar update och drawOverlay en gång till med en kopia av tillståndet för den andra tiden, s.view === 'compare',
+//               där alla årsfält är den andra tiden, före huvudtidens anrop, så att huvudtiden uppdateras sist.)
 // En post utan layer och update är bara en rad i Lager (till exempel Samtidigt-kortet och "Behåll mina lager").
 
 import { outsideCoverage } from '../layer-coverage.js';
@@ -180,7 +187,7 @@ export class LayerRegistry {
   apply(state) {
     for (const e of this.entries) {
       if (!e.enabled) continue;
-      const on = appliesIn(e, state.domain) && !!e.enabled(state); // ett lager som inte gäller i domänen är av (#1513)
+      const on = appliesIn(e, state.domain) && !!e.enabled(state) && !(e.noCompare && state.compare); // lager som inte stöds är av i jämförelsen (#3484) // ett lager som inte gäller i domänen är av (#1513)
       state.on[e.id] = on;
       if (e.layer && 'enabled' in e.layer) e.layer.enabled = on;
       if (e.menu?.opacity?.row) e.menu.opacity.row.hidden = !on; // reglaget syns bara när lagret är på (#2694)
@@ -194,7 +201,7 @@ export class LayerRegistry {
    */
   update(state) {
     const out = {};
-    for (const e of this.entries) if (e.update) out[e.id] = e.update(state);
+    for (const e of this.entries) if (e.update && !(state.view === 'compare' && e.noCompare)) out[e.id] = e.update(state);
     state.faded = new Set(state.layers.keep ? [] : this.fadable(state).map(e => e.id));
     return out;
   }
@@ -219,6 +226,11 @@ export class LayerRegistry {
       if (gap) out.set(e.id, gap);
     }
     return out;
+  }
+
+  /** Lager som är valda men av för att jämförelsen av två tider är på och inte stöder dem (noCompare, #3484): en mängd av id. */
+  unsupported(state) {
+    return new Set(state.compare ? this.entries.filter(e => e.noCompare && state.layers?.[e.id]).map(e => e.id) : []);
   }
 
   /** Teckenförklaringens delar från lagren, ihopslagna till ett objekt. */
@@ -274,7 +286,7 @@ export class LayerRegistry {
    * bildens storlek (placePx), eftersom globens 4096-bild och skarpa utsnitt ritas som vanligt.
    */
   draw(ctx, W, H, state, drawFaded, view = null) {
-    const passes = this.entries.filter(e => !view?.region || e.region)
+    const passes = this.entries.filter(e => (!view?.region || e.region) && !(state.view === 'compare' && e.noCompare))
       .flatMap(e => (e.passes ?? (e.drawOverlay ? [{ z: e.z, draw: e.drawOverlay }] : [])).map(p => ({ ...p, id: e.id })));
     passes.sort((a, b) => a.z - b.z);
     for (const p of passes) {

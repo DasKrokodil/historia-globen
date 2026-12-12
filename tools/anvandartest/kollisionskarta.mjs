@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // Kollisionskartan (förstudien docs/forstudier/2026-12-11-anvandartest-med-personaagenter.md, lager A, #3394).
 // Går igenom lägen × skärmstorlekar på en byggd kopia av sidan och mäter vad som ligger i vägen för vad. Ingen agent i loopen.
-//   node tools/anvandartest/kollisionskarta.mjs --site <byggd sida> --ut <mapp> [--enheter iphone13,ipad,dator] [--lagen start,samtidigt,...]
+//   node tools/anvandartest/kollisionskarta.mjs --site <byggd sida> --ut <mapp> [--enheter iphone13,ipad,dator] [--lagen start,samtidigt,...] [--ar 1945]
+// --ar sätter året (som i "Hoppa till år": "1945", "2500 f.Kr.") före varje läge; utan --ar står året som vid ett första besök.
+// Lägena alla-händelser och alla-händelser-platt väljer förvalet Alla händelser i Lager (och Platt karta) och ligger sist i listan,
+// eftersom valet sparas i localStorage (hg-vy) och annars skulle gälla de lägen som kommer efter (#3502).
 // Läget nås med sidans egna knappar (id). Kan ett läge inte nås på en enhet står det "ej nådd" i rapporten, det är inget fel i mätningen.
 import { createRequire } from 'node:module';
 import http from 'node:http';
@@ -15,6 +18,7 @@ const arg = (n, s) => { const i = process.argv.indexOf(`--${n}`); return i >= 0 
 const site = path.resolve(arg('site'));
 const ut = path.resolve(arg('ut'));
 const enheter = arg('enheter', 'iphone13,ipad,dator').split(',');
+const ar = arg('ar', null);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 fs.mkdirSync(path.join(ut, 'bild'), { recursive: true });
 
@@ -44,6 +48,25 @@ const förstaIPanel = (page) => page.evaluate(() => {
   if (!k) return false; k.click(); return true;
 });
 
+// Hoppar till ett år med sidans egen "Hoppa till år" (#year-jump), så att året sätts som en besökare sätter det.
+async function hoppaTillÅr(page, text) {
+  if (!(await klicka(page, '#year-jump'))) return false;
+  await page.locator('#jump-input').fill(text);
+  await page.locator('#jump-input').press('Enter');
+  await page.waitForTimeout(1200);
+  return true;
+}
+async function allaHändelser(page) {
+  if (!(await klicka(page, '#btn-layers'))) return false;
+  const chip = page.locator('.view-chip[data-view="standard"]').first();
+  if (!(await chip.isVisible().catch(() => false))) return false;
+  await chip.click({ timeout: 3000 }).catch(() => {});
+  await page.waitForTimeout(1200);
+  await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+  if (await page.locator('#layer-menu').isVisible().catch(() => false)) { await page.locator('#btn-layers').click({ timeout: 3000 }).catch(() => {}); await page.waitForTimeout(600); }
+  return (await page.locator('.view-chip[data-view="standard"][aria-pressed="true"]').count()) > 0;
+}
+
 const LÄGEN = {
   start: async () => true,
   'visste-du-läs-mer': async (p) => { const l = p.getByText('Läs mer').first(); if (!(await l.isVisible().catch(() => false))) return false; await l.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(900); return true; },
@@ -70,6 +93,12 @@ const LÄGEN = {
   'platt-karta': (p) => klicka(p, '#btn-flat'),
   upptäcktsresor: (p) => klicka(p, '#btn-discovery'),
   förhistoria: async (p) => { const ok = await klicka(p, 'button.door-prev'); await p.waitForTimeout(1200); return ok; },
+  // Förvalet Alla händelser (#3502): öppna Lager, välj förvalet, stäng Lager igen. Platt karta ovanpå i det andra läget.
+  'alla-händelser': (p) => allaHändelser(p),
+  'alla-händelser-platt': async (p) => {
+    if (!(await allaHändelser(p)) || !(await klicka(p, '#btn-flat'))) return false;
+    await p.waitForTimeout(1500); return true;
+  },
 };
 const lagen = arg('lagen') ? arg('lagen').split(',') : Object.keys(LÄGEN);
 
@@ -90,6 +119,7 @@ for (const enhet of enheter) {
       await page.goto(bas, { waitUntil: 'load' });
       await page.waitForTimeout(3500);
       konsol.length = 0;
+      if (ar) rad.år = (await hoppaTillÅr(page, ar)) ? ar : 'ej satt';
       rad.nådd = await LÄGEN[läge](page);
       if (rad.nådd) {
         await page.waitForTimeout(500);

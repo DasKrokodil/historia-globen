@@ -30,6 +30,7 @@ export class ReligionLegend {
     this.onFacts = () => {};
     this.onKeep = () => {};
     this.onAbout = () => {}; // knappen "Läs om religionerna" (#308)
+    this.onChooseLayers = () => {}; // knappen Välj lager under ett tema (#3467)
     this.hint = false;       // tipsraden visas (#308)
     // Hopfälld från början så att kartan är fri. Första gången religionslagret slås på öppnas den tillsammans med tipset (#1868).
     const wide = matchMedia('(min-width: 761px)');
@@ -42,6 +43,7 @@ export class ReligionLegend {
     legend.addEventListener('click', e => {
       if (e.target.closest('[data-hint-close]')) { this.closeHint(); return; }
       if (e.target.closest('[data-about]')) { this.onAbout(); return; }
+      if (e.target.closest('[data-choose-layers]')) { this.onChooseLayers(); return; }
       const keep = e.target.closest('[data-keep]');
       if (keep) { this.onKeep(keep.dataset.keep === '1'); return; }
       const li = e.target.closest('li[data-religion]');
@@ -111,6 +113,9 @@ export class ReligionLegend {
    * spread (människans spridning, #1094) = { items: [{ kind, certainty, color, title, summary, note, sources }], coast } eller null;
    *   coast = raden om kusten (#1565): modellens kust och is, eller dagens kust utanför modellens spann; tom utan områden;
    * listan är också kartans textalternativ (#1106).
+   * theme (#3467) = { layers: [namn] } medan man följer ett tema, annars null: rutan Lager medan du följer visas då alltid, med lagren som temat visar,
+   * knappen Välj lager (öppnar Lager) och att lagren och kartans läge blir som innan när temat avslutas. Samma ruta och samma rad om dämpade
+   * lager (Visa som vanligt) som platsen och de andra fokusen har; de får inte raderna om temat.
    * images (bildlagren, #1096) = [{ id, title, text, keys: [{ swatch, text }], sources: [{ title, url }] }] eller null: skivor med en text om
    * osäkerheten, till exempel istidens kust, som annars bara syns som färg.
    * Finns inget att förklara döljs rutan.
@@ -122,10 +127,10 @@ export class ReligionLegend {
   }
 
   render() {
-    const items = this.items ?? [], { areas = false, war = false, fadable = [], keep = false, discovery = null, spread = null, images = null } = this.focus ?? {};
-    if (!items.length && !areas && !war && !fadable.length && !discovery && !spread && !images) { this.legend.hidden = true; this.legend.textContent = ''; this._html = ''; return; }
+    const items = this.items ?? [], { areas = false, war = false, fadable = [], keep = false, discovery = null, spread = null, images = null, theme = null } = this.focus ?? {};
+    if (!items.length && !areas && !war && !fadable.length && !discovery && !spread && !images && !theme) { this.legend.hidden = true; this.legend.textContent = ''; this._html = ''; return; }
     const unsure = items.some(i => i.unsure), inherited = items.some(i => i.inherited);
-    const title = (items.length ? 1 : 0) + (areas ? 1 : 0) + (war ? 1 : 0) + (discovery ? 1 : 0) + (spread ? 1 : 0) + (images?.length ?? 0) > 1 ? ui('legend.title')
+    const title = (items.length ? 1 : 0) + (areas ? 1 : 0) + (war ? 1 : 0) + (discovery ? 1 : 0) + (spread ? 1 : 0) + (images?.length ?? 0) + (theme ? 1 : 0) > 1 ? ui('legend.title')
       : items.length ? ui('legend.religions') : areas ? ui('legend.empires') : war ? ui('legend.warAreas') : discovery ? discovery.title
       : spread ? ui('legend.spread') : images ? images[0].title : ui('legend.followLayers');
     const open = discovery ? this.discoveryOpen : this.open;
@@ -183,6 +188,11 @@ export class ReligionLegend {
         discovery.sources.map((s, i) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${i + 1}<span class="sr-only"> ${esc(s.title)} ${esc(ui('legend.newTab'))}</span></a></li>`).join('')}</ul></details>`;
     const joined = fadable.join(ui('legend.and'));
     const names = LANG === 'sv' ? joined.toLowerCase().replace(/^./, c => c.toUpperCase()) : joined;
+    // Under ett tema (#3467): vad temat visar, Välj lager och att lagren blir som innan när temat avslutas (MODE_RULES.fokus.restoreFor)
+    const themeHtml = !theme ? '' : `<div class="rl-follow" data-theme-layers><p class="rl-note">${esc(theme.layers.length
+      ? ui('legend.themeLayers', { layers: theme.layers.join(', ') }) : ui('legend.themeLayersNone'))}</p>
+      <p class="rl-note"><button type="button" class="link-btn" data-choose-layers aria-controls="layer-menu">${esc(ui('legend.chooseLayers'))}</button></p>
+      <p class="rl-note" data-theme-restore>${esc(ui('legend.themeRestore'))}</p></div>`;
     const fadeHtml = !fadable.length ? '' : `<p class="rl-note rl-fade">${keep
       ? `${esc(ui('legend.layersNormal', { layers: names }))} <button type="button" class="link-btn" data-keep="0">${esc(ui('legend.dim'))}</button>`
       : `${esc(ui('legend.layersDimmed', { layers: names }))} <button type="button" class="link-btn" data-keep="1">${esc(ui('legend.showNormal'))}</button>`}</p>`;
@@ -195,7 +205,7 @@ export class ReligionLegend {
       items.length > shown.length ? `<span class="rl-more">+${items.length - shown.length}</span>` : ''}${
       war ? `<span class="rl-dot rl-hatch" style="--war:${esc(CAT.krig.color)}" title="${esc(ui('legend.warTheatre'))}"></span>` : ''}</span>`;
     const html = `<button type="button" class="rl-toggle" aria-expanded="${open}" aria-controls="rl-body"><span class="rl-title">${esc(title)}</span><span class="rl-chev" aria-hidden="true"></span>${dotsHtml}</button>${hintHtml}
-      <div id="rl-body" class="rl-body" ${open ? '' : 'hidden'}>${coverageHtml}${discHtml}${aboutHtml}${religionsHtml}${symbolsHtml}${areasHtml}${warHtml}${spreadHtml}${imagesHtml}${creditHtml}${fadeHtml}</div>`;
+      <div id="rl-body" class="rl-body" ${open ? '' : 'hidden'}>${coverageHtml}${discHtml}${aboutHtml}${religionsHtml}${symbolsHtml}${areasHtml}${warHtml}${spreadHtml}${imagesHtml}${creditHtml}${themeHtml}${fadeHtml}</div>`;
     // Samma innehåll ritas inte om, så att musen och tangentbordets fokus ligger kvar på raden (#271)
     if (html !== this._html) {
       const focused = this.legend.contains(document.activeElement) && document.activeElement.dataset.religion;

@@ -192,10 +192,12 @@ export function createRender(app) {
     const factsKey = !panel.detail.hidden && panel.detail.dataset.facts;
     state.factsGroup = factsKey ? factsKey.split(':')[0] : null;
     const eventsOn = layers.on.events;
+    // Jämför två tider (#3484, bara med ?jamfor=<år>): den andra tiden ritas på den andra bilden först, så att huvudtiden uppdateras sist
+    app.compare?.paint(state, globeView(), { ...zoomView(globe, flatMap), keepouts: [], markers: [] });
     // Alla lager väljer vad som syns (beslut 2), i registrets ordning
     visible = registry.update(state).events;
     timeline.setMarks(registry.marks(state), { curated: !!state.tag });
-    layers.setCoverage(registry.coverage(state)); // raden i Lager om påslagna lager som saknar data i året (#1960)
+    layers.setCoverage(registry.coverage(state), registry.unsupported(state)); // raden i Lager om påslagna lager som saknar data i året (#1960)
     prefetchDetails();
     const rangeLabel = range && rangeText(range.from, range.to);
     // Ett tema (#398) och en plats (#579) är urval av händelser: ett år utan träff förklaras, med nästa händelse
@@ -235,7 +237,9 @@ export function createRender(app) {
     // Märkningen av en annan grundkarta (#1420) står först och alltid, före bildlagrens egna noter
     const images = [...(legend.baseNote ? [legend.baseNote] : []), ...(legend.images ?? []), ...flowNotes];
     relLegend.update(legend.items ?? [], { areas: !!legend.areas, war: !!legend.war, fadable: registry.fadable(state).map(e => e.name), keep: !!layers.on.keep,
-      discovery: legend.discovery ?? null, spread: legend.spread ?? null, images: images.length ? images : null });
+      discovery: legend.discovery ?? null, spread: legend.spread ?? null, images: images.length ? images : null,
+      // Lager medan du följer ett tema (#3467): lagren i Lager som är på (inte inställningarna), med Lagers egna namn
+      theme: state.focus?.type === 'theme' ? { layers: registry.entries.filter(e => registry.viewLayers(views?.groups).includes(e.id) && layers.on[e.id]).map(e => e.name) } : null });
     empireLegend.update(legend.empires ?? [], views?.empireLegend ?? {});
     empireLegendButton.hidden = !layers.on.areas || !(legend.empires?.length);
     if (empireLegendButton.hidden && !$('empire-legend').hidden) empireLegend.onClose();

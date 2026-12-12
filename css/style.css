@@ -256,6 +256,10 @@ body {
   color: var(--brass); opacity: 0; transition: opacity .15s ease-out; pointer-events: none;
 }
 .year-jump:hover .year-pen, .year-jump:focus-visible .year-pen, .year-jump[aria-expanded="true"] .year-pen { opacity: .85; }
+/* Öppen-stil för årtalet (#3497): fylld i mässing som de andra rullgardinsknapparna. Fyllningen lånar plats utanför knappen med box-shadow, så att årtalet och
+   raderna under inte flyttar sig; mörk text i stället för pergament och mässing. */
+.year-jump[aria-expanded="true"] { background: var(--brass); border-radius: 6px; box-shadow: 0 0 0 5px var(--brass); }
+.year-jump[aria-expanded="true"] .year-big, .year-jump[aria-expanded="true"] .year-era, .year-jump.fine[aria-expanded="true"] .year-era { color: var(--night); text-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .year-pen { transition: none; } }
 .jump-pop {
   position: absolute; top: 100%; left: 0; z-index: var(--z-poppa); margin-top: 10px; pointer-events: auto;
@@ -318,6 +322,7 @@ body {
 .range-actions { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
 .range-actions .jump-go { min-height: 38px; }
 .range-pop { box-sizing: border-box; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); overflow-y: auto; overscroll-behavior: contain; } /* epokknapparna gör formuläret högt: det rullar i stället för att gå utanför skärmen */
+.range-pop .range-x { z-index: 1; } /* krysset står fast överst när formuläret rullar (#3495); .panel-x ger sticky och float */
 .range-presets { margin-top: 8px; }
 .range-preset-group { margin-bottom: 10px; }
 .range-preset-head { margin: 0; font: 500 12px/1.3 var(--f-mono); color: var(--brass-light); }
@@ -439,11 +444,26 @@ body {
   cursor: pointer;
 }
 .chip-btn:hover { border-color: var(--brass-deep); }
-.chip-btn[aria-pressed="true"], .chip-btn[data-speaking="true"], #btn-layers[aria-expanded="true"] { background: var(--brass); color: var(--night); border-color: var(--brass); }
+.chip-btn[aria-pressed="true"], .chip-btn[data-speaking="true"] { background: var(--brass); color: var(--night); border-color: var(--brass); }
+/* Öppen-stilen (#3497, stängregeln del 2, beslut D1): varje rullgardinsknapp som är öppen (aria-expanded="true") är fylld i mässing, som Lager var ensam om
+   förut. Samma regel för Lager, Sök och följ, Teman, Turer, Mer och Meny, Språk och Samtidigt (och Hoppa till år, nedan). Ingen ändrad storlek: bara färgerna
+   byts. Mönstret: docs/beslut/2026-12-12-stangregel-del-2-oppen-stil.md. */
+.chip-btn[aria-expanded="true"] { background: var(--brass); color: var(--night); border-color: var(--brass); }
+.chip-btn[aria-expanded="true"] .count { background: var(--night); color: var(--brass); }
+.chip-btn[aria-expanded="true"] .count.is-off { background: transparent; color: var(--night); box-shadow: inset 0 0 0 1px var(--night); }
+/* Valda lägen (Glob, Platt karta, Upptäcktsresor) står bland rullgardinsknapparna och var också fyllda i mässing, så en öppen meny och ett valt läge
+   gick inte att skilja åt. Ett valt läge är nu en ram i stället för en fyllning: mässingstext, dubbel mässingsram (ram plus inre linje, så att storleken
+   är oförändrad) och en något ljusare botten. Det ovalda läget har kvar sin tunna grå kontrollram och pergamenttext. */
+.view-mode .chip-btn[aria-pressed="true"], .style-mode .chip-btn[aria-pressed="true"] {
+  background: var(--night-3); color: var(--brass); border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass);
+}
 /* Samtidigt väntar under en tur (#1865): nedtonad och utan hoverton, men kvar i tabbordningen så att förklaringen når tangentbord och skärmläsare */
 .panel-toggle.is-waiting { color: var(--parchment-dim); border-color: var(--line); cursor: default; } /* dämpad text och ram i stället för genomskinlighet, så att kartan inte lyser igenom knappen */
 .panel-toggle.is-waiting:hover { border-color: var(--line); }
 .panel-toggle.is-waiting .count { background: var(--parchment-dim); }
+.chip-btn .count.is-off { /* Händelser är av: "av" i en ram i stället för en mässingsfylld siffra, så att det inte läses som ett antal (#3498) */
+  background: transparent; color: var(--parchment); box-shadow: inset 0 0 0 1px var(--parchment-dim);
+}
 .chip-btn .count {
   display: inline-block; min-width: 18px; margin-left: 4px;
   padding: 2px 5px; border-radius: 999px;
@@ -657,7 +677,13 @@ body {
 .layer-action:hover { border-color: var(--brass-deep); }
 .layer-action-status { grid-column: 1 / -1; margin: 0; color: var(--parchment-dim); font-size: 12px; line-height: 1.35; }
 .layer-view-status { margin: 6px 0 0; padding: 0 10px 8px; color: var(--parchment-dim); font-size: 12.5px; line-height: 1.4; }
-.panel-enable-events { min-height: 44px; margin: 0 10px 12px; }
+.panel-enable-events { /* den enda åtgärden i den tomma listan: ifylld, inte en textlänk (#3498). Färgerna är panelens (pergament, rubrikrött: 6,0:1) */
+  display: block; min-height: 44px; margin: 4px 14px 14px; padding: 10px 18px;
+  font: 600 14px/1.2 var(--f-body); color: var(--pn-bg, var(--night)); background: var(--pn-accent, var(--brass));
+  border: 1px solid var(--pn-accent, var(--brass)); border-radius: 999px; cursor: pointer;
+}
+.panel-enable-events:hover { background: color-mix(in srgb, var(--pn-accent, var(--brass)) 82%, #000); }
+.panel-off-help { margin-bottom: 8px; }
 .layer-customize-chev {
   width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg) translateY(-2px); transition: transform .16s ease;
@@ -690,7 +716,7 @@ body {
   text-wrap: balance;
 }
 .panel-sub { margin: 6px 40px 0 0; color: var(--parchment-dim); font-size: 13.5px; line-height: 1.4; }
-.panel-count-note { margin: 4px 40px 0 0; color: var(--parchment-dim); font-size: 12px; line-height: 1.4; }
+.panel-count-note { flex: none; margin: 0; padding: 6px 18px 8px; border-bottom: 1px solid var(--line); color: var(--parchment-dim); font-size: 12px; line-height: 1.4; }
 .panel-count-note[hidden] { display: none; }
 /* Urvalsmarkeringen överst i Samtidigt när vyn Översikt är på (#1139): en rad som bryter om i smal skärm */
 .panel-tag-note { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 0; padding: 8px 18px; border-bottom: 1px solid var(--line); color: var(--parchment-dim); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
@@ -818,7 +844,7 @@ body {
 #panel { scrollbar-color: var(--pn-control) var(--pn-tint); } /* också när låg yta (#1932) sätter egna färger på .panel: id:t går före */
 .panel :focus-visible { outline: 2px solid var(--pn-accent); outline-offset: 2px; }
 .panel .event-btn:focus-visible { outline-offset: -2px; }
-.panel-head, .panel-tag-note, .panel-filters, .panel-tabs { border-bottom-color: var(--pn-rule); }
+.panel-head, .panel-tag-note, .panel-filters, .panel-tabs, .panel-count-note { border-bottom-color: var(--pn-rule); }
 .panel-head h2 { color: var(--pn-ink); }
 .panel .panel-sub, .panel .panel-count-note, .panel .panel-tag-note, .panel .empty-note, .panel .region-count, .panel .event-btn .meta { color: var(--pn-dim); }
 .panel .link-btn { color: var(--pn-accent); }
@@ -975,9 +1001,9 @@ body {
 .ff-pager { white-space: nowrap; } /* "1 av 4" delas aldrig (#1859) */
 .ff-kind { color: #22190c; }
 .ff-sep { opacity: .6; }
-.ff-min {
-  width: 26px; height: 26px; margin: -6px -6px -6px 0; border-radius: 50%;
-  font: 500 16px/1 var(--f-body); color: #7a5a1f;
+.ff-min { /* knappen heter Dölj (#3499): en rund knapp med bara "–" sa inte vad den gjorde */
+  min-width: 26px; height: 26px; padding: 0 10px; margin: -6px -6px -6px 0; border-radius: 999px; white-space: nowrap;
+  font: 500 12px/1 var(--f-body); color: #7a5a1f;
   background: rgba(34,25,12,.07); border: 1px solid rgba(34,25,12,.18);
   cursor: pointer;
 }
@@ -1148,6 +1174,12 @@ body {
 .help-marks ul { list-style: none; margin: 4px 0 0; padding: 0; max-height: min(48vh, 360px); overflow-y: auto; }
 .help-marks li { display: flex; align-items: center; gap: 6px; padding: 4px 0; font: 400 12.5px/1.35 var(--f-body); color: var(--parchment-dim); }
 .help-marks li span { flex: 1; min-width: 0; }
+/* Hjälp i två nivåer (#3500): de hopfällda raderna "Läs om en plats" och "Mer om tidslinjen" har löpande text under rubriken. Tangentbordsraderna
+   (.help-kbd) göms om inte besökaren har mus och tangentbord: på pekskärm (hover: none eller pointer: coarse) syns inga tangentbordsord. */
+.help-more { margin: 4px 0 2px; font: 400 12.5px/1.4 var(--f-body); color: var(--parchment-dim); }
+.help-more b { display: block; font: 600 13px/1.3 var(--f-body); color: var(--parchment); }
+.help-kbd { display: none; }
+@media (hover: hover) and (pointer: fine) { .help-kbd { display: inline; } }
 /* Frivilligt stöd via Ko-fi: en vanlig länk sist i hjälpen, ingen widget */
 .help-support { margin: 8px 0 0; border-top: 1px solid var(--line); padding-top: 8px; font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim); }
 .help-support a { display: block; width: fit-content; margin-top: 4px; padding: 2px 0; font: 600 13px/1.4 var(--f-body); color: var(--brass); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--brass) 45%, transparent); }
@@ -1279,7 +1311,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .app.lesson .masthead, .app.lesson-notice .masthead { top: calc(env(safe-area-inset-top, 0px) + 52px); }
 .app.lesson .top-actions, .app.lesson-notice .top-actions { top: calc(env(safe-area-inset-top, 0px) + 56px); }
 .lesson-notice .lesson-band-title { flex: 1; }
-.app.lesson .view-mode, .app.lesson .style-mode, .app.lesson #btn-layers, .app.lesson #btn-focus, .app.lesson #btn-tour, .app.lesson #btn-intro,
+.app.lesson .view-mode, .app.lesson .style-mode, .app.lesson #btn-layers, .app.lesson #btn-focus, .app.lesson #btn-themes, .app.lesson #btn-tour, .app.lesson #btn-intro,
 .app.lesson #filters, .app.lesson #panel-filters, .app.lesson .focus-btn, .app.lesson [data-follow-war],
 .app.lesson #btn-teacher, .app.lesson .help-teacher, .app.lesson #btn-support, .app.lesson .app.lesson #tour-close, .app.lesson #tour-end, .app.lesson .story-tour { display: none !important; }
 /* Tomma rubriker i lektionsläget (#3407, U-10): raderna ovan döljs, men rubriken över dem stod kvar ("För skolan" över ingenting; "Utforska" i mobil, där Samtidigt
@@ -1408,6 +1440,18 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .tour-end:hover { color: var(--parchment); }
 .tour-end[hidden] { display: none; }
 .tour-next:focus-visible, .tour-end:focus-visible, .tour-pick:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+/* Teman (#3465): en kortlista, ett kort per tema med namn, antal händelser och tidsspann */
+.theme-menu { width: min(380px, calc(100vw - 32px)); }
+.theme-menu[hidden] { display: none; }
+.theme-menu.theme-menu-low { z-index: var(--z-meny); }
+.theme-menu:focus { outline: none; }
+.theme-list { list-style: none; margin: 0; padding: 0 0 4px; display: grid; gap: 4px; }
+.theme-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--parchment); text-align: left; cursor: pointer; }
+.theme-pick:hover { background: color-mix(in srgb, var(--brass) 14%, transparent); border-color: var(--brass-deep); }
+.theme-pick:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.theme-pick-name { font: 400 17px/1.2 var(--f-display); }
+.theme-pick-sub { font: 500 12px/1.3 var(--f-mono); color: var(--brass); }
+.theme-menu-status { padding: 8px 10px; font: 400 13px/1.4 var(--f-body); color: var(--parchment-dim); }
 .tour-menu { width: min(360px, calc(100vw - 32px)); }
 .tour-list { list-style: none; margin: 0; padding: 0; }
 .tour-group-title { margin-top: 10px; }
@@ -1722,8 +1766,12 @@ html.calm .year-tip { animation: none; }
   cursor: pointer;
 }
 .flat-zbtn:hover { border-color: var(--brass); color: var(--brass); }
-.flat-poster { width: auto; min-width: 44px; padding: 0 10px; font-size: 13px; }
-@media (max-width: 760px) { .flat-zbtn { width: 44px; height: 44px; } }
+/* + eller − vid zoomens gräns (#3496): dämpad och utan hovring; knappen är kvar i tabbordningen (aria-disabled) */
+.flat-zbtn[aria-disabled="true"] { opacity: .42; cursor: default; }
+.flat-zbtn[aria-disabled="true"]:hover { border-color: var(--brass-deep); color: var(--parchment); }
+/* Affisch är bredare än 44 px. Regeln @media (max-width: 760px) { .flat-zbtn { width: 44px } } stod förut efter den här och klippte texten i mobil
+   (#3496: 53 px text i en 42 px knapp); 44 px gäller redan alla zoomknappar, så regeln är borta. */
+.flat-poster { width: auto; min-width: 44px; padding: 0 10px; font-size: 13px; white-space: nowrap; }
 /* Zoomknapparna täcks aldrig av faktarutan (#1660). På dator ligger kortet vid högerkanten och kan vara högre än avståndet till
    knapparna, så så länge det är öppet flyttas knapparna till vänster om det: kortets yttre bredd + 12 px luft. Bredden på
    .detail-card gäller innehållet (content-box), så fyllningen och kanten läggs till: 2 × 16 + 2 px i vanligt läge, 2 × 22 + 2 px i
@@ -2226,6 +2274,8 @@ details.used-by summary:hover { color: var(--parchment); }
   .app.lesson .link-notice { top: calc(env(safe-area-inset-top, 0px) + 152px); }
   .app.lesson-teacher .link-notice { top: calc(env(safe-area-inset-top, 0px) + 182px); }
   .app.lesson-notice .link-notice { top: calc(env(safe-area-inset-top, 0px) + 202px); }
+  /* Platt karta (#3496, beskedet efter Affisch): raden täcker inte zoomknapparna uppe till höger (Affisch är 66 px bred, 16 px från kanten, + 12 px luft) */
+  .app:has(.flat-view:not([hidden])) .link-notice { left: var(--gut); transform: none; max-width: calc(100vw - var(--gut) - var(--gut-r) - 78px); }
 }
 .link-notice-text { margin: 0; flex: 1 1 auto; }
 .link-notice-card .link-btn { flex: none; min-height: 32px; font: inherit; white-space: nowrap; }
@@ -2936,7 +2986,6 @@ details.used-by summary:hover { color: var(--parchment); }
 .lang-wrap { position: relative; display: flex; align-items: center; }
 .lang-toggle { display: inline-flex; align-items: center; gap: 5px; font-family: var(--f-mono); letter-spacing: .04em; }
 .lang-globe { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.1; }
-.lang-open .lang-toggle { border-color: var(--brass); color: var(--brass); }
 .lang-toggle:focus-visible, .lang-item:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .lang-menu {
   position: absolute; z-index: var(--z-meny); top: calc(100% + 8px); right: 0;
@@ -2967,6 +3016,9 @@ details.used-by summary:hover { color: var(--parchment); }
 @media (max-width: 760px) {
   /* Språkknappen sitter till vänster i mobil: upplysningen läggs över hela bredden i stället (#1308) */
   .lang-notice { position: fixed; top: 56px; left: 16px; right: 16px; width: auto; }
+  /* Listan hänger inte vid knappens högerkant: knappen ligger olika långt åt vänster på olika språk, och på spanska och franska hamnade listan 26–35 px utanför
+     skärmen i 400 px (#3504). Den läggs vid vänsterkanten som upplysningen ovan. */
+  .lang-menu { position: fixed; top: 56px; left: 16px; right: auto; }
 }
 .lang-item {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 40px; padding: 6px 10px;
@@ -2978,6 +3030,10 @@ details.used-by summary:hover { color: var(--parchment); }
 .lang-beta {
   flex: none; padding: 2px 6px; border: 1px solid var(--line); border-radius: 999px;
   font: 500 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment-dim);
+}
+.lang-note { /* förklaringen av "beta" under språken (#3499); width 0 + min-width 100% gör att texten bryts vid listans bredd i stället för att göra listan bredare */
+  box-sizing: border-box; width: 0; min-width: 100%; margin: 2px 0 0; padding: 8px 6px 2px; border-top: 1px solid var(--line);
+  font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim);
 }
 .help-lang { margin: 6px 0 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -3069,7 +3125,6 @@ details.used-by summary:hover { color: var(--parchment); }
 .extra-wrap { position: relative; display: flex; align-items: center; }
 .extra-toggle { display: inline-flex; align-items: center; gap: 6px; }
 .extra-dots::before { content: "\22EF"; font-size: 15px; line-height: 0; }
-.extra-open .extra-toggle { border-color: var(--brass); color: var(--brass); }
 .extra-menu {
   display: none; position: absolute; z-index: var(--z-meny); top: calc(100% + 8px); right: 0;
   flex-direction: column; align-items: stretch; gap: 4px; min-width: 190px; padding: 6px;
@@ -3084,6 +3139,8 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Mer i grupper (#1575): små rubriker över raderna; Stöd är en länk men ser ut som de andra */
 .extra-label { padding: 6px 4px 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
 .extra-label:first-child { padding-top: 0; }
+/* Börja om (#3500): sist i Mer, avskild från Kom igång överst med en linje */
+.extra-sep { flex: none; width: 100%; height: 0; margin: 8px 0 2px; border-top: 1px solid var(--line); }
 .extra-menu a.chip-btn { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
 .place-row { display: none; }
 #detail > .sheet-handle { display: none; }
@@ -3118,7 +3175,8 @@ details.used-by summary:hover { color: var(--parchment); }
   .more-toggle { display: inline-flex; align-items: center; gap: 6px; }
   .more-chev { width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
   .more-open .more-chev { transform: rotate(-135deg) translateY(-1px); }
-  .more-open .more-toggle, .top-actions:has(#btn-flat[aria-pressed="true"], #btn-discovery[aria-pressed="true"]) .more-toggle { border-color: var(--brass); color: var(--brass); }
+  /* Stängd Meny med ett valt läge (Platt karta, Upptäcktsresor) bär det valda lägets ram; öppen Meny är fylld (öppen-stilen, #3497) */
+  .top-actions:has(#btn-flat[aria-pressed="true"], #btn-discovery[aria-pressed="true"]) .more-toggle:not([aria-expanded="true"]) { border-color: var(--brass); color: var(--brass); }
   .more-menu {
     display: none; position: absolute; z-index: var(--z-meny); top: calc(100% + 8px); right: 0;
     flex-direction: column; gap: 10px; width: 260px; max-width: calc(100vw - 2 * var(--gut-r)); padding: 8px;
@@ -3402,6 +3460,13 @@ span.theme-event:hover { background: none; outline: none; }
 @media (max-width: 760px), (pointer: coarse) { .detail-selection .theme-event { padding-block: 13px; } }
 @media (pointer: coarse) { .detail-card .detail-close::after { content: ""; position: absolute; inset: -8px; } }
 .theme-exit { margin: 2px 0 6px; }
+/* Temakortet (#3465): Det här ingår, Börja vid första händelsen och växeln för linjerna, direkt under namnet */
+.theme-scope { margin: 4px 0 10px; padding: 8px 10px 6px; border: 1px solid var(--card-line); border-radius: 8px; }
+.theme-scope-text { margin: 0 0 8px; font: 500 12.5px/1.35 var(--f-mono); color: var(--card-ink); }
+.theme-scope-actions { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.theme-scope-actions .chip-btn { min-height: 32px; box-sizing: border-box; }
+.theme-scope-note { margin: 6px 0 0; line-height: 1.4; color: var(--card-dim); font-size: 12.5px; }
+.theme-scope-note[hidden] { display: none; }
 .place-flat { margin-right: 6px; }
 /* Platsens kort (#1790): Sluta följa platsen är en textlänk sist, och i regionvyn har rutan redan Lämna regionvyn, så kortets knapp göms där */
 .place-exit { display: inline-block; margin: 10px 0 2px; }
@@ -3452,17 +3517,32 @@ span.theme-event:hover { background: none; outline: none; }
   .view-chip { min-height: 38px; }
   .view-chips { gap: 6px; }
   .focus-search { min-height: 44px; }
-  .place-flat, .theme-exit, .place-exit { min-height: 44px; } /* knapparna i tema- och platskorten (#1161) */
-  /* Stängknappen i Lager, Sök och följ och Turer: menyerna fyller nästan hela skärmen och har annars bara Escape och knappen bakom */
-  .menu-x {
-    display: grid; place-items: center; float: right; position: sticky; top: 0; z-index: 1;
-    width: 44px; height: 44px; margin: -6px -6px 0 0; padding: 0;
-    font: 500 24px/1 var(--f-body); color: var(--parchment);
-    background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 0; border-radius: var(--r); cursor: pointer;
+  .place-flat, .theme-exit, .place-exit, .theme-scope-actions .chip-btn { min-height: 44px; } /* knapparna i tema- och platskorten (#1161, #3465) */
+  /* Kryssen i Samtidigt, Hjälp, Förslag, jakten, faktarutan och rutorna på kartan: en riktig 44 × 44 px knapp på mobil (stängregeln, #3495;
+     förut 30 × 30 med en osynlig ::after). Som på datorn (#2781) är den synliga cirkeln fortfarande 30 px: genomskinlig kant 7 px och
+     ringen som skugga, och marginalerna är 7 px mindre så att inget i layouten flyttar sig. Korten som redan har 44 px synligt kryss
+     (För lärare, Om, Citat, Inställningar) behåller det. */
+  :is(.panel-x, .detail-close):not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *) {
+    width: 44px; height: 44px; box-sizing: border-box; border: 7px solid transparent; background-clip: padding-box;
+    box-shadow: inset 0 0 0 1px var(--control-line); margin: -11px -13px -7px 1px;
   }
-  .menu-x:hover, .menu-x:focus-visible { color: var(--brass); outline: 2px solid var(--brass); outline-offset: -4px; }
+  :is(.panel-x, .detail-close):not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *)::after { content: none; }
+  :is(.panel-x, .detail-close):not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *):focus-visible { outline-offset: -7px; }
+  .panel .panel-x { box-shadow: inset 0 0 0 1px var(--pn-control); }
+  .panel-head .panel-x { top: 5px; right: 5px; margin: 0; }
+  .help-card .panel-x:not(:is(.teacher-card, .about-card, .quote-card, .settings-card) *) { margin: -11px -13px -11px -7px; }
+  .tour-head .panel-x { margin: -11px -13px -7px -7px; }
+  #detail .detail-close { top: 0; margin: -44px -13px 0 auto; }
 }
-@media (min-width: 761px) { .menu-x { display: none; } }
+/* Stängknappen i Lager, Sök och följ och Turer (#1309): på alla bredder och på pekskärm (stängregeln, #3495). Förut dold över 761 px,
+   så att iPad (810 px) och dator bara hade Escape och knappen bakom menyn. */
+.menu-x {
+  display: grid; place-items: center; float: right; position: sticky; top: 0; z-index: 1;
+  width: 44px; height: 44px; margin: -6px -6px 0 0; padding: 0;
+  font: 500 24px/1 var(--f-body); color: var(--parchment);
+  background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 0; border-radius: var(--r); cursor: pointer;
+}
+.menu-x:hover, .menu-x:focus-visible { color: var(--brass); outline: 2px solid var(--brass); outline-offset: -4px; }
 /* Låg skärm (#1951): Sök och följ ligger över knapparna, också över sin egen knapp, så stängknappen behövs där som i smal skärm.
    Gruppens rubrik på gruppens egen flik upprepar fliken och raden "N resultat · Filter" och tar en av de få raderna; den döljs där. */
 .focus-menu-low .menu-x {
@@ -3607,8 +3687,10 @@ span.theme-event:hover { background: none; outline: none; }
     bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
     max-height: calc(100dvh - var(--tour-top) - 8px - env(safe-area-inset-bottom, 0px));
   }
-  /* Det som arket täcker går inte heller att nå med Tab eller skärmläsare medan arket är helt (WCAG 2.4.11); layouten ändras inte */
-  .app.app.app:not(.touring):has(#detail[data-sheet="full"]:not([hidden])) :is(.timebar, #focus-bar, #pause-note, .religion-legend) { visibility: hidden; }
+  /* Det som arket täcker går inte heller att nå med Tab eller skärmläsare medan arket är helt (WCAG 2.4.11); layouten ändras inte.
+     "Just nu"-raden (#3466) ligger i menyraden (y 54–90 vid 640 × 360) och arket börjar vid y 60, så arket täckte dess × och Återställ vyn (#3526).
+     I läget halvt och litet ligger arket nedanför raden och den går att nå som förut; raden är tillbaka när arket fälls ihop. */
+  .app.app.app:not(.touring):has(#detail[data-sheet="full"]:not([hidden])) :is(.timebar, #focus-bar, #pause-note, .religion-legend, .just-nu) { visibility: hidden; }
 }
 
 /* ---------- Låg yta: knappen i platskortet direkt under rubriken (#1693) ----------
@@ -3982,6 +4064,17 @@ span.theme-event:hover { background: none; outline: none; }
 @media (max-width: 760px) and (pointer: coarse) {
   .controls { gap: 2px; }
   .app:not(.focusing) :is(#funfact, #detail) { bottom: calc(var(--ff-b) + 10px); }
+}
+/* Stegraden på de smalaste telefonerna (#3519): åtta knappar (−100 … +100, Spela och hastigheten) à 44 px och 2 px mellanrum är 374 px, men raden är
+   bara skärmbredden minus 2 × 16 px: 288 px på 320, 328 på 360, 358 på 390. Raden stack då ut ur skärmen (−27 till 347 px på 320, −7 till 367 på 360)
+   och −100 och 25/s klipptes. Under 400 px får knapparna därför krympa så att raden fyller tidsraden (16 px till skärmbredden − 16 px). Höjden är kvar
+   på 44 px; bredden blir 32–43 px och den osynliga ytan (::after) tar mellanrummets halva på var sida, så att grannarnas ytor möts utan att
+   täcka varandras synliga knappar. Förhistoriens rad (färre, bredare knappar) och 400 px och uppåt är oförändrade. */
+@media (max-width: 399px) and (pointer: coarse) {
+  .app:not(.touring) .controls:not(.prehistory) .step { min-width: 0; flex: 1 1 0; max-width: 44px; padding: 0; }
+  .app:not(.touring) .controls:not(.prehistory) .speed { flex: 1.3 1 0; max-width: 50px; }
+  .controls:not(.prehistory) .play { flex: 1.1 1 0; min-width: 0; max-width: 46px; padding: 0; }
+  .controls:not(.prehistory) :is(.step, .play)::after { width: calc(100% + 4px); }
 }
 
 /* Liggande telefon (800 × 360): knapparna överst är nu 44 px höga och menyn tar två rader. Raderna ligger tätare, så att kortet får så mycket yta som möjligt

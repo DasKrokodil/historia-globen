@@ -12,6 +12,7 @@ export function enhetsprofil(namn) {
     iphone13: { beskrivning: 'iPhone 13, stående (390×664 synlig yta)', puls: true, ctx: mobil(devices['iPhone 13'], 2) },
     'iphone13-liggande': { beskrivning: 'iPhone 13, liggande', puls: true, ctx: mobil(devices['iPhone 13 landscape'], 2) },
     android: { beskrivning: 'Liten Android, 360×740', puls: true, ctx: { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 13; Pixel) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36' } },
+    mobil400: { beskrivning: 'Mobil 400×800 (pekskärm), måttet som regressionsmätningen använder', puls: true, ctx: { viewport: { width: 400, height: 800 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true } },
     // Surfplatta
     ipad: { beskrivning: 'iPad stående (810×1080)', puls: true, ctx: { ...devices['iPad (gen 7)'], deviceScaleFactor: 1 } },
     'ipad-liggande': { beskrivning: 'iPad liggande (1080×810)', puls: true, ctx: { ...devices['iPad (gen 7) landscape'], deviceScaleFactor: 1 } },
@@ -29,4 +30,4 @@ export function enhetsprofil(namn) {
   return p;
 }
 
-export const ENHETSNAMN = ['iphone13', 'iphone13-liggande', 'android', 'ipad', 'ipad-liggande', 'ipadpro11', 'dator', 'dator1280', 'dator125', 'dator1366', 'projektor', 'zoom200'];
+export const ENHETSNAMN = ['mobil400', 'iphone13', 'iphone13-liggande', 'android', 'ipad', 'ipad-liggande', 'ipadpro11', 'dator', 'dator1280', 'dator125', 'dator1366', 'projektor', 'zoom200'];

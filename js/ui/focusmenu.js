@@ -113,7 +113,7 @@ export class FocusMenu {
     document.addEventListener('pointerdown', e => {
       if (!menu.hidden && !menu.contains(e.target) && !button.contains(e.target)) this.close();
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { this.close(); button.focus(); } });
+    // Escape stänger menyn centralt (stängregistret i js/main.js, #3495), före lägena Platt vy, Fokus och regionvyn
   }
 
   /** Tömmer sökningen och återställer flik och sortering till standard (#381). */

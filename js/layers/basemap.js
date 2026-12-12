@@ -43,7 +43,7 @@ export function entry({ globe, data, refreshSoon }, load = fetchLand) {
     });
   };
   return {
-    id: 'grundkarta',
+    id: 'grundkarta', noCompare: true, // grundkartan är delad och byts globalt (#3484)
     update(s) {
       wanted = baseSliceAt(rows, s.areaYear ?? s.year, s.domain);
       if (!wanted) {

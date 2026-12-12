@@ -23,9 +23,7 @@ export class ViewMenu {
     this.root.addEventListener('focusout', e => {
       if (this.isOpen && e.relatedTarget && !this.root.contains(e.relatedTarget)) this.set(false);
     });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && this.isOpen) { this.set(false); toggle.focus({ preventScroll: true }); }
-    });
+    // Escape stänger menyn centralt (stängregistret i js/main.js, #3495)
     // När en panel (Lager, Fokus, Hjälp …) stängs går fokus tillbaka till sin knapp. Ligger knappen i den stängda
     // menyn syns den inte, och då får Meny fokus i stället (#530).
     for (const b of menu.querySelectorAll('button')) {
@@ -79,9 +77,7 @@ export class ExtraMenu {
     this.wrap.addEventListener('focusout', e => {
       if (this.isOpen && e.relatedTarget && !this.wrap.contains(e.relatedTarget)) this.set(false);
     });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && this.isOpen) { this.set(false); toggle.focus({ preventScroll: true }); }
-    });
+    // Escape stänger menyn centralt (stängregistret i js/main.js, #3495)
     for (const b of menu.querySelectorAll('button')) {
       const own = b.focus.bind(b); // ViewMenus omdirigering i mobilen ligger under (main.js skapar ViewMenu först)
       b.focus = opts => (!narrow.matches && !this.isOpen ? toggle.focus(opts) : own(opts));

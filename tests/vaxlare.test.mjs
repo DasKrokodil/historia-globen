@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Timeline, HUMAN_SCALES, scaleText, scaleTextFull, segmentAt, MIN_YEAR, MAX_YEAR } from '../js/timeline.js';
+import { Timeline, HUMAN_SCALES, scaleText, segmentAt, MIN_YEAR, MAX_YEAR } from '../js/timeline.js';
 import { scaleEntryYear } from '../js/time-scale.js';
 
 const [PRE, HISTORY] = HUMAN_SCALES;
@@ -81,19 +81,17 @@ test('i en lektion gör en dörr som skulle landa utanför lektionens år ingent
   assert.equal(timeline.year, -3200);
 });
 
-test('knapparnas namn är reglagens egna, med stor bokstav, och samma i skalraden', t => {
+test('knapparnas namn är reglagens egna, med stor bokstav, och skalraden säger inte längre reglagets namn (#3499)', t => {
   const timeline = build(t);
   assert.equal(timeline.scaleName(PRE), 'Före 3000 f.Kr.');
   assert.equal(timeline.scaleName(HISTORY), '3000 f.Kr.–i dag');
-  // skalraden säger i text vilket reglage man är på
-  const here = scaleText(-50000, null, PRE, timeline.scaleName(PRE));
-  assert.match(here, /^Före 3000 f\.Kr\.: en tiondel ≈ /);
-  assert.match(scaleText(1325, null, HISTORY, timeline.scaleName(HISTORY)), /^3000 f\.Kr\.–i dag: en tiondel ≈ /);
-  // vid en skarv står den vanliga raden kvar (reglaget är detsamma, och raden ryms i 400 px)
-  assert.match(scaleText(1325, segmentAt(500), HISTORY, timeline.scaleName(HISTORY)), /^Nu: en tiondel av reglaget /);
-  // utan namn (en enda skala) är texten som förut
-  assert.match(scaleText(1325), /^Här är en tiondel av reglaget cirka /);
-  assert.ok(scaleTextFull(1325, segmentAt(500)));
+  // Skalraden är ingen ständig rad: utan byte inom reglaget säger den inget (reglagets namn står på växlaren och i statusraden)
+  assert.equal(scaleText(-50000, null, PRE), '');
+  assert.equal(scaleText(1325, null, HISTORY), '');
+  // vid en skarv säger den i vardagsord att tiden går långsammare eller snabbare
+  assert.match(scaleText(1325, segmentAt(500), HISTORY), /^Här går tiden långsammare/);
+  assert.match(scaleText(500, segmentAt(1325), HISTORY), /^Här går tiden snabbare/);
+  assert.equal(scaleText(1325), '');
 });
 
 test('en tidslinje med ett enda reglage har inget namn och ingen växlare att fylla', t => {
@@ -105,11 +103,11 @@ test('en tidslinje med ett enda reglage har inget namn och ingen växlare att fy
   assert.equal(one.scaleName(HISTORY), '');
 });
 
-test('nya texter finns på alla fem språken: gruppnamnet, skalraden med reglagets namn och hjälpen nämner knapparna', () => {
+test('nya texter finns på alla fem språken: gruppnamnet, skalmeningarna och hjälpen nämner knapparna', () => {
   for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
     const ui = JSON.parse(readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url), 'utf8'));
     assert.ok(ui['time.switchLabel']?.length > 3, `${lang}: time.switchLabel`);
-    for (const ph of ['{name}', '{n}']) assert.ok(ui['scale.hereIn']?.includes(ph), `${lang}: scale.hereIn saknar ${ph}`);
+    for (const k of ['scale.faster', 'scale.slower']) assert.ok(ui[k]?.length > 20, `${lang}: ${k}`);
     assert.ok(ui['help.s5t'].length > 200, `${lang}: help.s5t`);
   }
   const sv = JSON.parse(readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));

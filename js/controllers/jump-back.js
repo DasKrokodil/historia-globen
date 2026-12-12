@@ -8,7 +8,7 @@ export const JUMP_BACK_MS = 20000;
 export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeout } = {}) {
   const { $, timeline, globe } = app;
   const row = $('jump-back'), text = $('jump-back-text'), button = $('jump-back-button');
-  let previous = null, trigger = null, timer = null, changing = false, held = null;
+  let previous = null, trigger = null, timer = null, changing = false, held = null, onBack = null;
 
   function clear() {
     if (timer != null) cancel(timer);
@@ -18,39 +18,57 @@ export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeo
     }
     row.hidden = true;
     text.textContent = '';
+    button.textContent = ui('jumpBack.back');
     previous = null;
+    onBack = null;
   }
 
-  /** Spara utgångsläget och utför hoppet. Adressen får båda lägena även före nästa 700 ms-tick. */
-  function run(action, source = $('year-jump')) {
+  /**
+   * Raden visas. Med to (året som hoppet gick till) säger raden hela hoppet, "Vi hoppade från 1325 till 763 f.Kr. · Tillbaka till 1325"
+   * (ett tema som flyttar året, #3467); utan to som förut "Från 1325 · Tillbaka". back (valfri) anropas när Tillbaka trycks, före året och kameran
+   * sätts tillbaka, till exempel för att avsluta ett tema vars spann inte rymmer året man kom från.
+   */
+  function show(before, source, { to = null, back = null } = {}) {
+    previous = before;
+    trigger = source;
+    onBack = back;
+    const from = formatYear(before.year);
+    // Slutar året med f.Kr. blir förkortningens punkt också meningens punkt, inte två (som i platsens rad om intervallet)
+    text.textContent = to == null ? ui('jumpBack.from', { year: from }) : ui('jumpBack.fromTo', { from, to: formatYear(to) }).replace(/\.\.$/, '.');
+    button.textContent = to == null ? ui('jumpBack.back') : ui('jumpBack.backTo', { year: from });
+    row.hidden = false;
+    timer = schedule(clear, JUMP_BACK_MS);
+  }
+
+  /**
+   * Spara utgångsläget och utför hoppet. Adressen får båda lägena även före nästa 700 ms-tick. opts.fromTo: raden säger hela hoppet, till året
+   * som hoppet gick till; opts.back: se show().
+   */
+  function run(action, source = $('year-jump'), { fromTo = false, back = null } = {}) {
     clear();
     const before = { year: timeline.year, camera: { ...globe.view } };
     app.address?.flush();
     changing = true;
     try { action(); app.address?.flush(); } finally { changing = false; }
-    previous = before;
-    trigger = source;
-    text.textContent = ui('jumpBack.from', { year: formatYear(before.year) });
-    row.hidden = false;
-    timer = schedule(clear, JUMP_BACK_MS);
+    show(before, source, { to: fromTo ? timeline.year : null, back });
   }
 
-  /** Erbjud vägen tillbaka till ett läge som besökaren lämnade utan att ha begärt det, till exempel när introduktionen har flyttat året (#3404, U-02). */
-  function offer(before, source = $('year-jump')) {
+  /**
+   * Erbjud vägen tillbaka till ett läge som besökaren lämnade utan att ha begärt det, till exempel när introduktionen har flyttat året (#3404, U-02)
+   * eller ett tema har börjat vid sin första händelse (#3467). opts: se show().
+   */
+  function offer(before, source = $('year-jump'), opts = {}) {
     clear();
-    previous = before;
-    trigger = source;
-    text.textContent = ui('jumpBack.from', { year: formatYear(before.year) });
-    row.hidden = false;
-    timer = schedule(clear, JUMP_BACK_MS);
+    show(before, source, opts);
   }
 
   button.addEventListener('click', () => {
     if (!previous) return;
-    const saved = previous;
+    const saved = previous, back = onBack;
     clear();
     changing = true;
     try {
+      back?.(saved);
       timeline.pause();
       timeline.year = saved.year;
       app.refresh();

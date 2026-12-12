@@ -56,7 +56,7 @@ export const REVIEW = {
   'source-checked': { label: ui('review.source-checked'), cls: 'checked' },
   'two-sources':    { label: ui('review.two-sources'),    cls: 'two' },
 };
-// Statusraden säger vad statusen gäller (#196): "Fun facten: källkontrollerad".
+// Statusraden säger vad statusen gäller (#196): "Händelsen: källkontrollerad". På Visste du?-kortet står bara "Källkontrollerad" (#3499, js/ui/funfact.js).
 // subject = Fun facten, Kriget, Riket, Händelsen, Religionen … (den svenska formen är nyckeln; texten på valt
 // språk står i review.subject.<subject>). Förklaringen visas som tooltip (review.subjectHelp.<subject>).
 const SUBJECTS_WITH_HELP = ['Fun facten', 'Kriget', 'Riket', 'Religionen', 'Landet', 'Händelsen'];

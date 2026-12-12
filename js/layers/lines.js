@@ -37,7 +37,8 @@ export function entry({ refresh }) {
   return {
     id: 'routes', name: ui('layer.routes'), group: 'movement', menu: { on: true, note: ui('layer.routesNote') }, layer, z: Z.routes,
     enabled: s => s.focus?.type === 'route' || s.layers.routes,
-    apply: s => { layer.shipStyle = s.on.discovery ? 'ship' : 'dot'; layer.onlyRoute = s.focusRoute?.id ?? null; },
+    // Ett tema som visar bara sina linjer (#3465): f.routeIds är temats linjer och f.linesOnly om de andra ska dämpas
+    apply: s => { layer.shipStyle = s.on.discovery ? 'ship' : 'dot'; layer.onlyRoute = s.focusRoute?.id ?? null; layer.emphasis = s.focus?.linesOnly && s.focus.routeIds?.size ? s.focus.routeIds : null; },
     update: s => layer.update({ year: s.year, fine: s.fine, window: s.window, windowBefore: s.windowBefore, filters: s.filters }),
     coverage: s => ({ year: s.year, span: layer.coverage() }), // vägarna finns från första etappens början till sista slutet (#1960)
     marks: s => layer.marks(s),
@@ -54,6 +55,7 @@ const STEP_DEG = 2;       // längre sträckor än så delas upp längs storcirk
 const HIT_DEG = 1.5;      // klick så här nära en synlig linje (i grader) träffar den
 const FADED = 0.4;        // genomskinlighet för en resa som är slut
 const TRADE = 0.6;        // handelsvägarnas dämpade färg
+const DIM = 0.28;         // en linje utanför betoningen (emphasis, #3465): ungefär en fjärdedel av sin vanliga styrka
 const FLOW_DEG_PER_S = 4; // flödets fart längs etappen, i grader (storcirkel) per sekund medan uppspelningen går
 const FLOW_JITTER = 2.2;  // prickarna sprids så här många bildpunkter (på en 1024-bild) åt sidan, så att flödet blir ett band och inte ett pärlband
 
@@ -214,6 +216,7 @@ export class LinesLayer {
     this.enabled = true;
     this.shipStyle = 'dot'; // 'ship' i upptäcktsvyn (#101)
     this.onlyRoute = null;  // resan i Fokus (#376)
+    this.emphasis = null;   // Set med linje-id:n som ritas i full styrka medan övriga dämpas (#3465), eller null: alla i full styrka
     this.active = []; // [{ route, alpha, legs: [{ leg, pts, dashed }], ships: [[lon, lat, dir], ...] }]
     this.flowOn = false; // flödet (#399) ritas bara när det är påslaget (i dag bara i provläget)
     this.flow = [];      // [{ route, track, count, unit }]: etapperna med prickar i året, från update
@@ -319,7 +322,7 @@ export class LinesLayer {
         // Efter slutet ligger linjen kvar lika länge som händelserna (windowBefore).
         const shown = legs.filter(({ leg }) => now >= leg.from && year <= leg.to + windowBefore)
           .map(({ leg, prep }) => ({ leg, pts: prep.pts, dashed: !!leg.uncertain }));
-        if (shown.length) this.active.push({ route, alpha: TRADE, legs: shown, ships: [], trade: true });
+        if (shown.length) this.active.push({ route, alpha: this._dimmed(route) ? TRADE * DIM : TRADE, legs: shown, ships: [], trade: true, dim: this._dimmed(route) });
         continue;
       }
       const first = legs[0].leg.from, last = Math.max(...legs.map(l => l.leg.to));
@@ -341,11 +344,15 @@ export class LinesLayer {
         moving.push([...p.at, dirOf(p.pts.at(-2) ?? p.at, p.at)]);
       }
       const ended = now >= last;
-      this.active.push({ route, alpha: ended ? FADED : 1, legs: shown, ships: ended ? [] : moving.length ? moving : docked });
+      const dim = this._dimmed(route);
+      this.active.push({ route, alpha: (ended ? FADED : 1) * (dim ? DIM : 1), legs: shown, ships: dim || ended ? [] : moving.length ? moving : docked, dim });
     }
     this._updateFlow(Math.floor(year));
     return this.active;
   }
+
+  /** Dämpas linjen (#3465)? Bara när en betoning är satt och linjen inte ingår i den. */
+  _dimmed(route) { return !!this.emphasis && !this.emphasis.has(route.id); }
 
   /**
    * Flödet i året (#399): för varje väg som syns, de etapper vars flow har en period som året ligger i. Antalet prickar är periodens
@@ -437,7 +444,9 @@ export class LinesLayer {
     const xy = ([lon, lat]) => [(lon + 180) / 360 * W, (90 - lat) / 180 * H];
     ctx.save();
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    for (const { route, alpha, legs, ships, trade } of this.active) {
+    // De dämpade linjerna (#3465) ritas först, så att en linje i full styrka aldrig hamnar under en dämpad
+    const order = this.emphasis ? [...this.active].sort((a, b) => Number(!!b.dim) - Number(!!a.dim)) : this.active;
+    for (const { route, alpha, legs, ships, trade } of order) {
       const col = CAT[route.category]?.color ?? '#f1dfb4';
       for (const { pts, dashed } of legs) {
         const line = unwrap(pts).map(xy);
@@ -474,17 +483,21 @@ export class LinesLayer {
     ctx.restore();
   }
 
-  /** Vägen under en punkt (lon, lat), inom HIT_DEG grader från en synlig linje: { route, leg } eller null. */
+  /**
+   * Vägen under en punkt (lon, lat), inom HIT_DEG grader från en synlig linje: { route, leg } eller null. En dämpad linje (#3465) träffas
+   * bara när ingen linje i full styrka ligger inom träffytan, så att temats egen linje går före en dämpad som ligger bredvid.
+   */
   hitTest(lon, lat, tol = HIT_DEG) {
-    let best = null, bestD = tol;
-    for (const { route, legs } of this.active) {
+    let best = null, bestD = tol, dimBest = null, dimD = tol;
+    for (const { route, legs, dim } of this.active) {
       for (const { leg, pts } of legs) {
         for (let i = 1; i < pts.length; i++) {
           const d = segDist([lon, lat], pts[i - 1], pts[i]);
-          if (d <= bestD) { bestD = d; best = { route, leg }; }
+          if (dim) { if (d <= dimD) { dimD = d; dimBest = { route, leg }; } }
+          else if (d <= bestD) { bestD = d; best = { route, leg }; }
         }
       }
     }
-    return best;
+    return best ?? dimBest;
   }
 }

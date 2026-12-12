@@ -21,7 +21,7 @@ const MARK_WAIT_MS = 5000;
 export function createDetailFocus({ $, doc, esc, defer = queueMicrotask, later = cb => requestAnimationFrame(cb), now = () => performance.now() }) {
   const document_ = () => doc ?? globalThis.document;
   const escape = esc ?? (s => globalThis.CSS?.escape?.(s) ?? s);
-  let cardFocus = null, listFocus = null, markFocus = null, menuPick = false, menuFocus = false;
+  let cardFocus = null, listFocus = null, markFocus = null, menuPick = false, menuFocus = false, pickOpener = null;
   // Sök och följ ligger i menyn Meny i smal skärm och syns inte där: fokus går då till menyknappen i stället för att tappas
   const MENU_BUTTONS = ['btn-focus', 'more-toggle', 'btn-more'];
 
@@ -47,7 +47,7 @@ export function createDetailFocus({ $, doc, esc, defer = queueMicrotask, later =
       // Markören kan ha ritats om (samma händelse som markör eller i en utfälld hög): hitta den på händelsens id
       targets = [...marksOf(mark), $('btn-panel')];
     } else if (viaMenu) {
-      targets = MENU_BUTTONS.map($);
+      targets = [...(typeof viaMenu === 'string' ? [viaMenu] : []), ...MENU_BUTTONS].map($); // knappen som öppnade menyn först (Teman, #3465), annars Sök och följ
     } else if (fallback) {
       targets = [$('btn-panel')];
     } else return true;
@@ -78,7 +78,7 @@ export function createDetailFocus({ $, doc, esc, defer = queueMicrotask, later =
       if (!cardFocus && !listFocus && $('panel').contains(active) && active.dataset?.id) listFocus = active.dataset.id;
       // En numrerad markör i regionvyn (#1713): fokus går till Stäng, och tillbaka till markören när rutan stängs
       if (!cardFocus && !listFocus && !markFocus && active?.dataset?.event && active.closest?.('.region-marks')) markFocus = active.dataset.event;
-      if (menuPick && !cardFocus && !listFocus && !markFocus) menuFocus = true; // valt i Sök och följ (#1696); fokus flyttas inte dit, det gör kortet själv
+      if (menuPick && !cardFocus && !listFocus && !markFocus) menuFocus = pickOpener ?? true; // valt i Sök och följ (#1696); fokus flyttas inte dit, det gör kortet själv
       return !!(cardFocus || listFocus || markFocus);
     },
 
@@ -86,7 +86,7 @@ export function createDetailFocus({ $, doc, esc, defer = queueMicrotask, later =
      * Ett val i menyn Sök och följ pågår (#1696): ett kort som öppnas medan det pågår hör till menyknappen. Anropas med `true` före
      * valet och `false` när startFocus har svarat, så att ett kort som öppnas på annat sätt senare inte får samma öppnare.
      */
-    pickFromMenu(on) { menuPick = !!on; },
+    pickFromMenu(on, opener = null) { menuPick = !!on; pickOpener = on ? opener : null; }, // opener (valfritt): id på knappen som öppnade menyn, när det inte är Sök och följ (Teman, #3465)
 
     /** Rutan har stängts (hidden är redan satt). `active` är elementet som hade fokus när stängningen började. */
     close(active) {

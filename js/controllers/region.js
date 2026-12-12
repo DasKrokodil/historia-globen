@@ -27,7 +27,6 @@ import { regionEligible, regionSize, freeArea, globeRegionEligible, globeFrame, 
 import { GlobeRegion } from '../ui/globe-region.js';
 import { regionItems, startedBy } from '../region-markers.js';
 import { visibleEvents, flatAction } from '../focus/place.js';
-import { OVERLAY_IDS } from '../surfaces.js';
 import { t, loadOrtnamn, pluralUi, loadedPlaces, formatEventTime } from '../model.js';
 import { ui } from '../i18n.js';
 import { say } from '../ui/status.js';
@@ -42,12 +41,12 @@ const LOW_LANDSCAPE = '(max-height: 480px) and (orientation: landscape)';
 export { MIN_FREE };
 /**
  * Zoomknapparna är inte uppe när platskortet ritas, så deras mått räknas inte ur sidan utan ur dessa mått (uppmätta i Playwright
- * 2026-11-16): 44 × 194 px i mobil och 65 × 178 px på dator; de ligger 12 px under kartans överkant och 16 px från sidans kant (på
+ * 2026-11-16, mobilens bredd rättad 2026-12-12 när Affisch fick plats, #3496): 66 × 194 px i mobil och 65 × 178 px på dator; de ligger 12 px under kartans överkant och 16 px från sidans kant (på
  * dator 12 px till vänster om kortet medan det är öppet, css/style.css .flat-zoom). Regionvyns ruta mäts i stället på en osynlig
  * kopia (chipRect), eftersom raderna i den bryts olika efter språk och bredd. Bara knappens text hänger på måtten: beslutet när
  * vyn öppnas mäter de riktiga elementen.
  */
-const ZOOM = { narrow: { w: 44, h: 194 }, wide: { w: 65, h: 178 } };
+const ZOOM = { narrow: { w: 66, h: 194 }, wide: { w: 65, h: 178 } };
 const GUT = 16, ZOOM_TOP = 12, ZOOM_GAP = 12;
 /**
  * Zoomknapparna i en låg liggande yta (#1952), 4 px från kanten: bred layout i två kolumner på 44 px med Affisch över båda
@@ -661,7 +660,7 @@ export function createRegion(app) {
     if (place && marks.active && placeEventsOf(place).map(e => e.id).join() !== marks.content.all.join()) { sync(); decorate(); }
   });
 
-  // Escape lämnar regionvyn, men först det som ligger ovanpå (OVERLAY_IDS och stängregistrets grupper). Lyssnaren ligger på
+  // Escape lämnar regionvyn, men först det som ligger ovanpå (faktarutan och stängregistrets grupper, #3495). Lyssnaren ligger på
   // window i fångstfasen, så den går före dokumentets lyssnare som annars skulle avsluta Fokus och stänga Platt vy i samma tryck
   addEventListener('keydown', e => {
     if (e.key !== 'Escape' || e.defaultPrevented || !isOpen() || (where === 'flat' && flatMap.hidden)) return;
@@ -671,8 +670,9 @@ export function createRegion(app) {
       marks.closeFan();
       return;
     }
-    const open = OVERLAY_IDS.some(id => { const el = $(id); return el && !el.hidden && el.getClientRects().length > 0; }) // inte ett kort som göms i stående mobil (#3345)
-      || ['dialog', 'popover', 'uppdrag', 'besked', 'meny'].some(g => surfaces.anyOpen(g))
+    const detail = $('detail');
+    const open = (!detail.hidden && detail.getClientRects().length > 0) // inte ett kort som göms i stående mobil (#3345)
+      || ['dialog', 'popover', 'uppdrag', 'besked', 'meny', 'sidopanel'].some(g => surfaces.anyOpen(g))
       || $('app').classList.contains('panel-open') || $('tour-card')?.contains(document.activeElement);
     if (open) return;
     e.preventDefault();

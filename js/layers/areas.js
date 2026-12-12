@@ -11,7 +11,7 @@ import { t, isVisibleReview, loadEmpire } from '../model.js';
 import { glyph, flag, drawFlag } from './events.js';
 import { drawMedal, ORIGIN_R } from './religions.js';
 import { softEdge, influenceAt, drawInfluence, traceRing, strokeEdge, covers, areaFirst, areaPattern, splitSmallParts, drawAreaDot } from './area-style.js';
-import { AreaTransition, MAX_JUMP_YEARS } from './area-transition.js';
+import { AreaTransition, AreaViews } from './area-transition.js';
 import { EmpireMarkers } from './empiremarks.js';
 import { Z } from './registry.js';
 import { ZOOM_LEVELS } from '../ui/zoomlevels.js';
@@ -64,7 +64,9 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
       loadEmpire(g).then(ps => { layer.add(ps); refreshSoon(); }).catch(err => { console.error(err); loads.delete(g.id); });
     }
   };
-  let lastYear = 0;
+  // Minnet mellan omritningar (förra året, förra listan, övergången #78) ligger per vy (#3484): vanliga vyn och den andra tiden i
+  // jämförelsen får inte blandas (area-transition.js, AreaViews). Utan jämförelse finns bara vanliga vyn.
+  const views = new AreaViews(layer.transition);
   return {
     id: 'areas', name: ui('layer.areas'), group: 'power', menu: { on: true }, layer, z: Z.areas,
     fade: { own: focus => focus.type === 'empire' },
@@ -83,9 +85,10 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
       layer.modernFlags = s.labels.modernFlags ?? true;
       layer.factsGroup = s.factsGroup ?? null; // rikets faktaruta är öppen (#3076): dess huvudstad visas
       ensure(s.areaYear); // i ett tidsintervall slutåret (#756)
-      // Övergången (#78) är mjuk när tiden spelas upp eller flyttas lite, annars visas nya läget direkt
-      const out = layer.update({ year: s.areaYear, smooth: s.playing || Math.abs(s.areaYear - lastYear) <= MAX_JUMP_YEARS });
-      lastYear = s.areaYear;
+      if (s.areaView) layer.setView(s.areaView); // den andra tiden i jämförelsen (#3484): zoomnivån nu, utan huvudtidens händelser; huvudtiden sätter sin vy i render.js efter sin update
+      const out = views.update(layer, s.view, { year: s.areaYear, playing: s.playing });
+      // layer.transition och layer.active är nu vyns egna tills nästa update: den andra tiden ritas direkt efter sin update (render.js)
+      // och huvudtiden uppdateras sist, så att den ritar och ger animating()
       return out;
     },
     // Rikena finns från det tidigaste rikets början till det senaste slutet i empires/index.json (#1960)
@@ -418,9 +421,8 @@ export class AreasLayer {
   }
 
   /** Returnerar de riken som finns just det här året. */
-  update({ year, smooth = false }) {
+  update({ year, smooth = false, prev = this.active }) { // prev: förra listan i den här vyn (jämförelsen håller en per vy, #3484)
     this.year = year;
-    const prev = this.active;
     this.active = [];
     this.activePoints = [];
     this.activeStates = [];

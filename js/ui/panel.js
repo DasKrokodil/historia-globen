@@ -757,20 +757,27 @@ export class Panel {
     if (this.tabs) this.tabs.hidden = true; // visas igen när listan har världsdelar att välja mellan
     if (this.countNote) this.countNote.hidden = true; // visas när det finns händelser som ligger nära men inte räknas i märket
     if (!eventsOn) {
-      this.count.textContent = '–'; // inte 0: det läses som "här finns inget" (#3404, U-01); aria-label säger att lagret är av
+      // Märket säger "av" i stället för 0 (det läses som "här finns inget", #3404) eller ett streck (det förklarar inget, #3498, beslut D2 a):
+      // en förstagångsbesökare ser utan att öppna panelen att lagret är av. Märket tonas ned (.is-off) så att det inte ser ut som ett antal.
+      this.count.textContent = t(this.copy.badgeOff) || 'av';
+      this.count.classList?.add('is-off');
       this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOff)));
       this.sub.textContent = t(this.copy.eventsOff);
       const help = document.createElement('p');
-      help.className = 'empty-note';
+      help.className = 'empty-note panel-off-help';
       help.textContent = t(this.copy.eventsOffHelp);
+      // Den enda åtgärden i den tomma listan är en tydlig ifylld knapp (#3498). Samtidigt slår inte på Händelser själv: lager ändras bara av besökaren.
       const enable = document.createElement('button');
       enable.type = 'button';
-      enable.className = 'link-btn panel-enable-events';
+      enable.className = 'panel-enable-events';
       enable.textContent = t(this.copy.enableEvents);
-      enable.setAttribute('aria-label', t(this.copy.enableEventsLabel));
+      enable.setAttribute('aria-label', t(this.copy.enableEventsLabel)); // börjar med den synliga texten (WCAG 2.5.3)
       enable.addEventListener('click', () => {
         this.onEnableEvents();
-        this.toggle.focus({ preventScroll: true });
+        // Knappen försvinner när listan ritas om. Fokus till den valda världsdelens flik (eller första raden) i den nya listan, så att
+        // tangentbordet står där listan börjar och inte flyttas till Samtidigt-knappen utanför panelen (#3498, p8a); utan lista blir det knappen.
+        const next = this.tabs?.hidden === false ? this.tabs.querySelector('[role="tab"][aria-selected="true"]') : this.list.querySelector('.event-btn');
+        (next ?? this.toggle).focus({ preventScroll: true });
       });
       this.list.replaceChildren(help, enable);
       return;
@@ -785,6 +792,7 @@ export class Panel {
     const summaryText = summary.replace('{count}', visible.length).replace('{inside}', inside).replace('{near}', near);
     // Märket räknar bara det som pågår (#1320, beslut 2026-11-13): det som bara ligger nära i tid står i raden och listan
     this.count.textContent = String(inside);
+    this.count.classList?.remove('is-off');
     if (this.countNote) this.countNote.hidden = !(near > 0);
     this.toggle.setAttribute('aria-label', this.accessibleName(summaryText));
     // at = "år 1879" eller "den 3 maj 1940" (fokusläget för korta krig, #204); bare = samma tid utan "år"/"den"
@@ -1041,6 +1049,8 @@ export class Panel {
    *   events   händelserna i tidsordning, som knappar som öppnar faktarutan. En händelse före tidslinjens
    *            början (#942) märks, eftersom reglaget inte når dit
    *   sources  källornas id
+   *   scope    valfritt, bara temats kort (#3465): { text, start: { text }, lines: { text, note } | null, onStart, onToggleLines }, raderna
+   *            "Det här ingår", Börja vid första händelsen och växeln för linjerna; setSelectionScope ritar om dem utan att kortet ritas om
    *   banner   valfri rad direkt under namnet, synlig utan att rulla (att ett tidsintervall avslutades när platsen började följas, #1163)
    *   focus    false: kortet tar inte tangentbordsfokus (platsens kort i en turs steg, #1163: fokus ska ligga kvar på Nästa)
    *   ariaLabel kortets namn för skärmläsare; utan namn gäller Om händelsen (platsens kort heter Om platsen, #1464)
@@ -1049,7 +1059,7 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [] }) {
+  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [], scope = null }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
@@ -1115,6 +1125,15 @@ export class Panel {
     const introNotesHtml = placeCard && introNotes ? `<p class="theme-filter-note place-intro-notes"${langAttr(introNotes)}>${esc(t(introNotes))}</p>` : '';
     const mapNoteHtml = mapNote ? `<p class="place-map-note">${esc(mapNote)}</p>` : '';
     const introHtml = `<p class="place-intro">${esc(t(intro))}</p>`;
+    // Temats kort (#3465): vad som ingår, var man börjar och vilka linjer som syns; står före inledningen så att knapparna syns i en halvhög ruta i mobil
+    const scopeHtml = scope ? `<div class="theme-scope" data-theme-scope>
+        <p class="theme-scope-text" data-scope-text>${esc(scope.text)}</p>
+        <div class="theme-scope-actions">
+          <button type="button" class="chip-btn" data-scope-start>${esc(scope.start.text)}</button>
+          <button type="button" class="chip-btn" data-scope-lines${scope.lines ? '' : ' hidden'}>${esc(scope.lines?.text ?? '')}</button>
+        </div>
+        <p class="theme-scope-note" data-scope-note role="status"${scope.lines ? '' : ' hidden'}>${esc(scope.lines?.note ?? '')}</p>
+      </div>` : '';
     // Landets historia i korthet (#2557): fast text om landet, oberoende av året på tidslinjen. Rubriken är en h4 under namnet (h3), källorna står under Om kartan och källor.
     const historyHtml = placeCard && countryCard && historyShown ? `<div class="place-history"><h4 class="place-history-title">${esc(ui('place.history'))}</h4><p class="place-history-text"${langAttr(history)}>${esc(t(history))}</p></div>` : '';
     // Ett land utan händelser (beslut 2026-12-11) har ingen att följa: kortet säger det i stället för inledningen om att följa landet
@@ -1140,7 +1159,7 @@ export class Panel {
       ${placeCard ? `<p class="place-state" data-place-state${state ? '' : ' hidden'}>${esc(state)}</p>` : ''}
       ${countryCard ? '' : mapNoteHtml}
       ${emblemHtml}
-      ${countryCard ? countryIntro : introHtml}${historyHtml}
+      ${scopeHtml}${countryCard ? countryIntro : introHtml}${historyHtml}
       ${body.filter(Boolean).join('\n      ')}</div>
       ${!placeCard && srcs.length ? srcLine(srcs, false) : ''}`;
     this.detail.scrollTop = 0;
@@ -1150,6 +1169,8 @@ export class Panel {
     const glossaryButton = this.detail.querySelector('[data-place-glossary]');
     glossaryButton?.addEventListener('click', () => onGlossary(glossaryButton));
     this.detail.querySelector('[data-selection-action]')?.addEventListener('click', () => action.run());
+    this.detail.querySelector('[data-scope-start]')?.addEventListener('click', () => scope.onStart());
+    this.detail.querySelector('[data-scope-lines]')?.addEventListener('click', () => scope.onToggleLines());
     const placeEvents = this.detail.querySelector('.place-event-list');
     placeEvents?.addEventListener('toggle', () => {
       placeEvents.querySelector('summary').setAttribute('aria-expanded', String(placeEvents.open));
@@ -1160,6 +1181,18 @@ export class Panel {
     // Platskortet tar fokus på rubriken (#1260): skärmläsaren läser namnet, och Tab går vidare till Stäng och knapparna.
     // Övriga kort har fokus på Stäng som förut (#246)
     if (focus) (placeCard ? this.detail.querySelector('h3') : this.detail.querySelector('[data-close]')).focus({ preventScroll: true });
+  }
+
+  /** Raderna "Det här ingår" i temakortet (#3465) ritas om efter ett val (växeln för linjerna eller lagret), utan att kortet ritas om och utan att fokus flyttas. */
+  setSelectionScope({ text, start, lines }) {
+    const box = this.detail.querySelector('[data-theme-scope]');
+    if (!box) return;
+    const set = (sel, value) => { const el = box.querySelector(sel); if (el && el.textContent !== value) el.textContent = value; };
+    set('[data-scope-text]', text);
+    set('[data-scope-start]', start.text);
+    const button = box.querySelector('[data-scope-lines]'), note = box.querySelector('[data-scope-note]');
+    button.hidden = note.hidden = !lines;
+    if (lines) { set('[data-scope-lines]', lines.text); set('[data-scope-note]', lines.note); }
   }
 
   /**
