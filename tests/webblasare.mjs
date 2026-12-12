@@ -20012,11 +20012,12 @@ async function run(browser, vp) {
           };
         });
         const delar = [];
-        // (c) Textstorleken i vila (skalraden syns inte): minst 12 px med pekning, oförändrat 11 px med mus på dator
+        // (c) Textstorleken i vila (skalraden syns inte): minst 12 px, med pekning och med mus. Golvet på 12 px gäller sedan #3408 (UX-genomgången, beslut 2026-12-11)
+        // också på dator; förut var texten 11 px med mus.
         const vila = await form();
-        const vantad = pek ? 12 : 11;
+        const vantad = 12;
         const storlekar = [vila.font, vila.summaryFont, ...vila.itemFonts].map(parseFloat);
-        if (pek ? storlekar.some(f => f < vantad) : storlekar.some(f => f !== vantad)) throw new Error(`teckenförklaringens text är ${[...new Set(storlekar)].join(', ')} px, ska vara ${pek ? 'minst' : 'oförändrat'} ${vantad} px ${pek ? 'med pekning' : 'med mus'}`);
+        if (storlekar.some(f => f < vantad)) throw new Error(`teckenförklaringens text är ${[...new Set(storlekar)].join(', ')} px, ska vara minst ${vantad} px ${pek ? 'med pekning' : 'med mus'}`);
         delar.push(`text ${[...new Set(storlekar)].join('/')} px ${pek ? 'med pekning' : 'med mus'}`);
         // (a) Tab från reglaget. Skalraden visas efter ett byte över en skarv (#3499; Home går över alla) och döljer då teckenförklaringen för ögat men inte för tangentbordet.
         await tp.focus('#track');
