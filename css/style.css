@@ -4087,6 +4087,9 @@ span.theme-event:hover { background: none; outline: none; }
    bokstavsavståndet mindre). Kortet rullar inuti som förut. */
 @media (min-width: 761px) and (max-width: 1100px) and (max-height: 480px) and (orientation: landscape) and (pointer: coarse) {
   .top-actions { top: calc(env(safe-area-inset-top, 0px) + 4px); row-gap: 2px; }
+  /* Andra raden (Samtidigt, Teman, Sök och följ, Turer, Lager, Mer) fyller de 584 px som finns på engelska med några pixlars marginal: med lite bredare
+     bokstäver föll Mer ned på en tredje rad och menyn täckte kortet (#2272). Två pixlar mindre fyllnad per sida ger 20–24 px marginal. */
+  .top-actions .chip-btn { padding-left: 10px; padding-right: 10px; }
   .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing) .masthead { top: calc(env(safe-area-inset-top, 0px) + 4px + var(--tablet-actions-height, 98px) + 2px); }
   .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing) .masthead .segment-note { margin-top: 2px; }
   .app:not(.lesson):not(.touring):not(.focusing) .detail-card { bottom: 160px; } /* stegknapparna är 12 px högre */
