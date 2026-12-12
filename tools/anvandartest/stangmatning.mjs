@@ -103,32 +103,35 @@ const RECEPT = {
   'religion-pop': { fokusKrav: false, rot: '#religion-pop', oppnare: null, oppna: (p) => hook(p, (h) => h.relLegend.showPop({ religion: { id: 'prov', name: { sv: 'Prov' }, color: '#888' }, snapshot: {}, polities: [], loading: true }, innerWidth / 2, innerHeight / 2)) },
   'route-pop': { fokusKrav: false, rot: '#route-pop', oppnare: null, oppna: (p) => hook(p, (h) => h.showLine('atlantkabeln-1858-linje')) },
   'link-notice': { markeras: false, fokusKrav: false, rot: '#link-notice', oppnare: '#btn-share', oppna: (p) => klick(p, '#btn-share') },
-};
-// Ytor utanför registret (kort, band): mäts på samma sätt men räknas som grupp "utanför registret". oppna=null: öppna vid start.
-const UTANFOR = {
-  funfact: { markeras: false, fokusKrav: false, rot: '#funfact', oppnare: '#ff-tab', oppna: async (p) => {
-    if (!(await p.isVisible('#funfact')) && await p.isVisible('#ff-tab')) await tryck(p, '#ff-tab'); // dator: kortet är hopfällt till en flik
-    else if ((await p.getAttribute('#ff-handle', 'aria-expanded').catch(() => null)) === 'false') await tryck(p, '#ff-handle'); // mobil: halvöppet ark med ett handtag
-    await p.waitForTimeout(500);
-  } },
-  handelsekort: { markeras: false, fokusKrav: false, rot: '#detail', oppnare: null, oppna: async (p) => {
+  // Händelsekortet står i registret (gruppen kort) sedan stängregeln del 3 (#3522); förut mättes det som "handelsekort" utanför registret
+  'event-card': { markeras: false, fokusKrav: false, rot: '#detail', oppnare: null, oppna: async (p) => {
     if (!(await p.isVisible('#panel.open'))) await tryck(p, '#btn-panel');
     await p.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: 6000 });
     await p.evaluate(() => { const b = [...document.querySelectorAll('#event-list .event-btn')].find((e) => e.getClientRects().length) || document.querySelector('#event-list .event-btn'); b.click(); });
     await p.waitForSelector('#detail:not([hidden]):not(.detail-place)', { timeout: 4000 });
+  } },
+};
+// Ytor utanför registret (kort, band): mäts på samma sätt men räknas som grupp "utanför registret". oppna=null: öppna vid start.
+// escUndantag: Escape stänger med flit inte ytan (beslut, stängregeln del 3, #3522); raden visas som "nej (undantag)" och räknas inte som fel.
+// Visste du?-kortets rot är kortet i halvt eller helt läge: mobilens stängda läge (en rad med handtaget) räknas som stängt, som datorns flik.
+const UTANFOR = {
+  funfact: { markeras: false, fokusKrav: false, escUndantag: 'stängregeln del 3', rot: '#funfact:not(.ff-s-closed)', oppnare: '#ff-tab', oppna: async (p) => {
+    if (!(await p.isVisible('#funfact')) && await p.isVisible('#ff-tab')) await tryck(p, '#ff-tab'); // dator: kortet är hopfällt till en flik
+    else if ((await p.getAttribute('#ff-handle', 'aria-expanded').catch(() => null)) === 'false') await tryck(p, '#ff-handle'); // mobil: halvöppet ark med ett handtag
+    await p.waitForTimeout(500);
   } },
   'tur-kort': { markeras: false, fokusKrav: false, rot: '#tour-card', oppnare: '#btn-tour', oppna: async (p) => {
     await klick(p, '#btn-tour');
     await p.evaluate(() => { const k = [...document.querySelectorAll('#tour-menu button')].find((b) => b.getClientRects().length && !b.classList.contains('menu-x')); k.click(); });
     await p.waitForSelector('#tour-card:not([hidden])', { timeout: 5000 });
   } },
-  foljband: { markeras: false, fokusKrav: false, rot: '#focus-bar', oppnare: '#btn-focus', oppna: async (p) => { await hook(p, (h) => h.app.focusMenu.onPick('place:sverige')); await p.waitForSelector('#focus-bar:not([hidden])', { timeout: 4000 }); } },
+  foljband: { markeras: false, fokusKrav: false, escUndantag: 'stängregeln del 3', rot: '#focus-bar', oppnare: '#btn-focus', oppna: async (p) => { await hook(p, (h) => h.app.focusMenu.onPick('place:sverige')); await p.waitForSelector('#focus-bar:not([hidden])', { timeout: 4000 }); } },
 };
 // Lägen som bara läses för namnlistan: id → hur läget nås.
 const NAMNLAGEN = { 'platt-karta': (p) => klick(p, '#btn-flat'), upptäcktsresor: (p) => klick(p, '#btn-discovery') };
 // Pardörrar: A öppnas, sedan B utan att A stängs. Visar vad som ligger över vad och hur många som är öppna samtidigt. Namn ur RECEPT eller UTANFOR.
 const PAR = [['panel', 'layers'], ['layers', 'focus'], ['focus', 'panel'], ['panel', 'help'], ['help', 'layers'], ['layers', 'help'], ['help', 'sources'], ['settings', 'help'], ['lang', 'layers'], ['themes', 'layers'], ['tours', 'panel'], ['panel', 'place-card'],
-  ['handelsekort', 'help'], ['handelsekort', 'layers'], ['handelsekort', 'focus'], ['tur-kort', 'help'], ['tur-kort', 'layers'], ['foljband', 'help'], ['funfact', 'help'], ['funfact', 'layers']];
+  ['event-card', 'help'], ['event-card', 'layers'], ['event-card', 'focus'], ['tur-kort', 'help'], ['tur-kort', 'layers'], ['foljband', 'help'], ['funfact', 'help'], ['funfact', 'layers']];
 
 // ---------- Mätning ----------
 const { chromium } = require('playwright');
@@ -185,7 +188,7 @@ async function rensa(page, dialog) {
 
 /** Mäter ytan `id` med receptet `r`. `oppetFn` säger om ytan är öppen (registret eller synlighet). */
 async function mataYta(page, id, r, grupp, pekenhet, enhetNamn, registrerad) {
-  const rad = { id, grupp, nadd: false };
+  const rad = { id, grupp, nadd: false, escUndantag: r.escUndantag ?? null };
   const oppen = registrerad
     ? { vanta: (ms) => vantaOppen(page, id, ms), stangd: (ms) => vantaStangd(page, id, ms), ar: () => registerOppen(page, id) }
     : { vanta: (ms) => page.waitForFunction((s) => { const e = document.querySelector(s); return e && !e.hidden && window.__sm.synlig(e); }, r.rot, { timeout: ms }),
@@ -264,7 +267,11 @@ async function mataYta(page, id, r, grupp, pekenhet, enhetNamn, registrerad) {
       const kand = [];
       for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) kand.push([(i + 0.5) / 12, (j + 0.5) / 12]);
       kand.sort((a, b) => Math.hypot(a[0] - 0.5, a[1] - 0.5) - Math.hypot(b[0] - 0.5, b[1] - 0.5));
-      for (const [fx, fy] of kand) { const x = Math.round(innerWidth * fx), y = Math.round(innerHeight * fy); const el = document.elementFromPoint(x, y); if (el && el.tagName === 'CANVAS' && !(rot && rot.contains(el))) return [x, y]; }
+      // En punkt på en linje räknas inte som tom (#3522): ett tryck på en linje öppnar linjens ruta med flit. Linjens ruta på mobil "stängde inte"
+      // förut för att punkten närmast mitten låg på Atlantkabeln, som rutan just visade, och trycket öppnade den igen.
+      const h = window.__stangmatning?.app;
+      const paLinje = (x, y) => { try { const ll = h?.globe && !h.globe.canvas?.hidden ? h.globe.pickLatLon(x, y) : null; return !!(ll && h.routeView?.hitAt(ll, 'touch')); } catch { return false; } };
+      for (const [fx, fy] of kand) { const x = Math.round(innerWidth * fx), y = Math.round(innerHeight * fy); const el = document.elementFromPoint(x, y); if (el && el.tagName === 'CANVAS' && !(rot && rot.contains(el)) && !paLinje(x, y)) return [x, y]; }
       return null;
     }, r.rot);
     if (punkt) {

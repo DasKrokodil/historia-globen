@@ -33,17 +33,39 @@ export function installera() {
     const tackt = top && top !== el && !el.contains(top) && !top.contains(el) ? sm.beskriv(top) : null;
     return { inne: true, tackt };
   };
-  /** Är elementets mitt utanför en rullningsyta det ligger i (en rad längre ned i ett rullande kort)? Då är det inte täckt, bara inte framrullat. */
+  /**
+   * Är elementets mitt utanför en rullningsyta det ligger i (en rad längre ned i ett rullande kort), eller under en fastklistrad rad
+   * (position: sticky) i samma rullningsyta (#3522: turkortets Läs om händelsen under raden med Nästa)? Då är det inte täckt, bara inte framrullat.
+   */
   sm.klippt = (el) => {
     const b = el.getBoundingClientRect();
     const mx = b.left + b.width / 2, my = b.top + b.height / 2;
+    let rull = null;
     for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
       const o = cs(a);
       if (o.overflowX === 'visible' && o.overflowY === 'visible') continue;
+      rull ??= a;
       const q = a.getBoundingClientRect();
       if (mx < q.left || mx > q.right || my < q.top || my > q.bottom) return true;
     }
+    if (rull && rull.scrollHeight > rull.clientHeight + 1 && mx >= 0 && my >= 0 && mx < innerWidth && my < innerHeight) {
+      const top = document.elementFromPoint(mx, my);
+      if (top && top !== el && !el.contains(top) && rull.contains(top)) {
+        for (let a = top; a && a !== rull; a = a.parentElement) if (cs(a).position === 'sticky') return true;
+      }
+    }
     return false;
+  };
+  /**
+   * Träffytan kring elementets mitt (#3522): hur långt åt varje håll elementFromPoint ger elementet. En osynlig ::after-yta räknas (den träffar
+   * elementet), och det som ligger över räknas bort. Förut mättes bara elementets egen ruta, så att 36 px breda Stäng med 44 px ::after föll.
+   */
+  sm.traffyta = (el) => {
+    const b = el.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+    const hit = (x, y) => { const t = document.elementFromPoint(x, y); return !!t && (t === el || el.contains(t)); };
+    if (!hit(cx, cy)) return null;
+    const ext = (dx, dy) => { let n = 0; for (let k = 1; k <= 60; k++) { if (!hit(cx + dx * k, cy + dy * k)) break; n = k; } return n; };
+    return { w: ext(-1, 0) + ext(1, 0) + 1, h: ext(0, -1) + ext(0, 1) + 1 };
   };
   const KRYSS = /^(×|✕|✖|x)$/i;
   const STANG = /(^|\s)(stäng|close|avsluta|klar|dölj|tillbaka|lämna turen|lämna lektionen|fermer|schließen|cerrar)(\s|$)/i;
@@ -72,7 +94,8 @@ export function installera() {
     if (!el) return { typ: 'saknas' };
     const b = el.getBoundingClientRect();
     const t = sm.tackning(el);
-    return { typ, namn: sm.namn(el), element: sm.beskriv(el), w: b.width, h: b.height, synlig: sm.synlig(el), inne: t.inne, tackt: t.tackt };
+    const tr = t.inne && !t.tackt ? sm.traffyta(el) : null; // träffytan (::after räknas) när mitten är fri, annars elementets ruta
+    return { typ, namn: sm.namn(el), element: sm.beskriv(el), w: tr ? tr.w : b.width, h: tr ? tr.h : b.height, rutaW: b.width, rutaH: b.height, synlig: sm.synlig(el), inne: t.inne, tackt: t.tackt };
   };
   /** Ytans första kontroll som inte är stängsättet: ligger något över den? */
   sm.primar = (rotSel) => {
@@ -100,7 +123,9 @@ export function installera() {
     return { plats: 'annat', beskrivning: besk };
   };
   /** Ytor som ligger utanför stängregistret men syns som kort, band eller rutor. */
-  const OVRIGA = { funfact: '#funfact', handelsekort: '#detail:not(.detail-place)', 'tur-kort': '#tour-card', 'foljband': '#focus-bar', lektionsband: '#lesson-band', 'paus-ruta': '#pause-note', 'religionsforklaring': '#religion-legend', 'rikesforklaring': '#empire-legend' };
+  // Händelsekortet står i registret sedan #3522 (event-card) och räknas där. Visste du?-kortets stängda läge i mobil (en rad med handtaget, ff-s-closed)
+  // räknas inte som öppet, som datorns hopfällda flik (täthetsmätningen #3502 och stängregeln del 3).
+  const OVRIGA = { funfact: '#funfact:not(.ff-s-closed)', 'tur-kort': '#tour-card', 'foljband': '#focus-bar', lektionsband: '#lesson-band', 'paus-ruta': '#pause-note', 'religionsforklaring': '#religion-legend', 'rikesforklaring': '#empire-legend' };
   sm.ovrigaSynliga = () => Object.entries(OVRIGA).filter(([, sel]) => { const el = document.querySelector(sel); return el && !el.hidden && sm.synlig(el); }).map(([id]) => id);
   sm.OVRIGA = OVRIGA;
   /** Alla synliga knappar, länkar och fält i `rot` (eller hela sidan) med råuppgifter om namnet, för tolkningen i Node. */

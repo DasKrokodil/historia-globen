@@ -11,7 +11,7 @@ import { tourProblems, LOW_WINDOW } from '../tour-format.js';
 import { teacherLink } from './print-sheet.js';
 import { ui } from '../i18n.js';
 import { takeawaysHtml } from './panel.js';
-import { fitAboveTimebar } from './timebar-room.js';
+import { fitAboveTimebar, fitAboveTourExit } from './timebar-room.js';
 
 /** Längsta tid (sekunder) som uppspelningen får ta mellan två steg; längre avstånd blir ett hopp. */
 const PLAY_SECONDS = 4;
@@ -235,6 +235,7 @@ export class TourPlayer {
     for (const d of this.list.querySelectorAll('details.tour-row[open]')) d.open = false; // menyn börjar alltid hopfälld (#1573)
     this.menu.hidden = false;
     fitAboveTimebar(this.menu); // slutar ovanför tidsreglaget och rullar internt (#3418)
+    fitAboveTourExit(this.menu); // och under en tur i smal skärm ovanför turkortets Lämna turen (#3522)
     this.button.setAttribute('aria-expanded', 'true');
     this.onOpen?.();
     this.menu.querySelector('.tour-pick')?.focus({ preventScroll: true });
@@ -503,6 +504,10 @@ export class TourPlayer {
     // Lämna turen) kan sticka upp en bit i kortets nederkant; tonen lyfts då precis över den (--tour-mer-lyft), så att den aldrig
     // ligger över en knapp. När kortet är nedrullat (foten helt i bild) tas tonen bort.
     const bar = document.getElementById('tour-bar');
+    // Den fastklistrade raden (Föregående, Nästa, Lämna turen och Fortsätt läsa ovanför) ligger över texten när kortet rullar. Kortets
+    // scroll-padding är radens höjd (--tour-bar-h), så att fokus (Tab) och scrollIntoView lägger Läs om händelsen och Källor ovanför raden
+    // i stället för under den (#3522). I låg skärm rullar raden med texten och behövs inte.
+    if (bar) c.style.setProperty('--tour-bar-h', `${this.lowWindow.matches ? 0 : Math.ceil(bar.offsetHeight + (show ? more.offsetHeight : 0))}px`);
     const below = this.lowWindow.matches && !!this.tour && !c.hidden && !!bar && c.scrollHeight - c.clientHeight - c.scrollTop > 16;
     if (below) {
       const visibleBottom = c.getBoundingClientRect().top + c.clientTop + c.clientHeight;

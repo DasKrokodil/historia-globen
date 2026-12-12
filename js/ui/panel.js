@@ -1259,7 +1259,7 @@ export class Panel {
     this.detail.scrollTop = 0;
     const close = this.detail.querySelector('[data-close]');
     close.addEventListener('click', () => this.onSelect(null));
-    this.detail.querySelector('.empire-about-sources').addEventListener('click', () => this.onAboutSources());
+    this.detail.querySelector('.empire-about-sources').addEventListener('click', e => this.onAboutSources(e.currentTarget));
     if (hadFocus || focus) close.focus({ preventScroll: true });
   }
 
@@ -1397,7 +1397,7 @@ export class Panel {
     if (!btn || !box) return;
     const set = open => { box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
     btn.addEventListener('click', () => set(box.hidden));
-    box.querySelector('[data-review-sources]').addEventListener('click', () => { set(false); this.onSources(); });
+    box.querySelector('[data-review-sources]').addEventListener('click', () => { set(false); this.onSources(btn); }); // (i) är knappen som öppnade Källor (#3522)
     this.detail.querySelector('.detail-actions').addEventListener('keydown', ev => {
       if (ev.key !== 'Escape' || box.hidden) return;
       ev.preventDefault(); ev.stopPropagation();

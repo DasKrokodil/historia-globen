@@ -46,6 +46,14 @@ test('Escape, kryss, tryck utanför och fokus', () => {
   assert.deepEqual(tolkaYta(m, { pekenhet: false }), ['kryss-stanger-inte', 'esc-stanger-inte', 'utanfor-avviker', 'fokus-oppning', 'fokus-stangning', 'oppnare-ej-markerad']);
 });
 
+test('Escape som inte stänger ett beslutat undantag (escUndantag) ger inget problem, men andra koder står kvar (#3522)', () => {
+  const m = bra();
+  m.escape = { stanger: false }; m.escUndantag = 'stängregeln del 3';
+  assert.deepEqual(tolkaYta(m, { pekenhet: true }), []);
+  m.stangsatt = { typ: 'knapp', w: 40, h: 34, synlig: true, inne: true, tackt: null };
+  assert.deepEqual(tolkaYta(m, { pekenhet: true }), ['stangsatt-litet']);
+});
+
 test('Ej mätt (null) och ej förväntat (null) ger inget problem', () => {
   const m = bra();
   m.escape = { stanger: true, fokusTillbaka: null }; m.kryssKlick = null;
@@ -78,7 +86,8 @@ test('Förväntat beteende vid tryck utanför per grupp', () => {
   assert.equal(forvantanUtanfor('meny', 'layers'), true);
   assert.equal(forvantanUtanfor('popover', 'jump'), true);
   assert.equal(forvantanUtanfor('sidopanel', 'panel'), false);
-  assert.equal(forvantanUtanfor('kort', 'place-card'), false);
+  assert.equal(forvantanUtanfor('kort', 'place-card'), true); // uttalat undantag (#3522): trycket på tom karta avmarkerar platsen
+  assert.equal(forvantanUtanfor('kort', 'event-card'), true);
   assert.equal(forvantanUtanfor('dialog', 'help'), null);
 });
 

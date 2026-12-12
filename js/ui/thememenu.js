@@ -3,7 +3,7 @@
 // tydligare ingång, ingen ny sorts urval. Raderna kommer från samma post som fliken Teman i Sök och följ (menu() ger key, label och sub).
 // Menyn är en av menyerna i gruppen meny (js/surfaces.js): en öppnad meny stänger de andra, Escape och ett tryck utanför stänger den.
 import { ui } from '../i18n.js';
-import { fitAboveTimebar } from './timebar-room.js';
+import { fitAboveTimebar, fitAboveTourExit } from './timebar-room.js';
 
 const LOW_MENU = 280; // px under knapparna: mindre än så räcker inte till rubriken och en rad, och menyn läggs över knapparna (som i Sök och följ, #1951)
 
@@ -53,7 +53,7 @@ export class ThemeMenu {
     this.menu.style.maxHeight = `calc(100dvh - ${top + 16}px)`;
     this.menu.scrollTop = 0;
     this.menu.hidden = false;
-    if (!low) fitAboveTimebar(this.menu); // slutar ovanför tidsreglaget och rullar internt (#3418)
+    if (!low) { fitAboveTimebar(this.menu); fitAboveTourExit(this.menu); } // slutar ovanför tidsreglaget och rullar internt (#3418), under en tur ovanför Lämna turen (#3522)
     this.button.setAttribute('aria-expanded', 'true');
     this.onOpen();
     // Första raden får fokus, så att tangentbordet går rakt in i listan; med pekskärm menyn själv, som i Sök och följ
