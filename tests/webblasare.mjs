@@ -4257,6 +4257,155 @@ async function run(browser, vp) {
     }
   });
 
+  // #3463 (del av #3460, etapp 1): händelsens kort och linjens ruta länkar till varandra via route.event, den valda linjen visar sitt namn
+  // vid mitten på globen och i Platt vy, rutan slutar ovanför fokusraden (och täcker aldrig namnet), och i smal skärm riktas kameran mot
+  // linjens mitt. Temat Himlen år 1919: händelsen eddingtons-formorkelse-pa-principe och linjen solformorkelsen-1919-mittlinje.
+  await check('händelse och linje länkar till varandra: Visa linjen på kartan, linjens namn och rutan ovanför fokusraden (#3463)', async () => {
+    const EVENT = 'eddingtons-formorkelse-pa-principe', LINE = 'solformorkelsen-1919-mittlinje';
+    const routeFiles = JSON.parse(fs.readFileSync(new URL('../data/routes/himlen.json', import.meta.url), 'utf8')).routes;
+    // Alla händelser som har en linje (route.event), så att kontrollen kan välja en annan händelse i listan som saknar den
+    const LINKED = JSON.parse(fs.readFileSync(new URL('../data/routes/index.json', import.meta.url), 'utf8')).files
+      .flatMap(f => JSON.parse(fs.readFileSync(new URL(`../${f.includes('/') ? f : `data/routes/${f}`}`, import.meta.url), 'utf8')).routes.map(r => r.event)).filter(Boolean);
+    const line = routeFiles.find(r => r.id === LINE);
+    if (!line || line.event !== EVENT) throw new Error(`datan har ändrats: ${LINE} ska höra till ${EVENT}; uppdatera kontrollen`);
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=3463#y=1919&f=theme:himlen`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForFunction(id => document.querySelector(`#event-list [data-id="${id}"]`), EVENT, { timeout: T.step });
+      const openEvent = async id => {
+        await lp.waitForFunction(id => document.querySelector(`#event-list [data-id="${id}"]`), id, { timeout: T.step });
+        await lp.evaluate(id => document.querySelector(`#event-list [data-id="${id}"]`).click(), id);
+        await lp.waitForFunction(id => document.getElementById('detail').dataset.eventId === id && !document.getElementById('detail').hidden, id, { timeout: T.step });
+      };
+      const box = sel => lp.evaluate(sel => { const e = document.querySelector(sel); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; }, sel);
+      const apart = (a, b) => a.r <= b.l + 1 || b.r <= a.l + 1 || a.b <= b.t + 1 || b.b <= a.t + 1;
+      const narrow = vp.width <= 760;
+      const lineTitle = line.title.sv;
+
+      const checkView = async (name) => {
+        // 1. Händelsen har knappen; en händelse utan linje har den inte
+        // (listan ritas om när kort laddas: val och klick sker i samma anrop)
+        const noLine = await lp.evaluate(linked => {
+          const b = [...document.querySelectorAll('#event-list .event-btn[data-id]')].find(x => !linked.includes(x.dataset.id));
+          b?.click();
+          return b?.dataset.id ?? null;
+        }, LINKED);
+        if (!noLine) throw new Error(`${name}: listan har ingen händelse utan linje att jämföra med`);
+        await lp.waitForFunction(id => document.getElementById('detail').dataset.eventId === id && !document.getElementById('detail').hidden, noLine, { timeout: T.step });
+        if (await lp.locator('#detail [data-show-route]').count()) throw new Error(`${name}: en händelse utan linje har knappen Visa linjen på kartan`);
+        await openEvent(EVENT);
+        const btn = lp.locator('#detail [data-show-route]');
+        if (await btn.count() !== 1) throw new Error(`${name}: Eddingtons kort saknar knappen Visa linjen på kartan`);
+        const text = (await btn.textContent()).trim();
+        if (text !== 'Visa linjen på kartan') throw new Error(`${name}: knappens text är "${text}"`);
+        if (!(await btn.getAttribute('aria-label')).includes(lineTitle)) throw new Error(`${name}: knappens namn nämner inte linjen`);
+        // 2. Knappen öppnar linjens ruta, med namnet vid linjens mitt, ovanför fokusraden och utan att täcka namnet
+        await btn.click();
+        await lp.waitForSelector('#route-pop', { state: 'visible', timeout: T.step });
+        await lp.waitForFunction(() => { const l = document.querySelector('.route-label:not([hidden])'); return l && l.getBoundingClientRect().width > 0; }, null, { timeout: T.step });
+        await lp.waitForTimeout(400); // kameran landar
+        const pop = await box('#route-pop'), label = await box('.route-label:not([hidden])'), focus = await box('#focus-bar');
+        const title = (await lp.textContent('#route-pop .rp-head strong')).trim();
+        if (title !== lineTitle) throw new Error(`${name}: rutan visar "${title}", väntade "${lineTitle}"`);
+        const labelText = (await lp.textContent('.route-label:not([hidden])')).trim();
+        if (labelText !== lineTitle) throw new Error(`${name}: namnet på kartan är "${labelText}"`);
+        if (await lp.locator('.route-label:not([hidden])').getAttribute('aria-hidden') !== 'true') throw new Error(`${name}: namnet på kartan är inte aria-hidden (rutan har namnet för skärmläsare)`);
+        if (label.l < 0 || label.r > vp.width || label.t < 0 || label.b > vp.height) throw new Error(`${name}: namnet ligger utanför fönstret ${JSON.stringify(label)}`);
+        if (!apart(label, pop)) throw new Error(`${name}: rutan täcker linjens namn (${JSON.stringify({ label, pop })})`);
+        if (focus && !apart(pop, focus)) throw new Error(`${name}: rutan ligger över eller under fokusraden (${JSON.stringify({ pop, focus })})`);
+        if (narrow && !(label.b <= pop.t)) throw new Error(`${name}: kameran är inte riktad mot linjens mitt så att kortet lämnar den fri (namnet ${Math.round(label.b)}, kortet från ${Math.round(pop.t)})`);
+        if (await lp.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) throw new Error(`${name}: horisontell scroll`);
+        // 3. Ett klick vid linjens mitt väljer samma linje igen (närmaste linje i skärmpixlar)
+        await lp.keyboard.press('Escape');
+        await lp.waitForSelector('#route-pop', { state: 'hidden', timeout: T.step });
+        if (await lp.locator('.route-label:not([hidden])').count()) throw new Error(`${name}: namnet står kvar när rutan har stängts`);
+        await lp.evaluate(() => document.getElementById('detail').querySelector('[data-close]')?.click());
+        await lp.waitForTimeout(300);
+        return label;
+      };
+
+      const globe = await checkView('Glob');
+      // 3. Dator: ett klick vid linjens mitt väljer linjen (närmaste linje i skärmpixlar; namnet ligger 10 px ovanför punkten), och musen över
+      // linjen visar namnet. Smal skärm provas inte med klick här: händelsens egen etikett ligger precis över linjens mitt och tar trycket.
+      await lp.evaluate(() => document.getElementById('detail').querySelector('[data-close]')?.click());
+      await openEvent(EVENT);
+      await lp.click('#detail [data-show-route]');
+      await lp.waitForSelector('#route-pop', { state: 'visible', timeout: T.step });
+      await lp.waitForTimeout(400);
+      const at = await box('.route-label:not([hidden])');
+      if (!narrow) {
+        const point = { x: (at.l + at.r) / 2, y: at.b + 10 };
+        await lp.keyboard.press('Escape');
+        await lp.waitForSelector('#route-pop', { state: 'hidden', timeout: T.step });
+        await lp.evaluate(() => document.getElementById('detail').querySelector('[data-close]')?.click());
+        await lp.mouse.move(point.x - 40, point.y - 40);
+        await lp.mouse.move(point.x, point.y);
+        await lp.waitForSelector('.route-label:not([hidden])', { timeout: T.step });
+        if ((await lp.textContent('.route-label:not([hidden])')).trim() !== lineTitle) throw new Error('musen över linjen visar fel namn');
+        await lp.mouse.move(point.x + 200, point.y + 200);
+        await lp.waitForFunction(() => !document.querySelector('.route-label:not([hidden])'), null, { timeout: T.step }).catch(() => { throw new Error('namnet står kvar när musen lämnat linjen'); });
+        await lp.mouse.click(point.x, point.y);
+        await lp.waitForSelector('#route-pop', { state: 'visible', timeout: T.step });
+        const clicked = (await lp.textContent('#route-pop .rp-head strong')).trim();
+        if (clicked !== lineTitle) throw new Error(`ett klick på linjens mitt öppnade "${clicked}"`);
+      }
+      // 4. Läs mer om händelsen: rutan stängs och händelsens kort öppnas
+      const more = lp.locator('#route-pop .rp-more');
+      if (await more.count() !== 1) throw new Error('linjens ruta saknar länken till händelsen');
+      await more.click();
+      await lp.waitForSelector('#route-pop', { state: 'hidden', timeout: T.step });
+      await lp.waitForFunction(id => document.getElementById('detail').dataset.eventId === id && !document.getElementById('detail').hidden, EVENT, { timeout: T.step });
+      if (await lp.locator('.route-label:not([hidden])').count()) throw new Error('namnet står kvar när rutan har bytts mot händelsens kort');
+      // 5. Samma sak i Platt vy
+      await lp.evaluate(() => document.getElementById('btn-flat').click());
+      await lp.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
+      const flat = await checkView('Platt karta');
+      const flatBox = await box('#flat-box');
+      if (flat.l < flatBox.l - 1 || flat.r > flatBox.r + 1 || flat.t < flatBox.t - 1 || flat.b > flatBox.b + 1) throw new Error(`namnet ligger utanför kartan ${JSON.stringify({ flat, flatBox })}`);
+      // 6. Rutan som öppnas lågt på skärmen (ett klick nära fokusraden) slutar ovanför fokusraden i stället för att gå bakom den ("Källor" täcktes)
+      const bp = await context.newPage();
+      try {
+        if (THREE_LOCAL) {
+          const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+          await bp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+          await bp.route(u => isFont(u.href), r => r.abort());
+        }
+        const marker = "const routePop = new RoutePop($('route-pop'), data);";
+        const mainSrc = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+        if (!mainSrc.includes(marker)) throw new Error('main.js skapar inte routePop på den väntade raden; uppdatera kontrollen');
+        await bp.route(/\/js\/main\.js(\?.*)?$/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: mainSrc.replace(marker, `${marker} window.__routePop = routePop; window.__routes = routes;`) }));
+        await bp.goto(`${BASE}?ny=3463b#y=1919&f=theme:himlen`);
+        await bp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await bp.waitForFunction(id => window.__routes?.active.some(a => a.route.id === id), LINE, { timeout: T.step });
+        await bp.evaluate(id => {
+          const route = window.__routes.active.map(a => a.route).find(r => r.id === id);
+          window.__routePop.show({ route, leg: route.legs[0] }, innerWidth / 2, innerHeight - 120);
+        }, LINE);
+        await bp.waitForSelector('#route-pop .rp-about', { state: 'visible', timeout: T.step });
+        const low = await bp.evaluate(() => {
+          const p = document.getElementById('route-pop').getBoundingClientRect(), f = document.getElementById('focus-bar').getBoundingClientRect();
+          return { popBottom: p.bottom, popTop: p.top, focusTop: f.top, h: p.height, focus: !document.getElementById('focus-bar').hidden };
+        });
+        if (!low.focus) throw new Error('fokusraden syns inte i temat');
+        if (low.popBottom > low.focusTop + 1) throw new Error(`rutan går bakom fokusraden: rutans nederkant ${Math.round(low.popBottom)}, fokusradens överkant ${Math.round(low.focusTop)}`);
+      } finally {
+        await bp.close();
+      }
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return `knappen finns bara på händelsen med linje; rutan, namnet (${Math.round(globe.r - globe.l)} px brett), fokusraden och ${narrow ? 'kameran mot mitten' : 'sidoplaceringen'} stämmer på globen och i Platt vy; Läs mer går tillbaka till händelsen`;
+    } finally {
+      await lp.close();
+    }
+  });
+
   // #1575: Mer är ordnad i grupper (sedan #3417 För skolan, Lär dig, Anpassa, Hjälp projektet); Lämna förslag och Stöd är egna rader, Stöd är en länk som
   // öppnas i en ny flik, och raden om projektet finns sist i Om källorna med licenser, förslag, stöd och källkod.
   await check('Mer: grupper med Lämna förslag och Stöd, och en rad om projektet i Om källorna (#1575)', async () => {
@@ -5485,6 +5634,102 @@ async function run(browser, vp) {
       const shown = await tp.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].map(b => b.dataset.id));
       if (shown.some(id => !theme.events.includes(id))) throw new Error(`listan visar händelser utanför temat: ${shown.filter(id => !theme.events.includes(id)).join(', ')}`);
       return `${theme.events.length} händelser i temat, ${shown.length} i listan`;
+    } finally { await tctx.close(); }
+  });
+
+  // #3464 (del av #3460): temamärkena (6 × 6 px) och Visste du?-märkena (cirka 13 × 13 px) i tidslinjen får osynliga träffytor på minst 24 px under
+  // märkena, utseendet är oförändrat, en mening om teman finns i Sök och följ, och "Följer" och "Står still" är minst 12 px.
+  await check('tidslinjens temamärken och Visste du?-märken har träffytor på minst 24 px, och teman nämns i Sök och följ (#3464)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    // Mäter ytorna i sidan: zonerna (.tz) ligger i samma ordning som märkena av samma slag
+    const measure = (sel, zsel) => tp.evaluate(([sel, zsel]) => {
+      const marks = [...document.querySelectorAll(sel)], zones = [...document.querySelectorAll(zsel)];
+      const out = { marks: marks.length, zones: zones.length, small: [], off: [], covered: [], isolated: 0, isolatedMiss: [], aboveMiss: [], box: null };
+      const centers = marks.map(m => { const b = m.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, b]; });
+      marks.forEach((m, i) => {
+        const [cx, cy, b] = centers[i], z = zones[i]?.getBoundingClientRect();
+        out.box = out.box ?? [Math.round(b.width), Math.round(b.height)];
+        if (!z) return;
+        if (z.width < 23.5 || z.height < 23.5) out.small.push(`${Math.round(z.width)}×${Math.round(z.height)}`);
+        if (Math.abs(z.left + z.width / 2 - cx) > 2) out.off.push(`${i}: yta ${Math.round(z.left + z.width / 2)} märke ${Math.round(cx)}`);
+        // Märket ligger alltid över ytorna: mitten på märket får aldrig tas av en yta
+        const top = document.elementFromPoint(cx, cy);
+        if (top?.classList.contains('tz')) out.covered.push(`${i}`);
+        // 9 px över märket ligger ytan: ett tryck där ska ta ytan eller en granne, aldrig reglaget under
+        if (top === m) {
+          const above = document.elementFromPoint(cx, cy - 9);
+          if (!above || !(above.classList.contains('tz') || above.matches('.tdot, .tff, .tspan, .troute, .chap, .wmark'))) out.aboveMiss.push(`${i}: ${above?.className || above?.tagName}`);
+        }
+        // Ett märke utan granne inom 30 px: ytan ska ta trycket 9 px åt sidan
+        const alone = centers.every(([x, y], j) => j === i || Math.abs(x - cx) > 30);
+        if (alone) {
+          out.isolated++;
+          const side = document.elementFromPoint(cx + 9, cy);
+          if (!side?.classList.contains('tz')) out.isolatedMiss.push(`${i}: ${side?.className || side?.tagName}`);
+        }
+      });
+      return out;
+    }, [sel, zsel]);
+    const verdict = (what, r, boxMax) => {
+      if (!r.marks) throw new Error(`${what}: inga märken`);
+      if (r.zones !== r.marks) throw new Error(`${what}: ${r.marks} märken men ${r.zones} träffytor`);
+      if (r.small.length) throw new Error(`${what}: ${r.small.length} träffytor under 24 px (${r.small.slice(0, 3).join(', ')})`);
+      if (r.off.length) throw new Error(`${what}: träffytor som inte ligger mitt över märket: ${r.off.slice(0, 3).join('; ')}`);
+      if (r.covered.length) throw new Error(`${what}: en träffyta ligger över märket (${r.covered.length} st)`);
+      if (r.aboveMiss.length) throw new Error(`${what}: ${r.aboveMiss.length} märken har ingen träffyta 9 px över sig: ${r.aboveMiss.slice(0, 3).join('; ')}`);
+      if (r.isolatedMiss.length) throw new Error(`${what}: ${r.isolatedMiss.length} av ${r.isolated} fristående märken har ingen träffyta 9 px åt sidan: ${r.isolatedMiss.slice(0, 3).join('; ')}`);
+      if (r.box[0] > boxMax || r.box[1] > boxMax) throw new Error(`${what}: märkets egen ruta har vuxit till ${r.box.join('×')} px (utseendet ska vara oförändrat)`);
+    };
+    const noHScroll = () => tp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+    try {
+      // 1. Visste du?-märkena vid start
+      await tp.goto(`${BASE}?ny=tz1#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('.tff', { state: 'attached', timeout: T.step });
+      const ff = await measure('.tff', '.tz-ff');
+      verdict('Visste du?-märkena', ff, 14);
+      if (!await noHScroll()) throw new Error('horisontell scroll vid start');
+      // Ett tryck på ytan 9 px över det mest fristående märket visar märkets not (och går vidare till reglaget). I smal skärm ligger märkena för tätt
+      // (74 märken på 368 px) för att ett märke ska ha en egen yta: då prövas bara att ytorna finns (ovan).
+      const target = await tp.evaluate(() => {
+        const marks = [...document.querySelectorAll('.tff')].map(m => { const b = m.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, label: m.getAttribute('aria-label') }; });
+        const gap = a => Math.min(...marks.filter(b => b !== a).map(b => Math.abs(b.x - a.x)));
+        const best = marks.reduce((a, b) => (gap(b) > gap(a) ? b : a));
+        return gap(best) >= 24 ? { x: best.x, y: best.y - 9, label: best.label } : null;
+      });
+      if (target) {
+        await tp.mouse.click(target.x, target.y);
+        await tp.waitForFunction(label => document.getElementById('timeline-mark-note').textContent === label, target.label, { timeout: T.step }).catch(() => { throw new Error(`ett tryck på träffytan över märket visade inte märkets not (${target.label})`); });
+      }
+
+      // 2. Sök och följ nämner teman i fliken Alla
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      await tp.click('#btn-focus');
+      await tp.waitForSelector('#focus-menu .focus-themes-hint', { state: 'visible', timeout: T.step });
+      const hint = await tp.textContent('#focus-menu .focus-themes-hint');
+      if (!/teman/i.test(hint) || /^focus\./.test(hint.trim())) throw new Error(`meningen om teman saknas eller visar en rå nyckel: ${hint}`);
+
+      // 3. Temamärkena i ett publicerat tema, och textstorleken i fokusraden
+      const themes = (await (await tctx.request.get(`${BASE}data/teman.json`)).json()).themes.filter(t => t.review !== 'draft');
+      const theme = themes.find(t => t.id === 'himlen') ?? themes[0];
+      if (!theme) throw new Error('inget publicerat tema i data/teman.json');
+      await tp.goto(`${BASE}?ny=tz2#y=1900&f=theme:${theme.id}`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      await tp.waitForSelector('.tdot', { state: 'attached', timeout: T.step });
+      const dots = await measure('.tdot', '.tz-dot');
+      verdict(`temamärkena i ${theme.id}`, dots, 7);
+      if (!await noHScroll()) throw new Error('horisontell scroll i temat');
+      const sizes = await tp.evaluate(() => ['.focus-label', '.focus-state'].map(sel => {
+        const el = document.querySelector(`#focus-bar ${sel}`);
+        return el && getComputedStyle(el).display !== 'none' ? [sel, parseFloat(getComputedStyle(el).fontSize)] : null;
+      }).filter(Boolean));
+      if (!sizes.some(([sel]) => sel === '.focus-state')) throw new Error('"Står still"/"Följer" syns inte i fokusraden');
+      const small = sizes.filter(([, px]) => px < 12);
+      if (small.length) throw new Error(`text under 12 px i fokusraden: ${small.map(([sel, px]) => `${sel} ${px} px`).join(', ')}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return `${ff.marks} Visste du?-märken och ${dots.marks} temamärken (${theme.id}) har ytor på minst 24 × 24 px under märkena${target ? ', ett tryck på ytan visar noten' : ''}; fokusradens text ${sizes.map(([, px]) => px).join('/')} px`;
     } finally { await tctx.close(); }
   });
 

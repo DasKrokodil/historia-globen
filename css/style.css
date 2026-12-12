@@ -179,6 +179,20 @@ body {
 .globe-canvas.on-marker { cursor: pointer; }
 .globe-canvas.on-place:not(.dragging), .globe-canvas.on-empire:not(.dragging) { cursor: pointer; } /* plats eller rike med kort */
 .glabel .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+/* Namnet på den valda linjen (#3463), vid linjens mitt på globen och i Platt vy: en etikett som .glabel men i mässing och utan klick */
+.route-label {
+  position: absolute; left: 0; top: 0; z-index: 1;
+  box-sizing: border-box; min-height: 24px; max-width: min(320px, calc(100% - 16px));
+  display: inline-flex; align-items: center;
+  font: 500 12px/1.3 var(--f-body); color: var(--parchment);
+  background: color-mix(in srgb, var(--night) 88%, transparent);
+  border: 1px solid var(--brass); border-radius: 6px; padding: 2px 8px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  pointer-events: none;
+}
+.route-label[hidden] { display: none; }
+.route-label .dot { flex: none; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
+.globe-canvas.on-route:not(.dragging), .flat-canvas.on-route:not(.dragging) { cursor: pointer; } /* en linje med klickruta (#3463) */
 @media (max-width: 760px) {
   /* Etiketten får samma 44 px träffyta som övriga mobilkontroller utan att täcka kartan visuellt. */
   .glabel::after { content: ""; position: absolute; inset: -10px -4px; }
@@ -1449,9 +1463,16 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
   background: var(--parchment); transform: rotate(45deg); border-radius: 1px;
 }
 .troute { position: absolute; top: 10px; width: 3px; height: 16px; margin-left: -1.5px; border-radius: 2px; }
-/* Markeringarna (#1138): de är små (6, 9 och 3 px) men får ingen utökad osynlig träffyta. De stoppar pointerdown (se timeline.js), så en
-   yta på 24 px skulle stjäla drag och klick i reglaget intill varje markering (två befintliga kontroller föll när det prövades).
-   WCAG 2.5.8 godtar det som "likvärdig kontroll": varje markering har ett alternativ i Samtidigt-listan, och reglaget är tabbstoppet (#1003). */
+/* Markeringarna är små (6, 9 och 3 px) och får ingen utökad yta på sig själva (#1138): ett ::after på märket kunde täcka grannmärket eller stjäla drag och klick
+   i reglaget intill. Temamärkena (.tdot) och Visste du?-märkena (.tff) får i stället osynliga träffytor i ett eget skikt under märkena (#3464,
+   js/timeline.js, _drawZones): minst 24 × 24 px, upp till 44 px breda där grannen ligger längre bort. Utseendet är oförändrat. Märket är alltid
+   överst, så en yta kan inte ta ett tryck från ett märke, ett spann eller reglaget; trycket på ytan visar märkets not och går vidare till reglaget.
+   Ytan för Visste du? ligger över prickraden (upp till stegknapparnas underkant, 8 px över reglaget) och temamärkets ytan under den. */
+.track-zones { position: absolute; left: 0; right: 0; top: 0; height: 30px; pointer-events: none; }
+.tz { position: absolute; display: block; width: clamp(24px, calc(var(--g, 1) * 100%), 44px); height: 24px; transform: translateX(-50%); pointer-events: auto; cursor: pointer; }
+.tz-dot { top: 6px; }
+.tz-ff { top: -8px; }
+.track.storied .tz-ff { top: 14px; } /* i ett krig sitter Visste du?-märket nere på linjen (6 px, 23 px från överkanten) */
 .tdot:focus-visible, .tspan:focus-visible, .tff:focus-visible, .troute:focus-visible { outline: 2px solid var(--parchment); outline-offset: 3px; z-index: 2; }
 /* Engångstips vid tidslinjen (#996). Tipset ligger över tidsradens nedersta rad, där teckenförklaringen står, och tar ingen höjd (#1302):
    som rad i flödet gjorde det tidsraden 22 px högre medan det syntes, så att stegknapparna täckte Samtidigt-kortet (mobil) och fokusraden låg över
@@ -1926,6 +1947,10 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Knappen Visa på månen i faktarutan (js/ui/panel.js): minst 44 px, en liten skära framför texten */
 .detail .moon-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 10px 0 2px; }
 .moon-btn-icon { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset -4px 0 0 0 var(--parchment); flex: none; }
+/* Visa linjen på kartan (#3463): en knapp per linje som hör till händelsen (route.event); raden är tom och göms tills linjerna har laddats */
+.detail .detail-routes:empty { display: none; }
+.detail .route-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
+.route-btn-icon { flex: none; width: 18px; height: 0; border-top: 2px dashed var(--brass); }
 /* Rad för knapparna under faktarutans text (#2605): Spela ögonblick och Visa på månen ligger bredvid varandra och bryts till en ny rad
    i smal ruta, med luft mellan, så att de aldrig krockar (apollo-11 har båda) */
 .detail .detail-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 2px; }
@@ -2102,9 +2127,9 @@ details.used-by summary:hover { color: var(--parchment); }
   border: 1px solid var(--brass-deep);
   border-radius: 999px;
 }
-.focus-label { font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.focus-label { font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .focus-title { font: 400 16px/1.2 var(--f-display); }
-.focus-state { font: 400 11px/1 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
+.focus-state { font: 400 12px/1 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
 .focus-action {
   font: 600 12px/1 var(--f-mono); color: var(--night); background: var(--brass);
   border: 1px solid var(--brass); border-radius: 999px; padding: 7px 11px; cursor: pointer; white-space: nowrap;
@@ -2259,7 +2284,7 @@ details.used-by summary:hover { color: var(--parchment); }
   .focus-label { display: none; }
   /* Rubriken får två rader i stället för att klippas i mitten av namnet eller årsspannet (#2781) */
   .focus-title { flex: 1 1 64px; font-size: 14px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; min-width: 0; }
-  .focus-state { font-size: 10px; }
+  .focus-state { font-size: 12px; }
   .focus-action { padding: 7px 10px; font-size: 12px; }
   .focus-bar .chip-btn { white-space: nowrap; padding: 7px 10px; font-size: 12px; }
   #focus-bar .focus-event-step { min-height: 44px; }

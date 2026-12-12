@@ -940,6 +940,12 @@
       ]
     },
     {
+      "license": "CC BY-SA 2.5 eller public domain (PD-PhilippinesGov)",
+      "sourceIds": [
+        "commons-vapen-filippinerna"
+      ]
+    },
+    {
       "license": "CC BY-SA 3.0",
       "sourceIds": [
         "commons-bild-ajtte-oppnas-1989",
@@ -1132,7 +1138,17 @@
         "commons-bild-vulkanutbrottet-pa-thera",
         "commons-bild-xianrendong-keramik",
         "commons-bild-xitle-begraver-cuicuilco",
-        "commons-vapen-niger"
+        "commons-vapen-benin",
+        "commons-vapen-fiji",
+        "commons-vapen-gambia",
+        "commons-vapen-guinea",
+        "commons-vapen-guinea-bissau",
+        "commons-vapen-malawi",
+        "commons-vapen-niger",
+        "commons-vapen-salomonoarna",
+        "commons-vapen-samoa",
+        "commons-vapen-singapore",
+        "commons-vapen-vanuatu"
       ]
     },
     {
@@ -1200,13 +1216,28 @@
     {
       "license": "CC BY-SA 3.0 eller GFDL",
       "sourceIds": [
-        "commons-vapen-kastilien-1400-tal"
+        "commons-landskapsvapen-harjedalen",
+        "commons-vapen-kambodja",
+        "commons-vapen-kastilien-1400-tal",
+        "commons-vapen-sierra-leone"
       ]
     },
     {
       "license": "CC BY-SA 3.0 eller public domain (PD-GHAGov)",
       "sourceIds": [
         "commons-vapen-ghana"
+      ]
+    },
+    {
+      "license": "CC BY-SA 3.0 eller public domain (PD-Seychelles)",
+      "sourceIds": [
+        "commons-vapen-seychellerna"
+      ]
+    },
+    {
+      "license": "CC BY-SA 3.0 eller public domain (PD-Thailand)",
+      "sourceIds": [
+        "commons-vapen-thailand"
       ]
     },
     {
@@ -1429,6 +1460,10 @@
         "commons-cirkusmosaiken-gafsa",
         "commons-flagga-georgia-1918",
         "commons-vapen-bela-iii",
+        "commons-vapen-laos",
+        "commons-vapen-nepal",
+        "commons-vapen-papua-nya-guinea",
+        "commons-vapen-qatar",
         "dewp-anwerbeabkommen-tuerkei",
         "dewp-bonn-kopenhagener-erklaerungen",
         "dewp-domowina",
@@ -7800,6 +7835,8 @@
         "commons-bild-slaget-vid-wayna-daga",
         "commons-flagga-tonga",
         "commons-muren-mutianyu",
+        "commons-vapen-kuwait",
+        "commons-vapen-mocambique",
         "wd-ilin-island",
         "wd-la-mojarra",
         "wd-la-tolita",
@@ -7810,6 +7847,12 @@
       "license": "CC0 1.0 (WHG:s tillägg CC BY 4.0)",
       "sourceIds": [
         "whg-hced"
+      ]
+    },
+    {
+      "license": "CC0 1.0 eller public domain (PD-Somalia)",
+      "sourceIds": [
+        "commons-vapen-somalia"
       ]
     },
     {
@@ -9165,7 +9208,8 @@
     {
       "license": "Public domain (PD-Central African Republic, PD-ineligible)",
       "sourceIds": [
-        "commons-flagga-central-african-republic"
+        "commons-flagga-central-african-republic",
+        "commons-vapen-centralafrikanska-republiken"
       ]
     },
     {
@@ -9214,6 +9258,12 @@
       "license": "Public domain (PD-Democratic Republic of the Congo, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-kongo-kinshasa"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Djibouti)",
+      "sourceIds": [
+        "commons-vapen-djibouti"
       ]
     },
     {
@@ -9542,6 +9592,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Pakistan)",
+      "sourceIds": [
+        "commons-vapen-pakistan"
+      ]
+    },
+    {
       "license": "Public domain (PD-Pakistan, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-pakistan"
@@ -9569,6 +9625,12 @@
       "license": "Public domain (PD-RU-exempt, sigill)",
       "sourceIds": [
         "commons-sigill-ivan-3"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Republic of the Congo)",
+      "sourceIds": [
+        "commons-vapen-kongo-brazzaville"
       ]
     },
     {
@@ -9645,9 +9707,21 @@
       ]
     },
     {
+      "license": "Public domain (PD-Sri Lanka, PD-self)",
+      "sourceIds": [
+        "commons-vapen-sri-lanka"
+      ]
+    },
+    {
       "license": "Public domain (PD-State of Palestine, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-palestine"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Sudan)",
+      "sourceIds": [
+        "commons-vapen-sydsudan"
       ]
     },
     {
@@ -9881,7 +9955,16 @@
         "commons-flagga-spanska-republiken",
         "commons-flagga-sudan-1956",
         "commons-flagga-timor-leste",
-        "commons-vapen-gronland"
+        "commons-vapen-bangladesh",
+        "commons-vapen-burundi",
+        "commons-vapen-ekvatorialguinea",
+        "commons-vapen-gabon",
+        "commons-vapen-gronland",
+        "commons-vapen-jemen",
+        "commons-vapen-kiribati",
+        "commons-vapen-komorerna",
+        "commons-vapen-madagaskar",
+        "commons-vapen-osttimor"
       ]
     },
     {
@@ -9995,6 +10078,18 @@
       "license": "Public domain (PD-trivial)",
       "sourceIds": [
         "commons-flagga-liberia"
+      ]
+    },
+    {
+      "license": "Public domain (PD-user)",
+      "sourceIds": [
+        "commons-vapen-lesotho"
+      ]
+    },
+    {
+      "license": "Public domain (PD-user, PD-self)",
+      "sourceIds": [
+        "commons-vapen-kap-verde"
       ]
     },
     {

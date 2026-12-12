@@ -4,7 +4,7 @@
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
 import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, isPerson, CAT } from './model.js';
 import { capitalPointsNear, nearestCapitalPoint, isCapitalPointGroup, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
-import { buildIndex, search as searchIndex } from './search-index.js';
+import { buildIndex, search as searchIndex, isGroupQuery } from './search-index.js';
 import { isGlobal, hasPoint } from './global-events.js';
 import { createGlobalBox } from './ui/global-box.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
@@ -47,6 +47,7 @@ import { createFlow } from './controllers/flow.js';
 import { createPlayback } from './controllers/playback.js';
 import { createRange } from './controllers/range.js';
 import { createLabels } from './controllers/labels.js';
+import { createRouteView } from './controllers/linjer.js';
 import { createPlaces } from './controllers/places.js';
 import { createRegion } from './controllers/region.js';
 import { createGround } from './controllers/ground.js';
@@ -189,7 +190,7 @@ async function start() {
 
   const timeline = new Timeline({
     track: $('track'), thumb: $('thumb'), segs: $('track-segments'), ticks: $('ticks'),
-    dots: $('track-dots'), ffMarks: $('track-ff'), chapters: $('track-chapters'), warMarks: $('track-war'), markNote: $('timeline-mark-note'), scaleNote: $('timeline-scale-note'), playBtn: $('btn-play'), playIcon: $('play-icon'), pauseNote: $('pause-note'), pauseText: $('pause-text'),
+    zones: $('track-zones'), dots: $('track-dots'), ffMarks: $('track-ff'), chapters: $('track-chapters'), warMarks: $('track-war'), markNote: $('timeline-mark-note'), scaleNote: $('timeline-scale-note'), playBtn: $('btn-play'), playIcon: $('play-icon'), pauseNote: $('pause-note'), pauseText: $('pause-text'),
     pauseGo: $('pause-go'), status: $('screen-reader-status'),
     stepBtns: document.querySelectorAll('.step[data-step]'), speedBtn: $('btn-speed'),
   });
@@ -354,7 +355,7 @@ async function start() {
   };
   applyLayers();
   // Controllerna (#402). Ordningen följer den gamla main.js, så att lyssnarna kopplas i samma ordning.
-  Object.assign(app, { timeline, panel, ff, layers, relLegend, empireLegend, empireLegendButton, routePop, applyLayers });
+  Object.assign(app, { timeline, panel, ff, layers, relLegend, empireLegend, empireLegendButton, routePop, detailSheet, applyLayers });
   const selection = createSelection(app);
   const facts = createFacts(app);
   Object.assign(app, { select: selection.select, orientToPanelHighlight: selection.orientToPanelHighlight,
@@ -404,6 +405,7 @@ async function start() {
   }, $('ff-surprise'));
 
   const labels = createLabels(app);
+  app.routeView = createRouteView(app); // vald linje, linjens namn och Visa linjen på kartan (#3463)
   Object.assign(app, { labelText: labels.labelText, fillLabel: labels.fillLabel });
 
   app.playback = createPlayback(app);
@@ -508,6 +510,8 @@ async function start() {
     const lift = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        const route = narrow.matches ? app.routeView?.liftPx() : null; // linjens klickruta ligger längst ner och går före faktarutans lyft (#3463)
+        if (route != null) return globe.setViewLift(route);
         const st = narrow.matches && !$('detail').hidden ? detailSheet.state : null;
         if (st === 'full') return;
         // Under en guidad tur lyfter turens kort klotet (js/ui/tour.js), annars inget lyft
@@ -518,6 +522,7 @@ async function start() {
       });
     };
     detailSheet.onChange = lift;
+    app.relift = lift; // linjernas klickruta tar bort sitt lyft av klotet när den stängs (js/controllers/linjer.js)
     window.addEventListener('resize', lift);
   }
   // Platsraden i faktarutan (#312, bara smal skärm): fäller ihop rutan till litet läge och visar markören på globen
@@ -537,12 +542,9 @@ async function start() {
   };
 
   let popClick = 0; // räknar klick, så att en sen klickruta inte visas efter ett nytt klick
-  // Klick nära en väg eller resa som syns (#38) visar klickrutan. Sant om en väg träffades.
-  const routeClick = (ll, x, y) => {
-    const rh = ll && routes.enabled && routes.hitTest(ll.lon, ll.lat);
-    if (rh) routePop.show(rh, x, y);
-    return !!rh;
-  };
+  // Klick nära en väg eller resa som syns (#38) visar klickrutan; den närmaste linjen inom träffytan i skärmpixlar väljs (#3463,
+  // js/controllers/linjer.js). Sant om en väg träffades.
+  const routeClick = (ll, x, y, pointerType) => !!app.routeView.pick(ll, x, y, pointerType);
   // Händelsens yta (footprint, #3461, beslut 2026-12-12): ett klick i en yta som syns öppnar händelsens faktaruta. Ytan ritas inte i
   // platsens karta (regionvyn), så där tar den inget klick. Sant om en yta träffades.
   const footprintClick = ll => {
@@ -574,7 +576,7 @@ async function start() {
     empireAreaTip.style.top = `${Math.max(8, point.y - host.top + 16)}px`;
   };
   const higherPriorityAreaAt = ll => !!(ll && (
-    routes.enabled && routes.active.length && routes.hitTest(ll.lon, ll.lat)
+    app.routeView.hitAt(ll, 'mouse')
     || religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat)
   ));
   // Romben för en stat utan känd gräns (#2930) i Platt karta: STATE_HIT_MOUSE_PX runt den med mus, STATE_HIT_TOUCH_PX med finger
@@ -619,7 +621,7 @@ async function start() {
   flatMap.onMapClick = (ll, x, y, pointerType) => {
     showEmpireAreaTip(null);
     relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); popClick++;
-    if (routeClick(ll, x, y)) return;
+    if (routeClick(ll, x, y, pointerType)) return;
     if (footprintClick(ll)) return; // händelsens yta (#3461); ritas inte i platsens karta, så den tar inget klick där
     const rh = ll && religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat);
     if (rh) { showReligionPop(rh, ll, x, y); return; }
@@ -637,7 +639,7 @@ async function start() {
     app.select(hit ? hit.userData.event.id : null);
     const ll = globe.pickLatLon(x, y);
     // Händelsemarkörer har företräde, sedan vägar och resor (de ritas ovanpå områdena)
-    if (!hit && routes.active.length && routeClick(ll, x, y)) return;
+    if (!hit && routes.active.length && routeClick(ll, x, y, pointerType)) return;
     // Händelsens yta (#3461): skuggbandet 1919 öppnar händelsens faktaruta, som markören. Markörer och vägar har företräde
     if (!hit && footprintClick(ll)) return;
     // Annars: vilken religion ligger under klicket? (#166)
@@ -752,6 +754,20 @@ async function start() {
       sub: [formatEventTime(it.ref), it.place || (isGlobal(it.ref) ? ui('global.place') : '')].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
     }));
   };
+  // Linjer (#3462): handelsvägar, kablar, järnvägar och skuggband söks på namnet och på orden i den kopplade händelsen (route.event).
+  // Resorna (kind voyage) har sin egen grupp under Resor och finns inte här. Vägarna hämtas efter starten; tills de har kommit finns inga träffar.
+  let routeList = null, lineIndex = null;
+  loadRoutes().then(list => { routeList = list; lineIndex = null; }).catch(err => console.error(err));
+  app.focusMenu.searchLines = q => {
+    if (!routeList) return [];
+    lineIndex ??= buildIndex({ routes: routeList, events: [...data.events, ...data.globalEvents] }, { t, visible: isVisibleReview, eventById: id => data.byId[id] }).filter(it => it.type === 'line');
+    // Frågan "linjer" är gruppens eget namn: då visas alla linjer, i tidsordning
+    const hits = isGroupQuery(q, ui('focus.tab.lines')) ? [...lineIndex].sort((a, b) => a.start - b.start) : searchIndex(lineIndex, q, 30);
+    return hits.map(it => ({
+      key: `line:${it.id}`, label: it.title, from: it.start, to: it.end,
+      sub: [ui(`route.kind.${it.ref.kind}`), formatEventTime(it.ref)].join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
+    }));
+  };
   // Vad hände här? (#15): fliken Plats söker i platsnamnen som redan finns i händelserna och listar händelserna inom radien
   app.focusMenu.radiusKm = RADIUS_KM;
   app.focusMenu.searchPlaces = q => placeSuggestions(data.events, q, { t, visible: isVisibleReview });
@@ -759,8 +775,24 @@ async function start() {
     key: `event:${e.id}`, label: t(e.title), approximate,
     sub: [formatEventTime(e), t(e.place)].filter(Boolean).join(' · '), color: CAT[e.category]?.color ?? 'var(--brass)',
   }));
+  // Väljer man en linje i sökningen (#3462) slås Resor och handelsvägar på, tiden flyttas till linjens början, kameran vrids mot linjens
+  // mitt och linjens ruta öppnas mitt i bilden: samma ruta som ett klick på linjen ger. Linjer har inget eget fokus (js/focus/route.js gäller resor).
+  const showLine = async id => {
+    const route = (routeList ?? await loadRoutes()).find(r => r.id === id);
+    if (!route) return;
+    timeline.pause();
+    if (!layers.on.routes) { layers.set('routes', true); layers.onChange('routes', true); }
+    if (!panel.filters.has(route.category)) $('filters').querySelector(`[data-cat="${route.category}"]`)?.click();
+    if (state.focus) app.endFocus(false);
+    timeline.year = route.start;
+    const path = route.legs.flatMap(leg => leg.path), mid = path[Math.floor(path.length / 2)];
+    if (mid) { globe.flyTo(mid[1], mid[0]); flatMap.reveal(mid[1], mid[0]); }
+    // Rutan öppnas när linjen har ritats för det nya året; ritas den för tidigt döljer omritningen den, eftersom vägen då inte syns än
+    requestAnimationFrame(() => requestAnimationFrame(() => routePop.show({ route, leg: route.legs[0] }, innerWidth / 2, innerHeight / 2)));
+  };
   const follow = app.focusMenu.onPick;
   app.focusMenu.onPick = key => {
+    if (key.startsWith('line:')) return showLine(key.slice(5));
     if (!key.startsWith('event:')) return follow(key);
     const e = data.byId[key.slice(6)];
     if (!e) return;
