@@ -1,10 +1,13 @@
 // Fokustypen tema (#398): ett namngivet urval av händelser, valt med en händelselista (data/teman.json).
-import { loadThemes, t, isVisibleReview } from '../model.js';
+// Temats linjer (#3465) räknas ur route.event mot temats händelser (js/theme-lines.js); temat visar dem i full styrka och dämpar övriga
+// linjer (js/layers/lines.js, emphasis) tills besökaren väljer Visa alla linjer i temakortet.
+import { loadThemes, loadRoutes, t, isVisibleReview } from '../model.js';
 import { ui } from '../i18n.js';
 import { formatYearSpan } from '../controllers/facts.js';
 import { hasPoint } from '../global-events.js';
 import { langs, pointCenter, selectionSpan, warnHuntImpossible } from './util.js';
 import { themeKeywords } from '../search-index.js';
+import { themeRouteIds } from '../theme-lines.js';
 
 export function entry(app) {
   const { $, data, panel, layers } = app;
@@ -12,14 +15,64 @@ export function entry(app) {
   let keywords = new Map(); // temats id → nyckelorden (#3462), räknade när temana har hämtats
   // Temat visar bara händelser som syns (draft räknas inte)
   const visible = theme => theme.events.map(i => data.byId[i]).filter(e => e && isVisibleReview(e.review)).sort((a, b) => a.start - b.start);
+  /**
+   * Raderna i temakortet under namnet (#3465): vad som ingår, Börja vid första händelsen och växeln mellan temats linjer och alla linjer.
+   * Texten och knappen följer f.linesOnly, och om lagret Resor och handelsvägar är av säger raden det i stället för att låta som att linjer syns.
+   */
+  function scopeOf(f) {
+    const lines = f.routeIds.size, layerOff = !app.state.layers.routes;
+    const events = ui('theme.scope.events')[f.themeEvents.length === 1 ? 0 : 1].replace('{count}', f.themeEvents.length);
+    const linesText = lines ? ui('theme.scope.lines')[lines === 1 ? 0 : 1].replace('{count}', lines) : '';
+    const year = app.timeline.format(Math.round(f.from));
+    return {
+      text: `${events}${linesText}`,
+      start: { text: ui('theme.scope.start', { year }) },
+      lines: !lines ? null : { text: ui(f.linesOnly && !layerOff ? 'theme.lines.all' : 'theme.lines.theme'),
+        note: ui(layerOff ? 'theme.lines.off' : f.linesOnly ? 'theme.lines.onlyTheme' : 'theme.lines.everything') },
+    };
+  }
   /** Temats introduktionskort (#398), med händelserna i tidsordning. Knappen Fakta i fokusraden öppnar det igen. */
   function showCard(f) {
     app.store.setSelected(null);
     panel.showSelection({ label: ui('theme.label'), name: f.theme.name, intro: f.theme.intro, notes: [ui('theme.filters')],
-      summary: ui('theme.events', { count: f.themeEvents.length }), events: f.themeEvents, sources: f.theme.sources, ariaLabel: ui('theme.cardLabel') });
+      summary: ui('theme.events', { count: f.themeEvents.length }), events: f.themeEvents, sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
+      scope: { ...scopeOf(f), onStart: () => startAtFirst(f), onToggleLines: () => toggleLines(f) } });
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     $('app').classList.add('has-detail');
   }
+  /** Raderna om linjerna i det öppna kortet ritas om (växeln eller lagret har ändrats) utan att kortet ritas om. */
+  function syncScope(f) {
+    if (app.state.focus === f) panel.setSelectionScope(scopeOf(f));
+  }
+  /** Börja vid första händelsen (#3465): tiden går till temats första år (timeline klämmer det mot fokusspannet) och globen vänder sig dit. */
+  function startAtFirst(f) {
+    app.timeline.pause?.();
+    app.playback.startAt(Math.round(f.from));
+    app.timeline.year = Math.round(f.from);
+    const first = f.themeEvents.find(hasPoint);
+    if (first) { app.globe.flyTo(first._lat, first._lon); app.flatMap.reveal?.(first._lat, first._lon); }
+    app.refresh();
+  }
+  /**
+   * Växeln Visa temats linjer / Visa alla linjer (#3465). Visa temats linjer slår också på lagret Resor och handelsvägar om det är av,
+   * eftersom besökaren uttryckligen ber om att se linjerna; Visa alla linjer ändrar inga lager.
+   */
+  function toggleLines(f) {
+    const layerOff = !app.state.layers.routes;
+    if (layerOff) f.linesOnly = true;
+    else f.linesOnly = !f.linesOnly;
+    if (layerOff) { app.layers.set('routes', true); app.layers.onChange('routes', true); }
+    app.applyLayers();
+    app.refresh();
+    syncScope(f);
+  }
+  // Lagret Resor och handelsvägar slås på eller av medan kortet är öppet: raden om linjerna följer med (prenumerationen tas första gången ett tema börjar)
+  let watching = false;
+  const watchLayers = () => {
+    if (watching) return;
+    watching = true;
+    app.store.subscribe(({ type }) => { if (type === 'layers' && app.state.focus?.type === 'theme') syncScope(app.state.focus); });
+  };
   return {
     type: 'theme',
     selectsBy: 'events',
@@ -30,13 +83,17 @@ export function entry(app) {
       // Saknas alla händelser börjar inget tema
       if (!evs.length) return { unavailable: 'theme.unavailable' };
       const { from, to, lastEnd } = selectionSpan(evs);
+      const eventIds = new Set(evs.map(e => e.id));
+      const routeIds = themeRouteIds(await loadRoutes(), eventIds); // temats linjer (#3465), ur route.event
       // Mitten räknas på händelserna med en punkt: en global händelse (#3386) har ingen
       return { title: `${t(theme.name)} · ${formatYearSpan(evs[0].start, lastEnd)}`, short: t(theme.name), from, to,
-        center: pointCenter(evs.filter(hasPoint)), zoom: 1, theme, themeEvents: evs, eventIds: new Set(evs.map(e => e.id)) };
+        center: pointCenter(evs.filter(hasPoint)), zoom: 1, theme, themeEvents: evs, eventIds,
+        routeIds, linesOnly: routeIds.size > 0 };
     },
     // Temats vy slås på före urvalet; lagren står kvar när temat slutar, som efter ett krig eller ett rike (#398)
     prepare: f => { if (f.theme.view) layers.applyView(f.theme.view); },
     start(f) {
+      watchLayers();
       showCard(f);
       // En jakt pågår samtidigt med temat (#893). Temat begränsar vad som syns, så säg det när uppdraget inte går att klara
       warnHuntImpossible(app.hunt, f.themeEvents, 'theme.huntImpossible');

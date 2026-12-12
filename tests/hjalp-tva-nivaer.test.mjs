@@ -49,7 +49,7 @@ test('Hjälp börjar med tre korta steg, och resten ligger i hopfällda rader so
   const timeline = helpHtml.match(/<details id="help-timeline".*?<\/details>/s)[0];
   assert.ok(timeline.includes('data-i18n="help.moreTimeline"') && timeline.includes('data-i18n="help.s5t"'));
   // Texten om teman (#3464) ligger kvar i steg 3
-  assert.ok(steps.includes('teman'), 'steg 3 nämner fortfarande teman');
+  assert.match(steps, /teman/i, 'steg 3 nämner fortfarande teman');
 });
 
 test('tangentbordsraderna har egna nycklar och göms utom med mus och tangentbord (hover: hover och pointer: fine)', () => {

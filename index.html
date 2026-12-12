@@ -83,7 +83,7 @@
       <div class="flat-zoom" role="group" aria-label="Zooma kartan" data-i18n-aria-label="flat.zoom">
         <button id="flat-in" class="flat-zbtn" type="button" aria-label="Zooma in" data-i18n-aria-label="flat.in" title="Zooma in" data-i18n-title="flat.in">+</button>
         <button id="flat-out" class="flat-zbtn" type="button" aria-label="Zooma ut" data-i18n-aria-label="flat.out" title="Zooma ut" data-i18n-title="flat.out">−</button>
-        <button id="flat-reset" class="flat-zbtn" type="button" aria-label="Återställ kartan" data-i18n-aria-label="flat.reset" title="Återställ kartan" data-i18n-title="flat.reset"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="flat-reset" class="flat-zbtn" type="button" aria-label="Återställ kartan" data-i18n-aria-label="flat.reset" title="Hela världen" data-i18n-title="flat.world"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><ellipse cx="8" cy="8" rx="2.7" ry="6.3"/><path d="M1.7 8h12.6"/></g></svg></button>
         <button id="flat-poster" class="flat-zbtn flat-poster" type="button"></button>
       </div>
       <!-- Regionvyn (#1641): vilken plats som visas och vägen ut; texterna skrivs av js/controllers/region.js -->
@@ -193,6 +193,8 @@
       <div class="action-group" role="group" aria-labelledby="ag-explore">
         <span id="ag-explore" class="action-label" data-i18n="top.explore">Utforska</span>
         <button id="btn-panel" class="chip-btn panel-toggle" type="button" aria-expanded="false" aria-controls="panel" data-i18n="top.panel">Samtidigt <span id="panel-count" class="count">0</span></button>
+        <!-- Teman (#3465, del av #3460): en kortlista med temana (namn, antal händelser och tidsspann); ett val startar temat som i Sök och följ (js/ui/thememenu.js) -->
+        <button id="btn-themes" class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes">Teman</button>
         <!-- Sök och följ (#651): Fokus och Sök (#570) i en ruta. Händelser öppnas, krig, riken, länder, religioner och resor följs. -->
         <button id="btn-focus" class="chip-btn" type="button" aria-expanded="false" aria-controls="focus-menu" data-i18n="top.focus">Sök och följ</button>
         <button id="btn-tour" class="chip-btn" type="button" aria-expanded="false" aria-controls="tour-menu" hidden data-i18n="top.tours">Turer</button>
@@ -245,7 +247,7 @@
     <ol class="help-steps">
       <li><b data-i18n="help.s1">Dra globen</b> <span data-i18n="help.s1t">Snurra med fingret eller musen. Nyp eller scrolla för att zooma.</span></li>
       <li><b data-i18n="help.s2">Byt år</b> <span data-i18n="help.s2t">Tryck på årtalet eller dra i tidslinjen.</span></li>
-      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök och följ. Där finns också teman: urval av händelser som hör ihop.</span></li>
+      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök och följ. Teman, urval av händelser som hör ihop, finns under knappen Teman.</span></li>
     </ol>
     <!-- Hjälp i två nivåer (#3500): tre korta steg överst, resten hopfällt. Tangentbordsraderna (.help-kbd) syns bara med mus och tangentbord, inte på pekskärm. -->
     <details id="help-place" class="help-marks">
@@ -536,6 +538,13 @@
   <div id="empire-area-tip" class="religion-tip empire-area-tip" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
   <div id="focus-menu" class="layer-menu" hidden role="group" aria-label="Sök och följ" data-i18n-aria-label="top.focus"></div>
+  <!-- Teman (#3465): listan över temana i data/teman.json som kort (js/ui/thememenu.js); texten under rubriken är samma som i fliken Teman i Sök och följ -->
+  <div id="theme-menu" class="layer-menu theme-menu" hidden role="group" aria-labelledby="theme-menu-title">
+    <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>
+    <p id="theme-menu-title" class="layer-heading first" data-i18n="top.themes">Teman</p>
+    <p class="layer-note pad" data-i18n="focus.note.themes">Följ ett tema: ett urval av händelser från hela världen som hör ihop. Temat visar alla sina händelser oavsett kategorival; dina kategorier gäller igen när temat avslutas.</p>
+    <ul id="theme-list" class="theme-list"></ul>
+  </div>
   <!-- Guidade turer (#47): listan över turerna i data/turer/index.json (js/ui/tour.js) -->
   <div id="tour-menu" class="layer-menu tour-menu" hidden role="group" aria-labelledby="tour-menu-title">
     <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>
@@ -570,7 +579,6 @@
       <button id="panel-close" type="button" class="panel-x" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
       <h2 data-i18n="panel.title">Samtidigt i världen</h2>
       <p id="panel-sub" class="panel-sub"></p>
-      <p id="panel-count-note" class="panel-count-note" data-i18n="panel.countNote" hidden>Talet på knappen Samtidigt räknar bara det som pågår just då. Det som ligger nära i tid står i listan men räknas inte.</p>
     </div>
     <!-- Urvalsmarkeringen (#1139): syns bara när vyn Översikt är på; texten och knappen sätts av js/ui/panel.js -->
     <p id="panel-tag-note" class="panel-tag-note" hidden><span id="panel-tag-text"></span> <button id="panel-tag-all" type="button" class="link-btn"></button></p>
@@ -580,6 +588,8 @@
     <div id="panel-filters" class="filters panel-filters" role="group" aria-label="Kategorier i listan och på globen" data-i18n-aria-label="panel.filters" hidden></div>
     <!-- En flik per världsdel (beslut i #1782, alternativ C); fylls av js/ui/panel.js -->
     <div id="panel-tabs" class="panel-tabs" role="tablist" aria-label="Världsdel" data-i18n-aria-label="panel.regionsLabel" hidden></div>
+    <!-- Förklarar flikarnas siffror mot talet på knappen (#2956); står direkt under flikarna, där siffrorna syns (#3498) -->
+    <p id="panel-count-note" class="panel-count-note" data-i18n="panel.countNote" hidden>Flikarnas siffror räknar det som pågår och det som ligger nära i tid. Talet på knappen Samtidigt räknar bara det som pågår.</p>
     <div id="event-list" class="event-list"></div>
   </aside>
 

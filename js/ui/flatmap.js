@@ -56,6 +56,7 @@ const FINE_FROM = 2.5;
 export class FlatMap {
   constructor({ root, box, canvas, labels, zoomIn, zoomOut, reset, sources, base, onToggle, onSelect, labelText, fillLabel }) {
     Object.assign(this, { root, box, canvas, labels, sources, base, onToggle, onSelect, labelText, fillLabel });
+    this._zoomButtons = { zoomIn, zoomOut, reset }; // + och − blir inaktiva vid zoomens gränser, Återställ byter hjälptext i regionvyn (#3496)
     this.ctx = canvas.getContext('2d');
     this.zoom = 1;
     this.cx = IMG_W / 2; this.cy = IMG_H / 2; // kartans mitt i bildens koordinater
@@ -312,11 +313,26 @@ export class FlatMap {
     return r ? [r.fitScale / REGION_ZOOM_OUT / this._base(), r.fitScale * REGION_ZOOM_IN / this._base()] : [1, MAX_ZOOM];
   }
 
+  /**
+   * Knapparna efter zoomen (#3496): "+" och "−" är aria-disabled (dämpade, men kvar i tabbordningen så att tangentbordet inte tappar
+   * sin plats) vid zoomens gräns, och Återställ säger "Hela världen" i vanlig Platt karta men "Återställ kartan" i regionvyn, där
+   * den ramar in platsen igen. Det tillgängliga namnet är alltid "Återställ kartan"; hjälptexten är det som ögat får.
+   */
+  _syncZoomButtons() {
+    const { zoomIn, zoomOut, reset } = this._zoomButtons;
+    const [lo, hi] = this._zoomLimits();
+    const set = (button, off) => { if (off !== (button.getAttribute('aria-disabled') === 'true')) { if (off) button.setAttribute('aria-disabled', 'true'); else button.removeAttribute('aria-disabled'); } };
+    set(zoomIn, this.zoom >= hi - 1e-6);
+    set(zoomOut, this.zoom <= lo + 1e-6);
+    const help = ui(this._region ? 'flat.reset' : 'flat.world');
+    if (reset.title !== help) reset.title = help;
+  }
+
   /** Zooma med faktorn f kring punkten at (i kartans skärmkoordinater, standard mitten). */
   zoomBy(f, at = { x: this.w / 2, y: this.h / 2 }, redraw = true) {
     const [lo, hi] = this._zoomLimits();
     const z = Math.min(hi, Math.max(lo, this.zoom * f));
-    if (z === this.zoom) return;
+    if (z === this.zoom) { this._syncZoomButtons(); return; }
     if (this._region) this._region.moved = true;
     // Punkten under at ska ligga kvar under at
     const ix = this.cx + (at.x - this.w / 2) / this.sx, iy = this.cy + (at.y - this.h / 2) / this.scale;
@@ -325,6 +341,7 @@ export class FlatMap {
     this.cx = ix - (at.x - this.w / 2) / this.sx; this.cy = iy - (at.y - this.h / 2) / this.scale;
     this._clamp();
     if (redraw) this.draw();
+    this._syncZoomButtons();
     this.onZoom?.();
   }
 
@@ -590,6 +607,7 @@ export class FlatMap {
 
   _render() {
     const { ctx, canvas } = this;
+    this._syncZoomButtons(); // zoomen kan ha ändrats av Återställ, en tur, regionvyn eller ytans storlek
     // Renderingsstatus: kartans mitt och zoom, så att webbläsartestet kan se vad som ramades in (#1161)
     this.root.dataset.view = `${(90 - this.cy / IMG_H * 180).toFixed(2)},${(this.cx / IMG_W * 360 - 180).toFixed(2)},${this.zoom.toFixed(2)}`;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
