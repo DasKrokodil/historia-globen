@@ -1,9 +1,9 @@
 # Jämför två tider: en andra lagerbild och tillstånd per vy (#3453)
 
 **Datum:** 2026-12-12
-**Status:** förslag. Inget är byggt före DasKrokodils ja.
+**Status:** beslutat 2026-12-12 (DasKrokodil skrev "Gör som rekommenderat i 3453" i chatten efter rapporten i PR [#3475](https://github.com/DasKrokodil/historia-globen/pull/3475)). Bygget delas upp i #3484 (steg 1, dator) och #3485 (steg 3, reglaget och gränssnittet); mobilen öppnas först efter mätning på en riktig telefon.
 
-## Beslut (föreslaget)
+## Beslut
 Jämförelsen mellan två tider (#248) ritas med **en andra ekvirektangulär lagerbild** (canvas och textur) i `js/globe.js`, i samma storlek som den första (4096×2048 på dator, 2048×1024 på mobil). Lagren får **tillstånd per vy** (`lastYear`, områdesövergångar, dimmans cache) och den skarpa detaljbilden får ett år eller en vy som parameter. Första steget gäller **bara dator**; mobil öppnas efter mätning på en riktig telefon.
 
 ## Varför
