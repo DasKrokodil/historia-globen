@@ -25874,7 +25874,7 @@
    ],
    "flags": [
     {
-     "file": "pakistan-crescent-star",
+     "file": "pakistan",
      "from": 1947,
      "to": 2024,
      "label": {
@@ -25885,6 +25885,7 @@
       "fr": "Drapeau pakistanais à étoile et croissant"
      },
      "sources": [
+      "commons-flagga-pakistan",
       "wp-flag-pakistan"
      ],
      "review": "source-checked"
