@@ -256,15 +256,17 @@ python3 tools/terrang.py --kvar 99 --typ country --push terrang-1
 
 ## Odlad mark ur HYDE (#8)
 
-`tools/hyde_forstudie.py` hämtar bara de filer som behövs ur DANS-zippen (Range-anrop, ungefär 47 MB för två tidssteg) och går bra i molnet:
+`tools/hyde_odling.py` (#3451) hämtar bara de filer som behövs ur DANS-zippen (Range-anrop, cirka 47,5 MB för alla åtta steg, bara odlad mark), räknar ut grova rutnät (0,5°, fyra klasser) och skriver dem till `data/hyde/`. Bara Pythons standardbibliotek. Det går i molnet (hämtning cirka en minut, beräkning cirka tio sekunder), men skriptet fungerar lika bra hemifrån om DANS stoppar molnets adress:
 
 ```bash
-python3 -I tools/hyde_forstudie.py alla --kvar
+python3 -I tools/hyde_odling.py alla --kvar
 ```
 
-- `--kvar` tar bara de tidssteg i skriptets `STEG` som saknas i `data/utkast/hyde/resultat.json` och slår ihop resultatet med det som finns. Stegen 1900 och 1950 lades till efter beslutet 2026-12-02. `--bara 1900AD,1950AD` väljer steg för hand.
-- Utan `--kvar` hämtas och räknas alla steg (cirka 8 minuter). Arbetskatalogen `/tmp/hyde-ra` finns inte kvar mellan sessioner.
-- Lagerbilderna i 4096 × 2048 hamnar i `/tmp/hyde-ra/stora/`; de små förhandsbilderna och klassrutorna i `data/utkast/hyde/`.
+- `--kvar` tar bara de steg som saknar `data/hyde/odling-<steg>.json`; kommandot kan alltså köras om efter ett avbrott. `--bara 4000BC,2000AD` väljer steg för hand.
+- Arbetskatalogen `/tmp/hyde-odling` (hämtade `.asc`-filer, cirka 0,5 GB uppackat) ligger utanför repot och finns inte kvar mellan sessioner. Står inget kvar att hämta tar skriptet inget.
+- `python3 -I tools/hyde_odling.py kontrollera` läser de incheckade filerna och visar summorna per steg mot HYDE:s egna regionsummor och artikelns tabeller, utan nätverk.
+
+Förstudiens verktyg `tools/hyde_forstudie.py` (numpy och Pillow, bete och steget 8000 f.Kr., utdata i `data/utkast/hyde/`) finns kvar tills bygg-PR:en för lagret (#3452) rensar `data/utkast/hyde/`; `hyde_odling.py` hämtar med dess kod.
 
 ## Om något går fel
 

@@ -1,0 +1,140 @@
+# Vapen och statssymboler som saknas på länderkorten (#3205, #2553). Samma format som --lista: Commons-fil<TAB>Wikidata-id (länder) eller plats-id (Härjedalen).
+# Sammanställd 2026-12-12 ur docs/utkast/issue-33*/vapen-lista.txt och docs/utkast/issue-3205-*/vapen-lista.txt; Ghana, Niger, Mauretanien, Senegal, Kamerun och Tchad är redan inlagda (#3361) och ingår inte.
+# Hämta hemma: python3 tools/hamta_lokalt.py --namn vapen-lander --original --lista docs/utkast/vapen-lander/vapen-lista.txt --push
+# Ingenting här är godkänt: licens och motiv kontrolleras per fil på Commons filsida innan något läggs in.
+File:Coat of arms of Burundi.svg	Q967
+File:Coat of arms of Benin.svg	Q962
+File:Coat of arms of Central African Republic.svg	Q929
+File:Coat of arms of the Republic of the Congo.svg	Q971
+File:Coat of arms of Ivory Coast (2).svg	Q1008
+File:Coat of arms of Cape Verde.svg	Q1011
+File:Emblem of Djibouti.svg	Q977
+File:Coat of arms of Gabon.svg	Q1000
+File:Coat of arms of The Gambia.svg	Q1005
+File:Coat of arms of Guinea.svg	Q1006
+File:Coat of arms of Equatorial Guinea.svg	Q983
+File:Emblem of Guinea-Bissau.svg	Q1007
+File:Seal of the Comoros.svg	Q970
+File:Coat of arms of Lesotho.svg	Q1013
+File:Seal of Madagascar.svg	Q1019
+File:Coat of arms of Malawi.svg	Q1020
+File:Emblem of Mozambique.svg	Q1029
+File:Coat of arms of Seychelles.svg	Q1042
+File:Coat of arms of Sierra Leone.svg	Q1044
+File:Coat of arms of Somalia.svg	Q1045
+File:Coat of arms of South Sudan.svg	Q958
+File:Coat of arms of São Tomé and Príncipe.svg	Q1039
+File:Coat of arms of Eswatini.svg	Q1050
+File:Armoiries du Togo.svg	Q945
+File:Coat of arms of Zambia.svg	Q953
+File:Coat of arms of Antigua and Barbuda.svg	Q781
+File:Coat of arms of Barbados (2).svg	Q244
+File:Coat of arms of the Bahamas.svg	Q778
+File:Coat of arms of Cuba.svg	Q241
+File:Coat of arms of Dominica.svg	Q784
+File:Coat of arms of the Dominican Republic.svg	Q786
+File:Coat of arms of Grenada.svg	Q769
+File:Coat of arms of Haiti.svg	Q790
+File:Coat of arms of Jamaica.svg	Q766
+File:Coat of Arms of Saint Kitts and Nevis.svg	Q763
+File:Coat of arms of Saint Lucia.svg	Q760
+File:Coat of arms of Trinidad and Tobago (2025).svg	Q754
+File:Coat of arms of Saint Vincent and the Grenadines.svg	Q757
+File:Coat of arms of Belize.svg	Q242
+File:Coat of arms of Costa Rica.svg	Q800
+File:Coat of arms of Guatemala.svg	Q774
+File:Coat of arms of Honduras.svg	Q783
+File:Coat of arms of Nicaragua.svg	Q811
+File:Coat of arms of Panama.svg	Q804
+File:Coat of arms of El Salvador.svg	Q792
+File:Coat of arms of Argentina.svg	Q414
+File:Escudo de Bolivia.svg	Q750
+File:Coat of arms of Brazil.svg	Q155
+File:Coat of arms of Chile (c).svg	Q298
+File:Coat of arms of Colombia.svg	Q739
+File:Coat of arms of Ecuador.svg	Q736
+File:Coat of arms of Guyana.svg	Q734
+File:Coat of arms of Paraguay.svg	Q733
+File:Coat of arms of Suriname.svg	Q730
+File:Coat of arms of Uruguay.svg	Q77
+File:Coat of arms of Venezuela.svg	Q717
+File:Royal Coat of arms of Canada.svg	Q16
+File:Emblem of Brunei.svg	Q921
+File:Royal arms of Cambodia.svg	Q424
+File:National emblem of Indonesia Garuda Pancasila.svg	Q252
+File:Emblem of Laos (2025-).svg	Q819
+File:Coat of arms of Malaysia.svg	Q833
+File:State emblem of Mongolia.svg	Q711
+File:State Seal of the Republic of the Union of Myanmar.svg	Q836
+File:Emblem of North Korea.svg	Q423
+File:Coat of arms of the Philippines.svg	Q928
+File:Coat of arms of Singapore.svg	Q334
+File:Emblem of South Korea.svg	Q884
+File:Emblem of Thailand.svg	Q869
+File:Coat of arms of East Timor.svg	Q574
+File:Emblem of Vietnam.svg	Q881
+File:Emblem of Yemen (2).svg	Q805
+File:Emblem of Azerbaijan.svg	Q227
+File:Greater coat of arms of Georgia.svg	Q230
+File:Emblem of the United Arab Emirates.svg	Q878
+File:Coat of Arms of The Kingdom of Bahrain.svg	Q398
+File:Coat of arms of Jordan.svg	Q810
+File:National emblem of Oman.svg	Q842
+File:Emblem of Qatar-2022.svg	Q846
+File:Emblem of Turkmenistan.svg	Q874
+File:Emblem of Nepal.svg	Q837
+File:Emblem of Tajikistan.svg	Q863
+File:Emblem of Bhutan.svg	Q917
+File:Emblem of Maldives.svg	Q826
+File:Coat of arms of Fiji.svg	Q712
+File:Coat of arms of Kiribati.svg	Q710
+File:Seal of the Marshall Islands.svg	Q709
+File:Seal of the Federated States of Micronesia.svg	Q702
+File:Coat of arms of Nauru (2020).svg	Q697
+File:Seal of Palau.svg	Q695
+File:National emblem of Papua New Guinea.svg	Q691
+File:Coat of arms of the Solomon Islands.svg	Q685
+File:Public Seal of Samoa.svg	Q683
+File:Coat of arms of Tonga.svg	Q678
+File:Coat of arms of Tuvalu.svg	Q672
+File:Coat of arms of Vanuatu.svg	Q686
+File:Coat of Arms of Andorra.svg	Q228
+File:Staatswappen-Liechtensteins.svg	Q347
+File:Coat of arms of Monaco.svg	Q235
+File:Coat of arms of San Marino.svg	Q238
+File:Coat of arms of Vatican City (2023–present).svg	Q237
+File:Coat of Arms of the Russian Federation.svg	Q159
+File:Coat of arms of Burkina Faso (1997–2025).svg	Q965
+File:Coat of arms of Liberia.svg	Q1014
+File:Emblem of Angola.svg	Q916
+File:Coat of arms of the Democratic Republic of the Congo (black spear).svg	Q974
+File:Coat of arms of Rwanda.svg	Q1037
+File:Coat of arms of Uganda.svg	Q1036
+File:Emblem of Eritrea (or argent azur).svg	Q986
+File:Emblem of Sudan.svg	Q1049
+File:Coat of arms of Tanzania.svg	Q924
+File:Emblem of Algeria.svg	Q262
+File:Seal of the Government of National Unity (Libya).svg	Q1016
+File:Coat of arms of Morocco.svg	Q1028
+File:Coat of arms of Tunisia.svg	Q948
+File:Coat of arms of Botswana.svg	Q963
+File:Coat of arms of Namibia.svg	Q1030
+File:Coat of arms of Zimbabwe.svg	Q954
+File:Coat of arms of Mauritius.svg	Q1027
+File:Coat of arms of Iraq.svg	Q796
+File:Emblem of Iran.svg	Q794
+File:Emblem of Israel.svg	Q801
+File:Coat of arms of Palestine.svg	Q219060
+File:Emblem of Saudi Arabia.svg	Q851
+File:Emblem of Syria (2025–present).svg	Q858
+File:Emblem of the State of Kuwait.svg	Q817
+File:Coat of arms of Lebanon.svg	Q822
+File:Coat of arms of Armenia.svg	Q399
+File:Arms of the Islamic Emirate of Afghanistan.svg	Q889
+File:National emblem of Bangladesh.svg	Q902
+File:Emblem of Kyrgyzstan.svg	Q813
+File:Emblem of Kazakhstan latin.svg	Q232
+File:Emblem of Sri Lanka.svg	Q854
+File:State emblem of Pakistan.svg	Q843
+File:Emblem of Uzbekistan.svg	Q265
+File:Härjedalens vapen.svg	harjedalen
