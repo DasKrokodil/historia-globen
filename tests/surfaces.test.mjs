@@ -184,3 +184,46 @@ test('ett platskort stänger inte menyer eller dialoger, och Escape tar inte med
   assert.ok(!log.includes('layers') && !log.includes('help'));
   assert.equal(s.escape(), false); // inget centralt öppet: panel.js stänger kortet
 });
+
+// Stängregeln (#3495): en dialog ligger överst och ensam, och registret ersätter den handskrivna listan OVERLAY_IDS
+test('en öppnad dialog stänger sidopanelen och platskortet, och close får dialogens id (#3495)', () => {
+  const { log, open, show } = kortSetup();
+  show('panel');
+  show('help');
+  assert.deepEqual(log, ['panel']);
+  log.length = 0;
+  open.delete('help');
+  show('place-card');
+  show('help');
+  assert.deepEqual(log, ['place-card'], 'dialogen stängde platskortet');
+  assert.ok(open.has('help') && !open.has('place-card') && !open.has('panel'));
+  assert.ok(!log.includes('layers'), 'menyerna rörs inte av en dialog');
+});
+
+test('platskortet kan stå kvar när dialogen öppnades inifrån kortet: close får dialogens id och openerOf ger knappen (#3495, #2471)', () => {
+  const s = createSurfaces();
+  const card = { contains: el => el === inside };
+  const inside = { id: 'ordlankar' };
+  let cardOpen = true, helpOpener = inside;
+  s.register('place-card', 'kort', (refocus, by) => { if (by && card.contains(s.openerOf(by))) return; cardOpen = false; }, { isOpen: () => cardOpen, central: false });
+  s.register('help', 'dialog', () => {}, { isOpen: () => true, opener: () => helpOpener });
+  s.opened('help');
+  assert.equal(cardOpen, true, 'Hjälp från kortet låter kortet stå kvar');
+  helpOpener = { id: 'btn-help' };
+  s.opened('help');
+  assert.equal(cardOpen, false, 'Hjälp från knappen stänger kortet');
+});
+
+test('anyOpen() utan grupp säger om någon anmäld yta är öppen, och list() visar ytorna (#3495)', () => {
+  const s = createSurfaces();
+  const open = new Set();
+  for (const [id, group] of [['lang', 'meny'], ['help', 'dialog'], ['panel', 'sidopanel'], ['route-pop', 'popover']]) s.register(id, group, () => open.delete(id), { isOpen: () => open.has(id), central: true });
+  s.register('utan', 'meny', () => {}); // utan isOpen räknas inte
+  assert.equal(s.anyOpen(), false);
+  open.add('lang');
+  assert.equal(s.anyOpen(), true, 'en öppen meny räknas (förut saknades Språk i OVERLAY_IDS)');
+  assert.equal(s.anyOpen('dialog'), false);
+  assert.deepEqual(s.list().map(m => `${m.id}:${m.group}:${m.open}`), ['lang:meny:true', 'help:dialog:false', 'panel:sidopanel:false', 'route-pop:popover:false', 'utan:meny:null']);
+  assert.equal(s.escape(), true, 'en central meny stängs av Escape');
+  assert.equal(s.anyOpen(), false);
+});

@@ -131,7 +131,8 @@ test('knappen Teman står först under Utforska bland knapparna som blir kvar i 
   // Samtidigt flyttas ut ur gruppen i smal skärm (js/ui/viewmenu.js), så Teman blir först kvar
   assert.deepEqual(ids.slice(0, 3), ['btn-panel', 'btn-themes', 'btn-focus']);
   assert.match(html, /id="theme-menu"[^>]*class="[^"]*layer-menu/);
-  assert.match(read('js/surfaces.js'), /OVERLAY_IDS = \[[^\]]*'theme-menu'/);
+  // Lägenas Escape (Platt vy, Fokus, regionvyn) ser menyn genom registret (surfaces.anyOpen(), #3495 ersatte listan OVERLAY_IDS): den måste ha isOpen
+  assert.match(read('js/main.js'), /surfaces\.register\('themes', 'meny'[^\n]*isOpen: \(\) => focusCtl\.themeMenu\.isOpen/);
   assert.match(read('js/main.js'), /surfaces\.register\('themes', 'meny'/);
   assert.match(read('css/style.css'), /\.app\.lesson #btn-themes/, 'Teman döljs i lektionsläget som Sök och följ');
 });
