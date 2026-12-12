@@ -5535,6 +5535,102 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // #3464 (del av #3460): temamärkena (6 × 6 px) och Visste du?-märkena (cirka 13 × 13 px) i tidslinjen får osynliga träffytor på minst 24 px under
+  // märkena, utseendet är oförändrat, en mening om teman finns i Sök och följ, och "Följer" och "Står still" är minst 12 px.
+  await check('tidslinjens temamärken och Visste du?-märken har träffytor på minst 24 px, och teman nämns i Sök och följ (#3464)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    // Mäter ytorna i sidan: zonerna (.tz) ligger i samma ordning som märkena av samma slag
+    const measure = (sel, zsel) => tp.evaluate(([sel, zsel]) => {
+      const marks = [...document.querySelectorAll(sel)], zones = [...document.querySelectorAll(zsel)];
+      const out = { marks: marks.length, zones: zones.length, small: [], off: [], covered: [], isolated: 0, isolatedMiss: [], aboveMiss: [], box: null };
+      const centers = marks.map(m => { const b = m.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, b]; });
+      marks.forEach((m, i) => {
+        const [cx, cy, b] = centers[i], z = zones[i]?.getBoundingClientRect();
+        out.box = out.box ?? [Math.round(b.width), Math.round(b.height)];
+        if (!z) return;
+        if (z.width < 23.5 || z.height < 23.5) out.small.push(`${Math.round(z.width)}×${Math.round(z.height)}`);
+        if (Math.abs(z.left + z.width / 2 - cx) > 2) out.off.push(`${i}: yta ${Math.round(z.left + z.width / 2)} märke ${Math.round(cx)}`);
+        // Märket ligger alltid över ytorna: mitten på märket får aldrig tas av en yta
+        const top = document.elementFromPoint(cx, cy);
+        if (top?.classList.contains('tz')) out.covered.push(`${i}`);
+        // 9 px över märket ligger ytan: ett tryck där ska ta ytan eller en granne, aldrig reglaget under
+        if (top === m) {
+          const above = document.elementFromPoint(cx, cy - 9);
+          if (!above || !(above.classList.contains('tz') || above.matches('.tdot, .tff, .tspan, .troute, .chap, .wmark'))) out.aboveMiss.push(`${i}: ${above?.className || above?.tagName}`);
+        }
+        // Ett märke utan granne inom 30 px: ytan ska ta trycket 9 px åt sidan
+        const alone = centers.every(([x, y], j) => j === i || Math.abs(x - cx) > 30);
+        if (alone) {
+          out.isolated++;
+          const side = document.elementFromPoint(cx + 9, cy);
+          if (!side?.classList.contains('tz')) out.isolatedMiss.push(`${i}: ${side?.className || side?.tagName}`);
+        }
+      });
+      return out;
+    }, [sel, zsel]);
+    const verdict = (what, r, boxMax) => {
+      if (!r.marks) throw new Error(`${what}: inga märken`);
+      if (r.zones !== r.marks) throw new Error(`${what}: ${r.marks} märken men ${r.zones} träffytor`);
+      if (r.small.length) throw new Error(`${what}: ${r.small.length} träffytor under 24 px (${r.small.slice(0, 3).join(', ')})`);
+      if (r.off.length) throw new Error(`${what}: träffytor som inte ligger mitt över märket: ${r.off.slice(0, 3).join('; ')}`);
+      if (r.covered.length) throw new Error(`${what}: en träffyta ligger över märket (${r.covered.length} st)`);
+      if (r.aboveMiss.length) throw new Error(`${what}: ${r.aboveMiss.length} märken har ingen träffyta 9 px över sig: ${r.aboveMiss.slice(0, 3).join('; ')}`);
+      if (r.isolatedMiss.length) throw new Error(`${what}: ${r.isolatedMiss.length} av ${r.isolated} fristående märken har ingen träffyta 9 px åt sidan: ${r.isolatedMiss.slice(0, 3).join('; ')}`);
+      if (r.box[0] > boxMax || r.box[1] > boxMax) throw new Error(`${what}: märkets egen ruta har vuxit till ${r.box.join('×')} px (utseendet ska vara oförändrat)`);
+    };
+    const noHScroll = () => tp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+    try {
+      // 1. Visste du?-märkena vid start
+      await tp.goto(`${BASE}?ny=tz1#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('.tff', { state: 'attached', timeout: T.step });
+      const ff = await measure('.tff', '.tz-ff');
+      verdict('Visste du?-märkena', ff, 14);
+      if (!await noHScroll()) throw new Error('horisontell scroll vid start');
+      // Ett tryck på ytan 9 px över det mest fristående märket visar märkets not (och går vidare till reglaget). I smal skärm ligger märkena för tätt
+      // (74 märken på 368 px) för att ett märke ska ha en egen yta: då prövas bara att ytorna finns (ovan).
+      const target = await tp.evaluate(() => {
+        const marks = [...document.querySelectorAll('.tff')].map(m => { const b = m.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, label: m.getAttribute('aria-label') }; });
+        const gap = a => Math.min(...marks.filter(b => b !== a).map(b => Math.abs(b.x - a.x)));
+        const best = marks.reduce((a, b) => (gap(b) > gap(a) ? b : a));
+        return gap(best) >= 24 ? { x: best.x, y: best.y - 9, label: best.label } : null;
+      });
+      if (target) {
+        await tp.mouse.click(target.x, target.y);
+        await tp.waitForFunction(label => document.getElementById('timeline-mark-note').textContent === label, target.label, { timeout: T.step }).catch(() => { throw new Error(`ett tryck på träffytan över märket visade inte märkets not (${target.label})`); });
+      }
+
+      // 2. Sök och följ nämner teman i fliken Alla
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      await tp.click('#btn-focus');
+      await tp.waitForSelector('#focus-menu .focus-themes-hint', { state: 'visible', timeout: T.step });
+      const hint = await tp.textContent('#focus-menu .focus-themes-hint');
+      if (!/teman/i.test(hint) || /^focus\./.test(hint.trim())) throw new Error(`meningen om teman saknas eller visar en rå nyckel: ${hint}`);
+
+      // 3. Temamärkena i ett publicerat tema, och textstorleken i fokusraden
+      const themes = (await (await tctx.request.get(`${BASE}data/teman.json`)).json()).themes.filter(t => t.review !== 'draft');
+      const theme = themes.find(t => t.id === 'himlen') ?? themes[0];
+      if (!theme) throw new Error('inget publicerat tema i data/teman.json');
+      await tp.goto(`${BASE}?ny=tz2#y=1900&f=theme:${theme.id}`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      await tp.waitForSelector('.tdot', { state: 'attached', timeout: T.step });
+      const dots = await measure('.tdot', '.tz-dot');
+      verdict(`temamärkena i ${theme.id}`, dots, 7);
+      if (!await noHScroll()) throw new Error('horisontell scroll i temat');
+      const sizes = await tp.evaluate(() => ['.focus-label', '.focus-state'].map(sel => {
+        const el = document.querySelector(`#focus-bar ${sel}`);
+        return el && getComputedStyle(el).display !== 'none' ? [sel, parseFloat(getComputedStyle(el).fontSize)] : null;
+      }).filter(Boolean));
+      if (!sizes.some(([sel]) => sel === '.focus-state')) throw new Error('"Står still"/"Följer" syns inte i fokusraden');
+      const small = sizes.filter(([, px]) => px < 12);
+      if (small.length) throw new Error(`text under 12 px i fokusraden: ${small.map(([sel, px]) => `${sel} ${px} px`).join(', ')}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return `${ff.marks} Visste du?-märken och ${dots.marks} temamärken (${theme.id}) har ytor på minst 24 × 24 px under märkena${target ? ', ett tryck på ytan visar noten' : ''}; fokusradens text ${sizes.map(([, px]) => px).join('/')} px`;
+    } finally { await tctx.close(); }
+  });
+
   // #579: platserna (data/platser.json, utan route): Grönland och Aotearoa väljs i Sök och följ, kortet säger vad platsen
   // är och att linjen är dagens gräns, bara händelserna inom gränsen syns, och platsen lämnas med knappen.
   await check('platsen Grönland väljs i Sök och följ och visar bara händelserna inom gränsen (#579)', async () => {
