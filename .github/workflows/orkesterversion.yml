@@ -1,8 +1,9 @@
-# Orkesterns versionskontroll: en gång i veckan (måndag, beslut 2026-12-12) jämförs den installerade versionen av dirigenten och orkestern
-# (raden "Installerad version" i .orchestra/project.md) med de stabila taggarna i upstream-repot.
-# Finns en nyare version skapas ett issue, eller så uppdateras det som redan är öppet. Ingenting importeras
-# automatiskt: uppdateringen görs för hand enligt .orchestra/shared/INSTALL.md när Rikard godkänner.
-# Logiken ligger i .github/scripts/orkesterversion.cjs.
+# Orkesterns versionskontroll och uppdatering: varje måndag jämförs den installerade versionen av dirigenten och
+# orkestern (raden "Installerad version" i .orchestra/project.md) med de stabila taggarna i upstream-repot.
+# Finns en nyare version importerar flödet den med git subtree (enligt .orchestra/shared/INSTALL.md) på en egen
+# gren och öppnar en pull request (beslut 2026-12-12). Flödet slår aldrig ihop något själv: DasKrokodil godkänner
+# genom att slå ihop pull requesten, med "Create a merge commit". Går något fel skapas eller uppdateras i stället
+# ett issue, som förut. Logiken ligger i .github/scripts/orkesterversion.cjs.
 name: Orkesterns version
 
 on:
@@ -11,16 +12,65 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+  pull-requests: write
 
 jobs:
   version:
-    name: Jämför med upstream
+    name: Jämför med upstream och öppna uppdatering
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/github-script@v7
+        with:
+          fetch-depth: 0   # git subtree behöver historiken med tidigare importer
+      - name: Jämför
+        id: jamfor
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const k = require('./.github/scripts/orkesterversion.cjs');
+            const r = await k.forbered({ github, context });
+            core.info(r.skal);
+            core.setOutput('uppdatera', r.uppdatera ? 'ja' : 'nej');
+            core.setOutput('tagg', r.senaste);
+            core.setOutput('inst', r.inst);
+      - name: Importera nya versionen på en egen gren
+        id: importera
+        if: steps.jamfor.outputs.uppdatera == 'ja'
+        continue-on-error: true
+        env:
+          TAGG: ${{ steps.jamfor.outputs.tagg }}
+        run: |
+          set -euo pipefail
+          UPSTREAM=https://github.com/solwation/dirigenten-och-orkestern.git
+          GREN="orkester/uppdatera-$TAGG"
+          if git ls-remote --exit-code --heads origin "$GREN" >/dev/null 2>&1; then
+            echo "Grenen $GREN finns redan; bara pull requesten kontrolleras."; echo "pushad=ja" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          SHA=$(git ls-remote "$UPSTREAM" "refs/tags/$TAGG" "refs/tags/$TAGG^{}" | tail -n1 | cut -f1)
+          test -n "$SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$GREN"
+          git subtree pull --prefix=.orchestra/shared "$UPSTREAM" "$TAGG" --squash -m "Uppdatera orkestern till $TAGG"
+          node .github/scripts/orkesterversion.cjs pin "$TAGG" "$SHA" "$(date -u +%F)"
+          git add .orchestra/project.md
+          git commit -m "Orkestern $TAGG: ny rad för installerad version"
+          git push origin "$GREN"
+          echo "pushad=ja" >> "$GITHUB_OUTPUT"
+      - name: Öppna pull request
+        id: pr
+        if: steps.importera.outputs.pushad == 'ja'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const k = require('./.github/scripts/orkesterversion.cjs');
+            core.info(await k.oppnaPr({ github, context, tagg: '${{ steps.jamfor.outputs.tagg }}', inst: '${{ steps.jamfor.outputs.inst }}' }));
+      - name: Reserv, issue om importen eller pull requesten misslyckades
+        if: steps.jamfor.outputs.uppdatera == 'ja' && (steps.importera.outcome == 'failure' || steps.pr.outcome == 'failure')
+        uses: actions/github-script@v7
         with:
           script: |
             const k = require('./.github/scripts/orkesterversion.cjs');

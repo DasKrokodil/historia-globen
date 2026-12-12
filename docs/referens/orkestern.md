@@ -117,9 +117,10 @@ gemensamma standardvärdena. Arbetssättet är permanent sedan 2026-10-29 (#159)
   Uppdatera enligt [shared/INSTALL.md](../../.orchestra/shared/INSTALL.md).
 - **Uppströmsversioner:** https://github.com/solwation/dirigenten-och-orkestern, kontrolleras när dirigenten startar
   och återanvänds i 24 timmar. Dessutom jämför flödet Orkesterns version (`.github/workflows/orkesterversion.yml`, beslut
-  2026-11-05) varje dag taggen på raden ovan med upstreams stabila taggar och skapar eller uppdaterar ett issue när en
-  nyare version finns. Flödet importerar ingenting. Raden "Installerad version" måste därför behålla formen (tagg `vX.Y.Z`). Relevanta buggfixar föreslås som ett issue här. Andra uppgraderingar är frivilliga.
-  Uppgraderingar importeras bara när Rikard godkänner. Verktyget `gh` finns inte i molnmiljön; använd GitHubs
+  2026-11-05) varje måndag taggen på raden ovan med upstreams stabila taggar och öppnar en pull request som importerar den nya
+  versionen med git subtree (beslut 2026-12-12; går det inte, skapas eller uppdateras ett issue som förut). Flödet slår aldrig ihop själv:
+  DasKrokodil godkänner genom att slå ihop pull requesten med "Create a merge commit". Raden "Installerad version" skrivs om av
+  flödet och måste därför behålla formen (se `.orchestra/project.md`). Läs ändringarna innan du slår ihop; Claude Code kan granska pull requesten. Verktyget `gh` finns inte i molnmiljön; använd GitHubs
   MCP-verktyg eller vanliga git-kommandon.
 
 ## Resurspolicy
