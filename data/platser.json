@@ -338581,6 +338581,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-shape)",
      "source": "commons-flagga-burkina-faso"
+    },
+    {
+     "kind": "arms",
+     "file": "burkina-faso-arms",
+     "caption": {
+      "sv": "Burkina Fasos riksvapen",
+      "en": "Coat of arms of Burkina Faso",
+      "de": "Wappen von Burkina Faso",
+      "es": "Escudo de Burkina Faso",
+      "fr": "Armoiries du Burkina Faso"
+     },
+     "credit": "F l a n k e r, Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-vapen-burkina-faso"
     }
    ],
    "capitals": [
@@ -341723,6 +341737,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-trivial)",
      "source": "commons-flagga-liberia"
+    },
+    {
+     "kind": "arms",
+     "file": "liberia-arms",
+     "caption": {
+      "sv": "Liberias riksvapen",
+      "en": "Coat of arms of Liberia",
+      "de": "Wappen von Liberia",
+      "es": "Escudo de Liberia",
+      "fr": "Armoiries du Libéria"
+     },
+     "credit": "FXXX, Wikimedia Commons",
+     "license": "Public domain (PD-self)",
+     "source": "commons-vapen-liberia"
     }
    ],
    "capitals": [
@@ -343526,6 +343554,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Angola, PD-ineligible)",
      "source": "commons-flagga-angola"
+    },
+    {
+     "kind": "arms",
+     "file": "angola-arms",
+     "caption": {
+      "sv": "Angolas statsemblem",
+      "en": "Emblem of Angola",
+      "de": "Emblem von Angola",
+      "es": "Emblema de Angola",
+      "fr": "Emblème de l’Angola"
+     },
+     "credit": "okänd upphovsperson (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-Angola, PD-ineligible)",
+     "source": "commons-vapen-angola"
     }
    ],
    "capitals": [
@@ -347403,6 +347445,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Democratic Republic of the Congo, PD-ineligible)",
      "source": "commons-flagga-kongo-kinshasa"
+    },
+    {
+     "kind": "arms",
+     "file": "kongo-kinshasa-arms",
+     "caption": {
+      "sv": "Kongo-Kinshasas riksvapen",
+      "en": "Coat of arms of the Democratic Republic of the Congo",
+      "de": "Wappen der Demokratischen Republik Kongo",
+      "es": "Escudo de la República Democrática del Congo",
+      "fr": "Armoiries de la République démocratique du Congo"
+     },
+     "credit": "SVG-image-maker, Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "source": "commons-vapen-kongo-kinshasa"
     }
    ],
    "capitals": [
@@ -354970,6 +355026,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Rwanda, PD-ineligible)",
      "source": "commons-flagga-rwanda"
+    },
+    {
+     "kind": "arms",
+     "file": "rwanda-arms",
+     "caption": {
+      "sv": "Rwandas statsemblem",
+      "en": "Emblem of Rwanda",
+      "de": "Emblem von Ruanda",
+      "es": "Emblema de Ruanda",
+      "fr": "Emblème du Rwanda"
+     },
+     "credit": "FischX och Zscout370, Wikimedia Commons",
+     "license": "CC BY 3.0 eller GFDL (PD-Rwanda)",
+     "source": "commons-vapen-rwanda"
     }
    ],
    "capitals": [
@@ -356330,6 +356400,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Uganda, PD-ineligible)",
      "source": "commons-flagga-uganda"
+    },
+    {
+     "kind": "arms",
+     "file": "uganda-arms",
+     "caption": {
+      "sv": "Ugandas riksvapen",
+      "en": "Coat of arms of Uganda",
+      "de": "Wappen von Uganda",
+      "es": "Escudo de Uganda",
+      "fr": "Armoiries de l’Ouganda"
+     },
+     "credit": "Sodacan, Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-vapen-uganda"
     }
    ],
    "capitals": [
@@ -358719,6 +358803,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Eritrea, PD-OpenClipart)",
      "source": "commons-flagga-eritrea"
+    },
+    {
+     "kind": "arms",
+     "file": "eritrea-arms",
+     "caption": {
+      "sv": "Eritreas statsemblem",
+      "en": "Emblem of Eritrea",
+      "de": "Emblem von Eritrea",
+      "es": "Emblema de Eritrea",
+      "fr": "Emblème de l’Érythrée"
+     },
+     "credit": "SanchoPanzaXXI, Wikimedia Commons",
+     "license": "Public domain (PD-Eritrea)",
+     "source": "commons-vapen-eritrea"
     }
    ],
    "capitals": [
@@ -360702,6 +360800,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Sudan-exempt, PD-ineligible)",
      "source": "commons-flagga-sudan"
+    },
+    {
+     "kind": "arms",
+     "file": "sudan-arms",
+     "caption": {
+      "sv": "Sudans statsemblem",
+      "en": "Emblem of Sudan",
+      "de": "Emblem des Sudan",
+      "es": "Emblema de Sudán",
+      "fr": "Emblème du Soudan"
+     },
+     "credit": "Thommy, Wikimedia Commons",
+     "license": "Public domain (PD-Sudan-exempt) eller CC0 1.0",
+     "source": "commons-vapen-sudan"
     }
    ],
    "capitals": [
@@ -370051,6 +370163,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Algeria, PD-ineligible)",
      "source": "commons-flagga-algeria"
+    },
+    {
+     "kind": "arms",
+     "file": "algeriet-arms",
+     "caption": {
+      "sv": "Algeriets statsemblem",
+      "en": "Emblem of Algeria",
+      "de": "Emblem von Algerien",
+      "es": "Emblema de Argelia",
+      "fr": "Emblème de l’Algérie"
+     },
+     "credit": "Algeriets energiministerium, Wikimedia Commons",
+     "license": "CC BY-SA 4.0 eller public domain (PD-Algeria)",
+     "source": "commons-vapen-algeriet"
     }
    ],
    "capitals": [
@@ -377041,6 +377167,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Morocco, PD-ineligible)",
      "source": "commons-flagga-morocco"
+    },
+    {
+     "kind": "arms",
+     "file": "marocko-arms",
+     "caption": {
+      "sv": "Marockos riksvapen",
+      "en": "Coat of arms of Morocco",
+      "de": "Wappen von Marokko",
+      "es": "Escudo de Marruecos",
+      "fr": "Armoiries du Maroc"
+     },
+     "credit": "Marockos regering, Wikimedia Commons",
+     "license": "Public domain (PD-Morocco-exempt) eller CC BY-SA eller GFDL",
+     "source": "commons-vapen-marocko"
     }
    ],
    "capitals": [
@@ -380906,6 +381046,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Tunisia, PD-ineligible)",
      "source": "commons-flagga-tunisia"
+    },
+    {
+     "kind": "arms",
+     "file": "tunisien-arms",
+     "caption": {
+      "sv": "Tunisiens riksvapen",
+      "en": "Coat of arms of Tunisia",
+      "de": "Wappen von Tunesien",
+      "es": "Escudo de Túnez",
+      "fr": "Armoiries de la Tunisie"
+     },
+     "credit": "FXXX, Wikimedia Commons",
+     "license": "CC BY-SA 3.0 eller GFDL",
+     "source": "commons-vapen-tunisien"
     }
    ],
    "capitals": [
@@ -382504,6 +382658,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Botswana, PD-Shape, PD-ineligible)",
      "source": "commons-flagga-botswana"
+    },
+    {
+     "kind": "arms",
+     "file": "botswana-arms",
+     "caption": {
+      "sv": "Botswanas riksvapen",
+      "en": "Coat of arms of Botswana",
+      "de": "Wappen von Botswana",
+      "es": "Escudo de Botsuana",
+      "fr": "Armoiries du Botswana"
+     },
+     "credit": "okänd upphovsperson (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-Botswana) eller CC BY-SA 3.0 eller GFDL",
+     "source": "commons-vapen-botswana"
     }
    ],
    "capitals": [
@@ -385416,6 +385584,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Namibia)",
      "source": "commons-flagga-namibia"
+    },
+    {
+     "kind": "arms",
+     "file": "namibia-arms",
+     "caption": {
+      "sv": "Namibias riksvapen",
+      "en": "Coat of arms of Namibia",
+      "de": "Wappen von Namibia",
+      "es": "Escudo de Namibia",
+      "fr": "Armoiries de la Namibie"
+     },
+     "credit": "Donald Johnson-Dangerfield, Wikimedia Commons",
+     "license": "Public domain (PD-self)",
+     "source": "commons-vapen-namibia"
     }
    ],
    "capitals": [
@@ -390388,6 +390570,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-shape)",
      "source": "commons-flagga-mauritius"
+    },
+    {
+     "kind": "arms",
+     "file": "mauritius-arms",
+     "caption": {
+      "sv": "Mauritius riksvapen",
+      "en": "Coat of arms of Mauritius",
+      "de": "Wappen von Mauritius",
+      "es": "Escudo de Mauricio",
+      "fr": "Armoiries de Maurice"
+     },
+     "credit": "Escondites, Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-vapen-mauritius"
     }
    ],
    "capitals": [
@@ -390574,6 +390770,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Israel, PD-flag)",
      "source": "commons-flagga-israel"
+    },
+    {
+     "kind": "arms",
+     "file": "israel-arms",
+     "caption": {
+      "sv": "Israels statsemblem",
+      "en": "Emblem of Israel",
+      "de": "Emblem Israels",
+      "es": "Emblema de Israel",
+      "fr": "Emblème d’Israël"
+     },
+     "credit": "Max och Gabriel Shamir (original); Tonyjeff (SVG), Wikimedia Commons",
+     "license": "Public domain (PD-IsraelGov, PD-1996)",
+     "source": "commons-vapen-israel"
     }
    ],
    "capitals": [
@@ -392790,6 +393000,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Iraq, PD-ineligible)",
      "source": "commons-flagga-iraq"
+    },
+    {
+     "kind": "arms",
+     "file": "irak-arms",
+     "caption": {
+      "sv": "Iraks riksvapen",
+      "en": "Coat of arms of Iraq",
+      "de": "Wappen des Irak",
+      "es": "Escudo de Irak",
+      "fr": "Armoiries de l’Irak"
+     },
+     "credit": "Tonyjeff, Omar86, Kafka1 och AnonMoos, Wikimedia Commons",
+     "license": "Public domain (PD-self)",
+     "source": "commons-vapen-irak"
     }
    ],
    "capitals": [
@@ -395976,6 +396200,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Iran, PD-trivial)",
      "source": "commons-flagga-iran"
+    },
+    {
+     "kind": "arms",
+     "file": "iran-arms",
+     "caption": {
+      "sv": "Irans statsemblem",
+      "en": "Emblem of Iran",
+      "de": "Emblem des Iran",
+      "es": "Emblema de Irán",
+      "fr": "Emblème de l’Iran"
+     },
+     "credit": "Madden, Wikimedia Commons",
+     "license": "Public domain (PD-Iran)",
+     "source": "commons-vapen-iran"
     }
    ],
    "capitals": [
@@ -403814,6 +404052,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Lebanon, PD-USGov-CIA-WF, PD-ineligible)",
      "source": "commons-flagga-lebanon"
+    },
+    {
+     "kind": "arms",
+     "file": "libanon-arms",
+     "caption": {
+      "sv": "Libanons riksvapen",
+      "en": "Coat of arms of Lebanon",
+      "de": "Wappen des Libanon",
+      "es": "Escudo del Líbano",
+      "fr": "Armoiries du Liban"
+     },
+     "credit": "Zscout370, Wikimedia Commons",
+     "license": "CC BY-SA 2.5 eller GFDL",
+     "source": "commons-vapen-libanon"
     }
    ],
    "capitals": [
@@ -404539,6 +404791,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-State of Palestine, PD-ineligible)",
      "source": "commons-flagga-palestine"
+    },
+    {
+     "kind": "arms",
+     "file": "palestina-arms",
+     "caption": {
+      "sv": "Palestinas riksvapen",
+      "en": "Coat of arms of Palestine",
+      "de": "Wappen Palästinas",
+      "es": "Escudo de Palestina",
+      "fr": "Armoiries de la Palestine"
+     },
+     "credit": "Colohisto, Wikimedia Commons",
+     "license": "Public domain (PD-State of Palestine)",
+     "source": "commons-vapen-palestina"
     }
    ],
    "capitals": [
@@ -405340,6 +405606,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Saudi Arabia, PD-US-no notice, PD-ineligible)",
      "source": "commons-flagga-saudi-arabia"
+    },
+    {
+     "kind": "arms",
+     "file": "saudiarabien-arms",
+     "caption": {
+      "sv": "Saudiarabiens statsemblem",
+      "en": "Emblem of Saudi Arabia",
+      "de": "Emblem Saudi-Arabiens",
+      "es": "Emblema de Arabia Saudí",
+      "fr": "Emblème de l’Arabie saoudite"
+     },
+     "credit": "Anuskafm, Wikimedia Commons",
+     "license": "Public domain (PD-Saudi Arabia) eller GFDL",
+     "source": "commons-vapen-saudiarabien"
     }
    ],
    "capitals": [
@@ -409506,6 +409786,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain (PD-self, PD-shape)",
      "source": "commons-flagga-syria"
+    },
+    {
+     "kind": "arms",
+     "file": "syrien-arms",
+     "caption": {
+      "sv": "Syriens statsemblem",
+      "en": "Emblem of Syria",
+      "de": "Emblem Syriens",
+      "es": "Emblema de Siria",
+      "fr": "Emblème de la Syrie"
+     },
+     "credit": "FossilDS och Freedoxm, Wikimedia Commons",
+     "license": "Public domain (PD-Syria, PD-ineligible)",
+     "source": "commons-vapen-syrien"
     }
    ],
    "capitals": [
@@ -417843,6 +418137,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-AM-exempt)",
      "source": "commons-flagga-armenia"
+    },
+    {
+     "kind": "arms",
+     "file": "armenien-arms",
+     "caption": {
+      "sv": "Armeniens riksvapen",
+      "en": "Coat of arms of Armenia",
+      "de": "Wappen Armeniens",
+      "es": "Escudo de Armenia",
+      "fr": "Armoiries de l’Arménie"
+     },
+     "credit": "okänd upphovsperson (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-AM-exempt)",
+     "source": "commons-vapen-armenien"
     }
    ],
    "capitals": [
@@ -420642,6 +420950,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain (PD-ancient-script)",
      "source": "commons-flagga-afghanistan"
+    },
+    {
+     "kind": "arms",
+     "file": "afghanistan-arms",
+     "caption": {
+      "sv": "Vapen som talibanstyret använder",
+      "en": "Arms used by the Taliban government",
+      "de": "Wappen der Taliban-Regierung",
+      "es": "Escudo usado por el gobierno talibán",
+      "fr": "Armoiries utilisées par le gouvernement taliban"
+     },
+     "credit": "okänd upphovsperson (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-Afghanistan)",
+     "source": "commons-vapen-afghanistan"
     }
    ],
    "capitals": [
@@ -430032,6 +430354,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-KG-exempt)",
      "source": "commons-flagga-kyrgyzstan"
+    },
+    {
+     "kind": "arms",
+     "file": "kirgizistan-arms",
+     "caption": {
+      "sv": "Kirgizistans statsemblem",
+      "en": "Emblem of Kyrgyzstan",
+      "de": "Emblem Kirgisistans",
+      "es": "Emblema de Kirguistán",
+      "fr": "Emblème du Kirghizistan"
+     },
+     "credit": "A. Abdraev och S. Dubanaev (1994); standardiserad version: Nurbek Nasyr, Wikimedia Commons",
+     "license": "Public domain (PD-KG-exempt)",
+     "source": "commons-vapen-kirgizistan"
     }
    ],
    "capitals": [
@@ -435837,6 +436173,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-KZ-exempt)",
      "source": "commons-flagga-kazakhstan"
+    },
+    {
+     "kind": "arms",
+     "file": "kazakstan-arms",
+     "caption": {
+      "sv": "Kazakstans statsemblem",
+      "en": "Emblem of Kazakhstan",
+      "de": "Emblem Kasachstans",
+      "es": "Emblema de Kazajistán",
+      "fr": "Emblème du Kazakhstan"
+     },
+     "credit": "Kazakstans regering; SVG: Bingread, Wikimedia Commons",
+     "license": "Public domain (PD-KZ-exempt)",
+     "source": "commons-vapen-kazakstan"
     }
    ],
    "capitals": [
@@ -454187,6 +454537,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-UZ-exempt)",
      "source": "commons-flagga-uzbekistan"
+    },
+    {
+     "kind": "arms",
+     "file": "uzbekistan-arms",
+     "caption": {
+      "sv": "Uzbekistans statsemblem",
+      "en": "Emblem of Uzbekistan",
+      "de": "Emblem Usbekistans",
+      "es": "Emblema de Uzbekistán",
+      "fr": "Emblème de l’Ouzbékistan"
+     },
+     "credit": "okänd upphovsperson (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-UZ-exempt)",
+     "source": "commons-vapen-uzbekistan"
     }
    ],
    "capitals": [
@@ -463738,6 +464102,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-AZ-exempt, PD-shape)",
      "source": "commons-flagga-azerbaijan"
+    },
+    {
+     "kind": "arms",
+     "file": "azerbajdzjan-arms",
+     "caption": {
+      "sv": "Azerbajdzjans statsemblem",
+      "en": "Emblem of Azerbaijan",
+      "de": "Emblem Aserbaidschans",
+      "es": "Emblema de Azerbaiyán",
+      "fr": "Emblème de l’Azerbaïdjan"
+     },
+     "credit": "Zscout370, Wikimedia Commons",
+     "license": "Public domain (PD-AZ-exempt)",
+     "source": "commons-vapen-azerbajdzjan"
     }
    ],
    "capitals": [
@@ -467066,6 +467444,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-ineligible, PD-GE-exempt)",
      "source": "commons-flagga-georgia"
+    },
+    {
+     "kind": "arms",
+     "file": "georgien-arms",
+     "caption": {
+      "sv": "Georgiens riksvapen",
+      "en": "Coat of arms of Georgia",
+      "de": "Wappen Georgiens",
+      "es": "Escudo de Georgia",
+      "fr": "Armoiries de la Géorgie"
+     },
+     "credit": "Mamuka Gongadze; SVG: Vakhtang Jokhadze, Wikimedia Commons",
+     "license": "Public domain (PD-GE-exempt)",
+     "source": "commons-vapen-georgien"
     }
    ],
    "capitals": [
@@ -469330,6 +469722,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-United Arab Emirates, PD-ineligible)",
      "source": "commons-flagga-united-arab-emirates"
+    },
+    {
+     "kind": "arms",
+     "file": "forenade-arabemiraten-arms",
+     "caption": {
+      "sv": "Förenade arabemiratens statsemblem",
+      "en": "Emblem of the United Arab Emirates",
+      "de": "Emblem der Vereinigten Arabischen Emirate",
+      "es": "Emblema de los Emiratos Árabes Unidos",
+      "fr": "Emblème des Émirats arabes unis"
+     },
+     "credit": "Förenade arabemiratens regering, Wikimedia Commons",
+     "license": "Public domain (PD-UAEGov, PD-ineligible)",
+     "source": "commons-vapen-forenade-arabemiraten"
     }
    ],
    "capitals": [
@@ -475886,6 +476292,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-OpenClipart, PD-TK-exempt)",
      "source": "commons-flagga-turkmenistan"
+    },
+    {
+     "kind": "arms",
+     "file": "turkmenistan-arms",
+     "caption": {
+      "sv": "Turkmenistans statsemblem",
+      "en": "Emblem of Turkmenistan",
+      "de": "Emblem Turkmenistans",
+      "es": "Emblema de Turkmenistán",
+      "fr": "Emblème du Turkménistan"
+     },
+     "credit": "Inductiveload, Wikimedia Commons",
+     "license": "Public domain (PD-TK-exempt)",
+     "source": "commons-vapen-turkmenistan"
     }
    ],
    "capitals": [
@@ -482801,6 +483221,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-OpenClipart, PD-TJ-exempt)",
      "source": "commons-flagga-tajikistan"
+    },
+    {
+     "kind": "arms",
+     "file": "tadzjikistan-arms",
+     "caption": {
+      "sv": "Tadzjikistans statsemblem",
+      "en": "Emblem of Tajikistan",
+      "de": "Emblem Tadschikistans",
+      "es": "Emblema de Tayikistán",
+      "fr": "Emblème du Tadjikistan"
+     },
+     "credit": "okänd upphovsperson (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-TJ-exempt)",
+     "source": "commons-vapen-tadzjikistan"
     }
    ],
    "capitals": [
@@ -531494,6 +531928,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-ineligible, PD-OpenClipart)",
      "source": "commons-flagga-eswatini"
+    },
+    {
+     "kind": "arms",
+     "file": "swaziland-arms",
+     "caption": {
+      "sv": "Swazilands riksvapen",
+      "en": "Coat of arms of Eswatini",
+      "de": "Wappen Eswatinis",
+      "es": "Escudo de Suazilandia",
+      "fr": "Armoiries d’Eswatini"
+     },
+     "credit": "RoyFocker 12, Wikimedia Commons",
+     "license": "Public domain (PD-self)",
+     "source": "commons-vapen-swaziland"
     }
    ],
    "capitals": [
@@ -533861,6 +534309,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Zambia, PD-ineligible)",
      "source": "commons-flagga-zambia"
+    },
+    {
+     "kind": "arms",
+     "file": "zambia-arms",
+     "caption": {
+      "sv": "Zambias riksvapen",
+      "en": "Coat of arms of Zambia",
+      "de": "Wappen Sambias",
+      "es": "Escudo de Zambia",
+      "fr": "Armoiries de la Zambie"
+     },
+     "credit": "FXXX, Wikimedia Commons",
+     "license": "Public domain (PD-self)",
+     "source": "commons-vapen-zambia"
     }
    ],
    "capitals": [
@@ -538320,6 +538782,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-flag)",
      "source": "commons-flagga-brunei"
+    },
+    {
+     "kind": "arms",
+     "file": "brunei-arms",
+     "caption": {
+      "sv": "Bruneis statsemblem",
+      "en": "Emblem of Brunei",
+      "de": "Emblem Bruneis",
+      "es": "Emblema de Brunéi",
+      "fr": "Emblème du Brunei"
+     },
+     "credit": "okänd upphovsperson (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-OpenClipart)",
+     "source": "commons-vapen-brunei"
     }
    ],
    "capitals": [
@@ -564399,6 +564875,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Malaysia, PD-self)",
      "source": "commons-flagga-malaysia"
+    },
+    {
+     "kind": "arms",
+     "file": "malaysia-arms",
+     "caption": {
+      "sv": "Malaysias riksvapen",
+      "en": "Coat of arms of Malaysia",
+      "de": "Wappen Malaysias",
+      "es": "Escudo de Malasia",
+      "fr": "Armoiries de la Malaisie"
+     },
+     "credit": "flera upphovspersoner (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-Malaysia, PD-1996)",
+     "source": "commons-vapen-malaysia"
     }
    ],
    "capitals": [
@@ -568894,6 +569384,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Mongolia-exempt)",
      "source": "commons-flagga-mongolia"
+    },
+    {
+     "kind": "arms",
+     "file": "mongoliet-arms",
+     "caption": {
+      "sv": "Mongoliets statsemblem",
+      "en": "Emblem of Mongolia",
+      "de": "Emblem der Mongolei",
+      "es": "Emblema de Mongolia",
+      "fr": "Emblème de la Mongolie"
+     },
+     "credit": "Tseveendorjiin Oidov, Wikimedia Commons",
+     "license": "Public domain (PD-Mongolia-exempt)",
+     "source": "commons-vapen-mongoliet"
     }
    ],
    "capitals": [
@@ -592424,6 +592928,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-South Korea, PD-flag)",
      "source": "commons-flagga-south-korea"
+    },
+    {
+     "kind": "arms",
+     "file": "sydkorea-arms",
+     "caption": {
+      "sv": "Sydkoreas statsemblem",
+      "en": "Emblem of South Korea",
+      "de": "Emblem Südkoreas",
+      "es": "Emblema de Corea del Sur",
+      "fr": "Emblème de la Corée du Sud"
+     },
+     "credit": "Sydkoreas regering, Wikimedia Commons",
+     "license": "Public domain (PD-South Korea-exempt)",
+     "source": "commons-vapen-sydkorea"
     }
    ],
    "capitals": [
@@ -600762,6 +601280,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Vietnam, PD-ineligible)",
      "source": "commons-flagga-vietnam"
+    },
+    {
+     "kind": "arms",
+     "file": "vietnam-arms",
+     "caption": {
+      "sv": "Vietnams statsemblem",
+      "en": "Emblem of Vietnam",
+      "de": "Emblem Vietnams",
+      "es": "Emblema de Vietnam",
+      "fr": "Emblème du Vietnam"
+     },
+     "credit": "Bùi Trang Chước, Wikimedia Commons",
+     "license": "Public domain (PD-VietnamGov)",
+     "source": "commons-vapen-vietnam"
     }
    ],
    "capitals": [
@@ -606271,6 +606803,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-antigua-and-barbuda"
+    },
+    {
+     "kind": "arms",
+     "file": "antigua-och-barbuda-arms",
+     "caption": {
+      "sv": "Antigua och Barbudas riksvapen",
+      "en": "Coat of arms of Antigua and Barbuda",
+      "de": "Wappen von Antigua und Barbuda",
+      "es": "Escudo de Antigua y Barbuda",
+      "fr": "Armoiries d’Antigua-et-Barbuda"
+     },
+     "credit": "LadyofHats, Wikimedia Commons",
+     "license": "Public domain (PD-user)",
+     "source": "commons-vapen-antigua-och-barbuda"
     }
    ],
    "capitals": [
@@ -606512,6 +607058,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-barbados"
+    },
+    {
+     "kind": "arms",
+     "file": "barbados-arms",
+     "caption": {
+      "sv": "Barbados riksvapen",
+      "en": "Coat of arms of Barbados",
+      "de": "Wappen von Barbados",
+      "es": "Escudo de Barbados",
+      "fr": "Armoiries de la Barbade"
+     },
+     "credit": "Neville C. Connell (original); SVG se filsidan, Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-vapen-barbados"
     }
    ],
    "capitals": [
@@ -607898,6 +608458,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-kuba"
+    },
+    {
+     "kind": "arms",
+     "file": "kuba-arms",
+     "caption": {
+      "sv": "Kubas riksvapen",
+      "en": "Coat of arms of Cuba",
+      "de": "Wappen Kubas",
+      "es": "Escudo de Cuba",
+      "fr": "Armoiries de Cuba"
+     },
+     "credit": "Miguel Teurbe Tolón (1849), Wikimedia Commons",
+     "license": "Public domain (PD-Cuba, PD-old)",
+     "source": "commons-vapen-kuba"
     }
    ],
    "capitals": [
@@ -609438,6 +610012,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-dominikanska-republiken"
+    },
+    {
+     "kind": "arms",
+     "file": "dominikanska-republiken-arms",
+     "caption": {
+      "sv": "Dominikanska republikens riksvapen",
+      "en": "Coat of arms of the Dominican Republic",
+      "de": "Wappen der Dominikanischen Republik",
+      "es": "Escudo de la República Dominicana",
+      "fr": "Armoiries de la République dominicaine"
+     },
+     "credit": "flera upphovspersoner (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-Dominican Republic, PD-ineligible)",
+     "source": "commons-vapen-dominikanska-republiken"
     }
    ],
    "capitals": [
@@ -610215,6 +610803,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-grenada"
+    },
+    {
+     "kind": "arms",
+     "file": "grenada-arms",
+     "caption": {
+      "sv": "Grenadas riksvapen",
+      "en": "Coat of arms of Grenada",
+      "de": "Wappen Grenadas",
+      "es": "Escudo de Granada",
+      "fr": "Armoiries de la Grenade"
+     },
+     "credit": "Sodacan, Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "source": "commons-vapen-grenada"
     }
    ],
    "capitals": [
@@ -610362,6 +610964,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen: bara fälten, statsvapnet är utelämnat",
      "license": "Public domain",
      "source": "commons-flagga-haiti"
+    },
+    {
+     "kind": "arms",
+     "file": "haiti-arms",
+     "caption": {
+      "sv": "Haitis riksvapen",
+      "en": "Coat of arms of Haiti",
+      "de": "Wappen Haitis",
+      "es": "Escudo de Haití",
+      "fr": "Armoiries d’Haïti"
+     },
+     "credit": "Lokal Profil och Myriam Thyes, Wikimedia Commons",
+     "license": "Public domain (PD-retouched-user, PD-user-w, PD-US-1978-89)",
+     "source": "commons-vapen-haiti"
     }
    ],
    "capitals": [
@@ -611530,6 +612146,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-saint-kitts-and-nevis"
+    },
+    {
+     "kind": "arms",
+     "file": "saint-kitts-och-nevis-arms",
+     "caption": {
+      "sv": "Saint Kitts och Nevis riksvapen",
+      "en": "Coat of arms of Saint Kitts and Nevis",
+      "de": "Wappen von St. Kitts und Nevis",
+      "es": "Escudo de San Cristóbal y Nieves",
+      "fr": "Armoiries de Saint-Christophe-et-Niévès"
+     },
+     "credit": "BaronJaguar, Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "source": "commons-vapen-saint-kitts-och-nevis"
     }
    ],
    "capitals": [
@@ -611926,6 +612556,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-trinidad-and-tobago"
+    },
+    {
+     "kind": "arms",
+     "file": "trinidad-och-tobago-arms",
+     "caption": {
+      "sv": "Trinidad och Tobagos riksvapen",
+      "en": "Coat of arms of Trinidad and Tobago",
+      "de": "Wappen von Trinidad und Tobago",
+      "es": "Escudo de Trinidad y Tobago",
+      "fr": "Armoiries de Trinité-et-Tobago"
+     },
+     "credit": "BaronJaguar, Wikimedia Commons",
+     "license": "CC BY 4.0",
+     "source": "commons-vapen-trinidad-och-tobago"
     }
    ],
    "capitals": [
@@ -612303,6 +612947,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-saint-vincent"
+    },
+    {
+     "kind": "arms",
+     "file": "saint-vincent-och-grenadinerna-arms",
+     "caption": {
+      "sv": "Saint Vincent och Grenadinernas riksvapen",
+      "en": "Coat of arms of Saint Vincent and the Grenadines",
+      "de": "Wappen von St. Vincent und die Grenadinen",
+      "es": "Escudo de San Vicente y las Granadinas",
+      "fr": "Armoiries de Saint-Vincent-et-les-Grenadines"
+     },
+     "credit": "Prez001, Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-vapen-saint-vincent-och-grenadinerna"
     }
    ],
    "capitals": [
@@ -612598,6 +613256,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-belize"
+    },
+    {
+     "kind": "arms",
+     "file": "belize-arms",
+     "caption": {
+      "sv": "Belizes riksvapen",
+      "en": "Coat of arms of Belize",
+      "de": "Wappen von Belize",
+      "es": "Escudo de Belice",
+      "fr": "Armoiries du Belize"
+     },
+     "credit": "Caleb Moore (original), Wikimedia Commons",
+     "license": "Public domain (PD-Author)",
+     "source": "commons-vapen-belize"
     }
    ],
    "capitals": [
@@ -613413,6 +614085,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-costa-rica"
+    },
+    {
+     "kind": "arms",
+     "file": "costa-rica-arms",
+     "caption": {
+      "sv": "Costa Ricas riksvapen",
+      "en": "Coat of arms of Costa Rica",
+      "de": "Wappen von Costa Rica",
+      "es": "Escudo de Costa Rica",
+      "fr": "Armoiries du Costa Rica"
+     },
+     "credit": "HansenBCN (original från xrmap), Wikimedia Commons",
+     "license": "Public domain (PD-because, upphovspersonen har friskrivit sig)",
+     "source": "commons-vapen-costa-rica"
     }
    ],
    "capitals": [
@@ -614599,6 +615285,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-guatemala"
+    },
+    {
+     "kind": "arms",
+     "file": "guatemala-arms",
+     "caption": {
+      "sv": "Guatemalas riksvapen",
+      "en": "Coat of arms of Guatemala",
+      "de": "Wappen von Guatemala",
+      "es": "Escudo de Guatemala",
+      "fr": "Armoiries du Guatemala"
+     },
+     "credit": "K21edgo, Wikimedia Commons",
+     "license": "Public domain (PD-Guatemala-exempt)",
+     "source": "commons-vapen-guatemala"
     }
    ],
    "capitals": [
@@ -616295,6 +616995,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-honduras"
+    },
+    {
+     "kind": "arms",
+     "file": "honduras-arms",
+     "caption": {
+      "sv": "Honduras riksvapen",
+      "en": "Coat of arms of Honduras",
+      "de": "Wappen von Honduras",
+      "es": "Escudo de Honduras",
+      "fr": "Armoiries du Honduras"
+     },
+     "credit": "Kes47, Wikimedia Commons",
+     "license": "Public domain (PD-self)",
+     "source": "commons-vapen-honduras"
     }
    ],
    "capitals": [
@@ -620546,6 +621260,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-panama"
+    },
+    {
+     "kind": "arms",
+     "file": "panama-arms",
+     "caption": {
+      "sv": "Panamas riksvapen",
+      "en": "Coat of arms of Panama",
+      "de": "Wappen von Panama",
+      "es": "Escudo de Panamá",
+      "fr": "Armoiries du Panama"
+     },
+     "credit": "Milenioscuro, Wikimedia Commons",
+     "license": "Public domain (PD-Panama) eller CC0 1.0",
+     "source": "commons-vapen-panama"
     }
    ],
    "capitals": [
@@ -622128,6 +622856,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen: bara fälten, statsvapnet är utelämnat",
      "license": "Public domain",
      "source": "commons-flagga-el-salvador"
+    },
+    {
+     "kind": "arms",
+     "file": "el-salvador-arms",
+     "caption": {
+      "sv": "El Salvadors riksvapen",
+      "en": "Coat of arms of El Salvador",
+      "de": "Wappen von El Salvador",
+      "es": "Escudo de El Salvador",
+      "fr": "Armoiries du Salvador"
+     },
+     "credit": "flera upphovspersoner (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-xrmap, PD-old-50-1923)",
+     "source": "commons-vapen-el-salvador"
     }
    ],
    "capitals": [
@@ -623087,6 +623829,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-argentina"
+    },
+    {
+     "kind": "arms",
+     "file": "argentina-arms",
+     "caption": {
+      "sv": "Argentinas riksvapen",
+      "en": "Coat of arms of Argentina",
+      "de": "Wappen Argentiniens",
+      "es": "Escudo de Argentina",
+      "fr": "Armoiries de l’Argentine"
+     },
+     "credit": "Argentinas regering, Wikimedia Commons",
+     "license": "Public domain (PD-AR-Anonymous, PD-US-expired, PD-self)",
+     "source": "commons-vapen-argentina"
     }
    ],
    "capitals": [
@@ -633472,6 +634228,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-bolivia"
+    },
+    {
+     "kind": "arms",
+     "file": "bolivia-arms",
+     "caption": {
+      "sv": "Bolivias riksvapen",
+      "en": "Coat of arms of Bolivia",
+      "de": "Wappen Boliviens",
+      "es": "Escudo de Bolivia",
+      "fr": "Armoiries de la Bolivie"
+     },
+     "credit": "flera upphovspersoner (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-self, PD-Bolivia, PD-ineligible)",
+     "source": "commons-vapen-bolivia"
     }
    ],
    "capitals": [
@@ -638340,6 +639110,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-brasilien"
+    },
+    {
+     "kind": "arms",
+     "file": "brasilien-arms",
+     "caption": {
+      "sv": "Brasiliens riksvapen",
+      "en": "Coat of arms of Brazil",
+      "de": "Wappen Brasiliens",
+      "es": "Escudo de Brasil",
+      "fr": "Armoiries du Brésil"
+     },
+     "credit": "Brasiliens regering, Wikimedia Commons",
+     "license": "Public domain (PD-BrazilGov)",
+     "source": "commons-vapen-brasilien"
     }
    ],
    "capitals": [
@@ -653587,6 +654371,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-chile"
+    },
+    {
+     "kind": "arms",
+     "file": "chile-arms",
+     "caption": {
+      "sv": "Chiles riksvapen",
+      "en": "Coat of arms of Chile",
+      "de": "Wappen Chiles",
+      "es": "Escudo de Chile",
+      "fr": "Armoiries du Chili"
+     },
+     "credit": "okänd upphovsperson (se filsidan), Wikimedia Commons",
+     "license": "CC BY-SA 3.0 eller public domain (PD-Chile)",
+     "source": "commons-vapen-chile"
     }
    ],
    "capitals": [
@@ -665719,6 +666517,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-colombia"
+    },
+    {
+     "kind": "arms",
+     "file": "colombia-arms",
+     "caption": {
+      "sv": "Colombias riksvapen",
+      "en": "Coat of arms of Colombia",
+      "de": "Wappen Kolumbiens",
+      "es": "Escudo de Colombia",
+      "fr": "Armoiries de la Colombie"
+     },
+     "credit": "flera upphovspersoner (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-Colombia)",
+     "source": "commons-vapen-colombia"
     }
    ],
    "capitals": [
@@ -671852,6 +672664,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen: bara fälten, statsvapnet är utelämnat",
      "license": "Public domain",
      "source": "commons-flagga-ecuador"
+    },
+    {
+     "kind": "arms",
+     "file": "ecuador-arms",
+     "caption": {
+      "sv": "Ecuadors riksvapen",
+      "en": "Coat of arms of Ecuador",
+      "de": "Wappen Ecuadors",
+      "es": "Escudo de Ecuador",
+      "fr": "Armoiries de l’Équateur"
+     },
+     "credit": "Ysangkok m.fl., Wikimedia Commons",
+     "license": "Public domain (PD-OpenClipart)",
+     "source": "commons-vapen-ecuador"
     }
    ],
    "capitals": [
@@ -674786,6 +675612,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-guyana"
+    },
+    {
+     "kind": "arms",
+     "file": "guyana-arms",
+     "caption": {
+      "sv": "Guyanas riksvapen",
+      "en": "Coat of arms of Guyana",
+      "de": "Wappen Guyanas",
+      "es": "Escudo de Guyana",
+      "fr": "Armoiries du Guyana"
+     },
+     "credit": "Sodacan, Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-vapen-guyana"
     }
    ],
    "capitals": [
@@ -677773,6 +678613,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-paraguay"
+    },
+    {
+     "kind": "arms",
+     "file": "paraguay-arms",
+     "caption": {
+      "sv": "Paraguays riksvapen",
+      "en": "Coat of arms of Paraguay",
+      "de": "Wappen Paraguays",
+      "es": "Escudo de Paraguay",
+      "fr": "Armoiries du Paraguay"
+     },
+     "credit": "Ysangkok, Wikimedia Commons",
+     "license": "Public domain (PD-Paraguay, PD-ineligible)",
+     "source": "commons-vapen-paraguay"
     }
    ],
    "capitals": [
@@ -680912,6 +681766,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-surinam"
+    },
+    {
+     "kind": "arms",
+     "file": "surinam-arms",
+     "caption": {
+      "sv": "Surinams riksvapen",
+      "en": "Coat of arms of Suriname",
+      "de": "Wappen Surinames",
+      "es": "Escudo de Surinam",
+      "fr": "Armoiries du Suriname"
+     },
+     "credit": "Brokopondo (original), Wikimedia Commons",
+     "license": "Public domain (PD-self)",
+     "source": "commons-vapen-surinam"
     }
    ],
    "capitals": [
@@ -683095,6 +683963,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-uruguay"
+    },
+    {
+     "kind": "arms",
+     "file": "uruguay-arms",
+     "caption": {
+      "sv": "Uruguays riksvapen",
+      "en": "Coat of arms of Uruguay",
+      "de": "Wappen Uruguays",
+      "es": "Escudo de Uruguay",
+      "fr": "Armoiries de l’Uruguay"
+     },
+     "credit": "Tatoute (SVG); originalet okänt, Wikimedia Commons",
+     "license": "Public domain (PD-Uruguay-anon, PD-self)",
+     "source": "commons-vapen-uruguay"
     }
    ],
    "capitals": [
@@ -745886,6 +746768,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-marshall-islands"
+    },
+    {
+     "kind": "arms",
+     "file": "marshalloarna-arms",
+     "caption": {
+      "sv": "Marshallöarnas statssigill",
+      "en": "Seal of the Marshall Islands",
+      "de": "Siegel der Marshallinseln",
+      "es": "Sello de las Islas Marshall",
+      "fr": "Sceau des îles Marshall"
+     },
+     "credit": "Ericmetro, Wikimedia Commons",
+     "license": "Public domain (PD-MH, PD-self)",
+     "source": "commons-vapen-marshalloarna"
     }
    ],
    "capitals": [
@@ -746201,6 +747097,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-micronesia"
+    },
+    {
+     "kind": "arms",
+     "file": "mikronesiska-federationen-arms",
+     "caption": {
+      "sv": "Mikronesiska federationens statssigill",
+      "en": "Seal of the Federated States of Micronesia",
+      "de": "Siegel der Föderierten Staaten von Mikronesien",
+      "es": "Sello de los Estados Federados de Micronesia",
+      "fr": "Sceau des États fédérés de Micronésie"
+     },
+     "credit": "Aotearoa (original), Wikimedia Commons",
+     "license": "Public domain (PD-self)",
+     "source": "commons-vapen-mikronesiska-federationen"
     }
    ],
    "capitals": [
@@ -746520,6 +747430,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-nauru"
+    },
+    {
+     "kind": "arms",
+     "file": "nauru-arms",
+     "caption": {
+      "sv": "Naurus riksvapen",
+      "en": "Coat of arms of Nauru",
+      "de": "Wappen Naurus",
+      "es": "Escudo de Nauru",
+      "fr": "Armoiries de Nauru"
+     },
+     "credit": "Designism, Wikimedia Commons",
+     "license": "Public domain (PD-NRGov) eller CC0 1.0",
+     "source": "commons-vapen-nauru"
     }
    ],
    "capitals": [
@@ -746670,6 +747594,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-palau-kort"
+    },
+    {
+     "kind": "arms",
+     "file": "palau-arms",
+     "caption": {
+      "sv": "Palaus statssigill",
+      "en": "Seal of Palau",
+      "de": "Siegel Palaus",
+      "es": "Sello de Palaos",
+      "fr": "Sceau des Palaos"
+     },
+     "credit": "Washiucho (original), Wikimedia Commons",
+     "license": "Public domain (PD-Palau)",
+     "source": "commons-vapen-palau"
     }
    ],
    "capitals": [
@@ -752397,6 +753335,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-tonga-kort"
+    },
+    {
+     "kind": "arms",
+     "file": "tonga-arms",
+     "caption": {
+      "sv": "Tongas riksvapen",
+      "en": "Coat of arms of Tonga",
+      "de": "Wappen Tongas",
+      "es": "Escudo de Tonga",
+      "fr": "Armoiries des Tonga"
+     },
+     "credit": "Shirley Baker (ursprunglig design, 1836); SVG se filsidan, Wikimedia Commons",
+     "license": "CC BY-SA 2.5 eller public domain (PD-Tonga)",
+     "source": "commons-vapen-tonga"
     }
    ],
    "capitals": [
@@ -752644,6 +753596,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-tuvalu-kort"
+    },
+    {
+     "kind": "arms",
+     "file": "tuvalu-arms",
+     "caption": {
+      "sv": "Tuvalus riksvapen",
+      "en": "Coat of arms of Tuvalu",
+      "de": "Wappen Tuvalus",
+      "es": "Escudo de Tuvalu",
+      "fr": "Armoiries de Tuvalu"
+     },
+     "credit": "Denelson83, Wikimedia Commons",
+     "license": "CC BY-SA 3.0 eller GFDL",
+     "source": "commons-vapen-tuvalu"
     }
    ],
    "capitals": [
@@ -753892,6 +754858,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-andorra"
+    },
+    {
+     "kind": "arms",
+     "file": "andorra-arms",
+     "caption": {
+      "sv": "Andorras riksvapen",
+      "en": "Coat of arms of Andorra",
+      "de": "Wappen Andorras",
+      "es": "Escudo de Andorra",
+      "fr": "Armoiries d’Andorre"
+     },
+     "credit": "Heralder, Wikimedia Commons",
+     "license": "CC BY-SA 3.0 eller GFDL",
+     "source": "commons-vapen-andorra"
     }
    ],
    "capitals": [
@@ -754306,6 +755286,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen: bara fälten, vapnet eller kronan är utelämnat",
      "license": "Public domain",
      "source": "commons-flagga-liechtenstein"
+    },
+    {
+     "kind": "arms",
+     "file": "liechtenstein-arms",
+     "caption": {
+      "sv": "Liechtensteins riksvapen",
+      "en": "Coat of arms of Liechtenstein",
+      "de": "Wappen Liechtensteins",
+      "es": "Escudo de Liechtenstein",
+      "fr": "Armoiries du Liechtenstein"
+     },
+     "credit": "Added Ramos (SVG), Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-vapen-liechtenstein"
     }
    ],
    "capitals": [
@@ -754757,6 +755751,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-monaco"
+    },
+    {
+     "kind": "arms",
+     "file": "monaco-arms",
+     "caption": {
+      "sv": "Monacos riksvapen",
+      "en": "Coat of arms of Monaco",
+      "de": "Wappen Monacos",
+      "es": "Escudo de Mónaco",
+      "fr": "Armoiries de Monaco"
+     },
+     "credit": "okänd upphovsperson (se filsidan), Wikimedia Commons",
+     "license": "CC BY-SA 3.0 eller GFDL",
+     "source": "commons-vapen-monaco"
     }
    ],
    "capitals": [
@@ -755039,6 +756047,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen: bara fälten, vapnet eller kronan är utelämnat",
      "license": "Public domain",
      "source": "commons-flagga-san-marino"
+    },
+    {
+     "kind": "arms",
+     "file": "san-marino-arms",
+     "caption": {
+      "sv": "San Marinos riksvapen",
+      "en": "Coat of arms of San Marino",
+      "de": "Wappen San Marinos",
+      "es": "Escudo de San Marino",
+      "fr": "Armoiries de Saint-Marin"
+     },
+     "credit": "okänd upphovsperson (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-SanMarino)",
+     "source": "commons-vapen-san-marino"
     }
    ],
    "capitals": [
@@ -755228,6 +756250,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen: bara fälten, vapnet eller kronan är utelämnat",
      "license": "Public domain",
      "source": "commons-flagga-vatican-city"
+    },
+    {
+     "kind": "arms",
+     "file": "vatikanstaten-arms",
+     "caption": {
+      "sv": "Vatikanstatens riksvapen",
+      "en": "Coat of arms of Vatican City",
+      "de": "Wappen der Vatikanstadt",
+      "es": "Escudo de la Ciudad del Vaticano",
+      "fr": "Armoiries du Vatican"
+     },
+     "credit": "Goran tek-en, Wikimedia Commons",
+     "license": "Public domain (PD-retouched-user)",
+     "source": "commons-vapen-vatikanstaten"
     }
    ],
    "capitals": [
@@ -755405,6 +756441,20 @@
      "credit": "Wikimedia Commons-filen, oförändrad förutom viewBox (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-russia-kort"
+    },
+    {
+     "kind": "arms",
+     "file": "ryssland-arms",
+     "caption": {
+      "sv": "Rysslands riksvapen",
+      "en": "Coat of arms of Russia",
+      "de": "Wappen Russlands",
+      "es": "Escudo de Rusia",
+      "fr": "Armoiries de la Russie"
+     },
+     "credit": "okänd upphovsperson (se filsidan), Wikimedia Commons",
+     "license": "Public domain (PD-RU-exempt) eller CC BY-SA 2.0",
+     "source": "commons-vapen-ryssland"
     }
    ],
    "capitals": [

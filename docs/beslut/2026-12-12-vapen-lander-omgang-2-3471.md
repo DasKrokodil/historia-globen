@@ -36,7 +36,7 @@ Beslutet 2026-12-08 utelämnade Härjedalen eftersom `Härjedalen vapen.svg` bes
 
 ## Det som utelämnades och varför (utöver omgång 1)
 - **Maldiverna:** filsidan anger PD-Maldives men skriver också att den ursprungliga emblemet "är den maldiviska regeringens egendom". Det är oklart, och filen läggs inte in.
-- **Brunei, Libanon, Syrien, Saudiarabien, Iran, Irak, Israel och övriga ännu obedömda länder** tas i omgång 3 och framåt; varje fil bedöms för sig.
+- **Övriga länder** bedömdes i [omgång 3](2026-12-12-vapen-lander-omgang-3-3471.md), i samma pull request.
 
 ## Osäkerhet att känna till
 Som i omgång 1: nästan alla filer är märkta `insignia`. Filsidans licens gäller upphovsrätten, inte eventuella andra begränsningar för statliga symboler. Vapnen visas som information om landet, utan kommersiellt syfte.
