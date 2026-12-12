@@ -1222,14 +1222,23 @@ if places_doc is not None:
     scoped_in = set()  # händelser med scope "place" som ligger i någon plats (#1674)
 
     def unwrapped(ring):
-        """Som unwrapped i js/place-geo.js (#1268): ringen med varje punkt på den längdgrad som är närmast den förra, och dess spann."""
+        """Som unwrapped i js/place-geo.js (#1268): ringen med varje punkt på den längdgrad som är närmast den förra, och dess spann.
+        Resultatet sparas per ring: samma ring slås upp för varje synlig händelse och varje plats, och att gå igenom den varje gång
+        gjorde valideringen till minuter (#3524)."""
+        cached = unwrapped_cache.get(id(ring))
+        if cached is not None and cached[0] is ring:  # ringen hålls kvar i cachen, så id() kan inte återanvändas av en annan ring
+            return cached[1]
         pts, prev = [], None
         for x, y in ring:
             if prev is not None:
                 x = x - 360 * round((x - prev) / 360)
             prev = x
             pts.append((x, y))
-        return pts, min(p[0] for p in pts), max(p[0] for p in pts)
+        result = (pts, min(p[0] for p in pts), max(p[0] for p in pts))
+        unwrapped_cache[id(ring)] = (ring, result)
+        return result
+
+    unwrapped_cache = {}  # id(ring) -> (ring, resultat); ringarna ligger kvar i places_doc under hela körningen (#3524)
 
     def in_ring(ring, lon, lat):
         """Som inRing i js/place-geo.js: jämn-udda-regeln med punkten som lon och lon ± 360."""
@@ -1249,11 +1258,13 @@ if places_doc is not None:
                 return True
         return False
 
-    def edge_km(polys, lon, lat):
+    def edge_km(polys, lon, lat, limit=float('inf')):
         """Som edgeKm i js/place-geo.js: kortaste avståndet till gränsen i km, med uppvikta ringar, punkten som lon och
-        lon ± 360, och utan segment där båda ändpunkterna ligger på ±180 (sömmen vid datumlinjen, #1268)."""
+        lon ± 360, och utan segment där båda ändpunkterna ligger på ±180 (sömmen vid datumlinjen, #1268).
+        Med limit räknas bara det som kan vara högst limit: avståndet är exakt när det är högst limit, annars inf. Det räcker för
+        in_place (kustmarginalen) och hoppar över ringar som ligger längre bort, vilket gör valideringen snabb (#3524)."""
         k = math.cos(math.radians(lat))
-        best = float('inf')
+        best = math.nextafter(limit, math.inf)
         for poly in polys:
             for ring in poly:
                 pts, lo, hi = unwrapped(ring)
@@ -1270,7 +1281,7 @@ if places_doc is not None:
                         ln = dx * dx + dy * dy
                         u = max(0, min(1, -(ax * dx + ay * dy) / ln)) if ln else 0
                         best = min(best, math.hypot(ax + u * dx, ay + u * dy) * 111.2)
-        return best
+        return best if best <= limit else float('inf')
 
     COAST_MARGIN_KM = 20  # som COAST_MARGIN_KM i js/place-geo.js (tests/platser-granser-test.py jämför de två)
     INCLUDE_MAX_KM = 5  # som INCLUDE_MAX_KM i js/place-geo.js (#2333; tests/platser-granser-test.py jämför de två)
@@ -1279,11 +1290,23 @@ if places_doc is not None:
         """Som inGeometry i js/place-geo.js: punkten ligger i en polygon och inte i något av dess hål."""
         return any(in_ring(poly[0], lon, lat) and not any(in_ring(h, lon, lat) for h in poly[1:]) for poly in plys)
 
+    lat_span_cache = {}  # id(polys) -> (polys, lägsta, högsta breddgrad)
+
+    def near_lat(polys, lat):
+        """Falskt när punkten ligger mer än kustmarginalen norr eller söder om hela platsen. Då är edge_km större än marginalen, eftersom
+        avståndet till en punkt på gränsen är minst breddgradsskillnaden gånger 111,2 km, så den dyra segmentloopen kan hoppas över (#3524)."""
+        cached = lat_span_cache.get(id(polys))
+        if cached is None or cached[0] is not polys:
+            ys = [y for poly in polys for ring in poly for _, y in ring]
+            cached = lat_span_cache[id(polys)] = (polys, min(ys, default=0), max(ys, default=0))
+        margin = COAST_MARGIN_KM / 111.2 + 1e-9
+        return cached[1] - margin <= lat <= cached[2] + margin
+
     def in_place(polys, nb_polys, lon, lat, sib_polys=()):
         """Som inPlace i js/place-geo.js (#1449): inom gränsen, eller inom kustmarginalen och inte inne i ett annat lands polygon
         (grannländerna, nb_polys). En punkt på land räknas till landet den ligger i; marginalen är för det som hamnat i havet."""
-        return inside_polys(polys, lon, lat) or (edge_km(polys, lon, lat) <= COAST_MARGIN_KM and not inside_polys(nb_polys, lon, lat)
-                                                 and not inside_polys(sib_polys, lon, lat))
+        return inside_polys(polys, lon, lat) or (near_lat(polys, lat) and edge_km(polys, lon, lat, COAST_MARGIN_KM) <= COAST_MARGIN_KM
+                                                 and not inside_polys(nb_polys, lon, lat) and not inside_polys(sib_polys, lon, lat))
 
     for pl in places_doc.get('places', []):
         pid = pl.get('id', '?')
