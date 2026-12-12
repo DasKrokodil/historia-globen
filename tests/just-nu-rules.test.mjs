@@ -131,7 +131,7 @@ test('Återställ vyn i Just nu och i Mer är samma funktion', () => {
   assert.match(justnu, /reset\.addEventListener\('click', \(\) => run\(\(\) => app\.restart\?\.run\(reset\)\)\)/, 'knappen i raden anropar app.restart.run');
   assert.match(restart, /button\.addEventListener\('click', \(\) => run\(button\)\)/, 'knappen i Mer anropar samma run');
   assert.match(main, /app\.restart = createRestart\(/);
-  const more = index.slice(index.indexOf('id="extra-menu"'), index.indexOf('id="btn-support"'));
+  const more = index.slice(index.indexOf('id="extra-menu"'), index.indexOf('</div>', index.indexOf('id="btn-restart"'))); // Återställ vyn står sist i Mer (#3500)
   assert.equal((more.match(/id="btn-restart"/g) ?? []).length, 1, 'en återställning i Mer');
   assert.ok(!/Börja om</.test(more), 'Börja om finns inte kvar som knapp i Mer');
   for (const step of ['app.range?.close()', 'app.endFocus(false)', 'app.restoreStartPreset', 'panel.setFilters(panel.allCategories)', 'timeline.resetSpeed()', 'timeline.year = startYear', 'app.select(null)', 'surfaces.closeAll()', 'globe.flyTo(start.lat']) {
