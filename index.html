@@ -193,6 +193,8 @@
       <div class="action-group" role="group" aria-labelledby="ag-explore">
         <span id="ag-explore" class="action-label" data-i18n="top.explore">Utforska</span>
         <button id="btn-panel" class="chip-btn panel-toggle" type="button" aria-expanded="false" aria-controls="panel" data-i18n="top.panel">Samtidigt <span id="panel-count" class="count">0</span></button>
+        <!-- Teman (#3465, del av #3460): en kortlista med temana (namn, antal händelser och tidsspann); ett val startar temat som i Sök och följ (js/ui/thememenu.js) -->
+        <button id="btn-themes" class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes">Teman</button>
         <!-- Sök och följ (#651): Fokus och Sök (#570) i en ruta. Händelser öppnas, krig, riken, länder, religioner och resor följs. -->
         <button id="btn-focus" class="chip-btn" type="button" aria-expanded="false" aria-controls="focus-menu" data-i18n="top.focus">Sök och följ</button>
         <button id="btn-tour" class="chip-btn" type="button" aria-expanded="false" aria-controls="tour-menu" hidden data-i18n="top.tours">Turer</button>
@@ -242,7 +244,7 @@
     <ol class="help-steps">
       <li><b data-i18n="help.s1">Dra globen</b> <span data-i18n="help.s1t">Snurra med fingret eller musen. Nyp eller scrolla för att zooma.</span></li>
       <li><b data-i18n="help.s2">Byt år</b> <span data-i18n="help.s2t">Tryck på årtalet eller dra i tidslinjen.</span></li>
-      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök och följ. Där finns också teman: urval av händelser som hör ihop.</span></li>
+      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök och följ. Teman, urval av händelser som hör ihop, finns under knappen Teman.</span></li>
       <li><b data-i18n="help.s4">Läs om en plats</b> <span data-i18n="help.s4t">Zooma in: en prickad kontur runt en plats betyder att den har ett kort. Tryck på konturen, eller flytta vyn med piltangenterna så att platsen ligger i mitten och tryck Enter. I kortet öppnar ”Visa på kartan” ”Platsens karta” eller ramar in platsen på Platt karta.</span></li>
       <li><b data-i18n="help.s5">Två reglage</b> <span data-i18n="help.s5t">Tidslinjen har två reglage, och det som visas följer året. Knapparna ovanför reglaget, Före 3000 f.Kr. och 3000 f.Kr.–i dag, byter reglage. Ett drag stannar vid kanten, men stegknapparna, piltangenterna, uppspelningen och Hoppa till ett år tar dig över gränsen. Home och End går till reglagets ändar.</span></li>
     </ol>
@@ -526,6 +528,13 @@
   <div id="empire-area-tip" class="religion-tip empire-area-tip" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
   <div id="focus-menu" class="layer-menu" hidden role="group" aria-label="Sök och följ" data-i18n-aria-label="top.focus"></div>
+  <!-- Teman (#3465): listan över temana i data/teman.json som kort (js/ui/thememenu.js); texten under rubriken är samma som i fliken Teman i Sök och följ -->
+  <div id="theme-menu" class="layer-menu theme-menu" hidden role="group" aria-labelledby="theme-menu-title">
+    <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>
+    <p id="theme-menu-title" class="layer-heading first" data-i18n="top.themes">Teman</p>
+    <p class="layer-note pad" data-i18n="focus.note.themes">Följ ett tema: ett urval av händelser från hela världen som hör ihop. Temat visar alla sina händelser oavsett kategorival; dina kategorier gäller igen när temat avslutas.</p>
+    <ul id="theme-list" class="theme-list"></ul>
+  </div>
   <!-- Guidade turer (#47): listan över turerna i data/turer/index.json (js/ui/tour.js) -->
   <div id="tour-menu" class="layer-menu tour-menu" hidden role="group" aria-labelledby="tour-menu-title">
     <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>

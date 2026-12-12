@@ -49,6 +49,7 @@ import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors } from './avbrutna
 import { kontrast, blanda } from './farg-berakning.mjs';
 import { provaTraffytor } from './traffytor.mjs';
 import { selectEventsForMonthDay } from '../js/date-events.js';
+import { isVisibleReview } from '../js/model.js';
 
 const require = createRequire(import.meta.url);
 const playwright = require('playwright');
@@ -5785,6 +5786,141 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
       return `${ff.marks} Visste du?-märken och ${dots.marks} temamärken (${theme.id}) har ytor på minst 24 × 24 px under märkena${target ? ', ett tryck på ytan visar noten' : ''}; fokusradens text ${sizes.map(([, px]) => px).join('/')} px`;
     } finally { await tctx.close(); }
+  });
+
+  // #3465 (del av #3460, etapp 2): knappen Teman öppnar en kortlista (namn, antal händelser och tidsspann), ett val startar temat, och temakortet
+  // säger vad som ingår ("N händelser · M linjer"), har Börja vid första händelsen och växeln Visa alla linjer / Visa temats linjer. Temat visar sina
+  // linjer i full styrka och dämpar övriga (js/layers/lines.js, emphasis); linjerna härleds ur route.event. I smal skärm ligger knappen först under
+  // Utforska i Meny och kortet startar halvhögt. Texterna är riktiga (inga råa nycklar), ingen horisontell scroll och inga sidfel.
+  await check('knappen Teman: kortlista, temakort och temats linjer i full styrka medan övriga dämpas (#3465)', async () => {
+    const readJson = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
+    const themes = readJson('data/teman.json').themes.filter(t => t.review !== 'draft');
+    const byId = Object.fromEntries(readJson('data/events.json').events.map(e => [e.id, e])); // också de globala händelserna (#3386) ingår i temana
+    const visibleEvents = th => th.events.map(id => byId[id]).filter(e => e && isVisibleReview(e.review));
+    const routes = readJson('data/routes/index.json').files.map(f => (typeof f === 'string' ? f : f.file))
+      .flatMap(f => readJson(f.includes('/') ? f : `data/routes/${f}`).routes).filter(r => isVisibleReview(r.review));
+    const linesOf = th => { const ids = new Set(visibleEvents(th).map(e => e.id)); return routes.filter(r => r.event && ids.has(r.event)); };
+    // Temat med flest linjer, och ett år där en linje i temat och en utanför det ritas samtidigt (leg från–till plus fönstret efter, som lagret räknar)
+    const theme = themes.filter(t => visibleEvents(t).length).sort((a, b) => linesOf(b).length - linesOf(a).length)[0];
+    const mine = linesOf(theme), mineIds = new Set(mine.map(r => r.id)), others = routes.filter(r => !mineIds.has(r.id));
+    const span = r => [Math.min(...r.legs.map(l => l.from)), Math.max(...r.legs.map(l => l.to)) + 80];
+    const live = (r, y) => { const [a, b] = span(r); return a <= y && y <= b; };
+    let year = null, bestScore = 0;
+    for (let y = 1400; y <= 2000; y += 5) {
+      const score = Math.min(mine.filter(r => live(r, y)).length, others.filter(r => live(r, y)).length);
+      if (score > bestScore) { bestScore = score; year = y; }
+    }
+    if (!theme || !mine.length || !year) throw new Error('datan har ändrats: inget tema har linjer som ritas samtidigt med andra linjer; uppdatera kontrollen');
+    const narrow = vp.width <= 760;
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      // Linjelagret exponeras för kontrollen (som i #3463), så att dämpningen kan läsas ur lagret och inte bara ur bilden
+      const marker = "const routePop = new RoutePop($('route-pop'), data);";
+      const mainSrc = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+      if (!mainSrc.includes(marker)) throw new Error('main.js skapar inte routePop på den väntade raden; uppdatera kontrollen');
+      await lp.route(/\/js\/main\.js(\?.*)?$/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: mainSrc.replace(marker, `${marker} window.__routes = routes;`) }));
+      await lp.goto(`${BASE}?ny=3465#y=${year}`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const noHScroll = what => lp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1).then(ok => { if (!ok) throw new Error(`horisontell scroll ${what}`); });
+
+      // 1. Knappen finns, heter Teman och ligger i huvudraden (dator) eller först under Utforska i Meny (mobil)
+      if (narrow) {
+        if (await lp.isVisible('#btn-themes')) throw new Error('Teman syns fast menyn är stängd');
+        await lp.click('#more-toggle');
+        const first = await lp.evaluate(() => [...document.querySelectorAll('#ag-explore ~ button')].find(b => b.getClientRects().length)?.id);
+        if (first !== 'btn-themes') throw new Error(`första knappen under Utforska i Meny är ${first}, väntade btn-themes`);
+      } else if (await lp.evaluate(() => !document.getElementById('btn-themes').closest('.top-actions'))) throw new Error('Teman ligger inte i huvudraden');
+      const label = (await lp.textContent('#btn-themes')).trim();
+      if (label !== 'Teman') throw new Error(`knappen heter "${label}"`);
+
+      // 2. Kortlistan: ett kort per tema med namn, antal händelser och tidsspann (samma tal som i Sök och följ), inom fönstret
+      await lp.click('#btn-themes');
+      await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      if (await lp.getAttribute('#btn-themes', 'aria-expanded') !== 'true') throw new Error('aria-expanded blir inte true');
+      const rows = await lp.$$eval('#theme-list .theme-pick', els => els.map(e => ({ key: e.dataset.key, name: e.querySelector('.theme-pick-name')?.textContent.trim(), sub: e.querySelector('.theme-pick-sub')?.textContent.trim() })));
+      const expected = themes.filter(t => visibleEvents(t).length);
+      if (rows.length !== expected.length) throw new Error(`${rows.length} kort men ${expected.length} teman med synliga händelser`);
+      for (const th of expected) {
+        const row = rows.find(r => r.key === `theme:${th.id}`);
+        if (!row) throw new Error(`${th.id} saknas i listan`);
+        const n = visibleEvents(th).length;
+        if (!row.name || /^theme\./.test(row.name)) throw new Error(`${th.id}: namnet är "${row.name}"`);
+        if (!new RegExp(`^${n} händelser · .*\\d`).test(row.sub ?? '')) throw new Error(`${th.id}: raden säger "${row.sub}", väntade ${n} händelser och ett tidsspann`);
+      }
+      const box = await lp.evaluate(() => { const r = document.getElementById('theme-menu').getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom, innerWidth, innerHeight]; });
+      if (box[0] < 0 || box[1] > box[4] + 1 || box[2] < 0 || box[3] > box[5] + 1) throw new Error(`listan ligger utanför fönstret ${JSON.stringify(box)}`);
+      await noHScroll('med kortlistan öppen');
+      // Escape stänger listan; på dator går fokus tillbaka till knappen
+      await lp.keyboard.press('Escape');
+      await lp.waitForSelector('#theme-menu', { state: 'hidden', timeout: T.step });
+      if (!narrow && await lp.evaluate(() => document.activeElement?.id) !== 'btn-themes') throw new Error('fokus gick inte tillbaka till knappen Teman efter Escape');
+      if (narrow) await lp.click('#more-toggle');
+
+      // 3. Ett val startar temat: kortlistan stängs, temakortet visar vad som ingår, och linjerna härleds ur route.event
+      await lp.click('#btn-themes');
+      await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await lp.click(`#theme-list [data-key="theme:${theme.id}"]`);
+      await lp.waitForSelector('#detail [data-theme-scope]', { state: 'visible', timeout: T.step });
+      if (await lp.isVisible('#theme-menu')) throw new Error('listan står kvar öppen när ett tema har valts');
+      if (await lp.evaluate(() => document.getElementById('focus-bar').hidden)) throw new Error('temat följs inte (fokusraden saknas)');
+      const scopeText = (await lp.textContent('[data-scope-text]')).trim();
+      const n = visibleEvents(theme).length;
+      const wantText = `Det här ingår: ${n} händelser · ${mine.length} ${mine.length === 1 ? 'linje' : 'linjer'}`;
+      if (scopeText !== wantText) throw new Error(`kortet säger "${scopeText}", väntade "${wantText}"`);
+      const startText = (await lp.textContent('[data-scope-start]')).trim();
+      const startYear = /^Börja vid första händelsen \((.+)\)$/.exec(startText)?.[1];
+      if (!startYear) throw new Error(`knappen Börja vid första händelsen saknas eller har fel text: "${startText}"`);
+      if ((await lp.textContent('[data-scope-lines]')).trim() !== 'Visa alla linjer') throw new Error('växeln heter inte Visa alla linjer när temats linjer visas');
+      if (!/Temats linjer syns i full styrka/.test(await lp.textContent('[data-scope-note]'))) throw new Error('raden om linjerna säger inte att temats linjer syns i full styrka');
+      for (const sel of ['[data-theme-scope]', '[data-scope-start]', '[data-scope-lines]']) if (/\b(theme|top|focus)\.[a-z]+/i.test(await lp.textContent(sel))) throw new Error(`en rå textnyckel syns i ${sel}`);
+
+      // 4. I smal skärm startar kortet halvhögt, så att globen syns, och rutan med vad som ingår ligger synlig i kortet
+      if (narrow) {
+        const sheet = await lp.evaluate(() => {
+          const d = document.getElementById('detail').getBoundingClientRect(), b = document.querySelector('[data-scope-lines]').getBoundingClientRect();
+          return { state: document.getElementById('detail').dataset.sheet, top: d.top, bottom: d.bottom, btnBottom: b.bottom, h: innerHeight };
+        });
+        if (sheet.state !== 'half') throw new Error(`kortet startar i läget "${sheet.state}", väntade halvt`);
+        if (sheet.top < sheet.h * 0.25) throw new Error(`kortet täcker globen: det börjar ${Math.round(sheet.top)} px ner av ${sheet.h}`);
+        if (sheet.btnBottom > sheet.bottom) throw new Error('växeln för linjerna ligger under kortets synliga del, så att man måste rulla');
+      }
+      await noHScroll('med temakortet öppet');
+
+      // 5. Linjerna (året står kvar där temat började): temats linjer i full styrka och övriga dämpade, och Visa alla linjer tar tillbaka alla
+      const state = () => lp.evaluate(() => ({
+        emphasis: window.__routes.emphasis ? [...window.__routes.emphasis] : null,
+        active: window.__routes.active.map(a => ({ id: a.route.id, dim: !!a.dim, alpha: a.alpha })),
+      }));
+      const want = [...mineIds].sort();
+      let st = await state();
+      if (JSON.stringify([...(st.emphasis ?? [])].sort()) !== JSON.stringify(want)) throw new Error(`betonade linjer: ${JSON.stringify(st.emphasis)}, väntade temats ${want.length} linjer`);
+      for (const a of st.active) if (a.dim === mineIds.has(a.id)) throw new Error(`linjen ${a.id} är ${a.dim ? 'dämpad' : 'i full styrka'} men ${mineIds.has(a.id) ? 'hör' : 'hör inte'} till temat`);
+      await lp.click('[data-scope-lines]');
+      await lp.waitForFunction(() => document.querySelector('[data-scope-lines]').textContent.trim() === 'Visa temats linjer', null, { timeout: T.step });
+      st = await state();
+      if (st.emphasis !== null || st.active.some(a => a.dim)) throw new Error('Visa alla linjer tar inte tillbaka alla linjer');
+      if (!/Alla linjer syns i full styrka/.test(await lp.textContent('[data-scope-note]'))) throw new Error('raden om linjerna följer inte växeln');
+      await lp.click('[data-scope-lines]');
+      await lp.waitForFunction(() => document.querySelector('[data-scope-lines]').textContent.trim() === 'Visa alla linjer', null, { timeout: T.step });
+      st = await state();
+      if (st.emphasis?.length !== mineIds.size) throw new Error('Visa temats linjer betonar inte temats linjer igen');
+      if (!st.active.some(a => a.dim) || !st.active.some(a => !a.dim)) throw new Error(`året ${year} ska ha både linjer i full styrka och dämpade (${JSON.stringify(st.active.map(a => [a.id, a.dim]))})`);
+
+      // 6. Börja vid första händelsen flyttar året till temats första år (det som knappen säger) och behåller kortet
+      await lp.evaluate(() => document.querySelector('[data-scope-start]').click());
+      await lp.waitForFunction(t => `${document.getElementById('year-big').textContent.trim()} ${document.getElementById('year-era').textContent.trim()}`.trim() === t, startYear, { timeout: T.step })
+        .catch(async () => { throw new Error(`Börja vid första händelsen flyttade inte året till ${startYear} (året står på ${await lp.textContent('#year-big')} ${await lp.textContent('#year-era')})`); });
+      if (await lp.isHidden('[data-theme-scope]')) throw new Error('temakortet försvann när året flyttades');
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return `${rows.length} teman i listan; ${theme.id}: ${n} händelser · ${mine.length} linjer, ${st.active.filter(a => a.dim).length} av ${st.active.length} linjer dämpade ${year}${narrow ? '; kortet halvhögt' : ''}`;
+    } finally { await lp.close(); }
   });
 
   // #579: platserna (data/platser.json, utan route): Grönland och Aotearoa väljs i Sök och följ, kortet säger vad platsen

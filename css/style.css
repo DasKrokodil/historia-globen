@@ -1288,7 +1288,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .app.lesson .masthead, .app.lesson-notice .masthead { top: calc(env(safe-area-inset-top, 0px) + 52px); }
 .app.lesson .top-actions, .app.lesson-notice .top-actions { top: calc(env(safe-area-inset-top, 0px) + 56px); }
 .lesson-notice .lesson-band-title { flex: 1; }
-.app.lesson .view-mode, .app.lesson .style-mode, .app.lesson #btn-layers, .app.lesson #btn-focus, .app.lesson #btn-tour, .app.lesson #btn-intro,
+.app.lesson .view-mode, .app.lesson .style-mode, .app.lesson #btn-layers, .app.lesson #btn-focus, .app.lesson #btn-themes, .app.lesson #btn-tour, .app.lesson #btn-intro,
 .app.lesson #filters, .app.lesson #panel-filters, .app.lesson .focus-btn, .app.lesson [data-follow-war],
 .app.lesson #btn-teacher, .app.lesson .help-teacher, .app.lesson #btn-support, .app.lesson .app.lesson #tour-close, .app.lesson #tour-end, .app.lesson .story-tour { display: none !important; }
 /* Tomma rubriker i lektionsläget (#3407, U-10): raderna ovan döljs, men rubriken över dem stod kvar ("För skolan" över ingenting; "Utforska" i mobil, där Samtidigt
@@ -1417,6 +1417,18 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .tour-end:hover { color: var(--parchment); }
 .tour-end[hidden] { display: none; }
 .tour-next:focus-visible, .tour-end:focus-visible, .tour-pick:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+/* Teman (#3465): en kortlista, ett kort per tema med namn, antal händelser och tidsspann */
+.theme-menu { width: min(380px, calc(100vw - 32px)); }
+.theme-menu[hidden] { display: none; }
+.theme-menu.theme-menu-low { z-index: var(--z-meny); }
+.theme-menu:focus { outline: none; }
+.theme-list { list-style: none; margin: 0; padding: 0 0 4px; display: grid; gap: 4px; }
+.theme-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--parchment); text-align: left; cursor: pointer; }
+.theme-pick:hover { background: color-mix(in srgb, var(--brass) 14%, transparent); border-color: var(--brass-deep); }
+.theme-pick:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.theme-pick-name { font: 400 17px/1.2 var(--f-display); }
+.theme-pick-sub { font: 500 12px/1.3 var(--f-mono); color: var(--brass); }
+.theme-menu-status { padding: 8px 10px; font: 400 13px/1.4 var(--f-body); color: var(--parchment-dim); }
 .tour-menu { width: min(360px, calc(100vw - 32px)); }
 .tour-list { list-style: none; margin: 0; padding: 0; }
 .tour-group-title { margin-top: 10px; }
@@ -3424,6 +3436,13 @@ span.theme-event:hover { background: none; outline: none; }
 @media (max-width: 760px), (pointer: coarse) { .detail-selection .theme-event { padding-block: 13px; } }
 @media (pointer: coarse) { .detail-card .detail-close::after { content: ""; position: absolute; inset: -8px; } }
 .theme-exit { margin: 2px 0 6px; }
+/* Temakortet (#3465): Det här ingår, Börja vid första händelsen och växeln för linjerna, direkt under namnet */
+.theme-scope { margin: 4px 0 10px; padding: 8px 10px 6px; border: 1px solid var(--card-line); border-radius: 8px; }
+.theme-scope-text { margin: 0 0 8px; font: 500 12.5px/1.35 var(--f-mono); color: var(--card-ink); }
+.theme-scope-actions { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.theme-scope-actions .chip-btn { min-height: 32px; box-sizing: border-box; }
+.theme-scope-note { margin: 6px 0 0; line-height: 1.4; color: var(--card-dim); font-size: 12.5px; }
+.theme-scope-note[hidden] { display: none; }
 .place-flat { margin-right: 6px; }
 /* Platsens kort (#1790): Sluta följa platsen är en textlänk sist, och i regionvyn har rutan redan Lämna regionvyn, så kortets knapp göms där */
 .place-exit { display: inline-block; margin: 10px 0 2px; }
@@ -3474,7 +3493,7 @@ span.theme-event:hover { background: none; outline: none; }
   .view-chip { min-height: 38px; }
   .view-chips { gap: 6px; }
   .focus-search { min-height: 44px; }
-  .place-flat, .theme-exit, .place-exit { min-height: 44px; } /* knapparna i tema- och platskorten (#1161) */
+  .place-flat, .theme-exit, .place-exit, .theme-scope-actions .chip-btn { min-height: 44px; } /* knapparna i tema- och platskorten (#1161, #3465) */
   /* Stängknappen i Lager, Sök och följ och Turer: menyerna fyller nästan hela skärmen och har annars bara Escape och knappen bakom */
   .menu-x {
     display: grid; place-items: center; float: right; position: sticky; top: 0; z-index: 1;
