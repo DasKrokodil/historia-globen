@@ -1213,7 +1213,7 @@
   "teacher.shareText": "Les élèves reçoivent la leçon par le lien de la fiche enseignant ou par Partager, sous Plus : si vous partagez en cours de leçon, ils commencent à la même étape. La barre en haut propose Quitter la leçon : la leçon prend alors fin et le site redevient le site habituel, à la même année.",
   "common.opensNewTab": "(s’ouvre dans un nouvel onglet)",
   "route.kind.voyage": "Voyage",
-  "route.kind.trade": "Route commerciale",
+  "route.kind.trade": "Route ou ligne",
   "route.approx": "vers ",
   "route.leg": "Étape",
   "route.uncertain": "itinéraire incertain (en pointillés)",
