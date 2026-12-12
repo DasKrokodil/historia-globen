@@ -80,7 +80,7 @@ js/time-scale.js      människans två skalposter (Före 3000 f.Kr., 3000 f.Kr.�
 js/layers/events.js   lager: händelser som punkter
 js/layers/areas.js    lager: riken som områden som ändras över tid
 js/layers/area-style.js  mjuk kant för osäkra gränser och prickat inflytande (lydriken)
-js/layers/area-transition.js  mjuk övergång när ett rike byter period, delas eller slås ihop (#78)
+js/layers/area-transition.js  mjuk övergång när ett rike byter period, delas eller slås ihop (#78), och områdenas minne per vy (#3484)
 js/layers/borders.js  lager: dagens landsgränser (av som standard)
 js/layers/places.js   lager: konturen av platsen man följer i Fokus (#579) och de prickade konturerna runt platser med kort när man har zoomat in (#1161)
 js/layers/spread.js   lager: människans spridning, antagna områden och vågor i förhistorien (#1094)

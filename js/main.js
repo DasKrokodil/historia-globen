@@ -396,6 +396,13 @@ async function start() {
   Object.assign(app, { render, refresh: render.refresh, syncNameScale: render.syncNameScale, storyFor: render.storyFor });
   // Flödesmotorn (#399): bara i provläget ?flodesprov=1, annars null och ingenting skapas (js/controllers/flow.js, docs/flodesmotor.md)
   app.flow = createFlow(app);
+  // Jämför två tider, steg 1 (#3484): bara med ?jamfor=<år> på dator, annars null och ingenting skapas (js/controllers/compare.js).
+  // Koden hämtas bara när parametern finns, så att startsträckan för besökare är oförändrad
+  app.compare = null;
+  if (/[?&]jamfor=/.test(location.search)) {
+    import('./controllers/compare.js').then(m => { app.compare = m.createCompare(app); if (app.compare) app.refresh(); })
+      .catch(err => console.error('Jämförelsen kunde inte laddas', err));
+  }
   const jumpBack = createJumpBack(app);
   ff.onSurprise = fact => jumpBack.run(() => {
     timeline.pause();
