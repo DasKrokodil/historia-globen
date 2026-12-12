@@ -158,6 +158,7 @@ export class FlatMap {
       this._setHover(null);
       canvas.classList.remove('on-place', 'on-empire');
       this.onEmpireHover?.(null);
+      this.onRouteHover?.(null);
     });
 
     // Tangentbord när kartan har fokus: pilar panorerar, + och − zoomar, 0 återställer
@@ -255,7 +256,7 @@ export class FlatMap {
     // I mobilens platskarta ligger rutan en bit under kartans överkant (css: .flat-region { top }). Den ska ligga minst en teckenstorlek under
     // tidsraden, så kartan flyttas bara ned så mycket som saknas, inte hela rubrikytan (#2720; hela rubrikytan bröt regionvyns ramning, #1713).
     if (this._region && !free && innerWidth <= 760) {
-      const note = document.getElementById('year-segment'), chip = document.getElementById('flat-region');
+      const note = document.querySelector('#just-nu:not([hidden])') ?? document.getElementById('year-segment'), chip = document.getElementById('flat-region'); // raden Just nu ersätter underrubriken i Fokus (#3466)
       if (note && chip && !chip.hidden) top = Math.max(top, Math.ceil(note.getBoundingClientRect().bottom + parseFloat(getComputedStyle(note).fontSize) - (parseFloat(getComputedStyle(chip).top) || 0)));
     }
     const bottom = document.querySelector('.timebar .controls').getBoundingClientRect().top - 8;
@@ -349,6 +350,9 @@ export class FlatMap {
     if (x > this.w + margin && x - IMG_W * sx > -margin) x -= IMG_W * sx;
     return { x, y: ((90 - lat) / 180 * IMG_H - y0) * s };
   }
+
+  /** Skärmposition (CSS-pixlar i kartans ruta) för en plats, för etiketter som följer kartan (linjens namn, #3463). */
+  screenOf(lat, lon) { return this._toScreen(lat, lon); }
 
   /** Platsen { lon, lat } i kartans mitt, för tangentbordets tryck och uppläsning (#1161). */
   centre() { return this._lonLat({ x: this.w / 2, y: this.h / 2 }); }
@@ -568,6 +572,7 @@ export class FlatMap {
     this.canvas.classList.toggle('on-place', place);
     this.canvas.classList.toggle('on-empire', empire);
     this.onEmpireHover?.(empire ? { x: e.clientX, y: e.clientY } : null);
+    this.onRouteHover?.(hit ? null : ll); // linjen under pekaren får visa sitt namn (#3463)
   }
 
   _setHover(id) {
@@ -605,6 +610,7 @@ export class FlatMap {
     if (this._region && this.regionMarks.active) { this._hideMarkers(); this.regionMarks.render(ctx); }
     else this._renderMarkers(ctx);
     if (this._flow) this.drawFlow(); // flödet följer kartans vy när man panorerar och zoomar (#399)
+    this.onRender?.(); // etiketter som följer kartan (linjens namn, #3463) placeras om
   }
 
   /**

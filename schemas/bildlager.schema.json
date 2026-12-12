@@ -27,7 +27,7 @@
               "type": "object",
               "required": ["swatch", "text"],
               "properties": {
-                "swatch": { "type": "string", "enum": ["shelf", "ice"] },
+                "swatch": { "type": "string", "enum": ["shelf", "ice", "crop1", "crop2", "crop3"], "description": "Tecknets ytstil i teckenförklaringen (CSS-klassen rl-<swatch>). crop1–crop3 är de tre klasserna för odlad mark (#3452)." },
                 "text": { "$ref": "#/$defs/text" }
               }
             }

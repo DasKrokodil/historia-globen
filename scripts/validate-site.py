@@ -167,6 +167,61 @@ def global_event_problems(e):
     return [f'{k} saknas (bara en global händelse, scope "global", får sakna plats)' for k in ('location', 'place') if k not in e]
 
 
+def footprint_problems(e):
+    """Händelsens yta (#3461, beslut 2026-12-12): det valfria fältet footprint är en GeoJSON-Polygon med en enda sluten ring
+    ([longitud, latitud], minst 4 positioner och tre olika punkter, inga hål), inom −180–180 och −90–90, som inte korsar sig själv
+    och inte datumgränsen (en sträcka som hoppar mer än 180 grader avvisas; ytan delas inte). En global händelse har ingen yta.
+    Samma regler som footprintProblems i js/footprint.js och footprint_problems i tools/dela_data.py, som stoppar felet redan i redigeringsfilerna."""
+    if 'footprint' not in e:
+        return []
+    if e.get('scope') == 'global':
+        return ['footprint får inte stå på en global händelse (scope "global" har ingen plats)']
+    fp = e['footprint']
+    if not isinstance(fp, dict):
+        return ['footprint ska vara ett objekt']
+    if fp.get('type') != 'Polygon':
+        return [f'footprint: bara type "Polygon" stöds, inte {json.dumps(fp.get("type"), ensure_ascii=False)}']
+    c = fp.get('coordinates')
+    if not isinstance(c, list) or len(c) != 1:
+        return ['footprint: coordinates ska vara en lista med exakt en ring (hål stöds inte)']
+    ring = c[0]
+    if not isinstance(ring, list):
+        return ['footprint: ringen ska vara en lista med positioner']
+    if len(ring) < 4:
+        return [f'footprint: ringen har {len(ring)} positioner, minst 4 krävs']
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    for i, p in enumerate(ring):
+        if not isinstance(p, list) or len(p) != 2 or not num(p[0]) or not num(p[1]):
+            return [f'footprint: position {i} ska vara [longitud, latitud] med två tal']
+    out = []
+    for i, (lon, lat) in enumerate(ring):
+        if not -180 <= lon <= 180:
+            out.append(f'footprint: position {i} har longitud {lon} utanför −180–180')
+        if not -90 <= lat <= 90:
+            out.append(f'footprint: position {i} har latitud {lat} utanför −90–90')
+    if out:
+        return out
+    if ring[0] != ring[-1]:
+        return ['footprint: ringen är inte sluten (första och sista positionen ska vara lika)']
+    if len({(p[0], p[1]) for p in ring[:-1]}) < 3:
+        return ['footprint: ringen behöver minst tre olika punkter']
+    for i in range(1, len(ring)):
+        if abs(ring[i][0] - ring[i - 1][0]) > 180:
+            return [f'footprint: sträckan före position {i} korsar datumgränsen (stöds inte)']
+
+    def d(a, b, p):
+        return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+    n = len(ring) - 1
+    for i in range(n):
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue  # första och sista sträckan möts i startpunkten
+            p1, p2, p3, p4 = ring[i], ring[i + 1], ring[j], ring[j + 1]
+            if d(p3, p4, p1) * d(p3, p4, p2) < 0 and d(p1, p2, p3) * d(p1, p2, p4) < 0:
+                return [f'footprint: ringen korsar sig själv (sträckorna {i} och {j})']
+    return []
+
+
 def watch_problems(event_id, watch, channel_ids):
     if not isinstance(watch, list):
         return []
@@ -550,6 +605,9 @@ for e in events['events']:
     # Hela jorden (#3386, beslut 2026-12-11): scope "global" är det enda sättet att sakna plats. En global händelse har ingen
     # punkt, ingen platstext och ingen platsprecision; en vanlig händelse utan location eller place är fortfarande ett fel
     for problem in global_event_problems(e):
+        err(f"data/events.json ({e['id']}): {problem}")
+    # Händelsens yta (#3461, beslut 2026-12-12): footprint är en sluten Polygon utan självkorsning och utan datumgränsen
+    for problem in footprint_problems(e):
         err(f"data/events.json ({e['id']}): {problem}")
     for problem in watch_problems(e['id'], e.get('watch'), watch_channel_ids):
         err(problem)

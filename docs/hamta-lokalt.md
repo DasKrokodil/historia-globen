@@ -266,7 +266,7 @@ python3 -I tools/hyde_odling.py alla --kvar
 - Arbetskatalogen `/tmp/hyde-odling` (hämtade `.asc`-filer, cirka 0,5 GB uppackat) ligger utanför repot och finns inte kvar mellan sessioner. Står inget kvar att hämta tar skriptet inget.
 - `python3 -I tools/hyde_odling.py kontrollera` läser de incheckade filerna och visar summorna per steg mot HYDE:s egna regionsummor och artikelns tabeller, utan nätverk.
 
-Förstudiens verktyg `tools/hyde_forstudie.py` (numpy och Pillow, bete och steget 8000 f.Kr., utdata i `data/utkast/hyde/`) finns kvar tills bygg-PR:en för lagret (#3452) rensar `data/utkast/hyde/`; `hyde_odling.py` hämtar med dess kod.
+Förstudiens verktyg `tools/hyde_forstudie.py` (numpy och Pillow, bete och steget 8000 f.Kr.) finns kvar eftersom `hyde_odling.py` hämtar med dess kod; dess utdata i `data/utkast/hyde/` rensades i #3452. Bilderna till bildlagret ritas ur de incheckade rutnäten, utan nätverk: `python3 -I tools/hyde_odling.py bilder` (en PNG per steg i `images/lager/`).
 
 ## Om något går fel
 

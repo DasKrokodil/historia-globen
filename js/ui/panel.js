@@ -595,6 +595,8 @@ export class Panel {
     this.onYear = () => {};
     this.onReport = null; // (objekt, knapp) => öppnar formuläret "Rapportera faktafel" (js/ui/feedback.js)
     this.onShowPlace = null; // (händelse) => platsraden i mobil (#312): fäller ihop rutan och visar markören på globen
+    this.routesFor = null;   // (händelse) => linjerna som hör till händelsen via route.event (#3463), för knappen Visa linjen på kartan
+    this.onShowRoute = null; // (linje, knapp) => visar linjen på kartan (js/controllers/linjer.js)
     this.onEndTheme = () => {};
     this.onPlaceFlat = null; // (plats) => Visa i Platt karta (#1161): knappen i platsens kort visas bara när återanropet finns
     this.selectedId = null;
@@ -1383,6 +1385,18 @@ export class Panel {
     if (hint) hint.hidden = m.state !== 'still';
   }
 
+  /**
+   * Knappen Visa linjen på kartan (#3463) för varje linje som hör till händelsen via route.event. Linjerna laddas efter starten,
+   * så main.js anropar den här igen när de har kommit; kortet ritas då inte om. Ingen linje ger en tom rad som göms i CSS.
+   */
+  fillRoutes(e = this.detailEvent) {
+    const box = this.detail.querySelector('[data-routes]');
+    if (!box || !e || this.detail.hidden || this.detail.dataset.eventId !== e.id) return;
+    const list = this.routesFor?.(e) ?? [];
+    box.innerHTML = list.map(route => `<button type="button" class="chip-btn route-btn" data-show-route="${esc(route.id)}" aria-label="${esc(ui('detail.showRouteLabel', { title: t(route.title) }))}"><span class="route-btn-icon" aria-hidden="true"></span>${esc(ui('detail.showRoute'))}</button>`).join('');
+    for (const b of box.querySelectorAll('[data-show-route]')) b.addEventListener('click', () => this.onShowRoute?.(list.find(r => r.id === b.dataset.showRoute), b));
+  }
+
   /** Faktarutan är ett eget kort (#112). show = false markerar händelsen utan att visa kortet. */
   showDetail(e, show = true) {
     this.selectedId = e?.id ?? null;
@@ -1439,6 +1453,7 @@ export class Panel {
           ? `<button type="button" class="chip-btn moon-btn" data-moon aria-label="${esc(ui('space.showLabel', { title: t(e.title) }))}"><span class="moon-btn-icon" aria-hidden="true"></span>${esc(ui('space.show'))}</button>` : '';
         return moment || moon ? `<div class="detail-chips">${moment}${moon}</div>${moment ? momentHint(this.momentFor(e)) : ''}` : '';
       })()}
+      <div class="detail-chips detail-routes" data-routes></div>
       ${figure(e, this.srcById, evidence.marker('image'))}
       ${loading ? loadingHtml() : paras(summaryText, evidence.marker('summary'), langAttr(e.summary))}
       ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud data-speaking="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
@@ -1477,6 +1492,7 @@ export class Panel {
     for (const b of this.detail.querySelectorAll('[data-goto]')) b.addEventListener('click', () => this.onSelect(b.dataset.goto));
     this.detail.querySelector('[data-focus]')?.addEventListener('click', ev => this.onFocus(ev.currentTarget.dataset.focus));
     this.detail.querySelector('[data-show-place]')?.addEventListener('click', () => this.onShowPlace(e));
+    this.fillRoutes(e);
     // Visa på månen (#1527): bara händelser med en post i data/rymd.json har knappen (moonFor, main.js); månvyn är en dialog
     this.detail.querySelector('[data-moon]')?.addEventListener('click', ev => this.onMoon?.(e, ev.currentTarget));
     // Spela ögonblick (#2605): startar ringen på kartan; main.js (onMoment) spelar den och håller knappen i takt med läget

@@ -402,6 +402,12 @@
       ]
     },
     {
+      "license": "CC BY 3.0 eller GFDL (PD-Rwanda)",
+      "sourceIds": [
+        "commons-vapen-rwanda"
+      ]
+    },
+    {
       "license": "CC BY 4.0",
       "sourceIds": [
         "allen-2022-nuku-hiva",
@@ -457,6 +463,7 @@
         "commons-bild-tureholmsskatten",
         "commons-bild-u-137-gar-pa-grund",
         "commons-bild-vinter-os-i-innsbruck-1964",
+        "commons-vapen-trinidad-och-tobago",
         "courel-keramik-datering-bilaga",
         "courel-keramik-ostersjoomradet",
         "coutu-2021-spoegrivier",
@@ -940,6 +947,24 @@
       ]
     },
     {
+      "license": "CC BY-SA 2.5 eller GFDL",
+      "sourceIds": [
+        "commons-vapen-libanon"
+      ]
+    },
+    {
+      "license": "CC BY-SA 2.5 eller public domain (PD-PhilippinesGov)",
+      "sourceIds": [
+        "commons-vapen-filippinerna"
+      ]
+    },
+    {
+      "license": "CC BY-SA 2.5 eller public domain (PD-Tonga)",
+      "sourceIds": [
+        "commons-vapen-tonga"
+      ]
+    },
+    {
       "license": "CC BY-SA 3.0",
       "sourceIds": [
         "commons-bild-ajtte-oppnas-1989",
@@ -1132,7 +1157,24 @@
         "commons-bild-vulkanutbrottet-pa-thera",
         "commons-bild-xianrendong-keramik",
         "commons-bild-xitle-begraver-cuicuilco",
-        "commons-vapen-niger"
+        "commons-vapen-barbados",
+        "commons-vapen-benin",
+        "commons-vapen-burkina-faso",
+        "commons-vapen-fiji",
+        "commons-vapen-gambia",
+        "commons-vapen-guinea",
+        "commons-vapen-guinea-bissau",
+        "commons-vapen-guyana",
+        "commons-vapen-liechtenstein",
+        "commons-vapen-malawi",
+        "commons-vapen-mauritius",
+        "commons-vapen-niger",
+        "commons-vapen-saint-vincent-och-grenadinerna",
+        "commons-vapen-salomonoarna",
+        "commons-vapen-samoa",
+        "commons-vapen-singapore",
+        "commons-vapen-uganda",
+        "commons-vapen-vanuatu"
       ]
     },
     {
@@ -1200,13 +1242,38 @@
     {
       "license": "CC BY-SA 3.0 eller GFDL",
       "sourceIds": [
-        "commons-vapen-kastilien-1400-tal"
+        "commons-landskapsvapen-harjedalen",
+        "commons-vapen-andorra",
+        "commons-vapen-kambodja",
+        "commons-vapen-kastilien-1400-tal",
+        "commons-vapen-monaco",
+        "commons-vapen-sierra-leone",
+        "commons-vapen-tunisien",
+        "commons-vapen-tuvalu"
+      ]
+    },
+    {
+      "license": "CC BY-SA 3.0 eller public domain (PD-Chile)",
+      "sourceIds": [
+        "commons-vapen-chile"
       ]
     },
     {
       "license": "CC BY-SA 3.0 eller public domain (PD-GHAGov)",
       "sourceIds": [
         "commons-vapen-ghana"
+      ]
+    },
+    {
+      "license": "CC BY-SA 3.0 eller public domain (PD-Seychelles)",
+      "sourceIds": [
+        "commons-vapen-seychellerna"
+      ]
+    },
+    {
+      "license": "CC BY-SA 3.0 eller public domain (PD-Thailand)",
+      "sourceIds": [
+        "commons-vapen-thailand"
       ]
     },
     {
@@ -1429,6 +1496,13 @@
         "commons-cirkusmosaiken-gafsa",
         "commons-flagga-georgia-1918",
         "commons-vapen-bela-iii",
+        "commons-vapen-grenada",
+        "commons-vapen-kongo-kinshasa",
+        "commons-vapen-laos",
+        "commons-vapen-nepal",
+        "commons-vapen-papua-nya-guinea",
+        "commons-vapen-qatar",
+        "commons-vapen-saint-kitts-och-nevis",
         "dewp-anwerbeabkommen-tuerkei",
         "dewp-bonn-kopenhagener-erklaerungen",
         "dewp-domowina",
@@ -6492,6 +6566,12 @@
       ]
     },
     {
+      "license": "CC BY-SA 4.0 eller public domain (PD-Algeria)",
+      "sourceIds": [
+        "commons-vapen-algeriet"
+      ]
+    },
+    {
       "license": "CC BY-SA 4.0 eller public domain (PD-Mauritania)",
       "sourceIds": [
         "commons-vapen-mauretanien"
@@ -7800,6 +7880,8 @@
         "commons-bild-slaget-vid-wayna-daga",
         "commons-flagga-tonga",
         "commons-muren-mutianyu",
+        "commons-vapen-kuwait",
+        "commons-vapen-mocambique",
         "wd-ilin-island",
         "wd-la-mojarra",
         "wd-la-tolita",
@@ -7810,6 +7892,12 @@
       "license": "CC0 1.0 (WHG:s tillägg CC BY 4.0)",
       "sourceIds": [
         "whg-hced"
+      ]
+    },
+    {
+      "license": "CC0 1.0 eller public domain (PD-Somalia)",
+      "sourceIds": [
+        "commons-vapen-somalia"
       ]
     },
     {
@@ -9019,13 +9107,32 @@
     {
       "license": "Public domain (PD-AM-exempt)",
       "sourceIds": [
-        "commons-flagga-armenia"
+        "commons-flagga-armenia",
+        "commons-vapen-armenien"
+      ]
+    },
+    {
+      "license": "Public domain (PD-AR-Anonymous, PD-US-expired, PD-self)",
+      "sourceIds": [
+        "commons-vapen-argentina"
+      ]
+    },
+    {
+      "license": "Public domain (PD-AZ-exempt)",
+      "sourceIds": [
+        "commons-vapen-azerbajdzjan"
       ]
     },
     {
       "license": "Public domain (PD-AZ-exempt, PD-shape)",
       "sourceIds": [
         "commons-flagga-azerbaijan"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Afghanistan)",
+      "sourceIds": [
+        "commons-vapen-afghanistan"
       ]
     },
     {
@@ -9049,7 +9156,8 @@
     {
       "license": "Public domain (PD-Angola, PD-ineligible)",
       "sourceIds": [
-        "commons-flagga-angola"
+        "commons-flagga-angola",
+        "commons-vapen-angola"
       ]
     },
     {
@@ -9074,6 +9182,12 @@
       "license": "Public domain (PD-AustrianGov)",
       "sourceIds": [
         "commons-flagga-austria"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Author)",
+      "sourceIds": [
+        "commons-vapen-belize"
       ]
     },
     {
@@ -9113,6 +9227,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Botswana) eller CC BY-SA 3.0 eller GFDL",
+      "sourceIds": [
+        "commons-vapen-botswana"
+      ]
+    },
+    {
       "license": "Public domain (PD-Botswana, PD-Shape, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-botswana"
@@ -9121,7 +9241,8 @@
     {
       "license": "Public domain (PD-BrazilGov)",
       "sourceIds": [
-        "commons-flagga-brasilien"
+        "commons-flagga-brasilien",
+        "commons-vapen-brasilien"
       ]
     },
     {
@@ -9165,7 +9286,8 @@
     {
       "license": "Public domain (PD-Central African Republic, PD-ineligible)",
       "sourceIds": [
-        "commons-flagga-central-african-republic"
+        "commons-flagga-central-african-republic",
+        "commons-vapen-centralafrikanska-republiken"
       ]
     },
     {
@@ -9193,6 +9315,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Colombia)",
+      "sourceIds": [
+        "commons-vapen-colombia"
+      ]
+    },
+    {
       "license": "Public domain (PD-Colombia, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-colombia"
@@ -9211,9 +9339,21 @@
       ]
     },
     {
+      "license": "Public domain (PD-Cuba, PD-old)",
+      "sourceIds": [
+        "commons-vapen-kuba"
+      ]
+    },
+    {
       "license": "Public domain (PD-Democratic Republic of the Congo, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-kongo-kinshasa"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Djibouti)",
+      "sourceIds": [
+        "commons-vapen-djibouti"
       ]
     },
     {
@@ -9225,13 +9365,20 @@
     {
       "license": "Public domain (PD-Dominican Republic, PD-ineligible)",
       "sourceIds": [
-        "commons-flagga-dominikanska-republiken"
+        "commons-flagga-dominikanska-republiken",
+        "commons-vapen-dominikanska-republiken"
       ]
     },
     {
       "license": "Public domain (PD-EC-exempt, PD-OpenClipart)",
       "sourceIds": [
         "commons-flagga-ecuador"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Eritrea)",
+      "sourceIds": [
+        "commons-vapen-eritrea"
       ]
     },
     {
@@ -9272,6 +9419,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-GE-exempt)",
+      "sourceIds": [
+        "commons-vapen-georgien"
+      ]
+    },
+    {
       "license": "Public domain (PD-Gabon, PD-ineligible, PD-shape)",
       "sourceIds": [
         "commons-flagga-gabon"
@@ -9302,6 +9455,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Guatemala-exempt)",
+      "sourceIds": [
+        "commons-vapen-guatemala"
+      ]
+    },
+    {
       "license": "Public domain (PD-Haiti, PD-US-1978-89, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-haiti"
@@ -9311,6 +9470,12 @@
       "license": "Public domain (PD-Iceland50, PD-shape)",
       "sourceIds": [
         "commons-flagga-island"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Iran)",
+      "sourceIds": [
+        "commons-vapen-iran"
       ]
     },
     {
@@ -9342,6 +9507,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-IsraelGov, PD-1996)",
+      "sourceIds": [
+        "commons-vapen-israel"
+      ]
+    },
+    {
       "license": "Public domain (PD-Japan-exempt, PD-shape)",
       "sourceIds": [
         "commons-flagga-japan"
@@ -9357,13 +9528,15 @@
       "license": "Public domain (PD-KG-exempt)",
       "sourceIds": [
         "commons-flagga-kyrgyzstan",
-        "commons-flagga-kyrgyzstan-1992"
+        "commons-flagga-kyrgyzstan-1992",
+        "commons-vapen-kirgizistan"
       ]
     },
     {
       "license": "Public domain (PD-KZ-exempt)",
       "sourceIds": [
-        "commons-flagga-kazakhstan"
+        "commons-flagga-kazakhstan",
+        "commons-vapen-kazakstan"
       ]
     },
     {
@@ -9409,9 +9582,21 @@
       ]
     },
     {
+      "license": "Public domain (PD-MH, PD-self)",
+      "sourceIds": [
+        "commons-vapen-marshalloarna"
+      ]
+    },
+    {
       "license": "Public domain (PD-MM-exempt)",
       "sourceIds": [
         "commons-flagga-myanmar"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Malaysia, PD-1996)",
+      "sourceIds": [
+        "commons-vapen-malaysia"
       ]
     },
     {
@@ -9442,7 +9627,8 @@
     {
       "license": "Public domain (PD-Mongolia-exempt)",
       "sourceIds": [
-        "commons-flagga-mongolia"
+        "commons-flagga-mongolia",
+        "commons-vapen-mongoliet"
       ]
     },
     {
@@ -9458,9 +9644,21 @@
       ]
     },
     {
+      "license": "Public domain (PD-Morocco-exempt) eller CC BY-SA eller GFDL",
+      "sourceIds": [
+        "commons-vapen-marocko"
+      ]
+    },
+    {
       "license": "Public domain (PD-Mozambique)",
       "sourceIds": [
         "commons-flagga-mozambique"
+      ]
+    },
+    {
+      "license": "Public domain (PD-NRGov) eller CC0 1.0",
+      "sourceIds": [
+        "commons-vapen-nauru"
       ]
     },
     {
@@ -9506,6 +9704,13 @@
       ]
     },
     {
+      "license": "Public domain (PD-OpenClipart)",
+      "sourceIds": [
+        "commons-vapen-brunei",
+        "commons-vapen-ecuador"
+      ]
+    },
+    {
       "license": "Public domain (PD-OpenClipart, PD-TJ-exempt)",
       "sourceIds": [
         "commons-flagga-tajikistan"
@@ -9542,9 +9747,27 @@
       ]
     },
     {
+      "license": "Public domain (PD-Pakistan)",
+      "sourceIds": [
+        "commons-vapen-pakistan"
+      ]
+    },
+    {
       "license": "Public domain (PD-Pakistan, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-pakistan"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Palau)",
+      "sourceIds": [
+        "commons-vapen-palau"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Panama) eller CC0 1.0",
+      "sourceIds": [
+        "commons-vapen-panama"
       ]
     },
     {
@@ -9556,7 +9779,8 @@
     {
       "license": "Public domain (PD-Paraguay, PD-ineligible)",
       "sourceIds": [
-        "commons-flagga-paraguay"
+        "commons-flagga-paraguay",
+        "commons-vapen-paraguay"
       ]
     },
     {
@@ -9566,9 +9790,21 @@
       ]
     },
     {
+      "license": "Public domain (PD-RU-exempt) eller CC BY-SA 2.0",
+      "sourceIds": [
+        "commons-vapen-ryssland"
+      ]
+    },
+    {
       "license": "Public domain (PD-RU-exempt, sigill)",
       "sourceIds": [
         "commons-sigill-ivan-3"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Republic of the Congo)",
+      "sourceIds": [
+        "commons-vapen-kongo-brazzaville"
       ]
     },
     {
@@ -9593,7 +9829,14 @@
     {
       "license": "Public domain (PD-SanMarino)",
       "sourceIds": [
-        "commons-flagga-san-marino"
+        "commons-flagga-san-marino",
+        "commons-vapen-san-marino"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Saudi Arabia) eller GFDL",
+      "sourceIds": [
+        "commons-vapen-saudiarabien"
       ]
     },
     {
@@ -9639,9 +9882,27 @@
       ]
     },
     {
+      "license": "Public domain (PD-South Korea-exempt)",
+      "sourceIds": [
+        "commons-vapen-sydkorea"
+      ]
+    },
+    {
       "license": "Public domain (PD-Sri Lanka)",
       "sourceIds": [
         "commons-flagga-sri-lanka"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Sri Lanka, PD-self)",
+      "sourceIds": [
+        "commons-vapen-sri-lanka"
+      ]
+    },
+    {
+      "license": "Public domain (PD-State of Palestine)",
+      "sourceIds": [
+        "commons-vapen-palestina"
       ]
     },
     {
@@ -9651,15 +9912,45 @@
       ]
     },
     {
+      "license": "Public domain (PD-Sudan)",
+      "sourceIds": [
+        "commons-vapen-sydsudan"
+      ]
+    },
+    {
       "license": "Public domain (PD-Sudan, PD-shape)",
       "sourceIds": [
         "commons-flagga-south-sudan"
       ]
     },
     {
+      "license": "Public domain (PD-Sudan-exempt) eller CC0 1.0",
+      "sourceIds": [
+        "commons-vapen-sudan"
+      ]
+    },
+    {
       "license": "Public domain (PD-Sudan-exempt, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-sudan"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Syria, PD-ineligible)",
+      "sourceIds": [
+        "commons-vapen-syrien"
+      ]
+    },
+    {
+      "license": "Public domain (PD-TJ-exempt)",
+      "sourceIds": [
+        "commons-vapen-tadzjikistan"
+      ]
+    },
+    {
+      "license": "Public domain (PD-TK-exempt)",
+      "sourceIds": [
+        "commons-vapen-turkmenistan"
       ]
     },
     {
@@ -9693,10 +9984,22 @@
       ]
     },
     {
+      "license": "Public domain (PD-UAEGov, PD-ineligible)",
+      "sourceIds": [
+        "commons-vapen-forenade-arabemiraten"
+      ]
+    },
+    {
       "license": "Public domain (PD-UKGov)",
       "sourceIds": [
         "commons-bild-slaget-vid-jylland",
         "commons-bild-slaget-vid-somme"
+      ]
+    },
+    {
+      "license": "Public domain (PD-UKGov, PD-US-not renewed)",
+      "sourceIds": [
+        "commons-vapen-jamaica"
       ]
     },
     {
@@ -9714,7 +10017,8 @@
     {
       "license": "Public domain (PD-UZ-exempt)",
       "sourceIds": [
-        "commons-flagga-uzbekistan"
+        "commons-flagga-uzbekistan",
+        "commons-vapen-uzbekistan"
       ]
     },
     {
@@ -9736,6 +10040,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Uruguay-anon, PD-self)",
+      "sourceIds": [
+        "commons-vapen-uruguay"
+      ]
+    },
+    {
       "license": "Public domain (PD-Venezuela, PD-shape)",
       "sourceIds": [
         "commons-flagga-venezuela"
@@ -9745,6 +10055,12 @@
       "license": "Public domain (PD-Vietnam, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-vietnam"
+      ]
+    },
+    {
+      "license": "Public domain (PD-VietnamGov)",
+      "sourceIds": [
+        "commons-vapen-vietnam"
       ]
     },
     {
@@ -9770,6 +10086,12 @@
       "license": "Public domain (PD-ancient-script)",
       "sourceIds": [
         "commons-flagga-afghanistan"
+      ]
+    },
+    {
+      "license": "Public domain (PD-because, upphovspersonen har friskrivit sig)",
+      "sourceIds": [
+        "commons-vapen-costa-rica"
       ]
     },
     {
@@ -9867,7 +10189,14 @@
     {
       "license": "Public domain (PD-retouched-user)",
       "sourceIds": [
-        "commons-flagga-vatican-city"
+        "commons-flagga-vatican-city",
+        "commons-vapen-vatikanstaten"
+      ]
+    },
+    {
+      "license": "Public domain (PD-retouched-user, PD-user-w, PD-US-1978-89)",
+      "sourceIds": [
+        "commons-vapen-haiti"
       ]
     },
     {
@@ -9881,7 +10210,30 @@
         "commons-flagga-spanska-republiken",
         "commons-flagga-sudan-1956",
         "commons-flagga-timor-leste",
-        "commons-vapen-gronland"
+        "commons-vapen-bangladesh",
+        "commons-vapen-burundi",
+        "commons-vapen-ekvatorialguinea",
+        "commons-vapen-gabon",
+        "commons-vapen-gronland",
+        "commons-vapen-honduras",
+        "commons-vapen-irak",
+        "commons-vapen-jemen",
+        "commons-vapen-kiribati",
+        "commons-vapen-komorerna",
+        "commons-vapen-liberia",
+        "commons-vapen-madagaskar",
+        "commons-vapen-mikronesiska-federationen",
+        "commons-vapen-namibia",
+        "commons-vapen-osttimor",
+        "commons-vapen-surinam",
+        "commons-vapen-swaziland",
+        "commons-vapen-zambia"
+      ]
+    },
+    {
+      "license": "Public domain (PD-self, PD-Bolivia, PD-ineligible)",
+      "sourceIds": [
+        "commons-vapen-bolivia"
       ]
     },
     {
@@ -9995,6 +10347,25 @@
       "license": "Public domain (PD-trivial)",
       "sourceIds": [
         "commons-flagga-liberia"
+      ]
+    },
+    {
+      "license": "Public domain (PD-user)",
+      "sourceIds": [
+        "commons-vapen-antigua-och-barbuda",
+        "commons-vapen-lesotho"
+      ]
+    },
+    {
+      "license": "Public domain (PD-user, PD-self)",
+      "sourceIds": [
+        "commons-vapen-kap-verde"
+      ]
+    },
+    {
+      "license": "Public domain (PD-xrmap, PD-old-50-1923)",
+      "sourceIds": [
+        "commons-vapen-el-salvador"
       ]
     },
     {

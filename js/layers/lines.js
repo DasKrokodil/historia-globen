@@ -6,7 +6,8 @@
 // året (räknat längs vägens längd mellan from och to) med ett skepp (en prick) där, och senare etapper
 // ritas inte. Går flera etapper samtidigt får var och en ett skepp. När resan är slut syns den svagt lika länge som händelserna (timeline.windowYears), sedan
 // försvinner den. En handelsväg (kind "trade") syns som en dämpad linje medan året ligger inom etappens
-// from–to, plus samma fönster. Osäkra etapper (uncertain) ritas streckade.
+// from–to, plus fönstret efter slutet (windowBefore); före starten ritas den aldrig (#3463, beslut i #3460). Osäkra etapper
+// (uncertain) ritas streckade.
 //
 // I upptäcktsvyn (#101, shipStyle = 'ship') ritas skeppen som små segelskepp i stället för prickar, vända
 // åt det håll (väst eller öst) som etappen går just där. reached() ger de delar av alla vägar som har ritats
@@ -37,7 +38,7 @@ export function entry({ refresh }) {
     id: 'routes', name: ui('layer.routes'), group: 'movement', menu: { on: true, note: ui('layer.routesNote') }, layer, z: Z.routes,
     enabled: s => s.focus?.type === 'route' || s.layers.routes,
     apply: s => { layer.shipStyle = s.on.discovery ? 'ship' : 'dot'; layer.onlyRoute = s.focusRoute?.id ?? null; },
-    update: s => layer.update({ year: s.year, fine: s.fine, window: s.window, windowBefore: s.windowBefore, windowAfter: s.windowAfter, filters: s.filters }),
+    update: s => layer.update({ year: s.year, fine: s.fine, window: s.window, windowBefore: s.windowBefore, filters: s.filters }),
     coverage: s => ({ year: s.year, span: layer.coverage() }), // vägarna finns från första etappens början till sista slutet (#1960)
     marks: s => layer.marks(s),
     drawOverlay: (ctx, W, H) => layer.drawOverlay(ctx, W, H),
@@ -245,6 +246,41 @@ export class LinesLayer {
     if (this._routeList) this.setRoutes(this._routeList);
   }
 
+  /** Vägarna (de som syns enligt granskningsstatus) som hör till händelsen via fältet event (#3463). */
+  routesFor(eventId) {
+    return this.routes.filter(({ route }) => route.event === eventId && isVisibleReview(route.review)).map(({ route }) => route);
+  }
+
+  /** Ritas vägen just nu (året, kategorin och lagret tillåter det)? */
+  isActive(route) { return this.active.some(a => a.route === route); }
+
+  /**
+   * Linjens mitt (#3463): punkten halvvägs längs den del av vägen som ritas just nu (etapperna i tidsordning, den pågående etappen fram
+   * till skeppet), så att namnet och kameran hamnar på det som syns. Ger { at: [lon, lat], leg } med etappen som mitten ligger på, eller
+   * null om vägen inte ritas. En handelslinje ritas hel, så dess mitt beror bara på vägen; en resa får sin mitt flyttad medan den pågår.
+   */
+  midOf(route) {
+    if (this._mids?.has(route)) return this._mids.get(route);
+    const item = this.active.find(a => a.route === route);
+    let mid = null;
+    if (item) {
+      const segs = [];
+      let total = 0;
+      for (const { leg, pts } of item.legs) for (let i = 1; i < pts.length; i++) {
+        const a = toVec(pts[i - 1]), b = toVec(pts[i]), d = angle(a, b);
+        segs.push({ leg, a, b, d }); total += d;
+      }
+      let left = total / 2;
+      for (const { leg, a, b, d } of segs) {
+        if (left <= d || leg === segs.at(-1).leg && left <= d + 1e-9) { mid = { at: toLonLat(slerp(a, b, d, d > 0 ? left / d : 0)), leg }; break; }
+        left -= d;
+      }
+      mid ??= segs.length ? { at: toLonLat(segs.at(-1).b), leg: segs.at(-1).leg } : null;
+    }
+    (this._mids ??= new Map()).set(route, mid); // tömd i update(): mitten räknas om när året eller lagren ändras
+    return mid;
+  }
+
   /** Var vägarna finns i tiden: etappernas tidigaste from till senaste to bland vägarna som syns (spanOf, #1960). Null innan de har laddats. */
   coverage() {
     return spanOf(this.routes.filter(({ route }) => isVisibleReview(route.review)).flatMap(({ legs }) => legs.map(({ leg }) => ({ from: leg.from, to: leg.to }))));
@@ -269,8 +305,9 @@ export class LinesLayer {
    * window (timeline.windowYears), filters (kategorierna som syns). Utanför fokusläget är året ett heltal;
    * vägarna ritas då som de låg vid årets slut, så att en resa som började under året syns samma år.
    */
-  update({ year, fine = false, window = 0, windowBefore = window, windowAfter = window, filters = null }) {
+  update({ year, fine = false, window = 0, windowBefore = window, filters = null }) {
     this.active = [];
+    this._mids = null;
     this.flow = [];
     if (!this.enabled) return this.active;
     const now = fine ? year : Math.floor(year) + 0.999;
@@ -278,7 +315,9 @@ export class LinesLayer {
       if (this.onlyRoute && route.id !== this.onlyRoute) continue;
       if (!isVisibleReview(route.review) || (filters && !filters.has(route.category))) continue;
       if (route.kind === 'trade') {
-        const shown = legs.filter(({ leg }) => now >= leg.from - windowAfter && year <= leg.to + windowBefore)
+        // Handelslinjer ritas aldrig före sin start (beslut i #3460, rad 8): fönstret framåt gäller händelser ("om 7 år"), inte linjer.
+        // Efter slutet ligger linjen kvar lika länge som händelserna (windowBefore).
+        const shown = legs.filter(({ leg }) => now >= leg.from && year <= leg.to + windowBefore)
           .map(({ leg, prep }) => ({ leg, pts: prep.pts, dashed: !!leg.uncertain }));
         if (shown.length) this.active.push({ route, alpha: TRADE, legs: shown, ships: [], trade: true });
         continue;
@@ -376,7 +415,7 @@ export class LinesLayer {
   }
 
   /**
-   * De delar av alla vägar (resor och handelsvägar som visas, oavsett kategorifilter och om lagret är på)
+   * De delar av alla vägar (resor, handelsvägar, kablar och järnvägar som visas, oavsett kategorifilter och om lagret är på)
    * som har ritats fram till året: listor med punkter [lon, lat]. Det som en gång har ritats ingår även när
    * resan har bleknat bort. Används av dimman i upptäcktsvyn (#101).
    */

@@ -1,0 +1,106 @@
+{
+ "enhet": "ipad",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 67,
+ "möjliga_döda_klick": 2,
+ "konsolfel": 6,
+ "tid_s": 502,
+ "sista_mått": {
+  "vyn": "810×1080",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 40,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 händelser i\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"10 händelser nära varandra: 2 händelser \"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 händelser o\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 hälsohändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 religiös hä\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 2 vetenskapli\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 3 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 3 religiösa h\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 hälsohändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 händelser o\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Ökenkulturen i Danger Cave, cirka 9000 f\"",
+    "storlek": "185×24"
+   },
+   {
+    "knapp": "button.glabel \"Laxfisket vid Namu, cirka 5800–2500 f.Kr\"",
+    "storlek": "134×24"
+   },
+   {
+    "knapp": "button.glabel \"Snäckhögarna på Horr’s Island, cirka 478\"",
+    "storlek": "197×24"
+   },
+   {
+    "knapp": "button.rl-toggle \"Upptäcktsresor\"",
+    "storlek": "118×28"
+   },
+   {
+    "knapp": "button.level-btn.is-door \"←Före 3000 f.Kr.\"",
+    "storlek": "126×32"
+   },
+   {
+    "knapp": "button.level-btn \"3000 f.Kr.–i dag\"",
+    "storlek": "113×32"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 68
+ }
+}

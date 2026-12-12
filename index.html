@@ -136,6 +136,12 @@
     <p id="year-segment" class="segment-note"></p>
     <!-- Förklaringen av tidsfönstret för skärmläsare (#1191): tonade markörer är nära i tid, inte samtida -->
     <span id="year-window-note" class="sr-only"></span>
+    <!-- "Just nu"-raden (#3466): ersätter underrubriken ovan medan man följer något (js/ui/justnu.js); märkena och knapparna byggs där -->
+    <div id="just-nu" class="just-nu" role="group" aria-labelledby="just-nu-title" hidden>
+      <span id="just-nu-title" class="just-nu-title" data-i18n="justnu.title">Just nu</span>
+      <ul id="just-nu-list" class="just-nu-list" role="list"></ul>
+      <button id="just-nu-reset" class="just-nu-reset" type="button"></button>
+    </div>
     <div id="jump-back" class="jump-back" role="status" hidden>
       <span id="jump-back-text"></span><span aria-hidden="true">·</span>
       <button id="jump-back-button" class="link-btn" type="button" data-i18n="jumpBack.back">Tillbaka</button>
@@ -236,7 +242,7 @@
     <ol class="help-steps">
       <li><b data-i18n="help.s1">Dra globen</b> <span data-i18n="help.s1t">Snurra med fingret eller musen. Nyp eller scrolla för att zooma.</span></li>
       <li><b data-i18n="help.s2">Byt år</b> <span data-i18n="help.s2t">Tryck på årtalet eller dra i tidslinjen.</span></li>
-      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök och följ.</span></li>
+      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök och följ. Där finns också teman: urval av händelser som hör ihop.</span></li>
       <li><b data-i18n="help.s4">Läs om en plats</b> <span data-i18n="help.s4t">Zooma in: en prickad kontur runt en plats betyder att den har ett kort. Tryck på konturen, eller flytta vyn med piltangenterna så att platsen ligger i mitten och tryck Enter. I kortet öppnar ”Visa på kartan” ”Platsens karta” eller ramar in platsen på Platt karta.</span></li>
       <li><b data-i18n="help.s5">Två reglage</b> <span data-i18n="help.s5t">Tidslinjen har två reglage, och det som visas följer året. Knapparna ovanför reglaget, Före 3000 f.Kr. och 3000 f.Kr.–i dag, byter reglage. Ett drag stannar vid kanten, men stegknapparna, piltangenterna, uppspelningen och Hoppa till ett år tar dig över gränsen. Home och End går till reglagets ändar.</span></li>
     </ol>
@@ -707,6 +713,8 @@
     <div id="scale-switch" class="level-switch scale-switch" role="group" aria-label="Tidsreglage" data-i18n-aria-label="time.switchLabel"></div>
     <div id="track" class="track" role="slider" tabindex="0" aria-label="År" data-i18n-aria-label="play.track" aria-valuemin="-2999" aria-valuemax="2026">
       <div class="track-segments" id="track-segments"></div>
+      <!-- Osynliga träffytor under märkena (#3464): js/timeline.js lägger en yta på minst 24 px under varje temamärke och Visste du?-märke -->
+      <div class="track-zones" id="track-zones" aria-hidden="true"></div>
       <div class="track-dots" id="track-dots"></div>
       <div class="track-chapters" id="track-chapters"></div>
       <div class="track-ff" id="track-ff"></div>
