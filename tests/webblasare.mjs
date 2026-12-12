@@ -1963,68 +1963,146 @@ async function run(browser, vp) {
     } finally { await fresh.close(); }
   });
 
-  // #3415 (U-30): Börja om under Mer nollställer år, zoom, paneler och kort, med en Tillbaka-rad (jump-back, #997). I en tur eller lektion
-  // (låst reglage) görs ingenting och besked-raden säger varför. Egen sida; startåret och startkameran läses ur appens egna källor.
-  await check('Börja om under Mer: år, zoom, paneler och kort nollställs, och Tillbaka går att trycka (#3415)', async () => {
+  // #3501 (beslut D4, ändrar #3415): Återställ vyn är den enda återställningen. Knappen i Mer (#btn-restart) och knappen i raden Just nu gör samma sak,
+  // och efteråt är läget detsamma som vid ett färskt första besök: adressen (år, lager, kategorier, inget fokus; kameran inom en grad), förvalet i Lager,
+  // Upptäcktsresor av, alla kategorier, standardfarten, inga sparade val för förval och fart, och stängda kort och menyer. Språk, Glob/Platt karta
+  // och Inställningar (Lugn rörelse) står kvar. Året går genom Tillbaka-raden (jump-back, #997). Mer → Återställ vyn är högst 2 tryck. I en tur är
+  // reglaget låst: ingenting återställs och besked-raden säger varför. Egen sida; startåret och startkameran läses ur appens egna källor.
+  await check('Återställ vyn i Mer och i Just nu: läget blir som vid ett första besök, språk, Glob/Platt karta och Inställningar står kvar (#3501)', async () => {
     const fresh = await context.newPage();
     try {
-      await fresh.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring */ } });
-      await fresh.goto(`${BASE}#y=1325&l=events,funfacts`);
+      // Ett första besök: ingen adress och ingen sparad fart (andra kontroller i samma kontext kan ha sparat en)
+      await fresh.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); if (!sessionStorage.getItem('prov3501')) localStorage.removeItem('hg-speed-ars'); } catch { /* utan lagring */ } });
+      await fresh.goto(`${BASE}?ny=3501`);
       await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await fresh.evaluate(() => sessionStorage.setItem('prov3501', '1'));
       const home = await fresh.evaluate(async () => {
         const { startView, WIDE_QUERY } = await import('./js/start-view.js');
         const views = await (await fetch('data/vyer.json')).json();
         return { year: views.startYear, cam: startView({ wide: matchMedia(WIDE_QUERY).matches }) };
       });
-      const restart = async () => {
-        if (await fresh.isHidden('#btn-restart') && await fresh.isVisible('#more-toggle')) await fresh.click('#more-toggle');
-        if (await fresh.isHidden('#btn-restart') && await fresh.isVisible('#btn-more')) await fresh.click('#btn-more');
-        await fresh.click('#btn-restart');
-      };
-      const label = (await fresh.textContent('#btn-restart')).trim();
-      if (label !== 'Börja om') throw new Error(`knappen heter "${label}"`);
-      // Öppna Samtidigt och ett kort, flytta året och zooma in
-      if (await fresh.locator('#panel.open').count() === 0) await fresh.click('#btn-panel');
-      await fresh.waitForSelector('#event-list .event-btn', { timeout: T.step });
-      await fresh.locator('#event-list .event-btn').first().click();
-      await fresh.waitForSelector('#detail', { state: 'visible', timeout: T.step });
-      await fresh.evaluate(() => { location.hash = '#y=1889&c=10,20,2.5&l=events,funfacts'; });
-      await fresh.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1889', null, { timeout: T.step });
-      await fresh.waitForFunction(() => /c=10,20,2\.5/.test(location.hash), null, { timeout: T.step }).catch(() => {}); // kameran skrivs om i adressen efter en stund
-      await restart();
-      await fresh.waitForFunction(y => document.getElementById('year-big').textContent.trim() === String(y), home.year, { timeout: T.step });
-      if (!(await fresh.isHidden('#detail'))) throw new Error('kortet låg kvar efter Börja om');
-      if (await fresh.locator('#panel.open').count()) throw new Error('Samtidigt-listan låg kvar öppen efter Börja om');
-      if (await fresh.isVisible('#more-menu') && await fresh.isVisible('#extra-menu')) throw new Error('Mer-menyn låg kvar öppen');
-      // Kameran: tillbaka till startbilden (adressen följer kameran, c=lat,lon,zoom)
-      await fresh.waitForFunction(({ lat, lon, zoom }) => {
+      const camAt = cam => fresh.waitForFunction(({ lat, lon, zoom }) => {
         const m = /[#&]c=([-\d.]+),([-\d.]+),([-\d.]+)/.exec(location.hash);
         return !!m && Math.abs(Number(m[1]) - lat) < 1 && Math.abs(Number(m[2]) - lon) < 1 && Math.abs(Number(m[3]) - zoom) < 0.06;
-      }, home.cam, { timeout: T.step }).catch(async () => { throw new Error(`kameran gick inte tillbaka till ${JSON.stringify(home.cam)}: ${await fresh.evaluate(() => location.hash)}`); });
-      // Tillbaka-raden: "Från 1889 · Tillbaka" återställer året
+      }, cam, { timeout: T.step }).catch(async () => { throw new Error(`kameran står inte på ${JSON.stringify(cam)}: ${await fresh.evaluate(() => location.hash)}`); });
+      const snapshot = () => fresh.evaluate(() => {
+        const hash = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+        delete hash.c; // kameran jämförs för sig, med marginal
+        const filters = [...document.querySelectorAll('#filters [data-cat]')];
+        return {
+          hash, year: document.getElementById('year-big').textContent.trim(),
+          preset: document.querySelector('#layer-menu .view-chip[aria-pressed="true"]')?.dataset.view ?? null,
+          discovery: document.getElementById('btn-discovery').getAttribute('aria-pressed'),
+          filters: filters.every(b => b.getAttribute('aria-pressed') === 'true') && filters.length > 0,
+          speed: document.getElementById('btn-speed')?.getAttribute('aria-label') ?? null,
+          focus: document.getElementById('app').classList.contains('focusing') || !document.getElementById('focus-bar').hidden,
+          detail: !document.getElementById('detail').hidden, panel: !!document.querySelector('#panel.open'),
+          saved: { vy: localStorage.getItem('hg-vy'), speed: localStorage.getItem('hg-speed-ars') },
+          lang: document.documentElement.lang, flat: !document.getElementById('flat-view').hidden,
+          calm: document.documentElement.classList.contains('calm'),
+        };
+      });
+      await camAt(home.cam);
+      const first = await snapshot();
+      if (first.year !== String(home.year) || first.focus || !first.filters) throw new Error(`första besöket ser inte ut som väntat: ${JSON.stringify(first)}`);
+      // Mer → Återställ vyn: tryck räknas från stängd meny
+      const restart = async () => {
+        let taps = 0;
+        if (await fresh.isHidden('#btn-restart') && await fresh.isVisible('#more-toggle')) { await fresh.click('#more-toggle'); taps++; }
+        if (await fresh.isHidden('#btn-restart') && await fresh.isVisible('#btn-more')) { await fresh.click('#btn-more'); taps++; }
+        await fresh.click('#btn-restart'); taps++;
+        return taps;
+      };
+      const label = (await fresh.textContent('#btn-restart')).trim();
+      if (label !== 'Återställ vyn') throw new Error(`knappen i Mer heter "${label}"`);
+      const extra = await fresh.evaluate(() => [...document.querySelectorAll('#extra-menu button')].map(b => b.textContent.trim()));
+      if (extra.includes('Börja om') || extra.filter(t => t === 'Återställ vyn').length !== 1) throw new Error(`Mer ska ha en enda återställning: ${extra.join(', ')}`);
+      // Inställningar: Lugn rörelse slås om (ska stå kvar efter återställningen)
+      const calmBefore = first.calm;
+      await fresh.evaluate(() => { const i = document.querySelector('#settings input[data-calm]'); i.checked = !i.checked; i.dispatchEvent(new Event('change', { bubbles: true })); });
+      // Allt annat ändras: ett tema följs, egna lager med Upptäcktsresor, en kategori av, en annan fart, ett kort och Samtidigt öppna
+      const muddle = async () => {
+        await fresh.evaluate(() => { location.hash = '#y=1889&c=10,20,2.5&l=events,routes,discovery'; });
+        await fresh.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1889', null, { timeout: T.step });
+        if (await fresh.locator('#panel.open').count() === 0) await fresh.click('#btn-panel');
+        await fresh.waitForSelector('#event-list .event-btn', { timeout: T.step });
+        await fresh.locator('#event-list .event-btn').first().click();
+        await fresh.waitForSelector('#detail', { state: 'visible', timeout: T.step });
+        await fresh.evaluate(() => { document.querySelector('#filters [data-cat]').click(); document.getElementById('btn-speed').click(); });
+        await fresh.waitForFunction(() => /[#&]k=/.test(location.hash) && /discovery/.test(location.hash), null, { timeout: T.step });
+      };
+      await muddle();
+      const muddled = await snapshot();
+      if (muddled.discovery !== 'true' || muddled.filters || muddled.speed === first.speed || !muddled.saved.speed) throw new Error(`ändringarna tog inte: ${JSON.stringify(muddled)}`);
+      // Allt som skärmläsarens statusrad säger samlas, så att beskedet räknas även om Visste du?-kortet säger något efteråt
+      await fresh.evaluate(() => {
+        window.__said3501 = [];
+        const el = document.getElementById('screen-reader-status');
+        new MutationObserver(() => { if (el.textContent) window.__said3501.push(el.textContent); }).observe(el, { childList: true, characterData: true, subtree: true });
+      });
+      const taps = await restart();
+      if (taps > 2) throw new Error(`Återställ vyn kräver ${taps} tryck från stängd meny (högst 2)`);
+      await fresh.waitForFunction(y => document.getElementById('year-big').textContent.trim() === String(y), home.year, { timeout: T.step });
+      await camAt(home.cam);
+      await fresh.waitForFunction(() => !/[#&]k=/.test(location.hash) && !/discovery/.test(location.hash), null, { timeout: T.step }).catch(() => {});
+      const after = await snapshot();
+      const same = (a, b, keys) => keys.filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+      const diff = same(first, after, ['hash', 'year', 'preset', 'discovery', 'filters', 'speed', 'focus', 'detail', 'panel', 'saved', 'lang', 'flat']);
+      if (diff.length) throw new Error(`efter Återställ vyn skiljer sig ${diff.map(k => `${k}: ${JSON.stringify(first[k])} → ${JSON.stringify(after[k])}`).join('; ')}`);
+      if (after.calm === calmBefore) throw new Error('Lugn rörelse (Inställningar) återställdes');
+      if (await fresh.isVisible('#more-menu') && await fresh.isVisible('#extra-menu')) throw new Error('Mer-menyn låg kvar öppen');
+      const said = await fresh.evaluate(() => window.__said3501);
+      if (!said.some(t => t.startsWith('Vyn är återställd'))) throw new Error(`skärmläsaren fick inget besked: ${JSON.stringify(said)}`);
+      // Tillbaka-raden: "Från 1889 · Tillbaka" ger året tillbaka
       await fresh.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
       const row = (await fresh.textContent('#jump-back')).replace(/\s+/g, ' ').trim();
       if (!/^Från 1889\s*·\s*Tillbaka$/.test(row)) throw new Error(`raden säger "${row}"`);
       await fresh.click('#jump-back-button');
       await fresh.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1889', null, { timeout: T.step });
-      // Redan på startåret: Börja om stänger det som är öppet men erbjuder ingen Tillbaka-rad
-      await restart();
+      // Knappen i raden Just nu gör samma sak: ett tema följs med en annan fart och egna lager, och läget blir åter som vid första besöket
+      await fresh.evaluate(() => { location.hash = '#y=-763&f=theme:himlen&l=events,routes,discovery'; });
+      await fresh.locator('#just-nu-reset').waitFor({ state: 'visible', timeout: T.step });
+      await fresh.evaluate(() => document.getElementById('btn-speed').click());
+      await fresh.click('#just-nu-reset');
       await fresh.waitForFunction(y => document.getElementById('year-big').textContent.trim() === String(y), home.year, { timeout: T.step });
+      await camAt(home.cam);
+      await fresh.waitForFunction(() => !/[#&]f=/.test(location.hash) && !/discovery/.test(location.hash), null, { timeout: T.step }).catch(() => {});
+      const viaRow = await snapshot();
+      const diffRow = same(first, viaRow, ['hash', 'year', 'preset', 'discovery', 'filters', 'speed', 'focus', 'detail', 'panel', 'saved', 'lang', 'flat']);
+      if (diffRow.length) throw new Error(`efter Återställ vyn i Just nu skiljer sig ${diffRow.map(k => `${k}: ${JSON.stringify(first[k])} → ${JSON.stringify(viaRow[k])}`).join('; ')}`);
+      // Redan på startåret: Återställ vyn stänger det som är öppet men erbjuder ingen Tillbaka-rad
       await restart();
       if (await fresh.isVisible('#jump-back')) throw new Error('Tillbaka-raden visas fast året redan stod på startåret');
+      // Platt karta är besökarens val och står kvar
+      if (await fresh.isHidden('#btn-flat') && await fresh.isVisible('#more-toggle')) await fresh.click('#more-toggle');
+      await fresh.click('#btn-flat');
+      await fresh.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
+      await fresh.evaluate(() => { location.hash = '#y=1889&l=events,routes,discovery'; });
+      await fresh.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1889', null, { timeout: T.step });
+      await restart();
+      await fresh.waitForFunction(y => document.getElementById('year-big').textContent.trim() === String(y), home.year, { timeout: T.step });
+      const flat = await snapshot();
+      if (!flat.flat || flat.discovery !== 'false' || flat.preset !== first.preset) throw new Error(`i Platt karta: ${JSON.stringify(flat)}`);
       if (await fresh.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
-      // I en tur är reglaget låst: ingenting nollställs och besked-raden säger varför
+      if (await fresh.isVisible('#more-menu') && await fresh.isVisible('#extra-menu')) await fresh.keyboard.press('Escape');
+      if (await fresh.isHidden('#btn-globe') && await fresh.isVisible('#more-toggle')) await fresh.click('#more-toggle');
+      await fresh.click('#btn-globe');
+      // I en tur är reglaget låst: ingenting återställs och besked-raden säger varför
       await fresh.evaluate(() => { location.hash = '#t=forsta-varldskriget'; });
       await fresh.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
       const inTour = await fresh.evaluate(() => document.getElementById('year-big').textContent.trim());
       await restart();
       await fresh.waitForSelector('#link-notice-card', { state: 'visible', timeout: T.step });
-      const said = (await fresh.textContent('#link-notice-text')).trim();
-      if (said !== 'Avsluta turen eller lektionen först, så kan du börja om.') throw new Error(`beskedet i en tur säger "${said}"`);
-      if ((await fresh.textContent('#year-big')).trim() !== inTour) throw new Error('Börja om ändrade året i en tur');
-      if (!(await fresh.isVisible('#tour-card'))) throw new Error('Börja om stängde turen');
-      return `år 1889 → ${home.year}, kort, lista och kamera nollställda, "${row}" visas, ingen rad på startåret, och beskedet "${said}" i en tur`;
-    } finally { await fresh.close(); }
+      const notice = (await fresh.textContent('#link-notice-text')).trim();
+      if (notice !== 'Avsluta turen eller lektionen först, så kan du återställa vyn.') throw new Error(`beskedet i en tur säger "${notice}"`);
+      if ((await fresh.textContent('#year-big')).trim() !== inTour) throw new Error('Återställ vyn ändrade året i en tur');
+      if (!(await fresh.isVisible('#tour-card'))) throw new Error('Återställ vyn stängde turen');
+      await fresh.screenshot({ path: path.join(OUT, `${vp.name}-3501-tur.png`) }).catch(() => {});
+      return `${vp.name}: ${taps} tryck, adress och läge som vid första besöket (${Object.keys(first.hash).join(',')}) från Mer och från Just nu, "${row}", Platt karta och Lugn rörelse kvar, beskedet "${notice}" i en tur`;
+    } finally {
+      await fresh.evaluate(() => { try { sessionStorage.removeItem('prov3501'); } catch { /* */ } }).catch(() => {});
+      await fresh.close();
+    }
   });
 
   // Samtidighetsjakten (#741): starta från Mer, lägg händelser i jakten från faktarutan, samma världsdel ger besked,
@@ -7764,7 +7842,8 @@ async function run(browser, vp) {
       const startNamn = startvy.views.find(v => v.id === startvy.defaultView).name.sv;
       const chipOf = id => tp.evaluate(id => { const li = document.querySelector(`#just-nu-list [data-chip="${id}"]`); return li && { text: li.querySelector('.just-nu-text').textContent.trim(), x: !!li.querySelector('button') }; }, id);
       await tp.evaluate(() => document.querySelector('.view-chip[data-view="resor"]').click()); // som ett tryck på förvalet i Lager
-      await tp.waitForFunction(() => document.querySelector('#just-nu-list [data-chip="view"] .just-nu-text')?.textContent.includes('Resor och handel'), null, { timeout: T.step });
+      const resorNamn = startvy.views.find(v => v.id === 'resor').name.sv; // namnet står i datan (Linjer och resor sedan #3468)
+      await tp.waitForFunction(namn => document.querySelector('#just-nu-list [data-chip="view"] .just-nu-text')?.textContent.includes(namn), resorNamn, { timeout: T.step });
       const vald = await chipOf('view');
       if (!vald.x) throw new Error('ett vald vy som inte är startvyn ska ha ×');
       await tp.locator('#just-nu [data-action="view"]').focus();
@@ -7786,7 +7865,8 @@ async function run(browser, vp) {
       const alla = await tp.evaluate(() => [...document.querySelectorAll('#filters [data-cat]')].every(b => b.getAttribute('aria-pressed') === 'true'));
       if (!alla) throw new Error('Alla kategorier slog inte på alla kategoriknappar');
 
-      // 6. Återställ vyn: en annan vy och en avstängd kategori, sedan Enter på knappen: fokus slutar, startvyn och alla kategorier är tillbaka, underrubriken syns
+      // 6. Återställ vyn: ett annat förval och en avstängd kategori, sedan Enter på knappen: fokus slutar, startförvalet och alla kategorier är tillbaka,
+      // underrubriken syns, och året går till startåret med Tillbaka-raden, som Återställ vyn i Mer (samma funktion, #3501)
       await tp.evaluate(() => { document.querySelector('.view-chip[data-view="resor"]').click(); document.querySelector('#filters [data-cat]').click(); });
       await tp.waitForFunction(() => document.querySelectorAll('#just-nu-list button').length === 3 || document.querySelectorAll('#just-nu-list button').length === 2, null, { timeout: T.step });
       await tp.locator('#just-nu-reset').focus();
@@ -7796,6 +7876,8 @@ async function run(browser, vp) {
         pressed: document.querySelector('.view-chip[aria-pressed="true"]')?.dataset.view, all: [...document.querySelectorAll('#filters [data-cat]')].every(b => b.getAttribute('aria-pressed') === 'true'),
         active: document.activeElement === document.body ? 'body' : (document.activeElement.id || document.activeElement.tagName), status: document.getElementById('screen-reader-status').textContent }));
       if (!reset.bar || reset.seg || /^Följer/.test(reset.text) || reset.pressed !== startvy.defaultView || !reset.all) throw new Error(`Återställ vyn: ${JSON.stringify(reset)}`);
+      const efter = await tp.evaluate(() => ({ year: document.getElementById('year-big').textContent.trim(), back: !document.getElementById('jump-back').hidden }));
+      if (efter.year !== String(startvy.startYear) || !efter.back) throw new Error(`Återställ vyn i raden flyttade inte året till ${startvy.startYear} med Tillbaka: ${JSON.stringify(efter)}`);
       if (reset.active === 'body') throw new Error('tangentbordsfokus hamnade överst på sidan när raden försvann');
       if (!reset.status.startsWith('Vyn är återställd')) throw new Error(`skärmläsaren fick inget besked: "${reset.status}"`);
 
@@ -7815,7 +7897,7 @@ async function run(browser, vp) {
         const theme = await tp.evaluate(() => document.getElementById('focus-title').textContent.split(' · ')[0]);
         const tmpl = key => new RegExp(`^${d[key][1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('\\{n\\}', '[\\d\\s  .,]+')}$`);
         const focus = r.chips.find(c => c.id === 'focus'), win = r.chips.find(c => c.id === 'window'), cats = r.chips.find(c => c.id === 'categories');
-        if (r.title !== d['justnu.title'] || r.reset !== d['justnu.reset']) throw new Error(`${lang}: rubrik eller knapp: ${r.title} / ${r.reset}`);
+        if (r.title !== d['justnu.title'] || r.reset !== d['restart.button']) throw new Error(`${lang}: rubrik eller knapp: ${r.title} / ${r.reset}`);
         const ordnat = text => text.replace(/\s+/g, ' ').trim(); // franskans hårda mellanrum före kolon läses som ett vanligt i jämförelsen
         if (focus.text !== ordnat(d['justnu.focus'].replace('{kind}', d['theme.label']).replace('{name}', theme))) throw new Error(`${lang}: temamärket "${focus.text}"`);
         if (!ordnat(focus.x ?? '').includes(focus.text)) throw new Error(`${lang}: ×-knappens namn "${focus.x}" innehåller inte "${focus.text}"`);
