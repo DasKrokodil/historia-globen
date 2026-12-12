@@ -3819,6 +3819,10 @@ span.theme-event:hover { background: none; outline: none; }
   .app.region-view .focus-bar { flex-wrap: nowrap; }
   .app.region-view .focus-bar .focus-title { flex: 1 1 0; min-width: 0; }
   .app.region-view .focus-bar :is(.focus-state, .focus-action, .chip-btn) { flex: none; }
+  /* Liggande telefon (800 × 360): "Sluta följa {plats}" (#3345) tog 230 px och pressade rubriken till 146 px, så en lång rubrik fick tre rader och fokusraden 76 px
+     (kravet är en rad, högst 70 px, #1952). Utgången kortas med ellips (knappens namn för skärmläsare är hela texten) och rubriken får två rader som i smal layout (#2781). */
+  .app.region-view .focus-bar .focus-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .app.region-view .focus-bar #focus-exit { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* Genvägen till platsens karta (#2514) behövs inte här: rutan har redan Lämna platsens karta, och fokusraden ryms på en rad */
   .app.region-view .focus-bar #focus-region { display: none; }
 }
