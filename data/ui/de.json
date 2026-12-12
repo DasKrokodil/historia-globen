@@ -658,6 +658,8 @@
   "detail.empiresInWar": "Reiche im Krieg",
   "detail.showPlace": "Auf dem Globus zeigen",
   "detail.showPlaceLabel": "{place}: auf dem Globus zeigen",
+  "detail.showRoute": "Linie auf der Karte zeigen",
+  "detail.showRouteLabel": "Linie auf der Karte zeigen: {title}",
   "detail.partOf": "Teil von:",
   "detail.fromYear": "Von {when} · Sie stehen jetzt bei {now}",
   "detail.turningPoint.title": "Wendepunkt laut der Quelle",

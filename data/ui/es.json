@@ -658,6 +658,8 @@
   "detail.empiresInWar": "Imperios en la guerra",
   "detail.showPlace": "Mostrar en el globo",
   "detail.showPlaceLabel": "{place}: mostrar en el globo",
+  "detail.showRoute": "Mostrar la línea en el mapa",
+  "detail.showRouteLabel": "Mostrar la línea en el mapa: {title}",
   "detail.partOf": "Parte de:",
   "detail.fromYear": "De {when} · usted está ahora en {now}",
   "detail.turningPoint.title": "Punto de inflexión según la fuente",
