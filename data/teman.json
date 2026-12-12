@@ -387,6 +387,7 @@
     },
     {
       "id": "himlen",
+      "view": "resor",
       "name": {
         "sv": "Himlen",
         "en": "The sky",
