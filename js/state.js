@@ -29,6 +29,10 @@ export function createState() {
     range: null,
     span: e => [e.start, e.end], // en händelses tid som [början, slut], i fokusläget för korta krig datum ur edtf
     playing: false,   // spelade tidslinjen när omritningen började
+    // Jämför två tider (#3484, del av #248): { year } för den andra tiden när provläget ?jamfor=<år> är på (js/controllers/compare.js), annars null.
+    // Provläget är bara för proven och mätningen; läget i MODE_RULES och reglaget kommer i steg 3 (#3485)
+    compare: null,
+    view: undefined,  // sätts bara på en kopia av tillståndet som ritar den andra tiden: 'compare'; på det riktiga tillståndet saknas den
 
     // Fokusläget (#109, #113, #376): { type: 'war' | 'empire' | 'religion' | 'route' | 'theme', id, from, to, fine, ... } eller null
     focus: null,

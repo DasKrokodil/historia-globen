@@ -629,6 +629,7 @@
   "layers.coverageBeforeApprox": "Keine Daten für dieses Jahr · Daten ab etwa {year}",
   "layers.coverageAfter": "Keine Daten für dieses Jahr · Daten bis {year}",
   "layers.coverageAfterApprox": "Keine Daten für dieses Jahr · Daten bis etwa {year}",
+  "layers.compareOff": "Aus beim Vergleich zweier Zeiten · dort noch nicht unterstützt",
   "layers.groupMissing": ["{n} hat hier keine Daten", "{n} haben hier keine Daten"],
   "layers.fixedYear": "Jahr der Karte: {year}. Sie folgt nicht dem Zeitregler.",
   "layers.opacity": "Transparenz",
