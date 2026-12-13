@@ -166,7 +166,7 @@ test('riktig data: felsvaren är lika världsdel och kategori oftare än förut,
 });
 
 // Sant eller myt? (#846): påståenden ur data/missuppfattningar.json
-import { quizMyths, nextMyth, isMythTurn, turnKind, timeQuestion, nextTime, roundGap, isApprox, funfactFor, MIN_ORDER_GAP, MIN_CLOSER_DIFF, orderQuestion, isOrderRight, nextOrder } from '../js/quiz-rules.js';
+import { quizMyths, nextMyth, isMythTurn, turnKind, timeQuestion, nextTime, roundGap, isApprox, funfactFor, MIN_ORDER_GAP, MIN_CLOSER_DIFF, orderQuestion, isOrderRight, nextOrder, quizTrueClaims, isTrueClaimTurn, nextMythQuestion } from '../js/quiz-rules.js';
 
 test('frågesorterna turas om: samtidighet, Sant eller myt, tid och Ordna i tid', () => {
   assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(turnKind), ['together', 'myth', 'time', 'together', 'order', 'myth', 'together', 'myth']);
@@ -266,4 +266,36 @@ test('Ordna i tid: frågorna upprepas inte förrän alla har kommit, och postern
   for (let i = 0; i < posts.length; i++) { const q = nextOrder(posts, byId, visible, asked, seeded(i + 1)); assert.ok(!asked.has(q.post.id)); asked.add(q.post.id); }
   assert.ok(nextOrder(posts, byId, visible, asked, seeded(1)), 'börjar om när alla har kommit');
   assert.equal(nextOrder([], byId, visible), null);
+});
+
+// Sanna påståenden i Sant eller myt? (#3540)
+test('Sant eller myt: varannan fråga har ett sant påstående, den första är en myt, och poängen räknas bara då', () => {
+  const myths = [
+    { id: 'a', claim: { sv: 'A' }, truth: { sv: 'a' }, trueClaim: { sv: 'Aa' }, review: 'source-checked' },
+    { id: 'b', claim: { sv: 'B' }, truth: { sv: 'b' }, trueClaim: { sv: 'Bb' }, review: 'two-sources' },
+    { id: 'c', claim: { sv: 'C' }, truth: { sv: 'c' }, review: 'source-checked' },
+    { id: 'utkast', claim: { sv: 'U' }, truth: { sv: 'u' }, trueClaim: { sv: 'Uu' }, review: 'draft' },
+  ];
+  assert.deepEqual([0, 1, 2, 3].map(isTrueClaimTurn), [false, true, false, true]);
+  assert.deepEqual(quizTrueClaims(myths, visible).map(m => m.id), ['a', 'b'], 'bara synliga poster med trueClaim');
+  const first = nextMythQuestion(myths, visible, new Set(), 0, seeded(2));
+  assert.equal(first.isTrue, false); assert.equal(first.counted, true);
+  const second = nextMythQuestion(myths, visible, new Set(), 1, seeded(2));
+  assert.equal(second.isTrue, true); assert.ok(['a', 'b'].includes(second.myth.id), 'ett sant påstående ur en post som har ett');
+  const asked = new Set(['a']);
+  for (let seed = 1; seed <= 10; seed++) assert.equal(nextMythQuestion(myths, visible, asked, 1, seeded(seed)).myth.id, 'b', 'redan ställda upprepas inte');
+  // Utan sanna påståenden är det som förut: bara myter, och ingen poäng
+  const old = myths.map(({ trueClaim, ...m }) => m);
+  for (const k of [0, 1, 2, 3]) { const q = nextMythQuestion(old, visible, new Set(), k, seeded(3)); assert.equal(q.isTrue, false); assert.equal(q.counted, false); }
+  assert.equal(nextMythQuestion([], visible), null);
+});
+
+test('Sant eller myt: varje trueClaim i datan har alla språk och hör till en synlig post med källor', () => {
+  const pool = quizTrueClaims(json('data/missuppfattningar.json').misconceptions, visible);
+  assert.ok(pool.length >= 10, `för få sanna påståenden: ${pool.length}`);
+  for (const m of pool) {
+    assert.deepEqual(Object.keys(m.trueClaim).sort(), ['de', 'en', 'es', 'fr', 'sv'], `${m.id}: trueClaim saknar ett språk`);
+    assert.ok(m.sources?.length, `${m.id} saknar källor`);
+    assert.notEqual(m.trueClaim.sv, m.claim.sv, `${m.id}: trueClaim är samma som myten`);
+  }
 });

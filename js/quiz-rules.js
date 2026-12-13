@@ -150,6 +150,33 @@ export function nextMyth(myths, isVisible, asked = new Set(), rnd = Math.random)
   return shuffle(fresh.length ? fresh : pool, rnd)[0];
 }
 
+// Sanna påståenden i Sant eller myt? (#3540, steg ur #1314, beslut 2026-12-13): hälften av frågorna är sanna. Ett sant
+// påstående är en missuppfattnings `trueClaim`: samma uppgift som `truth`, formulerad som ett påstående, så att källorna
+// och granskningen är desamma och inga nya fakta skrivs. Eftersom svaret nu varierar räknas frågorna i poängen, men bara
+// när det finns minst ett sant påstående (annars är rätt svar alltid myt, som förut).
+
+/** Missuppfattningar som har ett sant påstående, bland de synliga som kan bli frågor. */
+export const quizTrueClaims = (myths, isVisible) => quizMyths(myths, isVisible).filter(m => m.trueClaim && Object.keys(m.trueClaim).length);
+
+/** Är Sant eller myt-fråga nummer k (0, 1, 2 …) en med sant påstående? Varannan, och den första är en myt. */
+export const isTrueClaimTurn = k => k % 2 === 1;
+
+/**
+ * Nästa Sant eller myt-fråga: { myth, isTrue, counted }. isTrue: påståendet är det sanna (myth.trueClaim), annars myten
+ * (myth.claim). counted: frågan räknas i poängen (det finns sanna påståenden, så rätt svar varierar). Turen k avgör om
+ * ett sant påstående önskas; finns inget faller det tillbaka på en myt. Redan ställda (asked) upprepas inte förrän alla har kommit.
+ */
+export function nextMythQuestion(myths, isVisible, asked = new Set(), k = 0, rnd = Math.random) {
+  const trues = quizTrueClaims(myths, isVisible);
+  const counted = trues.length > 0;
+  if (counted && isTrueClaimTurn(k)) {
+    const fresh = trues.filter(m => !asked.has(m.id));
+    return { myth: shuffle(fresh.length ? fresh : trues, rnd)[0], isTrue: true, counted };
+  }
+  const myth = nextMyth(myths, isVisible, asked, rnd);
+  return myth ? { myth, isTrue: false, counted } : null;
+}
+
 // Tid och samtidighet (#846, beslut 2026-11-12): frågor ur data/quiz.json. En fråga pekar bara på händelser med id;
 // svaret och avståndet räknas fram ur händelsernas årtal, så att siffrorna går att räkna fram (Källpolicy punkt 5).
 

@@ -403,6 +403,7 @@ Vad många tror, vad källorna säger och var missuppfattningen kom ifrån (besl
 | `events` | Valfritt: händelser i `events.json` som missuppfattningen hör till. Saknas händelse är `year` obligatoriskt |
 | `year`, `location`, `locationPrecision` | Valfritt: för missuppfattningar utan händelse på globen. `year` (astronomiskt) är året som bäst placerar den i tiden: händelsen den gäller, eller när den första gången är belagd (kinesiska muren: 1754, brevet där myten först nämns). `location` är en GeoJSON-punkt och `locationPrecision` (`region` eller `country`) anges när platsen är ungefärlig |
 | `claim`, `truth`, `origin` | Texter per språk: vad många tror, vad källorna säger och var det kom ifrån. Är källorna oense skrivs det öppet i `truth` |
+| `trueClaim` | Valfritt (#3540, beslut 2026-12-13): samma uppgift som `truth` formulerad som ett sant påstående, text per språk (alla fem), för Sant eller myt? i quizet; varannan fråga använder den. Säger bara det som `truth` och källorna säger |
 | `young` | Valfritt (#1316, beslut 2026-11-27): enklare texter i du-form för elever till och med 13 år, `{ claim?, truth, origin? }` per språk. Faktarutan använder dem i en lektion för åk 4–6 (eller F–3); en del som saknas visas med vuxentexten. Samma källor som posten, inga nya påståenden |
 | `originKinds` | Hur den uppstod, minst ett av `satire`, `propaganda`, `misreading`, `media`, `folk`, `other`. Eget fält, ingen ny kategori |
 | `sources`, `review` | Som för händelser. Bara sådant historiker är överens om; helst forskning eller referenslitteratur som källa |

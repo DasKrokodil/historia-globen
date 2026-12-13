@@ -8,7 +8,7 @@
 // fram ur händelsernas årtal). Saknas frågor av en sort blir det en samtidighetsfråga.
 import { t, formatEventTime, isVisibleReview, loadSources, needDetails, loadMisconceptions, loadQuizPosts, region } from '../model.js';
 import { ui, LANG } from '../i18n.js';
-import { nextQuestion, nextMyth, nextTime, nextOrder, isOrderRight, turnKind, roundGap, funfactFor } from '../quiz-rules.js';
+import { nextQuestion, nextMythQuestion, nextTime, nextOrder, isOrderRight, turnKind, roundGap, funfactFor } from '../quiz-rules.js';
 
 // Världsdelen för felsvaren (#1314): ur händelsens punkt, annars null (då räknas bara kategori och avstånd i tid)
 const regionOf = e => {
@@ -31,6 +31,7 @@ export class Quiz {
     this.askedMyths = new Set();
     this.askedTimes = new Set();
     this.askedOrders = new Set();
+    this.mythTurns = 0; // Sant eller myt-frågor ställda under besöket; varannan har ett sant påstående (#3540)
     this.count = 0; // frågor ställda under besöket; samtidighet, Sant eller myt och tid turas om (#846)
     this.titleText = this.title?.textContent ?? '';
     this.eventLabel = this.event.querySelector('.intro-event-label');
@@ -73,11 +74,11 @@ export class Quiz {
   ask() {
     const { funfacts, byId, events } = this.data;
     const kind = turnKind(this.count);
-    const myth = kind === 'myth' ? nextMyth(this.data.misconceptions, isVisibleReview, this.askedMyths) : null;
+    const myth = kind === 'myth' ? nextMythQuestion(this.data.misconceptions, isVisibleReview, this.askedMyths, this.mythTurns) : null;
     const time = kind === 'time' ? nextTime(this.data.quizPosts, byId, isVisibleReview, this.askedTimes) : null;
     const order = kind === 'order' ? nextOrder(this.data.quizPosts, byId, isVisibleReview, this.askedOrders) : null;
     this.count += 1;
-    if (myth) { this.askMyth(myth); return; }
+    if (myth) { this.mythTurns += 1; this.askMyth(myth); return; }
     if (order) { this.askOrder(order); return; }
     if (time) { this.askTime(time); return; }
     if (this.title) this.title.textContent = this.titleText;
@@ -117,19 +118,23 @@ export class Quiz {
     this.options.querySelector('button')?.focus({ preventScroll: true });
   }
 
-  /** Sant eller myt? (#846): påståendet och två knappar. Inga årtal att avslöja, och frågan räknas inte i poängen. */
-  askMyth(m) {
+  /**
+   * Sant eller myt? (#846): påståendet och två knappar. Inga årtal att avslöja. Påståendet är antingen en myt (claim) eller,
+   * varannan gång, det sanna påståendet ur samma post (trueClaim, #3540). Frågorna räknas i poängen när det finns sanna
+   * påståenden; annars är rätt svar alltid myt och frågan räknas inte.
+   */
+  askMyth({ myth: m, isTrue, counted }) {
     if (this.askedMyths.size >= (this.data.misconceptions ?? []).length) this.askedMyths.clear();
     this.askedMyths.add(m.id);
-    this.q = { myth: m };
+    this.q = { myth: m, isTrue, counted };
     this.result.hidden = true;
     this.next.hidden = true;
     this.showScore();
     if (this.title) this.title.textContent = ui('quiz.mythTitle');
     if (this.eventLabel) this.eventLabel.textContent = ui('quiz.mythLabel');
     this.event.hidden = false;
-    this.eventTitle.textContent = t(m.claim);
-    this.eventMeta.textContent = ui('quiz.mythMeta');
+    this.eventTitle.textContent = t(isTrue ? m.trueClaim : m.claim);
+    this.eventMeta.textContent = ui(isTrue ? 'quiz.mythMetaTrue' : 'quiz.mythMeta');
     this.question.textContent = ui('quiz.mythQuestion');
     this.options.replaceChildren(...[['true', 'quiz.mythTrue'], ['myth', 'quiz.mythFalse']].map(([value, key]) => {
       const b = document.createElement('button');
@@ -297,23 +302,26 @@ export class Quiz {
     this.sources.replaceChildren(...[...new Set(es.flatMap(e => e.sources ?? []))].map(id => this.sourceItem(id)));
   }
 
-  /** Facit för Sant eller myt: det är en myt, vad källorna säger, varifrån den kommer och källorna. */
+  /** Facit för Sant eller myt: stämmer det eller är det en myt, vad källorna säger, varifrån myten kommer och källorna. */
   answerMyth(value) {
     const m = this.q?.myth;
     if (!m || !this.result.hidden) return;
+    const { isTrue, counted } = this.q;
+    const correct = isTrue ? 'true' : 'myth';
+    const right = value === correct;
     for (const b of this.options.querySelectorAll('button')) {
       b.disabled = true;
-      b.classList.toggle('is-answer', b.dataset.answer === 'myth');
-      b.classList.toggle('is-wrong', b.dataset.answer === value && value !== 'myth');
+      b.classList.toggle('is-answer', b.dataset.answer === correct);
+      b.classList.toggle('is-wrong', b.dataset.answer === value && !right);
       if (b.dataset.answer === value) b.setAttribute('aria-pressed', 'true');
     }
-    const right = value === 'myth';
-    this.verdict.textContent = right ? ui('quiz.mythRight') : ui('quiz.mythWrong');
+    if (counted) { this.total += 1; if (right) this.right += 1; this.showScore(); }
+    this.verdict.textContent = ui(isTrue ? (right ? 'quiz.mythRightTrue' : 'quiz.mythWrongTrue') : (right ? 'quiz.mythRight' : 'quiz.mythWrong'));
     this.verdict.className = `quiz-verdict ${right ? 'is-right' : 'is-wrong'}`;
     this.funfact.textContent = t(m.truth);
     if (this.origin) {
-      this.origin.hidden = !m.origin;
-      this.origin.textContent = m.origin ? `${ui('quiz.mythOrigin')} ${t(m.origin)}` : '';
+      this.origin.hidden = isTrue || !m.origin;
+      this.origin.textContent = !isTrue && m.origin ? `${ui('quiz.mythOrigin')} ${t(m.origin)}` : '';
     }
     this.showMythSources(m);
     this.result.hidden = false;

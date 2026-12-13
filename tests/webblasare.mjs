@@ -2723,7 +2723,7 @@ async function run(browser, vp) {
     if ((await page.textContent('#quiz-verdict')).trim() !== 'Rätt, det är en myt.') throw new Error(`facit säger ${await page.textContent('#quiz-verdict')}`);
     if (!(await page.textContent('#quiz-funfact')).trim() || !(await page.isVisible('#quiz-origin'))) throw new Error('vad källorna säger eller varifrån myten kommer saknas');
     await page.waitForFunction(() => document.querySelectorAll('#quiz-sources li').length > 0, null, { timeout: T.step });
-    if (!/ av 1|1 /.test(await page.textContent('#quiz-score'))) throw new Error(`Sant eller myt räknades i poängen: ${await page.textContent('#quiz-score')}`);
+    if (!/ av 2$/.test((await page.textContent('#quiz-score')).trim())) throw new Error(`Sant eller myt räknades inte i poängen (#3540): ${await page.textContent('#quiz-score')}`);
     await page.keyboard.press('Enter'); // Nästa fråga: en tidsfråga ur data/quiz.json (#846)
     await page.waitForFunction(() => /^(Vad kom först\?|Vad låg närmast i tid\?)$/.test(document.getElementById('quiz-title').textContent.trim()), null, { timeout: T.step });
     if (await page.isVisible('#quiz-origin')) throw new Error('mytens ursprung står kvar på nästa fråga');
@@ -2735,7 +2735,7 @@ async function run(browser, vp) {
     if (await page.locator('#quiz-options .quiz-option-time:visible').count() !== 2) throw new Error('årtalen visas inte efter svaret på tidsfrågan');
     if (!/\d+ år/.test(await page.textContent('#quiz-funfact'))) throw new Error(`facit räknar inte ut avståndet: ${await page.textContent('#quiz-funfact')}`);
     await page.waitForFunction(() => document.querySelectorAll('#quiz-sources li').length > 0, null, { timeout: T.step });
-    if (!/ av 2|2 /.test(await page.textContent('#quiz-score'))) throw new Error(`tidsfrågan räknades inte i poängen: ${await page.textContent('#quiz-score')}`);
+    if (!/ av 3$/.test((await page.textContent('#quiz-score')).trim())) throw new Error(`tidsfrågan räknades inte i poängen: ${await page.textContent('#quiz-score')}`);
     // #3539: fråga 3 är en samtidighetsfråga igen och fråga 4 är "Ordna i tid": tryck händelserna i tur och ordning, nummer på
     // knapparna, facit först när alla är valda, ett tryck på en vald händelse tar bort den, och den räknas i poängen
     await page.keyboard.press('Enter'); // Nästa fråga
@@ -2760,14 +2760,26 @@ async function run(browser, vp) {
     if (await page.locator('#quiz-options .quiz-option-time:visible').count() !== n) throw new Error('årtalen visas inte efter ordningsfrågan');
     if (!(await page.textContent('#quiz-funfact')).includes(';') && n > 2 && !/\d/.test(await page.textContent('#quiz-funfact'))) throw new Error('facit visar inte rätt ordning med årtal');
     await page.waitForFunction(() => document.querySelectorAll('#quiz-sources li a').length > 0, null, { timeout: T.step });
-    if (!/ av 4|4 /.test(await page.textContent('#quiz-score'))) throw new Error(`ordningsfrågan räknades inte i poängen: ${await page.textContent('#quiz-score')}`);
+    if (!/ av 5$/.test((await page.textContent('#quiz-score')).trim())) throw new Error(`ordningsfrågan räknades inte i poängen: ${await page.textContent('#quiz-score')}`);
     const wide2 = await page.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1);
     if (wide2) throw new Error('ordningsfrågan ger horisontell scroll');
+    // #3540: fråga 6 är Sant eller myt igen, nu med ett sant påstående: svaret Sant är rätt, inget ursprung visas, och den räknas
+    await page.keyboard.press('Enter'); // Nästa fråga
+    await hidden('#quiz-result');
+    await page.waitForFunction(() => document.getElementById('quiz-title').textContent.trim() === 'Sant eller myt?', null, { timeout: T.step });
+    if ((await page.textContent('#quiz-event-meta')).trim() !== 'Vad säger källorna?') throw new Error(`påståendet är ingen sann fråga: ${await page.textContent('#quiz-event-meta')}`);
+    await page.locator('#quiz-options button[data-answer="true"]').click();
+    await visible('#quiz-result');
+    if ((await page.textContent('#quiz-verdict')).trim() !== 'Rätt, det stämmer.') throw new Error(`facit för sant påstående säger ${await page.textContent('#quiz-verdict')}`);
+    if (await page.isVisible('#quiz-origin')) throw new Error('ett sant påstående visar ursprunget till en myt');
+    if (!(await page.textContent('#quiz-funfact')).trim()) throw new Error('facit för sant påstående saknar vad källorna säger');
+    await page.waitForFunction(() => document.querySelectorAll('#quiz-sources li').length > 0, null, { timeout: T.step });
+    if (!/ av 6$/.test((await page.textContent('#quiz-score')).trim())) throw new Error(`sant påstående räknades inte i poängen: ${await page.textContent('#quiz-score')}`);
     await page.keyboard.press('Escape');
     await hidden('#quiz');
     const back = await page.evaluate(() => document.activeElement?.id);
     if (!['btn-teacher', 'btn-more', 'more-toggle'].includes(back)) throw new Error(`fokus gick till ${back} efter Escape`);
-    return 'tre svar, Enter svarar, årtal och källor efter svaret, Nästa fråga, Sant eller myt med facit utan poäng, en tidsfråga med uträknat avstånd (#846) och Ordna i tid med nummer, ångra och facit (#3539), Escape och fokus tillbaka';
+    return 'tre svar, Enter svarar, årtal och källor efter svaret, Nästa fråga, Sant eller myt med facit och poäng, en tidsfråga med uträknat avstånd (#846), Ordna i tid med nummer, ångra och facit (#3539) och Sant eller myt med sant påstående (#3540), Escape och fokus tillbaka';
   }
 
   await check('en guidad tur går att spela steg för steg och återställer lagren (#47)', async () => {
