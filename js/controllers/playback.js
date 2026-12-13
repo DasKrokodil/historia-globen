@@ -515,6 +515,10 @@ export function createPlayback(app) {
     waitText = text;
     waitEl.hidden = !text;
     waitEl.textContent = text ? ui('play.waitsForContinue') : '';
+    // Liggande telefon (följarket, #3564): pausen står i händelsekortet, eftersom kortet redan visar stoppets rubrik och Följ-raden är en rad.
+    // Kortets innehåll skrivs om av panelen, så raden ligger som ett attribut på kortet och visas av css/style.css (bara där); skärmläsaren får den ur pausrutan.
+    if (text) $('detail').dataset.pauseWait = ui('play.waitsForContinue');
+    else delete $('detail').dataset.pauseWait;
   }
   timeline.addEventListener('pausenote', e => { if (waitText && e.detail.text !== waitText) showWait(null); });
   // Omritningen efter ett årsbyte kommer i samma change som pausen; bara ett nytt år avbryter

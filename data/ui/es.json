@@ -278,6 +278,8 @@
   "focus.facts": "Datos",
   "focus.prevEvent": "Acontecimiento anterior",
   "focus.nextEvent": "Acontecimiento siguiente",
+  "focus.prevShort": "‹ Anterior",
+  "focus.nextShort": "Siguiente ›",
   "focus.exit": "Volver a todo el tiempo",
   "focus.placeMap": "Mapa del lugar",
   "focus.placeMapBackGlobe": "Volver al globo",

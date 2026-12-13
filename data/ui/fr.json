@@ -278,6 +278,8 @@
   "focus.facts": "Faits",
   "focus.prevEvent": "Événement précédent",
   "focus.nextEvent": "Événement suivant",
+  "focus.prevShort": "‹ Précédent",
+  "focus.nextShort": "Suivant ›",
   "focus.exit": "Revenir à toute la chronologie",
   "focus.placeMap": "Carte du lieu",
   "focus.placeMapBackGlobe": "Revenir au globe",

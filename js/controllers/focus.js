@@ -143,6 +143,8 @@ export function createFocus(app) {
     showOrigin(f.origin);
     $('focus-bar').hidden = false;
     $('app').classList.add('focusing');
+    // Följarket (#3564): en plats som följs får på telefon ett ark i botten med pausen i (css/style.css, js/main.js placePauseNote)
+    $('app').classList.toggle('folj-plats', f.type === 'place');
     app.surfaces.closeGroup('sidopanel'); // listan stängs så att det man följer syns
     // En plats följs på en täthetsvägd skala när dess händelser klumpar sig i tiden (#3024)
     const warp = f.type === 'place' && !f.fine && f.themeEvents ? buildWarp(f.themeEvents.map(e => e.start), f.from, f.to) : null;
@@ -237,7 +239,7 @@ export function createFocus(app) {
     app.applyLayers();
     $('focus-bar').hidden = true;
     showOrigin(null);
-    $('app').classList.remove('focusing');
+    $('app').classList.remove('focusing', 'folj-plats');
     timeline.setFocus(null);
     globe.setZoom(1);
     restoreAfter(restore);
