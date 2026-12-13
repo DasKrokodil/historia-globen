@@ -537,6 +537,7 @@
   "play.pausedFf": "En pausa en una nueva tarjeta «¿Sabía que…?»",
   "play.autoIn": "Continúa sola en {secs} segundos.",
   "play.countdown": "Continúa en {secs} …",
+  "play.waitsForContinue": "Se queda en pausa hasta que pulse Continuar.",
   "play.nextToday": "la situación hoy",
   "play.nextWarEnd": "cuando termina la guerra",
   "play.nextPause": "Próxima pausa: {text}",

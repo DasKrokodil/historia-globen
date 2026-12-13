@@ -537,6 +537,7 @@
   "play.pausedFf": "Angehalten bei einer neuen Karte „Wussten Sie?“",
   "play.autoIn": "Geht in {secs} Sekunden von selbst weiter.",
   "play.countdown": "Weiter in {secs} …",
+  "play.waitsForContinue": "Bleibt stehen, bis Sie auf Weiter tippen.",
   "play.nextToday": "die Lage heute",
   "play.nextWarEnd": "wenn der Krieg vorbei ist",
   "play.nextPause": "Nächste Pause: {text}",
