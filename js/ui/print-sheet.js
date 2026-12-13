@@ -186,6 +186,14 @@ function teacherSheet(tour, srcById, missions) {
   const how = el('div', 'print-block');
   how.append(el('h2', null, ui('print.instruction')), el('p', null, t(lesson.teacher)));
   page.append(how);
+  // För gymnasiet (#3544): ett litet fält med frågor för äldre elever, med källor
+  if (lesson.gymnasium) {
+    const gy = el('div', 'print-block print-gymnasium');
+    const gsrc = el('ul', 'print-sources-inline');
+    gsrc.append(...lesson.gymnasium.sources.map(id => sourceItem(srcById[id], id)));
+    gy.append(el('h2', null, ui('print.gymnasium')), el('p', null, t(lesson.gymnasium.text)), el('p', 'print-src-label', ui('print.sources')), gsrc);
+    page.append(gy);
+  }
   const cur = el('div', 'print-block');
   cur.append(el('h2', null, ui('print.curriculum')));
   const ul = el('ul', 'print-curriculum');

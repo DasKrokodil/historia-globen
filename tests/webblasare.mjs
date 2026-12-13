@@ -965,6 +965,25 @@ async function run(browser, vp) {
     }
   });
 
+  // Visa globen för yngre barn (#3543): en hopfälld ruta i För lärare med samtalsfrågor och begrepp, lärarledd nivå utan elevyta
+  await check('För lärare: rutan Visa globen för yngre barn fälls ut med samtalsfrågor och ger ingen horisontell scroll (#3543)', async () => {
+    await clickView('#btn-teacher');
+    await visible('#teacher');
+    const summary = page.locator('#teacher .teacher-young > summary');
+    if (!(await summary.isVisible())) throw new Error('rutan för yngre barn syns inte i För lärare');
+    if (await page.locator('#teacher .teacher-young-list li:visible').count()) throw new Error('rutan är utfälld från början');
+    await summary.click();
+    if (await page.locator('#teacher .teacher-young-list li:visible').count() !== 4) throw new Error('rutan har inte fyra samtalsfrågor när den är utfälld');
+    const box = await page.evaluate(() => {
+      const r = document.getElementById('teacher').getBoundingClientRect();
+      return { left: r.left, right: r.right, scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), width: innerWidth };
+    });
+    if (box.left < -1 || box.right > box.width + 1 || box.scroll > box.width + 1) throw new Error(`rutan ger horisontell scroll: ${JSON.stringify(box)}`);
+    await page.keyboard.press('Escape');
+    await hidden('#teacher');
+    return 'rutan är hopfälld, fälls ut med fyra samtalsfrågor och kortet håller sig inom bredden';
+  });
+
   // För lärare (#1315): en ingång under Mer till lektioner, utskrift, quiz, jakt och presentationsläget
   await check('För lärare: kortet öppnas från Mer och från Hjälp, stängs med Escape och lämnar Platt vy kvar', async () => {
     const returnTo = vp.width > 760 ? 'btn-more' : 'more-toggle'; // knappen ligger i den stängda menyn Mer (#651) eller Meny (#530)
@@ -2704,7 +2723,7 @@ async function run(browser, vp) {
     if ((await page.textContent('#quiz-verdict')).trim() !== 'Rätt, det är en myt.') throw new Error(`facit säger ${await page.textContent('#quiz-verdict')}`);
     if (!(await page.textContent('#quiz-funfact')).trim() || !(await page.isVisible('#quiz-origin'))) throw new Error('vad källorna säger eller varifrån myten kommer saknas');
     await page.waitForFunction(() => document.querySelectorAll('#quiz-sources li').length > 0, null, { timeout: T.step });
-    if (!/ av 1|1 /.test(await page.textContent('#quiz-score'))) throw new Error(`Sant eller myt räknades i poängen: ${await page.textContent('#quiz-score')}`);
+    if (!/ av 2$/.test((await page.textContent('#quiz-score')).trim())) throw new Error(`Sant eller myt räknades inte i poängen (#3540): ${await page.textContent('#quiz-score')}`);
     await page.keyboard.press('Enter'); // Nästa fråga: en tidsfråga ur data/quiz.json (#846)
     await page.waitForFunction(() => /^(Vad kom först\?|Vad låg närmast i tid\?)$/.test(document.getElementById('quiz-title').textContent.trim()), null, { timeout: T.step });
     if (await page.isVisible('#quiz-origin')) throw new Error('mytens ursprung står kvar på nästa fråga');
@@ -2716,12 +2735,51 @@ async function run(browser, vp) {
     if (await page.locator('#quiz-options .quiz-option-time:visible').count() !== 2) throw new Error('årtalen visas inte efter svaret på tidsfrågan');
     if (!/\d+ år/.test(await page.textContent('#quiz-funfact'))) throw new Error(`facit räknar inte ut avståndet: ${await page.textContent('#quiz-funfact')}`);
     await page.waitForFunction(() => document.querySelectorAll('#quiz-sources li').length > 0, null, { timeout: T.step });
-    if (!/ av 2|2 /.test(await page.textContent('#quiz-score'))) throw new Error(`tidsfrågan räknades inte i poängen: ${await page.textContent('#quiz-score')}`);
+    if (!/ av 3$/.test((await page.textContent('#quiz-score')).trim())) throw new Error(`tidsfrågan räknades inte i poängen: ${await page.textContent('#quiz-score')}`);
+    // #3539: fråga 3 är en samtidighetsfråga igen och fråga 4 är "Ordna i tid": tryck händelserna i tur och ordning, nummer på
+    // knapparna, facit först när alla är valda, ett tryck på en vald händelse tar bort den, och den räknas i poängen
+    await page.keyboard.press('Enter'); // Nästa fråga
+    await hidden('#quiz-result');
+    await page.keyboard.press('Enter'); // svarar på samtidighetsfrågan
+    await visible('#quiz-result');
+    await page.keyboard.press('Enter'); // Nästa fråga: Ordna i tid
+    await page.waitForFunction(() => document.getElementById('quiz-title').textContent.trim() === 'Lägg i tidsordning', null, { timeout: T.step });
+    const orderButtons = page.locator('#quiz-options button');
+    const n = await orderButtons.count();
+    if (n < 3 || n > 4) throw new Error(`ordningsfrågan har ${n} händelser`);
+    if (await page.locator('#quiz-options .quiz-option-time:visible').count()) throw new Error('årtalen syns före svaret i ordningsfrågan');
+    await orderButtons.nth(0).click();
+    if ((await page.textContent('#quiz-options button:nth-child(1) .quiz-option-rank')).trim() !== '1.') throw new Error('första trycket får inget nummer');
+    await orderButtons.nth(0).click(); // tar bort valet igen
+    if (await page.locator('#quiz-options .quiz-option-rank:visible').count()) throw new Error('ett andra tryck tog inte bort valet');
+    for (let i = 0; i < n - 1; i++) await orderButtons.nth(i).click();
+    if (await page.isVisible('#quiz-result')) throw new Error('facit kom före sista valet');
+    await orderButtons.nth(n - 1).click();
+    await visible('#quiz-result');
+    if (!(await page.textContent('#quiz-verdict')).trim()) throw new Error('ordningsfrågan säger inte rätt eller fel');
+    if (await page.locator('#quiz-options .quiz-option-time:visible').count() !== n) throw new Error('årtalen visas inte efter ordningsfrågan');
+    if (!(await page.textContent('#quiz-funfact')).includes(';') && n > 2 && !/\d/.test(await page.textContent('#quiz-funfact'))) throw new Error('facit visar inte rätt ordning med årtal');
+    await page.waitForFunction(() => document.querySelectorAll('#quiz-sources li a').length > 0, null, { timeout: T.step });
+    if (!/ av 5$/.test((await page.textContent('#quiz-score')).trim())) throw new Error(`ordningsfrågan räknades inte i poängen: ${await page.textContent('#quiz-score')}`);
+    const wide2 = await page.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1);
+    if (wide2) throw new Error('ordningsfrågan ger horisontell scroll');
+    // #3540: fråga 6 är Sant eller myt igen, nu med ett sant påstående: svaret Sant är rätt, inget ursprung visas, och den räknas
+    await page.keyboard.press('Enter'); // Nästa fråga
+    await hidden('#quiz-result');
+    await page.waitForFunction(() => document.getElementById('quiz-title').textContent.trim() === 'Sant eller myt?', null, { timeout: T.step });
+    if ((await page.textContent('#quiz-event-meta')).trim() !== 'Vad säger källorna?') throw new Error(`påståendet är ingen sann fråga: ${await page.textContent('#quiz-event-meta')}`);
+    await page.locator('#quiz-options button[data-answer="true"]').click();
+    await visible('#quiz-result');
+    if ((await page.textContent('#quiz-verdict')).trim() !== 'Rätt, det stämmer.') throw new Error(`facit för sant påstående säger ${await page.textContent('#quiz-verdict')}`);
+    if (await page.isVisible('#quiz-origin')) throw new Error('ett sant påstående visar ursprunget till en myt');
+    if (!(await page.textContent('#quiz-funfact')).trim()) throw new Error('facit för sant påstående saknar vad källorna säger');
+    await page.waitForFunction(() => document.querySelectorAll('#quiz-sources li').length > 0, null, { timeout: T.step });
+    if (!/ av 6$/.test((await page.textContent('#quiz-score')).trim())) throw new Error(`sant påstående räknades inte i poängen: ${await page.textContent('#quiz-score')}`);
     await page.keyboard.press('Escape');
     await hidden('#quiz');
     const back = await page.evaluate(() => document.activeElement?.id);
     if (!['btn-teacher', 'btn-more', 'more-toggle'].includes(back)) throw new Error(`fokus gick till ${back} efter Escape`);
-    return 'tre svar, Enter svarar, årtal och källor efter svaret, Nästa fråga, Sant eller myt med facit utan poäng och en tidsfråga med uträknat avstånd (#846), Escape och fokus tillbaka';
+    return 'tre svar, Enter svarar, årtal och källor efter svaret, Nästa fråga, Sant eller myt med facit och poäng, en tidsfråga med uträknat avstånd (#846), Ordna i tid med nummer, ångra och facit (#3539) och Sant eller myt med sant påstående (#3540), Escape och fokus tillbaka';
   }
 
   await check('en guidad tur går att spela steg för steg och återställer lagren (#47)', async () => {
@@ -2766,7 +2824,7 @@ async function run(browser, vp) {
     const rows = await page.evaluate(() => [...document.querySelectorAll('#tour-list > li')].map(li => (
       li.querySelector('.tour-group-title') ? `#${li.querySelector('.tour-group-title').textContent.trim()}` : li.querySelector('.tour-pick')?.dataset.tour)));
     // Turerna ligger under rubriker (#1573): Källkritik, Krig, Samtidigt i världen och Hur föll det?, en tät rad per tur
-    const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'historiebruk-1911-1938', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forintelsen', 'forsta-varldskriget',
+    const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'historiebruk-1911-1938', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forintelsen', 'forsta-varldskriget', 'kalla-kriget',
       '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', 'kolonierna', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'];
     if (rows.join() !== want.join()) throw new Error(`Turer-menyn har fel rubriker eller ordning: ${rows.join(', ')}`);
     if (await page.locator('#tour-list > li[role="presentation"]').count() !== 4) throw new Error('rubrikraderna ska vara role=presentation (fyra)');
@@ -21847,7 +21905,7 @@ async function run(browser, vp) {
       const A4_WIDTH = 680;
       const A4_HEIGHT = 1039;
       const LANGS = ['sv', 'en', 'de', 'es', 'fr'];
-      const TOURS = ['andra-varldskriget', 'vikingatiden-och-varlden', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall']; // fall-turerna sedan #1279, Aztekriket och Inkariket sedan #3055 och #3056
+      const TOURS = ['andra-varldskriget', 'kalla-kriget', 'vikingatiden-och-varlden', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall']; // fall-turerna sedan #1279, Aztekriket och Inkariket sedan #3055 och #3056
       // Firefox kan skriva familjenamnet med citattecken i document.fonts (#888): jämför utan dem
       const hasWebFont = fonts => fonts.some(f => f.replace(/"/g, '') === 'Instrument Sans');
       const measure = async (lang, tour, fallback) => {
@@ -21906,13 +21964,13 @@ async function run(browser, vp) {
             if (fallback && (used || !got.bodyFont.replace(/"/g, '').startsWith('DejaVu Sans'))) throw new Error(`${tour} ${lang}: reservmätningen använder fel typsnitt (${got.bodyFont}, webbtypsnitt: ${used})`);
             const max = Math.max(...got.heights);
             const lim = limit[fallback ? 'fallback' : 'web'];
-            // Andra världskriget, Songhai, Aztekriket och Inkariket har Källdetektiven (#742, #1279, #3055, #3056) och därmed ett blad till, och andra världskriget och
+            // Andra världskriget, Songhai, Aztekriket och Inkariket har Källdetektiven (#742, #1279, #3055, #3056, kalla kriget #3541) och därmed ett blad till, och andra världskriget och
             // vikingatiden har förväntade svar på ett eget svarsblad (#1316); varje blad har en h1
             const answered = ['andra-varldskriget', 'vikingatiden-och-varlden'].includes(tour);
-            const sheets = 2 + (['andra-varldskriget', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'].includes(tour) ? 1 : 0) + (answered ? 1 : 0);
+            const sheets = 2 + (['andra-varldskriget', 'kalla-kriget', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall'].includes(tour) ? 1 : 0) + (answered ? 1 : 0);
             if (got.answers !== (answered ? 1 : 0)) throw new Error(`${tour} ${lang}: ${got.answers} svarsblad`);
-            // Lektionens uppdrag (#3050): de två lektionerna med eget uppdrag har en rad om det på elev- och lärarbladet, och den räknas in i höjden
-            const missions = ['andra-varldskriget', 'vikingatiden-och-varlden'].includes(tour) ? 1 : 0; // lesson i data/uppdrag.json
+            // Lektionens uppdrag (#3050, kalla kriget #3541): lektionerna med eget uppdrag har en rad om det på elev- och lärarbladet, och den räknas in i höjden
+            const missions = ['andra-varldskriget', 'kalla-kriget', 'vikingatiden-och-varlden'].includes(tour) ? 1 : 0; // lesson i data/uppdrag.json
             if (got.missions.some(n => n !== missions)) throw new Error(`${tour} ${lang}: uppdragsraderna på elev- och lärarbladet är ${got.missions.join(' och ')}, väntat ${missions}`);
             // Elevbladet för åk 4–6 har ordförklaringar (#1316) och ska ändå rymmas på ett A4
             if (tour === 'vikingatiden-och-varlden' && got.glossary !== 5) throw new Error(`${tour} ${lang}: ${got.glossary} ordförklaringar i stället för 5`);

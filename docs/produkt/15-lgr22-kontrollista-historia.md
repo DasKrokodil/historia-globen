@@ -1,4 +1,4 @@
-# Lgr22, historia: kontrollista mot globens innehåll (åk 4–6 och 7–9)
+# Lgr22, historia: kontrollista mot globens innehåll (åk 4–6 och 7–9, med avsnitt för åk 1–3 och gymnasiet)
 
 **Skapad:** 2026-11-27 (#1342, milstolpe 6.8.0). **Status:** utkast; **delvis inaktuellt sedan 2026-12-06** (se avsnittet "Uppdatering 2026-12-06": tabellerna är inte omräknade). Kontrollistan visar vad kursplanen i historia tar upp och vad globen, turerna, lektionerna, uppdragen och quizet har som svarar mot det i dag. Ingen kod, data eller text i appen är ändrad. Ingen lärare har granskat listan (ingen pilot, beslut 2026-11-07); bedömningarna är dokumentation av vad som finns i repot, inte ett utlåtande om undervisning.
 
@@ -38,7 +38,7 @@ Commit-texterna för innehållsrundan "Skolan åk 7–9" (#2392, bland annat "fe
 | Version | Ämnets version 14, ändrad 2024-02-09 (versionsanteckning hos Skolverket: "Redigering av rubrik för betygskriterier"), gäller från 2022-07-01. Alltså samma centrala innehåll som när perioderna i `data/perioder.json` byggdes (2026-11-08). |
 | Nya kursplaner (#843) | Skolverket skickar förslag till nya läro- och kursplaner på remiss 9 november 2026–20 januari 2027 och lämnar omarbetade förslag till regeringen 14 maj 2027 (nyhet från 2026-11-04, öppnad 2026-11-27: https://www.skolverket.se/om-skolverket/nyheter-och-pressmeddelanden/nyheter/nyheter/2026-11-04-manga-forandringar-i-de-nya-laro--och-kursplanerna). Nyheten säger att visst innehåll i förslagen har flyttats mellan stadier och ämnen. **Den här listan gäller alltså gällande Lgr22, inte förslagen**, och ska göras om när nya kursplaner är beslutade (se #843). |
 
-**Så är punkterna återgivna.** Skolverkets sida anger inga villkor för återanvändning (se beslutet [2026-11-08-epoknamn-egna-formuleringar](../beslut/2026-11-08-epoknamn-egna-formuleringar.md) och CLAUDE.md, Licenser). Därför står bara de nio korta områdesrubrikerna som citat, och varje punkt under dem är sammanfattad med egna ord. Issuet #1342 föreslog ordagrann återgivning av punkterna; det gjordes inte här, i linje med regeln att aldrig kopiera text, och DasKrokodil kan besluta om ordagrann återgivning som citat om det önskas. Åk 1–3 ingår inte. Kommentarmaterialet till kursplanen finns som `skolverket-kommentar-historia`; hur det tolkar länder och regioner står i [2026-11-14-lgr22-lander-och-platser.md](../granskningar/2026-11-14-lgr22-lander-och-platser.md).
+**Så är punkterna återgivna.** Skolverkets sida anger inga villkor för återanvändning (se beslutet [2026-11-08-epoknamn-egna-formuleringar](../beslut/2026-11-08-epoknamn-egna-formuleringar.md) och CLAUDE.md, Licenser). Därför står bara de nio korta områdesrubrikerna som citat, och varje punkt under dem är sammanfattad med egna ord. Issuet #1342 föreslog ordagrann återgivning av punkterna; det gjordes inte här, i linje med regeln att aldrig kopiera text, och DasKrokodil kan besluta om ordagrann återgivning som citat om det önskas. Åk 1–3 och gymnasiet har egna avsnitt längre ned (tillagda 2026-12-13, beslut [2026-12-13-skolnivaer-lagstadiet-och-gymnasiet](../beslut/2026-12-13-skolnivaer-lagstadiet-och-gymnasiet.md)). Kommentarmaterialet till kursplanen finns som `skolverket-kommentar-historia`; hur det tolkar länder och regioner står i [2026-11-14-lgr22-lander-och-platser.md](../granskningar/2026-11-14-lgr22-lander-och-platser.md).
 
 ## Så är täckningen bedömd
 
@@ -106,10 +106,56 @@ Commit-texterna för innehållsrundan "Skolan åk 7–9" (#2392, bland annat "fe
 | # | Punkten med egna ord | Händelser | Turer, lektioner, uppdrag, quiz | Bedömning |
 |---|---|---|---|---|
 | 7–9 C1 | Sveriges demokratisering och välfärdssamhälle, partier, folkrörelser, rösträtt, ändrad syn på kön och jämställdhet | `allman-rostratt-for-man-1911`, `kvinnor-rostar-1921`, `saltsjobadsavtalet`; nordiska jämförelser (`kvinnlig-rostratt-norge-1913`). Inget hittat om folkrörelser, nykterhet, frikyrkor, välfärd eller jämställdhet (sökt på "folkrörelse", "nykterhet", "frikyrk", "välfärd") | Inget | **Delvis** |
-| 7–9 C2 | Kalla kriget och nya maktförhållanden efter det | `koreakriget`, `vietnamkriget`, `kubakrisen`, `berlinmuren-byggs`, `berlinmurens-fall`, `sovjetunionens-upplosning`, `sydafrikas-forsta-fria-val`, `attackerna-11-september-2001`, `euron-infors`, `sverige-gar-med-i-eu` | Inget | **Delvis** (bara händelser) |
+| 7–9 C2 | Kalla kriget och nya maktförhållanden efter det | `koreakriget`, `vietnamkriget`, `kubakrisen`, `berlinmuren-byggs`, `berlinmurens-fall`, `sovjetunionens-upplosning`, `sydafrikas-forsta-fria-val`, `attackerna-11-september-2001`, `euron-infors`, `sverige-gar-med-i-eu` | Lektionen `kalla-kriget` (åk 7–9, 7 steg, 1948–1989, 30 min; Berlin, Nato, Korea, Warszawapakten, Kuba) med källdetektiv; uppdraget `samtidighetsjakten-1962` (2026-12-13, #3541). Inget om efterkrigstiden efter 1989 | **Delvis** (en tur; Vietnam, avkolonisering och Sovjets upplösning bara som händelser) |
 | 7–9 C3 | Långa linjer i levnadsvillkor, migration och makt | Närmast: `spanska-sjukan`. Inget hittat om migration eller flykt 1900–nutid (sökt på "migration", "flykting", "invandr") | Inget | **Lucka** |
 | 7–9 C4 | Tolka och granska källor från perioden | – | Som A5 | **Delvis** (källkritiska turer finns men gäller äldre perioder; ingen tur eller lektion använder källor från 1900-talet utöver andra världskriget) |
 | 7–9 C5 | Analysera historiebruk i perioden (kritik mot samtiden, föreställningar om framtiden) | – | Inget | **Lucka** |
+
+## Åk 1–3 (tillagt 2026-12-13, #1276)
+
+**Källa.** Samma kursplan (GRGRHIS01, version 14), det centrala innehållet för årskurs 1–3, öppnat 2026-12-13 via Skolverkets öppna API (`https://api.skolverket.se/syllabus/v1/subjects/GRGRHIS01`). Innehållet för åk 1–3 står under de samhällsorienterande ämnena och är samma för historia, geografi, religionskunskap och samhällskunskap; här tas bara det som rör tid, plats och det förflutna med. Punkterna är sammanfattade med egna ord. Förskoleklassens läroplansdel, kommentarmaterial och barn har inte lästs eller prövats; allt om hur barn uppfattar tid är antagande.
+
+**Nivån är lärarledd.** Beslutet 2026-12-13 gör nivån för förskoleklass–åk 3 till "vuxen visar, barnet utforskar", inte ett elevgränssnitt. Kolumnen "Bedömning" använder därför tre värden: **Täcks** (globen eller ett lärarfält visar det med en vuxen), **Täcks inte** (kunde täckas av en lärarledd visning, men finns inte) och **Bör inte täckas** (hör inte hemma i en glob över tid och rum, eller är lokalt och vardagsnära). Bedömningen "bör inte täckas" är ett förslag till DasKrokodil; ingen lärare har sett listan.
+
+| # | Punkten med egna ord | Händelser och data | Bedömning |
+|---|---|---|---|
+| 1–3 A1 | Jordgloben, analoga och digitala kartor, väderstreck | Globen och Platt vy själva (världsdelarna ritas, `data/borders.json`, `data/land.json`) | **Täcks** (globen är en jordglob; väderstreck förklaras inte) |
+| 1–3 A2 | Namn och läge på världsdelar och världshav | Globen visar världsdelarna (`region()` i `js/model.js`) och haven (grundkartan, `data/land.json`) | **Täcks** (som karta; ingen övning i att namnge) |
+| 1–3 A3 | Tidslinjer och begreppen dåtid, nutid och framtid | Tidslinjen finns; begreppen dåtid, nutid och framtid finns inte som material | **Delvis**; ett lärarfält med samtalsfrågor ("förr", "nu", "för länge sedan") är det minsta steget |
+| 1–3 B1 | Människans uppkomst, vandringar, samlande och jakt, och övergången till jordbruk | Händelser om människoarter och tidiga människor (till exempel `lucy-hadar`, `neandertalare`) och jordbrukets början (`jordbrukets-borjan`) | **Täcks** som händelser; ingen tur eller lärarfält för yngre barn |
+| 1–3 B2 | Norden befolkas: levnadsvillkor under nordisk stenålder, bronsålder och järnålder | Nordiska händelser före år 0 (till exempel `skara-brae`, `hallristningarna-i-tanum`, `barumkvinnan`) och perioderna Nordisk stenålder, bronsålder och järnålder i `data/perioder.json` | **Delvis** (händelser och perioder, men ingen tur om levnadsvillkor) |
+| 1–3 B3 | Spår av den senaste istiden | Händelser som `yngre-dryas`, `white-sands-fotspar`; ingen som tar upp spår i närområdets landskap | **Delvis** (närområdet saknas) |
+| 1–3 B4 | Migration inom och mellan länder, orsaker och följder | Händelser om vandringar och flykt (till exempel `oromofolkens-vandringar`, `forsta-hijra-till-aksum`) | **Delvis** (händelser; inget som riktar sig mot barn) |
+| 1–3 B5 | Berättelser i antik och nordisk mytologi samt i samisk religion; några högtider, symboler och berättelser i kristendom, islam och judendom | Inget som visas: korten för tro utan stat (#873, beslut 2026-12-03) är planerade men inga finns i `data/religions.json` 2026-12-13 | **Täcks inte** (kandidat för en lärarledd visning efter #873) |
+| 1–3 B6 | Skildringar av människors levnadsvillkor förr, till exempel i barnlitteratur, sånger och filmer; minnen berättade av levande människor | – | **Täcks inte**; hör till läraren och eleverna, inte till globen |
+| 1–3 B7 | Mänskliga rättigheter, barnkonventionen, grundläggande demokratiska principer | Händelsen `manskliga-rattigheter-1948` | **Delvis**; barnkonventionen och demokrati som princip finns inte som material |
+| 1–3 C1 | Hemortens historia, närområdets natur- och kulturlandskap, kristendomens roll på hemorten förr | – | **Bör inte täckas** (lokalt; globen visar världen, inte varje hemort) |
+| 1–3 C2 | Samhällsfunktioner, yrken och verksamheter i närområdet; trafikregler; pengar; normer och regler i skolan och digitalt; moraliska frågor och livsfrågor; aktuella samhällsfrågor och miljöfrågor ur elevens vardag | – | **Bör inte täckas** (vardagsnära och samhällskunskap, inte historia över tid och rum) |
+| 1–3 C3 | Metoder för att söka information och att samtala om källors användbarhet och tillförlitlighet | Källkritiken finns som tre turer och som "Om källorna", men för åk 7–9 och uppåt | **Delvis**; inget för de yngsta (läsfri eller läsnära variant saknas) |
+
+**Slutsats för åk 1–3.** Historia saknas inte i åk 1–3, men det som träffar globen är förhistoria, människans vandringar, Norden före skrift och tidsbegreppen. Mycket av det övriga hör till närområdet och vardagen. Den enklaste nivån är därför ett lärarfält eller en sida "Visa globen för yngre barn" med tre till fyra öppna samtalsfrågor och begrepp; den byggs som eget issue efter 7.1 (människoarter) och inte nu.
+
+**Olösta risker för yngre barn** (antaganden, ingen öppnad källa): missförstånd som "grottmänniskor" och att människor och dinosaurier levde samtidigt, och krig och död utan förvarning. Dagens gränssnitt är inte byggt för barn som inte läser: årtal i liten mono-stil, f.Kr. och filter. En rad om detta hör hemma i lärarbladet när nivån byggs.
+
+## Gymnasiet (tillagt 2026-12-13, #1275)
+
+**Källor.** Skolverkets öppna API, öppnat 2026-12-13: ämnet historia i Lgy25 (`HIST`, version 1, ändrad 2025-12-18, gäller från 2025-07-01, nivåerna 1a1, 1a2, 1b, 2a, 2b och 3, `skolverket-lgy25-historia`) och ämnet i Gy11 (`HIS`, version 10, avvecklingsdatum 2025-07-01, slutdatum 2030-06-30, `skolverket-gy11-historia`). Punkterna är sammanfattade med egna ord. **Vilken som gäller:** Lgy25 gäller från 2025-07-01; Gy11 finns kvar för elever som började före dess och slutar gälla 2030-06-30. Att nya elever följer Lgy25 är en tolkning av datumen i API:t, inte ur föreskrifterna.
+
+**Nivå, inte lektionsuppsättning.** Beslutet 2026-12-13: gymnasiet får ett litet fält "För gymnasiet" i de befintliga lärarfälten och en nivå i källkritiken (#947), inga egna lektioner och ingen ny lärarlins förrän en gymnasielärare har sett något. Gymnasiet är en sekundär målgrupp.
+
+Den som träffar globen mest är nivå 1b (och 1a1/1a2). Det centrala innehållet i 1b, i egna ord, och vad globen har:
+
+| # | Punkten med egna ord (Lgy25, nivå 1b) | Globen har | Bedömning |
+|---|---|---|---|
+| GY 1b-1 | Den europeiska epokindelningen och hur tidsindelningar beror på kulturella och politiska förutsättningar | `data/perioder.json` med epokindelningar som själva säger att de är förenklingar; Industrialiseringen finns som period för Storbritannien (och för Sverige, #2839) | **Täcks** (en styrka: epokernas kulturberoende); en tur som jämför europeiska och icke-europeiska tidsindelningar saknas |
+| GY 1b-2 | Industrialisering och demokratisering från upplysningstiden till nutid, i Sverige och globalt, och jämförelser mellan Sverige och andra länder | Händelser; perioden för industrialiseringen i Storbritannien, och Sverige enligt Lgr22 (#2839; fler länder väntar på öppnade källor, #2392) | **Delvis** |
+| GY 1b-3 | Globala förändringsprocesser (jordbruk, teknik, migration, kolonialism och frigörelse, folkmord, konflikter) och långa linjer i levnadsvillkor och makt | Händelser och turerna om kolonierna och Förintelsen; inget som följer en lång linje | **Delvis** |
+| GY 1b-4 | De nationella minoriteternas historiska rötter i Sverige; rasism mot samer, antisemitism och antiziganism | Förintelsen finns som tur och tema; minoriteterna i Sverige har ingen egen tur (ej genomsökt) | **Delvis** (ej mätt mot händelserna) |
+| GY 1b-5 | Begrepp: aktör och struktur, orsak och konsekvens, kontinuitet och förändring | Lärarfälten har inte genomsökts efter begreppen aktör och struktur, orsak och konsekvens, kontinuitet och förändring | **Ej mätt** |
+| GY 1b-6 | Tolka, granska och värdera källor, till exempel arkivmaterial och databaser | Källkritiska turer och källdetektiven; ingen tur där eleven citerar källor ur globen | **Delvis** (steg 1 är #938, gymnasienivån är #947) |
+| GY 1b-7 | Historiebruk i vardag, samhällsliv och politik, och hur historia påverkar identitet och föreställningar | Lektionsturen `historiebruk-1911-1938` (åk 7–9) | **Delvis** |
+
+**Obesvarat:** vilka av Gy11-kurserna (till exempel Historia 1b) som fortfarande undervisas lokalt ligger utanför det som går att läsa ur API:t. Gymnasiets övriga ämnen (geografi, samhällskunskap, religionskunskap) är inte öppnade.
 
 ## Sammanfattning
 

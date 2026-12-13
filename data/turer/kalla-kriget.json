@@ -1,0 +1,464 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "kalla-kriget",
+  "group": "krig",
+  "title": {
+    "sv": "Kalla kriget: sju händelser från Berlin till Kuba",
+    "en": "The Cold War: seven events from Berlin to Cuba",
+    "de": "Der Kalte Krieg: sieben Ereignisse von Berlin bis Kuba",
+    "es": "La Guerra Fría: siete hechos de Berlín a Cuba",
+    "fr": "La guerre froide : sept événements de Berlin à Cuba"
+  },
+  "summary": {
+    "sv": "Sju händelser från 1948 till 1989 som visar motsättningen mellan USA och Sovjetunionen och deras allierade: två kriser i Berlin, två allianser, ett krig i Korea, Kubakrisen och muren som öppnas.",
+    "en": "Seven events from 1948 to 1989 that show the conflict between the United States and the Soviet Union and their allies: two Berlin crises, two alliances, a war in Korea, the Cuban Missile Crisis and the wall that opens.",
+    "de": "Sieben Ereignisse von 1948 bis 1989, die den Gegensatz zwischen den USA und der Sowjetunion und ihren Verbündeten zeigen: zwei Berlin-Krisen, zwei Bündnisse, ein Krieg in Korea, die Kubakrise und die Mauer, die sich öffnet.",
+    "es": "Siete hechos de 1948 a 1989 que muestran el enfrentamiento entre Estados Unidos y la Unión Soviética y sus aliados: dos crisis de Berlín, dos alianzas, una guerra en Corea, la crisis de los misiles de Cuba y el muro que se abre.",
+    "fr": "Sept événements de 1948 à 1989 qui montrent l’opposition entre les États-Unis, l’Union soviétique et leurs alliés : deux crises à Berlin, deux alliances, une guerre en Corée, la crise des missiles de Cuba et le mur qui s’ouvre."
+  },
+  "review": "source-checked",
+  "audience": {
+    "sv": "Årskurs 7–9",
+    "en": "Years 7–9",
+    "de": "Klassen 7–9",
+    "es": "Cursos 7–9",
+    "fr": "Classes 7 à 9"
+  },
+  "lesson": {
+    "grades": "7-9",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 7–9, Demokratisering och ökad globalisering, cirka 1900 till nutid: kalla kriget och nya maktförhållanden efter det.",
+          "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), history in years 7–9, Democratisation and increased globalisation, c. 1900 to the present: the Cold War and the new balance of power after it.",
+          "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geschichte in den Klassen 7–9, Demokratisierung und zunehmende Globalisierung, ca. 1900 bis heute: der Kalte Krieg und die neuen Machtverhältnisse danach.",
+          "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), historia en los cursos 7–9, Democratización y creciente globalización, c. 1900 hasta hoy: la Guerra Fría y las nuevas relaciones de poder posteriores.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), histoire en classes 7 à 9 (numérotation suédoise), Démocratisation et mondialisation croissante, v. 1900 à nos jours : la guerre froide et les nouveaux rapports de force qui ont suivi."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Eleverna bör känna till andra världskriget (lektionen om andra världskriget). Turens sju händelser visar motsättningen mellan USA och Sovjetunionen och deras allierade, så som händelserna själva beskrivs i källorna.",
+      "en": "Pupils should know about the Second World War (the lesson on the Second World War). The tour’s seven events show the conflict between the United States and the Soviet Union and their allies, as the events are described in the sources.",
+      "de": "Die Schülerinnen und Schüler sollten den Zweiten Weltkrieg kennen (Lektion zum Zweiten Weltkrieg). Die sieben Ereignisse der Tour zeigen den Gegensatz zwischen den USA und der Sowjetunion und ihren Verbündeten, so wie die Quellen die Ereignisse beschreiben.",
+      "es": "El alumnado debe conocer la Segunda Guerra Mundial (la lección sobre la Segunda Guerra Mundial). Los siete hechos del recorrido muestran el enfrentamiento entre Estados Unidos y la Unión Soviética y sus aliados, tal como lo describen las fuentes.",
+      "fr": "Les élèves devraient connaître la Seconde Guerre mondiale (la leçon sur la Seconde Guerre mondiale). Les sept événements de la visite montrent l’opposition entre les États-Unis, l’Union soviétique et leurs alliés, telle que les sources la décrivent."
+    },
+    "teacher": {
+      "sv": "Gör så här: öppna För lärare, välj Starta som lektion och välj Kalla kriget under Krig. Visa turen med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Tre steg ligger i Berlin (1948, 1961 och 1989) och två är allianser (Nato och Warszawapakten); bara Korea (steg 3) och Kuba (steg 6) ligger utanför Europa. Turen gör inget anspråk på att täcka kalla kriget: Vietnamkriget och Sovjetunionens upplösning finns som händelser på globen men inte i turen. Stanna vid frågan i de steg som har en och låt eleverna prata i par. Om tiden är knapp: välj tre steg (till exempel 1, 3 och 6) och gör Källdetektiven som hemuppgift. Steg 3 och 5 nämner hur många som dog i Koreakriget och vid Berlinmuren; förbered klassen. Svarsriktning (en riktlinje, inte facit): Berlinmuren: regimen kallade den en antifascistisk skyddsvall, men huvudsyftet var att hindra östtyskar från att fly. Berlinmurens fall: beskedet på presskonferensen kom för tidigt och muren öppnades samma natt. Källdetektiven: Kubakrisen: Wikipedia anger 16–28 oktober och Wikidata 14–28 oktober. Berlinblockaden: history.state.gov anger 12 maj 1949 i ingressen men 11 maj i brödtexten, svenska Wikipedia 12 maj; här används 12 maj. Tid: 5 minuter start, 20 minuter tur och 5 minuter exit ticket.",
+      "en": "How to run it: open For teachers, choose Start as a lesson and choose The Cold War under War. Show the tour with the Presentation mode button or let pupils go through it in pairs. Three steps are in Berlin (1948, 1961 and 1989) and two are alliances (NATO and the Warsaw Pact); only Korea (step 3) and Cuba (step 6) lie outside Europe. The tour makes no claim to cover the Cold War: the Vietnam War and the dissolution of the Soviet Union exist as events on the globe but not in the tour. Pause at the question in the steps that have one and let pupils talk in pairs. If time is short: pick three steps (for example 1, 3 and 6) and set the Source detective as homework. Steps 3 and 5 mention how many died in the Korean War and at the Berlin Wall; prepare the class. Direction for answers (a guideline, not an answer key): Berlin Wall: the regime called it an anti-fascist protective barrier, but the main purpose was to stop East Germans from fleeing. Fall of the Berlin Wall: the announcement at the press conference came too early and the wall opened that night. Source detective: Cuban Missile Crisis: Wikipedia gives 16–28 October and Wikidata 14–28 October. Berlin Blockade: history.state.gov gives 12 May 1949 in the introduction but 11 May in the body text, Swedish Wikipedia 12 May; 12 May is used here. Time: 5 minutes start, 20 minutes tour and 5 minutes exit ticket.",
+      "de": "So geht es: Öffnen Sie Für Lehrkräfte, wählen Sie Als Lektion starten und unter Krieg Der Kalte Krieg. Zeigen Sie die Tour mit der Schaltfläche Präsentationsmodus oder lassen Sie die Klasse sie zu zweit durchgehen. Drei Schritte liegen in Berlin (1948, 1961 und 1989), zwei sind Bündnisse (NATO und Warschauer Pakt); nur Korea (Schritt 3) und Kuba (Schritt 6) liegen außerhalb Europas. Die Tour erhebt keinen Anspruch, den Kalten Krieg abzudecken: Der Vietnamkrieg und die Auflösung der Sowjetunion sind als Ereignisse auf dem Globus vorhanden, aber nicht in der Tour. Halten Sie bei der Frage in den Schritten an, die eine haben, und lassen Sie die Klasse in Paaren sprechen. Wenn die Zeit knapp ist: Wählen Sie drei Schritte (zum Beispiel 1, 3 und 6) und geben Sie den Quellendetektiv als Hausaufgabe. Schritt 3 und 5 nennen, wie viele im Koreakrieg und an der Berliner Mauer starben; bereiten Sie die Klasse vor. Antwortrichtung (eine Orientierung, kein Lösungsschlüssel): Berliner Mauer: Das Regime nannte sie einen antifaschistischen Schutzwall, der Hauptzweck war aber, DDR-Bürger an der Flucht zu hindern. Fall der Berliner Mauer: Die Mitteilung auf der Pressekonferenz kam zu früh und die Mauer öffnete sich in derselben Nacht. Quellendetektiv: Kubakrise: Wikipedia nennt den 16. bis 28. Oktober, Wikidata den 14. bis 28. Oktober. Berliner Blockade: history.state.gov nennt in der Einleitung den 12. Mai 1949, im Text den 11. Mai, die schwedische Wikipedia den 12. Mai; hier wird der 12. Mai verwendet. Zeit: 5 Minuten Einstieg, 20 Minuten Tour und 5 Minuten Exit Ticket.",
+      "es": "Así se hace: abra Para docentes, elija Iniciar como lección y, en Guerra, elija La Guerra Fría. Muestre el recorrido con el botón Modo presentación o deje que el alumnado lo recorra en parejas. Tres pasos están en Berlín (1948, 1961 y 1989) y dos son alianzas (la OTAN y el Pacto de Varsovia); solo Corea (paso 3) y Cuba (paso 6) están fuera de Europa. El recorrido no pretende abarcar la Guerra Fría: la guerra de Vietnam y la disolución de la Unión Soviética existen como hechos en el globo, pero no en el recorrido. Deténgase en la pregunta de los pasos que la tienen y deje que hablen en parejas. Si falta tiempo: elija tres pasos (por ejemplo 1, 3 y 6) y encargue el Detective de fuentes como tarea. Los pasos 3 y 5 mencionan cuántas personas murieron en la guerra de Corea y en el Muro de Berlín; prepare a la clase. Orientación para las respuestas (una pauta, no una solución): Muro de Berlín: el régimen lo llamó barrera de protección antifascista, pero su propósito principal era impedir la huida de los alemanes orientales. Caída del Muro de Berlín: el anuncio de la rueda de prensa llegó demasiado pronto y el muro se abrió esa noche. Detective de fuentes: crisis de los misiles: Wikipedia indica del 16 al 28 de octubre y Wikidata del 14 al 28 de octubre. Bloqueo de Berlín: history.state.gov indica el 12 de mayo de 1949 en la introducción pero el 11 de mayo en el texto, y la Wikipedia sueca el 12 de mayo; aquí se usa el 12 de mayo. Tiempo: 5 minutos de inicio, 20 minutos de recorrido y 5 minutos de ticket de salida.",
+      "fr": "Marche à suivre : ouvrez Pour les enseignants, choisissez Démarrer comme leçon et, sous Guerre, choisissez La guerre froide. Présentez la visite avec le bouton Mode présentation ou laissez les élèves la parcourir à deux. Trois étapes se déroulent à Berlin (1948, 1961 et 1989) et deux sont des alliances (l’OTAN et le pacte de Varsovie) ; seules la Corée (étape 3) et Cuba (étape 6) sont hors d’Europe. La visite ne prétend pas couvrir la guerre froide : la guerre du Viêt Nam et la dissolution de l’Union soviétique existent comme événements sur le globe, mais pas dans la visite. Arrêtez-vous sur la question des étapes qui en ont une et laissez les élèves en parler à deux. Si le temps manque : choisissez trois étapes (par exemple 1, 3 et 6) et donnez le Détective des sources en devoir. Les étapes 3 et 5 mentionnent le nombre de morts de la guerre de Corée et du mur de Berlin ; préparez la classe. Pistes de réponse (une indication, pas un corrigé) : Mur de Berlin : le régime l’appelait un rempart antifasciste, mais son but principal était d’empêcher les Allemands de l’Est de fuir . Chute du mur de Berlin : l’annonce de la conférence de presse vint trop tôt et le mur s’ouvrit la nuit même . Détective des sources : crise de Cuba : Wikipédia indique du 16 au 28 octobre et Wikidata du 14 au 28 octobre. Blocus de Berlin : history.state.gov indique le 12 mai 1949 dans l’introduction mais le 11 mai dans le texte, Wikipédia en suédois le 12 mai ; ici, on retient le 12 mai. Durée : 5 minutes d’introduction, 20 minutes de visite et 5 minutes de ticket de sortie."
+    },
+    "exitTicket": {
+      "sv": "Välj en av turens sju händelser. Skriv först: vilka två sidor stod mot varandra, och vad hände? Skriv sedan om tiden räcker: hur beskrev sidorna själva händelsen, och vad går inte att veta säkert (se noten i Kubakrisen eller Berlinblockaden)?",
+      "en": "Choose one of the tour’s seven events. First write: which two sides were opposed, and what happened? Then, if time allows: how did the sides themselves describe the event, and what can’t be known for certain (see the note in the Cuban Missile Crisis or the Berlin Blockade)?",
+      "de": "Wählen Sie eines der sieben Ereignisse der Tour. Schreiben Sie zuerst: Welche zwei Seiten standen sich gegenüber, und was geschah? Schreiben Sie dann, wenn die Zeit reicht: Wie beschrieben die Seiten das Ereignis selbst, und was lässt sich nicht sicher wissen (siehe Notiz bei der Kubakrise oder der Berliner Blockade)?",
+      "es": "Elija uno de los siete hechos del recorrido. Escriba primero: ¿qué dos bandos se enfrentaron y qué ocurrió? Después, si da tiempo: ¿cómo describían los propios bandos el hecho y qué no se puede saber con certeza (véase la nota de la crisis de los misiles o del bloqueo de Berlín)?",
+      "fr": "Choisissez l’un des sept événements de la visite. Écrivez d’abord : quels deux camps s’opposaient, et que s’est-il passé ? Puis, si le temps le permet : comment les camps décrivaient-ils eux-mêmes l’événement, et que ne peut-on pas savoir avec certitude (voir la note de la crise de Cuba ou du blocus de Berlin) ?"
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "Nato",
+          "en": "NATO",
+          "de": "NATO",
+          "es": "OTAN",
+          "fr": "OTAN"
+        },
+        "text": {
+          "sv": "Enligt Wikipedia och utrikesdepartementet en försvarsallians mellan USA, Kanada och flera västeuropeiska stater, riktad mot Sovjetunionen, skapad 1949.",
+          "en": "According to Wikipedia and the State Department, a defensive alliance between the United States, Canada and several Western European states, aimed at the Soviet Union, created in 1949.",
+          "de": "Laut Wikipedia und US-Außenministerium ein 1949 geschaffenes Verteidigungsbündnis zwischen den USA, Kanada und mehreren westeuropäischen Staaten, gerichtet gegen die Sowjetunion.",
+          "es": "Según Wikipedia y el Departamento de Estado, una alianza defensiva entre Estados Unidos, Canadá y varios Estados de Europa occidental, dirigida contra la Unión Soviética y creada en 1949.",
+          "fr": "Selon Wikipédia et le département d’État, une alliance défensive créée en 1949 entre les États-Unis, le Canada et plusieurs États d’Europe occidentale, dirigée contre l’Union soviétique."
+        },
+        "sources": [
+          "wp-sv-nordatlantiska-fordraget",
+          "history-state-gov-nato"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Luftbron",
+          "en": "Airlift",
+          "de": "Luftbrücke",
+          "es": "Puente aéreo",
+          "fr": "Pont aérien"
+        },
+        "text": {
+          "sv": "Det sätt på vilket USA och Storbritannien försåg Västberlin med mat och bränsle under blockaden 1948–1949: de flög in det.",
+          "en": "How the United States and Britain supplied West Berlin with food and fuel during the 1948–1949 blockade: they flew it in.",
+          "de": "So versorgten die USA und Großbritannien West-Berlin während der Blockade 1948–1949 mit Lebensmitteln und Brennstoff: Sie flogen sie ein.",
+          "es": "La forma en que Estados Unidos y el Reino Unido abastecieron de alimentos y combustible a Berlín Occidental durante el bloqueo de 1948–1949: por aire.",
+          "fr": "La manière dont les États-Unis et le Royaume-Uni ravitaillèrent Berlin-Ouest en vivres et en carburant pendant le blocus de 1948–1949 : par avion."
+        },
+        "sources": [
+          "history-state-gov-berlin-airlift",
+          "wp-sv-berlinblockaden"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Antifascistisk skyddsvall",
+          "en": "Anti-fascist protective barrier",
+          "de": "Antifaschistischer Schutzwall",
+          "es": "Barrera de protección antifascista",
+          "fr": "Rempart de protection antifasciste"
+        },
+        "text": {
+          "sv": "Så kallade Östtysklands regim Berlinmuren. Enligt Wikipedia var huvudsyftet att hindra östtyskar från att fly till väst.",
+          "en": "What the East German regime called the Berlin Wall. According to Wikipedia, its main purpose was to stop East Germans from fleeing to the West.",
+          "de": "So nannte das DDR-Regime die Berliner Mauer. Laut Wikipedia war ihr Hauptzweck, DDR-Bürger an der Flucht in den Westen zu hindern.",
+          "es": "Así llamó el régimen de Alemania Oriental al Muro de Berlín. Según Wikipedia, su propósito principal era impedir que los alemanes orientales huyeran al Oeste.",
+          "fr": "C’est ainsi que le régime est-allemand appelait le mur de Berlin. Selon Wikipédia, son but principal était d’empêcher les Allemands de l’Est de fuir vers l’Ouest."
+        },
+        "sources": [
+          "wp-berlin-wall"
+        ]
+      }
+    ],
+    "sourceDetective": [
+      {
+        "event": "kubakrisen",
+        "questions": [
+          {
+            "sv": "Noten nämner två källor och olika datum. Vilka är de?",
+            "en": "The note mentions two sources and different dates. What are they?",
+            "de": "Die Notiz nennt zwei Quellen und verschiedene Daten. Welche sind es?",
+            "es": "La nota menciona dos fuentes y fechas distintas. ¿Cuáles son?",
+            "fr": "La note mentionne deux sources et des dates différentes. Lesquelles ?"
+          },
+          {
+            "sv": "Vad är lika i de båda källornas uppgifter om krisen, och vad skiljer?",
+            "en": "What is the same in the two sources’ dates for the crisis, and what differs?",
+            "de": "Was ist in den Datumsangaben der beiden Quellen zur Krise gleich, und was unterscheidet sich?",
+            "es": "¿Qué coincide en las fechas que dan las dos fuentes sobre la crisis y qué difiere?",
+            "fr": "Qu’est-ce qui est identique dans les dates données par les deux sources pour la crise, et qu’est-ce qui diffère ?"
+          }
+        ]
+      },
+      {
+        "event": "berlinblockaden-1948",
+        "questions": [
+          {
+            "sv": "Noten säger att datumet för blockadens slut skiljer en dag. Vilka källor, och vilket datum används?",
+            "en": "The note says the date the blockade ended differs by a day. Which sources, and which date is used?",
+            "de": "Die Notiz sagt, dass das Datum des Endes der Blockade um einen Tag abweicht. Welche Quellen, und welches Datum wird verwendet?",
+            "es": "La nota dice que la fecha del fin del bloqueo difiere en un día. ¿Qué fuentes y qué fecha se usa?",
+            "fr": "La note dit que la date de la fin du blocus diffère d’un jour. Quelles sources, et quelle date est retenue ?"
+          }
+        ]
+      }
+    ],
+    "lock": {
+      "years": [
+        1948,
+        1989
+      ],
+      "layers": [
+        "events",
+        "wars"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "berlinblockaden",
+      "at": 1948,
+      "camera": {
+        "lat": 52.4737,
+        "lon": 13.4017,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Berlin 1948: Sovjetunionen stänger vägarna till Västberlin",
+        "en": "Berlin 1948: the Soviet Union closes the routes to West Berlin",
+        "de": "Berlin 1948: Die Sowjetunion sperrt die Zugänge nach West-Berlin",
+        "es": "Berlín 1948: la Unión Soviética cierra los accesos a Berlín Occidental",
+        "fr": "Berlin 1948 : l’Union soviétique ferme les accès à Berlin-Ouest"
+      },
+      "chapter": {
+        "sv": "Första krisen",
+        "en": "The first crisis",
+        "de": "Die erste Krise",
+        "es": "La primera crisis",
+        "fr": "La première crise"
+      },
+      "question": {
+        "sv": "Varför flög man in maten i stället för att köra den?",
+        "en": "Why was the food flown in rather than driven in?",
+        "de": "Warum flog man die Lebensmittel ein, statt sie zu fahren?",
+        "es": "¿Por qué se llevó la comida por aire y no por tierra?",
+        "fr": "Pourquoi a-t-on acheminé les vivres par avion plutôt que par la route ?"
+      },
+      "text": {
+        "sv": "Den 24 juni 1948 stängde Sovjetunionen väg-, järnvägs- och vattenförbindelserna till Västberlin. USA och Storbritannien flög då in mat och bränsle till staden, den så kallade luftbron. Blockaden av landvägen hävdes den 12 maj 1949. Det var den första Berlinkrisen under kalla kriget. Källorna skiljer en dag på när blockaden slutade (11 eller 12 maj); här används 12 maj.",
+        "en": "On 24 June 1948 the Soviet Union closed the road, rail and water links to West Berlin. The United States and Britain then flew food and fuel into the city, the so-called airlift. The blockade of the land routes was lifted on 12 May 1949. It was the first Berlin crisis of the Cold War. The sources differ by one day on when the blockade ended (11 or 12 May); 12 May is used here.",
+        "de": "Am 24. Juni 1948 sperrte die Sowjetunion die Straßen-, Eisenbahn- und Wasserverbindungen nach West-Berlin. Die USA und Großbritannien flogen daraufhin Lebensmittel und Brennstoff in die Stadt, die sogenannte Luftbrücke. Die Blockade der Landwege wurde am 12. Mai 1949 aufgehoben. Es war die erste Berlin-Krise des Kalten Krieges. Die Quellen weichen um einen Tag voneinander ab, wann die Blockade endete (11. oder 12. Mai); hier wird der 12. Mai verwendet.",
+        "es": "El 24 de junio de 1948 la Unión Soviética cerró las conexiones por carretera, ferrocarril y vía fluvial con Berlín Occidental. Estados Unidos y el Reino Unido llevaron entonces alimentos y combustible a la ciudad por aire: el llamado puente aéreo. El bloqueo de las vías terrestres se levantó el 12 de mayo de 1949. Fue la primera crisis de Berlín de la Guerra Fría. Las fuentes difieren en un día sobre cuándo terminó el bloqueo (11 o 12 de mayo); aquí se usa el 12 de mayo.",
+        "fr": "Le 24 juin 1948, l’Union soviétique ferma les liaisons routières, ferroviaires et fluviales avec Berlin-Ouest. Les États-Unis et le Royaume-Uni acheminèrent alors vivres et carburant par avion vers la ville : c’est le pont aérien. Le blocus des voies terrestres fut levé le 12 mai 1949. Ce fut la première crise de Berlin de la guerre froide. Les sources diffèrent d’un jour sur la fin du blocus (11 ou 12 mai) ; ici, on retient le 12 mai."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "berlinblockaden-1948",
+      "sources": [
+        "history-state-gov-berlin-airlift",
+        "wp-sv-berlinblockaden"
+      ]
+    },
+    {
+      "id": "nato",
+      "at": 1949,
+      "camera": {
+        "lat": 38.9047,
+        "lon": -77.0164,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Washington 1949: en försvarsallians mot Sovjetunionen",
+        "en": "Washington 1949: a defensive alliance directed at the Soviet Union",
+        "de": "Washington 1949: ein Verteidigungsbündnis gegen die Sowjetunion",
+        "es": "Washington 1949: una alianza defensiva frente a la Unión Soviética",
+        "fr": "Washington 1949 : une alliance défensive face à l’Union soviétique"
+      },
+      "chapter": {
+        "sv": "Två allianser",
+        "en": "Two alliances",
+        "de": "Zwei Bündnisse",
+        "es": "Dos alianzas",
+        "fr": "Deux alliances"
+      },
+      "text": {
+        "sv": "Den 4 april 1949 undertecknades Nordatlantiska fördraget i Washington, D.C. Det skapade Nato, en försvarsallians mellan USA, Kanada och flera västeuropeiska stater mot Sovjetunionen. Enligt USA:s utrikesdepartement var det USA:s första fredstida militärallians utanför västra halvklotet.",
+        "en": "On 4 April 1949 the North Atlantic Treaty was signed in Washington, D.C. It created NATO, a defensive alliance between the United States, Canada and several Western European states against the Soviet Union. According to the U.S. State Department, it was the first peacetime military alliance of the United States outside the Western Hemisphere.",
+        "de": "Am 4. April 1949 wurde in Washington, D.C. der Nordatlantikvertrag unterzeichnet. Er schuf die NATO, ein Verteidigungsbündnis zwischen den USA, Kanada und mehreren westeuropäischen Staaten gegen die Sowjetunion. Nach Angaben des US-Außenministeriums war es das erste Militärbündnis der USA in Friedenszeiten außerhalb der westlichen Hemisphäre.",
+        "es": "El 4 de abril de 1949 se firmó en Washington, D. C., el Tratado del Atlántico Norte. Creó la OTAN, una alianza defensiva entre Estados Unidos, Canadá y varios Estados de Europa occidental frente a la Unión Soviética. Según el Departamento de Estado de Estados Unidos, fue la primera alianza militar de Estados Unidos en tiempos de paz fuera del hemisferio occidental.",
+        "fr": "Le 4 avril 1949, le traité de l’Atlantique Nord fut signé à Washington, D.C. Il créa l’OTAN, une alliance défensive entre les États-Unis, le Canada et plusieurs États d’Europe occidentale face à l’Union soviétique. Selon le département d’État américain, c’était la première alliance militaire des États-Unis en temps de paix en dehors de l’hémisphère occidental."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "natos-grundande-1949",
+      "sources": [
+        "wp-sv-nordatlantiska-fordraget",
+        "history-state-gov-nato"
+      ]
+    },
+    {
+      "id": "korea",
+      "at": 1950,
+      "camera": {
+        "lat": 38.0,
+        "lon": 127.0,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Korea 1950: ett krig där stormakter stöder varsin sida",
+        "en": "Korea 1950: a war in which great powers back opposite sides",
+        "de": "Korea 1950: ein Krieg, in dem Großmächte gegensätzliche Seiten unterstützen",
+        "es": "Corea 1950: una guerra en la que las grandes potencias apoyan a bandos opuestos",
+        "fr": "Corée 1950 : une guerre où les grandes puissances soutiennent des camps opposés"
+      },
+      "chapter": {
+        "sv": "Krig utanför Europa",
+        "en": "War outside Europe",
+        "de": "Krieg außerhalb Europas",
+        "es": "Guerra fuera de Europa",
+        "fr": "Guerre hors d’Europe"
+      },
+      "text": {
+        "sv": "Koreakriget (1950–1953) utkämpades på Koreahalvön mellan Nordkorea och Sydkorea och deras allierade. Kina och Sovjetunionen stödde Nordkorea, och FN-styrkor under amerikansk ledning stödde Sydkorea. Omkring en miljon soldater och uppskattningsvis 1,5–3 miljoner civila dog. Striderna upphörde med ett vapenstillestånd 1953, men något fredsavtal har aldrig skrivits.",
+        "en": "The Korean War (1950–1953) was fought on the Korean Peninsula between North Korea and South Korea and their allies. China and the Soviet Union supported North Korea, and UN forces under American leadership supported South Korea. About one million soldiers and an estimated 1.5–3 million civilians died. The fighting ended with an armistice in 1953, but no peace treaty has ever been signed.",
+        "de": "Der Koreakrieg (1950–1953) wurde auf der Koreanischen Halbinsel zwischen Nordkorea und Südkorea und ihren Verbündeten ausgetragen. China und die Sowjetunion unterstützten Nordkorea, UN-Truppen unter amerikanischer Führung unterstützten Südkorea. Etwa eine Million Soldaten und schätzungsweise 1,5 bis 3 Millionen Zivilisten starben. Die Kämpfe endeten 1953 mit einem Waffenstillstand, doch ein Friedensvertrag wurde nie unterzeichnet.",
+        "es": "La guerra de Corea (1950–1953) se libró en la península de Corea entre Corea del Norte y Corea del Sur y sus aliados. China y la Unión Soviética apoyaron a Corea del Norte, y las fuerzas de la ONU bajo mando estadounidense apoyaron a Corea del Sur. Murieron cerca de un millón de soldados y, según las estimaciones, entre 1,5 y 3 millones de civiles. Los combates terminaron con un armisticio en 1953, pero nunca se firmó un tratado de paz.",
+        "fr": "La guerre de Corée (1950–1953) fut menée sur la péninsule coréenne entre la Corée du Nord et la Corée du Sud et leurs alliés. La Chine et l’Union soviétique soutenaient la Corée du Nord, et les forces de l’ONU sous commandement américain soutenaient la Corée du Sud. Environ un million de soldats et, selon les estimations, 1,5 à 3 millions de civils périrent. Les combats cessèrent avec un armistice en 1953, mais aucun traité de paix n’a jamais été signé."
+      },
+      "layers": [
+        "events",
+        "wars"
+      ],
+      "open": "koreakriget",
+      "sources": [
+        "wp-korean-war"
+      ]
+    },
+    {
+      "id": "warszawapakten",
+      "at": 1955,
+      "camera": {
+        "lat": 52.243,
+        "lon": 21.0163,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Warszawa 1955: östblockets motsvarighet till Nato",
+        "en": "Warsaw 1955: the Eastern Bloc’s counterpart to NATO",
+        "de": "Warschau 1955: das Gegenstück des Ostblocks zur NATO",
+        "es": "Varsovia 1955: la réplica del bloque del Este a la OTAN",
+        "fr": "Varsovie 1955 : le pendant du bloc de l’Est à l’OTAN"
+      },
+      "chapter": {
+        "sv": "Två allianser",
+        "en": "Two alliances",
+        "de": "Zwei Bündnisse",
+        "es": "Dos alianzas",
+        "fr": "Deux alliances"
+      },
+      "text": {
+        "sv": "Den 14 maj 1955 undertecknades Warszawapakten i Warszawa av Sovjetunionen och sju andra stater i östblocket. Alliansen bildades som motvikt till Nato och upplöstes 1991. Officiellt var den ett frivilligt samarbete, men enligt svenska Wikipedia styrdes den i praktiken av Moskva.",
+        "en": "On 14 May 1955 the Warsaw Pact was signed in Warsaw by the Soviet Union and seven other states of the Eastern Bloc. The alliance was formed as a counterweight to NATO and was dissolved in 1991. Officially it was voluntary cooperation, but according to Swedish Wikipedia it was in practice controlled by Moscow.",
+        "de": "Am 14. Mai 1955 wurde in Warschau der Warschauer Pakt von der Sowjetunion und sieben weiteren Staaten des Ostblocks unterzeichnet. Das Bündnis entstand als Gegengewicht zur NATO und wurde 1991 aufgelöst. Offiziell war es eine freiwillige Zusammenarbeit, doch laut der schwedischen Wikipedia wurde es in der Praxis von Moskau gesteuert.",
+        "es": "El 14 de mayo de 1955 se firmó en Varsovia el Pacto de Varsovia, por la Unión Soviética y otros siete Estados del bloque del Este. La alianza se formó como contrapeso a la OTAN y se disolvió en 1991. Oficialmente era una cooperación voluntaria, pero según la Wikipedia sueca en la práctica la dirigía Moscú.",
+        "fr": "Le 14 mai 1955, le pacte de Varsovie fut signé à Varsovie par l’Union soviétique et sept autres États du bloc de l’Est. L’alliance fut formée en contrepoids à l’OTAN et dissoute en 1991. Officiellement, c’était une coopération volontaire, mais selon Wikipédia en suédois elle était dirigée en pratique par Moscou."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "warszawapakten-1955",
+      "sources": [
+        "wp-en-warsaw-pact",
+        "wp-sv-warszawapakten"
+      ]
+    },
+    {
+      "id": "berlinmuren",
+      "at": 1961,
+      "camera": {
+        "lat": 52.5044,
+        "lon": 13.4411,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Berlin 1961: muren byggs",
+        "en": "Berlin 1961: the wall is built",
+        "de": "Berlin 1961: Die Mauer wird gebaut",
+        "es": "Berlín 1961: se construye el muro",
+        "fr": "Berlin 1961 : le mur est construit"
+      },
+      "chapter": {
+        "sv": "Muren",
+        "en": "The wall",
+        "de": "Die Mauer",
+        "es": "El muro",
+        "fr": "Le mur"
+      },
+      "question": {
+        "sv": "Hur kan regimen och källan beskriva samma mur så olika?",
+        "en": "How can the regime and the source describe the same wall so differently?",
+        "de": "Wie können das Regime und die Quelle dieselbe Mauer so unterschiedlich beschreiben?",
+        "es": "¿Cómo pueden el régimen y la fuente describir el mismo muro de forma tan distinta?",
+        "fr": "Comment le régime et la source peuvent-ils décrire le même mur si différemment ?"
+      },
+      "text": {
+        "sv": "Den 13 augusti 1961 började Östtysklands regering bygga Berlinmuren. Regimen kallade den en antifascistisk skyddsvall, men huvudsyftet var att hindra östtyskar från att fly till väst. Muren och gränsen runt Västberlin blev 155 kilometer lång. Mellan 136 och över 200 människor dödades av östtyska myndigheter vid gränsen innan muren öppnades 1989.",
+        "en": "On 13 August 1961 the East German government began to build the Berlin Wall. The regime called it an anti-fascist protective barrier, but its main purpose was to stop East Germans from fleeing to the West. The wall and the border around West Berlin became 155 kilometres long. Between 136 and more than 200 people were killed by East German authorities at the border before the wall was opened in 1989.",
+        "de": "Am 13. August 1961 begann die Regierung der DDR mit dem Bau der Berliner Mauer. Das Regime nannte sie einen antifaschistischen Schutzwall, doch ihr Hauptzweck war es, DDR-Bürger an der Flucht in den Westen zu hindern. Die Mauer und die Grenze um West-Berlin waren 155 Kilometer lang. Zwischen 136 und mehr als 200 Menschen wurden von DDR-Behörden an der Grenze getötet, bevor die Mauer 1989 geöffnet wurde.",
+        "es": "El 13 de agosto de 1961 el gobierno de Alemania Oriental comenzó a construir el Muro de Berlín. El régimen lo llamó barrera de protección antifascista, pero su propósito principal era impedir que los alemanes orientales huyeran al Oeste. El muro y la frontera alrededor de Berlín Occidental llegaron a medir 155 kilómetros. Entre 136 y más de 200 personas murieron a manos de las autoridades de Alemania Oriental en la frontera antes de que el muro se abriera en 1989.",
+        "fr": "Le 13 août 1961, le gouvernement est-allemand commença à construire le mur de Berlin. Le régime l’appelait un rempart de protection antifasciste, mais son but principal était d’empêcher les Allemands de l’Est de fuir vers l’Ouest. Le mur et la frontière autour de Berlin-Ouest atteignirent 155 kilomètres. Entre 136 et plus de 200 personnes furent tuées par les autorités est-allemandes à la frontière avant l’ouverture du mur en 1989."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "berlinmuren-byggs",
+      "sources": [
+        "wp-berlin-wall"
+      ]
+    },
+    {
+      "id": "kubakrisen",
+      "at": 1962,
+      "camera": {
+        "lat": 23.1166,
+        "lon": -82.3885,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Kuba 1962: kärnvapenrobotar på Kuba ställer USA mot Sovjetunionen",
+        "en": "Cuba 1962: nuclear missiles on Cuba set the United States against the Soviet Union",
+        "de": "Kuba 1962: Atomraketen auf Kuba bringen die USA und die Sowjetunion in Konfrontation",
+        "es": "Cuba 1962: los misiles nucleares en Cuba enfrentan a Estados Unidos y la Unión Soviética",
+        "fr": "Cuba 1962 : des missiles nucléaires à Cuba opposent les États-Unis et l’Union soviétique"
+      },
+      "chapter": {
+        "sv": "Krisen",
+        "en": "The crisis",
+        "de": "Die Krise",
+        "es": "La crisis",
+        "fr": "La crise"
+      },
+      "question": {
+        "sv": "Vad gav USA och Sovjetunionen upp för att undvika krig?",
+        "en": "What did the United States and the Soviet Union give up to avoid war?",
+        "de": "Worauf verzichteten die USA und die Sowjetunion, um Krieg zu vermeiden?",
+        "es": "¿A qué renunciaron Estados Unidos y la Unión Soviética para evitar la guerra?",
+        "fr": "À quoi les États-Unis et l’Union soviétique ont-ils renoncé pour éviter la guerre ?"
+      },
+      "text": {
+        "sv": "I oktober 1962 ställdes USA och Sovjetunionen mot varandra sedan Sovjetunionen hade placerat kärnvapenrobotar på Kuba. Krisen löstes diplomatiskt: Sovjetunionen tog bort robotarna under FN:s kontroll, och USA lovade att inte invadera Kuba och tog i tysthet bort sina egna kärnvapenrobotar från Turkiet och Italien. Efteråt fick de två länderna en direktlinje för krislägen. Källorna skiljer sig om när krisen började: Wikipedia anger 16–28 oktober och Wikidata 14–28 oktober.",
+        "en": "In October 1962 the United States and the Soviet Union were set against each other after the Soviet Union had placed nuclear missiles on Cuba. The crisis was resolved diplomatically: the Soviet Union removed the missiles under UN supervision, and the United States promised not to invade Cuba and quietly removed its own nuclear missiles from Turkey and Italy. Afterwards the two countries got a direct hotline for crises. The sources differ on when the crisis began: Wikipedia gives 16–28 October and Wikidata 14–28 October.",
+        "de": "Im Oktober 1962 standen sich die USA und die Sowjetunion gegenüber, nachdem die Sowjetunion Atomraketen auf Kuba stationiert hatte. Die Krise wurde diplomatisch gelöst: Die Sowjetunion zog die Raketen unter UN-Kontrolle ab, und die USA versprachen, Kuba nicht zu überfallen, und zogen stillschweigend ihre eigenen Atomraketen aus der Türkei und aus Italien ab. Danach richteten die beiden Länder eine direkte Verbindung für Krisenfälle ein. Die Quellen unterscheiden sich darin, wann die Krise begann: Wikipedia nennt den 16. bis 28. Oktober, Wikidata den 14. bis 28. Oktober.",
+        "es": "En octubre de 1962 Estados Unidos y la Unión Soviética se enfrentaron después de que la Unión Soviética instalara misiles nucleares en Cuba. La crisis se resolvió por vía diplomática: la Unión Soviética retiró los misiles bajo control de la ONU, y Estados Unidos prometió no invadir Cuba y retiró discretamente sus propios misiles nucleares de Turquía e Italia. Después, los dos países establecieron una línea directa para situaciones de crisis. Las fuentes difieren sobre cuándo comenzó la crisis: Wikipedia indica del 16 al 28 de octubre y Wikidata del 14 al 28 de octubre.",
+        "fr": "En octobre 1962, les États-Unis et l’Union soviétique s’affrontèrent après que l’Union soviétique eut installé des missiles nucléaires à Cuba. La crise fut résolue par la voie diplomatique : l’Union soviétique retira les missiles sous contrôle de l’ONU, et les États-Unis promirent de ne pas envahir Cuba et retirèrent discrètement leurs propres missiles nucléaires de Turquie et d’Italie. Ensuite, les deux pays se dotèrent d’une ligne directe pour les situations de crise. Les sources divergent sur le début de la crise : Wikipédia indique du 16 au 28 octobre et Wikidata du 14 au 28 octobre."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "kubakrisen",
+      "sources": [
+        "wp-cuban-missile-crisis"
+      ]
+    },
+    {
+      "id": "berlinmurens-fall",
+      "at": 1989,
+      "camera": {
+        "lat": 52.5186,
+        "lon": 13.4044,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Berlin 1989: muren öppnas",
+        "en": "Berlin 1989: the wall opens",
+        "de": "Berlin 1989: Die Mauer öffnet sich",
+        "es": "Berlín 1989: se abre el muro",
+        "fr": "Berlin 1989 : le mur s’ouvre"
+      },
+      "chapter": {
+        "sv": "Muren faller",
+        "en": "The wall falls",
+        "de": "Die Mauer fällt",
+        "es": "El muro cae",
+        "fr": "Le mur tombe"
+      },
+      "question": {
+        "sv": "Beskedet kom för tidigt. Vad kan det betyda för berättelsen?",
+        "en": "The announcement came too early. What can that mean for the story?",
+        "de": "Die Mitteilung kam zu früh. Was kann das für die Erzählung bedeuten?",
+        "es": "El anuncio llegó demasiado pronto. ¿Qué puede significar eso para el relato?",
+        "fr": "L’annonce est venue trop tôt. Qu’est-ce que cela peut changer pour le récit ?"
+      },
+      "text": {
+        "sv": "Den 9 november 1989 meddelade Östtysklands ledning på en direktsänd presskonferens, som leddes av Günter Schabowski, att östtyskarna fick resa fritt. Beskedet kom för tidigt, och samma natt öppnades Berlinmuren, som Östtyskland hade börjat bygga den 13 augusti 1961. Den 3 oktober 1990 återförenades Tyskland.",
+        "en": "On 9 November 1989 the East German leadership announced at a live press conference, led by Günter Schabowski, that East Germans were free to travel. The announcement came too early, and that same night the Berlin Wall was opened; East Germany had begun building it on 13 August 1961. Germany was reunified on 3 October 1990.",
+        "de": "Am 9. November 1989 teilte die DDR-Führung auf einer live übertragenen Pressekonferenz unter Leitung von Günter Schabowski mit, dass DDR-Bürger frei reisen dürften. Die Mitteilung kam zu früh, und noch in derselben Nacht wurde die Berliner Mauer geöffnet, mit deren Bau die DDR am 13. August 1961 begonnen hatte. Am 3. Oktober 1990 wurde Deutschland wiedervereinigt.",
+        "es": "El 9 de noviembre de 1989 la dirección de Alemania Oriental anunció en una rueda de prensa en directo, dirigida por Günter Schabowski, que los alemanes orientales podían viajar libremente. El anuncio llegó demasiado pronto y esa misma noche se abrió el Muro de Berlín, que Alemania Oriental había empezado a construir el 13 de agosto de 1961. El 3 de octubre de 1990 Alemania se reunificó.",
+        "fr": "Le 9 novembre 1989, la direction est-allemande annonça lors d’une conférence de presse retransmise en direct, menée par Günter Schabowski, que les Allemands de l’Est pouvaient voyager librement. L’annonce vint trop tôt, et dans la nuit même le mur de Berlin fut ouvert, alors que l’Allemagne de l’Est avait commencé à le construire le 13 août 1961. Le 3 octobre 1990, l’Allemagne fut réunifiée."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "berlinmurens-fall",
+      "sources": [
+        "wp-fall-of-the-berlin-wall"
+      ]
+    }
+  ]
+}

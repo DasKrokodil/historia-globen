@@ -114,6 +114,28 @@ test('lektionernas förväntade svar och ordförklaringar har alla språk som fr
   }
 });
 
+test('"För gymnasiet" i lärarfältet kontrolleras och har alla språk (#3544)', () => {
+  const lesson = (over = {}) => ({
+    grades: '7-9', minutes: 30, curriculum: [{ text: { sv: 'Kopplad till Lgr22.' }, sources: ['s1'] }],
+    teacher: { sv: 'Instruktion.' }, exitTicket: { sv: 'Fråga.' }, ...over,
+  });
+  assert.deepEqual(tourProblems(tour({ lesson: lesson({ gymnasium: { text: { sv: 'Fråga.' }, sources: ['s1'] } }) }), known), []);
+  assert.match(tourProblems(tour({ lesson: lesson({ gymnasium: 'x' }) }), known).join(), /ska vara ett objekt/);
+  assert.match(tourProblems(tour({ lesson: lesson({ gymnasium: { text: { en: 'x' }, sources: ['s1'] } }) }), known).join(), /saknar text/);
+  assert.match(tourProblems(tour({ lesson: lesson({ gymnasium: { text: { sv: 'x' }, sources: [] } }) }), known).join(), /saknar källor/);
+  assert.match(tourProblems(tour({ lesson: lesson({ gymnasium: { text: { sv: 'x' }, sources: ['okand'] } }) }), known).join(), /källan okand finns inte/);
+  const sources = new Set(read('data/sources.json').sources.map(x => x.id));
+  let n = 0;
+  for (const id of read('data/turer/index.json').tours) {
+    const g = read(`data/turer/${id}.json`).lesson?.gymnasium;
+    if (!g) continue;
+    n += 1;
+    assert.deepEqual(Object.keys(g.text).sort(), ['de', 'en', 'es', 'fr', 'sv'], `${id}: "För gymnasiet" saknar ett språk`);
+    for (const src of g.sources) assert.ok(sources.has(src), `${id}: källan ${src} finns inte i sources.json`);
+  }
+  assert.ok(n >= 3, `bara ${n} lektioner har "För gymnasiet"`);
+});
+
 test('Källdetektivens händelser har en anteckning om källorna (note.kind, #742)', () => {
   const byId = new Map(read('data/events.json').events.map(e => [e.id, e]));
   for (const id of read('data/turer/index.json').tours) {
