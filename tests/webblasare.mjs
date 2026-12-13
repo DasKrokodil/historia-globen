@@ -11418,16 +11418,25 @@ async function run(browser, vp) {
       await rp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, reducedMin, { timeout: T.step });
       await rp.evaluate(() => {
         window.__placeYearChanges = 0;
+        window.__placeYearLog = [];
+        const trackEl = document.querySelector('#track');
+        let last = trackEl.getAttribute('aria-valuenow');
         new MutationObserver(records => {
-          window.__placeYearChanges += records.filter(record => record.attributeName === 'aria-valuenow').length;
-        }).observe(document.querySelector('#track'), { attributes: true, attributeFilter: ['aria-valuenow'] });
+          // Varje skrivning av aria-valuenow ger en post, också när reglaget ritas om med samma år: bara ett annat år är en årsändring
+          for (const record of records.filter(r => r.attributeName === 'aria-valuenow')) {
+            const now = trackEl.getAttribute('aria-valuenow');
+            window.__placeYearLog.push(`${last}→${now}@${Math.round(performance.now())}`);
+            if (now !== last) window.__placeYearChanges += 1;
+            last = now;
+          }
+        }).observe(trackEl, { attributes: true, attributeFilter: ['aria-valuenow'] });
       });
       await rp.locator('#focus-action').click();
       await rp.waitForFunction(() => /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step });
       const reducedTitle = await nextPauseTitle(rp);
       await rp.waitForFunction(title => document.getElementById('pause-text').textContent.includes(title), reducedTitle, { timeout: 3500 });
       const yearChanges = await rp.evaluate(() => window.__placeYearChanges);
-      if (yearChanges > 1) throw new Error(`reducerad rörelse gav ${yearChanges} mellanliggande årsändringar`);
+      if (yearChanges > 1) throw new Error(`reducerad rörelse gav ${yearChanges} mellanliggande årsändringar: ${(await rp.evaluate(() => window.__placeYearLog)).join(', ')}`);
       if (errs.length || rerrs.length) throw new Error(`fel i konsolen: ${[...errs, ...rerrs].join(' | ')}`);
       return `Öland ${counts.oland}, Gotland ${counts.gotland}, Sverige ${counts.sverige} händelser; tangentbord och gles uppspelning fungerar (${autoMs} ms); reducerad rörelse: ${yearChanges} årsändring`;
     } finally {
