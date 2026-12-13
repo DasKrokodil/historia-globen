@@ -58,6 +58,11 @@
 <div class="app" id="app">
   <canvas id="globe-canvas" class="globe-canvas" tabindex="0" role="region" aria-roledescription="interaktiv jordglob" data-i18n-aria-roledescription="globe.role" aria-label="Snurrbar jordglob. Dra för att snurra, scrolla eller nyp för att zooma. Med tangentbord: piltangenter snurrar, plus och minus zoomar, Escape går till årskontrollen. Enter följer platsen i mitten av vyn, om den har ett kort. Händelserna finns också i listan Samtidigt i världen." data-i18n-aria-label="globe.label"></canvas>
   <div id="labels" class="labels"></div>
+  <!-- Jämför två tider (#3485): skiljelinjen med mässingsknoppen. Knoppen är en riktig range (js/ui/comparebar.js); linjen följer den -->
+  <div id="compare-divider" class="compare-divider" hidden>
+    <span id="compare-line" class="compare-line" aria-hidden="true"></span>
+    <input id="compare-split" class="compare-split" type="range" min="5" max="95" step="1" value="50" aria-label="Skiljelinje mellan de två tiderna" data-i18n-aria-label="compare.splitLabel">
+  </div>
   <!-- Regionvyn på globen (#1644): markörerna och ortnamnen ovanpå klotet när det har flugit in till en stor plats, och rutan med
        vägen ut; texterna skrivs av js/controllers/region.js -->
   <div id="globe-region" class="globe-region" hidden>
@@ -128,8 +133,16 @@
     <h1 class="brand">Historia-globen</h1>
     <div class="year-readout">
       <button id="year-jump" class="year-jump" type="button" aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title">
+        <span class="year-side" hidden data-i18n="compare.before">Före</span>
         <span id="year-big" class="year-big">1325</span>
         <span id="year-era" class="year-era"></span>
+        <svg class="year-pen" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M11.2 2.3l2.5 2.5-8 8L2.5 13.5l.7-3.2z M9.8 3.7l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </button>
+      <!-- Jämför två tider (#3485): det andra årtalet ("efter") och sidorna. Dolt tills jämförelsen börjar (js/ui/comparebar.js); öppnar samma Hoppa till år-ruta -->
+      <button id="year-jump-2" class="year-jump year-jump-2" type="button" hidden aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title">
+        <span class="year-side" hidden data-i18n="compare.after">Efter</span>
+        <span id="year-big-2" class="year-big"></span>
+        <span id="year-era-2" class="year-era"></span>
         <svg class="year-pen" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M11.2 2.3l2.5 2.5-8 8L2.5 13.5l.7-3.2z M9.8 3.7l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
       </button>
     </div>
@@ -199,6 +212,8 @@
         <button id="btn-focus" class="chip-btn" type="button" aria-expanded="false" aria-controls="focus-menu" data-i18n="top.focus">Sök och följ</button>
         <button id="btn-tour" class="chip-btn" type="button" aria-expanded="false" aria-controls="tour-menu" hidden data-i18n="top.tours">Turer</button>
         <button id="btn-layers" class="chip-btn" type="button" aria-expanded="false" aria-controls="layer-menu" data-i18n="top.layers">Lager</button>
+        <!-- Jämför två tider (#3485): bara på dator (döljs i smal skärm, css); js/ui/comparebar.js hämtas vid första trycket -->
+        <button id="btn-compare" class="chip-btn btn-compare" type="button" aria-pressed="false" title="Se två år på samma glob med ett reglage mellan" data-i18n-title="top.compareTitle" data-i18n="top.compare">Jämför</button>
       </div>
       <!-- Mer (#651): Källor, Hjälp och Dela (Språk står i översta raden sedan #1167). I datorn en liten meny bakom knappen Mer, i mobilen en rad
            längst ner i menyn (js/ui/viewmenu.js, ExtraMenu). -->
@@ -738,6 +753,13 @@
       <button class="step" type="button" data-step="100" aria-label="100 år framåt" data-i18n-aria-label="play.fwd100">+100</button>
       <button id="btn-speed" class="step speed" type="button" title="Uppspelningshastighet: 25 år/s">25 år/s</button>
       <span id="next-pause" class="next-pause" hidden></span>
+    </div>
+    <!-- Jämför två tider (#3485): raden för den andra tiden ("efter"). Huvudtiden ("före") styrs av tidsreglaget nedan; raden är dold utanför jämförelsen -->
+    <div id="compare-bar" class="compare-bar" role="group" aria-labelledby="compare-bar-title" hidden>
+      <span id="compare-bar-title" class="compare-title" data-i18n="compare.title">Jämför två tider</span>
+      <label class="compare-label" for="compare-track"><span data-i18n="compare.after">Efter</span> <output id="compare-year-out" class="compare-year-out"></output></label>
+      <input id="compare-track" class="compare-track" type="range" min="0" max="1000" step="1" value="0" aria-label="Efter: år" data-i18n-aria-label="compare.trackLabel">
+      <button id="compare-exit" class="chip-btn compare-exit" type="button" data-i18n="compare.exit">Lämna jämförelsen</button>
     </div>
     <!-- Växlaren mellan tidsreglagen (#1959): "Före 3000 f.Kr." och "3000 f.Kr.–i dag". Knapparna skrivs av js/ui/level-switch.js; raden står före reglaget i tabbordningen och döljs i tur, lektion och Fokus (css) -->
     <div id="scale-switch" class="level-switch scale-switch" role="group" aria-label="Tidsreglage" data-i18n-aria-label="time.switchLabel"></div>

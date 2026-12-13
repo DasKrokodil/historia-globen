@@ -141,9 +141,11 @@ async function start() {
   let glyphRaf = 0;
   const env = {
     globe, data, labelsEl: $('labels'), registry,
-    refresh: () => app.refresh(),
+    // Lagren anropar de här när något har laddats (riken, gränser, vägar, symboler, bilder): jämförelsens andra bild, som annars bara ritas om när
+    // ett val ändras (paintKey i js/compare-rules.js), ritas då om också (#3485)
+    refresh: () => { app.compare?.invalidate(); app.refresh(); },
     // En symbol som laddas klart ritas in på lagerbilden (en omritning per bildruta räcker)
-    refreshSoon: () => { cancelAnimationFrame(glyphRaf); glyphRaf = requestAnimationFrame(() => app.refresh()); },
+    refreshSoon: () => { app.compare?.invalidate(); cancelAnimationFrame(glyphRaf); glyphRaf = requestAnimationFrame(() => app.refresh()); },
     showReligionFacts: id => app.showReligionFacts(id),
     showEmpireFacts: (...args) => app.showEmpireFacts(...args),
   };
@@ -217,10 +219,11 @@ async function start() {
   ff.setSurpriseRange(() => timeline.focus);
   const yearJump = setupYearJump(timeline, {
     button: $('year-jump'), pop: $('jump-pop'), input: $('jump-input'), msg: $('jump-msg'), epochs: $('jump-epochs'),
-    events: data.events, onJump: () => { app.range?.close(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755)
+    events: data.events, onJump: (y, tl) => { if (tl !== timeline) return; app.range?.close(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755); bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
     onSelect: id => app.select(id, false), // raderna i datumresultatet (#590); året är redan rätt
     onOpen: () => app.surfaces.opened('jump'), // årshoppet och intervallformuläret stänger varandra (#1141)
   });
+  app.yearJump = yearJump; // jämförelsens andra årtal öppnar samma ruta (attach, #3485)
   app.surfaces.register('jump', 'popover', () => yearJump.close(), { isOpen: () => !$('jump-pop').hidden, opener: $('year-jump') });
 
 
@@ -409,12 +412,15 @@ async function start() {
   Object.assign(app, { render, refresh: render.refresh, syncNameScale: render.syncNameScale, storyFor: render.storyFor });
   // Flödesmotorn (#399): bara i provläget ?flodesprov=1, annars null och ingenting skapas (js/controllers/flow.js, docs/flodesmotor.md)
   app.flow = createFlow(app);
-  // Jämför två tider, steg 1 (#3484): bara med ?jamfor=<år> på dator, annars null och ingenting skapas (js/controllers/compare.js).
-  // Koden hämtas bara när parametern finns, så att startsträckan för besökare är oförändrad
+  // Jämför två tider (#248, steg 1 #3484, steg 3 #3485): knappen Jämför och provparametern ?jamfor=<år>. Gränssnittet och styrningen hämtas först vid
+  // första trycket (eller med parametern), så att startsträckan för besökare är oförändrad; innan dess är app.compare null och render.js ritar inget extra
   app.compare = null;
+  let compareBar = null;
+  const loadCompare = () => (compareBar ??= import('./ui/comparebar.js').then(m => { const bar = m.createCompareBar(app); app.compare = bar.compare; return bar; })
+    .catch(err => { compareBar = null; console.error('Jämförelsen kunde inte laddas', err); return null; }));
+  $('btn-compare').addEventListener('click', async () => (await loadCompare())?.toggle());
   if (/[?&]jamfor=/.test(location.search)) {
-    import('./controllers/compare.js').then(m => { app.compare = m.createCompare(app); if (app.compare) app.refresh(); })
-      .catch(err => console.error('Jämförelsen kunde inte laddas', err));
+    Promise.all([loadCompare(), import('./controllers/compare.js')]).then(([bar, m]) => { const y = m.compareYear(); if (bar && y !== null) bar.begin({ year: y }); });
   }
   const jumpBack = createJumpBack(app);
   app.jumpBack = jumpBack; // ett tema som börjar vid sin första händelse erbjuder vägen tillbaka (#3467, js/controllers/focus.js)
@@ -745,7 +751,7 @@ async function start() {
   panel.onYear = year => { timeline.year = year; };
 
   // Rikenas namn ritas med IM Fell English, rita om när typsnittet har laddats
-  document.fonts?.ready.then(() => app.refresh());
+  document.fonts?.ready.then(() => { app.compare?.invalidate(); app.refresh(); }); // typsnitten ändrar textmåtten på lagerbilderna
 
   // Menyerna uppe till höger och sidopanelen: en öppnad yta stänger sin grupp (js/surfaces.js, #894)
   const { surfaces } = app;

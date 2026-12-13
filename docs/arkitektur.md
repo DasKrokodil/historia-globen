@@ -340,17 +340,18 @@ En tur i adressen (`t`, eller den äldre formen `?tur=<id>`) går före resten a
 
 ## Lägen och övergångar (#893)
 
-Besökaren är alltid i **Utforska**, och ovanpå det i noll eller flera lägen: **Fokus**, **Tur**, **Lektion**, **Jakt** och **Intervall** (tidsintervallet, #755). Lägena står i `state.modes` i `js/state.js` som `[{ mode, snapshot }]`, i den ordning de började, och ändras bara med `store.enter(läge, ögonblicksbild)` och `store.leave([...lägen], takenBy)`. Ögonblicksbilden (`app.modeSnapshot()` i `js/main.js`) har år, lager, fokus, kamera och kategorier från före läget. Beslut: [docs/beslut/2026-11-08-lagen.md](beslut/2026-11-08-lagen.md).
+Besökaren är alltid i **Utforska**, och ovanpå det i noll eller flera lägen: **Fokus**, **Tur**, **Lektion**, **Jakt**, **Intervall** (tidsintervallet, #755) och **Jämför** (två tider på samma glob, #3485). Lägena står i `state.modes` i `js/state.js` som `[{ mode, snapshot }]`, i den ordning de började, och ändras bara med `store.enter(läge, ögonblicksbild)` och `store.leave([...lägen], takenBy)`. Ögonblicksbilden (`app.modeSnapshot()` i `js/main.js`) har år, lager, fokus, kamera och kategorier från före läget. Beslut: [docs/beslut/2026-11-08-lagen.md](beslut/2026-11-08-lagen.md).
 
 **Uteslutningstabellen** (`MODE_RULES` i `js/state.js`, prövas i `tests/state.test.mjs`). Raden är läget som börjar, kolumnen läget som redan pågår:
 
-| Börjar ↓ / pågår → | Fokus | Tur | Lektion | Jakt | Intervall |
-|---|---|---|---|---|---|
-| **Fokus** | – | avslutar | stoppas | samtidigt | avslutar |
-| **Tur** | avslutar | – | samtidigt | samtidigt | avslutar |
-| **Lektion** | avslutar | samtidigt | – | villkor¹ | avslutar |
-| **Jakt** | samtidigt | samtidigt | villkor² | – | avslutar |
-| **Intervall** | avslutar | stoppas | stoppas | stoppas | – |
+| Börjar ↓ / pågår → | Fokus | Tur | Lektion | Jakt | Intervall | Jämför |
+|---|---|---|---|---|---|---|
+| **Fokus** | – | avslutar | stoppas | samtidigt | avslutar | avslutar |
+| **Tur** | avslutar | – | samtidigt | samtidigt | avslutar | avslutar |
+| **Lektion** | avslutar | samtidigt | – | villkor¹ | avslutar | avslutar |
+| **Jakt** | samtidigt | samtidigt | villkor² | – | avslutar | avslutar |
+| **Intervall** | avslutar | stoppas | stoppas | stoppas | – | avslutar |
+| **Jämför** | avslutar | stoppas | stoppas | stoppas | avslutar | – |
 
 *avslutar*: det andra läget slutar först, genom den funktion som är anmäld med `store.onExit` (main.js). *stoppas*: läget börjar inte (`store.canEnter` ger `false`). *samtidigt*: båda pågår. ¹ En jakt som inte hör till lektionen avslutas: ett uppdrag för en annan lektion, eller ett uppdrag utan lektion vars år ligger utanför lektionens låsta år (`fitsLesson` i `js/uppdrag-rules.js`, anropas i `js/ui/lesson.js`, #1340). ² I en lektion börjar bara lektionens eget uppdrag (fältet `lesson` i `data/uppdrag.json`) eller ett uppdrag utan lektion inom lektionens år (`js/ui/uppdrag.js`). Lektionen börjar alltid före eller under sin tur och slutar med den. Uppspelning och dragning i tidslinjen är inga lägen, men de stänger intervallet och går tillbaka till ett år (se Tidsintervallet nedan).
 
@@ -363,6 +364,7 @@ Besökaren är alltid i **Utforska**, och ovanpå det i noll eller flera lägen:
 | Lektion | lager, kamera, vyns urval (`tag`) (aldrig fokus, eftersom fokus flyttar året och utgången behåller lektionens år, #881) | lager, fokus, kamera |
 | Jakt | inget | inget |
 | Intervall | inget | fokus |
+| Jämför | inget (huvudtidens år står kvar, den andra tiden är bara en bild) | fokus |
 
 **Temat återställer sin komposition (#3467, [beslut 2026-12-12](beslut/2026-12-12-tema-forvarning-och-aterstallning.md)).** Ett tema är fortfarande fokus och inget eget läge, men raden Fokus har fältet `restoreFor: { theme: ['layers', 'camera', 'tag'] }`: fokustypen följer med när läget börjar (`store.enter('fokus', bild, { kind: type })`, posten `{ mode, snapshot, kind }`), och `restoreFields(post)` i `js/state.js` väljer `restoreFor[kind]` före `restore`. Övriga fokustyper har `restore: []` som förut. `enter` tar emot bilden som en funktion, som anropas när lägena som Fokus avslutar har slutat, så att bilden inte får med en turs lager. `endFocus` (`js/controllers/focus.js`, `restoreAfter`) sätter tillbaka lagren, urvalet och kameran som `TourPlayer.end`. Det ersätter "lagren står kvar efteråt" (#398). Prövas i `tests/state.test.mjs` och webbläsarkontrollen "temat flyttar året med förvarning och Tillbaka, Lager medan du följer, avslut återställer lager och kamera (#3467)".
 

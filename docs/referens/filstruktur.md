@@ -15,7 +15,8 @@ js/main.js            startar allt och kopplar ihop delarna
 js/controllers/       main.js uppdelad i val, fokus, faktarutor, omritning, uppspelning, berättelse, etiketter (#402), adressen (#501), tidsintervallet (range.js, #755), raden om en trasig länk (link-notice.js, #1324), återgång efter hopp (jump-back.js, #997), Börja om under Mer (restart.js, #3415), tryck på platsens kontur (places.js, #1161), fokus när faktarutan stängs (detail-focus.js, #1436) och presentationsläget (presentation.js, #488, #1315)
 js/controllers/region.js regionvyn i Platt vy: knappen "Visa i regionvy", ramen, rutan, markörerna och listan som hör ihop, Escape och vägen ut (#1641, #1642)
 js/controllers/flow.js   flödesmotorn: flödesbilden på klotet och i Platt vy och flödets klocka; bara i provläget ?flodesprov=1 (#399, docs/flodesmotor.md)
-js/controllers/compare.js jämför två tider, steg 1: den andra lagerbilden och ritningen av den andra tiden; bara i provläget ?jamfor=<år> på dator (#3484, docs/beslut/2026-12-12-jamfor-tva-tider-ritvag.md)
+js/controllers/compare.js jämför två tider (#248): läget Jämför (MODE_RULES), den andra lagerbilden, skiljelinjen och ritningen av den andra tiden, som bara ritas om när något i den ändrats; på dator (#3484, #3485, docs/beslut/2026-12-12-jamfor-tva-tider-ritvag.md, docs/beslut/2026-12-13-jamfor-tva-tider-reglaget.md)
+js/compare-rules.js    jämförelsens rena regler utan DOM: det andra årtalets reglage, skiljelinjens plats, startparet och nyckeln som avgör om den andra bilden ska ritas om (#3485)
 js/controllers/ground.js kartbotten i platsens karta: ger raderna med kind "grund" i data/bildlager.json platsens ruta, släpper bilden när vyn stängs och visar märkningen med källa och licens (#2702)
 js/controllers/linjer.js vald linje, linjens namn vid dess mitt, knappen Visa linjen på kartan i händelsens kort och kameran mot linjens mitt i smal skärm; klick och hovring räknas i skärmpixlar (#3463, del av #3460)
 js/model.js           språk, kategorier, granskningsstatus, tidsformat, laddning
@@ -71,6 +72,7 @@ js/ui/sheet.js        faktarutan som ark nedifrån i mobilen (litet, halvt, helt
 js/ui/viewmenu.js     mobilmenyn Meny (Lager, Fokus, Turer, Platt vy, Kom igång, Källor, Hjälp, #530)
 js/ui/zoomlevels.js   vad som syns på vilken zoomnivå: tre nivåer och tröskelvärden (#358)
 js/ui/areacurve.js    rikets yta över tid som SVG-kurva i faktarutan (#77)
+js/ui/comparebar.js    jämförelsens gränssnitt: knappen Jämför, det andra årtalet, raden Efter med eget tidsreglage och skiljelinjens mässingsknopp; hämtas först vid första tryck (#3485)
 js/ui/citation.js     kopierbara hänvisningar till händelsens registrerade källor (#844)
 js/ui/citat.js        kortet Dagens citat under Mer (#2617)
 js/citat-rules.js     urvalet av dagens citat efter datum, spritt över världsdelar och tider (#2617)

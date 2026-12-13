@@ -251,7 +251,7 @@ export class Globe {
    * (bredden följer _setTextureSize) och laddas upp med mipmaps som den, eftersom den byts bara när lagren ritas om (inte varje
    * bildruta som flödesbilden). Den andra tiden ritas på en egen sfär strax ovanför lagerbilden; ett klippplan genom klotets mitt
    * (jämförelsens provlösning, tills reglaget kommer i steg 3, #3485) visar lagerbilden på vänster halva och den andra bilden på
-   * höger. Det skarpa utsnittet är av så länge jämförelsen är på: det har bara ett år (beslutet 2026-12-12). Bara på dator:
+   * höger (reglaget flyttar linjen: setCompareSplit). Det skarpa utsnittet är av så länge jämförelsen är på: det har bara ett år (beslutet 2026-12-12). Bara på dator:
    * den som anropar står för att mobil inte slås på (+78 MB på dator, +22 MB med mobilens bild, docs/granskningar/2026-12-12-...).
    */
   enableCompare() {
@@ -262,9 +262,12 @@ export class Globe {
     this.compareTex = new THREE.CanvasTexture(this.compareCanvas);
     this.compareTex.colorSpace = THREE.SRGBColorSpace;
     this.compareTex.anisotropy = this.overlayTex.anisotropy;
-    // Klippplanen ligger i världen och klotets vridning rör bara bilderna: skiljelinjen står still mitt på skärmen medan klotet snurrar
-    this._cmpPlaneA = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0); // behåller x ≤ 0: lagerbilden, första tiden
-    this._cmpPlaneB = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);  // behåller x ≥ 0: den andra bilden
+    // Klippplanen ligger i världen och klotets vridning rör bara bilderna: skiljelinjen står still på skärmen medan klotet snurrar.
+    // Planen går genom kameran och en lodrät linje på skärmen (_updateCompareClip), så att skiljelinjen blir en rak, lodrät linje i alla
+    // kameralägen, också med förskjutning och zoom (#3485). A behåller vänster sida (lagerbilden, första tiden), B höger (den andra).
+    this._cmpSplit = 0.5; // var linjen står, som andel av canvasens bredd (reglaget i steg 3, #3485)
+    this._cmpPlaneA = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+    this._cmpPlaneB = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
     this.compareMesh = new THREE.Mesh(
       new THREE.SphereGeometry(R * 1.0025, 128, 64),
       new THREE.MeshBasicMaterial({ map: this.compareTex, transparent: true, depthWrite: false, clippingPlanes: [this._cmpPlaneB] }),
@@ -275,8 +278,33 @@ export class Globe {
     this.overlayMesh.material.clippingPlanes = [this._cmpPlaneA];
     this.overlayMesh.material.needsUpdate = true;
     this.detail?.reset(); // ett skarpt utsnitt som redan syns döljs (detailAllowed är nu falskt)
+    this._updateCompareClip();
     this.invalidate();
     return this.compareCanvas;
+  }
+
+  /**
+   * Flyttar skiljelinjen mellan de två tiderna (reglaget i jämförelsen, #3485): fraction är andelen av canvasens bredd, 0 till 1, och
+   * hålls inom ett litet intervall från kanterna så att båda tiderna alltid syns en bit. Ger värdet som gäller.
+   */
+  setCompareSplit(fraction) {
+    this._cmpSplit = Math.min(0.97, Math.max(0.03, Number(fraction) || 0.5));
+    if (this.compareCanvas) { this._updateCompareClip(); this.invalidate(); }
+    return this._cmpSplit;
+  }
+  get compareSplit() { return this._cmpSplit ?? 0.5; }
+
+  /** Klippplanen ur kameran och skiljelinjens plats: ett plan genom kamerans läge och linjens båda ändar på skärmen, vänd så att höger är plus. */
+  _updateCompareClip() {
+    if (!this.compareCanvas) return;
+    const cam = this.camera, x = this._cmpSplit * 2 - 1;
+    cam.updateMatrixWorld();
+    const top = new THREE.Vector3(x, 1, 0.5).unproject(cam), bottom = new THREE.Vector3(x, -1, 0.5).unproject(cam);
+    const camPos = new THREE.Vector3().setFromMatrixPosition(cam.matrixWorld);
+    const plane = new THREE.Plane().setFromCoplanarPoints(camPos, top, bottom);
+    if (plane.distanceToPoint(new THREE.Vector3(Math.min(1, x + 0.1), 0, 0.5).unproject(cam)) < 0) plane.negate(); // höger om linjen ska vara plus
+    this._cmpPlaneB.copy(plane);
+    this._cmpPlaneA.copy(plane).negate();
   }
 
   /** Den andra lagerbildens rityta, tömd. */
@@ -864,6 +892,7 @@ export class Globe {
     } else if (this._statusDue) this._needsRender = true; // en bild till när rörelsen har stannat, så att statusen blir den sista
     this.group.updateMatrixWorld();
     for (const { cb } of this.frameCallbacks) cb(t);
+    if (this.compareCanvas) this._updateCompareClip(); // kameran kan ha flyttats (zoom, förskjutning): skiljelinjen står kvar på skärmen
     this.renderer.render(this.scene, this.camera);
   }
 }
