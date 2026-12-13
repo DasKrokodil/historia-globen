@@ -5412,7 +5412,10 @@ async function run(browser, vp) {
           return r.reverse();
         };
         const info = (sel, what) => { const el = typeof sel === 'string' ? document.querySelector(sel) : sel; if (!el) return { what, saknas: true }; const s = cs(el), r = el.getBoundingClientRect();
-          return { what, color: s.color, bg: lager(el), border: s.borderTopColor, borderStyle: s.borderTopStyle, size: parseFloat(s.fontSize), w: r.width, h: r.height, opacity: parseFloat(s.opacity) }; };
+          // Kryssen på mobil (stängregeln, #3495) har en genomskinlig kant på 7 px (som ger 44 px yta) och ringen som inre skugga: det som syns är då skuggans färg
+          let border = s.borderTopColor;
+          if (/^(?:rgba\(.*,\s*0\)|transparent)$/.test(border)) border = s.boxShadow.match(/rgba?\([^)]*\)|color\([^)]*\)/)?.[0] ?? border;
+          return { what, color: s.color, bg: lager(el), border, borderStyle: s.borderTopStyle, size: parseFloat(s.fontSize), w: r.width, h: r.height, opacity: parseFloat(s.opacity) }; };
         const panel = document.getElementById('panel'), ps = cs(panel);
         const ff = document.getElementById('funfact'), fs2 = ff ? cs(ff) : null;
         const tab = document.querySelector('#panel .panel-tab[aria-selected="true"]'), tab2 = document.querySelector('#panel .panel-tab[aria-selected="false"]');
@@ -10138,6 +10141,11 @@ async function run(browser, vp) {
         }
         const flatBefore = await p.getAttribute('#flat-view', 'data-view');
         if (origin === 'flat' && !flatBefore) throw new Error(`${id}: Platt kartas kamera (data-view) fanns inte efter ${T.step} ms, så utgångsläget kan inte jämföras`);
+        // Menyn Mer är ett stängregistrets kort-stängare (#3522): att öppna den stänger platskortet. Då öppnas kortet igen med Om platsen i fokusraden
+        if (await p.locator('#detail [data-selection-action]').isHidden()) {
+          await p.click('#focus-facts');
+          await p.waitForSelector('#detail [data-selection-action]', { state: 'visible', timeout: T.step });
+        }
         await p.click('#detail [data-selection-action]');
         if (id === 'gronland') await globeRegionSettled(p, id);
         else await p.waitForFunction(x => document.getElementById('flat-view').dataset.region === x, id, { timeout: T.step });
