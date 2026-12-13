@@ -899,6 +899,858 @@
         "fr": "Les textes maori et anglais diffèrent ; la plupart des chefs ont signé le texte maori. La traduction est celle d’Historia-globen, et les mots clés restent en maori."
       },
       "review": "source-checked"
+    },
+    {
+      "id": "euklides-punkt",
+      "original": {
+        "lang": "grc",
+        "text": "Σημεῖόν ἐστιν, οὗ μέρος οὐθέν."
+      },
+      "translation": {
+        "sv": "En punkt är det som inte har någon del.",
+        "en": "A point is that which has no part.",
+        "de": "Ein Punkt ist das, was keinen Teil hat.",
+        "es": "Un punto es aquello que no tiene parte alguna.",
+        "fr": "Un point est ce qui n’a aucune partie."
+      },
+      "person": {
+        "sv": "Euklides",
+        "en": "Euclid",
+        "de": "Euklid",
+        "es": "Euclides",
+        "fr": "Euclide"
+      },
+      "work": {
+        "sv": "Elementen",
+        "en": "Elements",
+        "de": "Elemente",
+        "es": "Elementos",
+        "fr": "Éléments"
+      },
+      "year": -299,
+      "edtf": "-0299~",
+      "sources": [
+        {
+          "id": "citat-euklides-punkt",
+          "locator": "I, def. 1"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Euklides verk dateras ungefärligt. Meningen är den första definitionen i bok I.",
+        "en": "Euclid’s work is approximately dated. This is the first definition in Book I.",
+        "de": "Euklids Werk ist nur ungefähr datiert. Dies ist die erste Definition in Buch I.",
+        "es": "La fecha de la obra de Euclides es aproximada. Es la primera definición del libro I.",
+        "fr": "La date de l’œuvre d’Euclide est approximative. Il s’agit de la première définition du livre I."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "vergilius-minnet",
+      "original": {
+        "lang": "la",
+        "text": "forsan et haec olim meminisse iuvabit."
+      },
+      "translation": {
+        "sv": "Kanske blir det en dag en glädje att minnas också detta.",
+        "en": "Perhaps one day it will be a joy to remember these things too.",
+        "de": "Vielleicht wird es eines Tages Freude machen, sich auch daran zu erinnern.",
+        "es": "Tal vez algún día sea grato recordar también estas cosas.",
+        "fr": "Peut-être sera-t-il doux, un jour, de se rappeler aussi ces épreuves."
+      },
+      "person": {
+        "sv": "Vergilius",
+        "en": "Virgil",
+        "de": "Vergil",
+        "es": "Virgilio",
+        "fr": "Virgile"
+      },
+      "work": {
+        "sv": "Aeneiden",
+        "en": "Aeneid",
+        "de": "Aeneis",
+        "es": "Eneida",
+        "fr": "Énéide"
+      },
+      "year": -18,
+      "edtf": "-0028/-0018",
+      "event": "person-vergilius",
+      "sources": [
+        {
+          "id": "citat-vergilius-minnet",
+          "locator": "I.203"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "I första sången försöker Aeneas ingjuta mod i sina följeslagare. Årtalet anger slutet av diktens tillkomstperiod.",
+        "en": "In Book I Aeneas tries to encourage his companions. The year marks the end of the period when the poem was composed.",
+        "de": "Im ersten Buch versucht Aeneas, seinen Gefährten Mut zu machen. Das Jahr bezeichnet das Ende der Entstehungszeit des Gedichts.",
+        "es": "En el libro I, Eneas intenta dar ánimo a sus compañeros. El año señala el final del período de composición del poema.",
+        "fr": "Au livre I, Énée cherche à donner du courage à ses compagnons. L’année marque la fin de la période de composition du poème."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "sei-vardagningen",
+      "original": {
+        "lang": "ja",
+        "text": "春はあけぼの。"
+      },
+      "translation": {
+        "sv": "På våren är det gryningen.",
+        "en": "In spring, it is the dawn.",
+        "de": "Im Frühling ist es die Morgendämmerung.",
+        "es": "En primavera, el alba.",
+        "fr": "Au printemps, c’est l’aube."
+      },
+      "person": {
+        "sv": "Sei Shōnagon",
+        "en": "Sei Shōnagon",
+        "de": "Sei Shōnagon",
+        "es": "Sei Shōnagon",
+        "fr": "Sei Shōnagon"
+      },
+      "work": {
+        "sv": "Kuddboken",
+        "en": "The Pillow Book",
+        "de": "Das Kopfkissenbuch",
+        "es": "El libro de la almohada",
+        "fr": "Notes de chevet"
+      },
+      "year": 1000,
+      "edtf": "1000~",
+      "sources": [
+        {
+          "id": "citat-sei-vardagningen",
+          "locator": "第一段, 1"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Så börjar Kuddbokens första avsnitt om årstiderna. Årtalet är ungefärligt.",
+        "en": "The first section of The Pillow Book opens with the seasons. The year is approximate.",
+        "de": "So beginnt der erste Abschnitt des Kopfkissenbuchs über die Jahreszeiten. Das Jahr ist eine Annäherung.",
+        "es": "Así comienza el primer pasaje del Libro de la almohada sobre las estaciones. El año es aproximado.",
+        "fr": "Ainsi commence le premier passage des Notes de chevet, consacré aux saisons. L’année est approximative."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "dante-skogen",
+      "original": {
+        "lang": "it",
+        "text": "Nel mezzo del cammin di nostra vita\nmi ritrovai per una selva oscura,\nché la diritta via era smarrita."
+      },
+      "translation": {
+        "sv": "Mitt på vår levnadsväg befann jag mig i en mörk skog, för den raka vägen hade gått förlorad.",
+        "en": "Midway along the path of our life I found myself in a dark wood, for the straight way had been lost.",
+        "de": "Auf halbem Weg unseres Lebens fand ich mich in einem dunklen Wald, denn der gerade Weg war verloren.",
+        "es": "A mitad del camino de nuestra vida me encontré en un bosque oscuro, pues se había perdido el camino recto.",
+        "fr": "À mi-chemin de notre vie, je me retrouvai dans une forêt obscure, car la voie droite était perdue."
+      },
+      "person": {
+        "sv": "Dante Alighieri",
+        "en": "Dante Alighieri",
+        "de": "Dante Alighieri",
+        "es": "Dante Alighieri",
+        "fr": "Dante Alighieri"
+      },
+      "work": {
+        "sv": "Inferno",
+        "en": "Inferno",
+        "de": "Inferno",
+        "es": "Infierno",
+        "fr": "Enfer"
+      },
+      "year": 1314,
+      "event": "person-dante-alighieri",
+      "sources": [
+        {
+          "id": "citat-dante-skogen",
+          "locator": "I.1–3"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Detta är diktens tre första versrader. Hela Inferno var i omlopp senast 1314. Det exakta året för just dessa rader är okänt.",
+        "en": "These are the poem’s first three lines. The whole Inferno was in circulation by 1314. The year these lines were written is unknown.",
+        "de": "Dies sind die ersten drei Verse. Das gesamte Inferno war spätestens 1314 im Umlauf. Wann genau diese Verse entstanden, ist unbekannt.",
+        "es": "Son los tres primeros versos. El Infierno completo ya circulaba en 1314. Se desconoce el año exacto de composición de estos versos.",
+        "fr": "Ce sont les trois premiers vers. L’Enfer circulait en entier au plus tard en 1314. On ignore en quelle année ces vers ont été écrits."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "cavendish-egen-varld",
+      "original": {
+        "lang": "en",
+        "text": "since Fortune and the Fates would give me none, I have made One of my own."
+      },
+      "translation": {
+        "sv": "eftersom lyckan och ödet inte ville ge mig någon värld, har jag skapat mig en egen.",
+        "de": "da mir Glück und Schicksal keine Welt geben wollten, habe ich mir eine eigene geschaffen.",
+        "es": "como la Fortuna y las Parcas no quisieron darme un mundo, me he creado uno propio.",
+        "fr": "puisque la Fortune et les Parques ne voulaient me donner aucun monde, je m’en suis créé un."
+      },
+      "person": {
+        "sv": "Margaret Cavendish",
+        "en": "Margaret Cavendish",
+        "de": "Margaret Cavendish",
+        "es": "Margaret Cavendish",
+        "fr": "Margaret Cavendish"
+      },
+      "work": {
+        "sv": "The Description of a New World, Called the Blazing-World",
+        "en": "The Description of a New World, Called the Blazing-World",
+        "de": "The Description of a New World, Called the Blazing-World",
+        "es": "The Description of a New World, Called the Blazing-World",
+        "fr": "The Description of a New World, Called the Blazing-World"
+      },
+      "year": 1668,
+      "sources": [
+        {
+          "id": "citat-cavendish-egen-varld",
+          "locator": "To all Noble and Worthy Ladies, “since Fortune and the Fates”"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "I hälsningen till läsarna skriver Cavendish om världen hon har skapat i sin bok. Årtalet kommer från titelbladet i den citerade upplagan.",
+        "en": "In her address to readers, Cavendish writes about the world she created in her book. The year appears on the title page of the edition quoted.",
+        "de": "In ihrer Anrede an die Leserinnen schreibt Cavendish über die Welt, die sie in ihrem Buch erschaffen hat. Das Jahr steht auf dem Titelblatt der zitierten Ausgabe.",
+        "es": "Al dirigirse a sus lectoras, Cavendish escribe sobre el mundo que creó en su libro. El año figura en la portada de la edición citada.",
+        "fr": "Dans son adresse aux lectrices, Cavendish parle du monde qu’elle a créé dans son livre. L’année figure sur la page de titre de l’édition citée."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "wheatley-fantasin",
+      "original": {
+        "lang": "en",
+        "text": "Imagination! who can sing thy force?"
+      },
+      "translation": {
+        "sv": "Fantasi! Vem kan sjunga om din kraft?",
+        "de": "Fantasie! Wer kann deine Kraft besingen?",
+        "es": "¡Imaginación! ¿Quién puede cantar tu fuerza?",
+        "fr": "Imagination ! Qui peut chanter ta puissance ?"
+      },
+      "person": {
+        "sv": "Phillis Wheatley",
+        "en": "Phillis Wheatley",
+        "de": "Phillis Wheatley",
+        "es": "Phillis Wheatley",
+        "fr": "Phillis Wheatley"
+      },
+      "work": {
+        "sv": "On Imagination",
+        "en": "On Imagination",
+        "de": "On Imagination",
+        "es": "On Imagination",
+        "fr": "On Imagination"
+      },
+      "year": 1773,
+      "sources": [
+        {
+          "id": "citat-wheatley-fantasin",
+          "locator": "On IMAGINATION, “Imagination!”"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Wheatley ställer frågan direkt till fantasin i dikten On Imagination.",
+        "en": "In On Imagination, Wheatley puts this question directly to the imagination.",
+        "de": "In On Imagination richtet Wheatley die Frage unmittelbar an die Fantasie.",
+        "es": "En On Imagination, Wheatley dirige la pregunta a la propia imaginación.",
+        "fr": "Dans On Imagination, Wheatley pose la question à l’imagination elle-même."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "equiano-girigheten",
+      "original": {
+        "lang": "en",
+        "text": "Must every tender feeling be likewise sacrificed to your avarice?"
+      },
+      "translation": {
+        "sv": "Måste också varje öm känsla offras för er girighet?",
+        "de": "Muss auch jedes zärtliche Gefühl eurer Habgier geopfert werden?",
+        "es": "¿Ha de sacrificarse también todo sentimiento de ternura a su codicia?",
+        "fr": "Faut-il aussi sacrifier tout sentiment de tendresse à votre avidité ?"
+      },
+      "person": {
+        "sv": "Olaudah Equiano",
+        "en": "Olaudah Equiano",
+        "de": "Olaudah Equiano",
+        "es": "Olaudah Equiano",
+        "fr": "Olaudah Equiano"
+      },
+      "work": {
+        "sv": "The Interesting Narrative of the Life of Olaudah Equiano",
+        "en": "The Interesting Narrative of the Life of Olaudah Equiano",
+        "de": "The Interesting Narrative of the Life of Olaudah Equiano",
+        "es": "The Interesting Narrative of the Life of Olaudah Equiano",
+        "fr": "The Interesting Narrative of the Life of Olaudah Equiano"
+      },
+      "year": 1789,
+      "event": "atlantiska-slavhandeln",
+      "sources": [
+        {
+          "id": "citat-equiano-girigheten",
+          "locator": "I, ch. II, final paragraph"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Equiano frågar varför människor som redan skilts från sina familjer också ska skiljas från de vänner de har kvar.",
+        "en": "Equiano asks why people already separated from their families should also be parted from the friends they have left.",
+        "de": "Equiano fragt, warum Menschen, die bereits von ihren Familien getrennt wurden, auch noch ihre verbliebenen Freunde verlieren sollen.",
+        "es": "Equiano pregunta por qué quienes ya han sido separados de sus familias han de perder también a los amigos que les quedan.",
+        "fr": "Equiano demande pourquoi des personnes déjà séparées de leur famille devraient aussi être privées des amis qui leur restent."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "haiti-slaveriet-1805",
+      "original": {
+        "lang": "fr",
+        "text": "L’esclavage est à jamais aboli."
+      },
+      "translation": {
+        "sv": "Slaveriet är avskaffat för alltid.",
+        "en": "Slavery is abolished forever.",
+        "de": "Die Sklaverei ist für immer abgeschafft.",
+        "es": "La esclavitud queda abolida para siempre."
+      },
+      "work": {
+        "sv": "Haitis författning",
+        "en": "Constitution of Haiti",
+        "de": "Verfassung Haitis",
+        "es": "Constitución de Haití",
+        "fr": "Constitution d’Hayti"
+      },
+      "year": 1805,
+      "event": "haitis-sjalvstandighet",
+      "sources": [
+        {
+          "id": "citat-haiti-slaveriet-1805",
+          "locator": "Art. 2"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Artikel 2 i Haitis författning från 1805. Självständigheten som kartan visar utropades året innan.",
+        "en": "Article 2 of Haiti’s 1805 constitution. Independence, the event shown on the map, was declared the year before.",
+        "de": "Artikel 2 der haitianischen Verfassung von 1805. Die auf der Karte gezeigte Unabhängigkeit wurde im Vorjahr erklärt.",
+        "es": "Artículo 2 de la Constitución de Haití de 1805. La independencia que aparece en el mapa se proclamó el año anterior.",
+        "fr": "Article 2 de la Constitution haïtienne de 1805. L’indépendance indiquée sur la carte avait été proclamée l’année précédente."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "he-whakaputanga-rongo",
+      "original": {
+        "lang": "mi",
+        "text": "kia mau pu te rongo kia mutu te he kia tika te hokohoko."
+      },
+      "translation": {
+        "sv": "för att freden ska bestå, oförrätterna upphöra och handeln gå rätt till.",
+        "en": "so that peace endures, wrongdoing ends and trade is conducted fairly.",
+        "de": "damit der Frieden Bestand hat, das Unrecht endet und der Handel gerecht verläuft.",
+        "es": "para que perdure la paz, cesen las injusticias y el comercio sea justo.",
+        "fr": "pour que la paix dure, que les injustices cessent et que le commerce soit équitable."
+      },
+      "work": {
+        "sv": "He Wakaputanga o te Rangatiratanga o Nu Tireni",
+        "en": "He Wakaputanga o te Rangatiratanga o Nu Tireni",
+        "de": "He Wakaputanga o te Rangatiratanga o Nu Tireni",
+        "es": "He Wakaputanga o te Rangatiratanga o Nu Tireni",
+        "fr": "He Wakaputanga o te Rangatiratanga o Nu Tireni"
+      },
+      "year": 1835,
+      "event": "he-whakaputanga",
+      "sources": [
+        {
+          "id": "citat-he-whakaputanga-rongo",
+          "locator": "§ 3"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "I tredje artikeln anger de undertecknande hövdingarna ändamål med att samlas i Waitangi. Här återges en del av uppräkningen med dokumentets stavning.",
+        "en": "In the third article the signatory chiefs give reasons for meeting at Waitangi. This extract retains the document’s spelling.",
+        "de": "Im dritten Artikel nennen die unterzeichnenden Oberhäupter Gründe für ihre Zusammenkünfte in Waitangi. Der Auszug bewahrt die Schreibweise des Dokuments.",
+        "es": "En el tercer artículo, los jefes firmantes explican por qué se reúnen en Waitangi. El fragmento conserva la ortografía del documento.",
+        "fr": "Au troisième article, les chefs signataires indiquent les raisons de se réunir à Waitangi. L’extrait conserve l’orthographe du document."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "seacole-viljan-att-resa",
+      "original": {
+        "lang": "en",
+        "text": "I have never wanted inclination to rove, nor will powerful enough to find a way to carry out my wishes."
+      },
+      "translation": {
+        "sv": "Jag har aldrig saknat lust att resa omkring eller viljan att finna ett sätt att göra det jag önskat.",
+        "de": "Es fehlte mir nie an Reiselust oder am Willen, einen Weg zu finden, meine Wünsche zu verwirklichen.",
+        "es": "Nunca me han faltado el deseo de viajar ni la voluntad de encontrar la manera de cumplir mis deseos.",
+        "fr": "Je n’ai jamais manqué du désir de voyager ni de la volonté de trouver le moyen de réaliser mes souhaits."
+      },
+      "person": {
+        "sv": "Mary Seacole",
+        "en": "Mary Seacole",
+        "de": "Mary Seacole",
+        "es": "Mary Seacole",
+        "fr": "Mary Seacole"
+      },
+      "work": {
+        "sv": "Wonderful Adventures of Mrs. Seacole in Many Lands",
+        "en": "Wonderful Adventures of Mrs. Seacole in Many Lands",
+        "de": "Wonderful Adventures of Mrs. Seacole in Many Lands",
+        "es": "Wonderful Adventures of Mrs. Seacole in Many Lands",
+        "fr": "Wonderful Adventures of Mrs. Seacole in Many Lands"
+      },
+      "year": 1857,
+      "sources": [
+        {
+          "id": "citat-seacole-viljan-att-resa",
+          "locator": "Ch. I, opening paragraphs"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "I det första kapitlet beskriver Seacole sin reslust när hon berättar om sin uppväxt på Jamaica.",
+        "en": "In the first chapter Seacole describes her desire to travel as she recalls growing up in Jamaica.",
+        "de": "Im ersten Kapitel schildert Seacole ihre Reiselust, als sie von ihrer Kindheit auf Jamaika erzählt.",
+        "es": "En el primer capítulo, Seacole describe sus ganas de viajar al recordar su infancia en Jamaica.",
+        "fr": "Au premier chapitre, Seacole évoque son désir de voyager en racontant son enfance en Jamaïque."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "jacobs-ingen-fiktion",
+      "original": {
+        "lang": "en",
+        "text": "Reader, be assured this narrative is no fiction."
+      },
+      "translation": {
+        "sv": "Läsare, ni kan vara förvissad om att denna berättelse inte är påhittad.",
+        "de": "Sie können versichert sein, dass diese Erzählung nicht erfunden ist.",
+        "es": "Quien lea estas páginas puede tener la certeza de que este relato no es ficción.",
+        "fr": "Vous qui me lisez, soyez assuré que ce récit n’est pas une fiction."
+      },
+      "person": {
+        "sv": "Harriet Jacobs",
+        "en": "Harriet Jacobs",
+        "de": "Harriet Jacobs",
+        "es": "Harriet Jacobs",
+        "fr": "Harriet Jacobs"
+      },
+      "work": {
+        "sv": "Incidents in the Life of a Slave Girl, Written by Herself",
+        "en": "Incidents in the Life of a Slave Girl, Written by Herself",
+        "de": "Incidents in the Life of a Slave Girl, Written by Herself",
+        "es": "Incidents in the Life of a Slave Girl, Written by Herself",
+        "fr": "Incidents in the Life of a Slave Girl, Written by Herself"
+      },
+      "year": 1861,
+      "event": "slaveriet-avskaffas-i-usa",
+      "sources": [
+        {
+          "id": "citat-jacobs-ingen-fiktion",
+          "locator": "Preface by the Author, § 1"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Jacobs öppnar sitt eget förord med dessa ord och försäkrar läsaren om att hon berättar om verkliga erfarenheter av slaveri.",
+        "en": "Jacobs opens her own preface with these words, assuring the reader that she is recounting real experiences of slavery.",
+        "de": "Mit diesen Worten beginnt Jacobs ihr eigenes Vorwort und versichert der Leserschaft, dass sie von tatsächlichen Erfahrungen der Sklaverei berichtet.",
+        "es": "Jacobs abre su propio prefacio con estas palabras y asegura que relata experiencias reales de esclavitud.",
+        "fr": "Jacobs ouvre sa propre préface par ces mots et assure au lectorat qu’elle relate des expériences réelles de l’esclavage."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "barak-coranderrk",
+      "original": {
+        "lang": "en",
+        "text": "We beg outside; people ask from one another."
+      },
+      "translation": {
+        "sv": "Vi ber om hjälp utanför stationen. Folk ber varandra om det de saknar.",
+        "de": "Wir bitten außerhalb der Station um Hilfe. Die Leute bitten einander um das, was ihnen fehlt.",
+        "es": "Pedimos ayuda fuera de la estación. Nos pedimos unos a otros lo que nos falta.",
+        "fr": "Nous demandons de l’aide en dehors de la station. Les gens se demandent entre eux ce qui leur manque."
+      },
+      "person": {
+        "sv": "William Barak",
+        "en": "William Barak",
+        "de": "William Barak",
+        "es": "William Barak",
+        "fr": "William Barak"
+      },
+      "work": {
+        "sv": "Vittnesmålet i Coranderrk",
+        "en": "Coranderrk testimony",
+        "de": "Zeugenaussage in Coranderrk",
+        "es": "Testimonio en Coranderrk",
+        "fr": "Témoignage à Coranderrk"
+      },
+      "year": 1881,
+      "sources": [
+        {
+          "id": "citat-barak-coranderrk",
+          "locator": "Minutes of Evidence, 373"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Utredarna i Coranderrk frågade vad som hände när mjölet och sockret tog slut. Det här är Baraks svar så som det trycktes i protokollet.",
+        "en": "The Coranderrk inquiry asked what happened when flour and sugar ran out. This is Barak’s answer as printed in the minutes.",
+        "de": "Die Untersuchungskommission in Coranderrk fragte, was geschah, wenn Mehl und Zucker ausgingen. So wurde Baraks Antwort im Protokoll abgedruckt.",
+        "es": "La comisión de Coranderrk preguntó qué pasaba cuando se acababan la harina y el azúcar. Así quedó impresa la respuesta de Barak en el acta.",
+        "fr": "La commission de Coranderrk a demandé ce qui arrivait quand la farine et le sucre venaient à manquer. Voici la réponse de Barak telle qu’elle figure au procès-verbal."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "lei-aurea-artikel-ett",
+      "original": {
+        "lang": "pt",
+        "text": "É declarada extincta, desde a data desta Lei, a escravidão no Brazil."
+      },
+      "translation": {
+        "sv": "Slaveriet i Brasilien förklaras avskaffat från och med denna lags datum.",
+        "en": "Slavery in Brazil is declared abolished as of the date of this law.",
+        "de": "Die Sklaverei in Brasilien wird mit dem Datum dieses Gesetzes für abgeschafft erklärt.",
+        "es": "Se declara abolida la esclavitud en Brasil a partir de la fecha de esta ley.",
+        "fr": "L’esclavage au Brésil est déclaré aboli à compter de la date de cette loi."
+      },
+      "work": {
+        "sv": "Lei Áurea",
+        "en": "Lei Áurea",
+        "de": "Lei Áurea",
+        "es": "Lei Áurea",
+        "fr": "Lei Áurea"
+      },
+      "year": 1888,
+      "event": "lei-aurea-1888",
+      "sources": [
+        {
+          "id": "citat-lei-aurea-artikel-ett",
+          "locator": "Art. 1º"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Detta är första artikeln i lagen. Texten följer stavningen i den brasilianska deputeradekammarens återgivning.",
+        "en": "This is the law’s first article. The spelling follows the Brazilian Chamber of Deputies’ transcription.",
+        "de": "Dies ist der erste Artikel des Gesetzes. Die Schreibweise folgt der Wiedergabe durch die brasilianische Abgeordnetenkammer.",
+        "es": "Es el primer artículo de la ley. La ortografía corresponde a la transcripción de la Cámara de Diputados de Brasil.",
+        "fr": "Il s’agit du premier article de la loi. L’orthographe suit la transcription de la Chambre des députés du Brésil."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "wells-southern-horrors",
+      "original": {
+        "lang": "en",
+        "text": "Somebody must show that the Afro-American race is more sinned against than sinning, and it seems to have fallen upon me to do so."
+      },
+      "translation": {
+        "sv": "Någon måste visa att svarta amerikaner utsätts för mer orätt än de gör andra, och det tycks ha fallit på min lott.",
+        "de": "Jemand muss zeigen, dass schwarzen Amerikanern mehr Unrecht geschieht, als sie selbst begehen, und diese Aufgabe scheint mir zugefallen zu sein.",
+        "es": "Alguien debe mostrar que los afroamericanos sufren más agravios de los que cometen, y parece que esa tarea me ha tocado a mí.",
+        "fr": "Il faut que quelqu’un montre que les Afro-Américains subissent plus de torts qu’ils n’en causent, et cette tâche semble m’être échue."
+      },
+      "person": {
+        "sv": "Ida B. Wells",
+        "en": "Ida B. Wells",
+        "de": "Ida B. Wells",
+        "es": "Ida B. Wells",
+        "fr": "Ida B. Wells"
+      },
+      "work": {
+        "sv": "Southern Horrors: Lynch Law in All Its Phases",
+        "en": "Southern Horrors: Lynch Law in All Its Phases",
+        "de": "Southern Horrors: Lynch Law in All Its Phases",
+        "es": "Southern Horrors: Lynch Law in All Its Phases",
+        "fr": "Southern Horrors: Lynch Law in All Its Phases"
+      },
+      "year": 1892,
+      "sources": [
+        {
+          "id": "citat-wells-southern-horrors",
+          "locator": "Preface, New York City, Oct. 26, 1892"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "I förordet förklarar Wells varför hon publicerar sin undersökning av lynchningar.",
+        "en": "In the preface Wells explains why she is publishing her investigation of lynchings.",
+        "de": "Im Vorwort erläutert Wells, warum sie ihre Untersuchung über Lynchmorde veröffentlicht.",
+        "es": "En el prefacio, Wells explica por qué publica su investigación sobre los linchamientos.",
+        "fr": "Dans sa préface, Wells explique pourquoi elle publie son enquête sur les lynchages."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "nya-zeeland-petitionen",
+      "original": {
+        "lang": "en",
+        "text": "THAT large numbers of Women in the Colony have for several years petitioned Parliament to extend the franchise to them."
+      },
+      "translation": {
+        "sv": "ATT ett stort antal kvinnor i kolonin i flera år har begärt att parlamentet ska ge dem rösträtt.",
+        "de": "DASS viele Frauen in der Kolonie das Parlament seit mehreren Jahren ersuchen, ihnen das Wahlrecht zu gewähren.",
+        "es": "QUE numerosas mujeres de la colonia llevan varios años solicitando al Parlamento que les conceda el derecho al voto.",
+        "fr": "QUE de nombreuses femmes de la colonie demandent depuis plusieurs années au Parlement de leur accorder le droit de vote."
+      },
+      "work": {
+        "sv": "Kvinnornas rösträttspetition",
+        "en": "Women’s suffrage petition",
+        "de": "Petition für das Frauenwahlrecht",
+        "es": "Petición por el sufragio femenino",
+        "fr": "Pétition pour le suffrage féminin"
+      },
+      "year": 1893,
+      "event": "kvinnlig-rostratt-nya-zeeland",
+      "sources": [
+        {
+          "id": "citat-nya-zeeland-petitionen",
+          "locator": "Sheet 172, first recital"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "På namninsamlingens tryckta blad påminner undertecknarna parlamentet om sina tidigare krav på rösträtt.",
+        "en": "On the printed petition sheet, the signatories remind Parliament of their earlier demands for the vote.",
+        "de": "Auf dem gedruckten Petitionsbogen erinnern die Unterzeichnerinnen das Parlament an ihre früheren Forderungen nach dem Wahlrecht.",
+        "es": "En la hoja impresa de la petición, las firmantes recuerdan al Parlamento que ya habían solicitado el derecho al voto.",
+        "fr": "Sur le feuillet imprimé de la pétition, les signataires rappellent au Parlement leurs demandes antérieures en faveur du droit de vote."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "liliuokalani-kronjorden",
+      "original": {
+        "lang": "en",
+        "text": "I call upon the President and the National Legislature and the people of the United States to do justice in this matter"
+      },
+      "translation": {
+        "sv": "Jag uppmanar USA:s president, kongress och folk att skipa rättvisa i denna fråga.",
+        "de": "Ich rufe den Präsidenten, den Kongress und das Volk der Vereinigten Staaten auf, in dieser Sache Gerechtigkeit zu üben.",
+        "es": "Pido al presidente, al Congreso y al pueblo de Estados Unidos que hagan justicia en este asunto.",
+        "fr": "J’appelle le président, le Congrès et le peuple des États-Unis à rendre justice dans cette affaire."
+      },
+      "person": {
+        "sv": "Liliʻuokalani",
+        "en": "Liliʻuokalani",
+        "de": "Liliʻuokalani",
+        "es": "Liliʻuokalani",
+        "fr": "Liliʻuokalani"
+      },
+      "work": {
+        "sv": "Skrivelse om Hawaiʻis kronjord",
+        "en": "Memorial on the Hawaiian Crown lands",
+        "de": "Eingabe zum hawaiischen Kronland",
+        "es": "Petición sobre las tierras de la Corona de Hawái",
+        "fr": "Requête sur les terres de la Couronne hawaïenne"
+      },
+      "year": 1898,
+      "event": "hawaiis-annektering-1898",
+      "sources": [
+        {
+          "id": "citat-liliuokalani-kronjorden",
+          "locator": "Memorial, 19 Dec. 1898, § 2"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Liliʻuokalani ber kongressen återlämna kronjorden. Utdraget är ur hennes skrivelse efter USA:s annektering.",
+        "en": "Liliʻuokalani asks Congress to return the Crown lands. The extract comes from her memorial after US annexation.",
+        "de": "Liliʻuokalani bittet den Kongress um Rückgabe des Kronlands. Der Auszug stammt aus ihrer Eingabe nach der Annexion durch die USA.",
+        "es": "Liliʻuokalani pide al Congreso la devolución de las tierras de la Corona. El fragmento pertenece a su petición posterior a la anexión por Estados Unidos.",
+        "fr": "Liliʻuokalani demande au Congrès la restitution des terres de la Couronne. L’extrait vient de sa requête après l’annexion par les États-Unis."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "spence-om-rostratt",
+      "original": {
+        "lang": "en",
+        "text": "I was entitled to a vote, and hoped that I might be able to exercise it before I was too feeble to hobble to the poll."
+      },
+      "translation": {
+        "sv": "Jag hade rätt att rösta och hoppades få göra det innan jag blev för skröplig för att stappla till vallokalen.",
+        "de": "Mir stand das Wahlrecht zu, und ich hoffte, es ausüben zu können, bevor ich zu gebrechlich wäre, um zum Wahllokal zu humpeln.",
+        "es": "Tenía derecho a votar y esperaba poder ejercerlo antes de estar demasiado débil para llegar renqueando a las urnas.",
+        "fr": "J’avais le droit de voter et j’espérais pouvoir l’exercer avant d’être trop faible pour aller jusqu’aux urnes en boitant."
+      },
+      "person": {
+        "sv": "Catherine Helen Spence",
+        "en": "Catherine Helen Spence",
+        "de": "Catherine Helen Spence",
+        "es": "Catherine Helen Spence",
+        "fr": "Catherine Helen Spence"
+      },
+      "work": {
+        "sv": "An Autobiography",
+        "en": "An Autobiography",
+        "de": "An Autobiography",
+        "es": "An Autobiography",
+        "fr": "An Autobiography"
+      },
+      "year": 1910,
+      "event": "kvinnor-far-rostratt-1902",
+      "sources": [
+        {
+          "id": "citat-spence-om-rostratt",
+          "locator": "Ch. IX, Meeting with J. S. Mill and George Eliot"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Spence minns sin egen förväntan på att få rösta. Årtalet avser den postumt utgivna självbiografin.",
+        "en": "Spence recalls her own hopes of voting. The year refers to her autobiography, published posthumously.",
+        "de": "Spence erinnert sich an ihre Hoffnung, selbst wählen zu dürfen. Das Jahr bezieht sich auf die postum erschienene Autobiografie.",
+        "es": "Spence recuerda su esperanza de llegar a votar. El año corresponde a la publicación póstuma de su autobiografía.",
+        "fr": "Spence se rappelle l’espoir qu’elle avait de pouvoir voter. L’année est celle de la publication posthume de son autobiographie."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "schreiner-arbete",
+      "original": {
+        "lang": "en",
+        "text": "Give us labour and the training which fits for labour!"
+      },
+      "translation": {
+        "sv": "Ge oss arbete och den utbildning som rustar oss för det!",
+        "de": "Gebt uns Arbeit und die Ausbildung, die uns darauf vorbereitet!",
+        "es": "¡Dennos trabajo y la formación que nos prepare para él!",
+        "fr": "Donnez-nous du travail et la formation qui nous y prépare !"
+      },
+      "person": {
+        "sv": "Olive Schreiner",
+        "en": "Olive Schreiner",
+        "de": "Olive Schreiner",
+        "es": "Olive Schreiner",
+        "fr": "Olive Schreiner"
+      },
+      "work": {
+        "sv": "Woman and Labour",
+        "en": "Woman and Labour",
+        "de": "Woman and Labour",
+        "es": "Woman and Labour",
+        "fr": "Woman and Labour"
+      },
+      "year": 1911,
+      "sources": [
+        {
+          "id": "citat-schreiner-arbete",
+          "locator": "Ch. I, Parasitism, opening paragraph"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Schreiner formulerar kvinnors krav på arbete och utbildning i bokens första kapitel.",
+        "en": "In the first chapter Schreiner voices women’s demand for work and training.",
+        "de": "Im ersten Kapitel formuliert Schreiner die Forderung von Frauen nach Arbeit und Ausbildung.",
+        "es": "En el primer capítulo, Schreiner expresa la demanda de trabajo y formación de las mujeres.",
+        "fr": "Dans le premier chapitre, Schreiner formule la revendication des femmes en matière de travail et de formation."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "plaatje-jordlagen",
+      "original": {
+        "lang": "en",
+        "text": "the South African Native found himself, not actually a slave, but a pariah in the land of his birth."
+      },
+      "translation": {
+        "sv": "den svarte sydafrikanen fann sig, visserligen inte som slav, men som utstött i det land där han fötts.",
+        "de": "der schwarze Südafrikaner fand sich zwar nicht als Sklave, aber als Ausgestoßener im Land seiner Geburt wieder.",
+        "es": "el sudafricano negro se encontró, sin ser propiamente esclavo, convertido en un paria en su tierra natal.",
+        "fr": "le Sud-Africain noir se retrouvait, sans être à proprement parler esclave, en paria sur sa terre natale."
+      },
+      "person": {
+        "sv": "Sol T. Plaatje",
+        "en": "Sol T. Plaatje",
+        "de": "Sol T. Plaatje",
+        "es": "Sol T. Plaatje",
+        "fr": "Sol T. Plaatje"
+      },
+      "work": {
+        "sv": "Native Life in South Africa",
+        "en": "Native Life in South Africa",
+        "de": "Native Life in South Africa",
+        "es": "Native Life in South Africa",
+        "fr": "Native Life in South Africa"
+      },
+      "year": 1916,
+      "event": "sydafrikanska-unionen-bildas",
+      "sources": [
+        {
+          "id": "citat-plaatje-jordlagen",
+          "locator": "Ch. I, A Retrospect, opening sentence"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Plaatje beskriver följderna av 1913 års jordlag i Sydafrika. Årtalet är bokens utgivningsår. Originalet använder samtidens språkbruk.",
+        "en": "Plaatje describes the effects of South Africa’s 1913 land law. The year is the book’s publication date. The original uses the terminology of the time.",
+        "de": "Plaatje beschreibt die Folgen des südafrikanischen Landgesetzes von 1913. Das Jahr bezeichnet das Erscheinen des Buches. Der Originaltext verwendet die damalige Ausdrucksweise.",
+        "es": "Plaatje describe las consecuencias de la ley de tierras sudafricana de 1913. El año corresponde a la publicación del libro. El original emplea el lenguaje de la época.",
+        "fr": "Plaatje décrit les effets de la loi foncière sud-africaine de 1913. L’année est celle de la publication du livre. Le texte original emploie le vocabulaire de l’époque."
+      },
+      "review": "source-checked"
+    },
+    {
+      "id": "zitkala-sa-fri-som-vinden",
+      "original": {
+        "lang": "en",
+        "text": "I was as free as the wind that blew my hair, and no less spirited than a bounding deer."
+      },
+      "translation": {
+        "sv": "Jag var lika fri som vinden som rufsade mitt hår och lika livlig som ett skuttande hjortdjur.",
+        "de": "Ich war so frei wie der Wind, der mir durchs Haar fuhr, und so lebhaft wie ein springender Hirsch.",
+        "es": "Era tan libre como el viento que me agitaba el pelo y tan vivaz como un ciervo que salta.",
+        "fr": "J’étais aussi libre que le vent qui soulevait mes cheveux et aussi vive qu’un cerf qui bondit."
+      },
+      "person": {
+        "sv": "Zitkala-Ša",
+        "en": "Zitkala-Ša",
+        "de": "Zitkala-Ša",
+        "es": "Zitkala-Ša",
+        "fr": "Zitkala-Ša"
+      },
+      "work": {
+        "sv": "American Indian Stories",
+        "en": "American Indian Stories",
+        "de": "American Indian Stories",
+        "es": "American Indian Stories",
+        "fr": "American Indian Stories"
+      },
+      "year": 1921,
+      "sources": [
+        {
+          "id": "citat-zitkala-sa-fri-som-vinden",
+          "locator": "Impressions of an Indian Childhood, I. My Mother"
+        }
+      ],
+      "rights": "public-domain",
+      "note": {
+        "sv": "Zitkala-Ša skildrar sin barndom i avsnittet om sin mor. Årtalet på kortet är samlingens utgivningsår.",
+        "en": "Zitkala-Ša recalls her childhood in the section about her mother. The year on the card is the collection’s publication year.",
+        "de": "Zitkala-Ša erinnert sich im Abschnitt über ihre Mutter an ihre Kindheit. Auf der Karte steht das Erscheinungsjahr der Sammlung.",
+        "es": "Zitkala-Ša recuerda su infancia en la sección sobre su madre. El año de la ficha corresponde a la publicación del volumen.",
+        "fr": "Zitkala-Ša évoque son enfance dans le passage consacré à sa mère. L’année de la fiche est celle de la publication du recueil."
+      },
+      "review": "source-checked"
     }
   ]
 }
