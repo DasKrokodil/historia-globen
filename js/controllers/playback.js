@@ -12,12 +12,15 @@ import { routeStops as stopsForRoute } from '../layers/lines.js';
 import { hasTag } from '../layers/events.js';
 import { stopIndexAt, stepTarget, stepState, followersAtSameTime, keysThrough } from '../route-steps.js';
 import { ui } from '../i18n.js';
-import { themeStops, placeStops, sparsePlaceEvents, themeKey, passedThemeStops } from '../theme-stops.js';
+import { themeStops, placeStops, sparsePlaceEvents, themeKey, passedThemeStops, firstPlaceStop } from '../theme-stops.js';
 
 export function createPlayback(app) {
   const { $, state, data, timeline, panel, layers, ff, globe } = app;
   let lastYear = 0;
   let startYear = null; // året som fokus började på (startAt): platsens och temats stopp det året räknas vid första Spela (#1620)
+  // Spela börjar vid platsens första händelse (beslut 2026-12-13, #3563): sant från att en gles plats börjar följas tills ett stopp har visats
+  // eller året har flyttats för hand. Då hoppar första Spela inte över händelser före året som följningen började på (Kazakstan 1325).
+  let fromFirst = false;
   let warStops = [], stopping = false; // kö med stopp när man följer ett krig (#217)
   let routeStops = []; // kö med stopp när man följer en resa (#376)
   let themeQueue = []; // kö med stopp när man följer en plats eller ett tema, till exempel två samma år (#1620)
@@ -28,6 +31,8 @@ export function createPlayback(app) {
     return events?.find(e => !shownStops.has(themeKey(e)) && e.start >= timeline.year) ?? null;
   }
   timeline.playEnd = () => activePlaceSequence()?.at(-1)?.start ?? null;
+  /** Första Spela i en gles plats (#3563): platsens första händelse, när ingen har visats och året står där följningen började. */
+  const firstPlaceEvent = events => firstPlaceStop(events, { year: timeline.year, startYear, shown: shownStops, untouched: fromFirst });
   // Stoppet som pausraden visar just nu (index bland resans stopp) och dess text: Föregående och Nästa stopp stegar därifrån (#1380).
   // -1 när raden visar något annat eller inte syns; då har knapparna inget att utgå från och döljs.
   let stepIdx = -1, stepText = null;
@@ -141,16 +146,21 @@ export function createPlayback(app) {
     return true;
   }
 
-  /** Platsens eller temats stopp (#1255): tiden står på händelsens år, så nästa Spela fortsätter till nästa. */
-  function showThemeStop(hit, { autoContinue = true } = {}) {
+  /**
+   * Platsens eller temats stopp (#1255): tiden står på händelsens år, så nästa Spela fortsätter till nästa. Stoppet väntar alltid på Fortsätt
+   * (beslut 2026-12-13, #3563; ersätter de två sekundernas nedräkning i glesa platser från #2554): pausrutan och skärmläsaren säger det.
+   */
+  function showThemeStop(hit) {
     // Stoppet sparas som visat, så att en omritning under pausen inte ger samma stopp igen vid Fortsätt.
     // stopping hindrar att tidsflytten nedan tömmer shownStops och kön (change-lyssnaren).
     shownStops.add(themeKey(hit));
+    fromFirst = false;
     // always: också när Fortsätt visar nästa stopp i kön och tidslinjen inte spelar, som krigens och resornas stopp
     const reason = ui('play.pausedThemeEvent', { title: t(hit.title) });
-    const auto = autoContinue && !!nextPlaceEvent();
-    const secs = 2;
-    timeline.pause(reason, true, auto ? `${reason}. ${ui('play.autoIn', { secs })}` : reason);
+    const waits = ui('play.waitsForContinue');
+    stopCountdown(); // en Visste du?-nedräkning som pågick hör inte till det här stoppet
+    timeline.pause(reason, true, `${reason}. ${waits}`);
+    showWait(reason);
     stopping = true;
     timeline.year = hit.start;
     stopping = false;
@@ -160,7 +170,6 @@ export function createPlayback(app) {
     $('app').classList.toggle('has-detail', !$('detail').hidden);
     showNextPause();
     updatePlaceEventButtons();
-    if (auto) startCountdown(secs, 'place');
   }
 
   function placeEventIndex(events) {
@@ -174,6 +183,9 @@ export function createPlayback(app) {
     const events = placeSequence(state.focus);
     const previous = $('focus-prev-event'), next = $('focus-next-event');
     previous.hidden = next.hidden = !events;
+    // Stegknapparna (−100 … +100) och hastigheten döljs där Föregående och Nästa händelse finns (beslut 2026-12-13, #3563): där är de
+    // stegen, och hastigheten styr inget (övergången mellan stopp är fast). I övriga Följ-lägen står raden kvar (css/style.css).
+    $('app').classList.toggle('place-sequence', !!events);
     if (!events) return;
     const at = placeEventIndex(events);
     previous.setAttribute('aria-disabled', String(at <= 0));
@@ -185,14 +197,13 @@ export function createPlayback(app) {
     const at = placeEventIndex(events);
     const target = events[at + direction];
     if (!target) return;
-    stopCountdown();
     if (timeline.playing) timeline.pause();
     app.address?.flush();
     const index = events.indexOf(target);
     shownStops = new Set(events.slice(0, index + 1).map(themeKey));
     themeQueue = events.slice(index + 1).filter(e => e.start === target.start);
     finishing = false;
-    showThemeStop(target, { autoContinue: false });
+    showThemeStop(target);
     app.address?.flush({ push: true });
   }
   $('focus-prev-event').addEventListener('click', () => stepPlaceEvent(-1));
@@ -214,7 +225,10 @@ export function createPlayback(app) {
     const { focusWar, focusRoute, focus } = state;
     const q = queuedStop();
     if (q || focusRoute) return q;
-    if (!focusWar) return activePlaceSequence() ? nextPlaceEvent() : null;
+    if (!focusWar) {
+      const events = activePlaceSequence();
+      return events ? firstPlaceEvent(events) ?? nextPlaceEvent(events) : null;
+    }
     const y = timeline.year, at = e => timeline.spanOf(e)[0];
     // Händelser på fokusets första dag eller år räknas när uppspelningen startar där (#224)
     const ahead = e => !shownStops.has(e.id) && (at(e) > y || (at(e) === y && y === focus.from));
@@ -361,7 +375,7 @@ export function createPlayback(app) {
     updateStepButtons(); updatePlaceEventButtons();
   }
   /** Ett nytt fokus börjar på startYear (startFocus): passerade stopp räknas därifrån. */
-  function startAt(from) { lastYear = from; startYear = from; }
+  function startAt(from) { lastYear = from; startYear = from; fromFirst = true; }
   /** Fokus avslutas (endFocus): köerna, de visade stoppen och Spela klart glöms. */
   function reset() {
     warStops = []; routeStops = []; themeQueue = []; shownStops = new Set(); endShown = false; finishing = false;
@@ -373,6 +387,7 @@ export function createPlayback(app) {
     // stopp glöms, och stoppen visas igen när man spelar på nytt (#232). Också "Spela igen" går hit.
     if (!timeline.playing && !stopping) {
       warStops = []; routeStops = []; themeQueue = []; shownStops = new Set(); finishing = false;
+      if (timeline.year !== startYear) fromFirst = false; // året flyttades för hand: Spela fortsätter därifrån (#3563)
       if (state.focusWar && timeline.year < warEndOf()) endShown = false;
     }
     app.refresh();
@@ -392,7 +407,8 @@ export function createPlayback(app) {
       const events = activePlaceSequence();
       if (!events) return;
       e.preventDefault();
-      if (timeline.atEnd) {
+      // Från slutet (Spela igen), och första Spela när året står efter platsens första händelse (#3563): börja vid den första
+      if (timeline.atEnd || firstPlaceEvent(events)) {
         shownStops = new Set();
         themeQueue = events.slice(1).filter(event => event.start === events[0].start);
         stopping = true;
@@ -475,14 +491,14 @@ export function createPlayback(app) {
     countdown = null;
     showCountdown();
   }
-  function startCountdown(secs, kind = 'ff') {
+  // Bara Visste du?-pausen räknar ned. Platsens och temats stopp väntar alltid på Fortsätt (#3563), så det finns ingen nedräkning för dem.
+  function startCountdown(secs) {
     stopCountdown();
-    countdown = { left: secs, year: timeline.year, selected: state.selectedId, focus: state.focus, kind };
+    countdown = { left: secs, year: timeline.year, selected: state.selectedId, focus: state.focus };
     countdown.timer = setInterval(() => {
       if (!countdown) return;
       // Pausen är inte längre Samtidigt-pausen (en annan paus, uppspelning eller valet avstängt)
-      const autoStillOn = countdown.kind === 'place' ? layers.pause.theme : layers.pause.ffAuto;
-      if (timeline.playing || !timeline.resumable || !autoStillOn) { stopCountdown(); return; }
+      if (timeline.playing || !timeline.resumable || !layers.pause.ffAuto) { stopCountdown(); return; }
       countdown.left -= 1;
       if (countdown.left > 0) { showCountdown(); return; }
       stopCountdown();
@@ -490,6 +506,17 @@ export function createPlayback(app) {
     }, 1000);
     showCountdown();
   }
+  // Raden "Står still tills du trycker Fortsätt" i pausrutan vid platsens och temats stopp (#3563). Pausrutan är role="status", så raden läses
+  // med pausen; statusraden får samma ord i stoppets meddelande (i bred skärm kan faktarutans rubrik gå före där, js/ui/status.js).
+  // Den gäller bara så länge pausrutan visar stoppet; en annan paus eller uppspelning tar bort den.
+  const waitEl = $('pause-wait');
+  let waitText = null;
+  function showWait(text) {
+    waitText = text;
+    waitEl.hidden = !text;
+    waitEl.textContent = text ? ui('play.waitsForContinue') : '';
+  }
+  timeline.addEventListener('pausenote', e => { if (waitText && e.detail.text !== waitText) showWait(null); });
   // Omritningen efter ett årsbyte kommer i samma change som pausen; bara ett nytt år avbryter
   timeline.addEventListener('change', () => { if (countdown && timeline.year !== countdown.year) stopCountdown(); });
   app.store.subscribe(({ type }) => {
@@ -504,7 +531,6 @@ export function createPlayback(app) {
   // Raden "Nästa paus" följer pausvalen i Inställningar (Mer, #1574)
   $('settings').addEventListener('change', e => {
     if (!e.target.dataset.pause) return;
-    if (countdown?.kind === 'place' && !layers.pause.theme) stopCountdown();
     showNextPause();
   });
 

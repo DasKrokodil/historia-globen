@@ -410,13 +410,16 @@ body {
   .just-nu :is(.just-nu-title, .just-nu-chip, .just-nu-reset) { flex: none; }
   .just-nu-chip { max-width: none; white-space: nowrap; }
 }
-/* Platsens karta och regionvy i smal stående layout: raden "Just nu" (#3466) tog tre rader (94 px) och flyttade ned rutan så att kartan bara fick 47 % av höjden
-   mellan rutan och fokusraden (kravet är minst 50 %, #3345). Samma enradiga, sidoscrollande rad som i låg liggande yta ovan: 30 px, kanten tonar ut åt höger. */
+/* Telefon (smal skärm): raden "Just nu" (#3466) tog två eller tre rader (94 px i Kazakstan på globen) och flyttade ned rutan i platsens karta. I alla Följ-lägen är den
+   en enda rad som rullar i sidled inuti sig själv, som i låg liggande yta ovan: 30 px, kanten tonar ut åt höger (beslut 2026-12-13, #3563; förut bara i regionvyn).
+   För en plats i platsens karta döljs den helt (samma beslut): platsens namn står i Följ-raden och i rutan (för skärmläsare), och Återställ vyn finns i Mer.
+   Attributet data-focus sätts i js/ui/justnu.js. */
 @media (max-width: 760px) {
-  .app.region-view .just-nu { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding: 3px; margin: 3px 0 0 -3px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
-  .app.region-view .just-nu::-webkit-scrollbar { display: none; }
-  .app.region-view .just-nu :is(.just-nu-title, .just-nu-chip, .just-nu-reset) { flex: none; }
-  .app.region-view .just-nu-chip { max-width: none; white-space: nowrap; }
+  .app.focusing .just-nu { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding: 3px; margin: 3px 0 0 -3px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
+  .app.focusing .just-nu::-webkit-scrollbar { display: none; }
+  .app.focusing .just-nu :is(.just-nu-title, .just-nu-chip, .just-nu-reset) { flex: none; }
+  .app.focusing .just-nu-chip { max-width: none; white-space: nowrap; }
+  .app.app.region-view .masthead .just-nu[data-focus="place"] { display: none; }
 }
 
 .top-actions {
@@ -2230,6 +2233,8 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Nedräkningen vid Samtidigt-kortet (#578) */
 .pause-countdown { color: var(--brass); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pause-countdown[hidden] { display: none; }
+.pause-wait { color: var(--parchment-dim); } /* platsens och temats stopp väntar på Fortsätt (#3563) */
+.pause-wait[hidden] { display: none; }
 .pause-next { color: var(--parchment-dim); }
 @media (max-width: 1099px) {
   .next-pause { display: none; }
@@ -2237,6 +2242,9 @@ details.used-by summary:hover { color: var(--parchment); }
   .pause-note:has(.pause-next:not([hidden])) { border-radius: var(--r); }
   .pause-note:has(.pause-next:not([hidden])) #pause-text { flex-basis: 100%; }
   .pause-next:not([hidden]) { display: block; flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* "Står still tills du trycker Fortsätt" (#3563) får en egen rad under "Nästa: …", så att ingen av dem kortas till tre punkter */
+  .pause-note:has(.pause-wait:not([hidden])) { border-radius: var(--r); }
+  .pause-wait:not([hidden]) { flex-basis: 100%; }
 }
 .focus-bar {
   position: absolute; z-index: var(--z-fokus);
@@ -2313,6 +2321,11 @@ details.used-by summary:hover { color: var(--parchment); }
 @media (max-width: 760px) { .link-notice-card .link-btn { min-height: 44px; } }
 /* Fokusåtgärden samlar uppspelningen i samma rad, så tidsraden inte visar två primära knappar. */
 .app.focusing #btn-play { display: none; }
+/* Glesa platser (de med Föregående och Nästa händelse, #2554): stegknapparna −100 … +100 och hastigheten döljs (beslut 2026-12-13, #3563).
+   Där är Föregående och Nästa händelse stegen, och hastigheten styr inget. Klassen sätts i js/controllers/playback.js; övriga Följ-lägen behåller raden. */
+.app.focusing.place-sequence .controls .step { display: none; }
+/* "Nästa paus: …" står i stegradens plats i bred skärm (absolut placerad): raden behåller sin höjd, så att texten inte hamnar på tidsreglaget */
+@media (min-width: 1100px) { .app.focusing.place-sequence .controls:has(#next-pause:not([hidden])) { min-height: 32px; } }
 
 .jump-back { display: flex; align-items: center; gap: 6px; margin-top: 4px; pointer-events: auto; font: 400 12px/1.4 var(--f-mono); color: var(--parchment-dim); }
 .jump-back[hidden] { display: none; }

@@ -535,6 +535,7 @@
   "play.pausedFf": "En pause à une nouvelle carte « Le saviez-vous ? »",
   "play.autoIn": "Reprend toute seule dans {secs} secondes.",
   "play.countdown": "Reprise dans {secs} …",
+  "play.waitsForContinue": "Reste en pause jusqu’à ce que vous appuyiez sur Continuer.",
   "play.nextToday": "la situation aujourd’hui",
   "play.nextWarEnd": "quand la guerre est finie",
   "play.nextPause": "Prochaine pause : {text}",

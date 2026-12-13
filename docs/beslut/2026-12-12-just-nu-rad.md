@@ -1,5 +1,7 @@
 # Raden "Just nu" ersätter underrubriken i Fokus (#3466)
 
+> **Delvis ersatt 2026-12-13 av [Följ en plats och tryck Spela](2026-12-13-folj-plats-spela-3557.md) (#3563):** på telefon (högst 760 px) är raden en enda rad som rullar i sidled i alla Följ-lägen, och för en plats i platsens karta döljs den. Resten gäller.
+
 **Datum:** 2026-12-12
 
 ## Beslut
