@@ -2296,6 +2296,9 @@ async function run(browser, vp) {
           }
           if (!(await mp.isVisible(`#${btn}`))) { skipped++; continue; } // finns inte i den här bredden eller i det här läget
           measured++;
+          // #3569: Meny är rullbar på låga skärmar (max-height under tidsraden), så en knapp längst ner ligger utanför menyns klippkant
+          // tills besökaren rullar. Rulla knappen i bild först och mät sedan; en knapp som även efter rullning ligger under en annan yta felar fortfarande.
+          await mp.locator(`#${btn}`).scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
           const cover = await mp.evaluate(id => {
             const b = document.getElementById(id), r = b.getBoundingClientRect();
             const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
@@ -2430,7 +2433,9 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
   // Mäter vad som ligger överst mitt på elementet och trycker sedan med pekning; felet säger vad som täckte.
+  // #3569: knappen rullas i bild först (menyer och dialoger är rullbara på låga skärmar), därefter mäts täckningen; är den täckt efter rullning felar kontrollen som förut.
   const tapReal = async (pg, selector, what) => {
+    await pg.locator(selector).first().scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
     const cover = await pg.evaluate(sel => {
       const b = document.querySelector(sel);
       if (!b) return 'finns inte';
@@ -2462,7 +2467,12 @@ async function run(browser, vp) {
       await tapReal(tp, '#sources-close', 'Stäng i Om källorna');
       await tp.waitForSelector('#sources-dialog', { state: 'hidden', timeout: T.step });
       await openSources();
-      await tp.waitForFunction(() => document.querySelectorAll('#sources-dialog a[href^="http"]').length > 20, null, { timeout: T.load });
+      // #3529/#3569: Om källorna visar först en kort lista och resten kommer med Visa fler; tryck tills listan har fler än 20 länkar (kravet är oförändrat).
+      const kallLankar = () => tp.locator('#sources-dialog a[href^="http"]').count();
+      await tp.waitForSelector('#sources-dialog .src-list tbody tr', { timeout: T.load });
+      const visaFler = tp.locator('#sources-body .src-more:not([hidden]) .src-more-btn');
+      for (let tryck = 0; tryck < 60 && (await kallLankar()) <= 20 && (await visaFler.count()); tryck++) await visaFler.tap({ timeout: T.step });
+      if ((await kallLankar()) <= 20) throw new Error(`Om källorna har bara ${await kallLankar()} länkar efter Visa fler (väntade fler än 20)`);
       await tapReal(tp, '#sources-close', 'Stäng i Om källorna');
       notes.push('källregistret: besked vid 503, listan vid nästa öppning');
       // 2. En händelsebild som felar i ett lektionssteg, på mobil: raden syns, och turen går vidare utan att kortet har tappats bort
