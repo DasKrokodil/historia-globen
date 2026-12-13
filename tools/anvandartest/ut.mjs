@@ -4,6 +4,7 @@
 // En vilande Chromium (daemon) hålls igång av `forbered.mjs`; personan styr den med korta kommandon:
 //   ./ut.mjs skarm | tryck X Y | tryckpa "text" | svep X1 Y1 X2 Y2 | rulla X Y DY | skriv "text" | tangent Tab
 //          | fokus | trad | bakat | ladda | vanta MS | slut
+// Pausloggen (#3577): `matning/pauser.json` skrivs vid varje `vanta` och vid `slut`: när pausrutan visades, hur länge den stod och vad den sa.
 // Allt personan gör loggas i matning/handlingar.jsonl (döda klick, träffytor, konsolfel). Loggen är instrumentets, inte personans.
 // Inga nya beroenden: Playwright finns redan (tests/webblasare.mjs).
 import { createRequire } from 'node:module';
@@ -13,6 +14,8 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { enhetsprofil } from './enheter.mjs';
 import { mat } from './matt.mjs';
+import { installeraPauslogg } from './foljmatt.mjs';
+import { sammanfattaPauser } from './foljtolkning.mjs';
 
 const require = createRequire(import.meta.url);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
@@ -67,6 +70,7 @@ async function daemon(argv) {
     const p0 = window.print; window.print = function () { window.__ut.print++; try { return p0.apply(this, arguments); } catch { /* huvudlös */ } };
     if (navigator.clipboard && navigator.clipboard.writeText) { const w0 = navigator.clipboard.writeText.bind(navigator.clipboard); navigator.clipboard.writeText = (t) => { window.__ut.urklipp++; return w0(t).catch(() => {}); }; }
   });
+  await page.addInitScript(installeraPauslogg); // loggar när pausrutan syns (matning/pauser.json); sidans egen kod rörs inte
   await page.goto(bas + (arg(argv, 'start', '') || ''), { waitUntil: 'load' });
   await page.waitForTimeout(5000);
 
@@ -120,6 +124,13 @@ async function daemon(argv) {
     return { notis, info };
   }
 
+  // Pausloggen: sidans egen klocka (ms sedan sidan laddades). Skrivs om varje gång, så att den finns även om körningen avbryts.
+  async function skrivPauser() {
+    const slutT = await page.evaluate(() => Math.round(performance.now())).catch(() => null);
+    const logg_ = await page.evaluate(() => window.__pauser || []).catch(() => []);
+    fs.writeFileSync(path.join(mattdir, 'pauser.json'), JSON.stringify({ pauser: sammanfattaPauser(logg_, slutT ?? undefined), logg: logg_ }, null, 1));
+  }
+
   const kommandon = {
     async skarm() { steg++; logg.write(JSON.stringify({ steg, t: Date.now() - t0, cmd: 'skarm' }) + '\n'); return { bild: await skärmbild() }; },
     async tryck({ x, y }) {
@@ -170,12 +181,13 @@ async function daemon(argv) {
       const r = await handling('ga', [url], async () => { const mål = url.startsWith('http') ? url : bas + url.replace(/^\//, ''); if (!mål.startsWith(bas)) throw new Error('bara sidans egen adress'); await page.goto(mål, { waitUntil: 'load' }); await page.waitForTimeout(4000); return {}; });
       return { bild: await skärmbild(), notis: r.notis };
     },
-    async vanta({ ms }) { await page.waitForTimeout(Math.min(Number(ms) || 1000, 15000)); return { bild: await skärmbild() }; },
+    async vanta({ ms }) { await page.waitForTimeout(Math.min(Number(ms) || 1000, 15000)); await skrivPauser(); return { bild: await skärmbild() }; },
     async fokus() { return { fokus: await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return 'ingenting har fokus'; return `${e.tagName.toLowerCase()} "${(e.getAttribute('aria-label') || e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60)}"`; }) }; },
     async trad() { return { trad: (await page.locator('body').ariaSnapshot().catch((e) => 'ej tillgängligt: ' + e.message)).slice(0, 12000) }; },
     async matt() { return { matt: await page.evaluate(mat, troskel) }; },
     async slut() {
       logg.end();
+      await skrivPauser();
       const rader = fs.readFileSync(path.join(mattdir, 'handlingar.jsonl'), 'utf8').trim().split('\n').map((r) => JSON.parse(r));
       const sammanfattning = { enhet, språk, frö, jitter, handlingar: rader.length, möjliga_döda_klick: rader.filter((r) => r.möjligt_dött_klick).length, konsolfel: konsol.length, tid_s: Math.round((Date.now() - t0) / 1000), sista_mått: await page.evaluate(mat, troskel).catch(() => null) };
       fs.writeFileSync(path.join(mattdir, 'sammanfattning.json'), JSON.stringify(sammanfattning, null, 1));

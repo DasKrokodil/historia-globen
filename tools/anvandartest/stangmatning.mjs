@@ -8,6 +8,9 @@
 //   bash scripts/build-site.sh && mv dist /tmp/site
 //   node tools/anvandartest/stangmatning.mjs --site /tmp/site --ut /tmp/stang [--enheter dator1280,mobil400] [--ytor help,layers] [--utan-par]
 //                                            [--ref "main bfbb9f26e"] [--three <lokal kopia av three.module.js>]
+// Följ plats (#3577): ytorna platsens-karta (Småland), folj-smaland-paus och folj-kazakstan-paus mäter stängning och Escape i platsens karta och i följarket
+// vid första pausen (Spela är tryckt), och för de två sista prövas dessutom att pausen står kvar i sex sekunder och att Meny pausar spelningen
+// (tabellen "Följ plats och paus" i rapporten). Kör dem på telefonprofilerna: --enheter iphone14pro,iphone14pro-liggande --ytor platsens-karta,folj-smaland-paus,folj-kazakstan-paus --utan-par
 // Utan nätverk till jsDelivr: ge `--three` (eller THREE_LOCAL=<fil>), annars laddas inte globen. Skärmbilder hamnar i <ut>/bild/.
 // Resultat: <ut>/rapport.md (tabell), <ut>/data.json (alla mätvärden). Tolkningen av mätdata ligger i stangtolkning.mjs (prov i
 // tests/stangmatning.test.mjs), mätfunktionerna som körs i sidan i stangmatt.mjs.
@@ -22,6 +25,9 @@ import path from 'node:path';
 import { enhetsprofil } from './enheter.mjs';
 import { installera } from './stangmatt.mjs';
 import { tolkaYta, forvantanUtanfor, namnStatus, grupperaNamn, rapportMarkdown } from './stangtolkning.mjs';
+import { matFolj } from './foljmatt.mjs';
+import { tryckSpela, vantaPaus, holdTest, menyTest, fortsattTillNasta } from './foljflode.mjs';
+import { tolkaFolj, foljRapportMarkdown, foljProblemLista, GRANS as FOLJ_GRANS } from './foljtolkning.mjs';
 
 const require = createRequire(import.meta.url);
 const arg = (n, s) => { const i = process.argv.indexOf(`--${n}`); return i >= 0 ? process.argv[i + 1] : s; };
@@ -127,6 +133,34 @@ const UTANFOR = {
   } },
   foljband: { markeras: false, fokusKrav: false, escUndantag: 'stängregeln del 3', rot: '#focus-bar', oppnare: '#btn-focus', oppna: async (p) => { await hook(p, (h) => h.app.focusMenu.onPick('place:sverige')); await p.waitForSelector('#focus-bar:not([hidden])', { timeout: 4000 }); } },
 };
+// Följ plats (#3577): följ platsen med sidans egen väg (stängregistrets krok onPick, samma som place-card) och tryck Spela. `folj` pekar ut platsen för
+// Följ-provet (matFolj, håll kvar, Meny) som körs efter den vanliga stängmätningen.
+const foljHook = (p, id) => hook(p, (h, a) => h.app.focusMenu.onPick('place:' + a), id);
+const PLATSENS_KARTA = '#globe-region-chip:not([hidden]), #flat-region:not([hidden])';
+UTANFOR['platsens-karta'] = { markeras: false, fokusKrav: false, rot: PLATSENS_KARTA, oppnare: null, oppna: async (p) => { await foljHook(p, 'smaland'); await p.waitForSelector(PLATSENS_KARTA, { state: 'visible', timeout: 8000 }); await p.waitForTimeout(1500); } };
+for (const plats of ['smaland', 'kazakstan']) {
+  UTANFOR[`folj-${plats}-paus`] = { markeras: false, fokusKrav: false, escUndantag: 'stängregeln del 3', folj: plats, rot: '#focus-bar', oppnare: null, oppna: async (p) => {
+    await foljHook(p, plats);
+    await p.waitForSelector('#focus-bar:not([hidden])', { timeout: 6000 });
+    await p.waitForTimeout(2000);
+    await tryckSpela(p, PEK);
+    if ((await vantaPaus(p, 40000)) == null) throw new Error('ingen paus efter Spela');
+    await p.waitForTimeout(700);
+  } };
+}
+// Följ-provet för en yta med `folj`: öppna om, mät pausen, håll kvar i sex sekunder, Meny medan det spelar, och kontrollera att Fortsätt flyttar spelningen.
+async function foljProv(page, id, r, pekenhet) {
+  await rensa(page, false);
+  await r.oppna(page);
+  const f = { m: await page.evaluate(matFolj) };
+  f.hold = await holdTest(page, FOLJ_GRANS.holdS);
+  f.meny = await menyTest(page, 3.5);
+  const k = await fortsattTillNasta(page, pekenhet);
+  f.kontroll = { gickVidare: k.gickVidare };
+  return f;
+}
+const foljAlla = [];
+
 // Lägen som bara läses för namnlistan: id → hur läget nås.
 const NAMNLAGEN = { 'platt-karta': (p) => klick(p, '#btn-flat'), upptäcktsresor: (p) => klick(p, '#btn-discovery') };
 // Pardörrar: A öppnas, sedan B utan att A stängs. Visar vad som ligger över vad och hur många som är öppna samtidigt. Namn ur RECEPT eller UTANFOR.
@@ -322,6 +356,10 @@ for (const enhetNamn of enheter) {
     try { rad = await mataYta(page, id, r, 'utanför registret', pekenhet, enhetNamn, false); } catch (e) { rad = { id, nadd: false, orsak: String(e.message).split('\n')[0].slice(0, 120) }; await ladda(page).catch(() => {}); }
     rad.grupp = 'utanför registret';
     rad.problem = tolkaYta(rad, { pekenhet });
+    if (r.folj && rad.nadd) { // Följ-provet (#3577): koderna från tolkaFolj läggs till i problemkolumnen, och måtten hamnar i tabellen "Följ plats och paus"
+      try { rad.folj = await foljProv(page, id, r, pekenhet); const fp = tolkaFolj(rad.folj, { pekenhet }); for (const k of fp) if (!rad.problem.includes(k)) rad.problem.push(k); foljAlla.push({ enhet: enhetNamn, lage: id, folj: rad.folj, problem: fp }); }
+      catch (e) { foljAlla.push({ enhet: enhetNamn, lage: id, folj: null, problem: ['ej-nadd'] }); meddelanden.push(`${enhetNamn}: Följ-provet för ${id} gick inte att köra (${String(e.message).split('\n')[0].slice(0, 80)})`); await ladda(page).catch(() => {}); }
+    }
     enhet.rader.push(rad);
     console.log(rad.nadd ? (rad.problem.join(', ') || 'ok') : `ej nådd (${rad.orsak})`);
   }
@@ -398,8 +436,13 @@ for (const e of alla) {
   if (e.utanRecept?.length) extra.push(`- ${e.namn}: ytor i registret utan recept: ${e.utanRecept.join(', ')}`);
   if (e.sidfel?.length) extra.push(`- ${e.namn}: sidfel under mätningen: ${e.sidfel.join(' | ')}`);
 }
+if (foljAlla.length) {
+  extra.push('', '## Följ plats och paus (#3577)', '',
+    'Mätt vid första pausen efter Spela, med riktiga tryck, på en andra öppning av ytan efter stängmätningen. Förklaring av kolumnerna: se Följ-delen i `tools/anvandartest/README.md`. **Meny stoppar spelet** = Fortsätt och Meny trycks samtidigt: står året kvar efter 3,5 s har menyn pausat spelningen.', '',
+    foljRapportMarkdown(foljAlla), '', '**Problemkoder (Följ plats):**', '', foljProblemLista(), '');
+}
 const startrader = alla.map((e) => `- ${e.namn}: öppet vid start: ${[...e.oppetVidStart.reg, ...e.oppetVidStart.ovriga].join(', ') || 'inget'}`);
 fs.writeFileSync(path.join(ut, 'rapport.md'), [rapport, '## Öppet vid start', '', ...startrader, ...extra, ''].join('\n'));
-fs.writeFileSync(path.join(ut, 'data.json'), JSON.stringify({ meta, enheter: alla, par: parAlla, namn }, null, 1));
+fs.writeFileSync(path.join(ut, 'data.json'), JSON.stringify({ meta, enheter: alla, par: parAlla, namn, folj: foljAlla }, null, 1));
 console.log('Klart: ' + path.join(ut, 'rapport.md'));
 process.exit(0);
