@@ -21,7 +21,7 @@ js/controllers/ground.js kartbotten i platsens karta: ger raderna med kind "grun
 js/controllers/linjer.js vald linje, linjens namn vid dess mitt, knappen Visa linjen på kartan i händelsens kort och kameran mot linjens mitt i smal skärm; klick och hovring räknas i skärmpixlar (#3463, del av #3460)
 js/model.js           språk, kategorier, granskningsstatus, tidsformat, laddning
 js/i18n.js            språkval och gränssnittets texter: ui('nyckel') ur data/ui/<språk>.json och data-i18n i index.html (#63)
-js/url-state.js       adressformatet för delbara länkar och Bakåt/Framåt (#501, #64)
+js/url-state.js       adressformatet för delbara länkar och Bakåt/Framåt (#501, #64); fälten j och js bär jämförelsens andra tid och skiljelinje (#3550)
 js/search-index.js    sökningens index och matchning (#570)
 js/theme-lines.js    ett temas linjer: themeRouteIds(routes, eventIds) ger id:n på de synliga linjer vars route.event hör till temats händelser; inget nytt fält i data (#3465)
 js/religion-card.js   tro utan stat som kort (en post i data/religions.json utan snapshots): tidlöst kort med raderna Tidsram, Status och Källurval, delas med testerna (#2615)
