@@ -1,6 +1,6 @@
 # Följ en plats på telefon: mätfynden från #3577 verifierade (#3580)
 
-**Datum:** 2026-12-13. Uppföljning av följarket ([beslut 2026-12-13, #3564](2026-12-13-folj-arket-3564.md)) och mätbaslinjen ([docs/ux-review/2026-12-13-folj-plats-matbaslinje-3577.md](../ux-review/2026-12-13-folj-plats-matbaslinje-3577.md)). Inga nya texter, inga nya beroenden, ingen ändrad JS; två CSS-regler.
+**Datum:** 2026-12-13. Uppföljning av följarket ([beslut 2026-12-13, #3564](2026-12-13-folj-arket-3564.md)) och mätbaslinjen ([docs/ux-review/2026-12-13-folj-plats-matbaslinje-3577.md](../ux-review/2026-12-13-folj-plats-matbaslinje-3577.md)). Inga nya texter och inga nya beroenden; CSS-regler och ett mått i `js/controllers/region.js`.
 
 Mätt i Chromium med pekskärm (Playwright, inte riktig Safari) på `main` `9819ca81c` och på grenen, med mätlägena `följ-småland-paus` och `följ-kazakstan-paus` i `tools/anvandartest/kollisionskarta.mjs` och `stangmatning.mjs` (iphone14pro, iphone14pro-liggande, android) och ett eget prov på 852 × 340, 852 × 393, 740 × 360, 667 × 375, 393 × 660 och 360 × 740 som mäter varje knapp i Följ-raden med `elementFromPoint` från mitten (så att den osynliga `::after`-ytan räknas och det som ligger över räknas bort).
 
@@ -29,6 +29,12 @@ Det strider inte mot stängregeln: Escape stänger det översta öppna (registre
 ### 5. Sju lager i liggande, Småland: lämnat (rekommendation)
 Mätt på 852 × 340 vid första pausen: sju lager (årtalet, rutan Platsens karta, zoomknapparna, Följ-raden, tidslinjen, händelsekortet och etiketten vid markören), fri yta 18 % (Kazakstan: fem lager, 30 %). Oförändrat av den här ändringen. Ingen enkel och säker förenkling hittades som inte tar bort något besökaren behöver (kortet visar pausen, rutan är vägen ut ur platsens karta). Rekommendation till ett eget issue, om DasKrokodil vill: i liggande telefon kan etiketten vid markören döljas medan händelsekortet visar samma händelse, och rutan Platsens karta kan bli bara knappen Stäng (utan förklaringsraderna) medan ett kort är öppet. Båda ändrar utseendet och kräver beslut.
 
+## Tillägg: kontrollen #1952 var röd sedan följarket (rättat)
+Dirigenten lade till webbläsarkontrollen "regionvyn på en liggande telefon: … (#1952)", grön på `8a62f9e89` och röd sedan #3576 (`258fd51ba`). Två orsaker, båda följder av att följarket (#3564) lägger Följ-raden direkt ovanför tidsraden (`--timebar-top`), 15–16 px högre än förut i liggande telefon:
+- **Glob 800 × 360, kortets kryss gick inte att trycka på.** `placeGlobeChip()` lägger rutan Platsens karta ovanför Följ-raden, så den flyttades upp från 53 px till 37 px. Rutan ligger med flit över kortet (`--z-regionruta`, #1900), och kortets kryss (27–71 px) täcktes i mitten. Förut låg rutan också över krysset, men under dess mittpunkt. **Rättat:** med platskortet öppet (`.has-detail`) står rutan i bred, låg layout till vänster om kortet (`right: gut + 394 px + 8 px`), så att varken krysset eller Lämna platsens karta täcks; årtalet till vänster täcks inte på 800 px.
+- **Platt karta 640 × 360, Affisch låg under Följ-raden.** Zoomknapparna stod i en kolumn (4–192 px) och Följ-raden börjar nu vid 183 px. **Rättat:** i smal, låg liggande layout står de två och två (+ −, Hela världen Affisch, 114 × 92 px, slutar vid 96 px); i bred låg layout är de oförändrade. Två kolumner med Affisch över båda (som i bred layout) provades först men tog så mycket karta att den fria ytan blev 43,8 % (golvet är 44 %). `ZOOM_LOW.narrow` i `js/controllers/region.js` (måttet som ramen räknar med) är ändrat till 114 × 92.
+Kontrollen är oförändrad och grön, liksom "regionvyn: Lämna platsens karta går att trycka på på låg yta … (#1900)" (rättad i #3581, ihopslagen i grenen).
+
 ## Prov
 Två nya kontroller i `tests/webblasare.mjs` (mobiljobbet), röda på `main` och gröna på grenen:
 - "följarket i liggande telefon: varje knapp i Följ-raden har minst 44 × 44 px träffyta och raden blir inte högre (#3580)" (852 × 340 Småland och Kazakstan, 740 × 360 Kazakstan). Röd på `main`: `focus-exit 145×32`.
@@ -37,4 +43,4 @@ Två nya kontroller i `tests/webblasare.mjs` (mobiljobbet), röda på `main` och
 Skärmbilder före och efter (852 × 340 Småland, 740 × 360 och 360 × 740 Kazakstan): grenen `skarmbilder`, mappen `issue-3580/`.
 
 ## Berör
-`css/style.css`, `tests/webblasare.mjs`; #3580, #3577, #3564, #3557, #1667, #1952, #1309, #3522.
+`css/style.css`, `js/controllers/region.js`, `tests/webblasare.mjs`; #3580, #3577, #3564, #3557, #1667, #1952, #1900, #1309, #3522.

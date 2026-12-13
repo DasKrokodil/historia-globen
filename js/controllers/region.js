@@ -52,7 +52,7 @@ const GUT = 16, ZOOM_TOP = 12, ZOOM_GAP = 12;
  * Zoomknapparna i en låg liggande yta (#1952), 4 px från kanten: bred layout i två kolumner på 44 px med Affisch över båda
  * (2 × 44 + 4 px, 3 × 44 + 2 × 4 px), smal layout en kolumn (Affisch cirka 66 px bred, 4 × 44 + 3 × 4 px).
  */
-const ZOOM_LOW = { narrow: { w: 66, h: 188 }, wide: { w: 92, h: 140 } }, ZOOM_TOP_LOW = 4;
+const ZOOM_LOW = { narrow: { w: 114, h: 92 }, wide: { w: 92, h: 140 } }, ZOOM_TOP_LOW = 4; // två kolumner i båda (#3580: i smal layout förut en kolumn, 66 × 188)
 /**
  * Hjälpraderna i rutan (hur man trycker, vad den streckade ringen är) i stående mobil (#3345): öppna första gången platsens karta visas, sedan bakom
  * ?-knappen. Att de har setts sparas i localStorage (som tipset i legend.js); utan lagring visas de varje gång.
