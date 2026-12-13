@@ -87,6 +87,35 @@
         "es": "Sus tres acontecimientos tuvieron lugar en 1945, en tres continentes distintos. ¿Empezaron antes de la guerra o durante ella? ¿Tenían relación con la guerra o sucedieron al margen de ella? Mire la ficha y las fuentes de abajo.",
         "fr": "Vos trois événements ont eu lieu en 1945, sur trois continents différents. Ont-ils commencé avant la guerre ou pendant celle-ci ? Étaient-ils liés à la guerre, ou se sont-ils produits en marge de celle-ci ? Regardez la fiche et les sources ci-dessous."
       }
+    },
+    {
+      "id": "samtidighetsjakten-1962",
+      "kind": "hunt",
+      "lesson": "kalla-kriget",
+      "year": 1962,
+      "window": 0,
+      "count": 3,
+      "title": {
+        "sv": "Samtidighetsjakten: år 1962",
+        "en": "The same-time hunt: the year 1962",
+        "de": "Die Gleichzeitigkeitsjagd: das Jahr 1962",
+        "es": "La caza de la simultaneidad: el año 1962",
+        "fr": "La chasse au même moment : l’année 1962"
+      },
+      "task": {
+        "sv": "Hitta tre händelser i tre olika världsdelar som pågick år 1962, året då Kubakrisen ställde USA och Sovjetunionen mot varandra. Öppna en händelse på globen eller i Samtidigt och tryck på Lägg till i jakten.",
+        "en": "Find three events on three different continents that were going on in 1962, the year the Cuban Missile Crisis set the United States and the Soviet Union against each other. Open an event on the globe or in Meanwhile and press Add to the hunt.",
+        "de": "Finden Sie drei Ereignisse auf drei verschiedenen Kontinenten, die im Jahr 1962 stattfanden, dem Jahr, in dem die Kubakrise die USA und die Sowjetunion gegeneinander stellte. Öffnen Sie ein Ereignis auf dem Globus oder unter Gleichzeitig und drücken Sie auf Zur Jagd hinzufügen.",
+        "es": "Encuentre tres acontecimientos en tres continentes distintos que tuvieron lugar en 1962, el año en que la crisis de los misiles de Cuba enfrentó a Estados Unidos y a la Unión Soviética. Abra un acontecimiento en el globo o en Al mismo tiempo y pulse Añadir a la caza.",
+        "fr": "Trouvez trois événements sur trois continents différents qui ont eu lieu en 1962, l’année où la crise des missiles de Cuba a opposé les États-Unis et l’Union soviétique. Ouvrez un événement sur le globe ou dans Au même moment et appuyez sur Ajouter à la chasse."
+      },
+      "reflection": {
+        "sv": "Dina tre händelser pågick år 1962, i tre olika världsdelar. Hängde de ihop med motsättningen mellan USA och Sovjetunionen, eller hände de vid sidan av den? Titta i faktarutan och i källorna nedan.",
+        "en": "Your three events were going on in 1962, on three different continents. Were they connected to the conflict between the United States and the Soviet Union, or did they happen alongside it? Look at the fact box and the sources below.",
+        "de": "Ihre drei Ereignisse fanden im Jahr 1962 auf drei verschiedenen Kontinenten statt. Hingen sie mit dem Gegensatz zwischen den USA und der Sowjetunion zusammen, oder geschahen sie unabhängig davon? Sehen Sie sich den Faktenkasten und die Quellen unten an.",
+        "es": "Sus tres acontecimientos tuvieron lugar en 1962, en tres continentes distintos. ¿Tenían relación con el enfrentamiento entre Estados Unidos y la Unión Soviética o sucedieron al margen de él? Mire la ficha y las fuentes de abajo.",
+        "fr": "Vos trois événements ont eu lieu en 1962, sur trois continents différents. Étaient-ils liés à l’opposition entre les États-Unis et l’Union soviétique, ou se sont-ils produits en marge de celle-ci ? Regardez la fiche et les sources ci-dessous."
+      }
     }
   ]
 }
