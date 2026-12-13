@@ -21,6 +21,8 @@
 //                      källor som turens steg anger, och svaret säger bara det som de källorna säger
 //           glossary   valfritt (#1316): ordförklaringar på elevbladet, 1–8 poster { term, text, sources } (term och
 //                      text per språk); källorna är källor som turens steg anger
+//           gymnasium  valfritt (#3544): ett litet fält "För gymnasiet" på lärarbladet, { text, sources }; text per språk och
+//                      minst en källa som finns i data/sources.json (Skolverkets ämnesplan för gymnasiet eller turens egna källor)
 //           lock       valfritt: lektionsläget (#795, länken #t=<id>&m=lektion): { years?, layers?, escape? }
 //                      years   [från, till]: tidslinjen stannar i intervallet (alla steg ligger inom det och det har
 //                              händelser från minst två världsdelar)
@@ -201,7 +203,18 @@ function lessonProblems(l, known, tour) {
   if (l.exitAnswer != null) answerProblems(l.exitAnswer, tourSources, false, 'svaret på exit ticket (exitAnswer)').forEach(p => out.push(`lesson: ${p}`));
   if (l.glossary != null) glossaryProblems(l.glossary, tourSources).forEach(p => out.push(p));
   if (l.sourceDetective != null) detectiveProblems(l.sourceDetective, tour.steps, known).forEach(p => out.push(p));
+  if (l.gymnasium != null) gymnasiumProblems(l.gymnasium, known).forEach(p => out.push(p));
   if (l.lock != null) lockProblems(l.lock, known, tour).forEach(p => out.push(p));
+  return out;
+}
+
+/** Fältet "För gymnasiet" (lesson.gymnasium, #3544): text per språk och minst en källa som finns i källregistret. */
+function gymnasiumProblems(g, known) {
+  if (!g || typeof g !== 'object' || Array.isArray(g)) return ['lesson: "För gymnasiet" (gymnasium) ska vara ett objekt.'];
+  const out = [];
+  if (!isText(g.text)) out.push('lesson: "För gymnasiet" saknar text (gymnasium.text.sv).');
+  if (!Array.isArray(g.sources) || !g.sources.length) out.push('lesson: "För gymnasiet" saknar källor (gymnasium.sources).');
+  else for (const id of g.sources) if (known.sources && !known.sources.has(id)) out.push(`lesson: "För gymnasiet": källan ${id} finns inte.`);
   return out;
 }
 
