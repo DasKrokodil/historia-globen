@@ -282,6 +282,14 @@ export class RegionMarks {
     const label = labels.find(l => l.it.e.id === this.hover) ?? labels.find(l => l.it.e.id === this.mark) ?? null;
     if (label) {
       const el = this._label(label.it);
+      // En lång rubrik bryts på två rader i en smal karta (css/style.css, .region-label, #3562): bredden hänger på kartans bredd, så måttet tas om när den ändras,
+      // och mäts här om etiketten redan syns, så att den läggs inom kartans kant redan i första ritningen
+      if (el._mapW !== W) { el._mapW = W; el._w = undefined; }
+      if (el._w === undefined) {
+        if (!el.isConnected) { el.style.visibility = 'hidden'; this.box.append(el); } // en ny etikett mäts på plats; _place lägger den i ordning och visar den
+        if (el.offsetWidth) { el._w = el.offsetWidth; el._h = el.offsetHeight; }
+        el.style.visibility = '';
+      }
       const size = { w: el._w ?? 160, h: el._h ?? 24 };
       const own = box(label.x, label.y, R + 3);
       const others = blocked.filter(bx => !(bx.x0 === own.x0 && bx.y0 === own.y0));
