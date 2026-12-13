@@ -68,7 +68,7 @@ export function installera() {
     return { w: ext(-1, 0) + ext(1, 0) + 1, h: ext(0, -1) + ext(0, 1) + 1 };
   };
   const KRYSS = /^(×|✕|✖|x)$/i;
-  const STANG = /(^|\s)(stäng|close|avsluta|klar|dölj|tillbaka|lämna turen|lämna lektionen|fermer|schließen|cerrar)(\s|$)/i;
+  const STANG = /(^|\s)(stäng|close|avsluta|klar|dölj|tillbaka|sluta följa|lämna turen|lämna lektionen|fermer|schließen|cerrar)(\s|$)/i;
   const kandidater = (rot) => [...rot.querySelectorAll('button, a[href], [role=button], [data-close]')].filter((e) => sm.synlig(e) && !sm.klippt(e));
   /**
    * Letar efter ytans synliga stängsätt i `rot`: först ett kryss (×), sedan en knapp med ordet Stäng, Klar, Avsluta eller Dölj. Finns inget

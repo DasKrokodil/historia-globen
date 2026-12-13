@@ -12,6 +12,10 @@ export function enhetsprofil(namn) {
     iphone13: { beskrivning: 'iPhone 13, stående (390×664 synlig yta)', puls: true, ctx: mobil(devices['iPhone 13'], 2) },
     'iphone13-liggande': { beskrivning: 'iPhone 13, liggande', puls: true, ctx: mobil(devices['iPhone 13 landscape'], 2) },
     android: { beskrivning: 'Liten Android, 360×740', puls: true, ctx: { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 13; Pixel) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36' } },
+    // Följ en plats och spela (#3577, underlag docs/ux-review/2026-12-13-folj-plats-spela.md): en iPhone med Safaris verktygsfält synlig, stående
+    // 393×660, och liggande 852×340 (inte Playwrights 734×343 eller 750×342, som ligger under brytpunkten 761 px: den breda layouten nås då aldrig)
+    iphone14pro: { beskrivning: 'iPhone 14 Pro i Safari, stående (393×660 synlig yta)', puls: true, ctx: mobil({ ...devices['iPhone 13'], viewport: { width: 393, height: 660 }, screen: { width: 393, height: 852 } }, 2) },
+    'iphone14pro-liggande': { beskrivning: 'iPhone 14 Pro i Safari, liggande (852×340 synlig yta)', puls: true, ctx: mobil({ ...devices['iPhone 13'], viewport: { width: 852, height: 340 }, screen: { width: 852, height: 393 } }, 2) },
     mobil400: { beskrivning: 'Mobil 400×800 (pekskärm), måttet som regressionsmätningen använder', puls: true, ctx: { viewport: { width: 400, height: 800 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true } },
     // Surfplatta
     ipad: { beskrivning: 'iPad stående (810×1080)', puls: true, ctx: { ...devices['iPad (gen 7)'], deviceScaleFactor: 1 } },
@@ -30,4 +34,4 @@ export function enhetsprofil(namn) {
   return p;
 }
 
-export const ENHETSNAMN = ['mobil400', 'iphone13', 'iphone13-liggande', 'android', 'ipad', 'ipad-liggande', 'ipadpro11', 'dator', 'dator1280', 'dator125', 'dator1366', 'projektor', 'zoom200'];
+export const ENHETSNAMN = ['mobil400', 'iphone13', 'iphone14pro', 'iphone14pro-liggande', 'iphone13-liggande', 'android', 'ipad', 'ipad-liggande', 'ipadpro11', 'dator', 'dator1280', 'dator125', 'dator1366', 'projektor', 'zoom200'];
