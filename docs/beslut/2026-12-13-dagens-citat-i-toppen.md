@@ -19,3 +19,11 @@ Citatet gömdes bakom Mer → Dagens citat och blev sällan sett. "även N år f
 ## Följer av
 
 Nya texter (`quote.strip.*`) finns på sv, en, de, es och fr. `time.windowYearsWords` är borttagen. Inga nya beroenden, ingen ny data. UX-granskning av ytan sker i batch före release (beslut 2026-11-23).
+
+## Efter UX-granskningen (samma dag)
+
+- Raden har en synlig etikett "Dagens citat" och, för översatta citat, märkningen av översättningen på samma rad. Årtalet i signaturen står i ljusare färg.
+- **Visa hela** visas bara när texten är kapad och fäller ut den; **Visa originalet (språk)** styr bara originalet och säger originalets språk.
+- I smal vy utelämnas verket i signaturen (det står i kortet under Mer).
+- Förklaringen av tonade markörer, som försvann från raden under årtalet, står nu synligt i Hjälp, Mer om tidslinjen ("Tonade markörer", `help.s6`).
+- Inte gjort: en inställning för att dölja raden (ny inställning, kräver DasKrokodils ja).

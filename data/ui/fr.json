@@ -212,6 +212,8 @@
   "help.s4k": "Au clavier : déplacez la vue avec les touches fléchées pour mettre le lieu au centre, puis appuyez sur Entrée.",
   "help.s5": "Deux curseurs",
   "help.s5t": "La frise a deux curseurs, et celui qui s’affiche suit l’année. Les boutons au-dessus du curseur, « Avant 3000 av. J.-C. » et « De 3000 av. J.-C. à aujourd’hui », changent de curseur. Quand vous faites glisser, le mouvement s’arrête au bord, mais les boutons de pas, la lecture et « Aller à une année » vous font franchir la limite.",
+  "help.s6": "Repères estompés",
+  "help.s6t": "Les repères estompés datent d’un peu avant ou après l’année : ils sont proches dans le temps, mais pas simultanés. La durée de cet intervalle dépend de l’endroit où l’on se trouve sur la frise : courte à l’époque récente, bien plus longue pour la préhistoire. La liste Au même moment indique, pour chaque événement, combien d’années avant ou après il se situe.",
   "help.s5k": "Au clavier, les touches fléchées vous font aussi franchir la limite, et Début et Fin vont aux extrémités du curseur.",
   "help.moreTimeline": "En savoir plus sur la frise",
   "help.marks": "Marqueurs, groupes et religions",
@@ -1424,9 +1426,12 @@
   "quote.go": "Aller à {year}",
   "quote.goEvent": "Aller à {year} et ouvrir l’événement",
   "quote.empty": "Aucune citation n’a pu être chargée.",
-  "quote.strip.own": "traduction d’Historia-globen",
+  "quote.strip.own": "traduction propre d’Historia-globen",
   "quote.strip.source": "Source",
   "quote.strip.sourceLabel": "Source : {title} (s’ouvre dans un nouvel onglet)",
   "quote.strip.original": "Voir l’original",
-  "quote.strip.hideOriginal": "Masquer l’original"
+  "quote.strip.hideOriginal": "Masquer l’original",
+  "quote.strip.less": "Voir moins",
+  "quote.strip.more": "Voir tout",
+  "quote.strip.originalLang": "Voir l’original ({lang})"
 }
