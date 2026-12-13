@@ -4231,7 +4231,7 @@ span.theme-event:hover { background: none; outline: none; }
 /* ---- Jämför två tider (#248, steg 3 #3485; js/ui/comparebar.js) ----
    Knappen syns bara på dator (läget är dator först, beslutet 2026-12-12); i smal skärm döljs den. Skiljelinjen på globen är en lodrät mässingslinje
    med en riktig range som knopp: spåret är osynligt och bara knoppen tar emot tryck (pointer-events), så att dragning på globen runt den fungerar som vanligt. */
-@media (max-width: 760px) { .btn-compare { display: none; } }
+@media (max-width: 760px), (max-height: 600px) { .btn-compare { display: none; } } /* också i liggande telefon: menyraden ska inte få en rad till */
 .year-side { align-self: center; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .year-side[hidden] { display: none; }
 .year-jump-2[hidden] { display: none; }

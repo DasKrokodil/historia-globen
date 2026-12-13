@@ -52,7 +52,7 @@ export function createCompare(app) {
    */
   function blocked() {
     if (canvas) return null;
-    if (globe.mobileTexture || (typeof matchMedia === 'function' && !matchMedia('(min-width: 761px)').matches)) return 'narrow';
+    if (globe.mobileTexture || (typeof matchMedia === 'function' && !matchMedia('(min-width: 761px) and (min-height: 601px)').matches)) return 'narrow';
     if (globe._flatView) return 'flat';
     if (!store.canEnter('jamfor')) return 'mode';
     return null;
