@@ -10,7 +10,7 @@ const doc = JSON.parse(readFileSync(new URL('../data/perioder.json', import.meta
 const all = doc.divisions.flatMap(d => d.periods);
 const r = id => periodToRange(all.find(p => p.id === id), MIN, MAX);
 
-test('det finns tolv perioder', () => assert.equal(all.length, 12));
+test('det finns femton perioder', () => assert.equal(all.length, 15));
 
 test('vanliga perioder behåller sina årtal och är varken klippta eller öppna', () => {
   assert.deepEqual(r('norden-800-1500'), { from: 800, to: 1500, clippedStart: false, openEnd: false });

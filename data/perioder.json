@@ -239,18 +239,18 @@
     {
       "id": "industrialiseringen",
       "name": {
-        "sv": "Industrialiseringen (Storbritannien, Sverige och Tyskland)",
-        "en": "Industrialisation (Britain, Sweden and Germany)",
-        "de": "Die Industrialisierung (Großbritannien, Schweden und Deutschland)",
-        "es": "La industrialización (Gran Bretaña, Suecia y Alemania)",
-        "fr": "L'industrialisation (Grande-Bretagne, Suède et Allemagne)"
+        "sv": "Industrialiseringen (Storbritannien, Sverige, Tyskland, Belgien, USA och Japan)",
+        "en": "Industrialisation (Britain, Sweden, Germany, Belgium, the USA and Japan)",
+        "de": "Die Industrialisierung (Großbritannien, Schweden, Deutschland, Belgien, USA und Japan)",
+        "es": "La industrialización (Gran Bretaña, Suecia, Alemania, Bélgica, Estados Unidos y Japón)",
+        "fr": "L'industrialisation (Grande-Bretagne, Suède, Allemagne, Belgique, États-Unis et Japon)"
       },
       "simplification": {
-        "sv": "Indelningen har tre perioder: den brittiska industriella revolutionen (cirka 1760–1840, enligt engelska Wikipedia), den tidiga industrialiseringen i Sverige (cirka 1800–1900, årtalen ur Lgr22 för åk 4–6) och genombrottsfasen i Tyskland (cirka 1830–1873, enligt tyska Wikipedia). De tre perioderna är inte jämförbara: den tyska är bara genombrottet (take-off), inte hela industrialiseringen. Andra länder har ingen egen period här: för Belgien anger källorna bara en början (1820-talet) och inget slutår, för USA bara att textilfabrikerna byggdes från 1790-talet och för Japan bara att den började omkring 1870. Årtalen är ungefärliga och historiker är inte överens om exakt när industrialiseringen började och slutade, så indelningen är en förenkling.",
-        "en": "The division has three periods: the British Industrial Revolution (about 1760–1840, according to English Wikipedia), the early industrialisation of Sweden (about 1800–1900, the years from Lgr22 for grades 4–6) and the breakthrough phase in Germany (about 1830–1873, according to German Wikipedia). The three periods are not comparable: the German one is only the take-off, not the whole of industrialisation. Other countries have no period of their own here: for Belgium the sources give only a beginning (the 1820s) and no end year, for the USA only that textile factories were built from the 1790s and for Japan only that it began around 1870. The years are approximate and historians do not agree on exactly when industrialisation began and ended, so the division is a simplification.",
-        "de": "Die Einteilung hat drei Perioden: die britische Industrielle Revolution (etwa 1760–1840, laut der englischen Wikipedia), die frühe Industrialisierung Schwedens (etwa 1800–1900, die Jahre aus Lgr22 für die Klassen 4–6) und die Durchbruchsphase in Deutschland (etwa 1830–1873, laut der deutschen Wikipedia). Die drei Perioden sind nicht vergleichbar: Die deutsche ist nur der Durchbruch („take off“), nicht die gesamte Industrialisierung. Andere Länder haben hier keine eigene Periode: Für Belgien nennen die Quellen nur einen Beginn (die 1820er Jahre) und kein Endjahr, für die USA nur, dass Textilfabriken ab den 1790er Jahren gebaut wurden, und für Japan nur, dass sie um 1870 begann. Die Jahreszahlen sind ungefähr, und die Historiker sind sich nicht einig, wann die Industrialisierung genau begann und endete; die Einteilung ist daher eine Vereinfachung.",
-        "es": "La división tiene tres períodos: la Revolución Industrial británica (hacia 1760–1840, según la Wikipedia en inglés), la temprana industrialización de Suecia (hacia 1800–1900, los años de Lgr22 para los cursos 4–6) y la fase de despegue en Alemania (hacia 1830–1873, según la Wikipedia en alemán). Los tres períodos no son comparables: el alemán es solo el despegue («take off»), no toda la industrialización. Otros países no tienen aquí período propio: para Bélgica las fuentes solo dan un comienzo (la década de 1820) y ningún año final, para Estados Unidos solo que las fábricas textiles se construyeron desde la década de 1790 y para Japón solo que empezó hacia 1870. Los años son aproximados y los historiadores no coinciden en cuándo empezó y terminó exactamente la industrialización, así que la división es una simplificación.",
-        "fr": "La répartition compte trois périodes : la révolution industrielle britannique (vers 1760–1840, selon Wikipédia en anglais), l'industrialisation précoce de la Suède (vers 1800–1900, les années de Lgr22 pour les classes 4 à 6) et la phase de décollage en Allemagne (vers 1830–1873, selon Wikipédia en allemand). Les trois périodes ne sont pas comparables : la période allemande n'est que le décollage (« take off »), pas toute l'industrialisation. D'autres pays n'ont pas de période propre ici : pour la Belgique, les sources ne donnent qu'un début (les années 1820) et aucune année de fin, pour les États-Unis seulement que des usines textiles ont été construites à partir des années 1790 et pour le Japon seulement qu'elle a commencé vers 1870. Les années sont approximatives et les historiens ne s'accordent pas sur le moment exact du début et de la fin de l'industrialisation ; la répartition est donc une simplification."
+        "sv": "Indelningen har sex perioder: den brittiska industriella revolutionen (cirka 1760–1840, enligt engelska Wikipedia), den tidiga industrialiseringen i Sverige (cirka 1800–1900, årtalen ur Lgr22 för åk 4–6), genombrottsfasen i Tyskland (cirka 1830–1873, enligt tyska Wikipedia) samt början i Belgien (från cirka 1820), USA (från cirka 1790) och Japan (från cirka 1870), enligt engelska Wikipedia. De sex perioderna är inte jämförbara: den tyska är bara genombrottet, och för Belgien, USA och Japan anger källorna bara en början och inget slutår. De tre är därför öppna perioder, som knappen visar som ”till i dag”; det betyder inte att industrialiseringen pågår än, bara att slutet inte är angivet. Årtalen är ungefärliga och historiker är inte överens om exakt när industrialiseringen började och slutade, så indelningen är en förenkling.",
+        "en": "The division has six periods: the British Industrial Revolution (about 1760–1840, according to English Wikipedia), the early industrialisation of Sweden (about 1800–1900, the years from Lgr22 for grades 4–6), the breakthrough phase in Germany (about 1830–1873, according to German Wikipedia) and the beginnings in Belgium (from about 1820), the USA (from about 1790) and Japan (from about 1870), according to English Wikipedia. The six periods are not comparable: the German one is only the breakthrough, and for Belgium, the USA and Japan the sources give only a beginning and no end year. The three are therefore open periods, which the button shows as “to today”; that does not mean industrialisation is still going on, only that no end is given. The years are approximate and historians do not agree on exactly when industrialisation began and ended, so the division is a simplification.",
+        "de": "Die Einteilung hat sechs Perioden: die britische Industrielle Revolution (etwa 1760–1840, laut der englischen Wikipedia), die frühe Industrialisierung Schwedens (etwa 1800–1900, die Jahre aus Lgr22 für die Klassen 4–6), die Durchbruchsphase in Deutschland (etwa 1830–1873, laut der deutschen Wikipedia) sowie die Anfänge in Belgien (ab etwa 1820), den USA (ab etwa 1790) und Japan (ab etwa 1870), laut der englischen Wikipedia. Die sechs Perioden sind nicht vergleichbar: Die deutsche ist nur der Durchbruch, und für Belgien, die USA und Japan nennen die Quellen nur einen Beginn und kein Endjahr. Die drei sind deshalb offene Perioden, die die Schaltfläche als „bis heute“ anzeigt; das heißt nicht, dass die Industrialisierung noch andauert, sondern nur, dass kein Ende angegeben ist. Die Jahreszahlen sind ungefähr, und die Historiker sind sich nicht einig, wann die Industrialisierung genau begann und endete; die Einteilung ist daher eine Vereinfachung.",
+        "es": "La división tiene seis períodos: la Revolución Industrial británica (hacia 1760–1840, según la Wikipedia en inglés), la temprana industrialización de Suecia (hacia 1800–1900, los años de Lgr22 para los cursos 4–6), la fase de despegue en Alemania (hacia 1830–1873, según la Wikipedia en alemán) y los comienzos en Bélgica (desde aproximadamente 1820), Estados Unidos (desde aproximadamente 1790) y Japón (desde aproximadamente 1870), según la Wikipedia en inglés. Los seis períodos no son comparables: el alemán es solo el despegue, y para Bélgica, Estados Unidos y Japón las fuentes solo dan un comienzo y ningún año final. Por eso los tres son períodos abiertos, que el botón muestra como «hasta hoy»; eso no significa que la industrialización continúe, sino solo que no se indica un final. Los años son aproximados y los historiadores no coinciden en cuándo empezó y terminó exactamente la industrialización, así que la división es una simplificación.",
+        "fr": "La répartition compte six périodes : la révolution industrielle britannique (vers 1760–1840, selon Wikipédia en anglais), l'industrialisation précoce de la Suède (vers 1800–1900, les années de Lgr22 pour les classes 4 à 6), la phase de décollage en Allemagne (vers 1830–1873, selon Wikipédia en allemand) ainsi que les débuts en Belgique (à partir d'environ 1820), aux États-Unis (à partir d'environ 1790) et au Japon (à partir d'environ 1870), selon Wikipédia en anglais. Les six périodes ne sont pas comparables : la période allemande n'est que le décollage, et pour la Belgique, les États-Unis et le Japon, les sources ne donnent qu'un début et aucune année de fin. Les trois sont donc des périodes ouvertes, que le bouton affiche comme « jusqu'à aujourd'hui » ; cela ne signifie pas que l'industrialisation se poursuit, seulement qu'aucune fin n'est indiquée. Les années sont approximatives et les historiens ne s'accordent pas sur le moment exact du début et de la fin de l'industrialisation ; la répartition est donc une simplification."
       },
       "periods": [
         {
@@ -325,6 +325,78 @@
           "sources": [
             "dewp-industrielle-revolution-deutschland",
             "munro-german-industrialization-2013"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "industrialiseringen-belgien",
+          "start": 1820,
+          "open": true,
+          "edtf": "1820~/..",
+          "name": {
+            "sv": "Industrialiseringen i Belgien, från cirka 1820",
+            "en": "Industrialisation in Belgium, from about 1820",
+            "de": "Die Industrialisierung in Belgien, ab etwa 1820",
+            "es": "La industrialización en Bélgica, desde aproximadamente 1820",
+            "fr": "L'industrialisation en Belgique, à partir d'environ 1820"
+          },
+          "note": {
+            "sv": "Bara början är belagd. Engelska Wikipedia säger att den industriella revolutionen på kontinenten började i Belgien och Frankrike, och att fabriker med koksmasugnar samt puddel- och valsverk byggdes i kolgruveområdena kring Liège och Charleroi från 1820-talet, särskilt efter att Belgien blev självständigt 1830. Källan anger inget slutår, så perioden är öppen och knappen visar den som ”till i dag”; det betyder inte att industrialiseringen pågår än. Årtalet är ungefärligt.",
+            "en": "Only the beginning is documented. English Wikipedia says that the Industrial Revolution on the Continent began in Belgium and France, and that factories with coke blast furnaces and puddling and rolling mills were built in the coal-mining areas around Liège and Charleroi from the 1820s, especially after Belgium became independent in 1830. The source gives no end year, so the period is open and the button shows it as “to today”; that does not mean industrialisation is still going on. The year is approximate.",
+            "de": "Belegt ist nur der Beginn. Die englische Wikipedia sagt, die Industrielle Revolution auf dem Kontinent habe in Belgien und Frankreich begonnen, und in den Kohlerevieren um Lüttich und Charleroi seien ab den 1820er Jahren Fabriken mit Kokshochöfen sowie Puddel- und Walzwerken gebaut worden, besonders nach der Unabhängigkeit Belgiens 1830. Die Quelle nennt kein Endjahr; die Periode ist daher offen, und die Schaltfläche zeigt sie als „bis heute“. Das heißt nicht, dass die Industrialisierung noch andauert. Die Jahreszahl ist ungefähr.",
+            "es": "Solo está documentado el comienzo. La Wikipedia en inglés dice que la Revolución Industrial en el continente comenzó en Bélgica y Francia, y que desde la década de 1820 se construyeron fábricas con altos hornos de coque y talleres de pudelado y laminación en las zonas mineras de carbón en torno a Lieja y Charleroi, sobre todo tras la independencia de Bélgica en 1830. La fuente no indica año final, así que el período es abierto y el botón lo muestra como «hasta hoy»; eso no significa que la industrialización continúe. El año es aproximado.",
+            "fr": "Seul le début est attesté. Wikipédia en anglais dit que la révolution industrielle sur le continent a commencé en Belgique et en France, et que des usines avec hauts fourneaux au coke, ateliers de puddlage et laminoirs ont été construites dans les bassins houillers autour de Liège et de Charleroi à partir des années 1820, surtout après l'indépendance de la Belgique en 1830. La source n'indique aucune année de fin ; la période est donc ouverte et le bouton l'affiche comme « jusqu'à aujourd'hui » ; cela ne signifie pas que l'industrialisation se poursuit. L'année est approximative."
+          },
+          "sources": [
+            "wp-industrial-revolution"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "industrialiseringen-usa",
+          "start": 1790,
+          "open": true,
+          "edtf": "1790~/..",
+          "name": {
+            "sv": "Industrialiseringen i USA, från cirka 1790",
+            "en": "Industrialisation in the USA, from about 1790",
+            "de": "Die Industrialisierung in den USA, ab etwa 1790",
+            "es": "La industrialización en Estados Unidos, desde aproximadamente 1790",
+            "fr": "L'industrialisation aux États-Unis, à partir d'environ 1790"
+          },
+          "note": {
+            "sv": "Bara början är belagd. Engelska Wikipedia säger att USA började bygga textilfabriker på 1790-talet, och att Samuel Slater 1793 grundade Slater Mill i Pawtucket, Rhode Island. Källan anger inget slutår, så perioden är öppen och knappen visar den som ”till i dag”; det betyder inte att industrialiseringen pågår än. Årtalet är ungefärligt.",
+            "en": "Only the beginning is documented. English Wikipedia says that the USA began building textile factories in the 1790s, and that in 1793 Samuel Slater founded the Slater Mill at Pawtucket, Rhode Island. The source gives no end year, so the period is open and the button shows it as “to today”; that does not mean industrialisation is still going on. The year is approximate.",
+            "de": "Belegt ist nur der Beginn. Die englische Wikipedia sagt, die USA hätten in den 1790er Jahren begonnen, Textilfabriken zu bauen, und Samuel Slater habe 1793 die Slater Mill in Pawtucket, Rhode Island, gegründet. Die Quelle nennt kein Endjahr; die Periode ist daher offen, und die Schaltfläche zeigt sie als „bis heute“. Das heißt nicht, dass die Industrialisierung noch andauert. Die Jahreszahl ist ungefähr.",
+            "es": "Solo está documentado el comienzo. La Wikipedia en inglés dice que Estados Unidos empezó a construir fábricas textiles en la década de 1790 y que en 1793 Samuel Slater fundó la Slater Mill en Pawtucket, Rhode Island. La fuente no indica año final, así que el período es abierto y el botón lo muestra como «hasta hoy»; eso no significa que la industrialización continúe. El año es aproximado.",
+            "fr": "Seul le début est attesté. Wikipédia en anglais dit que les États-Unis ont commencé à construire des usines textiles dans les années 1790, et qu'en 1793 Samuel Slater a fondé la Slater Mill à Pawtucket, dans le Rhode Island. La source n'indique aucune année de fin ; la période est donc ouverte et le bouton l'affiche comme « jusqu'à aujourd'hui » ; cela ne signifie pas que l'industrialisation se poursuit. L'année est approximative."
+          },
+          "sources": [
+            "wp-industrial-revolution"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "industrialiseringen-japan",
+          "start": 1870,
+          "open": true,
+          "edtf": "1870~/..",
+          "name": {
+            "sv": "Industrialiseringen i Japan, från cirka 1870",
+            "en": "Industrialisation in Japan, from about 1870",
+            "de": "Die Industrialisierung in Japan, ab etwa 1870",
+            "es": "La industrialización en Japón, desde aproximadamente 1870",
+            "fr": "L'industrialisation au Japon, à partir d'environ 1870"
+          },
+          "note": {
+            "sv": "Bara början är belagd. Engelska Wikipedia säger att den industriella revolutionen i Japan började omkring 1870, när ledarna under Meijitiden bestämde sig för att komma ikapp västvärlden. Källan anger inget slutår, så perioden är öppen och knappen visar den som ”till i dag”; det betyder inte att industrialiseringen pågår än. Årtalet är ungefärligt och bygger på en enda källa.",
+            "en": "Only the beginning is documented. English Wikipedia says that the Industrial Revolution in Japan began about 1870, as the leaders of the Meiji period decided to catch up with the West. The source gives no end year, so the period is open and the button shows it as “to today”; that does not mean industrialisation is still going on. The year is approximate and rests on a single source.",
+            "de": "Belegt ist nur der Beginn. Die englische Wikipedia sagt, die Industrielle Revolution in Japan habe um 1870 begonnen, als die Führung der Meiji-Zeit beschloss, den Westen einzuholen. Die Quelle nennt kein Endjahr; die Periode ist daher offen, und die Schaltfläche zeigt sie als „bis heute“. Das heißt nicht, dass die Industrialisierung noch andauert. Die Jahreszahl ist ungefähr und beruht auf einer einzigen Quelle.",
+            "es": "Solo está documentado el comienzo. La Wikipedia en inglés dice que la Revolución Industrial en Japón comenzó hacia 1870, cuando los dirigentes de la era Meiji decidieron ponerse al nivel de Occidente. La fuente no indica año final, así que el período es abierto y el botón lo muestra como «hasta hoy»; eso no significa que la industrialización continúe. El año es aproximado y se basa en una sola fuente.",
+            "fr": "Seul le début est attesté. Wikipédia en anglais dit que la révolution industrielle au Japon a commencé vers 1870, lorsque les dirigeants de l'ère Meiji ont décidé de rattraper l'Occident. La source n'indique aucune année de fin ; la période est donc ouverte et le bouton l'affiche comme « jusqu'à aujourd'hui » ; cela ne signifie pas que l'industrialisation se poursuit. L'année est approximative et repose sur une seule source."
+          },
+          "sources": [
+            "wp-industrial-revolution"
           ],
           "review": "source-checked"
         }

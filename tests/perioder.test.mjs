@@ -130,9 +130,9 @@ test('Del 2b: industrialiseringen är en egen indelning med den brittiska revolu
   // #978: den brittiska perioden är inte Sveriges industrialisering, och förenklingstexten säger vad indelningen innehåller.
   for (const l of LANGS) assert.match(industri.name[l], /Storbritannien|Britain|Großbritannien|Gran Bretaña|Grande-Bretagne/, `name.${l}`);
   for (const l of LANGS) assert.match(industri.name[l], /Tyskland|Germany|Deutschland|Alemania|Allemagne/, `name.${l} (Tyskland, #3542)`);
-  assert.match(industri.simplification.sv, /har ingen egen period här/);
-  const [p, se, de] = industri.periods;
-  assert.equal(industri.periods.length, 3);
+  assert.match(industri.simplification.sv, /inte jämförbara/);
+  const [p, se, de, be, us, jp] = industri.periods;
+  assert.equal(industri.periods.length, 6);
   assert.deepEqual([p.id, p.start, p.end], ['industrialiseringen', 1760, 1840]);
   assert.equal(p.edtf, `${edtfYear(p.start)}~/${edtfYear(p.end)}~`);
   assert.deepEqual(p.sources, ['wp-industrial-revolution']);
@@ -156,4 +156,15 @@ test('Del 2b: industrialiseringen är en egen indelning med den brittiska revolu
   for (const l of LANGS) { assert.ok(de.name[l].length > 5, `name.${l}`); assert.match(de.note[l], /1815/, `note.${l}`); assert.match(de.note[l], /1850/, `note.${l}`); }
   assert.match(de.note.sv, /bara genombrottsfasen/);
   assert.match(industri.simplification.sv, /genombrottsfasen i Tyskland/);
+  // Belgien, USA och Japan (#3542, DasKrokodil 2026-12-13: "skippa slutår"): bara en början ur engelska Wikipedia, öppna perioder utan `end`
+  // (som "Från cirka 1900 till i dag"); noten säger att det inte betyder att industrialiseringen pågår än.
+  for (const [q, id, start] of [[be, 'industrialiseringen-belgien', 1820], [us, 'industrialiseringen-usa', 1790], [jp, 'industrialiseringen-japan', 1870]]) {
+    assert.deepEqual([q.id, q.start, q.open, q.end], [id, start, true, undefined]);
+    assert.equal(q.edtf, `${edtfYear(q.start)}~/..`);
+    assert.deepEqual(q.sources, ['wp-industrial-revolution']);
+    assert.equal(q.review, 'source-checked');
+    for (const l of LANGS) { assert.ok(q.name[l].length > 5, `${id} name.${l}`); assert.ok(q.note[l].length > 100, `${id} note.${l}`); }
+    assert.match(q.note.sv, /Bara början är belagd/);
+    assert.match(q.note.sv, /pågår än/);
+  }
 });
