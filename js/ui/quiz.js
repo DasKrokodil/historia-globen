@@ -6,9 +6,15 @@
 // och får sedan vad källorna säger, varifrån missuppfattningen kommer och källorna; räknas inte i poängen, eftersom rätt
 // svar alltid är myt) och tid ur data/quiz.json ("Vad kom först?" och "Vad låg närmast?"; svaret och avståndet räknas
 // fram ur händelsernas årtal). Saknas frågor av en sort blir det en samtidighetsfråga.
-import { t, formatEventTime, isVisibleReview, loadSources, needDetails, loadMisconceptions, loadQuizPosts } from '../model.js';
+import { t, formatEventTime, isVisibleReview, loadSources, needDetails, loadMisconceptions, loadQuizPosts, region } from '../model.js';
 import { ui, LANG } from '../i18n.js';
 import { nextQuestion, nextMyth, nextTime, turnKind, roundGap, funfactFor } from '../quiz-rules.js';
+
+// Världsdelen för felsvaren (#1314): ur händelsens punkt, annars null (då räknas bara kategori och avstånd i tid)
+const regionOf = e => {
+  const [lon, lat] = e.location?.coordinates ?? [];
+  return Number.isFinite(lon) && Number.isFinite(lat) ? region(lat, lon) : null;
+};
 
 const focusable = root => [...root.querySelectorAll('button:not([disabled]), [href]')]
   .filter(el => !el.hidden && el.offsetParent !== null);
@@ -40,7 +46,7 @@ export class Quiz {
   /** Finns det minst en fråga i datan? (annars döljs knappen) */
   get ready() {
     const { funfacts, byId, events } = this.data;
-    return !!nextQuestion(funfacts, byId, events, isVisibleReview, new Set(), () => 0);
+    return !!nextQuestion(funfacts, byId, events, isVisibleReview, new Set(), () => 0, regionOf);
   }
 
   open(opener = null) {
@@ -74,7 +80,7 @@ export class Quiz {
     if (this.title) this.title.textContent = this.titleText;
     if (this.eventLabel) this.eventLabel.textContent = this.eventLabelText;
     if (this.origin) this.origin.hidden = true;
-    const q = nextQuestion(funfacts, byId, events, isVisibleReview, this.asked);
+    const q = nextQuestion(funfacts, byId, events, isVisibleReview, this.asked, Math.random, regionOf);
     this.q = q;
     this.result.hidden = true;
     this.next.hidden = true;
