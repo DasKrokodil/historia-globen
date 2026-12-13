@@ -146,3 +146,22 @@ test('Del 2b: industrialiseringen är en egen indelning med den brittiska revolu
   for (const l of LANGS) { assert.ok(se.name[l].length > 5, `name.${l}`); assert.match(se.note[l], /1790/, `note.${l}`); }
   assert.match(se.note.sv, /läroplanens period/);
 });
+
+const jordbruk = doc.divisions.find(d => d.id === 'jordbrukets-borjan');
+
+test('jordbrukets början (#3479) är en egen indelning, cirka 10 000–2500 f.Kr. (astronomiska år), märkt som förenkling och med oenigheten öppet i note', () => {
+  // en.wikipedia (Neolithic Revolution och Eastern Agricultural Complex), öppnade 2026-12-13: "10,000 to 8,000 BCE in the Fertile Crescent",
+  // östra Nordamerika "c. 2500 BCE" (kartbilden 4 000–3 000 BP, Riverton 1800 f.Kr.). 10 000 f.Kr. = 1 − 10 000 = −9999.
+  assert.ok(jordbruk);
+  for (const key of ['name', 'simplification']) for (const l of LANGS) assert.ok(jordbruk[key][l]?.length > 10, `${key}.${l}`);
+  assert.match(jordbruk.simplification.sv, /förenkling/);
+  const srcIds = new Set(sources.map(s => s.id));
+  assert.equal(jordbruk.periods.length, 1);
+  const [p] = jordbruk.periods;
+  assert.deepEqual([p.id, p.start, p.end], ['jordbruket-vaxer-fram', -9999, -2499]);
+  assert.equal(p.edtf, `${edtfYear(p.start)}~/${edtfYear(p.end)}~`);
+  assert.ok(p.sources.every(s => srcIds.has(s)));
+  assert.equal(p.review, 'source-checked', 'källorna är oense, så inte two-sources');
+  for (const l of LANGS) { assert.ok(p.name[l].length > 5, `name.${l}`); assert.match(p.note[l], /1800/, `note.${l}`); }
+  assert.match(p.note.sv, /Källorna skiljer sig/);
+});
