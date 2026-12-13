@@ -4689,8 +4689,12 @@ async function run(browser, vp) {
   // rätt lang, märkt översättning, källa med exakt plats, och knappen hoppar till citatets år och öppnar faktarutan för händelsen.
   await check('Dagens citat: samma citat hela dagen, ett annat nästa dag, och hopp till året (#2617)', async () => {
     const notes = [];
+    // Playwrights falska klocka (clock.install) gäller hela webbläsarkontexten, inte bara sidan. Egen
+    // kontext så att klockan inte läcker till de delade kontextens senare kontroller (bildlager m.fl.).
+    const clockCtx = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+    try {
     for (const width of [1280, 400]) {
-      const lp = await context.newPage();
+      const lp = await clockCtx.newPage();
       const errs = [];
       lp.on('pageerror', e => errs.push(e.message));
       lp.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -4752,6 +4756,7 @@ async function run(browser, vp) {
         await lp.close();
       }
     }
+    } finally { await clockCtx.close(); }
     return `samma citat hela dagen, annat nästa dag, märkt översättning, källa med plats; ${notes.join(', ')}`;
   });
 
