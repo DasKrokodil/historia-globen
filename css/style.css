@@ -1179,7 +1179,7 @@ body {
 .qs-own { color: var(--parchment-dim); letter-spacing: .02em; }
 .qs-own::before { content: " · "; }
 .qs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 2px 0 0; font-family: var(--f-body); font-size: 12px; }
-.qs-source, .qs-toggle, .qs-more { position: relative; min-height: 24px; min-width: 44px; justify-content: center; pointer-events: auto; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; font: inherit; color: var(--brass-light); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.qs-source, .qs-toggle, .qs-more { cursor: pointer; position: relative; min-height: 24px; min-width: 44px; justify-content: center; pointer-events: auto; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; font: inherit; color: var(--brass-light); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .qs-source::after, .qs-toggle::after, .qs-more::after { content: ""; position: absolute; inset: -10px -6px; }
 .qs-more[hidden] { display: none; }
 .qs-source:hover, .qs-toggle:hover, .qs-more:hover { color: var(--parchment); }
