@@ -34,7 +34,7 @@ import { regionFrame } from '../region-frame.js';
 import { flatKx } from '../flat-kx.js';
 import { RegionMarks } from './region-marks.js';
 import { medalTexture, medalSize, glyph } from '../layers/events.js';
-import { cluster, clusterContents, placeLabels, dotBox } from './clusters.js';
+import { cluster, clusterContents, clusterForTap, placeLabels, dotBox } from './clusters.js';
 import { empireBlocks } from './zoomlevels.js';
 import { CAT, t } from '../model.js';
 import { ui } from '../i18n.js';
@@ -763,7 +763,11 @@ export class FlatMap {
       if (!el) {
         el = document.createElement('button');
         el.type = 'button'; el.className = 'gcluster';
-        el.addEventListener('click', () => this.zoomBy(2, { x: el._x, y: el._y }));
+        // Träffytorna är 46 px (css): där två skär varandra tillhör trycket klustret med närmaste mitt (#3502)
+        el.addEventListener('click', ev => {
+          const hit = clusterForTap(ev, el, this._clusterPool);
+          if (hit !== el) hit.click(); else this.zoomBy(2, { x: el._x, y: el._y });
+        });
         this.labels.append(el); this._clusterPool[i] = el;
       }
       const key = c.members.map(m => m.e.id).join();

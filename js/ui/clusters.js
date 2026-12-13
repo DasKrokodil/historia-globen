@@ -35,6 +35,34 @@ export function cluster(items, radius = RADIUS) {
 }
 
 /**
+ * Närmaste mittpunkt (#3502). Klusterknappens osynliga träffyta är 46 × 46 px (css, ::before), så ytorna hos två kluster som ligger tätt (mitt
+ * mot mitt minst RADIUS px isär) kan skära varandra, och webbläsaren ger då trycket till den knapp som ligger överst i dokumentet. Ett tryck ska
+ * i stället tillhöra klustret vars mitt ligger närmast. centers: [{ x, y }]; ger index, eller -1 utan kluster. Lika avstånd ger det första.
+ */
+export function nearestCenter(centers, x, y) {
+  let best = -1, bestD = Infinity;
+  centers.forEach((c, i) => { const d = Math.hypot(c.x - x, c.y - y); if (d < bestD) { best = i; bestD = d; } });
+  return best;
+}
+
+/**
+ * Vilken klusterknapp ett tryck (click-händelsen ev, som fick knappen own) hör till (#3502): den vars mitt ligger närmast tryckpunkten, annars own.
+ * pool: klusterknapparna (dolda hoppas över). Klick utan pekposition (tangentbord, Enter eller Mellanslag, och klick från kod har
+ * detail 0) går alltid till own, så att tangentbordet och skärmläsare inte påverkas. Own byts bara mot ett kluster som är tydligt närmare (0,5 px).
+ */
+export function clusterForTap(ev, own, pool) {
+  if (!ev.detail) return own;
+  const els = pool.filter(el => el && !el.hidden && el.getClientRects().length);
+  const centers = els.map(el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  const i = nearestCenter(centers, ev.clientX, ev.clientY);
+  if (i < 0 || els[i] === own) return own;
+  const o = els.indexOf(own);
+  if (o < 0) return own;
+  const dist = c => Math.hypot(c.x - ev.clientX, c.y - ev.clientY);
+  return dist(centers[i]) < dist(centers[o]) - 0.5 ? els[i] : own;
+}
+
+/**
  * Vad klungan innehåller (#243): antal per kategori, flest först. Returnerar texten ("3 krigshändelser,
  * 2 riken och civilisationer, 1 religiös händelse") och en conic-gradient för ringen, med ett färgsegment per
  * kategori i proportion till antalet och en smal mörk springa mellan segmenten.

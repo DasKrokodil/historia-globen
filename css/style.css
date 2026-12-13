@@ -2895,7 +2895,10 @@ details.used-by summary:hover { color: var(--parchment); }
      inte som en stängknapp. Dölj fäller ihop arket till sin rad (stängt läge), där den inte behövs. 44 px tryckyta med ::after (regeln ovan). */
   #funfact.ff-s-closed .ff-min { display: none; }
   /* halv: lägre än förut, texten klipps som tidigare */
-  #funfact.ff-s-half { max-height: min(34dvh, calc(100dvh - var(--ff-b) - 176px)); overflow-y: auto; }
+  /* #3502: i halvt läge syntes 0 % av faktatexten på 390 × 664 och 360 × 740 (uppmätt): handtaget (36 px), bilderna (58), metaraden (37) och den fasta
+     knappraden (124 px, två rader med knappar) tog hela kortets 34 dvh. Knappraden är nu 82 px (granskningsraden på en egen rad, se nedan) och kortet
+     får en tredjedel till (40 dvh, minst 262 px så länge det ryms under knapparna uppe), så att minst en rad text, vanligen två, syns ovanför raden. */
+  #funfact.ff-s-half { max-height: min(max(40dvh, 262px), calc(100dvh - var(--ff-b) - 176px)); overflow-y: auto; }
   #funfact.ff-s-half .ff-pic.ff-pic { height: 52px; }
   #funfact.ff-s-half .ff-pics { margin-bottom: 6px; }
   #funfact.ff-s-half .ff-foot { margin-top: 6px; }
@@ -2906,6 +2909,11 @@ details.used-by summary:hover { color: var(--parchment); }
     position: sticky; bottom: -12px; z-index: 1;
     margin: 6px -14px -12px; padding: 6px 14px 10px;
     background: var(--parchment); box-shadow: 0 -6px 8px -6px rgba(34,25,12,.25);
+  }
+  /* Smal telefon (#3502): granskningsraden ("Källkontrollerad") får en egen rad ovanför länkarna i stället för att dela rad med Källor och Nästa. Då
+     ryms Källor, Nästa och Visste du? på en rad (44 px) och den fasta raden blir 82 px i stället för 124. Ordningen i DOM, och därmed tangentbordsordningen, är densamma. */
+  @media (max-width: 440px) {
+    #funfact.ff-s-half .ff-foot .review-badge { order: -1; flex: 1 0 100%; }
   }
   /* hel: allt syns, kortet går upp till rubriken och rullar inuti */
   #funfact.ff-s-full, #funfact.ff-dragging { max-height: calc(100dvh - var(--ff-b) - 104px); overflow-y: auto; z-index: var(--z-band); }
@@ -3884,7 +3892,10 @@ span.theme-event:hover { background: none; outline: none; }
   .lang-item, .jump-go { position: relative; }
   .lang-item::after { content: ""; position: absolute; inset: -2px 0; }
   .jump-go::after { content: ""; position: absolute; inset: -4px -3px; }
-  .gcluster::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+  /* Klungorna (#3502): ::before räknas från kantens insida (ringen är 3 px), så -8 px gav bara 38 px (uppmätt med elementFromPoint, 18 px från mitten
+     träffade men 20 inte). -12 px ger 46 × 46 px (minst 44 åt alla fyra håll). Där två klungors ytor skär varandra avgör js/ui/clusters.js (clusterForTap) att
+     trycket går till klungan med närmast mitt. Utseendet är oförändrat; med mus och bred skärm finns ingen yta alls. */
+  .gcluster::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
 }
 @media (min-width: 761px) and (pointer: coarse) {
   .ff-min, .religion-legend .rl-toggle { position: relative; }
@@ -4097,6 +4108,8 @@ span.theme-event:hover { background: none; outline: none; }
 @media (max-width: 760px) and (pointer: coarse) {
   .controls { gap: 2px; }
   .app:not(.focusing) :is(#funfact, #detail) { bottom: calc(var(--ff-b) + 10px); }
+  /* Länkarna är här själva 44 px höga (regeln ovan), så raderna i den fasta knappraden behöver inte 20 px mellanrum som med små länkar (#1859): 6 px (#3502) */
+  #funfact.ff-s-half .ff-foot { row-gap: 6px; }
 }
 /* Stegraden på de smalaste telefonerna (#3519): åtta knappar (−100 … +100, Spela och hastigheten) à 44 px och 2 px mellanrum är 374 px, men raden är
    bara skärmbredden minus 2 × 16 px: 288 px på 320, 328 på 360, 358 på 390. Raden stack då ut ur skärmen (−27 till 347 px på 320, −7 till 367 på 360)

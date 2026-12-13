@@ -6781,11 +6781,21 @@ async function run(browser, vp) {
       const skane = places.find(p => p.id === 'skane');
       if (!skane.emblems.some(e => e.kind === 'arms' && e.file === 'skane-arms')) throw new Error('Skåne saknar landskapsvapnet');
       const notes = [];
+      // En sidladdning, sedan byts platsen med adressen: provet gick förut igenom alla 222 platserna med en egen sidladdning var (14–16 minuter i CI,
+      // så att hela jobbet avbröts efter 25 minuter). Kravet är oförändrat: varje plats med emblem visar sina emblem. Kortet väntas in när det visar
+      // just den platsens bilder (filnamnen), så att ett kort som ligger kvar från förra platsen inte kan godkännas.
+      await tp.goto(`${BASE}?ny=emblem#y=1900&f=place:${places[0].id}`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       for (const place of places) {
-        await tp.goto(`${BASE}?ny=emblem-${place.id}#y=1900&f=place:${place.id}`);
-        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const wanted = place.emblems.map(em => `img/flags/${em.file}.svg`);
+        await tp.evaluate(id => { location.hash = `#y=1900&f=place:${id}`; }, place.id);
         await tp.waitForSelector('#detail .place-emblems', { state: 'visible', timeout: T.step });
-        await tp.waitForFunction(() => [...document.querySelectorAll('#detail .place-emblem img')].every(i => i.complete), null, { timeout: T.step });
+        await tp.waitForFunction(w => {
+          const imgs = [...document.querySelectorAll('#detail .place-emblem img')];
+          return imgs.length === w.length && imgs.every((i, n) => i.getAttribute('src') === w[n] && i.complete) && location.hash.includes('f=place:');
+        }, wanted, { timeout: T.step }).catch(async () => {
+          throw new Error(`${place.id}: kortet visade inte platsens emblem (${wanted.join(', ')}); det visar ${JSON.stringify(await tp.evaluate(() => [...document.querySelectorAll('#detail .place-emblem img')].map(i => i.getAttribute('src'))))}`);
+        });
         const about = await tp.evaluate(() => document.querySelector('#detail .place-about')?.textContent ?? ''); // flaggans källa ligger hopfälld längst ned (#1790)
         // Bildens namn och kredit (#1977, #2954): alla krediter står i den hopfällda raden Om kartan och källor; de som kräver namnuppgift först, som egna rader
         const creditRows = await tp.evaluate(() => [...document.querySelectorAll('#detail .place-emblem-credit')].map(c => c.textContent));
@@ -11466,16 +11476,25 @@ async function run(browser, vp) {
       await rp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, reducedMin, { timeout: T.step });
       await rp.evaluate(() => {
         window.__placeYearChanges = 0;
+        window.__placeYearLog = [];
+        const trackEl = document.querySelector('#track');
+        let last = trackEl.getAttribute('aria-valuenow');
         new MutationObserver(records => {
-          window.__placeYearChanges += records.filter(record => record.attributeName === 'aria-valuenow').length;
-        }).observe(document.querySelector('#track'), { attributes: true, attributeFilter: ['aria-valuenow'] });
+          // Varje skrivning av aria-valuenow ger en post, också när reglaget ritas om med samma år: bara ett annat år är en årsändring
+          for (const record of records.filter(r => r.attributeName === 'aria-valuenow')) {
+            const now = trackEl.getAttribute('aria-valuenow');
+            window.__placeYearLog.push(`${last}→${now}@${Math.round(performance.now())}`);
+            if (now !== last) window.__placeYearChanges += 1;
+            last = now;
+          }
+        }).observe(trackEl, { attributes: true, attributeFilter: ['aria-valuenow'] });
       });
       await rp.locator('#focus-action').click();
       await rp.waitForFunction(() => /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step });
       const reducedTitle = await nextPauseTitle(rp);
       await rp.waitForFunction(title => document.getElementById('pause-text').textContent.includes(title), reducedTitle, { timeout: 3500 });
       const yearChanges = await rp.evaluate(() => window.__placeYearChanges);
-      if (yearChanges > 1) throw new Error(`reducerad rörelse gav ${yearChanges} mellanliggande årsändringar`);
+      if (yearChanges > 1) throw new Error(`reducerad rörelse gav ${yearChanges} mellanliggande årsändringar: ${(await rp.evaluate(() => window.__placeYearLog)).join(', ')}`);
       if (errs.length || rerrs.length) throw new Error(`fel i konsolen: ${[...errs, ...rerrs].join(' | ')}`);
       return `Öland ${counts.oland}, Gotland ${counts.gotland}, Sverige ${counts.sverige} händelser; tangentbord och gles uppspelning fungerar (${autoMs} ms); reducerad rörelse: ${yearChanges} årsändring`;
     } finally {
@@ -19728,6 +19747,147 @@ async function run(browser, vp) {
           delar.push(`${label}: ${m.knappar.length} knappar, smalaste ${Math.round(smal)} px`);
         } finally { await stangSida(tctx); }
       }
+    }
+    return delar.join('; ');
+  });
+
+  // #3502 (del av #3489, #3460), punkt 1: klusterknapparna (ringarna med siffran som samlar händelser) är 28–34 px, och deras osynliga yta (::before, #3408) var
+  // bara 38 px, eftersom inset räknas från kantens insida (ringen är 3 px): ett tryck 20 px från mitten träffade inte. Provet trycker 22 px från mitten
+  // (elementFromPoint, åt alla fyra håll) på pekskärm, på globen och i Platt karta: träffen får vara klustret självt eller något annat som medvetet ligger över
+  // (en annan knapp, ett kort), men aldrig bara globen eller kartans duk. Där två klungors ytor skär varandra ska trycket gå till klustret med närmast mitt
+  // (clusterForTap): provet skickar ett klick med tryckpunkt nära grannens mitt och ser vilket kluster som får klicket.
+  await check('träffytor och tryck: klusterknapparna är minst 44 px på globen och i Platt karta, och trycket går till närmaste kluster (#3502)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const delar = [];
+    let par = 0, riktningar = 0;
+    for (const [width, height] of [[390, 664], [360, 740]]) {
+      for (const karta of ['globen', 'Platt karta']) {
+        const label = `${width} × ${height}, ${karta}`;
+        const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+        try {
+          await tp.addInitScript(() => { localStorage.setItem('hg-year-tip', '1'); sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); });
+          await tp.goto(`${BASE}?lang=sv&ny=3502k${width}${karta === 'globen' ? 'g' : 'p'}#y=1945`);
+          await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          if (!(await tp.evaluate(() => matchMedia('(pointer: coarse)').matches))) throw new Error(`${label}: sidan har inte pointer: coarse`);
+          if (karta === 'Platt karta') {
+            await tp.evaluate(() => document.getElementById('btn-flat').click());
+            await tp.waitForFunction(() => { const c = document.getElementById('flat-canvas'); return !!c && c.getClientRects().length > 0; }, null, { timeout: T.step });
+          }
+          const klusterSyns = () => [...document.querySelectorAll('.gcluster')].filter(e => !e.hidden && e.getClientRects().length && e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }));
+          await tp.waitForFunction(`(${klusterSyns.toString()})().length >= 3`, null, { timeout: T.step });
+          await tp.waitForTimeout(800); // ritas om några gånger (etiketter, kluster) innan det står still
+          const m = await tp.evaluate(`(${() => {
+            const els = [...document.querySelectorAll('.gcluster')].filter(e => !e.hidden && e.getClientRects().length && e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }));
+            const mitt = e => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
+            const bakgrund = t => !t || /^(canvas|body|html)$/i.test(t.tagName) || t.id === 'labels' || /^(globe-wrap|stage)$/.test(t.className || '');
+            const ut = { provade: 0, riktningar: 0, fel: [], kluster: els.length, tackta: 0 };
+            for (const e of els) {
+              const c = mitt(e);
+              if (c.x < 24 || c.y < 24 || c.x > innerWidth - 24 || c.y > innerHeight - 24) continue; // ytan ligger delvis utanför skärmen
+              const mittTraff = document.elementFromPoint(c.x, c.y);
+              if (mittTraff !== e && !e.contains(mittTraff)) { ut.tackta++; continue; } // under ett kort eller en knapp: inget att prova
+              ut.provade++;
+              for (const [namn, dx, dy] of [['uppåt', 0, -22], ['nedåt', 0, 22], ['vänster', -22, 0], ['höger', 22, 0]]) {
+                const t = document.elementFromPoint(c.x + dx, c.y + dy);
+                if (t === e || e.contains(t)) { ut.riktningar++; continue; }
+                if (bakgrund(t)) ut.fel.push(`${e.textContent} (${Math.round(c.w)} × ${Math.round(c.h)} px) ${namn}: ${t ? t.tagName + (t.id ? '#' + t.id : '') : 'ingenting'}`);
+                else ut.riktningar++; // något annat ligger medvetet över (en grannklunga, en etikett, ett kort)
+              }
+            }
+            return ut;
+          }})()`);
+          if (m.provade < 2) throw new Error(`${label}: bara ${m.provade} kluster gick att prova (${m.kluster} synliga, ${m.tackta} täckta), provet mäter inte det det ska`);
+          if (m.fel.length) throw new Error(`${label}: trycket 22 px från mitten träffar inte klustret: ${m.fel.join('; ')}`);
+          riktningar += m.riktningar;
+
+          // Närmaste mitt: två kluster som ligger så nära att ytorna skär varandra (mitt mot mitt 24–35 px)
+          const p = await tp.evaluate(`(${() => {
+            const els = [...document.querySelectorAll('.gcluster')].filter(e => !e.hidden && e.getClientRects().length && e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }));
+            const mitt = e => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+            const par = [];
+            els.forEach((a, i) => els.forEach((b, j) => {
+              if (i === j) return;
+              const A = mitt(a), B = mitt(b), d = Math.hypot(B.x - A.x, B.y - A.y);
+              if (d >= 24 && d <= 35) par.push({ a: i, b: j, d: Math.round(d * 10) / 10 });
+            }));
+            if (!par.length) return { par: 0 };
+            const { a, b } = par[0];
+            const A = mitt(els[a]), B = mitt(els[b]);
+            const P = { x: A.x + (B.x - A.x) * 0.65, y: A.y + (B.y - A.y) * 0.65 }; // 65 % mot grannen: närmare dess mitt, men inom den egna ytan
+            const anrop = [];
+            const orig = HTMLButtonElement.prototype.click;
+            HTMLButtonElement.prototype.click = function () { anrop.push(els.indexOf(this)); };
+            const klick = (e, x, y, detail) => e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail, clientX: x, clientY: y }));
+            try {
+              klick(els[a], P.x, P.y, 1); const motGrannen = anrop.splice(0);
+              klick(els[a], P.x, P.y, 0); const tangentbord = anrop.splice(0);
+              klick(els[a], A.x + 1, A.y, 1); const egenMitt = anrop.splice(0);
+              return { par: par.length, ...par[0], motGrannen, tangentbord, egenMitt };
+            } finally { HTMLButtonElement.prototype.click = orig; }
+          }})()`);
+          if (p.par) {
+            if (p.motGrannen.length !== 1 || p.motGrannen[0] !== p.b) throw new Error(`${label}: ett tryck nära grannens mitt (${p.d} px mellan mitterna) gick inte till grannen: ${JSON.stringify(p.motGrannen)}`);
+            if (p.tangentbord.length || p.egenMitt.length) throw new Error(`${label}: klick utan tryckpunkt eller vid egen mitt flyttades till ett annat kluster: ${JSON.stringify([p.tangentbord, p.egenMitt])}`);
+            par++;
+          }
+          if (errs.length) throw new Error(`${label}: sidfel ${errs[0]}`);
+          delar.push(`${label}: ${m.provade} kluster, ${m.riktningar} av ${m.provade * 4} riktningar träffar${p.par ? `, ${p.par} par nära varandra` : ''}`);
+        } finally { await stangSida(tctx); }
+      }
+    }
+    if (riktningar < 24) throw new Error(`bara ${riktningar} riktningar provades, provet mäter inte det det ska`);
+    if (!par) throw new Error('inget kluster-par låg nära nog för att prova närmaste mitt, provet mäter inte det det ska');
+    return delar.join('; ');
+  });
+
+  // #3502, punkt 2: Visste du?-kortet i halvt läge visade 0 % av faktatexten på 390 × 664 och 360 × 740: handtaget, bilderna, metaraden och den fasta
+  // knappraden (124 px, två rader) fyllde hela kortet. Provet öppnar kortet till halvt läge (ett tryck på handtaget från stängt) och går igenom alla kort:
+  // minst en rad av faktatexten ska ligga helt ovanför knappraden, inom kortet och skärmen, och inget annat ska ligga över den (elementFromPoint i radens
+  // mitt). Knapparna är fortfarande minst 44 px höga och inom kortet.
+  await check('Visste du?-kortet i halvt läge visar minst en rad faktatext på 390 × 664 och 360 × 740 (#3502)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const delar = [];
+    for (const [width, height] of [[390, 664], [360, 740]]) {
+      const label = `${width} × ${height}`;
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.addInitScript(() => { localStorage.setItem('hg-year-tip', '1'); localStorage.removeItem('hg-ff-min'); });
+        await tp.goto(`${BASE}?lang=sv&ny=3502f${width}#y=1325`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#funfact:not([hidden]) #ff-handle', { state: 'visible', timeout: T.load });
+        if (await tp.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-closed'))) await tp.click('#ff-handle');
+        await tp.waitForFunction(() => document.getElementById('funfact').classList.contains('ff-s-half'), null, { timeout: T.step });
+        await tp.waitForTimeout(800);
+        const antalKort = Number(await tp.evaluate(() => (document.getElementById('ff-pager').textContent.match(/(\d+)\s*$/) ?? [])[1] ?? 1));
+        const rader = [];
+        for (let kort = 0; kort < Math.min(antalKort, 4); kort++) {
+          if (kort) { await tp.click('#ff-next'); await tp.waitForTimeout(500); }
+          const m = await tp.evaluate(() => {
+            const ff = document.getElementById('funfact'), text = document.getElementById('ff-text');
+            const card = ff.getBoundingClientRect(), foot = ff.querySelector('.ff-foot').getBoundingClientRect();
+            const rng = document.createRange(); rng.selectNodeContents(text);
+            const synliga = [...rng.getClientRects()].filter(r => r.height >= 10 && r.width > 0).filter(r => {
+              if (r.top < card.top || r.bottom > foot.top + 0.5 || r.bottom > innerHeight || r.top < 0) return false;
+              const at = document.elementFromPoint(r.left + Math.min(r.width / 2, 40), r.top + r.height / 2);
+              return !!at && text.contains(at);
+            });
+            const knappar = ['#ff-sources', '#ff-next', '#ff-surprise'].map(s => document.querySelector(s)).filter(e => e && e.getClientRects().length && !e.closest('[hidden]'))
+              .map(e => { const r = e.getBoundingClientRect(); return { namn: e.id, h: r.height, inne: r.top >= card.top - 0.5 && r.bottom <= card.bottom + 0.5 }; });
+            const rv = document.getElementById('ff-review').getBoundingClientRect();
+            return { rader: synliga.length, tecken: text.textContent.trim().length, kortH: Math.round(card.height), footH: Math.round(foot.height), knappar, granskning: rv.height > 0 && rv.top >= card.top && rv.bottom <= foot.bottom + 0.5, sheet: ff.className.match(/ff-s-\w+/)?.[0] };
+          });
+          if (m.sheet !== 'ff-s-half') throw new Error(`${label}, kort ${kort + 1}: kortet är inte i halvt läge (${m.sheet})`);
+          if (m.tecken > 0 && m.rader < 1) throw new Error(`${label}, kort ${kort + 1}: ingen rad av faktatexten syns i halvt läge (kortet ${m.kortH} px, knappraden ${m.footH} px)`);
+          const lag = m.knappar.filter(k => k.h < 43.5 || !k.inne);
+          if (lag.length) throw new Error(`${label}, kort ${kort + 1}: knapparna är för låga eller utanför kortet: ${lag.map(k => `${k.namn} ${Math.round(k.h)} px`).join(', ')}`);
+          if (m.knappar.length < 2) throw new Error(`${label}, kort ${kort + 1}: bara ${m.knappar.length} knappar mättes, provet mäter inte det det ska`);
+          if (!m.granskning) throw new Error(`${label}, kort ${kort + 1}: granskningsraden syns inte i knappraden`);
+          rader.push(m.rader);
+        }
+        if (rader.length < 2) throw new Error(`${label}: bara ${rader.length} kort provades, provet mäter inte det det ska`);
+        if (errs.length) throw new Error(`${label}: sidfel ${errs[0]}`);
+        delar.push(`${label}: ${rader.length} kort, rader av texten som syns ${rader.join('/')}`);
+      } finally { await stangSida(tctx); }
     }
     return delar.join('; ');
   });
