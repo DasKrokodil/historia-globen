@@ -34,6 +34,15 @@ export class ViewMenu {
     }
     narrow.addEventListener('change', () => { this.set(false); this.place(); });
     this.place();
+    // Ledtråd att Meny går att rulla (#3573): klassen has-more-below ger en tonad nederkant i CSS när mer väntar under raden.
+    // Den räknas om vid öppning, rullning och när menyns eller innehållets storlek ändras (fönstret, rader som visas eller döljs).
+    // Menyns och radernas storlek bevakas; att en rad visas eller döljs ger också en ändring av radens storlek.
+    menu.addEventListener('scroll', () => this.updateScrollCue(), { passive: true });
+    if (typeof ResizeObserver === 'function') {
+      const sizes = new ResizeObserver(() => this.updateScrollCue());
+      sizes.observe(menu);
+      for (const child of menu.children) sizes.observe(child);
+    }
     // Surfplattans årtalsblock ligger under knappradens verkliga höjd (#992), även efter radbrytning och fontladdning.
     const masthead = this.root.parentElement.querySelector('.masthead');
     if (masthead) {
@@ -56,9 +65,17 @@ export class ViewMenu {
     if (had) this.keep.focus({ preventScroll: true });
   }
 
+  /** Sätter has-more-below när Meny är öppen, rullbar (smal skärm) och har mer innehåll under den synliga delen. */
+  updateScrollCue() {
+    const m = this.menu;
+    const more = narrow.matches && this.isOpen && m.scrollTop + m.clientHeight < m.scrollHeight - 2;
+    m.classList.toggle('has-more-below', more);
+  }
+
   set(open) {
     this.root.classList.toggle('more-open', open);
     this.toggle.setAttribute('aria-expanded', String(open));
+    this.updateScrollCue();
     if (open) {
       this.onOpen(); // stänger andra menyer och popovers (Hoppa till år) också med tangentbord (#3533)
       this.menu.querySelector('button:not([hidden])')?.focus({ preventScroll: true });

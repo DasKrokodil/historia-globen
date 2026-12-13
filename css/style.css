@@ -3267,7 +3267,15 @@ details.used-by summary:hover { color: var(--parchment); }
     box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
   }
   .more-open .more-menu { display: flex; }
-  .more-menu .action-group, .more-menu .action-group:first-child, .more-menu .action-group:last-child {
+  /* Ledtråd att Meny går att rulla (#3573): en tonad nederkant mot menyns bakgrund, bara när mer väntar under raden (klassen sätts i
+     js/ui/viewmenu.js och tas bort när man rullat till slutet). Tonen ligger sticky längst ner i den rullande ytan och tar ingen plats:
+     den negativa marginalen tar ut både höjden och luckan på 10 px, så innehållet, scrollHeight och knapparnas plats är som förut.
+     Den tar inte emot tryck (knappar under tonen går att trycka) och bär ingen text, så skärmläsare märker den inte. */
+  .more-menu.has-more-below::after {
+    content: ""; flex: none; position: sticky; bottom: 0; height: 40px; margin: -50px -8px 0; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--night-2) 90%);
+  }
+  .more-menu .action-group,.more-menu .action-group:first-child, .more-menu .action-group:last-child {
     flex-direction: column; align-items: stretch; gap: 4px; flex-wrap: nowrap; max-width: none; padding: 0; border: 0; border-radius: 0;
   }
   /* Rubrikerna Vy och Utforska står över sina knappar (#651) */

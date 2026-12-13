@@ -20138,6 +20138,111 @@ async function run(browser, vp) {
     return delar.join('; ');
   });
 
+  // #3573: Meny är rullbar på telefon (max-height under tidsraden), men inget visade det: med raden Jämför är menyn 870 px hög och på 393 × 660 syns
+  // bara 450 px av den. En tonad nederkant (klassen has-more-below, js/ui/viewmenu.js, .more-menu.has-more-below::after i css) visar att det finns mer
+  // under, och försvinner när man rullat till slutet. Provet: i smal skärm (400 × 800, 393 × 660, 360 × 740 och liggande 740 × 360, alla med pekning)
+  // finns klassen när menyn är rullbar och har innehåll under, tonen har höjd, tar inte emot tryck och tar ingen plats (menyns mått och scrollHeight är
+  // desamma med och utan klassen); den saknas när man rullat till slutet, kommer tillbaka när man rullar upp, saknas när menyn är stängd och kommer
+  // tillbaka när den öppnas igen; en knapp längst ner som får fokus rullas i bild som förut och då är tonen borta. I datorbredd (1400 × 900 och
+  // liggande 852 × 393) visas Meny inte och inget av detta finns. Körs i båda jobben: mobiljobbet provar telefonerna, datorjobbet datorn.
+  await check('Meny: tonad nederkant visar att menyn går att rulla (#3573)', async () => {
+    const cue = tp => tp.evaluate(() => {
+      const m = document.getElementById('more-menu'), r = m.getBoundingClientRect(), a = getComputedStyle(m, '::after');
+      const syns = a.content !== 'none' && a.display !== 'none' && parseFloat(a.height) > 0;
+      return { klass: m.classList.contains('has-more-below'), syns, hojd: syns ? Math.round(parseFloat(a.height)) : 0, pe: a.pointerEvents, pos: a.position,
+        w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), left: Math.round(r.left), scrollH: m.scrollHeight, clientH: m.clientHeight, scrollTop: Math.round(m.scrollTop),
+        display: getComputedStyle(m).display };
+    });
+    const delar = [];
+    if (vp.width > 760) {
+      for (const { width, height } of [{ width: 1400, height: 900 }, { width: 852, height: 393 }]) {
+        const { tp, tctx, errs } = await touchPage({ width, height }, width === 852 ? { isMobile: true } : {});
+        try {
+          await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+          await tp.goto(`${BASE}?lang=sv&ny=tonad3573d${width}#y=1889`);
+          await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          if (await tp.isVisible('#more-toggle')) throw new Error(`${width} × ${height}: knappen Meny syns i datorbredd`);
+          if (await tp.isVisible('#btn-more')) { await tp.click('#btn-more'); await tp.waitForTimeout(200); }
+          const c = await cue(tp);
+          if (c.klass || c.syns) throw new Error(`${width} × ${height}: tonad nederkant finns i datorbredd (${JSON.stringify(c)})`);
+          if (c.display !== 'contents') throw new Error(`${width} × ${height}: Meny är inte osynlig i datorbredd (display ${c.display})`);
+          if (errs.length) throw new Error(`${width} × ${height}: sidfel ${errs[0]}`);
+          delar.push(`${width} × ${height}: ingen ledtråd`);
+        } finally { await stangSida(tctx); }
+      }
+      return delar.join('; ');
+    }
+    for (const { width, height } of [{ width: 400, height: 800 }, { width: 393, height: 660 }, { width: 360, height: 740 }, { width: 740, height: 360 }]) {
+      const label = `${width} × ${height}`;
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+        await tp.goto(`${BASE}?lang=sv&ny=tonad3573${width}#y=1889`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        let c = await cue(tp);
+        if (c.klass || c.syns) throw new Error(`${label}: ledtråden finns fast menyn är stängd (${JSON.stringify(c)})`);
+        await tp.click('#more-toggle');
+        await tp.waitForSelector('#more-menu', { state: 'visible', timeout: T.step });
+        c = await cue(tp);
+        if (c.scrollH <= c.clientH + 2) throw new Error(`${label}: menyn är inte rullbar (${c.scrollH} mot ${c.clientH} px), provet mäter inte det det ska`);
+        // 1. Mer väntar under: klassen och tonen finns, tonen är sticky, tar inte emot tryck och har höjd
+        if (!c.klass) throw new Error(`${label}: klassen has-more-below saknas fast menyn är rullbar och har ${c.scrollH - c.clientH} px under (${JSON.stringify(c)})`);
+        if (!c.syns) throw new Error(`${label}: klassen finns men tonen ritas inte`);
+        if (c.pe !== 'none') throw new Error(`${label}: tonen tar emot tryck (pointer-events ${c.pe})`);
+        if (c.pos !== 'sticky') throw new Error(`${label}: tonen ligger inte kvar längst ner när man rullar (position ${c.pos})`);
+        if (c.hojd < 24 || c.hojd > 64) throw new Error(`${label}: tonens höjd är ${c.hojd} px, väntade 24 till 64`);
+        const hojd = c.hojd;
+        // 2. Tonen tar ingen plats och flyttar ingenting: samma mått utan klassen
+        const utan = await tp.evaluate(() => {
+          const m = document.getElementById('more-menu');
+          m.classList.remove('has-more-below');
+          const r = m.getBoundingClientRect();
+          const mått = { w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), left: Math.round(r.left), scrollH: m.scrollHeight };
+          m.classList.add('has-more-below');
+          return mått;
+        });
+        for (const k of ['w', 'h', 'top', 'left', 'scrollH']) if (utan[k] !== c[k]) throw new Error(`${label}: menyns ${k} ändras av tonen (${utan[k]} utan, ${c[k]} med)`);
+        // Ett tryck mitt i tonen (längst ner i menyn) träffar en knapp i menyn, inte något under den
+        const traff = await tp.evaluate(() => {
+          const m = document.getElementById('more-menu'), r = m.getBoundingClientRect();
+          const el = document.elementFromPoint(r.left + r.width / 2, r.bottom - 8);
+          return el ? { iMenyn: m.contains(el), id: el.id || el.className || el.tagName } : null;
+        });
+        if (!traff?.iMenyn) throw new Error(`${label}: ett tryck längst ner i menyn träffar inte menyn (${JSON.stringify(traff)})`);
+        // 3. Rullat till slutet: tonen är borta; en bit upp igen: tonen är tillbaka
+        await tp.evaluate(() => { const m = document.getElementById('more-menu'); m.scrollTop = m.scrollHeight; });
+        await tp.waitForFunction(() => !document.getElementById('more-menu').classList.contains('has-more-below'), null, { timeout: T.step });
+        c = await cue(tp);
+        if (c.syns) throw new Error(`${label}: tonen ritas kvar när menyn är rullad till slutet`);
+        if (c.scrollTop + c.clientH < c.scrollH - 3) throw new Error(`${label}: provet kom inte till slutet av menyn (${c.scrollTop} + ${c.clientH} av ${c.scrollH})`);
+        await tp.evaluate(() => { document.getElementById('more-menu').scrollTop -= 60; });
+        await tp.waitForFunction(() => document.getElementById('more-menu').classList.contains('has-more-below'), null, { timeout: T.step });
+        // 4. Fokus på knappen längst ner rullar den i bild som förut (tonen ligger inte över den): från toppen, utan preventScroll
+        await tp.evaluate(() => { document.getElementById('more-menu').scrollTop = 0; });
+        await tp.waitForFunction(() => document.getElementById('more-menu').classList.contains('has-more-below'), null, { timeout: T.step });
+        await tp.evaluate(() => document.getElementById('btn-restart').focus());
+        await tp.waitForFunction(() => {
+          const m = document.getElementById('more-menu'), b = document.getElementById('btn-restart').getBoundingClientRect(), r = m.getBoundingClientRect();
+          return m.scrollTop > 0 && b.bottom <= r.bottom + 1 && b.top >= r.top - 1;
+        }, null, { timeout: T.step });
+        await tp.waitForFunction(() => !document.getElementById('more-menu').classList.contains('has-more-below'), null, { timeout: T.step });
+        // 5. Stängd meny: ingen ledtråd. Öppnas den igen börjar den på nytt (menyn kan stå kvar rullad, då räknas den om)
+        await tp.keyboard.press('Escape');
+        await tp.waitForSelector('#more-menu', { state: 'hidden', timeout: T.step });
+        c = await cue(tp);
+        if (c.klass || c.syns) throw new Error(`${label}: ledtråden finns kvar när menyn är stängd`);
+        await tp.click('#more-toggle');
+        await tp.waitForSelector('#more-menu', { state: 'visible', timeout: T.step });
+        await tp.evaluate(() => { document.getElementById('more-menu').scrollTop = 0; });
+        await tp.waitForFunction(() => document.getElementById('more-menu').classList.contains('has-more-below'), null, { timeout: T.step });
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) throw new Error(`${label}: sidan scrollar i sidled`);
+        if (errs.length) throw new Error(`${label}: sidfel ${errs[0]}`);
+        delar.push(`${label}: ${utan.scrollH} px hög, ${utan.h} px synlig, tonen ${hojd} px`);
+      } finally { await stangSida(tctx); }
+    }
+    return delar.join('; ');
+  });
+
   // #3519: stegraden (−100 −10 −1 ▶ +1 +10 +100 25/s) var bredare än skärmen på de smalaste telefonerna: åtta knappar à 44 px är 374 px, men raden är bara
   // skärmbredden minus 2 × 16 px. På 320 px gick raden från −27 till 347 px och på 360 px från −7 till 367 px, så −100 och 25/s klipptes av skärmkanten. Sidan
   // fick ändå ingen horisontell scroll (knapparna ligger i en rad som centreras), så provet för sidscroll såg det inte. Provet mäter varje knapps egen ruta:
