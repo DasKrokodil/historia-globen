@@ -416,6 +416,7 @@ Frågor av sorten "Vad kom först?" och "Vad låg närmast i tid?" (beslut 2026-
 
 - `kind: "first"`: två händelser; den som **startar** först är rätt svar. Starterna måste ligga minst 50 år isär (`MIN_ORDER_GAP`).
 - `kind: "closer"`: tre händelser; rätt svar är den av den andra och tredje som ligger närmast den första i tid, räknat som avstånd mellan spannen (`gapBetween`). Avstånden måste skilja minst 100 år (`MIN_CLOSER_DIFF`).
+- `kind: "order"` (#3539): tre eller fyra olika händelser som besökaren ska lägga i tidsordning; rätt ordning är händelserna sorterade efter **start**, och två grannar i ordningen måste ligga minst 50 år isär (`MIN_ORDER_GAP`). Beslut: `docs/beslut/2026-12-13-quiz-ordna-i-tid-3539.md`.
 
 Inga årtal, svar eller texter står i filen. Svaret och avståndet räknas fram ur händelsernas årtal i `js/quiz-rules.js` (`timeQuestion`), så att siffrorna alltid går att räkna fram ur källkontrollerade händelser (Källpolicy punkt 5). Är något av årtalen ungefärligt (`edtf` med `~` eller `?`, eller `precision` grövre än år) skrivs avståndet med "cirka" och avrundas till tiotal. Facit visar händelsernas källor, och en fun fact om någon fun fact handlar om just frågans händelser. `scripts/validate-site.py` kontrollerar att händelserna finns och att antalet stämmer med sorten, och `tests/quiz.test.mjs` att varje fråga ger ett tydligt svar.
 ## `sources.json`: källregister
