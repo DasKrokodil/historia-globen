@@ -26,3 +26,7 @@ Tiderna är medianer ur Actions-loggarna (körning 49070365939 och 49021299367 f
 ## Berör
 
 `tests/webblasare.mjs` (flaggprovet), `tests/jobb.json`, [publiceringsdokumentet](../DEPLOYMENT.md). Firefox och WebKit får också arton jobb per motor på release-PR:en och på söndagarna.
+
+## Tillägg samma dag: `mobil6`
+
+Webbläsartest på #3560 avbröts i jobbet `mobil` efter 25 minuter utan ett enda rött prov (192 kontroller klara, 1401 s i proven). Jobbet är en samlingsplats för allt som inte har ett eget jobb, och nya prov från andra pull requests (till exempel klungprovet, 86 s) gör det längre. Jag flyttar de fjorton tyngsta kontrollerna (cirka sex minuter) till ett nytt jobb, `mobil6` ("mobil, övrigt (del 5)"), och lägger samma namn i `utan` för `mobil`. Inget prov tas bort eller lättas; `node scripts/kontrolltackning.mjs` bevisar att varje kontroll fortfarande körs i exakt ett jobb per bredd. Jobben är nu nitton.
