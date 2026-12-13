@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { MIN_GAP, MAX_SPAN, MIN_PRECISION, gapBetween, distance, isSafelyWrong, makeQuestion, nextQuestion, quizFunfacts, shuffle } from '../js/quiz-rules.js';
+import { MIN_GAP, MAX_SPAN, MIN_PRECISION, HARD_POOL, gapBetween, distance, isSafelyWrong, makeQuestion, nextQuestion, quizFunfacts, shuffle, hardness, pickWrong, wrongAnswers } from '../js/quiz-rules.js';
 
 const json = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const visible = r => r === 'source-checked' || r === 'two-sources';
@@ -101,6 +101,68 @@ test('riktig data: varje fun fact som kan bli en fråga ger säkert felaktiga sv
       }
     }
   }
+});
+
+// Svårare felsvar (#1314, steg 1)
+test('felsvar från samma världsdel och kategori, nära i tid, väljs före de som syns på namnet', () => {
+  const reg = e => e.reg ?? null;
+  const a = ev('a', 1500, 1500, { category: 'krig', reg: 'Europa' }), b = ev('b', 1505, 1505, { category: 'krig', reg: 'Europa' });
+  const lika = [ev('l1', 1000, 1000, { category: 'krig', reg: 'Europa' }), ev('l2', 2000, 2000, { category: 'krig', reg: 'Europa' })];
+  const olika = [ev('o1', -3000, -3000, { category: 'konst', reg: 'Asien' }), ev('o2', 400, 400, { category: 'konst', reg: 'Afrika' }),
+    ev('o3', 100, 100, { category: 'teknik', reg: 'Oceanien' }), ev('o4', 1900, 1900, { category: 'teknik', reg: 'Amerika' }),
+    ev('o5', -1000, -1000, { category: 'konst', reg: 'Asien' }), ev('o6', 800, 800, { category: 'teknik', reg: 'Asien' })];
+  assert.equal(hardness(lika[0], a, b, reg).likeness, 2);
+  assert.equal(hardness(olika[0], a, b, reg).likeness, 0);
+  for (let seed = 1; seed <= 20; seed++) {
+    const wrong = pickWrong([...olika, ...lika], a, b, reg, seeded(seed));
+    assert.deepEqual(wrong.map(e => e.id).sort(), ['l1', 'l2'], `seed ${seed}: de lika först`);
+  }
+});
+
+test('närhet i tid avgör bland lika svåra, och slumpen dras bara bland de bästa', () => {
+  const a = ev('a', 1500), b = ev('b', 1500);
+  const kand = [-3000, -2000, -1000, 0, 500, 1000, 1900, 2000, 2100].map((y, i) => ev(`k${i}`, y));
+  const nara = ['k5', 'k6'].sort(); // 1000 (500 år) och 1900 (400 år) ligger närmast; 500 (1000 år) räknas som sämre
+  const valda = new Set();
+  for (let seed = 1; seed <= 60; seed++) for (const e of pickWrong(kand, a, b, () => null, seeded(seed))) valda.add(e.id);
+  assert.ok(valda.has('k5') && valda.has('k6'), 'de närmaste kan väljas');
+  assert.ok(!valda.has('k0'), 'det längst bort väljs inte när det finns närmare');
+  assert.ok(valda.size <= HARD_POOL, `högst ${HARD_POOL} olika felsvar kommer ifråga`);
+  assert.deepEqual(nara, ['k5', 'k6']);
+});
+
+test('ett felsvar är aldrig närmare än MIN_GAP, hur likt det än är', () => {
+  const a = ev('a', 1500, 1500, { category: 'krig' }), b = ev('b', 1500, 1500, { category: 'krig' });
+  const events = [a, b, ev('nara', 1500 - MIN_GAP + 1, 1500 - MIN_GAP + 1, { category: 'krig' }), ev('x', 800, 800, { category: 'konst' }), ev('y', 2100, 2100, { category: 'konst' })];
+  const byId = Object.fromEntries(events.map(e => [e.id, e]));
+  const ff = { id: 'f', events: ['a', 'b'], review: 'source-checked' };
+  for (let seed = 1; seed <= 20; seed++) {
+    const q = makeQuestion(ff, byId, events, visible, seeded(seed), () => 'Europa');
+    assert.deepEqual(q.options.filter(o => o !== q.answer).map(o => o.id).sort(), ['x', 'y']);
+  }
+});
+
+test('riktig data: felsvaren är lika världsdel och kategori oftare än förut, och fortfarande säkert fel', async () => {
+  globalThis.location ??= { search: '?lang=sv' }; // model.js läser språket ur adressen
+  const { region } = await import('../js/model.js');
+  const regionOf = e => { const [lon, lat] = e.location?.coordinates ?? []; return Number.isFinite(lon) && Number.isFinite(lat) ? region(lat, lon) : null; };
+  const events = json('data/events.json').events, funfacts = json('data/funfacts.json').funfacts;
+  const byId = Object.fromEntries(events.map(e => [e.id, e]));
+  const pool = quizFunfacts(funfacts, byId, visible);
+  let hard = 0, plain = 0, n = 0;
+  for (const f of pool) for (let seed = 1; seed <= 5; seed++) {
+    const q = makeQuestion(f, byId, events, visible, seeded(seed), regionOf);
+    const old = makeQuestion(f, byId, events, visible, seeded(seed));
+    if (!q || !old) continue;
+    n += 1;
+    for (const o of q.options.filter(o => o !== q.answer)) {
+      assert.ok(isSafelyWrong(o, q.a, q.answer, f, visible), `${f.id}: ${o.id} är inte säkert fel`);
+      hard += hardness(o, q.a, q.answer, regionOf).likeness;
+    }
+    for (const o of old.options.filter(o => o !== old.answer)) plain += hardness(o, old.a, old.answer, regionOf).likeness;
+  }
+  assert.ok(n > 20, `bara ${n} frågor provades`);
+  assert.ok(hard > plain * 1.3, `felsvaren blev inte märkbart likare: ${hard} mot ${plain}`);
 });
 
 // Sant eller myt? (#846): påståenden ur data/missuppfattningar.json
