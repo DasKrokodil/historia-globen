@@ -10,6 +10,7 @@ export class ViewMenu {
   /** toggle: knappen Meny. menu: panelen. keep: knappen som står kvar i sidhuvudet i smal skärm (Samtidigt). */
   constructor({ toggle, menu, keep, label }) {
     Object.assign(this, { toggle, menu, keep, root: toggle.closest('.top-actions') ?? toggle.parentElement });
+    this.onOpen = () => {}; // fylls i av main.js: meddelar stängregistret att Meny öppnades (#3533)
     if (label) toggle.querySelector('#more-label').textContent = label;
     // Platsen i gruppen Utforska som Samtidigt flyttas tillbaka till i datorbredd
     this.home = keep ? { parent: keep.parentElement, next: keep.nextElementSibling } : null;
@@ -58,7 +59,10 @@ export class ViewMenu {
   set(open) {
     this.root.classList.toggle('more-open', open);
     this.toggle.setAttribute('aria-expanded', String(open));
-    if (open) this.menu.querySelector('button:not([hidden])')?.focus({ preventScroll: true });
+    if (open) {
+      this.onOpen(); // stänger andra menyer och popovers (Hoppa till år) också med tangentbord (#3533)
+      this.menu.querySelector('button:not([hidden])')?.focus({ preventScroll: true });
+    }
   }
 }
 
@@ -71,6 +75,7 @@ export class ViewMenu {
 export class ExtraMenu {
   constructor({ toggle, menu }) {
     Object.assign(this, { toggle, menu, wrap: toggle.parentElement });
+    this.onOpen = () => {}; // fylls i av main.js: meddelar stängregistret att Mer öppnades (#3533)
     toggle.addEventListener('click', () => this.set(!this.isOpen));
     menu.addEventListener('click', e => { if (!narrow.matches && e.target.closest('button')) this.set(false); });
     document.addEventListener('pointerdown', e => { if (this.isOpen && !this.wrap.contains(e.target)) this.set(false); });
@@ -90,6 +95,9 @@ export class ExtraMenu {
   set(open) {
     this.wrap.classList.toggle('extra-open', open);
     this.toggle.setAttribute('aria-expanded', String(open));
-    if (open) this.menu.querySelector('button')?.focus({ preventScroll: true });
+    if (open) {
+      this.onOpen(); // som Meny (#3533)
+      this.menu.querySelector('button')?.focus({ preventScroll: true });
+    }
   }
 }

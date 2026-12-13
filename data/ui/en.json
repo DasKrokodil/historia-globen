@@ -1139,6 +1139,8 @@
   "sources.inGroup": " in {group}",
   "sources.showing": "Showing {items}{where}.",
   "sources.sourceFraction": "{n} of {all} sources",
+  "sources.listShown": "The list shows {shown} of {total} rows.",
+  "sources.more": "Show more ({n})",
   "sources.join": " and ",
   "sources.noMatch": "No source matches{query}{where}.",
   "sources.query": " “{query}”",

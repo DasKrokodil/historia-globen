@@ -111,6 +111,7 @@ js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för f
 js/ui/panel.js        "Samtidigt i världen" per världsdel, kategorifilter och detaljvy
 js/ui/funfact.js      Visste du?-kortet (fun facts, när ett krig bröt ut) och bågar på globen
 js/ui/sources.js      sidan Om källorna (knappen Källor), inklusive Nytt på sidan
+js/ui/sources-batches.js  källregistret i omgångar (första vyn kort, Visa fler, #3529)
 js/release-notes.js   kontrollerar och ordnar besökarnas releasepunkter (#553)
 js/ui/moon.js         månvyn: Visa på månen öppnar en platt månkarta i en dialog (#1527)
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)

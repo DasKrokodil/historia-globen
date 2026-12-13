@@ -788,6 +788,8 @@ async function start() {
   menu('extra', () => extraMenu.isOpen, () => extraMenu.set(false), 'btn-more');
   panel.onOpen = () => { surfaces.opened('panel'); app.orientToPanelHighlight(); };
   layers.onOpen = () => surfaces.opened('layers');
+  viewMenu.onOpen = () => surfaces.opened('viewmenu'); // Meny och Mer anmäler sig som öppnade (#3533): de stänger Hoppa till år och andra menyer också med tangentbord
+  extraMenu.onOpen = () => surfaces.opened('extra');
   // Under en tur väntar Samtidigt (#1865): knappen är inaktiv så länge klassen touring står på sidan (turen, lektionen och slutkortet)
   const syncPanelWait = () => panel.setWaiting($('app').classList.contains('touring'));
   new MutationObserver(syncPanelWait).observe($('app'), { attributes: true, attributeFilter: ['class'] });
