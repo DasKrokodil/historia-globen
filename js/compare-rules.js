@@ -38,6 +38,16 @@ export function splitFraction(value, min, max, width, thumb) {
 }
 
 /**
+ * Det omvända till splitFraction: reglagets värde som ger skiljelinjen vid andelen fraction (en delad länk, #3550). Avrundat till ett heltal
+ * och inom reglagets gränser. Samma mått som splitFraction: width och thumb är reglagets bredd och knoppens, i pixlar.
+ */
+export function sliderFromSplit(fraction, min, max, width, thumb) {
+  if (!(width > thumb) || !(max > min)) return Math.round((min + max) / 2);
+  const t = Math.max(0, Math.min(1, (fraction * width - thumb / 2) / (width - thumb)));
+  return Math.round(min + t * (max - min));
+}
+
+/**
  * De två tiderna när jämförelsen börjar: huvudtiden (före, till vänster) står kvar och den andra (efter, till höger) hamnar DEFAULT_STEPS steg
  * senare. Står huvudtiden så nära slutet av tidslinjen att det inte ryms flyttas huvudtiden tillbaka i stället, så att "efter" aldrig ligger
  * före "före". Ger { main, second }.

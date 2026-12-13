@@ -598,6 +598,40 @@
     "mission": null,
     "role": null
    }
+  },
+  {
+   "what": "jämförelse av två tider (#3550, ännu inte släppt)",
+   "versions": [
+    "dev"
+   ],
+   "hash": "#y=1500&c=34,-50,1.6&l=areas,events&j=1600&js=30",
+   "expected": {
+    "state": {
+     "v": 1,
+     "year": 1500,
+     "camera": {
+      "lat": 34,
+      "lon": -50,
+      "zoom": 1.6
+     },
+     "focus": null,
+     "layers": [
+      "areas",
+      "events"
+     ],
+     "filters": null,
+     "tag": null,
+     "calm": false,
+     "compare": {
+      "year": 1600,
+      "split": 0.3
+     }
+    },
+    "tour": null,
+    "mode": null,
+    "mission": null,
+    "role": null
+   }
   }
  ]
 }

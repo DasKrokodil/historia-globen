@@ -47,7 +47,8 @@ export function createAddress(app) {
   const position = () => app.tour?.position ?? null;
   const mission = () => app.hunt?.missionId ?? null; // elevuppdraget som pågår (#741)
   const mode = () => (app.lesson?.active ? LESSON_MODE : null); // lektionsläget (#795)
-  const hashOf = (json, tour = null) => encodeHash(json, allCategories, tour, mission(), mode());
+  const compareNow = () => (app.compare?.active ? { year: app.compare.year, split: app.compare.split } : null); // jämförelsen (#3550)
+  const hashOf = (json, tour = null) => encodeHash(json, allCategories, tour, mission(), mode(), compareNow());
   /** Sidans adress utan den äldre ?tur= (turen står i hashen när den väl har startat). */
   const search = () => {
     const q = new URLSearchParams(location.search);
@@ -84,7 +85,7 @@ export function createAddress(app) {
    */
   function announce(hash, search, found = []) {
     const all = [...found, ...decodeProblems(hash, search)];
-    const order = ['tour', 'focus', 'year'];
+    const order = ['tour', 'focus', 'year', 'compare'];
     app.linkNotice?.show(order.flatMap(kind => all.filter(p => p.kind === kind).slice(0, 1)));
   }
 
@@ -114,6 +115,9 @@ export function createAddress(app) {
       timeline.pause();
       // Tidsintervallet (#755): en adress med y2 och utan fokus väljer intervallet, annars stängs ett valt intervall
       const wantRange = s.yearEnd != null && !s.focus;
+      // Jämförelsen (#3550) hör till en vy utan fokus och utan intervall; annars lämnas den
+      const wantCompare = !s.focus && !wantRange ? s.compare ?? null : null;
+      if (!wantCompare && app.compare?.active) app.compare.stop();
       if (!wantRange) app.range?.close({ redraw: false });
       // En vanlig vy lämnar fokuset före årsvalet. Annars klämmer tidsreglagets fokusspann
       // det nya året till den gamla gränsen när fokuset redan har laddats klart (#1251).
@@ -142,6 +146,11 @@ export function createAddress(app) {
       }
       // En länk till ett stopp på en resa och Bakåt eller Framåt mellan stoppen visar stoppet i pausraden igen (#1380)
       if (state.focusRoute) app.playback.restoreStop();
+      if (wantCompare && app.openCompare) {
+        const why = await app.openCompare(wantCompare);
+        if (mine !== version) return null;
+        if (why) found.push({ kind: 'compare', why, value: '' }); // smal skärm, Platt vy eller ett läge som stoppar: vanlig vy och ett besked
+      }
       if (s.camera) { globe.flyTo(s.camera.lat, s.camera.lon, 600); globe.setZoom(s.camera.zoom); }
       app.refresh();
     } finally {
@@ -182,7 +191,8 @@ export function createAddress(app) {
     const tourStep = new URLSearchParams(writtenHash.slice(1)), newTour = (tourStep.get('t') ?? '') !== (pos?.id ?? '') || (tourStep.get('s') ?? '') !== (pos?.step ?? '')
       || (tourStep.get('u') ?? '') !== (mission() ?? '') // ett uppdrag som börjar eller slutar är också ett eget steg
       || (tourStep.get('m') ?? '') !== (mode() ?? '') // och lektionsläget
-      || (written?.yearEnd ?? null) !== (cur.yearEnd ?? null) || (written?.period ?? null) !== (cur.period ?? null); // och ett tidsintervall som väljs eller stängs (#755)
+      || (written?.yearEnd ?? null) !== (cur.yearEnd ?? null) || (written?.period ?? null) !== (cur.period ?? null) // och ett tidsintervall som väljs eller stängs (#755)
+      || tourStep.has('j') !== !!compareNow(); // och jämförelsen (#3550); att den andra tiden eller linjen flyttas ersätter bara posten
     // Vänta tills vyn står still, utom när ett läge eller turens steg har bytts: det skrivs direkt (#882, #893)
     if (!force && !newTour && !timeline.playing && hash !== seenHash) { seenHash = hash; return; }
     const url = `${location.pathname}${search()}${hash}`;

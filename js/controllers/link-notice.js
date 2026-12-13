@@ -17,6 +17,7 @@ export const NAME_MAX = 40;
 
 /** Ui-nyckeln för ett problem ur felkanalen. */
 export function noticeKey({ kind, why }) {
+  if (kind === 'compare') return `compare.blocked.${why}`; // jämförelsen i länken fick inte börja (#3550): 'narrow', 'flat' eller 'mode'
   if (kind === 'tour') return why === 'fetch' ? 'link.tourFetch' : 'link.noTour';
   if (kind === 'focus') return 'link.noFocus';
   return 'link.badYear';

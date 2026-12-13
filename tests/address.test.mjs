@@ -64,3 +64,63 @@ for (const { label, wanted, active = true, keep = false, expected = wanted } of 
     assert.equal(state.focus?.id ?? null, keep ? 'test' : null);
   });
 }
+
+// Jämförelsen av två tider i länken (#3550): j och js öppnar den, ett läge som inte får börja ger ett besked, Bakåt stänger den
+test('en länk med j och js öppnar jämförelsen, skriver den tillbaka och Bakåt stänger den (#3550)', async t => {
+  const state = createState();
+  state.year = 1500;
+  state.layers = { events: true };
+  state.filters = new Set(['test']);
+  const timeline = Object.create(Timeline.prototype);
+  Object.assign(timeline, { _year: 1500, focus: null, _render() {}, pause() {}, dispatchEvent() { state.year = this.year; return true; } });
+  const location = new URL('https://example.invalid/#y=1500&j=1600&js=30');
+  globalValue(t, 'location', location);
+  const pushed = [];
+  globalValue(t, 'history', {
+    replaceState(_s, _t, url) { location.href = new URL(url, location).href; },
+    pushState(_s, _t, url) { pushed.push(url); location.href = new URL(url, location).href; },
+  });
+  let popstate;
+  globalValue(t, 'addEventListener', (name, listener) => { if (name === 'popstate') popstate = listener; });
+  let poll;
+  t.mock.method(globalThis, 'setInterval', fn => { poll = fn; return 0; });
+  const compare = { active: false, year: null, split: 0.5, stop() { this.active = false; } };
+  const notices = [];
+  const opened = [];
+  let blocked = null;
+  const app = {
+    state, timeline, globe: { view: null }, compare,
+    data: { events: [{ category: 'test' }], empireGroups: [], byId: {} },
+    layers: { on: { events: true }, setTag() {} },
+    panel: { setFilters() {} }, store: { ticket() {} },
+    linkNotice: { show: p => notices.push(p) },
+    refresh() { state.year = timeline.year; },
+    endFocus() {},
+    openCompare(o) { opened.push(o); if (blocked) return blocked; Object.assign(compare, { active: true, year: o.year, split: o.split }); return null; },
+  };
+  const address = createAddress(app);
+  await address.start();
+  assert.deepEqual(opened, [{ year: 1600, split: 0.3 }]);
+  assert.equal(compare.active, true);
+  assert.deepEqual(notices.at(-1), [], 'ingen rad när jämförelsen öppnades');
+  // Adressen skrivs med j och js, och året före är kvar
+  assert.match(location.hash, /^#y=1500&.*&j=1600&js=30$/);
+  assert.equal(address.link().includes('j=1600&js=30'), true);
+  // Linjen och det andra året flyttas: samma länk skrivs om, utan ny post i historiken
+  Object.assign(compare, { year: 1650, split: 0.4 });
+  address.flush();
+  assert.match(location.hash, /j=1650&js=40$/);
+  assert.equal(pushed.length, 0, 'att året eller linjen flyttas ersätter bara posten');
+  // Bakåt till en länk utan j stänger jämförelsen
+  location.hash = '#y=1500';
+  await popstate(new Event('popstate'));
+  assert.equal(compare.active, false);
+  // Ett läge som inte får börja (smal skärm): vanlig vy och ett besked i felkanalen
+  blocked = 'narrow';
+  location.hash = '#y=1500&j=1700';
+  await popstate(new Event('popstate'));
+  await new Promise(r => setTimeout(r, 0));
+  assert.equal(compare.active, false);
+  assert.deepEqual(notices.at(-1), [{ kind: 'compare', why: 'narrow', value: '' }]);
+  assert.equal(new URLSearchParams(location.hash.slice(1)).get('y'), '1500');
+});

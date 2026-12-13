@@ -1,7 +1,7 @@
 // Adressformatet (#501, #64): js/url-state.js. Kör: node --test 'tests/*.test.mjs'
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMode, decodeMission, decodeRole, isNewStep, RESERVED_HASH_FIELDS } from '../js/url-state.js';
+import { encodeHash, decodeHash, decodeCompare, decodeProblems, decodeTour, decodeMode, decodeMission, decodeRole, isNewStep, RESERVED_HASH_FIELDS } from '../js/url-state.js';
 import { noticeText, noticeKey, cleanName, NAME_MAX } from '../js/controllers/link-notice.js';
 import { MIN_YEAR, MAX_YEAR, RESERVED_STATE_KEYS, CELESTIAL_BODIES, celestialBody, toJSON, fromJSON } from '../js/state.js';
 import { readFileSync } from 'node:fs';
@@ -337,4 +337,43 @@ test('felkanalen: varje text finns i alla fem språken, med {name}, och i artigt
     if (lang === 'es') assert.ok(!/\b(tú|tu|vuelve|inténtalo)\b/i.test(text), 'es: tú-form');
     if (lang === 'fr') assert.ok(!/\b(tu|ton|ta|recharge)\b/i.test(text), 'fr: tu-form');
   }
+});
+
+// Jämförelsen av två tider i länken (#3550): j (den andra tiden) och js (linjens läge i procent). y2 är tidsintervallets och används inte
+test('jämförelsen skrivs som j och js, går fram och tillbaka och rör inte y2 (#3550)', () => {
+  const hash = encodeHash({ ...base, year: 1500 }, [], null, null, null, { year: 1600, split: 0.3 });
+  assert.match(hash, /&j=1600&js=30(&|$)/);
+  assert.ok(!new URLSearchParams(hash.slice(1)).has('y2'), 'y2 är tidsintervallets slutår');
+  assert.deepEqual(decodeCompare(hash), { year: 1600, split: 0.3 });
+  assert.deepEqual(decodeHash(hash).compare, { year: 1600, split: 0.3 });
+  assert.equal(decodeHash(hash).year, 1500);
+  assert.equal(decodeHash(hash).yearEnd, undefined);
+  // År före vår tideräkning, och linjen mitt när js saknas
+  assert.deepEqual(decodeCompare('#y=-500&j=-300'), { year: -300, split: 0.5 });
+  assert.ok(!encodeHash(base).includes('j='), 'utan jämförelse skrivs varken j eller js');
+});
+
+test('jämförelsen skrivs inte tillsammans med fokus, intervall eller tur, och en trasig länk ger null (#3550)', () => {
+  const c = { year: 1600, split: 0.5 };
+  assert.ok(!encodeHash({ ...base, focus: 'war:hundraarskriget' }, [], null, null, null, c).includes('j='));
+  assert.ok(!encodeHash({ ...base, yearEnd: 1400 }, [], null, null, null, c).includes('j='));
+  assert.ok(!encodeHash(base, [], { id: 'en-tur', step: null }, null, null, c).includes('j='));
+  for (const bad of ['#y=1500', '#y=1500&j=', '#y=1500&j=abc', '#y=1500&j=1.5', '#y=1500&j=1e3', '#y=1500&j=1234567']) assert.equal(decodeCompare(bad), null, bad);
+  assert.equal(decodeHash('#y=1500&j=abc').compare, undefined);
+  assert.equal(decodeHash('#y=1500&j=abc').year, 1500, 'resten av länken gäller ändå');
+});
+
+test('skiljelinjens läge hålls inom 3–97 procent och trasiga värden ger mitten (#3550)', () => {
+  assert.equal(decodeCompare('#y=1&j=2&js=0').split, 0.03);
+  assert.equal(decodeCompare('#y=1&j=2&js=100').split, 0.97);
+  assert.equal(decodeCompare('#y=1&j=2&js=999').split, 0.97);
+  for (const js of ['', 'x', '-5', '12.5']) assert.equal(decodeCompare(`#y=1&j=2&js=${js}`).split, 0.5, `js=${js}`);
+  assert.match(encodeHash(base, [], null, null, null, { year: 2, split: 0.001 }), /js=3(&|$)/);
+  assert.match(encodeHash(base, [], null, null, null, { year: 2, split: 5 }), /js=97(&|$)/);
+  assert.match(encodeHash(base, [], null, null, null, { year: 2, split: NaN }), /js=50(&|$)/);
+});
+
+test('raden i länken säger varför jämförelsen inte öppnades (#3550)', () => {
+  for (const why of ['narrow', 'flat', 'mode']) assert.equal(noticeKey({ kind: 'compare', why }), `compare.blocked.${why}`);
+  assert.equal(noticeText([{ kind: 'compare', why: 'narrow', value: '' }], k => k), 'compare.blocked.narrow');
 });

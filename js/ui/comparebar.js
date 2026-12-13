@@ -8,7 +8,7 @@ import { ui } from '../i18n.js';
 import { stepAt } from '../model.js';
 import { say } from './status.js';
 import { createCompare } from '../controllers/compare.js';
-import { sliderFromYear, yearFromSlider, splitFraction, SLIDER_MAX } from '../compare-rules.js';
+import { sliderFromYear, yearFromSlider, splitFraction, sliderFromSplit, SLIDER_MAX } from '../compare-rules.js';
 
 const THUMB_PX = 44;        // knoppens bredd (css: .compare-split::-webkit-slider-thumb), så att linjen och klippplanet hamnar vid knoppens mitt
 const NOTICE_MS = 10000;    // hur länge ett besked om att läget inte får börja står i beskedraden
@@ -114,9 +114,27 @@ export function createCompareBar(app) {
     el.split.focus({ preventScroll: true });
     return true;
   }
+  /**
+   * Öppnar eller ställer in jämförelsen för en delad länk (#3550): den andra tiden och skiljelinjens läge (andel). Ger null när det gick, annars varför
+   * läget inte får börja ('narrow', 'flat' eller 'mode', som compare.blocked()). Ingen uppläsning av beskedet och ingen flytt av fokus: länken
+   * öppnades av besökaren och beskedet om en trasig länk ligger i adressens felkanal (js/controllers/address.js).
+   */
+  function open({ year, split = 0.5 }) {
+    if (compare.active) compare.setYear(year);
+    else {
+      const why = compare.blocked();
+      if (why) return why;
+      if (!compare.start({ year, split })) return 'mode';
+    }
+    const { min, max } = el.split;
+    el.split.value = String(sliderFromSplit(split, Number(min), Number(max), el.split.getBoundingClientRect().width || innerWidth, THUMB_PX));
+    compare.setSplit(fractionOf()); // knappens läge följer reglagets heltal, så att adressen och bilden är överens
+    placeLine();
+    return null;
+  }
   /** Knappen (main.js hämtar den här modulen vid första trycket och anropar toggle): på börjar, på igen lämnar. */
   const toggle = () => (compare.active ? leave() : begin());
 
   update();
-  return { compare, begin, toggle, leave, update };
+  return { compare, begin, open, toggle, leave, update };
 }
