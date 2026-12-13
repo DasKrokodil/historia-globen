@@ -2455,7 +2455,9 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage();
     const notes = [];
     try {
-      // 1. Källregistret svarar 503 först efter att sidan har fungerat: Om källorna ger besked, och nästa öppning går igenom
+      // 1. Källregistret svarar 503: Om källorna ger besked, och nästa öppning går igenom. Dagens citat (#3558) hämtar registret redan vid start,
+      //    så felet måste finnas redan när sidan laddas; annars ligger registret i minnet och dialogen aldrig ser felet. Sidan ska fungera ändå (citatraden loggar bara en varning).
+      await tp.route('**/data/sources.json*', r => r.fulfill({ status: 503, body: 'nere' }));
       await tp.goto(`${BASE}?ny=mf1#y=1943`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       const openSources = async () => {
@@ -2464,7 +2466,6 @@ async function run(browser, vp) {
         }
         await tapReal(tp, '#btn-sources', 'Källor');
       };
-      await tp.route('**/data/sources.json*', r => r.fulfill({ status: 503, body: 'nere' }));
       await openSources();
       await tp.waitForFunction(() => /kunde inte laddas/.test(document.getElementById('sources-dialog')?.textContent ?? ''), null, { timeout: T.step });
       await tp.unroute('**/data/sources.json*');
