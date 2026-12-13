@@ -107,6 +107,8 @@ export function createJustNu(app) {
     }, TEXT);
     root.hidden = !model;
     segment.hidden = !!model;
+    // Vad som följs (plats, tema …): i platsens karta på telefon döljs raden för en plats (css/style.css, beslut 2026-12-13, #3563)
+    if (focus) root.dataset.focus = focus.type; else delete root.dataset.focus;
     if (!model) { shownKey = null; return; }
     const key = JSON.stringify(model);
     if (key === shownKey) return;

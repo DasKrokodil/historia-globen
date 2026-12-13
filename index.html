@@ -747,6 +747,8 @@
       <details id="pause-more" class="pause-more" hidden><summary id="pause-more-title"></summary><span id="pause-more-text"></span></details>
       <span id="pause-next" class="pause-next" hidden></span>
       <span id="pause-countdown" class="pause-countdown" aria-hidden="true" hidden></span>
+      <!-- Platsens och temats stopp väntar alltid på Fortsätt (#3563). Texten står still (ingen nedräkning) och läses därför som en del av pausrutan (role="status") -->
+      <span id="pause-wait" class="pause-wait" hidden data-i18n="play.waitsForContinue">Står still tills du trycker Fortsätt.</span>
       <button id="pause-finish" class="pause-finish" type="button" hidden data-i18n="play.finish">Spela klart &#9654;</button>
       <button id="pause-prev-stop" class="pause-step" type="button" hidden data-i18n="route.prevStop">Föregående stopp</button>
       <button id="pause-next-stop" class="pause-step" type="button" hidden data-i18n="route.nextStop">Nästa stopp</button>

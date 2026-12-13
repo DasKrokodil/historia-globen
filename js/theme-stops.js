@@ -67,3 +67,14 @@ export const themeKey = e => 't:' + e.id;
 export function passedThemeStops(stops, shown, passed) {
   return stops.filter(e => !shown.has(themeKey(e)) && passed(e.start));
 }
+
+/**
+ * Var första Spela börjar i en gles plats (beslut 2026-12-13, #3563): vid platsens första händelse när ingen av platsens händelser har visats,
+ * året fortfarande står där följningen började (startYear, inte flyttat för hand) och den första händelsen ligger före året. Annars null, och
+ * Spela går som förut till nästa händelse från året. Utan regeln hoppade första Spela i Kazakstan (följd från 1325) över Botaifolket och Guldmannen.
+ * events: platsens händelser i tidsordning (sparsePlaceEvents), shown: nycklarna för visade stopp (themeKey), untouched: året har inte flyttats för hand.
+ */
+export function firstPlaceStop(events, { year, startYear, shown = new Set(), untouched = true } = {}) {
+  if (!untouched || !events?.length || year !== startYear || !(events[0].start < year)) return null;
+  return events.some(e => shown.has(themeKey(e))) ? null : events[0];
+}
