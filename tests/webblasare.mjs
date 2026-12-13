@@ -2235,6 +2235,8 @@ async function run(browser, vp) {
       if (await page.isHidden('#panel')) await page.click('#btn-panel');
       await visible('#panel');
       if (await page.isVisible('#more-toggle')) await page.click('#more-toggle'); else await page.click('#btn-more');
+      // #3569/#3573: Meny är rullbar på låga skärmar, så knapparna längst ner rullas i bild före mätningen (en knapp som är täckt även efter rullning felar som förut)
+      for (const id of ['btn-teacher', 'btn-sources', 'btn-help']) await page.locator(`#${id}`).scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
       const blocked = await page.evaluate(ids => ids.filter(id => {
         const b = document.getElementById(id);
         if (!b || !b.getClientRects().length) return false;
