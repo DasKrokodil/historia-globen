@@ -718,8 +718,9 @@
     <span class="focus-label" data-i18n="focus.label">Följer</span> <span id="focus-title" class="focus-title"></span>
     <span id="focus-state" class="focus-state"></span>
     <button id="focus-action" class="focus-action" type="button" data-i18n="focus.play">&#9654; Spela</button>
-    <button id="focus-prev-event" class="chip-btn focus-event-step" type="button" data-i18n="focus.prevEvent" hidden>Föregående händelse</button>
-    <button id="focus-next-event" class="chip-btn focus-event-step" type="button" data-i18n="focus.nextEvent" hidden>Nästa händelse</button>
+    <!-- Följarket (#3564): på telefon står den korta texten ("‹ Föregående", "Nästa ›"), annars den långa; namnet för skärmläsare är alltid det långa -->
+    <button id="focus-prev-event" class="chip-btn focus-event-step" type="button" aria-label="Föregående händelse" data-i18n-aria-label="focus.prevEvent" hidden><span class="step-long" data-i18n="focus.prevEvent">Föregående händelse</span><span class="step-short" data-i18n="focus.prevShort">‹ Föregående</span></button>
+    <button id="focus-next-event" class="chip-btn focus-event-step" type="button" aria-label="Nästa händelse" data-i18n-aria-label="focus.nextEvent" hidden><span class="step-long" data-i18n="focus.nextEvent">Nästa händelse</span><span class="step-short" data-i18n="focus.nextShort">Nästa ›</span></button>
     <button id="focus-facts" class="chip-btn" type="button" hidden aria-controls="detail" data-i18n="focus.facts">Fakta</button>
     <!-- Genväg till platsens karta och tillbaka (#2514); js/controllers/region.js skriver texten och visar den för en plats som får vyn -->
     <button id="focus-region" class="chip-btn" type="button" hidden></button>
@@ -742,6 +743,7 @@
   </div>
 
   <footer class="timebar">
+    <!-- Pausrutan flyttas in i Följ-raden (följarket, #3564) medan en plats följs på telefon, och tillbaka hit annars (js/main.js, placePauseNote) -->
     <div id="pause-note" class="pause-note" role="status" hidden>
       <span id="pause-text"></span>
       <details id="pause-more" class="pause-more" hidden><summary id="pause-more-title"></summary><span id="pause-more-text"></span></details>

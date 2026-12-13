@@ -87,6 +87,8 @@
   "focus.facts": "Fakta",
   "focus.prevEvent": "Föregående händelse",
   "focus.nextEvent": "Nästa händelse",
+  "focus.prevShort": "‹ Föregående",
+  "focus.nextShort": "Nästa ›",
   "focus.tab.all": "Alla",
   "focus.tab.events": "Händelser",
   "focus.tab.wars": "Krig",

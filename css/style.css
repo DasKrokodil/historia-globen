@@ -2269,6 +2269,15 @@ details.used-by summary:hover { color: var(--parchment); }
 }
 .focus-action:hover { background: var(--brass-light); }
 .focus-event-step[aria-disabled="true"] { opacity: .58; }
+/* Följarket (#3564): på telefon står den korta texten ("‹ Föregående", "Nästa ›"); namnet för skärmläsare är alltid det långa (aria-label) */
+.focus-event-step .step-short { display: none; }
+@media (max-width: 760px), (max-height: 480px) and (orientation: landscape) {
+  /* Arket direkt ovanför tidsraden (mätt i js/main.js), inte på ett fast avstånd med plats för stegknappar som är dolda i glesa platser */
+  .app.focusing.folj-plats .focus-bar { bottom: calc(var(--timebar-top, 104px) + 4px); }
+  .app.focusing.folj-plats.place-sequence .controls { margin-bottom: 0; } /* stegknapparna är dolda (#3563): raden är tom och behöver ingen luft */
+  .app.folj-plats .focus-event-step .step-long { display: none; }
+  .app.folj-plats .focus-event-step .step-short { display: inline; }
+}
 .focus-notice {
   position: absolute; z-index: var(--z-fokus); left: 50%; bottom: 118px; transform: translateX(-50%);
   max-width: min(520px, calc(100vw - 32px)); margin: 0; padding: 9px 13px;
@@ -2654,16 +2663,14 @@ details.used-by summary:hover { color: var(--parchment); }
 }
 
 /* ---------- rikets berättelse i fokus (#171) ---------- */
-/* Samtidigt-kortet ligger ovanför fokusraden, och när pausraden syns flyttas fokusraden upp ovanför den */
+/* Samtidigt-kortet ligger ovanför fokusraden. När pausraden syns flyttas fokusraden upp ovanför den och korten följer med: det mäts
+   (pause-var och focus-var, längre ned). De fasta avstånden med :has(.pause-note) som stod här gällde bara innan mätningen hann köras,
+   och i följarket (#3564, pausen inne i Följ-raden) blev de fel, så de är borttagna. */
 @media (min-width: 761px) {
   .app.focusing .funfact, .app.focusing .ff-tab { bottom: 176px; max-height: calc(100dvh - 176px - 150px); }
-  .app.focusing:has(.pause-note:not([hidden])) .focus-bar { bottom: 160px; }
-  .app.focusing:has(.pause-note:not([hidden])) :is(.funfact, .ff-tab, .detail-card) { bottom: 218px; max-height: calc(100dvh - 218px - 150px); }
 }
 @media (max-width: 760px) {
   .app.focusing .funfact, .app.focusing .ff-tab { bottom: 170px; max-height: calc(100dvh - 170px - 176px); }
-  .app.focusing:has(.pause-note:not([hidden])) .focus-bar { bottom: 188px; }
-  .app.focusing:has(.pause-note:not([hidden])) :is(.funfact, .ff-tab, .detail-card) { bottom: 238px; max-height: calc(100dvh - 238px - 176px); }
 }
 .detail .war-list .ms-map { display: block; font-size: 12.5px; opacity: .8; } /* kartans avvikelse från källans årtal */
 
@@ -2901,7 +2908,6 @@ details.used-by summary:hover { color: var(--parchment); }
   .app { --ff-b: 128px; }
   .app:has(.pause-note:not([hidden])) { --ff-b: 196px; }
   .app.focusing { --ff-b: 170px; }
-  .app.focusing:has(.pause-note:not([hidden])) { --ff-b: 238px; }
   .app.app.focusing.focus-var { --ff-b: calc(var(--focus-top) + 8px); }
   #funfact {
     left: var(--gut); right: var(--gut-r); width: auto;
@@ -3316,8 +3322,7 @@ details.used-by summary:hover { color: var(--parchment); }
   .chap-label-flip .chap-label-current { right: 0; left: auto; }
 
   /* Fokusraden direkt ovanför tidslinjen, knapparna med 44 px tryckyta */
-  .focus-bar { bottom: 104px; }
-  .app.focusing:has(.pause-note:not([hidden])) .focus-bar { bottom: 174px; }
+  .focus-bar { bottom: 104px; } /* över pausraden: mätt (pause-var), som i bred skärm */
   .focus-bar .chip-btn { position: relative; min-height: 34px; }
   .focus-bar .chip-btn::after { content: ""; position: absolute; inset: -7px -3px; } /* 34 + 2 × 7 = 48 px: mätt med elementFromPoint gav -6 px bara 44 px (#3522) */
   .focus-moved .link-btn { position: relative; }
@@ -3327,7 +3332,6 @@ details.used-by summary:hover { color: var(--parchment); }
   .app { --ff-b: 108px; }
   .app:has(.pause-note:not([hidden])) { --ff-b: 170px; }
   .app.focusing { --ff-b: 158px; }
-  .app.focusing:has(.pause-note:not([hidden])) { --ff-b: 226px; }
   /* Den uppmätta fokusraden (#183) gäller före de fasta avstånden ovan, också när pausraden syns (#627).
      Regeln med :has() ovan är lika specifik som den i #239 och står senare, så den vann annars, och arket
      hamnade bakom fokusraden när krigets slutkort öppnades med raden "Tiden flyttades". */
@@ -3994,12 +3998,13 @@ span.theme-event:hover { background: none; outline: none; }
   /* Årtalets platta i smal layout går annars över hela bredden och tonar ned zoomknapparna */
   .app.app.region-view .masthead { right: auto; }
   .app.region-view .focus-bar { flex-wrap: nowrap; }
-  .app.region-view .focus-bar .focus-title { flex: 1 1 0; min-width: 0; }
-  .app.region-view .focus-bar :is(.focus-state, .focus-action, .chip-btn) { flex: none; }
+  /* Följarket (#3564): samma rad när platsen följs på globen (Kazakstan), men den får bryta om knapparna inte ryms */
+  .app:is(.region-view, .folj-plats) .focus-bar .focus-title { flex: 1 1 0; min-width: 0; }
+  .app:is(.region-view, .folj-plats) .focus-bar :is(.focus-state, .focus-action, .chip-btn) { flex: none; }
   /* Liggande telefon (800 × 360): "Sluta följa {plats}" (#3345) tog 230 px och pressade rubriken till 146 px, så en lång rubrik fick tre rader och fokusraden 76 px
      (kravet är en rad, högst 70 px, #1952). Utgången kortas med ellips (knappens namn för skärmläsare är hela texten) och rubriken får två rader som i smal layout (#2781). */
-  .app.region-view .focus-bar .focus-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
-  .app.region-view .focus-bar #focus-exit { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .app:is(.region-view, .folj-plats) .focus-bar .focus-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .app:is(.region-view, .folj-plats) .focus-bar #focus-exit { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* Genvägen till platsens karta (#2514) behövs inte här: rutan har redan Lämna platsens karta, och fokusraden ryms på en rad */
   .app.region-view .focus-bar #focus-region { display: none; }
 }
@@ -4011,6 +4016,31 @@ span.theme-event:hover { background: none; outline: none; }
   .app.region-view .focus-bar { flex-wrap: wrap; }
   .app.region-view .focus-bar .focus-state {
     position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+/* Följarket i liggande telefon (#3564): Följ-raden är en rad i botten, i ordningen namn, Föregående, Fortsätt, Nästa, Om platsen, Sluta följa (tangentbordet
+   går i DOM-ordningen som förut). Pausen står i händelsekortet, som vid ett stopp visar stoppets rubrik: överst i kortet står "Står still tills du trycker
+   Fortsätt." (attributet data-pause-wait, js/controllers/playback.js). Pausrutan, som js/main.js har flyttat in i raden, är då dold för ögat men kvar för
+   skärmläsare (role="status"). Utan händelsekort står pausrutan överst i raden. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .app.folj-plats .focus-bar { flex-wrap: wrap; } /* pausrutan (utan händelsekort) får en egen rad överst; knapparna står kvar på en rad */
+  .app.folj-plats .focus-bar .focus-state {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .app.folj-plats .focus-bar > #focus-prev-event { order: 1; }
+  .app.folj-plats .focus-bar > .focus-action { order: 2; }
+  .app.folj-plats .focus-bar > #focus-next-event { order: 3; }
+  .app.folj-plats .focus-bar > :is(#focus-facts, #focus-region, #focus-origin, #focus-exit, .focus-moved) { order: 4; }
+  .app.folj-plats .focus-bar > .pause-note {
+    order: -1; flex-basis: 100%; justify-content: flex-start; gap: 0 8px; margin: 0; width: auto; max-width: none;
+    padding: 1px 4px 1px 10px; border: 0; border-left: 2px solid var(--brass); border-radius: 0; background: none;
+  }
+  .app.folj-plats:has(#detail:not([hidden]):not(.detail-place)) .focus-bar > .pause-note {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .app.folj-plats #detail[data-pause-wait]:not(.detail-place)::before {
+    content: attr(data-pause-wait); content: attr(data-pause-wait) / "";
+    display: block; margin: 0 34px 6px 0; font: 600 12px/1.3 var(--f-mono); color: var(--card-accent);
   }
 }
 /* Platt karta i liggande telefon (#2781): kartan är bara cirka 120 px hög mellan menyerna och stegknapparna, så zoomknapparna i en kolumn
@@ -4071,30 +4101,44 @@ span.theme-event:hover { background: none; outline: none; }
   /* Platskortet i litet läge säger bara namnet en gång till; arket kommer upp med Om platsen */
   .app.region-view #detail.detail-place[data-sheet="closed"]:not(.sheet-dragging) { display: none; }
 
-  /* Fokusraden: tolv kolumner, två rader */
-  .app.region-view .focus-bar {
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 4px;
-    padding: 6px 8px 6px 12px;
+  /* Följarket (#3564, ersätter fokusradens två rader från punkt 5 ovan): när en plats följs är Följ-raden ett ark i botten, i platsens karta och på
+     globen. Rad 1: platsens namn, Om platsen och Sluta följa. Rad 2: pausen, direkt ovanför knapparna (pausrutan flyttas hit av js/main.js,
+     placePauseNote). Rad 3: Föregående, Fortsätt (Spela, Paus) och Nästa. Tillståndet ("1772 · Står still") är dolt för ögat men kvar för
+     skärmläsare: årtalet står överst och knappen visar läget. Ordningen för tangentbord och skärmläsare är densamma som förut (DOM:en). */
+  .app:is(.folj-plats, .region-view) .focus-bar {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 2px 4px;
+    padding: 4px 6px 4px 12px;
   }
-  .app.region-view .focus-bar > * { min-width: 0; }
-  .app.region-view .focus-bar .focus-title { grid-column: 1 / 6; grid-row: 1; flex: none; }
-  .app.region-view .focus-bar #focus-facts { grid-column: 6 / 9; grid-row: 1; }
-  .app.region-view .focus-bar .focus-action { grid-column: 9 / 13; grid-row: 1; justify-self: stretch; text-align: center; white-space: nowrap; overflow-wrap: normal; }
-  .app.region-view .focus-bar #focus-prev-event { grid-column: 1 / 5; grid-row: 2; }
-  .app.region-view .focus-bar #focus-next-event { grid-column: 5 / 9; grid-row: 2; }
-  .app.region-view .focus-bar #focus-exit { grid-column: 9 / 13; grid-row: 2; }
-  .app.region-view .focus-bar :is(#focus-origin, #focus-region, .focus-moved) { grid-column: 1 / -1; }
+  .app:is(.folj-plats, .region-view) .focus-bar > * { min-width: 0; }
+  .app:is(.folj-plats, .region-view) .focus-bar .focus-title { grid-column: 1 / 6; grid-row: 1; flex: none; }
+  .app:is(.folj-plats, .region-view) .focus-bar #focus-facts { grid-column: 6 / 9; grid-row: 1; }
+  .app:is(.folj-plats, .region-view) .focus-bar #focus-exit { grid-column: 9 / 13; grid-row: 1; }
+  .app:is(.folj-plats, .region-view) .focus-bar > .pause-note { grid-column: 1 / -1; grid-row: 2; }
+  .app:is(.folj-plats, .region-view) .focus-bar #focus-prev-event { grid-column: 1 / 5; grid-row: 3; }
+  .app:is(.folj-plats, .region-view) .focus-bar .focus-action { grid-column: 5 / 9; grid-row: 3; justify-self: stretch; text-align: center; white-space: nowrap; overflow-wrap: normal; }
+  .app:is(.folj-plats, .region-view) .focus-bar #focus-next-event { grid-column: 9 / 13; grid-row: 3; }
+  .app:is(.folj-plats, .region-view) .focus-bar :is(#focus-origin, #focus-region, .focus-moved) { grid-column: 1 / -1; }
+  /* På globen har en plats som får platsens karta också knappen Platsens karta: den står i rad 1, så att arket inte får en rad till */
+  .app.folj-plats:not(.region-view):not(.has-detail) .focus-bar:has(#focus-region:not([hidden])) .focus-title { grid-column: 1 / 4; }
+  .app.folj-plats:not(.region-view):not(.has-detail) .focus-bar:has(#focus-region:not([hidden])) #focus-facts { grid-column: 4 / 7; }
+  .app.folj-plats:not(.region-view):not(.has-detail) .focus-bar:has(#focus-region:not([hidden])) #focus-region { grid-column: 7 / 10; grid-row: 1; }
+  .app.folj-plats:not(.region-view):not(.has-detail) .focus-bar:has(#focus-region:not([hidden])) #focus-exit { grid-column: 10 / 13; }
   .app.region-view .focus-bar #focus-region { display: none; } /* Stäng platsens karta i rutan är vägen ur kartan */
-  .app.region-view .focus-bar .focus-state {
+  .app:is(.folj-plats, .region-view) .focus-bar .focus-state {
     position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
-  .app.region-view .focus-bar .chip-btn, .app.region-view .focus-bar .focus-action {
+  .app:is(.folj-plats, .region-view) .focus-bar .chip-btn, .app:is(.folj-plats, .region-view) .focus-bar .focus-action {
     min-height: 44px; padding: 4px 6px; line-height: 1.15; text-align: center;
   }
-  .app.region-view .focus-bar .chip-btn { white-space: normal; overflow-wrap: anywhere; }
+  .app:is(.folj-plats, .region-view) .focus-bar .chip-btn { white-space: normal; overflow-wrap: anywhere; }
   /* Om platsen och Sluta följa är tysta: samma träffyta, men ingen ram, så att Spela och stegknapparna är det man ser först */
-  .app.region-view .focus-bar :is(#focus-facts, #focus-exit) { border-color: transparent; background: transparent; color: var(--parchment-dim); text-decoration: underline; text-underline-offset: 3px; }
-  .app.region-view .focus-bar :is(#focus-facts, #focus-exit):hover { color: var(--brass); }
+  .app:is(.folj-plats, .region-view) .focus-bar :is(#focus-facts, #focus-exit) { border-color: transparent; background: transparent; color: var(--parchment-dim); text-decoration: underline; text-underline-offset: 3px; }
+  .app:is(.folj-plats, .region-view) .focus-bar :is(#focus-facts, #focus-exit):hover { color: var(--brass); }
+  /* Pausen i arket: ingen egen ruta, bara en mässingslinje till vänster. Rubriken, "Nästa: …" och "Står still tills du trycker Fortsätt." på var sin rad */
+  .app.folj-plats .focus-bar > .pause-note {
+    justify-content: flex-start; gap: 0 8px; margin: 2px 0; width: auto; max-width: none; line-height: 1.25;
+    padding: 0 4px 0 10px; border: 0; border-left: 2px solid var(--brass); border-radius: 0; background: none;
+  }
 }
 @media (max-width: 760px) and (min-height: 481px) {
   .app.region-view:not(.globe-region-view) #detail.detail-place[data-sheet="half"] { max-height: min(23dvh, 190px); }

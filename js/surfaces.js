@@ -46,6 +46,8 @@ export function createSurfaces(closes = CLOSES) {
   const surfaces = {
     /** Fylls i av main.js: anropas när en dialog öppnas (pausar uppspelningen och nedräkningen, #1323). */
     onDialogOpen: null,
+    /** Fylls i av main.js: anropas när en meny öppnas (#3564: spelningen pausas medan en plats följs, så att den inte går vidare bakom menyn). */
+    onMenuOpen: null,
     /**
      * Anmäl en yta: `close(refocus)` stänger den och måste tåla att anropas när ytan redan är stängd. En ny dialog som
      * öppnas anropar close(false) på de andra, Escape close(true). Valfritt (#1323): `isOpen()` säger om ytan är öppen, `opener` är knappen som fokus går tillbaka till vid Escape (element eller
@@ -62,6 +64,7 @@ export function createSurfaces(closes = CLOSES) {
       self.openedAt = ++counter;
       for (const [other, m] of members) if (other !== id && closes[self.group].includes(m.group) && m.isOpen?.() !== false) m.close(false, id);
       if (self.group === 'dialog') this.onDialogOpen?.(id);
+      if (self.group === 'meny') this.onMenuOpen?.(id);
     },
     /**
      * Anmäl en yta som visas och döljs med attributet `hidden` på `el`, och låt registret märka att den öppnas utan att ytans egen

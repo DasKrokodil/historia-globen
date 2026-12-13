@@ -8520,6 +8520,139 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
     return 'Spela och tryck på kartan fäller ihop hjälptexten, ?-knappen fäller ut den igen';
   });
+  // #3564 (del av #3557, Alternativ A i docs/ux-review/2026-12-13-folj-plats-spela.md): följarket. När en plats följs på telefon är Följ-raden ett ark i botten:
+  // platsens rad (namn, Om platsen, Sluta följa), pausen och knapparna Föregående, Fortsätt och Nästa. Mätt före ändringen (Chromium med pekskärm, 393 × 660, Småland
+  // efter #3562/#3563): pausrutan låg under Följ-raden, i tidsraden, och kartan mellan rutan och Följ-raden var 245 px (37 %) under paus (före #3562: 140 px, 21 %).
+  // I liggande telefon låg pausrutan som en egen ruta under raden och Kazakstans rad var två rader. Kontrollerna har egna fönsterstorlekar och körs i mobiljobbet.
+  const sheetPlace = async (tp, id, query) => {
+    await tp.goto(`${BASE}?ny=3564${id}#y=1325`);
+    await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+    await followBySearch(tp, id, query);
+    await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+    if (id === 'smaland') { await regionOnPage(tp, id); await regionSettled(tp); } else await tp.waitForTimeout(1500);
+    await tp.click('#focus-action');
+    await tp.waitForFunction(() => !document.getElementById('pause-note').hidden && /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step * 2 });
+    await tp.waitForTimeout(600);
+  };
+  await check('följarket: pausen står i Följ-raden mellan platsens rad och knapparna, och kartan får minst 42 % av höjden under paus (#3564)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const got = [];
+    for (const [width, height] of [[393, 660], [360, 740]]) {
+      for (const [id, query] of [['smaland', 'Småland'], ['kazakstan', 'Kazakstan']]) {
+        const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+        try {
+          await sheetPlace(tp, id, query);
+          const m = await tp.evaluate(() => {
+            const shown = el => el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
+            const box = el => { const r = el.getBoundingClientRect(); return { id: el.id, l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
+            const bar = document.getElementById('focus-bar'), note = document.getElementById('pause-note');
+            const buttons = [...bar.querySelectorAll('button')].filter(shown);
+            const tops = ['.masthead', '#flat-region'].map(s => document.querySelector(s)).filter(shown).map(e => e.getBoundingClientRect().bottom);
+            const row = ids => ids.map(i => document.getElementById(i)).filter(shown).map(box);
+            const tabbable = [...bar.querySelectorAll('button, summary, a[href], [tabindex]')].filter(e => shown(e) && e.tabIndex >= 0).map(e => e.id || e.tagName);
+            return { inBar: note.parentElement === bar, bar: box(bar), note: box(note), timebar: box(document.querySelector('.timebar')), top: Math.max(0, ...tops),
+              upper: row(['focus-facts', 'focus-exit', 'focus-region']), lower: row(['focus-prev-event', 'focus-action', 'focus-next-event']),
+              wait: shown(document.getElementById('pause-wait')), text: shown(document.getElementById('pause-text')), buttons: buttons.map(box), tabbable,
+              names: ['focus-prev-event', 'focus-next-event'].map(i => document.getElementById(i).getAttribute('aria-label')), role: note.getAttribute('role'),
+              vh: innerHeight, iw: innerWidth, sw: document.documentElement.scrollWidth };
+          });
+          const where = `${query} ${width} × ${height}`;
+          if (!m.inBar) throw new Error(`${where}: pausrutan ligger inte i Följ-raden (följarket)`);
+          if (m.role !== 'status' || !m.text || !m.wait) throw new Error(`${where}: pausrutan visar inte rubriken och "Står still tills du trycker Fortsätt." (role ${m.role})`);
+          if (m.upper.length < 2 || m.lower.length < 3) throw new Error(`${where}: arket saknar knappar: övre ${JSON.stringify(m.upper)}, nedre ${JSON.stringify(m.lower)}`);
+          const upperBottom = Math.max(...m.upper.map(b => b.b)), lowerTop = Math.min(...m.lower.map(b => b.t));
+          if (m.note.t < upperBottom - 0.5 || m.note.b > lowerTop + 0.5) throw new Error(`${where}: pausen ligger inte mellan platsens rad (slutar ${Math.round(upperBottom)}) och knapparna (börjar ${Math.round(lowerTop)}): ${Math.round(m.note.t)}–${Math.round(m.note.b)}`);
+          if (!(m.lower[0].id === 'focus-prev-event' && m.lower[0].r <= m.lower[1].l + 0.5 && m.lower[1].r <= m.lower[2].l + 0.5)) throw new Error(`${where}: knapparna står inte Föregående, Fortsätt, Nästa: ${JSON.stringify(m.lower)}`);
+          const free = m.bar.t - m.top;
+          if (free / m.vh < 0.42) throw new Error(`${where}: kartan får ${Math.round(free)} px (${Math.round(100 * free / m.vh)} %) under paus, ska vara minst 42 %`);
+          if (m.bar.b > m.timebar.t + 0.5) throw new Error(`${where}: arket täcker tidsraden (${Math.round(m.bar.b)} > ${Math.round(m.timebar.t)})`);
+          const bad = m.buttons.filter(b => b.h < 43.5 || b.w < 43.5 || b.l < -0.5 || b.r > m.iw + 0.5);
+          if (bad.length) throw new Error(`${where}: knappar under 44 px eller utanför skärmen: ${JSON.stringify(bad)}`);
+          // Tangentbordsordningen är densamma som förut (DOM-ordningen): Fortsätt, Föregående, Nästa, Om platsen, (Platsens karta), Sluta följa; pausrutan har inget att tabba till
+          const order = m.tabbable.filter(i => i.startsWith('focus-'));
+          const want = ['focus-action', 'focus-prev-event', 'focus-next-event', 'focus-facts', 'focus-region', 'focus-exit'].filter(i => order.includes(i));
+          if (order.join() !== want.join() || m.tabbable.length !== order.length) throw new Error(`${where}: tabbordningen i arket är ${m.tabbable.join(', ')}`);
+          if (m.names.join(' | ') !== 'Föregående händelse | Nästa händelse') throw new Error(`${where}: stegknapparnas namn för skärmläsare är ${m.names.join(' | ')}`);
+          if (m.sw > m.iw) throw new Error(`${where}: horisontell scroll`);
+          if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+          got.push(`${where}: ${Math.round(free)} px (${Math.round(100 * free / m.vh)} %)`);
+          if (width === 393) await tp.screenshot({ path: path.join(OUT, `${vp.name}-3564-${id}-paus.png`) });
+        } finally { await tctx.close(); }
+      }
+    }
+    return `fri karta under paus: ${got.join('; ')}`;
+  });
+  await check('följarket i liggande 852 × 393: en rad, pausen i händelsekortet, inom skärmen (#3564)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const got = [];
+    for (const [id, query] of [['smaland', 'Småland'], ['kazakstan', 'Kazakstan']]) {
+      const { tp, tctx, errs } = await touchPage({ width: 852, height: 393 }, { isMobile: true });
+      try {
+        await sheetPlace(tp, id, query);
+        await tp.waitForSelector('#detail', { state: 'visible', timeout: T.step });
+        const m = await tp.evaluate(() => {
+          const shown = el => el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
+          const bar = document.getElementById('focus-bar'), note = document.getElementById('pause-note'), br = bar.getBoundingClientRect(), nr = note.getBoundingClientRect();
+          const buttons = [...bar.querySelectorAll('button')].filter(shown).map(b => { const r = b.getBoundingClientRect(); return { id: b.id, t: r.top, l: r.left, r: r.right, h: r.height }; });
+          const before = getComputedStyle(document.getElementById('detail'), '::before').content;
+          return { inBar: note.parentElement === bar, noteW: nr.width, noteH: nr.height, noteText: document.getElementById('pause-text').textContent, role: note.getAttribute('role'),
+            before, buttons, bl: br.left, brr: br.right, iw: innerWidth, sw: document.documentElement.scrollWidth };
+        });
+        const where = `${query} 852 × 393`;
+        if (!m.inBar || m.role !== 'status' || !/Pausad vid/.test(m.noteText)) throw new Error(`${where}: pausrutan finns inte kvar för skärmläsare i raden: ${JSON.stringify({ inBar: m.inBar, role: m.role, text: m.noteText })}`);
+        if (m.noteW > 1.5 || m.noteH > 1.5) throw new Error(`${where}: pausrutan tar plats i raden (${Math.round(m.noteW)} × ${Math.round(m.noteH)} px); pausen ska stå i händelsekortet`);
+        if (!/Står still tills du trycker Fortsätt/.test(m.before)) throw new Error(`${where}: händelsekortet säger inte att spelningen står still (${m.before})`);
+        const mids = m.buttons.map(b => b.t + b.h / 2); // knapparna är olika höga (Fortsätt 44 px): samma rad när mittlinjerna ligger lika
+        if (Math.max(...mids) - Math.min(...mids) > 4) throw new Error(`${where}: Följ-raden är fler än en rad: ${JSON.stringify(m.buttons)}`);
+        const at = i => m.buttons.find(b => b.id === i);
+        if (!(at('focus-prev-event').r <= at('focus-action').l && at('focus-action').r <= at('focus-next-event').l)) throw new Error(`${where}: ordningen är inte Föregående, Fortsätt, Nästa`);
+        if (m.bl < -0.5 || m.brr > m.iw + 0.5 || m.buttons.some(b => b.l < -0.5 || b.r > m.iw + 0.5)) throw new Error(`${where}: raden går över skärmens kant`);
+        if (m.sw > m.iw) throw new Error(`${where}: horisontell scroll`);
+        if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+        got.push(`${query}: ${m.buttons.length} knappar på en rad`);
+        await tp.screenshot({ path: path.join(OUT, `${vp.name}-3564-${id}-liggande.png`) });
+      } finally { await tctx.close(); }
+    }
+    return got.join('; ');
+  });
+  await check('följarket: en meny som öppnas medan en plats spelas pausar spelningen, men en paus vid ett stopp står kvar (#3564)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 393, height: 852 }, { isMobile: true });
+    const st = () => tp.evaluate(() => ({ year: document.getElementById('track').getAttribute('aria-valuenow'), action: document.getElementById('focus-action').dataset.action,
+      note: document.getElementById('pause-note').hidden ? null : document.getElementById('pause-text').textContent, menu: document.getElementById('more-toggle').getAttribute('aria-expanded') }));
+    try {
+      // Sverige (fjorton händelser) spelas år för år: Meny öppnas medan tiden går. Ett år per sekund, så att nästa stopp (1676) är långt bort
+      await tctx.addInitScript(() => { try { localStorage.setItem('hg-speed-ars', '1'); } catch { /* utan lagring */ } });
+      await tp.goto(`${BASE}?lang=sv&p=3564m#y=1660&f=place:sverige`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      if (await tp.locator('#detail').isVisible()) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
+      await tp.click('#focus-action');
+      await tp.waitForFunction(() => document.getElementById('focus-action').dataset.action === 'pause', null, { timeout: T.step });
+      await tp.click('#more-toggle');
+      await tp.waitForTimeout(300);
+      const a = await st();
+      await tp.waitForTimeout(1500);
+      const b = await st();
+      if (a.menu !== 'true') throw new Error('Meny öppnades inte');
+      if (b.action === 'pause' || a.year !== b.year || b.note) throw new Error(`spelningen gick vidare bakom Meny: ${JSON.stringify({ a, b })}`);
+      await tp.keyboard.press('Escape');
+      // Står spelningen still vid ett stopp ska pausrutan stå kvar när Meny öppnas (ingen tom paus())
+      await tp.goto(`${BASE}?lang=sv&p=3564n#y=1325&f=place:smaland`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      if (await tp.locator('#detail').isVisible()) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
+      await tp.click('#focus-action');
+      await tp.waitForFunction(() => !document.getElementById('pause-note').hidden && /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step });
+      const c = await st();
+      await tp.click('#more-toggle');
+      await tp.waitForTimeout(500);
+      const d = await st();
+      if (d.menu !== 'true' || d.note !== c.note || d.year !== c.year) throw new Error(`pausen vid stoppet ändrades när Meny öppnades: ${JSON.stringify({ c, d })}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `Sverige står på ${b.year} med Meny öppen (${b.action}); Smålands paus står kvar (${d.note})`;
+    } finally { await tctx.close(); }
+  });
   await check('platsens karta ritar grannlandskapens konturer tunt och nedtonat i skärmpixlar, under platsens egen kant, och inte på globen (#2698)', async () => {
     const { tp, tctx, errs } = await touchPage(vp);
     try {

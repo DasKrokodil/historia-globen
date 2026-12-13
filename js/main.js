@@ -1063,6 +1063,9 @@ async function start() {
   // dialogernas egen kod inte ändras. Escape stänger det översta öppna (dialog, årshopp eller intervallformulär, jakt, Turer-menyn)
   // också när fokus ligger utanför ytan, och fokus går tillbaka till ytans knapp.
   surfaces.onDialogOpen = () => { timeline.pause(); app.playback.stopCountdown(); };
+  // En meny som öppnas medan en plats spelas (#3564, underlaget till #3557, 1.2): spelningen pausas, så att den inte går vidare bakom menyn, och
+  // fortsätter inte av sig själv (Spela i Följ-raden). Bara när tidslinjen spelar: står den still vid ett stopp ska pausrutan stå kvar som den är.
+  surfaces.onMenuOpen = () => { if (timeline.playing && state.focus?.type === 'place') timeline.pause(); };
   surfaces.watch('help', $('help'), 'dialog', refocus => help.close(refocus !== false), { opener: () => help.opener?.isConnected ? help.opener : $('btn-help') });
   surfaces.watch('settings', $('settings'), 'dialog', refocus => settingsCard.close(refocus !== false), { opener: $('btn-settings') });
   surfaces.watch('about', $('about'), 'dialog', refocus => aboutCard.close(refocus !== false), { opener: $('btn-about') });
@@ -1170,9 +1173,10 @@ const updateFocusTop = trackFocusBar();
 /** Pausraden kan bli flera rader hög (#647). CSS får dess ovankant som --pause-top (avstånd från sidans underkant),
  *  så att fokusraden alltid ligger ovanför den i stället för ett fast antal pixlar upp. */
 function trackPauseNote(after) {
-  const app = $('app'), note = $('pause-note');
+  const app = $('app'), note = $('pause-note'), bar = $('focus-bar');
   const update = () => {
-    const on = !note.hidden && note.offsetHeight > 0;
+    // I följarket (#3564) ligger pausrutan inne i Följ-raden: raden behöver då inte flyttas upp över den
+    const on = !note.hidden && note.offsetHeight > 0 && !bar.contains(note);
     app.classList.toggle('pause-var', on);
     if (on) app.style.setProperty('--pause-top', `${Math.round(window.innerHeight - note.getBoundingClientRect().top)}px`);
     after(); // fokusraden flyttades: korten ovanför den följer med
@@ -1181,8 +1185,38 @@ function trackPauseNote(after) {
   new MutationObserver(update).observe(note, { attributes: true, attributeFilter: ['hidden'] });
   window.addEventListener('resize', update);
   update();
+  return update;
 }
-trackPauseNote(updateFocusTop);
+const updatePauseTop = trackPauseNote(updateFocusTop);
+
+/** Följarket (#3564): medan en plats följs på telefon (stående eller liggande) ligger pausrutan i Följ-raden, mellan rubrikraden och knapparna,
+ *  i stället för i tidsraden under raden. Noden flyttas (samma id, samma lyssnare, role="status" kvar) och läggs före Fortsätt, så att
+ *  läsordningen följer det man ser och tabbordningen är oförändrad (pausrutans knappar är dolda när en plats följs). Utanför läget, under
+ *  en tur eller lektion och i bred skärm ligger den först i tidsraden som förut. Hur arket ser ut står i css/style.css (följarket). */
+function placePauseNote(after) {
+  const app = $('app'), note = $('pause-note'), bar = $('focus-bar'), home = document.querySelector('.timebar');
+  const phone = matchMedia('(max-width: 760px), (max-height: 480px) and (orientation: landscape)');
+  const sync = () => {
+    const sheet = phone.matches && app.classList.contains('folj-plats') && !app.classList.contains('touring') && !app.classList.contains('lesson');
+    const to = sheet ? bar : home;
+    if (note.parentElement === to) return;
+    const had = note.contains(document.activeElement) ? document.activeElement : null;
+    if (sheet) bar.insertBefore(note, $('focus-action'));
+    else home.prepend(note);
+    had?.focus({ preventScroll: true });
+    after();
+  };
+  new MutationObserver(sync).observe(app, { attributes: true, attributeFilter: ['class'] });
+  phone.addEventListener('change', sync);
+  sync();
+  // Arket ligger direkt ovanför tidsraden, vars höjd beror på vilka knappar som syns (stegknapparna är dolda i glesa platser, #3563):
+  // CSS får tidsradens ovankant som --timebar-top (avstånd från sidans underkant), i stället för ett fast mått med plats för stegknapparna
+  const measure = () => app.style.setProperty('--timebar-top', `${Math.round(window.innerHeight - home.getBoundingClientRect().top)}px`);
+  new ResizeObserver(measure).observe(home);
+  window.addEventListener('resize', measure);
+  measure();
+}
+placePauseNote(updatePauseTop);
 
 // Safari på iPad och iPhone: globen sköter själv nypgesterna med pekhändelser. Stoppa därför Safaris
 // sidzoom bara när gesten börjar på globen; resten av sidan ska gå att zooma som vanligt (#191, #404).

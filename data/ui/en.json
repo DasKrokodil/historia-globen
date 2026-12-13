@@ -276,6 +276,8 @@
   "focus.facts": "Facts",
   "focus.prevEvent": "Previous event",
   "focus.nextEvent": "Next event",
+  "focus.prevShort": "‹ Previous",
+  "focus.nextShort": "Next ›",
   "focus.exit": "Back to all of time",
   "focus.placeMap": "Place map",
   "focus.placeMapBackGlobe": "Back to the globe",
