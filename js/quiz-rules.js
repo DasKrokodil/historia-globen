@@ -181,6 +181,11 @@ export function nextMythQuestion(myths, isVisible, asked = new Set(), k = 0, rnd
 // svaret och avståndet räknas fram ur händelsernas årtal, så att siffrorna går att räkna fram (Källpolicy punkt 5).
 
 export const MIN_ORDER_GAP = 50;   // år mellan starterna i "Vad kom först?"
+// En post får ange ett kortare avstånd med minGap (heltal 2–49, #3541: kalla kriget rymmer bara 41 år). Då får inga händelser i frågan ha
+// ungefärligt årtal, eftersom ett osäkert årtal inte bär en ordning på några få år.
+export const MIN_POST_GAP = 2;
+export const gapOf = post => (Number.isInteger(post?.minGap) && post.minGap >= MIN_POST_GAP && post.minGap < MIN_ORDER_GAP ? post.minGap : MIN_ORDER_GAP);
+const tooUncertain = (post, approx) => approx && gapOf(post) < MIN_ORDER_GAP;
 export const MIN_CLOSER_DIFF = 100; // år mellan avstånden i "Vad låg närmast?"
 
 /**
@@ -195,7 +200,7 @@ export function timeQuestion(post, byId, isVisible) {
   if (post.kind === 'first' && es.length === 2) {
     const [a, b] = es;
     const gap = Math.abs(a.start - b.start);
-    if (gap < MIN_ORDER_GAP) return null;
+    if (gap < gapOf(post) || tooUncertain(post, approx)) return null;
     return { post, kind: 'first', options: [a, b], answer: a.start < b.start ? a : b, gap, approx };
   }
   if (post.kind === 'closer' && es.length === 3) {
@@ -237,7 +242,8 @@ export function orderQuestion(post, byId, isVisible, rnd = Math.random) {
   if (es.some(e => !e || !isVisible(e.review))) return null;
   if (new Set(post.events).size !== es.length) return null;
   const answer = [...es].sort((a, b) => a.start - b.start);
-  for (let i = 1; i < answer.length; i++) if (answer[i].start - answer[i - 1].start < MIN_ORDER_GAP) return null;
+  for (let i = 1; i < answer.length; i++) if (answer[i].start - answer[i - 1].start < gapOf(post)) return null;
+  if (tooUncertain(post, answer.some(isApprox))) return null;
   let options = shuffle(answer, rnd);
   // Aldrig redan rätt från början: då skulle det räcka att trycka uppifrån och ned
   if (options.every((e, i) => e === answer[i])) options = [...answer.slice(1), answer[0]];
