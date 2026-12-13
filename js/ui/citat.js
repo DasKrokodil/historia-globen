@@ -32,9 +32,9 @@ const el = (tag, className, text) => {
 };
 
 export class QuoteCard {
-  /** root: kortet, body: dess innehåll, button: knappen i Mer. data: { byId, srcById }. */
-  constructor({ root, body, button }, data, { canGo = () => true } = {}) {
-    Object.assign(this, { root, body, button, data, canGo });
+  /** root: kortet, body: dess innehåll, button: knappen i Mer, strip och stripBody: raden i toppen (#3558). data: { byId, srcById }. */
+  constructor({ root, body, button, strip = null, stripBody = null }, data, { canGo = () => true } = {}) {
+    Object.assign(this, { root, body, button, strip, stripBody, data, canGo });
     this.quotes = null;
     this.onGo = null;
     // Kortet ritas innan Help-klassen öppnar det (main.js kopplar Help efter den här lyssnaren)
@@ -57,6 +57,61 @@ export class QuoteCard {
   async render(date = new Date()) {
     const [quote] = await Promise.all([this.today(date), loadSources().catch(err => console.warn('Källregistret kunde inte laddas', err))]);
     this.body.replaceChildren(...(quote ? this.parts(quote) : [el('p', 'quote-empty', ui('quote.empty'))]));
+  }
+
+  /**
+   * Raden i toppen (#3558): dagens citat på sidans språk med vem som sagt det, en liten källänk och en knapp som visar originalet.
+   * Samma urval som kortet (this.today). Översättningen är Historia-globens egen och märks så (beslut 2026-12-03); är originalet på sidans
+   * språk visas det direkt och knappen Original behövs inte. Saknas citatet eller källregistret döljs raden i stället för att gissa.
+   */
+  async renderStrip(date = new Date()) {
+    if (!this.strip) return;
+    const [quote] = await Promise.all([this.today(date), loadSources().catch(err => console.warn('Källregistret kunde inte laddas', err))]);
+    if (!quote) { this.strip.hidden = true; return; }
+    const sameLang = quote.original.lang.split('-')[0] === LANG;
+    const text = el('blockquote', 'qs-text');
+    if (sameLang || !quote.translation) {
+      text.textContent = quote.original.text;
+      text.lang = quote.original.lang;
+    } else {
+      text.textContent = t(quote.translation);
+      const lang = textLang(quote.translation);
+      if (lang && lang !== LANG) text.lang = lang;
+    }
+    const who = [quote.person && t(quote.person), quote.work && t(quote.work)].filter(Boolean).join(', ');
+    const by = el('p', 'qs-by');
+    by.append(el('span', 'qs-person', `— ${who}`), el('span', 'qs-year', formatEventTime(span(quote))));
+    const actions = el('p', 'qs-actions');
+    if (!sameLang && quote.translation) actions.append(el('span', 'qs-own', ui('quote.strip.own')));
+    const entry = this.data.srcById?.[quote.sources?.[0]?.id];
+    if (entry?.url) {
+      const a = el('a', 'qs-source', ui('quote.strip.source'));
+      a.href = entry.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', ui('quote.strip.sourceLabel', { title: entry.title }));
+      actions.append(a);
+    }
+    const parts = [text, by, actions];
+    if (!sameLang && quote.translation) {
+      const orig = el('blockquote', 'qs-original', quote.original.text);
+      orig.lang = quote.original.lang;
+      orig.id = 'quote-strip-original';
+      orig.hidden = true;
+      const toggle = el('button', 'qs-toggle', ui('quote.strip.original'));
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-controls', orig.id);
+      toggle.addEventListener('click', () => {
+        const open = orig.hidden;
+        orig.hidden = !open;
+        this.strip.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = ui(open ? 'quote.strip.hideOriginal' : 'quote.strip.original');
+      });
+      actions.append(toggle);
+      parts.push(orig);
+    }
+    this.stripBody.replaceChildren(...parts);
+    this.strip.hidden = false;
   }
 
   parts(q) {

@@ -580,7 +580,6 @@
   "layer.keepNote": "sinon, les États, aires et religions qui ne concernent pas ce que vous suivez sont atténués",
   "layer.factsAbout": "Faits sur {name}",
   "time.windowYears": ["{where} · ±{n} an", "{where} · ±{n} ans"],
-  "time.windowYearsWords": ["{where} · aussi {n} an avant et après", "{where} · aussi {n} ans avant et après"],
   "time.windowYearsAsym": "{where} · {before} ans avant, {after} ans après",
   "time.windowNote": ["Les marqueurs estompés ont eu lieu jusqu’à {n} an avant ou après. Ils ne sont pas simultanés, seulement proches dans le temps.", "Les marqueurs estompés ont eu lieu jusqu’à {n} ans avant ou après. Ils ne sont pas simultanés, seulement proches dans le temps."],
   "time.windowNoteAsym": "Les marqueurs estompés ont eu lieu jusqu’à {before} ans avant ou {after} ans après. Ils ne sont pas simultanés, seulement proches dans le temps.",
@@ -1428,5 +1427,10 @@
   "quote.rule": "Une nouvelle citation chaque jour, la même pour tous, en alternant les parties du monde et les époques.",
   "quote.go": "Aller à {year}",
   "quote.goEvent": "Aller à {year} et ouvrir l’événement",
-  "quote.empty": "Aucune citation n’a pu être chargée."
+  "quote.empty": "Aucune citation n’a pu être chargée.",
+  "quote.strip.own": "traduction d’Historia-globen",
+  "quote.strip.source": "Source",
+  "quote.strip.sourceLabel": "Source : {title} (s’ouvre dans un nouvel onglet)",
+  "quote.strip.original": "Voir l’original",
+  "quote.strip.hideOriginal": "Masquer l’original"
 }

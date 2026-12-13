@@ -580,7 +580,6 @@
   "layer.keepNote": "si no, se atenúan los Estados, las áreas y las religiones que no pertenecen a lo que sigue",
   "layer.factsAbout": "Datos sobre {name}",
   "time.windowYears": ["{where} · ±{n} año", "{where} · ±{n} años"],
-  "time.windowYearsWords": ["{where} · también {n} año antes y después", "{where} · también {n} años antes y después"],
   "time.windowYearsAsym": "{where} · {before} años antes, {after} años después",
   "time.windowNote": ["Los marcadores atenuados ocurrieron hasta {n} año antes o después. No son simultáneos, solo cercanos en el tiempo.", "Los marcadores atenuados ocurrieron hasta {n} años antes o después. No son simultáneos, solo cercanos en el tiempo."],
   "time.windowNoteAsym": "Los marcadores atenuados ocurrieron hasta {before} años antes o {after} años después. No son simultáneos, solo cercanos en el tiempo.",
@@ -1428,5 +1427,10 @@
   "quote.rule": "Una cita nueva cada día, la misma para todos, alternando partes del mundo y épocas.",
   "quote.go": "Ir a {year}",
   "quote.goEvent": "Ir a {year} y abrir el acontecimiento",
-  "quote.empty": "No se pudieron cargar las citas."
+  "quote.empty": "No se pudieron cargar las citas.",
+  "quote.strip.own": "traducción de Historia-globen",
+  "quote.strip.source": "Fuente",
+  "quote.strip.sourceLabel": "Fuente: {title} (se abre en una pestaña nueva)",
+  "quote.strip.original": "Ver original",
+  "quote.strip.hideOriginal": "Ocultar original"
 }

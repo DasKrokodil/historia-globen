@@ -580,7 +580,6 @@
   "layer.keepNote": "sonst werden Staaten, Gebiete und Religionen abgeschwächt, die nicht zu dem gehören, dem Sie folgen",
   "layer.factsAbout": "Fakten über {name}",
   "time.windowYears": ["{where} · ±{n} Jahr", "{where} · ±{n} Jahre"],
-  "time.windowYearsWords": ["{where} · auch {n} Jahr davor und danach", "{where} · auch {n} Jahre davor und danach"],
   "time.windowYearsAsym": "{where} · {before} Jahre davor, {after} Jahre danach",
   "time.windowNote": ["Blasse Markierungen geschahen bis zu {n} Jahr davor oder danach. Sie sind nicht gleichzeitig, nur zeitlich nah.", "Blasse Markierungen geschahen bis zu {n} Jahre davor oder danach. Sie sind nicht gleichzeitig, nur zeitlich nah."],
   "time.windowNoteAsym": "Blasse Markierungen geschahen bis zu {before} Jahre davor oder {after} Jahre danach. Sie sind nicht gleichzeitig, nur zeitlich nah.",
@@ -1428,5 +1427,10 @@
   "quote.rule": "Jeden Tag ein neues Zitat, für alle dasselbe, abwechselnd aus verschiedenen Weltteilen und Zeiten.",
   "quote.go": "Zu {year} springen",
   "quote.goEvent": "Zu {year} springen und das Ereignis öffnen",
-  "quote.empty": "Es konnten keine Zitate geladen werden."
+  "quote.empty": "Es konnten keine Zitate geladen werden.",
+  "quote.strip.own": "Übersetzung von Historia-globen",
+  "quote.strip.source": "Quelle",
+  "quote.strip.sourceLabel": "Quelle: {title} (öffnet in neuem Tab)",
+  "quote.strip.original": "Original anzeigen",
+  "quote.strip.hideOriginal": "Original ausblenden"
 }

@@ -1162,6 +1162,28 @@ body {
 .quote-by { margin-top: 6px; font-family: var(--f-mono); font-size: .8rem; opacity: .85; }
 .quote-note, .quote-context, .quote-rule, .quote-source { font-size: .85rem; opacity: .9; }
 .quote-go { margin-top: 8px; }
+
+/* Dagens citat i toppen (#3558, del av #566): en liten rad under årtalet utan meny. Citatet på sidans språk (högst två rader tills originalet visas),
+   vem som sagt det, en källänk och en knapp som visar originalet. Raden döljs där toppen redan är trång eller upptagen: tur, lektion,
+   presentation, platskartan, fokus som flyttar rubriken nedåt och låg liggande yta. Kortet under Mer finns kvar med hela texten. */
+.quote-strip { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--brass) 38%, transparent); pointer-events: auto; color: var(--parchment-dim); text-shadow: 0 1px 4px var(--night); }
+.quote-strip[hidden] { display: none; }
+.qs-text { margin: 0; font-family: var(--f-display); font-size: 15px; line-height: 1.35; color: var(--parchment); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.quote-strip.is-open .qs-text { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
+.qs-by { margin: 3px 0 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: .02em; overflow-wrap: anywhere; }
+.qs-person { color: var(--parchment); }
+.qs-year::before { content: " · "; }
+.qs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 2px 0 0; font-family: var(--f-body); font-size: 12px; }
+.qs-own { font-style: normal; opacity: .85; }
+.qs-source, .qs-toggle { position: relative; min-height: 24px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; font: inherit; color: var(--brass-light); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.qs-source::after, .qs-toggle::after { content: ""; position: absolute; inset: -10px -6px; }
+.qs-source:hover, .qs-toggle:hover { color: var(--parchment); }
+.qs-source:focus-visible, .qs-toggle:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
+.qs-original { margin: 4px 0 0; padding-left: 8px; border-left: 2px solid var(--brass); font-family: var(--f-display); font-size: 15px; line-height: 1.4; color: var(--parchment); overflow-wrap: anywhere; }
+.qs-original[hidden] { display: none; }
+.app.touring .quote-strip, .app.lesson .quote-strip, .app.lesson-notice .quote-strip, .app.presentation-mode .quote-strip, .app.region-view .quote-strip,
+.app.focusing.focus-var .quote-strip { display: none; }
+@media (max-height: 480px) and (orientation: landscape) { .quote-strip { display: none; } }
 @media (max-width: 760px) { .quote-card { width: auto; } .quote-card .panel-x { min-width: 44px; min-height: 44px; } }
 .settings-rows { margin-top: 4px; }
 .settings-rows .layer-row { padding: 9px 6px; }
@@ -3772,7 +3794,7 @@ span.theme-event:hover { background: none; outline: none; }
   /* Det som arket täcker går inte heller att nå med Tab eller skärmläsare medan arket är helt (WCAG 2.4.11); layouten ändras inte.
      "Just nu"-raden (#3466) ligger i menyraden (y 54–90 vid 640 × 360) och arket börjar vid y 60, så arket täckte dess × och Återställ vyn (#3526).
      I läget halvt och litet ligger arket nedanför raden och den går att nå som förut; raden är tillbaka när arket fälls ihop. */
-  .app.app.app:not(.touring):has(#detail[data-sheet="full"]:not([hidden])) :is(.timebar, #focus-bar, #pause-note, .religion-legend, .just-nu) { visibility: hidden; }
+  .app.app.app:not(.touring):has(#detail[data-sheet="full"]:not([hidden])) :is(.timebar, #focus-bar, #pause-note, .religion-legend, .just-nu, .quote-strip) { visibility: hidden; }
 }
 
 /* ---------- Låg yta: knappen i platskortet direkt under rubriken (#1693) ----------

@@ -155,6 +155,11 @@
       <ul id="just-nu-list" class="just-nu-list" role="list"></ul>
       <button id="just-nu-reset" class="just-nu-reset" type="button"></button>
     </div>
+    <!-- Dagens citat i toppen (#3558, del av #566): en liten rad under årtalet utan meny. Byggs i js/ui/citat.js (renderStrip); kortet under Mer finns kvar -->
+    <section id="quote-strip" class="quote-strip" aria-labelledby="quote-strip-title" hidden>
+      <h2 id="quote-strip-title" class="sr-only" data-i18n="quote.title">Dagens citat</h2>
+      <div id="quote-strip-body" class="quote-strip-body"></div>
+    </section>
     <div id="jump-back" class="jump-back" role="status" hidden>
       <span id="jump-back-text"></span><span aria-hidden="true">·</span>
       <button id="jump-back-button" class="link-btn" type="button" data-i18n="jumpBack.back">Tillbaka</button>

@@ -901,9 +901,10 @@ async function start() {
   const aboutCard = new Help({ root: $('about'), button: $('btn-about'), close: $('about-close') });
   // Dagens citat (#2617, del av #566): kortet ritas när knappen trycks (QuoteCard före Help), och knappen hoppar till citatets år.
   // Har citatet en händelse öppnas faktarutan för den, annars visas bara året. I en tur eller lektion med låst tid hoppar knappen inte.
-  const quoteCard = new QuoteCard({ root: $('quote'), body: $('quote-body'), button: $('btn-quote') }, data,
+  const quoteCard = new QuoteCard({ root: $('quote'), body: $('quote-body'), button: $('btn-quote'), strip: $('quote-strip'), stripBody: $('quote-strip-body') }, data,
     { canGo: () => !timeline.locked && !timeline.focusLocked });
   const quoteHelp = new Help({ root: $('quote'), button: $('btn-quote'), close: $('quote-close') });
+  quoteCard.renderStrip(); // raden i toppen (#3558) ritas direkt, utan att någon meny öppnas
   quoteCard.onGo = q => {
     if (timeline.locked || timeline.focusLocked) return;
     quoteHelp.close(false);

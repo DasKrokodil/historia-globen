@@ -323,7 +323,6 @@
   "layer.keepNote": "annars dämpas stater, områden och religioner som inte hör till det man följer",
   "layer.factsAbout": "Fakta om {name}",
   "time.windowYears": ["{where} · ±{n} år", "{where} · ±{n} år"],
-  "time.windowYearsWords": ["{where} · även {n} år före och efter", "{where} · även {n} år före och efter"],
   "time.windowYearsAsym": "{where} · {before} år före, {after} år efter",
   "time.windowNote": ["Tonade markörer hände upp till {n} år före eller efter. De är inte samtida, bara nära i tid.", "Tonade markörer hände upp till {n} år före eller efter. De är inte samtida, bara nära i tid."],
   "time.windowNoteAsym": "Tonade markörer hände upp till {before} år före eller {after} år efter. De är inte samtida, bara nära i tid.",
@@ -1272,5 +1271,10 @@
   "quote.rule": "Ett nytt citat varje dag, samma för alla, växelvis från olika världsdelar och tider.",
   "quote.go": "Gå till {year}",
   "quote.goEvent": "Gå till {year} och öppna händelsen",
-  "quote.empty": "Inga citat kunde laddas."
+  "quote.empty": "Inga citat kunde laddas.",
+  "quote.strip.own": "Historia-globens egen översättning",
+  "quote.strip.source": "Källa",
+  "quote.strip.sourceLabel": "Källa: {title} (öppnas i ny flik)",
+  "quote.strip.original": "Visa originalet",
+  "quote.strip.hideOriginal": "Dölj originalet"
 }
