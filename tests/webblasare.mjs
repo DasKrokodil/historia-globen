@@ -885,6 +885,8 @@ async function run(browser, vp) {
       const goYear = async y => {
         await tab.evaluate(v => { location.hash = location.hash.replace(/y=-?\d+/, `y=${v}`); }, y);
         await tab.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === String(v), y, { timeout: T.step });
+        // Temakortet öppnas igen när året byts (i mobil ett blad över hela globen): stäng det så att bilderna jämförs utan kortet
+        await closeDetail();
         await settle();
       };
       const grab = async sel => {
