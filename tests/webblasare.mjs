@@ -306,6 +306,10 @@ async function waitDiag(pg, label, sink, selector, timeout) {
 async function newTestContext(browser, opts) {
   const c = await browser.newContext(opts);
   await c.addInitScript(textifyConsoleErrors);
+  // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
+  // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
+  // tests/feedback.test.mjs), så alla provsidor får samma stub som de kontroller som öppnar formuläret redan hade.
+  await c.addInitScript(stubbaTurnstile);
   // Webbläsarens buffert för resursmätning rymmer som standard 250 poster. Sidan hämtar nu fler filer än så innan en bildlagerskiva
   // laddas, och då saknas skivan i performance.getEntriesByType('resource') fast den laddats (istidens kust, Ortelius 1570, människans
   // spridning). Bufferten görs stor nog, så att kontrollerna kan kräva att bilden verkligen hämtades, lika strängt som förut.
