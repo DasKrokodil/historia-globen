@@ -17,7 +17,8 @@ function fakeApp({ mobile = false, flat = false, canEnter = true, year = 1913 } 
   const state = { compare: null, layers: { areas: true }, filters: new Set(), labels: {} };
   const exits = {};
   const globe = {
-    mobileTexture: mobile, _flatView: flat, canvas: { dataset: {} }, comparing: false, compareSplit: 0.5, _textureWidth: 4096,
+    mobileTexture: mobile, _flatView: flat,
+    canvas: { dataset: {}, listeners: {}, addEventListener(t, fn) { this.listeners[t] = fn; }, removeEventListener(t, fn) { if (this.listeners[t] === fn) delete this.listeners[t]; } }, comparing: false, compareSplit: 0.5, _textureWidth: 4096,
     enableCompare() { log.push('enable'); this.comparing = true; return { width: 4096, height: 2048 }; },
     disableCompare() { log.push('disable'); this.comparing = false; },
     setCompareSplit(f) { this.compareSplit = Math.min(0.97, Math.max(0.03, f)); log.push(`split ${this.compareSplit}`); return this.compareSplit; },
@@ -30,13 +31,22 @@ function fakeApp({ mobile = false, flat = false, canEnter = true, year = 1913 } 
   return { app, log, state, exits, globe };
 }
 
-test('jämförelsen skapar ingenting förrän den startas, och inte på mobil, i Platt vy eller under en tur', () => {
+/** Ett fönster med en viss höjd för blocked(): matchMedia('(min-height: 601px)') är sant bara från 601 px. */
+function withWindowHeight(t, height) {
+  const before = Object.getOwnPropertyDescriptor(globalThis, 'matchMedia');
+  globalThis.matchMedia = q => ({ matches: height >= Number(/min-height:\s*(\d+)px/.exec(q)?.[1] ?? 0) });
+  t.after(() => { if (before) Object.defineProperty(globalThis, 'matchMedia', before); else delete globalThis.matchMedia; });
+}
+
+test('jämförelsen skapar ingenting förrän den startas, och inte i ett lågt fönster, i Platt vy eller under en tur', t_ => {
+  withWindowHeight(t_, 800);
   const { app, log } = fakeApp();
   const c = createCompare(app);
   assert.deepEqual(log, [], 'att skapa styrningen rör inte klotet');
   assert.equal(c.active, false);
   assert.equal(app.state.compare, null);
-  for (const [opts, why] of [[{ mobile: true }, 'narrow'], [{ flat: true }, 'flat'], [{ canEnter: false }, 'mode']]) {
+  for (const [opts, why, height] of [[{}, 'narrow', 360], [{ flat: true }, 'flat', 800], [{ canEnter: false }, 'mode', 800]]) {
+    withWindowHeight(t_, height);
     const t = fakeApp(opts), tc = createCompare(t.app);
     assert.equal(tc.blocked(), why);
     assert.equal(tc.start(), false);
@@ -141,4 +151,28 @@ test('lager som inte stöds är av medan jämförelsen är på (registry.apply) 
   assert.deepEqual([...reg.unsupported(state)], ['dimma']);
   state.layers = { ok: true, dimma: false };
   assert.equal(reg.unsupported(state).size, 0, 'bara valda lager får en rad');
+});
+
+test('stående mobil (halv bild) får jämförelsen, och ett högt fönster med dator-bild också (#3550)', t => {
+  withWindowHeight(t, 800);
+  for (const mobile of [true, false]) {
+    const { app } = fakeApp({ mobile }), c = createCompare(app);
+    assert.equal(c.blocked(), null, `mobil ${mobile}`);
+    assert.equal(c.start({ year: 1950 }), true);
+    assert.equal(c.year, 1950);
+  }
+});
+
+test('förlorat grafikminne lämnar jämförelsen och berättar det (#3550)', t => {
+  withWindowHeight(t, 800);
+  const { app, log, globe } = fakeApp({ mobile: true }), c = createCompare(app);
+  const events = [];
+  c.on(e => events.push(e.type));
+  assert.equal(c.start(), true);
+  assert.equal(typeof globe.canvas.listeners.webglcontextlost, 'function', 'lyssnar på förlorad grafikkontext medan läget är på');
+  globe.canvas.listeners.webglcontextlost(new Event('webglcontextlost'));
+  assert.equal(c.active, false);
+  assert.ok(log.includes('leave jamfor') && log.includes('disable'));
+  assert.deepEqual(events.slice(-2), ['stop', 'lost']);
+  assert.deepEqual(globe.canvas.listeners, {}, 'lyssnaren är borta när läget är stängt');
 });

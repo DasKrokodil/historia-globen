@@ -3,7 +3,7 @@
 //  - raden Efter med ett eget tidsreglage (en riktig `input type=range`, med pilar, PageUp/PageDown, Home och End som tidslinjen) och Lämna jämförelsen,
 //  - skiljelinjen på globen, med mässingsknoppen som ett riktigt `input type=range` (aria-valuetext säger vilka år som jämförs).
 // Huvudtiden ("före", till vänster) styrs av tidslinjen som vanligt; den andra ("efter", till höger) av den här raden. Texter ur data/ui/ (compare.*).
-// Modulen hämtas först vid första tryck på knappen (eller med provparametern ?jamfor=), så att startsträckan för besökare inte ändras.
+// Samma gränssnitt på stående mobil (#3550): knappen ligger i menyn, masthead-årtalet för "efter" ersätts av en knapp i raden Efter. Modulen hämtas först vid första tryck på knappen (eller med provparametern ?jamfor=), så att startsträckan för besökare inte ändras.
 import { ui } from '../i18n.js';
 import { stepAt } from '../model.js';
 import { say } from './status.js';
@@ -21,7 +21,7 @@ export function createCompareBar(app) {
   const el = {
     button: $('btn-compare'), bar: $('compare-bar'), track: $('compare-track'), out: $('compare-year-out'), exit: $('compare-exit'),
     divider: $('compare-divider'), line: $('compare-line'), split: $('compare-split'),
-    jump2: $('year-jump-2'), big2: $('year-big-2'), era2: $('year-era-2'), sides: document.querySelectorAll('.year-side'), root: $('app'),
+    jump2: $('year-jump-2'), jumpBar: $('compare-jump'), outBar: $('compare-jump-year'), big2: $('year-big-2'), era2: $('year-era-2'), sides: document.querySelectorAll('.year-side'), root: $('app'),
   };
 
   // Den andra tiden som en "tidslinje" för årshoppet: samma gränssnitt som Timeline, så att rutan Hoppa till år fungerar som för huvudtiden
@@ -33,6 +33,7 @@ export function createCompareBar(app) {
     format: y => timeline.format(y), addEventListener() {},
   };
   app.yearJump?.attach(el.jump2, second);
+  app.yearJump?.attach(el.jumpBar, second); // mobilens knapp i raden Efter (masthead-knappen är dold där, css)
 
   const yearText = y => timeline.format(y);
   const say2 = text => say(text, 'jamfor', { priority: 1 });
@@ -58,13 +59,18 @@ export function createCompareBar(app) {
     if (!on) return;
     const [num, era] = timeline.formatParts(compare.year);
     el.big2.textContent = num; el.era2.textContent = era;
-    el.out.textContent = yearText(compare.year);
+    el.out.textContent = el.outBar.textContent = yearText(compare.year);
     el.track.value = String(sliderFromYear(compare.year, timeline.scales));
     el.track.setAttribute('aria-valuetext', yearText(compare.year));
     placeLine();
   }
 
   compare.on(e => {
+    if (e.type === 'lost') { // grafikminnet tog slut (js/controllers/compare.js, onLost)
+      const text = ui('compare.lost');
+      say2(text);
+      app.linkNotice?.showText(text, { ms: NOTICE_MS, announce: false });
+    }
     if (e.type === 'year') {
       clearTimeout(announceTimer);
       announceTimer = setTimeout(() => say2(ui('compare.afterNow', { after: yearText(compare.year) })), ANNOUNCE_MS);
