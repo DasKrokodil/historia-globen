@@ -6706,11 +6706,21 @@ async function run(browser, vp) {
       const skane = places.find(p => p.id === 'skane');
       if (!skane.emblems.some(e => e.kind === 'arms' && e.file === 'skane-arms')) throw new Error('Skåne saknar landskapsvapnet');
       const notes = [];
+      // En sidladdning, sedan byts platsen med adressen: provet gick förut igenom alla 222 platserna med en egen sidladdning var (14–16 minuter i CI,
+      // så att hela jobbet avbröts efter 25 minuter). Kravet är oförändrat: varje plats med emblem visar sina emblem. Kortet väntas in när det visar
+      // just den platsens bilder (filnamnen), så att ett kort som ligger kvar från förra platsen inte kan godkännas.
+      await tp.goto(`${BASE}?ny=emblem#y=1900&f=place:${places[0].id}`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       for (const place of places) {
-        await tp.goto(`${BASE}?ny=emblem-${place.id}#y=1900&f=place:${place.id}`);
-        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const wanted = place.emblems.map(em => `img/flags/${em.file}.svg`);
+        await tp.evaluate(id => { location.hash = `#y=1900&f=place:${id}`; }, place.id);
         await tp.waitForSelector('#detail .place-emblems', { state: 'visible', timeout: T.step });
-        await tp.waitForFunction(() => [...document.querySelectorAll('#detail .place-emblem img')].every(i => i.complete), null, { timeout: T.step });
+        await tp.waitForFunction(w => {
+          const imgs = [...document.querySelectorAll('#detail .place-emblem img')];
+          return imgs.length === w.length && imgs.every((i, n) => i.getAttribute('src') === w[n] && i.complete) && location.hash.includes('f=place:');
+        }, wanted, { timeout: T.step }).catch(async () => {
+          throw new Error(`${place.id}: kortet visade inte platsens emblem (${wanted.join(', ')}); det visar ${JSON.stringify(await tp.evaluate(() => [...document.querySelectorAll('#detail .place-emblem img')].map(i => i.getAttribute('src'))))}`);
+        });
         const about = await tp.evaluate(() => document.querySelector('#detail .place-about')?.textContent ?? ''); // flaggans källa ligger hopfälld längst ned (#1790)
         // Bildens namn och kredit (#1977, #2954): alla krediter står i den hopfällda raden Om kartan och källor; de som kräver namnuppgift först, som egna rader
         const creditRows = await tp.evaluate(() => [...document.querySelectorAll('#detail .place-emblem-credit')].map(c => c.textContent));
