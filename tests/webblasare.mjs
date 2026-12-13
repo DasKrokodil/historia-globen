@@ -8742,6 +8742,68 @@ async function run(browser, vp) {
       return `Sverige står på ${b.year} med Meny öppen (${b.action}); Smålands paus står kvar (${d.note})`;
     } finally { await tctx.close(); }
   });
+  // #3580 (mätfynd från #3577): i liggande telefon var utgången ur Följ-raden (Sluta följa Småland, Tillbaka till hela tiden) bara 32 px att träffa (852 × 340) och 34 px
+  // (740 × 360): den kortas med ellips (overflow: hidden), som klipper den osynliga ::after-ytan. Träffytan mäts med elementFromPoint från knappens mitt, som i stängmätningen.
+  await check('följarket i liggande telefon: varje knapp i Följ-raden har minst 44 × 44 px träffyta och raden blir inte högre (#3580)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const got = [];
+    for (const [width, height, id, query, maxBar] of [[852, 340, 'smaland', 'Småland', 64], [852, 340, 'kazakstan', 'Kazakstan', 64], [740, 360, 'kazakstan', 'Kazakstan', 118]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await sheetPlace(tp, id, query);
+        const m = await tp.evaluate(() => {
+          const bar = document.getElementById('focus-bar');
+          const res = [];
+          for (const b of bar.querySelectorAll('button')) {
+            if (!b.getClientRects().length || getComputedStyle(b).visibility === 'hidden') continue;
+            const r = b.getBoundingClientRect();
+            if (r.width < 2 || r.height < 2) continue; // pausrutans knappar är dolda för ögat (1 × 1 px) när händelsekortet visar pausen
+            const cx = Math.round(r.left + r.width / 2), cy = Math.round(r.top + r.height / 2);
+            const hit = (x, y) => { const e = document.elementFromPoint(x, y); return !!e && (e === b || b.contains(e)); };
+            if (!hit(cx, cy)) { res.push({ id: b.id, w: 0, h: 0 }); continue; }
+            let up = 0, dn = 0, le = 0, ri = 0;
+            while (up < 40 && hit(cx, cy - up - 1)) up++;
+            while (dn < 40 && hit(cx, cy + dn + 1)) dn++;
+            while (le < 200 && hit(cx - le - 1, cy)) le++;
+            while (ri < 200 && hit(cx + ri + 1, cy)) ri++;
+            res.push({ id: b.id, w: le + ri + 1, h: up + dn + 1 });
+          }
+          return { res, barH: bar.getBoundingClientRect().height };
+        });
+        const where = `${query} ${width} × ${height}`;
+        if (!m.res.some(b => b.id === 'focus-exit')) throw new Error(`${where}: utgången (focus-exit) syns inte i Följ-raden`);
+        const small = m.res.filter(b => b.w < 44 || b.h < 44);
+        if (small.length) throw new Error(`${where}: träffyta under 44 px: ${small.map(b => `${b.id} ${b.w}×${b.h}`).join(', ')}`);
+        if (m.barH > maxBar) throw new Error(`${where}: Följ-raden är ${Math.round(m.barH)} px hög, högst ${maxBar} (som före #3580)`);
+        if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+        got.push(`${where}: ${m.res.map(b => `${b.id.replace('focus-', '')} ${b.w}×${b.h}`).join(', ')}; raden ${Math.round(m.barH)} px`);
+      } finally { await tctx.close(); }
+    }
+    return got.join(' · ');
+  });
+  // #3580: "Nästa: Guldmannen i Issykkurganen (400 f…" kortades med tre punkter i följarket på 360 × 740 (och 393 × 660). Nu bryts raden på högst två rader.
+  await check('följarket: "Nästa: …" bryts på högst två rader i stället för att kortas, och Fortsätt och Nästa står kvar i skärmen (#3580)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 360, height: 740 }, { isMobile: true });
+    try {
+      await sheetPlace(tp, 'kazakstan', 'Kazakstan');
+      const m = await tp.evaluate(() => {
+        const n = document.getElementById('pause-next'), cs = getComputedStyle(n), lh = parseFloat(cs.lineHeight) || 16;
+        const box = s => { const r = document.querySelector(s).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
+        return { text: n.textContent, title: n.title, hidden: n.hidden, sw: n.scrollWidth, cw: n.clientWidth, sh: n.scrollHeight, ch: n.clientHeight, lines: Math.round(n.getBoundingClientRect().height / lh),
+          action: box('#focus-action'), next: box('#focus-next-event'), timebar: box('.timebar'), iw: innerWidth };
+      });
+      if (m.hidden || !/^Nästa: /.test(m.text)) throw new Error(`raden "Nästa: …" syns inte i pausen (${m.text})`);
+      if (m.sw > m.cw + 1 || m.sh > m.ch + 1) throw new Error(`"${m.text}" kortas av (${m.sw}×${m.sh} i ${m.cw}×${m.ch} px)`);
+      if (m.lines > 2) throw new Error(`"${m.text}" tar ${m.lines} rader, högst två`);
+      if (!m.title.includes(m.text.replace(/^Nästa: /, ''))) throw new Error(`hela texten finns inte i title: ${m.title}`);
+      for (const [namn, b] of [['Fortsätt', m.action], ['Nästa', m.next]]) {
+        if (b.l < -0.5 || b.r > m.iw + 0.5 || b.t < 0 || b.b > m.timebar.t + 0.5) throw new Error(`${namn} ligger utanför skärmen eller över tidsraden: ${JSON.stringify(b)}`);
+      }
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `"${m.text}" på ${m.lines} rader, Fortsätt och Nästa i skärmen`;
+    } finally { await tctx.close(); }
+  });
   await check('platsens karta ritar grannlandskapens konturer tunt och nedtonat i skärmpixlar, under platsens egen kant, och inte på globen (#2698)', async () => {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
