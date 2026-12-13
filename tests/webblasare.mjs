@@ -8367,6 +8367,159 @@ async function run(browser, vp) {
       return `rutan ${Math.round((await rows()).chipH)} px efter ?, kartan ${Math.round(100 * (r.barTop - r.chipBottom) / r.vh)} % av höjden, fokusraden ${Math.round(r.barH)} px`;
     } finally { await tctx.close(); }
   });
+  // #3562 (del av #3557): fyra små rättelser i Följ en plats på telefon. Mätt före ändringen (Chromium med pekskärm, Småland): sökfältet i Sök och följ var 14 px (iOS Safari
+  // zoomar in sidan vid fokus under 16 px), etiketten vid vald markör var 427 px bred och klipptes till vänster på 393 och 360 px (nowrap), Följ-raden var 846 px bred på 852 × 393
+  // med FÖLJER klippt till vänster och Sluta följa 7 px utanför kanten, och hjälpraderna i platsens karta stod öppna medan man spelade. Kontrollerna har egna fönsterstorlekar och
+  // körs i mobiljobbet (på dator gör de inget).
+  /** Följer en plats med Sök och följ (sökfältet och träffen), som en besökare på telefon. */
+  const followBySearch = async (tp, id, query) => {
+    if (await tp.isHidden('#btn-focus') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+    if (await tp.isHidden('#btn-focus') && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+    if (!(await tp.locator('#focus-menu').isVisible())) await tp.click('#btn-focus');
+    await tp.locator('.focus-search').fill(query);
+    await tp.locator(`#focus-menu [data-key="place:${id}"]`).first().click();
+  };
+  const regionOnPage = (tp, id) => tp.waitForFunction(x => { const d = document.getElementById('flat-view').dataset; return !document.getElementById('flat-view').hidden && d.region === x && !!d.regionSharp; }, id, { timeout: T.step });
+  await check('sökfältet i Sök och följ är 16 px i smal skärm och på liggande pekskärm, så att iOS inte zoomar in sidan (#3562)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const sizes = [];
+    for (const [width, height] of [[393, 660], [360, 740], [852, 393]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height });
+      try {
+        await tp.goto(`${BASE}?ny=3562#y=1325`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        if (await tp.isHidden('#btn-focus') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+        if (await tp.isHidden('#btn-focus') && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+        if (!(await tp.locator('#focus-menu').isVisible())) await tp.click('#btn-focus');
+        await tp.locator('.focus-search').waitFor({ state: 'visible', timeout: T.step });
+        const m = await tp.evaluate(() => { const e = document.querySelector('.focus-search'); const r = e.getBoundingClientRect(); return { px: parseFloat(getComputedStyle(e).fontSize), h: r.height, sw: document.documentElement.scrollWidth, iw: innerWidth }; });
+        if (m.px < 16) throw new Error(`${width} × ${height}: sökfältet är ${m.px} px, iOS Safari zoomar in sidan vid fokus under 16 px`);
+        if (m.h < 43.5) throw new Error(`${width} × ${height}: sökfältet är ${m.h} px högt, ska vara minst 44 px`);
+        if (m.sw > m.iw) throw new Error(`${width} × ${height}: horisontell scroll i Sök och följ`);
+        if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+        sizes.push(`${width} × ${height}: ${m.px} px`);
+      } finally { await tctx.close(); }
+    }
+    return `sökfältet ${sizes.join(', ')}`;
+  });
+  await check('platsens karta: etiketten vid vald markör bryts och ligger inom skärmen på 393 och 360 px (#3562)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const got = [];
+    for (const [width, height] of [[393, 660], [360, 740]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height });
+      try {
+        await tp.goto(`${BASE}?ny=3562#y=1420`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await followBySearch(tp, 'smaland', 'Småland');
+        await regionOnPage(tp, 'smaland');
+        await regionSettled(tp);
+        const mark = tp.locator('.region-marks .rmark[aria-label*="Kalmarunionen"]');
+        await mark.waitFor({ state: 'visible', timeout: T.step });
+        await mark.click();
+        await tp.locator('.region-label').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(400);
+        const m = await tp.evaluate(() => { const e = document.querySelector('.region-label'), r = e.getBoundingClientRect(); return { text: e.textContent, l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height, iw: innerWidth, ih: innerHeight, sw: document.documentElement.scrollWidth, lh: parseFloat(getComputedStyle(e).lineHeight) }; });
+        if (!/Kalmarunionen/.test(m.text)) throw new Error(`${width} px: etiketten är "${m.text}", väntade Kalmarunionen`);
+        if (m.l < -0.5 || m.r > m.iw + 0.5 || m.t < -0.5 || m.b > m.ih + 0.5) throw new Error(`${width} px: etiketten "${m.text}" ligger utanför skärmen (${Math.round(m.l)} till ${Math.round(m.r)} av ${m.iw} px)`);
+        if (m.h < m.lh * 1.5) throw new Error(`${width} px: etiketten är ${Math.round(m.w)} px bred på en rad, långa rubriker ska brytas`);
+        if (m.sw > m.iw) throw new Error(`${width} px: horisontell scroll`);
+        if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+        got.push(`${width} px: ${Math.round(m.l)}–${Math.round(m.r)} px, ${Math.round(m.h)} px hög`);
+      } finally { await tctx.close(); }
+    }
+    return `etiketten ${got.join(', ')}`;
+  });
+  await check('Följ-raden i liggande 852 × 393 ligger inom skärmen med FÖLJER hel, och årtalsrutan i Kazakstan klipps inte (#3562)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 852, height: 393 });
+    const measure = () => tp.evaluate(() => {
+      const bar = document.getElementById('focus-bar'), br = bar.getBoundingClientRect(), label = bar.querySelector('.focus-label');
+      const kids = [...bar.children].filter(el => el.getClientRects().length && getComputedStyle(el).position !== 'absolute').map(el => { const r = el.getBoundingClientRect(); return { id: el.id || el.className, l: r.left, r: r.right }; });
+      const lr = label?.getClientRects().length ? label.getBoundingClientRect() : null;
+      const mast = document.querySelector('.masthead').getBoundingClientRect(), year = document.getElementById('year-big').getBoundingClientRect();
+      return { iw: innerWidth, sw: document.documentElement.scrollWidth, bl: br.left, br: br.right, bw: br.width, overflow: bar.scrollWidth - bar.clientWidth, label: lr && { l: lr.left, r: lr.right }, kids, mastTop: mast.top, yearTop: year.top, yearBottom: year.bottom };
+    });
+    const pauseShown = () => tp.waitForFunction(() => !document.getElementById('pause-note').hidden, null, { timeout: 40000 });
+    try {
+      // Småland: platsens karta, första stoppet efter Spela (där Föregående och Nästa händelse gör raden bredast)
+      await tp.goto(`${BASE}?ny=3562#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await followBySearch(tp, 'smaland', 'Småland');
+      await regionOnPage(tp, 'smaland');
+      await regionSettled(tp);
+      await tp.click('#focus-action');
+      await pauseShown();
+      await tp.waitForTimeout(500);
+      let m = await measure();
+      const outside = m.kids.filter(k => k.l < m.bl - 0.5 || k.r > m.br + 0.5 || k.l < -0.5 || k.r > m.iw + 0.5);
+      if (m.bl < -0.5 || m.br > m.iw + 0.5) throw new Error(`Småland: Följ-raden går över skärmens kant (${Math.round(m.bl)} till ${Math.round(m.br)} av ${m.iw} px)`);
+      if (m.bw > m.iw - 15) throw new Error(`Småland: Följ-raden är ${Math.round(m.bw)} px bred, ska ha minst 8 px luft på varje sida av ${m.iw} px`);
+      if (!m.label || m.label.l < m.bl - 0.5 || m.label.l < -0.5) throw new Error(`Småland: FÖLJER är klippt (etiketten börjar vid ${m.label && Math.round(m.label.l)} px, raden vid ${Math.round(m.bl)} px)`);
+      if (outside.length || m.overflow > 1) throw new Error(`Småland: innehållet i Följ-raden går utanför raden (${JSON.stringify(outside)}, ${m.overflow} px för brett)`);
+      if (m.sw > m.iw) throw new Error('Småland: horisontell scroll');
+      const small = `${Math.round(m.bl)}–${Math.round(m.br)} px`;
+      await tp.click('#focus-exit');
+      await tp.waitForSelector('#focus-bar', { state: 'hidden', timeout: T.step });
+      // Kazakstan: på globen med platskortet; med pausraden ligger Följ-raden högt och årtalsplattan ovanför den hamnade vid y = −37 med årtalets överkant klippt
+      await tp.goto(`${BASE}?ny=3562k#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await followBySearch(tp, 'kazakstan', 'Kazakstan');
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      await tp.click('#focus-action');
+      await pauseShown();
+      await tp.waitForTimeout(500);
+      m = await measure();
+      if (m.yearTop < -0.5 || m.mastTop < -0.5) throw new Error(`Kazakstan: årtalsplattan är klippt upptill (plattan ${Math.round(m.mastTop)} px, årtalet ${Math.round(m.yearTop)} px)`);
+      if (m.bl < -0.5 || m.br > m.iw + 0.5 || m.bw > m.iw - 15) throw new Error(`Kazakstan: Följ-raden går över skärmens kant (${Math.round(m.bl)} till ${Math.round(m.br)} av ${m.iw} px)`);
+      if (m.label && (m.label.l < m.bl - 0.5 || m.label.l < -0.5)) throw new Error(`Kazakstan: FÖLJER är klippt (${Math.round(m.label.l)} px)`);
+      if (m.sw > m.iw) throw new Error('Kazakstan: horisontell scroll');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `852 × 393: Följ-raden i Småland ${small}, FÖLJER hel; Kazakstan: årtalet börjar ${Math.round(m.yearTop)} px från kanten`;
+    } finally { await tctx.close(); }
+  });
+  await check('platsens karta: hjälptexten fälls ihop vid första Spela och vid tryck på kartan, och ?-knappen fäller ut den igen (#3562)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const hint = tp => tp.evaluate(() => ({ open: document.getElementById('flat-region').classList.contains('hint-open'), expanded: document.getElementById('flat-region-help').getAttribute('aria-expanded'),
+      lines: ['flat-region-context', 'flat-region-tap', 'flat-region-legend'].filter(id => { const el = document.getElementById(id); return el.getClientRects().length && getComputedStyle(el).display !== 'none'; }).length }));
+    const open = async (tp, errs) => {
+      await tp.goto(`${BASE}?ny=3562#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await followBySearch(tp, 'smaland', 'Småland');
+      await regionOnPage(tp, 'smaland');
+      await regionSettled(tp);
+      const h = await hint(tp);
+      if (!h.open || h.expanded !== 'true' || h.lines !== 3) throw new Error(`första gången ska hjälptexten stå öppen: ${JSON.stringify(h)}`);
+    };
+    const folded = async tp => {
+      await tp.waitForFunction(() => !document.getElementById('flat-region').classList.contains('hint-open'), null, { timeout: T.step });
+      const h = await hint(tp);
+      if (h.expanded !== 'false' || h.lines !== 0) throw new Error(`hjälptexten är inte hopfälld: ${JSON.stringify(h)}`);
+    };
+    // 1. Spela fäller ihop hjälptexten
+    let { tp, tctx, errs } = await touchPage({ width: 393, height: 660 });
+    try {
+      await open(tp, errs);
+      await tp.click('#focus-action');
+      await folded(tp);
+      await tp.click('#flat-region-help'); // ?-knappen fäller ut den igen
+      const again = await hint(tp);
+      if (!again.open || again.expanded !== 'true') throw new Error(`?-knappen fäller inte ut hjälptexten efter Spela: ${JSON.stringify(again)}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+    } finally { await tctx.close(); }
+    // 2. Ett tryck på kartan fäller ihop den; ett tryck på ?-knappen gör det inte (den växlar bara)
+    ({ tp, tctx, errs } = await touchPage({ width: 393, height: 660 }));
+    try {
+      await open(tp, errs);
+      await tp.click('#flat-region-help');
+      await folded(tp);
+      await tp.click('#flat-region-help');
+      if (!(await hint(tp)).open) throw new Error('?-knappen fäller inte ut hjälptexten');
+      await tp.touchscreen.tap(250, 330); // en fri punkt på kartan, under rutan
+      await folded(tp);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+    } finally { await tctx.close(); }
+    return 'Spela och tryck på kartan fäller ihop hjälptexten, ?-knappen fäller ut den igen';
+  });
   await check('platsens karta ritar grannlandskapens konturer tunt och nedtonat i skärmpixlar, under platsens egen kant, och inte på globen (#2698)', async () => {
     const { tp, tctx, errs } = await touchPage(vp);
     try {

@@ -1920,6 +1920,9 @@ html.calm .year-tip { animation: none; }
 .rbrick[aria-expanded="true"] { border-style: solid; border-color: var(--brass-light); }
 .rmark:focus-visible, .rpile:focus-visible, .rbrick:focus-visible, .region-label:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 4px; }
 .region-label { z-index: 4; border-color: var(--brass); }
+/* Etiketten vid den valda markören (#3562): en lång rubrik bryts i stället för att gå över kartans kant. Bredden är högst tre fjärdedelar av kartan
+   (kartans ruta, .region-marks), och js/ui/region-marks.js lägger rutan inom kartan. På bred karta ryms rubriken på en rad som förut. */
+.region-label { white-space: normal; max-width: 75%; text-align: left; line-height: 1.25; overflow-wrap: anywhere; }
 /* Pekskärm: 44 px träffyta runt markörerna utan att de ritas större */
 @media (max-width: 760px), (pointer: coarse) {
   .rmark::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
@@ -2643,7 +2646,10 @@ details.used-by summary:hover { color: var(--parchment); }
 
 /* ---------- fokusraden med knappen Fakta (#170) ---------- */
 @media (min-width: 761px) {
-  .focus-bar { width: max-content; }            /* en rad även med lång rubrik och knappen Fakta */
+  /* en rad även med lång rubrik och knappen Fakta, men aldrig bredare än skärmen (#3562): max-width räknades förut på innehållet utan stoppning och
+     ram och raden blev 26 px för bred (852 px liggande: FÖLJER klipptes, och Sluta följa gick över kanten); i liggande regionvy var raden dessutom nowrap
+     (se längre ned). Ryms inte knapparna bryter raden (flex-wrap) i stället för att sticka ut. */
+  .focus-bar { width: max-content; box-sizing: border-box; max-width: calc(100vw - 16px); }
   .app.focusing .detail-card { bottom: 176px; } /* faktarutan ligger ovanför fokusraden */
 }
 
@@ -3592,7 +3598,7 @@ span.theme-event:hover { background: none; outline: none; }
   .focus-tabs { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--brass-deep) var(--night-3); }
   .view-chip { min-height: 38px; }
   .view-chips { gap: 6px; }
-  .focus-search { min-height: 44px; }
+  .focus-search { min-height: 44px; font-size: 16px; } /* 16 px: iOS Safari zoomar in sidan när ett fält under 16 px får fokus (#3562) */
   .place-flat, .theme-exit, .place-exit, .theme-scope-actions .chip-btn { min-height: 44px; } /* knapparna i tema- och platskorten (#1161, #3465) */
   /* Kryssen i Samtidigt, Hjälp, Förslag, jakten, faktarutan och rutorna på kartan: en riktig 44 × 44 px knapp på mobil (stängregeln, #3495;
      förut 30 × 30 med en osynlig ::after). Som på datorn (#2781) är den synliga cirkeln fortfarande 30 px: genomskinlig kant 7 px och
@@ -3821,6 +3827,16 @@ span.theme-event:hover { background: none; outline: none; }
       i en så låg ruta rullar hela listan, rubrik och filter först, så att raderna går att nå med ett drag. */
 @media (min-width: 761px) and (max-width: 1100px) and (max-height: 480px) {
   .app.app.focusing.focus-var:not(.lesson):not(.lesson-notice):not(.touring) .masthead { top: auto; bottom: calc(var(--focus-top) + 6px); margin-top: 0; }
+  /* Medan man följer något (#3562) ligger fokusraden högt när pausraden syns (Kazakstan på globen: ovankant 99 px av 393), och årtalsplattan, som står ovanför den, hamnade med
+     130 px höjd vid y = −37 med årtalets överkant klippt. Plattan görs lika kompakt som i regionvyn (rubriken dold för ögat, årtalet 30 px) så att den ryms, och den görs det
+     hela tiden medan man följer, så att årtalet inte växer och krymper vid varje paus. */
+  .app.app.focusing.focus-var:not(.lesson):not(.lesson-notice):not(.touring):not(.region-view) .masthead .brand {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .app.app.focusing.focus-var:not(.lesson):not(.lesson-notice):not(.touring):not(.region-view) .masthead { padding-bottom: 2px; }
+  .app.app.focusing.focus-var:not(.lesson):not(.lesson-notice):not(.touring):not(.region-view) .year-readout { margin-top: 0; min-height: 44px; align-items: center; }
+  .app.app.focusing.focus-var:not(.lesson):not(.lesson-notice):not(.touring):not(.region-view) .year-big { font-size: 30px; }
+  .app.app.focusing.focus-var:not(.lesson):not(.lesson-notice):not(.touring):not(.region-view) .year-era { font-size: 16px; }
   /* Teckenförklaringens knapp (Riken, Krigsområden) lades av js/ui/legend.js 8 px under årtalsplattan och hamnade då under fokusraden. Den ligger
      i stället fri under raden, till vänster om tidsreglagets knappar, där den låg förut (fokusraden slutar 118 px över kanten). Den ligger också över
      tidsreglagets rad (z-index som fokusraden): raden är en genomskinlig ruta över hela bredden som annars tog trycket på knappen. Inline-stilen top
@@ -3912,7 +3928,7 @@ span.theme-event:hover { background: none; outline: none; }
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
   }
   .focus-tabs .chip-btn, .focus-sort .chip-btn { min-height: 40px; }
-  .focus-search { min-height: 44px; }
+  .focus-search { min-height: 44px; font-size: 16px; } /* 16 px: iOS Safari zoomar in sidan när ett fält under 16 px får fokus (#3562) */
   .focus-action { min-width: 44px; min-height: 44px; }
   /* Samtidigt-fliken är själv 44 px hög (som i smal skärm): en osynlig ::after på 44 px låg över årtalsknappen och stal trycket (#1713, uppföljning) */
   .ff-tab { min-height: 44px; padding-top: 0; padding-bottom: 0; }
@@ -3986,6 +4002,16 @@ span.theme-event:hover { background: none; outline: none; }
   .app.region-view .focus-bar #focus-exit { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* Genvägen till platsens karta (#2514) behövs inte här: rutan har redan Lämna platsens karta, och fokusraden ryms på en rad */
   .app.region-view .focus-bar #focus-region { display: none; }
+}
+/* Bred liggande layout (852 × 393, #3562): med knapparna Föregående och Nästa händelse ryms fokusraden inte på en rad (cirka 860 px av 810). Förut var den nowrap, rubriken
+   krympte till ingenting och FÖLJER och Sluta följa stack ut över kanterna. Som i stående mobil (#3345) döljs tillståndet ("1542 · Står still") för ögat men finns kvar för
+   skärmläsare: årtalet står i årtalsrutan och knappen Fortsätt/Paus visar läget. Raden ryms då på en rad med rubriken kvar; ryms den ändå inte (längre texter på andra språk)
+   bryter den i stället för att gå över kanten. */
+@media (min-width: 761px) and (max-height: 480px) and (orientation: landscape) {
+  .app.region-view .focus-bar { flex-wrap: wrap; }
+  .app.region-view .focus-bar .focus-state {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
 }
 /* Platt karta i liggande telefon (#2781): kartan är bara cirka 120 px hög mellan menyerna och stegknapparna, så zoomknapparna i en kolumn
    (plus, minus, hela kartan, Affisch) klipptes nertill. I en rad ryms alla (bred layout; den smala liggande layouten är inte provad). Regionvyn har egna mått här nedanför. */
