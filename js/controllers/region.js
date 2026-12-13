@@ -558,6 +558,25 @@ export function createRegion(app) {
   for (const c of Object.values(chips)) {
     c.help.addEventListener('click', () => c.help.setAttribute('aria-expanded', String(c.chip.classList.toggle('hint-open'))));
   }
+  /**
+   * Hjälpraderna fälls ihop av sig själva när besökaren har börjat använda kartan (#3562): första Spela (eller Fortsätt, också när den bara går till platsens första händelse) och första trycket på kartan eller en
+   * markör. Då har de gjort sitt, och rutan tar annars plats över kartan medan man spelar. Trycket på ?-knappen och på Stäng platsens karta räknas inte (de ligger i rutan).
+   * Rutan fälls ut igen med ?-knappen. Fäller man ihop dem igen sker ingenting; nästa gång kartan öppnas står de bakom ? (hintSeen).
+   */
+  function collapseHint() {
+    for (const c of Object.values(chips)) {
+      if (!c.chip.classList.contains('hint-open')) continue;
+      c.chip.classList.remove('hint-open');
+      c.help.setAttribute('aria-expanded', 'false');
+    }
+  }
+  // beforeplay kommer också när första Spela i en gles plats inte spelar utan går till platsens första händelse (js/controllers/playback.js, #3563): då skickas ingen userplay
+  app.timeline?.addEventListener('beforeplay', e => { if (e.detail?.byUser) collapseHint(); });
+  app.timeline?.addEventListener('userplay', collapseHint);
+  // Kartan i Platt vy, markörerna på globen och globen själv (trycken på globens karta tas av globens egen canvas, de ritade lagren har inga pekhändelser)
+  for (const root of [$('flat-view'), $('globe-region'), $('globe-canvas')]) {
+    root?.addEventListener('pointerdown', e => { if (isOpen() && !e.target.closest?.('.flat-region')) collapseHint(); });
+  }
   // Platt vy eller Upptäcktsresor öppnas medan globen visar regionvyn: vyn hör till globen och lämnas tyst
   const onToggle = flatMap.onToggle;
   flatMap.onToggle = open => { if (open && where === 'globe') closeGlobe(); onToggle?.(open); };

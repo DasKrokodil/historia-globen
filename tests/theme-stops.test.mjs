@@ -61,3 +61,20 @@ test('glesa platsfokus tar med alla händelser under gränsen tolv', () => {
   assert.equal(sparsePlaceEvents(Array.from({ length: 12 }, (_, i) => ev(`e${i}`, i))), null);
   assert.equal(sparsePlaceEvents([ev('only', 1)]), null);
 });
+
+// Beslut 2026-12-13 (#3563): första Spela i en gles plats börjar vid platsens första händelse, också när året där följningen började ligger
+// efter den (Kazakstan följd från 1325: Botaifolket och Guldmannen hoppades över). Flyttat år eller ett visat stopp: Spela går från året som förut.
+test('första Spela i en gles plats börjar vid platsens första händelse (#3563)', async () => {
+  const { firstPlaceStop } = await import('../js/theme-stops.js');
+  const kaz = [ev('botai', -3500), ev('guldmannen', -400), ev('a', 1456), ev('b', 1731), ev('c', 1860)];
+  assert.equal(firstPlaceStop(kaz, { year: 1325, startYear: 1325 })?.id, 'botai');
+  // Året står före eller på första händelsen: ingen särskild start, nästa händelse från året är redan den första
+  assert.equal(firstPlaceStop(kaz, { year: -3500, startYear: -3500 }), null);
+  // Året flyttat för hand, eller inte där följningen började: Spela går från året
+  assert.equal(firstPlaceStop(kaz, { year: 1325, startYear: 1325, untouched: false }), null);
+  assert.equal(firstPlaceStop(kaz, { year: 1500, startYear: 1325 }), null);
+  // Ett stopp har redan visats (Föregående/Nästa eller en tidigare paus): fortsätt därifrån
+  assert.equal(firstPlaceStop(kaz, { year: 1325, startYear: 1325, shown: new Set([themeKey(kaz[2])]) }), null);
+  assert.equal(firstPlaceStop([], { year: 1325, startYear: 1325 }), null);
+  assert.equal(firstPlaceStop(null, { year: 1325, startYear: 1325 }), null);
+});
