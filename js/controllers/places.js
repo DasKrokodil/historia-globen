@@ -44,6 +44,7 @@ export function createPlaces(app) {
       loading = request.then(list => {
         cards = list.filter(p => placeEvents(p, data.events).some(e => isVisibleReview(e.review)) || isBareCountry(p, []));
         layer.cards = cards;
+        app.compare?.invalidate(); // jämförelsens andra bild ritas om när platsernas gränser har laddats (#3485)
         if (state.labels?.placeHints && cards.length) app.refresh();
         return cards;
       });
@@ -104,7 +105,7 @@ export function createPlaces(app) {
   };
 
   /** Varför Enter inte öppnar någon plats just nu (#1454): det läge som hindrar, det strängaste först. Fokus är det som är kvar. */
-  const busyMode = () => ['lektion', 'tur', 'intervall'].find(m => state.modes.some(x => x.mode === m)) ?? 'fokus';
+  const busyMode = () => ['lektion', 'tur', 'intervall', 'jamfor'].find(m => state.modes.some(x => x.mode === m)) ?? 'fokus';
 
   /**
    * Enter (#1161, #1454). Följer man en plats öppnar Enter kortet igen, som knappen Fakta i fokusraden. Följer man något annat, eller

@@ -274,3 +274,28 @@ test('tidslåset: en tur låser reglaget, en lektion håller det inom sina år (
   assert.deepEqual(timeLock([{ mode: 'lektion' }, { mode: 'tur' }], [1939, 1945]), { locked: true });
   assert.deepEqual(timeLock([{ mode: 'tur' }, { mode: 'jakt' }], null), { locked: true });
 });
+
+// Jämför två tider (#3485): läget är exklusivt, som tidsintervallet; det avslutar Fokus och intervallet och stoppas av tur, lektion och jakt.
+test('läget Jämför: avslutar Fokus och intervall, stoppas av tur, lektion och jakt, och avslutas av allt som börjar', () => {
+  assert.ok(MODES.includes('jamfor'));
+  for (const other of ['fokus', 'intervall']) assert.equal(modeRelation('jamfor', other), 'avslutar', `jämförelsen avslutar ${other}`);
+  for (const other of ['tur', 'lektion', 'jakt']) assert.equal(modeRelation('jamfor', other), 'stoppas', `${other} stoppar jämförelsen`);
+  for (const other of ['fokus', 'tur', 'lektion', 'jakt', 'intervall']) assert.equal(modeRelation(other, 'jamfor'), 'avslutar', `${other} avslutar jämförelsen`);
+  assert.deepEqual(MODE_RULES.jamfor.restore, [], 'inget återställs: huvudtidens år står kvar');
+  const store = createStore();
+  const exited = [];
+  store.onExit('jamfor', by => { exited.push(by); store.leave(['jamfor'], by); });
+  assert.equal(store.enter('jamfor'), true);
+  assert.equal(store.enter('intervall'), true, 'intervallet avslutar jämförelsen');
+  assert.deepEqual(exited, ['intervall']);
+  assert.equal(store.enter('jamfor'), true, 'och tvärtom');
+  assert.deepEqual(store.state.modes.map(x => x.mode), ['jamfor']);
+  store.leave(['jamfor']);
+  store.enter('tur');
+  assert.equal(store.canEnter('jamfor'), false, 'en tur stoppar jämförelsen');
+  assert.equal(store.enter('jamfor'), false);
+  store.enter('fokus');
+  assert.equal(store.enter('jamfor'), true, 'efter att turen avslutats av Fokus går jämförelsen att starta (som Fokus avslutas)');
+  assert.deepEqual(store.state.modes.map(x => x.mode), ['jamfor']);
+  assert.equal(timeLock([{ mode: 'jamfor' }]), null, 'jämförelsen låser inte reglaget');
+});

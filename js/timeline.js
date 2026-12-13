@@ -1031,7 +1031,11 @@ Timeline.prototype.scales = HUMAN_SCALES;
 
 /** "Hoppa till år": tryck på årtalet, skriv ett år (med f.Kr./e.Kr.) eller ett datum (#140, #551).
  *  Raderna i datumresultatet är knappar som stänger årshoppet och öppnar händelsen (`onSelect(id)`, #590). */
-export function setupYearJump(timeline, { button, pop, input, msg, epochs, events = [], onJump, onSelect, onOpen }) {
+export function setupYearJump(primaryTimeline, { button: primaryButton, pop, input, msg, epochs, events = [], onJump, onSelect, onOpen }) {
+  // Rutan kan också öppnas för ett andra årtal (jämförelsen av två tider, #3485): attach(knapp, tid) låter en annan knapp använda
+  // samma ruta, och då är det den andra tiden (som har samma gränssnitt som Timeline: year, pause, format, domain, scales, locked …)
+  // som rutan läser och skriver. Utan attach är det bara huvudtiden och allt är som förut.
+  let timeline = primaryTimeline, button = primaryButton;
   const result = pop.querySelector('#jump-date-result');
   const summary = pop.querySelector('#jump-date-summary');
   const list = pop.querySelector('#jump-date-events');
@@ -1066,7 +1070,7 @@ export function setupYearJump(timeline, { button, pop, input, msg, epochs, event
       return;
     }
     close(); button.focus();
-    onJump?.(y); // bara hopp, inte uppspelning eller stegknappar (#165)
+    onJump?.(y, timeline); // bara hopp, inte uppspelning eller stegknappar (#165)
   };
   const showDateResult = (date, year, found) => {
     if (!result || !summary || !list) return;
@@ -1113,18 +1117,20 @@ export function setupYearJump(timeline, { button, pop, input, msg, epochs, event
   chip(ui('jump.today'), MAX_YEAR);
 
   // Tidslåset (#1322): i en tur går året inte att byta med årshoppet heller
-  timeline.addEventListener('lockchange', e => {
-    button.classList.toggle('time-locked', e.detail.locked);
-    if (e.detail.locked) { button.setAttribute('aria-disabled', 'true'); close(); } else button.removeAttribute('aria-disabled');
+  primaryTimeline.addEventListener('lockchange', e => {
+    primaryButton.classList.toggle('time-locked', e.detail.locked);
+    if (e.detail.locked) { primaryButton.setAttribute('aria-disabled', 'true'); if (button === primaryButton) close(); } else primaryButton.removeAttribute('aria-disabled');
   });
-  button.addEventListener('click', () => {
-    if (timeline.locked) return;
+  const toggleFor = (btn, tl) => {
+    if (tl.locked) return;
+    if (button !== btn) { close(); timeline = tl; button = btn; } // rutan flyttar till den andra knappens årtal
     if (!pop.hidden && result && !result.hidden) {
       input.focus();
       return;
     }
     (pop.hidden ? open() : close());
-  });
+  };
+  primaryButton.addEventListener('click', () => toggleFor(primaryButton, primaryTimeline));
   for (const b of pop.querySelectorAll('.jump-era-btn')) b.addEventListener('click', () => { setEra(b.dataset.era); clearResult(); showError(''); input.focus(); });
   pop.addEventListener('submit', ev => {
     ev.preventDefault();
@@ -1149,7 +1155,7 @@ export function setupYearJump(timeline, { button, pop, input, msg, epochs, event
       if (!timeline.focusLocked) timeline.setFocus(null);
       timeline.year = y;
       showDateResult(parsed.date, y, found);
-      onJump?.(y);
+      onJump?.(y, timeline);
       if (Math.floor(timeline.year) !== y) {
         showError(ui('jump.outsideFocus', { from: timeline.format(timeline.focus.from), to: timeline.format(timeline.focus.to) }));
         return;
@@ -1161,5 +1167,9 @@ export function setupYearJump(timeline, { button, pop, input, msg, epochs, event
   input.addEventListener('input', () => { showError(''); clearResult(); });
   pop.addEventListener('keydown', ev => { if (ev.key === 'Escape') { close(); button.focus(); } });
   document.addEventListener('pointerdown', ev => { if (!pop.hidden && !pop.contains(ev.target) && !button.contains(ev.target)) close(); });
-  return { close };
+  return {
+    close,
+    /** Låter en andra knapp öppna rutan för en annan tid (jämförelsens andra årtal, #3485). */
+    attach: (btn, tl) => btn.addEventListener('click', () => toggleFor(btn, tl)),
+  };
 }
