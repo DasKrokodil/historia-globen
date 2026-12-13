@@ -34,7 +34,8 @@ import { regionFrame } from '../region-frame.js';
 import { flatKx } from '../flat-kx.js';
 import { RegionMarks } from './region-marks.js';
 import { medalTexture, medalSize, glyph } from '../layers/events.js';
-import { cluster, clusterContents, clusterForTap, placeLabels, dotBox } from './clusters.js';
+import { cluster, clusterContents, clusterForTap, canSplit, placeLabels, dotBox } from './clusters.js';
+import { markClusterMode } from './cluster-list.js';
 import { empireBlocks } from './zoomlevels.js';
 import { CAT, t } from '../model.js';
 import { ui } from '../i18n.js';
@@ -327,6 +328,18 @@ export class FlatMap {
     const help = ui(this._region ? 'flat.reset' : 'flat.world');
     if (reset.title !== help) reset.title = help;
     if (reset.getAttribute('aria-label') !== help) reset.setAttribute('aria-label', help);
+  }
+
+  /**
+   * Hur mycket avstånden på kartan som mest kan växa av zoomen (#3551), { x, y }: kartans största zoom delat med nuvarande, 1 när den redan är
+   * störst. Öst–väst växer mindre än nord–syd i vanlig Platt karta, eftersom öst–västskalan tonas vid inzoomning (#2573).
+   */
+  zoomGain() {
+    const [, hi] = this._zoomLimits();
+    const y = Math.max(1, hi / this.zoom);
+    const lat = 90 - this.cy / IMG_H * 180;
+    const x = this._region ? y : Math.max(1, y * flatKx(hi, lat) / this.kx);
+    return { x, y };
   }
 
   /** Zooma med faktorn f kring punkten at (i kartans skärmkoordinater, standard mitten). */
@@ -757,7 +770,8 @@ export class FlatMap {
     }
     ctx.globalAlpha = 1;
 
-    // Klungorna: samma knapp som på globen (#243); klick zoomar in kartan mot klungan så att den delas upp
+    // Klungorna: samma knapp som på globen (#243); klick zoomar in kartan mot klungan så att den delas upp, eller öppnar en lista när den inte kan delas (#3551)
+    const gain = this.zoomGain();
     clusters.forEach((c, i) => {
       let el = this._clusterPool[i];
       if (!el) {
@@ -766,25 +780,34 @@ export class FlatMap {
         // Träffytorna är 46 px (css): där två skär varandra tillhör trycket klustret med närmaste mitt (#3502)
         el.addEventListener('click', ev => {
           const hit = clusterForTap(ev, el, this._clusterPool);
-          if (hit !== el) hit.click(); else this.zoomBy(2, { x: el._x, y: el._y });
+          if (hit !== el) hit.click();
+          else if (el._list) this.clusterList.toggle(el, el._members); // kan aldrig delas av att zooma: en lista (#3551)
+          else this.zoomBy(2, { x: el._x, y: el._y });
         });
         this.labels.append(el); this._clusterPool[i] = el;
       }
       const key = c.members.map(m => m.e.id).join();
       if (el._key !== key) {
         el._key = key;
+        el._members = c.members;
         const { text, ring } = clusterContents(c.members, CAT, t);
         el.textContent = String(c.members.length);
         el.style.setProperty('--ring', ring);
-        el.setAttribute('aria-label', ui('flat.clusterLabel', { n: c.members.length, text }));
+        el._contents = text;
         el.dataset.contents = text; // syns under klungan vid hovring och fokus (CSS)
+        el.dataset.events = c.members.map(m => m.e.id).join(' '); // vilka händelser klungan samlar, för provet och felsökning (#3551)
         el.title = `${c.members.slice(0, 8).map(m => t(m.e.title)).join(', ')}${c.members.length > 8 ? ' …' : ''}`;
       }
+      // Kan klungan inte delas säger knappen att den öppnar en lista i stället för att zooma (#3551)
+      markClusterMode(el, !canSplit(c.members, gain));
+      const label = ui(el._list ? 'cluster.listLabel' : 'flat.clusterLabel', { n: c.members.length, text: el._contents });
+      if (el._label !== label) { el._label = label; el.setAttribute('aria-label', label); }
       el._x = c.x; el._y = c.y;
       el.style.transform = `translate(${c.x}px, ${c.y}px) translate(-50%, -50%)`;
       el.hidden = false;
     });
     for (let i = clusters.length; i < this._clusterPool.length; i++) this._clusterPool[i].hidden = true;
+    this.clusterList?.sync();
 
     // Etiketter för de viktigaste händelserna, utan överlapp (samma regel som på globen, placeLabels)
     const pxOf = new Map(items.map(it => [it.e.id, it.px]));

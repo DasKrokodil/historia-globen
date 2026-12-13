@@ -2825,6 +2825,28 @@ details.used-by summary:hover { color: var(--parchment); }
 .empire-area-choice:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
 .empire-area-choice .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 .empire-area-tip { max-width: 240px; }
+.gcluster.gcluster-list { cursor: pointer; } /* en klunga som inte kan delas öppnar en lista i stället för att zooma (#3551) */
+/* Listan över en klunga som inte kan delas (#3551): en popover intill klungan, högst cirka åtta rader synliga och sedan rullning, varje rad
+   minst 44 px hög. Ligger i lagret --z-poppa som årshoppet, så att den hamnar över kartans knappar. */
+.cluster-list {
+  position: absolute; z-index: var(--z-poppa); width: min(320px, calc(100% - 16px)); box-sizing: border-box;
+  background: var(--night-2); border: 1px solid var(--brass-deep); border-radius: var(--r);
+  padding: 10px 10px 8px 12px; font: 400 13px/1.4 var(--f-body); color: var(--parchment); box-shadow: 0 6px 24px rgba(0, 0, 0, .5);
+}
+.cluster-list .rp-head { margin: 0 40px 6px 0; font: 400 17px/1.2 var(--f-display); }
+.cluster-list .detail-close { position: absolute; top: 6px; right: 6px; float: none; margin: 0; width: 32px; height: 32px; }
+@media (max-width: 760px), (pointer: coarse) { .cluster-list .detail-close { top: 2px; right: 2px; width: 44px; height: 44px; } }
+.cluster-list-rows { max-height: calc(8 * 46px); margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+.cluster-list-row {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 0 0 2px; padding: 7px 8px; box-sizing: border-box;
+  border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--parchment);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.cluster-list-row:hover { background: var(--night-3); }
+.cluster-list-row:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.cluster-list-row .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.cluster-list-row .cl-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cluster-list-row .cl-year { flex: none; color: var(--parchment-dim); font: 400 11.5px/1.3 var(--f-mono); }
 @media (max-width: 760px) {
   /* smalare än rubrikens högra grannar (knapparna uppe till höger), 44 px hög tryckyta, borta när panelen är öppen */
   .religion-legend { max-width: 172px; font-size: 11px; padding-top: 0; padding-bottom: 0; }
@@ -4258,9 +4280,9 @@ span.theme-event:hover { background: none; outline: none; }
 }
 
 /* ---- Jämför två tider (#248, steg 3 #3485; js/ui/comparebar.js) ----
-   Knappen syns bara på dator (läget är dator först, beslutet 2026-12-12); i smal skärm döljs den. Skiljelinjen på globen är en lodrät mässingslinje
+   Knappen syns på dator och stående mobil (#3550) och döljs i låga fönster, till exempel en liggande telefon. Skiljelinjen på globen är en lodrät mässingslinje
    med en riktig range som knopp: spåret är osynligt och bara knoppen tar emot tryck (pointer-events), så att dragning på globen runt den fungerar som vanligt. */
-@media (max-width: 760px), (max-height: 600px) { .btn-compare { display: none; } } /* också i liggande telefon: menyraden ska inte få en rad till */
+@media (max-height: 600px) { .btn-compare { display: none; } } /* liggande telefon och låga fönster: för lite plats för reglaget; stående mobil är med (#3550) */
 .year-side { align-self: center; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .year-side[hidden] { display: none; }
 .year-jump-2[hidden] { display: none; }
@@ -4306,3 +4328,18 @@ span.theme-event:hover { background: none; outline: none; }
 .compare-track::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--night); background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass) 55%, var(--brass-deep)); box-shadow: 0 0 0 1px var(--brass-deep); }
 .compare-exit { white-space: nowrap; }
 @media (max-width: 1000px) { .compare-title { display: none; } }
+.compare-jump { display: none; }
+.compare-split { touch-action: none; }
+/* Stående mobil (#3550): bara huvudårtalet i sidhuvudet (med "Före"), det andra årtalet som knapp i raden Efter, och raden på två rader */
+@media (max-width: 760px) {
+  .app.comparing .year-jump-2 { display: none; }
+  .app.comparing .masthead { max-width: none; }
+  .app.comparing .year-big { font-size: 34px; }
+  .app.comparing .year-side { font-size: 10px; }
+  .compare-bar { flex-wrap: wrap; gap: 6px 10px; margin: 0 8px 6px; }
+  .compare-label { display: none; } /* siffran och "Efter" står i knappen */
+  .compare-jump { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 6px 16px; font-variant-numeric: lining-nums tabular-nums; }
+  .compare-jump-year { font: 500 16px/1 var(--f-mono); color: var(--parchment); }
+  .compare-exit { margin-left: auto; min-height: 44px; }
+  .compare-track { order: 3; flex: 1 1 100%; height: 44px; }
+}

@@ -13,7 +13,7 @@
 // Den andra bilden ritas bara om när något i den ändrats (paintKey i js/compare-rules.js): att huvudtiden flyttas, eller att besökaren spelar upp
 // tiden, kostar ingen ny uppritning och uppladdning.
 //
-// Provparametern ?jamfor=<år> i adressen startar läget med den andra tiden (på dator), som i steg 1; den ger också proven fästet window.__jamfor.
+// Provparametern ?jamfor=<år> i adressen startar läget med den andra tiden (också på stående mobil, #3550), som i steg 1; den ger också proven fästet window.__jamfor.
 import { LANG } from '../i18n.js';
 import { defaultPair, paintKey } from '../compare-rules.js';
 import { clampYear } from '../year-clamp.js';
@@ -47,12 +47,12 @@ export function createCompare(app) {
   }
 
   /**
-   * Varför läget inte får börja just nu, som en nyckel efter 'compare.blocked.': 'narrow' (mobilens bild: bara på dator, beslutet 2026-12-12),
+   * Varför läget inte får börja just nu, som en nyckel efter 'compare.blocked.': 'narrow' (ett lågt fönster, till exempel en liggande telefon; stående mobil är med sedan #3550, mätt på en iPhone 14 Pro),
    * 'flat' (Platt vy visar inte klotet) eller 'mode' (en tur, en lektion eller en jakt stoppar det, MODE_RULES). Annars null.
    */
   function blocked() {
     if (canvas) return null;
-    if (globe.mobileTexture || (typeof matchMedia === 'function' && !matchMedia('(min-width: 761px) and (min-height: 601px)').matches)) return 'narrow';
+    if (typeof matchMedia === 'function' && !matchMedia('(min-height: 601px)').matches) return 'narrow'; // en liggande telefon eller ett lågt fönster: för lite plats för reglaget (mobilen stående är med, #3550)
     if (globe._flatView) return 'flat';
     if (!store.canEnter('jamfor')) return 'mode';
     return null;
@@ -66,6 +66,7 @@ export function createCompare(app) {
     if (canvas) return true;
     if (blocked()) return false;
     if (!store.enter('jamfor')) return false;
+    globe.canvas.addEventListener('webglcontextlost', onLost);
     timeline.pause();
     let y = second;
     if (y === null) {
@@ -109,7 +110,6 @@ export function createCompare(app) {
 
   function paint(s, view = null, areaView = null) {
     if (!globe.comparing) return; // läget stängdes
-    if (globe.mobileTexture) { setTimeout(stop, 0); return; } // fönstret blev smalt och högt: klotet byter till mobilens halva bild, och läget är bara på dator
     if (globe._flatView) return; // Platt vy visar inte klotet: den andra bilden ritas om när klotet syns igen
     const key = paintKey(year, s, areaView, [LANG, globe._textureWidth]);
     if (key === lastKey) return; // inget i den andra tiden har ändrats: bilden står kvar (att huvudtiden flyttas räcker inte)
@@ -129,6 +129,7 @@ export function createCompare(app) {
   /** Stänger bilden och ger tillbaka minnet; klotet ritas som förut. Läget i lägeskontraktet avslutas av den som anropar (stop) eller av store.enter. */
   function close({ redraw = true } = {}) {
     if (!canvas) return;
+    globe.canvas.removeEventListener('webglcontextlost', onLost);
     canvas = null; year = null; lastKey = null;
     state.compare = null;
     app.applyLayers();
@@ -138,7 +139,16 @@ export function createCompare(app) {
     if (redraw) app.refresh();
   }
 
-  /** Lämnar jämförelsen (knappen Lämna jämförelsen, Escape, mobilens smala fönster). */
+  /**
+   * Skyddet för telefoner med lite grafikminne (#3550): den andra bilden är en extra stor textur, och tar grafikminnet slut förlorar webbläsaren
+   * grafikkontexten. Då lämnas jämförelsen (klotet ritas som vanligt av three.js när kontexten kommer tillbaka) och bar.js berättar varför.
+   */
+  function onLost() {
+    stop();
+    emit('lost');
+  }
+
+  /** Lämnar jämförelsen (knappen Lämna jämförelsen, Escape). */
   function stop() {
     store.leave(['jamfor']);
     close();
@@ -151,7 +161,7 @@ export function createCompare(app) {
     get active() { return !!canvas; },
     get year() { return year; },
     get split() { return globe.compareSplit; },
-    /** fn({ type: 'start' | 'year' | 'split' | 'stop', year, split }) efter varje ändring. Ger en funktion som avslutar prenumerationen. */
+    /** fn({ type: 'start' | 'year' | 'split' | 'stop' | 'lost', year, split }) efter varje ändring. Ger en funktion som avslutar prenumerationen. */
     on(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   };
   return api;

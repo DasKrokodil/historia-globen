@@ -1,0 +1,455 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "valfard-och-demokrati",
+  "group": "tid",
+  "title": {
+    "sv": "Från rösträtt till trygghet: sju steg i Sverige 1911–1974",
+    "en": "From the vote to security: seven steps in Sweden, 1911–1974",
+    "de": "Vom Wahlrecht zur Absicherung: sieben Schritte in Schweden 1911–1974",
+    "es": "Del voto a la seguridad: siete pasos en Suecia, 1911–1974",
+    "fr": "Du droit de vote à la protection sociale : sept étapes en Suède, 1911–1974"
+  },
+  "summary": {
+    "sv": "Sju händelser i Sverige från 1911 till 1974 som visar hur demokratin och tryggheten byggdes ut steg för steg: rösträtt för män, folkpension, parlamentarism, kvinnornas första val, semester, barnbidrag och föräldraförsäkring.",
+    "en": "Seven events in Sweden from 1911 to 1974 that show how democracy and security were built up step by step: the vote for men, a state pension, parliamentary government, women’s first election, paid holiday, child benefit and parental insurance.",
+    "de": "Sieben Ereignisse in Schweden von 1911 bis 1974, die zeigen, wie Demokratie und soziale Absicherung Schritt für Schritt ausgebaut wurden: Wahlrecht für Männer, Volksrente, Parlamentarismus, die erste Wahl der Frauen, Urlaub, Kindergeld und Elternversicherung.",
+    "es": "Siete hechos en Suecia de 1911 a 1974 que muestran cómo se fueron construyendo paso a paso la democracia y la seguridad: el voto de los hombres, la pensión popular, el parlamentarismo, las primeras elecciones de las mujeres, las vacaciones, el subsidio por hijo y el seguro parental.",
+    "fr": "Sept événements en Suède de 1911 à 1974 qui montrent comment la démocratie et la protection sociale se sont construites pas à pas : le vote des hommes, la retraite populaire, le parlementarisme, les premières élections des femmes, les congés payés, les allocations familiales et l’assurance parentale."
+  },
+  "review": "source-checked",
+  "audience": {
+    "sv": "Årskurs 7–9",
+    "en": "Years 7–9",
+    "de": "Klassen 7–9",
+    "es": "Cursos 7–9",
+    "fr": "Classes 7 à 9"
+  },
+  "lesson": {
+    "grades": "7-9",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 7–9, Demokratisering och ökad globalisering, cirka 1900 till nutid: hur demokrati och välfärd växte fram i Sverige.",
+          "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), history in years 7–9, Democratisation and increased globalisation, c. 1900 to the present: how democracy and welfare grew in Sweden.",
+          "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geschichte in den Klassen 7–9, Demokratisierung und zunehmende Globalisierung, etwa 1900 bis heute: wie Demokratie und Wohlfahrt in Schweden entstanden.",
+          "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), historia en los cursos 7–9, Democratización y creciente globalización, desde c. 1900 hasta hoy: cómo surgieron la democracia y el bienestar en Suecia.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), histoire en classes 7 à 9 (numérotation suédoise), Démocratisation et mondialisation croissante, v. 1900 à nos jours : la naissance de la démocratie et de l’État-providence en Suède."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Inga särskilda förkunskaper. Turens sju händelser är bara svenska och visar så som källorna beskriver dem hur rösträtt, makt och trygghet byggdes ut; hur det såg ut i andra länder tar uppdraget Samtidighetsjakten upp.",
+      "en": "No special prior knowledge is needed. The tour’s seven events are all Swedish and show, as the sources describe them, how the vote, power and security were extended; the mission The same-time hunt looks at what it was like in other countries.",
+      "de": "Es sind keine besonderen Vorkenntnisse nötig. Die sieben Ereignisse der Tour sind alle schwedisch und zeigen, so wie die Quellen sie beschreiben, wie Wahlrecht, Macht und Absicherung ausgebaut wurden; wie es in anderen Ländern aussah, behandelt der Auftrag Gleichzeitigkeitsjagd.",
+      "es": "No se necesitan conocimientos previos especiales. Los siete hechos del recorrido son todos suecos y muestran, tal como los describen las fuentes, cómo se ampliaron el voto, el poder y la seguridad; cómo era en otros países lo trata la misión La caza de la simultaneidad.",
+      "fr": "Aucune connaissance préalable particulière n’est nécessaire. Les sept événements de la visite sont tous suédois et montrent, tels que les sources les décrivent, comment le droit de vote, le pouvoir et la protection furent étendus ; ce qui se passait dans d’autres pays est l’objet de la mission La chasse au même moment."
+    },
+    "teacher": {
+      "sv": "Gör så här: öppna För lärare, välj Starta som lektion och välj Från rösträtt till trygghet under Samtidigt i världen. Visa turen med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Alla sju händelser ligger i Stockholm och turen visar bara Sverige. Den gör inget anspråk på att täcka välfärdens historia: åttatimmarsdagen 1919 och sjukförsäkringen 1955 finns som händelser på globen men inte som steg. Stanna vid frågan i de steg som har en och låt eleverna prata i par. Om tiden är knapp: välj tre steg (till exempel 1, 4 och 7) och gör Källdetektiven som hemuppgift. Svarsriktning (en riktlinje, inte facit): Valet 1911: kvinnor fick ännu inte rösta till riksdagen. Källdetektiven: Folkpensionen: att Sverige var först i världen står bara hos svenska Wikipedia. Parlamentarismen: 1917 är det vanliga året, men parlamentarismen blev fast praxis först under 1920-talet. Tid: 5 minuter start, 20 minuter tur och 5 minuter exit ticket.",
+      "en": "How to run it: open For teachers, choose Start as a lesson and choose From the vote to security under At the same time in the world. Show the tour with the Presentation mode button or let pupils go through it in pairs. All seven events are in Stockholm and the tour shows only Sweden. It makes no claim to cover the history of the welfare state: the eight-hour day in 1919 and health insurance in 1955 exist as events on the globe but not as steps. Pause at the question in the steps that have one and let pupils talk in pairs. If time is short: pick three steps (for example 1, 4 and 7) and set the Source detective as homework. Direction for answers (a guideline, not an answer key): The 1911 election: women could not yet vote for the Riksdag. Source detective: State pension: that Sweden was first in the world is given only by Swedish Wikipedia. Parliamentary government: 1917 is the usual year, but parliamentary government became settled practice only during the 1920s. Time: 5 minutes start, 20 minutes tour and 5 minutes exit ticket.",
+      "de": "So geht es: Öffnen Sie Für Lehrkräfte, wählen Sie Als Lektion starten und unter Gleichzeitig in der Welt Vom Wahlrecht zur Absicherung. Zeigen Sie die Tour mit der Schaltfläche Präsentationsmodus oder lassen Sie die Klasse sie zu zweit durchgehen. Alle sieben Ereignisse liegen in Stockholm, die Tour zeigt nur Schweden. Sie erhebt keinen Anspruch, die Geschichte des Wohlfahrtsstaats abzudecken: Der Achtstundentag 1919 und die Krankenversicherung 1955 sind als Ereignisse auf dem Globus vorhanden, aber nicht als Schritte. Halten Sie bei der Frage in den Schritten an, die eine haben, und lassen Sie die Klasse in Paaren sprechen. Wenn die Zeit knapp ist: Wählen Sie drei Schritte (zum Beispiel 1, 4 und 7) und geben Sie den Quellendetektiv als Hausaufgabe. Antwortrichtung (eine Orientierung, kein Lösungsschlüssel): Die Wahl 1911: Frauen durften noch nicht zum Reichstag wählen. Quellendetektiv: Volksrente: Dass Schweden weltweit das erste Land war, nennt nur die schwedische Wikipedia. Parlamentarismus: 1917 ist das übliche Jahr, doch der Parlamentarismus wurde erst im Laufe der 1920er Jahre feste Praxis. Zeit: 5 Minuten Einstieg, 20 Minuten Tour und 5 Minuten Exit Ticket.",
+      "es": "Así se hace: abra Para docentes, elija Iniciar como lección y, en A la vez en el mundo, elija Del voto a la seguridad. Muestre el recorrido con el botón Modo presentación o deje que el alumnado lo recorra en parejas. Los siete hechos están en Estocolmo y el recorrido solo muestra Suecia. No pretende abarcar la historia del Estado de bienestar: la jornada de ocho horas de 1919 y el seguro de enfermedad de 1955 existen como hechos en el globo, pero no como pasos. Deténgase en la pregunta de los pasos que la tienen y deje que hablen en parejas. Si falta tiempo: elija tres pasos (por ejemplo 1, 4 y 7) y encargue el Detective de fuentes como tarea. Orientación para las respuestas (una pauta, no una solución): Las elecciones de 1911: las mujeres aún no podían votar al Riksdag. Detective de fuentes: pensión popular: que Suecia fuera la primera del mundo solo lo dice la Wikipedia sueca. Parlamentarismo: 1917 es el año habitual, pero el parlamentarismo no fue práctica establecida hasta la década de 1920. Tiempo: 5 minutos de inicio, 20 minutos de recorrido y 5 minutos de ticket de salida.",
+      "fr": "Marche à suivre : ouvrez Pour les enseignants, choisissez Démarrer comme leçon et, sous Au même moment dans le monde, choisissez Du droit de vote à la protection sociale. Présentez la visite avec le bouton Mode présentation ou laissez les élèves la parcourir à deux. Les sept événements se situent à Stockholm et la visite ne montre que la Suède. Elle ne prétend pas couvrir l’histoire de l’État-providence : la journée de huit heures de 1919 et l’assurance maladie de 1955 existent comme événements sur le globe, mais pas comme étapes. Arrêtez-vous sur la question des étapes qui en ont une et laissez les élèves en parler à deux. Si le temps manque : choisissez trois étapes (par exemple 1, 4 et 7) et donnez le Détective des sources en devoir. Pistes de réponse (une indication, pas un corrigé) : Les élections de 1911 : les femmes ne pouvaient pas encore voter pour le Riksdag. Détective des sources : retraite populaire : que la Suède ait été la première au monde ne figure que dans Wikipédia en suédois. Parlementarisme : 1917 est l’année habituelle, mais le parlementarisme ne devint pratique établie que dans les années 1920. Durée : 5 minutes d’introduction, 20 minutes de visite et 5 minutes de ticket de sortie."
+    },
+    "exitTicket": {
+      "sv": "Välj en av turens sju händelser. Skriv först: vad blev nytt, och för vilka gällde det? Skriv sedan om tiden räcker: vad säger källorna säkert, och vad står bara hos en källa eller är osäkert (se noten i Folkpensionen eller Parlamentarismen)?",
+      "en": "Choose one of the tour’s seven events. First write: what was new, and for whom did it apply? Then, if time allows: what do the sources say for certain, and what is given by only one source or is uncertain (see the note in State pension or Parliamentary government)?",
+      "de": "Wählen Sie eines der sieben Ereignisse der Tour. Schreiben Sie zuerst: Was war neu, und für wen galt es? Schreiben Sie dann, wenn die Zeit reicht: Was sagen die Quellen sicher, und was steht nur in einer Quelle oder ist unsicher (siehe Notiz bei Volksrente oder Parlamentarismus)?",
+      "es": "Elija uno de los siete hechos del recorrido. Escriba primero: ¿qué fue lo nuevo y para quién valía? Después, si da tiempo: ¿qué dicen las fuentes con certeza y qué consta solo en una fuente o es incierto (véase la nota de la pensión popular o del parlamentarismo)?",
+      "fr": "Choisissez l’un des sept événements de la visite. Écrivez d’abord : qu’y avait-il de nouveau, et pour qui cela valait-il ? Puis, si le temps le permet : que disent les sources avec certitude, et que ne dit qu’une seule source ou qu’est-ce qui est incertain (voir la note de la retraite populaire ou du parlementarisme) ?"
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "Allmän rösträtt",
+          "en": "Universal suffrage",
+          "de": "Allgemeines Wahlrecht",
+          "es": "Sufragio universal",
+          "fr": "Suffrage universel"
+        },
+        "text": {
+          "sv": "I turen: 1911 hölls det första riksdagsvalet med allmän rösträtt för män, och 1921 röstade kvinnor för första gången (steg 1 och 4).",
+          "en": "In the tour: in 1911 the first Riksdag election with universal suffrage for men was held, and in 1921 women voted for the first time (steps 1 and 4).",
+          "de": "In der Tour: 1911 fand die erste Reichstagswahl mit allgemeinem Wahlrecht für Männer statt, und 1921 wählten Frauen zum ersten Mal (Schritte 1 und 4).",
+          "es": "En el recorrido: en 1911 se celebraron las primeras elecciones al Riksdag con sufragio universal masculino, y en 1921 las mujeres votaron por primera vez (pasos 1 y 4).",
+          "fr": "Dans la visite : en 1911 eurent lieu les premières élections au Riksdag avec suffrage universel masculin, et en 1921 les femmes votèrent pour la première fois (étapes 1 et 4)."
+        },
+        "sources": [
+          "wp-1911-swedish-general-election",
+          "wp-sv-kvinnlig-rostratt"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Parlamentarism",
+          "en": "Parliamentary government",
+          "de": "Parlamentarismus",
+          "es": "Parlamentarismo",
+          "fr": "Parlementarisme"
+        },
+        "text": {
+          "sv": "Enligt Riksdagen att regeringen har riksdagens stöd. Hösten 1917 kom kungen och den tillträdande statsministern överens om det (steg 3).",
+          "en": "According to the Riksdag, that the government has the support of the Riksdag. In the autumn of 1917 the king and the incoming prime minister agreed on this (step 3).",
+          "de": "Laut Reichstag: dass die Regierung die Unterstützung des Reichstags hat. Im Herbst 1917 einigten sich der König und der designierte Ministerpräsident darauf (Schritt 3).",
+          "es": "Según el Riksdag, que el gobierno cuente con el apoyo del Riksdag. En el otoño de 1917 el rey y el futuro primer ministro lo acordaron (paso 3).",
+          "fr": "Selon le Riksdag, le fait que le gouvernement ait le soutien du Riksdag. À l’automne 1917, le roi et le futur premier ministre en convinrent (étape 3)."
+        },
+        "sources": [
+          "riksdagen-demokratins-utveckling"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Folkpension",
+          "en": "State pension",
+          "de": "Volksrente",
+          "es": "Pensión popular",
+          "fr": "Retraite populaire"
+        },
+        "text": {
+          "sv": "Enligt svenska Wikipedia en allmän pensionsförsäkring som i stort sett omfattade hela befolkningen. Riksdagen beslutade om den 1913 (steg 2).",
+          "en": "According to Swedish Wikipedia, a general pension insurance that covered more or less the whole population. The Riksdag decided on it in 1913 (step 2).",
+          "de": "Laut der schwedischen Wikipedia eine allgemeine Rentenversicherung, die im Großen und Ganzen die gesamte Bevölkerung erfasste. Der Reichstag beschloss sie 1913 (Schritt 2).",
+          "es": "Según la Wikipedia sueca, un seguro de pensiones general que abarcaba en general a toda la población. El Riksdag lo decidió en 1913 (paso 2).",
+          "fr": "Selon Wikipédia en suédois, une assurance retraite générale couvrant en gros toute la population. Le Riksdag la décida en 1913 (étape 2)."
+        },
+        "sources": [
+          "wp-sv-folkpension"
+        ]
+      }
+    ],
+    "sourceDetective": [
+      {
+        "event": "folkpensionen-1913",
+        "questions": [
+          {
+            "sv": "Noten säger att en uppgift står bara hos en källa. Vilken uppgift, och vilken källa?",
+            "en": "The note says one claim is given by only one source. Which claim, and which source?",
+            "de": "Die Notiz sagt, dass eine Angabe nur in einer Quelle steht. Welche Angabe, und welche Quelle?",
+            "es": "La nota dice que una afirmación consta solo en una fuente. ¿Qué afirmación y qué fuente?",
+            "fr": "La note dit qu’une affirmation ne figure que dans une source. Laquelle, et quelle source ?"
+          }
+        ]
+      },
+      {
+        "event": "parlamentarismens-genombrott-1917",
+        "questions": [
+          {
+            "sv": "Noten säger att datumet för genombrottet kan sättas olika. Vilket år är det vanliga, och när blev parlamentarismen fast praxis?",
+            "en": "The note says the date of the breakthrough can be set differently. Which year is the usual one, and when did parliamentary government become settled practice?",
+            "de": "Die Notiz sagt, dass der Durchbruch unterschiedlich datiert werden kann. Welches Jahr ist das übliche, und wann wurde der Parlamentarismus feste Praxis?",
+            "es": "La nota dice que el triunfo puede datarse de distintas maneras. ¿Cuál es el año habitual y cuándo se convirtió el parlamentarismo en práctica establecida?",
+            "fr": "La note dit que la percée peut être datée de différentes façons. Quelle est l’année habituelle, et quand le parlementarisme devint-il pratique établie ?"
+          }
+        ]
+      }
+    ],
+    "lock": {
+      "years": [
+        1911,
+        1974
+      ],
+      "layers": [
+        "events"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "rostratt-for-man",
+      "at": 1911,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.07,
+        "zoom": 3.0
+      },
+      "title": {
+        "sv": "Valet 1911: alla män får rösta",
+        "en": "The 1911 election: all men may vote",
+        "de": "Die Wahl 1911: alle Männer dürfen wählen",
+        "es": "Las elecciones de 1911: todos los hombres pueden votar",
+        "fr": "Les élections de 1911 : tous les hommes peuvent voter"
+      },
+      "chapter": {
+        "sv": "Rösträtten",
+        "en": "The vote",
+        "de": "Das Wahlrecht",
+        "es": "El derecho de voto",
+        "fr": "Le droit de vote"
+      },
+      "question": {
+        "sv": "Vilka fick inte rösta till riksdagen 1911?",
+        "en": "Who could not vote for the Riksdag in 1911?",
+        "de": "Wer durfte 1911 nicht zum Reichstag wählen?",
+        "es": "¿Quiénes no podían votar al Riksdag en 1911?",
+        "fr": "Qui ne pouvait pas voter pour le Riksdag en 1911 ?"
+      },
+      "text": {
+        "sv": "Riksdagsvalet i september 1911 var det första i Sverige med allmän rösträtt för män. Kvinnor fick ännu inte rösta till riksdagen; det gjorde de första gången 1921 (steg 4).",
+        "en": "The Riksdag election in September 1911 was the first in Sweden with universal suffrage for men. Women could not yet vote for the Riksdag; they did so for the first time in 1921 (step 4).",
+        "de": "Die Reichstagswahl im September 1911 war die erste in Schweden mit allgemeinem Wahlrecht für Männer. Frauen durften noch nicht zum Reichstag wählen; das taten sie erstmals 1921 (Schritt 4).",
+        "es": "Las elecciones al Riksdag de septiembre de 1911 fueron las primeras en Suecia con sufragio universal masculino. Las mujeres aún no podían votar al Riksdag; lo hicieron por primera vez en 1921 (paso 4).",
+        "fr": "Les élections au Riksdag de septembre 1911 furent les premières en Suède avec le suffrage universel masculin. Les femmes ne pouvaient pas encore voter pour le Riksdag ; elles le firent pour la première fois en 1921 (étape 4)."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "allman-rostratt-for-man-1911",
+      "sources": [
+        "wp-1911-swedish-general-election",
+        "wp-sv-kvinnlig-rostratt"
+      ]
+    },
+    {
+      "id": "folkpension",
+      "at": 1913,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.07,
+        "zoom": 3.0
+      },
+      "title": {
+        "sv": "1913: en pension för (nästan) alla",
+        "en": "1913: a pension for (almost) everyone",
+        "de": "1913: eine Rente für (fast) alle",
+        "es": "1913: una pensión para (casi) todos",
+        "fr": "1913 : une pension pour (presque) tous"
+      },
+      "chapter": {
+        "sv": "Tryggheten",
+        "en": "Security",
+        "de": "Die Absicherung",
+        "es": "La seguridad",
+        "fr": "La protection"
+      },
+      "text": {
+        "sv": "År 1913 beslutade riksdagen att införa en allmän pensionsförsäkring. Den beskrivs som världens första pensionsförsäkring som i stort sett omfattade hela befolkningen. Systemet kritiserades senare bland annat för att vara diskriminerande mot kvinnor.",
+        "en": "In 1913 the Riksdag decided to introduce a general pension insurance. It is described as the world’s first pension insurance that covered more or less the whole population. The system was later criticised, among other things, for discriminating against women.",
+        "de": "Im Jahr 1913 beschloss der Reichstag eine allgemeine Rentenversicherung. Sie wird als die weltweit erste Rentenversicherung beschrieben, die im Großen und Ganzen die gesamte Bevölkerung erfasste. Das System wurde später unter anderem als diskriminierend gegenüber Frauen kritisiert.",
+        "es": "En 1913 el Riksdag decidió introducir un seguro de pensiones general. Se describe como el primer seguro de pensiones del mundo que abarcaba en general a toda la población. Más tarde se criticó el sistema, entre otras cosas, por discriminar a las mujeres.",
+        "fr": "En 1913, le Riksdag décida d’instaurer une assurance retraite générale. Elle est décrite comme la première assurance retraite au monde couvrant en gros toute la population. Le système fut plus tard critiqué, entre autres, comme discriminatoire envers les femmes."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "folkpensionen-1913",
+      "sources": [
+        "wp-sv-folkpension"
+      ]
+    },
+    {
+      "id": "parlamentarism",
+      "at": 1917,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.07,
+        "zoom": 3.0
+      },
+      "title": {
+        "sv": "1917: regeringen ska ha riksdagens stöd",
+        "en": "1917: the government must have the Riksdag’s support",
+        "de": "1917: die Regierung braucht die Unterstützung des Reichstags",
+        "es": "1917: el gobierno debe contar con el apoyo del Riksdag",
+        "fr": "1917 : le gouvernement doit avoir le soutien du Riksdag"
+      },
+      "chapter": {
+        "sv": "Makten",
+        "en": "Power",
+        "de": "Die Macht",
+        "es": "El poder",
+        "fr": "Le pouvoir"
+      },
+      "question": {
+        "sv": "Vems stöd måste en regering ha efter 1917?",
+        "en": "Whose support must a government have after 1917?",
+        "de": "Wessen Unterstützung braucht eine Regierung nach 1917?",
+        "es": "¿De quién debe tener apoyo un gobierno después de 1917?",
+        "fr": "De qui un gouvernement doit-il avoir le soutien après 1917 ?"
+      },
+      "text": {
+        "sv": "Hösten 1917 kom kung Gustaf V och den tillträdande statsministern Nils Edén överens om att regeringen skulle ha riksdagens stöd. Riksdagen själv kallar 1917 genombrottet för parlamentarismen. Regeringen Edén, en koalition av liberaler och socialdemokrater, tillträdde den 19 oktober 1917.",
+        "en": "In the autumn of 1917 King Gustaf V and the incoming prime minister Nils Edén agreed that the government should have the support of the Riksdag. The Riksdag itself calls 1917 the breakthrough for parliamentary government. The Edén government, a coalition of Liberals and Social Democrats, took office on 19 October 1917.",
+        "de": "Im Herbst 1917 einigten sich König Gustaf V. und der designierte Ministerpräsident Nils Edén darauf, dass die Regierung die Unterstützung des Reichstags haben sollte. Der Reichstag selbst nennt 1917 den Durchbruch des Parlamentarismus. Die Regierung Edén, eine Koalition aus Liberalen und Sozialdemokraten, trat am 19. Oktober 1917 ihr Amt an.",
+        "es": "En el otoño de 1917 el rey Gustavo V y el futuro primer ministro Nils Edén acordaron que el gobierno debía contar con el apoyo del Riksdag. El propio Riksdag llama a 1917 el triunfo del parlamentarismo. El gobierno de Edén, una coalición de liberales y socialdemócratas, asumió el 19 de octubre de 1917.",
+        "fr": "À l’automne 1917, le roi Gustave V et le futur premier ministre Nils Edén s’accordèrent pour que le gouvernement dispose du soutien du Riksdag. Le Riksdag lui-même appelle 1917 la percée du parlementarisme. Le gouvernement Edén, une coalition de libéraux et de sociaux-démocrates, entra en fonction le 19 octobre 1917."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "parlamentarismens-genombrott-1917",
+      "sources": [
+        "riksdagen-demokratins-utveckling",
+        "wp-sv-regeringen-eden"
+      ]
+    },
+    {
+      "id": "kvinnor-rostar",
+      "at": 1921,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.07,
+        "zoom": 3.0
+      },
+      "title": {
+        "sv": "1921: kvinnor röstar för första gången",
+        "en": "1921: women vote for the first time",
+        "de": "1921: Frauen wählen zum ersten Mal",
+        "es": "1921: las mujeres votan por primera vez",
+        "fr": "1921 : les femmes votent pour la première fois"
+      },
+      "chapter": {
+        "sv": "Kvinnorna",
+        "en": "Women",
+        "de": "Die Frauen",
+        "es": "Las mujeres",
+        "fr": "Les femmes"
+      },
+      "text": {
+        "sv": "Riksdagen fattade det första beslutet om lika och allmän rösträtt för kvinnor den 24 maj 1919 och det andra den 26 januari 1921, eftersom en grundlagsändring kräver två beslut. I valen i september 1921 röstade kvinnor för första gången. Fyra kvinnor valdes till andra kammaren och en till första kammaren.",
+        "en": "The Riksdag took the first decision on equal and universal suffrage for women on 24 May 1919 and the second on 26 January 1921, because a change to the constitution requires two decisions. In the elections in September 1921 women voted for the first time. Four women were elected to the second chamber and one to the first chamber.",
+        "de": "Der Reichstag fasste den ersten Beschluss über gleiches und allgemeines Wahlrecht für Frauen am 24. Mai 1919 und den zweiten am 26. Januar 1921, weil eine Verfassungsänderung zwei Beschlüsse erfordert. Bei den Wahlen im September 1921 wählten Frauen zum ersten Mal. Vier Frauen wurden in die zweite Kammer gewählt und eine in die erste Kammer.",
+        "es": "El Riksdag tomó la primera decisión sobre el sufragio igual y universal de las mujeres el 24 de mayo de 1919 y la segunda el 26 de enero de 1921, porque un cambio constitucional requiere dos decisiones. En las elecciones de septiembre de 1921 las mujeres votaron por primera vez. Cuatro mujeres fueron elegidas a la segunda cámara y una a la primera.",
+        "fr": "Le Riksdag prit la première décision sur le suffrage égal et universel des femmes le 24 mai 1919 et la seconde le 26 janvier 1921, car une modification constitutionnelle exige deux décisions. Lors des élections de septembre 1921, les femmes votèrent pour la première fois. Quatre femmes furent élues à la seconde chambre et une à la première."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "kvinnor-rostar-1921",
+      "sources": [
+        "wp-sv-kvinnlig-rostratt"
+      ]
+    },
+    {
+      "id": "semester",
+      "at": 1938,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.07,
+        "zoom": 3.0
+      },
+      "title": {
+        "sv": "1938: lagstadgad semester",
+        "en": "1938: paid holiday by law",
+        "de": "1938: gesetzlicher Urlaub",
+        "es": "1938: vacaciones por ley",
+        "fr": "1938 : congés payés par la loi"
+      },
+      "chapter": {
+        "sv": "Arbetslivet",
+        "en": "Working life",
+        "de": "Das Arbeitsleben",
+        "es": "La vida laboral",
+        "fr": "La vie professionnelle"
+      },
+      "question": {
+        "sv": "Vad är skillnaden mellan att ha semester och att ha rätt till semester?",
+        "en": "What is the difference between having a holiday and having a right to a holiday?",
+        "de": "Was ist der Unterschied, Urlaub zu haben und ein Recht auf Urlaub zu haben?",
+        "es": "¿Cuál es la diferencia entre tener vacaciones y tener derecho a vacaciones?",
+        "fr": "Quelle différence y a-t-il entre avoir des congés et avoir droit à des congés ?"
+      },
+      "text": {
+        "sv": "Semester lagstadgades i Sverige 1938 (SFS 1938:287). Enligt svenska Wikipedia fick alla arbetare då rätt till två veckors betald semester per år, högst 12 vardagar. Semester förekom också före lagen, men då fanns ingen lagstadgad rätt. Samma år, den 20 december, skrev LO och SAF under ett huvudavtal om hur de förhandlar.",
+        "en": "Paid holiday was written into Swedish law in 1938 (SFS 1938:287). According to Swedish Wikipedia, all workers then gained the right to two weeks of paid leave a year, at most 12 weekdays. Holidays also existed before the law, but there was no legal right. The same year, on 20 December, the trade union confederation LO and the employers’ confederation SAF signed a main agreement on how they negotiate.",
+        "de": "Der bezahlte Urlaub wurde in Schweden 1938 gesetzlich geregelt (SFS 1938:287). Laut der schwedischen Wikipedia bekamen alle Arbeiter damals Anspruch auf zwei Wochen bezahlten Urlaub im Jahr, höchstens 12 Werktage. Urlaub gab es auch schon vor dem Gesetz, aber keinen gesetzlichen Anspruch. Im selben Jahr, am 20. Dezember, unterzeichneten der Gewerkschaftsbund LO und der Arbeitgeberverband SAF ein Hauptabkommen darüber, wie sie verhandeln.",
+        "es": "Las vacaciones pagadas se establecieron por ley en Suecia en 1938 (SFS 1938:287). Según la Wikipedia sueca, todos los trabajadores obtuvieron entonces derecho a dos semanas de vacaciones pagadas al año, como máximo 12 días laborables. También había vacaciones antes de la ley, pero sin derecho legal. Ese mismo año, el 20 de diciembre, la central sindical LO y la patronal SAF firmaron un acuerdo principal sobre cómo negocian.",
+        "fr": "Les congés payés furent inscrits dans la loi suédoise en 1938 (SFS 1938:287). Selon Wikipédia en suédois, tous les travailleurs obtinrent alors droit à deux semaines de congés payés par an, au plus 12 jours ouvrables. Des congés existaient aussi avant la loi, mais sans droit légal. La même année, le 20 décembre, la confédération syndicale LO et la confédération patronale SAF signèrent un accord principal sur leur façon de négocier."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "semesterlagen-1938",
+      "sources": [
+        "wp-sv-semester",
+        "prop-1938-286-semester",
+        "wp-sv-saltsjobadsavtalet"
+      ]
+    },
+    {
+      "id": "barnbidrag",
+      "at": 1948,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.07,
+        "zoom": 3.0
+      },
+      "title": {
+        "sv": "1948: barnbidrag till alla",
+        "en": "1948: child benefit for all",
+        "de": "1948: Kindergeld für alle",
+        "es": "1948: subsidio por hijo para todos",
+        "fr": "1948 : allocations familiales pour tous"
+      },
+      "chapter": {
+        "sv": "Familjen",
+        "en": "The family",
+        "de": "Die Familie",
+        "es": "La familia",
+        "fr": "La famille"
+      },
+      "text": {
+        "sv": "År 1948 infördes det allmänna barnbidraget i Sverige. Det betalades ut oavsett inkomst, 260 kronor per barn och år, och ersatte barnavdragen i beskattningen. Ett inkomstprövat barnbidrag hade funnits sedan 1937.",
+        "en": "In 1948 the general child benefit was introduced in Sweden. It was paid regardless of income, 260 kronor per child per year, and replaced the child deductions in taxation. A means-tested child benefit had existed since 1937.",
+        "de": "Im Jahr 1948 wurde in Schweden das allgemeine Kindergeld eingeführt. Es wurde unabhängig vom Einkommen gezahlt, 260 Kronen pro Kind und Jahr, und ersetzte die Kinderfreibeträge bei der Besteuerung. Ein einkommensabhängiges Kindergeld gab es seit 1937.",
+        "es": "En 1948 se introdujo en Suecia el subsidio general por hijo. Se pagaba con independencia de los ingresos, 260 coronas por hijo y año, y sustituyó las deducciones por hijos en los impuestos. Desde 1937 existía un subsidio por hijo sujeto a la renta.",
+        "fr": "En 1948, les allocations familiales générales furent instaurées en Suède. Elles étaient versées indépendamment du revenu, 260 couronnes par enfant et par an, et remplaçaient les déductions pour enfants dans l’impôt. Une allocation soumise à condition de ressources existait depuis 1937."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "allmant-barnbidrag-1948",
+      "sources": [
+        "wp-sv-barnbidrag-i-sverige"
+      ]
+    },
+    {
+      "id": "foraldraforsakring",
+      "at": 1974,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.07,
+        "zoom": 3.0
+      },
+      "title": {
+        "sv": "1974: föräldraförsäkring för både mammor och pappor",
+        "en": "1974: parental insurance for both mothers and fathers",
+        "de": "1974: Elternversicherung für Mütter und Väter",
+        "es": "1974: seguro parental para madres y padres",
+        "fr": "1974 : assurance parentale pour les mères et les pères"
+      },
+      "chapter": {
+        "sv": "Jämställdheten",
+        "en": "Equality",
+        "de": "Die Gleichstellung",
+        "es": "La igualdad",
+        "fr": "L’égalité"
+      },
+      "question": {
+        "sv": "Vad skilde föräldraförsäkringen från moderskapsförsäkringen?",
+        "en": "How did the parental insurance differ from the maternity insurance?",
+        "de": "Wodurch unterschied sich die Elternversicherung von der Mutterschaftsversicherung?",
+        "es": "¿En qué se diferenciaba el seguro parental del seguro de maternidad?",
+        "fr": "En quoi l’assurance parentale différait-elle de l’assurance maternité ?"
+      },
+      "text": {
+        "sv": "År 1974 ersattes moderskapsförsäkringen i Sverige av en föräldraförsäkring för både mammor och pappor. Föräldrarna fick tillsammans rätt till 180 dagars betald ledighet per barn, med ersättning på 60 procent av den tidigare inkomsten. Försäkringen har byggts ut flera gånger sedan dess.",
+        "en": "In 1974 the maternity insurance in Sweden was replaced by a parental insurance for both mothers and fathers. Together the parents gained the right to 180 days of paid leave per child, with compensation of 60 per cent of their earlier income. The insurance has been extended several times since.",
+        "de": "Im Jahr 1974 wurde in Schweden die Mutterschaftsversicherung durch eine Elternversicherung für Mütter und Väter ersetzt. Die Eltern bekamen zusammen Anspruch auf 180 Tage bezahlte Freistellung pro Kind, mit einer Ersatzleistung von 60 Prozent des früheren Einkommens. Die Versicherung wurde seither mehrfach ausgebaut.",
+        "es": "En 1974 el seguro de maternidad de Suecia fue sustituido por un seguro parental para madres y padres. Juntos, los progenitores obtuvieron derecho a 180 días de licencia pagada por hijo, con una compensación del 60 por ciento de los ingresos anteriores. El seguro se ha ampliado varias veces desde entonces.",
+        "fr": "En 1974, l’assurance maternité suédoise fut remplacée par une assurance parentale pour les mères et les pères. Ensemble, les parents obtinrent droit à 180 jours de congé payé par enfant, avec une indemnité de 60 pour cent du revenu antérieur. L’assurance a été étendue plusieurs fois depuis."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "foraldraforsakringen-infors-1974",
+      "sources": [
+        "wp-sv-foraldraforsakringen-i-sverige"
+      ]
+    }
+  ]
+}

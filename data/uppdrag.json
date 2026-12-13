@@ -116,6 +116,64 @@
         "es": "Sus tres acontecimientos tuvieron lugar en 1962, en tres continentes distintos. ¿Tenían relación con el enfrentamiento entre Estados Unidos y la Unión Soviética o sucedieron al margen de él? Mire la ficha y las fuentes de abajo.",
         "fr": "Vos trois événements ont eu lieu en 1962, sur trois continents différents. Étaient-ils liés à l’opposition entre les États-Unis et l’Union soviétique, ou se sont-ils produits en marge de celle-ci ? Regardez la fiche et les sources ci-dessous."
       }
+    },
+    {
+      "id": "samtidighetsjakten-1917",
+      "kind": "hunt",
+      "lesson": "valfard-och-demokrati",
+      "year": 1917,
+      "window": 0,
+      "count": 3,
+      "title": {
+        "sv": "Samtidighetsjakten: år 1917",
+        "en": "The same-time hunt: the year 1917",
+        "de": "Die Gleichzeitigkeitsjagd: das Jahr 1917",
+        "es": "La caza de la simultaneidad: el año 1917",
+        "fr": "La chasse au même moment : l’année 1917"
+      },
+      "task": {
+        "sv": "Hitta tre händelser i tre olika världsdelar som pågick år 1917, året då parlamentarismen slog igenom i Sverige. Öppna en händelse på globen eller i Samtidigt och tryck på Lägg till i jakten.",
+        "en": "Find three events on three different continents that were going on in 1917, the year parliamentary government broke through in Sweden. Open an event on the globe or in Meanwhile and press Add to the hunt.",
+        "de": "Finden Sie drei Ereignisse auf drei verschiedenen Kontinenten, die im Jahr 1917 stattfanden, dem Jahr, in dem sich in Schweden der Parlamentarismus durchsetzte. Öffnen Sie ein Ereignis auf dem Globus oder unter Gleichzeitig und drücken Sie auf Zur Jagd hinzufügen.",
+        "es": "Encuentre tres acontecimientos en tres continentes distintos que tuvieron lugar en 1917, el año en que el parlamentarismo se impuso en Suecia. Abra un acontecimiento en el globo o en Al mismo tiempo y pulse Añadir a la caza.",
+        "fr": "Trouvez trois événements sur trois continents différents qui ont eu lieu en 1917, l’année où le parlementarisme s’imposa en Suède. Ouvrez un événement sur le globe ou dans Au même moment et appuyez sur Ajouter à la chasse."
+      },
+      "reflection": {
+        "sv": "Dina tre händelser pågick år 1917, i tre olika världsdelar. Hängde de ihop med det som hände i Sverige, eller hände de vid sidan av det? Titta i faktarutan och i källorna nedan.",
+        "en": "Your three events were going on in 1917, on three different continents. Were they connected to what happened in Sweden, or did they happen alongside it? Look at the fact box and the sources below.",
+        "de": "Ihre drei Ereignisse fanden im Jahr 1917 auf drei verschiedenen Kontinenten statt. Hingen sie mit dem zusammen, was in Schweden geschah, oder geschahen sie unabhängig davon? Sehen Sie sich den Faktenkasten und die Quellen unten an.",
+        "es": "Sus tres acontecimientos tuvieron lugar en 1917, en tres continentes distintos. ¿Tenían relación con lo que ocurría en Suecia o sucedieron al margen de ello? Mire la ficha y las fuentes de abajo.",
+        "fr": "Vos trois événements ont eu lieu en 1917, sur trois continents différents. Étaient-ils liés à ce qui se passait en Suède, ou se sont-ils produits en marge ? Regardez la fiche et les sources ci-dessous."
+      }
+    },
+    {
+      "id": "samtidighetsjakten-1956",
+      "kind": "hunt",
+      "lesson": "flykt-och-migration",
+      "year": 1956,
+      "window": 0,
+      "count": 3,
+      "title": {
+        "sv": "Samtidighetsjakten: år 1956",
+        "en": "The same-time hunt: the year 1956",
+        "de": "Die Gleichzeitigkeitsjagd: das Jahr 1956",
+        "es": "La caza de la simultaneidad: el año 1956",
+        "fr": "La chasse au même moment : l’année 1956"
+      },
+      "task": {
+        "sv": "Hitta tre händelser i tre olika världsdelar som pågick år 1956, året då Sverige tog emot ungerska flyktingar. Öppna en händelse på globen eller i Samtidigt och tryck på Lägg till i jakten.",
+        "en": "Find three events on three different continents that were going on in 1956, the year Sweden took in Hungarian refugees. Open an event on the globe or in Meanwhile and press Add to the hunt.",
+        "de": "Finden Sie drei Ereignisse auf drei verschiedenen Kontinenten, die im Jahr 1956 stattfanden, dem Jahr, in dem Schweden ungarische Flüchtlinge aufnahm. Öffnen Sie ein Ereignis auf dem Globus oder unter Gleichzeitig und drücken Sie auf Zur Jagd hinzufügen.",
+        "es": "Encuentre tres acontecimientos en tres continentes distintos que tuvieron lugar en 1956, el año en que Suecia acogió a refugiados húngaros. Abra un acontecimiento en el globo o en Al mismo tiempo y pulse Añadir a la caza.",
+        "fr": "Trouvez trois événements sur trois continents différents qui ont eu lieu en 1956, l’année où la Suède accueillit des réfugiés hongrois. Ouvrez un événement sur le globe ou dans Au même moment et appuyez sur Ajouter à la chasse."
+      },
+      "reflection": {
+        "sv": "Dina tre händelser pågick år 1956, i tre olika världsdelar. Hängde de ihop med flykten från Ungern, eller hände de vid sidan av den? Titta i faktarutan och i källorna nedan.",
+        "en": "Your three events were going on in 1956, on three different continents. Were they connected to the flight from Hungary, or did they happen alongside it? Look at the fact box and the sources below.",
+        "de": "Ihre drei Ereignisse fanden im Jahr 1956 auf drei verschiedenen Kontinenten statt. Hingen sie mit der Flucht aus Ungarn zusammen, oder geschahen sie unabhängig davon? Sehen Sie sich den Faktenkasten und die Quellen unten an.",
+        "es": "Sus tres acontecimientos tuvieron lugar en 1956, en tres continentes distintos. ¿Tenían relación con la huida de Hungría o sucedieron al margen de ella? Mire la ficha y las fuentes de abajo.",
+        "fr": "Vos trois événements ont eu lieu en 1956, sur trois continents différents. Étaient-ils liés à l’exode hors de Hongrie, ou se sont-ils produits en marge de celui-ci ? Regardez la fiche et les sources ci-dessous."
+      }
     }
   ]
 }

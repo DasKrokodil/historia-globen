@@ -1,0 +1,457 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "flykt-och-migration",
+  "group": "tid",
+  "title": {
+    "sv": "Vem släpps in? Sju händelser om flykt och migration 1924–2015",
+    "en": "Who is let in? Seven events on flight and migration, 1924–2015",
+    "de": "Wer wird aufgenommen? Sieben Ereignisse zu Flucht und Migration 1924–2015",
+    "es": "¿Quién entra? Siete hechos sobre huida y migración, 1924–2015",
+    "fr": "Qui est accueilli ? Sept événements sur l’exil et les migrations, 1924–2015"
+  },
+  "summary": {
+    "sv": "Sju händelser från 1924 till 2015 om vilka som släpptes in och vilka som stängdes ute: USA:s kvoter, mötet i Évian, flyktingkonventionen, ungerska flyktingar i Sverige, gästarbetare, mötet i Genève 1979 och året 2015.",
+    "en": "Seven events from 1924 to 2015 about who was let in and who was shut out: the US quotas, the meeting in Évian, the refugee convention, Hungarian refugees in Sweden, guest workers, the Geneva meeting in 1979 and the year 2015.",
+    "de": "Sieben Ereignisse von 1924 bis 2015 darüber, wer aufgenommen und wer ausgeschlossen wurde: die US-Quoten, das Treffen in Évian, die Flüchtlingskonvention, ungarische Flüchtlinge in Schweden, Gastarbeiter, das Treffen in Genf 1979 und das Jahr 2015.",
+    "es": "Siete hechos de 1924 a 2015 sobre quién fue acogido y a quién se dejó fuera: las cuotas de EE. UU., la reunión de Évian, la convención sobre los refugiados, los refugiados húngaros en Suecia, los trabajadores invitados, la reunión de Ginebra de 1979 y el año 2015.",
+    "fr": "Sept événements de 1924 à 2015 sur ceux qui furent accueillis et ceux qui furent écartés : les quotas américains, la réunion d’Évian, la convention sur les réfugiés, les réfugiés hongrois en Suède, les travailleurs invités, la réunion de Genève de 1979 et l’année 2015."
+  },
+  "review": "source-checked",
+  "audience": {
+    "sv": "Årskurs 7–9",
+    "en": "Years 7–9",
+    "de": "Klassen 7–9",
+    "es": "Cursos 7–9",
+    "fr": "Classes 7 à 9"
+  },
+  "lesson": {
+    "grades": "7-9",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 7–9, Demokratisering och ökad globalisering, cirka 1900 till nutid: flykt och migration under 1900-talet och början av 2000-talet.",
+          "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), history in years 7–9, Democratisation and increased globalisation, c. 1900 to the present: flight and migration in the 20th century and the early 21st century.",
+          "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geschichte in den Klassen 7–9, Demokratisierung und zunehmende Globalisierung, etwa 1900 bis heute: Flucht und Migration im 20. Jahrhundert und zu Beginn des 21. Jahrhunderts.",
+          "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), historia en los cursos 7–9, Democratización y creciente globalización, desde c. 1900 hasta hoy: huida y migración en el siglo XX y principios del XXI.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), histoire en classes 7 à 9 (numérotation suédoise), Démocratisation et mondialisation croissante, v. 1900 à nos jours : l’exil et les migrations au XXe siècle et au début du XXIe."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Eleverna bör känna till andra världskriget (lektionen om andra världskriget). Turen visar hur länder och organisationer valde att släppa in eller stänga ute människor, så som källorna beskriver det.",
+      "en": "Pupils should know about the Second World War (the lesson on the Second World War). The tour shows how countries and organisations chose to let people in or shut them out, as the sources describe it.",
+      "de": "Die Schülerinnen und Schüler sollten den Zweiten Weltkrieg kennen (Lektion zum Zweiten Weltkrieg). Die Tour zeigt, wie Länder und Organisationen entschieden, Menschen aufzunehmen oder auszuschließen, so wie die Quellen es beschreiben.",
+      "es": "El alumnado debe conocer la Segunda Guerra Mundial (la lección sobre la Segunda Guerra Mundial). El recorrido muestra cómo países y organizaciones decidieron acoger o dejar fuera a las personas, tal como lo describen las fuentes.",
+      "fr": "Les élèves devraient connaître la Seconde Guerre mondiale (la leçon sur la Seconde Guerre mondiale). La visite montre comment des pays et des organisations choisirent d’accueillir ou d’écarter des personnes, tel que les sources le décrivent."
+    },
+    "teacher": {
+      "sv": "Gör så här: öppna För lärare, välj Starta som lektion och välj Vem släpps in? under Samtidigt i världen. Visa turen med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Fem steg gäller flykt (2, 3, 4, 6 och 7) och två gäller invandring för arbete eller bosättning (1 och 5). Turen gör inget anspråk på att täcka migrationens historia: Sveriges egna regler, fartyget St. Louis 1939 och Dayton 1995 finns som händelser på globen men inte som steg. Steg 2 handlar om judiska flyktingar före Förintelsen och steg 7 om en fråga som fortfarande är politiskt omstridd; förbered klassen och håll er till vad källorna säger. Stanna vid frågan i de steg som har en och låt eleverna prata i par. Om tiden är knapp: välj tre steg (till exempel 2, 4 och 7) och gör Källdetektiven som hemuppgift. Svarsriktning (en riktlinje, inte facit): Évian: de flesta länder angav skäl att inte ta emot fler. Gästarbetare: arbete på ett avtal, inte skydd mot förföljelse. Källdetektiven: Évian: USHMM nämner bara Dominikanska republiken som erbjöd sig, Wikipedia också Costa Rica. 2015: 156 000 på ett ställe och över 160 000 på ett annat i samma artikel. Tid: 5 minuter start, 20 minuter tur och 5 minuter exit ticket.",
+      "en": "How to run it: open For teachers, choose Start as a lesson and choose Who is let in? under At the same time in the world. Show the tour with the Presentation mode button or let pupils go through it in pairs. Five steps concern flight (2, 3, 4, 6 and 7) and two concern immigration for work or settlement (1 and 5). The tour makes no claim to cover the history of migration: Sweden’s own rules, the ship St. Louis in 1939 and Dayton in 1995 exist as events on the globe but not as steps. Step 2 is about Jewish refugees before the Holocaust and step 7 about a question that is still politically contested; prepare the class and stick to what the sources say. Pause at the question in the steps that have one and let pupils talk in pairs. If time is short: pick three steps (for example 2, 4 and 7) and set the Source detective as homework. Direction for answers (a guideline, not an answer key): Évian: most countries gave reasons for not taking in more. Guest workers: work under an agreement, not protection from persecution. Source detective: Évian: the USHMM names only the Dominican Republic as making an offer, Wikipedia also Costa Rica. 2015: 156,000 in one place and more than 160,000 in another in the same article. Time: 5 minutes start, 20 minutes tour and 5 minutes exit ticket.",
+      "de": "So geht es: Öffnen Sie Für Lehrkräfte, wählen Sie Als Lektion starten und unter Gleichzeitig in der Welt Wer wird aufgenommen?. Zeigen Sie die Tour mit der Schaltfläche Präsentationsmodus oder lassen Sie die Klasse sie zu zweit durchgehen. Fünf Schritte betreffen Flucht (2, 3, 4, 6 und 7) und zwei die Einwanderung zur Arbeit oder Ansiedlung (1 und 5). Die Tour erhebt keinen Anspruch, die Geschichte der Migration abzudecken: Schwedens eigene Regeln, das Schiff St. Louis 1939 und Dayton 1995 sind als Ereignisse auf dem Globus vorhanden, aber nicht als Schritte. Schritt 2 handelt von jüdischen Flüchtlingen vor dem Holocaust und Schritt 7 von einer Frage, die politisch noch umstritten ist; bereiten Sie die Klasse vor und halten Sie sich an das, was die Quellen sagen. Halten Sie bei der Frage in den Schritten an, die eine haben, und lassen Sie die Klasse in Paaren sprechen. Wenn die Zeit knapp ist: Wählen Sie drei Schritte (zum Beispiel 2, 4 und 7) und geben Sie den Quellendetektiv als Hausaufgabe. Antwortrichtung (eine Orientierung, kein Lösungsschlüssel): Évian: Die meisten Länder nannten Gründe, keine weiteren aufzunehmen. Gastarbeiter: Arbeit aufgrund eines Abkommens, kein Schutz vor Verfolgung. Quellendetektiv: Évian: Das USHMM nennt nur die Dominikanische Republik als Land mit einem Angebot, Wikipedia auch Costa Rica. 2015: 156 000 an einer Stelle und über 160 000 an einer anderen im selben Artikel. Zeit: 5 Minuten Einstieg, 20 Minuten Tour und 5 Minuten Exit Ticket.",
+      "es": "Así se hace: abra Para docentes, elija Iniciar como lección y, en A la vez en el mundo, elija ¿Quién entra?. Muestre el recorrido con el botón Modo presentación o deje que el alumnado lo recorra en parejas. Cinco pasos tratan de la huida (2, 3, 4, 6 y 7) y dos de la inmigración por trabajo o asentamiento (1 y 5). El recorrido no pretende abarcar la historia de la migración: las propias normas de Suecia, el barco St. Louis de 1939 y Dayton 1995 existen como hechos en el globo, pero no como pasos. El paso 2 trata de refugiados judíos antes del Holocausto y el paso 7 de una cuestión que sigue siendo políticamente controvertida; prepare a la clase y ciñase a lo que dicen las fuentes. Deténgase en la pregunta de los pasos que la tienen y deje que hablen en parejas. Si falta tiempo: elija tres pasos (por ejemplo 2, 4 y 7) y encargue el Detective de fuentes como tarea. Orientación para las respuestas (una pauta, no una solución): Évian: la mayoría de los países dieron razones para no acoger a más. Trabajadores invitados: trabajo según un acuerdo, no protección frente a la persecución. Detective de fuentes: Évian: el USHMM nombra solo a la República Dominicana como oferente, Wikipedia también a Costa Rica. 2015: 156 000 en un lugar y más de 160 000 en otro del mismo artículo. Tiempo: 5 minutos de inicio, 20 minutos de recorrido y 5 minutos de ticket de salida.",
+      "fr": "Marche à suivre : ouvrez Pour les enseignants, choisissez Démarrer comme leçon et, sous Au même moment dans le monde, choisissez Qui est accueilli ?. Présentez la visite avec le bouton Mode présentation ou laissez les élèves la parcourir à deux. Cinq étapes concernent l’exil (2, 3, 4, 6 et 7) et deux l’immigration pour le travail ou l’installation (1 et 5). La visite ne prétend pas couvrir l’histoire des migrations : les règles propres de la Suède, le navire St. Louis en 1939 et Dayton en 1995 existent comme événements sur le globe, mais pas comme étapes. L’étape 2 traite de réfugiés juifs avant la Shoah et l’étape 7 d’une question encore disputée politiquement ; préparez la classe et tenez-vous à ce que disent les sources. Arrêtez-vous sur la question des étapes qui en ont une et laissez les élèves en parler à deux. Si le temps manque : choisissez trois étapes (par exemple 2, 4 et 7) et donnez le Détective des sources en devoir. Pistes de réponse (une indication, pas un corrigé) : Évian : la plupart des pays avancèrent des raisons de ne pas en accueillir davantage. Travailleurs invités : du travail selon un accord, pas une protection contre la persécution. Détective des sources : Évian : l’USHMM ne nomme que la République dominicaine comme ayant fait une offre, Wikipédia aussi le Costa Rica. 2015 : 156 000 à un endroit et plus de 160 000 à un autre du même article. Durée : 5 minutes d’introduction, 20 minutes de visite et 5 minutes de ticket de sortie."
+    },
+    "exitTicket": {
+      "sv": "Välj en av turens sju händelser. Skriv först: vem släpptes in eller stängdes ute, och vem bestämde det? Skriv sedan om tiden räcker: vad säger källorna säkert, och vad är osäkert eller anges olika (se noten i Évian eller Många söker asyl 2015)?",
+      "en": "Choose one of the tour’s seven events. First write: who was let in or shut out, and who decided it? Then, if time allows: what do the sources say for certain, and what is uncertain or given differently (see the note in Évian or Many seek asylum in 2015)?",
+      "de": "Wählen Sie eines der sieben Ereignisse der Tour. Schreiben Sie zuerst: Wer wurde aufgenommen oder ausgeschlossen, und wer entschied das? Schreiben Sie dann, wenn die Zeit reicht: Was sagen die Quellen sicher, und was ist unsicher oder wird unterschiedlich angegeben (siehe Notiz bei Évian oder Viele suchen Asyl 2015)?",
+      "es": "Elija uno de los siete hechos del recorrido. Escriba primero: ¿a quién se acogió o se dejó fuera y quién lo decidió? Después, si da tiempo: ¿qué dicen las fuentes con certeza y qué es incierto o se indica de forma distinta (véase la nota de Évian o de Muchos piden asilo en 2015)?",
+      "fr": "Choisissez l’un des sept événements de la visite. Écrivez d’abord : qui fut accueilli ou écarté, et qui en décida ? Puis, si le temps le permet : que disent les sources avec certitude, et qu’est-ce qui est incertain ou indiqué différemment (voir la note d’Évian ou de Beaucoup demandent l’asile en 2015) ?"
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "Flyktingkonventionen",
+          "en": "The Refugee Convention",
+          "de": "Die Flüchtlingskonvention",
+          "es": "La Convención sobre los Refugiados",
+          "fr": "La convention sur les réfugiés"
+        },
+        "text": {
+          "sv": "FN:s konvention från 1951 som enligt Wikipedia slår fast vem som är flykting och vilka rättigheter en flykting har (steg 3).",
+          "en": "The UN convention from 1951 which, according to Wikipedia, sets out who is a refugee and what rights a refugee has (step 3).",
+          "de": "Die UN-Konvention von 1951, die laut Wikipedia festlegt, wer Flüchtling ist und welche Rechte ein Flüchtling hat (Schritt 3).",
+          "es": "La convención de la ONU de 1951 que, según Wikipedia, establece quién es refugiado y qué derechos tiene (paso 3).",
+          "fr": "La convention de l’ONU de 1951 qui, selon Wikipédia, établit qui est réfugié et quels droits un réfugié a (étape 3)."
+        },
+        "sources": [
+          "wp-en-refugee-convention",
+          "wp-sv-flyktingkonventionen"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Gästarbetare",
+          "en": "Guest worker",
+          "de": "Gastarbeiter",
+          "es": "Trabajador invitado",
+          "fr": "Travailleur invité"
+        },
+        "text": {
+          "sv": "Arbetare som rekryterades från ett annat land genom ett avtal, till exempel de turkiska gästarbetarna i Västtyskland efter 1961 (steg 5).",
+          "en": "A worker recruited from another country through an agreement, for example the Turkish guest workers in West Germany after 1961 (step 5).",
+          "de": "Ein Arbeiter, der aus einem anderen Land durch ein Abkommen angeworben wurde, zum Beispiel die türkischen Gastarbeiter in Westdeutschland nach 1961 (Schritt 5).",
+          "es": "Un trabajador reclutado en otro país mediante un acuerdo, por ejemplo los trabajadores invitados turcos en la Alemania Occidental después de 1961 (paso 5).",
+          "fr": "Un travailleur recruté dans un autre pays par un accord, par exemple les travailleurs invités turcs en Allemagne de l’Ouest après 1961 (étape 5)."
+        },
+        "sources": [
+          "dewp-anwerbeabkommen-tuerkei",
+          "wp-gastarbeiter"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Kvot",
+          "en": "Quota",
+          "de": "Quote",
+          "es": "Cuota",
+          "fr": "Quota"
+        },
+        "text": {
+          "sv": "Ett högsta antal. I turen: USA:s kvoter efter nationalitet 1924 och Sveriges kvot för ungerska flyktingar, som höjdes flera gånger (steg 1 och 4).",
+          "en": "A maximum number. In the tour: the US quotas by nationality in 1924 and Sweden’s quota for Hungarian refugees, which was raised several times (steps 1 and 4).",
+          "de": "Eine Höchstzahl. In der Tour: die US-Quoten nach Nationalität 1924 und Schwedens Quote für ungarische Flüchtlinge, die mehrmals erhöht wurde (Schritte 1 und 4).",
+          "es": "Un número máximo. En el recorrido: las cuotas de EE. UU. por nacionalidad de 1924 y la cuota de Suecia para refugiados húngaros, que se elevó varias veces (pasos 1 y 4).",
+          "fr": "Un nombre maximal. Dans la visite : les quotas américains par nationalité de 1924 et le quota de la Suède pour les réfugiés hongrois, relevé à plusieurs reprises (étapes 1 et 4)."
+        },
+        "sources": [
+          "statutes-immigration-act-1924",
+          "fmreview-cellini-ungern-1956"
+        ]
+      }
+    ],
+    "sourceDetective": [
+      {
+        "event": "evian-konferensen-1938",
+        "questions": [
+          {
+            "sv": "Noten säger att två källor skiljer sig åt om vilka länder som erbjöd sig. Vilka källor, och vilka länder nämner de?",
+            "en": "The note says two sources differ on which countries made an offer. Which sources, and which countries do they name?",
+            "de": "Die Notiz sagt, dass zwei Quellen sich darin unterscheiden, welche Länder etwas anboten. Welche Quellen, und welche Länder nennen sie?",
+            "es": "La nota dice que dos fuentes difieren sobre qué países hicieron una oferta. ¿Qué fuentes y qué países nombran?",
+            "fr": "La note dit que deux sources diffèrent sur les pays qui firent une offre. Quelles sources, et quels pays nomment-elles ?"
+          }
+        ]
+      },
+      {
+        "event": "flyktingkrisen-2015-sverige",
+        "questions": [
+          {
+            "sv": "Vilka två siffror för hur många Sverige tog emot står i noten, och vilken av dem är ett golv och inte ett tak?",
+            "en": "Which two figures for how many Sweden took in are in the note, and which of them is a floor and not a ceiling?",
+            "de": "Welche zwei Zahlen dafür, wie viele Schweden aufnahm, stehen in der Notiz, und welche davon ist eine Untergrenze und keine Obergrenze?",
+            "es": "¿Qué dos cifras sobre cuántas personas acogió Suecia figuran en la nota y cuál de ellas es un suelo y no un techo?",
+            "fr": "Quels deux chiffres sur le nombre de personnes accueillies par la Suède figurent dans la note, et lequel est un plancher et non un plafond ?"
+          }
+        ]
+      }
+    ],
+    "lock": {
+      "years": [
+        1924,
+        2015
+      ],
+      "layers": [
+        "events"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "usa-1924",
+      "at": 1924,
+      "camera": {
+        "lat": 38.9,
+        "lon": -77.0,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "USA 1924: invandring efter nationalitet och kvoter",
+        "en": "USA 1924: immigration by nationality and quotas",
+        "de": "USA 1924: Einwanderung nach Nationalität und Quoten",
+        "es": "EE. UU. 1924: inmigración por nacionalidad y cuotas",
+        "fr": "États-Unis 1924 : immigration par nationalité et quotas"
+      },
+      "chapter": {
+        "sv": "Dörrar som stängs",
+        "en": "Doors that close",
+        "de": "Türen, die sich schließen",
+        "es": "Puertas que se cierran",
+        "fr": "Des portes qui se ferment"
+      },
+      "text": {
+        "sv": "Den 26 maj 1924 antogs Immigration Act of 1924 i USA. Lagen gav invandringsvisum till två procent av antalet personer av varje nationalitet som bodde i USA enligt folkräkningen 1890, och stängde helt ute invandrare från Asien. Det gynnade länder i Väst- och Nordeuropa som redan var väl företrädda 1890.",
+        "en": "On 26 May 1924 the Immigration Act of 1924 was passed in the USA. The law gave immigration visas to two percent of the number of people of each nationality living in the USA according to the 1890 census, and completely excluded immigrants from Asia. This favoured countries in western and northern Europe that were already well represented in 1890.",
+        "de": "Am 26. Mai 1924 wurde in den USA der Immigration Act von 1924 verabschiedet. Das Gesetz gab Einwanderungsvisa an zwei Prozent der Zahl der Menschen jeder Nationalität, die laut der Volkszählung von 1890 in den USA lebten, und schloss Einwanderer aus Asien ganz aus. Das begünstigte Länder in West- und Nordeuropa, die 1890 schon gut vertreten waren.",
+        "es": "El 26 de mayo de 1924 se aprobó en Estados Unidos la Ley de Inmigración de 1924. La ley daba visados de inmigración al dos por ciento del número de personas de cada nacionalidad que vivían en el país según el censo de 1890, y excluía por completo a los inmigrantes de Asia. Favorecía a los países de Europa occidental y septentrional, ya bien representados en 1890.",
+        "fr": "Le 26 mai 1924, la loi sur l’immigration de 1924 fut adoptée aux États-Unis. Elle accordait des visas d’immigration à deux pour cent du nombre de personnes de chaque nationalité vivant dans le pays selon le recensement de 1890, et excluait totalement les immigrants d’Asie. Cela favorisait les pays d’Europe occidentale et septentrionale, déjà bien représentés en 1890."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "usa-invandringslagen-1924",
+      "sources": [
+        "statutes-immigration-act-1924",
+        "history-state-gov-immigration-act-1924"
+      ]
+    },
+    {
+      "id": "evian-1938",
+      "at": 1938,
+      "camera": {
+        "lat": 46.4,
+        "lon": 6.6,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "Évian 1938: många länder, få erbjudanden",
+        "en": "Évian 1938: many countries, few offers",
+        "de": "Évian 1938: viele Länder, wenige Angebote",
+        "es": "Évian 1938: muchos países, pocas ofertas",
+        "fr": "Évian 1938 : beaucoup de pays, peu d’offres"
+      },
+      "chapter": {
+        "sv": "Dörrar som stängs",
+        "en": "Doors that close",
+        "de": "Türen, die sich schließen",
+        "es": "Puertas que se cierran",
+        "fr": "Des portes qui se ferment"
+      },
+      "question": {
+        "sv": "Vad sa de flesta länderna om att ta emot fler?",
+        "en": "What did most countries say about taking in more?",
+        "de": "Was sagten die meisten Länder zur Aufnahme weiterer Flüchtlinge?",
+        "es": "¿Qué dijeron la mayoría de los países sobre acoger a más?",
+        "fr": "Que dirent la plupart des pays au sujet de l’accueil de davantage de réfugiés ?"
+      },
+      "text": {
+        "sv": "Den 6–15 juli 1938 möttes delegater från 32 länder i Évian om judiska flyktingar från Tyskland och Österrike. De flesta länder, bland dem USA och Storbritannien, angav skäl att inte ta emot fler. Enligt USHMM erbjöd sig bara Dominikanska republiken. En flyktingkommitté bildades.",
+        "en": "On 6–15 July 1938 delegates from 32 countries met in Évian to discuss Jewish refugees from Germany and Austria. Most countries, among them the USA and Britain, gave reasons for not taking in more. According to the USHMM, only the Dominican Republic made an offer. A refugee committee was set up.",
+        "de": "Vom 6. bis 15. Juli 1938 trafen sich in Évian Delegierte aus 32 Ländern, um über jüdische Flüchtlinge aus Deutschland und Österreich zu beraten. Die meisten Länder, darunter die USA und Großbritannien, nannten Gründe, keine weiteren aufzunehmen. Laut USHMM bot nur die Dominikanische Republik etwas an. Ein Flüchtlingskomitee wurde gebildet.",
+        "es": "Del 6 al 15 de julio de 1938 se reunieron en Évian delegados de 32 países para tratar a los refugiados judíos de Alemania y Austria. La mayoría de los países, entre ellos Estados Unidos y el Reino Unido, dieron razones para no acoger a más. Según el USHMM, solo la República Dominicana hizo una oferta. Se creó un comité de refugiados.",
+        "fr": "Du 6 au 15 juillet 1938, des délégués de 32 pays se réunirent à Évian au sujet des réfugiés juifs d’Allemagne et d’Autriche. La plupart des pays, dont les États-Unis et le Royaume-Uni, avancèrent des raisons de ne pas en accueillir davantage. Selon l’USHMM, seule la République dominicaine fit une offre. Un comité pour les réfugiés fut créé."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "evian-konferensen-1938",
+      "sources": [
+        "ushmm-evian-conference",
+        "wp-evian-conference"
+      ]
+    },
+    {
+      "id": "flyktingkonvention-1951",
+      "at": 1951,
+      "camera": {
+        "lat": 46.2,
+        "lon": 6.15,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "Genève 1951: en gemensam regel för vem som är flykting",
+        "en": "Geneva 1951: a common rule on who is a refugee",
+        "de": "Genf 1951: eine gemeinsame Regel, wer Flüchtling ist",
+        "es": "Ginebra 1951: una regla común sobre quién es refugiado",
+        "fr": "Genève 1951 : une règle commune sur qui est réfugié"
+      },
+      "chapter": {
+        "sv": "Gemensamma regler",
+        "en": "Common rules",
+        "de": "Gemeinsame Regeln",
+        "es": "Reglas comunes",
+        "fr": "Des règles communes"
+      },
+      "question": {
+        "sv": "För vilka gällde konventionen främst från början?",
+        "en": "For whom did the convention mainly apply at first?",
+        "de": "Für wen galt die Konvention anfangs vor allem?",
+        "es": "¿Para quiénes valía principalmente la convención al principio?",
+        "fr": "Pour qui la convention valait-elle surtout au début ?"
+      },
+      "text": {
+        "sv": "Den 28 juli 1951 undertecknades FN:s flyktingkonvention i Genève. Den slår fast vem som är flykting och vilka rättigheter en flykting har. Från början gällde den främst dem som blivit flyktingar av andra världskrigets händelser i Europa. Konventionen trädde i kraft den 22 april 1954.",
+        "en": "On 28 July 1951 the UN Refugee Convention was signed in Geneva. It sets out who is a refugee and what rights a refugee has. At first it applied mainly to those who had become refugees because of the events of the Second World War in Europe. The convention entered into force on 22 April 1954.",
+        "de": "Am 28. Juli 1951 wurde in Genf die UN-Flüchtlingskonvention unterzeichnet. Sie legt fest, wer Flüchtling ist und welche Rechte ein Flüchtling hat. Anfangs galt sie vor allem für diejenigen, die durch die Ereignisse des Zweiten Weltkriegs in Europa zu Flüchtlingen geworden waren. Die Konvention trat am 22. April 1954 in Kraft.",
+        "es": "El 28 de julio de 1951 se firmó en Ginebra la Convención de la ONU sobre los Refugiados. Establece quién es refugiado y qué derechos tiene. Al principio se aplicaba sobre todo a quienes se habían convertido en refugiados por los hechos de la Segunda Guerra Mundial en Europa. La convención entró en vigor el 22 de abril de 1954.",
+        "fr": "Le 28 juillet 1951, la convention de l’ONU relative au statut des réfugiés fut signée à Genève. Elle établit qui est réfugié et quels droits un réfugié a. À l’origine, elle visait surtout ceux devenus réfugiés à cause des événements de la Seconde Guerre mondiale en Europe. La convention entra en vigueur le 22 avril 1954."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "flyktingkonventionen-1951",
+      "sources": [
+        "wp-en-refugee-convention",
+        "wp-sv-flyktingkonventionen"
+      ]
+    },
+    {
+      "id": "ungern-sverige-1956",
+      "at": 1956,
+      "camera": {
+        "lat": 50.0,
+        "lon": 14.0,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Sverige 1956: ungerska flyktingar tas emot",
+        "en": "Sweden 1956: Hungarian refugees are taken in",
+        "de": "Schweden 1956: ungarische Flüchtlinge werden aufgenommen",
+        "es": "Suecia 1956: se acoge a refugiados húngaros",
+        "fr": "Suède 1956 : des réfugiés hongrois sont accueillis"
+      },
+      "chapter": {
+        "sv": "Ett land säger ja",
+        "en": "A country says yes",
+        "de": "Ein Land sagt ja",
+        "es": "Un país dice sí",
+        "fr": "Un pays dit oui"
+      },
+      "text": {
+        "sv": "Efter Ungernrevolten beslutade Sveriges biståndsminister senast den 6 november 1956 att ta emot ungerska flyktingar. Den 12 november reste 73 barn och 30 mödrar med tåg från Wien till Malmö. Kvoten höjdes flera gånger, och vid slutet av 1958 hade över 7 300 ungrare tagits emot i Sverige.",
+        "en": "After the Hungarian Revolution, Sweden’s minister for aid and immigration decided by 6 November 1956 at the latest to take in Hungarian refugees. On 12 November 73 children and 30 mothers travelled by train from Vienna to Malmö. The quota was raised several times, and by the end of 1958 more than 7,300 Hungarians had been taken in by Sweden.",
+        "de": "Nach dem Ungarischen Volksaufstand beschloss Schwedens Ministerin für Hilfe und Einwanderung spätestens am 6. November 1956, ungarische Flüchtlinge aufzunehmen. Am 12. November fuhren 73 Kinder und 30 Mütter mit dem Zug von Wien nach Malmö. Die Quote wurde mehrmals erhöht, und bis Ende 1958 hatte Schweden über 7 300 Ungarn aufgenommen.",
+        "es": "Tras la Revolución húngara, la ministra sueca de ayuda e inmigración decidió a más tardar el 6 de noviembre de 1956 acoger a refugiados húngaros. El 12 de noviembre viajaron en tren de Viena a Malmö 73 niños y 30 madres. La cuota se elevó varias veces y a finales de 1958 Suecia había acogido a más de 7 300 húngaros.",
+        "fr": "Après la révolution hongroise, la ministre suédoise de l’aide et de l’immigration décida au plus tard le 6 novembre 1956 d’accueillir des réfugiés hongrois. Le 12 novembre, 73 enfants et 30 mères voyagèrent en train de Vienne à Malmö. Le quota fut relevé à plusieurs reprises et, à la fin de 1958, la Suède avait accueilli plus de 7 300 Hongrois."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "sverige-tar-emot-ungerska-flyktingar-1956",
+      "sources": [
+        "fmreview-cellini-ungern-1956"
+      ]
+    },
+    {
+      "id": "turkiet-1961",
+      "at": 1961,
+      "camera": {
+        "lat": 50.7,
+        "lon": 7.15,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "Västtyskland 1961: arbetskraft rekryteras",
+        "en": "West Germany 1961: workers are recruited",
+        "de": "Westdeutschland 1961: Arbeitskräfte werden angeworben",
+        "es": "Alemania Occidental 1961: se recluta mano de obra",
+        "fr": "Allemagne de l’Ouest 1961 : on recrute de la main-d’œuvre"
+      },
+      "chapter": {
+        "sv": "Arbete, inte flykt",
+        "en": "Work, not flight",
+        "de": "Arbeit, nicht Flucht",
+        "es": "Trabajo, no huida",
+        "fr": "Du travail, pas la fuite"
+      },
+      "question": {
+        "sv": "Vad skiljer att söka arbete från att söka skydd?",
+        "en": "What is the difference between seeking work and seeking protection?",
+        "de": "Was unterscheidet die Suche nach Arbeit von der Suche nach Schutz?",
+        "es": "¿Qué diferencia hay entre buscar trabajo y buscar protección?",
+        "fr": "Quelle différence y a-t-il entre chercher du travail et chercher une protection ?"
+      },
+      "text": {
+        "sv": "Den 30 oktober 1961 skrev Västtyskland och Turkiet under ett avtal om att rekrytera arbetskraft. Fram till rekryteringsstoppet 1973 kom 867 000 turkiska gästarbetare, och omkring 500 000 återvände. Liknande avtal slöts bland annat med Italien 1955, Grekland och Spanien 1960 och Jugoslavien 1968.",
+        "en": "On 30 October 1961 West Germany and Turkey signed an agreement to recruit workers. Until the recruitment stop in 1973, 867,000 Turkish guest workers came, and about 500,000 returned. Similar agreements were made with, among others, Italy in 1955, Greece and Spain in 1960 and Yugoslavia in 1968.",
+        "de": "Am 30. Oktober 1961 unterzeichneten Westdeutschland und die Türkei ein Abkommen zur Anwerbung von Arbeitskräften. Bis zum Anwerbestopp 1973 kamen 867 000 türkische Gastarbeiter, und etwa 500 000 kehrten zurück. Ähnliche Abkommen wurden unter anderem mit Italien 1955, Griechenland und Spanien 1960 und Jugoslawien 1968 geschlossen.",
+        "es": "El 30 de octubre de 1961 la Alemania Occidental y Turquía firmaron un acuerdo para reclutar mano de obra. Hasta la suspensión del reclutamiento en 1973 llegaron 867 000 trabajadores invitados turcos y unos 500 000 regresaron. Se firmaron acuerdos similares, entre otros, con Italia en 1955, Grecia y España en 1960 y Yugoslavia en 1968.",
+        "fr": "Le 30 octobre 1961, l’Allemagne de l’Ouest et la Turquie signèrent un accord de recrutement de main-d’œuvre. Jusqu’à l’arrêt du recrutement en 1973, 867 000 travailleurs invités turcs vinrent, et environ 500 000 rentrèrent. Des accords semblables furent conclus notamment avec l’Italie en 1955, la Grèce et l’Espagne en 1960 et la Yougoslavie en 1968."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "rekryteringsavtalet-med-turkiet",
+      "sources": [
+        "dewp-anwerbeabkommen-tuerkei",
+        "wp-gastarbeiter"
+      ]
+    },
+    {
+      "id": "genve-1979",
+      "at": 1979,
+      "camera": {
+        "lat": 46.2,
+        "lon": 6.15,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Genève 1979: världen möts om flyktingar från Indokina",
+        "en": "Geneva 1979: the world meets about refugees from Indochina",
+        "de": "Genf 1979: Die Welt trifft sich wegen der Flüchtlinge aus Indochina",
+        "es": "Ginebra 1979: el mundo se reúne por los refugiados de Indochina",
+        "fr": "Genève 1979 : le monde se réunit au sujet des réfugiés d’Indochine"
+      },
+      "chapter": {
+        "sv": "Världen delar ansvar",
+        "en": "The world shares responsibility",
+        "de": "Die Welt teilt die Verantwortung",
+        "es": "El mundo comparte la responsabilidad",
+        "fr": "Le monde partage la responsabilité"
+      },
+      "text": {
+        "sv": "Den 20–21 juli 1979 samlades företrädare för 65 länder i Genève på inbjudan av FN:s generalsekreterare för att diskutera flyktingarna i Sydostasien. Enligt Storbritanniens regering steg erbjudandena om platser för permanent bosättning från 125 000 till 260 000, och nya löften på 190 miljoner US-dollar gavs till FN:s flyktingkommissariat.",
+        "en": "On 20–21 July 1979 representatives of 65 countries met in Geneva, at the invitation of the UN Secretary-General, to discuss the refugees in South-East Asia. According to the British government, offers of places for permanent resettlement rose from 125,000 to 260,000, and new pledges of 190 million US dollars were made to the UN refugee agency.",
+        "de": "Am 20. und 21. Juli 1979 trafen sich in Genf auf Einladung des UN-Generalsekretärs Vertreter von 65 Ländern, um über die Flüchtlinge in Südostasien zu beraten. Laut der britischen Regierung stiegen die Angebote an Plätzen für eine dauerhafte Ansiedlung von 125 000 auf 260 000, und dem UN-Flüchtlingshochkommissariat wurden neue Zusagen über 190 Millionen US-Dollar gemacht.",
+        "es": "El 20 y 21 de julio de 1979 se reunieron en Ginebra, por invitación del secretario general de la ONU, representantes de 65 países para tratar a los refugiados del Sudeste Asiático. Según el gobierno británico, las ofertas de plazas de reasentamiento permanente subieron de 125 000 a 260 000, y se hicieron nuevas promesas de 190 millones de dólares para el Alto Comisionado de la ONU para los Refugiados.",
+        "fr": "Les 20 et 21 juillet 1979, des représentants de 65 pays se réunirent à Genève, sur invitation du secrétaire général de l’ONU, pour discuter des réfugiés d’Asie du Sud-Est. Selon le gouvernement britannique, les offres de places d’installation permanente passèrent de 125 000 à 260 000, et de nouvelles promesses de 190 millions de dollars furent faites au Haut-Commissariat de l’ONU pour les réfugiés."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "genevekonferensen-om-indokinas-flyktingar-1979",
+      "sources": [
+        "hansard-1979-genevekonferensen"
+      ]
+    },
+    {
+      "id": "sverige-2015",
+      "at": 2015,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.07,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Europa 2015: många söker asyl, Sverige tar emot mest",
+        "en": "Europe 2015: many seek asylum, Sweden takes in many",
+        "de": "Europa 2015: Viele suchen Asyl, Schweden nimmt viele auf",
+        "es": "Europa 2015: muchos piden asilo, Suecia acoge a muchos",
+        "fr": "Europe 2015 : beaucoup demandent l’asile, la Suède en accueille beaucoup"
+      },
+      "chapter": {
+        "sv": "Många söker skydd",
+        "en": "Many seek protection",
+        "de": "Viele suchen Schutz",
+        "es": "Muchos buscan protección",
+        "fr": "Beaucoup cherchent protection"
+      },
+      "question": {
+        "sv": "Varför anger texten ett spann för Sveriges siffra?",
+        "en": "Why does the text give a range for Sweden’s figure?",
+        "de": "Warum nennt der Text für Schwedens Zahl eine Spanne?",
+        "es": "¿Por qué el texto da un intervalo para la cifra de Suecia?",
+        "fr": "Pourquoi le texte donne-t-il une fourchette pour le chiffre de la Suède ?"
+      },
+      "text": {
+        "sv": "År 2015 sökte uppskattningsvis 1,3 miljoner människor asyl i Europa, de flesta från Syrien. Sverige tog emot omkring 156 000 till över 160 000, mer än hälften i oktober och november. I november återinfördes gränskontroller mot Danmark.",
+        "en": "In 2015 an estimated 1.3 million people sought asylum in Europe, most of them from Syria. Sweden took in about 156,000 to more than 160,000, more than half of them in October and November. In November border controls against Denmark were reintroduced.",
+        "de": "Im Jahr 2015 suchten schätzungsweise 1,3 Millionen Menschen in Europa Asyl, die meisten aus Syrien. Schweden nahm etwa 156 000 bis über 160 000 auf, mehr als die Hälfte im Oktober und November. Im November wurden Grenzkontrollen gegenüber Dänemark wieder eingeführt.",
+        "es": "En 2015 aproximadamente 1,3 millones de personas pidieron asilo en Europa, la mayoría de Siria. Suecia acogió a unas 156 000 y más de 160 000, más de la mitad en octubre y noviembre. En noviembre se restablecieron los controles fronterizos con Dinamarca.",
+        "fr": "En 2015, environ 1,3 million de personnes demandèrent l’asile en Europe, la plupart venant de Syrie. La Suède en accueillit environ 156 000 à plus de 160 000, plus de la moitié en octobre et novembre. En novembre, les contrôles aux frontières avec le Danemark furent rétablis."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "flyktingkrisen-2015-sverige",
+      "sources": [
+        "wp-2015-european-migrant-crisis"
+      ]
+    }
+  ]
+}

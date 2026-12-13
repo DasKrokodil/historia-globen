@@ -105,9 +105,9 @@ Commit-texterna för innehållsrundan "Skolan åk 7–9" (#2392, bland annat "fe
 
 | # | Punkten med egna ord | Händelser | Turer, lektioner, uppdrag, quiz | Bedömning |
 |---|---|---|---|---|
-| 7–9 C1 | Sveriges demokratisering och välfärdssamhälle, partier, folkrörelser, rösträtt, ändrad syn på kön och jämställdhet | `allman-rostratt-for-man-1911`, `kvinnor-rostar-1921`, `saltsjobadsavtalet`; nordiska jämförelser (`kvinnlig-rostratt-norge-1913`). Inget hittat om folkrörelser, nykterhet, frikyrkor, välfärd eller jämställdhet (sökt på "folkrörelse", "nykterhet", "frikyrk", "välfärd") | Inget | **Delvis** |
+| 7–9 C1 | Sveriges demokratisering och välfärdssamhälle, partier, folkrörelser, rösträtt, ändrad syn på kön och jämställdhet | `allman-rostratt-for-man-1911`, `kvinnor-rostar-1921`, `saltsjobadsavtalet`; nordiska jämförelser (`kvinnlig-rostratt-norge-1913`). Sedan 2026-12-13 (#3554) även `allman-rostratt-for-man-1911`, `folkpensionen-1913`, `parlamentarismens-genombrott-1917`, `attatimmarsdagen-blir-lag-1919`, `semesterlagen-1938`, `allmant-barnbidrag-1948`, `foraldraforsakringen-infors-1974`. Inget hittat om folkrörelser, nykterhet eller frikyrkor (sökt på "folkrörelse", "nykterhet", "frikyrk") | Lektionen `valfard-och-demokrati` (åk 7–9, 7 steg, 1911–1974, 30 min) med källdetektiv; uppdraget `samtidighetsjakten-1917`; fem quizfrågor med `minGap` (2026-12-13, #3554) | **Delvis** (en tur; partier och folkrörelser saknas) |
 | 7–9 C2 | Kalla kriget och nya maktförhållanden efter det | `koreakriget`, `vietnamkriget`, `kubakrisen`, `berlinmuren-byggs`, `berlinmurens-fall`, `sovjetunionens-upplosning`, `sydafrikas-forsta-fria-val`, `attackerna-11-september-2001`, `euron-infors`, `sverige-gar-med-i-eu` | Lektionen `kalla-kriget` (åk 7–9, 7 steg, 1948–1989, 30 min; Berlin, Nato, Korea, Warszawapakten, Kuba) med källdetektiv; uppdraget `samtidighetsjakten-1962` (2026-12-13, #3541). Inget om efterkrigstiden efter 1989 | **Delvis** (en tur; Vietnam, avkolonisering och Sovjets upplösning bara som händelser) |
-| 7–9 C3 | Långa linjer i levnadsvillkor, migration och makt | Närmast: `spanska-sjukan`. Inget hittat om migration eller flykt 1900–nutid (sökt på "migration", "flykting", "invandr") | Inget | **Lucka** |
+| 7–9 C3 | Långa linjer i levnadsvillkor, migration och makt | Migration och flykt: `usa-invandringslagen-1924`, `evian-konferensen-1938`, `flyktingkonventionen-1951`, `sverige-tar-emot-ungerska-flyktingar-1956`, `rekryteringsavtalet-med-turkiet`, `genevekonferensen-om-indokinas-flyktingar-1979`, `flyktingkrisen-2015-sverige`. Levnadsvillkor: närmast `spanska-sjukan` | Lektionen `flykt-och-migration` (åk 7–9, 7 steg, 1924–2015, 30 min) med källdetektiv; uppdraget `samtidighetsjakten-1956`; fem quizfrågor med `minGap` (2026-12-13, #3555) | **Delvis** (migration och flykt täcks av en tur; levnadsvillkor och makt saknas) |
 | 7–9 C4 | Tolka och granska källor från perioden | – | Som A5 | **Delvis** (källkritiska turer finns men gäller äldre perioder; ingen tur eller lektion använder källor från 1900-talet utöver andra världskriget) |
 | 7–9 C5 | Analysera historiebruk i perioden (kritik mot samtiden, föreställningar om framtiden) | – | Inget | **Lucka** |
 
@@ -159,15 +159,15 @@ Den som träffar globen mest är nivå 1b (och 1a1/1a2). Det centrala innehålle
 
 ## Sammanfattning
 
-Av 30 punkter: **5 täcks** (4–6 A1; 7–9 A1, A5, B2, B3), **14 delvis** (4–6: A2, A4, A5, B1, B2, C1, C2, C3; 7–9: A2, A4, B1, C1, C2, C4) och **11 är luckor** (4–6: A3, B3, B4, B5, C4, C5; 7–9: A3, A6, B4, C3, C5). Räkna om om en rad ändras.
+Av 30 punkter: **5 täcks** (4–6 A1; 7–9 A1, A5, B2, B3), **15 delvis** (4–6: A2, A4, A5, B1, B2, C1, C2, C3; 7–9: A2, A4, B1, C1, C2, C3, C4) och **10 är luckor** (4–6: A3, B3, B4, B5, C4, C5; 7–9: A3, A6, B4, C5). Räkna om om en rad ändras.
 
 Tydligaste luckor, i den ordning de syns:
 
 1. **Historiebruk** saknas som tur, lektion och händelseurval i alla sex kunskapsområden: fem luckor (4–6 B5, C5; 7–9 A6, B4, C5) och en delvis (4–6 A5, vikingar i populärkulturen). Punkten finns i varje kunskapsområde i kursplanen.
 2. **Källor i svensk kontext** (brev, dagböcker, kyrkböcker, fotografier, domstolsprotokoll; 4–6 B4 och C4) saknar koppling; de källkritiska turerna handlar om kända myter från hela världen.
 3. **Industrialiseringen** (7–9 A3) har bara tre händelser, trots att epoken finns i perioderna.
-4. **Levnadsvillkor för barn, kvinnor och män** (4–6 A3, B3, C2) och **migration och långa linjer** (7–9 C3) saknar händelser som svarar mot formuleringarna.
-5. **Folkrörelser, välfärd och jämställdhet i Sverige** (7–9 C1) saknar händelser.
+4. **Levnadsvillkor för barn, kvinnor och män** (4–6 A3, B3, C2) saknar händelser som svarar mot formuleringarna; **migration och flykt** (7–9 C3) täcks sedan 2026-12-13 av lektionen `flykt-och-migration`, men levnadsvillkor och makt saknas.
+5. **Folkrörelser** (7–9 C1) saknar händelser; välfärd och demokratisering täcks sedan 2026-12-13 av lektionen `valfard-och-demokrati`.
 6. **Lektioner:** bara en lektion för åk 4–6 och fyra för åk 7–9; åk 4–6 har ingen lektion för 1500–1800 och 1800–1900.
 
 Det här är fynd om repots täckning mot kursplanen. Vad som ska göras åt dem är DasKrokodils beslut och en fråga för innehållsplanen (nya händelser kräver öppnade källor enligt Källpolicyn). Sammanställningen är ett underlag, inte en lista att bocka av.
