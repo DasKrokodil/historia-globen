@@ -23899,6 +23899,7 @@ async function runReflow(browser) {
 // Lugn rörelse (#246, #406) ska slås på automatiskt för besökare som valt reducerad rörelse i systemet.
 async function runReducedMotion(browser) {
   const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, reducedMotion: 'reduce' });
+  await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } }); // Standardvyn visar händelser och etiketter; en ny besökares startvy (#2559) har inga
   const page = await context.newPage();
   if (THREE_LOCAL) {
     const body = fs.readFileSync(THREE_LOCAL, 'utf8');
@@ -23937,6 +23938,7 @@ async function runPresentation(browser) {
     { name: 'presentation-zoom-400', width: 350, height: 225 },
   ]) {
     const context = await newTestContext(browser, { viewport: vp, deviceScaleFactor: 1, reducedMotion: vp.name === 'presentation-mobil' ? 'reduce' : 'no-preference' });
+    await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } }); // Standardvyn visar händelser och etiketter; en ny besökares startvy (#2559) har inga
     const page = await context.newPage();
     const errors = [];
     page.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) pushConsole(errors, m); });
