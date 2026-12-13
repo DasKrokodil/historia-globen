@@ -3275,7 +3275,7 @@ details.used-by summary:hover { color: var(--parchment); }
     content: ""; flex: none; position: sticky; bottom: 0; height: 40px; margin: -50px -8px 0; pointer-events: none;
     background: linear-gradient(to bottom, transparent, var(--night-2) 90%);
   }
-  .more-menu .action-group,.more-menu .action-group:first-child, .more-menu .action-group:last-child {
+  .more-menu .action-group, .more-menu .action-group:first-child, .more-menu .action-group:last-child {
     flex-direction: column; align-items: stretch; gap: 4px; flex-wrap: nowrap; max-width: none; padding: 0; border: 0; border-radius: 0;
   }
   /* Rubrikerna Vy och Utforska står över sina knappar (#651) */
