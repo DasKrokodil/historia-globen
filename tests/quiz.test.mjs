@@ -166,7 +166,7 @@ test('riktig data: felsvaren är lika världsdel och kategori oftare än förut,
 });
 
 // Sant eller myt? (#846): påståenden ur data/missuppfattningar.json
-import { quizMyths, nextMyth, isMythTurn, turnKind, timeQuestion, nextTime, roundGap, isApprox, funfactFor, MIN_ORDER_GAP, MIN_CLOSER_DIFF, orderQuestion, isOrderRight, nextOrder, quizTrueClaims, isTrueClaimTurn, nextMythQuestion } from '../js/quiz-rules.js';
+import { quizMyths, nextMyth, isMythTurn, turnKind, timeQuestion, nextTime, roundGap, isApprox, funfactFor, MIN_ORDER_GAP, MIN_CLOSER_DIFF, gapOf, orderQuestion, isOrderRight, nextOrder, quizTrueClaims, isTrueClaimTurn, nextMythQuestion } from '../js/quiz-rules.js';
 
 test('frågesorterna turas om: samtidighet, Sant eller myt, tid och Ordna i tid', () => {
   assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(turnKind), ['together', 'myth', 'time', 'together', 'order', 'myth', 'together', 'myth']);
@@ -255,6 +255,49 @@ test('Ordna i tid: rätt ordning ur starterna, aldrig redan rätt från början,
   assert.equal(orderQuestion(post(['a', 'c', 'e']), close, visible), null, `grannar närmare än ${MIN_ORDER_GAP} år`);
   assert.ok(orderQuestion(post(['a', 'c', 'e']), { ...byId, e: ev('e', 1100 + MIN_ORDER_GAP) }, visible));
   assert.equal(orderQuestion(post(['a', 'b', 'c']), { ...byId, b: ev('b', 1500, 1500, { review: 'draft' }) }, visible), null, 'utkast syns inte');
+});
+
+// Kortare avstånd per post (#3541, kalla kriget)
+test('minGap: en post får ange ett kortare avstånd (2–49 år), men aldrig med ungefärliga årtal, och ogiltiga värden ger 50', () => {
+  const es = [ev('a', 1949), ev('b', 1955), ev('c', 1957)];
+  const byId = Object.fromEntries(es.map(e => [e.id, e]));
+  const order = over => ({ id: 'o', kind: 'order', events: ['c', 'a', 'b'], ...over });
+  assert.equal(orderQuestion(order(), byId, visible), null, 'utan minGap gäller 50 år');
+  assert.deepEqual(orderQuestion(order({ minGap: 2 }), byId, visible).answer.map(e => e.id), ['a', 'b', 'c']);
+  assert.equal(orderQuestion(order({ minGap: 3 }), byId, visible), null, 'b och c ligger bara 2 år isär');
+  for (const bad of [1, 0, -5, 50, 200, 2.5, '5', true, null]) assert.equal(gapOf({ minGap: bad }), MIN_ORDER_GAP, `minGap ${JSON.stringify(bad)} ska ge ${MIN_ORDER_GAP}`);
+  assert.equal(gapOf({ minGap: 5 }), 5);
+  assert.equal(gapOf({}), MIN_ORDER_GAP);
+  // Ungefärligt årtal bär inte en ordning på några få år
+  const fuzzy = { ...byId, b: ev('b', 1955, 1955, { edtf: '1955~' }) };
+  assert.equal(orderQuestion(order({ minGap: 2 }), fuzzy, visible), null, 'ungefärligt årtal med kort minGap');
+  assert.ok(orderQuestion(order({ minGap: 2 }), { ...byId, b: ev('b', 1955, 1955, { precision: 11 }) }, visible), 'dagsprecision duger');
+  // Vad kom först?: samma regel
+  const first = over => ({ id: 'f', kind: 'first', events: ['b', 'a'], ...over });
+  assert.equal(timeQuestion(first(), byId, visible), null, 'sex år räcker inte utan minGap');
+  const q = timeQuestion(first({ minGap: 5 }), byId, visible);
+  assert.equal(q.answer.id, 'a'); assert.equal(q.gap, 6);
+  assert.equal(timeQuestion(first({ minGap: 5 }), fuzzy, visible), null, 'ungefärligt årtal med kort minGap');
+});
+
+test('kalla kriget (#3541): fem frågor med kortare avstånd i datan, alla på precisa årtal, och minGap bara där den behövs', () => {
+  const evs = json('data/events.json'); const list = evs.events ?? evs;
+  const byId = Object.fromEntries(list.map(e => [e.id, e]));
+  const posts = json('data/quiz.json').questions;
+  const kk = posts.filter(p => p.minGap != null);
+  assert.equal(kk.length, 5);
+  for (const p of kk) {
+    assert.ok(['first', 'order'].includes(p.kind), p.id);
+    assert.ok(Number.isInteger(p.minGap) && p.minGap >= 2 && p.minGap < MIN_ORDER_GAP, `${p.id}: minGap ${p.minGap}`);
+    const q = p.kind === 'order' ? orderQuestion(p, byId, visible) : timeQuestion(p, byId, visible);
+    assert.ok(q, `${p.id} ger ingen fråga`);
+    assert.equal(q.approx, false, `${p.id}: ungefärligt årtal`);
+    // minGap är det faktiska minsta avståndet, inte en löst vald gräns
+    const years = p.events.map(id => byId[id].start).sort((a, b) => a - b);
+    const smallest = Math.min(...years.slice(1).map((y, i) => y - years[i]));
+    assert.ok(smallest >= p.minGap, `${p.id}: minsta avstånd ${smallest} under minGap ${p.minGap}`);
+    assert.ok(years[0] >= 1948 && years.at(-1) <= 1991, `${p.id}: utanför kalla kriget 1948–1991`);
+  }
 });
 
 test('Ordna i tid: frågorna upprepas inte förrän alla har kommit, och posterna i datan ger frågor', () => {

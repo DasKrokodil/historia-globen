@@ -986,6 +986,10 @@ if quiz_path.is_file():
             for i in q.get('events', []):
                 if i not in ev_ids:
                     err(f'data/quiz.json ({qid}): händelsen {i} finns inte i events.json')
+            if 'minGap' in q:
+                mg = q['minGap']
+                if q.get('kind') not in ('first', 'order') or not isinstance(mg, int) or isinstance(mg, bool) or not 2 <= mg <= 49:
+                    err(f'data/quiz.json ({qid}): minGap ska vara ett heltal 2–49 och bara finnas på sorterna first och order')
 
 # 8d. Perioder och epoker (#845, #476): filen läses inte av appen än; här kontrolleras den ur repot.
 per_path = ROOT / 'data' / 'perioder.json'
