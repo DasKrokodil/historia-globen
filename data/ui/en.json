@@ -579,7 +579,6 @@
   "layer.keepNote": "otherwise states, areas and religions that do not belong to what you follow are dimmed",
   "layer.factsAbout": "Facts about {name}",
   "time.windowYears": ["{where} · ±{n} year", "{where} · ±{n} years"],
-  "time.windowYearsWords": ["{where} · also {n} year before and after", "{where} · also {n} years before and after"],
   "time.windowYearsAsym": "{where} · {before} years before, {after} years after",
   "time.windowNote": ["Faded markers happened up to {n} year before or after. They are not simultaneous, only close in time.", "Faded markers happened up to {n} years before or after. They are not simultaneous, only close in time."],
   "time.windowNoteAsym": "Faded markers happened up to {before} years before or {after} years after. They are not simultaneous, only close in time.",
@@ -1424,5 +1423,10 @@
   "quote.rule": "A new quotation every day, the same for everyone, alternating between parts of the world and periods.",
   "quote.go": "Go to {year}",
   "quote.goEvent": "Go to {year} and open the event",
-  "quote.empty": "No quotations could be loaded."
+  "quote.empty": "No quotations could be loaded.",
+  "quote.strip.own": "Historia-globen’s own translation",
+  "quote.strip.source": "Source",
+  "quote.strip.sourceLabel": "Source: {title} (opens in a new tab)",
+  "quote.strip.original": "Show original",
+  "quote.strip.hideOriginal": "Hide original"
 }

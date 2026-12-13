@@ -260,8 +260,9 @@ export function createRender(app) {
       : placeMap ? ui('time.followPlaceMap', { name: focus.short, year: formatYear(areaYear) })
       : focus ? pluralUi(fine ? 'time.followDays' : 'time.followYears', fine ? Math.round(window * 365.25) : Math.round(window), { name: focus.short })
       : asym ? ui('time.windowYearsAsym', { where: formatWindowYear(year), ...spanVars })
-      // Tidsfönstret ska vara begripligt också på skärmen, inte bara i den dolda skärmläsartexten (#1307).
-      : pluralUi('time.windowYearsWords', roundWindow(window), { where: formatWindowYear(year), n: groupDigits(roundWindow(window)) });
+      // Raden visar bara perioden (#3558: "även N år före och efter" togs bort för att ge plats åt Dagens citat). Förklaringen av tidsfönstret
+      // finns kvar i title på raden och som dold text för skärmläsare (windowNote nedan, #1191, #1307).
+      : formatWindowYear(year);
     // "Just nu"-raden (#3466) ersätter underrubriken medan man följer något; utan fokus dold (js/ui/justnu.js)
     app.justNu?.update({ fine, window, placeMapYear: placeMap ? areaYear : null });
     // Tonade markörer är nära i tid, inte samtida (#1191): förklaringen står i title och som dold text för skärmläsare

@@ -4760,6 +4760,67 @@ async function run(browser, vp) {
     return `samma citat hela dagen, annat nästa dag, märkt översättning, källa med plats; ${notes.join(', ')}`;
   });
 
+  // Dagens citat i toppen (#3558, del av #566): citatet syns under årtalet utan att någon meny öppnas, på sidans språk, med vem som sagt det,
+  // en källänk och en knapp som visar originalet på originalspråket. Raden "även N år före och efter" under årtalet är borttagen.
+  await check('Dagens citat i toppen: syns utan meny, med person, källänk och original, och utan sidscroll (#3558)', async () => {
+    const notes = [];
+    for (const [width, lang] of [[1280, 'sv'], [400, 'sv'], [400, 'en']]) {
+      const lp = await context.newPage();
+      const errs = [];
+      lp.on('pageerror', e => errs.push(e.message));
+      lp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) errs.push(m.text()); });
+      try {
+        await lp.addInitScript(stubbaTurnstile);
+        await lp.setViewportSize({ width, height: 800 });
+        await lp.goto(`${BASE}?ny=3558-${width}-${lang}&lang=${lang}#y=1325`);
+        await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { timeout: T.step });
+        const m = await lp.evaluate(() => {
+          const strip = document.getElementById('quote-strip'), r = strip.getBoundingClientRect();
+          const rect = e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, r: b.right, b: b.bottom }; };
+          const hit = (a, b) => a.x < b.r && a.r > b.x && a.y < b.b && a.b > b.y;
+          const actions = [...document.querySelectorAll('.top-actions > *, .top-actions .chip-btn')].filter(e => e.getClientRects().length).map(rect);
+          const text = strip.querySelector('.qs-text'), link = strip.querySelector('.qs-source'), toggle = strip.querySelector('.qs-toggle');
+          return {
+            visible: !!strip.getClientRects().length, menuOpen: !!document.querySelector('#quote:not([hidden])'),
+            text: text.textContent.trim(), textLang: text.closest('[lang]')?.lang ?? null, textFont: parseFloat(getComputedStyle(text).fontSize),
+            by: strip.querySelector('.qs-by')?.textContent ?? '', link: link ? { href: link.href, target: link.target, label: link.getAttribute('aria-label'), h: link.getBoundingClientRect().height } : null,
+            toggle: toggle ? { expanded: toggle.getAttribute('aria-expanded'), controls: toggle.getAttribute('aria-controls'), h: toggle.getBoundingClientRect().height } : null,
+            segment: document.getElementById('year-segment').textContent, minFont: Math.min(...[...strip.querySelectorAll('.qs-by, .qs-actions, .qs-source, .qs-toggle')].map(e => parseFloat(getComputedStyle(e).fontSize))),
+            outside: r.left < -0.5 || r.right > innerWidth + 0.5, scroll: document.documentElement.scrollWidth - innerWidth,
+            overTop: actions.some(a => hit(a, { x: r.left, y: r.top, r: r.right, b: r.bottom })), bottom: r.bottom,
+          };
+        });
+        if (!m.visible || m.menuOpen) throw new Error(`${width} px ${lang}: raden ska synas utan meny: ${JSON.stringify({ visible: m.visible, menuOpen: m.menuOpen })}`);
+        if (!m.text) throw new Error(`${width} px ${lang}: citatet saknas`);
+        if (!/^— .+/.test(m.by)) throw new Error(`${width} px ${lang}: vem som sagt det saknas: "${m.by}"`);
+        if (!m.link || !/^https:\/\//.test(m.link.href) || m.link.target !== '_blank' || !m.link.label) throw new Error(`${width} px ${lang}: källänken är ${JSON.stringify(m.link)}`);
+        if (m.link.h < 24) throw new Error(`${width} px ${lang}: källänken är ${m.link.h} px hög`);
+        if (m.minFont < 12 || m.textFont < 14) throw new Error(`${width} px ${lang}: texten är för liten (${m.minFont}, ${m.textFont} px)`);
+        if (m.outside || m.scroll > 0) throw new Error(`${width} px ${lang}: raden går utanför sidan (${m.scroll} px sidled)`);
+        if (m.overTop) throw new Error(`${width} px ${lang}: raden ligger över knapparna överst`);
+        if (/även .* år före och efter|also .* before and after/.test(m.segment)) throw new Error(`${width} px ${lang}: raden under årtalet har kvar tidsfönstret: "${m.segment}"`);
+        // Originalet: bakom knappen när citatet är översatt, med originalets språk som lang; är originalet på sidans språk visas det direkt
+        if (m.toggle) {
+          if (m.toggle.expanded !== 'false' || m.toggle.h < 24) throw new Error(`${width} px ${lang}: originalknappen är ${JSON.stringify(m.toggle)}`);
+          if (await lp.isVisible('#quote-strip-original')) throw new Error(`${width} px ${lang}: originalet syns innan man ber om det`);
+          await lp.click('#quote-strip .qs-toggle');
+          await lp.waitForSelector('#quote-strip-original', { state: 'visible', timeout: T.step });
+          const o = await lp.evaluate(() => { const e = document.getElementById('quote-strip-original'), b = document.querySelector('#quote-strip .qs-toggle'); const r = document.getElementById('quote-strip').getBoundingClientRect(); return { lang: e.lang, text: e.textContent.trim(), expanded: b.getAttribute('aria-expanded'), outside: r.right > innerWidth + 0.5, scroll: document.documentElement.scrollWidth - innerWidth }; });
+          if (!o.lang || !o.text || o.expanded !== 'true') throw new Error(`${width} px ${lang}: originalet är ${JSON.stringify(o)}`);
+          if (o.outside || o.scroll > 0) throw new Error(`${width} px ${lang}: originalet ger sidscroll (${o.scroll} px)`);
+          await lp.click('#quote-strip .qs-toggle');
+          await lp.waitForSelector('#quote-strip-original', { state: 'hidden', timeout: T.step });
+        }
+        if (errs.length) throw new Error(`${width} px ${lang}: ${errs.join('; ')}`);
+        notes.push(`${width} px ${lang}: ${m.toggle ? 'översatt, original bakom knapp' : 'original direkt'}, raden slutar ${Math.round(m.bottom)} px ned`);
+      } finally {
+        await lp.close();
+      }
+    }
+    return notes.join('; ');
+  });
+
   // #1712: den fristående Mer-menyn i 800 px bred vy och mobilens Meny i 640 px bred vy får inte
   // lägga de sista valen under nederkanten. Varje val rullas fram, mäts i fönstret och trycks med riktig touch.
   await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#1712)', async () => {
@@ -8051,7 +8112,7 @@ async function run(browser, vp) {
       // 1. Utan fokus: ingen rad, och underrubriken står kvar som förut
       await open('sv', '#y=1325');
       const utan = await tp.evaluate(() => ({ row: document.getElementById('just-nu').hidden, seg: document.getElementById('year-segment').hidden, text: document.getElementById('year-segment').textContent }));
-      if (!utan.row || utan.seg || !/^1300-talet · även \d+ år före och efter$/.test(utan.text)) throw new Error(`utan fokus: ${JSON.stringify(utan)}`);
+      if (!utan.row || utan.seg || !/^1300-talet$/.test(utan.text)) throw new Error(`utan fokus: ${JSON.stringify(utan)}`);
 
       // 2. Ett tema på svenska: märkena, namnen, tidsfönstret i klartext, och underrubrikens text kvar (dold) för det som läser den
       await openTheme('sv');
@@ -16120,7 +16181,7 @@ async function run(browser, vp) {
             if (r.problems.length) throw new Error(`${where}: ${r.problems.join('; ')}`);
             if (!r.hasFirst) throw new Error(`${where}: skalan saknar sitt första årtal "${r.first}": ${r.ticks.join(', ')}`);
             if (!r.hasModern) throw new Error(`${where}: skalan (${r.reglage}) saknar sitt sista årtal "${r.last}": ${r.ticks.join(', ')}`);
-            if ((year === -4999 || year === -2999) && !r.note.startsWith(`${r.windowYear} ·`)) throw new Error(`${where}: tidsfönstret börjar inte med året "${r.windowYear}": ${r.note}`);
+            if ((year === -4999 || year === -2999) && !r.note.startsWith(r.windowYear)) throw new Error(`${where}: raden under årtalet börjar inte med året "${r.windowYear}": ${r.note}`);
           }
           // Snabbhoppen i årshoppet: åtta delar i två reglage (#1958) och i dag; deras namn ryms i sina rutor
           await pp.click('#year-jump');
@@ -18544,20 +18605,26 @@ async function run(browser, vp) {
       // Metaraden börjar med kategorin som text (.cat, #3409, U-27); riktningen kommer efter den, så .cat räknas bort här
       const metas = () => wp.evaluate(() => [...document.querySelectorAll('#event-list .event-item .meta')].map(m => { const c = m.cloneNode(true); c.querySelectorAll('.cat').forEach(n => n.remove()); return c.textContent; }));
       const labels = () => wp.evaluate(() => [...document.querySelectorAll('#labels .glabel')].map(l => l.textContent));
-      const want = async (hash, pattern) => {
+      // #3558: raden under årtalet visar bara perioden ("1300-talet"); fönstrets längd avrundas fortfarande (#1191) och står i title ("upp till 40 år före eller efter"), som mönstret windowYears prövar
+      const want = async (hash, pattern, windowYears = null) => {
         await open(hash);
         // Följandet och raden uppdateras efter att sidan har öppnats: vänta in raden (WebKit är långsammare), men kräv fortfarande mönstret
         await wp.waitForFunction(p => new RegExp(p).test(document.getElementById('year-segment').textContent.trim()), pattern.source, { timeout: 8000 }).catch(() => {});
         const got = await row();
         if (!pattern.test(got)) throw new Error(`${hash}: raden under årtalet säger "${got}"`);
         if (/Bronsålder|Antiken|Medeltid|Modern tid/.test(got)) throw new Error(`${hash}: raden har kvar epoknamn: "${got}"`);
+        if (/även .* år före och efter/.test(got)) throw new Error(`${hash}: raden har kvar "även N år före och efter": "${got}"`);
+        if (windowYears) {
+          const title = await wp.evaluate(() => document.getElementById('year-segment').title);
+          if (!windowYears.test(title)) throw new Error(`${hash}: förklaringen av tidsfönstret säger "${title}"`);
+        }
         return got;
       };
       // En sidladdning per år, så att kontrollen inte tar tid från resten av jobbet
       const rows = [];
       // #1191: avrundat fönster (beslut 2026-11-12), och förklaringen "nära i tid" i title och som dold text. Sedan #1307/#1890 skrivs
-      // fönstret i ord ("även 40 år före och efter", time.windowYearsWords) i stället för med "±"; beslut 2026-11-19 (#1973): kontrollen följer texten.
-      rows.push(await want('#y=1325', /^1300-talet · även \d*0 år före och efter$/));
+      // fönstret i ord i stället för med "±"; beslut 2026-11-19 (#1973). Sedan #3558 står bara perioden på raden och fönstret i förklaringen (title och dold text).
+      rows.push(await want('#y=1325', /^1300-talet$/, /upp till \d*0 år före eller efter/));
       const note = await wp.evaluate(() => ({ title: document.getElementById('year-segment').title, sr: document.getElementById('year-window-note').textContent }));
       if (!/nära i tid/.test(note.title) || note.sr !== note.title) throw new Error(`förklaringen av fönstret saknas: ${JSON.stringify(note)}`);
       // Listan: det som ligger nära året säger riktning
@@ -18575,7 +18642,7 @@ async function run(browser, vp) {
       if (!/^(?:\d+ (?:år|dagar?) före|om \d+ (?:år|dagar?))$/.test(direction)) throw new Error(`raden saknar riktning: ${direction}`);
       if (spoken.split(direction).length !== 2) throw new Error(`riktningen ska sägas en gång i knappens namn: ${spoken}`);
       // Klotets etiketter: "N år före (år)" och "om N år (år)", aldrig "slut" eller "börjar"
-      rows.push(await want('#y=1916', /^1900-talet · även \d*[05] år före och efter$/));
+      rows.push(await want('#y=1916', /^1900-talet$/, /upp till \d*[05] år före eller efter/));
       // Etiketterna ritas om en bildruta efter att raden bytt text: vänta in dem (annars läses de gamla, #1138), men kräv fortfarande att etiketten finns
       await wp.waitForFunction(() => [...document.querySelectorAll('#labels .glabel')].some(l => l.textContent === 'Första världskriget'), null, { timeout: 8000 }).catch(() => {});
       const shown = await labels();
@@ -18586,10 +18653,10 @@ async function run(browser, vp) {
       if (!shown.some(l => l === 'Första världskriget')) throw new Error(`år 1916 saknar etikett för första världskriget: ${shown.join(' | ')}`);
       if (shown.some(l => / · (slut|börjar) \d/.test(l))) throw new Error(`etikett med slut/börjar kvar: ${shown.find(l => / · (slut|börjar) \d/.test(l))}`);
       // 500 f.Kr. ligger vid en segmentgräns och har olika långt fönster före och efter (#1319, egen kontroll nedan); 1500 f.Kr. ligger inne i ett segment
-      rows.push(await want('#y=-1500', /^1500-talet f\.Kr\. · även \d*0 år före och efter$/));
+      rows.push(await want('#y=-1500', /^1500-talet f\.Kr\.$/, /upp till \d*0 år före eller efter/));
       rows.push(await want('#y=1914&f=war:forsta-varldskriget', /^Följer .+ · visar \d+ (år|dagar?) före och efter$/));
       // Yngre läsare (#1191): lektion 2 för åk 4–6 skriver fönstret i ord i stället för med "±"
-      rows.push(await want('#t=vikingatiden-och-varlden&m=lektion', /^\d+-talet · även \d+ år före och efter$/));
+      rows.push(await want('#t=vikingatiden-och-varlden&m=lektion', /^\d+-talet$/, /upp till \d+ år före eller efter/));
       errs.push(...wpAw.settle());
       if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
       return `${rows[0]} | ${rows[2]} | 1916: ${before ?? '(ingen Titanic-etikett)'}`;
@@ -18658,18 +18725,19 @@ async function run(browser, vp) {
       if (!/upp till 2000 år före eller 170 år efter/.test(a.title) || a.sr !== a.title) throw new Error(`10 000 f.Kr.: förklaringen säger "${a.title}"`);
       // 5000 f.Kr.: inne i förhistoriens andra del är sidorna lika långa (cirka 170 år)
       const a2 = await text('#y=-4999');
-      if (!/ · även 170 år före och efter$/.test(a2.row)) throw new Error(`5000 f.Kr.: raden säger "${a2.row}"`);
+      // (sedan #3558 står fönstret bara i förklaringen, inte på raden)
+      if (/även .* år före och efter|±/.test(a2.row) || !/upp till 170 år före eller efter/.test(a2.title) || a2.sr !== a2.title) throw new Error(`5000 f.Kr.: raden säger "${a2.row}", förklaringen "${a2.title}"`);
       // 50 000 f.Kr.: minsta fönstret, 10 000 år åt varje håll (reglagets 1,2 % är bara cirka 2160 år, #1958)
       const a3 = await text('#y=-49999');
-      if (!/ · även 10\s000 år före och efter$/.test(a3.row)) throw new Error(`50 000 f.Kr.: raden säger "${a3.row}"`);
+      if (/även .* år före och efter|±/.test(a3.row) || !/upp till 10\s000 år före eller efter/.test(a3.title) || a3.sr !== a3.title) throw new Error(`50 000 f.Kr.: raden säger "${a3.row}", förklaringen "${a3.title}"`);
       // 501 f.Kr.: segmentgräns med 150 år före och 90 år efter (det historiska reglaget, cirka 150 och 95 år före avrundning;
       // delarna fördelas efter antalet händelser sedan #3031, så delen före 500 f.Kr. är glesare än förut, #3231)
       const b = await text('#y=-500');
       if (!/ · 150 år före, 90 år efter$/.test(b.row)) throw new Error(`501 f.Kr.: raden säger "${b.row}"`);
       // Inne i ett segment är sidorna lika långa och raden är som förut
       const c = await text('#y=1325');
-      // (raden skrivs i ord sedan #1307: "även 40 år före och efter"; den röda kontrollen på main sa "±40 år" och väntade på det gamla)
-      if (!/^1300-talet · även \d*0 år före och efter$/.test(c.row)) throw new Error(`1325: raden säger "${c.row}"`);
+      // (sedan #3558 står bara perioden på raden; fönstret i förklaringen)
+      if (!/^1300-talet$/.test(c.row) || !/upp till \d*0 år före eller efter/.test(c.title)) throw new Error(`1325: raden säger "${c.row}", förklaringen "${c.title}"`);
       errs.push(...wpAw.settle());
       if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
       return `${a.row} | ${a2.row} | ${a3.row} | ${b.row} | ${c.row}`;
