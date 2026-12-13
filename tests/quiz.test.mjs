@@ -280,13 +280,17 @@ test('minGap: en post får ange ett kortare avstånd (2–49 år), men aldrig me
   assert.equal(timeQuestion(first({ minGap: 5 }), fuzzy, visible), null, 'ungefärligt årtal med kort minGap');
 });
 
-test('kalla kriget (#3541): fem frågor med kortare avstånd i datan, alla på precisa årtal, och minGap bara där den behövs', () => {
+test('kortare avstånd i datan (#3541, #3554, #3555): kalla kriget har fem frågor, välfärdsturen fem och flyktturen fem, alla på precisa årtal, och minGap bara där den behövs', () => {
   const evs = json('data/events.json'); const list = evs.events ?? evs;
   const byId = Object.fromEntries(list.map(e => [e.id, e]));
   const posts = json('data/quiz.json').questions;
-  const kk = posts.filter(p => p.minGap != null);
-  assert.equal(kk.length, 5);
-  for (const p of kk) {
+  const withGap = posts.filter(p => p.minGap != null);
+  assert.equal(withGap.length, 15);
+  const kk = withGap.filter(p => /^(first|ordna)-(kk|nato|korea)/.test(p.id));
+  assert.equal(kk.length, 5, 'fem frågor om kalla kriget');
+  assert.equal(withGap.filter(p => /^(first-(rostratt|folkpension|barnbidrag)|ordna-valfard)/.test(p.id)).length, 5, 'fem frågor om välfärd');
+  assert.equal(withGap.filter(p => /^(first-(usa|flyktingkonvention|turkiet)|ordna-flykt)/.test(p.id)).length, 5, 'fem frågor om flykt');
+  for (const p of withGap) {
     assert.ok(['first', 'order'].includes(p.kind), p.id);
     assert.ok(Number.isInteger(p.minGap) && p.minGap >= 2 && p.minGap < MIN_ORDER_GAP, `${p.id}: minGap ${p.minGap}`);
     const q = p.kind === 'order' ? orderQuestion(p, byId, visible) : timeQuestion(p, byId, visible);
@@ -296,7 +300,7 @@ test('kalla kriget (#3541): fem frågor med kortare avstånd i datan, alla på p
     const years = p.events.map(id => byId[id].start).sort((a, b) => a - b);
     const smallest = Math.min(...years.slice(1).map((y, i) => y - years[i]));
     assert.ok(smallest >= p.minGap, `${p.id}: minsta avstånd ${smallest} under minGap ${p.minGap}`);
-    assert.ok(years[0] >= 1948 && years.at(-1) <= 1991, `${p.id}: utanför kalla kriget 1948–1991`);
+    if (kk.includes(p)) assert.ok(years[0] >= 1948 && years.at(-1) <= 1991, `${p.id}: utanför kalla kriget 1948–1991`);
   }
 });
 

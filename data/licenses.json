@@ -93,7 +93,9 @@
         "env-go-jp-minamata-disease-2002",
         "ethw-tokaido-shinkansen-milestone",
         "evora-templo",
+        "fmreview-cellini-ungern-1956",
         "fpcj-tsunemoto-ainu-2019",
+        "hansard-1979-genevekonferensen",
         "history-state-gov-berlin-airlift",
         "history-state-gov-marshall-plan",
         "history-state-gov-nato",
@@ -129,6 +131,7 @@
         "peo-uluru-statement",
         "reconstruction-agency-great-east-japan-overview",
         "rfds-history",
+        "riksdagen-demokratins-utveckling",
         "sbs-nitv-wik",
         "snowyhydro-history",
         "todaiji-history-nara-period",
@@ -5836,6 +5839,7 @@
         "wp-sv-radiostationen-i-grimeton",
         "wp-sv-regalskeppet-kronan",
         "wp-sv-regalskeppet-vasa",
+        "wp-sv-regeringen-eden",
         "wp-sv-regeringsformen-1809",
         "wp-sv-representationsreformen",
         "wp-sv-riksbanken",
@@ -5857,6 +5861,7 @@
         "wp-sv-sametinget-sverige",
         "wp-sv-samiska-landsmotet-1918",
         "wp-sv-saudiarabiens-historia",
+        "wp-sv-semester",
         "wp-sv-siam",
         "wp-sv-sigurdsristningen",
         "wp-sv-sillperiod",
@@ -8220,7 +8225,10 @@
     {
       "license": "Offentlig handling; länkad som källa, text kopieras inte",
       "sourceIds": [
-        "prop-1954-60-sjukforsakring"
+        "history-state-gov-immigration-act-1924",
+        "prop-1938-286-semester",
+        "prop-1954-60-sjukforsakring",
+        "statutes-immigration-act-1924"
       ]
     },
     {
