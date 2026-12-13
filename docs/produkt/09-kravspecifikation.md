@@ -71,7 +71,7 @@ Det här är en *produktkravsspecifikation*: den säger **vad** sidan ska uppfyl
 
 | ID | Krav | Källa | Prio | Bevis | Status | Läge |
 |---|---|---|---|---|---|---|
-| K-SKO-01 | Det ska finnas något för alla åldrar från förskoleklass till gymnasiet. | DasKrokodil 2026-11-08 | B | G | Beslutat | Delvis |
+| K-SKO-01 | Det ska finnas något för alla åldrar från förskoleklass till gymnasiet. Förskoleklass–åk 3 är lärarledd (ingen elevyta) och gymnasiet är en nivå i lärarfälten och källkritiken; se beslut 2026-12-13. | DasKrokodil 2026-11-08; beslut 2026-12-13 | B | G | Beslutat | Delvis |
 | K-SKO-02 | Barn i förskoleklass–åk 3 ska kunna använda sidan tillsammans med en vuxen; ingen egen läsfri väg krävs. | DasKrokodil 2026-11-08 | B | G, O | Beslutat | Ej verifierat |
 | K-SKO-03 | En lärare ska kunna dela en länk till en tur eller lektion som fungerar för alla elever. | UC11; #736, #795 | B | T, G | Beslutat | Delvis (#871) |
 | K-SKO-04 | Lektioner ska kunna skrivas ut som elevblad och lärarblad ur turens data. | UC11; #738 | B | T, G | Beslutat | Delvis (#871) |
