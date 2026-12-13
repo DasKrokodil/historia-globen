@@ -17,3 +17,7 @@ Rutan och kortet ligger båda uppe till höger i låg liggande yta (800 × 360: 
 ## Genomförande
 
 En CSS-regel i `css/style.css`: `.app.globe-region-view.has-detail #globe-region-chip { display: none; }` i `(max-height: 480px) and (orientation: landscape)`. Rutans `hidden`-attribut rörs inte, så regionvyn och dess tillstånd är oförändrade. Platt karta har en egen ruta (`#flat-region`) och rörs inte. Provet #1952 är oförändrat.
+
+## Tillägg: zoomknapparna i två kolumner i smal låg liggande yta
+
+Provet #1952 hade ett andra fel som det första dolde: i Platt karta vid 640 × 360 täcktes knappen Affisch av Följ-raden (raden börjar på y 183, fyra knappar i en kolumn gick till y 192). DasKrokodil sa ja ("Ja ändra"): zoomknapparna ligger i två kolumner med Affisch över båda också i smal låg liggande yta (92 × 140 px), som de redan gjorde i bred. CSS-regeln gäller nu alla låga liggande ytor och `ZOOM_LOW.narrow` i `js/controllers/region.js` följer med. Kartan förlorar 26 px bredd på höger sida i den vyn och får 48 px mer höjd.

@@ -4099,17 +4099,11 @@ span.theme-event:hover { background: none; outline: none; }
 @media (min-width: 761px) and (max-height: 480px) and (orientation: landscape) {
   .app:not(.region-view) .flat-zoom { flex-direction: row; align-items: center; }
 }
-/* Bred layout (800 × 360): fyra knappar på 44 px nådde under fokusraden, så zoomknapparna ligger i två kolumner med Affisch över båda.
-   Smal layout (640 × 360) sedan #3580: följarket (#3564) lägger Följ-raden direkt ovanför tidsraden, 15 px högre än förut, och kolumnen med fyra
-   knappar (4–192 px) gick då 9 px in under raden (Affisch täcktes). Där står de två och två (+ −, Hela världen Affisch) och slutar vid 96 px; en
-   kolumn till med Affisch över båda tog mer av kartan än förut. Måtten står i ZOOM_LOW i js/controllers/region.js. */
+/* Låg liggande yta, bred (800 × 360) och smal (640 × 360): fyra knappar på 44 px i en kolumn nådde under fokusraden (i smal layout till y 192, medan Följ-raden
+   börjar på y 183, #3564), så zoomknapparna ligger i två kolumner med Affisch över båda (beslut 2026-12-13, #1952) */
 @media (max-height: 480px) and (orientation: landscape) {
   .app.region-view .flat-zoom { display: grid; grid-template-columns: repeat(2, 44px); }
   .app.region-view .flat-zoom .flat-poster { grid-column: 1 / -1; }
-}
-@media (max-width: 760px) and (max-height: 480px) and (orientation: landscape) {
-  .app.region-view .flat-zoom { grid-template-columns: 44px auto; }
-  .app.region-view .flat-zoom .flat-poster { grid-column: auto; }
 }
 /* Smal layout (640 × 360): årtalet står överst till vänster, så rutan i Platt vy ligger under det (som rutan på globen, placeGlobeChip) */
 @media (max-width: 760px) and (max-height: 480px) and (orientation: landscape) {
@@ -4213,10 +4207,6 @@ span.theme-event:hover { background: none; outline: none; }
 /* Året står till vänster i bred, låg layout, även när platsnamnet bryts till två rader. */
 @media (min-width: 761px) and (max-height: 480px) and (orientation: landscape) {
   .app.globe-region-view #globe-region-chip { left: auto; right: var(--gut-r); }
-  /* Med platskortet öppet (Om platsen) står rutan till vänster om kortet (#3580): rutan ligger över kortet (--z-regionruta, #1900), och sedan
-     följarket (#3564) lade Följ-raden direkt ovanför tidsraden flyttade placeGlobeChip() rutan 16 px uppåt, över kortets kryss (800 × 360: krysset
-     27–71 px, rutan från 37 px). Kortet är 360 px plus 34 px kant och utfyllnad, och rutan slutar 8 px före det; årtalet till vänster täcks inte. */
-  .app.globe-region-view.has-detail #globe-region-chip { right: calc(var(--gut-r) + 394px + 8px); }
 }
 /* Rutan "Platsens karta" och platskortet ligger båda uppe till höger i låg liggande yta och täckte varandra: rutan låg över kortets kryss så att kortet inte gick att stänga
    med ett tryck (#1952). Medan kortet är öppet döljs rutan; den kommer tillbaka när kortet stängs, och regionvyn står kvar hela tiden (beslut 2026-12-13). */
