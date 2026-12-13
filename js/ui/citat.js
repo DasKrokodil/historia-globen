@@ -62,27 +62,36 @@ export class QuoteCard {
   /**
    * Raden i toppen (#3558): dagens citat på sidans språk med vem som sagt det, en liten källänk och en knapp som visar originalet.
    * Samma urval som kortet (this.today). Översättningen är Historia-globens egen och märks så (beslut 2026-12-03); är originalet på sidans
-   * språk visas det direkt och knappen Original behövs inte. Saknas citatet eller källregistret döljs raden i stället för att gissa.
+   * språk visas det direkt och knappen Original behövs inte. Texten kapas vid två rader; "Visa hela" visas bara när något kapats.
+   * Saknas citatet eller källregistret döljs raden i stället för att gissa.
    */
   async renderStrip(date = new Date()) {
     if (!this.strip) return;
     const [quote] = await Promise.all([this.today(date), loadSources().catch(err => console.warn('Källregistret kunde inte laddas', err))]);
     if (!quote) { this.strip.hidden = true; return; }
     const sameLang = quote.original.lang.split('-')[0] === LANG;
+    const translated = !sameLang && !!quote.translation;
+    this.strip.classList.remove('is-full');
+    const head = el('p', 'qs-head');
+    const label = el('span', 'qs-label', ui('quote.title'));
+    label.setAttribute('aria-hidden', 'true'); // rubriken finns redan som dold h2 för skärmläsare
+    head.append(label);
+    if (translated) head.append(el('span', 'qs-own', ui('quote.strip.own')));
     const text = el('blockquote', 'qs-text');
-    if (sameLang || !quote.translation) {
-      text.textContent = quote.original.text;
-      text.lang = quote.original.lang;
-    } else {
+    text.id = 'quote-strip-text';
+    if (translated) {
       text.textContent = t(quote.translation);
       const lang = textLang(quote.translation);
       if (lang && lang !== LANG) text.lang = lang;
+    } else {
+      text.textContent = quote.original.text;
+      text.lang = quote.original.lang;
     }
-    const who = [quote.person && t(quote.person), quote.work && t(quote.work)].filter(Boolean).join(', ');
     const by = el('p', 'qs-by');
-    by.append(el('span', 'qs-person', `— ${who}`), el('span', 'qs-year', formatEventTime(span(quote))));
+    by.append(el('span', 'qs-person', `— ${quote.person ? t(quote.person) : ''}`));
+    if (quote.work) by.append(el('span', 'qs-work', `, ${t(quote.work)}`));
+    by.append(el('span', 'qs-year', formatEventTime(span(quote))));
     const actions = el('p', 'qs-actions');
-    if (!sameLang && quote.translation) actions.append(el('span', 'qs-own', ui('quote.strip.own')));
     const entry = this.data.srcById?.[quote.sources?.[0]?.id];
     if (entry?.url) {
       const a = el('a', 'qs-source', ui('quote.strip.source'));
@@ -90,28 +99,50 @@ export class QuoteCard {
       a.setAttribute('aria-label', ui('quote.strip.sourceLabel', { title: entry.title }));
       actions.append(a);
     }
-    const parts = [text, by, actions];
-    if (!sameLang && quote.translation) {
+    const parts = [head, text, by, actions];
+    if (translated) {
       const orig = el('blockquote', 'qs-original', quote.original.text);
       orig.lang = quote.original.lang;
       orig.id = 'quote-strip-original';
       orig.hidden = true;
-      const toggle = el('button', 'qs-toggle', ui('quote.strip.original'));
+      let language = '';
+      try { language = new Intl.DisplayNames([LANG], { type: 'language' }).of(quote.original.lang) ?? ''; } catch { /* okänd språkkod: knappen säger bara Visa originalet */ }
+      const labels = { show: ui(language ? 'quote.strip.originalLang' : 'quote.strip.original', { lang: language }), hide: ui('quote.strip.hideOriginal') };
+      const toggle = el('button', 'qs-toggle', labels.show);
       toggle.type = 'button';
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-controls', orig.id);
       toggle.addEventListener('click', () => {
         const open = orig.hidden;
         orig.hidden = !open;
-        this.strip.classList.toggle('is-open', open);
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.textContent = ui(open ? 'quote.strip.hideOriginal' : 'quote.strip.original');
+        toggle.textContent = open ? labels.hide : labels.show;
       });
       actions.append(toggle);
       parts.push(orig);
     }
+    // Visa hela: bara när texten är kapad (mäts efter att raden ritats och när fönstret ändras), skild från Visa originalet
+    const more = el('button', 'qs-more', ui('quote.strip.more'));
+    more.type = 'button';
+    more.hidden = true;
+    more.setAttribute('aria-expanded', 'false');
+    more.setAttribute('aria-controls', text.id);
+    more.addEventListener('click', () => {
+      const full = !this.strip.classList.contains('is-full');
+      this.strip.classList.toggle('is-full', full);
+      more.setAttribute('aria-expanded', String(full));
+      more.textContent = ui(full ? 'quote.strip.less' : 'quote.strip.more');
+    });
+    actions.append(more);
     this.stripBody.replaceChildren(...parts);
     this.strip.hidden = false;
+    const measure = () => {
+      if (this.strip.classList.contains('is-full')) { more.hidden = false; return; }
+      more.hidden = !(text.scrollHeight > text.clientHeight + 1);
+    };
+    requestAnimationFrame(measure);
+    this.stripObserver?.disconnect();
+    if (typeof ResizeObserver === 'function') { this.stripObserver = new ResizeObserver(measure); this.stripObserver.observe(this.stripBody); }
   }
 
   parts(q) {

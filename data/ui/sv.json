@@ -1062,6 +1062,8 @@
   "help.s4k": "Med tangentbordet: flytta vyn med piltangenterna så att platsen ligger i mitten och tryck Enter.",
   "help.s5": "Två reglage",
   "help.s5t": "Tidslinjen har två reglage, och det som visas följer året. Knapparna ovanför reglaget, Före 3000 f.Kr. och 3000 f.Kr.–i dag, byter reglage. Ett drag stannar vid kanten, men stegknapparna, uppspelningen och Hoppa till ett år tar dig över gränsen.",
+  "help.s6": "Tonade markörer",
+  "help.s6t": "Markörer som är tonade hände en tid före eller efter året, så de är nära i tid men inte samtida. Hur lång tid det rör sig om beror på var på tidslinjen du är: kort i nutid, mycket längre i förhistorien. Samtidigt-listan säger för varje händelse hur många år före eller efter den ligger.",
   "help.s5k": "Med tangentbordet tar piltangenterna dig också över gränsen, och Home och End går till reglagets ändar.",
   "help.moreTimeline": "Mer om tidslinjen",
   "help.marks": "Markörer, klungor och religioner",
@@ -1276,5 +1278,8 @@
   "quote.strip.source": "Källa",
   "quote.strip.sourceLabel": "Källa: {title} (öppnas i ny flik)",
   "quote.strip.original": "Visa originalet",
-  "quote.strip.hideOriginal": "Dölj originalet"
+  "quote.strip.hideOriginal": "Dölj originalet",
+  "quote.strip.less": "Visa mindre",
+  "quote.strip.more": "Visa hela",
+  "quote.strip.originalLang": "Visa originalet ({lang})"
 }

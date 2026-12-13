@@ -4790,19 +4790,33 @@ async function run(browser, vp) {
           const rect = e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, r: b.right, b: b.bottom }; };
           const hit = (a, b) => a.x < b.r && a.r > b.x && a.y < b.b && a.b > b.y;
           const actions = [...document.querySelectorAll('.top-actions > *, .top-actions .chip-btn')].filter(e => e.getClientRects().length).map(rect);
-          const text = strip.querySelector('.qs-text'), link = strip.querySelector('.qs-source'), toggle = strip.querySelector('.qs-toggle');
+          const text = strip.querySelector('.qs-text'), link = strip.querySelector('.qs-source'), toggle = strip.querySelector('.qs-toggle'), more = strip.querySelector('.qs-more');
           return {
             visible: !!strip.getClientRects().length, menuOpen: !!document.querySelector('#quote:not([hidden])'),
             text: text.textContent.trim(), textLang: text.closest('[lang]')?.lang ?? null, textFont: parseFloat(getComputedStyle(text).fontSize),
             by: strip.querySelector('.qs-by')?.textContent ?? '', link: link ? { href: link.href, target: link.target, label: link.getAttribute('aria-label'), h: link.getBoundingClientRect().height } : null,
+            label: strip.querySelector('.qs-label')?.textContent ?? '', own: strip.querySelector('.qs-own')?.textContent ?? '',
+            more: more && !more.hidden ? { expanded: more.getAttribute('aria-expanded'), clamped: text.scrollHeight > text.clientHeight + 1 } : null,
+            toggleText: toggle?.textContent ?? '',
             toggle: toggle ? { expanded: toggle.getAttribute('aria-expanded'), controls: toggle.getAttribute('aria-controls'), h: toggle.getBoundingClientRect().height } : null,
-            segment: document.getElementById('year-segment').textContent, minFont: Math.min(...[...strip.querySelectorAll('.qs-by, .qs-actions, .qs-source, .qs-toggle')].map(e => parseFloat(getComputedStyle(e).fontSize))),
+            segment: document.getElementById('year-segment').textContent, minFont: Math.min(...[...strip.querySelectorAll('.qs-head, .qs-by, .qs-actions, .qs-source, .qs-toggle, .qs-more:not([hidden])')].map(e => parseFloat(getComputedStyle(e).fontSize))),
             outside: r.left < -0.5 || r.right > innerWidth + 0.5, scroll: document.documentElement.scrollWidth - innerWidth,
             overTop: actions.some(a => hit(a, { x: r.left, y: r.top, r: r.right, b: r.bottom })), bottom: r.bottom,
           };
         });
         if (!m.visible || m.menuOpen) throw new Error(`${width} px ${lang}: raden ska synas utan meny: ${JSON.stringify({ visible: m.visible, menuOpen: m.menuOpen })}`);
         if (!m.text) throw new Error(`${width} px ${lang}: citatet saknas`);
+        if (!m.label || await lp.locator('#quote-strip .qs-label').evaluate(e => getComputedStyle(e).display === 'none' || parseFloat(getComputedStyle(e).fontSize) < 12)) throw new Error(`${width} px ${lang}: etiketten Dagens citat syns inte eller är för liten: "${m.label}"`);
+        if (m.toggle && !m.own) throw new Error(`${width} px ${lang}: översatt citat utan märkning av översättningen`);
+        if (m.toggle && !/\(.+\)/.test(m.toggleText)) throw new Error(`${width} px ${lang}: originalknappen säger inte originalets språk: "${m.toggleText}"`);
+        // Visa hela finns bara när texten är kapad, och fäller ut den utan att röra originalet
+        if (m.more) {
+          if (!m.more.clamped || m.more.expanded !== 'false') throw new Error(`${width} px ${lang}: Visa hela är ${JSON.stringify(m.more)}`);
+          await lp.click('#quote-strip .qs-more');
+          const full = await lp.evaluate(() => { const t = document.querySelector('#quote-strip .qs-text'); return { ok: t.scrollHeight <= t.clientHeight + 1, expanded: document.querySelector('#quote-strip .qs-more').getAttribute('aria-expanded') }; });
+          if (!full.ok || full.expanded !== 'true') throw new Error(`${width} px ${lang}: Visa hela visar inte hela texten: ${JSON.stringify(full)}`);
+          await lp.click('#quote-strip .qs-more');
+        } else if (m.more === null && await lp.evaluate(() => { const t = document.querySelector('#quote-strip .qs-text'); return t.scrollHeight > t.clientHeight + 1; })) throw new Error(`${width} px ${lang}: texten är kapad men Visa hela saknas`);
         if (!/^— .+/.test(m.by)) throw new Error(`${width} px ${lang}: vem som sagt det saknas: "${m.by}"`);
         if (!m.link || !/^https:\/\//.test(m.link.href) || m.link.target !== '_blank' || !m.link.label) throw new Error(`${width} px ${lang}: källänken är ${JSON.stringify(m.link)}`);
         if (m.link.h < 24) throw new Error(`${width} px ${lang}: källänken är ${m.link.h} px hög`);

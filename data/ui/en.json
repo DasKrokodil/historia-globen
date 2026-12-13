@@ -212,6 +212,8 @@
   "help.s4k": "With a keyboard: move the view with the arrow keys so the place is in the middle and press Enter.",
   "help.s5": "Two sliders",
   "help.s5t": "The timeline has two sliders, and the one on show follows the year. The buttons above the slider, “Before 3000 BC” and “3000 BC to today”, switch sliders. Dragging stops at the edge, but the step buttons, play and “Jump to a year” take you across the boundary.",
+  "help.s6": "Faded markers",
+  "help.s6t": "Faded markers happened some time before or after the year, so they are close in time but not simultaneous. How long a span that is depends on where you are on the timeline: short in recent times, much longer in prehistory. The Meanwhile list says for each event how many years before or after it falls.",
   "help.s5k": "With a keyboard, the arrow keys also take you across the boundary, and Home and End go to the ends of the slider.",
   "help.moreTimeline": "More about the timeline",
   "help.marks": "Markers, clusters and religions",
@@ -1432,5 +1434,8 @@
   "quote.strip.source": "Source",
   "quote.strip.sourceLabel": "Source: {title} (opens in a new tab)",
   "quote.strip.original": "Show original",
-  "quote.strip.hideOriginal": "Hide original"
+  "quote.strip.hideOriginal": "Hide original",
+  "quote.strip.less": "Show less",
+  "quote.strip.more": "Show all",
+  "quote.strip.originalLang": "Show original ({lang})"
 }

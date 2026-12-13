@@ -212,6 +212,8 @@
   "help.s4k": "Con el teclado: mueva la vista con las flechas hasta que el lugar quede en el centro y pulse Intro.",
   "help.s5": "Dos controles",
   "help.s5t": "La línea de tiempo tiene dos controles, y se muestra el que corresponde al año. Los botones situados encima del control, «Antes de 3000 a. C.» y «De 3000 a. C. a hoy», permiten pasar de un control al otro. Al arrastrar, el movimiento se detiene en el borde, pero los botones de paso, la reproducción e «Ir a un año» le llevan al otro lado del límite.",
+  "help.s6": "Marcadores atenuados",
+  "help.s6t": "Los marcadores atenuados ocurrieron algún tiempo antes o después del año, así que están cerca en el tiempo, pero no son simultáneos. La duración de ese margen depende de dónde se esté en la línea de tiempo: corto en épocas recientes, mucho más largo en la prehistoria. La lista Al mismo tiempo indica, para cada suceso, cuántos años antes o después ocurrió.",
   "help.s5k": "Con el teclado, las teclas de flecha también le llevan al otro lado del límite, e Inicio y Fin van a los extremos del control.",
   "help.moreTimeline": "Más sobre la línea de tiempo",
   "help.marks": "Marcadores, grupos y religiones",
@@ -1428,9 +1430,12 @@
   "quote.go": "Ir a {year}",
   "quote.goEvent": "Ir a {year} y abrir el acontecimiento",
   "quote.empty": "No se pudieron cargar las citas.",
-  "quote.strip.own": "traducción de Historia-globen",
+  "quote.strip.own": "traducción propia de Historia-globen",
   "quote.strip.source": "Fuente",
   "quote.strip.sourceLabel": "Fuente: {title} (se abre en una pestaña nueva)",
   "quote.strip.original": "Ver original",
-  "quote.strip.hideOriginal": "Ocultar original"
+  "quote.strip.hideOriginal": "Ocultar original",
+  "quote.strip.less": "Ver menos",
+  "quote.strip.more": "Ver completo",
+  "quote.strip.originalLang": "Ver original ({lang})"
 }
