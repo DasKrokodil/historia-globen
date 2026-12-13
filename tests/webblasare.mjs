@@ -11790,7 +11790,8 @@ async function run(browser, vp) {
       if (!reached) throw new Error('knappen nås inte med Tab');
       await tp.keyboard.press('Enter');
       await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Aotearoa/.test(document.getElementById('focus-title').textContent), null, { timeout: T.step });
-      if (!(await tp.isHidden('#places-here'))) throw new Error('raden står kvar medan platsen följs');
+      // Raden uppdateras av en pollning (POLL_MS i js/ui/places-here.js), inte i samma stund som fokusraden visas: vänta in att den döljs. Kravet är oförändrat.
+      await tp.waitForFunction(() => document.getElementById('places-here').hidden, null, { timeout: T.step }).catch(() => { throw new Error('raden står kvar medan platsen följs'); });
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `${vp.width} px: raden, Tab och Enter följer platsen direkt, knappen ${Math.round(row.h)} px hög`;
     } finally { await tctx.close(); }
