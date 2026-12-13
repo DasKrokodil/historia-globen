@@ -12,11 +12,18 @@
 // docs/beslut/2026-11-13-definition-av-samtidigt.md). Förut godtogs par upp till 50 år isär. Fun facts som är
 // "nära i tid" eller jämför avstånd (Kleopatra levde närmare månlandningen än pyramidbygget) blir inga sådana frågor.
 // MIN_GAP är något annat: en marginal för osäkra årtal, så att ett felsvar aldrig kan råka vara samtidigt.
+//
+// Svårare felsvar (#1314, steg 1): av de säkert felaktiga svaren väljs de som liknar frågan mest, så att rätt svar inte går
+// att gissa på namnet. Likhet = samma världsdel och samma kategori som A eller B; bland de likaste väljs de som ligger
+// närmast i tid (men aldrig närmare än MIN_GAP). De två felsvaren dras bland de HARD_POOL närmaste, så att samma fråga
+// inte alltid får samma svar. Världsdelen ges av anroparen (regionOf, region() i js/model.js) så att filen förblir utan importer.
 import { gapBetween, together, isApprox, roundGap } from './samtidighet.js';
 
 export const MIN_GAP = 200;
 export const MAX_SPAN = 50;
 export const MIN_PRECISION = 7;
+export const HARD_POOL = 6;      // felsvaren dras bland så här många av de mest lika
+export const NEAR_BUCKET = 300;  // år: avstånd i tid inom samma steg räknas som lika nära
 
 /** Avståndet i år från year till spannet [start, end] (0 när året ligger inom spannet). */
 export const distance = (year, e) => (year < e.start ? e.start - year : year > e.end ? year - e.end : 0);
@@ -48,6 +55,32 @@ export function isSafelyWrong(e, a, b, funfact, isVisible) {
 export const wrongAnswers = (events, a, b, funfact, isVisible) => events.filter(e => isSafelyWrong(e, a, b, funfact, isVisible));
 
 /**
+ * Hur svårt ett felsvar e är för frågan om A med rätt svar B: större är svårare. Poäng för samma världsdel och samma
+ * kategori som A eller B (regionOf(e) ger världsdelen eller null), och mindre avstånd i tid ger högre poäng.
+ */
+export function hardness(e, a, b, regionOf = () => null) {
+  const re = regionOf(e);
+  const sameRegion = re != null && [a, b].some(x => regionOf(x) === re);
+  const sameCategory = e.category != null && [a, b].some(x => x.category === e.category);
+  const near = Math.min(distance(e.start, a), distance(e.end, a), distance(e.start, b), distance(e.end, b));
+  return { likeness: (sameRegion ? 1 : 0) + (sameCategory ? 1 : 0), bucket: Math.floor(near / NEAR_BUCKET), sameRegion, sameCategory };
+}
+
+/**
+ * Två felsvar bland de säkert felaktiga. Likheten går först: den högsta likhet som minst två svar har avgör vilka som
+ * kommer ifråga. Bland dem ligger de som är närmast i tid först, och de HARD_POOL närmaste blandas så att samma fråga
+ * inte alltid får samma svar. Färre än två säkert felaktiga ger färre än två.
+ */
+export function pickWrong(candidates, a, b, regionOf = () => null, rnd = Math.random) {
+  const scored = shuffle(candidates, rnd).map(e => ({ e, h: hardness(e, a, b, regionOf) }));
+  let level = 2;
+  while (level > 0 && scored.filter(x => x.h.likeness >= level).length < 2) level -= 1;
+  const pool = scored.filter(x => x.h.likeness >= level);
+  pool.sort((x, y) => x.h.bucket - y.h.bucket); // stabil: lika nära behåller den blandade ordningen
+  return shuffle(pool.slice(0, HARD_POOL).map(x => x.e), rnd).slice(0, 2);
+}
+
+/**
  * Fun facts som kan bli frågor: synliga och med minst ett par synliga händelser som ligger nära i tid.
  * byId: händelserna efter id.
  */
@@ -69,11 +102,11 @@ export function shuffle(list, rnd = Math.random) {
  * En fråga ur fun facten, eller null när den inte har två synliga händelser nära i tid eller två säkert felaktiga svar.
  * Ger { funfact, a, answer, options } där options är tre händelser i blandad ordning (answer är en av dem).
  */
-export function makeQuestion(funfact, byId, events, isVisible, rnd = Math.random) {
+export function makeQuestion(funfact, byId, events, isVisible, rnd = Math.random, regionOf = () => null) {
   const pairs = closePairs(funfact, byId, isVisible);
   if (!pairs.length) return null;
   const [a, answer] = pairs[Math.floor(rnd() * pairs.length)];
-  const wrong = shuffle(wrongAnswers(events, a, answer, funfact, isVisible), rnd).slice(0, 2);
+  const wrong = pickWrong(wrongAnswers(events, a, answer, funfact, isVisible), a, answer, regionOf, rnd);
   if (wrong.length < 2) return null;
   return { funfact, a, answer, options: shuffle([answer, ...wrong], rnd) };
 }
@@ -82,11 +115,11 @@ export function makeQuestion(funfact, byId, events, isVisible, rnd = Math.random
  * Nästa fråga: fun facterna i blandad ordning, utan att upprepa de redan ställda (asked, en mängd med id)
  * förrän alla har kommit. Ger null när ingen fun fact kan bli en fråga.
  */
-export function nextQuestion(funfacts, byId, events, isVisible, asked = new Set(), rnd = Math.random) {
+export function nextQuestion(funfacts, byId, events, isVisible, asked = new Set(), rnd = Math.random, regionOf = () => null) {
   const pool = quizFunfacts(funfacts, byId, isVisible);
   const fresh = pool.filter(f => !asked.has(f.id));
   for (const f of [...shuffle(fresh, rnd), ...shuffle(pool, rnd)]) {
-    const q = makeQuestion(f, byId, events, isVisible, rnd);
+    const q = makeQuestion(f, byId, events, isVisible, rnd, regionOf);
     if (q) return q;
   }
   return null;
