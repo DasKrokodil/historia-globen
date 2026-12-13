@@ -8,7 +8,7 @@
 // fram ur händelsernas årtal). Saknas frågor av en sort blir det en samtidighetsfråga.
 import { t, formatEventTime, isVisibleReview, loadSources, needDetails, loadMisconceptions, loadQuizPosts, region } from '../model.js';
 import { ui, LANG } from '../i18n.js';
-import { nextQuestion, nextMyth, nextTime, turnKind, roundGap, funfactFor } from '../quiz-rules.js';
+import { nextQuestion, nextMyth, nextTime, nextOrder, isOrderRight, turnKind, roundGap, funfactFor } from '../quiz-rules.js';
 
 // Världsdelen för felsvaren (#1314): ur händelsens punkt, annars null (då räknas bara kategori och avstånd i tid)
 const regionOf = e => {
@@ -30,6 +30,7 @@ export class Quiz {
     this.asked = new Set();
     this.askedMyths = new Set();
     this.askedTimes = new Set();
+    this.askedOrders = new Set();
     this.count = 0; // frågor ställda under besöket; samtidighet, Sant eller myt och tid turas om (#846)
     this.titleText = this.title?.textContent ?? '';
     this.eventLabel = this.event.querySelector('.intro-event-label');
@@ -74,8 +75,10 @@ export class Quiz {
     const kind = turnKind(this.count);
     const myth = kind === 'myth' ? nextMyth(this.data.misconceptions, isVisibleReview, this.askedMyths) : null;
     const time = kind === 'time' ? nextTime(this.data.quizPosts, byId, isVisibleReview, this.askedTimes) : null;
+    const order = kind === 'order' ? nextOrder(this.data.quizPosts, byId, isVisibleReview, this.askedOrders) : null;
     this.count += 1;
     if (myth) { this.askMyth(myth); return; }
+    if (order) { this.askOrder(order); return; }
     if (time) { this.askTime(time); return; }
     if (this.title) this.title.textContent = this.titleText;
     if (this.eventLabel) this.eventLabel.textContent = this.eventLabelText;
@@ -173,6 +176,88 @@ export class Quiz {
     this.options.querySelector('button')?.focus({ preventScroll: true });
   }
 
+  /**
+   * Ordna i tid (#3539): tre eller fyra händelser; besökaren trycker på dem i tidsordning, äldst först. Varje tryck sätter
+   * ett nummer på knappen, ett tryck på en vald händelse tar bort den och de som valdes efter den, och när alla är valda
+   * kommer facit. Årtalen visas först då. Räknas i poängen.
+   */
+  askOrder(q) {
+    if (this.askedOrders.size >= (this.data.quizPosts ?? []).length) this.askedOrders.clear();
+    this.askedOrders.add(q.post.id);
+    this.q = { order: q, picked: [] };
+    this.result.hidden = true;
+    this.next.hidden = true;
+    this.showScore();
+    if (this.title) this.title.textContent = ui('quiz.orderTitle');
+    if (this.eventLabel) this.eventLabel.textContent = this.eventLabelText;
+    this.event.hidden = true;
+    needDetails(q.options)?.catch(() => {});
+    this.question.textContent = ui('quiz.orderQuestion');
+    this.options.replaceChildren(...q.options.map(e => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'intro-choice quiz-option'; b.dataset.event = e.id;
+      const rank = document.createElement('span'); rank.className = 'quiz-option-rank'; rank.hidden = true;
+      const name = document.createElement('span'); name.className = 'quiz-option-title'; name.textContent = t(e.title);
+      const when = document.createElement('span'); when.className = 'quiz-option-time'; when.hidden = true;
+      when.textContent = `${formatEventTime(e)} · ${t(e.place)}`;
+      b.append(rank, name, when);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => this.pickOrder(e.id));
+      return b;
+    }));
+    this.options.querySelector('button')?.focus({ preventScroll: true });
+  }
+
+  /** Ett tryck i ordningsfrågan: lägg till händelsen sist, eller ta bort den och de som valdes efter den. */
+  pickOrder(id) {
+    const state = this.q;
+    const q = state?.order;
+    if (!q || !this.result.hidden) return;
+    const at = state.picked.indexOf(id);
+    if (at >= 0) state.picked.length = at; else state.picked.push(id);
+    for (const b of this.options.querySelectorAll('button')) {
+      const n = state.picked.indexOf(b.dataset.event) + 1;
+      const rank = b.querySelector('.quiz-option-rank');
+      rank.hidden = !n;
+      rank.textContent = n ? `${n}.` : '';
+      b.setAttribute('aria-pressed', n ? 'true' : 'false');
+    }
+    if (state.picked.length === q.options.length) this.answerOrder();
+  }
+
+  /** Facit för ordningsfrågan: rätt eller fel, rätt ordning med årtal och källorna. */
+  answerOrder() {
+    const state = this.q;
+    const q = state.order;
+    const right = isOrderRight(q, state.picked);
+    this.total += 1;
+    if (right) this.right += 1;
+    for (const b of this.options.querySelectorAll('button')) {
+      const at = state.picked.indexOf(b.dataset.event);
+      b.disabled = true;
+      b.classList.toggle('is-answer', q.answer[at]?.id === b.dataset.event);
+      b.classList.toggle('is-wrong', q.answer[at]?.id !== b.dataset.event);
+      b.querySelector('.quiz-option-time').hidden = false;
+    }
+    const list = q.answer.map(e => `${t(e.title)} (${formatEventTime(e)})`).join('; ');
+    this.verdict.textContent = ui(right ? 'quiz.orderRight' : 'quiz.orderWrong');
+    this.verdict.className = `quiz-verdict ${right ? 'is-right' : 'is-wrong'}`;
+    this.funfact.textContent = ui('quiz.orderAnswer', { list });
+    if (this.origin) this.origin.hidden = true;
+    this.showOrderSources(q.answer, state);
+    this.showScore();
+    this.result.hidden = false;
+    this.next.hidden = false;
+    this.next.focus({ preventScroll: true });
+  }
+
+  async showOrderSources(events, state) {
+    this.sources.replaceChildren();
+    try { await (needDetails(events) ?? loadSources()); } catch { /* utan källregistret visas id:na */ }
+    if (this.q !== state) return;
+    this.sources.replaceChildren(...[...new Set(events.flatMap(e => e.sources ?? []))].map(id => this.sourceItem(id)));
+  }
+
   /** Facit för en tidsfråga: rätt eller fel, årtalen, avståndet räknat ur årtalen, fun facten om det finns en, och källorna. */
   answerTime(id) {
     const q = this.q?.time;
@@ -257,7 +342,7 @@ export class Quiz {
   /** Svaret: rätt eller fel, alla årtal, fun facten och källorna. Svarsknapparna låses. */
   answer(id) {
     const q = this.q;
-    if (!q || q.myth || q.time || !this.result.hidden) return;
+    if (!q || q.myth || q.time || q.order || !this.result.hidden) return;
     const right = id === q.answer.id;
     this.total += 1;
     if (right) this.right += 1;

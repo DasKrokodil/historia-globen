@@ -976,11 +976,13 @@ if quiz_path.is_file():
             if qid in seen:
                 err(f'data/quiz.json ({qid}): id finns två gånger')
             seen.add(qid)
-            want = {'first': 2, 'closer': 3}.get(q.get('kind'))
+            want = {'first': (2,), 'closer': (3,), 'order': (3, 4)}.get(q.get('kind'))
             if want is None:
                 err(f'data/quiz.json ({qid}): okänd sort {q.get("kind")}')
-            elif len(q.get('events', [])) != want:
-                err(f'data/quiz.json ({qid}): sorten {q.get("kind")} ska ha {want} händelser')
+            elif len(q.get('events', [])) not in want:
+                err(f'data/quiz.json ({qid}): sorten {q.get("kind")} ska ha {" eller ".join(map(str, want))} händelser')
+            elif len(set(q.get('events', []))) != len(q.get('events', [])):
+                err(f'data/quiz.json ({qid}): samma händelse två gånger')
             for i in q.get('events', []):
                 if i not in ev_ids:
                     err(f'data/quiz.json ({qid}): händelsen {i} finns inte i events.json')

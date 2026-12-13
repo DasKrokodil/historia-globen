@@ -2717,11 +2717,38 @@ async function run(browser, vp) {
     if (!/\d+ år/.test(await page.textContent('#quiz-funfact'))) throw new Error(`facit räknar inte ut avståndet: ${await page.textContent('#quiz-funfact')}`);
     await page.waitForFunction(() => document.querySelectorAll('#quiz-sources li').length > 0, null, { timeout: T.step });
     if (!/ av 2|2 /.test(await page.textContent('#quiz-score'))) throw new Error(`tidsfrågan räknades inte i poängen: ${await page.textContent('#quiz-score')}`);
+    // #3539: fråga 3 är en samtidighetsfråga igen och fråga 4 är "Ordna i tid": tryck händelserna i tur och ordning, nummer på
+    // knapparna, facit först när alla är valda, ett tryck på en vald händelse tar bort den, och den räknas i poängen
+    await page.keyboard.press('Enter'); // Nästa fråga
+    await hidden('#quiz-result');
+    await page.keyboard.press('Enter'); // svarar på samtidighetsfrågan
+    await visible('#quiz-result');
+    await page.keyboard.press('Enter'); // Nästa fråga: Ordna i tid
+    await page.waitForFunction(() => document.getElementById('quiz-title').textContent.trim() === 'Lägg i tidsordning', null, { timeout: T.step });
+    const orderButtons = page.locator('#quiz-options button');
+    const n = await orderButtons.count();
+    if (n < 3 || n > 4) throw new Error(`ordningsfrågan har ${n} händelser`);
+    if (await page.locator('#quiz-options .quiz-option-time:visible').count()) throw new Error('årtalen syns före svaret i ordningsfrågan');
+    await orderButtons.nth(0).click();
+    if ((await page.textContent('#quiz-options button:nth-child(1) .quiz-option-rank')).trim() !== '1.') throw new Error('första trycket får inget nummer');
+    await orderButtons.nth(0).click(); // tar bort valet igen
+    if (await page.locator('#quiz-options .quiz-option-rank:visible').count()) throw new Error('ett andra tryck tog inte bort valet');
+    for (let i = 0; i < n - 1; i++) await orderButtons.nth(i).click();
+    if (await page.isVisible('#quiz-result')) throw new Error('facit kom före sista valet');
+    await orderButtons.nth(n - 1).click();
+    await visible('#quiz-result');
+    if (!(await page.textContent('#quiz-verdict')).trim()) throw new Error('ordningsfrågan säger inte rätt eller fel');
+    if (await page.locator('#quiz-options .quiz-option-time:visible').count() !== n) throw new Error('årtalen visas inte efter ordningsfrågan');
+    if (!(await page.textContent('#quiz-funfact')).includes(';') && n > 2 && !/\d/.test(await page.textContent('#quiz-funfact'))) throw new Error('facit visar inte rätt ordning med årtal');
+    await page.waitForFunction(() => document.querySelectorAll('#quiz-sources li a').length > 0, null, { timeout: T.step });
+    if (!/ av 4|4 /.test(await page.textContent('#quiz-score'))) throw new Error(`ordningsfrågan räknades inte i poängen: ${await page.textContent('#quiz-score')}`);
+    const wide2 = await page.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1);
+    if (wide2) throw new Error('ordningsfrågan ger horisontell scroll');
     await page.keyboard.press('Escape');
     await hidden('#quiz');
     const back = await page.evaluate(() => document.activeElement?.id);
     if (!['btn-teacher', 'btn-more', 'more-toggle'].includes(back)) throw new Error(`fokus gick till ${back} efter Escape`);
-    return 'tre svar, Enter svarar, årtal och källor efter svaret, Nästa fråga, Sant eller myt med facit utan poäng och en tidsfråga med uträknat avstånd (#846), Escape och fokus tillbaka';
+    return 'tre svar, Enter svarar, årtal och källor efter svaret, Nästa fråga, Sant eller myt med facit utan poäng, en tidsfråga med uträknat avstånd (#846) och Ordna i tid med nummer, ångra och facit (#3539), Escape och fokus tillbaka';
   }
 
   await check('en guidad tur går att spela steg för steg och återställer lagren (#47)', async () => {

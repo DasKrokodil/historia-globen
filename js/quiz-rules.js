@@ -134,10 +134,11 @@ export function nextQuestion(funfacts, byId, events, isVisible, asked = new Set(
 export const quizMyths = (myths, isVisible) => (myths ?? []).filter(m => isVisible(m.review) && m.claim && m.truth);
 
 /**
- * Vilken sorts fråga är nummer n (0, 1, 2 …)? Samtidighet, Sant eller myt och tid turas om (#846). Saknas frågor av
- * en sort blir det en samtidighetsfråga i stället (js/ui/quiz.js).
+ * Vilken sorts fråga är nummer n (0, 1, 2 …)? Samtidighet, Sant eller myt, tid och "Ordna i tid" (#3539) turas om i en
+ * period om sex: var tredje fråga är Sant eller myt (#846), och samtidighet kommer två gånger. Saknas frågor av en sort
+ * blir det en samtidighetsfråga i stället (js/ui/quiz.js).
  */
-export const turnKind = n => ['together', 'myth', 'time'][n % 3];
+export const turnKind = n => ['together', 'myth', 'time', 'together', 'order', 'myth'][n % 6];
 /** Är fråga nummer n en Sant eller myt-fråga? */
 export const isMythTurn = n => turnKind(n) === 'myth';
 
@@ -190,4 +191,40 @@ export function nextTime(posts, byId, isVisible, asked = new Set(), rnd = Math.r
   const fresh = pool.filter(q => !asked.has(q.post.id));
   const q = shuffle(fresh.length ? fresh : pool, rnd)[0];
   return { ...q, options: shuffle(q.options, rnd) };
+}
+
+// Ordna i tid (#3539, steg 2 i #1314): tre eller fyra händelser som ska läggas i tidsordning. Posten i data/quiz.json har
+// kind 'order' och bara händelsernas id; ordningen räknas fram ur händelsernas starter, så att inga årtal skrivs två gånger.
+// Mellan två grannar i ordningen måste det vara minst MIN_ORDER_GAP år (som i "Vad kom först?"), så att ordningen inte
+// hänger på osäkra årtal. Idén kommer ur benchmarken Wikitrivia; vi lånar frågetypen, inte innehållet.
+
+export const ORDER_SIZES = [3, 4];
+
+/**
+ * En fråga ur en post med kind 'order', eller null när händelser saknas, inte syns eller ligger för nära varandra.
+ * Ger { post, kind: 'order', answer: händelserna äldst först, options: samma händelser i en annan ordning, approx }.
+ */
+export function orderQuestion(post, byId, isVisible, rnd = Math.random) {
+  if (post.kind !== 'order' || !ORDER_SIZES.includes(post.events?.length)) return null;
+  const es = post.events.map(id => byId[id]);
+  if (es.some(e => !e || !isVisible(e.review))) return null;
+  if (new Set(post.events).size !== es.length) return null;
+  const answer = [...es].sort((a, b) => a.start - b.start);
+  for (let i = 1; i < answer.length; i++) if (answer[i].start - answer[i - 1].start < MIN_ORDER_GAP) return null;
+  let options = shuffle(answer, rnd);
+  // Aldrig redan rätt från början: då skulle det räcka att trycka uppifrån och ned
+  if (options.every((e, i) => e === answer[i])) options = [...answer.slice(1), answer[0]];
+  return { post, kind: 'order', answer, options, approx: answer.some(isApprox) };
+}
+
+/** Är ordningen order (en lista händelse-id eller händelser) exakt rätt för frågan q? */
+export const isOrderRight = (q, order) => order.length === q.answer.length
+  && order.every((x, i) => (x?.id ?? x) === q.answer[i].id);
+
+/** Nästa ordningsfråga i blandad ordning, utan upprepning förrän alla har kommit; null när ingen post ger en fråga. */
+export function nextOrder(posts, byId, isVisible, asked = new Set(), rnd = Math.random) {
+  const pool = (posts ?? []).map(p => orderQuestion(p, byId, isVisible, rnd)).filter(Boolean);
+  if (!pool.length) return null;
+  const fresh = pool.filter(q => !asked.has(q.post.id));
+  return shuffle(fresh.length ? fresh : pool, rnd)[0];
 }
