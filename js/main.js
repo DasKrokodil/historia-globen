@@ -419,6 +419,8 @@ async function start() {
   const loadCompare = () => (compareBar ??= import('./ui/comparebar.js').then(m => { const bar = m.createCompareBar(app); app.compare = bar.compare; return bar; })
     .catch(err => { compareBar = null; console.error('Jämförelsen kunde inte laddas', err); return null; }));
   $('btn-compare').addEventListener('click', async () => (await loadCompare())?.toggle());
+  // En delad länk med j och js (#3550): adressen öppnar jämförelsen. Ger null när det gick, annars varför det inte får (compare.blocked), eller 'load' när modulen inte gick att hämta
+  app.openCompare = async o => { const bar = await loadCompare(); return bar ? bar.open(o) : 'load'; };
   if (/[?&]jamfor=/.test(location.search)) {
     Promise.all([loadCompare(), import('./controllers/compare.js')]).then(([bar, m]) => { const y = m.compareYear(); if (bar && y !== null) bar.begin({ year: y }); });
   }

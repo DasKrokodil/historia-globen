@@ -15104,6 +15104,68 @@ async function run(browser, vp) {
     return `startade med före ${r.big} och efter ${r.big2}, knoppen flyttade linjen ${r.splitValue}→${r2.splitValue}, ${before.paints} ritningar kvar när bara huvudtiden flyttades`;
   });
 
+  // Delbar länk för jämförelsen (#3550): j (den andra tiden) och js (linjens läge i procent). y2 är tidsintervallets och används inte
+  await check('jämför två tider (#3550): länken med j och js öppnar jämförelsen på dator, adressen följer med och Escape tar bort den; på mobil vanlig vy med besked', async () => {
+    const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
+    const pg = await context.newPage();
+    const fel = [];
+    pg.on('pageerror', e => fel.push(e.message));
+    pg.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) fel.push(m.text()); });
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await pg.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await pg.route(u => isFont(u.href), r => r.abort());
+    }
+    const hashOf = async () => new URLSearchParams((await pg.evaluate(() => location.hash)).slice(1));
+    try {
+      await pg.goto(`${BASE}#y=1500&l=areas&j=1600&js=30`);
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (vp.name === 'mobil') {
+        await pg.waitForFunction(() => !document.getElementById('link-notice-card').hidden, null, { timeout: T.step });
+        const m = await pg.evaluate(() => ({ cmp: document.getElementById('globe-canvas').dataset.compare ?? null, comparing: document.getElementById('app').classList.contains('comparing'), notice: document.getElementById('link-notice-text').textContent, big: document.getElementById('year-big').textContent }));
+        if (m.cmp !== null || m.comparing) throw new Error(`jämförelsen är på i mobilbredd: ${JSON.stringify(m)}`);
+        if (m.notice !== sv['compare.blocked.narrow']) throw new Error(`beskedet om smal skärm saknas: "${m.notice}"`);
+        if (!m.big.includes('1500')) throw new Error(`huvudåret i länken öppnades inte: ${m.big}`);
+        if ((await hashOf()).has('j')) throw new Error('j ligger kvar i adressen fast jämförelsen inte öppnades');
+        if (fel.length) throw new Error(`fel i provsidan: ${fel.join(' | ')}`);
+        return 'vanlig vy med året 1500 och beskedet om att jämförelsen bara finns på dator';
+      }
+      await pg.waitForFunction(() => document.getElementById('app').classList.contains('comparing') && !!document.getElementById('globe-canvas').dataset.compare, null, { timeout: T.step });
+      const read = () => pg.evaluate(() => ({
+        big: document.getElementById('year-big').textContent, big2: document.getElementById('year-big-2').textContent,
+        line: parseFloat(document.getElementById('compare-line').style.left), valuetext: document.getElementById('compare-split').getAttribute('aria-valuetext'),
+        flag: document.getElementById('globe-canvas').dataset.compare, notice: document.getElementById('link-notice-card').hidden,
+      }));
+      const a = await read();
+      if (!a.big.includes('1500') || !a.big2.includes('1600') || !a.flag.startsWith('1600,')) throw new Error(`fel år i jämförelsen: ${JSON.stringify(a)}`);
+      if (Math.abs(a.line - 30) > 2.5) throw new Error(`skiljelinjen står vid ${a.line} procent, inte vid 30`);
+      if (!a.notice) throw new Error('en rad om trasig länk visas fast länken gick att öppna');
+      // Flytta linjen: adressen följer med efter en stund, och en omladdning ger samma vy
+      await pg.focus('#compare-split');
+      for (let i = 0; i < 10; i++) await pg.keyboard.press('ArrowRight');
+      await pg.waitForFunction(() => /js=(?!30)\d+/.test(location.hash), null, { timeout: T.step });
+      const h = await hashOf();
+      if (h.get('j') !== '1600' || h.get('y') !== '1500' || h.has('y2')) throw new Error(`adressen är fel: ${h}`);
+      const js = Number(h.get('js'));
+      if (!(js > 35 && js < 50)) throw new Error(`js ${js} följer inte linjen`);
+      await pg.reload();
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pg.waitForFunction(() => document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step });
+      const b = await read();
+      if (!b.big.includes('1500') || !b.big2.includes('1600') || Math.abs(b.line - js) > 2.5) throw new Error(`omladdningen gav en annan vy: ${JSON.stringify({ a, b, js })}`);
+      // Escape lämnar jämförelsen: j och js försvinner ur adressen
+      await pg.focus('#compare-split');
+      await pg.keyboard.press('Escape');
+      await pg.waitForFunction(() => !document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step });
+      await pg.waitForFunction(() => !/[&#]j=/.test(location.hash), null, { timeout: T.step });
+      if ((await hashOf()).has('js')) throw new Error('js ligger kvar i adressen efter Escape');
+      if (fel.length) throw new Error(`fel i provsidan: ${fel.join(' | ')}`);
+      return `öppnades med före 1500 och efter 1600, linjen vid ${a.line.toFixed(0)} procent och sedan ${js}, omladdningen gav samma vy`;
+    } finally {
+      await pg.close();
+    }
+  });
+
   await check('jämför två tider (#3484): två år på var sin bild utan att blandas, av för besökare och på mobil', async () => {
     const vanlig = await page.evaluate(() => ({ cmp: document.getElementById('globe-canvas').dataset.compare ?? null, hook: !!window.__jamfor }));
     if (vanlig.cmp !== null || vanlig.hook) throw new Error(`jämförelsen syns utan provparametern: ${JSON.stringify(vanlig)}`);

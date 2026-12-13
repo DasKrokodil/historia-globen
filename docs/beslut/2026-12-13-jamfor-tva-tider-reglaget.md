@@ -11,7 +11,7 @@
 - **Startparet:** den andra tiden hamnar tio steg efter huvudtiden; ligger huvudtiden så nära dagens datum att det inte ryms flyttas huvudtiden tillbaka, så att "efter" aldrig ligger före "före" (`defaultPair`).
 - **Den andra bilden ritas bara om när något i den ändrats** (kommentaren i #3485): `paintKey` (år, påslagna lager, kategorier, tagg, namnstorlek, zoomnivå, språk, bildstorlek) och `app.compare.invalidate()` när något har laddats klart (lagrens `refresh` och `refreshSoon`, platsernas gränser, typsnitt). Att huvudtiden flyttas eller spelas upp kostar ingen ny uppritning och uppladdning.
 - **Provparametern `?jamfor=<år>`** finns kvar och startar läget (på dator); den ger `window.__jamfor` till proven.
-- **Delbar länk (`#y=…&y2=…`)** hör till ett senare steg, som beslutat. Jämförelsen finns inte i adressen än.
+- **Delbar länk** kom i ett senare steg (#3550, [beslutet](2026-12-13-jamfor-delbar-lank.md)): `j` och `js` i adressen.
 
 ## Kvar från rapporten i #3485 (inte med i steg 3)
 - Bildlager, kartbottnar, spridning, grundkarta och Upptäcktsresornas dimma är fortsatt av i jämförelsen (`noCompare`, raden i Lager säger varför); de behöver minne per vy.

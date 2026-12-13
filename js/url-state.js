@@ -14,6 +14,10 @@
 //   t     en guidad tur som pågår (tur-id i data/turer/, #736); en länk med t startar turen
 //   s     turens steg (stegets id); saknas s börjar turen vid första steget
 //   u     ett elevuppdrag som pågår (uppdragets id i data/uppdrag.json, #741); en länk med u startar uppdraget
+//   j     jämförelsen av två tider (#248, #3550): den andra tiden ("efter"), som ett helt år; y är då "före". Bara på dator;
+//         på en smal skärm öppnas länken som vanlig vy med året y och ett besked. j gäller inte tillsammans med f, y2, t eller m
+//         (jämförelsen avslutar Fokus och intervallet och stoppas av turer, MODE_RULES). y2 är redan tidsintervallets slutår och används därför inte här
+//   js    skiljelinjens läge i jämförelsen, i hela procent av bredden (3–97); saknas js står linjen mitt (50). Utan j gör js ingenting
 //   m     läget: bara m=lektion finns (#795). Tillsammans med t startar länken turen som lektion med låst
 //         lagerval (lesson.lock i turen); utan en tur som är en lektionstur gör m ingenting
 //
@@ -47,13 +51,27 @@ export const LESSON_MODE = 'lektion';
 /** Lärarens väg i lektionsläget (#885): `r=lararen` i en lektionslänk ger knappen för elev- och lärarblad. Skrivs aldrig tillbaka till adressen. */
 export const TEACHER_ROLE = 'lararen';
 const num = x => String(Math.round(x * 10000) / 10000);
+/** Skiljelinjens läge i hela procent, inom det Globe.setCompareSplit släpper fram (3–97); utanför eller inget tal ger mitten. */
+const clampPercent = v => (Number.isFinite(v) ? Math.max(3, Math.min(97, Math.round(v))) : 50);
+/**
+ * Jämförelsen i en hash ("#…&j=<år>&js=<procent>", #3550) som { year, split } (split som andel 0,03–0,97), eller null när j saknas eller
+ * inte är ett helt år. Ett js som saknas eller inte är ett tal ger mitten. Kastar aldrig.
+ */
+export function decodeCompare(hash) {
+  const params = new URLSearchParams(String(hash ?? '').replace(/^#/, ''));
+  const j = params.get('j');
+  if (j == null || !/^-?\d{1,6}$/.test(j.trim())) return null;
+  const js = params.get('js');
+  const pct = js != null && /^\d{1,3}$/.test(js.trim()) ? clampPercent(Number(js)) : 50;
+  return { year: clampYear(Number(j), humanBounds), split: pct / 100 };
+}
 const humanBounds = { from: MIN_YEAR, to: MAX_YEAR };
 
 /**
  * Hashen för ett tillstånd från toJSON(). allCategories är alla kategorier som finns i datan: syns alla,
  * skrivs k inte ut, så att länken blir kort och fortsätter att visa alla när en ny kategori kommer till.
  */
-export function encodeHash(json, allCategories = [], tour = null, mission = null, mode = null) {
+export function encodeHash(json, allCategories = [], tour = null, mission = null, mode = null, compare = null) {
   const parts = [`y=${num(json.year)}`];
   if (json.yearEnd != null) parts.push(`y2=${num(json.yearEnd)}`);
   if (json.yearEnd != null && json.period && ID.test(json.period)) parts.push(`p=${json.period}`); // epoken som valdes (#980); äldre länkar saknar den
@@ -66,6 +84,10 @@ export function encodeHash(json, allCategories = [], tour = null, mission = null
   if (tour?.id && ID.test(tour.id)) {
     parts.push(`t=${tour.id}`);
     if (tour.step && ID.test(tour.step)) parts.push(`s=${tour.step}`);
+  }
+  if (compare && Number.isFinite(compare.year) && json.yearEnd == null && !json.focus && !tour?.id) { // jämförelsen (#3550): den andra tiden och linjens läge
+    parts.push(`j=${Math.round(compare.year)}`);
+    parts.push(`js=${clampPercent(compare.split * 100)}`);
   }
   if (mission && ID.test(mission)) parts.push(`u=${mission}`);
   if (mode === LESSON_MODE && tour?.id) parts.push(`m=${mode}`); // läget hör till en tur
@@ -150,7 +172,8 @@ export function decodeHash(hash) {
     try { state = fromJSON({ ...doc, focus: null }); } catch { return null; }
   }
   const problems = decodeProblems(text);
-  return { ...state, layers: layers ? state.layers : null, filters: filters ? state.filters : null, ...(problems.length ? { problems } : {}) };
+  const compare = decodeCompare(text);
+  return { ...state, layers: layers ? state.layers : null, filters: filters ? state.filters : null, ...(compare ? { compare } : {}), ...(problems.length ? { problems } : {}) };
 }
 
 /**
