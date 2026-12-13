@@ -1,4 +1,4 @@
-// Epokknapparna (#845 del 3, #965): periodToRange för de elva perioderna i data/perioder.json.
+// Epokknapparna (#845 del 3, #965): periodToRange för de tolv perioderna i data/perioder.json.
 // Körs med node --test 'tests/*.test.mjs'.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +10,7 @@ const doc = JSON.parse(readFileSync(new URL('../data/perioder.json', import.meta
 const all = doc.divisions.flatMap(d => d.periods);
 const r = id => periodToRange(all.find(p => p.id === id), MIN, MAX);
 
-test('det finns elva perioder', () => assert.equal(all.length, 11));
+test('det finns tolv perioder', () => assert.equal(all.length, 12));
 
 test('vanliga perioder behåller sina årtal och är varken klippta eller öppna', () => {
   assert.deepEqual(r('norden-800-1500'), { from: 800, to: 1500, clippedStart: false, openEnd: false });
@@ -21,6 +21,7 @@ test('vanliga perioder behåller sina årtal och är varken klippta eller öppna
   assert.deepEqual(r('nordisk-jarnalder'), { from: -499, to: 550, clippedStart: false, openEnd: false });
   assert.deepEqual(r('antiken'), { from: -799, to: 500, clippedStart: false, openEnd: false });
   assert.deepEqual(r('industrialiseringen'), { from: 1760, to: 1840, clippedStart: false, openEnd: false });
+  assert.deepEqual(r('jordbruket-vaxer-fram'), { from: -9999, to: -2499, clippedStart: false, openEnd: false });
 });
 
 test('stenålderns början följer tidslinjens gräns och klipps bara när det behövs', () => {
