@@ -1097,6 +1097,8 @@
   "jump.outsideFocus": "The year is outside what you are following ({from}–{to}).",
   "jump.outsideBounds": "Choose a year between {from} and {to}.",
   "flat.clusterLabel": "{n} events close together: {text}. Zoom in.",
+  "cluster.listTitle": "Events here",
+  "cluster.listLabel": "{n} events close together: {text}. Show list.",
   "sources.group.events": "Events and fun facts",
   "sources.group.empires": "States and areas",
   "sources.group.religions": "Religions",

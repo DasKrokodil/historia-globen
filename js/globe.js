@@ -24,6 +24,8 @@ const MAX_TILT = 1.25;
 const MAX_TILT_REGION = 85 * Math.PI / 180;
 /** Regionvyns zoom (#1644): så här mycket ut och in från ramen. */
 const REGION_ZOOM = [0.4, 3];
+/** Största zoom på den vanliga globen (setZoom). */
+const MAX_ZOOM = 3.2;
 const MOBILE_GLOBE_TEXTURE = 2048;
 /** Flödesbildens bredd (#399): 1024 × 512 som standard, högst 2048 × 1024 (beslutet 2026-12-11). */
 export const FLOW_TEXTURE = 1024;
@@ -469,12 +471,21 @@ export class Globe {
    * eller Fokus anger den absolut); hjulet, + och −, dubbeltrycket och nypningen zoomar regionvyn med zoomBy.
    */
   setZoom(z) {
-    if (this.region) { this.zoom = Math.min(3.2, Math.max(0.8, z)); this.onZoom?.(this.zoom); return; }
-    this.zoom = Math.min(3.2, Math.max(0.8, z));
+    if (this.region) { this.zoom = Math.min(MAX_ZOOM, Math.max(0.8, z)); this.onZoom?.(this.zoom); return; }
+    this.zoom = Math.min(MAX_ZOOM, Math.max(0.8, z));
     this.camera.position.z = this.baseDist / this.zoom;
     this._refreshArcs();
     this.onZoom?.(this.zoom);
     this.invalidate();
+  }
+
+  /**
+   * Hur mycket avstånden mitt på skärmen som mest kan växa av zoomen (#3551): förstoringen vid största zoom delat med nuvarande. 1 när zoomen
+   * redan är störst. Klustringen (js/ui/clusters.js, canSplit) avgör med det om en klunga någonsin kan delas av att zooma in.
+   */
+  zoomGain() {
+    const d = this.baseDist, mag = z => (d - 1) / (d / z - 1);
+    return Math.max(1, mag(MAX_ZOOM) / mag(this.zoom));
   }
 
   /** Besökarens zoom med faktorn f: regionvyns zoom när den är öppen, annars globens. */

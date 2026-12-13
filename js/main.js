@@ -23,6 +23,7 @@ import { MoonView } from './ui/moon.js';
 import { LayerMenu, loadViews } from './ui/layers.js';
 import { ReligionLegend, EmpireLegend, EmpireAreaPop } from './ui/legend.js';
 import { RoutePop } from './ui/routepop.js';
+import { ClusterList } from './ui/cluster-list.js';
 import { Help } from './ui/help.js';
 import { QuoteCard } from './ui/citat.js';
 import { Quiz } from './ui/quiz.js';
@@ -135,6 +136,11 @@ async function start() {
   // Funktionerna fylls i när varje controller skapas längre ner; anropen sker först efter starten.
   const narrow = matchMedia('(max-width: 760px)');
   const app = { $, data, views, state, store, registry, globe, flatMap, narrow, surfaces: createSurfaces() }; // surfaces: stängregistret (#894)
+  // Listan över en klunga som inte kan delas (#3551): ett tryck på en rad öppnar händelsen, som ett tryck på en enskild markör. Samma ruta på globen och i Platt karta.
+  app.clusterList = flatMap.clusterList = new ClusterList($('cluster-list'), {
+    onSelect: id => app.select(id),
+    fallbackFocus: () => (!$('flat-view').hidden ? $('flat-canvas') : $('globe-canvas')),
+  });
   // Hela tillståndet som JSON (#403): år, kamera, fokus, lager, kategorier och Lugn rörelse. Används av #64/#501.
   app.snapshot = () => toJSON(state, globe.view);
   // Det lagren får när de skapas: klotet, datan och vägar tillbaka till main.js (omritning, faktarutor)
@@ -762,6 +768,8 @@ async function start() {
   // Religionens och vägens ruta på kartan är popovers som rikets (#3495): de stod förut bara i den handskrivna listan OVERLAY_IDS
   surfaces.watch('religion-pop', $('religion-pop'), 'popover', () => relLegend.hidePop(), { opener: mapOpener });
   surfaces.watch('route-pop', $('route-pop'), 'popover', () => routePop.hide(), { opener: mapOpener });
+  // Listan över en klunga (#3551) är också en popover: krysset, tryck utanför och Escape stänger den, och fokus går tillbaka till klungknappen
+  surfaces.watch('cluster-list', $('cluster-list'), 'popover', refocus => app.clusterList.hide(refocus ? 'anchor' : null), { opener: () => app.clusterList.anchor });
   // Platskortet (#1865) stänger som krysset (platsen följs kvar) och har egen Escape-lyssnare i panel.js, så det är inte med i det centrala Escape.
   // En dialog stänger kortet (#3495), utom när den öppnades inifrån kortet (Hjälpens ordförklaringar #2471, Förslag om platsen)
   const placeCardOpen = () => !$('detail').hidden && $('detail').classList.contains('detail-place');
