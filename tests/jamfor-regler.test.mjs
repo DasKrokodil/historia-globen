@@ -1,7 +1,7 @@
 // Jämför två tider (#3485): de rena reglerna i js/compare-rules.js (andra årtalets reglage, skiljelinjens plats, startparet).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sliderFromYear, yearFromSlider, splitFraction, defaultPair, paintKey, SLIDER_MAX, DEFAULT_STEPS } from '../js/compare-rules.js';
+import { sliderFromYear, yearFromSlider, splitFraction, sliderFromSplit, defaultPair, paintKey, SLIDER_MAX, DEFAULT_STEPS } from '../js/compare-rules.js';
 import { Timeline } from '../js/timeline.js';
 
 const scales = Timeline.prototype.scales;
@@ -64,4 +64,20 @@ test('paintKey: huvudtidens år ingår inte, men allt som syns i den andra bilde
     ['språket', paintKey(1923, s, view, ['en', 4096])],
     ['bildens storlek', paintKey(1923, s, view, ['sv', 2048])],
   ]) assert.notEqual(key, base, `${what} ska ändra nyckeln`);
+});
+
+test('sliderFromSplit är det omvända till splitFraction (delad länk, #3550)', () => {
+  for (const width of [820, 1024, 1400, 1920]) {
+    for (const pct of [3, 10, 30, 50, 70, 97]) {
+      const value = sliderFromSplit(pct / 100, 5, 95, width, 44);
+      assert.ok(value >= 5 && value <= 95, `${width}/${pct}: ${value}`);
+      const back = splitFraction(value, 5, 95, width, 44);
+      // reglaget är i hela steg: tillbaka hamnar linjen inom ett steg (en 90-del av den räckvidd knappen går)
+      assert.ok(Math.abs(back - pct / 100) < (width - 44) / 90 / width + 0.012, `${width}/${pct}: ${back}`);
+    }
+  }
+  assert.equal(sliderFromSplit(0.5, 5, 95, 1000, 44), 50);
+  assert.equal(sliderFromSplit(0, 5, 95, 1000, 44), 5);
+  assert.equal(sliderFromSplit(1, 5, 95, 1000, 44), 95);
+  assert.equal(sliderFromSplit(0.5, 5, 95, 0, 44), 50, 'utan mått: mitten');
 });
