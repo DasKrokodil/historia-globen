@@ -67,7 +67,7 @@ export class QuoteCard {
    */
   async renderStrip(date = new Date()) {
     if (!this.strip) return;
-    const [quote] = await Promise.all([this.today(date), loadSources().catch(err => console.warn('Källregistret kunde inte laddas', err))]);
+    const quote = await this.today(date); // källregistret (2,4 MB) laddas inte här utan när någon närmar sig källänken (se nedan)
     if (!quote) { this.strip.hidden = true; return; }
     const sameLang = quote.original.lang.split('-')[0] === LANG;
     const translated = !sameLang && !!quote.translation;
@@ -92,11 +92,30 @@ export class QuoteCard {
     if (quote.work) by.append(el('span', 'qs-work', `, ${t(quote.work)}`));
     by.append(el('span', 'qs-year', formatEventTime(span(quote))));
     const actions = el('p', 'qs-actions');
-    const entry = this.data.srcById?.[quote.sources?.[0]?.id];
-    if (entry?.url) {
+    const sourceId = quote.sources?.[0]?.id;
+    if (sourceId) {
+      // Källregistret laddas först när någon pekar på, fokuserar eller trycker på länken, så att sidstarten inte hämtar 2,4 MB (#337, #891).
+      // Länken får sin adress då; ett tryck innan den är klar väntar in registret och öppnar sedan källan.
       const a = el('a', 'qs-source', ui('quote.strip.source'));
-      a.href = entry.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.setAttribute('aria-label', ui('quote.strip.sourceLabel', { title: entry.title }));
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.setAttribute('role', 'link'); a.tabIndex = 0;
+      const arm = () => loadSources().then(byId => {
+        const entry = byId[sourceId];
+        if (entry?.url && !a.hasAttribute('href')) {
+          a.href = entry.url;
+          a.removeAttribute('role'); a.removeAttribute('tabindex');
+          a.setAttribute('aria-label', ui('quote.strip.sourceLabel', { title: entry.title }));
+        }
+        return entry;
+      }).catch(err => { console.warn('Källregistret kunde inte laddas', err); return null; });
+      for (const type of ['pointerenter', 'focus', 'touchstart']) a.addEventListener(type, arm, { passive: true });
+      a.addEventListener('keydown', e => { if (e.key === 'Enter' && !a.hasAttribute('href')) a.click(); });
+      a.addEventListener('click', async e => {
+        if (a.hasAttribute('href')) return;
+        e.preventDefault();
+        const entry = await arm();
+        if (entry?.url) window.open(entry.url, '_blank', 'noopener,noreferrer'); // blockeras den är adressen nu satt, så nästa tryck följer länken
+      });
       actions.append(a);
     }
     const parts = [head, text, by, actions];

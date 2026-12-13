@@ -4784,12 +4784,19 @@ async function run(browser, vp) {
       const errs = [];
       lp.on('pageerror', e => errs.push(e.message));
       lp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) errs.push(m.text()); });
+      let registerHamtat = false;
+      lp.on('request', r => { if (/\/data\/sources\.json/.test(r.url())) registerHamtat = true; });
       try {
         await lp.addInitScript(stubbaTurnstile);
         await lp.setViewportSize({ width, height: 800 });
         await lp.goto(`${BASE}?ny=3558-${width}-${lang}&lang=${lang}#y=1325`);
         await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { timeout: T.step });
+        // Källregistret (2,4 MB) laddas inte vid sidstart utan när någon närmar sig källänken (#337, #891)
+        await lp.waitForTimeout(500);
+        if (registerHamtat) throw new Error(`${width} px ${lang}: källregistret hämtades redan vid sidstart, bara för raden med dagens citat`);
+        await lp.locator('#quote-strip .qs-source').focus();
+        await lp.waitForFunction(() => /^https:\/\//.test(document.querySelector('#quote-strip .qs-source')?.href ?? ''), null, { timeout: T.step });
         const m = await lp.evaluate(() => {
           const strip = document.getElementById('quote-strip'), r = strip.getBoundingClientRect();
           const rect = e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, r: b.right, b: b.bottom }; };
