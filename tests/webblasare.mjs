@@ -306,6 +306,10 @@ async function waitDiag(pg, label, sink, selector, timeout) {
 async function newTestContext(browser, opts) {
   const c = await browser.newContext(opts);
   await c.addInitScript(textifyConsoleErrors);
+  // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
+  // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
+  // tests/feedback.test.mjs), så alla provsidor får samma stub som de kontroller som öppnar formuläret redan hade.
+  await c.addInitScript(stubbaTurnstile);
   // Webbläsarens buffert för resursmätning rymmer som standard 250 poster. Sidan hämtar nu fler filer än så innan en bildlagerskiva
   // laddas, och då saknas skivan i performance.getEntriesByType('resource') fast den laddats (istidens kust, Ortelius 1570, människans
   // spridning). Bufferten görs stor nog, så att kontrollerna kan kräva att bilden verkligen hämtades, lika strängt som förut.
@@ -2455,7 +2459,9 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage();
     const notes = [];
     try {
-      // 1. Källregistret svarar 503 först efter att sidan har fungerat: Om källorna ger besked, och nästa öppning går igenom
+      // 1. Källregistret svarar 503: Om källorna ger besked, och nästa öppning går igenom. Dagens citat (#3558) hämtar registret redan vid start,
+      //    så felet måste finnas redan när sidan laddas; annars ligger registret i minnet och dialogen aldrig ser felet. Sidan ska fungera ändå (citatraden loggar bara en varning).
+      await tp.route('**/data/sources.json*', r => r.fulfill({ status: 503, body: 'nere' }));
       await tp.goto(`${BASE}?ny=mf1#y=1943`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       const openSources = async () => {
@@ -2464,7 +2470,6 @@ async function run(browser, vp) {
         }
         await tapReal(tp, '#btn-sources', 'Källor');
       };
-      await tp.route('**/data/sources.json*', r => r.fulfill({ status: 503, body: 'nere' }));
       await openSources();
       await tp.waitForFunction(() => /kunde inte laddas/.test(document.getElementById('sources-dialog')?.textContent ?? ''), null, { timeout: T.step });
       await tp.unroute('**/data/sources.json*');
@@ -4783,12 +4788,19 @@ async function run(browser, vp) {
       const errs = [];
       lp.on('pageerror', e => errs.push(e.message));
       lp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) errs.push(m.text()); });
+      let registerHamtat = false;
+      lp.on('request', r => { if (/\/data\/sources\.json/.test(r.url())) registerHamtat = true; });
       try {
         await lp.addInitScript(stubbaTurnstile);
         await lp.setViewportSize({ width, height: 800 });
         await lp.goto(`${BASE}?ny=3558-${width}-${lang}&lang=${lang}#y=1325`);
         await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { timeout: T.step });
+        // Källregistret (2,4 MB) laddas inte vid sidstart utan när någon närmar sig källänken (#337, #891)
+        await lp.waitForTimeout(500);
+        if (registerHamtat) throw new Error(`${width} px ${lang}: källregistret hämtades redan vid sidstart, bara för raden med dagens citat`);
+        await lp.locator('#quote-strip .qs-source').focus();
+        await lp.waitForFunction(() => /^https:\/\//.test(document.querySelector('#quote-strip .qs-source')?.href ?? ''), null, { timeout: T.step });
         const m = await lp.evaluate(() => {
           const strip = document.getElementById('quote-strip'), r = strip.getBoundingClientRect();
           const rect = e => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, r: b.right, b: b.bottom }; };
@@ -11852,7 +11864,8 @@ async function run(browser, vp) {
       if (!reached) throw new Error('knappen nås inte med Tab');
       await tp.keyboard.press('Enter');
       await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Aotearoa/.test(document.getElementById('focus-title').textContent), null, { timeout: T.step });
-      if (!(await tp.isHidden('#places-here'))) throw new Error('raden står kvar medan platsen följs');
+      // Raden uppdateras av en pollning (POLL_MS i js/ui/places-here.js), inte i samma stund som fokusraden visas: vänta in att den döljs. Kravet är oförändrat.
+      await tp.waitForFunction(() => document.getElementById('places-here').hidden, null, { timeout: T.step }).catch(() => { throw new Error('raden står kvar medan platsen följs'); });
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `${vp.width} px: raden, Tab och Enter följer platsen direkt, knappen ${Math.round(row.h)} px hög`;
     } finally { await tctx.close(); }
@@ -15613,59 +15626,67 @@ async function run(browser, vp) {
   // Bara på dator: i mobilbredd är knappen dold. Provet lämnar jämförelsen stängd (huvudtidens år har flyttats ett steg)
   await check('jämför två tider (#3485): knapp, andra årtal, reglage, skiljelinje och Escape, på dator och stående mobil', async () => {
     const mobil = vp.name === 'mobil';
-    if (mobil) { await page.click('#more-toggle'); await page.waitForSelector('#btn-compare', { state: 'visible', timeout: T.step }); } // mobilens knapp ligger i menyn (#3550)
-    await page.click('#btn-compare');
-    await page.waitForSelector('#compare-bar', { state: 'visible', timeout: T.step });
-    const read = () => page.evaluate(() => ({
-      comparing: document.getElementById('app').classList.contains('comparing'), pressed: document.getElementById('btn-compare').getAttribute('aria-pressed'),
-      big: document.getElementById('year-big').textContent, big2: document.getElementById('year-big-2').textContent, out: document.getElementById('compare-year-out').textContent,
-      split: document.getElementById('compare-split').getAttribute('aria-valuetext'), splitValue: Number(document.getElementById('compare-split').value),
-      line: parseFloat(document.getElementById('compare-line').style.left), focus: document.activeElement?.id, flag: document.getElementById('globe-canvas').dataset.compare ?? null,
-      paints: Number(document.getElementById('globe-canvas').dataset.compare?.split(',')[2] ?? NaN), track: document.getElementById('compare-track').getAttribute('aria-valuetext'),
-    }));
-    let r = await read();
-    if (!r.comparing || r.pressed !== 'true' || !r.flag) throw new Error(`jämförelsen startade inte: ${JSON.stringify(r)}`);
-    if (r.focus !== 'compare-split') throw new Error(`fokus ska stå på skiljelinjens knopp: ${r.focus}`);
-    if (Number(r.big2.replace(/\D/g, '')) <= Number(r.big.replace(/\D/g, ''))) throw new Error(`"efter" ligger inte efter "före": ${r.big} och ${r.big2}`);
-    if (!/Före: .*, efter: .*\d+ procent/.test(r.split)) throw new Error(`knoppen säger inte vilka år som jämförs: ${r.split}`);
-    // Skiljelinjen: pilarna flyttar knoppen, linjen och uppläsningen
-    await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft');
-    const r2 = await read();
-    if (!(r2.splitValue === r.splitValue - 2 && r2.line < r.line && r2.split !== r.split)) throw new Error(`pilarna flyttade inte skiljelinjen: ${JSON.stringify({ före: [r.splitValue, r.line], efter: [r2.splitValue, r2.line] })}`);
-    // Det andra tidsreglaget: pilarna byter den andra tiden och bara den
-    await page.focus('#compare-track');
-    await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
-    await page.waitForFunction(y => document.getElementById('compare-year-out').textContent !== y, r.out, { timeout: T.step });
-    const r3 = await read();
-    if (r3.big !== r.big || !r3.flag.startsWith(`${Number(r3.out.replace(/\D/g, ''))},`) || r3.paints <= r.paints) throw new Error(`den andra tiden ändrades inte som väntat: ${JSON.stringify({ r, r3 })}`);
-    // Huvudtiden flyttas: den andra bilden ritas inte om (ingen ny uppladdning för något som inte ändrats)
-    await page.waitForTimeout(600);
-    const before = await read();
-    await page.evaluate(() => document.querySelector('.step[data-step="1"]').click());
-    await page.waitForTimeout(600);
-    const after = await read();
-    if (after.big === before.big) throw new Error('huvudtiden flyttades inte av stegknappen');
-    if (after.paints !== before.paints) throw new Error(`den andra bilden ritades om fast bara huvudtiden flyttades: ${before.paints} → ${after.paints}`);
-    if (!/Före: \d+/.test(after.split) || after.split === before.split) throw new Error(`knoppens uppläsning följer inte huvudtiden: ${before.split} → ${after.split}`);
-    // Det andra årtalet öppnar samma Hoppa till år-ruta, och hoppet gäller bara den andra tiden
-    const jump2 = mobil ? '#compare-jump' : '#year-jump-2'; // mobilen: knappen i raden Efter, masthead-knappen är dold (#3550)
-    if (mobil && await page.isVisible('#year-jump-2')) throw new Error('masthead-knappen för "efter" syns i mobilbredd');
-    await page.click(jump2);
-    await page.waitForSelector('#jump-pop', { state: 'visible', timeout: T.step });
-    await page.fill('#jump-input', '1500');
-    await page.keyboard.press('Enter');
-    await page.waitForFunction(() => document.getElementById('year-big-2').textContent === '1500', null, { timeout: T.step });
-    const r4 = await read();
-    if (r4.big !== after.big || r4.out !== '1500' || !r4.flag.startsWith('1500,')) throw new Error(`hopp i andra årtalet gick fel: ${JSON.stringify(r4)}`);
-    if ((await page.getAttribute(jump2, 'aria-expanded')) !== 'false') throw new Error('årshoppet stängdes inte efter hoppet');
-    // Escape i jämförelsens delar lämnar jämförelsen och ger fokus tillbaka till knappen; bilden och sfären släpps
-    await page.focus('#compare-split');
-    await page.keyboard.press('Escape');
-    await page.waitForFunction(() => !document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step });
-    const r5 = await read();
-    if (r5.flag !== null || r5.pressed !== 'false' || r5.focus !== (mobil ? 'year-jump' : 'btn-compare')) throw new Error(`jämförelsen lämnades inte rent: ${JSON.stringify(r5)}`);
-    if (await page.isVisible('#compare-bar') || await page.isVisible('#year-jump-2') || await page.isVisible('#compare-divider')) throw new Error('jämförelsens delar syns efter att den lämnats');
-    return `startade med före ${r.big} och efter ${r.big2}, knoppen flyttade linjen ${r.splitValue}→${r2.splitValue}, ${before.paints} ritningar kvar när bara huvudtiden flyttades`;
+    // Jämförelsen startar bara på klotet (compare.blocked() ger 'flat' i Platt vy). Provet Platt vy öppnas ovan lämnar Platt vy öppen i det här jobbet,
+    // så provet stänger den först och ställer tillbaka den efteråt, så att Platt vy stängs nedan hittar den som förut (kravet på jämförelsen är oförändrat).
+    const varFlat = await page.isVisible('#flat-view');
+    if (varFlat) { await clickView('#btn-flat'); await hidden('#flat-view'); }
+    try {
+      if (mobil) { await page.click('#more-toggle'); await page.waitForSelector('#btn-compare', { state: 'visible', timeout: T.step }); } // mobilens knapp ligger i menyn (#3550)
+      await page.click('#btn-compare');
+      await page.waitForSelector('#compare-bar', { state: 'visible', timeout: T.step });
+      const read = () => page.evaluate(() => ({
+        comparing: document.getElementById('app').classList.contains('comparing'), pressed: document.getElementById('btn-compare').getAttribute('aria-pressed'),
+        big: document.getElementById('year-big').textContent, big2: document.getElementById('year-big-2').textContent, out: document.getElementById('compare-year-out').textContent,
+        split: document.getElementById('compare-split').getAttribute('aria-valuetext'), splitValue: Number(document.getElementById('compare-split').value),
+        line: parseFloat(document.getElementById('compare-line').style.left), focus: document.activeElement?.id, flag: document.getElementById('globe-canvas').dataset.compare ?? null,
+        paints: Number(document.getElementById('globe-canvas').dataset.compare?.split(',')[2] ?? NaN), track: document.getElementById('compare-track').getAttribute('aria-valuetext'),
+      }));
+      let r = await read();
+      if (!r.comparing || r.pressed !== 'true' || !r.flag) throw new Error(`jämförelsen startade inte: ${JSON.stringify(r)}`);
+      if (r.focus !== 'compare-split') throw new Error(`fokus ska stå på skiljelinjens knopp: ${r.focus}`);
+      if (Number(r.big2.replace(/\D/g, '')) <= Number(r.big.replace(/\D/g, ''))) throw new Error(`"efter" ligger inte efter "före": ${r.big} och ${r.big2}`);
+      if (!/Före: .*, efter: .*\d+ procent/.test(r.split)) throw new Error(`knoppen säger inte vilka år som jämförs: ${r.split}`);
+      // Skiljelinjen: pilarna flyttar knoppen, linjen och uppläsningen
+      await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft');
+      const r2 = await read();
+      if (!(r2.splitValue === r.splitValue - 2 && r2.line < r.line && r2.split !== r.split)) throw new Error(`pilarna flyttade inte skiljelinjen: ${JSON.stringify({ före: [r.splitValue, r.line], efter: [r2.splitValue, r2.line] })}`);
+      // Det andra tidsreglaget: pilarna byter den andra tiden och bara den
+      await page.focus('#compare-track');
+      await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(y => document.getElementById('compare-year-out').textContent !== y, r.out, { timeout: T.step });
+      const r3 = await read();
+      if (r3.big !== r.big || !r3.flag.startsWith(`${Number(r3.out.replace(/\D/g, ''))},`) || r3.paints <= r.paints) throw new Error(`den andra tiden ändrades inte som väntat: ${JSON.stringify({ r, r3 })}`);
+      // Huvudtiden flyttas: den andra bilden ritas inte om (ingen ny uppladdning för något som inte ändrats)
+      await page.waitForTimeout(600);
+      const before = await read();
+      await page.evaluate(() => document.querySelector('.step[data-step="1"]').click());
+      await page.waitForTimeout(600);
+      const after = await read();
+      if (after.big === before.big) throw new Error('huvudtiden flyttades inte av stegknappen');
+      if (after.paints !== before.paints) throw new Error(`den andra bilden ritades om fast bara huvudtiden flyttades: ${before.paints} → ${after.paints}`);
+      if (!/Före: \d+/.test(after.split) || after.split === before.split) throw new Error(`knoppens uppläsning följer inte huvudtiden: ${before.split} → ${after.split}`);
+      // Det andra årtalet öppnar samma Hoppa till år-ruta, och hoppet gäller bara den andra tiden
+      const jump2 = mobil ? '#compare-jump' : '#year-jump-2'; // mobilen: knappen i raden Efter, masthead-knappen är dold (#3550)
+      if (mobil && await page.isVisible('#year-jump-2')) throw new Error('masthead-knappen för "efter" syns i mobilbredd');
+      await page.click(jump2);
+      await page.waitForSelector('#jump-pop', { state: 'visible', timeout: T.step });
+      await page.fill('#jump-input', '1500');
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.getElementById('year-big-2').textContent === '1500', null, { timeout: T.step });
+      const r4 = await read();
+      if (r4.big !== after.big || r4.out !== '1500' || !r4.flag.startsWith('1500,')) throw new Error(`hopp i andra årtalet gick fel: ${JSON.stringify(r4)}`);
+      if ((await page.getAttribute(jump2, 'aria-expanded')) !== 'false') throw new Error('årshoppet stängdes inte efter hoppet');
+      // Escape i jämförelsens delar lämnar jämförelsen och ger fokus tillbaka till knappen; bilden och sfären släpps
+      await page.focus('#compare-split');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step });
+      const r5 = await read();
+      if (r5.flag !== null || r5.pressed !== 'false' || r5.focus !== (mobil ? 'year-jump' : 'btn-compare')) throw new Error(`jämförelsen lämnades inte rent: ${JSON.stringify(r5)}`);
+      if (await page.isVisible('#compare-bar') || await page.isVisible('#year-jump-2') || await page.isVisible('#compare-divider')) throw new Error('jämförelsens delar syns efter att den lämnats');
+      return `startade med före ${r.big} och efter ${r.big2}, knoppen flyttade linjen ${r.splitValue}→${r2.splitValue}, ${before.paints} ritningar kvar när bara huvudtiden flyttades`;
+    } finally {
+      if (varFlat) { await clickView('#btn-flat'); await visible('#flat-view'); }
+    }
   });
 
   // Delbar länk för jämförelsen (#3550): j (den andra tiden) och js (linjens läge i procent). y2 är tidsintervallets och används inte
@@ -23963,6 +23984,7 @@ async function runReflow(browser) {
 // Lugn rörelse (#246, #406) ska slås på automatiskt för besökare som valt reducerad rörelse i systemet.
 async function runReducedMotion(browser) {
   const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, reducedMotion: 'reduce' });
+  await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } }); // Standardvyn visar händelser och etiketter; en ny besökares startvy (#2559) har inga
   const page = await context.newPage();
   if (THREE_LOCAL) {
     const body = fs.readFileSync(THREE_LOCAL, 'utf8');
@@ -24001,6 +24023,7 @@ async function runPresentation(browser) {
     { name: 'presentation-zoom-400', width: 350, height: 225 },
   ]) {
     const context = await newTestContext(browser, { viewport: vp, deviceScaleFactor: 1, reducedMotion: vp.name === 'presentation-mobil' ? 'reduce' : 'no-preference' });
+    await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } }); // Standardvyn visar händelser och etiketter; en ny besökares startvy (#2559) har inga
     const page = await context.newPage();
     const errors = [];
     page.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) pushConsole(errors, m); });
