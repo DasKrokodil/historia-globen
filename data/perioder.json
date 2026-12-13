@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/perioder@1",
-  "note": "Epoker enligt den svenska kursplanen i historia (Lgr22, gäller från 2022-07-01), beslut DasKrokodil 2026-11-08 (#845, #476). Bara de ungefärliga årtalen och stadiet (årskurserna) är hämtade ur Skolverkets centrala innehåll; periodnamnen är våra egna korta formuleringar, och ingen text är kopierad (beslut 2026-11-08, docs/beslut/2026-11-08-epoknamn-egna-formuleringar.md). Perioderna överlappar eftersom de hör till olika stadier. Epoknamn som läroplanen nämner utan årtal (stenålder, antiken m.fl.) ligger inte i lgr22. Del 2a (2026-11-08) är de tre nordiska åldrarna i en egen indelning, norden-forntid, med Historiska museets årtal; Del 2b börjar med antiken i en egen indelning, antiken (källorna är oense om slutet); industrialiseringen (2026-11-08) är en egen indelning, döpt om 2026-11-09 till den brittiska industriella revolutionen (#978) med källorna oense om början och slut; jordbruk och högkulturer väntar (Egypten har bara ett startår; Uruk-perioden ryms sedan tidslinjen började gå tillbaka till 100 000 f.Kr., #1088). Appen läser filen för epokknapparna i intervallformuläret (#965).",
+  "note": "Epoker enligt den svenska kursplanen i historia (Lgr22, gäller från 2022-07-01), beslut DasKrokodil 2026-11-08 (#845, #476). Bara de ungefärliga årtalen och stadiet (årskurserna) är hämtade ur Skolverkets centrala innehåll; periodnamnen är våra egna korta formuleringar, och ingen text är kopierad (beslut 2026-11-08, docs/beslut/2026-11-08-epoknamn-egna-formuleringar.md). Perioderna överlappar eftersom de hör till olika stadier. Epoknamn som läroplanen nämner utan årtal (stenålder, antiken m.fl.) ligger inte i lgr22. Del 2a (2026-11-08) är de tre nordiska åldrarna i en egen indelning, norden-forntid, med Historiska museets årtal; Del 2b börjar med antiken i en egen indelning, antiken (källorna är oense om slutet); industrialiseringen (2026-11-08) är en egen indelning, döpt om 2026-11-09 till den brittiska industriella revolutionen (#978) med källorna oense om början och slut; jordbrukets början (2026-12-13, #3479) är en egen indelning, jordbrukets-borjan, med källorna oense om början och slut; högkulturer väntar (Egypten har bara ett startår; Uruk-perioden ryms sedan tidslinjen började gå tillbaka till 100 000 f.Kr., #1088). Appen läser filen för epokknapparna i intervallformuläret (#965).",
   "divisions": [
     {
       "id": "lgr22",
@@ -397,6 +397,50 @@
           },
           "sources": [
             "wp-industrial-revolution"
+          ],
+          "review": "source-checked"
+        }
+      ]
+    },
+    {
+      "id": "jordbrukets-borjan",
+      "name": {
+        "sv": "Jordbrukets början (på flera håll i världen)",
+        "en": "The beginnings of farming (in several parts of the world)",
+        "de": "Die Anfänge des Ackerbaus (an mehreren Orten der Welt)",
+        "es": "Los inicios de la agricultura (en varias partes del mundo)",
+        "fr": "Les débuts de l’agriculture (en plusieurs régions du monde)"
+      },
+      "simplification": {
+        "sv": "Jordbruket uppstod inte på en gång utan på egen hand på flera håll i världen och vid olika tider. Perioden går från de tidigaste spåren i Bördiga halvmånen, cirka 10 000 f.Kr., till tämjningen av inhemska växter i östra Nordamerika, cirka 2500 f.Kr., enligt engelska Wikipedia. Årtalen är ungefärliga och källorna är inte överens om dem, så indelningen är en förenkling.",
+        "en": "Farming did not arise all at once but independently in several parts of the world and at different times. The period runs from the earliest traces in the Fertile Crescent, about 10,000 BC, to the domestication of native plants in eastern North America, about 2500 BC, according to English Wikipedia. The years are approximate and the sources do not agree on them, so the division is a simplification.",
+        "de": "Der Ackerbau entstand nicht auf einmal, sondern unabhängig an mehreren Orten der Welt und zu verschiedenen Zeiten. Der Zeitraum reicht von den frühesten Spuren im Fruchtbaren Halbmond, um 10.000 v. Chr., bis zur Domestizierung einheimischer Pflanzen im östlichen Nordamerika, um 2500 v. Chr., laut der englischen Wikipedia. Die Jahreszahlen sind ungefähr und die Quellen sind sich darüber nicht einig; die Einteilung ist daher eine Vereinfachung.",
+        "es": "La agricultura no surgió de una vez, sino por su cuenta en varias partes del mundo y en distintos momentos. El período va desde los primeros indicios en el Creciente Fértil, hacia 10 000 a. C., hasta la domesticación de plantas autóctonas en el este de Norteamérica, hacia 2500 a. C., según la Wikipedia en inglés. Los años son aproximados y las fuentes no coinciden en ellos, así que la división es una simplificación.",
+        "fr": "L’agriculture n’est pas apparue d’un coup, mais de façon indépendante dans plusieurs régions du monde et à des époques différentes. La période va des plus anciennes traces dans le Croissant fertile, vers 10 000 av. J.-C., à la domestication de plantes locales dans l’est de l’Amérique du Nord, vers 2500 av. J.-C., selon Wikipédia en anglais. Les années sont approximatives et les sources ne s’accordent pas sur elles ; cette division est donc une simplification."
+      },
+      "periods": [
+        {
+          "id": "jordbruket-vaxer-fram",
+          "start": -9999,
+          "end": -2499,
+          "edtf": "-9999~/-2499~",
+          "name": {
+            "sv": "Jordbruket växer fram, cirka 10 000–2500 f.Kr.",
+            "en": "Farming emerges, c. 10,000–2500 BC",
+            "de": "Der Ackerbau entsteht, um 10.000–2500 v. Chr.",
+            "es": "Surge la agricultura, hacia 10 000–2500 a. C.",
+            "fr": "L’agriculture apparaît, vers 10 000–2500 av. J.-C."
+          },
+          "note": {
+            "sv": "Källorna skiljer sig om början och slutet. Engelska Wikipedia (Neolithic Revolution) anger 10 000–8000 f.Kr. för början i Bördiga halvmånen, men också att jordbruket kom i Västasien för 10 000–9 000 år sedan och att matproducerande samhällen i Levanten kan spåras till cirka 12 000 f.Kr. För östra Nordamerika anger samma artikel cirka 2500 f.Kr. i texten men 4 000–3 000 år sedan i en kartbild, och artikeln om Eastern Agricultural Complex sätter de första tämjda växterna vid Riverton till 1800 f.Kr. Här används 10 000 och 2500 f.Kr.",
+            "en": "The sources differ on the start and the end. English Wikipedia (Neolithic Revolution) gives 10,000–8000 BC for the beginning in the Fertile Crescent, but also says that farming appeared in West Asia 10,000–9,000 years ago and that food-producing societies in the Levant can be traced to about 12,000 BC. For eastern North America the same article gives about 2500 BC in the text but 4,000–3,000 years ago in a map, and the article on the Eastern Agricultural Complex dates the first domesticated plants at Riverton to 1800 BC. Here 10,000 and 2500 BC are used.",
+            "de": "Die Quellen weichen bei Beginn und Ende voneinander ab. Die englische Wikipedia (Neolithic Revolution) nennt 10.000–8000 v. Chr. für den Beginn im Fruchtbaren Halbmond, sagt aber auch, der Ackerbau sei in Westasien vor 10.000–9.000 Jahren aufgekommen und Nahrungsmittel erzeugende Gesellschaften in der Levante ließen sich bis etwa 12.000 v. Chr. zurückverfolgen. Für das östliche Nordamerika nennt derselbe Artikel im Text etwa 2500 v. Chr., in einer Karte aber vor 4.000–3.000 Jahren, und der Artikel über den Eastern Agricultural Complex datiert die ersten domestizierten Pflanzen in Riverton auf 1800 v. Chr. Hier werden 10.000 und 2500 v. Chr. verwendet.",
+            "es": "Las fuentes difieren sobre el comienzo y el final. La Wikipedia en inglés (Neolithic Revolution) indica 10 000–8000 a. C. para el comienzo en el Creciente Fértil, pero también que la agricultura apareció en Asia occidental hace 10 000–9000 años y que las sociedades productoras de alimentos del Levante se remontan a hacia 12 000 a. C. Para el este de Norteamérica, el mismo artículo da hacia 2500 a. C. en el texto, pero hace 4000–3000 años en un mapa, y el artículo sobre el Eastern Agricultural Complex fecha las primeras plantas domesticadas de Riverton en 1800 a. C. Aquí se usan 10 000 y 2500 a. C.",
+            "fr": "Les sources divergent sur le début et la fin. Wikipédia en anglais (Neolithic Revolution) indique 10 000–8000 av. J.-C. pour le début dans le Croissant fertile, mais aussi que l’agriculture est apparue en Asie occidentale il y a 10 000 à 9 000 ans et que les sociétés productrices de nourriture du Levant remontent à environ 12 000 av. J.-C. Pour l’est de l’Amérique du Nord, le même article donne vers 2500 av. J.-C. dans le texte, mais il y a 4 000 à 3 000 ans sur une carte, et l’article sur l’Eastern Agricultural Complex date les premières plantes domestiquées de Riverton de 1800 av. J.-C. Ici, 10 000 et 2500 av. J.-C. sont utilisés."
+          },
+          "sources": [
+            "wp-neolithic-revolution",
+            "wp-eastern-agricultural-complex"
           ],
           "review": "source-checked"
         }

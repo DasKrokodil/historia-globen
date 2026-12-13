@@ -11,15 +11,100 @@ test('?jamfor=<år>: bara heltal läses, annars null', () => {
   for (const bad of ['', '?x=1', '?jamfor=', '?jamfor=abc', '?jamfor=17.5', '?jamfor=1e3', '?jamfor=1750x', '?jamfor=1234567']) assert.equal(compareYear(bad), null, bad);
 });
 
-test('utan provparametern, och på mobil, skapas ingenting: ingen bild, ingen sfär, inget tillstånd', () => {
-  let touched = 0;
-  const trap = new Proxy({}, { get: () => { touched++; return () => {}; } });
-  const app = { registry: trap, globe: { mobileTexture: false, enableCompare: () => { touched++; } }, timeline: trap, state: { compare: null } };
-  assert.equal(createCompare(app, { search: '' }), null);
-  assert.equal(createCompare(app, { search: '?flodesprov=1' }), null);
-  assert.equal(createCompare({ ...app, globe: { mobileTexture: true, enableCompare: () => { touched++; } } }, { search: '?jamfor=1750' }), null, 'inte på mobil');
-  assert.equal(touched, 0);
+// En låtsasapp med bara det jämförelsen rör, och en logg över vad som anropades
+function fakeApp({ mobile = false, flat = false, canEnter = true, year = 1913 } = {}) {
+  const log = [];
+  const state = { compare: null, layers: { areas: true }, filters: new Set(), labels: {} };
+  const exits = {};
+  const globe = {
+    mobileTexture: mobile, _flatView: flat, canvas: { dataset: {} }, comparing: false, compareSplit: 0.5, _textureWidth: 4096,
+    enableCompare() { log.push('enable'); this.comparing = true; return { width: 4096, height: 2048 }; },
+    disableCompare() { log.push('disable'); this.comparing = false; },
+    setCompareSplit(f) { this.compareSplit = Math.min(0.97, Math.max(0.03, f)); log.push(`split ${this.compareSplit}`); return this.compareSplit; },
+    compareContext: () => ({}), commitCompare() { log.push('commit'); }, drawFaded() {},
+  };
+  const timeline = { year, domain: { from: -99999, to: 2026 }, pause() {}, stepFrom: (y, n) => y + n, windowSpan: () => ({ before: 5, after: 5 }) };
+  const registry = { update() { log.push('update'); }, draw() { log.push('draw'); } };
+  const store = { canEnter: () => canEnter, enter: m => { log.push(`enter ${m}`); return canEnter; }, leave: m => log.push(`leave ${m}`), onExit: (m, fn) => { exits[m] = fn; } };
+  const app = { registry, globe, timeline, state, store, applyLayers: () => log.push('applyLayers'), refresh: () => log.push('refresh') };
+  return { app, log, state, exits, globe };
+}
+
+test('jämförelsen skapar ingenting förrän den startas, och inte på mobil, i Platt vy eller under en tur', () => {
+  const { app, log } = fakeApp();
+  const c = createCompare(app);
+  assert.deepEqual(log, [], 'att skapa styrningen rör inte klotet');
+  assert.equal(c.active, false);
   assert.equal(app.state.compare, null);
+  for (const [opts, why] of [[{ mobile: true }, 'narrow'], [{ flat: true }, 'flat'], [{ canEnter: false }, 'mode']]) {
+    const t = fakeApp(opts), tc = createCompare(t.app);
+    assert.equal(tc.blocked(), why);
+    assert.equal(tc.start(), false);
+    assert.deepEqual(t.log.filter(x => x !== 'enter jamfor'), [], `${why}: ingen bild, ingen sfär`);
+    assert.equal(t.state.compare, null);
+  }
+});
+
+test('start: läget börjar, den andra tiden är tio steg efter huvudtiden, och stop ger tillbaka allt', () => {
+  const { app, log, state, globe } = fakeApp({ year: 1913 });
+  const c = createCompare(app);
+  assert.equal(c.start(), true);
+  assert.deepEqual(log.slice(0, 5), ['enter jamfor', 'enable', 'split 0.5', 'applyLayers', 'refresh']);
+  assert.deepEqual([c.active, c.year, state.compare], [true, 1923, { year: 1923, split: 0.5 }]);
+  c.setYear(1950.4);
+  assert.equal(c.year, 1950, 'hela år');
+  c.setYear(99999);
+  assert.equal(c.year, 2026, 'inom tidslinjens gränser');
+  c.setSplit(2);
+  assert.equal(state.compare.split, 0.97, 'linjen hålls inom kanterna');
+  log.length = 0;
+  c.stop();
+  assert.deepEqual(log, ['leave jamfor', 'applyLayers', 'disable', 'refresh']);
+  assert.deepEqual([c.active, c.year, state.compare, globe.comparing], [false, null, null, false]);
+});
+
+test('start nära slutet av tidslinjen flyttar huvudtiden tillbaka, så att efter aldrig ligger före före', () => {
+  const { app } = fakeApp({ year: 2026 });
+  const c = createCompare(app);
+  c.start();
+  assert.deepEqual([app.timeline.year, c.year], [2016, 2026]);
+});
+
+test('en annan modul som börjar avslutar jämförelsen genom onExit, utan egen omritning', () => {
+  const { app, log, exits } = fakeApp();
+  const c = createCompare(app);
+  c.start();
+  log.length = 0;
+  exits.jamfor('fokus');
+  assert.equal(c.active, false);
+  assert.ok(!log.includes('refresh'), 'den som avslutade ritar själv om');
+  assert.ok(log.includes('disable'));
+});
+
+test('den andra bilden ritas bara om när något i den ändrats, och invalidate tvingar en ny ritning', () => {
+  const { app, log, state } = fakeApp();
+  const c = createCompare(app);
+  c.start();
+  const view = { level: 1, pxPerImg: 0.7, keepouts: [], markers: [] };
+  log.length = 0;
+  c.paint(state, null, view);
+  assert.deepEqual(log, ['update', 'draw', 'commit'], 'första ritningen');
+  log.length = 0;
+  c.paint({ ...state, year: 1500 }, null, view); // huvudtidens år ingår inte
+  assert.deepEqual(log, [], 'huvudtiden flyttades: bilden står kvar');
+  c.paint({ ...state, layers: { areas: true, routes: true } }, null, view);
+  assert.equal(log.length, 3, 'ett lager slogs på');
+  log.length = 0;
+  c.paint({ ...state, layers: { areas: true, routes: true } }, null, { ...view, level: 2 });
+  assert.equal(log.length, 3, 'zoomnivån ändrades');
+  log.length = 0;
+  c.invalidate();
+  c.paint({ ...state, layers: { areas: true, routes: true } }, null, { ...view, level: 2 });
+  assert.equal(log.length, 3, 'invalidate');
+  log.length = 0;
+  c.setYear(1930);
+  c.paint({ ...state, layers: { areas: true, routes: true } }, null, { ...view, level: 2 });
+  assert.deepEqual(log.filter(x => x !== 'refresh'), ['update', 'draw', 'commit'], 'den andra tiden ändrades');
 });
 
 test('lager som inte stöds (noCompare) hoppas över för den andra tiden men inte för huvudtiden', () => {

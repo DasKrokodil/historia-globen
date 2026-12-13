@@ -4243,3 +4243,53 @@ span.theme-event:hover { background: none; outline: none; }
 @media (max-height: 480px) {
   .global-box { top: 8px; right: auto; max-width: min(320px, calc(100% - 480px)); max-height: calc(100% - 140px); overflow-y: auto; }
 }
+
+/* ---- Jämför två tider (#248, steg 3 #3485; js/ui/comparebar.js) ----
+   Knappen syns bara på dator (läget är dator först, beslutet 2026-12-12); i smal skärm döljs den. Skiljelinjen på globen är en lodrät mässingslinje
+   med en riktig range som knopp: spåret är osynligt och bara knoppen tar emot tryck (pointer-events), så att dragning på globen runt den fungerar som vanligt. */
+@media (max-width: 760px), (max-height: 600px) { .btn-compare { display: none; } } /* också i liggande telefon: menyraden ska inte få en rad till */
+.year-side { align-self: center; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.year-side[hidden] { display: none; }
+.year-jump-2[hidden] { display: none; }
+/* I jämförelsen delar de två årtalen sidhuvudet: mindre siffror, och bredare platta så att båda ryms på en rad */
+.app.comparing .masthead { max-width: min(760px, 72vw); }
+.app.comparing .year-readout { flex-wrap: wrap; column-gap: 26px; row-gap: 2px; }
+.app.comparing .year-big { font-size: clamp(30px, 4.4vw, 54px); }
+.app.comparing .year-era { font-size: clamp(15px, 1.8vw, 20px); }
+.compare-divider { position: absolute; inset: 0; z-index: var(--z-kartruta); pointer-events: none; }
+.compare-divider[hidden] { display: none; }
+.compare-line {
+  position: absolute; top: 0; bottom: 0; width: 0; margin-left: -1px;
+  border-left: 2px solid var(--brass); box-shadow: 0 0 0 1px color-mix(in srgb, var(--night) 70%, transparent), 0 0 12px color-mix(in srgb, var(--brass) 45%, transparent);
+}
+.compare-split {
+  -webkit-appearance: none; appearance: none; position: absolute; left: 0; right: 0; top: 50%; width: 100%; height: 48px; margin: -24px 0 0; padding: 0;
+  background: transparent; pointer-events: none; cursor: ew-resize;
+}
+.compare-split::-webkit-slider-runnable-track { height: 48px; background: transparent; border: 0; }
+.compare-split::-moz-range-track { height: 48px; background: transparent; border: 0; }
+.compare-split::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; pointer-events: auto; cursor: ew-resize; width: 44px; height: 44px; margin-top: 2px; border-radius: 50%;
+  border: 2px solid var(--night); background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass) 55%, var(--brass-deep)); box-shadow: 0 0 0 1px var(--brass-deep), 0 2px 10px rgba(0,0,0,.55);
+}
+.compare-split::-moz-range-thumb {
+  pointer-events: auto; cursor: ew-resize; width: 40px; height: 40px; border-radius: 50%;
+  border: 2px solid var(--night); background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass) 55%, var(--brass-deep)); box-shadow: 0 0 0 1px var(--brass-deep), 0 2px 10px rgba(0,0,0,.55);
+}
+.compare-split:focus-visible { outline: none; }
+.compare-split:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--brass-light); outline-offset: 3px; }
+.compare-split:focus-visible::-moz-range-thumb { outline: 3px solid var(--brass-light); outline-offset: 3px; }
+/* Raden för den andra tiden över tidsreglaget */
+.compare-bar { display: flex; align-items: center; gap: 12px; margin: 0 auto 8px; max-width: 860px; }
+.compare-bar[hidden] { display: none; }
+.compare-title { font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); white-space: nowrap; }
+.compare-label { display: inline-flex; gap: 6px; align-items: baseline; font: 500 12px/1 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
+.compare-year-out { color: var(--parchment); font-variant-numeric: lining-nums tabular-nums; }
+.compare-track { -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 80px; height: 32px; margin: 0; background: transparent; cursor: pointer; }
+.compare-track:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 4px; }
+.compare-track::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--brass-deep), var(--brass)); border: 1px solid var(--brass-deep); }
+.compare-track::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--brass-deep), var(--brass)); border: 1px solid var(--brass-deep); }
+.compare-track::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; border: 1px solid var(--night); background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass) 55%, var(--brass-deep)); box-shadow: 0 0 0 1px var(--brass-deep); }
+.compare-track::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--night); background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass) 55%, var(--brass-deep)); box-shadow: 0 0 0 1px var(--brass-deep); }
+.compare-exit { white-space: nowrap; }
+@media (max-width: 1000px) { .compare-title { display: none; } }

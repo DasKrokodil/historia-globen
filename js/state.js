@@ -126,8 +126,8 @@ export const FOCUS_TYPES = ['war', 'empire', 'religion', 'route', 'theme', 'plac
 // ---------------------------------------------------------------------------------------------------------
 // Lägeskontraktet (#893, beslut docs/beslut/2026-11-08-lagen.md)
 //
-// Besökaren är alltid i Utforska, och ovanpå det i noll eller flera lägen: Fokus, Tur, Lektion, Jakt och Intervall
-// (tidsintervallet, #755, js/controllers/range.js). Varje läge börjar med store.enter(läge, ögonblicksbild) och slutar med store.leave([...lägen]).
+// Besökaren är alltid i Utforska, och ovanpå det i noll eller flera lägen: Fokus, Tur, Lektion, Jakt, Intervall
+// (tidsintervallet, #755, js/controllers/range.js) och Jämför (två tider, #3485, js/controllers/compare.js). Varje läge börjar med store.enter(läge, ögonblicksbild) och slutar med store.leave([...lägen]).
 // Tabellen MODE_RULES nedan säger vad som händer när ett läge börjar medan ett annat pågår, och vad en utgång
 // får återställa. Samma tabell står i docs/arkitektur.md och prövas i tests/state.test.mjs.
 //
@@ -140,7 +140,7 @@ export const FOCUS_TYPES = ['war', 'empire', 'religion', 'route', 'theme', 'plac
 //    krockar har börjat under tiden.
 
 /** Lägena utöver Utforska, som alltid ligger underst. */
-export const MODES = ['fokus', 'tur', 'lektion', 'jakt', 'intervall'];
+export const MODES = ['fokus', 'tur', 'lektion', 'jakt', 'intervall', 'jamfor'];
 
 /**
  * Lägenas regler.
@@ -153,7 +153,7 @@ export const MODES = ['fokus', 'tur', 'lektion', 'jakt', 'intervall'];
  */
 export const MODE_RULES = {
   fokus: {
-    when: { tur: 'avslutar', lektion: 'stoppas', jakt: 'samtidigt', intervall: 'avslutar' },
+    when: { tur: 'avslutar', lektion: 'stoppas', jakt: 'samtidigt', intervall: 'avslutar', jamfor: 'avslutar' },
     restore: [], takes: ['focus', 'camera'],
     // Ett tema äger sina lager och sin kamera medan det pågår och återställer dem när det slutar, samma princip som turen (#3467,
     // beslut 2026-12-12-tema-forvarning-och-aterstallning.md; ersätter "lagren står kvar efteråt" från #398). Övriga fokustyper
@@ -161,7 +161,7 @@ export const MODE_RULES = {
     restoreFor: { theme: ['layers', 'camera', 'tag'] },
   },
   tur: {
-    when: { fokus: 'avslutar', lektion: 'samtidigt', jakt: 'samtidigt', intervall: 'avslutar' },
+    when: { fokus: 'avslutar', lektion: 'samtidigt', jakt: 'samtidigt', intervall: 'avslutar', jamfor: 'avslutar' },
     // Turen släpper vyns urval efter ögonblicksbilden och återställer det när den slutar (#1181), som lektionen.
     restore: ['layers', 'focus', 'camera', 'tag'], takes: ['layers', 'focus', 'camera'],
     timeLock: 'låst', // turen styr tiden: reglaget går inte att dra, klicka eller flytta med tangenter eller stegknappar (#1322)
@@ -170,18 +170,26 @@ export const MODE_RULES = {
     // Lektionen börjar före sin tur (js/ui/lesson.js); en jakt utanför lektionens år avslutas.
     // Lektionen visar alltid alla händelser i lektionens år (#1139, beslut 2026-11-11): när den börjar släpps vyns urval
     // (tag, till exempel Översikt) och utgången återställer urvalet som det var, tillsammans med lagren.
-    when: { fokus: 'avslutar', tur: 'samtidigt', jakt: 'villkor', intervall: 'avslutar' },
+    when: { fokus: 'avslutar', tur: 'samtidigt', jakt: 'villkor', intervall: 'avslutar', jamfor: 'avslutar' },
     restore: ['layers', 'camera', 'tag'], takes: ['layers', 'focus', 'camera'], // aldrig fokus: utgången behåller lektionens år (#881)
     timeLock: 'lektionsår', // reglaget stannar inom lektionens år (turens lock.years), och en tur i lektionen låser det helt (#1322)
   },
   jakt: {
     // I en lektion bara uppdrag inom lektionens år (#741, #795)
-    when: { fokus: 'samtidigt', tur: 'samtidigt', lektion: 'villkor', intervall: 'avslutar' },
+    when: { fokus: 'samtidigt', tur: 'samtidigt', lektion: 'villkor', intervall: 'avslutar', jamfor: 'avslutar' },
     restore: [], takes: [],
   },
   intervall: {
     // Uppspelning och dragning i tidslinjen stänger också intervallet (js/controllers/range.js); de är inga lägen
-    when: { fokus: 'avslutar', tur: 'stoppas', lektion: 'stoppas', jakt: 'stoppas' },
+    when: { fokus: 'avslutar', tur: 'stoppas', lektion: 'stoppas', jakt: 'stoppas', jamfor: 'avslutar' },
+    restore: [], takes: ['focus'],
+  },
+  jamfor: {
+    // Jämför två tider (#3485, beslut 2026-12-13): två år på samma glob med ett reglage mellan. Jämförelsen äger tiden (två årtal, en
+    // delning av klotet) och är därför exklusiv: den avslutar Fokus och intervallet (som också äger tidsfönstret), och stoppas av tur, lektion
+    // och jakt, som styr tiden eller kräver ett år. Omvänt avslutas jämförelsen av allt av det som börjar. Inget återställs vid utgången:
+    // huvudtidens år står kvar, och den andra tiden är bara en bild som släpps.
+    when: { fokus: 'avslutar', tur: 'stoppas', lektion: 'stoppas', jakt: 'stoppas', intervall: 'avslutar' },
     restore: [], takes: ['focus'],
   },
 };

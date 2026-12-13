@@ -470,6 +470,7 @@
         "coutu-2021-spoegrivier",
         "crevecoeur-2021-jebel-sahaba",
         "depaermentier-2026-hirs-polen",
+        "diaz-maroto-2021-kamelider",
         "doc-astronomers-point",
         "dolbunova-keramik-fyndplatser",
         "dunbar-2017-oruanui",
@@ -680,6 +681,7 @@
         "wilken-2024-rungholt",
         "wilmes-2023-tidvatten-rutnat",
         "wurster-2021-girraween",
+        "yang-2015-shangshan",
         "yermokhin-lin-3",
         "zheng-2016-ris-huxi",
         "zonneveld-2024-tarantobukten"
@@ -2372,6 +2374,7 @@
         "wp-church-of-st-panteleimon-gorno-nerezi",
         "wp-cipher",
         "wp-cirta",
+        "wp-cishan-culture",
         "wp-citadel-of-the-ho-dynasty",
         "wp-cites",
         "wp-cities-silk-road",
@@ -2671,6 +2674,7 @@
         "wp-east-germany",
         "wp-easter-island",
         "wp-easter-rising",
+        "wp-eastern-agricultural-complex",
         "wp-eastern-ganga-dynasty",
         "wp-eastern-wei",
         "wp-eastern-wu",
@@ -3941,6 +3945,7 @@
         "wp-kashmir-sultanate",
         "wp-kashubian-language",
         "wp-kasr-al-ainy",
+        "wp-kassala",
         "wp-kastelli-jattekyrka",
         "wp-kasubi-tombs",
         "wp-katamanso-war",
@@ -5180,6 +5185,7 @@
         "wp-rinderpest-1890s",
         "wp-rio-de-janeiro",
         "wp-rising-star-cave",
+        "wp-riverton-site",
         "wp-robert-koch",
         "wp-robert-william-felkin",
         "wp-robotyne",
@@ -5412,6 +5418,7 @@
         "wp-shanghai",
         "wp-shanghai-1861",
         "wp-shangjing-longquanfu",
+        "wp-shangshan",
         "wp-shanxi",
         "wp-sheba",
         "wp-sheffield-fc",
@@ -5561,6 +5568,7 @@
         "wp-songhai-empire",
         "wp-sopot",
         "wp-sor-juana",
+        "wp-sorghum-bicolor",
         "wp-sosso-empire",
         "wp-south-africa",
         "wp-south-african-republic",
@@ -10775,6 +10783,12 @@
       ]
     },
     {
+      "license": "© Florida Museum of Natural History (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "floridamuseum-andinska-tamdjur"
+      ]
+    },
+    {
       "license": "© Förenta nationerna (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "un-member-south-sudan",
@@ -10984,7 +10998,9 @@
     {
       "license": "© National Academy of Sciences, ingen CC-licens: länkad källa, ingen text kopierad",
       "sourceIds": [
-        "spooner-2005-potato"
+        "lu-2009-cishan-hirs",
+        "spooner-2005-potato",
+        "zuo-2017-shangshan-ris"
       ]
     },
     {
