@@ -133,12 +133,32 @@ function matTäthet() {
   const utanKluster = union([...kortNamn, ...ramNamn, 'Etiketter']);
   // Hur mycket av det som är kort/panel som ligger ovanpå kluster eller etiketter (de syns inte eller går inte att trycka på)
   const dolt = (lista, over) => lista.filter(({ el, r }) => { const c = klipp(r), cx = (c.x0 + c.x1) / 2, cy = (c.y0 + c.y1) / 2; const top = document.elementFromPoint(Math.min(vw - 1, Math.max(0, cx)), Math.min(vh - 1, Math.max(0, cy))); return top && top !== el && !el.contains(top) && !top.contains(el) && !!top.closest(over); }).length;
+  // Klustrens träffyta (#3502): ett tryck 22 px från mitten åt fyra håll (elementFromPoint). Ytan är minst 44 px när trycket träffar klustret självt eller
+  // något annat som medvetet ligger över (en grannklunga, en etikett, ett kort); den är för liten när bara globen eller kartans duk svarar.
+  // Kluster vars mitt täcks av något annat, eller som ligger närmare kanten än 24 px, hoppas över.
+  const träffyta = (() => {
+    const ut = { provade: 0, hoppade: 0, riktningar_ok: 0, riktningar_totalt: 0, för_liten: [] };
+    const bakgrund = (t) => !t || /^(canvas|body|html)$/i.test(t.tagName) || t.id === 'labels';
+    for (const { el, r } of kluster) {
+      const x = (r.x0 + r.x1) / 2, y = (r.y0 + r.y1) / 2;
+      const mitt = document.elementFromPoint(Math.min(vw - 1, Math.max(0, x)), Math.min(vh - 1, Math.max(0, y)));
+      if (x < 24 || y < 24 || x > vw - 24 || y > vh - 24 || (mitt !== el && !el.contains(mitt))) { ut.hoppade++; continue; }
+      ut.provade++;
+      for (const [namn, dx, dy] of [['uppåt', 0, -22], ['nedåt', 0, 22], ['vänster', -22, 0], ['höger', 22, 0]]) {
+        ut.riktningar_totalt++;
+        const t = document.elementFromPoint(x + dx, y + dy);
+        if (t === el || el.contains(t) || !bakgrund(t)) ut.riktningar_ok++; else ut.för_liten.push(`${el.textContent}@${Math.round(r.x0)},${Math.round(r.y0)} ${namn}`);
+      }
+    }
+    return ut;
+  })();
   const medlemmar = kluster.map(({ el }) => Number(el.textContent) || 0);
   const kStorlek = kluster.map(({ r }) => Math.round(r.x1 - r.x0));
   const kortKartaRaster = union(kortNamn);
   return {
     vyn: `${vw}×${vh}`,
     kluster: { antal: kluster.length, händelser_i_kluster: medlemmar.reduce((a, b) => a + b, 0), största: Math.max(0, ...medlemmar), diameter_px: kStorlek.length ? `${Math.min(...kStorlek)}–${Math.max(...kStorlek)}` : null },
+    träffyta_kluster: träffyta,
     etiketter: { antal: etiketter.length },
     medaljer: { antal: med.length, storlek_px: med.length ? `${Math.round(Math.min(...med.map(({ r }) => r.x1 - r.x0)))}–${Math.round(Math.max(...med.map(({ r }) => r.x1 - r.x0)))}` : null, fångade: !!window.__medaljer },
     överlapp: {

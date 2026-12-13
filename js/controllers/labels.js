@@ -3,7 +3,7 @@
 // placeringen i varje bildruta utan överlapp.
 import { CAT, t, formatYear, formatEventTime, formatDirection, edtfSpan, dayParts } from '../model.js';
 import { markerInfo, describeMarker } from '../layers/events.js';
-import { cluster, clusterContents, placeLabels, dotBox, labelOpacity } from '../ui/clusters.js';
+import { cluster, clusterContents, clusterForTap, placeLabels, dotBox, labelOpacity } from '../ui/clusters.js';
 import { globeEmpireBlocks } from '../ui/zoomlevels.js';
 
 const narrowView = matchMedia('(max-width: 760px)');
@@ -100,7 +100,10 @@ export function createLabels(app) {
         if (!el) {
           el = document.createElement('button');
           el.type = 'button'; el.className = 'gcluster';
-          el.addEventListener('click', () => {
+          el.addEventListener('click', ev => {
+            // Träffytorna är 46 px (css): där två skär varandra tillhör trycket klustret med närmaste mitt (#3502)
+            const hit = clusterForTap(ev, el, clusterPool);
+            if (hit !== el) { hit.click(); return; }
             // Zooma in mot klustret så att det delas upp
             const ms = el._members;
             globe.flyTo(ms.reduce((s, m) => s + m.e._lat, 0) / ms.length, ms.reduce((s, m) => s + m.e._lon, 0) / ms.length, 700);
