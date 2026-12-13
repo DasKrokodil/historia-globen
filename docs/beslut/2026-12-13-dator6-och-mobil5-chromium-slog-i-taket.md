@@ -1,0 +1,28 @@
+# Chromium får två jobb till (`dator6`, `mobil5`) och flaggprovet går på en sidladdning
+
+**Datum:** 2026-12-13
+
+## Beslut
+
+1. **Flaggprovet** "platskortets flagga och vapen laddas med bildtext (#1160, #1619)" laddar sidan en gång och byter plats med adressen, i stället för en sidladdning per plats. Kravet är oförändrat: varje plats med emblem visar sina emblem som bilder som laddats, med rätt fil, bildtext som alt-text, kredit och licens, inom kortet och utan horisontell scroll. Provet väntar nu in att kortet visar just den platsens bildfiler, så att ett kort som ligger kvar från förra platsen inte kan godkännas.
+2. **Två nya jobb** i `tests/jobb.json`: `dator6` ("dator, övrigt (del 3)", 16 kontroller flyttade från `dator`) och `mobil5` ("mobil, övrigt (del 4)", 18 kontroller flyttade från `mobil`). Chromium körs i arton jobb i stället för sexton. Bara `utan` i `dator` och `mobil` och de två nya posterna ändras; inga kontroller, kontrollnamn eller tidsgränser (25 minuter i Chromium, 45 i Firefox och WebKit) ändras. `node scripts/kontrolltackning.mjs` ger OK för 388 kontrollnamn och 3 avsnitt, varje i exakt ett jobb per bredd.
+
+## Varför
+
+Fyra Chromium-jobb avbröts av tidsgränsen på 25 minuter i alla 14 pull request-körningar jag mätte den 2026-12-12 och 2026-12-13 och i båda körningarna på `main`: `dator` (övrigt), `mobil2` (kort, turer och regionvy) och `dator5` (platser och förhistoriens reglage, del 2) varje gång, och `mobil` i elva av dem (i tre föll det efter 21–24 minuter i stället). Ingen kontroll fallerade i de avbrutna jobben; de hann inte klart, så `main` kunde aldrig bli grönt.
+
+- **`dator5` och `mobil2`:** flaggprovet gick igenom alla 222 platser med emblem och laddade hela sidan för varje (816–940 s i `mobil2`, och i `dator5` aldrig klart inom 25 minuter; lokalt över 900 s). Efter ändringen tar provet 294–314 s lokalt. `dator5` mäts lokalt till cirka 11 minuter för alla tio kontroller.
+- **`dator`:** summan av de kontroller som hann loggas var 25,8 minuter (median, två körningar), plus sex kontroller som aldrig kom igång. Flyttar 14,0 minuter.
+- **`mobil`:** 19,8 minuter (median, tre körningar). Flyttar 6,7 minuter. Målet är cirka 15 minuter per jobb, se [beslutet 2026-11-25](2026-11-25-ci-jobben-fordelas-2168.md).
+
+## Flyttade kontroller
+
+Till `dator6`: Återställ vyn i Mer och i Just nu (88 s), Rikets yta öppnar kort (77), platskortets händelselista (73), Sök och följ: varje flik har ett eget namn (71), landskap öppnar platsens karta (68), platsens karta: tidsraden följer kartans år (55), stängregeln del 3 (54), röstuppläsning (52), Just nu-raden (52), Nytt på sidan (45), länder mellan 5 och 15 grader (44), skuggbandet 1919 (34), platsens karta i stående mobil (34), Sök och följ i 400 × 800 (31), startvyn (30) och slutkortet (30).
+
+Till `mobil5`: stängregeln del 3 (51 s), Återställ vyn (42), platsens karta i stående mobil (30), skalbytet (26), Sök och följ hittar händelser (24), Just nu-raden (23), stegknapparna (22), Fokus-menyn religionerna (20), Sök och följ i 400 × 800 (20), språkbyte (20), Fokus pausar vid en resas stopp (19), Fokus öppnas och följer ett rike (17), faktarutan missuppfattning (16), vändpunkt (16), landskap på låg liggande yta (14), slutkortet (14), krigets slutkort (13) och rikets faktaruta (13).
+
+Tiderna är medianer ur Actions-loggarna (körning 49070365939 och 49021299367 för dator, tre `mobil`-körningar för mobil). De är beräknade riktvärden för efteråt; första körningen efter ihopslagningen avgör.
+
+## Berör
+
+`tests/webblasare.mjs` (flaggprovet), `tests/jobb.json`, [publiceringsdokumentet](../DEPLOYMENT.md). Firefox och WebKit får också arton jobb per motor på release-PR:en och på söndagarna.
