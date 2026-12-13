@@ -1098,6 +1098,8 @@
   "jump.outsideFocus": "Das Jahr liegt außerhalb des Zeitraums, dem Sie folgen ({from}–{to}).",
   "jump.outsideBounds": "Wählen Sie ein Jahr zwischen {from} und {to}.",
   "flat.clusterLabel": "{n} nahe beieinanderliegende Ereignisse: {text}. Vergrößern Sie die Karte.",
+  "cluster.listTitle": "Ereignisse hier",
+  "cluster.listLabel": "{n} nahe beieinanderliegende Ereignisse: {text}. Liste anzeigen.",
   "sources.group.events": "Ereignisse und Fun Facts",
   "sources.group.empires": "Staaten und Gebiete",
   "sources.group.religions": "Religionen",

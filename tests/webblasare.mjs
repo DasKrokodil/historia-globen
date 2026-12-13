@@ -20007,6 +20007,189 @@ async function run(browser, vp) {
     return delar.join('; ');
   });
 
+  // #3551: en klunga (ringen med siffran) delas bara av att zooma in, men globens zoom tar slut vid 3,2 och händelser på samma plats (Paris:
+  // Allmänna förklaringen om de mänskliga rättigheterna och Folkmordskonventionen 1948, samma koordinat) ligger alltid i samma klunga, så ett tryck
+  // gjorde ingenting. Nu öppnar ett tryck på en klunga som aldrig kan delas en lista (#cluster-list) med klungans händelser, och ett tryck på en rad
+  // öppnar händelsen; en klunga som går att dela zoomar som förut, utan lista. Provet går på globen och i Platt karta, i datorbredd med mus och i
+  // mobilbredd (390 px) med pekning: det trycker sig fram till klungan med Folkmordskonventionen i Paris (varje tryck på en klunga som går att dela ska zooma, inte öppna någon lista,
+  // och zoomen ska växa), trycker på den när den inte kan delas, och kräver listan med rätt rader (lika många som siffran på klungan, Folkmordskonventionen med), att
+  // raderna är minst 44 px höga och ryms utan sidled, att högst åtta rader syns (resten rullar), rollen och namnet, att fokus flyttas in och tillbaka,
+  // Escape, krysset, ett tryck utanför och Enter och Mellanslag på klungan, att ett tryck på en rad öppnar händelsen och att klungans aria-label säger
+  // "Visa lista" i stället för "Zooma in".
+  await check('klunga som inte kan delas öppnar en lista, en rad öppnar händelsen och en klunga som kan delas zoomar som förut (#3551)', async () => {
+    const mobil = vp.width <= 760;
+    const viewport = mobil ? { width: 390, height: 664 } : { width: vp.width, height: vp.height };
+    const events = JSON.parse(fs.readFileSync(new URL('../data/events.json', import.meta.url), 'utf8')).events;
+    const mal = ['manskliga-rattigheter-1948', 'folkmordskonventionen-1948'].map(id => events.find(e => e.id === id));
+    if (mal.some(e => !e)) throw new Error('de två FN-händelserna 1948 finns inte i data/events.json: provet behöver ett annat par på samma plats');
+    if (mal[0].location.coordinates.join() !== mal[1].location.coordinates.join()) throw new Error(`händelserna ligger inte längre på samma koordinat (${mal.map(e => e.location.coordinates).join(' och ')}): provet mäter inte det det ska`);
+    const titlar = mal.map(e => e.title.sv);
+    const delar = [];
+    for (const karta of ['globen', 'Platt karta']) {
+      const label = `${mobil ? 'mobil' : 'dator'}, ${karta}`;
+      const { tp, tctx, errs } = await touchPage(viewport, mobil ? { isMobile: true } : {});
+      try {
+        await tp.addInitScript(() => { localStorage.setItem('hg-year-tip', '1'); sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); localStorage.setItem('hg-ff-min', '1'); });
+        const zoomOf = () => tp.evaluate(karta === 'globen'
+          ? () => Number(new URLSearchParams(location.hash.slice(1)).get('c')?.split(',')[2])
+          : () => Number(document.getElementById('flat-view').dataset.view.split(',')[2]));
+        // Klungan med Folkmordskonventionen (data-events listar medlemmarnas id), med mitt, om den ligger överst på skärmen. Klustringen är girig, så de två
+        // händelserna på samma koordinat hamnar inte alltid i samma klunga förrän zoomen är så hög att bara grannarna i Paris är kvar; listan ska ha båda.
+        const hitta = () => tp.evaluate(ids => {
+          const el = [...document.querySelectorAll('.gcluster')].filter(e => !e.hidden && e.getClientRects().length && e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
+            .find(e => ids.every(id => (e.dataset.events ?? '').split(' ').includes(id)));
+          if (!el) return null;
+          const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+          return { x, y, antal: Number(el.textContent), lista: el.classList.contains('gcluster-list'), etikett: el.getAttribute('aria-label'), popup: el.getAttribute('aria-haspopup'),
+            overst: document.elementFromPoint(x, y) === el, tackt: (t => t && `${t.tagName}#${t.id}.${t.className}`)(document.elementFromPoint(x, y)), inne: x > 20 && y > 20 && x < innerWidth - 20 && y < innerHeight - 20 };
+        }, [mal[1].id]);
+        // Något kan ligga över klungan en stund (ett kort som glider in): vänta (högst sex sekunder) tills klungan ligger överst på skärmen
+        const fri = async () => {
+          let k = null;
+          for (let i = 0; i < 12; i++) { k = await hitta(); if (k?.overst && k.inne) return k; await tp.waitForTimeout(500); }
+          return k;
+        };
+        const lista = () => tp.evaluate(() => {
+          const l = document.getElementById('cluster-list');
+          if (!l || l.hidden || !l.getClientRects().length) return { oppen: false };
+          const r = l.getBoundingClientRect(), rows = [...l.querySelectorAll('.cluster-list-row')], ul = l.querySelector('.cluster-list-rows');
+          return {
+            oppen: true, roll: l.getAttribute('role'), namn: l.getAttribute('aria-label'), rubrik: l.querySelector('h3')?.textContent,
+            rader: rows.map(b => ({ text: b.querySelector('.cl-title').textContent, ar: b.querySelector('.cl-year').textContent, h: b.getBoundingClientRect().height })),
+            fokusPaRad: rows.includes(document.activeElement), rutan: [r.left, r.top, r.right, r.bottom], vy: [innerWidth, innerHeight],
+            hojd: ul.getBoundingClientRect().height, maxHojd: getComputedStyle(ul).maxHeight, rullar: getComputedStyle(ul).overflowY, sidled: document.documentElement.scrollWidth > innerWidth,
+            expanded: document.querySelector('.gcluster[aria-expanded="true"]') ? true : false,
+          };
+        });
+        const tryck = async (x, y) => { if (mobil) await tp.touchscreen.tap(x, y); else await tp.mouse.click(x, y); };
+        const klungFokus = () => tp.evaluate(() => { const a = document.activeElement; return !!a && a.classList.contains('gcluster') && a.classList.contains('gcluster-list'); });
+        // Öppnar sidan (nr gör adressen ny vid omstart) och går till rätt karta
+        const starta = async nr => {
+          await tp.goto(`${BASE}?lang=sv&ny=3551${mobil ? 'm' : 'd'}${nr}${karta === 'globen' ? 'g' : 'p'}#y=1948&c=48.85,2.35,1`);
+          await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          if (karta === 'Platt karta') {
+            await tp.evaluate(() => document.getElementById('btn-flat').click()); // i mobil ligger knappen i menyn
+            await tp.waitForFunction(() => { const c = document.getElementById('flat-canvas'); return !!c && c.getClientRects().length > 0; }, null, { timeout: T.step });
+          }
+          await tp.waitForFunction(ids => [...document.querySelectorAll('.gcluster')].some(e => !e.hidden && e.checkVisibility({ checkVisibilityCSS: true }) && ids.every(id => (e.dataset.events ?? '').split(' ').includes(id))), [mal[1].id], { timeout: T.step });
+          await tp.waitForTimeout(800);
+
+        };
+        // Trycker på klungan tills den inte kan delas mer (varje tryck på en klunga som går att dela ska zooma, utan lista)
+        const tillLista = async () => {
+          // 1. En klunga som går att dela zoomar som förut: ingen lista, och zoomen växer, tills Paris-klungan inte kan delas mer
+          let zoomsteg = 0, c = await hitta();
+          for (; c && !c.lista && zoomsteg < 8; zoomsteg++) {
+            if (!c.overst || !c.inne) c = (await fri()) ?? c;
+            if (!c.overst || !c.inne) throw new Error(`${label}: klungan med FN-händelserna ligger inte fri på skärmen (${JSON.stringify(c)})`);
+            if (!/Zooma in/.test(c.etikett) || c.popup) throw new Error(`${label}: en klunga som går att dela ska säga "Zooma in" och inte öppna en ruta: ${c.etikett} / ${c.popup}`);
+            const z0 = await zoomOf();
+            await tryck(c.x, c.y);
+            await tp.waitForFunction(([z, g]) => {
+              const v = g ? Number(new URLSearchParams(location.hash.slice(1)).get('c')?.split(',')[2]) : Number(document.getElementById('flat-view').dataset.view.split(',')[2]);
+              return v > z + 0.05;
+            }, [z0, karta === 'globen'], { timeout: T.step }).catch(() => { throw new Error(`${label}: ett tryck på en klunga som går att dela zoomade inte (zoom ${z0})`); });
+            if ((await lista()).oppen) throw new Error(`${label}: ett tryck på en klunga som går att dela öppnade en lista`);
+            await tp.waitForTimeout(900); // flygningen och omritningen
+            c = await hitta();
+          }
+          if (!c) throw new Error(`${label}: klungan med FN-händelserna försvann medan provet zoomade`);
+          if (!c.lista) throw new Error(`${label}: klungan med FN-händelserna blev aldrig en lista efter ${zoomsteg} tryck`);
+          if (!zoomsteg) throw new Error(`${label}: klungan kunde inte delas redan från start, så provet visar inte att en klunga som går att dela zoomar (c=…,1 ska ge en större klunga)`);
+          if (!c.overst || !c.inne) c = (await fri()) ?? c;
+          if (!/Visa lista/.test(c.etikett) || /Zooma in/.test(c.etikett) || c.popup !== 'dialog') throw new Error(`${label}: en klunga som inte kan delas ska säga "Visa lista" och ha aria-haspopup=dialog: ${c.etikett} / ${c.popup}`);
+          if (!c.overst || !c.inne) throw new Error(`${label}: klungan ligger inte fri på skärmen (${JSON.stringify(c)})`);
+          const zoomVidLista = await zoomOf();
+          return { c, zoomsteg, zoomVidLista };
+        };
+        await starta('');
+        let { c, zoomsteg, zoomVidLista } = await tillLista();
+
+        // 2. Ett tryck öppnar listan med klungans alla händelser
+        const z1 = await zoomOf();
+        await tryck(c.x, c.y);
+        await tp.waitForFunction(() => { const l = document.getElementById('cluster-list'); return l && !l.hidden && l.querySelector('.cluster-list-row'); }, null, { timeout: T.step });
+        let l = await lista();
+        if (await zoomOf() !== z1) throw new Error(`${label}: ett tryck på klungan som inte kan delas ändrade zoomen`);
+        if (l.rader.length !== c.antal) throw new Error(`${label}: klungan har ${c.antal} händelser men listan ${l.rader.length} rader`);
+        // Förklaringen om de mänskliga rättigheterna står ibland som egen markör (en händelse i Visste du?-kortet klustras aldrig), så bara Folkmordskonventionen
+        // är ett krav; klungan har i övrigt minst en rad till (Razzian vid Vel' d'Hiv ligger inom några meter)
+        if (!l.rader.some(r => r.text === titlar[1])) throw new Error(`${label}: "${titlar[1]}" saknas i listan: ${l.rader.map(r => r.text).join(' | ')}`);
+        if (l.rader.length < 2) throw new Error(`${label}: en klunga ska ha minst två rader, listan har ${l.rader.length}`);
+        if (new Set(l.rader.map(r => r.text)).size !== l.rader.length) throw new Error(`${label}: samma händelse står två gånger i listan`);
+        if (l.rader.some(r => !r.ar || /^\s*$/.test(r.text))) throw new Error(`${label}: en rad saknar rubrik eller årtal: ${JSON.stringify(l.rader)}`);
+        const sorterad = l.rader.map(r => r.ar);
+        if (l.roll !== 'dialog' || l.namn !== 'Händelser här' || l.rubrik !== 'Händelser här') throw new Error(`${label}: rutan har fel roll eller namn: ${l.roll} / ${l.namn} / ${l.rubrik}`);
+        if (l.rader.some(r => r.h < 43.5)) throw new Error(`${label}: en rad är lägre än 44 px: ${l.rader.map(r => Math.round(r.h)).join(', ')}`);
+        if (!l.fokusPaRad) throw new Error(`${label}: fokus flyttades inte in i listan`);
+        if (l.rutan[0] < 0 || l.rutan[2] > l.vy[0] || l.rutan[1] < 0 || l.rutan[3] > l.vy[1]) throw new Error(`${label}: listan sticker utanför skärmen: ${l.rutan.map(Math.round)} i ${l.vy}`);
+        if (l.sidled) throw new Error(`${label}: sidan scrollar i sidled när listan är öppen`);
+        if (l.rullar !== 'auto' || parseFloat(l.maxHojd) > 8 * 46 + 0.5) throw new Error(`${label}: listan visar mer än åtta rader utan rullning: max ${l.maxHojd}, ${l.rullar}`);
+        if (!l.expanded) throw new Error(`${label}: klungknappen säger inte att rutan är öppen (aria-expanded)`);
+
+        // 3. Escape stänger och fokus går tillbaka till klungknappen
+        await tp.keyboard.press('Escape');
+        await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step });
+        if (!(await klungFokus())) throw new Error(`${label}: fokus gick inte tillbaka till klungknappen efter Escape`);
+        // 4. Enter och Mellanslag på klungan öppnar listan (tangentbord: klicket har ingen pekposition)
+        for (const tangent of ['Enter', 'Space']) {
+          await tp.keyboard.press(tangent);
+          await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step }).catch(() => { throw new Error(`${label}: ${tangent} på klungan öppnade ingen lista`); });
+          if (!(await lista()).fokusPaRad) throw new Error(`${label}: fokus flyttades inte in i listan efter ${tangent}`);
+          await tp.keyboard.press('Escape');
+          await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step });
+          if (!(await klungFokus())) throw new Error(`${label}: fokus gick inte tillbaka till klungknappen efter ${tangent} och Escape`);
+        }
+        // 5. Krysset stänger och lägger fokus på klungan; ett tryck på klungan igen stänger också
+        await tryck(c.x, c.y);
+        await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
+        const kryss = await tp.evaluate(() => { const r = document.querySelector('#cluster-list [data-close]').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; });
+        if (mobil && (kryss.w < 43.5 || kryss.h < 43.5)) throw new Error(`${label}: krysset är mindre än 44 px: ${kryss.w} × ${kryss.h}`);
+        await tryck(kryss.x, kryss.y);
+        await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step });
+        if (!(await klungFokus())) throw new Error(`${label}: fokus gick inte tillbaka till klungknappen efter krysset`);
+        await tryck(c.x, c.y);
+        await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
+        await tryck(c.x, c.y); // samma klunga igen: stänger
+        await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step }).catch(() => { throw new Error(`${label}: ett andra tryck på klungan stängde inte listan`); });
+        // 6. Ett tryck utanför stänger: en tom punkt på kartan långt från klungorna och listan
+        await tryck(c.x, c.y);
+        await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
+        const tom = await tp.evaluate(() => {
+          const duk = document.getElementById('flat-view').hidden ? document.getElementById('globe-canvas') : document.getElementById('flat-canvas');
+          const hinder = [...document.querySelectorAll('.gcluster, .glabel, #cluster-list')].filter(e => !e.hidden && e.getClientRects().length).map(e => e.getBoundingClientRect());
+          let best = null;
+          for (let y = 140; y < innerHeight - 160; y += 24) for (let x = 20; x < innerWidth - 20; x += 24) {
+            if (document.elementFromPoint(x, y) !== duk) continue;
+            const d = Math.min(...hinder.map(r => Math.max(r.left - x, x - r.right, r.top - y, y - r.bottom, 0)), 9999);
+            if (!best || d > best.d) best = { x, y, d };
+          }
+          return best;
+        });
+        if (!tom || tom.d < 40) throw new Error(`${label}: ingen tom punkt på kartan att trycka på (${JSON.stringify(tom)})`);
+        await tryck(tom.x, tom.y);
+        await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step }).catch(() => { throw new Error(`${label}: ett tryck utanför stängde inte listan`); });
+        // Trycket på kartan kan ha flyttat kartan eller öppnat ett kort (platsens kort, ett rike): sidan startas om och klungan trycks fram igen
+        await starta('b');
+        ({ c, zoomsteg } = await tillLista());
+        if (!c.lista || !c.overst) throw new Error(`${label}: klungan är inte kvar att trycka på efter omstarten (${JSON.stringify(c)})`);
+
+        // 7. Ett tryck på en rad öppnar händelsen som ett tryck på en enskild händelse, och listan stängs
+        await tryck(c.x, c.y);
+        await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
+        const rad = tp.locator('#cluster-list .cluster-list-row', { hasText: titlar[1] });
+        const rb = await rad.boundingBox();
+        await tryck(rb.x + rb.width / 2, rb.y + rb.height / 2);
+        await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step }).catch(() => { throw new Error(`${label}: listan stängdes inte av ett tryck på en rad`); });
+        await tp.waitForFunction(t => { const d = document.getElementById('detail'); return !d.hidden && d.textContent.includes(t); }, titlar[1], { timeout: T.step })
+          .catch(() => { throw new Error(`${label}: ett tryck på raden "${titlar[1]}" öppnade inte händelsen`); });
+        if (errs.length) throw new Error(`${label}: sidfel ${errs[0]}`);
+        delar.push(`${label}: ${zoomsteg} zoomsteg före listan (zoom ${zoomVidLista.toFixed(1)}), ${l.rader.length} rader (${sorterad.join(', ')})`);
+      } finally { await stangSida(tctx); }
+    }
+    return delar.join('; ');
+  });
+
   // #3502, punkt 2: Visste du?-kortet i halvt läge visade 0 % av faktatexten på 390 × 664 och 360 × 740: handtaget, bilderna, metaraden och den fasta
   // knappraden (124 px, två rader) fyllde hela kortet. Provet öppnar kortet till halvt läge (ett tryck på handtaget från stängt) och går igenom alla kort:
   // minst en rad av faktatexten ska ligga helt ovanför knappraden, inom kortet och skärmen, och inget annat ska ligga över den (elementFromPoint i radens
@@ -21140,6 +21323,14 @@ async function run(browser, vp) {
       'religion-pop': { oppna: p => p.evaluate(h => window[h].relLegend.showPop({ religion: { id: 'prov', name: { sv: 'Prov' }, color: '#888' }, snapshot: {}, polities: [], loading: true }, innerWidth / 2, innerHeight / 2), '__stangregler'), stang: '#religion-pop [data-close]', kryss: true },
       'route-pop': { oppna: p => p.evaluate(h => window[h].showLine('atlantkabeln-1858-linje'), '__stangregler'), stang: '#route-pop [data-close]', kryss: true },
       'link-notice': { oppna: p => klick(p, '#btn-share'), stang: '#link-notice-close' },
+      // Listan över en klunga som inte kan delas (#3551): öppnas här från en låtsasknapp, eftersom året 1325 inte har någon sådan klunga; hur den öppnas på riktigt prövas i "klunga som inte kan delas"
+      'cluster-list': { oppna: p => p.evaluate(h => {
+        const app = window[h].app, el = document.createElement('button');
+        el.type = 'button'; el.className = 'gcluster gcluster-list'; el.textContent = '3'; el._key = 'prov'; el._list = true;
+        el.style.cssText = 'position:absolute;left:50%;top:40%';
+        document.getElementById('labels').append(el);
+        app.clusterList.show(el, app.data.events.slice(0, 3).map(e => ({ e })));
+      }, '__stangregler'), stang: '#cluster-list [data-close]', kryss: true },
     };
     const fel = [], delar = [];
     for (const size of [{ width: 1280, height: 800, touch: false }, { width: 810, height: 1080, touch: true }, { width: 400, height: 800, touch: true }]) {

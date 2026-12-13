@@ -850,6 +850,8 @@
   "jump.outsideFocus": "Året ligger utanför det du följer nu ({from}–{to}).",
   "jump.outsideBounds": "Välj ett år mellan {from} och {to}.",
   "flat.clusterLabel": "{n} händelser nära varandra: {text}. Zooma in.",
+  "cluster.listTitle": "Händelser här",
+  "cluster.listLabel": "{n} händelser nära varandra: {text}. Visa lista.",
   "flat.reset": "Återställ kartan",
   "flat.world": "Hela världen",
   "sources.group.events": "Händelser och fun facts",
