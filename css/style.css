@@ -4245,9 +4245,9 @@ span.theme-event:hover { background: none; outline: none; }
 }
 
 /* ---- Jämför två tider (#248, steg 3 #3485; js/ui/comparebar.js) ----
-   Knappen syns bara på dator (läget är dator först, beslutet 2026-12-12); i smal skärm döljs den. Skiljelinjen på globen är en lodrät mässingslinje
+   Knappen syns på dator och stående mobil (#3550) och döljs i låga fönster, till exempel en liggande telefon. Skiljelinjen på globen är en lodrät mässingslinje
    med en riktig range som knopp: spåret är osynligt och bara knoppen tar emot tryck (pointer-events), så att dragning på globen runt den fungerar som vanligt. */
-@media (max-width: 760px), (max-height: 600px) { .btn-compare { display: none; } } /* också i liggande telefon: menyraden ska inte få en rad till */
+@media (max-height: 600px) { .btn-compare { display: none; } } /* liggande telefon och låga fönster: för lite plats för reglaget; stående mobil är med (#3550) */
 .year-side { align-self: center; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .year-side[hidden] { display: none; }
 .year-jump-2[hidden] { display: none; }
@@ -4293,3 +4293,18 @@ span.theme-event:hover { background: none; outline: none; }
 .compare-track::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--night); background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass) 55%, var(--brass-deep)); box-shadow: 0 0 0 1px var(--brass-deep); }
 .compare-exit { white-space: nowrap; }
 @media (max-width: 1000px) { .compare-title { display: none; } }
+.compare-jump { display: none; }
+.compare-split { touch-action: none; }
+/* Stående mobil (#3550): bara huvudårtalet i sidhuvudet (med "Före"), det andra årtalet som knapp i raden Efter, och raden på två rader */
+@media (max-width: 760px) {
+  .app.comparing .year-jump-2 { display: none; }
+  .app.comparing .masthead { max-width: none; }
+  .app.comparing .year-big { font-size: 34px; }
+  .app.comparing .year-side { font-size: 10px; }
+  .compare-bar { flex-wrap: wrap; gap: 6px 10px; margin: 0 8px 6px; }
+  .compare-label { display: none; } /* siffran och "Efter" står i knappen */
+  .compare-jump { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 6px 16px; font-variant-numeric: lining-nums tabular-nums; }
+  .compare-jump-year { font: 500 16px/1 var(--f-mono); color: var(--parchment); }
+  .compare-exit { margin-left: auto; min-height: 44px; }
+  .compare-track { order: 3; flex: 1 1 100%; height: 44px; }
+}

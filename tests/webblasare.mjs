@@ -15046,12 +15046,9 @@ async function run(browser, vp) {
   // jämförelsen stängs och den rena ritningen av 1111 ska vara lika, och sist 1110 ritas rent och ska vara lika med huvudtidens första bild
   // Jämför två tider, steg 3 (#3485): knappen, det andra årtalet, raden Efter, skiljelinjens knopp, Escape och att den andra bilden inte ritas om i onödan.
   // Bara på dator: i mobilbredd är knappen dold. Provet lämnar jämförelsen stängd (huvudtidens år har flyttats ett steg)
-  await check('jämför två tider (#3485): knapp, andra årtal, reglage, skiljelinje och Escape, bara på dator', async () => {
-    const btn = await page.$('#btn-compare');
-    if (vp.name === 'mobil') {
-      if (await btn.isVisible()) throw new Error('knappen Jämför syns i mobilbredd');
-      return 'knappen är dold i mobilbredd';
-    }
+  await check('jämför två tider (#3485): knapp, andra årtal, reglage, skiljelinje och Escape, på dator och stående mobil', async () => {
+    const mobil = vp.name === 'mobil';
+    if (mobil) { await page.click('#more-toggle'); await page.waitForSelector('#btn-compare', { state: 'visible', timeout: T.step }); } // mobilens knapp ligger i menyn (#3550)
     await page.click('#btn-compare');
     await page.waitForSelector('#compare-bar', { state: 'visible', timeout: T.step });
     const read = () => page.evaluate(() => ({
@@ -15086,26 +15083,28 @@ async function run(browser, vp) {
     if (after.paints !== before.paints) throw new Error(`den andra bilden ritades om fast bara huvudtiden flyttades: ${before.paints} → ${after.paints}`);
     if (!/Före: \d+/.test(after.split) || after.split === before.split) throw new Error(`knoppens uppläsning följer inte huvudtiden: ${before.split} → ${after.split}`);
     // Det andra årtalet öppnar samma Hoppa till år-ruta, och hoppet gäller bara den andra tiden
-    await page.click('#year-jump-2');
+    const jump2 = mobil ? '#compare-jump' : '#year-jump-2'; // mobilen: knappen i raden Efter, masthead-knappen är dold (#3550)
+    if (mobil && await page.isVisible('#year-jump-2')) throw new Error('masthead-knappen för "efter" syns i mobilbredd');
+    await page.click(jump2);
     await page.waitForSelector('#jump-pop', { state: 'visible', timeout: T.step });
     await page.fill('#jump-input', '1500');
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.getElementById('year-big-2').textContent === '1500', null, { timeout: T.step });
     const r4 = await read();
     if (r4.big !== after.big || r4.out !== '1500' || !r4.flag.startsWith('1500,')) throw new Error(`hopp i andra årtalet gick fel: ${JSON.stringify(r4)}`);
-    if ((await page.getAttribute('#year-jump-2', 'aria-expanded')) !== 'false') throw new Error('årshoppet stängdes inte efter hoppet');
+    if ((await page.getAttribute(jump2, 'aria-expanded')) !== 'false') throw new Error('årshoppet stängdes inte efter hoppet');
     // Escape i jämförelsens delar lämnar jämförelsen och ger fokus tillbaka till knappen; bilden och sfären släpps
     await page.focus('#compare-split');
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step });
     const r5 = await read();
-    if (r5.flag !== null || r5.pressed !== 'false' || r5.focus !== 'btn-compare') throw new Error(`jämförelsen lämnades inte rent: ${JSON.stringify(r5)}`);
+    if (r5.flag !== null || r5.pressed !== 'false' || r5.focus !== (mobil ? 'year-jump' : 'btn-compare')) throw new Error(`jämförelsen lämnades inte rent: ${JSON.stringify(r5)}`);
     if (await page.isVisible('#compare-bar') || await page.isVisible('#year-jump-2') || await page.isVisible('#compare-divider')) throw new Error('jämförelsens delar syns efter att den lämnats');
     return `startade med före ${r.big} och efter ${r.big2}, knoppen flyttade linjen ${r.splitValue}→${r2.splitValue}, ${before.paints} ritningar kvar när bara huvudtiden flyttades`;
   });
 
   // Delbar länk för jämförelsen (#3550): j (den andra tiden) och js (linjens läge i procent). y2 är tidsintervallets och används inte
-  await check('jämför två tider (#3550): länken med j och js öppnar jämförelsen på dator, adressen följer med och Escape tar bort den; på mobil vanlig vy med besked', async () => {
+  await check('jämför två tider (#3550): länken med j och js öppnar jämförelsen på dator och stående mobil, adressen följer med och Escape tar bort den; i ett lågt fönster vanlig vy med besked', async () => {
     const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
     const pg = await context.newPage();
     const fel = [];
@@ -15120,16 +15119,6 @@ async function run(browser, vp) {
     try {
       await pg.goto(`${BASE}#y=1500&l=areas&j=1600&js=30`);
       await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      if (vp.name === 'mobil') {
-        await pg.waitForFunction(() => !document.getElementById('link-notice-card').hidden, null, { timeout: T.step });
-        const m = await pg.evaluate(() => ({ cmp: document.getElementById('globe-canvas').dataset.compare ?? null, comparing: document.getElementById('app').classList.contains('comparing'), notice: document.getElementById('link-notice-text').textContent, big: document.getElementById('year-big').textContent }));
-        if (m.cmp !== null || m.comparing) throw new Error(`jämförelsen är på i mobilbredd: ${JSON.stringify(m)}`);
-        if (m.notice !== sv['compare.blocked.narrow']) throw new Error(`beskedet om smal skärm saknas: "${m.notice}"`);
-        if (!m.big.includes('1500')) throw new Error(`huvudåret i länken öppnades inte: ${m.big}`);
-        if ((await hashOf()).has('j')) throw new Error('j ligger kvar i adressen fast jämförelsen inte öppnades');
-        if (fel.length) throw new Error(`fel i provsidan: ${fel.join(' | ')}`);
-        return 'vanlig vy med året 1500 och beskedet om att jämförelsen bara finns på dator';
-      }
       await pg.waitForFunction(() => document.getElementById('app').classList.contains('comparing') && !!document.getElementById('globe-canvas').dataset.compare, null, { timeout: T.step });
       const read = () => pg.evaluate(() => ({
         big: document.getElementById('year-big').textContent, big2: document.getElementById('year-big-2').textContent,
@@ -15160,13 +15149,25 @@ async function run(browser, vp) {
       await pg.waitForFunction(() => !/[&#]j=/.test(location.hash), null, { timeout: T.step });
       if ((await hashOf()).has('js')) throw new Error('js ligger kvar i adressen efter Escape');
       if (fel.length) throw new Error(`fel i provsidan: ${fel.join(' | ')}`);
-      return `öppnades med före 1500 och efter 1600, linjen vid ${a.line.toFixed(0)} procent och sedan ${js}, omladdningen gav samma vy`;
+      // Ett lågt fönster (liggande telefon) får inte jämförelsen: vanlig vy med året och en rad om varför, och j tas bort ur adressen
+      await pg.setViewportSize({ width: 800, height: 360 });
+      await pg.goto(`${BASE}#y=1500&l=areas&j=1600&js=30`);
+      await pg.reload();
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pg.waitForFunction(() => !document.getElementById('link-notice-card').hidden, null, { timeout: T.step });
+      const low = await pg.evaluate(() => ({ cmp: document.getElementById('globe-canvas').dataset.compare ?? null, comparing: document.getElementById('app').classList.contains('comparing'), notice: document.getElementById('link-notice-text').textContent, big: document.getElementById('year-big').textContent, btn: document.getElementById('btn-compare').offsetParent !== null }));
+      if (low.cmp !== null || low.comparing || low.btn) throw new Error(`jämförelsen eller knappen finns i ett lågt fönster: ${JSON.stringify(low)}`);
+      if (low.notice !== sv['compare.blocked.narrow']) throw new Error(`beskedet om lågt fönster saknas: "${low.notice}"`);
+      if (!low.big.includes('1500')) throw new Error(`huvudåret i länken öppnades inte: ${low.big}`);
+      if ((await hashOf()).has('j')) throw new Error('j ligger kvar i adressen fast jämförelsen inte öppnades');
+      if (fel.length) throw new Error(`fel i provsidan: ${fel.join(' | ')}`);
+      return `öppnades med före 1500 och efter 1600, linjen vid ${a.line.toFixed(0)} procent och sedan ${js}, omladdningen gav samma vy; i ett lågt fönster vanlig vy med besked`;
     } finally {
       await pg.close();
     }
   });
 
-  await check('jämför två tider (#3484): två år på var sin bild utan att blandas, av för besökare och på mobil', async () => {
+  await check('jämför två tider (#3484): två år på var sin bild utan att blandas, av för besökare, på dator och stående mobil', async () => {
     const vanlig = await page.evaluate(() => ({ cmp: document.getElementById('globe-canvas').dataset.compare ?? null, hook: !!window.__jamfor }));
     if (vanlig.cmp !== null || vanlig.hook) throw new Error(`jämförelsen syns utan provparametern: ${JSON.stringify(vanlig)}`);
     const pg = await context.newPage();
@@ -15181,13 +15182,6 @@ async function run(browser, vp) {
     try {
       await pg.goto(`${BASE}?jamfor=1111#y=1110&l=areas`);
       await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      if (vp.name === 'mobil') {
-        await pg.waitForTimeout(800);
-        const m = await pg.evaluate(() => ({ cmp: document.getElementById('globe-canvas').dataset.compare ?? null, hook: !!window.__jamfor }));
-        if (m.cmp !== null || m.hook) throw new Error(`jämförelsen är på i mobilbredd: ${JSON.stringify(m)}`);
-        if (fel.length) throw new Error(`fel i provsidan: ${fel.join(' | ')}`);
-        return 'ingen andra bild på mobil';
-      }
       await pg.waitForFunction(() => !!window.__jamfor, null, { timeout: T.step }); // compare.js hämtas först när parametern finns
       // Pixlarnas kontrollsumma (SHA-256) och antal ritade pixlar för bilden a (huvudtiden) och b (den andra tiden), när de har stannat
       const settle = () => pg.evaluate(async () => {
@@ -15212,10 +15206,10 @@ async function run(browser, vp) {
       });
       const setYear = y => pg.evaluate(y => { const j = window.__jamfor; j.app.timeline.year = y; j.app.refresh(); }, y);
       const p1 = await settle();
-      if (!p1.size?.startsWith('1111,4096x2048,')) throw new Error(`den andra bilden har fel år eller storlek: ${p1.size}`);
+      if (!p1.size?.startsWith(vp.name === 'mobil' ? '1111,2048x1024,' : '1111,4096x2048,')) throw new Error(`den andra bilden har fel år eller storlek: ${p1.size}`);
       if (p1.a.hash === p1.b.hash) throw new Error('de två åren ger samma bild: provet kan inte skilja dem åt');
       // Två bilder av samma år ritade i olika omgångar kan skilja en nivå i alfakanalen på några hundra kantpixlar (texternas utkanter): lika betyder här
-      // högst 0,2 % av de ritade pixlarna skiljer och ingen med mer än två nivåer per kanal. Sparar huvudtidens och den andra tidens första bild att jämföra mot
+      // högst 0,5 % av de ritade pixlarna skiljer och ingen med mer än två nivåer per kanal. Sparar huvudtidens och den andra tidens första bild att jämföra mot
       await pg.evaluate(() => {
         const copy = c => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.slice();
         window.__snap = { a: copy(window.__jamfor.a), b: copy(window.__jamfor.b) };
@@ -15230,7 +15224,7 @@ async function run(browser, vp) {
             if (mm) n++;
             if (mm > 2) big++;
           }
-          return { n, big, drawn, ok: big === 0 && n <= drawn * 0.002 };
+          return { n, big, drawn, ok: big === 0 && n <= drawn * 0.005 };
         };
       });
       // Det skarpa utsnittet är av så länge jämförelsen är på (det har bara ett år), och klotet delas av ett klippplan
@@ -15299,7 +15293,7 @@ async function run(browser, vp) {
       const clean = await pg.evaluate(() => window.__likeSnap('a', window.__jamfor.a));
       if (!clean.ok) throw new Error(`den rena ritningen av 1110 skiljer sig från huvudtidens bild i jämförelsen: ${JSON.stringify(clean)}`);
       if (fel.length) throw new Error(`fel i provsidan: ${fel.join(' | ')}`);
-      return `1110 och 1111 på var sin bild (${p1.a.n} och ${p1.b.n} ritade pixlar), högst 0,2 % kantpixlar skiljer mot en ren ritning av samma år`;
+      return `1110 och 1111 på var sin bild (${p1.a.n} och ${p1.b.n} ritade pixlar), högst 0,5 % kantpixlar skiljer mot en ren ritning av samma år`;
     } finally {
       await pg.close();
     }

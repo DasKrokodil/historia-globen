@@ -320,7 +320,7 @@ export class Globe {
   /** Är jämförelsen på? Då är den andra bilden skapad. */
   get comparing() { return !!this.compareCanvas; }
 
-  /** Ritas klotet med mobilens halva upplösning? (Jämförelsen är bara på dator, #3484.) */
+  /** Ritas klotet med mobilens halva upplösning? (Jämförelsen har samma bildstorlek som lagerbilden, också på mobil, #3550.) */
   get mobileTexture() { return this._textureWidth === MOBILE_GLOBE_TEXTURE; }
 
   /** Stänger jämförelsen: sfären, texturen och bilden frigörs (GPU-minnet ges tillbaka) och klotet visas som förut. */
