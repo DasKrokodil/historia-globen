@@ -965,6 +965,25 @@ async function run(browser, vp) {
     }
   });
 
+  // Visa globen för yngre barn (#3543): en hopfälld ruta i För lärare med samtalsfrågor och begrepp, lärarledd nivå utan elevyta
+  await check('För lärare: rutan Visa globen för yngre barn fälls ut med samtalsfrågor och ger ingen horisontell scroll (#3543)', async () => {
+    await clickView('#btn-teacher');
+    await visible('#teacher');
+    const summary = page.locator('#teacher .teacher-young > summary');
+    if (!(await summary.isVisible())) throw new Error('rutan för yngre barn syns inte i För lärare');
+    if (await page.locator('#teacher .teacher-young-list li:visible').count()) throw new Error('rutan är utfälld från början');
+    await summary.click();
+    if (await page.locator('#teacher .teacher-young-list li:visible').count() !== 4) throw new Error('rutan har inte fyra samtalsfrågor när den är utfälld');
+    const box = await page.evaluate(() => {
+      const r = document.getElementById('teacher').getBoundingClientRect();
+      return { left: r.left, right: r.right, scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), width: innerWidth };
+    });
+    if (box.left < -1 || box.right > box.width + 1 || box.scroll > box.width + 1) throw new Error(`rutan ger horisontell scroll: ${JSON.stringify(box)}`);
+    await page.keyboard.press('Escape');
+    await hidden('#teacher');
+    return 'rutan är hopfälld, fälls ut med fyra samtalsfrågor och kortet håller sig inom bredden';
+  });
+
   // För lärare (#1315): en ingång under Mer till lektioner, utskrift, quiz, jakt och presentationsläget
   await check('För lärare: kortet öppnas från Mer och från Hjälp, stängs med Escape och lämnar Platt vy kvar', async () => {
     const returnTo = vp.width > 760 ? 'btn-more' : 'more-toggle'; // knappen ligger i den stängda menyn Mer (#651) eller Meny (#530)
