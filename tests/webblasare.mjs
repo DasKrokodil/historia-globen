@@ -8509,6 +8509,20 @@ async function run(browser, vp) {
         await pg.waitForTimeout(25);
         if (await pg.evaluate(s => document.querySelector(s).classList.contains('on-place'), canvas)) pts.push([x, y]);
       }
+      // Täta klungknappar (46 × 46 px träffyta på pekskärm, #3502) kan ligga över hela platsen i ett så litet fönster som 400 × 800: över en klunga får
+      // kartan ingen musrörelse, och rutnätet på 16 × 16 punkter har bara en eller två punkter i en liten plats. Hittas ingen hand, skannas därför ett
+      // tätare rutnät (48 × 48) men bara de punkter där kartan själv ligger överst (elementFromPoint). Kravet är detsamma: handen ska uppstå över platsen.
+      if (!pts.length) {
+        for (let r = 0; r < 48 && !pts.length; r++) {
+          for (let c = 0; c < 48; c++) {
+            const x = box.x + box.width * (0.08 + 0.84 * c / 47), y = box.y + box.height * (0.04 + 0.76 * r / 47);
+            if (!(await pg.evaluate(([sel, px, py]) => document.elementFromPoint(px, py) === document.querySelector(sel), [canvas, x, y]))) continue;
+            await pg.mouse.move(x, y);
+            await pg.waitForTimeout(25);
+            if (await pg.evaluate(sel => document.querySelector(sel).classList.contains('on-place'), canvas)) { pts.push([x, y]); break; }
+          }
+        }
+      }
       // Firefox med isMobile (en liggande telefon, 800 × 360) skickar ingen mushändelse alls till sidan: Playwrights page.mouse blir en pekning
       // som saknar rörelse utan knapp (#2178, fynd 1: noll rörelser på dokumentet). Då kan handen inte mätas med musen. Samma
       // pekarrörelser skickas i så fall som PointerEvent av typen mus rakt till kartan, så att samma lyssnare (_hover) räknar ut handen,
