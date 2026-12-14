@@ -34,6 +34,17 @@ python3 tools/hamta_lokalt.py --namn skog-1 --urls docs/utkast/issue-3022/esa-wo
 
 Skriv sedan "Grenen `inkommande/skog-1` finns" till en agent. Agenten läser de nedskalade nivåerna i filerna (Pillow klarar det, provat) och gör ett testbygge av Öland som skärmbild till DasKrokodils beslut; inget publiceras. **Polen** (15 rutor, cirka 1,1 GB) hämtas inte nu: en del rutor kan vara över GitHubs gräns på 100 MB per fil, och det ska avgöras först efter att Öland setts.
 
+### Skog och marktäcke för hela världen, och regioner (frågor 2026-12-14)
+
+- **Terräng för hela världen:** underlaget finns för hela jorden (Natural Earth Shaded Relief, 44 MB, och GEBCO) och hämtas vid behov också från molnet. Skivor är gjorda för de 197 länderna och 25 landskap som har platsens karta (efter #3625), men inte för regioner i andra länder, eftersom de inte finns som platser än.
+- **Skog:** bara Öland var gjort. Nu finns `tools/skog_varlden.py`, som läser ESA WorldCover (CC BY 4.0) för alla 2 651 rutor utan att hämta de 117 GB rutorna: bara filhuvudet och minsta bildnivån, cirka 58 MB, 8 minuter. Provkört i molnet för hela världen utan fel. Kör hemifrån (eller låt någon göra det) och ladda upp:
+
+```bash
+python3 tools/skog_varlden.py --namn skog-varlden --push
+```
+
+- **Regioner (delstater, Bundesländer):** Natural Earths gränser för 4 596 regioner finns för hela världen och hämtas av `tools/platser_gransar.py` när en region byggs. Namn, ISO-kod och artikelinledning för regioner är hämtade för de 142 länder som saknade landkort i `lander-1` (2 352 regioner), men **inte för de 53 äldre länderna** (bland dem USA, Tyskland, Frankrike, Kina, Indien, Japan). Kommandot för dem finns i `docs/hamta-lokalt.md` ("Regioner … som saknas i `lander-1`").
+
 ### Behöver ingen nedladdning (nätet är öppet i molnet)
 
 Den här miljön har obegränsad nätåtkomst, så följande kräver ingen dator från dig; en agent öppnar sidorna direkt (webbläsarverktyget i molnet), förutom där det står annat:

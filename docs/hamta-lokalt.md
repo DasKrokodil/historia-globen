@@ -291,3 +291,24 @@ python3 tools/hamta_lokalt.py --namn skog-1 --urls docs/utkast/issue-3022/esa-wo
 ```
 
 Filerna har sju bildnivåer; Pillow läser dem med `Image.seek(n)`, och nivå 3 (4 500 × 4 500 bildpunkter per ruta) räcker för platsens karta. Klasserna är WorldCover-koderna (till exempel 10 = träd). Polen (15 rutor, cirka 1,1 GB) hämtas inte här: GitHub tar inte filer över 100 MB, så den omgången ska avgöras efter att Öland setts. Skriv sedan till Claude Code: "Grenen `inkommande/skog-1` finns". Märkningen ska säga att skogen är dagens, inte skogen vid händelsens tid.
+
+## Marktäcke och skog för hela världen (#3022)
+
+`tools/skog_varlden.py` läser ESA WorldCover 2021 (CC BY 4.0) för alla 2 651 rutor om 3 × 3 grader, men hämtar inte rutorna (hela världen är cirka 117 GB). Filerna är Cloud Optimized GeoTIFF: verktyget läser bara filhuvudet och den minsta nedskalade bildnivån med HTTP-delhämtning, cirka 20 kB per ruta, och sparar varje ruta som en liten PNG där värdet är WorldCover-klassen (10 = träd, 80 = vatten och så vidare; `index.json` har klasserna, gränserna och trädandelen per ruta). Allt blir cirka 55 MB och tar cirka 10–15 minuter. Standardbiblioteket räcker och inget kräver Wikimedia, så det går också från molnet.
+
+```bash
+python3 tools/skog_varlden.py --namn skog-varlden --push
+```
+
+`--fin` ger den näst minsta nivån (cirka 300 m i stället för 590 m, cirka 400 MB). `--ruta N54E015 N57E015` tar bara några rutor. Samma kommando kan köras om efter ett avbrott. Skriv sedan till Claude Code: "Grenen `inkommande/skog-varlden` finns". Skogen är dagens (2021), inte skogen vid händelsens tid; märkningen ska säga det, och källans kreditering står i `index.json`.
+
+## Regioner (delstater, provinser) för de länder som saknas i `lander-1`
+
+`inkommande/lander-1` (2026-12-11) tog de 142 länder som då saknade landkort, med 2 352 regioner på första nivån (namn på fem språk, ISO 3166-2, koordinat, artikelinledning). De 53 länder som redan hade landkort fanns inte med, bland dem USA, Tyskland, Frankrike, Kina, Indien, Japan, Storbritannien, Australien och Mexiko. Deras regioner hämtas med ISO-koder (cirka 600–800 regioner, räkna med 1–2 timmar; Wikimedia kan be dig vänta, kör då samma kommando igen):
+
+```bash
+python3 tools/hamta_lokalt.py --namn lander-2 --lander AL,AT,AU,BA,BE,BG,BY,CH,CN,CY,CZ,DE,EE,EG,ES,ET,FI,FR,GB,GR,HR,HU,IE,IN,IS,IT,JP,KE,LT,LU,LV,MD,ME,MK,ML,MT,MX,NG,NL,NO,NZ,PE,PL,PT,RO,RS,SE,SI,SK,TW,UA,US,ZA --regioner --push
+```
+
+Gränserna för regionerna hämtas inte här: de finns för hela världen i Natural Earth 1:10m admin 1 (4 596 enheter, public domain, 5.1.2), och `tools/platser_gransar.py` tar dem direkt när en region byggs (det kräver inte Wikimedia). En region byggs bara när den har minst fem synliga händelser (beslutet 2026-11-14).
+
