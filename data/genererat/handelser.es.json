@@ -2159,6 +2159,7 @@
 "bangui-grundas":{"place":{"es":"Bangui, República Centroafricana"},"title":{"es":"Fundación de Bangui junto al Ubangui"}},
 "staden-libreville":{"place":{"es":"Libreville, Gabón"},"title":{"es":"Libreville en el golfo de Guinea"}},
 "staden-malabo":{"place":{"es":"Malabo, Guinea Ecuatorial"},"title":{"es":"La ciudad que hoy se llama Malabo"}},
+"staden-djibouti":{"place":{"es":"Yibuti, Yibuti"},"title":{"es":"Fundación de Yibuti en el golfo de Tadjoura"}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -2487,6 +2488,7 @@
 "staden-juba":{"place":{"es":"Yuba, Sudán del Sur"},"title":{"es":"Yuba a orillas del Nilo"}},
 "sjukhuset-i-lambarene":{"place":{"es":"Lambaréné, Gabón"},"title":{"es":"Un hospital en Lambaréné"}},
 "gitega-grundas":{"place":{"es":"Guitega, Burundi"},"title":{"es":"Fundación de Guitega"}},
+"day-nationalpark":{"place":{"es":"Forêt du Day, Yibuti"},"title":{"es":"El bosque de Day se convierte en parque nacional"}},
 "kvinnor-rostar-1946":{"place":{"es":"Todo Japón (elecciones a la Dieta en todo el país)"},"title":{"es":"Las japonesas votan por primera vez"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "japans-konstitution-1947":{"place":{"es":"Todo Japón (la constitución rige en todo el país)"},"title":{"es":"Entra en vigor la nueva constitución de Japón"}},
 "snowy-mountains-scheme-bors":{"place":{"es":"Adaminaby, Nueva Gales del Sur (obras en las Snowy Mountains)"},"title":{"es":"Comienza el Snowy Mountains Scheme"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -3073,5 +3075,6 @@
 "afrikanska-masterskapet-final-2012":{"place":{"es":"Libreville, Gabón"},"title":{"es":"Zambia gana la final en Libreville"}},
 "monte-alen-nationalpark":{"place":{"es":"Monte Alén, Guinea Ecuatorial"},"title":{"es":"Monte Alén se convierte en parque nacional"}},
 "ekvatorialguineas-nationella-universitet":{"place":{"es":"Malabo, Guinea Ecuatorial"},"title":{"es":"Fundación de la Universidad Nacional de Guinea Ecuatorial"}},
-"ruvubu-nationalpark":{"place":{"es":"Ruvubu, Burundi"},"title":{"es":"Ruvubu se convierte en parque nacional"}}
+"ruvubu-nationalpark":{"place":{"es":"Ruvubu, Burundi"},"title":{"es":"Ruvubu se convierte en parque nacional"}},
+"universitetet-i-djibouti":{"place":{"es":"Yibuti, Yibuti"},"title":{"es":"Fundación de la Universidad de Yibuti"}}
 }}
