@@ -50,6 +50,8 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
     'terrang-frankrike', 'terrang-storbritannien', 'terrang-etiopien', 'terrang-finland', 'terrang-ukraina',
     'terrang-sverige', 'terrang-montenegro',
     'terrang-senegal', 'terrang-ghana', 'terrang-kamerun', 'terrang-mauretanien',
+    // omgång 11 (#3018): de länder som återstod, utom Tuvalu (ramen ligger över datumlinjen) och Palau, Marshallöarna och Tonga (skivan blir helt genomskinlig: öarna är för små i källans upplösning)
+    'terrang-belize', 'terrang-kap-verde', 'terrang-haiti', 'terrang-ekvatorialguinea', 'terrang-gambia', 'terrang-guinea-bissau', 'terrang-sierra-leone', 'terrang-armenien', 'terrang-osttimor', 'terrang-costa-rica', 'terrang-bhutan', 'terrang-dominikanska-republiken', 'terrang-sri-lanka', 'terrang-israel', 'terrang-guatemala', 'terrang-surinam', 'terrang-liberia', 'terrang-nicaragua', 'terrang-jordanien', 'terrang-forenade-arabemiraten', 'terrang-togo', 'terrang-kambodja', 'terrang-uruguay', 'terrang-azerbajdzjan', 'terrang-uganda', 'terrang-bangladesh', 'terrang-sydkorea', 'terrang-panama', 'terrang-benin', 'terrang-honduras', 'terrang-gabon', 'terrang-elfenbenskusten', 'terrang-bahamas', 'terrang-vanuatu', 'terrang-syrien', 'terrang-nordkorea', 'terrang-eritrea', 'terrang-georgien', 'terrang-tunisien', 'terrang-guyana', 'terrang-guinea', 'terrang-malawi', 'terrang-tadzjikistan', 'terrang-zimbabwe', 'terrang-burkina-faso', 'terrang-nepal', 'terrang-laos', 'terrang-kongo-brazzaville', 'terrang-paraguay', 'terrang-botswana', 'terrang-oman', 'terrang-irak', 'terrang-kuba', 'terrang-kirgizistan', 'terrang-sydsudan', 'terrang-tanzania', 'terrang-salomonoarna', 'terrang-zambia', 'terrang-jemen', 'terrang-centralafrikanska-republiken', 'terrang-bolivia', 'terrang-madagaskar', 'terrang-venezuela', 'terrang-namibia', 'terrang-angola', 'terrang-somalia', 'terrang-turkmenistan', 'terrang-afghanistan', 'terrang-vietnam', 'terrang-thailand', 'terrang-libyen', 'terrang-pakistan', 'terrang-marocko', 'terrang-uzbekistan', 'terrang-turkiet',
     'terrang-skane', 'terrang-blekinge', 'terrang-gotland', 'terrang-halland', 'terrang-smaland', 'terrang-bohuslan',
     'terrang-dalsland', 'terrang-narke', 'terrang-ostergotland', 'terrang-vastergotland', 'terrang-sodermanland',
     'terrang-gastrikland', 'terrang-uppland', 'terrang-vastmanland', 'terrang-halsingland', 'terrang-harjedalen',
@@ -69,7 +71,7 @@ test('varje terrängskiva väljs för sin egen plats och täcker hela platsens r
   const { placeBounds } = await import('../js/place-geo.js');
   const places = read('data/platser.json').places;
   const slices = groundRows(read('data/bildlager.json')).find(r => r.id === 'terrang').slices;
-  assert.ok(slices.length >= 68);
+  assert.ok(slices.length >= 143);
   for (const x of slices) {
     const id = x.id.replace(/^terrang-/, '');
     const place = places.find(p => p.id === id);
