@@ -79,6 +79,8 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Visste du? (kortet med fun facts, #1867; samma ord som knappen i kortet och teckenförklaringen) | Did you know? | ¿Sabía que…? (artigt) | Le saviez-vous ? |
 | Sök och följ (menyn) / följer (läget) | Search and follow / following | Buscar y seguir / siguiendo | Chercher et suivre / vous suivez |
 | Fakta | Facts | Datos | Faits |
+| Spola tiden (växeln i fokusraden i ett tema, #3650; Spela hoppar annars mellan händelserna) | Fast-forward time | Avanzar el tiempo | Avance rapide du temps |
+| Om temat (knappen i fokusraden när ett tema följs, #3648; som Om platsen) | About the theme | Sobre el tema | À propos du thème |
 | Läs mer | Read more | Leer más | Lire la suite |
 | Visa / Dölj | Show / Hide | Mostrar / Ocultar | Afficher / Masquer |
 | Ordna | Sort | Ordenar | Trier |

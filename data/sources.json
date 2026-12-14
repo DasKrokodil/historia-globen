@@ -9453,6 +9453,25 @@
     {"id": "wd-q645896", "title": "Tadjourah (Q645896) – Wikidata", "url": "https://www.wikidata.org/wiki/Q645896", "license": "CC0", "checked": "2026-12-14"},
     {"id": "wd-q712226", "title": "kvadratkilometer (Q712226) – Wikidata", "url": "https://www.wikidata.org/wiki/Q712226", "license": "CC0", "checked": "2026-12-14"},
     {"id": "wd-q3551582", "title": "University of Djibouti (Q3551582) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3551582", "license": "CC0", "checked": "2026-12-14"},
-    {"id": "esa-worldcover-2021", "title": "ESA WorldCover 10 m 2021 v200 (Zanaga m.fl., 2022)", "url": "https://esa-worldcover.org/en/data-access", "license": "CC BY 4.0", "checked": "2026-12-11", "note": "Kreditering (källans text, ordagrant): \"© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium\". Citat: Zanaga m.fl., 2022, https://doi.org/10.5281/zenodo.7254221. Källkontroll: docs/granskningar/2026-12-11-skogsdata-kallkontroll.md. Marktäcke 2021, klassen träd; dagens skog, inte skogen vid händelsens tid."}
+    {"id": "esa-worldcover-2021", "title": "ESA WorldCover 10 m 2021 v200 (Zanaga m.fl., 2022)", "url": "https://esa-worldcover.org/en/data-access", "license": "CC BY 4.0", "checked": "2026-12-11", "note": "Kreditering (källans text, ordagrant): \"© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium\". Citat: Zanaga m.fl., 2022, https://doi.org/10.5281/zenodo.7254221. Källkontroll: docs/granskningar/2026-12-11-skogsdata-kallkontroll.md. Marktäcke 2021, klassen träd; dagens skog, inte skogen vid händelsens tid."},
+    {"id": "wd-q3881", "title": "Lusaka (Q3881) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3881", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q3915", "title": "Antananarivo (Q3915) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3915", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q16056284", "title": "Chilembwe Uprising (Q16056284) – Wikidata", "url": "https://www.wikidata.org/wiki/Q16056284", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q6741451", "title": "Malawi Adventist University (Q6741451) – Wikidata", "url": "https://www.wikidata.org/wiki/Q6741451", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q890774", "title": "Estação de Biologia Marítima (Q890774) – Wikidata", "url": "https://www.wikidata.org/wiki/Q890774", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q1135256", "title": "Dockanema (Q1135256) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1135256", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q3909", "title": "Maseru (Q3909) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3909", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q1410332", "title": "National University of Lesotho (Q1410332) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1410332", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q284817", "title": "Sehlabathebe nationalpark (Q284817) – Wikidata", "url": "https://www.wikidata.org/wiki/Q284817", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q3904", "title": "Mbabane (Q3904) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3904", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q1570483", "title": "University of Eswatini (Q1570483) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1570483", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q9067090", "title": "Hlane Royal National Park (Q9067090) – Wikidata", "url": "https://www.wikidata.org/wiki/Q9067090", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q16507143", "title": "Immaculate Conception Cathedral, Seychelles (Q16507143) – Wikidata", "url": "https://www.wikidata.org/wiki/Q16507143", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q3940", "title": "Victoria (Q3940) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3940", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q965672", "title": "Sainte Anne Marine National Park (Q965672) – Wikidata", "url": "https://www.wikidata.org/wiki/Q965672", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q107216207", "title": "Moroni Old Friday Mosque (Q107216207) – Wikidata", "url": "https://www.wikidata.org/wiki/Q107216207", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q3901", "title": "Moroni (Q3901) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3901", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q691016", "title": "Mutsamudu (Q691016) – Wikidata", "url": "https://www.wikidata.org/wiki/Q691016", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "wd-q3551727", "title": "University of the Comoros (Q3551727) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3551727", "license": "CC0", "checked": "2026-12-14"}
   ]
 }

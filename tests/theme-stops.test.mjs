@@ -78,3 +78,14 @@ test('första Spela i en gles plats börjar vid platsens första händelse (#356
   assert.equal(firstPlaceStop([], { year: 1325, startYear: 1325 }), null);
   assert.equal(firstPlaceStop(null, { year: 1325, startYear: 1325 }), null);
 });
+
+test('temat: varje händelse är en hållplats i tidsordning, också utan top och major (#3650)', async () => {
+  const { themeSequence } = await import('../js/theme-stops.js');
+  const evs = [{ id: 'c', start: 300 }, { id: 'a', start: 100, top: true }, { id: 'b2', start: 200, end: 250 }, { id: 'b1', start: 200, end: 210 }];
+  assert.deepEqual(themeSequence(evs).map(e => e.id), ['a', 'b1', 'b2', 'c']);
+  assert.equal(themeSequence([]), null);
+  assert.equal(evs[0].id, 'c', 'listan ändras inte');
+  // Fler än tolv händelser räknas också: ingen gräns som för glesa platser
+  const many = Array.from({ length: 40 }, (_, i) => ({ id: `e${i}`, start: i * 10 }));
+  assert.equal(themeSequence(many).length, 40);
+});
