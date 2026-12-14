@@ -89,7 +89,7 @@ jobs:
         run: |
           python3 -m pip install pillow numpy
           python3 -I tests/terrang-test.py
-      - name: Kontrollera skogsverktygen (ESA WorldCover: rutlistan, filhuvudet, nivåvalet, PNG, och skogen inbakad i reliefen) utan nätverk (#3022)
+      - name: Kontrollera skogsverktygen (ESA WorldCover, rutlistan, filhuvudet, nivåvalet, PNG, och skogen inbakad i reliefen) utan nätverk (#3022)
         run: |
           python3 -m pip install pillow numpy
           python3 -I tests/skog-varlden-test.py
