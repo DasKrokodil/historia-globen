@@ -1288,5 +1288,6 @@
   "quote.strip.less": "Visa mindre",
   "quote.strip.more": "Visa hela",
   "quote.strip.close": "Dölj Dagens citat (finns kvar i Mer)",
+  "quote.restoreStrip": "Visa citatet under årtalet igen",
   "quote.strip.originalLang": "Visa originalet ({lang})"
 }

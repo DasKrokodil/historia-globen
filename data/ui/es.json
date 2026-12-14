@@ -1444,5 +1444,6 @@
   "quote.strip.less": "Ver menos",
   "quote.strip.more": "Ver completo",
   "quote.strip.close": "Ocultar la cita del día (sigue en Más)",
+  "quote.restoreStrip": "Volver a mostrar la cita bajo el año",
   "quote.strip.originalLang": "Ver original ({lang})"
 }

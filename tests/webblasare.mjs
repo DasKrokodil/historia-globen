@@ -4820,10 +4820,19 @@ async function run(browser, vp) {
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await lp.waitForTimeout(800);
       if (await visible()) throw new Error('valet minns inte efter omladdning');
-      // Kortet under Mer finns kvar
+      // Kortet under Mer finns kvar och har en knapp som visar raden igen; valet minns också efter omladdning
       if (!await lp.evaluate(() => !!document.getElementById('btn-quote'))) throw new Error('Dagens citat är borta ur Mer');
+      await lp.evaluate(() => document.getElementById('btn-quote').click());
+      await lp.waitForSelector('#quote:not([hidden]) .quote-restore', { state: 'visible', timeout: T.step });
+      await lp.locator('#quote .quote-restore').click();
+      await lp.waitForFunction(() => !document.getElementById('quote-strip').hidden, null, { timeout: T.step });
+      if (!await visible()) throw new Error('raden visades inte igen efter knappen');
+      if (await lp.locator('#quote .quote-restore').count()) throw new Error('knappen ligger kvar efter att raden visats');
+      await lp.reload();
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { timeout: T.step });
       if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
-      return '× minns valet, temat döljer raden';
+      return '× minns valet, temat döljer raden, knappen i Mer visar raden igen';
     } finally { await lp.close(); await tctx.close(); }
   });
 

@@ -230,6 +230,18 @@ export class QuoteCard {
       go.addEventListener('click', () => this.onGo?.(q));
       out.push(go);
     }
+    // Har raden i toppen stängts med × (#3649) finns vägen tillbaka här: knappen visar raden igen och försvinner
+    if (stored()) {
+      const show = el('button', 'focus-action quote-restore', ui('quote.restoreStrip'));
+      show.type = 'button';
+      show.addEventListener('click', () => {
+        try { localStorage.removeItem(DISMISS_KEY); } catch { /* utan lagring: raden visas tills sidan laddas om */ }
+        this.renderStrip();
+        show.remove();
+        document.getElementById('quote-close')?.focus({ preventScroll: true });
+      });
+      out.push(show);
+    }
     return out;
   }
 }
