@@ -17,6 +17,26 @@ const SKANE = { west: 12.45, south: 55.34, east: 14.58, north: 56.46 };
 const OLAND = { west: 16.38, south: 56.19, east: 17.15, north: 57.37 };
 const REGION = { region: true, unit: 1 };
 
+// Omgång 11–26 (terrang-2, #3018): 78 länder med ram på 5–15 grader, i den ordning de lades in (minst ram först)
+const TERRANG_2 = [
+  'terrang-belize', 'terrang-kap-verde', 'terrang-haiti', 'terrang-tonga', 'terrang-ekvatorialguinea',
+  'terrang-gambia', 'terrang-guinea-bissau', 'terrang-sierra-leone', 'terrang-armenien', 'terrang-osttimor',
+  'terrang-costa-rica', 'terrang-bhutan', 'terrang-dominikanska-republiken', 'terrang-sri-lanka', 'terrang-israel',
+  'terrang-guatemala', 'terrang-surinam', 'terrang-liberia', 'terrang-nicaragua', 'terrang-jordanien',
+  'terrang-palau', 'terrang-forenade-arabemiraten', 'terrang-togo', 'terrang-kambodja', 'terrang-marshalloarna',
+  'terrang-uruguay', 'terrang-azerbajdzjan', 'terrang-uganda', 'terrang-bangladesh', 'terrang-sydkorea',
+  'terrang-panama', 'terrang-benin', 'terrang-honduras', 'terrang-gabon', 'terrang-elfenbenskusten',
+  'terrang-bahamas', 'terrang-vanuatu', 'terrang-syrien', 'terrang-nordkorea', 'terrang-eritrea',
+  'terrang-georgien', 'terrang-tunisien', 'terrang-guyana', 'terrang-guinea', 'terrang-malawi',
+  'terrang-tadzjikistan', 'terrang-zimbabwe', 'terrang-burkina-faso', 'terrang-nepal', 'terrang-laos',
+  'terrang-kongo-brazzaville', 'terrang-paraguay', 'terrang-botswana', 'terrang-oman', 'terrang-irak',
+  'terrang-kuba', 'terrang-kirgizistan', 'terrang-sydsudan', 'terrang-tanzania', 'terrang-salomonoarna',
+  'terrang-zambia', 'terrang-jemen', 'terrang-centralafrikanska-republiken', 'terrang-bolivia', 'terrang-madagaskar',
+  'terrang-venezuela', 'terrang-namibia', 'terrang-angola', 'terrang-somalia', 'terrang-turkmenistan',
+  'terrang-afghanistan', 'terrang-vietnam', 'terrang-thailand', 'terrang-libyen', 'terrang-pakistan',
+  'terrang-marocko', 'terrang-uzbekistan', 'terrang-turkiet',
+];
+
 test('bounds är giltiga bara som fyra tal, väst < öst inom ±180 och syd < nord inom ±90', () => {
   assert.equal(validBounds([12, 55, 15, 57]), true);
   assert.equal(validBounds([-180, -90, 180, 90]), true);
@@ -38,7 +58,7 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ review: 'draft' })] }])), [], 'utkast visas inte');
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ bounds: [15, 55, 12, 57] })] }])), [], 'ogiltig ruta hoppas över');
   assert.deepEqual(groundRows(null), []);
-  // Den riktiga filen har en kartbotten, terrängpiloten (#2703): skivor för Öland, Polen, Egypten, Cypern, Island, Kenya och Taiwan, sedan omgång 1 (#3018) Danmark, Nederländerna, Belgien, Schweiz och Österrike och omgång 2 Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina och Moldavien, omgång 3 Serbien, Irland, Slovakien, Litauen och Kroatien, omgång 4 Bulgarien, Estland, Tjeckien och Ungern, omgång 5 Grekland och Lettland, omgång 7 Rumänien, Belarus, Tyskland, Nigeria och Italien, omgång 8 Frankrike, Storbritannien, Etiopien, Finland och Ukraina, omgång 9 Sverige och Montenegro, omgång 10 Senegal, Ghana, Kamerun och Mauretanien
+  // Den riktiga filen har en kartbotten, terrängpiloten (#2703): skivor för Öland, Polen, Egypten, Cypern, Island, Kenya och Taiwan, sedan omgång 1 (#3018) Danmark, Nederländerna, Belgien, Schweiz och Österrike och omgång 2 Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina och Moldavien, omgång 3 Serbien, Irland, Slovakien, Litauen och Kroatien, omgång 4 Bulgarien, Estland, Tjeckien och Ungern, omgång 5 Grekland och Lettland, omgång 7 Rumänien, Belarus, Tyskland, Nigeria och Italien, omgång 8 Frankrike, Storbritannien, Etiopien, Finland och Ukraina, omgång 9 Sverige och Montenegro, omgång 10 Senegal, Ghana, Kamerun och Mauretanien, och därefter 78 länder med ram på 5–15 grader (terrang-2, #3018)
   const real = groundRows(read('data/bildlager.json'));
   assert.deepEqual(real.map(r => r.id), ['terrang']);
   assert.deepEqual(real[0].slices.map(x => x.id), ['terrang-oland', 'terrang-polen', 'terrang-egypten', 'terrang-island', 'terrang-kenya', 'terrang-taiwan', 'terrang-cypern',
@@ -54,7 +74,7 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
     'terrang-dalsland', 'terrang-narke', 'terrang-ostergotland', 'terrang-vastergotland', 'terrang-sodermanland',
     'terrang-gastrikland', 'terrang-uppland', 'terrang-vastmanland', 'terrang-halsingland', 'terrang-harjedalen',
     'terrang-medelpad', 'terrang-varmland', 'terrang-vasterbotten', 'terrang-angermanland', 'terrang-dalarna',
-    'terrang-jamtland', 'terrang-norrbotten', 'terrang-lappland']);
+    'terrang-jamtland', 'terrang-norrbotten', 'terrang-lappland', ...TERRANG_2]);
   for (const x of real[0].slices) {
     const ratio = (x.bounds[2] - x.bounds[0]) / (x.bounds[3] - x.bounds[1]);
     assert.ok(Math.abs(x.width / x.height / ratio - 1) < 0.005, `${x.id}: bildens form följer bounds (lika många bildpunkter per grad i båda led)`);
@@ -69,7 +89,7 @@ test('varje terrängskiva väljs för sin egen plats och täcker hela platsens r
   const { placeBounds } = await import('../js/place-geo.js');
   const places = read('data/platser.json').places;
   const slices = groundRows(read('data/bildlager.json')).find(r => r.id === 'terrang').slices;
-  assert.ok(slices.length >= 68);
+  assert.ok(slices.length >= 146);
   for (const x of slices) {
     const id = x.id.replace(/^terrang-/, '');
     const place = places.find(p => p.id === id);

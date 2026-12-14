@@ -91,6 +91,8 @@ def main():
         finally:
             sys.argv = gammal
     t.open_relief = lambda *_: (_ for _ in ()).throw(AssertionError('reliefbilden ska inte hämtas'))
+    # Provet ska inte bero på hur många skivor som redan finns i images/karta/ (när allt är gjort återstår inget): två skivor låtsas finnas
+    t.har_terrang = lambda out=None: {'oland', 'polen'}
     kod, ut = kor('--visa-kvar')
     check(kod == 0 and 'saknar terräng' in ut and 'Nästa omgång' in ut, f'visa-kvar: {kod} {ut[:200]}')
     check('oland' not in ut.split('\n', 1)[1] and 'polen' not in ut.split('\n', 1)[1], 'visa-kvar: de som har terräng står inte med')
