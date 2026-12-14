@@ -402,6 +402,15 @@ body {
 .just-nu-reset:hover { border-color: var(--brass); color: var(--brass-light); }
 .just-nu :is(.just-nu-x, .just-nu-reset):focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .year-readout:has(.year-jump.fine) ~ .just-nu { margin-top: 10px; }
+@media (pointer: coarse) {
+  .just-nu-x, .just-nu-reset { position: relative; }
+  /* Utöka krysset in över det egna märket så att nästa knapp får hela sin träffyta. */
+  .just-nu-x::after, .just-nu-reset::after {
+    content: ""; position: absolute; top: 50%; transform: translateY(-50%); height: 44px;
+  }
+  .just-nu-x::after { right: -3px; width: 44px; }
+  .just-nu-reset::after { inset-inline: -1px; }
+}
 /* Låg liggande yta: detaljkortet ligger till höger om rubriken och fokusfältet strax under, så raden får inte växa i höjd eller bredd.
    Den blir en enda rad som rullar i sidled inuti sig själv (inte sidan) och slutar före kortet; fokusringen får luft av utfyllnaden (#3466). */
 @media (max-height: 480px) and (orientation: landscape) {
@@ -414,12 +423,26 @@ body {
    en enda rad som rullar i sidled inuti sig själv, som i låg liggande yta ovan: 30 px, kanten tonar ut åt höger (beslut 2026-12-13, #3563; förut bara i regionvyn).
    För en plats i platsens karta döljs den helt (samma beslut): platsens namn står i Följ-raden och i rutan (för skärmläsare), och Återställ vyn finns i Mer.
    Attributet data-focus sätts i js/ui/justnu.js. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) {
   .app.focusing .just-nu { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding: 3px; margin: 3px 0 0 -3px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
   .app.focusing .just-nu::-webkit-scrollbar { display: none; }
   .app.focusing .just-nu :is(.just-nu-title, .just-nu-chip, .just-nu-reset) { flex: none; }
   .app.focusing .just-nu-chip { max-width: none; white-space: nowrap; }
+}
+@media (max-width: 760px) {
   .app.app.region-view .masthead .just-nu[data-focus="place"] { display: none; }
+}
+/* Rullningen klipper vid kanten. Låt osynlig utfyllnad och negativa marginaler
+   ta ut varandra, så att den synliga raden ligger kvar och tar lika mycket plats. */
+@media (pointer: coarse) {
+  .app.focusing .just-nu { padding-block: 8px; margin-block: -2px -5px; }
+  .app.focusing .year-readout:has(.year-jump.fine) ~ .just-nu { margin-top: 5px; }
+}
+@media (pointer: coarse) and (max-width: 760px) and (orientation: portrait) {
+  /* Lägg mer av träffytan nedåt, fri från språk- och panelknapparna ovanför. */
+  .app.focusing .just-nu { padding-block: 3px 13px; margin-block: 3px -10px; }
+  .app.focusing .year-readout:has(.year-jump.fine) ~ .just-nu { margin-top: 10px; }
+  .just-nu-x::after, .just-nu-reset::after { top: calc(50% + 5px); }
 }
 
 .top-actions {
