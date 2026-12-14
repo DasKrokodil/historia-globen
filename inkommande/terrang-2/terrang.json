@@ -1,0 +1,1525 @@
+{
+ "schema": "historia-globen/terrang-inkommande@1",
+ "datum": "2026-12-14",
+ "kalla": "natural-earth-relief",
+ "skivor": [
+  {
+   "id": "belize",
+   "bounds": [
+    -90.596,
+    14.595,
+    -86.434,
+    19.775
+   ],
+   "synlig": 0.549,
+   "file": "terrang-belize.webp",
+   "width": 749,
+   "height": 932,
+   "bytes": 191782
+  },
+  {
+   "id": "kap-verde",
+   "bounds": [
+    -26.67,
+    13.542,
+    -21.35,
+    18.468
+   ],
+   "synlig": 0.012,
+   "file": "terrang-kap-verde.webp",
+   "width": 958,
+   "height": 887,
+   "bytes": 9108
+  },
+  {
+   "id": "haiti",
+   "bounds": [
+    -75.895,
+    16.703,
+    -70.235,
+    21.427
+   ],
+   "synlig": 0.213,
+   "file": "terrang-haiti.webp",
+   "width": 1019,
+   "height": 850,
+   "bytes": 98830
+  },
+  {
+   "id": "tonga",
+   "bounds": [
+    -176.893,
+    -22.89,
+    -172.387,
+    -17.13
+   ],
+   "synlig": 0.001,
+   "file": "terrang-tonga.webp",
+   "width": 811,
+   "height": 1037,
+   "bytes": 3430
+  },
+  {
+   "id": "ekvatorialguinea",
+   "bounds": [
+    6.98,
+    -0.489,
+    12.78,
+    5.209
+   ],
+   "synlig": 0.486,
+   "file": "terrang-ekvatorialguinea.webp",
+   "width": 1044,
+   "height": 1026,
+   "bytes": 272416
+  },
+  {
+   "id": "gambia",
+   "bounds": [
+    -18.315,
+    11.606,
+    -12.335,
+    15.264
+   ],
+   "synlig": 0.418,
+   "file": "terrang-gambia.webp",
+   "width": 1076,
+   "height": 658,
+   "bytes": 165090
+  },
+  {
+   "id": "guinea-bissau",
+   "bounds": [
+    -18.23,
+    9.452,
+    -12.15,
+    14.168
+   ],
+   "synlig": 0.403,
+   "file": "terrang-guinea-bissau.webp",
+   "width": 1094,
+   "height": 849,
+   "bytes": 215114
+  },
+  {
+   "id": "sierra-leone",
+   "bounds": [
+    -14.852,
+    5.365,
+    -8.718,
+    11.545
+   ],
+   "synlig": 0.524,
+   "file": "terrang-sierra-leone.webp",
+   "width": 1104,
+   "height": 1112,
+   "bytes": 359200,
+   "small": {
+    "file": "terrang-sierra-leone-small.webp",
+    "width": 794,
+    "height": 800,
+    "bytes": 241034
+   }
+  },
+  {
+   "id": "armenien",
+   "bounds": [
+    41.859,
+    37.66,
+    48.171,
+    42.5
+   ],
+   "synlig": 0.915,
+   "file": "terrang-armenien.webp",
+   "width": 1136,
+   "height": 871,
+   "bytes": 419924,
+   "small": {
+    "file": "terrang-armenien-small.webp",
+    "width": 800,
+    "height": 613,
+    "bytes": 271090
+   }
+  },
+  {
+   "id": "osttimor",
+   "bounds": [
+    122.41,
+    -11.121,
+    128.93,
+    -6.529
+   ],
+   "synlig": 0.109,
+   "file": "terrang-osttimor.webp",
+   "width": 1174,
+   "height": 827,
+   "bytes": 61168,
+   "small": {
+    "file": "terrang-osttimor-small.webp",
+    "width": 800,
+    "height": 564,
+    "bytes": 37896
+   }
+  },
+  {
+   "id": "costa-rica",
+   "bounds": [
+    -87.58,
+    6.424,
+    -80.9,
+    12.836
+   ],
+   "synlig": 0.225,
+   "file": "terrang-costa-rica.webp",
+   "width": 1200,
+   "height": 1152,
+   "bytes": 168446,
+   "small": {
+    "file": "terrang-costa-rica-small.webp",
+    "width": 800,
+    "height": 768,
+    "bytes": 102908
+   }
+  },
+  {
+   "id": "bhutan",
+   "bounds": [
+    87.07,
+    25.219,
+    93.75,
+    29.791
+   ],
+   "synlig": 0.864,
+   "file": "terrang-bhutan.webp",
+   "width": 1200,
+   "height": 821,
+   "bytes": 408632,
+   "small": {
+    "file": "terrang-bhutan-small.webp",
+    "width": 800,
+    "height": 547,
+    "bytes": 249476
+   }
+  },
+  {
+   "id": "dominikanska-republiken",
+   "bounds": [
+    -73.83,
+    15.897,
+    -66.51,
+    21.643
+   ],
+   "synlig": 0.142,
+   "file": "terrang-dominikanska-republiken.webp",
+   "width": 1200,
+   "height": 942,
+   "bytes": 87864,
+   "small": {
+    "file": "terrang-dominikanska-republiken-small.webp",
+    "width": 800,
+    "height": 628,
+    "bytes": 52816
+   }
+  },
+  {
+   "id": "sri-lanka",
+   "bounds": [
+    77.762,
+    4.02,
+    83.828,
+    11.74
+   ],
+   "synlig": 0.168,
+   "file": "terrang-sri-lanka.webp",
+   "width": 943,
+   "height": 1200,
+   "bytes": 86754,
+   "small": {
+    "file": "terrang-sri-lanka-small.webp",
+    "width": 629,
+    "height": 800,
+    "bytes": 56048
+   }
+  },
+  {
+   "id": "israel",
+   "bounds": [
+    31.935,
+    27.505,
+    38.225,
+    35.405
+   ],
+   "synlig": 0.592,
+   "file": "terrang-israel.webp",
+   "width": 955,
+   "height": 1200,
+   "bytes": 304728,
+   "small": {
+    "file": "terrang-israel-small.webp",
+    "width": 637,
+    "height": 800,
+    "bytes": 186512
+   }
+  },
+  {
+   "id": "guatemala",
+   "bounds": [
+    -94.35,
+    11.7,
+    -86.11,
+    19.86
+   ],
+   "synlig": 0.436,
+   "file": "terrang-guatemala.webp",
+   "width": 1200,
+   "height": 1188,
+   "bytes": 372638,
+   "small": {
+    "file": "terrang-guatemala-small.webp",
+    "width": 800,
+    "height": 792,
+    "bytes": 216172
+   }
+  },
+  {
+   "id": "surinam",
+   "bounds": [
+    -60.14,
+    -0.235,
+    -51.91,
+    8.065
+   ],
+   "synlig": 0.581,
+   "file": "terrang-surinam.webp",
+   "width": 1190,
+   "height": 1200,
+   "bytes": 521954,
+   "small": {
+    "file": "terrang-surinam-small.webp",
+    "width": 793,
+    "height": 800,
+    "bytes": 308742
+   }
+  },
+  {
+   "id": "liberia",
+   "bounds": [
+    -13.618,
+    2.255,
+    -5.292,
+    10.635
+   ],
+   "synlig": 0.446,
+   "file": "terrang-liberia.webp",
+   "width": 1192,
+   "height": 1200,
+   "bytes": 368730,
+   "small": {
+    "file": "terrang-liberia-small.webp",
+    "width": 795,
+    "height": 800,
+    "bytes": 215230
+   }
+  },
+  {
+   "id": "nicaragua",
+   "bounds": [
+    -89.925,
+    8.542,
+    -80.905,
+    17.208
+   ],
+   "synlig": 0.334,
+   "file": "terrang-nicaragua.webp",
+   "width": 1200,
+   "height": 1153,
+   "bytes": 293310,
+   "small": {
+    "file": "terrang-nicaragua-small.webp",
+    "width": 800,
+    "height": 769,
+    "bytes": 164724
+   }
+  },
+  {
+   "id": "jordanien",
+   "bounds": [
+    32.505,
+    27.1,
+    41.735,
+    35.46
+   ],
+   "synlig": 0.632,
+   "file": "terrang-jordanien.webp",
+   "width": 1200,
+   "height": 1087,
+   "bytes": 437926,
+   "small": {
+    "file": "terrang-jordanien-small.webp",
+    "width": 800,
+    "height": 725,
+    "bytes": 263610
+   }
+  },
+  {
+   "id": "palau",
+   "bounds": [
+    128.785,
+    0.675,
+    137.015,
+    10.055
+   ],
+   "synlig": 0.0,
+   "file": "terrang-palau.webp",
+   "width": 1053,
+   "height": 1200,
+   "bytes": 3678,
+   "small": {
+    "file": "terrang-palau-small.webp",
+    "width": 702,
+    "height": 800,
+    "bytes": 1986
+   }
+  },
+  {
+   "id": "forenade-arabemiraten",
+   "bounds": [
+    49.16,
+    20.424,
+    58.8,
+    28.266
+   ],
+   "synlig": 0.419,
+   "file": "terrang-forenade-arabemiraten.webp",
+   "width": 1200,
+   "height": 976,
+   "bytes": 327530,
+   "small": {
+    "file": "terrang-forenade-arabemiraten-small.webp",
+    "width": 800,
+    "height": 651,
+    "bytes": 212494
+   }
+  },
+  {
+   "id": "togo",
+   "bounds": [
+    -2.634,
+    3.575,
+    4.324,
+    13.635
+   ],
+   "synlig": 0.616,
+   "file": "terrang-togo.webp",
+   "width": 830,
+   "height": 1200,
+   "bytes": 338610,
+   "small": {
+    "file": "terrang-togo-small.webp",
+    "width": 553,
+    "height": 800,
+    "bytes": 201430
+   }
+  },
+  {
+   "id": "kambodja",
+   "bounds": [
+    99.675,
+    7.828,
+    110.255,
+    17.282
+   ],
+   "synlig": 0.393,
+   "file": "terrang-kambodja.webp",
+   "width": 1200,
+   "height": 1072,
+   "bytes": 338050,
+   "small": {
+    "file": "terrang-kambodja-small.webp",
+    "width": 800,
+    "height": 715,
+    "bytes": 201596
+   }
+  },
+  {
+   "id": "marshalloarna",
+   "bounds": [
+    164.135,
+    3.115,
+    174.475,
+    13.855
+   ],
+   "synlig": 0.0,
+   "file": "terrang-marshalloarna.webp",
+   "width": 1155,
+   "height": 1200,
+   "bytes": 3064,
+   "small": {
+    "file": "terrang-marshalloarna-small.webp",
+    "width": 770,
+    "height": 800,
+    "bytes": 1820
+   }
+  },
+  {
+   "id": "uruguay",
+   "bounds": [
+    -61.304,
+    -37.345,
+    -50.256,
+    -27.685
+   ],
+   "synlig": 0.419,
+   "file": "terrang-uruguay.webp",
+   "width": 1200,
+   "height": 1049,
+   "bytes": 355130,
+   "small": {
+    "file": "terrang-uruguay-small.webp",
+    "width": 800,
+    "height": 699,
+    "bytes": 239978
+   }
+  },
+  {
+   "id": "azerbajdzjan",
+   "bounds": [
+    41.97,
+    36.26,
+    53.17,
+    44.03
+   ],
+   "synlig": 0.591,
+   "file": "terrang-azerbajdzjan.webp",
+   "width": 1200,
+   "height": 833,
+   "bytes": 385694,
+   "small": {
+    "file": "terrang-azerbajdzjan-small.webp",
+    "width": 800,
+    "height": 555,
+    "bytes": 207702
+   }
+  },
+  {
+   "id": "uganda",
+   "bounds": [
+    26.714,
+    -4.315,
+    37.826,
+    7.065
+   ],
+   "synlig": 0.776,
+   "file": "terrang-uganda.webp",
+   "width": 1172,
+   "height": 1200,
+   "bytes": 721956,
+   "small": {
+    "file": "terrang-uganda-small.webp",
+    "width": 781,
+    "height": 800,
+    "bytes": 408216
+   }
+  },
+  {
+   "id": "bangladesh",
+   "bounds": [
+    84.864,
+    17.9,
+    95.786,
+    29.46
+   ],
+   "synlig": 0.573,
+   "file": "terrang-bangladesh.webp",
+   "width": 1134,
+   "height": 1200,
+   "bytes": 526244,
+   "small": {
+    "file": "terrang-bangladesh-small.webp",
+    "width": 756,
+    "height": 800,
+    "bytes": 304062
+   }
+  },
+  {
+   "id": "sydkorea",
+   "bounds": [
+    122.664,
+    30.49,
+    134.286,
+    41.33
+   ],
+   "synlig": 0.243,
+   "file": "terrang-sydkorea.webp",
+   "width": 1200,
+   "height": 1119,
+   "bytes": 258900,
+   "small": {
+    "file": "terrang-sydkorea-small.webp",
+    "width": 800,
+    "height": 746,
+    "bytes": 134638
+   }
+  },
+  {
+   "id": "panama",
+   "bounds": [
+    -85.945,
+    4.336,
+    -74.285,
+    12.484
+   ],
+   "synlig": 0.268,
+   "file": "terrang-panama.webp",
+   "width": 1200,
+   "height": 839,
+   "bytes": 202160,
+   "small": {
+    "file": "terrang-panama-small.webp",
+    "width": 800,
+    "height": 559,
+    "bytes": 107248
+   }
+  },
+  {
+   "id": "benin",
+   "bounds": [
+    -2.351,
+    3.14,
+    6.961,
+    15.46
+   ],
+   "synlig": 0.606,
+   "file": "terrang-benin.webp",
+   "width": 907,
+   "height": 1200,
+   "bytes": 427104,
+   "small": {
+    "file": "terrang-benin-small.webp",
+    "width": 605,
+    "height": 800,
+    "bytes": 243838
+   }
+  },
+  {
+   "id": "honduras",
+   "bounds": [
+    -92.46,
+    9.982,
+    -80.06,
+    19.508
+   ],
+   "synlig": 0.307,
+   "file": "terrang-honduras.webp",
+   "width": 1200,
+   "height": 922,
+   "bytes": 252398,
+   "small": {
+    "file": "terrang-honduras-small.webp",
+    "width": 800,
+    "height": 615,
+    "bytes": 133356
+   }
+  },
+  {
+   "id": "gabon",
+   "bounds": [
+    5.59,
+    -7.03,
+    17.59,
+    5.41
+   ],
+   "synlig": 0.502,
+   "file": "terrang-gabon.webp",
+   "width": 1158,
+   "height": 1200,
+   "bytes": 516730,
+   "small": {
+    "file": "terrang-gabon-small.webp",
+    "width": 772,
+    "height": 800,
+    "bytes": 266706
+   }
+  },
+  {
+   "id": "elfenbenskusten",
+   "bounds": [
+    -11.813,
+    1.165,
+    0.703,
+    13.905
+   ],
+   "synlig": 0.528,
+   "file": "terrang-elfenbenskusten.webp",
+   "width": 1179,
+   "height": 1200,
+   "bytes": 515112,
+   "small": {
+    "file": "terrang-elfenbenskusten-small.webp",
+    "width": 786,
+    "height": 800,
+    "bytes": 276692
+   }
+  },
+  {
+   "id": "bahamas",
+   "bounds": [
+    -82.272,
+    17.94,
+    -69.468,
+    29.94
+   ],
+   "synlig": 0.089,
+   "file": "terrang-bahamas.webp",
+   "width": 1200,
+   "height": 1125,
+   "bytes": 102494,
+   "small": {
+    "file": "terrang-bahamas-small.webp",
+    "width": 800,
+    "height": 750,
+    "bytes": 67442
+   }
+  },
+  {
+   "id": "vanuatu",
+   "bounds": [
+    163.116,
+    -23.505,
+    173.304,
+    -10.445
+   ],
+   "synlig": 0.019,
+   "file": "terrang-vanuatu.webp",
+   "width": 936,
+   "height": 1200,
+   "bytes": 24722,
+   "small": {
+    "file": "terrang-vanuatu-small.webp",
+    "width": 624,
+    "height": 800,
+    "bytes": 14656
+   }
+  },
+  {
+   "id": "syrien",
+   "bounds": [
+    32.46,
+    29.611,
+    45.66,
+    40.009
+   ],
+   "synlig": 0.699,
+   "file": "terrang-syrien.webp",
+   "width": 1200,
+   "height": 945,
+   "bytes": 511620,
+   "small": {
+    "file": "terrang-syrien-small.webp",
+    "width": 800,
+    "height": 630,
+    "bytes": 283796
+   }
+  },
+  {
+   "id": "nordkorea",
+   "bounds": [
+    120.885,
+    35.08,
+    134.155,
+    45.64
+   ],
+   "synlig": 0.451,
+   "file": "terrang-nordkorea.webp",
+   "width": 1200,
+   "height": 955,
+   "bytes": 393068,
+   "small": {
+    "file": "terrang-nordkorea-small.webp",
+    "width": 800,
+    "height": 637,
+    "bytes": 206370
+   }
+  },
+  {
+   "id": "eritrea",
+   "bounds": [
+    33.085,
+    9.152,
+    46.465,
+    21.228
+   ],
+   "synlig": 0.633,
+   "file": "terrang-eritrea.webp",
+   "width": 1200,
+   "height": 1083,
+   "bytes": 586074,
+   "small": {
+    "file": "terrang-eritrea-small.webp",
+    "width": 800,
+    "height": 722,
+    "bytes": 311556
+   }
+  },
+  {
+   "id": "georgien",
+   "bounds": [
+    36.635,
+    38.597,
+    50.015,
+    46.043
+   ],
+   "synlig": 0.593,
+   "file": "terrang-georgien.webp",
+   "width": 1200,
+   "height": 668,
+   "bytes": 342398,
+   "small": {
+    "file": "terrang-georgien-small.webp",
+    "width": 800,
+    "height": 445,
+    "bytes": 181842
+   }
+  },
+  {
+   "id": "tunisien",
+   "bounds": [
+    3.223,
+    26.675,
+    15.817,
+    40.895
+   ],
+   "synlig": 0.45,
+   "file": "terrang-tunisien.webp",
+   "width": 1063,
+   "height": 1200,
+   "bytes": 433120,
+   "small": {
+    "file": "terrang-tunisien-small.webp",
+    "width": 709,
+    "height": 800,
+    "bytes": 232960
+   }
+  },
+  {
+   "id": "guyana",
+   "bounds": [
+    -65.078,
+    -2.475,
+    -52.792,
+    12.225
+   ],
+   "synlig": 0.512,
+   "file": "terrang-guyana.webp",
+   "width": 1003,
+   "height": 1200,
+   "bytes": 518462,
+   "small": {
+    "file": "terrang-guyana-small.webp",
+    "width": 669,
+    "height": 800,
+    "bytes": 266864
+   }
+  },
+  {
+   "id": "guinea",
+   "bounds": [
+    -18.735,
+    3.59,
+    -3.995,
+    16.3
+   ],
+   "synlig": 0.44,
+   "file": "terrang-guinea.webp",
+   "width": 1200,
+   "height": 1035,
+   "bytes": 439080,
+   "small": {
+    "file": "terrang-guinea-small.webp",
+    "width": 800,
+    "height": 690,
+    "bytes": 229934
+   }
+  },
+  {
+   "id": "malawi",
+   "bounds": [
+    28.694,
+    -21.0,
+    39.866,
+    -5.52
+   ],
+   "synlig": 0.757,
+   "file": "terrang-malawi.webp",
+   "width": 866,
+   "height": 1200,
+   "bytes": 551850,
+   "small": {
+    "file": "terrang-malawi-small.webp",
+    "width": 577,
+    "height": 800,
+    "bytes": 283566
+   }
+  },
+  {
+   "id": "tadzjikistan",
+   "bounds": [
+    63.465,
+    33.655,
+    79.005,
+    44.055
+   ],
+   "synlig": 0.815,
+   "file": "terrang-tadzjikistan.webp",
+   "width": 1200,
+   "height": 803,
+   "bytes": 626780,
+   "small": {
+    "file": "terrang-tadzjikistan-small.webp",
+    "width": 800,
+    "height": 535,
+    "bytes": 320328
+   }
+  },
+  {
+   "id": "zimbabwe",
+   "bounds": [
+    21.325,
+    -26.082,
+    36.905,
+    -11.958
+   ],
+   "synlig": 0.673,
+   "file": "terrang-zimbabwe.webp",
+   "width": 1200,
+   "height": 1088,
+   "bytes": 574920,
+   "small": {
+    "file": "terrang-zimbabwe-small.webp",
+    "width": 800,
+    "height": 725,
+    "bytes": 327734
+   }
+  },
+  {
+   "id": "burkina-faso",
+   "bounds": [
+    -9.475,
+    5.565,
+    6.345,
+    18.945
+   ],
+   "synlig": 0.671,
+   "file": "terrang-burkina-faso.webp",
+   "width": 1200,
+   "height": 1015,
+   "bytes": 636696,
+   "small": {
+    "file": "terrang-burkina-faso-small.webp",
+    "width": 800,
+    "height": 677,
+    "bytes": 351506
+   }
+  },
+  {
+   "id": "nepal",
+   "bounds": [
+    75.995,
+    22.792,
+    92.215,
+    33.958
+   ],
+   "synlig": 0.768,
+   "file": "terrang-nepal.webp",
+   "width": 1200,
+   "height": 826,
+   "bytes": 593362,
+   "small": {
+    "file": "terrang-nepal-small.webp",
+    "width": 800,
+    "height": 551,
+    "bytes": 321300
+   }
+  },
+  {
+   "id": "laos",
+   "bounds": [
+    95.604,
+    9.63,
+    112.166,
+    26.79
+   ],
+   "synlig": 0.61,
+   "file": "terrang-laos.webp",
+   "width": 1158,
+   "height": 1200,
+   "bytes": 733842,
+   "small": {
+    "file": "terrang-laos-small.webp",
+    "width": 772,
+    "height": 800,
+    "bytes": 355004
+   }
+  },
+  {
+   "id": "kongo-brazzaville",
+   "bounds": [
+    6.785,
+    -9.345,
+    22.965,
+    8.035
+   ],
+   "synlig": 0.628,
+   "file": "terrang-kongo-brazzaville.webp",
+   "width": 1117,
+   "height": 1200,
+   "bytes": 721434,
+   "small": {
+    "file": "terrang-kongo-brazzaville-small.webp",
+    "width": 745,
+    "height": 800,
+    "bytes": 347218
+   }
+  },
+  {
+   "id": "paraguay",
+   "bounds": [
+    -67.151,
+    -31.68,
+    -49.739,
+    -15.16
+   ],
+   "synlig": 0.687,
+   "file": "terrang-paraguay.webp",
+   "width": 1200,
+   "height": 1139,
+   "bytes": 693516,
+   "small": {
+    "file": "terrang-paraguay-small.webp",
+    "width": 800,
+    "height": 759,
+    "bytes": 382130
+   }
+  },
+  {
+   "id": "botswana",
+   "bounds": [
+    15.083,
+    -31.38,
+    34.257,
+    -13.26
+   ],
+   "synlig": 0.694,
+   "file": "terrang-botswana.webp",
+   "width": 1200,
+   "height": 1134,
+   "bytes": 673560,
+   "small": {
+    "file": "terrang-botswana-small.webp",
+    "width": 800,
+    "height": 756,
+    "bytes": 358308
+   }
+  },
+  {
+   "id": "oman",
+   "bounds": [
+    46.762,
+    11.795,
+    65.058,
+    31.215
+   ],
+   "synlig": 0.369,
+   "file": "terrang-oman.webp",
+   "width": 1131,
+   "height": 1200,
+   "bytes": 405990,
+   "small": {
+    "file": "terrang-oman-small.webp",
+    "width": 754,
+    "height": 800,
+    "bytes": 203620
+   }
+  },
+  {
+   "id": "irak",
+   "bounds": [
+    33.804,
+    24.905,
+    53.506,
+    41.525
+   ],
+   "synlig": 0.654,
+   "file": "terrang-irak.webp",
+   "width": 1200,
+   "height": 1012,
+   "bytes": 644824,
+   "small": {
+    "file": "terrang-irak-small.webp",
+    "width": 800,
+    "height": 675,
+    "bytes": 326672
+   }
+  },
+  {
+   "id": "kuba",
+   "bounds": [
+    -90.265,
+    14.86,
+    -68.765,
+    28.19
+   ],
+   "synlig": 0.096,
+   "file": "terrang-kuba.webp",
+   "width": 1200,
+   "height": 744,
+   "bytes": 89202,
+   "small": {
+    "file": "terrang-kuba-small.webp",
+    "width": 800,
+    "height": 496,
+    "bytes": 51724
+   }
+  },
+  {
+   "id": "kirgizistan",
+   "bounds": [
+    63.72,
+    35.066,
+    85.76,
+    47.384
+   ],
+   "synlig": 0.713,
+   "file": "terrang-kirgizistan.webp",
+   "width": 1200,
+   "height": 671,
+   "bytes": 504084,
+   "small": {
+    "file": "terrang-kirgizistan-small.webp",
+    "width": 800,
+    "height": 447,
+    "bytes": 256010
+   }
+  },
+  {
+   "id": "sydsudan",
+   "bounds": [
+    18.59,
+    -2.018,
+    40.83,
+    17.728
+   ],
+   "synlig": 0.681,
+   "file": "terrang-sydsudan.webp",
+   "width": 1200,
+   "height": 1065,
+   "bytes": 739158,
+   "small": {
+    "file": "terrang-sydsudan-small.webp",
+    "width": 800,
+    "height": 710,
+    "bytes": 387022
+   }
+  },
+  {
+   "id": "tanzania",
+   "bounds": [
+    23.75,
+    -17.256,
+    46.03,
+    4.546
+   ],
+   "synlig": 0.635,
+   "file": "terrang-tanzania.webp",
+   "width": 1200,
+   "height": 1174,
+   "bytes": 714050,
+   "small": {
+    "file": "terrang-tanzania-small.webp",
+    "width": 800,
+    "height": 783,
+    "bytes": 347130
+   }
+  },
+  {
+   "id": "salomonoarna",
+   "bounds": [
+    150.055,
+    -17.382,
+    172.555,
+    -1.058
+   ],
+   "synlig": 0.019,
+   "file": "terrang-salomonoarna.webp",
+   "width": 1200,
+   "height": 871,
+   "bytes": 27150,
+   "small": {
+    "file": "terrang-salomonoarna-small.webp",
+    "width": 800,
+    "height": 581,
+    "bytes": 16760
+   }
+  },
+  {
+   "id": "zambia",
+   "bounds": [
+    16.14,
+    -23.728,
+    39.5,
+    -2.502
+   ],
+   "synlig": 0.722,
+   "file": "terrang-zambia.webp",
+   "width": 1200,
+   "height": 1090,
+   "bytes": 778694,
+   "small": {
+    "file": "terrang-zambia-small.webp",
+    "width": 800,
+    "height": 727,
+    "bytes": 384560
+   }
+  },
+  {
+   "id": "jemen",
+   "bounds": [
+    36.57,
+    6.562,
+    60.49,
+    24.758
+   ],
+   "synlig": 0.455,
+   "file": "terrang-jemen.webp",
+   "width": 1200,
+   "height": 913,
+   "bytes": 399708,
+   "small": {
+    "file": "terrang-jemen-small.webp",
+    "width": 800,
+    "height": 609,
+    "bytes": 195546
+   }
+  },
+  {
+   "id": "centralafrikanska-republiken",
+   "bounds": [
+    7.945,
+    -4.172,
+    33.885,
+    17.442
+   ],
+   "synlig": 0.617,
+   "file": "terrang-centralafrikanska-republiken.webp",
+   "width": 1200,
+   "height": 1000,
+   "bytes": 686800,
+   "small": {
+    "file": "terrang-centralafrikanska-republiken-small.webp",
+    "width": 800,
+    "height": 667,
+    "bytes": 355380
+   }
+  },
+  {
+   "id": "bolivia",
+   "bounds": [
+    -76.506,
+    -29.48,
+    -50.624,
+    -3.12
+   ],
+   "synlig": 0.62,
+   "file": "terrang-bolivia.webp",
+   "width": 1178,
+   "height": 1200,
+   "bytes": 802026,
+   "small": {
+    "file": "terrang-bolivia-small.webp",
+    "width": 785,
+    "height": 800,
+    "bytes": 386026
+   }
+  },
+  {
+   "id": "madagaskar",
+   "bounds": [
+    36.134,
+    -32.315,
+    57.606,
+    -5.335
+   ],
+   "synlig": 0.147,
+   "file": "terrang-madagaskar.webp",
+   "width": 955,
+   "height": 1200,
+   "bytes": 145536,
+   "small": {
+    "file": "terrang-madagaskar-small.webp",
+    "width": 637,
+    "height": 800,
+    "bytes": 69186
+   }
+  },
+  {
+   "id": "venezuela",
+   "bounds": [
+    -80.14,
+    -6.037,
+    -53.06,
+    18.907
+   ],
+   "synlig": 0.411,
+   "file": "terrang-venezuela.webp",
+   "width": 1200,
+   "height": 1105,
+   "bytes": 524912,
+   "small": {
+    "file": "terrang-venezuela-small.webp",
+    "width": 800,
+    "height": 737,
+    "bytes": 256008
+   }
+  },
+  {
+   "id": "namibia",
+   "bounds": [
+    4.95,
+    -35.174,
+    32.03,
+    -10.736
+   ],
+   "synlig": 0.45,
+   "file": "terrang-namibia.webp",
+   "width": 1200,
+   "height": 1083,
+   "bytes": 463274,
+   "small": {
+    "file": "terrang-namibia-small.webp",
+    "width": 800,
+    "height": 722,
+    "bytes": 225228
+   }
+  },
+  {
+   "id": "angola",
+   "bounds": [
+    4.812,
+    -24.815,
+    30.978,
+    2.365
+   ],
+   "synlig": 0.523,
+   "file": "terrang-angola.webp",
+   "width": 1155,
+   "height": 1200,
+   "bytes": 636256,
+   "small": {
+    "file": "terrang-angola-small.webp",
+    "width": 770,
+    "height": 800,
+    "bytes": 301668
+   }
+  },
+  {
+   "id": "somalia",
+   "bounds": [
+    34.092,
+    -8.54,
+    58.258,
+    18.82
+   ],
+   "synlig": 0.39,
+   "file": "terrang-somalia.webp",
+   "width": 1060,
+   "height": 1200,
+   "bytes": 376058,
+   "small": {
+    "file": "terrang-somalia-small.webp",
+    "width": 707,
+    "height": 800,
+    "bytes": 181044
+   }
+  },
+  {
+   "id": "turkmenistan",
+   "bounds": [
+    45.42,
+    29.674,
+    73.7,
+    48.276
+   ],
+   "synlig": 0.595,
+   "file": "terrang-turkmenistan.webp",
+   "width": 1200,
+   "height": 789,
+   "bytes": 528510,
+   "small": {
+    "file": "terrang-turkmenistan-small.webp",
+    "width": 800,
+    "height": 526,
+    "bytes": 275954
+   }
+  },
+  {
+   "id": "afghanistan",
+   "bounds": [
+    53.29,
+    23.416,
+    82.09,
+    44.434
+   ],
+   "synlig": 0.661,
+   "file": "terrang-afghanistan.webp",
+   "width": 1200,
+   "height": 876,
+   "bytes": 651564,
+   "small": {
+    "file": "terrang-afghanistan-small.webp",
+    "width": 800,
+    "height": 584,
+    "bytes": 325786
+   }
+  },
+  {
+   "id": "vietnam",
+   "bounds": [
+    94.454,
+    1.2,
+    117.126,
+    30.72
+   ],
+   "synlig": 0.473,
+   "file": "terrang-vietnam.webp",
+   "width": 922,
+   "height": 1200,
+   "bytes": 513146,
+   "small": {
+    "file": "terrang-vietnam-small.webp",
+    "width": 615,
+    "height": 800,
+    "bytes": 235244
+   }
+  },
+  {
+   "id": "thailand",
+   "bounds": [
+    89.795,
+    -1.75,
+    113.225,
+    27.81
+   ],
+   "synlig": 0.385,
+   "file": "terrang-thailand.webp",
+   "width": 951,
+   "height": 1200,
+   "bytes": 438752,
+   "small": {
+    "file": "terrang-thailand-small.webp",
+    "width": 634,
+    "height": 800,
+    "bytes": 204010
+   }
+  },
+  {
+   "id": "libyen",
+   "bounds": [
+    1.39,
+    12.402,
+    33.07,
+    40.278
+   ],
+   "synlig": 0.511,
+   "file": "terrang-libyen.webp",
+   "width": 1200,
+   "height": 1056,
+   "bytes": 605906,
+   "small": {
+    "file": "terrang-libyen-small.webp",
+    "width": 800,
+    "height": 704,
+    "bytes": 304990
+   }
+  },
+  {
+   "id": "pakistan",
+   "bounds": [
+    52.735,
+    16.759,
+    85.155,
+    44.031
+   ],
+   "synlig": 0.596,
+   "file": "terrang-pakistan.webp",
+   "width": 1200,
+   "height": 1009,
+   "bytes": 683968,
+   "small": {
+    "file": "terrang-pakistan-small.webp",
+    "width": 800,
+    "height": 673,
+    "bytes": 332452
+   }
+  },
+  {
+   "id": "marocko",
+   "bounds": [
+    -25.269,
+    14.165,
+    7.209,
+    43.185
+   ],
+   "synlig": 0.349,
+   "file": "terrang-marocko.webp",
+   "width": 1200,
+   "height": 1072,
+   "bytes": 417326,
+   "small": {
+    "file": "terrang-marocko-small.webp",
+    "width": 800,
+    "height": 715,
+    "bytes": 204844
+   }
+  },
+  {
+   "id": "uzbekistan",
+   "bounds": [
+    47.4,
+    30.731,
+    81.72,
+    51.999
+   ],
+   "synlig": 0.623,
+   "file": "terrang-uzbekistan.webp",
+   "width": 1200,
+   "height": 744,
+   "bytes": 536646,
+   "small": {
+    "file": "terrang-uzbekistan-small.webp",
+    "width": 800,
+    "height": 496,
+    "bytes": 272000
+   }
+  },
+  {
+   "id": "turkiet",
+   "bounds": [
+    16.095,
+    28.385,
+    54.395,
+    49.535
+   ],
+   "synlig": 0.509,
+   "file": "terrang-turkiet.webp",
+   "width": 1200,
+   "height": 663,
+   "bytes": 398592,
+   "small": {
+    "file": "terrang-turkiet-small.webp",
+    "width": 800,
+    "height": 442,
+    "bytes": 194952
+   }
+  }
+ ]
+}
