@@ -330,6 +330,7 @@ export function createFocus(app) {
     const post = types.get('theme');
     await post.menuLoad?.();
     themeMenu.setItems(post.menu().flatMap(g => g.items));
+    themeMenu.setCurrent(state.focus?.type === 'theme' ? `theme:${state.focus.id}` : null); // det följda temat markeras (#3651)
   };
   themeMenu.onPick = async key => {
     app.detailFocus?.pickFromMenu(true, 'btn-themes');
