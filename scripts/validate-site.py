@@ -816,7 +816,7 @@ for path, tour in tours:
     validate_schema_file(path, tour, 'tour.schema.json')
 
 # 8b2. Bildlager (#54, formatet @2 i #1325): schemat och det som den lilla schemakontrollen inte kan uttrycka.
-IMAGE_ROW_KEYS = {'id', 'kind', 'aliases', 'group', 'name', 'note', 'label', 'keys', 'opacityControl', 'slices', 'domains'}
+IMAGE_ROW_KEYS = {'id', 'kind', 'aliases', 'group', 'name', 'note', 'label', 'badge', 'keys', 'opacityControl', 'slices', 'domains'}
 TIME_DOMAINS = ('human', 'geologic')  # samma värden som TIME_DOMAINS i js/state.js (#1513)
 IMAGE_SLICE_KEYS = {'id', 'title', 'format', 'file', 'mask', 'width', 'height', 'small', 'from', 'to', 'fixed', 'bounds',
                     'opacity', 'caveat', 'credit', 'sources', 'review', 'license'}
@@ -843,6 +843,9 @@ def image_layer_problems(doc, reserved, groups):
         ground = row.get('kind') == 'grund'
         if ground and 'label' not in row:
             found.append(f'({rid}): kind "grund" kräver label (en växlande grundkarta är alltid märkt)')
+        # Märket på kartytan (badge, #3022): en kort etikett per språk, bara för kartbottnar (js/controllers/ground.js)
+        if 'badge' in row and (not ground or not isinstance(row['badge'], dict) or not row['badge'].get('sv')):
+            found.append(f'({rid}): badge gäller bara kind "grund" och ska vara en text per språk med minst sv')
         domains = row.get('domains')
         if domains is not None and (not isinstance(domains, list) or not domains or any(d not in TIME_DOMAINS for d in domains)):
             found.append(f'({rid}): domains ska vara en lista med {" och/eller ".join(TIME_DOMAINS)}')

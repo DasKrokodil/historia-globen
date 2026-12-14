@@ -9450,6 +9450,7 @@
     {"id": "wd-q141549", "title": "Day Forest National Park (Q141549) – Wikidata", "url": "https://www.wikidata.org/wiki/Q141549", "license": "CC0", "checked": "2026-12-14"},
     {"id": "wd-q645896", "title": "Tadjourah (Q645896) – Wikidata", "url": "https://www.wikidata.org/wiki/Q645896", "license": "CC0", "checked": "2026-12-14"},
     {"id": "wd-q712226", "title": "kvadratkilometer (Q712226) – Wikidata", "url": "https://www.wikidata.org/wiki/Q712226", "license": "CC0", "checked": "2026-12-14"},
-    {"id": "wd-q3551582", "title": "University of Djibouti (Q3551582) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3551582", "license": "CC0", "checked": "2026-12-14"}
+    {"id": "wd-q3551582", "title": "University of Djibouti (Q3551582) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3551582", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "esa-worldcover-2021", "title": "ESA WorldCover 10 m 2021 v200 (Zanaga m.fl., 2022)", "url": "https://esa-worldcover.org/en/data-access", "license": "CC BY 4.0", "checked": "2026-12-11", "note": "Kreditering (källans text, ordagrant): \"© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium\". Citat: Zanaga m.fl., 2022, https://doi.org/10.5281/zenodo.7254221. Källkontroll: docs/granskningar/2026-12-11-skogsdata-kallkontroll.md. Marktäcke 2021, klassen träd; dagens skog, inte skogen vid händelsens tid."}
   ]
 }

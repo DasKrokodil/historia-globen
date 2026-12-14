@@ -60,7 +60,14 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
   assert.deepEqual(groundRows(null), []);
   // Den riktiga filen har en kartbotten, terrängpiloten (#2703): skivor för Öland, Polen, Egypten, Cypern, Island, Kenya och Taiwan, sedan omgång 1 (#3018) Danmark, Nederländerna, Belgien, Schweiz och Österrike och omgång 2 Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina och Moldavien, omgång 3 Serbien, Irland, Slovakien, Litauen och Kroatien, omgång 4 Bulgarien, Estland, Tjeckien och Ungern, omgång 5 Grekland och Lettland, omgång 7 Rumänien, Belarus, Tyskland, Nigeria och Italien, omgång 8 Frankrike, Storbritannien, Etiopien, Finland och Ukraina, omgång 9 Sverige och Montenegro, omgång 10 Senegal, Ghana, Kamerun och Mauretanien, och därefter 78 länder med ram på 5–15 grader (terrang-2, #3018)
   const real = groundRows(read('data/bildlager.json'));
-  assert.deepEqual(real.map(r => r.id), ['terrang']);
+  assert.deepEqual(real.map(r => r.id), ['terrang', 'skog']);
+  // Skogen (#3022): dagens skog ur ESA WorldCover inbakad i reliefen, först för Öland, med eget märke på kartytan och samma ram som terrängskivan
+  const skog = real.find(r => r.id === 'skog');
+  assert.deepEqual(skog.slices.map(x => x.id), ['skog-oland']);
+  assert.deepEqual(skog.slices[0].bounds, real[0].slices.find(x => x.id === 'terrang-oland').bounds, 'samma ram som terrängskivan');
+  assert.deepEqual(skog.slices[0].sources, ['esa-worldcover-2021']);
+  for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(skog.badge?.[lang] && skog.label?.[lang] && skog.name?.[lang] && skog.note?.[lang], `skog saknar text på ${lang}`);
+  assert.match(skog.label.sv, /i dag \(2021\)/, 'märkningen säger att skogen är dagens');
   assert.deepEqual(real[0].slices.map(x => x.id), ['terrang-oland', 'terrang-polen', 'terrang-egypten', 'terrang-island', 'terrang-kenya', 'terrang-taiwan', 'terrang-cypern',
     'terrang-danmark', 'terrang-nederlanderna', 'terrang-belgien', 'terrang-schweiz', 'terrang-osterrike',
     'terrang-nordmakedonien', 'terrang-albanien', 'terrang-slovenien', 'terrang-bosnien-och-hercegovina', 'terrang-moldavien',
