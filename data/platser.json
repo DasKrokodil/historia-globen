@@ -508220,6 +508220,9 @@
      "source": "commons-vapen-gambia"
     }
    ],
+   "includeEvents": [
+    "banjul-grundas"
+   ],
    "capitals": [
     {
      "name": {
