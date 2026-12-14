@@ -12089,8 +12089,28 @@ async function run(browser, vp) {
       await open('kazakstan', '#y=1325&f=place:kazakstan');
       if (await tp.getAttribute('#track', 'aria-valuenow') !== '1325') throw new Error(`Kazakstan började inte på 1325: ${await tp.getAttribute('#track', 'aria-valuenow')}`);
       if (phone) {
-        const row = await tp.evaluate(() => { const r = document.getElementById('just-nu'); const b = r.getBoundingClientRect(); return { h: b.height, shown: r.getClientRects().length > 0, scroll: r.scrollWidth, client: r.clientWidth, overflow: getComputedStyle(r).overflowX }; });
-        if (!row.shown || row.h > 40 || row.overflow !== 'auto') throw new Error(`Just nu-raden på globen ska vara en enda rad som rullar i sidled: ${JSON.stringify(row)}`);
+        const row = await tp.evaluate(() => {
+          const r = document.getElementById('just-nu');
+          const style = getComputedStyle(r);
+          // Mät platsen i layouten inklusive marginalerna. Den osynliga träffytan går utanför märket (#3607).
+          const height = r.offsetHeight + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+          const missed = [];
+          for (const button of r.querySelectorAll('button')) {
+            button.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+            const box = button.getBoundingClientRect();
+            const area = getComputedStyle(button, '::after');
+            const left = box.right - button.clientLeft - parseFloat(area.right) - parseFloat(area.width);
+            const top = box.top + button.clientTop + parseFloat(area.top) - 22;
+            for (const x of [left + 0.5, left + 43.5]) {
+              for (const y of [top + 0.5, top + 43.5]) {
+                if (document.elementFromPoint(x, y)?.closest('button') !== button) missed.push(button.className);
+              }
+            }
+          }
+          return { height, shown: r.getClientRects().length > 0, overflow: style.overflowX, missed };
+        });
+        if (!row.shown || row.height > 40 || row.overflow !== 'auto') throw new Error(`Just nu-raden på globen ska vara en enda rad som rullar i sidled: ${JSON.stringify(row)}`);
+        if (row.missed.length) throw new Error(`Träffytan på 44 × 44 px klipps i Just nu: ${row.missed.join(', ')}`);
       }
       await tp.locator('#focus-action').click();
       await pauseShown();
