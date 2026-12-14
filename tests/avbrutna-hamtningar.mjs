@@ -175,3 +175,17 @@ export function textifyConsoleErrors(target = console) {
     };
   }
 }
+
+/** WebKit rapporterar "ResizeObserver loop completed with undelivered notifications." som sidfel (#3600). Enligt specifikationen är det ofarligt:
+ *  en storleksändring skickas i nästa bildruta. Bara exakt den meningen (med eller utan slutpunkt) räknas som ofarlig, inget som bara liknar den. */
+export const OFARLIGT_SIDFEL = /^ResizeObserver loop completed with undelivered notifications\.?$/;
+
+/** Gör att sidans 'pageerror'-lyssnare aldrig får det ofarliga ResizeObserver-meddelandet. Alla andra sidfel går igenom oförändrade. Görs en gång per sida,
+ *  så att varje kontroll som samlar sidfel (och inte bara huvudsidan) slipper egen filtrering. */
+export function tystaOfarligaSidfel(page) {
+  if (page.__ofarligaTystade) return page;
+  page.__ofarligaTystade = true;
+  const on = page.on.bind(page);
+  page.on = (event, fn) => (event === 'pageerror' ? on(event, e => { if (!OFARLIGT_SIDFEL.test(e?.message ?? '')) fn(e); }) : on(event, fn));
+  return page;
+}
