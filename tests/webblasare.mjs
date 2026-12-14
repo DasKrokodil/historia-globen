@@ -4782,6 +4782,51 @@ async function run(browser, vp) {
     return `samma citat hela dagen, annat nästa dag, märkt översättning, källa med plats; ${notes.join(', ')}`;
   });
 
+  // #3649: raden Dagens citat har ett × som minns valet (localStorage), och döljs medan ett tema följs. Kortet under Mer finns kvar.
+  // Eget sammanhang, så att det sparade valet inte läcker till andra kontroller.
+  await check('Dagens citat: × minns valet, och raden döljs medan ett tema följs (#3649)', async () => {
+    const tctx = await newTestContext(browser, { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+    const lp = await tctx.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      await lp.addInitScript(stubbaTurnstile);
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=3649&lang=sv#y=1325`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { timeout: T.step });
+      const visible = () => lp.evaluate(() => { const s = document.getElementById('quote-strip'); return !s.hidden && getComputedStyle(s).display !== 'none'; });
+      // Ett tema döljer raden och släpper den igen när temat slutar
+      await lp.click('#btn-themes');
+      await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await lp.click('#theme-list [data-key="theme:teknik"]');
+      await lp.waitForSelector('#detail [data-scope-start]', { state: 'visible', timeout: T.step });
+      if (await visible()) throw new Error('citatet syns medan ett tema följs');
+      await lp.evaluate(() => document.getElementById('focus-exit').click());
+      await lp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      if (!await visible()) throw new Error('citatet kom inte tillbaka när temat slutade');
+      // × döljer raden och valet ligger kvar efter omladdning
+      const x = lp.locator('#quote-strip .qs-close');
+      const box = await x.boundingBox();
+      if (!box || box.width < 24 || box.height < 24) throw new Error(`×:et är ${box?.width} × ${box?.height} px, under 24 × 24`);
+      if (!/Dagens citat/.test(await x.getAttribute('aria-label'))) throw new Error('×:et saknar namn');
+      await x.click();
+      if (await visible()) throw new Error('raden ligger kvar efter ×');
+      await lp.reload();
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForTimeout(800);
+      if (await visible()) throw new Error('valet minns inte efter omladdning');
+      // Kortet under Mer finns kvar
+      if (!await lp.evaluate(() => !!document.getElementById('btn-quote'))) throw new Error('Dagens citat är borta ur Mer');
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return '× minns valet, temat döljer raden';
+    } finally { await lp.close(); await tctx.close(); }
+  });
+
   // Dagens citat i toppen (#3558, del av #566): citatet syns under årtalet utan att någon meny öppnas, på sidans språk, med vem som sagt det,
   // en källänk och en knapp som visar originalet på originalspråket. Raden "även N år före och efter" under årtalet är borttagen.
   await check('Dagens citat i toppen: syns utan meny, med person, källänk och original, och utan sidscroll (#3558)', async () => {

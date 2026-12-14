@@ -1287,5 +1287,6 @@
   "quote.strip.hideOriginal": "Dölj originalet",
   "quote.strip.less": "Visa mindre",
   "quote.strip.more": "Visa hela",
+  "quote.strip.close": "Dölj Dagens citat (finns kvar i Mer)",
   "quote.strip.originalLang": "Visa originalet ({lang})"
 }
