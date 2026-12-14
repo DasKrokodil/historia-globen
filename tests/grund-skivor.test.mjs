@@ -17,6 +17,11 @@ const SKANE = { west: 12.45, south: 55.34, east: 14.58, north: 56.46 };
 const OLAND = { west: 16.38, south: 56.19, east: 17.15, north: 57.37 };
 const REGION = { region: true, unit: 1 };
 
+// Uppdateras av tools/skog_skiva.py när en skiva är färdig.
+const SKOG = [
+  'skog-oland',
+];
+
 // Omgång 11–26 (terrang-2, #3018): 78 länder med ram på 5–15 grader, i den ordning de lades in (minst ram först)
 const TERRANG_2 = [
   'terrang-belize', 'terrang-kap-verde', 'terrang-haiti', 'terrang-tonga', 'terrang-ekvatorialguinea',
@@ -63,9 +68,17 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
   assert.deepEqual(real.map(r => r.id), ['terrang', 'skog']);
   // Skogen (#3022): dagens skog ur ESA WorldCover inbakad i reliefen, först för Öland, med eget märke på kartytan och samma ram som terrängskivan
   const skog = real.find(r => r.id === 'skog');
-  assert.deepEqual(skog.slices.map(x => x.id), ['skog-oland']);
-  assert.deepEqual(skog.slices[0].bounds, real[0].slices.find(x => x.id === 'terrang-oland').bounds, 'samma ram som terrängskivan');
-  assert.deepEqual(skog.slices[0].sources, ['esa-worldcover-2021']);
+  assert.deepEqual(skog.slices.map(x => x.id), SKOG);
+  assert.ok(SKOG.includes('skog-oland'));
+  const ordning = real[0].slices.map(x => x.id.replace(/^terrang-/, 'skog-'));
+  assert.deepEqual(SKOG, ordning.filter(id => SKOG.includes(id)), 'samma ordning som terrängskivorna');
+  for (const skiva of skog.slices) {
+    const terr = real[0].slices[ordning.indexOf(skiva.id)];
+    assert.deepEqual(skiva.bounds, terr.bounds, skiva.id);
+    assert.deepEqual(skiva.sources, ['esa-worldcover-2021']);
+    assert.equal(Math.max(skiva.width, skiva.height), Math.min(800, Math.max(terr.width, terr.height)));
+    assert.ok(!skiva.small && existsSync(new URL(`../${skiva.file}`, import.meta.url)), skiva.id);
+  }
   for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(skog.badge?.[lang] && skog.label?.[lang] && skog.name?.[lang] && skog.note?.[lang], `skog saknar text på ${lang}`);
   assert.match(skog.label.sv, /i dag \(2021\)/, 'märkningen säger att skogen är dagens');
   assert.deepEqual(real[0].slices.map(x => x.id), ['terrang-oland', 'terrang-polen', 'terrang-egypten', 'terrang-island', 'terrang-kenya', 'terrang-taiwan', 'terrang-cypern',
