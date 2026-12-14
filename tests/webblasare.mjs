@@ -5914,7 +5914,7 @@ async function run(browser, vp) {
       if (layout.ratio > 0.5) throw new Error(`temakortet täcker ${Math.round(layout.ratio * 100)} % av höjden`);
       if (layout.globeAbove < 120) throw new Error(`bara ${Math.round(layout.globeAbove)} px av globytan syns ovanför temakortet`);
       if (!layout.trackVisible) throw new Error('tidsreglaget syns inte tillsammans med temakortet');
-      if (vp.width <= 760 && layout.listOpen) throw new Error('temats händelselista är inte hopfälld i mobil');
+      if (!layout.listOpen) throw new Error('temats Innehåll är inte öppet (#3651: öppet också i mobil)');
       const inside = await listed();
       if (!inside.length) throw new Error('inga händelser i listan inom temats spann');
       if (inside.some(id => !ids.includes(id))) throw new Error(`listan visar händelser utanför temat: ${inside.filter(id => !ids.includes(id)).join(', ')}`);
@@ -6189,7 +6189,7 @@ async function run(browser, vp) {
       await lp.click('#btn-themes');
       await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
       await lp.click(`#theme-list [data-key="theme:${theme.id}"]`);
-      await lp.waitForSelector('#detail [data-theme-scope]', { state: 'visible', timeout: T.step });
+      await lp.waitForSelector('#detail [data-scope-text]', { state: 'visible', timeout: T.step });
       if (await lp.isVisible('#theme-menu')) throw new Error('listan står kvar öppen när ett tema har valts');
       if (await lp.evaluate(() => document.getElementById('focus-bar').hidden)) throw new Error('temat följs inte (fokusraden saknas)');
       const scopeText = (await lp.textContent('[data-scope-text]')).trim();
@@ -6201,7 +6201,7 @@ async function run(browser, vp) {
       if (!startYear) throw new Error(`knappen Börja vid första händelsen saknas eller har fel text: "${startText}"`);
       if ((await lp.textContent('[data-scope-lines]')).trim() !== 'Visa alla linjer') throw new Error('växeln heter inte Visa alla linjer när temats linjer visas');
       if (!/Temats linjer syns i full styrka/.test(await lp.textContent('[data-scope-note]'))) throw new Error('raden om linjerna säger inte att temats linjer syns i full styrka');
-      for (const sel of ['[data-theme-scope]', '[data-scope-start]', '[data-scope-lines]']) if (/\b(theme|top|focus)\.[a-z]+/i.test(await lp.textContent(sel))) throw new Error(`en rå textnyckel syns i ${sel}`);
+      for (const sel of ['[data-scope-text]', '[data-scope-start]', '[data-scope-lines]']) if (/\b(theme|top|focus)\.[a-z]+/i.test(await lp.textContent(sel))) throw new Error(`en rå textnyckel syns i ${sel}`);
       // #3467: valet i menyn flyttade året till temats första händelse, och raden under årtalet ger vägen tillbaka till året linjerna provas i
       await lp.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
       if ((await lp.textContent('#jump-back-button')).trim() !== `Tillbaka till ${year}`) throw new Error(`raden under årtalet säger "${(await lp.textContent('#jump-back')).trim()}", väntade Tillbaka till ${year}`);
@@ -6212,12 +6212,12 @@ async function run(browser, vp) {
       // 4. I smal skärm startar kortet halvhögt, så att globen syns, och rutan med vad som ingår ligger synlig i kortet
       if (narrow) {
         const sheet = await lp.evaluate(() => {
-          const d = document.getElementById('detail').getBoundingClientRect(), b = document.querySelector('[data-scope-lines]').getBoundingClientRect();
+          const d = document.getElementById('detail').getBoundingClientRect(), b = document.querySelector('[data-scope-start]').getBoundingClientRect();
           return { state: document.getElementById('detail').dataset.sheet, top: d.top, bottom: d.bottom, btnBottom: b.bottom, h: innerHeight };
         });
         if (sheet.state !== 'half') throw new Error(`kortet startar i läget "${sheet.state}", väntade halvt`);
         if (sheet.top < sheet.h * 0.25) throw new Error(`kortet täcker globen: det börjar ${Math.round(sheet.top)} px ner av ${sheet.h}`);
-        if (sheet.btnBottom > sheet.bottom) throw new Error('växeln för linjerna ligger under kortets synliga del, så att man måste rulla');
+        if (sheet.btnBottom > sheet.bottom) throw new Error('Börja vid första händelsen ligger under kortets synliga del, så att man måste rulla');
       }
       await noHScroll('med temakortet öppet');
 
@@ -6230,6 +6230,9 @@ async function run(browser, vp) {
       let st = await state();
       if (JSON.stringify([...(st.emphasis ?? [])].sort()) !== JSON.stringify(want)) throw new Error(`betonade linjer: ${JSON.stringify(st.emphasis)}, väntade temats ${want.length} linjer`);
       for (const a of st.active) if (a.dim === mineIds.has(a.id)) throw new Error(`linjen ${a.id} är ${a.dim ? 'dämpad' : 'i full styrka'} men ${mineIds.has(a.id) ? 'hör' : 'hör inte'} till temat`);
+      // Verktygen ligger i den hopfällda raden Kartlager (#3651)
+      if (await lp.evaluate(() => document.querySelector('[data-scope-layers]').open)) throw new Error('Kartlager är inte hopfälld');
+      await lp.evaluate(() => { document.querySelector('[data-scope-layers]').open = true; });
       await lp.click('[data-scope-lines]');
       await lp.waitForFunction(() => document.querySelector('[data-scope-lines]').textContent.trim() === 'Visa temats linjer', null, { timeout: T.step });
       st = await state();
@@ -6242,7 +6245,7 @@ async function run(browser, vp) {
       if (!st.active.some(a => a.dim) || !st.active.some(a => !a.dim)) throw new Error(`året ${year} ska ha både linjer i full styrka och dämpade (${JSON.stringify(st.active.map(a => [a.id, a.dim]))})`);
 
       // 5b. #3632: ingen platshållare ({layer}) står kvar i kortet, varken med linjerna på eller när lagret är av (raden Lagret Linjer är av)
-      if (/\{\w+\}/.test(await lp.textContent('[data-theme-scope]'))) throw new Error('en obytt platshållare {…} syns i temakortet');
+      if (/\{\w+\}/.test(await lp.textContent('#detail'))) throw new Error('en obytt platshållare {…} syns i temakortet');
       await lp.evaluate(() => { const i = document.querySelector('input[data-layer="routes"]'); i.checked = false; i.dispatchEvent(new Event('change', { bubbles: true })); });
       await lp.waitForFunction(() => /är av/.test(document.querySelector('[data-scope-note]')?.textContent ?? ''), null, { timeout: T.step });
       const offNote = (await lp.textContent('[data-scope-note]')).trim();
@@ -6254,7 +6257,7 @@ async function run(browser, vp) {
       await lp.evaluate(() => document.querySelector('[data-scope-start]').click());
       await lp.waitForFunction(t => `${document.getElementById('year-big').textContent.trim()} ${document.getElementById('year-era').textContent.trim()}`.trim() === t, startYear, { timeout: T.step })
         .catch(async () => { throw new Error(`Börja vid första händelsen flyttade inte året till ${startYear} (året står på ${await lp.textContent('#year-big')} ${await lp.textContent('#year-era')})`); });
-      if (await lp.isHidden('[data-theme-scope]')) throw new Error('temakortet försvann när året flyttades');
+      if (await lp.isHidden('[data-scope-text]')) throw new Error('temakortet försvann när året flyttades');
       if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
       return `${rows.length} teman i listan; ${theme.id}: ${n} händelser · ${mine.length} linjer, ${st.active.filter(a => a.dim).length} av ${st.active.length} linjer dämpade ${year}${narrow ? '; kortet halvhögt' : ''}`;
     } finally { await lp.close(); }
@@ -6472,6 +6475,54 @@ async function run(browser, vp) {
       if (back.scrub.pressed !== 'false' || back.steps || !back.prev) throw new Error(`Spola tiden av: ${JSON.stringify(back)}`);
       if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
       return `${evs.length} händelser: Spela hoppar, ${first.count}, Föregående/Nästa och Spola tiden`;
+    } finally { await lp.close(); }
+  });
+
+  // #3651: temakortets ordning: namn, meta, Börja vid första händelsen, inledning, det numrerade Innehållet (öppet), sedan den hopfällda raden Kartlager
+  // med linjeväxeln; aktuell rad markerad; Teman-listan markerar temat som följs.
+  await check('temakortet: inledning och numrerat Innehåll före Kartlager, aktuell rad och aktuellt tema markeras (#3651)', async () => {
+    const narrow = vp.width <= 760;
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=3651#y=1325`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (narrow) await lp.click('#more-toggle');
+      await lp.click('#btn-themes');
+      await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await lp.click('#theme-list [data-key="theme:teknik"]');
+      await lp.waitForSelector('#detail [data-scope-start]', { state: 'visible', timeout: T.step });
+      const card = await lp.evaluate(() => {
+        const y = sel => document.querySelector(sel)?.getBoundingClientRect().top ?? null;
+        const list = document.querySelector('#detail ol.theme-events-numbered'), layers = document.querySelector('#detail [data-scope-layers]');
+        return {
+          start: y('#detail [data-scope-start]'), intro: y('#detail .place-intro'), list: y('#detail details.theme-event-list:not(.theme-layers)'), layers: y('#detail [data-scope-layers]'),
+          listOpen: list?.closest('details')?.open, rows: list?.children.length ?? 0, numbered: !!list && getComputedStyle(list).listStyleType === 'decimal',
+          layersOpen: layers?.open, layersName: layers?.querySelector('summary')?.textContent.trim(),
+          current: [...document.querySelectorAll('#detail [data-theme-event][aria-current="true"]')].length,
+          summary: document.querySelector('#detail details.theme-event-list > summary')?.textContent.trim(),
+        };
+      });
+      if (!(card.start < card.intro && card.intro < card.list && card.list < card.layers)) throw new Error(`ordningen är inte Börja, inledning, Innehåll, Kartlager: ${JSON.stringify(card)}`);
+      if (!card.listOpen || !card.numbered || card.rows < 2) throw new Error(`Innehållet är inte en öppen numrerad lista: ${JSON.stringify(card)}`);
+      if (card.layersOpen || card.layersName !== 'Kartlager') throw new Error(`Kartlager ska vara hopfälld och heta så: ${card.layersName}, öppen ${card.layersOpen}`);
+      if (!/^Innehåll \(\d+\)$/.test(card.summary)) throw new Error(`rubriken över listan är "${card.summary}"`);
+      if (card.current !== 1) throw new Error(`${card.current} rader är markerade som aktuella, väntade 1`);
+      // Teman-listan markerar temat som följs
+      await lp.evaluate(() => document.querySelector('#detail [data-close]')?.click());
+      if (narrow) await lp.click('#more-toggle');
+      await lp.click('#btn-themes');
+      await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      const marked = await lp.evaluate(() => [...document.querySelectorAll('#theme-list [aria-current="true"]')].map(b => b.dataset.key));
+      if (marked.join() !== 'theme:teknik') throw new Error(`markerade teman: ${marked.join() || 'inga'}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return `${card.rows} rader i Innehåll, Kartlager hopfälld, aktuellt tema markerat`;
     } finally { await lp.close(); }
   });
 

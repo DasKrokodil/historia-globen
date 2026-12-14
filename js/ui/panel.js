@@ -1059,7 +1059,7 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [], scope = null }) {
+  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [], scope = null, currentId = null }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
@@ -1096,8 +1096,9 @@ export class Panel {
     // Raderna är knappar med data-theme-event i händelsernas ordning. Regionvyn (js/controllers/region.js, #1642) läser dem: den sätter
     // markörernas nummer först på raderna och en ram på den markerade raden, och följer kortet med en MutationObserver. Ändras
     // markupen här ändras regionvyn också (provet i tests/regionvy-markorer.test.mjs fallerar då)
-    const eventItem = e => `<li><button type="button" class="theme-event" data-theme-event="${esc(e.id)}"><span class="theme-event-year">${esc(formatEventTime(e))}</span> <span${langAttr(e.title)}>${esc(t(e.title))}</span>${beforeHumanDomain(e.start) ? ` <span class="theme-event-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</button></li>`;
-    const eventList = rows => `<ul class="theme-events">${rows.map(eventItem).join('')}</ul>`;
+    const eventItem = e => `<li><button type="button" class="theme-event" data-theme-event="${esc(e.id)}"${e.id === currentId ? ' aria-current="true"' : ''}><span class="theme-event-year">${esc(formatEventTime(e))}</span> <span${langAttr(e.title)}>${esc(t(e.title))}</span>${beforeHumanDomain(e.start) ? ` <span class="theme-event-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</button></li>`;
+    // Temats Innehåll (#3651) är en numrerad lista; platsens lista är som förut
+    const eventList = rows => scope ? `<ol class="theme-events theme-events-numbered">${rows.map(eventItem).join('')}</ol>` : `<ul class="theme-events">${rows.map(eventItem).join('')}</ul>`;
     // Landskortens årsgränser kommer från händelseindexet. En händelse hör till perioden där den börjar.
     const lists = eventPeriods.length > 1 ? eventPeriods.map(({ from }, i) => {
       const next = eventPeriods[i + 1]?.from ?? Infinity;
@@ -1114,7 +1115,7 @@ export class Panel {
     const exitHtml = exit ? (placeCard ? `<button type="button" class="link-btn place-exit" data-end-theme>${esc(exit)}</button>` : `<button type="button" class="chip-btn theme-exit" data-end-theme>${esc(exit)}</button>`) : '';
     // Nya platser börjar hopfällda. Besökarens val sparas per plats i den här sidans session (#2552),
     // även när kortet ritas om efter ett språkbyte eller öppnas igen efter en händelse.
-    const eventsOpen = placeCard ? (this._placeEventsOpen?.get(placeId) ?? false) : !!open;
+    const eventsOpen = placeCard ? (this._placeEventsOpen?.get(placeId) ?? false) : scope ? true : !!open; // temats Innehåll är öppet (#3651)
     const eventsHtml = `<details class="theme-event-list${placeCard ? ' place-event-list' : ''}"${eventsOpen ? ' open' : ''}>
         <summary${placeCard ? ` aria-expanded="${eventsOpen}"` : ''}>${esc(summary)}</summary>
         ${lists}
@@ -1126,14 +1127,15 @@ export class Panel {
     const mapNoteHtml = mapNote ? `<p class="place-map-note">${esc(mapNote)}</p>` : '';
     const introHtml = `<p class="place-intro">${esc(t(intro))}</p>`;
     // Temats kort (#3465): vad som ingår, var man börjar och vilka linjer som syns; står före inledningen så att knapparna syns i en halvhög ruta i mobil
-    const scopeHtml = scope ? `<div class="theme-scope" data-theme-scope>
-        <p class="theme-scope-text" data-scope-text>${esc(scope.text)}</p>
-        <div class="theme-scope-actions">
-          <button type="button" class="chip-btn" data-scope-start>${esc(scope.start.text)}</button>
-          <button type="button" class="chip-btn" data-scope-lines${scope.lines ? '' : ' hidden'}>${esc(scope.lines?.text ?? '')}</button>
-        </div>
-        <p class="theme-scope-note" data-scope-note role="status"${scope.lines ? '' : ' hidden'}>${esc(scope.lines?.note ?? '')}</p>
-      </div>` : '';
+    // Temats kort (#3651, ändrar #3465 och beslutet 2026-12-12): raden om vad som ingår står under namnet, sedan inledningen och Börja vid första
+    // händelsen (högst upp, så att listan och inledningen inte skjuter ned knappen), sedan det numrerade Innehållet efter inledningen. Verktygen (linjeväxeln och noten om lagret) ligger i den hopfällda raden Kartlager efter listan.
+    const scopeMeta = scope ? `<p class="theme-scope-text" data-scope-text>${esc(scope.text)}</p>` : '';
+    const scopeStart = scope ? `<div class="theme-scope-actions"><button type="button" class="chip-btn" data-scope-start>${esc(scope.start.text)}</button></div>` : '';
+    const layersHtml = scope ? `<details class="theme-event-list theme-layers" data-scope-layers${scope.lines ? '' : ' hidden'}>
+        <summary>${esc(ui('theme.layers.title'))}</summary>
+        <div class="theme-scope-actions"><button type="button" class="chip-btn" data-scope-lines>${esc(scope.lines?.text ?? '')}</button></div>
+        <p class="theme-scope-note" data-scope-note role="status">${esc(scope.lines?.note ?? '')}</p>
+      </details>` : '';
     // Landets historia i korthet (#2557): fast text om landet, oberoende av året på tidslinjen. Rubriken är en h4 under namnet (h3), källorna står under Om kartan och källor.
     const historyHtml = placeCard && countryCard && historyShown ? `<div class="place-history"><h4 class="place-history-title">${esc(ui('place.history'))}</h4><p class="place-history-text"${langAttr(history)}>${esc(t(history))}</p></div>` : '';
     // Ett land utan händelser (beslut 2026-12-11) har ingen att följa: kortet säger det i stället för inledningen om att följa landet
@@ -1148,7 +1150,8 @@ export class Panel {
         ${onGlossary ? `<button type="button" class="link-btn" data-place-glossary aria-controls="help">${esc(ui('help.glossary.title'))}</button>` : ''}
         ${countryCard ? mapNoteHtml : ''}${introNotesHtml}${emblemCredits}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
       </details>` : '';
-    const body = placeCard ? [countryCard ? '' : actionHtml, bareCountry ? '' : eventsHtml, empireHtml, aboutHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
+    const body = placeCard ? [countryCard ? '' : actionHtml, bareCountry ? '' : eventsHtml, empireHtml, aboutHtml, exitHtml]
+      : scope ? [actionHtml, eventsHtml, layersHtml, notesHtml, empireHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <div class="story-label">${esc(label)}</div>
@@ -1159,7 +1162,7 @@ export class Panel {
       ${placeCard ? `<p class="place-state" data-place-state${state ? '' : ' hidden'}>${esc(state)}</p>` : ''}
       ${countryCard ? '' : mapNoteHtml}
       ${emblemHtml}
-      ${scopeHtml}${countryCard ? countryIntro : introHtml}${historyHtml}
+      ${scopeMeta}${scopeStart}${countryCard ? countryIntro : introHtml}${historyHtml}
       ${body.filter(Boolean).join('\n      ')}</div>
       ${!placeCard && srcs.length ? srcLine(srcs, false) : ''}`;
     this.detail.scrollTop = 0;
@@ -1185,13 +1188,13 @@ export class Panel {
 
   /** Raderna "Det här ingår" i temakortet (#3465) ritas om efter ett val (växeln för linjerna eller lagret), utan att kortet ritas om och utan att fokus flyttas. */
   setSelectionScope({ text, start, lines }) {
-    const box = this.detail.querySelector('[data-theme-scope]');
-    if (!box) return;
+    const box = this.detail;
+    if (!box.querySelector('[data-scope-text]')) return;
     const set = (sel, value) => { const el = box.querySelector(sel); if (el && el.textContent !== value) el.textContent = value; };
     set('[data-scope-text]', text);
     set('[data-scope-start]', start.text);
-    const button = box.querySelector('[data-scope-lines]'), note = box.querySelector('[data-scope-note]');
-    button.hidden = note.hidden = !lines;
+    const layers = box.querySelector('[data-scope-layers]');
+    if (layers) layers.hidden = !lines;
     if (lines) { set('[data-scope-lines]', lines.text); set('[data-scope-note]', lines.note); }
   }
 
