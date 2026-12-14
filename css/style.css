@@ -2403,7 +2403,7 @@ details.used-by summary:hover { color: var(--parchment); }
   .link-notice, .focus-notice:not([hidden]) ~ .link-notice { top: calc(env(safe-area-inset-top, 0px) + 96px); bottom: auto; }
   /* Lektionsbandet (#795) skjuter ner årtalet: raden följer med, 90 px under årtalets överkant som annars (masthead + 90 px, rad 992–1003) */
   /* Tidsintervallets rad (#755) är högre än sin text, eftersom knappen Tillbaka till ett år har 44 px hög träffyta: raden ligger under den */
-  body:has(.range-bar:not([hidden])) .link-notice { top: calc(env(safe-area-inset-top, 0px) + 126px); }
+  body:has(.range-bar:not([hidden])) .link-notice { top: max(calc(env(safe-area-inset-top, 0px) + 126px), calc(var(--range-bar-bottom, 0px) + 8px)); } /* under intervallraden även när den har fler rader (#3691) */
   .app.lesson .link-notice { top: calc(env(safe-area-inset-top, 0px) + 152px); }
   .app.lesson-teacher .link-notice { top: calc(env(safe-area-inset-top, 0px) + 182px); }
   .app.lesson-notice .link-notice { top: calc(env(safe-area-inset-top, 0px) + 202px); }
