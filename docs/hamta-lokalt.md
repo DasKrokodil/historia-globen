@@ -312,3 +312,24 @@ python3 tools/hamta_lokalt.py --namn lander-2 --lander AL,AT,AU,BA,BE,BG,BY,CH,C
 
 Gränserna för regionerna hämtas inte här: de finns för hela världen i Natural Earth 1:10m admin 1 (4 596 enheter, public domain, 5.1.2), och `tools/platser_gransar.py` tar dem direkt när en region byggs (det kräver inte Wikimedia). En region byggs bara när den har minst fem synliga händelser (beslutet 2026-11-14).
 
+### Resultat: `lander-2` och `tools/regioner_lander.py` (#3674)
+
+`inkommande/lander-2` (2026-12-14, 53 länder, 1 371 regioner, 45 MB) är inläst som underlag och ligger kvar som gren tills regionkorten byggs (mappen läggs inte i `main`: bilderna och artikelinledningarna behövs inte där). `python3 tools/regioner_lander.py --lander inkommande/lander-2/lander.json --ne ne_10m_admin_1_states_provinces.geojson` parar varje Wikidata-region med en Natural Earth-enhet (samma ISO 3166-2, annars samma namn, annars att koordinaten ligger i enhetens polygon, då märkt `punkt-osaker`) och skriver `data/utkast/regioner/<ISO>.json` (läses inte av appen; 1 082 parade regioner, nycklarna `adm1` är Natural Earth-koderna som `tools/platser_gransar.py` använder). Inget är ur minnet och inga artikelinledningar kopieras. Prov: `tests/regioner-lander-test.py`.
+
+Nivån per land står i varje fil (`niva`), och det som inte paras listas öppet (`barWikidata`, `barNaturalEarth`):
+
+| Nivå | Betyder | Länder |
+|---|---|---|
+| samma | minst 90 % av båda listorna paras | AL, AT, BG, BY, CH, CN, CZ, EE, EG, FI, GR, HR, IN, JP, MD, MX, NG, PE, PL, PT, RO, SE, SI, SK, UA, US, ZA |
+| ne-finare | Natural Earth har fler enheter än Wikidata-listan | HU, KE, MK, NO, NZ |
+| wd-finare | Wikidata har fler (kommuner, utomeuropeiska områden) | CY, DE, ET, LU, ME, ML, RS |
+| delvis | minst 60 % paras, resten listas | AU, IE |
+| olika | listorna avser olika nivåer: ingen koppling skrivs, DasKrokodil avgör | BA, BE, ES, FR, GB, IS, IT, LT, LV, MT, NL, TW |
+
+Det här bör du känna till (listan är inte granskad av en människa, bara kontrollerad mot de två källorna):
+- **Kommuner är inte regioner.** Slovenien (212), Nordmakedonien (81), Litauen (59) och Lettland (41) har kommuner i Wikidata-listan. I Slovenien och Nordmakedonien är Natural Earth också på kommunnivå, så de paras men blir sällan regionkort (fem händelser per enhet). Litauen och Lettland paras inte.
+- **Natural Earth ligger på en annan nivå än Wikidata** i bland annat Frankrike (101 departement mot 26 regioner), Italien (110 provinser mot 20 regioner), Storbritannien (232 enheter mot 4 länder) och Spanien (52 mot 20). Vilken nivå som ska gälla är ett beslut för DasKrokodil; regionen byggs i appen enligt Natural Earth.
+- **Natural Earth är äldre än Wikidata** i Norge (före 2020 års sammanslagningar; fyra regioner paras bara via koordinaten), och två enheter i Kroatien har samma namn i fältet `name` (HRV-1602 och HRV-1604, rätt namn står i `name_en`).
+- Områden som bara finns i Wikidata (till exempel Puerto Rico, Guam, Hongkong, Macao, Åland, Sevastopol) listas som `barWikidata`.
+- Namnen finns inte på alla fem språk i alla poster: sv saknas på 46, es på 44, fr på 21, de på 7 och en på 1 av de parade regionerna. De fylls inte på; appen visar `en` och sedan `sv` när ett språk saknas.
+

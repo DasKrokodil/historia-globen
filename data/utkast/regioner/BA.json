@@ -1,0 +1,146 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "BA",
+ "qid": "Q225",
+ "namn": {
+  "sv": "Bosnien och Hercegovina",
+  "en": "Bosnia and Herzegovina",
+  "de": "Bosnien und Herzegowina",
+  "es": "Bosnia y Herzegovina",
+  "fr": "Bosnie-Herzégovine"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 3,
+ "antalNaturalEarth": 18,
+ "antalParade": 2,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q11198",
+   "iso": "BA-BIH",
+   "namn": "Federation of Bosnia and Herzegovina"
+  },
+  {
+   "qid": "Q194483",
+   "iso": "BA-BRC",
+   "namn": "Brčko District"
+  },
+  {
+   "qid": "Q11196",
+   "iso": "BA-SRP",
+   "namn": "Republika Srpska"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "BIH-2228",
+   "iso": "BA-BIH",
+   "namn": "Herzegovina-Neretva",
+   "typ": "Canton"
+  },
+  {
+   "adm1": "BIH-4808",
+   "iso": "BA-X07~",
+   "namn": "Trebinje",
+   "typ": null
+  },
+  {
+   "adm1": "BIH-4807",
+   "iso": "BA-X06~",
+   "namn": "Foča",
+   "typ": null
+  },
+  {
+   "adm1": "BIH-4802",
+   "iso": "BA-X02~",
+   "namn": "Banja Luka",
+   "typ": null
+  },
+  {
+   "adm1": "BIH-2225",
+   "iso": "BA-BIH",
+   "namn": "Una-Sana",
+   "typ": "Canton"
+  },
+  {
+   "adm1": "BIH-4801",
+   "iso": "BA-X01~",
+   "namn": "Doboj",
+   "typ": null
+  },
+  {
+   "adm1": "BIH-3153",
+   "iso": "BA-SRP",
+   "namn": "Posavina",
+   "typ": "Canton"
+  },
+  {
+   "adm1": "BIH-4803",
+   "iso": "BA-BRC",
+   "namn": "Brčko Distrikt",
+   "typ": null
+  },
+  {
+   "adm1": "BIH-4804",
+   "iso": "BA-X03~",
+   "namn": "Bijeljina",
+   "typ": null
+  },
+  {
+   "adm1": "BIH-2224",
+   "iso": "BA-BIH",
+   "namn": "West Bosnia",
+   "typ": "Canton"
+  },
+  {
+   "adm1": "BIH-2227",
+   "iso": "BA-BIH",
+   "namn": "West Herzegovina",
+   "typ": "Canton"
+  },
+  {
+   "adm1": "BIH-4805",
+   "iso": "BA-X04~",
+   "namn": "Vlasenica",
+   "typ": null
+  },
+  {
+   "adm1": "BIH-2226",
+   "iso": "BA-BIH",
+   "namn": "Central Bosnia",
+   "typ": "Canton"
+  },
+  {
+   "adm1": "BIH-2889",
+   "iso": "BA-BIH",
+   "namn": "Zenica-Doboj",
+   "typ": "Canton"
+  },
+  {
+   "adm1": "BIH-2887",
+   "iso": "BA-BIH",
+   "namn": "Tuzla",
+   "typ": "Canton"
+  },
+  {
+   "adm1": "BIH-4806",
+   "iso": "BA-X05~",
+   "namn": "Sarajevo-romanija",
+   "typ": null
+  },
+  {
+   "adm1": "BIH-2890",
+   "iso": "BA-BIH",
+   "namn": "Sarajevo",
+   "typ": "Canton"
+  },
+  {
+   "adm1": "BIH-2891",
+   "iso": "BA-BIH",
+   "namn": "Bosnian Podrinje",
+   "typ": "Canton"
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

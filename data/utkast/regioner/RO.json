@@ -1,0 +1,735 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "RO",
+ "qid": "Q218",
+ "namn": {
+  "sv": "Rumänien",
+  "en": "Romania",
+  "de": "Rumänien",
+  "es": "Rumania",
+  "fr": "Roumanie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 42,
+ "antalNaturalEarth": 42,
+ "antalParade": 42,
+ "regioner": [
+  {
+   "adm1": "ROU-294",
+   "iso": "RO-AB",
+   "namnNE": "Alba",
+   "typ": "County",
+   "qid": "Q45868",
+   "namn": {
+    "fr": "Alba",
+    "sv": "Alba",
+    "en": "Alba County",
+    "de": "Kreis Alba",
+    "es": "distrito de Alba"
+   },
+   "koord": "Point(23.5333 46.1333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Alba_County.json"
+  },
+  {
+   "adm1": "ROU-302",
+   "iso": "RO-AG",
+   "namnNE": "Arges",
+   "typ": "County",
+   "qid": "Q179567",
+   "namn": {
+    "de": "Kreis Argeș",
+    "en": "Argeș County",
+    "es": "Argeș",
+    "fr": "Argeș",
+    "sv": "Argeș"
+   },
+   "koord": "Point(24.82 45.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Argeș_County.json"
+  },
+  {
+   "adm1": "ROU-276",
+   "iso": "RO-AR",
+   "namnNE": "Arad",
+   "typ": "County",
+   "qid": "Q179559",
+   "namn": {
+    "de": "Kreis Arad",
+    "en": "Arad County",
+    "fr": "Arad",
+    "es": "Arad",
+    "sv": "Arad"
+   },
+   "koord": "Point(21.8 46.36)",
+   "metod": "iso",
+   "underlag": "wikipedia__Arad_County.json"
+  },
+  {
+   "adm1": "ROU-128",
+   "iso": "RO-B",
+   "namnNE": "Bucharest",
+   "typ": "City",
+   "qid": "Q19660",
+   "namn": {
+    "es": "Bucarest",
+    "en": "Bucharest",
+    "de": "Bukarest",
+    "fr": "Bucarest",
+    "sv": "Bukarest"
+   },
+   "koord": "Point(26.097777777 44.413361111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bucharest.json"
+  },
+  {
+   "adm1": "ROU-312",
+   "iso": "RO-BC",
+   "namnNE": "Bacau",
+   "typ": "County",
+   "qid": "Q179779",
+   "namn": {
+    "es": "Bacău",
+    "fr": "Bacău",
+    "sv": "Bacău",
+    "de": "Kreis Bacău",
+    "en": "Bacău County"
+   },
+   "koord": "Point(26.78 46.42)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bacău_County.json"
+  },
+  {
+   "adm1": "ROU-277",
+   "iso": "RO-BH",
+   "namnNE": "Bihor",
+   "typ": "County",
+   "qid": "Q179588",
+   "namn": {
+    "sv": "Bihor",
+    "de": "Kreis Bihor",
+    "en": "Bihor County",
+    "es": "Bihor",
+    "fr": "Bihor"
+   },
+   "koord": "Point(21.9211 47.0722)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bihor_County.json"
+  },
+  {
+   "adm1": "ROU-295",
+   "iso": "RO-BN",
+   "namnNE": "Bistrita-Nasaud",
+   "typ": "County",
+   "qid": "Q181513",
+   "namn": {
+    "de": "Kreis Bistrița-Năsăud",
+    "en": "Bistrița-Năsăud County",
+    "es": "Bistrița-Năsăud",
+    "fr": "Bistrița-Năsăud",
+    "sv": "Bistrița-Năsăud"
+   },
+   "koord": "Point(24.5003 47.1389)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bistrița-Năsăud_County.json"
+  },
+  {
+   "adm1": "ROU-313",
+   "iso": "RO-BR",
+   "namnNE": "Braila",
+   "typ": "County",
+   "qid": "Q188503",
+   "namn": {
+    "fr": "Brăila",
+    "sv": "Brăila",
+    "de": "Kreis Brăila",
+    "en": "Brăila County",
+    "es": "distrito de Brăila"
+   },
+   "koord": "Point(27.68 45.11)",
+   "metod": "iso",
+   "underlag": "wikipedia__Brăila_County.json"
+  },
+  {
+   "adm1": "ROU-287",
+   "iso": "RO-BT",
+   "namnNE": "Botosani",
+   "typ": "County",
+   "qid": "Q178861",
+   "namn": {
+    "fr": "Botoșani",
+    "sv": "Botoșani",
+    "de": "Kreis Botoșani",
+    "en": "Botoșani County",
+    "es": "distrito de Botoșani"
+   },
+   "koord": "Point(26.82 47.84)",
+   "metod": "iso",
+   "underlag": "wikipedia__Botoșani_County.json"
+  },
+  {
+   "adm1": "ROU-305",
+   "iso": "RO-BV",
+   "namnNE": "Brasov",
+   "typ": "County",
+   "qid": "Q182614",
+   "namn": {
+    "fr": "Brașov",
+    "sv": "Brașov",
+    "de": "Kreis Brașov",
+    "en": "Brașov County",
+    "es": "distrito de Brașov"
+   },
+   "koord": "Point(25.28 45.79)",
+   "metod": "iso",
+   "underlag": "wikipedia__Brașov_County.json"
+  },
+  {
+   "adm1": "ROU-314",
+   "iso": "RO-BZ",
+   "namnNE": "Buzau",
+   "typ": "County",
+   "qid": "Q185309",
+   "namn": {
+    "es": "Buzău",
+    "fr": "Buzău",
+    "sv": "Buzău",
+    "en": "Buzău County",
+    "de": "Kreis Buzău"
+   },
+   "koord": "Point(26.77 45.27)",
+   "metod": "iso",
+   "underlag": "wikipedia__Buzău_County.json"
+  },
+  {
+   "adm1": "ROU-296",
+   "iso": "RO-CJ",
+   "namnNE": "Cluj",
+   "typ": "County",
+   "qid": "Q182624",
+   "namn": {
+    "fr": "Cluj",
+    "sv": "Cluj",
+    "de": "Kreis Cluj",
+    "en": "Cluj County",
+    "es": "distrito de Cluj"
+   },
+   "koord": "Point(23.5917 46.775)",
+   "metod": "iso",
+   "underlag": "wikipedia__Cluj_County.json"
+  },
+  {
+   "adm1": "ROU-129",
+   "iso": "RO-CL",
+   "namnNE": "Calarasi",
+   "typ": "County",
+   "qid": "Q188948",
+   "namn": {
+    "sv": "Călărași",
+    "de": "Kreis Călărași",
+    "en": "Călărași County",
+    "es": "Călărași",
+    "fr": "Călărași"
+   },
+   "koord": "Point(27.55 44.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Călărași_County.json"
+  },
+  {
+   "adm1": "ROU-278",
+   "iso": "RO-CS",
+   "namnNE": "Caras-Severin",
+   "typ": "County",
+   "qid": "Q187925",
+   "namn": {
+    "en": "Caraș-Severin County",
+    "de": "Kreis Caraș-Severin",
+    "es": "distrito de Caraș-Severin",
+    "fr": "Caraș-Severin",
+    "sv": "Caraș-Severin"
+   },
+   "koord": "Point(22.07 45.15)",
+   "metod": "iso",
+   "underlag": "wikipedia__Caraș-Severin_County.json"
+  },
+  {
+   "adm1": "ROU-133",
+   "iso": "RO-CT",
+   "namnNE": "Constanta",
+   "typ": "County",
+   "qid": "Q188505",
+   "namn": {
+    "fr": "Constanța",
+    "sv": "Constanța",
+    "en": "Constanța County",
+    "de": "Kreis Constanța",
+    "es": "distrito de Constanța"
+   },
+   "koord": "Point(28.31 44.27)",
+   "metod": "iso",
+   "underlag": "wikipedia__Constanța_County.json"
+  },
+  {
+   "adm1": "ROU-306",
+   "iso": "RO-CV",
+   "namnNE": "Covasna",
+   "typ": "County",
+   "qid": "Q188959",
+   "namn": {
+    "fr": "Covasna",
+    "de": "Kreis Covasna",
+    "en": "Covasna County",
+    "es": "Covasna",
+    "sv": "Covasna"
+   },
+   "koord": "Point(26.03 45.9)",
+   "metod": "iso",
+   "underlag": "wikipedia__Covasna_County.json"
+  },
+  {
+   "adm1": "ROU-130",
+   "iso": "RO-DB",
+   "namnNE": "Dâmbovita",
+   "typ": "County",
+   "qid": "Q188797",
+   "namn": {
+    "es": "Dâmbovița",
+    "fr": "Dâmbovița",
+    "sv": "Dâmbovița",
+    "en": "Dâmbovița County",
+    "de": "Kreis Dâmbovița"
+   },
+   "koord": "Point(25.47 44.89)",
+   "metod": "iso",
+   "underlag": "wikipedia__Dâmbovița_County.json"
+  },
+  {
+   "adm1": "ROU-122",
+   "iso": "RO-DJ",
+   "namnNE": "Dolj",
+   "typ": "County",
+   "qid": "Q191065",
+   "namn": {
+    "fr": "Dolj",
+    "en": "Dolj County",
+    "de": "Kreis Dolj",
+    "es": "Dolj",
+    "sv": "Dolj"
+   },
+   "koord": "Point(23.7 44.17)",
+   "metod": "iso",
+   "underlag": "wikipedia__Dolj_County.json"
+  },
+  {
+   "adm1": "ROU-123",
+   "iso": "RO-GJ",
+   "namnNE": "Gorj",
+   "typ": "County",
+   "qid": "Q190406",
+   "namn": {
+    "en": "Gorj County",
+    "de": "Kreis Gorj",
+    "es": "Gorj",
+    "fr": "Gorj",
+    "sv": "Gorj"
+   },
+   "koord": "Point(23.3 45.04)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gorj_County.json"
+  },
+  {
+   "adm1": "ROU-315",
+   "iso": "RO-GL",
+   "namnNE": "Galati",
+   "typ": "County",
+   "qid": "Q188796",
+   "namn": {
+    "es": "Galați",
+    "fr": "Galați",
+    "sv": "Galați",
+    "de": "Kreis Galați",
+    "en": "Galați County"
+   },
+   "koord": "Point(27.78 45.79)",
+   "metod": "iso",
+   "underlag": "wikipedia__Galați_County.json"
+  },
+  {
+   "adm1": "ROU-131",
+   "iso": "RO-GR",
+   "namnNE": "Giurgiu",
+   "typ": "County",
+   "qid": "Q193055",
+   "namn": {
+    "es": "Giurgiu",
+    "fr": "Giurgiu",
+    "sv": "Giurgiu",
+    "de": "Kreis Giurgiu",
+    "en": "Giurgiu County"
+   },
+   "koord": "Point(25.9 44.16)",
+   "metod": "iso",
+   "underlag": "wikipedia__Giurgiu_County.json"
+  },
+  {
+   "adm1": "ROU-297",
+   "iso": "RO-HD",
+   "namnNE": "Hunedoara",
+   "typ": "County",
+   "qid": "Q191071",
+   "namn": {
+    "en": "Hunedoara County",
+    "de": "Hunedoara",
+    "es": "Hunedoara",
+    "fr": "Hunedoara",
+    "sv": "Hunedoara"
+   },
+   "koord": "Point(22.93 45.78)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hunedoara_County.json"
+  },
+  {
+   "adm1": "ROU-307",
+   "iso": "RO-HR",
+   "namnNE": "Harghita",
+   "typ": "County",
+   "qid": "Q190702",
+   "namn": {
+    "es": "Harghita",
+    "fr": "Harghita",
+    "sv": "Harghita",
+    "de": "Kreis Harghita",
+    "en": "Harghita County"
+   },
+   "koord": "Point(25.8 46.36)",
+   "metod": "iso",
+   "underlag": "wikipedia__Harghita_County.json"
+  },
+  {
+   "adm1": "ROU-4844",
+   "iso": "RO-IF",
+   "namnNE": "Ilfov",
+   "typ": "County",
+   "qid": "Q191670",
+   "namn": {
+    "en": "Ilfov County",
+    "de": "Kreis Ilfov",
+    "es": "Ilfov",
+    "fr": "Ilfov",
+    "sv": "Ilfov"
+   },
+   "koord": "Point(26.12 44.61)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ilfov_County.json"
+  },
+  {
+   "adm1": "ROU-132",
+   "iso": "RO-IL",
+   "namnNE": "Ialomita",
+   "typ": "County",
+   "qid": "Q193044",
+   "namn": {
+    "en": "Ialomița County",
+    "de": "Kreis Ialomița",
+    "es": "Ialomița",
+    "fr": "Ialomița",
+    "sv": "Ialomița"
+   },
+   "koord": "Point(27.3 44.64)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ialomița_County.json"
+  },
+  {
+   "adm1": "ROU-308",
+   "iso": "RO-IS",
+   "namnNE": "Iasi",
+   "typ": "County",
+   "qid": "Q182888",
+   "namn": {
+    "sv": "Iași",
+    "en": "Iași County",
+    "de": "Kreis Iași",
+    "es": "Condado de Iași",
+    "fr": "Județ de Iași"
+   },
+   "koord": "Point(27.31 47.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Iași_County.json"
+  },
+  {
+   "adm1": "ROU-124",
+   "iso": "RO-MH",
+   "namnNE": "Mehedinti",
+   "typ": "County",
+   "qid": "Q191717",
+   "namn": {
+    "es": "Mehedinți",
+    "fr": "Mehedinți",
+    "sv": "Mehedinți",
+    "en": "Mehedinți County",
+    "de": "Kreis Mehedinți"
+   },
+   "koord": "Point(22.88 44.63)",
+   "metod": "iso",
+   "underlag": "wikipedia__Mehedinți_County.json"
+  },
+  {
+   "adm1": "ROU-298",
+   "iso": "RO-MM",
+   "namnNE": "Maramures",
+   "typ": "County",
+   "qid": "Q188813",
+   "namn": {
+    "es": "Maramureș",
+    "sv": "Maramureș",
+    "en": "Maramureș County",
+    "de": "Kreis Maramureș",
+    "fr": "Maramureș"
+   },
+   "koord": "Point(24.005 47.672777777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Maramureș_County.json"
+  },
+  {
+   "adm1": "ROU-299",
+   "iso": "RO-MS",
+   "namnNE": "Mures",
+   "typ": "County",
+   "qid": "Q190711",
+   "namn": {
+    "es": "Mureș",
+    "fr": "Mureș",
+    "sv": "Mureș",
+    "en": "Mureș County",
+    "de": "Kreis Mureș"
+   },
+   "koord": "Point(24.61 46.59)",
+   "metod": "iso",
+   "underlag": "wikipedia__Mureș_County.json"
+  },
+  {
+   "adm1": "ROU-309",
+   "iso": "RO-NT",
+   "namnNE": "Neamt",
+   "typ": "County",
+   "qid": "Q188661",
+   "namn": {
+    "es": "Neamț",
+    "fr": "Neamț",
+    "sv": "Neamț",
+    "en": "Neamț County",
+    "de": "Kreis Neamț"
+   },
+   "koord": "Point(26.4 46.97)",
+   "metod": "iso",
+   "underlag": "wikipedia__Neamț_County.json"
+  },
+  {
+   "adm1": "ROU-126",
+   "iso": "RO-OT",
+   "namnNE": "Olt",
+   "typ": "County",
+   "qid": "Q188945",
+   "namn": {
+    "fr": "Olt",
+    "sv": "Olt",
+    "en": "Olt County",
+    "de": "Kreis Olt",
+    "es": "distrito de Olt"
+   },
+   "koord": "Point(24.3667 44.4333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Olt_County.json"
+  },
+  {
+   "adm1": "ROU-310",
+   "iso": "RO-PH",
+   "namnNE": "Prahova",
+   "typ": "County",
+   "qid": "Q188665",
+   "namn": {
+    "en": "Prahova County",
+    "de": "Kreis Prahova",
+    "es": "distrito de Prahova",
+    "fr": "Prahova",
+    "sv": "Prahova"
+   },
+   "koord": "Point(26.02 45.1)",
+   "metod": "iso",
+   "underlag": "wikipedia__Prahova_County.json"
+  },
+  {
+   "adm1": "ROU-303",
+   "iso": "RO-SB",
+   "namnNE": "Sibiu",
+   "typ": "County",
+   "qid": "Q184797",
+   "namn": {
+    "sv": "Sibiu",
+    "en": "Sibiu County",
+    "fr": "Sibiu",
+    "de": "Kreis Sibiu",
+    "es": "Sibiu"
+   },
+   "koord": "Point(24.23 45.87)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sibiu_County.json"
+  },
+  {
+   "adm1": "ROU-300",
+   "iso": "RO-SJ",
+   "namnNE": "Salaj",
+   "typ": "County",
+   "qid": "Q190690",
+   "namn": {
+    "es": "Sălaj",
+    "fr": "Sălaj",
+    "sv": "Sălaj",
+    "en": "Sălaj County",
+    "de": "Kreis Sălaj"
+   },
+   "koord": "Point(23.05 47.2)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sălaj_County.json"
+  },
+  {
+   "adm1": "ROU-301",
+   "iso": "RO-SM",
+   "namnNE": "Satu Mare",
+   "typ": "County",
+   "qid": "Q165459",
+   "namn": {
+    "fr": "Satu Mare",
+    "de": "Kreis Satu Mare",
+    "en": "Satu Mare County",
+    "es": "Satu Mare",
+    "sv": "Satu Mare"
+   },
+   "koord": "Point(22.89 47.69)",
+   "metod": "iso",
+   "underlag": "wikipedia__Satu_Mare_County.json"
+  },
+  {
+   "adm1": "ROU-311",
+   "iso": "RO-SV",
+   "namnNE": "Suceava",
+   "typ": "County",
+   "qid": "Q181209",
+   "namn": {
+    "fr": "Suceava",
+    "de": "Kreis Suceava",
+    "en": "Suceava County",
+    "es": "distrito de Suceava",
+    "sv": "Suceava"
+   },
+   "koord": "Point(25.76 47.58)",
+   "metod": "iso",
+   "underlag": "wikipedia__Suceava_County.json"
+  },
+  {
+   "adm1": "ROU-4847",
+   "iso": "RO-TL",
+   "namnNE": "Tulcea",
+   "typ": "County",
+   "qid": "Q191078",
+   "namn": {
+    "es": "distrito de Tulcea",
+    "fr": "Tulcea",
+    "sv": "Tulcea",
+    "en": "Tulcea County",
+    "de": "Kreis Tulcea"
+   },
+   "koord": "Point(28.77 44.98)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tulcea_County.json"
+  },
+  {
+   "adm1": "ROU-280",
+   "iso": "RO-TM",
+   "namnNE": "Timis",
+   "typ": "County",
+   "qid": "Q185586",
+   "namn": {
+    "es": "Timiș",
+    "fr": "Timiș",
+    "sv": "Timiș",
+    "de": "Kreis Timiș",
+    "en": "Timiș County"
+   },
+   "koord": "Point(21.35 45.78)",
+   "metod": "iso",
+   "underlag": "wikipedia__Timiș_County.json"
+  },
+  {
+   "adm1": "ROU-127",
+   "iso": "RO-TR",
+   "namnNE": "Teleorman",
+   "typ": "County",
+   "qid": "Q191653",
+   "namn": {
+    "es": "Teleorman",
+    "fr": "Teleorman",
+    "sv": "Teleorman",
+    "en": "Teleorman County",
+    "de": "Kreis Teleorman"
+   },
+   "koord": "Point(25.356944444 43.656944444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Teleorman_County.json"
+  },
+  {
+   "adm1": "ROU-304",
+   "iso": "RO-VL",
+   "namnNE": "Vâlcea",
+   "typ": "County",
+   "qid": "Q186838",
+   "namn": {
+    "fr": "Vâlcea",
+    "sv": "Vâlcea",
+    "en": "Vâlcea County",
+    "de": "Kreis Vâlcea",
+    "es": "distrito de Vâlcea"
+   },
+   "koord": "Point(24.11 45.08)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vâlcea_County.json"
+  },
+  {
+   "adm1": "ROU-317",
+   "iso": "RO-VN",
+   "namnNE": "Vrancea",
+   "typ": "County",
+   "qid": "Q182778",
+   "namn": {
+    "fr": "Vrancea",
+    "sv": "Vrancea",
+    "de": "Kreis Vrancea",
+    "en": "Vrancea County",
+    "es": "Vrancea"
+   },
+   "koord": "Point(26.97 45.79)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vrancea_County.json"
+  },
+  {
+   "adm1": "ROU-316",
+   "iso": "RO-VS",
+   "namnNE": "Vaslui",
+   "typ": "County",
+   "qid": "Q167199",
+   "namn": {
+    "es": "Vaslui",
+    "fr": "Vaslui",
+    "sv": "Vaslui",
+    "en": "Vaslui County",
+    "de": "Kreis Vaslui"
+   },
+   "koord": "Point(27.77 46.59)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vaslui_County.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

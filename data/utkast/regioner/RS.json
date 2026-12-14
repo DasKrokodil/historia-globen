@@ -1,0 +1,471 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "RS",
+ "qid": "Q403",
+ "namn": {
+  "sv": "Serbien",
+  "en": "Serbia",
+  "de": "Serbien",
+  "es": "Serbia",
+  "fr": "Serbie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "wd-finare",
+ "antalWikidata": 30,
+ "antalNaturalEarth": 25,
+ "antalParade": 25,
+ "regioner": [
+  {
+   "adm1": "SRB-836",
+   "iso": "RS-00",
+   "namnNE": "Grad Beograd",
+   "typ": "City",
+   "qid": "Q2074197",
+   "namn": {
+    "fr": "Belgrade",
+    "de": "Stadt Belgrad",
+    "en": "City of Belgrade",
+    "sv": "Belgradsdistrikt"
+   },
+   "koord": "Point(20.46666668 44.81666668)",
+   "metod": "iso",
+   "underlag": null
+  },
+  {
+   "adm1": "SRB-274",
+   "iso": "RS-01",
+   "namnNE": "Severno-Backi",
+   "typ": "District",
+   "qid": "Q648758",
+   "namn": {
+    "de": "Okrug Severna Bačka",
+    "en": "North Bačka District",
+    "es": "Distrito de Bačka del Norte",
+    "fr": "Bačka septentrionale",
+    "sv": "Norra Bačka"
+   },
+   "koord": "Point(19.67000001 46.09833334)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_Bačka_District.json"
+  },
+  {
+   "adm1": "SRB-1061",
+   "iso": "RS-02",
+   "namnNE": "Srednje-Banatski",
+   "typ": "District",
+   "qid": "Q425782",
+   "namn": {
+    "de": "Okrug Srednji Banat",
+    "en": "Central Banat District",
+    "es": "Distrito de Banato Central",
+    "fr": "Banat central",
+    "sv": "Mellersta Banatet"
+   },
+   "koord": "Point(20.383333333 45.366666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Central_Banat_District.json"
+  },
+  {
+   "adm1": "SRB-275",
+   "iso": "RS-03",
+   "namnNE": "Severno-Banatski",
+   "typ": "District",
+   "qid": "Q728041",
+   "namn": {
+    "de": "Okrug Severni Banat",
+    "en": "North Banat District",
+    "es": "Distrito de Banato del Norte",
+    "fr": "Banat septentrional",
+    "sv": "Norra Banatet"
+   },
+   "koord": "Point(20.45 45.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_Banat_District.json"
+  },
+  {
+   "adm1": "SRB-1060",
+   "iso": "RS-04",
+   "namnNE": "Južno-Banatski",
+   "typ": "District",
+   "qid": "Q720030",
+   "namn": {
+    "de": "Okrug Južni Banat",
+    "en": "South Banat District",
+    "es": "Distrito de Banato del Sur",
+    "fr": "Banat méridional",
+    "sv": "Södra Banatet"
+   },
+   "koord": "Point(20.633333333 44.866666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__South_Banat_District.json"
+  },
+  {
+   "adm1": "SRB-273",
+   "iso": "RS-05",
+   "namnNE": "Zapadno-Backi",
+   "typ": "District",
+   "qid": "Q735169",
+   "namn": {
+    "sv": "Västra Bačka",
+    "de": "Okrug Zapadna Bačka",
+    "en": "West Bačka District",
+    "es": "Distrito de Bačka del Oeste",
+    "fr": "Bačka occidentale"
+   },
+   "koord": "Point(19.12000001 45.78000001)",
+   "metod": "iso",
+   "underlag": "wikipedia__West_Bačka_District.json"
+  },
+  {
+   "adm1": "SRB-1059",
+   "iso": "RS-06",
+   "namnNE": "Južno-Backi",
+   "typ": "District",
+   "qid": "Q648718",
+   "namn": {
+    "de": "Okrug Južna Bačka",
+    "en": "South Bačka District",
+    "es": "Distrito de Bačka del Sur",
+    "fr": "Bačka méridionale",
+    "sv": "Södra Bačka"
+   },
+   "koord": "Point(19.83166668 45.26444445)",
+   "metod": "iso",
+   "underlag": "wikipedia__South_Bačka_District.json"
+  },
+  {
+   "adm1": "SRB-281",
+   "iso": "RS-07",
+   "namnNE": "Sremski",
+   "typ": "District",
+   "qid": "Q217331",
+   "namn": {
+    "sv": "Srem",
+    "fr": "Syrmie",
+    "de": "Okrug Srem",
+    "en": "Srem District",
+    "es": "distrito de Sirmia"
+   },
+   "koord": "Point(19.616666666 44.983333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Srem_District.json"
+  },
+  {
+   "adm1": "SRB-838",
+   "iso": "RS-08",
+   "namnNE": "Macvanski",
+   "typ": "District",
+   "qid": "Q867803",
+   "namn": {
+    "fr": "Mačva",
+    "de": "Okrug Mačva",
+    "en": "Mačva District",
+    "es": "Distrito de Mačva",
+    "sv": "Mačva"
+   },
+   "koord": "Point(19.6938889 44.75583334)",
+   "metod": "iso",
+   "underlag": "wikipedia__Mačva_District.json"
+  },
+  {
+   "adm1": "SRB-837",
+   "iso": "RS-09",
+   "namnNE": "Kolubarski",
+   "typ": "District",
+   "qid": "Q1048139",
+   "namn": {
+    "de": "Okrug Kolubara",
+    "en": "Kolubara District",
+    "es": "Distrito de Kolubara",
+    "fr": "Kolubara",
+    "sv": "Kolubare"
+   },
+   "koord": "Point(19.883333333 44.266666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kolubara_District.json"
+  },
+  {
+   "adm1": "SRB-831",
+   "iso": "RS-10",
+   "namnNE": "Podunavski",
+   "typ": "District",
+   "qid": "Q778561",
+   "namn": {
+    "fr": "Podunavlje",
+    "sv": "Podunavlje",
+    "de": "Okrug Podunavlje",
+    "en": "Podunavlje District",
+    "es": "Distrito de Podunavlje"
+   },
+   "koord": "Point(20.933333333 44.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Podunavlje_District.json"
+  },
+  {
+   "adm1": "SRB-279",
+   "iso": "RS-11",
+   "namnNE": "Branicevski",
+   "typ": "District",
+   "qid": "Q861539",
+   "namn": {
+    "de": "Okrug Braničevo",
+    "en": "Braničevo District",
+    "es": "Distrito de Braničevo",
+    "sv": "Branicevo",
+    "fr": "Braničevo"
+   },
+   "koord": "Point(21.183333333 44.616666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Braničevo_District.json"
+  },
+  {
+   "adm1": "SRB-839",
+   "iso": "RS-12",
+   "namnNE": "Šumadijski",
+   "typ": "District",
+   "qid": "Q544118",
+   "namn": {
+    "fr": "Šumadija",
+    "de": "Okrug Šumadija",
+    "en": "Šumadija District",
+    "es": "Distrito de Šumadija",
+    "sv": "Sumadija"
+   },
+   "koord": "Point(20.883333333 43.983333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Šumadija_District.json"
+  },
+  {
+   "adm1": "SRB-832",
+   "iso": "RS-13",
+   "namnNE": "Pomoravski",
+   "typ": "District",
+   "qid": "Q867816",
+   "namn": {
+    "fr": "Pomoravlje",
+    "de": "Okrug Pomoravlje",
+    "en": "Pomoravlje District",
+    "es": "Distrito de Pomoravlje",
+    "sv": "Pomoravlje"
+   },
+   "koord": "Point(21.25 43.966666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Pomoravlje_District.json"
+  },
+  {
+   "adm1": "SRB-125",
+   "iso": "RS-14",
+   "namnNE": "Borski",
+   "typ": "District",
+   "qid": "Q477586",
+   "namn": {
+    "fr": "Bor",
+    "en": "Bor District",
+    "de": "Okrug Bor",
+    "es": "Distrito de Bor",
+    "sv": "Bor distriktet"
+   },
+   "koord": "Point(22.1 44.083333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bor_District.json"
+  },
+  {
+   "adm1": "SRB-844",
+   "iso": "RS-15",
+   "namnNE": "Zajecarski",
+   "typ": "District",
+   "qid": "Q967339",
+   "namn": {
+    "fr": "Zaječar",
+    "sv": "Zajecar",
+    "de": "Okrug Zaječar",
+    "en": "Zaječar District",
+    "es": "Distrito de Zaječar"
+   },
+   "koord": "Point(22.3 43.916666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Zaječar_District.json"
+  },
+  {
+   "adm1": "SRB-1505",
+   "iso": "RS-16",
+   "namnNE": "Zlatiborski",
+   "typ": "District",
+   "qid": "Q478278",
+   "namn": {
+    "fr": "Zlatibor",
+    "de": "Okrug Zlatibor",
+    "en": "Zlatibor District",
+    "es": "Distrito de Zlatibor",
+    "sv": "Zlatibor"
+   },
+   "koord": "Point(19.85 43.85)",
+   "metod": "iso",
+   "underlag": "wikipedia__Zlatibor_District.json"
+  },
+  {
+   "adm1": "SRB-829",
+   "iso": "RS-17",
+   "namnNE": "Moravicki",
+   "typ": "District",
+   "qid": "Q915380",
+   "namn": {
+    "fr": "Moravica",
+    "sv": "Moravica",
+    "de": "Okrug Moravica",
+    "en": "Moravica District",
+    "es": "Distrito de Moravica"
+   },
+   "koord": "Point(20.35 43.883333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Moravica_District.json"
+  },
+  {
+   "adm1": "SRB-834",
+   "iso": "RS-18",
+   "namnNE": "Raški",
+   "typ": "District",
+   "qid": "Q1061082",
+   "namn": {
+    "sv": "Raska",
+    "de": "Okrug Raška",
+    "en": "Raška District",
+    "es": "Distrito de Raška",
+    "fr": "Raška"
+   },
+   "koord": "Point(20.666666666 43.733333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Raška_District.json"
+  },
+  {
+   "adm1": "SRB-833",
+   "iso": "RS-19",
+   "namnNE": "Pomoravski",
+   "typ": "District",
+   "qid": "Q1043446",
+   "namn": {
+    "de": "Okrug Rasina",
+    "en": "Rasina District",
+    "es": "Distrito de Rasina",
+    "fr": "Rasina",
+    "sv": "Rasina"
+   },
+   "koord": "Point(21.316666666 43.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Rasina_District.json"
+  },
+  {
+   "adm1": "SRB-830",
+   "iso": "RS-20",
+   "namnNE": "Nišavski",
+   "typ": "District",
+   "qid": "Q1061076",
+   "namn": {
+    "de": "Nišavski okrug",
+    "en": "Nišava District",
+    "es": "Distrito de Nišava",
+    "fr": "Nišava",
+    "sv": "Nisava"
+   },
+   "koord": "Point(21.9 43.3)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nišava_District.json"
+  },
+  {
+   "adm1": "SRB-835",
+   "iso": "RS-21",
+   "namnNE": "Toplicki",
+   "typ": "District",
+   "qid": "Q1048184",
+   "namn": {
+    "de": "Okrug Toplica",
+    "en": "Toplica District",
+    "es": "Distrito de Toplica",
+    "fr": "Toplica",
+    "sv": "Toplica distriktet"
+   },
+   "koord": "Point(21.6 43.233333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Toplica_District.json"
+  },
+  {
+   "adm1": "SRB-121",
+   "iso": "RS-22",
+   "namnNE": "Pirotski",
+   "typ": "District",
+   "qid": "Q580069",
+   "namn": {
+    "en": "Pirot District",
+    "fr": "Pirot",
+    "sv": "Pirot",
+    "de": "Okrug Pirot",
+    "es": "Distrito de Pirot"
+   },
+   "koord": "Point(22.6 43.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Pirot_District.json"
+  },
+  {
+   "adm1": "SRB-843",
+   "iso": "RS-23",
+   "namnNE": "Jablanicki",
+   "typ": "District",
+   "qid": "Q876541",
+   "namn": {
+    "fr": "Jablanica",
+    "sv": "Jablanica",
+    "en": "Jablanica District",
+    "de": "Okrug Jablanica",
+    "es": "Distrito de Jablanica"
+   },
+   "koord": "Point(21.95 43.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Jablanica_District.json"
+  },
+  {
+   "adm1": "SRB-841",
+   "iso": "RS-24",
+   "namnNE": "Pcinjski",
+   "typ": "District",
+   "qid": "Q1061099",
+   "namn": {
+    "de": "Okrug Pčinja",
+    "en": "Pčinja District",
+    "es": "Distrito de Pčinja",
+    "fr": "Pčinja",
+    "sv": "Pcinja"
+   },
+   "koord": "Point(21.9 42.55)",
+   "metod": "iso",
+   "underlag": "wikipedia__Pčinja_District.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q1452368",
+   "iso": "RS-25",
+   "namn": "Kosovo District"
+  },
+  {
+   "qid": "Q2510536",
+   "iso": "RS-26",
+   "namn": "Peć District"
+  },
+  {
+   "qid": "Q201085",
+   "iso": "RS-27",
+   "namn": "Prizren District (Serbia)"
+  },
+  {
+   "qid": "Q2017517",
+   "iso": "RS-28",
+   "namn": "Kosovska Mitrovica District"
+  },
+  {
+   "qid": "Q124725",
+   "iso": "RS-29",
+   "namn": "Kosovo-Pomoravlje District"
+  }
+ ],
+ "barNaturalEarth": []
+}

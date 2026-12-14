@@ -1,0 +1,910 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "US",
+ "qid": "Q30",
+ "namn": {
+  "sv": "USA",
+  "en": "United States",
+  "de": "Vereinigte Staaten",
+  "es": "Estados Unidos",
+  "fr": "États-Unis"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 56,
+ "antalNaturalEarth": 51,
+ "antalParade": 51,
+ "regioner": [
+  {
+   "adm1": "USA-3563",
+   "iso": "US-AK",
+   "namnNE": "Alaska",
+   "typ": "State",
+   "qid": "Q797",
+   "namn": {
+    "en": "Alaska",
+    "de": "Alaska",
+    "sv": "Alaska",
+    "es": "Alaska",
+    "fr": "Alaska"
+   },
+   "koord": "Point(-150.0 64.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Alaska.json"
+  },
+  {
+   "adm1": "USA-3541",
+   "iso": "US-AL",
+   "namnNE": "Alabama",
+   "typ": "State",
+   "qid": "Q173",
+   "namn": {
+    "en": "Alabama",
+    "de": "Alabama",
+    "fr": "Alabama",
+    "es": "Alabama",
+    "sv": "Alabama"
+   },
+   "koord": "Point(-86.7 32.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Alabama.json"
+  },
+  {
+   "adm1": "USA-3528",
+   "iso": "US-AR",
+   "namnNE": "Arkansas",
+   "typ": "State",
+   "qid": "Q1612",
+   "namn": {
+    "en": "Arkansas",
+    "de": "Arkansas",
+    "fr": "Arkansas",
+    "es": "Arkansas",
+    "sv": "Arkansas"
+   },
+   "koord": "Point(-92.2 34.8)",
+   "metod": "iso",
+   "underlag": "wikipedia__Arkansas.json"
+  },
+  {
+   "adm1": "USA-3520",
+   "iso": "US-AZ",
+   "namnNE": "Arizona",
+   "typ": "State",
+   "qid": "Q816",
+   "namn": {
+    "en": "Arizona"
+   },
+   "koord": "Point(-111.656944444 34.286666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Arizona.json"
+  },
+  {
+   "adm1": "USA-3521",
+   "iso": "US-CA",
+   "namnNE": "California",
+   "typ": "State",
+   "qid": "Q99",
+   "namn": {
+    "en": "California",
+    "fr": "Californie",
+    "sv": "Kalifornien",
+    "de": "Kalifornien",
+    "es": "California"
+   },
+   "koord": "Point(-120.0 37.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__California.json"
+  },
+  {
+   "adm1": "USA-3522",
+   "iso": "US-CO",
+   "namnNE": "Colorado",
+   "typ": "State",
+   "qid": "Q1261",
+   "namn": {
+    "en": "Colorado",
+    "fr": "Colorado",
+    "de": "Colorado",
+    "es": "Colorado",
+    "sv": "Colorado"
+   },
+   "koord": "Point(-105.5 39.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Colorado.json"
+  },
+  {
+   "adm1": "USA-3537",
+   "iso": "US-CT",
+   "namnNE": "Connecticut",
+   "typ": "State",
+   "qid": "Q779",
+   "namn": {
+    "en": "Connecticut",
+    "de": "Connecticut",
+    "fr": "Connecticut",
+    "sv": "Connecticut",
+    "es": "Connecticut"
+   },
+   "koord": "Point(-72.7 41.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Connecticut.json"
+  },
+  {
+   "adm1": "USA-3556",
+   "iso": "US-DC",
+   "namnNE": "District of Columbia",
+   "typ": "Federal District",
+   "qid": "Q3551781",
+   "namn": {
+    "de": "District of Columbia",
+    "en": "District of Columbia",
+    "es": "Distrito de Columbia",
+    "fr": "District de Columbia",
+    "sv": "District of Columbia"
+   },
+   "koord": "Point(-77.008611111 38.916944444)",
+   "metod": "iso",
+   "underlag": "wikipedia__District_of_Columbia.json"
+  },
+  {
+   "adm1": "USA-3555",
+   "iso": "US-DE",
+   "namnNE": "Delaware",
+   "typ": "State",
+   "qid": "Q1393",
+   "namn": {
+    "de": "Delaware",
+    "es": "Delaware",
+    "fr": "Delaware",
+    "sv": "Delaware",
+    "en": "Delaware"
+   },
+   "koord": "Point(-75.5 39.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Delaware.json"
+  },
+  {
+   "adm1": "USA-3542",
+   "iso": "US-FL",
+   "namnNE": "Florida",
+   "typ": "State",
+   "qid": "Q812",
+   "namn": {
+    "en": "Florida",
+    "sv": "Florida",
+    "de": "Florida",
+    "es": "Florida",
+    "fr": "Floride"
+   },
+   "koord": "Point(-81.631666666 28.133333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Florida.json"
+  },
+  {
+   "adm1": "USA-3543",
+   "iso": "US-GA",
+   "namnNE": "Georgia",
+   "typ": "State",
+   "qid": "Q1428",
+   "namn": {
+    "en": "Georgia",
+    "fr": "Géorgie",
+    "es": "Georgia",
+    "de": "Georgia",
+    "sv": "Georgia"
+   },
+   "koord": "Point(-83.5 33.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Georgia_(U_S__state).json"
+  },
+  {
+   "adm1": "USA-3517",
+   "iso": "US-HI",
+   "namnNE": "Hawaii",
+   "typ": "State",
+   "qid": "Q782",
+   "namn": {
+    "en": "Hawaii",
+    "sv": "Hawaii",
+    "de": "Hawaii",
+    "fr": "Hawaï",
+    "es": "Hawái"
+   },
+   "koord": "Point(-158.0 21.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hawaii.json"
+  },
+  {
+   "adm1": "USA-3529",
+   "iso": "US-IA",
+   "namnNE": "Iowa",
+   "typ": "State",
+   "qid": "Q1546",
+   "namn": {
+    "en": "Iowa",
+    "de": "Iowa",
+    "es": "Iowa",
+    "fr": "Iowa",
+    "sv": "Iowa"
+   },
+   "koord": "Point(-93.0 42.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Iowa.json"
+  },
+  {
+   "adm1": "USA-3518",
+   "iso": "US-ID",
+   "namnNE": "Idaho",
+   "typ": "State",
+   "qid": "Q1221",
+   "namn": {
+    "sv": "Idaho",
+    "de": "Idaho",
+    "en": "Idaho",
+    "fr": "Idaho",
+    "es": "Idaho"
+   },
+   "koord": "Point(-114.0 45.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Idaho.json"
+  },
+  {
+   "adm1": "USA-3546",
+   "iso": "US-IL",
+   "namnNE": "Illinois",
+   "typ": "State",
+   "qid": "Q1204",
+   "namn": {
+    "en": "Illinois",
+    "de": "Illinois",
+    "es": "Illinois",
+    "fr": "Illinois",
+    "sv": "Illinois"
+   },
+   "koord": "Point(-89.250277777 40.000277777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Illinois.json"
+  },
+  {
+   "adm1": "USA-3547",
+   "iso": "US-IN",
+   "namnNE": "Indiana",
+   "typ": "State",
+   "qid": "Q1415",
+   "namn": {
+    "es": "Indiana",
+    "fr": "Indiana",
+    "sv": "Indiana",
+    "en": "Indiana",
+    "de": "Indiana"
+   },
+   "koord": "Point(-86.216666666 39.933333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Indiana.json"
+  },
+  {
+   "adm1": "USA-3530",
+   "iso": "US-KS",
+   "namnNE": "Kansas",
+   "typ": "State",
+   "qid": "Q1558",
+   "namn": {
+    "en": "Kansas",
+    "fr": "Kansas",
+    "es": "Kansas",
+    "de": "Kansas",
+    "sv": "Kansas"
+   },
+   "koord": "Point(-98.0 38.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kansas.json"
+  },
+  {
+   "adm1": "USA-3548",
+   "iso": "US-KY",
+   "namnNE": "Kentucky",
+   "typ": "State",
+   "qid": "Q1603",
+   "namn": {
+    "en": "Kentucky",
+    "es": "Kentucky",
+    "de": "Kentucky",
+    "fr": "Kentucky",
+    "sv": "Kentucky"
+   },
+   "koord": "Point(-85.0 37.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kentucky.json"
+  },
+  {
+   "adm1": "USA-3535",
+   "iso": "US-LA",
+   "namnNE": "Louisiana",
+   "typ": "State",
+   "qid": "Q1588",
+   "namn": {
+    "en": "Louisiana",
+    "de": "Louisiana",
+    "sv": "Louisiana",
+    "fr": "Louisiane",
+    "es": "Luisiana"
+   },
+   "koord": "Point(-92.0 31.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Louisiana.json"
+  },
+  {
+   "adm1": "USA-3513",
+   "iso": "US-MA",
+   "namnNE": "Massachusetts",
+   "typ": "State",
+   "qid": "Q771",
+   "namn": {
+    "en": "Massachusetts",
+    "de": "Massachusetts",
+    "es": "Massachusetts",
+    "fr": "Massachusetts",
+    "sv": "Massachusetts"
+   },
+   "koord": "Point(-71.8 42.3)",
+   "metod": "iso",
+   "underlag": "wikipedia__Massachusetts.json"
+  },
+  {
+   "adm1": "USA-3557",
+   "iso": "US-MD",
+   "namnNE": "Maryland",
+   "typ": "State",
+   "qid": "Q1391",
+   "namn": {
+    "en": "Maryland",
+    "sv": "Maryland",
+    "es": "Maryland",
+    "fr": "Maryland",
+    "de": "Maryland"
+   },
+   "koord": "Point(-76.7 39.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Maryland.json"
+  },
+  {
+   "adm1": "USA-3561",
+   "iso": "US-ME",
+   "namnNE": "Maine",
+   "typ": "State",
+   "qid": "Q724",
+   "namn": {
+    "sv": "Maine",
+    "en": "Maine",
+    "de": "Maine",
+    "fr": "Maine",
+    "es": "Maine"
+   },
+   "koord": "Point(-69.0 45.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Maine.json"
+  },
+  {
+   "adm1": "USA-3562",
+   "iso": "US-MI",
+   "namnNE": "Michigan",
+   "typ": "State",
+   "qid": "Q1166",
+   "namn": {
+    "es": "Míchigan",
+    "fr": "Michigan",
+    "en": "Michigan",
+    "de": "Michigan",
+    "sv": "Michigan"
+   },
+   "koord": "Point(-85.58 44.34)",
+   "metod": "iso",
+   "underlag": "wikipedia__Michigan.json"
+  },
+  {
+   "adm1": "USA-3514",
+   "iso": "US-MN",
+   "namnNE": "Minnesota",
+   "typ": "State",
+   "qid": "Q1527",
+   "namn": {
+    "en": "Minnesota",
+    "de": "Minnesota",
+    "fr": "Minnesota",
+    "es": "Minnesota",
+    "sv": "Minnesota"
+   },
+   "koord": "Point(-94.0 46.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Minnesota.json"
+  },
+  {
+   "adm1": "USA-3531",
+   "iso": "US-MO",
+   "namnNE": "Missouri",
+   "typ": "State",
+   "qid": "Q1581",
+   "namn": {
+    "en": "Missouri",
+    "fr": "Missouri",
+    "de": "Missouri",
+    "sv": "Missouri",
+    "es": "Misuri"
+   },
+   "koord": "Point(-92.5 38.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Missouri.json"
+  },
+  {
+   "adm1": "USA-3544",
+   "iso": "US-MS",
+   "namnNE": "Mississippi",
+   "typ": "State",
+   "qid": "Q1494",
+   "namn": {
+    "en": "Mississippi",
+    "fr": "Mississippi",
+    "de": "Mississippi",
+    "sv": "Mississippi",
+    "es": "Misisipi"
+   },
+   "koord": "Point(-90.0 33.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Mississippi.json"
+  },
+  {
+   "adm1": "USA-3515",
+   "iso": "US-MT",
+   "namnNE": "Montana",
+   "typ": "State",
+   "qid": "Q1212",
+   "namn": {
+    "en": "Montana",
+    "de": "Montana",
+    "es": "Montana",
+    "fr": "Montana",
+    "sv": "Montana"
+   },
+   "koord": "Point(-110.0 47.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Montana.json"
+  },
+  {
+   "adm1": "USA-3549",
+   "iso": "US-NC",
+   "namnNE": "North Carolina",
+   "typ": "State",
+   "qid": "Q1454",
+   "namn": {
+    "sv": "North Carolina",
+    "en": "North Carolina",
+    "de": "North Carolina",
+    "es": "Carolina del Norte",
+    "fr": "Caroline du Nord"
+   },
+   "koord": "Point(-80.0 35.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_Carolina.json"
+  },
+  {
+   "adm1": "USA-3516",
+   "iso": "US-ND",
+   "namnNE": "North Dakota",
+   "typ": "State",
+   "qid": "Q1207",
+   "namn": {
+    "sv": "North Dakota",
+    "en": "North Dakota",
+    "de": "North Dakota",
+    "es": "Dakota del Norte",
+    "fr": "Dakota du Nord"
+   },
+   "koord": "Point(-100.5 47.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_Dakota.json"
+  },
+  {
+   "adm1": "USA-3532",
+   "iso": "US-NE",
+   "namnNE": "Nebraska",
+   "typ": "State",
+   "qid": "Q1553",
+   "namn": {
+    "en": "Nebraska",
+    "de": "Nebraska",
+    "es": "Nebraska",
+    "fr": "Nebraska",
+    "sv": "Nebraska"
+   },
+   "koord": "Point(-100.0 41.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nebraska.json"
+  },
+  {
+   "adm1": "USA-3538",
+   "iso": "US-NH",
+   "namnNE": "New Hampshire",
+   "typ": "State",
+   "qid": "Q759",
+   "namn": {
+    "es": "Nuevo Hampshire",
+    "de": "New Hampshire",
+    "en": "New Hampshire",
+    "fr": "New Hampshire",
+    "sv": "New Hampshire"
+   },
+   "koord": "Point(-71.5 44.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__New_Hampshire.json"
+  },
+  {
+   "adm1": "USA-3558",
+   "iso": "US-NJ",
+   "namnNE": "New Jersey",
+   "typ": "State",
+   "qid": "Q1408",
+   "namn": {
+    "en": "New Jersey",
+    "es": "Nueva Jersey",
+    "de": "New Jersey",
+    "fr": "New Jersey",
+    "sv": "New Jersey"
+   },
+   "koord": "Point(-74.5 40.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__New_Jersey.json"
+  },
+  {
+   "adm1": "USA-3524",
+   "iso": "US-NM",
+   "namnNE": "New Mexico",
+   "typ": "State",
+   "qid": "Q1522",
+   "namn": {
+    "sv": "New Mexico",
+    "en": "New Mexico",
+    "de": "Neumexiko",
+    "es": "Nuevo México",
+    "fr": "Nouveau-Mexique"
+   },
+   "koord": "Point(-106.0 34.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__New_Mexico.json"
+  },
+  {
+   "adm1": "USA-3523",
+   "iso": "US-NV",
+   "namnNE": "Nevada",
+   "typ": "State",
+   "qid": "Q1227",
+   "namn": {
+    "en": "Nevada",
+    "de": "Nevada",
+    "es": "Nevada",
+    "fr": "Nevada",
+    "sv": "Nevada"
+   },
+   "koord": "Point(-117.0 39.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nevada.json"
+  },
+  {
+   "adm1": "USA-3559",
+   "iso": "US-NY",
+   "namnNE": "New York",
+   "typ": "State",
+   "qid": "Q1384",
+   "namn": {
+    "en": "New York",
+    "fr": "New York",
+    "es": "Nueva York",
+    "sv": "New York",
+    "de": "New York"
+   },
+   "koord": "Point(-75.0 43.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__New_York_(state).json"
+  },
+  {
+   "adm1": "USA-3550",
+   "iso": "US-OH",
+   "namnNE": "Ohio",
+   "typ": "State",
+   "qid": "Q1397",
+   "namn": {
+    "en": "Ohio",
+    "de": "Ohio",
+    "fr": "Ohio",
+    "sv": "Ohio",
+    "es": "Ohio"
+   },
+   "koord": "Point(-82.5 40.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ohio.json"
+  },
+  {
+   "adm1": "USA-3533",
+   "iso": "US-OK",
+   "namnNE": "Oklahoma",
+   "typ": "State",
+   "qid": "Q1649",
+   "namn": {
+    "sv": "Oklahoma",
+    "en": "Oklahoma",
+    "de": "Oklahoma",
+    "es": "Oklahoma",
+    "fr": "Oklahoma"
+   },
+   "koord": "Point(-98.0 35.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Oklahoma.json"
+  },
+  {
+   "adm1": "USA-3525",
+   "iso": "US-OR",
+   "namnNE": "Oregon",
+   "typ": "State",
+   "qid": "Q824",
+   "namn": {
+    "en": "Oregon",
+    "de": "Oregon",
+    "fr": "Oregon",
+    "sv": "Oregon",
+    "es": "Oregón"
+   },
+   "koord": "Point(-120.575 43.935833333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Oregon.json"
+  },
+  {
+   "adm1": "USA-3560",
+   "iso": "US-PA",
+   "namnNE": "Pennsylvania",
+   "typ": "State",
+   "qid": "Q1400",
+   "namn": {
+    "en": "Pennsylvania",
+    "de": "Pennsylvania",
+    "fr": "Pennsylvanie",
+    "es": "Pensilvania",
+    "sv": "Pennsylvania"
+   },
+   "koord": "Point(-77.5 41.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Pennsylvania.json"
+  },
+  {
+   "adm1": "USA-3539",
+   "iso": "US-RI",
+   "namnNE": "Rhode Island",
+   "typ": "State",
+   "qid": "Q1387",
+   "namn": {
+    "en": "Rhode Island",
+    "de": "Rhode Island",
+    "fr": "Rhode Island",
+    "sv": "Rhode Island",
+    "es": "Rhode Island"
+   },
+   "koord": "Point(-71.5 41.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Rhode_Island.json"
+  },
+  {
+   "adm1": "USA-3545",
+   "iso": "US-SC",
+   "namnNE": "South Carolina",
+   "typ": "State",
+   "qid": "Q1456",
+   "namn": {
+    "en": "South Carolina",
+    "de": "South Carolina",
+    "fr": "Caroline du Sud",
+    "es": "Carolina del Sur",
+    "sv": "South Carolina"
+   },
+   "koord": "Point(-81.0 34.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__South_Carolina.json"
+  },
+  {
+   "adm1": "USA-3534",
+   "iso": "US-SD",
+   "namnNE": "South Dakota",
+   "typ": "State",
+   "qid": "Q1211",
+   "namn": {
+    "en": "South Dakota",
+    "de": "South Dakota",
+    "es": "Dakota del Sur",
+    "fr": "Dakota du Sud",
+    "sv": "South Dakota"
+   },
+   "koord": "Point(-100.0 44.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__South_Dakota.json"
+  },
+  {
+   "adm1": "USA-3551",
+   "iso": "US-TN",
+   "namnNE": "Tennessee",
+   "typ": "State",
+   "qid": "Q1509",
+   "namn": {
+    "en": "Tennessee",
+    "de": "Tennessee",
+    "sv": "Tennessee",
+    "fr": "Tennessee",
+    "es": "Tennessee"
+   },
+   "koord": "Point(-86.0 36.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tennessee.json"
+  },
+  {
+   "adm1": "USA-3536",
+   "iso": "US-TX",
+   "namnNE": "Texas",
+   "typ": "State",
+   "qid": "Q1439",
+   "namn": {
+    "en": "Texas",
+    "fr": "Texas",
+    "sv": "Texas",
+    "de": "Texas",
+    "es": "Texas"
+   },
+   "koord": "Point(-100.0 31.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Texas.json"
+  },
+  {
+   "adm1": "USA-3526",
+   "iso": "US-UT",
+   "namnNE": "Utah",
+   "typ": "State",
+   "qid": "Q829",
+   "namn": {
+    "sv": "Utah",
+    "en": "Utah",
+    "de": "Utah",
+    "es": "Utah",
+    "fr": "Utah"
+   },
+   "koord": "Point(-111.5 39.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Utah.json"
+  },
+  {
+   "adm1": "USA-3552",
+   "iso": "US-VA",
+   "namnNE": "Virginia",
+   "typ": "State",
+   "qid": "Q1370",
+   "namn": {
+    "en": "Virginia",
+    "sv": "Virginia",
+    "de": "Virginia",
+    "es": "Virginia",
+    "fr": "Virginie"
+   },
+   "koord": "Point(-79.0 37.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Virginia.json"
+  },
+  {
+   "adm1": "USA-3540",
+   "iso": "US-VT",
+   "namnNE": "Vermont",
+   "typ": "State",
+   "qid": "Q16551",
+   "namn": {
+    "sv": "Vermont",
+    "en": "Vermont",
+    "fr": "Vermont",
+    "de": "Vermont",
+    "es": "Vermont"
+   },
+   "koord": "Point(-72.7 44.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vermont.json"
+  },
+  {
+   "adm1": "USA-3519",
+   "iso": "US-WA",
+   "namnNE": "Washington",
+   "typ": "State",
+   "qid": "Q1223",
+   "namn": {
+    "es": "Washington",
+    "en": "Washington",
+    "sv": "Washington",
+    "fr": "Washington",
+    "de": "Washington"
+   },
+   "koord": "Point(-120.5 47.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Washington_(state).json"
+  },
+  {
+   "adm1": "USA-3553",
+   "iso": "US-WI",
+   "namnNE": "Wisconsin",
+   "typ": "State",
+   "qid": "Q1537",
+   "namn": {
+    "sv": "Wisconsin",
+    "en": "Wisconsin",
+    "de": "Wisconsin",
+    "fr": "Wisconsin",
+    "es": "Wisconsin"
+   },
+   "koord": "Point(-89.5 44.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Wisconsin.json"
+  },
+  {
+   "adm1": "USA-3554",
+   "iso": "US-WV",
+   "namnNE": "West Virginia",
+   "typ": "State",
+   "qid": "Q1371",
+   "namn": {
+    "en": "West Virginia",
+    "de": "West Virginia",
+    "sv": "West Virginia",
+    "es": "Virginia Occidental",
+    "fr": "Virginie-Occidentale"
+   },
+   "koord": "Point(-80.5 39.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__West_Virginia.json"
+  },
+  {
+   "adm1": "USA-3527",
+   "iso": "US-WY",
+   "namnNE": "Wyoming",
+   "typ": "State",
+   "qid": "Q1214",
+   "namn": {
+    "en": "Wyoming",
+    "fr": "Wyoming",
+    "de": "Wyoming",
+    "es": "Wyoming",
+    "sv": "Wyoming"
+   },
+   "koord": "Point(-107.5 43.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Wyoming.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q16641",
+   "iso": "US-AS",
+   "namn": "American Samoa"
+  },
+  {
+   "qid": "Q16635",
+   "iso": "US-GU",
+   "namn": "Guam"
+  },
+  {
+   "qid": "Q16644",
+   "iso": "US-MP",
+   "namn": "Northern Mariana Islands"
+  },
+  {
+   "qid": "Q1183",
+   "iso": "US-PR",
+   "namn": "Puerto Rico"
+  },
+  {
+   "qid": "Q11703",
+   "iso": "US-VI",
+   "namn": "United States Virgin Islands"
+  }
+ ],
+ "barNaturalEarth": []
+}

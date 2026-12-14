@@ -1,0 +1,133 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "NL",
+ "qid": "Q29999",
+ "namn": {
+  "sv": "Konungariket Nederländerna",
+  "en": "Kingdom of the Netherlands",
+  "de": "Königreich der Niederlande",
+  "es": "Reino de los Países Bajos",
+  "fr": "Royaume des Pays-Bas"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 4,
+ "antalNaturalEarth": 15,
+ "antalParade": 0,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q21203",
+   "iso": "NL-AW",
+   "namn": "Aruba"
+  },
+  {
+   "qid": "Q25279",
+   "iso": "NL-CW",
+   "namn": "Curaçao"
+  },
+  {
+   "qid": "Q26273",
+   "iso": "NL-SX",
+   "namn": "Sint Maarten"
+  },
+  {
+   "qid": "Q55",
+   "iso": null,
+   "namn": "Netherlands"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "NLD-897",
+   "iso": "NL-GR",
+   "namn": "Groningen",
+   "typ": "Province"
+  },
+  {
+   "adm1": "NLD-894",
+   "iso": "NL-DR",
+   "namn": "Drenthe",
+   "typ": "Province"
+  },
+  {
+   "adm1": "NLD-899",
+   "iso": "NL-OV",
+   "namn": "Overijssel",
+   "typ": "Province"
+  },
+  {
+   "adm1": "NLD-896",
+   "iso": "NL-GE",
+   "namn": "Gelderland",
+   "typ": "Province"
+  },
+  {
+   "adm1": "NLD-898",
+   "iso": "NL-LI",
+   "namn": "Limburg",
+   "typ": "Province"
+  },
+  {
+   "adm1": "NLD-903",
+   "iso": "NL-ZE",
+   "namn": "Zeeland",
+   "typ": "Province"
+  },
+  {
+   "adm1": "NLD-3483",
+   "iso": "NL-NB",
+   "namn": "Noord-Brabant",
+   "typ": "Province"
+  },
+  {
+   "adm1": "NLD-3485",
+   "iso": "NL-ZH",
+   "namn": "Zuid-Holland",
+   "typ": "Province"
+  },
+  {
+   "adm1": "NLD-3486",
+   "iso": "NL-NH",
+   "namn": "Noord-Holland",
+   "typ": "Province"
+  },
+  {
+   "adm1": "NLD-895",
+   "iso": "NL-FR",
+   "namn": "Friesland",
+   "typ": "Province"
+  },
+  {
+   "adm1": "NLD-5149",
+   "iso": "NL-BQ1",
+   "namn": "Bonaire",
+   "typ": "Special Municipality"
+  },
+  {
+   "adm1": "NLD-5148",
+   "iso": "NL-BQ3",
+   "namn": "St. Eustatius",
+   "typ": "Special Municipality"
+  },
+  {
+   "adm1": "NLD-5147",
+   "iso": "NL-BQ2",
+   "namn": "Saba",
+   "typ": "Special Municipality"
+  },
+  {
+   "adm1": "NLD-902",
+   "iso": "NL-FL",
+   "namn": "Flevoland",
+   "typ": "Province"
+  },
+  {
+   "adm1": "NLD-3484",
+   "iso": "NL-UT",
+   "namn": "Utrecht",
+   "typ": "Province"
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

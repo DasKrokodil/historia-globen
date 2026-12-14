@@ -1,0 +1,225 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "AL",
+ "qid": "Q222",
+ "namn": {
+  "sv": "Albanien",
+  "en": "Albania",
+  "de": "Albanien",
+  "es": "Albania",
+  "fr": "Albanie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 12,
+ "antalNaturalEarth": 12,
+ "antalParade": 12,
+ "regioner": [
+  {
+   "adm1": "ALB-1523",
+   "iso": "AL-01",
+   "namnNE": "Berat",
+   "typ": "County",
+   "qid": "Q189296",
+   "namn": {
+    "sv": "Beratprefekturen",
+    "fr": "Berat",
+    "de": "Qark Berat",
+    "en": "Berat County",
+    "es": "condado de Berat"
+   },
+   "koord": "Point(20.083333333 40.633333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Berat_County.json"
+  },
+  {
+   "adm1": "ALB-1494",
+   "iso": "AL-02",
+   "namnNE": "Durrës",
+   "typ": "County",
+   "qid": "Q192853",
+   "namn": {
+    "sv": "Durrës prefektur",
+    "de": "Qark Durrës",
+    "en": "Durrës County",
+    "es": "condado de Durrës",
+    "fr": "Durrës"
+   },
+   "koord": "Point(19.583333333 41.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Durrës_County.json"
+  },
+  {
+   "adm1": "ALB-1524",
+   "iso": "AL-03",
+   "namnNE": "Elbasan",
+   "typ": "County",
+   "qid": "Q193790",
+   "namn": {
+    "fr": "Elbasan",
+    "de": "Qark Elbasan",
+    "en": "Elbasan County",
+    "es": "condado de Elbasan",
+    "sv": "Elbasan prefektur"
+   },
+   "koord": "Point(20.166666666 41.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Elbasan_County.json"
+  },
+  {
+   "adm1": "ALB-1495",
+   "iso": "AL-04",
+   "namnNE": "Fier",
+   "typ": "County",
+   "qid": "Q231900",
+   "namn": {
+    "fr": "Fier",
+    "de": "Qark Fier",
+    "en": "Fier County",
+    "es": "Condado de Fier",
+    "sv": "Fier prefektur"
+   },
+   "koord": "Point(19.583333333 40.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Fier_County.json"
+  },
+  {
+   "adm1": "ALB-1525",
+   "iso": "AL-05",
+   "namnNE": "Gjirokastër",
+   "typ": "County",
+   "qid": "Q193454",
+   "namn": {
+    "sv": "Gjirokastër prefektur",
+    "fr": "Gjirokastër",
+    "de": "Qark Gjirokastra",
+    "en": "Gjirokastër County",
+    "es": "Condado de Gjirokastër"
+   },
+   "koord": "Point(20.166666666 40.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gjirokastër_County.json"
+  },
+  {
+   "adm1": "ALB-1521",
+   "iso": "AL-06",
+   "namnNE": "Korçë",
+   "typ": "County",
+   "qid": "Q193464",
+   "namn": {
+    "fr": "Korçë",
+    "de": "Qark Korça",
+    "en": "Korçë County",
+    "es": "Condado de Korçë",
+    "sv": "Korçë prefektur"
+   },
+   "koord": "Point(20.666666666 40.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Korçë_County.json"
+  },
+  {
+   "adm1": "ALB-1502",
+   "iso": "AL-07",
+   "namnNE": "Kukës",
+   "typ": "County",
+   "qid": "Q231896",
+   "namn": {
+    "fr": "Kukës",
+    "de": "Qark Kukës",
+    "en": "Kukës County",
+    "es": "Condado de Kukës",
+    "sv": "Kukës prefektur"
+   },
+   "koord": "Point(20.333333333 42.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kukës_County.json"
+  },
+  {
+   "adm1": "ALB-1528",
+   "iso": "AL-08",
+   "namnNE": "Lezhë",
+   "typ": "County",
+   "qid": "Q193436",
+   "namn": {
+    "fr": "Lezhë",
+    "de": "Qark Lezha",
+    "en": "Lezhë County",
+    "es": "Condado de Lezhë",
+    "sv": "Lezhë prefektur"
+   },
+   "koord": "Point(19.833333333 41.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Lezhë_County.json"
+  },
+  {
+   "adm1": "ALB-1526",
+   "iso": "AL-09",
+   "namnNE": "Dibër",
+   "typ": "County",
+   "qid": "Q192866",
+   "namn": {
+    "fr": "Dibër",
+    "de": "Qark Dibra",
+    "es": "condado de Dibër",
+    "sv": "Dibër prefektur",
+    "en": "Dibra County"
+   },
+   "koord": "Point(20.25 41.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Dibër_County.json"
+  },
+  {
+   "adm1": "ALB-1498",
+   "iso": "AL-10",
+   "namnNE": "Shkodër",
+   "typ": "County",
+   "qid": "Q193438",
+   "namn": {
+    "de": "Qark Shkodra",
+    "en": "Shkodër County",
+    "es": "Condado de Shkodër",
+    "sv": "Shkodër prefektur",
+    "fr": "Shkodër"
+   },
+   "koord": "Point(19.75 42.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Shkodër_County.json"
+  },
+  {
+   "adm1": "ALB-1529",
+   "iso": "AL-11",
+   "namnNE": "Tiranë",
+   "typ": "County",
+   "qid": "Q229892",
+   "namn": {
+    "de": "Qark Tirana",
+    "en": "Tirana County",
+    "es": "Condado de Tirana",
+    "fr": "préfecture de Tirana",
+    "sv": "Tiranë prefektur"
+   },
+   "koord": "Point(19.75 41.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tirana_County.json"
+  },
+  {
+   "adm1": "ALB-1504",
+   "iso": "AL-12",
+   "namnNE": "Vlorë",
+   "typ": "County",
+   "qid": "Q192849",
+   "namn": {
+    "fr": "Vlorë",
+    "de": "Qark Vlora",
+    "en": "Vlorë County",
+    "es": "Condado de Vlorë",
+    "sv": "Vlorë prefektur"
+   },
+   "koord": "Point(19.75 40.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vlorë_County.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

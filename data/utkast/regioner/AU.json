@@ -1,0 +1,235 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "AU",
+ "qid": "Q408",
+ "namn": {
+  "sv": "Australien",
+  "en": "Australia",
+  "de": "Australien",
+  "es": "Australia",
+  "fr": "Australie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "delvis",
+ "antalWikidata": 16,
+ "antalNaturalEarth": 12,
+ "antalParade": 10,
+ "regioner": [
+  {
+   "adm1": "AUS-2653",
+   "iso": "AU-ACT",
+   "namnNE": "Australian Capital Territory",
+   "typ": "Territory",
+   "qid": "Q3258",
+   "namn": {
+    "de": "Australian Capital Territory",
+    "en": "Australian Capital Territory",
+    "es": "Territorio de la Capital Australiana",
+    "fr": "Territoire de la capitale australienne",
+    "sv": "Australian Capital Territory"
+   },
+   "koord": "Point(148.980555555 -35.45)",
+   "metod": "iso",
+   "underlag": "wikipedia__Australian_Capital_Territory.json"
+  },
+  {
+   "adm1": "AUS-2654",
+   "iso": "AU-NSW",
+   "namnNE": "New South Wales",
+   "typ": "State",
+   "qid": "Q3224",
+   "namn": {
+    "en": "New South Wales",
+    "sv": "New South Wales",
+    "de": "New South Wales",
+    "es": "Nueva Gales del Sur",
+    "fr": "Nouvelle-Galles du Sud"
+   },
+   "koord": "Point(147.0 -32.0)",
+   "metod": "namn",
+   "underlag": "wikipedia__New_South_Wales.json"
+  },
+  {
+   "adm1": "AUS-2650",
+   "iso": "AU-NT",
+   "namnNE": "Northern Territory",
+   "typ": "Territory",
+   "qid": "Q3235",
+   "namn": {
+    "sv": "Northern Territory",
+    "de": "Nordterritorium",
+    "en": "Northern Territory",
+    "es": "Territorio del Norte",
+    "fr": "Territoire du Nord"
+   },
+   "koord": "Point(133.0 -20.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Northern_Territory.json"
+  },
+  {
+   "adm1": "AUS-2657",
+   "iso": "AU-QLD",
+   "namnNE": "Queensland",
+   "typ": "State",
+   "qid": "Q36074",
+   "namn": {
+    "en": "Queensland",
+    "sv": "Queensland",
+    "de": "Queensland",
+    "fr": "Queensland",
+    "es": "Queensland"
+   },
+   "koord": "Point(143.0 -20.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Queensland.json"
+  },
+  {
+   "adm1": "AUS-2655",
+   "iso": "AU-SA",
+   "namnNE": "South Australia",
+   "typ": "State",
+   "qid": "Q35715",
+   "namn": {
+    "en": "South Australia",
+    "fr": "Australie-Méridionale",
+    "sv": "South Australia",
+    "de": "Süd-Australien",
+    "es": "Australia Meridional"
+   },
+   "koord": "Point(135.0 -30.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__South_Australia.json"
+  },
+  {
+   "adm1": "AUS-2660",
+   "iso": "AU-TAS",
+   "namnNE": "Tasmania",
+   "typ": "State",
+   "qid": "Q34366",
+   "namn": {
+    "fr": "Tasmanie",
+    "sv": "Tasmanien",
+    "de": "Tasmanien",
+    "en": "Tasmania",
+    "es": "Tasmania"
+   },
+   "koord": "Point(147.0 -42.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tasmania.json"
+  },
+  {
+   "adm1": "AUS-2656",
+   "iso": "AU-VIC",
+   "namnNE": "Victoria",
+   "typ": "State",
+   "qid": "Q36687",
+   "namn": {
+    "en": "Victoria",
+    "de": "Victoria",
+    "es": "Victoria",
+    "sv": "Victoria",
+    "fr": "Victoria"
+   },
+   "koord": "Point(144.281111111 -36.854166666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Victoria_(state).json"
+  },
+  {
+   "adm1": "AUS-2651",
+   "iso": "AU-WA",
+   "namnNE": "Western Australia",
+   "typ": "State",
+   "qid": "Q3206",
+   "namn": {
+    "en": "Western Australia",
+    "de": "Westaustralien",
+    "es": "Australia Occidental",
+    "fr": "Australie-Occidentale",
+    "sv": "Western Australia"
+   },
+   "koord": "Point(121.0 -26.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Western_Australia.json"
+  },
+  {
+   "adm1": "ATC+00?",
+   "iso": "AU-X04~",
+   "namnNE": "Ashmore and Cartier Islands",
+   "typ": null,
+   "qid": "Q133888",
+   "namn": {
+    "de": "Ashmore- und Cartierinseln",
+    "en": "Ashmore and Cartier Islands",
+    "es": "Islas Ashmore y Cartier",
+    "fr": "Îles Ashmore-et-Cartier",
+    "sv": "Ashmore- och Cartieröarna"
+   },
+   "koord": "Point(123.041666666 -12.258333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Ashmore_and_Cartier_Islands.json"
+  },
+  {
+   "adm1": "AUS-1932",
+   "iso": "AU-X02~",
+   "namnNE": "Jervis Bay Territory",
+   "typ": "Territory",
+   "qid": "Q15577",
+   "namn": {
+    "de": "Jervis Bay Territory",
+    "en": "Jervis Bay Territory",
+    "es": "Territorio de Jervis Bay",
+    "fr": "Territoire de la baie de Jervis",
+    "sv": "Jervis Bay Territory"
+   },
+   "koord": "Point(150.6905 -35.1512)",
+   "metod": "namn",
+   "underlag": "wikipedia__Jervis_Bay_Territory.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q131198",
+   "iso": null,
+   "namn": "Heard Island and McDonald Islands"
+  },
+  {
+   "qid": "Q172216",
+   "iso": null,
+   "namn": "Coral Sea Islands"
+  },
+  {
+   "qid": "Q178994",
+   "iso": null,
+   "namn": "Australian Antarctic Territory"
+  },
+  {
+   "qid": "Q31057",
+   "iso": null,
+   "namn": "Norfolk Island"
+  },
+  {
+   "qid": "Q31063",
+   "iso": null,
+   "namn": "Christmas Island"
+  },
+  {
+   "qid": "Q36004",
+   "iso": null,
+   "namn": "Cocos (Keeling) Islands"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "AUS+00?",
+   "iso": "AU-X03~",
+   "namn": "Macquarie Island",
+   "typ": null
+  },
+  {
+   "adm1": "AUS-2659",
+   "iso": "AU-NSW",
+   "namn": "Lord Howe Island",
+   "typ": "Territory"
+  }
+ ]
+}

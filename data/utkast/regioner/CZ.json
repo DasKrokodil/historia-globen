@@ -1,0 +1,259 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "CZ",
+ "qid": "Q213",
+ "namn": {
+  "sv": "Tjeckien",
+  "en": "Czech Republic",
+  "de": "Tschechien",
+  "es": "República Checa",
+  "fr": "Tchéquie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 14,
+ "antalNaturalEarth": 14,
+ "antalParade": 14,
+ "regioner": [
+  {
+   "adm1": "CZE-1595",
+   "iso": "CZ-PR",
+   "namnNE": "Prague",
+   "typ": "Region",
+   "qid": "Q1085",
+   "namn": {
+    "es": "Praga",
+    "fr": "Prague",
+    "de": "Prag",
+    "en": "Prague",
+    "sv": "Prag"
+   },
+   "koord": "Point(14.421388888 50.0875)",
+   "metod": "namn",
+   "underlag": "wikipedia__Prague.json"
+  },
+  {
+   "adm1": "CZE-1596",
+   "iso": "CZ-ST",
+   "namnNE": "Středočeský",
+   "typ": "Region",
+   "qid": "Q188399",
+   "namn": {
+    "de": "Středočeský kraj",
+    "en": "Central Bohemian Region",
+    "es": "Bohemia Central",
+    "fr": "Bohême-Centrale",
+    "sv": "Mellersta Böhmen"
+   },
+   "koord": "Point(14.5 49.966666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__Central_Bohemian_Region.json"
+  },
+  {
+   "adm1": "CZE-1593",
+   "iso": "CZ-JC",
+   "namnNE": "Jihočeský",
+   "typ": "Region",
+   "qid": "Q188373",
+   "namn": {
+    "de": "Jihočeský kraj",
+    "en": "South Bohemian Region",
+    "es": "Región de Bohemia Meridional",
+    "fr": "Bohême-du-Sud",
+    "sv": "Södra Böhmen"
+   },
+   "koord": "Point(14.666666666 49.083333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__South_Bohemian_Region.json"
+  },
+  {
+   "adm1": "CZE-10369",
+   "iso": "CZ-PL",
+   "namnNE": "Plzeňský",
+   "typ": "Region",
+   "qid": "Q46070",
+   "namn": {
+    "sv": "Plzeň",
+    "de": "Region Pilsen",
+    "en": "Plzeň Region",
+    "es": "Región de Pilsen",
+    "fr": "région de Pilsen"
+   },
+   "koord": "Point(13.2 49.7)",
+   "metod": "namn",
+   "underlag": "wikipedia__Plzeň_Region.json"
+  },
+  {
+   "adm1": "CZE-1590",
+   "iso": "CZ-KA",
+   "namnNE": "Karlovarský",
+   "typ": "Region",
+   "qid": "Q191091",
+   "namn": {
+    "sv": "Karlovy Vary",
+    "fr": "Karlovy Vary",
+    "de": "Karlovarský kraj",
+    "en": "Karlovy Vary Region",
+    "es": "Región de Karlovy Vary"
+   },
+   "koord": "Point(12.7 50.2)",
+   "metod": "namn",
+   "underlag": "wikipedia__Karlovy_Vary_Region.json"
+  },
+  {
+   "adm1": "CZE-10368",
+   "iso": "CZ-US",
+   "namnNE": "Ústecký",
+   "typ": "Region",
+   "qid": "Q192702",
+   "namn": {
+    "sv": "Ústí nad Labem",
+    "de": "Ústecký kraj",
+    "en": "Ústí nad Labem Region",
+    "es": "Región de Ústí nad Labem",
+    "fr": "région d'Ústí nad Labem"
+   },
+   "koord": "Point(13.85 50.5)",
+   "metod": "namn",
+   "underlag": "wikipedia__Ústí_nad_Labem_Region.json"
+  },
+  {
+   "adm1": "CZE-1597",
+   "iso": "CZ-LI",
+   "namnNE": "Liberecký",
+   "typ": "Region",
+   "qid": "Q193266",
+   "namn": {
+    "sv": "Liberec",
+    "de": "Liberecký kraj",
+    "en": "Liberec Region",
+    "es": "Región de Liberec",
+    "fr": "région de Liberec"
+   },
+   "koord": "Point(15.0 50.7)",
+   "metod": "namn",
+   "underlag": "wikipedia__Liberec_Region.json"
+  },
+  {
+   "adm1": "CZE-1598",
+   "iso": "CZ-KR",
+   "namnNE": "Královéhradecký",
+   "typ": "Region",
+   "qid": "Q193295",
+   "namn": {
+    "sv": "Hradec Králové",
+    "de": "Královéhradecký kraj",
+    "en": "Hradec Králové Region",
+    "es": "Región de Hradec Králové",
+    "fr": "région de Hradec Králové"
+   },
+   "koord": "Point(15.8 50.4)",
+   "metod": "namn",
+   "underlag": "wikipedia__Hradec_Králové_Region.json"
+  },
+  {
+   "adm1": "CZE-10373",
+   "iso": "CZ-PA",
+   "namnNE": "Pardubický",
+   "typ": "Region",
+   "qid": "Q193317",
+   "namn": {
+    "fr": "Pardubice",
+    "de": "Pardubický kraj",
+    "en": "Pardubice Region",
+    "es": "Región de Pardubice",
+    "sv": "Pardubice"
+   },
+   "koord": "Point(16.2 49.9)",
+   "metod": "namn",
+   "underlag": "wikipedia__Pardubice_Region.json"
+  },
+  {
+   "adm1": "CZE-1594",
+   "iso": "CZ-VY",
+   "namnNE": "Vysočina",
+   "typ": "Region",
+   "qid": "Q190930",
+   "namn": {
+    "de": "Kraj Vysočina",
+    "en": "Vysočina Region",
+    "es": "Región de Vysočina",
+    "fr": "Vysočina",
+    "sv": "Vysočina"
+   },
+   "koord": "Point(15.7 49.4)",
+   "metod": "namn",
+   "underlag": "wikipedia__Vysočina_Region.json"
+  },
+  {
+   "adm1": "CZE-10370",
+   "iso": "CZ-JM",
+   "namnNE": "Jihomoravský",
+   "typ": "Region",
+   "qid": "Q192697",
+   "namn": {
+    "de": "Jihomoravský kraj",
+    "en": "South Moravian Region",
+    "es": "Región de Moravia Meridional",
+    "fr": "Moravie-du-Sud",
+    "sv": "Södra Mähren"
+   },
+   "koord": "Point(16.6 49.1)",
+   "metod": "namn",
+   "underlag": "wikipedia__South_Moravian_Region.json"
+  },
+  {
+   "adm1": "CZE-10372",
+   "iso": "CZ-OL",
+   "namnNE": "Olomoucký",
+   "typ": "Region",
+   "qid": "Q193307",
+   "namn": {
+    "fr": "Olomouc",
+    "sv": "Olomouc",
+    "de": "Olomoucký kraj",
+    "en": "Olomouc Region",
+    "es": "Región de Olomouc"
+   },
+   "koord": "Point(17.1 49.716666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__Olomouc_Region.json"
+  },
+  {
+   "adm1": "CZE-10371",
+   "iso": "CZ-ZL",
+   "namnNE": "Zlínský",
+   "typ": "Region",
+   "qid": "Q192536",
+   "namn": {
+    "sv": "Zlín",
+    "fr": "Zlín",
+    "de": "Zlínský kraj",
+    "en": "Zlín Region",
+    "es": "Región de Zlín"
+   },
+   "koord": "Point(17.7 49.2)",
+   "metod": "namn",
+   "underlag": "wikipedia__Zlín_Region.json"
+  },
+  {
+   "adm1": "CZE-1612",
+   "iso": "CZ-MO",
+   "namnNE": "Moravskoslezský",
+   "typ": "Region",
+   "qid": "Q190550",
+   "namn": {
+    "en": "Moravian-Silesian Region",
+    "de": "Moravskoslezský kraj",
+    "es": "Región de Moravia-Silesia",
+    "fr": "Moravie-Silésie",
+    "sv": "Mähren-Schlesien"
+   },
+   "koord": "Point(18.0 49.8)",
+   "metod": "namn",
+   "underlag": "wikipedia__Moravian-Silesian_Region.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

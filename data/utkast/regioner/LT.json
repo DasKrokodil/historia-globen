@@ -1,0 +1,378 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "LT",
+ "qid": "Q37",
+ "namn": {
+  "sv": "Litauen",
+  "en": "Lithuania",
+  "de": "Litauen",
+  "es": "Lituania",
+  "fr": "Lituanie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 59,
+ "antalNaturalEarth": 10,
+ "antalParade": 0,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q1023041",
+   "iso": "LT-01",
+   "namn": "Akmenė District Municipality"
+  },
+  {
+   "qid": "Q3685407",
+   "iso": "LT-02",
+   "namn": "Alytus City Municipality"
+  },
+  {
+   "qid": "Q769940",
+   "iso": "LT-03",
+   "namn": "Alytus District Municipality"
+  },
+  {
+   "qid": "Q2089772",
+   "iso": "LT-04",
+   "namn": "Anykščiai District Municipality"
+  },
+  {
+   "qid": "Q2015893",
+   "iso": "LT-05",
+   "namn": "Birštonas Municipality"
+  },
+  {
+   "qid": "Q763504",
+   "iso": "LT-06",
+   "namn": "Biržai District Municipality"
+  },
+  {
+   "qid": "Q669649",
+   "iso": "LT-07",
+   "namn": "Druskininkai municipality"
+  },
+  {
+   "qid": "Q2089777",
+   "iso": "LT-08",
+   "namn": "Elektrėnai Municipality"
+  },
+  {
+   "qid": "Q2069330",
+   "iso": "LT-09",
+   "namn": "Ignalina District Municipality"
+  },
+  {
+   "qid": "Q1351768",
+   "iso": "LT-10",
+   "namn": "Jonava District Municipality"
+  },
+  {
+   "qid": "Q610133",
+   "iso": "LT-11",
+   "namn": "Joniškis District Municipality"
+  },
+  {
+   "qid": "Q2089815",
+   "iso": "LT-12",
+   "namn": "Jurbarkas District Municipality"
+  },
+  {
+   "qid": "Q2069320",
+   "iso": "LT-13",
+   "namn": "Kaišiadorys District Municipality"
+  },
+  {
+   "qid": "Q1461987",
+   "iso": "LT-14",
+   "namn": "Kalvarija Municipality"
+  },
+  {
+   "qid": "Q928938",
+   "iso": "LT-15",
+   "namn": "Kaunas City Municipality"
+  },
+  {
+   "qid": "Q1351722",
+   "iso": "LT-16",
+   "namn": "Kaunas District Municipality"
+  },
+  {
+   "qid": "Q1461972",
+   "iso": "LT-17",
+   "namn": "Kazlų Rūda Municipality"
+  },
+  {
+   "qid": "Q46786",
+   "iso": "LT-18",
+   "namn": "Kėdainiai District Municipality"
+  },
+  {
+   "qid": "Q1387044",
+   "iso": "LT-19",
+   "namn": "Kelmė District Municipality"
+  },
+  {
+   "qid": "Q16456513",
+   "iso": "LT-20",
+   "namn": "Klaipeda City Municipality"
+  },
+  {
+   "qid": "Q141132",
+   "iso": "LT-21",
+   "namn": "Klaipėda District Municipality"
+  },
+  {
+   "qid": "Q156560",
+   "iso": "LT-22",
+   "namn": "Kretinga Municipality"
+  },
+  {
+   "qid": "Q2089791",
+   "iso": "LT-23",
+   "namn": "Kupiškis District Municipality"
+  },
+  {
+   "qid": "Q2069342",
+   "iso": "LT-24",
+   "namn": "Lazdijai District Municipality"
+  },
+  {
+   "qid": "Q1931377",
+   "iso": "LT-25",
+   "namn": "Marijampolė Municipality"
+  },
+  {
+   "qid": "Q313132",
+   "iso": "LT-26",
+   "namn": "Mažeikiai District Municipality"
+  },
+  {
+   "qid": "Q2089785",
+   "iso": "LT-27",
+   "namn": "Molėtai District Municipality"
+  },
+  {
+   "qid": "Q2283574",
+   "iso": "LT-29",
+   "namn": "Pagėgiai Municipality"
+  },
+  {
+   "qid": "Q1657116",
+   "iso": "LT-30",
+   "namn": "Pakruojis District Municipality"
+  },
+  {
+   "qid": "Q3685410",
+   "iso": "LT-31",
+   "namn": "Palanga City Municipality"
+  },
+  {
+   "qid": "Q3685412",
+   "iso": "LT-32",
+   "namn": "Panevėžys City Municipality"
+  },
+  {
+   "qid": "Q1351758",
+   "iso": "LT-33",
+   "namn": "Panevėžys District Municipality"
+  },
+  {
+   "qid": "Q1461920",
+   "iso": "LT-34",
+   "namn": "Pasvalys District Municipality"
+  },
+  {
+   "qid": "Q404943",
+   "iso": "LT-35",
+   "namn": "Plungė District Municipality"
+  },
+  {
+   "qid": "Q47090",
+   "iso": "LT-36",
+   "namn": "Prienai District Municipality"
+  },
+  {
+   "qid": "Q1755961",
+   "iso": "LT-37",
+   "namn": "Radviliškis District Municipality"
+  },
+  {
+   "qid": "Q2069355",
+   "iso": "LT-38",
+   "namn": "Raseiniai District Municipality"
+  },
+  {
+   "qid": "Q712011",
+   "iso": "LT-39",
+   "namn": "Rietavas Municipality"
+  },
+  {
+   "qid": "Q766969",
+   "iso": "LT-40",
+   "namn": "Rokiškis District Municipality"
+  },
+  {
+   "qid": "Q2021307",
+   "iso": "LT-41",
+   "namn": "Šakiai District Municipality"
+  },
+  {
+   "qid": "Q1799182",
+   "iso": "LT-42",
+   "namn": "Šalčininkai District Municipality"
+  },
+  {
+   "qid": "Q4993831",
+   "iso": "LT-43",
+   "namn": "Šiauliai City Municipality"
+  },
+  {
+   "qid": "Q1417346",
+   "iso": "LT-44",
+   "namn": "Šiauliai District Municipality"
+  },
+  {
+   "qid": "Q677400",
+   "iso": "LT-45",
+   "namn": "Šilalė District Municipality"
+  },
+  {
+   "qid": "Q282098",
+   "iso": "LT-46",
+   "namn": "Šilutė District Municipality"
+  },
+  {
+   "qid": "Q58882",
+   "iso": "LT-47",
+   "namn": "Širvintos District Municipality"
+  },
+  {
+   "qid": "Q219115",
+   "iso": "LT-48",
+   "namn": "Skuodas District Municipality"
+  },
+  {
+   "qid": "Q1813849",
+   "iso": "LT-49",
+   "namn": "Švenčionys District Municipality"
+  },
+  {
+   "qid": "Q2071640",
+   "iso": "LT-50",
+   "namn": "Tauragė District Municipality"
+  },
+  {
+   "qid": "Q588916",
+   "iso": "LT-51",
+   "namn": "Telšiai District Municipality"
+  },
+  {
+   "qid": "Q1987743",
+   "iso": "LT-52",
+   "namn": "Trakai District Municipality"
+  },
+  {
+   "qid": "Q68929",
+   "iso": "LT-53",
+   "namn": "Ukmergė District Municipality"
+  },
+  {
+   "qid": "Q2089798",
+   "iso": "LT-54",
+   "namn": "Utena District Municipality"
+  },
+  {
+   "qid": "Q1351747",
+   "iso": "LT-55",
+   "namn": "Varėna District Municipality"
+  },
+  {
+   "qid": "Q2021318",
+   "iso": "LT-56",
+   "namn": "Vilkaviškis District Municipality"
+  },
+  {
+   "qid": "Q923117",
+   "iso": "LT-57",
+   "namn": "Vilnius City Municipality"
+  },
+  {
+   "qid": "Q118903",
+   "iso": "LT-58",
+   "namn": "Vilnius District Municipality"
+  },
+  {
+   "qid": "Q2558824",
+   "iso": "LT-59",
+   "namn": "Visaginas Municipality"
+  },
+  {
+   "qid": "Q664415",
+   "iso": "LT-60",
+   "namn": "Zarasai District Municipality"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "LTU-1074",
+   "iso": "LT-UT",
+   "namn": "Utenos",
+   "typ": "County"
+  },
+  {
+   "adm1": "LTU-1075",
+   "iso": "LT-VL",
+   "namn": "Vilniaus",
+   "typ": "County"
+  },
+  {
+   "adm1": "LTU-1067",
+   "iso": "LT-AL",
+   "namn": "Alytaus",
+   "typ": "County"
+  },
+  {
+   "adm1": "LTU-1071",
+   "iso": "LT-PN",
+   "namn": "Panevezio",
+   "typ": "County"
+  },
+  {
+   "adm1": "LTU-936",
+   "iso": "LT-TE",
+   "namn": "Telšiai",
+   "typ": "County"
+  },
+  {
+   "adm1": "LTU-935",
+   "iso": "LT-KL",
+   "namn": "Klaipedos",
+   "typ": "County"
+  },
+  {
+   "adm1": "LTU-1072",
+   "iso": "LT-SA",
+   "namn": "Šiauliai",
+   "typ": "County"
+  },
+  {
+   "adm1": "LTU-1070",
+   "iso": "LT-MR",
+   "namn": "Marijampoles",
+   "typ": "County"
+  },
+  {
+   "adm1": "LTU-1073",
+   "iso": "LT-TA",
+   "namn": "Taurages",
+   "typ": "County"
+  },
+  {
+   "adm1": "LTU-1069",
+   "iso": "LT-KU",
+   "namn": "Kauno",
+   "typ": "County"
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

@@ -1,0 +1,378 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "SE",
+ "qid": "Q34",
+ "namn": {
+  "sv": "Sverige",
+  "en": "Sweden",
+  "de": "Schweden",
+  "es": "Suecia",
+  "fr": "Suède"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 21,
+ "antalNaturalEarth": 21,
+ "antalParade": 21,
+ "regioner": [
+  {
+   "adm1": "SWE-194",
+   "iso": "SE-AB",
+   "namnNE": "Stockholm",
+   "typ": "County",
+   "qid": "Q104231",
+   "namn": {
+    "de": "Stockholms län",
+    "en": "Stockholm County",
+    "es": "provincia de Estocolmo",
+    "fr": "comté de Stockholm",
+    "sv": "Stockholms län"
+   },
+   "koord": "Point(18.166666666 59.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Stockholm_County.json"
+  },
+  {
+   "adm1": "SWE-192",
+   "iso": "SE-AC",
+   "namnNE": "Västerbotten",
+   "typ": "County",
+   "qid": "Q104877",
+   "namn": {
+    "de": "Västerbottens län",
+    "en": "Västerbotten County",
+    "es": "Provincia de Vestrobotnia",
+    "fr": "Västerbotten",
+    "sv": "Västerbottens län"
+   },
+   "koord": "Point(18.314209 64.344665)",
+   "metod": "iso",
+   "underlag": "wikipedia__Västerbotten_County.json"
+  },
+  {
+   "adm1": "SWE-190",
+   "iso": "SE-BD",
+   "namnNE": "Norrbotten",
+   "typ": "County",
+   "qid": "Q103686",
+   "namn": {
+    "de": "Norrbottens län",
+    "en": "Norrbotten County",
+    "es": "Provincia de Norrbotten",
+    "fr": "Norrbotten",
+    "sv": "Norrbottens län"
+   },
+   "koord": "Point(20.0 67.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Norrbotten_County.json"
+  },
+  {
+   "adm1": "SWE-195",
+   "iso": "SE-C",
+   "namnNE": "Uppsala",
+   "typ": "County",
+   "qid": "Q104926",
+   "namn": {
+    "de": "Uppsala län",
+    "en": "Uppsala County",
+    "es": "Provincia de Upsala",
+    "fr": "Uppsala",
+    "sv": "Uppsala län"
+   },
+   "koord": "Point(17.65 59.858333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Uppsala_County.json"
+  },
+  {
+   "adm1": "SWE-185",
+   "iso": "SE-D",
+   "namnNE": "Södermanland",
+   "typ": "County",
+   "qid": "Q106915",
+   "namn": {
+    "sv": "Södermanlands län",
+    "en": "Södermanland County",
+    "de": "Södermanlands län",
+    "es": "Provincia de Sudermania",
+    "fr": "Södermanland"
+   },
+   "koord": "Point(16.869507 58.771048)",
+   "metod": "iso",
+   "underlag": "wikipedia__Södermanland_County.json"
+  },
+  {
+   "adm1": "SWE-184",
+   "iso": "SE-E",
+   "namnNE": "Östergötland",
+   "typ": "County",
+   "qid": "Q104940",
+   "namn": {
+    "de": "Östergötlands län",
+    "en": "Östergötland County",
+    "es": "Provincia de Östergötland",
+    "fr": "Östergötland",
+    "sv": "Östergötlands län"
+   },
+   "koord": "Point(15.613611111 58.410555555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Östergötland_County.json"
+  },
+  {
+   "adm1": "SWE-179",
+   "iso": "SE-F",
+   "namnNE": "Jönköping",
+   "typ": "County",
+   "qid": "Q103672",
+   "namn": {
+    "sv": "Jönköpings län",
+    "de": "Jönköpings län",
+    "en": "Jönköping County",
+    "es": "Provincia de Jönköping",
+    "fr": "Jönköping"
+   },
+   "koord": "Point(14.2 57.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Jönköping_County.json"
+  },
+  {
+   "adm1": "SWE-182",
+   "iso": "SE-G",
+   "namnNE": "Kronoberg",
+   "typ": "County",
+   "qid": "Q104746",
+   "namn": {
+    "de": "Kronobergs län",
+    "en": "Kronoberg County",
+    "es": "Provincia de Kronoberg",
+    "fr": "Kronoberg",
+    "sv": "Kronobergs län"
+   },
+   "koord": "Point(14.44 56.79)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kronoberg_County.json"
+  },
+  {
+   "adm1": "SWE-180",
+   "iso": "SE-H",
+   "namnNE": "Kalmar",
+   "typ": "County",
+   "qid": "Q103707",
+   "namn": {
+    "sv": "Kalmar län",
+    "de": "Kalmar län",
+    "en": "Kalmar County",
+    "es": "Provincia de Kalmar",
+    "fr": "Kalmar"
+   },
+   "koord": "Point(15.9 56.733333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kalmar_County.json"
+  },
+  {
+   "adm1": "SWE-193",
+   "iso": "SE-I",
+   "namnNE": "Gotland",
+   "typ": "County",
+   "qid": "Q103738",
+   "namn": {
+    "de": "Gotlands län",
+    "en": "Gotland County",
+    "es": "Provincia de Gotland",
+    "sv": "Gotlands län",
+    "fr": "Gotland"
+   },
+   "koord": "Point(18.5 57.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gotland_County.json"
+  },
+  {
+   "adm1": "SWE-262",
+   "iso": "SE-K",
+   "namnNE": "Blekinge",
+   "typ": "County",
+   "qid": "Q102377",
+   "namn": {
+    "sv": "Blekinge län",
+    "de": "Blekinge län",
+    "en": "Blekinge County",
+    "es": "Provincia de Blekinge",
+    "fr": "Blekinge"
+   },
+   "koord": "Point(15.116666666 56.283333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Blekinge_County.json"
+  },
+  {
+   "adm1": "SWE-3429",
+   "iso": "SE-M",
+   "namnNE": "Skåne",
+   "typ": "County",
+   "qid": "Q103659",
+   "namn": {
+    "sv": "Skåne län",
+    "de": "Skåne län",
+    "en": "Skåne County",
+    "es": "Provincia de Escania",
+    "fr": "comté de Scanie"
+   },
+   "koord": "Point(13.441771944 55.995308888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Skåne_County.json"
+  },
+  {
+   "adm1": "SWE-187",
+   "iso": "SE-N",
+   "namnNE": "Halland",
+   "typ": "County",
+   "qid": "Q103691",
+   "namn": {
+    "de": "Hallands län",
+    "en": "Halland County",
+    "es": "Provincia de Halland",
+    "fr": "comté de Halland",
+    "sv": "Hallands län"
+   },
+   "koord": "Point(13.0 56.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Halland_County.json"
+  },
+  {
+   "adm1": "SWE-3428",
+   "iso": "SE-O",
+   "namnNE": "Västra Götaland",
+   "typ": "County",
+   "qid": "Q103093",
+   "namn": {
+    "sv": "Västra Götalands län",
+    "de": "Västra Götalands län",
+    "en": "Västra Götaland County",
+    "es": "Provincia de Gotia Occidental",
+    "fr": "comté de Västra Götaland"
+   },
+   "koord": "Point(11.733398 58.217025)",
+   "metod": "iso",
+   "underlag": "wikipedia__Västra_Götaland_County.json"
+  },
+  {
+   "adm1": "SWE-188",
+   "iso": "SE-S",
+   "namnNE": "Värmland",
+   "typ": "County",
+   "qid": "Q106789",
+   "namn": {
+    "de": "Värmlands län",
+    "en": "Värmland County",
+    "es": "Provincia de Värmland",
+    "fr": "Värmland",
+    "sv": "Värmlands län"
+   },
+   "koord": "Point(13.25 59.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Värmland_County.json"
+  },
+  {
+   "adm1": "SWE-183",
+   "iso": "SE-T",
+   "namnNE": "Orebro",
+   "typ": "County",
+   "qid": "Q104257",
+   "namn": {
+    "sv": "Örebro län",
+    "de": "Örebro län",
+    "en": "Örebro County",
+    "es": "Provincia de Örebro",
+    "fr": "Örebro"
+   },
+   "koord": "Point(15.216667 59.266667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Örebro_County.json"
+  },
+  {
+   "adm1": "SWE-186",
+   "iso": "SE-U",
+   "namnNE": "Västmanland",
+   "typ": "County",
+   "qid": "Q105075",
+   "namn": {
+    "de": "Västmanlands län",
+    "en": "Västmanland County",
+    "es": "Provincia de Västmanland",
+    "fr": "Västmanland",
+    "sv": "Västmanlands län"
+   },
+   "koord": "Point(16.533333333 59.616666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Västmanland_County.json"
+  },
+  {
+   "adm1": "SWE-181",
+   "iso": "SE-W",
+   "namnNE": "Dalarna",
+   "typ": "County",
+   "qid": "Q103732",
+   "namn": {
+    "sv": "Dalarnas län",
+    "de": "Dalarnas län",
+    "en": "Dalarna County",
+    "es": "Provincia de Dalecarlia",
+    "fr": "Dalécarlie"
+   },
+   "koord": "Point(15.600586 60.678559)",
+   "metod": "iso",
+   "underlag": "wikipedia__Dalarna_County.json"
+  },
+  {
+   "adm1": "SWE-178",
+   "iso": "SE-X",
+   "namnNE": "Gävleborg",
+   "typ": "County",
+   "qid": "Q103699",
+   "namn": {
+    "sv": "Gävleborgs län",
+    "de": "Gävleborgs län",
+    "en": "Gävleborg County",
+    "es": "Provincia de Gävleborg",
+    "fr": "Gävleborg"
+   },
+   "koord": "Point(16.655273 60.780619)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gävleborg_County.json"
+  },
+  {
+   "adm1": "SWE-191",
+   "iso": "SE-Y",
+   "namnNE": "Västernorrland",
+   "typ": "County",
+   "qid": "Q104891",
+   "namn": {
+    "de": "Västernorrlands län",
+    "en": "Västernorrland County",
+    "es": "Provincia de Vestronorlandia",
+    "fr": "Västernorrland",
+    "sv": "Västernorrlands län"
+   },
+   "koord": "Point(16.93 62.739722222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Västernorrland_County.json"
+  },
+  {
+   "adm1": "SWE-189",
+   "iso": "SE-Z",
+   "namnNE": "Jämtland",
+   "typ": "County",
+   "qid": "Q103679",
+   "namn": {
+    "sv": "Jämtlands län",
+    "de": "Jämtlands län",
+    "en": "Jämtland County",
+    "es": "Provincia de Jemtia",
+    "fr": "Jämtland"
+   },
+   "koord": "Point(14.66667 63.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Jämtland_County.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

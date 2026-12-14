@@ -1,0 +1,146 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "KE",
+ "qid": "Q114",
+ "namn": {
+  "sv": "Kenya",
+  "en": "Kenya",
+  "de": "Kenia",
+  "es": "Kenia",
+  "fr": "Kenya"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "ne-finare",
+ "antalWikidata": 7,
+ "antalNaturalEarth": 8,
+ "antalParade": 7,
+ "regioner": [
+  {
+   "adm1": "KEN-1193",
+   "iso": "KE-300",
+   "namnNE": "Coast",
+   "typ": "Province",
+   "qid": "Q185371",
+   "namn": {
+    "de": "Coast",
+    "fr": "Côte",
+    "en": "Coast Province",
+    "es": "Provincia Costera",
+    "sv": "Kustprovinsen"
+   },
+   "koord": "Point(39.5 -3.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Coast_Province.json"
+  },
+  {
+   "adm1": "KEN-889",
+   "iso": "KE-400",
+   "namnNE": "Eastern",
+   "typ": "National Capital Area",
+   "qid": "Q328493",
+   "namn": {
+    "en": "Eastern Province",
+    "sv": "Östprovinsen",
+    "de": "Eastern",
+    "es": "Provincia Oriental",
+    "fr": "Province orientale"
+   },
+   "koord": "Point(38.0 0.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Eastern_Province_(Kenya).json"
+  },
+  {
+   "adm1": "KEN-893",
+   "iso": "KE-500",
+   "namnNE": "North-Eastern",
+   "typ": "Province",
+   "qid": "Q390213",
+   "namn": {
+    "en": "North Eastern Province",
+    "de": "North-Eastern",
+    "es": "Provincia Nororiental",
+    "fr": "Province nord-orientale",
+    "sv": "Nordöstra provinsen"
+   },
+   "koord": "Point(40.25 1.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_Eastern_Province_(Kenya).json"
+  },
+  {
+   "adm1": "KEN-1197",
+   "iso": "KE-600",
+   "namnNE": "Nyanza",
+   "typ": "Province",
+   "qid": "Q38589",
+   "namn": {
+    "fr": "Nyanza",
+    "de": "Nyanza",
+    "es": "Nyanza",
+    "en": "Nyanza Province",
+    "sv": "Nyanzaprovinsen"
+   },
+   "koord": "Point(34.666666666 -0.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nyanza_Province.json"
+  },
+  {
+   "adm1": "KEN-890",
+   "iso": "KE-700",
+   "namnNE": "Rift Valley",
+   "typ": "Province",
+   "qid": "Q38587",
+   "namn": {
+    "de": "Rift Valley",
+    "fr": "Vallée du Rift",
+    "en": "Rift Valley Province",
+    "es": "Valle del Rift",
+    "sv": "Rift Valley-provinsen"
+   },
+   "koord": "Point(36.0 0.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Rift_Valley_Province.json"
+  },
+  {
+   "adm1": "KEN-891",
+   "iso": "KE-800",
+   "namnNE": "Western",
+   "typ": "Province",
+   "qid": "Q38585",
+   "namn": {
+    "de": "Western",
+    "es": "Provincia Occidental",
+    "en": "Western Province",
+    "fr": "Province de l'Ouest",
+    "sv": "Västprovinsen"
+   },
+   "koord": "Point(34.58333333 0.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Western_Province_(Kenya).json"
+  },
+  {
+   "adm1": "KEN-1196",
+   "iso": "KE-110",
+   "namnNE": "Nairobi",
+   "typ": "National Capital Area",
+   "qid": "Q1061480",
+   "namn": {
+    "en": "Nairobi Province",
+    "es": "Provincia de Nairobi",
+    "fr": "Zone de Nairobi",
+    "sv": "Nairobi"
+   },
+   "koord": "Point(36.81666668 -1.28333334)",
+   "metod": "namn",
+   "underlag": "wikipedia__Nairobi_Province.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": [
+  {
+   "adm1": "KEN-1195",
+   "iso": "KE-200",
+   "namn": "Central",
+   "typ": "Province"
+  }
+ ]
+}

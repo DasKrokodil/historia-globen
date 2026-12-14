@@ -1,0 +1,107 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "IS",
+ "qid": "Q189",
+ "namn": {
+  "sv": "Island",
+  "en": "Iceland",
+  "de": "Island",
+  "es": "Islandia",
+  "fr": "Islande"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 6,
+ "antalNaturalEarth": 9,
+ "antalParade": 0,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q1419190",
+   "iso": null,
+   "namn": "South Constituency"
+  },
+  {
+   "qid": "Q1526538",
+   "iso": null,
+   "namn": "Reykjavík North"
+  },
+  {
+   "qid": "Q2001559",
+   "iso": null,
+   "namn": "Northeast"
+  },
+  {
+   "qid": "Q2001582",
+   "iso": null,
+   "namn": "Northwest"
+  },
+  {
+   "qid": "Q2037988",
+   "iso": null,
+   "namn": "Reykjavík South"
+  },
+  {
+   "qid": "Q770576",
+   "iso": null,
+   "namn": "Southwest"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "ISL-695",
+   "iso": "IS-7",
+   "namn": "Austurland",
+   "typ": "Region"
+  },
+  {
+   "adm1": "ISL-705",
+   "iso": "IS-8",
+   "namn": "Suðurland",
+   "typ": "Region"
+  },
+  {
+   "adm1": "ISL-704",
+   "iso": "IS-2",
+   "namn": "Suðurnes",
+   "typ": "Independent Town"
+  },
+  {
+   "adm1": "ISL-5131",
+   "iso": "IS-0",
+   "namn": "Reykjavík",
+   "typ": "Region"
+  },
+  {
+   "adm1": "ISL-709",
+   "iso": "IS-1",
+   "namn": "Höfuðborgarsvæði",
+   "typ": "Region"
+  },
+  {
+   "adm1": "ISL-710",
+   "iso": "IS-3",
+   "namn": "Vesturland",
+   "typ": "Region"
+  },
+  {
+   "adm1": "ISL-690",
+   "iso": "IS-4",
+   "namn": "Vestfirðir",
+   "typ": "Region"
+  },
+  {
+   "adm1": "ISL-697",
+   "iso": "IS-5",
+   "namn": "Norðurland vestra",
+   "typ": "Region"
+  },
+  {
+   "adm1": "ISL-702",
+   "iso": "IS-6",
+   "namn": "Norðurland eystra",
+   "typ": "Region"
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

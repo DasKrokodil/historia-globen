@@ -1,0 +1,333 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "FI",
+ "qid": "Q33",
+ "namn": {
+  "sv": "Finland",
+  "en": "Finland",
+  "de": "Finnland",
+  "es": "Finlandia",
+  "fr": "Finlande"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 19,
+ "antalNaturalEarth": 18,
+ "antalParade": 18,
+ "regioner": [
+  {
+   "adm1": "FIN-3188",
+   "iso": "FI-02",
+   "namnNE": "South Karelia",
+   "typ": "Province",
+   "qid": "Q5691",
+   "namn": {
+    "de": "Südkarelien",
+    "en": "South Karelia",
+    "es": "Karelia del Sur",
+    "fr": "Carélie du Sud",
+    "sv": "Södra Karelen"
+   },
+   "koord": "Point(28.0 61.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__South_Karelia.json"
+  },
+  {
+   "adm1": "FIN-3183",
+   "iso": "FI-03",
+   "namnNE": "Southern Ostrobothnia",
+   "typ": "Province",
+   "qid": "Q5692",
+   "namn": {
+    "de": "Südösterbotten",
+    "en": "South Ostrobothnia",
+    "es": "Ostrobotnia del Sur",
+    "fr": "Ostrobotnie du Sud",
+    "sv": "Södra Österbotten"
+   },
+   "koord": "Point(22.5 62.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__South_Ostrobothnia.json"
+  },
+  {
+   "adm1": "FIN-3189",
+   "iso": "FI-04",
+   "namnNE": "Southern Savonia",
+   "typ": "Province",
+   "qid": "Q5693",
+   "namn": {
+    "de": "Südsavo",
+    "en": "South Savo",
+    "es": "Savonia del Sur",
+    "fr": "Savonie du Sud",
+    "sv": "Södra Savolax"
+   },
+   "koord": "Point(27.5 62.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__South_Savo.json"
+  },
+  {
+   "adm1": "FIN-3179",
+   "iso": "FI-05",
+   "namnNE": "Kainuu",
+   "typ": "Province",
+   "qid": "Q5694",
+   "namn": {
+    "sv": "Kajanaland",
+    "de": "Kainuu",
+    "en": "Kainuu",
+    "es": "Kainuu",
+    "fr": "Kainuu"
+   },
+   "koord": "Point(28.0 64.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kainuu.json"
+  },
+  {
+   "adm1": "FIN-3185",
+   "iso": "FI-06",
+   "namnNE": "Tavastia Proper",
+   "typ": "Region",
+   "qid": "Q5695",
+   "namn": {
+    "de": "Kanta-Häme",
+    "en": "Kanta-Häme",
+    "es": "Tavastia Propia",
+    "fr": "Kanta-Häme",
+    "sv": "Egentliga Tavastland"
+   },
+   "koord": "Point(24.25 60.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kanta-Häme.json"
+  },
+  {
+   "adm1": "FIN-3181",
+   "iso": "FI-07",
+   "namnNE": "Central Ostrobothnia",
+   "typ": "Province",
+   "qid": "Q5696",
+   "namn": {
+    "sv": "Mellersta Österbotten",
+    "de": "Mittelösterbotten",
+    "en": "Central Ostrobothnia",
+    "es": "Ostrobotnia Central",
+    "fr": "Ostrobotnie-Centrale"
+   },
+   "koord": "Point(24.25 63.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Central_Ostrobothnia.json"
+  },
+  {
+   "adm1": "FIN-3177",
+   "iso": "FI-08",
+   "namnNE": "Central Finland",
+   "typ": "Province",
+   "qid": "Q5697",
+   "namn": {
+    "de": "Mittelfinnland",
+    "en": "Central Finland",
+    "es": "Finlandia Central",
+    "fr": "Finlande centrale",
+    "sv": "Mellersta Finland"
+   },
+   "koord": "Point(25.5 62.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Central_Finland.json"
+  },
+  {
+   "adm1": "FIN-3187",
+   "iso": "FI-09",
+   "namnNE": "Kymenlaakso",
+   "typ": "Province",
+   "qid": "Q5698",
+   "namn": {
+    "de": "Kymenlaakso",
+    "en": "Kymenlaakso",
+    "es": "Kymenlaakso",
+    "fr": "Vallée de la Kymi",
+    "sv": "Kymmenedalen"
+   },
+   "koord": "Point(27.0 60.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kymenlaakso.json"
+  },
+  {
+   "adm1": "FIN-3176",
+   "iso": "FI-10",
+   "namnNE": "Lapland",
+   "typ": "Province",
+   "qid": "Q5700",
+   "namn": {
+    "es": "Laponia finlandesa",
+    "sv": "Lappland",
+    "en": "Lapland",
+    "de": "Lappland",
+    "fr": "Laponie"
+   },
+   "koord": "Point(26.0 67.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Lapland_(Finland).json"
+  },
+  {
+   "adm1": "FIN-3186",
+   "iso": "FI-11",
+   "namnNE": "Pirkanmaa",
+   "typ": "Region",
+   "qid": "Q5701",
+   "namn": {
+    "sv": "Birkaland",
+    "de": "Pirkanmaa",
+    "en": "Pirkanmaa",
+    "es": "Pirkanmaa",
+    "fr": "Pirkanmaa"
+   },
+   "koord": "Point(23.716666666 61.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Pirkanmaa.json"
+  },
+  {
+   "adm1": "FIN-3182",
+   "iso": "FI-12",
+   "namnNE": "Ostrobothnia",
+   "typ": "Province",
+   "qid": "Q5702",
+   "namn": {
+    "de": "Ostbottnien",
+    "sv": "Österbotten",
+    "en": "Ostrobothnia",
+    "es": "Ostrobotnia",
+    "fr": "Ostrobotnie"
+   },
+   "koord": "Point(22.0 63.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ostrobothnia_(administrative_region).json"
+  },
+  {
+   "adm1": "FIN-3190",
+   "iso": "FI-13",
+   "namnNE": "North Karelia",
+   "typ": "Province",
+   "qid": "Q5703",
+   "namn": {
+    "sv": "Norra Karelen",
+    "de": "Nordkarelien",
+    "en": "North Karelia",
+    "es": "Carelia del Norte",
+    "fr": "Carélie du Nord"
+   },
+   "koord": "Point(30.0 63.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_Karelia.json"
+  },
+  {
+   "adm1": "FIN-3180",
+   "iso": "FI-14",
+   "namnNE": "Northern Ostrobothnia",
+   "typ": "Province",
+   "qid": "Q5704",
+   "namn": {
+    "de": "Nordösterbotten",
+    "en": "North Ostrobothnia",
+    "es": "Ostrobotnia del Norte",
+    "fr": "Ostrobotnie du Nord",
+    "sv": "Norra Österbotten"
+   },
+   "koord": "Point(26.0 65.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_Ostrobothnia.json"
+  },
+  {
+   "adm1": "FIN-3178",
+   "iso": "FI-15",
+   "namnNE": "Northern Savonia",
+   "typ": "Province",
+   "qid": "Q5706",
+   "namn": {
+    "de": "Nordsavo",
+    "en": "North Savo",
+    "es": "Savonia del Norte",
+    "fr": "Savonie du Nord",
+    "sv": "Norra Savolax"
+   },
+   "koord": "Point(27.0 63.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_Savo.json"
+  },
+  {
+   "adm1": "FIN-3184",
+   "iso": "FI-16",
+   "namnNE": "Päijät-Häme",
+   "typ": "Province",
+   "qid": "Q5708",
+   "namn": {
+    "en": "Päijät-Häme",
+    "de": "Päijät-Häme",
+    "es": "Päijänne Tavastia",
+    "fr": "Päijät-Häme",
+    "sv": "Päijänne-Tavastland"
+   },
+   "koord": "Point(25.833333333 61.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Päijät-Häme.json"
+  },
+  {
+   "adm1": "FIN-3192",
+   "iso": "FI-17",
+   "namnNE": "Satakunta",
+   "typ": "Region",
+   "qid": "Q5709",
+   "namn": {
+    "en": "Satakunta",
+    "fr": "Satakunta",
+    "sv": "Satakunta",
+    "de": "Satakunta",
+    "es": "Satakunta"
+   },
+   "koord": "Point(22.0 61.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Satakunta.json"
+  },
+  {
+   "adm1": "FIN-3193",
+   "iso": "FI-18",
+   "namnNE": "Uusimaa",
+   "typ": "Province",
+   "qid": "Q5711",
+   "namn": {
+    "sv": "Nyland",
+    "en": "Uusimaa",
+    "de": "Uusimaa",
+    "es": "Uusimaa",
+    "fr": "Uusimaa"
+   },
+   "koord": "Point(24.5 60.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Uusimaa.json"
+  },
+  {
+   "adm1": "FIN-3191",
+   "iso": "FI-19",
+   "namnNE": "Finland Proper",
+   "typ": "Region",
+   "qid": "Q5712",
+   "namn": {
+    "sv": "Egentliga Finland",
+    "de": "Varsinais-Suomi",
+    "es": "Finlandia Propia",
+    "en": "Southwest Finland",
+    "fr": "Finlande-Propre"
+   },
+   "koord": "Point(22.75 60.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Southwest_Finland.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q5689",
+   "iso": "FI-01",
+   "namn": "Åland"
+  }
+ ],
+ "barNaturalEarth": []
+}

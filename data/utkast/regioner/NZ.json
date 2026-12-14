@@ -1,0 +1,343 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "NZ",
+ "qid": "Q664",
+ "namn": {
+  "sv": "Nya Zeeland",
+  "en": "New Zealand",
+  "de": "Neuseeland",
+  "es": "Nueva Zelanda",
+  "fr": "Nouvelle-Zélande"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "ne-finare",
+ "antalWikidata": 17,
+ "antalNaturalEarth": 23,
+ "antalParade": 17,
+ "regioner": [
+  {
+   "adm1": "NZL-3398",
+   "iso": "NZ-AUK",
+   "namnNE": "Auckland",
+   "typ": "Unitary Authority",
+   "qid": "Q726917",
+   "namn": {
+    "sv": "Auckland",
+    "de": "Region Auckland",
+    "en": "Auckland Region",
+    "es": "Región de Auckland",
+    "fr": "Région d'Auckland"
+   },
+   "koord": "Point(174.783333333 -36.9)",
+   "metod": "iso",
+   "underlag": "wikipedia__Auckland_Region.json"
+  },
+  {
+   "adm1": "NZL-3399",
+   "iso": "NZ-BOP",
+   "namnNE": "Bay of Plenty",
+   "typ": "Regional Council",
+   "qid": "Q2192924",
+   "namn": {
+    "de": "Bay of Plenty",
+    "es": "Bay of Plenty",
+    "fr": "Baie de l'Abondance",
+    "sv": "Bay of Plenty",
+    "en": "Bay of Plenty Region"
+   },
+   "koord": "Point(176.9 -38.2)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bay_of_Plenty_Region.json"
+  },
+  {
+   "adm1": "NZL-3400",
+   "iso": "NZ-CAN",
+   "namnNE": "Canterbury",
+   "typ": "Regional Council",
+   "qid": "Q657004",
+   "namn": {
+    "es": "Canterbury",
+    "fr": "Canterbury",
+    "de": "Canterbury Region",
+    "en": "Canterbury Region",
+    "sv": "Canterbury, Nya Zeeland"
+   },
+   "koord": "Point(172.0 -43.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Canterbury_Region.json"
+  },
+  {
+   "adm1": "NZL-3396",
+   "iso": "NZ-GIS",
+   "namnNE": "Gisborne District",
+   "typ": "Unitary Authority",
+   "qid": "Q140246",
+   "namn": {
+    "fr": "Gisborne",
+    "sv": "Gisborne",
+    "de": "Gisborne District",
+    "en": "Gisborne District",
+    "es": "Gisborne"
+   },
+   "koord": "Point(178.01667 -38.66667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gisborne_District.json"
+  },
+  {
+   "adm1": "NZL-3397",
+   "iso": "NZ-HKB",
+   "namnNE": "Hawke's Bay",
+   "typ": "Regional Council",
+   "qid": "Q251825",
+   "namn": {
+    "de": "Hawke’s Bay",
+    "en": "Hawke's Bay Region",
+    "es": "Hawke's Bay",
+    "fr": "Hawke's Bay",
+    "sv": "Hawke's Bay"
+   },
+   "koord": "Point(176.816666666 -39.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hawke_s_Bay.json"
+  },
+  {
+   "adm1": "NZL-3401",
+   "iso": "NZ-MBH",
+   "namnNE": "Marlborough District",
+   "typ": "Unitary Authority",
+   "qid": "Q140083",
+   "namn": {
+    "sv": "Marlborough, Nya Zeeland",
+    "fr": "Marlborough",
+    "de": "Marlborough",
+    "en": "Marlborough District",
+    "es": "Marlborough"
+   },
+   "koord": "Point(173.666666666 -41.883333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Marlborough_District.json"
+  },
+  {
+   "adm1": "NZL-3334",
+   "iso": "NZ-MWT",
+   "namnNE": "Manawatu-Wanganui",
+   "typ": "Regional Council",
+   "qid": "Q139907",
+   "namn": {
+    "de": "Manawatū-Whanganui",
+    "en": "Manawatū-Whanganui Region",
+    "es": "Manawatu-Wanganui",
+    "fr": "Manawatu-Wanganui",
+    "sv": "Manawatū-Whanganui"
+   },
+   "koord": "Point(175.6 -39.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Manawatū-Whanganui.json"
+  },
+  {
+   "adm1": "NZL-3402",
+   "iso": "NZ-NSN",
+   "namnNE": "Nelson City",
+   "typ": "Unitary Authority",
+   "qid": "Q1995856",
+   "namn": {
+    "de": "Nelson",
+    "fr": "Nelson",
+    "sv": "Nelson",
+    "en": "Nelson Region"
+   },
+   "koord": "Point(173.28401 -41.27089)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nelson_Region.json"
+  },
+  {
+   "adm1": "NZL-3404",
+   "iso": "NZ-NTL",
+   "namnNE": "Northland",
+   "typ": "Regional Council",
+   "qid": "Q59596",
+   "namn": {
+    "sv": "Northland",
+    "de": "Northland",
+    "es": "Northland",
+    "fr": "Northland",
+    "en": "Northland Region"
+   },
+   "koord": "Point(173.97 -35.58)",
+   "metod": "iso",
+   "underlag": "wikipedia__Northland_Region.json"
+  },
+  {
+   "adm1": "NZL-3407",
+   "iso": "NZ-OTA",
+   "namnNE": "Otago",
+   "typ": "Regional Council",
+   "qid": "Q692912",
+   "namn": {
+    "de": "Otago",
+    "fr": "Otago",
+    "es": "Otago",
+    "en": "Otago Region",
+    "sv": "Otago"
+   },
+   "koord": "Point(170.496111111 -45.880555555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Otago.json"
+  },
+  {
+   "adm1": "NZL-3408",
+   "iso": "NZ-STL",
+   "namnNE": "Southland",
+   "typ": "Regional Council",
+   "qid": "Q864971",
+   "namn": {
+    "en": "Southland Region",
+    "de": "Southland",
+    "es": "Southland",
+    "fr": "Southland",
+    "sv": "Southland"
+   },
+   "koord": "Point(168.1 -45.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Southland_Region.json"
+  },
+  {
+   "adm1": "NZL-3403",
+   "iso": "NZ-TAS",
+   "namnNE": "Tasman District",
+   "typ": "Unitary Authority",
+   "qid": "Q666142",
+   "namn": {
+    "de": "Tasman",
+    "es": "Tasman",
+    "fr": "Tasman",
+    "sv": "Tasman",
+    "en": "Tasman District"
+   },
+   "koord": "Point(172.8 -41.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tasman_District.json"
+  },
+  {
+   "adm1": "NZL-3405",
+   "iso": "NZ-TKI",
+   "namnNE": "Taranaki",
+   "typ": "Regional Council",
+   "qid": "Q140207",
+   "namn": {
+    "de": "Taranaki",
+    "en": "Taranaki Region",
+    "es": "Taranaki",
+    "fr": "Taranaki",
+    "sv": "Taranaki"
+   },
+   "koord": "Point(174.133333333 -39.3)",
+   "metod": "iso",
+   "underlag": "wikipedia__Taranaki.json"
+  },
+  {
+   "adm1": "NZL-5469",
+   "iso": "NZ-WGN",
+   "namnNE": "Wellington",
+   "typ": "Regional Council",
+   "qid": "Q856010",
+   "namn": {
+    "de": "Wellington",
+    "fr": "Wellington",
+    "sv": "Wellington",
+    "en": "Wellington Region",
+    "es": "Región de Wellington"
+   },
+   "koord": "Point(174.766666666 -41.283333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Wellington_Region.json"
+  },
+  {
+   "adm1": "NZL-5468",
+   "iso": "NZ-WKO",
+   "namnNE": "Waikato",
+   "typ": "Regional Council",
+   "qid": "Q139918",
+   "namn": {
+    "fr": "Waikato",
+    "de": "Waikato",
+    "es": "Waikato",
+    "sv": "Waikato",
+    "en": "Waikato Region"
+   },
+   "koord": "Point(175.4 -37.8)",
+   "metod": "iso",
+   "underlag": "wikipedia__Waikato.json"
+  },
+  {
+   "adm1": "NZL-3406",
+   "iso": "NZ-WTC",
+   "namnNE": "West Coast",
+   "typ": "Regional Council",
+   "qid": "Q541468",
+   "namn": {
+    "es": "West Coast",
+    "fr": "West Coast",
+    "sv": "West Coast",
+    "de": "West Coast",
+    "en": "West Coast Region"
+   },
+   "koord": "Point(171.4 -42.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__West_Coast_Region.json"
+  },
+  {
+   "adm1": "NZL-5470",
+   "iso": "NZ-CIT",
+   "namnNE": "Chatham Islands Territory",
+   "typ": "Special Island Authority",
+   "qid": "Q26882619",
+   "namn": {
+    "de": "Chatham Islands",
+    "en": "Chatham Islands Council"
+   },
+   "koord": "Point(-176.5 -44.0)",
+   "metod": "namn",
+   "underlag": "wikipedia__Chatham_Islands_Council.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": [
+  {
+   "adm1": "NZL-5479",
+   "iso": "NZ-X06~",
+   "namn": "Auckland Islands",
+   "typ": null
+  },
+  {
+   "adm1": "NZL-5478",
+   "iso": "NZ-X05~",
+   "namn": "Campbell Islands",
+   "typ": null
+  },
+  {
+   "adm1": "NZL-5477",
+   "iso": "NZ-X04~",
+   "namn": "Antipodes Islands",
+   "typ": null
+  },
+  {
+   "adm1": "NZL-5471",
+   "iso": "NZ-X01~",
+   "namn": "Kermadec Islands",
+   "typ": null
+  },
+  {
+   "adm1": "NZL-5480",
+   "iso": "NZ-X07~",
+   "namn": "The Snares",
+   "typ": null
+  },
+  {
+   "adm1": "NZL-5476",
+   "iso": "NZ-X03~",
+   "namn": "Three Kings Islands",
+   "typ": null
+  }
+ ]
+}
