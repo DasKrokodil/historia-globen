@@ -6,7 +6,7 @@
 // (Playwright delar WebKits rad vid första kolonet, så "Fetch API cannot load http://värd/a.json due to …" blir "/värd/a.json due to …").
 // Ett sidfel räknas bort bara när alla fyra gäller:
 //   1. det kom medan just den sidan bytte sida eller laddades om (nav, goto, reload, goBack, goForward runt anropet),
-//   2. texten är exakt WebKits rad (WEBKIT_ABORT),
+//   2. texten är exakt WebKits rad (WEBKIT_ABORT), eller flera sådana rader åtskilda av "; " (#3602; varje adress prövas för sig),
 //   3. adressen hör till den egna webbplatsen (samma värd som BASE), och
 //   4. samma adress också syns som en avbruten begäran (requestfailed med "cancelled", Chromium "net::ERR_ABORTED", eller WebKits
 //      rad för just begärans egen adress, se nedan), ELLER var en ofullbordad egen begäran när sidfelet kom: sidan hade skickat den
@@ -119,10 +119,12 @@ export function skapaAbortWatch({ siteHost, filtered = () => {}, register = () =
       /** true om sidfelet kan vara en avbruten hämtning och väntar på settle(); false om det räknas som fel direkt. */
       defer(message, navigatingNow = navigating > 0) {
         if (!navigatingNow) return false;
-        const m = String(message ?? '').match(WEBKIT_ABORT);
-        const k = m && urlKey(m[1]);
-        if (!k || k.host !== siteHost) return false;
-        candidates.push({ key: k.key, message, pending: isPending(k.key), at: `sidfel +${now() - t0} ms under sidbyte ${navSerial}` }); // ofullbordad just när sidfelet kom (villkor 4, steg 3)
+        // WebKit kan lägga flera avbrutna adresser i samma sidfel, åtskilda av "; " (#3602). Varje adress prövas för sig, och sidfelet
+        // räknas bara som ett möjligt avbrott om varje del är WebKits rad för en adress på den egna webbplatsen. Annars fäller det som förut.
+        const parts = String(message ?? '').split('; ').map(part => ({ part, m: part.match(WEBKIT_ABORT) }));
+        const keys = parts.map(({ m }) => m && urlKey(m[1]));
+        if (keys.some(k => !k || k.host !== siteHost)) return false;
+        parts.forEach(({ part }, i) => candidates.push({ key: keys[i].key, message: part, pending: isPending(keys[i].key), at: `sidfel +${now() - t0} ms under sidbyte ${navSerial}` })); // ofullbordad just när sidfelet kom (villkor 4, steg 3)
         return true;
       },
       /** true om konsolraden kan vara en avbruten hämtning och väntar på settle(); false om den räknas som fel direkt (#1561). */
