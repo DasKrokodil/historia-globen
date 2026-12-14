@@ -296,3 +296,21 @@ test('Fokus över gränsen under uppspelning: meddelandet sägs direkt en gång,
   key(track, 'End');
   assert.equal(timeline.year, -2600, 'End går till fokusspannets slut');
 });
+
+test('i Fokus visas året exakt: 7051 f.Kr. är 7051 f.Kr. också när reglagets grova steg är 100 år (#3639)', t => {
+  const { timeline } = build(t);
+  // Utan Fokus avrundas visningen till reglagets steg (djup tid), som förut
+  timeline.year = -7050;
+  assert.equal(timeline.format(-7050).replace(/\s/g, ' '), '7100 f.Kr.');
+  // I Fokus går steget på ett år, så klockan, knappen Börja vid första händelsen och raden om hoppet säger samma år som händelsen börjar på
+  timeline.playBtn.setAttribute = () => {};
+  timeline._drawStory = () => {};
+  timeline._labelTrack = () => {};
+  timeline.setFocus({ from: -7050, to: 2024 });
+  timeline.year = -7050;
+  assert.equal(timeline.year, -7050);
+  assert.equal(timeline.format(-7050).replace(/\s/g, ' '), '7051 f.Kr.');
+  assert.equal(timeline.formatParts(-7050).join(' ').replace(/\s/g, ' '), '7051 f.Kr.');
+  // Ett år i det historiska reglaget påverkas inte
+  assert.equal(timeline.format(1325), '1325');
+});

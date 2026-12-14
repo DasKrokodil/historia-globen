@@ -6206,6 +6206,52 @@ async function run(browser, vp) {
     } finally { await lp.close(); }
   });
 
+  // #3639: knappen Börja vid första händelsen, klockan och raden "Vi hoppade från … till …" säger samma år, och det är året temats första händelse
+  // börjar på (Teknik och medicin: 7051 f.Kr., inte 7100 f.Kr. som reglagets grova steg i djup tid gav i klockan och knappen).
+  await check('temat Teknik och medicin: knapp, klocka och rad säger samma startår som första händelsen (#3639)', async () => {
+    const readJson = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
+    const byId = Object.fromEntries(readJson('data/events.json').events.map(e => [e.id, e]));
+    const theme = readJson('data/teman.json').themes.find(t => t.id === 'teknik');
+    const first = theme.events.map(id => byId[id]).filter(e => e && isVisibleReview(e.review)).sort((a, b) => a.start - b.start)[0];
+    if (!first || first.start > -4000) throw new Error('datan har ändrats: temat teknik börjar inte i djup tid; uppdatera kontrollen');
+    const want = `${1 - first.start} f.Kr.`;
+    const norm = x => x.replace(/\s+/g, ' ').trim();
+    const narrow = vp.width <= 760;
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=3639#y=1325`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (narrow) await lp.click('#more-toggle');
+      await lp.click('#btn-themes');
+      await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await lp.click('#theme-list [data-key="theme:teknik"]');
+      await lp.waitForSelector('#detail [data-scope-start]', { state: 'visible', timeout: T.step });
+      await lp.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
+      const read = () => lp.evaluate(() => ({
+        clock: `${document.getElementById('year-big').textContent} ${document.getElementById('year-era').textContent}`,
+        button: document.querySelector('[data-scope-start]').textContent,
+        row: document.getElementById('jump-back').textContent,
+      }));
+      const got = await read();
+      if (norm(got.clock) !== want) throw new Error(`klockan säger "${norm(got.clock)}", väntade ${want}`);
+      if (!norm(got.button).includes(`(${want})`)) throw new Error(`knappen säger "${norm(got.button)}", väntade ${want}`);
+      if (!norm(got.row).includes(`till ${want}`)) throw new Error(`raden säger "${norm(got.row)}", väntade "till ${want}"`);
+      // Ett tryck på knappen (året står redan där) ändrar inget: klockan säger fortfarande samma år
+      await lp.evaluate(() => document.querySelector('[data-scope-start]').click());
+      const again = await read();
+      if (norm(again.clock) !== want) throw new Error(`klockan säger "${norm(again.clock)}" efter Börja vid första händelsen, väntade ${want}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return `${theme.id}: knapp, klocka och rad säger ${want}`;
+    } finally { await lp.close(); }
+  });
+
   // #3467 (del av #3460, rad 2, 3 och 13): ett tema som väljs i en meny flyttar året till sin första händelse med förvarning (texten i Teman)
   // och raden "Vi hoppade från 1325 till … · Tillbaka till 1325" (jump-back, #997, samma rad som efter Kom igång, #3404); kameran står vid
   // första händelsen och Samtidigt visar inte 0. Tillbaka ger året och kameran, och temat pågår. Rutan "Lager medan du följer" (samma ruta som
