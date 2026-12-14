@@ -20402,6 +20402,50 @@ async function run(browser, vp) {
     return 'kortet under menyraden och etiketten på en rad, 800 × 360 och 844 × 390, sv och en';
   });
 
+  // #3606 (UX-granskning före 6.8.0): i liggande telefon låg teckenförklaringens knapp (Odlad mark, religionerna) under stegknapparna och, medan ett land
+  // följs, "Lager medan du följer" under följarket (elementFromPoint gav `controls` och `focus-bar`). Knappen ligger nu överst till vänster ovanför
+  // rubriken i all låg liggande yta. Provet träffar knappens mitt med pekning och kräver att knappen är det som träffas, att den ligger helt inom
+  // skärmen och inte täcker rubrikplattan eller följarket, och att ett tryck fäller ut eller in den.
+  await check('liggande telefon: teckenförklaringens knapp och "Lager medan du följer" går att trycka på (#3606)', async () => {
+    const delar = [];
+    for (const { width, height } of [{ width: 800, height: 360 }, { width: 844, height: 390 }]) {
+      for (const [namn, hash, vantaFokus] of [['Odlad mark', '#y=1850&l=areas,events,funfacts,moments,odlad-mark', false], ['följer Kazakstan', '#y=1900&f=place:kazakstan', true]]) {
+        const label = `${width} × ${height}, ${namn}`;
+        const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+        try {
+          await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+          await tp.goto(`${BASE}?ny=lagerlig3606${width}${vantaFokus ? 'f' : 'l'}${hash}`);
+          await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          await tp.waitForSelector('.religion-legend:not([hidden]) .rl-toggle', { state: 'visible', timeout: T.step });
+          if (vantaFokus) await tp.waitForSelector('#focus-bar:not([hidden])', { state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(1500); // fokusraden och rubriken glider på plats
+          const mata = () => tp.evaluate(() => {
+            const k = document.querySelector('.religion-legend:not([hidden]) .rl-toggle'), r = k.getBoundingClientRect();
+            const mitt = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            const over = sel => { const e = document.querySelector(sel); if (!e || e.hidden || getComputedStyle(e).display === 'none') return false; const b = e.getBoundingClientRect(); return b.width > 0 && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; };
+            return { rect: [r.left, r.top, r.right, r.bottom].map(Math.round), traff: mitt && (mitt === k || k.contains(mitt)), traffar: mitt && (mitt.id || mitt.className || mitt.tagName),
+              inom: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, hojd: r.height, expanded: k.getAttribute('aria-expanded'),
+              tackerRubrik: over('.masthead'), tackerFoljare: over('#focus-bar'), tackerSteg: over('.controls .step') };
+          });
+          const m = await mata();
+          if (!m.traff) throw new Error(`${label}: knappen ligger under ${m.traffar} (ruta ${m.rect.join(',')})`);
+          if (!m.inom) throw new Error(`${label}: knappen ligger utanför skärmen (ruta ${m.rect.join(',')})`);
+          if (m.hojd < 28) throw new Error(`${label}: knappen är bara ${Math.round(m.hojd)} px hög`);
+          if (m.tackerRubrik || m.tackerFoljare || m.tackerSteg) throw new Error(`${label}: knappen täcker ${[m.tackerRubrik && 'rubriken', m.tackerFoljare && 'följarket', m.tackerSteg && 'stegknapparna'].filter(Boolean).join(', ')} (ruta ${m.rect.join(',')})`);
+          // Ett tryck med pekning fäller knappen ut eller in
+          const x = (m.rect[0] + m.rect[2]) / 2, y = (m.rect[1] + m.rect[3]) / 2;
+          await tp.touchscreen.tap(x, y);
+          await tp.waitForTimeout(400);
+          const efter = await mata();
+          if (efter.expanded === m.expanded) throw new Error(`${label}: ett tryck på knappen ändrade inte aria-expanded (${m.expanded})`);
+          if (errs.length) throw new Error(`${label}: sidfel ${errs[0]}`);
+          delar.push(`${width} × ${height} ${namn}: ${m.rect.join(',')}`);
+        } finally { await stangSida(tctx); }
+      }
+    }
+    return `knappen träffas av pekning och täcker inget: ${delar.join('; ')}`;
+  });
+
   // #2272, punkt 2: huvudmenyns knappar, stegknapparna, Spela, hastigheten och Visste du?-kortets knappar var 24–38 px höga på pekskärm. Provet mäter
   // knappens egen ruta (inte en osynlig yta) i stående 400 × 800 och liggande 800 × 360 med pekning. Med mus (1280 × 800) ska utseendet vara oförändrat:
   // knapparna är då inte höjda (kontrolleras relativt: de är lägre än 44 px).

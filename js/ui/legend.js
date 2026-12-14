@@ -14,6 +14,7 @@ const religionName = r => LANG === 'sv' ? t(r.name).toLowerCase() : t(r.name);
 
 const OBSTACLES = '.funfact, .ff-tab, .detail-card, .panel, .focus-bar, .pause-note';
 const GAP = 10; // luft mellan förklaringen och det som ligger under
+const LOW_LANDSCAPE = '(max-height: 480px) and (orientation: landscape)'; // samma gräns som låg liggande yta i css/style.css
 const HINT_KEY = 'hg-rel-tip'; // tipsraden har visats (#308)
 const DISCOVERY_KEY = 'hg-discovery-legend-open'; // den hopfällda upptäcktsvyn (#375)
 
@@ -233,14 +234,17 @@ export class ReligionLegend {
     const lg = this.legend;
     if (lg.hidden) return;
     const mast = document.querySelector('.masthead');
-    const top = Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
+    // Låg liggande yta (liggande telefon, #3606): under rubriken ligger stegknapparna eller följarket, som annars täcker knappen och gör den
+    // obrukbar. Förklaringen ligger då överst till vänster, ovanför rubriken, och listan slutar där rubriken börjar.
+    const low = matchMedia(LOW_LANDSCAPE).matches;
+    const top = low ? 8 : Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
     lg.style.top = `${top}px`;
     const body = lg.querySelector('.rl-body'); if (!body) return;
     const open = this.focus?.discovery ? this.discoveryOpen : this.open;
     body.hidden = !open; body.style.maxHeight = '';
     if (!open) return;
     const me = lg.getBoundingClientRect();
-    let limit = innerHeight - 150;
+    let limit = low && mast ? Math.min(innerHeight - 150, mast.getBoundingClientRect().top) : innerHeight - 150;
     for (const el of document.querySelectorAll(OBSTACLES)) {
       if (el.hidden || getComputedStyle(el).display === 'none') continue;
       const r = el.getBoundingClientRect();
@@ -472,13 +476,16 @@ export class EmpireLegend {
     const lg = this.legend;
     if (lg.hidden) return;
     const mast = document.querySelector('.masthead');
-    const top = Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
+    // Låg liggande yta (liggande telefon, #3606): under rubriken ligger stegknapparna eller följarket, som annars täcker knappen och gör den
+    // obrukbar. Förklaringen ligger då överst till vänster, ovanför rubriken, och listan slutar där rubriken börjar.
+    const low = matchMedia(LOW_LANDSCAPE).matches;
+    const top = low ? 8 : Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
     lg.style.top = `${top}px`;
     const body = lg.querySelector('.rl-body'); if (!body) return;
     body.hidden = !this.open; body.style.maxHeight = '';
     if (!this.open) return;
     const me = lg.getBoundingClientRect();
-    let limit = innerHeight - 150;
+    let limit = low && mast ? Math.min(innerHeight - 150, mast.getBoundingClientRect().top) : innerHeight - 150;
     for (const el of document.querySelectorAll(OBSTACLES)) {
       if (el.hidden || getComputedStyle(el).display === 'none') continue;
       const r = el.getBoundingClientRect();
