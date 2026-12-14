@@ -2673,7 +2673,7 @@ async function run(browser, vp) {
         if (!a.text.includes(watch[i].title) || !a.text.includes('öppnas i en ny flik')) throw new Error(`skärmläsarnamnet saknar titel eller ny flik: "${a.text}"`);
         if (a.h < 44) throw new Error(`länken är ${a.h} px hög (minst 44 px)`);
       }
-      if (got.tips.join(' | ') !== 'Tips: film från UR | Tips: film från NASA') throw new Error(`märkningen är "${got.tips.join(' | ')}"`);
+      if (got.tips.join(' | ') !== 'Tips: film från UR (Sverige) | Tips: film från NASA') throw new Error(`märkningen är "${got.tips.join(' | ')}"`);
       if (got.checked.join(' | ') !== 'Länken kontrollerad 10 december 2026 | Länken kontrollerad 2 november 2026') throw new Error(`kontrolldatum: "${got.checked.join(' | ')}"`);
       if (!/tips och ingen källa/.test(got.note)) throw new Error(`raden om att filmen inte är en källa saknas: "${got.note}"`);
       if (got.embeds) throw new Error('faktarutan har en inbäddad spelare');
@@ -3329,7 +3329,7 @@ async function run(browser, vp) {
 
   // #2559 (beslut 2026-11-30, docs/beslut/2026-12-10-startvy-visste-du-2559.md): ett helt nytt besök (ingen adress, inget sparat vyval)
   // börjar i vyn Visste du? på startåret i data/vyer.json: bara kortet och dess egna händelser, inga riken, religioner, resor, krigsområden
-  // eller fristående händelsemarkörer. Kortet är öppet utan att det sparas, och en kort rad vid kortet leder vidare (Visa riken, Fler lager).
+  // eller fristående händelsemarkörer. Kortet är öppet utan att det sparas, och en kort rad vid kortet leder vidare (Visa stater och områden, Fler lager).
   // Ett tryck på en vy i Lager sparas och kommer tillbaka; en delad länk utan lager får som förut Översikts lager. Texterna på fem språk.
   await check('startvyn: ett nytt besök börjar i Visste du? utan riken, med vägen vidare till fler lager (#2559)', async () => {
     const mobile = vp.width <= 760;
@@ -3399,19 +3399,19 @@ async function run(browser, vp) {
       const marked = await fp.evaluate(() => [...document.querySelectorAll('#ff-events .ff-chip')].map(b => b.dataset.id));
       if (!marked.length || marked.join() !== fact.events.join()) throw new Error(`kortets händelser ${marked.join()} stämmer inte med ${fact.events.join()}`);
       if (s0.ffMin !== null || s0.saved !== null) throw new Error(`startläget sparades som ett val: hg-ff-min=${s0.ffMin}, hg-vy=${s0.saved}`);
-      if (!s0.line || s0.lineText !== 'Jämför händelser som pågick samtidigt.' || s0.buttons.join('|') !== 'Visa riken|Fler lager') throw new Error(`raden vid kortet: ${s0.line ? `"${s0.lineText}" ${s0.buttons.join('|')}` : 'syns inte'}`);
+      if (!s0.line || s0.lineText !== 'Jämför händelser som pågick samtidigt.' || s0.buttons.join('|') !== 'Visa stater och områden|Fler lager') throw new Error(`raden vid kortet: ${s0.line ? `"${s0.lineText}" ${s0.buttons.join('|')}` : 'syns inte'}`);
       if (s0.wide) throw new Error('horisontell scroll vid start');
-      // 2. Visa riken slår på riken (lagret areas); raden hör till startvyn och försvinner. Inget vyval sparas
+      // 2. Visa stater och områden slår på riken (lagret areas); raden hör till startvyn och försvinner. Inget vyval sparas
       await fp.locator('#ff-start-empires').scrollIntoViewIfNeeded();
       await fp.click('#ff-start-empires');
       await fp.waitForFunction(() => document.querySelector('#layer-menu input[data-layer="areas"]')?.checked, null, { timeout: T.step });
       const s1 = await state();
       if (s1.line) throw new Error('raden vid kortet syns kvar när startvyn har lämnats');
-      if (s1.saved !== null) throw new Error(`Visa riken sparade ett vyval: ${s1.saved}`);
+      if (s1.saved !== null) throw new Error(`Visa stater och områden sparade ett vyval: ${s1.saved}`);
       // 3. Ett nytt besök börjar om i startvyn; Fler lager öppnar Lager
       await load();
       await ready();
-      if ((await state()).on.join() !== 'funfacts') throw new Error('ett nytt besök efter Visa riken började inte i startvyn');
+      if ((await state()).on.join() !== 'funfacts') throw new Error('ett nytt besök efter Visa stater och områden började inte i startvyn');
       await reveal();
       await fp.locator('#ff-start-layers').scrollIntoViewIfNeeded();
       await fp.click('#ff-start-layers');
@@ -3446,7 +3446,7 @@ async function run(browser, vp) {
       }
       errs.push(...fpAw.settle());
       if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
-      return `år ${s0.year}, bara Visste du? (${marked.length} händelser), kortet öppet utan att sparas, Visa riken och Fler lager fungerar, sparat val och länk utan lager som förut, fem språk`;
+      return `år ${s0.year}, bara Visste du? (${marked.length} händelser), kortet öppet utan att sparas, Visa stater och områden och Fler lager fungerar, sparat val och länk utan lager som förut, fem språk`;
     } finally {
       await fp.evaluate(() => { try { sessionStorage.removeItem('prov2559'); localStorage.removeItem('hg-vy'); } catch { /* */ } }).catch(() => {});
       await fp.close();
