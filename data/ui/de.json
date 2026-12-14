@@ -278,6 +278,8 @@
   "focus.facts": "Fakten",
   "focus.prevEvent": "Vorheriges Ereignis",
   "focus.nextEvent": "Nächstes Ereignis",
+  "focus.scrub": "Zeit vorspulen",
+  "focus.eventCount": "Ereignis {n} von {total}",
   "focus.prevShort": "‹ Vorheriges",
   "focus.nextShort": "Nächstes ›",
   "focus.exit": "Zurück zur ganzen Zeit",

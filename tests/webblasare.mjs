@@ -6414,6 +6414,67 @@ async function run(browser, vp) {
     } finally { await lp.close(); }
   });
 
+  // #3650: Spela hoppar mellan händelserna i ALLA teman (Teknik och medicin spolade förut 8 490 år), väntar på Fortsätt, visar "Händelse n av Y"
+  // och har Föregående/Nästa; växeln Spola tiden ger dagens spolning med stegraden.
+  await check('temat: Spela hoppar till nästa händelse, Händelse n av Y, Föregående/Nästa och Spola tiden (#3650)', async () => {
+    const readJson = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
+    const byId = Object.fromEntries(readJson('data/events.json').events.map(e => [e.id, e]));
+    const theme = readJson('data/teman.json').themes.find(t => t.id === 'teknik');
+    const evs = theme.events.map(id => byId[id]).filter(e => e && isVisibleReview(e.review)).sort((a, b) => a.start - b.start || (a.end ?? a.start) - (b.end ?? b.start));
+    const narrow = vp.width <= 760;
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=3650#y=1325`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (narrow) await lp.click('#more-toggle');
+      await lp.click('#btn-themes');
+      await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await lp.click('#theme-list [data-key="theme:teknik"]');
+      await lp.waitForSelector('#detail [data-scope-start]', { state: 'visible', timeout: T.step });
+      const read = () => lp.evaluate(() => ({
+        selected: document.querySelector('#detail .story-title, #detail h2, #detail h3')?.textContent ?? '',
+        year: document.getElementById('year-big').textContent.replace(/\s/g, ''), era: document.getElementById('year-era').textContent,
+        count: document.getElementById('focus-event-count').hidden ? '' : document.getElementById('focus-event-count').textContent,
+        prev: !document.getElementById('focus-prev-event').hidden, next: !document.getElementById('focus-next-event').hidden,
+        scrub: { hidden: document.getElementById('focus-scrub').hidden, pressed: document.getElementById('focus-scrub').getAttribute('aria-pressed') },
+        steps: [...document.querySelectorAll('.controls .step')].some(b => b.getClientRects().length),
+        action: document.getElementById('focus-action').textContent,
+      }));
+      const start = await read();
+      if (start.scrub.hidden || start.scrub.pressed !== 'false') throw new Error(`Spola tiden saknas eller är på: ${JSON.stringify(start.scrub)}`);
+      if (!start.prev || !start.next) throw new Error('Föregående och Nästa händelse syns inte i temat');
+      if (start.steps) throw new Error('stegraden syns i hoppläget');
+      // Första Spela: första händelsen (klockan på dess år), och ett tryck till: den andra, inte åtta tusen år bort
+      await lp.click('#focus-action');
+      await lp.waitForFunction(n => document.getElementById('focus-event-count').textContent.includes(` ${n} `), 1, { timeout: T.step });
+      const first = await read();
+      if (!new RegExp(` 1 \\S+ ${evs.length}$`).test(first.count)) throw new Error(`n av Y: "${first.count}", väntade 1 av ${evs.length}`);
+      await lp.click('#focus-action');
+      await lp.waitForFunction(n => document.getElementById('focus-event-count').textContent.includes(` ${n} `), 2, { timeout: T.step });
+      // Nästa och Föregående
+      await lp.click('#focus-next-event');
+      await lp.waitForFunction(n => document.getElementById('focus-event-count').textContent.includes(` ${n} `), 3, { timeout: T.step });
+      await lp.click('#focus-prev-event');
+      await lp.waitForFunction(n => document.getElementById('focus-event-count').textContent.includes(` ${n} `), 2, { timeout: T.step });
+      // Spola tiden: stegraden kommer tillbaka, och Spela hoppar inte längre
+      await lp.click('#focus-scrub');
+      const scrub = await read();
+      if (scrub.scrub.pressed !== 'true' || !scrub.steps || scrub.prev || scrub.count) throw new Error(`Spola tiden på: ${JSON.stringify(scrub)}`);
+      await lp.click('#focus-scrub');
+      const back = await read();
+      if (back.scrub.pressed !== 'false' || back.steps || !back.prev) throw new Error(`Spola tiden av: ${JSON.stringify(back)}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return `${evs.length} händelser: Spela hoppar, ${first.count}, Föregående/Nästa och Spola tiden`;
+    } finally { await lp.close(); }
+  });
+
   // #3467 (del av #3460, rad 2, 3 och 13): ett tema som väljs i en meny flyttar året till sin första händelse med förvarning (texten i Teman)
   // och raden "Vi hoppade från 1325 till … · Tillbaka till 1325" (jump-back, #997, samma rad som efter Kom igång, #3404); kameran står vid
   // första händelsen och Samtidigt visar inte 0. Tillbaka ger året och kameran, och temat pågår. Rutan "Lager medan du följer" (samma ruta som
