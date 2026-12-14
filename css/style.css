@@ -1209,6 +1209,8 @@ body {
 .qs-more[hidden] { display: none; }
 .qs-head { display: flex; align-items: center; flex-wrap: wrap; }
 .qs-close { pointer-events: auto; cursor: pointer; margin-left: auto; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--brass); font-size: 18px; line-height: 1; }
+.qs-close { position: relative; }
+.qs-close::after { content: ""; position: absolute; inset: -8px; } /* tryckyta 44 × 44 px utan att raden växer (#1309) */
 .qs-close:hover { background: color-mix(in srgb, var(--brass) 22%, transparent); color: var(--brass-light); }
 .qs-close:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .qs-source:hover, .qs-toggle:hover, .qs-more:hover { color: var(--parchment); }
