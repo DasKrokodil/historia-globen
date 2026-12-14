@@ -4545,6 +4545,7 @@ async function run(browser, vp) {
         if (await lp.locator('#detail [data-show-route]').count()) throw new Error(`${name}: en händelse utan linje har knappen Visa linjen på kartan`);
         await openEvent(EVENT);
         const btn = lp.locator('#detail [data-show-route]');
+        await btn.first().waitFor({ state: 'attached', timeout: T.step }).catch(() => {}); // kortets knappar ritas strax efter att kortet öppnats (WebKit, #3604)
         if (await btn.count() !== 1) throw new Error(`${name}: kortet saknar knappen Visa linjen på kartan`);
         const text = (await btn.textContent()).trim();
         if (text !== 'Visa linjen på kartan') throw new Error(`${name}: knappens text är "${text}"`);
@@ -4579,7 +4580,10 @@ async function run(browser, vp) {
       // linjen visar namnet. Smal skärm provas inte med klick här: händelsens egen etikett ligger precis över linjens mitt och tar trycket.
       await lp.evaluate(() => document.getElementById('detail').querySelector('[data-close]')?.click());
       await openEvent(EVENT);
-      await lp.click('#detail [data-show-route]');
+      // Knappen är redan prövad med riktigt klick i checkView. Här öppnas kortet bara igen: i WebKit, efter att kortet stängts och öppnats
+      // på nytt, väntade Playwrights klick på att knappen skulle stå stilla tills tidsgränsen gick (#3604)
+      await lp.waitForSelector('#detail [data-show-route]', { state: 'attached', timeout: T.step });
+      await lp.evaluate(() => document.querySelector('#detail [data-show-route]').click());
       await lp.waitForSelector('#route-pop', { state: 'visible', timeout: T.step });
       await lp.waitForTimeout(400);
       const at = await box('.route-label:not([hidden])');
@@ -6844,6 +6848,8 @@ async function run(browser, vp) {
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       const notice = tp.locator('#focus-notice');
       await notice.waitFor({ state: 'visible', timeout: T.step });
+      // Först visas raden "Platsen laddas" (utan knappar) för en länk; beskedet med Försök igen kommer när hämtningen har misslyckats (#3604)
+      await tp.waitForSelector('#focus-notice.has-actions', { state: 'visible', timeout: T.step }).catch(() => {});
       const buttons = notice.locator('button');
       if (await buttons.count() !== 2) throw new Error(`beskedet ska ha Försök igen och Stäng, har ${await buttons.count()} knappar`);
       for (const b of await buttons.all()) {
@@ -9408,7 +9414,7 @@ async function run(browser, vp) {
       // och kravet är detsamma: handen (klassen on-place, som ger cursor: pointer) ska uppstå över platsen man följer. Där musen når sidan
       // används den som förut; bara när inga mushändelser kommit fram byter provet väg, och det står i resultatet.
       let via = 'mus';
-      const levererat = await pg.evaluate(() => window.__handDiag.dokument.pointermove + window.__handDiag.dokument.mousemove);
+      const levererat = await pg.evaluate(() => window.__handDiag.dokument.pointermove); // kartans hovring lyssnar på pointermove; Firefox med isMobile ger mousemove men ingen pekarhändelse (körning 49309890529, #1978)
       if (!pts.length && levererat === 0) {
         via = 'skickade pekarrörelser';
         for (const [x, y] of grid) {
@@ -16799,6 +16805,9 @@ async function run(browser, vp) {
       await ppAw.nav(() => Promise.all([pp.waitForEvent('load', { timeout: T.load }), pp.click(`#lang-menu [data-lang="${lang}"]`)])); // appens omladdning vid språkbyte
       await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await pp.waitForFunction(l => document.documentElement.lang === l && document.querySelectorAll('#lang-menu [data-lang]').length > 1, lang, { timeout: T.load });
+      // Laddningsrutan går bort före appens sista startsteg: ytan (Platt karta) återställs först när adressen är läst (js/main.js, takeReturnView).
+      // Vänta in att startens hämtningar är klara, annars läses ytan före återställningen (WebKit, #3604).
+      await pp.waitForLoadState('networkidle', { timeout: T.load }).catch(() => {});
     };
     try {
       if (THREE_LOCAL) {
@@ -22905,6 +22914,9 @@ async function run(browser, vp) {
           await tp.waitForFunction(s => document.querySelector(s)?.getAttribute('aria-expanded') === 'false', sel, { timeout: T.step })
             .catch(() => fel.push(`${namn}: aria-expanded blev inte false efter Escape`));
           await tp.waitForTimeout(150);
+          // Knappen kan ligga i en stängd meny (Meny i mobil). WebKit räknar inte om stilen för en knapp där, utan ger den senast uträknade
+          // (den öppna fyllningen). Visa knappen igen innan stilen läses (#3604)
+          await visa(sel);
           const igen = await las(sel);
           if (igen.bgKey !== stangd.bgKey) fel.push(`${namn}: knappen är kvar fylld (${igen.bgKey}) efter att menyn stängts`);
         } catch (e) {
