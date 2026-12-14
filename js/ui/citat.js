@@ -24,6 +24,9 @@ function span(quote) {
   return { start, end, edtf: quote.edtf ?? '' };
 }
 
+const DISMISS_KEY = 'hg-citat-dolt'; // × på raden i toppen (#3649): valet minns i webbläsaren
+const stored = () => { try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch { return false; } };
+
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -67,6 +70,7 @@ export class QuoteCard {
    */
   async renderStrip(date = new Date()) {
     if (!this.strip) return;
+    if (stored()) { this.strip.hidden = true; return; } // besökaren har stängt raden (#3649); kortet under Mer finns kvar
     const quote = await this.today(date); // källregistret (2,4 MB) laddas inte här utan när någon närmar sig källänken (se nedan)
     if (!quote) { this.strip.hidden = true; return; }
     const sameLang = quote.original.lang.split('-')[0] === LANG;
@@ -123,6 +127,19 @@ export class QuoteCard {
       });
       actions.append(a);
     }
+    // × som minns valet (#3649); texten på raden tar inte tryck, men knappen gör det
+    const close = el('button', 'qs-close');
+    close.type = 'button';
+    close.setAttribute('aria-label', ui('quote.strip.close')); close.title = ui('quote.strip.close');
+    const mark = el('span', null, '×'); mark.setAttribute('aria-hidden', 'true');
+    close.append(mark);
+    close.addEventListener('click', () => {
+      try { localStorage.setItem(DISMISS_KEY, '1'); } catch { /* utan lagring: raden är dold tills sidan laddas om */ }
+      this.stripObserver?.disconnect();
+      this.strip.hidden = true;
+      document.getElementById('year-jump')?.focus({ preventScroll: true });
+    });
+    head.append(close);
     const parts = [head, text, by, actions];
     if (translated) {
       const orig = el('blockquote', 'qs-original', quote.original.text);
@@ -212,6 +229,18 @@ export class QuoteCard {
       if (q.event) go.dataset.event = q.event;
       go.addEventListener('click', () => this.onGo?.(q));
       out.push(go);
+    }
+    // Har raden i toppen stängts med × (#3649) finns vägen tillbaka här: knappen visar raden igen och försvinner
+    if (stored()) {
+      const show = el('button', 'focus-action quote-restore', ui('quote.restoreStrip'));
+      show.type = 'button';
+      show.addEventListener('click', () => {
+        try { localStorage.removeItem(DISMISS_KEY); } catch { /* utan lagring: raden visas tills sidan laddas om */ }
+        this.renderStrip();
+        show.remove();
+        document.getElementById('quote-close')?.focus({ preventScroll: true });
+      });
+      out.push(show);
     }
     return out;
   }
