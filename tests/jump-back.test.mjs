@@ -83,6 +83,22 @@ test('Tillbaka återställer år och kamera, sparar historiken och lämnar synli
     assert.equal(elements['jump-back-button'].textContent, 'Tillbaka');
     elements['jump-back-button'].dispatchEvent(new Event('click'));
     assert.deepEqual(calls.length, 1, 'en äldre back anropas inte av en senare rad');
+    // Raden som ligger kvar medan ett tema följs (#3647): ingen timer, och tiden, Spela och Escape tar inte bort den
+    timers.clear();
+    back.offer({ year: 1325, camera }, elements.source, { to: -762, sticky: true });
+    assert.equal(timers.size, 0, 'ingen timer för en rad som ligger kvar');
+    timeline.dispatchEvent(new Event('change'));
+    timeline.playing = true; timeline.dispatchEvent(new Event('playstate')); timeline.playing = false;
+    doc.dispatchEvent(Object.assign(new Event('keydown'), { key: 'Escape' }));
+    doc.dispatchEvent(Object.defineProperty(new Event('pointerdown'), 'target', { value: {} }));
+    assert.equal(elements['jump-back'].hidden, false, 'raden ligger kvar');
+    // En vanlig rad rörs inte av clearSticky; den som ligger kvar tas bort av den
+    back.clearSticky();
+    assert.equal(elements['jump-back'].hidden, true);
+    back.offer({ year: 1325, camera }, elements.source);
+    back.clearSticky();
+    assert.equal(elements['jump-back'].hidden, false);
+    back.clear();
   } finally { globalThis.document = oldDocument; globalThis.window = oldWindow; }
 });
 
