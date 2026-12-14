@@ -9,7 +9,7 @@
 //   id        'focus' | 'view' | 'window' | 'categories'
 //   text      det som syns i märket
 //   title     förklaring som visas vid hovring och läses av skärmläsare (tom när texten säger allt)
-//   srPrefix  dold text före märkets text för skärmläsare ("Vald vy i Lager: ")
+//   srPrefix  dold text före märkets text för skärmläsare ("Valt förval i Lager: ")
 //   remove    null, eller { action, label }: action är 'focus' (samma som Tillbaka till hela tiden), 'view' (samma som Återställ i Lager)
 //             eller 'categories' (samma som Visa alla kategorier i Samtidigt); label är ×-knappens namn ("Ta bort Tema: Himlen (tillbaka till
 //             hela tiden)") och innehåller alltid märkets synliga text (WCAG 2.5.3, label in name)

@@ -505067,6 +505067,9 @@
      "source": "commons-vapen-djibouti"
     }
    ],
+   "includeEvents": [
+    "staden-djibouti"
+   ],
    "capitals": [
     {
      "name": {
@@ -508219,6 +508222,9 @@
      "license": "CC BY-SA 3.0",
      "source": "commons-vapen-gambia"
     }
+   ],
+   "includeEvents": [
+    "banjul-grundas"
    ],
    "capitals": [
     {

@@ -89,6 +89,11 @@ jobs:
         run: |
           python3 -m pip install pillow numpy
           python3 -I tests/terrang-test.py
+      - name: Kontrollera skogsverktygen (ESA WorldCover: rutlistan, filhuvudet, nivåvalet, PNG, och skogen inbakad i reliefen) utan nätverk (#3022)
+        run: |
+          python3 -m pip install pillow numpy
+          python3 -I tests/skog-varlden-test.py
+          python3 -I tests/skog-skiva-test.py
       - name: Kontrollera att hyde_forstudie.py väljer tidssteg med --kvar och --bara och slår ihop resultatrader (#8)
         run: python3 -I tests/hyde-test.py
       - name: Kontrollera odlad mark ur HYDE (blocksummering, klasser, längdkodning, summorna mot artikelns tabeller, källposten) utan nätverk (#3451)

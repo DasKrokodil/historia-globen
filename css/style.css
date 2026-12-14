@@ -402,6 +402,15 @@ body {
 .just-nu-reset:hover { border-color: var(--brass); color: var(--brass-light); }
 .just-nu :is(.just-nu-x, .just-nu-reset):focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .year-readout:has(.year-jump.fine) ~ .just-nu { margin-top: 10px; }
+@media (pointer: coarse) {
+  .just-nu-x, .just-nu-reset { position: relative; }
+  /* Utöka krysset in över det egna märket så att nästa knapp får hela sin träffyta. */
+  .just-nu-x::after, .just-nu-reset::after {
+    content: ""; position: absolute; top: 50%; transform: translateY(-50%); height: 44px;
+  }
+  .just-nu-x::after { right: -3px; width: 44px; }
+  .just-nu-reset::after { inset-inline: -1px; }
+}
 /* Låg liggande yta: detaljkortet ligger till höger om rubriken och fokusfältet strax under, så raden får inte växa i höjd eller bredd.
    Den blir en enda rad som rullar i sidled inuti sig själv (inte sidan) och slutar före kortet; fokusringen får luft av utfyllnaden (#3466). */
 @media (max-height: 480px) and (orientation: landscape) {
@@ -414,12 +423,26 @@ body {
    en enda rad som rullar i sidled inuti sig själv, som i låg liggande yta ovan: 30 px, kanten tonar ut åt höger (beslut 2026-12-13, #3563; förut bara i regionvyn).
    För en plats i platsens karta döljs den helt (samma beslut): platsens namn står i Följ-raden och i rutan (för skärmläsare), och Återställ vyn finns i Mer.
    Attributet data-focus sätts i js/ui/justnu.js. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) {
   .app.focusing .just-nu { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding: 3px; margin: 3px 0 0 -3px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
   .app.focusing .just-nu::-webkit-scrollbar { display: none; }
   .app.focusing .just-nu :is(.just-nu-title, .just-nu-chip, .just-nu-reset) { flex: none; }
   .app.focusing .just-nu-chip { max-width: none; white-space: nowrap; }
+}
+@media (max-width: 760px) {
   .app.app.region-view .masthead .just-nu[data-focus="place"] { display: none; }
+}
+/* Rullningen klipper vid kanten. Låt osynlig utfyllnad och negativa marginaler
+   ta ut varandra, så att den synliga raden ligger kvar och tar lika mycket plats. */
+@media (pointer: coarse) {
+  .app.focusing .just-nu { padding-block: 8px; margin-block: -2px -5px; }
+  .app.focusing .year-readout:has(.year-jump.fine) ~ .just-nu { margin-top: 5px; }
+}
+@media (pointer: coarse) and (max-width: 760px) and (orientation: portrait) {
+  /* Lägg mer av träffytan nedåt, fri från språk- och panelknapparna ovanför. */
+  .app.focusing .just-nu { padding-block: 3px 13px; margin-block: 3px -10px; }
+  .app.focusing .year-readout:has(.year-jump.fine) ~ .just-nu { margin-top: 10px; }
+  .just-nu-x::after, .just-nu-reset::after { top: calc(50% + 5px); }
 }
 
 .top-actions {
@@ -1302,6 +1325,7 @@ body {
 
 /* Quiz (#65): samma dialog som introduktionen. Efter svaret visas årtalen, rätt svar och fun factens källor. */
 .quiz-option { display: grid; gap: 3px; }
+@media (pointer: coarse) { .quiz-option { min-height: 44px; } }
 .quiz-option-title { font: 600 13px/1.25 var(--f-body); }
 .quiz-option-rank { font: 600 12px/1.2 var(--f-mono); color: var(--brass); }
 .quiz-option-time { font: 400 11.5px/1.3 var(--f-mono); color: var(--parchment-dim); }
@@ -1859,7 +1883,7 @@ html.calm .year-tip { animation: none; }
   font: 400 12.5px/1.4 var(--f-body); color: var(--parchment);
 }
 .flat-region[hidden] { display: none; }
-.flat-region-name { margin: 0; font: 400 11px/1.3 var(--f-mono); color: var(--brass); letter-spacing: .04em; }
+.flat-region-name { margin: 0; font: 400 12px/1.3 var(--f-mono); color: var(--brass); letter-spacing: .04em; }
 .flat-region-note { margin: 3px 0 6px; opacity: .85; }
 .flat-region-context { display: none; margin: 0; }
 /* Hur man får fakta (#1978): bara där den långa raden är dold, och då en egen kort rad; på bred yta slutar den långa raden med samma mening */
@@ -1969,7 +1993,7 @@ html.calm .year-tip { animation: none; }
 /* Raderna i platsens lista får markörernas nummer medan regionvyn är öppen, och en ram när de är markerade */
 .region-num {
   display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-right: 6px; padding: 0 3px; box-sizing: border-box;
-  vertical-align: 1px; border-radius: 50%; font: 600 10.5px/1 var(--f-mono); color: var(--night); background: var(--brass);
+  vertical-align: 1px; border-radius: 50%; font: 600 12px/1 var(--f-mono); color: var(--night); background: var(--brass);
 }
 .region-num.is-whole { border-radius: 6px; }
 .region-num.is-approx { outline: 1.5px dashed var(--card-dim, var(--parchment-dim)); outline-offset: 1.5px; }
@@ -1982,7 +2006,7 @@ html.calm .year-tip { animation: none; }
   .flat-region { top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 4px 4px 4px 10px; }
   .flat-region-legend { order: 3; flex-basis: 100%; margin: 0 0 4px; font-size: 11.5px; }
   .flat-region-note { display: none; }
-  .flat-region-context { display: block; order: 3; flex-basis: 100%; margin: 0 0 2px; font-size: 11.5px; }
+  .flat-region-context { display: block; order: 3; flex-basis: 100%; margin: 0 0 2px; font-size: 12px; }
   .flat-region-next { order: 2; flex-basis: 100%; margin: 0 0 2px; font-size: 11.5px; }
   .flat-region-ground { order: 4; flex-basis: 100%; margin: 0 0 4px; box-sizing: border-box; }
   .flat-region-back { min-height: 44px; flex: none; }
@@ -2004,7 +2028,7 @@ html.calm .year-tip { animation: none; }
   .globe-region-chip { z-index: var(--z-regionruta); display: grid; justify-items: start; gap: 2px 8px; padding: 4px 4px 4px 10px; }
   .globe-region-chip[hidden] { display: none; }
   .globe-region-chip .flat-region-note { display: none; }
-  .globe-region-chip .flat-region-context { display: block; order: 3; margin: 0; font-size: 11.5px; } /* den korta raden i stället för den långa (#1956), se kommentaren vid Platt vy nedan */
+  .globe-region-chip .flat-region-context { display: block; order: 3; margin: 0; font-size: 12px; } /* den korta raden i stället för den långa (#1956), se kommentaren vid Platt vy nedan */
   .globe-region-chip .flat-region-next { order: 2; flex-basis: 100%; margin: 0 0 2px; font-size: 11.5px; }
   .globe-region-chip .flat-region-legend { order: 3; flex-basis: 100%; margin: 0; font-size: 11.5px; }
   .globe-region-chip .flat-region-back { flex: none; }
@@ -2246,7 +2270,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .controls { position: relative; }
 .next-pause {
   position: absolute; top: 0; left: calc(50% + 250px); max-width: calc(50% - 260px);
-  font: 400 11px/32px var(--f-mono); color: var(--parchment-dim);
+  font: 400 12px/32px var(--f-mono); color: var(--parchment-dim);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
 }
 /* Pauserna och "Spela klart" när man följer ett krig (#244): till vänster om knapparna i bred skärm,
@@ -3890,6 +3914,7 @@ span.theme-event:hover { background: none; outline: none; }
      tidsreglagets rad (z-index som fokusraden): raden är en genomskinlig ruta över hela bredden som annars tog trycket på knappen. Inline-stilen top
      från legend.js måste överstyras; utseendet och den öppna listan är oförändrade. */
   .app.app.focusing.focus-var:not(.lesson):not(.lesson-notice):not(.touring) .religion-legend { top: calc(100dvh - 110px) !important; z-index: var(--z-fokus); }
+  .app.app.focusing.focus-var:not(.lesson):not(.lesson-notice):not(.touring) .religion-legend[data-low-top] { top: 8px !important; } /* js/ui/legend.js: i låg liggande yta täcks knappen av följarket när den ligger 110 px över kanten (#3606), så den flyttas överst */
 }
 @media (min-width: 761px) and (max-height: 480px) {
   .funfact { max-height: calc(100dvh - 140px - 118px); }
@@ -4029,7 +4054,7 @@ span.theme-event:hover { background: none; outline: none; }
   /* Rutan i Platt vy som den på globen (#1900): rubrik och knapp, utan den långa texten */
   .app.region-view .flat-region:not([hidden]) { display: grid; justify-items: start; gap: 2px 8px; padding: 4px 4px 4px 10px; }
   .app.region-view .flat-region .flat-region-note { display: none; }
-  .app.region-view .flat-region .flat-region-context { display: block; order: 3; margin: 0; font-size: 11.5px; }
+  .app.region-view .flat-region .flat-region-context { display: block; order: 3; margin: 0; font-size: 12px; }
   .app.region-view .flat-region .flat-region-next { order: 2; flex-basis: 100%; margin: 0 0 2px; font-size: 11.5px; }
   .app.region-view .flat-region .flat-region-legend { order: 3; flex-basis: 100%; margin: 0; font-size: 11.5px; }
   .app.region-view .flat-region .flat-region-ground { order: 4; margin: 0; }
@@ -4415,7 +4440,7 @@ span.theme-event:hover { background: none; outline: none; }
    Knappen syns på dator och stående mobil (#3550) och döljs i låga fönster, till exempel en liggande telefon. Skiljelinjen på globen är en lodrät mässingslinje
    med en riktig range som knopp: spåret är osynligt och bara knoppen tar emot tryck (pointer-events), så att dragning på globen runt den fungerar som vanligt. */
 @media (max-height: 600px) { .btn-compare { display: none; } } /* liggande telefon och låga fönster: för lite plats för reglaget; stående mobil är med (#3550) */
-.year-side { align-self: center; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.year-side { align-self: center; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .year-side[hidden] { display: none; }
 .year-jump-2[hidden] { display: none; }
 /* I jämförelsen delar de två årtalen sidhuvudet: mindre siffror, och bredare platta så att båda ryms på en rad */
@@ -4467,7 +4492,6 @@ span.theme-event:hover { background: none; outline: none; }
   .app.comparing .year-jump-2 { display: none; }
   .app.comparing .masthead { max-width: none; }
   .app.comparing .year-big { font-size: 34px; }
-  .app.comparing .year-side { font-size: 10px; }
   .compare-bar { flex-wrap: wrap; gap: 6px 10px; margin: 0 8px 6px; }
   .compare-label { display: none; } /* siffran och "Efter" står i knappen */
   .compare-jump { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 6px 16px; font-variant-numeric: lining-nums tabular-nums; }
