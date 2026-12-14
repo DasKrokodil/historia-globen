@@ -1,0 +1,3 @@
+# ESA WorldCover 2021 v200, Öland (2 rutor, cirka 24 + 56 MB). CC BY 4.0, källkontroll: docs/granskningar/2026-12-11-skogsdata-kallkontroll.md
+https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E015_Map.tif	ESA_WorldCover_10m_2021_v200_N54E015_Map
+https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E015_Map.tif	ESA_WorldCover_10m_2021_v200_N57E015_Map

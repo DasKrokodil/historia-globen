@@ -46,6 +46,13 @@ def main():
     check([i for i, _ in t.kvar_platser({**places, 'utan': {'id': 'utan', 'type': 'country'}}, set(), antal=None)] == ['fem', 'sex', 'tio', 'stor'],
           'kvar: en plats utan gräns hoppas över')
     check(all(5 <= s <= 45 for _, s in kvar), 'kvar: spannet anges i grader')
+    # En ram över datumlinjen (Tuvalu) hoppas över i stället för att stoppa hela omgången
+    dl = {**places, 'ö': plats('ö', 176, 0, 179.9, 3.9)}
+    dl['ö']['boundary']['geometry']['coordinates'][0][0] = [[176, 0], [179.9, 0], [179.9, 3.9], [176, 3.9], [176, 0]]
+    fr_o = t.ram(dl['ö'], 'ö')
+    check(t.over_datumlinjen([174.0, -11.0, 181.8, -3.8]) and not t.over_datumlinjen([-90.6, 14.6, -86.4, 19.8]), 'over_datumlinjen')
+    if t.over_datumlinjen(fr_o):
+        check('ö' not in [i for i, _ in t.kvar_platser(dl, set(), antal=None)] and t.skippade_datumlinje(dl, set()) == ['ö'], 'kvar: ramar över datumlinjen hoppas över och redovisas')
     check(t.markstorlek(places['stor']) < 15 < t.markstorlek(places['enorm']), 'markstorlek: landets ruta på marken avgör om platsen får platsens karta')
 
     # Terrängfilerna som redan finns: -small räknas inte som en egen plats
