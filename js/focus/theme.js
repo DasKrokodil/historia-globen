@@ -28,7 +28,7 @@ export function entry(app) {
       text: `${events}${linesText}`,
       start: { text: ui('theme.scope.start', { year }) },
       lines: !lines ? null : { text: ui(f.linesOnly && !layerOff ? 'theme.lines.all' : 'theme.lines.theme'),
-        note: ui(layerOff ? 'theme.lines.off' : f.linesOnly ? 'theme.lines.onlyTheme' : 'theme.lines.everything') },
+        note: layerOff ? ui('theme.lines.off', { layer: ui('layer.routes') }) : ui(f.linesOnly ? 'theme.lines.onlyTheme' : 'theme.lines.everything') },
     };
   }
   /** Temats introduktionskort (#398), med händelserna i tidsordning. Knappen Fakta i fokusraden öppnar det igen. */
