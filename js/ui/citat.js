@@ -88,8 +88,13 @@ export class QuoteCard {
       text.lang = quote.original.lang;
     }
     const by = el('p', 'qs-by');
-    by.append(el('span', 'qs-person', `— ${quote.person ? t(quote.person) : ''}`));
-    if (quote.work) by.append(el('span', 'qs-work', `, ${t(quote.work)}`));
+    if (quote.person) {
+      by.append(el('span', 'qs-person', `— ${t(quote.person)}`));
+      if (quote.work) by.append(el('span', 'qs-work', `, ${t(quote.work)}`));
+    } else if (quote.work) {
+      // Texter utan enskild upphovsperson (Magna Carta, FN:s förklaring): verket står ensamt och döljs inte i smal vy, annars blir raden "— , " eller bara ett årtal.
+      by.append(el('span', 'qs-person', `— ${t(quote.work)}`));
+    }
     by.append(el('span', 'qs-year', formatEventTime(span(quote))));
     const actions = el('p', 'qs-actions');
     const sourceId = quote.sources?.[0]?.id;
