@@ -28,7 +28,7 @@ export function createJustNu(app) {
     if (!views) return null;
     const id = app.layers.currentView();
     const found = views.views.find(v => v.id === id);
-    return { id, name: found ? found.name : views.custom, isDefault: id !== null && id === (views.defaultView ?? 'standard') };
+    return { id, name: found ? found.name : ui('justnu.viewCustom'), isDefault: id !== null && id === (views.defaultView ?? 'standard') };
   }
 
   // Det ×:en gör. Varje åtgärd är den befintliga kontrollens egen väg (se rubriken), inte en ny.
@@ -117,6 +117,13 @@ export function createJustNu(app) {
     reset.textContent = model.reset.text;
     reset.title = model.reset.title;
   }
+
+  // Bara en Återställ vyn (#3610): medan raden Just nu syns ligger återställningen där, och knappen i Mer döljs (annars finns två lika knappar). Raden
+  // kan döljas av css (liggande telefon, platsens karta), så synligheten mäts när Mer öppnas, inte när raden byggs.
+  const restart = $('btn-restart');
+  const syncRestart = () => { restart.hidden = !root.hidden && root.getClientRects().length > 0; };
+  // På mobil öppnas Mer via menyknappen (#more-toggle), på dator via #btn-more
+  if (restart) for (const id of ['btn-more', 'more-toggle']) $(id)?.addEventListener('click', syncRestart, true);
 
   return { update };
 }

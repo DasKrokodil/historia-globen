@@ -17233,7 +17233,7 @@ async function run(browser, vp) {
 
   // #3416 (beslut 8 i #3394): Vad betyder symbolerna? sist i Lager. Texterna ska vara samma som i språkfilerna, och bara det koden och dokumenten styrker
   await check('Lager: Vad betyder symbolerna? förklarar medaljen, klungan, religionens kors och statens symbol (#3416)', async () => {
-    const legendKeys = ['legend.symbols.medal', 'legend.symbols.major', 'legend.symbols.arc', 'legend.symbols.cluster', 'legend.symbols.religion', 'legend.symbols.state', 'legend.symbols.person'];
+    const legendKeys = ['legend.symbols.medal', 'legend.symbols.major', 'legend.symbols.arc', 'legend.symbols.cluster', 'legend.symbols.faded', 'legend.symbols.religion', 'legend.symbols.state', 'legend.symbols.person'];
     // Språkfilens text med samma blanksteg som sidans (franskans hårda mellanrum blir vanligt mellanrum i read)
     const ui = lang => Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'ui', `${lang}.json`), 'utf8'))).map(([k, v]) => [k, typeof v === 'string' ? v.replace(/\s+/g, ' ') : v]));
     const read = async pg => pg.evaluate(() => ({
@@ -20460,6 +20460,89 @@ async function run(browser, vp) {
       }
     }
     return 'kortet under menyraden och etiketten på en rad, 800 × 360 och 844 × 390, sv och en';
+  });
+
+  // #3610 (beslut 2026-12-14, UX-granskningen före 6.8.0), punkt 1: är Jämför på i stående mobil och telefonen vrids liggande, stod läget kvar och Före/Efter-årtalen
+  // lades över stegraden och Visste du?-märket. Jämförelsen avslutas nu med samma besked som länken och knappen ger ("behöver ett högre fönster").
+  await check('Jämför avslutas när telefonen vrids liggande, med beskedet om ett högre fönster (#3610)', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
+    try {
+      await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+      await tp.goto(`${BASE}?ny=vrid3610#y=1500`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.click('#more-toggle');
+      await tp.waitForSelector('#btn-compare', { state: 'visible', timeout: T.step });
+      await tp.click('#btn-compare');
+      await tp.waitForSelector('#compare-bar', { state: 'visible', timeout: T.step });
+      if (!(await tp.evaluate(() => document.getElementById('app').classList.contains('comparing')))) throw new Error('jämförelsen startade inte i stående mobil');
+      await tp.setViewportSize({ width: 800, height: 360 }); // telefonen vrids liggande
+      await tp.waitForFunction(() => !document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step })
+        .catch(() => { throw new Error('jämförelsen står kvar efter vridningen till liggande'); });
+      const m = await tp.evaluate(() => ({ bar: !document.getElementById('compare-bar').hidden && document.getElementById('compare-bar').getClientRects().length > 0,
+        pressed: document.getElementById('btn-compare').getAttribute('aria-pressed'), flag: document.getElementById('globe-canvas').dataset.compare ?? null,
+        notice: document.getElementById('link-notice-text').textContent }));
+      if (m.bar || m.pressed === 'true' || m.flag) throw new Error(`jämförelsens delar finns kvar: ${JSON.stringify(m)}`);
+      if (!/högre fönster/.test(m.notice)) throw new Error(`beskedet saknas eller är fel: "${m.notice}"`);
+      if (errs.length) throw new Error(`sidfel ${errs[0]}`);
+      // Vrids telefonen tillbaka går jämförelsen att starta igen
+      await tp.setViewportSize({ width: 400, height: 800 });
+      await tp.waitForTimeout(500);
+      return 'avslutad vid vridning till 800 × 360 med beskedet "behöver ett högre fönster"';
+    } finally { await stangSida(tctx); }
+  });
+
+  // #3610, punkt 2 och 3: en rad om tonade markörer i Vad betyder symbolerna? (förut bara i Hjälp), chippet för ett ändrat förval i Just nu heter "Förval ändrat"
+  // (inte "Anpassad") och bara en Återställ vyn syns: den i Just nu-raden medan raden syns, annars den i Mer.
+  await check('Vad betyder symbolerna? har en rad om tonade markörer, Just nu säger Förval ändrat och bara en Återställ vyn syns (#3610)', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
+    try {
+      await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+      await tp.goto(`${BASE}?ny=tonad3610#y=1889&f=place:frankrike`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#just-nu:not([hidden]) .just-nu-chip', { state: 'attached', timeout: T.step });
+      // Mer-menyn: på mobil ligger den i Meny; knappen Mer (#btn-more) öppnar menyn med Återställ vyn
+      const oppnaMer = async () => {
+        if (await tp.isVisible('#more-toggle') && await tp.isHidden('#btn-more')) { await tp.click('#more-toggle'); await tp.waitForTimeout(300); }
+        if (await tp.isVisible('#btn-more') && await tp.isHidden('#extra-menu')) await tp.click('#btn-more');
+        await tp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
+      };
+      const faded = await tp.evaluate(() => [...document.querySelectorAll('#layer-symbols .layer-symbols-list li')].map(li => li.textContent.trim()).filter(x => /^Tonad medalj/.test(x)));
+      if (faded.length !== 1 || !/nära i tid men inte samtida/.test(faded[0])) throw new Error(`raden om tonade markörer saknas i Vad betyder symbolerna?: ${JSON.stringify(faded)}`);
+      const chips = await tp.evaluate(() => [...document.querySelectorAll('#just-nu .just-nu-chip')].map(li => li.textContent.replace(/[×✕]/g, '').trim()));
+      if (chips.some(c => /Anpassad/.test(c)) || !chips.some(c => /Förval ändrat/.test(c))) throw new Error(`chippen för ett ändrat förval heter inte "Förval ändrat": ${JSON.stringify(chips)}`);
+      // En enda Återställ vyn: raden Just nu syns, då är knappen i Mer dold
+      await oppnaMer();
+      const medRaden = await tp.evaluate(() => ({ rad: document.getElementById('just-nu-reset').getClientRects().length > 0, mer: document.getElementById('btn-restart').getClientRects().length > 0 }));
+      if (!medRaden.rad || medRaden.mer) throw new Error(`medan raden Just nu syns ska bara raden ha Återställ vyn: ${JSON.stringify(medRaden)}`);
+      // Utan något som följs finns raden inte, och då är knappen i Mer kvar
+      await tp.keyboard.press('Escape');
+      await tp.goto(`${BASE}?ny=tonad3610b#y=1889`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await oppnaMer();
+      await tp.waitForSelector('#btn-restart', { state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(`sidfel ${errs[0]}`);
+      return 'raden om tonade markörer finns, chippet säger Förval ändrat, och Återställ vyn finns på ett ställe åt gången';
+    } finally { await stangSida(tctx); }
+  });
+
+  // #3610, punkt 4: första besöket i låg liggande yta: Visste du?-kortet väntar tills tipset vid tidslinjen är stängt, och tipsets kryss ligger inom bilden
+  await check('första besöket i liggande telefon: Visste du?-kortet väntar och tipsets kryss ligger inom bildkanten (#3610)', async () => {
+    for (const [width, height] of [[800, 360], [667, 375], [844, 390]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}?ny=forsta3610x${width}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#year-tip:not([hidden])', { timeout: T.step });
+        await tp.waitForTimeout(1500);
+        const f = await tp.evaluate(() => { const c = document.getElementById('year-tip-close').getBoundingClientRect(); return { bottom: c.bottom, right: c.right, h: innerHeight, w: innerWidth, kort: getComputedStyle(document.getElementById('funfact')).display }; });
+        if (f.bottom > f.h + 0.5 || f.right > f.w) throw new Error(`${width}×${height}: tipsets kryss sticker utanför bilden: ${JSON.stringify(f)}`);
+        if (f.kort !== 'none') throw new Error(`${width}×${height}: Visste du?-kortet ska vänta vid första besöket i liggande yta: ${JSON.stringify(f)}`);
+        await tp.tap('#year-tip-close');
+        await tp.waitForFunction(() => getComputedStyle(document.getElementById('funfact')).display !== 'none', null, { timeout: T.step });
+        if (errs.length) throw new Error(`sidfel ${errs[0]}`);
+      } finally { await stangSida(tctx); }
+    }
+    return 'kortet väntar och krysset ligger inom bilden i 800×360, 667×375 och 844×390; efter krysset visas kortet';
   });
 
   // #3606 (UX-granskning före 6.8.0): i liggande telefon låg teckenförklaringens knapp (Odlad mark, religionerna) under stegknapparna och, medan ett land
