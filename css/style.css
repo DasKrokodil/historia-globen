@@ -2358,7 +2358,6 @@ details.used-by summary:hover { color: var(--parchment); }
   .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-facts { order: 5; }
   .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-exit { order: 6; }
 }
-}
 .focus-notice {
   position: absolute; z-index: var(--z-fokus); left: 50%; bottom: 118px; transform: translateX(-50%);
   max-width: min(520px, calc(100vw - 32px)); margin: 0; padding: 9px 13px;
