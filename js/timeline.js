@@ -336,7 +336,10 @@ export class Timeline extends EventTarget {
   /** Händelsens tid på reglaget: hela år, eller datum ur edtf i fokusläget för korta krig. */
   spanOf(e) { return this.focus?.fine ? edtfSpan(e) : [e.start, e.end]; }
   // Avrundning för visning får inte flytta ett valt år till nästa reglage (#2152).
+  // I Fokus räknas steget i hela år (stepUnit), så året visas exakt: klockan, knappen och raden om hoppet ska säga samma år som händelsen
+  // börjar på (7051 f.Kr., inte 7100 f.Kr. som reglagets grova steg i djup tid, #3639).
   displayYear(y) {
+    if (this.focus) return Math.round(y);
     const scale = this.scaleAt(y), rounded = roundToStep(y, scale);
     return rounded > scale.to ? y : rounded;
   }
