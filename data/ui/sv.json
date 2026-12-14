@@ -88,6 +88,8 @@
   "focus.facts": "Fakta",
   "focus.prevEvent": "Föregående händelse",
   "focus.nextEvent": "Nästa händelse",
+  "focus.scrub": "Spola tiden",
+  "focus.eventCount": "Händelse {n} av {total}",
   "focus.prevShort": "‹ Föregående",
   "focus.nextShort": "Nästa ›",
   "focus.tab.all": "Alla",
@@ -172,6 +174,11 @@
   "theme.lines.everything": "Alla linjer syns i full styrka.",
   "theme.lines.off": "Lagret {layer} är av, så inga linjer syns. Visa temats linjer slår på det.",
   "theme.layersOn": "Lagren {layers} slogs på så att temat syns.",
+  "theme.contents": "Innehåll ({count})",
+  "theme.layers.title": "Kartlager",
+  "theme.current": "Aktuellt",
+  "theme.aboutButton": "Om temat",
+  "justnu.openTheme": "Öppna kortet om temat {name}",
   "focus.tab.places": "Länder och landskap",
   "focus.note.places": "Följ en plats: händelserna på globen som ligger inom platsens dagens gräns, i tidsordning. Det är ett urval av platser, inte alla. Platsen visar alla sina händelser oavsett kategorival; dina kategorier gäller igen när du avslutar.",
   "place.label": "Plats",
@@ -1285,5 +1292,7 @@
   "quote.strip.hideOriginal": "Dölj originalet",
   "quote.strip.less": "Visa mindre",
   "quote.strip.more": "Visa hela",
+  "quote.strip.close": "Dölj Dagens citat (finns kvar i Mer)",
+  "quote.restoreStrip": "Visa citatet under årtalet igen",
   "quote.strip.originalLang": "Visa originalet ({lang})"
 }

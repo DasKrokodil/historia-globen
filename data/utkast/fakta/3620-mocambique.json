@@ -1,0 +1,117 @@
+{
+  "schema": "historia-globen/events@1",
+  "status": "förslag",
+  "notes": "FÖRSLAG ur Wikidata, inte källkontrollerat. Varje post är review \"draft\" och saknar summary. Öppna en källa om händelsen (till exempel Wikipedia-sidan i kandidat.wikipedia), jämför år och plats med Wikidata, skriv en egen sammanfattning på svenska och sätt category själv; kandidat.kategoriForslag är bara en gissning ur klassen (P31). Är källorna oense: \"Källorna skiljer sig\" i note. Programmet sätter aldrig two-sources. Ta bort fältet kandidat och flytta posten till data/handelser/<period>.json enligt docs/kallor.md. Appen läser inte den här filen. start/end är astronomiska år (Wikidatas JSON har inget år 0, så N f.Kr. är omräknat till 1 - N).",
+  "generated": {
+    "date": "2026-12-14",
+    "tool": "tools/faktakandidater.py",
+    "urval": {
+      "period": null,
+      "region": null,
+      "land": "Q1029",
+      "antal": 25,
+      "grundade": true
+    },
+    "traffar": 181,
+    "finnsRedan": 3,
+    "kandidater": 167,
+    "troligaDubbletter": 3,
+    "valda": 25,
+    "bortsorterade": {
+      "saknar etikett på svenska och engelska": 11
+    },
+    "perVarldsdel": {
+      "Afrika": 24,
+      "Amerika": 1
+    },
+    "perKategoriForslag": {
+      "okänd": 21,
+      "katastrofer": 2,
+      "krig": 1,
+      "halsa": 1
+    },
+    "krig": 1
+  },
+  "duplicates": [
+    {
+      "wikidata": "Q3780537",
+      "titel": "Gaza Empire",
+      "start": 1824,
+      "finns": [
+        {
+          "id": "osmanska-riket",
+          "skal": "namnet"
+        },
+        {
+          "id": "rozviriket",
+          "skal": "namnet"
+        },
+        {
+          "id": "asanteriket-grundas",
+          "skal": "namnet"
+        },
+        {
+          "id": "oyoriket",
+          "skal": "namnet"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q20060561",
+      "titel": "Save University",
+      "start": 2006,
+      "finns": [
+        {
+          "id": "ips-celler-i-kyoto-2006",
+          "skal": "namnet"
+        },
+        {
+          "id": "universitetet-i-djibouti",
+          "skal": "namnet"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q18228668",
+      "titel": "Cine África",
+      "start": 1948,
+      "finns": [
+        {
+          "id": "person-nelson-mandela",
+          "skal": "namnet"
+        },
+        {
+          "id": "person-nadine-gordimer",
+          "skal": "namnet"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {"id": "wd-q60856236", "start": 1940, "end": 1940, "precision": 11, "edtf": "1940", "location": {"type": "Point", "coordinates": [32.5742, -25.9691]}, "title": {"en": "Ecclesiastical Province of Maputo"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q60856236", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q124098638"], "datumEgenskap": "P571", "wikidataTid": "+1940-09-04T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": null, "sprakversioner": 1, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q890774", "start": 1947, "end": 1947, "precision": 9, "edtf": "1947", "location": {"type": "Point", "coordinates": [32.9046, -26.0387]}, "title": {"en": "Estação de Biologia Marítima"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q890774", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q195339"], "datumEgenskap": "P571", "wikidataTid": "+1947-00-00T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": null, "sprakversioner": 4, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q874761", "start": 1954, "end": 1954, "precision": 11, "edtf": "1954", "location": {"type": "Point", "coordinates": [36.8872, -17.8764]}, "title": {"en": "Roman Catholic Diocese of Quelimane"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q874761", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q3146899"], "datumEgenskap": "P571", "wikidataTid": "+1954-10-06T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Diocese_of_Quelimane"}, "sprakversioner": 16, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q874028", "start": 1957, "end": 1957, "precision": 9, "edtf": "1957", "location": {"type": "Point", "coordinates": [40.55, -12.9667]}, "title": {"en": "Roman Catholic Diocese of Pemba"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q874028", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q3146899"], "datumEgenskap": "P571", "wikidataTid": "+1957-01-01T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Diocese_of_Pemba"}, "sprakversioner": 15, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q10327164", "start": 1960, "end": 1960, "precision": 11, "edtf": "1960", "location": {"type": "Point", "coordinates": [39.5588, -11.6628]}, "title": {"en": "Mueda massacre"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q10327164", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": "katastrofer", "klasser": ["Q3199915"], "datumEgenskap": "P585", "wikidataTid": "+1960-06-16T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": null, "sprakversioner": 3, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q613351", "start": 1962, "end": 1962, "precision": 11, "edtf": "1962", "location": {"type": "Point", "coordinates": [33.5834, -16.1541]}, "title": {"en": "Roman Catholic Diocese of Tete"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q613351", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q3146899"], "datumEgenskap": "P571", "wikidataTid": "+1962-05-06T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Roman_Catholic_Diocese_of_Tete"}, "sprakversioner": 14, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q869729", "start": 1962, "end": 1962, "precision": 11, "edtf": "1962", "location": {"type": "Point", "coordinates": [35.3793, -23.8631]}, "title": {"en": "Roman Catholic Diocese of Inhambane"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q869729", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q3146899"], "datumEgenskap": "P571", "wikidataTid": "+1962-08-03T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Roman_Catholic_Diocese_of_Inhambane"}, "sprakversioner": 14, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q871201", "start": 1963, "end": 1963, "precision": 9, "edtf": "1963", "location": {"type": "Point", "coordinates": [35.2333, -13.3167]}, "title": {"en": "Roman Catholic Diocese of Lichinga"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q871201", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q3146899"], "datumEgenskap": "P571", "wikidataTid": "+1963-01-01T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Diocese_of_Lichinga"}, "sprakversioner": 14, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q21484964", "start": 1968, "end": 1968, "precision": 9, "edtf": "1968", "location": {"type": "Point", "coordinates": [32.5471, -25.9442]}, "title": {"en": "São José de Lhanguene"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q21484964", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q44613"], "datumEgenskap": "P571", "wikidataTid": "+1968-00-00T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": null, "sprakversioner": 1, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q878110", "start": 1970, "end": 1970, "precision": 9, "edtf": "1970", "location": {"type": "Point", "coordinates": [33.65, -25.05]}, "title": {"en": "Roman Catholic Diocese of Xai-Xai"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q878110", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q3146899"], "datumEgenskap": "P571", "wikidataTid": "+1970-01-01T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Diocese_of_Xai-Xai"}, "sprakversioner": 16, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q5172836", "start": 1981, "end": 1981, "precision": 9, "edtf": "1981", "location": {"type": "Point", "coordinates": [32.5722, -25.9729]}, "title": {"en": "Correios de Moçambique"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q5172836", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q4830453", "Q49845"], "datumEgenskap": "P571", "wikidataTid": "+1981-00-00T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Correios_de_Mo%C3%A7ambique"}, "sprakversioner": 6, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q1364110", "start": 1984, "end": 1984, "precision": 11, "edtf": "1984", "location": {"type": "Point", "coordinates": [34.85, -19.8333]}, "title": {"en": "Roman Catholic Archdiocese of Beira"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q1364110", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q105390172"], "datumEgenskap": "P571", "wikidataTid": "+1984-06-04T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Archdiocese_of_Beira"}, "sprakversioner": 16, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q680241", "start": 1990, "end": 1990, "precision": 9, "edtf": "1990", "location": {"type": "Point", "coordinates": [33.45, -19.1167]}, "title": {"en": "Roman Catholic Diocese of Chimoio"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q680241", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q3146899"], "datumEgenskap": "P571", "wikidataTid": "+1990-00-00T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Diocese_of_Chimoio"}, "sprakversioner": 15, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q872792", "start": 1991, "end": 1991, "precision": 11, "edtf": "1991", "location": {"type": "Point", "coordinates": [40.6728, -14.5428]}, "title": {"en": "Roman Catholic Diocese of Nacala"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q872792", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q3146899"], "datumEgenskap": "P571", "wikidataTid": "+1991-10-11T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Diocese_of_Nacala"}, "sprakversioner": 14, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q869347", "start": 1993, "end": 1993, "precision": 11, "edtf": "1993", "location": {"type": "Point", "coordinates": [36.9833, -15.4667]}, "title": {"en": "Roman Catholic Diocese of Gurué"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q869347", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q3146899"], "datumEgenskap": "P571", "wikidataTid": "+1993-12-06T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Diocese_of_Gur%C3%BA%C3%A8"}, "sprakversioner": 14, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q2691521", "start": 2002, "end": 2002, "precision": 11, "edtf": "2002", "location": {"type": "Point", "coordinates": [32.1738, -25.5923]}, "title": {"en": "Tenga rail disaster"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q2691521", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q1078765", "Q17005145"], "datumEgenskap": "P585", "wikidataTid": "+2002-05-25T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Tenga_rail_disaster"}, "sprakversioner": 4, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q1135256", "start": 2006, "end": 2006, "precision": 9, "edtf": "2006", "location": {"type": "Point", "coordinates": [32.5764, -25.9153]}, "title": {"en": "Dockanema"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q1135256", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q220505"], "datumEgenskap": "P571", "wikidataTid": "+2006-01-01T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Dockanema"}, "sprakversioner": 9, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q137755646", "start": 2006, "end": 2006, "precision": 9, "edtf": "2006", "location": {"type": "Point", "coordinates": [32.5822, -25.9589]}, "title": {"en": "Lambda (Mozambican organization)"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q137755646", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q64606659", "Q79913"], "datumEgenskap": "P571", "wikidataTid": "+2006-00-00T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Lambda_(Mozambican_organization)"}, "sprakversioner": 1, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q6143095", "start": 2006, "end": 2006, "precision": 11, "edtf": "2006", "location": {"type": "Point", "coordinates": [33.583, -21.324]}, "title": {"en": "2006 Mozambique earthquake"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q6143095", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": "katastrofer", "klasser": ["Q7944"], "datumEgenskap": "P585", "wikidataTid": "+2006-02-22T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/2006_Mozambique_earthquake"}, "sprakversioner": 4, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q90571221", "start": 2009, "end": 2009, "precision": 9, "edtf": "2009", "location": {"type": "Point", "coordinates": [-120.2058, 39.3273]}, "title": {"en": "Marine Megafauna Foundation"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q90571221", "kandidat": {"varldsdel": "Amerika", "kategoriForslag": null, "klasser": ["Q163740"], "datumEgenskap": "P571", "wikidataTid": "+2009-01-01T00:00:00Z", "land": {"sv": "USA", "en": "United States"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Marine_Megafauna_Foundation"}, "sprakversioner": 1, "arHandelse": false, "dubbletter": [], "kontroll": ["klassen (P31) är ingen händelse enligt Wikidata, till exempel en byggnad eller ett område: avgör om det finns en händelse att visa, till exempel att den byggs eller grundas"]}, "place": {"sv": "USA (i dag)", "en": "United States (today)"}},
+    {"id": "wd-q115322757", "start": 2011, "end": 2011, "precision": 11, "edtf": "2011", "location": {"type": "Point", "coordinates": [28.407, -31.0553]}, "title": {"en": "2011 Southern Africa floods"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q115322757", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q8068"], "datumEgenskap": "P580", "wikidataTid": "+2011-01-01T00:00:00Z", "land": {"sv": "Sydafrika", "en": "South Africa"}, "wikipedia": null, "sprakversioner": 0, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Sydafrika (i dag)", "en": "South Africa (today)"}},
+    {"id": "wd-q18758203", "start": 2015, "end": 2015, "precision": 11, "edtf": "2015", "location": {"type": "Point", "coordinates": [32.772, -15.737]}, "title": {"en": "2015 Mozambique funeral beer poisoning"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q18758203", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q18621601"], "datumEgenskap": "P585", "wikidataTid": "+2015-01-09T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Mozambique_funeral_beer_poisoning"}, "sprakversioner": 6, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q104849323", "start": 2020, "end": 2020, "precision": 11, "edtf": "2020", "location": {"type": "Point", "coordinates": [40.3556, -11.3478]}, "title": {"en": "Mocímboa da Praia offensive"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q104849323", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": "krig", "klasser": ["Q178561"], "datumEgenskap": "P580", "wikidataTid": "+2020-08-05T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Moc%C3%ADmboa_da_Praia_offensive"}, "sprakversioner": 3, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q88335426", "start": 2020, "end": 2020, "precision": 11, "edtf": "2020", "location": {"type": "Point", "coordinates": [35, -19]}, "title": {"en": "2020 COVID-19 pandemic in Mozambique"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q88335426", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": "halsa", "klasser": ["Q3241045"], "datumEgenskap": "P580", "wikidataTid": "+2020-03-22T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/COVID-19_pandemic_in_Mozambique"}, "sprakversioner": 17, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}},
+    {"id": "wd-q137554727", "start": 2025, "end": 2025, "precision": 11, "edtf": "2025", "location": {"type": "Point", "coordinates": [35.3333, -17.8333]}, "title": {"en": "Roman Catholic Diocese of Caia"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q137554727", "kandidat": {"varldsdel": "Afrika", "kategoriForslag": null, "klasser": ["Q3146899"], "datumEgenskap": "P571", "wikidataTid": "+2025-12-23T00:00:00Z", "land": {"sv": "Moçambique", "en": "Mozambique"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Roman_Catholic_Diocese_of_Caia"}, "sprakversioner": 10, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Moçambique (i dag)", "en": "Mozambique (today)"}}
+  ]
+}

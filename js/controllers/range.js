@@ -148,6 +148,9 @@ export function createRange(app) {
   capNote.id = 'range-capped'; capNote.className = 'range-note'; capNote.hidden = true;
   bar.append(areasNote, capNote);
   $('year-segment').after(bar);
+  // Radens underkant som CSS-variabel (#3691): beskedraden (link-notice) ska ligga under raden även när den växer, till exempel med raden om 300 markörer
+  const publishBottom = () => document.documentElement.style.setProperty('--range-bar-bottom', bar.hidden ? '0px' : `${Math.ceil(bar.getBoundingClientRect().bottom)}px`);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(publishBottom).observe(bar);
 
   // ---- Epokknapparna: byggs första gången formuläret öppnas, när data/perioder.json har laddats ----
   let presetsBuilt = false;
@@ -314,6 +317,7 @@ export function createRange(app) {
     syncAvailability();
     const r = state.range;
     bar.hidden = !r;
+    publishBottom();
     $('year-jump').classList.toggle('is-range', !!r);
     if (!r) { barText.textContent = ''; return; }
     const epoch = periodOf(r);

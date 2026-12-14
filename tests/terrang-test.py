@@ -8,6 +8,9 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('terrang', ROOT / 'tools' / 'terrang.py')
@@ -46,6 +49,11 @@ def main():
     check([i for i, _ in t.kvar_platser({**places, 'utan': {'id': 'utan', 'type': 'country'}}, set(), antal=None)] == ['fem', 'sex', 'tio', 'stor'],
           'kvar: en plats utan gräns hoppas över')
     check(all(5 <= s <= 45 for _, s in kvar), 'kvar: spannet anges i grader')
+    # Valbar nedre gräns (#3668) utan att ändra intervallet för den vanliga kön.
+    liten = t.langsta_sida(t.ram(places['liten'], 'liten'))
+    check(t.kvar_platser(places, set(), 1, min_grader=liten) == [('liten', liten)], 'exakt på nedre gränsen')
+    check(t.kvar_platser(places, set(), 1, min_grader=liten + 0.01) == kvar[:1], 'strax under gränsen')
+    check(t.kvar_platser(places, {'liten'}, 1, min_grader=0) == kvar[:1], 'redan gjord liten skiva')
     # En ram över datumlinjen (Tuvalu) hoppas över i stället för att stoppa hela omgången
     dl = {**places, 'ö': plats('ö', 176, 0, 179.9, 3.9)}
     dl['ö']['boundary']['geometry']['coordinates'][0][0] = [[176, 0], [179.9, 0], [179.9, 3.9], [176, 3.9], [176, 0]]
@@ -101,6 +109,47 @@ def main():
     kod, _ = kor('--kvar', '1', '--push', 'felaktigt namn')
     check(kod == 2, f'--push med ogiltigt namn ska ge användarfel före nedladdningen, fick {kod}')
 
+    # Prova båda kommandona med ett styrt urval. Ingen relief eller landmask får hämtas.
+    with tempfile.TemporaryDirectory() as tmp, patch.object(t, 'ROOT', Path(tmp)), \
+            patch.object(t, 'OUT', Path(tmp) / 'ut'), patch.object(t, 'har_terrang', return_value=set()), \
+            patch.object(t, 'fetch', side_effect=AssertionError('inget nätverk i provet')):
+        (t.ROOT / 'data').mkdir()
+        prov = [places['liten'], places['fem'], plats('datum', 179, 0, 179.99, 1)]
+        (t.ROOT / 'data/platser.json').write_text(json.dumps({'places': prov}), encoding='utf-8')
+        kod, ut = kor('--visa-kvar')
+        check(kod == 0 and '  liten' not in ut and '  fem' in ut, 'standardgränsen är fortfarande fem')
+        kod, ut = kor('--visa-kvar', '--min-grader', '0', '--hojd')
+        check(kod == 0 and '2 platser' in ut and ut.index('  liten') < ut.index('  fem'), 'visa även små ramar')
+        check('Hoppar över datum' in ut and '--min-grader 0 --hojd' in ut, 'datumlinjen och nästa kommando')
+        for fel in ('-1', '46', 'nan', 'inf'):
+            check(kor('--visa-kvar', '--min-grader', fel)[0] == 2, f'ogiltig gräns {fel}')
+        check(kor('--min-grader', '0')[0] == 2, 'gränsen kräver en kö')
+        check(kor('--kvar', '2', '--min-grader', '44')[0] == 0, 'tom kö kräver ingen nedladdning')
+        fr = t.ram(places['liten'], 'liten')
+        with patch.object(t, 'land_polygons', return_value=[]), \
+                patch.object(t, 'hojd_gray', return_value=np.full((2, 2), t.FLAT)) as hojd, \
+                patch.object(t, 'land_mask', return_value=np.zeros((2, 2))), patch.object(t, 'save') as spara:
+            kod, ut = kor('--kvar', '1', '--min-grader', '0', '--hojd')
+            check(kod == 0 and 'liten: hoppas över' in ut, 'tom skiva hoppas över')
+            hojd.assert_called_once_with(fr, None)
+            spara.assert_not_called()
+
+        # Kontrollera också hemkommandots mått, kvalitet och manifest utan bildhämtning eller git.
+        with patch.object(t, 'land_polygons', return_value=[]), \
+                patch.object(t, 'hojd_gray', return_value=np.full((2, 2), t.FLAT - 10)), \
+                patch.object(t, 'land_mask', return_value=np.ones((2, 2))), \
+                patch.object(t, 'hamta_lokalt_modul') as lokalt, patch.object(t, 'save', wraps=t.save) as spara:
+            kod, ut = kor('--kvar', '1', '--min-grader', '0', '--hojd', '--push', 'terrang-sma')
+            mapp = t.ROOT / 'inkommande/terrang-sma'
+            check(kod == 0 and 'liten:' in ut, 'hemkommandot väljer minsta ramen')
+            spara.assert_called_once()
+            check(spara.call_args.kwargs['quality'] == 70, 'små skivor använder WebP-kvalitet 70')
+            data = json.loads((mapp / 'terrang.json').read_text(encoding='utf-8'))
+            post, = data['skivor']
+            check(data['kalla'] == 'gebco-2026' and post['bounds'] == fr and 'small' not in post, 'en GEBCO-skiva')
+            check(max(post['width'], post['height']) == 800, '800 bildpunkter på längsta sidan')
+            lokalt.return_value.push.assert_called_once_with(mapp, 'terrang-sma')
+
     # Manifestet för --push: skivornas bounds och filer, så att agenten kan skriva raderna i data/bildlager.json
     with tempfile.TemporaryDirectory() as tmp:
         a, b = Path(tmp) / 'terrang-x.webp', Path(tmp) / 'terrang-x-small.webp'
@@ -120,7 +169,6 @@ def main():
     svar = 'Dataset {\n}\n---------\nelevation.elevation[2][3]\n[0], -3, 4, 5\n[1], 6, 7, -8\n\nelevation.lat[2]\n1, 2\n'
     z = t.gebco_parse(svar, 2, 3)
     check(z.tolist() == [[-3, 4, 5], [6, 7, -8]], f'tolkningen av .ascii: {z}')
-    import numpy as np
     plan = np.zeros((20, 20))
     check(abs(t.hillshade(plan, 56.0).max() - t.hillshade(plan, 56.0).min()) < 1e-6 and abs(t.hillshade(plan, 56.0)[5, 5] - 0.7071) < 1e-3, 'platt mark ger sin(45°)')
     ramp = np.tile(np.arange(20, dtype=float) * 40, (20, 1))   # stiger åt öster: sluttningen vetter åt väst, mot ljuset från nordväst

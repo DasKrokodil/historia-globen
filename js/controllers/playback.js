@@ -12,7 +12,7 @@ import { routeStops as stopsForRoute } from '../layers/lines.js';
 import { hasTag } from '../layers/events.js';
 import { stopIndexAt, stepTarget, stepState, followersAtSameTime, keysThrough } from '../route-steps.js';
 import { ui } from '../i18n.js';
-import { themeStops, placeStops, sparsePlaceEvents, themeKey, passedThemeStops, firstPlaceStop } from '../theme-stops.js';
+import { themeStops, themeSequence, placeStops, sparsePlaceEvents, themeKey, passedThemeStops, firstPlaceStop } from '../theme-stops.js';
 
 export function createPlayback(app) {
   const { $, state, data, timeline, panel, layers, ff, globe } = app;
@@ -24,8 +24,13 @@ export function createPlayback(app) {
   let warStops = [], stopping = false; // kö med stopp när man följer ett krig (#217)
   let routeStops = []; // kö med stopp när man följer en resa (#376)
   let themeQueue = []; // kö med stopp när man följer en plats eller ett tema, till exempel två samma år (#1620)
-  const placeSequence = focus => focus?.type === 'place' && !app.store.active('tur') && !app.store.active('lektion')
-    ? sparsePlaceEvents(focus.themeEvents) : null;
+  // Spola tiden (#3650): ett tema hoppar mellan sina händelser som standard; med växeln på spolar tiden som förut och pausar vid varje händelse
+  let scrubbing = false;
+  const placeSequence = focus => {
+    if (!focus || app.store.active('tur') || app.store.active('lektion')) return null;
+    if (focus.type === 'place') return sparsePlaceEvents(focus.themeEvents);
+    return focus.type === 'theme' && !scrubbing ? themeSequence(focus.themeEvents) : null;
+  };
   const activePlaceSequence = () => layers.pause.theme ? placeSequence(state.focus) : null;
   function nextPlaceEvent(events = activePlaceSequence()) {
     return events?.find(e => !shownStops.has(themeKey(e)) && e.start >= timeline.year) ?? null;
@@ -183,6 +188,16 @@ export function createPlayback(app) {
     const events = placeSequence(state.focus);
     const previous = $('focus-prev-event'), next = $('focus-next-event');
     previous.hidden = next.hidden = !events;
+    // Spola tiden och "Händelse n av Y" (#3650): bara i ett tema
+    const isTheme = state.focus?.type === 'theme' && !app.store.active('tur') && !app.store.active('lektion');
+    const scrub = $('focus-scrub'), count = $('focus-event-count');
+    scrub.hidden = !isTheme;
+    scrub.setAttribute('aria-pressed', String(scrubbing));
+    count.hidden = !events || !isTheme;
+    if (events && isTheme) {
+      const here = placeEventIndex(events);
+      count.textContent = here >= 0 ? ui('focus.eventCount', { n: here + 1, total: events.length }) : ui('focus.themeCount', { count: events.length });
+    }
     // Stegknapparna (−100 … +100) och hastigheten döljs där Föregående och Nästa händelse finns (beslut 2026-12-13, #3563): där är de
     // stegen, och hastigheten styr inget (övergången mellan stopp är fast). I övriga Följ-lägen står raden kvar (css/style.css).
     $('app').classList.toggle('place-sequence', !!events);
@@ -206,6 +221,14 @@ export function createPlayback(app) {
     showThemeStop(target);
     app.address?.flush({ push: true });
   }
+  // Växeln Spola tiden (#3650): av = hoppa mellan händelserna, på = tiden spolar med paus vid varje händelse och stegraden kommer tillbaka
+  $('focus-scrub').addEventListener('click', () => {
+    scrubbing = !scrubbing;
+    if (timeline.playing) timeline.pause();
+    themeQueue = [];
+    updatePlaceEventButtons();
+    showNextPause();
+  });
   $('focus-prev-event').addEventListener('click', () => stepPlaceEvent(-1));
   $('focus-next-event').addEventListener('click', () => stepPlaceEvent(1));
 
@@ -349,7 +372,7 @@ export function createPlayback(app) {
       // (Skåne → Sverige 1658) inte tappar årets stopp
       const passedTheme = tt => passed(tt) || (tt === startYear && lastYear === tt && year > tt);
       const sparse = placeSequence(focus);
-      const stops = focus.type === 'place' ? sparse ?? placeStops(focus.place, focus.themeEvents) : themeStops(focus.themeEvents);
+      const stops = focus.type === 'place' ? sparse ?? placeStops(focus.place, focus.themeEvents) : themeSequence(focus.themeEvents) ?? themeStops(focus.themeEvents);
       const hits = passedThemeStops(stops, shownStops, passedTheme).filter(e => !themeQueue.some(q => themeKey(q) === themeKey(e)));
       themeQueue = [...themeQueue, ...hits];
       if (hits.length) showThemeStop(themeQueue.shift());
@@ -371,7 +394,7 @@ export function createPlayback(app) {
 
   /** Ett nytt fokus börjar (startFocus): köerna och de visade stoppen glöms, också när året är detsamma (Skåne → Sverige 1658). */
   function clearRouteStops() {
-    routeStops = []; themeQueue = []; shownStops = new Set(); stepIdx = -1; stepText = null;
+    routeStops = []; themeQueue = []; shownStops = new Set(); stepIdx = -1; stepText = null; scrubbing = false;
     updateStepButtons(); updatePlaceEventButtons();
   }
   /** Ett nytt fokus börjar på startYear (startFocus): passerade stopp räknas därifrån. */
@@ -379,7 +402,7 @@ export function createPlayback(app) {
   /** Fokus avslutas (endFocus): köerna, de visade stoppen och Spela klart glöms. */
   function reset() {
     warStops = []; routeStops = []; themeQueue = []; shownStops = new Set(); endShown = false; finishing = false;
-    stepIdx = -1; stepText = null; stopCountdown(); updateStepButtons(); updatePlaceEventButtons();
+    stepIdx = -1; stepText = null; scrubbing = false; stopCountdown(); updateStepButtons(); updatePlaceEventButtons();
   }
 
   timeline.addEventListener('change', () => {
