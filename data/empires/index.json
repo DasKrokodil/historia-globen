@@ -2049,11 +2049,11 @@
        "fr": "Capitales"
       },
       "text": {
-       "sv": "Avraga (1206–1235) och Karakorum (1235–1271). Yuandynastin styrde från Dadu, dagens Peking.",
-       "en": "Avarga (1206–1235) and Karakorum (1235–1271). The Yuan dynasty governed from Dadu, now Beijing.",
-       "es": "Avarga (1206–1235) y Karakórum (1235–1271). La dinastía Yuan gobernaba desde Dadu, hoy Pekín.",
-       "de": "Avarga (1206–1235) und Karakorum (1235–1271). Die Yuan-Dynastie regierte von Dadu aus, dem heutigen Peking.",
-       "fr": "Avarga (1206–1235) et Karakorum (1235–1271). La dynastie Yuan gouvernait depuis Dadu, aujourd’hui Pékin."
+       "sv": "Avraga (1206–1235) och Karakorum (från 1235 till 1260 eller 1271; källorna skiljer sig). Yuandynastin styrde från Dadu, dagens Peking.",
+       "en": "Avarga (1206–1235) and Karakorum (from 1235 to 1260 or 1271; the sources differ). The Yuan dynasty governed from Dadu, now Beijing.",
+       "es": "Avarga (1206–1235) y Karakórum (de 1235 a 1260 o 1271; las fuentes difieren). La dinastía Yuan gobernaba desde Dadu, hoy Pekín.",
+       "de": "Avarga (1206–1235) und Karakorum (von 1235 bis 1260 oder 1271; die Quellen weichen ab). Die Yuan-Dynastie regierte von Dadu aus, dem heutigen Peking.",
+       "fr": "Avarga (1206–1235) et Karakorum (de 1235 à 1260 ou 1271 ; les sources divergent). La dynastie Yuan gouvernait depuis Dadu, aujourd’hui Pékin."
       }
      },
      {
@@ -2215,9 +2215,11 @@
      "to": 1271,
      "sources": [
       "wp-mongol-empire",
+      "wp-karakorum",
       "wikidata"
      ],
-     "review": "two-sources"
+     "review": "source-checked",
+     "note": {"sv": "Källorna skiljer sig: Wikipedias faktaruta om Mongolriket anger 1235–1271, men brödtexten och artikeln om Karakorum säger att staden var huvudstad till 1260. Efter tronstriden 1260 styrde Khubilai från Dadu, och 1271 blev Karakorum ett provinscentrum i Yuanriket. Kartan följer faktarutan.", "en": "The sources differ: the infobox of the Wikipedia article on the Mongol Empire gives 1235–1271, but the main text and the article on Karakorum say the city was the capital until 1260. After the succession war of 1260 Kublai ruled from Dadu, and in 1271 Karakorum became a provincial centre of the Yuan state. The map follows the infobox.", "de": "Die Quellen weichen ab: Der Infokasten des Wikipedia-Artikels über das Mongolische Reich nennt 1235–1271, doch der Fließtext und der Artikel über Karakorum sagen, die Stadt sei bis 1260 Hauptstadt gewesen. Nach dem Thronfolgekrieg von 1260 regierte Kublai von Dadu aus, und 1271 wurde Karakorum ein Provinzzentrum des Yuan-Reichs. Die Karte folgt dem Infokasten.", "es": "Las fuentes difieren: la ficha del artículo de Wikipedia sobre el Imperio mongol da 1235–1271, pero el texto y el artículo sobre Karakórum dicen que la ciudad fue capital hasta 1260. Tras la guerra de sucesión de 1260, Kublai gobernó desde Dadu, y en 1271 Karakórum pasó a ser un centro provincial del Estado Yuan. El mapa sigue la ficha.", "fr": "Les sources divergent : l’infobox de l’article de Wikipédia sur l’Empire mongol donne 1235–1271, mais le texte et l’article sur Karakorum disent que la ville fut capitale jusqu’en 1260. Après la guerre de succession de 1260, Kubilai gouverna depuis Dadu, et en 1271 Karakorum devint un centre provincial de l’État Yuan. La carte suit l’infobox."}
     },
     {
      "name": {"sv": "Dadu (Khanbalik, dagens Peking)", "en": "Khanbaliq", "es": "Dadu (Khanbaliq, actual Pekín)", "fr": "Dadu (Cambaluc, aujourd’hui Pékin)"},
