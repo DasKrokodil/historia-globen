@@ -1995,6 +1995,21 @@
       }
     },
     {
+      "eventId": "benguelabanan-byggs",
+      "eventTitle": "Benguelabanan byggs genom Angola",
+      "file": "images/events/benguelabanan-byggs.webp",
+      "kind": "historisk",
+      "credit": "Hallel / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-benguelabanan-byggs",
+        "title": "Mapa do Caminho de Ferro de Benguela – Hallel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mapa_do_Caminho_de_Ferro_de_Benguela.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-14"
+      }
+    },
+    {
       "eventId": "berlinkonferensen",
       "eventTitle": "Berlinkonferensen om Afrika",
       "file": "images/events/berlinkonferensen.webp",
@@ -3876,6 +3891,21 @@
       }
     },
     {
+      "eventId": "diolkos-vid-korinth",
+      "eventTitle": "Diolkos, fartygsbanan över Korinthiska näset",
+      "file": "images/events/diolkos-vid-korinth.webp",
+      "kind": "historisk",
+      "credit": "Davide Mauro / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-diolkos-vid-korinth",
+        "title": "Diolkos 02 – Davide Mauro (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Diolkos_02.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-14"
+      }
+    },
+    {
       "eventId": "djinguereber-moskeen-i-timbuktu",
       "eventTitle": "Djinguereber-moskén i Timbuktu",
       "file": "images/events/djinguereber-moskeen-i-timbuktu.webp",
@@ -4098,6 +4128,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Duyfken_replica_at_Fremantle_Harbour_2015.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "early-bird-intelsat-i-1965",
+      "eventTitle": "Early Bird, den första kommersiella satelliten i geostationär bana",
+      "file": "images/events/early-bird-intelsat-i-1965.webp",
+      "kind": "historisk",
+      "credit": "NASA / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-early-bird-intelsat-i-1965",
+        "title": "INTELSAT I (Early Bird) – NASA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:INTELSAT_I_(Early_Bird).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-14"
       }
     },
     {
@@ -8505,6 +8550,21 @@
       }
     },
     {
+      "eventId": "kdka-sander-valresultat-1920",
+      "eventTitle": "KDKA sänder valresultat på radio",
+      "file": "images/events/kdka-sander-valresultat-1920.webp",
+      "kind": "historisk",
+      "credit": "Austin C. Lescarboura / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kdka-sander-valresultat-1920",
+        "title": "KDKA - Early studio - circa 1921 – Austin C. Lescarboura (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:KDKA_-_Early_studio_-_circa_1921.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-14"
+      }
+    },
+    {
       "eventId": "kedjebron-oppnas",
       "eventTitle": "Kedjebron öppnas",
       "file": "images/events/kedjebron-oppnas.webp",
@@ -9663,6 +9723,21 @@
       }
     },
     {
+      "eventId": "lamor-och-alpackor-tams",
+      "eventTitle": "Lamor och alpackor tämjs i Anderna",
+      "file": "images/events/lamor-och-alpackor-tams.webp",
+      "kind": "historisk",
+      "credit": "James Johnstone from Ecclefechan, Scotland / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-lamor-och-alpackor-tams",
+        "title": "Alpaca (34206473641) – James Johnstone from Ecclefechan, Scotland (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Alpaca_(34206473641).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-14"
+      }
+    },
+    {
       "eventId": "landstigningen-vid-alhucemas",
       "eventTitle": "Landstigningen vid Alhucemas",
       "file": "images/events/landstigningen-vid-alhucemas.webp",
@@ -9915,6 +9990,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Apedemak_temple_in_Musawwarat_es-sufra_2018.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "leoniderna-1833",
+      "eventTitle": "Natten då stjärnorna föll över Nordamerika",
+      "file": "images/events/leoniderna-1833.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär, Upper Canada Sketches, s. 187 / British Library / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-leoniderna-1833",
+        "title": "CONANT(1898) p187 Meteoric shower (1833) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:CONANT(1898)_p187_Meteoric_shower_(1833).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-14"
       }
     },
     {
@@ -18477,6 +18567,21 @@
       }
     },
     {
+      "eventId": "solformorkelsen-vid-isandlwana-1879",
+      "eventTitle": "Solen förmörkas under slaget vid Isandlwana",
+      "file": "images/events/solformorkelsen-vid-isandlwana-1879.webp",
+      "kind": "historisk",
+      "credit": "Ekkehard Domning, Fred Espenak, Xavier Jubier, Tom Patterson / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-solformorkelsen-vid-isandlwana-1879",
+        "title": "SE1879Jan22AMglobalC – EkkehardDomning (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:SE1879Jan22AMglobalC.png",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-14"
+      }
+    },
+    {
       "eventId": "solidaritet-bildas",
       "eventTitle": "Solidaritet bildas",
       "file": "images/events/solidaritet-bildas.webp",
@@ -19686,6 +19791,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Alice_Springs_Telegraph_Station_4.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "telstar-1-1962",
+      "eventTitle": "Telstar 1 förmedlar tv över Atlanten",
+      "file": "images/events/telstar-1-1962.webp",
+      "kind": "historisk",
+      "credit": "Science Museum Group / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-telstar-1-1962",
+        "title": "Kopia av Telstar 1 – Science Museum Group (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Telstar_1_replica.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-14"
       }
     },
     {
@@ -21084,6 +21204,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Varberg_Fortress,_Halland,_Sweden_(10974928675).jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "varldspostforeningen-bildas-1874",
+      "eventTitle": "Världspostföreningen bildas i Bern",
+      "file": "images/events/varldspostforeningen-bildas-1874.webp",
+      "kind": "historisk",
+      "credit": "Chrisaliv / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-varldspostforeningen-bildas-1874",
+        "title": "20250208 Weltpostverein-3339 05 – Chrisaliv (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:20250208_Weltpostverein-3339_05.tif",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-14"
       }
     },
     {
