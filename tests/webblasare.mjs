@@ -45,7 +45,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { list, urval, bredder, ALLTID } from './urval.mjs';
-import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors } from './avbrutna-hamtningar.mjs';
+import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
 import { provaTraffytor } from './traffytor.mjs';
 import { selectEventsForMonthDay } from '../js/date-events.js';
@@ -305,6 +305,9 @@ async function waitDiag(pg, label, sink, selector, timeout) {
 // m.text() på "JSHandle@object" och ABORTED_FETCH och tidslinjen aktiveras aldrig. Strängar och andra argument passerar oförändrade.
 async function newTestContext(browser, opts) {
   const c = await browser.newContext(opts);
+  // WebKits ofarliga "ResizeObserver loop completed …" når aldrig en kontrolls sidfelslyssnare, vilken sida kontrollen än öppnar (#3600)
+  const nySida = c.newPage.bind(c);
+  c.newPage = async (...a) => tystaOfarligaSidfel(await nySida(...a));
   await c.addInitScript(textifyConsoleErrors);
   // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
   // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
