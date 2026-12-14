@@ -327,6 +327,10 @@ async function newTestContext(browser, opts) {
   return c;
 }
 
+// Väntar in alla animationer och övergångar som tar slut (de som pulsar för alltid väntas inte på). Firefox ger knapparna i ett kort som glider
+// in inget tryck (elementFromPoint ger det som ligger under) förrän inglidningen är klar, fast rutorna redan står still (#3603).
+const vantaAnimationer = page => page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.effect?.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => {})))).catch(() => {});
+
 async function run(browser, vp) {
   const results = [];
   const errors = [];
@@ -8301,6 +8305,9 @@ async function run(browser, vp) {
       const stops = [];
       for (let i = 0; i < sv.buttons.length; i++) {
         await tp.keyboard.press('Tab');
+        // Firefox gör en rad som rullar i sidled (telefon) till ett eget tabbstopp, så att den går att rulla med piltangenterna: det är raden
+        // själv, inte en knapp, och räknas inte med bland knapparna (#3603)
+        if (await tp.evaluate(() => document.activeElement?.id === 'just-nu')) await tp.keyboard.press('Tab');
         stops.push(await tp.evaluate(() => {
           const a = document.activeElement, cs = getComputedStyle(a);
           return { inRow: !!a.closest('#just-nu'), name: a.getAttribute('aria-label') || a.textContent.trim(), ring: `${cs.outlineStyle} ${parseFloat(cs.outlineWidth)}`, visible: a.matches(':focus-visible') };
@@ -10313,6 +10320,7 @@ async function run(browser, vp) {
       const action = pg.locator('#detail [data-selection-action]');
       await action.waitFor({ state: 'visible', timeout: T.load });
       const clear = async selector => {
+        await vantaAnimationer(pg);
         const obstruction = await pg.locator(selector).evaluate(el => {
           const r = el.getBoundingClientRect();
           for (const y of [r.top + 8, r.top + r.height / 2, r.bottom - 8]) {
@@ -21934,6 +21942,7 @@ async function run(browser, vp) {
     const delar = [];
     // Korten och arken glider på plats: provet väntar tills deras rutor står still (två lika mätningar i följd)
     const stilla = async tp => {
+      await vantaAnimationer(tp); // Firefox tar inte tryck i ett kort som glider in, fast rutorna står still (#3603)
       let forra = '';
       for (let i = 0; i < 30; i++) {
         const nu = await tp.evaluate(() => ['funfact', 'ff-tab', 'panel', 'detail', 'focus-bar'].map(id => {
