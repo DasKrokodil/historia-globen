@@ -51,6 +51,14 @@ const TERRANG_2 = [
 const TERRANG_SMA = [
   'terrang-nauru', 'terrang-vatikanstaten', 'terrang-grenada', 'terrang-seychellerna',
   'terrang-monaco', 'terrang-barbados', 'terrang-san-marino',
+  'terrang-saint-kitts-och-nevis', 'terrang-liechtenstein', 'terrang-singapore', 'terrang-saint-lucia',
+  'terrang-dominica', 'terrang-bahrain', 'terrang-andorra', 'terrang-malta',
+  'terrang-mauritius', 'terrang-saint-vincent-och-grenadinerna', 'terrang-antigua-och-barbuda', 'terrang-luxemburg',
+  'terrang-brunei', 'terrang-komorerna', 'terrang-samoa', 'terrang-trinidad-och-tobago',
+  'terrang-palestina', 'terrang-swaziland', 'terrang-qatar', 'terrang-sao-tome-och-principe',
+  'terrang-libanon', 'terrang-djibouti', 'terrang-kosovo', 'terrang-kuwait',
+  'terrang-rwanda', 'terrang-jamaica', 'terrang-burundi', 'terrang-lesotho',
+  'terrang-el-salvador',
 ];
 
 test('bounds är giltiga bara som fyra tal, väst < öst inom ±180 och syd < nord inom ±90', () => {
@@ -134,7 +142,7 @@ test('varje terrängskiva väljs för sin egen plats och täcker hela platsens r
   const { placeBounds } = await import('../js/place-geo.js');
   const places = read('data/platser.json').places;
   const slices = groundRows(read('data/bildlager.json')).find(r => r.id === 'terrang').slices;
-  assert.ok(slices.length >= 153);
+  assert.ok(slices.length >= 182);
   for (const x of slices) {
     const id = x.id.replace(/^terrang-/, '');
     const place = places.find(p => p.id === id);
