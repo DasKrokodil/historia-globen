@@ -505067,6 +505067,9 @@
      "source": "commons-vapen-djibouti"
     }
    ],
+   "includeEvents": [
+    "staden-djibouti"
+   ],
    "capitals": [
     {
      "name": {
