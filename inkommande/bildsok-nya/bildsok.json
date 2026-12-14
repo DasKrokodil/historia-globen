@@ -1,0 +1,930 @@
+{
+ "schema": "historia-globen/bildsok-inkommande@1",
+ "datum": "2026-12-14",
+ "urval": "hirs-i-cishan,ris-vid-shangshan,vin-i-hajji-firuz-tepe,lamor-och-alpackor-tams,durran-tams-i-ostra-sudan,potatisknolar-vid-ancon,odlade-vaxter-vid-riverton,diolkos-vid-korinth,thales-solformorkelse,nogatameteoriten-861,ortoo-mongolernas-budsystem,kaffe-forbjuds-i-mecka-1511,tokaido-vagen-under-edoperioden,palheta-kaffe-till-brasilien-1727,palitzsch-hittar-halleys-komet-1758,kakao-till-sao-tome-och-principe,leoniderna-1833,varldspostforeningen-bildas-1874,solformorkelsen-vid-isandlwana-1879,benguelabanan-byggs,parlamentarismens-genombrott-1917,kdka-sander-valresultat-1920,usa-invandringslagen-1924,lindberghs-flygning-new-york-paris-1927,semesterlagen-1938,sverige-tar-emot-ungerska-flyktingar-1956,telstar-1-1962,early-bird-intelsat-i-1965,genevekonferensen-om-indokinas-flyktingar-1979,konventionen-om-langvaga-luftfororeningar-1979,forsta-kalenderaret-over-1-5-grader-2024",
+ "anmarkning": "FÖRSLAG, inte beslut: licens och motiv bedöms av en agent som öppnar filsidan (docs/bilder-riktiga.md). Händelser utan kandidater eller med ej_hamtad är inte avgjorda; ingen slutsats om att en fri bild saknas.",
+ "handelser": [
+  {
+   "id": "hirs-i-cishan",
+   "titel": "Hirs i förrådsgroparna i Cishan",
+   "start": -8349,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "soktext": "Millet in the storage pits at Cishan Cishan in Wu’an"
+  },
+  {
+   "id": "ris-vid-shangshan",
+   "titel": "Tidigt ris vid Shangshan",
+   "start": -7449,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "ej_hamtad": {
+    "felkod": "cirrussearch-too-busy-error",
+    "datum": "2026-12-14"
+   }
+  },
+  {
+   "id": "vin-i-hajji-firuz-tepe",
+   "titel": "Vin i Hajji Firuz Tepe",
+   "start": -5399,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "ej_hamtad": {
+    "felkod": "cirrussearch-too-busy-error",
+    "datum": "2026-12-14"
+   }
+  },
+  {
+   "id": "lamor-och-alpackor-tams",
+   "titel": "Lamor och alpackor tämjs i Anderna",
+   "start": -4999,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:Alpaca (34206473641).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Alpaca_(34206473641).jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY 2.0",
+     "licensklass": "cc-by",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by/2.0",
+     "upphovsperson": "James Johnstone from Ecclefechan, Scotland",
+     "datum": "Taken on 25 April 2017 12:27",
+     "datum_original": "Taken on 25 April 2017 12:27",
+     "datum_fil": "2023-08-17 23:44:40",
+     "kredit": "Alpaca",
+     "beskrivning": "An alpaca (Vicugna pacos) is a domesticated species of South American camelid. It resembles a small llama in appearance. There are two breeds of alpaca; the Suri alpaca and the Huacaya alpaca. Alpacas are kept in herds that graze on the level heights of the Andes of southern Peru, northern Bolivia, Ecuador, and northern Chile at an altitude of 3,500 m (11,500 ft) to 5,000 m (16,000 ft) above sea level, throughout the year. Alpacas are considerably smaller than llamas, and unlike llamas, they were not bred to be beasts of burden, but were bred specifically for their fiber. Alpaca fiber is used for making knitted and woven items, similar to wool. These items include blankets, sweaters, hats, gloves, scarves, a wide variety of textiles and ponchos in South America, and sweaters, socks, coats and bedding in other parts of the world. The fiber comes in more than 52 natural colors as classified in Peru, 12 as classified in Australia and 16 as classified in the United States. In the textile industry, \"alpaca\" primarily refers to the hair of Peruvian alpacas, but more broadly it refers to a style of fabric originally made from alpaca hair, but now often made from similar fibers, such as mohair, Icelandic sheep wool, or even high-quality wool. In trade, distinctions are made between alpacas and the several styles of mohair and luster.",
+     "bredd": 4157,
+     "hojd": 3118,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Alpaca_%2834206473641%29.jpg/960px-Alpaca_%2834206473641%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Vicugna pacos"
+     ],
+     "smal": false,
+     "hamtad_fil": "lamor-och-alpackor-tams__Alpaca_(34206473641).jpg"
+    },
+    {
+     "fil": "File:Image from page 182 of The Century dictionary and cyclopedia (1897) (14762178666).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Image_from_page_182_of_The_Century_dictionary_and_cyclopedia_(1897)_(14762178666).jpg",
+     "kalla": "commons-sok",
+     "licens": "No restrictions",
+     "licensklass": null,
+     "licensstatus": "flagga",
+     "licensadress": "https://www.flickr.com/commons/usage/",
+     "upphovsperson": "Internet Archive Book Images",
+     "datum": "1897",
+     "datum_original": "1897",
+     "datum_fil": "2015-03-26 22:18:31",
+     "kredit": "Image from page 182 of \"The Century dictionary and cyclopedia; a work of universal reference in all departments of knowledge, with a new atlas of the world ..\" (1897)",
+     "beskrivning": "Identifier : centurydictionary01whit Title : The Century dictionary and cyclopedia; a work of universal reference in all departments of knowledge, with a new atlas of the world .. Year : 1897 ( 1890s ) Authors : Whitney, William Dwight, 1827-1894 Smith, Benjamin E. (Benjamin Eli), 1857-1913 Subjects : English language Atlases Biography Encyclopedias and dictionaries Publisher : New York : The Century Co. Contributing Library : University of California Libraries Digitizing Sponsor : Internet Archive View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: )oring countries, comprising the loftiestmountains in Europe. Nor breath of vernal air from snowy Alp. Milton, S. A., 1. 028.Hills peep oerliills, and Alps on Alpx arise. Pope, Essay on Criticism, 1. 232. 2. In Switzerland, a pasture on the side of amountain.alpcica (al-paka), n. [Formerly also alpaco, <Sp. alpaca, alpam, < Ar. al, the (see al-), +Vexnv. paco, native name of tlio animal.] 1. Text Appearing After Image: Alpaca, orPaco [Auchenia faces). A mammal, the Auchenia pacos, a native of theAndes, especially of the mountains of Chili andPeru. It is so closely allied to tlio llama that i>y someit is regarded rather as a smaller variety than as a (iistinctspecies. It has l)een domesticated, and remains also in awild state. In form and size it approaches the sheep, bnthas a longer necli. It is valued ehielly for its long, soft,and silky wool, which is straishter than that of the sheep,and very strong. The fiber is small, very soft, pliable,and elastic, and is woven into fabrics of grejit beauty. Theanimals flesh is wholesome. 2. A fabric manuf actm-ed from the hair or woolof the alpaca, either wholly or in part, or madein imitation of this, u.sed for clothing in wannclimates, for coat-linings, and very largely forumbrellas. The material sold under the name of alpacafor womens dresses and other clothing contains now littleif any alpaca.wool; it is a fabric of cotton and wool. v\\ itiia liard and Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+     "bredd": 612,
+     "hojd": 416,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Image_from_page_182_of_The_Century_dictionary_and_cyclopedia_%281897%29_%2814762178666%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "The Century dictionary and cyclopedia",
+      "Vicugna pacos (illustrations)"
+     ],
+     "smal": true,
+     "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions",
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Vicuñas close, Atacama, Chile.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Vicu%C3%B1as_close,_Atacama,_Chile.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY 2.0",
+     "licensklass": "cc-by",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by/2.0",
+     "upphovsperson": "Dimitry B.",
+     "datum": "2014-04-26 16:23:44",
+     "datum_original": "2014-04-26 16:23:44",
+     "datum_fil": "2026-07-05 13:39:33",
+     "kredit": "https://www.flickr.com/photos/ru_boff/14686987844/",
+     "beskrivning": "The vicuna (Vicugna vicugna) or vicugna is one of two wild South American camelids which live in the high alpine areas of the Andes; the other being the guanaco. It is a relative of the llama, and is now believed to be the wild ancestor of domesticated alpacas, which are raised for their coats. Vicunas produce small amounts of extremely fine wool, which is very expensive because the animal can only be shorn every three years, and has to be caught from the wild. When knitted together, the product of the vicuna's wool is very soft and warm. The Inca valued vicunas highly for their wool, and it was against the law for anyone but royalty to wear vicuna garments. Both under the rule of the Inca and today, vicunas have been protected by law, but they were heavily hunted in the intervening period. Before being declared endangered in 1974, only about 6,000 animals were left. Today, the vicuna population has recovered to about 350,000, and whereas conservation organizations have reduced its level of threat, they still call for active conservation programs to protect populations from poaching, habitat loss, and other threats. The vicuna is the national animal of Peru; its emblem is used on the Peruvian coat of arms. - wikipedia",
+     "bredd": 2592,
+     "hojd": 3240,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Vicu%C3%B1as_close%2C_Atacama%2C_Chile.jpg/960px-Vicu%C3%B1as_close%2C_Atacama%2C_Chile.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Laguna Miscanti",
+      "Vicugna"
+     ],
+     "smal": false,
+     "hamtad_fil": "lamor-och-alpackor-tams__Vicuñas_close,_Atacama,_Chile.jpg"
+    },
+    {
+     "fil": "File:Clevelandart 1940.514.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Clevelandart_1940.514.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC0",
+     "licensklass": "cc0",
+     "licensstatus": "trolig",
+     "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "upphovsperson": null,
+     "datum": "-400",
+     "datum_original": "-400",
+     "datum_fil": "2019-01-21 11:15:58",
+     "kredit": "https://clevelandart.org/art/1940.514",
+     "beskrivning": "The striking, large-scale figure shown on this tunic has an elaborate, monkey-like tail as well as head appendages that mark the creature as supernatural. This tunic, a relatively rare type, was made not on a loom but rather by working the yarns into loops with a needle. It is made entirely with camelid fiber, which can readily be dyed in a range of vivid colors. The fiber comes from one of the four camels (camelids) native to the Andes Mountains—the alpaca and llama, both domesticated, and the wild guanaco and vicuña. On the coast, it represents a prestige import.",
+     "bredd": 1341,
+     "hojd": 1536,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Clevelandart_1940.514.jpg/960px-Clevelandart_1940.514.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Camelid fibers",
+      "Paracas textiles",
+      "Tunics in the Cleveland Museum of Art"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Peru, South Coast, Ica Valley, Ocucaje site?, Paracas people - Tunic - 1940.514 - Cleveland Museum of Art.tif",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Peru,_South_Coast,_Ica_Valley,_Ocucaje_site%3F,_Paracas_people_-_Tunic_-_1940.514_-_Cleveland_Museum_of_Art.tif",
+     "kalla": "commons-sok",
+     "licens": "CC0",
+     "licensklass": "cc0",
+     "licensstatus": "trolig",
+     "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "upphovsperson": null,
+     "datum": "400-200 BC",
+     "datum_original": "400-200 BC",
+     "datum_fil": "2019-04-15 12:58:11",
+     "kredit": "https://clevelandart.org/art/1940.514",
+     "beskrivning": "The striking, large-scale figure shown on this tunic has an elaborate, monkey-like tail as well as head appendages that mark the creature as supernatural. This tunic, a relatively rare type, was made not on a loom but rather by working the yarns into loops with a needle. It is made entirely with camelid fiber, which can readily be dyed in a range of vivid colors. The fiber comes from one of the four camels (camelids) native to the Andes Mountains—the alpaca and llama, both domesticated, and the wild guanaco and vicuña. On the coast, it represents a prestige import.",
+     "bredd": 1341,
+     "hojd": 1536,
+     "mime": "image/tiff",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Peru%2C_South_Coast%2C_Ica_Valley%2C_Ocucaje_site%3F%2C_Paracas_people_-_Tunic_-_1940.514_-_Cleveland_Museum_of_Art.tif/lossy-page1-960px-Peru%2C_South_Coast%2C_Ica_Valley%2C_Ocucaje_site%3F%2C_Paracas_people_-_Tunic_-_1940.514_-_Cleveland_Museum_of_Art.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Paracas textiles",
+      "Tunics in the Cleveland Museum of Art"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "Llamas and alpacas are domesticated in the Andes"
+  },
+  {
+   "id": "durran-tams-i-ostra-sudan",
+   "titel": "Durran tämjs i östra Sudan",
+   "start": -3499,
+   "varldsdel": "Afrika",
+   "kandidater": [],
+   "ej_hamtad": {
+    "felkod": "cirrussearch-too-busy-error",
+    "datum": "2026-12-14"
+   }
+  },
+  {
+   "id": "potatisknolar-vid-ancon",
+   "titel": "De äldsta kända potatisknölarna, Ancón",
+   "start": -2499,
+   "varldsdel": "Amerika",
+   "kandidater": [],
+   "soktext": "The oldest known potato tubers, Ancón"
+  },
+  {
+   "id": "odlade-vaxter-vid-riverton",
+   "titel": "Odlade fröväxter vid Riverton",
+   "start": -1799,
+   "varldsdel": "Amerika",
+   "kandidater": [],
+   "soktext": "Cultivated seed plants at Riverton"
+  },
+  {
+   "id": "diolkos-vid-korinth",
+   "titel": "Diolkos, fartygsbanan över Korinthiska näset",
+   "start": -599,
+   "varldsdel": "Europa",
+   "kandidater": [
+    {
+     "fil": "File:Diolkos 02.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Diolkos_02.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Davide Mauro",
+     "datum": "2018-04-20 13:34:27",
+     "datum_original": "2018-04-20 13:34:27",
+     "datum_fil": "2018-05-16 15:02:30",
+     "kredit": "Own work",
+     "beskrivning": "Diolkos",
+     "bredd": 4032,
+     "hojd": 3024,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Diolkos_02.jpg/960px-Diolkos_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Diolkos"
+     ],
+     "smal": false,
+     "hamtad_fil": "diolkos-vid-korinth__Diolkos_02.jpg"
+    }
+   ]
+  },
+  {
+   "id": "thales-solformorkelse",
+   "titel": "Solförmörkelsen som enligt Herodotos stoppade ett slag",
+   "start": -584,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "ej_hamtad": {
+    "felkod": "cirrussearch-too-busy-error",
+    "datum": "2026-12-14"
+   }
+  },
+  {
+   "id": "nogatameteoriten-861",
+   "titel": "En pojke ser en meteorit falla i Nōgata",
+   "start": 861,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "soktext": "A boy sees a meteorite fall at Nōgata Nōgata",
+   "anmarkningar": [
+    "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+   ]
+  },
+  {
+   "id": "ortoo-mongolernas-budsystem",
+   "titel": "Mongolernas budsystem örtöö",
+   "start": 1200,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "ej_hamtad": {
+    "felkod": "cirrussearch-too-busy-error",
+    "datum": "2026-12-14"
+   }
+  },
+  {
+   "id": "kaffe-forbjuds-i-mecka-1511",
+   "titel": "Kaffe förbjuds i Mecka",
+   "start": 1511,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "soktext": "Coffee is banned in Mecca Mecca"
+  },
+  {
+   "id": "tokaido-vagen-under-edoperioden",
+   "titel": "Tōkaidō, Edoperiodens viktigaste landsväg",
+   "start": 1600,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Tokaido1825.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Tokaido1825.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Felice Beato",
+     "datum": "1865",
+     "datum_original": "1865",
+     "datum_fil": "2020-08-30 20:30:46",
+     "kredit": "Unknown source Unknown source",
+     "beskrivning": "Photo of the Tōkaidō road (東海道, eastern sea route) by Felice Beato in 1865. It was the most important of the Five Routes of the Edo period in Japan, connecting Kyoto to Edo (modern-day Tokyo).",
+     "bredd": 1200,
+     "hojd": 980,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Tokaido1825.jpg/960px-Tokaido1825.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "1865 in Japan",
+      "Edo period",
+      "Photographs of Japan by Felice Beato",
+      "Tōkaidō (road)",
+      "Visitor attractions in Japan"
+     ],
+     "smal": false,
+     "hamtad_fil": "tokaido-vagen-under-edoperioden__Tokaido1825.jpg"
+    }
+   ]
+  },
+  {
+   "id": "palheta-kaffe-till-brasilien-1727",
+   "titel": "Palheta för kaffe till Brasilien",
+   "start": 1727,
+   "varldsdel": "Amerika",
+   "kandidater": [],
+   "soktext": "Palheta brings coffee to Brazil Pará"
+  },
+  {
+   "id": "palitzsch-hittar-halleys-komet-1758",
+   "titel": "Palitzsch hittar Halleys komet på juldagen",
+   "start": 1758,
+   "varldsdel": "Europa",
+   "kandidater": [],
+   "soktext": "Palitzsch finds Halley’s Comet on Christmas Day Prohlis near Dresden"
+  },
+  {
+   "id": "kakao-till-sao-tome-och-principe",
+   "titel": "Kakaon kommer från Brasilien till São Tomé och Príncipe",
+   "start": 1819,
+   "varldsdel": "Afrika",
+   "kandidater": [],
+   "soktext": "Cacao comes from Brazil to São Tomé and Príncipe"
+  },
+  {
+   "id": "leoniderna-1833",
+   "titel": "Natten då stjärnorna föll över Nordamerika",
+   "start": 1833,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:CONANT(1898) p187 Meteoric shower (1833).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:CONANT(1898)_p187_Meteoric_shower_(1833).jpg",
+     "kalla": "commons-sok",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": null,
+     "datum": "1898 date QS:P571,+1898-00-00T00:00:00Z/9",
+     "datum_original": "1898 date QS:P571,+1898-00-00T00:00:00Z/9",
+     "datum_fil": "2014-06-06 12:55:48",
+     "kredit": "This file is from the Mechanical Curator collection , a set of over 1 million images scanned from out-of-copyright books and released to Flickr Commons by the British Library in London, England. View image on Flickr View all images from book View catalogue entry for book .",
+     "beskrivning": null,
+     "bredd": 1885,
+     "hojd": 1387,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/CONANT%281898%29_p187_Meteoric_shower_%281833%29.jpg/960px-CONANT%281898%29_p187_Meteoric_shower_%281833%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "1833 in North America",
+      "1833 in Ontario",
+      "1833 meteor showers",
+      "Illustrations of Canada",
+      "Meteors in art",
+      "Upper Canada Sketches (1898) by CONANT"
+     ],
+     "smal": false,
+     "hamtad_fil": "leoniderna-1833__CONANT(1898)_p187_Meteoric_shower_(1833).jpg"
+    },
+    {
+     "fil": "File:Vicksburg National Military Park.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Vicksburg_National_Military_Park.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Ken Lund from Las Vegas, Nevada, USA",
+     "datum": "2009-09-10 10:10",
+     "datum_original": "2009-09-10 10:10",
+     "datum_fil": "2011-12-26 07:57:09",
+     "kredit": "Vicksburg National Military Park (62) Uploaded by Gary Dee",
+     "beskrivning": "Vicksburg National Military Park preserves the site of the American Civil War Battle of Vicksburg, waged from May 18 to July 4, 1863. The park, in Vicksburg, Mississippi, and Delta, Louisiana, also commemorates the greater Vicksburg Campaign, which preceded the battle. Reconstructed forts and trenches evoke memories of the 47-day siege that ended in the surrender of the city. Victory here and at Port Hudson gave the United States control of the Mississippi River. A little known fact about the Vicksburg National Military Park is that, because it was paid for by the Federal Government, all of the Union Monuments were paid for by the US Government. The Confederate states however, were not Federally funded and their representation in the park is the direct result of years of fund raising and multiple benefits. Though the park is located in the South, the Federal Government did not give equal monetary donations to the Union and Confederacy, thus leaving the South to their own devices as far as money was concerned. The park includes 1,325 historic monuments and markers, 20 miles (32 km) of historic trenches and earthworks, a 16-mile (26 km) tour road, two antebellum homes, 144 emplaced cannons, restored gunboat USS Cairo (sunk on December 12, 1862, on the Yazoo River, recovered successfully in 1964), and the Grant's Canal site, where the Union army attempted to build a canal to let their ships bypass Confederate artillery fire. The Cairo, also known as the \"Hardluck Ironclad,\" was the first U.S. ship in history to be sunk by a torpedo/mine. It was raised in 1964. The Illinois State Memorial has 47 steps, one for every day Vicksburg was besieged. The remnants of Grant's Canal, a detached section of the military park, are located across from Vicksburg near Delta, Louisiana. Union Army Major General Ulysses S. Grant ordered the project, started on June 27, 1862, as part of his Vicksburg Campaign, with two goals in mind. The first was to alter the course of the Mississippi River in order to bypass the Confederate guns at Vicksburg. For various technical reasons the project failed to meet this goal. The river did change course by itself on April 26, 1876. The project met its second goal, keeping troops occupied during the laborious maneuvering required to begin the Battle of Vicksburg. The national military park was established on February 21, 1899, to commemorate the siege and defense of Vicksburg. The park sprawls over 1,800 acres (7.3 km2) of land. The park and cemetery were transferred from the War Department to the National Park Service (NPS) on August 10, 1933. Of the park's 1,736.47 acres (not including the cemetery), 1,729.63 acres (6.9996 km2) are federally owned. In the late 1950s, a portion of the park was transferred to the city as a local park in exchange for closing local roads running through the remainder of the park. It also allowed for the construction of Interstate 20. The monuments in land transferred to the city are still maintained by the NPS. As with all historic areas administered by the NPS, the park was listed on the National Register of Historic Places on October 15, 1966. Over a million visitors visit the park every year. en.wikipedia.org/wiki/Vicksburg_National_Military_Park The Siege of Vicksburg was the final major military action in the Vicksburg Campaign of the American Civil War. In a series of maneuvers, Union Maj. Gen. Ulysses S. Grant and his Army of the Tennessee crossed the Mississippi River and drove the Confederate army of Lt. Gen. John C. Pemberton into the defensive lines surrounding the fortress city of Vicksburg, Mississippi. When two major assaults (May 19 and May 22, 1863) against the Confederate fortifications were repulsed with heavy casualties, Grant decided to besiege the city beginning on May 25. With no re-enforcement, supplies nearly gone, and after holding out for more than forty days, the garrison finally surrendered on July 4. This action (combined with the capitulation of Port Hudson on July 9) yielded command of the Mississippi River to the Union forces, which would hold it for the rest of the conflict. The Confederate surrender following the siege at Vicksburg is sometimes considered, when combined with Gen. Robert E. Lee's defeat at Gettysburg the previous day, the turning point of the war. It also cut off communication with Confederate forces in the Trans-Mississippi Department for the remainder of the war. The city of Vicksburg would not celebrate Independence Day for about eighty years as a result of the siege and surrender as well. After crossing the Mississippi River south of Vicksburg at Bruinsburg and driving northeast, Grant won battles at Port Gibson and Raymond and captured Jackson, the Mississippi state capital, in mid-May 1863, forcing Pemberton to withdraw westward. Attempts to stop the Union advance at Champion Hill and Big Black River Bridge were unsuccessful. Pemberton knew that the corps under Maj. Gen. William T. Sherman was preparing to flank him from the north; he had no choice but to withdraw or be outflanked. Pemberton burned the bridges over the Big Black River and took everything edible in his path, both animal and plant, as he retreated to the well-fortified city of Vicksburg. The Confederates evacuated Hayne's Bluff, which was occupied by Sherman's cavalry on May 19, and Union steamboats no longer had to run the guns of Vicksburg, now being able to dock by the dozens up the Yazoo River. Grant could now receive supplies more directly than the previous route, which ran through Louisiana, over the river crossing at Grand Gulf and Bruinsburg, then back up north. Over three quarters of Pemberton's army had been lost in the two preceding battles and many in Vicksburg expected General Joseph E. Johnston, in command of the Confederate Department of the West, to relieve the city—which he never did. Large masses of Union troops were on the march to invest the city, repairing the burnt bridges over the Big Black River; which Grant's forces crossed on May 18. Johnston sent a note to his general, Pemberton, asking him to sacrifice the city and save his troops, something Pemberton would not do. (Pemberton, a Northerner by birth, was probably influenced by his fear of public condemnation if he abandoned Vicksburg). As the Union forces approached Vicksburg, Pemberton could put only 18,500 troops in his lines. Grant had over 35,000, with more on the way. However, Pemberton had the advantage of terrain and fortifications that made his defense nearly impregnable. The defensive line around Vicksburg ran approximately 6.5 miles, based on terrain of varying elevations that included hills and knobs with steep angles for an attacker to ascend under fire. The perimeter included many gun pits, forts, trenches, redoubts, and lunettes. The major fortifications of the line included Fort Hill, on a high bluff north of the city; the Stockade Redan, dominating the approach to the city on Graveyard Road from the northeast; the 3rd Louisiana Redan; the Great Redoubt; the Railroad Redoubt, protecting the gap for the railroad line entering the city; the Square Fort (Fort Garrott); a salient along the Hall's Ferry Road; and the South Fort. Maj. Gen. Ulysses S. Grant's Union Army of the Tennessee brought three corps to the battle: the XIII Corps, under Maj. Gen. John A. McClernand; the XV Corps, under Maj. Gen. William T. Sherman; and the XVII Corps, under Maj. Gen. James B. McPherson. Lt. Gen. John C. Pemberton's Confederate Army of Mississippi inside the Vicksburg line consisted of four divisions, under Maj. Gens. Carter L. Stevenson, John H. Forney, Martin L. Smith, and John S. Bowen. Grant wanted to overwhelm the Confederates before they could fully organize their defenses and ordered an immediate assault against Stockade Redan for May 19. Troops from Sherman's corps had a difficult time approaching the position under rifle and artillery fire from the 36th Mississippi Infantry, Brig. Gen. Louis Hébert's brigade—they had to negotiate a steep ravine protected by abatis and cross a six-foot deep, eight-foot wide ditch before attacking the 17-foot high walls of the redan. This first attempt was easily repulsed. Grant ordered an artillery bombardment to soften the defenses and at about 2 p.m., Sherman's division under Maj. Gen. Francis P. Blair tried again, but only a small number of men were able to advance even as far as the ditch below the redan. The assault collapsed in a melee of rifle fire and hand grenades lobbing back and forth. The failed Federal assaults of May 19 damaged Union morale, deflating the confidence the soldiers felt after their string of victories across Mississippi. They were also costly, with casualties of 157 killed, 777 wounded, and 8 missing, versus Confederate casualties of 8 killed and 62 wounded. The Confederates, assumed to be demoralized, had regained their fighting edge. Grant planned another assault for May 22, but this time with greater care; they would first reconnoiter thoroughly and soften up the defenses with artillery and naval gunfire. The lead units were supplied with ladders to ascend the fortification walls. Grant did not want a long siege, and this attack was to be by the entire army across a wide front. Despite their bloody repulse on May 19, Union troops were in high spirits, now well-fed with provisions they had foraged. On seeing Grant pass by, a soldier commented, \"Hardtack.\" Soon all Union troops in the vicinity were yelling, \"Hardtack! Hardtack!\" The Union served hardtack, beans, and coffee the night of May 21. Everyone expected that Vicksburg would fall the next day. Union forces bombarded the city all night, from 220 artillery pieces and naval gunfire from Rear Adm. David D. Porter's fleet in the river, and while causing little property damage, they damaged Confederate civilian morale. On the morning of May 22, the defenders were bombarded again for four hours before the Union attacked once more along a three-mile front at 10 a.m. Sherman attacked once again down the Graveyard Road, with 150 volunteers (nicknamed the Forlorn Hope detachment) leading the way with ladders and planks, followed by the divisions of Blair and Brig. Gen. James M. Tuttle, arranged in a long column of regiments, hoping to achieve a breakthrough by concentrating their mass on a narrow front. They were driven back in the face of heavy rifle fire. Blair's brigades under Cols. Giles A. Smith and T. Kilby Smith made it as far as a ridge 100 yards from Green's Redan, the southern edge of the Stockade Redan, from where they poured heavy fire into the Confederate position, but to no avail. Tuttle's division, waiting its turn to advance, did not have an opportunity to move forward. On Sherman's far right, the division of Brig. Gen. Frederick Steele spent the morning attempting to get into position through a ravine of the Mint Spring Bayou. McPherson's corps was assigned to attack the center along the Jackson Road. On their right flank, the brigade of Brig. Gen. Thomas E. G. Ransom advanced to within 100 yards of the Confederate line, but halted to avoid dangerous flanking fire from Green's Redan. On McPherson's left flank, the division of Maj. Gen. John A. Logan was assigned to assault the 3rd Louisiana Redan and the Great Redoubt. The brigade of Brig. Gen. John E. Smith made it as far as the slope of the redan, but huddled there, dodging grenades until dark before they were recalled. Brig. Gen. John D. Stevenson's brigade advanced well in two columns against the redoubt, but their attack also failed when they found their ladders were too short to scale the fortification. Brig. Gen. Isaac F. Quinby's division advanced a few hundred yards, but halted for hours while its generals engaged in confused discussions. On the Union left, McClernand's corps moved along the Baldwin Ferry Road and astride the Southern Railroad of Mississippi. The division of Brig. Gen. Eugene A. Carr was assigned to capture the Railroad Redoubt and the 2nd Texas Lunette; the division of Brig. Gen. Peter J. Osterhaus was assigned the Square Fort. Carr's men achieved a small breakthrough at the 2nd Texas Lunette and requested reinforcements. By 11 a.m., it was clear that a breakthrough was not forthcoming and the advances by Sherman and McPherson were failures. Just then, Grant received a message from McClernand, which stated that he was heavily engaged, the Confederates were being reinforced, and he requested a diversion on his right from McPherson's corps. Grant initially refused the request, telling McClernand to use his own reserve forces for assistance; Grant was mistakenly under the impression that McClernand had been lightly engaged and McPherson heavily, although the reverse was true. McClernand followed up with a message that was partially misleading, implying that he had captured two forts—\"The Stars and Stripes are flying over them.\"—and that another push along the line would achieve victory for the Union Army. Although Grant once again demurred, he showed the dispatch to Sherman, who ordered his own corps to advance again. Grant, reconsidering, then ordered McPherson to send Quinby's division to aid McClernand. Sherman ordered two more assaults. At 2:15 p.m., Giles Smith and Ransom moved out and were repulsed immediately. At 3 p.m., Tuttle's division suffered so many casualties in their aborted advance that Sherman told Tuttle, \"This is murder; order those troops back.\" By this time, Steele's division had finally maneuvered into position on Sherman's right, and at 4 p.m., Steele gave the order to charge against the 26th Louisiana Redoubt. They had no more success than any of Sherman's other assaults. In McPherson's sector, Logan's division made another thrust down the Jackson Road at about 2 p.m., but met with heavy losses and the attack was called off. McClernand attacked again, reinforced by Quinby's division, but with no success. Union casualties were 502 killed, 2,550 wounded, and 147 missing, about evenly divided across the three corps. Confederate casualties were not reported directly, but are estimated to be under 500. Grant blamed McClernand's misleading dispatches for part of the poor results of the day, storing up another grievance against the political general who had caused him so many aggravations during the campaign. Historian Shelby Foote wrote that Grant \"did not regret having made the assaults; he only regretted that they had failed.\"[21] Grant reluctantly settled into a siege. On May 25, Lt. Col. John A. Rawlins issued Special Orders No. 140 for Grant: \"Corps Commanders will immediately commence the work of reducing the enemy by regular approaches. It is desirable that no more loss of life shall be sustained in the reduction of Vicksburg, and the capture of the Garrison. Every advantage will be taken of the natural inequalities of the ground to gain positions from which to start mines, trenches, or advance batteries. ...\" Grant wrote in his memoirs, \"I now determined upon a regular siege—to 'out-camp the enemy,' as it were, and to incur no more losses.\" Federal troops began to dig in, constructing elaborate entrenchments (the soldiers of the time referred to them as \"ditches\") that surrounded the city and moved closer and closer to the Confederate fortifications. With their backs against the Mississippi and Union gunboats firing from the river, Confederate soldiers and citizens alike were trapped. Pemberton was determined to hold his few miles of the Mississippi as long as possible, hoping for relief from Johnston or elsewhere. A new problem confronted the Confederates. The dead and wounded of Grant's army lay in the heat of Mississippi summer, the odor of the deceased men and horses fouling the air, the wounded crying for medical help and water. Grant first refused a request of truce, thinking it a show of weakness. Finally he relented, and the Confederates held their fire while the Union recovered the wounded and dead, soldiers from both sides mingling and trading as if no hostilities existed for the moment. Subsequent to this truce, Grant's army began to fill the 12 mile ring around Vicksburg. In short time it became clear that even 50,000 Union soldiers would not be able to effect a complete encirclement of the Confederate defenses. Pemberton's outlook on escape was pessimistic, but there were still roads leading south out of Vicksburg unguarded by Federal troops. Grant found help from Maj. Gen. Henry W. Halleck, the Union general-in-chief. Halleck quickly began to shift Union troops in the West to meet Grant's needs. The first of these reinforcements to arrive along the siege lines was a 5,000 man division from the Department of the Missouri under Maj. Gen. Francis J. Herron on June 11. Herron's troops, remnants of the Army of the Frontier, were attached to McPherson's corps and took up position on the far south. Next came a three division detachment from the XVI Corps led by Brig. Gen. Cadwallader C. Washburn on June 12, assembled from troops at nearby posts of Corinth, Memphis, and LaGrange. The final significant group of reinforcements to join was the 8,000 man strong IX Corps from the Department of the Ohio, led by Maj. Gen. John G. Parke, arriving on June 14. With the arrival of Parke, Grant had 77,000 men around Vicksburg. In an effort to cut Grant's supply line, Confederates in Louisiana under Maj. Gen. John G. Walker attacked Milliken's Bend up the Mississippi on June 7. This was mainly defended by untrained colored troops, who fought bravely with inferior weaponry and finally fought off the rebels with help from gunboats, although at horrible cost; the defenders lost 652 to the Confederate 185. The loss at Milliken's Bend left the Confederates with no hope for relief but from the cautious Johnston. Pemberton was boxed in with lots of inedible munitions and little food. The poor diet was showing on the Confederate soldiers. By the end of June, half were out sick or hospitalized. Scurvy, malaria, dysentery, diarrhea, and other diseases cut their ranks. At least one city resident had to stay up at night to keep starving soldiers out of his vegetable garden. The constant shelling did not bother him as much as the loss of his food. As the siege wore on, fewer and fewer horses, mules, and dogs were seen wandering about Vicksburg. Shoe leather became a last resort of sustenance for many adults. During the siege, Union gunboats lobbed over 22,000 shells into the town and army artillery fire was even heavier. As the barrages continued, suitable housing in Vicksburg was reduced to a minimum. A ridge, located between the main town and the rebel defense line, provided a diverse citizenry with lodging for the duration. Over 500 caves were dug into the yellow clay hills of Vicksburg. Whether houses were structurally sound or not, it was deemed safer to occupy these dugouts. People did their best to make them comfortable, with rugs, furniture, and pictures. They tried to time their movements and foraging with the rhythm of the cannonade, sometimes unsuccessfully. Because of these dugouts or caves, the Union soldiers gave the town the nickname of \"Prairie Dog Village.\" Despite the ferocity of the Union fire against the town, fewer than a dozen civilians were known to have been killed during the entire siege. One of Grant's actions during the siege was to settle a lingering rivalry. On May 30, General McClernand wrote a self-adulatory note to his troops, claiming much of the credit for the soon-to-be victory. Grant had been waiting six months for him to slip, ever since they clashed early in the campaign, around the Battle of Arkansas Post. He had received permission to relieve McClernand in January 1863 but waited for a unequivocal provocation. Grant finally relieved McClernand on June 18. He so diligently prepared his action that McClernand was left without recourse. McClernand's XIII Corps was turned over to Maj. Gen. Edward Ord, recovered from a wound sustained at Hatchie's Bridge. In May 1864, McClernand was restored to a command in remote Texas. Another command change occurred on June 22. In addition to Pemberton at his front, Grant had to be concerned with Confederate forces in his rear under the command of Joseph E. Johnston. He stationed one division in the vicinity of the Big Black River bridge and another reconnoitered as far north as Mechanicsburg, both to act as a covering force. By June 10, the IX Corps, under Maj. Gen. John G. Parke, was transferred to Grant's command. This corps became the nucleus of a special task force whose mission was to prevent Johnston, gathering his forces at Canton, from interfering with the siege. Sherman was given command of this task force and Brig. Gen. Frederick Steele replaced him at the XV Corps. Johnston eventually began moving to relieve Pemberton and reached the Big Black River on July 1, but he delayed a potentially difficult encounter with Sherman until it was too late for the Vicksburg garrison, and then fell back to Jackson. Late in the siege, Union troops tunneled under the 3rd Louisiana Redan and packed the mine with 2,200 pounds of gunpowder. The explosion blew apart the Confederate lines on June 25, while an infantry attack made by troops from Logan's XVII Corps division, followed the blast. The 45th Illinois Regiment (known as the \"Lead Mine Regiment\"), under Col. Jasper A. Maltby, charged into the 40-foot (12 m) diameter, 12-foot (3.7 m) deep crater with ease, but were stopped by recovering Confederate infantry. The Union soldiers became pinned down while the defenders also rolled artillery shells with short fuses into the pit with deadly results. Union engineers worked to set up a casemate in the crater in order to extricate the infantry, and soon the soldiers fell back to a new defensive line. From the crater left by the explosion on June 25, Union miners worked to dig a new mine to the south. On July 1, this mine was detonated but no infantry attack followed. Pioneers worked throughout July 2 and July 3 to widen the initial crater large enough for an infantry column of four to pass through for future anticipated assaults. However, events the following day negated the need for any further assaults. On July 3, Pemberton sent a note to Grant, who, as at Fort Donelson, first demanded unconditional surrender. But Grant reconsidered, not wanting to feed 30,000 hungry Confederates in Union prison camps, and offered to parole all prisoners. Considering their destitute state, dejected and starving, he never expected them to fight again; he hoped they would carry home the stigma of defeat to the rest of the Confederacy. In any event, it would have occupied his army and taken months to ship that many troops north.[34] Surrender was formalized by an old oak tree, \"made historical by the event.\" In his Personal Memoirs, Grant described the fate of this luckless tree: It was but a short time before the last vestige of its body, root and limb had disappeared, the fragments taken as trophies. Since then the same tree has furnished as many cords of wood, in the shape of trophies, as the 'True Cross'. The surrender was finalized on July 4, Independence Day, a day Pemberton had hoped would bring more sympathetic terms from the United States. Although the Vicksburg Campaign continued with some minor actions, the fortress city had fallen and, with the surrender of Port Hudson on July 9, the Mississippi River was firmly in Union hands and the Confederacy split in two. President Lincoln famously announced, \"The Father of Waters again goes unvexed to the sea.\" Union casualties for the battle and siege of Vicksburg were 4,835; Confederate were 32,697 (29,495 surrendered). The full campaign, since March 29, claimed 10,142 Union and 9,091 Confederate killed and wounded. In addition to his surrendered men, Pemberton turned over to Grant 172 cannons and 50,000 rifles. Tradition holds that the Fourth of July holiday was not celebrated by Vicksburg until World War II, because of the surrender of the city on July 4. The works around Vicksburg are now maintained by the National Park Service as part of Vicksburg National Military Park. en.wikipedia.org/wiki/Siege_of_Vicksburg",
+     "bredd": 2816,
+     "hojd": 2112,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Vicksburg_National_Military_Park.jpg/960px-Vicksburg_National_Military_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Grant equestrian statue at Vicksburg NMP",
+      "Memorials of the American Civil War in Mississippi (state)",
+      "Statues in Mississippi (state)",
+      "Vicksburg National Military Park"
+     ],
+     "smal": false,
+     "hamtad_fil": "leoniderna-1833__Vicksburg_National_Military_Park.jpg"
+    },
+    {
+     "fil": "File:Blueskin Bay banner.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Blueskin_Bay_banner.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Alistair Paterson from Dunedin, New Zealand",
+     "datum": "2010-04-10 08:58",
+     "datum_original": "2010-04-10 08:58",
+     "datum_fil": "2023-02-05 11:08:15",
+     "kredit": "Mapoutahi Pa (Goat Island Blueskin Bay)",
+     "beskrivning": "The New Zealand Railways Magazine, Volume 13, Issue 11 1939 Mapoutahi Pa (Goat Island Blueskin Bay)The Massacre at Mapoutahi Pa The Story of a Southern Maori Inter-Tribal War Before The Coming of the Pakeha (By R. K. McFarlane.) Legend and tradition have enriched the North Island of New Zealand with a wealth of knowledge concerning the history of the Maori before the advent of the white man. On the other hand there is perhaps not so much tradition connected with the southern Maori which enables us to follows his doings before the pakeha came. This is due chiefly to the fact that the Maoris colonised the southern part of New Zealand a long time after their first arrival, and then only very sparsely on account of the more rigorous climate. Then again, it is on record that the southern Maori was several times almost exterminated by his overpowering northern brother. Although little Maori history about Dunedin is known, tradition has recorded for us two outstanding episodes. Both are tragic—one, a tragic romance on the coast near the Taieri, the other a tragic massacre, also on the coast about fifteen miles north of Dunedin. It is the latter which I propose to relate. From two sources only could I get information about this intensely interesting history. The first was a brief account in a small hand-book entitled “Dunedin and its Neighbourhood,” published in 1904—the other a newspaper article of 1929 regarding research carried out among the Maoris concerning Mapoutahi Pa. The latter sums up very well the difficulties of acquiring information, as the old Maori is passing on:— “There is much which remains to be told concerning the history of the Maori Race in Otago and with the passing of the years traditions as they relate to historic incidents are becoming more and more extinct … however it is possible to trace the history of Mapoutahi Pa from the tradition handed down from generation to generation.” Soon after leaving Purakanui station the traveller by train northwards from Dunedin sees from his window as the train winds its way round the precipitous cliff face a green and picturesque little island almost completely surrounded by steep cliffs, and lying close to the long stretch of white sand washed by rows of creamy breakers which is Purakanui Beach. As the panorama unfolds it can be seen that this so-called island is really a small peninsula connected to the high cliff of the mainland by a small isthmus three or four feet wide and a few yards long. On one side of this neck of land is a little golden half-moon beach, while on the other side the sea rushes in with a turbulent swell threatening to undermine the narrow pathway. On the slopes of the “island” itself long green grass sways in the sea breeze, while the leaves of the numerous cabbage trees rustle continually as if mournfully trying to tell the story that exists beneath their roots. “There is nothing to suggest the tragedy of which it was once the scene, yet these green slopes once ran red with blood and the yells of the victors and the vanquished could have been heard above the noise of the surf that laves its rocky base.” Goat Island it is called, no doubt because its outline bears some resemblance to the head of a goat. There in the 18th century stood a fortified pa—Mapoutahi Pa. Some six or seven generations ago a chief named Taoka or Taonga lived with his people in a kaika near Timaru. As was customary at times he set out with a small party to visit his cousin, Te Wera, of Ngatimamoe, who had a large pa at Karitane Peninsula, or Huriawa. After enjoying Te Wera's hospitality for three days Taoka set out with his host, who it might be mentioned was a man of very fiery temper (he had killed his own wife—a princess of the Kaitahu) to visit another relative, Kapo, in Mapoutahi Pa, at Purakanui. While staying here these two—Te Wera and Taoka—as relatives often do, had a heated argument which developed into an open quarrel, resulting unfortunately in Te Wera killing Taoka's son. Taoka vowing vengeance returned to Timaru, gathered all his fighting men about him and laid siege to Karitane Pa. For twelve long months he waited, but only once did any of his men gain entrance—several climbed up a blow-hole into the pa and stole Te Wera's god-stick. Next day Te Wera saw them doing a haka and, noticing the loss of his god-stick, induced his tohunga to chant for its return, whereupon it came flying back through the air to him. Unable to sack the Karitane Pa, whose massive entrenchments remain to-day, Taoka went home but came back again the following winter and this time made to attack the Mapoutahi Pa whose chief, Pakihaukea, was a close ally of Te Wera. After besieging the pa for ten days, since both the invaders and defenders were wary, Taoka, thirsting for the blood of his foeman and seeing a snow storm approaching, decided that the hour for revenge had come. Snow fell for many hours. That night, with the snow eighteen inches deep and all the hillside quiet he sent out a scout to ascertain if the palisade were defended. The scout returned to say that it was fully guarded. Not satisfied, Taoka himself crept silently to the palisade and discovered that the supposed guards were merely dummies hanging from the palisade and moving occasionally as the wind caught them. The page 44 besieged natives in the pa had committed the same human error which many besieged peoples in European and ancient history had done. They had thought themselves secure within their walls and had relaxed guard. Taoka and his men silently scaled the palisade and cautiously arranged themselves among the whares. Suddenly the blood-curdling war-cry of the invaders roused the sleeping natives and, dazed by sleep, as they stumbled from their whares, they fell victims to the weapons of the enemy. Altogether, 250 were mercilessly slaughtered, and only one or two escaped by rushing to the cliff edge and throwing themselves 60 feet or 70 feet into the sea. As day dawned the rising sun revealed a ghastly sight. The dusky bodies of the victims had been piled in a huge heap and covered in places with a mantle of snow they resembled a huge pile of wood. So they named the place Purakanui, meaning “a large pile of wood.” That was about the year 1750 and to-day, nearly 200 years later, little evidence remains of that terrible massacre save the name of the district and the line of the trenches beneath the palisade in which human bones have been found. Goat Island is now a scenic and historic reserve under the administration of the Otago University Museum, where there is a model of the “island” and the pa. To-day as the holiday maker wanders over its sunny slopes or fishes from its craggy rocks or shouts as he plays in the surf, he does not think much of its tragic history—it would seem absurd. But as night falls and the rising moon casts long dim shadows of the rustling cabbage trees across the grass it almost seems that one can hear sad cries above the moan of the surf Traditions and Legends. Collected from the natives of Murihiku. (Southland, New Zealand) H. Beattie Volume 25 1916 THE COASTAL WARFARE. The Kai-Tahu, who came down the coast, distinguished themselves by fighting one another. It is very difficult to straighten out the narrative of that warfare, but here it is as well as I could disentangle it. Taoka is often called Te Wera's uncle, and then again they are termed cousins and sometimes brothers—in any case the ties of blood should have knit them together, instead of which we find them usually at loggerheads, and frequently fighting in deadly feud. It has been mentioned before that there were two chiefs named Moki. The first was the son of Tuahu-riri, and has been mentioned already, but the second Moki, the son of Te Rua-hikihiki, now comes into the story. Te Rua-hikihiki married two sisters, and by the elder one he had Te Matauira, Moki and other sons, and Uritoko, a daughter; and by the younger one he had a son, Taoka. This last named chief set out from Kaiapoi with the intention of vanquishing the Kati-Mamoe down the coast, and he built pas at O-taoka, in South Canterbury, and at Katiki, in North Otago, and there we will leave him for the present. Moki lived with the Kati-Mamoe people at Pukekura (Otago Heads). His child died, and to “pay for it,” as the narrator expressed it, he sent out a small party under Kapo to kill someone as utu. Te Wera and Patuki had a sister who had married Te Rehu, who lived at Pu-rakau-nui, and they were on a visit to her from their pa near Wai-koua-iti. They were sitting in Te Rehu's whare one evening, when Kapo stole up to the building and hurled a spear through the - 16 little window. Te Rehu ducked, and the spear struck and killed his father, whose name the narrator could not recall. Kapo's men surrounded the whare and waited for daylight. It was a very dark night, and Te Rehu burrowed under the wall and escaped with the intention of going to Wai-koua-iti for help. Te Wera and Patuki would not run from a foe so they remained behind, and Te Wera repeated a long karakia. He got through the first half of it fluently, but the second half was very halting. Again he tried with the same result, so they knew that one was to be killed and one escape. Just before it was daylight they pulled back the door suddenly and made a dash for it. Patuki, who was in advance, was killed, but Te Wera had a marvellous escape and rushed to a waka-hunua (double canoe) and dodged under the platform and dived. He kept under the water a long time and covered a good distance. When he was safe across on the other shore he called out to the war-party to be alert, to sleep with their wives and feed their children well, for he was coming to avenge. Patuki. Te Wera made straight for Pa-katata, on Huri-awa peninsula, and found that Te Rehu had got there shortly before, and the people were lamenting for Te Wera and Patuki. In revenge for Patuki's death Te Wera sailed round into Otago Harbour, and surprising some women getting whitau (flax), he slew them and cut off their heads. The canoe then went under Pukekura pa, and the heads were held up to the view of the inmates. TAOKA VERSUS TE WERA. Having thus squared accounts with the Pukekura people, Te Wera desired to make peace with Moki, and he asked Taoka to come and make the negotiations. Taoka, who was then at O-tipua, in South Canterbury, went to Pukekura, and made a fairly lengthy visit there, after which he canoed to Timaru, and never went near Te Wera, much to the latter's annoyance and disgust. Te Wera went to make peace himself, but his good intentions were not carried out. While he was talking before Pukekura, a man named Te Taoho amused himself by throwing small sticks at the visitors. Te Aruhe, the hot-headed son of Te Wera, said, “We are not children to let sticks be thrown at us,” and started hostilities. As soon as the struggle commenced Te Wera killed Kapo at once. Te Taoho escaped, and will be mentioned later on. One of the few men who was saved of those at Pukekura, was Moehuka. He did not like the look of things when the visitors appeared, and retired to the top of a hill near before the fight began, recognising that discretion was the better part of valour. The narrator could not say whether Moki was killed here or not. During the slaughter of the people of the pa Te Wera saw a small boy, named Taikawa, and spared his life. This Taikawa comes into the history later on. After this killing, Te Wera went back to Pa-katata for a - 17 while, and then to Timaru to see Taoka, but found that the latter was away at O-tipua. Taoka's son, Roko-marae-roa, was at Timaru, however, and Te Wera killed him in retaliation for the trick Taoka had played on him. He sent two chiefs (whose names the narrator had forgotten) to tell Taoka that he had killed his son. He thought that Taoka would kill these two men of rank to equalise the killing of his son. Taoka was not at home when the two chiefs called, so they gave Taoka's wives the message, and set out back to Te Wera. Night overtaking them they camped on the beach. When Taoka returned to his home towards evening and was told the news, he was very wrathful, and set out in pursuit of the messengers, but he missed them in the darkness and they got back safely to Te Wera, who, with his men, withdrew to the strong fortress at Pa-katata. A MEMORABLE SIEGE. After the slaying of his son, Taoka gathered together his forces and besieged Te Wera in the strongly-fortified pa on the Huri-awa peninsula near Karitane and Puke-tiraki. Te Wera had been preparing for such a contingency, as he had laid in a great stock of preserved birds, fern-root and dried fish, etc., and there was a small but permanent spring in the pa to supply water. The story of the siege has been told in print before so I will not serve it up again. Suffice is it to say that Taoka's taua besieged the pa for six months and then had to relinquish it owing to the scarcity of food. This had been their difficulty all along, but by scouring the country they managed to keep their leaguer for half a year, and then had to return home. Some time after this Te Wera and a companion chief (whose name my narrator unfortunately forgot and which I have never seen in print) determined to sail for Raki-ura. They set out in their canoes but a storm arose which Te Wera by means of his karakia was able to overcome and continue his course, but the other chief was driven into the bay under the cliff called Tau-o-Tarawhata. He determined to go no further, and constructed a pa called Mapou-tahi on the small peninsula called Goat Island. Soon after Taoka came down like the wolf on the fold and besieged it. The season was winter, and one wild night Taoka sent his men to see if the palisade was guarded. They reported that it was, and Taoka was so surprised that he went to see for himself, and by careful reconnoitring discovered that the supposed sentries were dummies swinging in the wind. His men quietly got into the pa and slaughtered all the inmates except one man who jumped into the sea and escaped. Next day the bodies of the slain were piled up like a large heap of wood, and since then that bay has been known as Pu-rakau-nui. Lore and History of the South Island Maori by W. A. Taylor 1952 Leaving Old Waikouaiti or modern Karitane we pass south. Okai hau is the outlet to the sea of the Omimi Greek. The full name of the site of the Omimi railway station is Te Mimi e te haki. The location of the Seacliff Mental Hospital is Turau aruhe. Waikoko is the Seacliff Creek. Potaerua represents the bush at Seacliff and the bight on the coastline towards Omimi is Rau-one. Warrington, the aristocratic weekend resort, bears the name of a famous greenstone weapon Aka hau. Whaitiri-paku was the name of an old native village at what we now call Evansdale. The Evansdale Stream below its Kilmog branch, was an eeling place called Wai moi (sour water). The streams entering Blueskin Bay travelling south were the Totara, Waiputi and Waitete (the latter erroneously spelt Waitati). Waitete means \"bubbling water\", and no one who has lived alongside its course would question the translation as being truly descriptive. The Orokonui Stream drains the northern slopes of Mount Mopariui entering the mouth of the Waitete not far away from the Orokonui Mental Hospital. Blueskin was the name of Waitete in the early days. The early settlers named it such after a well-tattooed Maori called Te Hikututu, whose nickname was Blueskin. A Ngai Tahu chief named Tutakahikura visiting Southland, coveted the wives of a Ngati Mamoe chief named Tutemakeho when the latter chief was away foraging, and abducted the women. A chase from Southland resulted, and Tutemakeho fortunately caught up with the abductor at Pae Kohu (place of frogs) or Green Hill on the divide between the Silverstream and the coastal valleys. It was decided by the warriors to fight the matter out in gladiator fashion at Waitete. Tu te makaho won back his wives, taking them back to Otaupiri. A leaderless hapu of the Ngai Tahu returned to Canterbury. Approximately 12 miles from Dunedin is Purakaunui page 120wrongly spelt Purakanui, which boasts a large native reserve, and its native inhabitants, who originally hailed from Kaiapoi, are proud of the fact that they are descendants of Ngai Tahu, who were there long before the fall of Kaiapohia, and are not begotten of refugee stock. Away back about the year 1750A.D. the War God Tu controlled the lives of the inhabitants of Purakaunui. Three cousins of chief rank but with no trace of family affection kept the Ngai Tahu Tribe in almost an unbroken state of strife. Their names were Moki II, Taoka and Te Wera. Te Wera of Huriawa Pa at Old Waikouaiti dwelt for a time at Pukekura Pa at Otakou Heads. When there the paramount chief Tu ki taha rangi died, also Moki II's son. Te Wera was accused of practising makutu (wizardry) on his kinsfolk and killing them. Te Wera fled away to Purakaunui where Te Rehu, his sister's husband held sway. Moki II was not to be outmatched; so he sent a surprise war party to Purakaunui kainga under the chief Kapo. The house of the chiefs was surrounded and most of the inmates slain, including a chief named Patuki. Te Rehu and Te Wera made a miraculous escape, indeed a wailing for their decease had commenced at Huriawa when they arrived. Safe back in his fortress Te Wera waited and gathered together his warriors. He then set out for Pukekura on which he exacted full vengeance. Taoka took up the Pukekura cause and besieged Te Wera at Huriawa. He failed to capture that pa, so he turned his attention later to Mapou tahi on Goat Island Peninsula where the railway skirts the Blueskin Cliffs near the tunnel. When Taoha arrived at Mapoutahi in mid-winter, his scouts found the narrow neck of land which gave access to the pa well guarded. One exceptionally wild night, however, the sentries were withdrawn, and dummies put in their place. The ruse worked until Taoka went forth and did scouting for himself. He discovered the true position and Mapou tohi Pa was stormed. Only a few persons escaped by swimming and scaling the vine ladders on the Blueskin Cliffs which had been used for bird nesting. The name for Goat Island is Mata awhe awhe (dead gathered in a heap), and its isthmus is called after Pakihaukea, its unfortunate defender. The portion of the Blueskin Cliffs nearest to Waitati is Wata awa awa (edge of the valley). The bay east of the peninsula is Paua nui (large ear shell fish). On October 22nd, 1930, Goat Island Peninsula, area 4 acres, was vested as a scenic reserve under the control of the Otago University. Why the Maori people were not favoured with possession is not clear. Near Mapou tahi the canoe of Waiti named Tau a Tara-whata was wrecked a few centuries ago. Mihiwaka (lament for a canoe) is the hill which separates the Purakaunui Valley page break Otakou Mrs Mere Harper—Old Waikouaiti page 121 from Otago Harbour. Aorangi (light of heaven) is the hill across Purakaunui Bay near the site of the old whaling station. Opeke is the foot of Foote's Greek. Ko te wai a pukuraku is a small watercourse near the sand drift to the railway line. Haereoa, Teoti Wahie and Noah were the leading men at Purakaunui in the forties. The present native inhabitants of the reserve are half-castes, being descendants of the old whalers. The Purakaunui Reserve was set aside in pursuance of the infamous Kemp Deed. Near Purakaunui is Long Beach, known as Whare wera wera, which contains a native reserve of a few hundred acres. The original trustees of this poor quality reserve were Tamati Tiko, Te Ati Poroki, Hipa Porekaha, Riki Tuete and Haereroa. The land is of sandy nature, with, however, miniature lagoons through which a very wandering stream passes, and in the days when the Piorakaunui district once held a large native population, provided good eeling places. There is no doubt that the Maoris living between Purakaunui and Otago Heads suffered severely from European diseases during the period sealing ships were frequenting the coast. The cold-water treatment by the tohungas of influenza and measles could only result in one way—death. South of Longbeach is Murdering Beach which should be known by its Maori name of Whare ake ake. On December 24th, 1817, a Tasmanian brig named the Sophia, commanded by Captain Kelly, anchored there to trade with the Maoris. However a man named Tucker was recognised as a person who at Riverton traded in dried Maori heads. Such sacrilege quite rightly brought down on the pakahas the anger of the Maoris. Tucker fell to the blow of a mere wielded by Te Matahaere, as did two or three others. The remaining boatsmen returned to the ship for reinforcements, and in the skirmish the Maoris were defeated, and prisoners taken back to the Sophia, including the chief Korako, a progenitor of the Taiaroa family. The Maoris rallied under the chief Tukarekare, and in canoes attacked the ship, but without success. Korako rejoined his friends by jumping overboard to the canoes. The Europeans then killed their other prisoners, and sailed away to Otakou Heads where they destroyed the native village. The bay south of Whare ake ake is called Kaikai after a Ngati Mamoe man dwelling there in a cave in the early days. The proper name is Takeratawhai. The cave belonging to Kaikai is now used as a sheep pen. A heavy \"tapu\" rested on Murdering Beach until it was lifted by a North Island tohunga at the request of the Purakaunui Maoris. The three bays south of Purakaunui have been the happy hunting-grounds of curio collectors, alas many not venerating the burial-places. It has been estimated that 3½ tons of worked greenstone has been page 122recovered. In 1912 a large part of this collection passed to British and American museums. In 1926 a curious adze hogbacked with a very narrow cutting edge was found. Mr Washbourne Hunter was the land owner in the early days, and during his time 400 curios were discovered. Two dozen greenstone tikis have been found at Whare ake ake. The late Mr Murray Thomson, who had a weekend house at Murdering Beach, was an enthusiastic collector, and he assisted greatly the archaeological section of the Otago Institute during a fortnight of March 1935, in cross trenching, digging and searching every nook and corner of Kaikai, Murdering and Longbeach, and the chance of finding a good cache of curios is now very remote. Though a \"green-stone workers' factory\" the meres found have invariably been executed in slaty stone. When Edward Shortland visited Purakaunui in October 1843, the Maori population had dwindled to 32 persons. Pukai-a-te-ao and Kaitipu of the Huirapa hapu had succeeded Urukino in the leadership. When Mantell made his census of Purakaunui in connection with the sale of the Ngai Tahu Block the inhabitants numbered 46. The majority of the people belonged to the Ngai tuna hapu. The Huirapa hapu (mostly females) counted 8 and the Ngati Tuahuriri 2 persons. The few Maoris who now occupy Purakaunui are half-caste descendants of whalers. The settlement is now a popular Dunedin weekend resort. The little fenced-in cemetery on the Purakaunui Spit alone reminds the visitor of the Maori backgroundOld Waikouaiti and Purakaunui are usually by-passed by motorists journeying to Dunedin who travel on the Main Road. The Main Road from modern Waikouaiti to Waitati crosses over the well-known Kilmog Hill, Kilmog being a corruption of the Maori name of the plant Kirimoko known to botanists as Septospermum ericoides, which grows profusely in the locality. Otago Daily Times 29 December 2011 Rakau is the Maori word for stick and pu-rakau-nui means big pile of wood or sticks. About 1750, a massacre happened at Mapoutahi, a fortified pa on the headland near what is now Purakaunui. Two Kai Tahu cousins had \"the mother of all scraps\" at the pa which resulted in one cousin killing the other cousin's son. The grieving father waited 12 months to exact his revenge. He gathered a war party and attacked the pa for 10 days. That night, with snow lying deep on the ground, his warriors broke through. Dazed from sleep, 250 villagers were killed. Only a few were able to survive by jumping from the cliffs into the sea. Dawn revealed a ghastly sight; the villagers' bodies had been piled into a huge heap. The brown shapes, covered in places with a mantle of snow, resembled a wood pile and the survivors named the place Purakaunui. Below Kiwi Adventures <a href=\" https://adventure.nunn.nz/about/ \" rel=\"noreferrer nofollow\">adventure.nunn.nz/about/</a> This narrow headland was once the strategic location of a pa that was the scene of the last dreadful act in a feud that tore through the pre-European Maori community of the Dunedin area. It began sometime in the mid-1700s when a leader named Taoka failed to make an expected visit to his cousin Te Wera, who took this as an insult. In response he took a war party to the Waitaki River and slew Taoka’s son. He sent two minor chiefs to bear the news to Taoka, perhaps hoping that he would slay the messengers and no further utu would be forthcoming. However Taoka was away when the messengers arrived, so they passed the news on to his wives and beat a hasty retreat, likely thanking their lucky stars. The outraged Taoka laid siege to Te Wera’s fortified pa at Huriawa (which we will no doubt visit in future), but Te Wera had prepared for the attack by stockpiling preserved food, and fresh water could be obtained from a spring on the highly defensible Karitane peninsula. Eventually Taoka was unable to feed his war party and forced to leave. Te Wera quickly took the opportunity to leave for Stewart Island. But Taoka still needed to settle the score, so he turned his sights on Te Wera’s ally, Te Pakihaukea, who chose to make his stand here at Mapoutahi, perching his pa atop cliffs that could only be accessed via a narrow strip of land. Back in his time, the water was deeper around the isthmus, making it an even more secure position than it appears today. Taoka laid siege, but could not breach the fortress. Then one winter night he sent a scout to check the defences, and discovered that dummies had been set up in place of the usual sentries. The vengeful chief seized this opportunity, broached the pa, and slaughtered the inhabitants. It is said that only one man escaped, by diving into the ocean. Once the massacre was over, the bodies were left piled up like a large heap of wood, which is the translation for the name of the bay – Purakaunui.",
+     "bredd": 2476,
+     "hojd": 354,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Blueskin_Bay_banner.jpg/960px-Blueskin_Bay_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Blueskin Bay",
+      "Wikivoyage banners of the South Island"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Mapoutahi Pa (Goat Island Blueskin Bay) (4506262890).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Mapoutahi_Pa_(Goat_Island_Blueskin_Bay)_(4506262890).jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Alistair Paterson from Dunedin, New Zealand",
+     "datum": "2010-04-10 08:58",
+     "datum_original": "2010-04-10 08:58",
+     "datum_fil": "2020-04-18 21:23:22",
+     "kredit": "Mapoutahi Pa (Goat Island Blueskin Bay)",
+     "beskrivning": "The New Zealand Railways Magazine, Volume 13, Issue 11 1939 Mapoutahi Pa (Goat Island Blueskin Bay)The Massacre at Mapoutahi Pa The Story of a Southern Maori Inter-Tribal War Before The Coming of the Pakeha (By R. K. McFarlane.) Legend and tradition have enriched the North Island of New Zealand with a wealth of knowledge concerning the history of the Maori before the advent of the white man. On the other hand there is perhaps not so much tradition connected with the southern Maori which enables us to follows his doings before the pakeha came. This is due chiefly to the fact that the Maoris colonised the southern part of New Zealand a long time after their first arrival, and then only very sparsely on account of the more rigorous climate. Then again, it is on record that the southern Maori was several times almost exterminated by his overpowering northern brother. Although little Maori history about Dunedin is known, tradition has recorded for us two outstanding episodes. Both are tragic—one, a tragic romance on the coast near the Taieri, the other a tragic massacre, also on the coast about fifteen miles north of Dunedin. It is the latter which I propose to relate. From two sources only could I get information about this intensely interesting history. The first was a brief account in a small hand-book entitled “Dunedin and its Neighbourhood,” published in 1904—the other a newspaper article of 1929 regarding research carried out among the Maoris concerning Mapoutahi Pa. The latter sums up very well the difficulties of acquiring information, as the old Maori is passing on:— “There is much which remains to be told concerning the history of the Maori Race in Otago and with the passing of the years traditions as they relate to historic incidents are becoming more and more extinct … however it is possible to trace the history of Mapoutahi Pa from the tradition handed down from generation to generation.” Soon after leaving Purakanui station the traveller by train northwards from Dunedin sees from his window as the train winds its way round the precipitous cliff face a green and picturesque little island almost completely surrounded by steep cliffs, and lying close to the long stretch of white sand washed by rows of creamy breakers which is Purakanui Beach. As the panorama unfolds it can be seen that this so-called island is really a small peninsula connected to the high cliff of the mainland by a small isthmus three or four feet wide and a few yards long. On one side of this neck of land is a little golden half-moon beach, while on the other side the sea rushes in with a turbulent swell threatening to undermine the narrow pathway. On the slopes of the “island” itself long green grass sways in the sea breeze, while the leaves of the numerous cabbage trees rustle continually as if mournfully trying to tell the story that exists beneath their roots. “There is nothing to suggest the tragedy of which it was once the scene, yet these green slopes once ran red with blood and the yells of the victors and the vanquished could have been heard above the noise of the surf that laves its rocky base.” Goat Island it is called, no doubt because its outline bears some resemblance to the head of a goat. There in the 18th century stood a fortified pa—Mapoutahi Pa. Some six or seven generations ago a chief named Taoka or Taonga lived with his people in a kaika near Timaru. As was customary at times he set out with a small party to visit his cousin, Te Wera, of Ngatimamoe, who had a large pa at Karitane Peninsula, or Huriawa. After enjoying Te Wera's hospitality for three days Taoka set out with his host, who it might be mentioned was a man of very fiery temper (he had killed his own wife—a princess of the Kaitahu) to visit another relative, Kapo, in Mapoutahi Pa, at Purakanui. While staying here these two—Te Wera and Taoka—as relatives often do, had a heated argument which developed into an open quarrel, resulting unfortunately in Te Wera killing Taoka's son. Taoka vowing vengeance returned to Timaru, gathered all his fighting men about him and laid siege to Karitane Pa. For twelve long months he waited, but only once did any of his men gain entrance—several climbed up a blow-hole into the pa and stole Te Wera's god-stick. Next day Te Wera saw them doing a haka and, noticing the loss of his god-stick, induced his tohunga to chant for its return, whereupon it came flying back through the air to him. Unable to sack the Karitane Pa, whose massive entrenchments remain to-day, Taoka went home but came back again the following winter and this time made to attack the Mapoutahi Pa whose chief, Pakihaukea, was a close ally of Te Wera. After besieging the pa for ten days, since both the invaders and defenders were wary, Taoka, thirsting for the blood of his foeman and seeing a snow storm approaching, decided that the hour for revenge had come. Snow fell for many hours. That night, with the snow eighteen inches deep and all the hillside quiet he sent out a scout to ascertain if the palisade were defended. The scout returned to say that it was fully guarded. Not satisfied, Taoka himself crept silently to the palisade and discovered that the supposed guards were merely dummies hanging from the palisade and moving occasionally as the wind caught them. The page 44 besieged natives in the pa had committed the same human error which many besieged peoples in European and ancient history had done. They had thought themselves secure within their walls and had relaxed guard. Taoka and his men silently scaled the palisade and cautiously arranged themselves among the whares. Suddenly the blood-curdling war-cry of the invaders roused the sleeping natives and, dazed by sleep, as they stumbled from their whares, they fell victims to the weapons of the enemy. Altogether, 250 were mercilessly slaughtered, and only one or two escaped by rushing to the cliff edge and throwing themselves 60 feet or 70 feet into the sea. As day dawned the rising sun revealed a ghastly sight. The dusky bodies of the victims had been piled in a huge heap and covered in places with a mantle of snow they resembled a huge pile of wood. So they named the place Purakanui, meaning “a large pile of wood.” That was about the year 1750 and to-day, nearly 200 years later, little evidence remains of that terrible massacre save the name of the district and the line of the trenches beneath the palisade in which human bones have been found. Goat Island is now a scenic and historic reserve under the administration of the Otago University Museum, where there is a model of the “island” and the pa. To-day as the holiday maker wanders over its sunny slopes or fishes from its craggy rocks or shouts as he plays in the surf, he does not think much of its tragic history—it would seem absurd. But as night falls and the rising moon casts long dim shadows of the rustling cabbage trees across the grass it almost seems that one can hear sad cries above the moan of the surf Traditions and Legends. Collected from the natives of Murihiku. (Southland, New Zealand) H. Beattie Volume 25 1916 THE COASTAL WARFARE. The Kai-Tahu, who came down the coast, distinguished themselves by fighting one another. It is very difficult to straighten out the narrative of that warfare, but here it is as well as I could disentangle it. Taoka is often called Te Wera's uncle, and then again they are termed cousins and sometimes brothers—in any case the ties of blood should have knit them together, instead of which we find them usually at loggerheads, and frequently fighting in deadly feud. It has been mentioned before that there were two chiefs named Moki. The first was the son of Tuahu-riri, and has been mentioned already, but the second Moki, the son of Te Rua-hikihiki, now comes into the story. Te Rua-hikihiki married two sisters, and by the elder one he had Te Matauira, Moki and other sons, and Uritoko, a daughter; and by the younger one he had a son, Taoka. This last named chief set out from Kaiapoi with the intention of vanquishing the Kati-Mamoe down the coast, and he built pas at O-taoka, in South Canterbury, and at Katiki, in North Otago, and there we will leave him for the present. Moki lived with the Kati-Mamoe people at Pukekura (Otago Heads). His child died, and to “pay for it,” as the narrator expressed it, he sent out a small party under Kapo to kill someone as utu. Te Wera and Patuki had a sister who had married Te Rehu, who lived at Pu-rakau-nui, and they were on a visit to her from their pa near Wai-koua-iti. They were sitting in Te Rehu's whare one evening, when Kapo stole up to the building and hurled a spear through the - 16 little window. Te Rehu ducked, and the spear struck and killed his father, whose name the narrator could not recall. Kapo's men surrounded the whare and waited for daylight. It was a very dark night, and Te Rehu burrowed under the wall and escaped with the intention of going to Wai-koua-iti for help. Te Wera and Patuki would not run from a foe so they remained behind, and Te Wera repeated a long karakia. He got through the first half of it fluently, but the second half was very halting. Again he tried with the same result, so they knew that one was to be killed and one escape. Just before it was daylight they pulled back the door suddenly and made a dash for it. Patuki, who was in advance, was killed, but Te Wera had a marvellous escape and rushed to a waka-hunua (double canoe) and dodged under the platform and dived. He kept under the water a long time and covered a good distance. When he was safe across on the other shore he called out to the war-party to be alert, to sleep with their wives and feed their children well, for he was coming to avenge. Patuki. Te Wera made straight for Pa-katata, on Huri-awa peninsula, and found that Te Rehu had got there shortly before, and the people were lamenting for Te Wera and Patuki. In revenge for Patuki's death Te Wera sailed round into Otago Harbour, and surprising some women getting whitau (flax), he slew them and cut off their heads. The canoe then went under Pukekura pa, and the heads were held up to the view of the inmates. TAOKA VERSUS TE WERA. Having thus squared accounts with the Pukekura people, Te Wera desired to make peace with Moki, and he asked Taoka to come and make the negotiations. Taoka, who was then at O-tipua, in South Canterbury, went to Pukekura, and made a fairly lengthy visit there, after which he canoed to Timaru, and never went near Te Wera, much to the latter's annoyance and disgust. Te Wera went to make peace himself, but his good intentions were not carried out. While he was talking before Pukekura, a man named Te Taoho amused himself by throwing small sticks at the visitors. Te Aruhe, the hot-headed son of Te Wera, said, “We are not children to let sticks be thrown at us,” and started hostilities. As soon as the struggle commenced Te Wera killed Kapo at once. Te Taoho escaped, and will be mentioned later on. One of the few men who was saved of those at Pukekura, was Moehuka. He did not like the look of things when the visitors appeared, and retired to the top of a hill near before the fight began, recognising that discretion was the better part of valour. The narrator could not say whether Moki was killed here or not. During the slaughter of the people of the pa Te Wera saw a small boy, named Taikawa, and spared his life. This Taikawa comes into the history later on. After this killing, Te Wera went back to Pa-katata for a - 17 while, and then to Timaru to see Taoka, but found that the latter was away at O-tipua. Taoka's son, Roko-marae-roa, was at Timaru, however, and Te Wera killed him in retaliation for the trick Taoka had played on him. He sent two chiefs (whose names the narrator had forgotten) to tell Taoka that he had killed his son. He thought that Taoka would kill these two men of rank to equalise the killing of his son. Taoka was not at home when the two chiefs called, so they gave Taoka's wives the message, and set out back to Te Wera. Night overtaking them they camped on the beach. When Taoka returned to his home towards evening and was told the news, he was very wrathful, and set out in pursuit of the messengers, but he missed them in the darkness and they got back safely to Te Wera, who, with his men, withdrew to the strong fortress at Pa-katata. A MEMORABLE SIEGE. After the slaying of his son, Taoka gathered together his forces and besieged Te Wera in the strongly-fortified pa on the Huri-awa peninsula near Karitane and Puke-tiraki. Te Wera had been preparing for such a contingency, as he had laid in a great stock of preserved birds, fern-root and dried fish, etc., and there was a small but permanent spring in the pa to supply water. The story of the siege has been told in print before so I will not serve it up again. Suffice is it to say that Taoka's taua besieged the pa for six months and then had to relinquish it owing to the scarcity of food. This had been their difficulty all along, but by scouring the country they managed to keep their leaguer for half a year, and then had to return home. Some time after this Te Wera and a companion chief (whose name my narrator unfortunately forgot and which I have never seen in print) determined to sail for Raki-ura. They set out in their canoes but a storm arose which Te Wera by means of his karakia was able to overcome and continue his course, but the other chief was driven into the bay under the cliff called Tau-o-Tarawhata. He determined to go no further, and constructed a pa called Mapou-tahi on the small peninsula called Goat Island. Soon after Taoka came down like the wolf on the fold and besieged it. The season was winter, and one wild night Taoka sent his men to see if the palisade was guarded. They reported that it was, and Taoka was so surprised that he went to see for himself, and by careful reconnoitring discovered that the supposed sentries were dummies swinging in the wind. His men quietly got into the pa and slaughtered all the inmates except one man who jumped into the sea and escaped. Next day the bodies of the slain were piled up like a large heap of wood, and since then that bay has been known as Pu-rakau-nui. Lore and History of the South Island Maori by W. A. Taylor 1952 Leaving Old Waikouaiti or modern Karitane we pass south. Okai hau is the outlet to the sea of the Omimi Greek. The full name of the site of the Omimi railway station is Te Mimi e te haki. The location of the Seacliff Mental Hospital is Turau aruhe. Waikoko is the Seacliff Creek. Potaerua represents the bush at Seacliff and the bight on the coastline towards Omimi is Rau-one. Warrington, the aristocratic weekend resort, bears the name of a famous greenstone weapon Aka hau. Whaitiri-paku was the name of an old native village at what we now call Evansdale. The Evansdale Stream below its Kilmog branch, was an eeling place called Wai moi (sour water). The streams entering Blueskin Bay travelling south were the Totara, Waiputi and Waitete (the latter erroneously spelt Waitati). Waitete means \"bubbling water\", and no one who has lived alongside its course would question the translation as being truly descriptive. The Orokonui Stream drains the northern slopes of Mount Mopariui entering the mouth of the Waitete not far away from the Orokonui Mental Hospital. Blueskin was the name of Waitete in the early days. The early settlers named it such after a well-tattooed Maori called Te Hikututu, whose nickname was Blueskin. A Ngai Tahu chief named Tutakahikura visiting Southland, coveted the wives of a Ngati Mamoe chief named Tutemakeho when the latter chief was away foraging, and abducted the women. A chase from Southland resulted, and Tutemakeho fortunately caught up with the abductor at Pae Kohu (place of frogs) or Green Hill on the divide between the Silverstream and the coastal valleys. It was decided by the warriors to fight the matter out in gladiator fashion at Waitete. Tu te makaho won back his wives, taking them back to Otaupiri. A leaderless hapu of the Ngai Tahu returned to Canterbury. Approximately 12 miles from Dunedin is Purakaunui page 120wrongly spelt Purakanui, which boasts a large native reserve, and its native inhabitants, who originally hailed from Kaiapoi, are proud of the fact that they are descendants of Ngai Tahu, who were there long before the fall of Kaiapohia, and are not begotten of refugee stock. Away back about the year 1750A.D. the War God Tu controlled the lives of the inhabitants of Purakaunui. Three cousins of chief rank but with no trace of family affection kept the Ngai Tahu Tribe in almost an unbroken state of strife. Their names were Moki II, Taoka and Te Wera. Te Wera of Huriawa Pa at Old Waikouaiti dwelt for a time at Pukekura Pa at Otakou Heads. When there the paramount chief Tu ki taha rangi died, also Moki II's son. Te Wera was accused of practising makutu (wizardry) on his kinsfolk and killing them. Te Wera fled away to Purakaunui where Te Rehu, his sister's husband held sway. Moki II was not to be outmatched; so he sent a surprise war party to Purakaunui kainga under the chief Kapo. The house of the chiefs was surrounded and most of the inmates slain, including a chief named Patuki. Te Rehu and Te Wera made a miraculous escape, indeed a wailing for their decease had commenced at Huriawa when they arrived. Safe back in his fortress Te Wera waited and gathered together his warriors. He then set out for Pukekura on which he exacted full vengeance. Taoka took up the Pukekura cause and besieged Te Wera at Huriawa. He failed to capture that pa, so he turned his attention later to Mapou tahi on Goat Island Peninsula where the railway skirts the Blueskin Cliffs near the tunnel. When Taoha arrived at Mapoutahi in mid-winter, his scouts found the narrow neck of land which gave access to the pa well guarded. One exceptionally wild night, however, the sentries were withdrawn, and dummies put in their place. The ruse worked until Taoka went forth and did scouting for himself. He discovered the true position and Mapou tohi Pa was stormed. Only a few persons escaped by swimming and scaling the vine ladders on the Blueskin Cliffs which had been used for bird nesting. The name for Goat Island is Mata awhe awhe (dead gathered in a heap), and its isthmus is called after Pakihaukea, its unfortunate defender. The portion of the Blueskin Cliffs nearest to Waitati is Wata awa awa (edge of the valley). The bay east of the peninsula is Paua nui (large ear shell fish). On October 22nd, 1930, Goat Island Peninsula, area 4 acres, was vested as a scenic reserve under the control of the Otago University. Why the Maori people were not favoured with possession is not clear. Near Mapou tahi the canoe of Waiti named Tau a Tara-whata was wrecked a few centuries ago. Mihiwaka (lament for a canoe) is the hill which separates the Purakaunui Valley page break Otakou Mrs Mere Harper—Old Waikouaiti page 121 from Otago Harbour. Aorangi (light of heaven) is the hill across Purakaunui Bay near the site of the old whaling station. Opeke is the foot of Foote's Greek. Ko te wai a pukuraku is a small watercourse near the sand drift to the railway line. Haereoa, Teoti Wahie and Noah were the leading men at Purakaunui in the forties. The present native inhabitants of the reserve are half-castes, being descendants of the old whalers. The Purakaunui Reserve was set aside in pursuance of the infamous Kemp Deed. Near Purakaunui is Long Beach, known as Whare wera wera, which contains a native reserve of a few hundred acres. The original trustees of this poor quality reserve were Tamati Tiko, Te Ati Poroki, Hipa Porekaha, Riki Tuete and Haereroa. The land is of sandy nature, with, however, miniature lagoons through which a very wandering stream passes, and in the days when the Piorakaunui district once held a large native population, provided good eeling places. There is no doubt that the Maoris living between Purakaunui and Otago Heads suffered severely from European diseases during the period sealing ships were frequenting the coast. The cold-water treatment by the tohungas of influenza and measles could only result in one way—death. South of Longbeach is Murdering Beach which should be known by its Maori name of Whare ake ake. On December 24th, 1817, a Tasmanian brig named the Sophia, commanded by Captain Kelly, anchored there to trade with the Maoris. However a man named Tucker was recognised as a person who at Riverton traded in dried Maori heads. Such sacrilege quite rightly brought down on the pakahas the anger of the Maoris. Tucker fell to the blow of a mere wielded by Te Matahaere, as did two or three others. The remaining boatsmen returned to the ship for reinforcements, and in the skirmish the Maoris were defeated, and prisoners taken back to the Sophia, including the chief Korako, a progenitor of the Taiaroa family. The Maoris rallied under the chief Tukarekare, and in canoes attacked the ship, but without success. Korako rejoined his friends by jumping overboard to the canoes. The Europeans then killed their other prisoners, and sailed away to Otakou Heads where they destroyed the native village. The bay south of Whare ake ake is called Kaikai after a Ngati Mamoe man dwelling there in a cave in the early days. The proper name is Takeratawhai. The cave belonging to Kaikai is now used as a sheep pen. A heavy \"tapu\" rested on Murdering Beach until it was lifted by a North Island tohunga at the request of the Purakaunui Maoris. The three bays south of Purakaunui have been the happy hunting-grounds of curio collectors, alas many not venerating the burial-places. It has been estimated that 3½ tons of worked greenstone has been page 122recovered. In 1912 a large part of this collection passed to British and American museums. In 1926 a curious adze hogbacked with a very narrow cutting edge was found. Mr Washbourne Hunter was the land owner in the early days, and during his time 400 curios were discovered. Two dozen greenstone tikis have been found at Whare ake ake. The late Mr Murray Thomson, who had a weekend house at Murdering Beach, was an enthusiastic collector, and he assisted greatly the archaeological section of the Otago Institute during a fortnight of March 1935, in cross trenching, digging and searching every nook and corner of Kaikai, Murdering and Longbeach, and the chance of finding a good cache of curios is now very remote. Though a \"green-stone workers' factory\" the meres found have invariably been executed in slaty stone. When Edward Shortland visited Purakaunui in October 1843, the Maori population had dwindled to 32 persons. Pukai-a-te-ao and Kaitipu of the Huirapa hapu had succeeded Urukino in the leadership. When Mantell made his census of Purakaunui in connection with the sale of the Ngai Tahu Block the inhabitants numbered 46. The majority of the people belonged to the Ngai tuna hapu. The Huirapa hapu (mostly females) counted 8 and the Ngati Tuahuriri 2 persons. The few Maoris who now occupy Purakaunui are half-caste descendants of whalers. The settlement is now a popular Dunedin weekend resort. The little fenced-in cemetery on the Purakaunui Spit alone reminds the visitor of the Maori backgroundOld Waikouaiti and Purakaunui are usually by-passed by motorists journeying to Dunedin who travel on the Main Road. The Main Road from modern Waikouaiti to Waitati crosses over the well-known Kilmog Hill, Kilmog being a corruption of the Maori name of the plant Kirimoko known to botanists as Septospermum ericoides, which grows profusely in the locality. Otago Daily Times 29 December 2011 Rakau is the Maori word for stick and pu-rakau-nui means big pile of wood or sticks. About 1750, a massacre happened at Mapoutahi, a fortified pa on the headland near what is now Purakaunui. Two Kai Tahu cousins had \"the mother of all scraps\" at the pa which resulted in one cousin killing the other cousin's son. The grieving father waited 12 months to exact his revenge. He gathered a war party and attacked the pa for 10 days. That night, with snow lying deep on the ground, his warriors broke through. Dazed from sleep, 250 villagers were killed. Only a few were able to survive by jumping from the cliffs into the sea. Dawn revealed a ghastly sight; the villagers' bodies had been piled into a huge heap. The brown shapes, covered in places with a mantle of snow, resembled a wood pile and the survivors named the place Purakaunui. Below Kiwi Adventures <a href=\" https://adventure.nunn.nz/about/ \" rel=\"noreferrer nofollow\">adventure.nunn.nz/about/</a> This narrow headland was once the strategic location of a pa that was the scene of the last dreadful act in a feud that tore through the pre-European Maori community of the Dunedin area. It began sometime in the mid-1700s when a leader named Taoka failed to make an expected visit to his cousin Te Wera, who took this as an insult. In response he took a war party to the Waitaki River and slew Taoka’s son. He sent two minor chiefs to bear the news to Taoka, perhaps hoping that he would slay the messengers and no further utu would be forthcoming. However Taoka was away when the messengers arrived, so they passed the news on to his wives and beat a hasty retreat, likely thanking their lucky stars. The outraged Taoka laid siege to Te Wera’s fortified pa at Huriawa (which we will no doubt visit in future), but Te Wera had prepared for the attack by stockpiling preserved food, and fresh water could be obtained from a spring on the highly defensible Karitane peninsula. Eventually Taoka was unable to feed his war party and forced to leave. Te Wera quickly took the opportunity to leave for Stewart Island. But Taoka still needed to settle the score, so he turned his sights on Te Wera’s ally, Te Pakihaukea, who chose to make his stand here at Mapoutahi, perching his pa atop cliffs that could only be accessed via a narrow strip of land. Back in his time, the water was deeper around the isthmus, making it an even more secure position than it appears today. Taoka laid siege, but could not breach the fortress. Then one winter night he sent a scout to check the defences, and discovered that dummies had been set up in place of the usual sentries. The vengeful chief seized this opportunity, broached the pa, and slaughtered the inhabitants. It is said that only one man escaped, by diving into the ocean. Once the massacre was over, the bodies were left piled up like a large heap of wood, which is the translation for the name of the bay – Purakaunui.",
+     "bredd": 2476,
+     "hojd": 1728,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mapoutahi_Pa_%28Goat_Island_Blueskin_Bay%29_%284506262890%29.jpg/960px-Mapoutahi_Pa_%28Goat_Island_Blueskin_Bay%29_%284506262890%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Blueskin Bay"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "The night the stars fell over North America"
+  },
+  {
+   "id": "varldspostforeningen-bildas-1874",
+   "titel": "Världspostföreningen bildas i Bern",
+   "start": 1874,
+   "varldsdel": "Europa",
+   "kandidater": [
+    {
+     "fil": "File:20250208 Weltpostverein-3339 05.tif",
+     "filsida": "https://commons.wikimedia.org/wiki/File:20250208_Weltpostverein-3339_05.tif",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY 4.0",
+     "licensklass": "cc-by",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by/4.0",
+     "upphovsperson": "Chrisaliv",
+     "datum": "2025-02-08",
+     "datum_original": "2025-02-08",
+     "datum_fil": "2025-02-08 22:29:22",
+     "kredit": "Own work",
+     "beskrivning": "Universal Postal Union HQ Bern Switzerland",
+     "bredd": 7728,
+     "hojd": 5152,
+     "mime": "image/tiff",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/20250208_Weltpostverein-3339_05.tif/lossy-page1-960px-20250208_Weltpostverein-3339_05.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Metallplastik Pegasus (Otto Charles Bänninger 1953)",
+      "Universal Postal Union HQ Bern"
+     ],
+     "smal": false,
+     "hamtad_fil": "varldspostforeningen-bildas-1874__20250208_Weltpostverein-3339_05.jpg"
+    }
+   ]
+  },
+  {
+   "id": "solformorkelsen-vid-isandlwana-1879",
+   "titel": "Solen förmörkas under slaget vid Isandlwana",
+   "start": 1879,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:SE1879Jan22A.gif",
+     "filsida": "https://commons.wikimedia.org/wiki/File:SE1879Jan22A.gif",
+     "kalla": "commons-kategori",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Attribution: Eclipse Predictions by Fred Espenak, NASA's GSFC",
+     "datum": "2000",
+     "datum_original": "2000",
+     "datum_fil": "2011-01-12 12:26:15",
+     "kredit": "http://eclipse.gsfc.nasa.gov/",
+     "beskrivning": "Chart for Solar eclipse",
+     "bredd": 520,
+     "hojd": 600,
+     "mime": "image/gif",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/c/cb/SE1879Jan22A.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "19th-century solar eclipse maps",
+      "Eclipse predictions by Fred Espenak",
+      "Solar eclipse of 1879 January 22"
+     ],
+     "smal": true,
+     "hamtad_fil": "solformorkelsen-vid-isandlwana-1879__SE1879Jan22A.gif"
+    },
+    {
+     "fil": "File:SE1879Jan22AMglobalC.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:SE1879Jan22AMglobalC.png",
+     "kalla": "commons-kategori",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "EkkehardDomning",
+     "datum": "2015-12-30",
+     "datum_original": "2015-12-30",
+     "datum_fil": "2015-12-30 15:37:19",
+     "kredit": "Own work Map design by Ekkehard Domning, based on eclipse data by Fred Espenak (NASA/Eclipsewise), local eclipse circumstances by Xavier Jubier and \"Natural Earth III\" maps by Tom Patterson.",
+     "beskrivning": "Global map of the Solar eclipse Scale 1° = 10px",
+     "bredd": 3600,
+     "hojd": 1800,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/SE1879Jan22AMglobalC.png/960px-SE1879Jan22AMglobalC.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "19th-century Natural Earth maps of the Solar Eclipse",
+      "Solar eclipse of 1879 January 22"
+     ],
+     "smal": false,
+     "hamtad_fil": "solformorkelsen-vid-isandlwana-1879__SE1879Jan22AMglobalC.png"
+    }
+   ],
+   "soktext": "The Sun is eclipsed during the Battle of Isandlwana Isandlwana",
+   "anmarkningar": [
+    "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons",
+    "Kandidaterna kommer ur ett andra försök: Commons-kategorin Solar eclipse of 1879 January 22 (Wikidata P373)"
+   ]
+  },
+  {
+   "id": "benguelabanan-byggs",
+   "titel": "Benguelabanan byggs genom Angola",
+   "start": 1899,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Mapa do Caminho de Ferro de Benguela.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Mapa_do_Caminho_de_Ferro_de_Benguela.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Hallel",
+     "datum": "2019-04-11",
+     "datum_original": "2019-04-11",
+     "datum_fil": "2019-04-11 14:45:55",
+     "kredit": "Own work",
+     "beskrivning": "Mapa do Caminho de Ferro de Benguela, com conexão com os caminhos de ferro do Congo-Quinxassa e da Zâmbia.",
+     "bredd": 640,
+     "hojd": 731,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Mapa_do_Caminho_de_Ferro_de_Benguela.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Caminho de Ferro de Benguela",
+      "Rail transport maps of Angola"
+     ],
+     "smal": true,
+     "hamtad_fil": "benguelabanan-byggs__Mapa_do_Caminho_de_Ferro_de_Benguela.jpg"
+    }
+   ]
+  },
+  {
+   "id": "parlamentarismens-genombrott-1917",
+   "titel": "Parlamentarismen slår igenom i Sverige",
+   "start": 1917,
+   "varldsdel": "Europa",
+   "kandidater": [],
+   "soktext": "Parliamentary government breaks through in Sweden The Riksdag"
+  },
+  {
+   "id": "kdka-sander-valresultat-1920",
+   "titel": "KDKA sänder valresultat på radio",
+   "start": 1920,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:KDKA - Early studio - circa 1921.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:KDKA_-_Early_studio_-_circa_1921.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Austin C. Lescarboura",
+     "datum": "1922-01-01",
+     "datum_original": "1922-01-01",
+     "datum_fil": "2016-08-26 19:23:04",
+     "kredit": "Radio for Everybody, page 62",
+     "beskrivning": "Circa 1921 photograph an early transmission room used by radio station KDKA. Original caption: \"Still another radio-phone broadcasting station, showing the announcer and the receiving operators. This is KDKA of East Pittsburgh, Pa., the forerunner of all the other radio-phone broadcasting stations in the United States.\"",
+     "bredd": 764,
+     "hojd": 405,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/6f/KDKA_-_Early_studio_-_circa_1921.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "KDKA (AM)"
+     ],
+     "smal": true,
+     "hamtad_fil": "kdka-sander-valresultat-1920__KDKA_-_Early_studio_-_circa_1921.jpg"
+    }
+   ]
+  },
+  {
+   "id": "usa-invandringslagen-1924",
+   "titel": "USA inför invandringskvoter efter nationalitet",
+   "start": 1924,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:1968-1969-1970 Quota Immigrants Admitted to the USA by Country (1970 INS Report Table 7).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:1968-1969-1970_Quota_Immigrants_Admitted_to_the_USA_by_Country_(1970_INS_Report_Table_7).jpg",
+     "kalla": "commons-sok-titel",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "U.S. IMMIGRATION AND NATURALIZATION SERVICE (INS)",
+     "datum": "1970",
+     "datum_original": "1970",
+     "datum_fil": "2021-10-25 01:11:00",
+     "kredit": "1970 ANNUAL REPORT OF THE IMMIGRATION AND NATURALIZATION SERVICE (REPORT OF THE COMMISSIONER OF IMMIGRATION AND NATURALIZATION)",
+     "beskrivning": "Immigrants to the United States from the Eastern Hemisphere admitted in fiscal years 1968, 1969, and 1970, by foreign country of origin, under the hemispheric numerical limitation introduced to replace national origins formula quotas by the Immigration and Nationality Act of 1965. For FY 1968, unused national quota allotments were put into a pool and made available to other countries that had exhausted their quotas. The pool system expired June 30, 1968, when nation-level quotas ceased entirely. For FY 1969 and 1970, a broad hemispheric quota of 170,000 immigrants from the Eastern Hemisphere became effective July 1, 1968.",
+     "bredd": 1568,
+     "hojd": 1046,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/1968-1969-1970_Quota_Immigrants_Admitted_to_the_USA_by_Country_%281970_INS_Report_Table_7%29.jpg/960px-1968-1969-1970_Quota_Immigrants_Admitted_to_the_USA_by_Country_%281970_INS_Report_Table_7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Immigration",
+      "Immigration in the United States",
+      "Immigration law",
+      "Immigration law of the United States"
+     ],
+     "smal": false,
+     "hamtad_fil": "usa-invandringslagen-1924__1968-1969-1970_Quota_Immigrants_Admitted_to_the_USA_by_Country_(1970_INS_Report_Table_7).jpg"
+    }
+   ],
+   "soktext": "The USA introduces immigration quotas by nationality Congress",
+   "anmarkningar": [
+    "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The USA introduces immigration quotas by nationality"
+   ]
+  },
+  {
+   "id": "lindberghs-flygning-new-york-paris-1927",
+   "titel": "Lindbergh flyger ensam över Atlanten",
+   "start": 1927,
+   "varldsdel": "Europa",
+   "kandidater": [],
+   "soktext": "Lindbergh flies solo across the Atlantic New York"
+  },
+  {
+   "id": "semesterlagen-1938",
+   "titel": "Sverige får sin första semesterlag",
+   "start": 1938,
+   "varldsdel": "Europa",
+   "kandidater": [
+    {
+     "fil": "File:Typed letter signed Ernst, Stockholm, Sweden, to Mrs. H.J. Filsinger, December 9, 1928 - DPLA - 0da8b4fb4263ac7fcc73892e813a28fa (page 3).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Typed_letter_signed_Ernst,_Stockholm,_Sweden,_to_Mrs._H.J._Filsinger,_December_9,_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e813a28fa_(page_3).jpg",
+     "kalla": "commons-sok-titel",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Filsinger, Ernst B., 1880-1937",
+     "datum": "2024-12-16 14:43:22",
+     "datum_original": null,
+     "datum_fil": "2024-12-16 14:43:22",
+     "kredit": "This file was contributed to Wikimedia Commons by Missouri Historical Society as part of a cooperation project. The donation was facilitated by the Digital Public Library of America , via its partner Heartland Hub . Record in source catalog DPLA identifier: 0da8b4fb4263ac7fcc73892e813a28fa Missouri Historical Society identifier: A1605-00480",
+     "beskrivning": "Regarding his business travels through Europe for the Royal Baking Powder Co. Transcription: Grand Hotel, Stockholm, Sweden, December 9th 1928. My dear Mother [Kate Filsinger], If I have not written you recently I am sure that you will understand why. Although I have always worked hard, the past two months have been for me the busiest that I have ever spent and the strain under which I have been laboring has been very severe. Until last Wednesday I was in Berlin completing arrangements for entering that big market with our product. It would take me many hours to tell you of the investigations that were necessary, the conferences with prospective agents and the final shaping up of the arrangements to make certain that we would get the proper results. My responsibilities are heavy, and I was naturally anxious to do a good job. But this was not all. I have had to prepare the ground for visits to the Scandinavian countries, Poland, Finland, etc. In addition, I have been corresponding with our representatives in other countries in which I have traveled since July and following up the work which I have started in each of these places. The result is that I have worked from early morning until late at night, Sundays, Holidays and so on without a break. It takes a tremendous amount of time. As the problems in each country are very different, you can imagine that my head has been in a good deal of a whirl. No one would believe that the sale of a simple product such as baking powder would be attended by so much detail. Of course, there are many sidelights, such as advertising, tariffs, etc. etc. Then, in addition, there is the huge correspondence with the New York office about our work in other foreign countries, our plans for next year and so on. I am telling you all this so that you may know that although I have not written you have been very much in my thoughts at all times. I had hoped that I would get home before Christmas, but I am going to be denied that pleasure. My plan now is to visit Oslo in Norway, then return via Sweden, perhaps visiting Finland, and then go on to Copenhagen. From that point I shall proceed to London for a few days and sail for home. Unless there should be some change, I will be back in the United States early in January to remain a few weeks and come back to Europe in February to carry on the development of our markets here. While the work is very trying and exacting it certainly is interesting. I arrived in Stockholm on Thursday morning to find that it was cold, wet and rainy. I had really expected to see a lot of snow, but it has been an open winter, and even in Norway the winter has not yet set in. The days, however, are very short, and it is interesting to see how the sun does not rise until 9 o'clock in the morning, while it sets between 2.30 and 3. At 3.30 it is entirely dark. I can well imagine that people who live in the lonely places, especially in the fjords, would get very dispirited. I am wondering whether you are having any winter in St. Louis this year and whether any snow has fallen as yet. I have had some rather sad letters from Sara, who has had an unusual run of bad luck with her health this year. In a letter that I received a day or two ago she spoke of having telephoned to Irma [Filsinger Wetteroth], who reported that all of you were feeling fairly well. I can only hope that this letter, which will reach you just before Christmas, will find things getting on as well as might be expected. All of us, of course, will miss dear father [Henry Filsinger], and I thought again of him yesterday on his birthday. However, as I wrote you when he passed away in September we have a great comfort in the beautiful memory that he left us. This is certainly a fine consolation. I wish that I could be with you at Christmas and New Year. It was something that I had looked forward to, but now see that. . .",
+     "bredd": 1563,
+     "hojd": 2000,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Typed_letter_signed_Ernst%2C_Stockholm%2C_Sweden%2C_to_Mrs._H.J._Filsinger%2C_December_9%2C_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e813a28fa_%28page_3%29.jpg/960px-Typed_letter_signed_Ernst%2C_Stockholm%2C_Sweden%2C_to_Mrs._H.J._Filsinger%2C_December_9%2C_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e813a28fa_%28page_3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [],
+     "smal": false,
+     "hamtad_fil": "semesterlagen-1938__Typed_letter_signed_Ernst,_Stockholm,_Sweden,_to_Mrs._H.J._Filsinger,_December_9,_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e.jpg"
+    },
+    {
+     "fil": "File:Typed letter signed Ernst, Stockholm, Sweden, to Mrs. H.J. Filsinger, December 9, 1928 - DPLA - 0da8b4fb4263ac7fcc73892e813a28fa (page 1).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Typed_letter_signed_Ernst,_Stockholm,_Sweden,_to_Mrs._H.J._Filsinger,_December_9,_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e813a28fa_(page_1).jpg",
+     "kalla": "commons-sok-titel",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Filsinger, Ernst B., 1880-1937",
+     "datum": "2024-12-16 14:43:16",
+     "datum_original": null,
+     "datum_fil": "2024-12-16 14:43:16",
+     "kredit": "This file was contributed to Wikimedia Commons by Missouri Historical Society as part of a cooperation project. The donation was facilitated by the Digital Public Library of America , via its partner Heartland Hub . Record in source catalog DPLA identifier: 0da8b4fb4263ac7fcc73892e813a28fa Missouri Historical Society identifier: A1605-00480",
+     "beskrivning": "Regarding his business travels through Europe for the Royal Baking Powder Co. Transcription: Grand Hotel, Stockholm, Sweden, December 9th 1928. My dear Mother [Kate Filsinger], If I have not written you recently I am sure that you will understand why. Although I have always worked hard, the past two months have been for me the busiest that I have ever spent and the strain under which I have been laboring has been very severe. Until last Wednesday I was in Berlin completing arrangements for entering that big market with our product. It would take me many hours to tell you of the investigations that were necessary, the conferences with prospective agents and the final shaping up of the arrangements to make certain that we would get the proper results. My responsibilities are heavy, and I was naturally anxious to do a good job. But this was not all. I have had to prepare the ground for visits to the Scandinavian countries, Poland, Finland, etc. In addition, I have been corresponding with our representatives in other countries in which I have traveled since July and following up the work which I have started in each of these places. The result is that I have worked from early morning until late at night, Sundays, Holidays and so on without a break. It takes a tremendous amount of time. As the problems in each country are very different, you can imagine that my head has been in a good deal of a whirl. No one would believe that the sale of a simple product such as baking powder would be attended by so much detail. Of course, there are many sidelights, such as advertising, tariffs, etc. etc. Then, in addition, there is the huge correspondence with the New York office about our work in other foreign countries, our plans for next year and so on. I am telling you all this so that you may know that although I have not written you have been very much in my thoughts at all times. I had hoped that I would get home before Christmas, but I am going to be denied that pleasure. My plan now is to visit Oslo in Norway, then return via Sweden, perhaps visiting Finland, and then go on to Copenhagen. From that point I shall proceed to London for a few days and sail for home. Unless there should be some change, I will be back in the United States early in January to remain a few weeks and come back to Europe in February to carry on the development of our markets here. While the work is very trying and exacting it certainly is interesting. I arrived in Stockholm on Thursday morning to find that it was cold, wet and rainy. I had really expected to see a lot of snow, but it has been an open winter, and even in Norway the winter has not yet set in. The days, however, are very short, and it is interesting to see how the sun does not rise until 9 o'clock in the morning, while it sets between 2.30 and 3. At 3.30 it is entirely dark. I can well imagine that people who live in the lonely places, especially in the fjords, would get very dispirited. I am wondering whether you are having any winter in St. Louis this year and whether any snow has fallen as yet. I have had some rather sad letters from Sara, who has had an unusual run of bad luck with her health this year. In a letter that I received a day or two ago she spoke of having telephoned to Irma [Filsinger Wetteroth], who reported that all of you were feeling fairly well. I can only hope that this letter, which will reach you just before Christmas, will find things getting on as well as might be expected. All of us, of course, will miss dear father [Henry Filsinger], and I thought again of him yesterday on his birthday. However, as I wrote you when he passed away in September we have a great comfort in the beautiful memory that he left us. This is certainly a fine consolation. I wish that I could be with you at Christmas and New Year. It was something that I had looked forward to, but now see that. . .",
+     "bredd": 1571,
+     "hojd": 2000,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Typed_letter_signed_Ernst%2C_Stockholm%2C_Sweden%2C_to_Mrs._H.J._Filsinger%2C_December_9%2C_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e813a28fa_%28page_1%29.jpg/960px-Typed_letter_signed_Ernst%2C_Stockholm%2C_Sweden%2C_to_Mrs._H.J._Filsinger%2C_December_9%2C_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e813a28fa_%28page_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [],
+     "smal": false,
+     "hamtad_fil": "semesterlagen-1938__Typed_letter_signed_Ernst,_Stockholm,_Sweden,_to_Mrs._H.J._Filsinger,_December_9,_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e.jpg"
+    },
+    {
+     "fil": "File:Typed letter signed Ernst, Stockholm, Sweden, to Mrs. H.J. Filsinger, December 9, 1928 - DPLA - 0da8b4fb4263ac7fcc73892e813a28fa (page 2).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Typed_letter_signed_Ernst,_Stockholm,_Sweden,_to_Mrs._H.J._Filsinger,_December_9,_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e813a28fa_(page_2).jpg",
+     "kalla": "commons-sok-titel",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Filsinger, Ernst B., 1880-1937",
+     "datum": "2024-12-16 14:43:19",
+     "datum_original": null,
+     "datum_fil": "2024-12-16 14:43:19",
+     "kredit": "This file was contributed to Wikimedia Commons by Missouri Historical Society as part of a cooperation project. The donation was facilitated by the Digital Public Library of America , via its partner Heartland Hub . Record in source catalog DPLA identifier: 0da8b4fb4263ac7fcc73892e813a28fa Missouri Historical Society identifier: A1605-00480",
+     "beskrivning": "Regarding his business travels through Europe for the Royal Baking Powder Co. Transcription: Grand Hotel, Stockholm, Sweden, December 9th 1928. My dear Mother [Kate Filsinger], If I have not written you recently I am sure that you will understand why. Although I have always worked hard, the past two months have been for me the busiest that I have ever spent and the strain under which I have been laboring has been very severe. Until last Wednesday I was in Berlin completing arrangements for entering that big market with our product. It would take me many hours to tell you of the investigations that were necessary, the conferences with prospective agents and the final shaping up of the arrangements to make certain that we would get the proper results. My responsibilities are heavy, and I was naturally anxious to do a good job. But this was not all. I have had to prepare the ground for visits to the Scandinavian countries, Poland, Finland, etc. In addition, I have been corresponding with our representatives in other countries in which I have traveled since July and following up the work which I have started in each of these places. The result is that I have worked from early morning until late at night, Sundays, Holidays and so on without a break. It takes a tremendous amount of time. As the problems in each country are very different, you can imagine that my head has been in a good deal of a whirl. No one would believe that the sale of a simple product such as baking powder would be attended by so much detail. Of course, there are many sidelights, such as advertising, tariffs, etc. etc. Then, in addition, there is the huge correspondence with the New York office about our work in other foreign countries, our plans for next year and so on. I am telling you all this so that you may know that although I have not written you have been very much in my thoughts at all times. I had hoped that I would get home before Christmas, but I am going to be denied that pleasure. My plan now is to visit Oslo in Norway, then return via Sweden, perhaps visiting Finland, and then go on to Copenhagen. From that point I shall proceed to London for a few days and sail for home. Unless there should be some change, I will be back in the United States early in January to remain a few weeks and come back to Europe in February to carry on the development of our markets here. While the work is very trying and exacting it certainly is interesting. I arrived in Stockholm on Thursday morning to find that it was cold, wet and rainy. I had really expected to see a lot of snow, but it has been an open winter, and even in Norway the winter has not yet set in. The days, however, are very short, and it is interesting to see how the sun does not rise until 9 o'clock in the morning, while it sets between 2.30 and 3. At 3.30 it is entirely dark. I can well imagine that people who live in the lonely places, especially in the fjords, would get very dispirited. I am wondering whether you are having any winter in St. Louis this year and whether any snow has fallen as yet. I have had some rather sad letters from Sara, who has had an unusual run of bad luck with her health this year. In a letter that I received a day or two ago she spoke of having telephoned to Irma [Filsinger Wetteroth], who reported that all of you were feeling fairly well. I can only hope that this letter, which will reach you just before Christmas, will find things getting on as well as might be expected. All of us, of course, will miss dear father [Henry Filsinger], and I thought again of him yesterday on his birthday. However, as I wrote you when he passed away in September we have a great comfort in the beautiful memory that he left us. This is certainly a fine consolation. I wish that I could be with you at Christmas and New Year. It was something that I had looked forward to, but now see that. . .",
+     "bredd": 1576,
+     "hojd": 2000,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Typed_letter_signed_Ernst%2C_Stockholm%2C_Sweden%2C_to_Mrs._H.J._Filsinger%2C_December_9%2C_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e813a28fa_%28page_2%29.jpg/960px-Typed_letter_signed_Ernst%2C_Stockholm%2C_Sweden%2C_to_Mrs._H.J._Filsinger%2C_December_9%2C_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e813a28fa_%28page_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:PIIGS Mk 4 map.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:PIIGS_Mk_4_map.png",
+     "kalla": "commons-sok-titel",
+     "licens": "CC BY 3.0",
+     "licensklass": "cc-by",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by/3.0",
+     "upphovsperson": "The original uploader was Snow storm in Eastern Asia at English Wikipedia .",
+     "datum": "4 June 2010 (original upload date)",
+     "datum_original": "4 June 2010 (original upload date)",
+     "datum_fil": "2015-10-07 23:23:07",
+     "kredit": "Transferred from en.wikipedia to Commons by Oxyman using CommonsHelper .",
+     "beskrivning": "I modified a copy of the map 'File:Commonwealth games 1998 medal winners.PNG' by Commons user Roke . It replaces my map 'File:PIGS Mk 3 map.png' which became defective would not update, when I uploaded the updated image. I added Antarctica to it.-- Snow storm in Eastern Asia ( talk ) 15:03, 4 June 2010 (UTC) The map's time frame is from 1st January 2007 to 1st July 31 2010. Sorry about the length, I have globalized it. The price of Nickel boomed in the late 1990s, then the price of nickel imploded from around $51,000 /£36,700 per metric ton in the May of 2007 to about $11,550/£8,300 per metric ton in the January of 2009. Prices were only just starting to recover as of January 2010, but most of Australia's nickel mines had gone bankrupt by then. As the price for high grade nickel sulphate ore recovered in 2010, so did the Australian mining industry. By late 2010 both Iceland , the UK , the USA and Latvia are recovering after their major 2008 and 2009 banking failures and closures (Northern Rock, Icesave, Lehman Broths, etc). Belarus had a 20% overnight devaluation of the national currency on 2 January 2009. Germany and Egypt were going down with a heavy budget deficit on May 6th and February the 24th, 2010, respectively. The Czech Republic had a heavy budget deficit by 22-09-2009. The banking situation still remains unbalanced, and major banking breakdowns are now limited thanks to the guaranty of public funds in the USA. The Euro-zone is still to recover, but generally hasn't been affected by such profound banking failures, with the exception of Greece , Spain , Belgium and the UK . Slovakia gave money to their folding central bank on the 8th of December, 2009, and Norway ’s oil output fell in both 2009 and 2010. 40% of Bosnians were jobless in mid 2010. Concerning the European ' PIIGS ' countries shown on the map : Consecutively to the severe crisis in Greece , some speculation was made against other Euro-zone states, using the pejorative name of PIIGS (combination of the initials of Portugal, Italy, Ireland, Greece and Spain) to increase the fear and the feelings of messiness these countries may give to many investors who only have an incomplete knowledge of their economy. If Ireland is most definitely in a difficult situation, Italy has strictly no reason to be compared to Greece , with a deficit of less than a half of the Greek one. Although severely affected in terms of unemployment, Spain has already been through such situations in the past (most of the 80's and 90's) without any risk of bankruptcy , and it is important to remember the actual deficit comes after years of positive balance. Thanks to this, the debt refund (interest included) represent, today, less in percentage in the annual budget for 2010, than it did in any of the last fifteen years. Besides, the failing UK deserved more than any other to be associated with the failed state of Greece . But, apart from the questionable nicknames (may \"GUK\" sound less funny than \"PIIGS\"?), all this shows how much words and rumours can play important roles in a somewhat serious and full of severe consequences subject : world economy. In any case, UK is indeed not far from Greece in terms of public debt, and surely more exposed than some of the so called \"PIIGS\". In conclusion, ridiculous rumours (\"France out of the Euro\", \"Spain bankruptcy\") and scurrilous nicknames (PIIGS) obviously helped speculation against the Euro-zone, by increasing the panic induced by the quite real and serious Greek crisis. It is however important to remember that Greece represents for the European Union hardly much more than Oklahoma for the USA , while in America, much weightier states than Oklahoma , like California , are in very difficult situation too. In fact, this speculation against the Euro allowed a side effect : the purchase of huge amounts of US Dollars in a key moment of the crisis, giving at least some value to China's colossal reserves (almost exclusively in US Dollars ) and allowing the USA to benefit from more time ahead, to carry on going through this crisis, in hope of an eventual true recovery (independent of public stimulus), which is the only viable option for the world's biggest economy to overcome its abyssal financial depression. Since 2008, the \"PIIGS\" strategy is just one of different attempts : One of the most representative of the precedent rumours was in late 2008 and early 2009, about probable doom-like chain reactions in Eastern European countries, regarding local private banking failures (which, eventually, did not happen to be that bad)... Chile‘s economy shrank 4.5% in 2009 and Algeria’s gas exports fell b 3.9% in 2009 due to reduced demand in the EU . Drought has hit some parts of the Magreb and Iberia badly in 2009 and 2010. About 37.3 million (37,3000,000) Americans, or about 12.5% of the population, were living in poverty during 2007 according to timesofoman.com. Other sources put higher poverty rates up for Uzbekistan and Tadjikistan . The IMF gave a 3, 500,000,000 loan to Belarus on January the 3rd, 2009, according to www.thefreelibrary.com. Despite of all this some Arabian economies were doing well. The Oxford Business Group and the International Monetary Fund (I.M.F.) report on the 11th of June, 2009, that Bahrain should see an economic increase of 2.6 % in the fiscal year of 2009 to 2010. Oman’s tourist industry grew, but a dip in oil exports caused a brief recession by May 2009. Saudi Arabia , Quatar and Kuwait were also seeing limited positive economic growth during 2009 and 2010. Surprisingly, The Emirate of Dubai went temporarily bankrupt on the 24th of March, 2009. Abu Dhabi has also saw a heavy slip in real estate sales since 2008 and subsequently prices have also slipped slightly downwards in 2010. Inevitably the crisis has affected all countries in region some ways, but certain countries were vastly affected more than others. In Africa, between May 12th and 26th, both Mauritania , the Sénégal River Area and neighbouring parts of both Senegal and Mali faced both a drought and famine in 2010. Their economies were damaged by this to. The Johannesburg Stock Exchange fell by 31% in 2008. Mining authorities announced on the 10th of December, 2009, that the Dikulushi Mine , which is situated in the Democratic Republic of the Congo ’s Katanga Province , would close due to poor copper prices. In Central America Dollarization damages some states like El Salvador , Armenia had an increase of consumer prices by 20-30% on March 3rd, 2009. Azerbijan had budget surplus of 4.9% on May 13th, 2010. Thailand was planning to cut it’s budget deficit to 4% in 2011. They had a Bt400 billion deficit in January 28, 2010 and a Bt150 billion the fiscal year 0f 2008 (2009 was in keeping with the trend, but not specified). Deloitte say Canadian consumers are increasing their debt-to-disposable-income ratios to more than 130% on February 04, 2009 and Canada‘s budget deficits totalled C$85 billion ($69 billion) over five years as the result of a recession and a C$40 billion two-year stimulus package packed with infrastructure spending, tax cuts and targeted loans by January 27, 2009. Poland's general government deficit widened to 7.1 percent of gross domestic product 2009, but slightly narrower than the government's estimate. By 29 July, 2009, Brazil’s first-half nominal budget deficit index, including federal and local governments and state companies, widened to 43.7 billion Reais ($23 billion), the biggest gap since the modern records began in 2001. By the 18th January, 2010, Angola began to diversify it’s economy and on the 15th of May, 2010, Angolan entrepreneurial activity remained low. Haiti’s earthquake of 2010 had ruined the economy. In Singapore , the economy shrank by 2.1% in 2009, but may grow by 4.5% to 6.5% in 2010. By March, 2010, Vietnam had spent 1% of it’s GDP ($1billion) on subsidising the economy, but 5.32% growth seen likely by Vietnam for the whole of 2009. By the 13th of February, 2009, the Dutch economy shrank 0.9%. On the 6th of March, 2009, Indonesia’s government forecast a maximum 4 per cent growth as the recession devastated East Timor during March, 2009. Cuba entered a severe recession by December, 2008, and New Zealand was in recession by August, 2008. The Finnish central bank forecast, annual Finnish GDP to contract by 7.2% in 2009, remain unchanged in 2010 and grow 1.6% in 2011. Republic of Congo's real GDP rose by 8.30% in 2009. Mongolian bulk trading sales were increased 45.2% compared with the same period of last Year May 15, 2010. Kenyan tea and coffee exports fell by just under 50% in 2008, but recovered in 2009. Nigeria’s economy is sadly being corrupted and in need restructuring reforms. Mauritania’s economy is in need of restructuring reforms and fiscal discipline. Today, high oil revenues and a small population give Libya one of the highest GDPs per person in Africa and have allowed the Libyan state to provide an extensive level of social security, particularly in the fields of housing and education. Many problems still beset Libya's economy however; unemployment is the highest in the region at 21% according to the latest census figures. Pakistan would also receive a yearly loan from Japan worth $500 million from 2006 to 2011 to help develop I.T. usage. The name of the Central Bank of Nigeria has been used in a series of so-called 'Nigerian 419 Scams'. The fraudster sends an e-mail that appears to come from a Central Bank employee to millions of people saying the Bank has found an excess of money, or a debt owing to, a person or persons who have since died, and they wish to export it. The victim submits his own bank account so that the money may be placed therein, only to find that within a week his account is empty. The bank is in no way associated with such scams. Malian , Kirgizian and Burkina Faso organic cotton bucked the down turn in 2010, while Zimbabwe 's hyper inflation reached 25,000% in 2009. Taiwan was in recession as its economy contracted by a record 8.36%. by February 18, 2009. Most pacific islands were in a recession from 2008 to 2010. Economic Growth was expected to rise slightly in resource-rich Papua New Guinea, lifting the overall growth rate in the Pacific to 3.7 per cent from 2.4%. South Korea’s exports Slid 21.2% and the economy only grew by 0.1% between January and March 2009, when compared with the last quarter of 2008. Vietnam 's economy looked very shaky between 2009 and 2010 as a recession bit. The Ivory Coast ’s chocolate /cocoa bean exports were booming in 2010. The Asian Development Bank reports Vanuatu‘s would expand by 0.5 per cent this year after contracting an estimated 1.4 per cent last year.By measuring currency devaluation , equity market decline, and the rise in sovereign bond spreads, a picture of financial devastation emerges. Since these three indicators show financial weakness, taken together, they capture the impact of the crisis. The Carnegie Endowment for International Peace reports in its International Economics Bulletin that Ukraine and Hungary , as well as Argentina and Jamaica , are the countries most deeply affected by the crisis. Other severely affected countries are Ireland , Russia , Mexico , the Baltic states , United States and United Kingdom . By contrast, China , Japan , India , Iran , Peru and Australia are \"among the least affected\". Commodity, food, fuel and metal prices fluctuated heavily at this time with both the lead and Zinc prices rose sharply in early 2007, then collapsed to nearly their original starting price by the end of the next year. [ 1 ] Lead and Zink prices began to rise in early 2007 due to increased word wide demand. Prices were about $1,200 per tonne of lead in the October and then hurtled up to $2,220 per tonne of lead by September. Despite the Bullish market condition, the price had collapsed by the July of 2009 and was only worth about $1,400 per tonne of lead. The lead and Zinc markets became rather Bearish for several months afterwards. Prices were hovering at between $1,770 and $2,175 per tonne of lead [ 2 ] as the markets became more bullish after China 's car scrapage scheme had caused a general upturn in lead, zinc, cadmium and Aluminium prices. [ 3 ] By the June of 2010 prices stood at only $870 per tonne of lead bad back to about $2,200 in the July of 2010 [ 4 ] A Chinese mining company opened a new Tantalum mine in the DRC in early 2010. The blizzards of the winter of 2009-2010 caused heavy damage in Russia , China and Mongolia , which appeared to have posible long term consiquences. [ 5 ] [ 6 ] The Northern Hemisphere Summer heatwave 2010 affected the region's trade stats. New York City saw temperature as high as 35 °C in some areas and it was predicted to reach 38C the next day. A report released by the Wall Street Journal on July 7, saying that June saw retail sails rise over the American Independence Day holiday Father's Day , especially along the East Coast of America. [ 7 ] By July 3, retail sales had risen by 3.9% from the year-ago period and 1% over the previous week, according to the International Council of Shopping Centers , and Goldman Sachs and Johnson Redbook Research also showed a sales gain in the final week of June, citing the hot weather. Consumers hid from the heat in air-conditioned shopping malls and bought more goods than usual summer merchandise like ice cream , air conditioners , fans , swimwear , hats , sun screen , vest tops and pool and beach equipment were all selling like the proverbial hotcakes, whilst unusualy heavy monsoons hit other parts of the nation. The Chinese heat wave made commodities including sugar cane , flowers , tea , fruit , potatoes , rapeseed , medicinal ingredients , tobacco , wheat , rubber and coffee have been severely affected with output reduced by as much as 50%. Authorities began to fear unrest due to soaring food prices and sent more than 10,000 armed police to the affected regions to ensure stability and help with water supplies. One of the European heat waves left and overheating Morocco in early July, for the Iberian Peninsula was attributed to the regional hot air currents that depart from the Sahara desert in Northern Africa at about 1,000 meters in altitude , which facilitated a movement in the hot air towards the Balkans and the Ukraine via the Straits of Gibraltar , Spain and Italy . For the rest of the information and the key, then enlarge the image. -- Snow storm in Eastern Asia ( talk ) 02:38, 15 May 2010 (UTC)",
+     "bredd": 3180,
+     "hojd": 1485,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/PIIGS_Mk_4_map.png/960px-PIIGS_Mk_4_map.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "2015 maps of the world",
+      "Disasters",
+      "Economic crises",
+      "Economic maps of the world",
+      "Economy in the 2000s",
+      "Epidemiology of hunger",
+      "Financial speculations",
+      "Macroeconomics",
+      "Next-best-action marketing",
+      "Price maps of the world",
+      "Response-rate ratio"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "Sweden gets its first holiday law The Riksdag",
+   "anmarkningar": [
+    "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: Sweden gets its first holiday law"
+   ]
+  },
+  {
+   "id": "sverige-tar-emot-ungerska-flyktingar-1956",
+   "titel": "Sverige tar emot ungerska flyktingar",
+   "start": 1956,
+   "varldsdel": "Europa",
+   "kandidater": [
+    {
+     "fil": "File:Know Your Warrior Spc Tony Un (8403596).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Know_Your_Warrior_Spc_Tony_Un_(8403596).jpg",
+     "kalla": "commons-sok-titel",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "U.S. Army Reserve photo by Sgt. Rigo Cisneros",
+     "datum": "Taken on 9 May 2024",
+     "datum_original": "Taken on 9 May 2024",
+     "datum_fil": "2024-12-01 16:35:27",
+     "kredit": "This image was released by the United States Army with the ID 240509-A-TR678-1810 (next) . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing . العربية ∙ বাংলা ∙ Bahasa Indonesia ∙ Bahaso Jambi ∙ Deutsch ∙ Deutsch (Sie-Form) ∙ English ∙ español ∙ euskara ∙ فارسی ∙ français ∙ italiano ∙ 日本語 ∙ 한국어 ∙ македонски ∙ മലയാളം ∙ Plattdüütsch ∙ Nederlands ∙ polski ∙ پښتو ∙ português ∙ русский ∙ slovenščina ∙ svenska ∙ Türkçe ∙ українська ∙ 简体中文 ∙ 繁體中文 ∙ +/−",
+     "beskrivning": "Meet Spc. Tony Un, an air defense battle management system operator with Headquarters Support Company, 29th Infantry Division. This Connecticut-born Soldier has made his home in Virginia and is currently deployed to Utska, Poland, May 9, 2024, in support of Immediate Response 24, where he and his team are responsible for watching the skies for any incursions and if they find any, to report them up so they can be dealt with. Un is a semiconductor repair technician in his civilian life, but his job excitement comes from his Army job. “I have been hoping to do this job since I joined. Now I’m here,” said Un. As an air defense battle management system operator his job is to constantly watch the skies for aerial or missile attacks. Identifying incoming threats is critical for the safety of troops and equipment on the ground. “My career goal is to learn more systems and eventually become a warrant officer,” said Un. Un’s parents were survivors of the Cambodian Kymer Rouge genocide. They became refugees and finally made it to the U.S. where they now take pride in seeing their son in the U.S. Army uniform. “I wanted to serve because I knew there would be a time I would regret not serving my country,” said Un. DEFENDER is the Dynamic Employment of Forces to Europe for NATO Deterrence and Enhanced Readiness and is a U.S. European Command scheduled, U.S. Army Europe and Africa conducted exercise that consists of Saber Strike, Immediate Response, and Swift Response. DEFENDER 24 is linked to NATO’s Steadfast Defender exercise, and DoD’s Large Scale Global Exercise, taking place from 28 March to 31 May. DEFENDER 24 is the largest U.S. Army exercise in Europe and includes more than 17,000 U.S. and 23,000 multinational service members from more than 20 Allied and partner nations, including Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Georgia, Hungary, Italy, Latvia, Lithuania, Moldova, Netherlands, North Macedonia, Norway, Poland, Romania, Slovakia, Spain, Sweden and the United Kingdom. (U.S. Army Reserve photo by Sgt. Rigo Cisneros)",
+     "bredd": 4194,
+     "hojd": 3334,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Know_Your_Warrior_Spc_Tony_Un_%288403596%29.jpg/960px-Know_Your_Warrior_Spc_Tony_Un_%288403596%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [],
+     "smal": false,
+     "hamtad_fil": "sverige-tar-emot-ungerska-flyktingar-1956__Know_Your_Warrior_Spc_Tony_Un_(8403596).jpg"
+    }
+   ],
+   "soktext": "Sweden takes in Hungarian refugees Malmö",
+   "anmarkningar": [
+    "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: Sweden takes in Hungarian refugees"
+   ]
+  },
+  {
+   "id": "telstar-1-1962",
+   "titel": "Telstar 1 förmedlar tv över Atlanten",
+   "start": 1962,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:Telstar 1 replica.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Telstar_1_replica.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY 4.0",
+     "licensklass": "cc-by",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by/4.0",
+     "upphovsperson": "This file comes from Science Museum Collections , a website operated by Science Museum Group , a non-departmental public body in the UK. This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing .",
+     "datum": "Unknown",
+     "datum_original": "Unknown",
+     "datum_fil": "2023-06-24 22:34:46",
+     "kredit": "[1]",
+     "beskrivning": "A replica of Telstar 1 the first communications satellite to relay television signals between the US and Europe. This replica is on display in the Science Museum, London. Telstar 1 was constructed by Bell Labs for the US National Aeronautic and Space Administration and launched 10 July 1962 from Cape Canaveral, Florida. It was only operational for 7 months before it failed prematurely due to radiation from Starfish Prime a US nuclear weapons test in space. The double ring of cavities around its equator are microwave antennas, the larger for receiving the microwave television uplink signal from a satellite communications station on one continent, the smaller for transmitting the downlink signal to satellite stations on the other continent. The wire helical antenna at the top is for receiving commands for controlling the satellite.",
+     "bredd": 1151,
+     "hojd": 1287,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Telstar_1_replica.jpg/960px-Telstar_1_replica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Telstar 1"
+     ],
+     "smal": false,
+     "hamtad_fil": "telstar-1-1962__Telstar_1_replica.jpg"
+    }
+   ]
+  },
+  {
+   "id": "early-bird-intelsat-i-1965",
+   "titel": "Early Bird, den första kommersiella satelliten i geostationär bana",
+   "start": 1965,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:INTELSAT I (Early Bird).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:INTELSAT_I_(Early_Bird).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "NASA",
+     "datum": "1984-11-05",
+     "datum_original": "1984-11-05",
+     "datum_fil": "2006-04-06 13:16:58",
+     "kredit": "Great Images in NASA Description",
+     "beskrivning": "Engineers Stanley R. Peterson (left) and Ray Bowerman (right), checkout the Early Bird, the world's first communication satellite. NASA launched the satellite built by Hughes Aircraft Corporation on April 6, 1965 at 6:48pm E.S.T. from Complex 17a at Cape Kennedy, Florida. Early Bird was built for the Communications Satellite Corporation and weighed about 85 pounds after being placed in a synchronous orbit of 22,300 miles above the earth. It was positioned over the Atlantic to provide 240 two-way telephone channels or 2-way television between Europe and North America. The outer surface of Early Bird was covered with 6,000 silicon-coated solar cells, which absorbed the sun's rays to provide power to the satellite for its intricate transmitting and receiving equipment.",
+     "bredd": 3101,
+     "hojd": 2400,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/INTELSAT_I_%28Early_Bird%29.jpg/960px-INTELSAT_I_%28Early_Bird%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "INTELSAT I",
+      "People associated with NASA",
+      "Silicon solar cells"
+     ],
+     "smal": false,
+     "hamtad_fil": "early-bird-intelsat-i-1965__INTELSAT_I_(Early_Bird).jpg"
+    }
+   ]
+  },
+  {
+   "id": "genevekonferensen-om-indokinas-flyktingar-1979",
+   "titel": "FN-mötet i Genève om flyktingarna från Indokina",
+   "start": 1979,
+   "varldsdel": "Europa",
+   "kandidater": [],
+   "ej_hamtad": {
+    "felkod": "cirrussearch-too-busy-error",
+    "datum": "2026-12-14"
+   }
+  },
+  {
+   "id": "konventionen-om-langvaga-luftfororeningar-1979",
+   "titel": "Konventionen om långväga luftföroreningar",
+   "start": 1979,
+   "varldsdel": "Europa",
+   "kandidater": [
+    {
+     "fil": "File:Convention on Long-Range Transboundary Air Pollution.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Convention_on_Long-Range_Transboundary_Air_Pollution.png",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "AndrewRT",
+     "datum": "2007-07-22",
+     "datum_original": "2007-07-22",
+     "datum_fil": "2020-08-21 19:42:31",
+     "kredit": "self-made based on Image:BlankMap-World6.svg",
+     "beskrivning": "map showing signatories of the Convention on Long-Range Transboundary Air Pollution",
+     "bredd": 700,
+     "hojd": 195,
+     "mime": "image/png",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/26/Convention_on_Long-Range_Transboundary_Air_Pollution.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Maps of signatories of treaties"
+     ],
+     "smal": true,
+     "hamtad_fil": "konventionen-om-langvaga-luftfororeningar-1979__Convention_on_Long-Range_Transboundary_Air_Pollution.png"
+    }
+   ]
+  },
+  {
+   "id": "forsta-kalenderaret-over-1-5-grader-2024",
+   "titel": "2024: första kalenderåret över 1,5 °C",
+   "start": 2024,
+   "varldsdel": "Hela jorden",
+   "kandidater": [],
+   "ej_hamtad": {
+    "felkod": "cirrussearch-too-busy-error",
+    "datum": "2026-12-14"
+   }
+  }
+ ]
+}

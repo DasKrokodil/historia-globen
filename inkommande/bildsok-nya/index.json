@@ -1,0 +1,204 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:SE1879Jan22AMglobalC.png",
+   "id": "solformorkelsen-vid-isandlwana-1879",
+   "status": "ok",
+   "fil": "solformorkelsen-vid-isandlwana-1879__SE1879Jan22AMglobalC.png",
+   "bytes": 496186,
+   "sha256": "ba3c4f328f4cba59c20ae20be9d367708d5082bc6d2ed583ed43afa26ba2bea8",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/SE1879Jan22AMglobalC.png?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:SE1879Jan22A.gif",
+   "id": "solformorkelsen-vid-isandlwana-1879",
+   "status": "ok",
+   "fil": "solformorkelsen-vid-isandlwana-1879__SE1879Jan22A.gif",
+   "bytes": 16505,
+   "sha256": "89c36130076436238f2b47dd571d30d68490b735fe71496f44092cb11874a8a3",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/SE1879Jan22A.gif?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:Mapa do Caminho de Ferro de Benguela.jpg",
+   "id": "benguelabanan-byggs",
+   "status": "ok",
+   "fil": "benguelabanan-byggs__Mapa_do_Caminho_de_Ferro_de_Benguela.jpg",
+   "bytes": 84276,
+   "sha256": "c1cd74411df0b90e55a90df94ca36eac5d1a7e5c3d0fb914b8119d2569f8b273",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mapa_do_Caminho_de_Ferro_de_Benguela.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:CONANT(1898) p187 Meteoric shower (1833).jpg",
+   "id": "leoniderna-1833",
+   "status": "ok",
+   "fil": "leoniderna-1833__CONANT(1898)_p187_Meteoric_shower_(1833).jpg",
+   "bytes": 228695,
+   "sha256": "9aab81769ebe6d503c83f2b11f536f263511d94d9baf720483d2d3c0f4081634",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/CONANT%281898%29_p187_Meteoric_shower_%281833%29.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:Vicksburg National Military Park.jpg",
+   "id": "leoniderna-1833",
+   "status": "ok",
+   "fil": "leoniderna-1833__Vicksburg_National_Military_Park.jpg",
+   "bytes": 158165,
+   "sha256": "b623160133177da0d4a7aa0f46455b3868c4a83af8e4c838e57723fa0fea3f86",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vicksburg_National_Military_Park.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:KDKA - Early studio - circa 1921.jpg",
+   "id": "kdka-sander-valresultat-1920",
+   "status": "ok",
+   "fil": "kdka-sander-valresultat-1920__KDKA_-_Early_studio_-_circa_1921.jpg",
+   "bytes": 67662,
+   "sha256": "658c03200c7a708fdaeb8376aaac7b0f21bde8ecfd946ec8b1b19228668364dd",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/KDKA_-_Early_studio_-_circa_1921.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:1968-1969-1970 Quota Immigrants Admitted to the USA by Country (1970 INS Report Table 7).jpg",
+   "id": "usa-invandringslagen-1924",
+   "status": "ok",
+   "fil": "usa-invandringslagen-1924__1968-1969-1970_Quota_Immigrants_Admitted_to_the_USA_by_Country_(1970_INS_Report_Table_7).jpg",
+   "bytes": 257720,
+   "sha256": "b25627c9394122f456d1fb8cb3ae0ea75f60dc8058acdc8600cd3e0295741731",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1968-1969-1970_Quota_Immigrants_Admitted_to_the_USA_by_Country_%281970_INS_Report_Table_7%29.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:Telstar 1 replica.jpg",
+   "id": "telstar-1-1962",
+   "status": "ok",
+   "fil": "telstar-1-1962__Telstar_1_replica.jpg",
+   "bytes": 231933,
+   "sha256": "83c3ba3cc35f336a3317c82bfc067198bec9cfb637ddb125155567c2bc811651",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Telstar_1_replica.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:INTELSAT I (Early Bird).jpg",
+   "id": "early-bird-intelsat-i-1965",
+   "status": "ok",
+   "fil": "early-bird-intelsat-i-1965__INTELSAT_I_(Early_Bird).jpg",
+   "bytes": 138818,
+   "sha256": "cae06fd4d9b96280f9c71b84a90f8f7d061191a8f164e851efe295893a74a7cc",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/INTELSAT_I_%28Early_Bird%29.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:Alpaca (34206473641).jpg",
+   "id": "lamor-och-alpackor-tams",
+   "status": "ok",
+   "fil": "lamor-och-alpackor-tams__Alpaca_(34206473641).jpg",
+   "bytes": 118104,
+   "sha256": "97118b2160f6ba02856c1fb439dd637ae76592e37ab385681117a7e3135e70a0",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Alpaca_%2834206473641%29.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:Vicuñas close, Atacama, Chile.jpg",
+   "id": "lamor-och-alpackor-tams",
+   "status": "ok",
+   "fil": "lamor-och-alpackor-tams__Vicuñas_close,_Atacama,_Chile.jpg",
+   "bytes": 266157,
+   "sha256": "1aa339e56acd8dcdd0fb80598cb7ea42c0a6c95eb44797fee31e7b9910c1f81d",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vicu%C3%B1as_close%2C_Atacama%2C_Chile.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:Tokaido1825.jpg",
+   "id": "tokaido-vagen-under-edoperioden",
+   "status": "ok",
+   "fil": "tokaido-vagen-under-edoperioden__Tokaido1825.jpg",
+   "bytes": 359190,
+   "sha256": "73a6f7ed4109fb8185036a77c806d0313ba181467b0b83f8a1fa53b01895bebe",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tokaido1825.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:20250208 Weltpostverein-3339 05.tif",
+   "id": "varldspostforeningen-bildas-1874",
+   "status": "ok",
+   "fil": "varldspostforeningen-bildas-1874__20250208_Weltpostverein-3339_05.jpg",
+   "bytes": 172186,
+   "sha256": "a1b0e64d65f19bbe9fca6a211af0dc3a5ea9e8b608a3df007dfd06243aba2aae",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/20250208_Weltpostverein-3339_05.tif?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:Typed letter signed Ernst, Stockholm, Sweden, to Mrs. H.J. Filsinger, December 9, 1928 - DPLA - 0da8b4fb4263ac7fcc73892e813a28fa (page 3).jpg",
+   "id": "semesterlagen-1938",
+   "status": "ok",
+   "fil": "semesterlagen-1938__Typed_letter_signed_Ernst,_Stockholm,_Sweden,_to_Mrs._H.J._Filsinger,_December_9,_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e.jpg",
+   "bytes": 179563,
+   "sha256": "7de610289533a9b7ec64d4d60369f5ae5a81dc7e4d9febad214a6888bd0f27a7",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Typed_letter_signed_Ernst%2C_Stockholm%2C_Sweden%2C_to_Mrs._H.J._Filsinger%2C_December_9%2C_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e813a28fa_%28page_3%29.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:Typed letter signed Ernst, Stockholm, Sweden, to Mrs. H.J. Filsinger, December 9, 1928 - DPLA - 0da8b4fb4263ac7fcc73892e813a28fa (page 1).jpg",
+   "id": "semesterlagen-1938",
+   "status": "ok",
+   "fil": "semesterlagen-1938__Typed_letter_signed_Ernst,_Stockholm,_Sweden,_to_Mrs._H.J._Filsinger,_December_9,_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e.jpg",
+   "bytes": 295434,
+   "sha256": "fd65af4c50a2d95cc74867f509b5e30a9f1f31e7844d896b05f9f386eac57fc6",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Typed_letter_signed_Ernst%2C_Stockholm%2C_Sweden%2C_to_Mrs._H.J._Filsinger%2C_December_9%2C_1928_-_DPLA_-_0da8b4fb4263ac7fcc73892e813a28fa_%28page_1%29.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:Know Your Warrior Spc Tony Un (8403596).jpg",
+   "id": "sverige-tar-emot-ungerska-flyktingar-1956",
+   "status": "ok",
+   "fil": "sverige-tar-emot-ungerska-flyktingar-1956__Know_Your_Warrior_Spc_Tony_Un_(8403596).jpg",
+   "bytes": 169177,
+   "sha256": "85f3374ada66955e5c1153110320cab630450de0148752acd226b24280cc41c5",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Know_Your_Warrior_Spc_Tony_Un_%288403596%29.jpg?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:Convention on Long-Range Transboundary Air Pollution.png",
+   "id": "konventionen-om-langvaga-luftfororeningar-1979",
+   "status": "ok",
+   "fil": "konventionen-om-langvaga-luftfororeningar-1979__Convention_on_Long-Range_Transboundary_Air_Pollution.png",
+   "bytes": 84398,
+   "sha256": "664bf67013875ce7c51d0e534f0d533b5c563316ffd17ef64f41098b6ca8304d",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Convention_on_Long-Range_Transboundary_Air_Pollution.png?width=960",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "File:Diolkos 02.jpg",
+   "id": "diolkos-vid-korinth",
+   "status": "ok",
+   "fil": "diolkos-vid-korinth__Diolkos_02.jpg",
+   "bytes": 328984,
+   "sha256": "eb5580839858664ef85505c14c73d44de5f27dcab9f1fdbfb73eff4205ae6026",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Diolkos_02.jpg?width=960",
+   "datum": "2026-12-14"
+  }
+ ],
+ "stoppad": null
+}
