@@ -52,15 +52,17 @@ def rutor_for(bounds):
     return namn
 
 
-def valj_niva(kataloger, ppd_ut):
+def valj_niva(kataloger, ppd_ut, fin=False):
     """Index för den grövsta bildnivån som ändå har minst dubbelt så många bildpunkter per grad som skivan (annars den finaste)."""
-    for i in range(len(kataloger) - 1, -1, -1):
+    # GEBCO-reliefen i landskapen ska ha finare skog än landskartan även i stora ramar (#3660).
+    start = len(kataloger) - (2 if fin else 1)
+    for i in range(start, -1, -1):
         if kataloger[i]['bredd'] / 3 >= 2 * ppd_ut:
             return i
     return 0
 
 
-def trad_andel(bounds, w, h, finns=None, hamta_fn=sv.hamta):
+def trad_andel(bounds, w, h, finns=None, hamta_fn=sv.hamta, fin=False):
     """Andelen träd (0–1) per bildpunkt för en skiva om w × h bildpunkter med ramen bounds, och vilka rutor och nivå som lästes."""
     west, south, east, north = bounds
     ppd_ut = w / (east - west)
@@ -75,7 +77,7 @@ def trad_andel(bounds, w, h, finns=None, hamta_fn=sv.hamta):
             continue
         url = sv.ruta_url(n_)
         kat = sv.las_kataloger(hamta_fn(url, 0, sv.HUVUD - 1), lambda s, e: hamta_fn(url, s, e))
-        i = valj_niva(kat, ppd_ut)
+        i = valj_niva(kat, ppd_ut, fin)
         bild, (b, hh) = sv.lasa_niva(kat[i], lambda s, e: hamta_fn(url, s, e))
         if mos is None:
             px = b
@@ -125,7 +127,8 @@ def skapa(skiva, fil, finns, hamta_fn):
     relief.thumbnail((LANGSIDA, LANGSIDA), Image.Resampling.LANCZOS)
     w, h = relief.size
     ram = skiva['bounds']
-    andel, lasta = trad_andel(ram, w, h, finns, hamta_fn)
+    fin = 'gebco-2026' in skiva.get('sources', [])
+    andel, lasta = trad_andel(ram, w, h, finns, hamta_fn, fin)
     if not andel.any():
         return None
     bild = Image.fromarray(baka(np.asarray(relief), andel))
