@@ -256,6 +256,18 @@ python3 tools/terrang.py --kvar 99 --typ country --push terrang-1
 - Marginalen runt varje land är 0,5 (som i piloten); skivor gjorda med 0,3 gav synliga kanter i datorfönstret och används inte (beslutet 2026-12-11). Körningen tar bara någon minut, så en omgång om fem länder kan lika gärna göras i molnet: `python3 tools/terrang.py --kvar 5 --typ country`.
 - Skriptet varnar för skivor vars rutor är identiska. Delvis överlapp är tillåtet sedan beslutet 2026-12-11 (#3018); `scripts/validate-site.py` underkänner bara identiska rutor.
 
+### Små terrängskivor (#3668)
+
+`--min-grader 0` tar med även ramar under fem grader. Standardgränserna är fortfarande 5–45 grader. Med `--visa-kvar --min-grader 0` ser du kön utan att hämta bilder. För små ramar ger `--hojd` finare relief ur GEBCO. Verktyget hämtar bara höjderna för varje ram och använder Natural Earth för att avgränsa land. Det väntar tio sekunder mellan platserna i den här kön.
+
+För att göra de fem minsta återstående skivorna hemma och skicka dem till en egen inkommande gren kan du köra följande från projektets rot.
+
+```bash
+python3 tools/terrang.py --kvar 5 --min-grader 0 --hojd --push terrang-sma
+```
+
+Ändra antalet efter hur många små platser som återstår. En ram under fem grader får en enda WebP med högst 800 pixlar på längsta sidan och kvalitet 70. Ramar över datumlinjen och små ramar utan synlig relief hoppas över. Vid avbrott ligger färdiga bilder och `terrang.json` kvar i `inkommande/terrang-sma/`.
+
 ## Odlad mark ur HYDE (#8)
 
 `tools/hyde_odling.py` (#3451) hämtar bara de filer som behövs ur DANS-zippen (Range-anrop, cirka 47,5 MB för alla åtta steg, bara odlad mark), räknar ut grova rutnät (0,5°, fyra klasser) och skriver dem till `data/hyde/`. Bara Pythons standardbibliotek. Det går i molnet (hämtning cirka en minut, beräkning cirka tio sekunder), men skriptet fungerar lika bra hemifrån om DANS stoppar molnets adress:

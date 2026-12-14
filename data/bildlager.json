@@ -2240,6 +2240,90 @@
           "sources": ["natural-earth-relief"],
           "review": "source-checked",
           "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-nauru",
+          "format": "raster",
+          "file": "images/karta/terrang-nauru.webp",
+          "width": 120,
+          "height": 122,
+          "from": -99999,
+          "bounds": [166.685, -0.775, 167.185, -0.265],
+          "sources": ["gebco-2026"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-vatikanstaten",
+          "format": "raster",
+          "file": "images/karta/terrang-vatikanstaten.webp",
+          "width": 147,
+          "height": 110,
+          "from": -99999,
+          "bounds": [12.128, 41.675, 12.742, 42.135],
+          "sources": ["gebco-2026"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-grenada",
+          "format": "raster",
+          "file": "images/karta/terrang-grenada.webp",
+          "width": 151,
+          "height": 163,
+          "from": -99999,
+          "bounds": [-62.01, 11.785, -61.38, 12.465],
+          "sources": ["gebco-2026"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-seychellerna",
+          "format": "raster",
+          "file": "images/karta/terrang-seychellerna.webp",
+          "width": 147,
+          "height": 163,
+          "from": -99999,
+          "bounds": [55.154, -5.015, 55.766, -4.335],
+          "sources": ["gebco-2026"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-monaco",
+          "format": "raster",
+          "file": "images/karta/terrang-monaco.webp",
+          "width": 164,
+          "height": 118,
+          "from": -99999,
+          "bounds": [7.069, 43.505, 7.751, 43.995],
+          "sources": ["gebco-2026"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-barbados",
+          "format": "raster",
+          "file": "images/karta/terrang-barbados.webp",
+          "width": 164,
+          "height": 170,
+          "from": -99999,
+          "bounds": [-59.881, 12.835, -59.199, 13.545],
+          "sources": ["gebco-2026"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-san-marino",
+          "format": "raster",
+          "file": "images/karta/terrang-san-marino.webp",
+          "width": 179,
+          "height": 132,
+          "from": -99999,
+          "bounds": [12.088, 43.665, 12.832, 44.215],
+          "sources": ["gebco-2026"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
         }
       ]
     },
