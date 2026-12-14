@@ -19,7 +19,12 @@ const REGION = { region: true, unit: 1 };
 
 // Uppdateras av tools/skog_skiva.py när en skiva är färdig.
 const SKOG = [
-  'skog-oland',
+  'skog-oland', 'skog-sverige', 'skog-skane', 'skog-blekinge', 'skog-gotland',
+  'skog-halland', 'skog-smaland', 'skog-bohuslan', 'skog-dalsland', 'skog-narke',
+  'skog-ostergotland', 'skog-vastergotland', 'skog-sodermanland', 'skog-gastrikland', 'skog-uppland',
+  'skog-vastmanland', 'skog-halsingland', 'skog-harjedalen', 'skog-medelpad', 'skog-varmland',
+  'skog-vasterbotten', 'skog-angermanland', 'skog-dalarna', 'skog-jamtland', 'skog-norrbotten',
+  'skog-lappland',
 ];
 
 // Omgång 11–26 (terrang-2, #3018): 78 länder med ram på 5–15 grader, i den ordning de lades in (minst ram först)
@@ -102,6 +107,20 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
   for (const x of real[0].slices) {
     const mx = (x.bounds[2] - x.bounds[0]) * 0.1, my = (x.bounds[3] - x.bounds[1]) * 0.1; // en tiondel av rutan, så att också smala landskap får en giltig ruta inuti
     assert.equal(groundSliceFor([x], 1680, { west: x.bounds[0] + mx, south: x.bounds[1] + my, east: x.bounds[2] - mx, north: x.bounds[3] - my }), x, `${x.id} gäller alla år`);
+  }
+});
+
+test('skogskartan väljer platsens egen skiva även när ett landskap ryms i Sverige (#3660)', async () => {
+  const { placeBounds } = await import('../js/place-geo.js');
+  const places = read('data/platser.json').places;
+  const skog = groundRows(read('data/bildlager.json')).find(r => r.id === 'skog').slices;
+  const svenska = places.filter(p => p.id === 'sverige' || (p.type === 'landskap' && p.partOf === 'sverige'));
+  assert.equal(svenska.length, 26);
+  for (const plats of svenska) {
+    const ram = placeBounds(plats);
+    for (const ar of [1827, 2021]) {
+      assert.equal(groundSliceFor(skog, ar, ram)?.id, `skog-${plats.id}`, `${plats.id} år ${ar}`);
+    }
   }
 });
 

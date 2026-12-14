@@ -25,6 +25,8 @@ assert ss.rutor_for([-80, -60, -78.5, -57]) == ['S60W081'], ss.rutor_for([-80, -
 kat = [{'bredd': 36000}, {'bredd': 18000}, {'bredd': 9000}, {'bredd': 4500}, {'bredd': 2250}, {'bredd': 1125}, {'bredd': 562}]
 assert ss.valj_niva(kat, 240) == 4, 'Öland: 240 px/grad ger nivå 4 (750 px/grad)'
 assert ss.valj_niva(kat, 60) == 6, 'en stor skiva räcker med den grövsta nivån (187 px/grad)'
+assert ss.valj_niva(kat, 60, fin=True) == 5, 'ett stort landskap får nivå 5 i stället för 6'
+assert ss.valj_niva(kat, 240, fin=True) == 4, 'små landskap behåller sin finare nivå'
 assert ss.valj_niva(kat, 1e6) == 0, 'finare än filen: den finaste nivån'
 
 # Bakningen: skuggningen ligger kvar ovanpå skogen, och utan skog är skivan oförändrad
