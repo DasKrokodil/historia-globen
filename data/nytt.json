@@ -2,6 +2,47 @@
   "schema": "historia-globen/nytt@1",
   "releases": [
     {
+      "version": "6.8.0",
+      "date": "2026-12-14",
+      "points": [
+        {
+          "sv": "Jämför två tider: dra i en skiljelinje över globen och se två år sida vid sida. Länken går att dela (dator och stående mobil).",
+          "en": "Compare two times: drag a divider across the globe to see two years side by side. The link can be shared (desktop and portrait phone).",
+          "de": "Zwei Zeiten vergleichen: Ziehen Sie eine Trennlinie über den Globus und sehen Sie zwei Jahre nebeneinander. Der Link lässt sich teilen (Desktop und Smartphone im Hochformat).",
+          "es": "Comparar dos épocas: arrastre una línea divisoria sobre el globo y vea dos años lado a lado. El enlace se puede compartir (ordenador y móvil en vertical).",
+          "fr": "Comparer deux époques : faites glisser une ligne de séparation sur le globe pour voir deux années côte à côte. Le lien peut être partagé (ordinateur et téléphone en mode portrait)."
+        },
+        {
+          "sv": "Dagens citat står nu högst upp på sidan, med vem som sagt det, en länk till källan och originalet på originalspråket.",
+          "en": "The quote of the day now appears at the top of the page, with who said it, a link to the source and the original in its original language.",
+          "de": "Das Zitat des Tages steht jetzt oben auf der Seite, mit Urheber, einem Link zur Quelle und dem Original in der Originalsprache.",
+          "es": "La cita del día aparece ahora en la parte superior de la página, con su autor, un enlace a la fuente y el original en su idioma original.",
+          "fr": "La citation du jour s’affiche désormais en haut de la page, avec son auteur, un lien vers la source et l’original dans sa langue d’origine."
+        },
+        {
+          "sv": "Alla länder har nu ett eget landkort, och många kort visar vapen och terräng på kartan.",
+          "en": "Every country now has its own country map, and many maps show coats of arms and terrain.",
+          "de": "Jedes Land hat jetzt eine eigene Länderkarte, und viele Karten zeigen Wappen und Gelände.",
+          "es": "Todos los países tienen ahora su propio mapa, y muchos mapas muestran escudos y relieve.",
+          "fr": "Chaque pays dispose désormais de sa propre carte, et beaucoup de cartes montrent des armoiries et le relief."
+        },
+        {
+          "sv": "Ett nytt bildlager visar odlad mark genom tiderna, så att man ser hur jordbruket bredde ut sig.",
+          "en": "A new image layer shows cropland through the ages, so you can see how farming spread.",
+          "de": "Eine neue Bildebene zeigt Ackerland im Lauf der Zeiten, sodass man sieht, wie sich die Landwirtschaft ausbreitete.",
+          "es": "Una nueva capa de imagen muestra las tierras de cultivo a lo largo del tiempo, para ver cómo se extendió la agricultura.",
+          "fr": "Une nouvelle couche d’image montre les terres cultivées au fil des siècles, pour voir comment l’agriculture s’est étendue."
+        },
+        {
+          "sv": "Teman och platser är lättare att följa: en rad visar vad som gäller just nu, och Tillbaka tar dig dit du var.",
+          "en": "Themes and places are easier to follow: a line shows what applies right now, and Back takes you to where you were.",
+          "de": "Themen und Orte lassen sich leichter verfolgen: Eine Zeile zeigt, was gerade gilt, und „Zurück“ bringt Sie dorthin, wo Sie waren.",
+          "es": "Los temas y los lugares son más fáciles de seguir: una línea muestra lo que se aplica ahora y «Volver» le lleva adonde estaba.",
+          "fr": "Les thèmes et les lieux sont plus faciles à suivre : une ligne indique ce qui s’applique en ce moment, et « Retour » vous ramène où vous étiez."
+        }
+      ]
+    },
+    {
       "version": "6.7.0",
       "date": "2026-12-07",
       "points": [
