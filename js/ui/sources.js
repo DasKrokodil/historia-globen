@@ -416,8 +416,6 @@ export class SourcesDialog {
     // HTML byggs sedan bara för de rader som ritas (#3529).
     const q = norm(this.query.trim());
     const byId = new Map(sources.map(s => [s.id, s]));
-    const shown = new Set();
-    let imgShown = 0;
     const plan = groups.filter(g => !this.group || g.id === this.group).map(g => {
       const groupHit = q && norm(g.label).includes(q);
       const rows = [];
@@ -430,7 +428,6 @@ export class SourcesDialog {
         const srcHit = !q || groupHit || [s.title, s.id, s.license].some(x => norm(x).includes(q));
         const useHits = q ? uses.filter(u => norm(u).includes(q)) : [];
         if (!srcHit && !useHits.length) continue;
-        shown.add(s.id);
         rows.push(() => `<tr>
           <td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${usedBy(uses, srcHit ? null : useHits)}</td>
           <td>${esc(s.license)}</td>
@@ -438,7 +435,6 @@ export class SourcesDialog {
         </tr>`);
       }
       const imgRows = this.highlight || status ? [] : (g.images ?? []).map(x => imageRow(x, byId, q, groupHit)).filter(Boolean);
-      imgShown += imgRows.length;
       return { g, rows, imgRows };
     }).filter(sec => sec.rows.length || sec.imgRows.length);
 
@@ -467,24 +463,20 @@ export class SourcesDialog {
       </section>`;
     }).filter(Boolean);
 
-    const all = sources.filter(pick).length;
     const where = (this.group ? ui('sources.inGroup', { group: this.groups[this.group].label }) : '')
       + (status ? ` ${ui('sourcesSummary.filtered', { status: `"${statusLabel}"` })}` : '');
-    const items = [shown.size || !imgShown ? ui('sources.sourceFraction', { n: shown.size, all }) : '',
-      imgShown ? plural(imgShown, ...ui('sources.noun.image')) : ''].filter(Boolean).join(ui('sources.join'));
-    const listShown = more.rest ? ui('sources.listShown', { shown: more.shown, total: more.total }) : '';
-    const hits = q || this.group || status
-      ? (shown.size || imgShown ? ui('sources.showing', { items, where })
-        : ui('sources.noMatch', { query: q ? ui('sources.query', { query: this.query.trim() }) : '', where }))
-      : `${plural(all, ...ui('sources.noun.source'))}.`;
-    // Raden är en aria-live-yta: antalet rader som ritas läses upp när Visa fler har tryckts
-    this.body.querySelector('.src-hits').textContent = [hits, listShown].filter(Boolean).join(' ');
+    // En källa kan finnas i flera grupper och bilder har egna rader. Räkna samma rader som Visa fler.
+    const listShown = ui(more.total === 1 ? 'sources.listOne' : 'sources.listShown', {
+      shown: more.shown, total: more.total, where,
+    });
+    this.body.querySelector('.src-hits').textContent = more.total ? listShown
+      : ui('sources.noMatch', { query: q ? ui('sources.query', { query: this.query.trim() }) : '', where });
     this.body.querySelector('.src-list').innerHTML = sections.join('');
     const moreRow = this.body.querySelector('.src-more');
     moreRow.hidden = !more.rest;
     if (more.rest) {
       moreRow.querySelector('.src-more-status').textContent = listShown;
-      moreRow.querySelector('.src-more-btn').textContent = ui('sources.more', { n: more.next });
+      moreRow.querySelector('.src-more-btn').textContent = ui(more.next === 1 ? 'sources.moreOne' : 'sources.more', { n: more.next });
     }
   }
 

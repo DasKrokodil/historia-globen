@@ -16905,9 +16905,9 @@ async function run(browser, vp) {
       if (!m || Number(m[1]) !== first.rows) throw new Error(`raden under listan säger inte hur många rader som visas: "${first.status}"`);
       const total = Number(m[2]);
       if (total < 5000) throw new Error(`registret har bara ${total} rader, så provet mäter inget`);
-      if (!first.hits.includes(first.status)) throw new Error(`träffraden (aria-live) saknar antalet rader: "${first.hits}"`);
-      const step = Number((/^Visa fler \((\d+)\)$/.exec(first.label.trim()) ?? [])[1]);
-      if (!step) throw new Error(`knappen Visa fler saknar antal: "${first.label}"`);
+      if (first.hits !== first.status) throw new Error(`träffraden (aria-live) ska visa samma antal rader som under listan: "${first.hits}"`);
+      const step = Number((/^Visa (\d+) rader till$/.exec(first.label.trim()) ?? [])[1]);
+      if (!step) throw new Error(`knappen ska ange antalet nya rader: "${first.label}"`);
       // 2. Tangentbord: Enter på Visa fler ritar exakt så många rader som knappen lovar och flyttar fokus till den första nya raden
       await page.focus('#sources-body .src-more-btn');
       await page.keyboard.press('Enter');
