@@ -60,6 +60,8 @@ python3 tools/hamta_lokalt.py --namn kandidater-asien --bildkandidater --region 
 
 Filer som redan hämtats till en annan mapp under `inkommande/` hoppas över, så du kan köra dem i valfri ordning och om samma kommando om det stoppar.
 
+**Varning (2026-12-14):** hoppet över redan hämtade filer läser bara mappar som finns på din dator. På en ren kopia av repot ser skriptet därför inte det som redan ligger på grenarna `inkommande/*`. Kör **inte** om `--bildbacklogg`, `--bildkandidater` eller `--bildsok alla` på en ren kopia: då hämtas ungefär 560 respektive 1 000 filer (cirka 270 MB) en gång till. Antalen som nämns nedan är från december 2026 och är nu inaktuella; allt i de omgångarna är redan hämtat och upplagt. Det som återstår står i [planering/2026-12-14-vecka-och-tokensnal-plan.md](planering/2026-12-14-vecka-och-tokensnal-plan.md).
+
 **En färdig lista** (till exempel en agents lista över vapen eller flaggor, en rad per fil: `File:Namn.svg`, ev. tabb och id). SVG-filer ska alltid hämtas som original:
 
 ```bash
