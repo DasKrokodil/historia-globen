@@ -1443,5 +1443,7 @@
   "quote.strip.hideOriginal": "Hide original",
   "quote.strip.less": "Show less",
   "quote.strip.more": "Show all",
+  "quote.strip.close": "Hide the quote of the day (still available under More)",
+  "quote.restoreStrip": "Show the quote under the year again",
   "quote.strip.originalLang": "Show original ({lang})"
 }

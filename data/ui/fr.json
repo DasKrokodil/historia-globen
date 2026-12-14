@@ -1443,5 +1443,7 @@
   "quote.strip.hideOriginal": "Masquer l’original",
   "quote.strip.less": "Voir moins",
   "quote.strip.more": "Voir tout",
+  "quote.strip.close": "Masquer la citation du jour (reste sous Plus)",
+  "quote.restoreStrip": "Afficher de nouveau la citation sous l’année",
   "quote.strip.originalLang": "Voir l’original ({lang})"
 }
