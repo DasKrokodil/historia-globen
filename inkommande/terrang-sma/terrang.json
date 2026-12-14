@@ -1,0 +1,427 @@
+{
+ "schema": "historia-globen/terrang-inkommande@1",
+ "datum": "2026-12-14",
+ "kalla": "gebco-2026",
+ "skivor": [
+  {
+   "id": "saint-kitts-och-nevis",
+   "bounds": [
+    -63.075,
+    16.875,
+    -62.295,
+    17.625
+   ],
+   "synlig": 0.04,
+   "file": "terrang-saint-kitts-och-nevis.webp",
+   "width": 187,
+   "height": 180,
+   "bytes": 1950
+  },
+  {
+   "id": "liechtenstein",
+   "bounds": [
+    9.149,
+    46.835,
+    9.941,
+    47.495
+   ],
+   "synlig": 0.95,
+   "file": "terrang-liechtenstein.webp",
+   "width": 190,
+   "height": 158,
+   "bytes": 24208
+  },
+  {
+   "id": "singapore",
+   "bounds": [
+    103.425,
+    1.045,
+    104.225,
+    1.675
+   ],
+   "synlig": 0.412,
+   "file": "terrang-singapore.webp",
+   "width": 192,
+   "height": 151,
+   "bytes": 14138
+  },
+  {
+   "id": "saint-lucia",
+   "bounds": [
+    -61.302,
+    13.495,
+    -60.658,
+    14.315
+   ],
+   "synlig": 0.093,
+   "file": "terrang-saint-lucia.webp",
+   "width": 155,
+   "height": 197,
+   "bytes": 3344
+  },
+  {
+   "id": "dominica",
+   "bounds": [
+    -61.713,
+    15.005,
+    -61.017,
+    15.855
+   ],
+   "synlig": 0.102,
+   "file": "terrang-dominica.webp",
+   "width": 167,
+   "height": 204,
+   "bytes": 4000
+  },
+  {
+   "id": "bahrain",
+   "bounds": [
+    50.2,
+    25.585,
+    50.87,
+    26.475
+   ],
+   "synlig": 0.072,
+   "file": "terrang-bahrain.webp",
+   "width": 161,
+   "height": 214,
+   "bytes": 4532
+  },
+  {
+   "id": "andorra",
+   "bounds": [
+    1.115,
+    42.205,
+    2.045,
+    42.865
+   ],
+   "synlig": 0.98,
+   "file": "terrang-andorra.webp",
+   "width": 223,
+   "height": 158,
+   "bytes": 28390
+  },
+  {
+   "id": "malta",
+   "bounds": [
+    13.902,
+    35.595,
+    14.848,
+    36.305
+   ],
+   "synlig": 0.047,
+   "file": "terrang-malta.webp",
+   "width": 227,
+   "height": 170,
+   "bytes": 2510
+  },
+  {
+   "id": "mauritius",
+   "bounds": [
+    57.043,
+    -20.77,
+    58.067,
+    -19.73
+   ],
+   "synlig": 0.142,
+   "file": "terrang-mauritius.webp",
+   "width": 246,
+   "height": 250,
+   "bytes": 7298
+  },
+  {
+   "id": "saint-vincent-och-grenadinerna",
+   "bounds": [
+    -61.694,
+    12.355,
+    -60.776,
+    13.695
+   ],
+   "synlig": 0.028,
+   "file": "terrang-saint-vincent-och-grenadinerna.webp",
+   "width": 220,
+   "height": 322,
+   "bytes": 2904
+  },
+  {
+   "id": "antigua-och-barbuda",
+   "bounds": [
+    -62.262,
+    16.645,
+    -61.308,
+    18.065
+   ],
+   "synlig": 0.027,
+   "file": "terrang-antigua-och-barbuda.webp",
+   "width": 229,
+   "height": 341,
+   "bytes": 3328
+  },
+  {
+   "id": "luxemburg",
+   "bounds": [
+    5.172,
+    49.09,
+    7.048,
+    50.53
+   ],
+   "synlig": 0.937,
+   "file": "terrang-luxemburg.webp",
+   "width": 450,
+   "height": 346,
+   "bytes": 137838
+  },
+  {
+   "id": "maldiverna",
+   "bounds": [
+    72.869,
+    2.72,
+    74.041,
+    4.76
+   ],
+   "synlig": 0.0,
+   "file": "terrang-maldiverna.webp",
+   "width": 281,
+   "height": 490,
+   "bytes": 822
+  },
+  {
+   "id": "brunei",
+   "bounds": [
+    113.44,
+    3.392,
+    115.96,
+    5.648
+   ],
+   "synlig": 0.536,
+   "file": "terrang-brunei.webp",
+   "width": 605,
+   "height": 541,
+   "bytes": 166794
+  },
+  {
+   "id": "komorerna",
+   "bounds": [
+    42.58,
+    -13.006,
+    45.18,
+    -10.734
+   ],
+   "synlig": 0.027,
+   "file": "terrang-komorerna.webp",
+   "width": 624,
+   "height": 545,
+   "bytes": 9218
+  },
+  {
+   "id": "samoa",
+   "bounds": [
+    -173.445,
+    -14.696,
+    -170.785,
+    -12.824
+   ],
+   "synlig": 0.046,
+   "file": "terrang-samoa.webp",
+   "width": 638,
+   "height": 449,
+   "bytes": 10296
+  },
+  {
+   "id": "trinidad-och-tobago",
+   "bounds": [
+    -62.585,
+    9.387,
+    -59.845,
+    11.993
+   ],
+   "synlig": 0.098,
+   "file": "terrang-trinidad-och-tobago.webp",
+   "width": 658,
+   "height": 625,
+   "bytes": 53956
+  },
+  {
+   "id": "palestina",
+   "bounds": [
+    33.417,
+    30.545,
+    36.353,
+    33.205
+   ],
+   "synlig": 0.538,
+   "file": "terrang-palestina.webp",
+   "width": 705,
+   "height": 638,
+   "bytes": 209332
+  },
+  {
+   "id": "swaziland",
+   "bounds": [
+    29.913,
+    -28.095,
+    32.987,
+    -24.955
+   ],
+   "synlig": 0.837,
+   "file": "terrang-swaziland.webp",
+   "width": 738,
+   "height": 754,
+   "bytes": 431388
+  },
+  {
+   "id": "qatar",
+   "bounds": [
+    49.886,
+    23.78,
+    52.484,
+    26.94
+   ],
+   "synlig": 0.219,
+   "file": "terrang-qatar.webp",
+   "width": 624,
+   "height": 758,
+   "bytes": 137284
+  },
+  {
+   "id": "sao-tome-och-principe",
+   "bounds": [
+    5.645,
+    -0.775,
+    8.275,
+    2.525
+   ],
+   "synlig": 0.009,
+   "file": "terrang-sao-tome-och-principe.webp",
+   "width": 631,
+   "height": 792,
+   "bytes": 5982
+  },
+  {
+   "id": "libanon",
+   "bounds": [
+    34.14,
+    32.265,
+    37.56,
+    35.485
+   ],
+   "synlig": 0.528,
+   "file": "terrang-libanon.webp",
+   "width": 800,
+   "height": 753,
+   "bytes": 245564
+  },
+  {
+   "id": "djibouti",
+   "bounds": [
+    40.866,
+    10.055,
+    44.314,
+    13.595
+   ],
+   "synlig": 0.629,
+   "file": "terrang-djibouti.webp",
+   "width": 779,
+   "height": 800,
+   "bytes": 351530
+  },
+  {
+   "id": "kosovo",
+   "bounds": [
+    19.073,
+    41.145,
+    22.707,
+    43.965
+   ],
+   "synlig": 0.913,
+   "file": "terrang-kosovo.webp",
+   "width": 800,
+   "height": 621,
+   "bytes": 406492
+  },
+  {
+   "id": "kuwait",
+   "bounds": [
+    45.575,
+    27.697,
+    49.395,
+    30.933
+   ],
+   "synlig": 0.255,
+   "file": "terrang-kuwait.webp",
+   "width": 800,
+   "height": 678,
+   "bytes": 303882
+  },
+  {
+   "id": "rwanda",
+   "bounds": [
+    27.85,
+    -3.819,
+    31.89,
+    -0.051
+   ],
+   "synlig": 0.893,
+   "file": "terrang-rwanda.webp",
+   "width": 800,
+   "height": 746,
+   "bytes": 525430
+  },
+  {
+   "id": "jamaica",
+   "bounds": [
+    -79.405,
+    16.698,
+    -75.145,
+    19.532
+   ],
+   "synlig": 0.071,
+   "file": "terrang-jamaica.webp",
+   "width": 800,
+   "height": 532,
+   "bytes": 30818
+  },
+  {
+   "id": "burundi",
+   "bounds": [
+    27.933,
+    -5.535,
+    31.887,
+    -1.235
+   ],
+   "synlig": 0.836,
+   "file": "terrang-burundi.webp",
+   "width": 736,
+   "height": 800,
+   "bytes": 492004
+  },
+  {
+   "id": "lesotho",
+   "bounds": [
+    25.865,
+    -31.67,
+    30.575,
+    -27.55
+   ],
+   "synlig": 0.904,
+   "file": "terrang-lesotho.webp",
+   "width": 800,
+   "height": 700,
+   "bytes": 480428
+  },
+  {
+   "id": "el-salvador",
+   "bounds": [
+    -91.305,
+    11.999,
+    -86.525,
+    15.591
+   ],
+   "synlig": 0.586,
+   "file": "terrang-el-salvador.webp",
+   "width": 800,
+   "height": 601,
+   "bytes": 263016
+  }
+ ]
+}
