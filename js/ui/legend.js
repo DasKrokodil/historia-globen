@@ -17,6 +17,28 @@ const GAP = 10; // luft mellan förklaringen och det som ligger under
 const HINT_KEY = 'hg-rel-tip'; // tipsraden har visats (#308)
 const DISCOVERY_KEY = 'hg-discovery-legend-open'; // den hopfällda upptäcktsvyn (#375)
 
+const LOW_LANDSCAPE = '(max-height: 480px) and (orientation: landscape)'; // samma gräns som låg liggande yta i css/style.css
+
+/**
+ * Lägger förklaringen under rubriken uppe till vänster och ger dess topp i px. I låg liggande yta (liggande telefon, #3606) kan stegknapparna eller, medan
+ * ett land följs, följarket ligga över knappen (css/style.css lägger den då 110 px över kanten): då flyttas den överst till vänster, ovanför rubriken,
+ * om det ryms (data-low-top, som css läser). Bara när något täcker den, så att alla andra ytor ligger som förut.
+ */
+function legendTop(lg) {
+  const mast = document.querySelector('.masthead');
+  let top = Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
+  delete lg.dataset.lowTop;
+  lg.style.top = `${top}px`;
+  if (!matchMedia(LOW_LANDSCAPE).matches) return top;
+  const me = lg.getBoundingClientRect(); // där den hamnar nu: css har en egen plats medan ett land följs
+  const h = (lg.querySelector('.rl-toggle')?.offsetHeight ?? 40) + 10;
+  const bar = document.querySelector(document.querySelector('.app.focusing.focus-var') ? '#focus-bar' : '.controls');
+  const r = bar && !bar.hidden && bar.getClientRects().length ? bar.getBoundingClientRect() : null;
+  const covered = r && me.top + h > r.top + 8 && me.top < r.bottom - 8;
+  if (covered && (mast ? mast.getBoundingClientRect().top : Infinity) >= h + 16) { lg.dataset.lowTop = '1'; lg.style.top = '8px'; top = 8; }
+  return top;
+}
+
 /** Tecknet för en post i människans spridning (#1094), som på kartan (layers/spread.js): formen bär betydelsen, inte färgen. */
 function spreadSwatch({ kind, certainty, color }) {
   const c = esc(color);
@@ -232,15 +254,14 @@ export class ReligionLegend {
   fit() {
     const lg = this.legend;
     if (lg.hidden) return;
-    const mast = document.querySelector('.masthead');
-    const top = Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
-    lg.style.top = `${top}px`;
+    const top = legendTop(lg);
+    const mast = lg.dataset.lowTop ? document.querySelector('.masthead') : null; // ovanför rubriken: listan slutar där rubriken börjar
     const body = lg.querySelector('.rl-body'); if (!body) return;
     const open = this.focus?.discovery ? this.discoveryOpen : this.open;
     body.hidden = !open; body.style.maxHeight = '';
     if (!open) return;
     const me = lg.getBoundingClientRect();
-    let limit = innerHeight - 150;
+    let limit = mast ? Math.min(innerHeight - 150, mast.getBoundingClientRect().top) : innerHeight - 150;
     for (const el of document.querySelectorAll(OBSTACLES)) {
       if (el.hidden || getComputedStyle(el).display === 'none') continue;
       const r = el.getBoundingClientRect();
@@ -471,14 +492,13 @@ export class EmpireLegend {
   fit() {
     const lg = this.legend;
     if (lg.hidden) return;
-    const mast = document.querySelector('.masthead');
-    const top = Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
-    lg.style.top = `${top}px`;
+    const top = legendTop(lg);
+    const mast = lg.dataset.lowTop ? document.querySelector('.masthead') : null; // ovanför rubriken: listan slutar där rubriken börjar
     const body = lg.querySelector('.rl-body'); if (!body) return;
     body.hidden = !this.open; body.style.maxHeight = '';
     if (!this.open) return;
     const me = lg.getBoundingClientRect();
-    let limit = innerHeight - 150;
+    let limit = mast ? Math.min(innerHeight - 150, mast.getBoundingClientRect().top) : innerHeight - 150;
     for (const el of document.querySelectorAll(OBSTACLES)) {
       if (el.hidden || getComputedStyle(el).display === 'none') continue;
       const r = el.getBoundingClientRect();

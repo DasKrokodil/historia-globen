@@ -3914,6 +3914,7 @@ span.theme-event:hover { background: none; outline: none; }
      tidsreglagets rad (z-index som fokusraden): raden är en genomskinlig ruta över hela bredden som annars tog trycket på knappen. Inline-stilen top
      från legend.js måste överstyras; utseendet och den öppna listan är oförändrade. */
   .app.app.focusing.focus-var:not(.lesson):not(.lesson-notice):not(.touring) .religion-legend { top: calc(100dvh - 110px) !important; z-index: var(--z-fokus); }
+  .app.app.focusing.focus-var:not(.lesson):not(.lesson-notice):not(.touring) .religion-legend[data-low-top] { top: 8px !important; } /* js/ui/legend.js: i låg liggande yta täcks knappen av följarket när den ligger 110 px över kanten (#3606), så den flyttas överst */
 }
 @media (min-width: 761px) and (max-height: 480px) {
   .funfact { max-height: calc(100dvh - 140px - 118px); }
