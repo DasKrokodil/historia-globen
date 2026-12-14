@@ -1,0 +1,809 @@
+#!/usr/bin/env python3
+"""Prov för tools/hamta_lokalt.py och --lokal-mapp i tools/bild_hamta.py. Inget nätverk används: transporten är falsk
+och sömnen är falsk, så 429, Retry-After, omförsök och stopp går att prova utan väntetid. git-delen provas i en tillfällig kopia."""
+import importlib.util
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import urllib.parse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def ladda(namn, fil):
+    spec = importlib.util.spec_from_file_location(namn, ROOT / 'tools' / fil)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+hl = ladda('hamta_lokalt', 'hamta_lokalt.py')
+
+JPEG = b'\xff\xd8\xff\xe0' + b'0' * 200
+PNG = b'\x89PNG\r\n\x1a\n' + b'0' * 100
+SVG = b'<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"></svg>\n'
+HTML = b'<!DOCTYPE html><html><body>Too many requests</body></html>'
+
+
+def check(cond, msg):
+    if not cond:
+        print('FEL:', msg)
+        sys.exit(1)
+
+
+class Falsk:
+    """Transport: svar per adress (lista som förbrukas, den sista upprepas) eller en funktion."""
+
+    def __init__(self, svar):
+        self.svar, self.anrop = svar, []
+
+    def __call__(self, url, headers, timeout, max_bytes):
+        self.anrop.append((url, headers))
+        s = self.svar.get(url)
+        if s is None:
+            return 404, {}, b''
+        if isinstance(s, list):
+            x = s.pop(0) if len(s) > 1 else s[0]
+        else:
+            x = s
+        if isinstance(x, Exception):
+            raise x
+        return x
+
+
+def hamtare(svar, **kw):
+    sov = []
+    t = Falsk(svar)
+    return hl.Hamtare(transport=t, sleep=sov.append, logg=lambda *_: None, **kw), t, sov
+
+
+def post(ref, id=None, passa=False, filnamn=None):
+    return {'ref': ref, 'id': id, 'passa': passa, 'filnamn': filnamn}
+
+
+def main():
+    # --- referenser och filnamn
+    check(hl.commons_titel('File:Skåne_vapen.svg') == 'File:Skåne vapen.svg', 'understreck blir mellanslag')
+    check(hl.commons_titel('https://commons.wikimedia.org/wiki/File:Sk%C3%A5ne_vapen.svg#x') == 'File:Skåne vapen.svg', 'filsidans adress')
+    check(hl.commons_titel('https://example.org/x.jpg') is None, 'annan adress är inte Commons')
+    check(hl.filepath_url('File:Skåne vapen.svg') == 'https://commons.wikimedia.org/wiki/Special:FilePath/Sk%C3%A5ne_vapen.svg', 'FilePath-adress')
+    check(hl.filepath_url('File:A b.jpg', 960).endswith('/A_b.jpg?width=960'), 'bredd i adressen')
+    check('/' not in hl.sakert_filnamn('a/b\\c:d*e?') and hl.sakert_filnamn('Bohuslän vapen') == 'Bohuslän_vapen', 'säkert filnamn')
+    # --- filtyp efter innehållet, inte efter vad servern säger
+    check([hl.filtyp(x) for x in (JPEG, PNG, SVG, HTML, b'', b'GIF89a..', b'%PDF-1.4')] == ['jpg', 'png', 'svg', None, None, 'gif', 'pdf'], 'filtyp')
+    check(hl.filtyp(b'\xef\xbb\xbf<svg xmlns="x"></svg>') == 'svg', 'SVG med BOM')
+
+    with tempfile.TemporaryDirectory() as tmp:
+        mapp = Path(tmp) / 'inkommande' / 'prov'
+        u960 = hl.filepath_url('File:Exempel a.jpg', 960)
+        uorig = hl.filepath_url('File:Exempel a.jpg')
+        h, t, sov = hamtare({u960: [(200, {}, PNG)], hl.filepath_url('File:Vapen b.svg'): (200, {}, SVG),
+                             'https://example.org/data/x.png': (200, {}, PNG)})
+        poster = [post('File:Exempel a.jpg', 'handelse-a', passa=True), post('File:Vapen b.svg', None),
+                  post('https://example.org/data/x.png', None, filnamn='eget namn.png')]
+        # Vapen b kräver original: kör två omgångar med olika inställningar
+        idx = hl.kor(poster[:1] + poster[2:], mapp, h, original=False, bredd=960, paus=0, sleep=sov.append, logg=lambda *_: None)
+        f = {x['ref']: x for x in idx['filer']}
+        check(all(x['status'] == 'ok' for x in idx['filer']), f'allt ska bli klart: {idx}')
+        check(f['File:Exempel a.jpg']['fil'] == 'handelse-a__Exempel_a.png' and f['File:Exempel a.jpg']['hamtad_som'] == '960 px',
+              'filnamnet följer id och riktig filtyp (PNG även om namnet säger jpg)')
+        check(f['File:Exempel a.jpg'].get('passa') is True, 'passa-in följer med i registret')
+        check((mapp / 'eget_namn.png').exists(), 'URL-lista: eget filnamn')
+        check(json.loads((mapp / 'index.json').read_text(encoding='utf-8'))['schema'] == hl.SCHEMA, 'index.json skrivs')
+        check(f['File:Exempel a.jpg']['sha256'] and f['File:Exempel a.jpg']['bytes'] == len(PNG), 'sha256 och storlek')
+        check('github.com/DasKrokodil/historia-globen' in hl.USER_AGENT and '@' not in hl.USER_AGENT, 'User-Agent utan personuppgifter')
+        check(all(hh['User-Agent'] == hl.USER_AGENT for _, hh in t.anrop), 'User-Agent skickas')
+        # ny körning: redan hämtade hoppas över, inga nya anrop
+        antal = len(t.anrop)
+        hl.kor(poster[:1] + poster[2:], mapp, h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(len(t.anrop) == antal, 'redan hämtade filer ska hoppas över')
+        # SVG: originalet hämtas och behåller SVG
+        idx = hl.kor([poster[1]], mapp, h, original=True, bredd=0, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(any(x['fil'] == 'Vapen_b.svg' for x in idx['filer'] if x.get('status') == 'ok'), 'SVG sparas som .svg')
+
+    # --- 429 med Retry-After: väntar och lyckas; Retry-After över taket ger "ej hämtad"
+    with tempfile.TemporaryDirectory() as tmp:
+        u = hl.filepath_url('File:A.jpg', 960)
+        h, t, sov = hamtare({u: [(429, {'retry-after': '7'}, b''), (200, {}, JPEG)]})
+        idx = hl.kor([post('File:A.jpg', 'a')], Path(tmp) / 'm', h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(idx['filer'][0]['status'] == 'ok' and sov == [7], f'Retry-After ska respekteras: {idx} {sov}')
+        h, t, sov = hamtare({hl.filepath_url('File:B.jpg', 960): (429, {'retry-after': '9999'}, b''),
+                             hl.filepath_url('File:B.jpg'): (429, {'retry-after': '9999'}, b'')})
+        idx = hl.kor([post('File:B.jpg', 'b')], Path(tmp) / 'm2', h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(idx['filer'][0]['status'] == 'ej hämtad' and not sov, 'för lång Retry-After väntas inte ut')
+
+    # --- 960 px nekas, originalet hämtas som reserv
+    with tempfile.TemporaryDirectory() as tmp:
+        h, t, sov = hamtare({hl.filepath_url('File:C.jpg', 960): (404, {}, b''), hl.filepath_url('File:C.jpg'): (200, {}, JPEG)})
+        idx = hl.kor([post('File:C.jpg', 'c')], Path(tmp) / 'm', h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(idx['filer'][0]['status'] == 'ok' and idx['filer'][0]['hamtad_som'] == 'original', 'originalet som reserv')
+
+    # --- ett HTML-svar (felsida) sparas aldrig som bild
+    with tempfile.TemporaryDirectory() as tmp:
+        h, t, sov = hamtare({hl.filepath_url('File:D.jpg', 960): (200, {}, HTML), hl.filepath_url('File:D.jpg'): (200, {}, HTML)})
+        idx = hl.kor([post('File:D.jpg', 'd')], Path(tmp) / 'm', h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(idx['filer'][0]['status'] == 'ej hämtad' and not list((Path(tmp) / 'm').glob('*.jpg')) and not list((Path(tmp) / 'm').glob('d__*')),
+              'felsida ska inte sparas som bild')
+
+    # --- stopp: tre nekade anrop i rad avbryter, resten markeras, och en ny körning fortsätter
+    with tempfile.TemporaryDirectory() as tmp:
+        svar = {}
+        for n in 'EFGH':
+            svar[hl.filepath_url(f'File:{n}.jpg', 960)] = (429, {'retry-after': '1'}, b'')
+            svar[hl.filepath_url(f'File:{n}.jpg')] = (429, {'retry-after': '1'}, b'')
+        h, t, sov = hamtare(svar)
+        poster = [post(f'File:{n}.jpg', n.lower()) for n in 'EFGH']
+        mapp = Path(tmp) / 'm'
+        idx = hl.kor(poster, mapp, h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(idx['stoppad'] and all(x['status'] == 'ej hämtad' for x in idx['filer']), 'stopp efter flera 429 i rad')
+        check(len(t.anrop) < 4 * 2 * 3, f'ska sluta fråga efter stoppet, gjorde {len(t.anrop)} anrop')
+        ej = hl.skriv_ej_hamtade(mapp, poster, idx)
+        check(ej and ej.read_text(encoding='utf-8').count('\n') == 5, 'ej-hamtade.txt har kommentar + 4 rader')
+        # ej-hamtade.txt går att läsa som --lista
+        check([p['ref'] for p in hl.las_lista(ej)] == [f'File:{n}.jpg' for n in 'EFGH'], 'ej-hamtade.txt är en giltig --lista')
+        # nu fungerar nätet: samma kommando fortsätter
+        h2, t2, sov2 = hamtare({hl.filepath_url(f'File:{n}.jpg', 960): (200, {}, JPEG) for n in 'EFGH'})
+        idx = hl.kor(poster, mapp, h2, paus=0, sleep=sov2.append, logg=lambda *_: None)
+        check(all(x['status'] == 'ok' for x in idx['filer']) and not idx['stoppad'], 'en ny körning tar de som saknas')
+        check(hl.skriv_ej_hamtade(mapp, poster, idx) is None and not (mapp / 'ej-hamtade.txt').exists(), 'gammal ej-hamtade.txt tas bort')
+
+    # --- okända referenser och LoC
+    with tempfile.TemporaryDirectory() as tmp:
+        h, t, sov = hamtare({})
+        idx = hl.kor([post('skräp'), post('https://www.loc.gov/item/2004668148/')], Path(tmp) / 'm', h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check([x['status'] for x in idx['filer']] == ['ej hämtad', 'ej hämtad'] and not t.anrop, 'okänd referens och LoC ger "ej hämtad" utan anrop')
+
+    # --- listor
+    with tempfile.TemporaryDirectory() as tmp:
+        lf = Path(tmp) / 'l.txt'
+        lf.write_text('# kommentar\nFile:X.jpg\tid-x\nFile:Y.jpg\tid-y\tpassa-in\n\nFile:Z.jpg\n', encoding='utf-8')
+        ps = hl.las_lista(lf)
+        check([(p['ref'], p['id'], p['passa']) for p in ps] == [('File:X.jpg', 'id-x', False), ('File:Y.jpg', 'id-y', True), ('File:Z.jpg', None, False)], 'las_lista')
+
+    # --- bildbacklogg: ej-hamtade och godkända lista-rader, men inte händelser som redan har en bild
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'utkast' / 'bildbatch').mkdir(parents=True)
+        (rot / 'images' / 'events').mkdir(parents=True)
+        (rot / 'images' / 'events' / 'klar.webp').write_bytes(b'x')
+        (rot / 'data' / 'utkast' / 'bildbatch' / 'a-ej-hamtade.txt').write_text('File:A.jpg\tsaknas\nFile:K.jpg\tklar\n', encoding='utf-8')
+        (rot / 'data' / 'utkast' / 'bildbatch' / 'b-lista.txt').write_text('# bortkommenterad\n# File:N.jpg\tnej\nFile:A.jpg\tsaknas\nFile:B.jpg\tsaknas-ocksa\tpassa-in\n', encoding='utf-8')
+        bb = hl.bildbacklogg(rot)
+        check([(p['ref'], p['id'], p['passa']) for p in bb] == [('File:A.jpg', 'saknas', False), ('File:B.jpg', 'saknas-ocksa', True)],
+              f'bildbacklogg: {bb}')
+
+    # --- bildkandidater: bara händelser utan bild, trolig före flagga, aldrig avvisad, bred före smal, en fil en gång, region och hopp över
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'utkast' / 'bildkandidater').mkdir(parents=True)
+        (rot / 'images' / 'events').mkdir(parents=True)
+        (rot / 'images' / 'events' / 'har-bild.webp').write_bytes(b'x')
+
+        def kand(fil, status, smal=False):
+            return {'fil': fil, 'licensstatus': status, 'smal': smal}
+        (rot / 'data' / 'utkast' / 'bildkandidater' / 'a.json').write_text(json.dumps({'handelser': [
+            {'id': 'har-bild', 'varldsdel': 'Afrika', 'kandidater': [kand('File:X.jpg', 'trolig')]},
+            {'id': 'h1', 'varldsdel': 'Afrika', 'kandidater': [kand('File:Avvisad.jpg', 'avvisad'), kand('File:Flagga.jpg', 'flagga'),
+                                                               kand('File:Smal.jpg', 'trolig', True), kand('File:Bred.jpg', 'trolig'), kand('File:Tredje.jpg', 'trolig')]},
+            {'id': 'h2', 'varldsdel': 'Asien', 'kandidater': [kand('File:Bred.jpg', 'trolig'), kand('File:Asien.jpg', 'trolig')]},
+            {'id': 'h3', 'varldsdel': 'Asien', 'kandidater': [kand('File:Bara avvisad.jpg', 'avvisad')]}]}), encoding='utf-8')
+        alla = hl.bildkandidater(rot)
+        check([(p['ref'], p['id']) for p in alla] == [('File:Bred.jpg', 'h1'), ('File:Tredje.jpg', 'h1'), ('File:Asien.jpg', 'h2')],
+              f'bildkandidater: {[(p["ref"], p["id"]) for p in alla]}')
+        check([p['ref'] for p in hl.bildkandidater(rot, region='asien')] == ['File:Bred.jpg', 'File:Asien.jpg'], 'region utan hänsyn till versaler')
+        check([p['ref'] for p in hl.bildkandidater(rot, per_handelse=1)] == ['File:Bred.jpg', 'File:Asien.jpg'], '--per-handelse 1')
+        check([p['ref'] for p in hl.bildkandidater(rot, hoppa_over={'File:Bred.jpg'})] == ['File:Tredje.jpg', 'File:Smal.jpg', 'File:Asien.jpg'],
+              'redan hämtade filer hoppas över och nästa kandidat tar platsen')
+        # redan_hamtade läser index.json i syskonmappar
+        (rot / 'inkommande' / 'a').mkdir(parents=True)
+        (rot / 'inkommande' / 'a' / 'f.jpg').write_bytes(JPEG)
+        (rot / 'inkommande' / 'a' / 'index.json').write_text(json.dumps({'filer': [
+            {'ref': 'File:Bred.jpg', 'status': 'ok', 'fil': 'f.jpg'}, {'ref': 'File:Borta.jpg', 'status': 'ok', 'fil': 'saknas.jpg'},
+            {'ref': 'File:Ej.jpg', 'status': 'ej hämtad'}]}), encoding='utf-8')
+        check(hl.redan_hamtade(rot / 'inkommande') == {'File:Bred.jpg'}, 'redan_hamtade tar bara ok-filer som finns på disk')
+
+    # --- git: egen gren, bara mappen, tillbaka till ursprunglig gren, aldrig main
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        def g(*a, cwd):
+            return subprocess.run(['git'] + list(a), cwd=str(cwd), check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True).stdout.strip()
+        bare, klon = tmp / 'origin.git', tmp / 'klon'
+        subprocess.run(['git', 'init', '-q', '--bare', str(bare)], check=True)
+        subprocess.run(['git', 'init', '-q', '-b', 'main', str(klon)], check=True)
+        g('config', 'user.email', 'prov@example.org', cwd=klon)
+        g('config', 'user.name', 'Prov', cwd=klon)
+        g('remote', 'add', 'origin', str(bare), cwd=klon)
+        (klon / 'README').write_text('x', encoding='utf-8')
+        g('add', 'README', cwd=klon)
+        g('commit', '-qm', 'start', cwd=klon)
+        (klon / 'annat.txt').write_text('stage:ad men inte vår', encoding='utf-8')
+        g('add', 'annat.txt', cwd=klon)
+        m = klon / 'inkommande' / 'vapen'
+        m.mkdir(parents=True)
+        (m / 'a.svg').write_bytes(SVG)
+        (m / 'index.json').write_text('{}', encoding='utf-8')
+        gren = hl.push(m, 'vapen', logg=lambda *_: None)
+        check(gren == 'inkommande/vapen', f'grennamn {gren}')
+        check(g('rev-parse', '--abbrev-ref', 'HEAD', cwd=klon) == 'main', 'ska hamna på ursprunglig gren igen')
+        check('inkommande/vapen/a.svg' in g('ls-tree', '-r', '--name-only', gren, cwd=klon), 'filen ligger på grenen')
+        check('annat.txt' not in g('ls-tree', '-r', '--name-only', gren, cwd=klon), 'bara mappen committas, inget annat som råkar vara stage:at')
+        check(g('rev-parse', '--verify', 'inkommande/vapen', cwd=bare) == g('rev-parse', gren, cwd=klon), 'grenen är pushad')
+        check(subprocess.run(['git', 'rev-parse', '--verify', 'main'], cwd=str(bare), stdout=subprocess.PIPE, stderr=subprocess.PIPE).returncode != 0,
+              'main ska aldrig pushas')
+        # saknad git-identitet: begripligt fel, ingen kvarlämnad gren, indexet rent, du är kvar på din gren
+        import os
+        klon2 = tmp / 'klon2'
+        subprocess.run(['git', 'init', '-q', '-b', 'main', str(klon2)], check=True)
+        g('remote', 'add', 'origin', str(bare), cwd=klon2)
+        env = dict(os.environ)
+        try:
+            for k, v in (('GIT_CONFIG_GLOBAL', os.devnull), ('GIT_CONFIG_SYSTEM', os.devnull), ('GIT_CONFIG_NOSYSTEM', '1')):
+                os.environ[k] = v
+            for k in ('GIT_AUTHOR_NAME', 'GIT_AUTHOR_EMAIL', 'GIT_COMMITTER_NAME', 'GIT_COMMITTER_EMAIL', 'EMAIL'):
+                os.environ.pop(k, None)
+            m2 = klon2 / 'inkommande' / 'x'
+            m2.mkdir(parents=True)
+            (m2 / 'a.svg').write_bytes(SVG)
+            try:
+                hl.push(m2, 'x', logg=lambda *_: None)
+                check(False, 'push utan git-identitet ska ge fel')
+            except RuntimeError as e:
+                check('user.email' in str(e) and 'user.name' in str(e), f'felet ska säga vilka kommandon som behövs: {e}')
+            check(g('branch', '--list', 'inkommande/*', cwd=klon2) == '', 'ingen gren ska lämnas kvar')
+            check(g('status', '--porcelain', '--untracked-files=no', cwd=klon2) == '', 'indexet ska vara rent')
+        finally:
+            os.environ.clear()
+            os.environ.update(env)
+        # utan git-kopia: begriplig felkod
+        try:
+            hl.push(tmp / 'inte-git', 'x', logg=lambda *_: None)
+            check(False, 'push utanför en git-kopia ska ge fel')
+        except RuntimeError as e:
+            check('git-kopia' in str(e) or 'repot' in str(e), 'felmeddelande')
+
+    # --- bild_hamta.py --lokal-mapp läser index.json
+    bh = ladda('bild_hamta', 'bild_hamta.py')
+    with tempfile.TemporaryDirectory() as tmp:
+        mapp = Path(tmp)
+        (mapp / 'a.jpg').write_bytes(JPEG)
+        (mapp / 'index.json').write_text(json.dumps({'schema': hl.SCHEMA, 'filer': [
+            {'ref': 'File:A.jpg', 'status': 'ok', 'fil': 'a.jpg'}, {'ref': 'File:B.jpg', 'status': 'ej hämtad'},
+            {'ref': 'File:C.jpg', 'status': 'ok', 'fil': 'saknas.jpg'}]}), encoding='utf-8')
+        lok = bh.las_lokal_mapp(mapp)
+        check(list(lok) == ['File:A.jpg'] and lok['File:A.jpg'].read_bytes() == JPEG, 'las_lokal_mapp tar bara filer som finns och är ok')
+    huvudstader()
+    huvudstader_sedan()
+    huvudstader_stader()
+    teman()
+    lander()
+    jordens_historia()
+    bildsok()
+    print('hamta-lokalt-test: ok')
+
+
+def teman():
+    """--teman: de godkända urvalen läses ur markdown, Wikidata frågas i bitar och andra varvet tar artiklar och bilder."""
+    # de riktiga urvalsfilerna finns och ger poster
+    alla = hl.las_teman()
+    check(len(alla) == len(hl.TEMAN) and all(t['qids'] or t['titlar'] for t in alla), 'teman: alla godkända urval ger poster')
+    check(next(t for t in alla if t['issue'] == 2643)['qids'][:2] == ['Q302', 'Q692'], 'teman: personurvalet i tabellens ordning')
+    omg2 = hl.las_teman(['2'])
+    check([t['issue'] for t in omg2] == [2641, 2658, 2659, 2660], f'teman: omgång 2 är de fyra nya urvalen: {[t["issue"] for t in omg2]}')
+    check(len(hl.las_teman(['1'])) == len(hl.TEMAN) - 4, 'teman: omgång 1 är de sju första')
+    try:
+        hl.las_teman(['9'])
+        check(False, 'teman: okänd omgång ger fel')
+    except ValueError:
+        pass
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'docs').mkdir()
+        (rot / 'docs' / 'issue-9001.md').write_text(
+            'Reserv: Fort (Q999) står i löptext och tas inte med.\n'
+            '| # | Namn | Wikidata |\n|---|---|---|\n'
+            '| 1 | Pyramid | Q1 | x |\n'
+            '| 2 | Två id | Q2 / staden Q3 | se [A b](https://en.wikipedia.org/wiki/A_b) |\n'
+            '| Struken | Levande | Q4 | |\n'
+            '| K1 | Tal | [C%27d](https://en.wikipedia.org/wiki/C%27d), [A b](https://en.wikipedia.org/wiki/A_b#x) |\n', encoding='utf-8')
+        teman = hl.las_teman([rot / 'docs' / 'issue-9001.md'], rot)
+        check(teman == [{'issue': 9001, 'fil': 'docs/issue-9001.md', 'qids': ['Q1', 'Q2', 'Q3'], 'titlar': ['A b', "C'd"]}],
+              f'teman: numrerade rader, alla id i tredje kolumnen, titlar utan dubbletter: {teman}')
+        bitar = hl.tema_bitar(teman)
+        check(bitar == [('wikidata-teman-1', ['Q1', 'Q2', 'Q3', 'A b', "C'd"])], 'teman: en bit')
+        fraga = hl.tema_sparql_fraga(bitar[0][1])
+        check('wd:Q1 wd:Q2 wd:Q3' in fraga and '<https://en.wikipedia.org/wiki/C%27d>' in fraga and 'wd:P18' in fraga, 'teman: frågan')
+        stor = [{'issue': 1, 'fil': 'x', 'qids': [f'Q{i}' for i in range(hl.SPARQL_BIT + 1)], 'titlar': []}]
+        check([len(b) for _, b in hl.tema_bitar(stor)] == [hl.SPARQL_BIT, 1], 'teman: bitar om SPARQL_BIT')
+        poster = hl.tema_poster(teman)
+        check([p['filnamn'] for p in poster] == ['wikidata-teman-1', hl.wikipedia_filnamn('A b'), hl.wikipedia_filnamn("C'd")], 'teman: första varvet')
+
+        def b(q, eg, v, post=None, rang='NormalRank'):
+            d = {'q': {'value': 'http://www.wikidata.org/entity/' + q}, 'post': {'value': post or 'http://www.wikidata.org/entity/' + q},
+                 'egenskap': {'value': eg}, 'varde': {'value': v}}
+            if eg == 'P18':
+                d['rang'] = {'value': 'http://wikiba.se/ontology#' + rang}
+            return d
+        fp = 'http://commons.wikimedia.org/wiki/Special:FilePath/'
+        wp = 'https://en.wikipedia.org/wiki/A_b'
+        mapp = rot / 'ut'
+        mapp.mkdir()
+        (mapp / 'wikidata-teman-1.json').write_text(json.dumps({'results': {'bindings': [
+            b('Q1', 'enwiki', 'https://en.wikipedia.org/wiki/Great_Pyramid'), b('Q1', 'P18', fp + 'Py%20a.jpg'),
+            b('Q1', 'P18', fp + 'Py%20b.jpg', rang='PreferredRank'), b('Q1', 'P18', fp + 'Py%20c.jpg'),
+            b('Q1', 'P18', fp + 'Gammal.jpg', rang='DeprecatedRank'), b('Q2', 'P571', '1000-01-01T00:00:00Z'),
+            b('Q9', 'enwiki', wp, post=wp), b('Q9', 'P18', fp + 'Ab.png', post=wp),
+        ]}}), encoding='utf-8')
+        nya = hl.tema_andra_varvet(mapp, teman)
+        check([(p['ref'], p['id']) for p in nya] == [(hl.wikipedia_url('Great Pyramid'), 'Q1'), ('File:Py b.jpg', 'Q1'), ('File:Py a.jpg', 'Q1'),
+                                                    ('File:Ab.png', 'Q9')],
+              f'teman: artikeln och högst {hl.TEMA_BILDER} bilder, föredragen rang först, aldrig avrådd, ingen artikel två gånger: {nya}')
+        hl.skriv_tema_manifest(mapp, teman, {'filer': [{'ref': 'File:Py b.jpg', 'status': 'ok', 'fil': 'Q1__Py_b.jpg'}]}, idag='2026-12-10')
+        m = json.loads((mapp / hl.TEMA_MANIFEST).read_text(encoding='utf-8'))
+        p = {x['post']: x for x in m['teman'][0]['poster']}
+        check(p['Q1']['wikipediaFil'] == hl.wikipedia_filnamn('Great Pyramid') + '.json'
+              and p['Q1']['bilder'][0] == {'commons': 'File:Py b.jpg', 'fil': 'Q1__Py_b.jpg'} and p['Q1']['bilder'][1]['fil'] is None,
+              'manifest: artikel och bildfiler per post')
+        check(p['A b']['qid'] == 'Q9' and p["C'd"]['qid'] is None and p["C'd"]['wikipediaFil'] == hl.wikipedia_filnamn("C'd") + '.json'
+              and p['Q3']['qid'] is None, 'manifest: titeln slås upp, saknade står med tomt id')
+
+
+def huvudstader():
+    """--huvudstader (#3181) och tools/huvudstader_lokalt.py, utan nätverk: en liten kopia av riken och källor."""
+    hs = ladda('huvudstader_lokalt', 'huvudstader_lokalt.py')
+    check(hl.jsontyp(b'{"parse": {}}') == 'json' and hl.jsontyp(b'{"error": {"code": "missingtitle"}}') is None
+          and hl.jsontyp(HTML) is None and hl.jsontyp(b'[1]') is None, 'jsontyp: objekt utan fel från tjänsten')
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'empires').mkdir(parents=True)
+        (rot / 'data' / 'empires' / 'index.json').write_text(json.dumps({'groups': [
+            {'id': 'pontus', 'name': {'sv': 'Pontus'}, 'from': -280, 'to': 62, 'facts': {'sources': ['wp-pontus', 'wd-pontus', 'wd-stad']}},
+            {'id': 'qataban', 'name': {'sv': 'Qataban'}, 'from': -349, 'to': 183, 'facts': {'sources': ['wd-qataban']}}]}), encoding='utf-8')
+        (rot / 'data' / 'sources.json').write_text(json.dumps({'sources': [
+            {'id': 'wp-pontus', 'url': 'https://en.wikipedia.org/wiki/Kingdom_of_Pontus'},
+            {'id': 'wd-pontus', 'url': 'https://www.wikidata.org/wiki/Q7380487'},
+            {'id': 'wd-stad', 'url': 'https://www.wikidata.org/wiki/Q170532'},
+            {'id': 'wd-qataban', 'url': 'https://www.wikidata.org/wiki/Q748595'}]}), encoding='utf-8')
+        idfil = rot / 'omgang.txt'
+        idfil.write_text('# kommentar\npontus\nqataban  # reserv\npontus\n', encoding='utf-8')
+        check(hl.las_rikesid([str(idfil)]) == ['pontus', 'qataban'] and hl.las_rikesid(['qataban,pontus']) == ['qataban', 'pontus'],
+              'las_rikesid: fil eller kommaseparerat, kommentarer och dubbletter bort')
+        riken = hl.rike_kallor(['pontus', 'qataban'], rot)
+        check(riken[0]['qid'] == 'Q7380487' and riken[0]['wikipedia'] == ['Kingdom of Pontus'], 'rike_kallor: första wd-källan och Wikipedia-titeln')
+        check(riken[1]['qid'] == 'Q748595' and riken[1]['wikipedia'] == [], 'rike_kallor: rike utan Wikipedia-källa')
+        try:
+            hl.rike_kallor(['finns-inte'], rot)
+            check(False, 'okänt rike ska ge fel')
+        except ValueError:
+            pass
+        poster = hl.huvudstad_poster(riken)
+        check(len(poster) == 2 and poster[0]['filnamn'] == hl.SPARQL_FIL and 'wd%3AQ7380487' in poster[0]['ref']
+              and all(p['typ'] == 'json' for p in poster), 'en SPARQL-fråga och en artikel')
+        sparql = {'results': {'bindings': [
+            {'rike': {'value': 'http://www.wikidata.org/entity/Q7380487'}, 'artikel': {'value': 'https://en.wikipedia.org/wiki/Kingdom_of_Pontus'},
+             'stad': {'value': 'http://www.wikidata.org/entity/Q170532'}, 'rang': {'value': 'http://wikiba.se/ontology#NormalRank'},
+             'start': {'value': '-0290-01-01T00:00:00Z'}, 'slut': {'value': '-0182-01-01T00:00:00Z'},
+             'koord': {'value': 'Point(35.8333 40.65)'}, 'sv': {'value': 'Amasya'}, 'en': {'value': 'Amasya'}},
+            {'rike': {'value': 'http://www.wikidata.org/entity/Q748595'}, 'artikel': {'value': 'https://en.wikipedia.org/wiki/Qataban'},
+             'stad': {'value': 'http://www.wikidata.org/entity/Q1533048'}, 'rang': {'value': 'http://wikiba.se/ontology#NormalRank'},
+             'koord': {'value': 'Point(45.816 15.002)'}, 'en': {'value': 'Timna'}}]}}
+        wikitext = '{{Infobox country\n| capital = [[Amasya|Amaseia]]<ref>x</ref>, [[Sinope]]\n| year_start = 281 BC\n| year_end = 62 AD\n}}\nText.'
+        svar = {poster[0]['ref']: (200, {}, json.dumps(sparql).encode()),
+                poster[1]['ref']: [(429, {'retry-after': '1'}, b''), (200, {}, json.dumps({'parse': {'title': 'Kingdom of Pontus', 'wikitext': {'*': wikitext}}}).encode())],
+                hl.wikipedia_url('Qataban'): (200, {}, b'{"error": {"code": "missingtitle"}}')}
+        h, t, sov = hamtare(svar)
+        mapp = rot / 'inkommande' / 'prov'
+        index = hl.kor(poster, mapp, h, paus=0, sleep=lambda _: None, logg=lambda *_: None)
+        check([f['status'] for f in index['filer']] == ['ok', 'ok'] and sov == [1], 'kor: JSON sparas, 429 väntas ut')
+        nya = hl.artiklar_fran_sparql(mapp, riken)
+        check([p['filnamn'] for p in nya] == ['wikipedia__Qataban'] and riken[1]['wikipedia'] == ['Qataban'], 'Wikidatas artikel läggs till')
+        index = hl.kor(poster + nya, mapp, h, paus=0, sleep=lambda _: None, logg=lambda *_: None)
+        check(index['filer'][-1]['status'] == 'ej hämtad' and 'JSON' in index['filer'][-1]['skal'], 'fel från Wikipedias API sparas inte')
+        hl.skriv_manifest(mapp, riken, idag='2026-12-10')
+        ut = hs.sammanstall(mapp)
+        p0 = ut[0]['wikidata']['huvudstader'][0]
+        check(p0['stad'] == 'Q170532' and p0['from'] == -289 and p0['to'] == -181 and p0['at'] == [[35.833, 40.65]] and p0['rang'] == 'normal',
+              f'sammanstall: år +1 före vår tideräkning, [lon, lat], rang ({p0})')
+        fr = ut[0]['wikipedia'][0]['faktaruta']
+        check(fr == {'capital': '[[Amasya|Amaseia]], [[Sinope]]', 'year_start': '281 BC', 'year_end': '62 AD'}, f'faktarutan utan ref ({fr})')
+        check(ut[1]['wikipedia'] == [{'titel': 'Qataban', 'saknas': True}] and 'inte hämtad' in hs.text(ut), 'ej hämtad artikel syns')
+    # --huvudstader kvar: alla riken utan huvudstad (inte capitalPoint eller areaKind), och SPARQL delad i bitar om SPARQL_BIT
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'empires').mkdir(parents=True)
+        grupper = [{'id': f'r{i}', 'facts': {'sources': [f'wd-r{i}']}} for i in range(hl.SPARQL_BIT + 5)]
+        grupper += [{'id': 'har', 'capitals': [{}]}, {'id': 'punkt', 'capitalPoint': {'capital': {}}}, {'id': 'kultur', 'areaKind': 'culture'}]
+        (rot / 'data' / 'empires' / 'index.json').write_text(json.dumps({'groups': grupper}), encoding='utf-8')
+        (rot / 'data' / 'sources.json').write_text(json.dumps({'sources': [
+            {'id': f'wd-r{i}', 'url': f'https://www.wikidata.org/wiki/Q{100 + i}'} for i in range(hl.SPARQL_BIT + 5)]}), encoding='utf-8')
+        ids = hl.las_rikesid(['kvar'], rot)
+        check(ids == [f'r{i}' for i in range(hl.SPARQL_BIT + 5)], 'kvar: riken med huvudstad, capitalPoint och areaKind hoppas över')
+        riken = hl.rike_kallor(ids, rot)
+        poster = hl.huvudstad_poster(riken)
+        check([p['filnamn'] for p in poster] == [hl.SPARQL_FIL + '-1', hl.SPARQL_FIL + '-2'] and 'wd%3AQ100' in poster[0]['ref']
+              and 'wd%3AQ100 ' not in poster[1]['ref'] and f'wd%3AQ{100 + hl.SPARQL_BIT}' in poster[1]['ref'], 'kvar: två SPARQL-frågor')
+        mapp = rot / 'ink'
+        mapp.mkdir()
+        bind = lambda q, stad: {'rike': {'value': f'http://www.wikidata.org/entity/{q}'}, 'stad': {'value': f'http://www.wikidata.org/entity/{stad}'},
+                                'rang': {'value': 'http://wikiba.se/ontology#NormalRank'}, 'koord': {'value': 'Point(10 20)'}, 'en': {'value': stad},
+                                'artikel': {'value': f'https://en.wikipedia.org/wiki/{q}'}}
+        (mapp / (hl.SPARQL_FIL + '-1.json')).write_text(json.dumps({'results': {'bindings': [bind('Q100', 'Q1')]}}), encoding='utf-8')
+        (mapp / (hl.SPARQL_FIL + '-2.json')).write_text(json.dumps({'results': {'bindings': [bind(f'Q{100 + hl.SPARQL_BIT}', 'Q2')]}}), encoding='utf-8')
+        nya = hl.artiklar_fran_sparql(mapp, riken)
+        check(sorted(p['filnamn'] for p in nya) == sorted([hl.wikipedia_filnamn('Q100'), hl.wikipedia_filnamn(f'Q{100 + hl.SPARQL_BIT}')]),
+              'kvar: artiklar ur båda SPARQL-svaren')
+        hl.skriv_manifest(mapp, riken, idag='2026-12-10')
+        ut = {r['id']: r for r in hs.sammanstall(mapp)}
+        check(ut['r0']['wikidata']['huvudstader'][0]['stad'] == 'Q1' and ut[f'r{hl.SPARQL_BIT}']['wikidata']['huvudstader'][0]['stad'] == 'Q2',
+              'sammanstall: läser alla SPARQL-svaren (sparqlFiler)')
+    # #3303: riken utan wd-källa får kandidater via Wikipedias API (titlar och engelska namn), sedan P36 för kandidaterna
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'empires').mkdir(parents=True)
+        (rot / 'data' / 'empires' / 'index.json').write_text(json.dumps({'groups': [
+            {'id': 'persien', 'name': {'sv': 'Persiska riket', 'en': 'Achaemenid Empire'}, 'from': -549, 'to': -326,
+             'facts': {'sources': ['wp-ach', 'wp-flagga']}, 'polities': [{'id': 'p1', 'name': {'en': 'Persian Empire'}}]},
+            {'id': 'danmark', 'modernState': True, 'name': {'sv': 'Danmark', 'en': 'Denmark'}, 'from': 1945, 'to': 2024,
+             'polities': [{'id': 'danmark', 'name': {'en': 'Denmark'}}]},
+            {'id': 'pontus', 'name': {'sv': 'Pontus'}, 'facts': {'sources': ['wd-pontus']}}]}), encoding='utf-8')
+        (rot / 'data' / 'sources.json').write_text(json.dumps({'sources': [
+            {'id': 'wp-ach', 'url': 'https://en.wikipedia.org/wiki/Achaemenid_Empire'},
+            {'id': 'wp-flagga', 'url': 'https://en.wikipedia.org/wiki/Flag_of_Iran'},
+            {'id': 'wd-pontus', 'url': 'https://www.wikidata.org/wiki/Q7380487'}]}), encoding='utf-8')
+        riken = hl.rike_kallor(hl.las_rikesid(['kvar'], rot), rot)
+        check([r['id'] for r in riken] == ['persien', 'danmark', 'pontus'], 'kvar: moderna stater räknas med')
+        check(riken[0]['namnEn'] == ['Achaemenid Empire', 'Persian Empire'] and riken[1]['namnEn'] == ['Denmark'], 'rike_kallor: engelska namn')
+        check(hl.id_titlar(riken) == ['Achaemenid Empire', 'Flag of Iran', 'Persian Empire', 'Denmark'],
+              f'id_titlar: källor först, sedan namn, utan dubbletter och bara riken utan id ({hl.id_titlar(riken)})')
+        poster = hl.id_poster(riken)
+        check(len(poster) == 1 and poster[0]['filnamn'] == hl.ID_FIL + '-1' and 'Flag%20of%20Iran%7C' in poster[0]['ref']
+              and 'wikibase_item' in poster[0]['ref'], 'id_poster: en fråga för alla titlar')
+        mapp = rot / 'ink'
+        mapp.mkdir()
+        (mapp / (hl.ID_FIL + '-1.json')).write_text(json.dumps({'query': {
+            'redirects': [{'from': 'Persian Empire', 'to': 'Achaemenid Empire'}],
+            'pages': {'1': {'title': 'Achaemenid Empire', 'pageprops': {'wikibase_item': 'Q389688'}},
+                      '2': {'title': 'Flag of Iran', 'pageprops': {'wikibase_item': 'Q49202'}},
+                      '3': {'title': 'Denmark', 'pageprops': {'wikibase_item': 'Q35'}}}}}), encoding='utf-8')
+        nya = hl.kandidater_fran_id(mapp, riken)
+        check([(k['qid'], k['kalla']) for k in riken[0]['kandidater']] == [('Q389688', 'källa'), ('Q49202', 'källa')],
+              f'kandidater: en per qid, omdirigeringen ger ingen dubblett ({riken[0]["kandidater"]})')
+        check(riken[1]['kandidater'] == [{'titel': 'Denmark', 'artikel': 'Denmark', 'qid': 'Q35', 'kalla': 'namn'}]
+              and riken[1]['wikipedia'] == ['Denmark'] and riken[2]['kandidater'] == [], 'kandidater: namnets artikel läggs till')
+        check([p['filnamn'] for p in nya] == [hl.wikipedia_filnamn('Denmark'), hl.KANDIDAT_FIL + '-1'] and 'wd%3AQ35' in nya[1]['ref'],
+              f'kandidater_fran_id: nya artiklar och en kandidatfråga ({[p["filnamn"] for p in nya]})')
+        sp = hl.huvudstad_poster(riken)[0]
+        check(all(f'wd%3A{q}' in sp['ref'] for q in ('Q389688', 'Q49202', 'Q35', 'Q7380487')), 'SPARQL: kandidaternas id och rikets eget')
+        (mapp / (hl.SPARQL_FIL + '.json')).write_text(json.dumps({'results': {'bindings': [
+            {'rike': {'value': 'http://www.wikidata.org/entity/Q35'}, 'stad': {'value': 'http://www.wikidata.org/entity/Q1748'},
+             'rang': {'value': 'http://wikiba.se/ontology#NormalRank'}, 'koord': {'value': 'Point(12.57 55.68)'}, 'en': {'value': 'Copenhagen'}}]}}),
+            encoding='utf-8')
+        (mapp / (hl.KANDIDAT_FIL + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            {'item': {'value': 'http://www.wikidata.org/entity/Q35'}, 'etikett': {'value': 'Denmark'}, 'beskrivning': {'value': 'country'},
+             'typnamn': {'value': 'sovereign state'}},
+            {'item': {'value': 'http://www.wikidata.org/entity/Q35'}, 'typnamn': {'value': 'country'}},
+            {'item': {'value': 'http://www.wikidata.org/entity/Q389688'}, 'etikett': {'value': 'Achaemenid Empire'},
+             'start': {'value': '-0549-01-01T00:00:00Z'}}]}}), encoding='utf-8')
+        hl.skriv_manifest(mapp, riken, idag='2026-12-11')
+        ut = {r['id']: r for r in hs.sammanstall(mapp)}
+        k = ut['danmark']['kandidater'][0]
+        check(k['typer'] == ['sovereign state', 'country'] and k['huvudstader'][0]['stad'] == 'Q1748' and k['beskrivning'] == 'country',
+              f'sammanstall: kandidatens typ, beskrivning och huvudstad ({k})')
+        check(ut['persien']['kandidater'][0]['start'] == -548 and 'kandidater' not in ut['pontus'], 'sammanstall: kandidatens år, inga kandidater med id')
+        t = hs.text(list(ut.values()))
+        check('Kandidat Q35 (namn "Denmark" → Denmark)' in t and 'Kandidat Q49202' in t, 'text: kandidaterna syns')
+    check(hs.wikidata_ar('+0427-01-01T00:00:00Z') == 427 and hs.wikidata_ar('-0001-01-01T00:00:00Z') == 0 and hs.wikidata_ar(None) is None,
+          'wikidata_ar')
+
+
+def lander():
+    """--lander: listan, urvalet (kvar, alla, ISO-koder), andra varvets svar och manifestet."""
+    befintliga = hl.befintliga_landnummer()
+    check(752 in befintliga and 999 not in befintliga, 'lander: Sverige (752) finns redan i data/platser.json')
+    wd = 'http://www.wikidata.org/entity/'
+    with tempfile.TemporaryDirectory() as tmp:
+        mapp = Path(tmp)
+        rad = lambda q, num, iso, sv, art=None, hist=None: {k: {'value': v} for k, v in {
+            'q': wd + q, 'num': num, 'iso': iso, 'sv': sv, 'artikel': art and hl.ENWIKI + art, 'historia': hist and hl.ENWIKI + hist}.items() if v}
+        (mapp / (hl.LANDER_LISTA + '.json')).write_text(json.dumps({'results': {'bindings': [
+            rad('Q34', '752', 'SE', 'Sverige', 'Sweden', 'History_of_Sweden'),
+            rad('Q114', '999', 'KE', 'Kenya', 'Kenya', 'History_of_Kenya'), rad('Q114', '999', 'KE', 'Kenya')]}}), encoding='utf-8')
+        lander = hl.lander_ur_listan(mapp)
+        check([d['iso'] for d in lander] == ['KE', 'SE'] and lander[1]['historia'] == 'History of Sweden', f'lander: listan utan dubbletter: {lander}')
+        check([d['iso'] for d in hl.valj_lander(lander, hl.KVAR, befintliga)] == ['KE'], 'lander: kvar hoppar över länder som finns')
+        check(len(hl.valj_lander(lander, hl.ALLA, befintliga)) == 2 and [d['iso'] for d in hl.valj_lander(lander, 'se', befintliga)] == ['SE'],
+              'lander: alla och ISO-koder')
+        try:
+            hl.valj_lander(lander, 'SE,XX', befintliga)
+            check(False, 'lander: okänd ISO-kod ska stoppa')
+        except ValueError as e:
+            check('XX' in str(e), 'lander: okänd ISO-kod nämns')
+        valda = hl.valj_lander(lander, 'KE', befintliga)
+        poster = hl.lander_andra_varvet(valda)
+        check(sum(1 for p in poster if 'query.wikidata.org' in p['ref']) == 2 and
+              {p['filnamn'] for p in poster if p['id']} == {hl.wikipedia_filnamn('Kenya'), hl.wikipedia_filnamn('History of Kenya')},
+              'lander: andra varvet ger detaljer, regioner och två artiklar')
+        b = lambda eg, v, **x: dict({'q': {'value': wd + 'Q114'}, 'egenskap': {'value': eg}, 'varde': {'value': v}},
+                                    **{k: {'value': w} for k, w in x.items()})
+        rang = 'http://wikiba.se/ontology#'
+        fil = 'http://commons.wikimedia.org/wiki/Special:FilePath/'
+        (mapp / (hl.LANDER_DETALJER + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            b('P36', wd + 'Q3870', rang=rang + 'NormalRank', extra='Point(36.8 -1.3)'),
+            b('huvudstad:sv', 'Nairobi', extra=wd + 'Q3870'),
+            b('P41', fil + 'Old%20flag.svg', rang=rang + 'NormalRank', slut='1963-01-01T00:00:00Z'),
+            b('P41', fil + 'Flag%20of%20Kenya.svg', rang=rang + 'NormalRank'),
+            b('P41', fil + 'Fel.svg', rang=rang + 'DeprecatedRank'),
+            b('P41', fil + 'Tredje.svg', rang=rang + 'PreferredRank', slut='1920-01-01T00:00:00Z'),
+            b('P571', '1963-12-12T00:00:00Z', rang=rang + 'NormalRank', extra='11'),
+            b('P150', wd + 'Q1')]}}), encoding='utf-8')
+        (mapp / (hl.LANDER_REGIONER + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            {'land': {'value': wd + 'Q114'}, 'q': {'value': wd + 'Q1'}, 'egenskap': {'value': e}, 'varde': {'value': v}}
+            for e, v in (('namn:sv', 'Kustprovinsen'), ('P300', 'KE-300'), ('P31', wd + 'Q5'), ('P31', wd + 'Q5'),
+                         ('enwiki', hl.ENWIKI + 'Coast_Province'))]}}), encoding='utf-8')
+        s = hl.lander_svar(mapp, valda)['Q114']
+        check(s['huvudstader'][0]['namn'] == {'sv': 'Nairobi'} and s['huvudstader'][0]['koord'] == 'Point(36.8 -1.3)', f'lander: huvudstad {s}')
+        check([f['commons'] for f in s['flaggor']] == ['File:Flag of Kenya.svg', 'File:Tredje.svg'],
+              f'lander: gällande flagga först, sedan bästa rang, utfasad bort, högst två: {s["flaggor"]}')
+        check(s['grundat'] == [{'tid': '1963-12-12T00:00:00Z', 'precision': '11', 'rang': 'NormalRank'}], 'lander: grundat med precision')
+        check(s['regioner'] == [{'qid': 'Q1', 'namn': {'sv': 'Kustprovinsen'}, 'P300': 'KE-300', 'P31': ['Q5'], 'enwiki': 'Coast Province'}],
+              f'lander: regionen {s["regioner"]}')
+        tredje = hl.lander_tredje_varvet(mapp, valda, regioner=True)
+        check([p['ref'] for p in tredje] == ['File:Flag of Kenya.svg', 'File:Tredje.svg', hl.wikipedia_url('Coast Province')],
+              'lander: tredje varvet tar flaggor och regionartiklar')
+        check(len(hl.lander_tredje_varvet(mapp, valda)) == 2, 'lander: utan --regioner inga regionartiklar')
+        index = {'filer': [{'ref': 'File:Flag of Kenya.svg', 'status': 'ok', 'fil': 'Q114__Flag_of_Kenya.png'},
+                           {'ref': hl.wikipedia_url('Kenya'), 'status': 'ok', 'fil': 'x.json'}]}
+        hl.skriv_lander_manifest(mapp, valda, befintliga, index, idag='2026-12-10')
+        m = json.loads((mapp / hl.LANDER_MANIFEST).read_text(encoding='utf-8'))
+        ke = m['lander'][0]
+        check(m['schema'] == 'historia-globen/lander-inkommande@1' and ke['finnsRedan'] is False and ke['wikipediaFil'] and
+              ke['historiaFil'] is None and ke['flaggor'][0]['fil'] == 'Q114__Flag_of_Kenya.png' and ke['flaggor'][1]['fil'] is None,
+              f'lander: manifestet {ke}')
+
+
+def bildsok():
+    """--bildsok: urvalet ur ett tema, vad som behöver sökas, sökningen (inspelade Commons-svar), kandidaterna att hämta och manifestet."""
+    import os
+    import urllib.parse
+    fix = ROOT / 'tests' / 'fixtures' / 'bildkandidater'
+
+    def opener(url):
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+        namn = 'wikidata.json' if q['action'][0] == 'wbgetentities' else ('commons-search.json' if q.get('generator', [''])[0] == 'search' else 'commons-info.json')
+        return json.loads((fix / namn).read_text(encoding='utf-8'))
+
+    def handelse(eid, start, **extra):
+        return {'id': eid, 'start': start, 'end': start, 'review': 'source-checked',
+                'location': {'type': 'Point', 'coordinates': [20.0, 0.0]},
+                'title': {'sv': 'Titel ' + eid}, 'place': {'sv': 'Plats'}, **extra}
+
+    bk = hl.bildkandidater_modul()
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'handelser').mkdir(parents=True)
+        (rot / 'data' / 'utkast' / 'bildkandidater').mkdir(parents=True)
+        (rot / 'images' / 'events').mkdir(parents=True)
+        (rot / 'data' / 'handelser' / 'x.json').write_text(json.dumps({'events': [
+            handelse('a', 100), handelse('b', 200), handelse('c', 300, image={'file': 'images/events/c.webp'}),
+            handelse('d', 400, review='draft'), handelse('e', 500)]}), encoding='utf-8')
+        (rot / 'data' / 'teman.json').write_text(json.dumps({'themes': [
+            {'id': 'tema', 'events': ['a', 'b', 'c', 'd', 'saknas-i-datan']}, {'id': 'tomt', 'events': []}]}), encoding='utf-8')
+        ids = lambda v, **kw: [h['id'] for h in hl.bildsok_handelser(v, rot, **kw)]
+        check(ids('tema') == ['a', 'b'], f'bildsok: temat ger bara händelser utan bild och utan draft: {ids("tema")}')
+        check(ids('tema', limit=1) == ['a'], 'bildsok: --limit')
+        check(ids('a, e') == ['a', 'e'] and ids('alla') == ['a', 'b', 'e'], 'bildsok: id-lista och alla')
+        check(ids('tomt') == [], 'bildsok: ett tema utan händelser ger inget (och inte alla)')
+        try:
+            hl.bildsok_handelser('finns-inte', rot)
+            check(False, 'bildsok: okänt tema ska ge ValueError')
+        except ValueError as e:
+            check('finns-inte' in str(e) and 'tema' in str(e), f'bildsok: felet nämner namnet och temana: {e}')
+
+        # Vad som behöver sökas: allt först; sedan inte det som redan har post, utom när sökningen stoppades eller med om=True
+        h = hl.bildsok_handelser('tema', rot)
+        check([x['id'] for x in hl.bildsok_att_soka(h, rot)] == ['a', 'b'], 'bildsok: först behöver allt sökas')
+        os.environ['HISTORIA_GLOBEN_PROV_UT'] = tmp
+        try:
+            klient = bk.Klient(opener=opener, sleep=lambda s: None, log=lambda m: None)
+            poster = hl.bildsok_sok([h[0]], 'tema', rot, klient=klient, logg=lambda *_: None)
+            skrivna = list((rot / 'data' / 'utkast' / 'bildkandidater').glob('*.json'))
+            check(set(poster) == {'a'} and len(skrivna) == 1 and klient.anrop > 0, f'bildsok: sökningen skriver kandidatfilen i rotens utkast: {skrivna}')
+            check([x['id'] for x in hl.bildsok_att_soka(h, rot)] == ['b'], 'bildsok: redan sökt händelse söks inte om')
+            check([x['id'] for x in hl.bildsok_att_soka(h, rot, om=True)] == ['a', 'b'], 'bildsok: --sok-om söker allt')
+            # en stoppad sökning (ej_hamtad) tas om nästa gång
+            fil = skrivna[0]
+            d = json.loads(fil.read_text(encoding='utf-8'))
+            d['handelser'][0].update({'kandidater': [], 'ej_hamtad': {'felkod': '429', 'datum': '2026-12-11'}})
+            fil.write_text(json.dumps(d), encoding='utf-8')
+            check([x['id'] for x in hl.bildsok_att_soka(h, rot)] == ['a', 'b'], 'bildsok: ej_hamtad söks om')
+            hl.bildsok_sok(h, 'tema', rot, klient=klient, logg=lambda *_: None)
+        finally:
+            os.environ.pop('HISTORIA_GLOBEN_PROV_UT', None)
+
+        # Kandidaterna som hämtas: bara de sökta händelsernas, aldrig avvisade
+        ref = hl.bildkandidater(rot, ids={'a', 'b'}, per_handelse=1)  # en fil hämtas en gång: båda händelserna får samma två kandidater i provet
+        check(ref and {p['id'] for p in ref} == {'a', 'b'} and all(p['ref'] not in ('File:Slag NC.jpg', 'File:Slag GFDL.jpg') for p in ref),
+              f'bildsok: kandidater för de sökta, inga avvisade: {[(p["ref"], p["id"]) for p in ref]}')
+        check({p['id'] for p in hl.bildkandidater(rot, ids={'b'}, per_handelse=1)} == {'b'} and hl.bildkandidater(rot, ids=set()) == [],
+              'bildsok: ids begränsar urvalet')
+        check({p['id'] for p in hl.bildkandidater(rot, per_handelse=1)} == {'a', 'b'}, 'bildsok: utan ids som förut')
+
+        # Manifestet: kandidaternas licens följer med, och vilken fil som hämtades
+        mapp = rot / 'inkommande' / 'prov'
+        mapp.mkdir(parents=True)
+        index = {'filer': [{'ref': ref[0]['ref'], 'id': ref[0]['id'], 'status': 'ok', 'fil': 'a__Slag.jpg'}]}
+        m = hl.skriv_bildsok_manifest(mapp, 'tema', h, index, rot=rot, idag='2026-12-11')
+        lagrad = json.loads((mapp / hl.BILDSOK_MANIFEST).read_text(encoding='utf-8'))
+        check(lagrad == m and m['schema'] == 'historia-globen/bildsok-inkommande@1' and m['urval'] == 'tema', 'bildsok: manifestet skrivs')
+        kand = {c['fil']: c for p in m['handelser'] for c in p['kandidater']}
+        check(kand[ref[0]['ref']]['hamtad_fil'] == 'a__Slag.jpg' and kand[ref[0]['ref']]['licensstatus'] and 'filsida' in kand[ref[0]['ref']],
+              f'bildsok: hämtad fil, licensklass och filsida i manifestet: {kand[ref[0]["ref"]]}')
+        check(any(c['hamtad_fil'] is None for c in kand.values()), 'bildsok: kandidater som inte hämtades har hamtad_fil null')
+
+
+def huvudstader_sedan():
+    """--huvudstader-sedan (#3359): urvalet kvar, SPARQL-frågan, städernas hela artiklar, manifestet och sammanställningen."""
+    hs = ladda('huvudstader_lokalt', 'huvudstader_lokalt.py')
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'empires').mkdir(parents=True)
+        (rot / 'data' / 'empires' / 'index.json').write_text(json.dumps({'groups': [
+            {'id': 'honduras', 'name': {'sv': 'Honduras', 'en': 'Honduras'}, 'modernState': True, 'from': 1840, 'to': 2024,
+             'facts': {'sources': ['wp-honduras']}},
+            {'id': 'nepal', 'name': {'sv': 'Nepal', 'en': 'Nepal'}, 'modernState': True, 'from': 1775, 'to': 2024,
+             'facts': {'sources': ['wd-nepal']}},
+            {'id': 'klar', 'modernState': True, 'capitals': [{}]},
+            {'id': 'rike', 'name': {'sv': 'Rike'}, 'facts': {'sources': []}}]}), encoding='utf-8')
+        (rot / 'data' / 'sources.json').write_text(json.dumps({'sources': [
+            {'id': 'wp-honduras', 'url': 'https://en.wikipedia.org/wiki/Honduras'},
+            {'id': 'wd-nepal', 'url': 'https://www.wikidata.org/wiki/Q837'}]}), encoding='utf-8')
+        check(hl.las_sedan_id(['kvar'], rot) == ['honduras', 'nepal'], 'sedan kvar: bara moderna stater utan huvudstad')
+        check(hl.las_sedan_id(['rike,nepal'], rot) == ['rike', 'nepal'], 'sedan: id kan anges direkt')
+        riken = hl.rike_kallor(['honduras', 'nepal'], rot)
+        ip = hl.id_poster(riken)
+        check(len(ip) == 1 and 'Honduras' in urllib.parse.unquote(ip[0]['ref']), 'sedan: staten utan wd-källa slås upp först')
+        with tempfile.TemporaryDirectory() as m:
+            mapp = Path(m)
+            (mapp / (hl.ID_FIL + '-1.json')).write_text(json.dumps({'query': {'pages': {
+                '1': {'title': 'Honduras', 'pageprops': {'wikibase_item': 'Q783'}}}}}), encoding='utf-8')
+            hl.kandidater_fran_id(mapp, riken)
+            check(hl.sedan_qids(riken) == ['Q783', 'Q837'], f'sedan: kandidatens och statens id: {hl.sedan_qids(riken)}')
+            poster = hl.sedan_poster(riken)
+            q = urllib.parse.unquote(poster[0]['ref'])
+            check(poster[0]['filnamn'] == hl.SEDAN_FIL + '-1' and 'wd:Q783 wd:Q837' in q and 'P1376' in q and 'P1365' in q
+                  and 'pq:P580' in q and 'p:P36' in q, 'sedan: en fråga med P36, P1376, föregångare och år')
+            grenar = q.split(' UNION ')
+            check(len(grenar) == 4 and all('wikibase:rank' in g and 'pq:P580' in g for g in grenar)
+                  and 'wikibase:rank' not in grenar[-1].split('BIND', 1)[1], 'sedan: rang och år inne i varje gren (annars tidsgräns hos Wikidata)')
+            check([p['filnamn'] for p in poster[1:]] == [hl.wikipedia_filnamn('Honduras')], 'sedan: statens artikel (inledningen)')
+            e = 'http://www.wikidata.org/entity/'
+            b = lambda stad, via, artikel, start=None, slut=None, fore=None: {k: {'value': v} for k, v in {
+                'land': e + 'Q783', 'via': via, 'stad': e + stad, 'rang': 'http://wikiba.se/ontology#NormalRank', 'start': start,
+                'slut': slut, 'fore': fore and e + fore, 'koord': 'Point(-87.2 14.1)', 'artikel': artikel, 'en': stad}.items() if v}
+            (mapp / (hl.SEDAN_FIL + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+                b('Q3238', 'P36', 'https://en.wikipedia.org/wiki/Tegucigalpa'),
+                b('Q3238', 'P1376', 'https://en.wikipedia.org/wiki/Tegucigalpa', start='+1880-01-01T00:00:00Z'),
+                b('Q12', 'P1376', 'https://en.wikipedia.org/wiki/Comayagua', slut='+1880-01-01T00:00:00Z'),
+                b('Q13', 'fore-P36', None, fore='Q9')]}}), encoding='utf-8')
+            nya = hl.sedan_stadsartiklar(mapp, riken)
+            check([p['filnamn'] for p in nya] == [hl.hel_artikel_filnamn('Tegucigalpa'), hl.hel_artikel_filnamn('Comayagua')]
+                  and 'section' not in nya[0]['ref'], f'sedan: hela artikeln en gång per stad: {[p["filnamn"] for p in nya]}')
+            (mapp / (hl.hel_artikel_filnamn('Tegucigalpa') + '.json')).write_text(json.dumps({'parse': {'wikitext': {'*':
+                'Intro.\n== History ==\nIn 1880 the capital was moved from [[Comayagua]] to Tegucigalpa.<ref>x</ref> It grew.'}}}), encoding='utf-8')
+            hl.skriv_sedan_manifest(mapp, riken, idag='2026-12-11')
+            man = json.loads((mapp / hl.SEDAN_MANIFEST).read_text(encoding='utf-8'))
+            check(man['sparqlFiler'] == [hl.SEDAN_FIL + '-1.json'] and len(man['stader']) == 2, 'sedan: manifestet')
+            ut = hs.sammanstall_sedan(mapp)
+            st = ut[0]['lander'][0]['stader']
+            check([(x['stad'], x['via'], x['from'], x['to']) for x in st] == [('Q3238', 'P36', None, None), ('Q3238', 'P1376', 1880, None),
+                                                                         ('Q12', 'P1376', None, 1880), ('Q13', 'fore-P36', None, None)]
+                  and st[3]['fore'] == 'Q9' and st[0]['at'] == [[-87.2, 14.1]], f'sedan: städerna med väg och år: {st}')
+            check(st[1]['stadsartikel']['meningar'] == ['In 1880 the capital was moved from Comayagua to Tegucigalpa.']
+                  and st[2]['stadsartikel']['fil'] is None, 'sedan: meningen om huvudstaden ur artikeln, saknad artikel syns')
+            txt = hs.text_sedan(ut)
+            check('» In 1880 the capital' in txt and 'ingen huvudstad i Wikidata' in txt and 'inte hämtad' in txt, 'sedan: texten')
+
+
+def huvudstader_stader():
+    """--huvudstader --stader (#3384): extra titlar, riken utan huvudstad, länkarna i faktarutan, städernas id och läge,
+    manifestet och sammanställningen."""
+    hs = ladda('huvudstader_lokalt', 'huvudstader_lokalt.py')
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'empires').mkdir(parents=True)
+        (rot / 'data' / 'utkast' / 'huvudstader').mkdir(parents=True)
+        (rot / 'data' / 'empires' / 'index.json').write_text(json.dumps({'groups': [
+            {'id': 'rike', 'name': {'sv': 'Rike', 'en': 'Realm'}, 'facts': {'sources': ['wp-rike', 'wd-rike']}},
+            {'id': 'irland', 'name': {'sv': 'Irland', 'en': 'Ireland'}, 'facts': {'sources': []}},
+            {'id': 'israel', 'name': {'sv': 'Israel'}, 'facts': {'sources': []}}]}), encoding='utf-8')
+        (rot / 'data' / 'sources.json').write_text(json.dumps({'sources': [
+            {'id': 'wp-rike', 'url': 'https://en.wikipedia.org/wiki/Realm'},
+            {'id': 'wd-rike', 'url': 'https://www.wikidata.org/wiki/Q1'}]}), encoding='utf-8')
+        (rot / hl.EXTRA_TITLAR).write_text('# kommentar\nirland\tRepublic of Ireland\nirland\tRepublic of Ireland\n', encoding='utf-8')
+        (rot / hl.UTAN_HUVUDSTAD).write_text('israel\tomstridd # kommentar\n', encoding='utf-8')
+        check(hl.kvar_rikesid(rot) == ['rike', 'irland'], f'stader: riken utan huvudstad räknas inte till kvar: {hl.kvar_rikesid(rot)}')
+        riken = hl.rike_kallor(['rike', 'irland'], rot)
+        check(riken[1]['wikipedia'] == ['Republic of Ireland'] and riken[0]['wikipedia'] == ['Realm'],
+              f'stader: extra titel en gång, bara för sitt rike: {riken}')
+        text = ('{{Infobox country\n| capital = [[Ribe]] (800–900)<ref>[[Fel]]</ref><br>[[winchester|Winchester]]\n'
+                '| capital_exile = [[File:X.png]] [[#Exil|exil]]\n| seat = [[Ribe]], [[Jelling_town]]\n| year_start = 800\n}}')
+        check(hl.stadstitlar_ur_faktaruta(text) == ['Ribe', 'Winchester', 'Jelling town'],
+              f'stader: länkarna i capital och seat, utan fil, avsnitt, ref och dubbletter: {hl.stadstitlar_ur_faktaruta(text)}')
+        with tempfile.TemporaryDirectory() as m:
+            mapp = Path(m)
+            (mapp / (hl.wikipedia_filnamn('Realm') + '.json')).write_text(json.dumps({'parse': {'title': 'Realm', 'wikitext': {'*': text}}}),
+                                                                         encoding='utf-8')
+            ip = hl.stader_id_poster(mapp, riken)
+            check(len(ip) == 1 and ip[0]['filnamn'] == hl.STADER_ID_FIL + '-1' and 'pageprops' in ip[0]['ref']
+                  and 'Ribe|Winchester|Jelling town' in urllib.parse.unquote(ip[0]['ref']), 'stader: id-frågan till Wikipedia')
+            check(hl.stader_poster(mapp, riken) == [], 'stader: ingen SPARQL-fråga innan id:na finns')
+            (mapp / (hl.STADER_ID_FIL + '-1.json')).write_text(json.dumps({'query': {
+                'normalized': [{'from': 'Jelling town', 'to': 'Jelling Town'}], 'redirects': [{'from': 'Jelling Town', 'to': 'Jelling'}],
+                'pages': {'1': {'title': 'Ribe', 'pageprops': {'wikibase_item': 'Q322361'}},
+                          '2': {'title': 'Winchester', 'pageprops': {'wikibase_item': 'Q172157'}},
+                          '3': {'title': 'Jelling', 'pageprops': {'wikibase_item': 'Q1012510'}},
+                          '-1': {'title': 'Saknas', 'missing': ''}}}}), encoding='utf-8')
+            check(hl.stader_qids(mapp, riken) == ['Q322361', 'Q172157', 'Q1012510'], 'stader: städernas Wikidata-id')
+            sp = hl.stader_poster(mapp, riken)
+            q = urllib.parse.unquote(sp[0]['ref'])
+            check(len(sp) == 1 and sp[0]['filnamn'] == hl.STADER_FIL + '-1' and 'wd:Q322361 wd:Q172157 wd:Q1012510' in q
+                  and 'P625' in q and '?fr' in q, 'stader: en SPARQL-fråga med läge och namn')
+            e = 'http://www.wikidata.org/entity/'
+            (mapp / (hl.STADER_FIL + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+                {'stad': {'value': e + 'Q322361'}, 'koord': {'value': 'Point(8.76 55.33)'}, 'sv': {'value': 'Ribe'},
+                 'en': {'value': 'Ribe'}, 'artikel': {'value': 'https://en.wikipedia.org/wiki/Ribe'}},
+                {'stad': {'value': e + 'Q1012510'}, 'en': {'value': 'Jelling'}}]}}), encoding='utf-8')
+            hl.skriv_manifest(mapp, riken, idag='2026-12-11', stader=True)
+            man = json.loads((mapp / hl.MANIFEST).read_text(encoding='utf-8'))
+            check(man['staderIdFiler'] == [hl.STADER_ID_FIL + '-1.json'] and man['staderFiler'] == [hl.STADER_FIL + '-1.json'],
+                  f'stader: manifestet listar filerna: {man}')
+            hl.skriv_manifest(mapp, riken, idag='2026-12-11')
+            check('staderFiler' not in json.loads((mapp / hl.MANIFEST).read_text(encoding='utf-8')), 'stader: utan --stader som förut')
+            hl.skriv_manifest(mapp, riken, idag='2026-12-11', stader=True)
+            ut = hs.sammanstall(mapp)
+            st = ut[0]['wikipedia'][0]['stader']
+            check([(s['falt'], s['lank'], s['qid']) for s in st] == [('capital', 'Ribe', 'Q322361'), ('capital', 'Winchester', 'Q172157'),
+                                                                     ('seat', 'Ribe', 'Q322361'), ('seat', 'Jelling town', 'Q1012510')]
+                  and st[0]['at'] == [[8.76, 55.33]] and st[1]['at'] == [] and st[3]['name'] == {'en': 'Jelling'},
+                  f'stader: varje länk med fält, id och läge: {st}')
+            txt = hs.text(ut)
+            check('Länk capital [[Ribe]] → Q322361 at [[8.76, 55.33]] | sv: Ribe, en: Ribe' in txt and 'Länk seat [[Jelling town]] → Q1012510' in txt
+                  and 'inte hämtad' in txt, f'stader: texten: {txt}')
+        # #3433: städer utan länk i extra-stader.txt och hela artiklar med --hela
+        (rot / hl.EXTRA_STADER).write_text('rike\tGuzang\nrike\tGuzang\n', encoding='utf-8')
+        riken = hl.rike_kallor(['rike', 'irland'], rot)
+        check(riken[0]['extraStader'] == ['Guzang'] and riken[1]['extraStader'] == [], f'hela: extra stad en gång: {riken}')
+        with tempfile.TemporaryDirectory() as m:
+            mapp = Path(m)
+            check(hl.stadstitlar(mapp, riken) == ['Guzang'], 'hela: extra staden slås upp som faktarutornas städer')
+            hp = hl.hela_poster(riken)
+            check([p['filnamn'] for p in hp] == [hl.hel_artikel_filnamn(t) for t in ('Realm', 'Guzang', 'Republic of Ireland')]
+                  and all('section=' not in p['ref'] for p in hp), f'hela: hela artikeln för källorna och staden: {hp}')
+            hl.skriv_manifest(mapp, riken, idag='2026-12-11', stader=True, hela=True)
+            man = json.loads((mapp / hl.MANIFEST).read_text(encoding='utf-8'))
+            check(man['riken'][0]['helaFiler'] == [hl.hel_artikel_filnamn('Realm') + '.json', hl.hel_artikel_filnamn('Guzang') + '.json'],
+                  f'hela: manifestet listar hela artiklarna: {man["riken"][0]}')
+
+
+def jordens_historia():
+    """--jordens-historia: PBDB-adresserna, temat med artiklarna och manifestet med licensen ur varje svar."""
+    poster = hl.pbdb_poster()
+    check(len(poster) == 1 + 2 * len(hl.PBDB_GRUPPER) and all(p['ref'].startswith(hl.PBDB) and 'datainfo' in p['ref'] for p in poster),
+          'jord: tidsskalan och två filer per grupp, alla med licensen (datainfo)')
+    check(len({p['filnamn'] for p in poster}) == len(poster), 'jord: unika filnamn')
+    t = hl.jord_teman()
+    check(t[0]['issue'] == 3206 and t[0]['titlar'] == list(hl.JORD_TITLAR) and not t[0]['qids'], 'jord: händelserna som tema')
+    with tempfile.TemporaryDirectory() as tmp:
+        mapp = Path(tmp)
+        (mapp / 'pbdb-tidsskala.json').write_text(json.dumps({'data_license': 'Creative Commons CC0', 'license_url': 'u',
+                                                              'records': [{}, {}]}), encoding='utf-8')
+        hl.skriv_jord_manifest(mapp, {'filer': [{'ref': poster[0]['ref'], 'status': 'ok', 'fil': 'pbdb-tidsskala.json'}]}, idag='2026-12-10')
+        m = json.loads((mapp / hl.JORD_MANIFEST).read_text(encoding='utf-8'))
+        check(m['pbdb'][0]['licens'] == 'Creative Commons CC0' and m['pbdb'][0]['poster'] == 2 and m['pbdb'][1]['fil'] is None,
+              f'jord: manifestet anger licens och antal: {m["pbdb"][:2]}')
+
+
+if __name__ == '__main__':
+    main()

@@ -2,7 +2,8 @@
 // som syns (beslut 2), ritar lagerbilden (beslut 1) och uppdaterar listan, teckenförklaringarna och årtalet.
 // Sist får uppspelningen (playback.js) se om något ska pausa. Här finns också namnens storlek efter zoom
 // (#154, #271, #301, #358) och rikets berättelse för Samtidigt-kortet (#171).
-import { loadEventDetails, formatWindowYear, formatEventTime, formatYear, pluralUi, roundWindow, roundWindowSpan, groupDigits, t } from '../model.js';
+import { loadEventDetails, formatWindowYear, formatEventTime, formatYear, pluralUi, roundWindow, roundWindowSpan, groupDigits, t, isVisibleReview, eventTags } from '../model.js';
+import { globalEventsFor } from '../global-events.js';
 import { LANG, ui } from '../i18n.js';
 import { ZOOM_LEVELS, zoomLevel, pxPerImg, zoomView, eventKeepouts } from '../ui/zoomlevels.js';
 import { empireStory } from '../ui/funfact.js';
@@ -115,8 +116,9 @@ export function createRender(app) {
   // annars ritas inget mellan refresh.
   // Regionvyn på globen (#1644): som i Platt vys regionvy ritas bara lagren som räknar i skärmpixlar (platsens linje med omgivningen
   // nedtonad); world-lagren kommer tillbaka när vyn lämnas. Utan den är allt som förut
-  const globeView = () => (app.region?.globeOpen ? { region: true } : null);
-  globe.detail.setLayers((ctx, W, H, drawFaded) => registry.draw(ctx, W, H, state, drawFaded, globeView()));
+  // px (#3027): bildpunkter per skärmpixel i det skarpa utsnittet, så att rikenas kanter inte växer med zoomen; saknas i helbilden
+  const globeView = px => (app.region?.globeOpen ? { region: true, px } : px ? { px } : null);
+  globe.detail.setLayers((ctx, W, H, drawFaded, px) => registry.draw(ctx, W, H, state, drawFaded, globeView(px)));
   // Regionvyns skarpa karta i Platt vy (#1641): bara lagren som räknar i skärmpixlar (`region` i posten), unit = bildpunkter per skärmpixel
   flatMap.setRegionLayers((ctx, W, H, drawFaded, unit) => registry.draw(ctx, W, H, state, drawFaded, { region: true, unit }));
   // Den skarpa kartan vid inzoomning i Platt karta (#2572): alla lager, i skärmens upplösning, unit = bildpunkter per skärmpixel
@@ -186,11 +188,16 @@ export function createRender(app) {
     ff.setAnnouncements(!range);
     ff.update(wholeYear, panel.filters, focus?.eventIds ?? null);
     state.highlight = ff.highlightIds();
+    // Rikets faktaruta är öppen (#3076): huvudstaden visas för det riket som i Fokus (factsGroup, läses av rikeslagret)
+    const factsKey = !panel.detail.hidden && panel.detail.dataset.facts;
+    state.factsGroup = factsKey ? factsKey.split(':')[0] : null;
     const eventsOn = layers.on.events;
+    // Jämför två tider (#3484, bara med ?jamfor=<år>): den andra tiden ritas på den andra bilden först, så att huvudtiden uppdateras sist
+    app.compare?.paint(state, globeView(), { ...zoomView(globe, flatMap), keepouts: [], markers: [] });
     // Alla lager väljer vad som syns (beslut 2), i registrets ordning
     visible = registry.update(state).events;
     timeline.setMarks(registry.marks(state), { curated: !!state.tag });
-    layers.setCoverage(registry.coverage(state)); // raden i Lager om påslagna lager som saknar data i året (#1960)
+    layers.setCoverage(registry.coverage(state), registry.unsupported(state)); // raden i Lager om påslagna lager som saknar data i året (#1960)
     prefetchDetails();
     const rangeLabel = range && rangeText(range.from, range.to);
     // Ett tema (#398) och en plats (#579) är urval av händelser: ett år utan träff förklaras, med nästa händelse
@@ -200,11 +207,14 @@ export function createRender(app) {
       ? ui(emptyText.next, { next: `${formatEventTime(nextThemeEvent)} · ${t(nextThemeEvent.title)}` })
       : ui(emptyText.year);
     // Tillståndsraden i landskortet (#1260): året före landets form eller utan händelser förklaras i kortet, inte bara i listan som är stängd
-    panel.setPlaceState(focus?.type === 'place' ? placeStateLine(focus.place, wholeYear, themeEmpty, data.empireGroups) : '');
+    panel.setPlaceState(focus?.type === 'place' ? placeStateLine(focus.place, wholeYear, focus.themeEvents?.length ? themeEmpty : null, data.empireGroups) : '');
     panel.render(visible, wholeYear, window, eventsOn, range ? { at: ui('range.at', { range: rangeLabel }), bare: rangeLabel, within, range }
       : fine ? { at: ui('time.onDate', { date: timeline.format(year) }), bare: timeline.format(year), within, fine: true }
       // Före 3000 f.Kr. säger en tom lista att det inte finns fynd i vår data där, inte att något saknas (#1958)
       : themeEmpty ? { themeEmpty, within } : { within, prehistory: wholeYear <= PREHISTORY_LAST });
+    // Rutan Hela jorden (#3386): globala händelser har ingen markör och står i en egen ruta när året eller intervallet stämmer
+    app.globalBox?.update(globalEventsFor(data.globalEvents, { year: wholeYear, range, visible: isVisibleReview, focus,
+      filters: panel.filters, tag: state.tag, tags: eventTags, eventsOn }));
     // Etiketten "Områden visas för år N" (#756) när riken eller religioner syns, och hur många markörer gränsen döljer
     app.range?.render(visible.filter(v => v.inside).length, { areasYear: areas.enabled || religions.enabled ? areaYear : null, capped: layer.capped });
     // Samma markörer i Platt vy (#313): de som syns på klotet, de i listan får klustras och etikett
@@ -218,16 +228,25 @@ export function createRender(app) {
       markers: layer.sprites.filter(sp => sp.userData.active).map(({ userData: u }) => ({ lon: u.event._lon, lat: u.event._lat, r: (flatMap.hidden ? (u.px ?? 22) : flatMap.markerPx(u)) / 2 + 2 })) });
     flatMap.obstacles = areas.placedBoxes(); // händelseetiketterna i Platt vy hamnar inte på rikesnamnen
     panel.setCurveYear(wholeYear);
+    panel.setDetailYear(wholeYear); // ett öppet händelsekort märks "Från …" när året flyttats (#3413)
     if (routePop.route && !routes.active.some(a => a.route === routePop.route)) routePop.hide(); // vägen syns inte längre
     const legend = registry.legend(state);
+    // Flödet (#399): hur många människor en prick står för, och i provläget att siffrorna är påhittade. Står med bildlagrens rader
+    const flowNotes = legend.flow ? [{ id: 'flow', title: ui('legend.flowTitle'), text: legend.flow.prov ? ui('legend.flowProv') : '', sources: [],
+      keys: legend.flow.units.map(n => ({ swatch: 'flow', text: ui('legend.flowUnit', { n: groupDigits(n) }) })) }] : [];
+    // Märkningen av en annan grundkarta (#1420) står först och alltid, före bildlagrens egna noter
+    const images = [...(legend.baseNote ? [legend.baseNote] : []), ...(legend.images ?? []), ...flowNotes];
     relLegend.update(legend.items ?? [], { areas: !!legend.areas, war: !!legend.war, fadable: registry.fadable(state).map(e => e.name), keep: !!layers.on.keep,
-      discovery: legend.discovery ?? null, spread: legend.spread ?? null, images: legend.images ?? null });
+      discovery: legend.discovery ?? null, spread: legend.spread ?? null, images: images.length ? images : null,
+      // Lager medan du följer ett tema (#3467): lagren i Lager som är på (inte inställningarna), med Lagers egna namn
+      theme: state.focus?.type === 'theme' ? { layers: registry.entries.filter(e => registry.viewLayers(views?.groups).includes(e.id) && layers.on[e.id]).map(e => e.name) } : null });
     empireLegend.update(legend.empires ?? [], views?.empireLegend ?? {});
     empireLegendButton.hidden = !layers.on.areas || !(legend.empires?.length);
     if (empireLegendButton.hidden && !$('empire-legend').hidden) empireLegend.onClose();
     if (!religions.enabled || state.faded.has('religions')) relLegend.hidePop();
     registry.markers(state);
     drawOverlay();
+    app.flow?.update(); // flödesbilden (#399), bara i provläget; lagerbilden ovan ritas inte om för flödets skull
 
     // Korta krig: "22 jan" stort och året där tideräkningen annars står (#204)
     const [num, era] = range ? rangeParts(range.from, range.to) : timeline.formatParts(year);
@@ -241,8 +260,11 @@ export function createRender(app) {
       : placeMap ? ui('time.followPlaceMap', { name: focus.short, year: formatYear(areaYear) })
       : focus ? pluralUi(fine ? 'time.followDays' : 'time.followYears', fine ? Math.round(window * 365.25) : Math.round(window), { name: focus.short })
       : asym ? ui('time.windowYearsAsym', { where: formatWindowYear(year), ...spanVars })
-      // Tidsfönstret ska vara begripligt också på skärmen, inte bara i den dolda skärmläsartexten (#1307).
-      : pluralUi('time.windowYearsWords', roundWindow(window), { where: formatWindowYear(year), n: groupDigits(roundWindow(window)) });
+      // Raden visar bara perioden (#3558: "även N år före och efter" togs bort för att ge plats åt Dagens citat). Förklaringen av tidsfönstret
+      // finns kvar i title på raden och som dold text för skärmläsare (windowNote nedan, #1191, #1307).
+      : formatWindowYear(year);
+    // "Just nu"-raden (#3466) ersätter underrubriken medan man följer något; utan fokus dold (js/ui/justnu.js)
+    app.justNu?.update({ fine, window, placeMapYear: placeMap ? areaYear : null });
     // Tonade markörer är nära i tid, inte samtida (#1191): förklaringen står i title och som dold text för skärmläsare
     const windowNote = range || focus ? '' : asym ? ui('time.windowNoteAsym', spanVars)
       : pluralUi('time.windowNote', roundWindow(window), { n: groupDigits(roundWindow(window)) });

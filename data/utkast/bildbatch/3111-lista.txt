@@ -1,0 +1,19 @@
+# Indata till python3 tools/bild_hamta.py --lista (#2183). En rad per händelse: referens, tabb, händelse-id.
+# Ta bort # på de rader som är godkända i granskningslistan; byt fil om en annan kandidat valdes.
+File:The company's garden (4609772237).jpg	kompaniets-tradgard-1652
+File:Ethiopian warriors during the Zemene Mesafint.jpg	zemene-mesafint
+# File:Political Rally in Kabala, Sierra Leone (West Africa), April, 1968.jpg	fourah-bay-college-grundas
+# File:John Herschel by Jula Margaret Cameron, Abril 1867.jpg	herschel-kartlagger-sodra-himlen-1834
+# File:Muteesa tree aka Kyambogo historical tree 01.jpg	kasubi-palatset-byggs
+# File:Yeka (Addis Ababa Map).png	addis-abeba-grundas
+# File:George Harrison Park 04.jpg	johannesburg-och-guldrushen-1886
+File:1897 bis 1902 wurde das Ägyptische Museum in Kairo gebaut. 04.jpg	egyptiska-museet-i-kairo-oppnar-1902
+# File:South Africa vs South America rugby test.png	sydafrikanska-unionen-bildas
+# File:Smithsonian Institution Archives - SIA2009-2196.jpg	levande-kvastfening-hittas-1938
+# File:Museum zinjanthropus.jpg	zinjanthropus-hittas-i-olduvai-1959
+# File:Sharpeville massacre.jpg	sharpevillemassakern
+File:Palace of Justice, Church Square, pretoria.JPG	rivoniarattegangen
+# File:Sir Mohinder Dhillon with Head of KBC English Service Billie Odidi at Broadcasting House Nairobi 2016.jpg	derg-avsatter-haile-selassie-1974
+# File:Laetoli.jpg	fotsparen-i-laetoli-hittas
+# File:Friends Relaxing in a Tahrir Square Tent. (6672859589).jpg	egyptiska-revolutionen-2011
+# File:William de Brailes - The Crossing of the Red Sea (Exodus 14 -26-30) - Walters W10611V - Full Page.jpg	merers-dagbok-hittas-2013

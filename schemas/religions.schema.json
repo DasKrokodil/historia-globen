@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historia-globen: religioner (#92, #391) och tro utan stat som kort (#873, #2615)",
+  "description": "data/religions.json. Religionerna som områden (snapshots) byggs med tools/religioner.py; faktarutor, symboler och kort skrivs för hand och behålls. En post utan snapshots är ett tidlöst kort (tro utan stat, beslut docs/beslut/2026-12-03-tro-utan-stat-kort-873.md): det ska ha status, sensitivity och facts med timeframe, sources och review (scripts/validate-site.py kontrollerar det som schemat inte kan uttrycka).",
+  "type": "object",
+  "required": ["schema", "notes", "religions", "polities"],
+  "properties": {
+    "schema": { "type": "string", "pattern": "^historia-globen/religions@3$" },
+    "notes": { "type": "string" },
+    "religions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "color"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "$ref": "#/$defs/text" },
+          "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+          "symbol": { "type": "string", "pattern": "^[\\w-]+$" },
+          "status": { "enum": ["living", "historical", "revived"], "description": "Obligatoriskt för kort utan snapshots. living = levande tro (beskrivs i presens och aldrig som förlorad), historical = historisk tro känd genom källor, revived = återupplivad tro (eget stycke och egen källa, beslut 2026-11-13 punkt 3)." },
+          "sensitivity": { "enum": ["open", "restricted-sources-only"], "description": "Obligatoriskt för kort utan snapshots. restricted-sources-only: bara öppet publicerat, ingen text om hemligt eller heligt material även om det finns i en källa. Visas som raden Källurval på kortet." },
+          "facts": { "$ref": "#/$defs/facts" },
+          "snapshots": { "type": "array", "description": "Områdena över tiden (tools/religioner.py). Saknas eller är tom på ett kort." }
+        }
+      }
+    },
+    "polities": { "type": "array" }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "required": ["sv"],
+      "properties": {
+        "sv": { "type": "string", "pattern": ".+" }, "en": { "type": "string" }, "de": { "type": "string" },
+        "es": { "type": "string" }, "fr": { "type": "string" }
+      }
+    },
+    "sourceIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+    "facts": {
+      "type": "object",
+      "required": ["summary", "sources", "review"],
+      "properties": {
+        "origin": { "type": "string" },
+        "summary": { "$ref": "#/$defs/text" },
+        "milestonesTitle": { "$ref": "#/$defs/text" },
+        "timeframe": {
+          "type": "object",
+          "description": "Raden Tidsram på ett tidlöst kort (#2615): vilken tid kortet gäller, med egen källa. Kortet räknas aldrig som samtidigt (#1311); det som går att datera är vanliga händelser.",
+          "required": ["text", "sources"],
+          "properties": { "text": { "$ref": "#/$defs/text" }, "sources": { "$ref": "#/$defs/sourceIds" } }
+        },
+        "items": {
+          "type": "array",
+          "items": { "type": "object", "required": ["label", "text"], "properties": { "label": { "$ref": "#/$defs/text" }, "text": { "$ref": "#/$defs/text" } } }
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["year", "text", "sources"],
+            "properties": { "year": { "type": "integer" }, "label": { "$ref": "#/$defs/text" }, "text": { "$ref": "#/$defs/text" }, "sources": { "$ref": "#/$defs/sourceIds" } }
+          }
+        },
+        "note": {
+          "type": "object",
+          "required": ["title", "text"],
+          "properties": { "title": { "$ref": "#/$defs/text" }, "text": { "$ref": "#/$defs/text" }, "kind": { "enum": ["disagreement"] } },
+          "description": "Not på kortet, till exempel att uppgifterna bara bygger på texter som skrevs ned i efterhand (krävs då, beslut 2026-12-03 punkt 3)."
+        },
+        "sources": { "$ref": "#/$defs/sourceIds" },
+        "review": { "enum": ["draft", "source-checked", "two-sources"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Indata till python3 tools/bild_hamta.py --lista (#2183). En rad per händelse: referens, tabb, händelse-id.
+# Ta bort # på de rader som är godkända i granskningslistan; byt fil om en annan kandidat valdes.
+File:Dilapidated watchtower, Tughlaqabad Fort, Delhi.jpg	tughlaqabad-fortet-byggs
+File:Phra Nakhon Si Ayutthaya (city) by Don Ramey Logan.jpg	ayutthaya-grundas-1351
+# File:I think I found Hwoarang's Tekken 3 background stage. (16127222644).jpg	joseon-grundas	(lämnad, se docs/bilder-saknas.md)
+File:Water reflection of Kinkaku-ji Temple a sunny day, Kyoto, Japan.jpg	kinkaku-ji-i-kyoto
+File:Timur Review His Troops Before the Battle of Ankara, Zafarnama 1436.jpg	slaget-vid-ankara-1402	passa-in
+File:Arches in Gur-e Amir, Samarkand (Amir Temur maqbarasi, Гур-Эмир).jpg	gur-e-amir-i-samarkand	passa-in
+File:Southern dome of Bibi-Khanym Mosque, Samarkand, Uzbekistan (2025).jpg	bibi-khanym-moskeen-i-samarkand	passa-in
+File:Bursa Green Mosque from a distance in 2003 0829.jpg	grona-moskeen-i-bursa	passa-in
+File:Sunset of the Forbidden City 2006.JPG	forbjudna-staden-1420
+File:Ulugh Beg Observatory 02.jpg	ulugh-begs-observatorium
+File:Vijaya Stambha ( Tower of Victory), Chittorgarh Fort.JPG	vijaya-stambha-i-chittorgarh	passa-in
+File:Paradesi Synagogue, Kochi, Kerala, 2026-09-07.jpg	paradesi-synagogan-i-kochi	passa-in
+File:First edition of Bencao Gangmu; Chinese, 1590 Wellcome L0039328.jpg	bencao-gangmu-trycks-1596	passa-in
+# File:Tainan Taiwan Fort-Zeelandia-01.jpg	fort-zeelandia-byggs	(lämnad: licens-flagga, se docs/bilder-saknas.md)
+# File:Kangxi Dictionary WDL291.jpg	kangxi-ordboken-1716	(lämnad, se docs/bilder-saknas.md)
+# File:This Chart was Compiled on the Siberian Expedition under the Command of Navy Captain Bering from Tobolsk to the Chukotkan Corner WDL2572.png	forsta-kamtjatkaexpeditionen-1725	(lämnad, se docs/bilder-saknas.md)
+File:Gujin Tushu Jicheng - Xiaoxue sample.jpg	gujin-tushu-jicheng-1725	passa-in
+File:Japanese Manuscript MS 32 Wellcome L0027031.jpg	kaitai-shinsho-1774	passa-in
+# File:Map of the Northern Part of the Punjab and of Kashmir, also of the frontiers of Ladak and Little Tibet- compiled from the (IA dr map-of-the-northern-part-of-the-punjab-and-of-kashmir-also-of-the-frontier-13305002).jpg	trigonometriska-kartlaggningen-av-indien-1802	(lämnad, se docs/bilder-saknas.md)
+# File:One of the scores of inner shrines in the Imperial Citadel complex (31801613275).jpg	kejsarstaden-i-hue-byggs	(lämnad, se docs/bilder-saknas.md)

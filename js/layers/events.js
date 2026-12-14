@@ -1,10 +1,11 @@
 // Lagertyp "punkt" (beslut 2): händelser som punkter på globen.
 // Varje lager har samma gränssnitt: update(state) och drawOverlay(ctx, W, H).
 import { THREE, latLonToVec3, R } from '../globe.js';
-import { CAT, formatYear, isLongRunning, isVisibleReview, t, eventTags, OVERVIEW_TAG } from '../model.js';
+import { CAT, formatYear, isLongRunning, isVisibleReview, isPerson, t, eventTags, OVERVIEW_TAG } from '../model.js';
 import { Z } from './registry.js';
 import { ui } from '../i18n.js';
 import { selectEventsForRange, markersToHide, DEFAULT_RANGE_MARKER_LIMIT } from '../date-events.js';
+import { footprintBox, inFootprint } from '../footprint.js';
 
 // Ikonfamiljen (#242): alla markörer är samma mässingsmedalj. Mörk botten, mässingsring och en inre
 // cirkel i kategorins färg; bara symbolen i mitten (img/icons/, egna teckningar) skiljer. Händelser
@@ -58,7 +59,8 @@ export function hasTag(e, tag) {
 /** Hur markören ska se ut: tidsläge (now, past, future), betydelse och osäkerhet. */
 export function markerInfo(e, when = 'now') {
   const unsure = /[~?]/.test(e.edtf ?? '') || e.note?.kind === 'disagreement';
-  return { when, major: !!(e.top || e.major), unsure };
+  // Personer (#3149, beslut 2026-12-10): en oval kamé i stället för den runda medaljen, så att formen och inte bara färgen säger att det är en person
+  return { when, major: !!(e.top || e.major), unsure, person: e.kind === 'person' };
 }
 
 /** Samma betydelse som medaljen, i ord (för aria-label och title). */
@@ -66,6 +68,7 @@ export function describeMarker(info) {
   const parts = [{ now: 'pågår vid året du står på', past: 'har redan hänt', future: 'kommer senare' }[info.when]];
   if (info.major) parts.push('viktig händelse');
   if (info.unsure) parts.push('osäker uppgift');
+  if (info.person) parts.push('person');
   return parts.join(', ');
 }
 
@@ -83,8 +86,10 @@ export function medalSize({ big, activity }, want) {
 }
 
 const medalCache = new Map();
-export function medalTexture(icon, color, { when, major, unsure }, full) {
-  const key = [icon, color, full ? when : '', major, full && unsure, full].join('|');
+/** Kamén (#3149): ovalens bredd som andel av höjden. */
+export const KAME_BREDD = 0.74;
+export function medalTexture(icon, color, { when, major, unsure, person = false }, full) {
+  const key = [icon, color, full ? when : '', major, full && unsure, full, person].join('|');
   if (medalCache.has(key)) return medalCache.get(key);
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const g = c.getContext('2d');
@@ -108,18 +113,21 @@ export function medalTexture(icon, color, { when, major, unsure }, full) {
       g.beginPath(); g.arc(64, 64, AR, a0, a1); g.stroke();
       g.setLineDash([]);
     }
+    // Ring: rund medalj, eller för en person en stående oval kamé (#3149), lika hög men smalare
+    const shape = r => (person ? g.ellipse(64, 64, r * KAME_BREDD, r, 0, 0, Math.PI * 2) : g.arc(64, 64, r, 0, Math.PI * 2));
     g.fillStyle = GROUND;
-    g.beginPath(); g.arc(64, 64, ring, 0, Math.PI * 2); g.fill();
+    g.beginPath(); shape(ring); g.fill();
     g.lineWidth = ringW; g.strokeStyle = BRASS;
-    g.beginPath(); g.arc(64, 64, ring, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); shape(ring); g.stroke();
     g.lineWidth = full ? 2.5 : 3.5; g.strokeStyle = color;
-    g.beginPath(); g.arc(64, 64, inner, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); shape(inner); g.stroke();
     if (!icon) {
       g.fillStyle = color;
       g.beginPath(); g.arc(64, 64, full ? 13 : 17, 0, Math.PI * 2); g.fill();
     } else {
       const gl = glyph(icon);
-      if (gl.ready) g.drawImage(gl.img, 64 - glyphSize / 2, 64 - glyphSize / 2, glyphSize, glyphSize);
+      const gs = person ? glyphSize * KAME_BREDD : glyphSize; // symbolen ryms i den smalare kamén
+      if (gl.ready) g.drawImage(gl.img, 64 - gs / 2, 64 - gs / 2, gs, gs);
     }
     if (major) {
       const d = full ? 44 : 46, r = full ? 11 : 15;
@@ -335,7 +343,11 @@ export function entry({ globe, data }) {
     marks: s => layer.marks({ ...s, theme: themeOf(s) }),
     frame: (now, s) => layer.frame(now, s.selectedId),
     frameAnimating: s => !s.calm && layer.hasSelected(s.selectedId),
-    drawOverlay: (ctx, W, H, view) => layer.drawOverlay(ctx, W, H, view, layer.heat),
+    // Två ritningar (#3461): händelsernas ytor (footprint) under vägarna, resorna och krigsområdena, och skenet på sin vanliga plats
+    passes: [
+      { z: Z.footprints, draw: (ctx, W, H, view) => layer.drawFootprints(ctx, W, H, view) },
+      { z: Z.events, draw: (ctx, W, H, view) => layer.drawOverlay(ctx, W, H, view, layer.heat) },
+    ],
   };
 }
 
@@ -363,6 +375,8 @@ export class EventsLayer {
     // Markörgränsen i intervalläget (#756): en inställning, inte ett fast tal. Infinity stänger av den.
     this.rangeMarkerLimit = DEFAULT_RANGE_MARKER_LIMIT;
     this.capped = null; // { shown, total } när gränsen döljer markörer i intervallet, annars null
+    // Händelser med en yta (#3461, fältet footprint): ramen räknas en gång, och ytans väg i bildpunkter sparas per bildstorlek
+    this.footprints = events.filter(e => e.footprint).map(e => ({ e, box: footprintBox(e.footprint), paths: new Map() }));
     for (const e of events) {
       const [lon, lat] = e.location.coordinates;
       e._lat = lat; e._lon = lon;
@@ -388,7 +402,7 @@ export class EventsLayer {
   marks({ filters, on, tag = null, theme = null }) {
     if (!on.events) return [];
     return this.events
-      .filter(e => isVisibleReview(e.review) && (theme ? theme.has(e.id) : filters.has(e.category) && hasTag(e, tag) && (!e.partOf || e.top)))
+      .filter(e => isVisibleReview(e.review) && (theme ? theme.has(e.id) : !isPerson(e) && filters.has(e.category) && hasTag(e, tag) && (!e.partOf || e.top)))
       .map(e => ({ type: 'event', at: e.start, until: e.end, color: CAT[e.category]?.color ?? '#fff',
         label: `${t(e.title)} · ${e.start === e.end ? formatYear(e.start) : `${formatYear(e.start)}–${formatYear(e.end)}`}` }));
   }
@@ -418,7 +432,8 @@ export class EventsLayer {
       // syns krigets alla händelser. Valda händelser syns alltid.
       const onMap = !e.partOf || e.top || e.partOf === focusId || e.id === selectedId;
       // Ett tema (#398) väljer själv sina händelser: kategorierna, taggen och krigens urval gäller inte
-      const okFilter = theme ? theme.has(e.id) && isVisibleReview(e.review) : onMap && filters.has(e.category) && hasTag(e, tag) && isVisibleReview(e.review);
+      // Personer (#2644) syns bara i ett tema som väljer dem, eller när de är valda eller markerade
+      const okFilter = theme ? theme.has(e.id) && isVisibleReview(e.review) : onMap && !isPerson(e) && filters.has(e.category) && hasTag(e, tag) && isVisibleReview(e.review);
       // Händelserna i Samtidigt-kortet syns alltid, så att kortets bågar har markörer i båda ändar,
       // också när lagret Händelser är avslaget eller kategorin filtrerad bort. De räknas inte i listan.
       const [s0, s1] = span(e);
@@ -491,6 +506,51 @@ export class EventsLayer {
     }
   }
 
+  /** Ytorna (#3461) som ritas just nu: händelsens markör syns och året (eller intervallet) ligger inom händelsen, som för skenet. */
+  shownFootprints() {
+    return this.footprints.filter(({ e }) => { const st = this.state.get(e.id); return st && st.activity > 0 && st.inside; });
+  }
+
+  /**
+   * Händelsens yta (footprint, #3461, beslut 2026-12-12) på lagerbilden: fyllning och tunn kontur i kategorins färg, under markörerna.
+   * Ritas bara när lagerbilden ritas om (refresh), inte varje bildruta; vägen i bildpunkter sparas per bildstorlek. Konturen är
+   * cirka 1,5 skärmpixlar i de skarpa utsnitten (view.unit i Platt karta, view.px på globen) och skalas annars med bilden.
+   */
+  drawFootprints(ctx, W, H, view = null) {
+    const shown = this.shownFootprints();
+    if (!shown.length) return;
+    const k = W / 2048, screen = view?.unit ?? view?.px;
+    const line = screen ? 1.5 * screen : 1.6 * k;
+    ctx.save();
+    ctx.lineJoin = 'round';
+    for (const f of shown) {
+      const key = `${W}x${H}`;
+      let path = f.paths.get(key);
+      if (!path) {
+        if (f.paths.size > 6) f.paths.clear();
+        path = new Path2D();
+        f.e.footprint.coordinates[0].forEach(([lon, lat], i) => {
+          const x = (lon + 180) / 360 * W, y = (90 - lat) / 180 * H;
+          if (i) path.lineTo(x, y); else path.moveTo(x, y);
+        });
+        path.closePath();
+        f.paths.set(key, path);
+      }
+      const col = CAT[f.e.category]?.color ?? '#ffffff', a = this.state.get(f.e.id).opacity;
+      ctx.fillStyle = hexA(col, FOOTPRINT_FILL * a); ctx.fill(path);
+      // Mörk kant under konturen, så att den syns mot både pergamentet och havet
+      ctx.strokeStyle = hexA('#0b1219', 0.55 * a); ctx.lineWidth = line * 2.2; ctx.stroke(path);
+      ctx.strokeStyle = hexA(col, 0.9 * a); ctx.lineWidth = line; ctx.stroke(path);
+    }
+    ctx.restore();
+  }
+
+  /** Händelsen vars yta som ritas just nu ligger under punkten (lon, lat), eller null (#3461). Ytan tar klicket bara när ingen markör gör det. */
+  footprintAt(lon, lat) {
+    if (!Number.isFinite(lon) || !Number.isFinite(lat)) return null;
+    return this.shownFootprints().find(({ e, box }) => inFootprint(e.footprint, lon, lat, box))?.e ?? null;
+  }
+
   /**
    * Varje bildruta: storlek på skärmen och detaljnivå (#242). Markören är minst MIN_PX–MIN_PX + 6 px stor (mer
    * för aktuella händelser), växer med zoomen upp till MAX_PX och ritas som hel medalj från FULL_PX. Vald händelse pulserar.
@@ -510,6 +570,9 @@ export class EventsLayer {
     }
   }
 }
+
+/** Ytans fyllning (#3461): måttlig, så att land, hav och riken syns igenom. */
+export const FOOTPRINT_FILL = 0.3;
 
 function hexA(hex, a) {
   const n = parseInt(hex.slice(1), 16);

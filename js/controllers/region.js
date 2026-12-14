@@ -27,7 +27,6 @@ import { regionEligible, regionSize, freeArea, globeRegionEligible, globeFrame, 
 import { GlobeRegion } from '../ui/globe-region.js';
 import { regionItems, startedBy } from '../region-markers.js';
 import { visibleEvents, flatAction } from '../focus/place.js';
-import { OVERLAY_IDS } from '../surfaces.js';
 import { t, loadOrtnamn, pluralUi, loadedPlaces, formatEventTime } from '../model.js';
 import { ui } from '../i18n.js';
 import { say } from '../ui/status.js';
@@ -42,18 +41,24 @@ const LOW_LANDSCAPE = '(max-height: 480px) and (orientation: landscape)';
 export { MIN_FREE };
 /**
  * Zoomknapparna är inte uppe när platskortet ritas, så deras mått räknas inte ur sidan utan ur dessa mått (uppmätta i Playwright
- * 2026-11-16): 44 × 194 px i mobil och 65 × 178 px på dator; de ligger 12 px under kartans överkant och 16 px från sidans kant (på
+ * 2026-11-16, mobilens bredd rättad 2026-12-12 när Affisch fick plats, #3496): 66 × 194 px i mobil och 65 × 178 px på dator; de ligger 12 px under kartans överkant och 16 px från sidans kant (på
  * dator 12 px till vänster om kortet medan det är öppet, css/style.css .flat-zoom). Regionvyns ruta mäts i stället på en osynlig
  * kopia (chipRect), eftersom raderna i den bryts olika efter språk och bredd. Bara knappens text hänger på måtten: beslutet när
  * vyn öppnas mäter de riktiga elementen.
  */
-const ZOOM = { narrow: { w: 44, h: 194 }, wide: { w: 65, h: 178 } };
+const ZOOM = { narrow: { w: 66, h: 194 }, wide: { w: 65, h: 178 } };
 const GUT = 16, ZOOM_TOP = 12, ZOOM_GAP = 12;
 /**
- * Zoomknapparna i en låg liggande yta (#1952), 4 px från kanten: bred layout i två kolumner på 44 px med Affisch över båda
- * (2 × 44 + 4 px, 3 × 44 + 2 × 4 px), smal layout en kolumn (Affisch cirka 66 px bred, 4 × 44 + 3 × 4 px).
+ * Zoomknapparna i en låg liggande yta (#1952), 4 px från kanten: två kolumner på 44 px med Affisch över båda (2 × 44 + 4 px, 3 × 44 + 2 × 4 px), i både bred
+ * och smal layout. Smal layout hade en kolumn (66 × 188 px) som nådde under Följ-raden efter #3564 (beslut 2026-12-13).
  */
-const ZOOM_LOW = { narrow: { w: 66, h: 188 }, wide: { w: 92, h: 140 } }, ZOOM_TOP_LOW = 4;
+const ZOOM_LOW = { narrow: { w: 92, h: 140 }, wide: { w: 92, h: 140 } }, ZOOM_TOP_LOW = 4;
+/**
+ * Hjälpraderna i rutan (hur man trycker, vad den streckade ringen är) i stående mobil (#3345): öppna första gången platsens karta visas, sedan bakom
+ * ?-knappen. Att de har setts sparas i localStorage (som tipset i legend.js); utan lagring visas de varje gång.
+ */
+const HINT_KEY = 'hg-region-hint';
+const hintSeen = () => { try { return localStorage.getItem(HINT_KEY) === '1'; } catch { return false; } };
 
 export function createRegion(app) {
   const { $, state, data, flatMap, globe, store, surfaces } = app;
@@ -72,8 +77,8 @@ export function createRegion(app) {
   };
   /** Rutan med vilken plats som visas och vägen ut: i Platt vy och på globen var sin, med samma texter. */
   const chips = {
-    flat: { chip: $('flat-region'), title: $('flat-region-name'), note: $('flat-region-note'), context: $('flat-region-context'), tap: $('flat-region-tap'), back: $('flat-region-back'), legend: $('flat-region-legend-text'), next: $('flat-region-next') },
-    globe: { chip: $('globe-region-chip'), title: $('globe-region-name'), note: $('globe-region-note'), context: $('globe-region-context'), tap: $('globe-region-tap'), back: $('globe-region-back'), legend: $('globe-region-legend-text'), next: $('globe-region-next') },
+    flat: { chip: $('flat-region'), title: $('flat-region-name'), note: $('flat-region-note'), context: $('flat-region-context'), tap: $('flat-region-tap'), back: $('flat-region-back'), legend: $('flat-region-legend-text'), next: $('flat-region-next'), help: $('flat-region-help') },
+    globe: { chip: $('globe-region-chip'), title: $('globe-region-name'), note: $('globe-region-note'), context: $('globe-region-context'), tap: $('globe-region-tap'), back: $('globe-region-back'), legend: $('globe-region-legend-text'), next: $('globe-region-next'), help: $('globe-region-help') },
   };
   const chip = chips.flat.chip;
   /** Är vyn öppen för platsen just nu? */
@@ -161,6 +166,7 @@ export function createRegion(app) {
     probe.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     probe.removeAttribute('id');
     probe.hidden = false;
+    probe.classList.toggle('hint-open', !hintSeen()); // rutan som den blir när den öppnas: hjälpraderna först första gången
     probe.setAttribute('aria-hidden', 'true');
     probe.style.visibility = 'hidden';
     probe.style.pointerEvents = 'none';
@@ -404,6 +410,10 @@ export function createRegion(app) {
     c.context.textContent = ui('place.mapContext'); // kort och synlig också där den långa raden är dold (#1956)
     c.tap.textContent = ui('regionView.tap'); // hur man får fakta, synlig där den långa raden är dold (#1978)
     c.legend.textContent = ui('regionView.legend');
+    const hint = !hintSeen(); // hjälpraderna syns första gången, sedan bakom ?-knappen (mobil, css/style.css)
+    c.chip.classList.toggle('hint-open', hint);
+    c.help.setAttribute('aria-expanded', String(hint));
+    try { localStorage.setItem(HINT_KEY, '1'); } catch { /* utan lagring */ }
     $('app').classList.add('region-view'); // före rutans läge: i en låg liggande yta mäts rutan i regionvyns kompakta form (#1952)
     c.chip.hidden = false; // först: rutan tar plats, och ramen räknas utan den
     if (w === 'globe') placeGlobeChip();
@@ -544,6 +554,29 @@ export function createRegion(app) {
   flatMap.onRegionReset = () => { if (place) say(ui('regionView.reset', { place: t(place.name) }), 'plats', { priority: 2, immediate: true }); };
   chips.flat.back.addEventListener('click', leave);
   chips.globe.back.addEventListener('click', leave);
+  // ?-knappen i rutan fäller ut och in hjälpraderna (mobil); kartans ram räknas om av ResizeObserver nedan när rutan ändrar höjd
+  for (const c of Object.values(chips)) {
+    c.help.addEventListener('click', () => c.help.setAttribute('aria-expanded', String(c.chip.classList.toggle('hint-open'))));
+  }
+  /**
+   * Hjälpraderna fälls ihop av sig själva när besökaren har börjat använda kartan (#3562): första Spela (eller Fortsätt, också när den bara går till platsens första händelse) och första trycket på kartan eller en
+   * markör. Då har de gjort sitt, och rutan tar annars plats över kartan medan man spelar. Trycket på ?-knappen och på Stäng platsens karta räknas inte (de ligger i rutan).
+   * Rutan fälls ut igen med ?-knappen. Fäller man ihop dem igen sker ingenting; nästa gång kartan öppnas står de bakom ? (hintSeen).
+   */
+  function collapseHint() {
+    for (const c of Object.values(chips)) {
+      if (!c.chip.classList.contains('hint-open')) continue;
+      c.chip.classList.remove('hint-open');
+      c.help.setAttribute('aria-expanded', 'false');
+    }
+  }
+  // beforeplay kommer också när första Spela i en gles plats inte spelar utan går till platsens första händelse (js/controllers/playback.js, #3563): då skickas ingen userplay
+  app.timeline?.addEventListener('beforeplay', e => { if (e.detail?.byUser) collapseHint(); });
+  app.timeline?.addEventListener('userplay', collapseHint);
+  // Kartan i Platt vy, markörerna på globen och globen själv (trycken på globens karta tas av globens egen canvas, de ritade lagren har inga pekhändelser)
+  for (const root of [$('flat-view'), $('globe-region'), $('globe-canvas')]) {
+    root?.addEventListener('pointerdown', e => { if (isOpen() && !e.target.closest?.('.flat-region')) collapseHint(); });
+  }
   // Platt vy eller Upptäcktsresor öppnas medan globen visar regionvyn: vyn hör till globen och lämnas tyst
   const onToggle = flatMap.onToggle;
   flatMap.onToggle = open => { if (open && where === 'globe') closeGlobe(); onToggle?.(open); };
@@ -564,6 +597,7 @@ export function createRegion(app) {
       }, 200);
     });
     for (const id of ['detail', 'focus-bar']) if ($(id)) ro.observe($(id));
+    for (const c of Object.values(chips)) ro.observe(c.chip); // hjälpraderna fälls ut och in (#3345)
     if (document.querySelector('.masthead')) ro.observe(document.querySelector('.masthead')); // årtalets ruta växer (#1644)
   }
   // ---- genvägen i fokusraden (#2514) -------------------------------------------------------------------------------
@@ -574,8 +608,26 @@ export function createRegion(app) {
   const shortcut = $('focus-region');
   /** Platsen man följer, om den får platsens karta; annars null. */
   const followedEligible = () => { const p = state.focus?.type === 'place' ? state.focus.place : null; return p && eligible(p) ? p : null; };
+  /**
+   * De två utgångarna ska inte se likadana ut (#3345): medan platsens karta är öppen stänger "Stäng platsens karta" kartan (platsen följs kvar) och
+   * utgången i fokusraden säger att man slutar följa platsen. Annars heter den som förut (Tillbaka till hela tiden). data-i18n tas bort medan
+   * texten är egen, så att språkfunktionen inte skriver över den; språkbyte laddar om sidan.
+   */
+  function syncExitLabel() {
+    const exit = $('focus-exit');
+    if (!exit) return;
+    const name = isOpen() && state.focus?.type === 'place' && place ? t(place.name) : null;
+    if (name) {
+      exit.removeAttribute('data-i18n');
+      exit.textContent = ui('focus.exitPlace', { place: name });
+    } else if (!exit.hasAttribute('data-i18n')) {
+      exit.setAttribute('data-i18n', 'focus.exit');
+      exit.textContent = ui('focus.exit');
+    }
+  }
   /** Knappen i fokusraden: text och namn för skärmläsare efter om vyn är öppen, och dold när platsen inte får vyn. */
   function syncShortcut() {
+    syncExitLabel();
     if (!shortcut) return;
     const p = followedEligible();
     shortcut.hidden = !p;
@@ -627,7 +679,7 @@ export function createRegion(app) {
     if (place && marks.active && placeEventsOf(place).map(e => e.id).join() !== marks.content.all.join()) { sync(); decorate(); }
   });
 
-  // Escape lämnar regionvyn, men först det som ligger ovanpå (OVERLAY_IDS och stängregistrets grupper). Lyssnaren ligger på
+  // Escape lämnar regionvyn, men först det som ligger ovanpå (faktarutan och stängregistrets grupper, #3495). Lyssnaren ligger på
   // window i fångstfasen, så den går före dokumentets lyssnare som annars skulle avsluta Fokus och stänga Platt vy i samma tryck
   addEventListener('keydown', e => {
     if (e.key !== 'Escape' || e.defaultPrevented || !isOpen() || (where === 'flat' && flatMap.hidden)) return;
@@ -637,8 +689,9 @@ export function createRegion(app) {
       marks.closeFan();
       return;
     }
-    const open = OVERLAY_IDS.some(id => { const el = $(id); return el && !el.hidden; })
-      || ['dialog', 'popover', 'uppdrag', 'besked', 'meny'].some(g => surfaces.anyOpen(g))
+    const detail = $('detail');
+    const open = (!detail.hidden && detail.getClientRects().length > 0) // inte ett kort som göms i stående mobil (#3345)
+      || ['dialog', 'popover', 'uppdrag', 'besked', 'meny', 'sidopanel'].some(g => surfaces.anyOpen(g))
       || $('app').classList.contains('panel-open') || $('tour-card')?.contains(document.activeElement);
     if (open) return;
     e.preventDefault();

@@ -58,6 +58,11 @@
 <div class="app" id="app">
   <canvas id="globe-canvas" class="globe-canvas" tabindex="0" role="region" aria-roledescription="interaktiv jordglob" data-i18n-aria-roledescription="globe.role" aria-label="Snurrbar jordglob. Dra för att snurra, scrolla eller nyp för att zooma. Med tangentbord: piltangenter snurrar, plus och minus zoomar, Escape går till årskontrollen. Enter följer platsen i mitten av vyn, om den har ett kort. Händelserna finns också i listan Samtidigt i världen." data-i18n-aria-label="globe.label"></canvas>
   <div id="labels" class="labels"></div>
+  <!-- Jämför två tider (#3485): skiljelinjen med mässingsknoppen. Knoppen är en riktig range (js/ui/comparebar.js); linjen följer den -->
+  <div id="compare-divider" class="compare-divider" hidden>
+    <span id="compare-line" class="compare-line" aria-hidden="true"></span>
+    <input id="compare-split" class="compare-split" type="range" min="5" max="95" step="1" value="50" aria-label="Skiljelinje mellan de två tiderna" data-i18n-aria-label="compare.splitLabel">
+  </div>
   <!-- Regionvyn på globen (#1644): markörerna och ortnamnen ovanpå klotet när det har flugit in till en stor plats, och rutan med
        vägen ut; texterna skrivs av js/controllers/region.js -->
   <div id="globe-region" class="globe-region" hidden>
@@ -72,6 +77,7 @@
     <p id="globe-region-next" class="flat-region-next" hidden></p>
     <p class="flat-region-legend"><span class="flat-region-ring" aria-hidden="true"></span><span id="globe-region-legend-text"></span></p>
     <button id="globe-region-back" class="flat-region-back" type="button"></button>
+    <button id="globe-region-help" class="flat-region-help" type="button" aria-expanded="false" aria-label="Så använder du kartan" data-i18n-aria-label="regionView.help">?</button>
   </div>
 
   <!-- Platt vy (#292) ligger direkt efter globen, så att årtalet, korten och panelerna hamnar ovanpå kartan -->
@@ -82,7 +88,7 @@
       <div class="flat-zoom" role="group" aria-label="Zooma kartan" data-i18n-aria-label="flat.zoom">
         <button id="flat-in" class="flat-zbtn" type="button" aria-label="Zooma in" data-i18n-aria-label="flat.in" title="Zooma in" data-i18n-title="flat.in">+</button>
         <button id="flat-out" class="flat-zbtn" type="button" aria-label="Zooma ut" data-i18n-aria-label="flat.out" title="Zooma ut" data-i18n-title="flat.out">−</button>
-        <button id="flat-reset" class="flat-zbtn" type="button" aria-label="Återställ kartan" data-i18n-aria-label="flat.reset" title="Återställ kartan" data-i18n-title="flat.reset"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="flat-reset" class="flat-zbtn" type="button" aria-label="Hela världen" data-i18n-aria-label="flat.world" title="Hela världen" data-i18n-title="flat.world"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><ellipse cx="8" cy="8" rx="2.7" ry="6.3"/><path d="M1.7 8h12.6"/></g></svg></button>
         <button id="flat-poster" class="flat-zbtn flat-poster" type="button"></button>
       </div>
       <!-- Regionvyn (#1641): vilken plats som visas och vägen ut; texterna skrivs av js/controllers/region.js -->
@@ -96,7 +102,10 @@
         <!-- Kartbottnens märkning (#2702): label, källor och licens när en kartbotten ritas; texten skrivs av js/controllers/ground.js -->
         <p id="flat-region-ground" class="flat-region-ground" hidden></p>
         <button id="flat-region-back" class="flat-region-back" type="button"></button>
+        <button id="flat-region-help" class="flat-region-help" type="button" aria-expanded="false" aria-label="Så använder du kartan" data-i18n-aria-label="regionView.help">?</button>
       </div>
+      <!-- Märke på kartytan så länge en kartbotten ritas (#3021): dagens relief kan läsas som en karta från årets tid; texten skrivs av js/controllers/ground.js -->
+      <p id="flat-ground-badge" class="flat-ground-badge" hidden></p>
     </div>
   </div>
 
@@ -124,14 +133,33 @@
     <h1 class="brand">Historia-globen</h1>
     <div class="year-readout">
       <button id="year-jump" class="year-jump" type="button" aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title">
+        <span class="year-side" hidden data-i18n="compare.before">Före</span>
         <span id="year-big" class="year-big">1325</span>
         <span id="year-era" class="year-era"></span>
+        <svg class="year-pen" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M11.2 2.3l2.5 2.5-8 8L2.5 13.5l.7-3.2z M9.8 3.7l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </button>
+      <!-- Jämför två tider (#3485): det andra årtalet ("efter") och sidorna. Dolt tills jämförelsen börjar (js/ui/comparebar.js); öppnar samma Hoppa till år-ruta -->
+      <button id="year-jump-2" class="year-jump year-jump-2" type="button" hidden aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title">
+        <span class="year-side" hidden data-i18n="compare.after">Efter</span>
+        <span id="year-big-2" class="year-big"></span>
+        <span id="year-era-2" class="year-era"></span>
         <svg class="year-pen" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M11.2 2.3l2.5 2.5-8 8L2.5 13.5l.7-3.2z M9.8 3.7l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
       </button>
     </div>
     <p id="year-segment" class="segment-note"></p>
     <!-- Förklaringen av tidsfönstret för skärmläsare (#1191): tonade markörer är nära i tid, inte samtida -->
     <span id="year-window-note" class="sr-only"></span>
+    <!-- "Just nu"-raden (#3466): ersätter underrubriken ovan medan man följer något (js/ui/justnu.js); märkena och knapparna byggs där -->
+    <div id="just-nu" class="just-nu" role="group" aria-labelledby="just-nu-title" hidden>
+      <span id="just-nu-title" class="just-nu-title" data-i18n="justnu.title">Just nu</span>
+      <ul id="just-nu-list" class="just-nu-list" role="list"></ul>
+      <button id="just-nu-reset" class="just-nu-reset" type="button"></button>
+    </div>
+    <!-- Dagens citat i toppen (#3558, del av #566): en liten rad under årtalet utan meny. Byggs i js/ui/citat.js (renderStrip); kortet under Mer finns kvar -->
+    <section id="quote-strip" class="quote-strip" aria-labelledby="quote-strip-title" hidden>
+      <h2 id="quote-strip-title" class="sr-only" data-i18n="quote.title">Dagens citat</h2>
+      <div id="quote-strip-body" class="quote-strip-body"></div>
+    </section>
     <div id="jump-back" class="jump-back" role="status" hidden>
       <span id="jump-back-text"></span><span aria-hidden="true">·</span>
       <button id="jump-back-button" class="link-btn" type="button" data-i18n="jumpBack.back">Tillbaka</button>
@@ -183,34 +211,48 @@
       <div class="action-group" role="group" aria-labelledby="ag-explore">
         <span id="ag-explore" class="action-label" data-i18n="top.explore">Utforska</span>
         <button id="btn-panel" class="chip-btn panel-toggle" type="button" aria-expanded="false" aria-controls="panel" data-i18n="top.panel">Samtidigt <span id="panel-count" class="count">0</span></button>
+        <!-- Teman (#3465, del av #3460): en kortlista med temana (namn, antal händelser och tidsspann); ett val startar temat som i Sök och följ (js/ui/thememenu.js) -->
+        <button id="btn-themes" class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes">Teman</button>
         <!-- Sök och följ (#651): Fokus och Sök (#570) i en ruta. Händelser öppnas, krig, riken, länder, religioner och resor följs. -->
         <button id="btn-focus" class="chip-btn" type="button" aria-expanded="false" aria-controls="focus-menu" data-i18n="top.focus">Sök och följ</button>
         <button id="btn-tour" class="chip-btn" type="button" aria-expanded="false" aria-controls="tour-menu" hidden data-i18n="top.tours">Turer</button>
         <button id="btn-layers" class="chip-btn" type="button" aria-expanded="false" aria-controls="layer-menu" data-i18n="top.layers">Lager</button>
+        <!-- Jämför två tider (#3485, mobil #3550): döljs i låga fönster (liggande telefon, css); js/ui/comparebar.js hämtas vid första trycket -->
+        <button id="btn-compare" class="chip-btn btn-compare" type="button" aria-pressed="false" title="Se två år på samma glob med ett reglage mellan" data-i18n-title="top.compareTitle" data-i18n="top.compare">Jämför</button>
       </div>
       <!-- Mer (#651): Källor, Hjälp och Dela (Språk står i översta raden sedan #1167). I datorn en liten meny bakom knappen Mer, i mobilen en rad
            längst ner i menyn (js/ui/viewmenu.js, ExtraMenu). -->
       <div class="extra-wrap">
         <button id="btn-more" class="chip-btn extra-toggle" type="button" aria-expanded="false" aria-controls="extra-menu" title="Källor, hjälp och dela" data-i18n-title="top.moreTitle"><span class="extra-dots" aria-hidden="true"></span><span data-i18n="top.more">Mer</span></button>
         <div id="extra-menu" class="extra-menu" role="group" aria-label="Mer" data-i18n-aria-label="top.more">
-          <!-- Mer i tre grupper (#1575): Lär dig, För skolan och Hjälp projektet. Stöd och Lämna förslag är egna, lågmälda rader. -->
-          <span class="extra-label" data-i18n="more.learn">Lär dig</span>
-          <!-- Kom igång (#996): introduktionen i tre stilla steg; öppnas aldrig av sig själv (#516) -->
-          <button id="btn-intro" class="chip-btn" type="button" aria-controls="intro"></button>
+          <!-- Mer i grupper (#1575, omgjord i #3500): Hjälp och guide överst, sedan För skolan, Läs mer, Anpassa och Dela och bidra. Börja om står sist, avskild med en linje, så att
+               "Kom igång" (introduktionen, överst) och återställningen inte läses som samma sak. Stöd och Lämna förslag är egna, lågmälda rader. -->
+          <span class="extra-label" data-i18n="more.help">Hjälp och guide</span>
           <button id="btn-help" class="chip-btn" type="button" aria-expanded="false" aria-controls="help" data-i18n="top.help">Hjälp</button>
-          <button id="btn-sources" class="chip-btn" type="button" title="Om källorna: källpolicy och källregister" data-i18n-title="top.sourcesTitle" data-i18n="top.sources">Källor</button>
+          <!-- Kom igång (#996): introduktionen i tre stilla steg; öppnas aldrig av sig själv (#516) -->
+          <button id="btn-intro" class="chip-btn" type="button" aria-expanded="false" aria-controls="intro"></button>
+          <!-- För skolan (#3417): en lärare ska hitta För lärare utan att leta -->
           <span class="extra-label" data-i18n="more.school">För skolan</span>
           <!-- För lärare (#1315): lektioner, utskrift, quiz, jakt och presentationsläge på ett ställe (js/ui/teacher.js). Quiz (#65) och Samtidighetsjakten (#741) har bara den ingången (#1575). -->
           <button id="btn-teacher" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="teacher" title="Lektioner, utskrift, quiz och storskärm" data-i18n-title="top.teacherTitle" data-i18n="top.teacher">För lärare</button>
+          <span class="extra-label" data-i18n="more.learn">Läs mer</span>
+          <button id="btn-sources" class="chip-btn" type="button" aria-expanded="false" aria-controls="sources-dialog" title="Om källorna: källpolicy och källregister" data-i18n-title="top.sourcesTitle" data-i18n="top.sources">Källor</button>
+          <!-- Om projektet (#3414, beslut 6 i #3394): vem som står bakom, licenser och hur urvalet görs; texterna är samma som överst i Om källorna (js/ui/sources.js) -->
+          <button id="btn-about" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="about" data-i18n="about.title">Om projektet</button>
+          <!-- Dagens citat (#2617, del av #566): ett citat per dag ur data/citat.json; urvalet i js/citat-rules.js -->
+          <button id="btn-quote" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="quote" data-i18n="quote.title">Dagens citat</button>
           <span class="extra-label" data-i18n="more.customize">Anpassa</span>
           <!-- Inställningar (#1574): Lugn rörelse och Pausa vid, flyttade från Lager -->
           <button id="btn-settings" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings" data-i18n="top.settings">Inställningar</button>
-          <span class="extra-label" data-i18n="more.project">Hjälp projektet</span>
+          <span class="extra-label" data-i18n="more.project">Dela och bidra</span>
           <!-- Dela (#64): länken till vyn som den ser ut nu, med år, kamera, fokus, lager och kategorier (#501) -->
           <button id="btn-share" class="chip-btn" type="button" title="Kopiera en länk till den här vyn" data-i18n-title="share.title" data-i18n="share.button">Dela</button>
-          <button id="btn-feedback" class="chip-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button>
+          <button id="btn-feedback" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button>
           <!-- Stöd (#1575): flyttat hit från Hjälp; en länk ut ur sidan, öppnas i en ny flik och döljs för elever i lektionsläget -->
           <a id="btn-support" class="chip-btn" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="Stöd Historia-globen på Ko-fi (öppnas i en ny flik)" data-i18n-aria-label="help.kofiLabel"><span data-i18n="more.support">Stöd</span><span aria-hidden="true"> ↗</span></a>
+          <!-- Återställ vyn (#3501, ersätter Börja om från #3415): den enda återställningen, samma funktion som knappen i raden Just nu; läget blir som vid ett första besök, språk, Glob/Platt karta och Inställningar står kvar (js/controllers/restart.js). Egen grupp sist, avskild med en linje (#3500). -->
+          <span class="extra-sep" role="separator" aria-hidden="true"></span>
+          <button id="btn-restart" class="chip-btn" type="button" title="Tillbaka till startåret, startbilden, startförvalet i Lager och alla kategorier, som vid första besöket. Språk, Glob eller Platt karta och Inställningar står kvar." data-i18n-title="restart.title" data-i18n="restart.button">Återställ vyn</button>
         </div>
       </div>
     </div>
@@ -225,10 +267,18 @@
     <ol class="help-steps">
       <li><b data-i18n="help.s1">Dra globen</b> <span data-i18n="help.s1t">Snurra med fingret eller musen. Nyp eller scrolla för att zooma.</span></li>
       <li><b data-i18n="help.s2">Byt år</b> <span data-i18n="help.s2t">Tryck på årtalet eller dra i tidslinjen.</span></li>
-      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök och följ.</span></li>
-      <li><b data-i18n="help.s4">Läs om en plats</b> <span data-i18n="help.s4t">Zooma in: en prickad kontur runt en plats betyder att den har ett kort. Tryck på konturen, eller flytta vyn med piltangenterna så att platsen ligger i mitten och tryck Enter. I kortet öppnar ”Visa på kartan” ”Platsens karta” eller ramar in platsen på Platt karta.</span></li>
-      <li><b data-i18n="help.s5">Två reglage</b> <span data-i18n="help.s5t">Tidslinjen har två reglage, och det som visas följer året. Knapparna ovanför reglaget, Före 3000 f.Kr. och 3000 f.Kr.–i dag, byter reglage. Ett drag stannar vid kanten, men stegknapparna, piltangenterna, uppspelningen och Hoppa till ett år tar dig över gränsen. Home och End går till reglagets ändar.</span></li>
+      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök och följ. Teman, urval av händelser som hör ihop, finns under knappen Teman.</span></li>
     </ol>
+    <!-- Hjälp i två nivåer (#3500): tre korta steg överst, resten hopfällt. Tangentbordsraderna (.help-kbd) syns bara med mus och tangentbord, inte på pekskärm. -->
+    <details id="help-place" class="help-marks">
+      <summary data-i18n="help.s4">Läs om en plats</summary>
+      <p class="help-more"><span data-i18n="help.s4t">Zooma in: en prickad kontur runt en plats betyder att den har ett kort. Tryck på konturen. I kortet öppnar ”Visa på kartan” ”Platsens karta” eller ramar in platsen på Platt karta.</span> <span class="help-kbd" data-i18n="help.s4k">Med tangentbordet: flytta vyn med piltangenterna så att platsen ligger i mitten och tryck Enter.</span></p>
+    </details>
+    <details id="help-timeline" class="help-marks">
+      <summary data-i18n="help.moreTimeline">Mer om tidslinjen</summary>
+      <p class="help-more"><b data-i18n="help.s5">Två reglage</b> <span data-i18n="help.s5t">Tidslinjen har två reglage, och det som visas följer året. Knapparna ovanför reglaget, Före 3000 f.Kr. och 3000 f.Kr.–i dag, byter reglage. Ett drag stannar vid kanten, men stegknapparna, uppspelningen och Hoppa till ett år tar dig över gränsen.</span> <span class="help-kbd" data-i18n="help.s5k">Med tangentbordet tar piltangenterna dig också över gränsen, och Home och End går till reglagets ändar.</span></p>
+          <p class="help-more"><b data-i18n="help.s6">Tonade markörer</b> <span data-i18n="help.s6t">Markörer som är tonade hände en tid före eller efter året, så de är nära i tid men inte samtida. Hur lång tid det rör sig om beror på var på tidslinjen du är: kort i nutid, mycket längre i förhistorien. Samtidigt-listan säger för varje händelse hur många år före eller efter den ligger.</span></p>
+    </details>
     <details id="help-glossary" class="help-marks">
       <summary data-i18n="help.glossary.title">Vad betyder land, stat och rike?</summary>
       <ul>
@@ -244,18 +294,30 @@
         <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><path class="hm-track" d="M2.5 17 A13.5 13.5 0 0 0 29.5 17"/><path d="M2.5 17 A13.5 13.5 0 0 0 29.5 17" fill="none" stroke="#e5675a" stroke-width="2.6"/><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#e5675a" stroke-width="1"/><image href="img/icons/swords.svg" x="10.5" y="10.5" width="11" height="11"/></svg><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><path class="hm-track" d="M2.5 17 A13.5 13.5 0 0 0 29.5 17"/><path d="M2.5 17 A13.5 13.5 0 0 0 9 27.8" fill="none" stroke="#e5675a" stroke-width="2.6"/><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#e5675a" stroke-width="1"/><image href="img/icons/swords.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="help.m2">Bågen under medaljen är en liten tidslinje. Hela bågen: pågår vid året du står på. Vänster del: har redan hänt. Höger del: kommer senare. Bågen syns när du zoomar in.</span></li>
         <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle cx="23.4" cy="8.6" r="3.6" style="fill:var(--gold-dot);stroke:var(--night)" stroke-width="1.6"/><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#e5675a" stroke-width="1"/><image href="img/icons/treaty.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="help.m3">Punkt: viktig händelse.</span></li>
         <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><path class="hm-track" d="M2.5 17 A13.5 13.5 0 0 0 29.5 17"/><path d="M2.5 17 A13.5 13.5 0 0 0 29.5 17" fill="none" stroke="#b892dc" stroke-width="2.6" stroke-dasharray="3 2.2"/><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#b892dc" stroke-width="1"/><image href="img/icons/star.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="help.m4">Streckad båge: osäker uppgift (ungefärligt årtal eller källor som skiljer sig).</span></li>
-        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#e5675a" stroke-width="3" stroke-dasharray="32.4 100" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11" fill="none" stroke="#e3a33f" stroke-width="3" stroke-dasharray="0 34.5 20.9 100" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11" fill="none" stroke="#b892dc" stroke-width="3" stroke-dasharray="0 57.5 9.4 100" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="9.4" fill="#0b1219"/><text x="16" y="19.6" text-anchor="middle" class="hm-num">6</text></svg><span data-i18n="help.m5">Klunga: siffran är antalet händelser, och ringens färger visar kategorierna. Med muspekaren över klungan, eller när du går till den med Tab, ser du vad den innehåller, till exempel ”3 krigshändelser, 2 riken och civilisationer”.</span></li>
+        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#e5675a" stroke-width="3" stroke-dasharray="32.4 100" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11" fill="none" stroke="#e3a33f" stroke-width="3" stroke-dasharray="0 34.5 20.9 100" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11" fill="none" stroke="#b892dc" stroke-width="3" stroke-dasharray="0 57.5 9.4 100" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="9.4" fill="#0b1219"/><text x="16" y="19.6" text-anchor="middle" class="hm-num">6</text></svg><span><span data-i18n="help.m5">Klunga: siffran är antalet händelser, och ringens färger visar kategorierna.</span> <span class="help-kbd" data-i18n="help.m5k">Med muspekaren över klungan, eller när du går till den med Tab, ser du vad den innehåller, till exempel ”3 krigshändelser, 2 riken och civilisationer”.</span></span></li>
         <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#8d63d6" stroke-width="1"/><image href="img/icons/cross.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="help.m6">Religioner (i Lager): symbolen i ett område och bredvid färgen visar religionen, till exempel ett kors för kristendomen. En medalj med symbolen står där religionen uppstod. Den dyker upp det år religionen uppstod och står kvar så länge religionslagret är på. Klicka på den för att läsa om religionen. Peka på en religion i listorna eller i teckenförklaringen för att lyfta fram den på kartan.</span></li>
-        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#b8433a" stroke-width="1"/><image href="img/icons/aquila.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="help.m7">Riken: en medalj mitt i ett rike visar rikets symbol, till exempel örnen för Rom. Peka på den för att se namnet och klicka för att läsa om riket. Zoomar man in står namnet under symbolen.</span></li>
+        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#b8433a" stroke-width="1"/><image href="img/icons/aquila.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="help.m7">Stater och områden: en medalj mitt i en stat eller ett område visar symbolen, till exempel örnen för Rom. Peka på den för att se namnet och klicka för att läsa mer. Zoomar man in står namnet under symbolen.</span></li>
+        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><ellipse class="hm-ring" cx="16" cy="16" rx="7.4" ry="10"/><ellipse cx="16" cy="16" rx="5.6" ry="7.6" fill="none" stroke="#f4aac4" stroke-width="1"/><circle cx="16" cy="16" r="2.6" fill="#f4aac4"/></svg><span data-i18n="help.m8">Personer (temat Personer): en oval medalj, en kamé, står för en person. Den visar livet från födelse till död, och den inre färgen visar kategorin.</span></li>
       </ul>
     </details>
     <details class="help-marks jump-date-result" data-today-history hidden><summary></summary><ol></ol></details>
     <p class="help-teacher" data-i18n="help.teacher">Undervisar du? <button id="help-teacher" class="link-btn" type="button" aria-controls="teacher" data-i18n="help.teacherBtn">Öppna För lärare</button></p>
     <p class="help-feedback" data-i18n="help.feedback">Saknar du något eller har du hittat ett fel? <button id="help-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button></p>
+    <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
+    <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
   </aside>
 
   <!-- Inställningar (#1574): rörelse och vad uppspelningen pausar vid. Flyttat hit från Lager; samma kort som Hjälp (js/ui/help.js).
        LayerMenu läser rutorna härifrån (data-calm och data-pause). -->
+  <!-- Dagens citat (#2617): kortet öppnas från Mer; innehållet ritas i js/ui/citat.js -->
+  <aside id="quote" class="help-card quote-card" role="dialog" aria-modal="false" aria-labelledby="quote-title" hidden>
+    <div class="help-head">
+      <h2 id="quote-title" class="help-title" data-i18n="quote.title">Dagens citat</h2>
+      <button id="quote-close" class="panel-x" type="button" aria-label="Stäng Dagens citat" data-i18n-aria-label="quote.close">×</button>
+    </div>
+    <div id="quote-body" class="quote-body" aria-live="polite"></div>
+  </aside>
+
   <aside id="settings" class="help-card settings-card" role="dialog" aria-modal="false" aria-labelledby="settings-title" hidden>
     <div class="help-head">
       <h2 id="settings-title" class="help-title" data-i18n="top.settings">Inställningar</h2>
@@ -274,6 +336,36 @@
       <label class="layer-row"><input type="checkbox" data-pause="route" checked> <span data-i18n="layers.pRoute">Stopp när man följer en resa</span> <span class="layer-note" data-i18n="layers.pRouteNote">platser med datum i resans data</span></label>
       <label class="layer-row"><input type="checkbox" data-pause="theme" checked> <span data-i18n="layers.pTheme">Händelser när man följer en plats eller ett tema</span> <span class="layer-note" data-i18n="layers.pThemeNote">de viktiga först; finns inga, alla</span></label>
     </div>
+    <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
+    <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
+  </aside>
+
+  <!-- Om projektet (#3414): samma kort som Hjälp (js/ui/help.js). Texterna är de som redan finns i Om källorna (sources.about, sources.urval.*); inga personuppgifter. -->
+  <aside id="about" class="help-card about-card" role="dialog" aria-modal="false" aria-labelledby="about-title" hidden>
+    <div class="help-head">
+      <h2 id="about-title" class="help-title" data-i18n="about.title">Om projektet</h2>
+      <button id="about-close" class="panel-x" type="button" aria-label="Stäng Om projektet" data-i18n-aria-label="about.close">×</button>
+    </div>
+    <p class="teacher-intro" data-i18n="sources.urval.p1">Globen visar ett urval, inte allt som har hänt. Urvalet görs av en person som har skapat sidan som ett hobbyprojekt, utan redaktion.</p>
+    <section class="teacher-section" aria-labelledby="about-license-h">
+      <h3 id="about-license-h" class="teacher-h" data-i18n="sources.topnote.license">Licens och öppen källkod</h3>
+      <p class="teacher-text" data-i18n="sources.about">Ett hobbyprojekt med öppen källkod (GPL-3.0). Data under CC BY 4.0.</p>
+    </section>
+    <section class="teacher-section" aria-labelledby="about-urval-h">
+      <h3 id="about-urval-h" class="teacher-h" data-i18n="sources.urval.title">Om urvalet</h3>
+      <p class="teacher-text" data-i18n="sources.urval.p2">Att något finns med är inget ställningstagande. Sidan tar inte ställning i politiska eller omstridda frågor. Där en gräns eller status är omstridd följer kartan den svenska regeringens officiella hållning, som den står på regeringen.se (Utrikesdepartementet), med en källa för varje fall.</p>
+      <p class="teacher-text" data-i18n="sources.urval.p3">Det som kommer med ska vara belagt i en öppen källa och ha betydelse enligt etablerade referensverk. Helst visar det också ett oväntat samband, fyller ett glapp i tid eller plats eller hör till skolans ämnen.</p>
+      <p class="teacher-text" data-i18n="sources.urval.p4">Vissa delar av världen och vissa tider är fortfarande tunnare än andra. Det jämnas ut efter hand.</p>
+      <p class="teacher-text" data-i18n="sources.urval.p5">Saknar du något eller har du hittat ett fel? Använd Rapportera faktafel i faktarutan eller Lämna förslag i Hjälp. Förslag är välkomna, men det är sidans skapare som bestämmer vad som tas med.</p>
+    </section>
+    <p class="teacher-text about-links">
+      <button id="about-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button> ·
+      <button id="about-sources" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="sources-dialog" data-i18n="sources.title">Om källorna</button> ·
+      <span class="about-support"><a href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="Stöd Historia-globen på Ko-fi (öppnas i en ny flik)" data-i18n-aria-label="help.kofiLabel"><span data-i18n="more.support">Stöd</span><span aria-hidden="true"> ↗</span></a> · </span>
+      <a href="https://github.com/DasKrokodil/historia-globen" target="_blank" rel="noopener noreferrer"><span data-i18n="sources.sourceCode">Källkod</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
+    </p>
+    <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
+    <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
   </aside>
 
   <!-- För lärare (#1315): samma kort som Hjälp (js/ui/help.js, js/ui/teacher.js). Lektionerna fylls i ur turerna. -->
@@ -317,6 +409,24 @@
       <h3 class="teacher-h teacher-h-print" data-i18n="teacher.print">Utskrift</h3>
       <p class="teacher-text" data-i18n="teacher.printText">Starta en lektion ovan och välj Skriv ut elev- och lärarblad i bandet överst. Elevbladet har frågor med plats för svar. Lärarbladet har årskurs, tid, förkunskaper, instruktion, koppling till läroplanen och frågorna. Knappen finns bara för dig som lärare, och den försvinner om du laddar om sidan under lektionen. Vill du ha en länk som ger knappen: välj Kopiera lärarlänk vid lektionen ovan.</p>
     </details>
+    <!-- Visa globen för yngre barn (#3543, beslut 2026-12-13): förskoleklass–åk 3 är en lärarledd nivå, inget elevgränssnitt. Bara samtalsfrågor och begrepp, inga fakta. -->
+    <details class="teacher-more teacher-young">
+      <summary data-i18n="teacher.young.title">Visa globen för yngre barn (förskoleklass–åk 3)</summary>
+      <p class="teacher-text" data-i18n="teacher.young.intro">Globen är inte gjord för att barn i förskoleklass–åk 3 ska använda den själva. Visa den för klassen och låt barnen titta, peka och berätta. Årtalen behöver ni inte läsa högt: prata om förr, nu och för mycket länge sedan.</p>
+      <h3 class="teacher-h teacher-h-print" data-i18n="teacher.young.qh">Samtalsfrågor</h3>
+      <ul class="teacher-text teacher-young-list">
+        <li data-i18n="teacher.young.q1">Snurra globen. Var är vi? Vilka världsdelar och hav kan ni se?</li>
+        <li data-i18n="teacher.young.q2">Dra tidslinjen långt bakåt, till människor som levde för mycket länge sedan. Hur tror ni att de bodde och vad tror ni att de åt? Hur kan vi veta något om det?</li>
+        <li data-i18n="teacher.young.q3">Titta på en händelse från förr och en från nu. Vad är lika och vad är olika?</li>
+        <li data-i18n="teacher.young.q4">Välj ett år och titta på Samtidigt. Vad hände på olika ställen i världen under samma tid?</li>
+      </ul>
+      <h3 class="teacher-h teacher-h-print" data-i18n="teacher.young.th">Begrepp att öva</h3>
+      <p class="teacher-text" data-i18n="teacher.young.terms">Förr, nu och sedan (dåtid, nutid och framtid), för länge sedan, äldre och yngre, samtidigt.</p>
+      <h3 class="teacher-h teacher-h-print" data-i18n="teacher.young.ch">Att tänka på</h3>
+      <p class="teacher-text" data-i18n="teacher.young.care">Yngre barn blandar lätt ihop tider som ligger mycket långt från varandra: visa på tidslinjen hur långt det är mellan två händelser innan ni jämför dem. Några händelser handlar om krig och död, och globen varnar inte för det: välj händelserna själva i förväg.</p>
+    </details>
+    <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
+    <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>
   </aside>
 
   <aside id="intro" class="intro-dialog" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
@@ -465,18 +575,30 @@
   </aside>
 
   <aside id="religion-legend" class="religion-legend" aria-label="Teckenförklaring för religioner" data-i18n-aria-label="legend.religions" hidden></aside>
-  <aside id="empire-legend" class="religion-legend empire-legend" aria-label="Teckenförklaring för riken" data-i18n-aria-label="legend.empires" hidden></aside>
+  <aside id="empire-legend" class="religion-legend empire-legend" aria-label="Teckenförklaring för stater och områden" data-i18n-aria-label="legend.empires" hidden></aside>
   <div id="religion-pop" class="religion-pop" role="dialog" aria-label="Religion i området" data-i18n-aria-label="pop.religion" hidden></div>
   <div id="religion-tip" class="religion-tip" aria-hidden="true" hidden></div>
   <div id="route-pop" class="religion-pop route-pop" role="dialog" aria-label="Väg eller resa" data-i18n-aria-label="pop.route" hidden></div>
-  <div id="empire-pop" class="religion-pop empire-area-pop" role="dialog" aria-label="Välj ett rike" data-i18n-aria-label="empire.areaChoose" hidden></div>
+  <div id="empire-pop" class="religion-pop empire-area-pop" role="dialog" aria-label="Välj en stat eller ett område" data-i18n-aria-label="empire.areaChoose" hidden></div>
+  <div id="cluster-list" class="cluster-list" role="dialog" aria-label="Händelser här" data-i18n-aria-label="cluster.listTitle" hidden></div>
   <div id="empire-area-tip" class="religion-tip empire-area-tip" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
   <div id="focus-menu" class="layer-menu" hidden role="group" aria-label="Sök och följ" data-i18n-aria-label="top.focus"></div>
+  <!-- Teman (#3465): listan över temana i data/teman.json som kort (js/ui/thememenu.js); texten under rubriken är samma som i fliken Teman i Sök och följ -->
+  <div id="theme-menu" class="layer-menu theme-menu" hidden role="group" aria-labelledby="theme-menu-title">
+    <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>
+    <p id="theme-menu-title" class="layer-heading first" data-i18n="top.themes">Teman</p>
+    <p class="layer-note pad" data-i18n="focus.note.themes">Följ ett tema: ett urval av händelser från hela världen som hör ihop. Temat visar alla sina händelser oavsett kategorival; dina kategorier gäller igen när temat avslutas.</p>
+    <!-- Förvarningen (#3467): ett tema som väljs här börjar vid sin första händelse, och raden under årtalet ger vägen tillbaka -->
+    <p class="layer-note pad" data-i18n="theme.jumpNote">Temat börjar vid sin första händelse. Du kan hoppa tillbaka till året du stod på.</p>
+    <ul id="theme-list" class="theme-list"></ul>
+  </div>
   <!-- Guidade turer (#47): listan över turerna i data/turer/index.json (js/ui/tour.js) -->
   <div id="tour-menu" class="layer-menu tour-menu" hidden role="group" aria-labelledby="tour-menu-title">
     <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>
     <p id="tour-menu-title" class="layer-heading"></p>
+    <!-- Tur eller lektion (#3417): samma tur, olika sätt att använda den; texten följer hur lektionsläget fungerar (js/ui/lesson.js) -->
+    <p class="tour-lesson-note" data-i18n="tour.lessonNote">En tur bläddrar du i själv. En lektion är samma tur i klassrummet: menyerna döljs, tiden stannar inom lektionens år och läraren kan skriva ut elev- och lärarblad.</p>
     <ul id="tour-list" class="tour-list"></ul>
   </div>
 
@@ -485,6 +607,19 @@
          (js/layers/index.js och registry.js, #338). Rörelse och pauser ligger i Mer › Inställningar (#1574). -->
     <div class="layer-heading" data-i18n="layers.categories">Kategorier</div>
     <div id="filters" class="filters" role="group" aria-label="Kategorier" data-i18n-aria-label="layers.categories"></div>
+    <!-- Vad betyder symbolerna? (#3416, beslut 8 i #3394): ligger sist i menyn (js/ui/layers.js flyttar den ut ur Anpassa själv). Förklaringarna är samma som i Hjälp, Markörer, klungor och religioner. -->
+    <details id="layer-symbols" class="layer-sect layer-symbols">
+      <summary><span class="layer-sect-title" data-i18n="legend.symbols">Vad betyder symbolerna?</span></summary>
+      <ul class="layer-symbols-list">
+        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#e5675a" stroke-width="1"/><image href="img/icons/swords.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="legend.symbols.medal">Medalj: en händelse. Symbolen och den inre färgen visar kategorin.</span></li>
+        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle cx="23.4" cy="8.6" r="3.6" style="fill:var(--gold-dot);stroke:var(--night)" stroke-width="1.6"/><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#e5675a" stroke-width="1"/><image href="img/icons/treaty.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="legend.symbols.major">Punkt uppe till höger: viktig händelse.</span></li>
+        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><path class="hm-track" d="M2.5 17 A13.5 13.5 0 0 0 29.5 17"/><path d="M2.5 17 A13.5 13.5 0 0 0 9 27.8" fill="none" stroke="#e5675a" stroke-width="2.6"/><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#e5675a" stroke-width="1"/><image href="img/icons/swords.svg" x="10.5" y="10.5" width="11" height="11"/></svg><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><path class="hm-track" d="M2.5 17 A13.5 13.5 0 0 0 29.5 17"/><path d="M2.5 17 A13.5 13.5 0 0 0 29.5 17" fill="none" stroke="#b892dc" stroke-width="2.6" stroke-dasharray="3 2.2"/><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#b892dc" stroke-width="1"/><image href="img/icons/star.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="legend.symbols.arc">Båge under medaljen: en liten tidslinje. Hela bågen: pågår det valda året. Vänster del: har redan hänt. Höger del: kommer senare. Streckad båge: osäker uppgift. Bågen syns när du zoomar in.</span></li>
+        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#e5675a" stroke-width="3" stroke-dasharray="32.4 100" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11" fill="none" stroke="#e3a33f" stroke-width="3" stroke-dasharray="0 34.5 20.9 100" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11" fill="none" stroke="#b892dc" stroke-width="3" stroke-dasharray="0 57.5 9.4 100" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="9.4" fill="#0b1219"/><text x="16" y="19.6" text-anchor="middle" class="hm-num">6</text></svg><span data-i18n="legend.symbols.cluster">Siffra i en cirkel: en klunga. Siffran är antalet händelser, och ringens färger visar kategorierna.</span></li>
+        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#8d63d6" stroke-width="1"/><image href="img/icons/cross.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="legend.symbols.religion">Religioner (i Lager): symbolen i ett område visar religionen, till exempel ett kors för kristendomen.</span></li>
+        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#b8433a" stroke-width="1"/><image href="img/icons/aquila.svg" x="10.5" y="10.5" width="11" height="11"/></svg><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#b8433a" stroke-width="1"/><image href="img/icons/hammer-sickle.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="legend.symbols.state">Stater och områden: en medalj mitt i en stat eller ett område visar symbolen, till exempel örnen för Rom eller hammaren och skäran för Sovjetunionen.</span></li>
+        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><ellipse class="hm-ring" cx="16" cy="16" rx="7.4" ry="10"/><ellipse cx="16" cy="16" rx="5.6" ry="7.6" fill="none" stroke="#f4aac4" stroke-width="1"/><circle cx="16" cy="16" r="2.6" fill="#f4aac4"/></svg><span data-i18n="legend.symbols.person">Personer (temat Personer): en oval medalj, en kamé, står för en person. Den visar livet från födelse till död, och den inre färgen visar kategorin.</span></li>
+      </ul>
+    </details>
   </div>
 
   <aside id="panel" class="panel" aria-label="Samtidigt i världen" data-i18n-aria-label="panel.title">
@@ -492,7 +627,6 @@
       <button id="panel-close" type="button" class="panel-x" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
       <h2 data-i18n="panel.title">Samtidigt i världen</h2>
       <p id="panel-sub" class="panel-sub"></p>
-      <p id="panel-count-note" class="panel-count-note" data-i18n="panel.countNote" hidden>Talet på knappen Samtidigt räknar bara det som pågår just då. Det som ligger nära i tid står i listan men räknas inte.</p>
     </div>
     <!-- Urvalsmarkeringen (#1139): syns bara när vyn Översikt är på; texten och knappen sätts av js/ui/panel.js -->
     <p id="panel-tag-note" class="panel-tag-note" hidden><span id="panel-tag-text"></span> <button id="panel-tag-all" type="button" class="link-btn"></button></p>
@@ -502,6 +636,8 @@
     <div id="panel-filters" class="filters panel-filters" role="group" aria-label="Kategorier i listan och på globen" data-i18n-aria-label="panel.filters" hidden></div>
     <!-- En flik per världsdel (beslut i #1782, alternativ C); fylls av js/ui/panel.js -->
     <div id="panel-tabs" class="panel-tabs" role="tablist" aria-label="Världsdel" data-i18n-aria-label="panel.regionsLabel" hidden></div>
+    <!-- Förklarar flikarnas siffror mot talet på knappen (#2956); står direkt under flikarna, där siffrorna syns (#3498) -->
+    <p id="panel-count-note" class="panel-count-note" data-i18n="panel.countNote" hidden>Flikarnas siffror räknar det som pågår och det som ligger nära i tid. Talet på knappen Samtidigt räknar bara det som pågår.</p>
     <div id="event-list" class="event-list"></div>
   </aside>
 
@@ -513,10 +649,14 @@
     <div class="ff-eyebrow">
       <span><span class="ff-pre"><span data-i18n="ff.title">Visste du?</span> <span class="ff-sep">·</span> </span><span id="ff-kind" class="ff-kind">Fun fact</span><span id="ff-peek-count" class="ff-peek-count count"></span></span>
       <span class="ff-right"><span id="ff-pager" class="ff-pager"></span>
-        <button id="ff-min" class="ff-min" type="button" aria-label="Fäll ihop Visste du?-kortet" data-i18n-aria-label="ff.minLabel" title="Fäll ihop" data-i18n-title="ff.min">–</button></span>
+        <button id="ff-min" class="ff-min" type="button" aria-label="Dölj Visste du?-kortet" data-i18n-aria-label="ff.minLabel" data-i18n="ff.min">Dölj</button></span>
     </div>
     <p id="ff-text" class="ff-text"></p>
     <div id="ff-events" class="ff-events"></div>
+    <!-- Startvyn (#2559): en kort rad så länge vyn Visste du? är vald, med vägen vidare till riken och resten av Lager -->
+    <p id="ff-start" class="ff-start" hidden><span data-i18n="ff.start">Jämför händelser som pågick samtidigt.</span>
+      <button id="ff-start-empires" class="link-btn" type="button" data-i18n="ff.startEmpires">Visa riken</button>
+      <button id="ff-start-layers" class="link-btn" type="button" data-i18n="ff.startLayers" aria-controls="layer-menu">Fler lager</button></p>
     <div class="ff-foot">
       <span id="ff-review" class="review-badge"></span>
       <button id="ff-sources" class="link-btn" type="button" data-i18n="top.sources">Källor</button>
@@ -584,8 +724,9 @@
     <span class="focus-label" data-i18n="focus.label">Följer</span> <span id="focus-title" class="focus-title"></span>
     <span id="focus-state" class="focus-state"></span>
     <button id="focus-action" class="focus-action" type="button" data-i18n="focus.play">&#9654; Spela</button>
-    <button id="focus-prev-event" class="chip-btn focus-event-step" type="button" data-i18n="focus.prevEvent" hidden>Föregående händelse</button>
-    <button id="focus-next-event" class="chip-btn focus-event-step" type="button" data-i18n="focus.nextEvent" hidden>Nästa händelse</button>
+    <!-- Följarket (#3564): på telefon står den korta texten ("‹ Föregående", "Nästa ›"), annars den långa; namnet för skärmläsare är alltid det långa -->
+    <button id="focus-prev-event" class="chip-btn focus-event-step" type="button" aria-label="Föregående händelse" data-i18n-aria-label="focus.prevEvent" hidden><span class="step-long" data-i18n="focus.prevEvent">Föregående händelse</span><span class="step-short" data-i18n="focus.prevShort">‹ Föregående</span></button>
+    <button id="focus-next-event" class="chip-btn focus-event-step" type="button" aria-label="Nästa händelse" data-i18n-aria-label="focus.nextEvent" hidden><span class="step-long" data-i18n="focus.nextEvent">Nästa händelse</span><span class="step-short" data-i18n="focus.nextShort">Nästa ›</span></button>
     <button id="focus-facts" class="chip-btn" type="button" hidden aria-controls="detail" data-i18n="focus.facts">Fakta</button>
     <!-- Genväg till platsens karta och tillbaka (#2514); js/controllers/region.js skriver texten och visar den för en plats som får vyn -->
     <button id="focus-region" class="chip-btn" type="button" hidden></button>
@@ -608,11 +749,14 @@
   </div>
 
   <footer class="timebar">
+    <!-- Pausrutan flyttas in i Följ-raden (följarket, #3564) medan en plats följs på telefon, och tillbaka hit annars (js/main.js, placePauseNote) -->
     <div id="pause-note" class="pause-note" role="status" hidden>
       <span id="pause-text"></span>
       <details id="pause-more" class="pause-more" hidden><summary id="pause-more-title"></summary><span id="pause-more-text"></span></details>
       <span id="pause-next" class="pause-next" hidden></span>
       <span id="pause-countdown" class="pause-countdown" aria-hidden="true" hidden></span>
+      <!-- Platsens och temats stopp väntar alltid på Fortsätt (#3563). Texten står still (ingen nedräkning) och läses därför som en del av pausrutan (role="status") -->
+      <span id="pause-wait" class="pause-wait" hidden data-i18n="play.waitsForContinue">Står still tills du trycker Fortsätt.</span>
       <button id="pause-finish" class="pause-finish" type="button" hidden data-i18n="play.finish">Spela klart &#9654;</button>
       <button id="pause-prev-stop" class="pause-step" type="button" hidden data-i18n="route.prevStop">Föregående stopp</button>
       <button id="pause-next-stop" class="pause-step" type="button" hidden data-i18n="route.nextStop">Nästa stopp</button>
@@ -637,10 +781,21 @@
       <button id="btn-speed" class="step speed" type="button" title="Uppspelningshastighet: 25 år/s">25 år/s</button>
       <span id="next-pause" class="next-pause" hidden></span>
     </div>
+    <!-- Jämför två tider (#3485): raden för den andra tiden ("efter"). Huvudtiden ("före") styrs av tidsreglaget nedan; raden är dold utanför jämförelsen -->
+    <div id="compare-bar" class="compare-bar" role="group" aria-labelledby="compare-bar-title" hidden>
+      <span id="compare-bar-title" class="compare-title" data-i18n="compare.title">Jämför två tider</span>
+      <label class="compare-label" for="compare-track"><span data-i18n="compare.after">Efter</span> <output id="compare-year-out" class="compare-year-out"></output></label>
+      <!-- Mobilen (#3550): masthead har bara plats för huvudårtalet, så den andra tidens Hoppa till år-knapp ligger här (dold på dator, css) -->
+      <button id="compare-jump" class="chip-btn compare-jump" type="button" aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title"><span class="year-side" data-i18n="compare.after">Efter</span> <span id="compare-jump-year" class="compare-jump-year"></span></button>
+      <input id="compare-track" class="compare-track" type="range" min="0" max="1000" step="1" value="0" aria-label="Efter: år" data-i18n-aria-label="compare.trackLabel">
+      <button id="compare-exit" class="chip-btn compare-exit" type="button" data-i18n="compare.exit">Lämna jämförelsen</button>
+    </div>
     <!-- Växlaren mellan tidsreglagen (#1959): "Före 3000 f.Kr." och "3000 f.Kr.–i dag". Knapparna skrivs av js/ui/level-switch.js; raden står före reglaget i tabbordningen och döljs i tur, lektion och Fokus (css) -->
     <div id="scale-switch" class="level-switch scale-switch" role="group" aria-label="Tidsreglage" data-i18n-aria-label="time.switchLabel"></div>
     <div id="track" class="track" role="slider" tabindex="0" aria-label="År" data-i18n-aria-label="play.track" aria-valuemin="-2999" aria-valuemax="2026">
       <div class="track-segments" id="track-segments"></div>
+      <!-- Osynliga träffytor under märkena (#3464): js/timeline.js lägger en yta på minst 24 px under varje temamärke och Visste du?-märke -->
+      <div class="track-zones" id="track-zones" aria-hidden="true"></div>
       <div class="track-dots" id="track-dots"></div>
       <div class="track-chapters" id="track-chapters"></div>
       <div class="track-ff" id="track-ff"></div>
@@ -659,7 +814,7 @@
     </details>
     <p id="timeline-mark-note" class="timeline-mark-note" aria-live="polite" hidden></p>
     <!-- Engångstips (#996): visas vid första besöket, försvinner efter första draget i tidslinjen (js/main.js) -->
-    <p id="year-tip" class="year-tip" hidden><span data-i18n="tip.year">Dra här för att byta år</span><button id="year-tip-close" class="year-tip-close" type="button" aria-label="Stäng tipset" data-i18n-aria-label="tip.yearClose">×</button></p>
+    <p id="year-tip" class="year-tip" hidden><span data-i18n="tip.year">Dra, eller tryck på året för att hoppa</span><button id="year-tip-close" class="year-tip-close" type="button" aria-label="Stäng tipset" data-i18n-aria-label="tip.yearClose">×</button></p>
   </footer>
   <p id="screen-reader-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 

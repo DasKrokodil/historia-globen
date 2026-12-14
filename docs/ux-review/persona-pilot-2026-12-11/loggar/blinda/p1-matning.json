@@ -1,0 +1,383 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 41,
+ "möjliga_döda_klick": 2,
+ "konsolfel": 0,
+ "tid_s": 302,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 48,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 krigshändel\"",
+    "tacks_av": "span.src-group-meta \"15 källor · 13 uppgifter\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 6 riken och c\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 5 riken och c\"",
+    "tacks_av": "div#sources-dialog.sheet \"Om källorna Stäng Läget just nu 4562 upp\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 4 riken och c\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 3 kulturhände\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 3 riken och c\"",
+    "tacks_av": "div#sources-dialog.sheet \"Om källorna Stäng Läget just nu 4562 upp\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 1 krigshändel\"",
+    "tacks_av": "button.src-group \"Kartdata 15 källor · 13 uppgifter 11 käl\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "h2#sources-title \"Om källorna\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "span.src-group-meta \"15 källor · 13 uppgifter\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 krigshändel\"",
+    "tacks_av": "div.src-groups \"Grupper\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Eddington prövar Einsteins teori under e\"",
+    "tacks_av": "input#src-q",
+    "rutor": "425×24"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Osmanska riket: rikets flagga. Öppnar fa\"",
+    "tacks_av": "div#sources-body.sheet-body \"Läget just nu 4562 uppgifter har kontrol\"",
+    "rutor": "27×27"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Portugisiska imperiet: rikets symbol. Öp\"",
+    "tacks_av": "span.src-group-status \"49 källkontrollerade0 två källor\"",
+    "rutor": "27×27"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Sverige: rikets flagga. Öppnar faktaruta\"",
+    "tacks_av": "div#sources-dialog.sheet \"Om källorna Stäng Läget just nu 4562 upp\"",
+    "rutor": "27×27"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Italienska Libyen: rikets flagga. Öppnar\"",
+    "tacks_av": "span.src-group-meta \"1230 källor\"",
+    "rutor": "27×27"
+   },
+   {
+    "knapp": "button.glabel \"Första världskriget, 1914–1918: pågår vi\"",
+    "tacks_av": "span.src-group-meta \"44 källor · 49 uppgifter\"",
+    "rutor": "133×24"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Österrike-Ungern: rikets symbol. Öppnar \"",
+    "tacks_av": "span.src-group-meta \"15 källor · 13 uppgifter\"",
+    "rutor": "27×27"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Simon Kimbangu börjar predika i Belgiska\"",
+    "tacks_av": "select#src-status \"AllaKällkontrolleradTvå källor stämmerEj\"",
+    "rutor": "380×24"
+   },
+   {
+    "knapp": "button#year-jump.year-jump.time-locked \"1918\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "47×44"
+   },
+   {
+    "knapp": "button#btn-lang.chip-btn.lang-toggle \"Språk: Svenska\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "55×44"
+   },
+   {
+    "knapp": "button#btn-panel.chip-btn.panel-toggle \"Samtidigt väntar tills turen är slut\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "110×44"
+   },
+   {
+    "knapp": "button#more-toggle.chip-btn.more-toggle \"Meny\"",
+    "tacks_av": "div.sheet-head \"Om källorna Stäng\"",
+    "rutor": "65×44"
+   },
+   {
+    "knapp": "a \"World War I – Wikipedia\"",
+    "tacks_av": "select#src-status \"AllaKällkontrolleradTvå källor stämmerEj\"",
+    "rutor": "166×15"
+   },
+   {
+    "knapp": "a \"World War I – Wikipedia\"",
+    "tacks_av": "h4 \"Stater och områden 1379\"",
+    "rutor": "166×15"
+   },
+   {
+    "knapp": "button#tour-more.tour-more \"Fortsätt läsa ↓\"",
+    "tacks_av": "select#src-status \"AllaKällkontrolleradTvå källor stämmerEj\"",
+    "rutor": "328×48"
+   },
+   {
+    "knapp": "button#tour-back.chip-btn \"← Föregående\"",
+    "tacks_av": "p.src-hits \"Visar 1379 av 8855 källor i Stater och o\"",
+    "rutor": "114×44"
+   },
+   {
+    "knapp": "button#tour-next.tour-next \"Stäng\"",
+    "tacks_av": "p.src-hits \"Visar 1379 av 8855 källor i Stater och o\"",
+    "rutor": "71×44"
+   },
+   {
+    "knapp": "button#tour-end.tour-end \"Starta om turen\"",
+    "tacks_av": "h4 \"Stater och områden 1379\"",
+    "rutor": "105×44"
+   },
+   {
+    "knapp": "button.step.time-locked \"100 år bakåt\"",
+    "tacks_av": "td \"Natural Earth 1:50m Admin 0, dagens land\"",
+    "rutor": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 år bakåt\"",
+    "tacks_av": "a \"Natural Earth 1:50m Admin 0, dagens land\"",
+    "rutor": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 år bakåt\"",
+    "tacks_av": "td \"Natural Earth 1:50m Admin 0, dagens land\"",
+    "rutor": "41×34"
+   },
+   {
+    "knapp": "button#btn-play.play.time-locked \"Spela upp tiden\"",
+    "tacks_av": "td \"Public domain\"",
+    "rutor": "46×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 år framåt\"",
+    "tacks_av": "td \"Public domain\"",
+    "rutor": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 år framåt\"",
+    "tacks_av": "td.num \"2026-11-29\"",
+    "rutor": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"100 år framåt\"",
+    "tacks_av": "td.num \"2026-11-29\"",
+    "rutor": "41×34"
+   },
+   {
+    "knapp": "button#btn-speed.step.speed \"Uppspelningshastighet: 25 år/s. Tryck fö\"",
+    "tacks_av": "td.num \"2026-11-29\"",
+    "rutor": "50×34"
+   },
+   {
+    "knapp": "div#track.track.time-locked \"År, 3000 f.Kr.–i dag\"",
+    "tacks_av": "td \"Public domain\"",
+    "rutor": "358×48"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "tacks_av": "div#sources-dialog.sheet \"Om källorna Stäng Läget just nu 4562 upp\"",
+    "rutor": "49×14"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 krigshändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 6 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 5 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 4 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 3 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 3 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 1 krigshändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 krigshändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Eddington prövar Einsteins teori under e\"",
+    "storlek": "425×24"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Osmanska riket: rikets flagga. Öppnar fa\"",
+    "storlek": "27×27"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Portugisiska imperiet: rikets symbol. Öp\"",
+    "storlek": "27×27"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Sverige: rikets flagga. Öppnar faktaruta\"",
+    "storlek": "27×27"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Italienska Libyen: rikets flagga. Öppnar\"",
+    "storlek": "27×27"
+   },
+   {
+    "knapp": "button.glabel \"Första världskriget, 1914–1918: pågår vi\"",
+    "storlek": "133×24"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Österrike-Ungern: rikets symbol. Öppnar \"",
+    "storlek": "27×27"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Simon Kimbangu börjar predika i Belgiska\"",
+    "storlek": "380×24"
+   },
+   {
+    "knapp": "a \"World War I – Wikipedia\"",
+    "storlek": "166×15"
+   },
+   {
+    "knapp": "a \"World War I – Wikipedia\"",
+    "storlek": "166×15"
+   },
+   {
+    "knapp": "button.step.time-locked \"100 år bakåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 år bakåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 år bakåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button#btn-play.play.time-locked \"Spela upp tiden\"",
+    "storlek": "46×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 år framåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 år framåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"100 år framåt\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button#btn-speed.step.speed \"Uppspelningshastighet: 25 år/s. Tryck fö\"",
+    "storlek": "50×34"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "p#timeline-mark-note.timeline-mark-note \"Visste du?\"",
+    "storlek": "11 px",
+    "text": "Visste du?"
+   },
+   {
+    "var": "span.src-n \"1379\"",
+    "storlek": "11 px",
+    "text": "1379"
+   },
+   {
+    "var": "th \"Källa\"",
+    "storlek": "11 px",
+    "text": "Källa"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel.glabel-near \"Eddington prövar Einsteins teori under e\"",
+    "b": "section#tour-card.tour-card.is-ending \"Steg 14 av 14 × Första världskriget på f\"",
+    "yta": 7838
+   },
+   {
+    "a": "button.glabel.glabel-near \"Simon Kimbangu börjar predika i Belgiska\"",
+    "b": "section#tour-card.tour-card.is-ending \"Steg 14 av 14 × Första världskriget på f\"",
+    "yta": 8092
+   },
+   {
+    "a": "button.glabel.glabel-near \"Simon Kimbangu börjar predika i Belgiska\"",
+    "b": "div#tour-bar.tour-bar \"Fortsätt läsa ↓ Fortsätt med ett uppdrag\"",
+    "yta": 6464
+   }
+  ],
+  "fri_glob_procent": 0
+ }
+}

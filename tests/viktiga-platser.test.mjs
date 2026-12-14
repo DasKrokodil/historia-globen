@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { visibleEvents } from '../js/focus/place.js';
-import { themeStops, placeStops, ALL_STOPS_MAX } from '../js/theme-stops.js';
+import { themeStops, placeStops, ALL_STOPS_MAX, WAR_STOPS_MAX } from '../js/theme-stops.js';
 import { linkIncludeEvents } from '../js/place-geo.js';
 
 const json = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
@@ -74,4 +74,36 @@ test('Skåne, Uppland och Sverige väljer fortfarande de viktiga (#2453)', () =>
     const p = places.find(x => x.id === id);
     assert.deepEqual(stops(p).map(e => e.id), important(p).map(e => e.id), `${id} ändrades`);
   }
+});
+
+// #2714: krigens `top` och `major` är satta för krigets egen vy och får inte ta över platsens nio pauser (Kina, Indien).
+test('en plats pausar vid högst tre krig (#2714)', () => {
+  for (const p of places) {
+    const wars = stops(p).filter(e => e.category === 'krig' && (e.top || e.major));
+    assert.ok(wars.length <= WAR_STOPS_MAX, `${p.id}: ${wars.length} krigspauser`);
+  }
+  for (const id of ['kina', 'indien']) {
+    const p = places.find(x => x.id === id);
+    const st = stops(p);
+    assert.ok(st.length >= 4, `${id}: bara ${st.length} pauser`);
+    assert.ok(st.filter(e => e.category !== 'krig').length >= 2, `${id}: platsens egna pauser försvann`);
+    assert.equal(st.filter(e => e.category === 'krig').length, WAR_STOPS_MAX, `${id}: krigspauserna ska vara ${WAR_STOPS_MAX}`);
+  }
+});
+
+test('capen rör inte platser med högst tre krig och inte krigets markeringar (#2714)', () => {
+  // Skåne och Sverige har högst tre krig bland pauserna: listan som DasKrokodil godkände är oförändrad (se testet ovan).
+  const e = (id, category, extra = {}) => ({ id, category, start: 1000 + id.length, ...extra });
+  const fyra = [e('a', 'krig', { top: true }), e('bb', 'krig', { top: true }), e('ccc', 'krig', { major: true }),
+    e('dddd', 'krig', { top: true, major: true }), e('eeeee', 'civilisationer', { major: true })];
+  const ids = placeStops({ type: 'land' }, fyra).map(x => x.id);
+  assert.deepEqual(ids, ['a', 'bb', 'dddd', 'eeeee'], 'top+major först, sedan top tidigast; platsens egen major kvar');
+  assert.ok(fyra.every(x => x.top || x.major), 'indata ändras inte');
+  const tre = fyra.slice(1);
+  assert.equal(placeStops({ type: 'land' }, tre).length, 4, 'tre krig och en annan: alla kvar');
+  // Omarkerade händelser (reserven) rörs inte, inte ens krig.
+  const omark = ['a', 'bb', 'ccc', 'dddd', 'eeeee'].map(id => e(id, 'krig'));
+  assert.equal(placeStops({ type: 'land' }, omark).length, 5);
+  // Ett litet landskap pausar fortfarande vid alla.
+  assert.equal(placeStops({ type: 'landskap' }, fyra).length, 5);
 });

@@ -531,8 +531,9 @@ def konvertera(data, dst, cache_dir=None, passa=False):
 # ---------------------------------------------------------------- körning
 
 def kor(poster, klient, out_dir, dry_run=False, okand=None, skriv_over=False, idag=None, klocka=time.monotonic, kanda=None,
-        passa=None):
-    """Kör alla poster. Varje resultat: status klar | flaggad | avvisad | ej hämtad | saknas | fel | hoppad."""
+        passa=None, lokala=None):
+    """Kör alla poster. Varje resultat: status klar | flaggad | avvisad | ej hämtad | saknas | fel | hoppad.
+    lokala: {referens: sökväg} till bilder som redan hämtats hemifrån (las_lokal_mapp); metadata och licens kontrolleras som vanligt."""
     idag = idag or date.today().isoformat()
     resultat = []
     commons = [p for p in poster if p['kalla'] == 'commons']
@@ -629,18 +630,26 @@ def kor(poster, klient, out_dir, dry_run=False, okand=None, skriv_over=False, id
         if dst.exists() and not skriv_over:
             r['status'], r['skal'] = 'hoppad', r['skal'] + [f'{dst} finns redan (--skriv-over ersätter den)']
             continue
-        try:
-            bild = klient.hamta(thumb, deadline)
-        except EjHamtad as e:
-            if not original:
-                r['status'], r['skal'] = 'ej hämtad', r['skal'] + [f'miniatyren: {e}']
-                continue
+        bild = None
+        if lokala and p['ref'] in lokala:  # hämtad hemifrån med tools/hamta_lokalt.py: ingen bildhämtning från nätet
             try:
-                bild = klient.hamta(original, klocka() + klient.tidstak)
-            except EjHamtad as e2:
-                r['status'], r['skal'] = 'ej hämtad', r['skal'] + [f'miniatyren: {e}', f'originalfilen: {e2}']
-                continue
-            r['todo'].append(f'miniatyren nekades ({e}); bilden är gjord av originalfilen')
+                bild = Path(lokala[p['ref']]).read_bytes()
+                r['todo'].append('bilden är hämtad lokalt med tools/hamta_lokalt.py (--lokal-mapp), inte från nätet i den här körningen')
+            except OSError as e:
+                r['todo'].append(f'den lokala filen gick inte att läsa ({e}); hämtar från nätet')
+        if bild is None:
+            try:
+                bild = klient.hamta(thumb, deadline)
+            except EjHamtad as e:
+                if not original:
+                    r['status'], r['skal'] = 'ej hämtad', r['skal'] + [f'miniatyren: {e}']
+                    continue
+                try:
+                    bild = klient.hamta(original, klocka() + klient.tidstak)
+                except EjHamtad as e2:
+                    r['status'], r['skal'] = 'ej hämtad', r['skal'] + [f'miniatyren: {e}', f'originalfilen: {e2}']
+                    continue
+                r['todo'].append(f'miniatyren nekades ({e}); bilden är gjord av originalfilen')
         try:
             storlek, varn = konvertera(bild, dst, klient.cache_dir, passa=p['ref'] in (passa or ()))
         except RuntimeError as e:
@@ -654,6 +663,16 @@ def kor(poster, klient, out_dir, dry_run=False, okand=None, skriv_over=False, id
             if r[nyckel] and 'TODO' in json.dumps(r[nyckel], ensure_ascii=False):
                 r['todo'].append(f'{nyckel} innehåller TODO: fyll i före incheckning')
     return resultat
+
+
+def las_lokal_mapp(mapp):
+    """{referens: sökväg} ur index.json i en mapp som tools/hamta_lokalt.py har fyllt. Bara filer med status ok som finns på disk."""
+    mapp = Path(mapp)
+    try:
+        index = json.loads((mapp / 'index.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError) as e:
+        raise SystemExit(f'--lokal-mapp: kunde inte läsa {mapp / "index.json"}: {e}')
+    return {f['ref']: mapp / f['fil'] for f in index.get('filer', []) if f.get('status') == 'ok' and (mapp / f['fil']).is_file()}
 
 
 def skriv_ej_hamtade(fil, resultat, passa=()):
@@ -712,6 +731,9 @@ def main(argv=None):
     ap.add_argument('--tidstak', type=int, default=TIDSTAK,
                     help=f'högst så här många sekunder per bild, omförsök inräknade (standard {TIDSTAK}); arbetsflödet i Actions '
                          'använder ett högre tak, eftersom ingen agent väntar där (#2195)')
+    ap.add_argument('--lokal-mapp', metavar='MAPP',
+                    help='mapp som tools/hamta_lokalt.py har fyllt (med index.json): bilderna läses därifrån i stället för att hämtas '
+                         'från upload.wikimedia.org; metadata och licens kontrolleras som vanligt')
     ap.add_argument('--ej-hamtade', metavar='FIL',
                     help='skriv de bilder som blev "ej hämtad" som en --lista-fil, för en senare körning (#2193)')
     a = ap.parse_args(argv)
@@ -733,7 +755,8 @@ def main(argv=None):
     if not a.ingen_cache:
         cache = Path(a.cache_dir) if a.cache_dir else Path(os.environ.get('XDG_CACHE_HOME') or Path.home() / '.cache') / 'historia-globen' / 'bild_hamta'
     klient = Klient(cache_dir=cache, max_vanta=a.max_vanta, tidstak=a.tidstak)
-    resultat = kor(parse_indata(refs, mappning), klient, a.out, a.dry_run, a.okand, a.skriv_over, kanda=kanda_id(), passa=passa)
+    resultat = kor(parse_indata(refs, mappning), klient, a.out, a.dry_run, a.okand, a.skriv_over, kanda=kanda_id(), passa=passa,
+                    lokala=las_lokal_mapp(a.lokal_mapp) if a.lokal_mapp else None)
     if a.ej_hamtade:
         skriv_ej_hamtade(a.ej_hamtade, resultat, passa)
     if a.json:

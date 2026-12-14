@@ -6,7 +6,8 @@
 // året (räknat längs vägens längd mellan from och to) med ett skepp (en prick) där, och senare etapper
 // ritas inte. Går flera etapper samtidigt får var och en ett skepp. När resan är slut syns den svagt lika länge som händelserna (timeline.windowYears), sedan
 // försvinner den. En handelsväg (kind "trade") syns som en dämpad linje medan året ligger inom etappens
-// from–to, plus samma fönster. Osäkra etapper (uncertain) ritas streckade.
+// from–to, plus fönstret efter slutet (windowBefore); före starten ritas den aldrig (#3463, beslut i #3460). Osäkra etapper
+// (uncertain) ritas streckade.
 //
 // I upptäcktsvyn (#101, shipStyle = 'ship') ritas skeppen som små segelskepp i stället för prickar, vända
 // åt det håll (väst eller öst) som etappen går just där. reached() ger de delar av alla vägar som har ritats
@@ -15,6 +16,12 @@
 // Allt ritas på den platta lagerbilden (beslut 1), så Platt vy visar samma sak. Långa sträckor följer
 // storcirklar (punkter läggs in längs vägen), och linjer över datumlinjen ritas en bildbredd åt andra
 // hållet också, så att de fortsätter på andra sidan bilden.
+//
+// Flödet (flödesmotorn, #399, beslut 2026-12-11): etapper med fältet flow (perioder med ett antal människor) och vägar med flowUnit
+// (människor per prick) får prickar som rör sig längs etappen. Prickarna ritas inte på lagerbilden utan på flödesbilden, en egen
+// liten ekvirektangulär bild (drawFlow, js/globe.js och js/ui/flatmap.js), så att bara den ritas om medan flödet rör sig. Antalet
+// prickar kommer ur datan, aldrig ur koden. Flödet är av (flowOn) tills det slås på; i dag bara i provläget ?flodesprov=1
+// (js/controllers/flow.js, docs/flodesmotor.md), eftersom det inte finns några källbelagda siffror än.
 import { CAT, edtfHasDays, edtfSpan, isVisibleReview, loadRoutes, stopDate, t } from '../model.js';
 import { Z } from './registry.js';
 import { ui } from '../i18n.js';
@@ -30,11 +37,16 @@ export function entry({ refresh }) {
   return {
     id: 'routes', name: ui('layer.routes'), group: 'movement', menu: { on: true, note: ui('layer.routesNote') }, layer, z: Z.routes,
     enabled: s => s.focus?.type === 'route' || s.layers.routes,
-    apply: s => { layer.shipStyle = s.on.discovery ? 'ship' : 'dot'; layer.onlyRoute = s.focusRoute?.id ?? null; },
-    update: s => layer.update({ year: s.year, fine: s.fine, window: s.window, windowBefore: s.windowBefore, windowAfter: s.windowAfter, filters: s.filters }),
+    // Ett tema som visar bara sina linjer (#3465): f.routeIds är temats linjer och f.linesOnly om de andra ska dämpas
+    apply: s => { layer.shipStyle = s.on.discovery ? 'ship' : 'dot'; layer.onlyRoute = s.focusRoute?.id ?? null; layer.emphasis = s.focus?.linesOnly && s.focus.routeIds?.size ? s.focus.routeIds : null; },
+    update: s => layer.update({ year: s.year, fine: s.fine, window: s.window, windowBefore: s.windowBefore, filters: s.filters }),
     coverage: s => ({ year: s.year, span: layer.coverage() }), // vägarna finns från första etappens början till sista slutet (#1960)
     marks: s => layer.marks(s),
     drawOverlay: (ctx, W, H) => layer.drawOverlay(ctx, W, H),
+    // Flödesbilden (#399): prickarna längs etapperna med flöde, t = flödets klocka i sekunder (står still vid paus)
+    drawFlow: (ctx, W, H, t) => layer.drawFlow(ctx, W, H, t),
+    flowing: () => layer.flowCount() > 0,
+    legend: () => layer.flowLegend(),
   };
 }
 
@@ -43,6 +55,9 @@ const STEP_DEG = 2;       // längre sträckor än så delas upp längs storcirk
 const HIT_DEG = 1.5;      // klick så här nära en synlig linje (i grader) träffar den
 const FADED = 0.4;        // genomskinlighet för en resa som är slut
 const TRADE = 0.6;        // handelsvägarnas dämpade färg
+const DIM = 0.28;         // en linje utanför betoningen (emphasis, #3465): ungefär en fjärdedel av sin vanliga styrka
+const FLOW_DEG_PER_S = 4; // flödets fart längs etappen, i grader (storcirkel) per sekund medan uppspelningen går
+const FLOW_JITTER = 2.2;  // prickarna sprids så här många bildpunkter (på en 1024-bild) åt sidan, så att flödet blir ett band och inte ett pärlband
 
 /** De redan källbelagda stoppen används både av Fokus-pauser och tidslinjemärken (#376, #378). */
 export function routeStops(route) {
@@ -175,24 +190,98 @@ export function segDist(p, a, b) {
   return Math.hypot(px - (x1 + t * dx), py - (ay + t * dy));
 }
 
+/** Etappens väg för flödet (#399): punkterna utan hopp över datumlinjen och andelen av längden fram till varje punkt. */
+function flowTrack(prep) {
+  const pts = unwrap(prep.pts), len = prep.length || 1;
+  return { lon: Float64Array.from(pts, p => p[0]), lat: Float64Array.from(pts, p => p[1]), at: Float64Array.from(prep.cum, c => c / len), length: prep.length };
+}
+
+/** Platsen [lon, lat] vid andelen f (0–1) av etappen, rakt mellan de två närmaste punkterna (de ligger högst STEP_DEG isär). */
+function along(track, f) {
+  const at = track.at;
+  let lo = 0, hi = at.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (at[mid] <= f) lo = mid; else hi = mid; }
+  const seg = at[hi] - at[lo], g = seg > 0 ? (f - at[lo]) / seg : 0;
+  return [track.lon[lo] + (track.lon[hi] - track.lon[lo]) * g, track.lat[lo] + (track.lat[hi] - track.lat[lo]) * g];
+}
+
+/** Ett fast tal mellan 0 och 1 för prick nummer i, så att prickarna ligger lite oregelbundet men lika varje bildruta. */
+function hash(i) {
+  const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
 export class LinesLayer {
   constructor(routes = []) {
     this.enabled = true;
     this.shipStyle = 'dot'; // 'ship' i upptäcktsvyn (#101)
     this.onlyRoute = null;  // resan i Fokus (#376)
+    this.emphasis = null;   // Set med linje-id:n som ritas i full styrka medan övriga dämpas (#3465), eller null: alla i full styrka
     this.active = []; // [{ route, alpha, legs: [{ leg, pts, dashed }], ships: [[lon, lat, dir], ...] }]
+    this.flowOn = false; // flödet (#399) ritas bara när det är påslaget (i dag bara i provläget)
+    this.flow = [];      // [{ route, track, count, unit }]: etapperna med prickar i året, från update
     this.setRoutes(routes);
   }
 
   /** Vägarna ur loadRoutes() i model.js. Etapper utan väg hoppas över. */
   setRoutes(routes) {
+    this._routeList = routes;
+    const over = this.flowOverlay?.routes ?? {};
     this.routes = routes.map(route => {
+      const own = over[route.id];
       const legs = (route.legs ?? [])
-        .filter(l => Array.isArray(l.path) && l.path.length >= 2 && Number.isFinite(l.from) && Number.isFinite(l.to))
-        .sort((a, b) => a.from - b.from)
-        .map(leg => ({ leg, prep: prepare(leg.path) }));
-      return { route, legs };
+        .map((leg, index) => ({ leg, index }))
+        .filter(({ leg: l }) => Array.isArray(l.path) && l.path.length >= 2 && Number.isFinite(l.from) && Number.isFinite(l.to))
+        .sort((a, b) => a.leg.from - b.leg.from)
+        // Flödet (#399): etappens flow, eller provdatans perioder för etappen (nyckeln är etappens plats i legs, räknat från 0)
+        .map(({ leg, index }) => ({ leg, prep: prepare(leg.path), flow: own?.[index] ?? leg.flow ?? null }));
+      const flowUnit = own ? this.flowOverlay.perParticle : route.flowUnit;
+      return { route, legs, flowUnit };
     }).filter(r => r.legs.length);
+  }
+
+  /**
+   * Provdata för flödet (#399), som läggs ovanpå vägarna utan att ändra dem: { perParticle, routes: { <väg-id>: { <etappens index>:
+   * [{ from, to, people }] } } }. Används bara i provläget (js/controllers/flow.js); datan står i docs/flodesmotor.md.
+   */
+  setFlowOverlay(overlay) {
+    this.flowOverlay = overlay;
+    if (this._routeList) this.setRoutes(this._routeList);
+  }
+
+  /** Vägarna (de som syns enligt granskningsstatus) som hör till händelsen via fältet event (#3463). */
+  routesFor(eventId) {
+    return this.routes.filter(({ route }) => route.event === eventId && isVisibleReview(route.review)).map(({ route }) => route);
+  }
+
+  /** Ritas vägen just nu (året, kategorin och lagret tillåter det)? */
+  isActive(route) { return this.active.some(a => a.route === route); }
+
+  /**
+   * Linjens mitt (#3463): punkten halvvägs längs den del av vägen som ritas just nu (etapperna i tidsordning, den pågående etappen fram
+   * till skeppet), så att namnet och kameran hamnar på det som syns. Ger { at: [lon, lat], leg } med etappen som mitten ligger på, eller
+   * null om vägen inte ritas. En handelslinje ritas hel, så dess mitt beror bara på vägen; en resa får sin mitt flyttad medan den pågår.
+   */
+  midOf(route) {
+    if (this._mids?.has(route)) return this._mids.get(route);
+    const item = this.active.find(a => a.route === route);
+    let mid = null;
+    if (item) {
+      const segs = [];
+      let total = 0;
+      for (const { leg, pts } of item.legs) for (let i = 1; i < pts.length; i++) {
+        const a = toVec(pts[i - 1]), b = toVec(pts[i]), d = angle(a, b);
+        segs.push({ leg, a, b, d }); total += d;
+      }
+      let left = total / 2;
+      for (const { leg, a, b, d } of segs) {
+        if (left <= d || leg === segs.at(-1).leg && left <= d + 1e-9) { mid = { at: toLonLat(slerp(a, b, d, d > 0 ? left / d : 0)), leg }; break; }
+        left -= d;
+      }
+      mid ??= segs.length ? { at: toLonLat(segs.at(-1).b), leg: segs.at(-1).leg } : null;
+    }
+    (this._mids ??= new Map()).set(route, mid); // tömd i update(): mitten räknas om när året eller lagren ändras
+    return mid;
   }
 
   /** Var vägarna finns i tiden: etappernas tidigaste from till senaste to bland vägarna som syns (spanOf, #1960). Null innan de har laddats. */
@@ -219,17 +308,21 @@ export class LinesLayer {
    * window (timeline.windowYears), filters (kategorierna som syns). Utanför fokusläget är året ett heltal;
    * vägarna ritas då som de låg vid årets slut, så att en resa som började under året syns samma år.
    */
-  update({ year, fine = false, window = 0, windowBefore = window, windowAfter = window, filters = null }) {
+  update({ year, fine = false, window = 0, windowBefore = window, filters = null }) {
     this.active = [];
+    this._mids = null;
+    this.flow = [];
     if (!this.enabled) return this.active;
     const now = fine ? year : Math.floor(year) + 0.999;
     for (const { route, legs } of this.routes) {
       if (this.onlyRoute && route.id !== this.onlyRoute) continue;
       if (!isVisibleReview(route.review) || (filters && !filters.has(route.category))) continue;
       if (route.kind === 'trade') {
-        const shown = legs.filter(({ leg }) => now >= leg.from - windowAfter && year <= leg.to + windowBefore)
+        // Handelslinjer ritas aldrig före sin start (beslut i #3460, rad 8): fönstret framåt gäller händelser ("om 7 år"), inte linjer.
+        // Efter slutet ligger linjen kvar lika länge som händelserna (windowBefore).
+        const shown = legs.filter(({ leg }) => now >= leg.from && year <= leg.to + windowBefore)
           .map(({ leg, prep }) => ({ leg, pts: prep.pts, dashed: !!leg.uncertain }));
-        if (shown.length) this.active.push({ route, alpha: TRADE, legs: shown, ships: [], trade: true });
+        if (shown.length) this.active.push({ route, alpha: this._dimmed(route) ? TRADE * DIM : TRADE, legs: shown, ships: [], trade: true, dim: this._dimmed(route) });
         continue;
       }
       const first = legs[0].leg.from, last = Math.max(...legs.map(l => l.leg.to));
@@ -251,13 +344,85 @@ export class LinesLayer {
         moving.push([...p.at, dirOf(p.pts.at(-2) ?? p.at, p.at)]);
       }
       const ended = now >= last;
-      this.active.push({ route, alpha: ended ? FADED : 1, legs: shown, ships: ended ? [] : moving.length ? moving : docked });
+      const dim = this._dimmed(route);
+      this.active.push({ route, alpha: (ended ? FADED : 1) * (dim ? DIM : 1), legs: shown, ships: dim || ended ? [] : moving.length ? moving : docked, dim });
     }
+    this._updateFlow(Math.floor(year));
     return this.active;
   }
 
+  /** Dämpas linjen (#3465)? Bara när en betoning är satt och linjen inte ingår i den. */
+  _dimmed(route) { return !!this.emphasis && !this.emphasis.has(route.id); }
+
   /**
-   * De delar av alla vägar (resor och handelsvägar som visas, oavsett kategorifilter och om lagret är på)
+   * Flödet i året (#399): för varje väg som syns, de etapper vars flow har en period som året ligger i. Antalet prickar är periodens
+   * people delat med vägens flowUnit (människor per prick), avrundat. Är people ett spann [lägst, högst] räknas det lägsta värdet,
+   * så att flödet aldrig visar mer än källorna säger säkert.
+   */
+  _updateFlow(year) {
+    this.flow = [];
+    if (!this.flowOn || !this.enabled) return;
+    const shown = new Set(this.active.map(a => a.route));
+    for (const { route, legs, flowUnit } of this.routes) {
+      if (!shown.has(route) || !(flowUnit > 0)) continue;
+      for (const l of legs) {
+        const period = l.flow?.find(p => year >= p.from && year <= p.to);
+        const people = Array.isArray(period?.people) ? period.people[0] : period?.people;
+        const count = Math.round((Number(people) || 0) / flowUnit);
+        if (count > 0) this.flow.push({ route, track: l.track ??= flowTrack(l.prep), count, unit: flowUnit });
+      }
+    }
+  }
+
+  /** Antalet prickar i flödet just nu (0 när flödet är av eller inget flöde finns i året). */
+  flowCount() { return this.flow.reduce((n, f) => n + f.count, 0); }
+
+  /** Teckenförklaringens del för flödet: hur många människor en prick står för, och om siffrorna är provdata. */
+  flowLegend() {
+    if (!this.flow.length) return {};
+    return { flow: { units: [...new Set(this.flow.map(f => f.unit))], prov: !!this.flowOverlay?.provdata } };
+  }
+
+  /**
+   * Ritar flödets prickar på flödesbilden (W × H, ekvirektangulär, beslut 1). t är flödets klocka i sekunder: prickarna flyttas
+   * FLOW_DEG_PER_S grader per sekund längs etappen, i den ordning vägens punkter står. Allt i två fill: en mörk kant och en ljus prick.
+   * Returnerar antalet prickar.
+   */
+  drawFlow(ctx, W, H, t = 0) {
+    const n = this.flowCount();
+    if (!this.enabled || !n) return 0;
+    const k = W / 1024, r = 1.3 * k, rim = r + 0.9 * k, jit = FLOW_JITTER * k;
+    const xs = this._flowX?.length >= n ? this._flowX : (this._flowX = new Float32Array(n * 2));
+    const ys = this._flowY?.length >= n ? this._flowY : (this._flowY = new Float32Array(n * 2));
+    let m = 0;
+    for (const { track, count } of this.flow) {
+      const shift = (t * FLOW_DEG_PER_S * RAD / (track.length || 1)) % 1;
+      for (let i = 0; i < count; i++) {
+        const h = hash(i);
+        let f = (i + 0.8 * h) / count + shift;
+        f -= Math.floor(f);
+        const [lon, lat] = along(track, f);
+        let x = (lon + 180) / 360 * W;
+        x -= Math.floor(x / W) * W;
+        xs[m] = x + (hash(i + 7919) - 0.5) * 2 * jit;
+        ys[m] = (90 - lat) / 180 * H + (h - 0.5) * 2 * jit;
+        m++;
+      }
+    }
+    ctx.save();
+    const alpha = ctx.globalAlpha;
+    ctx.beginPath();
+    for (let i = 0; i < m; i++) ctx.rect(xs[i] - rim, ys[i] - rim, 2 * rim, 2 * rim);
+    ctx.globalAlpha = alpha * 0.55; ctx.fillStyle = '#0b1219'; ctx.fill();
+    ctx.beginPath();
+    for (let i = 0; i < m; i++) ctx.rect(xs[i] - r, ys[i] - r, 2 * r, 2 * r);
+    ctx.globalAlpha = alpha; ctx.fillStyle = '#ecdfc2'; ctx.fill();
+    ctx.restore();
+    return m;
+  }
+
+  /**
+   * De delar av alla vägar (resor, handelsvägar, kablar och järnvägar som visas, oavsett kategorifilter och om lagret är på)
    * som har ritats fram till året: listor med punkter [lon, lat]. Det som en gång har ritats ingår även när
    * resan har bleknat bort. Används av dimman i upptäcktsvyn (#101).
    */
@@ -279,7 +444,9 @@ export class LinesLayer {
     const xy = ([lon, lat]) => [(lon + 180) / 360 * W, (90 - lat) / 180 * H];
     ctx.save();
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    for (const { route, alpha, legs, ships, trade } of this.active) {
+    // De dämpade linjerna (#3465) ritas först, så att en linje i full styrka aldrig hamnar under en dämpad
+    const order = this.emphasis ? [...this.active].sort((a, b) => Number(!!b.dim) - Number(!!a.dim)) : this.active;
+    for (const { route, alpha, legs, ships, trade } of order) {
       const col = CAT[route.category]?.color ?? '#f1dfb4';
       for (const { pts, dashed } of legs) {
         const line = unwrap(pts).map(xy);
@@ -316,17 +483,21 @@ export class LinesLayer {
     ctx.restore();
   }
 
-  /** Vägen under en punkt (lon, lat), inom HIT_DEG grader från en synlig linje: { route, leg } eller null. */
+  /**
+   * Vägen under en punkt (lon, lat), inom HIT_DEG grader från en synlig linje: { route, leg } eller null. En dämpad linje (#3465) träffas
+   * bara när ingen linje i full styrka ligger inom träffytan, så att temats egen linje går före en dämpad som ligger bredvid.
+   */
   hitTest(lon, lat, tol = HIT_DEG) {
-    let best = null, bestD = tol;
-    for (const { route, legs } of this.active) {
+    let best = null, bestD = tol, dimBest = null, dimD = tol;
+    for (const { route, legs, dim } of this.active) {
       for (const { leg, pts } of legs) {
         for (let i = 1; i < pts.length; i++) {
           const d = segDist([lon, lat], pts[i - 1], pts[i]);
-          if (d <= bestD) { bestD = d; best = { route, leg }; }
+          if (dim) { if (d <= dimD) { dimD = d; dimBest = { route, leg }; } }
+          else if (d <= bestD) { bestD = d; best = { route, leg }; }
         }
       }
     }
-    return best;
+    return best ?? dimBest;
   }
 }

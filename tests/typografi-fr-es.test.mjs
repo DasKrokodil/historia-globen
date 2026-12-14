@@ -49,3 +49,10 @@ test('spanska: hårt mellanrum i tal från fem siffror (#1715)', () => {
   const bad = texts('es').filter(({ text }) => spacedNumber(5)(text));
   assert.deepEqual(bad.slice(0, 5), [], `${bad.length} spanska texter med vanligt mellanrum i tal; rätta med U+00A0`);
 });
+
+// Spanska: inget mellanrum före : och ; (fransk typografi), inga mellanrum innanför « » och inget "5 :17" (#2978).
+// Mellanrum före skiljetecken hör till franskan; i spanskan blir det fel (RAE).
+test('spanska: inget mellanrum före : ; och inga mellanrum innanför « » (#2978)', () => {
+  const bad = texts('es').filter(({ text }) => /[ \u00a0\u202f][:;]/.test(text) || /«[ \u00a0\u202f]/.test(text) || /[ \u00a0\u202f]»/.test(text));
+  assert.deepEqual(bad.slice(0, 5), [], `${bad.length} spanska texter med fransk skiljetecken-typografi; ta bort mellanrummet`);
+});

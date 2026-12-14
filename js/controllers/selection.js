@@ -6,6 +6,8 @@
 // låser den gemensamma rangordningen. Fokus, Platt vy, uppspelning och reducerad rörelse berörs inte.
 const RECENT_TURN_MS = 3000;
 
+import { hasPoint } from '../global-events.js';
+
 export function createSelection(app) {
   const { state, data, globe, flatMap, timeline, panel } = app;
 
@@ -32,9 +34,12 @@ export function createSelection(app) {
     panel.showDetail(e);
     // I smal skärm stängs listan när en händelse väljs, så att faktarutan syns
     if (e && app.narrow.matches) app.surfaces.closeGroup('sidopanel');
-    if (e) {
+    // En global händelse (#3386) har ingen plats: faktarutan öppnas, men globen och kartan står kvar
+    if (e && hasPoint(e)) {
       globe.flyTo(e._lat, e._lon);
       flatMap.reveal(e._lat, e._lon); // i Platt vy flyttas kartan dit om platsen inte syns
+    }
+    if (e) {
       // Hoppa i tiden om händelsen ligger långt bort
       if (jump && (timeline.year < e.start - 400 || timeline.year > e.end + 400)) timeline.year = e.start;
     }

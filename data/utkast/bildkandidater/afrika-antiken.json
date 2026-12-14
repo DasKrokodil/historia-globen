@@ -3,12 +3,12 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 54,
-    "kandidater": 50,
-    "troliga": 49,
+    "handelser": 58,
+    "kandidater": 59,
+    "troliga": 58,
     "flaggade": 1,
     "avvisade": 0,
-    "smala": 9,
+    "smala": 17,
     "ej_hamtade": 0
   },
   "handelser": [
@@ -99,11 +99,110 @@
       "start": -2499,
       "varldsdel": "Afrika",
       "period": "antiken",
-      "hamtad": "2026-11-22",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The Kintampo culture in Ghana Bono East"
+      "kandidater": [
+        {
+          "fil": "File:A map of Kintampo culture sites.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:A_map_of_Kintampo_culture_sites.JPG",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Siyajkak",
+          "datum": "2007-06-14 14:53:13",
+          "datum_original": null,
+          "datum_fil": "2007-06-14 14:53:13",
+          "kredit": "Own work",
+          "beskrivning": "キンタンポ文化関連遺跡の分布図Effah-Gyamfi,K1985Fig.3,4及びFlight,C.1976Map1.を参考に投稿者が自ら作製。",
+          "bredd": 446,
+          "hojd": 673,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/3/31/A_map_of_Kintampo_culture_sites.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Japanese-language maps showing history",
+            "Maps of archaeological sites in Africa",
+            "Maps of the history of Ghana"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Stone rasps and a pottery shard of Kintampo Culture.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Stone_rasps_and_a_pottery_shard_of_Kintampo_Culture.JPG",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Siyajkak",
+          "datum": "2007-06-14 14:49:41",
+          "datum_original": null,
+          "datum_fil": "2007-06-14 14:49:41",
+          "kredit": "Own work",
+          "beskrivning": "キンタンポ文化の「石やすり」と土器片。投稿者がフィリップソン/河合(訳)1987,図73及びAndah,B.W.1988,fig.17.3(Anquandah,J.,1982)を参照し作成。",
+          "bredd": 508,
+          "hojd": 293,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Stone_rasps_and_a_pottery_shard_of_Kintampo_Culture.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "History of Ghana"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Kintampo Complex.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kintampo_Complex.png",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "User:CarolSpears",
+          "datum": "2014-12-01",
+          "datum_original": "2014-12-01",
+          "datum_fil": "2014-12-01 22:20:32",
+          "kredit": "File:Afrotropic-Ecozone-West_Tropical_Africa.svg",
+          "beskrivning": "This shows the area of the Kintampo Complex within West Africa",
+          "bredd": 500,
+          "hojd": 340,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/66/Kintampo_Complex.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Archaeological maps"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Ghana-Brong-Ahafo.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ghana-Brong-Ahafo.png",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "User:Golbez",
+          "datum": "2005-06",
+          "datum_original": "2005-06",
+          "datum_fil": "2005-06-27 09:20:03",
+          "kredit": "Self-made, traced from public domain UN or CIA maps.",
+          "beskrivning": "ガーナの国土とブロング・アハフォ州（赤）の位置 ボノ・マンソ は州の中央部から南に短く突き出している部分に位置する。ガーナに西から流れ込む黒ボルタ川の南に相当する地域",
+          "bredd": 150,
+          "hojd": 211,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/4/40/Ghana-Brong-Ahafo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Maps of political-administrative regions of Ghana",
+            "Maps of the Brong Ahafo Region"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "The Kintampo culture in Ghana Bono East",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The Kintampo culture in Ghana"
+      ]
     },
     {
       "id": "parlhirs-tams-i-norra-mali",
@@ -112,7 +211,7 @@
       "start": -2499,
       "varldsdel": "Afrika",
       "period": "antiken",
-      "hamtad": "2026-11-22",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -350,7 +449,7 @@
       "start": -1569,
       "varldsdel": "Afrika",
       "period": "antiken",
-      "hamtad": "2026-11-22",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -539,7 +638,7 @@
       "start": -1249,
       "varldsdel": "Afrika",
       "period": "antiken",
-      "hamtad": "2026-11-22",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -552,7 +651,7 @@
       "start": -999,
       "varldsdel": "Afrika",
       "period": "antiken",
-      "hamtad": "2026-11-22",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -599,7 +698,7 @@
       "start": -999,
       "varldsdel": "Afrika",
       "period": "antiken",
-      "hamtad": "2026-11-22",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -696,6 +795,19 @@
           "smal": true
         }
       ]
+    },
+    {
+      "id": "yeha-stora-templet",
+      "titel": "Stora templet i Yeha byggs",
+      "plats": "Yeha i norra Tigray",
+      "start": -699,
+      "varldsdel": "Afrika",
+      "period": "antiken",
+      "hamtad": "2026-12-10",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Great Temple of Yeha is built"
     },
     {
       "id": "kungapyramiderna-i-nuri",
@@ -851,7 +963,7 @@
       "start": -499,
       "varldsdel": "Afrika",
       "period": "antiken",
-      "hamtad": "2026-11-22",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -880,7 +992,7 @@
       "start": -499,
       "varldsdel": "Afrika",
       "period": "antiken",
-      "hamtad": "2026-11-22",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1285,7 +1397,7 @@
       "start": -196,
       "varldsdel": "Afrika",
       "period": "antiken",
-      "hamtad": "2026-11-22",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1349,7 +1461,7 @@
       "start": 14,
       "varldsdel": "Afrika",
       "period": "antiken",
-      "hamtad": "2026-11-22",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1421,6 +1533,139 @@
       "kandidater": []
     },
     {
+      "id": "koptiska-alfabetet",
+      "titel": "Det koptiska alfabetet",
+      "plats": "Egypten (källan anger ingen stad)",
+      "start": 101,
+      "varldsdel": "Afrika",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Coptic alphabet.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Coptic_alphabet.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Croconile",
+          "datum": "2013-02-21 12:12:48",
+          "datum_original": "2013-02-21 12:12:48",
+          "datum_fil": "2013-02-21 10:16:55",
+          "kredit": "Own work",
+          "beskrivning": "A table of Coptic letters. It includes: the letter name (in Arabic), uppercase and lowercase letter forms (color-coded), and different pronunciations (explained in Arabic). Legend: vowels pharyngeal consonants labial consonants letters of Egyptian Demotic origin other letters of Greek origin, and other signs the letter sou (for numeral 6)",
+          "bredd": 960,
+          "hojd": 720,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/58/Coptic_alphabet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Coptic Bohairic alphabet charts"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Athanasius Kircher - Turris Babel - 1679 (page 244 crop - Coptic letter Gamma).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Athanasius_Kircher_-_Turris_Babel_-_1679_(page_244_crop_-_Coptic_letter_Gamma).png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Athanasius Kircher",
+          "datum": "1679-01-01",
+          "datum_original": "1679-01-01",
+          "datum_fil": "2021-06-18 13:14:19",
+          "kredit": "Extract from File:Athanasius Kircher - Turris Babel - 1679.djvu",
+          "beskrivning": "The Coptic letter Gamma, Greek Υ, γ, from Athanasius Kircher 's 1697 book Turris Babel . Extracted and cut out from page 244 of the book file.",
+          "bredd": 180,
+          "hojd": 87,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/4/49/Athanasius_Kircher_-_Turris_Babel_-_1679_%28page_244_crop_-_Coptic_letter_Gamma%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Coptic letter gamma",
+            "Coptic letters from Turris Babel, by Athanasius Kircher"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Athanasius Kircher - Turris Babel - 1679 (page 231 crop - Coptic letter Alpha).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Athanasius_Kircher_-_Turris_Babel_-_1679_(page_231_crop_-_Coptic_letter_Alpha).png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Athanasius Kircher",
+          "datum": "1679-01-01",
+          "datum_original": "1679-01-01",
+          "datum_fil": "2021-06-11 07:48:10",
+          "kredit": "Extract from File:Athanasius Kircher - Turris Babel - 1679.djvu",
+          "beskrivning": "The Coptic letter Alpha, A, Greek Α, α, from Athanasius Kircher 's 1697 book Turris Babel . Compare to File:Coptic Alpha-min.svg Extracted and cut out from page 231 of the book file.",
+          "bredd": 62,
+          "hojd": 51,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Athanasius_Kircher_-_Turris_Babel_-_1679_%28page_231_crop_-_Coptic_letter_Alpha%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Coptic letter alfa",
+            "Coptic letters from Turris Babel, by Athanasius Kircher"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Athanasius Kircher - Turris Babel - 1679 (page 231 crop - Coptic letter Gamma).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Athanasius_Kircher_-_Turris_Babel_-_1679_(page_231_crop_-_Coptic_letter_Gamma).png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Athanasius Kircher",
+          "datum": "1679-01-01",
+          "datum_original": "1679-01-01",
+          "datum_fil": "2021-06-11 07:48:10",
+          "kredit": "Extract from File:Athanasius Kircher - Turris Babel - 1679.djvu",
+          "beskrivning": "The Coptic letter Gamma, G, Greek Γ, γ, from Athanasius Kircher 's 1697 book Turris Babel . Compare to File:Coptic_Gamma-min.svg Extracted and cut out from page 231 of the book file.",
+          "bredd": 62,
+          "hojd": 51,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Athanasius_Kircher_-_Turris_Babel_-_1679_%28page_231_crop_-_Coptic_letter_Gamma%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Coptic letter gamma",
+            "Coptic letters from Turris Babel, by Athanasius Kircher"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Athanasius Kircher - Turris Babel - 1679 (page 244 crop - Coptic letter Kappa).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Athanasius_Kircher_-_Turris_Babel_-_1679_(page_244_crop_-_Coptic_letter_Kappa).png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Athanasius Kircher",
+          "datum": "1679-01-01",
+          "datum_original": "1679-01-01",
+          "datum_fil": "2021-06-21 08:56:48",
+          "kredit": "Extract from File:Athanasius Kircher - Turris Babel - 1679.djvu",
+          "beskrivning": "The Coptic letter Kappa, Greek Κ, κ, from Athanasius Kircher 's 1697 book Turris Babel . Extracted and cut out from page 244 of the book file.",
+          "bredd": 180,
+          "hojd": 87,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/76/Athanasius_Kircher_-_Turris_Babel_-_1679_%28page_244_crop_-_Coptic_letter_Kappa%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Coptic letter kapa",
+            "Coptic letters from Turris Babel, by Athanasius Kircher"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "The Coptic alphabet"
+    },
+    {
       "id": "torka-i-romerska-nordafrika-under-hadrianus",
       "titel": "Fem år av torka i romerska Nordafrika",
       "plats": "Romerska Nordafrika (punkten är Timgad i dagens Algeriet)",
@@ -1432,6 +1677,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Five years of drought in Roman North Africa"
+    },
+    {
+      "id": "cirkusen-i-leptis-magna",
+      "titel": "Cirkusen i Leptis Magna får startbås",
+      "plats": "Leptis Magna, Libyen",
+      "start": 162,
+      "varldsdel": "Afrika",
+      "period": "antiken",
+      "hamtad": "2026-12-10",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The circus at Leptis Magna gets starting gates Leptis Magna"
     },
     {
       "id": "burakulturen",
@@ -1668,6 +1926,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "cirkusmosaiken-fran-gafsa",
+      "titel": "Kapplöpning med fyrspann på en mosaik från Gafsa",
+      "plats": "Gafsa (antikens Capsa), Tunisien – punkten är staden, fyndplatsen i staden anges inte i källorna; mosaiken finns i Bardomuseet i Tunis",
+      "start": 301,
+      "varldsdel": "Afrika",
+      "period": "antiken",
+      "hamtad": "2026-12-10",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A four-horse chariot race on a mosaic from Gafsa Gafsa (ancient Capsa)"
     },
     {
       "id": "skogen-oppnas-pa-laikipiaplatan",

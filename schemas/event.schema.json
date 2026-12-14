@@ -10,7 +10,10 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "category", "start", "end", "precision", "edtf", "location", "place", "title", "summary", "sources", "review"],
+        "required": ["id", "category", "start", "end", "precision", "edtf", "title", "summary", "sources", "review"],
+        "if": { "required": ["scope"], "properties": { "scope": { "const": "global" } } },
+        "then": { "not": { "anyOf": [{ "required": ["location"] }, { "required": ["place"] }, { "required": ["locationPrecision"] }] } },
+        "else": { "required": ["location", "place"] },
         "properties": {
           "id": { "type": "string", "pattern": ".+" },
           "category": { "type": "string", "enum": ["natur", "manniskan", "civilisationer", "religion", "vetenskap", "upptackter", "krig", "kultur", "sport", "ekonomi", "halsa", "klimat", "katastrofer", "rymden"] },
@@ -41,8 +44,21 @@
           },
           "significance": { "type": "integer", "enum": [1] },
           "locationPrecision": { "type": "string", "enum": ["region", "country"] },
-          "scope": { "type": "string", "enum": ["place", "wide"] },
+          "scope": { "description": "Valfritt. place (#1674): händelsen gäller hela platsen punkten ligger i. wide (#1806): ett större område än platsen. global (#3386, beslut 2026-12-11): hela jorden, utan location, place och locationPrecision; visas i rutan Hela jorden och aldrig som markör.", "type": "string", "enum": ["place", "wide", "global"] },
           "tags": { "type": "array", "uniqueItems": true, "minItems": 1, "items": { "type": "string", "enum": ["framsteg"] } },
+          "footprint": {
+            "description": "Valfritt (#3461, beslut 2026-12-12): händelsens yta, bara för en händelse vars verkliga utbredning är en yta (till exempel skuggbandet vid en total solförmörkelse). GeoJSON Polygon med en enda sluten ring [[[longitud, latitud], ...]] (inga hål), minst 4 positioner, utan självkorsning och utan att korsa datumgränsen; inte på en global händelse. Händelsen har fortfarande location. Händelselagret ritar ytan när händelsen syns. Ringens regler kontrolleras av tools/dela_data.py och scripts/validate-site.py (footprint_problems).",
+            "type": "object",
+            "required": ["type", "coordinates"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string", "enum": ["Polygon"] },
+              "coordinates": {
+                "type": "array", "minItems": 1, "maxItems": 1,
+                "items": { "type": "array", "minItems": 4, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": -180, "maximum": 180 } } }
+              }
+            }
+          },
           "evidence": {
             "type": "object",
             "properties": {
@@ -60,8 +76,11 @@
             }
           },
           "watch": { "type": "array", "maxItems": 2, "items": { "$ref": "#/$defs/watchVideo" } },
+          "turningPoint": { "description": "Valfritt (#465, #2612, beslut 2026-11-13 punkt 6): vad som stod på spel enligt källan. text är en kort mening per språk som återger vad källan själv säger, sources är id i sources.json och ska också stå i händelsens sources. Visas som rutan \"Vändpunkt enligt källan\", aldrig i lektioner för åk 4–6.", "type": "object", "required": ["text", "sources"], "additionalProperties": false, "properties": { "text": { "type": "object", "required": ["sv"], "properties": { "sv": { "type": "string", "pattern": ".+" } } }, "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } } } },
           "perspectives": { "description": "Valfritt (#558, #2609): samma krig sett från olika sidor, bara på krig (kind war). Namn och periodisering per sida med egen källa; inga anspråk eller tolkningar och inga förskjutna fakta. Visas inte förrän #2610.", "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/perspective" } },
           "review": { "type": "string", "enum": ["draft", "source-checked", "two-sources"] },
+          "born": { "description": "Valfritt, bara på personer (kind person, #2644, beslut 2026-12-01 punkt 10): födelseort.", "type": "object", "required": ["location", "place"], "properties": { "location": { "type": "object", "required": ["type", "coordinates"], "properties": { "type": { "type": "string", "enum": ["Point"] }, "coordinates": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } } } }, "place": { "type": "object", "required": ["sv"] } } },
+          "died": { "description": "Valfritt, bara på personer (kind person): dödsort.", "type": "object", "required": ["location", "place"], "properties": { "location": { "type": "object", "required": ["type", "coordinates"], "properties": { "type": { "type": "string", "enum": ["Point"] }, "coordinates": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } } } }, "place": { "type": "object", "required": ["sv"] } } },
           "lasting": { "description": "Valfritt (#1311): true när händelsen är ett långt tillstånd (något som pågick, till exempel ett rike eller en kultur), inte något som hände. Sätts med källa, i omgångar.", "type": "boolean", "const": true }
         }
       }

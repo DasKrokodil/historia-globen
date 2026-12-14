@@ -1,5 +1,7 @@
 # Gles platsuppspelning (#2554)
 
+> **Delvis ersatt 2026-12-13 av [Följ en plats och tryck Spela](2026-12-13-folj-plats-spela-3557.md) (#3563):** pausen väntar alltid på Fortsätt (ingen automatisk paus på två sekunder), Spela börjar vid platsens första händelse och stegknapparna (−100 … +100, hastigheten) är dolda i glesa platser. Resten gäller.
+
 **Datum:** 2026-12-01
 
 ## Beslut

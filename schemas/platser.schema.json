@@ -18,6 +18,18 @@
           "partOf": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Id för landet (en annan plats i filen, type country) som platsen ingår i (#1947, beslut 2026-11-18). Landet ska ha nameIn. Sök och följ listar platsen under landet; scripts/validate-site.py kontrollerar länken." },
           "intro": { "$ref": "#/$defs/text", "description": "Kort inledning på kortet: vad kortet följer och att det är ett urval (högst cirka 400 tecken per språk, #2353)." },
           "introNotes": { "$ref": "#/$defs/text", "description": "Kartanteckningar om landets rikesperioder, konturens avgränsning och luckor (#2353). Visas hopfällt i Om kartan och källor, inte i inledningen, så att knappen Visa på kartan syns i kortets första skärm." },
+          "history": {
+            "type": "object",
+            "description": "Landets historia i korthet (#2557, steg 3, beslut 2026-12-07): några korta meningar per språk (sv högst 300 tecken, övriga högst 380), skrivna med egna ord ur öppnade källor, med osäkerhet öppet. Visas under namnet på landskortet med rubriken Landets historia i korthet, oberoende av året på tidslinjen. Bara på platser med type country. sources pekar på poster i sources.json och review är högst source-checked (scripts/validate-site.py kontrollerar). Texten visas först när review inte är draft.",
+            "required": ["sv", "en", "de", "es", "fr", "sources", "review"],
+            "additionalProperties": false,
+            "properties": {
+              "sv": { "type": "string", "pattern": ".+", "maxLength": 300 }, "en": { "type": "string", "pattern": ".+", "maxLength": 380 }, "de": { "type": "string", "pattern": ".+", "maxLength": 380 },
+              "es": { "type": "string", "pattern": ".+", "maxLength": 380 }, "fr": { "type": "string", "pattern": ".+", "maxLength": 380 },
+              "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+              "review": { "enum": ["draft", "source-checked"] }
+            }
+          },
           "view": {
             "type": "object",
             "required": ["center", "zoom"],
@@ -81,9 +93,37 @@
             }
           },
           "includeEvents": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "description": "Händelser vid gränsen (id i events.json) som räknas till platsen trots den grova gränsen (#2333, beslut 2026-11-27), också i ett grannlands polygon. Bara när händelsens egen källa placerar den i platsen; scripts/validate-site.py kräver att punkten ligger utanför gränsen men högst INCLUDE_MAX_KM (5 km) från den." },
+          "capitals": {
+            "type": "array",
+            "description": "Dagens huvudstad (#3182, beslut 2026-12-10): en post per stad, samma form som rikenas capitals i empires/index.json men utan polity. Bara på länder och självstyrande områden, inte landskap. Kortet visar raden Huvudstad i dag och kartan en fyrkant på staden när platsen följs i Fokus.",
+            "items": {
+              "type": "object",
+              "required": ["name", "at", "sources", "review"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "$ref": "#/$defs/text" },
+                "wikidata": { "type": "string", "pattern": "^Q[0-9]+$" },
+                "at": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+                "from": { "type": "integer" },
+                "to": { "type": "integer" },
+                "note": { "$ref": "#/$defs/text" },
+                "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+                "review": { "enum": ["draft", "source-checked", "two-sources"] }
+              }
+            }
+          },
           "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
           "review": { "enum": ["draft", "source-checked", "two-sources"] },
-          "placeholder": { "type": "boolean" }
+          "placeholder": { "type": "boolean" },
+          "thin": {
+            "type": "object",
+            "description": "Känt tunt land (#3424, beslut 2026-12-11): landet bryter hållbarhetsriktlinjen (#1269) och det är känt. Bara på type country. Läses inte av appen, bara av scripts/validate-site.py (varningen märks \"känd tunn\" i stället för \"omärkt\") och tests/hallbarhet-test.py (ett omärkt tunt land och en märkning på ett land som håller riktlinjen gör testet rött). reason är ett kort internt skäl på svenska: vad som saknas.",
+            "required": ["reason"],
+            "additionalProperties": false,
+            "properties": {
+              "reason": { "type": "string", "pattern": "\\S", "maxLength": 300 }
+            }
+          }
         }
       }
     }

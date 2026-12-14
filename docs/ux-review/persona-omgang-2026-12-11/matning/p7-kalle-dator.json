@@ -1,0 +1,30 @@
+{
+ "enhet": "dator",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 0,
+ "handlingar": 30,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 19,
+ "tid_s": 296,
+ "möjliga_döda_klick_rader": [
+  {
+   "steg": 9,
+   "cmd": "tryck",
+   "args": [
+    207,
+    675
+   ],
+   "mål": {
+    "tagg": "input",
+    "id": "fb-source",
+    "text": "",
+    "storlek": "348×40"
+   }
+  }
+ ],
+ "konsolfel_unika": [
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+ ],
+ "körmapp_med_skärmbilder": "omgang/vag2/p7-kalle-dator/bild"
+}

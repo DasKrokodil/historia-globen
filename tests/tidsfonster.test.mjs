@@ -58,7 +58,7 @@ test('panelen skriver "N år före" och "om N år", och dagar i fokusläget för
 
 test('listtexter med ental och flertal byter form', () => {
   assert.equal(pluralUi('time.windowYears', 40, { where: '1300-talet' }), '1300-talet · ±40 år');
-  assert.equal(pluralUi('time.windowYearsWords', 40, { where: '1300-talet' }), '1300-talet · även 40 år före och efter');
+  assert.match(pluralUi('time.windowNote', 40, { n: 40 }), /upp till 40 år före eller efter/);
   assert.equal(pluralUi('time.followDays', 1, { name: 'kriget' }), 'Följer kriget · visar 1 dag före och efter');
   assert.equal(pluralUi('time.followDays', 3, { name: 'kriget' }), 'Följer kriget · visar 3 dagar före och efter');
 });

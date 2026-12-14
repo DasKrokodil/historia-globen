@@ -229,3 +229,11 @@ test('Tjuktjerhalvön är Asien och Sankt Lawrence-ön Amerika (#2898)', () => {
   assert.equal(region(64.5, -173), 'Asien');
   assert.equal(region(63.5, -170.5), 'Amerika');
 });
+
+// Cypern (beslut DasKrokodil 2026-12-07, #1832): hela ön är Europa, också norr om 35° N och Norra Cypern. Orterna är ur Natural Earth 1:10m.
+test('hela Cypern är Europa, men Levantkusten och Anatolien är Asien (#1832)', () => {
+  for (const [name, lat, lon] of [['Nicosia', 35.17, 33.36], ['Paphos', 34.77, 32.43], ['Famagusta', 35.12, 33.94], ['Kyrenia', 35.34, 33.32], ['Karpasia', 35.68, 34.58], ['Akrotiri', 34.58, 32.95]])
+    assert.equal(region(lat, lon), 'Europa', name);
+  for (const [name, lat, lon] of [['Latakia', 35.52, 35.78], ['Beirut', 33.89, 35.5], ['Mersin', 36.8, 34.64], ['Alanya', 36.54, 32.0]])
+    assert.equal(region(lat, lon), 'Asien', name);
+});

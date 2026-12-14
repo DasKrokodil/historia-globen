@@ -37,6 +37,9 @@ PARIS = (2.352, 48.857)
 WIEN = (16.373, 48.208)
 BERLIN = (13.383, 52.517)
 RATZEBURG = (10.757, 53.702)  # Q490025
+# #2976, ur Wikidata (Special:EntityData, öppnade 2026-12-07): Poznań Q268, Hamburg Q1055
+POSEN = (16.934, 52.408)
+HAMBURG = (10.0, 53.55)
 # #1750, ur Wikidata: Baltijsk Q5660, Forbach Q22703, Mödlareuth Q672150, Hirschberg Q630383, Amt Neuhaus Q479687,
 # Gangelt Q204793, Frankfurt (Oder) Q4024. Görlitz (Q4077) används inte: Wikidatas punkt ligger i Polen enligt Natural Earth
 BALTIJSK = (19.917, 54.65)
@@ -244,8 +247,21 @@ PUNKTER = [
     *[('habsburgska-riket', WIEN, 'Wien', y, True) for y in (1800, 1804, 1806, 1808, 1811, 1830, 1850, 1867)],
     # Cliopatria ritar Wien som en del av Första franska kejsardömet under ockupationen 1805 och 1809–1810 (se PR)
     *[('franska-kolonialvaldet', WIEN, 'Wien', y, True) for y in (1805, 1809, 1810)],
-    *[('tyska-forbunden', BERLIN, 'Berlin', y, True) for y in (1810, 1813, 1815, 1850, 1866, 1867, 1869, 1870)],
+    *[('tyska-forbunden', BERLIN, 'Berlin', y, True) for y in (1815, 1850, 1866, 1867, 1869, 1870)],
     ('preussen', BERLIN, 'Berlin', 1800, True),
+    # #2976: Cliopatrias polygoner för Rhenförbundet och Tyska förbundet är Preussens territorium. Rhenförbundet 1809–1813 byggs av
+    # medlemsstaterna (Berlin och Königsberg ligger i Preussen, inte i förbundet); Tyska förbundet 1815–1867 utan Östpreussen,
+    # Västpreussen och Posen utom 1848–1851 (Wikipedia, German Confederation), och Hamburg, som var medlem, ligger i det
+    *[('tyska-forbunden', p, n, y, False) for p, n in ((BERLIN, 'Berlin'), (KALININGRAD, 'Königsberg')) for y in (1810, 1813)],
+    *[('preussen', p, n, y, True) for p, n in ((BERLIN, 'Berlin'), (KALININGRAD, 'Königsberg')) for y in (1810, 1813)],
+    *[('tyska-forbunden', p, n, y, False) for p, n in ((KALININGRAD, 'Königsberg'), (POSEN, 'Posen'), (DANZIG, 'Danzig'))
+      for y in (1815, 1830, 1847, 1852, 1860, 1865, 1867)],
+    *[('preussen', p, n, y, True) for p, n in ((KALININGRAD, 'Königsberg'), (POSEN, 'Posen'), (DANZIG, 'Danzig'))
+      for y in (1815, 1830, 1847, 1852, 1860, 1867)],
+    *[('tyska-forbunden', p, n, 1849, True) for p, n in ((KALININGRAD, 'Königsberg'), (POSEN, 'Posen'), (DANZIG, 'Danzig'))],
+    *[('preussen', p, n, 1849, False) for p, n in ((KALININGRAD, 'Königsberg'), (POSEN, 'Posen'), (DANZIG, 'Danzig'))],
+    *[('tyska-forbunden', STETTIN, 'Stettin', y, True) for y in (1815, 1830, 1849, 1860, 1867)],
+    *[('tyska-forbunden', HAMBURG, 'Hamburg', y, True) for y in (1815, 1819, 1820, 1830, 1849, 1853, 1864, 1865, 1866, 1867, 1869, 1870)],
     # Mexikodalen (#1443, DasKrokodils svar A 2026-11-14). Punkterna visar läget som det är, inte som det borde vara: Cliopatrias
     # ytor för Tenochtitlan och Texcoco 1326–1428 ser förväxlade ut och ingen av dem innehåller sin stad, men ytorna står kvar som
     # i källan (rutan Om kartan). Byts ytorna senare, med en andra källa, ska de här punkterna ändras i samma pull request

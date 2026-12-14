@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/quiz@1",
-  "note": "Quizets frågor om tid (#846, beslut 2026-11-12). En fråga pekar bara på befintliga, källkontrollerade händelser i data/handelser/ med id; inga årtal står här. Svaret och avståndet räknas fram ur händelsernas årtal (js/quiz-rules.js, timeQuestion), och ungefärliga årtal (edtf med ~ eller ?, eller precision grövre än år) ger 'cirka' och ett tal avrundat till tiotal. kind 'first': vilken av två händelser kom först (minst 50 år emellan, räknat på starten). kind 'closer': låg den första händelsen närmast den andra eller den tredje i tid (avstånden måste skilja minst 100 år). Facit visar händelsernas källor och en fun fact om någon handlar om just de händelserna.",
+  "note": "Quizets frågor om tid (#846, beslut 2026-11-12). En fråga pekar bara på befintliga, källkontrollerade händelser i data/handelser/ med id; inga årtal står här. Svaret och avståndet räknas fram ur händelsernas årtal (js/quiz-rules.js, timeQuestion), och ungefärliga årtal (edtf med ~ eller ?, eller precision grövre än år) ger 'cirka' och ett tal avrundat till tiotal. kind 'first': vilken av två händelser kom först (minst 50 år emellan, räknat på starten). kind 'closer': låg den första händelsen närmast den andra eller den tredje i tid (avstånden måste skilja minst 100 år). kind 'order' (#3539): tre eller fyra händelser som ska läggas i tidsordning, äldst först, räknat på starten; minst 50 år mellan två grannar i ordningen. En post av sorten first eller order får ha minGap (heltal 2–49, #3541, kalla kriget) för ett kortare avstånd än 50 år; då får inga händelser i frågan ha ungefärligt årtal. Facit visar händelsernas källor och en fun fact om någon handlar om just de händelserna.",
   "questions": [
     { "id": "oxford-tenochtitlan", "kind": "first", "events": ["tenochtitlan", "oxford"] },
     { "id": "qarawiyyin-oxford", "kind": "first", "events": ["oxford", "al-qarawiyyin-grundas"] },
@@ -11,6 +11,29 @@
     { "id": "harvard-machu-picchu", "kind": "first", "events": ["harvard", "machu-picchu"] },
     { "id": "oxford-moai", "kind": "first", "events": ["moai-rapa-nui", "oxford"] },
     { "id": "kamakura-columbus", "kind": "first", "events": ["columbus", "stora-buddha-i-kamakura"] },
-    { "id": "kleopatra-manen", "kind": "closer", "events": ["kleopatra", "cheopspyramiden", "apollo-11"] }
+    { "id": "kleopatra-manen", "kind": "closer", "events": ["kleopatra", "cheopspyramiden", "apollo-11"] },
+    { "id": "ordna-lindisfarne-gustav-vasa", "kind": "order", "events": ["gustav-vasa", "lindisfarne", "konstantinopels-fall", "lanse-aux-meadows"] },
+    { "id": "ordna-columbus-kopernikus-watt", "kind": "order", "events": ["watt-separat-kondensor", "columbus", "kopernikus-de-revolutionibus"] },
+    { "id": "ordna-bastiljen-webben", "kind": "order", "events": ["om-arternas-uppkomst", "www", "stormningen-av-bastiljen", "oktoberrevolutionen"] },
+    { "id": "ordna-karthago-diamantsutran", "kind": "order", "events": ["diamantsutran-trycks", "karthago-grundas", "muhammeds-forsta-uppenbarelse", "vastromerska-rikets-fall"] },
+    { "id": "ordna-mansa-musa-kapkolonin", "kind": "order", "events": ["kapkolonin-1652", "mansa-musa-kairo", "gustav-vasa", "konstantinopels-fall"] },
+    { "id": "ordna-wright-sputnik-paris", "kind": "order", "events": ["parisavtalet", "wright", "sputnik"] },
+    { "id": "ordna-slavhandel-saltmarsch", "kind": "order", "events": ["sydafrikas-forsta-fria-val", "slavhandeln-forbjuds-1807", "saltmarschen"] },
+    { "id": "ordna-sydney-meiji-kina", "kind": "order", "events": ["folkrepubliken-kina-utropas", "forsta-flottan-sydney", "meijirestaurationen"] },
+    { "id": "first-nato-warszawapakten", "kind": "first", "minGap": 5, "events": ["natos-grundande-1949", "warszawapakten-1955"] },
+    { "id": "first-korea-sputnik", "kind": "first", "minGap": 5, "events": ["koreakriget", "sputnik"] },
+    { "id": "ordna-kk-berlin-kuba", "kind": "order", "minGap": 5, "events": ["berlinblockaden-1948", "warszawapakten-1955", "kubakrisen", "berlinmurens-fall"] },
+    { "id": "ordna-kk-kriser", "kind": "order", "minGap": 5, "events": ["koreakriget", "ungernrevolten-1956", "pragvaren", "saigons-fall"] },
+    { "id": "ordna-kk-slutet", "kind": "order", "minGap": 2, "events": ["inf-avtalet-1987", "berlinmurens-fall", "sovjetunionens-upplosning"] },
+    { "id": "first-rostratt-man-kvinnor", "kind": "first", "minGap": 5, "events": ["allman-rostratt-for-man-1911", "kvinnor-rostar-1921"] },
+    { "id": "first-folkpension-parlamentarism", "kind": "first", "minGap": 3, "events": ["folkpensionen-1913", "parlamentarismens-genombrott-1917"] },
+    { "id": "first-barnbidrag-foraldraforsakring", "kind": "first", "minGap": 10, "events": ["allmant-barnbidrag-1948", "foraldraforsakringen-infors-1974"] },
+    { "id": "ordna-valfard-demokrati", "kind": "order", "minGap": 4, "events": ["allman-rostratt-for-man-1911", "parlamentarismens-genombrott-1917", "kvinnor-rostar-1921", "semesterlagen-1938"] },
+    { "id": "ordna-valfard-trygghet", "kind": "order", "minGap": 6, "events": ["folkpensionen-1913", "attatimmarsdagen-blir-lag-1919", "allmant-barnbidrag-1948", "foraldraforsakringen-infors-1974"] },
+    { "id": "first-usa-kvoter-evian", "kind": "first", "minGap": 10, "events": ["usa-invandringslagen-1924", "evian-konferensen-1938"] },
+    { "id": "first-flyktingkonvention-ungern", "kind": "first", "minGap": 5, "events": ["flyktingkonventionen-1951", "sverige-tar-emot-ungerska-flyktingar-1956"] },
+    { "id": "first-turkiet-genve", "kind": "first", "minGap": 10, "events": ["rekryteringsavtalet-med-turkiet", "genevekonferensen-om-indokinas-flyktingar-1979"] },
+    { "id": "ordna-flykt-dorrar", "kind": "order", "minGap": 5, "events": ["usa-invandringslagen-1924", "evian-konferensen-1938", "flyktingkonventionen-1951", "sverige-tar-emot-ungerska-flyktingar-1956"] },
+    { "id": "ordna-flykt-varlden", "kind": "order", "minGap": 5, "events": ["sverige-tar-emot-ungerska-flyktingar-1956", "rekryteringsavtalet-med-turkiet", "genevekonferensen-om-indokinas-flyktingar-1979", "flyktingkrisen-2015-sverige"] }
   ]
 }

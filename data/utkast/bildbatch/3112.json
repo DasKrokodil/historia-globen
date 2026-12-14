@@ -1,0 +1,1529 @@
+{
+  "schema": "historia-globen/bildbatch@1",
+  "status": "förslag",
+  "namn": "3112",
+  "datum": "2026-12-10",
+  "urval": "ids=17 licens=strikt",
+  "redan_bild_eller_utkast": [],
+  "handelser": [
+    {
+      "id": "champlainhavet",
+      "titel": "Champlainhavet",
+      "start": -11049,
+      "plats": "S:t Lawrence- och Ottawadalarna, Kanada och nordöstra USA",
+      "wikidata": "Q1061490",
+      "kandidater": [
+        {
+          "fil": "File:USS Lake Champlain (CVS-39) at sea in 1960.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:USS_Lake_Champlain_(CVS-39)_at_sea_in_1960.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "USN",
+          "datum": "1960-07-01",
+          "datum_original": "1960-07-01",
+          "datum_fil": "2016-11-26 11:52:15",
+          "kredit": "Official US Navy photo NH 97437 ; U.S. Navy National Museum of Naval Aviation photo No. 1996.488.100.019",
+          "beskrivning": "The U.S. Navy aircraft carrier USS Lake Champlain (CVS-39) at sea in July 1960 with various aircraft of Carrier Anti-Submarine Air Group 54 (CVSG-54) on deck. Visible are four Douglas AD-5W Skyraider AEW-aircraft of VAW-12 Det. 34 \"Bats\", several Sikorsky HSS Seabat helicopters of HS-5 \"Nightdippers\" and numerous Grumman S2F Tracker anti-submarine aircraft of VS-22 \"Checkmates\" and VS-32 \"Norsemen\".",
+          "bredd": 5664,
+          "hojd": 4248,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/USS_Lake_Champlain_%28CVS-39%29_at_sea_in_1960.jpg/960px-USS_Lake_Champlain_%28CVS-39%29_at_sea_in_1960.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "USS Lake Champlain (CV-39)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-Military-Navy"
+            ]
+          }
+        },
+        {
+          "fil": "File:Plate 15 Glacial Lakes Algonquin and Iroquois, Lake Erie, and Champlain Sea.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Plate_15_Glacial_Lakes_Algonquin_and_Iroquois,_Lake_Erie,_and_Champlain_Sea.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "H P. Cushing, Frank Leverett and Frank R. Van Horn",
+          "datum": "1931-12-30",
+          "datum_original": "1931-12-30",
+          "datum_fil": "2020-05-05 19:30:37",
+          "kredit": "Geology and Mineral Resources of the Cleveland District, Ohio, Bulletin 818; H P. Cushing, Frank Leverett and Frank R. Van Horn; Geological Survey George Otis Smith, Director; United States Government Printing Office; Washington: 1931",
+          "beskrivning": "Plate 15 Glacial Lakes Algonquin and Iroquois, Lake Erie, and Champlain Sea",
+          "bredd": 1467,
+          "hojd": 1160,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Plate_15_Glacial_Lakes_Algonquin_and_Iroquois%2C_Lake_Erie%2C_and_Champlain_Sea.jpg/960px-Plate_15_Glacial_Lakes_Algonquin_and_Iroquois%2C_Lake_Erie%2C_and_Champlain_Sea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Champlain Sea",
+            "Geology and Mineral Resources of the Cleveland District, Ohio",
+            "Lake Algonquin",
+            "Lake Erie",
+            "Lake Iroquois",
+            "Maps of the history of coastlines in America"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        },
+        {
+          "fil": "File:AIDAvita at Pier 24 Le Champlain at Pier 25 Voyager of the Seas at Pier 27 in Port of Tallinn 5 May 2022.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:AIDAvita_at_Pier_24_Le_Champlain_at_Pier_25_Voyager_of_the_Seas_at_Pier_27_in_Port_of_Tallinn_5_May_2022.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Pjotr Mahhonin",
+          "datum": "2022-05-05 09:49:27",
+          "datum_original": "2022-05-05 09:49:27",
+          "datum_fil": "2026-04-19 08:30:55",
+          "kredit": "Own work",
+          "beskrivning": "AIDAvita at pier 24, Le Champlain at pier 25 and Voyager of the Seas at pier 27 in Port of Tallinn 5 May 2022",
+          "bredd": 2592,
+          "hojd": 1944,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/AIDAvita_at_Pier_24_Le_Champlain_at_Pier_25_Voyager_of_the_Seas_at_Pier_27_in_Port_of_Tallinn_5_May_2022.jpg/960px-AIDAvita_at_Pier_24_Le_Champlain_at_Pier_25_Voyager_of_the_Seas_at_Pier_27_in_Port_of_Tallinn_5_May_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "AIDAvita (ship, 2002) in Tallinn",
+            "Le Champlain (ship, 2018) in Tallinn",
+            "Voyager of the Seas (ship, 1999) in Tallinn"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "okenkulturen-i-danger-cave",
+      "titel": "Ökenkulturen i Danger Cave",
+      "start": -8999,
+      "plats": "Danger Cave, Bonnevillebäckenet, Utah, USA",
+      "wikidata": "Q5215997",
+      "kandidater": [
+        {
+          "fil": "File:Danger Cave UT - NHL.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Danger_Cave_UT_-_NHL.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "F. Weiss, National Park Service",
+          "datum": "1976-07",
+          "datum_original": "1976-07",
+          "datum_fil": "2007-10-03 03:37:52",
+          "kredit": "NPS Focus, National Register of Historic Places",
+          "beskrivning": "View of the opening of Danger Cave , a U.S. National Historic Landmark near Wendover , Utah , United States , featuring artifacts covering a span of approximately 10,000 years. Image was included as part of the cave's nomination to the National Register of Historic Places .",
+          "bredd": 2016,
+          "hojd": 1440,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Danger_Cave_UT_-_NHL.jpg/960px-Danger_Cave_UT_-_NHL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Caves of Utah",
+            "July 1976 in Utah",
+            "Landforms of Tooele County, Utah",
+            "National Historic Landmarks in Utah",
+            "National Register of Historic Places in Tooele County, Utah",
+            "State monuments in Utah"
+          ],
+          "smal": false,
+          "flaggor": [
+            "konstverk"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-Interior-NPS"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "fiberarbeten-i-guitarrerogrottan",
+      "titel": "Snören och behållare i Guitarrerogrottan",
+      "start": -8499,
+      "plats": "Guitarrerogrottan, Callejón de Huaylas, Peru",
+      "wikidata": "Q1554172",
+      "kandidater": [
+        {
+          "fil": "File:Cueva del Guitarrero.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cueva_del_Guitarrero.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Ondando",
+          "datum": "2012-12-02 12:53:54",
+          "datum_original": "2012-12-02 12:53:54",
+          "datum_fil": "2012-12-02 23:00:56",
+          "kredit": "Own work",
+          "beskrivning": "Cueva del guitarrero vista desde Yungay.",
+          "bredd": 960,
+          "hojd": 663,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/1/19/Cueva_del_Guitarrero.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Cueva de Guitarrero"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "las-vegas-kulturen",
+      "titel": "Las Vegas-kulturen i Ecuador",
+      "start": -7999,
+      "plats": "Santa Elenahalvön, Ecuador",
+      "wikidata": "Q2476344",
+      "kandidater": [
+        {
+          "fil": "File:AMANTES DE SUMPA (cropped).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:AMANTES_DE_SUMPA_(cropped).jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Marcos Rivadeneira Silva",
+          "datum": "2021-01-30",
+          "datum_original": "2021-01-30",
+          "datum_fil": "2022-03-04 17:37:47",
+          "kredit": "Own work",
+          "beskrivning": "Amantes de Sumpa, fotografía tomada de Museo de los Amantes de Sumpa in situ.",
+          "bredd": 536,
+          "hojd": 402,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/3/30/AMANTES_DE_SUMPA_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Museo Amantes de Sumpa",
+            "Pre-Columbian human remains"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "smal"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "mannen-fran-kennewick",
+      "titel": "Mannen från Kennewick",
+      "start": -6739,
+      "plats": "Columbia Park vid Columbiafloden, Kennewick, Washington, USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Man seated on caboose of the North Bank Railroad train at the Kennewick train station, September 1908 (WASTATE 1468).jpeg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Man_seated_on_caboose_of_the_North_Bank_Railroad_train_at_the_Kennewick_train_station,_September_1908_(WASTATE_1468).jpeg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "September 1908 date QS:P571,+1908-09-00T00:00:00Z/10",
+          "datum_original": "September 1908 date QS:P571,+1908-09-00T00:00:00Z/10",
+          "datum_fil": "2019-03-02 05:47:10",
+          "kredit": "Washington State Localities Photographs",
+          "beskrivning": "From an album entitled: Seattle Chamber of Commerce Business Men's Excursion to the Inland Empire, September 22-27, 1908 Printed on album page: North Bank R.R. Scene. Hotel at Kennewick with Excursionists. Train at Depot at Kennewick PH Coll 20.4a Subjects (LCTGM): Railroad cabooses--Washington (State)--Kennewick; Railroad stations--Washington (State)--Kennewick; Signs (Notices)--Washington (State)--Kennewick",
+          "bredd": 298,
+          "hojd": 600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Man_seated_on_caboose_of_the_North_Bank_Railroad_train_at_the_Kennewick_train_station%2C_September_1908_%28WASTATE_1468%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "People of Kennewick, Washington",
+            "Trains in Washington (state)"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-US-expired"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "gravhogen-vid-lanse-amour",
+      "titel": "Gravhögen vid L’Anse Amour",
+      "start": -5749,
+      "plats": "L’Anse Amour, Labrador, Kanada",
+      "wikidata": "Q1880587",
+      "kandidater": [
+        {
+          "fil": "File:LAnseAmourNHSC.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:LAnseAmourNHSC.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Magicpiano",
+          "datum": "2013-07-11 10:17:18",
+          "datum_original": "2013-07-11 10:17:18",
+          "datum_fil": "2018-05-21 23:16:03",
+          "kredit": "Own work",
+          "beskrivning": "L'Anse Amour National Historic Site of Canada , Labrador.",
+          "bredd": 1024,
+          "hojd": 680,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/LAnseAmourNHSC.jpg/960px-LAnseAmourNHSC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "L'Anse Amour National Historic Site"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Tumulus Anse Amour Labrador.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tumulus_Anse_Amour_Labrador.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Pierre Gingras",
+          "datum": "2012-07-09 14:23:43",
+          "datum_original": "2012-07-09 14:23:43",
+          "datum_fil": "2020-10-20 14:25:44",
+          "kredit": "Own work",
+          "beskrivning": null,
+          "bredd": 5184,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Tumulus_Anse_Amour_Labrador.jpg/960px-Tumulus_Anse_Amour_Labrador.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "L'Anse Amour National Historic Site"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:20050608-143617 Labrador-AnseAmour TombeauIndien.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:20050608-143617_Labrador-AnseAmour_TombeauIndien.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Emdx",
+          "datum": "2005-06-08",
+          "datum_original": "2005-06-08",
+          "datum_fil": "2010-01-18 21:25:44",
+          "kredit": "Own work",
+          "beskrivning": "The L’Anse-Amour, Labrador, plaque marking the 7,500 years-old burial mound site.",
+          "bredd": 1089,
+          "hojd": 1226,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/20050608-143617_Labrador-AnseAmour_TombeauIndien.jpg/960px-20050608-143617_Labrador-AnseAmour_TombeauIndien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bordeaux plaques in Canada",
+            "Historic Sites and Monuments Board of Canada plaques in Newfoundland and Labrador",
+            "L'Anse Amour National Historic Site"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "konstverk",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{self|cc-by-sa-3.0}}, {{self|GFDL}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0",
+              "self|GFDL"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "keramiken-i-san-jacinto",
+      "titel": "Keramiken i San Jacinto",
+      "start": -4999,
+      "plats": "San Jacinto i departementet Bolívar, norra Colombia",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:General guide to the exhibition halls of the American Museum of Natural History (1945) (14800389013).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_(1945)_(14800389013).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1945",
+          "datum_original": "1945",
+          "datum_fil": "2015-09-24 23:21:52",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14800389013/ Source book page: https://archive.org/stream/generalguide45amer/generalguide45amer#page/n150/mode/1up",
+          "beskrivning": "Identifier : generalguide45amer ( find matches ) Title : General guide to the exhibition halls of the American Museum of Natural History Year : 1911 ( 1910s ) [ This date is incorrect ] Authors : American Museum of Natural History Sherwood, George Herbert, 1876-1937 Lucas, Frederic A. (Frederic Augustus), 1852-1929 Miner, Roy Waldo, 1875-1955 Subjects : American Museum of Natural History Natural history museums Publisher : New York, N.Y. : American Museum of Natural History Contributing Library : American Museum of Natural History Library Digitizing Sponsor : IMLS / LSTA / METRO View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: FICURE OF \\ SI \\ III) \\VO\\1 W: a splendid example of clay modeling from western Mexi-co, illustrating the remarkable ability of these ancient sculptors in depicting torn, and expression LAUGHING CLAY HEAD.An example showing conscioushumor. Clav heads of this typeare said to be parts of completefigures. Thev come from cen-tral Vera Cruz. Nearly all thefigures are laughing or smilingin a verv contagious manner ■ 4 Text Appearing After Image: MAYA VASEWITH FIGUREPAINTING. FromSan Jacinto, Salva-dor. Not only doesit illustrate greatskill in depictingattitudes, but seemsto indicate a re-markable sense ofhumor in the artists 49 J INDIANS OF SOUTH AMERICA (Index Flan, p. /-, Second Floor, Hall X) This hall contains Indian exhibits from allrhc South American countries except Para-guay and Uraguay. The largest portion ofthese illustrate the prehistory of the peoplesof Peru and Bolivia and are arranged in thefront of the hall. Unlike the ancient peoples of Mexico andCentral America, the Peruvians had no writ-ten language. They were tillers of the soiland raised potatoes, oca, quinua, beans, coca,and cotton. They domesticated the llama,which was used as a beast of burden. Theyexcelled in the manufacture and decorationof pottery vessels, in metal work, and in tex-tile fabrics. Their gold and silver objects, such asbeads, cups, pins, plates, and car ornaments,show a high degree of skill in the beating,soldering, and casting of metal Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 1874,
+          "hojd": 2497,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_%281945%29_%2814800389013%29.jpg/960px-General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_%281945%29_%2814800389013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "General guide to the exhibition halls of the American Museum of Natural History (1945)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning",
+            "licens-risk"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "Public domain",
+            "skal": [
+              "risk: public domain bara i USA (pd-us-not-renewed): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{PD-US-not-renewed}}. Commons API (LicenseShortName): \"Public domain\". Att kontrollera: public domain bara i USA (pd-us-not-renewed): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet.",
+            "risker": [
+              "public domain bara i USA (pd-us-not-renewed): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "mallar": [
+              "PD-US-not-renewed"
+            ]
+          }
+        },
+        {
+          "fil": "File:General guide to the exhibition halls of the American Museum of Natural History (1939) (14595123949).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_(1939)_(14595123949).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1939",
+          "datum_original": "1939",
+          "datum_fil": "2015-09-24 22:56:25",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14595123949/ Source book page: https://archive.org/stream/generalguide39amer/generalguide39amer#page/n139/mode/1up",
+          "beskrivning": "Identifier : generalguide39amer ( find matches ) Title : General guide to the exhibition halls of the American Museum of Natural History Year : 1911 ( 1910s ) [ This date is incorrect ] Authors : American Museum of Natural History Sherwood, George Herbert, 1876-1937 Lucas, Frederic A. (Frederic Augustus), 1852-1929 Miner, Roy Waldo, 1875-1955 Subjects : American Museum of Natural History Natural history museums Publisher : New York, N.Y. : American Museum of Natural History Contributing Library : American Museum of Natural History Library Digitizing Sponsor : IMLS / LSTA / METRO View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: FIGURE OF A SEATED AZTEC WOMAN. A splendid example of clay modeling from westernMexico illustrating the remarkable ability of the sculptors of these ancient peoples in depicting form and expression LAUGHING CLAY HEAD. An example showing con-scious humor. Clay heads ofthis type arc said to be partsof complete figures. Theycome from central Vera Cruz.Nearly all the figures arelaughing or smiling in a ver\\contagious manner Text Appearing After Image: \\ MAYA VASEWITH FIGUREPAINTING. FromSan Jacinto, Salva-dor. Not only doesit illustrate greatskill in depictingattitudes, but seemsto indicate a re-markable sense ofminor in theartists Indians of South America (Index Plan, p. 17, Floor II, Hall 8) This hall contains exhibits from theIndians of South America. With the ex-ception of Paraguay and Uruguay all ofthe South American countries are repre-sented in the collections. The largest por-tion of these illustrate the prehistory ofthe peoples of Peru and Bolivia and arearranged in the front of the hall. Unlike the ancient peoples of Mexicoand Central America, the Peruvians hadno written language. They were tillers ofthe soil and raised maize, potatoes, oca,quinua, beans, coca, and cotton. Theydomesticated the llama, which was usedas beast of burden. They excelled in themanufacture and decoration of pottery vessels, in metal work, and in textilefabrics. In the cases directly in front of the en-trance, the gold and silver objects, suchas b Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 1800,
+          "hojd": 2593,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_%281939%29_%2814595123949%29.jpg/960px-General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_%281939%29_%2814595123949%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "General guide to the exhibition halls of the American Museum of Natural History (1939)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning",
+            "licens-risk"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "Public domain",
+            "skal": [
+              "risk: public domain bara i USA (pd-us-no-notice): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{PD-US-no notice}}. Commons API (LicenseShortName): \"Public domain\". Att kontrollera: public domain bara i USA (pd-us-no-notice): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet.",
+            "risker": [
+              "public domain bara i USA (pd-us-no-notice): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "mallar": [
+              "PD-US-no notice"
+            ]
+          }
+        },
+        {
+          "fil": "File:Handicrafts San Jacinto.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Handicrafts_San_Jacinto.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "User: (WT-shared) J Martinez R at wts wikivoyage",
+          "datum": "11 August 2009 (original upload date)",
+          "datum_original": "11 August 2009 (original upload date)",
+          "datum_fil": "2013-01-03 19:41:45",
+          "kredit": "own work by the original uploader",
+          "beskrivning": "Handicrafts, Plaza de San Jacinto, in San Angel, Mexico City, 2009.",
+          "bredd": 640,
+          "hojd": 480,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Handicrafts_San_Jacinto.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Pottery in Mexico",
+            "San Ángel"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "Cc-by-sa-all"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "valdiviakulturen",
+      "titel": "Valdiviakulturen i Ecuador",
+      "start": -3599,
+      "plats": "Real Alto i Chanduydalen, Ecuador",
+      "wikidata": "Q1755426",
+      "kandidater": [
+        {
+          "fil": "File:Figurilla de Valdivia.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Figurilla_de_Valdivia.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Ministerio de Cultura y Patrimonio del Ecuador",
+          "datum": "2014-07-15 19:16:48",
+          "datum_original": "2014-07-15 19:16:48",
+          "datum_fil": "2014-07-16 00:25:07",
+          "kredit": "www.culturaypatrimonio.gob.ec",
+          "beskrivning": "Figurilla femenina de Valdivia (3.900 a.cC)",
+          "bredd": 362,
+          "hojd": 720,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/02/Figurilla_de_Valdivia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Sculptures in the Museo Nacional del Ecuador",
+            "Sculptures of females",
+            "Valdivian figurines"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "konstverk",
+            "smal",
+            "staende"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "bollplanerna-i-el-tajin",
+      "titel": "El Tajín, staden med flest bollplaner",
+      "start": 600,
+      "plats": "El Tajín, Veracruz, Mexiko",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:El Tajin, Pyramid of the Niches (20064136414).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:El_Tajin,_Pyramid_of_the_Niches_(20064136414).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Arian Zwegers from Brussels, Belgium",
+          "datum": "2015-04-16 10:06",
+          "datum_original": "2015-04-16 10:06",
+          "datum_fil": "2017-08-25 10:35:32",
+          "kredit": "El Tajin, Pyramid of the Niches",
+          "beskrivning": "El Tajin, Pyramid of the Niches (south-west side) El Tajin is a pre-Columbian archeological site in southern Mexico and is one of the largest and most important cities of the Classic era of Mesoamerica. A part of the Classic Veracruz culture, El Tajin flourished from 600 to 1200 C.E. and during this time numerous temples, palaces, ballcourts, and pyramids were built. El Tajin was named a World Heritage site in 1992, thanks to its cultural importance and its architecture. This architecture includes the use of decorative niches and cement in forms unknown in the rest of Mesoamerica. Its best-known monument is the Pyramid of the Niches, but other important monuments include the Arroyo Group, the North and South Ballcourts and the palaces of Tajin Chico. In total there have been 20 ballcourts discovered at this site, (the last 3 being discovered in March 2013). The Pyramid of the Niches is also known as Pyramid of Papantla, Pyramid of the Seven Stories and the Temple of the Niches. It has become the focus of the El Tajin site because of its unusual design and good state of preservation. It was prominent in ancient times as well. A large quantity of sculpture was recovered from this pyramid. The building is mostly constructed of carefully cut and crafted flagstones, the largest of which is estimated to be about eight metric tons in weight. The stones, especially around the niches are fitted together as to need a minimum amount of lime and earth mortar. The structure originally was covered in stucco which served as the base for paint. The pyramid has seven stories. Each of these consists of a sloping base wall called a talud and a vertical wall called a tablero, which was fairly common in Mesoamerica. What is unusual about this construction and others in the city are the addition of decorative niches with the top capped by what Jose Garcia Payon called a \"flying cornice,\" a triangular overhang. The stones are arranged in controlled lines and delicate proportions. Originally the structure was painted a dark red with the niches in black intended to deepen the shadows of the recessed niches. Niches are also found underneath the stairway along the east face, which indicates that the stairway was a later addition. The niches on the original structure, not counting those on the later stairway, total 365, the solar year. At the top of the pyramid there were tablets framed by grotesque serpent-dragons. The ritual function of the building is not primarily calendaric. The deep niches imitate caves, which long have been considered to be passageways to the underworld, where many of the gods reside. The most important part of the structure was the temple that was on top of this pyramid; however, this was completely destroyed and little is known about what it might have looked like. Sculpture from the temple is largely fragmentary. The larger tablets have depictions of the rain god, or a ruler dressed as the deity, involved in several ritual or mythological scenes. This seems to have been the most important god of the culture as other depictions are found in other places at the site. His appearance here underlies the significance of this pyramid. (source: en.wikipedia.org/wiki/El_Taj%C3%ADn )",
+          "bredd": 5184,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/El_Tajin%2C_Pyramid_of_the_Niches_%2820064136414%29.jpg/960px-El_Tajin%2C_Pyramid_of_the_Niches_%2820064136414%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Pyramid of the Niches, Tajín"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:El Tajin, Pyramid of the Niches (20498729900).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:El_Tajin,_Pyramid_of_the_Niches_(20498729900).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Arian Zwegers from Brussels, Belgium",
+          "datum": "2015-04-16 11:20",
+          "datum_original": "2015-04-16 11:20",
+          "datum_fil": "2018-04-14 16:01:33",
+          "kredit": "El Tajin, Pyramid of the Niches",
+          "beskrivning": "El Tajin, Pyramid of the Niches (east side) El Tajin is a pre-Columbian archeological site in southern Mexico and is one of the largest and most important cities of the Classic era of Mesoamerica. A part of the Classic Veracruz culture, El Tajin flourished from 600 to 1200 C.E. and during this time numerous temples, palaces, ballcourts, and pyramids were built. El Tajin was named a World Heritage site in 1992, thanks to its cultural importance and its architecture. This architecture includes the use of decorative niches and cement in forms unknown in the rest of Mesoamerica. Its best-known monument is the Pyramid of the Niches, but other important monuments include the Arroyo Group, the North and South Ballcourts and the palaces of Tajin Chico. In total there have been 20 ballcourts discovered at this site, (the last 3 being discovered in March 2013). The Pyramid of the Niches is also known as Pyramid of Papantla, Pyramid of the Seven Stories and the Temple of the Niches. It has become the focus of the El Tajin site because of its unusual design and good state of preservation. It was prominent in ancient times as well. A large quantity of sculpture was recovered from this pyramid. The building is mostly constructed of carefully cut and crafted flagstones, the largest of which is estimated to be about eight metric tons in weight. The stones, especially around the niches are fitted together as to need a minimum amount of lime and earth mortar. The structure originally was covered in stucco which served as the base for paint. The pyramid has seven stories. Each of these consists of a sloping base wall called a talud and a vertical wall called a tablero, which was fairly common in Mesoamerica. What is unusual about this construction and others in the city are the addition of decorative niches with the top capped by what Jose Garcia Payon called a \"flying cornice,\" a triangular overhang. The stones are arranged in controlled lines and delicate proportions. Originally the structure was painted a dark red with the niches in black intended to deepen the shadows of the recessed niches. Niches are also found underneath the stairway along the east face, which indicates that the stairway was a later addition. The niches on the original structure, not counting those on the later stairway, total 365, the solar year. At the top of the pyramid there were tablets framed by grotesque serpent-dragons. The ritual function of the building is not primarily calendaric. The deep niches imitate caves, which long have been considered to be passageways to the underworld, where many of the gods reside. The most important part of the structure was the temple that was on top of this pyramid; however, this was completely destroyed and little is known about what it might have looked like. Sculpture from the temple is largely fragmentary. The larger tablets have depictions of the rain god, or a ruler dressed as the deity, involved in several ritual or mythological scenes. This seems to have been the most important god of the culture as other depictions are found in other places at the site. His appearance here underlies the significance of this pyramid. The stairway to the temple is adorned on the sides with frets, which are called xicalcoliuhqui . It is thought to symbolize lightning and while it is common in Mesoamerica, it is a very prominent motif here. These frets were probably painted blue as they were on other buildings, where remains of paint have been found. At the top of the stairway were probably two large three-dimensional stelae. One has survived mostly intact and is now in the site museum. Off the stairs and leading east from the pyramid are large round stone with holes in the middle, in which were probably placed banners. The interior of the pyramid is rocks and earth. This fill is strained between the sloping walls which become the taluds of each level of the pyramid. (source: en.wikipedia.org/wiki/El_Taj%C3%ADn )",
+          "bredd": 4988,
+          "hojd": 3308,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/El_Tajin%2C_Pyramid_of_the_Niches_%2820498729900%29.jpg/960px-El_Tajin%2C_Pyramid_of_the_Niches_%2820498729900%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Pyramid of the Niches, Tajín"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:El Tajin, Pyramid of the Niches (20686703945).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:El_Tajin,_Pyramid_of_the_Niches_(20686703945).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Arian Zwegers from Brussels, Belgium",
+          "datum": "2015-04-16 10:08",
+          "datum_original": "2015-04-16 10:08",
+          "datum_fil": "2017-08-25 10:35:25",
+          "kredit": "El Tajin, Pyramid of the Niches",
+          "beskrivning": "El Tajin, Pyramid of the Niches (west side) El Tajin is a pre-Columbian archeological site in southern Mexico and is one of the largest and most important cities of the Classic era of Mesoamerica. A part of the Classic Veracruz culture, El Tajin flourished from 600 to 1200 C.E. and during this time numerous temples, palaces, ballcourts, and pyramids were built. El Tajin was named a World Heritage site in 1992, thanks to its cultural importance and its architecture. This architecture includes the use of decorative niches and cement in forms unknown in the rest of Mesoamerica. Its best-known monument is the Pyramid of the Niches, but other important monuments include the Arroyo Group, the North and South Ballcourts and the palaces of Tajin Chico. In total there have been 20 ballcourts discovered at this site, (the last 3 being discovered in March 2013). The Pyramid of the Niches is also known as Pyramid of Papantla, Pyramid of the Seven Stories and the Temple of the Niches. It has become the focus of the El Tajin site because of its unusual design and good state of preservation. It was prominent in ancient times as well. A large quantity of sculpture was recovered from this pyramid. The building is mostly constructed of carefully cut and crafted flagstones, the largest of which is estimated to be about eight metric tons in weight. The stones, especially around the niches are fitted together as to need a minimum amount of lime and earth mortar. The structure originally was covered in stucco which served as the base for paint. The pyramid has seven stories. Each of these consists of a sloping base wall called a talud and a vertical wall called a tablero, which was fairly common in Mesoamerica. What is unusual about this construction and others in the city are the addition of decorative niches with the top capped by what Jose Garcia Payon called a \"flying cornice,\" a triangular overhang. The stones are arranged in controlled lines and delicate proportions. Originally the structure was painted a dark red with the niches in black intended to deepen the shadows of the recessed niches. Niches are also found underneath the stairway along the east face, which indicates that the stairway was a later addition. The niches on the original structure, not counting those on the later stairway, total 365, the solar year. At the top of the pyramid there were tablets framed by grotesque serpent-dragons. The ritual function of the building is not primarily calendaric. The deep niches imitate caves, which long have been considered to be passageways to the underworld, where many of the gods reside. The most important part of the structure was the temple that was on top of this pyramid; however, this was completely destroyed and little is known about what it might have looked like. Sculpture from the temple is largely fragmentary. The larger tablets have depictions of the rain god, or a ruler dressed as the deity, involved in several ritual or mythological scenes. This seems to have been the most important god of the culture as other depictions are found in other places at the site. His appearance here underlies the significance of this pyramid. (source: en.wikipedia.org/wiki/El_Taj%C3%ADn )",
+          "bredd": 5184,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/El_Tajin%2C_Pyramid_of_the_Niches_%2820686703945%29.jpg/960px-El_Tajin%2C_Pyramid_of_the_Niches_%2820686703945%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "April 2015",
+            "Pyramid of the Niches, Tajín"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "tidig-medeltid"
+    },
+    {
+      "id": "joya-de-ceren-begravs",
+      "titel": "Mayabyn Joya de Cerén begravs under aska",
+      "start": 600,
+      "plats": "Joya de Cerén, Zapotitándalen, El Salvador",
+      "wikidata": "Q27985",
+      "kandidater": [
+        {
+          "fil": "File:ES Joya Ceren 05 2012 Estructura 9 Area 2 Tamazcal wide angle 1479.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:ES_Joya_Ceren_05_2012_Estructura_9_Area_2_Tamazcal_wide_angle_1479.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Mariordo (Mario Roberto Duran Ortiz)",
+          "datum": "2012-05-16",
+          "datum_original": "2012-05-16",
+          "datum_fil": "2012-05-18 04:54:07",
+          "kredit": "Own work",
+          "beskrivning": "Panoramic view of the Tamazcal (Structure 9) excavated at Area 2. Remains of maya village of Joya de Cerén buried by volcano eruption around A.D. 600 (El Salvador).",
+          "bredd": 2100,
+          "hojd": 1398,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/ES_Joya_Ceren_05_2012_Estructura_9_Area_2_Tamazcal_wide_angle_1479.JPG/960px-ES_Joya_Ceren_05_2012_Estructura_9_Area_2_Tamazcal_wide_angle_1479.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Joya de Cerén"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "tidig-medeltid"
+    },
+    {
+      "id": "sunset-crater-bildas",
+      "titel": "Askkäglan Sunset Crater bildas",
+      "start": 1085,
+      "plats": "Sunset Crater, norra Arizona, USA",
+      "wikidata": "Q8554430",
+      "kandidater": [
+        {
+          "fil": "File:Sunset Crater10.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sunset_Crater10.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "National Park Service",
+          "datum": "Unknown date",
+          "datum_original": "Unknown date",
+          "datum_fil": "2014-06-19 04:06:18",
+          "kredit": "http://photo.itc.nps.gov/storage/images/sucr/sucr-Full.00003.html [ dead link ]",
+          "beskrivning": "Sunset Crater Volcano, Arizona, USA.",
+          "bredd": 2936,
+          "hojd": 1972,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Sunset_Crater10.jpg/960px-Sunset_Crater10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Aerial photographs of Sunset Crater",
+            "Volcanic craters"
+          ],
+          "smal": false,
+          "flaggor": [],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-Interior-NPS"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "medeltid"
+    },
+    {
+      "id": "lima-grundas-1535",
+      "titel": "Pizarro grundar Lima",
+      "start": 1535,
+      "plats": "Lima, i Rímacdalen",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Basílica Catedral Metropolitana de Lima (cropped).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Catedral_Metropolitana_de_Lima_(cropped).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "David Felipe Ruiz Hoyos",
+          "datum": "2016-02-29 17:41:09",
+          "datum_original": "2016-02-29 17:41:09",
+          "datum_fil": "2023-09-05 15:11:34",
+          "kredit": "Own work",
+          "beskrivning": "El 11 de marzo de 1540, cinco años después de fundada la ciudad de Lima, se inauguró la primera iglesia levantada por Francisco Pizarro. El 14 de mayo de 1541 fue elegida en Catedral por Pablo III y en Iglesia Metropolitana en 1546. Uno de los momentos más importantes en su historia fue la visita del Papa Juan Pablo II el 1ero de febrero de 1985, en que por primera vez un sucesor de Pedro estuvo en ella.",
+          "bredd": 3439,
+          "hojd": 2323,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Bas%C3%ADlica_Catedral_Metropolitana_de_Lima_%28cropped%29.jpg/960px-Bas%C3%ADlica_Catedral_Metropolitana_de_Lima_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Archiepiscopal Palace of Lima",
+            "Facade of the Catedral de Lima"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Historic Center of Lima - 54548441955.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Historic_Center_of_Lima_-_54548441955.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "xiquinhosilva",
+          "datum": "2023-12-28 13:46:10",
+          "datum_original": "2023-12-28 13:46:10",
+          "datum_fil": "2026-04-25 19:56:46",
+          "kredit": "https://www.flickr.com/photos/xiquinho/54548441955/",
+          "beskrivning": "Lima’s Historic Center, the heart of Peru’s capital, is a UNESCO World Heritage site founded in 1535 by Francisco Pizarro as the \"City of Kings.\" Spanning the area around the Plaza Mayor, it features colonial architecture, including the Government Palace, the Cathedral of Lima, and the Monastery of San Francisco with its catacombs. Rich in history, it showcases a blend of Spanish and indigenous influences through its balconied buildings, churches, and plazas like Plaza San Martín. Despite challenges from earthquakes and urban growth, this vibrant district remains a cultural hub, freely accessible to visitors exploring Peru’s past.",
+          "bredd": 3000,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Historic_Center_of_Lima_-_54548441955.jpg/960px-Historic_Center_of_Lima_-_54548441955.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Historic Centre of Lima",
+            "Jirón Conde de Superunda, Lima",
+            "Jirón Conde de Superunda (cuadra 1), Lima",
+            "Plaza Perú (Lima)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Historic Center of Lima - 54548334678.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Historic_Center_of_Lima_-_54548334678.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "xiquinhosilva",
+          "datum": "2023-12-28 11:18:55",
+          "datum_original": "2023-12-28 11:18:55",
+          "datum_fil": "2026-04-25 20:12:29",
+          "kredit": "https://www.flickr.com/photos/xiquinho/54548334678/",
+          "beskrivning": "Lima’s Historic Center, the heart of Peru’s capital, is a UNESCO World Heritage site founded in 1535 by Francisco Pizarro as the \"City of Kings.\" Spanning the area around the Plaza Mayor, it features colonial architecture, including the Government Palace, the Cathedral of Lima, and the Monastery of San Francisco with its catacombs. Rich in history, it showcases a blend of Spanish and indigenous influences through its balconied buildings, churches, and plazas like Plaza San Martín. Despite challenges from earthquakes and urban growth, this vibrant district remains a cultural hub, freely accessible to visitors exploring Peru’s past.",
+          "bredd": 3000,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Historic_Center_of_Lima_-_54548334678.jpg/960px-Historic_Center_of_Lima_-_54548334678.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Buildings in the Historic Centre of Lima",
+            "Lima City Hall",
+            "Plaza Mayor (Lima)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "inka"
+    },
+    {
+      "id": "vicekungadomet-peru-1542",
+      "titel": "Vicekungadömet Peru inrättas",
+      "start": 1542,
+      "plats": "Lima, huvudstad i vicekungadömet Peru",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:(CCC No. 35, 1927) - Artistico Trabajo Nacional. Objetos de Plata Tallada. (4).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:(CCC_No._35,_1927)_-_Artistico_Trabajo_Nacional._Objetos_de_Plata_Tallada._(4).png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "The West Coast Leader, Ltd.",
+          "datum": "Noviembre, 1927 [pub.]",
+          "datum_original": "Noviembre, 1927 [pub.]",
+          "datum_fil": "2026-06-05 21:50:18",
+          "kredit": "Ciudad y Campo y Caminos",
+          "beskrivning": "«ABAJO: Plato de gran tamaño con el escudo de armas de Francisco Pizarro y que junto con muchos otros existe en la casa Zettel & Kohler.»",
+          "bredd": 1348,
+          "hojd": 1360,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/%28CCC_No._35%2C_1927%29_-_Artistico_Trabajo_Nacional._Objetos_de_Plata_Tallada._%284%29.png/960px-%28CCC_No._35%2C_1927%29_-_Artistico_Trabajo_Nacional._Objetos_de_Plata_Tallada._%284%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1927 in Lima",
+            "Ciudad y Campo y Caminos, Issue 35",
+            "Coats of arms of the Viceroyalty of Peru"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Peru-photo"
+            ]
+          }
+        },
+        {
+          "fil": "File:Atlas-heliche-callao-01.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Atlas-heliche-callao-01.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Leonardo de Ferrari",
+          "datum": "1655",
+          "datum_original": "1655",
+          "datum_fil": "2024-02-07 12:48:26",
+          "kredit": "National Archives of Sweden",
+          "beskrivning": "Callao , Hafenstadt in Peru. Darstellung aus dem Atlas des Marquis von Heliche .",
+          "bredd": 8029,
+          "hojd": 5709,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Atlas-heliche-callao-01.png/960px-Atlas-heliche-callao-01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "17th-century maps of El Callao",
+            "Atlas of Leonardo de Ferrari",
+            "Viceroyalty of Peru"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old"
+            ]
+          }
+        },
+        {
+          "fil": "File:Coat of Arms of the Kingdom of Peru completed in 1616.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_Kingdom_of_Peru_completed_in_1616.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Felipe Huaman Puma de Ayala",
+          "datum": "1616 date QS:P571,+1616-00-00T00:00:00Z/9",
+          "datum_original": "1616 date QS:P571,+1616-00-00T00:00:00Z/9",
+          "datum_fil": "2024-04-05 17:24:01",
+          "kredit": "https://www.getty.edu/art/collection/object/107SZV",
+          "beskrivning": "Coat of Arms of the Kingdom of Peru",
+          "bredd": 1921,
+          "hojd": 2999,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Coat_of_Arms_of_the_Kingdom_of_Peru_completed_in_1616.jpg/960px-Coat_of_Arms_of_the_Kingdom_of_Peru_completed_in_1616.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1616 paintings",
+            "Coats of arms of the Viceroyalty of Peru",
+            "Guamán Poma exhibits",
+            "Inca",
+            "Inca Empire",
+            "Maps and documents in the Archivo General de Indias",
+            "Martín de Murúa"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-zero"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "inka"
+    },
+    {
+      "id": "florentinerkodexen-blir-klar-1569",
+      "titel": "Florentinerkodexen om nahuas värld",
+      "start": 1569,
+      "plats": "Tlatelolco, Mexico City (punkten är staden)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:General History of the Things of New Spain by Fray Bernardino de Sahagún- The Florentine Codex WDL10096.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:General_History_of_the_Things_of_New_Spain_by_Fray_Bernardino_de_Sahag%C3%BAn-_The_Florentine_Codex_WDL10096.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Sahagún, Bernardino de, 1499-1590",
+          "datum": "1577 date QS:P571,+1577-00-00T00:00:00Z/9",
+          "datum_original": "1577 date QS:P571,+1577-00-00T00:00:00Z/9",
+          "datum_fil": "2014-03-12 11:39:52",
+          "kredit": "http://www.wdl.org/media/10096/service/thumbnail/6000x6000/1/1.jpg Gallery: http://www.wdl.org/en/item/10096/",
+          "beskrivning": "Historia general de las cosas de nueva España (General history of the things of New Spain) is an encyclopedic work about the people and culture of central Mexico compiled by Fray Bernardino de Sahagún (1499–1590), a Franciscan missionary who arrived in Mexico in 1529, eight years after completion of the Spanish conquest by Hernan Cortés. Commonly called the Florentine Codex , the manuscript came into the possession of the Medici no later than 1588 and is now in the Medicea Laurenziana Library in Florence. Sahagún began conducting research into indigenous cultures in the 1540s, using a methodology that scholars consider to be a precursor to modern anthropological field technique. His motives were primarily religious: he believed that to convert the natives to Christianity and eradicate their devotion to false gods, it was necessary to understand those gods and the hold they had on the Aztec people. Sahagún was repelled by much of native culture, but he also came to admire many qualities of the Aztecs. As he wrote in the prologue to Book I of his work, the Mexicans “are held to be barbarians and of very little worth; in truth, however, in matters of culture and refinement, they are a step ahead of other nations that presume to be quite politic.” Sahagún gained the assistance of two important indigenous groups: the elders of a number of towns in central Mexico ( principales ) and Nahua students and former students at the College of Santa Cruz in Tlatelolco, where Sahagún worked for much of his time in Mexico. The principales answered questionnaires prepared by Sahagún about their culture and religion, and their responses were recorded in their own pictorial form of writing. The Nahua students interpreted the images and expanded the answers, phonetically transcribing Nahuatl using Latin letters. Sahagún then reviewed the Nahuatl text and added his own Spanish translation. The whole process took almost 30 years and finally was completed in 1575–77, when Sahagún had a new and complete copy of the manuscript prepared. It then was taken to Spain by Fray Rodrigo de Sequera, commissary general of the Franciscans and a supporter of Sahagún’s work. The 12 books of the codex originally were bound in four volumes but later rebound into three. The work is arranged in two columns: on the right is the original Nahuatl text, on the left is Sahagún’s Spanish translation. The 2,468 magnificent illustrations, made by the students, are mostly in the left-hand column, where the text is shorter. The illustrations combine the syntactic and symbolic traits of the ancient Nahua tradition of painting-writing with the formal qualities of European Renaissance painting. Aztec gods; Aztec mythology; Aztecs; Clothing and dress; Codex; Florentine Codex; Indians of Mexico; Indigenous peoples; Mesoamerica; Natural history; Rituals",
+          "bredd": 1024,
+          "hojd": 1481,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/General_History_of_the_Things_of_New_Spain_by_Fray_Bernardino_de_Sahag%C3%BAn-_The_Florentine_Codex_WDL10096.jpg/960px-General_History_of_the_Things_of_New_Spain_by_Fray_Bernardino_de_Sahag%C3%BAn-_The_Florentine_Codex_WDL10096.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "16th-century bookbinding",
+            "General History of the Things of New Spain by Fray Bernardino de Sahagún",
+            "Manuscripts from the World Digital Library",
+            "Natural history book covers"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "renassans"
+    },
+    {
+      "id": "pueblorevolten-1680",
+      "titel": "Pueblorevolten",
+      "start": 1680,
+      "plats": "Santa Fe och puebloerna i Nya Mexiko, USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Loren Mozley Pueblo Revolt 1680 installed 1936 ABQ NM.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Loren_Mozley_Pueblo_Revolt_1680_installed_1936_ABQ_NM.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Loren Mozley for TRAP (USgov), 1936",
+          "datum": "1936-01-01",
+          "datum_original": "1936-01-01",
+          "datum_fil": "2023-03-07 20:48:08",
+          "kredit": "Derivative of File:First floor WPA mural at elevator at the U.S. Courthouse, Albuquerque, New Mexico LCCN2013634301.tif",
+          "beskrivning": "Loren Mozley Pueblo Revolt 1680 installed 1936 ABQ NM",
+          "bredd": 4845,
+          "hojd": 1469,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Loren_Mozley_Pueblo_Revolt_1680_installed_1936_ABQ_NM.jpg/960px-Loren_Mozley_Pueblo_Revolt_1680_installed_1936_ABQ_NM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1936 in art",
+            "Justice Tempered with Mercy (Uphold the Right, Prevent the Wrong)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        },
+        {
+          "fil": "File:Taos Pueblo Church2.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Taos_Pueblo_Church2.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": null,
+          "datum": "2009-09-23 20:41:19",
+          "datum_original": null,
+          "datum_fil": "2009-09-23 20:41:19",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 2138,
+          "hojd": 1645,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Taos_Pueblo_Church2.jpg/960px-Taos_Pueblo_Church2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Mission San Geronimo de Taos"
+          ],
+          "smal": false,
+          "flaggor": [
+            "datum-osakert",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Map of the Pueblo republic.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Map_of_the_Pueblo_republic.png",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Plumber",
+          "datum": "2026-07-31",
+          "datum_original": "2026-07-31",
+          "datum_fil": "2026-08-01 00:09:26",
+          "kredit": "File:Santa Fe de Nuevo Mexico in Mexico (1824).svg",
+          "beskrivning": "Map of the Pueblo republic in the aftermath of the Pueblo Revolt with maximum claims, 1680-1692. This can also be used as a de facto map of the maximum claims of the Cantón de Nuevo México during the Río Arriba Rebellion of 1837.",
+          "bredd": 1189,
+          "hojd": 664,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Map_of_the_Pueblo_republic.png/960px-Map_of_the_Pueblo_republic.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1680s maps of New Mexico"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-zero"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "barock"
+    },
+    {
+      "id": "jordbavningen-i-port-royal-1692",
+      "titel": "Jordbävningen i Port Royal",
+      "start": 1692,
+      "plats": "Port Royal, Jamaica",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Port Royal earthquake 1692 by Jan Luyken and Pieter van der Aa.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Port_Royal_earthquake_1692_by_Jan_Luyken_and_Pieter_van_der_Aa.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Jan Luyken",
+          "datum": "after 1692 date QS:P,+1692-00-00T00:00:00Z/7,P1319,+1692-00-00T00:00:00Z/9",
+          "datum_original": "after 1692 date QS:P,+1692-00-00T00:00:00Z/7,P1319,+1692-00-00T00:00:00Z/9",
+          "datum_fil": "2020-07-16 12:12:54",
+          "kredit": "https://www.theguardian.com/cities/2016/mar/24/story-cities-9-kingston-jamaica-richest-wickedest-city-world#img-1",
+          "beskrivning": "Port Royal earthquake 1692 by Jan Luyken and Pieter van der Aa",
+          "bredd": 5651,
+          "hojd": 3390,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Port_Royal_earthquake_1692_by_Jan_Luyken_and_Pieter_van_der_Aa.jpg/960px-Port_Royal_earthquake_1692_by_Jan_Luyken_and_Pieter_van_der_Aa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1690s engravings",
+            "1692 Jamaica earthquake",
+            "History of Port Royal",
+            "Pieter van der Aa",
+            "Prints by Jan Luyken"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old"
+            ]
+          }
+        },
+        {
+          "fil": "File:PSM V40 D801 Port royal after the earthquake.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:PSM_V40_D801_Port_royal_after_the_earthquake.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1892",
+          "datum_original": "1892",
+          "datum_fil": "2012-03-06 03:52:04",
+          "kredit": "Popular Science Monthly Volume 40",
+          "beskrivning": "Port royal after the earthquake",
+          "bredd": 1752,
+          "hojd": 264,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/PSM_V40_D801_Port_royal_after_the_earthquake.jpg/960px-PSM_V40_D801_Port_royal_after_the_earthquake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Earthquakes in Jamaica",
+            "History of Port Royal",
+            "Popular Science Monthly illustrations/Volume 40"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning",
+            "licens-risk"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "Public domain",
+            "skal": [
+              "risk: public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{PD-US}}. Commons API (LicenseShortName): \"Public domain\". Att kontrollera: public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet.",
+            "risker": [
+              "public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "mallar": [
+              "PD-US"
+            ]
+          }
+        },
+        {
+          "fil": "File:Sunken Pirate City of Port Royal 1692 — uploaded by Mattes 2022.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sunken_Pirate_City_of_Port_Royal_1692_%E2%80%94_uploaded_by_Mattes_2022.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1692",
+          "datum_original": "1692",
+          "datum_fil": "2022-12-25 10:26:24",
+          "kredit": "https://lh6.ggpht.com/-aApMuOk1sHo/VO2lqKzEy3I/AAAAAAAA_sE/LD7JRRrg990/port-royal-7%25255B7%25255D.jpg?imgmax=800",
+          "beskrivning": "Sunken Pirate City of Port Royal",
+          "bredd": 2960,
+          "hojd": 2531,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Sunken_Pirate_City_of_Port_Royal_1692_%E2%80%94_uploaded_by_Mattes_2022.jpg/960px-Sunken_Pirate_City_of_Port_Royal_1692_%E2%80%94_uploaded_by_Mattes_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1690s engravings",
+            "1692 Jamaica earthquake",
+            "History of Port Royal"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "barock"
+    },
+    {
+      "id": "jordbavningen-i-lima-och-callao-1746",
+      "titel": "Jordbävningen och tsunamin i Lima och Callao",
+      "start": 1746,
+      "plats": "Epicentrum utanför Perus kust, nordnordväst om Lima",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Catedral de Lima 1746.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Catedral_de_Lima_1746.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Trabajo propio. Reproducción de una pintura de autor anónimo",
+          "datum": "18 th century date QS:P,+1750-00-00T00:00:00Z/7",
+          "datum_original": "18 th century date QS:P,+1750-00-00T00:00:00Z/7",
+          "datum_fil": "2010-05-20 17:27:10",
+          "kredit": "Pinacoteca de la sacristía de la catedral de Lima",
+          "beskrivning": "Pintura de la Catedral de Lima, mostrando los daños aún visibles del terremoto de 1687, una parte del interior (el lado de la Epístola, a la derecha), y el robo de las hostias de la Parroquia del Sagrario (izquierda) en 1711. Pintura anónima de la época.",
+          "bredd": 1164,
+          "hojd": 845,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Catedral_de_Lima_1746.jpg/960px-Catedral_de_Lima_1746.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1711 in Lima",
+            "1711 in art",
+            "18th-century colonial way of life",
+            "Cathedral of Lima in art",
+            "Plaza Mayor (Lima) in art",
+            "Sagrario Metropolitano de Lima",
+            "Viceroyalty of Peru"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        },
+        {
+          "fil": "File:Tsunami warning sign on the coast near Lima, Peru.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tsunami_warning_sign_on_the_coast_near_Lima,_Peru.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 3.0 de",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0/de/deed.en",
+          "upphovsperson": "DLR",
+          "datum": "2021",
+          "datum_original": "2021",
+          "datum_fil": "2021-03-01 13:49:39",
+          "kredit": "https://www.dlr.de/content/en/articles/news/2021/01/20210301_assessing-risks-more-accurately.html",
+          "beskrivning": "Ev­ery year, earth­quakes en­dan­ger the peo­ple in Pe­ru's cap­i­tal Li­ma and the port city of Callao. With al­most 10 mil­lion in­hab­i­tants, al­most a third of the to­tal pop­u­la­tion of the coun­try lives here. Li­ma-Callao is the com­mer­cial and in­dus­tri­al cen­tre as well as the cul­tur­al heart of the coun­try. Set­tle­ments and in­fras­truc­tures ex­tend right to the coast. Earth­quakes and tsunamis pose a par­tic­u­lar­ly high risk for the peo­ple in this re­gion.",
+          "bredd": 1920,
+          "hojd": 1440,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Tsunami_warning_sign_on_the_coast_near_Lima%2C_Peru.jpg/960px-Tsunami_warning_sign_on_the_coast_near_Lima%2C_Peru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Beach signs in Peru",
+            "Cliffs of Costa Verde",
+            "Signs in Lima",
+            "Tsunami warning signs in Peru"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY 3.0 DE",
+            "skal": [
+              "API:et säger \"CC BY 3.0 de\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "barock"
+    }
+  ],
+  "utan_kandidat": []
+}

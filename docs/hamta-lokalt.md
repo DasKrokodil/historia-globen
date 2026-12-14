@@ -1,0 +1,281 @@
+# Hämta filer hemifrån och lägg upp dem (för DasKrokodil)
+
+Molnsessionerna delar en utgående adress som Wikimedia ofta stoppar (felet "429, för många förfrågningar"), särskilt när originalfiler hämtas (SVG-vapen, flaggor, stora bilder). Från din egen dator går samma hämtning snabbt. Skriptet `tools/hamta_lokalt.py` gör det du gjorde för landskapsvapnen, men säkrare:
+
+- hämtar filerna från en lista (eller ett filnamn) och sparar varje fil **som en egen fil** med ett läsbart namn (inte alla efter varandra i en enda fil),
+- kontrollerar att varje fil är en riktig bild eller SVG och inte ett felmeddelande,
+- väntar när Wikimedia säger åt det, och fortsätter där det slutade om du kör samma kommando igen,
+- kan lägga filerna på en egen gren och pusha den (`--push`), så att du slipper ladda upp för hand.
+
+Skriptet **kontrollerar inte licensen** och väljer ingenting. Det gör en agent efteråt, med filsidan som underlag, som för landskapsvapnen.
+
+## Det du behöver (en gång)
+
+- Python 3.7 eller nyare. Testa: `python3 --version` (på Windows: `py -3 --version`).
+- Git och en kopia av repot på din dator, så att du kan köra kommandona från projektmappen. Kör `git pull` först, så att du har skriptet.
+
+Står det "python3 hittades inte" på Windows: byt `python3` mot `py -3` i alla kommandon nedan.
+
+## Så gör du
+
+1. Öppna en terminal i projektmappen (mappen som heter `historia-globen`) och hämta senaste versionen:
+
+```bash
+cd ~/historia-globen
+```
+
+```bash
+git switch main && git pull
+```
+
+2. Kör ett av kommandona nedan, ett i taget. `--namn` är bara ett namn på omgången; filerna hamnar i `inkommande/<namn>/`. Lägg till `--push` sist om du vill att skriptet också lägger upp dem (se "Ladda upp" nedan).
+
+**Alla bilder som väntar på nedladdning i backloggen** (de som finns i `data/utkast/bildbatch/` men saknar bildfil, i dag 7 stycken):
+
+```bash
+python3 tools/hamta_lokalt.py --namn bilder --bildbacklogg
+```
+
+**Kandidatbilder till händelser som saknar bild** (334 händelser har förslag i `data/utkast/bildkandidater/`, de två främsta per händelse, cirka 440 filer; ingen bild godkänns av nedladdningen, agenten ser bilderna och bedömer licens och motiv). En världsdel i taget:
+
+```bash
+python3 tools/hamta_lokalt.py --namn kandidater-oceanien --bildkandidater --region Oceanien --push
+```
+
+```bash
+python3 tools/hamta_lokalt.py --namn kandidater-afrika --bildkandidater --region Afrika --push
+```
+
+```bash
+python3 tools/hamta_lokalt.py --namn kandidater-amerika --bildkandidater --region Amerika --push
+```
+
+```bash
+python3 tools/hamta_lokalt.py --namn kandidater-europa --bildkandidater --region Europa --push
+```
+
+```bash
+python3 tools/hamta_lokalt.py --namn kandidater-asien --bildkandidater --region Asien --push
+```
+
+Filer som redan hämtats till en annan mapp under `inkommande/` hoppas över, så du kan köra dem i valfri ordning och om samma kommando om det stoppar.
+
+**En färdig lista** (till exempel en agents lista över vapen eller flaggor, en rad per fil: `File:Namn.svg`, ev. tabb och id). SVG-filer ska alltid hämtas som original:
+
+```bash
+python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt
+```
+
+**En enstaka Commons-fil** (upprepa `--fil` för flera):
+
+```bash
+python3 tools/hamta_lokalt.py --namn prov --original --fil "File:Gotland vapen.svg"
+```
+
+**Andra källor än Commons** (till exempel en datafil): skriv en fil med en rad per fil, `adress`, tabb, `filnamn`, och kör:
+
+```bash
+python3 tools/hamta_lokalt.py --namn data --urls min-lista.txt
+```
+
+3. Skriptet skriver en rad per fil och till sist en sammanfattning. Filerna ligger i `inkommande/<namn>/` tillsammans med `index.json` (ett register över vad som hämtats). Det som inte gick står i `ej-hamtade.txt` i samma mapp.
+
+**Säger skriptet att Wikimedia ber oss vänta:** vänta cirka tio minuter och kör exakt samma kommando igen. Det som redan är hämtat hoppas över.
+
+## Ladda upp
+
+**Det enklaste:** lägg `--push` sist i kommandot. Skriptet skapar en egen gren som heter `inkommande/<namn>`, committar bara mappen `inkommande/<namn>/`, pushar grenen och sätter dig tillbaka på din gren. Det rör aldrig `main`. Exempel:
+
+```bash
+python3 tools/hamta_lokalt.py --namn bilder --bildbacklogg --push
+```
+
+Skriv sedan till Claude Code: "Grenen `inkommande/bilder` finns". Då läggs filerna in och kontrolleras (licens, bildtext, källpost).
+
+**Om `--push` inte fungerar** (till exempel inloggningen): filerna ligger kvar i mappen. Ladda då upp dem på GitHub:
+
+1. Gå till `https://github.com/DasKrokodil/historia-globen`.
+2. Tryck **Add file**, sedan **Upload files**. Välj **inte** "Create new file": då klistras text in som en enda fil, och det var vad som hände med `img/flags/inkommande`.
+3. Dra in **filerna** (markera dem i mappen `inkommande/<namn>/` och dra, inklusive `index.json`). GitHub tar högst 100 filer åt gången: dela upp i flera omgångar med olika `--namn`.
+4. Välj längst ned **Create a new branch for this commit** och skriv ett grennamn, till exempel `inkommande-bilder`. Pusha aldrig direkt till `main`.
+
+## Vad agenten gör efteråt
+
+- **Bilder:** `python3 tools/bild_hamta.py --lista <lista> --lokal-mapp inkommande/<namn>`. Metadata och licens hämtas som vanligt (det går bra från molnet), men själva bildfilen läses från din mapp i stället för från Wikimedia. Allt som inte är public domain, CC0, CC BY eller CC BY-SA avvisas som förut, och licens, bildtext och källpost kontrolleras av en agent.
+- **Vapen och flaggor:** filnamnet matchas mot filsidan och licensen läses per fil, som i [beslutet 2026-12-09](beslut/2026-12-09-landskapsvapen-omgang-2-2553.md).
+- **Mappen `inkommande/<namn>/` följer inte med till `main`:** agenten tar bort den i sin pull request, så att råfilerna inte ligger kvar i projektet.
+
+## Källor för huvudstäder (#3181)
+
+Samma skript hämtar också källorna för rikenas huvudstäder (#3074), som annars stoppas med 429 i molnet. Agenten lägger en lista med rikenas id i `data/utkast/huvudstader/omgang-<N>.txt` (ett id per rad) och ger dig kommandot. Till exempel för omgång 3:
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
+```
+
+För varje rike hämtas Wikidatas uppgift om huvudstaden (med årtal, stadens läge och namn på fem språk, i en enda fråga för alla riken) och Wikipedia-artikelns inledning med faktarutan. Det tar ungefär en halv minut för 20 riken, längre om Wikipedia ber skriptet vänta. Svaren sparas oförändrade som JSON i `inkommande/huvudstader-3/` och pushas på grenen `inkommande/huvudstader-3`. Skriv sedan till Claude Code: "Grenen `inkommande/huvudstader-3` finns".
+
+**Alla riken som återstår på en gång:** skriv `kvar` i stället för listan. Då tas alla riken i `data/empires/index.json` som ännu saknar huvudstad (stater utan känd gräns och områden som inte är stater räknas inte; de har ingen sådan rad). Wikidata frågas i bitar om 40 riken (`wikidata-huvudstader-1.json`, `-2.json` …). I december 2026 var det cirka 590 riken och 430 filer i första varvet, och fler när Wikidata länkar till artiklar som rikets källor saknar. Med tre sekunders paus mellan filerna tar det ungefär en halvtimme. Avbryts det, kör samma kommando igen: det som redan är hämtat hoppas över.
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
+```
+
+**Riken utan Wikidata-id (#3303):** för riken som saknar Wikidata-källa i faktarutan, bland dem de moderna staterna, slår skriptet först upp id:t via Wikipedias API (`wikipedia-id-*.json`). Underlaget är rikets engelska Wikipedia-källor och rikets och delarnas engelska namn. Varje id är bara en kandidat. Wikidata ger kandidatens etikett, beskrivning, typ och år (`wikidata-kandidater-*.json`), och sedan hämtas kandidaternas huvudstäder och artiklar som för andra riken. Agenten avgör vilken kandidat som är riket. I december 2026 var det 269 riken och 368 titlar i 8 frågor, före huvudstäderna och artiklarna. Kommandot är detsamma som ovan, med ett nytt namn på mappen:
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-id --huvudstader kvar --push
+```
+
+Landskortens huvudstäder (#3182) behöver ingen hämtning hemifrån; de kom ur Wikidata och Natural Earth direkt i molnet.
+
+**Sedan när staden är huvudstad (#3359):** för moderna stater anger källorna ofta bara dagens huvudstad, utan år. När statens period på kartan börjar tidigare går det inte att anta att samma stad var huvudstad hela tiden. Kör då:
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-sedan --huvudstader-sedan kvar --push
+```
+
+`kvar` tar de moderna stater som ännu saknar huvudstad (i december 2026 var det 23, varav 14 börjar före 1900). Stater utan Wikidata-källa slås först upp via engelska Wikipedia, som i omgången med `--huvudstader kvar`. Sedan frågar skriptet Wikidata om alla städer som har varit statens eller föregångarens huvudstad, med år, läge och namn, och hämtar hela den engelska artikeln om varje sådan stad, där det oftast står när den blev huvudstad. Det blir ungefär 100 filer och tar några minuter. Agenten sammanställer med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-sedan`, som visar städerna med år och de meningar i artiklarna som nämner huvudstaden tillsammans med ett årtal. Den första körningen (2026-12-11) fick tidsgräns i Wikidata-frågan, eftersom frågan var felbyggd; efter rättelsen (#3359) räcker det att köra samma kommando igen. Det som redan är hämtat hoppas över.
+
+**Läget för städerna i faktarutorna (#3384):** många riken har en faktaruta som länkar till en eller flera städer, men Wikidata anger inte alltid staden som rikets huvudstad, och då saknas stadens läge. Kör då:
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-stader --huvudstader kvar --stader --push
+```
+
+Först hämtas allt som för `--huvudstader kvar`. Sedan läser skriptet länkarna i faktarutans fält `capital`, `capital_exile` och `seat` och slår upp varje stads Wikidata-id via Wikipedias API (`wikipedia-stader-*.json`). Därefter hämtar det varje stads läge, namn på fem språk och engelska artikel ur Wikidata (`wikidata-stader-*.json`, 100 städer per fråga). `data/utkast/huvudstader/extra-titlar.txt` lägger till artiklar för riken vars källor pekar fel (Irland, Georgien och Kina). Riken i `data/utkast/huvudstader/utan-huvudstad.txt` räknas inte till `kvar` ([beslut 2026-12-11](beslut/2026-12-11-huvudstader-stader-och-rekommendationer.md)). Det blir några hundra filer och tar ungefär en halvtimme med tre sekunders paus. `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-stader` visar varje länk med stadens id, läge och namn under artikeln.
+
+**Hela artiklarna för de riken som är kvar (#3433):** när faktarutan inte räcker, för att huvudstaden står längre ner i artikeln eller för att staden saknar länk, lägg till `--hela`:
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-hela --huvudstader kvar --stader --hela --push
+```
+
+Allt hämtas som med `--stader`, och dessutom hela den engelska artikeln (`wikipedia-hel__*.json`) för varje rikes källor. `data/utkast/huvudstader/extra-stader.txt` (rikets id och stadens artikel, en rad per stad) lägger till städer som källorna nämner utan länk; deras läge och namn hämtas och hela artikeln också. Titlarna i filen säger bara vad som ska slås upp; om staden var huvudstad avgör källorna. I december 2026 blev det cirka 170 hela artiklar för 81 riken, och det tar ungefär en halvtimme.
+
+Skriptet väljer ingen huvudstad. Agenten sammanställer källorna med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3`, jämför Wikipedia och Wikidata och skriver datan enligt källpolicyn, och tar bort mappen i sin pull request.
+
+## Källor och bilder för de godkända temana (beslut 2026-12-10)
+
+Urvalen för byggnadsverk (#2646), utbildning (#2648), teknik och medicin (#2663), politik (#2649), kulturpaketet (#2651), krigare (#2655) och personerna (#2643) är godkända. Ett kommando hämtar underlaget för alla sju:
+
+```bash
+python3 tools/hamta_lokalt.py --namn teman-1 --teman --push
+```
+
+Skriptet läser urvalsfilerna i `docs/utkast/issue-<N>/`. Det tar Wikidata-id på de numrerade tabellraderna och de engelska Wikipedia-länkarna; reserver i löptext och strukna rader tas inte med. I december 2026 blev det 212 poster.
+
+- **Första varvet:** sex frågor till Wikidata (`wikidata-teman-1.json` … `-6.json`) och 42 Wikipedia-artiklar.
+- **Andra varvet:** cirka 170 artiklar till och cirka 240 bilder. Det är högst två bilder per post (Wikidatas bild, P18, i 960 px), och poster som Wikidata länkar till följer med.
+- **Tid:** med tre sekunders paus tar hela hämtningen ungefär en halvtimme. Avbryts den, kör samma kommando igen.
+- **Resultat:** `teman.json` i mappen säger vilken artikel och vilka bilder som hör till vilken post.
+
+Skriv sedan till Claude Code: "Grenen `inkommande/teman-1` finns".
+
+Om du bara vill ta ett av temana, ge urvalsfilen efter `--teman`, till exempel `--teman docs/utkast/issue-2655/urval-krigare.md`. `--teman 1` tar bara de sju första.
+
+### Omgång 2: himlen, miljöhistoria, transport och mat (#3263, 2026-12-11)
+
+Urvalen för himlen (#2641), miljöhistoria (#2658), transport och kommunikation (#2659) och mat och grödor (#2660) godkändes 2026-12-11. Ett kommando hämtar underlaget för alla fyra:
+
+```bash
+python3 tools/hamta_lokalt.py --namn teman-2 --teman 2 --push
+```
+
+Det blir 187 poster: fem frågor till Wikidata och Wikipedia-artiklarna i första varvet, sedan fler artiklar och högst två bilder per post i andra varvet. Räkna med ungefär en halvtimme. Avbryts den, kör samma kommando igen. Skriv sedan till Claude Code: "Grenen `inkommande/teman-2` finns".
+
+Skriptet väljer ingenting och skriver ingen data. Agenten öppnar källorna, jämför Wikidata och Wikipedia enligt källpolicyn och kontrollerar varje bilds licens och motiv själv innan något hamnar på globen. Sedan tar agenten bort mappen i sin pull request.
+
+## Källor för länderkort i hela världen (#3205)
+
+Länderkorten ska finnas för alla länder i världen (beslut 2026-12-10). Ett kommando hämtar källmaterialet för alla länder som ännu saknas i `data/platser.json`:
+
+```bash
+python3 tools/hamta_lokalt.py --namn lander-1 --lander kvar --regioner --push
+```
+
+- **Första varvet:** en fråga till Wikidata om alla självständiga stater (cirka 195), med ISO-koder och namn på fem språk. Skriptet jämför med `data/platser.json` och tar bara de länder som saknas.
+- **Andra varvet:** huvudstäder med årtal och koordinat, grundande, flaggor, vapen och regionerna på första nivån (Wikidata, i bitar), och inledningen av landets artikel och av historikartikeln på engelska Wikipedia.
+- **Tredje varvet:** högst två flaggor och två vapen per land från Commons. Med `--regioner` kommer även inledningen av artikeln för varje region (delstat, provins, Bundesland). Det blir några tusen artiklar.
+- **Tid:** med regionerna tar det några timmar. Utan `--regioner` går det på ungefär en halvtimme. Avbryts det, kör samma kommando igen.
+- **Resultat:** `lander.json` i mappen säger vilka filer som hör till vilket land och vilken region.
+
+Gränserna hämtas inte här; dem tar `tools/platser_gransar.py` ur Natural Earth. Vill du bara ta några länder, ge ISO-koder: `--lander KE,PE`. Ordet `alla` tar även länderna som redan finns.
+
+Skriv sedan till Claude Code: "Grenen `inkommande/lander-1` finns".
+
+## Underlag för jordens historia (#3206)
+
+Underlaget för version 8 hämtas med ett kommando:
+
+```bash
+python3 tools/hamta_lokalt.py --namn jordens-historia-1 --jordens-historia --push
+```
+
+- **Paleobiology Database:** tidsskalan och, för dinosaurier, flygödlor, fisködlor, svanödlor, mosasaurier och trilobiter, alla fynd (nutida och forntida koordinater) och alla släkten. Licensen är CC0 och står i varje svar. Det blir ungefär 60 MB, och den största filen (trilobiterna) är cirka 32 MB.
+- **Händelser i jordens historia:** Wikidata, Wikipedia och bilder för 19 händelser (stora utdöenden, nedslag, istider, syresättningen, superkontinenterna), på samma sätt som för temana.
+- **Resultat:** `jordens-historia.json` anger licensen och antalet poster per fil.
+
+Skriptet hämtar allt; urvalet (20–40 välkända arter) görs av agenten efteråt. Inget visas på globen förrän tidsmodellen i #397 är bestämd.
+
+**Urvalet (utkast):** `python3 tools/jordens_urval.py <mapp med pbdb-filerna>` (grenen `inkommande/jordens-historia-1`, läs in den med `git checkout origin/inkommande/jordens-historia-1 -- inkommande/jordens-historia-1`) skriver `data/utkast/jordens-historia/urval-arter.json` för de 36 släkten som står i skriptet. Allt utom listan med släktesnamn är PBDB:s egna värden. Händelserna står i `urval-handelser.json` (för hand, med jämförelse mellan Wikipedia, Wikidata och PBDB:s tidsskala). Båda läses inte av appen.
+
+Skriv sedan till Claude Code: "Grenen `inkommande/jordens-historia-1` finns".
+
+## Sök och hämta bilder till händelser som saknar bild (#2463–#2467)
+
+Sökningen på Commons stoppas ofta av 429 i molnet, och `--bildkandidater` hämtar bara kandidater som redan är funna. `--bildsok` gör båda delarna i ett kommando. Ge ett tema i `data/teman.json`, händelse-id eller `alla`:
+
+```bash
+python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
+```
+
+- **Urval:** händelserna i temat som saknar `images/events/<id>.webp` och inte är `draft`. Med `--region Europa` och `--limit 20` begränsas det.
+- **Sökning:** skriptet söker kandidater (Wikidata P18 och Commons, samma som `tools/bildkandidater.py`) och hoppar över händelser som redan är sökta. En sökning som stoppades av 429 tas om nästa gång; `--sok-om` söker allt på nytt.
+- **Hämtning:** de två främsta kandidaterna per händelse (licens "trolig" före "flagga", aldrig "avvisad") hämtas i 960 px.
+- **Resultat:** `bildsok.json` i mappen har för varje händelse alla kandidater med licensklass, upphovsperson, datum och filsida, och vilka som hämtades. Hittades inget, står händelsen där utan kandidater, och det betyder inte att en fri bild saknas.
+- **Tid:** ungefär en minut per händelse när Commons svarar, längre vid 429. Avbryts det, kör samma kommando igen.
+
+Skriptet godkänner ingen bild. Agenten öppnar varje filsida, kontrollerar licensen och att motivet visar händelsen, och skriver bildtext och källpost (`tools/bild_hamta.py --lokal-mapp inkommande/sprak-skrift`). Skriv sedan till Claude Code: "Grenen `inkommande/sprak-skrift` finns".
+
+## Terräng till platsens karta (#3018)
+
+Reliefbilden (44 MB, `naciscdn.org`) är spärrad i vissa molnmiljöer, så terrängen hämtas hemifrån (DasKrokodil 2026-12-11). Ett kommando gör skivorna för alla länder som återstår och laddar upp dem:
+
+```bash
+python3 tools/terrang.py --kvar 99 --typ country --push terrang-1
+```
+
+- `--kvar N` tar de N minsta platserna som får platsens karta och har ram på 5–45 grader som saknar terräng (`--kvar 99` tar alla; med `--typ country` är det länder, utan filtret också landskap; platser vars land är över 15 grader på marken får globflyget och räknas inte). Samma kommando kan köras om.
+- Skivorna hamnar i `inkommande/terrang-1/` (inte i `images/karta/`) och laddas upp på grenen `inkommande/terrang-1`. Mappen har också `terrang.json` med varje skivas bounds, mått och filstorlek, så att agenten kan skriva raderna i `data/bildlager.json` utan att köra om. Det tar ungefär en minut per ett par länder, plus nedladdningen av reliefbilden.
+- Reliefbilden hämtas och packas upp tillfälligt och tas bort automatiskt.
+- Skriv sedan till Claude Code: "Grenen `inkommande/terrang-1` finns". Agenten lägger in skivorna i omgångar om högst fem, med mätning av filstorlek och minne (#3021), och tar bort mappen i sin pull request.
+- `python3 tools/terrang.py --visa-kvar` listar bara vad som återstår, utan nedladdning.
+- Marginalen runt varje land är 0,5 (som i piloten); skivor gjorda med 0,3 gav synliga kanter i datorfönstret och används inte (beslutet 2026-12-11). Körningen tar bara någon minut, så en omgång om fem länder kan lika gärna göras i molnet: `python3 tools/terrang.py --kvar 5 --typ country`.
+- Skriptet varnar för skivor vars rutor är identiska. Delvis överlapp är tillåtet sedan beslutet 2026-12-11 (#3018); `scripts/validate-site.py` underkänner bara identiska rutor.
+
+## Odlad mark ur HYDE (#8)
+
+`tools/hyde_odling.py` (#3451) hämtar bara de filer som behövs ur DANS-zippen (Range-anrop, cirka 47,5 MB för alla åtta steg, bara odlad mark), räknar ut grova rutnät (0,5°, fyra klasser) och skriver dem till `data/hyde/`. Bara Pythons standardbibliotek. Det går i molnet (hämtning cirka en minut, beräkning cirka tio sekunder), men skriptet fungerar lika bra hemifrån om DANS stoppar molnets adress:
+
+```bash
+python3 -I tools/hyde_odling.py alla --kvar
+```
+
+- `--kvar` tar bara de steg som saknar `data/hyde/odling-<steg>.json`; kommandot kan alltså köras om efter ett avbrott. `--bara 4000BC,2000AD` väljer steg för hand.
+- Arbetskatalogen `/tmp/hyde-odling` (hämtade `.asc`-filer, cirka 0,5 GB uppackat) ligger utanför repot och finns inte kvar mellan sessioner. Står inget kvar att hämta tar skriptet inget.
+- `python3 -I tools/hyde_odling.py kontrollera` läser de incheckade filerna och visar summorna per steg mot HYDE:s egna regionsummor och artikelns tabeller, utan nätverk.
+
+Förstudiens verktyg `tools/hyde_forstudie.py` (numpy och Pillow, bete och steget 8000 f.Kr.) finns kvar eftersom `hyde_odling.py` hämtar med dess kod; dess utdata i `data/utkast/hyde/` rensades i #3452. Bilderna till bildlagret ritas ur de incheckade rutnäten, utan nätverk: `python3 -I tools/hyde_odling.py bilder` (en PNG per steg i `images/lager/`).
+
+## Om något går fel
+
+| Du ser | Gör så här |
+|---|---|
+| `python3: command not found` | Windows: `py -3` i stället. Mac: installera Python från python.org. |
+| `HTTP 429` och "Wikimedia bad oss vänta" | Vänta tio minuter, kör samma kommando igen. |
+| `svaret är ingen bild- eller SVG-fil` | Filen finns inte eller är blockerad; den hoppas över och står i `ej-hamtade.txt`. |
+| `HTTP 404` | Filnamnet är felstavat eller filen är raderad på Commons. |
+| `Kunde inte pusha automatiskt` | Använd uppladdningen på GitHub ovan. Filerna ligger kvar. |
+
+Skriptet gör inget annat än att hämta och spara filer i `inkommande/` (och, med `--push`, committa den mappen på en egen gren). Det skickar ingen information om dig: användaragenten har bara projektets publika adress.

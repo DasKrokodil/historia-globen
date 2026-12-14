@@ -52,7 +52,7 @@ isolering, test och bevis före pull request, tokenbudget, kontextgrupper, plane
   Uppdatera `docs/` och beslutet som egen fil i `docs/beslut/` i samma pull request. `docs/beslut.md` är fryst.
 - **Installerad version:** uppströms release **v0.8.2**, commit `5a67f022cea5ec2a81fcadb99b727d9f3482e26a` (tagg `v0.8.2`, 2026-11-05), via git subtree med squash. Godkänd av Rikard 2026-11-05 (tidigare: v0.7.0, `2bd0021`). Slå ihop uppdateringar med **Create a merge commit**, så att subtree-historiken bevaras.
   Uppdatera enligt [shared/INSTALL.md](shared/INSTALL.md). Uppströms: https://github.com/solwation/dirigenten-och-orkestern; flödet Orkesterns version
-  (`.github/workflows/orkesterversion.yml`) läser raden ovan, så den måste behålla formen (tagg `vX.Y.Z`). Uppgraderingar importeras bara när DasKrokodil godkänner.
+  (`.github/workflows/orkesterversion.yml`) läser och skriver om raden ovan, så den måste behålla formen (fetstilt version, commit, parentes med tagg och datum, "via git subtree med squash" och sedan "Slå ihop uppdateringar"). Varje måndag öppnar flödet en pull request med uppdateringen (beslut 2026-12-12); den importeras först när DasKrokodil slår ihop den.
 
 ## Resurspolicy
 

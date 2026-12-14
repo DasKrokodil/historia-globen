@@ -3,7 +3,9 @@
 // placeringen i varje bildruta utan överlapp.
 import { CAT, t, formatYear, formatEventTime, formatDirection, edtfSpan, dayParts } from '../model.js';
 import { markerInfo, describeMarker } from '../layers/events.js';
-import { cluster, clusterContents, placeLabels, dotBox, labelOpacity } from '../ui/clusters.js';
+import { cluster, clusterContents, clusterForTap, canSplit, placeLabels, dotBox, labelOpacity } from '../ui/clusters.js';
+import { markClusterMode } from '../ui/cluster-list.js';
+import { ui } from '../i18n.js';
 import { globeEmpireBlocks } from '../ui/zoomlevels.js';
 
 const narrowView = matchMedia('(max-width: 760px)');
@@ -95,14 +97,20 @@ export function createLabels(app) {
       // Händelsen där en religion uppstod ligger under religionens symbol (#271): bara symbolen och etiketten syns
       const underOrigin = registry.coveredEvents();
       for (const s of layer.sprites) s.visible = s.userData.active && !clustered.has(s.userData.event.id) && !underOrigin.has(s.userData.event.id);
+      const gain = globe.zoomGain();
       clusters.forEach((c, i) => {
         let el = clusterPool[i];
         if (!el) {
           el = document.createElement('button');
           el.type = 'button'; el.className = 'gcluster';
-          el.addEventListener('click', () => {
-            // Zooma in mot klustret så att det delas upp
+          el.addEventListener('click', ev => {
+            // Träffytorna är 46 px (css): där två skär varandra tillhör trycket klustret med närmaste mitt (#3502)
+            const hit = clusterForTap(ev, el, clusterPool);
+            if (hit !== el) { hit.click(); return; }
             const ms = el._members;
+            // En klunga som aldrig kan delas av att zooma (zoomen är störst, eller händelserna ligger för nära varandra) öppnar en lista (#3551)
+            if (el._list) { app.clusterList.toggle(el, ms); return; }
+            // Zooma in mot klustret så att det delas upp
             globe.flyTo(ms.reduce((s, m) => s + m.e._lat, 0) / ms.length, ms.reduce((s, m) => s + m.e._lon, 0) / ms.length, 700);
             globe.setZoom(globe.zoom * 1.8);
           });
@@ -116,14 +124,20 @@ export function createLabels(app) {
           const { text, ring } = clusterContents(c.members, CAT, t);
           el.textContent = String(c.members.length);
           el.style.setProperty('--ring', ring);
-          el.setAttribute('aria-label', `${c.members.length} händelser nära varandra: ${text}. Zooma in.`);
+          el._contents = text;
           el.dataset.contents = text; // syns under klungan vid hovring och fokus (CSS)
+          el.dataset.events = c.members.map(m => m.e.id).join(' '); // vilka händelser klungan samlar, för provet och felsökning (#3551)
           el.title = `${c.members.slice(0, 8).map(m => t(m.e.title)).join(', ')}${c.members.length > 8 ? ' …' : ''}`;
         }
+        // Kan klungan inte delas säger knappen att den öppnar en lista i stället för att zooma (#3551)
+        markClusterMode(el, !canSplit(c.members, gain));
+        const label = el._list ? ui('cluster.listLabel', { n: c.members.length, text: el._contents }) : `${c.members.length} händelser nära varandra: ${el._contents}. Zooma in.`;
+        if (el._label !== label) { el._label = label; el.setAttribute('aria-label', label); }
         el.style.transform = `translate(${c.x}px, ${c.y}px) translate(-50%, -50%)`;
         el.hidden = false;
       });
       for (let i = clusters.length; i < clusterPool.length; i++) clusterPool[i].hidden = true;
+      app.clusterList.sync();
       // Etiketterna får inte hamna utanför skärmen eller ovanpå andra markörer och klusterbrickor (#142).
       // Samma regel i Platt vy (placeLabels i ui/clusters.js, #313).
       const W = globe.canvas.clientWidth, H = globe.canvas.clientHeight;

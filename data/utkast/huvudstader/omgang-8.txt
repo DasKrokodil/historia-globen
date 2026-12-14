@@ -1,0 +1,34 @@
+# Huvudstäder omgång 8 (del av #3074): rikenas id i data/empires/index.json, äldst först.
+# Källorna finns redan på grenen inkommande/huvudstader-kvar (hämtad 2026-12-10 med --huvudstader kvar); ingen ny hämtning behövs.
+# Läs in: git fetch origin inkommande/huvudstader-kvar && git checkout FETCH_HEAD -- inkommande/huvudstader-kvar
+# Sammanställ: python3 tools/huvudstader_lokalt.py inkommande/huvudstader-kvar
+# Urval: riken med en enda huvudstad i Wikidata (P36) och en faktaruta i Wikipedia som länkar till en artikel med samma namn som
+# Wikidatas engelska namn för staden, utom de som tidigare omgångar hoppat över. Flera har ändå fler huvudstäder med årtal i
+# faktarutan; läs den innan du skriver. Reserverna Ghaznaviderna, Kyrkostaten och Zimbabwe kommer från omgång 7 och togs inte där.
+galliska-imperiet
+tidigare-zhao
+baekje
+makuria
+tidigare-qin
+norra-liang
+ostra-weidynastin
+gokturkiska-khaganatet
+pandyas
+strathclyde
+senare-liangdynastin
+wuyue
+senare-tangdynastin
+hamdaniddynastin
+senare-jindynastin
+chandelariket
+sodra-tang
+kungariket-kastilien
+senadynastin
+hoysala
+# reserver
+ghaznaviderna
+kyrkostaten
+zimbabwe
+shogunatet-kamakura
+mamlukdynastin-i-delhi
+sultanatet-ifat

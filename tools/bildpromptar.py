@@ -61,7 +61,8 @@ EXTRA = {
 
 def style_for(e, doc):
     year = e['start']
-    lon, lat = e['location']['coordinates']
+    # En global händelse (#3386) har ingen punkt: NaN träffar ingen regional stil, som styleFor i js/model.js
+    lon, lat = (e.get('location') or {}).get('coordinates') or (float('nan'), float('nan'))
     in_time = lambda s: s['from'] <= year <= s['to']
     in_region = lambda rid: any(w <= lon <= ea and so <= lat <= n for w, so, ea, n in doc['regions'].get(rid, {}).get('bbox', []))
     base = next((s for s in doc['styles'] if not s['regions'] and in_time(s)), doc['styles'][0])
@@ -77,7 +78,7 @@ def year_text(y):
 def prompt_for(e, doc):
     style, base, variant = style_for(e, doc)
     title = e['title'].get('en') or e['title']['sv']
-    place = e['place'].get('en') or e['place']['sv']
+    place = (e.get('place') or {}).get('en') or (e.get('place') or {}).get('sv') or 'the whole Earth'  # global händelse (#3386)
     style_prompt = variant['prompt'] if variant else style['prompt']
     parts = [
         f"Style: {style_prompt}.",
@@ -142,7 +143,7 @@ def main():
         title = e['title']['sv']
         name = variant['name']['sv'] if variant else style['name']['sv']
         out += [f"## {title} (`{e['id']}`)", '',
-                f"- År: {year_text(e['start'])} · plats: {e['place']['sv']}",
+                f"- År: {year_text(e['start'])} · plats: {(e.get('place') or {}).get('sv', 'Hela jorden')}",
                 f"- Stil: {name} (`{variant['id'] if variant else style['id']}`)",
                 f"- Spara som: `images/incoming/{e['id']}.jpg`", '',
                 '```text', prompt, '```', '']

@@ -8,33 +8,36 @@
 //   sidopanel Samtidigt-panelen
 //   kort      platskortet (#1865): ligger i samma yta som Samtidigt-panelen, så en öppnad panel stänger kortet och ett öppnat kort
 //             stänger panelen, den som öppnas sist vinner (i bred skärm också, där de annars la sig över varandra). Kortet stängs
-//             som med krysset: platsen följs kvar och Om platsen öppnar kortet igen. Faktarutan för en händelse är inte med
+//             som med krysset: platsen följs kvar och Om platsen öppnar kortet igen. Händelsekortet (faktarutan för en händelse, ett
+//             rike eller en religion, #3522) är med sedan stängregeln del 3: en öppnad meny eller dialog stänger det, så att det inte
+//             står kvar bakom med ett täckt kryss. Det öppnar själv inget (i bred skärm delar det läsyta med Samtidigt-panelen, #998),
+//             och Samtidigt-panelen stänger det bara i smal skärm (där de annars ligger på varandra). Turkortet är inte med: det är
+//             läget tur (MODE_RULES i js/state.js), inte en yta som en meny stänger; menyerna lämnar dess utgång fri (timebar-room.js)
 //   popover   årshoppet och intervallformuläret (#1141): de ligger i lagret --z-poppa ovanför menyerna och stänger varandra
 //   dialog    Källor, Hjälp, Kom igång, Quiz, förslagsformuläret (#1323) och månvyn (#1527): bara en åt gången. En öppen dialog pausar
-//             uppspelningen och nedräkningen, och de fortsätter inte av sig själva (onDialogOpen)
+//             uppspelningen och nedräkningen, och de fortsätter inte av sig själva (onDialogOpen). Stängregeln (#3495): en dialog ligger
+//             överst och ensam, så den stänger också sidopanelen och platskortet (Hjälp hamnade förut under Samtidigt-panelen). Ett
+//             platskort står kvar när dialogen öppnades inifrån kortet (Hjälpens ordförklaringar, #2471): close får då dialogens id
 //   uppdrag   Samtidighetsjakten (#1323): ett kort som inte stänger något annat, men som Escape stänger centralt
 //   besked    raden om en trasig länk (#1324): ett kort som inte stänger något, men som Escape stänger centralt och som
 //             stängs av varje annan grupp som öppnas (en öppnad meny, panel, popover, dialog eller jakt)
-// CLOSES säger vilka grupper en öppnad yta i gruppen stänger. En meny stänger de andra menyerna och sidopanelen,
-// en sidopanel stänger menyerna och platskortet (men inte sig själv: det finns en), och ett platskort stänger sidopanelen.
+// CLOSES säger vilka grupper en öppnad yta i gruppen stänger. En meny stänger de andra menyerna, popoverna, sidopanelen och korten (#3522),
+// en popover stänger de andra popoverna och menyerna (Lager och Hoppa till år är aldrig öppna samtidigt, #3518, också med tangentbord),
+// en sidopanel stänger menyerna och korten (men inte sig själv: det finns en), ett platskort stänger sidopanelen och en dialog
+// stänger de andra dialogerna, menyerna, popoverna, sidopanelen och korten (#3495, #3518, #3522).
 export const CLOSES = {
-  meny: ['meny', 'sidopanel', 'besked'],
+  meny: ['meny', 'popover', 'sidopanel', 'kort', 'besked'],
   sidopanel: ['meny', 'kort', 'besked'],
   kort: ['sidopanel', 'besked'],
-  popover: ['popover', 'besked'],
-  dialog: ['dialog', 'besked'],
+  popover: ['popover', 'meny', 'besked'],
+  dialog: ['dialog', 'meny', 'popover', 'sidopanel', 'kort', 'besked'],
   uppdrag: ['besked'],
   besked: [],
 };
 
-/**
- * Ytorna som ligger ovanpå kartan och tar Escape före lägena (#1641): så länge någon av dem är öppen lämnar Escape varken
- * regionvyn, Fokus på ett urval eller Platt vy. En lista, delad av js/main.js, js/controllers/focus.js och js/controllers/region.js.
- */
-export const OVERLAY_IDS = ['detail', 'focus-menu', 'layer-menu', 'help', 'teacher', 'settings', 'feedback', 'sources-dialog', 'moon-dialog', 'jump-pop', 'religion-pop', 'route-pop', 'empire-pop'];
-
-// Escape stänger det översta öppna i den första gruppen som har något öppet (#1323). Menyerna och sidopanelen har egna
-// Escape-lyssnare och tas bara med när de är anmälda med `central: true` (Turer-menyn, vars lyssnare kräver fokus i menyn).
+// Escape stänger det översta öppna i den första gruppen som har något öppet (#1323). Menyerna är anmälda med `central: true` och
+// stängs här (#3495: förut hade Lager, Sök och följ, Meny, Mer och Språk egna lyssnare). Sidopanelen och platskortet har kvar sin
+// lyssnare i panel.js och är inte med.
 const ESCAPE_ORDER = ['dialog', 'popover', 'uppdrag', 'besked', 'meny'];
 
 export function createSurfaces(closes = CLOSES) {
@@ -43,6 +46,8 @@ export function createSurfaces(closes = CLOSES) {
   const surfaces = {
     /** Fylls i av main.js: anropas när en dialog öppnas (pausar uppspelningen och nedräkningen, #1323). */
     onDialogOpen: null,
+    /** Fylls i av main.js: anropas när en meny öppnas (#3564: spelningen pausas medan en plats följs, så att den inte går vidare bakom menyn). */
+    onMenuOpen: null,
     /**
      * Anmäl en yta: `close(refocus)` stänger den och måste tåla att anropas när ytan redan är stängd. En ny dialog som
      * öppnas anropar close(false) på de andra, Escape close(true). Valfritt (#1323): `isOpen()` säger om ytan är öppen, `opener` är knappen som fokus går tillbaka till vid Escape (element eller
@@ -57,8 +62,9 @@ export function createSurfaces(closes = CLOSES) {
       const self = members.get(id);
       if (!self) throw new Error(`Okänd yta: ${id}`);
       self.openedAt = ++counter;
-      for (const [other, m] of members) if (other !== id && closes[self.group].includes(m.group) && m.isOpen?.() !== false) m.close(false);
+      for (const [other, m] of members) if (other !== id && closes[self.group].includes(m.group) && m.isOpen?.() !== false) m.close(false, id);
       if (self.group === 'dialog') this.onDialogOpen?.(id);
+      if (self.group === 'meny') this.onMenuOpen?.(id);
     },
     /**
      * Anmäl en yta som visas och döljs med attributet `hidden` på `el`, och låt registret märka att den öppnas utan att ytans egen
@@ -69,10 +75,23 @@ export function createSurfaces(closes = CLOSES) {
       if (typeof MutationObserver === 'undefined') return;
       new MutationObserver(() => { if (!el.hidden) this.opened(id); }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
     },
-    /** Är någon yta i gruppen öppen (bara ytor som är anmälda med isOpen)? */
-    anyOpen(group) {
-      for (const m of members.values()) if (m.group === group && m.isOpen?.()) return true;
+    /**
+     * Är någon yta i gruppen öppen (bara ytor som är anmälda med isOpen)? Utan grupp: är någon anmäld yta alls öppen. Det ersätter
+     * den handskrivna listan OVERLAY_IDS (#3495) i lägenas Escape (Platt vy, Fokus, regionvyn): en ny yta som anmäler sig här
+     * tar Escape före lägena utan att någon lista behöver ändras.
+     */
+    anyOpen(group = null) {
+      for (const m of members.values()) if ((group == null || m.group === group) && m.isOpen?.()) return true;
       return false;
+    },
+    /** Ytorna som är anmälda (#3495): id, grupp och om de är öppna. För provet "stängregler" och felsökning. */
+    list() {
+      return [...members].map(([id, m]) => ({ id, group: m.group, open: m.isOpen ? !!m.isOpen() : null, central: m.central }));
+    },
+    /** Knappen som öppnade ytan `id` (anmäld som opener), eller null. */
+    openerOf(id) {
+      const m = members.get(id), o = m?.opener;
+      return (typeof o === 'function' ? o() : o) ?? null;
     },
     /**
      * Escape (#1323): stänger det senast öppnade av de centrala ytorna i den första gruppen i ESCAPE_ORDER som har något öppet,

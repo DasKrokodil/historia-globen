@@ -159,6 +159,14 @@ def main():
     check(('by-sa', 'CC BY-SA 3.0') in {(m[1], m[2]) for m in r}, f'GFDL med migration=relicense ska ge CC BY-SA 3.0: {r}')
     check(('by-sa', 'CC BY-SA 3.0') not in {(m[1], m[2]) for m in bh.licensmallar('{{GFDL-user-en|Exempel|migration=not-eligible}}')[0]},
           'GFDL utan migrering ska inte bli CC BY-SA')
+    # {{self|…}} med en inbäddad attributionsmall (#3262, Mike Peels mönster i File:Clovis spear point, British Museum.jpg)
+    peel = '{{self|cc-by-sa-4.0|attribution={{User:Mike Peel/Attribution|other_authors=}}}}'
+    r = bh.licensmallar(peel)[0]
+    check([(m[1], m[2]) for m in r] == [('by-sa', 'CC BY-SA 4.0')], f'self med inbäddad mall ska ge CC BY-SA 4.0: {r}')
+    bed = bh.bedom_commons({'LicenseShortName': {'value': 'CC BY-SA 4.0'}}, peel, IDAG)
+    check(bed['status'] == 'godkand' and bed['licens'] == 'CC BY-SA 4.0', f'self med inbäddad mall ska godkännas: {bed}')
+    check(bh.licensmallar('{{MAE-license}}')[0] == [], 'en okänd egen mall ska fortfarande inte kännas igen')
+    check(bh.licensmallar('{{self|{{some-template}}|cc-by-nc-4.0}}')[0][0][1] == 'nc', 'NC i self med inbäddad mall ska fortfarande hittas')
     r = bh.licensmallar('{{self|GFDL|cc-by-sa-all}}')[0]
     check(('by-sa', 'CC BY-SA') in {(m[1], m[2]) for m in r}, f'cc-by-sa-all ska kännas igen: {r}')
     bed = bh.bedom_commons({'LicenseShortName': {'value': 'CC BY-SA 3.0'}}, '{{self|GFDL|cc-by-sa-all}}', IDAG)
@@ -387,6 +395,17 @@ def main():
             check(any('/thumb/' not in a and a.endswith('Exempel_pd.jpg') for a in fn.anrop), 'originalfilen ska ha hämtats')
             check('github.com/DasKrokodil/historia-globen' in bh.USER_AGENT and '@' not in bh.USER_AGENT,
                   'User-Agent ska ha projektets adress som kontakt, aldrig e-post')
+            # --lokal-mapp: bilden läses från disk (hämtad hemifrån med tools/hamta_lokalt.py), ingen bildadress hämtas från nätet,
+            # men metadata och licens kontrolleras som vanligt
+            fl = Falsk(bild=b'inte en bild', neka_miniatyr=True)
+            lokal = Path(tmp) / 'lokal.jpg'
+            lokal.write_bytes(jpeg(1600, 1200))
+            res = kor(poster(('File:Exempel pd.jpg', 'v-lokal'), ('File:Exempel nc.jpg', 'v-lokal-nc')), fl, ut,
+                      lokala={'File:Exempel pd.jpg': lokal, 'File:Exempel nc.jpg': lokal})
+            check(res[0]['status'] == 'klar' and (ut / 'v-lokal.webp').exists(), f'lokal fil: {res[0]["status"]} {res[0]["skal"]}')
+            check(any('hämtad lokalt' in t for t in res[0]['todo']), 'det ska stå att bilden är hämtad lokalt')
+            check(not any('upload.wikimedia.org' in a or 'thumb.wikimedia.org' in a for a in fl.anrop), 'ingen bildadress ska hämtas när filen finns lokalt')
+            check(res[1]['status'] == 'avvisad' and not (ut / 'v-lokal-nc.webp').exists(), 'licenskontrollen gäller även lokala filer')
             res = kor(poster(('File:Exempel pd.jpg', 'v-trasig')), Falsk(bild=b'inte en bild'), ut)
             check(res[0]['status'] == 'fel' and 'gick inte att läsa' in ' '.join(res[0]['skal']), 'trasig bild ska ge fel, inte krasch')
 

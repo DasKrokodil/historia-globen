@@ -14,8 +14,10 @@
   "data/routes/ibn-battuta.json": 1,
   "data/routes/kryddvagarna.json": 3,
   "data/routes/magellan.json": 1,
+  "data/routes/mat.json": 0,
   "data/routes/sidenvagen.json": 1,
   "data/routes/slavhandeln.json": 3,
+  "data/routes/transport.json": 0,
   "data/routes/vikingar.json": 3,
   "data/routes/zheng-he.json": 6
 }

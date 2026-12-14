@@ -1,0 +1,20 @@
+# Indata till python3 tools/bild_hamta.py --lista (#2183). En rad per händelse: referens, tabb, händelse-id.
+# Ta bort # på de rader som är godkända i granskningslistan; byt fil om en annan kandidat valdes.
+# File:Chanquillo Fortaleza (remains).jpg	chankillo-tretton-torn
+# File:SBmural.jpg	san-bartolos-vaggmalningar
+File:Tomb of Lord of Sipán 03.jpg	moche-kulturen
+# File:GOES-East Views Agricultural Fires in Yucatán Peninsula (49782370876).jpg	torka-pa-yucatan-150-250
+# File:Harvestermountainlord.jpg	la-mojarra-stele-1
+# File:Templos del Sol Viejo Pintado.jpg	pachacamac
+# File:The merchant vessel - a sailor boy's voyages around the world (1884) (14593118478).jpg	tainofolk-nar-bahamas
+# File:Glacier King et Baie Cross (Spitzberg) (Ifremer 00816-92765).jpg	gronland-under-norge
+# File:122143 moshav alkosh in the western galilee PikiWiki Israel.jpg	vasterbygden-overges
+# File:Atahuallpa, Inca XIIII From Berlin Ethnologisches Museum, Staatliche Museen, Berlin, Germany.png	atahualpa-avrattas
+# File:UNMSM sedes principales.png	san-marcos-universitet-1551
+# File:SevenYearsWar.png	sjuarskriget
+# File:Combat et prise de la Crête-à-Pierrot - Auguste Raffet.jpg	slaget-vid-vertieres
+# File:Non-Native American Nations Control over South America 1700 and on.gif	trippelalliansfordraget
+# File:Batalhacurupaiti.jpg	slaget-vid-curupayty
+# File:Guerra do Paraguai-Operações Passagem Humaita 1866-1868.png	humaita-faller-1868
+# File:Batalha de Campo Grande - 1871.jpg	slaget-vid-acosta-nu
+# File:Walter Reed letter to Lieutenant Truby (Reeve 67753), National Museum of Health and Medicine (4837288053).jpg	finlay-gula-febern

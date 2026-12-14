@@ -19,7 +19,8 @@
 // som syns: grundkartan med den finare kusten (`base`, samma paintBase som globens utsnitt) och de lager som räknar i
 // skärmpixlar (`setRegionLayers`, registry.draw med view.region). Bilden är fortfarande ekvirektangulär (beslut 1), men en
 // grad i öst–väst ritas cos(mittbredden) gånger så bred (`kx`), så att platsen får sin form på marken. Den skarpa bilden
-// ritas om när vyn har stått still en stund (SHARP_DELAY); under tiden flyttas och skalas den förra.
+// ritas om när vyn har stått still en stund (SHARP_DELAY); under tiden flyttas och skalas den förra, och medan man drar ritas den
+// inte om alls (#3354), grundkartan fyller kanten som den förra inte täcker.
 //
 // Skarp karta vid inzoomning (#2572): samma teknik som regionvyn används också i vanlig Platt karta så snart 4096-bilden skulle
 // förstoras (SHARP_FROM enhetspixlar per bildpixel): grundkartan och alla lager ritas för det som syns, i skärmens upplösning
@@ -33,7 +34,8 @@ import { regionFrame } from '../region-frame.js';
 import { flatKx } from '../flat-kx.js';
 import { RegionMarks } from './region-marks.js';
 import { medalTexture, medalSize, glyph } from '../layers/events.js';
-import { cluster, clusterContents, placeLabels, dotBox } from './clusters.js';
+import { cluster, clusterContents, clusterForTap, canSplit, placeLabels, dotBox } from './clusters.js';
+import { markClusterMode } from './cluster-list.js';
 import { empireBlocks } from './zoomlevels.js';
 import { CAT, t } from '../model.js';
 import { ui } from '../i18n.js';
@@ -55,6 +57,7 @@ const FINE_FROM = 2.5;
 export class FlatMap {
   constructor({ root, box, canvas, labels, zoomIn, zoomOut, reset, sources, base, onToggle, onSelect, labelText, fillLabel }) {
     Object.assign(this, { root, box, canvas, labels, sources, base, onToggle, onSelect, labelText, fillLabel });
+    this._zoomButtons = { zoomIn, zoomOut, reset }; // + och − blir inaktiva vid zoomens gränser, Återställ byter hjälptext i regionvyn (#3496)
     this.ctx = canvas.getContext('2d');
     this.zoom = 1;
     this.cx = IMG_W / 2; this.cy = IMG_H / 2; // kartans mitt i bildens koordinater
@@ -157,6 +160,7 @@ export class FlatMap {
       this._setHover(null);
       canvas.classList.remove('on-place', 'on-empire');
       this.onEmpireHover?.(null);
+      this.onRouteHover?.(null);
     });
 
     // Tangentbord när kartan har fokus: pilar panorerar, + och − zoomar, 0 återställer
@@ -254,7 +258,7 @@ export class FlatMap {
     // I mobilens platskarta ligger rutan en bit under kartans överkant (css: .flat-region { top }). Den ska ligga minst en teckenstorlek under
     // tidsraden, så kartan flyttas bara ned så mycket som saknas, inte hela rubrikytan (#2720; hela rubrikytan bröt regionvyns ramning, #1713).
     if (this._region && !free && innerWidth <= 760) {
-      const note = document.getElementById('year-segment'), chip = document.getElementById('flat-region');
+      const note = document.querySelector('#just-nu:not([hidden])') ?? document.getElementById('year-segment'), chip = document.getElementById('flat-region'); // raden Just nu ersätter underrubriken i Fokus (#3466)
       if (note && chip && !chip.hidden) top = Math.max(top, Math.ceil(note.getBoundingClientRect().bottom + parseFloat(getComputedStyle(note).fontSize) - (parseFloat(getComputedStyle(chip).top) || 0)));
     }
     const bottom = document.querySelector('.timebar .controls').getBoundingClientRect().top - 8;
@@ -310,11 +314,39 @@ export class FlatMap {
     return r ? [r.fitScale / REGION_ZOOM_OUT / this._base(), r.fitScale * REGION_ZOOM_IN / this._base()] : [1, MAX_ZOOM];
   }
 
+  /**
+   * Knapparna efter zoomen (#3496): "+" och "−" är aria-disabled (dämpade, men kvar i tabbordningen så att tangentbordet inte tappar
+   * sin plats) vid zoomens gräns, och Återställ säger "Hela världen" i vanlig Platt karta men "Återställ kartan" i regionvyn, där
+   * den ramar in platsen igen. Knappen har ett och samma namn (#3522): det tillgängliga namnet (aria-label) är detsamma som hjälptexten (title).
+   */
+  _syncZoomButtons() {
+    const { zoomIn, zoomOut, reset } = this._zoomButtons;
+    const [lo, hi] = this._zoomLimits();
+    const set = (button, off) => { if (off !== (button.getAttribute('aria-disabled') === 'true')) { if (off) button.setAttribute('aria-disabled', 'true'); else button.removeAttribute('aria-disabled'); } };
+    set(zoomIn, this.zoom >= hi - 1e-6);
+    set(zoomOut, this.zoom <= lo + 1e-6);
+    const help = ui(this._region ? 'flat.reset' : 'flat.world');
+    if (reset.title !== help) reset.title = help;
+    if (reset.getAttribute('aria-label') !== help) reset.setAttribute('aria-label', help);
+  }
+
+  /**
+   * Hur mycket avstånden på kartan som mest kan växa av zoomen (#3551), { x, y }: kartans största zoom delat med nuvarande, 1 när den redan är
+   * störst. Öst–väst växer mindre än nord–syd i vanlig Platt karta, eftersom öst–västskalan tonas vid inzoomning (#2573).
+   */
+  zoomGain() {
+    const [, hi] = this._zoomLimits();
+    const y = Math.max(1, hi / this.zoom);
+    const lat = 90 - this.cy / IMG_H * 180;
+    const x = this._region ? y : Math.max(1, y * flatKx(hi, lat) / this.kx);
+    return { x, y };
+  }
+
   /** Zooma med faktorn f kring punkten at (i kartans skärmkoordinater, standard mitten). */
   zoomBy(f, at = { x: this.w / 2, y: this.h / 2 }, redraw = true) {
     const [lo, hi] = this._zoomLimits();
     const z = Math.min(hi, Math.max(lo, this.zoom * f));
-    if (z === this.zoom) return;
+    if (z === this.zoom) { this._syncZoomButtons(); return; }
     if (this._region) this._region.moved = true;
     // Punkten under at ska ligga kvar under at
     const ix = this.cx + (at.x - this.w / 2) / this.sx, iy = this.cy + (at.y - this.h / 2) / this.scale;
@@ -323,6 +355,7 @@ export class FlatMap {
     this.cx = ix - (at.x - this.w / 2) / this.sx; this.cy = iy - (at.y - this.h / 2) / this.scale;
     this._clamp();
     if (redraw) this.draw();
+    this._syncZoomButtons();
     this.onZoom?.();
   }
 
@@ -348,6 +381,9 @@ export class FlatMap {
     if (x > this.w + margin && x - IMG_W * sx > -margin) x -= IMG_W * sx;
     return { x, y: ((90 - lat) / 180 * IMG_H - y0) * s };
   }
+
+  /** Skärmposition (CSS-pixlar i kartans ruta) för en plats, för etiketter som följer kartan (linjens namn, #3463). */
+  screenOf(lat, lon) { return this._toScreen(lat, lon); }
 
   /** Platsen { lon, lat } i kartans mitt, för tangentbordets tryck och uppläsning (#1161). */
   centre() { return this._lonLat({ x: this.w / 2, y: this.h / 2 }); }
@@ -519,14 +555,18 @@ export class FlatMap {
     }
     const same = r && !r.dirty && r.w === this.w && r.h === this.h && r.dpr === dpr && Math.abs(r.sx / sx - 1) < 1e-6 && Math.abs(r.sy / sy - 1) < 1e-6
       && Math.abs((r.X0 - X0) * sx) < 0.25 && Math.abs((r.Y0 - Y0) * sy) < 0.25;
-    if (!same && !this._sharpTimer) this._scheduleSharp();
+    // Medan ett finger eller musen drar ritas den skarpa kartan inte om (#3354): omritningen av hela ytan i skärmens upplösning
+    // tar långt mer än en bildruta, och förut kom den var 120:e ms mitt i draget. Den gamla skarpa kartan flyttas i stället, och
+    // den nya ritas när draget har stannat (SHARP_DELAY efter sista rörelsen).
+    if (!same && (!this._sharpTimer || this._pointers.size)) this._scheduleSharp();
   }
 
   /** Regionvyn: den skarpa kartan, flyttad och skalad till vyn om den ritades för en annan; annars ritas den om strax. */
   _renderRegion(ctx) {
     const sx = this.sx, sy = this.scale;
-    // Tills den skarpa kartan finns: bara grundkartan, uppförstorad
-    this._drawSharp(ctx, () => { if (!this._sharp) this._blit(ctx, this.sources().slice(0, 1)); });
+    // Grundkartan, uppförstorad, ritas under den skarpa kartan när den inte stämmer med vyn (eller inte finns än): medan man drar
+    // ritas den skarpa kartan inte om (#3354), och kanten som den gamla inte täcker ska inte stå tom
+    this._drawSharp(ctx, () => this._blit(ctx, this.sources().slice(0, 1)));
     // Renderingsstatus för webbläsartestet: platsens ruta på skärmen och skärmpixlar per grad
     const b = this._region.bounds, a = this._toScreen(b.north, b.west, this.w);
     const z = { x: a.x + (b.east - b.west) / 360 * IMG_W * sx, y: this._toScreen(b.south, b.west).y };
@@ -563,6 +603,7 @@ export class FlatMap {
     this.canvas.classList.toggle('on-place', place);
     this.canvas.classList.toggle('on-empire', empire);
     this.onEmpireHover?.(empire ? { x: e.clientX, y: e.clientY } : null);
+    this.onRouteHover?.(hit ? null : ll); // linjen under pekaren får visa sitt namn (#3463)
   }
 
   _setHover(id) {
@@ -580,6 +621,7 @@ export class FlatMap {
 
   _render() {
     const { ctx, canvas } = this;
+    this._syncZoomButtons(); // zoomen kan ha ändrats av Återställ, en tur, regionvyn eller ytans storlek
     // Renderingsstatus: kartans mitt och zoom, så att webbläsartestet kan se vad som ramades in (#1161)
     this.root.dataset.view = `${(90 - this.cy / IMG_H * 180).toFixed(2)},${(this.cx / IMG_W * 360 - 180).toFixed(2)},${this.zoom.toFixed(2)}`;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -599,6 +641,41 @@ export class FlatMap {
     // Regionvyn med platsens händelser: numrerade markörer, bricka, högar och ortnamn (#1642) i stället för medaljerna
     if (this._region && this.regionMarks.active) { this._hideMarkers(); this.regionMarks.render(ctx); }
     else this._renderMarkers(ctx);
+    if (this._flow) this.drawFlow(); // flödet följer kartans vy när man panorerar och zoomar (#399)
+    this.onRender?.(); // etiketter som följer kartan (linjens namn, #3463) placeras om
+  }
+
+  /**
+   * Flödesmotorn (#399): flödesbilden (globe.flowCanvas) visas på en egen genomskinlig canvas ovanpå kartan, under etiketterna, så
+   * att bara den ritas om medan flödet rör sig och kartan, medaljerna och etiketterna står kvar. Skapas bara när ett flöde slås på.
+   */
+  enableFlow(source) {
+    if (this._flow) return;
+    const c = document.createElement('canvas');
+    c.className = 'flat-flow'; c.setAttribute('aria-hidden', 'true');
+    this.canvas.after(c);
+    this._flow = { canvas: c, ctx: c.getContext('2d'), source, on: false };
+  }
+
+  /**
+   * Ritar flödesbilden i kartans vy. on = om det finns ett flöde (annars töms ytan); utan argument som senast. Ytan har en bildpunkt
+   * per CSS-pixel, inte skärmens upplösning: flödesbilden är bara 1024 bred, så fler bildpunkter blir inte skarpare men kostar
+   * mer varje bildruta (i mobilen med devicePixelRatio 2 fyra gånger så många).
+   */
+  drawFlow(on = this._flow?.on) {
+    const f = this._flow;
+    if (!f) return;
+    f.on = !!on;
+    if (this.hidden || !this.w) return;
+    const { canvas: c, ctx } = f;
+    const k = Math.min(1, 1 / this.dpr), w = Math.round(this.canvas.width * k), h = Math.round(this.canvas.height * k);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    if (!f.on) return;
+    ctx.imageSmoothingEnabled = true;
+    ctx.setTransform(w / this.canvas.width, 0, 0, h / this.canvas.height, 0, 0); // _blit räknar i kartans enhetspixlar
+    this._blit(ctx, [f.source]);
   }
 
   /** Medaljerna, klungorna och etiketterna göms (regionvyn ritar sina egna markörer, #1642). */
@@ -620,7 +697,8 @@ export class FlatMap {
       const sx0 = Math.max(0, x0 - k * IMG_W), sx1 = Math.min(IMG_W, x0 + cw / Sx - k * IMG_W);
       if (sx1 <= sx0) continue;
       const dx0 = Math.round((k * IMG_W + sx0 - x0) * Sx), dx1 = Math.round((k * IMG_W + sx1 - x0) * Sx);
-      for (const src of sources) ctx.drawImage(src, sx0, sy0, sx1 - sx0, sy1 - sy0, dx0, dy0, dx1 - dx0, dy1 - dy0);
+      // k: bildens bredd mot 4096 (flödesbilden, #399, är mindre än grundkartan och lagerbilden; för dem är k = 1)
+      for (const src of sources) { const k = src.width / IMG_W; ctx.drawImage(src, sx0 * k, sy0 * k, (sx1 - sx0) * k, (sy1 - sy0) * k, dx0, dy0, dx1 - dx0, dy1 - dy0); }
     }
   }
 
@@ -692,30 +770,44 @@ export class FlatMap {
     }
     ctx.globalAlpha = 1;
 
-    // Klungorna: samma knapp som på globen (#243); klick zoomar in kartan mot klungan så att den delas upp
+    // Klungorna: samma knapp som på globen (#243); klick zoomar in kartan mot klungan så att den delas upp, eller öppnar en lista när den inte kan delas (#3551)
+    const gain = this.zoomGain();
     clusters.forEach((c, i) => {
       let el = this._clusterPool[i];
       if (!el) {
         el = document.createElement('button');
         el.type = 'button'; el.className = 'gcluster';
-        el.addEventListener('click', () => this.zoomBy(2, { x: el._x, y: el._y }));
+        // Träffytorna är 46 px (css): där två skär varandra tillhör trycket klustret med närmaste mitt (#3502)
+        el.addEventListener('click', ev => {
+          const hit = clusterForTap(ev, el, this._clusterPool);
+          if (hit !== el) hit.click();
+          else if (el._list) this.clusterList.toggle(el, el._members); // kan aldrig delas av att zooma: en lista (#3551)
+          else this.zoomBy(2, { x: el._x, y: el._y });
+        });
         this.labels.append(el); this._clusterPool[i] = el;
       }
       const key = c.members.map(m => m.e.id).join();
       if (el._key !== key) {
         el._key = key;
+        el._members = c.members;
         const { text, ring } = clusterContents(c.members, CAT, t);
         el.textContent = String(c.members.length);
         el.style.setProperty('--ring', ring);
-        el.setAttribute('aria-label', ui('flat.clusterLabel', { n: c.members.length, text }));
+        el._contents = text;
         el.dataset.contents = text; // syns under klungan vid hovring och fokus (CSS)
+        el.dataset.events = c.members.map(m => m.e.id).join(' '); // vilka händelser klungan samlar, för provet och felsökning (#3551)
         el.title = `${c.members.slice(0, 8).map(m => t(m.e.title)).join(', ')}${c.members.length > 8 ? ' …' : ''}`;
       }
+      // Kan klungan inte delas säger knappen att den öppnar en lista i stället för att zooma (#3551)
+      markClusterMode(el, !canSplit(c.members, gain));
+      const label = ui(el._list ? 'cluster.listLabel' : 'flat.clusterLabel', { n: c.members.length, text: el._contents });
+      if (el._label !== label) { el._label = label; el.setAttribute('aria-label', label); }
       el._x = c.x; el._y = c.y;
       el.style.transform = `translate(${c.x}px, ${c.y}px) translate(-50%, -50%)`;
       el.hidden = false;
     });
     for (let i = clusters.length; i < this._clusterPool.length; i++) this._clusterPool[i].hidden = true;
+    this.clusterList?.sync();
 
     // Etiketter för de viktigaste händelserna, utan överlapp (samma regel som på globen, placeLabels)
     const pxOf = new Map(items.map(it => [it.e.id, it.px]));

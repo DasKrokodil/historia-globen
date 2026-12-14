@@ -13,6 +13,13 @@ Steg:
   python3 -I tools/hyde_forstudie.py lista   [--arbete /tmp/hyde-ra]
   python3 -I tools/hyde_forstudie.py hamta   [--arbete /tmp/hyde-ra]
   python3 -I tools/hyde_forstudie.py rakna   [--arbete /tmp/hyde-ra] [--ut data/utkast/hyde]
+  python3 -I tools/hyde_forstudie.py alla    [--arbete /tmp/hyde-ra] [--ut data/utkast/hyde]
+
+`alla` kör lista (om katalogen saknas), hamta och rakna i ett kommando. Med --kvar tar hamta och rakna bara de tidssteg i STEG
+som ännu saknas i data/utkast/hyde/resultat.json (beslutet 2026-12-10, punkt 2: skriptet hittar själv vad som återstår), och
+resultatet slås ihop med det som redan finns (rader, filhuvuden och storlekar), så att den tidigare räkningen inte räknas om.
+Med --bara 1900AD,1950AD väljs stegen för hand. Arbetskatalogen i /tmp finns inte kvar mellan sessioner: hamta hämtar bara det
+som saknas där, och rakna kräver att stegens filer finns. Stegen 1900 och 1950 lades till efter beslutet 2026-12-02 (punkt 5).
 
 `rakna` läser de nedladdade .asc-filerna (5 bågminuter, km² per ruta enligt HYDE:s
 readme och filhuvudet), summerar till 0,5° och 1°, räknar andel av rutans yta
@@ -49,6 +56,8 @@ STEG = [
     ("1000AD", 1000),
     ("1500AD", 1500),
     ("1800AD", 1800),
+    ("1900AD", 1900),   # tillagda efter beslutet 2026-12-02 (docs/beslut/2026-12-02-odlingsmark-hyde-bygg-smalare.md, punkt 5)
+    ("1950AD", 1950),
     ("2000AD", 2000),
 ]
 VARIABLER = ["cropland", "grazing", "pasture", "rangeland"]
@@ -58,6 +67,31 @@ TOTALT_HAMTAT = 0
 
 def logg(*a):
     print(*a, file=sys.stderr, flush=True)
+
+
+def steg_val(bara=None, kvar=False, ut=None):
+    """Tidsstegen att hämta och räkna: alla i STEG, eller de i `bara` (lista med steg-namn), eller med kvar de som saknas i
+    <ut>/resultat.json. ValueError för ett okänt steg."""
+    alla = {n for n, _ in STEG}
+    if bara:
+        okanda = [b for b in bara if b not in alla]
+        if okanda:
+            raise ValueError(f"okänt steg: {', '.join(okanda)} (finns: {', '.join(n for n, _ in STEG)})")
+        return [(n, ar) for n, ar in STEG if n in bara]
+    if kvar:
+        klara = set()
+        f = Path(ut or "data/utkast/hyde") / "resultat.json"
+        if f.exists():
+            klara = {r["steg"] for r in json.loads(f.read_text())["steg"] if r.get("cropland_Mha") is not None}
+        return [(n, ar) for n, ar in STEG if n not in klara]
+    return list(STEG)
+
+
+def sla_ihop(gamla, nya):
+    """Resultatrader i STEG:s ordning: nya rader ersätter gamla med samma steg, övriga gamla behålls, rader för okända steg släpps."""
+    per = {r["steg"]: r for r in gamla}
+    per.update({r["steg"]: r for r in nya})
+    return [per[n] for n, _ in STEG if n in per]
 
 
 def signerad_url(fil_id):
@@ -300,7 +334,8 @@ def cmd_lista(arbete):
     logg(f"Hämtat hittills: {TOTALT_HAMTAT} byte")
 
 
-def cmd_hamta(arbete):
+def cmd_hamta(arbete, steg=None):
+    steg = STEG if steg is None else steg
     katalog = json.loads((arbete / "katalog.json").read_text())
     ut = arbete / "asc"
     ut.mkdir(parents=True, exist_ok=True)
@@ -314,7 +349,7 @@ def cmd_hamta(arbete):
     # 2) Markanvändning per steg och HYDE:s egna regionsummor (txt) för kontroll.
     #    Posterna ligger direkt i baseline.zip: baseline/asc/<steg>_lu/<variabel><steg>.asc
     b = FjarrFil(FILER["baseline"])
-    onskade = {f"baseline/asc/{s}_lu/{v}{s}.asc" for s, _ in STEG for v in VARIABLER}
+    onskade = {f"baseline/asc/{s}_lu/{v}{s}.asc" for s, _ in steg for v in VARIABLER}
     onskade |= {f"baseline/txt/{v}_r.txt" for v in VARIABLER}
     for post in katalog["baseline"]["poster"]:
         if post["namn"] in onskade:
@@ -392,7 +427,8 @@ def bild(klass, farg, skraffera=False):
     return Image.fromarray(rgba, "RGBA")
 
 
-def cmd_rakna(arbete, ut):
+def cmd_rakna(arbete, ut, steg=None):
+    steg_lista = STEG if steg is None else steg
     import numpy as np
     from PIL import Image
     asc = arbete / "asc"
@@ -413,7 +449,8 @@ def cmd_rakna(arbete, ut):
                 "global_max_landyta_km2": float(np.nansum(maxln)),
                 "steg": []}
     storlekar = {}
-    for steg, ar in STEG:
+    nya_rader = []
+    for steg, ar in steg_lista:
         rad = {"steg": steg, "hyde_ar": ar}
         klasser = {}
         for v in VARIABLER:
@@ -496,7 +533,7 @@ def cmd_rakna(arbete, ut):
                 kol = rader[0].index(str(ar))
                 total = [r for r in rader[1:] if r[0] == "Total"]
                 rad[v + "_Mha_hyde_txt_total"] = round(float(total[0][kol]) / 1e4, 1) if total else None
-        resultat["steg"].append(rad)
+        nya_rader.append(rad)
         logg(rad)
     # Kompakt klass-JSON för alla steg (0,5°): en sträng per rad, en siffra per ruta,
     # odling och bete i en byte: odling*5 + bete -> base36-tecken
@@ -514,25 +551,46 @@ def cmd_rakna(arbete, ut):
     storlekar[q.name] = q.stat().st_size
     import gzip
     storlekar[q.name + ".gz"] = len(gzip.compress(q.read_bytes(), 9))
+    resultat["steg"] = nya_rader
     resultat["filhuvuden"] = huvuden
     resultat["storlekar_byte"] = storlekar
-    (ut / "resultat.json").write_text(json.dumps(resultat, indent=1, ensure_ascii=False))
+    f = ut / "resultat.json"
+    if f.exists():  # slå ihop med tidigare körningar: bara de räknade stegen ersätts
+        gammal = json.loads(f.read_text())
+        resultat["steg"] = sla_ihop(gammal["steg"], nya_rader)
+        resultat["filhuvuden"] = {**gammal.get("filhuvuden", {}), **huvuden}
+        resultat["storlekar_byte"] = {**gammal.get("storlekar_byte", {}), **storlekar}
+    f.write_text(json.dumps(resultat, indent=1, ensure_ascii=False))
     logg("klart")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("steg", choices=["lista", "hamta", "rakna"])
+    ap.add_argument("steg", choices=["lista", "hamta", "rakna", "alla"])
+    ap.add_argument("--kvar", action="store_true", help="bara de tidssteg som saknas i resultat.json (hamta, rakna, alla)")
+    ap.add_argument("--bara", help="bara dessa tidssteg, kommaseparerade, till exempel 1900AD,1950AD (hamta, rakna, alla)")
     ap.add_argument("--arbete", default="/tmp/hyde-ra", help="arbetskatalog utanför repot")
     ap.add_argument("--ut", default="data/utkast/hyde", help="katalog för små utdata")
     a = ap.parse_args()
     arbete = Path(a.arbete)
+    try:
+        steg = steg_val([x.strip() for x in a.bara.split(",") if x.strip()] if a.bara else None, a.kvar, Path(a.ut))
+    except ValueError as e:
+        ap.error(str(e))
+    if a.steg in ("hamta", "rakna", "alla") and not steg:
+        logg("Inget kvar: alla tidssteg finns redan i resultat.json.")
+        return
     if a.steg == "lista":
         cmd_lista(arbete)
     elif a.steg == "hamta":
-        cmd_hamta(arbete)
+        cmd_hamta(arbete, steg)
+    elif a.steg == "rakna":
+        cmd_rakna(arbete, Path(a.ut), steg)
     else:
-        cmd_rakna(arbete, Path(a.ut))
+        if not (arbete / "katalog.json").exists():
+            cmd_lista(arbete)
+        cmd_hamta(arbete, steg)
+        cmd_rakna(arbete, Path(a.ut), steg)
 
 
 if __name__ == "__main__":

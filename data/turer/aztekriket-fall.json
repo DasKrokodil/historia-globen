@@ -1,0 +1,411 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "aztekriket-fall",
+  "title": {
+    "sv": "Hur föll Aztekriket?",
+    "en": "How did the Aztec Empire fall?",
+    "fr": "Comment l'Empire aztèque est-il tombé ?",
+    "de": "Wie fiel das Aztekenreich?",
+    "es": "¿Cómo cayó el Imperio azteca?"
+  },
+  "summary": {
+    "sv": "Från förbunden 1519 till Tenochtitlans fall 1521 och det som kom efter, och vems röster som finns kvar.",
+    "en": "From the alliances of 1519 to the fall of Tenochtitlan in 1521 and what came after, and whose voices have survived.",
+    "fr": "Des alliances de 1519 à la chute de Tenochtitlan en 1521 et à ce qui vint ensuite, et quelles voix nous sont parvenues.",
+    "de": "Von den Bündnissen 1519 bis zum Fall Tenochtitlans 1521 und dem, was danach kam, und wessen Stimmen erhalten geblieben sind.",
+    "es": "De las alianzas de 1519 a la caída de Tenochtitlan en 1521 y lo que vino después, y qué voces se han conservado."
+  },
+  "empire": "aztekriket",
+  "review": "source-checked",
+  "lesson": {
+    "grades": "7-9",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 7–9, Samhällsomvandlingar: högkulturer i olika delar av världen, här Mexiko. Turen visar hur ett sådant rike föll.",
+          "en": "Linked to Lgr22, history in years 7–9, Social transformations: advanced civilisations in different parts of the world, here Mexico. The tour shows how such an empire fell.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l'école obligatoire), histoire en classes 7 à 9 (numérotation suédoise), transformations des sociétés : les grandes civilisations dans différentes parties du monde, ici le Mexique. La visite montre comment un tel empire est tombé.",
+          "de": "Bezogen auf Lgr22, Geschichte in den Klassen 7–9, gesellschaftlicher Wandel: Hochkulturen in verschiedenen Teilen der Welt, hier Mexiko. Die Tour zeigt, wie ein solches Reich fiel.",
+          "es": "Vinculado a Lgr22, historia en los cursos 7–9, transformaciones sociales: altas culturas en distintas partes del mundo, aquí México. El recorrido muestra cómo cayó un imperio así."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      },
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 7–9: att tolka historiska källor och granska dem källkritiskt.",
+          "en": "Linked to Lgr22, history in years 7–9: interpreting historical sources and examining them critically.",
+          "fr": "En lien avec Lgr22, histoire en classes 7 à 9 : interpréter des sources historiques et les examiner de façon critique.",
+          "de": "Bezogen auf Lgr22, Geschichte in den Klassen 7–9: historische Quellen deuten und quellenkritisch prüfen.",
+          "es": "Vinculado a Lgr22, historia en los cursos 7–9: interpretar fuentes históricas y examinarlas con espíritu crítico."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Inga särskilda. Visa gärna Mexikodalen och platsen för Tenochtitlan, dagens Mexico City, på globen innan turen börjar.",
+      "en": "None in particular. You may want to show the Valley of Mexico and the site of Tenochtitlan, today's Mexico City, on the globe before the tour starts.",
+      "fr": "Aucun en particulier. Montrez de préférence la vallée de Mexico et l'emplacement de Tenochtitlan, l'actuelle ville de Mexico, sur le globe avant le début de la visite.",
+      "de": "Keine besonderen. Zeigen Sie am besten das Tal von Mexiko und den Ort Tenochtitlans, das heutige Mexiko-Stadt, auf dem Globus, bevor die Tour beginnt.",
+      "es": "Ninguno en especial. Conviene mostrar el valle de México y el lugar de Tenochtitlan, la actual Ciudad de México, en el globo antes de empezar el recorrido."
+    },
+    "teacher": {
+      "sv": "Gör så här: öppna För lärare, välj Starta som lektion och välj Hur föll Aztekriket? under Hur föll det?. Visa turen med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Turen har 7 steg, från 1519 till 1569. Be eleverna titta på märkningen i varje kort, som säger vad källorna vet. Stanna vid de fem frågorna (Tlaxcala väljer sida, Moctezumas död, Hur många dog?, Det som kom efter och Vems röster finns kvar?) och låt eleverna prata i par. Begrepp: Aztekriket var ett förbund, en trippelallians, mellan tre städer i Mexikodalen: Tenochtitlan, Texcoco och Tlacopan. Invånarna i Tenochtitlan kallas mexica. Nahuatl är språket som talades där, och nahuer är de folk som talar det. Tlatoani är titeln för härskaren, till exempel Moctezuma och Cuauhtémoc. En kodex är här en handskriven bok med text och bilder. Att veta: den spanska styrkan var liten; de flesta krigarna på den segrande sidan kom från ursprungsfolk som Tlaxcala, som låg i krig med aztekerna. Svarsriktning: Moctezumas död: varje sida kan ha haft skäl att lägga skulden på den andra. Kodexen: berättelsen kommer från de besegrade men skrevs ner långt senare under en spansk munks ledning. Tid: 5 minuter start, 20 minuter tur och 5 minuter exit ticket.",
+      "en": "How to: open Teacher tools, choose Start as a lesson and choose How did the Aztec Empire fall? under How did it fall?. Use the Presentation mode button or let the students go through it in pairs. The tour has 7 steps, from 1519 to 1569. Ask the students to look at the label on each card, which says what the sources know. Stop at the five questions (Tlaxcala chooses a side, The death of Moctezuma, How many died?, What came after and Whose voices have survived?) and let the students talk in pairs. Terms: the Aztec Empire was a league, a triple alliance, of three cities in the Valley of Mexico: Tenochtitlan, Texcoco and Tlacopan. The people of Tenochtitlan are called the Mexica. Nahuatl is the language spoken there, and the Nahua are the peoples who speak it. Tlatoani is the title of the ruler, for example Moctezuma and Cuauhtémoc. A codex is here a handwritten book with text and pictures. Good to know: the Spanish force was small; most of the warriors on the winning side came from Indigenous peoples such as Tlaxcala, which was at war with the Aztecs. Answer direction: The death of Moctezuma: each side may have had reasons to put the blame on the other. The codex: the account comes from the defeated but was written down much later under the direction of a Spanish friar. Timing: 5 minutes to start, 20 minutes of tour and 5 minutes of exit ticket.",
+      "fr": "Déroulement : ouvrez Pour les enseignants, choisissez Commencer comme leçon puis « Comment l'Empire aztèque est-il tombé ? » sous « Comment est-il tombé ? ». Utilisez le bouton Mode présentation ou laissez les élèves la parcourir en binômes. La visite compte 7 étapes, de 1519 à 1569. Demandez aux élèves de regarder l'étiquette de chaque carte, qui indique ce que savent les sources. Arrêtez-vous aux cinq questions (Tlaxcala choisit son camp, La mort de Moctezuma, Combien sont morts ?, Ce qui vint ensuite et Quelles voix nous sont parvenues ?) et laissez les élèves en parler en binômes. Notions : l'Empire aztèque était une ligue, une triple alliance, entre trois cités de la vallée de Mexico : Tenochtitlan, Texcoco et Tlacopan. Les habitants de Tenochtitlan sont appelés les Mexicas. Le nahuatl est la langue qu'on y parlait, et les Nahuas sont les peuples qui la parlent. Tlatoani est le titre du souverain, par exemple Moctezuma et Cuauhtémoc. Un codex est ici un livre manuscrit avec du texte et des images. Bon à savoir : la troupe espagnole était petite ; la plupart des guerriers du côté des vainqueurs venaient de peuples autochtones comme Tlaxcala, qui était en guerre avec les Aztèques. Pistes de réponse : La mort de Moctezuma : chaque camp pouvait avoir des raisons de rejeter la faute sur l'autre. Le codex : le récit vient des vaincus, mais il a été mis par écrit bien plus tard sous la direction d'un frère espagnol. Durée : 5 minutes d'introduction, 20 minutes de visite et 5 minutes de ticket de sortie.",
+      "de": "So geht es: Öffnen Sie „Für Lehrkräfte“, wählen Sie „Als Unterricht starten“ und dann „Wie fiel das Aztekenreich?“ unter „Wie kam es zum Fall?“. Verwenden Sie die Schaltfläche „Präsentationsmodus“ oder lassen Sie die Klasse sie zu zweit durchgehen. Die Tour hat 7 Schritte, von 1519 bis 1569. Lassen Sie die Klasse auf die Kennzeichnung jeder Karte achten: Sie sagt, was die Quellen wissen. Halten Sie bei den fünf Fragen an (Tlaxcala wählt eine Seite, Der Tod Moctezumas, Wie viele starben?, Was danach kam und Wessen Stimmen sind erhalten?) und lassen Sie die Klasse zu zweit darüber sprechen. Begriffe: Das Aztekenreich war ein Bund, ein Dreibund, zwischen drei Städten im Tal von Mexiko: Tenochtitlan, Texcoco und Tlacopan. Die Bewohner Tenochtitlans heißen Mexica. Nahuatl ist die Sprache, die dort gesprochen wurde, und die Nahua sind die Völker, die sie sprechen. Tlatoani ist der Titel des Herrschers, zum Beispiel Moctezuma und Cuauhtémoc. Ein Codex ist hier ein handgeschriebenes Buch mit Text und Bildern. Gut zu wissen: Die spanische Streitmacht war klein; die meisten Krieger auf der Seite der Sieger stammten von indigenen Völkern wie Tlaxcala, das mit den Azteken im Krieg lag. Antwortrichtung: Der Tod Moctezumas: Jede Seite könnte Gründe gehabt haben, der anderen die Schuld zu geben. Der Codex: Der Bericht stammt von den Besiegten, wurde aber viel später unter der Leitung eines spanischen Mönchs aufgeschrieben. Zeit: 5 Minuten Einstieg, 20 Minuten Tour, 5 Minuten Exit-Ticket.",
+      "es": "Cómo hacerlo: abra Para docentes, elija Empezar como lección y elija «¿Cómo cayó el Imperio azteca?» en «¿Cómo cayó?». Use el botón Modo presentación o deje que los alumnos lo recorran por parejas. El recorrido tiene 7 pasos, de 1519 a 1569. Pida a los alumnos que se fijen en la etiqueta de cada tarjeta, que dice lo que saben las fuentes. Deténgase en las cinco preguntas (Tlaxcala elige bando, La muerte de Moctezuma, ¿Cuántos murieron?, Lo que vino después y ¿Qué voces se han conservado?) y deje que los alumnos hablen por parejas. Conceptos: el Imperio azteca era una liga, una triple alianza, entre tres ciudades del valle de México: Tenochtitlan, Texcoco y Tlacopan. Los habitantes de Tenochtitlan se llaman mexicas. El náhuatl es la lengua que se hablaba allí, y los nahuas son los pueblos que la hablan. Tlatoani es el título del soberano, por ejemplo Moctezuma y Cuauhtémoc. Un códice es aquí un libro manuscrito con texto e imágenes. Conviene saber: la fuerza española era pequeña; la mayoría de los guerreros del bando vencedor procedían de pueblos indígenas como Tlaxcala, que estaba en guerra con los aztecas. Orientación para las respuestas: La muerte de Moctezuma: cada bando pudo tener motivos para culpar al otro. El códice: el relato procede de los vencidos, pero se puso por escrito mucho después bajo la dirección de un fraile español. Tiempo: 5 minutos de inicio, 20 minutos de recorrido y 5 minutos de ticket de salida."
+    },
+    "exitTicket": {
+      "sv": "Vilka var med och erövrade Aztekriket, och vad är källorna oense om? Ge ett exempel från turen.",
+      "en": "Who took part in conquering the Aztec Empire, and what do the sources disagree about? Give an example from the tour.",
+      "fr": "Qui a participé à la conquête de l'Empire aztèque, et sur quoi les sources ne s'accordent-elles pas ? Donnez un exemple tiré de la visite.",
+      "de": "Wer war an der Eroberung des Aztekenreichs beteiligt, und worüber sind die Quellen uneins? Nennen Sie ein Beispiel aus der Tour.",
+      "es": "¿Quiénes participaron en la conquista del Imperio azteca y en qué no coinciden las fuentes? Dé un ejemplo del recorrido."
+    },
+    "sourceDetective": [
+      {
+        "event": "tenochtitlans-fall",
+        "questions": [
+          {
+            "sv": "Rutan i faktarutan nämner två datum för när belägringen började. Vilka är de, och vilken källa anger vilket?",
+            "en": "The box in the fact box mentions two dates for when the siege began. What are they, and which source gives which?",
+            "fr": "L'encadré de la fiche mentionne deux dates pour le début du siège. Lesquelles, et quelle source donne laquelle ?",
+            "de": "Der Kasten im Faktenfeld nennt zwei Daten für den Beginn der Belagerung. Welche sind es, und welche Quelle nennt welches?",
+            "es": "El recuadro de la ficha menciona dos fechas para el inicio del asedio. ¿Cuáles son y qué fuente da cada una?"
+          },
+          {
+            "sv": "Varför kan händelsen ha nivån två källor fast källorna anger olika startdatum?",
+            "en": "Why can the event have the level two sources even though the sources give different start dates?",
+            "fr": "Pourquoi l'événement peut-il avoir le niveau deux sources alors que les sources donnent des dates de début différentes ?",
+            "de": "Warum kann das Ereignis die Stufe zwei Quellen haben, obwohl die Quellen verschiedene Anfangsdaten nennen?",
+            "es": "¿Por qué puede el acontecimiento tener el nivel dos fuentes aunque las fuentes den fechas de inicio distintas?"
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "forbunden",
+      "at": 1519,
+      "camera": {
+        "lat": 19.43,
+        "lon": -98.16,
+        "zoom": 1.5
+      },
+      "chapter": {
+        "sv": "Grannarna",
+        "en": "The neighbours",
+        "fr": "Les voisins",
+        "de": "Die Nachbarn",
+        "es": "Los vecinos"
+      },
+      "title": {
+        "sv": "Tlaxcala väljer sida, 1519",
+        "en": "Tlaxcala chooses a side, 1519",
+        "fr": "Tlaxcala choisit son camp, 1519",
+        "de": "Tlaxcala wählt eine Seite, 1519",
+        "es": "Tlaxcala elige bando, 1519"
+      },
+      "status": "belagt",
+      "text": {
+        "sv": "I april 1519 landar Hernán Cortés vid golfkusten med drygt 500 soldater. Staden Tlaxcala hade aldrig erövrats av aztekerna men låg i ständigt krig med dem, i de så kallade blomsterkrigen. Efter tre slag mot spanjorerna i början av september väljer Tlaxcalas ledare att gå i förbund med dem, och den 23 september tas Cortés emot i staden.",
+        "en": "In April 1519 Hernán Cortés lands on the Gulf coast with just over 500 soldiers. The city of Tlaxcala had never been conquered by the Aztecs but was constantly at war with them, in the so-called flower wars. After three battles against the Spaniards in early September, the leaders of Tlaxcala choose to ally with them, and on 23 September Cortés is received in the city.",
+        "fr": "En avril 1519, Hernán Cortés débarque sur la côte du golfe avec un peu plus de 500 soldats. La cité de Tlaxcala n'avait jamais été conquise par les Aztèques, mais elle était en guerre permanente avec eux, dans les guerres dites « fleuries ». Après trois batailles contre les Espagnols début septembre, les dirigeants de Tlaxcala choisissent de s'allier avec eux, et le 23 septembre Cortés est reçu dans la cité.",
+        "de": "Im April 1519 landet Hernán Cortés mit gut 500 Soldaten an der Golfküste. Die Stadt Tlaxcala war nie von den Azteken erobert worden, lag aber ständig im Krieg mit ihnen, in den sogenannten Blumenkriegen. Nach drei Schlachten gegen die Spanier Anfang September entscheiden sich die Anführer Tlaxcalas für ein Bündnis mit ihnen, und am 23. September wird Cortés in der Stadt empfangen.",
+        "es": "En abril de 1519, Hernán Cortés desembarca en la costa del golfo con algo más de 500 soldados. La ciudad de Tlaxcala nunca había sido conquistada por los aztecas, pero estaba en guerra constante con ellos, en las llamadas guerras floridas. Tras tres batallas contra los españoles a principios de septiembre, los dirigentes de Tlaxcala deciden aliarse con ellos, y el 23 de septiembre Cortés es recibido en la ciudad."
+      },
+      "question": {
+        "sv": "Varför kunde det verka klokt för Tlaxcala att gå ihop med främlingarna?",
+        "en": "Why might it have seemed wise for Tlaxcala to join forces with the strangers?",
+        "fr": "Pourquoi pouvait-il sembler judicieux pour Tlaxcala de s'allier avec les étrangers ?",
+        "de": "Warum konnte es für Tlaxcala klug erscheinen, sich mit den Fremden zu verbünden?",
+        "es": "¿Por qué podía parecerle sensato a Tlaxcala unirse a los extranjeros?"
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "tlaxcala-forbund-1519",
+      "sources": [
+        "wp-fall-tenochtitlan",
+        "wp-tlaxcala-nahua",
+        "wp-conquest-aztec"
+      ]
+    },
+    {
+      "id": "moctezuma",
+      "at": 1520,
+      "camera": {
+        "lat": 19.44,
+        "lon": -99.13,
+        "zoom": 1.6
+      },
+      "chapter": {
+        "sv": "Härskaren",
+        "en": "The ruler",
+        "fr": "Le souverain",
+        "de": "Der Herrscher",
+        "es": "El soberano"
+      },
+      "title": {
+        "sv": "Moctezumas död, 1520",
+        "en": "The death of Moctezuma, 1520",
+        "fr": "La mort de Moctezuma, 1520",
+        "de": "Der Tod Moctezumas, 1520",
+        "es": "La muerte de Moctezuma, 1520"
+      },
+      "status": "omtvistat",
+      "text": {
+        "sv": "Moctezuma tar emot Cortés i Tenochtitlan den 8 november 1519. I maj 1520 dödar spanska soldater flera tusen mexica vid en fest vid Stora templet, och staden reser sig. I slutet av juni dör Moctezuma. Källorna är oense om hur. Spanjoren Bernal Díaz skriver att han träffades av stenar när han talade till folkmassan. Florentinska kodexen och andra berättelser från ursprungsbefolkningen säger att spanjorerna dödade honom.",
+        "en": "Moctezuma receives Cortés in Tenochtitlan on 8 November 1519. In May 1520 Spanish soldiers kill several thousand Mexica at a festival by the Great Temple, and the city rises up. At the end of June Moctezuma dies. The sources disagree about how. The Spaniard Bernal Díaz writes that he was hit by stones while speaking to the crowd. The Florentine Codex and other Indigenous accounts say that the Spaniards killed him.",
+        "fr": "Moctezuma reçoit Cortés à Tenochtitlan le 8 novembre 1519. En mai 1520, des soldats espagnols tuent plusieurs milliers de Mexicas lors d'une fête près du Grand Temple, et la ville se soulève. Fin juin, Moctezuma meurt. Les sources ne s'accordent pas sur la manière. L'Espagnol Bernal Díaz écrit qu'il fut atteint par des pierres alors qu'il parlait à la foule. Le Codex de Florence et d'autres récits autochtones disent que les Espagnols l'ont tué.",
+        "de": "Moctezuma empfängt Cortés am 8. November 1519 in Tenochtitlan. Im Mai 1520 töten spanische Soldaten bei einem Fest am Großen Tempel mehrere Tausend Mexica, und die Stadt erhebt sich. Ende Juni stirbt Moctezuma. Die Quellen sind uneins darüber, wie. Der Spanier Bernal Díaz schreibt, er sei von Steinen getroffen worden, als er zur Menge sprach. Der Florentiner Codex und andere indigene Berichte sagen, die Spanier hätten ihn getötet.",
+        "es": "Moctezuma recibe a Cortés en Tenochtitlan el 8 de noviembre de 1519. En mayo de 1520, soldados españoles matan a varios miles de mexicas en una fiesta junto al Templo Mayor, y la ciudad se subleva. A finales de junio muere Moctezuma. Las fuentes no coinciden en cómo. El español Bernal Díaz escribe que lo alcanzaron unas piedras mientras hablaba a la multitud. El Códice Florentino y otros relatos indígenas dicen que lo mataron los españoles."
+      },
+      "question": {
+        "sv": "Varför kan de som skrev berättelserna ha haft skäl att beskriva Moctezumas död på olika sätt?",
+        "en": "Why might the people who wrote the accounts have had reasons to describe Moctezuma's death in different ways?",
+        "fr": "Pourquoi ceux qui ont écrit ces récits pouvaient-ils avoir des raisons de décrire la mort de Moctezuma de façons différentes ?",
+        "de": "Warum könnten die Verfasser der Berichte Gründe gehabt haben, Moctezumas Tod unterschiedlich zu beschreiben?",
+        "es": "¿Por qué podrían haber tenido motivos quienes escribieron los relatos para describir la muerte de Moctezuma de maneras distintas?"
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "sources": [
+        "wp-moctezuma-ii",
+        "wp-conquest-aztec",
+        "wp-toxcatl-massacre"
+      ]
+    },
+    {
+      "id": "smittkopporna",
+      "at": 1520,
+      "camera": {
+        "lat": 19.44,
+        "lon": -99.13,
+        "zoom": 1.2
+      },
+      "chapter": {
+        "sv": "Sjukdomen",
+        "en": "The disease",
+        "fr": "La maladie",
+        "de": "Die Krankheit",
+        "es": "La enfermedad"
+      },
+      "title": {
+        "sv": "Smittkoppor i staden, 1520",
+        "en": "Smallpox in the city, 1520",
+        "fr": "La variole dans la ville, 1520",
+        "de": "Pocken in der Stadt, 1520",
+        "es": "Viruela en la ciudad, 1520"
+      },
+      "status": "belagt",
+      "text": {
+        "sv": "Natten 30 juni–1 juli 1520 driver mexica ut spanjorerna och deras förbundna ur staden. Samma år kommer smittkopporna med en spansk expedition till golfkusten, och på hösten når de Tenochtitlan. Moctezumas efterträdare Cuitláhuac dör i december; en av källorna skriver att det kanske var av smittkoppor. Uppskattningarna av hur många som dog i centrala Mexiko går från en fjärdedel till hälften av befolkningen.",
+        "en": "On the night of 30 June to 1 July 1520 the Mexica drive the Spaniards and their allies out of the city. The same year smallpox arrives with a Spanish expedition to the Gulf coast, and in the autumn it reaches Tenochtitlan. Moctezuma's successor Cuitláhuac dies in December; one of the sources says that it was perhaps from smallpox. Estimates of how many died in central Mexico range from a quarter to half of the population.",
+        "fr": "Dans la nuit du 30 juin au 1er juillet 1520, les Mexicas chassent les Espagnols et leurs alliés de la ville. La même année, la variole arrive avec une expédition espagnole sur la côte du golfe, et à l'automne elle atteint Tenochtitlan. Le successeur de Moctezuma, Cuitláhuac, meurt en décembre ; l'une des sources écrit que ce fut peut-être de la variole. Les estimations du nombre de morts dans le centre du Mexique vont d'un quart à la moitié de la population.",
+        "de": "In der Nacht vom 30. Juni auf den 1. Juli 1520 vertreiben die Mexica die Spanier und ihre Verbündeten aus der Stadt. Im selben Jahr kommen die Pocken mit einer spanischen Expedition an die Golfküste, und im Herbst erreichen sie Tenochtitlan. Moctezumas Nachfolger Cuitláhuac stirbt im Dezember; eine der Quellen schreibt, vielleicht an den Pocken. Die Schätzungen, wie viele in Zentralmexiko starben, reichen von einem Viertel bis zur Hälfte der Bevölkerung.",
+        "es": "En la noche del 30 de junio al 1 de julio de 1520, los mexicas expulsan de la ciudad a los españoles y a sus aliados. Ese mismo año llega la viruela con una expedición española a la costa del golfo, y en otoño alcanza Tenochtitlan. El sucesor de Moctezuma, Cuitláhuac, muere en diciembre; una de las fuentes dice que quizá de viruela. Las estimaciones de cuántos murieron en el centro de México van de una cuarta parte a la mitad de la población."
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "smittkoppor-i-tenochtitlan-1520",
+      "sources": [
+        "wp-smallpox-mexico",
+        "wp-conquest-aztec",
+        "wp-noche-triste"
+      ]
+    },
+    {
+      "id": "belagringen",
+      "at": 1521,
+      "camera": {
+        "lat": 19.44,
+        "lon": -99.13,
+        "zoom": 1.6
+      },
+      "chapter": {
+        "sv": "Belägringen",
+        "en": "The siege",
+        "fr": "Le siège",
+        "de": "Die Belagerung",
+        "es": "El asedio"
+      },
+      "title": {
+        "sv": "Tenochtitlan faller, 1521",
+        "en": "Tenochtitlan falls, 1521",
+        "fr": "Tenochtitlan tombe, 1521",
+        "de": "Tenochtitlan fällt, 1521",
+        "es": "Cae Tenochtitlan, 1521"
+      },
+      "status": "belagt",
+      "text": {
+        "sv": "I maj 1521 börjar belägringen av Tenochtitlan, med tretton brigantiner på sjön och tiotusentals förbundna krigare, de flesta från Tlaxcala. Den 13 augusti ger försvararna upp. Den siste härskaren, Cuauhtémoc, tas till fånga när han försöker fly över Texcocosjön. Källorna anger olika dagar för när belägringen började, den 10 eller den 26 maj.",
+        "en": "In May 1521 the siege of Tenochtitlan begins, with thirteen brigantines on the lake and tens of thousands of allied warriors, most of them from Tlaxcala. On 13 August the defenders surrender. The last ruler, Cuauhtémoc, is captured as he tries to flee across Lake Texcoco. The sources give different days for when the siege began, 10 or 26 May.",
+        "fr": "En mai 1521 commence le siège de Tenochtitlan, avec treize brigantins sur le lac et des dizaines de milliers de guerriers alliés, pour la plupart de Tlaxcala. Le 13 août, les défenseurs se rendent. Le dernier souverain, Cuauhtémoc, est capturé alors qu'il tente de fuir par le lac Texcoco. Les sources donnent des jours différents pour le début du siège, le 10 ou le 26 mai.",
+        "de": "Im Mai 1521 beginnt die Belagerung Tenochtitlans, mit dreizehn Brigantinen auf dem See und Zehntausenden verbündeten Kriegern, die meisten aus Tlaxcala. Am 13. August ergeben sich die Verteidiger. Der letzte Herrscher, Cuauhtémoc, wird gefangen genommen, als er über den Texcoco-See zu fliehen versucht. Die Quellen nennen verschiedene Tage für den Beginn der Belagerung, den 10. oder den 26. Mai.",
+        "es": "En mayo de 1521 comienza el asedio de Tenochtitlan, con trece bergantines en el lago y decenas de miles de guerreros aliados, la mayoría de Tlaxcala. El 13 de agosto los defensores se rinden. El último soberano, Cuauhtémoc, es capturado cuando intenta huir por el lago de Texcoco. Las fuentes dan días distintos para el inicio del asedio, el 10 o el 26 de mayo."
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "open": "tenochtitlans-fall",
+      "sources": [
+        "wp-fall-tenochtitlan",
+        "wp-conquest-aztec",
+        "wp-cuauhtemoc"
+      ]
+    },
+    {
+      "id": "dodstalen",
+      "at": 1521,
+      "camera": {
+        "lat": 19.44,
+        "lon": -99.13,
+        "zoom": 1.4
+      },
+      "chapter": {
+        "sv": "Det vi inte vet",
+        "en": "What we do not know",
+        "fr": "Ce que nous ne savons pas",
+        "de": "Was wir nicht wissen",
+        "es": "Lo que no sabemos"
+      },
+      "title": {
+        "sv": "Hur många dog?",
+        "en": "How many died?",
+        "fr": "Combien sont morts ?",
+        "de": "Wie viele starben?",
+        "es": "¿Cuántos murieron?"
+      },
+      "status": "omtvistat",
+      "text": {
+        "sv": "Källorna skiljer sig. En uppgift är att minst 40 000 civila aztekar dödades eller togs till fånga under belägringen, andra källor att 100 000–240 000 krigare och civila dog under hela kriget. De förbundna krigarna anges till mellan 50 000 och 200 000, medan spanjorerna under belägringen var omkring 900–1 300 fotsoldater.",
+        "en": "The sources differ. One figure is that at least 40,000 Aztec civilians were killed or captured during the siege; other sources say that 100,000–240,000 warriors and civilians died in the war as a whole. The allied warriors are given as between 50,000 and 200,000, while the Spaniards during the siege numbered about 900–1,300 foot soldiers.",
+        "fr": "Les sources divergent. Selon un chiffre, au moins 40 000 civils aztèques furent tués ou capturés pendant le siège ; d'autres sources indiquent que 100 000 à 240 000 guerriers et civils moururent pendant toute la guerre. Les guerriers alliés sont estimés entre 50 000 et 200 000, tandis que les Espagnols, pendant le siège, comptaient environ 900 à 1 300 fantassins.",
+        "de": "Die Quellen unterscheiden sich. Nach einer Angabe wurden während der Belagerung mindestens 40 000 aztekische Zivilisten getötet oder gefangen genommen, nach anderen Quellen starben im ganzen Krieg 100 000 bis 240 000 Krieger und Zivilisten. Die verbündeten Krieger werden mit 50 000 bis 200 000 angegeben, die Spanier während der Belagerung mit etwa 900 bis 1 300 Fußsoldaten.",
+        "es": "Las fuentes difieren. Según una cifra, al menos 40 000 civiles aztecas murieron o fueron capturados durante el asedio; otras fuentes dicen que entre 100 000 y 240 000 guerreros y civiles murieron en toda la guerra. Los guerreros aliados se cifran entre 50 000 y 200 000, mientras que los españoles durante el asedio eran unos 900 a 1300 soldados de a pie."
+      },
+      "question": {
+        "sv": "Vad säger siffrorna om vilka som gjorde det mesta av striderna?",
+        "en": "What do the figures tell us about who did most of the fighting?",
+        "fr": "Que nous disent ces chiffres sur ceux qui ont mené l'essentiel des combats ?",
+        "de": "Was sagen die Zahlen darüber, wer den Großteil der Kämpfe führte?",
+        "es": "¿Qué dicen las cifras sobre quiénes libraron la mayor parte de los combates?"
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "sources": [
+        "wp-fall-tenochtitlan",
+        "wp-conquest-aztec"
+      ]
+    },
+    {
+      "id": "efterspelet",
+      "at": 1525,
+      "camera": {
+        "lat": 19.44,
+        "lon": -99.13,
+        "zoom": 1.3
+      },
+      "chapter": {
+        "sv": "Efterspelet",
+        "en": "The aftermath",
+        "fr": "Les suites",
+        "de": "Die Folgen",
+        "es": "Las consecuencias"
+      },
+      "title": {
+        "sv": "Det som kom efter",
+        "en": "What came after",
+        "fr": "Ce qui vint ensuite",
+        "de": "Was danach kam",
+        "es": "Lo que vino después"
+      },
+      "status": "belagt",
+      "text": {
+        "sv": "Tenochtitlan är nästan helt förstört och byggs upp igen efter spanskt mönster, med en katedral över ruinerna av Stora templet. Staden, Mexiko, blir huvudstad i Nya Spanien. Tlaxcala får särskilda rättigheter för förbundet och undgår till stor del plundringen. Cuauhtémoc avrättas 1525 under ett fälttåg mot Honduras, anklagad för att ha planerat att döda Cortés. Berättelserna om det skiljer sig åt.",
+        "en": "Tenochtitlan is almost completely destroyed and rebuilt to a Spanish pattern, with a cathedral over the ruins of the Great Temple. The city, Mexico, becomes the capital of New Spain. Tlaxcala is given special privileges for the alliance and largely escapes the plundering. Cuauhtémoc is executed in 1525 during an expedition to Honduras, accused of plotting to kill Cortés. The accounts of this differ.",
+        "fr": "Tenochtitlan est presque entièrement détruite et reconstruite selon un modèle espagnol, avec une cathédrale sur les ruines du Grand Temple. La ville, Mexico, devient la capitale de la Nouvelle-Espagne. Tlaxcala reçoit des privilèges particuliers pour l'alliance et échappe en grande partie au pillage. Cuauhtémoc est exécuté en 1525 lors d'une expédition vers le Honduras, accusé d'avoir comploté pour tuer Cortés. Les récits de cet épisode divergent.",
+        "de": "Tenochtitlan ist fast vollständig zerstört und wird nach spanischem Muster wieder aufgebaut, mit einer Kathedrale über den Ruinen des Großen Tempels. Die Stadt, Mexiko, wird Hauptstadt Neuspaniens. Tlaxcala erhält für das Bündnis besondere Vorrechte und entgeht der Plünderung weitgehend. Cuauhtémoc wird 1525 während eines Feldzugs nach Honduras hingerichtet, angeklagt, die Ermordung von Cortés geplant zu haben. Die Berichte darüber unterscheiden sich.",
+        "es": "Tenochtitlan queda casi totalmente destruida y se reconstruye según el modelo español, con una catedral sobre las ruinas del Templo Mayor. La ciudad, México, se convierte en la capital de la Nueva España. Tlaxcala recibe privilegios especiales por la alianza y escapa en gran parte al saqueo. Cuauhtémoc es ejecutado en 1525 durante una expedición a Honduras, acusado de haber planeado matar a Cortés. Los relatos sobre ello difieren."
+      },
+      "question": {
+        "sv": "Tlaxcala var på den segrande sidan. Kan man säga att Tlaxcala vann kriget?",
+        "en": "Tlaxcala was on the winning side. Can we say that Tlaxcala won the war?",
+        "fr": "Tlaxcala était du côté des vainqueurs. Peut-on dire que Tlaxcala a gagné la guerre ?",
+        "de": "Tlaxcala stand auf der Seite der Sieger. Kann man sagen, dass Tlaxcala den Krieg gewonnen hat?",
+        "es": "Tlaxcala estaba en el bando vencedor. ¿Se puede decir que Tlaxcala ganó la guerra?"
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "sources": [
+        "wp-mexico-city",
+        "wp-tlaxcala-nahua",
+        "wp-cuauhtemoc"
+      ]
+    },
+    {
+      "id": "vems-roster",
+      "at": 1569,
+      "camera": {
+        "lat": 19.45,
+        "lon": -99.14,
+        "zoom": 1.4
+      },
+      "chapter": {
+        "sv": "Källorna",
+        "en": "The sources",
+        "fr": "Les sources",
+        "de": "Die Quellen",
+        "es": "Las fuentes"
+      },
+      "title": {
+        "sv": "Vems röster finns kvar?",
+        "en": "Whose voices have survived?",
+        "fr": "Quelles voix nous sont parvenues ?",
+        "de": "Wessen Stimmen sind erhalten?",
+        "es": "¿Qué voces se han conservado?"
+      },
+      "status": "belagt",
+      "text": {
+        "sv": "Vi känner erövringen både från spanjorernas berättelser, som Cortés och Bernal Díaz, och från nahuafolkets. Den viktigaste nahuaberättelsen är bok 12 i Florentinska kodexen, som skildrar erövringen från de besegrades håll i Tenochtitlan och Tlatelolco. Kodexen skrevs på nahuatl och spanska av den spanske munken Bernardino de Sahagún tillsammans med äldre nahuer och hans tidigare elever. Slutversionen anges till 1569, nästan 50 år efter erövringen.",
+        "en": "We know of the conquest both from the Spaniards' accounts, such as those of Cortés and Bernal Díaz, and from those of the Nahua. The most important Nahua account is Book 12 of the Florentine Codex, which tells of the conquest from the side of the defeated in Tenochtitlan and Tlatelolco. The codex was written in Nahuatl and Spanish by the Spanish friar Bernardino de Sahagún together with Nahua elders and his former students. The final version is dated to 1569, almost 50 years after the conquest.",
+        "fr": "Nous connaissons la conquête à la fois par les récits des Espagnols, comme ceux de Cortés et de Bernal Díaz, et par ceux des Nahuas. Le principal récit nahua est le livre 12 du Codex de Florence, qui raconte la conquête du point de vue des vaincus de Tenochtitlan et de Tlatelolco. Le codex fut écrit en nahuatl et en espagnol par le frère espagnol Bernardino de Sahagún avec des anciens nahuas et ses anciens élèves. Sa version finale est datée de 1569, près de 50 ans après la conquête.",
+        "de": "Wir kennen die Eroberung sowohl aus den Berichten der Spanier, etwa von Cortés und Bernal Díaz, als auch aus denen der Nahua. Der wichtigste Bericht der Nahua ist Buch 12 des Florentiner Codex, das die Eroberung aus der Sicht der Besiegten in Tenochtitlan und Tlatelolco schildert. Der Codex wurde auf Nahuatl und Spanisch von dem spanischen Mönch Bernardino de Sahagún zusammen mit älteren Nahua und seinen früheren Schülern geschrieben. Die Endfassung wird auf 1569 datiert, fast 50 Jahre nach der Eroberung.",
+        "es": "Conocemos la conquista tanto por los relatos de los españoles, como los de Cortés y Bernal Díaz, como por los de los nahuas. El relato nahua más importante es el libro 12 del Códice Florentino, que narra la conquista desde el lado de los vencidos de Tenochtitlan y Tlatelolco. El códice fue escrito en náhuatl y en español por el fraile español Bernardino de Sahagún junto con ancianos nahuas y sus antiguos alumnos. La versión final se fecha en 1569, casi 50 años después de la conquista."
+      },
+      "question": {
+        "sv": "Vad kan det betyda att nahuafolkets berättelse skrevs ner tillsammans med en spansk munk, nästan 50 år efter erövringen?",
+        "en": "What might it mean that the Nahua account was written down together with a Spanish friar, almost 50 years after the conquest?",
+        "fr": "Que peut signifier le fait que le récit des Nahuas ait été mis par écrit avec un frère espagnol, près de 50 ans après la conquête ?",
+        "de": "Was kann es bedeuten, dass der Bericht der Nahua zusammen mit einem spanischen Mönch aufgeschrieben wurde, fast 50 Jahre nach der Eroberung?",
+        "es": "¿Qué puede significar que el relato de los nahuas se pusiera por escrito junto con un fraile español, casi 50 años después de la conquista?"
+      },
+      "layers": [
+        "events",
+        "areas"
+      ],
+      "sources": [
+        "wp-florentine-codex",
+        "wp-fall-tenochtitlan"
+      ]
+    }
+  ]
+}

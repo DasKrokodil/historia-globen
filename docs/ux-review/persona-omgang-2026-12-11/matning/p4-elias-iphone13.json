@@ -1,0 +1,28 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 41,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 240,
+ "möjliga_döda_klick_rader": [
+  {
+   "steg": 27,
+   "cmd": "tryck",
+   "args": [
+    40,
+    195
+   ],
+   "mål": {
+    "tagg": "p",
+    "id": "tour-progress",
+    "text": "Steg 14 av 14",
+    "storlek": "106×12"
+   }
+  }
+ ],
+ "konsolfel_unika": [],
+ "körmapp_med_skärmbilder": "omgang/vag1/p4-elias-iphone13/bild"
+}

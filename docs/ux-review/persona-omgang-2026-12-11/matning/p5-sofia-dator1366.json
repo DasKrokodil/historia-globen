@@ -1,0 +1,26 @@
+{
+ "enhet": "dator1366",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 0,
+ "handlingar": 10,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 78,
+ "möjliga_döda_klick_rader": [
+  {
+   "steg": 5,
+   "cmd": "tryckpa",
+   "args": [
+    "Tenochtitlan – Wikipedia"
+   ],
+   "mål": {
+    "tagg": "a",
+    "text": "Tenochtitlan – Wikipedia",
+    "storlek": "142×15"
+   }
+  }
+ ],
+ "konsolfel_unika": [],
+ "körmapp_med_skärmbilder": "omgang/vag1/p5-sofia-dator1366/bild"
+}

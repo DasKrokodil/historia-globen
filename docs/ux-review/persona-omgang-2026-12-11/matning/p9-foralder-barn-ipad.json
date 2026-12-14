@@ -1,0 +1,27 @@
+{
+ "enhet": "ipad",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 12,
+ "handlingar": 33,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 234,
+ "möjliga_döda_klick_rader": [
+  {
+   "steg": 8,
+   "cmd": "tryck",
+   "args": [
+    590,
+    202
+   ],
+   "mål": {
+    "tagg": "input",
+    "text": "Sök händelser, krig, stater och områden,",
+    "storlek": "368×44"
+   }
+  }
+ ],
+ "konsolfel_unika": [],
+ "körmapp_med_skärmbilder": "omgang/vag2/p9-foralder-barn-ipad/bild"
+}

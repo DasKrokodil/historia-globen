@@ -1,0 +1,22 @@
+# Indata till python3 tools/bild_hamta.py --lista (#2183). En rad per händelse: referens, tabb, händelse-id.
+# Ta bort # på de rader som är godkända i granskningslistan; byt fil om en annan kandidat valdes.
+File:Lake El'gygytgyn Russia lansat 7 image.gif	meteoritkratern-elgygytgyn	passa-in
+File:Sakura-jima from space.jpg	airakalderan-bildas	passa-in
+File:Bashian Caves 01.jpg	baxian-grottorna
+File:Odai Yamamoto I potsherds.jpg	lerkarlen-i-odai-yamamoto	passa-in
+File:HILAZON (334).jpg	schamanens-grav-i-hilazon-tachtit
+# File:Gobi Lakes Valley Desert Steppe Ecoregion - Relief Map Angle.png	en-sjo-i-gobioknen	(lämnad, se docs/bilder-saknas.md)
+File:Whale Vertebrae with Imbedded Harpoon Mark.jpg	valfangst-vid-ulsan
+File:کاخ سوخته شهر سوحته.jpg	shahr-e-sukhteh-vaxer-fram
+File:Indus script.jpg	indusskriften
+File:Copper-bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. The Iraq Museum, Baghdad.jpg	brottare-i-brons-fran-khafajah	passa-in
+# File:Serabit el-Khadim, Egypt (ASTER).jpg	proto-sinaitisk-skrift	(lämnad, se docs/bilder-saknas.md)
+File:Shuowen-Shuo.png	shuowen-jiezi	passa-in
+File:Sigiriya lion gate 04.JPG	sigiriya-kassapas-huvudstad
+File:11- Buddha.jpg	bamiyans-buddhastatyer-huggs-ut
+# File:Yoshitoshi Driving away the Demons.jpg	smittkoppor-i-japan-735	(lämnad, se docs/bilder-saknas.md)
+File:Tōdai-ji Temple, Nara; November 2010 (32).jpg	todai-ji-stora-buddha-752
+File:Courtyard and Mahabharata Reliefs at the Kailasa Temple, Ellora 01.jpg	kailasa-templet-i-ellora
+File:Roopkund Lake.jpg	skeletten-i-roopkund
+File:Paektu-san.jpg	paektus-millennieutbrott-946
+# File:Sultanat von Delhi Tughluq-Dynastie.png	delhisultanatet-bildas	(lämnad, se docs/bilder-saknas.md)

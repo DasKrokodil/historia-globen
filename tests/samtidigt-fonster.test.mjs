@@ -64,21 +64,24 @@ test('gränsen mellan reglagen: -3000 är sista året före 3000 f.Kr. och -2999
   assert.equal(scaleForYear(-2999), HISTORY);
   assert.deepEqual(E(-3100), [168, 168]);
   assert.deepEqual(E(-3000), [168, 168]); // reglagets högra kant: bara den vänstra kanten finns, den används åt båda hållen
-  assert.deepEqual(E(-2999), [125, 125]); // reglagets vänstra kant
-  assert.deepEqual(E(-2998), [125, 125]);
-  assert.deepEqual(E(-2000), [125, 125]); // 2001 f.Kr.: båda kanterna i samma segment
+  assert.deepEqual(E(-2999), [150, 150]); // reglagets vänstra kant
+  assert.deepEqual(E(-2998), [150, 150]);
+  assert.deepEqual(E(-2000), [150, 150]); // 2001 f.Kr.: båda kanterna i samma segment
 });
 
 test('de övriga segmentgränserna: det glesa segmentet ger det längre fönstret', () => {
-  assert.deepEqual(E(-501), [125, 75]);   // 502 f.Kr.
-  assert.deepEqual(E(-500), [125, 75]);   // 501 f.Kr.
-  assert.deepEqual(E(-499), [124, 75]);   // 500 f.Kr.
-  assert.deepEqual(E(999), [75, 40]);
-  assert.deepEqual(E(1000), [75, 40]);
-  assert.deepEqual(E(1001), [74, 40]);
-  assert.deepEqual(E(1799), [40, 11]);
-  assert.deepEqual(E(1800), [40, 10]);
-  assert.deepEqual(E(1801), [37, 10]);
+  assert.deepEqual(E(-501), [150, 95]);   // 502 f.Kr.
+  assert.deepEqual(E(-500), [150, 95]);   // 501 f.Kr.
+  assert.deepEqual(E(-499), [149, 95]);   // 500 f.Kr.
+  assert.deepEqual(E(999), [95, 50]);
+  assert.deepEqual(E(1000), [95, 50]);
+  assert.deepEqual(E(1001), [94, 50]);
+  assert.deepEqual(E(1499), [50, 28]);
+  assert.deepEqual(E(1500), [50, 28]);
+  assert.deepEqual(E(1799), [28, 9]);
+  assert.deepEqual(E(1800), [28, 9]);
+  assert.deepEqual(E(1801), [25, 9]);
+  assert.deepEqual(E(1950), [9, 6]);
 });
 
 test('vid reglagets ändar används den kant som finns åt båda hållen', () => {

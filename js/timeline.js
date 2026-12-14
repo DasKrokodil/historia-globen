@@ -8,6 +8,7 @@ import { clampYear } from './year-clamp.js';
 import { MIN_YEAR, MAX_YEAR } from './state.js'; // gränserna bor i state.js (#1141), så att url-state.js inte behöver importera hela tidsreglaget
 export { MIN_YEAR, MAX_YEAR };
 
+import { warpPos, warpYear } from './focus-warp.js';
 import { HUMAN_SCALE, HUMAN_SCALES, scaleForYear, scaleEntryYear, nominal } from './time-scale.js';
 export { HUMAN_SCALE, HUMAN_SCALES, scaleForYear };
 // Alla delar och skarvar i tidsordning, över båda reglagen (människans reglage är "Före 3000 f.Kr." och "3000 f.Kr.–i dag", #1958)
@@ -40,15 +41,21 @@ export function yearsPerTenth(s) {
 /** Skarvarna: lägena på tidslinjen där ett segment slutar och nästa börjar, med skalan på var sida. */
 export const SEAMS = HUMAN_SCALES.flatMap(s => s.seams);
 const fmtScale = s => groupDigits(yearsPerTenth(s));
-/** Skalraden för ett år: "Här är en tiondel av tidslinjen ≈ 370 år", eller vid ett segmentbyte "Ny skala: en tiondel ≈ 370 år (förut 690)". */
-export function scaleText(y, from = null, scale = scaleForYear(y), name = '') {
-  const s = segmentAt(y, scale), f = from && from !== s ? from : null;
-  if (f) return ui('scale.new', { n: fmtScale(s), m: fmtScale(f) });
-  // Med reglagets namn (#1959): "Före 3000 f.Kr.: en tiondel ≈ 490 år", så att raden säger i text vilket reglage man är på
-  return name ? ui('scale.hereIn', { name, n: fmtScale(s) }) : ui('scale.here', { n: fmtScale(s) });
+/**
+ * Skalbytet i vardagsord (#3499): när besökaren flyttar året över en skarv säger skalraden om tiden nu går snabbare ("varje steg är längre")
+ * eller långsammare, i stället för det gamla "en tiondel ≈ 370 år" som ingen förstod. Riktningen räknas ur samma tal som förut
+ * (`yearsPerTenth`, ur segmentens egna fält); inget tal visas. Är skillnaden liten (skarven mellan reglagen, 1400 mot 1250 år, och bara cirka 12 %)
+ * märks den inte på reglaget och inget sägs. Ingen mening finns utan ett byte: skalraden är inte längre en ständig rad.
+ */
+export const SCALE_NOTE_MIN_RATIO = 1.25;
+export function scaleText(y, from = null, scale = scaleForYear(y)) {
+  const s = segmentAt(y, scale);
+  if (!from || from === s) return '';
+  const ratio = yearsPerTenth(s) / yearsPerTenth(from);
+  if (ratio >= SCALE_NOTE_MIN_RATIO) return ui('scale.faster');
+  if (ratio <= 1 / SCALE_NOTE_MIN_RATIO) return ui('scale.slower');
+  return '';
 }
-/** Samma för skärmläsare, med hela meningen. */
-export const scaleTextFull = (y, from, scale = scaleForYear(y)) => ui('scale.newFull', { n: fmtScale(segmentAt(y, scale)), m: fmtScale(from) });
 const segForPos = (p, scale) => scale.segments.find(s => p <= s.b) ?? scale.segments.at(-1);
 
 /**
@@ -97,7 +104,7 @@ function yearAtPos(p, scale) {
 /**
  * Samtidigt-fönstret räknat i reglagets läge (#1319, beslut 2026-11-13): kanterna är läget minus och plus `fraction` av
  * reglaget, och varje kant översätts till år för sig. Fönstret kan därför bli olika långt före och efter året vid en
- * segmentgräns inom ett reglage: vid år 1000 är det cirka 75 år bakåt, i det glesare segmentet, men bara cirka 40 år framåt, där
+ * segmentgräns inom ett reglage: vid år 1000 är det cirka 95 år bakåt, i det glesare segmentet, men bara cirka 50 år framåt, där
  * segmentet efter 1000 är tätare. Fönstret räknas på reglaget som året hör till (#1958). Inom ett segment är de två lika långa (samma som yearsAcross).
  * Vid reglagets ändar finns bara en kant; den används åt båda hållen (1,2 % av reglaget går inte att mäta bortom slutet).
  * Reglagets post kan ange ett minsta fönster (`windowMin`): före 10 000 f.Kr. är det 10 000 år åt varje håll, avtagande de sista 10 000 åren
@@ -129,6 +136,12 @@ const ICON_AGAIN = 'M8 2.5V0L4.2 3.6 8 7.2V4.5a3.5 3.5 0 1 1-3.5 3.5h-2A5.5 5.5 
 const fmtDays = r => { const n = fmtNum(r * DAYS_PER_YEAR); return ui('time.rateDays', { rate: n, unit: dayUnit(n) }); };
 
 const SCALE_NOTE_MS = 5000; // så länge skalraden står kvar efter sista flytten (#1313)
+const MARK_NOTE_MS = 4000; // så länge markeringsnoten står kvar efter ett tryck på en markering (#3407, U-11)
+/** Avståndet (andel av reglaget) från varje plats till närmaste annan plats av samma slag; Infinity om den är ensam. Samma plats räknas en gång (#3464). */
+export function nearestGaps(positions) {
+  const xs = [...new Set(positions)].sort((p, q) => p - q);
+  return new Map(xs.map((x, i) => [x, Math.min(i ? x - xs[i - 1] : Infinity, i < xs.length - 1 ? xs[i + 1] - x : Infinity)]));
+}
 const DENSITY_LIMIT = 80; // fler händelsemärken än så blir ett täthetsband i översikten (#1000)
 
 /**
@@ -136,7 +149,7 @@ const DENSITY_LIMIT = 80; // fler händelsemärken än så blir ett täthetsband
  * Reglaget som visas räknas ur året (`scale`): ingen annan del av tillståndet säger vilket det är, så `y=` och gamla länkar fungerar som förut.
  */
 export class Timeline extends EventTarget {
-  constructor({ track, thumb, segs, ticks, dots, ffMarks, chapters, warMarks, markNote, scaleNote, playBtn, playIcon, stepBtns, speedBtn, pauseNote, pauseText, pauseGo, status }, scales = HUMAN_SCALES) {
+  constructor({ track, thumb, segs, ticks, zones, dots, ffMarks, chapters, warMarks, markNote, scaleNote, playBtn, playIcon, stepBtns, speedBtn, pauseNote, pauseText, pauseGo, status }, scales = HUMAN_SCALES) {
     super();
     this.scales = Array.isArray(scales) ? scales : [scales];
     this._year = this.clampYear(1325);
@@ -161,7 +174,8 @@ export class Timeline extends EventTarget {
     // Hastighet i år per sekund (#164). Det gamla sparade värdet ('hg-speed', ×-faktor) ignoreras.
     this.speed = this.scale.defaultSpeed;
     try { const v = Number(localStorage.getItem('hg-speed-ars')); if (this.scale.speeds.includes(v)) this.speed = v; } catch { /* utan lagring */ }
-    this.dotsEl = dots; this.ffEl = ffMarks; this.chaptersEl = chapters; this.warEl = warMarks; this.markNote = markNote; this.scaleNoteEl = scaleNote; this._scaleTimer = 0;
+    this.zonesEl = zones ?? null; // osynliga träffytor under märkena (#3464); utan skiktet ritas inga
+    this.dotsEl = dots; this.ffEl = ffMarks; this.chaptersEl = chapters; this.warEl = warMarks; this.markNote = markNote; this.scaleNoteEl = scaleNote; this._scaleTimer = 0; this._markTimer = 0;
     this._story = null; // kapitel och markeringar när man följer ett krig (#244)
     this._drawScale();
     addEventListener('resize', () => { if (this.focus) { this._drawScale(); this._drawStory(); } else this._hideOverlaps(); }); // antal årtal beror på bredden
@@ -182,8 +196,6 @@ export class Timeline extends EventTarget {
     };
     track.addEventListener('pointerdown', e => { if (this.locked) return; track.setPointerCapture(e.pointerId); this._held = true; this.pause(); setFromX(e.clientX); });
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) track.addEventListener(ev, () => { this._held = false; });
-    // Tangentbordet (#1313): reglaget som får fokus visar skalan vid året, så att den som aldrig drar också ser den
-    track.addEventListener('focus', () => { if (!this.locked && !this.focus && !this.range) this._showScale(segFor(this._year, this.scale)); });
     track.addEventListener('pointermove', e => { if (track.hasPointerCapture(e.pointerId)) setFromX(e.clientX); });
     track.addEventListener('keydown', e => {
       if (this.locked) return;
@@ -221,30 +233,33 @@ export class Timeline extends EventTarget {
     const segBefore = this.focus || this.range ? null : segFor(this._year, this.scale);
     const scaleBefore = this.scale;
     this.year = l?.from != null ? clampYear(y, l) : y;
-    this._showScale(this.scale === scaleBefore ? segBefore : null); // byter reglage visar raden det nya reglagets namn i stället för "ny skala" (#1959)
+    this._showScale(this.scale === scaleBefore ? segBefore : null); // byter reglage säger växlaren och statusraden det (#1959); skalraden gäller skarvarna inom ett reglage
     // Ny upplösning efter ett drag, en tangent eller en stegknapp (#1089): skärmläsaren får veta hur långt ett steg nu är.
     // Beskedet läses i statusraden tillsammans med året (takeStepNote, js/controllers/render.js), så att det inte skrivs över.
     if (before != null && stepAt(this._year, this.scale) !== before) this._stepNote = pluralUi('time.stepNow', stepAt(this._year, this.scale), { n: groupDigits(stepAt(this._year, this.scale)) }); // "1 år", "100 år" (#1101)
     // Ny skala efter ett drag över en skarv (#1313): sägs också för skärmläsaren, i samma rad som året
-    // Byter reglaget säger meddelandet "Tidslinjen visar nu …" redan att skalan är en annan: då hoppar vi över "Ny skala …" (en rad, inte tre, #1958)
-    if (segBefore && this.scale === scaleBefore && segFor(this._year, this.scale) !== segBefore) this._stepNote = [scaleTextFull(this._year, segBefore, this.scale), this._stepNote].filter(Boolean).join(' ');
+    // Byter reglaget säger meddelandet "Tidslinjen visar nu …" redan att skalan är en annan: då hoppar vi över meningen om skalan (en rad, inte tre, #1958)
+    if (segBefore && this.scale === scaleBefore && segFor(this._year, this.scale) !== segBefore) this._stepNote = [scaleText(this._year, segBefore, this.scale), this._stepNote].filter(Boolean).join(' ');
   }
   /**
-   * Skalraden (#1313): en rad under tidslinjen, i samma lucka som teckenförklaringen (som tonas ned medan raden syns), som säger vad en tiondel av
-   * tidslinjen är vid året besökaren står på, och vid en skarv att skalan ändras. Den visas när besökaren flyttar året
-   * (drag, tangent, stegknapp, hopp) eller när uppspelningen passerar en skarv, och försvinner efter en stund, men inte medan
-   * fingret ligger kvar. Visas aldrig i fokusläge eller intervall, som har egna skalor. Raden är dold för skärmläsare (aria-hidden):
-   * de får samma sak i statusraden (takeStepNote).
+   * Skalraden (#1313, omgjord i #3499): en rad under tidslinjen, i samma lucka som teckenförklaringen (som tonas ned medan raden syns), som
+   * säger i vardagsord att tiden går snabbare eller långsammare när besökaren flyttar året över en skarv ("Här går tiden snabbare: varje steg
+   * är längre."). Den är inte längre en ständig rad med "en tiondel ≈ N år" som visades vid varje drag: den syns bara vid ett byte och
+   * försvinner efter en stund, men inte medan fingret ligger kvar. Den visas när besökaren flyttar året över en skarv (drag, tangent,
+   * stegknapp, hopp) och när uppspelningen passerar en. Visas aldrig i fokusläge eller intervall, som har egna skalor. Raden är dold för
+   * skärmläsare (aria-hidden): de får samma mening i statusraden (takeStepNote).
    */
   _showScale(segBefore) {
     const el = this.scaleNoteEl;
     if (!el) return;
     if (this.focus || this.range) { this._hideScale(); return; }
     const now = segFor(this._year, this.scale);
-    // Efter en skarv står "Ny skala … (förut …)" kvar medan raden syns, även om draget fortsätter i det nya segmentet
+    // Efter en skarv står meningen kvar medan raden syns, även om draget fortsätter i det nya segmentet
     if (segBefore && segBefore !== now) this._scaleFrom = segBefore;
     else if (el.hidden) this._scaleFrom = null;
-    el.textContent = scaleText(this._year, this._scaleFrom, this.scale, this.scaleName(this.scale));
+    const text = this._scaleFrom ? scaleText(this._year, this._scaleFrom, this.scale) : '';
+    if (!text) { this._hideScale(); return; }
+    el.textContent = text;
     el.hidden = false;
     clearTimeout(this._scaleTimer);
     this._scaleTimer = setTimeout(() => (this._held ? this._showScale(segFor(this._year, this.scale)) : this._hideScale()), SCALE_NOTE_MS); // ligger fingret kvar står raden kvar
@@ -290,15 +305,16 @@ export class Timeline extends EventTarget {
   /** Position (0–1) på reglaget för ett år, och tvärtom. I fokusläge är skalan linjär över spannet. */
   toPos(y) {
     if (!this.focus) return yearToPos(y, this.scale);
-    const { from, to } = this.focus;
+    const { from, to, warp } = this.focus;
+    if (warp) return warpPos(warp, y); // täthetsvägd skala för en plats (#3024)
     return Math.max(0, Math.min(1, (y - from) / (to - from)));
   }
   toYear(p) {
     // Reglagets upplösning (#1320): tusental eller hundratal i förhistorien. Ett drag byter aldrig reglage (#1958): avrundningen kan landa
     // på nästa reglages första år (-3000 avrundas till -2999), så resultatet klipps vid det synliga reglagets kanter.
     if (!this.focus) { const sc = this.scale; return clampYear(roundToStep(posToYear(p, sc), sc), sc); }
-    const { from, to } = this.focus;
-    const y = from + Math.max(0, Math.min(1, p)) * (to - from);
+    const { from, to, warp } = this.focus;
+    const y = warp ? warpYear(warp, p) : from + Math.max(0, Math.min(1, p)) * (to - from);
     return this.focus.fine ? y : Math.round(y);
   }
   /**
@@ -374,6 +390,13 @@ export class Timeline extends EventTarget {
     band.classList.toggle('clip-end', range.to > sc.to);
   }
 
+  /** Farten som vid ett första besök (Återställ vyn, #3501): standardfarten, och det sparade valet tas bort. */
+  resetSpeed() {
+    this.speed = this.scale.defaultSpeed;
+    try { localStorage.removeItem('hg-speed-ars'); } catch { /* utan lagring */ }
+    this._labelSpeed();
+  }
+
   /** Fokusläge: zooma in tidslinjen på ett spann, eller null för hela tiden. */
   setFocus(range) {
     this.pause();
@@ -405,6 +428,7 @@ export class Timeline extends EventTarget {
       const slot = Math.max(90, Math.max(formatYear(from).length, formatYear(to).length) * TICK_CHAR_PX + 8);
       const fit = Math.max(3, Math.floor(this.track.clientWidth / slot));
       const step = focusTickStep(span, fit);
+      if (this.focus.warp) { this._drawWarpTicks(from, to, slot); return; }
       for (let v = Math.ceil(from / step) * step; v <= to + step; v += step) {
         const y = v < 0 ? v + 1 : v;
         if (v === 0 || y < from || y > to) continue;
@@ -496,6 +520,42 @@ export class Timeline extends EventTarget {
         prev = r;
       }
     }
+  }
+
+  /**
+   * Årtalen på en täthetsvägd skala (#3024): jämna år från de grövsta stegen till de finaste, där ett årtal tas med bara om det
+   * ligger minst en etikettplats från de som redan står. Det första årtalet är alltid spannets början.
+   */
+  _drawWarpTicks(from, to, slot) {
+    const width = Math.max(1, this.track.clientWidth), gap = slot / width;
+    const placed = [];
+    const add = (y, first) => {
+      const p = this.toPos(y);
+      if (placed.some(q => Math.abs(q - p) < gap)) return;
+      placed.push(p);
+      const d = document.createElement('div');
+      d.className = 'tick lvl1' + (first ? ' first' : '');
+      d.style.left = `${p * 100}%`;
+      d.textContent = formatYear(y);
+      this.ticksEl.append(d);
+    };
+    add(from, true);
+    for (let step = 10 ** Math.ceil(Math.log10(to - from)); step >= 1; step /= 10) {
+      for (const m of [1, 5, 2.5, 2]) {
+        const st = step * m;
+        if (st < 1 || (to - from) / st > 4000) continue;
+        for (let v = Math.ceil(from / st) * st; v <= to; v += st) {
+          const y = v < 0 ? v + 1 : v;
+          if (v === 0 || y <= from || y > to) continue;
+          add(Math.round(y), false);
+        }
+      }
+    }
+    this._keepTicksInView(true);
+    requestAnimationFrame(() => this._keepTicksInView(true));
+    const d = document.createElement('div');
+    d.className = 'seg'; d.style.width = '100%';
+    this.segsEl.append(d);
   }
 
   /** Skalan för korta krig (#204): månader, så många som får plats, med året vid den första och vid januari. */
@@ -618,10 +678,15 @@ export class Timeline extends EventTarget {
     this._marks = [all, { curated }]; // alla märken, så att ett byte av reglage eller Fokus kan välja om
     this.dotsEl.replaceChildren();
     this.ffEl.replaceChildren();
+    this.zonesEl?.replaceChildren();
+    const zones = []; // { kind: 'dot' | 'ff', at: plats 0–1, mark } för märkena som får en osynlig träffyta (#3464)
     const show = mark => {
       if (!this.markNote) return;
       this.markNote.textContent = mark.label;
       this.markNote.hidden = false;
+      // Noten står kvar bara en stund (#3407, U-11): annars låg en gammal rad kvar i bottenremsan för alltid och krockade med skalraden och tipset
+      clearTimeout(this._markTimer);
+      this._markTimer = setTimeout(() => { this.markNote.hidden = true; this.markNote.textContent = ''; }, MARK_NOTE_MS);
     };
     // Översikten (#1000): många händelser blir ett lugnt täthetsband i stället för hundratals knappar.
     // Romberna (samband) ligger kvar; resornas streck döljs i bandet. Fokus, tur, tema, intervall och
@@ -651,6 +716,33 @@ export class Timeline extends EventTarget {
       d.addEventListener('focus', () => show(mark));
       d.addEventListener('click', e => { e.stopPropagation(); show(mark); });
       (mark.type === 'funfact' ? this.ffEl : this.dotsEl).append(d);
+      if (d.classList.contains('tdot')) zones.push({ kind: 'dot', at: a, mark });
+      else if (d.classList.contains('tff')) zones.push({ kind: 'ff', at: a, mark });
+    }
+    this._drawZones(zones, show);
+  }
+
+  /**
+   * Osynliga träffytor under märkena (#3464): temamärkena (tdot, 6 × 6 px) och Visste du?-märkena (tff, cirka 13 × 13 px) är för små att träffa,
+   * så varje märke får en yta av minst 24 × 24 px (WCAG 2.5.8) och upp till 44 px bred där grannen ligger längre bort. Ytorna ligger i ett eget
+   * skikt UNDER märkena, inte som ::after på dem: då kan en yta aldrig täcka ett grannmärke, och märkena, spannen, kapitelbanden och reglaget
+   * behåller sina egna tryckytor. Ett tryck på en yta gör det märket gör (visar noten) och går vidare till reglaget, som hoppar till året vid
+   * fingret. Bredden räknas som andel av reglaget (--g, avstånd till närmaste granne av samma slag), så den följer med när fönstret ändrar storlek.
+   */
+  _drawZones(zones, show) {
+    if (!this.zonesEl) return;
+    for (const kind of ['dot', 'ff']) {
+      const mine = zones.filter(z => z.kind === kind);
+      const gap = nearestGaps(mine.map(z => z.at));
+      for (const z of mine) {
+        const el = document.createElement('span');
+        el.className = `tz tz-${kind}`;
+        el.style.left = `${z.at * 100}%`;
+        const g = gap.get(z.at);
+        if (Number.isFinite(g)) el.style.setProperty('--g', g.toFixed(5));
+        el.addEventListener('pointerdown', () => show(z.mark));
+        this.zonesEl.append(el);
+      }
     }
   }
 
@@ -939,7 +1031,11 @@ Timeline.prototype.scales = HUMAN_SCALES;
 
 /** "Hoppa till år": tryck på årtalet, skriv ett år (med f.Kr./e.Kr.) eller ett datum (#140, #551).
  *  Raderna i datumresultatet är knappar som stänger årshoppet och öppnar händelsen (`onSelect(id)`, #590). */
-export function setupYearJump(timeline, { button, pop, input, msg, epochs, events = [], onJump, onSelect, onOpen }) {
+export function setupYearJump(primaryTimeline, { button: primaryButton, pop, input, msg, epochs, events = [], onJump, onSelect, onOpen }) {
+  // Rutan kan också öppnas för ett andra årtal (jämförelsen av två tider, #3485): attach(knapp, tid) låter en annan knapp använda
+  // samma ruta, och då är det den andra tiden (som har samma gränssnitt som Timeline: year, pause, format, domain, scales, locked …)
+  // som rutan läser och skriver. Utan attach är det bara huvudtiden och allt är som förut.
+  let timeline = primaryTimeline, button = primaryButton;
   const result = pop.querySelector('#jump-date-result');
   const summary = pop.querySelector('#jump-date-summary');
   const list = pop.querySelector('#jump-date-events');
@@ -974,7 +1070,7 @@ export function setupYearJump(timeline, { button, pop, input, msg, epochs, event
       return;
     }
     close(); button.focus();
-    onJump?.(y); // bara hopp, inte uppspelning eller stegknappar (#165)
+    onJump?.(y, timeline); // bara hopp, inte uppspelning eller stegknappar (#165)
   };
   const showDateResult = (date, year, found) => {
     if (!result || !summary || !list) return;
@@ -1021,18 +1117,20 @@ export function setupYearJump(timeline, { button, pop, input, msg, epochs, event
   chip(ui('jump.today'), MAX_YEAR);
 
   // Tidslåset (#1322): i en tur går året inte att byta med årshoppet heller
-  timeline.addEventListener('lockchange', e => {
-    button.classList.toggle('time-locked', e.detail.locked);
-    if (e.detail.locked) { button.setAttribute('aria-disabled', 'true'); close(); } else button.removeAttribute('aria-disabled');
+  primaryTimeline.addEventListener('lockchange', e => {
+    primaryButton.classList.toggle('time-locked', e.detail.locked);
+    if (e.detail.locked) { primaryButton.setAttribute('aria-disabled', 'true'); if (button === primaryButton) close(); } else primaryButton.removeAttribute('aria-disabled');
   });
-  button.addEventListener('click', () => {
-    if (timeline.locked) return;
+  const toggleFor = (btn, tl) => {
+    if (tl.locked) return;
+    if (button !== btn) { close(); timeline = tl; button = btn; } // rutan flyttar till den andra knappens årtal
     if (!pop.hidden && result && !result.hidden) {
       input.focus();
       return;
     }
     (pop.hidden ? open() : close());
-  });
+  };
+  primaryButton.addEventListener('click', () => toggleFor(primaryButton, primaryTimeline));
   for (const b of pop.querySelectorAll('.jump-era-btn')) b.addEventListener('click', () => { setEra(b.dataset.era); clearResult(); showError(''); input.focus(); });
   pop.addEventListener('submit', ev => {
     ev.preventDefault();
@@ -1057,7 +1155,7 @@ export function setupYearJump(timeline, { button, pop, input, msg, epochs, event
       if (!timeline.focusLocked) timeline.setFocus(null);
       timeline.year = y;
       showDateResult(parsed.date, y, found);
-      onJump?.(y);
+      onJump?.(y, timeline);
       if (Math.floor(timeline.year) !== y) {
         showError(ui('jump.outsideFocus', { from: timeline.format(timeline.focus.from), to: timeline.format(timeline.focus.to) }));
         return;
@@ -1069,5 +1167,9 @@ export function setupYearJump(timeline, { button, pop, input, msg, epochs, event
   input.addEventListener('input', () => { showError(''); clearResult(); });
   pop.addEventListener('keydown', ev => { if (ev.key === 'Escape') { close(); button.focus(); } });
   document.addEventListener('pointerdown', ev => { if (!pop.hidden && !pop.contains(ev.target) && !button.contains(ev.target)) close(); });
-  return { close };
+  return {
+    close,
+    /** Låter en andra knapp öppna rutan för en annan tid (jämförelsens andra årtal, #3485). */
+    attach: (btn, tl) => btn.addEventListener('click', () => toggleFor(btn, tl)),
+  };
 }

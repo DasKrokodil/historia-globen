@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { MIN_GAP, MAX_SPAN, MIN_PRECISION, gapBetween, distance, isSafelyWrong, makeQuestion, nextQuestion, quizFunfacts, shuffle } from '../js/quiz-rules.js';
+import { MIN_GAP, MAX_SPAN, MIN_PRECISION, HARD_POOL, gapBetween, distance, isSafelyWrong, makeQuestion, nextQuestion, quizFunfacts, shuffle, hardness, pickWrong, wrongAnswers } from '../js/quiz-rules.js';
 
 const json = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const visible = r => r === 'source-checked' || r === 'two-sources';
@@ -103,12 +103,76 @@ test('riktig data: varje fun fact som kan bli en fråga ger säkert felaktiga sv
   }
 });
 
-// Sant eller myt? (#846): påståenden ur data/missuppfattningar.json
-import { quizMyths, nextMyth, isMythTurn, turnKind, timeQuestion, nextTime, roundGap, isApprox, funfactFor, MIN_ORDER_GAP, MIN_CLOSER_DIFF } from '../js/quiz-rules.js';
+// Svårare felsvar (#1314, steg 1)
+test('felsvar från samma världsdel och kategori, nära i tid, väljs före de som syns på namnet', () => {
+  const reg = e => e.reg ?? null;
+  const a = ev('a', 1500, 1500, { category: 'krig', reg: 'Europa' }), b = ev('b', 1505, 1505, { category: 'krig', reg: 'Europa' });
+  const lika = [ev('l1', 1000, 1000, { category: 'krig', reg: 'Europa' }), ev('l2', 2000, 2000, { category: 'krig', reg: 'Europa' })];
+  const olika = [ev('o1', -3000, -3000, { category: 'konst', reg: 'Asien' }), ev('o2', 400, 400, { category: 'konst', reg: 'Afrika' }),
+    ev('o3', 100, 100, { category: 'teknik', reg: 'Oceanien' }), ev('o4', 1900, 1900, { category: 'teknik', reg: 'Amerika' }),
+    ev('o5', -1000, -1000, { category: 'konst', reg: 'Asien' }), ev('o6', 800, 800, { category: 'teknik', reg: 'Asien' })];
+  assert.equal(hardness(lika[0], a, b, reg).likeness, 2);
+  assert.equal(hardness(olika[0], a, b, reg).likeness, 0);
+  for (let seed = 1; seed <= 20; seed++) {
+    const wrong = pickWrong([...olika, ...lika], a, b, reg, seeded(seed));
+    assert.deepEqual(wrong.map(e => e.id).sort(), ['l1', 'l2'], `seed ${seed}: de lika först`);
+  }
+});
 
-test('frågesorterna turas om: samtidighet, Sant eller myt, tid', () => {
-  assert.deepEqual([0, 1, 2, 3, 4].map(turnKind), ['together', 'myth', 'time', 'together', 'myth']);
-  assert.deepEqual([0, 1, 2, 3, 4].map(isMythTurn), [false, true, false, false, true]);
+test('närhet i tid avgör bland lika svåra, och slumpen dras bara bland de bästa', () => {
+  const a = ev('a', 1500), b = ev('b', 1500);
+  const kand = [-3000, -2000, -1000, 0, 500, 1000, 1900, 2000, 2100].map((y, i) => ev(`k${i}`, y));
+  const nara = ['k5', 'k6'].sort(); // 1000 (500 år) och 1900 (400 år) ligger närmast; 500 (1000 år) räknas som sämre
+  const valda = new Set();
+  for (let seed = 1; seed <= 60; seed++) for (const e of pickWrong(kand, a, b, () => null, seeded(seed))) valda.add(e.id);
+  assert.ok(valda.has('k5') && valda.has('k6'), 'de närmaste kan väljas');
+  assert.ok(!valda.has('k0'), 'det längst bort väljs inte när det finns närmare');
+  assert.ok(valda.size <= HARD_POOL, `högst ${HARD_POOL} olika felsvar kommer ifråga`);
+  assert.deepEqual(nara, ['k5', 'k6']);
+});
+
+test('ett felsvar är aldrig närmare än MIN_GAP, hur likt det än är', () => {
+  const a = ev('a', 1500, 1500, { category: 'krig' }), b = ev('b', 1500, 1500, { category: 'krig' });
+  const events = [a, b, ev('nara', 1500 - MIN_GAP + 1, 1500 - MIN_GAP + 1, { category: 'krig' }), ev('x', 800, 800, { category: 'konst' }), ev('y', 2100, 2100, { category: 'konst' })];
+  const byId = Object.fromEntries(events.map(e => [e.id, e]));
+  const ff = { id: 'f', events: ['a', 'b'], review: 'source-checked' };
+  for (let seed = 1; seed <= 20; seed++) {
+    const q = makeQuestion(ff, byId, events, visible, seeded(seed), () => 'Europa');
+    assert.deepEqual(q.options.filter(o => o !== q.answer).map(o => o.id).sort(), ['x', 'y']);
+  }
+});
+
+test('riktig data: felsvaren är lika världsdel och kategori oftare än förut, och fortfarande säkert fel', async () => {
+  globalThis.location ??= { search: '?lang=sv' }; // model.js läser språket ur adressen
+  const { region } = await import('../js/model.js');
+  const regionOf = e => { const [lon, lat] = e.location?.coordinates ?? []; return Number.isFinite(lon) && Number.isFinite(lat) ? region(lat, lon) : null; };
+  const events = json('data/events.json').events, funfacts = json('data/funfacts.json').funfacts;
+  const byId = Object.fromEntries(events.map(e => [e.id, e]));
+  const pool = quizFunfacts(funfacts, byId, visible);
+  let hard = 0, plain = 0, n = 0;
+  for (const f of pool) for (let seed = 1; seed <= 5; seed++) {
+    const q = makeQuestion(f, byId, events, visible, seeded(seed), regionOf);
+    const old = makeQuestion(f, byId, events, visible, seeded(seed));
+    if (!q || !old) continue;
+    n += 1;
+    for (const o of q.options.filter(o => o !== q.answer)) {
+      assert.ok(isSafelyWrong(o, q.a, q.answer, f, visible), `${f.id}: ${o.id} är inte säkert fel`);
+      hard += hardness(o, q.a, q.answer, regionOf).likeness;
+    }
+    for (const o of old.options.filter(o => o !== old.answer)) plain += hardness(o, old.a, old.answer, regionOf).likeness;
+  }
+  assert.ok(n > 20, `bara ${n} frågor provades`);
+  assert.ok(hard > plain * 1.3, `felsvaren blev inte märkbart likare: ${hard} mot ${plain}`);
+});
+
+// Sant eller myt? (#846): påståenden ur data/missuppfattningar.json
+import { quizMyths, nextMyth, isMythTurn, turnKind, timeQuestion, nextTime, roundGap, isApprox, funfactFor, MIN_ORDER_GAP, MIN_CLOSER_DIFF, gapOf, orderQuestion, isOrderRight, nextOrder, quizTrueClaims, isTrueClaimTurn, nextMythQuestion } from '../js/quiz-rules.js';
+
+test('frågesorterna turas om: samtidighet, Sant eller myt, tid och Ordna i tid', () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map(turnKind), ['together', 'myth', 'time', 'together', 'order', 'myth', 'together', 'myth']);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(isMythTurn), [false, true, false, false, false, true]);
+  const kinds = Array.from({ length: 6 }, (_, i) => turnKind(i));
+  assert.equal(kinds.filter(k => k === 'myth').length, 2, 'Sant eller myt är fortfarande var tredje fråga (#846)');
 });
 
 test('Sant eller myt: bara synliga poster med påstående och svar, utan upprepning förrän alla har kommit', () => {
@@ -161,10 +225,124 @@ test('varje fråga i data/quiz.json pekar på synliga händelser och ger ett tyd
   const posts = json('data/quiz.json').questions;
   assert.ok(posts.length >= 8, `för få frågor: ${posts.length}`);
   assert.equal(new Set(posts.map(p => p.id)).size, posts.length, 'id måste vara unika');
-  for (const p of posts) assert.ok(timeQuestion(p, byId, visible), `${p.id} ger ingen fråga`);
+  for (const p of posts.filter(p => p.kind !== 'order')) assert.ok(timeQuestion(p, byId, visible), `${p.id} ger ingen fråga`);
+  for (const p of posts.filter(p => p.kind === 'order')) assert.ok(orderQuestion(p, byId, visible), `${p.id} ger ingen ordningsfråga`);
   const ffs = json('data/funfacts.json'); const ffl = ffs.funfacts ?? ffs;
   const q = timeQuestion(posts.find(p => p.id === 'oxford-tenochtitlan'), byId, visible);
   assert.equal(funfactFor(q, ffl, visible)?.id, 'oxford-tenochtitlan', 'fun facten om samma händelser hittas');
   const asked = new Set();
-  for (let i = 0; i < posts.length; i++) { const n = nextTime(posts, byId, visible, asked, seeded(i + 1)); assert.ok(!asked.has(n.post.id), 'en fråga kom två gånger'); asked.add(n.post.id); }
+  const timePosts = posts.filter(p => p.kind !== 'order');
+  for (let i = 0; i < timePosts.length; i++) { const n = nextTime(timePosts, byId, visible, asked, seeded(i + 1)); assert.ok(!asked.has(n.post.id), 'en fråga kom två gånger'); asked.add(n.post.id); }
+});
+
+// Ordna i tid (#3539)
+test('Ordna i tid: rätt ordning ur starterna, aldrig redan rätt från början, och för nära grannar ger ingen fråga', () => {
+  const es = [ev('a', 800), ev('b', 1500), ev('c', 1100), ev('d', 1950)];
+  const byId = Object.fromEntries(es.map(e => [e.id, e]));
+  for (let seed = 1; seed <= 30; seed++) {
+    const q = orderQuestion({ id: 'o', kind: 'order', events: ['d', 'a', 'b', 'c'] }, byId, visible, seeded(seed));
+    assert.deepEqual(q.answer.map(e => e.id), ['a', 'c', 'b', 'd']);
+    assert.deepEqual(q.options.map(e => e.id).sort(), ['a', 'b', 'c', 'd']);
+    assert.ok(!isOrderRight(q, q.options), `seed ${seed}: svarsknapparna står redan i rätt ordning`);
+    assert.ok(isOrderRight(q, q.answer) && isOrderRight(q, ['a', 'c', 'b', 'd']));
+  }
+  const post = ev => ({ id: 'o', kind: 'order', events: ev });
+  assert.equal(orderQuestion(post(['a', 'b']), byId, visible), null, 'två händelser räcker inte');
+  assert.equal(orderQuestion(post(['a', 'b', 'a']), byId, visible), null, 'samma händelse två gånger');
+  assert.equal(orderQuestion(post(['a', 'b', 'saknas']), byId, visible), null, 'saknad händelse');
+  assert.equal(orderQuestion({ ...post(['a', 'b', 'c']), kind: 'first' }, byId, visible), null, 'fel sort');
+  const close = { ...byId, e: ev('e', 1100 + MIN_ORDER_GAP - 1) };
+  assert.equal(orderQuestion(post(['a', 'c', 'e']), close, visible), null, `grannar närmare än ${MIN_ORDER_GAP} år`);
+  assert.ok(orderQuestion(post(['a', 'c', 'e']), { ...byId, e: ev('e', 1100 + MIN_ORDER_GAP) }, visible));
+  assert.equal(orderQuestion(post(['a', 'b', 'c']), { ...byId, b: ev('b', 1500, 1500, { review: 'draft' }) }, visible), null, 'utkast syns inte');
+});
+
+// Kortare avstånd per post (#3541, kalla kriget)
+test('minGap: en post får ange ett kortare avstånd (2–49 år), men aldrig med ungefärliga årtal, och ogiltiga värden ger 50', () => {
+  const es = [ev('a', 1949), ev('b', 1955), ev('c', 1957)];
+  const byId = Object.fromEntries(es.map(e => [e.id, e]));
+  const order = over => ({ id: 'o', kind: 'order', events: ['c', 'a', 'b'], ...over });
+  assert.equal(orderQuestion(order(), byId, visible), null, 'utan minGap gäller 50 år');
+  assert.deepEqual(orderQuestion(order({ minGap: 2 }), byId, visible).answer.map(e => e.id), ['a', 'b', 'c']);
+  assert.equal(orderQuestion(order({ minGap: 3 }), byId, visible), null, 'b och c ligger bara 2 år isär');
+  for (const bad of [1, 0, -5, 50, 200, 2.5, '5', true, null]) assert.equal(gapOf({ minGap: bad }), MIN_ORDER_GAP, `minGap ${JSON.stringify(bad)} ska ge ${MIN_ORDER_GAP}`);
+  assert.equal(gapOf({ minGap: 5 }), 5);
+  assert.equal(gapOf({}), MIN_ORDER_GAP);
+  // Ungefärligt årtal bär inte en ordning på några få år
+  const fuzzy = { ...byId, b: ev('b', 1955, 1955, { edtf: '1955~' }) };
+  assert.equal(orderQuestion(order({ minGap: 2 }), fuzzy, visible), null, 'ungefärligt årtal med kort minGap');
+  assert.ok(orderQuestion(order({ minGap: 2 }), { ...byId, b: ev('b', 1955, 1955, { precision: 11 }) }, visible), 'dagsprecision duger');
+  // Vad kom först?: samma regel
+  const first = over => ({ id: 'f', kind: 'first', events: ['b', 'a'], ...over });
+  assert.equal(timeQuestion(first(), byId, visible), null, 'sex år räcker inte utan minGap');
+  const q = timeQuestion(first({ minGap: 5 }), byId, visible);
+  assert.equal(q.answer.id, 'a'); assert.equal(q.gap, 6);
+  assert.equal(timeQuestion(first({ minGap: 5 }), fuzzy, visible), null, 'ungefärligt årtal med kort minGap');
+});
+
+test('kortare avstånd i datan (#3541, #3554, #3555): kalla kriget har fem frågor, välfärdsturen fem och flyktturen fem, alla på precisa årtal, och minGap bara där den behövs', () => {
+  const evs = json('data/events.json'); const list = evs.events ?? evs;
+  const byId = Object.fromEntries(list.map(e => [e.id, e]));
+  const posts = json('data/quiz.json').questions;
+  const withGap = posts.filter(p => p.minGap != null);
+  assert.equal(withGap.length, 15);
+  const kk = withGap.filter(p => /^(first|ordna)-(kk|nato|korea)/.test(p.id));
+  assert.equal(kk.length, 5, 'fem frågor om kalla kriget');
+  assert.equal(withGap.filter(p => /^(first-(rostratt|folkpension|barnbidrag)|ordna-valfard)/.test(p.id)).length, 5, 'fem frågor om välfärd');
+  assert.equal(withGap.filter(p => /^(first-(usa|flyktingkonvention|turkiet)|ordna-flykt)/.test(p.id)).length, 5, 'fem frågor om flykt');
+  for (const p of withGap) {
+    assert.ok(['first', 'order'].includes(p.kind), p.id);
+    assert.ok(Number.isInteger(p.minGap) && p.minGap >= 2 && p.minGap < MIN_ORDER_GAP, `${p.id}: minGap ${p.minGap}`);
+    const q = p.kind === 'order' ? orderQuestion(p, byId, visible) : timeQuestion(p, byId, visible);
+    assert.ok(q, `${p.id} ger ingen fråga`);
+    assert.equal(q.approx, false, `${p.id}: ungefärligt årtal`);
+    // minGap är det faktiska minsta avståndet, inte en löst vald gräns
+    const years = p.events.map(id => byId[id].start).sort((a, b) => a - b);
+    const smallest = Math.min(...years.slice(1).map((y, i) => y - years[i]));
+    assert.ok(smallest >= p.minGap, `${p.id}: minsta avstånd ${smallest} under minGap ${p.minGap}`);
+    if (kk.includes(p)) assert.ok(years[0] >= 1948 && years.at(-1) <= 1991, `${p.id}: utanför kalla kriget 1948–1991`);
+  }
+});
+
+test('Ordna i tid: frågorna upprepas inte förrän alla har kommit, och posterna i datan ger frågor', () => {
+  const evs = json('data/events.json'); const list = evs.events ?? evs;
+  const byId = Object.fromEntries(list.map(e => [e.id, e]));
+  const posts = json('data/quiz.json').questions.filter(p => p.kind === 'order');
+  assert.ok(posts.length >= 6, `för få ordningsfrågor: ${posts.length}`);
+  const asked = new Set();
+  for (let i = 0; i < posts.length; i++) { const q = nextOrder(posts, byId, visible, asked, seeded(i + 1)); assert.ok(!asked.has(q.post.id)); asked.add(q.post.id); }
+  assert.ok(nextOrder(posts, byId, visible, asked, seeded(1)), 'börjar om när alla har kommit');
+  assert.equal(nextOrder([], byId, visible), null);
+});
+
+// Sanna påståenden i Sant eller myt? (#3540)
+test('Sant eller myt: varannan fråga har ett sant påstående, den första är en myt, och poängen räknas bara då', () => {
+  const myths = [
+    { id: 'a', claim: { sv: 'A' }, truth: { sv: 'a' }, trueClaim: { sv: 'Aa' }, review: 'source-checked' },
+    { id: 'b', claim: { sv: 'B' }, truth: { sv: 'b' }, trueClaim: { sv: 'Bb' }, review: 'two-sources' },
+    { id: 'c', claim: { sv: 'C' }, truth: { sv: 'c' }, review: 'source-checked' },
+    { id: 'utkast', claim: { sv: 'U' }, truth: { sv: 'u' }, trueClaim: { sv: 'Uu' }, review: 'draft' },
+  ];
+  assert.deepEqual([0, 1, 2, 3].map(isTrueClaimTurn), [false, true, false, true]);
+  assert.deepEqual(quizTrueClaims(myths, visible).map(m => m.id), ['a', 'b'], 'bara synliga poster med trueClaim');
+  const first = nextMythQuestion(myths, visible, new Set(), 0, seeded(2));
+  assert.equal(first.isTrue, false); assert.equal(first.counted, true);
+  const second = nextMythQuestion(myths, visible, new Set(), 1, seeded(2));
+  assert.equal(second.isTrue, true); assert.ok(['a', 'b'].includes(second.myth.id), 'ett sant påstående ur en post som har ett');
+  const asked = new Set(['a']);
+  for (let seed = 1; seed <= 10; seed++) assert.equal(nextMythQuestion(myths, visible, asked, 1, seeded(seed)).myth.id, 'b', 'redan ställda upprepas inte');
+  // Utan sanna påståenden är det som förut: bara myter, och ingen poäng
+  const old = myths.map(({ trueClaim, ...m }) => m);
+  for (const k of [0, 1, 2, 3]) { const q = nextMythQuestion(old, visible, new Set(), k, seeded(3)); assert.equal(q.isTrue, false); assert.equal(q.counted, false); }
+  assert.equal(nextMythQuestion([], visible), null);
+});
+
+test('Sant eller myt: varje trueClaim i datan har alla språk och hör till en synlig post med källor', () => {
+  const pool = quizTrueClaims(json('data/missuppfattningar.json').misconceptions, visible);
+  assert.ok(pool.length >= 10, `för få sanna påståenden: ${pool.length}`);
+  for (const m of pool) {
+    assert.deepEqual(Object.keys(m.trueClaim).sort(), ['de', 'en', 'es', 'fr', 'sv'], `${m.id}: trueClaim saknar ett språk`);
+    assert.ok(m.sources?.length, `${m.id} saknar källor`);
+    assert.notEqual(m.trueClaim.sv, m.claim.sv, `${m.id}: trueClaim är samma som myten`);
+  }
 });

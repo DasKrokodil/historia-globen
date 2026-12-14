@@ -1,0 +1,1902 @@
+{
+  "schema": "historia-globen/bildbatch@1",
+  "status": "förslag",
+  "namn": "3114",
+  "datum": "2026-12-11",
+  "urval": "ids=16 licens=strikt",
+  "redan_bild_eller_utkast": [],
+  "handelser": [
+    {
+      "id": "social-security-act-1935",
+      "titel": "Lagen om social trygghet 1935",
+      "start": 1935,
+      "plats": "USA (landspunkt)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Signing Of The Social Security Act.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Signing_Of_The_Social_Security_Act.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Social Security Online",
+          "datum": "1935-08-14",
+          "datum_original": "1935-08-14",
+          "datum_fil": "2013-05-26 17:36:39",
+          "kredit": "This image is available from the United States Library of Congress 's Prints and Photographs division under the digital ID cph.3c23278 . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing .",
+          "beskrivning": "Roosevelt Signs The Social Security Act : President Roosevelt signs Social Security Act, at approximately 3:30 pm EST on 14 August 1935. Standing with Roosevelt are Rep. Robert Doughton (D-NC); unknown person in shadow; Sen. Robert Wagner (D-NY); Rep. John Dingell (D-MI); Rep. Joshua Twing Brooks (D-PA); the Secretary of Labor, Frances Perkins ; Sen. Pat Harrison (D-MS); and Rep. David Lewis (D-MD).",
+          "bredd": 4130,
+          "hojd": 3240,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Signing_Of_The_Social_Security_Act.jpg/960px-Signing_Of_The_Social_Security_Act.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1935 events in Washington, D.C.",
+            "August 1935 United States photographs",
+            "David John Lewis",
+            "Frances Perkins in 1935",
+            "Franklin Delano Roosevelt in 1935",
+            "Franklin Roosevelt signing federal legislation",
+            "John D. Dingell, Sr.",
+            "Joshua Twing Brooks",
+            "Pat Harrison",
+            "People of the United States in 1935",
+            "Politicians in 1935",
+            "Robert F. Wagner (Senator)",
+            "Robert L. Doughton",
+            "Social Security Act",
+            "Social security in the United States"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        },
+        {
+          "fil": "File:3c23278u (8424428732).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:3c23278u_(8424428732).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Children's Bureau Centennial",
+          "datum": "1935-08-14",
+          "datum_original": "1935-08-14",
+          "datum_fil": "2018-02-21 16:52:47",
+          "kredit": "3c23278u",
+          "beskrivning": "Standing behind Roosevelt, left to right: Rep. Robert Doughton, man obscured behind him, Senator Robert Wagner (with folded hands), Rep. John Dingell, Sr., unidentified man with bow tie, Secretary of Labor Frances Perkins, man obscured behind her, Senator Pat Harrison (with cigar), Rep. David J. Lewis.",
+          "bredd": 5120,
+          "hojd": 4069,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/3c23278u_%288424428732%29.jpg/960px-3c23278u_%288424428732%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1935 in Washington, D.C.",
+            "August 1935 United States photographs",
+            "David John Lewis",
+            "Frances Perkins in 1935",
+            "Franklin Delano Roosevelt in 1935",
+            "Franklin Roosevelt signing federal legislation",
+            "John D. Dingell, Sr.",
+            "Joshua Twing Brooks",
+            "Pat Harrison",
+            "People of the United States in 1935",
+            "Politicians in 1935",
+            "Robert F. Wagner (Senator)",
+            "Robert L. Doughton",
+            "Social Security Act"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:FDR-SSA-August-14-1935.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:FDR-SSA-August-14-1935.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "FDR Presidential Library & Museum",
+          "datum": "1935-08-14",
+          "datum_original": "1935-08-14",
+          "datum_fil": "2015-09-24 02:32:31",
+          "kredit": "53-227(18)",
+          "beskrivning": "President Roosevelt signing the Social Security Act. Among those with the President are Senator Alben Barkley, Senator Robert Wagner, Senator Robert LaFollette, Senator Augustine Lonergan, Senator Edward P. Costigan, Secretary of Labor Frances Perkins, Senator Pat Harrison, Senator William H. King, Representative John Boehne Jr., and Representative David J. Lewis. August 14, 1935",
+          "bredd": 5576,
+          "hojd": 3688,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/FDR-SSA-August-14-1935.jpg/960px-FDR-SSA-August-14-1935.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alben Barkley",
+            "David John Lewis",
+            "Frances Perkins in 1935",
+            "Franklin Delano Roosevelt and Alben Barkley",
+            "Franklin Delano Roosevelt in 1935",
+            "Franklin Roosevelt signing federal legislation",
+            "Pat Harrison",
+            "Robert F. Wagner (Senator)",
+            "Robert M. La Follette, Jr.",
+            "Social Security Act"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "affisch"
+    },
+    {
+      "id": "natos-grundande-1949",
+      "titel": "Nordatlantiska fördraget undertecknas",
+      "start": 1949,
+      "plats": "Washington, D.C., USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Photograph of President Truman signing the document implementing the North Atlantic Treaty at his desk in the Oval... - NARA - 200163.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Photograph_of_President_Truman_signing_the_document_implementing_the_North_Atlantic_Treaty_at_his_desk_in_the_Oval..._-_NARA_-_200163.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Abbie Rowe",
+          "datum": "24 August 1949 date QS:P571,+1949-08-24T00:00:00Z/11",
+          "datum_original": "24 August 1949 date QS:P571,+1949-08-24T00:00:00Z/11",
+          "datum_fil": "2012-03-14 14:05:48",
+          "kredit": "U.S. National Archives and Records Administration",
+          "beskrivning": null,
+          "bredd": 3000,
+          "hojd": 2414,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Photograph_of_President_Truman_signing_the_document_implementing_the_North_Atlantic_Treaty_at_his_desk_in_the_Oval..._-_NARA_-_200163.jpg/960px-Photograph_of_President_Truman_signing_the_document_implementing_the_North_Atlantic_Treaty_at_his_desk_in_the_Oval..._-_NARA_-_200163.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Harry S. Truman signing the North Atlantic Treaty",
+            "Mario Luciolli",
+            "Otto Reuchlin (ambassador)",
+            "Pedro Teotónio Pereira"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        },
+        {
+          "fil": "File:North Atlantic Treaty - DPLA - 2bb23f2936372ce9f2c3189856e8b49d (page 3).tiff",
+          "filsida": "https://commons.wikimedia.org/wiki/File:North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_(page_3).tiff",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Department of State. Office of the Legal Adviser. Office of the Assistant Legal Adviser for Treaty Affairs. 1954",
+          "datum": "4 April 1949",
+          "datum_original": "4 April 1949",
+          "datum_fil": "2026-06-26 17:51:58",
+          "kredit": "File URL Catalog record",
+          "beskrivning": "The North Atlantic Treaty was signed at Washington, DC on April 4, 1949 and entered into force on August 24, 1949. The treaty, in English and French texts, formed the legal basis of and is implemented by the North Atlantic Treaty Organization (NATO).",
+          "bredd": 10291,
+          "hojd": 6827,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_%28page_3%29.tiff/lossy-page1-960px-North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_%28page_3%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "Public domain",
+            "skal": [
+              "API:et säger \"Public domain\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        },
+        {
+          "fil": "File:North Atlantic Treaty - DPLA - 2bb23f2936372ce9f2c3189856e8b49d (page 4).tiff",
+          "filsida": "https://commons.wikimedia.org/wiki/File:North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_(page_4).tiff",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Department of State. Office of the Legal Adviser. Office of the Assistant Legal Adviser for Treaty Affairs. 1954",
+          "datum": "4 April 1949",
+          "datum_original": "4 April 1949",
+          "datum_fil": "2026-06-26 17:53:57",
+          "kredit": "File URL Catalog record",
+          "beskrivning": "The North Atlantic Treaty was signed at Washington, DC on April 4, 1949 and entered into force on August 24, 1949. The treaty, in English and French texts, formed the legal basis of and is implemented by the North Atlantic Treaty Organization (NATO).",
+          "bredd": 10287,
+          "hojd": 6858,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_%28page_4%29.tiff/lossy-page1-960px-North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_%28page_4%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "Public domain",
+            "skal": [
+              "API:et säger \"Public domain\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "affisch"
+    },
+    {
+      "id": "panamerikanska-spelen-1951",
+      "titel": "Första panamerikanska spelen",
+      "start": 1951,
+      "plats": "Buenos Aires, Argentina",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Perón- Eva-Paillot.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Per%C3%B3n-_Eva-Paillot.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author",
+          "datum": "1951-04-18",
+          "datum_original": "1951-04-18",
+          "datum_fil": "2024-10-17 01:02:28",
+          "kredit": "https://www.lanacion.com.ar/deportes/futbol/argentina-y-el-mundial-de-1950-por-que-la-seleccion-decidio-no-jugar-la-copa-en-brasil-nid17012023/",
+          "beskrivning": "President Juan Domingo Perón and his wife, Eva Duarte, greet the Argentine team that won the gold medal at the Pan American Games held in Buenos Aires in 1951 (at the Racing Club Stadium).",
+          "bredd": 1280,
+          "hojd": 854,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Per%C3%B3n-_Eva-Paillot.png/960px-Per%C3%B3n-_Eva-Paillot.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Argentina at the 1951 Pan American Games",
+            "Association football at the 1951 Pan American Games",
+            "Juan Domingo Perón and Eva Perón",
+            "Juan Domingo Perón in 1951"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-AR-Photo"
+            ]
+          }
+        },
+        {
+          "fil": "File:Montaje de edificios tradicionales de Buenos Aires - Mundo Deportivo nº100 - Juegos Panamericanos de 1951.tif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Montaje_de_edificios_tradicionales_de_Buenos_Aires_-_Mundo_Deportivo_n%C2%BA100_-_Juegos_Panamericanos_de_1951.tif",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1951",
+          "datum_original": "1951",
+          "datum_fil": "2024-11-10 00:01:20",
+          "kredit": "Revista Mundo Deportivo No. 100, Edición especial, 'Primeros Juegos Deportivos Panamericanos' , 15 de marzo de 1951.",
+          "beskrivning": "Montaje de edificios tradicionales de Buenos Aires publicados en la revista Mundo Deportivo nº100, edición espcial dedicada a los Juegos Panamericanos de 1951.",
+          "bredd": 5100,
+          "hojd": 7013,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Montaje_de_edificios_tradicionales_de_Buenos_Aires_-_Mundo_Deportivo_n%C2%BA100_-_Juegos_Panamericanos_de_1951.tif/lossy-page1-960px-Montaje_de_edificios_tradicionales_de_Buenos_Aires_-_Mundo_Deportivo_n%C2%BA100_-_Juegos_Panamericanos_de_1951.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1951 Pan American Games",
+            "Apartment buildings in Buenos Aires",
+            "Historical images of Kavanagh building"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-AR-Anonymous"
+            ]
+          }
+        },
+        {
+          "fil": "File:Ceremonia clausura panam 1951 river.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ceremonia_clausura_panam_1951_river.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1951-02-25",
+          "datum_original": "1951-02-25",
+          "datum_fil": "2025-07-29 21:39:32",
+          "kredit": "here",
+          "beskrivning": "the closing ceremony",
+          "bredd": 797,
+          "hojd": 495,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/29/Ceremonia_clausura_panam_1951_river.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "1951 Pan American Games",
+            "Events at Estadio Monumental, Buenos Aires"
+          ],
+          "smal": true,
+          "flaggor": [
+            "konstverk",
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-AR-Photo"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "brown-mot-skolstyrelsen-1954",
+      "titel": "Brown mot skolstyrelsen",
+      "start": 1954,
+      "plats": "USA (landspunkt; målet kom från Topeka, Kansas)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Brown v. Board of Education National Historical Park - 55490769263.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Brown_v._Board_of_Education_National_Historical_Park_-_55490769263.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "xiquinhosilva",
+          "datum": "2024-04-02 16:46:28",
+          "datum_original": "2024-04-02 16:46:28",
+          "datum_fil": "2026-08-28 02:12:31",
+          "kredit": "https://www.flickr.com/photos/7138083@N04/55490769263/",
+          "beskrivning": "The Brown v. Board of Education National Historical Park in Topeka, Kansas, is a significant site dedicated to the landmark Supreme Court decision that declared public school segregation unconstitutional in the USA. Located at 1515 Southeast Monroe Street, this park includes the Monroe Elementary School, a key location in the history of the civil rights movement. Visitors can explore exhibits, attend educational programs, and reflect on the ongoing journey toward equality and justice in education.",
+          "bredd": 3000,
+          "hojd": 1996,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Brown_v._Board_of_Education_National_Historical_Park_-_55490769263.jpg/960px-Brown_v._Board_of_Education_National_Historical_Park_-_55490769263.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Brown v. Board of Education National Historical Park"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Brown v Board of Education.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Brown_v_Board_of_Education.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bettmann Archive",
+          "datum": "1954-05-17",
+          "datum_original": "1954-05-17",
+          "datum_fil": "2024-05-19 22:34:27",
+          "kredit": "gettyimages.com",
+          "beskrivning": "The well known case of Brown v Board of Education when segregation was found unconstitutional.",
+          "bredd": 244,
+          "hojd": 194,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Brown_v_Board_of_Education.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Brown v. Board of Education",
+            "Racial segregation in the United States"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal",
+            "ur-sokning",
+            "licens-risk"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "Public domain",
+            "skal": [
+              "risk: public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{PD-US}}. Commons API (LicenseShortName): \"Public domain\". Att kontrollera: public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet.",
+            "risker": [
+              "public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "mallar": [
+              "PD-US"
+            ]
+          }
+        },
+        {
+          "fil": "File:1954 Brown v. Board of Education 37c USA stamp.gif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:1954_Brown_v._Board_of_Education_37c_USA_stamp.gif",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "These are low resolution depictions of postage stamps released to the public in 2005. The stamps each commemorate an event with a piece of art by a different artist: 1948 Executive Order 9981 is represented by Training for War, a silk-screen print made circa 1941 by William H. Johnson. 1954 Brown v. Board of Education is represented with the 1984 lithograph, The Lamp, by Romare Bearden. 1955 Bus Boycott is represented by Walking, a 1958 painting by Charles Alston. 1957 Little Rock Nine is represented by the 1997 painting America Cares, by George Hunt. 1960 Lunch Counter Sit-Ins is a picture of a 3D exhibit at the National Civil Rights Museum by StudioEIS. 1961 Freedom Riders is a 1963 gouache called Freedom Riders, by May Stevens. 1963 March on Washington is represented by a 1964 painting of the same name, by Alma Thomas. 1964 Civil Rights Act of 1964 is illustrated by Dixie Café, a 1948 brush-and-ink drawing by Jacob Lawrence. 1965 Selma March is represented by Selma March, a 1991 acrylic painting by Bernice Sims. 1965 Votings Rights Act is represented by a 1965 photograph called Youths on the Selma March, by Bruce Davidson.",
+          "datum": "2005-07-01",
+          "datum_original": "2005-07-01",
+          "datum_fil": "2023-01-31 23:42:36",
+          "kredit": "United States Postal Service postage stamp panel, February 2005, Black History Month: To Form a More Perfect Union. Publicity Kit. Description: Ten key milestones of the United States Civil Rights Movement are depicted on this panel of stamps: the 1948 Executive Order 9981 - the executive order President Harry S. Truman put in place to end segregation in the military; 1954 Brown v. Board of Education Supreme Court Decision asserting Separate is not Equal in public education; 1955 Montgomery Bus Boycott demanding the desegregation of public transportation; 1957 Little Rock Nine, the nine courageous students to first desegregate Little Rock Central High School; 1960 Lunch Counter Sit- Ins to desegregate restaurants; 1961 Freedom Riders helping register black citizens to vote; 1963 March on Washington of more than 250,000 people calling for racial justice; the Civil Rights Act of 1964; 1965 Selma March demanding an end to discrimination; and the Voting Rights Act of 1965.",
+          "beskrivning": "Part of the 2005 Commemorative Black History Stamp Panel, To Form a More Perfect Union. This 37 cent United States postage stamp was designed by art director Ethel Kessler, featuring the 1984 lithograph, The Lamp, by Romare Bearden. It illustrates the landmark 1954 Brown v. Board of Education decision by the U.S. Supreme Court, striking down an earlier decision that had permitted school segregation on the basis of race.",
+          "bredd": 200,
+          "hojd": 158,
+          "mime": "image/gif",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/a/aa/1954_Brown_v._Board_of_Education_37c_USA_stamp.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "2005 stamps of the United States",
+            "Brown v. Board of Education",
+            "Ethel Kessler",
+            "Romare Bearden"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "lagen-om-rostratt-1965",
+      "titel": "Lagen om rösträtt 1965",
+      "start": 1965,
+      "plats": "USA (landspunkt)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:LyndonJohnson signs Voting Rights Act of 1965.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:LyndonJohnson_signs_Voting_Rights_Act_of_1965.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Yoichi Okamoto",
+          "datum": "1965-08-06",
+          "datum_original": "1965-08-06",
+          "datum_fil": "2026-11-17 21:21:40",
+          "kredit": "LBJ Library A1030-8a ; also published on the Encyclopedia of Alabama",
+          "beskrivning": "President Lyndon B. Johnson signs the Voting Rights Act of 1965 while Martin Luther King and others look on",
+          "bredd": 1989,
+          "hojd": 1335,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/LyndonJohnson_signs_Voting_Rights_Act_of_1965.jpg/960px-LyndonJohnson_signs_Voting_Rights_Act_of_1965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1965 in politics",
+            "Activists of the African American civil rights movement",
+            "Black and white photographs in the 1960s",
+            "Black and white photographs of people in the United States",
+            "Clarence Mitchell Jr.",
+            "Claude Pepper",
+            "Great Society programs",
+            "History of civil rights in the United States",
+            "Lyndon B. Johnson and Martin Luther King, Jr.",
+            "Lyndon B. Johnson signing legislation",
+            "Martin Luther King, Jr. in 1965",
+            "Rosa Parks in 1965",
+            "United States Capitol in 1965",
+            "United States Capitol rotunda",
+            "Voting Rights Act of 1965"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        },
+        {
+          "fil": "File:Gerald Ford Signing 1975 Extension Voting Rights Act of 1965.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gerald_Ford_Signing_1975_Extension_Voting_Rights_Act_of_1965.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "The White House of Gerald Ford",
+          "datum": "1975-08-06",
+          "datum_original": "1975-08-06",
+          "datum_fil": "2026-05-03 01:53:41",
+          "kredit": "Texas History",
+          "beskrivning": "This image could have some color correction applied.",
+          "bredd": 1500,
+          "hojd": 1179,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Gerald_Ford_Signing_1975_Extension_Voting_Rights_Act_of_1965.jpg/960px-Gerald_Ford_Signing_1975_Extension_Voting_Rights_Act_of_1965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gerald Ford in August 1975",
+            "Voting Rights Act of 1965"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-POTUS"
+            ]
+          }
+        },
+        {
+          "fil": "File:Voting Rights Act - first page (hi-res).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Voting_Rights_Act_-_first_page_(hi-res).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "89th United States Congress",
+          "datum": "1965-08-06",
+          "datum_original": "1965-08-06",
+          "datum_fil": "2008-04-02 09:58:37",
+          "kredit": "http://www.ourdocuments.gov",
+          "beskrivning": "The first page of the Voting Rights Act .",
+          "bredd": 2066,
+          "hojd": 3117,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Voting_Rights_Act_-_first_page_%28hi-res%29.jpg/960px-Voting_Rights_Act_-_first_page_%28hi-res%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Opening pages",
+            "Voting Rights Act of 1965"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "olympiska-spelen-i-mexico-city-1968",
+      "titel": "Olympiska sommarspelen i Mexico City",
+      "start": 1968,
+      "plats": "Mexico City, Mexiko",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Mexico City 1968 - Ion Monea.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Mexico_City_1968_-_Ion_Monea.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown (Comitetul Olimpic si Sportiv Roman)",
+          "datum": "1968",
+          "datum_original": "1968",
+          "datum_fil": "2021-11-09 15:42:08",
+          "kredit": "https://www.cosr.ro/sportiv/ion-monea/galerie-foto",
+          "beskrivning": "Ion Monea",
+          "bredd": 1168,
+          "hojd": 729,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mexico_City_1968_-_Ion_Monea.jpg/960px-Mexico_City_1968_-_Ion_Monea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ion Monea",
+            "Romania at the 1968 Summer Olympics"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-RO-photo"
+            ]
+          }
+        },
+        {
+          "fil": "File:Mexico City, Mexico - Flickr - NASA Goddard Photo and Video.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Mexico_City,_Mexico_-_Flickr_-_NASA_Goddard_Photo_and_Video.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
+          "datum": "2012-07-26 13:51",
+          "datum_original": "2012-07-26 13:51",
+          "datum_fil": "2012-08-17 19:46:47",
+          "kredit": "Mexico City, Mexico",
+          "beskrivning": "This true-color image of Mexico was acquired by the Moderate-resolution Imaging Spectroradiometer (MODIS), flying aboard NASA's Terra spacecraft. In areal extent, Mexico is the third largest country on the continent of North America (not counting Greenland, which is a province of Denmark), comprised of almost 2 million square kilometers (756,000 square miles) of land. Home to roughly 100 million people, Mexico is second only to the United States in population, making it the world's largest Spanish-speaking nation. Image courtesy Reto Stockli, Brian Montgomery, and Robert Simmon, based on data from the MODIS Science Team NASA Goes to the Olympics – View all the cities that have hosted the modern Summer Olympics, starting with Athens in 1896 thru London in 2012. There have been 29 Summer Olympic Games held in 22 different cities. Repeating host cities include Athens, Paris, London and Los Angeles. Credit: NASA Earth Observatory NASA image use policy. NASA Goddard Space Flight Center enables NASA’s mission through four scientific endeavors: Earth Science, Heliophysics, Solar System Exploration, and Astrophysics. Goddard plays a leading role in NASA’s accomplishments by contributing compelling scientific knowledge to advance the Agency’s mission. Follow us on Twitter Like us on Facebook Find us on Instagram",
+          "bredd": 2000,
+          "hojd": 1581,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Mexico_City%2C_Mexico_-_Flickr_-_NASA_Goddard_Photo_and_Video.jpg/960px-Mexico_City%2C_Mexico_-_Flickr_-_NASA_Goddard_Photo_and_Video.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "NASA MODIS images of North America",
+            "Satellite pictures of Chihuahua",
+            "Satellite pictures of Mexico"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "Public domain",
+            "skal": [
+              "flera licenser: CC BY 2.0, Public domain"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{cc-by-2.0}}, {{PD NASA}}. Commons API (LicenseShortName): \"Public domain\". Flera licenser anges (CC BY 2.0 och Public domain); bilden används under Public domain. Kontrollera vilken licens som gäller vilken del (verk respektive foto).",
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0",
+              "PD NASA"
+            ]
+          }
+        },
+        {
+          "fil": "File:1968 Mexico city Olympic Games, Gold Medal.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:1968_Mexico_city_Olympic_Games,_Gold_Medal.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Ilikeliljon",
+          "datum": "2015-05-23",
+          "datum_original": "2015-05-23",
+          "datum_fil": "2015-05-23 11:44:12",
+          "kredit": "Own work",
+          "beskrivning": "Olympic medal of wrestler Boyan Radev by Summer olympic games in Mexico city 1968",
+          "bredd": 2448,
+          "hojd": 3264,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/1968_Mexico_city_Olympic_Games%2C_Gold_Medal.jpg/960px-1968_Mexico_city_Olympic_Games%2C_Gold_Medal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1968 Summer Olympics medals",
+            "Donation Boyan Radev",
+            "Gold Olympic medals",
+            "Nike in Olympic medals",
+            "Trophies of wrestling of Bulgaria"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "ockupationen-av-alcatraz-1969",
+      "titel": "Ockupationen av Alcatraz",
+      "start": 1969,
+      "plats": "Alcatraz, San Francisco Bay, Kalifornien, USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:San Francisco (CA, USA), Alcatraz, Officers' Club -- 2022 -- 3124.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Alcatraz,_Officers%27_Club_--_2022_--_3124.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Dietmar Rabich",
+          "datum": "Taken on 3 July 2022, 11:04",
+          "datum_original": "Taken on 3 July 2022, 11:04",
+          "datum_fil": "2022-12-02 13:14:55",
+          "kredit": "Own work",
+          "beskrivning": "Officers’ Club , Alcatraz Island , San Francisco , California , USA Alcatraz, the rocky island in San Francisco Bay, transformed from a strategic military base to the most notorious maximum security prison in the United States. Originally designated as a military fort to secure the gold rush town in 1850, it later housed the army’s first military prison. Due to its isolated location and treacherous, freezing currents, the Department of Justice took over the island in 1934 and turned it into a federal prison. Here, under the strictest regime, serious criminals such as Al Capone and “Birdman” Robert Stroud were interned. The concept was simple: anyone who broke the rules ended up in Alcatraz – a place without privileges. Despite 14 escape attempts, the prison is officially considered escape-proof, even if the spectacular escape of 1962 still leaves questions unanswered today. In 1963, operations were discontinued due to high maintenance costs. Another important chapter in the prison’s history is its occupation by activists from the “Indians of All Tribes” (1969–1971), who used the island as a symbol for indigenous rights. Today, Alcatraz is part of the National Recreation Area and attracts millions of visitors annually as a museum.",
+          "bredd": 6550,
+          "hojd": 4367,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/San_Francisco_%28CA%2C_USA%29%2C_Alcatraz%2C_Officers%27_Club_--_2022_--_3124.jpg/960px-San_Francisco_%28CA%2C_USA%29%2C_Alcatraz%2C_Officers%27_Club_--_2022_--_3124.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alcatraz Officers' Club",
+            "Buildings in the United States photographed in 2022",
+            "Clouds in California",
+            "July 2022 in San Francisco",
+            "Overcast in San Francisco",
+            "Three-quarter views of buildings",
+            "Valued images of buildings in the United States"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY-SA 4.0",
+            "skal": [
+              "API:et säger \"CC BY-SA 4.0\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        },
+        {
+          "fil": "File:San Francisco (CA, USA), Alcatraz, Barracks -- 2022 -- 3087.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Alcatraz,_Barracks_--_2022_--_3087.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Dietmar Rabich",
+          "datum": "Taken on 3 July 2022, 10:24",
+          "datum_original": "Taken on 3 July 2022, 10:24",
+          "datum_fil": "2022-08-13 15:05:57",
+          "kredit": "Own work",
+          "beskrivning": "Barracks , Alcatraz Island , San Francisco , California , USA Alcatraz, the rocky island in San Francisco Bay, transformed from a strategic military base to the most notorious maximum security prison in the United States. Originally designated as a military fort to secure the gold rush town in 1850, it later housed the army’s first military prison. Due to its isolated location and treacherous, freezing currents, the Department of Justice took over the island in 1934 and turned it into a federal prison. Here, under the strictest regime, serious criminals such as Al Capone and “Birdman” Robert Stroud were interned. The concept was simple: anyone who broke the rules ended up in Alcatraz – a place without privileges. Despite 14 escape attempts, the prison is officially considered escape-proof, even if the spectacular escape of 1962 still leaves questions unanswered today. In 1963, operations were discontinued due to high maintenance costs. Another important chapter in the prison’s history is its occupation by activists from the “Indians of All Tribes” (1969–1971), who used the island as a symbol for indigenous rights. Today, Alcatraz is part of the National Recreation Area and attracts millions of visitors annually as a museum.",
+          "bredd": 6643,
+          "hojd": 4429,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/San_Francisco_%28CA%2C_USA%29%2C_Alcatraz%2C_Barracks_--_2022_--_3087.jpg/960px-San_Francisco_%28CA%2C_USA%29%2C_Alcatraz%2C_Barracks_--_2022_--_3087.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "8 rows signs",
+            "Buildings in the United States photographed in 2022",
+            "Exterior of Alcatraz Island",
+            "Indian (text)",
+            "July 2022 in San Francisco",
+            "Occupation of Alcatraz",
+            "Signs on buildings in the United States",
+            "United States Penitentiary sign (Alcatraz Island)",
+            "Vandalised signs",
+            "Wall mounted signs",
+            "Welcome (text)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY-SA 4.0",
+            "skal": [
+              "API:et säger \"CC BY-SA 4.0\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        },
+        {
+          "fil": "File:San Francisco (CA, USA), Alcatraz, Water Tower -- 2022 -- 3136.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Alcatraz,_Water_Tower_--_2022_--_3136.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Dietmar Rabich",
+          "datum": "Taken on 3 July 2022, 11:13",
+          "datum_original": "Taken on 3 July 2022, 11:13",
+          "datum_fil": "2022-12-02 13:15:15",
+          "kredit": "Own work",
+          "beskrivning": "Water Tower , Alcatraz Island , San Francisco , California , USA Alcatraz, the rocky island in San Francisco Bay, transformed from a strategic military base to the most notorious maximum security prison in the United States. Originally designated as a military fort to secure the gold rush town in 1850, it later housed the army’s first military prison. Due to its isolated location and treacherous, freezing currents, the Department of Justice took over the island in 1934 and turned it into a federal prison. Here, under the strictest regime, serious criminals such as Al Capone and “Birdman” Robert Stroud were interned. The concept was simple: anyone who broke the rules ended up in Alcatraz – a place without privileges. Despite 14 escape attempts, the prison is officially considered escape-proof, even if the spectacular escape of 1962 still leaves questions unanswered today. In 1963, operations were discontinued due to high maintenance costs. Another important chapter in the prison’s history is its occupation by activists from the “Indians of All Tribes” (1969–1971), who used the island as a symbol for indigenous rights. Today, Alcatraz is part of the National Recreation Area and attracts millions of visitors annually as a museum.",
+          "bredd": 5620,
+          "hojd": 4215,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/San_Francisco_%28CA%2C_USA%29%2C_Alcatraz%2C_Water_Tower_--_2022_--_3136.jpg/960px-San_Francisco_%28CA%2C_USA%29%2C_Alcatraz%2C_Water_Tower_--_2022_--_3136.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alcatraz Island Water Tower",
+            "Clouds in California",
+            "July 2022 in San Francisco",
+            "Occupation of Alcatraz",
+            "Towers in the United States photographed in 2022"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY-SA 4.0",
+            "skal": [
+              "API:et säger \"CC BY-SA 4.0\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "alaska-native-claims-settlement-act-1971",
+      "titel": "Lagen om Alaskas urfolks markanspråk",
+      "start": 1971,
+      "plats": "Alaska, USA (punkten är Anchorage)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Joseph Upicksoun, Emmett York and Frances Degnan, Barrow, Alaska, 1971.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Joseph_Upicksoun,_Emmett_York_and_Frances_Degnan,_Barrow,_Alaska,_1971.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Published by the Alaska Federation of Natives, photographer uncredited",
+          "datum": "1971",
+          "datum_original": "1971",
+          "datum_fil": "2022-03-12 12:29:01",
+          "kredit": "1971 Alaska Federation of Natives convention program, p. 15",
+          "beskrivning": "Emmett York, president of the United South and Eastern Tribes, came to Barrow, Alaska in early summer 1971 at the invitation of the Alaska Federation of Natives to discuss the Alaska Native Claims Settlement Act . While gravely ill (he died about six weeks later), he nonetheless felt it important to make the trip and share his experience. He let his Alaska Native audience know that the deal they were about to receive was much better than what indigenous peoples in the Lower 48 had historically received, but did caution his audience to use their better judgement and decide what was best for them. In this photo, he poses in front of one of the buildings of the Naval Arctic Research Laboratory with AFN board members Joseph Upicksoun of Barrow and Frances Degnan of Unalakleet .",
+          "bredd": 2202,
+          "hojd": 1336,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Joseph_Upicksoun%2C_Emmett_York_and_Frances_Degnan%2C_Barrow%2C_Alaska%2C_1971.jpg/960px-Joseph_Upicksoun%2C_Emmett_York_and_Frances_Degnan%2C_Barrow%2C_Alaska%2C_1971.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1971 in Alaska",
+            "3 people in Alaska",
+            "Alaska Federation of Natives",
+            "People with bolo ties",
+            "Utqiagvik, Alaska"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning",
+            "licens-risk"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "Public domain",
+            "skal": [
+              "risk: public domain bara i USA (pd-us-no-notice): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{PD-US-no notice}}. Commons API (LicenseShortName): \"Public domain\". Att kontrollera: public domain bara i USA (pd-us-no-notice): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet.",
+            "risker": [
+              "public domain bara i USA (pd-us-no-notice): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "mallar": [
+              "PD-US-no notice"
+            ]
+          }
+        },
+        {
+          "fil": "File:2013 Kodiak Youth(06) (11240520536).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:2013_Kodiak_Youth(06)_(11240520536).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "USFWSAlaska",
+          "datum": "Taken on 9 July 2013, 22:36:30",
+          "datum_original": "Taken on 9 July 2013, 22:36:30",
+          "datum_fil": "2025-03-21 20:24:16",
+          "kredit": "2013 Kodiak Youth(06)",
+          "beskrivning": "Koniag Koniag, Inc. is one of 13 Alaska Native Regional Corporations established by Congress under the terms of the Alaska Native Claims Settlement Act (ANCSA) to settle the aboriginal land claims of Alaska Native people. Nicole Espe was an intern with Koniag Inc. who partnered with the Refuge to provide Nicole a variety of experiences in the field of natural resources. Nicole is a student of Environmental Studies at Western Washington University and Koniag wanted to introduce her to as many aspects of this field as possible. Nicole assisted the Refuge and other partner organizations with invasive species identification and eradication, brown bear research, land management, environmental education, law enforcement and avian surveys. She accompanied Salmon Camp for in town session as well as a trip to Akhiok.",
+          "bredd": 3888,
+          "hojd": 2916,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/2013_Kodiak_Youth%2806%29_%2811240520536%29.jpg/960px-2013_Kodiak_Youth%2806%29_%2811240520536%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Kodiak National Wildlife Refuge"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-FWS"
+            ]
+          }
+        },
+        {
+          "fil": "File:ANCSA Regional Corporations Map.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:ANCSA_Regional_Corporations_Map.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "2005-09-01 03:36:43",
+          "datum_original": null,
+          "datum_fil": "2005-09-01 03:36:43",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 1100,
+          "hojd": 816,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/ANCSA_Regional_Corporations_Map.jpg/960px-ANCSA_Regional_Corporations_Map.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alaska Native Corporations",
+            "Maps of Alaska",
+            "Regions of Alaska"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-Interior-NPS"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "jordbavningen-i-mexico-city-1985",
+      "titel": "Jordbävningen i Mexico City",
+      "start": 1985,
+      "plats": "Mexico City, Mexiko (jordbävningens centrum utanför Michoacáns kust)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Palacio Postal, México D.F., México, 2013-10-16, DD 59.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Palacio_Postal,_M%C3%A9xico_D.F.,_M%C3%A9xico,_2013-10-16,_DD_59.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Diego Delso",
+          "datum": "2013-10-16 12:03:00",
+          "datum_original": "2013-10-16 12:03:00",
+          "datum_fil": "2014-09-05 22:38:55",
+          "kredit": "Own work",
+          "beskrivning": "Interior view of the glass ceiling of the courtyard of the Postal Palace , Mexico City (Mexico). The building was built at the beginning of the 20th century, when the Post Office became a separate government entity in Mexico. Its design and construction back then was the most modern of the time. In the 1950s, the building was modified and its structure was affected, so when the 1985 earthquake struck Mexico City , this building was heavily damaged, undergoing restoration works in the 1990s.",
+          "bredd": 5466,
+          "hojd": 3526,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Palacio_Postal%2C_M%C3%A9xico_D.F.%2C_M%C3%A9xico%2C_2013-10-16%2C_DD_59.JPG/960px-Palacio_Postal%2C_M%C3%A9xico_D.F.%2C_M%C3%A9xico%2C_2013-10-16%2C_DD_59.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "October 2013 in Mexico City",
+            "Palacio Postal (interior) - Skylights"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "Cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Solidarity Grid by Mischa Kuball (Mexico City, Mexico), Christchurch, New Zealand.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Solidarity_Grid_by_Mischa_Kuball_(Mexico_City,_Mexico),_Christchurch,_New_Zealand.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Michal Klajban",
+          "datum": "2019-08-03 10:50:36",
+          "datum_original": "2019-08-03 10:50:36",
+          "datum_fil": "2019-08-19 09:14:21",
+          "kredit": "Own work",
+          "beskrivning": "Artwork \"Solidarity Grid\" by Mischa Kuball, Christchurch, New Zealand. The artwork consists of 21 streetlamps. Each lamp represents a different city around the world that donated a streetlamp to Christchurch as a gesture of solidarity with the city after the earthquakes. This lamp was donated by Mexico City, Mexico",
+          "bredd": 5348,
+          "hojd": 2775,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Solidarity_Grid_by_Mischa_Kuball_%28Mexico_City%2C_Mexico%29%2C_Christchurch%2C_New_Zealand.jpg/960px-Solidarity_Grid_by_Mischa_Kuball_%28Mexico_City%2C_Mexico%29%2C_Christchurch%2C_New_Zealand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Relations of Mexico and New Zealand",
+            "Solidarity Grid"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning",
+            "licens-risk"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 4.0",
+            "skal": [
+              "risk: filsidan har en mall om frihet för panorama: kontrollera upphovsrätten för konstverket i bilden"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{self|cc-by-sa-4.0}}. Commons API (LicenseShortName): \"CC BY-SA 4.0\". Att kontrollera: filsidan har en mall om frihet för panorama: kontrollera upphovsrätten för konstverket i bilden.",
+            "risker": [
+              "filsidan har en mall om frihet för panorama: kontrollera upphovsrätten för konstverket i bilden"
+            ],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:1985 Mexico Earthquake - Building collapsed.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:1985_Mexico_Earthquake_-_Building_collapsed.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "United States Geological Survey",
+          "datum": "1985-09",
+          "datum_original": "1985-09",
+          "datum_fil": "2020-01-01 08:34:39",
+          "kredit": "http://libraryphoto.cr.usgs.gov/cgi-bin/show_picture.cgi?ID=ID.%20Celebi,%20M.%2012ct",
+          "beskrivning": "Mexico city - Building collapsed.",
+          "bredd": 1368,
+          "hojd": 923,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/1985_Mexico_Earthquake_-_Building_collapsed.jpg/960px-1985_Mexico_Earthquake_-_Building_collapsed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1985 Mexico Earthquake",
+            "Historical images of Mexico City",
+            "September 1985 in Mexico City"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-USGS"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "inf-avtalet-1987",
+      "titel": "USA och Sovjetunionen undertecknar INF-avtalet",
+      "start": 1987,
+      "plats": "Washington, D.C., USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:President Ronald Reagan and Mikhail Gorbachev at The Signing Ceremony for The Ratification of Intermediate Range Nuclear Forces Inf Treaty - DPLA - 89e01a0ab9d3e5bc7ba3a74672cea285.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_and_Mikhail_Gorbachev_at_The_Signing_Ceremony_for_The_Ratification_of_Intermediate_Range_Nuclear_Forces_Inf_Treaty_-_DPLA_-_89e01a0ab9d3e5bc7ba3a74672cea285.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "President (1981-1989 : Reagan). White House Photographic Office. 1981-1989",
+          "datum": "1 June 1988",
+          "datum_original": "1 June 1988",
+          "datum_fil": "2020-12-21 22:27:29",
+          "kredit": "File URL Catalog record",
+          "beskrivning": null,
+          "bredd": 4000,
+          "hojd": 2644,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/President_Ronald_Reagan_and_Mikhail_Gorbachev_at_The_Signing_Ceremony_for_The_Ratification_of_Intermediate_Range_Nuclear_Forces_Inf_Treaty_-_DPLA_-_89e01a0ab9d3e5bc7ba3a74672cea285.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1988 Moscow summit",
+            "Historical images of interior of the Grand Kremlin Palace",
+            "Intermediate-Range Nuclear Forces Treaty",
+            "Photographs of the national flag of the Soviet Union with the United States",
+            "Political events in the Moscow Kremlin",
+            "Signing ceremonies"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        },
+        {
+          "fil": "File:President Ronald Reagan During The Washington Summit and The State Visit of General Secretary Mikhail Gorbachev of Union of Soviet Socialist Republics, USSR at The Inf Treaty Signin - DPLA - 5e0842c9273d8a3450dd4a576b9ecce4.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_During_The_Washington_Summit_and_The_State_Visit_of_General_Secretary_Mikhail_Gorbachev_of_Union_of_Soviet_Socialist_Republics,_USSR_at_The_Inf_Treaty_Signin_-_DPLA_-_5e0842c9273d8a3450dd4a576b9ecce4.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "President (1981-1989 : Reagan). White House Photographic Office. 1981-1989",
+          "datum": "8 December 1987",
+          "datum_original": "8 December 1987",
+          "datum_fil": "2026-05-20 16:30:51",
+          "kredit": "File URL Catalog record",
+          "beskrivning": null,
+          "bredd": 4000,
+          "hojd": 2656,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/President_Ronald_Reagan_During_The_Washington_Summit_and_The_State_Visit_of_General_Secretary_Mikhail_Gorbachev_of_Union_of_Soviet_Socialist_Republics%2C_USSR_at_The_Inf_Treaty_Signin_-_DPLA_-_5e0842c9273d8a3450dd4a576b9ecce4.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ronald Reagan"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "Public domain",
+            "skal": [
+              "API:et säger \"Public domain\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        },
+        {
+          "fil": "File:President Ronald Reagan and Mikhail Gorbachev Shake Hands at The Moscow Summit Signing Ceremony for The Ratification of Intermediate Range Nuclear Forces Inf Treaty - DPLA - 68bda08c82d4f9de0ccfc8a41aa3706e.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_and_Mikhail_Gorbachev_Shake_Hands_at_The_Moscow_Summit_Signing_Ceremony_for_The_Ratification_of_Intermediate_Range_Nuclear_Forces_Inf_Treaty_-_DPLA_-_68bda08c82d4f9de0ccfc8a41aa3706e.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "President (1981-1989 : Reagan). White House Photographic Office. 1981-1989",
+          "datum": "1 June 1988",
+          "datum_original": "1 June 1988",
+          "datum_fil": "2020-12-21 22:30:32",
+          "kredit": "File URL Catalog record",
+          "beskrivning": null,
+          "bredd": 4000,
+          "hojd": 2643,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/President_Ronald_Reagan_and_Mikhail_Gorbachev_Shake_Hands_at_The_Moscow_Summit_Signing_Ceremony_for_The_Ratification_of_Intermediate_Range_Nuclear_Forces_Inf_Treaty_-_DPLA_-_68bda08c82d4f9de0ccfc8a41aa3706e.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1988 Moscow summit",
+            "Historical images of interior of the Grand Kremlin Palace",
+            "Intermediate-Range Nuclear Forces Treaty",
+            "Mikhail Gorbachev shaking hands",
+            "Photographs of the national flag of the Soviet Union with the United States",
+            "Political events in the Moscow Kremlin",
+            "Ronald Reagan shaking hands"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "sipan-graven-upptacks-1987",
+      "titel": "Gravarna i Sipán upptäcks",
+      "start": 1987,
+      "plats": "Huaca Rajada vid Sipán i Lambayequedalen",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Tomb of El Sacerdote, Sipan, Peru.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tomb_of_El_Sacerdote,_Sipan,_Peru.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Bruno Girin",
+          "datum": "2005-11-07 16:25:00",
+          "datum_original": "2005-11-07 16:25:00",
+          "datum_fil": "2012-08-30 21:46:08",
+          "kredit": "Flickr : Tomb of El Sacerdote",
+          "beskrivning": "The tomb of the priest, found underneath the tomb of the lord of Sipan . Royal tombs of Sipán, Peru.",
+          "bredd": 1280,
+          "hojd": 848,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Tomb_of_El_Sacerdote%2C_Sipan%2C_Peru.jpg/960px-Tomb_of_El_Sacerdote%2C_Sipan%2C_Peru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Royal tombs of Sipán"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "zapatistupproret-1994",
+      "titel": "Zapatistupproret i Chiapas",
+      "start": 1994,
+      "plats": "San Cristóbal de las Casas och andra orter i Chiapas, Mexiko",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Caracol Resistencia y Rebeldía por la Humanidad - 1.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Caracol_Resistencia_y_Rebeld%C3%ADa_por_la_Humanidad_-_1.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "ProtoplasmaKid",
+          "datum": "2018-01-01 18:50:43",
+          "datum_original": "2018-01-01 18:50:43",
+          "datum_fil": "2018-01-19 01:35:51",
+          "kredit": "Own work",
+          "beskrivning": "Zapatista musicians playing a song during January 1, commemoration of the Zapatista uprising. Resistance and Rebellion for Mankind Caracol, Oventic, Chiapas, Mexico.",
+          "bredd": 6000,
+          "hojd": 4000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Caracol_Resistencia_y_Rebeld%C3%ADa_por_la_Humanidad_-_1.jpg/960px-Caracol_Resistencia_y_Rebeld%C3%ADa_por_la_Humanidad_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2018 photographs by User:ProtoplasmaKid",
+            "Caracol Resistencia y Rebeldía por la Humanidad",
+            "Music of Chiapas",
+            "People of Oventic Grande, Chiapas"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Cobertura levantamiento zapatista 1994.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cobertura_levantamiento_zapatista_1994.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Anonymous Unknown author",
+          "datum": "2016-09-24",
+          "datum_original": "2016-09-24",
+          "datum_fil": "2016-09-24 19:27:57",
+          "kredit": "Anonymous Unknown author",
+          "beskrivning": "Cobertura levantamiento zapatista 1994",
+          "bredd": 2048,
+          "hojd": 1415,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Cobertura_levantamiento_zapatista_1994.jpg/960px-Cobertura_levantamiento_zapatista_1994.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1994 in Mexico",
+            "Ejército Zapatista de Liberación Nacional"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "daytonavtalet-1995",
+      "titel": "Daytonavtalet avslutar kriget i Bosnien",
+      "start": 1995,
+      "plats": "Wright-Patterson flygbas, Dayton, Ohio, USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Sarajevo Philharmonic Orchestra at Wright-Patterson Air Force Base in May 2025.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sarajevo_Philharmonic_Orchestra_at_Wright-Patterson_Air_Force_Base_in_May_2025.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Ken LaRock",
+          "datum": "2025-05-25",
+          "datum_original": "2025-05-25",
+          "datum_fil": "2025-06-10 01:50:21",
+          "kredit": "https://www.dvidshub.net/image/9097798/nato-parliamentary-assembly-spring-session",
+          "beskrivning": "DAYTON, Ohio -- The first chief conductor of the Sarajevo Philharmonic, Slaven Kulenović, who lives and works in Slovenia, leads the Sarajevo Philharmonic Orchestra during the NATO Parliamentary Assembly Spring Session at the National Museum of the U.S. Air Force on May 25, 2025. This session marked the 30th anniversary of the Dayton Peace Accords—the historic agreement negotiatedat Wright-Patterson Air Force Base that ended the Bosnian war. Over 240 parliamentarians from NATO member and partner countries gathered for the first U.S.-based meeting in more than 20 years. (U.S. Air Force photo by Ken LaRock)",
+          "bredd": 6048,
+          "hojd": 4024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Sarajevo_Philharmonic_Orchestra_at_Wright-Patterson_Air_Force_Base_in_May_2025.jpg/960px-Sarajevo_Philharmonic_Orchestra_at_Wright-Patterson_Air_Force_Base_in_May_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2025 at Wright-Patterson Air Force Base",
+            "Sarajevo Philharmonic Orchestra",
+            "Slaven Kulenović"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-Military-Air Force"
+            ]
+          }
+        },
+        {
+          "fil": "File:IFOR map split.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:IFOR_map_split.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "13:57, 11 June 2010 (UTC)",
+          "datum_original": "13:57, 11 June 2010 (UTC)",
+          "datum_fil": "2010-06-11 13:57:28",
+          "kredit": "Phillips, R. Cody Bosnia-Hertsegovinia: The U.S. Army's Role in Peace Enforcement Operations 1995-2004 , Washington, D.C. : w:United States Army Center of Military History . Archived from the original on 9 December 2013. Retrieved on 11 June 2010. CMH Pub 70-97-1 image found at http://www.history.army.mil/brochures/Bosnia-Herzegovina/Map2.htm",
+          "beskrivning": "U.S. diplomats arranged a tenuous cease-fire among all the warring factions in October, on the eve of the Dayton peace talks. After three weeks of intense negotiations the representatives of the former warring factions approved an agreement on 21 November, which was subsequently formalized in the formal General Framework Agreement for Peace in Paris on 14 December. Among its many provisions was the establishment of the NATO Implementation Force (IFOR), which would include U.S. military personnel deployed to Bosnia-Herzegovina (Map 2) to facilitate compliance with the Dayton Accords and to maintain the cease-fire. The 57,000 military members of IFOR, 20,000 of them Americans, were under NATO command. For operational purposes and for securing different areas of Bosnia-Herzegovina, NATO organized IFOR into three subordinate commands-Multinational Division (North), Multinational Division (Southwest), and Multinational Division (Southeast). The U.S. area of operations would be in Multinational Division (North)-MND (N). Within the American sector other nations supplying military personnel included Turkey, Denmark, Estonia, Finland, Latvia, Lithuania, Norway, Poland, and Sweden. Almost as an affirmation of the end of the Cold War, a Russian military force would also participate with the NATO forces in bringing peace to Bosnia.",
+          "bredd": 2176,
+          "hojd": 1840,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/IFOR_map_split.jpg/960px-IFOR_map_split.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-Military-Army-USACMH"
+            ]
+          }
+        },
+        {
+          "fil": "File:Balkans Animation 1800-2008.gif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Balkans_Animation_1800-2008.gif",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Esemono",
+          "datum": "Created Sept 22, 2007",
+          "datum_original": "Created Sept 22, 2007",
+          "datum_fil": "2016-03-25 18:48:00",
+          "kredit": "Own work",
+          "beskrivning": "Balkans Animation 1800-2006.gif",
+          "bredd": 744,
+          "hojd": 618,
+          "mime": "image/gif",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/74/Balkans_Animation_1800-2008.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "1796 maps of Europe",
+            "Animated maps of the Balkans",
+            "English-language maps",
+            "London protocol",
+            "Maps of the Axis occupation of Yugoslavia",
+            "Maps of the Breakup of Yugoslavia",
+            "Maps of the Kingdom of Serbs, Croats and Slovenes",
+            "Maps of the Kingdom of Yugoslavia",
+            "Maps of the Socialist Federal Republic of Yugoslavia",
+            "Paris protocol",
+            "Republic of Ragusa"
+          ],
+          "smal": true,
+          "flaggor": [
+            "karta",
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-self"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "torkan-i-kalifornien-2011",
+      "titel": "Kaliforniens torka 2011–2017",
+      "start": 2011,
+      "plats": "Kalifornien, USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Dried Lakebed (Novato, CA) 2.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Dried_Lakebed_(Novato,_CA)_2.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "AnonymousEditor95",
+          "datum": "2017-05-14 16:52:41",
+          "datum_original": "2017-05-14 16:52:41",
+          "datum_fil": "2025-09-29 06:26:36",
+          "kredit": "Own work",
+          "beskrivning": "A dried lake in the Rush Creek Open Space Preserve, Novato, CA, during the 2011–2017 California drought",
+          "bredd": 4032,
+          "hojd": 3024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Dried_Lakebed_%28Novato%2C_CA%29_2.jpg/960px-Dried_Lakebed_%28Novato%2C_CA%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Drought in California"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Sierra-Nevada-snowpack-comparison-web-quality.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sierra-Nevada-snowpack-comparison-web-quality.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA/Modis",
+          "datum": "2015-09-14",
+          "datum_original": "2015-09-14",
+          "datum_fil": "2015-09-16 08:56:59",
+          "kredit": "NASA’s Aqua satellite, https://www.ncdc.noaa.gov/sites/default/files/Sierra-Nevada-snowpack-comparison-web-quality.jpg",
+          "beskrivning": "Comparison of snow cover March 27th 2010, which was the last year that had average snowfall in the region, and March 29th 2015 over Sierra Nevada Mountains.",
+          "bredd": 2004,
+          "hojd": 1146,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Sierra-Nevada-snowpack-comparison-web-quality.jpg/960px-Sierra-Nevada-snowpack-comparison-web-quality.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "California drought 2014",
+            "NASA MODIS images of California",
+            "Nevadan Orogeny",
+            "Satellite pictures of the Sierra Nevada (United States)",
+            "Snow in California"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NASA"
+            ]
+          }
+        },
+        {
+          "fil": "File:Ripon, California Outdoor Watering Schedule.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ripon,_California_Outdoor_Watering_Schedule.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "TaurusEmerald",
+          "datum": "2020-09-06 14:15:06",
+          "datum_original": "2020-09-06 14:15:06",
+          "datum_fil": "2020-09-06 22:30:58",
+          "kredit": "Own work",
+          "beskrivning": "Ever since the drought in California from 2011 to 2017, certain cities provided an outdoor watering schedule to help perverse water. Currently in Ripon, houses containing even addresses water on Tuesdays, Thursdays and Saturdays. Those with odd addresses water on Wednesdays, Fridays and Sundays.",
+          "bredd": 4000,
+          "hojd": 2620,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ripon%2C_California_Outdoor_Watering_Schedule.jpg/960px-Ripon%2C_California_Outdoor_Watering_Schedule.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Drought in California"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "ensamme-george-dor-2012",
+      "titel": "Ensamme George dör",
+      "start": 2012,
+      "plats": "Santa Cruz, Galápagos, Ecuador",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Lonesome George -Pinta giant tortoise -Santa Cruz.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Lonesome_George_-Pinta_giant_tortoise_-Santa_Cruz.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "putneymark",
+          "datum": "2007-08-16 16:34:13",
+          "datum_original": "2007-08-16 16:34:13",
+          "datum_fil": "2008-04-16 23:15:03",
+          "kredit": "originally posted to Flickr as Lonesome George Pinta giant tortoise Santa Cruz",
+          "beskrivning": "Lonesome George, the last surviving Pinta giant tortoise, ( Geochelone nigra abingdoni ) on Santa Cruz. He died on June 24, 2012",
+          "bredd": 2073,
+          "hojd": 1186,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Lonesome_George_-Pinta_giant_tortoise_-Santa_Cruz.jpg/960px-Lonesome_George_-Pinta_giant_tortoise_-Santa_Cruz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Chelonoidis of Santa Cruz (Galápagos)",
+            "Lonesome George"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "gravitationsvagor-observeras-2015",
+      "titel": "Gravitationsvågor fångas upp för första gången",
+      "start": 2015,
+      "plats": "LIGO i Livingston (Louisiana) och Hanford (Washington), USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:How Gravitational Waves Can Reveal New Worlds (SVS15117 - YTframe Design LISA GW Exo).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:How_Gravitational_Waves_Can_Reveal_New_Worlds_(SVS15117_-_YTframe_Design_LISA_GW_Exo).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA's Scientific Visualization Studio - NASA Goddard Space Flight Center Music: “A Light Left Burning” Lukas Knoebl [SESAC], Universal Production MusicWatch this video on the NASA Goddard YouTube channel.Alt text: Video explainer of LISA exoplanet detection0:00 Distorting orange waves travel outward as black holes orbit on a purple gradient background with lines and crosses on a grid.0:04 Text reads \"Orbiting objects make gravitational waves, outward-moving ripples in space-time.\"0:11 Orbiting white dwarf stars appear against a starry background. We first view the system from above its orbital plane and tip toward a nearly side-on view. Text reads \"Close binaries made of white dwarfs, neutron stars, and stellar-mass black holes produce strong gravitational wave signals.\" A purple spiral emanates from the binary as the camera pulls back.0:21 A pure tone sounds as a graph appears below the binary. The left axis is labeled \"Power,\" the bottom axis reads \"Frequency.\" A single purple bar rises midway across the graph. Text reads \"This tone, boosted into the range of human hearing, simulates that signal.\"0:30 Text reads \"If planets orbit such binaries, those signals become modified in a simple way.\"0:31 A new system fades in, where a big planet orbits two white dwarfs. 0:36 Purple gravitational waves again appear, but in a different configuration. Text reads: \"The planet’s gravitational tug moves the binary.\" 0:43 The graph reappears, and the central bar now has two smaller companions on each side. The smallest ones are farthest from the center. Text reads \"And this changes the signal.\"0:45 A tone again emerges but now resembles a ringing signal.0:49 Against a starry sky, a yellow Sun appears with Earth tracing an orbit around it. A red triangle representing the LISA observatory spins as it follows Earth, and a red line traces its orbit. 0:53 Text reads \"A space-based gravitational wave detector like ESA’s LISA mission\"1:01 The camera sweeps through a starfield and settles on a smattering of stars. Double circles appear around four of them. Text reads \"could find a wide range of planets throughout our galaxy in this way.\"1:04 A flash and a grid showing 12 exoplanets appears.1:07 The camera pulls back and more planets appear. 1:09 The NASA insignia appears.",
+          "datum": "10 November 2026 (upload date)",
+          "datum_original": "10 November 2026 (upload date)",
+          "datum_fil": "2026-11-12 20:07:41",
+          "kredit": "How Gravitational Waves Can Reveal New Worlds",
+          "beskrivning": "Watch to learn how the presence of a planet modifies the gravitational wave signal from tightly orbiting white dwarfs. The LISA (Laser Interferometer Space Antenna) observatory could detect a Jupiter-mass planet in such systems up to thousands of light-years away.Credit: NASA Goddard Space Flight Center Music: “A Light Left Burning” Lukas Knoebl [SESAC], Universal Production MusicWatch this video on the NASA Goddard YouTube channel.Alt text: Video explainer of LISA exoplanet detection0:00 Distorting orange waves travel outward as black holes orbit on a purple gradient background with lines and crosses on a grid.0:04 Text reads \"Orbiting objects make gravitational waves, outward-moving ripples in space-time.\"0:11 Orbiting white dwarf stars appear against a starry background. We first view the system from above its orbital plane and tip toward a nearly side-on view. Text reads \"Close binaries made of white dwarfs, neutron stars, and stellar-mass black holes produce strong gravitational wave signals.\" A purple spiral emanates from the binary as the camera pulls back.0:21 A pure tone sounds as a graph appears below the binary. The left axis is labeled \"Power,\" the bottom axis reads \"Frequency.\" A single purple bar rises midway across the graph. Text reads \"This tone, boosted into the range of human hearing, simulates that signal.\"0:30 Text reads \"If planets orbit such binaries, those signals become modified in a simple way.\"0:31 A new system fades in, where a big planet orbits two white dwarfs. 0:36 Purple gravitational waves again appear, but in a different configuration. Text reads: \"The planet’s gravitational tug moves the binary.\" 0:43 The graph reappears, and the central bar now has two smaller companions on each side. The smallest ones are farthest from the center. Text reads \"And this changes the signal.\"0:45 A tone again emerges but now resembles a ringing signal.0:49 Against a starry sky, a yellow Sun appears with Earth tracing an orbit around it. A red triangle representing the LISA observatory spins as it follows Earth, and a red line traces its orbit. 0:53 Text reads \"A space-based gravitational wave detector like ESA’s LISA mission\"1:01 The camera sweeps through a starfield and settles on a smattering of stars. Double circles appear around four of them. Text reads \"could find a wide range of planets throughout our galaxy in this way.\"1:04 A flash and a grid showing 12 exoplanets appears.1:07 The camera pulls back and more planets appear. 1:09 The NASA insignia appears.",
+          "bredd": 1280,
+          "hojd": 720,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/How_Gravitational_Waves_Can_Reveal_New_Worlds_%28SVS15117_-_YTframe_Design_LISA_GW_Exo%29.jpg/960px-How_Gravitational_Waves_Can_Reveal_New_Worlds_%28SVS15117_-_YTframe_Design_LISA_GW_Exo%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gravitational waves"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NASA"
+            ]
+          }
+        },
+        {
+          "fil": "File:Researchers announce LIGO detection of gravitational waves (26515506803).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Researchers_announce_LIGO_detection_of_gravitational_waves_(26515506803).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "National Science Foundation",
+          "datum": "2016-02-11 10:30",
+          "datum_original": "2016-02-11 10:30",
+          "datum_fil": "2018-01-19 14:27:47",
+          "kredit": "Researchers announce LIGO detection of gravitational waves",
+          "beskrivning": "Scientists from the California Institute of Technology, the Massachusetts Institute of Technology and the Laser Interferometer Gravitational-wave Observatory Scientific Collaboration joined NSF Director France Córdova on Feb. 11, 2016, at the National Press Club in Washington, D.C., to announce the first direct detection of gravitational waves, ripples in the fabric of space-time, predicted by Albert Einstein a century ago. The gravitational waves were detected on Sept. 14, 2015, at 5:51 a.m. EDT (09:51 UTC) by twin LIGO detectors located in Livingston, Louisiana, and Hanford, Washington. NSF’s funding of LIGO and the science behind its operation and research began in the 1970s. The LIGO observatories were conceived, built and are operated by Caltech and MIT. Read more in this special report. Credit: Glorymar Fernández-Rivera, NSF",
+          "bredd": 1000,
+          "hojd": 672,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Researchers_announce_LIGO_detection_of_gravitational_waves_%2826515506803%29.jpg/960px-Researchers_announce_LIGO_detection_of_gravitational_waves_%2826515506803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "France Cordova"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NSF"
+            ]
+          }
+        },
+        {
+          "fil": "File:Gravitational Wave Kicks Monster Black Hole Out of Galactic Core (33568284956).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gravitational_Wave_Kicks_Monster_Black_Hole_Out_of_Galactic_Core_(33568284956).png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA Hubble Space Telescope",
+          "datum": "2017-03-22 16:33",
+          "datum_original": "2017-03-22 16:33",
+          "datum_fil": "2018-07-13 15:32:55",
+          "kredit": "Gravitational Wave Kicks Monster Black Hole Out of Galactic Core",
+          "beskrivning": "Astronomers have uncovered a supermassive black hole that has been propelled out of the center of a distant galaxy by what could be the awesome power of gravitational waves. Though there have been several other suspected, similarly booted black holes elsewhere, none has been confirmed so far. Astronomers think this object, detected by NASA's Hubble Space Telescope, is a very strong case. Weighing more than 1 billion suns, the rogue black hole is the most massive black hole ever detected to have been kicked out of its central home. Researchers estimate that it took the equivalent energy of 100 million supernovas exploding simultaneously to jettison the black hole. The most plausible explanation for this propulsive energy is that the monster object was given a kick by gravitational waves unleashed by the merger of two hefty black holes at the center of the host galaxy. First predicted by Albert Einstein, gravitational waves are ripples in space that are created when two massive objects collide. The ripples are similar to the concentric circles produced when a hefty rock is thrown into a pond. Last year, the Laser Interferometer Gravitational-Wave Observatory (LIGO) helped astronomers prove that gravitational waves exist by detecting them emanating from the union of two stellar-mass black holes, which are several times more massive than the Sun. Hubble's observations of the wayward black hole surprised the research team. \"When I first saw this, I thought we were seeing something very peculiar,\" said team leader Marco Chiaberge of the Space Telescope Science Institute (STScI) and Johns Hopkins University in Baltimore, Maryland. \"When we combined observations from Hubble, the Chandra X-ray Observatory, and the Sloan Digital Sky Survey, it all pointed towards the same scenario. The amount of data we collected, from X-rays to ultraviolet to near-infrared light, is definitely larger than for any of the other candidate rogue black holes.\" Hubble images taken in visible and near-infrared light provided the first clue that the galaxy was unusual. The images revealed a bright quasar, the energetic signature of a black hole, residing far from the galactic core. Black holes cannot be observed directly, but they are the energy source at the heart of quasars — intense, compact gushers of radiation that can outshine an entire galaxy. The quasar, named 3C 186, and its host galaxy reside 8 billion light-years away in a galaxy cluster. The team discovered the galaxy's peculiar features while conducting a Hubble survey of distant galaxies unleashing powerful blasts of radiation in the throes of galaxy mergers. \"I was anticipating seeing a lot of merging galaxies, and I was expecting to see messy host galaxies around the quasars, but I wasn't really expecting to see a quasar that was clearly offset from the core of a regularly shaped galaxy,\" Chiaberge recalled. \"Black holes reside in the center of galaxies, so it's unusual to see a quasar not in the center.\" The team calculated the black hole's distance from the core by comparing the distribution of starlight in the host galaxy with that of a normal elliptical galaxy from a computer model. The black hole had traveled more than 35,000 light-years from the center, which is more than the distance between the sun and the center of the Milky Way. Based on spectroscopic observations taken by Hubble and the Sloan survey, the researchers estimated the black hole's mass and measured the speed of gas trapped near the behemoth object. Spectroscopy divides light into its component colors, which can be used to measure velocities in space. \"To our surprise, we discovered that the gas around the black hole was flying away from the galaxy's center at 4.7 million miles an hour,\" said team member Justin Ely of STScI. This measurement is also a gauge of the black hole's velocity, because the gas is gravitationally locked to the monster object. The astronomers calculated that the black hole is moving so fast it would travel from Earth to the moon in three minutes. That's fast enough for the black hole to escape the galaxy in 20 million years and roam through the universe forever. The Hubble image revealed an interesting clue that helped explain the black hole's wayward location. The host galaxy has faint arc-shaped features called tidal tails, produced by a gravitational tug between two colliding galaxies. This evidence suggests a possible union between the 3C 186 system and another galaxy, each with central, massive black holes that may have eventually merged. Based on this visible evidence, along with theoretical work, the researchers developed a scenario to describe how the behemoth black hole could be expelled from its central home. According to their theory, two galaxies merge, and their black holes settle into the center of the newly formed elliptical galaxy. As the black holes whirl around each other, gravity waves are flung out like water from a lawn sprinkler. The hefty objects move closer to each other over time as they radiate away gravitational energy. If the two black holes do not have the same mass and rotation rate, they emit gravitational waves more strongly along one direction. When the two black holes collide, they stop producing gravitational waves. The newly merged black hole then recoils in the opposite direction of the strongest gravitational waves and shoots off like a rocket. The researchers are lucky to have caught this unique event because not every black-hole merger produces imbalanced gravitational waves that propel a black hole in the opposite direction. \"This asymmetry depends on properties such as the mass and the relative orientation of the back holes' rotation axes before the merger,\" said team member Colin Norman of STScI and Johns Hopkins University. \"That's why these objects are so rare.\" An alternative explanation for the offset quasar, although unlikely, proposes that the bright object does not reside within the galaxy. Instead, the quasar is located behind the galaxy, but the Hubble image gives the illusion that it is at the same distance as the galaxy. If this were the case, the researchers should have detected a galaxy in the background hosting the quasar. If the researchers' interpretation is correct, the observations may provide strong evidence that supermassive black holes can actually merge. Astronomers have evidence of black-hole collisions for stellar-mass black holes, but the process regulating supermassive black holes is more complex and not completely understood. The team hopes to use Hubble again, in combination with the Atacama Large Millimeter/submillimeter Array (ALMA) and other facilities, to more accurately measure the speed of the black hole and its gas disk, which may yield more insight into the nature of this bizarre object.",
+          "bredd": 1920,
+          "hojd": 1080,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Gravitational_Wave_Kicks_Monster_Black_Hole_Out_of_Galactic_Core_%2833568284956%29.png/960px-Gravitational_Wave_Kicks_Monster_Black_Hole_Out_of_Galactic_Core_%2833568284956%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "3C 186",
+            "Hubble images of galaxies"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "Public domain",
+            "skal": [
+              "flera licenser: CC BY 2.0, Public domain"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{cc-by-2.0}}, {{PD-NASA}}. Commons API (LicenseShortName): \"Public domain\". Flera licenser anges (CC BY 2.0 och Public domain); bilden används under Public domain. Kontrollera vilken licens som gäller vilken del (verk respektive foto).",
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0",
+              "PD-NASA"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "rymdalder"
+    }
+  ],
+  "utan_kandidat": []
+}

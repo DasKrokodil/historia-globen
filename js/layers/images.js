@@ -13,8 +13,8 @@
 // Skivan väljs efter året och efter platsen: den skiva vars ruta täcker mest av platsens ruta (groundSliceFor). Raden är en egen rad
 // i Lager, avslagen från början (en karta från tiden är aldrig förval), och dess label står alltid i platsens ruta tillsammans med
 // källorna och licensen (js/controllers/ground.js). Bilden laddas först när platsens karta är öppen och släpps när den stängs, när
-// året lämnar skivans period och när raden slås av (#1421, #1521). Växlingen av hela grundkartan på globen (#1420, #397) är inte byggd;
-// en grund-skiva utan bounds hoppas därför över.
+// året lämnar skivans period och när raden slås av (#1421, #1521). Växlingen av hela grundkartan på globen (#1420, #397) läser vektorskivor utan
+// bounds i js/base-map.js och js/layers/basemap.js; en grund-skiva utan bounds hoppas över här.
 //
 // Historisk karta (#2694, först Ortelius 1570): en skiva med fixed följer inte tidsreglaget utan visas vid alla år, och from är
 // kartans eget år. Raden i Lager säger "Kartans år: 1570. Den följer inte tidsreglaget." och har ingen rad om data som saknas.
@@ -70,19 +70,30 @@ export function boundsCover(bounds, place) {
   return best;
 }
 
+/** Avståndet (i grader, östvästligt som nordsydligt) mellan skivans mitt och platsens mitt; platsens ruta kan gå förbi ±180. */
+function centerDistance(bounds, place) {
+  const cx = (bounds[0] + bounds[2]) / 2, cy = (bounds[1] + bounds[3]) / 2;
+  const px = (place.west + place.east) / 2, py = (place.south + place.north) / 2;
+  let dx = Infinity;
+  for (const k of [-360, 0, 360]) dx = Math.min(dx, Math.abs(cx - (px + k)));
+  return Math.hypot(dx, cy - py);
+}
+
 /**
  * Skivan för året och platsen (#2702): bland skivorna som gäller året den som täcker mest av platsens ruta, och vid lika täckning den
- * minsta (den mest detaljerade). En skiva som inte når platsen alls väljs aldrig. Utan plats (platsens karta är stängd) ingen skiva.
+ * vars mitt ligger närmast platsens mitt (#3342; förut den minsta rutan). Skivan som gjordes för platsen ligger mitt på den, så den väljs
+ * också när en granne råkar täcka hela rutan (Litauens skiva täcker hela Lettlands ruta) och när rutorna är nästlade (Öland inom Polen).
+ * En skiva som inte når platsen alls väljs aldrig. Utan plats (platsens karta är stängd) ingen skiva.
  */
 export function groundSliceFor(slices, year, place) {
   if (!place || year == null) return null;
-  let best = null, bestCover = 0, bestArea = Infinity;
+  let best = null, bestCover = 0, bestDist = Infinity;
   for (const x of slices) {
     if (!(year >= x.from && (x.to == null || year <= x.to))) continue;
     const cover = boundsCover(x.bounds, place);
     if (cover <= 0) continue;
-    const area = (x.bounds[2] - x.bounds[0]) * (x.bounds[3] - x.bounds[1]);
-    if (cover > bestCover + 1e-9 || (Math.abs(cover - bestCover) <= 1e-9 && area < bestArea)) { best = x; bestCover = cover; bestArea = area; }
+    const dist = centerDistance(x.bounds, place);
+    if (cover > bestCover + 1e-9 || (Math.abs(cover - bestCover) <= 1e-9 && dist < bestDist)) { best = x; bestCover = cover; bestDist = dist; }
   }
   return best;
 }
@@ -163,7 +174,7 @@ function imageEntries({ data, refreshSoon }) {
     if (row.opacityControl) menu.opacity = opacityControl(row, layer, refreshSoon);
     return {
       id: row.id, name: t(row.name), group: row.group ?? 'perspective', layer,
-      menu, z: Z.images,
+      menu, z: Z.images, noCompare: true, // en enda aktiv bild per lager (#3484)
       enabled: s => s.layers[row.id],
       // En bild är ett tillstånd, som rikena: i ett tidsintervall visas slutåret (#756)
       update: s => layer.update(s.areaYear),
@@ -199,11 +210,11 @@ export function opacityControl(row, layer, refreshSoon = () => {}) {
  */
 export function groundEntries({ data, refreshSoon }) {
   return groundRows(data.imageLayers).map(row => {
-    const layer = new GroundLayer(row.slices);
+    const layer = new GroundLayer(row.slices, undefined, narrowScreen);
     layer.onLoad = refreshSoon;
     layer.row = row;
     return {
-      id: row.id, name: t(row.name), group: row.group ?? 'perspective', layer, ground: true,
+      id: row.id, name: t(row.name), group: row.group ?? 'perspective', layer, ground: true, noCompare: true,
       menu: { on: false, note: row.note ? t(row.note) : '' }, z: Z.ground,
       enabled: s => s.layers[row.id],
       update: s => layer.update(s.areaYear),
@@ -263,8 +274,8 @@ export class ImageLayer {
  * att platsens ruta kan visa märkningen.
  */
 export class GroundLayer extends ImageLayer {
-  constructor(slices = [], makeImage) {
-    super(slices, makeImage);
+  constructor(slices = [], makeImage, narrow = () => false) {
+    super(slices, makeImage, narrow);
     this.place = null; this.year = null; this.onActive = () => {};
   }
   /** Platsens ruta { west, south, east, north } när platsens karta är öppen, annars null (då släpps bilden direkt). */
@@ -276,8 +287,10 @@ export class GroundLayer extends ImageLayer {
     this.year = year ?? null;
     const before = this.active;
     this.active = this.enabled ? groundSliceFor(this.slices, this.year, this.place) : null;
-    this._purge(this.active?.file);
-    if (this.active) this._load(this.active.file);
+    // Smal skärm: skivans mindre bild (small, #2694, #2703); bara en storlek hålls i minnet
+    this.file = this.active ? sliceFile(this.active, this.narrow()) : null;
+    this._purge(this.file);
+    if (this.active) this._load(this.file);
     if (this.active !== before) this.onActive(this.active);
     return this.active;
   }

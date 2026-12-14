@@ -1,0 +1,52 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 8,
+ "handlingar": 33,
+ "möjliga_döda_klick": 3,
+ "konsolfel": 0,
+ "tid_s": 253,
+ "möjliga_döda_klick_rader": [
+  {
+   "steg": 7,
+   "cmd": "tryck",
+   "args": [
+    200,
+    396
+   ],
+   "mål": {
+    "tagg": "a",
+    "text": "Mansa Musa I – World History Encyclopedi",
+    "storlek": "286×30"
+   }
+  },
+  {
+   "steg": 8,
+   "cmd": "tryckpa",
+   "args": [
+    "Mansa Musa I – World History Encyclopedia"
+   ],
+   "mål": {
+    "tagg": "div",
+    "text": "Källa: Mansa Musa – Wikipedia, Cairo – W",
+    "storlek": "322×45"
+   }
+  },
+  {
+   "steg": 30,
+   "cmd": "tryck",
+   "args": [
+    190,
+    126
+   ],
+   "mål": {
+    "tagg": "input",
+    "text": "Sök händelser, krig, stater och områden,",
+    "storlek": "326×44"
+   }
+  }
+ ],
+ "konsolfel_unika": [],
+ "körmapp_med_skärmbilder": "omgang/vag2/p5-sofia-iphone13/bild"
+}

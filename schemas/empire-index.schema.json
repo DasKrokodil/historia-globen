@@ -85,6 +85,16 @@
               }
             }
           },
+          "capitalUnknown": {
+            "type": "object",
+            "description": "Huvudstad okänd (#3429, beslut 2026-12-11): källorna nämner flera huvudstäder men inga år. Kartan visar ingen; faktarutan nämner städerna.",
+            "required": ["cities", "sources", "review"],
+            "properties": {
+              "cities": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["sv"], "properties": { "sv": { "type": "string", "pattern": ".+" } } } },
+              "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } },
+              "review": { "type": "string", "enum": ["draft", "source-checked", "two-sources"] }
+            }
+          },
           "polities": {
             "type": "array",
             "items": {

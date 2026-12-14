@@ -5,6 +5,7 @@ import { t, settings, loadReligions, loadForSources } from '../model.js';
 import { LANG, ui } from '../i18n.js';
 import { releaseNotes } from '../release-notes.js';
 import { imageRows } from '../layers/images.js';
+import { FIRST_ROWS, nextLimit, visibleRows, progress } from './sources-batches.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Sökningen bryr sig inte om stora bokstäver eller accenter (å, ä, ö räknas som a, a, o)
@@ -85,7 +86,8 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
     // Faktarutan om religionen (#90) och dess nyckelår
     for (const r of religionsDoc.religions ?? []) {
       if (!r.facts) continue;
-      add('religions', r.facts.sources ?? [], ui('sources.factBox', { name: t(r.name) }), r.facts.review);
+      // Kortets rad Tidsram (tro utan stat, #2615) har egna källor, som räknas till samma faktaruta
+      add('religions', [...(r.facts.sources ?? []), ...(r.facts.timeframe?.sources ?? [])], ui('sources.factBox', { name: t(r.name) }), r.facts.review);
       for (const m of r.facts.milestones ?? []) add('religions', m.sources ?? [], `${t(r.name)}: ${t(m.label)}`, r.facts.review);
     }
   }
@@ -128,6 +130,7 @@ export class SourcesDialog {
     this.query = '';
     this.group = null;
     this.status = '';   // statusfiltret (#517): '' = alla, annars en nyckel i LEVELS
+    this.limit = FIRST_ROWS;   // hur många rader listan visar (#3529); Visa fler ökar det
     openBtn.addEventListener('click', () => this.open());
     close.addEventListener('click', () => this.hide());
     root.addEventListener('click', e => { if (e.target === root) this.hide(); });
@@ -143,14 +146,14 @@ export class SourcesDialog {
    * subject (#1860): vad urvalet gäller, så att raden överst säger rätt ord: 'funfact' (fun fact, standard), 'card'
    * (Samtidigt-kortet när det är ett krig eller ett rikes berättelse) eller 'tour' (ett steg i en tur).
    */
-  open(highlightIds = null, subject = 'funfact') {
+  open(highlightIds = null, subject = 'funfact', opener = null) {
     const token = this.opening = {};
     if (!this.prepared) {
       this.body.innerHTML = `<p class="detail-loading" role="status">${esc(ui('sources.loading'))}</p>`;
-      this._reveal();
+      this._reveal(opener);
       loadForSources().then(() => {
         this.prepared = true;
-        if (this.opening === token && !this.root.hidden) this.open(highlightIds, subject);
+        if (this.opening === token && !this.root.hidden) this.open(highlightIds, subject, opener);
       }).catch(err => { console.error(err); this.body.innerHTML = `<p>${esc(ui('sources.loadFailed'))}</p>`; });
       return;
     }
@@ -159,6 +162,7 @@ export class SourcesDialog {
     this.query = '';
     this.group = null;
     this.status = '';
+    this.limit = FIRST_ROWS;
     const { events, funfacts, polities, empireGroups = [] } = this.data;
     const empireFacts = [...empireGroups.filter(g => g.facts).map(g => g.facts), ...empireGroups.filter(g => g.vanished).map(g => g.vanished), ...empireGroups.filter(g => g.lineage).map(g => g.lineage),
       ...empireGroups.filter(g => g.uncertainBorder).map(g => g.uncertainBorder), ...empireGroups.filter(g => g.capitalPoint).map(g => g.capitalPoint)];
@@ -177,6 +181,11 @@ export class SourcesDialog {
 
     this.body.innerHTML = `
       ${highlightIds ? `<p><strong>${esc(ui(subject === 'funfact' ? 'sources.highlight' : `sources.highlight.${subject}`))}</strong> <button type="button" class="link-btn" data-all>${esc(ui('sources.showAll'))}</button></p>` : ''}
+      <!-- Om projektet överst (#3405, U-13): avsändare, licens och urval ska gå att hitta utan att fälla ut Hur vi kontrollerar källor -->
+      <section class="src-topnote" aria-label="${esc(ui('sources.topnote.label'))}">
+        <p>${esc(ui('sources.topnote'))}</p>
+        <p class="src-topnote-links"><button type="button" class="link-btn" data-jump=".src-about">${esc(ui('sources.topnote.license'))}</button> · <button type="button" class="link-btn" data-jump=".src-urval h3">${esc(ui('sources.topnote.urval'))}</button></p>
+      </section>
       <h3>${esc(ui('sources.current'))}</h3>
       <p class="src-total">${total(religionsDoc)}</p>
       <h3>${esc(ui('sources.register'))}</h3>
@@ -192,6 +201,11 @@ export class SourcesDialog {
       </div>
       <p class="src-hits" aria-live="polite"></p>
       <div class="src-list"></div>
+      <!-- Registret ritas i omgångar (#3529): första vyn är kort, resten läses in med Visa fler -->
+      <div class="src-more" hidden>
+        <p class="src-more-status"></p>
+        <button type="button" class="chip-btn src-more-btn"></button>
+      </div>
       <div class="check-row">
         <input type="checkbox" id="show-drafts" ${settings.showDrafts ? 'checked' : ''}>
         <label for="show-drafts">${esc(ui('sources.showDrafts'))}</label>
@@ -218,23 +232,26 @@ export class SourcesDialog {
       </details>`;
     this.body.querySelector('[data-all]')?.addEventListener('click', () => this.open());
     this.body.querySelector('[data-open-feedback]')?.addEventListener('click', () => this.onFeedback());
+    for (const b of this.body.querySelectorAll('[data-jump]')) b.addEventListener('click', () => this.jumpTo(b.dataset.jump));
     this.body.querySelector('#show-drafts').addEventListener('change', e => {
       settings.showDrafts = e.target.checked;
       this.onSettings();
     });
-    this.body.querySelector('#src-q').addEventListener('input', e => { this.query = e.target.value; this.render(); });
-    this.body.querySelector('#src-status').addEventListener('change', e => { this.status = e.target.value; this.render(); });
+    this.body.querySelector('#src-q').addEventListener('input', e => { this.query = e.target.value; this.limit = FIRST_ROWS; this.render(); });
+    this.body.querySelector('#src-status').addEventListener('change', e => { this.status = e.target.value; this.limit = FIRST_ROWS; this.render(); });
+    this.body.querySelector('.src-more-btn').addEventListener('click', () => this.showMore());
     this.body.querySelector('.src-groups').addEventListener('click', e => {
       const b = e.target.closest('[data-group]');
       if (!b) return;
       this.group = this.group === b.dataset.group ? null : b.dataset.group;
+      this.limit = FIRST_ROWS;
       this.render();
     });
     this.groups = collect(this.data, religionsDoc);
     this.render();
     this.showVersion();
     this.showNews();
-    this._reveal();
+    this._reveal(opener);
     // Religionsdatan laddas först när den behövs; religionernas källor fylls i när den har kommit
     if (!religionsDoc) {
       loadReligions().then(doc => {
@@ -245,6 +262,20 @@ export class SourcesDialog {
         this.render();
       }).catch(err => console.error(err));
     }
+  }
+
+  /**
+   * Länkarna i raden överst (#3405): fäller ut Hur vi kontrollerar källor och rullar till avsnittet, med fokus där så att
+   * tangentbord och skärmläsare följer med. Mål utan egen tabulatorplats får tabindex -1 första gången.
+   */
+  jumpTo(selector) {
+    const method = this.body.querySelector('.src-method:not(.src-news)');
+    if (method) method.open = true;
+    const target = this.body.querySelector(selector);
+    if (!target) return;
+    if (!target.matches('a, button, input, summary, [tabindex]')) target.tabIndex = -1;
+    target.scrollIntoView({ block: 'start', behavior: 'auto' }); // direkt: källistan före kan vara lång när besökaren har tryckt på Visa fler, och en mjuk rullning skulle susa förbi den
+    target.focus({ preventScroll: true });
   }
 
   /** Sammanfattningen överst (#517): två granskningsnivåer och historisk osäkerhet, som gäller oavsett nivå. */
@@ -322,15 +353,26 @@ export class SourcesDialog {
     }).catch(err => console.error('Versionsinformationen kunde inte laddas', err));
   }
 
-  /** Visar dialogen och flyttar fokus in i den (#246); returnTo = det som hade fokus innan. */
-  _reveal() {
-    this.returnTo = this.root.hidden ? document.activeElement : this.returnTo;
+  /**
+   * Visar dialogen och flyttar fokus in i den (#246); returnTo = knappen som öppnade den (`opener`, #3522: en pekskärm ger inte knappen fokus,
+   * och stängregistret läser den för att låta ett kort stå kvar under dialogen), annars det som hade fokus innan.
+   */
+  _reveal(opener = null) {
+    if (this.root.hidden) {
+      this.returnTo = opener ?? document.activeElement;
+      this.returnHost = this.returnTo?.closest?.('#detail') ?? null; // kortet kan ritas om medan Källor är öppen: då går fokus till dess kryss
+    }
     this.root.hidden = false;
     this.body.scrollTop = 0;
     this.root.querySelector('#sources-close')?.focus({ preventScroll: true }); // fokus in i dialogen (#246)
   }
 
-  render() {
+  /**
+   * Ritar gruppkorten, filtren och listan. Listan visar bara de första `this.limit` raderna (#3529) och Visa fler ritar fler;
+   * med ett urval (highlight: källorna för ett kort, en fun fact eller ett steg i en tur) är varje rad fastnålad och ritas alltid.
+   * listOnly: bara listan och raderna under den (Visa fler ändrar inget annat, och fokus i filtren får inte rubbas).
+   */
+  render(listOnly = false) {
     const { sources } = this.data;
     const groups = GROUPS.map(g => this.groups[g.id]).filter(g => g.id !== 'other' || g.uses.size);
     const loadingReligions = !this.data.religionsDoc;
@@ -339,13 +381,13 @@ export class SourcesDialog {
     const status = LEVELS.find(l => l.key === this.status) ?? null;
     const options = this.statusOptions(groups);
     const select = this.body.querySelector('#src-status');
-    if (select) {
+    if (select && !listOnly) {
       select.innerHTML = options.map(([v, label]) => `<option value="${v}"${v === this.status ? ' selected' : ''}>${esc(label)}</option>`).join('');
     }
     const statusLabel = status ? options.find(([v]) => v === status.key)?.[1] ?? status.label : '';
 
     // Gruppkorten: antal källor och hur långt granskningen har kommit
-    this.body.querySelector('.src-groups').innerHTML = groups.map(g => {
+    if (!listOnly) this.body.querySelector('.src-groups').innerHTML = groups.map(g => {
       const n = sources.filter(s => g.uses.has(s.id) && pick(s)).length;
       const bar = g.reviewed
         ? `<span class="src-bar" aria-hidden="true">${LEVELS.filter(l => g.counts[l.key]).map(l =>
@@ -370,39 +412,54 @@ export class SourcesDialog {
       </button>`;
     }).join('');
 
-    // Listan: källorna i varje grupp, filtrerade på vald grupp och sökord
+    // Listan: källorna i varje grupp, filtrerade på vald grupp och sökord. Först väljs raderna ut (billigt, bara jämförelser);
+    // HTML byggs sedan bara för de rader som ritas (#3529).
     const q = norm(this.query.trim());
+    const byId = new Map(sources.map(s => [s.id, s]));
     const shown = new Set();
     let imgShown = 0;
-    const sections = groups.filter(g => !this.group || g.id === this.group).map(g => {
+    const plan = groups.filter(g => !this.group || g.id === this.group).map(g => {
       const groupHit = q && norm(g.label).includes(q);
-      const rows = sources.filter(s => g.uses.has(s.id) && pick(s)).map(s => {
+      const rows = [];
+      for (const s of sources) {
+        if (!g.uses.has(s.id) || !pick(s)) continue;
         // Med statusfiltret (#517) visas bara källor som någon uppgift med den statusen pekar på,
         // och "Används för" visar bara de uppgifterna.
         const uses = g.uses.get(s.id).filter(u => !status || u.review === status.review).map(u => u.label);
-        if (status && !uses.length) return '';
+        if (status && !uses.length) continue;
         const srcHit = !q || groupHit || [s.title, s.id, s.license].some(x => norm(x).includes(q));
         const useHits = q ? uses.filter(u => norm(u).includes(q)) : [];
-        if (!srcHit && !useHits.length) return '';
+        if (!srcHit && !useHits.length) continue;
         shown.add(s.id);
-        return `<tr>
+        rows.push(() => `<tr>
           <td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${usedBy(uses, srcHit ? null : useHits)}</td>
           <td>${esc(s.license)}</td>
           <td class="num">${esc(s.checked)}</td>
-        </tr>`;
-      }).filter(Boolean);
-      const imgRows = this.highlight || status ? [] : (g.images ?? []).map(x => imageRow(x, sources, q, groupHit)).filter(Boolean);
+        </tr>`);
+      }
+      const imgRows = this.highlight || status ? [] : (g.images ?? []).map(x => imageRow(x, byId, q, groupHit)).filter(Boolean);
       imgShown += imgRows.length;
-      if (!rows.length && !imgRows.length) return '';
-      const imgTable = imgRows.length ? `<h5 class="src-sub">${esc(ui('sources.imagesOnGlobe'))} <span class="src-n">${imgRows.length}</span></h5>
+      return { g, rows, imgRows };
+    }).filter(sec => sec.rows.length || sec.imgRows.length);
+
+    const visible = visibleRows(plan.flatMap(sec => [...sec.imgRows, ...sec.rows].map(() => ({ pinned: !!this.highlight }))), this.limit);
+    const more = progress(visible, this.limit);
+    this.rowCount = more.shown;
+    this.rowTotal = more.total;
+    let at = 0;
+    const take = list => list.filter(() => visible[at++]).map(row => row());
+    const sections = plan.map(({ g, rows, imgRows }) => {
+      const imgHtml = take(imgRows), rowHtml = take(rows);
+      if (!imgHtml.length && !rowHtml.length) return '';
+      const imgTable = imgHtml.length ? `<h5 class="src-sub">${esc(ui('sources.imagesOnGlobe'))} <span class="src-n">${imgRows.length}</span></h5>
         <div class="src-table-wrap"><table class="src-table src-images">
           <thead><tr><th>${esc(ui('sources.event'))}</th><th>${esc(ui('sources.kind'))}</th><th>${esc(ui('sources.credit'))}</th><th>${esc(ui('sources.license'))}</th></tr></thead>
-          <tbody>${imgRows.join('')}</tbody>
+          <tbody>${imgHtml.join('')}</tbody>
         </table></div>` : '';
-      const srcTable = rows.length ? `${imgRows.length ? `<h5 class="src-sub">${esc(ui('sources.imageSources'))}</h5>` : ''}
+      const srcTable = rowHtml.length ? `${imgRows.length ? `<h5 class="src-sub">${esc(ui('sources.imageSources'))}</h5>` : ''}
         <div class="src-table-wrap"><table class="src-table">
           <thead><tr><th>${esc(ui('sources.source'))}</th><th>${esc(ui('sources.license'))}</th><th>${esc(ui('sources.checked'))}</th></tr></thead>
-          <tbody>${rows.join('')}</tbody>
+          <tbody>${rowHtml.join('')}</tbody>
         </table></div>` : '';
       return `<section class="src-section" data-group="${g.id}">
         <h4>${esc(g.label)} <span class="src-n">${g.images ? imgRows.length + rows.length : rows.length}</span></h4>
@@ -415,19 +472,45 @@ export class SourcesDialog {
       + (status ? ` ${ui('sourcesSummary.filtered', { status: `"${statusLabel}"` })}` : '');
     const items = [shown.size || !imgShown ? ui('sources.sourceFraction', { n: shown.size, all }) : '',
       imgShown ? plural(imgShown, ...ui('sources.noun.image')) : ''].filter(Boolean).join(ui('sources.join'));
-    this.body.querySelector('.src-hits').textContent = q || this.group || status
+    const listShown = more.rest ? ui('sources.listShown', { shown: more.shown, total: more.total }) : '';
+    const hits = q || this.group || status
       ? (shown.size || imgShown ? ui('sources.showing', { items, where })
         : ui('sources.noMatch', { query: q ? ui('sources.query', { query: this.query.trim() }) : '', where }))
       : `${plural(all, ...ui('sources.noun.source'))}.`;
+    // Raden är en aria-live-yta: antalet rader som ritas läses upp när Visa fler har tryckts
+    this.body.querySelector('.src-hits').textContent = [hits, listShown].filter(Boolean).join(' ');
     this.body.querySelector('.src-list').innerHTML = sections.join('');
+    const moreRow = this.body.querySelector('.src-more');
+    moreRow.hidden = !more.rest;
+    if (more.rest) {
+      moreRow.querySelector('.src-more-status').textContent = listShown;
+      moreRow.querySelector('.src-more-btn').textContent = ui('sources.more', { n: more.next });
+    }
+  }
+
+  /**
+   * Visa fler (#3529): ritar fler rader och flyttar fokus till den första nya raden, så att tangentbord och skärmläsare
+   * fortsätter där listan slutade (knappen flyttas ned när raderna läggs till, och försvinner när allt visas).
+   */
+  showMore() {
+    const first = this.rowCount ?? 0;
+    this.limit = nextLimit(this.limit, this.rowTotal);
+    this.render(true);
+    const row = this.body.querySelectorAll('.src-list tbody tr')[first];
+    if (!row) return;
+    const target = row.querySelector('a') ?? row;
+    if (target === row) row.tabIndex = -1;
+    target.focus();
   }
 
   hide() {
     this.root.hidden = true;
     // Fokus tillbaka dit den var, normalt knappen Om källorna (#246)
-    const to = this.returnTo?.isConnected ? this.returnTo : this.openBtn;
-    this.returnTo = null;
+    const host = this.returnHost?.isConnected && !this.returnHost.hidden ? this.returnHost.querySelector('[data-close]') : null;
+    const to = this.returnTo?.isConnected && this.returnTo.getClientRects().length ? this.returnTo : host ?? this.openBtn;
+    this.returnTo = null; this.returnHost = null;
     to?.focus?.({ preventScroll: true });
+    if (host && document.activeElement !== to) host.focus({ preventScroll: true }); // knappen tog inte emot fokus: kortets kryss i stället (#3522)
   }
 }
 
@@ -442,18 +525,22 @@ function usedBy(uses, hits) {
   return `<details class="used-by"><summary>${esc(ui('sources.usedSummary', { n: uses.length, items: uses.slice(0, 3).join(', ') }))}</summary>${uses.map(esc).join(', ')}</details>`;
 }
 
-/** En rad i bildlistan: händelse, sort, kredit och licens. Prompten är hopfälld. Null om sökningen inte matchar. */
-function imageRow({ event: e, image: im }, sources, q, groupHit) {
+/** En rad i bildlistan: händelse, sort, kredit och licens. Prompten är hopfälld. Null om sökningen inte matchar, annars en funktion som bygger raden (#3529: bara de rader som ritas byggs). */
+function imageRow({ event: e, image: im }, byId, q, groupHit) {
   const kind = kindOf(im.kind);
-  const src = im.source ? sources.find(s => s.id === im.source) : null;
-  const hay = [t(e.title), kind.label, kind.one, im.style, im.credit, im.license, im.caption ? t(im.caption) : '', im.prompt, src?.title, im.placeholder ? ui('sources.placeholder') : '', e.id];
-  if (q && !groupHit && !hay.some(x => norm(x).includes(q))) return '';
-  const creditHtml = src ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(im.credit || src.title)}</a>` : esc(im.credit || ui('sources.unknownCredit'));
-  const prompt = im.prompt ? `<details class="used-by"><summary>${esc(ui('sources.prompt'))}</summary>${esc(im.prompt)}</details>` : '';
-  return `<tr>
+  const src = im.source ? byId.get(im.source) ?? null : null;
+  if (q && !groupHit) {
+    const hay = [t(e.title), kind.label, kind.one, im.style, im.credit, im.license, im.caption ? t(im.caption) : '', im.prompt, src?.title, im.placeholder ? ui('sources.placeholder') : '', e.id];
+    if (!hay.some(x => norm(x).includes(q))) return null;
+  }
+  return () => {
+    const creditHtml = src ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(im.credit || src.title)}</a>` : esc(im.credit || ui('sources.unknownCredit'));
+    const prompt = im.prompt ? `<details class="used-by"><summary>${esc(ui('sources.prompt'))}</summary>${esc(im.prompt)}</details>` : '';
+    return `<tr>
     <td>${esc(t(e.title))}${im.placeholder ? ` <span class="src-ph">${esc(ui('sources.placeholder'))}</span>` : ''}${prompt}</td>
     <td>${esc(kind.label)}${im.kind === 'illustration' ? `<div class="used-by">${esc(ui('sources.notHistorical'))}</div>` : ''}</td>
     <td>${creditHtml}</td>
     <td>${esc(im.license || '–')}</td>
   </tr>`;
+  };
 }

@@ -125,6 +125,7 @@ function setText(el, text) {
 
 const YEAR_KEY = 'hg-lang-year';
 const CHOSEN_KEY = 'hg-lang-chosen';
+const VIEW_KEY = 'hg-lang-view';
 /** Året som sidan hade innan språket byttes, en gång; annars null. */
 export function takeReturnYear() {
   try {
@@ -135,10 +136,24 @@ export function takeReturnYear() {
 }
 
 /**
+ * Ytan som sidan hade innan språket byttes (#3410), en gång: { flat: true } när Platt karta var öppen, annars null. Bara sessionStorage:
+ * adressen (#501) bär inte ytan, och en ny adressform kräver ett beslut. Upptäcktsresor (lagret discovery) står i adressens l=, så det
+ * följer med omladdningen ändå.
+ */
+export function takeReturnView() {
+  try {
+    const v = sessionStorage.getItem(VIEW_KEY);
+    sessionStorage.removeItem(VIEW_KEY);
+    const view = v ? JSON.parse(v) : null;
+    return view && typeof view === 'object' ? { flat: view.flat === true } : null;
+  } catch { return null; }
+}
+
+/**
  * Språkväljaren (#63, synlig i översta raden sedan #1167): en knapp med en jordglob och språkets kod (SV, EN …)
- * som öppnar en kort lista med språkens egna namn. Ofärdiga översättningar har märket "beta" i listan. Inga
+ * som öppnar en kort lista med språkens egna namn. Ofärdiga översättningar har märket "beta" i listan, som förklaras av en rad under språken (#3499). Inga
  * flaggor: flaggor är länder, inte språk (beslut i #1167).
- * Byte sparar valet, kommer ihåg året och laddar om sidan (?lang= tas bort ur adressen, så att det sparade valet
+ * Byte sparar valet, kommer ihåg året och ytan (Glob eller Platt karta, #3410) och laddar om sidan (?lang= tas bort ur adressen, så att det sparade valet
  * gäller). beforeReload() anropas först och ska skriva vyn i adressen (address.flush, #882). onOpen() anropas när
  * listan öppnas, så att stängregistret (js/surfaces.js) kan stänga de andra menyerna. Returnerar { close }.
  */
@@ -167,7 +182,7 @@ function showBetaNotice(wrap) {
   setTimeout(hide, 15000);
 }
 
-export function setupLangPicker({ toggle, menu, getYear, beforeReload, onOpen }) {
+export function setupLangPicker({ toggle, menu, getYear, getView, beforeReload, onOpen }) {
   if (!toggle || !menu) return { close() {} };
   const wrap = toggle.parentElement;
   const code = toggle.querySelector('.lang-code');
@@ -192,12 +207,21 @@ export function setupLangPicker({ toggle, menu, getYear, beforeReload, onOpen })
       beta.className = 'lang-beta';
       beta.textContent = l.beta ?? 'beta';
       b.append(' ', beta);
+      if (hasUi('lang.betaNote')) b.setAttribute('aria-describedby', 'lang-note');
     }
     if (l.id === LANG) b.setAttribute('aria-current', 'true');
     b.addEventListener('click', () => (l.id === LANG ? set(false, true) : choose(l.id)));
     li.append(b);
     return li;
   });
+  // Märket "beta" förklaras i listan (#3499): en rad under språken, på det språk besökaren läser nu. Märket i sig behåller varje språks egen stavning.
+  if (LANGUAGES.some(l => !l.complete) && hasUi('lang.betaNote')) {
+    const note = document.createElement('li');
+    note.id = 'lang-note';
+    note.className = 'lang-note';
+    note.textContent = ui('lang.betaNote');
+    items.push(note);
+  }
   menu.replaceChildren(...items);
   const buttons = () => [...menu.querySelectorAll('button')];
   showBetaNotice(wrap);
@@ -217,9 +241,9 @@ export function setupLangPicker({ toggle, menu, getYear, beforeReload, onOpen })
   toggle.addEventListener('click', () => set(!isOpen()));
   document.addEventListener('pointerdown', e => { if (isOpen() && !wrap.contains(e.target)) set(false); });
   wrap.addEventListener('focusout', e => { if (isOpen() && e.relatedTarget && !wrap.contains(e.relatedTarget)) set(false); });
+  // Escape stänger listan centralt (stängregistret i js/main.js, #3495), så att Platt vy inte stängs i samma tryck
   wrap.addEventListener('keydown', e => {
     if (!isOpen()) return;
-    if (e.key === 'Escape') { e.stopPropagation(); set(false, true); return; }
     const list = buttons(), i = list.indexOf(document.activeElement);
     const to = e.key === 'ArrowDown' ? (i + 1) % list.length : e.key === 'ArrowUp' ? (i - 1 + list.length) % list.length
       : e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : -1;
@@ -234,6 +258,8 @@ export function setupLangPicker({ toggle, menu, getYear, beforeReload, onOpen })
       sessionStorage.setItem(CHOSEN_KEY, id); // upplysningen om en ofärdig översättning visas efter omladdningen (#1308)
       const y = getYear?.();
       if (Number.isFinite(y)) sessionStorage.setItem(YEAR_KEY, String(y));
+      const view = getView?.(); // Platt karta ligger kvar efter omladdningen (#3410)
+      if (view) sessionStorage.setItem(VIEW_KEY, JSON.stringify(view)); else sessionStorage.removeItem(VIEW_KEY);
     } catch { /* utan lagring: bara adressen bär språket */ }
     const url = new URL(location.href);
     url.searchParams.delete('lang');

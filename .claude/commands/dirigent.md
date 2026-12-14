@@ -94,5 +94,6 @@ ser den, och **alltid de två sista raderna**:
 
 ```
 Nya issues skapade: ja, #… / nej (inga nya skapades i den här körningen)
-Kvar att ta: N issues med redo (#…) / inga
+Kvar att ta i den här tråden: N av issues i uppdraget (#…) / inga
 ```
+Andra raden gäller bara issues i uppdraget, inte hela backloggen (beslut 2026-12-10): lista dem som inte blev klara (inte tagna, hoppade över, överlämnade, stoppade av PR-taket) med kort skäl, annars "inga".

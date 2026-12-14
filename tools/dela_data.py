@@ -39,12 +39,13 @@ Sidan laddar bara det valda språkets filer (och engelska, som är reservspråke
 eftersom de engelska namnen är Cliopatrias namn och används som nyckel i sidan (EMPIRE_KEEP).
 """
 import json
+import math
 import sys
 from pathlib import Path
 
 # Fälten som flyttas till periodfilerna. note stannar med bara sin typ (kind) och rubrik i indexet, eftersom markören
 # visar "osäker" när typen är disagreement (js/layers/events.js, #613); hela noten ligger i periodfilen.
-DETAIL = ['summary', 'note', 'story', 'image', 'sources', 'wikidata', 'evidence']
+DETAIL = ['summary', 'note', 'story', 'image', 'sources', 'wikidata', 'evidence', 'watch', 'turningPoint']  # watch: filmtipsen (#2620) och turningPoint: vändpunkten (#2612) visas bara i faktarutan
 
 # Perioderna efter händelsens start (astronomiskt år). from = första året i perioden, None = från början.
 # Gränserna är valda så att filerna blir ungefär lika stora (40–120 kB). Samma perioder används för
@@ -72,7 +73,7 @@ NOTE = 'Genereras av tools/dela_data.py ur {src}. Redigera inte här, utan i kä
 SCHEMA = 'historia-globen/events@1'
 # Beskrivningen av fälten överst i data/events.json (fanns där innan filen började byggas, #394)
 EVENTS_NOTES = ('start/end = astronomiska år (ISO 8601): 0 = 1 f.Kr., -1 = 2 f.Kr. precision = Wikidatas skala '
-                '(7 = århundrade, 8 = decennium, 9 = år, 11 = dag). location = GeoJSON [lon, lat]. review: draft | '
+                '(7 = århundrade, 8 = decennium, 9 = år, 11 = dag). location = GeoJSON [lon, lat]; scope = "global" (#3386) för en händelse som gäller hela jorden, utan location och place. footprint = valfri GeoJSON-Polygon (#3461) för en händelse vars utbredning är en yta, till exempel skuggbandet vid en solförmörkelse. review: draft | '
                 'source-checked | two-sources. kind = "war" för krig (spann); partOf = krigets id för slag och '
                 'händelser i ett krig. top = true för krigets enda viktigaste händelse, som syns även utzoomat; '
                 'major = true för viktiga händelser där uppspelningen pausar i fokusläget: krigets stora händelser, och '
@@ -150,6 +151,69 @@ def dump_lines(head, key, items):
     return '{' + '\n'.join(lines) + f'\n{c(key)}:[\n{body}\n]}}\n'
 
 
+def global_problems(e):
+    """Hela jorden (#3386, beslut 2026-12-11): bara en händelse med scope "global" får sakna plats (location och place),
+    och en sådan har ingen plats alls. Samma regel som global_event_problems i scripts/validate-site.py."""
+    if e.get('scope') == 'global':
+        return [f'scope "global" får inte ha {k}' for k in ('location', 'place', 'locationPrecision') if k in e]
+    return [f'{k} saknas (bara scope "global" får sakna plats)' for k in ('location', 'place') if k not in e]
+
+
+def footprint_problems(e):
+    """Händelsens yta (#3461, beslut 2026-12-12): det valfria fältet footprint är en GeoJSON-Polygon med en enda sluten ring
+    ([longitud, latitud], minst 4 positioner och tre olika punkter, inga hål), inom −180–180 och −90–90, som inte korsar sig själv
+    och inte datumgränsen (en sträcka som hoppar mer än 180 grader avvisas; ytan delas inte). En global händelse har ingen yta.
+    Samma regler som footprintProblems i js/footprint.js och footprint_problems i scripts/validate-site.py."""
+    if 'footprint' not in e:
+        return []
+    if e.get('scope') == 'global':
+        return ['footprint får inte stå på en global händelse (scope "global" har ingen plats)']
+    fp = e['footprint']
+    if not isinstance(fp, dict):
+        return ['footprint ska vara ett objekt']
+    if fp.get('type') != 'Polygon':
+        return [f'footprint: bara type "Polygon" stöds, inte {json.dumps(fp.get("type"), ensure_ascii=False)}']
+    c = fp.get('coordinates')
+    if not isinstance(c, list) or len(c) != 1:
+        return ['footprint: coordinates ska vara en lista med exakt en ring (hål stöds inte)']
+    ring = c[0]
+    if not isinstance(ring, list):
+        return ['footprint: ringen ska vara en lista med positioner']
+    if len(ring) < 4:
+        return [f'footprint: ringen har {len(ring)} positioner, minst 4 krävs']
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    for i, p in enumerate(ring):
+        if not isinstance(p, list) or len(p) != 2 or not num(p[0]) or not num(p[1]):
+            return [f'footprint: position {i} ska vara [longitud, latitud] med två tal']
+    out = []
+    for i, (lon, lat) in enumerate(ring):
+        if not -180 <= lon <= 180:
+            out.append(f'footprint: position {i} har longitud {lon} utanför −180–180')
+        if not -90 <= lat <= 90:
+            out.append(f'footprint: position {i} har latitud {lat} utanför −90–90')
+    if out:
+        return out
+    if ring[0] != ring[-1]:
+        return ['footprint: ringen är inte sluten (första och sista positionen ska vara lika)']
+    if len({(p[0], p[1]) for p in ring[:-1]}) < 3:
+        return ['footprint: ringen behöver minst tre olika punkter']
+    for i in range(1, len(ring)):
+        if abs(ring[i][0] - ring[i - 1][0]) > 180:
+            return [f'footprint: sträckan före position {i} korsar datumgränsen (stöds inte)']
+
+    def d(a, b, p):
+        return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+    n = len(ring) - 1
+    for i in range(n):
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue  # första och sista sträckan möts i startpunkten
+            p1, p2, p3, p4 = ring[i], ring[i + 1], ring[j], ring[j + 1]
+            if d(p3, p4, p1) * d(p3, p4, p2) < 0 and d(p1, p2, p3) * d(p1, p2, p4) < 0:
+                return [f'footprint: ringen korsar sig själv (sträckorna {i} och {j})']
+    return []
+
+
 def read_events(root):
     """(händelser, fel) ur redigeringsfilerna i data/handelser/. Fel är text; då ska ingenting skrivas."""
     root = Path(root)
@@ -189,6 +253,10 @@ def read_events(root):
                 continue
             if period_of(start) != pid:
                 errors.append(f'{path} ({e["id"]}): börjar år {start} och ska ligga i {src_file(period_of(start))}')
+                continue
+            place_errors = global_problems(e) + footprint_problems(e)
+            if place_errors:
+                errors += [f'{path} ({e["id"]}): {p}' for p in place_errors]
                 continue
             events.append(e)
     return events, errors

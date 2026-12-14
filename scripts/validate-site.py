@@ -28,7 +28,8 @@ Kontroller:
      ligger i fel periodfil och id som finns två gånger.
  11. Licensmanifesten (#393) stämmer med data/sources.json och bilduppgifterna i data/events.json.
  12. Mjuka varningar (stoppar inte bygget): teman med få världsdelar och länder som är för tunna enligt
-     hållbarhetsriktlinjen (#1269, COUNTRY_* nedan).
+     hållbarhetsriktlinjen (#1269, COUNTRY_* nedan). Ett land märkt thin i data/platser.json (#3424) varnas som
+     "känd tunn", ett tunt land utan märkning som "omärkt" och ett märkt land som håller riktlinjen som "föråldrad märkning".
 
 Användning: python3 scripts/validate-site.py [dist]
 """
@@ -119,6 +120,17 @@ def schema_errors(value, schema, path='$', root=None):
 
     if 'enum' in schema and value not in schema['enum']:
         found.append(f"{path}: {value!r} finns inte i enum")
+    if 'const' in schema and value != schema['const']:
+        found.append(f"{path}: {value!r} ska vara {schema['const']!r}")
+    # Villkor (#3386): if/then/else, not och anyOf, så att en global händelse (scope "global") får sakna plats men ingen annan
+    if 'anyOf' in schema and all(schema_errors(value, s, path, root) for s in schema['anyOf']):
+        found.append(f'{path}: matchar inget av alternativen i anyOf')
+    if 'not' in schema and not schema_errors(value, schema['not'], path, root):
+        found.append(f"{path}: får inte matcha {json.dumps(schema['not'], ensure_ascii=False)}")
+    if 'if' in schema:
+        branch = schema.get('else') if schema_errors(value, schema['if'], path, root) else schema.get('then')
+        if branch:
+            found += schema_errors(value, branch, path, root)
     if 'pattern' in schema and isinstance(value, str) and not re.search(schema['pattern'], value):
         found.append(f"{path}: {value!r} matchar inte pattern {schema['pattern']!r}")
     if 'minimum' in schema and isinstance(value, (int, float)) and not isinstance(value, bool) \
@@ -144,6 +156,70 @@ def schema_errors(value, schema, path='$', root=None):
         for i, item in enumerate(value):
             found += schema_errors(item, schema['items'], f'{path}[{i}]', root)
     return found
+
+
+def global_event_problems(e):
+    """Hela jorden (#3386): plats får saknas bara med scope "global", och en global händelse har ingen plats alls.
+    Samma regel som read_events i tools/dela_data.py, som stoppar felet redan i redigeringsfilerna."""
+    if e.get('scope') == 'global':
+        return [f'scope "global" får inte ha {k} (händelsen gäller hela jorden och visas i rutan Hela jorden, inte som markör)'
+                for k in ('location', 'place', 'locationPrecision') if k in e]
+    return [f'{k} saknas (bara en global händelse, scope "global", får sakna plats)' for k in ('location', 'place') if k not in e]
+
+
+def footprint_problems(e):
+    """Händelsens yta (#3461, beslut 2026-12-12): det valfria fältet footprint är en GeoJSON-Polygon med en enda sluten ring
+    ([longitud, latitud], minst 4 positioner och tre olika punkter, inga hål), inom −180–180 och −90–90, som inte korsar sig själv
+    och inte datumgränsen (en sträcka som hoppar mer än 180 grader avvisas; ytan delas inte). En global händelse har ingen yta.
+    Samma regler som footprintProblems i js/footprint.js och footprint_problems i tools/dela_data.py, som stoppar felet redan i redigeringsfilerna."""
+    if 'footprint' not in e:
+        return []
+    if e.get('scope') == 'global':
+        return ['footprint får inte stå på en global händelse (scope "global" har ingen plats)']
+    fp = e['footprint']
+    if not isinstance(fp, dict):
+        return ['footprint ska vara ett objekt']
+    if fp.get('type') != 'Polygon':
+        return [f'footprint: bara type "Polygon" stöds, inte {json.dumps(fp.get("type"), ensure_ascii=False)}']
+    c = fp.get('coordinates')
+    if not isinstance(c, list) or len(c) != 1:
+        return ['footprint: coordinates ska vara en lista med exakt en ring (hål stöds inte)']
+    ring = c[0]
+    if not isinstance(ring, list):
+        return ['footprint: ringen ska vara en lista med positioner']
+    if len(ring) < 4:
+        return [f'footprint: ringen har {len(ring)} positioner, minst 4 krävs']
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    for i, p in enumerate(ring):
+        if not isinstance(p, list) or len(p) != 2 or not num(p[0]) or not num(p[1]):
+            return [f'footprint: position {i} ska vara [longitud, latitud] med två tal']
+    out = []
+    for i, (lon, lat) in enumerate(ring):
+        if not -180 <= lon <= 180:
+            out.append(f'footprint: position {i} har longitud {lon} utanför −180–180')
+        if not -90 <= lat <= 90:
+            out.append(f'footprint: position {i} har latitud {lat} utanför −90–90')
+    if out:
+        return out
+    if ring[0] != ring[-1]:
+        return ['footprint: ringen är inte sluten (första och sista positionen ska vara lika)']
+    if len({(p[0], p[1]) for p in ring[:-1]}) < 3:
+        return ['footprint: ringen behöver minst tre olika punkter']
+    for i in range(1, len(ring)):
+        if abs(ring[i][0] - ring[i - 1][0]) > 180:
+            return [f'footprint: sträckan före position {i} korsar datumgränsen (stöds inte)']
+
+    def d(a, b, p):
+        return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+    n = len(ring) - 1
+    for i in range(n):
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue  # första och sista sträckan möts i startpunkten
+            p1, p2, p3, p4 = ring[i], ring[i + 1], ring[j], ring[j + 1]
+            if d(p3, p4, p1) * d(p3, p4, p2) < 0 and d(p1, p2, p3) * d(p1, p2, p4) < 0:
+                return [f'footprint: ringen korsar sig själv (sträckorna {i} och {j})']
+    return []
 
 
 def watch_problems(event_id, watch, channel_ids):
@@ -202,6 +278,23 @@ def perspective_problems(event, src_ids):
         start, end = p.get('start'), p.get('end')
         if isinstance(start, int) and isinstance(end, int) and start > end:
             found.append(f"{where}: start ({start}) ligger efter end ({end})")
+    return found
+
+
+def turning_point_problems(event, src_ids):
+    """Vändpunkt (#465, #2612): varje källa finns i sources.json och står i händelsens sources, så att den räknas under Om uppgifterna."""
+    tp = event.get('turningPoint')
+    if not isinstance(tp, dict):
+        return []
+    found = []
+    where = f"data/events.json ({event.get('id', '?')}, turningPoint)"
+    for s in tp.get('sources') or []:
+        if not isinstance(s, str):
+            continue  # JSON Schema ger ett tydligare formfel.
+        if s not in src_ids:
+            found.append(f"{where}: källan {s} finns inte i sources.json")
+        elif s not in (event.get('sources') or []):
+            found.append(f"{where}: källan {s} saknas i händelsens sources")
     return found
 
 
@@ -287,6 +380,29 @@ def capital_point_problems(g):
     return found
 
 
+def religion_card_problems(doc, source_ids):
+    """Tro utan stat (#2615): ett kort utan snapshots ska ha status, sensitivity och facts med timeframe; alla källor i
+    faktarutorna (även tidsramens) ska finnas i sources.json. Ger en lista med fel som text, tom när allt stämmer."""
+    found = []
+    for r in doc.get('religions', []):
+        where = f"data/religions.json ({r.get('id')})"
+        f = r.get('facts') or {}
+        if not r.get('snapshots'):
+            for name in ('status', 'sensitivity'):
+                if name not in r:
+                    found.append(f'{where}: ett kort utan snapshots ska ha {name}')
+            if not f:
+                found.append(f'{where}: ett kort utan snapshots ska ha facts')
+            elif 'timeframe' not in f:
+                found.append(f'{where}: ett kort utan snapshots ska ha facts.timeframe (raden Tidsram med källa)')
+        ids = [*f.get('sources', []), *(f.get('timeframe') or {}).get('sources', []),
+               *[i for m in f.get('milestones', []) for i in m.get('sources', [])]]
+        for i in ids:
+            if i not in source_ids:
+                found.append(f'{where}: källan {i} finns inte i sources.json')
+    return found
+
+
 def load_schema(name):
     path = ROOT / 'schemas' / name
     try:
@@ -335,13 +451,16 @@ class Refs(HTMLParser):
                 self.refs.append(v)
 
 
-if (DIST / 'index.html').is_file():
-    parser = Refs()
-    parser.feed((DIST / 'index.html').read_text(encoding='utf-8'))
-    for ref in parser.refs:
-        if re.match(r'^([a-z]+:|//|#)', ref):
-            continue  # extern adress, e-post eller ankare
-        exists(ref.split('#')[0].split('?')[0], 'index.html')
+# Sidor utöver startsidan med egna ingångar: prototypen av affisch A (#2582), som har js/affisch-a.js som ingång
+PAGES = ['index.html', 'affisch-a.html']
+for page in PAGES:
+    if (DIST / page).is_file():
+        parser = Refs()
+        parser.feed((DIST / page).read_text(encoding='utf-8'))
+        for ref in parser.refs:
+            if re.match(r'^([a-z]+:|//|#)', ref):
+                continue  # extern adress, e-post eller ankare
+            exists(ref.split('#')[0].split('?')[0], page)
 
 # 5. JS-importer, och att varje modul nås från js/main.js
 IMPORT = re.compile(r'''(?:^|\s)(?:import|export)\s[^'"]*?from\s*['"](\.{1,2}/[^'"]+)['"]|import\(\s*['"](\.{1,2}/[^'"]+)['"]\s*\)''', re.M)
@@ -355,7 +474,7 @@ for p in sorted(DIST.rglob('*.js')):
             err(f'{rel(p)}: importen {m.group(1) or m.group(2)} saknas')
         else:
             graph[rel(p)].append(rel(target))
-seen, todo = set(), ['js/main.js']
+seen, todo = set(), ['js/main.js', 'js/affisch-a.js']
 while todo:
     f = todo.pop()
     if f in seen or f not in graph:
@@ -363,7 +482,7 @@ while todo:
     seen.add(f)
     todo += graph[f]
 for f in sorted(set(graph) - seen):
-    err(f'{f} importeras inte från js/main.js (onödig fil i dist/, eller saknas importen?)')
+    err(f'{f} importeras inte från js/main.js eller js/affisch-a.js (onödig fil i dist/, eller saknas importen?)')
 
 # 6. Datafiler som laddas med getJSON('…'). Valfria filer (sidan klarar sig utan dem) får saknas: data/rymd.json (#1527)
 OPTIONAL_DATA = {'data/rymd.json', 'data/moments.json'}
@@ -483,9 +602,18 @@ for e in events['events']:
     # ligger i, och markören visar bara var området finns. Då är platsen ungefärlig; att punkten ligger i en plats kontrolleras under 8f
     if e.get('scope') == 'wide' and e.get('locationPrecision') not in ('region', 'country'):
         err(f"data/events.json ({e['id']}): scope \"wide\" kräver locationPrecision region eller country (markören visar bara var området finns)")
+    # Hela jorden (#3386, beslut 2026-12-11): scope "global" är det enda sättet att sakna plats. En global händelse har ingen
+    # punkt, ingen platstext och ingen platsprecision; en vanlig händelse utan location eller place är fortfarande ett fel
+    for problem in global_event_problems(e):
+        err(f"data/events.json ({e['id']}): {problem}")
+    # Händelsens yta (#3461, beslut 2026-12-12): footprint är en sluten Polygon utan självkorsning och utan datumgränsen
+    for problem in footprint_problems(e):
+        err(f"data/events.json ({e['id']}): {problem}")
     for problem in watch_problems(e['id'], e.get('watch'), watch_channel_ids):
         err(problem)
     for problem in perspective_problems(e, src_ids):
+        err(problem)
+    for problem in turning_point_problems(e, src_ids):
         err(problem)
     for s in e.get('sources', []) + (e.get('story') or {}).get('sources', []):
         if s not in src_ids:
@@ -672,22 +800,24 @@ if space:
     validate_schema_file('data/rymd.json', space, 'rymd.schema.json')  # rymden (#1527)
 if moments:
     validate_schema_file('data/moments.json', moments, 'moments.schema.json')  # ögonblick (#2605)
-# Dagens citat (#566, #2616): data/citat.json finns inte än. Den läses ur repot (inte dist/) tills rutan byggs i #2617.
-if (ROOT / 'data/citat.json').is_file():
-    try:
-        quotes = json.loads((ROOT / 'data/citat.json').read_text(encoding='utf-8'))
-    except ValueError as e:
-        err(f'data/citat.json: går inte att läsa ({e})')
-    else:
-        validate_schema_file('data/citat.json', quotes, 'citat.schema.json')
-        for problem in citat_problems(quotes, src_ids, ev_ids):
-            err(problem)
+# Dagens citat (#566, #2616, #2617): data/citat.json publiceras och läses av kortet under Mer (js/ui/citat.js), så den måste finnas i dist/.
+quotes = load('data/citat.json')
+if quotes is not None:
+    validate_schema_file('data/citat.json', quotes, 'citat.schema.json')
+    for problem in citat_problems(quotes, src_ids, ev_ids):
+        err(problem)
 validate_schema_file('data/turer/index.json', tours_index or {}, 'tours-index.schema.json')
+# Religionerna (#391) och tro utan stat som kort (#2615, beslut 2026-12-03): schemat, och det som schemat inte kan uttrycka
+if religions:
+    validate_schema_file('data/religions.json', religions, 'religions.schema.json')
+    for problem in religion_card_problems(religions, src_ids):
+        err(problem)
 for path, tour in tours:
     validate_schema_file(path, tour, 'tour.schema.json')
 
 # 8b2. Bildlager (#54, formatet @2 i #1325): schemat och det som den lilla schemakontrollen inte kan uttrycka.
-IMAGE_ROW_KEYS = {'id', 'kind', 'aliases', 'group', 'name', 'note', 'label', 'keys', 'opacityControl', 'slices'}
+IMAGE_ROW_KEYS = {'id', 'kind', 'aliases', 'group', 'name', 'note', 'label', 'keys', 'opacityControl', 'slices', 'domains'}
+TIME_DOMAINS = ('human', 'geologic')  # samma värden som TIME_DOMAINS i js/state.js (#1513)
 IMAGE_SLICE_KEYS = {'id', 'title', 'format', 'file', 'mask', 'width', 'height', 'small', 'from', 'to', 'fixed', 'bounds',
                     'opacity', 'caveat', 'credit', 'sources', 'review', 'license'}
 IMAGE_MAX_PIXELS = 4096 * 2048  # en avkodad bild på 4096 × 2048 tar cirka 32 MB i minnet
@@ -713,6 +843,12 @@ def image_layer_problems(doc, reserved, groups):
         ground = row.get('kind') == 'grund'
         if ground and 'label' not in row:
             found.append(f'({rid}): kind "grund" kräver label (en växlande grundkarta är alltid märkt)')
+        domains = row.get('domains')
+        if domains is not None and (not isinstance(domains, list) or not domains or any(d not in TIME_DOMAINS for d in domains)):
+            found.append(f'({rid}): domains ska vara en lista med {" och/eller ".join(TIME_DOMAINS)}')
+        # En grundkarta som byter hela kartan (vektorskivor utan bounds, #1420) byter den bara i de domäner den listar
+        if ground and domains is None and any(isinstance(x, dict) and x.get('format') == 'vektor' and 'bounds' not in x for x in row.get('slices', []) if isinstance(row.get('slices'), list)):
+            found.append(f'({rid}): en grundkarta med vektorskivor ska ange domains (den byter inte kartan i människans historia, #1420)')
         if ground and row.get('opacityControl'):
             found.append(f'({rid}): opacityControl gäller bara kind "lager" (reglaget står i Lager, #2694)')
         parts = [x for x in row['slices'] if isinstance(x, dict)] if isinstance(row.get('slices'), list) else []
@@ -772,23 +908,19 @@ def image_layer_problems(doc, reserved, groups):
                 spans.append((start, end if isinstance(end, int) else float('inf'), sid, box))
         spans.sort(key=lambda s: (s[0], s[1], s[2]))
         if ground:
-            # Kartbottnar (#2702): skivor för olika platser får gälla samma tid; bara skivor vars rutor möts får inte överlappa i tid
+            # Kartbottnar (#2702, #2703, #3018): skivor för olika platser får gälla samma tid. Rutor som delvis överlappar (grannländer som
+            # Danmark och Polen) och rutor som ligger helt inom en annan (Öland inom Polen) är tillåtna: groundSliceFor väljer skivan som
+            # täcker mest av platsens ruta och vid lika täckning den vars mitt ligger närmast platsens mitt (#3342). Fel är bara identiska rutor och skivor utan ruta (hela
+            # jorden), eftersom där finns inget som skiljer skivorna åt (DasKrokodil 2026-12-08, beslut 2026-12-11)
             for i, (s1, e1, a, box_a) in enumerate(spans):
                 for s2, e2, b, box_b in spans[i + 1:]:
-                    if s2 <= e1 and s1 <= e2 and boxes_meet(box_a, box_b):
+                    if s2 <= e1 and s1 <= e2 and (box_a is None or box_b is None or box_a == box_b):
                         found.append(f'({rid}): skivorna {a} och {b} överlappar i tid och på kartan')
         else:
             for (_, end, a, _), (start, _, b, _) in zip(spans, spans[1:]):
                 if start <= end:
                     found.append(f'({rid}): skivorna {a} och {b} överlappar i tid')
     return found
-
-
-def boxes_meet(a, b):
-    """Möts två rutor [väst, syd, öst, nord]? En skiva utan ruta täcker hela jorden."""
-    if a is None or b is None:
-        return True
-    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
 if image_layers is not None:
@@ -844,14 +976,20 @@ if quiz_path.is_file():
             if qid in seen:
                 err(f'data/quiz.json ({qid}): id finns två gånger')
             seen.add(qid)
-            want = {'first': 2, 'closer': 3}.get(q.get('kind'))
+            want = {'first': (2,), 'closer': (3,), 'order': (3, 4)}.get(q.get('kind'))
             if want is None:
                 err(f'data/quiz.json ({qid}): okänd sort {q.get("kind")}')
-            elif len(q.get('events', [])) != want:
-                err(f'data/quiz.json ({qid}): sorten {q.get("kind")} ska ha {want} händelser')
+            elif len(q.get('events', [])) not in want:
+                err(f'data/quiz.json ({qid}): sorten {q.get("kind")} ska ha {" eller ".join(map(str, want))} händelser')
+            elif len(set(q.get('events', []))) != len(q.get('events', [])):
+                err(f'data/quiz.json ({qid}): samma händelse två gånger')
             for i in q.get('events', []):
                 if i not in ev_ids:
                     err(f'data/quiz.json ({qid}): händelsen {i} finns inte i events.json')
+            if 'minGap' in q:
+                mg = q['minGap']
+                if q.get('kind') not in ('first', 'order') or not isinstance(mg, int) or isinstance(mg, bool) or not 2 <= mg <= 49:
+                    err(f'data/quiz.json ({qid}): minGap ska vara ett heltal 2–49 och bara finnas på sorterna first och order')
 
 # 8d. Perioder och epoker (#845, #476): filen läses inte av appen än; här kontrolleras den ur repot.
 per_path = ROOT / 'data' / 'perioder.json'
@@ -883,6 +1021,33 @@ if per_path.is_file():
                 for src in p.get('sources', []):
                     if src not in src_ids:
                         err(f'data/perioder.json ({did}/{pid}): källan {src} finns inte i sources.json')
+
+# 8d2. Den geologiska tidsskalan (#1514): filen läses inte av appen än och publiceras inte; den kontrolleras ur repot.
+# Strukturen (unika id, rätt förälder och nivå, äldst före yngst, enheter som följer på varandra utan glapp) kontrolleras av
+# tools/geologi_ics.py, samma kod som bygger filen.
+geo_path = ROOT / 'data' / 'geologi.json'
+if geo_path.is_file():
+    try:
+        geo = json.loads(geo_path.read_text(encoding='utf-8'))
+    except ValueError as e:
+        geo = None
+        err(f'data/geologi.json: går inte att läsa ({e})')
+    if geo is not None:
+        validate_schema_file('data/geologi.json', geo, 'geologi.schema.json')
+        for src in geo.get('table', {}).get('sources', []):
+            if src not in src_ids:
+                err(f'data/geologi.json: källan {src} finns inte i sources.json')
+        for u in geo.get('units', []):
+            for src in u.get('sources', []):
+                if src not in src_ids:
+                    err(f'data/geologi.json ({u.get("id", "?")}): källan {src} finns inte i sources.json')
+        if not any(m.startswith('data/geologi.json') and 'schemafel' in m for m in errors):
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('geologi_ics', ROOT / 'tools' / 'geologi_ics.py')
+            geologi_ics = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(geologi_ics)
+            for problem in geologi_ics.kontrollera_skala(geo):
+                err(f'data/geologi.json: {problem}')
 
 # 8e. Teman (#398): filen publiceras (scripts/build-site.sh) och Fokus läser den. Ett tema är ett urval av befintliga
 # händelser; regler och format står i docs/datamodell.md (teman.json). Varningar stoppar inte bygget.
@@ -948,6 +1113,7 @@ def region_of(lat, lon):
     if 52 <= lon < 64 and -22 < lat < -3: return 'Afrika'  # Maskarenerna och Seychellerna (#1334)
     if 36.6 <= lat <= 40.45 and lon < 28.9 and lon > coast_lon(lat): return 'Asien'  # västra Anatolien (#1334)
     if north_anatolia(lat, lon): return 'Asien'  # Svartahavskusten (#2017)
+    if 34.5 <= lat <= 35.75 and 32.2 <= lon <= 34.7: return 'Europa'  # Cypern, hela ön (beslut 2026-12-07, #1832)
     if lat >= 35 and (lon < 28.9 or (lat >= 41 and lon < 60 and north_of_caucasus(lat, lon))): return 'Europa'
     return 'Asien'
 
@@ -990,7 +1156,8 @@ if themes_doc is not None:
                 shown.append(e)
         if len(shown) < 5:
             err(f'{where}: minst 5 av händelserna ska synas (källkontrollerade), men det är {len(shown)}')
-        regions = {region_of(e['location']['coordinates'][1], e['location']['coordinates'][0]) for e in shown}
+        # En global händelse (#3386) har ingen världsdel och räknas inte här
+        regions = {region_of(e['location']['coordinates'][1], e['location']['coordinates'][0]) for e in shown if 'location' in e}
         if len(regions) < 3:
             print(f"validate-site: VARNING: {where}: bara {len(regions)} världsdel(ar) bland de synliga händelserna (minst 3 önskas)", file=sys.stderr)
         before = [e['id'] for e in shown if e.get('start', 0) < EARLIEST_YEAR]
@@ -1041,19 +1208,43 @@ if places_doc is not None:
             err(f"{where}: landet {pl['partOf']} har själv partOf; listan har bara nivåerna land och landskap")
         elif pl.get('review') in VISIBLE and parent.get('review') not in VISIBLE:
             err(f"{where}: landet {pl['partOf']} är ett utkast men platsen visas")
-    ev_all = [e for e in events['events'] if e.get('review') in VISIBLE and e['location']['type'] == 'Point']
+    # Dagens huvudstad (#3182): bara på länder och självstyrande områden, källorna finns, läget är [longitud, latitud] och namnet finns på svenska
+    for pl in places_doc.get('places', []):
+        where = f"data/platser.json ({pl.get('id')})"
+        caps = pl.get('capitals') or []
+        if caps and pl.get('type') == 'landskap':
+            err(f'{where}: ett landskap har ingen huvudstad (capitals, #3182)')
+        for c in caps:
+            at = c.get('at')
+            if not (isinstance(at, list) and len(at) == 2 and -180 <= at[0] <= 180 and -90 <= at[1] <= 90):
+                err(f"{where}: huvudstaden {c.get('name', {}).get('sv')} har inget giltigt läge [longitud, latitud] i at")
+            for src in c.get('sources', []):
+                if src not in src_ids:
+                    err(f"{where}: huvudstadens källa {src} finns inte i sources.json")
+            if c.get('review') == 'two-sources' and len(set(c.get('sources', []))) < 2:
+                err(f"{where}: huvudstaden {c.get('name', {}).get('sv')} är two-sources men har färre än två källor")
+    ev_all = [e for e in events['events'] if e.get('review') in VISIBLE and (e.get('location') or {}).get('type') == 'Point']  # inte globala (#3386)
     seen_places = set()
     scoped_in = set()  # händelser med scope "place" som ligger i någon plats (#1674)
 
     def unwrapped(ring):
-        """Som unwrapped i js/place-geo.js (#1268): ringen med varje punkt på den längdgrad som är närmast den förra, och dess spann."""
+        """Som unwrapped i js/place-geo.js (#1268): ringen med varje punkt på den längdgrad som är närmast den förra, och dess spann.
+        Resultatet sparas per ring: samma ring slås upp för varje synlig händelse och varje plats, och att gå igenom den varje gång
+        gjorde valideringen till minuter (#3524)."""
+        cached = unwrapped_cache.get(id(ring))
+        if cached is not None and cached[0] is ring:  # ringen hålls kvar i cachen, så id() kan inte återanvändas av en annan ring
+            return cached[1]
         pts, prev = [], None
         for x, y in ring:
             if prev is not None:
                 x = x - 360 * round((x - prev) / 360)
             prev = x
             pts.append((x, y))
-        return pts, min(p[0] for p in pts), max(p[0] for p in pts)
+        result = (pts, min(p[0] for p in pts), max(p[0] for p in pts))
+        unwrapped_cache[id(ring)] = (ring, result)
+        return result
+
+    unwrapped_cache = {}  # id(ring) -> (ring, resultat); ringarna ligger kvar i places_doc under hela körningen (#3524)
 
     def in_ring(ring, lon, lat):
         """Som inRing i js/place-geo.js: jämn-udda-regeln med punkten som lon och lon ± 360."""
@@ -1073,11 +1264,13 @@ if places_doc is not None:
                 return True
         return False
 
-    def edge_km(polys, lon, lat):
+    def edge_km(polys, lon, lat, limit=float('inf')):
         """Som edgeKm i js/place-geo.js: kortaste avståndet till gränsen i km, med uppvikta ringar, punkten som lon och
-        lon ± 360, och utan segment där båda ändpunkterna ligger på ±180 (sömmen vid datumlinjen, #1268)."""
+        lon ± 360, och utan segment där båda ändpunkterna ligger på ±180 (sömmen vid datumlinjen, #1268).
+        Med limit räknas bara det som kan vara högst limit: avståndet är exakt när det är högst limit, annars inf. Det räcker för
+        in_place (kustmarginalen) och hoppar över ringar som ligger längre bort, vilket gör valideringen snabb (#3524)."""
         k = math.cos(math.radians(lat))
-        best = float('inf')
+        best = math.nextafter(limit, math.inf)
         for poly in polys:
             for ring in poly:
                 pts, lo, hi = unwrapped(ring)
@@ -1094,7 +1287,7 @@ if places_doc is not None:
                         ln = dx * dx + dy * dy
                         u = max(0, min(1, -(ax * dx + ay * dy) / ln)) if ln else 0
                         best = min(best, math.hypot(ax + u * dx, ay + u * dy) * 111.2)
-        return best
+        return best if best <= limit else float('inf')
 
     COAST_MARGIN_KM = 20  # som COAST_MARGIN_KM i js/place-geo.js (tests/platser-granser-test.py jämför de två)
     INCLUDE_MAX_KM = 5  # som INCLUDE_MAX_KM i js/place-geo.js (#2333; tests/platser-granser-test.py jämför de två)
@@ -1103,11 +1296,23 @@ if places_doc is not None:
         """Som inGeometry i js/place-geo.js: punkten ligger i en polygon och inte i något av dess hål."""
         return any(in_ring(poly[0], lon, lat) and not any(in_ring(h, lon, lat) for h in poly[1:]) for poly in plys)
 
+    lat_span_cache = {}  # id(polys) -> (polys, lägsta, högsta breddgrad)
+
+    def near_lat(polys, lat):
+        """Falskt när punkten ligger mer än kustmarginalen norr eller söder om hela platsen. Då är edge_km större än marginalen, eftersom
+        avståndet till en punkt på gränsen är minst breddgradsskillnaden gånger 111,2 km, så den dyra segmentloopen kan hoppas över (#3524)."""
+        cached = lat_span_cache.get(id(polys))
+        if cached is None or cached[0] is not polys:
+            ys = [y for poly in polys for ring in poly for _, y in ring]
+            cached = lat_span_cache[id(polys)] = (polys, min(ys, default=0), max(ys, default=0))
+        margin = COAST_MARGIN_KM / 111.2 + 1e-9
+        return cached[1] - margin <= lat <= cached[2] + margin
+
     def in_place(polys, nb_polys, lon, lat, sib_polys=()):
         """Som inPlace i js/place-geo.js (#1449): inom gränsen, eller inom kustmarginalen och inte inne i ett annat lands polygon
         (grannländerna, nb_polys). En punkt på land räknas till landet den ligger i; marginalen är för det som hamnat i havet."""
-        return inside_polys(polys, lon, lat) or (edge_km(polys, lon, lat) <= COAST_MARGIN_KM and not inside_polys(nb_polys, lon, lat)
-                                                 and not inside_polys(sib_polys, lon, lat))
+        return inside_polys(polys, lon, lat) or (near_lat(polys, lat) and edge_km(polys, lon, lat, COAST_MARGIN_KM) <= COAST_MARGIN_KM
+                                                 and not inside_polys(nb_polys, lon, lat) and not inside_polys(sib_polys, lon, lat))
 
     for pl in places_doc.get('places', []):
         pid = pl.get('id', '?')
@@ -1128,6 +1333,25 @@ if places_doc is not None:
             missing = [lang for lang in ('sv', 'en', 'de', 'es', 'fr') if not (em.get('caption') or {}).get(lang)]
             if missing:
                 err(f"{where}: bildtexten till emblemet {em.get('file', '')} saknar {', '.join(missing)}")
+        # Landets historia i korthet (#2557, beslut 2026-12-07): bara på länder, alla fem språk (sv högst 300 tecken, övriga högst 380),
+        # minst en källa som finns i sources.json, och högst source-checked (ingen människa har granskat texten, two-sources kräver andra källan)
+        if 'history' in pl:
+            h_ = pl['history']
+            if pl.get('type') != 'country':
+                err(f'{where}: history (landets historia i korthet) får bara finnas på ett land')
+            for lang, cap in (('sv', 300), ('en', 380), ('de', 380), ('es', 380), ('fr', 380)):
+                txt = h_.get(lang)
+                if not txt:
+                    err(f'{where}: history saknar {lang}')
+                elif len(txt) > cap:
+                    err(f'{where}: history.{lang} är {len(txt)} tecken (högst {cap})')
+            if not h_.get('sources'):
+                err(f'{where}: history saknar källa')
+            for s_ in h_.get('sources', []):
+                if s_ not in src_ids:
+                    err(f'{where}: historikens källa {s_} finns inte i sources.json')
+            if h_.get('review') not in ('draft', 'source-checked'):
+                err(f"{where}: history.review är {h_.get('review')!r}; högst source-checked (beslut 2026-12-07)")
         geom = pl.get('boundary', {}).get('geometry', {})
         polys = [geom['coordinates']] if geom.get('type') == 'Polygon' else geom.get('coordinates', [])
         # Grannländerna (#1449): andra länders polygoner nära gränsen, skrivna av tools/platser_gransar.py. Kustmarginalen gäller inte för
@@ -1188,8 +1412,9 @@ if places_doc is not None:
                       or (e['id'] not in claimed and in_place(polys, nb_polys, *e['location']['coordinates'][:2], sib_polys))]
         # Som placeEvents i js/place-geo.js: scope "wide" (#1806) gäller ett större område och är inte platsens händelse
         inside = [e for e in inside_all if e.get('scope') != 'wide']
-        # Kravet: fem för länder, tre för landskap (beslut 2026-11-16, punkt 5)
-        need = 3 if pl.get('type') == 'landskap' else 5
+        # Kravet: inget för länder (beslut 2026-12-11, alla-lander-far-kort: alla länder har kort, också utan händelser; tidigare fem, sedan tre),
+        # tre för landskap (beslut 2026-11-16, punkt 5), fem för övriga platser (regioner)
+        need = 0 if pl.get('type') == 'country' else 3 if pl.get('type') == 'landskap' else 5
         if len(inside) < need:
             err(f'{where}: minst {need} synliga händelser ska ligga inom gränsen, men det är {len(inside)}')
         # Rikena i landskortet (#1448): bara id och år, och åren hämtas ur rikets egna data. from är början och to slutet på
@@ -1229,9 +1454,22 @@ if places_doc is not None:
         for e in inside_all if pl.get('review') in VISIBLE else []:  # som loadPlaces i js/model.js: bara platser som får visas
             if e.get('scope') in ('place', 'wide'):
                 scoped_in.add(e['id'])
+        if pl.get('thin') is not None and pl.get('type') != 'country':
+            err(f'{where}: thin (känt tunt land, #3424) får bara stå på en plats av typen country')
         if pl.get('type') == 'country':
-            for why in country_warnings(inside):
-                print(f'validate-site: VARNING: {where}: hållbarhetsriktlinjen (#1269): {why}', file=sys.stderr)
+            # Märkningen thin (#3424, beslut 2026-12-11) gör inte varningen tystare, bara etiketten: "känd tunn" för ett märkt land,
+            # "omärkt" för ett land som ingen har märkt, och en egen varning när ett märkt land håller riktlinjen (ta bort thin).
+            # tests/hallbarhet-test.py gör de två senare röda.
+            whys = country_warnings(inside)
+            label = 'känd tunn' if pl.get('thin') is not None else 'omärkt'
+            for why in whys:
+                print(f'validate-site: VARNING ({label}): {where}: hållbarhetsriktlinjen (#1269): {why}', file=sys.stderr)
+            if whys and pl.get('thin') is None:
+                print(f'validate-site: VARNING (omärkt): {where}: hållbarhetsriktlinjen (#1269): landet är tunt men saknar thin '
+                      f'i data/platser.json; märk det (#3424) eller fyll på med händelser', file=sys.stderr)
+            if not whys and pl.get('thin') is not None:
+                print(f'validate-site: VARNING (föråldrad märkning): {where}: hållbarhetsriktlinjen (#1269): landet håller riktlinjen '
+                      f'men är märkt thin; ta bort thin ur data/platser.json (#3424)', file=sys.stderr)
 
     # Ett scope ("place", #1674, eller "wide", #1806) som inte ligger i någon plats säger ingenting och är troligen ett fel
     for e in ev_all:

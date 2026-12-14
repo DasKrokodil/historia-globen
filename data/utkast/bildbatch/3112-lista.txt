@@ -1,0 +1,19 @@
+# Indata till python3 tools/bild_hamta.py --lista (#2183). En rad per händelse: referens, tabb, händelse-id.
+# Ta bort # på de rader som är godkända i granskningslistan; byt fil om en annan kandidat valdes.
+# File:USS Lake Champlain (CVS-39) at sea in 1960.jpg	champlainhavet
+File:Danger Cave UT - NHL.jpg	okenkulturen-i-danger-cave
+File:Cueva del Guitarrero.jpg	fiberarbeten-i-guitarrerogrottan
+# File:AMANTES DE SUMPA (cropped).jpg	las-vegas-kulturen
+# File:Man seated on caboose of the North Bank Railroad train at the Kennewick train station, September 1908 (WASTATE 1468).jpeg	mannen-fran-kennewick
+File:LAnseAmourNHSC.jpg	gravhogen-vid-lanse-amour
+# File:General guide to the exhibition halls of the American Museum of Natural History (1945) (14800389013).jpg	keramiken-i-san-jacinto
+# File:Figurilla de Valdivia.jpg	valdiviakulturen
+File:El Tajin, Pyramid of the Niches (20064136414).jpg	bollplanerna-i-el-tajin
+File:ES Joya Ceren 05 2012 Estructura 9 Area 2 Tamazcal wide angle 1479.JPG	joya-de-ceren-begravs
+File:Sunset Crater10.jpg	sunset-crater-bildas
+# File:Basílica Catedral Metropolitana de Lima (cropped).jpg	lima-grundas-1535
+# File:(CCC No. 35, 1927) - Artistico Trabajo Nacional. Objetos de Plata Tallada. (4).png	vicekungadomet-peru-1542
+File:General History of the Things of New Spain by Fray Bernardino de Sahagún- The Florentine Codex WDL10096.jpg	florentinerkodexen-blir-klar-1569	passa-in
+# File:Loren Mozley Pueblo Revolt 1680 installed 1936 ABQ NM.jpg	pueblorevolten-1680
+File:Port Royal earthquake 1692 by Jan Luyken and Pieter van der Aa.jpg	jordbavningen-i-port-royal-1692
+# File:Catedral de Lima 1746.jpg	jordbavningen-i-lima-och-callao-1746

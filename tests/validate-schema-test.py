@@ -15,11 +15,13 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-event.json'
 EVIDENCE_FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-evidence.json'
+GLOBAL_FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-global.json'
+FOOTPRINT_FIXTURE = ROOT / 'tests' / 'fixtures' / 'schema-invalid-footprint.json'
 
 if not DIST.is_dir():
     subprocess.run(['bash', 'scripts/build-site.sh'], cwd=ROOT, check=True)
 
-def rejects(fixture, expected):
+def rejects(fixture, *expected):
     with tempfile.TemporaryDirectory() as tmp:
         broken = Path(tmp) / 'dist'
         shutil.copytree(DIST, broken)
@@ -32,11 +34,21 @@ def rejects(fixture, expected):
         )
     if result.returncode == 0:
         raise SystemExit(f'Förväntade att {fixture.name} underkänns.')
-    if expected not in result.stderr:
-        raise SystemExit(f'{fixture.name} underkändes av fel skäl:\n{result.stderr}')
+    for one in expected:
+        if one not in result.stderr:
+            raise SystemExit(f'{fixture.name} underkändes av fel skäl (saknar {one!r}):\n{result.stderr}')
 
 rejects(FIXTURE, "obligatoriska fältet 'title' saknas")
 rejects(EVIDENCE_FIXTURE, "evidence.date använder källan cliopatria, som saknas i händelsens sources")
+# Hela jorden (#3386): bara scope "global" får sakna plats, och en global händelse har ingen punkt
+rejects(GLOBAL_FIXTURE, "medvetet-utan-plats): location saknas (bara en global händelse",
+        "medvetet-global-med-plats): scope \"global\" får inte ha location",
+        "schemafel: $.events[0]: obligatoriska fältet 'location' saknas", "schemafel: $.events[1]: får inte matcha")
+# Händelsens yta (#3461): footprint är en sluten Polygon utan självkorsning och utan datumgränsen, och aldrig på en global händelse
+rejects(FOOTPRINT_FIXTURE, "medvetet-oppen-ring): footprint: ringen är inte sluten",
+        "medvetet-multipolygon): footprint: bara type \"Polygon\" stöds", "$.events[1].footprint.type: 'MultiPolygon' finns inte i enum",
+        "medvetet-sjalvkorsning): footprint: ringen korsar sig själv", "medvetet-datumgransen): footprint: sträckan före position 1 korsar datumgränsen",
+        "medvetet-global-med-yta): footprint får inte stå på en global händelse")
 
 # Resetecken (#2598): mode är frivilligt och första versionen tillåter bara källbelagt skepp.
 with tempfile.TemporaryDirectory() as tmp:
@@ -90,7 +102,7 @@ def image_layer_cases():
         # Kartbottnar för platsens karta (#2702): regionala skivor med bounds; två platser får dela tid, men inte samma ruta
         ('bounds med fem tal', lambda d: part(d, 1, 1).update(bounds=[12, 55, 14, 56, 0]), 'ska ha högst 4 poster'),
         ('grund-raster utan bounds', lambda d: part(d, 1, 1).pop('bounds'), 'kräver bounds'),
-        ('grund-skivor som möts i tid och på kartan', lambda d: part(d, 1, 2).update(bounds=[14, 55.5, 17, 57]), 'överlappar i tid och på kartan'),
+        ('identiska grund-rutor i tid', lambda d: part(d, 1, 2).update(bounds=part(d, 1, 1)['bounds']), 'överlappar i tid och på kartan'),
         # Historisk karta (#2694): fast tidsskiva, mindre bild för smal skärm och reglage för genomskinlighet
         ('fast skiva bland flera', lambda d: part(d).update(fixed=True), 'ska vara radens enda skiva'),
         ('fast skiva med to', lambda d: row(d).update(slices=[part(d)]) or part(d).update(fixed=True), 'har bara kartans år i from, inte to'),
@@ -99,6 +111,10 @@ def image_layer_cases():
         ('small utan fil', lambda d: part(d)['small'].update(file='images/lager/finns-inte.webp'), 'finns-inte.webp saknas i dist/'),
         ('small utan storlek', lambda d: part(d)['small'].pop('width'), "obligatoriska fältet 'width' saknas"),
         ('credit utan franska', lambda d: part(d)['credit'].pop('fr'), "obligatoriska fältet 'fr' saknas"),
+        # En grundkarta som byter hela kartan (#1420): vektorskivor utan bounds kräver domains, och domains ska vara kända värden
+        ('grundkarta utan domains', lambda d: row(d, 1).pop('domains'), 'en grundkarta med vektorskivor ska ange domains'),
+        ('domains med okänd domän', lambda d: row(d, 1).update(domains=['mars']), "'mars' finns inte i enum"),
+        ('tom domains', lambda d: row(d, 1).update(domains=[]), 'ska ha minst 1 post'),
         ('reglage på en kartbotten', lambda d: row(d, 1).update(opacityControl=True), 'opacityControl gäller bara kind "lager"'),
     ]
 
@@ -117,6 +133,12 @@ with tempfile.TemporaryDirectory() as tmp:
     result = run(good)
     if result.returncode != 0:
         raise SystemExit(f'{IMAGE_FIXTURE.name} ska godkännas:\n{result.stderr}')
+    # Delvis överlapp i tid och på kartan är tillåtet för en kartbotten (#3018, beslut 2026-12-11): grannländer som Danmark och Polen
+    doc = copy.deepcopy(good)
+    doc['layers'][1]['slices'][2]['bounds'] = [14, 55.5, 17, 57]
+    result = run(doc)
+    if result.returncode != 0:
+        raise SystemExit(f'Bildlager, grund-skivor med delvis överlapp ska godkännas:\n{result.stderr}')
     cases = image_layer_cases()
     for name, change, expected in cases:
         doc = copy.deepcopy(good)
@@ -230,6 +252,27 @@ for name, problems, expected in perspective_cases:
     if not any(expected in problem for problem in problems):
         raise SystemExit(f'Perspektiv, {name}: underkändes inte av rätt skäl: {problems}')
 
+# Vändpunkt (#2612): ett påhittat testexempel (ingen riktig data) godkänns, och fel underkänns av rätt skäl.
+turning_point_problems = helpers['turning_point_problems']
+turn = copy.deepcopy(event_doc['events'][0])
+turn['turningPoint'] = {'text': {'sv': 'Exempeltext.'}, 'sources': [turn['sources'][0]]}
+if schema_errors({'schema': event_doc['schema'], 'events': [turn]}, event_schema) or turning_point_problems(turn, src_ids):
+    raise SystemExit('En giltig vändpunkt ska godkännas av schemat och valideringen.')
+other_source = next(s for s in sorted(src_ids) if s not in turn['sources'])
+turn_unknown = copy.deepcopy(turn); turn_unknown['turningPoint']['sources'] = ['finns-inte']
+turn_outside = copy.deepcopy(turn); turn_outside['turningPoint']['sources'] = [other_source]
+turn_no_text = copy.deepcopy(turn); del turn_no_text['turningPoint']['text']
+turn_empty = copy.deepcopy(turn); turn_empty['turningPoint']['sources'] = []
+turning_cases = [
+    ('okänd källa', turning_point_problems(turn_unknown, src_ids), 'källan finns-inte finns inte i sources.json'),
+    ('källan utanför händelsen', turning_point_problems(turn_outside, src_ids), f'källan {other_source} saknas i händelsens sources'),
+    ('saknad text', schema_errors({'schema': event_doc['schema'], 'events': [turn_no_text]}, event_schema), "obligatoriska fältet 'text' saknas"),
+    ('ingen källa', schema_errors({'schema': event_doc['schema'], 'events': [turn_empty]}, event_schema), 'sources'),
+]
+for name, problems, expected in turning_cases:
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Vändpunkt, {name}: underkändes inte av rätt skäl: {problems}')
+
 # Dagens citat (#2616): ett påhittat testexempel (inga riktiga citat) godkänns, och fel underkänns av rätt skäl.
 citat_problems = helpers['citat_problems']
 citat_schema = json.loads((ROOT / 'schemas' / 'citat.schema.json').read_text(encoding='utf-8'))
@@ -338,9 +381,57 @@ with tempfile.TemporaryDirectory() as tmp:
         if expected is not None and (result.returncode == 0 or expected not in result.stderr):
             raise SystemExit(f'Stat utan känd gräns, {name}: underkändes inte av rätt skäl:\n{result.stderr}')
 
+
+# Tro utan stat som kort (#2615, beslut 2026-12-03): ett provkort (inte riktig data) godkänns, och kort som saknar status,
+# sensitivity, tidsram eller har okända värden eller källor underkänns
+religion_schema = json.loads((ROOT / 'schemas' / 'religions.schema.json').read_text(encoding='utf-8'))
+religion_card_problems = helpers['religion_card_problems']
+CARD_SOURCES = {'provkalla'}
+
+
+def test_card(**change):
+    r = {'id': 'provkort', 'name': {'sv': 'Provkort'}, 'color': '#123456', 'status': 'living', 'sensitivity': 'open',
+         'facts': {'summary': {'sv': 'Provtext.'}, 'timeframe': {'text': {'sv': 'Provtid.'}, 'sources': ['provkalla']},
+                   'sources': ['provkalla'], 'review': 'draft'}}
+    for key, value in change.items():
+        target = r['facts'] if key.startswith('f_') else r
+        name = key.removeprefix('f_')
+        if value is None:
+            target.pop(name)
+        else:
+            target[name] = value
+    return r
+
+
+def card_errors(r):
+    doc = {'schema': 'historia-globen/religions@3', 'notes': '', 'religions': [r], 'polities': []}
+    return schema_errors(doc, religion_schema) + religion_card_problems(doc, CARD_SOURCES)
+
+
+if card_errors(test_card()):
+    raise SystemExit(f'Tro utan stat: provkortet ska godkännas: {card_errors(test_card())}')
+card_cases = [
+    ('utan status', test_card(status=None), 'ska ha status'),
+    ('utan sensitivity', test_card(sensitivity=None), 'ska ha sensitivity'),
+    ('okänd status', test_card(status='lost'), "'lost' finns inte i enum"),
+    ('okänd sensitivity', test_card(sensitivity='secret'), "'secret' finns inte i enum"),
+    ('utan tidsram', test_card(f_timeframe=None), 'ska ha facts.timeframe'),
+    ('tidsram utan källa', test_card(f_timeframe={'text': {'sv': 'Provtid.'}, 'sources': []}), 'ska ha minst 1 post'),
+    ('okänd källa i tidsramen', test_card(f_timeframe={'text': {'sv': 'Provtid.'}, 'sources': ['saknas']}), 'källan saknas finns inte'),
+    ('utan faktaruta', test_card(facts=None), 'ska ha facts'),
+]
+for name, r, expected in card_cases:
+    problems = card_errors(r)
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Tro utan stat, {name}: underkändes inte av rätt skäl: {problems}')
+# En post med områden behöver inga kortfält
+if card_errors({**test_card(status=None, sensitivity=None, f_timeframe=None), 'snapshots': [{'start': 1, 'end': 2}]}):
+    raise SystemExit('Tro utan stat: en religion med områden ska inte kräva kortfälten')
+
 print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns; ruttens mode ship godkänns och okänt värde underkänns; '
       f'bildlagrets exempel godkänns och {len(cases)} avsiktliga fel underkänns; '
       f'{len(ortnamn_cases())} fel i ortnamnen underkänns; giltiga filmtips godkänns och '
       f'{len(watch_cases) + len(watch_validation_cases)} filmtipsfel underkänns; ett perspektiv godkänns och '
       f'{len(perspective_cases)} perspektivfel underkänns; ett citat godkänns och {len(citat_cases)} citatfel underkänns; '
-      f'en stat utan känd gräns godkänns och {len(capital_point_cases) + 1} fel underkänns)')
+      f'en stat utan känd gräns godkänns och {len(capital_point_cases) + 1} fel underkänns; ett provkort för tro utan stat godkänns och '
+      f'{len(card_cases)} kortfel underkänns)')

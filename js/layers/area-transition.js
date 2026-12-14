@@ -71,3 +71,35 @@ export class AreaTransition {
     return [...out, ...active.map(a => ({ ...a, alpha: this.alphaOf(key(a), now) }))];
   }
 }
+
+/**
+ * Områdenas minne per vy (#3484, jämförelsen av två tider): förra året, förra listan med områden och övergången hör till en vy,
+ * 'main' (vanliga vyn) eller 'compare' (den andra tiden). Delades de skulle den andra tidens lista räknas som "förra" för huvudtiden,
+ * och år 1110 mot 1111 gav 23 områden som tonade ut och in. Utan jämförelse finns bara 'main', och allt är som förut. Den andra
+ * tiden har ingen mjuk övergång (den flyttas inte med uppspelningen).
+ */
+export class AreaViews {
+  constructor(mainTransition = new AreaTransition()) {
+    this.slots = new Map([['main', { lastYear: 0, active: [], transition: mainTransition }]]);
+  }
+
+  slot(view = 'main') {
+    if (!this.slots.has(view)) this.slots.set(view, { lastYear: 0, active: [], transition: new AreaTransition() });
+    return this.slots.get(view);
+  }
+
+  /**
+   * Uppdaterar lagret (layer.update({ year, smooth, prev })) för vyn med vyns eget minne och sätter layer.transition till vyns
+   * övergång, som lagret ritar med. Anropa vyerna i ordning, den andra tiden först och huvudtiden sist: efteråt gäller layer.active,
+   * layer.transition och layer.animating huvudtiden.
+   */
+  update(layer, view, { year, playing = false }) {
+    const slot = this.slot(view ?? 'main');
+    layer.transition = slot.transition;
+    // Övergången (#78) är mjuk när tiden spelas upp eller flyttas lite, annars visas nya läget direkt
+    const smooth = (view ?? 'main') === 'main' && (playing || Math.abs(year - slot.lastYear) <= MAX_JUMP_YEARS);
+    const out = layer.update({ year, smooth, prev: slot.active });
+    slot.lastYear = year; slot.active = layer.active;
+    return out;
+  }
+}

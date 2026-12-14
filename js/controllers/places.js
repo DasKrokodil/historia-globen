@@ -11,9 +11,10 @@
 // händelsemarkör, en väg eller en religion hanteras som förut (main.js) och kommer aldrig hit.
 import { loadPlaces, isVisibleReview, t } from '../model.js';
 import { placeAt, placeEvents, placeBounds } from '../place-geo.js';
-import { showPlaceCard, visibleEvents, ensurePlaceFacts } from '../focus/place.js';
+import { showPlaceCard, visibleEvents, ensurePlaceFacts, isBareCountry } from '../focus/place.js';
 import { ui } from '../i18n.js';
 import { say } from '../ui/status.js';
+import { createPlacesHere } from '../ui/places-here.js';
 
 /** Hur länge ett tryck med finger väntar på ett eventuellt dubbeltryck (som zoomar, #233) innan det öppnar platsen. */
 const TOUCH_WAIT_MS = 380;
@@ -35,14 +36,15 @@ export function createPlaces(app) {
   const followed = () => (state.focus?.type === 'place' && state.focus.place?.boundary?.geometry ? state.focus.place : null);
   const inFollowed = ll => { const p = followed(); return !!(p && ll && placeAt([p], ll.lon, ll.lat)); };
 
-  /** Laddar platserna en gång. Bara de som har minst en synlig händelse har ett kort (som i Sök och följ). */
+  /** Laddar platserna en gång. De som har minst en synlig händelse har ett kort (som i Sök och följ), och ett land har kort också utan händelser. */
   function ensure() {
     const next = loadPlaces();
     if (next !== request) {
       request = next;
       loading = request.then(list => {
-        cards = list.filter(p => placeEvents(p, data.events).some(e => isVisibleReview(e.review)));
+        cards = list.filter(p => placeEvents(p, data.events).some(e => isVisibleReview(e.review)) || isBareCountry(p, []));
         layer.cards = cards;
+        app.compare?.invalidate(); // jämförelsens andra bild ritas om när platsernas gränser har laddats (#3485)
         if (state.labels?.placeHints && cards.length) app.refresh();
         return cards;
       });
@@ -103,7 +105,7 @@ export function createPlaces(app) {
   };
 
   /** Varför Enter inte öppnar någon plats just nu (#1454): det läge som hindrar, det strängaste först. Fokus är det som är kvar. */
-  const busyMode = () => ['lektion', 'tur', 'intervall'].find(m => state.modes.some(x => x.mode === m)) ?? 'fokus';
+  const busyMode = () => ['lektion', 'tur', 'intervall', 'jamfor'].find(m => state.modes.some(x => x.mode === m)) ?? 'fokus';
 
   /**
    * Enter (#1161, #1454). Följer man en plats öppnar Enter kortet igen, som knappen Fakta i fokusraden. Följer man något annat, eller
@@ -207,5 +209,8 @@ export function createPlaces(app) {
     }
   }
 
-  return { allowed, ensure, tap, canTapAt, showInFlat, openStep, closeStep, markStep, lineStep, cards: () => cards };
+  const api = { allowed, ensure, tap, canTapAt, showInFlat, openStep, closeStep, markStep, lineStep, follow, centre, cards: () => cards };
+  // Raden "Länder och landskap här" (#1954): upptäckten på kartan, med knappar som följer platsen direkt
+  if (typeof document !== 'undefined') createPlacesHere({ ...app, places: api }); // provet kör controllern utan webbläsare
+  return api;
 }

@@ -10,10 +10,15 @@ const RADIUS = 30; // px på skärmen
  */
 export function cluster(items, radius = RADIUS) {
   const singles = [], groups = [];
-  const cell = radius, grid = new Map();
+  const cell = radius, grid = new Map(), atPoint = new Map();
   const keyOf = (x, y) => `${Math.floor(x / cell)},${Math.floor(y / cell)}`;
+  // Händelser på samma skärmpunkt hamnar alltid i samma klunga (#3551). Annars kan den girigt först hittade klungan skilja sig mellan två händelser på
+  // samma plats (en klunga som skapats emellan ligger närmare i rutnätet), och Paris-händelserna får två klungknappar ovanpå varandra.
+  const pointKey = p => `${Math.round(p.x * 16)},${Math.round(p.y * 16)}`;
   for (const it of items) {
     if (it.keep) { singles.push(it); continue; }
+    const twin = atPoint.get(pointKey(it.p));
+    if (twin) { twin.members.push(it); continue; }
     const cx = Math.floor(it.p.x / cell), cy = Math.floor(it.p.y / cell);
     let target = null;
     for (let dx = -1; dx <= 1 && !target; dx++) {
@@ -23,15 +28,71 @@ export function cluster(items, radius = RADIUS) {
         }
       }
     }
-    if (target) { target.members.push(it); continue; }
+    if (target) { target.members.push(it); atPoint.set(pointKey(it.p), target); continue; }
     const gr = { x: it.p.x, y: it.p.y, members: [it] };
     groups.push(gr);
+    atPoint.set(pointKey(it.p), gr);
     const k = keyOf(it.p.x, it.p.y);
     grid.set(k, [...(grid.get(k) ?? []), gr]);
   }
   const clusters = [];
   for (const gr of groups) (gr.members.length > 1 ? clusters : singles).push(gr.members.length > 1 ? gr : gr.members[0]);
   return { singles, clusters };
+}
+
+/**
+ * Närmaste mittpunkt (#3502). Klusterknappens osynliga träffyta är 46 × 46 px (css, ::before), så ytorna hos två kluster som ligger tätt (mitt
+ * mot mitt minst RADIUS px isär) kan skära varandra, och webbläsaren ger då trycket till den knapp som ligger överst i dokumentet. Ett tryck ska
+ * i stället tillhöra klustret vars mitt ligger närmast. centers: [{ x, y }]; ger index, eller -1 utan kluster. Lika avstånd ger det första.
+ */
+export function nearestCenter(centers, x, y) {
+  let best = -1, bestD = Infinity;
+  centers.forEach((c, i) => { const d = Math.hypot(c.x - x, c.y - y); if (d < bestD) { best = i; bestD = d; } });
+  return best;
+}
+
+/**
+ * Vilken klusterknapp ett tryck (click-händelsen ev, som fick knappen own) hör till (#3502): den vars mitt ligger närmast tryckpunkten, annars own.
+ * pool: klusterknapparna (dolda hoppas över). Klick utan pekposition (tangentbord, Enter eller Mellanslag, och klick från kod har
+ * detail 0) går alltid till own, så att tangentbordet och skärmläsare inte påverkas. Own byts bara mot ett kluster som är tydligt närmare (0,5 px).
+ */
+export function clusterForTap(ev, own, pool) {
+  if (!ev.detail) return own;
+  const els = pool.filter(el => el && !el.hidden && el.getClientRects().length);
+  const centers = els.map(el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  const i = nearestCenter(centers, ev.clientX, ev.clientY);
+  if (i < 0 || els[i] === own) return own;
+  const o = els.indexOf(own);
+  if (o < 0) return own;
+  const dist = c => Math.hypot(c.x - ev.clientX, c.y - ev.clientY);
+  return dist(centers[i]) < dist(centers[o]) - 0.5 ? els[i] : own;
+}
+
+/**
+ * Kan klungan delas av att man zoomar in (#3551)? gain är hur mycket skärmavstånden som mest kan växa av zoomen: största zoom delat med
+ * nuvarande (globen mot 3,2, Platt karta mot sin gräns), eller { x, y } när öst–väst växer annorlunda än nord–syd (Platt kartas öst–västskala
+ * tonas vid inzoomning, #2573). Med gain <= 1 är zoomen redan störst. Annars läggs klungans medlemmar ut om kring sin tyngdpunkt med gain och
+ * klustras om med samma regel som på skärmen (cluster): blir det kvar en enda klunga med alla medlemmar går den aldrig att dela, och ett tryck
+ * ska då öppna en lista i stället för att zooma. Händelser på samma koordinat har avstånd 0 och delas aldrig, hur långt man än zoomar, så de
+ * ger false direkt även när zoomen inte är störst. members: [{ e, p }] som ur cluster().
+ */
+export function canSplit(members, gain, radius = RADIUS) {
+  const gx = typeof gain === 'number' ? gain : gain.x, gy = typeof gain === 'number' ? gain : gain.y;
+  if (members.length < 2 || !(gx > 1 || gy > 1)) return false;
+  const cx = members.reduce((s, m) => s + m.p.x, 0) / members.length, cy = members.reduce((s, m) => s + m.p.y, 0) / members.length;
+  const spread = members.map(m => ({ e: m.e, p: { x: cx + (m.p.x - cx) * gx, y: cy + (m.p.y - cy) * gy }, keep: false }));
+  const { singles, clusters } = cluster(spread, radius);
+  return singles.length > 0 || clusters.length !== 1;
+}
+
+/**
+ * Raderna i listan över en klunga som inte kan delas (#3551): id, rubrik, årtal och kategorifärg, äldst först (lika år behåller klungans
+ * ordning, den viktigaste först). CAT, t och formatYear skickas in (som i clusterContents), så att modulen kan provas utan sidan.
+ */
+export function clusterRows(members, CAT, t, formatYear) {
+  return members.map((m, i) => ({ m, i }))
+    .sort((a, b) => (a.m.e.start - b.m.e.start) || (a.i - b.i))
+    .map(({ m }) => ({ id: m.e.id, title: t(m.e.title), year: formatYear(m.e.start), color: CAT[m.e.category]?.color ?? '#d6b06a' }));
 }
 
 /**

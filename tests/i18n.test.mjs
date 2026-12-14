@@ -145,11 +145,11 @@ for (const lang of ['sv', 'en', 'de', 'es', 'fr']) test(`${lang}: dagens gräns 
 // Listan omfattar även gemensamma ord; att de råkar stavas lika är inget översättningsfel.
 const identicalUiExceptions = {
   'review.line': ['en', 'de', 'es'], // Bara platshållare och skiljetecken.
+  'justnu.focus': ['en', 'de', 'es'], // Bara platshållare och skiljetecken (#3466); franskan har hårt mellanrum före kolon.
   'top.style': ['de'], // Stil är också det tyska ordet.
   'top.quiz': ['en', 'de', 'es', 'fr'], // Quiz är samma etablerade lånord.
   'focus.activeFilter': ['en', 'de'], // Filter stavas lika på dessa språk.
   'theme.label': ['es'], // Tema är också det spanska ordet.
-  'place.type.country': ['de'], // Land är också det tyska ordet.
   'place.typeOf': ['en', 'de', 'es', 'fr'], // Bara platshållare; prepositionen finns i datan.
   'regionView.markLabel': ['en', 'es', 'fr'], // Bara platshållare och skiljetecken.
   'time.groupSep': ['es', 'fr'], // Hårt mellanrum som tusentalsavgränsare.
@@ -165,6 +165,7 @@ const identicalUiExceptions = {
   'detail.evidence.image': ['de'], // Bild är också det tyska ordet.
   'facts.kind.religion': ['en', 'de', 'fr'], // Religion stavas lika.
   'ff.illustration': ['en', 'de', 'fr'], // Illustration stavas lika.
+  'facts.card.status': ['en', 'de'], // Status stavas lika (raden på kortet för tro utan stat, #2615).
   'print.exit': ['en', 'es'], // Exit ticket är den etablerade pedagogiska termen här.
   'time.rateDays': ['en', 'de', 'es', 'fr'], // Platshållare och SI-symbolen s för sekunder.
   'time.dayShort': ['en', 'es'], // Samma förkortning d för dagar.
@@ -186,6 +187,9 @@ const identicalUiExceptions = {
   'space.north': ['en', 'de', 'es', 'fr'], // N för nord på alla fem språken (#1527).
   'space.south': ['en', 'de', 'es', 'fr'], // S för syd på alla fem språken (#1527).
   'layers.opacityValue': ['de', 'es', 'fr'], // Bara platshållare, hårt mellanrum och procenttecken (#2694); engelskan har inget mellanrum.
+  'watch.channel.ur': ['en', 'de', 'es', 'fr'], // Kanalnamnet UR översätts inte (#2620).
+  'watch.channel.svt': ['en', 'de', 'es', 'fr'], // Kanalnamnet SVT översätts inte (#2620).
+  'watch.channel.nasa': ['en'], // NASA utan artikel på engelska; de, es och fr har artikel (#2620).
 };
 
 const properNameExceptions = [

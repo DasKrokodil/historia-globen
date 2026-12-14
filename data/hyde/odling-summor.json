@@ -1,0 +1,225 @@
+{
+ "schema": "historia-globen/hyde-odling-summor@1",
+ "kalla": "hyde-3-2-1",
+ "beskrivning": "HYDE 3.2.1 baseline, odlad mark (cropland), Klein Goldewijk, Beusen, Doelman och Stehfest (2017), DANS 10.17026/DANS-25G-GEZ3. Summerad till 0,5° och grova klasser av tools/hyde_odling.py.",
+ "enhet_indata": "km² per ruta, 5 bågminuter (4320 x 2160), ESRI ASCII grid, enligt readme_release_HYDE3.2.1.txt och filhuvudet",
+ "andel": "summa km² odlat i 0,5°-rutan / rutans hela yta (garea_cr.asc)",
+ "klasser": [
+  {
+   "klass": 0,
+   "fran_andel": 0.0,
+   "till_andel": 0.05,
+   "ord": "under 5 % av rutan (ingen färg)"
+  },
+  {
+   "klass": 1,
+   "fran_andel": 0.05,
+   "till_andel": 0.2,
+   "ord": "5-20 % av rutan"
+  },
+  {
+   "klass": 2,
+   "fran_andel": 0.2,
+   "till_andel": 0.5,
+   "ord": "20-50 % av rutan"
+  },
+  {
+   "klass": 3,
+   "fran_andel": 0.5,
+   "till_andel": 1.0,
+   "ord": "minst 50 % av rutan"
+  }
+ ],
+ "klassen_1_5_procent": "struken (rutor med 1-5 % räknas som klass 0); antalet står per steg i strukna_rutor_1_5_procent",
+ "global_yta_km2_garea": 135189324,
+ "artikel": "Klein Goldewijk m.fl. (2017), ESSD 9:927-953, doi:10.5194/essd-9-927-2017, tabell 2 och 6 (summor i Mha, avrundade till heltal)",
+ "tolerans_Mha": 0.55,
+ "filhuvud_garea_cr": {
+  "ncols": 4320.0,
+  "nrows": 2160.0,
+  "xllcorner": -180.0,
+  "yllcorner": -90.0,
+  "cellsize": 0.0833333,
+  "nodata_value": -9999.0
+ },
+ "steg": [
+  {
+   "steg": "4000BC",
+   "hyde_ar": -4000,
+   "ar": -3999,
+   "summa_Mha": 20.6,
+   "hyde_regionsumma_total_Mha": 20.6,
+   "artikel_Mha": 21,
+   "artikel_tabell": "tabell 2",
+   "avvikelse_mot_artikel_Mha": -0.39,
+   "stammer": true,
+   "rutor_per_klass": [
+    258860,
+    285,
+    52,
+    3
+   ],
+   "strukna_rutor_1_5_procent": 1249,
+   "andel_rutor_med_farg": 0.0013,
+   "storlek_byte": 6780,
+   "storlek_gzip_byte": 1135,
+   "hamtat_komprimerat_byte": 3669104
+  },
+  {
+   "steg": "0AD",
+   "hyde_ar": 0,
+   "ar": 1,
+   "summa_Mha": 145.1,
+   "hyde_regionsumma_total_Mha": 145.1,
+   "artikel_Mha": 145,
+   "artikel_tabell": "tabell 2 och 6",
+   "avvikelse_mot_artikel_Mha": 0.06,
+   "stammer": true,
+   "rutor_per_klass": [
+    256130,
+    2289,
+    622,
+    159
+   ],
+   "strukna_rutor_1_5_procent": 3495,
+   "andel_rutor_med_farg": 0.0118,
+   "storlek_byte": 14947,
+   "storlek_gzip_byte": 3076,
+   "hamtat_komprimerat_byte": 4812220
+  },
+  {
+   "steg": "1000AD",
+   "hyde_ar": 1000,
+   "ar": 1000,
+   "summa_Mha": 161.5,
+   "hyde_regionsumma_total_Mha": 161.5,
+   "artikel_Mha": 162,
+   "artikel_tabell": "tabell 6",
+   "avvikelse_mot_artikel_Mha": -0.46,
+   "stammer": true,
+   "rutor_per_klass": [
+    255335,
+    3144,
+    683,
+    38
+   ],
+   "strukna_rutor_1_5_procent": 5386,
+   "andel_rutor_med_farg": 0.0149,
+   "storlek_byte": 17003,
+   "storlek_gzip_byte": 3589,
+   "hamtat_komprimerat_byte": 5149518
+  },
+  {
+   "steg": "1500AD",
+   "hyde_ar": 1500,
+   "ar": 1500,
+   "summa_Mha": 255.8,
+   "hyde_regionsumma_total_Mha": 255.8,
+   "artikel_Mha": 256,
+   "artikel_tabell": "tabell 6",
+   "avvikelse_mot_artikel_Mha": -0.18,
+   "stammer": true,
+   "rutor_per_klass": [
+    253966,
+    3696,
+    1287,
+    251
+   ],
+   "strukna_rutor_1_5_procent": 6223,
+   "andel_rutor_med_farg": 0.0202,
+   "storlek_byte": 22006,
+   "storlek_gzip_byte": 4655,
+   "hamtat_komprimerat_byte": 5276608
+  },
+  {
+   "steg": "1800AD",
+   "hyde_ar": 1800,
+   "ar": 1800,
+   "summa_Mha": 428.8,
+   "hyde_regionsumma_total_Mha": 428.8,
+   "artikel_Mha": 429,
+   "artikel_tabell": "tabell 2",
+   "avvikelse_mot_artikel_Mha": -0.16,
+   "stammer": true,
+   "rutor_per_klass": [
+    250395,
+    5917,
+    2509,
+    379
+   ],
+   "strukna_rutor_1_5_procent": 7390,
+   "andel_rutor_med_farg": 0.034,
+   "storlek_byte": 24109,
+   "storlek_gzip_byte": 5297,
+   "hamtat_komprimerat_byte": 6403363
+  },
+  {
+   "steg": "1900AD",
+   "hyde_ar": 1900,
+   "ar": 1900,
+   "summa_Mha": 839.8,
+   "hyde_regionsumma_total_Mha": 839.8,
+   "artikel_Mha": 840,
+   "artikel_tabell": "tabell 2",
+   "avvikelse_mot_artikel_Mha": -0.22,
+   "stammer": true,
+   "rutor_per_klass": [
+    244871,
+    7847,
+    4829,
+    1653
+   ],
+   "strukna_rutor_1_5_procent": 8458,
+   "andel_rutor_med_farg": 0.0553,
+   "storlek_byte": 36410,
+   "storlek_gzip_byte": 7815,
+   "hamtat_komprimerat_byte": 7055343
+  },
+  {
+   "steg": "1950AD",
+   "hyde_ar": 1950,
+   "ar": 1950,
+   "summa_Mha": 1222.8,
+   "hyde_regionsumma_total_Mha": 1222.8,
+   "artikel_Mha": 1223,
+   "artikel_tabell": "tabell 2",
+   "avvikelse_mot_artikel_Mha": -0.17,
+   "stammer": true,
+   "rutor_per_klass": [
+    240304,
+    9118,
+    6567,
+    3211
+   ],
+   "strukna_rutor_1_5_procent": 7682,
+   "andel_rutor_med_farg": 0.0729,
+   "storlek_byte": 47183,
+   "storlek_gzip_byte": 9851,
+   "hamtat_komprimerat_byte": 7260488
+  },
+  {
+   "steg": "2000AD",
+   "hyde_ar": 2000,
+   "ar": 2000,
+   "summa_Mha": 1531.2,
+   "hyde_regionsumma_total_Mha": 1531.2,
+   "artikel_Mha": 1531,
+   "artikel_tabell": "tabell 2",
+   "avvikelse_mot_artikel_Mha": 0.23,
+   "stammer": true,
+   "rutor_per_klass": [
+    237667,
+    9665,
+    7732,
+    4136
+   ],
+   "strukna_rutor_1_5_procent": 7393,
+   "andel_rutor_med_farg": 0.0831,
+   "storlek_byte": 53238,
+   "storlek_gzip_byte": 10979,
+   "hamtat_komprimerat_byte": 7247324
+  }
+ ],
+ "totalt_storlek_byte": 221676,
+ "totalt_storlek_gzip_byte": 46397
+}

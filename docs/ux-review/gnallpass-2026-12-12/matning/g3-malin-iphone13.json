@@ -1,0 +1,34 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 82,
+ "möjliga_döda_klick": 3,
+ "konsolfel": 0,
+ "tid_s": 446,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 17,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [],
+  "sma": [
+   {
+    "knapp": "button#ff-handle.ff-handle \"Visste du?-kortet, stängt. Tryck för att\"",
+    "storlek": "358×36"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 61
+ }
+}

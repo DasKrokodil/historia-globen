@@ -1,0 +1,13 @@
+{
+ "enhet": "android",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 8,
+ "handlingar": 9,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 61,
+ "möjliga_döda_klick_rader": [],
+ "konsolfel_unika": [],
+ "körmapp_med_skärmbilder": "omgang/vag2/p8c-lagsyn-fargblind-android/bild"
+}

@@ -1,0 +1,34 @@
+# Huvudstäder omgång 9 (del av #3074): rikenas id i data/empires/index.json, äldst först.
+# Källorna finns redan på grenen inkommande/huvudstader-kvar (hämtad 2026-12-10 med --huvudstader kvar); ingen ny hämtning behövs.
+# Läs in: git fetch origin inkommande/huvudstader-kvar && git checkout FETCH_HEAD -- inkommande/huvudstader-kvar
+# Sammanställ: python3 tools/huvudstader_lokalt.py inkommande/huvudstader-kvar
+# Urval: riken med en enda huvudstad i Wikidata (P36) med koordinater och en faktaruta i Wikipedia med raden capital, utom de som
+# tidigare omgångar hoppat över. Länkmålet är inte alltid samma stad som Wikidatas, och många har fler huvudstäder med årtal: läs
+# faktarutan innan du skriver. Wikidata och Wikipedias API gav 429 i omgång 8; försök inte om i molnet.
+senare-zhao
+tidigare-yan
+kamarupariket
+xia-sexton-kungadomena
+chenla
+medeltida-vietnam
+kungariket-kediri
+sossoriket
+valakiet
+ayutthaya
+kungariket-ava
+norra-yuandynastin
+jaunpursultanatet
+adal
+sultanatet-malacka
+sultanatet-sulu
+astrachankhanatet
+sultanatet-ahmednagar
+sultanatet-aceh
+sultanatet-maguindanao
+# reserver
+nguyen-herrarna
+oyoriket
+sultanatet-darfur
+wadai
+nguyendynastin
+norge

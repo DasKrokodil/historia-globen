@@ -1,0 +1,35 @@
+# Huvudstäder omgång 11 (del av #3074): rikenas id i data/empires/index.json, äldst först.
+# Källorna finns redan på grenen inkommande/huvudstader-kvar (hämtad 2026-12-10 med --huvudstader kvar); ingen ny hämtning behövs.
+# Läs in: git fetch origin inkommande/huvudstader-kvar && git checkout FETCH_HEAD -- inkommande/huvudstader-kvar
+# Sammanställ: python3 tools/huvudstader_lokalt.py inkommande/huvudstader-kvar
+# Urval: de sista riken som har en faktaruta med huvudstad och minst en huvudstad med koordinater i Wikidata (P36), utom de som
+# tidigare omgångar hoppat över och Israel (#556). Nästan alla har flera städer i Wikidata. Efter den här omgången finns inga
+# riken kvar i de hämtade källorna där båda källorna anger en stad med läge; resten kräver nya källor.
+# Wikidata och Wikipedias API gav 429 i omgång 8 och 9; försök inte om i molnet.
+rumsultanatet
+almohader
+kungariket-sicilien
+zengiddynastin
+kungariket-portugal
+lilla-armenien
+kejsardomet-nicaea
+sukhothai
+mariniderna
+kungariket-hanthawaddy
+vladimir-suzdal
+karamaniderna
+kashmirsultanatet
+vijayanagar
+bahmanisultanatet
+mogulistan
+khanatet-khiva
+sultanatet-banjar
+sultanatet-johor
+kungariket-mysore
+# reserver
+polsk-litauiska-samvaldet
+sultanatet-mataram
+tay-son-dynastin
+centralamerikanska-federationen
+belgiska-kongo
+italienska-kolonier

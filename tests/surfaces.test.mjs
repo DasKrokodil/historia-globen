@@ -9,10 +9,10 @@ function setup() {
   return { s, log };
 }
 
-test('en öppnad meny stänger den andra menyn och sidopanelen, inte sig själv', () => {
+test('en öppnad meny stänger den andra menyn, popoverna och sidopanelen, inte sig själv (#3518: Lager och Hoppa till år)', () => {
   const { s, log } = setup();
   s.opened('layers');
-  assert.deepEqual(log.sort(), ['focus', 'panel']); // popoverna rörs inte
+  assert.deepEqual(log.sort(), ['focus', 'jump', 'panel', 'range']);
 });
 
 test('en öppnad sidopanel stänger menyerna', () => {
@@ -42,16 +42,16 @@ test('closeAll stänger menyerna, och sidopanelen bara när narrow är sann (#11
   assert.deepEqual(log.sort(), ['focus', 'layers', 'panel']);
 });
 
-test('en öppnad popover stänger den andra popovern men varken menyer eller sidopanel (#1141)', () => {
+test('en öppnad popover stänger den andra popovern och menyerna men inte sidopanelen (#1141, #3518)', () => {
   const { s, log } = setup();
   s.opened('range');
-  assert.deepEqual(log, ['jump']);
+  assert.deepEqual(log.sort(), ['focus', 'jump', 'layers']);
   log.length = 0;
   s.opened('jump');
-  assert.deepEqual(log, ['range']);
+  assert.deepEqual(log.sort(), ['focus', 'layers', 'range']);
   log.length = 0;
   s.closeAll();
-  assert.ok(!log.includes('jump') && !log.includes('range'));
+  assert.ok(!log.includes('jump') && !log.includes('range'), 'closeAll rör inte popoverna');
 });
 
 test('okänd yta eller grupp ger ett fel i stället för att tigas ihjäl', () => {
@@ -84,7 +84,7 @@ test('en öppnad dialog stänger de andra dialogerna men inga andra ytor, och pa
 
 test('Escape stänger det senast öppnade i den första gruppen som har något öppet', () => {
   const { s, log, open, show } = dialogSetup();
-  show('jump'); show('hunt'); show('sources');
+  show('sources'); show('jump'); show('hunt'); // en dialog som öppnas stänger årshoppet (#3518), så dialogen öppnas först
   assert.equal(s.escape(), true);
   assert.deepEqual(log, ['sources'], 'dialogen först');
   assert.equal(s.escape(), true);
@@ -183,4 +183,144 @@ test('ett platskort stänger inte menyer eller dialoger, och Escape tar inte med
   show('place-card');
   assert.ok(!log.includes('layers') && !log.includes('help'));
   assert.equal(s.escape(), false); // inget centralt öppet: panel.js stänger kortet
+});
+
+// Stängregeln (#3495): en dialog ligger överst och ensam, och registret ersätter den handskrivna listan OVERLAY_IDS
+test('en öppnad dialog stänger sidopanelen och platskortet, och close får dialogens id (#3495)', () => {
+  const { log, open, show } = kortSetup();
+  show('panel');
+  show('help');
+  assert.deepEqual(log, ['panel']);
+  log.length = 0;
+  open.delete('help');
+  show('place-card');
+  show('help');
+  assert.deepEqual(log, ['place-card'], 'dialogen stängde platskortet');
+  assert.ok(open.has('help') && !open.has('place-card') && !open.has('panel'));
+  assert.ok(!log.includes('layers'), 'menyerna rörs inte av en dialog');
+});
+
+test('platskortet kan stå kvar när dialogen öppnades inifrån kortet: close får dialogens id och openerOf ger knappen (#3495, #2471)', () => {
+  const s = createSurfaces();
+  const card = { contains: el => el === inside };
+  const inside = { id: 'ordlankar' };
+  let cardOpen = true, helpOpener = inside;
+  s.register('place-card', 'kort', (refocus, by) => { if (by && card.contains(s.openerOf(by))) return; cardOpen = false; }, { isOpen: () => cardOpen, central: false });
+  s.register('help', 'dialog', () => {}, { isOpen: () => true, opener: () => helpOpener });
+  s.opened('help');
+  assert.equal(cardOpen, true, 'Hjälp från kortet låter kortet stå kvar');
+  helpOpener = { id: 'btn-help' };
+  s.opened('help');
+  assert.equal(cardOpen, false, 'Hjälp från knappen stänger kortet');
+});
+
+// Stängregeln del 3 (#3522): händelsekortet står i gruppen kort, och en öppnad meny eller dialog stänger korten, så att inget kort står kvar
+// bakom med ett täckt kryss. Turkortet är inte med (läget tur): det finns ingen yta som en meny skulle stänga
+test('en öppnad meny stänger korten (händelsekortet och platskortet), och close får menyns id (#3522)', () => {
+  const s = createSurfaces();
+  const open = new Set(['event-card', 'place-card']), by = {};
+  for (const id of ['event-card', 'place-card']) s.register(id, 'kort', (refocus, who) => { open.delete(id); by[id] = who; }, { isOpen: () => open.has(id), central: false });
+  s.register('layers', 'meny', () => open.delete('layers'), { isOpen: () => open.has('layers') });
+  open.add('layers'); s.opened('layers');
+  assert.deepEqual([...open], ['layers'], 'Lager stängde båda korten');
+  assert.deepEqual(by, { 'event-card': 'layers', 'place-card': 'layers' });
+});
+
+test('en öppnad dialog stänger händelsekortet, utom när dialogen öppnades inifrån kortet (#3522)', () => {
+  const s = createSurfaces();
+  const inside = { id: 'om-kallorna-i-kortet' }, card = { contains: el => el === inside };
+  let cardOpen = true, opener = inside;
+  s.register('event-card', 'kort', (refocus, by) => { if (by && card.contains(s.openerOf(by))) return; cardOpen = false; }, { isOpen: () => cardOpen, central: false });
+  s.register('sources', 'dialog', () => {}, { isOpen: () => true, opener: () => opener });
+  s.opened('sources');
+  assert.equal(cardOpen, true, 'Källor från kortet låter kortet stå kvar');
+  opener = { id: 'btn-sources' };
+  s.opened('sources');
+  assert.equal(cardOpen, false, 'Källor från Mer stänger kortet');
+});
+
+test('händelsekortet stänger inget och tas inte med i det centrala Escape; anyOpen("kort") ser det (#3522)', () => {
+  const s = createSurfaces();
+  const log = [], open = new Set(['layers', 'panel']);
+  for (const [id, g] of [['layers', 'meny'], ['panel', 'sidopanel'], ['help', 'dialog']]) s.register(id, g, () => { open.delete(id); log.push(id); }, { isOpen: () => open.has(id) });
+  s.register('event-card', 'kort', () => { open.delete('event-card'); log.push('event-card'); }, { isOpen: () => open.has('event-card'), central: false });
+  open.add('event-card');
+  assert.equal(s.anyOpen('kort'), true);
+  assert.deepEqual(log, [], 'kortet anropar inte opened() och stänger inget');
+  open.delete('layers');
+  assert.equal(s.escape(), false, 'Escape för kortet ligger i panel.js, inte i registret');
+  assert.ok(open.has('event-card'));
+});
+
+test('anyOpen() utan grupp säger om någon anmäld yta är öppen, och list() visar ytorna (#3495)', () => {
+  const s = createSurfaces();
+  const open = new Set();
+  for (const [id, group] of [['lang', 'meny'], ['help', 'dialog'], ['panel', 'sidopanel'], ['route-pop', 'popover']]) s.register(id, group, () => open.delete(id), { isOpen: () => open.has(id), central: true });
+  s.register('utan', 'meny', () => {}); // utan isOpen räknas inte
+  assert.equal(s.anyOpen(), false);
+  open.add('lang');
+  assert.equal(s.anyOpen(), true, 'en öppen meny räknas (förut saknades Språk i OVERLAY_IDS)');
+  assert.equal(s.anyOpen('dialog'), false);
+  assert.deepEqual(s.list().map(m => `${m.id}:${m.group}:${m.open}`), ['lang:meny:true', 'help:dialog:false', 'panel:sidopanel:false', 'route-pop:popover:false', 'utan:meny:null']);
+  assert.equal(s.escape(), true, 'en central meny stängs av Escape');
+  assert.equal(s.anyOpen(), false);
+});
+
+// Stängregeln del 3 (#3518): Lager och Hoppa till år stänger varandra, och en dialog stänger rullgardinerna
+function oppnaSetup() {
+  const log = [], open = new Set();
+  const s = createSurfaces();
+  const add = (id, group) => s.register(id, group, () => { open.delete(id); log.push(id); }, { isOpen: () => open.has(id), central: true });
+  add('layers', 'meny'); add('viewmenu', 'meny'); add('extra', 'meny'); add('jump', 'popover'); add('range', 'popover'); add('help', 'dialog'); add('sources', 'dialog'); add('panel', 'sidopanel');
+  const show = id => { open.add(id); s.opened(id); };
+  return { s, log, open, show };
+}
+
+test('Lager och Hoppa till år är aldrig öppna samtidigt, i vilken ordning de än öppnas (#3518)', () => {
+  const { open, show } = oppnaSetup();
+  show('layers');
+  show('jump');
+  assert.deepEqual([...open], ['jump'], 'årshoppet stängde inte Lager');
+  show('layers');
+  assert.deepEqual([...open], ['layers'], 'Lager stängde inte årshoppet');
+  show('range');
+  assert.deepEqual([...open], ['range'], 'intervallformuläret stängde inte Lager');
+});
+
+test('en öppnad dialog stänger öppna rullgardiner (Lager, Mer) och popovers, inte bara andra dialoger (#3518)', () => {
+  const { open, show } = oppnaSetup();
+  for (const dialog of ['help', 'sources']) {
+    open.add('layers'); open.add('extra'); open.add('jump'); // uppe samtidigt (som med skript): dialogen ska stänga alla tre
+    show(dialog);
+    assert.deepEqual([...open], [dialog], `${dialog} lämnade en rullgardin eller popover öppen`);
+    open.clear();
+  }
+});
+
+test('Meny och Mer anmäler sig som öppnade: de stänger Hoppa till år och andra menyer men inte sig själva (#3533)', () => {
+  for (const meny of ['viewmenu', 'extra']) {
+    const { open, show, log } = oppnaSetup();
+    open.add('jump'); open.add('layers'); open.add(meny === 'viewmenu' ? 'extra' : 'viewmenu');
+    show(meny);
+    assert.deepEqual([...open], [meny], `${meny} lämnade en popover eller en annan meny öppen`);
+    assert.ok(!log.includes(meny), `${meny} stängde sig själv när den öppnades`);
+  }
+  // Mobil: Lager öppnas ur Meny; Lager stänger Meny (som förut, #1167) och Meny stänger Lager när den öppnas igen, utan slinga
+  const { open, show, log } = oppnaSetup();
+  show('viewmenu');
+  show('layers');
+  assert.deepEqual([...open], ['layers']);
+  assert.deepEqual(log, ['viewmenu']);
+  show('viewmenu');
+  assert.deepEqual([...open], ['viewmenu']);
+  assert.deepEqual(log, ['viewmenu', 'layers']);
+});
+
+test('CLOSES: meny och popover stänger varandra och dialog stänger meny och popover; sidopanelen stänger inte popovers (#3518)', async () => {
+  const { CLOSES } = await import('../js/surfaces.js');
+  assert.ok(CLOSES.meny.includes('popover') && CLOSES.popover.includes('meny'));
+  assert.ok(CLOSES.dialog.includes('meny') && CLOSES.dialog.includes('popover'));
+  assert.ok(CLOSES.dialog.includes('dialog') && CLOSES.dialog.includes('sidopanel') && CLOSES.dialog.includes('kort') && CLOSES.dialog.includes('besked'));
+  assert.ok(!CLOSES.sidopanel.includes('popover'), 'oförändrat: Samtidigt stänger inte rutorna på kartan');
+  assert.ok(!CLOSES.dialog.includes('uppdrag'), 'oförändrat: jakten står kvar');
 });

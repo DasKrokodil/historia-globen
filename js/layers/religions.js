@@ -107,7 +107,8 @@ export class ReligionsLayer {
 
   /** Var områdena finns i tiden (spanOf, #1960); null innan datan har laddats. */
   coverage() {
-    return spanOf(this.religions.flatMap(r => r.snapshots.map(x => ({ from: x.start, to: x.end }))));
+    // Kort utan områden (tro utan stat, #2615) har inga snapshots och räknas inte
+    return spanOf(this.religions.flatMap(r => (r.snapshots ?? []).map(x => ({ from: x.start, to: x.end }))));
   }
 
   /** Händelserna där religionerna uppstod, som Map från religionens id. */
@@ -184,7 +185,8 @@ export class ReligionsLayer {
       const origin = this.origins.get(religion.id);
       if (origin && year >= origin.start) this.stars.push({ religion, event: origin });
       // Upp till två områden per år: säkra uppgifter och osäkra (först nämnda)
-      for (const snapshot of religion.snapshots) {
+      // Ett kort utan områden (tro utan stat, #2615) har inga snapshots och ritas aldrig; det är tidlöst
+      for (const snapshot of religion.snapshots ?? []) {
         if (year >= snapshot.start && year <= snapshot.end) this.active.push({ religion, snapshot });
       }
     }

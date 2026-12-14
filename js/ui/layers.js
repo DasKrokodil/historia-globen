@@ -4,6 +4,7 @@
 import { t, tagViewNote, formatYear, pluralUi } from '../model.js';
 import { coverageYear, countMissing } from '../layer-coverage.js';
 import { ui } from '../i18n.js';
+import { fitAboveTimebar, fitAboveTourExit } from './timebar-room.js';
 
 async function getJSON(path) {
   const res = await fetch(path);
@@ -40,6 +41,9 @@ export async function loadViews() {
       groups: doc.groups.map(g => ({ ...g, name: t(g.name) })),
       views: doc.views.map(v => ({ ...v, name: t(v.name), description: v.description ? t(v.description) : '' })),
       defaultView: doc.defaultView,
+      // Startvyn (#2559): lagren för en delad länk utan lager, och året för ett nytt besök
+      linkView: doc.linkView ?? doc.defaultView,
+      startYear: Number.isInteger(doc.startYear) ? doc.startYear : null,
     };
   } catch (err) {
     console.warn('Lagrens grupper och vyer kunde inte laddas', err);
@@ -59,6 +63,8 @@ export class LayerMenu {
     Object.assign(this, { button, menu, settings });
     this.onChange = () => {};
     this.onTag = () => {};
+    this.onChoose = () => {}; // besökaren valde en vy (id), eller återställde startvyn (null) (#2559)
+    this.onViewChange = () => {}; // vyn som stämmer med valen bytte (id, eller null för Anpassad)
     this.on = {};
     this.tag = null; // taggen som vyn visar (#555), eller null
     for (const input of menu.querySelectorAll('input[data-layer]')) {
@@ -70,6 +76,7 @@ export class LayerMenu {
         this.onChange(input.dataset.layer, input.checked);
       });
     }
+    this.initial = { ...this.on }; // lagren som menyn börjar med, före startförvalet: Återställ vyn (#3501) ställer tillbaka Mina lager hit
     this.buildViews(views);
     // Vad uppspelningen ska pausa vid (#114). Valen sparas till nästa besök.
     this.pause = {};
@@ -103,7 +110,7 @@ export class LayerMenu {
     document.addEventListener('pointerdown', e => {
       if (!menu.hidden && !menu.contains(e.target) && !button.contains(e.target)) this.close();
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { this.close(); button.focus(); } });
+    // Escape stänger menyn centralt (stängregistret i js/main.js, #3495), före lägena Platt vy, Fokus och regionvyn
   }
 
   /**
@@ -111,26 +118,38 @@ export class LayerMenu {
    * gaps = registry.coverage(state), en Map från lagrets id till { side, limit, approx }. Raden är vanlig text i menyn och hör till
    * lagrets ruta via aria-describedby (den ligger utanför etiketten, så att den inte blir en del av rutans namn). Texten sätts bara
    * om när den ändras och raden är ingen live-region, så att skärmläsaren inte läser upp den varje gång året ändras.
+   * unsupported = registry.unsupported(state) (#3484): lager som är valda men av för att jämförelsen av två tider är på och inte stöder
+   * dem; raden säger det i stället. De räknas inte som saknad data i gruppernas räknare.
    */
-  setCoverage(gaps) {
+  setCoverage(gaps, unsupported = new Set()) {
     this.coverageLines ??= new Map();
     this.coverageGaps = gaps; // gruppernas räknare (syncGroups) räknar ur samma svar som raderna
     for (const input of this.menu.querySelectorAll('input[data-layer]')) {
-      const id = input.dataset.layer, gap = gaps.get(id);
+      const id = input.dataset.layer, gap = gaps.get(id), off = unsupported.has(id); // off: lagret stöds inte i jämförelsen av två tider (#3484)
       let line = this.coverageLines.get(id);
       if (!line) {
-        if (!gap) continue;
+        if (!gap && !off) continue;
         line = document.createElement('div');
         line.className = 'layer-coverage'; line.id = `layer-coverage-${id}`; line.hidden = true;
         input.closest('label').after(line);
         this.coverageLines.set(id, line);
       }
-      const text = gap ? ui(`layers.coverage${gap.side === 'before' ? 'Before' : 'After'}${gap.approx ? 'Approx' : ''}`, { year: coverageYear(gap.limit, formatYear) }) : '';
+      const text = off ? ui('layers.compareOff') : gap ? ui(`layers.coverage${gap.side === 'before' ? 'Before' : 'After'}${gap.approx ? 'Approx' : ''}`, { year: coverageYear(gap.limit, formatYear) }) : '';
       if (line.textContent !== text) line.textContent = text;
-      line.hidden = !gap;
-      if (gap) input.setAttribute('aria-describedby', line.id); else input.removeAttribute('aria-describedby');
+      line.hidden = !gap && !off;
+      if (gap || off) input.setAttribute('aria-describedby', line.id); else input.removeAttribute('aria-describedby');
     }
     this.syncGroups();
+  }
+
+  /** Lagren som förvalen inte styr (Mina lager) som när sidan öppnades (Återställ vyn, #3501); onChange anropas för varje lager som ändras. */
+  restoreUncontrolled() {
+    const controlled = new Set(this.views?.controlled ?? []);
+    for (const [name, on] of Object.entries(this.initial)) {
+      if (controlled.has(name) || !!this.on[name] === on) continue;
+      this.set(name, on);
+      this.onChange(name, on);
+    }
   }
 
   /** Sätter ett lager av eller på utifrån, till exempel "keep" från teckenförklaringen (#235). */
@@ -181,7 +200,7 @@ export class LayerMenu {
       }
       btn.setAttribute('aria-label', v.name);
       btn.setAttribute('aria-pressed', 'false');
-      btn.addEventListener('click', () => this.applyView(v.id));
+      btn.addEventListener('click', () => { this.applyView(v.id); this.onChoose(v.id); });
       row.append(btn);
       return btn;
     });
@@ -213,6 +232,9 @@ export class LayerMenu {
     this.viewStatus.hidden = true;
     box.append(head, row, this.viewStatus, this.customBtn);
     this.menu.append(box, this.customBox);
+    // Vad betyder symbolerna? (#3416): ligger i index.html bland raderna och flyttas ut ur Anpassa själv, så att den syns utan det valet
+    const symbols = this.customBox.querySelector('.layer-symbols');
+    if (symbols) this.menu.append(symbols);
     // Stängknappen i mobil (#1309): först i menyn. Den ligger här och inte i index.html, eftersom raderna i menyn flyttas in i "Anpassa själv".
     const close = document.createElement('button');
     close.type = 'button'; close.className = 'menu-x'; close.textContent = '×'; close.setAttribute('aria-label', ui('common.close'));
@@ -298,7 +320,7 @@ export class LayerMenu {
     restore.className = 'layer-action';
     restore.textContent = labels.restore;
     restore.setAttribute('aria-label', labels.restoreLabel);
-    restore.addEventListener('click', () => this.applyView(this.views.defaultView ?? 'standard', true)); // startvyn, inte förvalet Standard (#1579)
+    restore.addEventListener('click', () => { this.applyView(this.views.defaultView ?? 'standard', true); this.onChoose(null); }); // startvyn, inte förvalet Standard (#1579)
     this.actionStatus = document.createElement('p');
     this.actionStatus.className = 'layer-action-status';
     this.actionStatus.setAttribute('role', 'status');
@@ -353,6 +375,7 @@ export class LayerMenu {
     for (const btn of this.viewBtns) btn.setAttribute('aria-pressed', String(btn.dataset.view === cur));
     this.customChip.hidden = cur !== null;
     this.menu.dataset.view = cur ?? 'custom';
+    if (cur !== this.lastView) { this.lastView = cur; this.onViewChange(cur); }
     // Raden under vyvalet (#555, #1379): tomt läge om ingen händelse har taggen, annars en förklaring av urvalet
     // (vyn Framsteg visar bara det källan själv kallar framsteg) med antalet räknat ur datan. Samma text sätts inte om,
     // så att statusraden inte läses upp igen när valen ändras utan att vyn byts.
@@ -406,6 +429,8 @@ export class LayerMenu {
     this.menu.style.top = `${r.bottom + 8}px`;
     this.menu.style.maxHeight = `calc(100dvh - ${r.bottom + 24}px)`; // lång meny rullar i stället
     this.menu.hidden = false;
+    fitAboveTimebar(this.menu); // slutar ovanför tidsreglaget (#3418)
+    fitAboveTourExit(this.menu); // och under en tur i smal skärm ovanför turkortets Lämna turen (#3522)
     this.button.setAttribute('aria-expanded', 'true');
     this.onOpen();
     // Fokus in i menyn (#246): första synliga kontrollen. Kryssknappen är dold på dator och kan inte få fokus (#1578)

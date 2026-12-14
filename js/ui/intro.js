@@ -20,8 +20,8 @@ const focusable = root => [...root.querySelectorAll('button:not([disabled]), [hr
   .filter(el => !el.hidden && el.offsetParent !== null);
 
 export class Intro {
-  constructor({ root, close, progress, title, content, back, next, skip }, data, { events, funfacts, onStart, onExplore, onFollow, onTask, fallbackFocus }) {
-    Object.assign(this, { root, closeBtn: close, progress, title, content, back, next, skip, data, events, funfacts, onStart, onExplore, onFollow, onTask, fallbackFocus });
+  constructor({ root, close, progress, title, content, back, next, skip }, data, { events, funfacts, onStart, onClose, onExplore, onFollow, onTask, fallbackFocus }) {
+    Object.assign(this, { root, closeBtn: close, progress, title, content, back, next, skip, data, events, funfacts, onStart, onClose, onExplore, onFollow, onTask, fallbackFocus });
     this.step = 0;
     this.opener = null;
     this.byId = Object.fromEntries(events.map(event => [event.id, event]));
@@ -62,6 +62,7 @@ export class Intro {
       target?.focus({ preventScroll: true });
     }
     this.opener = null;
+    this.onClose?.(); // huvudprogrammet kan då erbjuda vägen tillbaka till året före introduktionen (#3404)
   }
 
   onKeydown(event) {

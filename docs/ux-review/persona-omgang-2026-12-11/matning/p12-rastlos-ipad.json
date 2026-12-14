@@ -1,0 +1,41 @@
+{
+ "enhet": "ipad",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 8,
+ "handlingar": 61,
+ "möjliga_döda_klick": 2,
+ "konsolfel": 0,
+ "tid_s": 621,
+ "möjliga_döda_klick_rader": [
+  {
+   "steg": 24,
+   "cmd": "tryck",
+   "args": [
+    60,
+    215
+   ],
+   "mål": {
+    "tagg": "span",
+    "id": "year-big",
+    "text": "1537",
+    "storlek": "89×57"
+   }
+  },
+  {
+   "steg": 49,
+   "cmd": "tryckpa",
+   "args": [
+    "Plakat"
+   ],
+   "mål": {
+    "tagg": "button",
+    "id": "flat-poster",
+    "text": "Plakat",
+    "storlek": "60×44"
+   }
+  }
+ ],
+ "konsolfel_unika": [],
+ "körmapp_med_skärmbilder": "omgang/vag2/p12-rastlos-ipad/bild"
+}

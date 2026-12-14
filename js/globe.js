@@ -2,6 +2,9 @@
 // som sedan läggs på klotet. Samma bilder visas i Platt vy (ui/flatmap.js) och kan skickas till en fysisk glob.
 //   baseCanvas    – grundkartan (hav, gradnät, land), ritas en gång
 //   overlayCanvas – lagrens bild, ritas om när året ändras
+//   flowCanvas    – flödesbilden (#399, beslut 2026-12-11): en liten genomskinlig bild för animerade flöden, 1024 × 512
+//                   (högst 2048 × 1024), som ensam ritas om och laddas upp medan flödet rör sig. Skapas bara när ett flöde
+//                   slås på (enableFlow); annars finns varken bilden eller sfären
 // Klickbara markörer och bågar ligger som 3D-objekt ovanpå.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { GlobeDetail } from './globe-detail.js';
@@ -21,7 +24,12 @@ const MAX_TILT = 1.25;
 const MAX_TILT_REGION = 85 * Math.PI / 180;
 /** Regionvyns zoom (#1644): så här mycket ut och in från ramen. */
 const REGION_ZOOM = [0.4, 3];
+/** Största zoom på den vanliga globen (setZoom). */
+const MAX_ZOOM = 3.2;
 const MOBILE_GLOBE_TEXTURE = 2048;
+/** Flödesbildens bredd (#399): 1024 × 512 som standard, högst 2048 × 1024 (beslutet 2026-12-11). */
+export const FLOW_TEXTURE = 1024;
+export const FLOW_TEXTURE_MAX = 2048;
 
 /** Latitud/longitud till punkt på klotet, i samma system som klotets bildkoordinater. */
 export function latLonToVec3(lat, lon, r = R) {
@@ -176,21 +184,172 @@ export class Globe {
     this.invalidate();
   }
 
+  /**
+   * Byter grundkartans land (#1420, #397): today = sant för dagens karta, falskt för en annan grundkarta (en forntida kust). Grundkartan
+   * ritas alltså om när skivan byts. Det skarpa utsnittet, regionvyn och Platt vy läser samma land (baseLand), så en forntida kust
+   * byts aldrig mot dagens vid inzoomning. Den som byter ritar först när den nya kartan är laddad, så den gamla står kvar tills dess.
+   */
+  setBase(land, today = false) {
+    this.baseIsToday = !!today;
+    this.drawBase(land);
+    this.detail?.reset(); // utsnittet som redan syns ritas om med det nya landet
+  }
+
+  /** Landet som alla ritningar av grundkartan ska använda: dagens finare 1:10m-kust när den har laddats, annars grundkartans eget land. */
+  baseLand() { return this.baseIsToday !== false ? (this.detail?.fineLand ?? this._land) : this._land; }
+
   overlayContext() {
     const ctx = this.overlayCanvas.getContext('2d');
     ctx.clearRect(0, 0, this.overlayCanvas.width, this.overlayCanvas.height);
     return ctx;
   }
   commitOverlay() { this.overlayTex.needsUpdate = true; this.invalidate(); }
+
+  // ---------- Flödesbilden (#399) ----------
+  /**
+   * Skapar flödesbilden och en egen genomskinlig sfär strax utanför lagerbildens (och det skarpa utsnittets), så att flödet syns
+   * ovanpå lagren. width = bildens bredd (höjden är hälften), mellan 256 och FLOW_TEXTURE_MAX. Bilden laddas upp utan mipmaps:
+   * den byts varje bildruta medan flödet rör sig, och mipmaps skulle göra varje uppladdning dyrare. Görs bara en gång.
+   */
+  enableFlow(width = FLOW_TEXTURE) {
+    if (this.flowCanvas) return this.flowCanvas;
+    const w = Math.max(256, Math.min(FLOW_TEXTURE_MAX, 2 * Math.round((Number(width) || FLOW_TEXTURE) / 2)));
+    this.flowCanvas = document.createElement('canvas');
+    this.flowCanvas.width = w; this.flowCanvas.height = w / 2;
+    this.flowTex = new THREE.CanvasTexture(this.flowCanvas);
+    this.flowTex.colorSpace = THREE.SRGBColorSpace;
+    this.flowTex.generateMipmaps = false;
+    this.flowTex.minFilter = THREE.LinearFilter;
+    this.flowMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(R * 1.0035, 128, 64),
+      new THREE.MeshBasicMaterial({ map: this.flowTex, transparent: true, depthWrite: false }),
+    );
+    this.flowMesh.renderOrder = 1; // efter lagerbilden och det skarpa utsnittet
+    this.flowMesh.visible = false;
+    this.group.add(this.flowMesh);
+    return this.flowCanvas;
+  }
+
+  /** Flödesbildens rityta, tömd. */
+  flowContext() {
+    const ctx = this.flowCanvas.getContext('2d');
+    ctx.clearRect(0, 0, this.flowCanvas.width, this.flowCanvas.height);
+    return ctx;
+  }
+
+  /**
+   * Lägger den nyritade flödesbilden på klotet. on = falskt när inget flöde ritades: sfären döljs då och inget laddas upp. Medan
+   * Platt vy är öppen ritas klotet inte om för flödets skull (det syns inte); bilden laddas upp nästa gång klotet ritas.
+   */
+  commitFlow(on) {
+    if (!this.flowMesh) return;
+    if (on) this.flowTex.needsUpdate = true;
+    if ((on || this.flowMesh.visible) && !this._flatView) this.invalidate();
+    this.flowMesh.visible = !!on;
+  }
+  // ---------- Jämför två tider: den andra lagerbilden (#3484, del av #248) ----------
+  /**
+   * Skapar den andra lagerbilden för jämförelsen av två tider och slår på delningen av klotet. Bilden är lika stor som lagerbilden
+   * (bredden följer _setTextureSize) och laddas upp med mipmaps som den, eftersom den byts bara när lagren ritas om (inte varje
+   * bildruta som flödesbilden). Den andra tiden ritas på en egen sfär strax ovanför lagerbilden; ett klippplan genom klotets mitt
+   * (jämförelsens provlösning, tills reglaget kommer i steg 3, #3485) visar lagerbilden på vänster halva och den andra bilden på
+   * höger (reglaget flyttar linjen: setCompareSplit). Det skarpa utsnittet är av så länge jämförelsen är på: det har bara ett år (beslutet 2026-12-12). Bara på dator:
+   * den som anropar står för att mobil inte slås på (+78 MB på dator, +22 MB med mobilens bild, docs/granskningar/2026-12-12-...).
+   */
+  enableCompare() {
+    if (this.compareCanvas) return this.compareCanvas;
+    const w = this.overlayCanvas.width;
+    this.compareCanvas = document.createElement('canvas');
+    this.compareCanvas.width = w; this.compareCanvas.height = w / 2;
+    this.compareTex = new THREE.CanvasTexture(this.compareCanvas);
+    this.compareTex.colorSpace = THREE.SRGBColorSpace;
+    this.compareTex.anisotropy = this.overlayTex.anisotropy;
+    // Klippplanen ligger i världen och klotets vridning rör bara bilderna: skiljelinjen står still på skärmen medan klotet snurrar.
+    // Planen går genom kameran och en lodrät linje på skärmen (_updateCompareClip), så att skiljelinjen blir en rak, lodrät linje i alla
+    // kameralägen, också med förskjutning och zoom (#3485). A behåller vänster sida (lagerbilden, första tiden), B höger (den andra).
+    this._cmpSplit = 0.5; // var linjen står, som andel av canvasens bredd (reglaget i steg 3, #3485)
+    this._cmpPlaneA = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+    this._cmpPlaneB = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
+    this.compareMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(R * 1.0025, 128, 64),
+      new THREE.MeshBasicMaterial({ map: this.compareTex, transparent: true, depthWrite: false, clippingPlanes: [this._cmpPlaneB] }),
+    );
+    this.compareMesh.renderOrder = 0.5; // efter lagerbilden, före flödet
+    this.group.add(this.compareMesh);
+    this.renderer.localClippingEnabled = true; // bara medan jämförelsen är på: besökare utan läget renderar som förut
+    this.overlayMesh.material.clippingPlanes = [this._cmpPlaneA];
+    this.overlayMesh.material.needsUpdate = true;
+    this.detail?.reset(); // ett skarpt utsnitt som redan syns döljs (detailAllowed är nu falskt)
+    this._updateCompareClip();
+    this.invalidate();
+    return this.compareCanvas;
+  }
+
+  /**
+   * Flyttar skiljelinjen mellan de två tiderna (reglaget i jämförelsen, #3485): fraction är andelen av canvasens bredd, 0 till 1, och
+   * hålls inom ett litet intervall från kanterna så att båda tiderna alltid syns en bit. Ger värdet som gäller.
+   */
+  setCompareSplit(fraction) {
+    this._cmpSplit = Math.min(0.97, Math.max(0.03, Number(fraction) || 0.5));
+    if (this.compareCanvas) { this._updateCompareClip(); this.invalidate(); }
+    return this._cmpSplit;
+  }
+  get compareSplit() { return this._cmpSplit ?? 0.5; }
+
+  /** Klippplanen ur kameran och skiljelinjens plats: ett plan genom kamerans läge och linjens båda ändar på skärmen, vänd så att höger är plus. */
+  _updateCompareClip() {
+    if (!this.compareCanvas) return;
+    const cam = this.camera, x = this._cmpSplit * 2 - 1;
+    cam.updateMatrixWorld();
+    const top = new THREE.Vector3(x, 1, 0.5).unproject(cam), bottom = new THREE.Vector3(x, -1, 0.5).unproject(cam);
+    const camPos = new THREE.Vector3().setFromMatrixPosition(cam.matrixWorld);
+    const plane = new THREE.Plane().setFromCoplanarPoints(camPos, top, bottom);
+    if (plane.distanceToPoint(new THREE.Vector3(Math.min(1, x + 0.1), 0, 0.5).unproject(cam)) < 0) plane.negate(); // höger om linjen ska vara plus
+    this._cmpPlaneB.copy(plane);
+    this._cmpPlaneA.copy(plane).negate();
+  }
+
+  /** Den andra lagerbildens rityta, tömd. */
+  compareContext() {
+    const ctx = this.compareCanvas.getContext('2d');
+    ctx.clearRect(0, 0, this.compareCanvas.width, this.compareCanvas.height);
+    return ctx;
+  }
+
+  /** Den andra bilden är nyritad: ladda upp den. */
+  commitCompare() { this.compareTex.needsUpdate = true; this.invalidate(); }
+
+  /** Är jämförelsen på? Då är den andra bilden skapad. */
+  get comparing() { return !!this.compareCanvas; }
+
+  /** Ritas klotet med mobilens halva upplösning? (Jämförelsen har samma bildstorlek som lagerbilden, också på mobil, #3550.) */
+  get mobileTexture() { return this._textureWidth === MOBILE_GLOBE_TEXTURE; }
+
+  /** Stänger jämförelsen: sfären, texturen och bilden frigörs (GPU-minnet ges tillbaka) och klotet visas som förut. */
+  disableCompare() {
+    if (!this.compareCanvas) return;
+    this.group.remove(this.compareMesh);
+    this.compareMesh.geometry.dispose(); this.compareMesh.material.dispose();
+    this.compareTex.dispose();
+    this.compareMesh = this.compareTex = null;
+    this.compareCanvas.width = this.compareCanvas.height = 0; // släpper bildens minne direkt
+    this.compareCanvas = null;
+    this.overlayMesh.material.clippingPlanes = null;
+    this.renderer.localClippingEnabled = false;
+    this.overlayMesh.material.needsUpdate = true;
+    this.detail?.reset();
+    this.invalidate();
+  }
+
   /** Ritar ett lager dämpat på lagerbilden (#235): först på en egen bild i samma storlek, som sedan
    *  läggs på med genomskinlighet alpha. Lagren sätter själva globalAlpha, så det går inte att dämpa direkt. */
-  drawFaded(draw, alpha) {
+  drawFaded(draw, alpha, target = null) {
     const W = this.overlayCanvas.width, H = this.overlayCanvas.height;
     if (!this.fadeCanvas) { this.fadeCanvas = document.createElement('canvas'); this.fadeCanvas.width = W; this.fadeCanvas.height = H; }
     const f = this.fadeCanvas.getContext('2d');
     f.clearRect(0, 0, W, H);
     draw(f, W, H);
-    const ctx = this.overlayCanvas.getContext('2d');
+    const ctx = target ?? this.overlayCanvas.getContext('2d'); // target: jämförelsens andra bild (enableCompare)
     ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(this.fadeCanvas, 0, 0); ctx.restore();
   }
 
@@ -250,7 +409,7 @@ export class Globe {
   }
 
   /** Utsnittet får användas om inget annat ställer sig i vägen. main.js byter ut den (upptäcktsvyn). */
-  detailAllowed() { return true; }
+  detailAllowed() { return !this.compareCanvas; } // i jämförelsen (#3484) är det av: utsnittet har bara ett år
 
   /** Lugn rörelse stannar också eventuell utrullning och ber om en sista, stilla bild. */
   setCalm(on) { this.calm = on; this.invalidate(); }
@@ -312,12 +471,21 @@ export class Globe {
    * eller Fokus anger den absolut); hjulet, + och −, dubbeltrycket och nypningen zoomar regionvyn med zoomBy.
    */
   setZoom(z) {
-    if (this.region) { this.zoom = Math.min(3.2, Math.max(0.8, z)); this.onZoom?.(this.zoom); return; }
-    this.zoom = Math.min(3.2, Math.max(0.8, z));
+    if (this.region) { this.zoom = Math.min(MAX_ZOOM, Math.max(0.8, z)); this.onZoom?.(this.zoom); return; }
+    this.zoom = Math.min(MAX_ZOOM, Math.max(0.8, z));
     this.camera.position.z = this.baseDist / this.zoom;
     this._refreshArcs();
     this.onZoom?.(this.zoom);
     this.invalidate();
+  }
+
+  /**
+   * Hur mycket avstånden mitt på skärmen som mest kan växa av zoomen (#3551): förstoringen vid största zoom delat med nuvarande. 1 när zoomen
+   * redan är störst. Klustringen (js/ui/clusters.js, canSplit) avgör med det om en klunga någonsin kan delas av att zooma in.
+   */
+  zoomGain() {
+    const d = this.baseDist, mag = z => (d - 1) / (d / z - 1);
+    return Math.max(1, mag(MAX_ZOOM) / mag(this.zoom));
   }
 
   /** Besökarens zoom med faktorn f: regionvyns zoom när den är öppen, annars globens. */
@@ -659,7 +827,8 @@ export class Globe {
     this.baseTex?.dispose();
     this.overlayTex?.dispose();
     this._textureWidth = width;
-    for (const canvas of [this.baseCanvas, this.overlayCanvas]) { canvas.width = width; canvas.height = width / 2; }
+    this.compareTex?.dispose();
+    for (const canvas of [this.baseCanvas, this.overlayCanvas, this.compareCanvas].filter(Boolean)) { canvas.width = width; canvas.height = width / 2; }
     this.fadeCanvas = null;
     if (this._land) this.drawBase(this._land);
     this.detail?.reset();
@@ -734,6 +903,7 @@ export class Globe {
     } else if (this._statusDue) this._needsRender = true; // en bild till när rörelsen har stannat, så att statusen blir den sista
     this.group.updateMatrixWorld();
     for (const { cb } of this.frameCallbacks) cb(t);
+    if (this.compareCanvas) this._updateCompareClip(); // kameran kan ha flyttats (zoom, förskjutning): skiljelinjen står kvar på skärmen
     this.renderer.render(this.scene, this.camera);
   }
 }

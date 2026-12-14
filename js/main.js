@@ -2,11 +2,13 @@
 // tidsreglaget skickar ut året → lagret väljer händelser → globen och panelen ritar om.
 // Ansvaret ligger i js/controllers/ (#402): val av händelse, fokusläget, faktarutor om riken och religioner,
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
-import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, CAT } from './model.js';
+import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, isPerson, CAT } from './model.js';
 import { capitalPointsNear, nearestCapitalPoint, isCapitalPointGroup, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
-import { buildIndex, search as searchIndex } from './search-index.js';
+import { buildIndex, search as searchIndex, isGroupQuery } from './search-index.js';
+import { isGlobal, hasPoint } from './global-events.js';
+import { createGlobalBox } from './ui/global-box.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
-import { applyStatic, setupLangPicker, takeReturnYear, LANG_INFO, ui } from './i18n.js';
+import { applyStatic, setupLangPicker, takeReturnYear, takeReturnView, LANG_INFO, ui } from './i18n.js';
 import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
 import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
@@ -21,14 +23,16 @@ import { MoonView } from './ui/moon.js';
 import { LayerMenu, loadViews } from './ui/layers.js';
 import { ReligionLegend, EmpireLegend, EmpireAreaPop } from './ui/legend.js';
 import { RoutePop } from './ui/routepop.js';
+import { ClusterList } from './ui/cluster-list.js';
 import { Help } from './ui/help.js';
+import { QuoteCard } from './ui/citat.js';
 import { Quiz } from './ui/quiz.js';
 import { Hunt, loadMissions } from './ui/uppdrag.js';
 import { Intro, loadIntro } from './ui/intro.js';
 import { TourPlayer, loadTours } from './ui/tour.js';
 import { LessonMode } from './ui/lesson.js';
 import { FlatMap } from './ui/flatmap.js';
-import { downloadPoster } from './ui/poster.js';
+import { downloadPoster, baseMapNoteText } from './ui/poster.js';
 import { Feedback } from './ui/feedback.js';
 import { Sheet } from './ui/sheet.js';
 import { ViewMenu, ExtraMenu } from './ui/viewmenu.js';
@@ -40,19 +44,23 @@ import { createFacts } from './controllers/facts.js';
 import { createFocus } from './controllers/focus.js';
 import { createDetailFocus } from './controllers/detail-focus.js';
 import { createRender } from './controllers/render.js';
+import { createFlow } from './controllers/flow.js';
 import { createPlayback } from './controllers/playback.js';
 import { createRange } from './controllers/range.js';
 import { createLabels } from './controllers/labels.js';
+import { createRouteView } from './controllers/linjer.js';
 import { createPlaces } from './controllers/places.js';
 import { createRegion } from './controllers/region.js';
 import { createGround } from './controllers/ground.js';
 import { createAddress } from './controllers/address.js';
 import { createJumpBack } from './controllers/jump-back.js';
+import { createRestart } from './controllers/restart.js';
+import { createJustNu } from './ui/justnu.js';
 import { createLinkNotice } from './controllers/link-notice.js';
 import { createPresentation } from './controllers/presentation.js';
-import { startView, WIDE_QUERY } from './start-view.js';
+import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView, saveView } from './start-view.js';
 import { TeacherGuide } from './ui/teacher.js';
-import { createSurfaces, OVERLAY_IDS } from './surfaces.js';
+import { createSurfaces } from './surfaces.js';
 import { areaAt } from './area-lookup.js';
 
 const $ = id => document.getElementById(id);
@@ -96,10 +104,10 @@ async function start() {
     // Regionvyns skarpa grundkarta (#1641): samma ritning som globens utsnitt, med den finare kusten när den har laddats
     // I den skarpa kartan vid stark inzoomning (#2572, widths.fine) hämtas den finare kusten första gången och kartan ritas om med den
     base: (ctx, W, H, widths) => {
-      if (widths.fine && !globe.detail.fineLand) globe.detail.loadFineLand()?.then(land => { if (land) flatMap.regionLayersChanged(); });
+      if (widths.fine && globe.baseIsToday !== false && !globe.detail.fineLand) globe.detail.loadFineLand()?.then(land => { if (land) flatMap.regionLayersChanged(); });
       // Platsens karta (#2699): papperskartans yta och vatten; sjöarna och floderna hämtas första gången och kartan ritas om med dem
       if (widths.region && !waterLoaded()) loadWater().then(w => { if (w) flatMap.regionLayersChanged(); });
-      const land = globe.detail.fineLand ?? globe._land;
+      const land = globe.baseLand();
       if (land) (widths.region ? paintRegionBase : paintBase)(ctx, W, H, land, widths);
     },
     onToggle: open => {
@@ -128,15 +136,22 @@ async function start() {
   // Funktionerna fylls i när varje controller skapas längre ner; anropen sker först efter starten.
   const narrow = matchMedia('(max-width: 760px)');
   const app = { $, data, views, state, store, registry, globe, flatMap, narrow, surfaces: createSurfaces() }; // surfaces: stängregistret (#894)
+  // Listan över en klunga som inte kan delas (#3551): ett tryck på en rad öppnar händelsen, som ett tryck på en enskild markör. Samma ruta på globen och i Platt karta.
+  app.clusterList = flatMap.clusterList = new ClusterList($('cluster-list'), {
+    onSelect: id => app.select(id),
+    fallbackFocus: () => (!$('flat-view').hidden ? $('flat-canvas') : $('globe-canvas')),
+  });
   // Hela tillståndet som JSON (#403): år, kamera, fokus, lager, kategorier och Lugn rörelse. Används av #64/#501.
   app.snapshot = () => toJSON(state, globe.view);
   // Det lagren får när de skapas: klotet, datan och vägar tillbaka till main.js (omritning, faktarutor)
   let glyphRaf = 0;
   const env = {
     globe, data, labelsEl: $('labels'), registry,
-    refresh: () => app.refresh(),
+    // Lagren anropar de här när något har laddats (riken, gränser, vägar, symboler, bilder): jämförelsens andra bild, som annars bara ritas om när
+    // ett val ändras (paintKey i js/compare-rules.js), ritas då om också (#3485)
+    refresh: () => { app.compare?.invalidate(); app.refresh(); },
     // En symbol som laddas klart ritas in på lagerbilden (en omritning per bildruta räcker)
-    refreshSoon: () => { cancelAnimationFrame(glyphRaf); glyphRaf = requestAnimationFrame(() => app.refresh()); },
+    refreshSoon: () => { app.compare?.invalidate(); cancelAnimationFrame(glyphRaf); glyphRaf = requestAnimationFrame(() => app.refresh()); },
     showReligionFacts: id => app.showReligionFacts(id),
     showEmpireFacts: (...args) => app.showEmpireFacts(...args),
   };
@@ -184,7 +199,7 @@ async function start() {
 
   const timeline = new Timeline({
     track: $('track'), thumb: $('thumb'), segs: $('track-segments'), ticks: $('ticks'),
-    dots: $('track-dots'), ffMarks: $('track-ff'), chapters: $('track-chapters'), warMarks: $('track-war'), markNote: $('timeline-mark-note'), scaleNote: $('timeline-scale-note'), playBtn: $('btn-play'), playIcon: $('play-icon'), pauseNote: $('pause-note'), pauseText: $('pause-text'),
+    zones: $('track-zones'), dots: $('track-dots'), ffMarks: $('track-ff'), chapters: $('track-chapters'), warMarks: $('track-war'), markNote: $('timeline-mark-note'), scaleNote: $('timeline-scale-note'), playBtn: $('btn-play'), playIcon: $('play-icon'), pauseNote: $('pause-note'), pauseText: $('pause-text'),
     pauseGo: $('pause-go'), status: $('screen-reader-status'),
     stepBtns: document.querySelectorAll('.step[data-step]'), speedBtn: $('btn-speed'),
   });
@@ -210,10 +225,11 @@ async function start() {
   ff.setSurpriseRange(() => timeline.focus);
   const yearJump = setupYearJump(timeline, {
     button: $('year-jump'), pop: $('jump-pop'), input: $('jump-input'), msg: $('jump-msg'), epochs: $('jump-epochs'),
-    events: data.events, onJump: () => { app.range?.close(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755)
+    events: data.events, onJump: (y, tl) => { if (tl !== timeline) return; app.range?.close(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755); bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
     onSelect: id => app.select(id, false), // raderna i datumresultatet (#590); året är redan rätt
     onOpen: () => app.surfaces.opened('jump'), // årshoppet och intervallformuläret stänger varandra (#1141)
   });
+  app.yearJump = yearJump; // jämförelsens andra årtal öppnar samma ruta (attach, #3485)
   app.surfaces.register('jump', 'popover', () => yearJump.close(), { isOpen: () => !$('jump-pop').hidden, opener: $('year-jump') });
 
 
@@ -223,8 +239,33 @@ async function start() {
       tagCount: tag => data.events.filter(e => hasTag(e, tag) && isVisibleReview(e.review)).length } });
   // En vy med tagg (#555), till exempel Framsteg, visar bara händelser med taggen
   layers.onTag = tag => { store.setTag(tag); panel.tag = tag; app.refresh?.(); };
-  // Första besöket börjar i den vy som datan utser. En delad länk ställs in efteråt och får alltid företräde.
-  if (views?.defaultView) layers.applyView(views.defaultView);
+  // Startvyn (#2559): ett nytt besök börjar i den vy som datan utser (defaultView, Visste du?-korten utan riken), ett sparat
+  // uttryckligt vyval går före den, och en delad adress börjar som förut i linkView. Länkens egna lager, en tur och en lektion
+  // ställs in efteråt (adressen) och får alltid företräde. Bara ett tryck på en vy i Lager sparas; Återställ startvyn tar bort valet.
+  const firstView = chooseStartView({
+    shared: hasSharedAddress({ hash: location.hash, search: location.search }), saved: readSavedView(),
+    defaultView: views?.defaultView ?? null, linkView: views?.linkView ?? null, ids: views?.views?.map(v => v.id) ?? [],
+  });
+  if (firstView) layers.applyView(firstView);
+  // Raden vid kortet syns så länge startvyn är vald, och leder vidare till riken och resten av Lager
+  const startLine = $('ff-start');
+  layers.onViewChange = id => { startLine.hidden = !views?.defaultView || id !== views.defaultView; };
+  layers.onViewChange(layers.currentView());
+  layers.onChoose = id => {
+    saveView(id);
+    if ((id ?? views?.defaultView) === views?.defaultView && ff.openForStart()) app.refresh?.();
+  };
+  // Återställ vyn (#3501): startförvalet som vid ett första besök. Som Återställ i Lager, men Visste du?-kortet öppnas som vid starten
+  // (hopfällt i smal skärm), så att läget efteråt är detsamma som när sidan öppnas utan sparat val
+  app.restoreStartPreset = () => {
+    if (!views) return;
+    layers.applyView(views.defaultView ?? 'standard', true);
+    layers.restoreUncontrolled(); // Mina lager (Behåll mina lager, ögonblick) som vid starten; en länk kan ha slagit av dem
+    saveView(null);
+    if (ff.openForStart(true)) app.refresh?.();
+  };
+  $('ff-start-empires').addEventListener('click', () => { layers.set('areas', true); layers.onChange('areas', true); });
+  $('ff-start-layers').addEventListener('click', () => layers.open());
   // Raden "Översikt: ett urval … Visa alla" (#1139) gör samma sak som Standard i Lager: alla händelser, samma lager
   panel.onShowAllEvents = () => layers.applyView('standard');
   panel.onEnableEvents = () => {
@@ -243,7 +284,7 @@ async function start() {
   const empireLegendButton = document.createElement('button');
   empireLegendButton.type = 'button';
   empireLegendButton.className = 'link-btn empire-legend-button';
-  empireLegendButton.textContent = views?.empireLegend?.show ?? 'Vilket rike?';
+  empireLegendButton.textContent = views?.empireLegend?.show ?? 'Vilket område?';
   empireLegendButton.setAttribute('aria-controls', 'empire-legend');
   empireLegendButton.setAttribute('aria-expanded', 'false');
   // Knappen hör till Lagermenyns första nivå: Riken kan vara på i en färdig vy utan att
@@ -258,6 +299,8 @@ async function start() {
   relLegend.names = new Map(data.polities.map(p => [p.name.en, t(p.name)]));
   // Visa som vanligt / Dämpa i teckenförklaringen ändrar valet "Behåll mina lager" i Lager (#235)
   relLegend.onKeep = on => { layers.set('keep', on); app.refresh(); };
+  // Välj lager i rutan Lager medan du följer, under ett tema (#3467): öppnar Lager, samma meny och samma val som annars
+  relLegend.onChooseLayers = () => layers.open();
   // Markering när man pekar (#271): musen eller tangentbordets fokus på en religion i undermenyn, i Fokus eller i
   // teckenförklaringen lyser upp religionens områden och tonar ner de andra. I mobilen trycker man på religionen i
   // teckenförklaringen (tryck i Lager och Fokus gör redan något annat); markeringen ligger kvar tills man trycker igen.
@@ -333,7 +376,7 @@ async function start() {
   };
   applyLayers();
   // Controllerna (#402). Ordningen följer den gamla main.js, så att lyssnarna kopplas i samma ordning.
-  Object.assign(app, { timeline, panel, ff, layers, relLegend, empireLegend, empireLegendButton, routePop, applyLayers });
+  Object.assign(app, { timeline, panel, ff, layers, relLegend, empireLegend, empireLegendButton, routePop, detailSheet, applyLayers });
   const selection = createSelection(app);
   const facts = createFacts(app);
   Object.assign(app, { select: selection.select, orientToPanelHighlight: selection.orientToPanelHighlight,
@@ -357,10 +400,38 @@ async function start() {
   // Fokus (att följa ett krig, rike, en religion eller resa) stoppas av lektionsläget (#795) och av de andra lägen som
   // tabellen MODE_RULES i js/state.js säger (#893): en länk i en faktaruta eller en gammal adress kan inte släppa låset
   const startFocus = (key, opts) => (store.canEnter('fokus') ? focusCtl.startFocus(key, opts) : Promise.resolve(false));
-  Object.assign(app, { startFocus, endFocus: focusCtl.endFocus, founding: focusCtl.founding, focusMenu: focusCtl.focusMenu, showFocusFacts: focusCtl.showFacts, clearFocusNotice: focusCtl.clearNotice });
+  // Platskortet göms i litet läge medan platsens karta är öppen i stående mobil (css/style.css, #3345): att be om det (Om platsen, ett tryck på
+  // platsen, Enter) ska då också lyfta arket, annars hände ingenting synligt
+  const showFocusFacts = () => {
+    const wasHidden = narrow.matches && $('app').classList.contains('region-view') && !$('detail').hidden && detailSheet.state === 'closed';
+    if (wasHidden) detailTitle = ''; // kortet har inte setts: rubriken läses upp som när det öppnas (panel.onDetailChange)
+    focusCtl.showFacts();
+    if (!wasHidden) return;
+    detailSheet.set('half');
+    $('detail').querySelector('h3')?.focus({ preventScroll: true }); // fokus på rubriken som för ett nyöppnat platskort (#1260); ritades medan kortet var dolt
+  };
+  Object.assign(app, { startFocus, endFocus: focusCtl.endFocus, founding: focusCtl.founding, focusMenu: focusCtl.focusMenu, showFocusFacts, clearFocusNotice: focusCtl.clearNotice });
+  // Rutan Hela jorden (#3386): en rad öppnar faktarutan; året står redan rätt
+  app.globalBox = createGlobalBox({ onSelect: id => app.select(id, false) });
+  app.justNu = createJustNu(app); // raden Just nu ersätter underrubriken i Fokus (#3466); ritas av omritningen nedan
   const render = createRender(app);
   Object.assign(app, { render, refresh: render.refresh, syncNameScale: render.syncNameScale, storyFor: render.storyFor });
+  // Flödesmotorn (#399): bara i provläget ?flodesprov=1, annars null och ingenting skapas (js/controllers/flow.js, docs/flodesmotor.md)
+  app.flow = createFlow(app);
+  // Jämför två tider (#248, steg 1 #3484, steg 3 #3485): knappen Jämför och provparametern ?jamfor=<år>. Gränssnittet och styrningen hämtas först vid
+  // första trycket (eller med parametern), så att startsträckan för besökare är oförändrad; innan dess är app.compare null och render.js ritar inget extra
+  app.compare = null;
+  let compareBar = null;
+  const loadCompare = () => (compareBar ??= import('./ui/comparebar.js').then(m => { const bar = m.createCompareBar(app); app.compare = bar.compare; return bar; })
+    .catch(err => { compareBar = null; console.error('Jämförelsen kunde inte laddas', err); return null; }));
+  $('btn-compare').addEventListener('click', async () => (await loadCompare())?.toggle());
+  // En delad länk med j och js (#3550): adressen öppnar jämförelsen. Ger null när det gick, annars varför det inte får (compare.blocked), eller 'load' när modulen inte gick att hämta
+  app.openCompare = async o => { const bar = await loadCompare(); return bar ? bar.open(o) : 'load'; };
+  if (/[?&]jamfor=/.test(location.search)) {
+    Promise.all([loadCompare(), import('./controllers/compare.js')]).then(([bar, m]) => { const y = m.compareYear(); if (bar && y !== null) bar.begin({ year: y }); });
+  }
   const jumpBack = createJumpBack(app);
+  app.jumpBack = jumpBack; // ett tema som börjar vid sin första händelse erbjuder vägen tillbaka (#3467, js/controllers/focus.js)
   ff.onSurprise = fact => jumpBack.run(() => {
     timeline.pause();
     timeline.year = fact.show[0];
@@ -369,6 +440,7 @@ async function start() {
   }, $('ff-surprise'));
 
   const labels = createLabels(app);
+  app.routeView = createRouteView(app); // vald linje, linjens namn och Visa linjen på kartan (#3463)
   Object.assign(app, { labelText: labels.labelText, fillLabel: labels.fillLabel });
 
   app.playback = createPlayback(app);
@@ -410,7 +482,7 @@ async function start() {
     if (selection) $('btn-focus').focus({ preventScroll: true });
   });
   // Knappen Fakta i fokusraden öppnar faktarutan eller kortet för det man följer igen (#170); posten i js/focus/ vet vilket
-  $('focus-facts').addEventListener('click', () => focusCtl.showFacts());
+  $('focus-facts').addEventListener('click', () => showFocusFacts());
   panel.onThemeEvent = id => app.select(id, !app.tour?.active); // i en tur styr steget året: en rad i platsens kort hoppar inte (#1163)
   panel.onEndTheme = () => {
     app.endFocus();
@@ -450,8 +522,8 @@ async function start() {
   // när dialogen visar dem (Om källorna laddar alla händelsers källor först)
   ff.onSources = f => sources.open(() => f.kind === 'empire' ? f.sources
     : [...new Set(f.events.flatMap(id => data.byId[id]?.sources ?? []))], f.kind ? 'card' : 'funfact'); // rätt ord överst (#1860)
-  panel.onSources = () => sources.open(); // knappen Om källorna under (i) vid granskningsstatusen (#310)
-  panel.onAboutSources = () => sources.open(null, 'card');
+  panel.onSources = opener => sources.open(null, 'funfact', opener); // knappen Om källorna under (i) vid granskningsstatusen (#310)
+  panel.onAboutSources = opener => sources.open(null, 'card', opener); // knappen i kortet: kortet står kvar under Källor (#3522)
   sources.onSettings = (...a) => app.refresh(...a);
 
   // Mobilpanelen (#239): när man drar i globen stängs Samtidigt-kortet, så att globen syns. Ett tryck räknas inte.
@@ -473,6 +545,8 @@ async function start() {
     const lift = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        const route = narrow.matches ? app.routeView?.liftPx() : null; // linjens klickruta ligger längst ner och går före faktarutans lyft (#3463)
+        if (route != null) return globe.setViewLift(route);
         const st = narrow.matches && !$('detail').hidden ? detailSheet.state : null;
         if (st === 'full') return;
         // Under en guidad tur lyfter turens kort klotet (js/ui/tour.js), annars inget lyft
@@ -483,6 +557,7 @@ async function start() {
       });
     };
     detailSheet.onChange = lift;
+    app.relift = lift; // linjernas klickruta tar bort sitt lyft av klotet när den stängs (js/controllers/linjer.js)
     window.addEventListener('resize', lift);
   }
   // Platsraden i faktarutan (#312, bara smal skärm): fäller ihop rutan till litet läge och visar markören på globen
@@ -495,17 +570,23 @@ async function start() {
     target.focus({ preventScroll: true });
   };
   panel.onShowPlace = e => {
+    if (!hasPoint(e)) return; // en global händelse (#3386) har ingen plats att visa; faktarutan har då ingen sådan knapp
     detailSheet.set('closed');
     globe.flyTo(e._lat, e._lon);
     flatMap.reveal(e._lat, e._lon);
   };
 
   let popClick = 0; // räknar klick, så att en sen klickruta inte visas efter ett nytt klick
-  // Klick nära en väg eller resa som syns (#38) visar klickrutan. Sant om en väg träffades.
-  const routeClick = (ll, x, y) => {
-    const rh = ll && routes.enabled && routes.hitTest(ll.lon, ll.lat);
-    if (rh) routePop.show(rh, x, y);
-    return !!rh;
+  // Klick nära en väg eller resa som syns (#38) visar klickrutan; den närmaste linjen inom träffytan i skärmpixlar väljs (#3463,
+  // js/controllers/linjer.js). Sant om en väg träffades.
+  const routeClick = (ll, x, y, pointerType) => !!app.routeView.pick(ll, x, y, pointerType);
+  // Händelsens yta (footprint, #3461, beslut 2026-12-12): ett klick i en yta som syns öppnar händelsens faktaruta. Ytan ritas inte i
+  // platsens karta (regionvyn), så där tar den inget klick. Sant om en yta träffades.
+  const footprintClick = ll => {
+    if (!ll || app.region?.globeOpen || (!flatMap.hidden && flatMap.region)) return false;
+    const e = layer.footprintAt(ll.lon, ll.lat);
+    if (e) app.select(e.id);
+    return !!e;
   };
   const pickEmpireArea = (ll, x, y, tol = null) => {
     showEmpireAreaTip(null);
@@ -530,7 +611,7 @@ async function start() {
     empireAreaTip.style.top = `${Math.max(8, point.y - host.top + 16)}px`;
   };
   const higherPriorityAreaAt = ll => !!(ll && (
-    routes.enabled && routes.active.length && routes.hitTest(ll.lon, ll.lat)
+    app.routeView.hitAt(ll, 'mouse')
     || religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat)
   ));
   // Romben för en stat utan känd gräns (#2930) i Platt karta: STATE_HIT_MOUSE_PX runt den med mus, STATE_HIT_TOUCH_PX med finger
@@ -575,7 +656,8 @@ async function start() {
   flatMap.onMapClick = (ll, x, y, pointerType) => {
     showEmpireAreaTip(null);
     relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); popClick++;
-    if (routeClick(ll, x, y)) return;
+    if (routeClick(ll, x, y, pointerType)) return;
+    if (footprintClick(ll)) return; // händelsens yta (#3461); ritas inte i platsens karta, så den tar inget klick där
     const rh = ll && religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat);
     if (rh) { showReligionPop(rh, ll, x, y); return; }
     // sist: platsens kort (#1161). Platt vy har inget dubbeltryck som zoomar, men med finger väntar trycket ändå lite (#1978): kortet
@@ -592,7 +674,9 @@ async function start() {
     app.select(hit ? hit.userData.event.id : null);
     const ll = globe.pickLatLon(x, y);
     // Händelsemarkörer har företräde, sedan vägar och resor (de ritas ovanpå områdena)
-    if (!hit && routes.active.length && routeClick(ll, x, y)) return;
+    if (!hit && routes.active.length && routeClick(ll, x, y, pointerType)) return;
+    // Händelsens yta (#3461): skuggbandet 1919 öppnar händelsens faktaruta, som markören. Markörer och vägar har företräde
+    if (!hit && footprintClick(ll)) return;
     // Annars: vilken religion ligger under klicket? (#166)
     let rh = null;
     if (!hit && religions.enabled && !state.faded.has('religions') && religions.active.length) {
@@ -623,15 +707,19 @@ async function start() {
   // Tidslinjen, Samtidigt, Lager och Fokus fungerar som vanligt medan den är öppen.
   // Vyväljaren (#651): Glob, Platt karta och Upptäcktsresor
   app.viewMode = new ViewMode({ globe: $('btn-globe'), flat: $('btn-flat'), discovery: $('btn-discovery') }, { flatMap, layers });
+  const POSTER_NOTICE_MS = 8000;
   posterButton.addEventListener('click', async () => {
     if (!poster) return;
     posterButton.disabled = true;
     try {
       await Promise.all([loadSources(), loadAllEventDetails()]);
-      await downloadPoster({
+      const { filename } = await downloadPoster({
         baseCanvas: globe.baseCanvas, overlayCanvas: globe.overlayCanvas,
-        year: Math.floor(timeline.year), events: data.events.filter(event => isVisibleReview(event.review)), srcById: data.srcById,
+        year: Math.floor(timeline.year), events: data.events.filter(event => isVisibleReview(event.review) && !isPerson(event)), srcById: data.srcById, // personer bara i temat (#2644)
+        mapNote: baseMapNoteText(registry.legend(state).baseNote), // märkningen när grundkartan inte är dagens (#1420)
       });
+      // Nedladdningen startar utan något annat tecken (#3496): besked-raden (#1324) säger vad som sparas och var det hamnar
+      app.linkNotice.showText(ui('poster.saved', { name: filename }), { ms: POSTER_NOTICE_MS });
     } catch (err) {
       console.error(err);
       window.alert(ui('poster.error'));
@@ -643,13 +731,14 @@ async function start() {
   // knappen som öppnade menyn, så att stängregistret och fokus beter sig som vid ett vanligt stängande.
   document.addEventListener('click', e => {
     const x = e.target.closest?.('.menu-x');
-    const opener = x && { 'layer-menu': 'btn-layers', 'focus-menu': 'btn-focus', 'tour-menu': 'btn-tour' }[x.closest('.layer-menu')?.id];
+    const opener = x && { 'layer-menu': 'btn-layers', 'focus-menu': 'btn-focus', 'theme-menu': 'btn-themes', 'tour-menu': 'btn-tour' }[x.closest('.layer-menu')?.id];
     if (opener) $(opener).click();
   });
-  // Escape stänger Platt vy, men först det som ligger ovanpå (menyer, Hjälp, förslagsformuläret, panelen, faktarutan)
+  // Escape stänger Platt vy, men först det som ligger ovanpå: varje yta i stängregistret (menyer, Hjälp, förslagsformuläret, panelen,
+  // popoverna; #3495 ersatte den handskrivna listan, som saknade Språk, Meny, Mer och Turer) och faktarutan, som inte är anmäld
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || flatMap.hidden) return;
-    const open = OVERLAY_IDS.some(id => !$(id).hidden);
+    const open = app.surfaces.anyOpen() || !$('detail').hidden;
     // Escape i turens kort avslutar turen (js/ui/tour.js), inte Platt vy
     if (open || $('app').classList.contains('panel-open') || $('tour-card').contains(document.activeElement)) return;
     flatMap.setOpen(false);
@@ -670,7 +759,7 @@ async function start() {
   panel.onYear = year => { timeline.year = year; };
 
   // Rikenas namn ritas med IM Fell English, rita om när typsnittet har laddats
-  document.fonts?.ready.then(() => app.refresh());
+  document.fonts?.ready.then(() => { app.compare?.invalidate(); app.refresh(); }); // typsnitten ändrar textmåtten på lagerbilderna
 
   // Menyerna uppe till höger och sidopanelen: en öppnad yta stänger sin grupp (js/surfaces.js, #894)
   const { surfaces } = app;
@@ -678,16 +767,45 @@ async function start() {
   const mapOpener = () => !$('flat-view').hidden ? $('flat-canvas') : $('globe-canvas');
   empireAreaPop.onClose = () => { empireAreaPop.hide(); mapOpener().focus({ preventScroll: true }); };
   surfaces.watch('empire-pop', $('empire-pop'), 'popover', () => empireAreaPop.hide(), { opener: mapOpener });
-  // Platskortet (#1865) stänger som krysset (platsen följs kvar) och har egen Escape-lyssnare i panel.js, så det är inte med i det centrala Escape
+  // Religionens och vägens ruta på kartan är popovers som rikets (#3495): de stod förut bara i den handskrivna listan OVERLAY_IDS
+  surfaces.watch('religion-pop', $('religion-pop'), 'popover', () => relLegend.hidePop(), { opener: mapOpener });
+  surfaces.watch('route-pop', $('route-pop'), 'popover', () => routePop.hide(), { opener: mapOpener });
+  // Listan över en klunga (#3551) är också en popover: krysset, tryck utanför och Escape stänger den, och fokus går tillbaka till klungknappen
+  surfaces.watch('cluster-list', $('cluster-list'), 'popover', refocus => app.clusterList.hide(refocus ? 'anchor' : null), { opener: () => app.clusterList.anchor });
+  // Platskortet (#1865) stänger som krysset (platsen följs kvar) och har egen Escape-lyssnare i panel.js, så det är inte med i det centrala Escape.
+  // En dialog stänger kortet (#3495), utom när den öppnades inifrån kortet (Hjälpens ordförklaringar #2471, Förslag om platsen)
   const placeCardOpen = () => !$('detail').hidden && $('detail').classList.contains('detail-place');
-  surfaces.register('place-card', 'kort', () => { if (placeCardOpen()) app.select(null, false); }, { isOpen: placeCardOpen, central: false });
-  surfaces.register('layers', 'meny', () => layers.close());
-  surfaces.register('focus', 'meny', () => app.focusMenu.close());
+  surfaces.register('place-card', 'kort', (refocus, by) => {
+    if (!placeCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
+    app.select(null, false);
+  }, { isOpen: placeCardOpen, central: false });
+  // Händelsekortet (faktarutan för en händelse, ett rike eller en religion; #3522, stängregeln del 3) står i samma grupp: en öppnad meny
+  // eller dialog stänger det, så att det inte står kvar bakom med ett täckt kryss. Som platskortet står det kvar när dialogen öppnades
+  // inifrån kortet (månvyn, Hjälpens ordförklaringar, Förslag, Om källorna), och Escape och krysset är dess egna (panel.js). Samtidigt-
+  // panelen stänger det bara i smal skärm: i bred skärm delar de läsyta (#998). Kortet anropar inte opened(), så det stänger inget själv.
+  const eventCardOpen = () => !$('detail').hidden && !$('detail').classList.contains('detail-place');
+  surfaces.register('event-card', 'kort', (refocus, by) => {
+    if (!eventCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
+    if (by === 'panel' && !narrow.matches) return;
+    app.select(null, false);
+  }, { isOpen: eventCardOpen, central: false });
+  // Menyerna stängs av det centrala Escape (#3495; förut egna lyssnare i varje meny) och lägger då fokus på sin knapp som förut.
+  // isOpen gör att lägena (Platt vy, Fokus, regionvyn) ser dem genom surfaces.anyOpen().
+  const menu = (id, isOpen, close, button) => surfaces.register(id, 'meny', refocus => {
+    if (!isOpen()) return;
+    close();
+    if (refocus) $(button).focus({ preventScroll: true });
+  }, { isOpen, central: true });
+  menu('layers', () => !$('layer-menu').hidden, () => layers.close(), 'btn-layers');
+  menu('focus', () => !$('focus-menu').hidden, () => app.focusMenu.close(), 'btn-focus');
+  surfaces.register('themes', 'meny', () => focusCtl.themeMenu.close(false), { isOpen: () => focusCtl.themeMenu.isOpen, opener: $('btn-themes'), central: true }); // Teman (#3465)
   // Mobilens Meny och datorns Mer stängs när en annan meny öppnas, till exempel språklistan (#1167)
-  surfaces.register('viewmenu', 'meny', () => { if (viewMenu.isOpen) viewMenu.set(false); });
-  surfaces.register('extra', 'meny', () => { if (extraMenu.isOpen) extraMenu.set(false); });
+  menu('viewmenu', () => viewMenu.isOpen, () => viewMenu.set(false), 'more-toggle');
+  menu('extra', () => extraMenu.isOpen, () => extraMenu.set(false), 'btn-more');
   panel.onOpen = () => { surfaces.opened('panel'); app.orientToPanelHighlight(); };
   layers.onOpen = () => surfaces.opened('layers');
+  viewMenu.onOpen = () => surfaces.opened('viewmenu'); // Meny och Mer anmäler sig som öppnade (#3533): de stänger Hoppa till år och andra menyer också med tangentbord
+  extraMenu.onOpen = () => surfaces.opened('extra');
   // Under en tur väntar Samtidigt (#1865): knappen är inaktiv så länge klassen touring står på sidan (turen, lektionen och slutkortet)
   const syncPanelWait = () => panel.setWaiting($('app').classList.contains('touring'));
   new MutationObserver(syncPanelWait).observe($('app'), { attributes: true, attributeFilter: ['class'] });
@@ -697,10 +815,25 @@ async function start() {
   // på sitt år (lagret Händelser och händelsens kategori slås på om de är av); resten börjar följas i Fokus.
   let eventIndex = null;
   app.focusMenu.searchEvents = q => {
-    eventIndex ??= buildIndex({ events: data.events }, { t, visible: isVisibleReview }).filter(it => it.type === 'event');
+    // Globala händelser (#3386) går att söka; platsen är då Hela jorden
+    eventIndex ??= buildIndex({ events: [...data.events, ...data.globalEvents] }, { t, visible: isVisibleReview }).filter(it => it.type === 'event');
     return searchIndex(eventIndex, q, 30).map(it => ({
       key: `event:${it.id}`, label: it.title, from: it.start, to: it.end,
-      sub: [formatEventTime(it.ref), it.place].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
+      sub: [formatEventTime(it.ref), it.place || (isGlobal(it.ref) ? ui('global.place') : '')].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
+    }));
+  };
+  // Linjer (#3462): handelsvägar, kablar, järnvägar och skuggband söks på namnet och på orden i den kopplade händelsen (route.event).
+  // Resorna (kind voyage) har sin egen grupp under Resor och finns inte här. Vägarna hämtas efter starten; tills de har kommit finns inga träffar.
+  let routeList = null, lineIndex = null;
+  loadRoutes().then(list => { routeList = list; lineIndex = null; }).catch(err => console.error(err));
+  app.focusMenu.searchLines = q => {
+    if (!routeList) return [];
+    lineIndex ??= buildIndex({ routes: routeList, events: [...data.events, ...data.globalEvents] }, { t, visible: isVisibleReview, eventById: id => data.byId[id] }).filter(it => it.type === 'line');
+    // Frågan "linjer" är gruppens eget namn: då visas alla linjer, i tidsordning
+    const hits = isGroupQuery(q, ui('focus.tab.lines')) ? [...lineIndex].sort((a, b) => a.start - b.start) : searchIndex(lineIndex, q, 30);
+    return hits.map(it => ({
+      key: `line:${it.id}`, label: it.title, from: it.start, to: it.end,
+      sub: [ui(`route.kind.${it.ref.kind}`), formatEventTime(it.ref)].join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
     }));
   };
   // Vad hände här? (#15): fliken Plats söker i platsnamnen som redan finns i händelserna och listar händelserna inom radien
@@ -710,8 +843,24 @@ async function start() {
     key: `event:${e.id}`, label: t(e.title), approximate,
     sub: [formatEventTime(e), t(e.place)].filter(Boolean).join(' · '), color: CAT[e.category]?.color ?? 'var(--brass)',
   }));
+  // Väljer man en linje i sökningen (#3462) slås lagret Linjer på, tiden flyttas till linjens början, kameran vrids mot linjens
+  // mitt och linjens ruta öppnas mitt i bilden: samma ruta som ett klick på linjen ger. Linjer har inget eget fokus (js/focus/route.js gäller resor).
+  const showLine = async id => {
+    const route = (routeList ?? await loadRoutes()).find(r => r.id === id);
+    if (!route) return;
+    timeline.pause();
+    if (!layers.on.routes) { layers.set('routes', true); layers.onChange('routes', true); }
+    if (!panel.filters.has(route.category)) $('filters').querySelector(`[data-cat="${route.category}"]`)?.click();
+    if (state.focus) app.endFocus(false);
+    timeline.year = route.start;
+    const path = route.legs.flatMap(leg => leg.path), mid = path[Math.floor(path.length / 2)];
+    if (mid) { globe.flyTo(mid[1], mid[0]); flatMap.reveal(mid[1], mid[0]); }
+    // Rutan öppnas när linjen har ritats för det nya året; ritas den för tidigt döljer omritningen den, eftersom vägen då inte syns än
+    requestAnimationFrame(() => requestAnimationFrame(() => routePop.show({ route, leg: route.legs[0] }, innerWidth / 2, innerHeight / 2)));
+  };
   const follow = app.focusMenu.onPick;
   app.focusMenu.onPick = key => {
+    if (key.startsWith('line:')) return showLine(key.slice(5));
     if (!key.startsWith('event:')) return follow(key);
     const e = data.byId[key.slice(6)];
     if (!e) return;
@@ -748,24 +897,46 @@ async function start() {
   };
   // Inställningar (#1574): rörelse och pauser, flyttade från Lager till Mer
   const settingsCard = new Help({ root: $('settings'), button: $('btn-settings'), close: $('settings-close') });
+  // Om projektet (#3414): samma kort som Inställningar; raderna längst ned öppnar förslagsformuläret och Om källorna
+  const aboutCard = new Help({ root: $('about'), button: $('btn-about'), close: $('about-close') });
+  // Dagens citat (#2617, del av #566): kortet ritas när knappen trycks (QuoteCard före Help), och knappen hoppar till citatets år.
+  // Har citatet en händelse öppnas faktarutan för den, annars visas bara året. I en tur eller lektion med låst tid hoppar knappen inte.
+  const quoteCard = new QuoteCard({ root: $('quote'), body: $('quote-body'), button: $('btn-quote'), strip: $('quote-strip'), stripBody: $('quote-strip-body') }, data,
+    { canGo: () => !timeline.locked && !timeline.focusLocked });
+  const quoteHelp = new Help({ root: $('quote'), button: $('btn-quote'), close: $('quote-close') });
+  quoteCard.renderStrip(); // raden i toppen (#3558) ritas direkt, utan att någon meny öppnas
+  quoteCard.onGo = q => {
+    if (timeline.locked || timeline.focusLocked) return;
+    quoteHelp.close(false);
+    timeline.pause();
+    app.endFocus(false);
+    app.range?.close();
+    timeline.year = q.year;
+    if (q.event && data.byId[q.event]) app.select(q.event, false);
+    else app.refresh();
+  };
   // Besökarnas förslag (docs/feedback.md): från Hjälp och från faktarutans "Rapportera faktafel"
   const feedback = new Feedback($('feedback'));
   $('help-feedback').addEventListener('click', () => { help.close(false); feedback.open({ opener: $('btn-help') }); });
   $('btn-feedback').addEventListener('click', () => feedback.open({ opener: $('btn-feedback') })); // Lämna förslag i Mer (#1575)
   sources.onFeedback = () => { sources.hide(); feedback.open({ opener: $('btn-sources') }); }; // och i raden om projektet i Om källorna
+  // Om projektet (#3414): kortet stängs först, och fokus går till menyknappen (som är synlig, eller Mer när menyn är stängd) innan nästa ruta öppnas
+  $('about-feedback').addEventListener('click', () => { aboutCard.close(false); feedback.open({ opener: $('btn-about') }); });
+  $('about-sources').addEventListener('click', () => { aboutCard.close(true); sources.open(); });
   const report = (object, btn) => {
     object.year = Math.round(timeline.year);
     feedback.open({ opener: btn, event: object.type === 'event' ? data.byId[object.id] : null, object });
   };
   panel.onReport = report;
   routePop.onReport = report;
-  timeline.init(takeReturnYear() ?? 1325); // året finns kvar efter byte av språk
+  const homeYear = views?.startYear ?? timeline.year; // Återställ vyn (#3415, #3501) går hit
+  timeline.init(takeReturnYear() ?? views?.startYear ?? timeline.year); // året finns kvar efter byte av språk; startåret står i data/vyer.json (#2559)
   // Språkväljaren i översta raden (#1167). Adressen skapas längre ned; beforeReload anropas först vid byte.
   const langPicker = setupLangPicker({
-    toggle: $('btn-lang'), menu: $('lang-menu'), getYear: () => timeline.year,
+    toggle: $('btn-lang'), menu: $('lang-menu'), getYear: () => timeline.year, getView: () => ({ flat: !flatMap.hidden }),
     beforeReload: () => app.address?.flush(), onOpen: () => surfaces.opened('lang'),
   });
-  surfaces.register('lang', 'meny', () => langPicker.close());
+  menu('lang', () => !$('lang-menu').hidden, () => langPicker.close(), 'btn-lang');
   // Startkameran (#1317): på dator börjar globen på lägsta zoom så att kortets händelser ligger fria från Visste du?-kortet; en delad adress anger själv kameran
   const start = startView({ hash: location.hash, search: location.search, wide: matchMedia(WIDE_QUERY).matches });
   globe.flyTo(start.lat, start.lon, 1600);
@@ -773,17 +944,28 @@ async function start() {
   globe.autoRotate = false;
 
   // Frivillig introduktion (#363, #516): startas från Utforska och sätter bara då introduktionens år.
+  let introFrom = null;
   intro = new Intro({
     root: $('intro'), close: $('intro-close'), progress: $('intro-progress'), title: $('intro-title'), content: $('intro-content'),
     back: $('intro-back'), next: $('intro-next'), skip: $('intro-skip'),
   }, introData, {
     events: data.events, funfacts: data.funfacts,
-    onStart: year => { if (Number.isInteger(year)) timeline.year = year; },
+    onStart: year => {
+      if (!Number.isInteger(year)) return;
+      introFrom = { year: timeline.year, camera: { ...globe.view } }; // för "Tillbaka till …" när introduktionen stängs (#3404, U-02)
+      timeline.year = year;
+    },
+    onClose: () => {
+      const from = introFrom;
+      introFrom = null;
+      if (from && from.year !== timeline.year) jumpBack.offer(from, introButton);
+    },
     onExplore: () => $('track').focus({ preventScroll: true }),
     onFollow: () => $('btn-focus').click(),
     onTask: () => $('track').focus({ preventScroll: true }),
     fallbackFocus: () => $('btn-more'),
   });
+  app.restart = createRestart(app, { jumpBack, startYear: homeYear }); // Återställ vyn i Mer och i raden Just nu, samma funktion (#3501)
   const introButton = $('btn-intro');
   introButton.hidden = !intro.ready;
   introButton.textContent = introData?.labels?.start ? t(introData.labels.start) : introButton.textContent;
@@ -882,13 +1064,26 @@ async function start() {
   // dialogernas egen kod inte ändras. Escape stänger det översta öppna (dialog, årshopp eller intervallformulär, jakt, Turer-menyn)
   // också när fokus ligger utanför ytan, och fokus går tillbaka till ytans knapp.
   surfaces.onDialogOpen = () => { timeline.pause(); app.playback.stopCountdown(); };
+  // En meny som öppnas medan en plats spelas (#3564, underlaget till #3557, 1.2): spelningen pausas, så att den inte går vidare bakom menyn, och
+  // fortsätter inte av sig själv (Spela i Följ-raden). Bara när tidslinjen spelar: står den still vid ett stopp ska pausrutan stå kvar som den är.
+  surfaces.onMenuOpen = () => { if (timeline.playing && state.focus?.type === 'place') timeline.pause(); };
   surfaces.watch('help', $('help'), 'dialog', refocus => help.close(refocus !== false), { opener: () => help.opener?.isConnected ? help.opener : $('btn-help') });
   surfaces.watch('settings', $('settings'), 'dialog', refocus => settingsCard.close(refocus !== false), { opener: $('btn-settings') });
+  surfaces.watch('about', $('about'), 'dialog', refocus => aboutCard.close(refocus !== false), { opener: $('btn-about') });
   surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: $('btn-teacher') });
-  surfaces.watch('sources', $('sources-dialog'), 'dialog', () => sources.hide(), { opener: $('btn-sources') });
+  // Källor: knappen är den som öppnade dialogen (sources.returnTo, till exempel Om källorna i ett kort), annars Om källorna i Mer, så att
+  // ett kort som dialogen öppnades ifrån står kvar under den (#3522)
+  surfaces.watch('sources', $('sources-dialog'), 'dialog', () => sources.hide(), { opener: () => (sources.returnTo?.isConnected ? sources.returnTo : $('btn-sources')) });
   surfaces.watch('intro', $('intro'), 'dialog', refocus => intro.close(refocus !== false), { opener: $('btn-intro') });
   surfaces.watch('quiz', $('quiz'), 'dialog', refocus => quiz.close(refocus !== false), { opener: $('btn-teacher') });
-  surfaces.watch('feedback', $('feedback'), 'dialog', () => feedback.close());
+  surfaces.watch('feedback', $('feedback'), 'dialog', () => feedback.close(), { opener: () => feedback.opener });
+  // Källor, Kom igång och Lämna förslag märker sin knapp med aria-expanded som de andra dialogknapparna (#3518): sätts när dialogen öppnas
+  // och nollställs när den stängs, oavsett vilken knapp eller länk som öppnade den (Lämna förslag öppnas också från Hjälp och Om projektet)
+  for (const [dialog, button] of [['sources-dialog', 'btn-sources'], ['intro', 'btn-intro'], ['feedback', 'btn-feedback']]) {
+    const sync = () => $(button).setAttribute('aria-expanded', String(!$(dialog).hidden));
+    new MutationObserver(sync).observe($(dialog), { attributes: true, attributeFilter: ['hidden'] });
+    sync();
+  }
   // Månvyn (#1527): Visa på månen i faktarutan öppnar en platt månkarta i en dialog. Knappen finns bara när händelsen har en post i
   // data/rymd.json, som laddas efter starten (loadSpace); kartbilden laddas först när dialogen öppnas. Escape (centralt) och Tillbaka
   // till jorden stänger på samma sätt, och fokus går tillbaka till knappen. Dialogen döljer faktarutan och Samtidigt-kortet medan den är öppen.
@@ -944,14 +1139,17 @@ async function start() {
   const address = createAddress(app);
   app.address = address;
   await address.start();
-  const shareBtn = $('btn-share');
-  let shareTimer = 0;
-  shareBtn.addEventListener('click', () => address.share(text => {
-    const label = shareBtn.textContent;
-    shareBtn.textContent = text;
+  // Språkbytet (#3410) laddar om sidan: Platt karta, som adressen inte bär, öppnas igen (Upptäcktsresor står i adressens l=)
+  if (takeReturnView()?.flat) app.viewMode.setSurface('flat');
+  // Startvyn (#2559) är kortet och dess egna händelser: står sidan i den när adressen är läst (nytt besök, eller en länk eller ett
+  // språkbyte med samma lager), öppnas kortet utan att det sparas som besökarens val. Inte i en tur eller lektion, och inte i smal skärm (#3412).
+  if (views?.defaultView && layers.currentView() === views.defaultView && !tour.active && ff.openForStart(true)) app.refresh?.();
+  // Dela (#64): bekräftelsen visas i besked-raden (#3406, U-05), där ögat är. Knappen ligger i en meny som stängs av klicket, så texten på knappen syntes aldrig.
+  // Skärmläsaren får samma text i statusraden (say), och raden läses därför inte upp en gång till (announce: false). Ingen rad när länken ska kopieras för hand: då visar webbläsaren en egen ruta.
+  const SHARE_NOTICE_MS = 4000;
+  $('btn-share').addEventListener('click', () => address.share((text, kind) => {
     say(text, 'dela', { priority: 1, immediate: true });
-    clearTimeout(shareTimer);
-    shareTimer = setTimeout(() => { shareBtn.textContent = label; }, 2500);
+    if (kind === 'copied') app.linkNotice.showText(text, { ms: SHARE_NOTICE_MS, announce: false });
   }));
 }
 
@@ -976,9 +1174,10 @@ const updateFocusTop = trackFocusBar();
 /** Pausraden kan bli flera rader hög (#647). CSS får dess ovankant som --pause-top (avstånd från sidans underkant),
  *  så att fokusraden alltid ligger ovanför den i stället för ett fast antal pixlar upp. */
 function trackPauseNote(after) {
-  const app = $('app'), note = $('pause-note');
+  const app = $('app'), note = $('pause-note'), bar = $('focus-bar');
   const update = () => {
-    const on = !note.hidden && note.offsetHeight > 0;
+    // I följarket (#3564) ligger pausrutan inne i Följ-raden: raden behöver då inte flyttas upp över den
+    const on = !note.hidden && note.offsetHeight > 0 && !bar.contains(note);
     app.classList.toggle('pause-var', on);
     if (on) app.style.setProperty('--pause-top', `${Math.round(window.innerHeight - note.getBoundingClientRect().top)}px`);
     after(); // fokusraden flyttades: korten ovanför den följer med
@@ -987,8 +1186,38 @@ function trackPauseNote(after) {
   new MutationObserver(update).observe(note, { attributes: true, attributeFilter: ['hidden'] });
   window.addEventListener('resize', update);
   update();
+  return update;
 }
-trackPauseNote(updateFocusTop);
+const updatePauseTop = trackPauseNote(updateFocusTop);
+
+/** Följarket (#3564): medan en plats följs på telefon (stående eller liggande) ligger pausrutan i Följ-raden, mellan rubrikraden och knapparna,
+ *  i stället för i tidsraden under raden. Noden flyttas (samma id, samma lyssnare, role="status" kvar) och läggs före Fortsätt, så att
+ *  läsordningen följer det man ser och tabbordningen är oförändrad (pausrutans knappar är dolda när en plats följs). Utanför läget, under
+ *  en tur eller lektion och i bred skärm ligger den först i tidsraden som förut. Hur arket ser ut står i css/style.css (följarket). */
+function placePauseNote(after) {
+  const app = $('app'), note = $('pause-note'), bar = $('focus-bar'), home = document.querySelector('.timebar');
+  const phone = matchMedia('(max-width: 760px), (max-height: 480px) and (orientation: landscape)');
+  const sync = () => {
+    const sheet = phone.matches && app.classList.contains('folj-plats') && !app.classList.contains('touring') && !app.classList.contains('lesson');
+    const to = sheet ? bar : home;
+    if (note.parentElement === to) return;
+    const had = note.contains(document.activeElement) ? document.activeElement : null;
+    if (sheet) bar.insertBefore(note, $('focus-action'));
+    else home.prepend(note);
+    had?.focus({ preventScroll: true });
+    after();
+  };
+  new MutationObserver(sync).observe(app, { attributes: true, attributeFilter: ['class'] });
+  phone.addEventListener('change', sync);
+  sync();
+  // Arket ligger direkt ovanför tidsraden, vars höjd beror på vilka knappar som syns (stegknapparna är dolda i glesa platser, #3563):
+  // CSS får tidsradens ovankant som --timebar-top (avstånd från sidans underkant), i stället för ett fast mått med plats för stegknapparna
+  const measure = () => app.style.setProperty('--timebar-top', `${Math.round(window.innerHeight - home.getBoundingClientRect().top)}px`);
+  new ResizeObserver(measure).observe(home);
+  window.addEventListener('resize', measure);
+  measure();
+}
+placePauseNote(updatePauseTop);
 
 // Safari på iPad och iPhone: globen sköter själv nypgesterna med pekhändelser. Stoppa därför Safaris
 // sidzoom bara när gesten börjar på globen; resten av sidan ska gå att zooma som vanligt (#191, #404).

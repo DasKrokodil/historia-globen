@@ -1,0 +1,723 @@
+{
+ "schema": "historia-globen/tur@1",
+ "version": 1,
+ "id": "kolonierna",
+ "group": "tid",
+ "title": {
+  "sv": "Kolonierna: erövring, motstånd och självständighet",
+  "en": "The colonies: conquest, resistance and independence",
+  "de": "Die Kolonien: Eroberung, Widerstand und Unabhängigkeit",
+  "es": "Las colonias: conquista, resistencia e independencia",
+  "fr": "Les colonies : conquête, résistance et indépendance"
+ },
+ "summary": {
+  "sv": "Arton händelser 1510–1962 i fem världsdelar: hur kolonier grundades, vad det innebar för dem som redan bodde där, hur de koloniserade gjorde motstånd och hur kolonierna blev självständiga.",
+  "en": "Eighteen events 1510–1962 on five continents: how colonies were founded, what it meant for the people already living there, how the colonised resisted and how the colonies became independent.",
+  "de": "Achtzehn Ereignisse 1510–1962 auf fünf Kontinenten: wie Kolonien gegründet wurden, was das für die Menschen bedeutete, die schon dort lebten, wie die Kolonisierten Widerstand leisteten und wie die Kolonien unabhängig wurden.",
+  "es": "Dieciocho acontecimientos de 1510 a 1962 en cinco continentes: cómo se fundaron las colonias, qué supuso para quienes ya vivían allí, cómo resistieron los pueblos colonizados y cómo las colonias se independizaron.",
+  "fr": "Dix-huit événements de 1510 à 1962 sur cinq continents : comment les colonies furent fondées, ce que cela signifia pour ceux qui y vivaient déjà, comment les colonisés résistèrent et comment les colonies devinrent indépendantes."
+ },
+ "review": "source-checked",
+ "lesson": {
+  "grades": "7-9",
+  "minutes": 45,
+  "curriculum": [
+   {
+    "text": {
+     "sv": "Kopplad till Lgr22, historia i årskurs 7–9, Imperialism och världskrig cirka 1850–1950: förtryck och människors motstånd mot förtryck.",
+     "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), history in years 7–9, Imperialism and world wars c. 1850–1950: oppression and people’s resistance to oppression.",
+     "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geschichte in den Klassen 7–9, Imperialismus und Weltkriege ca. 1850–1950: Unterdrückung und der Widerstand von Menschen gegen Unterdrückung.",
+     "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), historia en los cursos 7–9, Imperialismo y guerras mundiales, c. 1850–1950: la opresión y la resistencia de las personas a la opresión.",
+     "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), histoire en classes 7 à 9 (numérotation suédoise), Impérialisme et guerres mondiales, v. 1850–1950 : l’oppression et la résistance des personnes à l’oppression."
+    },
+    "sources": [
+     "skolverket-lgr22-historia"
+    ]
+   },
+   {
+    "text": {
+     "sv": "Kopplad till Lgr22, historia i årskurs 7–9: att tolka historiska källor från tidsperioden och granska dem källkritiskt.",
+     "en": "Linked to Lgr22, history in years 7–9: interpreting historical sources from the period and examining them critically.",
+     "de": "Bezogen auf Lgr22, Geschichte in den Klassen 7–9: historische Quellen aus dem Zeitraum deuten und quellenkritisch prüfen.",
+     "es": "Vinculado a Lgr22, historia en los cursos 7–9: interpretar fuentes históricas del período y examinarlas con espíritu crítico.",
+     "fr": "En lien avec Lgr22, histoire en classes 7 à 9 : interpréter des sources historiques de la période et les examiner de façon critique."
+    },
+    "sources": [
+     "skolverket-lgr22-historia"
+    ]
+   }
+  ],
+  "prerequisites": {
+   "sv": "Eleverna behöver veta ungefär vad en koloni är. Turen börjar 1510 och tar inte upp tiden före.",
+   "en": "Pupils need to know roughly what a colony is. The tour starts in 1510 and does not cover the period before.",
+   "de": "Die Lernenden müssen ungefähr wissen, was eine Kolonie ist. Die Tour beginnt 1510 und behandelt die Zeit davor nicht.",
+   "es": "El alumnado necesita saber más o menos qué es una colonia. El recorrido empieza en 1510 y no trata la época anterior.",
+   "fr": "Les élèves doivent savoir à peu près ce qu’est une colonie. La visite commence en 1510 et ne traite pas la période précédente."
+  },
+  "teacher": {
+   "sv": "Förbered klassen: turen handlar om erövring, slaveri och våld, och några steg innehåller dödstal. Ingen behöver berätta något personligt. Turen skildrar inte våld grafiskt, men steget om Kongofristaten nämner straff som avhuggna händer, och du kan hoppa över det. Bilderna kommer från händelsernas faktarutor; bildtexten säger vad bilden visar och när den gjordes. Så här gör du: öppna För lärare, välj Starta som lektion och välj turen om kolonierna. Visa den med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Be eleverna säga var på globen varje steg utspelar sig och ur vems perspektiv steget berättar. De steg som har en fråga är ställen att stanna och låta eleverna prata i par. Tid: hela turen tar längre än en lektion. För 45 minuter: 5 minuter start, 30 minuter tur och 10 minuter exit ticket, och välj sju steg, till exempel Goa, den transatlantiska slavhandeln, Haitiska revolutionen, förbudet mot slavhandeln 1807, Gandhis saltmarsch, Indiens självständighet och Afrikas år. Siffrorna i stegen är uppskattningar, och faktarutan säger var källorna skiljer sig, till exempel för Pueblorevolten, Haitiska revolutionen och Kongofristaten. Frågorna om källor och perspektiv har inget facit; låt eleverna resonera utifrån stegets text och faktarutan. Avgränsning: folkmordet på herero och nama finns på globen men är inte med i turen, och Förintelsen har en egen lektionstur.",
+   "en": "Prepare the class: the tour is about conquest, slavery and violence, and some steps include death tolls. No one needs to share anything personal. The tour does not depict violence graphically, but the step on the Congo Free State mentions punishments such as severed hands, and you can skip it. The pictures come from the events’ fact boxes; the caption says what the picture shows and when it was made. How to do it: open For teachers, choose Start as a lesson and choose the tour about the colonies. Show it with the Presentation mode button or let pupils go through it in pairs. Ask pupils to say where on the globe each step takes place and from whose perspective the step is told. The steps with a question are places to stop and let pupils talk in pairs. Time: the whole tour takes longer than one lesson. For 45 minutes: 5 minutes to start, 30 minutes of tour and 10 minutes of exit ticket, and choose seven steps, for example Goa, the transatlantic slave trade, the Haitian Revolution, the 1807 ban on the slave trade, Gandhi’s Salt March, Indian independence and the Year of Africa. The figures in the steps are estimates, and the fact box says where the sources differ, for example for the Pueblo Revolt, the Haitian Revolution and the Congo Free State. The questions about sources and perspectives have no answer key; let pupils reason from the step’s text and the fact box. Scope: the genocide of the Herero and Nama is on the globe but is not part of the tour, and the Holocaust has its own lesson tour.",
+   "de": "Bereiten Sie die Klasse vor: Die Tour handelt von Eroberung, Sklaverei und Gewalt, und einige Schritte enthalten Opferzahlen. Niemand muss etwas Persönliches erzählen. Die Tour stellt Gewalt nicht drastisch dar, aber der Schritt zum Kongo-Freistaat nennt Strafen wie abgehackte Hände, und Sie können ihn überspringen. Die Bilder stammen aus den Faktenfeldern der Ereignisse; die Bildunterschrift sagt, was das Bild zeigt und wann es entstand. So gehen Sie vor: Öffnen Sie Für Lehrkräfte, wählen Sie Als Lektion starten und wählen Sie die Tour über die Kolonien. Zeigen Sie sie mit der Schaltfläche Präsentationsmodus oder lassen Sie die Lernenden sie zu zweit durchgehen. Bitten Sie die Lernenden zu sagen, wo auf dem Globus jeder Schritt spielt und aus wessen Sicht er erzählt wird. Die Schritte mit einer Frage sind Stellen, an denen man anhält und die Lernenden zu zweit sprechen lässt. Zeit: Die ganze Tour dauert länger als eine Stunde. Für 45 Minuten: 5 Minuten Einstieg, 30 Minuten Tour und 10 Minuten Exit-Ticket; wählen Sie sieben Schritte, zum Beispiel Goa, den transatlantischen Sklavenhandel, die Haitianische Revolution, das Verbot des Sklavenhandels 1807, Gandhis Salzmarsch, die Unabhängigkeit Indiens und das Afrikanische Jahr. Die Zahlen in den Schritten sind Schätzungen, und das Faktenfeld sagt, wo die Quellen voneinander abweichen, zum Beispiel beim Pueblo-Aufstand, bei der Haitianischen Revolution und beim Kongo-Freistaat. Die Fragen zu Quellen und Perspektiven haben keine Musterlösung; lassen Sie die Lernenden vom Text des Schritts und vom Faktenfeld aus argumentieren. Abgrenzung: Der Völkermord an den Herero und Nama ist auf dem Globus, aber nicht Teil der Tour, und der Holocaust hat eine eigene Lektionstour.",
+   "es": "Prepare a la clase: el recorrido trata de conquista, esclavitud y violencia, y algunos pasos incluyen cifras de muertos. Nadie tiene que contar nada personal. El recorrido no muestra la violencia de forma explícita, pero el paso sobre el Estado Libre del Congo menciona castigos como manos cortadas, y puede saltárselo. Las imágenes proceden de las fichas de los acontecimientos; el pie de foto indica qué muestra la imagen y cuándo se hizo. Cómo hacerlo: abra Para docentes, elija Iniciar como lección y elija el recorrido sobre las colonias. Muéstrelo con el botón Modo presentación o deje que el alumnado lo recorra por parejas. Pida al alumnado que diga en qué lugar del globo ocurre cada paso y desde qué perspectiva se cuenta. Los pasos con una pregunta son lugares para detenerse y dejar que el alumnado hable por parejas. Tiempo: el recorrido completo dura más que una clase. Para 45 minutos: 5 minutos de inicio, 30 minutos de recorrido y 10 minutos de exit ticket; elija siete pasos, por ejemplo Goa, la trata transatlántica de esclavos, la Revolución haitiana, la prohibición de la trata de 1807, la marcha de la sal de Gandhi, la independencia de la India y el Año de África. Las cifras de los pasos son estimaciones, y la ficha indica dónde difieren las fuentes, por ejemplo en la revuelta pueblo, la Revolución haitiana y el Estado Libre del Congo. Las preguntas sobre fuentes y perspectivas no tienen solución única; deje que el alumnado razone a partir del texto del paso y de la ficha. Límites: el genocidio de los herero y los nama está en el globo, pero no forma parte del recorrido, y el Holocausto tiene su propio recorrido de lección.",
+   "fr": "Préparez la classe : la visite porte sur la conquête, l’esclavage et la violence, et certaines étapes donnent des nombres de morts. Personne n’a besoin de raconter quelque chose de personnel. La visite ne montre pas la violence de manière crue, mais l’étape sur l’État indépendant du Congo mentionne des châtiments comme les mains coupées, et vous pouvez la sauter. Les images proviennent des fiches des événements ; la légende indique ce que montre l’image et quand elle a été réalisée. Comment faire : ouvrez Pour les enseignants, choisissez Démarrer comme leçon et choisissez la visite sur les colonies. Montrez-la avec le bouton Mode présentation ou laissez les élèves la parcourir deux par deux. Demandez aux élèves de dire où se déroule chaque étape sur le globe et de quel point de vue elle est racontée. Les étapes avec une question sont des moments pour s’arrêter et laisser les élèves discuter à deux. Durée : la visite complète dure plus d’une leçon. Pour 45 minutes : 5 minutes de démarrage, 30 minutes de visite et 10 minutes de ticket de sortie ; choisissez sept étapes, par exemple Goa, la traite transatlantique, la Révolution haïtienne, l’interdiction de la traite en 1807, la marche du sel de Gandhi, l’indépendance de l’Inde et l’Année de l’Afrique. Les chiffres des étapes sont des estimations, et la fiche indique où les sources divergent, par exemple pour la révolte des Pueblos, la Révolution haïtienne et l’État indépendant du Congo. Les questions sur les sources et les points de vue n’ont pas de corrigé ; laissez les élèves raisonner à partir du texte de l’étape et de la fiche. Limites : le génocide des Herero et des Nama figure sur le globe mais ne fait pas partie de la visite, et la Shoah a sa propre visite-leçon."
+  },
+  "exitTicket": {
+   "sv": "Välj ett steg där en kolonialmakt tog makten och ett steg där människor gjorde motstånd. Skriv ur vems perspektiv varje steg berättar, och vilken sorts källa som skulle kunna ge ett annat perspektiv.",
+   "en": "Choose one step where a colonial power took control and one step where people resisted. Write from whose perspective each step is told, and what kind of source could give a different perspective.",
+   "de": "Wählen Sie einen Schritt, in dem eine Kolonialmacht die Herrschaft übernahm, und einen, in dem Menschen Widerstand leisteten. Schreiben Sie, aus wessen Sicht jeder Schritt erzählt wird und welche Art von Quelle eine andere Sicht liefern könnte.",
+   "es": "Elija un paso en el que una potencia colonial tomó el poder y otro en el que la gente resistió. Escriba desde qué perspectiva se cuenta cada paso y qué tipo de fuente podría dar otra perspectiva.",
+   "fr": "Choisissez une étape où une puissance coloniale prit le pouvoir et une étape où des personnes résistèrent. Écrivez de quel point de vue chaque étape est racontée et quel type de source pourrait donner un autre point de vue."
+  }
+ },
+ "steps": [
+  {
+   "id": "goa-1510",
+   "at": 1510,
+   "camera": {
+    "lat": 15.5024,
+    "lon": 73.9117,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Portugal erövrar Goa, 1510",
+    "en": "Portugal conquers Goa, 1510",
+    "de": "Portugal erobert Goa, 1510",
+    "es": "Portugal conquista Goa, 1510",
+    "fr": "Le Portugal conquiert Goa, 1510"
+   },
+   "text": {
+    "sv": "Den portugisiske guvernören Afonso de Albuquerque tar staden Goa från sultanatet Bijapur, med stöd av Timoji och hans trupper. Soldaterna får plundra den i fyra dagar, och de muslimer som inte har flytt dödas på guvernörens order. Goa blir huvudstad i Portugisiska Indien och förblir portugisiskt i över 450 år, tills Indien tar området i december 1961.",
+    "en": "The Portuguese governor Afonso de Albuquerque takes the city of Goa from the Bijapur Sultanate, with the support of Timoji and his troops. The soldiers are allowed to plunder it for four days, and the Muslims who have not fled are killed on the governor’s orders. Goa becomes the capital of Portuguese India and remains Portuguese for over 450 years, until India takes the territory in December 1961.",
+    "de": "Der portugiesische Gouverneur Afonso de Albuquerque nimmt die Stadt Goa dem Sultanat Bijapur ab, unterstützt von Timoji und seinen Truppen. Die Soldaten dürfen die Stadt vier Tage lang plündern, und die Muslime, die nicht geflohen sind, werden auf Befehl des Gouverneurs getötet. Goa wird Hauptstadt von Portugiesisch-Indien und bleibt über 450 Jahre portugiesisch, bis Indien das Gebiet im Dezember 1961 einnimmt.",
+    "es": "El gobernador portugués Afonso de Albuquerque arrebata la ciudad de Goa al sultanato de Bijapur, con el apoyo de Timoji y sus tropas. Los soldados pueden saquearla durante cuatro días, y los musulmanes que no han huido son asesinados por orden del gobernador. Goa se convierte en la capital de la India portuguesa y sigue siendo portuguesa durante más de 450 años, hasta que la India toma el territorio en diciembre de 1961.",
+    "fr": "Le gouverneur portugais Afonso de Albuquerque prend la ville de Goa au sultanat de Bijapur, avec l’appui de Timoji et de ses troupes. Les soldats peuvent la piller pendant quatre jours, et les musulmans qui n’ont pas fui sont tués sur ordre du gouverneur. Goa devient la capitale de l’Inde portugaise et reste portugaise pendant plus de 450 ans, jusqu’à ce que l’Inde prenne le territoire en décembre 1961."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "goa-1510",
+   "sources": [
+    "wp-portuguese-conquest-goa",
+    "wp-goa",
+    "wikidata"
+   ]
+  },
+  {
+   "id": "atlantiska-slavhandeln",
+   "at": 1519,
+   "camera": {
+    "lat": 14.66694,
+    "lon": -17.39833,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Den transatlantiska slavhandeln, 1519–1867",
+    "en": "The transatlantic slave trade, 1519–1867",
+    "de": "Der transatlantische Sklavenhandel, 1519–1867",
+    "es": "La trata atlántica de esclavos, 1519–1867",
+    "fr": "La traite transatlantique des esclaves, 1519–1867"
+   },
+   "text": {
+    "sv": "Under mer än 300 år fördes förslavade afrikaner med fartyg över Atlanten till Amerika. Den första kända direkta resan från Afrika gick 1519, och det sista kända slavskeppet till Kuba kom 1867. De flesta kom från Väst- och Centralafrika och tvingades arbeta på plantager, i gruvor och i hushåll. Enligt nuvarande uppskattningar lastades omkring 12,75 miljoner människor på slavskepp, och upp till 2 miljoner av dem dog under resan.",
+    "en": "For more than 300 years enslaved Africans were carried by ship across the Atlantic to the Americas. The first known direct voyage from Africa took place in 1519, and the last known slave ship to Cuba arrived in 1867. Most came from West and Central Africa and were forced to work on plantations, in mines and in households. According to current estimates about 12.75 million people were loaded onto slave ships, and up to 2 million of them died during the voyage.",
+    "de": "Mehr als 300 Jahre lang wurden versklavte Afrikaner mit Schiffen über den Atlantik nach Amerika gebracht. Die erste bekannte direkte Fahrt von Afrika aus fand 1519 statt, und das letzte bekannte Sklavenschiff nach Kuba kam 1867 an. Die meisten stammten aus West- und Zentralafrika und wurden gezwungen, auf Plantagen, in Minen und in Haushalten zu arbeiten. Nach heutigen Schätzungen wurden etwa 12,75 Millionen Menschen auf Sklavenschiffe verladen, und bis zu 2 Millionen von ihnen starben auf der Überfahrt.",
+    "es": "Durante más de 300 años, africanos esclavizados fueron llevados en barco a través del Atlántico hasta América. El primer viaje directo conocido desde África tuvo lugar en 1519, y el último barco negrero conocido llegó a Cuba en 1867. La mayoría procedían de África Occidental y Central y fueron obligados a trabajar en plantaciones, minas y casas. Según las estimaciones actuales, unos 12,75 millones de personas fueron embarcadas en barcos negreros, y hasta 2 millones de ellas murieron durante la travesía.",
+    "fr": "Pendant plus de 300 ans, des Africains réduits en esclavage furent transportés par navire à travers l’Atlantique vers les Amériques. Le premier voyage direct connu depuis l’Afrique eut lieu en 1519, et le dernier navire négrier connu arriva à Cuba en 1867. La plupart venaient d’Afrique de l’Ouest et d’Afrique centrale et furent contraints de travailler dans des plantations, des mines et des maisons. Selon les estimations actuelles, environ 12,75 millions de personnes furent embarquées sur des navires négriers, et jusqu’à 2 millions d’entre elles moururent pendant la traversée."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "atlantiska-slavhandeln",
+   "sources": [
+    "wp-atlantic-slave-trade",
+    "wp-goree",
+    "wikidata"
+   ],
+   "question": {
+    "sv": "Antalet människor i steget är en uppskattning. Vilka sorters källor kan forskare använda för att räkna hur många som fördes över Atlanten, och vad kan saknas i dem?",
+    "en": "The number of people in this step is an estimate. What kinds of sources can researchers use to count how many were carried across the Atlantic, and what might be missing from them?",
+    "de": "Die Zahl der Menschen in diesem Schritt ist eine Schätzung. Welche Arten von Quellen können Forschende nutzen, um zu zählen, wie viele über den Atlantik gebracht wurden, und was könnte darin fehlen?",
+    "es": "El número de personas de este paso es una estimación. ¿Qué tipos de fuentes pueden usar los investigadores para contar cuántas personas fueron llevadas a través del Atlántico, y qué puede faltar en ellas?",
+    "fr": "Le nombre de personnes dans cette étape est une estimation. Quels types de sources les chercheurs peuvent-ils utiliser pour compter combien de personnes furent transportées à travers l’Atlantique, et qu’est-ce qui peut y manquer ?"
+   }
+  },
+  {
+   "id": "jamestown-1607",
+   "at": 1607,
+   "camera": {
+    "lat": 37.2092,
+    "lon": -76.7775,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Engelsmännen grundar Jamestown, 1607",
+    "en": "The English found Jamestown, 1607",
+    "de": "Die Engländer gründen Jamestown, 1607",
+    "es": "Los ingleses fundan Jamestown, 1607",
+    "fr": "Les Anglais fondent Jamestown, 1607"
+   },
+   "text": {
+    "sv": "Virginiakompaniet i London grundar James Fort vid James River den 14 maj 1607 (4 maj enligt den gamla kalendern). Det blir den första bestående engelska bosättningen i Amerika. Ön de valde användes av paspaheghfolket, och bara 60 av de 214 första bosättarna överlevde svältvintern 1609–1610. I augusti 1619 kom de första dokumenterade förslavade afrikanerna till kolonin, och 1622 slog urfolket tillbaka i ett uppror som ödelade bosättningarna runt Jamestown.",
+    "en": "The Virginia Company of London founds James Fort on the James River on 14 May 1607 (4 May according to the old calendar). It becomes the first lasting English settlement in America. The island they chose was used by the Paspahegh people, and only 60 of the first 214 settlers survived the starving winter of 1609–1610. In August 1619 the first documented enslaved Africans arrived in the colony, and in 1622 the indigenous people struck back in an uprising that devastated the settlements around Jamestown.",
+    "de": "Die Virginia Company of London gründet am 14. Mai 1607 (4. Mai nach dem alten Kalender) James Fort am James River. Es wird die erste dauerhafte englische Siedlung in Amerika. Die Insel, die sie wählten, wurde vom Volk der Paspahegh genutzt, und nur 60 der ersten 214 Siedler überlebten den Hungerwinter 1609–1610. Im August 1619 kamen die ersten dokumentierten versklavten Afrikaner in die Kolonie, und 1622 schlug die indigene Bevölkerung in einem Aufstand zurück, der die Siedlungen rund um Jamestown verwüstete.",
+    "es": "La Compañía de Virginia de Londres funda James Fort junto al río James el 14 de mayo de 1607 (4 de mayo según el calendario antiguo). Se convierte en el primer asentamiento inglés duradero en América. La isla que eligieron la usaba el pueblo paspahegh, y solo 60 de los 214 primeros colonos sobrevivieron al invierno de hambre de 1609–1610. En agosto de 1619 llegaron a la colonia los primeros africanos esclavizados documentados, y en 1622 los indígenas contraatacaron con un levantamiento que asoló los asentamientos en torno a Jamestown.",
+    "fr": "La Compagnie de Virginie de Londres fonde James Fort sur la James River le 14 mai 1607 (le 4 mai selon l’ancien calendrier). C’est le premier établissement anglais durable en Amérique. L’île choisie était utilisée par le peuple paspahegh, et seuls 60 des 214 premiers colons survécurent à l’hiver de famine de 1609–1610. En août 1619 arrivèrent dans la colonie les premiers Africains réduits en esclavage dont la présence est documentée, et en 1622 le peuple autochtone riposta par un soulèvement qui ravagea les établissements autour de Jamestown."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "jamestown-1607",
+   "sources": [
+    "wp-jamestown",
+    "wikidata"
+   ]
+  },
+  {
+   "id": "batavia-1619",
+   "at": 1619,
+   "camera": {
+    "lat": -6.1348,
+    "lon": 106.8132,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Nederländarna grundar Batavia på Jayakartas ruiner, 1619",
+    "en": "The Dutch found Batavia on the ruins of Jayakarta, 1619",
+    "de": "Die Niederländer gründen Batavia auf den Ruinen von Jayakarta, 1619",
+    "es": "Los neerlandeses fundan Batavia sobre las ruinas de Jayakarta, 1619",
+    "fr": "Les Néerlandais fondent Batavia sur les ruines de Jayakarta, 1619"
+   },
+   "text": {
+    "sv": "Det nederländska Ostindiska kompaniets guvernör Jan Pieterszoon Coen kommer tillbaka med förstärkningar den 28 maj 1619 och låter två dagar senare jämna staden Jayakarta med marken och driva bort invånarna. På ruinerna byggs ett fort och en stad som får namnet Batavia 1621. Den blir centrum för kompaniets handel i Asien och sedan huvudstad i Nederländska Ostindien. I det självständiga Indonesien heter staden Jakarta.",
+    "en": "The governor of the Dutch East India Company, Jan Pieterszoon Coen, returns with reinforcements on 28 May 1619 and two days later has the city of Jayakarta razed to the ground and its inhabitants driven away. On the ruins a fort and a city are built, which are named Batavia in 1621. It becomes the centre of the Company’s trade in Asia and then the capital of the Dutch East Indies. In independent Indonesia the city is called Jakarta.",
+    "de": "Der Gouverneur der niederländischen Ostindien-Kompanie, Jan Pieterszoon Coen, kehrt am 28. Mai 1619 mit Verstärkung zurück und lässt zwei Tage später die Stadt Jayakarta dem Erdboden gleichmachen und die Einwohner vertreiben. Auf den Ruinen werden ein Fort und eine Stadt gebaut, die 1621 den Namen Batavia erhält. Sie wird das Zentrum des Handels der Kompanie in Asien und später die Hauptstadt von Niederländisch-Ostindien. Im unabhängigen Indonesien heißt die Stadt Jakarta.",
+    "es": "El gobernador de la Compañía Neerlandesa de las Indias Orientales, Jan Pieterszoon Coen, regresa con refuerzos el 28 de mayo de 1619 y dos días después manda arrasar la ciudad de Jayakarta y expulsar a sus habitantes. Sobre las ruinas se construyen un fuerte y una ciudad que en 1621 recibe el nombre de Batavia. Se convierte en el centro del comercio de la compañía en Asia y después en la capital de las Indias Orientales Neerlandesas. En la Indonesia independiente, la ciudad se llama Yakarta.",
+    "fr": "Le gouverneur de la Compagnie néerlandaise des Indes orientales, Jan Pieterszoon Coen, revient avec des renforts le 28 mai 1619 et, deux jours plus tard, fait raser la ville de Jayakarta et chasser ses habitants. Sur les ruines sont construits un fort et une ville qui reçoit le nom de Batavia en 1621. Elle devient le centre du commerce de la compagnie en Asie, puis la capitale des Indes orientales néerlandaises. Dans l’Indonésie indépendante, la ville s’appelle Jakarta."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "batavia-1619",
+   "sources": [
+    "wp-batavia",
+    "wikidata"
+   ]
+  },
+  {
+   "id": "kapkolonin-1652",
+   "at": 1652,
+   "camera": {
+    "lat": -33.9167,
+    "lon": 18.4167,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Nederländarna grundar Kapkolonin, 1652",
+    "en": "The Dutch found the Cape Colony, 1652",
+    "de": "Die Niederländer gründen die Kapkolonie, 1652",
+    "es": "Los neerlandeses fundan la colonia del Cabo, 1652",
+    "fr": "Les Néerlandais fondent la colonie du Cap, 1652"
+   },
+   "text": {
+    "sv": "En expedition från Ostindiska kompaniet under Jan van Riebeeck grundar 1652 en station vid Godahoppsudden. Den blir Kapstaden och början på Kapkolonin. Marken vid foten av Taffelberget var khoikhoifolkets betesmark, och när nybyggarna tog den började det första av krigen mellan khoikhoi och nederländarna. Krig och smittkoppor, bland annat 1713 och 1755, bröt sedan ner khoikhoisamhällena, och de drevs bort bortom kolonins gränser.",
+    "en": "In 1652 an expedition from the Dutch East India Company under Jan van Riebeeck founds a station at the Cape of Good Hope. It becomes Cape Town and the beginning of the Cape Colony. The land at the foot of Table Mountain was the grazing ground of the Khoikhoi, and when the settlers took it, the first of the wars between the Khoikhoi and the Dutch began. War and smallpox, including in 1713 and 1755, then broke down Khoikhoi societies, and they were driven out beyond the borders of the colony.",
+    "de": "Eine Expedition der Ostindien-Kompanie unter Jan van Riebeeck gründet 1652 eine Station am Kap der Guten Hoffnung. Sie wird zu Kapstadt und zum Anfang der Kapkolonie. Das Land am Fuß des Tafelbergs war das Weideland der Khoikhoi, und als die Siedler es nahmen, begann der erste der Kriege zwischen den Khoikhoi und den Niederländern. Krieg und Pocken, unter anderem 1713 und 1755, brachen danach die Gesellschaften der Khoikhoi auseinander, und sie wurden über die Grenzen der Kolonie hinaus vertrieben.",
+    "es": "En 1652, una expedición de la Compañía Neerlandesa de las Indias Orientales al mando de Jan van Riebeeck funda una estación en el cabo de Buena Esperanza. Se convierte en Ciudad del Cabo y en el comienzo de la colonia del Cabo. La tierra al pie de la montaña de la Mesa eran los pastos del pueblo joijoi, y cuando los colonos se apropiaron de ella comenzó la primera de las guerras entre los joijoi y los neerlandeses. La guerra y la viruela, entre otras en 1713 y 1755, destruyeron después las sociedades joijoi, que fueron expulsadas más allá de las fronteras de la colonia.",
+    "fr": "En 1652, une expédition de la Compagnie des Indes orientales menée par Jan van Riebeeck fonde un poste au cap de Bonne-Espérance. Il devient Le Cap et le début de la colonie du Cap. Les terres au pied de la montagne de la Table étaient les pâturages du peuple khoïkhoï, et lorsque les colons les prirent commença la première des guerres entre les Khoïkhoï et les Néerlandais. Les guerres et la variole, notamment en 1713 et 1755, détruisirent ensuite les sociétés khoïkhoï, qui furent repoussées au-delà des frontières de la colonie."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "kapkolonin-1652",
+   "sources": [
+    "wp-dutch-cape-colony",
+    "wikidata"
+   ],
+   "question": {
+    "sv": "Steget berättar om khoikhoifolket. Vems röster tror du finns i de skrivna källorna från kolonin, och vems saknas?",
+    "en": "This step tells of the Khoikhoi people. Whose voices do you think are found in the written sources from the colony, and whose are missing?",
+    "de": "Dieser Schritt erzählt von den Khoikhoi. Wessen Stimmen finden sich Ihrer Meinung nach in den schriftlichen Quellen aus der Kolonie, und wessen Stimmen fehlen?",
+    "es": "Este paso habla del pueblo khoikhoi. ¿De quién cree que son las voces que aparecen en las fuentes escritas de la colonia, y de quién faltan?",
+    "fr": "Cette étape parle du peuple khoïkhoï. Selon vous, quelles voix trouve-t-on dans les sources écrites de la colonie, et lesquelles manquent ?"
+   }
+  },
+  {
+   "id": "pueblorevolten-1680",
+   "at": 1680,
+   "camera": {
+    "lat": 35.6875,
+    "lon": -105.93861,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Pueblorevolten, 1680",
+    "en": "The Pueblo Revolt, 1680",
+    "de": "Der Pueblo-Aufstand, 1680",
+    "es": "La revuelta pueblo, 1680",
+    "fr": "La révolte des Pueblos, 1680"
+   },
+   "text": {
+    "sv": "I augusti 1680 gjorde puebloerna uppror mot det spanska styret i Nya Mexiko, med Popé (Po’pay) från Ohkay Owingeh som ledare. Wikipedia anger spanskt förtryck av puebloernas religion som sannolikt främsta orsak. Santa Fe belägrades och spanjorerna drevs söderut; spanjorerna kom tillbaka 1692.",
+    "en": "In August 1680 the Pueblo peoples rose against Spanish rule in New Mexico, led by Popé (Po’pay) from Ohkay Owingeh. Wikipedia gives Spanish repression of Pueblo religion as probably the main cause. Santa Fe was besieged and the Spanish were driven south; they returned in 1692.",
+    "de": "Im August 1680 erhoben sich die Pueblo-Völker gegen die spanische Herrschaft in New Mexico, angeführt von Popé (Po’pay) aus Ohkay Owingeh. Die Wikipedia nennt die spanische Unterdrückung der Pueblo-Religion als wahrscheinliche Hauptursache. Santa Fe wurde belagert, die Spanier wurden nach Süden vertrieben; 1692 kehrten sie zurück.",
+    "es": "En agosto de 1680 los pueblos se alzaron contra el dominio español en Nuevo México, dirigidos por Popé (Po’pay), de Ohkay Owingeh. Wikipedia da como causa principal probable la represión española de la religión pueblo. Santa Fe fue sitiada y los españoles fueron expulsados hacia el sur; regresaron en 1692.",
+    "fr": "En août 1680, les peuples pueblos se soulevèrent contre la domination espagnole au Nouveau-Mexique, sous la direction de Popé (Po’pay), d’Ohkay Owingeh. Wikipédia donne la répression espagnole de la religion pueblo comme cause principale probable. Santa Fe fut assiégée et les Espagnols furent chassés vers le sud ; ils revinrent en 1692."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "pueblorevolten-1680",
+   "sources": [
+    "wp-pueblo-revolt",
+    "wp-santa-fe-new-mexico"
+   ],
+   "question": {
+    "sv": "Steget säger att förtrycket av puebloernas religion sannolikt var den främsta orsaken. Varför tror du att källan skriver ”sannolikt”?",
+    "en": "The step says that the suppression of the Pueblo peoples’ religion was probably the main cause. Why do you think the source says “probably”?",
+    "de": "Der Schritt sagt, die Unterdrückung der Religion der Pueblo sei wahrscheinlich die Hauptursache gewesen. Warum schreibt die Quelle Ihrer Meinung nach „wahrscheinlich“?",
+    "es": "El paso dice que la represión de la religión de los pueblos fue probablemente la causa principal. ¿Por qué cree que la fuente dice «probablemente»?",
+    "fr": "L’étape indique que la répression de la religion des Pueblos fut probablement la cause principale. Pourquoi, selon vous, la source écrit-elle « probablement » ?"
+   }
+  },
+  {
+   "id": "tupac-amaru-ii-upproret-1780",
+   "at": 1780,
+   "camera": {
+    "lat": -14.1658,
+    "lon": -71.4869,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Túpac Amaru II reser sig mot Spanien, 1780–1782",
+    "en": "Túpac Amaru II rises against Spain, 1780–1782",
+    "de": "Túpac Amaru II erhebt sich gegen Spanien, 1780–1782",
+    "es": "Túpac Amaru II se alza contra España, 1780–1782",
+    "fr": "Túpac Amaru II se soulève contre l’Espagne, 1780–1782"
+   },
+   "text": {
+    "sv": "I november 1780 grep José Gabriel Condorcanqui, känd som Túpac Amaru II, den hårde corregidoren i Tinta, Antonio de Arriaga, och samlade en här på tiotusentals. Han tillfångatogs 1781 och avrättades den 18 maj på Cuscos huvudtorg. Upproret slogs ned 1782.",
+    "en": "In November 1780 José Gabriel Condorcanqui, known as Túpac Amaru II, seized the harsh corregidor of Tinta, Antonio de Arriaga, and gathered an army of tens of thousands. He was captured in 1781 and executed on 18 May in the main square of Cusco. The rebellion was crushed in 1782.",
+    "de": "Im November 1780 nahm José Gabriel Condorcanqui, bekannt als Túpac Amaru II, den strengen Corregidor von Tinta, Antonio de Arriaga, gefangen und sammelte ein Heer von Zehntausenden. Er wurde 1781 gefangen genommen und am 18. Mai auf der Plaza Mayor von Cusco hingerichtet. Der Aufstand wurde 1782 niedergeschlagen.",
+    "es": "En noviembre de 1780 José Gabriel Condorcanqui, conocido como Túpac Amaru II, apresó al duro corregidor de Tinta, Antonio de Arriaga, y reunió un ejército de decenas de miles. Fue capturado en 1781 y ejecutado el 18 de mayo en la plaza mayor de Cusco. La rebelión fue aplastada en 1782.",
+    "fr": "En novembre 1780, José Gabriel Condorcanqui, dit Túpac Amaru II, a capturé le corregidor sévère de Tinta, Antonio de Arriaga, et rassemblé une armée de dizaines de milliers d’hommes. Capturé en 1781, il a été exécuté le 18 mai sur la place principale de Cuzco. La rébellion a été écrasée en 1782."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "tupac-amaru-ii-upproret-1780",
+   "sources": [
+    "wp-rebellion-tupac-amaru-ii",
+    "lc-peru-country-study-rebellions"
+   ]
+  },
+  {
+   "id": "haitiska-revolutionen",
+   "at": 1791,
+   "camera": {
+    "lat": 19.76,
+    "lon": -72.2,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Haitiska revolutionen, 1791–1804",
+    "en": "Haitian Revolution, 1791–1804",
+    "de": "Die Haitianische Revolution, 1791–1804",
+    "es": "La Revolución haitiana, 1791–1804",
+    "fr": "La Révolution haïtienne, 1791–1804"
+   },
+   "text": {
+    "sv": "Förslavade afrikaner i den franska kolonin Saint-Domingue gjorde uppror 1791. Det blev början på tretton års krig, där även Spanien och Storbritannien blandade sig i. Revolutionen slutade med att Haiti blev självständigt 1804, som den enda stat som har grundats efter ett lyckat slavuppror.",
+    "en": "Enslaved Africans in the French colony of Saint-Domingue rose up in 1791. It became the start of thirteen years of war, in which Spain and Britain also became involved. The revolution ended with Haiti becoming independent in 1804, the only state to have been founded after a successful slave revolt.",
+    "de": "Versklavte Afrikaner in der französischen Kolonie Saint-Domingue erhoben sich 1791. Das war der Beginn von dreizehn Jahren Krieg, in den auch Spanien und Großbritannien eingriffen. Die Revolution endete damit, dass Haiti 1804 unabhängig wurde, als der einzige Staat, der nach einem erfolgreichen Sklavenaufstand gegründet wurde.",
+    "es": "Los africanos esclavizados de la colonia francesa de Saint-Domingue se rebelaron en 1791. Fue el comienzo de trece años de guerra, en la que también intervinieron España y Gran Bretaña. La revolución terminó con la independencia de Haití en 1804, el único Estado fundado tras una rebelión de esclavos victoriosa.",
+    "fr": "Les Africains réduits en esclavage de la colonie française de Saint-Domingue se soulevèrent en 1791. Ce fut le début de treize années de guerre, dans lesquelles l’Espagne et la Grande-Bretagne intervinrent aussi. La révolution se termina par l’indépendance d’Haïti en 1804, seul État fondé à la suite d’une révolte d’esclaves victorieuse."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "haitiska-revolutionen",
+   "sources": [
+    "wp-haitian-revolution",
+    "wp-cap-haitien",
+    "wikidata"
+   ]
+  },
+  {
+   "id": "slavhandeln-forbjuds-1807",
+   "at": 1807,
+   "camera": {
+    "lat": 51.4994,
+    "lon": -0.1242,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Storbritannien förbjuder slavhandeln, 1807",
+    "en": "Britain Bans the Slave Trade, 1807",
+    "de": "Großbritannien verbietet den Sklavenhandel, 1807",
+    "es": "Gran Bretaña prohíbe la trata de esclavos, 1807",
+    "fr": "Le Royaume-Uni interdit la traite des esclaves, 1807"
+   },
+   "text": {
+    "sv": "Det brittiska parlamentet antar en lag som förbjuder slavhandeln över Atlanten i hela det brittiska imperiet, efter 18 års försök. Den befriar inte dem som redan är förslavade; slaveriet förblir lagligt i större delen av imperiet till 1833. Bakom förbudet låg både kampanjer i Storbritannien och de förslavades eget motstånd: uppror ombord och i Amerika drev på debatten. Handeln fortsatte olagligt, och över en fjärdedel av alla som fördes över Atlanten skeppades efter 1807.",
+    "en": "The British Parliament passes a law banning the slave trade across the Atlantic throughout the British Empire, after 18 years of attempts. It does not free those who are already enslaved; slavery remains legal in most of the empire until 1833. Behind the ban lay both campaigns in Britain and the resistance of the enslaved themselves: revolts on board ship and in the Americas drove the debate forward. The trade continued illegally, and over a quarter of all those carried across the Atlantic were shipped after 1807.",
+    "de": "Das britische Parlament verabschiedet ein Gesetz, das den Sklavenhandel über den Atlantik im gesamten Britischen Weltreich verbietet, nach 18 Jahren der Versuche. Es befreit nicht diejenigen, die bereits versklavt sind; die Sklaverei bleibt in den meisten Teilen des Reiches bis 1833 legal. Hinter dem Verbot standen sowohl Kampagnen in Großbritannien als auch der eigene Widerstand der Versklavten: Aufstände an Bord und in Amerika trieben die Debatte voran. Der Handel ging illegal weiter, und über ein Viertel aller über den Atlantik Verschleppten wurde nach 1807 verschifft.",
+    "es": "El Parlamento británico aprueba una ley que prohíbe la trata de esclavos a través del Atlántico en todo el Imperio británico, tras 18 años de intentos. No libera a quienes ya están esclavizados; la esclavitud sigue siendo legal en la mayor parte del imperio hasta 1833. Detrás de la prohibición hubo tanto campañas en Gran Bretaña como la propia resistencia de las personas esclavizadas: las revueltas a bordo y en América impulsaron el debate. La trata continuó de forma ilegal, y más de una cuarta parte de todas las personas llevadas a través del Atlántico fueron embarcadas después de 1807.",
+    "fr": "Le Parlement britannique adopte une loi qui interdit la traite des esclaves à travers l’Atlantique dans tout l’Empire britannique, après 18 ans de tentatives. Elle ne libère pas les personnes déjà réduites en esclavage ; l’esclavage reste légal dans la plus grande partie de l’empire jusqu’en 1833. Derrière l’interdiction, il y avait à la fois des campagnes au Royaume-Uni et la résistance des personnes asservies elles-mêmes : des révoltes à bord et en Amérique alimentèrent le débat. La traite continua illégalement, et plus d’un quart de toutes les personnes transportées à travers l’Atlantique furent embarquées après 1807."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "slavhandeln-forbjuds-1807",
+   "sources": [
+    "wp-slave-trade-act-1807",
+    "wp-atlantic-slave-trade"
+   ],
+   "question": {
+    "sv": "Förbudet 1807 befriade inte dem som redan var förslavade. Vad är skillnaden mellan att förbjuda slavhandeln och att avskaffa slaveriet?",
+    "en": "The 1807 ban did not free those who were already enslaved. What is the difference between banning the slave trade and abolishing slavery?",
+    "de": "Das Verbot von 1807 befreite die bereits Versklavten nicht. Was ist der Unterschied zwischen einem Verbot des Sklavenhandels und der Abschaffung der Sklaverei?",
+    "es": "La prohibición de 1807 no liberó a quienes ya estaban esclavizados. ¿Cuál es la diferencia entre prohibir la trata de esclavos y abolir la esclavitud?",
+    "fr": "L’interdiction de 1807 ne libéra pas les personnes déjà réduites en esclavage. Quelle est la différence entre interdire la traite et abolir l’esclavage ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "Förbudet skulle hindra att fler människor fördes över Atlanten, men de som redan var förslavade förblev det: slaveriet var lagligt i större delen av imperiet till 1833. Handeln fortsatte dessutom olagligt.",
+     "en": "The ban was meant to stop more people being carried across the Atlantic, but those already enslaved stayed enslaved: slavery remained legal in most of the empire until 1833. The trade also continued illegally.",
+     "de": "Das Verbot sollte verhindern, dass weitere Menschen über den Atlantik gebracht wurden, aber wer bereits versklavt war, blieb es: Die Sklaverei blieb im größten Teil des Empire bis 1833 legal. Der Handel ging zudem illegal weiter.",
+     "es": "La prohibición debía impedir que más personas fueran llevadas a través del Atlántico, pero quienes ya estaban esclavizados siguieron estándolo: la esclavitud siguió siendo legal en la mayor parte del imperio hasta 1833. Además, la trata continuó de forma ilegal.",
+     "fr": "L’interdiction devait empêcher que de nouvelles personnes soient transportées à travers l’Atlantique, mais celles qui étaient déjà asservies le restèrent : l’esclavage resta légal dans la plus grande partie de l’empire jusqu’en 1833. La traite continua en outre illégalement."
+    },
+    "sources": [
+     "wp-slave-trade-act-1807",
+     "wp-atlantic-slave-trade"
+    ]
+   }
+  },
+  {
+   "id": "kongofristaten",
+   "at": 1885,
+   "camera": {
+    "lat": -5.8547,
+    "lon": 13.0567,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Kongofristaten, Leopold II:s privata koloni, 1885–1908",
+    "en": "The Congo Free State, Leopold II’s Private Colony, 1885–1908",
+    "de": "Der Kongo-Freistaat, Leopolds II. Privatkolonie, 1885–1908",
+    "es": "El Estado Libre del Congo, la colonia privada de Leopoldo II, 1885–1908",
+    "fr": "L’État indépendant du Congo, colonie privée de Léopold II, 1885–1908"
+   },
+   "text": {
+    "sv": "Efter Berlinkonferensen får Belgiens kung Leopold II de europeiska makterna att erkänna honom som härskare över nästan hela Kongobäckenet. Folket tvingas samla vilt gummi och elfenben, och armén Force Publique och koncessionsbolagen straffar med mord, piskning, brända byar och avhuggna händer. Tillsammans med sjukdomar som sömnsjuka, svält och flykt minskar befolkningen kraftigt. Missionärernas vittnesmål och Roger Casements rapport 1904 väcker en internationell protest, och 1908 tar Belgien över området som koloni, Belgiska Kongo.",
+    "en": "After the Berlin Conference, King Leopold II of Belgium gets the European powers to recognise him as ruler of almost the whole Congo Basin. The people are forced to collect wild rubber and ivory, and the army, the Force Publique, and the concession companies punish with murder, flogging, burned villages and severed hands. Together with diseases such as sleeping sickness, starvation and flight, the population falls sharply. Missionaries’ testimony and Roger Casement’s report in 1904 prompt an international protest, and in 1908 Belgium takes over the territory as a colony, the Belgian Congo.",
+    "de": "Nach der Berliner Konferenz lässt sich König Leopold II. von Belgien von den europäischen Mächten als Herrscher über fast das gesamte Kongobecken anerkennen. Die Bevölkerung wird gezwungen, Wildkautschuk und Elfenbein zu sammeln, und die Armee, die Force Publique, und die Konzessionsgesellschaften bestrafen mit Mord, Auspeitschung, niedergebrannten Dörfern und abgehackten Händen. Zusammen mit Krankheiten wie der Schlafkrankheit, Hunger und Flucht geht die Bevölkerung stark zurück. Die Zeugnisse der Missionare und Roger Casements Bericht von 1904 lösen einen internationalen Protest aus, und 1908 übernimmt Belgien das Gebiet als Kolonie, Belgisch-Kongo.",
+    "es": "Tras la Conferencia de Berlín, el rey Leopoldo II de Bélgica consigue que las potencias europeas lo reconozcan como soberano de casi toda la cuenca del Congo. La población es obligada a recoger caucho silvestre y marfil, y el ejército, la Force Publique, y las compañías concesionarias castigan con asesinatos, azotes, aldeas quemadas y manos cortadas. Junto con enfermedades como la enfermedad del sueño, el hambre y la huida, la población disminuye drásticamente. Los testimonios de los misioneros y el informe de Roger Casement de 1904 provocan una protesta internacional, y en 1908 Bélgica asume el territorio como colonia, el Congo Belga.",
+    "fr": "Après la conférence de Berlin, le roi des Belges Léopold II obtient des puissances européennes qu’elles le reconnaissent comme souverain de presque tout le bassin du Congo. La population est contrainte de récolter du caoutchouc sauvage et de l’ivoire, et l’armée de la Force publique et les sociétés concessionnaires punissent par des meurtres, des coups de fouet, des villages incendiés et des mains coupées. Avec des maladies comme la maladie du sommeil, la famine et la fuite, la population diminue fortement. Les témoignages des missionnaires et le rapport de Roger Casement en 1904 suscitent une protestation internationale, et en 1908 la Belgique reprend le territoire comme colonie, le Congo belge."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "kongofristaten",
+   "sources": [
+    "wp-congo-free-state",
+    "wp-congo-free-state-atrocities",
+    "wikidata"
+   ],
+   "question": {
+    "sv": "Hur fick människor i Europa veta vad som hände i Kongo, enligt steget?",
+    "en": "According to the step, how did people in Europe learn what was happening in the Congo?",
+    "de": "Wie erfuhren die Menschen in Europa laut dem Schritt, was im Kongo geschah?",
+    "es": "Según el paso, ¿cómo se enteró la gente en Europa de lo que ocurría en el Congo?",
+    "fr": "D’après l’étape, comment les Européens apprirent-ils ce qui se passait au Congo ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "Genom missionärernas vittnesmål och Roger Casements rapport 1904, som väckte en internationell protest.",
+     "en": "Through the missionaries’ testimonies and Roger Casement’s report of 1904, which led to an international protest.",
+     "de": "Durch die Zeugnisse der Missionare und den Bericht von Roger Casement von 1904, der einen internationalen Protest auslöste.",
+     "es": "Por los testimonios de los misioneros y el informe de Roger Casement de 1904, que provocó una protesta internacional.",
+     "fr": "Par les témoignages des missionnaires et le rapport de Roger Casement de 1904, qui suscita une protestation internationale."
+    },
+    "sources": [
+     "wp-congo-free-state",
+     "wp-congo-free-state-atrocities",
+     "wikidata"
+    ]
+   }
+  },
+  {
+   "id": "lei-aurea-1888",
+   "at": 1888,
+   "camera": {
+    "lat": -22.9111,
+    "lon": -43.2056,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Brasilien avskaffar slaveriet, 1888",
+    "en": "Brazil Abolishes Slavery, 1888",
+    "de": "Brasilien schafft die Sklaverei ab, 1888",
+    "es": "Brasil abole la esclavitud, 1888",
+    "fr": "Le Brésil abolit l’esclavage, 1888"
+   },
+   "text": {
+    "sv": "Den 13 maj 1888 skriver prinsessan Isabel, som styr i stället för sin far kejsar Pedro II, under Lei Áurea, den gyllene lagen. Den avskaffar slaveriet i Brasilien, som blir det sista landet i Amerika att göra det. Brasilien tog emot fler förslavade afrikaner än något annat land. De förslavade gjorde motstånd under hela tiden, bland annat genom att fly och bilda egna samhällen, quilombos, som Palmares.",
+    "en": "On 13 May 1888 Princess Isabel, who is ruling in place of her father Emperor Pedro II, signs the Lei Áurea, the Golden Law. It abolishes slavery in Brazil, which becomes the last country in the Americas to do so. Brazil received more enslaved Africans than any other country. The enslaved resisted throughout, among other things by escaping and forming communities of their own, quilombos, such as Palmares.",
+    "de": "Am 13. Mai 1888 unterzeichnet Prinzessin Isabel, die anstelle ihres Vaters, Kaiser Pedro II., regiert, die Lei Áurea, das Goldene Gesetz. Es schafft die Sklaverei in Brasilien ab, das damit als letztes Land Amerikas diesen Schritt tut. Brasilien nahm mehr versklavte Afrikaner auf als jedes andere Land. Die Versklavten leisteten die ganze Zeit Widerstand, unter anderem durch Flucht und die Gründung eigener Gemeinschaften, der Quilombos, wie Palmares.",
+    "es": "El 13 de mayo de 1888, la princesa Isabel, que gobierna en lugar de su padre, el emperador Pedro II, firma la Lei Áurea, la Ley Áurea. Esta abole la esclavitud en Brasil, que se convierte en el último país de América en hacerlo. Brasil recibió más africanos esclavizados que ningún otro país. Las personas esclavizadas resistieron todo el tiempo, entre otras cosas huyendo y formando comunidades propias, los quilombos, como Palmares.",
+    "fr": "Le 13 mai 1888, la princesse Isabel, qui gouverne à la place de son père l’empereur Pierre II, signe la Lei Áurea, la loi d’or. Elle abolit l’esclavage au Brésil, qui devient le dernier pays des Amériques à le faire. Le Brésil a reçu plus d’Africains réduits en esclavage que tout autre pays. Les personnes asservies ont résisté pendant toute cette période, notamment en fuyant et en formant leurs propres communautés, les quilombos, comme Palmares."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "lei-aurea-1888",
+   "sources": [
+    "wp-lei-aurea",
+    "wp-slavery-in-brazil"
+   ]
+  },
+  {
+   "id": "maji-maji-upproret",
+   "at": 1905,
+   "camera": {
+    "lat": -8.333,
+    "lon": 38.917,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Maji Maji-upproret, 1905–1907",
+    "en": "The Maji Maji Rebellion, 1905–1907",
+    "de": "Der Maji-Maji-Aufstand, 1905–1907",
+    "es": "La rebelión Maji Maji, 1905–1907",
+    "fr": "La révolte des Maji-Maji, 1905–1907"
+   },
+   "text": {
+    "sv": "I juli 1905 gjorde folk i Tyska Östafrika, dagens Tanzania, uppror mot det tyska kolonialstyret. Andemediet Kinjikitile Ngwale gav sina anhängare en krigsmedicin av vatten, maji på swahili, som skulle förvandla de tyska kulorna till vatten. Tyskarna brände byar och fält och orsakade medvetet en hungersnöd, något som forskare har beskrivit som folkmordsartat. När upproret var slaget i augusti 1907 hade 75 000–300 000 människor dött, de flesta av svält.",
+    "en": "In July 1905 peoples in German East Africa, present-day Tanzania, rose up against German colonial rule. The spirit medium Kinjikitile Ngwale gave his followers a war medicine of water, maji in Swahili, which was to turn German bullets into water. The Germans burned villages and fields and deliberately caused a famine, tactics that scholars have described as genocidal. When the uprising was crushed in August 1907, 75,000–300,000 people had died, most of them from starvation.",
+    "de": "Im Juli 1905 erhoben sich Völker in Deutsch-Ostafrika, dem heutigen Tansania, gegen die deutsche Kolonialherrschaft. Das Geistmedium Kinjikitile Ngwale gab seinen Anhängern eine Kriegsmedizin aus Wasser, maji auf Swahili, die die deutschen Kugeln in Wasser verwandeln sollte. Die Deutschen brannten Dörfer und Felder nieder und verursachten bewusst eine Hungersnot, ein Vorgehen, das Forschende als genozidal beschrieben haben. Als der Aufstand im August 1907 niedergeschlagen war, waren 75.000–300.000 Menschen gestorben, die meisten an Hunger.",
+    "es": "En julio de 1905 los pueblos del África Oriental Alemana, la actual Tanzania, se sublevaron contra el dominio colonial alemán. El médium espiritual Kinjikitile Ngwale dio a sus seguidores una medicina de guerra hecha de agua, maji en suajili, que debía convertir las balas alemanas en agua. Los alemanes quemaron aldeas y campos y provocaron deliberadamente una hambruna, una táctica que los investigadores han calificado de genocida. Cuando la rebelión fue sofocada en agosto de 1907, habían muerto entre 75 000 y 300 000 personas, la mayoría de hambre.",
+    "fr": "En juillet 1905, des peuples de l’Afrique orientale allemande, l’actuelle Tanzanie, se soulevèrent contre la domination coloniale allemande. Le médium Kinjikitile Ngwale donna à ses partisans un remède de guerre fait d’eau, maji en swahili, censé changer les balles allemandes en eau. Les Allemands incendièrent villages et champs et provoquèrent délibérément une famine, des méthodes que des chercheurs ont qualifiées de génocidaires. Lorsque la révolte fut écrasée en août 1907, entre 75 000 et 300 000 personnes étaient mortes, la plupart de faim."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "maji-maji-upproret",
+   "sources": [
+    "wp-maji-maji-rebellion",
+    "wikidata"
+   ],
+   "question": {
+    "sv": "Antalet döda anges som ett spann, 75 000–300 000. Varför kan det vara svårt att veta hur många som dog?",
+    "en": "The number of dead is given as a range, 75,000–300,000. Why might it be hard to know how many died?",
+    "de": "Die Zahl der Toten wird als Spanne angegeben, 75.000–300.000. Warum kann es schwer sein zu wissen, wie viele starben?",
+    "es": "El número de muertos se da como un intervalo, de 75 000 a 300 000. ¿Por qué puede ser difícil saber cuántas personas murieron?",
+    "fr": "Le nombre de morts est donné sous forme de fourchette, de 75 000 à 300 000. Pourquoi peut-il être difficile de savoir combien de personnes moururent ?"
+   }
+  },
+  {
+   "id": "saltmarschen",
+   "at": 1930,
+   "camera": {
+    "lat": 20.886472,
+    "lon": 72.800944,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Gandhis saltmarsch, 1930",
+    "en": "Gandhi’s Salt March, 1930",
+    "de": "Gandhis Salzmarsch, 1930",
+    "es": "La marcha de la sal de Gandhi, 1930",
+    "fr": "La marche du sel de Gandhi, 1930"
+   },
+   "text": {
+    "sv": "Den 12 mars 1930 börjar Mahatma Gandhi gå från Sabarmati-ashramet till kustbyn Dandi, en sträcka på cirka 385 kilometer, i protest mot det brittiska saltmonopolet. Den 6 april bryter han mot saltlagarna i Dandi. I kampanjen som följer fängslas över 60 000 indier.",
+    "en": "On 12 March 1930 Mahatma Gandhi begins walking from the Sabarmati Ashram to the coastal village of Dandi, a distance of about 385 kilometres, in protest against the British salt monopoly. On 6 April he breaks the salt laws at Dandi. In the campaign that follows, over 60,000 Indians are imprisoned.",
+    "de": "Am 12. März 1930 macht sich Mahatma Gandhi aus Protest gegen das britische Salzmonopol vom Sabarmati-Ashram auf den Weg zum Küstendorf Dandi, eine Strecke von etwa 385 Kilometern. Am 6. April bricht er in Dandi die Salzgesetze. In der folgenden Kampagne werden über 60.000 Inder inhaftiert.",
+    "es": "El 12 de marzo de 1930, Mahatma Gandhi comienza a caminar del ashram de Sabarmati al pueblo costero de Dandi, unos 385 kilómetros, en protesta contra el monopolio británico de la sal. El 6 de abril infringe las leyes de la sal en Dandi. En la campaña que sigue son encarcelados más de 60 000 indios.",
+    "fr": "Le 12 mars 1930, Mahatma Gandhi commence à marcher de l’ashram de Sabarmati jusqu’au village côtier de Dandi, soit environ 385 kilomètres, en protestation contre le monopole britannique du sel. Le 6 avril, il enfreint les lois sur le sel à Dandi. Dans la campagne qui suit, plus de 60 000 Indiens sont emprisonnés."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "saltmarschen",
+   "sources": [
+    "wp-salt-march",
+    "wp-dandi",
+    "wikidata"
+   ],
+   "question": {
+    "sv": "Turen visar olika sätt att göra motstånd: uppror, revolution och protest utan våld. Jämför Gandhis saltmarsch med ett tidigare steg. Vad är likt och vad skiljer sig?",
+    "en": "The tour shows different ways of resisting: uprisings, revolution and non-violent protest. Compare Gandhi’s Salt March with an earlier step. What is similar and what is different?",
+    "de": "Die Tour zeigt verschiedene Formen des Widerstands: Aufstände, Revolution und gewaltfreien Protest. Vergleichen Sie Gandhis Salzmarsch mit einem früheren Schritt. Was ist ähnlich, was ist anders?",
+    "es": "El recorrido muestra distintas formas de resistencia: levantamientos, revolución y protesta no violenta. Compare la marcha de la sal de Gandhi con un paso anterior. ¿Qué se parece y qué es diferente?",
+    "fr": "La visite montre différentes manières de résister : soulèvements, révolution et protestation non violente. Comparez la marche du sel de Gandhi avec une étape précédente. Qu’est-ce qui se ressemble et qu’est-ce qui diffère ?"
+   }
+  },
+  {
+   "id": "indonesiens-sjalvstandighet",
+   "at": 1945,
+   "camera": {
+    "lat": -6.1753,
+    "lon": 106.8269,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Indonesien utropar sin självständighet, 1945",
+    "en": "Indonesia proclaims its independence, 1945",
+    "de": "Indonesien ruft seine Unabhängigkeit aus, 1945",
+    "es": "Indonesia proclama su independencia, 1945",
+    "fr": "L’Indonésie proclame son indépendance, 1945"
+   },
+   "text": {
+    "sv": "Den 17 augusti 1945 läser Sukarno upp Indonesiens självständighetsförklaring vid sitt hus i Jakarta. Nederländerna vill ta tillbaka sin koloni, och fyra års väpnat och diplomatiskt motstånd följer, den indonesiska nationella revolutionen. Omkring 100 000 indonesier dödas, enligt den högsta uppskattningen 250 000. Efter rundabordskonferensen i Haag lämnar Nederländerna över makten den 27 december 1949. Först 2023 erkände Nederländerna den 17 augusti 1945 som Indonesiens självständighetsdag.",
+    "en": "On 17 August 1945 Sukarno reads out Indonesia’s declaration of independence at his house in Jakarta. The Netherlands wants to take back its colony, and four years of armed and diplomatic resistance follow, the Indonesian National Revolution. About 100,000 Indonesians are killed, according to the highest estimate 250,000. After the Round Table Conference in The Hague the Netherlands hands over power on 27 December 1949. Only in 2023 did the Netherlands recognise 17 August 1945 as Indonesia’s independence day.",
+    "de": "Am 17. August 1945 verliest Sukarno vor seinem Haus in Jakarta die Unabhängigkeitserklärung Indonesiens. Die Niederlande wollen ihre Kolonie zurückgewinnen, und es folgen vier Jahre bewaffneten und diplomatischen Widerstands, die Indonesische Nationale Revolution. Etwa 100.000 Indonesier werden getötet, nach der höchsten Schätzung 250.000. Nach der Konferenz am Runden Tisch in Den Haag übergeben die Niederlande am 27. Dezember 1949 die Macht. Erst 2023 erkannten die Niederlande den 17. August 1945 als Unabhängigkeitstag Indonesiens an.",
+    "es": "El 17 de agosto de 1945, Sukarno lee la declaración de independencia de Indonesia ante su casa de Yakarta. Los Países Bajos quieren recuperar su colonia, y siguen cuatro años de resistencia armada y diplomática, la Revolución Nacional de Indonesia. Mueren unos 100 000 indonesios, 250 000 según la estimación más alta. Tras la Conferencia de la Mesa Redonda de La Haya, los Países Bajos transfieren el poder el 27 de diciembre de 1949. No fue hasta 2023 cuando los Países Bajos reconocieron el 17 de agosto de 1945 como día de la independencia de Indonesia.",
+    "fr": "Le 17 août 1945, Sukarno lit la déclaration d’indépendance de l’Indonésie devant sa maison à Jakarta. Les Pays-Bas veulent reprendre leur colonie, et quatre années de résistance armée et diplomatique s’ensuivent : la révolution nationale indonésienne. Environ 100 000 Indonésiens sont tués, jusqu’à 250 000 selon l’estimation la plus haute. Après la conférence de la Table ronde de La Haye, les Pays-Bas transfèrent le pouvoir le 27 décembre 1949. Ce n’est qu’en 2023 que les Pays-Bas ont reconnu le 17 août 1945 comme jour de l’indépendance de l’Indonésie."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "indonesiens-sjalvstandighet",
+   "sources": [
+    "wp-proclamation-indonesia",
+    "wp-indonesian-revolution",
+    "wp-round-table-conference-1949",
+    "wikidata"
+   ],
+   "question": {
+    "sv": "Nederländerna erkände den 17 augusti 1945 som Indonesiens självständighetsdag först 2023. Varför kan det finnas olika svar på frågan när ett land blev självständigt?",
+    "en": "The Netherlands only recognised 17 August 1945 as Indonesia’s independence day in 2023. Why can there be different answers to the question of when a country became independent?",
+    "de": "Die Niederlande erkannten den 17. August 1945 erst 2023 als Indonesiens Unabhängigkeitstag an. Warum kann es auf die Frage, wann ein Land unabhängig wurde, verschiedene Antworten geben?",
+    "es": "Los Países Bajos no reconocieron el 17 de agosto de 1945 como día de la independencia de Indonesia hasta 2023. ¿Por qué puede haber distintas respuestas a la pregunta de cuándo se independizó un país?",
+    "fr": "Les Pays-Bas n’ont reconnu le 17 août 1945 comme jour de l’indépendance de l’Indonésie qu’en 2023. Pourquoi peut-il y avoir plusieurs réponses à la question de savoir quand un pays est devenu indépendant ?"
+   }
+  },
+  {
+   "id": "indiens-sjalvstandighet",
+   "at": 1947,
+   "camera": {
+    "lat": 28.6139,
+    "lon": 77.2089,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Indien blir självständigt, 1947",
+    "en": "India becomes independent, 1947",
+    "de": "Indien wird unabhängig, 1947",
+    "es": "La India se vuelve independiente, 1947",
+    "fr": "L’Inde devient indépendante, 1947"
+   },
+   "text": {
+    "sv": "Vid midnatt mellan den 14 och 15 augusti 1947 upphör det brittiska styret i Indien. En lag i det brittiska parlamentet delar Brittiska Indien i två självständiga stater, Indien och Pakistan, som då också omfattar dagens Bangladesh. Självständigheten var målet för en lång frihetsrörelse, känd för icke-våldsligt motstånd och civil olydnad under Mahatma Gandhis ledning. Delningen följs av massvåld: mellan 12 och 20 miljoner människor drivs på flykt, och uppskattningarna av antalet döda går från 200 000 till 2 miljoner.",
+    "en": "At midnight between 14 and 15 August 1947 British rule in India ends. An act of the British Parliament divides British India into two independent states, India and Pakistan, which at that time also included present-day Bangladesh. Independence was the goal of a long freedom movement, known for non-violent resistance and civil disobedience under the leadership of Mahatma Gandhi. The partition is followed by mass violence: between 12 and 20 million people are driven from their homes, and estimates of the number of dead range from 200,000 to 2 million.",
+    "de": "Um Mitternacht zwischen dem 14. und 15. August 1947 endet die britische Herrschaft in Indien. Ein Gesetz des britischen Parlaments teilt Britisch-Indien in zwei unabhängige Staaten, Indien und Pakistan, das damals auch das heutige Bangladesch umfasst. Die Unabhängigkeit war das Ziel einer langen Freiheitsbewegung, bekannt für gewaltlosen Widerstand und zivilen Ungehorsam unter der Führung von Mahatma Gandhi. Auf die Teilung folgt massive Gewalt: Zwischen 12 und 20 Millionen Menschen werden vertrieben, und die Schätzungen der Zahl der Toten reichen von 200.000 bis zu 2 Millionen.",
+    "es": "A medianoche entre el 14 y el 15 de agosto de 1947 termina el dominio británico en la India. Una ley del Parlamento británico divide la India Británica en dos Estados independientes, la India y Pakistán, que entonces abarca también el actual Bangladés. La independencia fue la meta de un largo movimiento de liberación, conocido por la resistencia no violenta y la desobediencia civil bajo el liderazgo de Mahatma Gandhi. La partición va seguida de violencia masiva: entre 12 y 20 millones de personas son obligadas a huir, y las estimaciones del número de muertos van de 200 000 a 2 millones.",
+    "fr": "À minuit, entre le 14 et le 15 août 1947, la domination britannique sur l’Inde prend fin. Une loi du Parlement britannique divise l’Inde britannique en deux États indépendants, l’Inde et le Pakistan, qui comprend alors aussi l’actuel Bangladesh. L’indépendance était l’objectif d’un long mouvement de libération, connu pour la résistance non violente et la désobéissance civile sous la direction de Mahatma Gandhi. La partition est suivie de violences de masse : entre 12 et 20 millions de personnes sont chassées de chez elles, et les estimations du nombre de morts vont de 200 000 à 2 millions."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "indiens-sjalvstandighet",
+   "sources": [
+    "wp-independence-day-india",
+    "wp-indian-independence-act",
+    "wp-partition-of-india"
+   ]
+  },
+  {
+   "id": "ghanas-sjalvstandighet",
+   "at": 1957,
+   "camera": {
+    "lat": 5.556,
+    "lon": -0.1969,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Ghana blir självständigt, 1957",
+    "en": "Ghana becomes independent, 1957",
+    "de": "Ghana wird unabhängig, 1957",
+    "es": "Ghana se vuelve independiente, 1957",
+    "fr": "Le Ghana devient indépendant, 1957"
+   },
+   "text": {
+    "sv": "Den 6 mars 1957 blir den brittiska kolonin Guldkusten självständig under namnet Ghana, med Kwame Nkrumah som premiärminister. Han säger till folket att afrikanerna kan sköta sina egna angelägenheter och att Ghana är fritt för alltid. Vägen dit gick genom en nationalistisk rörelse efter andra världskriget. Ghana är ett av de första länderna söder om Sahara som blir fria från europeiskt kolonialstyre.",
+    "en": "On 6 March 1957 the British colony of the Gold Coast becomes independent under the name Ghana, with Kwame Nkrumah as prime minister. He tells the people that Africans can manage their own affairs and that Ghana is free for ever. The road there ran through a nationalist movement after the Second World War. Ghana is one of the first countries south of the Sahara to become free from European colonial rule.",
+    "de": "Am 6. März 1957 wird die britische Kolonie Goldküste unter dem Namen Ghana unabhängig, mit Kwame Nkrumah als Premierminister. Er sagt dem Volk, dass die Afrikaner ihre eigenen Angelegenheiten selbst regeln können und dass Ghana für immer frei ist. Der Weg dorthin führte über eine nationalistische Bewegung nach dem Zweiten Weltkrieg. Ghana ist eines der ersten Länder südlich der Sahara, die von der europäischen Kolonialherrschaft frei werden.",
+    "es": "El 6 de marzo de 1957, la colonia británica de la Costa de Oro se independiza con el nombre de Ghana, con Kwame Nkrumah como primer ministro. Este dice al pueblo que los africanos pueden gestionar sus propios asuntos y que Ghana es libre para siempre. El camino hasta allí pasó por un movimiento nacionalista tras la Segunda Guerra Mundial. Ghana es uno de los primeros países al sur del Sahara que se liberan del dominio colonial europeo.",
+    "fr": "Le 6 mars 1957, la colonie britannique de la Côte-de-l’Or devient indépendante sous le nom de Ghana, avec Kwame Nkrumah pour Premier ministre. Il dit au peuple que les Africains peuvent gérer eux-mêmes leurs affaires et que le Ghana est libre pour toujours. Le chemin qui y mena passa par un mouvement nationaliste après la Seconde Guerre mondiale. Le Ghana est l’un des premiers pays au sud du Sahara à se libérer de la domination coloniale européenne."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "ghanas-sjalvstandighet",
+   "sources": [
+    "wp-gold-coast-colony",
+    "wp-independence-day-ghana"
+   ]
+  },
+  {
+   "id": "afrikas-ar-1960",
+   "at": 1960,
+   "camera": {
+    "lat": 3.8578,
+    "lon": 11.5181,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Afrikas år: 17 kolonier blir självständiga, 1960",
+    "en": "Africa’s Year: 17 colonies become independent, 1960",
+    "de": "Afrikas Jahr: 17 Kolonien werden unabhängig, 1960",
+    "es": "El Año de África: 17 colonias se independizan, 1960",
+    "fr": "L’Année de l’Afrique : 17 colonies deviennent indépendantes, 1960"
+   },
+   "text": {
+    "sv": "Under 1960 blir 17 afrikanska kolonier självständiga: 14 från Frankrike, två från Storbritannien och en från Belgien. Antalet självständiga länder i Afrika ökar från nio till 26. Det är höjdpunkten för de afrikanska självständighetsrörelserna. I december antar FN:s generalförsamling en förklaring om att alla folk har rätt till självbestämmande.",
+    "en": "During 1960, 17 African colonies become independent: 14 from France, two from the United Kingdom and one from Belgium. The number of independent countries in Africa rises from nine to 26. It is the high point of the African independence movements. In December the UN General Assembly adopts a declaration that all peoples have the right to self-determination.",
+    "de": "Im Jahr 1960 werden 17 afrikanische Kolonien unabhängig: 14 von Frankreich, zwei vom Vereinigten Königreich und eine von Belgien. Die Zahl der unabhängigen Länder in Afrika steigt von neun auf 26. Es ist der Höhepunkt der afrikanischen Unabhängigkeitsbewegungen. Im Dezember verabschiedet die UN-Generalversammlung eine Erklärung, dass alle Völker ein Recht auf Selbstbestimmung haben.",
+    "es": "En 1960, 17 colonias africanas se independizan: 14 de Francia, dos del Reino Unido y una de Bélgica. El número de países independientes de África pasa de nueve a 26. Es el punto culminante de los movimientos de independencia africanos. En diciembre, la Asamblea General de la ONU aprueba una declaración según la cual todos los pueblos tienen derecho a la autodeterminación.",
+    "fr": "En 1960, 17 colonies africaines deviennent indépendantes : 14 de la France, deux du Royaume-Uni et une de la Belgique. Le nombre de pays indépendants en Afrique passe de neuf à 26. C’est le point culminant des mouvements africains d’indépendance. En décembre, l’Assemblée générale de l’ONU adopte une déclaration selon laquelle tous les peuples ont le droit à l’autodétermination."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "afrikas-ar-1960",
+   "sources": [
+    "wp-year-of-africa"
+   ]
+  },
+  {
+   "id": "eviansavtalen",
+   "at": 1962,
+   "camera": {
+    "lat": 46.4006,
+    "lon": 6.59,
+    "zoom": 2.4
+   },
+   "title": {
+    "sv": "Éviansavtalen: Algeriet blir fritt, 1962",
+    "en": "The Évian Accords: Algeria becomes free, 1962",
+    "de": "Die Abkommen von Évian: Algerien wird frei, 1962",
+    "es": "Los Acuerdos de Évian: Argelia será libre, 1962",
+    "fr": "Les accords d’Évian : l’Algérie devient libre, 1962"
+   },
+   "text": {
+    "sv": "Den 18 mars 1962 kommer Frankrike och FLN:s exilregering överens i Évian, där Krim Belkacem undertecknar för den algeriska sidan. Avtalen ger eldupphör från den 19 mars, frigivning av fångar och full självständighet för Algeriet efter en folkomröstning. Den 1 juli röstar nästan alla algerier för självständighet, och Algeriet blir självständigt den 3 juli 1962. Under tiden fortsätter OAS med hundratals bombdåd i Algeriet.",
+    "en": "On 18 March 1962 France and the FLN’s government in exile reach agreement in Évian, where Krim Belkacem signs for the Algerian side. The accords provide for a ceasefire from 19 March, the release of prisoners and full independence for Algeria after a referendum. On 1 July almost all Algerians vote for independence, and Algeria becomes independent on 3 July 1962. In the meantime the OAS continues with hundreds of bombings in Algeria.",
+    "de": "Am 18. März 1962 einigen sich Frankreich und die Exilregierung der FLN in Évian, wo Krim Belkacem für die algerische Seite unterzeichnet. Die Abkommen sehen eine Waffenruhe ab dem 19. März, die Freilassung von Gefangenen und die volle Unabhängigkeit Algeriens nach einer Volksabstimmung vor. Am 1. Juli stimmen fast alle Algerier für die Unabhängigkeit, und Algerien wird am 3. Juli 1962 unabhängig. In der Zwischenzeit setzt die OAS in Algerien Hunderte Bombenanschläge fort.",
+    "es": "El 18 de marzo de 1962, Francia y el Gobierno en el exilio del FLN llegan a un acuerdo en Évian, donde Krim Belkacem firma por la parte argelina. Los acuerdos establecen un alto el fuego desde el 19 de marzo, la liberación de presos y la plena independencia de Argelia tras un referéndum. El 1 de julio casi todos los argelinos votan a favor de la independencia, y Argelia se independiza el 3 de julio de 1962. Mientras tanto, la OAS continúa con cientos de atentados con bomba en Argelia.",
+    "fr": "Le 18 mars 1962, la France et le gouvernement en exil du FLN s’entendent à Évian, où Krim Belkacem signe pour la partie algérienne. Les accords prévoient un cessez-le-feu à partir du 19 mars, la libération des prisonniers et la pleine indépendance de l’Algérie après un référendum. Le 1er juillet, presque tous les Algériens votent pour l’indépendance, et l’Algérie devient indépendante le 3 juillet 1962. Entre-temps, l’OAS poursuit des centaines d’attentats à la bombe en Algérie."
+   },
+   "layers": [
+    "events"
+   ],
+   "open": "eviansavtalen",
+   "sources": [
+    "wp-evian-accords",
+    "wp-algerian-war",
+    "wikidata"
+   ]
+  }
+ ]
+}

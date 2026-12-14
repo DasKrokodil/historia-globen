@@ -20,7 +20,7 @@ Inget påhittat ska hamna på globen. Den här sidan beskriver hur uppgifter kon
 
 Det är källkontrollen som gäller. Ingen människa granskar uppgifterna i efterhand; vi litar på det källorna säger (beslut 2026-10-30, #252). Är källorna oense skrivs det öppet, till exempel i händelsens `note` ("Källorna skiljer sig"), och nivån höjs inte till `two-sources`.
 
-Nivån syns i faktarutan och under Om källorna, inte som eget märke på globen. Statusraden säger bara källnivån, till exempel "Händelsen: två källor stämmer" eller "Fun facten: källkontrollerad".
+Nivån syns i faktarutan och under Om källorna, inte som eget märke på globen. Statusraden säger bara källnivån, till exempel "Händelsen: två källor stämmer" eller, på Visste du?-kortet, bara "Källkontrollerad" (#3499).
 
 ## Källor vi använder
 
@@ -29,6 +29,7 @@ Nivån syns i faktarutan och under Om källorna, inte som eget märke på globen
 | Wikipedia | Händelser, krigens berättelse, religioner | CC BY-SA (vi skriver egna texter och länkar) | Sekundärkälla. Den duger för prototypen, men källan Wikipedia själv hänvisar till är bättre. |
 | Wikidata | Andra källa för årtal och plats | CC0 | Används för nivån `two-sources` |
 | Cliopatria (Seshat), version 0.2.1 ([Zenodo](https://zenodo.org/records/23128623)) | Rikenas och religionslagrets gränser | CC BY 4.0 | Används som den är, utan egen granskning (se [beslut.md](beslut.md)) |
+| GEBCO_2026 (GEBCO/Nippon Foundation) | Höjddata för terrängskivor i landskapens kartor (`images/karta/terrang-skane.webp` m.fl., #3019); skuggad av `tools/terrang.py --hojd` | Public domain (får bearbetas och användas kommersiellt, källan anges) | Källangivelse i README:s licensavsnitt och i `data/sources.json` (`gebco-2026`) |
 | Natural Earth | Grundkarta, dagens gränser och ortnamn för regionvyn (`data/ortnamn/`, #1643) | Public domain | Ortnamnen är Natural Earths egna namn på fem språk; saknas ett språk används engelska och språket står i `fallback` |
 | Wikimedia Commons | Historiska bilder | Public domain, CC0, CC BY eller CC BY-SA | Licensen kontrolleras på filsidan, och filsidan läggs i källregistret |
 | Library of Congress, Prints & Photographs (loc.gov/pictures) | Historiska bilder, till exempel fotografier och fotokromer från 1800-talet och tidigt 1900-tal | "No known restrictions on publication" | Bara poster med den rättighetstexten i fältet Rights Advisory, inte "Rights status not evaluated". Arkivposten läggs i källregistret. |
@@ -116,6 +117,8 @@ Ett pågående krig (`ongoing: true`) har uppgifter som åldras: läget i dag (`
 
 Under Om källorna (knappen Källor under Mer uppe till höger) finns källpolicyn, läget för hela granskningen och källregistret. Källregistret är grupperat efter vad källorna används till: händelser och fun facts, riken, religioner, kartdata och bilder. Grupperna räknas fram ur datan (vilka uppgifter i `events.json`, `funfacts.json`, `empires/index.json`, `religions.json`, `land.json`, `borders.json` och fältet `image.source` som pekar på varje källa), så en ny källa hamnar rätt av sig själv. En källa kan höra till flera grupper, till exempel Cliopatria (riken och religioner). En källa som ingen uppgift pekar på visas under Övriga källor.
 
+Registret är långt (över 9 000 källor och drygt 10 000 rader, eftersom en källa kan stå i flera grupper), så listan visar bara de första fem raderna och en knapp **Visa fler (N)** under den (#3529). Varje tryck ritar lika många rader till som redan visas (minst 40, högst 1 000), så hela registret nås på ett femtontal tryck; fokus flyttas till den första nya raden, och raden över listan ("9310 källor. Listan visar 45 av 10948 rader.") läses upp av skärmläsare. Sökrutan, gruppkorten och statusfiltret söker i hela registret och ger alltid en ny första vy. När Om källorna öppnas från ett kort, en fun fact eller ett steg i en tur visas bara de källorna, alla på en gång, och Visa alla källor ger registret igen.
+
 Varje grupp visar hur många källor och uppgifter den har och hur många uppgifter som har nivån källkontrollerad och två källor (och utkast, om det finns). Kartdata och bilder har ingen granskningsnivå per uppgift.
 
 Gruppen Bilder (#195) listar varje bild på globen, inte bara de med `image.source`: en rad per bild med händelse, sort (illustration eller historisk bild), kredit, licens och märket Platshållare, och en hopfälld Prompt för illustrationer. Gruppkortet visar antal per sort, till exempel "26 illustrationer". Illustrationer har ingen extern källa och finns därför inte i källtabellen. Historiska bilder får dessutom sin filsida som källa där. Sökrutan hittar bilder på händelse, kredit, licens och stil. Tryck på en grupp för att bara visa den. Sökrutan filtrerar på källans namn, licens och vad den används till (till exempel en händelses titel eller "kartdata"), och visar vilka uppgifter som matchar.
@@ -153,7 +156,7 @@ Fullständig rapport med vad som öppnades och vad som inte gick: [docs/granskni
 | Källa | Till vad | Licens enligt den öppnade sidan | Får användas? |
 |---|---|---|---|
 | Köppen-Geiger-kartor, Beck m.fl. (figshare 21789074 v2, nyare version med 30-årsperioder 1901–2020 och scenarier 2041–2100) och äldre version 2018 (figshare 6396959, *Scientific Data* 5:180214) | Klimatzoner (#55) | CC BY 4.0 (figshares poster; 2018-artikeln också) | **Ja**, men experterna (2026-12-02) rekommenderar inte ett lager i huvudflödet: se rapporten. Före 1901 finns inget |
-| HYDE 3.2, Klein Goldewijk 2017 (DANS, doi 10.17026/DANS-25G-GEZ3) | Odlingsmark, bete och befolkning över tid (#8) | CC0-1.0 på dataposten, CC BY 3.0 på artikeln. Citera enligt CC BY | **Ja**, märkt som modellerad uppskattning. 77,8 GB uppackat, förberäknas med skript |
+| HYDE 3.2, Klein Goldewijk 2017 (DANS, doi 10.17026/DANS-25G-GEZ3) | Odlingsmark, bete och befolkning över tid (#8) | CC0-1.0 på dataposten, CC BY 3.0 på artikeln. Citera enligt CC BY | **Ja**, märkt som modellerad uppskattning. 77,8 GB uppackat, förberäknas med skript. **Inlagd 2026-12-12 (#3451):** källposterna `hyde-3-2-1` och `klein-goldewijk-2017-essd` i `data/sources.json`, rutnäten i `data/hyde/`. **Bildlager 2026-12-12 (#3452):** raden `odlad-mark` i `data/bildlager.json` med PNG-bilder i `images/lager/` |
 | USGS Mineral Resources Data System (mrdata.usgs.gov/mrds) | Mineralfyndigheter (#8) | USGS-skapad data är U.S. Public Domain (USGS Copyrights and Credits) | **Ja**, som statiskt lager. Ej uppdaterad sedan 2011 |
 | Library of Congress, Waldseemüllers världskarta 1507 (loc.gov/item/2003626426) | Historisk världskarta (#249) | "Free to use and reuse unless a Rights Advisory statement is present"; ingen finns på posten | **Ja** |
 | Allmaps (georeferering) | Georeferering av historiska kartor (#249) | Georeferensdata CC0, kod MIT och GPL-3.0 (README). Värdtjänsternas villkor inte lästa | **Ja** för georeferensdata, enligt README |

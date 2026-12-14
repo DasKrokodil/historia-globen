@@ -1,0 +1,11 @@
+# Indata till python3 tools/bild_hamta.py --lista (#2183). En rad per händelse: referens, tabb, händelse-id.
+# Ta bort # på de rader som är godkända i granskningslistan; byt fil om en annan kandidat valdes.
+File:Representation of the Distressed Situation of His Majesty's Ships Ruby, Hector, Berwick and Bristol when Dismasted in the Great Hurricane October 6th 1780 RMG PY0733.jpg	stora-orkanen-1780
+File:Terremoto de Caracas de 1812.jpg	jordbavningen-i-caracas-1812
+File:La Independencia del Perú.jpg	sjalvstandigheten-utropas-i-lima-1821
+File:DIPUTADOS JURAN LA CONSTITUCIÓN DE 1857.png	konstitutionen-1857
+File:Chicago-fire1.jpg	stora-chicagobranden-1871
+File:After the Flood at Johnstown -- Main Street.jpg	johnstownfloden-1889
+File:The Pacific tourist - Williams' illustrated trans-continental guide of travel, from the Atlantic to the Pacific Ocean - containing full descriptions of railroad routes A complete traveler's guide of (14574417930).jpg	transkontinentala-jarnvagen-1869	passa-in
+File:Carlisle Indian Students at Parade, 1887.png	carlisle-indian-industrial-school-1879	passa-in
+File:Dawes Act - First Page.jpg	dawes-act-1887	passa-in

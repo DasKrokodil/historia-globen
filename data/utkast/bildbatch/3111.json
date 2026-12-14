@@ -1,0 +1,1633 @@
+{
+  "schema": "historia-globen/bildbatch@1",
+  "status": "förslag",
+  "namn": "3111",
+  "datum": "2026-12-10",
+  "urval": "ids=18 licens=strikt",
+  "redan_bild_eller_utkast": [
+    "slaget-vid-gingindlovu"
+  ],
+  "handelser": [
+    {
+      "id": "kompaniets-tradgard-1652",
+      "titel": "Kompaniets trädgård anläggs i Kapstaden",
+      "start": 1652,
+      "plats": "Kompaniets trädgård, Kapstaden, Sydafrika",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Society in The Tribune of Coshocton, Ohio on October 14, 1924.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Society_in_The_Tribune_of_Coshocton,_Ohio_on_October_14,_1924.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "October 14, 1924",
+          "datum_original": "October 14, 1924",
+          "datum_fil": "2025-01-19 06:01:03",
+          "kredit": "The Tribune of Coshocton, Ohio on October 14, 1924",
+          "beskrivning": "Society in The Tribune of Coshocton, Ohio on October 14, 1924",
+          "bredd": 819,
+          "hojd": 1743,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Society_in_The_Tribune_of_Coshocton%2C_Ohio_on_October_14%2C_1924.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Coshocton Tribune",
+            "James Couthren Borland",
+            "Lizzie Alberta Miller"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-US-expired"
+            ]
+          }
+        },
+        {
+          "fil": "File:The company's garden (4609772237).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_company%27s_garden_(4609772237).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Jorge Láscar from Australia",
+          "datum": "2007-11-24 17:04",
+          "datum_original": "2007-11-24 17:04",
+          "datum_fil": "2014-04-02 07:51:25",
+          "kredit": "The company's garden",
+          "beskrivning": "The Company's Garden was laid out by Cape Town's founding father Jan van Riebeeck on order of the Dutch-East India Trading Company to secure the provisioning of the colonists with vegetables. Today the Company's Garden is a large public park and botanical garden. Particularly in summer, when the heat is trapped in the streets of the city, a stroll through the lush gardens is really refreshing [southafrica-travel.net]",
+          "bredd": 2592,
+          "hojd": 1944,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/The_company%27s_garden_%284609772237%29.jpg/960px-The_company%27s_garden_%284609772237%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Japanese Lantern Monument"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "konstverk",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Royal Wootton Bassett War Memorial, Wiltshire.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Royal_Wootton_Bassett_War_Memorial,_Wiltshire.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Memorialman",
+          "datum": "2017-06-24 16:17:33",
+          "datum_original": "2017-06-24 16:17:33",
+          "datum_fil": "2021-08-18 15:25:56",
+          "kredit": "Own work",
+          "beskrivning": "War memorial with the names of the fallen",
+          "bredd": 3202,
+          "hojd": 5418,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Royal_Wootton_Bassett_War_Memorial%2C_Wiltshire.jpg/960px-Royal_Wootton_Bassett_War_Memorial%2C_Wiltshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Buildings in Wiltshire photographed in 2017",
+            "Royal Wootton Bassett War Memorial"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "barock"
+    },
+    {
+      "id": "zemene-mesafint",
+      "titel": "Furstarnas tid, Zemene Mesafint",
+      "start": 1769,
+      "plats": "Gondar och de etiopiska furstendömena",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Ethiopian warriors during the Zemene Mesafint.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ethiopian_warriors_during_the_Zemene_Mesafint.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Artus Bertrand",
+          "datum": "1839-09-03",
+          "datum_original": "1839-09-03",
+          "datum_fil": "2024-03-02 18:18:09",
+          "kredit": "Voyage en Abyssinie",
+          "beskrivning": "Ethiopian warriors during the Zemene Mesafint",
+          "bredd": 2974,
+          "hojd": 2160,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Ethiopian_warriors_during_the_Zemene_Mesafint.jpg/960px-Ethiopian_warriors_during_the_Zemene_Mesafint.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-70"
+            ]
+          }
+        },
+        {
+          "fil": "File:Early nineteenth century warriors Colour.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Early_nineteenth_century_warriors_Colour.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "2005-10-06 07:34:13",
+          "datum_original": null,
+          "datum_fil": "2005-10-06 07:34:13",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 1845,
+          "hojd": 1175,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Early_nineteenth_century_warriors_Colour.jpg/960px-Early_nineteenth_century_warriors_Colour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "19th-century military people",
+            "Africans in 19th-century art",
+            "Cavalry in the 1840s",
+            "Ethiopia in the 1840s",
+            "Horses in art of Ethiopia",
+            "Indigenous African cavalry",
+            "Voyage en Abyssinie (Lefebvre)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "datum-osakert",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        },
+        {
+          "fil": "File:Emp Tewodros supervising crossing of the Blue Nile mod Pur.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Emp_Tewodros_supervising_crossing_of_the_Blue_Nile_mod_Pur.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "2022-06-14 19:00:43",
+          "datum_original": null,
+          "datum_fil": "2022-06-14 19:00:43",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 1390,
+          "hojd": 2060,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Emp_Tewodros_supervising_crossing_of_the_Blue_Nile_mod_Pur.jpg/960px-Emp_Tewodros_supervising_crossing_of_the_Blue_Nile_mod_Pur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1869 in Africa",
+            "Africans in 19th-century art",
+            "Blue Nile Falls",
+            "Cataracts of the Nile in art",
+            "Hormuzd Rassam",
+            "Tewodros II of Ethiopia"
+          ],
+          "smal": false,
+          "flaggor": [
+            "datum-osakert",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "etiopien"
+    },
+    {
+      "id": "fourah-bay-college-grundas",
+      "titel": "Fourah Bay College grundas",
+      "start": 1827,
+      "plats": "Freetown, Sierra Leone",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Political Rally in Kabala, Sierra Leone (West Africa), April, 1968.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Political_Rally_in_Kabala,_Sierra_Leone_(West_Africa),_April,_1968.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "John Atherton",
+          "datum": "1968-04-26",
+          "datum_original": "1968-04-26",
+          "datum_fil": "2017-01-23 01:49:20",
+          "kredit": "Political Rally in Kabala, Sierra Leone (West Africa), April, 1968.",
+          "beskrivning": "This is a high-definition scan of a previously posted slide Red is the colour of the A.P.C. (All Peoples Congress). They were celebrating the return of civilian rule under Siaka Stevens after a period of military rule headed by Andrew Juxon-Smith. I took this photo from my neighbour's porch. Here is part of a letter that I wrote that day which gives a bit of the flavour of the time: .............. As you have doubtless heard, there has been a little excitement in Sierra Leone recently. I arrived in Freetown the day before the excitement began to have my car fixed (something went wrong with the starter) and was down there for a week although I had planned to stay only three days. I was at the F. B. C. [Fourah Bay College] guest flats when some friends came in the first evening and said that some soldiers had come into the Tropicana (a new nightclub in Freetown) and yelled \"down with Juxon-Smith\" and \"Juxon-Smith is no more.\" The Tropicana was closed and everyone sent home. There was considerable noise that night and a couple of nights afterward because of sirens and gunshots. Every once in a while I heard a bullet ricocheting nearby, but I think these were just stray bullets from town. Most of the noise was due to soldiers firing into the air in celebration, but right after I left Brewo Motors a couple of days later, a house nearby was filled full of lead [i.e. obviously damaged by gunfire]. During the first day, they announced on the radio that the military junta had been overthrown by the warrant officers and other ranks of the army and that Juxon-Smith and most of the other officers had been thrown in jail. The new movement was called the A.C.R.M. (Anti-corruption Revolutionary Movement) .... [T]he leader of the new movement was warrant officer Patrick Conteh. They also announced on the radio that policemen and soldiers had no place in the government and that a return to civilian rule would be made in the shortest possible time. Then they had Col. Bangura come in from Guinée to head the N. I. C. (National Interim Council), whose major aim was to hand over government to civilian control as soon as possible. There have been a few interesting things occurring: the first day at F. B.C., some soldiers with guns came up and told us that it would be a good idea if we stayed up on the campus.... The soldiers also got Harry Sawyerr out of the bathtub and got him to come down and tell all the students that everything is going well and to stay calm. Two days after the takeover, some V. S. O. people were going back up-country and got all their tires shot off at a roadblock that they failed to slow down in time for. When I went back up-country, I was stopped at the Port Loko junction by one soldier standing in the road waving a rifle and another on the side pointing at one of my tires. I gave them a ride to Lunsar: one thing for sure, they certainly are very polite and friendly (although their method of securing transportation is a little unnerving). I had little idea that people in Sierra Leone other than in the Western Region and a couple of the largest towns would have any interest in politics; was I ever wrong: I have seen celebrations in my life, but never have I seen one that compares the one staged in Kabala last night (it is still going strong) on the occasion of the swearing in of Siaka Stevens as prime minister. They have many chants eulogizing S. S. and the A.P.C., but the one I like best goes, \"A.P.C., no de lie, no de tif\" [Krio for \"the A.P.C. doesn't lie or steal\"] There are soldiers aplenty filtering back into the country now. They are part of a five THOUSAND man army that was with S. S. in Guinea ready to come and take over if J.-S. or somebody didn't hand over the government to civilian rule soon. People here are a little more serious about their government than many thought. ................ A detailed look at this period in Sierra Leone's history can be found in CIVIL-MILITARY RELATIONS IN SIERRA LEONE by Thomas S. Cox (Harvard University Press, 1976).",
+          "bredd": 4160,
+          "hojd": 2859,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Political_Rally_in_Kabala%2C_Sierra_Leone_%28West_Africa%29%2C_April%2C_1968.jpg/960px-Political_Rally_in_Kabala%2C_Sierra_Leone_%28West_Africa%29%2C_April%2C_1968.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1968 in Sierra Leone",
+            "Kabala (Sierra Leone)",
+            "Political parties in Sierra Leone",
+            "Politics of Sierra Leone"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:THE STATUE OF REVD ISRAEL OLUDOTUN RANSOME.KUTI AND MRS FUNMILAYO KUTI ABEOKUTA.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:THE_STATUE_OF_REVD_ISRAEL_OLUDOTUN_RANSOME.KUTI_AND_MRS_FUNMILAYO_KUTI_ABEOKUTA.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Smilesnmore Digital Photography",
+          "datum": "2023-10-11 12:31:24",
+          "datum_original": "2023-10-11 12:31:24",
+          "datum_fil": "2023-10-15 07:53:06",
+          "kredit": "Own work",
+          "beskrivning": "Eminent Nigerian churchman, educationist and administrator, he was the founding president of the Nigeria Union of Teachers (NUT), Africa’s largest professional group. He was born on 30 April 1891, to an Egba family in Abeokuta. His father was Reverend Canon J. J. Ransome-Kuti well known for his outstanding administrative competence as well as his talents as a singer, which earned him the nickname “the Singing Minister.” Israel Oludotun was born at the Anglican parish of Gbagura, Abeokuta, where his father was serving as a teacher/catechist. After attending the Suren Village School there he went to the Lagos Grammar School, but returned to his hometown to complete his secondary education at the newly opened Abeokuta Grammar School. He was the first pupil to be enrolled at the school in 1908. In 1913 Ransome-Kuti matriculated at Fourah Bay College, Freetown and returned to his country in 1916 with a B.A. degree. He began work in Lagos, as a teacher at his former grammar school from 1916 until 1918 when he left Ije-Ode. For thirteen years he was principal of Ijebu-Ode Grammar School, which had been established in 1912 and provided the only secondary education for all of Ijebu province. One of Ransome-Kuti’s innovations at this pioneering institution was to form the first Boy Scout troupe there which became known in the province as the first Ijebu-Ode Troupe. Ransome-Kuti’s great intellect and sensitivity towards people soon won him the admiration and respect of the Ijebus. He became their spokesman, pleading their cause with the British colonial residents in the province. His great achievement in Ijebu was to break down the myth that his own Yoruba group, the Egbas, could not work among the Ijebus. Through his example, and the utmost concern for all, he was able to draw the two groups together. His departure from Ijebu was marked with a widespread expression of loss. Of his successor at the Ijebu-Ode Grammar School, the people used to say: “This new Kuti is not as the old.” On leaving Ijebu-Ode in 1932, Reverend Ransome-Kuti returned to Abeokuta where for the next 22 years he served as principal of the Abeokuta Grammar School. During that period he visited Britain in 1939 and again between 1943 and 1945; he spent the latter years as a member of the Elliott Commission reviewing higher education in West Africa. During his posting at Ijebu-Ode Ransome-Kuti founded an association of local teachers known as the Association of Headmasters of Ijebu Schools. This was in May 1926 a year after a similar association had been formed in Lagos by another renowned Anglican clergyman, Reverend J. O. Lucas, who inaugurated the Lagos Union of Teachers in May 1925. These two bodies became the base from which the idea of national organization that could embrace teachers from all parts of Nigeria grew and culminated in the formation of the NUT on 8 July 1931. At its founding that year, in Lagos, Ransome-Kuti was elected its first national president. At successive elections he was re-elected and he held that post until his retirement in 1954 at the age of 63. A man of strong, forceful and charismatic personality, he guided the union in its early campaign for improved working conditions for teachers and against colonial education policy in general. Ransome-Kuti and his colleagues in the NUT executive, notably A. A. Ikoku, E. E. Esua and the Reverend (later Bishop) S. I. Kale, succeeded in winning recognition from the British colonial authorities as well as benefits for their members, which by October 1948 were said to number 20,000. With the improved conditions the union grew rapidly and by the 1960s had become the largest professional organization in Africa, with a membership that exceeded a quarter of all the teachers in the continent. Today education is still the largest single employer in Nigeria, directly touching more Nigerians than any other service. The thousands of teachers who joined the NUT annually soon found not only respectability but also strength in their union. It was the foresight and dedication of Reverend Ransome-Kuti that led to that dignity and unit",
+          "bredd": 4160,
+          "hojd": 5824,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/THE_STATUE_OF_REVD_ISRAEL_OLUDOTUN_RANSOME.KUTI_AND_MRS_FUNMILAYO_KUTI_ABEOKUTA.jpg/960px-THE_STATUE_OF_REVD_ISRAEL_OLUDOTUN_RANSOME.KUTI_AND_MRS_FUNMILAYO_KUTI_ABEOKUTA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Unidentified cultural heritage monuments in Nigeria"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:The call of the dark continent - a study in missionary progress, opportunity and urgency (1911) (14783133705).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_call_of_the_dark_continent_-_a_study_in_missionary_progress,_opportunity_and_urgency_(1911)_(14783133705).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1911",
+          "datum_original": "1911",
+          "datum_fil": "2016-04-16 10:05:33",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14783133705/ Source book page: https://archive.org/stream/darkcallofcontin00walkrich/darkcallofcontin00walkrich#page/n324/mode/1up",
+          "beskrivning": "Identifier : darkcallofcontin00walkrich ( find matches ) Title : The call of the dark continent : a study in missionary progress, opportunity and urgency Year : 1911 ( 1910s ) Authors : Walker, F. Deaville (Frank Deaville), b. 1878 Subjects : Missions -- Africa Methodist Church -- Missions Publisher : London : Wesleyan Methodist Missionary Society Contributing Library : University of California Libraries Digitizing Sponsor : MSN View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: ordinary evangelistic work trainedcatechists are necessary ; and there is theever-increasing importance of preparing awell-educated African ministry. In order to meet these needs we have inSouth Africa two well-equipped TrainingInstitutions. At Nengubo in MaShonaland,and at the Kilnerton Institution nearPretoria, teachers and evangelists areprepared for Christs service. The latterinstitution has (in connection with theNormal Department) a Practising Schoolwith about 100 boys and girls, so as toenable the normal students to get practicalexperience in the art of teaching. Thereis urgent need of a similar institution inWest Africa, where we are at presentcompelled to rely largely on untrainedteachers. For some years our Richmond College,Freetown, did splendid work under theprincipalship of the Rev. W. T. Balmer,B.A., B.D. But the urgent needs forsimilar work on the Gold Coast led theCommittee to transfer Mr. Balmer toCape Coast, where he founded theMfantsipim school for boys, which it is Text Appearing After Image: Methods of Work in Africa 263 hoped will develop, at no distant date,into a well-equipped training institution.Unfortunately, under the strain of thegreat work thrust upon him, Mr. Balmershealth gave way, and he has been com-pelled to return to England ; the school,however, continues its work. In theabsence of a Wesleyan institution, manyof our leading men are studying in theC.M.S. Fourah Bay College (affiliated tothe Durham University). At the presenttime, of twenty-four young men studyingfor the B.A. degree, six are Wesleyans. Our Kilnerton Institution has an im- industrialportant Industrial Department in whichMissionsyoung men are trained in carpentry andother trades, so as to be in a position toearn a satisfactory livelihood ; and girls areinstructed in such subjects as will be usefulto them in future life. Africa, more than any mission field,seems to call for industrial missions. Wehave noted the effect of such work in theefforts of Barnabas Shaw. At one time itbecame almost a pr Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2496,
+          "hojd": 1716,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/The_call_of_the_dark_continent_-_a_study_in_missionary_progress%2C_opportunity_and_urgency_%281911%29_%2814783133705%29.jpg/960px-The_call_of_the_dark_continent_-_a_study_in_missionary_progress%2C_opportunity_and_urgency_%281911%29_%2814783133705%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Schools in Pretoria",
+            "The call of the dark continent - a study in missionary progress, opportunity and urgency (1911)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions",
+          "flaggor": [
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": null,
+            "skal": [
+              "licensen kunde inte avgöras (inga igenkända licensmallar; API: \"No restrictions\")"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "herschel-kartlagger-sodra-himlen-1834",
+      "titel": "John Herschel kartlägger södra stjärnhimlen",
+      "start": 1834,
+      "plats": "Feldhausen i Claremont, Kapstaden, Sydafrika",
+      "wikidata": "Q14278",
+      "kandidater": [
+        {
+          "fil": "File:John Herschel by Jula Margaret Cameron, Abril 1867.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:John_Herschel_by_Jula_Margaret_Cameron,_Abril_1867.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Julia Margaret Cameron",
+          "datum": "1867-04",
+          "datum_original": "1867-04",
+          "datum_fil": "2011-09-21 07:50:22",
+          "kredit": "Metropolitan Museum of Art",
+          "beskrivning": "Sir John Herschel",
+          "bredd": 3727,
+          "hojd": 4793,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/John_Herschel_by_Jula_Margaret_Cameron%2C_Abril_1867.jpg/960px-John_Herschel_by_Jula_Margaret_Cameron%2C_Abril_1867.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1867 portrait photographs of men",
+            "Portrait photographs in the Metropolitan Museum of Art",
+            "Portraits of John Herschel by Julia Margaret Cameron"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-100-1923"
+            ]
+          }
+        },
+        {
+          "fil": "File:Herschel sitzend.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Herschel_sitzend.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "unknown; originally uploaded to de by Benutzer:Stern",
+          "datum": "23 May 2003 (original upload date)",
+          "datum_original": "23 May 2003 (original upload date)",
+          "datum_fil": "2011-09-19 09:16:52",
+          "kredit": "Duyckinick, Evert A. Portrait Gallery of Eminent Men and Women in Europe and America. New York: Johnson, Wilson & Company, 1873.",
+          "beskrivning": "Sir John Frederick William Herschel , 1st Baronet KH (March 7, 1792–May 11, 1871) was an English mathematician, astronomer, chemist, and experimental photographer/inventor",
+          "bredd": 826,
+          "hojd": 1122,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/51/Herschel_sitzend.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "1 person sitting",
+            "Clothed people sitting",
+            "John Herschel",
+            "Male people sitting",
+            "People sitting",
+            "People sitting on furniture",
+            "Portrait Gallery of Eminent Men and Women in Europe and America (Duyckinick, Evert A.)",
+            "Quills in portrait paintings"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "kasubi-palatset-byggs",
+      "titel": "Muteesa I bygger palatset på Kasubi-kullen",
+      "start": 1882,
+      "plats": "Kasubi, Kampala, Uganda",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Muteesa tree aka Kyambogo historical tree 01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Muteesa_tree_aka_Kyambogo_historical_tree_01.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "B722N",
+          "datum": "2024-12-06 12:30:10",
+          "datum_original": "2024-12-06 12:30:10",
+          "datum_fil": "2024-12-07 12:03:17",
+          "kredit": "Own work",
+          "beskrivning": "The tree is known as Muteesa tree and it is located in Kyambogo University in Uganda. The Baganda call this tree Muwafu of the conarium tree species. It is under this tree that Ssekabaka Muteesa I of Buganda sat with Henry Morton Stanley in 1875 who was representing Queen Victoria Alexandrina of England and signed a letter to invite the missionaries The tree is believed to be 165 years old and it was located in the first palace of Kabaka Muteesa at Banda hill before he relocated it to Kasubi",
+          "bredd": 4032,
+          "hojd": 3024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Muteesa_tree_aka_Kyambogo_historical_tree_01.jpg/960px-Muteesa_tree_aka_Kyambogo_historical_tree_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Muteesa tree"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Muteesa tree aka Kyambogo historical tree 02.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Muteesa_tree_aka_Kyambogo_historical_tree_02.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "B722N",
+          "datum": "2024-12-06 12:30:06",
+          "datum_original": "2024-12-06 12:30:06",
+          "datum_fil": "2024-12-07 12:03:22",
+          "kredit": "Own work",
+          "beskrivning": "The tree is known as Muteesa tree and it is located in Kyambogo University in Uganda. The Baganda call this tree Muwafu of the conarium tree species. It is under this tree that Ssekabaka Muteesa I of Buganda sat with Henry Morton Stanley in 1875 who was representing Queen Victoria Alexandrina of England and signed a letter to invite the missionaries The tree is believed to be 165 years old and it was located in the first palace of Kabaka Muteesa at Banda hill before he relocated it to Kasubi",
+          "bredd": 4032,
+          "hojd": 3024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Muteesa_tree_aka_Kyambogo_historical_tree_02.jpg/960px-Muteesa_tree_aka_Kyambogo_historical_tree_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Muteesa tree"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Muteesa tree aka Kyambogo historical tree 09.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Muteesa_tree_aka_Kyambogo_historical_tree_09.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "B722N",
+          "datum": "2024-12-06 12:25:22",
+          "datum_original": "2024-12-06 12:25:22",
+          "datum_fil": "2024-12-07 12:03:32",
+          "kredit": "Own work",
+          "beskrivning": "The tree is known as Muteesa tree and it is located in Kyambogo University in Uganda. The Baganda call this tree Muwafu of the conarium tree species. It is under this tree that Ssekabaka Muteesa I of Buganda sat with Henry Morton Stanley in 1875 who was representing Queen Victoria Alexandrina of England and signed a letter to invite the missionaries The tree is believed to be 165 years old and it was located in the first palace of Kabaka Muteesa at Banda hill before he relocated it to Kasubi",
+          "bredd": 4032,
+          "hojd": 3024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Muteesa_tree_aka_Kyambogo_historical_tree_09.jpg/960px-Muteesa_tree_aka_Kyambogo_historical_tree_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Muteesa tree"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "addis-abeba-grundas",
+      "titel": "Addis Abeba grundas",
+      "start": 1886,
+      "plats": "Addis Abeba, dalen söder om berget Entoto",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Yeka (Addis Ababa Map).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Yeka_(Addis_Ababa_Map).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Dэя-Бøяg",
+          "datum": "2014-01-17",
+          "datum_original": "2014-01-17",
+          "datum_fil": "2014-01-17 03:48:24",
+          "kredit": "Own work. The map was derived following Google Maps, the datas about the districts have been found on the Addis Ababa official website (see the section \"Sub Cities\"). The little Ethiopian map showing Addis Ababa position derives from the File:Addis Ababa in Ethiopia (special marker).svg by TUBS .",
+          "beskrivning": "Map of the district (subcity) of Yeka (shown in red) within the city of Addis Ababa (yellow).",
+          "bredd": 640,
+          "hojd": 600,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/3/33/Yeka_%28Addis_Ababa_Map%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Maps of Addis Ababa",
+            "Yeka, Addis Ababa"
+          ],
+          "smal": true,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{Self|GFDL}}, {{Self|Cc-by-sa-3.0-migrated}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "Self|GFDL",
+              "Self|Cc-by-sa-3.0-migrated"
+            ]
+          }
+        },
+        {
+          "fil": "File:Lideta (Addis Ababa Map).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Lideta_(Addis_Ababa_Map).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Dэя-Бøяg",
+          "datum": "2014-01-17",
+          "datum_original": "2014-01-17",
+          "datum_fil": "2014-01-17 03:46:52",
+          "kredit": "Own work. The map was derived following Google Maps, the datas about the districts have been found on the Addis Ababa official website (see the section \"Sub Cities\"). The little Ethiopian map showing Addis Ababa position derives from the File:Addis Ababa in Ethiopia (special marker).svg by TUBS .",
+          "beskrivning": "Map of the district (subcity) of Lideta (shown in red) within the city of Addis Ababa (yellow).",
+          "bredd": 640,
+          "hojd": 600,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/56/Lideta_%28Addis_Ababa_Map%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Lideta, Addis Ababa",
+            "Maps of Addis Ababa"
+          ],
+          "smal": true,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{Self|GFDL}}, {{Self|Cc-by-sa-3.0-migrated}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "Self|GFDL",
+              "Self|Cc-by-sa-3.0-migrated"
+            ]
+          }
+        },
+        {
+          "fil": "File:Addis Ababa (district map).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Addis_Ababa_(district_map).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Dэя-Бøяg",
+          "datum": "2014-01-17",
+          "datum_original": "2014-01-17",
+          "datum_fil": "2014-01-17 03:15:59",
+          "kredit": "Own work. The map was derived following Google Maps, the datas about the districts have been found on the Addis Ababa official website (see the section \"Sub Cities\"). The little Ethiopian map showing Addis Ababa position derives from the File:Addis Ababa in Ethiopia (special marker).svg by TUBS .",
+          "beskrivning": "Map of the 10 districts (subcities) of Addis Ababa . 1: Addis Ketema - 2: Akaky Kaliti - 3: Arada - 4: Bole - 5: Gullele - 6: Kirkos - 7: Kolfe Keranio - 8: Lideta - 9: Nifas Silk-Lafto - 10: Yeka .",
+          "bredd": 640,
+          "hojd": 600,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Addis_Ababa_%28district_map%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Districts of Addis Ababa",
+            "Maps of Addis Ababa"
+          ],
+          "smal": true,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{Self|GFDL}}, {{Self|Cc-by-sa-3.0-migrated}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "Self|GFDL",
+              "Self|Cc-by-sa-3.0-migrated"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "johannesburg-och-guldrushen-1886",
+      "titel": "Guldrushen vid Witwatersrand och Johannesburg",
+      "start": 1886,
+      "plats": "Johannesburg, Sydafrika",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:George Harrison Park 04.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:George_Harrison_Park_04.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Steamhunter",
+          "datum": "2012-09-14 19:59:08",
+          "datum_original": "2012-09-14 19:59:08",
+          "datum_fil": "2012-09-14 18:03:30",
+          "kredit": "Own work",
+          "beskrivning": "Street Entrance to George Harrison Park",
+          "bredd": 2048,
+          "hojd": 1500,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/George_Harrison_Park_04.jpg/960px-George_Harrison_Park_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "George Harrison Park",
+            "Visitor attractions in South Africa"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:George Harrison Park 01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:George_Harrison_Park_01.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Steamhunter",
+          "datum": "2012-09-14 19:55:45",
+          "datum_original": "2012-09-14 19:55:45",
+          "datum_fil": "2012-09-14 18:03:26",
+          "kredit": "Own work",
+          "beskrivning": "Information plaque at the street entrance to George Harrison Park",
+          "bredd": 2048,
+          "hojd": 1536,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/George_Harrison_Park_01.jpg/960px-George_Harrison_Park_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "George Harrison Park",
+            "Visitor attractions in South Africa"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:George Harrison Park 02.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:George_Harrison_Park_02.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Steamhunter",
+          "datum": "2012-09-14 19:57:07",
+          "datum_original": "2012-09-14 19:57:07",
+          "datum_fil": "2012-09-14 18:03:25",
+          "kredit": "Own work",
+          "beskrivning": "Old mine workings at George Harrison Park",
+          "bredd": 2048,
+          "hojd": 1536,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/George_Harrison_Park_02.jpg/960px-George_Harrison_Park_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "George Harrison Park"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "egyptiska-museet-i-kairo-oppnar-1902",
+      "titel": "Egyptiska museet i Kairo öppnar",
+      "start": 1902,
+      "plats": "Tahrirtorget, Kairo, Egypten",
+      "wikidata": "Q201219",
+      "kandidater": [
+        {
+          "fil": "File:1897 bis 1902 wurde das Ägyptische Museum in Kairo gebaut. 04.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:1897_bis_1902_wurde_das_%C3%84gyptische_Museum_in_Kairo_gebaut._04.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Holger Uwe Schmitt",
+          "datum": "12.-24.2025",
+          "datum_original": "12.-24.2025",
+          "datum_fil": "2026-01-16 14:04:50",
+          "kredit": "Own work",
+          "beskrivning": "Main facade of Egyptian Museum, Cairo.",
+          "bredd": 5345,
+          "hojd": 3009,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/1897_bis_1902_wurde_das_%C3%84gyptische_Museum_in_Kairo_gebaut._04.jpg/960px-1897_bis_1902_wurde_das_%C3%84gyptische_Museum_in_Kairo_gebaut._04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Main facade of Egyptian Museum, Cairo"
+          ],
+          "smal": false,
+          "flaggor": [],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "affisch"
+    },
+    {
+      "id": "sydafrikanska-unionen-bildas",
+      "titel": "Sydafrikanska unionen bildas",
+      "start": 1910,
+      "plats": "Sydafrika",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:South Africa vs South America rugby test.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:South_Africa_vs_South_America_rugby_test.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "20 October 1984",
+          "datum_original": "20 October 1984",
+          "datum_fil": "2026-05-02 10:56:11",
+          "kredit": "Scanned from a program",
+          "beskrivning": "Team listing for the rugby match between South Africa and \"South America\" on 20 October 1984 in Pretoria",
+          "bredd": 1176,
+          "hojd": 682,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/South_Africa_vs_South_America_rugby_test.png/960px-South_Africa_vs_South_America_rugby_test.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1984 in rugby union",
+            "Matches of South Africa national rugby union team",
+            "Matches of Sudamérica XV",
+            "Sports programmes (ephemera)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-text"
+            ]
+          }
+        },
+        {
+          "fil": "File:Flag-map of South Africa (1912–1928).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Flag-map_of_South_Africa_(1912%E2%80%931928).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "DrRandomFactor",
+          "datum": "2012-09-06 20:58:24",
+          "datum_original": "2012-09-06 20:58:24",
+          "datum_fil": "2012-09-07 00:53:45",
+          "kredit": "Own work",
+          "beskrivning": "Flag Map of the Union of South Africa from 1912-1928.",
+          "bredd": 2010,
+          "hojd": 1645,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag-map_of_South_Africa_%281912%E2%80%931928%29.png/960px-Flag-map_of_South_Africa_%281912%E2%80%931928%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Historical flag maps of South Africa"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Flag-map of South Africa (1910–1912).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Flag-map_of_South_Africa_(1910%E2%80%931912).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "DrRandomFactor",
+          "datum": "2012-09-06 20:58:24",
+          "datum_original": "2012-09-06 20:58:24",
+          "datum_fil": "2012-09-07 00:53:45",
+          "kredit": "Own work",
+          "beskrivning": "Flag Map of the Union of South Africa from 1910-1912. Was still commonly seen afterwards.",
+          "bredd": 2010,
+          "hojd": 1645,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Flag-map_of_South_Africa_%281910%E2%80%931912%29.png/960px-Flag-map_of_South_Africa_%281910%E2%80%931912%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Historical flag maps of South Africa"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "affisch"
+    },
+    {
+      "id": "levande-kvastfening-hittas-1938",
+      "titel": "En levande kvastfening hittas i Sydafrika",
+      "start": 1938,
+      "plats": "Vid Chalumnaflodens (Tyolomnqa) mynning, Sydafrika",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Smithsonian Institution Archives - SIA2009-2196.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Smithsonian_Institution_Archives_-_SIA2009-2196.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Smithsonian Institution Archives",
+          "datum": "1957",
+          "datum_original": "1957",
+          "datum_fil": "2012-10-08 14:34:06",
+          "kredit": "Smithsonian Institution Archives",
+          "beskrivning": "A a coelacanth, Latimeria chalumnae Smitha, or living fossil fish on display in the Untied States National Museum. The fish is situated on supports and explanatory text can be seen behind the specimen On August 20, 1957, a coelacanth, Latimeria chalumnae Smitha, living fossil fish, is put on exhibit in the foyer of United States National Museum, now known as the National Museum of Natural History. This male fish was caught off the Comoro Islands, near the Island of Madagascar. It was believed that the coelacanth was extinct until 1938 when the first live one was caught off South Africa. Before that time the fish was only known from ancient fossil remains Full description",
+          "bredd": 956,
+          "hojd": 768,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Smithsonian_Institution_Archives_-_SIA2009-2196.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Latimeria chalumnae models",
+            "Smithsonian Institution Archives"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "Public domain",
+            "skal": [
+              "API:et säger \"Public domain\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        },
+        {
+          "fil": "File:Latimer's Landing at East London.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Latimer%27s_Landing_at_East_London.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Gregorydavid at English Wikipedia",
+          "datum": "20 December 2006 (original upload date)",
+          "datum_original": "20 December 2006 (original upload date)",
+          "datum_fil": "2012-04-03 14:34:36",
+          "kredit": "Transferred from en.wikipedia to Commons by Naudefj using CommonsHelper .",
+          "beskrivning": "Author: Gregorydavid 10:23, 20 December 2006 (UTC)",
+          "bredd": 1280,
+          "hojd": 960,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Latimer%27s_Landing_at_East_London.jpg/960px-Latimer%27s_Landing_at_East_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1938 in South Africa",
+            "Cultural heritage monuments in East London, Eastern Cape",
+            "Marjorie Courtenay-Latimer"
+          ],
+          "smal": false,
+          "flaggor": [
+            "konstverk",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{GFDL-user-en-with-disclaimers}}, {{GFDL-user-en-with-disclaimers|migration=relicense}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "GFDL-user-en-with-disclaimers",
+              "GFDL-user-en-with-disclaimers|migration=relicense"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "affisch"
+    },
+    {
+      "id": "zinjanthropus-hittas-i-olduvai-1959",
+      "titel": "Mary Leakey hittar Zinjanthropus i Olduvai",
+      "start": 1959,
+      "plats": "Olduvairavinen, Tanzania",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Museum zinjanthropus.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Museum_zinjanthropus.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Kufundisha",
+          "datum": "2018-07-17 15:29:45",
+          "datum_original": "2018-07-17 15:29:45",
+          "datum_fil": "2020-01-22 16:45:17",
+          "kredit": "Own work",
+          "beskrivning": "A display at the Olduvai Gorge Museum contains a cast of the Zinjanthropus boisei fossil skull discovered by Mary Leakey at the gorge in 1959. Detailed information about this find is shown on the plaque in both Swahili and English.",
+          "bredd": 3024,
+          "hojd": 4032,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Museum_zinjanthropus.jpg/960px-Museum_zinjanthropus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Olduvai Gorge",
+            "Olduvai Gorge Museum",
+            "Paranthropus boisei"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "sharpevillemassakern",
+      "titel": "Sharpevillemassakern",
+      "start": 1960,
+      "plats": "Sharpeville, Sydafrika",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Sharpeville massacre.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sharpeville_massacre.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1960-03-22",
+          "datum_original": "1960-03-22",
+          "datum_fil": "2026-03-01 21:47:01",
+          "kredit": "https://newsroom.ap.org/editorial-photos-videos/detail?itemid=3920c6c98f90421caf4d2ed8b97f73f5&mediatype=photo",
+          "beskrivning": "Bodies of dead and some wounded persons are left following the South African police's massacre of people in Sharpeville.",
+          "bredd": 1300,
+          "hojd": 948,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Sharpeville_massacre.jpg/960px-Sharpeville_massacre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Sharpeville massacre"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-1978"
+            ]
+          }
+        },
+        {
+          "fil": "File:Murder at Sharpeville 21 March 1960.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Murder_at_Sharpeville_21_March_1960.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Godfrey Rubens (painter and photographer) .mw-parser-output .messagebox{margin:4px 0;width:auto;border-collapse:collapse;border:2px solid var(--border-color-progressive,#6485d1);background-color:var(--background-color-neutral-subtle,#fbfcff);color:var(--color-base,#202122);box-sizing:border-box;border-inline-start-width:8px}.mw-parser-output .messagebox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .mbox-warning,.mw-parser-output .mbox-speedy{border:2px solid var(--border-color-error,#b22222);background:var(--background-color-error-subtle,#ffdbdb);border-inline-start-width:8px}.mw-parser-output .mbox-serious,.mw-parser-output .mbox-delete,.mw-parser-output .mbox-stop{border:2px solid var(--border-color-error,#b22222);border-inline-start-width:8px}.mw-parser-output .mbox-issue,.mw-parser-output .mbox-content{border:2px solid #f28500;background:var(--background-color-warning-subtle,#ffe);border-inline-start-width:8px}.mw-parser-output .mbox-query,.mw-parser-output .mbox-style{border:2px solid #f4c430;background:var(--background-color-warning-subtle,#ffe);border-inline-start-width:8px}.mw-parser-output .mbox-shit{border:2px solid #960;border-inline-start-width:8px}.mw-parser-output .mbox-license{border:2px solid #88a;border-inline-start-width:initial}.mw-parser-output .mbox-legal{border:2px solid var(--border-color-notice,#666);background:var(--background-color-base,#fff);border-inline-start-width:8px}.mw-parser-output .mbox-honor{border:2px solid #ca3;background:var(--background-color-warning-subtle,#fcf4db);border-inline-start-width:8px}.mw-parser-output .mbox-growth{border:2px solid #8d4;background:var(--background-color-success-subtle,#d5fdf4);border-inline-start-width:8px}.mw-parser-output .mbox-move{border:2px solid #93c;border-inline-start-width:8px}.mw-parser-output .mbox-protection,.mw-parser-output .mbox-message{border:2px solid var(--border-color-base,#aaa);border-inline-start-width:8px}.mw-parser-output .messagebox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .messagebox .mbox-image{border:none;padding-top:2px;padding-bottom:2px;padding-inline-start:0.9em;padding-inline-end:0;text-align:center}.mw-parser-output .messagebox .mbox-imageright{border:none;padding-top:2px;padding-bottom:2px;padding-inline-start:0;padding-inline-end:0.9em;text-align:center}.mw-parser-output .messagebox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .messagebox .mbox-invalid-type{text-align:center}@media(min-width:720px){.mw-parser-output .messagebox{margin:4px 10%}.mw-parser-output .messagebox.mbox-small{clear:right;float:right;margin:4px 0 4px 1em;width:238px}}body.skin--responsive .mw-parser-output table.messagebox img{max-width:none!important} This work is free and may be used by anyone for any purpose. If you wish to use this content , you do not need to request permission as long as you follow any licensing requirements mentioned on this page. The Wikimedia Foundation has received an e-mail confirming that the copyright holder has approved publication under the terms mentioned on this page. This correspondence has been reviewed by a Volunteer Response Team (VRT) member and stored in our permission archive . The correspondence is available to trusted volunteers as ticket #2009032410048598 . If you have questions about the archived correspondence, please use the VRT noticeboard . Ticket link: https://ticket.wikimedia.org/otrs/index.pl?Action=AgentTicketZoom&TicketNumber=2009032410048598 Find other files from the same ticket:",
+          "datum": "2012-03-03 15:19:12",
+          "datum_original": null,
+          "datum_fil": "2012-03-03 15:19:12",
+          "kredit": "Wikipedia:Contact us/Photo submission",
+          "beskrivning": "Painting of the Sharpeville massacre , which took place 21 March 1960, Sharpeville, Transvaal province, South Africa, currently located in the South African Consulate in London",
+          "bredd": 2018,
+          "hojd": 1600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Murder_at_Sharpeville_21_March_1960.jpg/960px-Murder_at_Sharpeville_21_March_1960.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Apartheid",
+            "Figurative paintings",
+            "History paintings",
+            "Sharpeville massacre"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-3.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Sharpeville Massacre Graves, Phelindaba Cemetery, Sharpeville, Vereeniging, South Africa.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sharpeville_Massacre_Graves,_Phelindaba_Cemetery,_Sharpeville,_Vereeniging,_South_Africa.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Andrew Hall",
+          "datum": "2017-02-08 11:45:08",
+          "datum_original": "2017-02-08 11:45:08",
+          "datum_fil": "2017-02-11 14:43:44",
+          "kredit": "Own work",
+          "beskrivning": "The row of graves of the 69 people killed by police during an anti-pass protest at the Sharpeville Police Station on 21 March 1960.",
+          "bredd": 2726,
+          "hojd": 4181,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sharpeville_Massacre_Graves%2C_Phelindaba_Cemetery%2C_Sharpeville%2C_Vereeniging%2C_South_Africa.jpg/960px-Sharpeville_Massacre_Graves%2C_Phelindaba_Cemetery%2C_Sharpeville%2C_Vereeniging%2C_South_Africa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1960 deaths",
+            "Apartheid memorials",
+            "Graves in South Africa",
+            "Pan Africanist Congress of Azania",
+            "Sharpeville massacre",
+            "South African Heritage Resources",
+            "Vereeniging"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "rivoniarattegangen",
+      "titel": "Rivoniarättegången mot Mandela",
+      "start": 1963,
+      "plats": "Pretoria, Sydafrika",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Palace of Justice, Church Square, pretoria.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Cvanrooyen",
+          "datum": "2011-04-27 11:57:39",
+          "datum_original": "2011-04-27 11:57:39",
+          "datum_fil": "2012-09-13 09:00:28",
+          "kredit": "Own work",
+          "beskrivning": "Southern facade of the Palace of Justice, Church Square, Pretoria. Its foundation stone was laid by Paul Kruger in 1897. It is currently the headquarters of the Gauteng Division of the High Court of South Africa . The Rivonia trial where Nelson Mandela , amongst others, was sentenced to life imprisonment was heard here in 1963/4.",
+          "bredd": 2048,
+          "hojd": 1536,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Palace_of_Justice%2C_Church_Square%2C_pretoria.JPG/960px-Palace_of_Justice%2C_Church_Square%2C_pretoria.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Palace of Justice, Pretoria"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "derg-avsatter-haile-selassie-1974",
+      "titel": "Derg avsätter kejsar Haile Selassie",
+      "start": 1974,
+      "plats": "Hela Etiopien (markören i Addis Abeba)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Sir Mohinder Dhillon with Head of KBC English Service Billie Odidi at Broadcasting House Nairobi 2016.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sir_Mohinder_Dhillon_with_Head_of_KBC_English_Service_Billie_Odidi_at_Broadcasting_House_Nairobi_2016.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Sir Mohinder Dhillon",
+          "datum": "2016-11-16 11:29:42",
+          "datum_original": "2016-11-16 11:29:42",
+          "datum_fil": "2016-12-07 09:34:21",
+          "kredit": "Own work",
+          "beskrivning": "Sir Mohinder Dhillon with Head of KBC English Service Billie Odidi at Broadcasting House Nairobi 2016",
+          "bredd": 4608,
+          "hojd": 3072,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Sir_Mohinder_Dhillon_with_Head_of_KBC_English_Service_Billie_Odidi_at_Broadcasting_House_Nairobi_2016.jpg/960px-Sir_Mohinder_Dhillon_with_Head_of_KBC_English_Service_Billie_Odidi_at_Broadcasting_House_Nairobi_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Film directors from Kenya",
+            "Mohinder Dhillon"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "fotsparen-i-laetoli-hittas",
+      "titel": "Fotspåren i Laetoli hittas",
+      "start": 1976,
+      "plats": "Laetoli i Enduleni, Ngorongoro-distriktet, Tanzania",
+      "wikidata": "Q672146",
+      "kandidater": [
+        {
+          "fil": "File:Laetoli.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Laetoli.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Guston Sondin-Klausner",
+          "datum": "Late February, 2006",
+          "datum_original": "Late February, 2006",
+          "datum_fil": "2006-06-02 09:50:09",
+          "kredit": "en:Image:Laetoli.jpg",
+          "beskrivning": "The fossil-site of Laetoli in northern Tanzania.",
+          "bredd": 288,
+          "hojd": 191,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Laetoli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Laetoli footprints"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{GFDL}}, {{GFDL|migration=relicense}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "GFDL",
+              "GFDL|migration=relicense"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "egyptiska-revolutionen-2011",
+      "titel": "Folkresningen mot Mubarak",
+      "start": 2011,
+      "plats": "Tahrirtorget, Kairo, Egypten",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Friends Relaxing in a Tahrir Square Tent. (6672859589).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Friends_Relaxing_in_a_Tahrir_Square_Tent._(6672859589).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Alisdare Hickson from Woolwich, United Kingdom",
+          "datum": "2011-07-17 09:59",
+          "datum_original": "2011-07-17 09:59",
+          "datum_fil": "2021-05-20 04:59:19",
+          "kredit": "Friends Relaxing in a Tahrir Square Tent.",
+          "beskrivning": "17 July 2011. A small group of friends sharing one tent - part of a mini tent city in Tahrir Square in the summer of 2011. Although I don't know the political views of these particular individuals, most of the protesters I talked to were united in their belief that, despite the toppling of Mubarak, real change had yet to be achieved. They continued to press for the prosecution of former regime officials and also of those responsible for the killings of protesters during the uprising. Government figures showed that at least 846 people had been killed and six thousand injured during the 18 days that led to the fall of Mubarak but since then only one police officer had been convicted and he wasn't even in court to receive the sentence. On the other hand civilian protesters were being dragged in front of military courts. Human Rights Organizations estimate that in just ten months from 28 January to 10 September 2011, as many as 11,879 people were tried in such courts - more than in the entire period of Mubarak's thirty year dictatorship. Less than a week after this photograph was taken many of the protesters in Tahrir Square marched on the defence ministry to protest against the Supreme Council of the Armed Forces (SCAF) , to demand justice for the martyrs and a fair minimum wage for all Egyptians. In the Cairo district of Abbaseyya their route was blocked by the military and they found thesmelves attacked by men on the roof tops armed with sticks, stones and molotov cocktails. Women and children who tried to retreat back towards Tahrir Square couldn't because the road behind them had been closed by Ministry of Interior security forces. Later some witnesses claimed they had seen soldiers on the roof tops who had taken off their uniforms and others that baltigaya ( thugs paid for by the Ministry of Interior ) had been brought in by bus from the nearby district of Wayli.",
+          "bredd": 4320,
+          "hojd": 2880,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Friends_Relaxing_in_a_Tahrir_Square_Tent._%286672859589%29.jpg/960px-Friends_Relaxing_in_a_Tahrir_Square_Tent._%286672859589%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "People of Egypt in 2011"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Every day in prison was an opportunity - Free Alaa Abd El-Fattah.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Every_day_in_prison_was_an_opportunity_-_Free_Alaa_Abd_El-Fattah.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Alisdare Hickson",
+          "datum": "2022-10-26 12:56:53",
+          "datum_original": "2022-10-26 12:56:53",
+          "datum_fil": "2024-03-13 02:47:18",
+          "kredit": "https://www.flickr.com/photos/alisdare/52460782626/",
+          "beskrivning": "Alaa Abd El-Fattah has endured much of the last twelve years in some of the worst prison conditions anywhere for his brave work in promoting democracy in Egypt. He was last arrested in September 2019 while attending Cairo's Dokki Police Station and in December last year was sentenced to five years imprisonment for \"spreading false news undermining state security.\" More precisely, he had shared social media posts explaining the hell-hole reality of Egyptian prison conditions. PROTEST OUTSIDE THE FOREIGN OFFICE Alaa's two sisters, Mona and Sana'a Seif, are currently staging a protest in London's King Charles Street outside the British Foreign Office in the hope that the Egyptian government can be pressured to release him, as media attention begins to focus on the upcoming COP27 conference at Sharm El Sheikh on Egypt's Red Sea coast. TORA PRISON - \"A DAY HERE, IS LIKE A YEAR IN BELMARSH\" In April, Alaa began his hunger strike in a cell in one of the most secure sections of Cairo's sprawling and notorious Tora Prison - a maze of grim high concrete walls and watch towers, which strike fear into even the thousands of commuters who have to pass daily. In 2012, one young Londoner confined to one of the least uncomfortable and most survivable wings of Tora prison, contrasted it with his own previous experience at Britain's high security Belmarsh. I can never forget his exact words. \"A day here, is like a year at Belmarsh!\" A little over 12 months later, he died of TB - the prison authorities had refused to listen to the pleas of his aunt, who fell on her knees during a rare visit, begging that he be admitted to the prison hospital. ALAA'S HUNGER STRIKE CONTINUES AT WADI EL NATRUN PRISON More than 200 days have passed since Alaa started his hunger strike. He has now been moved to the Wadi El Natrun prison complex in the desert north of Cairo, dubbed by inmates as the \"Valley of Hell.\" He may not survive much longer. However, as he holds British-Egyptian nationality, one would hope that the British government would be doing everything they could to secure his immediate release and it would be reasonable to suppose that the Foreign Office could get an immediate pledge in this regard, especially given that the British companies, including the likes of British Petroleum and BP, are the biggest investors in Egypt. NO CONSULAR ACCESS However, the British government have failed even to get him any consular access - think about that. That's an outrage. Even a convicted mass murderer, if British, would be entitled to consular access while in prison. That meeting would obviously not take place in his cell - but in a designated room in the prison or the highly supervised prison visiting area. British men and women convicted of drug smuggling and other crimes in Egypt have received consular visits, so why not Alaa? The answer is because Alaa's crime is that he dared to tell the truth about Egypt, and the injustice both inside and outside its many prison walls. Nobody knows exactly how many political prisoners Egypt now has, but the number is estimated to be at least 60,000. ALAA WAS ONE OF THE LEADERS OF THE MOST INSPIRATIONAL DEMOCRATIC REVOLT THE WORLD HAS EVER SEEN Alaa Abd El-Fattah was one of the leaders of arguably the most inspirational democratic revolt the world has seen in the last hundred years. Although the first phase of the 2011 uprising in Egypt lasted just 18 days, and although it followed the toppling of the dictator Ben Ali in Tunisia - the streets and bridges around Tahrir Square became a deadly stage watched by the world, where protesters from every walk of life were pitted against Egypt's feared state security forces. Against all the odds, and at the cost of many lives, Egyptians refused to leave the square, sleeping in front of the tanks and fending off attacks from government militia. The Egyptian people's initial success in toppling the dictator Mubarak led to further revolts not just across the Middle East (most notably in Libya, Bahrain, Yemen and Syria) - the highly organised Tahrir-Square sit-in provided the inspiration for strikes and workplace sit-ins against austerity across the United States and Europe and to the Occupy Movement of the same year. The people of Egypt showed that it does not matter how brutal, feared and authoritarian a government is, it can be toppled if people act collectively. THE MILITARY BACKLASH It's true that Egypt's flirtation with the path to greater freedom seemed to be only temporary - the Egyptian authorities deployed the usual divide and rule tactics - encouraging the less committed protesters to return home - and then rushed to elections without allowing time for genuinely democratic opposition parties to develop. Mohamed Morsi of the Muslim Brotherhood won the presidential election in 2012 - the Brotherhood (contrary to the perception many people have here in the West) had genuinely progressive elements within it, but the chance for any transformative radical programme was prevented partly by the corruption and self-interest of some of the main political actors and partly by opposition to its democratic mandate from the deep state (the military, the Interior Ministry, State Security, the police etc.) The army, seeing its chance, seized power in 2013, superficially in the name of the people, but in reality, to advance the interests of the generals. The new president, Abdel Fattah El-Sissi, moved quickly to crush all opposition, and ordering his security forces to attack Muslim Brotherhood supporters who had gathered in eastern Cairo at Rabaa al-Adaweya Square, killing at least 800 people - the bloodiest massacre of civilians in Egypt's modern history. DON'T ALLOW EGYPT TO USE COP27 TO GREENWASH ITS REGIME - AND PLEASE SIGN THE PETITION TO SAVE ALAA Now COP27 is scheduled to take place in Sharm El-Sheikh and Sisi has been given a golden opportunity to greenwash his murderous regime, which has also seen ever increasing levels inequality and corruption. While British representatives at COP27 will be given accommodation in the most luxurious five star hotels in Sharm El-Sheikh and fall asleep listening to the sound of the waves, another British citizen, Alaa Abdel El-Fatah is near death, on a painful hunger strike in the darkest of places - his dimly lit cell. The only thing he might hear at night is the desperate cry from some prisoner in another cell appealing for medical help which most likely never comes. If we care for freedom, real democracy and justice, we can't allow the British Foreign Office to forget Alaa - especially if it's simply not to upset the highly profitable relationship British multinationals have with one of the world's most authoritarian and corrupt regimes - a relationship which only benefits the wealthiest of Egyptians. If you live in London, please show your support at the protest at King Charles Street - and wherever you live please sign the petition - www.change.org/p/help-free-my-brother-before-it-s-too-lat...",
+          "bredd": 7392,
+          "hojd": 4928,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Every_day_in_prison_was_an_opportunity_-_Free_Alaa_Abd_El-Fattah.jpg/960px-Every_day_in_prison_was_an_opportunity_-_Free_Alaa_Abd_El-Fattah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Amnesty International",
+            "Human rights in Egypt"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Alaa is disappearing -1.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Alaa_is_disappearing_-1.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Alisdare Hickson",
+          "datum": "2022-11-03 13:37:41",
+          "datum_original": "2022-11-03 13:37:41",
+          "datum_fil": "2024-03-13 02:47:15",
+          "kredit": "https://www.flickr.com/photos/alisdare/52475477989/",
+          "beskrivning": "Sanaa and Mona Seif, sister of Alaa Abd El-Fattah, an imprisoned Egyptian-British democracy activist on hunger strike, talk to the press outside Britain's Foreign Office. Alaa is over 200 days into his 100 calorie a day hunger strike in prison in Egypt. A candle-light vigil is planned for this Sunday 6 November at 4 pm opposite 10 Downing Street. Update Tuesday 8 Nov 2022- For the latest on Alaa's situation listen to his sister's Sanaa Seif's speech to journalists today at COP27 - \"They are very happy for him to die. The only thing they care about is that it doesn't happen while the world is watching.\" www.youtube.com/watch?v=BqXibJ7PUTY Alaa Abd El-Fattah has endured much of the last twelve years in some of the worst prison conditions anywhere in the world, on account of his brave work in promoting democracy in Egypt. He was last arrested in September 2019 while attending Cairo's Dokki Police Station and in December last year was sentenced to five years imprisonment for \"spreading false news undermining state security.\" More precisely, he had shared social media posts explaining the hell-hole reality of Egyptian prison conditions. PROTEST OUTSIDE THE FOREIGN OFFICE When this photo was taken Alaa's two sisters, Mona and Sana'a Seif, were staging a protest in London's King Charles Street outside the British Foreign Office in the hope that the Egyptian government can be pressured to release him, as media attention began to focus on the upcoming COP27 conference at Sharm El Sheikh on Egypt's Red Sea coast. TORA PRISON - \"A DAY HERE, IS LIKE A YEAR IN BELMARSH\" In April, Alaa began his hunger strike in a cell in one of the most secure sections of Cairo's sprawling and notorious Tora Prison - a maze of grim high concrete walls and watch towers, which strike fear into even the thousands of commuters who have to pass daily. In 2012, one young Londoner confined to one of the least uncomfortable and most survivable wings of Tora prison, contrasted it with his own previous experience at Britain's high security Belmarsh. I can never forget his exact words. \"A day here, is like a year at Belmarsh!\" A little over 12 months later, he died of TB - the prison authorities had refused to listen to the pleas of his aunt, who fell on her knees during a rare visit, begging that he be admitted to the prison hospital. ALAA'S HUNGER STRIKE CONTINUES AT WADI EL NATRUN PRISON More than 200 days have passed since Alaa started his hunger strike. He has now been moved to the Wadi El Natrun prison complex in the desert north of Cairo, dubbed by inmates as the \"Valley of Hell.\" He may not survive much longer. However, as he holds British-Egyptian nationality, one would hope that the British government would be doing everything they could to secure his immediate release and it would be reasonable to suppose that the Foreign Office could get an immediate pledge in this regard, especially given that the British companies, including the likes of British Petroleum and BP, are the biggest investors in Egypt. NO CONSULAR ACCESS However, the British government have failed even to get him any consular access - think about that. That's an outrage. Even a convicted mass murderer, if British, would be entitled to consular access while in prison. That meeting would obviously not take place in his cell - but in a designated room in the prison or the highly supervised prison visiting area. British men and women convicted of drug smuggling and other crimes in Egypt have received consular visits, so why not Alaa? The answer is because Alaa's crime is that he dared to tell the truth about Egypt, and the injustice both inside and outside its many prison walls. Nobody knows exactly how many political prisoners Egypt now has, but the number is estimated to be at least 60,000. ALAA WAS ONE OF THE LEADERS OF THE MOST INSPIRATIONAL DEMOCRATIC REVOLT THE WORLD HAS EVER SEEN Alaa Abd El-Fattah was one of the leaders of arguably the most inspirational democratic revolt the world has seen in the last hundred years. Although the first phase of the 2011 uprising in Egypt lasted just 18 days, and although it followed the toppling of the dictator Ben Ali in Tunisia - the streets and bridges around Tahrir Square became a deadly stage watched by the world, where protesters from every walk of life were pitted against Egypt's feared state security forces. Against all the odds, and at the cost of many lives, Egyptians refused to leave the square, sleeping in front of the tanks and fending off attacks from government militia. The Egyptian people's initial success in toppling the dictator Mubarak led to further revolts not just across the Middle East (most notably in Libya, Bahrain, Yemen and Syria) - the highly organised Tahrir-Square sit-in provided the inspiration for strikes and workplace sit-ins against austerity across the United States and Europe and to the Occupy Movement of the same year. The people of Egypt showed that it does not matter how brutal, feared and authoritarian a government is, it can be toppled if people act collectively. THE MILITARY BACKLASH It's true that Egypt's flirtation with the path to greater freedom seemed to be only temporary - the Egyptian authorities deployed the usual divide and rule tactics - encouraging the less committed protesters to return home - and then rushed to elections without allowing time for genuinely democratic opposition parties to develop. Mohamed Morsi of the Muslim Brotherhood won the presidential election in 2012 - the Brotherhood (contrary to the perception many people have here in the West) had genuinely progressive elements within it, but the chance for any transformative radical programme was prevented partly by the corruption and self-interest of some of the main political actors and partly by opposition to its democratic mandate from the deep state (the military, the Interior Ministry, State Security, the police etc.) The army, seeing its chance, seized power in 2013, superficially in the name of the people, but in reality, to advance the interests of the generals. The new president, Abdel Fattah El-Sissi, moved quickly to crush all opposition, and ordering his security forces to attack Muslim Brotherhood supporters who had gathered in eastern Cairo at Rabaa al-Adaweya Square, killing at least 800 people - the bloodiest massacre of civilians in Egypt's modern history. DON'T ALLOW EGYPT TO USE COP27 TO GREENWASH ITS REGIME - AND PLEASE SIGN THE PETITION TO SAVE ALAA Now COP27 is scheduled to take place in Sharm El-Sheikh and Sisi has been given a golden opportunity to greenwash his murderous regime, which has also seen ever increasing levels inequality and corruption. While British representatives at COP27 will be given accommodation in the most luxurious five star hotels in Sharm El-Sheikh and fall asleep listening to the sound of the waves, another British citizen, Alaa Abdel El-Fatah is near death, on a painful hunger strike in the darkest of places - his dimly lit cell. The only thing he might hear at night is the desperate cry from some prisoner in another cell appealing for medical help which most likely never comes. If we care for freedom, real democracy and justice, we can't allow the British Foreign Office to forget Alaa - especially if it's simply not to upset the highly profitable relationship British multinationals have with one of the world's most authoritarian and corrupt regimes - a relationship which only benefits the wealthiest of Egyptians. If you live in London, please show your support at the protest at King Charles Street - and wherever you live please sign the petition - www.change.org/p/help-free-my-brother-before-it-s-too-lat...",
+          "bredd": 5257,
+          "hojd": 3728,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Alaa_is_disappearing_-1.jpg/960px-Alaa_is_disappearing_-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Demonstrations and protests in London in 2022",
+            "Human rights in Egypt",
+            "November 2022 in London"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "merers-dagbok-hittas-2013",
+      "titel": "Merers dagbok hittas vid Röda havet",
+      "start": 2013,
+      "plats": "Wadi al-Jarf vid Röda havet, Egypten",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:William de Brailes - The Crossing of the Red Sea (Exodus 14 -26-30) - Walters W10611V - Full Page.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:William_de_Brailes_-_The_Crossing_of_the_Red_Sea_(Exodus_14_-26-30)_-_Walters_W10611V_-_Full_Page.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "William de Brailes",
+          "datum": "circa 1250 date QS:P571,+1250-00-00T00:00:00Z/9,P1480,Q5727902 ( Middle Ages era QS:P2348,Q12554 )",
+          "datum_original": "circa 1250 date QS:P571,+1250-00-00T00:00:00Z/9,P1480,Q5727902 ( Middle Ages era QS:P2348,Q12554 )",
+          "datum_fil": "2012-03-26 13:15:53",
+          "kredit": "Walters Art Museum : Home page Info about artwork",
+          "beskrivning": "This page from Walters manuscripts W.106 depicts a scene from Exodus, in which the Israelites escape their bondage in Egypt. After God sent many plagues, the Pharaoh at last agreed to let the Israelites leave, but then changed his mind and pursued them. The Israelites crossed over the Red Sea, after God had made all the sea dry land. In this image, Moses used Gods power to allow the waters to return, drowning Pharaoh's army.",
+          "bredd": 1142,
+          "hojd": 1509,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/William_de_Brailes_-_The_Crossing_of_the_Red_Sea_%28Exodus_14_-26-30%29_-_Walters_W10611V_-_Full_Page.jpg/960px-William_de_Brailes_-_The_Crossing_of_the_Red_Sea_%28Exodus_14_-26-30%29_-_Walters_W10611V_-_Full_Page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Crossing of Red Sea in miniatures",
+            "Walters MS W106 - Bible Pictures by William de Brailes"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "Public domain",
+            "skal": [
+              "API:et säger \"Public domain\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "rymdalder"
+    }
+  ],
+  "utan_kandidat": []
+}

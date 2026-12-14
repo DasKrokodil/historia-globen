@@ -86,13 +86,17 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Bildkort | Picture card | Tarjeta de imagen | Carte illustrée |
 | Grafisk symbol | Graphic symbol | Símbolo gráfico | Symbole graphique |
 | Visste du att …? | Did you know? | ¿Sabía que…? (artigt) | Le saviez-vous ? |
-| Översikt (vy) | Overview | Resumen | Aperçu |
+| Översikt (förval) | Overview | Resumen | Aperçu |
 | Framsteg (vy och tagg, #555; förklaringsraden #1379 skriver samma ord, de: *Fortschritt*) | Progress | Progreso | Progrès |
 | Upptäcktsresor (vy och lager; inte kategorin) | Voyages of discovery | Viajes de descubrimiento | Grandes découvertes |
+| Förval (de åtta knapparna överst i Lager, #3468; inte *Vy*) | Presets (de: *Voreinstellungen*) | Preajustes | Préréglages |
+| Linjer (lagret `routes`: resor, handelsvägar, kablar, järnvägar, #3468; samma ord som fliken Linjer i sökningen) | Lines | Líneas | Lignes |
+| Linjer och resor (förvalet `resor`, #3468) | Lines and journeys | Líneas y viajes | Lignes et voyages |
+| Vy (gruppen Glob / Platt karta, bara den; #3468) | View (de: *Ansicht*) | Vista | Vue |
 | Föregående stopp / Nästa stopp (resa, #1380) | Previous stop / Next stop (de: *Vorherige Station* / *Nächste Station*) | Parada anterior / Parada siguiente | Étape précédente / Étape suivante |
 | Historia-globen (produktnamnet) | Historia-globen | Historia-globen | Historia-globen |
 
-**Rikenas kartkort (#2574):** använd *kartdata* för årsspannet i Cliopatrias gränsdata (*map data*, *Kartendaten*, *datos cartográficos*, *données cartographiques*). Hjälptexten använder artigt tilltal: *Tryck på ett rike för att läsa mer* / *Select an empire to learn more* / *Wählen Sie ein Reich aus, um mehr zu erfahren* / *Pulse un imperio para obtener más información* / *Sélectionnez un empire pour en savoir plus*.
+**Rikenas kartkort (#2574):** använd *kartdata* för årsspannet i Cliopatrias gränsdata (*map data*, *Kartendaten*, *datos cartográficos*, *données cartographiques*). Hjälptexten använder artigt tilltal: *Tryck på en stat eller ett område för att läsa mer* / *Select a state or an area to learn more* / *Tippen Sie auf einen Staat oder ein Gebiet, um mehr zu erfahren* / *Pulse un Estado o un área para obtener más información* / *Sélectionnez un État ou une aire pour en savoir plus* (ändrat 2026-12-07, #2988; knappen i Lager: *Vilket område?* / *Which state or area?* / *Welches Gebiet?* / *¿Qué área?* / *Quelle aire ?*, listan *Fler stater och områden* / *More states and areas* / *Weitere Staaten und Gebiete* / *Más Estados y áreas* / *Autres États et aires*).
 
 **Ordval enligt #1140 (beslut 2026-11-11, [2026-11-11-ordval-1140](beslut/2026-11-11-ordval-1140.md)).** Tyska kolumnen står här eftersom tabellen saknar den: menyn *Suchen und folgen*, läget *folgen* (etikett *Sie folgen*), *Überblick* (vy), *Entdeckungsreisen* (vy och lager), *Wussten Sie?* (kortet och teckenförklaringen). Reglerna:
 
@@ -139,6 +143,7 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | andra världskriget | Segunda Guerra Mundial | Seconde Guerre mondiale |
 | istiden | Edad de Hielo / era glacial | ère glaciaire |
 | handelsväg | ruta comercial | route commerciale |
+| Väg eller linje (etikett för linjetypen trade i linjerutan, #3449) | Ruta o línea | Route ou ligne |
 | Sidenvägen | Ruta de la Seda | route de la soie |
 | pyramiderna | las pirámides | les pyramides |
 | mammutar | mamuts | mammouths |
@@ -473,6 +478,12 @@ Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:Entit
 | Ayutthaya | Ayutthaya Kingdom | Königreich Ayutthaya | Reino de Ayutthaya | Royaume d’Ayutthaya | 2026-11-30: WD Q841364 och artiklarna; sv sv.wikipedia "Ayutthaya (kungarike)" utan parentes |
 | Fristaten Island | Icelandic Commonwealth | Freistaat Island | Mancomunidad Islandesa | État libre islandais | 2026-11-30: WD Q62389 och artiklarna. Skiljs från dagens Island (`island`) |
 | Makuria (förlängd till 1518) | Makuria | Makuria | Makuria | Makurie | Namnen oförändrade (avsnitt 9) |
+| Sultanatet Kilwa | Kilwa Sultanate | Sultanat Kliwa | Sultanato de Kilwa | Sultanat de Kilwa | 2026-12-07: WD Q3107156 (etiketterna sv, en, de, es, fr); sv även sv.wikipedia "Sultanatet Kilwa". Stat utan känd gräns (#2931) |
+| Kungariket Benin | Kingdom of Benin | Königreich Benin | Reino de Benín | Royaume du Bénin | 2026-12-07: sv sv.wikipedia "Kungariket Benin" och WD; en en.wikipedia "Kingdom of Benin" (WD "Benin Empire"); de, es och fr WD-etiketterna. Skiljs från dagens Benin (`benin`). Stat utan känd gräns (#2931) |
+| Jolof | Jolof Empire | Jolof | Imperio Jólof | Empire du Djolof | 2026-12-07: WD Q760893 (de, en, es); fr fr.wikipedia "Empire du Djolof" (WD "empire Diolof"); sv "Jolof" som i raden "Termer i rutorna Om kartan", inget svenskt namn i WD eller sv.wikipedia. Stat utan känd gräns (#2931) |
+| Dahomey | Dahomey | Königreich Dahomey | Reino de Dahomey | Royaume du Dahomey | 2026-12-07: WD Q468814 och artiklarna; sv sv.wikipedia "Dahomey" (artikeln kallar riket också Abomey). Skiljs från republiken Dahomey (dagens Benin). Stat utan känd gräns (#2931) |
+| Kungariket Kaffa | Kingdom of Kaffa | Königreich Kaffa | Reino de Kaffa | Royaume de Kaffa | 2026-12-07: WD Q1462877 (en, de, es, fr). **Svenskan är vår översättning** (varken WD eller sv.wikipedia har ett svenskt namn, och sv.wikipedia "Kaffa" betyder Feodosija); sägs öppet i statens `note`. Stat utan känd gräns (#2931) |
+| Sultanatet Mogadishu | Sultanate of Mogadishu | Sultanat Mogadischu | Sultanato de Mogadiscio | Sultanat de Mogadiscio | 2026-12-11: WD Q861784 (sv, en, es; fr versal; sv, en, es och fr också Wikipedias titlar); de egen (etikett och artikel saknas) med stadens tyska namn *Mogadischu* (WD Q2449), som Sultanat Ifat. Dynastin heter *Fakhr al-Din* på alla språk som i engelska Wikipedia. Stat utan känd gräns (#2983) |
 
 Termer i rutorna Om kartan: *Walashmadynastin* (en *Walashma dynasty*, de *Walashma-Dynastie*, es *dinastía Walashma*, fr *dynastie Walashma*), *Jolof* på alla språk (originalnamnet; inget av språkens namn på riket är kontrollerat), *Sardes* (en *Sardis*), härskarna i Khwarezmiderna (sv *khwarezmiderna*, en *Khwarazmshahs* som en.wikipedias kortnamn, de *Anuschteginiden*, es *los gobernantes del Imperio jorezmita*, fr *Khwarezmchahs* som fr.wikipedias titel) och grannrikena med gruppernas namn i `index.json` (Seldjukiska riket, Kara-Khitan, Persiska riket (akemeniderna)). Kontrolleras av sprak-* före release.
 
@@ -520,6 +531,14 @@ Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:Entit
 | Svenska | Engelska | Tyska | Spanska | Franska | Kontrollerad |
 |---|---|---|---|---|---|
 | Grekiska stadsstater | Greek city-states | Griechische Stadtstaaten | Ciudades-estado griegas | Cités-États grecques | 2026-12-04: Cliopatria (Greek City-States)/WD Q148837, som är begreppet *polis* (WD sv "polis", sv.wikipedia "Polis (antiken)"); etiketten betecknar en enskild stadsstat och *polis* är tvetydigt på svenska, så alla fem namnen är egna beskrivningar efter Cliopatrias namn, i samma form som Pyu city-states (#1702, som Khaldjidynastin) |
+| Aitoliska förbundet | Aetolian League | Aitolischer Bund | Liga Etolia | Ligue étolienne | 2026-12-07: WD Q245273 (alla fem etiketter), typen koinon; areaKind city-states (#2971) |
+| Achaiska förbundet | Achaean League | Achaiischer Bund | Liga Aquea | Ligue achéenne | 2026-12-07: WD Q244796 (alla fem etiketter), typen koinon; areaKind city-states (#2971) |
+| Peloponnesiska förbundet | Peloponnesian League | Peloponnesischer Bund | Liga del Peloponeso | Ligue du Péloponnèse | 2026-12-07: WD Q208742 (alla fem etiketter); areaKind city-states (#2971) |
+| Andra atenska förbundet | Second Athenian League | Zweiter Athenischer Bund | Segunda Liga ateniense | Seconde confédération athénienne | 2026-12-07: WD Q2338980 har en, es och fr; sv och de är egna beskrivningar (ingen etikett i Wikidata); areaKind city-states (#2971) |
+| Malla | Malla | Malla | Malla | Malla | 2026-12-07: Cliopatria (Janapada of Malla)/WD Q1376303, etiketter en/es/fr Malla; en av mahajanapadas, areaKind city-states (#2971) |
+| Vajji | Vajji | Vajji | Vajji | Vajji | 2026-12-07: Cliopatria (Janapada of Vajji)/WD Q605199, etiketter en/es/fr Vajji; Vajjika-förbundet, areaKind city-states (#2971) |
+| Sikhkonfederationen | Sikh Confederacy | Sikh-Konföderation | Confederación sij | Confédération sikhe | 2026-12-11: WD Q2578028 har en "Sikh Confederacy" (också en.wikipedias titel), es "Misl" och fr "confédération Sikh"; sv, de och es egen översättning (sv och de saknar etikett och artikel; es "Misl" är namnet på en av förbundets stater, inte förbundet); fr versal och adjektivet i femininum (*sikhe*), es *sij* som i *Imperio sij*. Vanlig grupp, inte areaKind (#2990). Kontrolleras av sprak-* före release |
+| Liga Federal | Federal League | Liga Federal | Liga Federal | Liga Federal | 2026-12-11: WD Q2625228 (de, es, fr "Liga Federal"; en "Federal League", också en.wikipedias titel utan årtal). sv saknar etikett och artikel; sv har det spanska egennamnet som de och fr, inte en egen översättning. Andra namnet i rutan Om kartan: sv *Fria folkens förbund*, en *League of the Free Peoples*, de *Bund der freien Völker*, es *Liga de los Pueblos Libres*, fr *Ligue des peuples libres* (en och es ur en.wikipedia och WD:s es-alias, övriga egna). Vanlig grupp (#2990). Kontrolleras av sprak-* före release |
 | Minyue | Minyue | Min-Yue | Minyue | Minyue | 2026-12-04: Cliopatria/WD Q1936158; sv och es saknar etikett och artikel, samma translitterering som en och fr (som Nanyue) |
 | Saba | Sheba | Königreich Saba | Reino de Saba | Royaume de Saba | 2026-12-04: WD Q216068 (sv också sv.wikipedias titel; de.wikipedia "Saba (Antike)"); de granskat av sprak-de (WD "Saba"), i samma form som Königreich Sukhothai; fr versal. Cliopatrias id Q940785 (Sabaeans) är folket |
 | Senare Yan | Later Yan | Spätere Yan | Yan Posterior | Yan postérieur | 2026-12-04: Cliopatria/WD Q1534482; es saknar etikett, es.wikipedias titel |
@@ -993,9 +1012,12 @@ Definitionerna står i [docs/produkt/13-ordlista.md](produkt/13-ordlista.md) ("L
 | fliken "Länder och landskap" (platserna med eget kort, #1947; hette Platser till 2026-11-18) | Countries and provinces | Länder und Landschaften | Países y provincias históricas | Pays et provinces historiques | `focus.tab.places` |
 | landskap (plural, knappen "Landskap i Sverige" i Sök och följ, #1947) | Provinces | Landschaften | Provincias históricas | Provinces historiques | `place.types.landskap` |
 | land | country | Land | país | pays | `place.type.country`, `review.subject.Landet` |
+| land (typraden på landkortet, #2470) | Country (today) | Land (heute) | País (hoy) | Pays (aujourd’hui) | `place.type.country` |
+| kortets etikett när man följer en plats (#2470; Plats i en tur) | What you are following | Das verfolgen Sie gerade | Lo que está siguiendo | Ce que vous suivez | `place.followLabel` |
 | försvunnet land (fliken: Försvunna länder, #2281) | former country (fliken: Vanished countries) | ehemaliges Land (fliken: Verschwundene Länder) | país desaparecido (fliken: Países desaparecidos) | pays disparu (fliken: Pays disparus) | `facts.kind.vanished`, `focus.tab.vanished` |
 | självstyrt område | autonomous territory | autonomes Gebiet | territorio autónomo | territoire autonome | `place.type.autonomous` |
-| rike | empire | Reich | imperio | empire | `facts.kind.empire`, `layer.areas` (se avsnitt 7, 9 och 11) |
+| rike | empire | Reich | imperio | empire | `facts.kind.empire` (se avsnitt 7, 9 och 11) |
+| lagret och fliken som visar riken, stadsstäder, kulturområden och stater utan känd gräns (#2973; hette Riken) | States and areas | Staaten und Gebiete | Estados y áreas | États et aires | `layer.areas`, `focus.tab.empires`, `legend.empires`, `sources.group.empires` (neutralt namn: ordet "rike"/"empire" lovar för mycket; *Estado*/*État*/*State*/*Staat* med versal som i 9.1; spanska och franska skriver *áreas*/*aires* som i `area.kind.culture`) |
 | stat | state | Staat | Estado | État | inget eget ord i gränssnittet |
 | nation | nation | Nation | nación | nation | inget eget ord i gränssnittet |
 | region (= världsdel) | continent | Kontinent | continente | continent | `region.<id>`, `hunt.progress`, `legend.continentNote` |
@@ -1010,6 +1032,7 @@ Definitionerna står i [docs/produkt/13-ordlista.md](produkt/13-ordlista.md) ("L
 - **Stat och nation används inte som synonymer till land.** *Nation*, *nación* och franska *nation* betyder folket, inte området. Delstaterna i USA heter *estados* respektive *États* (avsnitt 17.1).
 - **Region** översätts inte med *region*, *Region*, *región* eller *région*, eftersom det på målspråken oftast betyder en del av ett land. Gränssnittet säger redan *continent*, *Kontinent*, *continente* och *continent*.
 - **Regionvy** (#1641) är namnet på vyn i svenskan, så som DasKrokodil skrev det i issuet; *region* ensamt betyder fortfarande världsdel. På de andra språken heter vyn efter vad den gör, en karta på nära håll: *close-up map*, *Nahkarte*, *mapa de cerca*, *vue rapprochée* (franskan efter språkgranskningen 2026-11-14: en vy, inte ett nytt kartblad). Knappen i platskortet heter sedan #1864 *Visa i regionvyn*, *Show in the close-up map*, *In der Nahkarte zeigen*, *Ver en el mapa de cerca*, *Voir dans la vue rapprochée* (`place.regionMap`; före #1864 *Visa händelserna på kartan* och motsvarande, som inte sa vart man kom) och ordet *regionvy* står i rutan efteråt (`regionView.title`). Ryms inte regionvyn (en liggande telefon, ett lågt fönster) heter knappen i stället *Visa på Platt karta*, *Show on Flat map*, *Auf der Flachen Karte zeigen*, *Ver en el mapa plano*, *Voir sur la carte plane* (`place.flatMap`, samma text som för Sverige), så att den inte lovar mer än den ger (#1692). När regionvyn lämnas säger statusraden vart man kom tillbaka (#1864): *Tillbaka till Platt karta / globen / Upptäcktsresor*, *Back to the Flat map / the globe / Voyages of discovery*, *Zurück zur Flachen Karte / zum Globus / zu den Entdeckungsreisen*, *De vuelta al mapa plano / al globo / a los viajes de descubrimiento*, *Retour à la carte plane / au globe / aux grandes découvertes* (`regionView.left`, `regionView.leftGlobe`, `regionView.leftDiscovery`); namnen är vyväljarens egna (Glob, Platt karta och Upptäcktsresor, avsnittet om upptäcktsvyn ovan). Inga nya termer.
+- **Stäng platsens karta och Sluta följa {plats}** (#3345): utgången ur kartan heter *Stäng platsens karta*, *Close the place map*, *Karte des Ortes schließen*, *Cerrar el mapa del lugar*, *Fermer la carte du lieu* (`regionView.leave`, före #3345 *Lämna …*), och medan kartan är öppen heter utgången i fokusraden *Sluta följa Småland*, *Stop following Småland*, *Småland nicht mehr folgen*, *Dejar de seguir Småland*, *Ne plus suivre Småland* (`focus.exitPlace`), så att de två utgångarna inte ser likadana ut. ?-knappen i rutan heter *Så använder du kartan*, *How to use the map*, *So nutzen Sie die Karte*, *Cómo usar el mapa*, *Comment utiliser la carte* (`regionView.help`). Artigt tilltal som i övrigt.
 - **Regionvyns markörer** (#1642): *markör* är *marker*, *Markierung*, *marcador*, *marqueur* (som i övriga gränssnittet). *Hög* (markörer nära varandra på kartan) är *stack*, *Stapel*, *pila*, *pile*; *fälla ut* och *fälla ihop* är *fan out / fold up*, *auffächern / zuklappen*, *desplegar / plegar*, *déployer / refermer*. *Brickan* för händelser som gäller hela platsen är *badge*, *Schild*, *etiqueta*, *étiquette* (franskans *étiquette* är också ordet för kartans etiketter; det står kvar tills ett bättre ord hittas), och dess text är *Hela {plats}*, *All of {place}*, *Der ganze Ort: {Ort}* (inte *Ganz {Ort}*, som går sönder för platser med artikel: *ganz die Schweiz*), och på spanska och franska *Todo el lugar: {lugar}* och *Tout le lieu : {lieu}*, eftersom ett landsnamn där kräver artikel efter kön (*toda Escania*, *tout le Danemark*) och mallen inte kan välja den (avsnitt 17.2). *Markera* (en markör eller rad får ram) är *highlight*, *hervorheben*, *resaltar*, *mettre en évidence*. *Faktarutan* är *fact box*, *Faktenfeld* (som i övriga de.json), *ficha*, *fiche*. Tangenten *Enter* är *Enter*, *Eingabetaste*, *Intro*, *Entrée*, och piltangenterna på franska *touches fléchées* (som `help.s4t`). Nummer i listan skrivs *Nr.* på tyska och *n°* på franska. *Ungefärlig plats* är `place.approx`; *streckad ring* är *dashed ring*, *gestrichelter Ring*, *anillo discontinuo*, *anneau en pointillé*. Orden som kapar en platstext till ett ortnamn (`regionView.placeCut`, `regionView.placePrefix`) är listor per språk, med mellanslag runt orden.
 
 ### 17.1 Platstyper (för kommande platser; läggs i `place.type.<typ>` när typen byggs)
@@ -1080,3 +1103,57 @@ Rättat 2026-12-06 efter översättningspassen [2026-12-04](granskningar/underla
 **Översättningen lägger aldrig till uppgifter.** Granskningen hittade fem tillägg som svenskan saknar (byggtiden 1863–1869 för järnvägen, "UN-Generalversammlung", "auf Öland", "Genehmigungserfordernis lief ins Leere", "environ" före ett exakt tal). De är borttagna. Är en sådan uppgift riktig och önskad läggs den först in i svenskan och källkontrolleras av historikern.
 
 **Öppna frågor (inte avgjorda här):** Kyiv eller Kiev (de *Kiew (Kyjiw)*, fr *Kiev*) och riksdagens namn i äldre tyska texter beslutas i #2780; namn mot de.wikipedia och fr.wikipedia för *Anuschteginiden*, *Khoshut-Khanat*, *Chafadschi*, *Imperio jorezmita*, *Imperio Sur* och *Lydie* kontrolleras av historikern.
+
+## 19. Språkfynd ur översättningspasset före release 6.7.0 (#2978)
+
+Rättat 2026-12-07 efter [översättningspasset 2026-12-06](granskningar/underlag/2026-12-06-sprak.md). Formerna gäller från nu i nya texter.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| Panteleimon (helgonet, kyrkan i Gorno Nerezi) | *Saint Panteleimon* | *der heilige Panteleimon* (*dem heiligen Panteleimon geweiht*; inte *Pantaleon*), som svenskan | *San Pantaleón* (vedertaget spanskt namn, oförändrat) | *saint Pantéléimon* |
+| notetiteln "Om årtalet" | *About the year* (inte *About the date*, som är "Om datumet") | *Zum Jahr* / *Zur Jahreszahl* | *Sobre el año* | *À propos de l’année* |
+| "Idag i historien" (`jump.onThisDay`, ett och flera) | *On this day* | *Heute in der Geschichte* | *Un día como hoy* i både singular och plural (inte *Tal día como hoy*) | *Ce jour dans l’histoire* |
+| landet i hjälptexten (`help.glossary.countryText`) | *On a country card, the country is the area inside present-day borders.* | *Auf der Länderkarte ist das Land das Gebiet innerhalb der heutigen Grenzen.* | *En la ficha de un país, el país es el territorio dentro de sus fronteras actuales.* | *Sur la fiche d’un pays, le pays est le territoire à l’intérieur des frontières actuelles.* |
+
+**Spansk typografi (inte fransk):** inget mellanrum före `:` och `;`, inga mellanrum innanför «…», och klockslag utan mellanrum (*a las 5:17 h, hora local*). Det hårda mellanrummet före skiljetecken gäller bara franskan. `tests/typografi-fr-es.test.mjs` kontrollerar det.
+
+## 20. Riksdag på tyska (#2999, beslut av DasKrokodil 2026-12-07)
+
+Beslutet: ordlistans regel för Riksdag gäller i alla tyska händelsetexter. *Reichstag* är Berlin för tyska och österrikiska läsare.
+
+| Svenska | Tyska |
+|---|---|
+| Riksdagen (Sverige), första gången i en text | *der schwedische Reichstag (Riksdag)* |
+| Riksdagen (Sverige), därefter | *der Riksdag*; sammansättningar *Riksdagsabgeordnete*, *Riksdagsgebäude*; i rubriker *Riksdag* direkt |
+| Tysklands riksdag (Bismarcks tid) | *der Reichstag* (rätt namn, behålls: `sjukforsakringslagen-1883`) |
+| Danmarks riksdag | *Rigsdag* (*des dänischen Rigsdags* första gången) |
+| Polen-Litauens riksdag | *Parlament, der Sejm* |
+| Japans riksdag (Imperial Diet) | *Parlament*, *die Imperial Diet* (inte *Reichstag*) |
+
+Genomfört i 18 händelser (`riksbanken-grundas`, `riksdagen-i-vasteras-1527`, `representationsreformen`, `regeringsformen-1809`, `balastugan`, `bernadotte-vald-i-orebro`, `allman-rostratt-for-man-1911`, `kvinnor-rostar-1921`, `sveriges-forsta-nationalparker`, `folkpensionen-1913`, `attatimmarsdagen-blir-lag-1919`, `umea-universitet-invigs`, `allmanna-tillaggspensionen-antas-1959`, `meankieli-blir-minoritetssprak`, `lublinunionen`, `meijikonstitutionen-1889`, `kvinnor-rostar-1946`, `kvinnlig-rostratt-danmark-1915`); `folkhemstalet-1928` och `forsta-samiska-landsmotet-i-ostersund` hade redan formen.
+
+**Namn mot de.wikipedia (2026-12-07):** *Anuschteginiden* stämmer (de.wikipedia: Anuschteginiden). *Chafadschi* är de.wikipedias namn på begreppssidan för orten (artikeln heter Ḫafāǧī); texten behålls. *Khoshut-Khanat*: de.wikipedia har ingen sida "Khoshut" (404); formen är inte kontrollerad och står kvar.
+**Menschenrechtsverletzungen:** `sanningskommissionen-i-sydafrika-1996`, `svalten-i-etiopien-1983-1985` och `xinjiang-fn-rapport-2022` jämfördes med svenskan: den säger *kränkningar av* eller *brott mot de mänskliga rättigheterna*, så *Menschenrechtsverletzungen* stämmer och står kvar (ingen ändring; Kina-noten i `platser.json` var det som sade "övergrepp").
+
+## 21. Spanska fynd kvar efter #2780 (#3000)
+
+- **Bahusia:** spanska Wikipedia heter landskapet *Bahusia* (artikeln "Bohuslän" omdirigerar dit). Alla spanska texter skriver nu *Bahusia* (sex fält ändrade från *Bohuslän*).
+- **Acontecimiento, inte suceso/evento:** *suceso* betyder i Spanien oftast olycka eller brott; *evento* används för klimathändelser (*evento del 4,2 ka*, *evento climático*) och idrottsevenemang (*evento deportivo*), som står kvar. Övriga ställen där det betyder en händelse på kartan är *acontecimiento* (tio notetexter, en sammanfattning, ett landskortsfält; i bildtexten till `vietnamkriget` *episodio concreto*, eftersom det är en enskild händelse inom ett krig). *Los sucesos de enero* (Vilna), *Sette Giugno* och Adalen-skotten behåller *suceso* där det beskriver våld, och *sucesor/sucesores* är ett annat ord.
+- **Kontrollerat mot es.wikipedia (2026-12-07):** *Ley de Derecho al Voto de 1965* (artikeln heter "Ley de derecho de voto de 1965", ingressen använder *Ley de Derecho al Voto de 1965*) och *Decimoquinta Enmienda a la Constitución de los Estados Unidos* stämmer; *Imperio jorezmita* stämmer (artikeltitel). *Imperio Sur* är **inte kontrollerat** (ingen sida öppnad) och står kvar.
+- **Olivenza och Kosovo (beslut av DasKrokodil 2026-12-07: återge vad källorna säger och vem som säger det):** de spanska texterna återger redan svenskan sak för sak ("España administra el territorio. Portugal no reconoce la soberanía española sobre él. No hemos encontrado una postura explícita del Gobierno sueco."; Kosovos kort säger inget om erkännanden). Ingen ändring behövdes.
+
+## 22. Franska fynd kvar efter #2780 (#3001)
+
+- **Kyiv (beslut av DasKrokodil 2026-12-07):** staden skrivs *Kyiv* i alla franska texter (händelser, ortnamn, väg). *Rus’ de Kiev* behålls som namn på det historiska riket (så heter det på fr.wikipedia). Notera att fr.wikipedia själv skriver *Kiev* som artikeltitel (flyttskyddad; FN:s franska form är sedan 2022 *Kyïv*); beslutet gäller projektets enhetlighet med svenskan och engelskan.
+- **Autochtones:** versal bara för Kanada. Om USA och Alaska skrivs *autochtones* med liten bokstav (nio ställen i fem händelser).
+- **Procent:** *NN %* med hårt mellanrum (U+00A0); fyra fält rättade (två händelse- och rikesfält från #2957, ett fun fact och ett turssteg om Förintelsen).
+- **Apostrof:** typografisk `’` i gränssnittstexten (`hunt.timeYear`). Raka apostrofer som är kvar står i namn och engelska titlar (*Tak'alik Ab'aj*, *Ma'in*, *Bunker's Hill*).
+- **Kontrollerat mot fr.wikipedia (2026-12-07):** *Lydie*, *État libre islandais* och *Empire khwarezmien* stämmer. *ibn/ben*: *Ibn* skrivs *Ibn* (exempel Ibn Battûta); *Saïd ben Sultan* gick inte att kontrollera (sidan fanns inte på den adressen) och står kvar.
+- **Avarga/Avraga:** inte avgjort här (historikern avgör). Fr.wikipedia har artikeln *Avarga* (texten skriver *Awarga*); *Avraga* finns inte där. Svenskan skriver *Avraga*; engelska, tyska, spanska och franska skriver *Avarga*. Raden är orörd.
+
+## 23. Engelska fynd kvar efter #2780 (#2998)
+
+- **Baekje:** kungariket skrivs *Baekje* (ordlistan, Wikidata Q28428), också i `sumo-vid-hovet-642` (förut *Paekche*, två fält). I det engelska Wikipedia-namnet *Later Paekche* används formen som titel och behålls där den citeras.
+- **Per cent:** alltid *per cent* (britisk stavning) i löpande text, aldrig *percent*; åtta fält i sju händelser rättade. Platshållaren `{percent}%` i `data/ui/en.json` är en variabel och rörs inte.
+- **BC:** aldrig *BCE* (`boplatsen-carbuna-negrub`).
+- **Apostrof:** typografisk `’` i löpande text och possessiv efter plural (*Athens’*, *the empires’*, *the students’*; fem fält rättade). Raka apostrofer står kvar i namn: *mit'a*, *Ba'athist*, *Ra'iatea*, *Ge'ez*, *Matå'pang*, *al-Sa'di*, *Wu Cheng'en*, *d'Alembert*, *M'banza-Kongo*, *D'Entrecasteaux*, *Maz'un*, *Musta'sim*, *Te' K'inich*, *K'ak' Tiliw*, *Jami'*, *Rub' al Khali*, *Yatha'*, *Kievan Rus'*, *'Eua*, *L'Anse aux Meadows*.

@@ -7,7 +7,7 @@
       "kind": "event",
       "event": "eiffeltornet",
       "title": { "sv": "Ett år, en plats", "en": "One year, one place", "fr": "Une année, un lieu", "de": "Ein Jahr, ein Ort", "es": "Un año, un lugar" },
-      "text": { "sv": "Börja med en händelse på globen.", "en": "Start with an event on the globe.", "fr": "Commencez par un événement sur le globe.", "de": "Beginne mit einem Ereignis auf dem Globus.", "es": "Empieza con un acontecimiento en el globo." }
+      "text": { "sv": "Vi hoppar till 1889, året då Eiffeltornet stod klart. Du kan hoppa tillbaka när du vill.", "en": "We jump to 1889, the year the Eiffel Tower was completed. You can jump back whenever you like.", "fr": "Nous sautons à 1889, l’année où la tour Eiffel a été achevée. Vous pouvez revenir en arrière quand vous voulez.", "de": "Wir springen ins Jahr 1889, in dem der Eiffelturm fertiggestellt wurde. Sie können jederzeit zurückspringen.", "es": "Saltamos a 1889, el año en que se terminó la torre Eiffel. Puede volver atrás cuando quiera." }
     },
     {
       "kind": "funfact",
@@ -18,7 +18,7 @@
     {
       "kind": "choices",
       "title": { "sv": "Nu är det din tur", "en": "Now it's your turn", "fr": "À vous de jouer", "de": "Jetzt sind Sie dran", "es": "Ahora le toca a usted" },
-      "text": { "sv": "Du står kvar på 1889. Dra i tidslinjen och leta efter fler saker som händer samtidigt.", "en": "You are still in 1889. Drag the timeline and look for more things that happen at the same time.", "fr": "Vous êtes toujours en 1889. Faites glisser la frise chronologique et cherchez d'autres choses qui se passent en même temps.", "de": "Sie sind immer noch im Jahr 1889. Ziehen Sie an der Zeitleiste und suchen Sie nach weiteren Dingen, die gleichzeitig geschehen.", "es": "Sigue en 1889. Arrastre la línea de tiempo y busque más cosas que ocurren al mismo tiempo." }
+      "text": { "sv": "Du står kvar på 1889. Dra i tidslinjen och leta efter fler saker som händer samtidigt. Under knappen Teman finns urval av händelser som hör ihop.", "en": "You are still in 1889. Drag the timeline and look for more things that happen at the same time. Under the Themes button you will find selections of events that belong together.", "fr": "Vous êtes toujours en 1889. Faites glisser la frise chronologique et cherchez d'autres choses qui se passent en même temps. Sous le bouton Thèmes, vous trouverez des sélections d’événements liés.", "de": "Sie sind immer noch im Jahr 1889. Ziehen Sie an der Zeitleiste und suchen Sie nach weiteren Dingen, die gleichzeitig geschehen. Unter der Schaltfläche Themen finden Sie Auswahlen zusammengehöriger Ereignisse.", "es": "Sigue en 1889. Arrastre la línea de tiempo y busque más cosas que ocurren al mismo tiempo. En el botón Temas encontrará selecciones de acontecimientos relacionados." }
     }
   ],
   "labels": {

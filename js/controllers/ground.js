@@ -7,6 +7,8 @@
 // - Märkningen: så länge en kartbotten ritas står radens label (och skivans rubrik), källorna och licensen som en rad i platsens
 //   ruta (#flat-region-ground). Den syns alltid, med text och inte bara färg (#129, #1095, #1420). Källornas namn kommer ur
 //   källregistret, som laddas första gången en kartbotten visas.
+// - Märket "Relief i dag" (#3021): en kort etikett på själva kartytan (#flat-ground-badge), så att dagens relief inte läses som en karta
+//   från årets tid även när platsens ruta är bortvald eller skymd. Det syns lika länge som märkningen ovan.
 // - Renderingsstatus för webbläsartestet: data-ground (skivans id) och data-ground-held (antalet bilder som kartbottnarna håller i
 //   minnet) på #flat-view.
 import { t, loadSources, sourcesReady } from '../model.js';
@@ -15,7 +17,7 @@ import { ui } from '../i18n.js';
 export function createGround(app) {
   const { $, registry, flatMap, data } = app;
   const list = registry.entries.filter(e => e.ground && e.layer);
-  const root = flatMap.root, line = $('flat-region-ground');
+  const root = flatMap.root, line = $('flat-region-ground'), badge = $('flat-ground-badge');
   if (!list.length || !line) return null;
 
   /** Kartbottnarnas skivor som visas just nu, med sin rad. */
@@ -49,6 +51,7 @@ export function createGround(app) {
       line.append(label, src);
     }
     line.hidden = !now.length;
+    if (badge) { badge.textContent = now.length ? ui('regionView.groundBadge') : ''; badge.hidden = !now.length; }
     if (now.length && !sourcesReady()) loadSources().then(render).catch(err => console.error(err));
     // Rutan blev högre eller lägre: platsen ramas in igen så att rutan inte täcker den, om man inte har flyttat kartan själv
     if (wasHidden !== line.hidden && flatMap.region && !flatMap.regionMoved) flatMap.fitRegion();

@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/missuppfattningar@1",
-  "note": "Vanliga historiska missuppfattningar (#838, beslut 2026-11-07): vad många tror (claim), vad källorna säger (truth) och var missuppfattningen kom ifrån (origin). Faktarutan visar posterna för händelserna i events (#838); poster utan events visas inte än. events pekar på befintliga händelser; saknas händelse anges year. Är källorna oense skrivs det öppet i truth.",
+  "note": "Vanliga historiska missuppfattningar (#838, beslut 2026-11-07): vad många tror (claim), vad källorna säger (truth) och var missuppfattningen kom ifrån (origin). Faktarutan visar posterna för händelserna i events (#838); poster utan events visas inte än. events pekar på befintliga händelser; saknas händelse anges year. Är källorna oense skrivs det öppet i truth. trueClaim (#3540, valfritt): samma uppgift som truth, formulerad som ett sant påstående för Sant eller myt? i quizet; texten säger bara det som truth och källorna säger.",
   "misconceptions": [
     {
       "id": "napoleon-var-kort",
@@ -20,6 +20,13 @@
         "de": "Napoleon war etwa 167–168 cm groß, also nahe am Durchschnitt seiner Zeit; HISTORY schreibt, das sei für einen Franzosen im frühen 19. Jahrhundert etwas überdurchschnittlich gewesen. Die Angabe „5 Fuß 2 Zoll“ gilt im französischen Maß aus der Zeit vor dem metrischen System: Der französische Zoll (pouce) maß 2,7 cm, der englische 2,54 cm, sodass dieselbe Körpergröße im englischen Maß knapp 5 Fuß 6 Zoll beträgt. Die Quellen geben die Größe leicht unterschiedlich an: etwa 168 cm und 1,67 m (Wikipedia), 1,67 m (HISTORY) und etwa 5 Fuß 7 Zoll, also rund 170 cm (National Post).",
         "es": "Napoleón medía unos 167–168 cm, es decir, cerca de la media de su época; HISTORY escribe que era algo superior a la media de un francés de principios del siglo XIX. La cifra «5 pies 2 pulgadas» corresponde a la medida francesa anterior al sistema métrico: la pulgada francesa (pouce) medía 2,7 cm y la inglesa 2,54 cm, de modo que la misma estatura son casi 5 pies 6 pulgadas en medida inglesa. Las fuentes dan la estatura de forma ligeramente distinta: unos 168 cm y 1,67 m (Wikipedia), 1,67 m (HISTORY) y unos 5 pies 7 pulgadas, es decir, unos 170 cm (National Post).",
         "fr": "Napoléon mesurait environ 167–168 cm, soit près de la moyenne de son époque ; HISTORY écrit que c'était un peu au-dessus de la moyenne d'un Français du début du XIXe siècle. Le chiffre « 5 pieds 2 pouces » est exprimé en mesure française d'avant le système métrique : le pouce français mesurait 2,7 cm et le pouce anglais 2,54 cm, si bien que la même taille fait presque 5 pieds 6 pouces en mesure anglaise. Les sources donnent la taille de façon légèrement différente : environ 168 cm et 1,67 m (Wikipédia), 1,67 m (HISTORY) et environ 5 pieds 7 pouces, soit à peu près 170 cm (National Post)."
+      },
+      "trueClaim": {
+        "sv": "Napoleon var ungefär av genomsnittslängd för sin tid.",
+        "en": "Napoleon was about average height for his time.",
+        "de": "Napoleon war für seine Zeit etwa durchschnittlich groß.",
+        "es": "Napoleón tenía una estatura cercana a la media de su época.",
+        "fr": "Napoléon avait une taille proche de la moyenne de son époque."
       },
       "origin": {
         "sv": "Brittiska karikatyrtecknare, framför allt James Gillray, framställde upprepat Napoleon som liten för att håna honom och hans erövringsplaner. Den brittiska pressen kallade honom ”Little Boney”, och en av Gillrays karikatyrer från 1803 visar honom som kort. Begreppet ”Napoleonkomplex”, om kortvuxna män som uppfattas som aggressiva, är uppkallat efter honom. Enligt History är myten till stor del en enda mans verk: Gillrays karikatyr ”Maniac-raving's-or-Little Boney in a strong fit” (1803) gjorde Napoleon liten, och namnet ”Little Boney” fastnade.",
@@ -64,6 +71,13 @@
         "es": "Desde la Luna la muralla no se ve a simple vista. Desde la órbita la imagen no es clara: la muralla es larga pero demasiado estrecha y, como está hecha de materiales locales, se confunde con el entorno. Los astronautas han dado versiones distintas: Gene Cernan y Ed Lu han dicho que se ve, mientras que Yang Liwei, el primer astronauta de China, dijo que no pudo verla. El mito sobre la Luna se considera completamente desmentido. La NASA escribe que la muralla en general no se ve a simple vista desde la órbita baja y no se ve en absoluto desde la Luna, pero que partes de ella se aprecian con claridad en imágenes de radar.",
         "fr": "Depuis la Lune, la muraille n'est pas visible à l'œil nu. Depuis l'orbite, l'image est incertaine : la muraille est longue mais trop étroite et, comme elle est construite en matériaux locaux, elle se fond dans le paysage. Les astronautes ont donné des avis différents : Gene Cernan et Ed Lu ont dit qu'elle est visible, tandis que Yang Liwei, le premier astronaute chinois, a dit qu'il n'avait pas pu la voir. Le mythe concernant la Lune est considéré comme entièrement réfuté. La NASA écrit que la muraille n'est généralement pas visible à l'œil nu depuis l'orbite basse et pas du tout depuis la Lune, mais que certaines sections apparaissent nettement sur des images radar."
       },
+      "trueClaim": {
+        "sv": "Kinesiska muren går inte att se med blotta ögat från månen.",
+        "en": "The Great Wall of China cannot be seen with the naked eye from the Moon.",
+        "de": "Die Chinesische Mauer ist vom Mond aus mit bloßem Auge nicht zu sehen.",
+        "es": "La Gran Muralla china no se puede ver a simple vista desde la Luna.",
+        "fr": "La Grande Muraille de Chine n’est pas visible à l’œil nu depuis la Lune."
+      },
       "origin": {
         "sv": "En av de tidigaste kända hänvisningarna till myten om murens synlighet från månen är ett brev från 1754 av den engelske antikvarien William Stukeley. Myten lever kvar i populärkulturen. Enligt NASA går teorin om att muren syns från månen tillbaka till minst 1938 och upprepades tills astronauter landade på månen.",
         "en": "One of the earliest known references to the myth of the wall's visibility from the Moon is a letter written in 1754 by the English antiquary William Stukeley. The myth lives on in popular culture. According to NASA the theory that the wall could be seen from the Moon dates back to at least 1938 and was repeated until astronauts landed on the lunar surface.",
@@ -104,6 +118,13 @@
         "es": "En los juicios por brujería de Massachusetts (de febrero de 1692 a mayo de 1693) se acusó a más de 200 personas y se condenó a 30. Diecinueve fueron ahorcadas (catorce mujeres y cinco hombres). Otro hombre, Giles Corey, murió bajo tortura por negarse a declarar, y al menos cinco murieron en la cárcel sin juicio. Nadie fue quemado: según la fuente, la idea de que en América se quemaba a las brujas es falsa. HISTORY indica que Giles Corey murió aplastado con piedras pesadas y por eso cuenta veinte ejecutados.",
         "fr": "Lors des procès en sorcellerie du Massachusetts (de février 1692 à mai 1693), plus de 200 personnes furent accusées et 30 condamnées. Dix-neuf furent pendues (quatorze femmes et cinq hommes). Un autre homme, Giles Corey, mourut sous la torture pour avoir refusé de plaider, et au moins cinq moururent en prison sans procès. Personne ne fut brûlé : selon la source, l'idée que l'on brûlait les sorcières en Amérique est fausse. HISTORY indique que Giles Corey a été écrasé à mort sous de lourdes pierres et compte donc vingt exécutés."
       },
+      "trueClaim": {
+        "sv": "Under häxprocesserna i Salem 1692–1693 hängdes nitton personer.",
+        "en": "During the Salem witch trials of 1692–1693, nineteen people were hanged.",
+        "de": "Während der Hexenprozesse von Salem 1692–1693 wurden neunzehn Menschen gehängt.",
+        "es": "Durante los juicios por brujería de Salem, en 1692–1693, se ahorcó a diecinueve personas.",
+        "fr": "Pendant les procès en sorcellerie de Salem, en 1692–1693, dix-neuf personnes ont été pendues."
+      },
       "origin": {
         "sv": "Många litterära och konstnärliga skildringar av häxprocesserna har tagit sig friheter med fakta, bland annat den populära men felaktiga idén att häxor i Amerika brändes. Enligt History är myten om bränning troligen inspirerad av europeiska häxprocesser, där avrättning genom eld var vanlig.",
         "en": "Many literary and artistic interpretations of the witch trials have taken liberties with the facts, including the popular but false idea that witches in America were burned. According to HISTORY, the myth of burnings in Salem is most likely inspired by European witch trials, where execution by fire was common.",
@@ -139,6 +160,13 @@
         "es": "Los hallazgos en los campamentos de trabajadores cercanos a Guiza indican que la pirámide fue construida por miles de trabajadores reclutados («conscript labourers»), no por esclavos. Los grafitis de los trabajadores indican que quienes arrastraban los bloques estaban divididos en grupos de 40 hombres, formados por cuatro subunidades que tenían cada una un «supervisor de diez». HISTORY escribe que los esqueletos excavados en la zona muestran que los trabajadores eran probablemente jornaleros agrícolas egipcios que trabajaban en las pirámides cuando el Nilo inundaba las tierras de cultivo.",
         "fr": "Les découvertes faites dans les camps d'ouvriers près de Gizeh indiquent que la pyramide fut construite par des milliers d'ouvriers réquisitionnés (« conscript labourers »), et non par des esclaves. Les graffitis des ouvriers indiquent que ceux qui halaient les blocs étaient répartis en groupes de 40 hommes, composés de quatre sous-unités ayant chacune un « chef de dix ». HISTORY écrit que les squelettes exhumés dans la zone montrent que les ouvriers étaient probablement des ouvriers agricoles égyptiens qui travaillaient aux pyramides pendant la crue du Nil."
       },
+      "trueClaim": {
+        "sv": "Fynd tyder på att Cheopspyramiden byggdes av utskrivna arbetare, inte av slavar.",
+        "en": "Finds suggest that the Great Pyramid of Khufu was built by conscripted labourers, not by slaves.",
+        "de": "Funde deuten darauf hin, dass die Cheops-Pyramide von dienstverpflichteten Arbeitern erbaut wurde, nicht von Sklaven.",
+        "es": "Los hallazgos indican que la Gran Pirámide de Keops fue construida por trabajadores reclutados, no por esclavos.",
+        "fr": "Les découvertes suggèrent que la pyramide de Khéops a été construite par des ouvriers réquisitionnés, et non par des esclaves."
+      },
       "origin": {
         "sv": "Antikens greker trodde att slavar användes. Den grekiske historikern Diodorus Siculus, som besökte Egypten mellan 60 och 56 f.Kr., förstärkte kopplingen mellan pyramidbyggande och slaveri.",
         "en": "The ancient Greeks believed that slave labour was used. The Greek historian Diodorus Siculus, who visited Egypt between 60 and 56 BC, strengthened the connection between pyramid building and slavery.",
@@ -173,6 +201,13 @@
         "de": "Es gibt keinen Beleg dafür, dass Wikinger Hörnerhelme trugen. Kein erhaltener Helm hat Hörner, und keine Darstellung von Kriegerhelmen zeigt Hörner. Die Ausnahme sind zwei oder drei Darstellungen von (rituellen) Helmen mit Fortsätzen, die stilisierte Raben, Schlangen oder Hörner sein können. Historiker glauben daher, dass Wikingerkrieger keine Hörnerhelme trugen; ob solche Helme für rituelle Zwecke verwendet wurden, ist unbewiesen.",
         "es": "No hay pruebas de que los vikingos llevaran cascos con cuernos. Ningún casco conservado tiene cuernos y ninguna representación de los cascos de los guerreros los muestra. La excepción son dos o tres representaciones de cascos (rituales) con protuberancias que pueden ser cuervos, serpientes o cuernos estilizados. Por eso los historiadores creen que los guerreros vikingos no llevaban cascos con cuernos; si se usaron con fines rituales no está demostrado.",
         "fr": "Rien ne prouve que les Vikings portaient des casques à cornes. Aucun casque conservé n'a de cornes, et aucune représentation des casques de guerriers n'en montre. L'exception tient à deux ou trois représentations de casques (rituels) munis de protubérances qui peuvent être des corbeaux, des serpents ou des cornes stylisés. Les historiens pensent donc que les guerriers vikings ne portaient pas de casques à cornes ; leur usage à des fins rituelles n'est pas démontré."
+      },
+      "trueClaim": {
+        "sv": "Ingen bevarad vikingatida hjälm har horn.",
+        "en": "No surviving Viking helmet has horns.",
+        "de": "Kein erhaltener Wikingerhelm hat Hörner.",
+        "es": "Ningún casco vikingo conservado tiene cuernos.",
+        "fr": "Aucun casque viking conservé n’a de cornes."
       },
       "origin": {
         "sv": "Hornen dök första gången upp som kostymdetalj på 1800-talet. Enligt Wikipedia spreds missuppfattningen delvis av 1800-talets entusiaster i Götiska förbundet, som grundades i Stockholm 1811. Enligt History tog skandinaviska konstnärer som svensken Gustav Malmström med hornen i sina bilder av vikingarna, och när Wagner satte upp Nibelungens ring på 1870-talet skapade kostymören Carl Emil Doepler hornhjälmar åt vikingarollerna, så att stereotypen blev bestående. History tillägger att de kan ha inspirerats av fynd på 1800-talet av forntida hornhjälmar som visade sig vara äldre än vikingatiden.",
@@ -232,6 +267,13 @@
         "es": "Bingham visitó el lugar en 1911, pero lo guió hasta allí un lugareño, Melchor Arteaga, y las ruinas estaban en parte en uso: los campesinos utilizaban las terrazas despejadas como huertos. Agustín Lizárraga había escrito su nombre y la fecha 1902 en un templo, y el propio Bingham anotó al principio que Lizárraga era el descubridor. Los mapas mencionan el lugar ya en 1874, y el ingeniero alemán Augusto Berns pudo haberlo redescubierto y explotado a finales del siglo XIX.",
         "fr": "Bingham visita le site en 1911, mais il y fut conduit par un villageois, Melchor Arteaga, et les ruines étaient en partie utilisées : des paysans se servaient des terrasses dégagées comme potagers. Agustín Lizárraga avait écrit son nom et la date de 1902 sur un temple, et Bingham nota lui-même d'abord que Lizárraga en était le découvreur. Des cartes mentionnent le site dès 1874, et l'ingénieur allemand Augusto Berns l'a peut-être redécouvert et exploité à la fin du XIXe siècle."
       },
+      "trueClaim": {
+        "sv": "När Hiram Bingham besökte Machu Picchu 1911 var ruinerna delvis i bruk: bönder odlade grönsaker på terrasserna.",
+        "en": "When Hiram Bingham visited Machu Picchu in 1911, the ruins were partly in use: farmers grew vegetables on the terraces.",
+        "de": "Als Hiram Bingham Machu Picchu 1911 besuchte, wurden die Ruinen teilweise genutzt: Bauern bauten auf den Terrassen Gemüse an.",
+        "es": "Cuando Hiram Bingham visitó Machu Picchu en 1911, las ruinas estaban en parte en uso: los campesinos cultivaban verduras en las terrazas.",
+        "fr": "Quand Hiram Bingham a visité le Machu Picchu en 1911, les ruines étaient en partie utilisées : des paysans cultivaient des légumes sur les terrasses."
+      },
       "origin": {
         "sv": "Platsen kallas ofta ”inkarikets förlorade stad”. Bingham erkände först Lizárraga som upptäckare i sina tidiga skrifter, men tonade gradvis ner hans roll, och i sin sista version av berättelsen, Lost City of the Incas (1952), hävdade han att han själv hade hittat platsen.",
         "en": "The site is often called the “Lost City of the Incas”. Bingham at first acknowledged Lizárraga as the discoverer in his early writings, but he gradually downplayed Lizárraga's role, and in his final version of the story, Lost City of the Incas (1952), he claimed to have found the site himself.",
@@ -268,6 +310,13 @@
         "es": "El quechua ya era una lengua franca en varias zonas antes de la expansión inca, ya era diverso antes del ascenso de los incas y no era la lengua original de los propios incas. Se cree que la lengua propia de los incas estaba estrechamente emparentada con el puquina o era un dialecto de este. Aun así, los incas dejaron un legado lingüístico: introdujeron el quechua en muchas zonas donde todavía se habla ampliamente, entre ellas Ecuador, el sur de Bolivia y el sur de Colombia.",
         "fr": "Le quechua était déjà une lingua franca dans plusieurs régions avant l'expansion inca, était déjà diversifié avant l'essor des Incas et n'était pas la langue d'origine des Incas eux-mêmes. On pense que la langue propre des Incas était étroitement apparentée au puquina ou en était un dialecte. Les Incas ont pourtant laissé un héritage linguistique : ils ont introduit le quechua dans de nombreuses régions où il est encore largement parlé, notamment l'Équateur, le sud de la Bolivie et le sud de la Colombie."
       },
+      "trueClaim": {
+        "sv": "Quechua var ett gemensamt språk i flera områden redan före inkarnas expansion.",
+        "en": "Quechua was a common language in several areas even before the Inca expansion.",
+        "de": "Quechua war schon vor der Expansion der Inka in mehreren Gebieten eine gemeinsame Verkehrssprache.",
+        "es": "El quechua ya era una lengua común en varias zonas antes de la expansión inca.",
+        "fr": "Le quechua était déjà une langue commune dans plusieurs régions avant l’expansion inca."
+      },
       "origin": {
         "sv": "Quechua kallas ofta ”inkaspråket”, och källan beskriver detta som en vanlig missuppfattning om quechuas historia. Källan anger inte var benämningen kommer ifrån.",
         "en": "Quechua is frequently called the “Inca language”, and the source describes this as one of several common misconceptions about the history of Quechua. The source does not say where the label comes from.",
@@ -301,6 +350,13 @@
         "de": "Moai sind Ganzkörperstatuen mit kräftigem Rumpf und im Flachrelief gearbeiteten Armen. Der Kopf ist übergroß und macht drei Achtel der Größe der ganzen Statue aus, und bis auf einen knienden Moai haben die Statuen keine deutlich sichtbaren Beine.",
         "es": "Los moái son estatuas de cuerpo entero, con torsos robustos y brazos tallados en bajorrelieve. La cabeza es desproporcionadamente grande y supone tres octavos del tamaño de toda la estatua, y, salvo un moái arrodillado, las estatuas no tienen piernas claramente visibles.",
         "fr": "Les moaï sont des statues en pied, au torse massif et aux bras sculptés en bas-relief. La tête est démesurée et représente les trois huitièmes de la taille de la statue entière, et, à l'exception d'un moaï agenouillé, les statues n'ont pas de jambes clairement visibles."
+      },
+      "trueClaim": {
+        "sv": "Påskölns moai-statyer är helkroppsstatyer, inte bara huvuden.",
+        "en": "The moai statues of Easter Island are full-body statues, not just heads.",
+        "de": "Die Moai der Osterinsel sind Ganzkörperstatuen, nicht nur Köpfe.",
+        "es": "Las estatuas moái de la isla de Pascua son estatuas de cuerpo entero, no solo cabezas.",
+        "fr": "Les statues moaï de l’île de Pâques sont des statues en pied, pas seulement des têtes."
       },
       "origin": {
         "sv": "I populärlitteratur kallas de ofta ”Easter Island heads”, dels för att huvudena är oproportionerligt stora, dels för att många bilder av de resta statyerna visar dem på sluttningarna vid Rano Raraku, där många är nedgrävda till axlarna.",
@@ -338,6 +394,13 @@
         "es": "Truganini, una mujer del pueblo nuenonne, fue descrita durante mucho tiempo, pero erróneamente, como la última aborigen de Tasmania. Una comunidad considerable de aborígenes tasmanos siguió naciendo en la isla Cape Barren y en otras islas del grupo Furneaux. Se los llamaba los Islanders y descendían de hijos de mujeres aborígenes y balleneros blancos. La narrativa de que Truganini fue la última aborigen tasmana ha sido rechazada por los estudiosos y por la comunidad aborigen tasmana actual.",
         "fr": "Truganini, une femme du peuple nuenonne, a longtemps été décrite, à tort, comme la dernière Aborigène de Tasmanie. Une communauté importante d'Aborigènes tasmaniens a continué à naître sur Cape Barren Island et sur d'autres îles du groupe Furneaux. On les appelait les Islanders ; ils descendaient d'enfants de femmes aborigènes et de chasseurs de phoques blancs. Le récit selon lequel Truganini était la dernière Aborigène tasmanienne a été rejeté par les chercheurs et par la communauté aborigène tasmanienne actuelle."
       },
+      "trueClaim": {
+        "sv": "Efter Truganinis död 1876 fanns tasmanska aboriginer kvar, bland annat på Cape Barren Island.",
+        "en": "After Truganini died in 1876, Tasmanian Aboriginal people were still there, among other places on Cape Barren Island.",
+        "de": "Nach Truganinis Tod 1876 gab es weiterhin tasmanische Aborigines, unter anderem auf Cape Barren Island.",
+        "es": "Tras la muerte de Truganini en 1876 seguía habiendo aborígenes tasmanos, entre otros lugares en Cape Barren Island.",
+        "fr": "Après la mort de Truganini en 1876, il restait des Aborigènes tasmaniens, notamment sur Cape Barren Island."
+      },
       "origin": {
         "sv": "När Truganini dog förklarade Tasmaniens regering öns aboriginska befolkning utdöd. Berättelsen att hon var den sista hade redan före hennes död förstärkts av den mycket lästa boken The Last of the Tasmanians (1870). Folkmordsforskaren Tom Lawson menar att utrotningsberättelsen stärkte bilden av det brittiska imperiets makt. Islanders identitet avfärdades länge på grund av blandad härkomst, och historikern Lyndall Ryans bok The Aboriginal Tasmanians (1981) var bland de första historieböcker som ifrågasatte myten.",
         "en": "When Truganini died, the Tasmanian government declared the island's Aboriginal population extinct. The narrative that she was the last had been reinforced before her death by the widely read 1870 book The Last of the Tasmanians. The genocide scholar Tom Lawson argues that the extinction narrative reinforced the supposed power of the British Empire. The Islanders' claims of Aboriginal identity were widely dismissed because of their mixed descent, and the historian Lyndall Ryan's 1981 book The Aboriginal Tasmanians was among the first works of history to challenge the myth.",
@@ -372,6 +435,13 @@
         "es": "Nunca hubo entre los eruditos un período de «oscuridad de la Tierra plana». El conocimiento griego de la esfericidad nunca se desvaneció y, según Stephen Jay Gould, todos los grandes eruditos medievales aceptaban la redondez de la Tierra como un hecho establecido. Los historiadores David Lindberg y Ronald Numbers señalan que apenas hubo un erudito cristiano de la Edad Media que no reconociera la esfericidad de la Tierra y que incluso no conociera su circunferencia aproximada. En la década de 1490 la cuestión no era la forma de la Tierra, sino su tamaño y la posición de la costa oriental de Asia.",
         "fr": "Il n'y a jamais eu de période d'« obscurité de la Terre plate » chez les savants. La connaissance grecque de la sphéricité n'a jamais disparu et, selon Stephen Jay Gould, tous les grands savants médiévaux acceptaient la rotondité de la Terre comme un fait établi. Les historiens David Lindberg et Ronald Numbers soulignent qu'il y avait à peine un savant chrétien du Moyen Âge qui ne reconnaissait pas la sphéricité de la Terre et n'en connaissait même pas la circonférence approximative. Dans les années 1490, la question n'était pas la forme de la Terre, mais sa taille et la position de la côte orientale de l'Asie."
       },
+      "trueClaim": {
+        "sv": "De stora medeltida lärda accepterade att jorden är rund.",
+        "en": "The great medieval scholars accepted that the Earth is round.",
+        "de": "Die großen mittelalterlichen Gelehrten akzeptierten, dass die Erde rund ist.",
+        "es": "Los grandes eruditos medievales aceptaban que la Tierra es redonda.",
+        "fr": "Les grands savants du Moyen Âge admettaient que la Terre est ronde."
+      },
       "origin": {
         "sv": "Historikern Jeffrey Burton Russell skriver myten framför allt på John William Drapers, Andrew Dickson Whites och Washington Irvings historieverk, och menar att den blomstrade mest mellan 1870 och 1920 i spåren av striderna om evolutionen. Irvings starkt romantiserade Columbus-biografi från 1828 misstogs av många för ett vetenskapligt verk och innehöll en i hög grad påhittad skildring av hur en kommission invände mot Columbus med hänvisning till Bibeln.",
         "en": "The historian Jeffrey Burton Russell ascribes the popularisation of the myth to histories by John William Draper, Andrew Dickson White and Washington Irving, and says it flourished most between 1870 and 1920 amid the struggles over evolution. Irving's highly romanticized 1828 biography of Columbus was mistaken by many for a scholarly work and gave a largely fictional account of a commission raising scriptural objections to Columbus.",
@@ -404,6 +474,13 @@
         "de": "Es gibt keinen Beleg dafür, dass sie es je gesagt hat, und der Satz gilt heute allgemein als journalistisches Klischee. Der Überlieferung nach sprach ihn „eine große Prinzessin“ aus, als man ihr sagte, die Bauern hätten kein Brot, und im Französischen ist von Brioche die Rede, einem mit Butter und Eiern angereicherten Brot, das als Luxus galt.",
         "es": "No hay pruebas de que ella llegara a decirlo, y hoy la frase se considera en general un cliché periodístico. Según la tradición la pronunció «una gran princesa» al saber que los campesinos no tenían pan, y en francés se menciona la brioche, un pan enriquecido con mantequilla y huevos que se consideraba un lujo.",
         "fr": "Rien ne prouve qu'elle l'ait jamais dite, et la phrase est aujourd'hui généralement considérée comme un cliché journalistique. Selon la tradition, elle fut prononcée par « une grande princesse » à qui l'on disait que les paysans n'avaient plus de pain, et en français il y est question de brioche, un pain enrichi de beurre et d'œufs, considéré comme un produit de luxe."
+      },
+      "trueClaim": {
+        "sv": "Det finns inga belägg för att Marie Antoinette sa ”Låt dem äta kakor”.",
+        "en": "There is no evidence that Marie Antoinette said “Let them eat cake”.",
+        "de": "Es gibt keine Belege dafür, dass Marie Antoinette „Sollen sie doch Kuchen essen“ gesagt hat.",
+        "es": "No hay pruebas de que María Antonieta dijera «Que coman pasteles».",
+        "fr": "Rien ne prouve que Marie-Antoinette ait dit « Qu’ils mangent de la brioche »."
       },
       "origin": {
         "sv": "Frasen går att spåra till Jean-Jacques Rousseaus Bekännelser, när Marie Antoinette var nio eller tio år gammal och aldrig hade varit i Frankrike. Källorna skiljer sig om året: Wikipedia anger 1765 och History 1766. Enligt History berättades en liknande historia först om Marie-Thérèse, den spanska prinsessan som gifte sig med Ludvig XIV 1660 och som sägs ha föreslagit att folket skulle äta ”la croûte de pâté” (pastejskorpan), och under 1700-talet skyllde man frasen på flera andra kungligheter, bland dem två av Ludvig XVI:s fastrar. Den tillskrevs Marie Antoinette först decennier efter hennes död.",
@@ -445,6 +522,13 @@
         "es": "La nariz no fue destruida por el fuego de cañón de las tropas de Napoleón durante su campaña de Egipto de 1798. La Esfinge está documentada como dañada desde al menos el siglo X, y los exámenes del rostro muestran marcas de varas o cinceles clavados en el puente de la nariz y debajo de la fosa nasal, lo que apunta a un acto deliberado. Las fuentes mencionan también a autores árabes que culpaban del daño a ataques iconoclastas y a otros que culpaban a los mamelucos en el siglo XIV. HISTORY escribe que dibujos del siglo XVIII indican que la nariz faltaba mucho antes de 1798 y que lo más probable es que un sufí la destruyera a propósito en el siglo XV.",
         "fr": "Le nez n'a pas été détruit par les tirs de canon des troupes de Napoléon pendant sa campagne d'Égypte de 1798. Le Sphinx est documenté comme endommagé depuis au moins le Xe siècle, et l'examen du visage montre des marques de barres ou de ciseaux enfoncés à la racine du nez et sous la narine, ce qui indique un acte délibéré. Les sources mentionnent aussi des auteurs arabes qui attribuaient les dégâts à des attaques iconoclastes et d'autres qui en rendaient responsables les Mamelouks au XIVe siècle. HISTORY écrit que des dessins du XVIIIe siècle indiquent que le nez avait disparu bien avant 1798 et qu'il a plus probablement été détruit volontairement par un soufi au XVe siècle."
       },
+      "trueClaim": {
+        "sv": "Sfinxen var dokumenterat skadad redan på 900-talet, långt före Napoleons tid.",
+        "en": "The Sphinx was documented as damaged as early as the 900s, long before Napoleon’s time.",
+        "de": "Die Sphinx war nachweislich schon im 10. Jahrhundert beschädigt, lange vor Napoleons Zeit.",
+        "es": "La Esfinge ya estaba documentada como dañada en el siglo X, mucho antes de la época de Napoleón.",
+        "fr": "Le Sphinx était déjà documenté comme endommagé au Xe siècle, bien avant l’époque de Napoléon."
+      },
       "origin": {
         "sv": "Den mest populära legenden säger att näsan förstördes av kanonkulor som avfyrades av Napoleon Bonapartes armé. Källan kallar detta en populär myt.",
         "en": "The most popular legend of its destruction claims that it was destroyed by cannonballs fired by the army of Napoleon Bonaparte. The source calls this a popular myth.",
@@ -480,6 +564,13 @@
         "es": "La ciudad fue construida por africanos. La fuente nombra a los shona (karanga) como constructores. La construcción comenzó en el siglo XI y continuó durante más de 300 años. Que las ruinas son de origen africano solo se convirtió en consenso entre los estudiosos en la década de 1950.",
         "fr": "La ville a été construite par des Africains. La source désigne les Shona (Karanga) comme bâtisseurs. La construction a commencé au XIe siècle et s'est poursuivie pendant plus de 300 ans. Que les ruines soient d'origine africaine n'est devenu un consensus chez les chercheurs que dans les années 1950."
       },
+      "trueClaim": {
+        "sv": "Stora Zimbabwe byggdes av afrikaner.",
+        "en": "Great Zimbabwe was built by Africans.",
+        "de": "Groß-Simbabwe wurde von Afrikanern erbaut.",
+        "es": "Gran Zimbabue fue construido por africanos.",
+        "fr": "Le Grand Zimbabwe a été construit par des Africains."
+      },
       "origin": {
         "sv": "Under kolonialtiden ansåg rhodesier det otänkbart att inhemska afrikaner hade byggt ruinerna. Att motbevisa teorier som tillskrev bygget judar, araber, fenicier eller vem som helst utom shonafolket präglade forskningen under hela 1900-talet. Enligt källan pressade kolonialregeringen arkeologer att förneka att afrikaner byggt ruinerna, eftersom ett erkännande hade undergrävt regeringens motivering att den hade ett ”civilisationsuppdrag”.",
         "en": "During the colonial era, Rhodesians found it inconceivable that indigenous Africans had built the ruins. Refuting theories that ascribed the construction to Jews, Arabs, Phoenicians or anyone but the Shona dominated research throughout the 20th century. According to the source, the colonial government pressured archaeologists to deny that Africans had built the ruins, because acknowledging it would have undermined its “civilising mission” rationale.",
@@ -514,6 +605,13 @@
         "es": "La pasta ya se había inventado en Italia mucho antes de los viajes de Marco Polo a Asia. En su libro describe un alimento parecido a la «lasaña», pero utiliza un término que ya conocía.",
         "fr": "Les pâtes avaient été inventées en Italie bien avant les voyages de Marco Polo en Asie. Dans son livre, il décrit un aliment semblable aux « lasagnes », mais il emploie un terme qu'il connaissait déjà."
       },
+      "trueClaim": {
+        "sv": "Pasta hade uppfunnits i Italien långt före Marco Polos resor till Asien.",
+        "en": "Pasta had been invented in Italy long before Marco Polo’s travels to Asia.",
+        "de": "Nudeln waren in Italien lange vor Marco Polos Reisen nach Asien erfunden worden.",
+        "es": "La pasta se había inventado en Italia mucho antes de los viajes de Marco Polo a Asia.",
+        "fr": "Les pâtes avaient été inventées en Italie bien avant les voyages de Marco Polo en Asie."
+      },
       "origin": {
         "sv": "Legenden härstammar enligt källan från Macaroni Journal, som gavs ut av en livsmedelsbranschorganisation som ville öka användningen av pasta i USA.",
         "en": "According to the source, the legend originates with the Macaroni Journal, published by a food industry association with the goal of promoting the use of pasta in the United States.",
@@ -546,6 +644,13 @@
         "de": "Washingtons Zahnprothesen enthielten kein Holz. Sie bestanden unter anderem aus Messing, Blei, Gold, Tierzähnen, Nilpferd-Elfenbein und Menschenzähnen. Laut erhaltenen Abrechnungen bezahlte Washington versklavte Menschen für Zähne, doch ist unbekannt, ob gerade diese Zähne in seine eigenen Prothesen gelangten. Als er am 30. April 1789 als Präsident vereidigt wurde, hatte er nur noch einen natürlichen Zahn.",
         "es": "Las dentaduras de Washington no contenían madera. Estaban hechas de materiales como latón, plomo, oro, dientes de animales, marfil de hipopótamo y dientes humanos. Según las cuentas conservadas, Washington pagó a personas esclavizadas por sus dientes, pero no se sabe si esos dientes acabaron en sus propias dentaduras. Cuando tomó posesión como presidente el 30 de abril de 1789, solo le quedaba un diente natural.",
         "fr": "Les prothèses dentaires de Washington ne contenaient pas de bois. Elles étaient faites de matériaux comme le laiton, le plomb, l'or, des dents d'animaux, de l'ivoire d'hippopotame et des dents humaines. Selon les comptes conservés, Washington paya des personnes réduites en esclavage pour leurs dents, mais on ignore si ces dents-là finirent dans ses propres prothèses. Lors de son investiture comme président le 30 avril 1789, il ne lui restait qu'une seule dent naturelle."
+      },
+      "trueClaim": {
+        "sv": "Washingtons tandproteser innehöll inget trä.",
+        "en": "Washington’s dentures contained no wood.",
+        "de": "Washingtons Zahnprothesen enthielten kein Holz.",
+        "es": "Las dentaduras de Washington no contenían madera.",
+        "fr": "Les dentiers de Washington ne contenaient pas de bois."
       },
       "origin": {
         "sv": "Missuppfattningen var allmänt accepterad bland 1800-talets historiker och stod som fakta i skolböcker långt in på 1900-talet. Ett möjligt ursprung är att elfenbensproteser snabbt blev missfärgade och kan ha sett ut som trä. Washingtons tandläkare John Greenwood skrev 1798 att en protes var ”mycket svart” och rådde till grundligare rengöring.",
@@ -583,6 +688,13 @@
         "es": "La afirmación de un mausoleo negro carece de respaldo. Las ruinas de mármol ennegrecido al otro lado del Yamuna, en Mehtab Bagh, que parecían apoyarla, resultaron en las excavaciones de la década de 1990 ser piedras blancas descoloridas que se habían vuelto negras. Los arqueólogos que en 2006 reconstruyeron parte del estanque de Mehtab Bagh pudieron ver claramente un reflejo oscuro del mausoleo blanco, lo que la fuente considera una teoría más creíble sobre el origen del mausoleo negro y que encaja con la obsesión de Shah Jahan por la simetría.",
         "fr": "L'affirmation d'un mausolée noir n'est pas étayée. Les ruines de marbre noirci situées de l'autre côté de la Yamuna, à Mehtab Bagh, qui semblaient la soutenir, se sont révélées lors de fouilles dans les années 1990 être des pierres blanches décolorées devenues noires. Les archéologues qui ont reconstitué en 2006 une partie du bassin de Mehtab Bagh ont pu y voir nettement un reflet sombre du mausolée blanc, ce que la source considère comme une théorie plus crédible sur l'origine du mausolée noir et qui s'accorde avec l'obsession de Shah Jahan pour la symétrie."
       },
+      "trueClaim": {
+        "sv": "Ruinerna av svärtad marmor i Mehtab Bagh visade sig vid utgrävningar vara vita stenar som hade blivit svarta.",
+        "en": "The ruins of blackened marble at Mehtab Bagh turned out in excavations to be white stones that had turned black.",
+        "de": "Die Ruinen aus geschwärztem Marmor in Mehtab Bagh erwiesen sich bei Ausgrabungen als weiße Steine, die schwarz geworden waren.",
+        "es": "Las ruinas de mármol ennegrecido de Mehtab Bagh resultaron, en las excavaciones, ser piedras blancas que se habían vuelto negras.",
+        "fr": "Les ruines de marbre noirci de Mehtab Bagh se sont révélées, lors des fouilles, être des pierres blanches devenues noires."
+      },
       "origin": {
         "sv": "Idén går tillbaka på fantasifulla skrifter av den europeiske resenären och juvelhandlaren Jean-Baptiste Tavernier, som besökte Agra 1665. Det antyddes att Shah Jahans son Aurangzeb avsatte honom innan det svarta mausoleet hann byggas. Källan kallar det en långvarig myt.",
         "en": "The idea originates from fanciful writings of Jean-Baptiste Tavernier, a European traveller and gem merchant who visited Agra in 1665. It was suggested that Shah Jahan's son Aurangzeb overthrew him before it could be built. The source calls it a longstanding myth.",
@@ -614,6 +726,13 @@
         "de": "Die Quelle nennt El Dorado eine mythische Stadt aus Gold. Die Legende entstand in spanischen Berichten des 16. Jahrhunderts über einen Herrscher namens El Dorado („der Vergoldete“), der sich mit Goldstaub bedeckt und ihn dann in einem heiligen See abgewaschen haben soll. Mit der Zeit bezeichnete der Name auch eine verlorene Stadt oder ein Reich von unermesslichem Reichtum. Expeditionen verlegten den vermuteten Ort vom Hochland Kolumbiens an den Amazonas und nach Guayana, und ein vermuteter Binnensee, der Lake Parime, der im 17. Jahrhundert auf Karten verzeichnet war, wurde später von Entdeckern und Geographen verworfen. Der Glaube an El Dorado als realen Ort nahm ab.",
         "es": "La fuente califica a El Dorado de ciudad mítica de oro. La leyenda se originó en relatos españoles del siglo XVI sobre un gobernante, El Dorado («el Dorado»), que se cubría de polvo de oro y luego se lo lavaba en un lago sagrado. Con el tiempo, el nombre pasó a designar también una ciudad o un reino perdido de inmensa riqueza. Las expediciones desplazaron el lugar supuesto desde las tierras altas de Colombia hacia el Amazonas y las Guayanas, y un supuesto lago interior, el Lake Parime, que aparecía en los mapas en el siglo XVII, fue rechazado más tarde por exploradores y geógrafos. La creencia en El Dorado como lugar real fue disminuyendo.",
         "fr": "La source qualifie l'Eldorado de cité d'or mythique. La légende est née dans des récits espagnols du XVIe siècle sur un souverain, El Dorado (« le Doré »), qui se couvrait de poudre d'or avant de s'en laver dans un lac sacré. Avec le temps, le nom a aussi désigné une cité ou un royaume perdu d'une richesse immense. Les expéditions ont déplacé l'emplacement supposé des hauts plateaux de Colombie vers l'Amazonie et les Guyanes, et un lac intérieur supposé, le Lake Parime, qui figurait sur les cartes au XVIIe siècle, a été rejeté plus tard par des explorateurs et des géographes. La croyance en l'Eldorado comme lieu réel a décliné."
+      },
+      "trueClaim": {
+        "sv": "El Dorado var ursprungligen en härskare som sades täcka sig med guldstoft, inte en stad.",
+        "en": "El Dorado was originally a ruler said to cover himself in gold dust, not a city.",
+        "de": "El Dorado war ursprünglich ein Herrscher, der sich der Erzählung nach mit Goldstaub bedeckte, keine Stadt.",
+        "es": "El Dorado era originalmente un gobernante que se decía que se cubría de polvo de oro, no una ciudad.",
+        "fr": "El Dorado était à l’origine un souverain qui se couvrait, disait-on, de poudre d’or, et non une ville."
       },
       "origin": {
         "sv": "Legenden förknippas med muiscafolket i dagens Colombia. Senare berättelser kopplade den till installationsceremonin för en ny zipa, med offergåvor av guld vid sjön Guatavita. Muisca var skickliga guldsmeder, och spanska expeditioner under Gonzalo Jiménez de Quesada nådde och erövrade deras område 1537. Senare gjordes försök att tömma Lake Guatavita på skatter, och Muiscaflotten finns i dag på Museo del Oro i Bogotá.",

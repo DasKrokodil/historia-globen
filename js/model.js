@@ -6,6 +6,7 @@
 import { LANG, ui, hasUi } from './i18n.js';
 import { HUMAN_SCALE, HISTORY_FIRST } from './time-scale.js';
 import { linkIncludeEvents } from './place-geo.js';
+import { splitGlobal } from './global-events.js';
 export { LANG, ui };
 const FALLBACK = ['en', 'sv'];
 
@@ -55,7 +56,7 @@ export const REVIEW = {
   'source-checked': { label: ui('review.source-checked'), cls: 'checked' },
   'two-sources':    { label: ui('review.two-sources'),    cls: 'two' },
 };
-// Statusraden säger vad statusen gäller (#196): "Fun facten: källkontrollerad".
+// Statusraden säger vad statusen gäller (#196): "Händelsen: källkontrollerad". På Visste du?-kortet står bara "Källkontrollerad" (#3499, js/ui/funfact.js).
 // subject = Fun facten, Kriget, Riket, Händelsen, Religionen … (den svenska formen är nyckeln; texten på valt
 // språk står i review.subject.<subject>). Förklaringen visas som tooltip (review.subjectHelp.<subject>).
 const SUBJECTS_WITH_HELP = ['Fun facten', 'Kriget', 'Riket', 'Religionen', 'Landet', 'Händelsen'];
@@ -79,6 +80,8 @@ export const OVERVIEW_TAG = 'oversikt';
 export const eventTags = e => [...(Array.isArray(e?.tags) ? e.tags : []), ...(e?.significance === 1 ? [OVERVIEW_TAG] : [])];
 
 export const isVisibleReview = r => settings.showDrafts || r === 'source-checked' || r === 'two-sources';
+/** Personer (#161, #2644, beslut 2026-12-01 punkt 8 och 10): kind "person" syns bara i temat Personer (och när de väljs eller söks fram), inte bland vanliga händelser. */
+export const isPerson = e => e?.kind === 'person';
 
 // ---------- Världsdelar ----------
 // Grov indelning efter koordinater, för att gruppera listan "Samtidigt i världen" (#120).
@@ -159,6 +162,8 @@ export function region(lat, lon) {
   if (lon >= 52 && lon < 64 && lat > -22 && lat < -3) return 'Afrika'; // Maskarenerna och Seychellerna (#1334)
   if (lat >= 36.6 && lat <= 40.45 && lon < 28.9 && lon > aegeanCoastLon(lat)) return 'Asien'; // västra Anatolien (#1334)
   if (northAnatolia(lat, lon)) return 'Asien'; // Svartahavskusten (#2017)
+  // Cypern (beslut DasKrokodil 2026-12-07, #1832): hela ön, även norr om 35° N, räknas som Europa (Natural Earth 1:10m: 34,55–35,71° N, 32,26–34,60° Ö).
+  if (lat >= 34.5 && lat <= 35.75 && lon >= 32.2 && lon <= 34.7) return 'Europa';
   if (lat >= 35 && (lon < 28.9 || (lat >= 41 && lon < 60 && northOfCaucasus(lat, lon)))) return 'Europa';
   return 'Asien';
 }
@@ -168,7 +173,8 @@ export function region(lat, lon) {
 // variant om året och platsen matchar, annars grundstilen för året. Ramen följer
 // grundstilen, utom när den regionala stilen har en egen ram (kina-brons, #1397; etiopien, #2039); exceptIds undantar enstaka händelser från en regional stil, och en variant kan väljas efter kategori (till exempel portolankarta för resor).
 export function styleFor(e, doc) {
-  const year = e.start, lat = e._lat ?? e.location.coordinates[1], lon = e._lon ?? e.location.coordinates[0];
+  // En global händelse (#3386) har ingen punkt: lat och lon blir NaN, så ingen regional stil träffar och grundstilen för året gäller
+  const year = e.start, lat = e._lat ?? e.location?.coordinates?.[1] ?? NaN, lon = e._lon ?? e.location?.coordinates?.[0] ?? NaN;
   const inTime = s => year >= s.from && year <= s.to;
   const inRegion = id => (doc.regions[id]?.bbox ?? []).some(([w, so, ea, n]) => lon >= w && lon <= ea && lat >= so && lat <= n);
   const base = doc.styles.find(s => !s.regions.length && inTime(s)) ?? doc.styles.at(0);
@@ -642,8 +648,11 @@ export async function loadAll() {
     for (const g of e._empires) g._wars.push(e);
   }
   for (const g of empires.groups) g._wars.sort((a, b) => a.start - b.start || a.end - b.end);
+  // Hela jorden (#3386): globala händelser har ingen plats och hålls utanför events, som allt som ritar en punkt läser.
+  // De finns i byId (faktarutan, sökningen, teman) och i globalEvents, som rutan Hela jorden visar (js/ui/global-box.js).
+  const { local, global } = splitGlobal(events.events);
   DATA = {
-    events: events.events, byId, funfacts: funfacts.funfacts, land,
+    events: local, globalEvents: global, byId, funfacts: funfacts.funfacts, land,
     // Källregistret laddas vid första klick (loadSources); sources och srcById fylls i då, i samma objekt och lista
     sources: [], srcById: {},
     // Händelsernas långa fält (sammanfattning, källor, bild, berättelse) ligger per period (loadEventDetails)
@@ -788,7 +797,7 @@ function loadPeriod(p) {
       for (const [id, fields] of Object.entries(doc.events)) if (DATA.byId[id]) mergeTexts(DATA.byId[id], fields);
       mergeLanguages(langs, 'events', id => DATA.byId[id]);
       // Alla händelser i perioden räknas som klara, också en som saknas i filen, så att ingen väntar i en evig loop
-      for (const e of DATA.events) if (periodOf(e) === p) e._full = true;
+      for (const e of [...DATA.events, ...DATA.globalEvents]) if (periodOf(e) === p) e._full = true;
     }).catch(err => { periodFiles.delete(p.id); throw err; }));
   }
   return periodFiles.get(p.id);

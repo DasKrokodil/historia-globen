@@ -1,0 +1,17 @@
+{
+  "schema": "historia-globen/affisch-a@1",
+  "note": "Godkända blad för affisch A, 'Vad hände samtidigt?' (#2582). Ett blad per år: händelserna i den ordning de numreras och de källor som öppnades när urvalet gjordes. Alla händelser och källor finns i data/handelser/ och data/sources.json; här står bara urvalet. År utan blad väljs av regeln i js/poster-a.js.",
+  "sheets": {
+    "1000": {
+      "approved": "DasKrokodil 2026-11-30, kommentaren i #2586",
+      "events": [
+        { "id": "island-blir-kristet", "sources": ["wp-christianization-iceland"] },
+        { "id": "djenne-djenno", "sources": ["wp-djenne-djenno"] },
+        { "id": "sagan-om-genji", "sources": ["wp-tale-of-genji", "wp-kyoto"] },
+        { "id": "polynesier-nar-hawaii", "sources": ["wp-history-of-hawaii"] },
+        { "id": "chaco-canyon", "sources": ["wp-chaco"] },
+        { "id": "nalanda", "sources": ["wp-nalanda-mahavihara"] }
+      ]
+    }
+  }
+}

@@ -82,6 +82,52 @@ export function traceRing(ctx, ring, X, Y, skipSeams = false) {
   }
 }
 
+/** Delar av ett område under så här många km² ritas som punkt, inte som yta (beslutet 2026-11-13, punkt 8; #2994). */
+export const SMALL_PART_KM2 = 1000;
+const KM_PER_DEG = 111.32;
+
+/** Ungefärlig yta i km² för en polygon (yttre ring minus hål): plan yta i grader gånger cos(latitud) vid mitten. Räcker för en tröskel. */
+export function partAreaKm2(rings) {
+  const shoelace = ring => ring.reduce((sum, [x, y], i) => { const [x2, y2] = ring[(i + 1) % ring.length]; return sum + (x * y2 - x2 * y); }, 0) / 2;
+  const ys = rings[0].map(p => p[1]);
+  const cos = Math.cos(((Math.min(...ys) + Math.max(...ys)) / 2) * Math.PI / 180);
+  const area = Math.abs(shoelace(rings[0])) - rings.slice(1).reduce((a, r) => a + Math.abs(shoelace(r)), 0);
+  return Math.max(0, area) * KM_PER_DEG * KM_PER_DEG * cos;
+}
+
+const splitCache = new WeakMap();
+/**
+ * Delar ett områdes geometri i stora delar (yta) och små (under SMALL_PART_KM2, punkter): { rest, dots }. rest är en
+ * MultiPolygon med de stora delarna (null om alla är små) och dots mittpunkterna [lon, lat] för de små. Sparas per geometri.
+ * Områden som visar många enskilda delar (Grekiska stadsstater) blir då punkter för städerna och yta för det som är stort.
+ */
+export function splitSmallParts(geometry) {
+  let out = splitCache.get(geometry);
+  if (!out) {
+    const large = [], dots = [];
+    for (const rings of polygons(geometry)) {
+      if (partAreaKm2(rings) >= SMALL_PART_KM2) { large.push(rings); continue; }
+      const xs = rings[0].map(p => p[0]), ys = rings[0].map(p => p[1]);
+      dots.push([(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]);
+    }
+    out = { rest: large.length ? { type: 'MultiPolygon', coordinates: large } : null, dots };
+    splitCache.set(geometry, out);
+  }
+  return out;
+}
+
+/** Ritar en liten del av ett område som punkt (en fylld ring i områdets färg med mörk kant, rund så att den inte förväxlas med
+ *  rombens form för stater utan gräns). r och lw i grundmått (kl är redan inräknad av anroparen). */
+export function drawAreaDot(ctx, cx, cy, r, color, lw) {
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = color; ctx.fill();
+  ctx.lineWidth = 1.4 * lw; ctx.strokeStyle = 'rgba(16,22,30,0.9)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, r + 1.4 * lw, 0, Math.PI * 2);
+  ctx.lineWidth = 1 * lw; ctx.strokeStyle = 'rgba(246,231,196,0.9)'; ctx.stroke();
+  ctx.restore();
+}
+
 /** Lägger rikets gräns som en bana i ctx (alla delar och hål). `skipSeams`: som i traceRing, för strokning (#1227). */
 export function tracePath(ctx, geometry, X, Y, skipSeams = false) {
   ctx.beginPath();
@@ -106,15 +152,19 @@ export function strokeEdge(ctx, geometry, X, Y) {
 
 /** Mjuk kant för ett rike med osäker gräns (#73). Banan ska redan vara lagd (tracePath).
  *  I stället för en skarp linje läggs tre breda, svaga linjer på varandra: tätast vid gränsen och
- *  allt svagare utåt, så att kanten flyter ut. Fyllningen är lite ljusare än för andra riken. */
+ *  allt svagare inåt, så att kanten flyter ut (bara inåt, #3027). Fyllningen är lite ljusare än för andra riken. */
 export function softEdge(ctx, color, k, stroke = () => ctx.stroke()) {
   ctx.fillStyle = rgba(color, 0.26);
   ctx.fill('evenodd');
+  // Bara inåt (#3027): kanten klipps mot rikets egen yta, så att den inte lägger sig över grannen och blandas med dennes färg
+  ctx.save();
+  ctx.clip('evenodd');
   for (const [w, a] of SOFT) {
     ctx.strokeStyle = rgba(color, a);
     ctx.lineWidth = w * k;
     stroke(); // strokeEdge i areas.js: utan sömmen vid datumlinjen (#1227)
   }
+  ctx.restore();
 }
 const SOFT = [[14, 0.06], [9, 0.08], [5, 0.1]]; // [linjebredd, styrka], från ytterst till innerst
 

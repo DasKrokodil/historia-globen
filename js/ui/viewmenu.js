@@ -10,6 +10,7 @@ export class ViewMenu {
   /** toggle: knappen Meny. menu: panelen. keep: knappen som står kvar i sidhuvudet i smal skärm (Samtidigt). */
   constructor({ toggle, menu, keep, label }) {
     Object.assign(this, { toggle, menu, keep, root: toggle.closest('.top-actions') ?? toggle.parentElement });
+    this.onOpen = () => {}; // fylls i av main.js: meddelar stängregistret att Meny öppnades (#3533)
     if (label) toggle.querySelector('#more-label').textContent = label;
     // Platsen i gruppen Utforska som Samtidigt flyttas tillbaka till i datorbredd
     this.home = keep ? { parent: keep.parentElement, next: keep.nextElementSibling } : null;
@@ -23,9 +24,7 @@ export class ViewMenu {
     this.root.addEventListener('focusout', e => {
       if (this.isOpen && e.relatedTarget && !this.root.contains(e.relatedTarget)) this.set(false);
     });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && this.isOpen) { this.set(false); toggle.focus({ preventScroll: true }); }
-    });
+    // Escape stänger menyn centralt (stängregistret i js/main.js, #3495)
     // När en panel (Lager, Fokus, Hjälp …) stängs går fokus tillbaka till sin knapp. Ligger knappen i den stängda
     // menyn syns den inte, och då får Meny fokus i stället (#530).
     for (const b of menu.querySelectorAll('button')) {
@@ -35,6 +34,15 @@ export class ViewMenu {
     }
     narrow.addEventListener('change', () => { this.set(false); this.place(); });
     this.place();
+    // Ledtråd att Meny går att rulla (#3573): klassen has-more-below ger en tonad nederkant i CSS när mer väntar under raden.
+    // Den räknas om vid öppning, rullning och när menyns eller innehållets storlek ändras (fönstret, rader som visas eller döljs).
+    // Menyns och radernas storlek bevakas; att en rad visas eller döljs ger också en ändring av radens storlek.
+    menu.addEventListener('scroll', () => this.updateScrollCue(), { passive: true });
+    if (typeof ResizeObserver === 'function') {
+      const sizes = new ResizeObserver(() => this.updateScrollCue());
+      sizes.observe(menu);
+      for (const child of menu.children) sizes.observe(child);
+    }
     // Surfplattans årtalsblock ligger under knappradens verkliga höjd (#992), även efter radbrytning och fontladdning.
     const masthead = this.root.parentElement.querySelector('.masthead');
     if (masthead) {
@@ -57,10 +65,21 @@ export class ViewMenu {
     if (had) this.keep.focus({ preventScroll: true });
   }
 
+  /** Sätter has-more-below när Meny är öppen, rullbar (smal skärm) och har mer innehåll under den synliga delen. */
+  updateScrollCue() {
+    const m = this.menu;
+    const more = narrow.matches && this.isOpen && m.scrollTop + m.clientHeight < m.scrollHeight - 2;
+    m.classList.toggle('has-more-below', more);
+  }
+
   set(open) {
     this.root.classList.toggle('more-open', open);
     this.toggle.setAttribute('aria-expanded', String(open));
-    if (open) this.menu.querySelector('button:not([hidden])')?.focus({ preventScroll: true });
+    this.updateScrollCue();
+    if (open) {
+      this.onOpen(); // stänger andra menyer och popovers (Hoppa till år) också med tangentbord (#3533)
+      this.menu.querySelector('button:not([hidden])')?.focus({ preventScroll: true });
+    }
   }
 }
 
@@ -73,15 +92,14 @@ export class ViewMenu {
 export class ExtraMenu {
   constructor({ toggle, menu }) {
     Object.assign(this, { toggle, menu, wrap: toggle.parentElement });
+    this.onOpen = () => {}; // fylls i av main.js: meddelar stängregistret att Mer öppnades (#3533)
     toggle.addEventListener('click', () => this.set(!this.isOpen));
     menu.addEventListener('click', e => { if (!narrow.matches && e.target.closest('button')) this.set(false); });
     document.addEventListener('pointerdown', e => { if (this.isOpen && !this.wrap.contains(e.target)) this.set(false); });
     this.wrap.addEventListener('focusout', e => {
       if (this.isOpen && e.relatedTarget && !this.wrap.contains(e.relatedTarget)) this.set(false);
     });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && this.isOpen) { this.set(false); toggle.focus({ preventScroll: true }); }
-    });
+    // Escape stänger menyn centralt (stängregistret i js/main.js, #3495)
     for (const b of menu.querySelectorAll('button')) {
       const own = b.focus.bind(b); // ViewMenus omdirigering i mobilen ligger under (main.js skapar ViewMenu först)
       b.focus = opts => (!narrow.matches && !this.isOpen ? toggle.focus(opts) : own(opts));
@@ -94,6 +112,9 @@ export class ExtraMenu {
   set(open) {
     this.wrap.classList.toggle('extra-open', open);
     this.toggle.setAttribute('aria-expanded', String(open));
-    if (open) this.menu.querySelector('button')?.focus({ preventScroll: true });
+    if (open) {
+      this.onOpen(); // som Meny (#3533)
+      this.menu.querySelector('button')?.focus({ preventScroll: true });
+    }
   }
 }

@@ -200,12 +200,25 @@ export class FunFacts {
     return true;
   }
 
+  /**
+   * Startvyn (#2559): vyn Visste du? visar bara kortet och dess egna händelser, och utan öppet kort vore kartan tom. Kortet öppnas
+   * därför på samma villkor som vid Spela: inte sparat, och inte när besökaren själv har öppnat eller fällt ihop kortet (`chosen`).
+   * Vid själva starten (initial) i smal skärm öppnas inget (#3412).
+   */
+  openForStart(initial = false) {
+    // I smal skärm (högst 760 px) börjar kortet hopfällt (#3412, ändrar punkt 4 i beslutet 2026-12-10 för små skärmar): globen ska synas först,
+    // och handtaget visar "Visste du? 1". Det gäller bara själva starten (initial); väljer besökaren vyn Visste du? i Lager öppnas kortet som förut.
+    if (initial && narrow.matches) return false;
+    return this.openForPlay();
+  }
+
   /** Fäll ihop kortet till en flik, eller öppna det igen. Valet sparas. */
   setMinimized(on) {
     this.minimized = on; this.autoClosed = false; this.chosen = true;
     try { localStorage.setItem('hg-ff-min', on ? '1' : '0'); } catch { /* utan lagring */ }
     this._show();
     if (!narrow.matches) (on ? this.tab : this.min).focus?.();
+    else if (on && this.root.contains(document.activeElement) && this.handle) this.handle.focus({ preventScroll: true }); // Dölj i arket (#3522): fokus till handtaget, inte till en knapp som döljs
   }
 
   /** Faktarutan ersätter kortet i bred skärm, men aldrig mobilens ark. */
@@ -434,7 +447,9 @@ export class FunFacts {
     const rv = REVIEW[f.review] ?? REVIEW.draft;
     this.review.className = `review-badge ${rv.cls}`;
     const subject = story ? (f.vanished ? 'Landet' : f.area ? 'Området' : 'Riket') : f.kind === 'war' ? 'Kriget' : 'Fun facten';
-    this.review.textContent = reviewLabel(f.review, subject);
+    // På Visste du?-kortet är kortet själv det statusen gäller: "Källkontrollerad" räcker, utan "Fun facten:" framför (#3499). Vad den gäller står i förklaringen (title).
+    // Kriget, Riket och Landet behåller sitt ämne, eftersom kortet där också rymmer händelser som har egen status.
+    this.review.textContent = subject === 'Fun facten' ? rv.label : reviewLabel(f.review, subject);
     this.review.title = REVIEW_SUBJECT_HELP[subject] ?? ui(`review.subjectHelp.${subject}`); // Området (#1300) har ingen post i model.js
     this.pager.textContent = this.active.length > 1 ? ui('ff.pager', { n: this.index + 1, total: this.active.length }) : '';
     this.next.hidden = this.active.length < 2;

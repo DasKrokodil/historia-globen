@@ -34,6 +34,8 @@ jobs:
         run: python3 -I tests/validate-schema-test.py
       - name: Kontrollera att redigeringsfilerna för händelser stoppar medvetna fel (#394)
         run: python3 -I tests/dela-data-test.py
+      - name: Testa kontrollen av filmtipsens länkar med testdata, utan nätverk (#2620)
+        run: python3 -I tests/filmlankar-test.py
       - name: Testa täckningsrapporten med en liten testdata (#563)
         run: python3 -I tests/tackning-test.py
       - name: Kontrollera att significance sitter på exakt de godkända händelserna (#1021)
@@ -64,6 +66,8 @@ jobs:
         run: python3 -I tests/bildbatch-test.py
       - name: Kontrollera att faktakandidater.py räknar om årtal, håller taket för krig, sorterar bort dubbletter och bara skriver draft utan text under data/utkast/ (#2583)
         run: python3 -I tests/faktakandidater-test.py
+      - name: Kontrollera att personpoang.py räknar poäng, sorterar bort levande, räknar år utan år 0 och väntar ut 429 med falsk transport (#3108)
+        run: python3 -I tests/personpoang-test.py
       - name: Kontrollera att kalla_hamta.py cachar, hämtar i batch, räknar år utan år 0 och jämför utkast mot källa (#2631)
         run: python3 -I tests/kalla-hamta-test.py
       - name: Kontrollera att pipelinegrenar bara ändrar data/utkast/ och att faktautkast är draft utan text (#2183)
@@ -77,6 +81,18 @@ jobs:
         run: |
           python3 -m pip install pillow
           python3 -I tests/bild-hamta-test.py
+          python3 -I tests/hamta-lokalt-test.py
+          python3 -I tests/jordens-urval-test.py
+          python3 -I tests/geologi-ics-test.py
+          python3 -I tests/forntida-rotation-test.py
+      - name: Kontrollera att terrang.py --kvar väljer platser med ram på 5–15 grader som saknar terräng och varnar för delvis överlapp (#3018)
+        run: |
+          python3 -m pip install pillow numpy
+          python3 -I tests/terrang-test.py
+      - name: Kontrollera att hyde_forstudie.py väljer tidssteg med --kvar och --bara och slår ihop resultatrader (#8)
+        run: python3 -I tests/hyde-test.py
+      - name: Kontrollera odlad mark ur HYDE (blocksummering, klasser, längdkodning, summorna mot artikelns tabeller, källposten) utan nätverk (#3451)
+        run: python3 -I tests/hyde-odling-test.py
       - name: Kontrollera att religionslagret räknar rubriker som Official och State and majority som officiell religion (#1609)
         run: python3 -I tests/religioner-test.py
       - name: Översätt samtidigt - inga nya oöversatta texter och inga inaktuella översättningar (#675)

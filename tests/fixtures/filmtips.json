@@ -1,0 +1,18 @@
+{
+  "note": "Testdata för filmtipsen (#2620): påhittade adresser på example.org, inga riktiga filmer. Urvalet av riktiga filmer hör till #2621 och godkänns av DasKrokodil. Används av tests/watch-links.test.mjs, tests/filmlankar-test.py och kontrollen \"faktarutan: filmtips\" i tests/webblasare.mjs.",
+  "events": [
+    {
+      "id": "apollo-11",
+      "watch": [
+        {"url": "https://www.example.org/film/svensk-testfilm", "title": "Testfilm på svenska", "channel": "ur", "lang": "sv", "checked": "2026-12-10"},
+        {"url": "https://www.example.org/film/english-test-film", "title": "Test film in English with a long title that has to wrap on a narrow phone screen", "channel": "nasa", "lang": "en", "checked": "2026-11-02"}
+      ]
+    },
+    {
+      "id": "testhandelse-borttagen-film",
+      "watch": [
+        {"url": "https://www.example.org/film/borttagen", "title": "Borttagen testfilm", "channel": "svt", "lang": "sv", "checked": "2025-01-15"}
+      ]
+    }
+  ]
+}

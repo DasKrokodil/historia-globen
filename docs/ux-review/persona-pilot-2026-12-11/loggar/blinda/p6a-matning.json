@@ -1,0 +1,79 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 12,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 145,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 22,
+  "tidslinjemarkeringar": {
+   "antal": 2,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.glabel \"Homo floresiensis på Flores, cirka 98 00\"",
+    "tacks_av": "div.detail-chips \"Spela ögonblick\"",
+    "rutor": "182×24"
+   },
+   {
+    "knapp": "button.glabel \"Omstridda tidiga fynd av Homo sapiens i \"",
+    "tacks_av": "div#places-here.places-here \"Länder och landskap härFölj Kina\"",
+    "rutor": "385×24"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.glabel \"Homo floresiensis på Flores, cirka 98 00\"",
+    "storlek": "182×24"
+   },
+   {
+    "knapp": "button.glabel \"Omstridda tidiga fynd av Homo sapiens i \"",
+    "storlek": "385×24"
+   },
+   {
+    "knapp": "button.detail-close \"Stäng\"",
+    "storlek": "30×30"
+   },
+   {
+    "knapp": "button.review-info.unc-mark \"Visa vad som är osäkert\"",
+    "storlek": "24×24"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "p#timeline-mark-note.timeline-mark-note \"Visste du?\"",
+    "storlek": "11 px",
+    "text": "Visste du?"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel \"Homo floresiensis på Flores, cirka 98 00\"",
+    "b": "section#detail.detail.detail-card \"Om händelsen\"",
+    "yta": 4361
+   },
+   {
+    "a": "button.glabel \"Omstridda tidiga fynd av Homo sapiens i \"",
+    "b": "div#places-here.places-here \"Länder och landskap härFölj Kina\"",
+    "yta": 5415
+   },
+   {
+    "a": "section#detail.detail.detail-card \"Om händelsen\"",
+    "b": "footer.timebar \"Spela klart ▶ Föregående stopp Nästa sto\"",
+    "yta": 4654
+   }
+  ],
+  "fri_glob_procent": 22
+ }
+}

@@ -10,8 +10,8 @@
 import { t, isVisibleReview, loadEmpire } from '../model.js';
 import { glyph, flag, drawFlag } from './events.js';
 import { drawMedal, ORIGIN_R } from './religions.js';
-import { softEdge, influenceAt, drawInfluence, traceRing, strokeEdge, covers, areaFirst, areaPattern } from './area-style.js';
-import { AreaTransition, MAX_JUMP_YEARS } from './area-transition.js';
+import { softEdge, influenceAt, drawInfluence, traceRing, strokeEdge, covers, areaFirst, areaPattern, splitSmallParts, drawAreaDot } from './area-style.js';
+import { AreaTransition, AreaViews } from './area-transition.js';
 import { EmpireMarkers } from './empiremarks.js';
 import { Z } from './registry.js';
 import { ZOOM_LEVELS } from '../ui/zoomlevels.js';
@@ -64,7 +64,9 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
       loadEmpire(g).then(ps => { layer.add(ps); refreshSoon(); }).catch(err => { console.error(err); loads.delete(g.id); });
     }
   };
-  let lastYear = 0;
+  // Minnet mellan omritningar (förra året, förra listan, övergången #78) ligger per vy (#3484): vanliga vyn och den andra tiden i
+  // jämförelsen får inte blandas (area-transition.js, AreaViews). Utan jämförelse finns bara vanliga vyn.
+  const views = new AreaViews(layer.transition);
   return {
     id: 'areas', name: ui('layer.areas'), group: 'power', menu: { on: true }, layer, z: Z.areas,
     fade: { own: focus => focus.type === 'empire' },
@@ -81,10 +83,12 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
       layer.labelAlpha = s.labels.alpha;
       layer.showNames = s.labels.empireNames;
       layer.modernFlags = s.labels.modernFlags ?? true;
+      layer.factsGroup = s.factsGroup ?? null; // rikets faktaruta är öppen (#3076): dess huvudstad visas
       ensure(s.areaYear); // i ett tidsintervall slutåret (#756)
-      // Övergången (#78) är mjuk när tiden spelas upp eller flyttas lite, annars visas nya läget direkt
-      const out = layer.update({ year: s.areaYear, smooth: s.playing || Math.abs(s.areaYear - lastYear) <= MAX_JUMP_YEARS });
-      lastYear = s.areaYear;
+      if (s.areaView) layer.setView(s.areaView); // den andra tiden i jämförelsen (#3484): zoomnivån nu, utan huvudtidens händelser; huvudtiden sätter sin vy i render.js efter sin update
+      const out = views.update(layer, s.view, { year: s.areaYear, playing: s.playing });
+      // layer.transition och layer.active är nu vyns egna tills nästa update: den andra tiden ritas direkt efter sin update (render.js)
+      // och huvudtiden uppdateras sist, så att den ritar och ger animating()
       return out;
     },
     // Rikena finns från det tidigaste rikets början till det senaste slutet i empires/index.json (#1960)
@@ -103,6 +107,8 @@ const FLAT_MEDAL_PX = 14;
 const NAME_MIN_PX = 10, NAME_MAX_PX = 20;
 /** Gränslinjernas största tjocklek i Platt kartas skarpa karta, i skärmpixlar per grundmåttsenhet (gränsen blir högst cirka 2,6 px). */
 const FLAT_LINE = 1.6;
+/** Den mjuka kantens bredd i skärmpixlar per grundmåttsenhet (#3027): yttersta bandet (14 enheter) blir högst cirka 7 px, varav hälften syns inåt. */
+const SOFT_EDGE_PX = 0.5;
 
 /** Namnets storlek i skärmpixlar för ett rike med ytan area (km²) i Platt karta: 11 px vid 10 000 km², +3 px per tiopotens. */
 export function flatNamePx(area) {
@@ -397,7 +403,7 @@ export class AreasLayer {
   }
 
   /** Huvudstäder (#474): capitals i varje grupp i empires/index.json, med årsspann (from/to, annars gruppens).
-   *  De visas bara när man följer ett rike i Fokus (onlyGroup), så att kartan inte blir plottrig. */
+   *  De visas bara för riket man följer i Fokus (onlyGroup) eller vars faktaruta är öppen (factsGroup, #3076), så att kartan inte blir plottrig. */
   setCapitals(groups) {
     this.capitals = new Map(groups.filter(g => g.capitals?.length).map(g => [g.id, g]));
   }
@@ -415,9 +421,8 @@ export class AreasLayer {
   }
 
   /** Returnerar de riken som finns just det här året. */
-  update({ year, smooth = false }) {
+  update({ year, smooth = false, prev = this.active }) { // prev: förra listan i den här vyn (jämförelsen håller en per vy, #3484)
     this.year = year;
-    const prev = this.active;
     this.active = [];
     this.activePoints = [];
     this.activeStates = [];
@@ -437,8 +442,10 @@ export class AreasLayer {
     this.influence = influenceAt(this.active, year); // lydriken och vasaller (#75)
     // Huvudstaden det här året (#474): bara för riket man följer, och bara när en del av riket syns på kartan
     // (en huvudstad som hör till en viss del, polity, bara när den delen syns)
-    const g = this.onlyGroup && this.capitals?.get(this.onlyGroup);
-    const shown = new Set(this.active.map(({ polity }) => polity.id));
+    // (#3076): också för riket vars faktaruta är öppen (factsGroup), när riket syns på kartan
+    const capGroup = this.onlyGroup ?? this.factsGroup ?? null;
+    const g = capGroup && this.capitals?.get(capGroup);
+    const shown = new Set(this.active.filter(({ polity }) => polity.group === capGroup).map(({ polity }) => polity.id));
     this.activeCapitals = g && shown.size ? g.capitals.filter(c => isVisibleReview(c.review)
       && year >= (c.from ?? g.from) && year <= (c.to ?? g.to) && (!c.polity || shown.has(c.polity))) : [];
     this._rev++; // namnens platser räknas om (#358)
@@ -455,6 +462,9 @@ export class AreasLayer {
     const k = W / 2048; // linjer och text ritas lika stora oavsett bildens upplösning
     const ky = H / 1024; // nord–syd: samma som k utom i Platt kartas skarpa karta vid inzoomning (#2573)
     const kl = view?.unit ? Math.min(k, FLAT_LINE * view.unit) : k; // linjernas och mönstrens skala
+    // Mjuka kanter (osäker gräns, #3027) ska inte växa med zoomen: i det skarpa utsnittet på globen och i Platt kartas skarpa karta får de
+    // en största bredd i skärmpixlar (bildpunkter per skärmpixel: view.px respektive view.unit)
+    const klSoft = Math.min(kl, SOFT_EDGE_PX * (view?.px ?? view?.unit ?? Infinity));
     ctx.save();
     ctx.lineJoin = 'round';
     // Under en övergång (#78) ritas gamla och nya läget, var och en med sin alpha; annars är alpha 1
@@ -463,20 +473,28 @@ export class AreasLayer {
     for (const { polity, period, alpha: transitionAlpha } of items) {
       const alpha = transitionAlpha * (!this.highlight || polity.group === this.highlight ? 1 : 0.25);
       ctx.beginPath();
-      for (const rings of polygons(period.geometry)) {
+      // Område som inte är en stat: delar under cirka 1 000 km² ritas som punkter, resten som yta (#2994, punkt 8)
+      const small = this.areaKindOf?.(polity) ? splitSmallParts(period.geometry) : null;
+      const shape = small ? small.rest : period.geometry;
+      if (shape) for (const rings of polygons(shape)) {
         for (const ring of rings) traceRing(ctx, ring, X, Y); // också över datumlinjen (#1097)
       }
-      if (this.areaKindOf?.(polity)) { // område som inte är en stat (#1300): svag fyllning, ringmönster och tunn kant
-        ctx.fillStyle = hexA(polity.color, 0.12 * alpha);
-        ctx.fill('evenodd');
-        ctx.globalAlpha = alpha; ctx.fillStyle = areaPattern(ctx, polity.color, kl); ctx.fill('evenodd'); ctx.globalAlpha = 1;
-        ctx.strokeStyle = hexA(polity.color, 0.7 * alpha);
-        ctx.lineWidth = 1.1 * kl;
-        strokeEdge(ctx, period.geometry, X, Y);
+      if (small) { // område som inte är en stat (#1300): svag fyllning, ringmönster och tunn kant
+        if (shape) {
+          ctx.fillStyle = hexA(polity.color, 0.12 * alpha);
+          ctx.fill('evenodd');
+          ctx.globalAlpha = alpha; ctx.fillStyle = areaPattern(ctx, polity.color, kl); ctx.fill('evenodd'); ctx.globalAlpha = 1;
+          ctx.strokeStyle = hexA(polity.color, 0.7 * alpha);
+          ctx.lineWidth = 1.1 * kl;
+          strokeEdge(ctx, shape, X, Y);
+        }
+        ctx.globalAlpha = alpha;
+        for (const [lon, lat] of small.dots) drawAreaDot(ctx, X(lon), Y(lat), 3.2 * kl, polity.color, kl);
+        ctx.globalAlpha = 1;
         continue;
       }
       if (polity.uncertainBorder) { // osäker gräns: mjuk kant (#73)
-        ctx.globalAlpha = alpha; softEdge(ctx, polity.color, kl, () => strokeEdge(ctx, period.geometry, X, Y)); ctx.globalAlpha = 1; continue;
+        ctx.globalAlpha = alpha; softEdge(ctx, polity.color, klSoft, () => strokeEdge(ctx, period.geometry, X, Y)); ctx.globalAlpha = 1; continue;
       }
       ctx.fillStyle = hexA(polity.color, 0.32 * alpha);
       ctx.fill('evenodd');

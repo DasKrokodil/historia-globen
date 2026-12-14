@@ -6,7 +6,8 @@ Religion). De texterna hämtades 2026-10-28 och står i religions.json under "po
 "text", och "variants" där delar av samma rike i Cliopatria pekar på olika Wikipedia-sidor).
 Skriptet läser alltså registret ur den befintliga religions.json, sorterar texten till en religion
 (classify), räknar fram rikenas religion år för år och slår ihop områdena per religion i
-ögonblicksbilder. Faktarutor ("facts"), symboler ("symbol", #271) och religionernas namn och färger behålls som de är.
+ögonblicksbilder. Faktarutor ("facts"), symboler ("symbol", #271), kortfälten status och sensitivity och religionernas namn
+och färger behålls som de är. Kort utan områden (tro utan stat, #2615) behålls oförändrade sist i listan.
 
 Regler för ett rikes religion ett visst år (religion_at):
 - En religion markerad som statlig eller officiell väljs först, även under en rubrik som "State religion:",
@@ -418,12 +419,15 @@ def main():
         if not snaps:
             continue
         r = {'id': i, 'name': old_rel.get(i, {}).get('name', {'sv': name}), 'color': old_rel.get(i, {}).get('color', color)}
-        # Symbolen (#271, ikonfil i img/icons/) och faktarutan skrivs för hand och behålls
-        for key in ('symbol', 'facts'):
+        # Symbolen (#271, ikonfil i img/icons/), faktarutan och kortfälten status och sensitivity (#2615) skrivs för hand och behålls
+        for key in ('symbol', 'status', 'sensitivity', 'facts'):
             if key in old_rel.get(i, {}):
                 r[key] = old_rel[i][key]
         r['snapshots'] = snaps
         rels.append(r)
+    # Tro utan stat som kort (#2615, beslut 2026-12-03): poster utan snapshots skrivs för hand och behålls oförändrade, sist
+    built = {r['id'] for r in rels}
+    rels += [r for r in old['religions'] if not r.get('snapshots') and r['id'] not in built]
 
     notes = ('Religioner som områden (lagertyp område). Varje rike i Cliopatria (CC BY 4.0) har fått sin officiella religion '
              'eller huvudreligion ur faktarutan på rikets Wikipedia-sida (raden Religion), kontrollerat 2026-10-28. Regler: en religion '
