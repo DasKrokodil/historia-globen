@@ -4475,3 +4475,13 @@ span.theme-event:hover { background: none; outline: none; }
   .compare-exit { margin-left: auto; min-height: 44px; }
   .compare-track { order: 3; flex: 1 1 100%; height: 44px; }
 }
+
+/* Bara en Återställ vyn (#3610): medan raden Just nu syns ligger den där, och knappen i Mer döljs (js/ui/justnu.js sätter hidden när Mer öppnas) */
+#btn-restart[hidden] { display: none; }
+
+/* Första besöket i låg liggande yta (#3610, punkt 4): Visste du?-kortet var beskuret och hade knapparna under bildkanten, och hint-krysset (44 px högt) stack 12 px
+   ut under den. Kortet väntar tills engångstipset vid tidslinjen är stängt eller tidslinjen rörd (då visas det som vanligt), och krysset ligger helt inom bilden. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .app:not(.lesson):not(.touring):not(.focusing):has(.year-tip:not([hidden])) #funfact { display: none; }
+  .year-tip-close { margin: -24px 0 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 1px; }
+}
