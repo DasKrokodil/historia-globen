@@ -6187,6 +6187,15 @@ async function run(browser, vp) {
       if (st.emphasis?.length !== mineIds.size) throw new Error('Visa temats linjer betonar inte temats linjer igen');
       if (!st.active.some(a => a.dim) || !st.active.some(a => !a.dim)) throw new Error(`året ${year} ska ha både linjer i full styrka och dämpade (${JSON.stringify(st.active.map(a => [a.id, a.dim]))})`);
 
+      // 5b. #3632: ingen platshållare ({layer}) står kvar i kortet, varken med linjerna på eller när lagret är av (raden Lagret Linjer är av)
+      if (/\{\w+\}/.test(await lp.textContent('[data-theme-scope]'))) throw new Error('en obytt platshållare {…} syns i temakortet');
+      await lp.evaluate(() => { const i = document.querySelector('input[data-layer="routes"]'); i.checked = false; i.dispatchEvent(new Event('change', { bubbles: true })); });
+      await lp.waitForFunction(() => /är av/.test(document.querySelector('[data-scope-note]')?.textContent ?? ''), null, { timeout: T.step });
+      const offNote = (await lp.textContent('[data-scope-note]')).trim();
+      if (/\{\w+\}/.test(offNote) || !/^Lagret Linjer är av/.test(offNote)) throw new Error(`raden när lagret är av säger "${offNote}", väntade "Lagret Linjer är av, …"`);
+      await lp.evaluate(() => { const i = document.querySelector('input[data-layer="routes"]'); i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); });
+      await lp.waitForFunction(() => !/är av/.test(document.querySelector('[data-scope-note]')?.textContent ?? ''), null, { timeout: T.step });
+
       // 6. Börja vid första händelsen flyttar året till temats första år (det som knappen säger) och behåller kortet
       await lp.evaluate(() => document.querySelector('[data-scope-start]').click());
       await lp.waitForFunction(t => `${document.getElementById('year-big').textContent.trim()} ${document.getElementById('year-era').textContent.trim()}`.trim() === t, startYear, { timeout: T.step })

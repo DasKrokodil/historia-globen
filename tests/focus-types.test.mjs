@@ -259,7 +259,9 @@ test('tema: temakortet säger vad som ingår och växeln för linjerna följer l
   // Lagret är av: raden säger det, knappen erbjuder temats linjer, och ett tryck slår på lagret (och betonar temats linjer)
   const off = make(false);
   assert.equal(off.scope.lines.text, ui('theme.lines.theme'));
-  assert.equal(off.scope.lines.note, ui('theme.lines.off'));
+  assert.equal(off.scope.lines.note, ui('theme.lines.off', { layer: ui('layer.routes') }));
+  // #3632: ingen platshållare får vara kvar i den visade texten
+  for (const f of [on, off, make(true, 3)]) assert.doesNotMatch(f.scope.lines.note, /\{\w+\}/, 'obytt {…} i texten om linjerna');
   off.f.linesOnly = false;
   off.scope.onToggleLines();
   assert.equal(off.f.linesOnly, true);
