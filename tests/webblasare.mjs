@@ -895,6 +895,8 @@ async function run(browser, vp) {
         // Temakortet öppnas igen när året byts (i mobil ett blad över hela globen): stäng det så att bilderna jämförs utan kortet
         await closeDetail();
         await settle();
+        // Temakortet kan öppnas igen efter att året bytts (WebKit hade kortet kvar över kartan när bilden togs, och då skilde sig nästan hela bilden, #3601): stäng det en gång till
+        for (let i = 0; i < 3 && await tab.isVisible('#detail'); i++) { await closeDetail(); await settle(); }
       };
       const grab = async sel => {
         const r = await tab.locator(sel).boundingBox();
@@ -2053,9 +2055,12 @@ async function run(browser, vp) {
       // Mer → Återställ vyn: tryck räknas från stängd meny
       const restart = async () => {
         let taps = 0;
-        if (await fresh.isHidden('#btn-restart') && await fresh.isVisible('#more-toggle')) { await fresh.click('#more-toggle'); taps++; }
-        if (await fresh.isHidden('#btn-restart') && await fresh.isVisible('#btn-more')) { await fresh.click('#btn-more'); taps++; }
-        await fresh.click('#btn-restart'); taps++;
+        // Upptäcktsvyn är på här och ritar bara någon bild i sekunden utan GPU (WebKit): Playwrights väntan på att knappen står stilla
+        // (två bilder i rad) tar då längre än tidsgränsen. Klicken är riktiga musklick på knappens plats, men utan den väntan (#3601).
+        const tryck = sel => fresh.click(sel, { force: true });
+        if (await fresh.isHidden('#btn-restart') && await fresh.isVisible('#more-toggle')) { await tryck('#more-toggle'); taps++; }
+        if (await fresh.isHidden('#btn-restart') && await fresh.isVisible('#btn-more')) { await tryck('#btn-more'); taps++; }
+        await tryck('#btn-restart'); taps++;
         return taps;
       };
       const label = (await fresh.textContent('#btn-restart')).trim();
@@ -2067,11 +2072,14 @@ async function run(browser, vp) {
       await fresh.evaluate(() => { const i = document.querySelector('#settings input[data-calm]'); i.checked = !i.checked; i.dispatchEvent(new Event('change', { bubbles: true })); });
       // Allt annat ändras: ett tema följs, egna lager med Upptäcktsresor, en kategori av, en annan fart, ett kort och Samtidigt öppna
       const muddle = async () => {
+        // Upptäcktsvyn ritar bara någon bild i sekunden utan GPU (WebKit): Playwrights klick väntar då på att knappen står stilla (två
+        // bilder i rad) längre än tidsgränsen. Förberedelserna här trycker därför på knapparna i sidan; själva återställningen nedan
+        // prövas med riktiga musklick (#3601).
         await fresh.evaluate(() => { location.hash = '#y=1889&c=10,20,2.5&l=events,routes,discovery'; });
         await fresh.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1889', null, { timeout: T.step });
-        if (await fresh.locator('#panel.open').count() === 0) await fresh.click('#btn-panel');
+        if (await fresh.locator('#panel.open').count() === 0) await fresh.evaluate(() => document.getElementById('btn-panel').click());
         await fresh.waitForSelector('#event-list .event-btn', { timeout: T.step });
-        await fresh.locator('#event-list .event-btn').first().click();
+        await fresh.evaluate(() => document.querySelector('#event-list .event-btn').click());
         await fresh.waitForSelector('#detail', { state: 'visible', timeout: T.step });
         await fresh.evaluate(() => { document.querySelector('#filters [data-cat]').click(); document.getElementById('btn-speed').click(); });
         await fresh.waitForFunction(() => /[#&]k=/.test(location.hash) && /discovery/.test(location.hash), null, { timeout: T.step });
@@ -3429,6 +3437,8 @@ async function run(browser, vp) {
       if (s2.line) throw new Error('raden vid kortet syns i en annan vy än startvyn');
       // 5. En delad länk utan lager går före det sparade valet och får Översikts lager, som förut
       await load('', '#y=1500');
+      // Länkens år och lager läggs på efter att laddningsrutan har gått: vänta in dem i stället för att läsa direkt (WebKit hann inte, #3601)
+      await fp.waitForFunction(() => Number(document.getElementById('year-big').textContent.replace(/\s/g, '')) === 1500, null, { timeout: T.step }).catch(() => {});
       const s3 = await state();
       const link = doc.views.find(v => v.id === doc.linkView).layers;
       if (s3.on.slice().sort().join() !== link.slice().sort().join()) throw new Error(`en länk utan lager fick ${s3.on.join(', ')}, väntade ${link.join(', ')} (linkView)`);
@@ -24002,6 +24012,9 @@ async function run(browser, vp) {
     if (broken) await mp.route(u => /images\/rymd\//.test(u.href), r => r.abort());
     await mpAw.goto(`${BASE}?manen=${name}#${hash}`);
     await mp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+    // Adressens år läggs på efter att laddningsrutan gått (WebKit hinner annars läsa listan för startåret, #3601): vänta in året
+    const wantYear = /(?:^|&)y=(\d+)(?:&|$)/.exec(hash)?.[1];
+    if (wantYear) await mp.waitForFunction(y => document.getElementById('year-big').textContent.replace(/\s/g, '') === y, wantYear, { timeout: T.step });
     const open = async id => {
       // Ett öppet kort gömmer Samtidigt-panelen på dator (UX-granskningen 2026-12-04, förbättring 6): stäng kortet med Escape innan nästa händelse väljs ur listan
       if (!(await mp.isHidden('#detail'))) {
@@ -24026,7 +24039,8 @@ async function run(browser, vp) {
   await check('månvyn: Visa på månen bara för Apollo 11, öppnas och stängs med Escape och Tillbaka till jorden, och fokus kommer tillbaka (#1527)', async () => {
     const { mp, mpAw, errs, open } = await moonPage('knapp');
     try {
-      // En annan händelse samma år har ingen knapp
+      // En annan händelse samma år har ingen knapp. Vänta först in att listan gäller 1969 (Apollo 11 finns i den), annars läses startårets lista (#3601)
+      await mp.waitForSelector('#event-list .event-btn[data-id="apollo-11"]', { state: 'attached', timeout: T.step });
       const other = await mp.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].map(b => b.dataset.id).find(id => id && id !== 'apollo-11'));
       if (!other) throw new Error('ingen annan händelse i listan 1969');
       await open(other);
