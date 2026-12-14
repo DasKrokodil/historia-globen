@@ -4810,7 +4810,7 @@ async function run(browser, vp) {
           return {
             visible: !!strip.getClientRects().length, menuOpen: !!document.querySelector('#quote:not([hidden])'),
             text: text.textContent.trim(), textLang: text.closest('[lang]')?.lang ?? null, textFont: parseFloat(getComputedStyle(text).fontSize),
-            by: strip.querySelector('.qs-by')?.textContent ?? '', link: link ? { href: link.href, target: link.target, label: link.getAttribute('aria-label'), h: link.getBoundingClientRect().height } : null,
+            by: strip.querySelector('.qs-by')?.textContent ?? '', person: (el => el && el.getClientRects().length ? el.textContent : '')(strip.querySelector('.qs-person')), link: link ? { href: link.href, target: link.target, label: link.getAttribute('aria-label'), h: link.getBoundingClientRect().height } : null,
             label: strip.querySelector('.qs-label')?.textContent ?? '', own: strip.querySelector('.qs-own')?.textContent ?? '',
             more: more && !more.hidden ? { expanded: more.getAttribute('aria-expanded'), clamped: text.scrollHeight > text.clientHeight + 1 } : null,
             toggleText: toggle?.textContent ?? '',
@@ -4833,7 +4833,8 @@ async function run(browser, vp) {
           if (!full.ok || full.expanded !== 'true') throw new Error(`${width} px ${lang}: Visa hela visar inte hela texten: ${JSON.stringify(full)}`);
           await lp.click('#quote-strip .qs-more');
         } else if (m.more === null && await lp.evaluate(() => { const t = document.querySelector('#quote-strip .qs-text'); return t.scrollHeight > t.clientHeight + 1; })) throw new Error(`${width} px ${lang}: texten är kapad men Visa hela saknas`);
-        if (!/^— .+/.test(m.by)) throw new Error(`${width} px ${lang}: vem som sagt det saknas: "${m.by}"`);
+        // Texter utan enskild person (Magna Carta, FN:s förklaring) visar verket i stället; aldrig "— , Verk" eller ett lösryckt "—" (UX-granskning inför 6.8.0)
+        if (!/^— [^\s,·]/.test(m.by) || !/^— [^\s,·]/.test(m.person)) throw new Error(`${width} px ${lang}: vem som sagt det saknas eller raden börjar med skiljetecken: "${m.by}" (synlig del "${m.person}")`);
         if (!m.link || !/^https:\/\//.test(m.link.href) || m.link.target !== '_blank' || !m.link.label) throw new Error(`${width} px ${lang}: källänken är ${JSON.stringify(m.link)}`);
         if (m.link.h < 24) throw new Error(`${width} px ${lang}: källänken är ${m.link.h} px hög`);
         if (m.minFont < 12 || m.textFont < 14) throw new Error(`${width} px ${lang}: texten är för liten (${m.minFont}, ${m.textFont} px)`);
