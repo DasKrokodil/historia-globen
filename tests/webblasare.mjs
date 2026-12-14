@@ -6326,6 +6326,40 @@ async function run(browser, vp) {
     } finally { await lp.close(); }
   });
 
+  // #3648: knappen i fokusraden heter Om temat i ett tema (Fakta annars), och märket "Tema: …" i Just nu öppnar temakortet.
+  await check('temat: knappen heter Om temat och märket i Just nu öppnar temakortet (#3648)', async () => {
+    const narrow = vp.width <= 760;
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=3648#y=1325`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (narrow) await lp.click('#more-toggle');
+      await lp.click('#btn-themes');
+      await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await lp.click('#theme-list [data-key="theme:teknik"]');
+      await lp.waitForSelector('#detail [data-scope-start]', { state: 'visible', timeout: T.step });
+      const label = (await lp.textContent('#focus-facts')).trim();
+      if (label !== 'Om temat') throw new Error(`knappen heter "${label}", väntade "Om temat"`);
+      // Stäng kortet; märket i Just nu öppnar det igen
+      await lp.evaluate(() => document.querySelector('#detail [data-close]')?.click());
+      await lp.waitForFunction(() => document.getElementById('detail').hidden, null, { timeout: T.step });
+      const chip = lp.locator('#just-nu .just-nu-open');
+      if (await chip.count() !== 1) throw new Error('märket för temat är ingen knapp');
+      await chip.evaluate(el => el.click());
+      await lp.waitForFunction(() => !document.getElementById('detail').hidden && document.querySelector('#detail [data-scope-start]'), null, { timeout: T.step });
+      // Ett annat fokus har ingen sådan knapp: platsen heter fortfarande Om platsen
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return 'Om temat och märket öppnar temakortet';
+    } finally { await lp.close(); }
+  });
+
   // #3467 (del av #3460, rad 2, 3 och 13): ett tema som väljs i en meny flyttar året till sin första händelse med förvarning (texten i Teman)
   // och raden "Vi hoppade från 1325 till … · Tillbaka till 1325" (jump-back, #997, samma rad som efter Kom igång, #3404); kameran står vid
   // första händelsen och Samtidigt visar inte 0. Tillbaka ger året och kameran, och temat pågår. Rutan "Lager medan du följer" (samma ruta som
@@ -8284,7 +8318,7 @@ async function run(browser, vp) {
         title: document.getElementById('just-nu-title').textContent,
         chips: [...row.querySelectorAll('#just-nu-list > li')].map(li => ({
           id: li.dataset.chip, text: li.querySelector('.just-nu-text').textContent.replace(/\s+/g, ' ').trim(),
-          x: li.querySelector('button')?.getAttribute('aria-label') ?? null, title: li.title,
+          x: li.querySelector('.just-nu-x')?.getAttribute('aria-label') ?? null, title: li.title,
           sr: [...li.querySelectorAll('.sr-only')].map(e => e.textContent).join('|'),
         })),
         buttons: buttons.map(b => ({ id: b.id || b.dataset.action, name: b.getAttribute('aria-label') || b.textContent.trim(), ...rect(b), font: parseFloat(getComputedStyle(b).fontSize),
@@ -8379,7 +8413,7 @@ async function run(browser, vp) {
       // 6. Återställ vyn: ett annat förval och en avstängd kategori, sedan Enter på knappen: fokus slutar, startförvalet och alla kategorier är tillbaka,
       // underrubriken syns, och året går till startåret med Tillbaka-raden, som Återställ vyn i Mer (samma funktion, #3501)
       await tp.evaluate(() => { document.querySelector('.view-chip[data-view="resor"]').click(); document.querySelector('#filters [data-cat]').click(); });
-      await tp.waitForFunction(() => document.querySelectorAll('#just-nu-list button').length === 3 || document.querySelectorAll('#just-nu-list button').length === 2, null, { timeout: T.step });
+      await tp.waitForFunction(() => document.querySelectorAll('#just-nu-list .just-nu-x').length === 3 || document.querySelectorAll('#just-nu-list .just-nu-x').length === 2, null, { timeout: T.step });
       await tp.locator('#just-nu-reset').focus();
       await tp.keyboard.press('Enter');
       await tp.locator('#just-nu').waitFor({ state: 'hidden', timeout: T.step });

@@ -137,8 +137,8 @@ export function createFocus(app) {
     globe.setZoom(f.zoom);
     $('focus-title').textContent = f.title;
     $('focus-facts').hidden = !post.facts?.has(f);
-    // Platsens knapp heter Om platsen i stället för det anonyma Fakta (#1790); data-i18n följer med vid språkbyte
-    const factsKey = f.type === 'place' ? 'place.cardLabel' : 'focus.facts';
+    // Platsens knapp heter Om platsen och temats Om temat i stället för det anonyma Fakta (#1790, #3648); data-i18n följer med vid språkbyte
+    const factsKey = { place: 'place.cardLabel', theme: 'theme.aboutButton' }[f.type] ?? 'focus.facts';
     $('focus-facts').dataset.i18n = factsKey;
     $('focus-facts').textContent = ui(factsKey);
     showOrigin(f.origin);
