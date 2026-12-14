@@ -297,6 +297,11 @@ def markstorlek(plats):
     return max((max(xs) - min(xs)) * math.cos(math.radians(lat0)), max(ys) - min(ys))
 
 
+def over_datumlinjen(fr):
+    """Ligger ramen [väst, syd, öst, nord] utanför reliefbilden i längd (över datumlinjen)? Sådana ramar delas i två skivor, vilket inte är byggt."""
+    return fr[0] < -180 or fr[2] > 180
+
+
 def kvar_platser(places, finns, antal=KVAR_ANTAL, min_grader=KVAR_MIN, max_grader=KVAR_MAX, typ=None):
     """[(id, längsta sida i grader)] för platserna vars ram har längsta sidan min_grader–max_grader och som saknar terräng (id inte i
     finns), minsta ram först och sedan id. antal=None tar alla. typ begränsar till en platstyp (country, landskap …). places är
@@ -307,11 +312,26 @@ def kvar_platser(places, finns, antal=KVAR_ANTAL, min_grader=KVAR_MIN, max_grade
             continue
         if markstorlek(plats) > REGION_MAX_DEG:
             continue  # får globflyget i stället för platsens karta (js/region-frame.js): en skiva skulle aldrig visas
-        span = langsta_sida(ram(plats, pid))
+        fr = ram(plats, pid)
+        if over_datumlinjen(fr):
+            continue  # en ram över datumlinjen går inte att bygga än (Tuvalu); står i skippade_datumlinje
+        span = langsta_sida(fr)
         if min_grader <= span <= max_grader:
             kand.append((pid, span))
     kand.sort(key=lambda x: (x[1], x[0]))
     return kand if antal is None else kand[:antal]
+
+
+def skippade_datumlinje(places, finns, typ=None, min_grader=KVAR_MIN, max_grader=KVAR_MAX):
+    """Id för platser som annars hade kommit med i --kvar men har en ram över datumlinjen."""
+    ut = []
+    for pid, plats in places.items():
+        if pid in finns or not plats.get('boundary') or (typ and plats.get('type') != typ) or markstorlek(plats) > REGION_MAX_DEG:
+            continue
+        fr = ram(plats, pid)
+        if over_datumlinjen(fr) and min_grader <= langsta_sida(fr) <= max_grader:
+            ut.append(pid)
+    return sorted(ut)
 
 
 def har_terrang(out=OUT):
@@ -404,6 +424,9 @@ def main():
             print('Inget kvar: alla platser som får platsens karta och har ram på 5–45 grader har redan terräng.')
             return
         ids = [pid for pid, _ in omgang]
+        skippade = skippade_datumlinje(places, har_terrang(), typ=args.typ)
+        if skippade:
+            print(f'Hoppar över {", ".join(skippade)}: ramen ligger över datumlinjen och delas i två skivor, vilket inte är byggt.')
         print(f'Omgång om {len(ids)} platser: {", ".join(f"{pid} ({span:.1f}°)" for pid, span in omgang)}')
         nya = {pid: ram(places[pid], pid) for pid in ids}
         for a, b in overlappar(nya, befintliga_rutor()):
@@ -425,12 +448,26 @@ def main():
     polys = land_polygons(args.land)
     out.mkdir(parents=True, exist_ok=True)
     manifest = []
+    if args.push and (out / 'terrang.json').exists():
+        # återuppta efter ett avbrott: skivor som redan står i manifestet (och finns som fil) görs inte om
+        try:
+            gamla = json.loads((out / 'terrang.json').read_text(encoding='utf-8')).get('skivor', [])
+        except ValueError:
+            gamla = []
+        manifest = [x for x in gamla if (out / x['file']).is_file()]
+        klara = {x['id'] for x in manifest}
+        if klara:
+            print(f'Återupptar: {len(klara)} skivor är redan gjorda i {out.name}/ och görs inte om.')
+        ids = [pid for pid in ids if pid not in klara]
     total = 0
     avkodat = 0.0
     for pid in ids:
         if pid not in places:
             sys.exit(f'Okänd plats: {pid}')
         fr = ram(places[pid], pid)
+        if over_datumlinjen(fr):
+            print(f'{pid}: hoppas över, ramen {fr} ligger över datumlinjen (delas i två skivor, inte byggt)')
+            continue
         ppd, w, h = size_for(fr, GEBCO_PPD) if args.hojd else size_for(fr)
         gray = hojd_gray(fr, args.hojd_z) if args.hojd else np.asarray(crop(relief, fr))
         rgba = tone(gray, land_mask(polys, fr, w, h))
@@ -456,6 +493,8 @@ def main():
         if 'small' in files:
             post['small'] = skivfil(*files['small'])
         manifest.append(post)
+        if args.push:
+            skriv_manifest(out, manifest, kalla='gebco-2026' if args.hojd else 'natural-earth-relief')  # löpande, så att ett avbrott kan återupptas
     print(f'Summa {total / 1024:.0f} kB, {avkodat:.1f} MiB avkodat (följ summan i #3021: minnestaket på mobil)')
     if args.push:
         skriv_manifest(out, manifest, kalla='gebco-2026' if args.hojd else 'natural-earth-relief')
