@@ -17,6 +17,16 @@ const SKANE = { west: 12.45, south: 55.34, east: 14.58, north: 56.46 };
 const OLAND = { west: 16.38, south: 56.19, east: 17.15, north: 57.37 };
 const REGION = { region: true, unit: 1 };
 
+// Uppdateras av tools/skog_skiva.py när en skiva är färdig.
+const SKOG = [
+  'skog-oland', 'skog-sverige', 'skog-skane', 'skog-blekinge', 'skog-gotland',
+  'skog-halland', 'skog-smaland', 'skog-bohuslan', 'skog-dalsland', 'skog-narke',
+  'skog-ostergotland', 'skog-vastergotland', 'skog-sodermanland', 'skog-gastrikland', 'skog-uppland',
+  'skog-vastmanland', 'skog-halsingland', 'skog-harjedalen', 'skog-medelpad', 'skog-varmland',
+  'skog-vasterbotten', 'skog-angermanland', 'skog-dalarna', 'skog-jamtland', 'skog-norrbotten',
+  'skog-lappland',
+];
+
 // Omgång 11–26 (terrang-2, #3018): 78 länder med ram på 5–15 grader, i den ordning de lades in (minst ram först)
 const TERRANG_2 = [
   'terrang-belize', 'terrang-kap-verde', 'terrang-haiti', 'terrang-tonga', 'terrang-ekvatorialguinea',
@@ -35,6 +45,20 @@ const TERRANG_2 = [
   'terrang-venezuela', 'terrang-namibia', 'terrang-angola', 'terrang-somalia', 'terrang-turkmenistan',
   'terrang-afghanistan', 'terrang-vietnam', 'terrang-thailand', 'terrang-libyen', 'terrang-pakistan',
   'terrang-marocko', 'terrang-uzbekistan', 'terrang-turkiet',
+];
+
+// Små ramar under 5 grader med höjder från GEBCO (#3668).
+const TERRANG_SMA = [
+  'terrang-nauru', 'terrang-vatikanstaten', 'terrang-grenada', 'terrang-seychellerna',
+  'terrang-monaco', 'terrang-barbados', 'terrang-san-marino',
+  'terrang-saint-kitts-och-nevis', 'terrang-liechtenstein', 'terrang-singapore', 'terrang-saint-lucia',
+  'terrang-dominica', 'terrang-bahrain', 'terrang-andorra', 'terrang-malta',
+  'terrang-mauritius', 'terrang-saint-vincent-och-grenadinerna', 'terrang-antigua-och-barbuda', 'terrang-luxemburg',
+  'terrang-brunei', 'terrang-komorerna', 'terrang-samoa', 'terrang-trinidad-och-tobago',
+  'terrang-palestina', 'terrang-swaziland', 'terrang-qatar', 'terrang-sao-tome-och-principe',
+  'terrang-libanon', 'terrang-djibouti', 'terrang-kosovo', 'terrang-kuwait',
+  'terrang-rwanda', 'terrang-jamaica', 'terrang-burundi', 'terrang-lesotho',
+  'terrang-el-salvador',
 ];
 
 test('bounds är giltiga bara som fyra tal, väst < öst inom ±180 och syd < nord inom ±90', () => {
@@ -63,9 +87,17 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
   assert.deepEqual(real.map(r => r.id), ['terrang', 'skog']);
   // Skogen (#3022): dagens skog ur ESA WorldCover inbakad i reliefen, först för Öland, med eget märke på kartytan och samma ram som terrängskivan
   const skog = real.find(r => r.id === 'skog');
-  assert.deepEqual(skog.slices.map(x => x.id), ['skog-oland']);
-  assert.deepEqual(skog.slices[0].bounds, real[0].slices.find(x => x.id === 'terrang-oland').bounds, 'samma ram som terrängskivan');
-  assert.deepEqual(skog.slices[0].sources, ['esa-worldcover-2021']);
+  assert.deepEqual(skog.slices.map(x => x.id), SKOG);
+  assert.ok(SKOG.includes('skog-oland'));
+  const ordning = real[0].slices.map(x => x.id.replace(/^terrang-/, 'skog-'));
+  assert.deepEqual(SKOG, ordning.filter(id => SKOG.includes(id)), 'samma ordning som terrängskivorna');
+  for (const skiva of skog.slices) {
+    const terr = real[0].slices[ordning.indexOf(skiva.id)];
+    assert.deepEqual(skiva.bounds, terr.bounds, skiva.id);
+    assert.deepEqual(skiva.sources, ['esa-worldcover-2021']);
+    assert.equal(Math.max(skiva.width, skiva.height), Math.min(800, Math.max(terr.width, terr.height)));
+    assert.ok(!skiva.small && existsSync(new URL(`../${skiva.file}`, import.meta.url)), skiva.id);
+  }
   for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(skog.badge?.[lang] && skog.label?.[lang] && skog.name?.[lang] && skog.note?.[lang], `skog saknar text på ${lang}`);
   assert.match(skog.label.sv, /i dag \(2021\)/, 'märkningen säger att skogen är dagens');
   assert.deepEqual(real[0].slices.map(x => x.id), ['terrang-oland', 'terrang-polen', 'terrang-egypten', 'terrang-island', 'terrang-kenya', 'terrang-taiwan', 'terrang-cypern',
@@ -81,7 +113,7 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
     'terrang-dalsland', 'terrang-narke', 'terrang-ostergotland', 'terrang-vastergotland', 'terrang-sodermanland',
     'terrang-gastrikland', 'terrang-uppland', 'terrang-vastmanland', 'terrang-halsingland', 'terrang-harjedalen',
     'terrang-medelpad', 'terrang-varmland', 'terrang-vasterbotten', 'terrang-angermanland', 'terrang-dalarna',
-    'terrang-jamtland', 'terrang-norrbotten', 'terrang-lappland', ...TERRANG_2]);
+    'terrang-jamtland', 'terrang-norrbotten', 'terrang-lappland', ...TERRANG_2, ...TERRANG_SMA]);
   for (const x of real[0].slices) {
     const ratio = (x.bounds[2] - x.bounds[0]) / (x.bounds[3] - x.bounds[1]);
     assert.ok(Math.abs(x.width / x.height / ratio - 1) < 0.005, `${x.id}: bildens form följer bounds (lika många bildpunkter per grad i båda led)`);
@@ -92,11 +124,25 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
   }
 });
 
+test('skogskartan väljer platsens egen skiva även när ett landskap ryms i Sverige (#3660)', async () => {
+  const { placeBounds } = await import('../js/place-geo.js');
+  const places = read('data/platser.json').places;
+  const skog = groundRows(read('data/bildlager.json')).find(r => r.id === 'skog').slices;
+  const svenska = places.filter(p => p.id === 'sverige' || (p.type === 'landskap' && p.partOf === 'sverige'));
+  assert.equal(svenska.length, 26);
+  for (const plats of svenska) {
+    const ram = placeBounds(plats);
+    for (const ar of [1827, 2021]) {
+      assert.equal(groundSliceFor(skog, ar, ram)?.id, `skog-${plats.id}`, `${plats.id} år ${ar}`);
+    }
+  }
+});
+
 test('varje terrängskiva väljs för sin egen plats och täcker hela platsens ruta, också där grannarnas rutor överlappar delvis (#3018)', async () => {
   const { placeBounds } = await import('../js/place-geo.js');
   const places = read('data/platser.json').places;
   const slices = groundRows(read('data/bildlager.json')).find(r => r.id === 'terrang').slices;
-  assert.ok(slices.length >= 146);
+  assert.ok(slices.length >= 182);
   for (const x of slices) {
     const id = x.id.replace(/^terrang-/, '');
     const place = places.find(p => p.id === id);

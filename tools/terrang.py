@@ -31,6 +31,7 @@ Kör från projektets rot:
     python3 tools/terrang.py --hojd --plats skane blekinge       landskapen ur GEBCO i stället för Natural Earth (#3019)
     python3 tools/terrang.py [--relief SR_HR.tif] [--land ne_10m_land.geojson] [--plats oland polen egypten]
     python3 tools/terrang.py --kvar [N] [--typ country]   de N (standard 5) minsta platserna som får platsens karta (landet högst 15 grader) och har ram på 5–45 grader utan terräng (#3018, #3356)
+    python3 tools/terrang.py --kvar 5 --min-grader 0 --hojd    även små ramar, med finare relief ur GEBCO (#3668)
     python3 tools/terrang.py --visa-kvar     bara listan över dem som återstår, utan nedladdning
     python3 tools/terrang.py --kvar 99 --typ country --push terrang-1   hemifrån: alla länder som återstår, bilderna i inkommande/terrang-1/
                                              och uppladdade på grenen inkommande/terrang-1 (#3018, beslutet att hämta hemifrån)
@@ -51,6 +52,7 @@ import re
 import sys
 import shutil
 import tempfile
+import time
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -264,8 +266,8 @@ def round_size(fr):
     return size_for(fr)[1:]
 
 
-def save(rgba, path, w, h):
-    Image.fromarray(rgba, 'RGBA').resize((w, h), Image.LANCZOS).save(path, 'WEBP', quality=QUALITY, alpha_quality=ALPHA_QUALITY, method=6)
+def save(rgba, path, w, h, quality=QUALITY):
+    Image.fromarray(rgba, 'RGBA').resize((w, h), Image.LANCZOS).save(path, 'WEBP', quality=quality, alpha_quality=ALPHA_QUALITY, method=6)
 
 
 def ram(place, pid):
@@ -396,10 +398,12 @@ def main():
     ap.add_argument('--relief', help='SR_HR.tif (annars hämtas SR_HR.zip)')
     ap.add_argument('--land', help='ne_10m_land.geojson (annars hämtas den)')
     ap.add_argument('--hojd-z', type=float, metavar='Z', help=f'med --hojd: höjdlägesfaktor (standard {HOJD_Z:g}; lägre för berg)')
-    ap.add_argument('--hojd', action='store_true', help='skivan ur GEBCO_2026 (höjddata, 240 px/grad) i stället för Natural Earth, för landskap och små platser (#3019); kräver --plats')
+    ap.add_argument('--hojd', action='store_true', help='skivan ur GEBCO_2026 (höjddata, 240 px/grad) i stället för Natural Earth, för landskap och små platser (#3019); kräver --plats eller --kvar')
     ap.add_argument('--plats', nargs='+', help='id i data/platser.json; marginalen står i PLATSER (standard: de som står där)')
     ap.add_argument('--kvar', nargs='?', type=int, const=KVAR_ANTAL, metavar='N',
                     help=f'de N (standard {KVAR_ANTAL}) minsta platserna med ram på {KVAR_MIN:g}–{KVAR_MAX:g} grader som saknar terräng')
+    ap.add_argument('--min-grader', type=float, metavar='GRADER',
+                    help=f'undre gräns för ramens längsta sida med --kvar och --visa-kvar (standard {KVAR_MIN:g})')
     ap.add_argument('--typ', help='med --kvar och --visa-kvar: bara en platstyp i data/platser.json (till exempel country)')
     ap.add_argument('--push', metavar='NAMN', help='lägg skivorna i inkommande/NAMN/ i stället för images/karta/ och pusha dem på grenen inkommande/NAMN '
                     '(för körning hemifrån, när adressen är spärrad i molnet)')
@@ -408,25 +412,37 @@ def main():
     places = {p['id']: p for p in json.loads((ROOT / 'data' / 'platser.json').read_text(encoding='utf-8'))['places']}
     if args.kvar is not None and args.plats:
         ap.error('--kvar och --plats går inte att kombinera')
-    if args.hojd and (args.kvar is not None or args.visa_kvar or not args.plats or args.relief):
-        ap.error('--hojd går bara att kombinera med --plats (och --land, --push)')
-    if args.visa_kvar:
-        kvar = kvar_platser(places, har_terrang(), antal=None, typ=args.typ)
-        print(f'{len(kvar)} platser med ram på {KVAR_MIN:g}–{KVAR_MAX:g} grader saknar terräng, minst ram först:')
-        for pid, span in kvar:
-            print(f'  {pid}\t{span:.1f} grader')
-        if kvar:
-            print(f'Nästa omgång: python3 tools/terrang.py --kvar {KVAR_ANTAL}')
-        return
-    if args.kvar is not None:
-        omgang = kvar_platser(places, har_terrang(), antal=args.kvar, typ=args.typ)
+    urval = args.kvar is not None or args.visa_kvar
+    if args.min_grader is not None and (not urval or not 0 <= args.min_grader <= KVAR_MAX):
+        ap.error(f'--min-grader kräver --kvar eller --visa-kvar och ett tal mellan 0 och {KVAR_MAX:g}')
+    if args.hojd and (not (args.plats or urval) or args.relief):
+        ap.error('--hojd kräver --plats, --kvar eller --visa-kvar och kan inte användas med --relief')
+    if urval:
+        minimum = KVAR_MIN if args.min_grader is None else args.min_grader
+        finns = har_terrang()
+        omgang = kvar_platser(places, finns, antal=None if args.visa_kvar else args.kvar,
+                              min_grader=minimum, typ=args.typ)
+        skippade = skippade_datumlinje(places, finns, typ=args.typ, min_grader=minimum)
+        if skippade and (args.min_grader is not None or (omgang and not args.visa_kvar)):
+            print(f'Hoppar över {", ".join(skippade)}: ramen går över datumlinjen och behöver delas i två skivor.')
+        if args.visa_kvar:
+            print(f'{len(omgang)} platser med ram på {minimum:g}–{KVAR_MAX:g} grader saknar terräng, minst ram först:')
+            for pid, span in omgang:
+                print(f'  {pid}\t{span:.1f} grader')
+            if omgang:
+                kommando = f'python3 tools/terrang.py --kvar {KVAR_ANTAL}'
+                if args.min_grader is not None:
+                    kommando += f' --min-grader {minimum:g}'
+                if args.typ:
+                    kommando += f' --typ {args.typ}'
+                if args.hojd:
+                    kommando += ' --hojd'
+                print(f'Nästa omgång: {kommando}')
+            return
         if not omgang:
-            print('Inget kvar: alla platser som får platsens karta och har ram på 5–45 grader har redan terräng.')
+            print(f'Inget kvar: inga byggbara ramar på {minimum:g}–{KVAR_MAX:g} grader saknar terräng.')
             return
         ids = [pid for pid, _ in omgang]
-        skippade = skippade_datumlinje(places, har_terrang(), typ=args.typ)
-        if skippade:
-            print(f'Hoppar över {", ".join(skippade)}: ramen ligger över datumlinjen och delas i två skivor, vilket inte är byggt.')
         print(f'Omgång om {len(ids)} platser: {", ".join(f"{pid} ({span:.1f}°)" for pid, span in omgang)}')
         nya = {pid: ram(places[pid], pid) for pid in ids}
         for a, b in overlappar(nya, befintliga_rutor()):
@@ -461,7 +477,7 @@ def main():
         ids = [pid for pid in ids if pid not in klara]
     total = 0
     avkodat = 0.0
-    for pid in ids:
+    for nr, pid in enumerate(ids):
         if pid not in places:
             sys.exit(f'Okänd plats: {pid}')
         fr = ram(places[pid], pid)
@@ -469,11 +485,23 @@ def main():
             print(f'{pid}: hoppas över, ramen {fr} ligger över datumlinjen (delas i två skivor, inte byggt)')
             continue
         ppd, w, h = size_for(fr, GEBCO_PPD) if args.hojd else size_for(fr)
+        if args.hojd and args.kvar is not None and nr:
+            # Sprid ut små OPeNDAP-uttag. Ingen automatisk omhämtning vid HTTP 429 (#3668).
+            time.sleep(10)
         gray = hojd_gray(fr, args.hojd_z) if args.hojd else np.asarray(crop(relief, fr))
         rgba = tone(gray, land_mask(polys, fr, w, h))
         files = {}
         path = out / f'terrang-{pid}.webp'
-        save(rgba, path, w, h)
+        liten = args.kvar is not None and langsta_sida(fr) < KVAR_MIN
+        if liten:
+            # Små ramar (#3668) får en enda bild, utan att förstora källans minsta utsnitt.
+            if not (rgba[..., 3] > 8).any():
+                print(f'{pid}: hoppas över, ingen synlig relief på land i ramen')
+                continue
+            skala = min(1.0, SMALL_SIDE / max(w, h))
+            w, h = max(1, round(w * skala)), max(1, round(h * skala))
+            ppd *= skala
+        save(rgba, path, w, h, quality=70 if liten else QUALITY)
         files['file'] = (path, w, h)
         if max(w, h) > SMALL_FROM:
             k = SMALL_SIDE / max(w, h)

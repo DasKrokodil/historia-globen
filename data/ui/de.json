@@ -278,6 +278,8 @@
   "focus.facts": "Fakten",
   "focus.prevEvent": "Vorheriges Ereignis",
   "focus.nextEvent": "Nächstes Ereignis",
+  "focus.scrub": "Zeit vorspulen",
+  "focus.eventCount": "Ereignis {n} von {total}",
   "focus.prevShort": "‹ Vorheriges",
   "focus.nextShort": "Nächstes ›",
   "focus.exit": "Zurück zur ganzen Zeit",
@@ -431,6 +433,11 @@
   "theme.lines.everything": "Alle Linien werden in voller Stärke angezeigt.",
   "theme.lines.off": "Die Ebene {layer} ist ausgeschaltet, daher sind keine Linien zu sehen. „Linien des Themas anzeigen“ schaltet sie ein.",
   "theme.layersOn": "Die Ebenen {layers} wurden eingeschaltet, damit das Thema sichtbar ist.",
+  "theme.contents": "Inhalt ({count})",
+  "theme.layers.title": "Kartenebenen",
+  "theme.current": "Aktuell",
+  "theme.aboutButton": "Über das Thema",
+  "justnu.openTheme": "Karte zum Thema {name} öffnen",
   "focus.tab.places": "Länder und Landschaften",
   "focus.note.places": "Verfolgen Sie einen Ort: die Ereignisse auf dem Globus innerhalb der heutigen Grenze des Ortes, in zeitlicher Reihenfolge. Es ist eine Auswahl von Orten, nicht alle. Der Ort zeigt alle seine Ereignisse unabhängig von Ihrer Kategorienwahl; Ihre Kategorien gelten wieder, wenn Sie beenden.",
   "place.label": "Ort",
@@ -1441,5 +1448,7 @@
   "quote.strip.hideOriginal": "Original ausblenden",
   "quote.strip.less": "Weniger anzeigen",
   "quote.strip.more": "Ganz anzeigen",
+  "quote.strip.close": "Zitat des Tages ausblenden (bleibt unter Mehr)",
+  "quote.restoreStrip": "Zitat wieder unter der Jahreszahl anzeigen",
   "quote.strip.originalLang": "Original anzeigen ({lang})"
 }

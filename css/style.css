@@ -394,13 +394,15 @@ body {
   flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
   border: 0; border-radius: 50%; background: transparent; color: var(--brass); font-size: 18px; line-height: 1;
 }
+.just-nu-open { pointer-events: auto; cursor: pointer; display: inline-flex; align-items: center; min-height: 28px; min-width: 24px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--brass-deep); text-underline-offset: 3px; }
+.just-nu-open:hover { color: var(--brass-light); text-decoration-color: var(--brass); }
 .just-nu-x:hover { background: color-mix(in srgb, var(--brass) 22%, transparent); color: var(--brass-light); }
 .just-nu-reset {
   min-height: 28px; padding: 0 12px; border: 1px solid var(--brass-deep); border-radius: 999px;
   background: color-mix(in srgb, var(--night-2) 92%, transparent); color: var(--brass); font-size: 12px; line-height: 1.3;
 }
 .just-nu-reset:hover { border-color: var(--brass); color: var(--brass-light); }
-.just-nu :is(.just-nu-x, .just-nu-reset):focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.just-nu :is(.just-nu-x, .just-nu-reset, .just-nu-open):focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .year-readout:has(.year-jump.fine) ~ .just-nu { margin-top: 10px; }
 @media (pointer: coarse) {
   .just-nu-x, .just-nu-reset { position: relative; }
@@ -1205,12 +1207,18 @@ body {
 .qs-source, .qs-toggle, .qs-more { cursor: pointer; position: relative; min-height: 24px; min-width: 44px; justify-content: center; pointer-events: auto; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; font: inherit; color: var(--brass-light); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .qs-source::after, .qs-toggle::after, .qs-more::after { content: ""; position: absolute; inset: -10px -6px; }
 .qs-more[hidden] { display: none; }
+.qs-head { display: flex; align-items: center; flex-wrap: wrap; }
+.qs-close { pointer-events: auto; cursor: pointer; margin-left: auto; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--brass); font-size: 18px; line-height: 1; }
+.qs-close { position: relative; }
+.qs-close::after { content: ""; position: absolute; inset: -8px; } /* tryckyta 44 × 44 px utan att raden växer (#1309) */
+.qs-close:hover { background: color-mix(in srgb, var(--brass) 22%, transparent); color: var(--brass-light); }
+.qs-close:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .qs-source:hover, .qs-toggle:hover, .qs-more:hover { color: var(--parchment); }
 .qs-source:focus-visible, .qs-toggle:focus-visible, .qs-more:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
 .qs-original { margin: 4px 0 0; padding-left: 8px; border-left: 2px solid var(--brass); font-family: var(--f-display); font-size: 15px; line-height: 1.4; color: var(--parchment); overflow-wrap: anywhere; }
 .qs-original[hidden] { display: none; }
 .app.touring .quote-strip, .app.lesson .quote-strip, .app.lesson-notice .quote-strip, .app.presentation-mode .quote-strip, .app.region-view .quote-strip,
-.app.focusing.focus-var .quote-strip, .app.comparing .quote-strip, .app:has(#flat-view:not([hidden])) .quote-strip, body:has(.religion-legend:not([hidden])) .quote-strip, body:has(.places-here:not([hidden])) .quote-strip { display: none; } /* Platt karta och Jämför: raden täckte kartans övre del och knappar (UX-granskning av #3560). Teckenförklaringen (Lager på) ligger under rubrikplattan i samma kolumn och behöver platsen. Länder och landskap här (#1954) ligger på samma plats som raden och lades ovanpå den (UX-granskning inför 6.8.0, A2). */
+.app.focusing .quote-strip, .app.comparing .quote-strip, .app:has(#flat-view:not([hidden])) .quote-strip, body:has(.religion-legend:not([hidden])) .quote-strip, body:has(.places-here:not([hidden])) .quote-strip { display: none; } /* Platt karta och Jämför: raden täckte kartans övre del och knappar (UX-granskning av #3560). Teckenförklaringen (Lager på) ligger under rubrikplattan i samma kolumn och behöver platsen. Länder och landskap här (#1954) ligger på samma plats som raden och lades ovanpå den (UX-granskning inför 6.8.0, A2). */
 @media (max-height: 480px) and (orientation: landscape) { .quote-strip { display: none; } }
 /* Smal vy: tätare rad, så att den tar så lite av globen som möjligt och hit-ytan under länkarna (44 px) inte täcker kartan precis under raden */
 @media (max-width: 760px) {
@@ -1538,6 +1546,8 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .theme-pick:hover { background: color-mix(in srgb, var(--brass) 14%, transparent); border-color: var(--brass-deep); }
 .theme-pick:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .theme-pick-name { font: 400 17px/1.2 var(--f-display); }
+.theme-pick.is-current { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 12%, transparent); }
+.theme-pick-now { margin-left: 6px; font: 600 11px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--brass-light); }
 .theme-pick-sub { font: 500 12px/1.3 var(--f-mono); color: var(--brass); }
 .theme-menu-status { padding: 8px 10px; font: 400 13px/1.4 var(--f-body); color: var(--parchment-dim); }
 .tour-menu { width: min(360px, calc(100vw - 32px)); }
@@ -2323,6 +2333,8 @@ details.used-by summary:hover { color: var(--parchment); }
 .focus-label { font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .focus-title { font: 400 16px/1.2 var(--f-display); }
 .focus-state { font: 400 12px/1 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
+.focus-event-count { font: 400 12px/1 var(--f-mono); color: var(--parchment); white-space: nowrap; } /* Händelse n av Y i ett tema (#3650) */
+.focus-event-count[hidden] { display: none; }
 .focus-action {
   font: 600 12px/1 var(--f-mono); color: var(--night); background: var(--brass);
   border: 1px solid var(--brass); border-radius: 999px; padding: 7px 11px; cursor: pointer; white-space: nowrap;
@@ -2337,6 +2349,16 @@ details.used-by summary:hover { color: var(--parchment); }
   .app.focusing.folj-plats.place-sequence .controls { margin-bottom: 0; } /* stegknapparna är dolda (#3563): raden är tom och behöver ingen luft */
   .app.folj-plats .focus-event-step .step-long { display: none; }
   .app.folj-plats .focus-event-step .step-short { display: inline; }
+  /* Ett tema som hoppar (#3650): samma korta stegtexter, och raderna i ordningen titel och Spela, Föregående med antal och Nästa, Spola tiden med utgångarna, så att
+     Följ-raden blir tre rader och arket inte trycks upp över globen */
+  .app.focusing.place-sequence:not(.folj-plats) .focus-event-step .step-long { display: none; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-event-step .step-short { display: inline; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-prev-event { order: 1; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-event-count { order: 2; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-next-event { order: 3; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-scrub { order: 4; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-facts { order: 5; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-exit { order: 6; }
 }
 .focus-notice {
   position: absolute; z-index: var(--z-fokus); left: 50%; bottom: 118px; transform: translateX(-50%);
@@ -2381,7 +2403,7 @@ details.used-by summary:hover { color: var(--parchment); }
   .link-notice, .focus-notice:not([hidden]) ~ .link-notice { top: calc(env(safe-area-inset-top, 0px) + 96px); bottom: auto; }
   /* Lektionsbandet (#795) skjuter ner årtalet: raden följer med, 90 px under årtalets överkant som annars (masthead + 90 px, rad 992–1003) */
   /* Tidsintervallets rad (#755) är högre än sin text, eftersom knappen Tillbaka till ett år har 44 px hög träffyta: raden ligger under den */
-  body:has(.range-bar:not([hidden])) .link-notice { top: calc(env(safe-area-inset-top, 0px) + 126px); }
+  body:has(.range-bar:not([hidden])) .link-notice { top: max(calc(env(safe-area-inset-top, 0px) + 126px), calc(var(--range-bar-bottom, 0px) + 8px)); } /* under intervallraden även när den har fler rader (#3691) */
   .app.lesson .link-notice { top: calc(env(safe-area-inset-top, 0px) + 152px); }
   .app.lesson-teacher .link-notice { top: calc(env(safe-area-inset-top, 0px) + 182px); }
   .app.lesson-notice .link-notice { top: calc(env(safe-area-inset-top, 0px) + 202px); }
@@ -3616,11 +3638,21 @@ span.theme-event:hover { background: none; outline: none; }
 .theme-exit { margin: 2px 0 6px; }
 /* Temakortet (#3465): Det här ingår, Börja vid första händelsen och växeln för linjerna, direkt under namnet */
 .theme-scope { margin: 4px 0 10px; padding: 8px 10px 6px; border: 1px solid var(--card-line); border-radius: 8px; }
-.theme-scope-text { margin: 0 0 8px; font: 500 12.5px/1.35 var(--f-mono); color: var(--card-ink); }
+.theme-scope-text { margin: 2px 0 8px; font: 500 12.5px/1.35 var(--f-mono); color: var(--card-ink); }
 .theme-scope-actions { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .theme-scope-actions .chip-btn { min-height: 32px; box-sizing: border-box; }
 .theme-scope-note { margin: 6px 0 0; line-height: 1.4; color: var(--card-dim); font-size: 12.5px; }
 .theme-scope-note[hidden] { display: none; }
+.theme-scope-actions { margin: 0 0 10px; }
+.theme-layers .theme-scope-actions { margin: 4px 0 0; }
+.theme-layers[hidden] { display: none; }
+.theme-layers .theme-scope-actions { margin-top: 4px; }
+/* Temats Innehåll (#3651): numrerad lista; rubriken följer med när en lång lista rullas (Personer har 115) */
+.theme-events-numbered { list-style: decimal; padding-left: 2.4em; display: block; }
+.theme-events-numbered > li { padding-left: 2px; margin: 2px 0; }
+.theme-events-numbered > li::marker { font: 400 12px/1 var(--f-mono); color: var(--card-dim); }
+.theme-event[aria-current="true"] { box-shadow: inset 3px 0 0 var(--card-accent); padding-left: 8px; } /* ingen färgad bakgrund: kontrasten för årtalet ska hålla 4,5:1 (#1713) */
+.detail-selection .theme-event-list[open] > summary { position: sticky; top: 0; z-index: 1; background: var(--card-bg); }
 .place-flat { margin-right: 6px; }
 /* Platsens kort (#1790): Sluta följa platsen är en textlänk sist, och i regionvyn har rutan redan Lämna regionvyn, så kortets knapp göms där */
 .place-exit { display: inline-block; margin: 10px 0 2px; }

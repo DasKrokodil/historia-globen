@@ -25,7 +25,7 @@ export function entry(app) {
     const linesText = lines ? ui('theme.scope.lines')[lines === 1 ? 0 : 1].replace('{count}', lines) : '';
     const year = app.timeline.format(Math.round(f.from));
     // Lagren som temat slog på när det började (#3646) står i samma rad, så att en tom glob aldrig är en gåta
-    const turnedOn = f.layersOn?.length ? ` ${ui('theme.layersOn', { layers: f.layersOn.join(', ') })}` : '';
+    const turnedOn = f.layersOn?.length ? `. ${ui('theme.layersOn', { layers: f.layersOn.join(', ') })}` : '';
     return {
       text: `${events}${linesText}${turnedOn}`,
       start: { text: ui('theme.scope.start', { year }) },
@@ -33,11 +33,18 @@ export function entry(app) {
         note: layerOff ? ui('theme.lines.off', { layer: ui('layer.routes') }) : ui(f.linesOnly ? 'theme.lines.onlyTheme' : 'theme.lines.everything') },
     };
   }
+  /** Raden i Innehåll som hör till året: den som visas, annars den senaste som har börjat (#3651); före första raden ingen. */
+  function currentEvent(f) {
+    const shown = f.themeEvents.find(e => e.id === app.state.selectedId);
+    if (shown) return shown;
+    const year = app.timeline.year;
+    return [...f.themeEvents].reverse().find(e => e.start <= year) ?? null;
+  }
   /** Temats introduktionskort (#398), med händelserna i tidsordning. Knappen Fakta i fokusraden öppnar det igen. */
   function showCard(f) {
     app.store.setSelected(null);
     panel.showSelection({ label: ui('theme.label'), name: f.theme.name, intro: f.theme.intro, notes: [ui('theme.filters')],
-      summary: ui('theme.events', { count: f.themeEvents.length }), events: f.themeEvents, sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
+      summary: ui('theme.contents', { count: f.themeEvents.length }), currentId: currentEvent(f)?.id ?? null, events: f.themeEvents, sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
       scope: { ...scopeOf(f), onStart: () => startAtFirst(f), onToggleLines: () => toggleLines(f) } });
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     $('app').classList.add('has-detail');
