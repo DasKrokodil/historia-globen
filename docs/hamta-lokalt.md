@@ -281,3 +281,13 @@ Förstudiens verktyg `tools/hyde_forstudie.py` (numpy och Pillow, bete och stege
 | `Kunde inte pusha automatiskt` | Använd uppladdningen på GitHub ovan. Filerna ligger kvar. |
 
 Skriptet gör inget annat än att hämta och spara filer i `inkommande/` (och, med `--push`, committa den mappen på en egen gren). Det skickar ingen information om dig: användaragenten har bara projektets publika adress.
+
+## Skogsdata, ESA WorldCover (#3022)
+
+Källkontrollen: [granskningar/2026-12-11-skogsdata-kallkontroll.md](granskningar/2026-12-11-skogsdata-kallkontroll.md). Rutorna för Öland (två Cloud Optimized GeoTIFF, cirka 24 och 56 MB, CC BY 4.0) hämtas med det vanliga `--urls`-läget; adresserna står i `docs/utkast/issue-3022/esa-worldcover-oland.txt`:
+
+```bash
+python3 tools/hamta_lokalt.py --namn skog-1 --urls docs/utkast/issue-3022/esa-worldcover-oland.txt --original --max-mb 120 --push
+```
+
+Filerna har sju bildnivåer; Pillow läser dem med `Image.seek(n)`, och nivå 3 (4 500 × 4 500 bildpunkter per ruta) räcker för platsens karta. Klasserna är WorldCover-koderna (till exempel 10 = träd). Polen (15 rutor, cirka 1,1 GB) hämtas inte här: GitHub tar inte filer över 100 MB, så den omgången ska avgöras efter att Öland setts. Skriv sedan till Claude Code: "Grenen `inkommande/skog-1` finns". Märkningen ska säga att skogen är dagens, inte skogen vid händelsens tid.

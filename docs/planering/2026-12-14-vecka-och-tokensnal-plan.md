@@ -18,14 +18,32 @@ python3 tools/hamta_lokalt.py --namn bildsok-nya --bildsok hirs-i-cishan,ris-vid
 
 Säger skriptet att Wikimedia ber dig vänta: vänta tio minuter och kör samma kommando igen. Skriptet lägger upp grenen `inkommande/bildsok-nya`. Skriv sedan "Grenen `inkommande/bildsok-nya` finns" till en agent (Claude Code eller Andreas agenter) när någon har tillgång.
 
-### Kan vänta, men kräver dator
+### Gör också nu (efter önskemål 2026-12-14): terrängskivor och skogsdata
 
-- **Terrängskivor för 79 länder:** `python3 tools/terrang.py --kvar 99 --typ country --push terrang-2` (kräver numpy och pillow, hämtar cirka 40 MB från naciscdn.org, 30–45 minuter). Kan kanske göras i molnet av en agent, prova det först.
-- **Teman Oceanien teknik/medicin (#3204) och kolonisation:** kräver först en tillagd omgång i `TEMAN` i `tools/hamta_lokalt.py`, så ingen nedladdning går att köra än.
-- **#3022 skogsdata:** väntar på DasKrokodils ja.
-- **#2641/MetBull** ger 403 från molnet, och **#2612/#2615** behöver källor på archive.org/Commons som molnet inte når (de bär `behöver hjälp`).
-- **#2582 steg 3** kräver webbläsare på dator eller skrivare.
-- **#2027 Eritrea:** valfri enskild `--fil`.
+**Terrängskivor för alla länder som återstår** (79 länder, ungefär 40 MB nedladdning och 30–45 minuter; kräver `numpy` och `Pillow`, installera vid behov med `pip install numpy pillow`). Verktyget hittar själv vad som återstår, så samma kommando räcker och kan köras om efter ett avbrott:
+
+```bash
+python3 tools/terrang.py --kvar 99 --typ country --push terrang-2
+```
+
+**Skogsdata, Öland (#3022):** ESA WorldCover 2021, två rutor, cirka 80 MB, CC BY 4.0 (källkontrollen: `docs/granskningar/2026-12-11-skogsdata-kallkontroll.md`). Adresserna ligger i `docs/utkast/issue-3022/esa-worldcover-oland.txt`; kommandot är provkört (båda filerna hämtades utan fel):
+
+```bash
+python3 tools/hamta_lokalt.py --namn skog-1 --urls docs/utkast/issue-3022/esa-worldcover-oland.txt --original --max-mb 120 --push
+```
+
+Skriv sedan "Grenen `inkommande/skog-1` finns" till en agent. Agenten läser de nedskalade nivåerna i filerna (Pillow klarar det, provat) och gör ett testbygge av Öland som skärmbild till DasKrokodils beslut; inget publiceras. **Polen** (15 rutor, cirka 1,1 GB) hämtas inte nu: en del rutor kan vara över GitHubs gräns på 100 MB per fil, och det ska avgöras först efter att Öland setts.
+
+### Behöver ingen nedladdning (nätet är öppet i molnet)
+
+Den här miljön har obegränsad nätåtkomst, så följande kräver ingen dator från dig; en agent öppnar sidorna direkt (webbläsarverktyget i molnet), förutom där det står annat:
+
+- **Källorna för vändpunktspiloten #2612** (Britannica, JFK-biblioteket, Navy History) och **Oceanien #3204** (Te Ara, NZ History, hokulea.com m.fl.). Nätblocket i Andreas miljö var skälet till att de stod stilla; det avgör inte här.
+- **#2615 Tro utan stat:** källsidorna (archive.org, Commons) öppnas på samma sätt. Vad som gäller Commons-filer: kör `--fil` hemifrån om Wikimedia svarar 429.
+- **Meteoritkatalogen (#2641, MetBull):** gav 403 från molnet. Ingen enkel nedladdning finns; punkten får vänta och är ingen blockerare.
+- **#2027 Eritrea 1993–1995:** nedladdningen hjälper inte. Commons-filen är redan läst och har 14 blad på ena sidan och omkring 12 på den andra, så den får inte användas; luckan står kvar (rapporten `docs/granskningar/2026-11-11-rikessymboler.md`). Förslag: låt luckan stå och stäng #2027.
+- **#2582 steg 3** (provutskrift A4/A3) kräver skrivare, inte nedladdning; provutskrifterna finns på grenen och kan ses som bilder.
+- **Teman Oceanien teknik/medicin (#3204) och kolonisation:** urvalet saknar Wikidata-id, så `--teman` har inget att hämta; agenten tar sidorna direkt i molnet enligt ovan.
 
 ### Städa efteråt (hemifrån eller från telefonen)
 
