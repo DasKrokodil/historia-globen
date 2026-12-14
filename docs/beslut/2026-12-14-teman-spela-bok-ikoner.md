@@ -19,6 +19,10 @@ DasKrokodil svarade **ja** på alla tio frågorna i #3633 (UX-rapporten [2026-12
 
 Spela spolade 8 490 år i Teknik och medicin eftersom bara händelser märkta `top` eller `major` är hållplatser, medan Himlen och Mat stannar vid alla: beteendet var slumpartat mellan teman. Fyra blinda persona-agenter (gnällpasset) ville alla ha hoppet mest, och tog upp det som saknades i förslagen: tom glob vid temastart, Tillbaka till fel år, en Fakta-knapp som ser död ut och ett citat som inte går att stänga. De rangordnade ikoner och teckningar sist, och ville ha en lättare bok. Allt är hypoteser tills riktiga besökare provat (docs/produkt/07).
 
+## Ändrade tidigare beslut
+
+- **Ett tema slår på sina lager när det börjar (#3646, punkt 3).** [2026-12-12-teman-knapp-och-temakort.md](2026-12-12-teman-knapp-och-temakort.md) sa att lagret Resor och handelsvägar slås på först när besökaren trycker Visa temats linjer. Nu slås **Händelser** på när temat börjar (och **Resor och handelsvägar** om temat har linjer), om de är av; temakortet säger det ("Lagren Händelser och Linjer slogs på så att temat syns. De stängs av igen när du avslutar temat."), och lagren återställs vid avslut enligt [2026-12-12-tema-forvarning-och-aterstallning.md](2026-12-12-tema-forvarning-och-aterstallning.md) (oförändrat). Står lagren redan på, eller har temats vy slagit på dem, ändras inget och ingen rad visas. Växeln Visa temats linjer är oförändrad.
+
 ## Följer av
 
 Inga nya beroenden, ingen ny arkitektur, inget nytt datafält utom `icon` (punkt 8). Ny gränssnittstext läggs i alla fem språkfilerna i varje delissue. UX-granskning av ytorna sker i batch före release (beslut 2026-11-23).

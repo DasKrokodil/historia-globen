@@ -171,6 +171,7 @@
   "theme.lines.onlyTheme": "Temats linjer syns i full styrka, övriga linjer är dämpade.",
   "theme.lines.everything": "Alla linjer syns i full styrka.",
   "theme.lines.off": "Lagret {layer} är av, så inga linjer syns. Visa temats linjer slår på det.",
+  "theme.layers.on": ["Lagret {layers} slogs på så att temat syns. Det stängs av igen när du avslutar temat.", "Lagren {layers} slogs på så att temat syns. De stängs av igen när du avslutar temat."],
   "focus.tab.places": "Länder och landskap",
   "focus.note.places": "Följ en plats: händelserna på globen som ligger inom platsens dagens gräns, i tidsordning. Det är ett urval av platser, inte alla. Platsen visar alla sina händelser oavsett kategorival; dina kategorier gäller igen när du avslutar.",
   "place.label": "Plats",

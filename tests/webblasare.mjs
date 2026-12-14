@@ -6206,6 +6206,52 @@ async function run(browser, vp) {
     } finally { await lp.close(); }
   });
 
+  // #3646: ett tema slår på lagren Händelser (och Linjer om temat har linjer) när det börjar, så att globen inte är tom när "Visste du?" är förvalt,
+  // säger det i kortet, och lagren är som förut när temat avslutas (MODE_RULES.fokus.restoreFor, #3467).
+  await check('temat slår på lagren Händelser och Linjer vid start, säger det i kortet och återställer vid avslut (#3646)', async () => {
+    const readJson = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
+    const theme = readJson('data/teman.json').themes.find(t => t.id === 'teknik');
+    if (!theme || theme.view) throw new Error('datan har ändrats: temat teknik har en vy eller saknas; uppdatera kontrollen');
+    const narrow = vp.width <= 760;
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=3646`); // ingen adress med lager: startvyn är Visste du? (bara Visste du?-korten)
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const layersNow = () => lp.evaluate(() => Object.fromEntries([...document.querySelectorAll('input[data-layer]')].map(i => [i.dataset.layer, i.checked])));
+      // Startvyn: Händelser och Linjer är av (förvalet är Visste du?)
+      const before = await layersNow();
+      if (before.events || before.routes) throw new Error(`startvyn har redan Händelser eller Linjer på: ${JSON.stringify(before)}`);
+      if (narrow) await lp.click('#more-toggle');
+      await lp.click('#btn-themes');
+      await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await lp.click('#theme-list [data-key="theme:teknik"]');
+      await lp.waitForSelector('#detail [data-scope-layers]', { state: 'attached', timeout: T.step });
+      const during = await layersNow();
+      if (!during.events) throw new Error('Händelser slogs inte på när temat började');
+      const note = (await lp.textContent('[data-scope-layers]')).trim().replace(/\s+/g, ' ');
+      if (await lp.isHidden('[data-scope-layers]')) throw new Error('kortet säger inte att lager slogs på');
+      if (!/^Lagre[tn] .*Händelser.* slogs på så att temat syns/.test(note) || /\{\w+\}/.test(note)) throw new Error(`raden om lagren säger "${note}"`);
+      const hasLines = /· \d+ linje/.test(await lp.textContent('[data-scope-text]'));
+      if (hasLines !== !!during.routes) throw new Error(`temat ${hasLines ? 'har' : 'har inga'} linjer men Linjer är ${during.routes ? 'på' : 'av'}`);
+      // Temats händelser syns på globen (inte en tom glob): märken i temats spann finns i Samtidigt-märket eller på kartan
+      if (await lp.evaluate(() => document.getElementById('focus-bar').hidden)) throw new Error('temat följs inte');
+      // Avsluta: lagren är som före temat
+      await lp.evaluate(() => document.querySelector('#focus-exit')?.click());
+      await lp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      const after = await layersNow();
+      if (JSON.stringify(after) !== JSON.stringify(before)) throw new Error(`lagren återställdes inte: före ${JSON.stringify(before)}, efter ${JSON.stringify(after)}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return `teknik: ${note.slice(0, 60)}…; återställt vid avslut`;
+    } finally { await lp.close(); }
+  });
+
   // #3639: knappen Börja vid första händelsen, klockan och raden "Vi hoppade från … till …" säger samma år, och det är året temats första händelse
   // börjar på (Teknik och medicin: 7051 f.Kr., inte 7100 f.Kr. som reglagets grova steg i djup tid gav i klockan och knappen).
   await check('temat Teknik och medicin: knapp, klocka och rad säger samma startår som första händelsen (#3639)', async () => {

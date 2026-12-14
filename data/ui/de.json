@@ -430,6 +430,7 @@
   "theme.lines.onlyTheme": "Die Linien des Themas werden in voller Stärke angezeigt, die übrigen Linien sind abgeschwächt.",
   "theme.lines.everything": "Alle Linien werden in voller Stärke angezeigt.",
   "theme.lines.off": "Die Ebene {layer} ist ausgeschaltet, daher sind keine Linien zu sehen. „Linien des Themas anzeigen“ schaltet sie ein.",
+  "theme.layers.on": ["Die Ebene {layers} wurde eingeschaltet, damit das Thema zu sehen ist. Sie wird wieder ausgeschaltet, wenn Sie das Thema beenden.", "Die Ebenen {layers} wurden eingeschaltet, damit das Thema zu sehen ist. Sie werden wieder ausgeschaltet, wenn Sie das Thema beenden."],
   "focus.tab.places": "Länder und Landschaften",
   "focus.note.places": "Verfolgen Sie einen Ort: die Ereignisse auf dem Globus innerhalb der heutigen Grenze des Ortes, in zeitlicher Reihenfolge. Es ist eine Auswahl von Orten, nicht alle. Der Ort zeigt alle seine Ereignisse unabhängig von Ihrer Kategorienwahl; Ihre Kategorien gelten wieder, wenn Sie beenden.",
   "place.label": "Ort",

@@ -2,7 +2,7 @@
 // Temats linjer (#3465) räknas ur route.event mot temats händelser (js/theme-lines.js); temat visar dem i full styrka och dämpar övriga
 // linjer (js/layers/lines.js, emphasis) tills besökaren väljer Visa alla linjer i temakortet.
 import { loadThemes, loadRoutes, t, isVisibleReview } from '../model.js';
-import { ui } from '../i18n.js';
+import { ui, LANG } from '../i18n.js';
 import { formatYearSpan } from '../controllers/facts.js';
 import { hasPoint } from '../global-events.js';
 import { langs, pointCenter, selectionSpan, warnHuntImpossible } from './util.js';
@@ -26,10 +26,35 @@ export function entry(app) {
     const year = app.timeline.format(Math.round(f.from));
     return {
       text: `${events}${linesText}`,
+      layersNote: layersNote(f),
       start: { text: ui('theme.scope.start', { year }) },
       lines: !lines ? null : { text: ui(f.linesOnly && !layerOff ? 'theme.lines.all' : 'theme.lines.theme'),
         note: layerOff ? ui('theme.lines.off', { layer: ui('layer.routes') }) : ui(f.linesOnly ? 'theme.lines.onlyTheme' : 'theme.lines.everything') },
     };
+  }
+  /**
+   * Raden i kortet om lagren som temat slog på (#3646): "Lagret Händelser slogs på så att temat syns. Det stängs av igen när du avslutar
+   * temat." Tom när inget lager behövde slås på (de stod redan på, eller temats vy slog på dem).
+   */
+  function layersNote(f) {
+    const on = f.layersTurnedOn ?? [];
+    if (!on.length) return '';
+    const names = new Intl.ListFormat(LANG, { type: 'conjunction' }).format(on.map(id => ui(`layer.${id}`)));
+    return ui('theme.layers.on')[on.length === 1 ? 0 : 1].replace('{layers}', names);
+  }
+  /**
+   * Ett tema visar sina händelser, och sina linjer om det har några: lagren Händelser och Resor och handelsvägar slås på när temat börjar
+   * (#3646), så att globen inte är tom när "Visste du?" eller annat är förvalt. Vilka som slogs på sparas för raden i kortet. Lagren
+   * återställs när temat slutar (MODE_RULES.fokus.restoreFor, #3467). Kallas efter temats vy, som kan ha slagit på dem redan.
+   */
+  function ensureLayers(f) {
+    f.layersTurnedOn = [];
+    for (const id of ['events', ...(f.routeIds.size ? ['routes'] : [])]) {
+      if (app.state.layers[id]) continue;
+      app.layers.set(id, true);
+      app.layers.onChange(id, true);
+      f.layersTurnedOn.push(id);
+    }
   }
   /** Temats introduktionskort (#398), med händelserna i tidsordning. Knappen Fakta i fokusraden öppnar det igen. */
   function showCard(f) {
@@ -101,7 +126,7 @@ export function entry(app) {
     startsAtFirst: true,
     // Temats vy slås på före urvalet. Lagren, vyns urval och kameran blir som innan när temat slutar (#3467, MODE_RULES.fokus.restoreFor
     // i js/state.js; ersätter "lagren står kvar efteråt" från #398)
-    prepare: f => { if (f.theme.view) layers.applyView(f.theme.view); },
+    prepare: f => { if (f.theme.view) layers.applyView(f.theme.view); ensureLayers(f); },
     start(f) {
       watchLayers();
       showCard(f);

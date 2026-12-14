@@ -430,6 +430,7 @@
   "theme.lines.onlyTheme": "Les lignes du thème sont affichées en pleine intensité, les autres lignes sont atténuées.",
   "theme.lines.everything": "Toutes les lignes sont affichées en pleine intensité.",
   "theme.lines.off": "Le calque {layer} est désactivé, aucune ligne n’est donc visible. « Afficher les lignes du thème » l’active.",
+  "theme.layers.on": ["Le calque {layers} a été activé pour que le thème s’affiche. Il est désactivé à nouveau quand vous quittez le thème.", "Les calques {layers} ont été activés pour que le thème s’affiche. Ils sont désactivés à nouveau quand vous quittez le thème."],
   "focus.tab.places": "Pays et provinces historiques",
   "focus.note.places": "Suivez un lieu : les événements du globe situés à l’intérieur de la frontière actuelle du lieu, dans l’ordre chronologique. C’est une sélection de lieux, pas tous. Le lieu affiche tous ses événements quelles que soient les catégories choisies ; vos catégories s’appliquent de nouveau quand vous terminez.",
   "place.label": "Lieu",

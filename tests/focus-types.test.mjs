@@ -223,9 +223,49 @@ test('tema: kortet visar urvalets händelser och stänger menyerna', () => {
   assert.equal(card.lead, undefined);
   // Temats vy slås på före urvalet, bara om temat har en
   app.calls.length = 0;
-  theme.prepare({ theme: { view: 'standard' } });
-  theme.prepare({ theme: {} });
+  app.state.layers = { events: true, routes: true }; // lagren står på: inget slås på
+  theme.prepare({ theme: { view: 'standard' }, routeIds: new Set() });
+  theme.prepare({ theme: {}, routeIds: new Set() });
   assert.deepEqual(app.calls, [['applyView', 'standard']]);
+});
+
+test('tema: lagren Händelser och Linjer slås på när temat börjar, och kortet säger det (#3646)', () => {
+  const doc = json('data/teman.json').themes[0];
+  const evs = doc.events.map(id => byId[id]).filter(Boolean);
+  const run = (layersOn, routes) => {
+    const app = fakeApp(), calls = [];
+    app.state.layers = { ...layersOn };
+    app.layers = {
+      applyView: () => {},
+      set: (id, on) => { calls.push(['set', id, on]); app.state.layers[id] = on; },
+      onChange: (id, on) => calls.push(['onChange', id, on]),
+    };
+    const f = { type: 'theme', id: doc.id, theme: { ...doc, view: undefined }, themeEvents: evs, from: evs[0].start, routeIds: new Set(routes), linesOnly: routes.length > 0 };
+    const theme = createFocusTypes(FOCUS_ENTRIES.map(entry => entry(app))).get('theme');
+    theme.prepare(f);
+    theme.start(f);
+    return { calls, f, note: app.calls.find(c => c[0] === 'showSelection')[1].scope.layersNote };
+  };
+  // Båda av och temat har linjer: båda slås på, och raden nämner båda
+  const both = run({ events: false, routes: false }, ['l1']);
+  assert.deepEqual(both.calls, [['set', 'events', true], ['onChange', 'events', true], ['set', 'routes', true], ['onChange', 'routes', true]]);
+  assert.deepEqual(both.f.layersTurnedOn, ['events', 'routes']);
+  assert.equal(both.note, ui('theme.layers.on')[1].replace('{layers}', new Intl.ListFormat('sv', { type: 'conjunction' }).format([ui('layer.events'), ui('layer.routes')])));
+  // Temat har inga linjer: bara Händelser slås på
+  const noLines = run({ events: false, routes: false }, []);
+  assert.deepEqual(noLines.f.layersTurnedOn, ['events']);
+  assert.equal(noLines.note, ui('theme.layers.on')[0].replace('{layers}', ui('layer.events')));
+  // Lagren står redan på: ingenting slås på och ingen rad visas
+  const already = run({ events: true, routes: true }, ['l1']);
+  assert.deepEqual(already.calls, []);
+  assert.equal(already.note, '');
+  // Ingen platshållare kvar och texten finns på alla fem språk med samma platshållare
+  assert.doesNotMatch(both.note, /\{\w+\}/);
+  for (const l of ['sv', 'en', 'de', 'es', 'fr']) {
+    const v = json(`data/ui/${l}.json`)['theme.layers.on'];
+    assert.equal(v.length, 2, l);
+    for (const x of v) assert.match(x, /\{layers\}/, l);
+  }
 });
 
 test('tema: temakortet säger vad som ingår och växeln för linjerna följer lagret (#3465)', () => {

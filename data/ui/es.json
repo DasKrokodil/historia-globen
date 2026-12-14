@@ -430,6 +430,7 @@
   "theme.lines.onlyTheme": "Las líneas del tema se muestran con toda su intensidad; las demás líneas aparecen atenuadas.",
   "theme.lines.everything": "Todas las líneas se muestran con toda su intensidad.",
   "theme.lines.off": "La capa {layer} está desactivada, así que no se ve ninguna línea. «Mostrar las líneas del tema» la activa.",
+  "theme.layers.on": ["La capa {layers} se activó para que se vea el tema. Se desactiva de nuevo al terminar el tema.", "Las capas {layers} se activaron para que se vea el tema. Se desactivan de nuevo al terminar el tema."],
   "focus.tab.places": "Países y provincias históricas",
   "focus.note.places": "Siga un lugar: los acontecimientos del globo situados dentro de la frontera actual del lugar, en orden cronológico. Es una selección de lugares, no todos. El lugar muestra todos sus acontecimientos sin importar las categorías que haya elegido; sus categorías vuelven a aplicarse cuando termine.",
   "place.label": "Lugar",

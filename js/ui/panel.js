@@ -1049,8 +1049,8 @@ export class Panel {
    *   events   händelserna i tidsordning, som knappar som öppnar faktarutan. En händelse före tidslinjens
    *            början (#942) märks, eftersom reglaget inte når dit
    *   sources  källornas id
-   *   scope    valfritt, bara temats kort (#3465): { text, start: { text }, lines: { text, note } | null, onStart, onToggleLines }, raderna
-   *            "Det här ingår", Börja vid första händelsen och växeln för linjerna; setSelectionScope ritar om dem utan att kortet ritas om
+   *   scope    valfritt, bara temats kort (#3465): { text, start: { text }, lines: { text, note } | null, layersNote, onStart, onToggleLines }, raderna
+   *            "Det här ingår", Börja vid första händelsen och växeln för linjerna, och layersNote (#3646): vilka lager temat slog på (tom: ingen rad); setSelectionScope ritar om dem utan att kortet ritas om
    *   banner   valfri rad direkt under namnet, synlig utan att rulla (att ett tidsintervall avslutades när platsen började följas, #1163)
    *   focus    false: kortet tar inte tangentbordsfokus (platsens kort i en turs steg, #1163: fokus ska ligga kvar på Nästa)
    *   ariaLabel kortets namn för skärmläsare; utan namn gäller Om händelsen (platsens kort heter Om platsen, #1464)
@@ -1133,6 +1133,7 @@ export class Panel {
           <button type="button" class="chip-btn" data-scope-lines${scope.lines ? '' : ' hidden'}>${esc(scope.lines?.text ?? '')}</button>
         </div>
         <p class="theme-scope-note" data-scope-note role="status"${scope.lines ? '' : ' hidden'}>${esc(scope.lines?.note ?? '')}</p>
+        <p class="theme-scope-note" data-scope-layers${scope.layersNote ? '' : ' hidden'}>${esc(scope.layersNote ?? '')}</p>
       </div>` : '';
     // Landets historia i korthet (#2557): fast text om landet, oberoende av året på tidslinjen. Rubriken är en h4 under namnet (h3), källorna står under Om kartan och källor.
     const historyHtml = placeCard && countryCard && historyShown ? `<div class="place-history"><h4 class="place-history-title">${esc(ui('place.history'))}</h4><p class="place-history-text"${langAttr(history)}>${esc(t(history))}</p></div>` : '';
@@ -1184,13 +1185,14 @@ export class Panel {
   }
 
   /** Raderna "Det här ingår" i temakortet (#3465) ritas om efter ett val (växeln för linjerna eller lagret), utan att kortet ritas om och utan att fokus flyttas. */
-  setSelectionScope({ text, start, lines }) {
+  setSelectionScope({ text, start, lines, layersNote = '' }) {
     const box = this.detail.querySelector('[data-theme-scope]');
     if (!box) return;
     const set = (sel, value) => { const el = box.querySelector(sel); if (el && el.textContent !== value) el.textContent = value; };
     set('[data-scope-text]', text);
     set('[data-scope-start]', start.text);
-    const button = box.querySelector('[data-scope-lines]'), note = box.querySelector('[data-scope-note]');
+    const button = box.querySelector('[data-scope-lines]'), note = box.querySelector('[data-scope-note]'), layerNote = box.querySelector('[data-scope-layers]');
+    if (layerNote) { layerNote.hidden = !layersNote; set('[data-scope-layers]', layersNote ?? ''); }
     button.hidden = note.hidden = !lines;
     if (lines) { set('[data-scope-lines]', lines.text); set('[data-scope-note]', lines.note); }
   }
