@@ -1,0 +1,28 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E015_Map.tif",
+   "id": null,
+   "status": "ok",
+   "fil": "ESA_WorldCover_10m_2021_v200_N54E015_Map.tif",
+   "bytes": 24228739,
+   "sha256": "e1c74647e79a5de91225e43b9d570482b045382c1d73f297422db118dbbc435d",
+   "hamtad_som": "adress",
+   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E015_Map.tif",
+   "datum": "2026-12-14"
+  },
+  {
+   "ref": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E015_Map.tif",
+   "id": null,
+   "status": "ok",
+   "fil": "ESA_WorldCover_10m_2021_v200_N57E015_Map.tif",
+   "bytes": 55959247,
+   "sha256": "999e578162f5c26f6c1bf80342be04913e8dfd039d17caac282df741066415c0",
+   "hamtad_som": "adress",
+   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E015_Map.tif",
+   "datum": "2026-12-14"
+  }
+ ],
+ "stoppad": null
+}
