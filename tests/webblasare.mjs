@@ -22075,6 +22075,8 @@ async function run(browser, vp) {
     for (const [namn, hash] of [['utan fokus', '#y=1325'], ['fokus på Khmerriket', '#y=1200&f=empire:khmerriket']]) {
       const { tp, tctx, errs } = await touchPage({ width: 800, height: 360 }, { isMobile: true });
       try {
+        // Första besöket i låg liggande yta väntar Samtidigt-kortet tills engångstipset vid tidslinjen är stängt (#3610, punkt 4); här mäts kortet och fliken när de syns
+        await tp.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring */ } });
         await tp.goto(`${BASE}?ny=flik1713${namn.length}${hash}`);
         await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await tp.waitForFunction(() => { const v = id => { const e = document.getElementById(id); return !!e && !e.hidden && e.getClientRects().length > 0; }; return v('funfact') || v('ff-tab'); }, null, { timeout: T.step })
