@@ -24,8 +24,10 @@ export function entry(app) {
     const events = ui('theme.scope.events')[f.themeEvents.length === 1 ? 0 : 1].replace('{count}', f.themeEvents.length);
     const linesText = lines ? ui('theme.scope.lines')[lines === 1 ? 0 : 1].replace('{count}', lines) : '';
     const year = app.timeline.format(Math.round(f.from));
+    // Lagren som temat slog på när det började (#3646) står i samma rad, så att en tom glob aldrig är en gåta
+    const turnedOn = f.layersOn?.length ? ` ${ui('theme.layersOn', { layers: f.layersOn.join(', ') })}` : '';
     return {
-      text: `${events}${linesText}`,
+      text: `${events}${linesText}${turnedOn}`,
       start: { text: ui('theme.scope.start', { year }) },
       lines: !lines ? null : { text: ui(f.linesOnly && !layerOff ? 'theme.lines.all' : 'theme.lines.theme'),
         note: layerOff ? ui('theme.lines.off', { layer: ui('layer.routes') }) : ui(f.linesOnly ? 'theme.lines.onlyTheme' : 'theme.lines.everything') },
@@ -101,7 +103,19 @@ export function entry(app) {
     startsAtFirst: true,
     // Temats vy slås på före urvalet. Lagren, vyns urval och kameran blir som innan när temat slutar (#3467, MODE_RULES.fokus.restoreFor
     // i js/state.js; ersätter "lagren står kvar efteråt" från #398)
-    prepare: f => { if (f.theme.view) layers.applyView(f.theme.view); },
+    // Temat slår också på lagren det behöver (#3646): Händelser alltid, Resor och handelsvägar om temat har linjer. Ur en adress gäller
+    // lagren adressen bär. Namnen på lagren som slogs på sparas i f.layersOn, och kortet säger det.
+    prepare: (f, { fromAddress = false } = {}) => {
+      if (f.theme.view) layers.applyView(f.theme.view);
+      f.layersOn = [];
+      if (fromAddress) return;
+      for (const [name, needed] of [['events', true], ['routes', f.routeIds?.size > 0]]) {
+        if (!needed || app.state.layers[name]) continue;
+        app.layers.set(name, true);
+        app.layers.onChange(name, true);
+        f.layersOn.push(ui(`layer.${name}`));
+      }
+    },
     start(f) {
       watchLayers();
       showCard(f);

@@ -6252,6 +6252,44 @@ async function run(browser, vp) {
     } finally { await lp.close(); }
   });
 
+  // #3646: ett tema slår på Händelser (och Resor om temat har linjer) när det startar och säger det i kortet; lagren återställs vid avslut.
+  // Teknik och medicin har linjer; vi startar med båda lagren av, så att globen annars skulle vara tom.
+  await check('temat slår på Händelser och Resor och säger det i kortet, avslut återställer lagren (#3646)', async () => {
+    const narrow = vp.width <= 760;
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=3646#y=1325`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const checked = () => lp.evaluate(() => ({ events: document.querySelector('input[data-layer="events"]').checked, routes: document.querySelector('input[data-layer="routes"]').checked }));
+      await lp.evaluate(() => { for (const n of ['events', 'routes']) { const i = document.querySelector(`input[data-layer="${n}"]`); if (i.checked) i.click(); } });
+      const before = await checked();
+      if (before.events || before.routes) throw new Error('lagren gick inte att stänga av före provet');
+      if (narrow) await lp.click('#more-toggle');
+      await lp.click('#btn-themes');
+      await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await lp.click('#theme-list [data-key="theme:teknik"]');
+      await lp.waitForSelector('#detail [data-scope-text]', { state: 'visible', timeout: T.step });
+      const on = await checked();
+      if (!on.events || !on.routes) throw new Error(`temat slog inte på lagren: ${JSON.stringify(on)}`);
+      const text = await lp.textContent('#detail [data-scope-text]');
+      if (!/slogs på/.test(text) || /\{\w+\}/.test(text)) throw new Error(`kortet säger inte vilka lager som slogs på: "${text}"`);
+      // Avslut återställer lagren
+      await lp.evaluate(() => document.getElementById('focus-exit')?.click());
+      await lp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      const after = await checked();
+      if (after.events || after.routes) throw new Error(`lagren återställdes inte vid avslut: ${JSON.stringify(after)}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return 'Händelser och Resor på i temat, av igen efteråt';
+    } finally { await lp.close(); }
+  });
+
   // #3467 (del av #3460, rad 2, 3 och 13): ett tema som väljs i en meny flyttar året till sin första händelse med förvarning (texten i Teman)
   // och raden "Vi hoppade från 1325 till … · Tillbaka till 1325" (jump-back, #997, samma rad som efter Kom igång, #3404); kameran står vid
   // första händelsen och Samtidigt visar inte 0. Tillbaka ger året och kameran, och temat pågår. Rutan "Lager medan du följer" (samma ruta som

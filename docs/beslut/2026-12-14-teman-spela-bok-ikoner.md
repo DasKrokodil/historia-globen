@@ -22,3 +22,7 @@ Spela spolade 8 490 år i Teknik och medicin eftersom bara händelser märkta `t
 ## Följer av
 
 Inga nya beroenden, ingen ny arkitektur, inget nytt datafält utom `icon` (punkt 8). Ny gränssnittstext läggs i alla fem språkfilerna i varje delissue. UX-granskning av ytorna sker i batch före release (beslut 2026-11-23).
+
+## Genomfört
+
+- **#3646 (punkt 3):** ett tema slår på lagret Händelser, och Resor och handelsvägar om temat har linjer, när det startar ur en meny (`prepare` i `js/focus/theme.js`). Ur en adress gäller lagren adressen bär. Temakortet säger det i raden under namnet ("Lagren Händelser, Linjer slogs på så att temat syns", `theme.layersOn`), och lagren återställs vid avslut som förut. Det ändrar beslutet 2026-12-12-teman-knapp-och-temakort: lagret Resor slås nu på när temat börjar, inte först vid tryck på "Visa temats linjer".
