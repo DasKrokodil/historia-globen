@@ -2329,6 +2329,8 @@ details.used-by summary:hover { color: var(--parchment); }
 .focus-label { font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .focus-title { font: 400 16px/1.2 var(--f-display); }
 .focus-state { font: 400 12px/1 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
+.focus-event-count { font: 400 12px/1 var(--f-mono); color: var(--parchment); white-space: nowrap; } /* Händelse n av Y i ett tema (#3650) */
+.focus-event-count[hidden] { display: none; }
 .focus-action {
   font: 600 12px/1 var(--f-mono); color: var(--night); background: var(--brass);
   border: 1px solid var(--brass); border-radius: 999px; padding: 7px 11px; cursor: pointer; white-space: nowrap;
@@ -2343,6 +2345,17 @@ details.used-by summary:hover { color: var(--parchment); }
   .app.focusing.folj-plats.place-sequence .controls { margin-bottom: 0; } /* stegknapparna är dolda (#3563): raden är tom och behöver ingen luft */
   .app.folj-plats .focus-event-step .step-long { display: none; }
   .app.folj-plats .focus-event-step .step-short { display: inline; }
+  /* Ett tema som hoppar (#3650): samma korta stegtexter, och raderna i ordningen titel och Spela, Föregående med antal och Nästa, Spola tiden med utgångarna, så att
+     Följ-raden blir tre rader och arket inte trycks upp över globen */
+  .app.focusing.place-sequence:not(.folj-plats) .focus-event-step .step-long { display: none; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-event-step .step-short { display: inline; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-prev-event { order: 1; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-event-count { order: 2; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-next-event { order: 3; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-scrub { order: 4; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-facts { order: 5; }
+  .app.focusing.place-sequence:not(.folj-plats) .focus-bar > #focus-exit { order: 6; }
+}
 }
 .focus-notice {
   position: absolute; z-index: var(--z-fokus); left: 50%; bottom: 118px; transform: translateX(-50%);

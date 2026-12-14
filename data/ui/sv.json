@@ -88,6 +88,8 @@
   "focus.facts": "Fakta",
   "focus.prevEvent": "Föregående händelse",
   "focus.nextEvent": "Nästa händelse",
+  "focus.scrub": "Spola tiden",
+  "focus.eventCount": "Händelse {n} av {total}",
   "focus.prevShort": "‹ Föregående",
   "focus.nextShort": "Nästa ›",
   "focus.tab.all": "Alla",
