@@ -11858,6 +11858,14 @@ async function run(browser, vp) {
       if (row.label !== 'Följ Nya Zeeland (Aotearoa)' || row.group !== 'group' || !row.named) throw new Error(`knappens eller gruppens namn: ${JSON.stringify(row)}`);
       if (row.hs || !row.inside) throw new Error('raden ger sidleds rullning eller ligger utanför skärmen');
       if (row.h < 44) throw new Error(`knappen är ${row.h} px hög, under 44 px`);
+      // Dagens citat ligger på samma plats och lades ovanpå raden (UX-granskning inför 6.8.0, A2): raden med citatet ska stå undan medan platsraden syns
+      const over = await tp.evaluate(() => {
+        const q = document.getElementById('quote-strip'), h = document.getElementById('places-here');
+        if (!q || !q.getClientRects().length) return null;
+        const a = q.getBoundingClientRect(), b = h.getBoundingClientRect();
+        return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top ? { quote: [a.top, a.bottom], places: [b.top, b.bottom] } : null;
+      });
+      if (over) throw new Error(`Dagens citat ligger ovanpå raden Länder och landskap här: ${JSON.stringify(over)}`);
       if (!/^Följ Nya Zeeland/.test(row.text.split('\n')[1] ?? '')) throw new Error(`knappens synliga text säger inte Följ: ${row.text}`);
       let reached = false;
       for (let i = 0; i < 60 && !reached; i++) { await tp.keyboard.press('Tab'); reached = await tp.evaluate(() => document.activeElement?.classList.contains('places-here-btn')); }
