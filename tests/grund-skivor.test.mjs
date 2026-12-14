@@ -47,6 +47,12 @@ const TERRANG_2 = [
   'terrang-marocko', 'terrang-uzbekistan', 'terrang-turkiet',
 ];
 
+// Små ramar under 5 grader med höjder från GEBCO (#3668).
+const TERRANG_SMA = [
+  'terrang-nauru', 'terrang-vatikanstaten', 'terrang-grenada', 'terrang-seychellerna',
+  'terrang-monaco', 'terrang-barbados', 'terrang-san-marino',
+];
+
 test('bounds är giltiga bara som fyra tal, väst < öst inom ±180 och syd < nord inom ±90', () => {
   assert.equal(validBounds([12, 55, 15, 57]), true);
   assert.equal(validBounds([-180, -90, 180, 90]), true);
@@ -99,7 +105,7 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
     'terrang-dalsland', 'terrang-narke', 'terrang-ostergotland', 'terrang-vastergotland', 'terrang-sodermanland',
     'terrang-gastrikland', 'terrang-uppland', 'terrang-vastmanland', 'terrang-halsingland', 'terrang-harjedalen',
     'terrang-medelpad', 'terrang-varmland', 'terrang-vasterbotten', 'terrang-angermanland', 'terrang-dalarna',
-    'terrang-jamtland', 'terrang-norrbotten', 'terrang-lappland', ...TERRANG_2]);
+    'terrang-jamtland', 'terrang-norrbotten', 'terrang-lappland', ...TERRANG_2, ...TERRANG_SMA]);
   for (const x of real[0].slices) {
     const ratio = (x.bounds[2] - x.bounds[0]) / (x.bounds[3] - x.bounds[1]);
     assert.ok(Math.abs(x.width / x.height / ratio - 1) < 0.005, `${x.id}: bildens form följer bounds (lika många bildpunkter per grad i båda led)`);
@@ -128,7 +134,7 @@ test('varje terrängskiva väljs för sin egen plats och täcker hela platsens r
   const { placeBounds } = await import('../js/place-geo.js');
   const places = read('data/platser.json').places;
   const slices = groundRows(read('data/bildlager.json')).find(r => r.id === 'terrang').slices;
-  assert.ok(slices.length >= 146);
+  assert.ok(slices.length >= 153);
   for (const x of slices) {
     const id = x.id.replace(/^terrang-/, '');
     const place = places.find(p => p.id === id);
