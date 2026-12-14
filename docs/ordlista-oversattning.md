@@ -93,6 +93,14 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Linjer (lagret `routes`: resor, handelsvägar, kablar, järnvägar, #3468; samma ord som fliken Linjer i sökningen) | Lines | Líneas | Lignes |
 | Linjer och resor (förvalet `resor`, #3468) | Lines and journeys | Líneas y viajes | Lignes et voyages |
 | Vy (gruppen Glob / Platt karta, bara den; #3468) | View (de: *Ansicht*) | Vista | Vue |
+| Jämför (knappen och läget, #3485; jämförelsen av två tider) | Compare (de: *Vergleichen*) | Comparar | Comparer |
+| Just nu (raden med det du valt; inte *Samtidigt*) | Right now (de: *Gerade jetzt*) | Ahora mismo | En ce moment |
+| Dagens citat (#3485-raden; ett nytt citat varje dag) | Quote of the day (de: *Zitat des Tages*) | Cita del día | Citation du jour |
+| Återställ vyn (knappen, 2026-12-14; *vyn* är här allt du ställt in, inte Vy-gruppen) | Reset the view (de: *Ansicht zurücksetzen*) | Restablecer la vista | Réinitialiser la vue |
+| Tonade markörer (markörer som hände en tid före eller efter året) | Faded markers (de: *Blasse Markierungen*) | Marcadores atenuados | Marqueurs estompés |
+| Reglage (jämförelsens reglage mellan de två tiderna, #3617; tidsreglaget är ett annat reglage) | slider (de: *Regler*) | control deslizante | curseur |
+| Förval (i Just nu-raden: *Valt förval i Lager*, #3617) | Preset | Preajuste | Préréglage |
+| UR (Sverige), SVT (Sverige) (kanalen med landsangivelse, #3617) | UR (Sweden), SVT (Sweden) (de: *Schweden*) | UR (Suecia), SVT (Suecia) | UR (Suède), SVT (Suède) |
 | Föregående stopp / Nästa stopp (resa, #1380) | Previous stop / Next stop (de: *Vorherige Station* / *Nächste Station*) | Parada anterior / Parada siguiente | Étape précédente / Étape suivante |
 | Historia-globen (produktnamnet) | Historia-globen | Historia-globen | Historia-globen |
 
