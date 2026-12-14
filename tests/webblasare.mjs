@@ -9516,6 +9516,43 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // #3022: skogen på Öland (raden "skog" i data/bildlager.json): dagens skog ur ESA WorldCover inbakad i reliefen. Raden är avslagen från början; påslagen
+  // står märkningen med källan och licensen i platsens ruta och märket på kartytan säger "Skog i dag (2021)" (radens eget märke, inte "Relief i dag");
+  // med terrängen också tänd gäller den översta kartbotten (skogen), och när platsens karta stängs släpps bilderna.
+  await check('kartbotten i platsens karta: skogen på Öland har eget märke och källa och släpps när vyn stängs (#3022)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?ny=skog3022#y=1827&f=place:oland`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#detail .place-type', { state: 'visible', timeout: T.step });
+      await openRegion(tp, 'oland');
+      await regionSettled(tp);
+      const state = () => tp.evaluate(() => {
+        const fv = document.getElementById('flat-view').dataset, line = document.getElementById('flat-region-ground'), badge = document.getElementById('flat-ground-badge');
+        return { ground: fv.ground ?? null, held: fv.groundHeld ?? null, badge: badge.hidden ? null : badge.textContent, line: line.hidden ? null : line.textContent };
+      });
+      const off = await state();
+      if (off.ground || off.badge || off.line) throw new Error(`kartbottnen syns fast raderna är avslagna: ${JSON.stringify(off)}`);
+      await tp.evaluate(() => document.querySelector('#layer-menu input[data-layer="skog"]').click());
+      await tp.waitForFunction(() => document.getElementById('flat-view').dataset.ground === 'skog-oland', null, { timeout: T.step });
+      await tp.waitForFunction(() => /ESA WorldCover/.test(document.getElementById('flat-region-ground').textContent), null, { timeout: T.step });
+      const on = await state();
+      if (on.badge !== 'Skog i dag (2021)') throw new Error(`märket säger ${JSON.stringify(on.badge)}, väntade "Skog i dag (2021)"`);
+      if (!/Skog i dag \(2021\)/.test(on.line) || !/CC BY 4\.0/.test(on.line)) throw new Error(`märkningen säger ${on.line}`);
+      // Terrängen tänds också: skogen ligger översta kartbotten och märket följer den
+      await tp.evaluate(() => document.querySelector('#layer-menu input[data-layer="terrang"]').click());
+      await tp.waitForFunction(() => /terrang-oland/.test(document.getElementById('flat-view').dataset.ground ?? ''), null, { timeout: T.step });
+      const both = await state();
+      if (both.badge !== 'Skog i dag (2021)') throw new Error(`med terrängen också tänd säger märket ${JSON.stringify(both.badge)}`);
+      await tp.click('#flat-region-back');
+      await tp.waitForFunction(() => !document.getElementById('flat-view').dataset.region, null, { timeout: T.step });
+      const after = await state();
+      if (after.ground || after.held !== '0' || after.line || after.badge) throw new Error(`efter Lämna platsens karta: ${JSON.stringify(after)}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `märket "${on.badge}", märkningen "${on.line}"`;
+    } finally { await tctx.close(); }
+  });
+
   // #1642: regionvyns markörer. Platsens händelser får numrerade markörer (numret är raden i listan "Händelser på platsen"), händelser
   // som gäller hela platsen står i brickan "Hela Skåne", markörer på samma ställe i en hög som fälls ut som en solfjäder, och ortnamnen
   // ritas för orientering. Kontrollerna läser knapparna i .region-marks, raderna i kortet och renderingsstatusen på #flat-view

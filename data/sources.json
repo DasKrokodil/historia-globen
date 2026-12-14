@@ -9444,6 +9444,7 @@
     {"id": "wd-q167551", "title": "Gitega (Q167551) – Wikidata", "url": "https://www.wikidata.org/wiki/Q167551", "license": "CC0", "checked": "2026-12-14"},
     {"id": "wd-q2688645", "title": "National Museum of Gitega (Q2688645) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2688645", "license": "CC0", "checked": "2026-12-14"},
     {"id": "wd-q17431399", "title": "nationalmuseum (Q17431399) – Wikidata", "url": "https://www.wikidata.org/wiki/Q17431399", "license": "CC0", "checked": "2026-12-14"},
-    {"id": "wd-q3695993", "title": "Ruvubu nationalpark (Q3695993) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3695993", "license": "CC0", "checked": "2026-12-14"}
+    {"id": "wd-q3695993", "title": "Ruvubu nationalpark (Q3695993) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3695993", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "esa-worldcover-2021", "title": "ESA WorldCover 10 m 2021 v200 (Zanaga m.fl., 2022)", "url": "https://esa-worldcover.org/en/data-access", "license": "CC BY 4.0", "checked": "2026-12-11", "note": "Kreditering (källans text, ordagrant): \"© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium\". Citat: Zanaga m.fl., 2022, https://doi.org/10.5281/zenodo.7254221. Källkontroll: docs/granskningar/2026-12-11-skogsdata-kallkontroll.md. Marktäcke 2021, klassen träd; dagens skog, inte skogen vid händelsens tid."}
   ]
 }
