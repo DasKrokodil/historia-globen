@@ -126,6 +126,7 @@ export function createFocus(app) {
     // Temat börjar vid sin första händelse när det väljs i en meny (#3467), inte ur en adress, ett intervall eller en period
     const atFirst = !!(announce && post.startsAtFirst && !fromAddress && !closedRange && !within);
     const first = atFirst ? f.themeEvents?.find(hasPoint) : null;
+    if (atFirst) f.yearBefore = prevYear; // Tillbaka till hela tiden återställer året före temat (#3647)
     post.prepare?.(f, { fromAddress });
     const { war = null, route = null } = post.follows?.(f) ?? {};
     app.store.setFocus(f, { war, route });
@@ -167,7 +168,7 @@ export function createFocus(app) {
     // hela tiden, med temats återställning av lagren), eftersom tidslinjen annars håller året inom spannet
     if (atFirst && Math.abs(prevYear - startYear) >= 0.5) {
       app.jumpBack?.offer({ year: prevYear, camera: beforeCamera }, announce instanceof Element ? announce : undefined, {
-        to: startYear, back: saved => { if (state.focus === f && !inSpan(saved.year)) endFocus(false); } });
+        to: startYear, sticky: true, back: saved => { if (state.focus === f && !inSpan(saved.year)) endFocus(false); } });
     }
     return true;
   }
@@ -226,6 +227,15 @@ export function createFocus(app) {
     // Platsens kort tar tangentbordsfokus själv när det ritas (showPlaceCard); misslyckas starten ligger fokus kvar på knappen
     await startFocus(origin.key);
   });
+  /**
+   * Besökaren lämnar fokus (Tillbaka till hela tiden, Avsluta temat, Escape). Ett tema som började i en meny lämnar året från före temat (#3647),
+   * inte året där temat råkade stå; övriga fokus lämnar året som det är.
+   */
+  function leaveFocus() {
+    const y = state.focus?.yearBefore;
+    endFocus(y == null);
+    if (y != null) { timeline.year = y; app.refresh(); }
+  }
   function endFocus(redraw = true) {
     const wasTheme = isSelection();
     // Lägeskontraktet (#893): ett tema återställer lager, vyns urval och kamera (MODE_RULES.fokus.restoreFor, #3467); andra fokus inget
@@ -236,6 +246,7 @@ export function createFocus(app) {
       panel.setDetailOpen(false);
     }
     app.playback.reset(); showMoved(null);
+    app.jumpBack?.clearSticky(); // raden "Tillbaka till …" hör till temat (#3647)
     app.applyLayers();
     $('focus-bar').hidden = true;
     showOrigin(null);
@@ -265,7 +276,7 @@ export function createFocus(app) {
     const overlay = app.surfaces.anyOpen() || !$('detail').hidden; // stängregistrets ytor (#3495) och faktarutan
     if (overlay || $('app').classList.contains('panel-open')) return;
     e.preventDefault();
-    endFocus();
+    leaveFocus();
     // Sök och följ ligger i menyn Meny i smal skärm och syns inte där: fokus går då till menyknappen i stället för att tappas
     ['btn-focus', 'more-toggle', 'btn-more'].map($).find(el => el?.getClientRects().length)?.focus({ preventScroll: true });
   }, { capture: true });
@@ -333,5 +344,5 @@ export function createFocus(app) {
     focusMenu.setGroups(types.menu());
   };
 
-  return { startFocus, endFocus, founding, focusMenu, themeMenu, showFacts, isSelection, clearNotice };
+  return { startFocus, endFocus, leaveFocus, founding, focusMenu, themeMenu, showFacts, isSelection, clearNotice };
 }

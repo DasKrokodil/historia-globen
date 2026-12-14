@@ -478,14 +478,14 @@ async function start() {
   };
   $('focus-exit').addEventListener('click', () => {
     const selection = focusCtl.isSelection(); // ett tema eller en plats (#1327): fokus går tillbaka till knappen
-    app.endFocus();
+    focusCtl.leaveFocus();
     if (selection) $('btn-focus').focus({ preventScroll: true });
   });
   // Knappen Fakta i fokusraden öppnar faktarutan eller kortet för det man följer igen (#170); posten i js/focus/ vet vilket
   $('focus-facts').addEventListener('click', () => showFocusFacts());
   panel.onThemeEvent = id => app.select(id, !app.tour?.active); // i en tur styr steget året: en rad i platsens kort hoppar inte (#1163)
   panel.onEndTheme = () => {
-    app.endFocus();
+    focusCtl.leaveFocus();
     $('btn-focus').focus({ preventScroll: true });
   };
   panel.onFilter = (...a) => { store.setFilters(panel.filters); app.refresh(...a); };

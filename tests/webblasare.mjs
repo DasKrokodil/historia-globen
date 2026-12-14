@@ -6290,6 +6290,42 @@ async function run(browser, vp) {
     } finally { await lp.close(); }
   });
 
+  // #3647: raden "Tillbaka till 1325" ligger kvar medan temat följs (också efter Spela), och Tillbaka till hela tiden lämnar året före temat.
+  await check('temat: Tillbaka-raden ligger kvar och avslut återställer året före temat (#3647)', async () => {
+    const narrow = vp.width <= 760;
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=3647#y=1325`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (narrow) await lp.click('#more-toggle');
+      await lp.click('#btn-themes');
+      await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
+      await lp.click('#theme-list [data-key="theme:teknik"]');
+      await lp.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
+      const row = () => lp.evaluate(() => ({ hidden: document.getElementById('jump-back').hidden, text: document.getElementById('jump-back-button').textContent }));
+      if (!/1325/.test((await row()).text)) throw new Error('raden saknar året 1325');
+      // Året ändras och tiden spelas: raden ligger kvar
+      await lp.evaluate(() => { document.getElementById('btn-play')?.click(); });
+      await lp.evaluate(() => document.getElementById('btn-play')?.click());
+      await lp.keyboard.press('ArrowRight');
+      if ((await row()).hidden) throw new Error('raden försvann under temat');
+      await lp.evaluate(() => document.getElementById('focus-exit').click());
+      await lp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      const after = await lp.evaluate(() => ({ year: document.getElementById('year-big').textContent, hidden: document.getElementById('jump-back').hidden }));
+      if (after.year.replace(/\s/g, '') !== '1325') throw new Error(`året efter avslut är ${after.year}, väntade 1325`);
+      if (!after.hidden) throw new Error('raden ligger kvar efter att temat slutat');
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+      return 'raden kvar under temat, året 1325 efter avslut';
+    } finally { await lp.close(); }
+  });
+
   // #3467 (del av #3460, rad 2, 3 och 13): ett tema som väljs i en meny flyttar året till sin första händelse med förvarning (texten i Teman)
   // och raden "Vi hoppade från 1325 till … · Tillbaka till 1325" (jump-back, #997, samma rad som efter Kom igång, #3404); kameran står vid
   // första händelsen och Samtidigt visar inte 0. Tillbaka ger året och kameran, och temat pågår. Rutan "Lager medan du följer" (samma ruta som
