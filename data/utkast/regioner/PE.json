@@ -1,0 +1,452 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "PE",
+ "qid": "Q419",
+ "namn": {
+  "sv": "Peru",
+  "en": "Peru",
+  "de": "Peru",
+  "es": "Perú",
+  "fr": "Pérou"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 25,
+ "antalNaturalEarth": 26,
+ "antalParade": 25,
+ "regioner": [
+  {
+   "adm1": "PER-584",
+   "iso": "PE-AMA",
+   "namnNE": "Amazonas",
+   "typ": "Department",
+   "qid": "Q201162",
+   "namn": {
+    "de": "Amazonas",
+    "fr": "Amazonas",
+    "sv": "Amazonas",
+    "en": "Amazonas Department",
+    "es": "Departamento de Amazonas"
+   },
+   "koord": "Point(-77.85 -6.22)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Amazonas_(Peru).json"
+  },
+  {
+   "adm1": "PER-577",
+   "iso": "PE-ANC",
+   "namnNE": "Áncash",
+   "typ": "Department",
+   "qid": "Q205089",
+   "namn": {
+    "de": "Ancash",
+    "es": "Departamento de Áncash",
+    "fr": "Ancash",
+    "sv": "Áncash",
+    "en": "Áncash Department"
+   },
+   "koord": "Point(-77.53 -9.53)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Ancash.json"
+  },
+  {
+   "adm1": "PER-569",
+   "iso": "PE-APU",
+   "namnNE": "Apurímac",
+   "typ": "Department",
+   "qid": "Q208185",
+   "namn": {
+    "de": "Apurimac",
+    "fr": "Apurímac",
+    "sv": "Apurímac",
+    "en": "Apurímac Department",
+    "es": "departamento de Apurímac"
+   },
+   "koord": "Point(-72.755555555 -14.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Apurímac.json"
+  },
+  {
+   "adm1": "PER-570",
+   "iso": "PE-ARE",
+   "namnNE": "Arequipa",
+   "typ": "Department",
+   "qid": "Q205068",
+   "namn": {
+    "fr": "Arequipa",
+    "de": "Arequipa",
+    "sv": "Arequipa",
+    "en": "Arequipa Department",
+    "es": "departamento de Arequipa"
+   },
+   "koord": "Point(-72.25 -15.86)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Arequipa.json"
+  },
+  {
+   "adm1": "PER-586",
+   "iso": "PE-AYA",
+   "namnNE": "Ayacucho",
+   "typ": "Department",
+   "qid": "Q205112",
+   "namn": {
+    "de": "Ayacucho",
+    "fr": "Ayacucho",
+    "sv": "Ayacucho",
+    "en": "Ayacucho Department",
+    "es": "departamento de Ayacucho"
+   },
+   "koord": "Point(-74.224444444 -13.163055555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Ayacucho.json"
+  },
+  {
+   "adm1": "PER-578",
+   "iso": "PE-CAJ",
+   "namnNE": "Cajamarca",
+   "typ": "Department",
+   "qid": "Q205078",
+   "namn": {
+    "de": "Cajamarca",
+    "fr": "Cajamarca",
+    "sv": "Cajamarca",
+    "en": "Cajamarca Department",
+    "es": "departamento de Cajamarca"
+   },
+   "koord": "Point(-78.78 -6.61)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Cajamarca.json"
+  },
+  {
+   "adm1": "PER-3505",
+   "iso": "PE-CAL",
+   "namnNE": "Callao",
+   "typ": "Departamento",
+   "qid": "Q2634400",
+   "namn": {
+    "fr": "Callao",
+    "en": "Constitutional Province of Callao",
+    "es": "Provincia Constitucional del Callao",
+    "sv": "Provincia Constitucional del Callao"
+   },
+   "koord": "Point(-77.127777777 -12.059722222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Constitutional_Province_of_Callao.json"
+  },
+  {
+   "adm1": "PER-571",
+   "iso": "PE-CUS",
+   "namnNE": "Cusco",
+   "typ": "Department",
+   "qid": "Q205057",
+   "namn": {
+    "de": "Cusco",
+    "sv": "Cusco",
+    "en": "Cusco Department",
+    "fr": "département de Cuzco",
+    "es": "departamento de Cusco"
+   },
+   "koord": "Point(-72.11 -13.26)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Cusco.json"
+  },
+  {
+   "adm1": "PER-579",
+   "iso": "PE-HUC",
+   "namnNE": "Huánuco",
+   "typ": "Department",
+   "qid": "Q215221",
+   "namn": {
+    "fr": "Huánuco",
+    "sv": "Huánuco",
+    "de": "Huánuco",
+    "en": "Huanuco Department",
+    "es": "departamento de Huánuco"
+   },
+   "koord": "Point(-76.239722222 -9.929444444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Huánuco.json"
+  },
+  {
+   "adm1": "PER-588",
+   "iso": "PE-HUV",
+   "namnNE": "Huancavelica",
+   "typ": "Department",
+   "qid": "Q505220",
+   "namn": {
+    "de": "Huancavelica",
+    "fr": "Huancavelica",
+    "sv": "Huancavelica",
+    "en": "Huancavelica Department",
+    "es": "Departamento de Huancavelica"
+   },
+   "koord": "Point(-75.09 -13.02)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Huancavelica.json"
+  },
+  {
+   "adm1": "PER-589",
+   "iso": "PE-ICA",
+   "namnNE": "Ica",
+   "typ": "Department",
+   "qid": "Q208186",
+   "namn": {
+    "de": "Ica",
+    "fr": "Ica",
+    "sv": "Ica",
+    "en": "Ica Department",
+    "es": "departamento de Ica"
+   },
+   "koord": "Point(-75.73 -14.07)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Ica.json"
+  },
+  {
+   "adm1": "PER-590",
+   "iso": "PE-JUN",
+   "namnNE": "Junín",
+   "typ": "Department",
+   "qid": "Q207973",
+   "namn": {
+    "fr": "Junín",
+    "de": "Junín",
+    "sv": "Junín",
+    "en": "Junín Department",
+    "es": "departamento de Junín"
+   },
+   "koord": "Point(-74.98 -11.48)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Junín.json"
+  },
+  {
+   "adm1": "PER-580",
+   "iso": "PE-LAL",
+   "namnNE": "La Libertad",
+   "typ": "Department",
+   "qid": "Q205126",
+   "namn": {
+    "de": "La Libertad",
+    "fr": "La Libertad",
+    "sv": "La Libertad",
+    "en": "La Libertad Department",
+    "es": "departamento de La Libertad"
+   },
+   "koord": "Point(-78.5 -8.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_La_Libertad.json"
+  },
+  {
+   "adm1": "PER-566",
+   "iso": "PE-LAM",
+   "namnNE": "Lambayeque",
+   "typ": "Department",
+   "qid": "Q210061",
+   "namn": {
+    "fr": "Lambayeque",
+    "de": "Lambayeque",
+    "en": "Lambayeque Department",
+    "es": "Departamento de Lambayeque",
+    "sv": "Lambayeque"
+   },
+   "koord": "Point(-79.866666666 -6.433333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Lambayeque.json"
+  },
+  {
+   "adm1": "PER-591",
+   "iso": "PE-LIM",
+   "namnNE": "Lima",
+   "typ": "Department",
+   "qid": "Q211795",
+   "namn": {
+    "fr": "Lima",
+    "sv": "Lima",
+    "de": "Region Lima",
+    "en": "Lima Department",
+    "es": "Departamento de Lima"
+   },
+   "koord": "Point(-76.45 -11.85)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Department_of_Lima.json"
+  },
+  {
+   "adm1": "PER-585",
+   "iso": "PE-LOR",
+   "namnNE": "Loreto",
+   "typ": "Department",
+   "qid": "Q200938",
+   "namn": {
+    "de": "Loreto",
+    "sv": "Loreto",
+    "en": "Loreto Department",
+    "es": "departamento de Loreto",
+    "fr": "département de Loreto"
+   },
+   "koord": "Point(-74.32 -4.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Loreto.json"
+  },
+  {
+   "adm1": "PER-572",
+   "iso": "PE-MDD",
+   "namnNE": "Madre de Dios",
+   "typ": "Department",
+   "qid": "Q210896",
+   "namn": {
+    "de": "Madre de Dios",
+    "en": "Madre de Dios Department",
+    "fr": "Madre de Dios",
+    "sv": "Madre de Dios",
+    "es": "departamento de Madre de Dios"
+   },
+   "koord": "Point(-70.59 -11.99)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Madre_de_Dios.json"
+  },
+  {
+   "adm1": "PER-574",
+   "iso": "PE-MOQ",
+   "namnNE": "Moquegua",
+   "typ": "Department",
+   "qid": "Q208182",
+   "namn": {
+    "de": "Moquegua",
+    "fr": "Moquegua",
+    "sv": "Moquegua",
+    "en": "Moquegua Department",
+    "es": "Departamento de Moquegua"
+   },
+   "koord": "Point(-70.8 -16.8)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Moquegua.json"
+  },
+  {
+   "adm1": "PER-581",
+   "iso": "PE-PAS",
+   "namnNE": "Pasco",
+   "typ": "Department",
+   "qid": "Q211208",
+   "namn": {
+    "es": "Departamento de Pasco",
+    "fr": "Pasco",
+    "sv": "Pasco",
+    "de": "Pasco",
+    "en": "Pasco Department"
+   },
+   "koord": "Point(-75.3 -10.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Pasco.json"
+  },
+  {
+   "adm1": "PER-567",
+   "iso": "PE-PIU",
+   "namnNE": "Piura",
+   "typ": "Department",
+   "qid": "Q208183",
+   "namn": {
+    "de": "Piura",
+    "en": "Piura Department",
+    "es": "Departamento de Piura",
+    "fr": "Piura",
+    "sv": "Piura"
+   },
+   "koord": "Point(-80.41 -4.99)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Piura.json"
+  },
+  {
+   "adm1": "PER-573",
+   "iso": "PE-PUN",
+   "namnNE": "Puno",
+   "typ": "Department",
+   "qid": "Q205104",
+   "namn": {
+    "sv": "Puno",
+    "es": "departamento de Puno",
+    "de": "Puno",
+    "en": "Puno Department",
+    "fr": "Puno"
+   },
+   "koord": "Point(-70.12 -15.07)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Puno.json"
+  },
+  {
+   "adm1": "PER-582",
+   "iso": "PE-SAM",
+   "namnNE": "San Martín",
+   "typ": "Department",
+   "qid": "Q211793",
+   "namn": {
+    "fr": "San Martín",
+    "en": "San Martin Department",
+    "sv": "San Martín",
+    "de": "Region San Martín",
+    "es": "Departamento de San Martín"
+   },
+   "koord": "Point(-76.8 -7.2)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_San_Martín.json"
+  },
+  {
+   "adm1": "PER-575",
+   "iso": "PE-TAC",
+   "namnNE": "Tacna",
+   "typ": "Department",
+   "qid": "Q207413",
+   "namn": {
+    "sv": "Tacna",
+    "fr": "Tacna",
+    "de": "Tacna",
+    "en": "Tacna Department",
+    "es": "Departamento de Tacna"
+   },
+   "koord": "Point(-70.2 -17.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Tacna.json"
+  },
+  {
+   "adm1": "PER-568",
+   "iso": "PE-TUM",
+   "namnNE": "Tumbes",
+   "typ": "Department",
+   "qid": "Q209597",
+   "namn": {
+    "de": "Tumbes",
+    "fr": "Tumbes",
+    "en": "Tumbes Department",
+    "es": "Departamento de Tumbes",
+    "sv": "Tumbes"
+   },
+   "koord": "Point(-80.59 -3.88)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Tumbes.json"
+  },
+  {
+   "adm1": "PER-583",
+   "iso": "PE-UCA",
+   "namnNE": "Ucayali",
+   "typ": "Department",
+   "qid": "Q207424",
+   "namn": {
+    "es": "departamento de Ucayali",
+    "de": "Ucayali",
+    "sv": "Ucayali",
+    "fr": "Ucayali",
+    "en": "Ucayali Department"
+   },
+   "koord": "Point(-73.19 -9.96)",
+   "metod": "iso",
+   "underlag": "wikipedia__Department_of_Ucayali.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": [
+  {
+   "adm1": "PER-587",
+   "iso": "PE-LIM",
+   "namn": "Lima Province",
+   "typ": "Captial District"
+  }
+ ]
+}

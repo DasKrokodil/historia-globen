@@ -1,0 +1,361 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "PT",
+ "qid": "Q45",
+ "namn": {
+  "sv": "Portugal",
+  "en": "Portugal",
+  "de": "Portugal",
+  "es": "Portugal",
+  "fr": "Portugal"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 20,
+ "antalNaturalEarth": 20,
+ "antalParade": 20,
+ "regioner": [
+  {
+   "adm1": "PRT-739",
+   "iso": "PT-01",
+   "namnNE": "Aveiro",
+   "typ": "District",
+   "qid": "Q210527",
+   "namn": {
+    "de": "Aveiro Distrikt",
+    "en": "Aveiro District",
+    "es": "Distrito de Aveiro",
+    "fr": "District d'Aveiro",
+    "sv": "Aveiro"
+   },
+   "koord": "Point(-8.653888888 40.641111111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Aveiro_District.json"
+  },
+  {
+   "adm1": "PRT-743",
+   "iso": "PT-02",
+   "namnNE": "Beja",
+   "typ": "District",
+   "qid": "Q321455",
+   "namn": {
+    "de": "Beja",
+    "es": "Beja",
+    "fr": "Beja",
+    "sv": "Beja",
+    "en": "Beja District"
+   },
+   "koord": "Point(-7.866666666 38.016666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Beja_District.json"
+  },
+  {
+   "adm1": "PRT-749",
+   "iso": "PT-03",
+   "namnNE": "Braga",
+   "typ": "District",
+   "qid": "Q326203",
+   "namn": {
+    "en": "Braga District",
+    "de": "Braga",
+    "fr": "Braga",
+    "es": "Braga",
+    "sv": "Braga"
+   },
+   "koord": "Point(-8.421944444 41.544166666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Braga_District.json"
+  },
+  {
+   "adm1": "PRT-750",
+   "iso": "PT-04",
+   "namnNE": "Bragança",
+   "typ": "District",
+   "qid": "Q373528",
+   "namn": {
+    "fr": "Bragance",
+    "de": "Bragança",
+    "es": "Braganza",
+    "sv": "Bragança",
+    "en": "Bragança District"
+   },
+   "koord": "Point(-6.75917 41.8072)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bragança_District.json"
+  },
+  {
+   "adm1": "PRT-751",
+   "iso": "PT-05",
+   "namnNE": "Castelo Branco",
+   "typ": "District",
+   "qid": "Q273529",
+   "namn": {
+    "de": "Castelo Branco",
+    "es": "Castelo Branco",
+    "fr": "Castelo Branco",
+    "en": "Castelo Branco District",
+    "sv": "Castelo Branco"
+   },
+   "koord": "Point(-7.492 39.824)",
+   "metod": "iso",
+   "underlag": "wikipedia__Castelo_Branco_District.json"
+  },
+  {
+   "adm1": "PRT-752",
+   "iso": "PT-06",
+   "namnNE": "Coimbra",
+   "typ": "District",
+   "qid": "Q244517",
+   "namn": {
+    "es": "Coímbra distrito",
+    "fr": "District de Coimbra",
+    "sv": "Coimbra",
+    "de": "Coimbra Distrikt",
+    "en": "Coimbra District"
+   },
+   "koord": "Point(-8.428888888 40.211111111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Coimbra_District.json"
+  },
+  {
+   "adm1": "PRT-744",
+   "iso": "PT-07",
+   "namnNE": "Évora",
+   "typ": "District",
+   "qid": "Q274118",
+   "namn": {
+    "de": "Évora",
+    "es": "Évora",
+    "fr": "Évora",
+    "sv": "Évora",
+    "en": "Évora District"
+   },
+   "koord": "Point(-7.909722222 38.569722222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Évora_District.json"
+  },
+  {
+   "adm1": "PRT-745",
+   "iso": "PT-08",
+   "namnNE": "Faro",
+   "typ": "District",
+   "qid": "Q244521",
+   "namn": {
+    "de": "Faro",
+    "es": "Faro",
+    "fr": "Faro",
+    "sv": "Faro",
+    "en": "Faro District"
+   },
+   "koord": "Point(-7.935 37.015)",
+   "metod": "iso",
+   "underlag": "wikipedia__Faro_District.json"
+  },
+  {
+   "adm1": "PRT-753",
+   "iso": "PT-09",
+   "namnNE": "Guarda",
+   "typ": "District",
+   "qid": "Q273533",
+   "namn": {
+    "es": "Guarda",
+    "fr": "Guarda",
+    "sv": "Guarda",
+    "de": "Guarda",
+    "en": "Guarda District"
+   },
+   "koord": "Point(-7.268055555 40.536944444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Guarda_District.json"
+  },
+  {
+   "adm1": "PRT-740",
+   "iso": "PT-10",
+   "namnNE": "Leiria",
+   "typ": "District",
+   "qid": "Q244512",
+   "namn": {
+    "de": "Leiria",
+    "es": "Leiría",
+    "fr": "Leiria",
+    "sv": "Leiria",
+    "en": "Leiria District"
+   },
+   "koord": "Point(-8.806944444 39.743888888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Leiria_District.json"
+  },
+  {
+   "adm1": "PRT-746",
+   "iso": "PT-11",
+   "namnNE": "Lisboa",
+   "typ": "District",
+   "qid": "Q207199",
+   "namn": {
+    "sv": "Lissabon",
+    "de": "Distrikt Lissabon",
+    "en": "Lisbon District",
+    "es": "Distrito de Lisboa",
+    "fr": "district de Lisbonne"
+   },
+   "koord": "Point(-9.183333333 38.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Lisbon_District.json"
+  },
+  {
+   "adm1": "PRT-747",
+   "iso": "PT-12",
+   "namnNE": "Portalegre",
+   "typ": "District",
+   "qid": "Q225189",
+   "namn": {
+    "de": "Portalegre",
+    "es": "Portalegre",
+    "sv": "Portalegre",
+    "en": "Portalegre District",
+    "fr": "district de Portalegre"
+   },
+   "koord": "Point(-7.431944444 39.291111111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Portalegre_District.json"
+  },
+  {
+   "adm1": "PRT-754",
+   "iso": "PT-13",
+   "namnNE": "Porto",
+   "typ": "District",
+   "qid": "Q322792",
+   "namn": {
+    "es": "Oporto",
+    "sv": "Porto",
+    "de": "Distrikt Porto",
+    "en": "Porto District",
+    "fr": "District de Porto"
+   },
+   "koord": "Point(-8.61 41.15)",
+   "metod": "iso",
+   "underlag": "wikipedia__Porto_District.json"
+  },
+  {
+   "adm1": "PRT-748",
+   "iso": "PT-14",
+   "namnNE": "Santarém",
+   "typ": "District",
+   "qid": "Q244510",
+   "namn": {
+    "de": "Santarém",
+    "fr": "Santarém",
+    "sv": "Santarém",
+    "en": "Santarém District",
+    "es": "Santarém"
+   },
+   "koord": "Point(-8.683333333 39.233333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Santarém_District.json"
+  },
+  {
+   "adm1": "PRT-5498",
+   "iso": "PT-15",
+   "namnNE": "Setúbal",
+   "typ": "District",
+   "qid": "Q274109",
+   "namn": {
+    "de": "Setúbal",
+    "es": "Setúbal",
+    "fr": "Setúbal",
+    "sv": "Setúbal",
+    "en": "Setúbal District"
+   },
+   "koord": "Point(-8.892611111 38.524305555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Setúbal_District.json"
+  },
+  {
+   "adm1": "PRT-741",
+   "iso": "PT-16",
+   "namnNE": "Viana do Castelo",
+   "typ": "District",
+   "qid": "Q326214",
+   "namn": {
+    "de": "Viana do Castelo",
+    "es": "Viana do Castelo",
+    "sv": "Viana do Castelo",
+    "en": "Viana do Castelo District",
+    "fr": "district de Viana do Castelo"
+   },
+   "koord": "Point(-8.83 41.695)",
+   "metod": "iso",
+   "underlag": "wikipedia__Viana_do_Castelo_District.json"
+  },
+  {
+   "adm1": "PRT-756",
+   "iso": "PT-17",
+   "namnNE": "Vila Real",
+   "typ": "District",
+   "qid": "Q379372",
+   "namn": {
+    "es": "Vila Real",
+    "de": "Vila Real",
+    "sv": "Vila Real",
+    "en": "Vila Real District",
+    "fr": "district de Vila Real"
+   },
+   "koord": "Point(-7.746111111 41.296111111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vila_Real_District.json"
+  },
+  {
+   "adm1": "PRT-755",
+   "iso": "PT-18",
+   "namnNE": "Viseu",
+   "typ": "District",
+   "qid": "Q273525",
+   "namn": {
+    "de": "Viseu",
+    "es": "Viseu",
+    "fr": "Viseu",
+    "sv": "Viseu",
+    "en": "Viseu District"
+   },
+   "koord": "Point(-7.913888888 40.656944444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Viseu_District.json"
+  },
+  {
+   "adm1": "PRT-735",
+   "iso": "PT-20",
+   "namnNE": "Azores",
+   "typ": "Autonomous region",
+   "qid": "Q25263",
+   "namn": {
+    "sv": "Azorerna",
+    "en": "Azores",
+    "es": "Azores",
+    "fr": "Açores",
+    "de": "Azoren"
+   },
+   "koord": "Point(-28.031 38.624)",
+   "metod": "iso",
+   "underlag": "wikipedia__Azores.json"
+  },
+  {
+   "adm1": "PRT-736",
+   "iso": "PT-30",
+   "namnNE": "Madeira",
+   "typ": "Autonomous region",
+   "qid": "Q26253",
+   "namn": {
+    "de": "Madeira",
+    "en": "Madeira",
+    "es": "Madeira",
+    "sv": "Madeira",
+    "fr": "Madère"
+   },
+   "koord": "Point(-17.0 32.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Madeira.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

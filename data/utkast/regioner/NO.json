@@ -1,0 +1,337 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "NO",
+ "qid": "Q20",
+ "namn": {
+  "sv": "Norge",
+  "en": "Norway",
+  "de": "Norwegen",
+  "es": "Noruega",
+  "fr": "Norvège"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "ne-finare",
+ "antalWikidata": 18,
+ "antalNaturalEarth": 21,
+ "antalParade": 17,
+ "regioner": [
+  {
+   "adm1": "NOR-921",
+   "iso": "NO-03",
+   "namnNE": "Oslo",
+   "typ": "County",
+   "qid": "Q585",
+   "namn": {
+    "de": "Oslo"
+   },
+   "koord": "Point(10.738888888 59.913333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Oslo.json"
+  },
+  {
+   "adm1": "NOR-914",
+   "iso": "NO-11",
+   "namnNE": "Rogaland",
+   "typ": "County",
+   "qid": "Q50624",
+   "namn": {
+    "sv": "Rogaland fylke",
+    "en": "Rogaland",
+    "de": "Rogaland",
+    "es": "Rogaland",
+    "fr": "Rogaland"
+   },
+   "koord": "Point(5.71 58.97)",
+   "metod": "iso",
+   "underlag": "wikipedia__Rogaland.json"
+  },
+  {
+   "adm1": "NOR-910",
+   "iso": "NO-15",
+   "namnNE": "Møre og Romsdal",
+   "typ": "County",
+   "qid": "Q50627",
+   "namn": {
+    "sv": "Møre og Romsdal fylke",
+    "de": "Møre og Romsdal",
+    "en": "Møre og Romsdal",
+    "es": "Møre og Romsdal",
+    "fr": "Møre og Romsdal"
+   },
+   "koord": "Point(7.158333333 62.7375)",
+   "metod": "iso",
+   "underlag": "wikipedia__Møre_og_Romsdal.json"
+  },
+  {
+   "adm1": "NOR-75",
+   "iso": "NO-18",
+   "namnNE": "Nordland",
+   "typ": "County",
+   "qid": "Q50630",
+   "namn": {
+    "de": "Nordland",
+    "en": "Nordland",
+    "es": "Nordland",
+    "fr": "Nordland",
+    "sv": "Nordland fylke"
+   },
+   "koord": "Point(14.666666666 66.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nordland.json"
+  },
+  {
+   "adm1": "NOR-901",
+   "iso": "NO-21",
+   "namnNE": "Svalbard",
+   "typ": "Territory",
+   "qid": "Q25231",
+   "namn": {
+    "de": "Spitzbergen",
+    "en": "Svalbard",
+    "es": "Svalbard",
+    "fr": "Svalbard",
+    "sv": "Svalbard"
+   },
+   "koord": "Point(15.86426 78.15706)",
+   "metod": "iso",
+   "underlag": "wikipedia__Svalbard.json"
+  },
+  {
+   "adm1": "NOR-924",
+   "iso": "NO-01",
+   "namnNE": "Østfold",
+   "typ": "County",
+   "qid": "Q50614",
+   "namn": {
+    "sv": "Østfold fylke",
+    "en": "Østfold",
+    "de": "Østfold",
+    "es": "Østfold",
+    "fr": "Østfold"
+   },
+   "koord": "Point(11.333333333 59.333333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Østfold.json"
+  },
+  {
+   "adm1": "NOR-917",
+   "iso": "NO-02",
+   "namnNE": "Akershus",
+   "typ": "County",
+   "qid": "Q50615",
+   "namn": {
+    "fr": "Akershus",
+    "de": "Akershus",
+    "en": "Akershus",
+    "es": "Akershus",
+    "sv": "Akershus fylke"
+   },
+   "koord": "Point(11.0 60.0)",
+   "metod": "namn",
+   "underlag": "wikipedia__Akershus.json"
+  },
+  {
+   "adm1": "NOR-918",
+   "iso": "NO-06",
+   "namnNE": "Buskerud",
+   "typ": "County",
+   "qid": "Q50618",
+   "namn": {
+    "sv": "Buskerud fylke",
+    "en": "Buskerud",
+    "de": "Buskerud",
+    "es": "Buskerud",
+    "fr": "Buskerud"
+   },
+   "koord": "Point(9.5 60.5)",
+   "metod": "namn",
+   "underlag": "wikipedia__Buskerud.json"
+  },
+  {
+   "adm1": "NOR-920",
+   "iso": "NO-05",
+   "namnNE": "Oppland",
+   "typ": "County",
+   "qid": "Q56404886",
+   "namn": {
+    "sv": "Innlandet fylke",
+    "en": "Innlandet",
+    "de": "Innlandet",
+    "es": "Innlandet",
+    "fr": "Innlandet"
+   },
+   "koord": "Point(10.666666666 61.5)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Innlandet.json"
+  },
+  {
+   "adm1": "NOR-923",
+   "iso": "NO-07",
+   "namnNE": "Vestfold",
+   "typ": "County",
+   "qid": "Q50619",
+   "namn": {
+    "en": "Vestfold",
+    "de": "Vestfold",
+    "es": "Vestfold",
+    "fr": "Vestfold",
+    "sv": "Vestfold fylke"
+   },
+   "koord": "Point(10.22 59.31)",
+   "metod": "namn",
+   "underlag": "wikipedia__Vestfold.json"
+  },
+  {
+   "adm1": "NOR-922",
+   "iso": "NO-08",
+   "namnNE": "Telemark",
+   "typ": "County",
+   "qid": "Q2254",
+   "namn": {
+    "en": "Telemark",
+    "es": "Telemark",
+    "fr": "Telemark",
+    "de": "Telemark",
+    "sv": "Telemark fylke"
+   },
+   "koord": "Point(8.5 59.333333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Telemark.json"
+  },
+  {
+   "adm1": "NOR-916",
+   "iso": "NO-10",
+   "namnNE": "Vest-Agder",
+   "typ": "County",
+   "qid": "Q2729021",
+   "namn": {
+    "de": "Agder",
+    "en": "Agder",
+    "es": "Agder",
+    "fr": "Agder",
+    "sv": "Agder fylke"
+   },
+   "koord": "Point(7.995611111 58.146694444)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Agder.json"
+  },
+  {
+   "adm1": "NOR-913",
+   "iso": "NO-12",
+   "namnNE": "Hordaland",
+   "typ": "County",
+   "qid": "Q56407177",
+   "namn": {
+    "de": "Vestland",
+    "en": "Vestland",
+    "es": "Vestland",
+    "fr": "Vestland",
+    "sv": "Vestland fylke"
+   },
+   "koord": "Point(6.445 60.925)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Vestland.json"
+  },
+  {
+   "adm1": "NOR-911",
+   "iso": "NO-16",
+   "namnNE": "Sør-Trøndelag",
+   "typ": "County",
+   "qid": "Q127676",
+   "namn": {
+    "de": "Trøndelag",
+    "sv": "Trøndelag fylke",
+    "en": "Trøndelag",
+    "es": "Trøndelag",
+    "fr": "Trøndelag"
+   },
+   "koord": "Point(10.393055555 63.426944444)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Trøndelag.json"
+  },
+  {
+   "adm1": "NOR-900",
+   "iso": "NO-19",
+   "namnNE": "Troms",
+   "typ": "County",
+   "qid": "Q50631",
+   "namn": {
+    "fr": "Troms",
+    "en": "Troms",
+    "de": "Troms",
+    "sv": "Troms",
+    "es": "Troms"
+   },
+   "koord": "Point(18.94452 69.64422)",
+   "metod": "namn",
+   "underlag": "wikipedia__Troms.json"
+  },
+  {
+   "adm1": "NOR-1062",
+   "iso": "NO-20",
+   "namnNE": "Finnmark",
+   "typ": "County",
+   "qid": "Q50632",
+   "namn": {
+    "sv": "Finnmark fylke",
+    "de": "Finnmark",
+    "en": "Finnmark",
+    "es": "Finnmark",
+    "fr": "Finnmark"
+   },
+   "koord": "Point(27.58779 70.11907)",
+   "metod": "namn",
+   "underlag": "wikipedia__Finnmark.json"
+  },
+  {
+   "adm1": "BVT+00?",
+   "iso": "NO-X01~",
+   "namnNE": "Bouvet Island",
+   "typ": null,
+   "qid": "Q23408",
+   "namn": {
+    "en": "Bouvet Island",
+    "de": "Bouvetinsel",
+    "es": "Isla Bouvet",
+    "fr": "île Bouvet",
+    "sv": "Bouvetön"
+   },
+   "koord": "Point(3.36 -54.42)",
+   "metod": "namn",
+   "underlag": "wikipedia__Bouvet_Island.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q14056",
+   "iso": "NO-22",
+   "namn": "Jan Mayen"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "NOR-925",
+   "iso": "NO-17",
+   "namn": "Nord-Trøndelag",
+   "typ": "County"
+  },
+  {
+   "adm1": "NOR-919",
+   "iso": "NO-04",
+   "namn": "Hedmark",
+   "typ": "County"
+  },
+  {
+   "adm1": "NOR-912",
+   "iso": "NO-09",
+   "namn": "Aust-Agder",
+   "typ": "County"
+  },
+  {
+   "adm1": "NOR-915",
+   "iso": "NO-14",
+   "namn": "Sogn og Fjordane",
+   "typ": "County"
+  }
+ ]
+}

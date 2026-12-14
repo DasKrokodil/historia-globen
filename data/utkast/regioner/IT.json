@@ -1,0 +1,783 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "IT",
+ "qid": "Q38",
+ "namn": {
+  "sv": "Italien",
+  "en": "Italy",
+  "de": "Italien",
+  "es": "Italia",
+  "fr": "Italie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 20,
+ "antalNaturalEarth": 110,
+ "antalParade": 2,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q1216",
+   "iso": "IT-21",
+   "namn": "Piedmont"
+  },
+  {
+   "qid": "Q1222",
+   "iso": "IT-23",
+   "namn": "Aosta Valley"
+  },
+  {
+   "qid": "Q1210",
+   "iso": "IT-25",
+   "namn": "Lombardy"
+  },
+  {
+   "qid": "Q1237",
+   "iso": "IT-32",
+   "namn": "Trentino-South Tyrol"
+  },
+  {
+   "qid": "Q1243",
+   "iso": "IT-34",
+   "namn": "Veneto"
+  },
+  {
+   "qid": "Q1250",
+   "iso": "IT-36",
+   "namn": "Friuli Venezia Giulia"
+  },
+  {
+   "qid": "Q1256",
+   "iso": "IT-42",
+   "namn": "Liguria"
+  },
+  {
+   "qid": "Q1263",
+   "iso": "IT-45",
+   "namn": "Emilia-Romagna"
+  },
+  {
+   "qid": "Q1273",
+   "iso": "IT-52",
+   "namn": "Tuscany"
+  },
+  {
+   "qid": "Q1280",
+   "iso": "IT-55",
+   "namn": "Umbria"
+  },
+  {
+   "qid": "Q1279",
+   "iso": "IT-57",
+   "namn": "Marche"
+  },
+  {
+   "qid": "Q1282",
+   "iso": "IT-62",
+   "namn": "Lazio"
+  },
+  {
+   "qid": "Q1284",
+   "iso": "IT-65",
+   "namn": "Abruzzo"
+  },
+  {
+   "qid": "Q1443",
+   "iso": "IT-67",
+   "namn": "Molise"
+  },
+  {
+   "qid": "Q1438",
+   "iso": "IT-72",
+   "namn": "Campania"
+  },
+  {
+   "qid": "Q1447",
+   "iso": "IT-75",
+   "namn": "Apulia"
+  },
+  {
+   "qid": "Q1452",
+   "iso": "IT-77",
+   "namn": "Basilicata"
+  },
+  {
+   "qid": "Q1458",
+   "iso": "IT-78",
+   "namn": "Calabria"
+  },
+  {
+   "qid": "Q1460",
+   "iso": "IT-82",
+   "namn": "Sicily"
+  },
+  {
+   "qid": "Q1462",
+   "iso": "IT-88",
+   "namn": "Sardinia"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "ITA-5442",
+   "iso": "IT-AO",
+   "namn": "Aoste",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5437",
+   "iso": "IT-VB",
+   "namn": "Verbano-Cusio-Ossola",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5451",
+   "iso": "IT-VA",
+   "namn": "Varese",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5452",
+   "iso": "IT-CO",
+   "namn": "Como",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5444",
+   "iso": "IT-SO",
+   "namn": "Sondrio",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5459",
+   "iso": "IT-BZ",
+   "namn": "Bozen",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5369",
+   "iso": "IT-IM",
+   "namn": "Imperia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5441",
+   "iso": "IT-CN",
+   "namn": "Cuneo",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5434",
+   "iso": "IT-TO",
+   "namn": "Turin",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5366",
+   "iso": "IT-RN",
+   "namn": "Rimini",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5428",
+   "iso": "IT-PU",
+   "namn": "Pesaro e Urbino",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5467",
+   "iso": "IT-BL",
+   "namn": "Belluno",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5455",
+   "iso": "IT-UD",
+   "namn": "Udine",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5457",
+   "iso": "IT-GO",
+   "namn": "Gorizia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5458",
+   "iso": "IT-TS",
+   "namn": "Trieste",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5461",
+   "iso": "IT-VE",
+   "namn": "Venezia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5463",
+   "iso": "IT-PD",
+   "namn": "Padova",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5462",
+   "iso": "IT-RO",
+   "namn": "Rovigo",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5363",
+   "iso": "IT-FE",
+   "namn": "Ferrara",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5364",
+   "iso": "IT-RA",
+   "namn": "Ravenna",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5365",
+   "iso": "IT-FC",
+   "namn": "Forlì-Cesena",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5427",
+   "iso": "IT-AN",
+   "namn": "Ancona",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5429",
+   "iso": "IT-MC",
+   "namn": "Macerata",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5430",
+   "iso": "IT-FM",
+   "namn": "Fermo",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5431",
+   "iso": "IT-AP",
+   "namn": "Ascoli Piceno",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5419",
+   "iso": "IT-TE",
+   "namn": "Teramo",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5418",
+   "iso": "IT-PE",
+   "namn": "Pescara",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5421",
+   "iso": "IT-CH",
+   "namn": "Chieti",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5401",
+   "iso": "IT-CB",
+   "namn": "Campobasso",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5404",
+   "iso": "IT-FG",
+   "namn": "Foggia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5405",
+   "iso": "IT-BT",
+   "namn": "Barletta-Andria Trani",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5403",
+   "iso": "IT-BA",
+   "namn": "Bari",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5406",
+   "iso": "IT-BR",
+   "namn": "Brindisi",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5407",
+   "iso": "IT-LE",
+   "namn": "Lecce",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5408",
+   "iso": "IT-TA",
+   "namn": "Taranto",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5389",
+   "iso": "IT-MT",
+   "namn": "Matera",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5391",
+   "iso": "IT-CS",
+   "namn": "Cosenza",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5392",
+   "iso": "IT-KR",
+   "namn": "Crotene",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5393",
+   "iso": "IT-CZ",
+   "namn": "Catanzaro",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5395",
+   "iso": "IT-RC",
+   "namn": "Reggio Calabria",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5394",
+   "iso": "IT-VV",
+   "namn": "Vibo Valentia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5390",
+   "iso": "IT-PZ",
+   "namn": "Potenza",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5400",
+   "iso": "IT-SA",
+   "namn": "Salerno",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5397",
+   "iso": "IT-NA",
+   "namn": "Napoli",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5396",
+   "iso": "IT-CE",
+   "namn": "Caserta",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5426",
+   "iso": "IT-LT",
+   "namn": "Latina",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5422",
+   "iso": "IT-RM",
+   "namn": "Roma",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5423",
+   "iso": "IT-VT",
+   "namn": "Viterbo",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5379",
+   "iso": "IT-GR",
+   "namn": "Grosseto",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5380",
+   "iso": "IT-LI",
+   "namn": "Livorno",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5381",
+   "iso": "IT-PI",
+   "namn": "Pisa",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5383",
+   "iso": "IT-LU",
+   "namn": "Lucca",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5382",
+   "iso": "IT-MS",
+   "namn": "Massa-Carrara",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5370",
+   "iso": "IT-SP",
+   "namn": "La Spezia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5367",
+   "iso": "IT-GE",
+   "namn": "Genova",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5368",
+   "iso": "IT-SV",
+   "namn": "Savona",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5409",
+   "iso": "IT-TP",
+   "namn": "Trapani",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5411",
+   "iso": "IT-ME",
+   "namn": "Messina",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5410",
+   "iso": "IT-PA",
+   "namn": "Palermo",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5417",
+   "iso": "IT-AG",
+   "namn": "Agrigento",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5416",
+   "iso": "IT-CL",
+   "namn": "Caltanissetta",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5415",
+   "iso": "IT-RG",
+   "namn": "Ragusa",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5414",
+   "iso": "IT-SR",
+   "namn": "Siracusa",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5413",
+   "iso": "IT-CT",
+   "namn": "Catania",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5371",
+   "iso": "IT-CI",
+   "namn": "Carbonia-Iglesias",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5374",
+   "iso": "IT-SS",
+   "namn": "Sassari",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5376",
+   "iso": "IT-NU",
+   "namn": "Nuoro",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5375",
+   "iso": "IT-OT",
+   "namn": "Olbia-Tempio",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5373",
+   "iso": "IT-OR",
+   "namn": "Oristrano",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5372",
+   "iso": "IT-VS",
+   "namn": "Medio Campidano",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5378",
+   "iso": "IT-CA",
+   "namn": "Cagliari",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5377",
+   "iso": "IT-OG",
+   "namn": "Ogliastra",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5412",
+   "iso": "IT-EN",
+   "namn": "Enna",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5398",
+   "iso": "IT-BN",
+   "namn": "Benevento",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5440",
+   "iso": "IT-AT",
+   "namn": "Asti",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5443",
+   "iso": "IT-BG",
+   "namn": "Bergamo",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5445",
+   "iso": "IT-BS",
+   "namn": "Brescia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5447",
+   "iso": "IT-CR",
+   "namn": "Cremona",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5446",
+   "iso": "IT-MN",
+   "namn": "Mantova",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5450",
+   "iso": "IT-MI",
+   "namn": "Milano",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5453",
+   "iso": "IT-LC",
+   "namn": "Lecco",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5454",
+   "iso": "IT-MB",
+   "namn": "Monza e Brianza",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5448",
+   "iso": "IT-LO",
+   "namn": "Lodi",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5388",
+   "iso": "IT-SI",
+   "namn": "Siena",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5387",
+   "iso": "IT-AR",
+   "namn": "Arezzo",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5386",
+   "iso": "IT-FI",
+   "namn": "Firenze",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5436",
+   "iso": "IT-VC",
+   "namn": "Vercelli",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5449",
+   "iso": "IT-PV",
+   "namn": "Pavia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5424",
+   "iso": "IT-RI",
+   "namn": "Rieti",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5438",
+   "iso": "IT-NO",
+   "namn": "Novara",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5439",
+   "iso": "IT-AL",
+   "namn": "Alessandria",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5460",
+   "iso": "IT-TN",
+   "namn": "Trento",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5465",
+   "iso": "IT-VI",
+   "namn": "Vicenza",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5464",
+   "iso": "IT-VR",
+   "namn": "Verona",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5466",
+   "iso": "IT-TV",
+   "namn": "Treviso",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5361",
+   "iso": "IT-PC",
+   "namn": "Piacenza",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5360",
+   "iso": "IT-PR",
+   "namn": "Parma",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5359",
+   "iso": "IT-RE",
+   "namn": "Reggio Emilia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5358",
+   "iso": "IT-MO",
+   "namn": "Modena",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5362",
+   "iso": "IT-BO",
+   "namn": "Bologna",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5384",
+   "iso": "IT-PT",
+   "namn": "Pistoia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5433",
+   "iso": "IT-TR",
+   "namn": "Terni",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5432",
+   "iso": "IT-PG",
+   "namn": "Perugia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5425",
+   "iso": "IT-FR",
+   "namn": "Frosinone",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5399",
+   "iso": "IT-AV",
+   "namn": "Avellino",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5420",
+   "iso": "IT-AQ",
+   "namn": "L'Aquila",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5456",
+   "iso": "IT-PN",
+   "namn": "Pordenone",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5402",
+   "iso": "IT-IS",
+   "namn": "Isernia",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5435",
+   "iso": "IT-BI",
+   "namn": "Biella",
+   "typ": "Province"
+  },
+  {
+   "adm1": "ITA-5385",
+   "iso": "IT-PO",
+   "namn": "Prato",
+   "typ": "Province"
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

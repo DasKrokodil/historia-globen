@@ -1,0 +1,566 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "CN",
+ "qid": "Q148",
+ "namn": {
+  "sv": "Kina",
+  "en": "People's Republic of China",
+  "de": "Volksrepublik China",
+  "es": "República Popular China",
+  "fr": "République populaire de Chine"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 33,
+ "antalNaturalEarth": 32,
+ "antalParade": 31,
+ "regioner": [
+  {
+   "adm1": "CHN-1179",
+   "iso": "CN-AH",
+   "namnNE": "Anhui",
+   "typ": "Province",
+   "qid": "Q40956",
+   "namn": {
+    "en": "Anhui",
+    "de": "Anhui",
+    "es": "Anhui",
+    "fr": "Anhui",
+    "sv": "Anhui"
+   },
+   "koord": "Point(117.0 31.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Anhui.json"
+  },
+  {
+   "adm1": "CHN-1155",
+   "iso": "CN-BJ",
+   "namnNE": "Beijing",
+   "typ": "Municipality",
+   "qid": "Q956",
+   "namn": {
+    "en": "Beijing",
+    "sv": "Peking",
+    "de": "Peking",
+    "fr": "Pékin",
+    "es": "Pekín"
+   },
+   "koord": "Point(116.407526 39.90403)",
+   "metod": "iso",
+   "underlag": "wikipedia__Beijing.json"
+  },
+  {
+   "adm1": "CHN-1154",
+   "iso": "CN-CQ",
+   "namnNE": "Chongqing",
+   "typ": "Municipality",
+   "qid": "Q11725",
+   "namn": {
+    "fr": "Chongqing",
+    "de": "Chongqing",
+    "en": "Chongqing",
+    "es": "Chongqing",
+    "sv": "Chongqing"
+   },
+   "koord": "Point(106.506944444 29.55)",
+   "metod": "iso",
+   "underlag": "wikipedia__Chongqing.json"
+  },
+  {
+   "adm1": "CHN-1178",
+   "iso": "CN-FJ",
+   "namnNE": "Fujian",
+   "typ": "Province",
+   "qid": "Q41705",
+   "namn": {
+    "de": "Fujian",
+    "en": "Fujian",
+    "es": "Fujian",
+    "fr": "Fujian",
+    "sv": "Fujian"
+   },
+   "koord": "Point(118.3 25.9)",
+   "metod": "iso",
+   "underlag": "wikipedia__Fujian.json"
+  },
+  {
+   "adm1": "CHN-1180",
+   "iso": "CN-GD",
+   "namnNE": "Guangdong",
+   "typ": "Province",
+   "qid": "Q15175",
+   "namn": {
+    "es": "Cantón",
+    "de": "Guangdong",
+    "en": "Guangdong",
+    "fr": "Guangdong",
+    "sv": "Guangdong"
+   },
+   "koord": "Point(113.5 23.4)",
+   "metod": "iso",
+   "underlag": "wikipedia__Guangdong.json"
+  },
+  {
+   "adm1": "CHN-1150",
+   "iso": "CN-GS",
+   "namnNE": "Gansu",
+   "typ": "Province",
+   "qid": "Q42392",
+   "namn": {
+    "de": "Gansu",
+    "en": "Gansu",
+    "es": "Gansu",
+    "fr": "Gansu",
+    "sv": "Gansu"
+   },
+   "koord": "Point(102.0 38.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gansu.json"
+  },
+  {
+   "adm1": "CHN-1152",
+   "iso": "CN-GX",
+   "namnNE": "Guangxi",
+   "typ": "Autonomous Region",
+   "qid": "Q15176",
+   "namn": {
+    "de": "Guangxi",
+    "en": "Guangxi",
+    "es": "Guangxi",
+    "fr": "Guangxi",
+    "sv": "Guangxi"
+   },
+   "koord": "Point(108.3 23.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Guangxi.json"
+  },
+  {
+   "adm1": "CHN-1153",
+   "iso": "CN-GZ",
+   "namnNE": "Guizhou",
+   "typ": "Province",
+   "qid": "Q47097",
+   "namn": {
+    "en": "Guizhou",
+    "sv": "Guizhou",
+    "de": "Guizhou",
+    "es": "Guizhou",
+    "fr": "Guizhou"
+   },
+   "koord": "Point(106.833333333 26.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Guizhou.json"
+  },
+  {
+   "adm1": "CHN-1812",
+   "iso": "CN-HA",
+   "namnNE": "Henan",
+   "typ": "Province",
+   "qid": "Q43684",
+   "namn": {
+    "en": "Henan",
+    "de": "Henan",
+    "es": "Henan",
+    "fr": "Henan",
+    "sv": "Henan"
+   },
+   "koord": "Point(113.5 33.9)",
+   "metod": "iso",
+   "underlag": "wikipedia__Henan.json"
+  },
+  {
+   "adm1": "CHN-1807",
+   "iso": "CN-HB",
+   "namnNE": "Hubei",
+   "typ": "Province",
+   "qid": "Q46862",
+   "namn": {
+    "sv": "Hubei",
+    "en": "Hubei",
+    "de": "Hubei",
+    "es": "Hubei",
+    "fr": "Hubei"
+   },
+   "koord": "Point(112.3 31.2)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hubei.json"
+  },
+  {
+   "adm1": "CHN-1811",
+   "iso": "CN-HE",
+   "namnNE": "Hebei",
+   "typ": "Province",
+   "qid": "Q21208",
+   "namn": {
+    "de": "Hebei",
+    "en": "Hebei",
+    "es": "Hebei",
+    "fr": "Hebei",
+    "sv": "Hebei"
+   },
+   "koord": "Point(114.508611111 38.042222222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hebei.json"
+  },
+  {
+   "adm1": "CHN-1775",
+   "iso": "CN-HI",
+   "namnNE": "Hainan",
+   "typ": "Province",
+   "qid": "Q42200",
+   "namn": {
+    "sv": "Hainan",
+    "es": "Hainan",
+    "fr": "Hainan",
+    "en": "Hainan",
+    "de": "Hainan"
+   },
+   "koord": "Point(110.32398 20.03342)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hainan.json"
+  },
+  {
+   "adm1": "CHN-1839",
+   "iso": "CN-HL",
+   "namnNE": "Heilongjiang",
+   "typ": "Province",
+   "qid": "Q19206",
+   "namn": {
+    "sv": "Heilongjiang",
+    "en": "Heilongjiang",
+    "de": "Heilongjiang",
+    "es": "Heilongjiang",
+    "fr": "Heilongjiang"
+   },
+   "koord": "Point(129.0 48.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Heilongjiang.json"
+  },
+  {
+   "adm1": "CHN-1808",
+   "iso": "CN-HN",
+   "namnNE": "Hunan",
+   "typ": "Province",
+   "qid": "Q45761",
+   "namn": {
+    "de": "Hunan",
+    "en": "Hunan",
+    "fr": "Hunan",
+    "sv": "Hunan",
+    "es": "Hunán"
+   },
+   "koord": "Point(111.8 27.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hunan.json"
+  },
+  {
+   "adm1": "CHN-1828",
+   "iso": "CN-JL",
+   "namnNE": "Jilin",
+   "typ": "Province",
+   "qid": "Q45208",
+   "namn": {
+    "en": "Jilin",
+    "de": "Jilin",
+    "fr": "Jilin",
+    "es": "Jilin",
+    "sv": "Jilin"
+   },
+   "koord": "Point(125.308333333 43.884166666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Jilin.json"
+  },
+  {
+   "adm1": "CHN-1818",
+   "iso": "CN-JS",
+   "namnNE": "Jiangsu",
+   "typ": "Province",
+   "qid": "Q16963",
+   "namn": {
+    "sv": "Jiangsu",
+    "en": "Jiangsu",
+    "de": "Jiangsu",
+    "es": "Jiangsu",
+    "fr": "Jiangsu"
+   },
+   "koord": "Point(120.0 33.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Jiangsu.json"
+  },
+  {
+   "adm1": "CHN-1817",
+   "iso": "CN-JX",
+   "namnNE": "Jiangxi",
+   "typ": "Province",
+   "qid": "Q57052",
+   "namn": {
+    "de": "Jiangxi",
+    "en": "Jiangxi",
+    "es": "Jiangxi",
+    "fr": "Jiangxi",
+    "sv": "Jiangxi"
+   },
+   "koord": "Point(116.0 27.3)",
+   "metod": "iso",
+   "underlag": "wikipedia__Jiangxi.json"
+  },
+  {
+   "adm1": "CHN-1813",
+   "iso": "CN-LN",
+   "namnNE": "Liaoning",
+   "typ": "Province",
+   "qid": "Q43934",
+   "namn": {
+    "de": "Liaoning",
+    "sv": "Liaoning",
+    "en": "Liaoning",
+    "es": "Liaoning",
+    "fr": "Liaoning"
+   },
+   "koord": "Point(123.425833333 41.803888888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Liaoning.json"
+  },
+  {
+   "adm1": "CHN-1838",
+   "iso": "CN-NM",
+   "namnNE": "Inner Mongol",
+   "typ": "Autonomous Region",
+   "qid": "Q41079",
+   "namn": {
+    "en": "Inner Mongolia",
+    "de": "Innere Mongolei",
+    "es": "Mongolia Interior",
+    "fr": "Mongolie-Intérieure",
+    "sv": "Inre Mongoliet"
+   },
+   "koord": "Point(113.0 44.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Inner_Mongolia.json"
+  },
+  {
+   "adm1": "CHN-1803",
+   "iso": "CN-NX",
+   "namnNE": "Ningxia",
+   "typ": "Autonomous Region",
+   "qid": "Q57448",
+   "namn": {
+    "en": "Ningxia",
+    "fr": "Ningxia",
+    "de": "Ningxia",
+    "es": "Ningxia",
+    "sv": "Ningxia"
+   },
+   "koord": "Point(106.27056 38.46654)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ningxia.json"
+  },
+  {
+   "adm1": "CHN-1151",
+   "iso": "CN-QH",
+   "namnNE": "Qinghai",
+   "typ": "Province",
+   "qid": "Q45833",
+   "namn": {
+    "en": "Qinghai",
+    "fr": "Qinghai",
+    "sv": "Qinghai",
+    "de": "Qinghai",
+    "es": "Qinghai"
+   },
+   "koord": "Point(96.0 35.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Qinghai.json"
+  },
+  {
+   "adm1": "CHN-1809",
+   "iso": "CN-SC",
+   "namnNE": "Sichuan",
+   "typ": "Province",
+   "qid": "Q19770",
+   "namn": {
+    "sv": "Sichuan",
+    "en": "Sichuan",
+    "de": "Sichuan",
+    "es": "Sichuan",
+    "fr": "Sichuan"
+   },
+   "koord": "Point(103.0 30.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sichuan.json"
+  },
+  {
+   "adm1": "CHN-1814",
+   "iso": "CN-SD",
+   "namnNE": "Shandong",
+   "typ": "Province",
+   "qid": "Q43407",
+   "namn": {
+    "en": "Shandong",
+    "sv": "Shandong",
+    "es": "Shandong",
+    "fr": "Shandong",
+    "de": "Shandong"
+   },
+   "koord": "Point(118.4 36.4)",
+   "metod": "iso",
+   "underlag": "wikipedia__Shandong.json"
+  },
+  {
+   "adm1": "CHN-1819",
+   "iso": "CN-SH",
+   "namnNE": "Shanghai",
+   "typ": "Municipality",
+   "qid": "Q8686",
+   "namn": {
+    "de": "Shanghai",
+    "sv": "Shanghai",
+    "es": "Shanghái",
+    "en": "Shanghai",
+    "fr": "Shanghaï"
+   },
+   "koord": "Point(121.469166666 31.2325)",
+   "metod": "iso",
+   "underlag": "wikipedia__Shanghai.json"
+  },
+  {
+   "adm1": "CHN-1804",
+   "iso": "CN-SN",
+   "namnNE": "Shaanxi",
+   "typ": "Province",
+   "qid": "Q47974",
+   "namn": {
+    "de": "Shaanxi",
+    "en": "Shaanxi",
+    "es": "Shaanxi",
+    "fr": "Shaanxi",
+    "sv": "Shaanxi"
+   },
+   "koord": "Point(109.3 35.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Shaanxi.json"
+  },
+  {
+   "adm1": "CHN-1805",
+   "iso": "CN-SX",
+   "namnNE": "Shanxi",
+   "typ": "Province",
+   "qid": "Q46913",
+   "namn": {
+    "sv": "Shanxi",
+    "en": "Shanxi",
+    "de": "Shanxi",
+    "es": "Shanxi",
+    "fr": "Shanxi"
+   },
+   "koord": "Point(112.564444444 37.873333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Shanxi.json"
+  },
+  {
+   "adm1": "CHN-1816",
+   "iso": "CN-TJ",
+   "namnNE": "Tianjin",
+   "typ": "Municipality",
+   "qid": "Q11736",
+   "namn": {
+    "sv": "Tianjin",
+    "en": "Tianjin",
+    "de": "Tianjin",
+    "es": "Tianjin",
+    "fr": "Tianjin"
+   },
+   "koord": "Point(117.205555555 39.146666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tianjin.json"
+  },
+  {
+   "adm1": "CHN-1756",
+   "iso": "CN-XJ",
+   "namnNE": "Xinjiang",
+   "typ": "Autonomous Region",
+   "qid": "Q34800",
+   "namn": {
+    "sv": "Xinjiang",
+    "en": "Xinjiang",
+    "fr": "Xinjiang",
+    "de": "Xinjiang",
+    "es": "Sinkiang"
+   },
+   "koord": "Point(87.61379 43.8253)",
+   "metod": "iso",
+   "underlag": "wikipedia__Xinjiang.json"
+  },
+  {
+   "adm1": "CHN-1662",
+   "iso": "CN-XZ",
+   "namnNE": "Xizang",
+   "typ": "Autonomous Region",
+   "qid": "Q17269",
+   "namn": {
+    "es": "Tíbet",
+    "de": "Autonomes Gebiet Tibet",
+    "en": "Tibet Autonomous Region",
+    "fr": "région autonome du Tibet",
+    "sv": "Autonoma regionen Tibet"
+   },
+   "koord": "Point(86.940278 31.705556)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tibet_Autonomous_Region.json"
+  },
+  {
+   "adm1": "CHN-1810",
+   "iso": "CN-YN",
+   "namnNE": "Yunnan",
+   "typ": "Province",
+   "qid": "Q43194",
+   "namn": {
+    "de": "Yunnan",
+    "en": "Yunnan",
+    "es": "Yunnan",
+    "fr": "Yunnan",
+    "sv": "Yunnan"
+   },
+   "koord": "Point(102.708888888 25.049444444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Yunnan.json"
+  },
+  {
+   "adm1": "CHN-1820",
+   "iso": "CN-ZJ",
+   "namnNE": "Zhejiang",
+   "typ": "Province",
+   "qid": "Q16967",
+   "namn": {
+    "de": "Zhejiang",
+    "en": "Zhejiang",
+    "es": "Zhejiang",
+    "fr": "Zhejiang",
+    "sv": "Zhejiang"
+   },
+   "koord": "Point(120.15 30.266666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Zhejiang.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q8646",
+   "iso": "CN-HK",
+   "namn": "Hong Kong"
+  },
+  {
+   "qid": "Q14773",
+   "iso": "CN-MO",
+   "namn": "Macau"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "PFA+00?",
+   "iso": "CN-X01~",
+   "namn": "Paracel Islands",
+   "typ": null
+  }
+ ]
+}

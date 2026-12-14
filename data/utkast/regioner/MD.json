@@ -1,0 +1,661 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "MD",
+ "qid": "Q217",
+ "namn": {
+  "sv": "Moldavien",
+  "en": "Moldova",
+  "de": "Moldau",
+  "es": "Moldavia",
+  "fr": "Moldavie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 37,
+ "antalNaturalEarth": 40,
+ "antalParade": 37,
+ "regioner": [
+  {
+   "adm1": "MDA-1629",
+   "iso": "MD-AN",
+   "namnNE": "Anenii Noi",
+   "typ": "District",
+   "qid": "Q769224",
+   "namn": {
+    "sv": "Anenii Noi",
+    "fr": "Anenii Noi",
+    "de": "Rajon Anenii Noi",
+    "en": "Anenii Noi District",
+    "es": "Distrito de Anenii Noi"
+   },
+   "koord": "Point(29.25 46.916666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Anenii_Noi_District.json"
+  },
+  {
+   "adm1": "MDA-1618",
+   "iso": "MD-BA",
+   "namnNE": "Bălţi",
+   "typ": "City",
+   "qid": "Q29017181",
+   "namn": {
+    "en": "Bălți Municipality",
+    "fr": "Municipalité de Bălți"
+   },
+   "koord": "Point(27.91667 47.78333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bălți_Municipality.json"
+  },
+  {
+   "adm1": "MDA-1650",
+   "iso": "MD-BD",
+   "namnNE": "Bender",
+   "typ": "City",
+   "qid": "Q18088065",
+   "namn": {
+    "sv": "Bender",
+    "en": "Bender Municipality",
+    "fr": "Municipalité de Bender",
+    "de": "Bender",
+    "es": "Bender"
+   },
+   "koord": "Point(29.45 46.83333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bender_Municipality.json"
+  },
+  {
+   "adm1": "MDA-1613",
+   "iso": "MD-BR",
+   "namnNE": "Briceni",
+   "typ": "District",
+   "qid": "Q753795",
+   "namn": {
+    "sv": "Briceni",
+    "fr": "Briceni",
+    "de": "Rajon Briceni",
+    "en": "Briceni District",
+    "es": "Distrito de Briceni"
+   },
+   "koord": "Point(27.0 48.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Briceni_District.json"
+  },
+  {
+   "adm1": "MDA-1630",
+   "iso": "MD-BS",
+   "namnNE": "Basarabeasca",
+   "typ": "District",
+   "qid": "Q1980044",
+   "namn": {
+    "fr": "Basarabeasca",
+    "sv": "Basarabeasca",
+    "de": "Rajon Basarabeasca",
+    "en": "Basarabeasca District",
+    "es": "Distrito de Basarabeasca"
+   },
+   "koord": "Point(28.916666666 46.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Basarabeasca_District.json"
+  },
+  {
+   "adm1": "MDA-1624",
+   "iso": "MD-CA",
+   "namnNE": "Cahul",
+   "typ": "District",
+   "qid": "Q2128882",
+   "namn": {
+    "de": "Rajon Cahul",
+    "en": "Cahul District",
+    "es": "Distrito de Cahul",
+    "fr": "Cahul",
+    "sv": "Cahul rajon"
+   },
+   "koord": "Point(28.333333333 45.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Cahul_District.json"
+  },
+  {
+   "adm1": "MDA-1632",
+   "iso": "MD-CL",
+   "namnNE": "Călărași",
+   "typ": "District",
+   "qid": "Q2128868",
+   "namn": {
+    "fr": "Călărași",
+    "sv": "Călărași",
+    "de": "Rajon Călărași",
+    "en": "Călărași District",
+    "es": "Distrito de Călărași"
+   },
+   "koord": "Point(28.333333333 47.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Călărași_District.json"
+  },
+  {
+   "adm1": "MDA-1633",
+   "iso": "MD-CM",
+   "namnNE": "Cimişlia",
+   "typ": "District",
+   "qid": "Q286646",
+   "namn": {
+    "sv": "Cimișlia",
+    "fr": "Cimișlia",
+    "de": "Rajon Cimișlia",
+    "en": "Cimișlia District",
+    "es": "Distrito de Cimișlia"
+   },
+   "koord": "Point(28.833333333 46.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Cimișlia_District.json"
+  },
+  {
+   "adm1": "MDA-1634",
+   "iso": "MD-CR",
+   "namnNE": "Criuleni",
+   "typ": "District",
+   "qid": "Q2128862",
+   "namn": {
+    "de": "Rajon Criuleni",
+    "en": "Criuleni District",
+    "es": "Distrito de Criuleni",
+    "fr": "Criuleni",
+    "sv": "Criuleni"
+   },
+   "koord": "Point(29.0 47.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Criuleni_District.json"
+  },
+  {
+   "adm1": "MDA-1649",
+   "iso": "MD-CS",
+   "namnNE": "Causeni",
+   "typ": "District",
+   "qid": "Q2128869",
+   "namn": {
+    "fr": "Căușeni",
+    "de": "Rajon Căușeni",
+    "en": "Căușeni District",
+    "es": "Distrito de Căușeni",
+    "sv": "Raionul Căușeni"
+   },
+   "koord": "Point(29.25 46.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Căușeni_District.json"
+  },
+  {
+   "adm1": "MDA-1631",
+   "iso": "MD-CT",
+   "namnNE": "Cantemir",
+   "typ": "District",
+   "qid": "Q684183",
+   "namn": {
+    "fr": "Cantemir",
+    "sv": "Cantemir",
+    "de": "Rajon Cantemir",
+    "en": "Cantemir District",
+    "es": "Distrito de Cantemir"
+   },
+   "koord": "Point(28.333333333 46.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Cantemir_District.json"
+  },
+  {
+   "adm1": "MDA-1627",
+   "iso": "MD-CU",
+   "namnNE": "Chişinău",
+   "typ": "City",
+   "qid": "Q17176229",
+   "namn": {
+    "en": "Chișinău Municipality",
+    "fr": "Municipalité de Chișinău"
+   },
+   "koord": "Point(28.83333 47.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Chișinău_Municipality.json"
+  },
+  {
+   "adm1": "MDA-1614",
+   "iso": "MD-DO",
+   "namnNE": "Donduseni",
+   "typ": "District",
+   "qid": "Q1061128",
+   "namn": {
+    "de": "Rajon Dondușeni",
+    "en": "Dondușeni District",
+    "es": "Distrito de Dondușeni",
+    "fr": "Dondușeni",
+    "sv": "Dondușeni"
+   },
+   "koord": "Point(27.666666666 48.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Dondușeni_District.json"
+  },
+  {
+   "adm1": "MDA-1619",
+   "iso": "MD-DR",
+   "namnNE": "Drochia",
+   "typ": "District",
+   "qid": "Q865594",
+   "namn": {
+    "fr": "Drochia",
+    "de": "Rajon Drochia",
+    "en": "Drochia District",
+    "es": "Distrito de Drochia",
+    "sv": "Drochia rajon"
+   },
+   "koord": "Point(27.833333333 48.083333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Drochia_District.json"
+  },
+  {
+   "adm1": "MDA-1628",
+   "iso": "MD-SN",
+   "namnNE": "Stîngă Nistrului",
+   "typ": "District",
+   "qid": "Q878278",
+   "namn": {
+    "de": "Rajon Dubăsari",
+    "en": "Dubăsari District",
+    "es": "Distrito de Dubăsari",
+    "fr": "Dubăsari",
+    "sv": "Raionul Dubăsari"
+   },
+   "koord": "Point(29.116666666 47.25)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Dubăsari_District.json"
+  },
+  {
+   "adm1": "MDA-1615",
+   "iso": "MD-ED",
+   "namnNE": "Edineţ",
+   "typ": "District",
+   "qid": "Q878290",
+   "namn": {
+    "sv": "Raionul Edineț",
+    "fr": "Edineț",
+    "de": "Rajon Edineț",
+    "en": "Edineț District",
+    "es": "Distrito de Edineț"
+   },
+   "koord": "Point(27.25 48.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Edineț_District.json"
+  },
+  {
+   "adm1": "MDA-1620",
+   "iso": "MD-FA",
+   "namnNE": "Făleşti",
+   "typ": "District",
+   "qid": "Q878375",
+   "namn": {
+    "fr": "Falești",
+    "sv": "Fălești",
+    "en": "Fălești District",
+    "de": "Rajon Fălești",
+    "es": "Distrito de Fălești"
+   },
+   "koord": "Point(27.75 47.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Fălești_District.json"
+  },
+  {
+   "adm1": "MDA-1635",
+   "iso": "MD-FL",
+   "namnNE": "Floreşti",
+   "typ": "District",
+   "qid": "Q865726",
+   "namn": {
+    "fr": "Florești",
+    "sv": "Florești",
+    "de": "Rajon Florești",
+    "en": "Florești District",
+    "es": "Distrito de Florești"
+   },
+   "koord": "Point(28.333333333 47.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Florești_District.json"
+  },
+  {
+   "adm1": "MDA-1626",
+   "iso": "MD-GA",
+   "namnNE": "Comrat",
+   "typ": "Autonomous Territory",
+   "qid": "Q164819",
+   "namn": {
+    "sv": "Gagauzien",
+    "de": "Gagausien",
+    "en": "Gagauzia",
+    "es": "Gagaúzia",
+    "fr": "Gagaouzie"
+   },
+   "koord": "Point(28.666389 46.316389)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gagauzia.json"
+  },
+  {
+   "adm1": "MDA-1621",
+   "iso": "MD-GL",
+   "namnNE": "Glodeni",
+   "typ": "District",
+   "qid": "Q860716",
+   "namn": {
+    "fr": "Glodeni",
+    "sv": "Glodeni",
+    "de": "Rajon Glodeni",
+    "en": "Glodeni District",
+    "es": "Distrito de Glodeni"
+   },
+   "koord": "Point(27.5 47.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Glodeni_District.json"
+  },
+  {
+   "adm1": "MDA-1639",
+   "iso": "MD-HI",
+   "namnNE": "Hîncesti",
+   "typ": "District",
+   "qid": "Q878297",
+   "namn": {
+    "fr": "Hîncești",
+    "sv": "Hîncești",
+    "de": "Rajon Hîncești",
+    "en": "Hîncești District",
+    "es": "Distrito de Hîncești"
+   },
+   "koord": "Point(28.416666666 46.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hîncești_District.json"
+  },
+  {
+   "adm1": "MDA-1640",
+   "iso": "MD-IA",
+   "namnNE": "Ialoveni",
+   "typ": "District",
+   "qid": "Q2128964",
+   "namn": {
+    "de": "Rajon Ialoveni",
+    "en": "Ialoveni District",
+    "es": "Distrito de Ialoveni",
+    "fr": "Ialoveni",
+    "sv": "Ialoveni"
+   },
+   "koord": "Point(28.833333333 46.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ialoveni_District.json"
+  },
+  {
+   "adm1": "MDA-1641",
+   "iso": "MD-LE",
+   "namnNE": "Leova",
+   "typ": "District",
+   "qid": "Q1826662",
+   "namn": {
+    "de": "Rajon Leova",
+    "en": "Leova District",
+    "es": "Distrito de Leova",
+    "fr": "Leova",
+    "sv": "Leova"
+   },
+   "koord": "Point(28.416666666 46.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Leova_District.json"
+  },
+  {
+   "adm1": "MDA-1642",
+   "iso": "MD-NI",
+   "namnNE": "Nisporeni",
+   "typ": "District",
+   "qid": "Q878266",
+   "namn": {
+    "fr": "Nisporeni",
+    "sv": "Nisporeni",
+    "de": "Rajon Nisporeni",
+    "en": "Nisporeni District",
+    "es": "Distrito de Nisporeni"
+   },
+   "koord": "Point(28.166666666 47.083333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nisporeni_District.json"
+  },
+  {
+   "adm1": "MDA-1616",
+   "iso": "MD-OC",
+   "namnNE": "Ocniţa",
+   "typ": "District",
+   "qid": "Q266444",
+   "namn": {
+    "sv": "Raionul Ocnița",
+    "fr": "Ocnița",
+    "de": "Rajon Ocnița",
+    "en": "Ocnița District",
+    "es": "Distrito de Ocnița"
+   },
+   "koord": "Point(27.5 48.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ocnița_District.json"
+  },
+  {
+   "adm1": "MDA-1643",
+   "iso": "MD-OR",
+   "namnNE": "Orhei",
+   "typ": "District",
+   "qid": "Q2112462",
+   "namn": {
+    "de": "Rajon Orhei",
+    "en": "Orhei District",
+    "es": "Distrito de Orhei",
+    "fr": "raion d'Orhei",
+    "sv": "Orhei rajon"
+   },
+   "koord": "Point(28.833333333 47.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Orhei_District.json"
+  },
+  {
+   "adm1": "MDA-1644",
+   "iso": "MD-RE",
+   "namnNE": "Rezina",
+   "typ": "District",
+   "qid": "Q878317",
+   "namn": {
+    "sv": "Rezina",
+    "fr": "Rezina",
+    "de": "Rajon Rezina",
+    "en": "Rezina District",
+    "es": "Distrito de Rezina"
+   },
+   "koord": "Point(28.833333333 47.666666666)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Rezina_District.json"
+  },
+  {
+   "adm1": "MDA-1617",
+   "iso": "MD-RI",
+   "namnNE": "Rîşcani",
+   "typ": "District",
+   "qid": "Q611656",
+   "namn": {
+    "fr": "Rîșcani",
+    "sv": "Rîșcani",
+    "de": "Rajon Rîșcani",
+    "en": "Rîșcani District",
+    "es": "Distrito de Rîșcani"
+   },
+   "koord": "Point(27.416666666 47.916666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Rîșcani_District.json"
+  },
+  {
+   "adm1": "MDA-1646",
+   "iso": "MD-SD",
+   "namnNE": "Şoldăneşti",
+   "typ": "District",
+   "qid": "Q865639",
+   "namn": {
+    "fr": "Șoldănești",
+    "sv": "Șoldănești",
+    "de": "Rajon Șoldănești",
+    "en": "Șoldănești District",
+    "es": "Distrito de Șoldănești"
+   },
+   "koord": "Point(28.666666666 47.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Șoldănești_District.json"
+  },
+  {
+   "adm1": "MDA-1622",
+   "iso": "MD-SI",
+   "namnNE": "Sîngerei",
+   "typ": "District",
+   "qid": "Q1796621",
+   "namn": {
+    "de": "Rajon Sîngerei",
+    "en": "Sîngerei District",
+    "es": "Distrito de Sîngerei",
+    "fr": "Sîngerei",
+    "sv": "Sîngerei"
+   },
+   "koord": "Point(28.166666666 47.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sîngerei_District.json"
+  },
+  {
+   "adm1": "MDA-1638",
+   "iso": "MD-SN",
+   "namnNE": "Transnistria",
+   "typ": "District",
+   "qid": "Q648767",
+   "namn": {
+    "fr": "Transnistrie",
+    "en": "Administrative-Territorial Units of the Left Bank of the Dniester",
+    "es": "Unidad territorial autónoma con un estatus jurídico especial Transnistria"
+   },
+   "koord": "Point(29.25 47.36667)",
+   "metod": "namn",
+   "underlag": "wikipedia__Administrative-Territorial_Units_of_the_Left_Bank_of_the_Dniester.json"
+  },
+  {
+   "adm1": "MDA-1653",
+   "iso": "MD-SO",
+   "namnNE": "Soroca",
+   "typ": "District",
+   "qid": "Q2129022",
+   "namn": {
+    "sv": "Soroca rajon",
+    "de": "Rajon Soroca",
+    "en": "Soroca District",
+    "es": "Distrito de Soroca",
+    "fr": "Soroca"
+   },
+   "koord": "Point(28.25 48.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Soroca_District.json"
+  },
+  {
+   "adm1": "MDA-1647",
+   "iso": "MD-ST",
+   "namnNE": "Străşeni",
+   "typ": "District",
+   "qid": "Q878308",
+   "namn": {
+    "fr": "Strășeni",
+    "de": "Rajon Strășeni",
+    "en": "Strășeni District",
+    "es": "Distrito de Strășeni",
+    "sv": "Raionul Strășeni"
+   },
+   "koord": "Point(28.583333333 47.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Strășeni_District.json"
+  },
+  {
+   "adm1": "MDA-1651",
+   "iso": "MD-SV",
+   "namnNE": "Ștefan Vodă",
+   "typ": "District",
+   "qid": "Q2129061",
+   "namn": {
+    "fr": "Ștefan Vodă",
+    "de": "Rajon Ștefan Vodă",
+    "en": "Ștefan Vodă District",
+    "es": "Distrito de Ștefan Vodă",
+    "sv": "Raionul Ștefan Vodă"
+   },
+   "koord": "Point(29.666666666 46.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ștefan_Vodă_District.json"
+  },
+  {
+   "adm1": "MDA-1625",
+   "iso": "MD-TA",
+   "namnNE": "Taraclia",
+   "typ": "District",
+   "qid": "Q865884",
+   "namn": {
+    "fr": "Taraclia",
+    "de": "Rajon Taraclia",
+    "en": "Taraclia District",
+    "es": "Distrito de Taraclia",
+    "sv": "Taraclia rajon"
+   },
+   "koord": "Point(28.583333333 45.916666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Taraclia_District.json"
+  },
+  {
+   "adm1": "MDA-1648",
+   "iso": "MD-TE",
+   "namnNE": "Teleneşti",
+   "typ": "District",
+   "qid": "Q2129025",
+   "namn": {
+    "sv": "Telenești",
+    "de": "Rajon Telenești",
+    "en": "Telenești District",
+    "es": "Distrito de Telenești",
+    "fr": "Telenești"
+   },
+   "koord": "Point(28.5 47.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Telenești_District.json"
+  },
+  {
+   "adm1": "MDA-1623",
+   "iso": "MD-UN",
+   "namnNE": "Ungheni",
+   "typ": "District",
+   "qid": "Q854443",
+   "namn": {
+    "fr": "Ungheni",
+    "de": "Rajon Ungheni",
+    "en": "Ungheni District",
+    "es": "Distrito de Ungheni",
+    "sv": "Ungheni rajon"
+   },
+   "koord": "Point(27.916666666 47.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ungheni_District.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": [
+  {
+   "adm1": "MDA-1652",
+   "iso": "MD-CAM",
+   "namn": "Camenca",
+   "typ": "District"
+  },
+  {
+   "adm1": "MDA-1645",
+   "iso": "MD-RE",
+   "namn": "Rezina",
+   "typ": "District"
+  },
+  {
+   "adm1": "MDA-1637",
+   "iso": "MD-GRI",
+   "namn": "Grigoriopol",
+   "typ": "Territorial Unit"
+  }
+ ]
+}

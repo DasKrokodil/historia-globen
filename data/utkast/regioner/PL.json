@@ -1,0 +1,293 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "PL",
+ "qid": "Q36",
+ "namn": {
+  "sv": "Polen",
+  "en": "Poland",
+  "de": "Polen",
+  "es": "Polonia",
+  "fr": "Pologne"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 16,
+ "antalNaturalEarth": 16,
+ "antalParade": 16,
+ "regioner": [
+  {
+   "adm1": "POL-3141",
+   "iso": "PL-DS",
+   "namnNE": "Lower Silesian",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54150",
+   "namn": {
+    "sv": "Nedre Schlesiens vojvodskap",
+    "de": "Woiwodschaft Niederschlesien",
+    "en": "Lower Silesian Voivodeship",
+    "es": "Voivodato de Baja Silesia",
+    "fr": "voïvodie de Basse-Silésie"
+   },
+   "koord": "Point(16.383333333 51.083333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Lower_Silesian_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3145",
+   "iso": "PL-KP",
+   "namnNE": "Kuyavian-Pomeranian",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54153",
+   "namn": {
+    "sv": "Kujavien-Pommerns vojvodskap",
+    "de": "Woiwodschaft Kujawien-Pommern",
+    "en": "Kuyavian–Pomeranian Voivodeship",
+    "es": "Cuyavia y Pomerania",
+    "fr": "voïvodie de Couïavie-Poméranie"
+   },
+   "koord": "Point(18.483333333 53.066666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__Kuyavian_Pomeranian_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3151",
+   "iso": "PL-LU",
+   "namnNE": "Lublin",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54155",
+   "namn": {
+    "sv": "Lublins vojvodskap",
+    "de": "Woiwodschaft Lublin",
+    "en": "Lublin Voivodeship",
+    "es": "Voivodato de Lublin",
+    "fr": "voïvodie de Lublin"
+   },
+   "koord": "Point(22.9 51.216666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__Lublin_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3143",
+   "iso": "PL-LB",
+   "namnNE": "Lubusz",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54157",
+   "namn": {
+    "de": "Woiwodschaft Lebus",
+    "en": "Lubusz Voivodeship",
+    "es": "Voivodato de Lubusz",
+    "fr": "voïvodie de Lubusz",
+    "sv": "Lubusz vojvodskap"
+   },
+   "koord": "Point(15.333333333 52.183333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Lubusz_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3147",
+   "iso": "PL-LD",
+   "namnNE": "Łódź",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54158",
+   "namn": {
+    "en": "Łódź Voivodeship",
+    "sv": "Łódź vojvodskap",
+    "de": "Woiwodschaft Łódź",
+    "es": "Voivodato de Łódź",
+    "fr": "voïvodie de Łódź"
+   },
+   "koord": "Point(19.416666666 51.6)",
+   "metod": "namn",
+   "underlag": "wikipedia__Łódź_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3170",
+   "iso": "PL-MA",
+   "namnNE": "Lesser Poland",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54159",
+   "namn": {
+    "sv": "Lillpolens vojvodskap",
+    "de": "Woiwodschaft Kleinpolen",
+    "en": "Lesser Poland Voivodeship",
+    "es": "Voivodato de Pequeña Polonia",
+    "fr": "voïvodie de Petite-Pologne"
+   },
+   "koord": "Point(20.266666666 49.85)",
+   "metod": "namn",
+   "underlag": "wikipedia__Lesser_Poland_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3148",
+   "iso": "PL-MZ",
+   "namnNE": "Masovian",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54169",
+   "namn": {
+    "es": "Voivodato de Mazovia",
+    "fr": "voïvodie de Mazovie",
+    "sv": "Masoviens vojvodskap",
+    "en": "Masovian Voivodeship",
+    "de": "Woiwodschaft Masowien"
+   },
+   "koord": "Point(21.001666666 52.242777777)",
+   "metod": "namn",
+   "underlag": "wikipedia__Masovian_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3167",
+   "iso": "PL-OP",
+   "namnNE": "Opole",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54171",
+   "namn": {
+    "de": "Woiwodschaft Opole",
+    "en": "Opole Voivodeship",
+    "es": "Voivodato de Opole",
+    "fr": "voïvodie d'Opole",
+    "sv": "Opole vojvodskap"
+   },
+   "koord": "Point(17.9 50.633333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Opole_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3152",
+   "iso": "PL-PK",
+   "namnNE": "Subcarpathian",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54175",
+   "namn": {
+    "de": "Woiwodschaft Karpatenvorland",
+    "en": "Podkarpackie Voivodeship",
+    "es": "Voivodato de Subcarpacia",
+    "fr": "Basses-Carpates",
+    "sv": "Nedre Karpaternas vojvodskap"
+   },
+   "koord": "Point(22.166666666 49.95)",
+   "metod": "namn",
+   "underlag": "wikipedia__Podkarpackie_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3150",
+   "iso": "PL-PD",
+   "namnNE": "Podlachian",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54177",
+   "namn": {
+    "de": "Woiwodschaft Podlachien",
+    "en": "Podlaskie Voivodeship",
+    "es": "Voivodato de Podlaquia",
+    "fr": "voïvodie de Podlachie",
+    "sv": "Podlasiens vojvodskap"
+   },
+   "koord": "Point(22.931938888 53.267219444)",
+   "metod": "namn",
+   "underlag": "wikipedia__Podlaskie_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3140",
+   "iso": "PL-PM",
+   "namnNE": "Pomeranian",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54180",
+   "namn": {
+    "fr": "Poméranie",
+    "en": "Pomeranian Voivodeship",
+    "es": "Voivodato de Pomerania",
+    "de": "Woiwodschaft Pommern",
+    "sv": "Pommerns vojvodskap"
+   },
+   "koord": "Point(18.0 54.183333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Pomeranian_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3146",
+   "iso": "PL-SL",
+   "namnNE": "Silesian",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54181",
+   "namn": {
+    "de": "Woiwodschaft Schlesien",
+    "en": "Silesian Voivodeship",
+    "es": "Voivodato de Silesia",
+    "fr": "voïvodie de Silésie",
+    "sv": "Schlesiens vojvodskap"
+   },
+   "koord": "Point(19.0 50.333333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Silesian_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3149",
+   "iso": "PL-SK",
+   "namnNE": "Świętokrzyskie",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54183",
+   "namn": {
+    "sv": "Święty Krzyż vojvodskap",
+    "de": "Woiwodschaft Heiligkreuz",
+    "en": "Świętokrzyskie Voivodeship",
+    "es": "Voivodato de Santa Cruz",
+    "fr": "voïvodie de Sainte-Croix"
+   },
+   "koord": "Point(20.766666666 50.75)",
+   "metod": "namn",
+   "underlag": "wikipedia__Świętokrzyskie_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3139",
+   "iso": "PL-WN",
+   "namnNE": "Warmian-Masurian",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54184",
+   "namn": {
+    "sv": "Ermland-Masuriens vojvodskap",
+    "de": "Woiwodschaft Ermland-Masuren",
+    "en": "Warmian–Masurian Voivodeship",
+    "es": "Voivodato de Varmia y Masuria",
+    "fr": "voïvodie de Varmie-Mazurie"
+   },
+   "koord": "Point(20.816666666 53.85)",
+   "metod": "namn",
+   "underlag": "wikipedia__Warmian_Masurian_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3144",
+   "iso": "PL-WP",
+   "namnNE": "Greater Poland",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54187",
+   "namn": {
+    "en": "Greater Poland Voivodeship",
+    "de": "Woiwodschaft Großpolen",
+    "es": "Voivodato de Gran Polonia",
+    "fr": "voïvodie de Grande-Pologne",
+    "sv": "Storpolens vojvodskap"
+   },
+   "koord": "Point(17.233333333 52.333333333)",
+   "metod": "namn",
+   "underlag": "wikipedia__Greater_Poland_Voivodeship.json"
+  },
+  {
+   "adm1": "POL-3142",
+   "iso": "PL-ZP",
+   "namnNE": "West Pomeranian",
+   "typ": "Voivodeship|Province",
+   "qid": "Q54188",
+   "namn": {
+    "sv": "Västpommerns vojvodskap",
+    "de": "Woiwodschaft Westpommern",
+    "en": "West Pomeranian Voivodeship",
+    "es": "Voivodato de Pomerania Occidental",
+    "fr": "Poméranie-Occidentale"
+   },
+   "koord": "Point(15.533333333 53.6)",
+   "metod": "namn",
+   "underlag": "wikipedia__West_Pomeranian_Voivodeship.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

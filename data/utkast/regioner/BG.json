@@ -1,0 +1,497 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "BG",
+ "qid": "Q219",
+ "namn": {
+  "sv": "Bulgarien",
+  "en": "Bulgaria",
+  "de": "Bulgarien",
+  "es": "Bulgaria",
+  "fr": "Bulgarie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 28,
+ "antalNaturalEarth": 28,
+ "antalParade": 28,
+ "regioner": [
+  {
+   "adm1": "BGR-3002",
+   "iso": "BG-01",
+   "namnNE": "Blagoevgrad",
+   "typ": "Province",
+   "qid": "Q804311",
+   "namn": {
+    "fr": "Blagoevgrad",
+    "es": "Blagoevgrad",
+    "sv": "Blagoevgrad",
+    "de": "Oblast Blagoewgrad",
+    "en": "Blagoevgrad Province"
+   },
+   "koord": "Point(23.25 41.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Blagoevgrad_Province.json"
+  },
+  {
+   "adm1": "BGR-2254",
+   "iso": "BG-02",
+   "namnNE": "Burgas",
+   "typ": "Province",
+   "qid": "Q369220",
+   "namn": {
+    "es": "Burgas",
+    "sv": "Burgas",
+    "de": "Oblast Burgas",
+    "en": "Burgas Province",
+    "fr": "oblast de Bourgas"
+   },
+   "koord": "Point(27.25 42.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Burgas_Province.json"
+  },
+  {
+   "adm1": "BGR-2260",
+   "iso": "BG-03",
+   "namnNE": "Varna",
+   "typ": "Province",
+   "qid": "Q183487",
+   "namn": {
+    "sv": "Varna",
+    "de": "Oblast Warna",
+    "en": "Varna Province",
+    "es": "Varna",
+    "fr": "Varna"
+   },
+   "koord": "Point(27.6 43.2)",
+   "metod": "iso",
+   "underlag": "wikipedia__Varna_Province.json"
+  },
+  {
+   "adm1": "BGR-2249",
+   "iso": "BG-04",
+   "namnNE": "Veliko Tarnovo",
+   "typ": "Province",
+   "qid": "Q2012621",
+   "namn": {
+    "fr": "Veliko Tarnovo",
+    "sv": "Veliko Tarnovo",
+    "de": "Oblast Weliko Tarnowo",
+    "en": "Veliko Tarnovo Province",
+    "es": "provincia de Veliko Tarnovo"
+   },
+   "koord": "Point(25.55 43.316666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Veliko_Tarnovo_Province.json"
+  },
+  {
+   "adm1": "BGR-2253",
+   "iso": "BG-05",
+   "namnNE": "Vidin",
+   "typ": "Province",
+   "qid": "Q2012772",
+   "namn": {
+    "fr": "Vidin",
+    "es": "Vidin",
+    "sv": "Vidin",
+    "de": "Oblast Widin",
+    "en": "Vidin Province"
+   },
+   "koord": "Point(22.683333333 43.8)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vidin_Province.json"
+  },
+  {
+   "adm1": "BGR-2251",
+   "iso": "BG-06",
+   "namnNE": "Vratsa",
+   "typ": "Province",
+   "qid": "Q2012785",
+   "namn": {
+    "fr": "Vratsa",
+    "es": "Vratsa",
+    "sv": "Vratsa",
+    "de": "Oblast Wraza",
+    "en": "Vratsa Province"
+   },
+   "koord": "Point(23.6 43.516666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vratsa_Province.json"
+  },
+  {
+   "adm1": "BGR-2246",
+   "iso": "BG-07",
+   "namnNE": "Gabrovo",
+   "typ": "Province",
+   "qid": "Q1007272",
+   "namn": {
+    "de": "Oblast Gabrowo",
+    "en": "Gabrovo Province",
+    "es": "Gabrovo",
+    "fr": "Gabrovo",
+    "sv": "Gabrovo"
+   },
+   "koord": "Point(25.25 42.916666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gabrovo_Province.json"
+  },
+  {
+   "adm1": "BGR-2259",
+   "iso": "BG-08",
+   "namnNE": "Dobrich",
+   "typ": "Province",
+   "qid": "Q907395",
+   "namn": {
+    "es": "Dobrich",
+    "fr": "Dobritch",
+    "sv": "Dobritj",
+    "de": "Oblast Dobritsch",
+    "en": "Dobrich Province"
+   },
+   "koord": "Point(28.0 43.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Dobrich_Province.json"
+  },
+  {
+   "adm1": "BGR-2237",
+   "iso": "BG-09",
+   "namnNE": "Kardzhali",
+   "typ": "Province",
+   "qid": "Q1104675",
+   "namn": {
+    "de": "Oblast Kardschali",
+    "en": "Kardzhali Province",
+    "es": "Kardzhali",
+    "fr": "Kardjali",
+    "sv": "Kărdzjali"
+   },
+   "koord": "Point(25.366666666 41.65)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kardzhali_Province.json"
+  },
+  {
+   "adm1": "BGR-2252",
+   "iso": "BG-10",
+   "namnNE": "Kyustendil",
+   "typ": "Province",
+   "qid": "Q1112985",
+   "namn": {
+    "es": "Kiustendil",
+    "fr": "Kyoustendil",
+    "de": "Oblast Kjustendil",
+    "en": "Kyustendil Province",
+    "sv": "Kjustendil"
+   },
+   "koord": "Point(23.0 42.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kyustendil_Province.json"
+  },
+  {
+   "adm1": "BGR-2247",
+   "iso": "BG-11",
+   "namnNE": "Lovech",
+   "typ": "Province",
+   "qid": "Q6587068",
+   "namn": {
+    "es": "Lovech",
+    "fr": "Lovetch",
+    "sv": "Lovetj",
+    "de": "Oblast Lowetsch",
+    "en": "Lovech Province"
+   },
+   "koord": "Point(24.5 43.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Lovech_Province.json"
+  },
+  {
+   "adm1": "BGR-2250",
+   "iso": "BG-12",
+   "namnNE": "Montana",
+   "typ": "Province",
+   "qid": "Q2012057",
+   "namn": {
+    "de": "Oblast Montana",
+    "en": "Montana Province",
+    "es": "Provincia de Montana",
+    "fr": "Montana",
+    "sv": "Montana"
+   },
+   "koord": "Point(23.183333333 43.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Montana_Province.json"
+  },
+  {
+   "adm1": "BGR-2234",
+   "iso": "BG-13",
+   "namnNE": "Pazardzhik",
+   "typ": "Province",
+   "qid": "Q2012227",
+   "namn": {
+    "es": "Pazardzhik",
+    "fr": "Pazardjik",
+    "sv": "Pazardzjik",
+    "de": "Oblast Pasardschik",
+    "en": "Pazardzhik Province"
+   },
+   "koord": "Point(24.25 42.083333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Pazardzhik_Province.json"
+  },
+  {
+   "adm1": "BGR-2245",
+   "iso": "BG-14",
+   "namnNE": "Pernik",
+   "typ": "Province",
+   "qid": "Q2012234",
+   "namn": {
+    "fr": "Pernik",
+    "sv": "Pernik",
+    "de": "Oblast Pernik",
+    "en": "Pernik Province",
+    "es": "provincia de Pernik"
+   },
+   "koord": "Point(23.0 42.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Pernik_Province.json"
+  },
+  {
+   "adm1": "BGR-2248",
+   "iso": "BG-15",
+   "namnNE": "Pleven",
+   "typ": "Province",
+   "qid": "Q2012242",
+   "namn": {
+    "es": "Pleven",
+    "fr": "Pleven",
+    "sv": "Pleven",
+    "de": "Oblast Plewen",
+    "en": "Pleven Province"
+   },
+   "koord": "Point(24.666666666 43.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Pleven_Province.json"
+  },
+  {
+   "adm1": "BGR-2235",
+   "iso": "BG-16",
+   "namnNE": "Plovdiv",
+   "typ": "Province",
+   "qid": "Q187874",
+   "namn": {
+    "es": "Plovdiv",
+    "fr": "Plovdiv",
+    "sv": "Plovdiv",
+    "de": "Oblast Plowdiw",
+    "en": "Plovdiv Province"
+   },
+   "koord": "Point(24.75 42.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Plovdiv_Province.json"
+  },
+  {
+   "adm1": "BGR-2256",
+   "iso": "BG-17",
+   "namnNE": "Razgrad",
+   "typ": "Province",
+   "qid": "Q2790675",
+   "namn": {
+    "fr": "Razgrad",
+    "sv": "Razgrad",
+    "es": "Razgrad",
+    "de": "Oblast Rasgrad",
+    "en": "Razgrad Province"
+   },
+   "koord": "Point(26.583333333 43.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Razgrad_Province.json"
+  },
+  {
+   "adm1": "BGR-2262",
+   "iso": "BG-18",
+   "namnNE": "Ruse",
+   "typ": "Province",
+   "qid": "Q1251933",
+   "namn": {
+    "sv": "Ruse",
+    "de": "Oblast Russe",
+    "en": "Ruse Province",
+    "es": "Ruse",
+    "fr": "Roussé"
+   },
+   "koord": "Point(26.0 43.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ruse_Province.json"
+  },
+  {
+   "adm1": "BGR-2261",
+   "iso": "BG-19",
+   "namnNE": "Silistra",
+   "typ": "Province",
+   "qid": "Q2012423",
+   "namn": {
+    "sv": "Silistra",
+    "es": "Silistra",
+    "fr": "Silistra",
+    "de": "Oblast Silistra",
+    "en": "Silistra Province"
+   },
+   "koord": "Point(27.166666666 43.916666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Silistra_Province.json"
+  },
+  {
+   "adm1": "BGR-2231",
+   "iso": "BG-20",
+   "namnNE": "Sliven",
+   "typ": "Province",
+   "qid": "Q113120",
+   "namn": {
+    "de": "Oblast Sliwen",
+    "en": "Sliven Province",
+    "es": "Sliven",
+    "fr": "Sliven",
+    "sv": "Sliven"
+   },
+   "koord": "Point(26.324 42.6853)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sliven_Province.json"
+  },
+  {
+   "adm1": "BGR-2236",
+   "iso": "BG-21",
+   "namnNE": "Smolyan",
+   "typ": "Province",
+   "qid": "Q2012430",
+   "namn": {
+    "fr": "Smolyan",
+    "sv": "Smoljan",
+    "de": "Oblast Smoljan",
+    "en": "Smolyan Province",
+    "es": "Provincia de Smolyan"
+   },
+   "koord": "Point(24.583333333 41.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Smolyan_Province.json"
+  },
+  {
+   "adm1": "BGR-2243",
+   "iso": "BG-22",
+   "namnNE": "Grad Sofiya",
+   "typ": "Province",
+   "qid": "Q1585725",
+   "namn": {
+    "de": "Oblast Sofia-Stadt",
+    "en": "Sofia City Province",
+    "es": "Sofía-Ciudad",
+    "fr": "Sofia-ville",
+    "sv": "Sofia (huvudstad)"
+   },
+   "koord": "Point(23.333333333 42.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sofia_City_Province.json"
+  },
+  {
+   "adm1": "BGR-2244",
+   "iso": "BG-23",
+   "namnNE": "Sofia",
+   "typ": "Province",
+   "qid": "Q202904",
+   "namn": {
+    "es": "Sofía",
+    "fr": "Sofia",
+    "sv": "Sofia",
+    "de": "Oblast Sofia",
+    "en": "Sofia Province"
+   },
+   "koord": "Point(23.666666666 42.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sofia_Province.json"
+  },
+  {
+   "adm1": "BGR-2233",
+   "iso": "BG-24",
+   "namnNE": "Stara Zagora",
+   "typ": "Province",
+   "qid": "Q2012583",
+   "namn": {
+    "es": "Stara Zagora",
+    "fr": "Stara Zagora",
+    "sv": "Stara Zagora",
+    "de": "Oblast Stara Sagora",
+    "en": "Stara Zagora Province"
+   },
+   "koord": "Point(25.5 42.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Stara_Zagora_Province.json"
+  },
+  {
+   "adm1": "BGR-2257",
+   "iso": "BG-25",
+   "namnNE": "Targovishte",
+   "typ": "Province",
+   "qid": "Q2012589",
+   "namn": {
+    "sv": "Targovisjte",
+    "fr": "Targovichté",
+    "es": "Tărgovište",
+    "de": "Oblast Targowischte",
+    "en": "Targovishte Province"
+   },
+   "koord": "Point(26.5 43.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Targovishte_Province.json"
+  },
+  {
+   "adm1": "BGR-2232",
+   "iso": "BG-26",
+   "namnNE": "Haskovo",
+   "typ": "Province",
+   "qid": "Q182809",
+   "namn": {
+    "de": "Oblast Chaskowo",
+    "en": "Haskovo Province",
+    "es": "Haskovo",
+    "fr": "Haskovo",
+    "sv": "Chaskovo"
+   },
+   "koord": "Point(25.916666666 41.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Haskovo_Province.json"
+  },
+  {
+   "adm1": "BGR-2258",
+   "iso": "BG-27",
+   "namnNE": "Shumen",
+   "typ": "Province",
+   "qid": "Q184981",
+   "namn": {
+    "es": "Shumen",
+    "fr": "Choumen",
+    "sv": "Sjumen",
+    "de": "Oblast Schumen",
+    "en": "Shumen Province"
+   },
+   "koord": "Point(27.0 43.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Shumen_Province.json"
+  },
+  {
+   "adm1": "BGR-2255",
+   "iso": "BG-28",
+   "namnNE": "Yambol",
+   "typ": "Province",
+   "qid": "Q220736",
+   "namn": {
+    "es": "Yambol",
+    "fr": "Yambol",
+    "sv": "Jambol",
+    "en": "Yambol Province",
+    "de": "Oblast Jambol"
+   },
+   "koord": "Point(26.516666666 42.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Yambol_Province.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

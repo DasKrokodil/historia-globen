@@ -1,0 +1,309 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "DE",
+ "qid": "Q183",
+ "namn": {
+  "sv": "Tyskland",
+  "en": "Germany",
+  "de": "Deutschland",
+  "es": "Alemania",
+  "fr": "Allemagne"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "wd-finare",
+ "antalWikidata": 19,
+ "antalNaturalEarth": 16,
+ "antalParade": 16,
+ "regioner": [
+  {
+   "adm1": "DEU-3487",
+   "iso": "DE-BB",
+   "namnNE": "Brandenburg",
+   "typ": "State",
+   "qid": "Q1208",
+   "namn": {
+    "de": "Brandenburg",
+    "sv": "Brandenburg",
+    "en": "Brandenburg",
+    "fr": "Brandebourg",
+    "es": "Brandemburgo"
+   },
+   "koord": "Point(13.060333333 52.394555555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Brandenburg.json"
+  },
+  {
+   "adm1": "DEU-1599",
+   "iso": "DE-BE",
+   "namnNE": "Berlin",
+   "typ": "State",
+   "qid": "Q64",
+   "namn": {
+    "de": "Berlin",
+    "en": "Berlin",
+    "sv": "Berlin",
+    "fr": "Berlin",
+    "es": "Berlín"
+   },
+   "koord": "Point(13.383333333 52.516666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Berlin.json"
+  },
+  {
+   "adm1": "DEU-1573",
+   "iso": "DE-BW",
+   "namnNE": "Baden-Württemberg",
+   "typ": "State",
+   "qid": "Q985",
+   "namn": {
+    "de": "Baden-Württemberg",
+    "en": "Baden-Württemberg",
+    "fr": "Bade-Wurtemberg",
+    "es": "Baden-Wurtemberg",
+    "sv": "Baden-Württemberg"
+   },
+   "koord": "Point(9.041111111 48.537777777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Baden-Württemberg.json"
+  },
+  {
+   "adm1": "DEU-1591",
+   "iso": "DE-BY",
+   "namnNE": "Bayern",
+   "typ": "State",
+   "qid": "Q980",
+   "namn": {
+    "de": "Bayern",
+    "fr": "Bavière",
+    "sv": "Bayern",
+    "en": "Bavaria",
+    "es": "Baviera"
+   },
+   "koord": "Point(11.385555555 49.078611111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bavaria.json"
+  },
+  {
+   "adm1": "DEU-1575",
+   "iso": "DE-HB",
+   "namnNE": "Bremen",
+   "typ": "State",
+   "qid": "Q1209",
+   "namn": {
+    "en": "Bremen",
+    "sv": "Bremen",
+    "es": "Bremen",
+    "de": "Freie Hansestadt Bremen",
+    "fr": "land de Brême"
+   },
+   "koord": "Point(8.733333333 53.133333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bremen_(state).json"
+  },
+  {
+   "adm1": "DEU-1574",
+   "iso": "DE-HE",
+   "namnNE": "Hessen",
+   "typ": "State",
+   "qid": "Q1199",
+   "namn": {
+    "en": "Hesse",
+    "de": "Hessen",
+    "es": "Hesse",
+    "fr": "Hesse",
+    "sv": "Hessen"
+   },
+   "koord": "Point(9.028472222 50.608027777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hesse.json"
+  },
+  {
+   "adm1": "DEU-1578",
+   "iso": "DE-HH",
+   "namnNE": "Hamburg",
+   "typ": "State",
+   "qid": "Q1055",
+   "namn": {
+    "sv": "Hamburg",
+    "fr": "Hambourg",
+    "es": "Hamburgo",
+    "de": "Hamburg",
+    "en": "Hamburg"
+   },
+   "koord": "Point(10.0 53.55)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hamburg.json"
+  },
+  {
+   "adm1": "DEU-3488",
+   "iso": "DE-MV",
+   "namnNE": "Mecklenburg-Vorpommern",
+   "typ": "State",
+   "qid": "Q1196",
+   "namn": {
+    "de": "Mecklenburg-Vorpommern",
+    "en": "Mecklenburg-Vorpommern",
+    "es": "Mecklemburgo-Pomerania Occidental",
+    "fr": "Mecklembourg-Poméranie-Occidentale",
+    "sv": "Mecklenburg-Vorpommern"
+   },
+   "koord": "Point(12.5 53.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Mecklenburg-Vorpommern.json"
+  },
+  {
+   "adm1": "DEU-1576",
+   "iso": "DE-NI",
+   "namnNE": "Niedersachsen",
+   "typ": "State",
+   "qid": "Q1197",
+   "namn": {
+    "de": "Niedersachsen",
+    "sv": "Niedersachsen",
+    "en": "Lower Saxony",
+    "es": "Baja Sajonia",
+    "fr": "Basse-Saxe"
+   },
+   "koord": "Point(9.393055555 52.756111111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Lower_Saxony.json"
+  },
+  {
+   "adm1": "DEU-1572",
+   "iso": "DE-NW",
+   "namnNE": "Nordrhein-Westfalen",
+   "typ": "State",
+   "qid": "Q1198",
+   "namn": {
+    "de": "Nordrhein-Westfalen",
+    "en": "North Rhine-Westphalia",
+    "es": "Renania del Norte-Westfalia",
+    "fr": "Rhénanie-du-Nord-Westphalie",
+    "sv": "Nordrhein-Westfalen"
+   },
+   "koord": "Point(7.55 51.466666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__North_Rhine-Westphalia.json"
+  },
+  {
+   "adm1": "DEU-1580",
+   "iso": "DE-RP",
+   "namnNE": "Rheinland-Pfalz",
+   "typ": "State",
+   "qid": "Q1200",
+   "namn": {
+    "en": "Rhineland-Palatinate",
+    "de": "Rheinland-Pfalz",
+    "es": "Renania-Palatinado",
+    "fr": "Rhénanie-Palatinat",
+    "sv": "Rheinland-Pfalz"
+   },
+   "koord": "Point(7.449722 49.913056)",
+   "metod": "iso",
+   "underlag": "wikipedia__Rhineland-Palatinate.json"
+  },
+  {
+   "adm1": "DEU-1579",
+   "iso": "DE-SH",
+   "namnNE": "Schleswig-Holstein",
+   "typ": "State",
+   "qid": "Q1194",
+   "namn": {
+    "es": "Schleswig-Holstein",
+    "fr": "Schleswig-Holstein",
+    "sv": "Schleswig-Holstein",
+    "de": "Schleswig-Holstein",
+    "en": "Schleswig-Holstein"
+   },
+   "koord": "Point(9.51416 54.470038)",
+   "metod": "iso",
+   "underlag": "wikipedia__Schleswig-Holstein.json"
+  },
+  {
+   "adm1": "DEU-1581",
+   "iso": "DE-SL",
+   "namnNE": "Saarland",
+   "typ": "State",
+   "qid": "Q1201",
+   "namn": {
+    "es": "Sarre",
+    "fr": "Sarre",
+    "sv": "Saarland",
+    "de": "Saarland",
+    "en": "Saarland"
+   },
+   "koord": "Point(6.878377777 49.37715)",
+   "metod": "iso",
+   "underlag": "wikipedia__Saarland.json"
+  },
+  {
+   "adm1": "DEU-1601",
+   "iso": "DE-SN",
+   "namnNE": "Sachsen",
+   "typ": "State",
+   "qid": "Q1202",
+   "namn": {
+    "sv": "Sachsen",
+    "de": "Sachsen",
+    "en": "Saxony",
+    "es": "Sajonia",
+    "fr": "Saxe"
+   },
+   "koord": "Point(13.458333333 50.929444444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Saxony.json"
+  },
+  {
+   "adm1": "DEU-1600",
+   "iso": "DE-ST",
+   "namnNE": "Sachsen-Anhalt",
+   "typ": "State",
+   "qid": "Q1206",
+   "namn": {
+    "en": "Saxony-Anhalt",
+    "es": "Sajonia-Anhalt",
+    "sv": "Sachsen-Anhalt",
+    "de": "Sachsen-Anhalt",
+    "fr": "Saxe-Anhalt"
+   },
+   "koord": "Point(11.7 52.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Saxony-Anhalt.json"
+  },
+  {
+   "adm1": "DEU-1577",
+   "iso": "DE-TH",
+   "namnNE": "Thüringen",
+   "typ": "State",
+   "qid": "Q1205",
+   "namn": {
+    "de": "Thüringen",
+    "en": "Thuringia",
+    "es": "Turingia",
+    "fr": "Thuringe",
+    "sv": "Thüringen"
+   },
+   "koord": "Point(11.0 51.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Thuringia.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q251660",
+   "iso": null,
+   "namn": "Württemberg-Baden"
+  },
+  {
+   "qid": "Q261407",
+   "iso": null,
+   "namn": "South Baden"
+  },
+  {
+   "qid": "Q262733",
+   "iso": null,
+   "namn": "Württemberg-Hohenzollern"
+  }
+ ],
+ "barNaturalEarth": []
+}

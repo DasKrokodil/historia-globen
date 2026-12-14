@@ -1,0 +1,435 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "ES",
+ "qid": "Q29",
+ "namn": {
+  "sv": "Spanien",
+  "en": "Spain",
+  "de": "Spanien",
+  "es": "España",
+  "fr": "Espagne"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 20,
+ "antalNaturalEarth": 52,
+ "antalParade": 10,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q5783",
+   "iso": "ES-AN",
+   "namn": "Andalusia"
+  },
+  {
+   "qid": "Q4040",
+   "iso": "ES-AR",
+   "namn": "Aragon"
+  },
+  {
+   "qid": "Q3934",
+   "iso": "ES-AS",
+   "namn": "Asturias"
+  },
+  {
+   "qid": "Q3946",
+   "iso": "ES-CB",
+   "namn": "Cantabria"
+  },
+  {
+   "qid": "Q5823",
+   "iso": "ES-CE",
+   "namn": "Ceuta"
+  },
+  {
+   "qid": "Q5739",
+   "iso": "ES-CL",
+   "namn": "Castile and León"
+  },
+  {
+   "qid": "Q5748",
+   "iso": "ES-CM",
+   "namn": "Castilla–La Mancha"
+  },
+  {
+   "qid": "Q5813",
+   "iso": "ES-CN",
+   "namn": "Canary Islands"
+  },
+  {
+   "qid": "Q5705",
+   "iso": "ES-CT",
+   "namn": "Catalonia"
+  },
+  {
+   "qid": "Q5777",
+   "iso": "ES-EX",
+   "namn": "Extremadura"
+  },
+  {
+   "qid": "Q3908",
+   "iso": "ES-GA",
+   "namn": "Galicia"
+  },
+  {
+   "qid": "Q107356467",
+   "iso": "ES-IB",
+   "namn": "Balearic Islands"
+  },
+  {
+   "qid": "Q5772",
+   "iso": "ES-MC",
+   "namn": "Region of Murcia"
+  },
+  {
+   "qid": "Q5756",
+   "iso": "ES-MD",
+   "namn": "Community of Madrid"
+  },
+  {
+   "qid": "Q5831",
+   "iso": "ES-ML",
+   "namn": "Melilla"
+  },
+  {
+   "qid": "Q4018",
+   "iso": "ES-NC",
+   "namn": "Navarre"
+  },
+  {
+   "qid": "Q3995",
+   "iso": "ES-PV",
+   "namn": "Basque Country"
+  },
+  {
+   "qid": "Q5727",
+   "iso": "ES-RI",
+   "namn": "La Rioja"
+  },
+  {
+   "qid": "Q5720",
+   "iso": "ES-VC",
+   "namn": "Valencian Community"
+  },
+  {
+   "qid": "Q191011",
+   "iso": null,
+   "namn": "plazas de soberanía"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "ESP-5815",
+   "iso": "ES-CE",
+   "namn": "Ceuta",
+   "typ": "Autonomous City"
+  },
+  {
+   "adm1": "ESP-5835",
+   "iso": "ES-ML",
+   "namn": "Melilla",
+   "typ": "Autonomous City"
+  },
+  {
+   "adm1": "ESP-5837",
+   "iso": "ES-NA",
+   "namn": "Navarra",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5823",
+   "iso": "ES-SS",
+   "namn": "Gipuzkoa",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5825",
+   "iso": "ES-HU",
+   "namn": "Huesca",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5831",
+   "iso": "ES-L",
+   "namn": "Lérida",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5820",
+   "iso": "ES-GI",
+   "namn": "Gerona",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5807",
+   "iso": "ES-BA",
+   "namn": "Badajoz",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5812",
+   "iso": "ES-CA",
+   "namn": "Cádiz",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5838",
+   "iso": "ES-OR",
+   "namn": "Orense",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5811",
+   "iso": "ES-CC",
+   "namn": "Cáceres",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5841",
+   "iso": "ES-SA",
+   "namn": "Salamanca",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5852",
+   "iso": "ES-ZA",
+   "namn": "Zamora",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5840",
+   "iso": "ES-PO",
+   "namn": "Pontevedra",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5824",
+   "iso": "ES-H",
+   "namn": "Huelva",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5809",
+   "iso": "ES-B",
+   "namn": "Barcelona",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5846",
+   "iso": "ES-T",
+   "namn": "Tarragona",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5814",
+   "iso": "ES-CS",
+   "namn": "Castellón",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5849",
+   "iso": "ES-V",
+   "namn": "Valencia",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5803",
+   "iso": "ES-A",
+   "namn": "Alicante",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5836",
+   "iso": "ES-MU",
+   "namn": "Murcia",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5804",
+   "iso": "ES-AL",
+   "namn": "Almería",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5821",
+   "iso": "ES-GR",
+   "namn": "Granada",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5834",
+   "iso": "ES-MA",
+   "namn": "Málaga",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5844",
+   "iso": "ES-SE",
+   "namn": "Sevilla",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5827",
+   "iso": "ES-C",
+   "namn": "La Coruña",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5832",
+   "iso": "ES-LU",
+   "namn": "Lugo",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5805",
+   "iso": "ES-O",
+   "namn": "Asturias",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5813",
+   "iso": "ES-S",
+   "namn": "Cantabria",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5851",
+   "iso": "ES-BI",
+   "namn": "Bizkaia",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5842",
+   "iso": "ES-TF",
+   "namn": "Santa Cruz de Tenerife",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5829",
+   "iso": "ES-GC",
+   "namn": "Las Palmas",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5808",
+   "iso": "ES-PM",
+   "namn": "Baleares",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5853",
+   "iso": "ES-Z",
+   "namn": "Zaragoza",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5828",
+   "iso": "ES-LO",
+   "namn": "La Rioja",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5801",
+   "iso": "ES-VI",
+   "namn": "Álava",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5802",
+   "iso": "ES-AB",
+   "namn": "Albacete",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5847",
+   "iso": "ES-TE",
+   "namn": "Teruel",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5818",
+   "iso": "ES-CU",
+   "namn": "Cuenca",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5848",
+   "iso": "ES-TO",
+   "namn": "Toledo",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5830",
+   "iso": "ES-LE",
+   "namn": "León",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5845",
+   "iso": "ES-SO",
+   "namn": "Soria",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5810",
+   "iso": "ES-BU",
+   "namn": "Burgos",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5806",
+   "iso": "ES-AV",
+   "namn": "Ávila",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5839",
+   "iso": "ES-P",
+   "namn": "Palencia",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5816",
+   "iso": "ES-CR",
+   "namn": "Ciudad Real",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5817",
+   "iso": "ES-CO",
+   "namn": "Córdoba",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5822",
+   "iso": "ES-GU",
+   "namn": "Guadalajara",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5826",
+   "iso": "ES-J",
+   "namn": "Jaén",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5833",
+   "iso": "ES-M",
+   "namn": "Madrid",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5843",
+   "iso": "ES-SG",
+   "namn": "Segovia",
+   "typ": "Autonomous Community"
+  },
+  {
+   "adm1": "ESP-5850",
+   "iso": "ES-VA",
+   "namn": "Valladolid",
+   "typ": "Autonomous Community"
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

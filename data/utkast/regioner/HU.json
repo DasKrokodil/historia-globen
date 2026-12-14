@@ -1,0 +1,500 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "HU",
+ "qid": "Q28",
+ "namn": {
+  "sv": "Ungern",
+  "en": "Hungary",
+  "de": "Ungarn",
+  "es": "Hungría",
+  "fr": "Hongrie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "ne-finare",
+ "antalWikidata": 20,
+ "antalNaturalEarth": 43,
+ "antalParade": 20,
+ "regioner": [
+  {
+   "adm1": "HUN-3155",
+   "iso": "HU-BA",
+   "namnNE": "Baranya",
+   "typ": "County",
+   "qid": "Q186195",
+   "namn": {
+    "de": "Komitat Baranya",
+    "en": "Baranya County",
+    "fr": "Baranya",
+    "es": "Baranya",
+    "sv": "Baranya"
+   },
+   "koord": "Point(18.23333333 46.08333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Baranya_County.json"
+  },
+  {
+   "adm1": "HUN-3171",
+   "iso": "HU-BE",
+   "namnNE": "Békés",
+   "typ": "County",
+   "qid": "Q191616",
+   "namn": {
+    "fr": "Békés",
+    "sv": "Békés",
+    "de": "Komitat Békés",
+    "en": "Békés County",
+    "es": "Békés"
+   },
+   "koord": "Point(21.044722 46.7375)",
+   "metod": "iso",
+   "underlag": "wikipedia__Békés_County.json"
+  },
+  {
+   "adm1": "HUN-3161",
+   "iso": "HU-BK",
+   "namnNE": "Bács-Kiskun",
+   "typ": "County",
+   "qid": "Q181018",
+   "namn": {
+    "de": "Komitat Bács-Kiskun",
+    "en": "Bács-Kiskun County",
+    "es": "Bács-Kiskun",
+    "fr": "Bács-Kiskun",
+    "sv": "Bács-Kiskun"
+   },
+   "koord": "Point(19.416666666 46.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bács-Kiskun_County.json"
+  },
+  {
+   "adm1": "HUN-3160",
+   "iso": "HU-BU",
+   "namnNE": "Budapest",
+   "typ": "Capital City",
+   "qid": "Q1781",
+   "namn": {
+    "es": "Budapest",
+    "de": "Budapest",
+    "sv": "Budapest",
+    "en": "Budapest",
+    "fr": "Budapest"
+   },
+   "koord": "Point(19.040833333 47.498333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Budapest.json"
+  },
+  {
+   "adm1": "HUN-3168",
+   "iso": "HU-BZ",
+   "namnNE": "Borsod-Abaúj-Zemplén",
+   "typ": "County",
+   "qid": "Q188895",
+   "namn": {
+    "de": "Komitat Borsod-Abaúj-Zemplén",
+    "en": "Borsod-Abaúj-Zemplén County",
+    "es": "Borsod-Abaúj-Zemplén",
+    "fr": "Borsod-Abaúj-Zemplén",
+    "sv": "Borsod-Abaúj-Zemplén"
+   },
+   "koord": "Point(21.0 48.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Borsod_Abaúj_Zemplén_County.json"
+  },
+  {
+   "adm1": "HUN-3172",
+   "iso": "HU-CS",
+   "namnNE": "Csongrád",
+   "typ": "County",
+   "qid": "Q193031",
+   "namn": {
+    "sv": "Csongrád-Csanád",
+    "de": "Komitat Csongrád-Csanád",
+    "en": "Csongrád-Csanád County",
+    "es": "Csongrád-Csanád",
+    "fr": "Csongrád-Csanád"
+   },
+   "koord": "Point(20.25 46.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Csongrád-Csanád_County.json"
+  },
+  {
+   "adm1": "HUN-3162",
+   "iso": "HU-FE",
+   "namnNE": "Fejér",
+   "typ": "County",
+   "qid": "Q187693",
+   "namn": {
+    "de": "Komitat Fejér",
+    "en": "Fejér County",
+    "es": "Fejér",
+    "fr": "Fejér",
+    "sv": "Fejér"
+   },
+   "koord": "Point(18.583333333 47.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Fejér_County.json"
+  },
+  {
+   "adm1": "HUN-3156",
+   "iso": "HU-GS",
+   "namnNE": "Gyor-Moson-Sopron",
+   "typ": "County",
+   "qid": "Q187753",
+   "namn": {
+    "de": "Komitat Győr-Moson-Sopron",
+    "en": "Győr-Moson-Sopron County",
+    "es": "Győr-Moson-Sopron",
+    "fr": "Győr-Moson-Sopron",
+    "sv": "Győr-Moson-Sopron"
+   },
+   "koord": "Point(17.3 47.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Győr_Moson_Sopron_County.json"
+  },
+  {
+   "adm1": "HUN-3173",
+   "iso": "HU-HB",
+   "namnNE": "Hajdú-Bihar",
+   "typ": "County",
+   "qid": "Q185368",
+   "namn": {
+    "de": "Komitat Hajdú-Bihar",
+    "en": "Hajdú-Bihar County",
+    "es": "Hajdú-Bihar",
+    "fr": "Hajdú-Bihar",
+    "sv": "Hajdú-Bihar"
+   },
+   "koord": "Point(21.5 47.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Hajdú_Bihar_County.json"
+  },
+  {
+   "adm1": "HUN-3174",
+   "iso": "HU-HE",
+   "namnNE": "Heves",
+   "typ": "County",
+   "qid": "Q191604",
+   "namn": {
+    "es": "Heves",
+    "fr": "Heves",
+    "sv": "Heves",
+    "de": "Komitat Heves",
+    "en": "Heves County"
+   },
+   "koord": "Point(20.25 47.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Heves_County.json"
+  },
+  {
+   "adm1": "HUN-3175",
+   "iso": "HU-JN",
+   "namnNE": "Jász-Nagykun-Szolnok",
+   "typ": "County",
+   "qid": "Q189655",
+   "namn": {
+    "de": "Komitat Jász-Nagykun-Szolnok",
+    "en": "Jász-Nagykun-Szolnok County",
+    "fr": "Jász-Nagykun-Szolnok",
+    "es": "Jász-Nagykun-Szolnok",
+    "sv": "Jász-Nagykun-Szolnok"
+   },
+   "koord": "Point(20.5 47.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Jász_Nagykun_Szolnok_County.json"
+  },
+  {
+   "adm1": "HUN-3163",
+   "iso": "HU-KE",
+   "namnNE": "Komárom-Esztergom",
+   "typ": "County",
+   "qid": "Q190018",
+   "namn": {
+    "sv": "Komárom-Esztergom",
+    "de": "Komitat Komárom-Esztergom",
+    "en": "Komárom-Esztergom County",
+    "es": "Komárom-Esztergom",
+    "fr": "Komárom-Esztergom"
+   },
+   "koord": "Point(18.333333333 47.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Komárom-Esztergom_County.json"
+  },
+  {
+   "adm1": "HUN-3166",
+   "iso": "HU-NO",
+   "namnNE": "Nógrád",
+   "typ": "County",
+   "qid": "Q194273",
+   "namn": {
+    "en": "Nógrád County",
+    "fr": "Nógrád",
+    "de": "Komitat Nógrád",
+    "es": "Nógrád",
+    "sv": "Nógrád"
+   },
+   "koord": "Point(19.57 48.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nógrád_County.json"
+  },
+  {
+   "adm1": "HUN-3164",
+   "iso": "HU-PE",
+   "namnNE": "Pest",
+   "typ": "County",
+   "qid": "Q188612",
+   "namn": {
+    "es": "Pest",
+    "fr": "Pest",
+    "sv": "Pest",
+    "de": "Komitat Pest",
+    "en": "Pest County"
+   },
+   "koord": "Point(19.333333333 47.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Pest_County.json"
+  },
+  {
+   "adm1": "HUN-3157",
+   "iso": "HU-SO",
+   "namnNE": "Somogy",
+   "typ": "County",
+   "qid": "Q190522",
+   "namn": {
+    "de": "Komitat Somogy",
+    "en": "Somogy County",
+    "fr": "Somogy",
+    "es": "Somogy",
+    "sv": "Somogy"
+   },
+   "koord": "Point(17.583333333 46.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Somogy_County.json"
+  },
+  {
+   "adm1": "HUN-3169",
+   "iso": "HU-SZ",
+   "namnNE": "Szabolcs-Szatmár-Bereg",
+   "typ": "County",
+   "qid": "Q190518",
+   "namn": {
+    "de": "Komitat Szabolcs-Szatmár-Bereg",
+    "en": "Szabolcs-Szatmár-Bereg County",
+    "es": "Szabolcs-Szatmár-Bereg",
+    "fr": "Szabolcs-Szatmár-Bereg",
+    "sv": "Szabolcs-Szatmár-Bereg"
+   },
+   "koord": "Point(22.166666666 48.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Szabolcs_Szatmár_Bereg_County.json"
+  },
+  {
+   "adm1": "HUN-3165",
+   "iso": "HU-TO",
+   "namnNE": "Tolna",
+   "typ": "County",
+   "qid": "Q191625",
+   "namn": {
+    "de": "Komitat Tolna",
+    "en": "Tolna County",
+    "es": "Tolna",
+    "fr": "Tolna",
+    "sv": "Tolna"
+   },
+   "koord": "Point(18.583333333 46.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Tolna_County.json"
+  },
+  {
+   "adm1": "HUN-3138",
+   "iso": "HU-VA",
+   "namnNE": "Vas",
+   "typ": "County",
+   "qid": "Q187677",
+   "namn": {
+    "fr": "Vas",
+    "sv": "Vas",
+    "es": "Vas",
+    "de": "Komitat Vas",
+    "en": "Vas County"
+   },
+   "koord": "Point(16.75 47.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vas_County.json"
+  },
+  {
+   "adm1": "HUN-3158",
+   "iso": "HU-VE",
+   "namnNE": "Veszprém",
+   "typ": "County",
+   "qid": "Q188890",
+   "namn": {
+    "es": "Veszprém",
+    "fr": "Veszprém",
+    "sv": "Veszprém",
+    "de": "Komitat Veszprém",
+    "en": "Veszprém County"
+   },
+   "koord": "Point(17.75 47.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Veszprém_County.json"
+  },
+  {
+   "adm1": "HUN-3159",
+   "iso": "HU-ZA",
+   "namnNE": "Zala",
+   "typ": "County",
+   "qid": "Q185374",
+   "namn": {
+    "de": "Komitat Zala",
+    "en": "Zala County",
+    "es": "Zala",
+    "fr": "Zala",
+    "sv": "Zala"
+   },
+   "koord": "Point(16.833333333 46.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Zala_County.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": [
+  {
+   "adm1": "HUN-4904",
+   "iso": "HU-SN",
+   "namn": "Sopron",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4916",
+   "iso": "HU-SD",
+   "namn": "Szeged",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4921",
+   "iso": "HU-ST",
+   "namn": "Salgótarján",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4918",
+   "iso": "HU-SK",
+   "namn": "Szolnok",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4907",
+   "iso": "HU-ED",
+   "namn": "Érd",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4920",
+   "iso": "HU-EG",
+   "namn": "Eger",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4922",
+   "iso": "HU-MI",
+   "namn": "Miskolc",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4917",
+   "iso": "HU-HV",
+   "namn": "Hódmezôvásárhely",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4925",
+   "iso": "HU-DU",
+   "namn": "Dunaújváros",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4915",
+   "iso": "HU-KM",
+   "namn": "Kecskemét",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4906",
+   "iso": "HU-TB",
+   "namn": "Tatabánya",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4905",
+   "iso": "HU-GY",
+   "namn": "Gyôr",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4903",
+   "iso": "HU-SH",
+   "namn": "Szombathely",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4910",
+   "iso": "HU-ZE",
+   "namn": "Zalaegerszeg",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4911",
+   "iso": "HU-NK",
+   "namn": "Nagykanizsa",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4909",
+   "iso": "HU-VM",
+   "namn": "Veszprém",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4912",
+   "iso": "HU-KV",
+   "namn": "Kaposvár",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4913",
+   "iso": "HU-PS",
+   "namn": "Pécs",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4914",
+   "iso": "HU-SS",
+   "namn": "Szekszárd",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4908",
+   "iso": "HU-SF",
+   "namn": "Székesfehérvár",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4919",
+   "iso": "HU-BC",
+   "namn": "Békéscsaba",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4924",
+   "iso": "HU-DE",
+   "namn": "Debrecen",
+   "typ": "Urban county"
+  },
+  {
+   "adm1": "HUN-4923",
+   "iso": "HU-NY",
+   "namn": "Nyíregyháza",
+   "typ": "Urban county"
+  }
+ ]
+}

@@ -1,0 +1,533 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "IE",
+ "qid": "Q27",
+ "namn": {
+  "sv": "Irland",
+  "en": "Ireland",
+  "de": "Irland",
+  "es": "Irlanda",
+  "fr": "Irlande"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "delvis",
+ "antalWikidata": 30,
+ "antalNaturalEarth": 34,
+ "antalParade": 26,
+ "regioner": [
+  {
+   "adm1": "IRL-76",
+   "iso": "IE-CE",
+   "namnNE": "Clare",
+   "typ": "County",
+   "qid": "Q181862",
+   "namn": {
+    "sv": "Clare",
+    "en": "County Clare",
+    "de": "County Clare",
+    "es": "Condado de Clare",
+    "fr": "comté de Clare"
+   },
+   "koord": "Point(-9.0 52.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Clare.json"
+  },
+  {
+   "adm1": "IRL-79",
+   "iso": "IE-CN",
+   "namnNE": "Cavan",
+   "typ": "County",
+   "qid": "Q187402",
+   "namn": {
+    "sv": "Cavan",
+    "de": "County Cavan",
+    "en": "County Cavan",
+    "es": "Condado de Cavan",
+    "fr": "comté de Cavan"
+   },
+   "koord": "Point(-7.25 53.916666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Cavan.json"
+  },
+  {
+   "adm1": "IRL-78",
+   "iso": "IE-CO",
+   "namnNE": "Cork",
+   "typ": "County",
+   "qid": "Q162475",
+   "namn": {
+    "en": "County Cork",
+    "de": "County Cork",
+    "es": "Condado de Cork",
+    "fr": "comté de Cork",
+    "sv": "Cork"
+   },
+   "koord": "Point(-8.75 52.0)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__County_Cork.json"
+  },
+  {
+   "adm1": "IRL-77",
+   "iso": "IE-CW",
+   "namnNE": "Carlow",
+   "typ": "County",
+   "qid": "Q181882",
+   "namn": {
+    "de": "County Carlow",
+    "en": "County Carlow",
+    "es": "Condado de Carlow",
+    "fr": "comté de Carlow",
+    "sv": "Carlow"
+   },
+   "koord": "Point(-6.833333333 52.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Carlow.json"
+  },
+  {
+   "adm1": "IRL-5575",
+   "iso": "IE-D",
+   "namnNE": "Dublin",
+   "typ": "County",
+   "qid": "Q173500",
+   "namn": {
+    "sv": "Dublin",
+    "de": "County Dublin",
+    "en": "County Dublin",
+    "es": "Condado de Dublín",
+    "fr": "comté de Dublin"
+   },
+   "koord": "Point(-6.25 53.416666666)",
+   "metod": "namn",
+   "underlag": "wikipedia__County_Dublin.json"
+  },
+  {
+   "adm1": "IRL-729",
+   "iso": "IE-DL",
+   "namnNE": "Donegal",
+   "typ": "County",
+   "qid": "Q179424",
+   "namn": {
+    "de": "County Donegal",
+    "en": "County Donegal",
+    "es": "Condado de Donegal",
+    "fr": "comté de Donegal",
+    "sv": "Donegal"
+   },
+   "koord": "Point(-8.0 54.92)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Donegal.json"
+  },
+  {
+   "adm1": "IRL-713",
+   "iso": "IE-G",
+   "namnNE": "Galway",
+   "typ": "County",
+   "qid": "Q169923",
+   "namn": {
+    "sv": "Galway",
+    "de": "County Galway",
+    "en": "County Galway",
+    "es": "Condado de Galway",
+    "fr": "comté de Galway"
+   },
+   "koord": "Point(-9.45028 53.3645)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__County_Galway.json"
+  },
+  {
+   "adm1": "IRL-721",
+   "iso": "IE-KE",
+   "namnNE": "Kildare",
+   "typ": "County",
+   "qid": "Q173332",
+   "namn": {
+    "sv": "Kildare",
+    "de": "County Kildare",
+    "en": "County Kildare",
+    "es": "Condado de Kildare",
+    "fr": "comté de Kildare"
+   },
+   "koord": "Point(-6.8 53.2)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Kildare.json"
+  },
+  {
+   "adm1": "IRL-722",
+   "iso": "IE-KK",
+   "namnNE": "Kilkenny",
+   "typ": "County",
+   "qid": "Q180231",
+   "namn": {
+    "sv": "Kilkenny",
+    "de": "County Kilkenny",
+    "en": "County Kilkenny",
+    "es": "Condado de Kilkenny",
+    "fr": "comté de Kilkenny"
+   },
+   "koord": "Point(-7.25 52.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Kilkenny.json"
+  },
+  {
+   "adm1": "IRL-725",
+   "iso": "IE-KY",
+   "namnNE": "Kerry",
+   "typ": "County",
+   "qid": "Q184469",
+   "namn": {
+    "fr": "comté de Kerry",
+    "sv": "Kerry",
+    "de": "Kerry",
+    "en": "County Kerry",
+    "es": "Condado de Kerry"
+   },
+   "koord": "Point(-9.75 52.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Kerry.json"
+  },
+  {
+   "adm1": "IRL-731",
+   "iso": "IE-LD",
+   "namnNE": "Longford",
+   "typ": "County",
+   "qid": "Q186220",
+   "namn": {
+    "de": "County Longford",
+    "en": "County Longford",
+    "es": "Condado de Longford",
+    "fr": "comté de Longford",
+    "sv": "Longford"
+   },
+   "koord": "Point(-7.75 53.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Longford.json"
+  },
+  {
+   "adm1": "IRL-712",
+   "iso": "IE-LH",
+   "namnNE": "Louth",
+   "typ": "County",
+   "qid": "Q183539",
+   "namn": {
+    "sv": "Louth",
+    "de": "County Louth",
+    "en": "County Louth",
+    "es": "condado de Louth",
+    "fr": "comté de Louth"
+   },
+   "koord": "Point(-6.5 53.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Louth.json"
+  },
+  {
+   "adm1": "IRL-726",
+   "iso": "IE-LK",
+   "namnNE": "Limerick",
+   "typ": "County",
+   "qid": "Q178283",
+   "namn": {
+    "sv": "Limerick",
+    "de": "County Limerick",
+    "en": "County Limerick",
+    "es": "Condado de Limerick",
+    "fr": "comté de Limerick"
+   },
+   "koord": "Point(-8.75 52.5)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__County_Limerick.json"
+  },
+  {
+   "adm1": "IRL-730",
+   "iso": "IE-LM",
+   "namnNE": "Leitrim",
+   "typ": "County",
+   "qid": "Q107397",
+   "namn": {
+    "de": "Leitrim",
+    "en": "County Leitrim",
+    "es": "Condado de Leitrim",
+    "fr": "comté de Leitrim",
+    "sv": "Leitrim"
+   },
+   "koord": "Point(-8.0 54.116666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Leitrim.json"
+  },
+  {
+   "adm1": "IRL-723",
+   "iso": "IE-LS",
+   "namnNE": "Laoighis",
+   "typ": "County",
+   "qid": "Q55299",
+   "namn": {
+    "en": "County Laois",
+    "es": "Condado de Laois",
+    "fr": "comté de Laois",
+    "sv": "Laois",
+    "de": "County Laois"
+   },
+   "koord": "Point(-7.4 53.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Laois.json"
+  },
+  {
+   "adm1": "IRL-715",
+   "iso": "IE-MH",
+   "namnNE": "Meath",
+   "typ": "County",
+   "qid": "Q183544",
+   "namn": {
+    "en": "County Meath",
+    "de": "County Meath",
+    "es": "Condado de Meath",
+    "fr": "comté de Meath",
+    "sv": "Meath"
+   },
+   "koord": "Point(-6.666666666 53.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Meath.json"
+  },
+  {
+   "adm1": "IRL-3412",
+   "iso": "IE-MN",
+   "namnNE": "Monaghan",
+   "typ": "Administrative County",
+   "qid": "Q184760",
+   "namn": {
+    "sv": "Monaghan",
+    "de": "Monaghan",
+    "en": "County Monaghan",
+    "es": "Condado de Monaghan",
+    "fr": "comté de Monaghan"
+   },
+   "koord": "Point(-7.04 54.244)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Monaghan.json"
+  },
+  {
+   "adm1": "IRL-714",
+   "iso": "IE-MO",
+   "namnNE": "Mayo",
+   "typ": "County",
+   "qid": "Q178626",
+   "namn": {
+    "de": "County Mayo",
+    "en": "County Mayo",
+    "es": "Condado de Mayo",
+    "fr": "comté de Mayo",
+    "sv": "Mayo"
+   },
+   "koord": "Point(-9.25 53.9)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Mayo.json"
+  },
+  {
+   "adm1": "IRL-716",
+   "iso": "IE-OY",
+   "namnNE": "Offaly",
+   "typ": "County",
+   "qid": "Q184445",
+   "namn": {
+    "de": "County Offaly",
+    "en": "County Offaly",
+    "es": "Condado de Offaly",
+    "fr": "comté d'Offaly",
+    "sv": "Offaly"
+   },
+   "koord": "Point(-7.5 53.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Offaly.json"
+  },
+  {
+   "adm1": "IRL-727",
+   "iso": "IE-RN",
+   "namnNE": "Roscommon",
+   "typ": "County",
+   "qid": "Q179437",
+   "namn": {
+    "de": "County Roscommon",
+    "en": "County Roscommon",
+    "es": "Condado de Roscommon",
+    "fr": "comté de Roscommon",
+    "sv": "Roscommon"
+   },
+   "koord": "Point(-8.25 53.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Roscommon.json"
+  },
+  {
+   "adm1": "IRL-728",
+   "iso": "IE-SO",
+   "namnNE": "Sligo",
+   "typ": "County",
+   "qid": "Q179325",
+   "namn": {
+    "sv": "Sligo",
+    "de": "County Sligo",
+    "en": "County Sligo",
+    "es": "Condado de Sligo",
+    "fr": "comté de Sligo"
+   },
+   "koord": "Point(-8.666666666 54.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Sligo.json"
+  },
+  {
+   "adm1": "IRL-724",
+   "iso": "IE-TA",
+   "namnNE": "North Tipperary",
+   "typ": "County",
+   "qid": "Q184618",
+   "namn": {
+    "de": "County Tipperary",
+    "en": "County Tipperary",
+    "es": "Condado de Tipperary",
+    "fr": "comté de Tipperary",
+    "sv": "Tipperary"
+   },
+   "koord": "Point(-7.833333333 52.666666666)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__County_Tipperary.json"
+  },
+  {
+   "adm1": "IRL-1444",
+   "iso": "IE-WD",
+   "namnNE": "Waterford",
+   "typ": "County",
+   "qid": "Q184594",
+   "namn": {
+    "es": "Waterford",
+    "fr": "comté de Waterford",
+    "sv": "Waterford",
+    "de": "County Waterford",
+    "en": "County Waterford"
+   },
+   "koord": "Point(-7.5 52.25)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__County_Waterford.json"
+  },
+  {
+   "adm1": "IRL-717",
+   "iso": "IE-WH",
+   "namnNE": "Westmeath",
+   "typ": "County",
+   "qid": "Q182633",
+   "namn": {
+    "de": "County Westmeath",
+    "en": "County Westmeath",
+    "es": "Condado de Westmeath",
+    "fr": "comté de Westmeath",
+    "sv": "Westmeath"
+   },
+   "koord": "Point(-7.5 53.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Westmeath.json"
+  },
+  {
+   "adm1": "IRL-719",
+   "iso": "IE-WW",
+   "namnNE": "Wicklow",
+   "typ": "County",
+   "qid": "Q182591",
+   "namn": {
+    "de": "County Wicklow",
+    "en": "County Wicklow",
+    "es": "Condado de Wicklow",
+    "fr": "comté de Wicklow",
+    "sv": "Wicklow"
+   },
+   "koord": "Point(-6.416666666 53.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Wicklow.json"
+  },
+  {
+   "adm1": "IRL-718",
+   "iso": "IE-WX",
+   "namnNE": "Wexford",
+   "typ": "County",
+   "qid": "Q184599",
+   "namn": {
+    "sv": "Wexford",
+    "de": "County Wexford",
+    "en": "County Wexford",
+    "es": "Condado de Wexford",
+    "fr": "Wexford"
+   },
+   "koord": "Point(-6.666666666 52.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__County_Wexford.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q164421",
+   "iso": "IE-C",
+   "namn": "Connacht"
+  },
+  {
+   "qid": "Q159736",
+   "iso": "IE-L",
+   "namn": "Leinster"
+  },
+  {
+   "qid": "Q131438",
+   "iso": "IE-M",
+   "namn": "Munster"
+  },
+  {
+   "qid": "Q93195",
+   "iso": "IE-U",
+   "namn": "Ulster"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "IRL-5576",
+   "iso": "IE-D",
+   "namn": "Dún Laoghaire–Rathdown",
+   "typ": "County"
+  },
+  {
+   "adm1": "IRL-5569",
+   "iso": "IE-CO",
+   "namn": "Cork",
+   "typ": "City"
+  },
+  {
+   "adm1": "IRL-5568",
+   "iso": "IE-G",
+   "namn": "Galway",
+   "typ": "City"
+  },
+  {
+   "adm1": "IRL-5574",
+   "iso": "IE-D",
+   "namn": "Fingal",
+   "typ": "County"
+  },
+  {
+   "adm1": "IRL-5573",
+   "iso": "IE-D",
+   "namn": "South Dublin",
+   "typ": "County"
+  },
+  {
+   "adm1": "IRL-5572",
+   "iso": "IE-TA",
+   "namn": "South Tipperary",
+   "typ": "County"
+  },
+  {
+   "adm1": "IRL-5571",
+   "iso": "IE-WD",
+   "namn": "Waterford",
+   "typ": "City"
+  },
+  {
+   "adm1": "IRL-5570",
+   "iso": "IE-LK",
+   "namn": "Limerick",
+   "typ": "City"
+  }
+ ]
+}

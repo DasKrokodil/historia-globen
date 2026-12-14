@@ -1,0 +1,759 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "FR",
+ "qid": "Q142",
+ "namn": {
+  "sv": "Frankrike",
+  "en": "France",
+  "de": "Frankreich",
+  "es": "Francia",
+  "fr": "France"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "olika",
+ "antalWikidata": 26,
+ "antalNaturalEarth": 101,
+ "antalParade": 5,
+ "regioner": [],
+ "barWikidata": [
+  {
+   "qid": "Q14112",
+   "iso": "FR-20R",
+   "namn": "Corsica"
+  },
+  {
+   "qid": "Q17012",
+   "iso": "FR-971",
+   "namn": "Guadeloupe"
+  },
+  {
+   "qid": "Q17054",
+   "iso": "FR-972",
+   "namn": "Martinique"
+  },
+  {
+   "qid": "Q3769",
+   "iso": "FR-973",
+   "namn": "French Guiana"
+  },
+  {
+   "qid": "Q17070",
+   "iso": "FR-974",
+   "namn": "Réunion"
+  },
+  {
+   "qid": "Q17063",
+   "iso": "FR-976",
+   "namn": "Mayotte"
+  },
+  {
+   "qid": "Q18338206",
+   "iso": "FR-ARA",
+   "namn": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "qid": "Q18578267",
+   "iso": "FR-BFC",
+   "namn": "Bourgogne-Franche-Comté"
+  },
+  {
+   "qid": "Q25362",
+   "iso": "FR-BL",
+   "namn": "Saint Barthélemy"
+  },
+  {
+   "qid": "Q12130",
+   "iso": "FR-BRE",
+   "namn": "Brittany"
+  },
+  {
+   "qid": "Q161258",
+   "iso": "FR-CP",
+   "namn": "Clipperton Island"
+  },
+  {
+   "qid": "Q13947",
+   "iso": "FR-CVL",
+   "namn": "Centre-Val de Loire"
+  },
+  {
+   "qid": "Q18677983",
+   "iso": "FR-GES",
+   "namn": "Grand Est"
+  },
+  {
+   "qid": "Q18677767",
+   "iso": "FR-HDF",
+   "namn": "Hauts-de-France"
+  },
+  {
+   "qid": "Q13917",
+   "iso": "FR-IDF",
+   "namn": "Île-de-France"
+  },
+  {
+   "qid": "Q126125",
+   "iso": "FR-MF",
+   "namn": "Saint-Martin"
+  },
+  {
+   "qid": "Q18678082",
+   "iso": "FR-NAQ",
+   "namn": "Nouvelle-Aquitaine"
+  },
+  {
+   "qid": "Q33788",
+   "iso": "FR-NC",
+   "namn": "New Caledonia"
+  },
+  {
+   "qid": "Q18677875",
+   "iso": "FR-NOR",
+   "namn": "Normandy"
+  },
+  {
+   "qid": "Q18678265",
+   "iso": "FR-OCC",
+   "namn": "Occitania"
+  },
+  {
+   "qid": "Q15104",
+   "iso": "FR-PAC",
+   "namn": "Provence-Alpes-Côte d'Azur"
+  },
+  {
+   "qid": "Q16994",
+   "iso": "FR-PDL",
+   "namn": "Pays de la Loire"
+  },
+  {
+   "qid": "Q30971",
+   "iso": "FR-PF",
+   "namn": "French Polynesia"
+  },
+  {
+   "qid": "Q34617",
+   "iso": "FR-PM",
+   "namn": "Saint Pierre and Miquelon"
+  },
+  {
+   "qid": "Q129003",
+   "iso": "FR-TF",
+   "namn": "French Southern and Antarctic Lands"
+  },
+  {
+   "qid": "Q35555",
+   "iso": "FR-WF",
+   "namn": "Wallis and Futuna"
+  }
+ ],
+ "barNaturalEarth": [
+  {
+   "adm1": "FRA-2000",
+   "iso": "FR-GF",
+   "namn": "Guyane française",
+   "typ": "Overseas department"
+  },
+  {
+   "adm1": "FRA-5330",
+   "iso": "FR-59",
+   "namn": "Nord",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5268",
+   "iso": "FR-08",
+   "namn": "Ardennes",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5263",
+   "iso": "FR-02",
+   "namn": "Aisne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5326",
+   "iso": "FR-55",
+   "namn": "Meuse",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5325",
+   "iso": "FR-54",
+   "namn": "Meurthe-et-Moselle",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5328",
+   "iso": "FR-57",
+   "namn": "Moselle",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5266",
+   "iso": "FR-06",
+   "namn": "Alpes-Maritimes",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5265",
+   "iso": "FR-04",
+   "namn": "Alpes-de-Haute-Provence",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5304",
+   "iso": "FR-05",
+   "namn": "Hautes-Alpes",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5341",
+   "iso": "FR-73",
+   "namn": "Savoie",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5302",
+   "iso": "FR-74",
+   "namn": "Haute-Savoie",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5336",
+   "iso": "FR-64",
+   "namn": "Pyrénées-Atlantiques",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5298",
+   "iso": "FR-31",
+   "namn": "Haute-Garonne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5305",
+   "iso": "FR-65",
+   "namn": "Hautes-Pyrénées",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5269",
+   "iso": "FR-09",
+   "namn": "Ariège",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5337",
+   "iso": "FR-66",
+   "namn": "Pyrénées-Orientales",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5273",
+   "iso": "FR-67",
+   "namn": "Bas-Rhin",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5296",
+   "iso": "FR-68",
+   "namn": "Haute-Rhin",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5348",
+   "iso": "FR-90",
+   "namn": "Territoire de Belfort",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5287",
+   "iso": "FR-25",
+   "namn": "Doubs",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5262",
+   "iso": "FR-01",
+   "namn": "Ain",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5312",
+   "iso": "FR-39",
+   "namn": "Jura",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5351",
+   "iso": "FR-83",
+   "namn": "Var",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5274",
+   "iso": "FR-13",
+   "namn": "Bouches-du-Rhône",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5293",
+   "iso": "FR-30",
+   "namn": "Gard",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5307",
+   "iso": "FR-34",
+   "namn": "Hérault",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5271",
+   "iso": "FR-11",
+   "namn": "Aude",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5313",
+   "iso": "FR-40",
+   "namn": "Landes",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5295",
+   "iso": "FR-33",
+   "namn": "Gironde",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5278",
+   "iso": "FR-17",
+   "namn": "Charente-Maritime",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5353",
+   "iso": "FR-85",
+   "namn": "Vendée",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5316",
+   "iso": "FR-44",
+   "namn": "Loire-Atlantique",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5327",
+   "iso": "FR-56",
+   "namn": "Morbihan",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5292",
+   "iso": "FR-29",
+   "namn": "Finistère",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5283",
+   "iso": "FR-22",
+   "namn": "Côtes-d'Armor",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5308",
+   "iso": "FR-35",
+   "namn": "Ille-et-Vilaine",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5322",
+   "iso": "FR-50",
+   "namn": "Manche",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5275",
+   "iso": "FR-14",
+   "namn": "Calvados",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5290",
+   "iso": "FR-27",
+   "namn": "Eure",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5343",
+   "iso": "FR-76",
+   "namn": "Seine-Maritime",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5345",
+   "iso": "FR-80",
+   "namn": "Somme",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5334",
+   "iso": "FR-62",
+   "namn": "Pas-de-Calais",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-1442",
+   "iso": "FR-MQ",
+   "namn": "Martinique",
+   "typ": "Overseas department"
+  },
+  {
+   "adm1": "FRA-4603",
+   "iso": "FR-GP",
+   "namn": "Guadeloupe",
+   "typ": "Overseas department"
+  },
+  {
+   "adm1": "FRA-4601",
+   "iso": "FR-RE",
+   "namn": "La Réunion",
+   "typ": "Overseas department"
+  },
+  {
+   "adm1": "FRA-4602",
+   "iso": "FR-YT",
+   "namn": "Mayotte",
+   "typ": "Overseas department"
+  },
+  {
+   "adm1": "FRA-5297",
+   "iso": "FR-2B",
+   "namn": "Haute-Corse",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5281",
+   "iso": "FR-2A",
+   "namn": "Corse-du-Sud",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5294",
+   "iso": "FR-32",
+   "namn": "Gers",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5303",
+   "iso": "FR-87",
+   "namn": "Haute-Vienne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5280",
+   "iso": "FR-19",
+   "namn": "Corrèze",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5347",
+   "iso": "FR-82",
+   "namn": "Tarn-et-Garonne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5346",
+   "iso": "FR-81",
+   "namn": "Tarn",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5311",
+   "iso": "FR-38",
+   "namn": "Isère",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5288",
+   "iso": "FR-26",
+   "namn": "Drôme",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5272",
+   "iso": "FR-12",
+   "namn": "Aveyron",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5318",
+   "iso": "FR-46",
+   "namn": "Lot",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5310",
+   "iso": "FR-37",
+   "namn": "Indre-et-Loire",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5309",
+   "iso": "FR-36",
+   "namn": "Indre",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5314",
+   "iso": "FR-41",
+   "namn": "Loir-et-Cher",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5284",
+   "iso": "FR-23",
+   "namn": "Creuse",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5324",
+   "iso": "FR-53",
+   "namn": "Mayenne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5340",
+   "iso": "FR-72",
+   "namn": "Sarthe",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5352",
+   "iso": "FR-84",
+   "namn": "Vaucluse",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5300",
+   "iso": "FR-52",
+   "namn": "Haute-Marne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5323",
+   "iso": "FR-51",
+   "namn": "Marne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5286",
+   "iso": "FR-24",
+   "namn": "Dordogne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5338",
+   "iso": "FR-69",
+   "namn": "Rhône",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5355",
+   "iso": "FR-88",
+   "namn": "Vosges",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5267",
+   "iso": "FR-07",
+   "namn": "Ardèche",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5315",
+   "iso": "FR-42",
+   "namn": "Loire",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5335",
+   "iso": "FR-63",
+   "namn": "Puy-de-Dôme",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5264",
+   "iso": "FR-03",
+   "namn": "Allier",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5317",
+   "iso": "FR-45",
+   "namn": "Loiret",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5321",
+   "iso": "FR-49",
+   "namn": "Maine-et-Loire",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5270",
+   "iso": "FR-10",
+   "namn": "Aube",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5333",
+   "iso": "FR-75",
+   "namn": "Paris",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5306",
+   "iso": "FR-92",
+   "namn": "Hauts-de-Seine",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5344",
+   "iso": "FR-93",
+   "namn": "Seine-Saint-Denis",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5349",
+   "iso": "FR-95",
+   "namn": "Val-d'Oise",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5357",
+   "iso": "FR-78",
+   "namn": "Yvelines",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5277",
+   "iso": "FR-16",
+   "namn": "Charente",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5279",
+   "iso": "FR-18",
+   "namn": "Cher",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5291",
+   "iso": "FR-28",
+   "namn": "Eure-et-Loir",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5299",
+   "iso": "FR-43",
+   "namn": "Haute-Loire",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5276",
+   "iso": "FR-15",
+   "namn": "Cantal",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5319",
+   "iso": "FR-47",
+   "namn": "Lot-et-Garonne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5320",
+   "iso": "FR-48",
+   "namn": "Lozère",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5329",
+   "iso": "FR-58",
+   "namn": "Nièvre",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5282",
+   "iso": "FR-21",
+   "namn": "Côte-d'Or",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5331",
+   "iso": "FR-60",
+   "namn": "Oise",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5332",
+   "iso": "FR-61",
+   "namn": "Orne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5301",
+   "iso": "FR-70",
+   "namn": "Haute-Saône",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5339",
+   "iso": "FR-71",
+   "namn": "Saône-et-Loire",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5285",
+   "iso": "FR-79",
+   "namn": "Deux-Sèvres",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5354",
+   "iso": "FR-86",
+   "namn": "Vienne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5356",
+   "iso": "FR-89",
+   "namn": "Yonne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5289",
+   "iso": "FR-91",
+   "namn": "Essonne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5342",
+   "iso": "FR-77",
+   "namn": "Seien-et-Marne",
+   "typ": "Metropolitan department"
+  },
+  {
+   "adm1": "FRA-5350",
+   "iso": "FR-94",
+   "namn": "Val-de-Marne",
+   "typ": "Metropolitan department"
+  }
+ ],
+ "anmarkning": "Wikidata-listan och Natural Earth avser olika nivåer. Ingen koppling skrivs; DasKrokodil avgör nivån."
+}

@@ -1,0 +1,378 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "HR",
+ "qid": "Q224",
+ "namn": {
+  "sv": "Kroatien",
+  "en": "Croatia",
+  "de": "Kroatien",
+  "es": "Croacia",
+  "fr": "Croatie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 21,
+ "antalNaturalEarth": 21,
+ "antalParade": 21,
+ "regioner": [
+  {
+   "adm1": "HRV-1588",
+   "iso": "HR-01",
+   "namnNE": "Zagrebacka",
+   "typ": "County",
+   "qid": "Q27038",
+   "namn": {
+    "de": "Gespanschaft Zagreb",
+    "en": "Zagreb County",
+    "sv": "Zagrebs län",
+    "es": "Zagreb",
+    "fr": "Zagreb"
+   },
+   "koord": "Point(15.571 45.749)",
+   "metod": "iso",
+   "underlag": "wikipedia__Zagreb_County.json"
+  },
+  {
+   "adm1": "HRV-1582",
+   "iso": "HR-02",
+   "namnNE": "Krapinsko-Zagorska",
+   "typ": "County",
+   "qid": "Q57056",
+   "namn": {
+    "de": "Gespanschaft Krapina-Zagorje",
+    "en": "Krapina-Zagorje County",
+    "es": "Krapina-Zagorje",
+    "fr": "Krapina-Zagorje",
+    "sv": "Krapina-Zagorjes län"
+   },
+   "koord": "Point(15.807 46.125)",
+   "metod": "iso",
+   "underlag": "wikipedia__Krapina-Zagorje_County.json"
+  },
+  {
+   "adm1": "HRV-1587",
+   "iso": "HR-03",
+   "namnNE": "Sisacko-Moslavacka",
+   "typ": "County",
+   "qid": "Q57060",
+   "namn": {
+    "de": "Gespanschaft Sisak-Moslavina",
+    "en": "Sisak-Moslavina County",
+    "es": "Sisak-Moslavina",
+    "fr": "Sisak-Moslavina",
+    "sv": "Sisak-Moslavinas län"
+   },
+   "koord": "Point(16.251388888 45.220833333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sisak-Moslavina_County.json"
+  },
+  {
+   "adm1": "HRV-1583",
+   "iso": "HR-04",
+   "namnNE": "Karlovacka",
+   "typ": "County",
+   "qid": "Q57071",
+   "namn": {
+    "es": "Karlovac",
+    "fr": "Karlovac",
+    "de": "Gespanschaft Karlovac",
+    "en": "Karlovac County",
+    "sv": "Karlovacs län"
+   },
+   "koord": "Point(15.5 45.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Karlovac_County.json"
+  },
+  {
+   "adm1": "HRV-1610",
+   "iso": "HR-05",
+   "namnNE": "Varaždinska",
+   "typ": "County",
+   "qid": "Q57967",
+   "namn": {
+    "fr": "Varaždin",
+    "es": "Varaždin",
+    "de": "Gespanschaft Varaždin",
+    "en": "Varaždin County",
+    "sv": "Varaždins län"
+   },
+   "koord": "Point(16.231 46.321)",
+   "metod": "iso",
+   "underlag": "wikipedia__Varaždin_County.json"
+  },
+  {
+   "adm1": "HRV-1608",
+   "iso": "HR-06",
+   "namnNE": "Koprivničko-Križevačka",
+   "typ": "County",
+   "qid": "Q58026",
+   "namn": {
+    "de": "Gespanschaft Koprivnica-Križevci",
+    "en": "Koprivnica-Križevci County",
+    "es": "Koprivnica-Križevci",
+    "fr": "Koprivnica-Križevci",
+    "sv": "Koprivnica-Križevcis län"
+   },
+   "koord": "Point(16.909 46.17)",
+   "metod": "iso",
+   "underlag": "wikipedia__Koprivnica-Križevci_County.json"
+  },
+  {
+   "adm1": "HRV-1607",
+   "iso": "HR-07",
+   "namnNE": "Bjelovarsko-bilogorska",
+   "typ": "County",
+   "qid": "Q58060",
+   "namn": {
+    "sv": "Bjelovar-Bilogoras län",
+    "de": "Gespanschaft Bjelovar-Bilogora",
+    "en": "Bjelovar-Bilogora County",
+    "es": "Bjelovar-Bilogora",
+    "fr": "Bjelovar-Bilogora"
+   },
+   "koord": "Point(16.8475 45.902777777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bjelovar-Bilogora_County.json"
+  },
+  {
+   "adm1": "HRV-1586",
+   "iso": "HR-08",
+   "namnNE": "Primorsko-Goranska",
+   "typ": "County",
+   "qid": "Q58071",
+   "namn": {
+    "de": "Gespanschaft Primorje-Gorski kotar",
+    "en": "Primorje-Gorski Kotar County",
+    "es": "condado de Primorje-Gorski Kotar",
+    "fr": "Primorje-Gorski Kotar",
+    "sv": "Primorje-Gorski kotars län"
+   },
+   "koord": "Point(14.593888888 44.953888888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Primorje-Gorski_Kotar_County.json"
+  },
+  {
+   "adm1": "HRV-1584",
+   "iso": "HR-09",
+   "namnNE": "Licko-Senjska",
+   "typ": "County",
+   "qid": "Q58081",
+   "namn": {
+    "es": "Lika-Senj",
+    "de": "Gespanschaft Lika-Senj",
+    "en": "Lika-Senj County",
+    "fr": "Lika-Senj",
+    "sv": "Lika-Senjs län"
+   },
+   "koord": "Point(15.174 44.707)",
+   "metod": "iso",
+   "underlag": "wikipedia__Lika-Senj_County.json"
+  },
+  {
+   "adm1": "HRV-1606",
+   "iso": "HR-10",
+   "namnNE": "Viroviticko-Podravska",
+   "typ": "County",
+   "qid": "Q58092",
+   "namn": {
+    "de": "Gespanschaft Virovitica-Podravina",
+    "en": "Virovitica-Podravina County",
+    "es": "Virovitica-Podravina",
+    "fr": "Virovitica-Podravina",
+    "sv": "Virovitica-Podravinas län"
+   },
+   "koord": "Point(17.505 45.873)",
+   "metod": "iso",
+   "underlag": "wikipedia__Virovitica-Podravina_County.json"
+  },
+  {
+   "adm1": "HRV-1604",
+   "iso": "HR-12",
+   "namnNE": "Brodsko-Posavska",
+   "typ": "County",
+   "qid": "Q58111",
+   "namn": {
+    "de": "Gespanschaft Požega-Slawonien",
+    "en": "Požega-Slavonia County",
+    "es": "Požega-Eslavonia",
+    "fr": "Požega-Slavonie",
+    "sv": "Požega-Slavoniens län"
+   },
+   "koord": "Point(17.74 45.311)",
+   "metod": "namn",
+   "underlag": "wikipedia__Požega-Slavonia_County.json"
+  },
+  {
+   "adm1": "HRV-1602",
+   "iso": "HR-12",
+   "namnNE": "Brodsko-Posavska",
+   "typ": "County",
+   "qid": "Q58129",
+   "namn": {
+    "de": "Gespanschaft Brod-Posavina",
+    "en": "Brod-Posavina County",
+    "es": "Brod-Posavina",
+    "fr": "Brod-Posavina",
+    "sv": "Brod-Posavinas län"
+   },
+   "koord": "Point(18.020277777 45.1575)",
+   "metod": "namn",
+   "underlag": "wikipedia__Brod-Posavina_County.json"
+  },
+  {
+   "adm1": "HRV-1493",
+   "iso": "HR-13",
+   "namnNE": "Zadarska",
+   "typ": "County",
+   "qid": "Q58146",
+   "namn": {
+    "fr": "Zadar",
+    "en": "Zadar County",
+    "es": "Zadar",
+    "de": "Gespanschaft Zadar",
+    "sv": "Zadars län"
+   },
+   "koord": "Point(15.198333333 44.193888888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Zadar_County.json"
+  },
+  {
+   "adm1": "HRV-1603",
+   "iso": "HR-14",
+   "namnNE": "Osjecko-Baranjska",
+   "typ": "County",
+   "qid": "Q58159",
+   "namn": {
+    "de": "Gespanschaft Osijek-Baranja",
+    "en": "Osijek-Baranja County",
+    "es": "Osijek-Baranja",
+    "fr": "Osijek-Baranja",
+    "sv": "Osijek-Baranjas län"
+   },
+   "koord": "Point(18.618 45.637)",
+   "metod": "iso",
+   "underlag": "wikipedia__Osijek-Baranja_County.json"
+  },
+  {
+   "adm1": "HRV-1491",
+   "iso": "HR-15",
+   "namnNE": "Šibensko-Kninska",
+   "typ": "County",
+   "qid": "Q58194",
+   "namn": {
+    "de": "Gespanschaft Šibenik-Knin",
+    "en": "Šibenik-Knin County",
+    "es": "Šibenik-Knin",
+    "fr": "Šibenik-Knin",
+    "sv": "Šibenik-Knins län"
+   },
+   "koord": "Point(16.062 43.929)",
+   "metod": "iso",
+   "underlag": "wikipedia__Šibenik-Knin_County.json"
+  },
+  {
+   "adm1": "HRV-1605",
+   "iso": "HR-16",
+   "namnNE": "Vukovarsko-Srijemska",
+   "typ": "County",
+   "qid": "Q58225",
+   "namn": {
+    "de": "Gespanschaft Vukovar-Srijem",
+    "en": "Vukovar-Srijem County",
+    "es": "Vukovar-Srijem",
+    "fr": "Vukovar-Syrmie",
+    "sv": "Vukovar-Srijems län"
+   },
+   "koord": "Point(18.916666666 45.228611111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Vukovar-Srijem_County.json"
+  },
+  {
+   "adm1": "HRV-1492",
+   "iso": "HR-17",
+   "namnNE": "Splitsko-Dalmatinska",
+   "typ": "County",
+   "qid": "Q58253",
+   "namn": {
+    "de": "Gespanschaft Split-Dalmatien",
+    "en": "Split-Dalmatia County",
+    "es": "Split-Dalmacia",
+    "fr": "Split-Dalmatie",
+    "sv": "Split-Dalmatiens län"
+   },
+   "koord": "Point(16.5 43.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Split-Dalmatia_County.json"
+  },
+  {
+   "adm1": "HRV-1592",
+   "iso": "HR-18",
+   "namnNE": "Istarska",
+   "typ": "County",
+   "qid": "Q58268",
+   "namn": {
+    "sv": "Istriens län",
+    "es": "Istria",
+    "de": "Gespanschaft Istrien",
+    "en": "Istria County",
+    "fr": "Comitat d'Istrie"
+   },
+   "koord": "Point(13.938611111 45.239166666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Istria_County.json"
+  },
+  {
+   "adm1": "HRV-1490",
+   "iso": "HR-19",
+   "namnNE": "Dubrovacko-Neretvanska",
+   "typ": "County",
+   "qid": "Q58289",
+   "namn": {
+    "es": "Dubrovnik-Neretva",
+    "de": "Gespanschaft Dubrovnik-Neretva",
+    "en": "Dubrovnik-Neretva County",
+    "fr": "Dubrovnik-Neretva",
+    "sv": "Dubrovnik-Neretvas län"
+   },
+   "koord": "Point(18.094722222 42.653611111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Dubrovnik-Neretva_County.json"
+  },
+  {
+   "adm1": "HRV-1609",
+   "iso": "HR-20",
+   "namnNE": "Medimurska",
+   "typ": "County",
+   "qid": "Q58330",
+   "namn": {
+    "fr": "Međimurje",
+    "es": "Međimurje",
+    "de": "Gespanschaft Međimurje",
+    "en": "Međimurje County",
+    "sv": "Međimurjes län"
+   },
+   "koord": "Point(16.414 46.466)",
+   "metod": "iso",
+   "underlag": "wikipedia__Međimurje_County.json"
+  },
+  {
+   "adm1": "HRV-1589",
+   "iso": "HR-21",
+   "namnNE": "Grad Zagreb",
+   "typ": "City",
+   "qid": "Q1435",
+   "namn": {
+    "de": "Zagreb",
+    "es": "Zagreb",
+    "en": "Zagreb",
+    "fr": "Zagreb",
+    "sv": "Zagreb"
+   },
+   "koord": "Point(15.977222222 45.813055555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Zagreb.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

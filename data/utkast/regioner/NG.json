@@ -1,0 +1,650 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "NG",
+ "qid": "Q1033",
+ "namn": {
+  "sv": "Nigeria",
+  "en": "Nigeria",
+  "de": "Nigeria",
+  "es": "Nigeria",
+  "fr": "Nigeria"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 37,
+ "antalNaturalEarth": 37,
+ "antalParade": 37,
+ "regioner": [
+  {
+   "adm1": "NGA-2841",
+   "iso": "NG-AB",
+   "namnNE": "Abia",
+   "typ": "State",
+   "qid": "Q320852",
+   "namn": {
+    "de": "Abia",
+    "es": "Abia",
+    "fr": "Abia",
+    "sv": "Abia",
+    "en": "Abia State"
+   },
+   "koord": "Point(7.5 5.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Abia_State.json"
+  },
+  {
+   "adm1": "NGA-2881",
+   "iso": "NG-AD",
+   "namnNE": "Adamawa",
+   "typ": "State",
+   "qid": "Q337514",
+   "namn": {
+    "sv": "Adamawa",
+    "en": "Adamawa State",
+    "es": "Adamawa",
+    "fr": "Adamawa",
+    "de": "Adamawa"
+   },
+   "koord": "Point(12.5 9.33333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Adamawa_State.json"
+  },
+  {
+   "adm1": "NGA-2842",
+   "iso": "NG-AK",
+   "namnNE": "Akwa Ibom",
+   "typ": "State",
+   "qid": "Q424388",
+   "namn": {
+    "de": "Akwa Ibom",
+    "en": "Akwa Ibom State",
+    "es": "Akwa Ibom",
+    "fr": "Akwa Ibom",
+    "sv": "Akwa Ibom"
+   },
+   "koord": "Point(7.833333333 5.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Akwa_Ibom_State.json"
+  },
+  {
+   "adm1": "NGA-2857",
+   "iso": "NG-AN",
+   "namnNE": "Anambra",
+   "typ": "State",
+   "qid": "Q117714",
+   "namn": {
+    "sv": "Anambra",
+    "en": "Anambra State",
+    "fr": "Anambra",
+    "de": "Anambra",
+    "es": "Anambra"
+   },
+   "koord": "Point(7.0 6.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Anambra_State.json"
+  },
+  {
+   "adm1": "NGA-2858",
+   "iso": "NG-BA",
+   "namnNE": "Bauchi",
+   "typ": "State",
+   "qid": "Q503936",
+   "namn": {
+    "de": "Bauchi",
+    "es": "Bauchi",
+    "fr": "Bauchi",
+    "sv": "Bauchi",
+    "en": "Bauchi State"
+   },
+   "koord": "Point(9.8125 10.306666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bauchi_State.json"
+  },
+  {
+   "adm1": "NGA-2846",
+   "iso": "NG-BE",
+   "namnNE": "Benue",
+   "typ": "State",
+   "qid": "Q429908",
+   "namn": {
+    "en": "Benue State",
+    "es": "Benue",
+    "fr": "Benue",
+    "de": "Benue",
+    "sv": "Benue"
+   },
+   "koord": "Point(8.75 7.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Benue_State.json"
+  },
+  {
+   "adm1": "NGA-2839",
+   "iso": "NG-BO",
+   "namnNE": "Borno",
+   "typ": "State",
+   "qid": "Q130626",
+   "namn": {
+    "de": "Borno",
+    "es": "Borno",
+    "fr": "Borno",
+    "sv": "Borno",
+    "en": "Borno State"
+   },
+   "koord": "Point(13.0 11.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Borno_State.json"
+  },
+  {
+   "adm1": "NGA-2845",
+   "iso": "NG-BY",
+   "namnNE": "Bayelsa",
+   "typ": "State",
+   "qid": "Q532153",
+   "namn": {
+    "de": "Bayelsa",
+    "en": "Bayelsa State",
+    "es": "Bayelsa",
+    "fr": "Bayelsa",
+    "sv": "Bayelsa"
+   },
+   "koord": "Point(6.083333333 4.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Bayelsa_State.json"
+  },
+  {
+   "adm1": "NGA-2847",
+   "iso": "NG-CR",
+   "namnNE": "Cross River",
+   "typ": "State",
+   "qid": "Q739676",
+   "namn": {
+    "de": "Cross River",
+    "sv": "Cross River",
+    "en": "Cross River State",
+    "es": "Cross River",
+    "fr": "Cross River"
+   },
+   "koord": "Point(8.5 5.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Cross_River_State.json"
+  },
+  {
+   "adm1": "NGA-2860",
+   "iso": "NG-DE",
+   "namnNE": "Delta",
+   "typ": "State",
+   "qid": "Q503910",
+   "namn": {
+    "de": "Delta",
+    "es": "Delta",
+    "fr": "Delta",
+    "sv": "Delta",
+    "en": "Delta State"
+   },
+   "koord": "Point(6.0 5.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Delta_State.json"
+  },
+  {
+   "adm1": "NGA-2863",
+   "iso": "NG-EB",
+   "namnNE": "Ebonyi",
+   "typ": "State",
+   "qid": "Q506808",
+   "namn": {
+    "es": "Ebonyi",
+    "fr": "Ebonyi",
+    "de": "Ebonyi",
+    "en": "Ebonyi State",
+    "sv": "Ebonyi"
+   },
+   "koord": "Point(8.083333333 6.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ebonyi_State.json"
+  },
+  {
+   "adm1": "NGA-2861",
+   "iso": "NG-ED",
+   "namnNE": "Edo",
+   "typ": "State",
+   "qid": "Q682704",
+   "namn": {
+    "de": "Edo",
+    "es": "Edo",
+    "fr": "Edo",
+    "sv": "Edo",
+    "en": "Edo State"
+   },
+   "koord": "Point(6.0 6.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Edo_State.json"
+  },
+  {
+   "adm1": "NGA-2854",
+   "iso": "NG-EK",
+   "namnNE": "Ekiti",
+   "typ": "State",
+   "qid": "Q534917",
+   "namn": {
+    "de": "Ekiti",
+    "es": "Ekiti",
+    "fr": "Ekiti",
+    "sv": "Ekiti",
+    "en": "Ekiti State"
+   },
+   "koord": "Point(5.25 7.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ekiti_State.json"
+  },
+  {
+   "adm1": "NGA-2862",
+   "iso": "NG-EN",
+   "namnNE": "Enugu",
+   "typ": "State",
+   "qid": "Q3817714",
+   "namn": {
+    "en": "Enugu State",
+    "de": "Enugu",
+    "es": "Enugu",
+    "fr": "Enugu",
+    "sv": "Enugu"
+   },
+   "koord": "Point(7.5 6.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Enugu_State.json"
+  },
+  {
+   "adm1": "NGA-3470",
+   "iso": "NG-FC",
+   "namnNE": "Federal Capital Territory",
+   "typ": "State",
+   "qid": "Q509300",
+   "namn": {
+    "en": "Federal Capital Territory",
+    "de": "Hauptstadtterritorium",
+    "es": "Territorio de la Capital Federal",
+    "fr": "Territoire de la capitale fédérale du Nigeria",
+    "sv": "Federal Capital Territory"
+   },
+   "koord": "Point(7.16666667 8.83333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Federal_Capital_Territory_(Nigeria).json"
+  },
+  {
+   "adm1": "NGA-2859",
+   "iso": "NG-GO",
+   "namnNE": "Gombe",
+   "typ": "State",
+   "qid": "Q376241",
+   "namn": {
+    "es": "Gombe",
+    "fr": "Gombe",
+    "sv": "Gombe",
+    "de": "Gombe",
+    "en": "Gombe State"
+   },
+   "koord": "Point(11.163333333 10.281388888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Gombe_State.json"
+  },
+  {
+   "adm1": "NGA-2843",
+   "iso": "NG-IM",
+   "namnNE": "Imo",
+   "typ": "State",
+   "qid": "Q842939",
+   "namn": {
+    "fr": "Imo",
+    "es": "Imo",
+    "de": "Imo",
+    "sv": "Imo",
+    "en": "Imo State"
+   },
+   "koord": "Point(7.033333333 5.483333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Imo_State.json"
+  },
+  {
+   "adm1": "NGA-2868",
+   "iso": "NG-JI",
+   "namnNE": "Jigawa",
+   "typ": "State",
+   "qid": "Q682691",
+   "namn": {
+    "de": "Jigawa",
+    "en": "Jigawa State",
+    "es": "Jigawa",
+    "fr": "Jigawa",
+    "sv": "Jigawa"
+   },
+   "koord": "Point(9.75 12.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Jigawa_State.json"
+  },
+  {
+   "adm1": "NGA-2864",
+   "iso": "NG-KD",
+   "namnNE": "Kaduna",
+   "typ": "State",
+   "qid": "Q878284",
+   "namn": {
+    "en": "Kaduna State",
+    "de": "Kaduna",
+    "es": "Kaduna",
+    "fr": "Kaduna",
+    "sv": "Kaduna"
+   },
+   "koord": "Point(7.75 10.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kaduna_State.json"
+  },
+  {
+   "adm1": "NGA-2879",
+   "iso": "NG-KE",
+   "namnNE": "Kebbi",
+   "typ": "State",
+   "qid": "Q748523",
+   "namn": {
+    "en": "Kebbi State",
+    "de": "Kebbi",
+    "es": "Kebbi",
+    "fr": "Kebbi",
+    "sv": "Kebbi"
+   },
+   "koord": "Point(4.0 11.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kebbi_State.json"
+  },
+  {
+   "adm1": "NGA-2869",
+   "iso": "NG-KN",
+   "namnNE": "Kano",
+   "typ": "State",
+   "qid": "Q682571",
+   "namn": {
+    "de": "Kano",
+    "fr": "Kano",
+    "sv": "Kano",
+    "en": "Kano State",
+    "es": "Estado de Kano"
+   },
+   "koord": "Point(8.5 11.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kano_State.json"
+  },
+  {
+   "adm1": "NGA-2865",
+   "iso": "NG-KO",
+   "namnNE": "Kogi",
+   "typ": "State",
+   "qid": "Q387745",
+   "namn": {
+    "de": "Kogi",
+    "fr": "Kogi",
+    "en": "Kogi State",
+    "es": "Kogi",
+    "sv": "Kogi"
+   },
+   "koord": "Point(6.7 7.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kogi_State.json"
+  },
+  {
+   "adm1": "NGA-2870",
+   "iso": "NG-KT",
+   "namnNE": "Katsina",
+   "typ": "State",
+   "qid": "Q657821",
+   "namn": {
+    "fr": "Katsina",
+    "de": "Katsina",
+    "es": "Katsina",
+    "sv": "Katsina",
+    "en": "Katsina State"
+   },
+   "koord": "Point(7.5 12.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Katsina_State.json"
+  },
+  {
+   "adm1": "NGA-2849",
+   "iso": "NG-KW",
+   "namnNE": "Kwara",
+   "typ": "State",
+   "qid": "Q464953",
+   "namn": {
+    "fr": "Kwara",
+    "de": "Kwara",
+    "en": "Kwara State",
+    "es": "Kwara",
+    "sv": "Kwara"
+   },
+   "koord": "Point(4.5 9.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Kwara_State.json"
+  },
+  {
+   "adm1": "NGA-2850",
+   "iso": "NG-LA",
+   "namnNE": "Lagos",
+   "typ": "State",
+   "qid": "Q815913",
+   "namn": {
+    "es": "Estado de Lagos",
+    "en": "Lagos State",
+    "de": "Lagos",
+    "fr": "Lagos",
+    "sv": "Lagos"
+   },
+   "koord": "Point(3.75 6.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Lagos_State.json"
+  },
+  {
+   "adm1": "NGA-2867",
+   "iso": "NG-NA",
+   "namnNE": "Nassarawa",
+   "typ": "State",
+   "qid": "Q836645",
+   "namn": {
+    "de": "Nassarawa",
+    "es": "Nasarawa",
+    "sv": "Nasarawa",
+    "fr": "Nassarawa",
+    "en": "Nasarawa State"
+   },
+   "koord": "Point(8.3 8.533333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Nasarawa_State.json"
+  },
+  {
+   "adm1": "NGA-2851",
+   "iso": "NG-NI",
+   "namnNE": "Niger",
+   "typ": "State",
+   "qid": "Q503932",
+   "namn": {
+    "en": "Niger State",
+    "sv": "Niger",
+    "de": "Niger",
+    "fr": "Niger",
+    "es": "Níger"
+   },
+   "koord": "Point(6.0 10.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Niger_State.json"
+  },
+  {
+   "adm1": "NGA-2852",
+   "iso": "NG-OG",
+   "namnNE": "Ogun",
+   "typ": "State",
+   "qid": "Q836657",
+   "namn": {
+    "en": "Ogun State",
+    "de": "Ogun",
+    "fr": "Ogun",
+    "sv": "Ogun",
+    "es": "Ogun"
+   },
+   "koord": "Point(3.3725 7.12)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ogun_State.json"
+  },
+  {
+   "adm1": "NGA-2853",
+   "iso": "NG-ON",
+   "namnNE": "Ondo",
+   "typ": "State",
+   "qid": "Q836654",
+   "namn": {
+    "fr": "Ondo",
+    "de": "Ondo",
+    "sv": "Ondo",
+    "es": "Ondo",
+    "en": "Ondo State"
+   },
+   "koord": "Point(5.083333333 7.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Ondo_State.json"
+  },
+  {
+   "adm1": "NGA-2855",
+   "iso": "NG-OS",
+   "namnNE": "Osun",
+   "typ": "State",
+   "qid": "Q682721",
+   "namn": {
+    "de": "Osun",
+    "es": "Osun",
+    "en": "Osun State",
+    "fr": "Osun",
+    "sv": "Osun"
+   },
+   "koord": "Point(4.5 7.5)",
+   "metod": "iso",
+   "underlag": "wikipedia__Osun_State.json"
+  },
+  {
+   "adm1": "NGA-2856",
+   "iso": "NG-OY",
+   "namnNE": "Oyo",
+   "typ": "State",
+   "qid": "Q503905",
+   "namn": {
+    "en": "Oyo State",
+    "de": "Oyo",
+    "es": "Oyo",
+    "fr": "Oyo",
+    "sv": "Oyo"
+   },
+   "koord": "Point(4.0 8.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Oyo_State.json"
+  },
+  {
+   "adm1": "NGA-2866",
+   "iso": "NG-PL",
+   "namnNE": "Plateau",
+   "typ": "State",
+   "qid": "Q503928",
+   "namn": {
+    "de": "Plateau",
+    "fr": "Plateau",
+    "es": "Plateau",
+    "sv": "Plateau",
+    "en": "Plateau State"
+   },
+   "koord": "Point(9.75 9.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Plateau_State.json"
+  },
+  {
+   "adm1": "NGA-2844",
+   "iso": "NG-RI",
+   "namnNE": "Rivers",
+   "typ": "State",
+   "qid": "Q503923",
+   "namn": {
+    "de": "Rivers",
+    "fr": "Rivers",
+    "es": "Rivers",
+    "sv": "Rivers",
+    "en": "Rivers State"
+   },
+   "koord": "Point(6.833333333 4.75)",
+   "metod": "iso",
+   "underlag": "wikipedia__Rivers_State.json"
+  },
+  {
+   "adm1": "NGA-2871",
+   "iso": "NG-SO",
+   "namnNE": "Sokoto",
+   "typ": "State",
+   "qid": "Q503941",
+   "namn": {
+    "de": "Sokoto",
+    "es": "Sokoto",
+    "fr": "Sokoto",
+    "sv": "Sokoto",
+    "en": "Sokoto State"
+   },
+   "koord": "Point(5.25 13.083333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Sokoto_State.json"
+  },
+  {
+   "adm1": "NGA-2848",
+   "iso": "NG-TA",
+   "namnNE": "Taraba",
+   "typ": "State",
+   "qid": "Q463959",
+   "namn": {
+    "de": "Taraba",
+    "es": "Taraba",
+    "fr": "Taraba",
+    "sv": "Taraba",
+    "en": "Taraba State"
+   },
+   "koord": "Point(10.5 8.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Taraba_State.json"
+  },
+  {
+   "adm1": "NGA-2873",
+   "iso": "NG-YO",
+   "namnNE": "Yobe",
+   "typ": "State",
+   "qid": "Q682777",
+   "namn": {
+    "en": "Yobe State",
+    "es": "Yobe",
+    "fr": "Yobe",
+    "de": "Yobe",
+    "sv": "Yobe"
+   },
+   "koord": "Point(11.5 12.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Yobe_State.json"
+  },
+  {
+   "adm1": "NGA-2872",
+   "iso": "NG-ZA",
+   "namnNE": "Zamfara",
+   "typ": "State",
+   "qid": "Q145793",
+   "namn": {
+    "sv": "Zamfara",
+    "en": "Zamfara State",
+    "de": "Zamfara",
+    "fr": "Zamfara",
+    "es": "Zamfara"
+   },
+   "koord": "Point(6.25 12.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Zamfara_State.json"
+  }
+ ],
+ "barWikidata": [],
+ "barNaturalEarth": []
+}

@@ -1,0 +1,3311 @@
+{
+ "schema": "historia-globen/regioner-utkast@1",
+ "land": "SI",
+ "qid": "Q215",
+ "namn": {
+  "sv": "Slovenien",
+  "en": "Slovenia",
+  "de": "Slowenien",
+  "es": "Eslovenia",
+  "fr": "Slovénie"
+ },
+ "kalla": "Wikidata (CC0) via inkommande/lander-2 och Natural Earth 1:10m admin 1, 5.1.2 (public domain)",
+ "niva": "samma",
+ "antalWikidata": 212,
+ "antalNaturalEarth": 193,
+ "antalParade": 193,
+ "regioner": [
+  {
+   "adm1": "SVN-1022",
+   "iso": "SI-001",
+   "namnNE": "Ajdovščina",
+   "typ": "Commune|Municipality",
+   "qid": "Q331701",
+   "namn": {
+    "fr": "Ajdovščina",
+    "de": "Gemeinde Ajdovščina",
+    "en": "Ajdovščina Municipality",
+    "es": "Municipio de Ajdovščina",
+    "sv": "Ajdovscina"
+   },
+   "koord": "Point(13.912817 45.885789)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Ajdovščina.json"
+  },
+  {
+   "adm1": "SVN-1039",
+   "iso": "SI-002",
+   "namnNE": "Beltinci",
+   "typ": "Commune|Municipality",
+   "qid": "Q778542",
+   "namn": {
+    "de": "Gemeinde Beltinci",
+    "en": "Municipality of Beltinci",
+    "es": "Municipio de Beltinci",
+    "fr": "Municipalité de Beltinci",
+    "sv": "Beltinci kommun"
+   },
+   "koord": "Point(16.233333333 46.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Beltinci.json"
+  },
+  {
+   "adm1": "SVN-1008",
+   "iso": "SI-003",
+   "namnNE": "Bled",
+   "typ": "Commune|Municipality",
+   "qid": "Q647572",
+   "namn": {
+    "en": "Municipality of Bled",
+    "es": "Municipalidad del Bled",
+    "sv": "Bleds kommun",
+    "fr": "Bled",
+    "de": "Gemeinde Bled"
+   },
+   "koord": "Point(14.11666667 46.36666667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Bled.json"
+  },
+  {
+   "adm1": "SVN-1009",
+   "iso": "SI-004",
+   "namnNE": "Bohinj",
+   "typ": "Commune|Municipality",
+   "qid": "Q3661628",
+   "namn": {
+    "de": "Gemeinde Bohinj",
+    "en": "Bohinj Municipality",
+    "es": "Municipalidad del Cayo",
+    "fr": "Municipalité de Bohinj",
+    "sv": "Bohinj"
+   },
+   "koord": "Point(13.951944 46.271111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Bohinj.json"
+  },
+  {
+   "adm1": "SVN-937",
+   "iso": "SI-005",
+   "namnNE": "Borovnica",
+   "typ": "Commune|Municipality",
+   "qid": "Q13377747",
+   "namn": {
+    "de": "Gemeinde Borovnica",
+    "en": "Municipality of Borovnica",
+    "es": "Municipalidad del Borovnica",
+    "fr": "Municipalité de Borovnica",
+    "sv": "Borovnica kommun"
+   },
+   "koord": "Point(14.38333333 45.9)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Borovnica.json"
+  },
+  {
+   "adm1": "SVN-1023",
+   "iso": "SI-006",
+   "namnNE": "Bovec",
+   "typ": "Commune|Municipality",
+   "qid": "Q3259688",
+   "namn": {
+    "sv": "Bovec kommun",
+    "de": "Gemeinde Bovec",
+    "en": "Municipality of Bovec",
+    "es": "Municipalidad del Bovec",
+    "fr": "Municipalité de Bovec"
+   },
+   "koord": "Point(13.55 46.33333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Bovec.json"
+  },
+  {
+   "adm1": "SVN-1024",
+   "iso": "SI-007",
+   "namnNE": "Brda",
+   "typ": "Commune|Municipality",
+   "qid": "Q763400",
+   "namn": {
+    "sv": "Brda",
+    "fr": "Brda",
+    "de": "Brda",
+    "es": "Brda",
+    "en": "Municipality of Brda"
+   },
+   "koord": "Point(13.528611111 45.997777777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Brda.json"
+  },
+  {
+   "adm1": "SVN-940",
+   "iso": "SI-008",
+   "namnNE": "Brezovica",
+   "typ": "Commune|Municipality",
+   "qid": "Q849320",
+   "namn": {
+    "de": "Gemeinde Brezovica",
+    "en": "Municipality of Brezovica",
+    "es": "Municipalidad del Brezovica",
+    "sv": "Brezovica",
+    "fr": "Brezovica"
+   },
+   "koord": "Point(14.42444 45.94889)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Brezovica.json"
+  },
+  {
+   "adm1": "SVN-938",
+   "iso": "SI-009",
+   "namnNE": "Brežice",
+   "typ": "Commune|Municipality",
+   "qid": "Q906879",
+   "namn": {
+    "es": "Brežice",
+    "fr": "Brežice",
+    "de": "Gemeinde Brežice",
+    "en": "Municipality of Brežice",
+    "sv": "Brezice kommun"
+   },
+   "koord": "Point(15.58333333 45.9)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Brežice.json"
+  },
+  {
+   "adm1": "SVN-941",
+   "iso": "SI-011",
+   "namnNE": "Celje",
+   "typ": "Commune|Municipality",
+   "qid": "Q3441823",
+   "namn": {
+    "de": "Stadtgemeinde Celje",
+    "en": "City Municipality of Celje",
+    "es": "Ciudad del Celje",
+    "sv": "Ceje Huvudstadskommun",
+    "fr": "Celje"
+   },
+   "koord": "Point(15.26666667 46.23333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Urban_Municipality_of_Celje.json"
+  },
+  {
+   "adm1": "SVN-942",
+   "iso": "SI-012",
+   "namnNE": "Cerklje na Gorenjskem",
+   "typ": "Commune|Municipality",
+   "qid": "Q859679",
+   "namn": {
+    "fr": "Cerklje na Gorenjskem",
+    "sv": "Cerklje na Gorenjskem",
+    "de": "Gemeinde Cerklje na Gorenjskem",
+    "en": "Municipality of Cerklje na Gorenjskem"
+   },
+   "koord": "Point(14.5 46.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Cerklje_na_Gorenjskem.json"
+  },
+  {
+   "adm1": "SVN-943",
+   "iso": "SI-013",
+   "namnNE": "Cerknica",
+   "typ": "Commune|Municipality",
+   "qid": "Q13107298",
+   "namn": {
+    "de": "Gemeinde Cerknica",
+    "en": "Municipality of Cerknica",
+    "es": "Municipalidad del Cerknica",
+    "fr": "Cerknica",
+    "sv": "Cerknica kommun"
+   },
+   "koord": "Point(14.36666667 45.8)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Cerknica.json"
+  },
+  {
+   "adm1": "SVN-1010",
+   "iso": "SI-014",
+   "namnNE": "Cerkno",
+   "typ": "Commune|Municipality",
+   "qid": "Q13220435",
+   "namn": {
+    "de": "Gemeinde Cerkno",
+    "en": "municipality of Cerkno",
+    "es": "municipalidad del Cerkno",
+    "fr": "Cerkno",
+    "sv": "Cerkno kommun"
+   },
+   "koord": "Point(13.97306 46.125)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Cerkno.json"
+  },
+  {
+   "adm1": "SVN-263",
+   "iso": "SI-015",
+   "namnNE": "Črenšovci",
+   "typ": "Commune|Municipality",
+   "qid": "Q341658",
+   "namn": {
+    "de": "Črenšovci",
+    "fr": "Črenšovci",
+    "en": "Municipality of Črenšovci",
+    "sv": "Crensovci kommun",
+    "es": "Municipalidad de Črenšovci"
+   },
+   "koord": "Point(16.291666666 46.566666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Črenšovci.json"
+  },
+  {
+   "adm1": "SVN-944",
+   "iso": "SI-016",
+   "namnNE": "Črna na Koroškem",
+   "typ": "Commune|Municipality",
+   "qid": "Q279072",
+   "namn": {
+    "de": "Črna na Koroškem",
+    "fr": "Črna na Koroškem",
+    "en": "Municipality of Črna na Koroškem",
+    "sv": "Črna na Koroškem"
+   },
+   "koord": "Point(14.85 46.466666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Črna_na_Koroškem.json"
+  },
+  {
+   "adm1": "SVN-945",
+   "iso": "SI-017",
+   "namnNE": "Crnomelj",
+   "typ": "Commune|Municipality",
+   "qid": "Q3482211",
+   "namn": {
+    "es": "Črnomelj",
+    "de": "Gemeinde Črnomelj",
+    "en": "Črnomelj Municipality",
+    "fr": "Municipalité de Črnomelj",
+    "sv": "Cronmelj kommun"
+   },
+   "koord": "Point(15.2 45.56666667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Črnomelj.json"
+  },
+  {
+   "adm1": "SVN-203",
+   "iso": "SI-018",
+   "namnNE": "Destrnik",
+   "typ": "Commune|Municipality",
+   "qid": "Q570618",
+   "namn": {
+    "de": "Destrnik",
+    "fr": "Destrnik",
+    "sv": "Destrnik",
+    "en": "Municipality of Destrnik",
+    "es": "Municipalidad del Destrnik"
+   },
+   "koord": "Point(15.883333333 46.483333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Destrnik.json"
+  },
+  {
+   "adm1": "SVN-1025",
+   "iso": "SI-019",
+   "namnNE": "Divaca",
+   "typ": "Commune|Municipality",
+   "qid": "Q557216",
+   "namn": {
+    "de": "Gemeinde Divača",
+    "en": "Municipality of Divača",
+    "fr": "Municipalité de Divača",
+    "sv": "Divaca"
+   },
+   "koord": "Point(13.9678 45.6814)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Divača.json"
+  },
+  {
+   "adm1": "SVN-253",
+   "iso": "SI-020",
+   "namnNE": "Dobrepolje",
+   "typ": "Commune|Municipality",
+   "qid": "Q1009409",
+   "namn": {
+    "de": "Gemeinde Dobrepolje",
+    "en": "Municipality of Dobrepolje",
+    "es": "Minicipalidad Dobrepolje",
+    "fr": "Dobrepolje",
+    "sv": "Dobrepolje"
+   },
+   "koord": "Point(14.7 45.85)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Dobrepolje.json"
+  },
+  {
+   "adm1": "SVN-204",
+   "iso": "SI-021",
+   "namnNE": "Dobrova-Polhov Gradec",
+   "typ": "Commune|Municipality",
+   "qid": "Q1005208",
+   "namn": {
+    "de": "Gemeinde Dobrova-Polhov Gradec",
+    "en": "Municipality of Dobrova–Polhov Gradec",
+    "es": "Dobrova-Polhov Gradec",
+    "fr": "Dobrova-Polhov Gradec"
+   },
+   "koord": "Point(14.3 46.05)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Dobrova_Polhov_Gradec.json"
+  },
+  {
+   "adm1": "SVN-946",
+   "iso": "SI-022",
+   "namnNE": "Dol pri Ljubljani",
+   "typ": "Commune|Municipality",
+   "qid": "Q998557",
+   "namn": {
+    "fr": "Dol pri Ljubljani",
+    "de": "Gemeinde Dol pri Ljubljani",
+    "en": "Municipality of Dol pri Ljubljani",
+    "es": "Dol pri Ljubljani",
+    "sv": "Dol pri Ljubljani"
+   },
+   "koord": "Point(14.666666666 46.091666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Dol_pri_Ljubljani.json"
+  },
+  {
+   "adm1": "SVN-205",
+   "iso": "SI-023",
+   "namnNE": "Domžale",
+   "typ": "Commune|Municipality",
+   "qid": "Q13377763",
+   "namn": {
+    "de": "Gemeinde Domžale",
+    "en": "Municipality of Domžale",
+    "es": "Municipio de Domžale"
+   },
+   "koord": "Point(14.6 46.13333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Domžale.json"
+  },
+  {
+   "adm1": "SVN-1040",
+   "iso": "SI-024",
+   "namnNE": "Dornava",
+   "typ": "Commune|Municipality",
+   "qid": "Q1003969",
+   "namn": {
+    "sv": "Dornava",
+    "de": "Dornava",
+    "en": "Municipality of Dornava",
+    "es": "Municipalidad del Dornava",
+    "fr": "Dornava"
+   },
+   "koord": "Point(15.95 46.433333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Dornava.json"
+  },
+  {
+   "adm1": "SVN-947",
+   "iso": "SI-025",
+   "namnNE": "Dravograd",
+   "typ": "Commune|Municipality",
+   "qid": "Q3503123",
+   "namn": {
+    "es": "Dravograd",
+    "fr": "Dravograd",
+    "de": "Gemeinde Dravograd",
+    "en": "Municipality of Dravograd",
+    "sv": "Dravograd kommun"
+   },
+   "koord": "Point(15.0228 46.59)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Dravograd.json"
+  },
+  {
+   "adm1": "SVN-948",
+   "iso": "SI-026",
+   "namnNE": "Duplek",
+   "typ": "Commune|Municipality",
+   "qid": "Q999589",
+   "namn": {
+    "de": "Duplek",
+    "en": "Municipality of Duplek",
+    "es": "Duplek",
+    "fr": "Duplek",
+    "sv": "Duplek"
+   },
+   "koord": "Point(15.766666666 46.516666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Duplek.json"
+  },
+  {
+   "adm1": "SVN-1011",
+   "iso": "SI-027",
+   "namnNE": "Gorenja vas-Poljane",
+   "typ": "Commune|Municipality",
+   "qid": "Q1005224",
+   "namn": {
+    "de": "Gorenja vas-Poljane",
+    "en": "Municipality of Gorenja Vas-Poljane",
+    "es": "Gorenja vas-Poljane",
+    "fr": "Gorenja vas-Poljane",
+    "sv": "Gorenja Vas-Poljane kommun"
+   },
+   "koord": "Point(14.05 46.083333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Gorenja_Vas_Poljane.json"
+  },
+  {
+   "adm1": "SVN-1041",
+   "iso": "SI-028",
+   "namnNE": "Gorišnica",
+   "typ": "Commune|Municipality",
+   "qid": "Q632998",
+   "namn": {
+    "de": "Gorišnica",
+    "en": "Municipality of Gorišnica",
+    "es": "Municipalidad del Gorišnica",
+    "fr": "Gorišnica",
+    "sv": "Gorisnica kommun"
+   },
+   "koord": "Point(16.01388889 46.41472222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Gorišnica.json"
+  },
+  {
+   "adm1": "SVN-927",
+   "iso": "SI-029",
+   "namnNE": "Gornja Radgona",
+   "typ": "Commune|Municipality",
+   "qid": "Q570397",
+   "namn": {
+    "fr": "Gornja Radgona",
+    "sv": "Gornja Radgona",
+    "de": "Gemeinde Gornja Radgona",
+    "en": "Municipality of Gornja Radgona"
+   },
+   "koord": "Point(15.983333333 46.666666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Gornja_Radgona.json"
+  },
+  {
+   "adm1": "SVN-949",
+   "iso": "SI-030",
+   "namnNE": "Gornji Grad",
+   "typ": "Commune|Municipality",
+   "qid": "Q726548",
+   "namn": {
+    "de": "Gornji Grad",
+    "fr": "Gornji Grad",
+    "en": "Municipality of Gornji Grad",
+    "es": "Municipalidad del Gornji Grad",
+    "sv": "Gornij Grand kommun"
+   },
+   "koord": "Point(14.805172222 46.296122222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Gornji_Grad.json"
+  },
+  {
+   "adm1": "SVN-928",
+   "iso": "SI-031",
+   "namnNE": "Gornji Petrovci",
+   "typ": "Commune|Municipality",
+   "qid": "Q3435689",
+   "namn": {
+    "fr": "Gornji Petrovci",
+    "de": "Gemeinde Gornji Petrovci",
+    "en": "Municipality of Gornji Petrovci",
+    "es": "Municipalidad del Gornji Petrovci",
+    "sv": "Gornji kommun"
+   },
+   "koord": "Point(16.21666667 46.8)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Gornji_Petrovci.json"
+  },
+  {
+   "adm1": "SVN-950",
+   "iso": "SI-032",
+   "namnNE": "Grosuplje",
+   "typ": "Commune|Municipality",
+   "qid": "Q13377778",
+   "namn": {
+    "de": "Gemeinde Grosuplje",
+    "en": "Municipality of Grosuplje",
+    "es": "Municipalidad del Grosuplje",
+    "fr": "Municipalité de Grosuplje",
+    "sv": "Grosuplje kommun"
+   },
+   "koord": "Point(14.66528 45.93639)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Grosuplje.json"
+  },
+  {
+   "adm1": "SVN-196",
+   "iso": "SI-033",
+   "namnNE": "Šalovci",
+   "typ": "Commune|Municipality",
+   "qid": "Q13378373",
+   "namn": {
+    "de": "Šalovci",
+    "en": "Municipality of Šalovci"
+   },
+   "koord": "Point(16.298055555 46.825)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Šalovci.json"
+  },
+  {
+   "adm1": "SVN-951",
+   "iso": "SI-034",
+   "namnNE": "Hrastnik",
+   "typ": "Commune|Municipality",
+   "qid": "Q13377780",
+   "namn": {
+    "sv": "Hrastnik",
+    "de": "Gemeinde Hrastnik",
+    "en": "Hrastnik Municipality",
+    "es": "Municipalidad del Hrastnik",
+    "fr": "Municipalité de Hrastnik"
+   },
+   "koord": "Point(15.1 46.13333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Hrastnik.json"
+  },
+  {
+   "adm1": "SVN-1026",
+   "iso": "SI-035",
+   "namnNE": "Hrpelje-Kozina",
+   "typ": "Commune|Municipality",
+   "qid": "Q556206",
+   "namn": {
+    "fr": "Hrpelje-Kozina",
+    "de": "Hrpelje-Kozina",
+    "en": "Municipality of Hrpelje-Kozina",
+    "es": "Municipalidad del Hrpelje-Kozina",
+    "sv": "Hrpelje-Kozina"
+   },
+   "koord": "Point(13.983333333 45.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Hrpelje-Kozina.json"
+  },
+  {
+   "adm1": "SVN-1012",
+   "iso": "SI-036",
+   "namnNE": "Idrija",
+   "typ": "Commune|Municipality",
+   "qid": "Q3441842",
+   "namn": {
+    "de": "Gemeinde Idrija",
+    "en": "Municipality of Idrija"
+   },
+   "koord": "Point(14.02211 46.00132)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Idrija.json"
+  },
+  {
+   "adm1": "SVN-953",
+   "iso": "SI-037",
+   "namnNE": "Ig",
+   "typ": "Commune|Municipality",
+   "qid": "Q917397",
+   "namn": {
+    "fr": "Ig",
+    "sv": "Ig",
+    "de": "Gemeinde Ig",
+    "en": "Ig Municipality",
+    "es": "Municipalidad del Ig"
+   },
+   "koord": "Point(14.51444 45.93583)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Ig.json"
+  },
+  {
+   "adm1": "SVN-954",
+   "iso": "SI-038",
+   "namnNE": "Ilirska Bistrica",
+   "typ": "Commune|Municipality",
+   "qid": "Q13377784",
+   "namn": {
+    "de": "Gemeinde Illyrisch Feistritz",
+    "en": "Municipality of Ilirska Bistrica",
+    "es": "municipio de Ilirska Bistrica"
+   },
+   "koord": "Point(14.23333333 45.56666667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Ilirska_Bistrica.json"
+  },
+  {
+   "adm1": "SVN-955",
+   "iso": "SI-039",
+   "namnNE": "Ivancna Gorica",
+   "typ": "Commune|Municipality",
+   "qid": "Q1008048",
+   "namn": {
+    "de": "Gemeinde Ivančna Gorica",
+    "en": "Municipality of Ivančna Gorica",
+    "es": "Municipalidad del Ivančna Gorica",
+    "fr": "Ivančna Gorica",
+    "sv": "Ivancna Gorica Kommun"
+   },
+   "koord": "Point(14.8039742 45.9384838)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Ivančna_Gorica.json"
+  },
+  {
+   "adm1": "SVN-1027",
+   "iso": "SI-040",
+   "namnNE": "Izola",
+   "typ": "Commune|Municipality",
+   "qid": "Q12042076",
+   "namn": {
+    "de": "Gemeinde Izola",
+    "en": "Municipality of Izola",
+    "fr": "municipalité d'Izola"
+   },
+   "koord": "Point(13.65655 45.51123)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Izola.json"
+  },
+  {
+   "adm1": "SVN-258",
+   "iso": "SI-041",
+   "namnNE": "Jesenice",
+   "typ": "Commune|Municipality",
+   "qid": "Q15881",
+   "namn": {
+    "es": "Jesenice",
+    "fr": "Jesenice",
+    "de": "Gemeinde Jesenice",
+    "en": "Municipality of Jesenice",
+    "sv": "Jesenice kommun"
+   },
+   "koord": "Point(14.05 46.433333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Jesenice.json"
+  },
+  {
+   "adm1": "SVN-1042",
+   "iso": "SI-042",
+   "namnNE": "Juršinci",
+   "typ": "Commune|Municipality",
+   "qid": "Q1003984",
+   "namn": {
+    "de": "Gemeinde Juršinci",
+    "en": "Municipality of Juršinci",
+    "es": "Juršinci",
+    "fr": "Juršinci",
+    "sv": "Juršinci"
+   },
+   "koord": "Point(15.966666666 46.483333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Juršinci.json"
+  },
+  {
+   "adm1": "SVN-206",
+   "iso": "SI-043",
+   "namnNE": "Kamnik",
+   "typ": "Commune|Municipality",
+   "qid": "Q3503153",
+   "namn": {
+    "sv": "Kamnik kommun",
+    "fr": "Kamnik",
+    "de": "Gemeinde Kamnik",
+    "en": "Municipality of Kamnik",
+    "es": "Municipalidad Kamnik"
+   },
+   "koord": "Point(14.616666666 46.225)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Kamnik.json"
+  },
+  {
+   "adm1": "SVN-1028",
+   "iso": "SI-044",
+   "namnNE": "Kanal",
+   "typ": "Commune|Municipality",
+   "qid": "Q3435496",
+   "namn": {
+    "fr": "Kanal",
+    "de": "Gemeinde Kanal ob Soči",
+    "en": "Municipality of Kanal ob Soči"
+   },
+   "koord": "Point(13.63472 46.08583)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Kanal_ob_Soči.json"
+  },
+  {
+   "adm1": "SVN-956",
+   "iso": "SI-045",
+   "namnNE": "Kidricevo",
+   "typ": "Commune|Municipality",
+   "qid": "Q776770",
+   "namn": {
+    "fr": "Kidričevo",
+    "de": "Gemeinde Kidričevo",
+    "en": "Municipality of Kidričevo",
+    "es": "Municipalidad del Kidričevo",
+    "sv": "Kidricevo kommun"
+   },
+   "koord": "Point(15.79111111 46.40361111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Kidričevo.json"
+  },
+  {
+   "adm1": "SVN-1029",
+   "iso": "SI-046",
+   "namnNE": "Kobarid",
+   "typ": "Commune|Municipality",
+   "qid": "Q688287",
+   "namn": {
+    "de": "Kobarid",
+    "es": "Kobarid",
+    "fr": "Kobarid",
+    "sv": "Kobarid",
+    "en": "Kobarid Municipality"
+   },
+   "koord": "Point(13.578611111 46.246388888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Kobarid.json"
+  },
+  {
+   "adm1": "SVN-1043",
+   "iso": "SI-047",
+   "namnNE": "Kobilje",
+   "typ": "Commune|Municipality",
+   "qid": "Q927718",
+   "namn": {
+    "de": "Kobilje",
+    "fr": "Kobilje",
+    "en": "Municipality of Kobilje",
+    "es": "Kobilje",
+    "sv": "Kobilje"
+   },
+   "koord": "Point(16.4 46.683333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Kobilje.json"
+  },
+  {
+   "adm1": "SVN-207",
+   "iso": "SI-048",
+   "namnNE": "Kocevje",
+   "typ": "Commune|Municipality",
+   "qid": "Q15884",
+   "namn": {
+    "es": "Kočevje",
+    "fr": "Kočevje",
+    "sv": "Kočevje",
+    "de": "Gemeinde Kočevje",
+    "en": "Municipality of Kočevje"
+   },
+   "koord": "Point(14.861388888 45.639722222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Kočevje.json"
+  },
+  {
+   "adm1": "SVN-1030",
+   "iso": "SI-049",
+   "namnNE": "Komen",
+   "typ": "Commune|Municipality",
+   "qid": "Q15283322",
+   "namn": {
+    "fr": "Komen",
+    "de": "Gemeinde Komen",
+    "en": "Komen Municipality",
+    "es": "Komen",
+    "sv": "Komen"
+   },
+   "koord": "Point(13.74833333 45.81527778)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Komen.json"
+  },
+  {
+   "adm1": "SVN-1031",
+   "iso": "SI-050",
+   "namnNE": "Koper",
+   "typ": "Commune|Municipality",
+   "qid": "Q556203",
+   "namn": {
+    "de": "Stadtgemeinde Koper",
+    "en": "City Municipality of Koper",
+    "es": "Municipio de Koper"
+   },
+   "koord": "Point(13.7301 45.548)",
+   "metod": "iso",
+   "underlag": "wikipedia__Urban_Municipality_of_Koper.json"
+  },
+  {
+   "adm1": "SVN-957",
+   "iso": "SI-051",
+   "namnNE": "Kozje",
+   "typ": "Commune|Municipality",
+   "qid": "Q1009421",
+   "namn": {
+    "de": "Gemeinde Kozje",
+    "en": "Municipality of Kozje",
+    "es": "Kozje",
+    "fr": "Kozje",
+    "sv": "Kozje"
+   },
+   "koord": "Point(15.516666666 46.1)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Kozje.json"
+  },
+  {
+   "adm1": "SVN-1013",
+   "iso": "SI-052",
+   "namnNE": "Kranj",
+   "typ": "Commune|Municipality",
+   "qid": "Q3441893",
+   "namn": {
+    "fr": "Kranj",
+    "de": "Stadtgemeinde Kranj",
+    "en": "City Municipality of Kranj",
+    "es": "Municipalidad Ciudad de Kranj",
+    "sv": "Kranj City kommun"
+   },
+   "koord": "Point(14.3577 46.2422)",
+   "metod": "iso",
+   "underlag": "wikipedia__Urban_Municipality_of_Kranj.json"
+  },
+  {
+   "adm1": "SVN-1014",
+   "iso": "SI-053",
+   "namnNE": "Kranjska Gora",
+   "typ": "Commune|Municipality",
+   "qid": "Q507051",
+   "namn": {
+    "fr": "Kranjska Gora",
+    "de": "Kranjska Gora",
+    "es": "Kranjska Gora",
+    "en": "Municipality of Kranjska Gora",
+    "sv": "Kranjska Gora"
+   },
+   "koord": "Point(13.783333333 46.483333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Kranjska_Gora.json"
+  },
+  {
+   "adm1": "SVN-939",
+   "iso": "SI-054",
+   "namnNE": "Krsko",
+   "typ": "Commune|Municipality",
+   "qid": "Q3484655",
+   "namn": {
+    "sv": "Krsko kommun",
+    "fr": "Krško",
+    "de": "Stadtgemeinde Krško",
+    "en": "City Municipality of Krško",
+    "es": "Municipalidad del Krško"
+   },
+   "koord": "Point(15.48333333 45.95)",
+   "metod": "namn",
+   "underlag": "wikipedia__Urban_Municipality_of_Krško.json"
+  },
+  {
+   "adm1": "SVN-959",
+   "iso": "SI-055",
+   "namnNE": "Kungota",
+   "typ": "Commune|Municipality",
+   "qid": "Q998566",
+   "namn": {
+    "de": "Kungota",
+    "es": "Kungota",
+    "fr": "Kungota",
+    "sv": "Kungota",
+    "en": "Municipality of Kungota"
+   },
+   "koord": "Point(15.614166666 46.638888888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Kungota.json"
+  },
+  {
+   "adm1": "SVN-197",
+   "iso": "SI-056",
+   "namnNE": "Kuzma",
+   "typ": "Commune|Municipality",
+   "qid": "Q906636",
+   "namn": {
+    "fr": "Kuzma",
+    "de": "Kuzma",
+    "en": "Municipality of Kuzma",
+    "es": "Municipalidad del Kuzma",
+    "sv": "Kumza"
+   },
+   "koord": "Point(16.083333333 46.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Kuzma.json"
+  },
+  {
+   "adm1": "SVN-960",
+   "iso": "SI-057",
+   "namnNE": "Laško",
+   "typ": "Commune|Municipality",
+   "qid": "Q15887",
+   "namn": {
+    "es": "Laško",
+    "fr": "Laško",
+    "de": "Gemeinde Laško",
+    "en": "Laško Municipality",
+    "sv": "Lasko kommun"
+   },
+   "koord": "Point(15.233333333 46.15)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Laško.json"
+  },
+  {
+   "adm1": "SVN-208",
+   "iso": "SI-058",
+   "namnNE": "Lenart",
+   "typ": "Commune|Municipality",
+   "qid": "Q13365883",
+   "namn": {
+    "de": "Gemeinde Lenart",
+    "en": "Municipality of Lenart",
+    "es": "Municipalidad del Lenart",
+    "fr": "Municipalité de Lenart",
+    "sv": "Lenarts kommun"
+   },
+   "koord": "Point(15.832222222 46.574166666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Lenart.json"
+  },
+  {
+   "adm1": "SVN-264",
+   "iso": "SI-059",
+   "namnNE": "Lendava",
+   "typ": "Commune|Municipality",
+   "qid": "Q587328",
+   "namn": {
+    "fr": "Lendava",
+    "de": "Gemeinde Lendava",
+    "en": "Municipality of Lendava",
+    "es": "Municipio de Lendava"
+   },
+   "koord": "Point(16.4532 46.5644)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Lendava.json"
+  },
+  {
+   "adm1": "SVN-961",
+   "iso": "SI-060",
+   "namnNE": "Litija",
+   "typ": "Commune|Municipality",
+   "qid": "Q15891",
+   "namn": {
+    "fr": "Litija",
+    "de": "Gemeinde Litija",
+    "en": "Municipality of Litija",
+    "es": "Litija",
+    "sv": "Litjia kommun"
+   },
+   "koord": "Point(14.816666666 46.066666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Litija.json"
+  },
+  {
+   "adm1": "SVN-962",
+   "iso": "SI-061",
+   "namnNE": "Ljubljana",
+   "typ": "Statistical Region",
+   "qid": "Q3434113",
+   "namn": {
+    "de": "Stadtgemeinde Ljubljana",
+    "en": "Ljubljana City Municipality",
+    "es": "Municipalidad de la Ciudad de Liubliana",
+    "fr": "municipalité de Ljubljana",
+    "sv": "Ljubljana stadskommun"
+   },
+   "koord": "Point(14.5087 46.0544)",
+   "metod": "iso",
+   "underlag": "wikipedia__Urban_Municipality_of_Ljubljana.json"
+  },
+  {
+   "adm1": "SVN-963",
+   "iso": "SI-062",
+   "namnNE": "Ljubno",
+   "typ": "Commune|Municipality",
+   "qid": "Q773659",
+   "namn": {
+    "de": "Ljubno",
+    "en": "Municipality of Ljubno",
+    "es": "Ljubno",
+    "sv": "Ljubno kommun",
+    "fr": "Ljubno"
+   },
+   "koord": "Point(14.8337 46.3434)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Ljubno.json"
+  },
+  {
+   "adm1": "SVN-265",
+   "iso": "SI-063",
+   "namnNE": "Ljutomer",
+   "typ": "Commune|Municipality",
+   "qid": "Q15892",
+   "namn": {
+    "es": "Ljutomer",
+    "fr": "Ljutomer",
+    "sv": "Ljutomer",
+    "de": "Gemeinde Ljutomer",
+    "en": "Ljutomer Municipality"
+   },
+   "koord": "Point(16.2 46.516666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Ljutomer.json"
+  },
+  {
+   "adm1": "SVN-964",
+   "iso": "SI-064",
+   "namnNE": "Logatec",
+   "typ": "Commune|Municipality",
+   "qid": "Q15893",
+   "namn": {
+    "es": "Logatec",
+    "fr": "Logatec",
+    "sv": "Logatec",
+    "de": "Gemeinde Logatec",
+    "en": "Municipality of Logatec"
+   },
+   "koord": "Point(14.19583 45.92139)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Logatec.json"
+  },
+  {
+   "adm1": "SVN-209",
+   "iso": "SI-065",
+   "namnNE": "Loška dolina",
+   "typ": "Commune|Municipality",
+   "qid": "Q999525",
+   "namn": {
+    "de": "Gemeinde Loška Dolina",
+    "en": "Loška Dolina Municipality",
+    "es": "Loška Dolina",
+    "fr": "Loška Dolina",
+    "sv": "Loska Dolina"
+   },
+   "koord": "Point(14.428333333 45.712222222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Loška_Dolina.json"
+  },
+  {
+   "adm1": "SVN-965",
+   "iso": "SI-066",
+   "namnNE": "Loški Potok",
+   "typ": "Commune|Municipality",
+   "qid": "Q999553",
+   "namn": {
+    "de": "Gemeinde Loški Potok",
+    "en": "Municipality of Loški Potok",
+    "es": "Loški Potok",
+    "fr": "Loški Potok",
+    "sv": "Loski Potok"
+   },
+   "koord": "Point(14.583333333 45.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Loški_Potok.json"
+  },
+  {
+   "adm1": "SVN-210",
+   "iso": "SI-067",
+   "namnNE": "Luce",
+   "typ": "Commune|Municipality",
+   "qid": "Q669648",
+   "namn": {
+    "sv": "Luce",
+    "de": "Luče",
+    "fr": "Luče",
+    "en": "Municipality of Luče",
+    "es": "Municipalidad del Luce"
+   },
+   "koord": "Point(14.74666667 46.35611111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Luče.json"
+  },
+  {
+   "adm1": "SVN-966",
+   "iso": "SI-068",
+   "namnNE": "Lukovica",
+   "typ": "Commune|Municipality",
+   "qid": "Q946766",
+   "namn": {
+    "de": "Lukovica",
+    "es": "Lukovica",
+    "fr": "Lukovica",
+    "sv": "Lukovica",
+    "en": "Municipality of Lukovica"
+   },
+   "koord": "Point(14.7 46.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Lukovica.json"
+  },
+  {
+   "adm1": "SVN-211",
+   "iso": "SI-069",
+   "namnNE": "Majšperk",
+   "typ": "Commune|Municipality",
+   "qid": "Q1002371",
+   "namn": {
+    "de": "Majšperk",
+    "en": "Municipality of Majšperk",
+    "es": "Municipalidad del Majšperk",
+    "fr": "Majšperk",
+    "sv": "Majšperk"
+   },
+   "koord": "Point(15.73361111 46.35166667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Majšperk.json"
+  },
+  {
+   "adm1": "SVN-256",
+   "iso": "SI-070",
+   "namnNE": "Maribor",
+   "typ": "Commune|Municipality",
+   "qid": "Q3435104",
+   "namn": {
+    "fr": "Maribor",
+    "de": "Stadtgemeinde Maribor",
+    "en": "Maribor City Municipality",
+    "es": "Ciudad Maribor",
+    "sv": "Maribors stadskommun"
+   },
+   "koord": "Point(15.65 46.55)",
+   "metod": "iso",
+   "underlag": "wikipedia__Urban_Municipality_of_Maribor.json"
+  },
+  {
+   "adm1": "SVN-967",
+   "iso": "SI-071",
+   "namnNE": "Medvode",
+   "typ": "Commune|Municipality",
+   "qid": "Q15894",
+   "namn": {
+    "de": "Gemeinde Medvode",
+    "en": "Municipality of Medvode",
+    "es": "Medvode",
+    "fr": "Medvode",
+    "sv": "Medvode"
+   },
+   "koord": "Point(14.40272 46.13049)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Medvode.json"
+  },
+  {
+   "adm1": "SVN-968",
+   "iso": "SI-072",
+   "namnNE": "Mengeš",
+   "typ": "Commune|Municipality",
+   "qid": "Q15895",
+   "namn": {
+    "de": "Mengeš",
+    "en": "Municipality of Mengeš",
+    "es": "Mengeš",
+    "fr": "Mengeš",
+    "sv": "Menges"
+   },
+   "koord": "Point(14.566666666 46.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Mengeš.json"
+  },
+  {
+   "adm1": "SVN-969",
+   "iso": "SI-073",
+   "namnNE": "Metlika",
+   "typ": "Commune|Municipality",
+   "qid": "Q3441856",
+   "namn": {
+    "de": "Gemeinde Metlika",
+    "en": "Municipality of Metlika"
+   },
+   "koord": "Point(15.3177 45.6474)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Metlika.json"
+  },
+  {
+   "adm1": "SVN-970",
+   "iso": "SI-074",
+   "namnNE": "Mežica",
+   "typ": "Commune|Municipality",
+   "qid": "Q678147",
+   "namn": {
+    "de": "Mežica",
+    "fr": "Mežica",
+    "en": "Municipality of Mežica",
+    "sv": "Mežica kommun"
+   },
+   "koord": "Point(14.853647 46.520581)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Mežica.json"
+  },
+  {
+   "adm1": "SVN-1032",
+   "iso": "SI-075",
+   "namnNE": "Miren-Kostanjevica",
+   "typ": "Commune|Municipality",
+   "qid": "Q658076",
+   "namn": {
+    "de": "Miren-Kostanjevica",
+    "en": "Miren–Kostanjevica Municipality",
+    "es": "Miren-Kostanjevica",
+    "fr": "Miren-Kostanjevica",
+    "sv": "Miren-kostanjevica kommun"
+   },
+   "koord": "Point(13.633333333 45.85)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Miren-Kostanjevica.json"
+  },
+  {
+   "adm1": "SVN-971",
+   "iso": "SI-076",
+   "namnNE": "Mislinja",
+   "typ": "Commune|Municipality",
+   "qid": "Q999584",
+   "namn": {
+    "sv": "Mislinja",
+    "fr": "Mislinja",
+    "de": "Gemeinde Mislinja",
+    "en": "Mislinja Municipality"
+   },
+   "koord": "Point(15.194722222 46.444444444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Mislinja.json"
+  },
+  {
+   "adm1": "SVN-972",
+   "iso": "SI-077",
+   "namnNE": "Moravce",
+   "typ": "Commune|Municipality",
+   "qid": "Q1012761",
+   "namn": {
+    "de": "Moravče",
+    "en": "Municipality of Moravče",
+    "es": "Municipalidad del Moravče",
+    "fr": "Moravče",
+    "sv": "Moravce kommun"
+   },
+   "koord": "Point(14.75 46.133333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Moravče.json"
+  },
+  {
+   "adm1": "SVN-1044",
+   "iso": "SI-078",
+   "namnNE": "Moravske Toplice",
+   "typ": "Commune|Municipality",
+   "qid": "Q3494723",
+   "namn": {
+    "de": "Gemeinde Moravske Toplice",
+    "en": "Municipality of Moravske Toplice",
+    "es": "Municipalidad del Moravske Toplice",
+    "fr": "Moravske Toplice",
+    "sv": "Moravske Toplice"
+   },
+   "koord": "Point(16.218958333 46.685105555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Moravske_Toplice.json"
+  },
+  {
+   "adm1": "SVN-973",
+   "iso": "SI-079",
+   "namnNE": "Mozirje",
+   "typ": "Commune|Municipality",
+   "qid": "Q670975",
+   "namn": {
+    "de": "Mozirje",
+    "fr": "Mozirje",
+    "en": "Municipality of Mozirje",
+    "es": "Mozirje",
+    "sv": "Mozirje"
+   },
+   "koord": "Point(14.966666666 46.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Mozirje.json"
+  },
+  {
+   "adm1": "SVN-1045",
+   "iso": "SI-080",
+   "namnNE": "Murska Sobota",
+   "typ": "Statistical Region",
+   "qid": "Q9273677",
+   "namn": {
+    "fr": "Murska Sobota",
+    "de": "Stadtgemeinde Murska Sobota",
+    "en": "City Municipality of Murska Sobota",
+    "es": "Ciudad Municipalidad Murska Sobota",
+    "sv": "Murska Sobota City kommun"
+   },
+   "koord": "Point(16.1651 46.658)",
+   "metod": "iso",
+   "underlag": "wikipedia__Urban_Municipality_of_Murska_Sobota.json"
+  },
+  {
+   "adm1": "SVN-974",
+   "iso": "SI-081",
+   "namnNE": "Muta",
+   "typ": "Commune|Municipality",
+   "qid": "Q6309297",
+   "namn": {
+    "de": "Muta",
+    "fr": "Muta",
+    "sv": "Muta",
+    "es": "Muta",
+    "en": "Municipality of Muta"
+   },
+   "koord": "Point(15.16583333 46.60888889)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Muta.json"
+  },
+  {
+   "adm1": "SVN-1015",
+   "iso": "SI-082",
+   "namnNE": "Naklo",
+   "typ": "Commune|Municipality",
+   "qid": "Q1569014",
+   "namn": {
+    "sv": "Naklo kommun",
+    "fr": "Naklo",
+    "de": "Gemeinde Naklo",
+    "en": "Municipality of Naklo",
+    "es": "Municipalidad del Naklo"
+   },
+   "koord": "Point(14.28667 46.29361)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Naklo.json"
+  },
+  {
+   "adm1": "SVN-975",
+   "iso": "SI-083",
+   "namnNE": "Nazarje",
+   "typ": "Commune|Municipality",
+   "qid": "Q954987",
+   "namn": {
+    "de": "Nazarje",
+    "en": "Municipality of Nazarje",
+    "es": "Municipalidad del Nazarje",
+    "fr": "Nazarje",
+    "sv": "Nazarje"
+   },
+   "koord": "Point(14.953138888 46.320222222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Nazarje.json"
+  },
+  {
+   "adm1": "SVN-260",
+   "iso": "SI-084",
+   "namnNE": "Nova Goriška",
+   "typ": "Statistical Region",
+   "qid": "Q3435478",
+   "namn": {
+    "es": "Nova Gorica",
+    "fr": "Nova Gorica",
+    "de": "Stadtgemeinde Nova Gorica",
+    "en": "City Municipality of Nova Gorica"
+   },
+   "koord": "Point(13.6492 45.9548)",
+   "metod": "iso",
+   "underlag": "wikipedia__Urban_Municipality_of_Nova_Gorica.json"
+  },
+  {
+   "adm1": "SVN-212",
+   "iso": "SI-085",
+   "namnNE": "Novo Mesto",
+   "typ": "Commune|Municipality",
+   "qid": "Q398116",
+   "namn": {
+    "fr": "Novo Mesto",
+    "de": "Stadtgemeinde Novo mesto",
+    "en": "City Municipality of Novo Mesto",
+    "es": "Novo mesto",
+    "sv": "Stadskommun av Novo Mesto"
+   },
+   "koord": "Point(15.16666667 45.8)",
+   "metod": "iso",
+   "underlag": "wikipedia__Urban_Municipality_of_Novo_Mesto.json"
+  },
+  {
+   "adm1": "SVN-1046",
+   "iso": "SI-086",
+   "namnNE": "Odranci",
+   "typ": "Commune|Municipality",
+   "qid": "Q924698",
+   "namn": {
+    "de": "Gemeinde Odranci",
+    "en": "Municipality of Odranci"
+   },
+   "koord": "Point(16.2762 46.5847)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Odranci.json"
+  },
+  {
+   "adm1": "SVN-1047",
+   "iso": "SI-087",
+   "namnNE": "Ormož",
+   "typ": "Commune|Municipality",
+   "qid": "Q15900",
+   "namn": {
+    "de": "Gemeinde Ormož",
+    "en": "Ormož Municipality",
+    "es": "Ormož",
+    "fr": "Ormož",
+    "sv": "Ormož"
+   },
+   "koord": "Point(16.15 46.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Ormož.json"
+  },
+  {
+   "adm1": "SVN-976",
+   "iso": "SI-089",
+   "namnNE": "Pesnica",
+   "typ": "Commune|Municipality",
+   "qid": "Q995048",
+   "namn": {
+    "de": "Pesnica",
+    "fr": "Pesnica",
+    "en": "Municipality of Pesnica",
+    "es": "Pesnica",
+    "sv": "Pesnica kommun"
+   },
+   "koord": "Point(15.671388888 46.609722222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Pesnica.json"
+  },
+  {
+   "adm1": "SVN-1033",
+   "iso": "SI-090",
+   "namnNE": "Piran",
+   "typ": "Commune|Municipality",
+   "qid": "Q565170",
+   "namn": {
+    "de": "Gemeinde Piran",
+    "en": "Piran Municipality",
+    "es": "municipio de Piran",
+    "fr": "Municipalité de Piran"
+   },
+   "koord": "Point(13.5682 45.5283)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Piran.json"
+  },
+  {
+   "adm1": "SVN-977",
+   "iso": "SI-091",
+   "namnNE": "Pivka",
+   "typ": "Statistical Region",
+   "qid": "Q252154",
+   "namn": {
+    "fr": "Pivka",
+    "de": "Gemeinde Pivka",
+    "en": "Municipality of Pivka",
+    "es": "Municipalidad del Pivka",
+    "sv": "Pivka"
+   },
+   "koord": "Point(14.2 45.6833)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Pivka.json"
+  },
+  {
+   "adm1": "SVN-255",
+   "iso": "SI-092",
+   "namnNE": "Podcetrtek",
+   "typ": "Commune|Municipality",
+   "qid": "Q999540",
+   "namn": {
+    "es": "Podčetrtek",
+    "sv": "Podčetrtek",
+    "fr": "Podčetrtek",
+    "de": "Podčetrtek",
+    "en": "Municipality of Podčetrtek"
+   },
+   "koord": "Point(15.6 46.15)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Podčetrtek.json"
+  },
+  {
+   "adm1": "SVN-214",
+   "iso": "SI-093",
+   "namnNE": "Podvelka",
+   "typ": "Commune|Municipality",
+   "qid": "Q1016800",
+   "namn": {
+    "de": "Podvelka",
+    "en": "Municipality of Podvelka",
+    "es": "Podvelka",
+    "fr": "Podvelka",
+    "sv": "Podvelka Kommun"
+   },
+   "koord": "Point(15.333333333 46.583333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Podvelka.json"
+  },
+  {
+   "adm1": "SVN-978",
+   "iso": "SI-094",
+   "namnNE": "Postojna",
+   "typ": "Commune|Municipality",
+   "qid": "Q2242799",
+   "namn": {
+    "de": "Gemeinde Postojna",
+    "en": "Municipality of Postojna",
+    "es": "Municipalidad del Postojina",
+    "fr": "municipalité de Postojna",
+    "sv": "Postojna kommun"
+   },
+   "koord": "Point(14.21666667 45.78333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Postojna.json"
+  },
+  {
+   "adm1": "SVN-215",
+   "iso": "SI-095",
+   "namnNE": "Preddvor",
+   "typ": "Commune|Municipality",
+   "qid": "Q539864",
+   "namn": {
+    "sv": "Preddvor kommun",
+    "de": "Preddvor",
+    "fr": "Preddvor",
+    "en": "Municipality of Preddvor",
+    "es": "Preddvor"
+   },
+   "koord": "Point(14.416666666 46.3)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Preddvor.json"
+  },
+  {
+   "adm1": "SVN-216",
+   "iso": "SI-096",
+   "namnNE": "Ptuj",
+   "typ": "Commune|Municipality",
+   "qid": "Q3441808",
+   "namn": {
+    "de": "Stadtgemeinde Ptuj",
+    "en": "Urban Municipality of Ptuj"
+   },
+   "koord": "Point(15.8697 46.4196)",
+   "metod": "iso",
+   "underlag": "wikipedia__Urban_Municipality_of_Ptuj.json"
+  },
+  {
+   "adm1": "SVN-929",
+   "iso": "SI-097",
+   "namnNE": "Puconci",
+   "typ": "Commune|Municipality",
+   "qid": "Q921092",
+   "namn": {
+    "de": "Puconci",
+    "en": "Municipality of Puconci"
+   },
+   "koord": "Point(16.1587 46.7052)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Puconci.json"
+  },
+  {
+   "adm1": "SVN-979",
+   "iso": "SI-098",
+   "namnNE": "Race-Fram",
+   "typ": "Commune|Municipality",
+   "qid": "Q731093",
+   "namn": {
+    "de": "Gemeinde Rače-Fram",
+    "en": "Municipality of Rače–Fram",
+    "es": "Rače-Fram",
+    "fr": "Rače-Fram",
+    "sv": "Race-Farm Kommun"
+   },
+   "koord": "Point(15.65 46.45)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Rače-Fram.json"
+  },
+  {
+   "adm1": "SVN-980",
+   "iso": "SI-099",
+   "namnNE": "Radece",
+   "typ": "Commune|Municipality",
+   "qid": "Q13377986",
+   "namn": {
+    "de": "Gemeinde Radeče",
+    "en": "Radeče Municipality"
+   },
+   "koord": "Point(15.183333333 46.066666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Radeče.json"
+  },
+  {
+   "adm1": "SVN-930",
+   "iso": "SI-100",
+   "namnNE": "Radenci",
+   "typ": "Commune|Municipality",
+   "qid": "Q338743",
+   "namn": {
+    "de": "Radenci",
+    "fr": "Radenci",
+    "en": "Municipality of Radenci"
+   },
+   "koord": "Point(16.05 46.633333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Radenci.json"
+  },
+  {
+   "adm1": "SVN-981",
+   "iso": "SI-101",
+   "namnNE": "Radlje ob Dravi",
+   "typ": "Commune|Municipality",
+   "qid": "Q1005364",
+   "namn": {
+    "de": "Radlje ob Dravi",
+    "en": "Municipality of Radlje ob Dravi",
+    "es": "Municipalidad de Radjle del Dravi",
+    "fr": "Radlje ob Dravi",
+    "sv": "Radlje ob Dravi"
+   },
+   "koord": "Point(15.233333333 46.616666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Radlje_ob_Dravi.json"
+  },
+  {
+   "adm1": "SVN-1016",
+   "iso": "SI-102",
+   "namnNE": "Radovljica",
+   "typ": "Statistical Region",
+   "qid": "Q15910",
+   "namn": {
+    "fr": "Radovljica",
+    "de": "Gemeinde Radovljica",
+    "en": "Municipality of Radovljica",
+    "es": "Radovljica",
+    "sv": "Radovljica"
+   },
+   "koord": "Point(14.19417 46.33778)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Radovljica.json"
+  },
+  {
+   "adm1": "SVN-217",
+   "iso": "SI-103",
+   "namnNE": "Ravne na Koroškem",
+   "typ": "Commune|Municipality",
+   "qid": "Q13378051",
+   "namn": {
+    "de": "Gemeinde Ravne na Koroškem",
+    "en": "Municipality of Ravne na Koroškem"
+   },
+   "koord": "Point(14.9809 46.5437)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Ravne_na_Koroškem.json"
+  },
+  {
+   "adm1": "SVN-218",
+   "iso": "SI-104",
+   "namnNE": "Ribnica",
+   "typ": "Commune|Municipality",
+   "qid": "Q15912",
+   "namn": {
+    "fr": "Ribnica",
+    "sv": "Ribnica",
+    "de": "Gemeinde Ribnica",
+    "en": "Municipality of Ribnica",
+    "es": "Ribnica"
+   },
+   "koord": "Point(14.730833333 45.74)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Ribnica.json"
+  },
+  {
+   "adm1": "SVN-931",
+   "iso": "SI-105",
+   "namnNE": "Rogašovci",
+   "typ": "Commune|Municipality",
+   "qid": "Q599480",
+   "namn": {
+    "es": "Rogašovci",
+    "fr": "Rogašovci",
+    "de": "Gemeinde Rogašovci",
+    "en": "Municipality of Rogašovci",
+    "sv": "Rogasovci"
+   },
+   "koord": "Point(16.033333333 46.8)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Rogašovci.json"
+  },
+  {
+   "adm1": "SVN-982",
+   "iso": "SI-106",
+   "namnNE": "Rogaška Slatina",
+   "typ": "Commune|Municipality",
+   "qid": "Q15913",
+   "namn": {
+    "fr": "Rogaška Slatina",
+    "de": "Gemeinde Rogaška Slatina",
+    "en": "Municipality of Rogaška Slatina",
+    "es": "Rogaška Slatina",
+    "sv": "Rogaška Slatina"
+   },
+   "koord": "Point(15.637777777 46.231388888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Rogaška_Slatina.json"
+  },
+  {
+   "adm1": "SVN-983",
+   "iso": "SI-107",
+   "namnNE": "Rogatec",
+   "typ": "Commune|Municipality",
+   "qid": "Q1027245",
+   "namn": {
+    "de": "Gemeinde Rogatec",
+    "en": "Municipality of Rogatec",
+    "es": "Municipalidad del Rogatec",
+    "fr": "Rogatec",
+    "sv": "Rogatec kommun"
+   },
+   "koord": "Point(15.7 46.21666667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Rogatec.json"
+  },
+  {
+   "adm1": "SVN-219",
+   "iso": "SI-108",
+   "namnNE": "Ruše",
+   "typ": "Commune|Municipality",
+   "qid": "Q3346841",
+   "namn": {
+    "es": "Ruše",
+    "de": "Gemeinde Ruše",
+    "en": "Ruše Municipality",
+    "fr": "Municipalité de Ruše",
+    "sv": "Ruse (kommun)"
+   },
+   "koord": "Point(15.51527778 46.53833333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Ruše.json"
+  },
+  {
+   "adm1": "SVN-984",
+   "iso": "SI-109",
+   "namnNE": "Semic",
+   "typ": "Commune|Municipality",
+   "qid": "Q1587704",
+   "namn": {
+    "de": "Gemeinde Semič",
+    "en": "Municipality of Semič",
+    "es": "Municipalidad Semič",
+    "fr": "Municipalité de Semič",
+    "sv": "Semic kommun"
+   },
+   "koord": "Point(15.17833333 45.65444444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Semič.json"
+  },
+  {
+   "adm1": "SVN-988",
+   "iso": "SI-110",
+   "namnNE": "Sevnica",
+   "typ": "Commune|Municipality",
+   "qid": "Q11214302",
+   "namn": {
+    "de": "Gemeinde Sevnica",
+    "en": "Sevnica Municipality",
+    "es": "Municipalidad del Sevnica",
+    "fr": "Municipalité de Sevnica",
+    "sv": "Sevnica kommun"
+   },
+   "koord": "Point(15.3 46.0)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Sevnica.json"
+  },
+  {
+   "adm1": "SVN-1034",
+   "iso": "SI-111",
+   "namnNE": "Sežana",
+   "typ": "Commune|Municipality",
+   "qid": "Q554854",
+   "namn": {
+    "sv": "Sezana",
+    "de": "Gemeinde Sežana",
+    "en": "Municipality of Sežana",
+    "es": "Municipalidad del Sežana",
+    "fr": "Municipalité de Sežana"
+   },
+   "koord": "Point(13.866666666 45.7)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Sežana.json"
+  },
+  {
+   "adm1": "SVN-991",
+   "iso": "SI-112",
+   "namnNE": "Slovenj Gradec",
+   "typ": "Statistical Region",
+   "qid": "Q3441817",
+   "namn": {
+    "es": "Slovenj Gradec",
+    "fr": "Slovenj Gradec",
+    "de": "Stadtgemeinde Slovenj Gradec",
+    "en": "City Municipality of Slovenj Gradec",
+    "sv": "Slovenj Gradec City kommun"
+   },
+   "koord": "Point(15.08333333 46.51666667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Urban_Municipality_of_Slovenj_Gradec.json"
+  },
+  {
+   "adm1": "SVN-221",
+   "iso": "SI-113",
+   "namnNE": "Slovenska Bistrica",
+   "typ": "Commune|Municipality",
+   "qid": "Q11211457",
+   "namn": {
+    "de": "Gemeinde Slovenska Bistrica",
+    "en": "Municipality of Slovenska Bistrica",
+    "es": "Municipio de Slovenska Bistrica",
+    "fr": "Slovenska Bistrica",
+    "sv": "Slovenska Bistrica"
+   },
+   "koord": "Point(15.566666666 46.4)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Slovenska_Bistrica.json"
+  },
+  {
+   "adm1": "SVN-992",
+   "iso": "SI-114",
+   "namnNE": "Slovenske Konjice",
+   "typ": "Commune|Municipality",
+   "qid": "Q13378155",
+   "namn": {
+    "de": "Slovenske Konjice",
+    "en": "Slovenske Konjice Municipality",
+    "fr": "Slovenske Konjice"
+   },
+   "koord": "Point(15.42444 46.33722)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Slovenske_Konjice.json"
+  },
+  {
+   "adm1": "SVN-996",
+   "iso": "SI-115",
+   "namnNE": "Starše",
+   "typ": "Statistical Region",
+   "qid": "Q1016826",
+   "namn": {
+    "de": "Starše",
+    "en": "Municipality of Starše",
+    "es": "Starše",
+    "fr": "Starše",
+    "sv": "Starse Kommun"
+   },
+   "koord": "Point(15.766666666 46.466666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Starše.json"
+  },
+  {
+   "adm1": "SVN-1048",
+   "iso": "SI-116",
+   "namnNE": "Sveti Jurij",
+   "typ": "Commune|Municipality",
+   "qid": "Q920353",
+   "namn": {
+    "fr": "Sveti Jurij",
+    "de": "Sveti Jurij",
+    "sv": "Sveti Jurij",
+    "en": "Municipality of Sveti Jurij ob Ščavnici"
+   },
+   "koord": "Point(16.024133611 46.568498055)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Sveti_Jurij_ob_Ščavnici.json"
+  },
+  {
+   "adm1": "SVN-985",
+   "iso": "SI-117",
+   "namnNE": "Šenčur",
+   "typ": "Commune|Municipality",
+   "qid": "Q2346638",
+   "namn": {
+    "fr": "Šenčur",
+    "de": "Gemeinde Šenčur",
+    "en": "Municipality of Šenčur",
+    "es": "Municipalidad del Šenčur",
+    "sv": "Sencur kommun"
+   },
+   "koord": "Point(14.416666666 46.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Šenčur.json"
+  },
+  {
+   "adm1": "SVN-986",
+   "iso": "SI-118",
+   "namnNE": "Šentilj",
+   "typ": "Commune|Municipality",
+   "qid": "Q391446",
+   "namn": {
+    "sv": "Šentilj",
+    "fr": "Šentilj",
+    "de": "Šentilj",
+    "en": "Municipality of Šentilj",
+    "es": "Šentilj"
+   },
+   "koord": "Point(15.65 46.683333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Šentilj.json"
+  },
+  {
+   "adm1": "SVN-987",
+   "iso": "SI-119",
+   "namnNE": "Šentjernej",
+   "typ": "Commune|Municipality",
+   "qid": "Q1016812",
+   "namn": {
+    "de": "Gemeinde Šentjernej",
+    "en": "Municipality of Šentjernej",
+    "es": "Municipalidad del Šentjernej",
+    "fr": "Šentjernej",
+    "sv": "Šentjernej"
+   },
+   "koord": "Point(15.333333333 45.833333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Šentjernej.json"
+  },
+  {
+   "adm1": "SVN-220",
+   "iso": "SI-120",
+   "namnNE": "Šentjur pri Celju",
+   "typ": "Commune|Municipality",
+   "qid": "Q13378384",
+   "namn": {
+    "de": "Gemeinde Šentjur",
+    "en": "Šentjur Municipality",
+    "es": "Šentjur",
+    "fr": "Municipalité de Šentjur",
+    "sv": "Sentjur kommun"
+   },
+   "koord": "Point(15.4 46.216666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Šentjur.json"
+  },
+  {
+   "adm1": "SVN-989",
+   "iso": "SI-121",
+   "namnNE": "Škocjan",
+   "typ": "Commune|Municipality",
+   "qid": "Q391800",
+   "namn": {
+    "fr": "Škocjan",
+    "de": "Gemeinde Škocjan",
+    "en": "Municipality of Škocjan",
+    "es": "Škocjan",
+    "sv": "Skocjan kommun"
+   },
+   "koord": "Point(15.3 45.9167)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Škocjan.json"
+  },
+  {
+   "adm1": "SVN-1017",
+   "iso": "SI-122",
+   "namnNE": "Škofja Loka",
+   "typ": "Commune|Municipality",
+   "qid": "Q2318898",
+   "namn": {
+    "fr": "Škofja Loka",
+    "es": "Škofja Loka",
+    "de": "Gemeinde Škofja Loka",
+    "en": "Municipality of Škofja Loka",
+    "sv": "Skofja Loka kommun"
+   },
+   "koord": "Point(14.3 46.16666667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Škofja_Loka.json"
+  },
+  {
+   "adm1": "SVN-990",
+   "iso": "SI-123",
+   "namnNE": "Škofljica",
+   "typ": "Commune|Municipality",
+   "qid": "Q392103",
+   "namn": {
+    "fr": "Škofljica",
+    "de": "Škofljica",
+    "en": "Municipality of Škofljica",
+    "es": "Škofljica",
+    "sv": "Skofljica kommun"
+   },
+   "koord": "Point(14.57722 45.95833)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Škofljica.json"
+  },
+  {
+   "adm1": "SVN-993",
+   "iso": "SI-124",
+   "namnNE": "Šmarje pri Jelšah",
+   "typ": "Commune|Municipality",
+   "qid": "Q392173",
+   "namn": {
+    "fr": "Šmarje pri Jelšah",
+    "de": "Gemeinde Šmarje pri Jelšah",
+    "en": "Municipality of Šmarje pri Jelšah",
+    "es": "Municipalidad del Šmarje pri Jelšah",
+    "sv": "Smarje pri Jelsah kommun"
+   },
+   "koord": "Point(15.518177777 46.228072222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Šmarje_pri_Jelšah.json"
+  },
+  {
+   "adm1": "SVN-994",
+   "iso": "SI-125",
+   "namnNE": "Šmartno ob Paki",
+   "typ": "Commune|Municipality",
+   "qid": "Q392188",
+   "namn": {
+    "fr": "Šmartno ob Paki",
+    "de": "Šmartno ob Paki",
+    "en": "Municipality of Šmartno ob Paki",
+    "es": "Municipalidad Šmartno ob Paki",
+    "sv": "Smartno ob Paki Kommun"
+   },
+   "koord": "Point(15.033333333 46.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Šmartno_ob_Paki.json"
+  },
+  {
+   "adm1": "SVN-995",
+   "iso": "SI-126",
+   "namnNE": "Šoštanj",
+   "typ": "Commune|Municipality",
+   "qid": "Q15923",
+   "namn": {
+    "fr": "Šoštanj",
+    "de": "Gemeinde Šoštanj",
+    "en": "Municipality of Šoštanj",
+    "es": "Šoštanj",
+    "sv": "Sostanj kommun"
+   },
+   "koord": "Point(15.04555556 46.37722222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Šoštanj.json"
+  },
+  {
+   "adm1": "SVN-997",
+   "iso": "SI-127",
+   "namnNE": "Štore",
+   "typ": "Commune|Municipality",
+   "qid": "Q392468",
+   "namn": {
+    "fr": "Štore",
+    "de": "Gemeinde Štore",
+    "en": "Municipality of Štore",
+    "es": "Štore",
+    "sv": "Store kommun"
+   },
+   "koord": "Point(15.316666666 46.216666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Štore.json"
+  },
+  {
+   "adm1": "SVN-1018",
+   "iso": "SI-128",
+   "namnNE": "Tolmin",
+   "typ": "Commune|Municipality",
+   "qid": "Q15924",
+   "namn": {
+    "de": "Gemeinde Tolmin",
+    "en": "Municipality of Tolmin",
+    "es": "Tolmin",
+    "fr": "Tolmin",
+    "sv": "Tolmin"
+   },
+   "koord": "Point(13.71162 46.17947)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Tolmin.json"
+  },
+  {
+   "adm1": "SVN-952",
+   "iso": "SI-129",
+   "namnNE": "Trbovlje",
+   "typ": "Statistical Region",
+   "qid": "Q15925",
+   "namn": {
+    "de": "Gemeinde Trbovlje",
+    "en": "Municipality of Trbovlje",
+    "es": "Trbovlje",
+    "fr": "Trbovlje",
+    "sv": "Trbovlje"
+   },
+   "koord": "Point(15.05 46.15)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Trbovlje.json"
+  },
+  {
+   "adm1": "SVN-999",
+   "iso": "SI-130",
+   "namnNE": "Trebnje",
+   "typ": "Commune|Municipality",
+   "qid": "Q13378243",
+   "namn": {
+    "de": "Gemeinde Trebnje",
+    "en": "Trebnje Municipality",
+    "es": "Municipalidad del Trebnje",
+    "fr": "Municipalité de Trebnje",
+    "sv": "Trebnje kommun"
+   },
+   "koord": "Point(15.00666667 45.90833333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Trebnje.json"
+  },
+  {
+   "adm1": "SVN-1019",
+   "iso": "SI-131",
+   "namnNE": "Tržič",
+   "typ": "Commune|Municipality",
+   "qid": "Q15927",
+   "namn": {
+    "de": "Tržič",
+    "en": "Municipality of Tržič",
+    "es": "Tržič",
+    "fr": "Tržič",
+    "sv": "Trzic kommun"
+   },
+   "koord": "Point(14.316666666 46.366666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Tržič.json"
+  },
+  {
+   "adm1": "SVN-1049",
+   "iso": "SI-132",
+   "namnNE": "Turnišče",
+   "typ": "Commune|Municipality",
+   "qid": "Q201074",
+   "namn": {
+    "de": "Turnišče",
+    "en": "Municipality of Turnišče",
+    "fr": "Turnišče"
+   },
+   "koord": "Point(16.32027778 46.62777778)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Turnišče.json"
+  },
+  {
+   "adm1": "SVN-1001",
+   "iso": "SI-133",
+   "namnNE": "Velenje",
+   "typ": "Commune|Municipality",
+   "qid": "Q3441849",
+   "namn": {
+    "de": "Velenje",
+    "en": "City Municipality of Velenje"
+   },
+   "koord": "Point(15.1105 46.3621)",
+   "metod": "iso",
+   "underlag": "wikipedia__Urban_Municipality_of_Velenje.json"
+  },
+  {
+   "adm1": "SVN-1000",
+   "iso": "SI-134",
+   "namnNE": "Velike Lašče",
+   "typ": "Commune|Municipality",
+   "qid": "Q13378281",
+   "namn": {
+    "fr": "Velike Lašče",
+    "de": "Gemeinde Velike Lašče",
+    "en": "Municipality of Velike Lašče",
+    "es": "Velike Lašče",
+    "sv": "Velike Lasce kommun"
+   },
+   "koord": "Point(14.63333333 45.83333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Velike_Lašče.json"
+  },
+  {
+   "adm1": "SVN-222",
+   "iso": "SI-135",
+   "namnNE": "Videm",
+   "typ": "Commune|Municipality",
+   "qid": "Q1002863",
+   "namn": {
+    "de": "Videm",
+    "en": "municipality of Videm",
+    "fr": "Videm"
+   },
+   "koord": "Point(15.9 46.366666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Videm.json"
+  },
+  {
+   "adm1": "SVN-1035",
+   "iso": "SI-136",
+   "namnNE": "Vipava",
+   "typ": "Commune|Municipality",
+   "qid": "Q1002229",
+   "namn": {
+    "de": "Gemeinde Vipava",
+    "en": "Municipality of Vipava",
+    "es": "Municipalidad del Vipava",
+    "fr": "Municipalité de Vipava",
+    "sv": "Vipava kommun"
+   },
+   "koord": "Point(13.98444 45.82361)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Vipava.json"
+  },
+  {
+   "adm1": "SVN-1002",
+   "iso": "SI-137",
+   "namnNE": "Vitanje",
+   "typ": "Commune|Municipality",
+   "qid": "Q13378288",
+   "namn": {
+    "de": "Gemeinde Vitanje",
+    "en": "Municipality of Vitanje",
+    "fr": "Vitanje"
+   },
+   "koord": "Point(15.3 46.38333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Vitanje.json"
+  },
+  {
+   "adm1": "SVN-1003",
+   "iso": "SI-138",
+   "namnNE": "Vodice",
+   "typ": "Commune|Municipality",
+   "qid": "Q13378292",
+   "namn": {
+    "fr": "Vodice",
+    "de": "Gemeinde Vodice",
+    "en": "Municipality of Vodice"
+   },
+   "koord": "Point(14.5 46.166666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Vodice.json"
+  },
+  {
+   "adm1": "SVN-223",
+   "iso": "SI-139",
+   "namnNE": "Vojnik",
+   "typ": "Commune|Municipality",
+   "qid": "Q2134561",
+   "namn": {
+    "de": "Gemeinde Vojnik",
+    "en": "Municipality of Vojnik",
+    "es": "Municipalidad del Vojnik",
+    "fr": "Municipalité deVojnik",
+    "sv": "Vojnik kommun"
+   },
+   "koord": "Point(15.3 46.3)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Vojnik.json"
+  },
+  {
+   "adm1": "SVN-1004",
+   "iso": "SI-140",
+   "namnNE": "Vrhnika",
+   "typ": "Commune|Municipality",
+   "qid": "Q9014817",
+   "namn": {
+    "sv": "Vrhnika kommun",
+    "de": "Gemeinde Vrhnika",
+    "en": "Municipality of Vrhnika",
+    "es": "Municipalidad del Vrhnika",
+    "fr": "Municipalité de Vrhnika"
+   },
+   "koord": "Point(14.3 45.96666667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Vrhnika.json"
+  },
+  {
+   "adm1": "SVN-1005",
+   "iso": "SI-141",
+   "namnNE": "Vuzenica",
+   "typ": "Commune|Municipality",
+   "qid": "Q370390",
+   "namn": {
+    "de": "Vuzenica",
+    "fr": "Vuzenica",
+    "en": "Municipality of Vuzenica",
+    "es": "Vuzenica",
+    "sv": "Vuzenica Kommun"
+   },
+   "koord": "Point(15.166666666 46.6)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Vuzenica.json"
+  },
+  {
+   "adm1": "SVN-1006",
+   "iso": "SI-05",
+   "namnNE": "Zasavska",
+   "typ": "Statistical Region",
+   "qid": "Q13378328",
+   "namn": {
+    "de": "Gemeinde Zagorje ob Savi",
+    "en": "Zagorje ob Savi Municipality",
+    "fr": "Zagorje ob Savi",
+    "sv": "Zagorje ob Savi"
+   },
+   "koord": "Point(15.0 46.13333333)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Municipality_of_Zagorje_ob_Savi.json"
+  },
+  {
+   "adm1": "SVN-1050",
+   "iso": "SI-143",
+   "namnNE": "Zavrc",
+   "typ": "Commune|Municipality",
+   "qid": "Q167001",
+   "namn": {
+    "de": "Zavrč",
+    "en": "Municipality of Zavrč",
+    "es": "Zavrč",
+    "fr": "Zavrč",
+    "sv": "Zavrc kommun"
+   },
+   "koord": "Point(16.05 46.366666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Zavrč.json"
+  },
+  {
+   "adm1": "SVN-1007",
+   "iso": "SI-144",
+   "namnNE": "Zrece",
+   "typ": "Commune|Municipality",
+   "qid": "Q227163",
+   "namn": {
+    "de": "Gemeinde Zreče",
+    "en": "Zreče Municipality",
+    "es": "Municipalidad del Zreče",
+    "fr": "Zreče",
+    "sv": "Zrece kommun"
+   },
+   "koord": "Point(15.385369444 46.375030555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Zreče.json"
+  },
+  {
+   "adm1": "SVN-1020",
+   "iso": "SI-146",
+   "namnNE": "Železniki",
+   "typ": "Commune|Municipality",
+   "qid": "Q15932",
+   "namn": {
+    "de": "Gemeinde Železniki",
+    "en": "Železniki Municipality",
+    "es": "Železniki",
+    "fr": "Železniki",
+    "sv": "Zelezniki"
+   },
+   "koord": "Point(14.10583 46.2125)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Železniki.json"
+  },
+  {
+   "adm1": "SVN-1021",
+   "iso": "SI-147",
+   "namnNE": "Žiri",
+   "typ": "Commune|Municipality",
+   "qid": "Q394087",
+   "namn": {
+    "de": "Žiri",
+    "fr": "Žiri",
+    "en": "Municipality of Žiri"
+   },
+   "koord": "Point(14.1 46.05)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Žiri.json"
+  },
+  {
+   "adm1": "SVN-199",
+   "iso": "SI-148",
+   "namnNE": "Benedikt",
+   "typ": "Commune|Municipality",
+   "qid": "Q779018",
+   "namn": {
+    "de": "Benedikt",
+    "es": "Benedikt",
+    "fr": "Benedikt",
+    "sv": "Benedikt",
+    "en": "Municipality of Benedikt"
+   },
+   "koord": "Point(15.89166667 46.60527778)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Benedikt.json"
+  },
+  {
+   "adm1": "SVN-213",
+   "iso": "SI-149",
+   "namnNE": "Bistrica ob Sotli",
+   "typ": "Commune|Municipality",
+   "qid": "Q13377731",
+   "namn": {
+    "de": "Gemeinde Bistrica ob Sotli",
+    "en": "Municipality of Bistrica ob Sotli",
+    "es": "Municipio de Bistrica ob Sotli",
+    "fr": "Municipalité de Bistrica ob Sotli",
+    "sv": "Bistrica ob Sotli kommun"
+   },
+   "koord": "Point(15.66416667 46.05888889)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Bistrica_ob_Sotli.json"
+  },
+  {
+   "adm1": "SVN-254",
+   "iso": "SI-150",
+   "namnNE": "Bloke",
+   "typ": "Commune|Municipality",
+   "qid": "Q164123",
+   "namn": {
+    "de": "Gemeinde Bloke",
+    "en": "Municipality of Bloke",
+    "es": "Municipalidad del Bloke",
+    "fr": "Bloke",
+    "sv": "Bloke"
+   },
+   "koord": "Point(14.483333333 45.783333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Bloke.json"
+  },
+  {
+   "adm1": "SVN-247",
+   "iso": "SI-151",
+   "namnNE": "Braslovce",
+   "typ": "Commune|Municipality",
+   "qid": "Q1034410",
+   "namn": {
+    "de": "Gemeinde Braslovče",
+    "en": "Municipality of Braslovče",
+    "es": "Braslovče",
+    "fr": "Municipalité de Braslovče",
+    "sv": "Braslovce"
+   },
+   "koord": "Point(15.0397 46.285)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Braslovče.json"
+  },
+  {
+   "adm1": "SVN-926",
+   "iso": "SI-152",
+   "namnNE": "Cankova",
+   "typ": "Commune|Municipality",
+   "qid": "Q13377751",
+   "namn": {
+    "fr": "Cankova",
+    "de": "Gemeinde Cankova",
+    "en": "Municipality of Cankova",
+    "es": "Municipalidad del Cankova",
+    "sv": "Cankova kommun"
+   },
+   "koord": "Point(16.01666667 46.71666667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Cankova.json"
+  },
+  {
+   "adm1": "SVN-198",
+   "iso": "SI-153",
+   "namnNE": "Cerkvenjak",
+   "typ": "Commune|Municipality",
+   "qid": "Q1252438",
+   "namn": {
+    "de": "Gemeinde Cerkvenjak",
+    "en": "Municipality of Cerkvenjak",
+    "es": "Municipalidad del Cerkvenjak",
+    "fr": "Municipalité de Cerkvenjak",
+    "sv": "Cerkvenjak kommun"
+   },
+   "koord": "Point(15.95 46.56666667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Cerkvenjak.json"
+  },
+  {
+   "adm1": "SVN-252",
+   "iso": "SI-154",
+   "namnNE": "Dobje",
+   "typ": "Commune|Municipality",
+   "qid": "Q1008179",
+   "namn": {
+    "sv": "Dobje",
+    "de": "Gemeinde Dobje",
+    "en": "Municipality of Dobje",
+    "es": "Dobje",
+    "fr": "Dobje"
+   },
+   "koord": "Point(15.394444444 46.136944444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Dobje.json"
+  },
+  {
+   "adm1": "SVN-239",
+   "iso": "SI-155",
+   "namnNE": "Dobrna",
+   "typ": "Commune|Municipality",
+   "qid": "Q999579",
+   "namn": {
+    "de": "Dobrna",
+    "fr": "Dobrna",
+    "en": "Municipality of Dobrna",
+    "es": "Občina Dobrna",
+    "sv": "Dobrna kommun"
+   },
+   "koord": "Point(15.233333333 46.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Dobrna.json"
+  },
+  {
+   "adm1": "SVN-271",
+   "iso": "SI-156",
+   "namnNE": "Dobrovnik",
+   "typ": "Commune|Municipality",
+   "qid": "Q13365892",
+   "namn": {
+    "de": "Gemeinde Dobrovnik",
+    "en": "Municipality of Dobrovnik"
+   },
+   "koord": "Point(16.35 46.65)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Dobrovnik.json"
+  },
+  {
+   "adm1": "SVN-249",
+   "iso": "SI-157",
+   "namnNE": "Dolenjske Toplice",
+   "typ": "Statistical Region",
+   "qid": "Q1016840",
+   "namn": {
+    "de": "Gemeinde Dolenjske Toplice",
+    "en": "Municipality of Dolenjske Toplice",
+    "es": "Municipalidad Dolenjske Toplice",
+    "fr": "Dolenjske Toplice",
+    "sv": "Dolenjske Toplice kommun"
+   },
+   "koord": "Point(15.058333333 45.754444444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Dolenjske_Toplice.json"
+  },
+  {
+   "adm1": "SVN-202",
+   "iso": "SI-158",
+   "namnNE": "Grad",
+   "typ": "Commune|Municipality",
+   "qid": "Q1019067",
+   "namn": {
+    "de": "Gemeinde Grad",
+    "en": "Municipality of Grad",
+    "es": "Grad",
+    "fr": "Grad",
+    "sv": "Grad"
+   },
+   "koord": "Point(16.091666666 46.800833333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Grad.json"
+  },
+  {
+   "adm1": "SVN-227",
+   "iso": "SI-159",
+   "namnNE": "Hajdina",
+   "typ": "Commune|Municipality",
+   "qid": "Q995065",
+   "namn": {
+    "sv": "Hajdina",
+    "de": "Hajdina",
+    "fr": "Hajdina",
+    "en": "Municipality of Hajdina",
+    "es": "Municipalidade del Hajdina"
+   },
+   "koord": "Point(15.833333333 46.416666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Hajdina.json"
+  },
+  {
+   "adm1": "SVN-229",
+   "iso": "SI-160",
+   "namnNE": "Hoce-Slivnica",
+   "typ": "Commune|Municipality",
+   "qid": "Q1008102",
+   "namn": {
+    "de": "Gemeinde Hoče-Slivnica",
+    "en": "Municipality of Hoče-Slivnica",
+    "es": "Hoče-Slivnica",
+    "fr": "Hoče-Slivnica",
+    "sv": "Hoče-Slivnica"
+   },
+   "koord": "Point(15.666666666 46.483333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Hoče-Slivnica.json"
+  },
+  {
+   "adm1": "SVN-201",
+   "iso": "SI-161",
+   "namnNE": "Hodoš",
+   "typ": "Commune|Municipality",
+   "qid": "Q13365904",
+   "namn": {
+    "de": "Gemeinde Hodoš",
+    "en": "Municipality of Hodoš",
+    "es": "Municipalidad Hodoš",
+    "fr": "Hodos",
+    "sv": "Hodos kommun"
+   },
+   "koord": "Point(16.3342 46.8233)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Hodoš.json"
+  },
+  {
+   "adm1": "SVN-250",
+   "iso": "SI-162",
+   "namnNE": "Horjul",
+   "typ": "Commune|Municipality",
+   "qid": "Q1005185",
+   "namn": {
+    "de": "Gemeinde Horjul",
+    "en": "Municipality of Horjul",
+    "es": "Horjul",
+    "fr": "Horjul",
+    "sv": "Horjul"
+   },
+   "koord": "Point(14.295958333 46.022)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Horjul.json"
+  },
+  {
+   "adm1": "SVN-237",
+   "iso": "SI-163",
+   "namnNE": "Jezersko",
+   "typ": "Commune|Municipality",
+   "qid": "Q1688771",
+   "namn": {
+    "de": "Jezersko",
+    "en": "Municipality of Jezersko",
+    "es": "Municipalidad del Jezersko",
+    "fr": "Jezersko",
+    "sv": "Jezersko kommun"
+   },
+   "koord": "Point(14.4975 46.392777777)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Jezersko.json"
+  },
+  {
+   "adm1": "SVN-225",
+   "iso": "SI-164",
+   "namnNE": "Komenda",
+   "typ": "Commune|Municipality",
+   "qid": "Q963986",
+   "namn": {
+    "es": "Komenda",
+    "fr": "Komenda",
+    "de": "Gemeinde Komenda",
+    "en": "Komenda Municipality",
+    "sv": "Komenda kommun"
+   },
+   "koord": "Point(14.541666666 46.2)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Komenda.json"
+  },
+  {
+   "adm1": "SVN-245",
+   "iso": "SI-165",
+   "namnNE": "Kostel",
+   "typ": "Commune|Municipality",
+   "qid": "Q3434092",
+   "namn": {
+    "de": "Gemeinde Kostel",
+    "en": "Kostel Municipality",
+    "es": "Municipalidad del Kostel",
+    "fr": "municipalité de Kostel",
+    "sv": "Kostel kommun"
+   },
+   "koord": "Point(14.874722222 45.499722222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Kostel.json"
+  },
+  {
+   "adm1": "SVN-266",
+   "iso": "SI-166",
+   "namnNE": "Križevci",
+   "typ": "Commune|Municipality",
+   "qid": "Q999563",
+   "namn": {
+    "fr": "Križevci",
+    "de": "Gemeinde Križevci",
+    "en": "Municipality of Križevci",
+    "es": "Municipalidad del Križevci",
+    "sv": "Krizevci kommun"
+   },
+   "koord": "Point(16.133333333 46.55)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Križevci.json"
+  },
+  {
+   "adm1": "SVN-235",
+   "iso": "SI-167",
+   "namnNE": "Lovrenc na Pohorju",
+   "typ": "Commune|Municipality",
+   "qid": "Q25110",
+   "namn": {
+    "de": "Lovrenc na Pohorju",
+    "en": "Municipality of Lovrenc na Pohorju",
+    "fr": "Lovrenc na Pohorju"
+   },
+   "koord": "Point(15.39305556 46.54055556)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Lovrenc_na_Pohorju.json"
+  },
+  {
+   "adm1": "SVN-272",
+   "iso": "SI-168",
+   "namnNE": "Markovci",
+   "typ": "Commune|Municipality",
+   "qid": "Q1008095",
+   "namn": {
+    "de": "Markovci",
+    "en": "Municipality of Markovci",
+    "es": "Municipalidad del Markovci",
+    "fr": "Markovci",
+    "sv": "Markovci kommun"
+   },
+   "koord": "Point(15.933333333 46.4)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Markovci.json"
+  },
+  {
+   "adm1": "SVN-228",
+   "iso": "SI-169",
+   "namnNE": "Miklavž na Dravskem polju",
+   "typ": "Commune|Municipality",
+   "qid": "Q1005165",
+   "namn": {
+    "de": "Miklavž na Dravskem Polju",
+    "en": "Municipality of Miklavž na Dravskem Polju",
+    "fr": "Miklavž na Dravskem polju"
+   },
+   "koord": "Point(15.69722222 46.50583333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Miklavž_na_Dravskem_Polju.json"
+  },
+  {
+   "adm1": "SVN-242",
+   "iso": "SI-170",
+   "namnNE": "Mirna Pec",
+   "typ": "Commune|Municipality",
+   "qid": "Q1016805",
+   "namn": {
+    "de": "Gemeinde Mirna Peč",
+    "en": "Mirna Peč Municipality",
+    "es": "Mirna Peč",
+    "fr": "Mirna Peč",
+    "sv": "Mirna Pec Kommun"
+   },
+   "koord": "Point(15.08434 45.85343)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Mirna_Peč.json"
+  },
+  {
+   "adm1": "SVN-226",
+   "iso": "SI-171",
+   "namnNE": "Oplotnica",
+   "typ": "Commune|Municipality",
+   "qid": "Q1587261",
+   "namn": {
+    "de": "Oplotnica",
+    "fr": "Oplotnica",
+    "en": "Municipality of Oplotnica",
+    "es": "Oplotnica",
+    "sv": "Oplotnica"
+   },
+   "koord": "Point(15.448644444 46.379938888)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Oplotnica.json"
+  },
+  {
+   "adm1": "SVN-232",
+   "iso": "SI-172",
+   "namnNE": "Podlehnik",
+   "typ": "Commune|Municipality",
+   "qid": "Q1002247",
+   "namn": {
+    "de": "Podlehnik",
+    "en": "Municipality of Podlehnik",
+    "es": "Municipalidad del Podlehnik",
+    "fr": "Podlehnik",
+    "sv": "Podlehnik"
+   },
+   "koord": "Point(15.883333333 46.333333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Podlehnik.json"
+  },
+  {
+   "adm1": "SVN-244",
+   "iso": "SI-173",
+   "namnNE": "Polzela",
+   "typ": "Commune|Municipality",
+   "qid": "Q938443",
+   "namn": {
+    "fr": "Polzela",
+    "de": "Gemeinde Polzela",
+    "en": "Municipality of Polzela",
+    "es": "Municipalidad del Polzela",
+    "sv": "Polzela"
+   },
+   "koord": "Point(15.066666666 46.283333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Polzela.json"
+  },
+  {
+   "adm1": "SVN-243",
+   "iso": "SI-174",
+   "namnNE": "Prebold",
+   "typ": "Commune|Municipality",
+   "qid": "Q1016698",
+   "namn": {
+    "de": "Prebold",
+    "en": "Municipality of Prebold",
+    "es": "Prebold",
+    "fr": "Prebold",
+    "sv": "Prebold Kommun"
+   },
+   "koord": "Point(15.091666666 46.233333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Prebold.json"
+  },
+  {
+   "adm1": "SVN-233",
+   "iso": "SI-175",
+   "namnNE": "Prevalje",
+   "typ": "Commune|Municipality",
+   "qid": "Q650009",
+   "namn": {
+    "fr": "Prevalje",
+    "de": "Prevalje",
+    "es": "Prevalje",
+    "en": "Municipality of Prevalje",
+    "sv": "Prevalje kommun"
+   },
+   "koord": "Point(14.922222222 46.546472222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Prevalje.json"
+  },
+  {
+   "adm1": "SVN-269",
+   "iso": "SI-176",
+   "namnNE": "Razkrižje",
+   "typ": "Commune|Municipality",
+   "qid": "Q3435117",
+   "namn": {
+    "de": "Gemeinde Razkrižje",
+    "en": "Municipality of Razkrižje",
+    "es": "Municipalidad del Razkrižje",
+    "fr": "Municipalité de Razkrižje",
+    "sv": "Razkrizje Kommun"
+   },
+   "koord": "Point(16.28333333 46.51666667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Razkrižje.json"
+  },
+  {
+   "adm1": "SVN-257",
+   "iso": "SI-177",
+   "namnNE": "Ribnica na Pohorju",
+   "typ": "Commune|Municipality",
+   "qid": "Q1009413",
+   "namn": {
+    "de": "Ribnica na Pohorju",
+    "en": "Municipality of Ribnica na Pohorju",
+    "es": "Municipalidad Ribnica na Pohorju",
+    "fr": "Ribnica na Pohorju",
+    "sv": "Ribnica na Pohorju kommun"
+   },
+   "koord": "Point(15.273333333 46.537222222)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Ribnica_na_Pohorju.json"
+  },
+  {
+   "adm1": "SVN-234",
+   "iso": "SI-178",
+   "namnNE": "Selnica ob Dravi",
+   "typ": "Commune|Municipality",
+   "qid": "Q919934",
+   "namn": {
+    "de": "Selnica ob Dravi",
+    "fr": "Selnica ob Dravi",
+    "en": "Municipality of Selnica ob Dravi",
+    "es": "Selnica ob Dravi",
+    "sv": "Selnica ob Dravi kommun"
+   },
+   "koord": "Point(15.5 46.55)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Selnica_ob_Dravi.json"
+  },
+  {
+   "adm1": "SVN-248",
+   "iso": "SI-179",
+   "namnNE": "Sodražica",
+   "typ": "Commune|Municipality",
+   "qid": "Q1008079",
+   "namn": {
+    "de": "Gemeinde Sodražica",
+    "en": "Municipality of Sodražica",
+    "es": "Municipalidad del Sodražica",
+    "fr": "Sodražica",
+    "sv": "Sodrazica kommun"
+   },
+   "koord": "Point(14.62213 45.75644)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Sodražica.json"
+  },
+  {
+   "adm1": "SVN-251",
+   "iso": "SI-180",
+   "namnNE": "Solcava",
+   "typ": "Commune|Municipality",
+   "qid": "Q1313614",
+   "namn": {
+    "de": "Solčava",
+    "en": "Solčava Municipality",
+    "fr": "Solčava"
+   },
+   "koord": "Point(14.69361111 46.41944444)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Solčava.json"
+  },
+  {
+   "adm1": "SVN-200",
+   "iso": "SI-181",
+   "namnNE": "Sveta Ana",
+   "typ": "Commune|Municipality",
+   "qid": "Q990063",
+   "namn": {
+    "es": "Sveta Ana",
+    "de": "Sveta Ana",
+    "sv": "Sveta Ana",
+    "en": "Sveta Ana Municipality",
+    "fr": "Sveta Ana"
+   },
+   "koord": "Point(15.84416667 46.64916667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Sveta_Ana.json"
+  },
+  {
+   "adm1": "SVN-268",
+   "iso": "SI-182",
+   "namnNE": "Sveti Andraž v Slovenskih Goricah",
+   "typ": "Commune|Municipality",
+   "qid": "Q925149",
+   "namn": {
+    "de": "Sveti Andraž v Slovenskih goricah",
+    "en": "Municipality of Sveti Andraž v Slovenskih Goricah",
+    "es": "Sveti Andraž v Slovenskih Goricah",
+    "fr": "Sveti Andraž v Slovenskih goricah",
+    "sv": "Sveti Andraž v Slovenskih Goricah"
+   },
+   "koord": "Point(15.966666666 46.516666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Sveti_Andraž_v_Slovenskih_Goricah.json"
+  },
+  {
+   "adm1": "SVN-261",
+   "iso": "SI-183",
+   "namnNE": "Šempeter-Vrtojba",
+   "typ": "Commune|Municipality",
+   "qid": "Q391428",
+   "namn": {
+    "de": "Šempeter-Vrtojba",
+    "en": "Municipality of Šempeter–Vrtojba",
+    "es": "Šempeter-Vrtojba",
+    "fr": "Šempeter-Vrtojba",
+    "sv": "Senoeter Vrtojba kommun"
+   },
+   "koord": "Point(13.65 45.916666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Šempeter-Vrtojba.json"
+  },
+  {
+   "adm1": "SVN-240",
+   "iso": "SI-184",
+   "namnNE": "Tabor",
+   "typ": "Commune|Municipality",
+   "qid": "Q999530",
+   "namn": {
+    "es": "Tabor",
+    "fr": "Tabor",
+    "de": "Gemeinde Tabor",
+    "en": "Municipality of Tabor",
+    "sv": "Tabor kommun"
+   },
+   "koord": "Point(15.01833333 46.23611111)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Tabor.json"
+  },
+  {
+   "adm1": "SVN-230",
+   "iso": "SI-185",
+   "namnNE": "Trnovska vas",
+   "typ": "Commune|Municipality",
+   "qid": "Q999559",
+   "namn": {
+    "de": "Trnovska vas",
+    "fr": "Trnovska vas",
+    "en": "Municipality of Trnovska Vas",
+    "es": "Trnovska vas",
+    "sv": "Trnovska Vas kommun"
+   },
+   "koord": "Point(15.9 46.51666667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Trnovska_Vas.json"
+  },
+  {
+   "adm1": "SVN-236",
+   "iso": "SI-186",
+   "namnNE": "Trzin",
+   "typ": "Commune|Municipality",
+   "qid": "Q773160",
+   "namn": {
+    "de": "Trzin",
+    "fr": "Trzin",
+    "en": "Municipality of Trzin"
+   },
+   "koord": "Point(14.55 46.125)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Trzin.json"
+  },
+  {
+   "adm1": "SVN-270",
+   "iso": "SI-187",
+   "namnNE": "Velika Polana",
+   "typ": "Commune|Municipality",
+   "qid": "Q995101",
+   "namn": {
+    "de": "Velika Polana",
+    "fr": "Velika Polana",
+    "en": "Municipality of Velika Polana",
+    "es": "Municipalidad de Vekila Polana",
+    "sv": "Velika Polana"
+   },
+   "koord": "Point(16.35 46.566666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Velika_Polana.json"
+  },
+  {
+   "adm1": "SVN-267",
+   "iso": "SI-188",
+   "namnNE": "Veržej",
+   "typ": "Commune|Municipality",
+   "qid": "Q1008086",
+   "namn": {
+    "de": "Veržej",
+    "en": "Municipality of Veržej",
+    "es": "Veržej",
+    "fr": "Veržej",
+    "sv": "Verzej kommun"
+   },
+   "koord": "Point(16.162325 46.581755555)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Veržej.json"
+  },
+  {
+   "adm1": "SVN-241",
+   "iso": "SI-189",
+   "namnNE": "Vransko",
+   "typ": "Commune|Municipality",
+   "qid": "Q13378299",
+   "namn": {
+    "de": "Gemeinde Vransko",
+    "en": "Municipality of Vransko"
+   },
+   "koord": "Point(14.95 46.25)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Vransko.json"
+  },
+  {
+   "adm1": "SVN-224",
+   "iso": "SI-190",
+   "namnNE": "Žalec",
+   "typ": "Statistical Region",
+   "qid": "Q15931",
+   "namn": {
+    "fr": "Žalec",
+    "de": "Gemeinde Žalec",
+    "en": "Municipality of Žalec",
+    "es": "Žalec",
+    "sv": "Zalec kommun"
+   },
+   "koord": "Point(15.163888888 46.250833333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Žalec.json"
+  },
+  {
+   "adm1": "SVN-231",
+   "iso": "SI-191",
+   "namnNE": "Žetale",
+   "typ": "Commune|Municipality",
+   "qid": "Q393910",
+   "namn": {
+    "de": "Žetale",
+    "fr": "Žetale",
+    "en": "Municipality of Žetale",
+    "es": "Minicipalidad del Žetale",
+    "sv": "Žetale"
+   },
+   "koord": "Point(15.8 46.283333333)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Žetale.json"
+  },
+  {
+   "adm1": "SVN-259",
+   "iso": "SI-192",
+   "namnNE": "Žirovnica",
+   "typ": "Commune|Municipality",
+   "qid": "Q394103",
+   "namn": {
+    "fr": "Žirovnica",
+    "de": "Žirovnica",
+    "en": "Municipality of Žirovnica",
+    "es": "Žirovnica",
+    "sv": "Zirovnica kommun"
+   },
+   "koord": "Point(14.133333333 46.4)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Žirovnica.json"
+  },
+  {
+   "adm1": "SVN-238",
+   "iso": "SI-193",
+   "namnNE": "Žužemberk",
+   "typ": "Commune|Municipality",
+   "qid": "Q13377798",
+   "namn": {
+    "de": "Gemeinde Žužemberk",
+    "en": "Municipality of Žužemberk",
+    "fr": "Žužemberk"
+   },
+   "koord": "Point(14.933333333 45.816666666)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Žužemberk.json"
+  },
+  {
+   "adm1": "SVN-5885",
+   "iso": "SI-194",
+   "namnNE": "Šmartno in Litiji",
+   "typ": "Commune|Municipality",
+   "qid": "Q13378453",
+   "namn": {
+    "de": "Šmartno pri Litiji",
+    "en": "Municipality of Šmartno pri Litiji"
+   },
+   "koord": "Point(14.85 46.05)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Šmartno_pri_Litiji.json"
+  },
+  {
+   "adm1": "SVN-5884",
+   "iso": "SI-195",
+   "namnNE": "Apace",
+   "typ": "Commune|Municipality",
+   "qid": "Q3278915",
+   "namn": {
+    "de": "Gemeinde Apače",
+    "en": "Municipality of Apače",
+    "es": "Municipio de Apače"
+   },
+   "koord": "Point(15.90861111 46.69916667)",
+   "metod": "iso",
+   "underlag": "wikipedia__Municipality_of_Apače.json"
+  },
+  {
+   "adm1": "SVN-958",
+   "iso": "SI-054",
+   "namnNE": "Krško",
+   "typ": "Statistical Region",
+   "qid": "Q12062190",
+   "namn": {
+    "de": "Kostanjevica na Krki",
+    "en": "Municipality of Kostanjevica na Krki"
+   },
+   "koord": "Point(15.41666667 45.85)",
+   "metod": "punkt-osaker",
+   "underlag": "wikipedia__Municipality_of_Kostanjevica_na_Krki.json"
+  }
+ ],
+ "barWikidata": [
+  {
+   "qid": "Q1276793",
+   "iso": "SI-010",
+   "namn": "Municipality of Tišina"
+  },
+  {
+   "qid": "Q778147",
+   "iso": "SI-088",
+   "namn": "Municipality of Osilnica"
+  },
+  {
+   "qid": "Q13370246",
+   "iso": "SI-196",
+   "namn": "Municipality of Cirkulane"
+  },
+  {
+   "qid": "Q1808143",
+   "iso": "SI-198",
+   "namn": "Municipality of Makole"
+  },
+  {
+   "qid": "Q1027078",
+   "iso": "SI-199",
+   "namn": "Mokronog-Trebelno Municipality"
+  },
+  {
+   "qid": "Q594852",
+   "iso": "SI-200",
+   "namn": "Municipality of Poljčane"
+  },
+  {
+   "qid": "Q612216",
+   "iso": "SI-201",
+   "namn": "Municipality of Renče–Vogrsko"
+  },
+  {
+   "qid": "Q3441796",
+   "iso": "SI-202",
+   "namn": "Municipality of Središče ob Dravi"
+  },
+  {
+   "qid": "Q1784972",
+   "iso": "SI-203",
+   "namn": "Municipality of Straža"
+  },
+  {
+   "qid": "Q1016820",
+   "iso": "SI-204",
+   "namn": "Municipality of Sveta Trojica v Slovenskih Goricah"
+  },
+  {
+   "qid": "Q1016831",
+   "iso": "SI-205",
+   "namn": "Municipality of Sveti Tomaž"
+  },
+  {
+   "qid": "Q3509893",
+   "iso": "SI-206",
+   "namn": "Municipality of Šmarješke Toplice"
+  },
+  {
+   "qid": "Q1027062",
+   "iso": "SI-207",
+   "namn": "Municipality of Gorje"
+  },
+  {
+   "qid": "Q1027089",
+   "iso": "SI-208",
+   "namn": "Municipality of Log–Dragomer"
+  },
+  {
+   "qid": "Q13378058",
+   "iso": "SI-209",
+   "namn": "Municipality of Rečica ob Savinji"
+  },
+  {
+   "qid": "Q1008144",
+   "iso": "SI-210",
+   "namn": "Municipality of Sveti Jurij v Slovenskih Goricah"
+  },
+  {
+   "qid": "Q3487128",
+   "iso": "SI-211",
+   "namn": "Municipality of Šentrupert"
+  },
+  {
+   "qid": "Q1515842",
+   "iso": "SI-212",
+   "namn": "Mirna Municipality"
+  },
+  {
+   "qid": "Q12042075",
+   "iso": "SI-213",
+   "namn": "Ankaran Municipality"
+  }
+ ],
+ "barNaturalEarth": []
+}
