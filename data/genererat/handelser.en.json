@@ -2159,6 +2159,7 @@
 "bangui-grundas":{"place":{"en":"Bangui, Central African Republic"},"title":{"en":"Bangui is founded on the Ubangi"}},
 "staden-libreville":{"place":{"en":"Libreville, Gabon"},"title":{"en":"Libreville on the Gulf of Guinea"}},
 "staden-malabo":{"place":{"en":"Malabo, Equatorial Guinea"},"title":{"en":"The city now called Malabo"}},
+"staden-djibouti":{"place":{"en":"Djibouti, Djibouti"},"title":{"en":"Djibouti is founded on the Gulf of Tadjoura"}},
 "white-australia-politiken":{"place":{"en":"All of Australia (immigration law)"},"title":{"en":"The White Australia policy: law in 1901, dismantled by 1973"},"note":{"title":{"en":"The sources differ"}}},
 "kvinnor-far-rostratt-1902":{"place":{"en":"All of Australia (federal law)"},"title":{"en":"Australian women win the vote, but Aboriginal people are excluded"}},
 "kiruna-grundas-1900":{"place":{"en":"Kiruna, Sweden"},"title":{"en":"Kiruna is founded"},"note":{"title":{"en":"About the date"}}},
@@ -2487,6 +2488,7 @@
 "staden-juba":{"place":{"en":"Juba, South Sudan"},"title":{"en":"Juba on the Nile"}},
 "sjukhuset-i-lambarene":{"place":{"en":"Lambaréné, Gabon"},"title":{"en":"A hospital in Lambaréné"}},
 "gitega-grundas":{"place":{"en":"Gitega, Burundi"},"title":{"en":"Gitega is founded"}},
+"day-nationalpark":{"place":{"en":"Forêt du Day, Djibouti"},"title":{"en":"Day Forest becomes a national park"}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -3073,5 +3075,6 @@
 "afrikanska-masterskapet-final-2012":{"place":{"en":"Libreville, Gabon"},"title":{"en":"Zambia wins the final in Libreville"}},
 "monte-alen-nationalpark":{"place":{"en":"Monte Alén, Equatorial Guinea"},"title":{"en":"Monte Alén becomes a national park"}},
 "ekvatorialguineas-nationella-universitet":{"place":{"en":"Malabo, Equatorial Guinea"},"title":{"en":"Equatorial Guinea’s national university is founded"}},
-"ruvubu-nationalpark":{"place":{"en":"Ruvubu, Burundi"},"title":{"en":"Ruvubu becomes a national park"}}
+"ruvubu-nationalpark":{"place":{"en":"Ruvubu, Burundi"},"title":{"en":"Ruvubu becomes a national park"}},
+"universitetet-i-djibouti":{"place":{"en":"Djibouti, Djibouti"},"title":{"en":"The University of Djibouti is founded"}}
 }}
