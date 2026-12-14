@@ -25,7 +25,7 @@
 //               alla poster har hämtat sitt
 //   exists(id)  valfritt: synkron kontroll för gamla länkar. Utan den avgör load()
 //   follows(f)  valfritt: { war } eller { route }, det som ska stå i state.focusWar eller state.focusRoute
-//   prepare(f)  valfritt: körs när läget Fokus har börjat, före store.setFocus (temats vy i Lager)
+//   prepare(f, { fromAddress })  valfritt: körs när läget Fokus har börjat, före store.setFocus (temats vy i Lager, och lagren temat slår på, #3646)
 //   start(f)    valfritt: vad kortet säger när man börjar följa (krigets inledning, faktarutan, urvalets kort).
 //               Körs sist, efter omritningen. Andra argumentet är { fromAddress }: fokuset började ur en adress (länk, Bakåt, Framåt)
 //   facts       valfritt: { has(f), show(f) }, knappen Fakta i fokusraden

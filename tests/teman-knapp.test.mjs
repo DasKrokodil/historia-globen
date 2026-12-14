@@ -103,7 +103,7 @@ test('ett klick träffar temats linje före en dämpad som ligger lika nära, me
 
 test('texterna för knappen Teman och temakortet finns på alla fem språk med samma platshållare', () => {
   const KEYS = ['top.themes', 'theme.scope.events', 'theme.scope.lines', 'theme.scope.start', 'theme.lines.all', 'theme.lines.theme',
-    'theme.lines.onlyTheme', 'theme.lines.everything', 'theme.lines.off'];
+    'theme.lines.onlyTheme', 'theme.lines.everything', 'theme.lines.off', 'theme.layersOn'];
   const holders = v => [...new Set((Array.isArray(v) ? v.join(' ') : v).match(/\{\w+\}/g) ?? [])].sort().join();
   for (const key of KEYS) for (const l of LANGS) {
     assert.ok(dicts[l][key], `${l}: ${key} saknas`);

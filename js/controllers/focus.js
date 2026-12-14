@@ -126,7 +126,7 @@ export function createFocus(app) {
     // Temat börjar vid sin första händelse när det väljs i en meny (#3467), inte ur en adress, ett intervall eller en period
     const atFirst = !!(announce && post.startsAtFirst && !fromAddress && !closedRange && !within);
     const first = atFirst ? f.themeEvents?.find(hasPoint) : null;
-    post.prepare?.(f);
+    post.prepare?.(f, { fromAddress });
     const { war = null, route = null } = post.follows?.(f) ?? {};
     app.store.setFocus(f, { war, route });
     app.playback.clearRouteStops();

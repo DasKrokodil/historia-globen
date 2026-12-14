@@ -33,9 +33,9 @@ function fakeApp() {
     data: { events, byId, empireGroups, religionsDoc: null },
     registry: { get: () => ({ add: note('areas.add') }) },
     panel: { showStory: note('showStory'), showSelection: note('showSelection') },
-    layers: { applyView: note('applyView') },
+    layers: { applyView: note('applyView'), set: note('set'), onChange: note('onChange') },
     store: { setSelected: note('setSelected'), subscribe: note('subscribe') },
-    state: { layers: { routes: true } },
+    state: { layers: { routes: true, events: true } },
     timeline: { format: y => String(y) },
     surfaces: { closeAll: note('closeAll'), closeGroup: note('closeGroup'), opened: note('opened') },
     narrow: { matches: false },
@@ -226,6 +226,34 @@ test('tema: kortet visar urvalets händelser och stänger menyerna', () => {
   theme.prepare({ theme: { view: 'standard' } });
   theme.prepare({ theme: {} });
   assert.deepEqual(app.calls, [['applyView', 'standard']]);
+});
+
+test('tema: slår på Händelser, och Resor om temat har linjer, och säger det i kortet (#3646)', () => {
+  const doc = json('data/teman.json').themes[0];
+  const evs = doc.events.map(id => byId[id]).filter(Boolean);
+  const run = (layersState, routes, opts) => {
+    const app = fakeApp();
+    app.state.layers = { ...layersState };
+    const theme = createFocusTypes(FOCUS_ENTRIES.map(entry => entry(app))).get('theme');
+    const f = { type: 'theme', id: doc.id, theme: { ...doc, view: undefined }, themeEvents: evs, from: evs[0].start, routeIds: new Set(routes), linesOnly: false };
+    theme.prepare(f, opts);
+    theme.start(f);
+    return { app, f, card: app.calls.find(c => c[0] === 'showSelection')[1] };
+  };
+  // Allt är av och temat har linjer: båda lagren slås på och kortet säger det
+  const off = run({ events: false, routes: false }, ['a']);
+  assert.deepEqual(off.app.calls.filter(c => c[0] === 'set'), [['set', 'events', true], ['set', 'routes', true]]);
+  assert.deepEqual(off.f.layersOn, [ui('layer.events'), ui('layer.routes')]);
+  assert.ok(off.card.scope.text.endsWith(ui('theme.layersOn', { layers: `${ui('layer.events')}, ${ui('layer.routes')}` })));
+  // Utan linjer rörs inte Resor; redan påslagna lager rörs inte och kortet tiger
+  const noLines = run({ events: false, routes: false }, []);
+  assert.deepEqual(noLines.app.calls.filter(c => c[0] === 'set'), [['set', 'events', true]]);
+  const already = run({ events: true, routes: true }, ['a']);
+  assert.deepEqual(already.app.calls.filter(c => c[0] === 'set'), []);
+  assert.doesNotMatch(already.card.scope.text, /slogs på|switched on/);
+  // Ur en adress gäller lagren adressen bär
+  const fromAddress = run({ events: false, routes: false }, ['a'], { fromAddress: true });
+  assert.deepEqual(fromAddress.app.calls.filter(c => c[0] === 'set'), []);
 });
 
 test('tema: temakortet säger vad som ingår och växeln för linjerna följer lagret (#3465)', () => {
