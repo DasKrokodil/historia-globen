@@ -9168,7 +9168,7 @@ async function run(browser, vp) {
       // och kravet är detsamma: handen (klassen on-place, som ger cursor: pointer) ska uppstå över platsen man följer. Där musen når sidan
       // används den som förut; bara när inga mushändelser kommit fram byter provet väg, och det står i resultatet.
       let via = 'mus';
-      const levererat = await pg.evaluate(() => window.__handDiag.dokument.pointermove + window.__handDiag.dokument.mousemove);
+      const levererat = await pg.evaluate(() => window.__handDiag.dokument.pointermove); // kartans hovring lyssnar på pointermove; Firefox med isMobile ger mousemove men ingen pekarhändelse (körning 49309890529, #1978)
       if (!pts.length && levererat === 0) {
         via = 'skickade pekarrörelser';
         for (const [x, y] of grid) {
