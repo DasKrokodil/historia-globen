@@ -278,6 +278,8 @@
   "focus.facts": "Datos",
   "focus.prevEvent": "Acontecimiento anterior",
   "focus.nextEvent": "Acontecimiento siguiente",
+  "focus.scrub": "Avanzar el tiempo",
+  "focus.eventCount": "Acontecimiento {n} de {total}",
   "focus.prevShort": "‹ Anterior",
   "focus.nextShort": "Siguiente ›",
   "focus.exit": "Volver a todo el tiempo",
@@ -431,6 +433,11 @@
   "theme.lines.everything": "Todas las líneas se muestran con toda su intensidad.",
   "theme.lines.off": "La capa {layer} está desactivada, así que no se ve ninguna línea. «Mostrar las líneas del tema» la activa.",
   "theme.layersOn": "Se activaron las capas {layers} para que se vea el tema.",
+  "theme.contents": "Contenido ({count})",
+  "theme.layers.title": "Capas del mapa",
+  "theme.current": "Actual",
+  "theme.aboutButton": "Sobre el tema",
+  "justnu.openTheme": "Abrir la ficha del tema {name}",
   "focus.tab.places": "Países y provincias históricas",
   "focus.note.places": "Siga un lugar: los acontecimientos del globo situados dentro de la frontera actual del lugar, en orden cronológico. Es una selección de lugares, no todos. El lugar muestra todos sus acontecimientos sin importar las categorías que haya elegido; sus categorías vuelven a aplicarse cuando termine.",
   "place.label": "Lugar",
@@ -1441,5 +1448,7 @@
   "quote.strip.hideOriginal": "Ocultar original",
   "quote.strip.less": "Ver menos",
   "quote.strip.more": "Ver completo",
+  "quote.strip.close": "Ocultar la cita del día (sigue en Más)",
+  "quote.restoreStrip": "Volver a mostrar la cita bajo el año",
   "quote.strip.originalLang": "Ver original ({lang})"
 }

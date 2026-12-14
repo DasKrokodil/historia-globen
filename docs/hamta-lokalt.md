@@ -256,6 +256,18 @@ python3 tools/terrang.py --kvar 99 --typ country --push terrang-1
 - Marginalen runt varje land är 0,5 (som i piloten); skivor gjorda med 0,3 gav synliga kanter i datorfönstret och används inte (beslutet 2026-12-11). Körningen tar bara någon minut, så en omgång om fem länder kan lika gärna göras i molnet: `python3 tools/terrang.py --kvar 5 --typ country`.
 - Skriptet varnar för skivor vars rutor är identiska. Delvis överlapp är tillåtet sedan beslutet 2026-12-11 (#3018); `scripts/validate-site.py` underkänner bara identiska rutor.
 
+### Små terrängskivor (#3668)
+
+`--min-grader 0` tar med även ramar under fem grader. Standardgränserna är fortfarande 5–45 grader. Med `--visa-kvar --min-grader 0` ser du kön utan att hämta bilder. För små ramar ger `--hojd` finare relief ur GEBCO. Verktyget hämtar bara höjderna för varje ram och använder Natural Earth för att avgränsa land. Det väntar tio sekunder mellan platserna i den här kön.
+
+För att göra de fem minsta återstående skivorna hemma och skicka dem till en egen inkommande gren kan du köra följande från projektets rot.
+
+```bash
+python3 tools/terrang.py --kvar 5 --min-grader 0 --hojd --push terrang-sma
+```
+
+Ändra antalet efter hur många små platser som återstår. En ram under fem grader får en enda WebP med högst 800 pixlar på längsta sidan och kvalitet 70. Ramar över datumlinjen och små ramar utan synlig relief hoppas över. Vid avbrott ligger färdiga bilder och `terrang.json` kvar i `inkommande/terrang-sma/`.
+
 ## Odlad mark ur HYDE (#8)
 
 `tools/hyde_odling.py` (#3451) hämtar bara de filer som behövs ur DANS-zippen (Range-anrop, cirka 47,5 MB för alla åtta steg, bara odlad mark), räknar ut grova rutnät (0,5°, fyra klasser) och skriver dem till `data/hyde/`. Bara Pythons standardbibliotek. Det går i molnet (hämtning cirka en minut, beräkning cirka tio sekunder), men skriptet fungerar lika bra hemifrån om DANS stoppar molnets adress:
@@ -282,15 +294,23 @@ Förstudiens verktyg `tools/hyde_forstudie.py` (numpy och Pillow, bete och stege
 
 Skriptet gör inget annat än att hämta och spara filer i `inkommande/` (och, med `--push`, committa den mappen på en egen gren). Det skickar ingen information om dig: användaragenten har bara projektets publika adress.
 
-## Skogsdata, ESA WorldCover (#3022)
+## Skog i platsens karta (#3022, #3658)
 
-Källkontrollen: [granskningar/2026-12-11-skogsdata-kallkontroll.md](granskningar/2026-12-11-skogsdata-kallkontroll.md). Rutorna för Öland (två Cloud Optimized GeoTIFF, cirka 24 och 56 MB, CC BY 4.0) hämtas med det vanliga `--urls`-läget; adresserna står i `docs/utkast/issue-3022/esa-worldcover-oland.txt`:
+Kör från projektets rot med samma Python, Pillow och NumPy som för terrängen. Ett kommando gör upp till fem nya skogsskivor, från minsta ramen räknat.
 
 ```bash
-python3 tools/hamta_lokalt.py --namn skog-1 --urls docs/utkast/issue-3022/esa-worldcover-oland.txt --original --max-mb 120 --push
+python3 tools/skog_skiva.py --kvar 5
 ```
 
-Filerna har sju bildnivåer; Pillow läser dem med `Image.seek(n)`, och nivå 3 (4 500 × 4 500 bildpunkter per ruta) räcker för platsens karta. Klasserna är WorldCover-koderna (till exempel 10 = träd). Polen (15 rutor, cirka 1,1 GB) hämtas inte här: GitHub tar inte filer över 100 MB, så den omgången ska avgöras efter att Öland setts. Skriv sedan till Claude Code: "Grenen `inkommande/skog-1` finns". Märkningen ska säga att skogen är dagens, inte skogen vid händelsens tid.
+Byt `--kvar 5` mot `--alla` för alla återstående skivor eller mot `--plats skane blekinge` för namngivna platser. Kommandot läser de delar av [ESA WorldCover 2021](granskningar/2026-12-11-skogsdata-kallkontroll.md) som behövs. Det sparar en WebP per plats under `images/karta/`, högst 800 pixlar på längsta sidan och kvalitet 70 enligt #3659. Märket på kartan anger att skogen gäller 2021.
+
+Efter varje färdig bild uppdateras skogsraden i `data/bildlager.json` och listan i `tests/grund-skivor.test.mjs` i terrängens ordning. Vid ett avbrott finns de färdiga skivorna kvar. Vid nästa körning hoppar verktyget över dem. Det skriver ut varför en skiva saknas om det inte finns träd i ramen eller om hela ramen ligger utanför täckningen. För en delvis täckt ram syns en anmärkning på kartan.
+
+För att bara mäta filstorlekar, välj en separat tom mapp. Då lämnas både registret och provlistan orörda.
+
+```bash
+python3 tools/skog_skiva.py --plats sverige polen kenya --ut /tmp/skog-matning
+```
 
 ## Marktäcke och skog för hela världen (#3022)
 
