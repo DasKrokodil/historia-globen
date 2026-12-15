@@ -75,6 +75,7 @@ def main():
     # --- filtyp efter innehållet, inte efter vad servern säger
     check([hl.filtyp(x) for x in (JPEG, PNG, SVG, HTML, b'', b'GIF89a..', b'%PDF-1.4')] == ['jpg', 'png', 'svg', None, None, 'gif', 'pdf'], 'filtyp')
     check(hl.filtyp(b'\xef\xbb\xbf<svg xmlns="x"></svg>') == 'svg', 'SVG med BOM')
+    check(hl.filtyp(b'PK\x03\x04' + b'0' * 50) == 'zip' and hl.filtyp(b'PK') is None, 'zip (#3735), men inte en avskuren rad')
 
     with tempfile.TemporaryDirectory() as tmp:
         mapp = Path(tmp) / 'inkommande' / 'prov'
