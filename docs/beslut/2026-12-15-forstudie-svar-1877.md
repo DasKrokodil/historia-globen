@@ -23,8 +23,15 @@ Underlag: förstudien i #1877 (experterna `forhistoriker`, `ux-tillganglighet` o
 12. **Alternativ D byggs:** artlistan, artkorten och artjämförelsen ligger som temat **Människoarter under knappen Teman**, med artkortet från alternativ A och jämförelsetabellen från alternativ B inne i temakortet (ingen egen panel). Lagret Människans spridning ligger kvar i Lager. Artdata läggs i en egen fil `data/arter.json`.
 13. **Kropps-kontur (punkt 11) med villkoren:** en kontur per art som har mått, bredvid en nutida referenskontur; en gemensam kroppsform, märkt som schematisk tolkning; ingen kontur för arter utan mått; artspecifika kroppsformer prövas först senare, med skelettstöd.
 
+## Beslut (längd, vikt och referens, avgjort 2026-12-15)
+14. **Mått visas som spann** med antal individer och märkt "uppskattat", inte som genomsnitt; "ingen uppgift i vår data" där tal saknas.
+15. **Nya källposter får läggas till** i `data/sources.json` (Will m.fl. 2017 med flera), efter att `forhistoriker` och `historiker` jämfört värdena med källan.
+16. **Referensen är nutida vuxna** (världsmedel 159 cm kvinnor, 171 cm män), med väljare för kvinnor, män och tidiga *Homo sapiens*.
+17. ***Homo sapiens* får färgen `#eb6473`.**
+18. **Längd och vikt visas bara för** *Homo sapiens*, neandertalare, *Homo erectus* (hela arten), *H. floresiensis* (LB1) och *H. naledi*, aldrig för denisovaner, *H. luzonensis*, Gua Dagang eller Ngandong.
+
 ## Inte avgjort ännu
-Frågorna 2–6 i kommentaren om längd och vikt är inte uttryckligen besvarade: spann med antal och "uppskattat" i stället för genomsnitt, nya källposter (Will m.fl. 2017 med flera), referensen nutida vuxen 159/171 cm, Homo sapiens-färgen `#eb6473` och vilka arter som får mått. Issuet för längd och vikt ligger därför kvar som `beslut-krävs` tills han svarat. Frågan om stapeldiagrammet och streckgubben är ersatt av punkt 13.
+Inget i förstudiens frågor återstår. Siffrorna kommer från `forhistoriker` och ska jämföras med källan i batchgranskningen före release.
 
 ## Berör
 Issue #1877, `docs/bildpromptar.md`, `tools/bildpromptar.py` (`HUMAN_SPECIES_RULE`), `docs/bilder-ai-illustrationer.md`, `docs/referens/bilder.md`, `.claude/agents/forhistoriker.md`: de säger fortfarande "inga ansiktsrekonstruktioner" och uppdateras i den första bygg-PR:en, inte här.
