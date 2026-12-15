@@ -1,0 +1,1246 @@
+{
+  "head" : {
+    "vars" : [ "post", "q", "egenskap", "varde", "rang", "precision" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6240"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ch%27oe_Mus%C5%8Fn"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q497083"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Choe Museon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ch%27oe_Mus%C5%8Fn"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q497083"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Choe Museon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ch%27oe_Mus%C5%8Fn"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q497083"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Choe Museon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ch%27oe_Mus%C5%8Fn"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q497083"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Choi Mu-seon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672056"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kōtoku-in"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672056"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kōtoku-in"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672056"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "temple Kōtoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672056"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Kōtoku-in"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672056"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kōtoku-in Temple"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jamshid_al-Kashi"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115466"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jamshid_al-Kashi"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nagarakretagama"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49335"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nagarakretagama"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nagarakretagama"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49335"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Nagarakretagama"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nagarakretagama"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49335"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nagarakretagama"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nagarakretagama"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49335"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nagarakretagama"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nagarakretagama"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49335"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nagarakertagama"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nagarakretagama"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49335"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Nagarakretagama"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jamshid_al-Kashi"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115466"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Dschamschid Masʿud al-Kaschi"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jamshid_al-Kashi"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115466"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jamshīd al-Kāshī"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jamshid_al-Kashi"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115466"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ghiyath al-Din Jamshid Mas'ud al-Kashi"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jamshid_al-Kashi"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115466"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Al-Kachi"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6240"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Hafis"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6240"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hafez"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6240"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Hafez"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6240"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Hafez"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6240"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Hafez de Shiraz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ch%27oe_Mus%C5%8Fn"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q497083"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ch%27oe_Mus%C5%8Fn"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672056"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bahmani_Kingdom"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q374521"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Bahmani-Sultanat"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bahmani_Kingdom"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q374521"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bahmani Sultanate"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bahmani_Kingdom"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q374521"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sultanato Bahmani"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bahmani_Kingdom"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q374521"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Sultanat bahmanide"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bahmani_Kingdom"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q374521"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Bahmanisultanatet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Sulu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q422065"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sultanat von Sulu"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Sulu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q422065"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sultanate of Sulu"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Sulu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q422065"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sultanato de Joló"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Sulu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q422065"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Sultanat de Soulou"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bahmani_Kingdom"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q374521"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bahmani_Kingdom"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Sulu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q422065"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Sulu"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672056"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1252-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Sulu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q422065"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1405-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Sulu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q422065"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1915-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P576"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jamshid_al-Kashi"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115466"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1429-07-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P570"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jamshid_al-Kashi"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115466"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1380-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nagarakretagama"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49335"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1365-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6240"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1325-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6240"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1389-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P570"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6240"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#DeprecatedRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1326-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ch%27oe_Mus%C5%8Fn"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q497083"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1395-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P570"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ch%27oe_Mus%C5%8Fn"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q497083"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1325-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bahmani_Kingdom"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q374521"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1527-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P576"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bahmani_Kingdom"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q374521"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1347-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672056"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(139.535722222 35.316861111)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/K%C5%8Dtoku-in"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672056"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/230128%20Kamakura%20Daibutsu%20Japan01s3.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Sulu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q422065"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.001944444 6.051944444)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jamshid_al-Kashi"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115466"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jamshid%20bin%20Mas%27ud%20bin%20Mahmud%20al-Tabib%20al-Kashi%2C%20known%20as%20Ghiyath%20%28d.%201429%29%3B%20Miftah%20al-Hisab%20signed%20ibn%20Muhammad%20Mu%27min%20Taj%20al-Din%20al-Shirazi%2C%20Iran%2C%20dated%2031%20May%201656.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nagarakretagama"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49335"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(106.821493125 -6.172582854)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nagarakretagama"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49335"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nagarakertagama.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6240"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Hafiz%20at%20a%20party%20%28detail%29.%20Divan%20of%20Hafez%2C%201570%2C%20Shiraz%20%28BNF%20Suppl.%20persan%201477%29.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hafez"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6240"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Hafez%20statute%20at%20Tehran%27s%20Hafez%20street.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ch%27oe_Mus%C5%8Fn"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q497083"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Portraits%20of%20kings%20at%20Tongiljeon.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    } ]
+  }
+}

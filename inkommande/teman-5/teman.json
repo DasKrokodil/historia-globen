@@ -1,0 +1,535 @@
+{
+ "schema": "historia-globen/teman-inkommande@1",
+ "datum": "2026-12-15",
+ "sparqlFiler": [
+  "wikidata-teman-1.json",
+  "wikidata-teman-2.json"
+ ],
+ "teman": [
+  {
+   "issue": 2880,
+   "fil": "docs/utkast/issue-2880/urval-asien.md",
+   "poster": [
+    {
+     "post": "Q7331",
+     "qid": "Q7331",
+     "enwiki": "Ibn Battuta",
+     "wikipediaFil": "wikipedia__Ibn_Battuta.json",
+     "bilder": [
+      {
+       "commons": "File:Bust of Ibn Battuta at Ibn Battuta museum.jpg",
+       "fil": "Q7331__Bust_of_Ibn_Battuta_at_Ibn_Battuta_museum.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q15929010",
+     "qid": "Q15929010",
+     "enwiki": "David Vases",
+     "wikipediaFil": "wikipedia__David_Vases.json",
+     "bilder": [
+      {
+       "commons": "File:The David Vases.jpg",
+       "fil": "Q15929010__The_David_Vases.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q853477",
+     "qid": "Q853477",
+     "enwiki": "Lan Xang",
+     "wikipediaFil": "wikipedia__Lan_Xang.json",
+     "bilder": []
+    },
+    {
+     "post": "Q455442",
+     "qid": "Q455442",
+     "enwiki": "Firuz Shah Tughlaq",
+     "wikipediaFil": "wikipedia__Firuz_Shah_Tughlaq.json",
+     "bilder": [
+      {
+       "commons": "File:Firoz Shah Taghlak.jpg",
+       "fil": "Q455442__Firoz_Shah_Taghlak.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q46069",
+     "qid": "Q46069",
+     "enwiki": "Mausoleum of Khoja Ahmed Yasawi",
+     "wikipediaFil": "wikipedia__Mausoleum_of_Khoja_Ahmed_Yasawi.json",
+     "bilder": [
+      {
+       "commons": "File:Ханака Ахмеда Ясави 2010 003.jpg",
+       "fil": "Q46069__Ханака_Ахмеда_Ясави_2010_003.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q932446",
+     "qid": "Q932446",
+     "enwiki": "Ganden Monastery",
+     "wikipediaFil": "wikipedia__Ganden_Monastery.json",
+     "bilder": [
+      {
+       "commons": "File:Ganden monastery.jpg",
+       "fil": "Q932446__Ganden_monastery.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q31347",
+     "qid": "Q31347",
+     "enwiki": "Grand Canal (China)",
+     "wikipediaFil": "wikipedia__Grand_Canal_(China).json",
+     "bilder": []
+    },
+    {
+     "post": "Q1848807",
+     "qid": "Q1848807",
+     "enwiki": "Lam Sơn uprising",
+     "wikipediaFil": "wikipedia__Lam_Sơn_uprising.json",
+     "bilder": [
+      {
+       "commons": "File:Khoi nghia lam son 500 01 (1) (Copy).jpg",
+       "fil": "Q1848807__Khoi_nghia_lam_son_500_01_(1)_(Copy).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q3132850",
+     "qid": "Q3132850",
+     "enwiki": "Shin Sawbu",
+     "wikipediaFil": "wikipedia__Shin_Sawbu.json",
+     "bilder": [
+      {
+       "commons": "File:Queen Shin Sabu.jpg",
+       "fil": "Q3132850__Queen_Shin_Sabu.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2151490",
+     "qid": "Q2151490",
+     "enwiki": "Mahmud Gawan",
+     "wikipediaFil": "wikipedia__Mahmud_Gawan.json",
+     "bilder": [
+      {
+       "commons": "File:Complete view of Mahumad Gawan.JPG",
+       "fil": "Q2151490__Complete_view_of_Mahumad_Gawan.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5364445",
+     "qid": "Q5364445",
+     "enwiki": "Kalyani Inscriptions",
+     "wikipediaFil": "wikipedia__Kalyani_Inscriptions.json",
+     "bilder": [
+      {
+       "commons": "File:Dhamazeti Stone.JPG",
+       "fil": "Q5364445__Dhamazeti_Stone.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2478280",
+     "qid": "Q2478280",
+     "enwiki": "Kingdom of Hormuz",
+     "wikipediaFil": "wikipedia__Kingdom_of_Hormuz.json",
+     "bilder": []
+    },
+    {
+     "post": "Q1262004",
+     "qid": "Q1262004",
+     "enwiki": "Jami' al-tawarikh",
+     "wikipediaFil": "wikipedia__Jami_al-tawarikh.json",
+     "bilder": [
+      {
+       "commons": "File:Page from the \"Jāmi‘ al-Tavārīkh\" with heading in the hand of Baysunghur.jpg",
+       "fil": "Q1262004__Page_from_the_Jāmi_al-Tavārīkh_with_heading_in_the_hand_of_Baysunghur.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q15243274",
+     "qid": "Q15243274",
+     "enwiki": "Nong Shu",
+     "wikipediaFil": "wikipedia__Nong_Shu.json",
+     "bilder": []
+    },
+    {
+     "post": "Q381830",
+     "qid": "Q381830",
+     "enwiki": "Muhammad bin Tughluq",
+     "wikipediaFil": "wikipedia__Muhammad_bin_Tughluq.json",
+     "bilder": [
+      {
+       "commons": "File:Muhammad bin Tughlaq crop.jpg",
+       "fil": "Q381830__Muhammad_bin_Tughlaq_crop.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q374521",
+     "qid": "Q374521",
+     "enwiki": "Bahmani Kingdom",
+     "wikipediaFil": "wikipedia__Bahmani_Kingdom.json",
+     "bilder": []
+    },
+    {
+     "post": "Q49335",
+     "qid": "Q49335",
+     "enwiki": "Nagarakretagama",
+     "wikipediaFil": "wikipedia__Nagarakretagama.json",
+     "bilder": [
+      {
+       "commons": "File:Nagarakertagama.jpg",
+       "fil": "Q49335__Nagarakertagama.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q497083",
+     "qid": "Q497083",
+     "enwiki": "Ch'oe Musŏn",
+     "wikipediaFil": "wikipedia__Ch_oe_Musŏn.json",
+     "bilder": [
+      {
+       "commons": "File:Portraits of kings at Tongiljeon.jpg",
+       "fil": "Q497083__Portraits_of_kings_at_Tongiljeon.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q6240",
+     "qid": "Q6240",
+     "enwiki": "Hafez",
+     "wikipediaFil": "wikipedia__Hafez.json",
+     "bilder": [
+      {
+       "commons": "File:Hafiz at a party (detail). Divan of Hafez, 1570, Shiraz (BNF Suppl. persan 1477).jpg",
+       "fil": "Q6240__Hafiz_at_a_party_(detail)._Divan_of_Hafez,_1570,_Shiraz_(BNF_Suppl._persan_1477).jpg"
+      },
+      {
+       "commons": "File:Hafez statute at Tehran's Hafez street.jpg",
+       "fil": "Q6240__Hafez_statute_at_Tehran_s_Hafez_street.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q422065",
+     "qid": "Q422065",
+     "enwiki": "Sultanate of Sulu",
+     "wikipediaFil": "wikipedia__Sultanate_of_Sulu.json",
+     "bilder": []
+    },
+    {
+     "post": "Q115466",
+     "qid": "Q115466",
+     "enwiki": "Jamshid al-Kashi",
+     "wikipediaFil": "wikipedia__Jamshid_al-Kashi.json",
+     "bilder": [
+      {
+       "commons": "File:Jamshid bin Mas'ud bin Mahmud al-Tabib al-Kashi, known as Ghiyath (d. 1429); Miftah al-Hisab signed ibn Muhammad Mu'min Taj al-Din al-Shirazi, Iran, dated 31 May 1656.jpg",
+       "fil": "Q115466__Jamshid_bin_Mas_ud_bin_Mahmud_al-Tabib_al-Kashi,_known_as_Ghiyath_(d._1429)_Miftah_al-Hisab_signed_ibn_Muhammad_Mu_min_T.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q3307760",
+     "qid": "Q3307760",
+     "enwiki": "Sabuncuoğlu Şerafeddin",
+     "wikipediaFil": "wikipedia__Sabuncuoğlu_Şerafeddin.json",
+     "bilder": [
+      {
+       "commons": "File:R212F1.jpeg",
+       "fil": "Q3307760__R212F1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q672056",
+     "qid": "Q672056",
+     "enwiki": "Kōtoku-in",
+     "wikipediaFil": "wikipedia__Kōtoku-in.json",
+     "bilder": [
+      {
+       "commons": "File:230128 Kamakura Daibutsu Japan01s3.jpg",
+       "fil": "Q672056__230128_Kamakura_Daibutsu_Japan01s3.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Ibn Battuta",
+     "qid": "Q7331",
+     "enwiki": "Ibn Battuta",
+     "wikipediaFil": "wikipedia__Ibn_Battuta.json",
+     "bilder": [
+      {
+       "commons": "File:Bust of Ibn Battuta at Ibn Battuta museum.jpg",
+       "fil": "Q7331__Bust_of_Ibn_Battuta_at_Ibn_Battuta_museum.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Samudera Pasai Sultanate",
+     "qid": "Q3284315",
+     "enwiki": "Samudera Pasai Sultanate",
+     "wikipediaFil": "wikipedia__Samudera_Pasai_Sultanate.json",
+     "bilder": [
+      {
+       "commons": "File:Museum Islam Samudra Pasai 2.jpg",
+       "fil": "Q3284315__Museum_Islam_Samudra_Pasai_2.jpg"
+      }
+     ]
+    },
+    {
+     "post": "David Vases",
+     "qid": "Q15929010",
+     "enwiki": "David Vases",
+     "wikipediaFil": "wikipedia__David_Vases.json",
+     "bilder": [
+      {
+       "commons": "File:The David Vases.jpg",
+       "fil": "Q15929010__The_David_Vases.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Lan Xang",
+     "qid": "Q853477",
+     "enwiki": "Lan Xang",
+     "wikipediaFil": "wikipedia__Lan_Xang.json",
+     "bilder": []
+    },
+    {
+     "post": "Firuz Shah Tughlaq",
+     "qid": "Q455442",
+     "enwiki": "Firuz Shah Tughlaq",
+     "wikipediaFil": "wikipedia__Firuz_Shah_Tughlaq.json",
+     "bilder": [
+      {
+       "commons": "File:Firoz Shah Taghlak.jpg",
+       "fil": "Q455442__Firoz_Shah_Taghlak.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Mausoleum of Khoja Ahmed Yasawi",
+     "qid": "Q46069",
+     "enwiki": "Mausoleum of Khoja Ahmed Yasawi",
+     "wikipediaFil": "wikipedia__Mausoleum_of_Khoja_Ahmed_Yasawi.json",
+     "bilder": [
+      {
+       "commons": "File:Ханака Ахмеда Ясави 2010 003.jpg",
+       "fil": "Q46069__Ханака_Ахмеда_Ясави_2010_003.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Ganden Monastery",
+     "qid": "Q932446",
+     "enwiki": "Ganden Monastery",
+     "wikipediaFil": "wikipedia__Ganden_Monastery.json",
+     "bilder": [
+      {
+       "commons": "File:Ganden monastery.jpg",
+       "fil": "Q932446__Ganden_monastery.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Grand Canal (China)",
+     "qid": null,
+     "enwiki": "Grand Canal (China)",
+     "wikipediaFil": "wikipedia__Grand_Canal_(China).json",
+     "bilder": []
+    },
+    {
+     "post": "Lam Sơn uprising",
+     "qid": "Q1848807",
+     "enwiki": "Lam Sơn uprising",
+     "wikipediaFil": "wikipedia__Lam_Sơn_uprising.json",
+     "bilder": [
+      {
+       "commons": "File:Khoi nghia lam son 500 01 (1) (Copy).jpg",
+       "fil": "Q1848807__Khoi_nghia_lam_son_500_01_(1)_(Copy).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Shin Sawbu",
+     "qid": "Q3132850",
+     "enwiki": "Shin Sawbu",
+     "wikipediaFil": "wikipedia__Shin_Sawbu.json",
+     "bilder": [
+      {
+       "commons": "File:Queen Shin Sabu.jpg",
+       "fil": "Q3132850__Queen_Shin_Sabu.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Mahmud Gawan",
+     "qid": "Q2151490",
+     "enwiki": "Mahmud Gawan",
+     "wikipediaFil": "wikipedia__Mahmud_Gawan.json",
+     "bilder": [
+      {
+       "commons": "File:Complete view of Mahumad Gawan.JPG",
+       "fil": "Q2151490__Complete_view_of_Mahumad_Gawan.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Kalyani Inscriptions",
+     "qid": "Q5364445",
+     "enwiki": "Kalyani Inscriptions",
+     "wikipediaFil": "wikipedia__Kalyani_Inscriptions.json",
+     "bilder": [
+      {
+       "commons": "File:Dhamazeti Stone.JPG",
+       "fil": "Q5364445__Dhamazeti_Stone.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Kingdom of Hormuz",
+     "qid": "Q2478280",
+     "enwiki": "Kingdom of Hormuz",
+     "wikipediaFil": "wikipedia__Kingdom_of_Hormuz.json",
+     "bilder": []
+    },
+    {
+     "post": "Jami' al-tawarikh",
+     "qid": "Q1262004",
+     "enwiki": "Jami' al-tawarikh",
+     "wikipediaFil": "wikipedia__Jami_al-tawarikh.json",
+     "bilder": [
+      {
+       "commons": "File:Page from the \"Jāmi‘ al-Tavārīkh\" with heading in the hand of Baysunghur.jpg",
+       "fil": "Q1262004__Page_from_the_Jāmi_al-Tavārīkh_with_heading_in_the_hand_of_Baysunghur.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Sabuncuoğlu Şerafeddin",
+     "qid": "Q3307760",
+     "enwiki": "Sabuncuoğlu Şerafeddin",
+     "wikipediaFil": "wikipedia__Sabuncuoğlu_Şerafeddin.json",
+     "bilder": [
+      {
+       "commons": "File:R212F1.jpeg",
+       "fil": "Q3307760__R212F1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Nong Shu",
+     "qid": "Q15243274",
+     "enwiki": "Nong Shu",
+     "wikipediaFil": "wikipedia__Nong_Shu.json",
+     "bilder": []
+    },
+    {
+     "post": "Muhammad bin Tughluq",
+     "qid": "Q381830",
+     "enwiki": "Muhammad bin Tughluq",
+     "wikipediaFil": "wikipedia__Muhammad_bin_Tughluq.json",
+     "bilder": [
+      {
+       "commons": "File:Muhammad bin Tughlaq crop.jpg",
+       "fil": "Q381830__Muhammad_bin_Tughlaq_crop.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Bahmani Kingdom",
+     "qid": "Q374521",
+     "enwiki": "Bahmani Kingdom",
+     "wikipediaFil": "wikipedia__Bahmani_Kingdom.json",
+     "bilder": []
+    },
+    {
+     "post": "Bahmani Sultanate",
+     "qid": null,
+     "enwiki": "Bahmani Sultanate",
+     "wikipediaFil": "wikipedia__Bahmani_Sultanate.json",
+     "bilder": []
+    },
+    {
+     "post": "Nagarakretagama",
+     "qid": "Q49335",
+     "enwiki": "Nagarakretagama",
+     "wikipediaFil": "wikipedia__Nagarakretagama.json",
+     "bilder": [
+      {
+       "commons": "File:Nagarakertagama.jpg",
+       "fil": "Q49335__Nagarakertagama.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Ch'oe Musŏn",
+     "qid": "Q497083",
+     "enwiki": "Ch'oe Musŏn",
+     "wikipediaFil": "wikipedia__Ch_oe_Musŏn.json",
+     "bilder": [
+      {
+       "commons": "File:Portraits of kings at Tongiljeon.jpg",
+       "fil": "Q497083__Portraits_of_kings_at_Tongiljeon.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Hafez",
+     "qid": "Q6240",
+     "enwiki": "Hafez",
+     "wikipediaFil": "wikipedia__Hafez.json",
+     "bilder": [
+      {
+       "commons": "File:Hafiz at a party (detail). Divan of Hafez, 1570, Shiraz (BNF Suppl. persan 1477).jpg",
+       "fil": "Q6240__Hafiz_at_a_party_(detail)._Divan_of_Hafez,_1570,_Shiraz_(BNF_Suppl._persan_1477).jpg"
+      },
+      {
+       "commons": "File:Hafez statute at Tehran's Hafez street.jpg",
+       "fil": "Q6240__Hafez_statute_at_Tehran_s_Hafez_street.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Sultanate of Sulu",
+     "qid": "Q422065",
+     "enwiki": "Sultanate of Sulu",
+     "wikipediaFil": "wikipedia__Sultanate_of_Sulu.json",
+     "bilder": []
+    },
+    {
+     "post": "Jamshid al-Kashi",
+     "qid": "Q115466",
+     "enwiki": "Jamshid al-Kashi",
+     "wikipediaFil": "wikipedia__Jamshid_al-Kashi.json",
+     "bilder": [
+      {
+       "commons": "File:Jamshid bin Mas'ud bin Mahmud al-Tabib al-Kashi, known as Ghiyath (d. 1429); Miftah al-Hisab signed ibn Muhammad Mu'min Taj al-Din al-Shirazi, Iran, dated 31 May 1656.jpg",
+       "fil": "Q115466__Jamshid_bin_Mas_ud_bin_Mahmud_al-Tabib_al-Kashi,_known_as_Ghiyath_(d._1429)_Miftah_al-Hisab_signed_ibn_Muhammad_Mu_min_T.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Kōtoku-in",
+     "qid": "Q672056",
+     "enwiki": "Kōtoku-in",
+     "wikipediaFil": "wikipedia__Kōtoku-in.json",
+     "bilder": [
+      {
+       "commons": "File:230128 Kamakura Daibutsu Japan01s3.jpg",
+       "fil": "Q672056__230128_Kamakura_Daibutsu_Japan01s3.jpg"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
