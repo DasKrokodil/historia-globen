@@ -2,6 +2,367 @@
 
 ## Unreleased
 
+## 0.18.1 — 2026-12-14
+
+- A low model quota is no longer a reason to pause: COORDINATION.md *Pause and resume
+  when model quota runs out* says to keep working while quota is usable, to pick smaller
+  work near the end, to pause only at about 3 % or confirmed exhaustion, and to schedule
+  the session's own wake-up after the reset. A conductor had stopped with 15 % left and
+  waited for the user to start it again. **Consumer hosts:** no action needed.
+
+## 0.18.0 — 2026-12-12
+
+- Record model quota warnings, confirmed pauses and verified recovery. Hosts
+  can keep soon-resuming work reserved or opt into a verified handover to a
+  session with quota (#98).
+
+## 0.17.1 — 2026-12-08
+
+- COORDINATION.md: the conductor reconciles a parent's work label at fixed moments (closing, pausing,
+  releasing or handing back a child; every complete queue fetch; before idle; session review) and
+  removes it when no child is active or `integration-ready`, so parent labels no longer linger after
+  the last active child (#97).
+
+## 0.17.0 — 2026-12-04
+
+- Capacity can now follow the computer's load: the new
+  [`scripts/capacity.py`](scripts/capacity.py) measures the whole machine (on Windows,
+  natively or from WSL through `powershell.exe`, the CPU share over a few samples and
+  free memory through non-localized CIM classes; on Linux, WSL and macOS the load
+  average per core and available memory) and prints the slots allowed now, from 1 to
+  the host ceiling, with the measured values and the deciding limit. Defaults: CPU
+  under 50/70/85 % gives full/−1/−2 slots, free memory steps 30/20/12 % and
+  6/4/2.5 GB; an unreadable source is skipped and a total failure gives `--fallback`
+  (default 2, never above the ceiling). ORCHESTRA.md *Choose the smallest useful
+  team* and COORDINATION.md *Dynamic capacity* make it the default evaluation: run it
+  before every new dispatch, start another agent only while fewer than its result are
+  active, never stop a running agent because the number fell, and note the measured
+  line in the status comment when it holds back or widens a dispatch. A host may opt
+  out or name its own measurement. **Consumer hosts:** to switch, change the
+  Capacity setting in `.orchestra/project.md` from a fixed number `N` to
+  `auto (ceiling N)`, adding threshold overrides (`--cpu`, `--mem-percent`,
+  `--mem-gb`, `--fallback`) only if the defaults do not fit; with the ceiling at the
+  old number, a failed measurement never allows more agents than before. A plain
+  number stays a fixed limit. This repository's AI.md uses `auto (ceiling 2)` (#96).
+
+## 0.16.0 — 2026-12-04
+
+- Rules restated across the always-read core now live in one place: dynamic capacity
+  in ORCHESTRA.md *Choose the smallest useful team* (COORDINATION.md links to it),
+  resuming after an interjection in chat intake, and the image hosting and dashboard
+  detail of visual follow-up in PROJECT.example.md, with a short pointer left in
+  *Follow-up*. No requirement was dropped (#93).
+
+- ORCHESTRA.md puts everything a conductor reads at startup in one block at the top
+  (read map, checklist, *Keep progress observable*, *Default time limits*, *Start and
+  resume*), ending with a marker before *Planning*, and the read map says to read only
+  that far and to read phase sections by heading on demand. Startup reading drops from
+  the whole file (about 32 KB) to about 14 KB; no rule changes (#95).
+
+- The Issueflow check at session start compares the guide's change commit with the
+  snapshot's before anything else and, only on a mismatch, compares the content with
+  `diff` in the shell. A session no longer loads the guide's text (about 2,500 tokens)
+  just to confirm it is unchanged (#94).
+
+- Idle polls no longer need a conductor turn each: the new
+  [`scripts/wait-queue.py`](scripts/wait-queue.py) polls the open issues on the host
+  interval and exits only on a change (new, closed or updated item, or one changed
+  since the conductor's last complete fetch), the deadline or repeated fetch
+  failures, each with its own exit code. COORDINATION.md lets a host use such a
+  waiter without relaxing the fresh-fetch rules, PROJECT.example.md names it as a
+  wait mechanism, and this repository's AI.md uses it for Claude Code, turning a
+  60-minute empty idle watch from about 12 conductor turns into one (#92).
+
+## 0.15.5 — 2026-11-30
+
+- `scripts/prune-worktrees.sh` now checks every local branch name and unmerged commit
+  subject in a standalone clone (and in nested repositories) for open-issue references,
+  not only `HEAD`. A clone checked out on `main` while holding an unmerged branch or
+  commit for an open issue was classified as `unproven` and removed by
+  `--apply --archive`; worktrees still inspect only their own branch and `HEAD`. A
+  regression test covers non-`HEAD` open-issue branches and commits (#89).
+
+- `scripts/prune-worktrees.sh` now inspects and archives nested git repositories
+  (submodules and nested clones) inside each candidate checkout instead of losing their
+  unpublished work. Uncommitted or untracked submodule files previously produced a
+  0-byte superproject patch under `--apply --archive`, unpushed submodule commits and
+  nested clones were not bundled, and a submodule holding only a stash classified the
+  enclosing checkout as `integrated`. Nested dirty files, stashes, unmerged commits and
+  open-issue references now contribute to classification, `--archive` writes
+  `__<subpath>.{bundle,patch}` via a temporary index without mutating live checkouts on
+  failure, and clean initialized submodules still classify as `integrated`. Regression
+  tests cover dirty/untracked submodule edits, unpushed commits, stashes and clean
+  submodules (#88).
+
+- Link checker: `scripts/check-links.py` now ignores headings and links inside
+  fenced code blocks (`` ``` `` and `~~~`) indented 4+ spaces within list items or
+  nested inside blockquotes (including GitHub alerts), closing blockquoted fences
+  when the enclosing blockquote ends while preserving nested-fence length/marker and
+  info-string rules. Wrapped links in list items and blockquotes outside fenced code
+  blocks—including destinations wrapping across `> ` continuation lines—continue to be
+  checked, with regression tests covering list-item, blockquote, combined, and wrapped
+  cases (#90).
+
+- Link checker: `slug()` in `scripts/check-links.py` now protects inline code spans
+  from HTML-tag, link and emphasis stripping (so headings like `` ## Avoid raw `<img>`
+  tags `` and `` ## Syntax `[alt](url)` `` keep `img` and `alturl`), strips links and
+  linked images in headings using the full `LINK` pattern (bracketed link text,
+  angle-bracket destinations with spaces and balanced parentheses), and removes paired
+  non-intraword underscore emphasis (`_word_`, `__word__`) while keeping intraword
+  `foo_bar` and inline-code underscores, matching GitHub. Regression tests cover all
+  three (#91).
+
+## 0.15.4 — 2026-11-28
+
+- Link checker: a destination in angle brackets may now contain spaces,
+  `[x](<my file.md>)`, also in a reference definition, and a bare destination keeps
+  parentheses balanced one level deep, `[p](a(b).md)`. Before, the first form was not
+  matched at all and the second was cut at the first `)` and reported missing.
+  Regression tests cover both (#87).
+
+## 0.15.3 — 2026-11-28
+
+- Link checker: link text may now contain balanced brackets one level deep, so both
+  targets of a linked image `[![alt](img.png)](target.md)`, the form PROJECT.example.md
+  recommends for evidence images, are checked, as is `[text [x]](target.md)`. Before,
+  the outer target was skipped and bracketed text matched nothing. Regression tests
+  cover both and a stray `[` before a link (#86).
+
+## 0.15.2 — 2026-11-26
+
+- Link checker: a code span that wraps onto the next line of a paragraph is now blanked
+  as one span. Since paragraphs are joined (#84), its closing backtick paired with the
+  next one in the paragraph instead, so a link after it was silently skipped and a
+  link inside it was checked. A regression test covers both (#85).
+
+## 0.15.1 — 2026-11-21
+
+- `scripts/prune-worktrees.sh` no longer treats a submodule or other repository inside
+  a checkout's working tree as a checkout of its own. `--apply` classified the
+  submodule of a worker checkout as `integrated` and deleted it, even when the
+  surrounding checkout was `active` under its claim marker. Such a repository is now
+  part of its enclosing checkout and is not listed; worktrees of the enclosing
+  repository itself are still listed separately. A regression test covers a submodule
+  inside a claimed worktree (#83).
+
+- Link checker: `scripts/check-links.py` now also checks Markdown links whose text
+  wraps onto the next line of a paragraph (reported at the line where the target
+  starts); it scanned line by line before and skipped them, including two in
+  COORDINATION.md and ORCHESTRA.md. Fenced code and inline code stay excluded (#84).
+
+## 0.15.0 — 2026-11-20
+
+- Trusted issue authors: ORCHESTRA.md *Trust issue authors and content* closes the
+  gap where anyone able to open an issue in a public repository could queue work that
+  an unattended run implemented and published. An issue from an account without write
+  access (GitHub `author_association` other than `OWNER`, `MEMBER` or `COLLABORATOR`;
+  hosts may change the set) now waits until a trusted person accepts it, by comment or
+  by an acceptance label (default `accepted`) whose adding actor the issue events show
+  to be trusted, since templates apply labels for any author. Agents never accept an
+  issue themselves, as they post with the user's account. Untrusted comments never
+  answer a user question or change acceptance, and content-safety rules cover running
+  commands from issue text, secrets, outbound data and changes to CI, publishing and
+  instruction files. COORDINATION.md (eligibility, selection, questions, project
+  review), WORKER.md, PROJECT.example.md and this repository's AI.md follow (#82).
+
+## 0.14.5 — 2026-11-19
+
+- `scripts/prune-worktrees.sh` no longer treats a clone whose only unpublished work is
+  a `git stash` as integrated: `--apply` deleted it together with the stash. Such a
+  clone is now `unproven` with its stash count shown, and `--archive` bundles every
+  stash entry as `refs/orchestra-stash/<n>`; worktrees were not affected, since their
+  stash lives in the shared git directory. A regression test covers both (#81).
+
+## 0.14.4 — 2026-11-15
+
+- Platform-created worktree directories: ORCHESTRA.md, PROJECT.example.md and
+  INSTALL.md now tell consumers to git-ignore a directory where the platform creates
+  checkouts inside the project (such as Claude Code's `.claude/worktrees/`) and to prune
+  it as a further worktree root, as this repository's own host policy already does (#80). README and the Pages site show the extra
+  `.gitignore` line in their install snippet.
+
+## 0.14.3 — 2026-11-13
+
+- AI.md: Claude Code's Agent tool puts worker checkouts in `.claude/worktrees/`, which
+  `.gitignore` now ignores so they no longer show as untracked in the integration
+  checkout, and the drain and startup prune runs over both `workingtree/` and
+  `.claude/worktrees/` (#78).
+
+- `scripts/prune-worktrees.sh --apply` now also deletes the branch of an integrated
+  worktree whose commits reached main as patches (rebase or cherry-pick), as the
+  direct-to-main delivery produces; it was kept and wrongly reported as "not on main",
+  and no later prune could find it. A regression test covers a cherry-picked delivery (#79).
+
+## 0.14.2 — 2026-11-13
+
+- Add `scripts/test_check_release.py`, run by CI: it exercises
+  `scripts/check-release.sh` in a disposable repository through its `RELEASES_FILE`
+  hook and covers a consistent release, a stale or missing pin in README.md,
+  INSTALL.md and the Pages site, a tag without a release and a missing CHANGELOG
+  heading (#77).
+
+- Name the script unit tests as a required check after changes under `scripts/`, in
+  AI.md and CONTRIBUTING.md with the command CI runs, and ignore `__pycache__/` so a
+  local test run leaves the checkout clean (#76).
+
+- Pages site: the manual install now continues with the project policy, the agent
+  entry file and how to start a run, as README does; the hero names PR delivery
+  beside direct delivery, and `/orkester` is presented as the Claude Code adapter (#75).
+
+- State when Claude Code actually reads `AGENTS.md` in INSTALL.md: only when no
+  `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the project or any
+  directory above it. This repository's own `AGENTS.md` now says it applies only at the
+  root of the upstream repository, so the copy a consumer receives under
+  `.orchestra/shared` is inert, and `.claude/CLAUDE.md` imports it for Claude Code
+  sessions where a parent `CLAUDE.md` would otherwise hide it (#74).
+
+- `scripts/prune-worktrees.sh` now also looks up a one-digit issue number ending a
+  branch name. A checkout on `issue-7` with an open issue was classified `unproven`
+  and could be archived and removed; it is `active` like any other. A regression test
+  covers the open-issue lookup with a stand-in `gh` (#73).
+
+## 0.14.1 — 2026-11-13
+
+- Bring README.md up to date with the core: six phase gates, chat intake, bounded
+  pass versus queue session, the project review on an empty queue, the
+  `workingtree/` worktree root and its `.gitignore` step, PR delivery, and the
+  `scripts/` and `issueflow/` directories (#70).
+- Bring the GitHub Pages site up to date: six delivery gates, chat intake and the
+  project review, the `workingtree/` root, the v0.14.0 pin with the `.gitignore` step
+  and the full file list (#71).
+- The release checklist now requires updating README.md and the GitHub Pages site
+  (`docs/index.html`) to the released core in every release, and
+  `scripts/check-release.sh` also checks the Pages site's version pin (#72).
+
+## 0.14.0 — 2026-11-13
+
+- When a bounded pass or queue session starts with nothing startable, run one
+  bounded, read-only project review first. Its concrete findings become triaged
+  issues that the same run then delivers. Once per run, deduplicated against
+  existing issues, capped at 5 findings by default; hosts can focus or disable it
+  (#69).
+
+- Default the worktree root to a git-ignored `workingtree/` directory inside the
+  project checkout instead of sibling directories beside the project; document the
+  `.gitignore` entry, the `git clean -x` pitfall and that platform-created checkouts
+  keep their own location (#68).
+
+## 0.13.1 — 2026-11-12
+
+- Clarify that agent-created or added work issues start/resume the orchestra under
+  the host's documented intake run mode, including after an idle watch; reuse the
+  active conductor, respect explicit deferral and do not interpret "create an issue"
+  alone as a request to stop after registration (#67).
+
+## 0.13.0 — 2026-11-12
+
+- Add guidelines for continuous capacity evaluation and dynamic worker scaling
+  in `ORCHESTRA.md`, `COORDINATION.md`, and `PROJECT.example.md`: treat host
+  capacity as an upper bound rather than a static quota, scale down on rate
+  limits (HTTP 429), resource pressure, or integration backlogs, prioritize
+  integrating waiting handoffs before dispatching new workers, and scale up
+  cautiously towards host ceiling when the integration pipeline is clear (#66).
+
+## 0.12.1 — 2026-11-12
+
+- Clarify image rules and dashboard compatibility for private repositories in
+  `PROJECT.example.md`: revision-pinned blob or raw URLs are the correct format
+  but require the reader's dashboard token to have `Contents: Read-only` permission
+  (a *View on GitHub* placeholder indicates missing permissions rather than an
+  incorrect link format), and note that public hosting alternatives apply only
+  when host policy permits publication (#65).
+
+## 0.12.0 — 2026-11-11
+
+- Recommend an optional multi-perspective expert panel review hook when work is
+  complete (identifying expert roles, independent analysis, discussion/synthesis,
+  and formulating findings as new backlog issues) in `PROJECT.example.md`,
+  `COORDINATION.md`, and `ORCHESTRA.md` (#64).
+
+## 0.11.4 — 2026-11-11
+
+- Clarify image embedding compatibility for `github-dashboard` (HTTPS only, Markdown
+  syntax instead of HTML `<img>` tags, standalone paragraph for responsive block
+  styling) in `PROJECT.example.md` and `ORCHESTRA.md` (#63).
+
+## 0.11.3 — 2026-11-11
+
+- Recommend practical patterns for hosting and embedding images in completion
+  comments (dedicated asset branches, release assets, GitHub Pages, or upload
+  scripts) in `PROJECT.example.md` and `ORCHESTRA.md` to prevent git subtree bloat
+  while keeping visual evidence directly visible (#62).
+
+## 0.11.2 — 2026-11-10
+
+- Prefer directly visible images (attached or embedded via fully-qualified URLs)
+  in completion comments for visual acceptance, allowing immediate confirmation
+  in GitHub and project dashboards (#61).
+
+- Explicitly require the conductor to resume active orchestration in the same
+  turn after answering user questions, providing status, or executing operational
+  actions mid-run, rather than pausing or ending the session (#60).
+
+- Add GitHub Pages landing site in `docs/index.html` with responsive presentation,
+  architecture diagrams, value comparisons, and quickstart guides; streamline
+  `README.md` to be concise and link directly to the website (#59).
+
+## 0.11.1 — 2026-11-08
+
+- `scripts/prune-worktrees.sh` no longer reports the current directory as a checkout
+  when a root holds none: an empty candidate list stays empty, and no path runs
+  `git -C ""`, `du ""` or `rm -rf ""`. Add `scripts/test_prune_worktrees.py`, run by
+  CI, covering an empty root and the claim, fresh and integrated classes (#58).
+
+## 0.11.0 — 2026-11-08
+
+- Keep a worker's fresh checkout from being pruned before its first commit: whoever
+  creates a writing checkout writes an `orchestra-claim` marker (issue and session) in
+  its git directory, and `scripts/prune-worktrees.sh` classifies a marked checkout as
+  active unless its issue is shown closed, and a checkout without commits of its own as
+  active while its HEAD changed within `--min-age` (default 120 minutes). Both work
+  without a GitHub remote or `gh` (#57, from field report solwation/lunden-3d-apartment#1890).
+
+## 0.10.0 — 2026-11-08
+
+- Remove worker checkouts once their work is proven on main: the integration owner
+  at follow-up, and the session review and startup across the host's whole worktree
+  root. Add `scripts/prune-worktrees.sh` (dry run by default, archives unproven work,
+  never removes a checkout whose issue is open) and a host setting for the worktree
+  root and archive (#54).
+
+- Start from current main: fast-forward a clean integration checkout to the remote
+  main branch before reading or planning, treat a dirty or diverged one as leftover
+  work, compare leftovers only against remote main and confirm a `git cherry` `+`
+  with a content comparison before resuming it as unique (#55, from
+  solwation-on-twitch).
+
+- Turn messages that arrive during a run into issues before the current task
+  continues, update the existing issue for a clarification, and separate operational
+  actions (reload, restart, status check, snapshot) from changes: they need no issue
+  of their own, but a bug report they relieve still gets one; the hand-back maps
+  messages to issues (#56, from solwation-on-twitch).
+
+## 0.9.0 — 2026-11-06
+
+- Keep verification checkouts and relevant inputs stable during a run; invalidate
+  and repeat only checks affected by an overlapping edit (#49, from field report #48).
+
+- Feed material review findings back into briefs, topic instructions or checks before
+  more assignments with the same risk start; notify affected active owners and let
+  independent work continue throughout the run (#50, from field report #48).
+
+- Make worker test setup explicit: verify the assigned server serves the right
+  checkout before server-backed checks, and take the shared verification turn and
+  any host-required lock before expensive runs (#52, from field report #48).
+
+- Offer an optional host context map from labels, paths or topics to document
+  sections; briefs name all matching entries without replacing required core
+  reading or adding a new brief block (#51, from field report #48).
+
+- Give the user a ready-to-paste field report and submission link when the runtime
+  cannot publish upstream; state that it remains unpublished and respect denied
+  access (#53, from field report #48).
+
 ## 0.8.2 — 2026-11-05
 
 - Shorten repeated handoff, ownership, worker and follow-up instructions with links
