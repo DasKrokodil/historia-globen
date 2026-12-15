@@ -1,0 +1,583 @@
+{
+ "schema": "historia-globen/teman-inkommande@1",
+ "datum": "2026-12-15",
+ "sparqlFiler": [
+  "wikidata-teman-1.json"
+ ],
+ "teman": [
+  {
+   "issue": 52,
+   "fil": "data/utkast/jordens-historia/urval-arter.json",
+   "poster": [
+    {
+     "post": "Herrerasaurus",
+     "qid": "Q131014",
+     "enwiki": "Herrerasaurus",
+     "wikipediaFil": "wikipedia__Herrerasaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Herrerasaurus ischigualastensis DSC 2929.jpg",
+       "fil": "Q131014__Herrerasaurus_ischigualastensis_DSC_2929.jpg"
+      },
+      {
+       "commons": "File:Frenguellisaurus ischigualastensis DSC 6185.jpg",
+       "fil": "Q131014__Frenguellisaurus_ischigualastensis_DSC_6185.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Eoraptor",
+     "qid": "Q130988",
+     "enwiki": "Eoraptor",
+     "wikipediaFil": "wikipedia__Eoraptor.json",
+     "bilder": [
+      {
+       "commons": "File:Eoraptor Japan.jpg",
+       "fil": "Q130988__Eoraptor_Japan.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Coelophysis",
+     "qid": "Q309392",
+     "enwiki": "Coelophysis",
+     "wikipediaFil": "wikipedia__Coelophysis.json",
+     "bilder": [
+      {
+       "commons": "File:Coelophysis (1).jpg",
+       "fil": "Q309392__Coelophysis_(1).jpg"
+      },
+      {
+       "commons": "File:Raptor Skeleton (36492878135).jpg",
+       "fil": "Q309392__Raptor_Skeleton_(36492878135).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Plateosaurus",
+     "qid": "Q131046",
+     "enwiki": "Plateosaurus",
+     "wikipediaFil": "wikipedia__Plateosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Plateo Leiden.JPG",
+       "fil": "Q131046__Plateo_Leiden.jpg"
+      },
+      {
+       "commons": "File:Plateosaurus Scale.svg",
+       "fil": "Q131046__Plateosaurus_Scale.png"
+      }
+     ]
+    },
+    {
+     "post": "Massospondylus",
+     "qid": "Q191339",
+     "enwiki": "Massospondylus",
+     "wikipediaFil": "wikipedia__Massospondylus.json",
+     "bilder": [
+      {
+       "commons": "File:Massospondylus BW.jpg",
+       "fil": "Q191339__Massospondylus_BW.jpg"
+      },
+      {
+       "commons": "File:Massospondylus 1 NHM2.jpg",
+       "fil": "Q191339__Massospondylus_1_NHM2.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Dilophosaurus",
+     "qid": "Q271710",
+     "enwiki": "Dilophosaurus",
+     "wikipediaFil": "wikipedia__Dilophosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Dilophosaurus wetherilli 1.jpg",
+       "fil": "Q271710__Dilophosaurus_wetherilli_1.jpg"
+      },
+      {
+       "commons": "File:Dilophosaurus skull.jpg",
+       "fil": "Q271710__Dilophosaurus_skull.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Cryolophosaurus",
+     "qid": "Q131166",
+     "enwiki": "Cryolophosaurus",
+     "wikipediaFil": "wikipedia__Cryolophosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Cryolophosaurus skeleton.jpg",
+       "fil": "Q131166__Cryolophosaurus_skeleton.jpg"
+      },
+      {
+       "commons": "File:Cryolophosaurus reconstruction (flipped).jpg",
+       "fil": "Q131166__Cryolophosaurus_reconstruction_(flipped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Allosaurus",
+     "qid": "Q14400",
+     "enwiki": "Allosaurus",
+     "wikipediaFil": "wikipedia__Allosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Allosaurus jimmadseni skeletal.png",
+       "fil": "Q14400__Allosaurus_jimmadseni_skeletal.png"
+      },
+      {
+       "commons": "File:Allosaurus Juvenile Reconstruction.jpg",
+       "fil": "Q14400__Allosaurus_Juvenile_Reconstruction.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Diplodocus",
+     "qid": "Q14330",
+     "enwiki": "Diplodocus",
+     "wikipediaFil": "wikipedia__Diplodocus.json",
+     "bilder": [
+      {
+       "commons": "File:Diplodocus carnegiei.jpg",
+       "fil": "Q14330__Diplodocus_carnegiei.jpg"
+      },
+      {
+       "commons": "File:WLA hmns Diplodocus.jpg",
+       "fil": "Q14330__WLA_hmns_Diplodocus.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Stegosaurus",
+     "qid": "Q14388",
+     "enwiki": "Stegosaurus",
+     "wikipediaFil": "wikipedia__Stegosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Stegosaurus stenops Life Reconstruction.png",
+       "fil": "Q14388__Stegosaurus_stenops_Life_Reconstruction.png"
+      },
+      {
+       "commons": "File:Journal.pone.0138352.g001A.jpg",
+       "fil": "Q14388__Journal.pone.0138352.g001A.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Giraffatitan",
+     "qid": "Q14410",
+     "enwiki": "Giraffatitan",
+     "wikipediaFil": "wikipedia__Giraffatitan.json",
+     "bilder": [
+      {
+       "commons": "File:Giraffatitan brancai Naturkundemuseum Berlin.jpg",
+       "fil": "Q14410__Giraffatitan_brancai_Naturkundemuseum_Berlin.jpg"
+      },
+      {
+       "commons": "File:Giraffatitan DB.jpg",
+       "fil": "Q14410__Giraffatitan_DB.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Kentrosaurus",
+     "qid": "Q131094",
+     "enwiki": "Kentrosaurus",
+     "wikipediaFil": "wikipedia__Kentrosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Berlin Naturkundemuseum Dino Eingangshalle.jpg",
+       "fil": "Q131094__Berlin_Naturkundemuseum_Dino_Eingangshalle.jpg"
+      },
+      {
+       "commons": "File:Kentrosaurus aethiopicus 01.jpg",
+       "fil": "Q131094__Kentrosaurus_aethiopicus_01.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Mamenchisaurus",
+     "qid": "Q131038",
+     "enwiki": "Mamenchisaurus",
+     "wikipediaFil": "wikipedia__Mamenchisaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Mamenchisaurus youngi steveoc 86.jpg",
+       "fil": "Q131038__Mamenchisaurus_youngi_steveoc_86.jpg"
+      },
+      {
+       "commons": "File:Mamenchisaurus hochuanensis sauropod dinosaur (Shangshaximiao Formation, Upper Jurassic; Gushushan, NW of Hechuan, southwestern Chongqing Municipality, south-central China) 2 (15407361402).jpg",
+       "fil": "Q131038__Mamenchisaurus_hochuanensis_sauropod_dinosaur_(Shangshaximiao_Formation,_Upper_Jurassic_Gushushan,_NW_of_Hechuan,_southw.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Archaeopteryx",
+     "qid": "Q100196",
+     "enwiki": "Archaeopteryx",
+     "wikipediaFil": "wikipedia__Archaeopteryx.json",
+     "bilder": [
+      {
+       "commons": "File:Berlin Archaeopteryx.jpg",
+       "fil": "Q100196__Berlin_Archaeopteryx.jpg"
+      },
+      {
+       "commons": "File:Archaeopteryx lithographica - Pedro José Salas Fontelles (flipped).jpg",
+       "fil": "Q100196__Archaeopteryx_lithographica_-_Pedro_José_Salas_Fontelles_(flipped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Compsognathus",
+     "qid": "Q130880",
+     "enwiki": "Compsognathus",
+     "wikipediaFil": "wikipedia__Compsognathus.json",
+     "bilder": [
+      {
+       "commons": "File:Compsognathus longipes 01.JPG",
+       "fil": "Q130880__Compsognathus_longipes_01.jpg"
+      },
+      {
+       "commons": "File:Compsognathus TD.png",
+       "fil": "Q130880__Compsognathus_TD.png"
+      }
+     ]
+    },
+    {
+     "post": "Rhamphorhynchus",
+     "qid": "Q132647",
+     "enwiki": "Rhamphorhynchus",
+     "wikipediaFil": "wikipedia__Rhamphorhynchus.json",
+     "bilder": [
+      {
+       "commons": "File:Rhamphorhynchus DB.jpg",
+       "fil": "Q132647__Rhamphorhynchus_DB.jpg"
+      },
+      {
+       "commons": "File:Rhamphorhynchus longicaudus.jpg",
+       "fil": "Q132647__Rhamphorhynchus_longicaudus.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Ichthyosaurus",
+     "qid": "Q131565",
+     "enwiki": "Ichthyosaurus",
+     "wikipediaFil": "wikipedia__Ichthyosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Hul - Ichthyosaurus communis - 3.jpg",
+       "fil": "Q131565__Hul_-_Ichthyosaurus_communis_-_3.jpg"
+      },
+      {
+       "commons": "File:Ichthyosaurus anningae trio NT small.jpg",
+       "fil": "Q131565__Ichthyosaurus_anningae_trio_NT_small.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Yutyrannus",
+     "qid": "Q131710",
+     "enwiki": "Yutyrannus",
+     "wikipediaFil": "wikipedia__Yutyrannus.json",
+     "bilder": [
+      {
+       "commons": "File:Fig 6 yutyrannus.png",
+       "fil": "Q131710__Fig_6_yutyrannus.png"
+      },
+      {
+       "commons": "File:Feathered tyrant by pilsator-d4vbemk.jpg",
+       "fil": "Q131710__Feathered_tyrant_by_pilsator-d4vbemk.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Psittacosaurus",
+     "qid": "Q132672",
+     "enwiki": "Psittacosaurus",
+     "wikipediaFil": "wikipedia__Psittacosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Psittacosaurus Dinosaur Fossil Skeleton.jpg",
+       "fil": "Q132672__Psittacosaurus_Dinosaur_Fossil_Skeleton.jpg"
+      },
+      {
+       "commons": "File:Psittacosaurus family.jpg",
+       "fil": "Q132672__Psittacosaurus_family.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Iguanodon",
+     "qid": "Q130980",
+     "enwiki": "Iguanodon",
+     "wikipediaFil": "wikipedia__Iguanodon.json",
+     "bilder": [
+      {
+       "commons": "File:Iguanodon Dinopark.jpg",
+       "fil": "Q130980__Iguanodon_Dinopark.jpg"
+      },
+      {
+       "commons": "File:Iguanodon de Bernissart IRSNB 01.JPG",
+       "fil": "Q130980__Iguanodon_de_Bernissart_IRSNB_01.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Spinosaurus",
+     "qid": "Q130966",
+     "enwiki": "Spinosaurus",
+     "wikipediaFil": "wikipedia__Spinosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Spinosaurus skull steveoc.jpg",
+       "fil": "Q130966__Spinosaurus_skull_steveoc.jpg"
+      },
+      {
+       "commons": "File:Spinosaurus new skull.jpg",
+       "fil": "Q130966__Spinosaurus_new_skull.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Giganotosaurus",
+     "qid": "Q14438",
+     "enwiki": "Giganotosaurus",
+     "wikipediaFil": "wikipedia__Giganotosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Giganotos Db.jpg",
+       "fil": "Q14438__Giganotos_Db.jpg"
+      },
+      {
+       "commons": "File:Giganotosaurus skull.jpg",
+       "fil": "Q14438__Giganotosaurus_skull.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Argentinosaurus",
+     "qid": "Q130859",
+     "enwiki": "Argentinosaurus",
+     "wikipediaFil": "wikipedia__Argentinosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Argentinosaurus DSC 2943.jpg",
+       "fil": "Q130859__Argentinosaurus_DSC_2943.jpg"
+      },
+      {
+       "commons": "File:Museo de La Plata - Argentinosaurus (fémur).jpg",
+       "fil": "Q130859__Museo_de_La_Plata_-_Argentinosaurus_(fémur).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Muttaburrasaurus",
+     "qid": "Q131170",
+     "enwiki": "Muttaburrasaurus",
+     "wikipediaFil": "wikipedia__Muttaburrasaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Muttaburrasaurus skel QM email.jpg",
+       "fil": "Q131170__Muttaburrasaurus_skel_QM_email.jpg"
+      },
+      {
+       "commons": "File:Muttaburrasaurus NT.jpg",
+       "fil": "Q131170__Muttaburrasaurus_NT.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Leaellynasaura",
+     "qid": "Q131179",
+     "enwiki": "Leaellynasaura",
+     "wikipediaFil": "wikipedia__Leaellynasaura.json",
+     "bilder": [
+      {
+       "commons": "File:Leaellynasaura-amicagraphica-dinosaur-skull-p-185990-1330079-large.jpg",
+       "fil": "Q131179__Leaellynasaura-amicagraphica-dinosaur-skull-p-185990-1330079-large.jpg"
+      },
+      {
+       "commons": "File:Leaellynasaura transparent.png",
+       "fil": "Q131179__Leaellynasaura_transparent.png"
+      }
+     ]
+    },
+    {
+     "post": "Deinonychus",
+     "qid": "Q14405",
+     "enwiki": "Deinonychus",
+     "wikipediaFil": "wikipedia__Deinonychus.json",
+     "bilder": [
+      {
+       "commons": "File:Deinonychus skull ROM.jpg",
+       "fil": "Q14405__Deinonychus_skull_ROM.jpg"
+      },
+      {
+       "commons": "File:Fred Wierum Deinonychus.png",
+       "fil": "Q14405__Fred_Wierum_Deinonychus.png"
+      }
+     ]
+    },
+    {
+     "post": "Velociraptor",
+     "qid": "Q14403",
+     "enwiki": "Velociraptor",
+     "wikipediaFil": "wikipedia__Velociraptor.json",
+     "bilder": [
+      {
+       "commons": "File:Velociraptor skeleton white background.jpg",
+       "fil": "Q14403__Velociraptor_skeleton_white_background.jpg"
+      },
+      {
+       "commons": "File:Velociraptor restraining an oviraptorosaur by durbed.jpg",
+       "fil": "Q14403__Velociraptor_restraining_an_oviraptorosaur_by_durbed.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Tyrannosaurus",
+     "qid": "Q14332",
+     "enwiki": "Tyrannosaurus",
+     "wikipediaFil": "wikipedia__Tyrannosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Tyrannosaurus Rex Holotype.jpg",
+       "fil": "Q14332__Tyrannosaurus_Rex_Holotype.jpg"
+      },
+      {
+       "commons": "File:Tyrannosaurus mcraeensis.png",
+       "fil": "Q14332__Tyrannosaurus_mcraeensis.png"
+      }
+     ]
+    },
+    {
+     "post": "Triceratops",
+     "qid": "Q14384",
+     "enwiki": "Triceratops",
+     "wikipediaFil": "wikipedia__Triceratops.json",
+     "bilder": [
+      {
+       "commons": "File:LA-Triceratops mount-2.jpg",
+       "fil": "Q14384__LA-Triceratops_mount-2.jpg"
+      },
+      {
+       "commons": "File:UCMP Triceratops right.JPG",
+       "fil": "Q14384__UCMP_Triceratops_right.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Majungasaurus",
+     "qid": "Q18511009",
+     "enwiki": "Majungasaurus",
+     "wikipediaFil": "wikipedia__Majungasaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Majungasaurus size reference.png",
+       "fil": "Q18511009__Majungasaurus_size_reference.png"
+      },
+      {
+       "commons": "File:Majungasaurus crenatissimus (2).jpg",
+       "fil": "Q18511009__Majungasaurus_crenatissimus_(2).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Therizinosaurus",
+     "qid": "Q131264",
+     "enwiki": "Therizinosaurus",
+     "wikipediaFil": "wikipedia__Therizinosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Therizinosaurus Restoration.png",
+       "fil": "Q131264__Therizinosaurus_Restoration.png"
+      },
+      {
+       "commons": "File:Therizinosaurus arms.jpg",
+       "fil": "Q131264__Therizinosaurus_arms.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Pteranodon",
+     "qid": "Q245060",
+     "enwiki": "Pteranodon",
+     "wikipediaFil": "wikipedia__Pteranodon.json",
+     "bilder": [
+      {
+       "commons": "File:Pteranodon TD.png",
+       "fil": "Q245060__Pteranodon_TD.png"
+      },
+      {
+       "commons": "File:Pteranodon sternergi fossils, Tellus Science Museum 2.jpg",
+       "fil": "Q245060__Pteranodon_sternergi_fossils,_Tellus_Science_Museum_2.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Elasmosaurus",
+     "qid": "Q131106",
+     "enwiki": "Elasmosaurus",
+     "wikipediaFil": "wikipedia__Elasmosaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Elasmosaur skeleton.jpg",
+       "fil": "Q131106__Elasmosaur_skeleton.jpg"
+      },
+      {
+       "commons": "File:Elasmosaurus platyurus (transparent).png",
+       "fil": "Q131106__Elasmosaurus_platyurus_(transparent).png"
+      }
+     ]
+    },
+    {
+     "post": "Mosasaurus",
+     "qid": "Q312131",
+     "enwiki": "Mosasaurus",
+     "wikipediaFil": "wikipedia__Mosasaurus.json",
+     "bilder": [
+      {
+       "commons": "File:Mosasaurus hoffmannii - skeleton.jpg",
+       "fil": "Q312131__Mosasaurus_hoffmannii_-_skeleton.jpg"
+      },
+      {
+       "commons": "File:MosasaurMaastricht080910.JPG",
+       "fil": "Q312131__MosasaurMaastricht080910.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Paradoxides",
+     "qid": "Q938566",
+     "enwiki": "Paradoxides",
+     "wikipediaFil": "wikipedia__Paradoxides.json",
+     "bilder": [
+      {
+       "commons": "File:Paradoxides davidis.jpg",
+       "fil": "Q938566__Paradoxides_davidis.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Olenellus",
+     "qid": "Q26270",
+     "enwiki": "Olenellus",
+     "wikipediaFil": "wikipedia__Olenellus.json",
+     "bilder": [
+      {
+       "commons": "File:Olenellus Gilberti.jpg",
+       "fil": "Q26270__Olenellus_Gilberti.jpg"
+      },
+      {
+       "commons": "File:Olenellus thompsoni.png",
+       "fil": "Q26270__Olenellus_thompsoni.png"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
