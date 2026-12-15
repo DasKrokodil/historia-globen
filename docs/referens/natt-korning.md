@@ -13,7 +13,7 @@ DasKrokodil är på resande fot med bara telefon och vet inte hur länge han har
 Det betyder, och bara det:
 1. **Du får själv slå ihop dina pull requests till `main`** (reglerna nedan). `main` är utvecklingsgrenen (dev); **`production` rörs aldrig**, inga releaser, ingen publicering.
 2. **Taket på fyra öppna pull requests gäller inte** (gäller även dagtid, se [beslutet](../beslut/2026-12-15-inget-pr-tak.md)).
-3. **Issues med `beslut-krävs` får tas** när de har en "Rekommendation till DasKrokodil": gör enligt rekommendationen, skriv beslutet som en egen fil `docs/beslut/ÅÅÅÅ-MM-DD-kortnamn.md` i samma pull request och skriv överst "Beslutat på delegerat ok: DasKrokodil 2026-12-15 (nattkörningen, #3805); rekommendationen följdes". Saknas rekommendation eller är den oklar: skriv en rekommendation först, följ den och märk det likadant.
+3. **Issues med `beslut-krävs` får tas** (men inte de vars rekommendation säger *VÄNTAR*, *påbörja inte* eller *bygg inte före*: de är parkerade av DasKrokodil och hoppas över; se spårlistorna) när de har en "Rekommendation till DasKrokodil": gör enligt rekommendationen, skriv beslutet som en egen fil `docs/beslut/ÅÅÅÅ-MM-DD-kortnamn.md` i samma pull request och skriv överst "Beslutat på delegerat ok: DasKrokodil 2026-12-15 (nattkörningen, #3805); rekommendationen följdes". Saknas rekommendation eller är den oklar: skriv en rekommendation först, följ den och märk det likadant.
 
 ## Det som inte ändras (absolut)
 - **Inga fakta ur minnet i data som visas.** Källa öppnad per uppgift, högst `source-checked` (`two-sources` bara med en andra, oberoende öppnad källa). Utkast ur minnet bara i `data/utkast/minne/`. Källorna oense: skriv det öppet.
@@ -85,7 +85,7 @@ Ordning: #3721, #3722, #3723, #3724, #3725, #3726, #3727. #3728 (hämtning hemif
 
 ## Spår 6: Natur: skog, pollen, klimat (data, verktyg, bildlager)
 Filer: `tools/` (skog- och klimatverktyg), `images/lager/`, `data/bildlager.json`, `data/utkast/klimatzoner/`, `data/sources.json`, `data/utkast/skog/`.
-Ordning: #3796 (läs in `inkommande/naturdata-1`), #3800, #3797, #3801, #3798, #3802, #3799, #3803, därefter skogsspåret #3661, #3662, #3663, #3664, #3666, #3669. Förutsättning för #3796 och #3800: grenen `inkommande/naturdata-1` finns (den gör det). Behövs stora nedladdningar som inte går: förbered kommando för DasKrokodil i en kommentar och gå vidare.
+Ordning: #3796 (läs in `inkommande/naturdata-1`), #3800, #3797, #3801, #3798, #3802, #3799, #3803 (först bara förstudien: rapport i `docs/forstudier/`; bygg bara om den visar att det går), därefter skogsspåret #3661, #3662, #3663, #3664, #3666, #3669. Förutsättning för #3796 och #3800: grenen `inkommande/naturdata-1` finns (den gör det). Behövs stora nedladdningar som inte går: förbered kommando för DasKrokodil i en kommentar och gå vidare.
 
 ## Spår 7: Upptäcktsvyn och släktträdet (gränssnitt och data)
 Filer: `data/upptackt.json`, `js/ui/` och `js/layers/` för upptäcktsvyn, `data/empires/`, nytt ark för släktträd, `data/ui/*.json`.
@@ -93,7 +93,7 @@ Ordning: #3786, #3787, #3788, #3789, #3790, därefter #1072 steg 2 (högst 15 ny
 
 ## Spår 8: Rymden (gränssnitt och data)
 Filer: `js/ui/moon.js`, nya rymdmoduler, `data/` för månen och Mars, `data/ui/*.json`.
-Ordning: #3736, #3738, #3741, #3735, #3737, #3739, #3740, #3742, #3743 (de med `beslut-krävs` enligt rekommendationen; mätning på mobil kan göras med Playwright och rapporteras i issuet).
+Ordning: #3736, #3738, #3741, #3739, #3740. #3735 är klart (zip i `--urls` ligger på main). **Parkerade, hoppa över (DasKrokodil 2026-12-15, rekommendationen säger VÄNTAR):** #3737 (rymdhändelser efter 1979), #3742 (banlagret, väntar på #3737 och #3741) och #3743 (månklot och marsklot).
 
 ## Spår 9: Jordens historia (version 8)
 Filer: `docs/forstudier/`, `schemas/`, `data/utkast/jordens-historia/`, `data/geologi.json`, tillståndskod för `domain`.
@@ -101,7 +101,7 @@ Ordning: #3773 (beslut om dataformat först; följ rekommendationen), #3774, #37
 
 ## Spår 10: Regionkort och flödet
 Filer: `tools/regioner*`, `data/utkast/regioner/`, `data/regioner*`, regionkortsmoduler, `data/flodes*`.
-Ordning: #3792, #3751, #3760, #3759 (om `pågår` är gammalt), #3752, #3753, #3754, #3755, #3756, #3757, #3758 (R2–R8, `beslut-krävs`: följ rekommendationen), #3749, #3750.
+Ordning: #3792, #3751, #3760, #3759 (om `pågår` är gammalt), #3752, #3753, #3754, #3755, #3756, #3757, #3758 (R2–R8, `beslut-krävs`: följ rekommendationen), #3749 (bygg punkt 1 och 2; flödet förblir avstängt för besökare, punkt 3 är oförändrad). **Parkerad, hoppa över:** #3750 (teckenförklaringen byggs först när flödet ska slås på).
 
 ## Spår 11: Gränssnitt och funktioner
 Filer: `index.html`, `css/style.css`, `js/ui/` (stöd, idag i historien, quiz, resespel), `data/ui/*.json`.
