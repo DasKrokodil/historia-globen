@@ -178,6 +178,8 @@ def filtyp(data):
         return 'tif'
     if data[:5] == b'%PDF-':
         return 'pdf'
+    if data[:4] == b'PK\x03\x04':
+        return 'zip'  # datafiler som Gazetteers platsnamn (#3735); packas inte upp här
     huvud = data[:2000].lstrip(b'\xef\xbb\xbf \t\r\n').lower()
     if (huvud.startswith(b'<?xml') or huvud.startswith(b'<svg') or huvud.startswith(b'<!--')) and b'<svg' in data[:20000].lower():
         return 'svg'
