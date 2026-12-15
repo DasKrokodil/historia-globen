@@ -75,6 +75,14 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  Wikidata (huvudstäder med tid och koordinat, grundande, flaggor, vapen, regioner på första nivån), inledningen
                  av landets och historikens artikel på engelska Wikipedia och högst två flaggor och två vapen från Commons.
                  lander.json säger vilken fil som hör till vilket land. Gränserna tar tools/platser_gransar.py
+  --regionkort   underlaget för regionkorten (#579, U9): verktyget räknar själv ut vilka regioner (Natural Earth admin 1) som har minst
+                 --minst (standard 3) synliga händelser i data/events.json och hämtar för varje: namn på fem språk (saknas ett språk
+                 används engelska, annars det lokala namnet; regionkort.json säger vilket), ISO 3166-2, typ, koordinat, grundande,
+                 artikelns inledning (engelska, annars sv, de, es eller fr) och högst två flaggor och två vapen från Commons. Regionerna
+                 paras med Wikidata via Natural Earths eget fält wikidataid, så det fungerar även där Wikidatas lista är en annan
+                 nivå (Frankrike, Italien, Spanien: --slaihop slår ihop enheterna till regioner). Sverige hoppas över (--utom). Filer som
+                 redan finns i en annan mapp under inkommande/ (lander-1, lander-2) hämtas inte igen. Natural Earth (40 MB) hämtas
+                 en gång till inkommande/_cache/. Verktyget väljer ingen text och skriver ingen data; agenten bedömer
   --regioner     med --lander: även inledningen av artikeln för varje region på första nivån (delstat, provins, län)
   --jordens-historia
                  underlaget för version 8 (#3206): Paleobiology Database (CC0, licensen står i varje svar) med tidsskalan och,
@@ -101,6 +109,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn teman-1 --teman 1 --push
     python3 tools/hamta_lokalt.py --namn teman-2 --teman 2 --push
     python3 tools/hamta_lokalt.py --namn lander-1 --lander kvar --regioner --push
+    python3 tools/hamta_lokalt.py --namn regionkort-1 --regionkort --original --push
     python3 tools/hamta_lokalt.py --namn jordens-historia-1 --jordens-historia --push
 
 Mappen blir inkommande/<namn>/ med filerna och index.json. Kör du samma kommando igen hoppar verktyget över det som redan
@@ -116,6 +125,7 @@ import re
 import subprocess
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -1350,6 +1360,309 @@ def skriv_lander_manifest(mapp, valda, befintliga, index=None, idag=None):
     (Path(mapp) / LANDER_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
+# ---------------------------------------------------------------- regionkort (#579, U9)
+REGIONKORT_MANIFEST = 'regionkort.json'
+REGIONKORT_SVAR = 'wikidata-regionkort'
+REGIONKORT_GRUPPER = 'wikidata-regionkort-grupp'
+REGIONKORT_FORALDRAR = 'wikidata-regionkort-foralder'
+REGIONKORT_BIT = 40       # regioner per SPARQL-fråga
+REGIONKORT_MINST = 3      # med minst så många synliga händelser (regionkort kräver fem, men regioner med tre och fyra är nästa i tur)
+REGIONKORT_UTOM = ('SWE',)                      # länder vars regioner redan är byggda (Sveriges 25 landskap)
+REGIONKORT_SLAIHOP = ('FRA', 'ITA', 'ESP')  # länder där Natural Earths enheter slås ihop till fältet `region` (förstudien 2026-12-15, punkt 4.1; Riga är redan en enhet)
+REGIONKORT_BILDER = 2     # högst så många flaggor och vapen var
+WIKIPEDIA_SPRAK = ('en', 'sv', 'de', 'es', 'fr')  # artikelns språk i den ordningen: engelska först, annars första som finns
+NE_ADMIN1 = 'ne_10m_admin_1_states_provinces.geojson'
+
+
+def _tackning():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import regioner_tackning
+    return regioner_tackning
+
+
+def _norm(text):
+    """Jämförelsenyckel för namn: utan accenter, versaler och skiljetecken."""
+    t = unicodedata.normalize('NFKD', text or '')
+    return re.sub(r'[\W_]+', '', ''.join(c for c in t if not unicodedata.combining(c)).casefold())
+
+
+def regionkort_bitar(qids, namn):
+    """[(filnamn, qids)]: Wikidata-id i bitar om REGIONKORT_BIT; filerna heter <namn>-1, <namn>-2 …"""
+    qids = list(qids)
+    return [(f'{namn}-{n}', qids[i:i + REGIONKORT_BIT]) for n, i in enumerate(range(0, len(qids), REGIONKORT_BIT), 1)]
+
+
+def regionkort_urval(ne_vag, events_vag, minst=REGIONKORT_MINST, utom=REGIONKORT_UTOM, slaihop=REGIONKORT_SLAIHOP):
+    """Kandidaterna ur data/events.json och Natural Earth admin 1: {'enheter': [...], 'grupper': [...]}. En enhet är en Natural
+    Earth-region med minst `minst` synliga händelser (inte landet självt, inte `utom`). Den parar med Wikidata via Natural Earths
+    eget fält `wikidataid`, och med artikeln via fältet `wikipedia` när posten saknas. En grupp är enheterna i ett land i `slaihop`
+    som hör till samma `region` i Natural Earth (Frankrikes regioner av départements); dess Wikidata-post slås upp efteråt."""
+    rt = _tackning()
+    features = rt.las_ne(str(ne_vag))
+    handelser, _ = rt.las_handelser(str(events_vag))
+    regioner, _ = rt.rakna(handelser, features)
+    props = {f['properties']['adm1_code']: f['properties'] for f in features}
+    utom = {x.strip().upper() for x in utom}
+
+    def ne_namn(p):
+        n = {l: p.get('name_' + l) for l in SPRAK if p.get('name_' + l)}
+        n['lokalt'] = p.get('name_local') or p.get('name')
+        return {k: v for k, v in n.items() if v}
+
+    def enhet(r):
+        p = props[r['adm1']]
+        qid = p.get('wikidataid')
+        wiki = p.get('wikipedia') or ''
+        return {'adm1': r['adm1'], 'adm0': r['adm0'], 'iso_3166_2': r['iso_3166_2'], 'land': r['land'], 'typ': r['typ'],
+                'handelser': r['handelser'], 'grupp': p.get('region'), 'qid': qid if re.fullmatch(r'Q\d+', qid or '') else None,
+                'ne_wikipedia': wiki if 'en.wikipedia.org/wiki/' in wiki else None, 'ne': ne_namn(p)}
+    enheter = [enhet(r) for r in regioner if r['handelser'] >= minst and not r['ensam'] and r['adm0'] not in utom]
+    grupper = []
+    for g in rt.slaa_ihop(regioner, {x.strip().upper() for x in slaihop} - utom):
+        medlemmar = [enhet(r) for r in regioner if r['adm0'] == g['adm0'] and props[r['adm1']].get('region') == g['namn']]
+        if g['handelser'] >= minst and len(medlemmar) > 1:
+            grupper.append({'nyckel': g['adm1'], 'adm0': g['adm0'], 'land': g['land'], 'namn': g['namn'], 'handelser': g['handelser'],
+                            'enheter': [m['adm1'] for m in medlemmar], 'medlemmar': [m['qid'] for m in medlemmar if m['qid']], 'qid': None})
+    return {'enheter': enheter, 'grupper': grupper}
+
+
+def regionkort_fraga(qids):
+    """Regionens namn på fem språk, officiellt och inhemskt namn, ISO 3166-2, typ, koordinat, grundande, flagga, vapen och
+    Wikipedia-artiklarna (en, sv, de, es, fr)."""
+    varden = ' '.join(f'wd:{q}' for q in qids)
+    sprak = ', '.join(f'"{l}"' for l in SPRAK)
+
+    def med_tid(prop):
+        return (f'{{ ?q p:{prop} ?st. ?st ps:{prop} ?varde; wikibase:rank ?rang. OPTIONAL {{ ?st pq:P580 ?start }} '
+                f'OPTIONAL {{ ?st pq:P582 ?slut }} BIND("{prop}" AS ?egenskap) }}')
+    enkla = ' '.join(f'UNION {{ ?q wdt:{p} ?varde. BIND("{p}" AS ?egenskap) }}' for p in ('P300', 'P31', 'P625', 'P571'))
+    wiki = ' '.join(f'UNION {{ ?a schema:about ?q; schema:isPartOf <https://{l}.wikipedia.org/>. BIND(?a AS ?varde) BIND("wiki:{l}" AS ?egenskap) }}'
+                    for l in WIKIPEDIA_SPRAK)
+    return ('SELECT ?q ?egenskap ?varde ?rang ?start ?slut WHERE { '
+            f'VALUES ?q {{ {varden} }} '
+            f'{{ ?q rdfs:label ?varde. FILTER(LANG(?varde) IN ({sprak})) BIND(CONCAT("namn:", LANG(?varde)) AS ?egenskap) }} '
+            '''UNION { ?q wdt:P1448 ?varde. BIND(CONCAT("officiellt:", LANG(?varde)) AS ?egenskap) } '''
+            '''UNION { ?q wdt:P1705 ?varde. BIND(CONCAT("inhemskt:", LANG(?varde)) AS ?egenskap) } '''
+            f'{enkla} UNION {med_tid("P41")} UNION {med_tid("P94")} {wiki} }}')
+
+
+def regionkort_foralder_fraga(qids):
+    """Enheternas överordnade områden (P131, högst två steg) med etiketter och inhemskt namn (P1705) på språk som Natural Earths
+    gruppnamn kan vara på (en, es, it, fr, ca, de, sv): ur dem hittas gruppens Wikidata-post (Natural Earth skriver Toscana, Wikidata Tuscany)."""
+    varden = ' '.join(f'wd:{q}' for q in qids)
+    return ('SELECT ?q ?omr ?etikett ?iso WHERE { '
+            f'VALUES ?q {{ {varden} }} ?q wdt:P131/wdt:P131? ?omr. '
+            '?omr rdfs:label|wdt:P1705 ?etikett. FILTER(LANG(?etikett) IN ("en", "es", "it", "fr", "ca", "de", "sv")) '
+            'OPTIONAL { ?omr wdt:P300 ?iso } }')
+
+
+def regionkort_los_grupper(mapp, rk):
+    """Sätter gruppens Wikidata-id: det överordnade område (P131) vars etikett (på ett av språken i frågan) är gruppens namn (utan hänsyn till accenter
+    och versaler) och som flest av gruppens enheter hör till. Ingen träff lämnar qid som None; då avgör en människa."""
+    stod = {}
+    for f, _ in regionkort_bitar(sorted({q for g in rk['grupper'] for q in g['medlemmar']}), REGIONKORT_FORALDRAR):
+        for b in _bindningar(mapp, f):
+            stod.setdefault((_norm(b['etikett']['value']), _qid(b, 'omr')), set()).add(_qid(b))
+    for g in rk['grupper']:
+        traffar = [(len(s & set(g['medlemmar'])), q) for (n, q), s in stod.items() if n == _norm(g['namn'])]
+        g['qid'] = max(traffar)[1] if traffar and max(traffar)[0] else None
+    return rk
+
+
+def regionkort_alla_qids(rk):
+    return sorted({e['qid'] for e in rk['enheter'] if e['qid']}), sorted({g['qid'] for g in rk['grupper'] if g['qid']})
+
+
+def regionkort_forsta_poster(rk):
+    """Första varvet: Wikidata-frågorna för enheterna, och för grupperna deras enheters överordnade områden."""
+    enheter, _ = regionkort_alla_qids(rk)
+    poster = [{'ref': _sparql(regionkort_fraga(b)), 'id': None, 'passa': False, 'filnamn': f, 'typ': 'json'}
+              for f, b in regionkort_bitar(enheter, REGIONKORT_SVAR)]
+    medlemmar = sorted({q for g in rk['grupper'] for q in g['medlemmar']})
+    poster += [{'ref': _sparql(regionkort_foralder_fraga(b)), 'id': None, 'passa': False, 'filnamn': f, 'typ': 'json'}
+               for f, b in regionkort_bitar(medlemmar, REGIONKORT_FORALDRAR)]
+    return poster
+
+
+def regionkort_svar(mapp, qids, namn):
+    """{qid: {namn, officiellt, inhemskt, P300, P31, koord, P571, flaggor, vapen, wiki}} ur svaren. Flaggor och vapen: gällande
+    (utan slutår) och bästa rang först, högst REGIONKORT_BILDER."""
+    rang_ordning = {'PreferredRank': 0, 'NormalRank': 1, 'DeprecatedRank': 2}
+    per = {q: {'namn': {}, 'officiellt': {}, 'inhemskt': {}, 'P300': [], 'P31': [], 'koord': None, 'P571': [], 'flaggor': [], 'vapen': [], 'wiki': {}}
+           for q in qids}
+    for f, _ in regionkort_bitar(qids, namn):
+        for b in _bindningar(mapp, f):
+            q = _qid(b)
+            if q not in per:
+                continue
+            d, eg, v = per[q], b['egenskap']['value'], b['varde']['value']
+            if eg.split(':', 1)[0] in ('namn', 'officiellt', 'inhemskt'):
+                typ, sprak = eg.split(':', 1)
+                d[typ].setdefault(sprak or 'und', v)
+            elif eg in ('P300', 'P31', 'P571'):
+                v = v.rsplit('/', 1)[-1] if eg == 'P31' else v
+                if v not in d[eg]:
+                    d[eg].append(v)
+            elif eg == 'P625':
+                d['koord'] = d['koord'] or v
+            elif eg in ('P41', 'P94'):
+                rang = b.get('rang', {}).get('value', '').rsplit('#', 1)[-1]
+                fil = 'File:' + urllib.parse.unquote(v.rsplit('/', 1)[-1]).replace('_', ' ')
+                post = {'commons': fil, 'rang': rang, 'start': b.get('start', {}).get('value'), 'slut': b.get('slut', {}).get('value')}
+                lista = d['flaggor' if eg == 'P41' else 'vapen']
+                if rang != 'DeprecatedRank' and post not in lista:
+                    lista.append(post)
+            elif eg.startswith('wiki:'):
+                titel = urllib.parse.unquote(v.rsplit('/wiki/', 1)[-1]).replace('_', ' ')
+                d['wiki'].setdefault(eg.split(':', 1)[1], titel)
+    for d in per.values():
+        for nyckel in ('flaggor', 'vapen'):
+            d[nyckel] = sorted(d[nyckel], key=lambda x: (x['slut'] is not None, rang_ordning.get(x['rang'], 1)))[:REGIONKORT_BILDER]
+    return per
+
+
+def regionkort_alla_svar(mapp, rk):
+    enheter, grupper = regionkort_alla_qids(rk)
+    svar = regionkort_svar(mapp, enheter, REGIONKORT_SVAR)
+    svar.update(regionkort_svar(mapp, grupper, REGIONKORT_GRUPPER))
+    return svar
+
+
+def wikipedia_url_sprak(sprak, titel):
+    if sprak == 'en':
+        return wikipedia_url(titel)
+    return wikipedia_url(titel).replace(WIKIPEDIA_API, f'https://{sprak}.wikipedia.org/w/api.php')
+
+
+def wikipedia_filnamn_sprak(sprak, titel):
+    return wikipedia_filnamn(titel) if sprak == 'en' else f'wikipedia-{sprak}__' + sakert_filnamn(titel.replace('.', '_'))
+
+
+def regionkort_artikel(wd, ne_wikipedia=None):
+    """(språk, titel) för artikeln som hämtas: engelska om den finns, annars svenska, tyska, spanska eller franska; saknas Wikidata-posten
+    används Natural Earths egen länk."""
+    for l in WIKIPEDIA_SPRAK:
+        if (wd or {}).get('wiki', {}).get(l):
+            return l, wd['wiki'][l]
+    if ne_wikipedia and not (wd or {}).get('wiki'):
+        return 'en', urllib.parse.unquote(ne_wikipedia.rsplit('/wiki/', 1)[-1]).replace('_', ' ')
+    return None
+
+
+def regionkort_mal(rk):
+    """Alla poster som får underlag: enheterna och de grupper vars Wikidata-post hittades."""
+    mal = [{'nyckel': e['adm1'], 'qid': e['qid'], 'ne_wikipedia': e['ne_wikipedia']} for e in rk['enheter']]
+    return mal + [{'nyckel': g['nyckel'], 'qid': g['qid'], 'ne_wikipedia': None} for g in rk['grupper'] if g['qid']]
+
+
+def regionkort_media_poster(mal, svar, annan=()):
+    """Artikelinledningen och högst två flaggor och två vapen per post, utom det som redan finns i en annan inkommande-mapp."""
+    poster = []
+    for m in mal:
+        s = svar.get(m['qid']) if m['qid'] else None
+        id_ = m['qid'] or sakert_filnamn(m['nyckel'])
+        art = regionkort_artikel(s, m['ne_wikipedia'])
+        if art:
+            poster.append({'ref': wikipedia_url_sprak(*art), 'id': id_, 'passa': False, 'filnamn': wikipedia_filnamn_sprak(*art), 'typ': 'json'})
+        for b in (s['flaggor'] + s['vapen']) if s else []:
+            poster.append({'ref': b['commons'], 'id': id_, 'passa': False, 'filnamn': None})
+    return [p for p in poster if p['ref'] not in annan]
+
+
+def regionnamn(ne, wd):
+    """Namn på fem språk och varifrån varje kommer. Per språk: Wikidatas etikett på språket, annars Natural Earths namn på språket,
+    annars engelska (Wikidata, sedan Natural Earth), annars det lokala namnet (officiellt eller inhemskt namn i Wikidata, sedan
+    Natural Earths lokala). Ger (namn, källa, lokalt); källa är wikidata, natural-earth, engelska eller lokalt."""
+    wd = wd or {}
+    etiketter = wd.get('namn', {})
+    lokalt = next(iter(sorted((wd.get('officiellt') or {}).values())), None) or next(iter(sorted((wd.get('inhemskt') or {}).values())), None) or ne.get('lokalt')
+    en = etiketter.get('en') or ne.get('en')
+    namn, kalla = {}, {}
+    for l in SPRAK:
+        for text, k in ((etiketter.get(l), 'wikidata'), (ne.get(l), 'natural-earth'), (en, 'engelska'), (lokalt, 'lokalt')):
+            if text:
+                namn[l], kalla[l] = text, k
+                break
+    return namn, kalla, lokalt
+
+
+def redan_hamtade_filer(foralder, utom=None):
+    """{referens: 'mapp/fil'} för filer som redan finns som 'ok' i en annan mapp under foralder (inkommande/), till exempel lander-1."""
+    ut = {}
+    for f in sorted(Path(foralder).glob('*/index.json')):
+        if f.parent.name == utom:
+            continue
+        try:
+            d = json.loads(f.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        for x in d.get('filer', []):
+            if x.get('status') == 'ok' and (f.parent / x.get('fil', '')).is_file():
+                ut.setdefault(x['ref'], f'{f.parent.name}/{x["fil"]}')
+    return ut
+
+
+def skriv_regionkort_manifest(mapp, rk, index=None, annan=None, idag=None, minst=REGIONKORT_MINST):
+    """regionkort.json: per region Natural Earth-fälten, Wikidata, namn på fem språk med källa, artikel, flaggor och vapen (med filen
+    som hämtades, eller i vilken annan mapp den redan finns) och en kontrollruta med det som en människa bör se över."""
+    svar = regionkort_alla_svar(mapp, rk)
+    hamtade = {f['ref']: f.get('fil') for f in (index or {}).get('filer', []) if f.get('status') == 'ok'}
+    annan = annan or {}
+
+    def fil(ref):
+        return (hamtade.get(ref), None) if hamtade.get(ref) else (annan.get(ref), 'annan mapp') if annan.get(ref) else (None, None)
+
+    def bild(b):
+        f, var = fil(b['commons'])
+        return dict(b, fil=f, **({'var': var} if var else {}))
+    ut, kontroll = [], {'utanWikidata': [], 'utanArtikel': [], 'namnAvviker': [], 'namnReserv': {}, 'gruppUtanWikidata': []}
+    poster = [dict(e, grupp_post=False, ne=e['ne']) for e in rk['enheter']] + [
+        {'adm1': g['nyckel'], 'adm0': g['adm0'], 'iso_3166_2': None, 'land': g['land'], 'typ': 'region (sammanslagen)', 'handelser': g['handelser'],
+         'qid': g['qid'], 'ne_wikipedia': None, 'ne': {'en': g['namn']}, 'enheter': g['enheter'], 'grupp_post': True} for g in rk['grupper'] if g['qid']]
+    for g in rk['grupper']:
+        if not g['qid']:
+            kontroll['gruppUtanWikidata'].append(g['nyckel'])
+    for p in poster:
+        wd = svar.get(p['qid']) if p['qid'] else None
+        namn, kalla, lokalt = regionnamn(p['ne'], wd)
+        art = regionkort_artikel(wd, p['ne_wikipedia'])
+        artikel = None
+        if art:
+            f, var = fil(wikipedia_url_sprak(*art))
+            artikel = {'sprak': art[0], 'titel': art[1], 'fil': f, **({'var': var} if var else {})}
+        post = {k: p[k] for k in ('adm1', 'adm0', 'iso_3166_2', 'land', 'typ', 'handelser', 'qid')}
+        post.update({'grupp': p['grupp_post'], 'ne': p['ne'], 'namn': namn, 'namnKalla': kalla, 'lokaltNamn': lokalt, 'artikel': artikel})
+        if p['grupp_post']:
+            post['enheter'] = p['enheter']
+        if wd:
+            post.update({'iso_3166_2_wikidata': wd['P300'], 'typer': wd['P31'], 'koord': wd['koord'], 'grundat': wd['P571'],
+                         'officielltNamn': wd['officiellt'], 'flaggor': [bild(b) for b in wd['flaggor']], 'vapen': [bild(b) for b in wd['vapen']]})
+        ut.append(post)
+        if not p['qid']:
+            kontroll['utanWikidata'].append(p['adm1'])
+        if not artikel or not artikel['fil']:
+            kontroll['utanArtikel'].append(p['adm1'])
+        if wd and wd['namn'].get('en') and p['ne'].get('en') and _norm(wd['namn']['en']) != _norm(p['ne']['en']):
+            kontroll['namnAvviker'].append({'adm1': p['adm1'], 'naturalEarth': p['ne']['en'], 'wikidata': wd['namn']['en']})
+        for l, k in kalla.items():
+            if k in ('engelska', 'lokalt'):
+                kontroll['namnReserv'].setdefault(l, []).append(p['adm1'])
+        saknas = [l for l in SPRAK if l not in namn]
+        if saknas:
+            kontroll.setdefault('namnSaknas', []).append({'adm1': p['adm1'], 'sprak': saknas})
+    d = {'schema': 'historia-globen/regionkort-inkommande@1', 'datum': idag or date.today().isoformat(), 'minstHandelser': minst,
+         'kalla': 'Wikidata (CC0), Natural Earth (public domain), engelska och andra Wikipedia (CC BY-SA 4.0, bara som underlag) och Wikimedia Commons (licens per fil)',
+         'regler': {'namn': 'Wikidata på språket, annars Natural Earth på språket, annars engelska, annars lokalt namn (namnKalla säger vilket)',
+                    'artikel': 'engelska Wikipedia om den finns, annars sv, de, es, fr; saknas Wikidata-posten används Natural Earths egen länk',
+                    'par': 'Wikidata-posten är Natural Earths eget fält wikidataid; grupperna hittas via överordnat område (P131) med samma engelska namn'},
+         'regioner': ut, 'kontroll': kontroll,
+         'sparqlFiler': [f + '.json' for n, q in ((REGIONKORT_SVAR, regionkort_alla_qids(rk)[0]), (REGIONKORT_GRUPPER, regionkort_alla_qids(rk)[1]),
+                                                   (REGIONKORT_FORALDRAR, sorted({q for g in rk['grupper'] for q in g['medlemmar']})))
+                         for f, _ in regionkort_bitar(q, n)]}
+    (Path(mapp) / REGIONKORT_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return d
+
+
 # ---------------------------------------------------------------- jordens historia (#3206, version 8)
 PBDB = 'https://paleobiodb.org/data1.2/'
 PBDB_GRUPPER = ('Dinosauria', 'Pterosauria', 'Ichthyosauria', 'Plesiosauria', 'Mosasauridae', 'Trilobita')
@@ -1625,6 +1938,14 @@ def main(argv=None):
     ap.add_argument('--lander', metavar='kvar|alla|SE,NO',
                     help='landsinformation (#3205): kvar = länderna som saknas i data/platser.json, alla, eller ISO 3166-1-koder; Wikidata, Wikipedia, flaggor och vapen')
     ap.add_argument('--regioner', action='store_true', help='med --lander: också inledningen av artikeln för varje region på första nivån')
+    ap.add_argument('--regionkort', action='store_true',
+                    help='underlag för regionkorten (#579, U9): räknar själv ut vilka regioner som har minst --minst synliga händelser och hämtar namn, '
+                         'artikelinledning, ISO 3166-2, flagga och vapen för dem')
+    ap.add_argument('--minst', type=int, default=REGIONKORT_MINST, metavar='N', help=f'med --regionkort: minst så många händelser (standard {REGIONKORT_MINST})')
+    ap.add_argument('--utom', default=','.join(REGIONKORT_UTOM), metavar='SWE,..',
+                    help=f'med --regionkort: länder (adm0_a3) som hoppas över (standard {",".join(REGIONKORT_UTOM)}: landskapen är byggda)')
+    ap.add_argument('--slaihop', default=','.join(REGIONKORT_SLAIHOP), metavar='FRA,..',
+                    help=f'med --regionkort: länder där enheterna slås ihop till Natural Earths `region` (standard {",".join(REGIONKORT_SLAIHOP)}; tom sträng: inga)')
     ap.add_argument('--jordens-historia', action='store_true',
                     help='underlag för version 8 (#3206): PBDB:s tidsskala, fynd och släkten (CC0) och artiklar om händelser i jordens historia')
     ap.add_argument('--original', action='store_true', help='originalfilen i stället för en 960 px bred bild (SVG, vapen, flaggor)')
@@ -1715,8 +2036,20 @@ def main(argv=None):
         poster += tema_poster(teman)
     if a.regioner and not a.lander:
         ap.error('--regioner hör ihop med --lander')
+    rk, annan = None, {}
+    if a.regionkort:
+        ne_vag = Path(a.ut) / '_cache' / NE_ADMIN1  # utanför omgångens mapp: --push tar bara den
+        ne_vag.parent.mkdir(parents=True, exist_ok=True)
+        rk = regionkort_urval(ne_vag, Path(__file__).resolve().parent.parent / 'data' / 'events.json', a.minst,
+                              [x for x in a.utom.split(',') if x.strip()], [x for x in a.slaihop.split(',') if x.strip()])
+        annan = redan_hamtade_filer(a.ut, utom=a.namn)
+        qids = regionkort_alla_qids(rk)[0]
+        print(f'{len(rk["enheter"])} regioner med minst {a.minst} händelser ({len(qids)} med Wikidata-post) och {len(rk["grupper"])} sammanslagna grupper.')
+        poster += [p for p in regionkort_forsta_poster(rk) if p['ref'] not in annan]
     if a.lander:
         poster += lander_poster()
+    if a.regionkort and (a.lander or a.huvudstader or a.teman is not None or a.jordens_historia):
+        ap.error('--regionkort körs för sig (det skriver ett eget manifest)')
     if not poster and a.bildsok:
         mapp = Path(a.ut) / a.namn
         mapp.mkdir(parents=True, exist_ok=True)
@@ -1725,7 +2058,7 @@ def main(argv=None):
               f'Läget står i {mapp / BILDSOK_MANIFEST}; kör samma kommando igen senare om sökningen stoppades.')
         return 0
     if not poster:
-        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --huvudstader-sedan, --teman, --lander, --jordens-historia, --bildbacklogg, --bildkandidater eller --bildsok (eller så finns inget kvar att hämta)')
+        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --huvudstader-sedan, --teman, --lander, --regionkort, --jordens-historia, --bildbacklogg, --bildkandidater eller --bildsok (eller så finns inget kvar att hämta)')
     sedda, unika = set(), []
     for p in poster:
         if p['ref'] not in sedda:
@@ -1823,6 +2156,33 @@ def main(argv=None):
                     unika += nya
                     index = kor(unika, mapp, hamtare, original=a.original, bredd=0 if a.original else a.bredd, paus=a.paus)
             skriv_lander_manifest(mapp, valda, befintliga, index)
+        if rk:
+            # Andra och tredje varvet: grupperna hittas ur de överordnade områdena, sedan artiklar, flaggor och vapen
+            def andra():
+                regionkort_los_grupper(mapp, rk)
+                svar = regionkort_alla_svar(mapp, rk)
+                nya = regionkort_media_poster([m for m in regionkort_mal(rk) if m['nyckel'] in {e['adm1'] for e in rk['enheter']}], svar, annan)
+                _, grupper = regionkort_alla_qids(rk)
+                return [{'ref': _sparql(regionkort_fraga(b)), 'id': None, 'passa': False, 'filnamn': f, 'typ': 'json'}
+                        for f, b in regionkort_bitar(grupper, REGIONKORT_GRUPPER)] + nya
+
+            def tredje():
+                svar = regionkort_alla_svar(mapp, rk)
+                return regionkort_media_poster([m for m in regionkort_mal(rk) if m['nyckel'] not in {e['adm1'] for e in rk['enheter']}], svar, annan)
+            for varv in (andra, tredje):
+                if index.get('stoppad'):
+                    break
+                nya = [p for p in varv() if p['ref'] not in sedda]
+                if nya:
+                    print(f'Hämtar {len(nya)} filer till om regionerna.')
+                    sedda.update(p['ref'] for p in nya)
+                    unika += nya
+                    index = kor(unika, mapp, hamtare, original=a.original, bredd=0 if a.original else a.bredd, paus=a.paus)
+            regionkort_los_grupper(mapp, rk)
+            man = skriv_regionkort_manifest(mapp, rk, index, annan, minst=a.minst)
+            k = man['kontroll']
+            print(f'regionkort.json: {len(man["regioner"])} regioner. Utan Wikidata-post: {len(k["utanWikidata"])}, utan hämtad artikel: {len(k["utanArtikel"])}, '
+                  f'namn som fått reservspråk: {sum(len(v) for v in k["namnReserv"].values())}, grupper utan Wikidata-post: {len(k["gruppUtanWikidata"])}.')
     except KeyboardInterrupt:
         print('\nAvbrutet. Det som redan är hämtat finns kvar; kör samma kommando igen för att fortsätta.')
         return 130

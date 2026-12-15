@@ -353,3 +353,24 @@ Det här bör du känna till (listan är inte granskad av en människa, bara kon
 - Områden som bara finns i Wikidata (till exempel Puerto Rico, Guam, Hongkong, Macao, Åland, Sevastopol) listas som `barWikidata`.
 - Namnen finns inte på alla fem språk i alla poster: sv saknas på 46, es på 44, fr på 21, de på 7 och en på 1 av de parade regionerna. De fylls inte på; appen visar `en` och sedan `sv` när ett språk saknas.
 
+
+### Regionkort: ett kommando för allt som återstår (#579, U9)
+
+Förstudien [2026-12-15](forstudier/2026-12-15-regionkort-tackning-579.md) visade att `--lander … --regioner` inte räcker: Wikidatas lista över första nivån är en annan nivå än Natural Earths i tolv länder, och Grönland och Kosovo ingår inte i landlistan. Läget `--regionkort` utgår därför från Natural Earth i stället. Det räknar själv ut vilka regioner som har minst tre synliga händelser i `data/events.json` (`--minst N`; regionkort kräver fem, men regionerna med tre och fyra är nästa i tur, och täckningen ökar), hoppar över Sveriges landskap (`--utom SWE`) och hämtar för varje region:
+
+- Wikidata-posten via Natural Earths eget fält `wikidataid` (saknas den används Natural Earths `wikipedia`-länk): namn på sv, en, de, es och fr, officiellt och inhemskt namn, ISO 3166-2, typ, koordinat och grundande.
+- Fransk, italiensk och spansk region: `--slaihop FRA,ITA,ESP` (standard) slår ihop départements och provinser till Natural Earths fält `region`, och gruppens Wikidata-post hittas via överordnat område (P131) med samma namn.
+- Artikelns inledning på engelska Wikipedia, annars svenska, tyska, spanska eller franska.
+- Högst två flaggor och två vapen per region från Commons.
+
+**Namn som saknas på ett språk** fylls i `regionkort.json` med engelska, och saknas även det med det lokala namnet. Varje språk har en källa i `namnKalla` (`wikidata`, `natural-earth`, `engelska` eller `lokalt`), så att språkexperterna ser vad som är reserv. Det som redan hämtats i en annan mapp (`lander-1`, `lander-2`) hämtas inte igen; manifestet säger i vilken mapp filen finns (`var: "annan mapp"`).
+
+Kommandot hemma (cirka 300 regioner; räkna med 1–2 timmar, Wikimedia kan be dig vänta, kör då samma kommando igen). Natural Earth (40 MB) hämtas först till `inkommande/_cache/`, som inte följer med i `--push`:
+
+```bash
+python3 tools/hamta_lokalt.py --namn regionkort-1 --regionkort --original --push
+```
+
+`--original` ger flaggor och vapen som SVG. Skriv sedan till Claude Code: "Grenen `inkommande/regionkort-1` finns". `regionkort.json` har en ruta `kontroll` med det en människa bör se över: regioner utan Wikidata-post (`utanWikidata`), utan hämtad artikel (`utanArtikel`), grupper utan Wikidata-post (`gruppUtanWikidata`), regioner där Natural Earths och Wikidatas engelska namn skiljer sig (`namnAvviker`, ofta en felpekande `wikidataid`) och namn som fått reservspråk (`namnReserv`). Verktyget väljer ingen text och skriver ingen data i `data/`; texterna skrivs av en agent med öppnad källa per uppgift.
+
+Prov: `tests/hamta-lokalt-test.py` (utan nätverk).

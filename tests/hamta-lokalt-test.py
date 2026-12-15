@@ -279,6 +279,7 @@ def main():
     huvudstader_stader()
     teman()
     lander()
+    regionkort()
     jordens_historia()
     bildsok()
     print('hamta-lokalt-test: ok')
@@ -785,6 +786,113 @@ def huvudstader_stader():
             man = json.loads((mapp / hl.MANIFEST).read_text(encoding='utf-8'))
             check(man['riken'][0]['helaFiler'] == [hl.hel_artikel_filnamn('Realm') + '.json', hl.hel_artikel_filnamn('Guzang') + '.json'],
                   f'hela: manifestet listar hela artiklarna: {man["riken"][0]}')
+
+
+def regionkort():
+    """--regionkort: urvalet ur Natural Earth och händelserna, parning via wikidataid, grupper via P131, namnreserv, artikelval, manifest."""
+    wd = 'http://www.wikidata.org/entity/'
+    rang = 'http://wikiba.se/ontology#'
+
+    def ruta(adm1, adm0, namn, x0, y0, x1, y1, **extra):
+        p = {'adm1_code': adm1, 'adm0_a3': adm0, 'iso_a2': adm0[:2], 'admin': adm0, 'name': namn, 'name_en': namn, 'type_en': 'Department',
+             'iso_3166_2': adm1, 'latitude': (y0 + y1) / 2, 'longitude': (x0 + x1) / 2}
+        p.update(extra)
+        return {'type': 'Feature', 'properties': p, 'geometry': {'type': 'Polygon', 'coordinates': [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
+    ne = {'type': 'FeatureCollection', 'features': [
+        ruta('FRA-1', 'FRA', 'Ain', 0, 0, 1, 1, wikidataid='Q3', region='Auvergne', name_sv='Ain', name_de='Ain', name_fr='Ain'),
+        ruta('FRA-2', 'FRA', 'Allier', 1, 0, 2, 1, wikidataid='Q4', region='Auvergne'),
+        ruta('FRA-3', 'FRA', 'Nord', 2, 0, 3, 1, wikidataid='Q5'),
+        ruta('SWE-1', 'SWE', 'Skåne', 5, 0, 6, 1, wikidataid='Q6'),
+        ruta('SWE-2', 'SWE', 'Halland', 6, 0, 7, 1, wikidataid='Q7'),
+        ruta('KEN-1', 'KEN', 'Kisumu', 10, 0, 11, 1, wikidataid=None, wikipedia='http://en.wikipedia.org/wiki/Kisumu_County', name_local='Kisumu kaunti'),
+        ruta('KEN-2', 'KEN', 'Nairobi', 11, 0, 12, 1, wikidataid='Q9'),
+        ruta('SOL-1', 'SOL', 'Ensam', 20, 0, 21, 1, wikidataid='Q10')]}
+
+    def handelse(i, x, y):
+        return {'id': i, 'category': 'krig', 'start': 1500, 'location': {'type': 'Point', 'coordinates': [x, y]}, 'review': 'source-checked'}
+    handelser = [handelse(f'h{i}', x, 0.5) for i, x in enumerate([0.5, 1.5, 1.6, 2.5, 5.5, 5.6, 6.5, 10.5, 10.6, 20.5, 20.6])]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        (tmp / 'ne.geojson').write_text(json.dumps(ne), encoding='utf-8')
+        (tmp / 'e.json').write_text(json.dumps({'events': handelser}), encoding='utf-8')
+        rk = hl.regionkort_urval(tmp / 'ne.geojson', tmp / 'e.json', minst=2)
+        e = {x['adm1']: x for x in rk['enheter']}
+        check(set(e) == {'FRA-2', 'KEN-1'}, f'regionkort: minst 2 händelser, inte Sverige, inte landet självt: {sorted(e)}')
+        check(e['KEN-1']['qid'] is None and e['KEN-1']['ne_wikipedia'].endswith('Kisumu_County') and e['KEN-1']['ne']['lokalt'] == 'Kisumu kaunti',
+              f'regionkort: utan wikidataid används Natural Earths artikellänk: {e["KEN-1"]}')
+        g = rk['grupper']
+        check(len(g) == 1 and g[0]['nyckel'] == 'FRA:Auvergne' and g[0]['handelser'] == 3 and g[0]['medlemmar'] == ['Q3', 'Q4'],
+              f'regionkort: grupp av två enheter med summan av händelserna: {g}')
+        check(not rk['grupper'][0]['qid'], 'regionkort: gruppens qid sätts först efter svaret')
+        poster = hl.regionkort_forsta_poster(rk)
+        check(len(poster) == 2 and 'query.wikidata.org' in poster[0]['ref'], f'regionkort: första varvet är en fråga för enheterna och en för föräldrarna: {len(poster)}')
+        check('wdt:P131/wdt:P131?' in hl.regionkort_foralder_fraga(['Q3']) and 'wd:Q3' in hl.regionkort_foralder_fraga(['Q3']), 'regionkort: föräldrafrågan')
+        fraga = hl.regionkort_fraga(['Q4'])
+        check(all(x in fraga for x in ('P1448', 'P1705', 'P300', 'P41', 'P94', 'wiki:sv', 'wiki:fr', 'LANG(?varde) IN ("sv", "en", "de", "es", "fr")')), 'regionkort: frågan')
+        # föräldrasvar: Auvergne (Q100) ligger över båda, Rhône-Alpes (Q101) bara över en
+        (tmp / (hl.REGIONKORT_FORALDRAR + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            {'q': {'value': wd + 'Q3'}, 'omr': {'value': wd + 'Q100'}, 'etikett': {'value': 'Auvergne'}},
+            {'q': {'value': wd + 'Q4'}, 'omr': {'value': wd + 'Q100'}, 'etikett': {'value': 'Auvergne'}},
+            {'q': {'value': wd + 'Q3'}, 'omr': {'value': wd + 'Q101'}, 'etikett': {'value': 'Rhône-Alpes'}},
+            {'q': {'value': wd + 'Q3'}, 'omr': {'value': wd + 'Q102'}, 'etikett': {'value': 'AUVERGNE'}}]}}), encoding='utf-8')
+        hl.regionkort_los_grupper(tmp, rk)
+        check(rk['grupper'][0]['qid'] == 'Q100', f'regionkort: gruppen paras med området som flest enheter hör till: {rk["grupper"]}')
+        check(hl.regionkort_alla_qids(rk) == (['Q4'], ['Q100']), f'regionkort: qids {hl.regionkort_alla_qids(rk)}')
+        # huvudsvaret
+        b = lambda q, eg, v, **x: dict({'q': {'value': wd + q}, 'egenskap': {'value': eg}, 'varde': {'value': v}}, **{k: {'value': w} for k, w in x.items()})
+        fil = 'http://commons.wikimedia.org/wiki/Special:FilePath/'
+        (tmp / (hl.REGIONKORT_SVAR + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            b('Q4', 'namn:en', 'Allier'), b('Q4', 'namn:fr', 'Allier'), b('Q4', 'officiellt:fr', 'Département de l\'Allier'), b('Q4', 'P300', 'FR-03'),
+            b('Q4', 'P625', 'Point(3.1 46.4)'), b('Q4', 'P31', wd + 'Q6465'),
+            b('Q4', 'P41', fil + 'Drapeau%20Allier.svg', rang=rang + 'NormalRank'), b('Q4', 'P41', fil + 'Gammal.svg', rang=rang + 'NormalRank', slut='1900-01-01T00:00:00Z'),
+            b('Q4', 'P41', fil + 'Fel.svg', rang=rang + 'DeprecatedRank'), b('Q4', 'P94', fil + 'Blason%20Allier.svg', rang=rang + 'PreferredRank'),
+            b('Q4', 'wiki:sv', 'https://sv.wikipedia.org/wiki/Allier'), b('Q4', 'wiki:fr', 'https://fr.wikipedia.org/wiki/Allier_(d%C3%A9partement)'),
+            b('Q3', 'namn:sv', 'Ain'), b('Q3', 'wiki:en', 'https://en.wikipedia.org/wiki/Ain')]}}), encoding='utf-8')
+        (tmp / (hl.REGIONKORT_GRUPPER + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            b('Q100', 'namn:en', 'Auvergne'), b('Q100', 'namn:sv', 'Auvergne'), b('Q100', 'wiki:en', 'https://en.wikipedia.org/wiki/Auvergne_(region)')]}}), encoding='utf-8')
+        svar = hl.regionkort_alla_svar(tmp, rk)
+        s = svar['Q4']
+        check([f['commons'] for f in s['flaggor']] == ['File:Drapeau Allier.svg', 'File:Gammal.svg'] and [v['commons'] for v in s['vapen']] == ['File:Blason Allier.svg'],
+              f'regionkort: gällande flagga först, utfasad bort: {s["flaggor"]}')
+        check(s['P300'] == ['FR-03'] and s['koord'] == 'Point(3.1 46.4)' and s['wiki'] == {'sv': 'Allier', 'fr': 'Allier (département)'}, f'regionkort: egenskaperna {s}')
+        check(hl.regionkort_artikel(s) == ('sv', 'Allier') and hl.regionkort_artikel(svar['Q100']) == ('en', 'Auvergne (region)'), 'regionkort: engelska först, annars sv, de, es, fr')
+        check(hl.regionkort_artikel(None, 'http://en.wikipedia.org/wiki/Kisumu_County') == ('en', 'Kisumu County') and hl.regionkort_artikel({'wiki': {}}) is None
+              and hl.regionkort_artikel(None) is None, 'regionkort: Natural Earths länk bara när Wikidata-posten saknas')
+        check(hl.wikipedia_url_sprak('sv', 'Allier').startswith('https://sv.wikipedia.org/w/api.php?') and hl.wikipedia_url_sprak('en', 'Allier') == hl.wikipedia_url('Allier')
+              and hl.wikipedia_filnamn_sprak('en', 'Allier') == hl.wikipedia_filnamn('Allier') and hl.wikipedia_filnamn_sprak('sv', 'Allier').startswith('wikipedia-sv__'),
+              'regionkort: artikeladress och filnamn per språk')
+        mal = hl.regionkort_mal(rk)
+        media = hl.regionkort_media_poster(mal, svar, annan={hl.wikipedia_url('Auvergne (region)'): 'lander-2/x.json'})
+        refs = [p['ref'] for p in media]
+        check('File:Blason Allier.svg' in refs and hl.wikipedia_url_sprak('sv', 'Allier') in refs and hl.wikipedia_url('Kisumu County') in refs
+              and hl.wikipedia_url('Auvergne (region)') not in refs, f'regionkort: artiklar och emblem, men inte det som redan finns i en annan mapp: {refs}')
+        # namn: Wikidata, Natural Earth, engelska, lokalt
+        namn, kalla, lokalt = hl.regionnamn({'sv': 'Ne-sv', 'lokalt': 'Lokal'}, {'namn': {'en': 'En', 'fr': 'Fr'}, 'officiellt': {'ar': 'Arabiskt'}, 'inhemskt': {}})
+        check(namn == {'sv': 'Ne-sv', 'en': 'En', 'de': 'En', 'es': 'En', 'fr': 'Fr'} and kalla == {'sv': 'natural-earth', 'en': 'wikidata', 'de': 'engelska', 'es': 'engelska', 'fr': 'wikidata'}
+              and lokalt == 'Arabiskt', f'regionkort: namnordning {namn} {kalla}')
+        namn, kalla, _ = hl.regionnamn({'lokalt': 'Lokal'}, None)
+        check(namn == {l: 'Lokal' for l in hl.SPRAK} and set(kalla.values()) == {'lokalt'}, 'regionkort: bara lokalt namn finns')
+        check(hl.regionnamn({}, None)[0] == {}, 'regionkort: inget namn alls')
+        # manifest
+        index = {'filer': [{'ref': 'File:Blason Allier.svg', 'status': 'ok', 'fil': 'Q4__Blason_Allier.svg'},
+                           {'ref': hl.wikipedia_url_sprak('sv', 'Allier'), 'status': 'ok', 'fil': 'wikipedia-sv__Allier.json'}]}
+        m = hl.skriv_regionkort_manifest(tmp, rk, index, {hl.wikipedia_url('Auvergne (region)'): 'lander-2/wikipedia__Auvergne_(region).json'}, idag='2026-12-15', minst=2)
+        r = {x['adm1']: x for x in m['regioner']}
+        check(m['schema'] == 'historia-globen/regionkort-inkommande@1' and set(r) == {'FRA-2', 'KEN-1', 'FRA:Auvergne'}, f'regionkort: manifestets regioner {sorted(r)}')
+        check(r['FRA-2']['artikel'] == {'sprak': 'sv', 'titel': 'Allier', 'fil': 'wikipedia-sv__Allier.json'} and r['FRA-2']['vapen'][0]['fil'] == 'Q4__Blason_Allier.svg'
+              and r['FRA-2']['flaggor'][0]['fil'] is None, f'regionkort: artikel och emblem med filen: {r["FRA-2"]["artikel"]}')
+        check(r['FRA:Auvergne']['grupp'] is True and r['FRA:Auvergne']['artikel']['var'] == 'annan mapp' and r['FRA:Auvergne']['artikel']['fil'].startswith('lander-2/'),
+              f'regionkort: gruppens artikel finns i en annan mapp: {r["FRA:Auvergne"]["artikel"]}')
+        k = m['kontroll']
+        check(k['utanWikidata'] == ['KEN-1'] and 'KEN-1' in k['utanArtikel'] and k['gruppUtanWikidata'] == [] and 'FRA-2' in k['namnReserv']['de'], f'regionkort: kontrollrutan {k}')
+        check(r['KEN-1']['namn']['en'] == 'Kisumu' and r['KEN-1']['namnKalla']['en'] == 'natural-earth' and r['KEN-1']['lokaltNamn'] == 'Kisumu kaunti',
+              f'regionkort: namn utan Wikidata-post {r["KEN-1"]["namn"]}')
+        check(len(m['sparqlFiler']) == 3, f'regionkort: tre SPARQL-filer {m["sparqlFiler"]}')
+        # redan hämtade i en annan mapp
+        (tmp / 'lander-2').mkdir()
+        (tmp / 'lander-2' / 'a.json').write_text('{}', encoding='utf-8')
+        (tmp / 'lander-2' / 'index.json').write_text(json.dumps({'schema': hl.SCHEMA, 'filer': [{'ref': 'r1', 'status': 'ok', 'fil': 'a.json'}, {'ref': 'r2', 'status': 'ok', 'fil': 'saknas.json'}]}), encoding='utf-8')
+        check(hl.redan_hamtade_filer(tmp) == {'r1': 'lander-2/a.json'} and hl.redan_hamtade_filer(tmp, utom='lander-2') == {}, 'regionkort: redan hämtat i en annan mapp')
 
 
 def jordens_historia():

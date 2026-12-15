@@ -1,6 +1,6 @@
 # Förstudie: hur många regioner klarar kravet på fem händelser? Regionkort (#579)
 
-**Datum:** 2026-12-15. **Status:** förslag till DasKrokodil. Inget regionkort är byggt, ingen data i `data/` är ändrad, inga issues är skapade. **Frågan:** beslutet [2026-11-14](../beslut/2026-11-14-regionniva-per-land.md) säger att en region bara tas med när det finns en berättelse och minst fem synliga, källkontrollerade händelser. Hur många regioner i världen klarar det i dag, vilka ligger närmast, och hur många byggbatcher blir det?
+**Datum:** 2026-12-15. **Status:** förslag till DasKrokodil. Inget regionkort är byggt och ingen data i `data/` är ändrad. Underissuena U1–U15 är skapade (punkt 9) och hämtningsläget `--regionkort` (U9) är skrivet (punkt 6). **Frågan:** beslutet [2026-11-14](../beslut/2026-11-14-regionniva-per-land.md) säger att en region bara tas med när det finns en berättelse och minst fem synliga, källkontrollerade händelser. Hur många regioner i världen klarar det i dag, vilka ligger närmast, och hur många byggbatcher blir det?
 
 Bygger på [förstudien 2026-11-14](../granskningar/2026-11-14-forstudie-regioner-i-varlden.md), [planeringen 2026-11-12](../granskningar/2026-11-12-planering-regionhistoria.md), [beslutet om länderna före regionerna](../beslut/2026-11-12-landerna-fore-regionerna.md), [Hämta hemifrån, regioner](../hamta-lokalt.md) och utkasten i `data/utkast/regioner/` (#3674). Det som redan är beslutat upprepas inte. Mätningen görs av det nya verktyget `tools/regioner_tackning.py` (prov: `tests/regioner-tackning-test.py`); alla tal här kan köras om med kommandot i punkt 2.
 
@@ -361,31 +361,31 @@ Dessutom 55 regioner med fyra och 105 med tre händelser (punkt 3.4). Den störs
 
 ## 6. Nedladdning: vad som saknas och kommandot hemma
 
-Hämtningar från Wikimedia och Wikidata görs hemma (429 från molnet, [beslutet 2026-12-09](../beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md)). Ingen hämtning är gjord här.
+Hämtningar från Wikimedia och Wikidata görs hemma (429 från molnet, [beslutet 2026-12-09](../beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md)). Ingen hämtning till `inkommande/` är gjord här; Wikidata-frågorna för det nya läget är bara provkörda (punkten nedan).
 
 **Underlaget efter `lander-1` och `lander-2`.** För 122 av 146 kandidater finns Wikidata-posten och artikelinledningen (`wikipedia__*.json`), och namn på alla fem språk finns för samtliga (Natural Earth och Wikidata tillsammans; de fylls inte på, appen visar `en` och sedan `sv` när ett språk saknas). Det som saknas (24 kandidater):
 
 | Land | Kandidater som saknar underlag | Orsak | Hämtbart med dagens verktyg? |
 |---|---|---|---|
 | Danmark | Syddanmark, Själland, Hovedstaden | Landet ingår varken i `lander-1` (länder utan landskort då) eller `lander-2` (53 koder) | Ja, kommandot nedan |
-| Italien | Neapel, Rom, Florens | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Grönland | Sermersooq, Kujalleq | Ingår inte i landlistan som `--lander` bygger på (självständiga stater med ISO-nummer) | Nej, nytt läge (U9) |
-| Island | Suðurland, Reykjavík | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Belgien | Brysselregionen | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Frankrike | Paris | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Konungariket Nederländerna | Noord-Holland | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Kosovo | Priština | Ingår inte i landlistan som `--lander` bygger på (självständiga stater med ISO-nummer) | Nej, nytt läge (U9) |
-| Lettland | Riga | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Litauen | Vilnius | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Malta | Rabat | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Peru | Lima (två enheter) | Två Lima-enheter: den ena paras bara via koordinat, den andra saknar parning; kontrollera mot ISO-koderna | Nej, nytt läge (U9) |
-| Saudiarabien | Al-Madinah | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Spanien | Cádiz | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Storbritannien | Westminster | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Taiwan | Taipei | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Nej, nytt läge (U9) |
-| Tonga | Tongatapu | Artikeln för Tongatapu hämtades inte (posten finns) | Nej, nytt läge (U9) |
+| Italien | Neapel, Rom, Florens | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Grönland | Sermersooq, Kujalleq | Ingår inte i landlistan som `--lander` bygger på (självständiga stater med ISO-nummer) | Ja, `--regionkort` (U9) |
+| Island | Suðurland, Reykjavík | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Belgien | Brysselregionen | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Frankrike | Paris | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Konungariket Nederländerna | Noord-Holland | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Kosovo | Priština | Ingår inte i landlistan som `--lander` bygger på (självständiga stater med ISO-nummer) | Ja, `--regionkort` (U9) |
+| Lettland | Riga | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Litauen | Vilnius | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Malta | Rabat | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Peru | Lima (två enheter) | Två Lima-enheter: den ena paras bara via koordinat, den andra saknar parning; kontrollera mot ISO-koderna | Ja, `--regionkort` (U9) |
+| Saudiarabien | Al-Madinah | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Spanien | Cádiz | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Storbritannien | Westminster | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Taiwan | Taipei | Wikidatas lista är en annan nivå än Natural Earth (punkt 4.1) | Ja, `--regionkort` (U9) |
+| Tonga | Tongatapu | Artikeln för Tongatapu hämtades inte (posten finns) | Ja, `--regionkort` (U9) |
 
-**Kommando hemma för Danmark** (fem regioner, artikelinledningar och namn; cirka en halvtimme, kör om samma kommando efter ett avbrott):
+**Danmark ensamt** (behövs inte om du kör `--regionkort` längre ner; fem regioner, artikelinledningar och namn; cirka en halvtimme, kör om samma kommando efter ett avbrott):
 
 ```bash
 python3 tools/hamta_lokalt.py --namn lander-3 --lander DK --regioner --push
@@ -393,7 +393,15 @@ python3 tools/hamta_lokalt.py --namn lander-3 --lander DK --regioner --push
 
 Skriv sedan till Claude Code: "Grenen `inkommande/lander-3` finns". Beslutet 2026-11-14 säger att Danmark på regionnivå är "land räcker", så hämtningen behövs inte före ett beslut om Danmark; den är en förberedelse.
 
-**Allt annat kräver ett nytt läge i `tools/hamta_lokalt.py`.** `--lander ... --regioner` frågar Wikidata efter första nivån (P150), och den är fel nivå i de 12 länderna i punkt 4.1 (och Grönland och Kosovo är inte med i landlistan). Skript för stora hämtningar ska finnas ([beslutet 2026-12-10](../beslut/2026-12-10-skript-for-stora-hamtningar.md)), så förslaget (U9) är ett läge som själv hittar vad som återstår ur tabellfilen ovan: kandidaternas `adm1` och ISO 3166-2-kod (Natural Earths `iso_3166_2`) slås upp i Wikidata (P300) och ger namn, koordinat, artikelinledning och regionens flagga och vapen (P41 och P94, högst två var från Commons, som i tredje varvet för länder). Det läget finns inte än, så det finns inget kommando att ge dig för dem; U9 skriver det med prov, och du får då kommandot i ett kodblock.
+**Allt annat hämtas med det nya läget `--regionkort` (U9, [#3759](https://github.com/DasKrokodil/historia-globen/issues/3759)).** `--lander ... --regioner` frågar Wikidata efter första nivån (P150), och den är fel nivå i de 12 länderna i punkt 4.1 (och Grönland och Kosovo är inte med i landlistan). Skript för stora hämtningar ska finnas ([beslutet 2026-12-10](../beslut/2026-12-10-skript-for-stora-hamtningar.md)), så läget räknar själv ut vad som återstår: det läser `data/events.json` och Natural Earth, tar varje region med minst tre synliga händelser (306 i dag, varav 146 med minst fem; Sveriges landskap hoppas över) och parar dem med Wikidata via Natural Earths eget fält `wikidataid` (302 av 306 har det; resten får Natural Earths artikellänk eller bara namn). Frankrikes, Italiens och Spaniens enheter slås ihop till regioner (16 grupper), och gruppens Wikidata-post hittas via överordnat område (P131). För varje region hämtas namn på fem språk (saknas ett språk används engelska, annars lokalt namn, och `regionkort.json` säger vilket), ISO 3166-2, typ, koordinat, grundande, artikelns inledning (engelska, annars sv, de, es eller fr) och högst två flaggor och två vapen från Commons. Det som redan hämtats i `lander-1` och `lander-2` hämtas inte igen. Frågorna är provkörda mot Wikidata från molnet; artiklar och bilder kunde inte hämtas här (429), så den delen är provad med falska svar.
+
+**Kommando hemma** (cirka 300 regioner, 1–2 timmar; kör om samma kommando efter ett avbrott):
+
+```bash
+python3 tools/hamta_lokalt.py --namn regionkort-1 --regionkort --original --push
+```
+
+Skriv sedan till Claude Code: "Grenen `inkommande/regionkort-1` finns". Danmarks regioner ingår, så kommandot för `lander-3` ovan behövs inte. Beskrivning och flaggor: [docs/hamta-lokalt.md](../hamta-lokalt.md).
 
 **Flaggor och vapen för regioner är inte hämtade alls.** `lander-1` och `lander-2` hämtade bara landets egna (högst två per land). Du bad 2026-11-10 om regionens flagga och vapen på korten, så beslut 7 gäller om det kravet står kvar; de behöver i så fall hämtas för R1 först. Vapen har juridiska varningar på Commons (planeringen 2026-11-12, förslaget om licens- och symbolgranskare); de kontrolleras per fil.
 
@@ -420,25 +428,25 @@ Förslag, inget är beslutat. Svara ja eller nej per punkt.
 
 ## 9. Förslag på underissues
 
-Inga issues är skapade. Skapas de, får de `beslut-krävs` och inte `redo`. Modellnivå enligt beslutet 2026-11-02: Opus för källor, historiska fakta och beslut, Sonnet medium för skript och normalt dataarbete, Sonnet high för gränssnitt. Storlek: S under en dag, M en till tre dagar, L flera pull requests.
+Issuen är skapade 2026-12-15 (efter ditt ja), med `beslut-krävs` och utan `redo`; U9 är tagen och har `pågår`. Modellnivå enligt beslutet 2026-11-02: Opus för källor, historiska fakta och beslut, Sonnet medium för skript och normalt dataarbete, Sonnet high för gränssnitt. Storlek: S under en dag, M en till tre dagar, L flera pull requests.
 
 | # | Titel | Batch | Beror på | Storlek | Modellnivå |
 |---|---|---|---|---|---|
-| U1 | Regionkort R1: pilot om fem regioner (Kalifornien, New South Wales, Kyoto, Västra Kapprovinsen, Cusco) | R1 | Beslut 1–3, 7, 8 | M | Opus för texterna, Sonnet medium för data och gränser |
-| U2 | Regionkort R2: Indien, Pakistan, Turkiet, Irak (10) | R2 | U1 | M | Opus |
-| U3 | Regionkort R3: Amerika (15) | R3 | U1 | L | Opus |
-| U4 | Regionkort R4: Kina, Japan, Sydkorea (11) | R4 | U1 | M–L | Opus |
-| U5 | Regionkort R5: Australien och Vanuatu (6) | R5 | U1 | M | Opus |
-| U6 | Regionkort R6: Egypten, Etiopien, Sydafrika, Niger (9) | R6 | U1 | M | Opus |
-| U7 | Regionkort R7: Mellaneuropa (14) | R7 | U1, U6 | L | Opus |
-| U8 | Regionkort R8: övriga Europa (6) | R8 | U7 | M | Opus |
-| U9 | Hämta regionunderlag per kandidat (ISO 3166-2, artikelinledning, flagga och vapen) i `hamta_lokalt.py` med prov, och Danmark (`lander-3`) | Alla | Beslut 4, 7 | M, därefter hämtning hemma | Sonnet medium |
-| U10 | Regionnivå för Frankrike, Italien, Spanien: öppna officiell regionlista och lär `platser_gransar.py` slå ihop enheter via `region` | Efter R8 | Beslut 4 | M–L | Opus för källkontrollen, Sonnet medium för verktyget |
-| U11 | Täckning: en händelse till varje region med fyra händelser (55 st) och de tunna kandidaterna (38 st), efter världsdel | Före R2–R8 | — | L (omgångar om högst 12 per PR) | Opus för källor, Sonnet medium |
-| U12 | Täckning: Afrika och Asien för regionerna med tre och fyra händelser (länka #2880) | Före R6 | #2880 | L | Opus |
-| U13 | Beslut: bredd för regionkort (minst tre perioder, mindre än hälften krig) som riktlinje | — | Beslut 2 | S | Opus |
-| U14 | Beslut: omstridda regioner (Västbanken, Jerusalem, Priština, Taipei, Tibet, Xinjiang) | Efter R8 | Beslut 5 | S | Opus |
-| U15 | Beslut: Nya Zeelands regionnivå (regioner eller iwi) | Efter R5 | Beslut 6 | S | Opus |
+| U1 (#3751) | Regionkort R1: pilot om fem regioner (Kalifornien, New South Wales, Kyoto, Västra Kapprovinsen, Cusco) | R1 | Beslut 1–3, 7, 8 | M | Opus för texterna, Sonnet medium för data och gränser |
+| U2 (#3752) | Regionkort R2: Indien, Pakistan, Turkiet, Irak (10) | R2 | U1 | M | Opus |
+| U3 (#3753) | Regionkort R3: Amerika (15) | R3 | U1 | L | Opus |
+| U4 (#3754) | Regionkort R4: Kina, Japan, Sydkorea (11) | R4 | U1 | M–L | Opus |
+| U5 (#3755) | Regionkort R5: Australien och Vanuatu (6) | R5 | U1 | M | Opus |
+| U6 (#3756) | Regionkort R6: Egypten, Etiopien, Sydafrika, Niger (9) | R6 | U1 | M | Opus |
+| U7 (#3757) | Regionkort R7: Mellaneuropa (14) | R7 | U1, U6 | L | Opus |
+| U8 (#3758) | Regionkort R8: övriga Europa (6) | R8 | U7 | M | Opus |
+| U9 (#3759) | Hämta regionunderlag per kandidat (ISO 3166-2, artikelinledning, flagga och vapen): läget `--regionkort` i `hamta_lokalt.py` med prov (skrivet, väntar på hämtning hemma) | Alla | Beslut 4, 7 | M, därefter hämtning hemma | Sonnet medium |
+| U10 (#3760) | Regionnivå för Frankrike, Italien, Spanien: öppna officiell regionlista och lär `platser_gransar.py` slå ihop enheter via `region` | Efter R8 | Beslut 4 | M–L | Opus för källkontrollen, Sonnet medium för verktyget |
+| U11 (#3761) | Täckning: en händelse till varje region med fyra händelser (55 st) och de tunna kandidaterna (38 st), efter världsdel | Före R2–R8 | — | L (omgångar om högst 12 per PR) | Opus för källor, Sonnet medium |
+| U12 (#3762) | Täckning: Afrika och Asien för regionerna med tre och fyra händelser (länka #2880) | Före R6 | #2880 | L | Opus |
+| U13 (#3763) | Beslut: bredd för regionkort (minst tre perioder, mindre än hälften krig) som riktlinje | — | Beslut 2 | S | Opus |
+| U14 (#3764) | Beslut: omstridda regioner (Västbanken, Jerusalem, Priština, Taipei, Tibet, Xinjiang) | Efter R8 | Beslut 5 | S | Opus |
+| U15 (#3765) | Beslut: Nya Zeelands regionnivå (regioner eller iwi) | Efter R5 | Beslut 6 | S | Opus |
 
 ## 10. Vad som inte är gjort eller kontrollerat
 
@@ -447,6 +455,6 @@ Inga issues är skapade. Skapas de, får de `beslut-krävs` och inte `redo`. Mod
 - Världsdelen är grov (`region()`), huvudstadsmärket bygger på Wikidatas koordinat för nuvarande huvudstad, och "tunn" är mitt förslag, inte ett beslut.
 - Kustmarginalen följer appens regel men inte grannlandspolygonerna (`boundary.neighbours`) och `includeEvents`; mot appens landskort skiljer sig 33 av 197 länder (de flesta med 1–2, punkt 2).
 - Ingen officiell källa för regionnivån per land är öppnad (som förstudien 2026-11-14 sa). Det jag säger om vad Natural Earths enheter är kommer från Natural Earths egna fält (`type_en`, `region`), Wikidatas P31 och storleken på de två listorna.
-- Ingen hämtning från Wikimedia eller Wikidata är gjord, ingen expert (historiker, geograf, språk) är kallad, och ingen text i `data/` är skriven. Underlaget i `lander-1` och `lander-2` är inte granskat av en människa.
+- Ingen hämtning av filer från Wikimedia är gjord (Wikidata-frågorna för `--regionkort` är provkörda, 429 stoppade artiklar och bilder), ingen expert (historiker, geograf, språk) är kallad, och ingen text i `data/` är skriven. Underlaget i `lander-1` och `lander-2` är inte granskat av en människa.
 
 Berör: [#579](https://github.com/DasKrokodil/historia-globen/issues/579), [#1568](https://github.com/DasKrokodil/historia-globen/issues/1568), [#1274](https://github.com/DasKrokodil/historia-globen/issues/1274), [#2880](https://github.com/DasKrokodil/historia-globen/issues/2880), [#3674](https://github.com/DasKrokodil/historia-globen/issues/3674), [`docs/omstridda-granser.md`](../omstridda-granser.md).
