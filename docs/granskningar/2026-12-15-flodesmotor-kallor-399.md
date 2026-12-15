@@ -111,6 +111,33 @@ Historia-globen
 5. Ska jag skicka ett meddelande till författarna om raden "West Central Africa – Caribbean 1850–70" i Data8 (du skickar själv; jag skriver utkastet)?
 6. Ska jag be om tillstånd hos SlaveVoyages enligt utkastet ovan (du skickar själv)?
 
+## Beslut och utkast till meddelande till författarna
+
+DasKrokodil svarade 2026-12-15 "gör som rekommenderat": **ja** på fråga 1, 4, 5 och 6, **nej** på fråga 2 och 3. Se [beslutet](../beslut/2026-12-15-flodets-siffror-slavhandeln.md). Inget byggs nu.
+
+Utkast till meddelande om felet i Data8 (DasKrokodil skickar själv; kontaktuppgifter står i artikeln):
+
+```
+Subject: Possible error in Data8 of "Slave Routes Datasets, 1650s-1860s" (route 72 late) and a licensing question
+
+Dear Professor Manning and Dr Liu,
+
+I am writing on behalf of Historia-globen, a non-commercial, open-source educational web project. We use your estimates for route 5-2 (Bight of Benin to the Caribbean, 1650-1869) from "Research Note on Captive Atlantic Flows" (JWSR 26(1), 2020) and the CC0 dataset on Harvard Dataverse (doi:10.7910/DVN/6HLXO3, version 4). Thank you for making them openly available.
+
+While checking the dataset against the article we noticed what looks like an error in sheet Data8:
+
+- Row "West Central Africa - Caribbean 1850-70" (route 72 late): the parameter column gives 686.27 embarked per voyage (as in Table 3 and Table 5 of the article), but the decade values equal voyages times 352.09 (the value for route 72): 1850s 86,262 = 245 x 352.09, and 1860s 24,294 = 69 x 352.09. With 686.27 they would be about 168,100 and 47,300. Table 5 of the article gives 314 voyages x 686 = about 215,000 departures for this route; Data8 gives 110,556.
+- As a consequence the 1850s and 1860s decade totals in Data8 (159,328 and 49,297 embarked) differ from Table 4 of the article (241,556 and 72,356).
+- The "TOTALS" columns of Data8 do not equal the sum of the decade columns for several routes (for example route 74: 2,401,544 against 2,690,579 embarked; lost at sea 649,149 against 246,024).
+- For route 52 late, embarked minus lost does not equal arrived in the 1850s (24,834 - 3,477 = 21,357, against 21,527 in the sheet).
+
+Could you confirm whether this is an error, and whether a corrected version is planned? We would also like to confirm that the dataset may be used, with credit to you, in our CC BY 4.0 data set, as the CC0 statement on Dataverse indicates.
+
+Thank you,
+[name]
+Historia-globen
+```
+
 ## Mätning på en riktig telefon (villkor 4, gör DasKrokodil)
 
 **Provläget visas inte på historiagloben.se.** Provdatan i `tests/fixtures/flodesprov.json` publiceras inte (avsiktligt: de är påhittade), så adressen `https://historiagloben.se/?flodesprov=1#y=1750&l=routes` visar inget flöde; sidan skriver bara en varning i konsolen. Produktionsadressen enligt [DEPLOYMENT.md](../DEPLOYMENT.md) är historiagloben.se. Mätningen görs därför från din dator över wifi.
