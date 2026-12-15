@@ -9472,6 +9472,9 @@
     {"id": "wd-q107216207", "title": "Moroni Old Friday Mosque (Q107216207) – Wikidata", "url": "https://www.wikidata.org/wiki/Q107216207", "license": "CC0", "checked": "2026-12-14"},
     {"id": "wd-q3901", "title": "Moroni (Q3901) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3901", "license": "CC0", "checked": "2026-12-14"},
     {"id": "wd-q691016", "title": "Mutsamudu (Q691016) – Wikidata", "url": "https://www.wikidata.org/wiki/Q691016", "license": "CC0", "checked": "2026-12-14"},
-    {"id": "wd-q3551727", "title": "University of the Comoros (Q3551727) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3551727", "license": "CC0", "checked": "2026-12-14"}
+    {"id": "wd-q3551727", "title": "University of the Comoros (Q3551727) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3551727", "license": "CC0", "checked": "2026-12-14"},
+    {"id": "manning-liu-2020-jwsr", "title": "Manning och Liu (2020): Research Note on Captive Atlantic Flows: Estimating Missing Data by Slave-Voyage Routes, Journal of World-Systems Research 26(1), 103–125 (tabell 3–5; väg 5-2 Beninbukten–Karibien)", "url": "https://jwsr.pitt.edu/ojs/jwsr/article/view/971", "license": "CC BY 4.0", "checked": "2026-12-15"},
+    {"id": "manning-liu-slavvag-dataverse", "title": "Manning och Liu: Slave Routes Datasets, 1650s–1860s, Harvard Dataverse, version 4 (februari 2026), bladet Data8: förslavade per väg och årtionde (doi:10.7910/DVN/6HLXO3)", "url": "https://doi.org/10.7910/DVN/6HLXO3", "license": "CC0 1.0", "checked": "2026-12-15"},
+    {"id": "wp-bight-of-benin", "title": "Bight of Benin – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bight_of_Benin", "license": "CC BY-SA 4.0", "checked": "2026-12-15"}
   ]
 }
