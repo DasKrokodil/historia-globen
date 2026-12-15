@@ -158,3 +158,24 @@ test('flöde i data/routes/ har källor för varje period och en flowUnit (inga 
     }
   }
 });
+
+test('slavhandelns flöde i datan: Beninbukten–Karibien håller ihop med källans summa och ger rätt antal prickar (#399)', () => {
+  const r = read('data/routes/slavhandeln.json').routes.find(x => x.id === 'slavhandel-triangeln');
+  const leg = r.legs.find(l => l.flow);
+  assert.ok(leg, 'etappen Ouidah–Kingston har flow');
+  assert.equal(r.legs.filter(l => l.flow).length, 1, 'bara den etapp som källans väg 5-2 motsvarar har flow');
+  assert.deepEqual(leg.path[0], [2.1, 6.25], 'riktningen: etappen börjar i Ouidah (Beninbukten) och slutar i Kingston, som väg 5-2 (embarkation → ankomst)');
+  assert.deepEqual(leg.path.at(-1), [-76.8, 17.92]);
+  // Manning och Liu (2020), tabell 5: väg 5-2 har 921 134 embarkerade 1650–1869; spannet [kom fram, embarkerade] ska rymma den
+  const lo = leg.flow.reduce((n, p) => n + p.people[0], 0);
+  const hi = leg.flow.reduce((n, p) => n + p.people[1], 0);
+  assert.ok(lo <= 921134 && 921134 <= hi, `summan ${lo}–${hi} rymmer tabell 5 (921 134)`);
+  for (const p of leg.flow) assert.ok(p.people[0] <= p.people[1] && p.to - p.from === 9, 'ett årtionde per period, lägst före högst');
+  const l = new LinesLayer([r]);
+  l.flowOn = true;
+  l.update({ year: 1725 });
+  assert.equal(l.flowCount(), 99, 'år 1725: spannets lägsta värde 99 000 delat med 1 000');
+  assert.deepEqual(l.flowLegend(), { flow: { units: [1000], prov: false } });
+  l.update({ year: 1600 });
+  assert.equal(l.flowCount(), 0, 'före 1650 finns ingen källa och därmed inga prickar');
+});
