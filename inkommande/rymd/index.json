@@ -1,0 +1,39 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://astrogeology.usgs.gov/ckan/dataset/7131d503-cdc9-45a5-8f83-5126c0fd397e/resource/5ea881c6-01b3-41fa-a7af-42d2131b54f1/download/mars_viking_mdim21_clrmosaic_1km.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mars-viking-mdim21-farg-1km.jpg",
+   "bytes": 36708552,
+   "sha256": "fdfcd335559c3dc67052b7e8a9565d850e336ac0d1f3ea7f5eb7826ffb44ecb2",
+   "hamtad_som": "adress",
+   "url": "https://astrogeology.usgs.gov/ckan/dataset/7131d503-cdc9-45a5-8f83-5126c0fd397e/resource/5ea881c6-01b3-41fa-a7af-42d2131b54f1/download/mars_viking_mdim21_clrmosaic_1km.jpg",
+   "datum": "2026-12-15"
+  },
+  {
+   "ref": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MARS_nomenclature_center_pts.zip",
+   "id": null,
+   "status": "ok",
+   "fil": "mars-namn.zip",
+   "bytes": 5421247,
+   "sha256": "23e524c882cef1d75b192e78d276ddfc0f8bf8b2381073e7f79e3ceec5b89320",
+   "hamtad_som": "adress",
+   "url": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MARS_nomenclature_center_pts.zip",
+   "datum": "2026-12-15"
+  },
+  {
+   "ref": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MOON_nomenclature_center_pts.zip",
+   "id": null,
+   "status": "ok",
+   "fil": "manen-namn.zip",
+   "bytes": 23845070,
+   "sha256": "fa4a265ddddae955f7aef3abbbbecfce99e170c9920c9f16c5d9b9ba91572cff",
+   "hamtad_som": "adress",
+   "url": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MOON_nomenclature_center_pts.zip",
+   "datum": "2026-12-15"
+  }
+ ],
+ "stoppad": null
+}
