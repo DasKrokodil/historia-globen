@@ -7494,6 +7494,12 @@ async function run(browser, vp) {
         // pointerenter när kartan ritas om) och hovringen räknas aldrig om. Flytta därför bort pekaren först, som en besökare gör (#2755).
         await tp.mouse.move(hover.x + 40, hover.y + 40);
         await tp.mouse.move(hover.x, hover.y);
+        // I mobilbredd skickar Firefox (isMobile) och WebKit musen som pekning, och kartans hovring räknar bara pointerType "mouse" (#3605). Når musen
+        // inte fram skickas samma pekarrörelse som PointerEvent av typen mus rakt till kartan (som i #2178); kravet är detsamma: handen (on-empire) ska uppstå.
+        const hovrad = await tp.waitForFunction(() => document.getElementById('flat-canvas').classList.contains('on-empire'), null, { timeout: 1500 }).then(() => true, () => false);
+        if (!hovrad) {
+          await tp.evaluate(({ x, y }) => document.getElementById('flat-canvas').dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', pointerId: 1, isPrimary: true, clientX: x, clientY: y, buttons: 0, bubbles: true, cancelable: true })), hover);
+        }
         await tp.waitForFunction(() => document.getElementById('flat-canvas').classList.contains('on-empire'), null, { timeout: T.step });
         if (year === 1000) {
           const hint = await tp.textContent('#empire-area-tip');
@@ -16363,6 +16369,8 @@ async function run(browser, vp) {
         return { title: t(x.title), caveat: t(x.caveat), file: x.file, ice: t(doc.layers.find(r => r.id === 'istidens-kust').keys.find(k => k.swatch === 'ice').text) };
       });
       await kp.waitForFunction(title => document.querySelector('#religion-legend .rl-title')?.textContent === title, want.title, { timeout: T.step });
+      // Källänkarna läggs i teckenförklaringen efter rubriken (Firefox läste dem före, #3605): vänta in dem; saknas de ger kontrollen sitt vanliga fel
+      await kp.waitForFunction(() => document.querySelectorAll('#religion-legend [data-image-note] a[href^="https://"]').length >= 3, null, { timeout: T.step }).catch(() => {});
       const legend = await kp.evaluate(() => {
         const lg = document.getElementById('religion-legend');
         return { hidden: lg.hidden, body: lg.querySelector('[data-image-note="istidens-kust"]')?.textContent ?? '', links: lg.querySelectorAll('[data-image-note] a[href^="https://"]').length,
@@ -16432,6 +16440,8 @@ async function run(browser, vp) {
       });
       if (!menu.text.includes(want.name) || !menu.text.includes(want.note)) throw new Error(`raden i Lager saknar namn eller märkning: "${menu.text}"`);
       await cp.waitForFunction(title => document.querySelector('#religion-legend .rl-title')?.textContent === title, want.y1500.title, { timeout: T.step });
+      // Källänkarna läggs i teckenförklaringen efter rubriken (Firefox läste dem före, #3605): vänta in dem; saknas de ger kontrollen sitt vanliga fel
+      await cp.waitForFunction(() => document.querySelectorAll('#religion-legend [data-image-note="odlad-mark"] a[href^="https://"]').length >= 1, null, { timeout: T.step }).catch(() => {});
       const legend = await cp.evaluate(() => {
         const lg = document.getElementById('religion-legend');
         const title = lg.querySelector('.rl-title');
@@ -21667,7 +21677,8 @@ async function run(browser, vp) {
     for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
       const faster = uiNyckel(lang, 'scale.faster'), slower = uiNyckel(lang, 'scale.slower');
       if (!faster || !slower || TIONDEL.test(faster + slower)) throw new Error(`${lang}: skalmeningarna saknas eller nämner en tiondel`);
-      const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
+      // Firefox med isMobile skickar ingen pekarhändelse från page.mouse (bara mousedown), så draget över skarven når aldrig tidslinjen (#3605); där provas samma 400 px utan isMobile (som i #1667)
+      const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal && BROWSER !== 'firefox' ? { isMobile: true } : {});
       try {
         await tp.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring */ } });
         await tp.goto(`${BASE}?lang=${lang}&ny=v3499-${lang}#y=1325`);
