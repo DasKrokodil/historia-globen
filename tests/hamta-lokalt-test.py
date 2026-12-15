@@ -280,6 +280,7 @@ def main():
     teman()
     lander()
     jordens_historia()
+    urls_json()
     bildsok()
     print('hamta-lokalt-test: ok')
 
@@ -785,6 +786,17 @@ def huvudstader_stader():
             man = json.loads((mapp / hl.MANIFEST).read_text(encoding='utf-8'))
             check(man['riken'][0]['helaFiler'] == [hl.hel_artikel_filnamn('Realm') + '.json', hl.hel_artikel_filnamn('Guzang') + '.json'],
                   f'hela: manifestet listar hela artiklarna: {man["riken"][0]}')
+
+
+def urls_json():
+    """--urls: ett filnamn på .json ger ett JSON-svar (typ json), andra filnamn hämtas som bild eller SVG (#3705)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / 'lista.txt'
+        f.write_text('# kommentar\nhttps://example.org/a?x=1\tartikel.json\nhttps://example.org/b.svg\tb.svg\nhttps://example.org/c\n', encoding='utf-8')
+        p = hl.las_urls(f)
+    check(len(p) == 3, f'urls: tre poster, inte {len(p)}')
+    check(p[0].get('typ') == 'json' and p[0]['filnamn'] == 'artikel.json', f'urls: .json hämtas som JSON: {p[0]}')
+    check('typ' not in p[1] and 'typ' not in p[2] and p[2]['filnamn'] is None, f'urls: övriga hämtas som förut: {p[1:]}')
 
 
 def jordens_historia():

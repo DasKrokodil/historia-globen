@@ -188,6 +188,20 @@ Det blir 187 poster: fem frågor till Wikidata och Wikipedia-artiklarna i först
 
 Skriptet väljer ingenting och skriver ingen data. Agenten öppnar källorna, jämför Wikidata och Wikipedia enligt källpolicyn och kontrollerar varje bilds licens och motiv själv innan något hamnar på globen. Sedan tar agenten bort mappen i sin pull request.
 
+### Tillägg till teman-3: hela artiklar, platskoordinater och reserverna (#3705, 2026-12-15)
+
+`inkommande/teman-3` har bara artiklarnas inledningar och inga koordinater för platser som saknar egen Wikidata-koordinat. Listan [utkast/issue-2663/hamta-teman-3-tillagg.txt](utkast/issue-2663/hamta-teman-3-tillagg.txt) hämtar det som fattas, med `--urls` (filnamn som slutar på `.json` hämtas som JSON):
+
+- hela engelska artiklar som ren text för de 36 posterna i batch 3 och 4,
+- en Wikidata-fråga om koordinaten för 14 platser,
+- hela artiklar för reserverna i batch 5 (#3731), och sidorna som gav 429 i förstudien.
+
+Det blir 52 filer, och med tre sekunders paus tar det några minuter. Avbryts det, kör samma kommando igen. Skriv sedan till Claude Code: "Grenen `inkommande/teman-4` finns".
+
+```bash
+python3 tools/hamta_lokalt.py --namn teman-4 --urls docs/utkast/issue-2663/hamta-teman-3-tillagg.txt --push
+```
+
 ## Källor för länderkort i hela världen (#3205)
 
 Länderkorten ska finnas för alla länder i världen (beslut 2026-12-10). Ett kommando hämtar källmaterialet för alla länder som ännu saknas i `data/platser.json`:

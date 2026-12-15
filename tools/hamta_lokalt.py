@@ -277,7 +277,10 @@ def las_urls(fil):
         if not rad or rad.startswith('#'):
             continue
         d = [x.strip() for x in rad.split('\t')]
-        poster.append({'ref': d[0], 'id': None, 'passa': False, 'filnamn': d[1] if len(d) > 1 and d[1] else None})
+        post = {'ref': d[0], 'id': None, 'passa': False, 'filnamn': d[1] if len(d) > 1 and d[1] else None}
+        if post['filnamn'] and post['filnamn'].lower().endswith('.json'):
+            post['typ'] = 'json'  # ett filnamn på .json hämtas som JSON-svar, inte som bild (#3705)
+        poster.append(post)
     return poster
 
 
@@ -1603,7 +1606,7 @@ def main(argv=None):
     ap.add_argument('--namn', required=True, help='namn på omgången: filerna hamnar i inkommande/<namn>/ (bokstäver, siffror, bindestreck)')
     ap.add_argument('--lista', action='append', default=[], metavar='FIL', help='referens<TAB>händelse-id per rad (som tools/bild_hamta.py)')
     ap.add_argument('--fil', action='append', default=[], metavar='File:Namn.ext', help='en Commons-fil (upprepas)')
-    ap.add_argument('--urls', action='append', default=[], metavar='FIL', help='adress<TAB>filnamn per rad, för andra källor än Commons')
+    ap.add_argument('--urls', action='append', default=[], metavar='FIL', help='adress<TAB>filnamn per rad, för andra källor än Commons (filnamn som slutar på .json hämtas som JSON, annars som bild eller SVG)')
     ap.add_argument('--bildbacklogg', action='store_true', help='alla bilder i data/utkast/bildbatch/ som ännu saknar images/events/<id>.webp')
     ap.add_argument('--bildkandidater', action='store_true', help='kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild')
     ap.add_argument('--bildsok', metavar='TEMA|ID,ID|alla',
