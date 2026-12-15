@@ -14,6 +14,8 @@ Punkt 3 i [2026-11-14-rekonstruktioner-av-manniskoarter.md](2026-11-14-rekonstru
 7. `forhistoriker` granskar varje bild (motiv, bildtext och prompt) innan den läggs in, utöver den vanliga källkontrollen.
 
 ## Omfattningen är inte avgjord
+*Avgjord samma dag, se [2026-12-15-forstudie-svar-1877.md](2026-12-15-forstudie-svar-1877.md): öppna gråa approximationer och foton med dokumenterat tillstånd från skulptören, inte egna ChatGPT-ansikten.*
+
 DasKrokodil har inte sagt om han menar **foton av museirekonstruktioner**, **egna illustrationer** eller **båda**. Det gissas inte. Förstudien i #1877 **föreslår**, och **DasKrokodil bekräftar** innan något byggs eller läggs in. Tills dess läggs ingen ansiktsrekonstruktion in i data eller `images/`.
 
 ## Hur bilderna skaffas
