@@ -1,0 +1,4790 @@
+{
+  "head" : {
+    "vars" : [ "q", "egenskap", "varde", "rang", "start", "slut" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-0300-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1850-09-09T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1845-03-03T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1912-02-14T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1919-01-12T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1952-04-25T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1395-06-14T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1824-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-04-27T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1822-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1823-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1989-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.352222222 48.856666666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-120.0 37.0)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-81.631666666 28.133333333)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-111.656944444 34.286666666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.407526 39.90403)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.385555555 49.078611111)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.041111111 48.537777777)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(126.99 37.56)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(27.937222222 37.728333333)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-97.888333333 19.003611111)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(31.0 -29.0)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.083333333 41.45)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.75 36.5)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-99.630833333 19.354166666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-3.933333333 35.25)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(33.67306 18.37528)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(144.5 -5.666666666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(174.766666666 -41.283333333)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(57.566666666 -20.25)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-72.2 19.766666666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q174844"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q200250"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q208511"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22923920"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51929311"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108178728"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35657"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35657"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35657"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q515"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q174844"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q200250"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q208511"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1066538"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1208802"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1549591"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108178728"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129268952"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1221156"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1221156"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q515"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q174844"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q200250"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7574799"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51929311"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108178728"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48336"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15149663"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q191093"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q162620"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q162620"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15149663"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28716292"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q746290"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1053630"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q216712"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2387050"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62127"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Paris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/California"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Californie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "California"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Florida"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Arizona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "xml:lang" : "zh-cn",
+        "type" : "literal",
+        "value" : "北京市"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:zh-cn"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Freistaat Bayern"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Baden-Württemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "서울"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:ko"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "xml:lang" : "tr",
+        "type" : "literal",
+        "value" : "Aydın ili"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:tr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "ss",
+        "type" : "literal",
+        "value" : "KaZulu"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:ss"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "xh",
+        "type" : "literal",
+        "value" : "IPhondo yaKwaZulu-Natala"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:xh"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "zu",
+        "type" : "literal",
+        "value" : "KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:zu"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Cádiz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Estado de México"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "xml:lang" : "ar",
+        "type" : "literal",
+        "value" : "تازة الحسيمة تاونات"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:ar"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "xml:lang" : "tzm",
+        "type" : "literal",
+        "value" : "ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⵜⴰⵣⴰ ⵍⵃⵓⵙⵉⵎⴰ ⵜⴰⵡⵏⴰⵜ"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:tzm"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Paris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Paris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Par%C3%ADs"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Kalifornien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "State of California"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "State of Florida"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "State of Arizona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "xml:lang" : "zh-cn",
+        "type" : "literal",
+        "value" : "北京市"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:zh-cn"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "État libre de Bavière"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Free State of Bavaria"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Freistaat Bayern"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "xml:lang" : "bar",
+        "type" : "literal",
+        "value" : "Freistoot Boarn"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:bar"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Stato Libero di Baviera"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Baden-Württemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "xml:lang" : "ko",
+        "type" : "literal",
+        "value" : "서울특별시"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:ko"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "ss",
+        "type" : "literal",
+        "value" : "KaZulu"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:ss"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "xh",
+        "type" : "literal",
+        "value" : "IPhondo yaKwaZulu-Natala"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:xh"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "zu",
+        "type" : "literal",
+        "value" : "KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:zu"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Paris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "California"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Californie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Kalifornien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kalifornien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "California"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "París"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Pek%C3%ADn"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Beijing"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/California"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/P%C3%A9kin"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Arizona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Florida"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Florida"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Florida"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Florida"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Floride"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Bayern"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Bayern"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Bavière"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Bayern"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bavaria"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Peking"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "FR-75C"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "US-CA"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "US-FL"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "US-AZ"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "CN-BJ"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "DE-BY"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "DE-BW"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "KR-11"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "TR-09"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "MX-PUE"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "ZA-KZN"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "ES-B"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "ES-CA"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "MX-MEX"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "MA-03"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "SD-NR"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "PG-WHM"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "NZ-WGN"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "MU-MO"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "HT-ND"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Florida.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Arizona.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Barcelona%20%28province%29.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20C%C3%A1diz%20Province.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Western%20Highlands.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Seoul%20%281947%E2%80%931996%29.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1947-04-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-10-27T00:00:00Z"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Seoul.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-10-28T00:00:00Z"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Paris%20with%20coat%20of%20arms.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Bavaria%20%28striped%29.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Bavaria%20%28lozengy%29.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/DEU%20Baden-W%C3%BCrttemberg%20Banner.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Baden-W%C3%BCrttemberg.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20California.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Drapeau%20des%20armes%20de%20la%20ville%20de%20Paris.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Wellington.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Coat%20of%20arms%20of%20Puebla.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Seal%20of%20Florida.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Escudo%20de%20la%20provincia%20de%20Barcelona.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Escudo%20de%20la%20provincia%20de%20C%C3%A1diz.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Coat%20of%20arms%20of%20Mexico%20State.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Grandes%20Armes%20de%20Paris.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bayern%20Wappen.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Coat%20of%20arms%20of%20Bavaria.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lesser%20coat%20of%20arms%20of%20Baden-W%C3%BCrttemberg.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Greater%20coat%20of%20arms%20of%20Baden-W%C3%BCrttemberg.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Armoiries%20de%20la%20ville%20de%20Paris%20%281949%29.svg"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Seal%20of%20River%20Nile%20State.png"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Bavi%C3%A8re"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Baviera"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bavaria"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Peking"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Arizona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Barcelona_(provins)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Province_of_Barcelona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Puebla_(Bundesstaat)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Provinz_Barcelona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Beijing"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Puebla_(%C3%89tat)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Province_de_Barcelone"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Puebla"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Provincia_de_KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Provincia_de_Barcelona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Provincia_de_C%C3%A1diz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Province_de_Cadix"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baviera"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Seoul"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Baden-Württemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Baden-Württemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Bade-Wurtemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Moka_(distrikt)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Nord_(Haiti)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Peking"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Peking"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Pékin"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q956"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Pekín"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Aydın Province"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Aydin"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Provinz_C%C3%A1diz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/M%C3%A9xico_(Bundesstaat)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nord_(Haitian_department)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Taza-Al_Hoce%C3%AFma-Taounate"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Nahr_an-Nil"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Western_Highlands_Province"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Wellington_(Region)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Moka_(Distrikt)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/D%C3%A9partement_Nord_(Haiti)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Estado_de_M%C3%A9xico"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Taza-Alhucemas-Taunat"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Estado_del_R%C3%ADo_Nilo"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Provincia_de_las_Tierras_Altas_Occidentales"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Florida"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Arizona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Kalifornien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Florida"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Floride"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Arizona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Wellington"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Distrito_de_Moka"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Departamento_Norte_(Hait%C3%AD)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Aydın"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Aydın"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Aydın"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Taza-Al_Hoce%C3%AFma-Taounate"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/%C3%89tat_du_Nil"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/%C3%89tat_de_Mexico"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Hautes-Terres_occidentales"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Wellington_(r%C3%A9gion)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Moka_(district)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Nord_(d%C3%A9partement_d%27Ha%C3%AFti)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Florida"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Arizona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q812"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Florida"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q816"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Arizona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/C%C3%A1diz_(provins)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Mexiko_(delstat)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Taza-Al_Hoce%C3%AFma-Taounate"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Nahr_an-Nil"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Western_Highlands"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Wellington_(region)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Province_of_C%C3%A1diz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/State_of_Mexico"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Taza-Al_Hoceima-Taounate"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/River_Nile_State"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Western_Highlands_Province"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Wellington_Region"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Moka_District"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Barcelona Province"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Provinz Barcelona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Barcelona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "province de Barcelone"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81725"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "KwaZulu-Natal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81949"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Barcelona"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baden-Wurtemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Baden-W%C3%BCrttemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Seoul"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Ayd%C4%B1n_(Provinz)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Bade-Wurtemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/S%C3%A9oul"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Ayd%C4%B1n_(province)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Baden-Wurtemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Se%C3%BAl"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Provincia_de_Aydin"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Cádiz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Provinz Cádiz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cádiz Province"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "provincia de Cádiz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81978"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "province de Cadix"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Mexiko"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Bayern"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Baden-W%C3%BCrttemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Seoul"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Ayd%C4%B1n_(provins)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Puebla_(delstat)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Baden-W%C3%BCrttemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Seoul"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79846"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ayd%C4%B1n_Province"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Puebla"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q985"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Baden-Württemberg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seoul"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Séoul"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Seúl"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8684"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Seoul"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "México"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Estado de México"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "State of Mexico"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "État de Mexico"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fez-Meknes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Taza-Al Hoceïma-Taounate"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Taza-Alhucemas-Taunat"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Taza-Al Hoceïma-Taounate"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818390"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Fès-Meknes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "River Nile"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nil"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Río Nilo"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Nahr an-Nil"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849297"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Nahr an-Nil"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Western Highlands Province"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Western Highlands Province"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tierras Altas Occidentales"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Hautes-Terres occidentales"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849807"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Western Highlands"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Wellington"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Wellington"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Wellington"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wellington Region"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856010"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Wellington"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Moka"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Moka"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Moka"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Moka District"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q911643"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Distrito de Moka"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Nord"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nord"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Nord"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nord"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943932"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Norte"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    } ]
+  }
+}

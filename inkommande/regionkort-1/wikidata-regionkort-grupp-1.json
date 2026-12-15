@@ -1,0 +1,4326 @@
+{
+  "head" : {
+    "vars" : [ "q", "egenskap", "varde", "rang", "start", "slut" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "IT-34"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "IT-52"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "IT-62"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "IT-72"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "IT-82"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "ES-CT"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "ES-CL"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "ES-AN"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "FR-IDF"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "FR-CVL"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "FR-PAC"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "FR-PDL"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "FR-ARA"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "FR-HDF"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "FR-GES"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "type" : "literal",
+        "value" : "FR-OCC"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P300"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1946-05-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0801-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1173-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-06-04T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-06-04T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-01-11T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-06-04T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.85 45.733333333)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(11.2 43.45)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(12.716666666 41.9)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.95 40.75)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.016666666 37.6)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(1.566666666 41.85)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-4.781944444 41.754444444)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.9875 37.405)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.316666666 48.85)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(1.75 47.5)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(6.0 44.0)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-0.85 47.416666666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(4.8 45.7)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.7 49.916666666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.75 48.583333333)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.1375 43.7075)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16110"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16110"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16110"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16110"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1710033"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3502482"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10742"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2736168"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10742"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10742"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36784"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36784"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36784"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36784"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36784"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36784"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36784"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36784"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P31"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "-"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Veneto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "xml:lang" : "vec",
+        "type" : "literal",
+        "value" : "Vèneto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:vec"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Regione Toscana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Lazio"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "-"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "-"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cataluña"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "xml:lang" : "ca",
+        "type" : "literal",
+        "value" : "Catalunya"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:ca"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "xml:lang" : "oc",
+        "type" : "literal",
+        "value" : "Catalonha"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:oc"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "xml:lang" : "ca",
+        "type" : "literal",
+        "value" : "Comunitat Autònoma de Catalunya"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:ca"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Castilla y León"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Andalucía"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Île-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Région Île-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Région parisienne"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Centre-Val de Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Région Provence-Alpes-Côte d'Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Provence-Alpes-Côte d'Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Provence-Côte d'Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Région Pays de la Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Pays de la Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "xml:lang" : "br",
+        "type" : "literal",
+        "value" : "Broioù al Liger"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:br"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Région Auvergne-Rhône-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Auvergne-Rhône-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Région Hauts-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Région Grand Est"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Alsace-Champagne-Ardenne-Lorraine"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Grand Est"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Région Alsace-Champagne-Ardenne-Lorraine"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Région Occitanie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "officiellt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Veneto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "xml:lang" : "vec",
+        "type" : "literal",
+        "value" : "Vèneto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:vec"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Toscana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Lazio"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Campania"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Sicilia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:it"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "xml:lang" : "scn",
+        "type" : "literal",
+        "value" : "Sicìlia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:scn"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "xml:lang" : "ca",
+        "type" : "literal",
+        "value" : "Catalunya"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:ca"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "xml:lang" : "oc",
+        "type" : "literal",
+        "value" : "Catalonha"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:oc"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Castilla y León"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Andalucía"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Centre-Val de Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Provence-Alpes-Côte d'Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Pays de la Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "xml:lang" : "br",
+        "type" : "literal",
+        "value" : "Broioù al Liger"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:br"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Auvergne-Rhône-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Hauts-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Occitanie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "xml:lang" : "oc",
+        "type" : "literal",
+        "value" : "Occitània"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:oc"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "La Région Occitanie / Pyrénées-Méditerranée"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "inhemskt:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Toscane"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Toscana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/V%C3%A9neto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/V%C3%A9n%C3%A9tie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Venetien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Veneto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Toscana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lazio"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Pays_de_la_Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Campania"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Toscana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Latium"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Latium"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Lacio"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Kampanien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tuscany"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Campania"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Catalonia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Katalonien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Catalogne"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Katalonien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cataluña"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Auvernia-R%C3%B3dano-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Sicile"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Vénétie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Venetien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Veneto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Véneto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Castile and León"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Castilla y León"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kastilien und León"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pays_de_la_Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Auvergne-Rh%C3%B4ne-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Auvergne-Rh%C3%B4ne-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Occitanie_(r%C3%A9gion_administrative)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Autonome_Region_Sizilien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Pa%C3%ADses_del_Loira"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Kampanien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sicilia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Sicilien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sicily"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Sicile"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sizilien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Provence-Alpes-Côte d'Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Pays de la Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Lazio"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Île-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Isla de Francia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Veneto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Toscane"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Toscana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tuscany"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Toskana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Lazio"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Latium"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Pays_de_la_Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Auvergne-Rh%C3%B4ne-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Hauts-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Veneto.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20CTLN.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1943-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1945-01-01T00:00:00Z"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Tuscany%20%281859%29.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1859-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1860-01-01T00:00:00Z"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Tuscany.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Lazio.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/IDF%20flag.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Centre-Val%20de%20Loire.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Campania.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Sicily%20%28revised%29.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Provence-Alpes-C%C3%B4te%20d%27Azur.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20region%20Auvergne-Rh%C3%B4ne-Alpes.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20Region%20of%20Hauts-de-France.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20R%C3%A9gion%20Occitanie%20Perpiny%C3%A0%20variation.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Catalonia.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Castile%20and%20Le%C3%B3n.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Pend%C3%B3n%20de%20Castilla%20y%20Le%C3%B3n.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Andaluc%C3%ADa.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Pays%20de%20la%20Loire.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-09-01T00:00:00Z"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20Region%20of%20Pays%20de%20la%20Loire.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P41"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-09-01T00:00:00Z"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Arms%20of%20Veneto.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Coat%20of%20arms%20of%20Tuscany.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lazio%20Coat%20of%20Arms.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Blason%20fr%20Centre-Val%20de%20Loire.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Regione-Campania-Stemma.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Coat%20of%20arms%20of%20Sicily.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Blason%20r%C3%A9gion%20fr%20Provence-Alpes-C%C3%B4te%20d%27Azur.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Blason%20r%C3%A9gion%20fr%20Pays-de-la-Loire.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Blason%20Auvergne-Rh%C3%B4ne-Alpes.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Escutcheon%20fr%20region%20Hauts-de-France.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Blason%20r%C3%A9gion%20fr%20Occitanie.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Coat%20of%20Arms%20of%20Catalonia.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Escudo%20de%20Castilla%20y%20Le%C3%B3n%20-%20Versi%C3%B3n%20her%C3%A1ldica%20oficial.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Emblem%20of%20Andalusia.svg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P94"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Sicilia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Lazio"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Campania"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Campanie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kampanien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Campania"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Campanie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Lacio"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Latium"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Auvergne-Rhône-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Auvergne-Rhône-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Auvernia-Ródano-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Auvergne-Rhône-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Provence-Alpes-C%C3%B4te_d%27Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Alta_Francia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Gran_Este"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Kampanien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sicily"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Veneto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Grand_Est"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Pays_de_la_Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Auvergne-Rh%C3%B4ne-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Hauts-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Occitanien_(region)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Toskana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Hauts-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Regi%C3%B3n_de_Occitania"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Pays de la Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pays de la Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Países del Loira"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16994"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Pays de la Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Grand_Est"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18338206"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Auvergne-Rhône-Alpes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hauts-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Hauts-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Hauts-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Alta Francia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Île-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Île-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Île-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Centre-Val de Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Centre-Val de Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Centro-Valle de Loira"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Centre-Val de Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Castille-et-León"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Kastilien och León"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Okzitanien_(Verwaltungsregion)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Grand Est"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Occitania"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Occitanie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Okzitanien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Occitania"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Occitanien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Hauts-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Grand Est"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grand Est"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gran Este"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Grand Est"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Andalusia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Andalusien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Andalucía"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Andalusien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Andalousie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Grand_Est"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677767"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hauts-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18677983"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Grand_Est"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18678265"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Occitania_(administrative_region)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Centre-Val de Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Provence-Alpes-Côte d’Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Provence-Alpes-Côte d'Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provenza-Alpes-Costa Azul"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Provence-Alpes-Côte d'Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Catalonia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Castile_and_Le%C3%B3n"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Andalusia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/%C3%8Ele-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Centre-Val_de_Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Provence-Alpes-C%C3%B4te_d%27Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Catalu%C3%B1a"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Castilla_y_Le%C3%B3n"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Andaluc%C3%ADa"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Isla_de_Francia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Centro-Valle_del_Loira"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://es.wikipedia.org/wiki/Provenza-Alpes-Costa_Azul"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Catalogne"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Castille-et-Le%C3%B3n"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Andalousie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/%C3%8Ele-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Centre-Val_de_Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://fr.wikipedia.org/wiki/Provence-Alpes-C%C3%B4te_d%27Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Katalonien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Kastilien_und_Le%C3%B3n"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Andalusien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/%C3%8Ele-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Centre-Val_de_Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://de.wikipedia.org/wiki/Provence-Alpes-C%C3%B4te_d%E2%80%99Azur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Sicilien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Katalonien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5739"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Kastilien_och_Le%C3%B3n"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Andalusien"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13917"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/%C3%8Ele-de-France"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13947"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://sv.wikipedia.org/wiki/Centre-Val_de_Loire"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "wiki:sv"
+      }
+    } ]
+  }
+}

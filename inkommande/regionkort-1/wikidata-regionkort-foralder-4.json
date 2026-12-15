@@ -1,0 +1,520 @@
+{
+  "head" : {
+    "vars" : [ "q", "omr", "etikett", "iso" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Spain"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Spain"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Spagna"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Spagna"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Espagne"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Espagne"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "España"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "España"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Spanien"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Spanien"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Spanien"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Spanien"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "ca",
+        "type" : "literal",
+        "value" : "Espanya"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "ca",
+        "type" : "literal",
+        "value" : "Espanya"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Reino de España"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Reino de España"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "ca",
+        "type" : "literal",
+        "value" : "Catalunya"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CT"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Andalucía"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AN"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Andalusia"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AN"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Andalusien"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AN"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Andalusia"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AN"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Andalucía"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AN"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "ca",
+        "type" : "literal",
+        "value" : "Andalusia"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AN"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Andalusien"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AN"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5783"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95088"
+      },
+      "etikett" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Andalousie"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-AN"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Catalonia"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CT"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Katalonien"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CT"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Catalogne"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CT"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Katalonien"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CT"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cataluña"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CT"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "ca",
+        "type" : "literal",
+        "value" : "Catalunya"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CT"
+      }
+    }, {
+      "omr" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5705"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98392"
+      },
+      "etikett" : {
+        "xml:lang" : "it",
+        "type" : "literal",
+        "value" : "Catalogna"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES-CT"
+      }
+    } ]
+  }
+}
