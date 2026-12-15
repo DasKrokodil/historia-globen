@@ -1,0 +1,425 @@
+{
+ "schema": "historia-globen/naturdata-inkommande@1",
+ "datum": "2026-12-15",
+ "anmarkning": "Modellerad och rekonstruerad naturdata, inte kartor från tiden. Inget av detta ligger i appen; agenten bedömer enligt källpolicyn efter DasKrokodils beslut (#3667, #55).",
+ "kallor": [
+  {
+   "id": "beck-2023-koppen",
+   "grupp": "klimat",
+   "titel": "High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections (Beck m.fl. 2023), version 2",
+   "sida": "https://doi.org/10.6084/m9.figshare.21789074.v2",
+   "artikel": "https://doi.org/10.1038/s41597-023-02549-6",
+   "licens": "CC BY 4.0",
+   "licensnot": "figshare-posten (DataCite) och artikeln: CC BY 4.0. gloh2o.org/koppen skriver CC BY 4.0 i texten men länkar till CC BY-NC 4.0: källorna skiljer sig (läst 2026-12-15). figshares API visar i dag ingen licens alls.",
+   "visar": "Köppen–Geiger-klasser räknade ur interpolerade mätningar, 30-årsperioder 1901–2020 (0,1° och 0,5°)",
+   "filer": [
+    {
+     "fil": "klimat/beck-2023-legend.txt",
+     "status": "ok",
+     "bytes": 2410,
+     "sha256": "2ede2ad270a036cc11c31705a2c1dbf0314a8cf011fc972cd4a9665e3339e5e5"
+    },
+    {
+     "fil": "klimat/koppen-1901_1930-0p1.tif",
+     "status": "ok",
+     "bytes": 218718,
+     "sha256": "bb3c8b9bc27a1695620427f11ae586980dd64fc6f05dfe6dd87dd9fceb8d2f7f"
+    },
+    {
+     "fil": "klimat/koppen-1901_1930-0p5.tif",
+     "status": "ok",
+     "bytes": 21615,
+     "sha256": "13e2dd4a32fbf1dc8bda6f2d909a1b2b801622047d5abc2ced9594b1f74a70ce"
+    },
+    {
+     "fil": "klimat/koppen-1931_1960-0p1.tif",
+     "status": "ok",
+     "bytes": 219882,
+     "sha256": "566c38840483ebb2b31d9c8ce56294a328eec78410b39dad528d4b3960e2b201"
+    },
+    {
+     "fil": "klimat/koppen-1931_1960-0p5.tif",
+     "status": "ok",
+     "bytes": 21782,
+     "sha256": "11fdf3cc12a8a945bcce2d4bd70cffb5a6e755985916f2b4311292f5b80b7a27"
+    },
+    {
+     "fil": "klimat/koppen-1961_1990-0p1.tif",
+     "status": "ok",
+     "bytes": 217868,
+     "sha256": "0b4a5e41879efccf2e14e53c09f046d6ea048aa03ae232657143e8d1884db6b8"
+    },
+    {
+     "fil": "klimat/koppen-1961_1990-0p5.tif",
+     "status": "ok",
+     "bytes": 21618,
+     "sha256": "59e2816cf362ff082a042cda0d6b4fdfd52714c7513d5e545a585e32f3872010"
+    },
+    {
+     "fil": "klimat/koppen-1991_2020-0p1.tif",
+     "status": "ok",
+     "bytes": 216858,
+     "sha256": "59b749fe6711e72c720ff903044eb0efb4373524ee434740ed7384a0284c155b"
+    },
+    {
+     "fil": "klimat/koppen-1991_2020-0p5.tif",
+     "status": "ok",
+     "bytes": 21538,
+     "sha256": "d48c432dd4556963b25bda2405885d70eae899096c62e46b5e3ce8833e09c6f0"
+    }
+   ]
+  },
+  {
+   "id": "landclim2-reveals-europa",
+   "grupp": "skog",
+   "titel": "A full Holocene record of transient gridded vegetation cover in Europe (LandClimII, Fyfe, Githumbi m.fl. 2021)",
+   "sida": "https://doi.org/10.1594/PANGAEA.937075",
+   "artikel": "https://doi.org/10.5194/essd-14-1581-2022",
+   "licens": "CC BY 4.0",
+   "licensnot": "PANGAEA-posten: CC BY 4.0; artikeln (ESSD) CC BY 4.0.",
+   "visar": "pollenbaserad andel vintergröna träd, sommargröna träd och öppen mark i rutor om 1°, Europa, 25 tidsfönster 11 700 år före 1950 till i dag (REVEALS-modellen); medelfel och rutornas kvalitet i egna filer",
+   "filer": [
+    {
+     "fil": "skog/landclim2-tw01-andel.csv",
+     "status": "ok",
+     "bytes": 22109,
+     "sha256": "38edd917ea8a45a842d9451cd230f71a2a10dd56c04a31aad431fd1468025c65"
+    },
+    {
+     "fil": "skog/landclim2-tw01-medelfel.csv",
+     "status": "ok",
+     "bytes": 22196,
+     "sha256": "cfa863b2dea882e09aa40124cbe726d756d43999e9f03460bfa514118a977767"
+    },
+    {
+     "fil": "skog/landclim2-tw02-andel.csv",
+     "status": "ok",
+     "bytes": 22948,
+     "sha256": "3ec8519a1564a55113212848f5fc04b7c908b810edb015f11d56fce5708611d9"
+    },
+    {
+     "fil": "skog/landclim2-tw02-medelfel.csv",
+     "status": "ok",
+     "bytes": 23024,
+     "sha256": "ba178781215f4dc1352b7e3b7924450b9ec9a2ec6f3e43f7b4d0ec60bc17fd56"
+    },
+    {
+     "fil": "skog/landclim2-tw03-andel.csv",
+     "status": "ok",
+     "bytes": 24642,
+     "sha256": "43ec3b45ae411f36cced8cf9b740c4aa0bbc3c3b06c47cefe2719887099a8a29"
+    },
+    {
+     "fil": "skog/landclim2-tw03-medelfel.csv",
+     "status": "ok",
+     "bytes": 24725,
+     "sha256": "b18dbad1c8d9f52adbab1f33c0516b5d1bdb671a7af7da41a060b845df9c69db"
+    },
+    {
+     "fil": "skog/landclim2-tw04-andel.csv",
+     "status": "ok",
+     "bytes": 24872,
+     "sha256": "3071188e89d8e9eae56250954800322735a33b68b937a2c66675b40edc69928f"
+    },
+    {
+     "fil": "skog/landclim2-tw04-medelfel.csv",
+     "status": "ok",
+     "bytes": 24953,
+     "sha256": "f44101d4917f4bb850f0a90bb274cdd556fad114fedb1b5f47d5827df99c8f42"
+    },
+    {
+     "fil": "skog/landclim2-tw05-andel.csv",
+     "status": "ok",
+     "bytes": 25304,
+     "sha256": "acc4275140b71965402194ea8a3957a72f74b4167cf11d2148c5b64c7c07d337"
+    },
+    {
+     "fil": "skog/landclim2-tw05-medelfel.csv",
+     "status": "ok",
+     "bytes": 25409,
+     "sha256": "a33a9f00338c19a5f2112b10fddd434d6c0190a264ce4b38a44c60e1100a01f9"
+    },
+    {
+     "fil": "skog/landclim2-tw06-andel.csv",
+     "status": "ok",
+     "bytes": 25245,
+     "sha256": "51796c59d28ffa2bec5b37c9546e838a1ef1651596e6c3bbe7f9419fbabfd463"
+    },
+    {
+     "fil": "skog/landclim2-tw06-medelfel.csv",
+     "status": "ok",
+     "bytes": 25364,
+     "sha256": "46a7e0bd88e4c08f1115cc6f6518fed82252a506636c7baf5575925596255c2f"
+    },
+    {
+     "fil": "skog/landclim2-tw07-andel.csv",
+     "status": "ok",
+     "bytes": 24971,
+     "sha256": "f676cf443a19bf787e51aa5d5cc9dc6681e3de0e54fad038747b684539698550"
+    },
+    {
+     "fil": "skog/landclim2-tw07-medelfel.csv",
+     "status": "ok",
+     "bytes": 25059,
+     "sha256": "be78fe64ec45499c398a3114f550c9aeab90e79374df882fbd8812f66463f502"
+    },
+    {
+     "fil": "skog/landclim2-tw08-andel.csv",
+     "status": "ok",
+     "bytes": 25013,
+     "sha256": "e1c5354d3f8bef1424e4c25fba1ec024e0a25a4860563616ac102f015c681546"
+    },
+    {
+     "fil": "skog/landclim2-tw08-medelfel.csv",
+     "status": "ok",
+     "bytes": 25113,
+     "sha256": "0cd6294c6478d5fc15305563f7343ce6423ba0785b6546cd0e5ba93f35779258"
+    },
+    {
+     "fil": "skog/landclim2-tw09-andel.csv",
+     "status": "ok",
+     "bytes": 24983,
+     "sha256": "4011ab6d2fa90e6ff74b76ef68a4263442bf09636e621cceb4061ad42405951c"
+    },
+    {
+     "fil": "skog/landclim2-tw09-medelfel.csv",
+     "status": "ok",
+     "bytes": 25061,
+     "sha256": "972b98e77a1ac56e8e44ab2bc2129e26b9f3dd8cb9e8c3ab917ef4967902d629"
+    },
+    {
+     "fil": "skog/landclim2-tw10-andel.csv",
+     "status": "ok",
+     "bytes": 24586,
+     "sha256": "6e2ef4990884fe35cd1698ce82f310cf0dfee4ad7b2563779bd34c84423d9161"
+    },
+    {
+     "fil": "skog/landclim2-tw10-medelfel.csv",
+     "status": "ok",
+     "bytes": 24627,
+     "sha256": "daeb0fc039d19d68fa2254e5a5e23eaa2226dc2d8f027143111e44ef968ee60c"
+    },
+    {
+     "fil": "skog/landclim2-tw11-andel.csv",
+     "status": "ok",
+     "bytes": 24310,
+     "sha256": "f520b4e1b8cae5c7f3d1e9598312b24afeb2180ab77619df9b868f9f57d1c83b"
+    },
+    {
+     "fil": "skog/landclim2-tw11-medelfel.csv",
+     "status": "ok",
+     "bytes": 24383,
+     "sha256": "45116ced15d046854956cfdab887a1c751159d12d1aa3b90a7c67fc635a2027a"
+    },
+    {
+     "fil": "skog/landclim2-tw12-andel.csv",
+     "status": "ok",
+     "bytes": 24183,
+     "sha256": "67faf91d1bb0a5c644289a05b8c2df158d3c8104fd8d3534062606d3629c64f0"
+    },
+    {
+     "fil": "skog/landclim2-tw12-medelfel.csv",
+     "status": "ok",
+     "bytes": 24268,
+     "sha256": "e444fee7fe72d1236582a2b7459b763db4cca7613132eda7227411c6ddb3d53f"
+    },
+    {
+     "fil": "skog/landclim2-tw13-andel.csv",
+     "status": "ok",
+     "bytes": 24270,
+     "sha256": "902be973d3ec6f63872bb8b051bafc1e31b2b1a6a5936e0d6ad3dfe3691b66db"
+    },
+    {
+     "fil": "skog/landclim2-tw13-medelfel.csv",
+     "status": "ok",
+     "bytes": 24365,
+     "sha256": "d5bda75fa4bc0f73d1469f0a7e2d0dee68a3eb125366bf74353d3783e992a466"
+    },
+    {
+     "fil": "skog/landclim2-tw14-andel.csv",
+     "status": "ok",
+     "bytes": 23692,
+     "sha256": "00a67df228fc7f6b1226b9c69df40cc6cb0d85c40aab4f3ad0043eb6b24e965e"
+    },
+    {
+     "fil": "skog/landclim2-tw14-medelfel.csv",
+     "status": "ok",
+     "bytes": 23763,
+     "sha256": "19e492386e26f647a7b70d0086769d6ac1c44a6e5be8cb40588333e7cb3cad2f"
+    },
+    {
+     "fil": "skog/landclim2-tw15-andel.csv",
+     "status": "ok",
+     "bytes": 22994,
+     "sha256": "19ca7c636be622dd16df6e262b02ba6b90e9b9b8db121cda5cf42d99861a482a"
+    },
+    {
+     "fil": "skog/landclim2-tw15-medelfel.csv",
+     "status": "ok",
+     "bytes": 23054,
+     "sha256": "af5639f2140c76a0c50467bac3ad558618014b01ba7ded12563753ac99486252"
+    },
+    {
+     "fil": "skog/landclim2-tw16-andel.csv",
+     "status": "ok",
+     "bytes": 22564,
+     "sha256": "0b4f3f2a699fea2e46a11828493be7b400a2027124af68b60ac3361cff50899a"
+    },
+    {
+     "fil": "skog/landclim2-tw16-medelfel.csv",
+     "status": "ok",
+     "bytes": 22664,
+     "sha256": "4c772b4559f57c6e2145abc8286188ea9a9aecf5e615dd1889782346b2e7272c"
+    },
+    {
+     "fil": "skog/landclim2-tw17-andel.csv",
+     "status": "ok",
+     "bytes": 22175,
+     "sha256": "33383bc6eff7d3ec873e7b90def97a32ebb0705ccc56a3eec32af87f51d21bf9"
+    },
+    {
+     "fil": "skog/landclim2-tw17-medelfel.csv",
+     "status": "ok",
+     "bytes": 22258,
+     "sha256": "fc86c314adff4d918e870e9a977c4626649e26558b6ac03c7fbe49c13330aee7"
+    },
+    {
+     "fil": "skog/landclim2-tw18-andel.csv",
+     "status": "ok",
+     "bytes": 21983,
+     "sha256": "4b19efc5aaa1834e46a5b7123f2c7103e0c4921f42141cdf1eddd48abc2f403a"
+    },
+    {
+     "fil": "skog/landclim2-tw18-medelfel.csv",
+     "status": "ok",
+     "bytes": 22067,
+     "sha256": "d20d9ea051a7a63ae4e5b384b2eef9d1cf8f45f86ea6abba4b2b50e850c4f5b3"
+    },
+    {
+     "fil": "skog/landclim2-tw19-andel.csv",
+     "status": "ok",
+     "bytes": 21572,
+     "sha256": "38b62e5607c84bd9408aa973bd5ec59b5a8b6ad66009d6226c4a1bbaa3de0f4f"
+    },
+    {
+     "fil": "skog/landclim2-tw19-medelfel.csv",
+     "status": "ok",
+     "bytes": 21640,
+     "sha256": "0d7e90eac2bcf88835297412af1bb7db8dc3567c64594df416d33f25e12f0b35"
+    },
+    {
+     "fil": "skog/landclim2-tw20-andel.csv",
+     "status": "ok",
+     "bytes": 21098,
+     "sha256": "1cb7752dec8b79f28b98f2382523a5b12442d010e4a7647e11a778cac0026251"
+    },
+    {
+     "fil": "skog/landclim2-tw20-medelfel.csv",
+     "status": "ok",
+     "bytes": 21193,
+     "sha256": "795f476e27228340e2467746de4ad143ae4a76fa0f3d5a0f16ca1ebc20cee90b"
+    },
+    {
+     "fil": "skog/landclim2-tw21-andel.csv",
+     "status": "ok",
+     "bytes": 20738,
+     "sha256": "bb26bd5843f5b9c5ee29f9abfe680f293c68150925a16e70b379d97f7b9574d4"
+    },
+    {
+     "fil": "skog/landclim2-tw21-medelfel.csv",
+     "status": "ok",
+     "bytes": 20789,
+     "sha256": "4f82d7db769e5b0177b0d25ac648e7b33f5f0f0090c6389c9e919f7fd77e8c76"
+    },
+    {
+     "fil": "skog/landclim2-tw22-andel.csv",
+     "status": "ok",
+     "bytes": 20144,
+     "sha256": "79624bcbdd28eff8e7b31fb25140ea09b12c56d1a55b6f9c6f0c9d2906ceb94b"
+    },
+    {
+     "fil": "skog/landclim2-tw22-medelfel.csv",
+     "status": "ok",
+     "bytes": 20219,
+     "sha256": "093ef4a492c966c4b8bbc9fbf97e7b4e5be50942adf746f84b60f4a3d61ba173"
+    },
+    {
+     "fil": "skog/landclim2-tw23-andel.csv",
+     "status": "ok",
+     "bytes": 19436,
+     "sha256": "17a6f868115d608a8d2ed2cb27200094e6ea51184c509d4d5629ae7c97875c6e"
+    },
+    {
+     "fil": "skog/landclim2-tw23-medelfel.csv",
+     "status": "ok",
+     "bytes": 19495,
+     "sha256": "ab25593dca4b06e82acd40643586e5e32ea52fbf6576848cd9034fcbef96caac"
+    },
+    {
+     "fil": "skog/landclim2-tw24-andel.csv",
+     "status": "ok",
+     "bytes": 18591,
+     "sha256": "f950e451c957f849af84d0e1c2ba5488dacde411d4ff054e33fe11fe912f8053"
+    },
+    {
+     "fil": "skog/landclim2-tw24-medelfel.csv",
+     "status": "ok",
+     "bytes": 18645,
+     "sha256": "39b492a4ecc26aae96db8aa7f221f23a8e9f9f7ba710313103142aa7bc5bd82b"
+    },
+    {
+     "fil": "skog/landclim2-tw25-andel.csv",
+     "status": "ok",
+     "bytes": 17764,
+     "sha256": "599127d1842fda040211515fa42066c3a7005b8d6fda7b91d14124e72453b94e"
+    },
+    {
+     "fil": "skog/landclim2-tw25-medelfel.csv",
+     "status": "ok",
+     "bytes": 17819,
+     "sha256": "2a5d4b7e1a6471dddd3d9537ae572d7d6fa65ce0af42be8f2500e02f69ccf798"
+    },
+    {
+     "fil": "skog/landclim2-kvalitet.xlsx",
+     "status": "ok",
+     "bytes": 49189,
+     "sha256": "6b805ee27f07d3d047bb785ae5315388b1d3a4b123d510a27f77a86915bc7488"
+    }
+   ]
+  },
+  {
+   "id": "reveals-nordamerika",
+   "grupp": "skog",
+   "titel": "North America Holocene land cover: REVEALS-GMRF (Dawson m.fl. 2025)",
+   "sida": "https://doi.org/10.5061/dryad.c2fqz61m5",
+   "artikel": null,
+   "licens": "CC0 1.0",
+   "licensnot": "Dryad-posten (DataCite): CC0. Den interpolerade versionen på GitHub ingår inte i posten \"på grund av en licenskonflikt\" och hämtas inte.",
+   "visar": "pollenbaserad andel vintergröna träd och buskar, sommargröna träd och buskar och öppen mark, Nordamerika, samma 25 tidsfönster",
+   "filer": [
+    {
+     "status": "ej hämtad",
+     "skal": "HTTP 401"
+    }
+   ]
+  },
+  {
+   "id": "biome6000",
+   "grupp": "forr",
+   "titel": "BIOME 6000 DB classified plotfile version 1 (Harrison 2017)",
+   "sida": "https://doi.org/10.17864/1947.99",
+   "artikel": null,
+   "licens": "CC BY 4.0",
+   "licensnot": "University of Readings post (DataCite och sidan): CC BY 4.0.",
+   "visar": "vegetationstyp (biom) rekonstruerad ur pollen på enskilda platser för 6 000 och 21 000 år sedan; inte klimat direkt",
+   "filer": [
+    {
+     "fil": "forr/biome6000-6ka-21ka.csv",
+     "status": "ok",
+     "bytes": 156018,
+     "sha256": "55c049c31af48db731c94778f8a35f365418b4c55990bdb4c70f5fea3657dc77"
+    }
+   ]
+  }
+ ]
+}
