@@ -11,14 +11,19 @@ Install into a clean working tree (requires Git's `subtree` command):
 
 ```sh
 git subtree add --prefix=.orchestra/shared \
-  https://github.com/solwation/dirigenten-och-orkestern.git v0.8.2 --squash
+  https://github.com/solwation/dirigenten-och-orkestern.git v0.18.1 --squash
 ```
 
 Copy the project example to `.orchestra/project.md`, fill it in, then link the host's
 agent entry points to that policy and `.orchestra/shared/ORCHESTRA.md`. A slash command
 is only a thin adapter: read host policy, read core, pass user scope (for an empty
 scope see the [read map](ORCHESTRA.md#read-map)). Do not copy the core into a second
-prompt. Keep project configuration outside `.orchestra/shared`.
+prompt. Keep project configuration outside `.orchestra/shared`. Add `/workingtree/`
+to the project's `.gitignore`: worker checkouts go there by default
+([isolation](ORCHESTRA.md#isolate-concurrent-agents)), not beside the project. If your
+agent platform creates its own worktrees inside the project (Claude Code's Agent tool
+uses `.claude/worktrees/`), ignore that directory too and name it in the project
+policy's worktree roots so the prune covers it.
 
 ### Connect agent entry points
 
@@ -27,7 +32,7 @@ agent uses (or to several). Names checked against each vendor's documentation:
 
 | Agent | Entry file | Notes |
 | --- | --- | --- |
-| Claude Code | `CLAUDE.md` | Reads `AGENTS.md` only when no `CLAUDE.md` exists; otherwise add `@AGENTS.md` to `CLAUDE.md` to share one file ([docs](https://code.claude.com/docs/en/memory#agents-md)) |
+| Claude Code | `CLAUDE.md` | Reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the project or any directory above it, so a personal file in a parent directory is enough to skip it. Add `@AGENTS.md` to the project's `CLAUDE.md` to share one file reliably ([docs](https://code.claude.com/docs/en/memory#agents-md)) |
 | Codex | `AGENTS.md` | [docs](https://developers.openai.com/codex/guides/agents-md) |
 | Gemini CLI | `GEMINI.md` | `AGENTS.md` only if `context.fileName` is configured ([docs](https://geminicli.com/docs/cli/gemini-md/)) |
 | Cursor | `AGENTS.md`, or `.cursor/rules/orchestra.mdc` | A rule needs `alwaysApply: true` in its frontmatter to apply to every chat ([docs](https://cursor.com/docs/context/rules)) |
