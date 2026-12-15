@@ -1444,11 +1444,11 @@
   "quote.strip.own": "traducción propia de Historia-globen",
   "quote.strip.source": "Fuente",
   "quote.strip.sourceLabel": "Fuente: {title} (se abre en una pestaña nueva)",
-  "quote.strip.original": "Ver original",
-  "quote.strip.hideOriginal": "Ocultar original",
-  "quote.strip.less": "Ver menos",
-  "quote.strip.more": "Ver completo",
+  "quote.strip.original": "Mostrar el original",
+  "quote.strip.hideOriginal": "Ocultar el original",
+  "quote.strip.less": "Mostrar menos",
+  "quote.strip.more": "Mostrar todo",
   "quote.strip.close": "Ocultar la cita del día (sigue en Más)",
   "quote.restoreStrip": "Volver a mostrar la cita bajo el año",
-  "quote.strip.originalLang": "Ver original ({lang})"
+  "quote.strip.originalLang": "Mostrar el original ({lang})"
 }
