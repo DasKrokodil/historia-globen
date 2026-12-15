@@ -2,6 +2,8 @@
 
 **Datum:** 2026-12-15. **Issue:** [#55](https://github.com/DasKrokodil/historia-globen/issues/55), **parkerat** sedan [DasKrokodils beslut 2026-12-02](https://github.com/DasKrokodil/historia-globen/issues/55#issuecomment-7338436617) (flyttat till "Senare"; om det tas upp igen gäller expertutfallet: fem huvudgrupper, märkt med period, inte i huvudflödet, inte ihop med riken och religion). Studerad tillsammans med skogens historia ([#3667](https://github.com/DasKrokodil/historia-globen/issues/3667), [förstudien](2026-12-15-skogens-historia-3667.md)), eftersom hämtningen är gemensam. **Modellnivå:** Opus. **Inget är ändrat i appen eller i `data/`, och #55 är fortfarande parkerat:** den här rapporten ger underlaget om du vill ta upp det igen.
 
+> **Beslut 2026-12-15:** DasKrokodil: "gör som rekommenderat" ([beslutsfilen](../beslut/2026-12-15-skog-forr-och-klimatzoner.md)). #55 tas upp igen som ett lager med fyra perioder 1901–2020 i fem huvudgrupper; licensen CC BY 4.0 med "Källorna skiljer sig"; en text, ingen spärr, mot riken och religion; BIOME 6000 först som förstudie. Underissues #3800, #3801, #3802, #3803.
+
 ## Sammanfattning
 
 - **Källan finns och är fri:** Köppen–Geiger-kartorna av Beck m.fl. (2023), version 2 på figshare, **CC BY 4.0** enligt arkivposten (DataCite) och artikeln. Kartor för **1901–1930, 1931–1960, 1961–1990 och 1991–2020** (och scenarier till 2099, som inte är historia). En karta i 0,1° är 217 kB, i 0,5° 22 kB.

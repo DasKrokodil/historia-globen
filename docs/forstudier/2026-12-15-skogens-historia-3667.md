@@ -2,6 +2,8 @@
 
 **Datum:** 2026-12-15. **Issue:** [#3667](https://github.com/DasKrokodil/historia-globen/issues/3667), fortsättning på [#3022](https://github.com/DasKrokodil/historia-globen/issues/3022) och [beslutet 2026-12-14](../beslut/2026-12-14-skog-i-platsens-karta-3022.md). Studerad tillsammans med klimatzonerna ([#55](https://github.com/DasKrokodil/historia-globen/issues/55), [förstudien](2026-12-15-klimatzoner-55.md)), eftersom källorna och hämtningen överlappar. **Modellnivå:** Opus. **Inget är ändrat i appen eller i `data/`.**
 
+> **Beslut 2026-12-15:** DasKrokodil: "gör som rekommenderat" ([beslutsfilen](../beslut/2026-12-15-skog-forr-och-klimatzoner.md)). Pollenskogen för Europa byggs med alla 25 fönster och randiga osäkra rutor; ingen global modellbild. Underissues #3796, #3797, #3798, #3799.
+
 ## Sammanfattning
 
 - **Ingen av de fyra kandidaterna i issuet ger skog som en enda, fri världskarta över tid.** HYDE har ingen skog alls (bara odling, bete, befolkning och bebyggelse). KK10 har bara andelen mark i bruk. LUH2 har "skogsmark" från 850 e.Kr., men som en modellkategori, i en fil på 5,8 GB, och med licensen MIT i filhuvudet men ingen licens på sidan. PAGES LandCover6k är en arbetsgrupp (2014–2021), inte en datamängd.
