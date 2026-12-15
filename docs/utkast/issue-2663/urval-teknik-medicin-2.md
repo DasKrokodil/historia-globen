@@ -1,6 +1,6 @@
 # Teknik och medicin: förslag på urval för Östasien, Västasien och Nordafrika, Latinamerika och Karibien samt Nordamerika (#3705, del av #2663)
 
-**Status:** FÖRSLAG till DasKrokodil. Inget är skrivet i `data/`, och filen läses inte av appen. Gjord av Claude Code 2026-12-15. Föregående urval: [urval-teknik-medicin.md](urval-teknik-medicin.md) (Afrika söder om Sahara och Sydasien, godkänt 2026-12-10). Oceanien har eget förslag: [issue-3204](../issue-3204/urval-oceanien.md).
+**Status:** GODKÄNT 2026-12-15 enligt rekommendationerna i frågeavsnittet (beslut: [2026-12-15-teman-urval-teknik-medicin-2-godkant](../../beslut/2026-12-15-teman-urval-teknik-medicin-2-godkant.md)). Ursprungligen FÖRSLAG till DasKrokodil. Inget är skrivet i `data/`, och filen läses inte av appen. Gjord av Claude Code 2026-12-15. Föregående urval: [urval-teknik-medicin.md](urval-teknik-medicin.md) (Afrika söder om Sahara och Sydasien, godkänt 2026-12-10). Oceanien har eget förslag: [issue-3204](../issue-3204/urval-oceanien.md).
 
 ## Kort sammanfattning
 
