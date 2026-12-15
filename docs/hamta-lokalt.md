@@ -393,3 +393,14 @@ python3 tools/hamta_lokalt.py --namn regionkort-1 --regionkort --original --push
 `--original` ger flaggor och vapen som SVG. Skriv sedan till Claude Code: "Grenen `inkommande/regionkort-1` finns". `regionkort.json` har en ruta `kontroll` med det en människa bör se över: regioner utan Wikidata-post (`utanWikidata`), utan hämtad artikel (`utanArtikel`), grupper utan Wikidata-post (`gruppUtanWikidata`), regioner där Natural Earths och Wikidatas engelska namn skiljer sig (`namnAvviker`, ofta en felpekande `wikidataid`) och namn som fått reservspråk (`namnReserv`). Verktyget väljer ingen text och skriver ingen data i `data/`; texterna skrivs av en agent med öppnad källa per uppgift.
 
 Prov: `tests/hamta-lokalt-test.py` (utan nätverk).
+
+### Resultat: `regionkort-1` (2026-12-15, #579)
+
+`inkommande/regionkort-1` (hämtad hemifrån 2026-12-15): 322 poster (306 Natural Earth-regioner och 16 sammanslagna franska, italienska och spanska regioner), 761 filer, cirka 150 MB, alla `ok` utom en Commons-fil över 50 MB (Valletta). 320 artikelinledningar (alla på engelska), flaggor för 200 och vapen för 191 regioner. Fyra regioner saknar Wikidata-post (Västbanken, Luxemburg, två i Franska Polynesien). Ingen mapp i `main`: grenen ligger kvar tills regionkorten är byggda, och byggissuena (#3751–#3758, #3760, #3764, #3765) pekar på den. Läs in den utan att hämta om något:
+
+```bash
+git fetch origin inkommande/regionkort-1
+mkdir -p /tmp/regionkort && git archive origin/inkommande/regionkort-1 inkommande/regionkort-1 | tar -x -C /tmp/regionkort
+```
+
+`regionkort.json` är registret (nyckel `adm1`, Natural Earths kod). Kontroll före bygget: #3792.
