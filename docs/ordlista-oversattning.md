@@ -117,6 +117,8 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 - **Kortets namn, Visste du?-kortet (beslut 2026-11-16, #1867):** kortet med fun facts heter *Visste du?* på svenska, *Did you know?* på engelska, *Wussten Sie?* på tyska, *¿Sabía que…?* på spanska och *Le saviez-vous ?* på franska (hårt mellanrum före ?), och knappen i verktygsfältet heter fortfarande *Samtidigt* (*Meanwhile*, *Gleichzeitig*, *Al mismo tiempo*, *Au même moment*). I löpande text sätts namnet inom citattecken efter språkets regel, med kortordet före: sv *Visste du?-kortet*, en *the “Did you know?” card*, de *die Karte „Wussten Sie?“*, es *la tarjeta «¿Sabía que…?»*, fr *la carte « Le saviez-vous ? »* (hårda mellanrum innanför « »). Siffran efter namnet ("Visste du? 4") är antalet kort och ska inte förväxlas med siffran på knappen Samtidigt.
 - **Produktnamnet "Historia-globen" översätts aldrig**, inte heller på affischen eller i källhänvisningar (`poster.title`, `citation.*`): en källhänvisning ska vara lik det som står på sidan.
 
+**Tyska, fun facts (#3411):** *Wissenswertes* som kort etikett, *wissenswerte Gegenüberstellung* i löpande text när själva jämförelsen avses. Kortets namn är fortfarande *Wussten Sie?*. Engelska *Fun Fact* används inte i den tyska gränssnittstexten.
+
 ## 6. Kategorier (`CATEGORIES`, ur `data/ui/`; ändras inte)
 
 | Id | Svenska | Spanska | Franska |
