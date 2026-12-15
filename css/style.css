@@ -3681,6 +3681,8 @@ span.theme-event:hover { background: none; outline: none; }
       .panel-tab, .panel-filter-toggle, .timebar .step, .timebar .play) { position: relative; }
   /* Stängknappen i Samtidigt ligger uppe till höger (stilen ovan ger alla .panel-x position: relative och slog ut den, så att × täckte rubriken) */
   .panel-head .panel-x { position: absolute; }
+  /* Krysset i intervallrutan ska stå fast överst när formuläret rullar (#3495); raden ovan ger alla .panel-x position: relative och slog ut sticky */
+  .range-pop .range-x { position: sticky; }
   :is(.filter, .view-chip, .link-btn, .ff-chip, .ff-handle, .panel-x, .focus-tabs .chip-btn, .focus-sort .chip-btn,
       .panel-tab, .panel-filter-toggle, .timebar .step, .timebar .play)::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
