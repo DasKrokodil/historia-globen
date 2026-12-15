@@ -89,6 +89,10 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  för dinosaurier, flygödlor, fisködlor, svanödlor, mosasaurier och trilobiter, alla fynd (nutida och forntida
                  koordinater) och alla släkten. Dessutom Wikidata, Wikipedia och bilder för 19 händelser i jordens historia,
                  som --teman. jordens-historia.json anger licensen och antalet poster per fil
+  --jordens-arter
+                 andra steget för version 8 (#52): för de släkten som står i data/utkast/jordens-historia/urval-arter.json hämtas
+                 Wikidata (läge, namn, artikel), den engelska Wikipedia-inledningen och högst två Commons-bilder per släkte, som
+                 --teman. Hämtar inte om PBDB. Ett släkte utan artikel med samma namn som i PBDB står som ej hämtat
 
 Vad som hämtas för en Commons-fil:
   standard       en bild i 960 px bredd (samma storlek som bildverktyget ber om, vanligen 100–300 kB); misslyckas den hämtas
@@ -111,6 +115,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn lander-1 --lander kvar --regioner --push
     python3 tools/hamta_lokalt.py --namn regionkort-1 --regionkort --original --push
     python3 tools/hamta_lokalt.py --namn jordens-historia-1 --jordens-historia --push
+    python3 tools/hamta_lokalt.py --namn jordens-historia-2 --jordens-arter --push
 
 Mappen blir inkommande/<namn>/ med filerna och index.json. Kör du samma kommando igen hoppar verktyget över det som redan
 är hämtat och fortsätter där det slutade (bra när Wikimedia säger åt oss att vänta). --push lägger mappen på en egen gren
@@ -188,6 +193,8 @@ def filtyp(data):
         return 'tif'
     if data[:5] == b'%PDF-':
         return 'pdf'
+    if data[:4] == b'PK\x03\x04':
+        return 'zip'  # datafiler som Gazetteers platsnamn (#3735); packas inte upp här
     huvud = data[:2000].lstrip(b'\xef\xbb\xbf \t\r\n').lower()
     if (huvud.startswith(b'<?xml') or huvud.startswith(b'<svg') or huvud.startswith(b'<!--')) and b'<svg' in data[:20000].lower():
         return 'svg'
@@ -1692,6 +1699,25 @@ def jord_teman():
     return [{'issue': 3206, 'fil': 'tools/hamta_lokalt.py (JORD_TITLAR)', 'qids': [], 'titlar': list(JORD_TITLAR)}]
 
 
+JORD_ARTER_FIL = 'data/utkast/jordens-historia/urval-arter.json'
+
+
+def jord_arter_teman(rot=None):
+    """Släktena i urvalet (#52) som ett tema: bara namnen ur urvalsfilen, som pekare till engelska Wikipedia-artiklar. Allt annat
+    (år, plats, bild) läses ur Wikidata och artikeln efteråt; ett namn utan artikel hamnar bland de ej hämtade."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    fil = rot / JORD_ARTER_FIL
+    if not fil.exists():
+        raise ValueError(f'hittar inte {JORD_ARTER_FIL}: kör git pull så att urvalet av släkten finns')
+    namn = []
+    for a in json.loads(fil.read_text(encoding='utf-8')).get('arter', []):
+        if a.get('namn') and a['namn'] not in namn:
+            namn.append(a['namn'])
+    if not namn:
+        raise ValueError(f'{JORD_ARTER_FIL} har inga släkten')
+    return [{'issue': 52, 'fil': JORD_ARTER_FIL, 'qids': [], 'titlar': namn}]
+
+
 def skriv_jord_manifest(mapp, index=None, idag=None):
     """jordens-historia.json: vilka PBDB-filer som hämtades och licensen som varje svar anger."""
     hamtade = {f['ref']: f.get('fil') for f in (index or {}).get('filer', []) if f.get('status') == 'ok'}
@@ -1948,6 +1974,8 @@ def main(argv=None):
                     help=f'med --regionkort: länder där enheterna slås ihop till Natural Earths `region` (standard {",".join(REGIONKORT_SLAIHOP)}; tom sträng: inga)')
     ap.add_argument('--jordens-historia', action='store_true',
                     help='underlag för version 8 (#3206): PBDB:s tidsskala, fynd och släkten (CC0) och artiklar om händelser i jordens historia')
+    ap.add_argument('--jordens-arter', action='store_true',
+                    help='underlag för version 8 (#52): Wikidata, Wikipedia och bilder för släktena i data/utkast/jordens-historia/urval-arter.json')
     ap.add_argument('--original', action='store_true', help='originalfilen i stället för en 960 px bred bild (SVG, vapen, flaggor)')
     ap.add_argument('--bredd', type=int, default=MINIATYR_BREDD, help=f'bredd i bildpunkter på bilden som hämtas (standard {MINIATYR_BREDD})')
     ap.add_argument('--ut', default='inkommande', help='föräldermapp (standard inkommande)')
@@ -2032,6 +2060,11 @@ def main(argv=None):
     if a.jordens_historia:
         poster += pbdb_poster()
         teman += jord_teman()
+    if a.jordens_arter:
+        try:
+            teman += jord_arter_teman()
+        except ValueError as e:
+            ap.error(str(e))
     if teman:
         poster += tema_poster(teman)
     if a.regioner and not a.lander:
@@ -2058,7 +2091,7 @@ def main(argv=None):
               f'Läget står i {mapp / BILDSOK_MANIFEST}; kör samma kommando igen senare om sökningen stoppades.')
         return 0
     if not poster:
-        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --huvudstader-sedan, --teman, --lander, --regionkort, --jordens-historia, --bildbacklogg, --bildkandidater eller --bildsok (eller så finns inget kvar att hämta)')
+        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --huvudstader-sedan, --teman, --lander, --regionkort, --jordens-historia, --jordens-arter, --bildbacklogg, --bildkandidater eller --bildsok (eller så finns inget kvar att hämta)')
     sedda, unika = set(), []
     for p in poster:
         if p['ref'] not in sedda:
