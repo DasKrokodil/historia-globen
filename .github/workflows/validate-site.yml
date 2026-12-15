@@ -97,6 +97,8 @@ jobs:
           python3 -I tests/skog-skiva-test.py
       - name: Kontrollera regionverktyget (parning på ISO, namn och punkt i polygon, kommunskyddet, nivån) och listorna i data/utkast/regioner (#3674)
         run: python3 -I tests/regioner-lander-test.py
+      - name: Kontrollera regiontäckningsverktyget (vilka händelser som räknas, punkt i polygon, kustmarginalen, kandidatregler, närmast fem, skyddet mot data/) utan nätverk (#579)
+        run: python3 -I tests/regioner-tackning-test.py
       - name: Kontrollera att hyde_forstudie.py väljer tidssteg med --kvar och --bara och slår ihop resultatrader (#8)
         run: python3 -I tests/hyde-test.py
       - name: Kontrollera odlad mark ur HYDE (blocksummering, klasser, längdkodning, summorna mot artikelns tabeller, källposten) utan nätverk (#3451)
