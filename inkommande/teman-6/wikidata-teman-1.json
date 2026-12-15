@@ -1,0 +1,5921 @@
+{
+  "head" : {
+    "vars" : [ "post", "q", "egenskap", "varde", "rang", "precision" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Australian_Open"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Australian_Open"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Australian_Open"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Australian Open"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Australian_Open"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Open d'Australie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Australian_Open"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Australian Open"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Australian_Open"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Abierto de Australia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Australian_Open"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Australiska öppna"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Duke Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Duke Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/2018_Winter_Olympics"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Australian Open"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Open d'Australie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Australian Open"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Abierto de Australia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Australiska öppna"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1963_South_Pacific_Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Australian_Open"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/World_Eskimo_Indian_Olympics"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129662"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/World_Eskimo_Indian_Olympics"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Världsmästerskapet i fotboll 2002"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "2002 FIFA World Cup"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Fußball-Weltmeisterschaft 2002"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Copa Mundial de Fútbol de 2002"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Coupe du monde de football 2002"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Duke Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Duke Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Duke Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/World_Eskimo_Indian_Olympics"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129662"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "World Eskimo Indian Olympics"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Copa América"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Copa América"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Copa América"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Copa América"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Olympische Winterspiele 2018"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "2018 Winter Olympics"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Juegos Olímpicos de Pieonchang 2018"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Jeux olympiques d'hiver de 2018"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Olympiska vinterspelen 2018"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Far_Eastern_Championship_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Fjärran Östern-spelen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kodokan_Judo_Institute"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kōdōkan"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kodokan_Judo_Institute"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kōdōkan"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kodokan_Judo_Institute"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kōdōkan"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kodokan_Judo_Institute"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Kōdōkan"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kodokan_Judo_Institute"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Kodokan"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1888%E2%80%9389_New_Zealand_Native_football_team"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "New Zealand Natives"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1888%E2%80%9389_New_Zealand_Native_football_team"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "1888–1889 New Zealand Native football team"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1888%E2%80%9389_New_Zealand_Native_football_team"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nativos de Nueva Zelanda 1888-1889"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_basketball"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "history of basketball"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_basketball"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "historia de baloncesto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_basketball"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Chronologie du basket-ball"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_basketball"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "basketbollens historia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bodyline"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "bodyline"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bodyline"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Bodyline"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bodyline"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bodyline"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_surfing"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5868955"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "history of surfing"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_surfing"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5868955"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "historia del surf"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Copa América"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Mittelmeerspiele 1951"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "1951 Mediterranean Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Juegos Mediterráneos de 1951"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Jeux méditerranéens de 1951"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Medelhavsspelen 1951"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jackie Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Jackie Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Jackie Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Jackie Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Jackie Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Jackie Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Jackie Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Jackie Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cathy Freeman"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Cathy Freeman"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cathy Freeman"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Cathy Freeman"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Südpazifikspiele 1963"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "1963 South Pacific Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Juegos del Pacífico Sur de 1963"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Duke Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Duke Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Duke Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Duke Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Duke Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129662"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129662"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "World Eskimo Indian Olympics"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Copa América"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Copa América"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Copa América"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Copa América"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Cathy Freeman"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Safari Rally"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Rallye Safari"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rally Safari"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Rallye Safari"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Copa América"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Mittelmeerspiele 1951"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "1951 Mediterranean Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Juegos Mediterráneos de 1951"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Jeux méditerranéens de 1951"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Medelhavsspelen 1951"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jackie Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Jackie Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Fjärran Östern-spelen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kōdōkan"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kōdōkan"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kōdōkan"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Kōdōkan"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Kodokan"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "New Zealand Natives"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "1888–1889 New Zealand Native football team"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nativos de Nueva Zelanda 1888-1889"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "history of basketball"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "historia de baloncesto"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Chronologie du basket-ball"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "basketbollens historia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "bodyline"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Bodyline"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bodyline"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Olympische Sommerspiele 1984/Leichtathletik – 400 m Hürden (Frauen)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "athletics at the 1984 Summer Olympics – women's 400 metres hurdles"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "400 mètres haies féminin aux Jeux olympiques d'été de 1984"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "400 meter häck för damer i friidrott vid olympiska sommarspelen 1984"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5868955"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5868955"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "history of surfing"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5868955"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5868955"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "historia del surf"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8030826"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8030826"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "AFL Women's"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8030826"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8030826"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "AFL women's league"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Safarirallyt"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "GANEFO"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "GANEFO"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "GANEFO"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "GANEFO"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Dick Kerr’s Ladies"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dick, Kerr's Ladies F.C."
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Dick, Kerr's Ladies F.C."
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Dick, Kerr's Ladies F.C."
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Dick, Kerr's Ladies FC"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Comrades Marathon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Comrades Marathon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Maratón Comrades"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Comrades Marathon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Comrades Marathon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Rumble in the Jungle"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Rumble in the Jungle"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "The Rumble in the Jungle"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rumble in the jungle"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "The Rumble in the Jungle"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Far Eastern Championship Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Far Eastern Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Juegos del Lejano Oriente"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Jeux de l'Extrême-Orient"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "UCI-Straßen-Weltmeisterschaften 2025"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "2025 UCI Road World Championships"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Campeonato Mundial de Ciclismo en Ruta de 2025"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "championnats du monde de cyclisme sur route 2025"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Världsmästerskapen i landsvägscykling 2025"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Basketball Africa League"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Basketball Africa League"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Basketball Africa League"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Ligue africaine de basket-ball"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129662"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129662"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/World_Eskimo_Indian_Olympics"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Safari_Rally"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Safari_Rally"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Far_Eastern_Championship_Games"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Far_Eastern_Championship_Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kodokan_Judo_Institute"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kodokan_Judo_Institute"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1888%E2%80%9389_New_Zealand_Native_football_team"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1888%E2%80%9389_New_Zealand_Native_football_team"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_basketball"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_basketball"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bodyline"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bodyline"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5868955"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_surfing"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_surfing"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Comrades_Marathon"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Comrades_Marathon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Safari_Rally"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Safari Rally"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Safari_Rally"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Rallye Safari"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Safari_Rally"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rally Safari"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Safari_Rally"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Rallye Safari"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Safari_Rally"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Safarirallyt"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Comrades_Marathon"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Comrades Marathon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Comrades_Marathon"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Comrades Marathon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Comrades_Marathon"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Maratón Comrades"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Comrades_Marathon"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Comrades Marathon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Comrades_Marathon"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Comrades Marathon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Far_Eastern_Championship_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Far Eastern Championship Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Far_Eastern_Championship_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Far Eastern Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Far_Eastern_Championship_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Juegos del Lejano Oriente"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Far_Eastern_Championship_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Jeux de l'Extrême-Orient"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Safari_Rally"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Cathy_Freeman"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/GANEFO"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Dick,_Kerr_Ladies_F.C."
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Far_Eastern_Championship_Games"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kodokan_Judo_Institute"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1888%E2%80%9389_New_Zealand_Native_football_team"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2602257"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_basketball"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Comrades_Marathon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/The_Rumble_in_the_Jungle"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2908463"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bodyline"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Athletics_at_the_1984_Summer_Olympics_%E2%80%93_Women%27s_400_metres_hurdles"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5868955"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5868955"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_surfing"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/2025_UCI_Road_World_Championships"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Basketball_Africa_League"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8030826"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8030826"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/AFL_Women%27s"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1916-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1916-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1973-02-16T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8030826"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8030826"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-09-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-01-22T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P570"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-01-22T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P570"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1890-08-24T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1890-08-24T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-02-25T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-02-09T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-10-05T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-10-05T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-10-20T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-10-20T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-10-05T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-10-05T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1963-08-29T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1963-09-08T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112836"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1963-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q608004"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1963-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1905-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Australian_Open"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1905-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-09-21T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-09-28T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1984-08-08T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1984-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3628615"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1984-08-05T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-06-29T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-05-30T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61782399"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-02-16T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1882-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kodokan_Judo_Institute"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1882-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1917-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P576"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1953-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Safari_Rally"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q281772"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1953-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1919-01-31T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1919-01-31T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1972-10-24T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P570"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1972-10-24T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P570"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1938-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Far_Eastern_Championship_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1938-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1913-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Far_Eastern_Championship_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1913-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1921-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Comrades_Marathon"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1921-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1974-10-30T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Copa%20america%20trofeo.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178750"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Copa%20america%20trofeo.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234762"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cathy%20Freeman%20%28cropped%29.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Duke%20Kahanamoku%201920c.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Duke_Kahanamoku"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123688"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Duke%20Kahanamoku%201920c.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(128.706 37.667)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Winter%20Olympic%20Games%202018%20-%20Ladies%20%28Podium%29.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2018%20PyeongChang%20Winter%20Olympic%20001.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9680"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Yun%20Sungbin%20Mens%20Skeleton%2002.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(29.9132 31.1971)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(29.9132 31.1971)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Alexandria%20Mediterranean%20Games%201951%20logo.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1951_Mediterranean_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q195337"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Alexandria%20Mediterranean%20Games%201951%20logo.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Far%20Eastern%20Championship%20Games%20logo.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Far_Eastern_Championship_Games"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1075259"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Far%20Eastern%20Championship%20Games%20logo.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/StateLibQld%201%20188931%20New%20Zealand%20native%20Rugby%20Union%20team%2C%20prior%20to%20a%20match%20at%20Lord%20Sheffield%27s%20Park%20in%201888.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1888%E2%80%9389_New_Zealand_Native_football_team"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/StateLibQld%201%20188931%20New%20Zealand%20native%20Rugby%20Union%20team%2C%20prior%20to%20a%20match%20at%20Lord%20Sheffield%27s%20Park%20in%201888.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/1888-1889%20Natives%20Tour.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1888%E2%80%9389_New_Zealand_Native_football_team"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/1888-1889%20Natives%20Tour.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/New%20Zealand%20Native%20Football%20Team%20-%20H.%20A.%20Chapman%20-%20cropped.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1888%E2%80%9389_New_Zealand_Native_football_team"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1983308"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/New%20Zealand%20Native%20Football%20Team%20-%20H.%20A.%20Chapman%20-%20cropped.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(144.98 -37.822777777)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Australian_Open"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(144.98 -37.822777777)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Rod%20Laver%20Arena%20%288984015851%29.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Australian_Open"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60874"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Rod%20Laver%20Arena%20%288984015851%29.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(30.059444444 -1.943888888)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47735"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2002%EB%85%84%20%ED%95%9C%C2%B7%EC%9D%BC%20%EC%9B%94%EB%93%9C%EC%BB%B5-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%C2%B7%EC%8A%A4%ED%8E%98%EC%9D%B8%208%EA%B0%95%20%EA%B2%BD%EA%B8%B0-%EA%B2%BD%EA%B8%B0%EC%9E%A5%20%EC%A0%84%EA%B2%BD.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129662"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129662"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ear%20pull.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/World_Eskimo_Indian_Olympics"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129662"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ear%20pull.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(139.75344 35.708)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kodokan_Judo_Institute"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(139.75344 35.708)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kodokan%20Main%20Entrance.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kodokan_Judo_Institute"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165384"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kodokan%20Main%20Entrance.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967592"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tadej%20Poga%C4%8Dar%20at%202025%20UCI%20Road%20World%20Championships%20%28cropped%29.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635812"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Dick%20kerr%20ladies%20photo.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jackie%20Robinson%2C%20NPG%2097%20135.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jackie%20Robinson%2C%20NPG%2097%20135.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jackie%20robinson%20abc%20sports%20announcer%201965.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jackie_Robinson"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221048"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jackie%20robinson%20abc%20sports%20announcer%201965.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Comrades%20ultramarathon%20route.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Comrades_Marathon"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q868645"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Comrades%20ultramarathon%20route.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(15.322 -4.338)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q939560"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Foreman%20tira%20golpe%20a%20clay.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    } ]
+  }
+}

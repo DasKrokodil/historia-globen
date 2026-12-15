@@ -1,0 +1,569 @@
+{
+ "schema": "historia-globen/teman-inkommande@1",
+ "datum": "2026-12-15",
+ "sparqlFiler": [
+  "wikidata-teman-1.json",
+  "wikidata-teman-2.json"
+ ],
+ "teman": [
+  {
+   "issue": 2880,
+   "fil": "docs/utkast/issue-2880/urval-sport.md",
+   "poster": [
+    {
+     "post": "Q1165384",
+     "qid": "Q1165384",
+     "enwiki": "Kodokan Judo Institute",
+     "wikipediaFil": "wikipedia__Kodokan_Judo_Institute.json",
+     "bilder": [
+      {
+       "commons": "File:Kodokan Main Entrance.jpg",
+       "fil": "Q1165384__Kodokan_Main_Entrance.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5868955",
+     "qid": "Q5868955",
+     "enwiki": "History of surfing",
+     "wikipediaFil": "wikipedia__History_of_surfing.json",
+     "bilder": []
+    },
+    {
+     "post": "Q1983308",
+     "qid": "Q1983308",
+     "enwiki": "1888–89 New Zealand Native football team",
+     "wikipediaFil": "wikipedia__1888_89_New_Zealand_Native_football_team.json",
+     "bilder": [
+      {
+       "commons": "File:StateLibQld 1 188931 New Zealand native Rugby Union team, prior to a match at Lord Sheffield's Park in 1888.jpg",
+       "fil": "Q1983308__StateLibQld_1_188931_New_Zealand_native_Rugby_Union_team,_prior_to_a_match_at_Lord_Sheffield_s_Park_in_1888.jpg"
+      },
+      {
+       "commons": "File:1888-1889 Natives Tour.jpg",
+       "fil": "Q1983308__1888-1889_Natives_Tour.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2602257",
+     "qid": "Q2602257",
+     "enwiki": "History of basketball",
+     "wikipediaFil": "wikipedia__History_of_basketball.json",
+     "bilder": []
+    },
+    {
+     "post": "Q60874",
+     "qid": "Q60874",
+     "enwiki": "Australian Open",
+     "wikipediaFil": "wikipedia__Australian_Open.json",
+     "bilder": [
+      {
+       "commons": "File:Rod Laver Arena (8984015851).jpg",
+       "fil": "Q60874__Rod_Laver_Arena_(8984015851).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1075259",
+     "qid": "Q1075259",
+     "enwiki": "Far Eastern Championship Games",
+     "wikipediaFil": "wikipedia__Far_Eastern_Championship_Games.json",
+     "bilder": [
+      {
+       "commons": "File:Far Eastern Championship Games logo.png",
+       "fil": "Q1075259__Far_Eastern_Championship_Games_logo.png"
+      }
+     ]
+    },
+    {
+     "post": "Q123688",
+     "qid": "Q123688",
+     "enwiki": "Duke Kahanamoku",
+     "wikipediaFil": "wikipedia__Duke_Kahanamoku.json",
+     "bilder": [
+      {
+       "commons": "File:Duke Kahanamoku 1920c.jpg",
+       "fil": "Q123688__Duke_Kahanamoku_1920c.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q178750",
+     "qid": "Q178750",
+     "enwiki": "Copa América",
+     "wikipediaFil": "wikipedia__Copa_América.json",
+     "bilder": [
+      {
+       "commons": "File:Copa america trofeo.jpg",
+       "fil": "Q178750__Copa_america_trofeo.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q635812",
+     "qid": "Q635812",
+     "enwiki": "Dick, Kerr Ladies F.C.",
+     "wikipediaFil": "wikipedia__Dick,_Kerr_Ladies_F_C.json",
+     "bilder": [
+      {
+       "commons": "File:Dick kerr ladies photo.jpg",
+       "fil": "Q635812__Dick_kerr_ladies_photo.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q868645",
+     "qid": "Q868645",
+     "enwiki": "Comrades Marathon",
+     "wikipediaFil": "wikipedia__Comrades_Marathon.json",
+     "bilder": [
+      {
+       "commons": "File:Comrades ultramarathon route.png",
+       "fil": "Q868645__Comrades_ultramarathon_route.png"
+      }
+     ]
+    },
+    {
+     "post": "Q2908463",
+     "qid": "Q2908463",
+     "enwiki": "Bodyline",
+     "wikipediaFil": "wikipedia__Bodyline.json",
+     "bilder": []
+    },
+    {
+     "post": "Q221048",
+     "qid": "Q221048",
+     "enwiki": "Jackie Robinson",
+     "wikipediaFil": "wikipedia__Jackie_Robinson.json",
+     "bilder": [
+      {
+       "commons": "File:Jackie Robinson, NPG 97 135.jpg",
+       "fil": "Q221048__Jackie_Robinson,_NPG_97_135.jpg"
+      },
+      {
+       "commons": "File:Jackie robinson abc sports announcer 1965.jpg",
+       "fil": "Q221048__Jackie_robinson_abc_sports_announcer_1965.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q195337",
+     "qid": "Q195337",
+     "enwiki": "1951 Mediterranean Games",
+     "wikipediaFil": "wikipedia__1951_Mediterranean_Games.json",
+     "bilder": [
+      {
+       "commons": "File:Alexandria Mediterranean Games 1951 logo.jpg",
+       "fil": "Q195337__Alexandria_Mediterranean_Games_1951_logo.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q281772",
+     "qid": "Q281772",
+     "enwiki": "Safari Rally",
+     "wikipediaFil": "wikipedia__Safari_Rally.json",
+     "bilder": []
+    },
+    {
+     "post": "Q129662",
+     "qid": "Q129662",
+     "enwiki": "World Eskimo Indian Olympics",
+     "wikipediaFil": "wikipedia__World_Eskimo_Indian_Olympics.json",
+     "bilder": [
+      {
+       "commons": "File:Ear pull.jpg",
+       "fil": "Q129662__Ear_pull.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q112836",
+     "qid": "Q112836",
+     "enwiki": "1963 South Pacific Games",
+     "wikipediaFil": "wikipedia__1963_South_Pacific_Games.json",
+     "bilder": []
+    },
+    {
+     "post": "Q608004",
+     "qid": "Q608004",
+     "enwiki": "GANEFO",
+     "wikipediaFil": "wikipedia__GANEFO.json",
+     "bilder": []
+    },
+    {
+     "post": "Q939560",
+     "qid": "Q939560",
+     "enwiki": "The Rumble in the Jungle",
+     "wikipediaFil": "wikipedia__The_Rumble_in_the_Jungle.json",
+     "bilder": [
+      {
+       "commons": "File:Foreman tira golpe a clay.jpg",
+       "fil": "Q939560__Foreman_tira_golpe_a_clay.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q3628615",
+     "qid": "Q3628615",
+     "enwiki": "Athletics at the 1984 Summer Olympics – Women's 400 metres hurdles",
+     "wikipediaFil": "wikipedia__Athletics_at_the_1984_Summer_Olympics_Women_s_400_metres_hurdles.json",
+     "bilder": []
+    },
+    {
+     "post": "Q234762",
+     "qid": "Q234762",
+     "enwiki": "Cathy Freeman",
+     "wikipediaFil": "wikipedia__Cathy_Freeman.json",
+     "bilder": [
+      {
+       "commons": "File:Cathy Freeman (cropped).jpg",
+       "fil": "Q234762__Cathy_Freeman_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q47735",
+     "qid": "Q47735",
+     "enwiki": "2002 FIFA World Cup",
+     "wikipediaFil": "wikipedia__2002_FIFA_World_Cup.json",
+     "bilder": [
+      {
+       "commons": "File:2002년 한·일 월드컵-대한민국·스페인 8강 경기-경기장 전경.jpg",
+       "fil": "Q47735__2002년_한_일_월드컵-대한민국_스페인_8강_경기-경기장_전경.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8030826",
+     "qid": "Q8030826",
+     "enwiki": "AFL Women's",
+     "wikipediaFil": "wikipedia__AFL_Women_s.json",
+     "bilder": []
+    },
+    {
+     "post": "Q9680",
+     "qid": "Q9680",
+     "enwiki": "2018 Winter Olympics",
+     "wikipediaFil": "wikipedia__2018_Winter_Olympics.json",
+     "bilder": [
+      {
+       "commons": "File:Winter Olympic Games 2018 - Ladies (Podium).jpg",
+       "fil": "Q9680__Winter_Olympic_Games_2018_-_Ladies_(Podium).jpg"
+      },
+      {
+       "commons": "File:2018 PyeongChang Winter Olympic 001.jpg",
+       "fil": "Q9680__2018_PyeongChang_Winter_Olympic_001.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q61782399",
+     "qid": "Q61782399",
+     "enwiki": "Basketball Africa League",
+     "wikipediaFil": "wikipedia__Basketball_Africa_League.json",
+     "bilder": []
+    },
+    {
+     "post": "Q60967592",
+     "qid": "Q60967592",
+     "enwiki": "2025 UCI Road World Championships",
+     "wikipediaFil": "wikipedia__2025_UCI_Road_World_Championships.json",
+     "bilder": [
+      {
+       "commons": "File:Tadej Pogačar at 2025 UCI Road World Championships (cropped).jpg",
+       "fil": "Q60967592__Tadej_Pogačar_at_2025_UCI_Road_World_Championships_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Kodokan Judo Institute",
+     "qid": "Q1165384",
+     "enwiki": "Kodokan Judo Institute",
+     "wikipediaFil": "wikipedia__Kodokan_Judo_Institute.json",
+     "bilder": [
+      {
+       "commons": "File:Kodokan Main Entrance.jpg",
+       "fil": "Q1165384__Kodokan_Main_Entrance.jpg"
+      }
+     ]
+    },
+    {
+     "post": "History of surfing",
+     "qid": "Q5868955",
+     "enwiki": "History of surfing",
+     "wikipediaFil": "wikipedia__History_of_surfing.json",
+     "bilder": []
+    },
+    {
+     "post": "1888–89 New Zealand Native football team",
+     "qid": "Q1983308",
+     "enwiki": "1888–89 New Zealand Native football team",
+     "wikipediaFil": "wikipedia__1888_89_New_Zealand_Native_football_team.json",
+     "bilder": [
+      {
+       "commons": "File:StateLibQld 1 188931 New Zealand native Rugby Union team, prior to a match at Lord Sheffield's Park in 1888.jpg",
+       "fil": "Q1983308__StateLibQld_1_188931_New_Zealand_native_Rugby_Union_team,_prior_to_a_match_at_Lord_Sheffield_s_Park_in_1888.jpg"
+      },
+      {
+       "commons": "File:1888-1889 Natives Tour.jpg",
+       "fil": "Q1983308__1888-1889_Natives_Tour.jpg"
+      }
+     ]
+    },
+    {
+     "post": "History of basketball",
+     "qid": "Q2602257",
+     "enwiki": "History of basketball",
+     "wikipediaFil": "wikipedia__History_of_basketball.json",
+     "bilder": []
+    },
+    {
+     "post": "Australian Open",
+     "qid": "Q60874",
+     "enwiki": "Australian Open",
+     "wikipediaFil": "wikipedia__Australian_Open.json",
+     "bilder": [
+      {
+       "commons": "File:Rod Laver Arena (8984015851).jpg",
+       "fil": "Q60874__Rod_Laver_Arena_(8984015851).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Far Eastern Championship Games",
+     "qid": "Q1075259",
+     "enwiki": "Far Eastern Championship Games",
+     "wikipediaFil": "wikipedia__Far_Eastern_Championship_Games.json",
+     "bilder": [
+      {
+       "commons": "File:Far Eastern Championship Games logo.png",
+       "fil": "Q1075259__Far_Eastern_Championship_Games_logo.png"
+      }
+     ]
+    },
+    {
+     "post": "Duke Kahanamoku",
+     "qid": "Q123688",
+     "enwiki": "Duke Kahanamoku",
+     "wikipediaFil": "wikipedia__Duke_Kahanamoku.json",
+     "bilder": [
+      {
+       "commons": "File:Duke Kahanamoku 1920c.jpg",
+       "fil": "Q123688__Duke_Kahanamoku_1920c.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Copa América",
+     "qid": "Q178750",
+     "enwiki": "Copa América",
+     "wikipediaFil": "wikipedia__Copa_América.json",
+     "bilder": [
+      {
+       "commons": "File:Copa america trofeo.jpg",
+       "fil": "Q178750__Copa_america_trofeo.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Dick, Kerr Ladies F.C.",
+     "qid": null,
+     "enwiki": "Dick, Kerr Ladies F.C.",
+     "wikipediaFil": "wikipedia__Dick,_Kerr_Ladies_F_C.json",
+     "bilder": []
+    },
+    {
+     "post": "Comrades Marathon",
+     "qid": "Q868645",
+     "enwiki": "Comrades Marathon",
+     "wikipediaFil": "wikipedia__Comrades_Marathon.json",
+     "bilder": [
+      {
+       "commons": "File:Comrades ultramarathon route.png",
+       "fil": "Q868645__Comrades_ultramarathon_route.png"
+      }
+     ]
+    },
+    {
+     "post": "Bodyline",
+     "qid": "Q2908463",
+     "enwiki": "Bodyline",
+     "wikipediaFil": "wikipedia__Bodyline.json",
+     "bilder": []
+    },
+    {
+     "post": "Jackie Robinson",
+     "qid": "Q221048",
+     "enwiki": "Jackie Robinson",
+     "wikipediaFil": "wikipedia__Jackie_Robinson.json",
+     "bilder": [
+      {
+       "commons": "File:Jackie Robinson, NPG 97 135.jpg",
+       "fil": "Q221048__Jackie_Robinson,_NPG_97_135.jpg"
+      },
+      {
+       "commons": "File:Jackie robinson abc sports announcer 1965.jpg",
+       "fil": "Q221048__Jackie_robinson_abc_sports_announcer_1965.jpg"
+      }
+     ]
+    },
+    {
+     "post": "1951 Mediterranean Games",
+     "qid": "Q195337",
+     "enwiki": "1951 Mediterranean Games",
+     "wikipediaFil": "wikipedia__1951_Mediterranean_Games.json",
+     "bilder": [
+      {
+       "commons": "File:Alexandria Mediterranean Games 1951 logo.jpg",
+       "fil": "Q195337__Alexandria_Mediterranean_Games_1951_logo.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Safari Rally",
+     "qid": "Q281772",
+     "enwiki": "Safari Rally",
+     "wikipediaFil": "wikipedia__Safari_Rally.json",
+     "bilder": []
+    },
+    {
+     "post": "World Eskimo Indian Olympics",
+     "qid": "Q129662",
+     "enwiki": "World Eskimo Indian Olympics",
+     "wikipediaFil": "wikipedia__World_Eskimo_Indian_Olympics.json",
+     "bilder": [
+      {
+       "commons": "File:Ear pull.jpg",
+       "fil": "Q129662__Ear_pull.jpg"
+      }
+     ]
+    },
+    {
+     "post": "1963 South Pacific Games",
+     "qid": "Q112836",
+     "enwiki": "1963 South Pacific Games",
+     "wikipediaFil": "wikipedia__1963_South_Pacific_Games.json",
+     "bilder": []
+    },
+    {
+     "post": "GANEFO",
+     "qid": "Q608004",
+     "enwiki": "GANEFO",
+     "wikipediaFil": "wikipedia__GANEFO.json",
+     "bilder": []
+    },
+    {
+     "post": "The Rumble in the Jungle",
+     "qid": "Q939560",
+     "enwiki": "The Rumble in the Jungle",
+     "wikipediaFil": "wikipedia__The_Rumble_in_the_Jungle.json",
+     "bilder": [
+      {
+       "commons": "File:Foreman tira golpe a clay.jpg",
+       "fil": "Q939560__Foreman_tira_golpe_a_clay.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Athletics at the 1984 Summer Olympics – Women's 400 metres hurdles",
+     "qid": "Q3628615",
+     "enwiki": "Athletics at the 1984 Summer Olympics – Women's 400 metres hurdles",
+     "wikipediaFil": "wikipedia__Athletics_at_the_1984_Summer_Olympics_Women_s_400_metres_hurdles.json",
+     "bilder": []
+    },
+    {
+     "post": "Nawal El Moutawakel",
+     "qid": "Q239993",
+     "enwiki": "Nawal El Moutawakel",
+     "wikipediaFil": "wikipedia__Nawal_El_Moutawakel.json",
+     "bilder": [
+      {
+       "commons": "File:PortraitNawalElMoutawakelJune2016.jpg",
+       "fil": "Q239993__PortraitNawalElMoutawakelJune2016.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Cathy Freeman",
+     "qid": "Q234762",
+     "enwiki": "Cathy Freeman",
+     "wikipediaFil": "wikipedia__Cathy_Freeman.json",
+     "bilder": [
+      {
+       "commons": "File:Cathy Freeman (cropped).jpg",
+       "fil": "Q234762__Cathy_Freeman_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "2002 FIFA World Cup",
+     "qid": "Q47735",
+     "enwiki": "2002 FIFA World Cup",
+     "wikipediaFil": "wikipedia__2002_FIFA_World_Cup.json",
+     "bilder": [
+      {
+       "commons": "File:2002년 한·일 월드컵-대한민국·스페인 8강 경기-경기장 전경.jpg",
+       "fil": "Q47735__2002년_한_일_월드컵-대한민국_스페인_8강_경기-경기장_전경.jpg"
+      }
+     ]
+    },
+    {
+     "post": "AFL Women's",
+     "qid": "Q8030826",
+     "enwiki": "AFL Women's",
+     "wikipediaFil": "wikipedia__AFL_Women_s.json",
+     "bilder": []
+    },
+    {
+     "post": "2018 Winter Olympics",
+     "qid": "Q9680",
+     "enwiki": "2018 Winter Olympics",
+     "wikipediaFil": "wikipedia__2018_Winter_Olympics.json",
+     "bilder": [
+      {
+       "commons": "File:Winter Olympic Games 2018 - Ladies (Podium).jpg",
+       "fil": "Q9680__Winter_Olympic_Games_2018_-_Ladies_(Podium).jpg"
+      },
+      {
+       "commons": "File:2018 PyeongChang Winter Olympic 001.jpg",
+       "fil": "Q9680__2018_PyeongChang_Winter_Olympic_001.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Korean Unification Flag",
+     "qid": "Q495495",
+     "enwiki": "Korean Unification Flag",
+     "wikipediaFil": "wikipedia__Korean_Unification_Flag.json",
+     "bilder": [
+      {
+       "commons": "File:Unification flag of Korea.svg",
+       "fil": "Q495495__Unification_flag_of_Korea.png"
+      }
+     ]
+    },
+    {
+     "post": "Basketball Africa League",
+     "qid": "Q61782399",
+     "enwiki": "Basketball Africa League",
+     "wikipediaFil": "wikipedia__Basketball_Africa_League.json",
+     "bilder": []
+    },
+    {
+     "post": "2025 UCI Road World Championships",
+     "qid": "Q60967592",
+     "enwiki": "2025 UCI Road World Championships",
+     "wikipediaFil": "wikipedia__2025_UCI_Road_World_Championships.json",
+     "bilder": [
+      {
+       "commons": "File:Tadej Pogačar at 2025 UCI Road World Championships (cropped).jpg",
+       "fil": "Q60967592__Tadej_Pogačar_at_2025_UCI_Road_World_Championships_(cropped).jpg"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
