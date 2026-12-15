@@ -1,0 +1,557 @@
+{
+ "schema": "historia-globen/teman-inkommande@1",
+ "datum": "2026-12-15",
+ "sparqlFiler": [
+  "wikidata-teman-1.json",
+  "wikidata-teman-2.json"
+ ],
+ "teman": [
+  {
+   "issue": 2880,
+   "fil": "docs/utkast/issue-2880/urval-afrika.md",
+   "poster": [
+    {
+     "post": "Q186169",
+     "qid": "Q186169",
+     "enwiki": "Fakhr al-Din Mosque",
+     "wikipediaFil": "wikipedia__Fakhr_al-Din_Mosque.json",
+     "bilder": [
+      {
+       "commons": "File:Fakr Ud Din Mosque.jpg",
+       "fil": "Q186169__Fakr_Ud_Din_Mosque.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1004939",
+     "qid": "Q1004939",
+     "enwiki": "Bunce Island",
+     "wikipediaFil": "wikipedia__Bunce_Island.json",
+     "bilder": [
+      {
+       "commons": "File:The slave fort on Bunce Island, at the mouth of the Sierra Leone River in West Africa.jpg",
+       "fil": "Q1004939__The_slave_fort_on_Bunce_Island,_at_the_mouth_of_the_Sierra_Leone_River_in_West_Africa.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2408243",
+     "qid": "Q2408243",
+     "enwiki": "Thaba Bosiu",
+     "wikipediaFil": "wikipedia__Thaba_Bosiu.json",
+     "bilder": [
+      {
+       "commons": "File:685 Thaba Bosiu.jpg",
+       "fil": "Q2408243__685_Thaba_Bosiu.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q70875",
+     "qid": "Q70875",
+     "enwiki": "Hans Meyer (geographer)",
+     "wikipediaFil": "wikipedia__Hans_Meyer_(geographer).json",
+     "bilder": [
+      {
+       "commons": "File:Hans Meyer 1929.jpg",
+       "fil": "Q70875__Hans_Meyer_1929.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q223589",
+     "qid": "Q223589",
+     "enwiki": "Virunga National Park",
+     "wikipediaFil": "wikipedia__Virunga_National_Park.json",
+     "bilder": [
+      {
+       "commons": "File:Virunga 01.jpg",
+       "fil": "Q223589__Virunga_01.jpg"
+      },
+      {
+       "commons": "File:Virunga National Park Landscape.jpg",
+       "fil": "Q223589__Virunga_National_Park_Landscape.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1062587",
+     "qid": "Q1062587",
+     "enwiki": "N'Ko script",
+     "wikipediaFil": "wikipedia__N_Ko_script.json",
+     "bilder": [
+      {
+       "commons": "File:NKo-script.svg",
+       "fil": "Q1062587__NKo-script.png"
+      },
+      {
+       "commons": "File:Online N'ko classroom via WhatsApp.jpg",
+       "fil": "Q1062587__Online_N_ko_classroom_via_WhatsApp.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q332628",
+     "qid": "Q332628",
+     "enwiki": "Lake Nyos",
+     "wikipediaFil": "wikipedia__Lake_Nyos.json",
+     "bilder": [
+      {
+       "commons": "File:Nyos Lake correct.jpg",
+       "fil": "Q332628__Nyos_Lake_correct.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1617774",
+     "qid": "Q1617774",
+     "enwiki": "High Energy Stereoscopic System",
+     "wikipediaFil": "wikipedia__High_Energy_Stereoscopic_System.json",
+     "bilder": [
+      {
+       "commons": "File:HESS II gamma ray experiment five telescope array.jpg",
+       "fil": "Q1617774__HESS_II_gamma_ray_experiment_five_telescope_array.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q833639",
+     "qid": "Q833639",
+     "enwiki": "Southern African Large Telescope",
+     "wikipediaFil": "wikipedia__Southern_African_Large_Telescope.json",
+     "bilder": [
+      {
+       "commons": "File:Southern African Large Telescope.jpg",
+       "fil": "Q833639__Southern_African_Large_Telescope.jpg"
+      },
+      {
+       "commons": "File:Salt mirror.jpg",
+       "fil": "Q833639__Salt_mirror.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2209578",
+     "qid": "Q2209578",
+     "enwiki": "Timbuktu Manuscripts",
+     "wikipediaFil": "wikipedia__Timbuktu_Manuscripts.json",
+     "bilder": [
+      {
+       "commons": "File:Loc timbuktu manuscripts amm0001rs.jpg",
+       "fil": "Q2209578__Loc_timbuktu_manuscripts_amm0001rs.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q62023294",
+     "qid": "Q62023294",
+     "enwiki": "Cyclone Idai",
+     "wikipediaFil": "wikipedia__Cyclone_Idai.json",
+     "bilder": [
+      {
+       "commons": "File:Idai 2019-03-14 1135Z.jpg",
+       "fil": "Q62023294__Idai_2019-03-14_1135Z.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2301527",
+     "qid": "Q2301527",
+     "enwiki": "Songo Mnara",
+     "wikipediaFil": "wikipedia__Songo_Mnara.json",
+     "bilder": [
+      {
+       "commons": "File:Ruins of Songo Mnara, inside the main building.jpg",
+       "fil": "Q2301527__Ruins_of_Songo_Mnara,_inside_the_main_building.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5575409",
+     "qid": "Q5575409",
+     "enwiki": "Gobarau Minaret",
+     "wikipediaFil": "wikipedia__Gobarau_Minaret.json",
+     "bilder": [
+      {
+       "commons": "File:Gobarau Minaret Katsina.JPG",
+       "fil": "Q5575409__Gobarau_Minaret_Katsina.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2761613",
+     "qid": "Q2761613",
+     "enwiki": "Engaruka",
+     "wikipediaFil": "wikipedia__Engaruka.json",
+     "bilder": [
+      {
+       "commons": "File:Engaruka map.jpg",
+       "fil": "Q2761613__Engaruka_map.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q503823",
+     "qid": "Q503823",
+     "enwiki": "Tomb of Askia",
+     "wikipediaFil": "wikipedia__Tomb_of_Askia.json",
+     "bilder": [
+      {
+       "commons": "File:Askia.jpg",
+       "fil": "Q503823__Askia.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q209327",
+     "qid": "Q209327",
+     "enwiki": "Kuba Kingdom",
+     "wikipediaFil": "wikipedia__Kuba_Kingdom.json",
+     "bilder": []
+    },
+    {
+     "post": "Q1953724",
+     "qid": "Q1953724",
+     "enwiki": "Mouride Order",
+     "wikipediaFil": "wikipedia__Mouride_Order.json",
+     "bilder": []
+    },
+    {
+     "post": "Q806024",
+     "qid": "Q806024",
+     "enwiki": "Bamum script",
+     "wikipediaFil": "wikipedia__Bamum_script.json",
+     "bilder": [
+      {
+       "commons": "File:Bamum syllabary.png",
+       "fil": "Q806024__Bamum_syllabary.png"
+      },
+      {
+       "commons": "File:Shumom-text.jpg",
+       "fil": "Q806024__Shumom-text.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q203133",
+     "qid": "Q203133",
+     "enwiki": "African trypanosomiasis",
+     "wikipediaFil": "wikipedia__African_trypanosomiasis.json",
+     "bilder": [
+      {
+       "commons": "File:Trypanosoma sp. PHIL 613 lores.jpg",
+       "fil": "Q203133__Trypanosoma_sp._PHIL_613_lores.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q444974",
+     "qid": "Q444974",
+     "enwiki": "Natives Land Act, 1913",
+     "wikipediaFil": "wikipedia__Natives_Land_Act,_1913.json",
+     "bilder": []
+    },
+    {
+     "post": "Q3211102",
+     "qid": "Q3211102",
+     "enwiki": "Black Girl (1966 film)",
+     "wikipediaFil": "wikipedia__Black_Girl_(1966_film).json",
+     "bilder": [
+      {
+       "commons": "File:Le fils d'Ousmane Sembène et Mbissine Thérèse Diop.JPG",
+       "fil": "Q3211102__Le_fils_d_Ousmane_Sembène_et_Mbissine_Thérèse_Diop.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q252382",
+     "qid": "Q252382",
+     "enwiki": "M-PESA",
+     "wikipediaFil": "wikipedia__M-PESA.json",
+     "bilder": []
+    },
+    {
+     "post": "Fakhr al-Din Mosque",
+     "qid": "Q186169",
+     "enwiki": "Fakhr al-Din Mosque",
+     "wikipediaFil": "wikipedia__Fakhr_al-Din_Mosque.json",
+     "bilder": [
+      {
+       "commons": "File:Fakr Ud Din Mosque.jpg",
+       "fil": "Q186169__Fakr_Ud_Din_Mosque.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Sultanate of Mogadishu",
+     "qid": "Q861784",
+     "enwiki": "Sultanate of Mogadishu",
+     "wikipediaFil": "wikipedia__Sultanate_of_Mogadishu.json",
+     "bilder": []
+    },
+    {
+     "post": "Bunce Island",
+     "qid": "Q1004939",
+     "enwiki": "Bunce Island",
+     "wikipediaFil": "wikipedia__Bunce_Island.json",
+     "bilder": [
+      {
+       "commons": "File:The slave fort on Bunce Island, at the mouth of the Sierra Leone River in West Africa.jpg",
+       "fil": "Q1004939__The_slave_fort_on_Bunce_Island,_at_the_mouth_of_the_Sierra_Leone_River_in_West_Africa.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Thaba Bosiu",
+     "qid": "Q2408243",
+     "enwiki": "Thaba Bosiu",
+     "wikipediaFil": "wikipedia__Thaba_Bosiu.json",
+     "bilder": [
+      {
+       "commons": "File:685 Thaba Bosiu.jpg",
+       "fil": "Q2408243__685_Thaba_Bosiu.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Hans Meyer (geographer)",
+     "qid": null,
+     "enwiki": "Hans Meyer (geographer)",
+     "wikipediaFil": "wikipedia__Hans_Meyer_(geographer).json",
+     "bilder": []
+    },
+    {
+     "post": "Virunga National Park",
+     "qid": "Q223589",
+     "enwiki": "Virunga National Park",
+     "wikipediaFil": "wikipedia__Virunga_National_Park.json",
+     "bilder": [
+      {
+       "commons": "File:Virunga 01.jpg",
+       "fil": "Q223589__Virunga_01.jpg"
+      },
+      {
+       "commons": "File:Virunga National Park Landscape.jpg",
+       "fil": "Q223589__Virunga_National_Park_Landscape.jpg"
+      }
+     ]
+    },
+    {
+     "post": "N'Ko script",
+     "qid": "Q1062587",
+     "enwiki": "N'Ko script",
+     "wikipediaFil": "wikipedia__N_Ko_script.json",
+     "bilder": [
+      {
+       "commons": "File:NKo-script.svg",
+       "fil": "Q1062587__NKo-script.png"
+      },
+      {
+       "commons": "File:Online N'ko classroom via WhatsApp.jpg",
+       "fil": "Q1062587__Online_N_ko_classroom_via_WhatsApp.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Lake Nyos",
+     "qid": "Q332628",
+     "enwiki": "Lake Nyos",
+     "wikipediaFil": "wikipedia__Lake_Nyos.json",
+     "bilder": [
+      {
+       "commons": "File:Nyos Lake correct.jpg",
+       "fil": "Q332628__Nyos_Lake_correct.jpg"
+      }
+     ]
+    },
+    {
+     "post": "High Energy Stereoscopic System",
+     "qid": "Q1617774",
+     "enwiki": "High Energy Stereoscopic System",
+     "wikipediaFil": "wikipedia__High_Energy_Stereoscopic_System.json",
+     "bilder": [
+      {
+       "commons": "File:HESS II gamma ray experiment five telescope array.jpg",
+       "fil": "Q1617774__HESS_II_gamma_ray_experiment_five_telescope_array.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Southern African Large Telescope",
+     "qid": "Q833639",
+     "enwiki": "Southern African Large Telescope",
+     "wikipediaFil": "wikipedia__Southern_African_Large_Telescope.json",
+     "bilder": [
+      {
+       "commons": "File:Southern African Large Telescope.jpg",
+       "fil": "Q833639__Southern_African_Large_Telescope.jpg"
+      },
+      {
+       "commons": "File:Salt mirror.jpg",
+       "fil": "Q833639__Salt_mirror.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Timbuktu Manuscripts",
+     "qid": "Q2209578",
+     "enwiki": "Timbuktu Manuscripts",
+     "wikipediaFil": "wikipedia__Timbuktu_Manuscripts.json",
+     "bilder": [
+      {
+       "commons": "File:Loc timbuktu manuscripts amm0001rs.jpg",
+       "fil": "Q2209578__Loc_timbuktu_manuscripts_amm0001rs.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Cyclone Idai",
+     "qid": "Q62023294",
+     "enwiki": "Cyclone Idai",
+     "wikipediaFil": "wikipedia__Cyclone_Idai.json",
+     "bilder": [
+      {
+       "commons": "File:Idai 2019-03-14 1135Z.jpg",
+       "fil": "Q62023294__Idai_2019-03-14_1135Z.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Songo Mnara",
+     "qid": "Q2301527",
+     "enwiki": "Songo Mnara",
+     "wikipediaFil": "wikipedia__Songo_Mnara.json",
+     "bilder": [
+      {
+       "commons": "File:Ruins of Songo Mnara, inside the main building.jpg",
+       "fil": "Q2301527__Ruins_of_Songo_Mnara,_inside_the_main_building.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Gobarau Minaret",
+     "qid": "Q5575409",
+     "enwiki": "Gobarau Minaret",
+     "wikipediaFil": "wikipedia__Gobarau_Minaret.json",
+     "bilder": [
+      {
+       "commons": "File:Gobarau Minaret Katsina.JPG",
+       "fil": "Q5575409__Gobarau_Minaret_Katsina.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Engaruka",
+     "qid": "Q2761613",
+     "enwiki": "Engaruka",
+     "wikipediaFil": "wikipedia__Engaruka.json",
+     "bilder": [
+      {
+       "commons": "File:Engaruka map.jpg",
+       "fil": "Q2761613__Engaruka_map.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Tomb of Askia",
+     "qid": "Q503823",
+     "enwiki": "Tomb of Askia",
+     "wikipediaFil": "wikipedia__Tomb_of_Askia.json",
+     "bilder": [
+      {
+       "commons": "File:Askia.jpg",
+       "fil": "Q503823__Askia.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Kuba Kingdom",
+     "qid": "Q209327",
+     "enwiki": "Kuba Kingdom",
+     "wikipediaFil": "wikipedia__Kuba_Kingdom.json",
+     "bilder": []
+    },
+    {
+     "post": "Mouride Order",
+     "qid": "Q1953724",
+     "enwiki": "Mouride Order",
+     "wikipediaFil": "wikipedia__Mouride_Order.json",
+     "bilder": []
+    },
+    {
+     "post": "Amadou Bamba",
+     "qid": "Q452264",
+     "enwiki": "Amadou Bamba",
+     "wikipediaFil": "wikipedia__Amadou_Bamba.json",
+     "bilder": [
+      {
+       "commons": "File:AhmaduBamba.jpg",
+       "fil": "Q452264__AhmaduBamba.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Bamum script",
+     "qid": "Q806024",
+     "enwiki": "Bamum script",
+     "wikipediaFil": "wikipedia__Bamum_script.json",
+     "bilder": [
+      {
+       "commons": "File:Bamum syllabary.png",
+       "fil": "Q806024__Bamum_syllabary.png"
+      },
+      {
+       "commons": "File:Shumom-text.jpg",
+       "fil": "Q806024__Shumom-text.jpg"
+      }
+     ]
+    },
+    {
+     "post": "African trypanosomiasis",
+     "qid": "Q203133",
+     "enwiki": "African trypanosomiasis",
+     "wikipediaFil": "wikipedia__African_trypanosomiasis.json",
+     "bilder": [
+      {
+       "commons": "File:Trypanosoma sp. PHIL 613 lores.jpg",
+       "fil": "Q203133__Trypanosoma_sp._PHIL_613_lores.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Natives Land Act, 1913",
+     "qid": null,
+     "enwiki": "Natives Land Act, 1913",
+     "wikipediaFil": "wikipedia__Natives_Land_Act,_1913.json",
+     "bilder": []
+    },
+    {
+     "post": "Black Girl (1966 film)",
+     "qid": null,
+     "enwiki": "Black Girl (1966 film)",
+     "wikipediaFil": "wikipedia__Black_Girl_(1966_film).json",
+     "bilder": []
+    },
+    {
+     "post": "Ousmane Sembène",
+     "qid": "Q314966",
+     "enwiki": "Ousmane Sembène",
+     "wikipediaFil": "wikipedia__Ousmane_Sembène.json",
+     "bilder": [
+      {
+       "commons": "File:Ousmane Sembène (1987) by Guenter Prust.jpg",
+       "fil": "Q314966__Ousmane_Sembène_(1987)_by_Guenter_Prust.jpg"
+      }
+     ]
+    },
+    {
+     "post": "M-PESA",
+     "qid": "Q252382",
+     "enwiki": "M-PESA",
+     "wikipediaFil": "wikipedia__M-PESA.json",
+     "bilder": []
+    }
+   ]
+  }
+ ]
+}
