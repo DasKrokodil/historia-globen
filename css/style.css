@@ -1195,6 +1195,7 @@ body {
 .quote-strip[hidden] { display: none; }
 .qs-text { margin: 0; font-family: var(--f-display); font-size: 15px; line-height: 1.35; color: var(--parchment); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .quote-strip.is-full .qs-text { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
+.quote-strip.is-full { position: relative; z-index: calc(var(--z-kort) + 1); } /* ett utfällt, långt citat blir högre och når ned över kortet Visste du?, som annars tar trycket på Visa mindre (#3701); under menyerna (--z-meny) */
 .qs-by { margin: 3px 0 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: .02em; overflow-wrap: anywhere; }
 .qs-person { color: var(--parchment); }
 .qs-year { color: var(--parchment); }
