@@ -280,6 +280,7 @@ def main():
     teman()
     lander()
     jordens_historia()
+    jordens_arter()
     bildsok()
     print('hamta-lokalt-test: ok')
 
@@ -803,6 +804,37 @@ def jordens_historia():
         m = json.loads((mapp / hl.JORD_MANIFEST).read_text(encoding='utf-8'))
         check(m['pbdb'][0]['licens'] == 'Creative Commons CC0' and m['pbdb'][0]['poster'] == 2 and m['pbdb'][1]['fil'] is None,
               f'jord: manifestet anger licens och antal: {m["pbdb"][:2]}')
+
+
+def jordens_arter():
+    """--jordens-arter: släktena i urvalet blir ett tema med bara Wikipedia- och Wikidata-frågor (ingen PBDB)."""
+    t = hl.jord_arter_teman()
+    namn = t[0]['titlar']
+    ur_filen = [a['namn'] for a in json.loads((ROOT / hl.JORD_ARTER_FIL).read_text(encoding='utf-8'))['arter']]
+    check(len(t) == 1 and t[0]['issue'] == 52 and t[0]['fil'] == hl.JORD_ARTER_FIL and not t[0]['qids'], 'arter: ett tema för #52')
+    check(namn == ur_filen and len(namn) == len(set(namn)) >= 30, f'arter: släktena ur urvalsfilen, unika: {len(namn)}')
+    poster = hl.tema_poster(t)
+    check(len(poster) == len(hl.tema_bitar(t)) + len(namn), f'arter: SPARQL-bitarna och en artikel per släkte: {len(poster)}')
+    check(not any(hl.PBDB in p['ref'] for p in poster), 'arter: PBDB hämtas inte om')
+    check(all(p['typ'] == 'json' for p in poster), 'arter: bara JSON-svar (frågor och artiklar) i första varvet')
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        try:
+            hl.jord_arter_teman(rot)
+            check(False, 'arter: saknad urvalsfil ska ge fel')
+        except ValueError as e:
+            check('git pull' in str(e), f'arter: felet säger vad användaren gör: {e}')
+        (rot / 'data' / 'utkast' / 'jordens-historia').mkdir(parents=True)
+        fil = rot / hl.JORD_ARTER_FIL
+        fil.write_text(json.dumps({'arter': [{'namn': 'Tyrannosaurus'}, {'namn': 'Iguanodon'}, {'namn': 'Tyrannosaurus'}, {}]}), encoding='utf-8')
+        check(hl.jord_arter_teman(rot)[0]['titlar'] == ['Tyrannosaurus', 'Iguanodon'], 'arter: dubbletter och poster utan namn tas bort')
+        fil.write_text(json.dumps({'arter': []}), encoding='utf-8')
+        try:
+            hl.jord_arter_teman(rot)
+            check(False, 'arter: tom lista ska ge fel')
+        except ValueError as e:
+            check('inga släkten' in str(e), f'arter: tom lista ger fel: {e}')
+    check('--jordens-arter' in hl.__doc__, 'arter: lägesraden finns i hjälptexten')
 
 
 if __name__ == '__main__':

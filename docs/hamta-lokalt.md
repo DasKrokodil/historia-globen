@@ -224,6 +224,19 @@ Skriptet hämtar allt; urvalet (20–40 välkända arter) görs av agenten efter
 
 Skriv sedan till Claude Code: "Grenen `inkommande/jordens-historia-1` finns".
 
+**Andra steget: släktena i urvalet (`--jordens-arter`, #52).** Kör först `git pull`, så att du har `data/utkast/jordens-historia/urval-arter.json`. Kommandot hämtar bara det som saknas efter första steget (PBDB hämtas inte om):
+
+```bash
+python3 tools/hamta_lokalt.py --namn jordens-historia-2 --jordens-arter --push
+```
+
+- För varje släkte i urvalet (36 stycken) hämtas Wikidata (en fråga: läge, namn på fem språk, artikel, bilder), den engelska Wikipedia-inledningen och högst två Commons-bilder i 960 px. Wikipedia svarar 429 från molnet, därför görs det hemma.
+- Kontrollerat från molnet 2026-12-15: Wikidata-frågan gav träff för alla 36 släkten och 70 bildnamn; Wikipedia och Commons gick inte att nå därifrån.
+- Uppskattning: cirka 110 filer, 10–20 MB och 6–10 minuter med tre sekunders paus. Stoppar Wikimedia, vänta tio minuter och kör samma kommando igen.
+- Resultat: `teman.json` säger vilken artikel och vilka bilder som hör till vilket släkte; ett släkte vars artikel har ett annat namn än i PBDB står som ej hämtat i `ej-hamtade.txt`. Licensen för varje bild kontrolleras per fil när bilden används.
+
+Skriv sedan till Claude Code: "Grenen `inkommande/jordens-historia-2` finns".
+
 ## Sök och hämta bilder till händelser som saknar bild (#2463–#2467)
 
 Sökningen på Commons stoppas ofta av 429 i molnet, och `--bildkandidater` hämtar bara kandidater som redan är funna. `--bildsok` gör båda delarna i ett kommando. Ge ett tema i `data/teman.json`, händelse-id eller `alla`:
