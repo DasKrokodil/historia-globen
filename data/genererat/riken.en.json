@@ -37,7 +37,7 @@
 "weimarrepubliken":{"flags":{"0":{"label":{"en":"Black-red-gold tricolour"}}}},
 "vasttyskland":{"flags":{"0":{"label":{"en":"Black-red-gold tricolour"}}},"capitals":{"0":{"note":{"en":"Wikipedia gives Bonn, with a note that the city was at first called only the provisional seat of government and from the early 1970s the federal capital; Wikidata gives Bonn."}}}},
 "osttyskland":{"flags":{"0":{"label":{"en":"Black-red-gold tricolour"}},"1":{"label":{"en":"Flag of the GDR with the state emblem"}}},"capitals":{"0":{"note":{"en":"Wikipedia gives East Berlin, with a note that it was only partially recognised as the capital; Wikidata gives East Berlin."}}}},
-"osterrike-ungern":{"vanished":{"note":{"en":"The sources list the successors differently. Wikipedia also mentions Italy and the West Ukrainian People’s Republic, Wikidata also Romania. Both give 1867–1918."}}},
+"osterrike-ungern":{"vanished":{"note":{"en":"The sources list the successors differently. Wikipedia also mentions Italy and the West Ukrainian People’s Republic, Wikidata also Romania. Both give 1867–1918. The Austrian Empire link opens the Habsburg Monarchy on the map. This group also covers the period before the empire was established in 1804."}}},
 "japanska-imperiet":{"flags":{"0":{"label":{"en":"Japanese Hinomaru"}}}},
 "etiopiska-kejsardomet":{"flags":{"0":{"label":{"en":"Ethiopian imperial flag"}},"1":{"label":{"en":"Ethiopian imperial flag"}}}},
 "sovjetunionen":{"vanished":{"note":{"en":"The predecessors are the four republics that formed the union according to Wikipedia. The successors are the fifteen states according to Wikidata; Wikipedia mentions Russia and the other post-Soviet states."}}},
