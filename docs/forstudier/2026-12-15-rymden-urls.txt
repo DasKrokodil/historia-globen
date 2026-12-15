@@ -1,0 +1,12 @@
+# Hämtlista för förstudien docs/forstudier/2026-12-15-rymden.md (#14, #59, #60, #83).
+# Format för tools/hamta_lokalt.py --urls: adress, tabb, filnamn. Rader med # hoppas över.
+#
+# Provkört 2026-12-15 från molnet: filen nedan hämtades på 2 sekunder, 36 708 552 byte, riktig JPEG.
+# Mars Viking MDIM 2.1 färgmosaik, förminskad av USGS till 1 km per bildpunkt (21 339 × 10 670), 36,7 MB.
+# Licens enligt USGS Astropedia: Access Constraints "Public domain", Use Constraints "None".
+https://astrogeology.usgs.gov/ckan/dataset/7131d503-cdc9-45a5-8f83-5126c0fd397e/resource/5ea881c6-01b3-41fa-a7af-42d2131b54f1/download/mars_viking_mdim21_clrmosaic_1km.jpg	mars-viking-mdim21-farg-1km.jpg
+#
+# Platsnamnsfilerna (zip) avvisas i dag av skriptet (filtyp känner inte igen zip, provkört 2026-12-15).
+# De hämtas tills vidare av agenten i molnet eller med kommandona i förstudien. Rader nedan är avstängda.
+# https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MARS_nomenclature_center_pts.zip	mars-namn.zip
+# https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MOON_nomenclature_center_pts.zip	manen-namn.zip
