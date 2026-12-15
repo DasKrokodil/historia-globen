@@ -211,6 +211,7 @@ tools/bildkandidater.py föreslår fria bildkandidater till händelser utan bild
 tools/kalla_hamta.py  gemensam hämtning av källfakta med cache, batch-hämtning ur Wikidata och jämförelse mellan utkast och källa (#2631, #2630)
 tools/filmlankar.py   kontroll för hand av filmtipsens länkar (fältet watch): hittar filmer som tagits bort eller flyttats och gamla kontrolldatum (#2620)
 tools/jordens_urval.py  tar ut urvalet av släkten ur PBDB-hämtningen för version 8 till data/utkast/jordens-historia/urval-arter.json (#3206)
+tools/jordens_arter_underlag.py  samlar per släkte (36 st) PBDB-åldrar, Wikidata-tid och namn, Wikipedias två siffror i fossil range och bildfilerna ur grenen inkommande/jordens-historia-2 till data/utkast/jordens-historia/arter-underlag.json, med flagga där källorna skiljer sig mer än 10 miljoner år (läses inte av appen; #52, #3206)
 tools/geologi_ics.py  bygger data/geologi.json (eon, era och period ur ICS-tabellen) ur ICS:s datafil och kontrollerar den mot den tryckta tabellen och Macrostrat (#1514)
 tools/forntida_kust.mjs  bygger kartskivor med forntida kuster ur PaleoMAP PaleoCoastlines (shapefiler till samma path-form som data/land.json, en fil per tidssteg), körs i förväg (#1515, docs/forntida-kartor.md)
 tools/forntida_rotation.py  flyttar en plats i dag till var den låg för ett visst antal miljoner år sedan, med PaleoMAP-modellen v19o_r1c, utan beroenden (#1515)

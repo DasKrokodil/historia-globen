@@ -1,0 +1,2231 @@
+{
+ "schema": "historia-globen/jordens-historia-arter-underlag@1",
+ "status": "utkast: läses inte av appen; inget visas på globen före tidsmodellen i #397 (beslut 2026-12-10). Allt är draft.",
+ "review": "draft",
+ "hamtat": "2026-12-15 (grenen inkommande/jordens-historia-2, tools/hamta_lokalt.py --jordens-arter)",
+ "sammanstallt": "2026-12-15",
+ "regler": [
+  "Tider är år före nutid i miljoner år (Ma). Varje tal står under sin källa; inget är avgjort eller sammanfogat.",
+  "Wikidata (CC0): namn och start/slut (P580/P582) med Wikidatas precision (3 = miljoner år, 4 = hundratusen år). Wikipedia (CC BY-SA): bara de två siffrorna i mallen fossil range, ingen text. PBDB (CC0): släktets äldsta och yngsta ålder ur urval-arter.json.",
+  "jamforelse_ma är skillnaden mellan två källor i Ma; skiljer = true när någon skillnad är större än 10 Ma. Det är en tumregel för att hitta avvikelser; när källorna skiljer sig ska det stå öppet i den färdiga uppgiften.",
+  "Licensen per bild ingår inte (licens: null). Den kontrolleras per fil med tools/bild_hamta.py när en bild används; Commons API svarade 429 från molnet 2026-12-15."
+ ],
+ "antal": {
+  "arter": 36,
+  "med_wikidata_tid": 32,
+  "med_wikipedia_tal": 30,
+  "bilder": 70,
+  "skiljer": 19
+ },
+ "skiljer": [
+  "Coelophysis",
+  "Plateosaurus",
+  "Massospondylus",
+  "Stegosaurus",
+  "Giraffatitan",
+  "Archaeopteryx",
+  "Ichthyosaurus",
+  "Psittacosaurus",
+  "Iguanodon",
+  "Spinosaurus",
+  "Giganotosaurus",
+  "Argentinosaurus",
+  "Deinonychus",
+  "Velociraptor",
+  "Tyrannosaurus",
+  "Triceratops",
+  "Elasmosaurus",
+  "Mosasaurus",
+  "Olenellus"
+ ],
+ "arter": [
+  {
+   "namn": "Herrerasaurus",
+   "qid": "Q131014",
+   "enwiki": "Herrerasaurus",
+   "namn_wikidata": {
+    "sv": "Herrerasaurus",
+    "en": "Herrerasaurus",
+    "de": "Herrerasaurus",
+    "es": "Herrerasaurus",
+    "fr": "Herrerasaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 237,
+    "yngst_ma": 227.3,
+    "period": {
+     "aldst": "Triassic",
+     "yngst": "Triassic"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 235.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 231.4,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 231.4,
+    "yngst_ma": 228.91
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -2.0,
+    "wikidata_minus_pbdb_yngst": 4.1,
+    "wikipedia_minus_pbdb_aldst": -5.6,
+    "wikipedia_minus_pbdb_yngst": 1.61,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Herrerasaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Herrerasaurus ischigualastensis DSC 2929.jpg",
+      "fil": "Q131014__Herrerasaurus_ischigualastensis_DSC_2929.jpg",
+      "bytes": 166108,
+      "licens": null
+     },
+     {
+      "commons": "File:Frenguellisaurus ischigualastensis DSC 6185.jpg",
+      "fil": "Q131014__Frenguellisaurus_ischigualastensis_DSC_6185.jpg",
+      "bytes": 140511,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Eoraptor",
+   "qid": "Q130988",
+   "enwiki": "Eoraptor",
+   "namn_wikidata": {
+    "sv": "Eoraptor",
+    "en": "Eoraptor",
+    "de": "Eoraptor",
+    "es": "Eoraptor",
+    "fr": "Eoraptor"
+   },
+   "pbdb": {
+    "aldst_ma": 233.6,
+    "yngst_ma": 227.3,
+    "period": {
+     "aldst": "Triassic",
+     "yngst": "Triassic"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 231.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 228.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 231.4,
+    "yngst_ma": 228.91
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -2.6,
+    "wikidata_minus_pbdb_yngst": 0.7,
+    "wikipedia_minus_pbdb_aldst": -2.2,
+    "wikipedia_minus_pbdb_yngst": 1.61,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Eoraptor.json",
+    "bilder": [
+     {
+      "commons": "File:Eoraptor Japan.jpg",
+      "fil": "Q130988__Eoraptor_Japan.jpg",
+      "bytes": 155171,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Coelophysis",
+   "qid": "Q309392",
+   "enwiki": "Coelophysis",
+   "namn_wikidata": {
+    "sv": "Coelophysis",
+    "en": "Coelophysis",
+    "de": "Coelophysis",
+    "es": "Coelophysis",
+    "fr": "Cœlophysis"
+   },
+   "pbdb": {
+    "aldst_ma": 227.3,
+    "yngst_ma": 192.9,
+    "period": {
+     "aldst": "Triassic",
+     "yngst": "Jurassic"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 216.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 196.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": "ej tolkad",
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -11.3,
+    "wikidata_minus_pbdb_yngst": 3.1,
+    "wikipedia_minus_pbdb_aldst": null,
+    "wikipedia_minus_pbdb_yngst": null,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Coelophysis.json",
+    "bilder": [
+     {
+      "commons": "File:Coelophysis (1).jpg",
+      "fil": "Q309392__Coelophysis_(1).jpg",
+      "bytes": 417248,
+      "licens": null
+     },
+     {
+      "commons": "File:Raptor Skeleton (36492878135).jpg",
+      "fil": "Q309392__Raptor_Skeleton_(36492878135).jpg",
+      "bytes": 215671,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Plateosaurus",
+   "qid": "Q131046",
+   "enwiki": "Plateosaurus",
+   "namn_wikidata": {
+    "sv": "Plateosaurus",
+    "en": "Plateosaurus",
+    "de": "Plateosaurus",
+    "es": "Plateosaurus",
+    "fr": "Platéosaure"
+   },
+   "pbdb": {
+    "aldst_ma": 227.3,
+    "yngst_ma": 199.5,
+    "period": {
+     "aldst": "Triassic",
+     "yngst": "Jurassic"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 214.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 204.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 227.0,
+    "yngst_ma": 204.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -13.3,
+    "wikidata_minus_pbdb_yngst": 4.5,
+    "wikipedia_minus_pbdb_aldst": -0.3,
+    "wikipedia_minus_pbdb_yngst": 4.5,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Plateosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Plateo Leiden.JPG",
+      "fil": "Q131046__Plateo_Leiden.jpg",
+      "bytes": 179262,
+      "licens": null
+     },
+     {
+      "commons": "File:Plateosaurus Scale.svg",
+      "fil": "Q131046__Plateosaurus_Scale.png",
+      "bytes": 41400,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Massospondylus",
+   "qid": "Q191339",
+   "enwiki": "Massospondylus",
+   "namn_wikidata": {
+    "sv": "Massospondylus",
+    "en": "Massospondylus",
+    "de": "Massospondylus",
+    "es": "Massospondylus",
+    "fr": "Massospondylus"
+   },
+   "pbdb": {
+    "aldst_ma": 237,
+    "yngst_ma": 174.7,
+    "period": {
+     "aldst": "Triassic",
+     "yngst": "Jurassic"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 200.0,
+      "precision": 1,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 183.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": "ej tolkad",
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -37.0,
+    "wikidata_minus_pbdb_yngst": 8.3,
+    "wikipedia_minus_pbdb_aldst": null,
+    "wikipedia_minus_pbdb_yngst": null,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Massospondylus.json",
+    "bilder": [
+     {
+      "commons": "File:Massospondylus BW.jpg",
+      "fil": "Q191339__Massospondylus_BW.jpg",
+      "bytes": 159999,
+      "licens": null
+     },
+     {
+      "commons": "File:Massospondylus 1 NHM2.jpg",
+      "fil": "Q191339__Massospondylus_1_NHM2.jpg",
+      "bytes": 80104,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Dilophosaurus",
+   "qid": "Q271710",
+   "enwiki": "Dilophosaurus",
+   "namn_wikidata": {
+    "sv": "Dilophosaurus",
+    "en": "Dilophosaurus",
+    "de": "Dilophosaurus",
+    "es": "Dilophosaurus",
+    "fr": "Dilophosaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 201.4,
+    "yngst_ma": 184.2,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Jurassic"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 193.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": []
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 195.2,
+    "yngst_ma": 183.7
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -8.4,
+    "wikidata_minus_pbdb_yngst": null,
+    "wikipedia_minus_pbdb_aldst": -6.2,
+    "wikipedia_minus_pbdb_yngst": -0.5,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Dilophosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Dilophosaurus wetherilli 1.jpg",
+      "fil": "Q271710__Dilophosaurus_wetherilli_1.jpg",
+      "bytes": 201863,
+      "licens": null
+     },
+     {
+      "commons": "File:Dilophosaurus skull.jpg",
+      "fil": "Q271710__Dilophosaurus_skull.jpg",
+      "bytes": 265826,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Cryolophosaurus",
+   "qid": "Q131166",
+   "enwiki": "Cryolophosaurus",
+   "namn_wikidata": {
+    "sv": "Cryolophosaurus ellioti",
+    "en": "Cryolophosaurus ellioti",
+    "de": "Cryolophosaurus ellioti",
+    "es": "Cryolophosaurus ellioti",
+    "fr": "Cryolophosaurus ellioti"
+   },
+   "pbdb": {
+    "aldst_ma": 199.5,
+    "yngst_ma": 184.2,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Jurassic"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 194.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 188.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 194.6,
+    "yngst_ma": 182.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -5.5,
+    "wikidata_minus_pbdb_yngst": 3.8,
+    "wikipedia_minus_pbdb_aldst": -4.9,
+    "wikipedia_minus_pbdb_yngst": -2.2,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Cryolophosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Cryolophosaurus skeleton.jpg",
+      "fil": "Q131166__Cryolophosaurus_skeleton.jpg",
+      "bytes": 38170,
+      "licens": null
+     },
+     {
+      "commons": "File:Cryolophosaurus reconstruction (flipped).jpg",
+      "fil": "Q131166__Cryolophosaurus_reconstruction_(flipped).jpg",
+      "bytes": 43792,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Allosaurus",
+   "qid": "Q14400",
+   "enwiki": "Allosaurus",
+   "namn_wikidata": {
+    "sv": "Allosaurus",
+    "en": "Allosaurus",
+    "de": "Allosaurus",
+    "es": "Allosaurus",
+    "fr": "Allosaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 161.5,
+    "yngst_ma": 137.05,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 155.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 145.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 155.0,
+    "yngst_ma": 143.1
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -6.5,
+    "wikidata_minus_pbdb_yngst": 7.95,
+    "wikipedia_minus_pbdb_aldst": -6.5,
+    "wikipedia_minus_pbdb_yngst": 6.05,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Allosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Allosaurus jimmadseni skeletal.png",
+      "fil": "Q14400__Allosaurus_jimmadseni_skeletal.png",
+      "bytes": 172064,
+      "licens": null
+     },
+     {
+      "commons": "File:Allosaurus Juvenile Reconstruction.jpg",
+      "fil": "Q14400__Allosaurus_Juvenile_Reconstruction.jpg",
+      "bytes": 66744,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Diplodocus",
+   "qid": "Q14330",
+   "enwiki": "Diplodocus",
+   "namn_wikidata": {
+    "sv": "Diplodocus",
+    "en": "Diplodocus",
+    "de": "Diplodocus",
+    "es": "Diplodocus",
+    "fr": "Diplodocus"
+   },
+   "pbdb": {
+    "aldst_ma": 157.9,
+    "yngst_ma": 143.1,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Jurassic"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 154.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 152.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 152.07,
+    "yngst_ma": 149.1
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -3.9,
+    "wikidata_minus_pbdb_yngst": 8.9,
+    "wikipedia_minus_pbdb_aldst": -5.83,
+    "wikipedia_minus_pbdb_yngst": 6.0,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Diplodocus.json",
+    "bilder": [
+     {
+      "commons": "File:Diplodocus carnegiei.jpg",
+      "fil": "Q14330__Diplodocus_carnegiei.jpg",
+      "bytes": 256632,
+      "licens": null
+     },
+     {
+      "commons": "File:WLA hmns Diplodocus.jpg",
+      "fil": "Q14330__WLA_hmns_Diplodocus.jpg",
+      "bytes": 158498,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Stegosaurus",
+   "qid": "Q14388",
+   "enwiki": "Stegosaurus",
+   "namn_wikidata": {
+    "sv": "Stegosaurus",
+    "en": "Stegosaurus",
+    "de": "Stegosaurus",
+    "es": "Stegosaurus",
+    "fr": "Stegosaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 161.5,
+    "yngst_ma": 93.9,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 155.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 150.0,
+      "precision": 2,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 155.0,
+    "yngst_ma": 145.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -6.5,
+    "wikidata_minus_pbdb_yngst": 56.1,
+    "wikipedia_minus_pbdb_aldst": -6.5,
+    "wikipedia_minus_pbdb_yngst": 51.1,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Stegosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Stegosaurus stenops Life Reconstruction.png",
+      "fil": "Q14388__Stegosaurus_stenops_Life_Reconstruction.png",
+      "bytes": 810479,
+      "licens": null
+     },
+     {
+      "commons": "File:Journal.pone.0138352.g001A.jpg",
+      "fil": "Q14388__Journal.pone.0138352.g001A.jpg",
+      "bytes": 83725,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Giraffatitan",
+   "qid": "Q14410",
+   "enwiki": "Giraffatitan",
+   "namn_wikidata": {
+    "sv": "Giraffatitan",
+    "en": "Giraffatitan",
+    "de": "Giraffatitan",
+    "es": "Giraffatitan",
+    "fr": "Giraffatitan"
+   },
+   "pbdb": {
+    "aldst_ma": 161.5,
+    "yngst_ma": 143.1,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Jurassic"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 150.0,
+      "precision": 2,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 145.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 150.0,
+    "yngst_ma": 145.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -11.5,
+    "wikidata_minus_pbdb_yngst": 1.9,
+    "wikipedia_minus_pbdb_aldst": -11.5,
+    "wikipedia_minus_pbdb_yngst": 1.9,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Giraffatitan.json",
+    "bilder": [
+     {
+      "commons": "File:Giraffatitan brancai Naturkundemuseum Berlin.jpg",
+      "fil": "Q14410__Giraffatitan_brancai_Naturkundemuseum_Berlin.jpg",
+      "bytes": 440488,
+      "licens": null
+     },
+     {
+      "commons": "File:Giraffatitan DB.jpg",
+      "fil": "Q14410__Giraffatitan_DB.jpg",
+      "bytes": 47717,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Kentrosaurus",
+   "qid": "Q131094",
+   "enwiki": "Kentrosaurus",
+   "namn_wikidata": {
+    "sv": "Kentrosaurus",
+    "en": "Kentrosaurus",
+    "de": "Kentrosaurus",
+    "es": "Kentrosaurus",
+    "fr": "Kentrosaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 161.5,
+    "yngst_ma": 143.1,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Jurassic"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 155.7,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 150.8,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 152.0,
+    "yngst_ma": null
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -5.8,
+    "wikidata_minus_pbdb_yngst": 7.7,
+    "wikipedia_minus_pbdb_aldst": -9.5,
+    "wikipedia_minus_pbdb_yngst": null,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Kentrosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Berlin Naturkundemuseum Dino Eingangshalle.jpg",
+      "fil": "Q131094__Berlin_Naturkundemuseum_Dino_Eingangshalle.jpg",
+      "bytes": 244209,
+      "licens": null
+     },
+     {
+      "commons": "File:Kentrosaurus aethiopicus 01.jpg",
+      "fil": "Q131094__Kentrosaurus_aethiopicus_01.jpg",
+      "bytes": 47493,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Mamenchisaurus",
+   "qid": "Q131038",
+   "enwiki": "Mamenchisaurus",
+   "namn_wikidata": {
+    "sv": "Mamenchisaurus",
+    "en": "Mamenchisaurus",
+    "de": "Mamenchisaurus",
+    "es": "Mamenchisaurus",
+    "fr": "Mamenchisaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 168.2,
+    "yngst_ma": 113.2,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 161.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 114.4,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 161.0,
+    "yngst_ma": 114.4
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -7.2,
+    "wikidata_minus_pbdb_yngst": 1.2,
+    "wikipedia_minus_pbdb_aldst": -7.2,
+    "wikipedia_minus_pbdb_yngst": 1.2,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Mamenchisaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Mamenchisaurus youngi steveoc 86.jpg",
+      "fil": "Q131038__Mamenchisaurus_youngi_steveoc_86.jpg",
+      "bytes": 58821,
+      "licens": null
+     },
+     {
+      "commons": "File:Mamenchisaurus hochuanensis sauropod dinosaur (Shangshaximiao Formation, Upper Jurassic; Gushushan, NW of Hechuan, southwestern Chongqing Municipality, south-central China) 2 (15407361402).jpg",
+      "fil": "Q131038__Mamenchisaurus_hochuanensis_sauropod_dinosaur_(Shangshaximiao_Formation,_Upper_Jurassic_Gushushan,_NW_of_Hechuan,_southw.jpg",
+      "bytes": 121982,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Archaeopteryx",
+   "qid": "Q100196",
+   "enwiki": "Archaeopteryx",
+   "namn_wikidata": {
+    "sv": "Archaeopteryx",
+    "en": "Archaeopteryx",
+    "de": "Archaeopteryx",
+    "es": "Archaeopteryx",
+    "fr": "Archaeopteryx"
+   },
+   "pbdb": {
+    "aldst_ma": 149.2,
+    "yngst_ma": 121.4,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 150.8,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 148.5,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 150.8,
+    "yngst_ma": 148.5
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": 1.6,
+    "wikidata_minus_pbdb_yngst": 27.1,
+    "wikipedia_minus_pbdb_aldst": 1.6,
+    "wikipedia_minus_pbdb_yngst": 27.1,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Archaeopteryx.json",
+    "bilder": [
+     {
+      "commons": "File:Berlin Archaeopteryx.jpg",
+      "fil": "Q100196__Berlin_Archaeopteryx.jpg",
+      "bytes": 424388,
+      "licens": null
+     },
+     {
+      "commons": "File:Archaeopteryx lithographica - Pedro José Salas Fontelles (flipped).jpg",
+      "fil": "Q100196__Archaeopteryx_lithographica_-_Pedro_José_Salas_Fontelles_(flipped).jpg",
+      "bytes": 75070,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Compsognathus",
+   "qid": "Q130880",
+   "enwiki": "Compsognathus",
+   "namn_wikidata": {
+    "sv": "Compsognathus",
+    "en": "Compsognathus",
+    "de": "Compsognathus",
+    "es": "Compsognathus",
+    "fr": "Compsognathus"
+   },
+   "pbdb": {
+    "aldst_ma": 154.8,
+    "yngst_ma": 145.06,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Jurassic"
+    }
+   },
+   "wikidata": null,
+   "wikipedia_fossil_range": {
+    "aldst_ma": 150.8,
+    "yngst_ma": 145.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": null,
+    "wikidata_minus_pbdb_yngst": null,
+    "wikipedia_minus_pbdb_aldst": -4.0,
+    "wikipedia_minus_pbdb_yngst": -0.06,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Compsognathus.json",
+    "bilder": [
+     {
+      "commons": "File:Compsognathus longipes 01.JPG",
+      "fil": "Q130880__Compsognathus_longipes_01.jpg",
+      "bytes": 348981,
+      "licens": null
+     },
+     {
+      "commons": "File:Compsognathus TD.png",
+      "fil": "Q130880__Compsognathus_TD.png",
+      "bytes": 92611,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Rhamphorhynchus",
+   "qid": "Q132647",
+   "enwiki": "Rhamphorhynchus",
+   "namn_wikidata": {
+    "sv": "Rhamphorhynchus",
+    "en": "Rhamphorhynchus",
+    "de": "Rhamphorhynchus",
+    "es": "Rhamphorhynchus",
+    "fr": "Rhamphorhynchus"
+   },
+   "pbdb": {
+    "aldst_ma": 159,
+    "yngst_ma": 143.1,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Jurassic"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 150.8,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 148.5,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 150.8,
+    "yngst_ma": 148.5
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -8.2,
+    "wikidata_minus_pbdb_yngst": 5.4,
+    "wikipedia_minus_pbdb_aldst": -8.2,
+    "wikipedia_minus_pbdb_yngst": 5.4,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Rhamphorhynchus.json",
+    "bilder": [
+     {
+      "commons": "File:Rhamphorhynchus DB.jpg",
+      "fil": "Q132647__Rhamphorhynchus_DB.jpg",
+      "bytes": 152416,
+      "licens": null
+     },
+     {
+      "commons": "File:Rhamphorhynchus longicaudus.jpg",
+      "fil": "Q132647__Rhamphorhynchus_longicaudus.jpg",
+      "bytes": 504531,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Ichthyosaurus",
+   "qid": "Q131565",
+   "enwiki": "Ichthyosaurus",
+   "namn_wikidata": {
+    "sv": "Ichthyosaurus",
+    "en": "Ichthyosaurus",
+    "de": "Ichthyosaurus",
+    "es": "Ichthyosaurus",
+    "fr": "Ichthyosaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 227.3,
+    "yngst_ma": 100.5,
+    "period": {
+     "aldst": "Triassic",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": null,
+   "wikipedia_fossil_range": {
+    "aldst_ma": 199.5,
+    "yngst_ma": 192.9
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": null,
+    "wikidata_minus_pbdb_yngst": null,
+    "wikipedia_minus_pbdb_aldst": -27.8,
+    "wikipedia_minus_pbdb_yngst": 92.4,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Ichthyosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Hul - Ichthyosaurus communis - 3.jpg",
+      "fil": "Q131565__Hul_-_Ichthyosaurus_communis_-_3.jpg",
+      "bytes": 128814,
+      "licens": null
+     },
+     {
+      "commons": "File:Ichthyosaurus anningae trio NT small.jpg",
+      "fil": "Q131565__Ichthyosaurus_anningae_trio_NT_small.jpg",
+      "bytes": 21106,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Yutyrannus",
+   "qid": "Q131710",
+   "enwiki": "Yutyrannus",
+   "namn_wikidata": {
+    "sv": "Yutyrannus",
+    "en": "Yutyrannus",
+    "de": "Yutyrannus",
+    "es": "Yutyrannus",
+    "fr": "Yutyrannus"
+   },
+   "pbdb": {
+    "aldst_ma": 125.77,
+    "yngst_ma": 119.57,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 125.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": []
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 125.0,
+    "yngst_ma": null
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -0.77,
+    "wikidata_minus_pbdb_yngst": null,
+    "wikipedia_minus_pbdb_aldst": -0.77,
+    "wikipedia_minus_pbdb_yngst": null,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Yutyrannus.json",
+    "bilder": [
+     {
+      "commons": "File:Fig 6 yutyrannus.png",
+      "fil": "Q131710__Fig_6_yutyrannus.png",
+      "bytes": 764649,
+      "licens": null
+     },
+     {
+      "commons": "File:Feathered tyrant by pilsator-d4vbemk.jpg",
+      "fil": "Q131710__Feathered_tyrant_by_pilsator-d4vbemk.jpg",
+      "bytes": 115899,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Psittacosaurus",
+   "qid": "Q132672",
+   "enwiki": "Psittacosaurus",
+   "namn_wikidata": {
+    "sv": "Psittacosaurus",
+    "en": "Psittacosaurus",
+    "de": "Psittacosaurus",
+    "es": "Psittacosaurus",
+    "fr": "Psittacosaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 137.05,
+    "yngst_ma": 100.5,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 126.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 101.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 125.0,
+    "yngst_ma": 105.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -11.05,
+    "wikidata_minus_pbdb_yngst": 0.5,
+    "wikipedia_minus_pbdb_aldst": -12.05,
+    "wikipedia_minus_pbdb_yngst": 4.5,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Psittacosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Psittacosaurus Dinosaur Fossil Skeleton.jpg",
+      "fil": "Q132672__Psittacosaurus_Dinosaur_Fossil_Skeleton.jpg",
+      "bytes": 115327,
+      "licens": null
+     },
+     {
+      "commons": "File:Psittacosaurus family.jpg",
+      "fil": "Q132672__Psittacosaurus_family.jpg",
+      "bytes": 231695,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Iguanodon",
+   "qid": "Q130980",
+   "enwiki": "Iguanodon",
+   "namn_wikidata": {
+    "sv": "Iguanodon",
+    "en": "Iguanodon",
+    "de": "Iguanodon",
+    "es": "Iguanodon",
+    "fr": "Iguanodon"
+   },
+   "pbdb": {
+    "aldst_ma": 154.8,
+    "yngst_ma": 66,
+    "period": {
+     "aldst": "Jurassic",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 126.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 122.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 126.0,
+    "yngst_ma": 122.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -28.8,
+    "wikidata_minus_pbdb_yngst": 56.0,
+    "wikipedia_minus_pbdb_aldst": -28.8,
+    "wikipedia_minus_pbdb_yngst": 56.0,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Iguanodon.json",
+    "bilder": [
+     {
+      "commons": "File:Iguanodon Dinopark.jpg",
+      "fil": "Q130980__Iguanodon_Dinopark.jpg",
+      "bytes": 166516,
+      "licens": null
+     },
+     {
+      "commons": "File:Iguanodon de Bernissart IRSNB 01.JPG",
+      "fil": "Q130980__Iguanodon_de_Bernissart_IRSNB_01.jpg",
+      "bytes": 400232,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Spinosaurus",
+   "qid": "Q130966",
+   "enwiki": "Spinosaurus",
+   "namn_wikidata": {
+    "sv": "Spinosaurus",
+    "en": "Spinosaurus",
+    "de": "Spinosaurus",
+    "es": "Spinosaurus",
+    "fr": "Spinosaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 125.77,
+    "yngst_ma": 72.2,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 130.03,
+      "precision": 5,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 93.5,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": "ej tolkad",
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": 4.26,
+    "wikidata_minus_pbdb_yngst": 21.3,
+    "wikipedia_minus_pbdb_aldst": null,
+    "wikipedia_minus_pbdb_yngst": null,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Spinosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Spinosaurus skull steveoc.jpg",
+      "fil": "Q130966__Spinosaurus_skull_steveoc.jpg",
+      "bytes": 89195,
+      "licens": null
+     },
+     {
+      "commons": "File:Spinosaurus new skull.jpg",
+      "fil": "Q130966__Spinosaurus_new_skull.jpg",
+      "bytes": 290637,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Giganotosaurus",
+   "qid": "Q14438",
+   "enwiki": "Giganotosaurus",
+   "namn_wikidata": {
+    "en": "Giganotosaurus",
+    "es": "Giganotosaurus carolinii"
+   },
+   "pbdb": {
+    "aldst_ma": 113.2,
+    "yngst_ma": 106.3,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 98.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 97.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 111.0,
+    "yngst_ma": 106.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -15.2,
+    "wikidata_minus_pbdb_yngst": -9.3,
+    "wikipedia_minus_pbdb_aldst": -2.2,
+    "wikipedia_minus_pbdb_yngst": -0.3,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Giganotosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Giganotos Db.jpg",
+      "fil": "Q14438__Giganotos_Db.jpg",
+      "bytes": 54594,
+      "licens": null
+     },
+     {
+      "commons": "File:Giganotosaurus skull.jpg",
+      "fil": "Q14438__Giganotosaurus_skull.jpg",
+      "bytes": 27247,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Argentinosaurus",
+   "qid": "Q130859",
+   "enwiki": "Argentinosaurus",
+   "namn_wikidata": {
+    "sv": "Argentinosaurus",
+    "en": "Argentinosaurus",
+    "de": "Argentinosaurus",
+    "es": "Argentinosaurus",
+    "fr": "Argentinosaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 110.1,
+    "yngst_ma": 106.3,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 9.6,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 9.2,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 106.0,
+    "yngst_ma": null
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -100.5,
+    "wikidata_minus_pbdb_yngst": -97.1,
+    "wikipedia_minus_pbdb_aldst": -4.1,
+    "wikipedia_minus_pbdb_yngst": null,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Argentinosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Argentinosaurus DSC 2943.jpg",
+      "fil": "Q130859__Argentinosaurus_DSC_2943.jpg",
+      "bytes": 394284,
+      "licens": null
+     },
+     {
+      "commons": "File:Museo de La Plata - Argentinosaurus (fémur).jpg",
+      "fil": "Q130859__Museo_de_La_Plata_-_Argentinosaurus_(fémur).jpg",
+      "bytes": 268759,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Muttaburrasaurus",
+   "qid": "Q131170",
+   "enwiki": "Muttaburrasaurus",
+   "namn_wikidata": {
+    "sv": "Muttaburrasaurus",
+    "en": "Muttaburrasaurus",
+    "de": "Muttaburrasaurus",
+    "es": "Muttaburrasaurus",
+    "fr": "Muttaburrasaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 106.3,
+    "yngst_ma": 93.9,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 105.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 103.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": "ej tolkad",
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -1.3,
+    "wikidata_minus_pbdb_yngst": 9.1,
+    "wikipedia_minus_pbdb_aldst": null,
+    "wikipedia_minus_pbdb_yngst": null,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Muttaburrasaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Muttaburrasaurus skel QM email.jpg",
+      "fil": "Q131170__Muttaburrasaurus_skel_QM_email.jpg",
+      "bytes": 113628,
+      "licens": null
+     },
+     {
+      "commons": "File:Muttaburrasaurus NT.jpg",
+      "fil": "Q131170__Muttaburrasaurus_NT.jpg",
+      "bytes": 20244,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Leaellynasaura",
+   "qid": "Q131179",
+   "enwiki": "Leaellynasaura",
+   "namn_wikidata": {
+    "sv": "Leaellynasaura",
+    "en": "Leaellynasaura",
+    "de": "Leaellynasaura",
+    "es": "Leaellynasaura",
+    "fr": "Leaellynasaura"
+   },
+   "pbdb": {
+    "aldst_ma": 113.2,
+    "yngst_ma": 110.1,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 118.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 110.0,
+      "precision": 2,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 118.0,
+    "yngst_ma": 110.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": 4.8,
+    "wikidata_minus_pbdb_yngst": -0.1,
+    "wikipedia_minus_pbdb_aldst": 4.8,
+    "wikipedia_minus_pbdb_yngst": -0.1,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Leaellynasaura.json",
+    "bilder": [
+     {
+      "commons": "File:Leaellynasaura-amicagraphica-dinosaur-skull-p-185990-1330079-large.jpg",
+      "fil": "Q131179__Leaellynasaura-amicagraphica-dinosaur-skull-p-185990-1330079-large.jpg",
+      "bytes": 163466,
+      "licens": null
+     },
+     {
+      "commons": "File:Leaellynasaura transparent.png",
+      "fil": "Q131179__Leaellynasaura_transparent.png",
+      "bytes": 170509,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Deinonychus",
+   "qid": "Q14405",
+   "enwiki": "Deinonychus",
+   "namn_wikidata": {
+    "sv": "Deinonychus",
+    "en": "Deinonychus",
+    "de": "Deinonychus",
+    "es": "Deinonychus",
+    "fr": "Deinonychus"
+   },
+   "pbdb": {
+    "aldst_ma": 143.1,
+    "yngst_ma": 93.9,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 115.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 108.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 115.0,
+    "yngst_ma": 98.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -28.1,
+    "wikidata_minus_pbdb_yngst": 14.1,
+    "wikipedia_minus_pbdb_aldst": -28.1,
+    "wikipedia_minus_pbdb_yngst": 4.1,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Deinonychus.json",
+    "bilder": [
+     {
+      "commons": "File:Deinonychus skull ROM.jpg",
+      "fil": "Q14405__Deinonychus_skull_ROM.jpg",
+      "bytes": 110740,
+      "licens": null
+     },
+     {
+      "commons": "File:Fred Wierum Deinonychus.png",
+      "fil": "Q14405__Fred_Wierum_Deinonychus.png",
+      "bytes": 253442,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Velociraptor",
+   "qid": "Q14403",
+   "enwiki": "Velociraptor",
+   "namn_wikidata": {
+    "sv": "Velociraptor",
+    "en": "Velociraptor",
+    "de": "Velociraptor",
+    "es": "Velociraptor",
+    "fr": "Velociraptor"
+   },
+   "pbdb": {
+    "aldst_ma": 89.8,
+    "yngst_ma": 66,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 75.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 71.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 75.0,
+    "yngst_ma": 71.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -14.8,
+    "wikidata_minus_pbdb_yngst": 5.0,
+    "wikipedia_minus_pbdb_aldst": -14.8,
+    "wikipedia_minus_pbdb_yngst": 5.0,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Velociraptor.json",
+    "bilder": [
+     {
+      "commons": "File:Velociraptor skeleton white background.jpg",
+      "fil": "Q14403__Velociraptor_skeleton_white_background.jpg",
+      "bytes": 75273,
+      "licens": null
+     },
+     {
+      "commons": "File:Velociraptor restraining an oviraptorosaur by durbed.jpg",
+      "fil": "Q14403__Velociraptor_restraining_an_oviraptorosaur_by_durbed.jpg",
+      "bytes": 97808,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Tyrannosaurus",
+   "qid": "Q14332",
+   "enwiki": "Tyrannosaurus",
+   "namn_wikidata": {
+    "sv": "Tyrannosaurus",
+    "en": "Tyrannosaurus",
+    "de": "Tyrannosaurus",
+    "es": "Tyrannosaurus",
+    "fr": "Tyrannosaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 83.6,
+    "yngst_ma": 66,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 68.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 66.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": "ej tolkad",
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -15.6,
+    "wikidata_minus_pbdb_yngst": 0.0,
+    "wikipedia_minus_pbdb_aldst": null,
+    "wikipedia_minus_pbdb_yngst": null,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Tyrannosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Tyrannosaurus Rex Holotype.jpg",
+      "fil": "Q14332__Tyrannosaurus_Rex_Holotype.jpg",
+      "bytes": 220748,
+      "licens": null
+     },
+     {
+      "commons": "File:Tyrannosaurus mcraeensis.png",
+      "fil": "Q14332__Tyrannosaurus_mcraeensis.png",
+      "bytes": 149904,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Triceratops",
+   "qid": "Q14384",
+   "enwiki": "Triceratops",
+   "namn_wikidata": {
+    "sv": "Triceratops",
+    "en": "Triceratops",
+    "de": "Triceratops",
+    "es": "Triceratops",
+    "fr": "Triceratops"
+   },
+   "pbdb": {
+    "aldst_ma": 83.6,
+    "yngst_ma": 66,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 68.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 65.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 69.0,
+    "yngst_ma": 66.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -15.6,
+    "wikidata_minus_pbdb_yngst": -1.0,
+    "wikipedia_minus_pbdb_aldst": -14.6,
+    "wikipedia_minus_pbdb_yngst": 0.0,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Triceratops.json",
+    "bilder": [
+     {
+      "commons": "File:LA-Triceratops mount-2.jpg",
+      "fil": "Q14384__LA-Triceratops_mount-2.jpg",
+      "bytes": 139729,
+      "licens": null
+     },
+     {
+      "commons": "File:UCMP Triceratops right.JPG",
+      "fil": "Q14384__UCMP_Triceratops_right.jpg",
+      "bytes": 164014,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Majungasaurus",
+   "qid": "Q18511009",
+   "enwiki": "Majungasaurus",
+   "namn_wikidata": {
+    "sv": "Majungasaurus",
+    "en": "Majungasaurus",
+    "de": "Majungasaurus",
+    "es": "Majungasaurus",
+    "fr": "Majungasaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 72.2,
+    "yngst_ma": 66,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 70.0,
+      "precision": 2,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 66.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 70.0,
+    "yngst_ma": 66.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -2.2,
+    "wikidata_minus_pbdb_yngst": 0.0,
+    "wikipedia_minus_pbdb_aldst": -2.2,
+    "wikipedia_minus_pbdb_yngst": 0.0,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Majungasaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Majungasaurus size reference.png",
+      "fil": "Q18511009__Majungasaurus_size_reference.png",
+      "bytes": 102606,
+      "licens": null
+     },
+     {
+      "commons": "File:Majungasaurus crenatissimus (2).jpg",
+      "fil": "Q18511009__Majungasaurus_crenatissimus_(2).jpg",
+      "bytes": 232512,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Therizinosaurus",
+   "qid": "Q131264",
+   "enwiki": "Therizinosaurus",
+   "namn_wikidata": {
+    "sv": "Therizinosaurus",
+    "en": "Therizinosaurus",
+    "de": "Therizinosaurus",
+    "es": "Therizinosaurus",
+    "fr": "Therizinosaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 72.2,
+    "yngst_ma": 66,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 70.0,
+      "precision": 2,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": []
+   },
+   "wikipedia_fossil_range": "ej tolkad",
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -2.2,
+    "wikidata_minus_pbdb_yngst": null,
+    "wikipedia_minus_pbdb_aldst": null,
+    "wikipedia_minus_pbdb_yngst": null,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Therizinosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Therizinosaurus Restoration.png",
+      "fil": "Q131264__Therizinosaurus_Restoration.png",
+      "bytes": 242833,
+      "licens": null
+     },
+     {
+      "commons": "File:Therizinosaurus arms.jpg",
+      "fil": "Q131264__Therizinosaurus_arms.jpg",
+      "bytes": 165579,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Pteranodon",
+   "qid": "Q245060",
+   "enwiki": "Pteranodon",
+   "namn_wikidata": {
+    "sv": "Pteranodon"
+   },
+   "pbdb": {
+    "aldst_ma": 89.8,
+    "yngst_ma": 72.2,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 88.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 80.5,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 86.0,
+    "yngst_ma": 78.25
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -1.8,
+    "wikidata_minus_pbdb_yngst": 8.3,
+    "wikipedia_minus_pbdb_aldst": -3.8,
+    "wikipedia_minus_pbdb_yngst": 6.05,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Pteranodon.json",
+    "bilder": [
+     {
+      "commons": "File:Pteranodon TD.png",
+      "fil": "Q245060__Pteranodon_TD.png",
+      "bytes": 167671,
+      "licens": null
+     },
+     {
+      "commons": "File:Pteranodon sternergi fossils, Tellus Science Museum 2.jpg",
+      "fil": "Q245060__Pteranodon_sternergi_fossils,_Tellus_Science_Museum_2.jpg",
+      "bytes": 168297,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Elasmosaurus",
+   "qid": "Q131106",
+   "enwiki": "Elasmosaurus",
+   "namn_wikidata": {
+    "sv": "Elasmosaurus",
+    "en": "Elasmosaurus",
+    "de": "Elasmosaurus",
+    "es": "Elasmosaurus",
+    "fr": "Elasmosaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 93.9,
+    "yngst_ma": 72.2,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Cretaceous"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 80.5,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 72.1,
+      "precision": 4,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 80.64,
+    "yngst_ma": 77.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -13.4,
+    "wikidata_minus_pbdb_yngst": -0.1,
+    "wikipedia_minus_pbdb_aldst": -13.26,
+    "wikipedia_minus_pbdb_yngst": 4.8,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Elasmosaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Elasmosaur skeleton.jpg",
+      "fil": "Q131106__Elasmosaur_skeleton.jpg",
+      "bytes": 99521,
+      "licens": null
+     },
+     {
+      "commons": "File:Elasmosaurus platyurus (transparent).png",
+      "fil": "Q131106__Elasmosaurus_platyurus_(transparent).png",
+      "bytes": 173617,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Mosasaurus",
+   "qid": "Q312131",
+   "enwiki": "Mosasaurus",
+   "namn_wikidata": {
+    "sv": "Mosasaurus",
+    "en": "Mosasaurus",
+    "de": "Mosasaurus",
+    "es": "Mosasaurus",
+    "fr": "Mosasaurus"
+   },
+   "pbdb": {
+    "aldst_ma": 100.5,
+    "yngst_ma": 61.66,
+    "period": {
+     "aldst": "Cretaceous",
+     "yngst": "Paleogene"
+    }
+   },
+   "wikidata": {
+    "start": [
+     {
+      "ma": 82.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ],
+    "slut": [
+     {
+      "ma": 65.0,
+      "precision": 3,
+      "rang": "NormalRank"
+     }
+    ]
+   },
+   "wikipedia_fossil_range": {
+    "aldst_ma": 82.7,
+    "yngst_ma": 66.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": -18.5,
+    "wikidata_minus_pbdb_yngst": 3.34,
+    "wikipedia_minus_pbdb_aldst": -17.8,
+    "wikipedia_minus_pbdb_yngst": 4.34,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Mosasaurus.json",
+    "bilder": [
+     {
+      "commons": "File:Mosasaurus hoffmannii - skeleton.jpg",
+      "fil": "Q312131__Mosasaurus_hoffmannii_-_skeleton.jpg",
+      "bytes": 183270,
+      "licens": null
+     },
+     {
+      "commons": "File:MosasaurMaastricht080910.JPG",
+      "fil": "Q312131__MosasaurMaastricht080910.jpg",
+      "bytes": 223384,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Paradoxides",
+   "qid": "Q938566",
+   "enwiki": "Paradoxides",
+   "namn_wikidata": {
+    "en": "Paradoxides",
+    "de": "Paradoxides",
+    "es": "Paradoxides",
+    "fr": "Paradoxides"
+   },
+   "pbdb": {
+    "aldst_ma": 516.2,
+    "yngst_ma": 497,
+    "period": {
+     "aldst": "Cambrian",
+     "yngst": "Cambrian"
+    }
+   },
+   "wikidata": null,
+   "wikipedia_fossil_range": {
+    "aldst_ma": 514.0,
+    "yngst_ma": 497.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": null,
+    "wikidata_minus_pbdb_yngst": null,
+    "wikipedia_minus_pbdb_aldst": -2.2,
+    "wikipedia_minus_pbdb_yngst": 0.0,
+    "skiljer": false
+   },
+   "filer": {
+    "artikel": "wikipedia__Paradoxides.json",
+    "bilder": [
+     {
+      "commons": "File:Paradoxides davidis.jpg",
+      "fil": "Q938566__Paradoxides_davidis.jpg",
+      "bytes": 38988,
+      "licens": null
+     }
+    ]
+   }
+  },
+  {
+   "namn": "Olenellus",
+   "qid": "Q26270",
+   "enwiki": "Olenellus",
+   "namn_wikidata": {
+    "sv": "Olenellus",
+    "en": "Olenellus",
+    "de": "Olenellus",
+    "es": "Olenellus",
+    "fr": "Olenellus"
+   },
+   "pbdb": {
+    "aldst_ma": 521,
+    "yngst_ma": 486.85,
+    "period": {
+     "aldst": "Cambrian",
+     "yngst": "Cambrian"
+    }
+   },
+   "wikidata": null,
+   "wikipedia_fossil_range": {
+    "aldst_ma": 522.0,
+    "yngst_ma": 510.0
+   },
+   "jamforelse_ma": {
+    "wikidata_minus_pbdb_aldst": null,
+    "wikidata_minus_pbdb_yngst": null,
+    "wikipedia_minus_pbdb_aldst": 1.0,
+    "wikipedia_minus_pbdb_yngst": 23.15,
+    "skiljer": true
+   },
+   "filer": {
+    "artikel": "wikipedia__Olenellus.json",
+    "bilder": [
+     {
+      "commons": "File:Olenellus Gilberti.jpg",
+      "fil": "Q26270__Olenellus_Gilberti.jpg",
+      "bytes": 121731,
+      "licens": null
+     },
+     {
+      "commons": "File:Olenellus thompsoni.png",
+      "fil": "Q26270__Olenellus_thompsoni.png",
+      "bytes": 354599,
+      "licens": null
+     }
+    ]
+   }
+  }
+ ]
+}
