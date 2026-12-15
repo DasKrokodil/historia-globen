@@ -237,6 +237,12 @@ python3 tools/hamta_lokalt.py --namn jordens-historia-2 --jordens-arter --push
 
 Skriv sedan till Claude Code: "Grenen `inkommande/jordens-historia-2` finns".
 
+**Resultat (inläst 2026-12-15):** grenen har 107 filer (36 Wikipedia-artiklar, 70 bilder, `teman.json`, `wikidata-teman-1.json`, `index.json`), alla `ok`, inget stoppat, 13,7 MB. Ingen ny nedladdning behövs för #52: läs in grenen med `git checkout origin/inkommande/jordens-historia-2 -- inkommande/jordens-historia-2` och ta bort mappen i din pull request (behåll grenen). Kör inte `--jordens-historia` eller `--jordens-arter` igen.
+
+`python3 tools/jordens_arter_underlag.py inkommande/jordens-historia-2` samlar det som behövs till en liten fil, `data/utkast/jordens-historia/arter-underlag.json` (läses inte av appen): per släkte PBDB:s ålder, Wikidatas start och slut (P580/P582) med precision, de två siffrorna i Wikipedias `fossil range` och bildfilerna. Där två källor skiljer sig mer än 10 miljoner år står `skiljer: true` (19 av 36), och uppgiften ska då skrivas öppet med spannet, inte med ett av värdena i tysthet. Ingen Wikipedia-text kopieras. Inget är avgjort av skriptet.
+
+**Det som inte hämtades:** licensen per bild. Commons API svarade 429 från molnet även 2026-12-15. En agent kontrollerar den för just de bilder som används med `python3 tools/bild_hamta.py` (`--lokal-mapp inkommande/jordens-historia-2` läser filerna i grenen). Svarar Commons 429 även då, ska agenten lämna listan och be DasKrokodil om ett litet hemmakörning, inte försöka om i molnet.
+
 ## Sök och hämta bilder till händelser som saknar bild (#2463–#2467)
 
 Sökningen på Commons stoppas ofta av 429 i molnet, och `--bildkandidater` hämtar bara kandidater som redan är funna. `--bildsok` gör båda delarna i ett kommando. Ge ett tema i `data/teman.json`, händelse-id eller `alla`:
