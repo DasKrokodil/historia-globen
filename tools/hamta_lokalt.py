@@ -94,6 +94,17 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  Wikidata (läge, namn, artikel), den engelska Wikipedia-inledningen och högst två Commons-bilder per släkte, som
                  --teman. Hämtar inte om PBDB. Ett släkte utan artikel med samma namn som i PBDB står som ej hämtat
 
+  --naturdata [skog|klimat|forr|alla]
+                 naturdata för skogens historia (#3667) och klimatzoner (#55), förstudierna 2026-12-15 i docs/forstudier/.
+                 skog: LandClimII (PANGAEA 937075, CC BY 4.0), pollenbaserad andel träd och öppen mark i Europa för 25
+                 tidsfönster, krympt till rutans id, läge och de tre marktyperna, med medelfel och rutornas kvalitet, och
+                 REVEALS för Nordamerika (Dryad, CC0). klimat: Köppen–Geiger 1901–2020 (Beck m.fl. 2023, figshare 21789074,
+                 CC BY 4.0) i 0,1° och 0,5° med teckenförklaringen, utplockade ur ett arkiv på 130 MB med HTTP Range så att
+                 bara cirka 1 MB hämtas. forr: BIOME 6000 (Reading, CC BY 4.0), biom ur pollen för 6 000 och 21 000 år
+                 sedan. Utan värde tas alla. Det som redan finns i inkommande/<namn>/ hoppas över, och finns grenen
+                 inkommande/<namn> redan på GitHub hämtas ingenting. naturdata.json anger källa, licens och det som skiljer
+                 sig mellan källorna. Verktyget väljer inga steg och skriver ingen data i data/
+
 Vad som hämtas för en Commons-fil:
   standard       en bild i 960 px bredd (samma storlek som bildverktyget ber om, vanligen 100–300 kB); misslyckas den hämtas
                  originalfilen i stället om den är högst --max-mb stor
@@ -116,14 +127,17 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn regionkort-1 --regionkort --original --push
     python3 tools/hamta_lokalt.py --namn jordens-historia-1 --jordens-historia --push
     python3 tools/hamta_lokalt.py --namn jordens-historia-2 --jordens-arter --push
+    python3 tools/hamta_lokalt.py --namn naturdata-1 --naturdata --push
 
 Mappen blir inkommande/<namn>/ med filerna och index.json. Kör du samma kommando igen hoppar verktyget över det som redan
 är hämtat och fortsätter där det slutade (bra när Wikimedia säger åt oss att vänta). --push lägger mappen på en egen gren
 (inkommande/<namn>), committar bara den mappen och pushar grenen; den rör aldrig main och går tillbaka till din gren efteråt.
 """
 import argparse
+import csv
 import hashlib
 import importlib.util
+import io
 import json
 import os
 import re
@@ -134,6 +148,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from datetime import date, datetime
 from pathlib import Path
 
@@ -235,9 +250,12 @@ class Hamtare:
         self.timeout, self.logg = timeout, logg
         self.nekade_i_rad = 0
 
-    def hamta(self, url):
-        """Kroppen (bytes). Kastar EjHamtad vid slutgiltigt fel och Stopp när Wikimedia nekar flera filer i rad."""
+    def hamta(self, url, intervall=None, med_huvud=False):
+        """Kroppen (bytes). Kastar EjHamtad vid slutgiltigt fel och Stopp när Wikimedia nekar flera filer i rad.
+        intervall=(start, slut) ber om en del av filen (HTTP Range, svaret 206; #3667); med_huvud ger (kropp, huvud)."""
         headers = {'User-Agent': USER_AGENT, 'Accept-Encoding': 'identity'}
+        if intervall:
+            headers['Range'] = f'bytes={intervall[0]}-{intervall[1]}'
         tak = self.max_mb * 1_000_000
         fel = 'inget svar'
         for n in range(1, self.forsok + 1):
@@ -248,11 +266,11 @@ class Hamtare:
                 status, huvud, kropp = None, {}, b''
                 fel = f'nätfel ({type(e).__name__})'
             else:
-                if status == 200:
+                if status == 200 or (intervall and status == 206):
                     if len(kropp) > tak:
                         raise EjHamtad(f'filen är större än {self.max_mb} MB')
                     self.nekade_i_rad = 0
-                    return kropp
+                    return (kropp, huvud) if med_huvud else kropp
                 fel = f'HTTP {status}'
                 if status not in (429, 503) and status < 500:
                     self.nekade_i_rad = 0
@@ -1937,6 +1955,298 @@ def push(mapp, namn, logg=print):
     return gren
 
 
+# ---------------------------------------------------------------- naturdata: skogens historia och klimatzoner (#3667, #55)
+# Förstudierna docs/forstudier/2026-12-15-skogens-historia-3667.md och 2026-12-15-klimatzoner-55.md. Alla licenser lästes på
+# källornas sidor 2026-12-15. Verktyget hämtar och bantar bara; det väljer inga steg och skriver ingen data i data/.
+NATURDATA_MANIFEST = 'naturdata.json'
+NATURDATA_GRUPPER = ('skog', 'klimat', 'forr')
+NATURDATA_BLOCK = 256 * 1024     # så stora bitar läses ur ett zip-arkiv åt gången (HTTP Range)
+BECK_ZIP = 'https://ndownloader.figshare.com/files/61012822'  # koppen_geiger_tif.zip, figshare 21789074 v2 (130 MB)
+BECK_PERIODER = ('1901_1930', '1931_1960', '1961_1990', '1991_2020')  # framtidsscenarierna hämtas inte: de är inte historia
+LANDCLIM = 'https://download.pangaea.de/dataset/937075/files/'
+LANDCLIM_ZIP = LANDCLIM + 'LANDCLIMII.RV.results.JUN2021.zip'
+LANDCLIM_KOLUMNER = ('LCGRID_ID', 'lonDD', 'latDD', 'ET', 'ST', 'OL')  # vintergröna träd, sommargröna träd, öppen mark (procent)
+REVEALS_NA = 'https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.c2fqz61m5/download'  # Dryad svarar 403 från molnet
+BIOME6000 = 'https://researchdata.reading.ac.uk/99/1/BIOME%206000%20DB%20classified%20plotfile_v1.csv'
+BIOME6000_KOLUMNER = ('Target age (ka)', 'Site Name', 'Latitude', 'Longitude', 'Biome 6000 Consolidated Name', 'MegaBiomes (Scheme 2)')
+BIOME6000_AR = ('6', '21')       # 6 000 och 21 000 år sedan; nutiden (0 ka, 9 117 platser) behövs inte
+
+NATURDATA_KALLOR = (
+    {'id': 'beck-2023-koppen', 'grupp': 'klimat',
+     'titel': 'High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections (Beck m.fl. 2023), version 2',
+     'sida': 'https://doi.org/10.6084/m9.figshare.21789074.v2', 'artikel': 'https://doi.org/10.1038/s41597-023-02549-6',
+     'licens': 'CC BY 4.0',
+     'licensnot': 'figshare-posten (DataCite) och artikeln: CC BY 4.0. gloh2o.org/koppen skriver CC BY 4.0 i texten men länkar till '
+                  'CC BY-NC 4.0: källorna skiljer sig (läst 2026-12-15). figshares API visar i dag ingen licens alls.',
+     'visar': 'Köppen–Geiger-klasser räknade ur interpolerade mätningar, 30-årsperioder 1901–2020 (0,1° och 0,5°)'},
+    {'id': 'landclim2-reveals-europa', 'grupp': 'skog',
+     'titel': 'A full Holocene record of transient gridded vegetation cover in Europe (LandClimII, Fyfe, Githumbi m.fl. 2021)',
+     'sida': 'https://doi.org/10.1594/PANGAEA.937075', 'artikel': 'https://doi.org/10.5194/essd-14-1581-2022',
+     'licens': 'CC BY 4.0', 'licensnot': 'PANGAEA-posten: CC BY 4.0; artikeln (ESSD) CC BY 4.0.',
+     'visar': 'pollenbaserad andel vintergröna träd, sommargröna träd och öppen mark i rutor om 1°, Europa, 25 tidsfönster '
+              '11 700 år före 1950 till i dag (REVEALS-modellen); medelfel och rutornas kvalitet i egna filer'},
+    {'id': 'reveals-nordamerika', 'grupp': 'skog',
+     'titel': 'North America Holocene land cover: REVEALS-GMRF (Dawson m.fl. 2025)',
+     'sida': 'https://doi.org/10.5061/dryad.c2fqz61m5', 'artikel': None,
+     'licens': 'CC0 1.0', 'licensnot': 'Dryad-posten (DataCite): CC0. Den interpolerade versionen på GitHub ingår inte i posten '
+                                     '"på grund av en licenskonflikt" och hämtas inte.',
+     'visar': 'pollenbaserad andel vintergröna träd och buskar, sommargröna träd och buskar och öppen mark, Nordamerika, samma 25 tidsfönster'},
+    {'id': 'biome6000', 'grupp': 'forr',
+     'titel': 'BIOME 6000 DB classified plotfile version 1 (Harrison 2017)',
+     'sida': 'https://doi.org/10.17864/1947.99', 'artikel': None,
+     'licens': 'CC BY 4.0', 'licensnot': 'University of Readings post (DataCite och sidan): CC BY 4.0.',
+     'visar': 'vegetationstyp (biom) rekonstruerad ur pollen på enskilda platser för 6 000 och 21 000 år sedan; inte klimat direkt'},
+)
+
+
+def naturdata_poster(grupper=NATURDATA_GRUPPER):
+    """Alla filer som läget ska ge, i ordning. 'del' är filens namn i ett zip-arkiv (läses med delhämtning), 'banta' säger hur en
+    CSV krymps. ref är unik per fil, så att index.json och en omkörning hoppar över det som redan finns."""
+    poster = []
+
+    def lagg(kalla, url, fil, typ, del_=None, banta=None):
+        poster.append({'ref': url + ('#' + del_ if del_ else ''), 'id': kalla, 'passa': False, 'filnamn': fil,
+                       'url': url, 'del': del_, 'typ': typ, 'banta': banta})
+    if 'klimat' in grupper:
+        lagg('beck-2023-koppen', BECK_ZIP, 'klimat/beck-2023-legend.txt', 'text', 'legend.txt')
+        for p in BECK_PERIODER:
+            for upp in ('0p1', '0p5'):
+                lagg('beck-2023-koppen', BECK_ZIP, f'klimat/koppen-{p}-{upp}.tif', 'tif', f'{p}/koppen_geiger_{upp}.tif')
+    if 'skog' in grupper:
+        for tw in range(1, 26):
+            lagg('landclim2-reveals-europa', LANDCLIM_ZIP, f'skog/landclim2-tw{tw:02d}-andel.csv', 'csv',
+                 f'LANDCLIMII.RV.means.JUN2021/TW{tw}.RV.estimates.jun21.csv', 'landclim')
+            lagg('landclim2-reveals-europa', LANDCLIM_ZIP, f'skog/landclim2-tw{tw:02d}-medelfel.csv', 'csv',
+                 f'LANDCLIMII.RV.standarderrors.JUN2021/TW{tw}.RV.standarderrors.jun21.csv', 'landclim')
+        lagg('landclim2-reveals-europa', LANDCLIM + 'GC_quality_by_TW.xlsx', 'skog/landclim2-kvalitet.xlsx', 'zip')
+        lagg('reveals-nordamerika', REVEALS_NA, 'skog/reveals-nordamerika.zip', 'zip')
+    if 'forr' in grupper:
+        lagg('biome6000', BIOME6000, 'forr/biome6000-6ka-21ka.csv', 'csv', banta='biome6000')
+    return poster
+
+
+class RangeFil(io.RawIOBase):
+    """En fil på nätet som zipfile kan läsa: varje läsning blir en HTTP Range-förfrågan, i bitar om NATURDATA_BLOCK som sparas.
+    Så hämtas bara innehållsförteckningen och de filer som behövs, inte hela arkivet (Becks arkiv är 130 MB)."""
+
+    def __init__(self, url, hamtare, block=NATURDATA_BLOCK):
+        self.url, self.hamtare, self.block, self.pos, self.bitar = url, hamtare, block, 0, {}
+        _, huvud = hamtare.hamta(url, intervall=(0, 0), med_huvud=True)
+        m = re.search(r'/(\d+)\s*$', huvud.get('content-range', ''))
+        if not m:
+            raise EjHamtad('servern anger ingen storlek (Content-Range), så filer i arkivet kan inte läsas var för sig')
+        self.storlek = int(m.group(1))
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, pos, varifran=0):
+        self.pos = {0: pos, 1: self.pos + pos, 2: self.storlek + pos}[varifran]
+        return self.pos
+
+    def _bit(self, n):
+        if n not in self.bitar:
+            start = n * self.block
+            self.bitar[n] = self.hamtare.hamta(self.url, intervall=(start, min(start + self.block, self.storlek) - 1))
+        return self.bitar[n]
+
+    def read(self, antal=-1):
+        slut = self.storlek if antal is None or antal < 0 else min(self.storlek, self.pos + antal)
+        ut = bytearray()
+        while self.pos < slut:
+            n, i = divmod(self.pos, self.block)
+            bit = self._bit(n)[i:i + slut - self.pos]
+            if not bit:
+                break
+            ut += bit
+            self.pos += len(bit)
+        return bytes(ut)
+
+    def readinto(self, b):
+        d = self.read(len(b))
+        b[:len(d)] = d
+        return len(d)
+
+
+def _text(data, reserv=('cp1252', 'latin-1')):
+    for kod in ('utf-8-sig',) + tuple(reserv):
+        try:
+            return data.decode(kod)
+        except UnicodeDecodeError:
+            continue
+    return data.decode('latin-1', 'replace')
+
+
+def banta_csv(data, satt):
+    """Krymper en CSV till de kolumner som behövs. Kastar EjHamtad om en kolumn saknas (fel fil eller ändrat format)."""
+    # BIOME 6000-filen är kodad i Mac Roman (byte 0x81 = Å, 0x9A = ö: "Åkerhultagöl"), inte i UTF-8 eller Windows-1252
+    rader = list(csv.reader(io.StringIO(_text(data, ('mac_roman',) if satt == 'biome6000' else ('cp1252', 'latin-1')), newline='')))
+    if not rader:
+        raise EjHamtad('tom CSV')
+    huvud = [h.strip() for h in rader[0]]
+    kolumner = LANDCLIM_KOLUMNER if satt == 'landclim' else BIOME6000_KOLUMNER
+    saknas = [k for k in kolumner if k not in huvud]
+    if saknas:
+        raise EjHamtad(f'kolumnerna {", ".join(saknas)} saknas (kolumnerna är {", ".join(huvud[:8])} …)')
+    idx = [huvud.index(k) for k in kolumner]
+    ut = io.StringIO()
+    w = csv.writer(ut, lineterminator='\n')
+    w.writerow(kolumner)
+    for r in rader[1:]:
+        if len(r) < len(huvud):
+            continue
+        if satt == 'biome6000' and r[huvud.index('Target age (ka)')].strip() not in BIOME6000_AR:
+            continue
+        w.writerow([r[i].strip() for i in idx])
+    return ut.getvalue().encode('utf-8')
+
+
+def naturdata_kontroll(data, typ):
+    """None om filen ser ut som det den ska vara, annars en förklaring (ett felmeddelande från servern sparas aldrig som data)."""
+    if typ == 'tif':
+        return None if filtyp(data) == 'tif' else f'ingen GeoTIFF (börjar med {data[:20]!r})'
+    if typ == 'zip':
+        return None if filtyp(data) == 'zip' else f'inget zip-arkiv (börjar med {data[:20]!r})'
+    text = _text(data[:4000]).lower()
+    if '<html' in text or '<!doctype' in text:
+        return 'svaret är en webbsida, inte data'
+    if typ == 'text' and 'köppen' not in _text(data).lower():
+        return 'teckenförklaringen nämner inte Köppen'
+    return None
+
+
+def naturdata_kor(poster, mapp, hamtare, paus=PAUS, sleep=time.sleep, logg=print, idag=None, oppna_zip=None):
+    """Som kor(), men för filer i zip-arkiv och CSV som krymps. Skriver index.json efter varje fil."""
+    mapp = Path(mapp)
+    mapp.mkdir(parents=True, exist_ok=True)
+    index = las_index(mapp)
+    idag = idag or date.today().isoformat()
+    klara = {f['ref']: f for f in index['filer'] if f.get('status') == 'ok' and (mapp / f['fil']).exists()}
+    index['filer'] = [f for f in index['filer'] if f['ref'] in klara]
+    oppna_zip = oppna_zip or (lambda url: zipfile.ZipFile(RangeFil(url, hamtare)))
+    arkiv, arkivfel, stoppad, forsta = {}, {}, None, True
+    for i, p in enumerate(poster, 1):
+        if p['ref'] in klara:
+            logg(f'[{i}/{len(poster)}] hoppar över (redan hämtad): {p["filnamn"]}')
+            continue
+        post = {'ref': p['ref'], 'id': p['id'], 'status': None}
+        if stoppad:
+            post.update({'status': 'ej hämtad', 'skal': f'avbröts: {stoppad}'})
+            index['filer'].append(post)
+            continue
+        if not forsta:
+            sleep(paus)
+        forsta = False
+        logg(f'[{i}/{len(poster)}] {p["filnamn"]}')
+        try:
+            if p['del']:
+                if p['url'] in arkivfel:
+                    raise EjHamtad(arkivfel[p['url']])
+                if p['url'] not in arkiv:
+                    try:
+                        arkiv[p['url']] = oppna_zip(p['url'])
+                    except (EjHamtad, zipfile.BadZipFile) as e:
+                        arkivfel[p['url']] = f'arkivet gick inte att öppna: {e}'
+                        raise EjHamtad(arkivfel[p['url']])
+                try:
+                    data = arkiv[p['url']].read(p['del'])
+                except KeyError:
+                    raise EjHamtad(f'{p["del"]} finns inte i arkivet (har det fått en ny version?)')
+            else:
+                data = hamtare.hamta(p['url'])
+            fel = naturdata_kontroll(data, p['typ'])
+            if fel:
+                raise EjHamtad(fel)
+            original = len(data)
+            if p['banta']:
+                data = banta_csv(data, p['banta'])
+            (mapp / p['filnamn']).parent.mkdir(parents=True, exist_ok=True)
+            (mapp / p['filnamn']).write_bytes(data)
+            post.update({'status': 'ok', 'fil': p['filnamn'], 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+                         'hamtad_som': 'del av arkiv' if p['del'] else 'hel fil', 'url': p['url'], 'datum': idag})
+            if p['banta']:
+                post['bytes_fore_bantning'] = original
+            logg(f'    ok: {p["filnamn"]} ({max(1, len(data) // 1000)} kB)')
+        except EjHamtad as e:
+            post.update({'status': 'ej hämtad', 'skal': str(e)})
+            logg(f'    {e}')
+        except Stopp as e:
+            stoppad = str(e)
+            post.update({'status': 'ej hämtad', 'skal': stoppad})
+            logg(f'    STOPP: {e}')
+        index['filer'].append(post)
+        skriv_index(mapp, index)
+    index['stoppad'] = stoppad
+    skriv_index(mapp, index)
+    return index
+
+
+def skriv_naturdata_manifest(mapp, index, grupper=NATURDATA_GRUPPER, idag=None):
+    """naturdata.json: källa, licens (med det som skiljer sig), vad datan visar och vilka filer som hör till varje källa."""
+    filer = {}
+    for f in index.get('filer', []):
+        filer.setdefault(f['id'], []).append({k: f.get(k) for k in ('fil', 'status', 'bytes', 'sha256', 'skal') if f.get(k) is not None})
+    d = {'schema': 'historia-globen/naturdata-inkommande@1', 'datum': idag or date.today().isoformat(),
+         'anmarkning': 'Modellerad och rekonstruerad naturdata, inte kartor från tiden. Inget av detta ligger i appen; '
+                       'agenten bedömer enligt källpolicyn efter DasKrokodils beslut (#3667, #55).',
+         'kallor': [dict(k, filer=filer.get(k['id'], [])) for k in NATURDATA_KALLOR if k['grupp'] in grupper]}
+    (Path(mapp) / NATURDATA_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return d
+
+
+def naturdata_redan_uppladdad(namn, rot=None):
+    """Grenens namn om inkommande/<namn> redan finns på GitHub (då behöver inget hämtas igen), annars None."""
+    gren = f'inkommande/{sakert_filnamn(namn)}'
+    try:
+        return gren if git(['ls-remote', '--heads', 'origin', gren], rot or Path.cwd(), check=False) else None
+    except OSError:
+        return None
+
+
+def naturdata_main(a, logg=print):
+    grupper = NATURDATA_GRUPPER if a.naturdata == 'alla' else (a.naturdata,)
+    mapp = Path(a.ut) / a.namn
+    gren = naturdata_redan_uppladdad(a.namn)
+    if gren and not (mapp / 'index.json').exists():
+        logg(f'Grenen {gren} finns redan på GitHub, så allt är hämtat. Skriv till Claude Code att grenen {gren} finns. '
+             f'(Vill du hämta om, välj ett annat --namn.)')
+        return 0
+    poster = naturdata_poster(grupper)
+    logg(f'Naturdata ({", ".join(grupper)}): {len(poster)} filer till {mapp}. Stora arkiv läses i delar; Ctrl+C avbryter, '
+         f'kör samma kommando igen för att fortsätta.')
+    if a.push:
+        try:
+            kontrollera_git_identitet(Path.cwd())
+        except RuntimeError as e:
+            logg(f'\nKan inte använda --push än: {e}')
+            return 2
+    hamtare = Hamtare(max_vanta=a.max_vanta, max_mb=a.max_mb)
+    try:
+        index = naturdata_kor(poster, mapp, hamtare, paus=a.paus, logg=logg)
+    except KeyboardInterrupt:
+        logg('\nAvbrutet. Det som redan är hämtat finns kvar; kör samma kommando igen för att fortsätta.')
+        return 130
+    skriv_naturdata_manifest(mapp, index, grupper)
+    rapport(index, mapp, logg=logg)
+    ej = [f for f in index['filer'] if f.get('status') != 'ok']
+    if ej:
+        logg('Kör samma kommando igen om en stund: bara det som saknas hämtas. Går en källa aldrig att nå hemifrån heller, '
+             'pusha ändå (--push) och skriv till Claude Code vilken.')
+    if a.push and any(f.get('status') == 'ok' for f in index['filer']):
+        try:
+            push(mapp, a.namn, logg=logg)
+        except RuntimeError as e:
+            logg(f'\nKunde inte pusha automatiskt: {e}')
+            return 2
+    return 0 if not ej else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='Hämtar filer lokalt (Commons och andra adresser) och kan lägga upp dem på en gren.')
     ap.add_argument('--namn', required=True, help='namn på omgången: filerna hamnar i inkommande/<namn>/ (bokstäver, siffror, bindestreck)')
@@ -1976,6 +2286,9 @@ def main(argv=None):
                     help='underlag för version 8 (#3206): PBDB:s tidsskala, fynd och släkten (CC0) och artiklar om händelser i jordens historia')
     ap.add_argument('--jordens-arter', action='store_true',
                     help='underlag för version 8 (#52): Wikidata, Wikipedia och bilder för släktena i data/utkast/jordens-historia/urval-arter.json')
+    ap.add_argument('--naturdata', nargs='?', const='alla', choices=('alla',) + NATURDATA_GRUPPER,
+                    help='naturdata för skogens historia (#3667) och klimatzoner (#55): skog, klimat, forr eller alla (standard); '
+                         'hittar själv vad som återstår, läser stora arkiv i delar och krymper CSV-filerna')
     ap.add_argument('--original', action='store_true', help='originalfilen i stället för en 960 px bred bild (SVG, vapen, flaggor)')
     ap.add_argument('--bredd', type=int, default=MINIATYR_BREDD, help=f'bredd i bildpunkter på bilden som hämtas (standard {MINIATYR_BREDD})')
     ap.add_argument('--ut', default='inkommande', help='föräldermapp (standard inkommande)')
@@ -1986,6 +2299,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if not re.fullmatch(r'[\w\-]+', a.namn):
         ap.error('--namn får bara ha bokstäver, siffror, understreck och bindestreck')
+    if a.naturdata:
+        andra = [n for n in ('lista', 'urls', 'fil', 'huvudstader', 'huvudstader_sedan', 'lander', 'bildsok') if getattr(a, n)]
+        andra += [n for n in ('bildbacklogg', 'bildkandidater', 'regionkort', 'jordens_historia', 'jordens_arter') if getattr(a, n)]
+        if andra or a.teman is not None:
+            ap.error('--naturdata körs för sig (det skriver ett eget manifest)')
+        return naturdata_main(a)
     poster = []
     for f in a.lista:
         poster += las_lista(f)

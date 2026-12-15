@@ -341,6 +341,20 @@ python3 tools/skog_varlden.py --namn skog-varlden --push
 
 `--fin` ger den näst minsta nivån (cirka 300 m i stället för 590 m, cirka 400 MB). `--ruta N54E015 N57E015` tar bara några rutor. Samma kommando kan köras om efter ett avbrott. Skriv sedan till Claude Code: "Grenen `inkommande/skog-varlden` finns". Skogen är dagens (2021), inte skogen vid händelsens tid; märkningen ska säga det, och källans kreditering står i `index.json`.
 
+## Skogens historia och klimatzoner (#3667, #55)
+
+Ett kommando hämtar underlaget till båda förstudierna ([skogens historia](forstudier/2026-12-15-skogens-historia-3667.md), [klimatzoner](forstudier/2026-12-15-klimatzoner-55.md)):
+
+```bash
+python3 tools/hamta_lokalt.py --namn naturdata-1 --naturdata --push
+```
+
+- **Skog:** pollenbaserad andel träd och öppen mark i Europa (LandClimII, PANGAEA, CC BY 4.0) för 25 tidsfönster från 11 700 år sedan till i dag, med medelfel och rutornas kvalitet, och samma sak för Nordamerika (Dryad, CC0).
+- **Klimat:** Köppen–Geiger-kartor för 1901–1930, 1931–1960, 1961–1990 och 1991–2020 (Beck m.fl. 2023, figshare, CC BY 4.0) med teckenförklaringen. De plockas ur ett arkiv på 130 MB med delhämtning, så bara cirka 1 MB hämtas.
+- **Förr:** BIOME 6000 (University of Reading, CC BY 4.0), vegetationstyp ur pollen på cirka 2 100 platser för 6 000 och 21 000 år sedan.
+
+Allt blir cirka 2,5 MB och tar ungefär en minut. CSV-filerna krymps till de kolumner som behövs; `naturdata.json` i mappen anger källa, licens och det som skiljer sig mellan källorna (Becks egen webbsida länkar till fel licens, se förstudien). Kör du kommandot igen hämtas bara det som saknas, och finns grenen `inkommande/naturdata-1` redan på GitHub hämtas ingenting. I molnet gick allt utom Nordamerika (Dryad svarar 403 till molnets adress). Svarar Dryad 403 även hemifrån: pusha ändå, och skriv det till Claude Code. Skriv sedan: "Grenen `inkommande/naturdata-1` finns". Ingenting av detta läggs i appen förrän DasKrokodil har beslutat (#3667, #55).
+
 ## Regioner (delstater, provinser) för de länder som saknas i `lander-1`
 
 `inkommande/lander-1` (2026-12-11) tog de 142 länder som då saknade landkort, med 2 352 regioner på första nivån (namn på fem språk, ISO 3166-2, koordinat, artikelinledning). De 53 länder som redan hade landkort fanns inte med, bland dem USA, Tyskland, Frankrike, Kina, Indien, Japan, Storbritannien, Australien och Mexiko. Deras regioner hämtas med ISO-koder (cirka 600–800 regioner, räkna med 1–2 timmar; Wikimedia kan be dig vänta, kör då samma kommando igen):
