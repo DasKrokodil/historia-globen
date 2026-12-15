@@ -12,7 +12,7 @@ DasKrokodil är på resande fot med bara telefon och vet inte hur länge han har
 
 Det betyder, och bara det:
 1. **Du får själv slå ihop dina pull requests till `main`** (reglerna nedan). `main` är utvecklingsgrenen (dev); **`production` rörs aldrig**, inga releaser, ingen publicering.
-2. **Taket på fyra öppna pull requests gäller inte** natten.
+2. **Taket på fyra öppna pull requests gäller inte** (gäller även dagtid, se [beslutet](../beslut/2026-12-15-inget-pr-tak.md)).
 3. **Issues med `beslut-krävs` får tas** när de har en "Rekommendation till DasKrokodil": gör enligt rekommendationen, skriv beslutet som en egen fil `docs/beslut/ÅÅÅÅ-MM-DD-kortnamn.md` i samma pull request och skriv överst "Beslutat på delegerat ok: DasKrokodil 2026-12-15 (nattkörningen, #3805); rekommendationen följdes". Saknas rekommendation eller är den oklar: skriv en rekommendation först, följ den och märk det likadant.
 
 ## Det som inte ändras (absolut)
