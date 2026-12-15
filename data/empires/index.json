@@ -16639,6 +16639,7 @@
        "sv": "Kejsardömet Österrike",
        "en": "The Austrian Empire"
       },
+      "group": "habsburgska-riket",
       "wikidata": "Q131964"
      },
      {
@@ -16706,12 +16707,16 @@
      }
     ],
     "note": {
-     "sv": "Källorna räknar upp efterträdarna olika. Wikipedia nämner också Italien och Västukrainska folkrepubliken, Wikidata också Rumänien. Båda anger 1867–1918.",
-     "en": "The sources list the successors differently. Wikipedia also mentions Italy and the West Ukrainian People’s Republic, Wikidata also Romania. Both give 1867–1918."
+     "sv": "Källorna räknar upp efterträdarna olika. Wikipedia nämner också Italien och Västukrainska folkrepubliken, Wikidata också Rumänien. Båda anger 1867–1918. Länken till Kejsardömet Österrike öppnar Habsburgska riket på kartan. Gruppen omfattar även tiden före 1804, då kejsardömet bildades.",
+     "en": "The sources list the successors differently. Wikipedia also mentions Italy and the West Ukrainian People’s Republic, Wikidata also Romania. Both give 1867–1918. The Austrian Empire link opens the Habsburg Monarchy on the map. This group also covers the period before the empire was established in 1804.",
+     "de": "Die Quellen nennen unterschiedliche Nachfolgestaaten. Wikipedia nennt auch Italien und die Westukrainische Volksrepublik, Wikidata auch Rumänien. Beide geben 1867–1918 an. Der Link zum Kaisertum Österreich öffnet die Habsburgermonarchie auf der Karte. Diese Gruppe umfasst auch die Zeit vor der Gründung des Kaisertums 1804.",
+     "es": "Las fuentes enumeran distintos Estados sucesores. Wikipedia también menciona a Italia y a la República Popular de Ucrania Occidental, y Wikidata también a Rumanía. Ambas indican el periodo 1867–1918. El enlace al Imperio austríaco abre la Monarquía Habsburgo en el mapa. Este grupo también abarca el periodo anterior a la creación del imperio en 1804.",
+     "fr": "Les sources ne donnent pas la même liste d’États successeurs. Wikipédia mentionne aussi l’Italie et la République populaire d’Ukraine occidentale, et Wikidata la Roumanie également. Les deux indiquent la période 1867–1918. Le lien vers l’Empire d’Autriche ouvre la Monarchie de Habsbourg sur la carte. Ce groupe couvre aussi la période précédant la création de l’empire en 1804."
     },
     "sources": [
      "wp-austria-hungary",
-     "wd-austria-hungary"
+     "wd-austria-hungary",
+     "wp-austrian-empire"
     ],
     "review": "two-sources"
    },

@@ -28,6 +28,7 @@
 "weimarrepubliken":{"flags":{"0":{"label":{"de":"Schwarz-Rot-Gold"}}}},
 "vasttyskland":{"flags":{"0":{"label":{"de":"Schwarz-Rot-Gold"}}},"capitals":{"0":{"note":{"de":"Wikipedia nennt Bonn mit dem Hinweis, dass die Stadt zunächst nur vorläufiger Regierungssitz hieß und ab Anfang der 1970er-Jahre Bundeshauptstadt; Wikidata nennt Bonn."}}}},
 "osttyskland":{"flags":{"0":{"label":{"de":"Schwarz-Rot-Gold"}},"1":{"label":{"de":"Flagge der DDR mit dem Staatswappen"}}},"capitals":{"0":{"note":{"de":"Wikipedia nennt Ost-Berlin mit dem Hinweis, dass es als Hauptstadt nur teilweise anerkannt war; Wikidata nennt Ost-Berlin."}}}},
+"osterrike-ungern":{"vanished":{"note":{"de":"Die Quellen nennen unterschiedliche Nachfolgestaaten. Wikipedia nennt auch Italien und die Westukrainische Volksrepublik, Wikidata auch Rumänien. Beide geben 1867–1918 an. Der Link zum Kaisertum Österreich öffnet die Habsburgermonarchie auf der Karte. Diese Gruppe umfasst auch die Zeit vor der Gründung des Kaisertums 1804."}}},
 "japanska-imperiet":{"flags":{"0":{"label":{"de":"Japanische Hinomaru"}}}},
 "etiopiska-kejsardomet":{"flags":{"0":{"label":{"de":"Kaiserliche Flagge Äthiopiens"}},"1":{"label":{"de":"Kaiserliche Flagge Äthiopiens"}}}},
 "kalmarunionen":{"capitals":{"0":{"note":{"de":"Laut Wikipedia hatte die Union de jure keine Hauptstadt, während Kopenhagen de facto Hauptstadt war. Kopenhagen wurde um 1416 Hauptstadt Dänemarks. Die Angabe in der Infobox der Union ist nicht belegt. Die Jahre sind ungefähr."}}}},
