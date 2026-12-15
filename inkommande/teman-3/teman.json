@@ -1,0 +1,842 @@
+{
+ "schema": "historia-globen/teman-inkommande@1",
+ "datum": "2026-12-15",
+ "sparqlFiler": [
+  "wikidata-teman-1.json",
+  "wikidata-teman-2.json"
+ ],
+ "teman": [
+  {
+   "issue": 2663,
+   "fil": "docs/utkast/issue-2663/urval-teknik-medicin-2.md",
+   "poster": [
+    {
+     "post": "Q562765",
+     "qid": "Q562765",
+     "enwiki": "Cheomseongdae",
+     "wikipediaFil": "wikipedia__Cheomseongdae.json",
+     "bilder": [
+      {
+       "commons": "File:Korea-Gyeongju-Cheomseongdae-04.jpg",
+       "fil": "Q562765__Korea-Gyeongju-Cheomseongdae-04.jpg"
+      },
+      {
+       "commons": "File:Cheomseongdae-1.jpg",
+       "fil": "Q562765__Cheomseongdae-1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q227444",
+     "qid": "Q227444",
+     "enwiki": "Zu Chongzhi",
+     "wikipediaFil": "wikipedia__Zu_Chongzhi.json",
+     "bilder": [
+      {
+       "commons": "File:Beijing Ancient Observatory 20090715-23.jpg",
+       "fil": "Q227444__Beijing_Ancient_Observatory_20090715-23.jpg"
+      },
+      {
+       "commons": "File:昆山亭林公园祖冲之像.jpg",
+       "fil": "Q227444__昆山亭林公园祖冲之像.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q200662",
+     "qid": "Q200662",
+     "enwiki": "Bi Sheng",
+     "wikipediaFil": "wikipedia__Bi_Sheng.json",
+     "bilder": [
+      {
+       "commons": "File:Mengxi bitan.jpg",
+       "fil": "Q200662__Mengxi_bitan.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q565225",
+     "qid": "Q565225",
+     "enwiki": "Qin Jiushao",
+     "wikipediaFil": "wikipedia__Qin_Jiushao.json",
+     "bilder": []
+    },
+    {
+     "post": "Q733082",
+     "qid": "Q733082",
+     "enwiki": "Guo Shoujing",
+     "wikipediaFil": "wikipedia__Guo_Shoujing.json",
+     "bilder": [
+      {
+       "commons": "File:Guo Shoujing-beijing.JPG",
+       "fil": "Q733082__Guo_Shoujing-beijing.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q470531",
+     "qid": "Q470531",
+     "enwiki": "Seki Takakazu",
+     "wikipediaFil": "wikipedia__Seki_Takakazu.json",
+     "bilder": [
+      {
+       "commons": "File:Seki Kowa.jpg",
+       "fil": "Q470531__Seki_Kowa.jpg"
+      },
+      {
+       "commons": "File:Seki.jpeg",
+       "fil": "Q470531__Seki.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q494615",
+     "qid": "Q494615",
+     "enwiki": "Chang Yŏngsil",
+     "wikipediaFil": "wikipedia__Chang_Yŏngsil.json",
+     "bilder": [
+      {
+       "commons": "File:Jang Youngsil 3.jpg",
+       "fil": "Q494615__Jang_Youngsil_3.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q3369717",
+     "qid": "Q3369717",
+     "enwiki": "Umetaro Suzuki",
+     "wikipediaFil": "wikipedia__Umetaro_Suzuki.json",
+     "bilder": [
+      {
+       "commons": "File:Umetarosuzuki-pre1943.jpg",
+       "fil": "Q3369717__Umetarosuzuki-pre1943.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q462843",
+     "qid": "Q462843",
+     "enwiki": "Tu Youyou",
+     "wikipediaFil": "wikipedia__Tu_Youyou.json",
+     "bilder": [
+      {
+       "commons": "File:D810 4987 Tu Youyou, medicine (22945001843) (cropped).jpg",
+       "fil": "Q462843__D810_4987_Tu_Youyou,_medicine_(22945001843)_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q81627",
+     "qid": "Q81627",
+     "enwiki": "Ismail al-Jazari",
+     "wikipediaFil": "wikipedia__Ismail_al-Jazari.json",
+     "bilder": [
+      {
+       "commons": "File:Ismail al jazari.jpg",
+       "fil": "Q81627__Ismail_al_jazari.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1293141",
+     "qid": "Q1293141",
+     "enwiki": "Bimaristan",
+     "wikipediaFil": "wikipedia__Bimaristan.json",
+     "bilder": []
+    },
+    {
+     "post": "Q1237010",
+     "qid": "Q1237010",
+     "enwiki": "Qalawun complex",
+     "wikipediaFil": "wikipedia__Qalawun_complex.json",
+     "bilder": [
+      {
+       "commons": "File:Qalawun Complex morning.jpg",
+       "fil": "Q1237010__Qalawun_Complex_morning.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q312500",
+     "qid": "Q312500",
+     "enwiki": "Herophilos",
+     "wikipediaFil": "wikipedia__Herophilos.json",
+     "bilder": [
+      {
+       "commons": "File:Zaragoza - Antigua Facultad de Medicina - Medallón - Herófilo.jpg",
+       "fil": "Q312500__Zaragoza_-_Antigua_Facultad_de_Medicina_-_Medallón_-_Herófilo.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q423210",
+     "qid": "Q423210",
+     "enwiki": "Banū Mūsā brothers",
+     "wikipediaFil": "wikipedia__Banū_Mūsā_brothers.json",
+     "bilder": [
+      {
+       "commons": "File:Banu musa mechanical.jpg",
+       "fil": "Q423210__Banu_musa_mechanical.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q310301",
+     "qid": "Q310301",
+     "enwiki": "Ebers Papyrus",
+     "wikipediaFil": "wikipedia__Ebers_Papyrus.json",
+     "bilder": [
+      {
+       "commons": "File:Ebers7766.jpg",
+       "fil": "Q310301__Ebers7766.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5396676",
+     "qid": "Q5396676",
+     "enwiki": "Esagil-kin-apli",
+     "wikipediaFil": "wikipedia__Esagil-kin-apli.json",
+     "bilder": []
+    },
+    {
+     "post": "Q5908594",
+     "qid": "Q5908594",
+     "enwiki": "Hospital San Nicolás de Bari",
+     "wikipediaFil": "wikipedia__Hospital_San_Nicolás_de_Bari.json",
+     "bilder": [
+      {
+       "commons": "File:Ruinas San Nicolas de Bari CCSD 09 2018 1414.jpg",
+       "fil": "Q5908594__Ruinas_San_Nicolas_de_Bari_CCSD_09_2018_1414.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2204297",
+     "qid": "Q2204297",
+     "enwiki": "Libellus de Medicinalibus Indorum Herbis",
+     "wikipediaFil": "wikipedia__Libellus_de_Medicinalibus_Indorum_Herbis.json",
+     "bilder": [
+      {
+       "commons": "File:Libellus de medicinalibus Indorum herbis ff. 38v-39r.jpg",
+       "fil": "Q2204297__Libellus_de_medicinalibus_Indorum_herbis_ff._38v-39r.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7145044",
+     "qid": "Q7145044",
+     "enwiki": "Patio process",
+     "wikipediaFil": "wikipedia__Patio_process.json",
+     "bilder": []
+    },
+    {
+     "post": "Q1797510",
+     "qid": "Q1797510",
+     "enwiki": "Vital Brazil",
+     "wikipediaFil": "wikipedia__Vital_Brazil.json",
+     "bilder": [
+      {
+       "commons": "File:DR. VITAL BRAZIL LCCN2016866669 (cropped).jpg",
+       "fil": "Q1797510__DR._VITAL_BRAZIL_LCCN2016866669_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q535388",
+     "qid": "Q535388",
+     "enwiki": "Luis E. Miramontes",
+     "wikipediaFil": "wikipedia__Luis_E__Miramontes.json",
+     "bilder": [
+      {
+       "commons": "File:Luis E Miramontes.jpg",
+       "fil": "Q535388__Luis_E_Miramontes.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q185292",
+     "qid": "Q185292",
+     "enwiki": "Quipu",
+     "wikipediaFil": "wikipedia__Quipu.json",
+     "bilder": [
+      {
+       "commons": "File:Inca Quipu.jpg",
+       "fil": "Q185292__Inca_Quipu.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q372713",
+     "qid": "Q372713",
+     "enwiki": "Pacemaker",
+     "wikipediaFil": "wikipedia__Pacemaker.json",
+     "bilder": [
+      {
+       "commons": "File:Pacemaker GuidantMeridianSR.jpg",
+       "fil": "Q372713__Pacemaker_GuidantMeridianSR.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q160090",
+     "qid": "Q160090",
+     "enwiki": "Cinchona",
+     "wikipediaFil": "wikipedia__Cinchona.json",
+     "bilder": [
+      {
+       "commons": "File:Starr 020501-0057 Cinchona pubescens.jpg",
+       "fil": "Q160090__Starr_020501-0057_Cinchona_pubescens.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q979554",
+     "qid": "Q979554",
+     "enwiki": "Oswaldo Cruz",
+     "wikipediaFil": "wikipedia__Oswaldo_Cruz.json",
+     "bilder": [
+      {
+       "commons": "File:Oswcruz.jpg",
+       "fil": "Q979554__Oswcruz.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1147211",
+     "qid": "Q1147211",
+     "enwiki": "Project Cybersyn",
+     "wikipediaFil": "wikipedia__Project_Cybersyn.json",
+     "bilder": [
+      {
+       "commons": "File:Cybersyn.jpg",
+       "fil": "Q1147211__Cybersyn.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q977933",
+     "qid": "Q977933",
+     "enwiki": "Manuel Elkin Patarroyo",
+     "wikipediaFil": "wikipedia__Manuel_Elkin_Patarroyo.json",
+     "bilder": [
+      {
+       "commons": "File:Manuel Patarroyo (cropped).jpg",
+       "fil": "Q977933__Manuel_Patarroyo_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q10355059",
+     "qid": "Q10355059",
+     "enwiki": "History of ethanol fuel in Brazil",
+     "wikipediaFil": "wikipedia__History_of_ethanol_fuel_in_Brazil.json",
+     "bilder": []
+    },
+    {
+     "post": "Q1255768",
+     "qid": "Q1255768",
+     "enwiki": "Hohokam",
+     "wikipediaFil": "wikipedia__Hohokam.json",
+     "bilder": []
+    },
+    {
+     "post": "Q1273145",
+     "qid": "Q1273145",
+     "enwiki": "Pennsylvania Hospital",
+     "wikipediaFil": "wikipedia__Pennsylvania_Hospital.json",
+     "bilder": [
+      {
+       "commons": "File:Pennsylvania Hospital Original2 2013.jpg",
+       "fil": "Q1273145__Pennsylvania_Hospital_Original2_2013.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8063463",
+     "qid": "Q8063463",
+     "enwiki": "Zabdiel Boylston",
+     "wikipediaFil": "wikipedia__Zabdiel_Boylston.json",
+     "bilder": []
+    },
+    {
+     "post": "Q248037",
+     "qid": "Q248037",
+     "enwiki": "Crawford Long",
+     "wikipediaFil": "wikipedia__Crawford_Long.json",
+     "bilder": [
+      {
+       "commons": "File:Tri-State medical journal and practitioner (1897) (14778281125).jpg",
+       "fil": "Q248037__Tri-State_medical_journal_and_practitioner_(1897)_(14778281125).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5339",
+     "qid": "Q5339",
+     "enwiki": "Transistor",
+     "wikipediaFil": "wikipedia__Transistor.json",
+     "bilder": [
+      {
+       "commons": "File:Transistors.agr.jpg",
+       "fil": "Q5339__Transistors.agr.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q169399",
+     "qid": "Q169399",
+     "enwiki": "ENIAC",
+     "wikipediaFil": "wikipedia__ENIAC.json",
+     "bilder": [
+      {
+       "commons": "File:Glen Beck and Betty Snyder program the ENIAC in building 328 at the Ballistic Research Laboratory.jpg",
+       "fil": "Q169399__Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg"
+      },
+      {
+       "commons": "File:Two women operating ENIAC (full resolution).jpg",
+       "fil": "Q169399__Two_women_operating_ENIAC_(full_resolution).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q505514",
+     "qid": "Q505514",
+     "enwiki": "James Till",
+     "wikipediaFil": "wikipedia__James_Till.json",
+     "bilder": [
+      {
+       "commons": "File:Prof James E Till UofT Apr18.jpg",
+       "fil": "Q505514__Prof_James_E_Till_UofT_Apr18.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7973",
+     "qid": "Q7973",
+     "enwiki": "Lightning rod",
+     "wikipediaFil": "wikipedia__Lightning_rod.json",
+     "bilder": [
+      {
+       "commons": "File:CN Tower struck by lightning-Edit(Taxi).jpg",
+       "fil": "Q7973__CN_Tower_struck_by_lightning-Edit(Taxi).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Cheomseongdae",
+     "qid": "Q562765",
+     "enwiki": "Cheomseongdae",
+     "wikipediaFil": "wikipedia__Cheomseongdae.json",
+     "bilder": [
+      {
+       "commons": "File:Korea-Gyeongju-Cheomseongdae-04.jpg",
+       "fil": "Q562765__Korea-Gyeongju-Cheomseongdae-04.jpg"
+      },
+      {
+       "commons": "File:Cheomseongdae-1.jpg",
+       "fil": "Q562765__Cheomseongdae-1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Zu Chongzhi",
+     "qid": "Q227444",
+     "enwiki": "Zu Chongzhi",
+     "wikipediaFil": "wikipedia__Zu_Chongzhi.json",
+     "bilder": [
+      {
+       "commons": "File:Beijing Ancient Observatory 20090715-23.jpg",
+       "fil": "Q227444__Beijing_Ancient_Observatory_20090715-23.jpg"
+      },
+      {
+       "commons": "File:昆山亭林公园祖冲之像.jpg",
+       "fil": "Q227444__昆山亭林公园祖冲之像.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Bi Sheng",
+     "qid": "Q200662",
+     "enwiki": "Bi Sheng",
+     "wikipediaFil": "wikipedia__Bi_Sheng.json",
+     "bilder": [
+      {
+       "commons": "File:Mengxi bitan.jpg",
+       "fil": "Q200662__Mengxi_bitan.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Qin Jiushao",
+     "qid": "Q565225",
+     "enwiki": "Qin Jiushao",
+     "wikipediaFil": "wikipedia__Qin_Jiushao.json",
+     "bilder": []
+    },
+    {
+     "post": "Guo Shoujing",
+     "qid": "Q733082",
+     "enwiki": "Guo Shoujing",
+     "wikipediaFil": "wikipedia__Guo_Shoujing.json",
+     "bilder": [
+      {
+       "commons": "File:Guo Shoujing-beijing.JPG",
+       "fil": "Q733082__Guo_Shoujing-beijing.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Seki Takakazu",
+     "qid": "Q470531",
+     "enwiki": "Seki Takakazu",
+     "wikipediaFil": "wikipedia__Seki_Takakazu.json",
+     "bilder": [
+      {
+       "commons": "File:Seki Kowa.jpg",
+       "fil": "Q470531__Seki_Kowa.jpg"
+      },
+      {
+       "commons": "File:Seki.jpeg",
+       "fil": "Q470531__Seki.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Chang Yŏngsil",
+     "qid": "Q494615",
+     "enwiki": "Chang Yŏngsil",
+     "wikipediaFil": "wikipedia__Chang_Yŏngsil.json",
+     "bilder": [
+      {
+       "commons": "File:Jang Youngsil 3.jpg",
+       "fil": "Q494615__Jang_Youngsil_3.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Umetaro Suzuki",
+     "qid": "Q3369717",
+     "enwiki": "Umetaro Suzuki",
+     "wikipediaFil": "wikipedia__Umetaro_Suzuki.json",
+     "bilder": [
+      {
+       "commons": "File:Umetarosuzuki-pre1943.jpg",
+       "fil": "Q3369717__Umetarosuzuki-pre1943.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Tu Youyou",
+     "qid": "Q462843",
+     "enwiki": "Tu Youyou",
+     "wikipediaFil": "wikipedia__Tu_Youyou.json",
+     "bilder": [
+      {
+       "commons": "File:D810 4987 Tu Youyou, medicine (22945001843) (cropped).jpg",
+       "fil": "Q462843__D810_4987_Tu_Youyou,_medicine_(22945001843)_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Ismail al-Jazari",
+     "qid": "Q81627",
+     "enwiki": "Ismail al-Jazari",
+     "wikipediaFil": "wikipedia__Ismail_al-Jazari.json",
+     "bilder": [
+      {
+       "commons": "File:Ismail al jazari.jpg",
+       "fil": "Q81627__Ismail_al_jazari.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Bimaristan",
+     "qid": "Q1293141",
+     "enwiki": "Bimaristan",
+     "wikipediaFil": "wikipedia__Bimaristan.json",
+     "bilder": []
+    },
+    {
+     "post": "Qalawun complex",
+     "qid": "Q1237010",
+     "enwiki": "Qalawun complex",
+     "wikipediaFil": "wikipedia__Qalawun_complex.json",
+     "bilder": [
+      {
+       "commons": "File:Qalawun Complex morning.jpg",
+       "fil": "Q1237010__Qalawun_Complex_morning.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Herophilos",
+     "qid": "Q312500",
+     "enwiki": "Herophilos",
+     "wikipediaFil": "wikipedia__Herophilos.json",
+     "bilder": [
+      {
+       "commons": "File:Zaragoza - Antigua Facultad de Medicina - Medallón - Herófilo.jpg",
+       "fil": "Q312500__Zaragoza_-_Antigua_Facultad_de_Medicina_-_Medallón_-_Herófilo.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Banū Mūsā brothers",
+     "qid": "Q423210",
+     "enwiki": "Banū Mūsā brothers",
+     "wikipediaFil": "wikipedia__Banū_Mūsā_brothers.json",
+     "bilder": [
+      {
+       "commons": "File:Banu musa mechanical.jpg",
+       "fil": "Q423210__Banu_musa_mechanical.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Ebers Papyrus",
+     "qid": "Q310301",
+     "enwiki": "Ebers Papyrus",
+     "wikipediaFil": "wikipedia__Ebers_Papyrus.json",
+     "bilder": [
+      {
+       "commons": "File:Ebers7766.jpg",
+       "fil": "Q310301__Ebers7766.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Esagil-kin-apli",
+     "qid": "Q5396676",
+     "enwiki": "Esagil-kin-apli",
+     "wikipediaFil": "wikipedia__Esagil-kin-apli.json",
+     "bilder": []
+    },
+    {
+     "post": "Hospital San Nicolás de Bari",
+     "qid": "Q5908594",
+     "enwiki": "Hospital San Nicolás de Bari",
+     "wikipediaFil": "wikipedia__Hospital_San_Nicolás_de_Bari.json",
+     "bilder": [
+      {
+       "commons": "File:Ruinas San Nicolas de Bari CCSD 09 2018 1414.jpg",
+       "fil": "Q5908594__Ruinas_San_Nicolas_de_Bari_CCSD_09_2018_1414.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Libellus de Medicinalibus Indorum Herbis",
+     "qid": "Q2204297",
+     "enwiki": "Libellus de Medicinalibus Indorum Herbis",
+     "wikipediaFil": "wikipedia__Libellus_de_Medicinalibus_Indorum_Herbis.json",
+     "bilder": [
+      {
+       "commons": "File:Libellus de medicinalibus Indorum herbis ff. 38v-39r.jpg",
+       "fil": "Q2204297__Libellus_de_medicinalibus_Indorum_herbis_ff._38v-39r.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Patio process",
+     "qid": "Q7145044",
+     "enwiki": "Patio process",
+     "wikipediaFil": "wikipedia__Patio_process.json",
+     "bilder": []
+    },
+    {
+     "post": "Vital Brazil",
+     "qid": "Q1797510",
+     "enwiki": "Vital Brazil",
+     "wikipediaFil": "wikipedia__Vital_Brazil.json",
+     "bilder": [
+      {
+       "commons": "File:DR. VITAL BRAZIL LCCN2016866669 (cropped).jpg",
+       "fil": "Q1797510__DR._VITAL_BRAZIL_LCCN2016866669_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Luis E. Miramontes",
+     "qid": "Q535388",
+     "enwiki": "Luis E. Miramontes",
+     "wikipediaFil": "wikipedia__Luis_E__Miramontes.json",
+     "bilder": [
+      {
+       "commons": "File:Luis E Miramontes.jpg",
+       "fil": "Q535388__Luis_E_Miramontes.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Quipu",
+     "qid": "Q185292",
+     "enwiki": "Quipu",
+     "wikipediaFil": "wikipedia__Quipu.json",
+     "bilder": [
+      {
+       "commons": "File:Inca Quipu.jpg",
+       "fil": "Q185292__Inca_Quipu.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Pacemaker",
+     "qid": "Q372713",
+     "enwiki": "Pacemaker",
+     "wikipediaFil": "wikipedia__Pacemaker.json",
+     "bilder": [
+      {
+       "commons": "File:Pacemaker GuidantMeridianSR.jpg",
+       "fil": "Q372713__Pacemaker_GuidantMeridianSR.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Cinchona",
+     "qid": "Q160090",
+     "enwiki": "Cinchona",
+     "wikipediaFil": "wikipedia__Cinchona.json",
+     "bilder": [
+      {
+       "commons": "File:Starr 020501-0057 Cinchona pubescens.jpg",
+       "fil": "Q160090__Starr_020501-0057_Cinchona_pubescens.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Oswaldo Cruz",
+     "qid": "Q979554",
+     "enwiki": "Oswaldo Cruz",
+     "wikipediaFil": "wikipedia__Oswaldo_Cruz.json",
+     "bilder": [
+      {
+       "commons": "File:Oswcruz.jpg",
+       "fil": "Q979554__Oswcruz.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Project Cybersyn",
+     "qid": "Q1147211",
+     "enwiki": "Project Cybersyn",
+     "wikipediaFil": "wikipedia__Project_Cybersyn.json",
+     "bilder": [
+      {
+       "commons": "File:Cybersyn.jpg",
+       "fil": "Q1147211__Cybersyn.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Manuel Elkin Patarroyo",
+     "qid": "Q977933",
+     "enwiki": "Manuel Elkin Patarroyo",
+     "wikipediaFil": "wikipedia__Manuel_Elkin_Patarroyo.json",
+     "bilder": [
+      {
+       "commons": "File:Manuel Patarroyo (cropped).jpg",
+       "fil": "Q977933__Manuel_Patarroyo_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "History of ethanol fuel in Brazil",
+     "qid": "Q10355059",
+     "enwiki": "History of ethanol fuel in Brazil",
+     "wikipediaFil": "wikipedia__History_of_ethanol_fuel_in_Brazil.json",
+     "bilder": []
+    },
+    {
+     "post": "Hohokam",
+     "qid": "Q1255768",
+     "enwiki": "Hohokam",
+     "wikipediaFil": "wikipedia__Hohokam.json",
+     "bilder": []
+    },
+    {
+     "post": "Pennsylvania Hospital",
+     "qid": "Q1273145",
+     "enwiki": "Pennsylvania Hospital",
+     "wikipediaFil": "wikipedia__Pennsylvania_Hospital.json",
+     "bilder": [
+      {
+       "commons": "File:Pennsylvania Hospital Original2 2013.jpg",
+       "fil": "Q1273145__Pennsylvania_Hospital_Original2_2013.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Zabdiel Boylston",
+     "qid": "Q8063463",
+     "enwiki": "Zabdiel Boylston",
+     "wikipediaFil": "wikipedia__Zabdiel_Boylston.json",
+     "bilder": []
+    },
+    {
+     "post": "Crawford Long",
+     "qid": "Q248037",
+     "enwiki": "Crawford Long",
+     "wikipediaFil": "wikipedia__Crawford_Long.json",
+     "bilder": [
+      {
+       "commons": "File:Tri-State medical journal and practitioner (1897) (14778281125).jpg",
+       "fil": "Q248037__Tri-State_medical_journal_and_practitioner_(1897)_(14778281125).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Transistor",
+     "qid": "Q5339",
+     "enwiki": "Transistor",
+     "wikipediaFil": "wikipedia__Transistor.json",
+     "bilder": [
+      {
+       "commons": "File:Transistors.agr.jpg",
+       "fil": "Q5339__Transistors.agr.jpg"
+      }
+     ]
+    },
+    {
+     "post": "ENIAC",
+     "qid": "Q169399",
+     "enwiki": "ENIAC",
+     "wikipediaFil": "wikipedia__ENIAC.json",
+     "bilder": [
+      {
+       "commons": "File:Glen Beck and Betty Snyder program the ENIAC in building 328 at the Ballistic Research Laboratory.jpg",
+       "fil": "Q169399__Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg"
+      },
+      {
+       "commons": "File:Two women operating ENIAC (full resolution).jpg",
+       "fil": "Q169399__Two_women_operating_ENIAC_(full_resolution).jpg"
+      }
+     ]
+    },
+    {
+     "post": "James Till",
+     "qid": "Q505514",
+     "enwiki": "James Till",
+     "wikipediaFil": "wikipedia__James_Till.json",
+     "bilder": [
+      {
+       "commons": "File:Prof James E Till UofT Apr18.jpg",
+       "fil": "Q505514__Prof_James_E_Till_UofT_Apr18.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Lightning rod",
+     "qid": "Q7973",
+     "enwiki": "Lightning rod",
+     "wikipediaFil": "wikipedia__Lightning_rod.json",
+     "bilder": [
+      {
+       "commons": "File:CN Tower struck by lightning-Edit(Taxi).jpg",
+       "fil": "Q7973__CN_Tower_struck_by_lightning-Edit(Taxi).jpg"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
