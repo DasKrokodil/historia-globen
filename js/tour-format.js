@@ -147,6 +147,11 @@ function lineProblems(line, known) {
   return out;
 }
 
+function imageText(value) {
+  const valid = text => typeof text === 'string' && text.trim().length > 0;
+  return valid(value) || ['sv', 'en', 'de', 'es', 'fr'].every(lang => valid(value?.[lang]));
+}
+
 function imageProblems(img, known) {
   if (!img || typeof img !== 'object' || Array.isArray(img)) return ['bilden (image) ska vara ett objekt.'];
   const out = [];
@@ -154,8 +159,8 @@ function imageProblems(img, known) {
   if (!['photo', 'illustration'].includes(img.kind)) out.push('bildens slag (kind) ska vara photo eller illustration.');
   if (!isText(img.caption)) out.push('bildtexten saknas (image.caption.sv).');
   else if (img.kind === 'illustration' && !/illustration/i.test(img.caption.sv)) out.push('en illustrations bildtext ska säga att den är en illustration.');
-  if (typeof img.credit !== 'string' || !img.credit.trim()) out.push('bildens kredit saknas (image.credit).');
-  if (typeof img.license !== 'string' || !img.license.trim()) out.push('bildens licens saknas (image.license).');
+  if (!imageText(img.credit)) out.push('bildens kredit saknas (image.credit).');
+  if (!imageText(img.license)) out.push('bildens licens saknas (image.license).');
   if (typeof img.source !== 'string' || (known.sources && !known.sources.has(img.source))) out.push(`bildens källa ${img.source} finns inte i källregistret.`);
   return out;
 }

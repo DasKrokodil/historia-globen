@@ -571,7 +571,7 @@ export class TourPlayer {
     link.href = img.file;
     link.setAttribute('aria-label', `${caption}. ${ui('tour.figureOpen')}`);
     document.getElementById('tour-figure-caption').textContent = caption; // en illustrations bildtext säger själv att det är en illustration (bildreglerna i CLAUDE.md)
-    document.getElementById('tour-figure-credit').textContent = [img.credit, img.license].filter(Boolean).join(' · ');
+    document.getElementById('tour-figure-credit').textContent = [t(img.credit), t(img.license)].filter(Boolean).join(' · ');
     // Låg skärm: texten kommer först, bilden och dess kredit går att rulla fram efteråt (#2147).
     if (this.lowWindow.matches) { this.text.after(fig); return; }
     if (!long) return;

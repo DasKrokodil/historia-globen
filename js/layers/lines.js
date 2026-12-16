@@ -234,7 +234,7 @@ export class LinesLayer {
         .filter(({ leg: l }) => Array.isArray(l.path) && l.path.length >= 2 && Number.isFinite(l.from) && Number.isFinite(l.to))
         .sort((a, b) => a.leg.from - b.leg.from)
         // Flödet (#399): etappens flow, eller provdatans perioder för etappen (nyckeln är etappens plats i legs, räknat från 0)
-        .map(({ leg, index }) => ({ leg, prep: prepare(leg.path), flow: own?.[index] ?? leg.flow ?? null }));
+        .map(({ leg, index }) => ({ leg, prep: prepare(leg.path), flow: this.flowOverlay ? (own?.[index] ?? null) : (leg.flow ?? null) }));
       const flowUnit = own ? this.flowOverlay.perParticle : route.flowUnit;
       return { route, legs, flowUnit };
     }).filter(r => r.legs.length);

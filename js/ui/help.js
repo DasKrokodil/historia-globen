@@ -1,6 +1,6 @@
 // Kort hjälp: tre steg ("Dra globen", "Byt år", "Följ en berättelse").
 // Hjälpen öppnas med knappen Hjälp, försvinner vid första interaktionen eller med Stäng.
-import { selectEventsForMonthDay } from '../date-events.js';
+import { selectEventsForMonthDay, nearestEventsForMonthDay } from '../date-events.js';
 import { formatYear, isVisibleReview, t } from '../model.js';
 import { LANG, ui } from '../i18n.js';
 import { fitAboveTimebar } from './timebar-room.js';
@@ -51,13 +51,32 @@ export class Help {
     const section = this.root.querySelector('[data-today-history]');
     if (!section) return;
     const now = new Date();
-    const day = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    const found = selectEventsForMonthDay(day, this.events.filter(e => isVisibleReview(e.review)), now.getFullYear());
+    const today = `${String(now.getFullYear()).padStart(4, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const chosen = this.historyDate || today;
+    const year = Number(chosen.slice(0, 4)), day = chosen.slice(5);
+    const events = this.events.filter(e => isVisibleReview(e.review));
+    const exact = selectEventsForMonthDay(day, events, year);
+    const nearest = exact.length ? null : nearestEventsForMonthDay(day, events, year);
+    const found = exact.length ? exact : nearest?.events ?? [];
+    let input = section.querySelector('[data-history-date]');
+    if (!input) {
+      const label = document.createElement('label'); label.className = 'help-history-date';
+      label.append(document.createTextNode(ui('history.chooseDate')));
+      input = document.createElement('input'); input.type = 'date'; input.dataset.historyDate = '';
+      input.min = '0001-01-01'; input.max = '9999-12-31';
+      input.addEventListener('change', () => {
+        this.historyDate = input.value || null;
+        this.showHistory();
+      });
+      label.append(input); section.insertBefore(label, section.querySelector('ol'));
+    }
+    input.value = chosen;
     section.hidden = !found.length || !this.onHistoryEvent || !this.canShowHistory();
     const summary = section.querySelector('summary');
     // Engelskan som brittisk ("4 December", som kalenderdatumen i model.js) och singular för en händelse (#2781)
-    const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', day: 'numeric' }).format(now);
-    summary.textContent = ui(found.length === 1 ? 'jump.onThisDay.one' : 'jump.onThisDay', { date, count: found.length });
+    const shown = new Date(`${String(year).padStart(4, '0')}-${nearest?.monthDay ?? day}T12:00:00`);
+    const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', day: 'numeric' }).format(shown);
+    summary.textContent = nearest ? ui('history.nearest', { date }) : ui(found.length === 1 ? 'jump.onThisDay.one' : 'jump.onThisDay', { date, count: found.length });
     section.querySelector('ol').replaceChildren(...found.map(event => {
       const item = document.createElement('li'), button = document.createElement('button');
       button.type = 'button'; button.className = 'jump-date-event'; button.dataset.id = event.id;

@@ -259,7 +259,7 @@ export function figure(e, srcById, evidence = '') {
   const credit = imageCredit(e, srcById);
   const shortCredit = imageCredit(e, srcById, false);
   const src = img.source && srcById[img.source];
-  const license = img.license ?? src?.license ?? '';
+  const license = t(img.license ?? src?.license);
   const visibleCredit = credit && /\bCC BY(?:-SA)?\b/i.test(license);
   return `<figure class="detail-fig${img.placeholder ? ' is-placeholder' : ''}">
     ${img.placeholder ? `<span class="fig-badge">${esc(ui('image.placeholder'))}</span>` : ''}
@@ -280,9 +280,9 @@ export function imageCredit(e, srcById, linkLicense = true) {
   const img = e.image;
   if (!img) return '';
   const src = img.source && srcById[img.source];
-  const licenseText = img.license ?? src?.license ?? '';
+  const licenseText = t(img.license ?? src?.license);
   const license = src && linkLicense ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(licenseText)}</a>` : esc(licenseText);
-  return [img.credit && esc(img.credit), license].filter(Boolean).join(' · ');
+  return [esc(t(img.credit)), license].filter(Boolean).join(' · ');
 }
 
 /**
@@ -451,8 +451,12 @@ const empireList = groups => groups?.length ? `<div class="war-list empire-list"
  * föregångare och efterföljare utan årtal (#1116, lineage). Ett land som finns
  * som rike blir en knapp (data-empire) som börjar följa det riket. Källornas oenighet står öppet under listan.
  */
-function lineageHtml(v) {
+function lineageHtml(v, canFollowPlace) {
   const names = list => list.map(x => {
+    if (x.place && canFollowPlace) {
+      const name = t(x.name);
+      return `<button type="button" class="link-btn" data-follow-place="${esc(x.place)}" aria-label="${esc(ui('facts.followPlaceLabel', { name }))}">${esc(name)}</button>`;
+    }
     const g = x.group && v.groups.find(y => y.id === x.group);
     return g ? `<button type="button" class="link-btn" data-empire="${esc(g.id)}" data-follow>${esc(t(x.name))}</button>` : esc(t(x.name));
   }).join(', ');
@@ -1298,7 +1302,7 @@ export class Panel {
     // Dagens länder (#1955): länder vars kort nämner riket, med årtalen ur landskortet; knappen följer landet, utom i lektionsläget
     const placesHtml = places.length ? `<div class="war-list empire-places" id="empire-places"><h4 tabindex="-1">${esc(ui('facts.places'))}</h4><ul>${places.map(p =>
       `<li>${this.onFollowPlace && !this.followLocked?.() ? `<button type="button" class="link-btn" data-follow-place="${esc(p.id)}" aria-label="${esc(ui('facts.followPlaceLabel', { name: p.name }))}">▶ ${esc(p.name)}</button>` : esc(p.name)} <span class="meta">${esc(p.years)}</span></li>`).join('')}</ul><p class="meta empire-places-note">${esc(ui('facts.placesNote'))}</p></div>` : '';
-    const overview = `${lineage ? lineageHtml(lineage) : ''}${capitalPoint ? capitalPointHtml(capitalPoint) : ''}${capitalNow.length ? capitalNowHtml(capitalNow) : ''}${capitalUnknown ? capitalUnknownHtml(capitalUnknown) : ''}
+    const overview = `${lineage ? lineageHtml(lineage, this.onFollowPlace && !this.followLocked?.()) : ''}${capitalPoint ? capitalPointHtml(capitalPoint) : ''}${capitalNow.length ? capitalNowHtml(capitalNow) : ''}${capitalUnknown ? capitalUnknownHtml(capitalUnknown) : ''}
       <dl class="religion-facts">${(f.items ?? []).map(it => `<dt>${esc(t(it.label))}</dt><dd>${esc(t(it.text))}</dd>`).join('')}</dl>${placesHtml}`;
     // Ett land med bara gräns och en not (kartan före fakta, #644) har inget att visa under Kortfattat
     const hasOverview = !!(lineage || capitalPoint || capitalNow.length || capitalUnknown || f.items?.length || places.length);

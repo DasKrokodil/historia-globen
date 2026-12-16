@@ -48,7 +48,7 @@ import { list, urval, bredder, ALLTID } from './urval.mjs';
 import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
 import { provaTraffytor } from './traffytor.mjs';
-import { selectEventsForMonthDay } from '../js/date-events.js';
+import { selectEventsForMonthDay, nearestEventsForMonthDay } from '../js/date-events.js';
 import { isVisibleReview } from '../js/model.js';
 
 const require = createRequire(import.meta.url);
@@ -1452,6 +1452,23 @@ async function run(browser, vp) {
     return 'Hände, Pågick då och Strax före eller efter; rätt år, rätt världsdel och varje rad räknad en gång';
   });
 
+  await check('rikeskortet följer ett land från släktbanden (#3783)', async () => {
+    try {
+      await page.evaluate(() => { location.hash = '#y=1980&f=empire:sovjetunionen'; });
+      const links = page.locator('#detail .lineage [data-follow-place]');
+      const link = page.locator('#detail .lineage [data-follow-place="estland"]');
+      await link.waitFor({ state: 'visible', timeout: T.step });
+      if (await links.count() !== 15) throw new Error('väntade 15 landslänkar i Sovjetunionens släktband');
+      await link.click();
+      await page.waitForFunction(() => location.hash.includes('f=place:estland'), null, { timeout: T.step });
+      await page.waitForSelector('#detail .place-card-intro', { state: 'visible', timeout: T.step });
+      return 'Sovjetunionen → Estland i Fokus';
+    } finally {
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
+    }
+  });
+
   // #2770 (pilot ur #2158): en rad högst upp i rikeskortet hoppar till Dagens länder, som ligger flera skärmhöjder ner. Bara när riket har länder.
   await check('rikeskortet har en rad högst upp som hoppar till Dagens länder (#1448, #2770)', async () => {
     try {
@@ -2423,6 +2440,56 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
     return 'sv/en/de/es/fr, datum, ordning, ren text, tangentbord, stängning, tomt och nätfel/återförsök';
   });
+  await check('Idag i historien: annat datum, närmaste årsdag och val i Platt vy (#3454)', async () => {
+    const events = JSON.parse(fs.readFileSync(new URL('../data/events.json', import.meta.url))).events.filter(e => isVisibleReview(e.review) && e.scope !== 'global');
+    const keys = [...new Set(events.map(e => /^(\d{4})-(\d{2}-\d{2})/.exec(e.edtf ?? '')?.[2]).filter(Boolean))];
+    const emptyDay = '02-02'; // Styrt tomt datum: provet överlever att alla kalenderdagar blir täckta i datan.
+    const exactDay = keys.find(k => k !== emptyDay && selectEventsForMonthDay(k, events, 2026).length > 1);
+    for (const e of events) if (e.edtf?.slice(5, 10) === emptyDay) e.precision = 9;
+    if (!exactDay || !emptyDay) throw new Error('testunderlaget saknar årsdagar eller tom dag');
+    const nearest = nearestEventsForMonthDay(emptyDay, events, 2026);
+    if (!nearest) throw new Error('testunderlaget saknar närmaste årsdag');
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route('**/data/genererat/handelser.json', async route => {
+        const response = await route.fetch(), doc = await response.json();
+        for (const e of doc.events) if (e.edtf?.slice(5, 10) === emptyDay) e.precision = 9;
+        await route.fulfill({ response, json: doc });
+      });
+      await tp.clock.setFixedTime(new Date(`2026-${emptyDay}T12:00:00Z`));
+      await tp.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const openHelp = async () => {
+        if (!await tp.locator('#btn-help').isVisible()) await tp.locator(await tp.locator('#more-toggle').isVisible() ? '#more-toggle' : '#btn-more').click();
+        await tp.locator('#btn-help').click();
+      };
+      await openHelp();
+      const section = tp.locator('[data-today-history]');
+      await section.waitFor({ state: 'visible' });
+      if (!(await section.locator('summary').innerText()).startsWith('Närmast:')) throw new Error('tom dag visar inte närmaste datum');
+      await section.locator('summary').click();
+      const ids = () => section.locator('ol button').evaluateAll(bs => bs.map(b => b.dataset.id));
+      if (JSON.stringify(await ids()) !== JSON.stringify(nearest.events.map(e => e.id))) throw new Error('fel närmaste årsdag');
+      const input = section.locator('input[type="date"]');
+      await input.fill(`2026-${exactDay}`); await input.dispatchEvent('change');
+      const expected = selectEventsForMonthDay(exactDay, events, 2026);
+      if (JSON.stringify(await ids()) !== JSON.stringify(expected.map(e => e.id))) throw new Error('datumvalet uppdaterar inte händelserna');
+      await input.focus(); if (!await input.evaluate(e => e === document.activeElement)) throw new Error('datumvalet saknar tangentbordsfokus');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('datumvalet ger horisontell scroll');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-datumval-historien.png`) });
+      await tp.keyboard.press('Escape');
+      // Samma datumval i Platt vy, där det första resultatet ska öppna rätt kort.
+      if (!await tp.locator('#btn-flat').isVisible() && await tp.locator('#more-toggle').isVisible()) await tp.locator('#more-toggle').click();
+      await tp.locator('#btn-flat').click();
+      await openHelp();
+      await section.locator('ol button').first().click();
+      await tp.locator('#detail').waitFor({ state: 'visible' });
+      if (!(await tp.locator('#detail').innerText()).includes(expected[0].title.sv)) throw new Error('datumvalet öppnade fel faktaruta i Platt vy');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'tom dag visar närmaste säkra årsdag; valt datum uppdaterar listan, tangentbord och Platt vy fungerar';
+    } finally { await tctx.close(); }
+  });
+
   await check('Idag i historien: säkra årsdagar och hopp till faktarutan (#489)', async () => {
     const events = JSON.parse(fs.readFileSync(new URL('../data/events.json', import.meta.url))).events.filter(e => e.review !== 'draft');
     const days = [...new Set(events.map(e => /^(\d{4})-(\d{2}-\d{2})/.exec(e.edtf ?? '')?.[2]).filter(Boolean))];
@@ -2720,6 +2787,59 @@ async function run(browser, vp) {
     }
   });
   // Quizet (#65): tre svar ur datan, rätt eller fel med årtal och källor, nästa fråga, bara tangentbord och Escape
+  await check('Dagens fråga: samma datum och svar på två språk, källor utan poäng, vanlig quiz fungerar efteråt (#2666)', async () => {
+    const pp = await context.newPage();
+    const errors = [];
+    pp.on('pageerror', e => errors.push(e.message));
+    pp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) errors.push(m.text()); });
+    let first = null;
+    try {
+      await pp.clock.install({ time: new Date(2026, 3, 12, 12) });
+      const entry = async id => {
+        if (await pp.isHidden('#btn-teacher')) await pp.click(vp.width <= 760 ? '#more-toggle' : '#btn-more');
+        await pp.click('#btn-teacher');
+        await pp.click(id);
+      };
+      for (const lang of ['sv', 'fr']) {
+        await pp.goto(`${BASE}?lang=${lang}&ny=2666#y=1325`);
+        await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await entry('#teacher-daily');
+        await pp.waitForSelector('#quiz-options button', { state: 'visible', timeout: T.load });
+        const dailyTitle = JSON.parse(fs.readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url), 'utf8'))['daily.title'];
+        if ((await pp.textContent('#quiz-title')).trim() !== dailyTitle) throw new Error('Dagens fråga visar fel rubrik');
+        if (await pp.isVisible('#quiz-score') || await pp.isVisible('#quiz-next')) throw new Error('dagsfrågan visar poäng eller Nästa');
+        const ids = await pp.locator('#quiz-options button').evaluateAll(bs => bs.map(b => b.dataset.event));
+        if (ids.length !== 3 || new Set(ids).size !== 3) throw new Error('dagsfrågan saknar tre olika svar');
+        if (first && JSON.stringify(ids) !== JSON.stringify(first)) throw new Error('språket ändrar frågan eller svarsföljden');
+        first = ids;
+        await pp.keyboard.press('Enter');
+        await pp.waitForSelector('#quiz-result:not([hidden])', { timeout: T.step });
+        await pp.waitForSelector('#quiz-sources a', { state: 'visible', timeout: T.step });
+        if (await pp.isVisible('#quiz-score') || await pp.isVisible('#quiz-next')) throw new Error('facit visar poäng eller nästa-runda');
+        if (await pp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('dagsfrågan ger horisontell scroll');
+        await pp.screenshot({ path: path.join(OUT, `${vp.name}-dagens-fraga-${lang}.png`) });
+        await pp.keyboard.press('Escape');
+        if (!(await pp.evaluate(() => document.activeElement?.offsetParent !== null))) throw new Error('fokus hamnade på en dold knapp');
+        await entry('#teacher-daily');
+        await pp.waitForSelector('#quiz-options button', { state: 'visible', timeout: T.load });
+        const reopened = await pp.locator('#quiz-options button').evaluateAll(bs => bs.map(b => b.dataset.event));
+        if (JSON.stringify(reopened) !== JSON.stringify(first)) throw new Error('ett återbesök byter dagsfråga');
+        if (await pp.locator('#quiz-options button:disabled').count()) throw new Error('återbesök har låsta svar');
+        await pp.keyboard.press('Escape');
+        await entry('#teacher-quiz');
+        await pp.waitForSelector('#quiz-options button', { state: 'visible', timeout: T.step });
+        if ((await pp.getAttribute('#quiz-score', 'hidden')) !== null || (await pp.textContent('#quiz-score')).trim()) throw new Error('dagsfrågan påverkade vanlig quizpoäng');
+        await pp.keyboard.press('Enter');
+        await pp.waitForSelector('#quiz-next', { state: 'visible', timeout: T.step });
+        if (!(await pp.textContent('#quiz-score')).trim()) throw new Error('vanliga quizet räknar inte poäng');
+        await pp.keyboard.press('Escape');
+        // Ny sida per språk nollställer det vanliga quizets besökspoäng.
+      }
+      if (errors.length) throw new Error(`sidfel: ${errors.join(' | ')}`);
+      return 'sv/fr: samma tre svar vid omladdning och återbesök; facit har källor men inga poäng; vanliga quizet behåller sitt beteende';
+    } finally { await pp.close(); }
+  });
+
   await check('quizet ställer frågor ur fun facts och går att svara på med tangentbordet (#65)', async () => {
     // Fallerar kontrollen stängs quizet, så att rutan inte täcker sidan för kontrollerna efter
     try { return await quizCheck(); } catch (err) { if (await page.isVisible('#quiz')) await page.keyboard.press('Escape'); throw err; }
@@ -4673,10 +4793,11 @@ async function run(browser, vp) {
       await lp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
       const labels = await lp.locator('#extra-menu .extra-label').allTextContents();
       if (labels.map(x => x.trim()).join('|') !== 'Hjälp och guide|För skolan|Läs mer|Anpassa|Dela och bidra') throw new Error(`grupprubrikerna är ${labels.join('|')}`);
-      const support = lp.locator('#btn-support');
-      if (!(await support.isVisible())) throw new Error('Stöd syns inte i Mer');
+      const support = lp.locator(vp.width <= 760 ? '#btn-support' : '.support-chip');
+      if (!(await support.isVisible())) throw new Error('Kaffelänken syns inte på rätt plats');
+      if (vp.width > 760 && await lp.locator('#btn-support').isVisible()) throw new Error('Stöd är dubblerat i Mer på dator');
       if ((await support.getAttribute('target')) !== '_blank' || !/noopener/.test(await support.getAttribute('rel')) || !/^https:\/\//.test(await support.getAttribute('href'))) throw new Error('Stöd är ingen säker länk som öppnas i en ny flik');
-      if (!/ny flik/.test(await support.getAttribute('aria-label'))) throw new Error('Stöd säger inte att länken öppnas i en ny flik');
+      if (await support.getAttribute('aria-label') || !/ny flik/.test(await support.textContent())) throw new Error('Kaffelänken saknar ny-flik-text eller har dubbelt namn');
       if (await lp.isVisible('.help-support')) throw new Error('Stöd ligger kvar i Hjälp');
       // Inställningar (#1574): Lugn rörelse och Pausa vid ligger i ett kort under Mer och inte längre i Lager
       await lp.click('#btn-settings');
@@ -4719,6 +4840,67 @@ async function run(browser, vp) {
       const about = await lp.evaluate(() => { const p = document.querySelector('#sources-body .src-about'); return { text: p.textContent, links: [...p.querySelectorAll('a')].map(a => a.href), button: !!p.querySelector('[data-open-feedback]') }; });
       if (!/GPL-3\.0/.test(about.text) || !/CC BY 4\.0/.test(about.text)) throw new Error('raden om projektet nämner inte licenserna');
       if (!about.button || about.links.length !== 2) throw new Error(`raden om projektet har ${about.links.length} länkar och ${about.button ? 'en' : 'ingen'} förslagsknapp`);
+      // #3794: synlig och tillgänglig text i fem språk; fyra datorbredder och oförändrad mobilrad.
+      await lp.keyboard.press('Escape');
+      const errs = [];
+      lp.on('pageerror', e => errs.push(e.message));
+      lp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) errs.push(`${m.text()} (${m.location()?.url || 'utan adress'})`); });
+      const popupRoute = r => r.fulfill({ status: 200, contentType: 'text/html', body: '<title>Ko-fi länktest</title>' });
+      await context.route('https://ko-fi.com/**', popupRoute);
+      try {
+        for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+          const ui = JSON.parse(fs.readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url)));
+          await lp.goto(`${BASE}?lang=${lang}&ny=3794`);
+          await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          for (const width of [1280, 1100, 1024, 800, 400]) {
+            await lp.setViewportSize({ width, height: 900 });
+            const mobile = width <= 760;
+            if (mobile) await lp.click('#more-toggle');
+            const selector = mobile ? '#btn-support' : '.support-chip';
+            const link = lp.locator(selector);
+            await link.scrollIntoViewIfNeeded();
+            const text = ui['more.supportCoffee'];
+            const name = `${text} ${ui['legend.newTab']}`;
+            if (await lp.getByRole('link', { name, exact: true }).count() !== 1) throw new Error(`${lang}/${width}: kaffelänkens tillgängliga namn är fel`);
+            if ((await link.locator('[data-i18n="more.supportCoffee"]').innerText()).trim() !== text) throw new Error(`${lang}/${width}: synlig text är fel`);
+            const state = await lp.evaluate(sel => {
+              const a = document.querySelector(sel), cup = a.querySelector('svg'), r = a.getBoundingClientRect();
+              const more = document.getElementById('btn-more').getBoundingClientRect();
+              return { x: r.x, right: r.right, y: r.y, height: r.height, moreRight: more.right, moreY: more.y, moreHeight: more.height,
+                scroll: document.scrollingElement.scrollWidth, width: innerWidth,
+                topHidden: getComputedStyle(document.querySelector('.support-chip')).display === 'none',
+                menuHidden: getComputedStyle(document.getElementById('btn-support')).display === 'none',
+                cup: cup?.getAttribute('aria-hidden') === 'true' && cup?.getAttribute('focusable') === 'false' && getComputedStyle(cup).stroke !== 'none',
+                nameOverride: a.hasAttribute('aria-label'), href: a.getAttribute('href'), target: a.target, rel: a.rel };
+            }, selector);
+            if (state.scroll > width + 1 || state.right > width || state.x < 0 || state.height < 44 || !state.cup || state.nameOverride) throw new Error(`${lang}/${width}: yta, kopp eller omflödning: ${JSON.stringify(state)}`);
+            if (state.href !== 'https://ko-fi.com/historiagloben' || state.target !== '_blank' || !state.rel.includes('noopener') || !state.rel.includes('noreferrer')) throw new Error('Ko-fi-adress eller länkskydd ändrat');
+            if (mobile ? !state.topHidden : !state.menuHidden || state.x < state.moreRight || Math.abs(state.y + state.height / 2 - state.moreY - state.moreHeight / 2) > 1) throw new Error(`${lang}/${width}: länken ligger inte bredvid Mer eller är dubblerad`);
+            if (!mobile && width === 1280 && lang === 'sv') {
+              await lp.focus('#btn-more');
+              await lp.keyboard.press('Tab');
+              if (!(await link.evaluate(el => el === document.activeElement))) throw new Error('Tab efter Mer når inte kaffelänken');
+              const outline = await link.evaluate(el => getComputedStyle(el).outlineStyle + ' ' + getComputedStyle(el).outlineWidth);
+              if (outline !== 'solid 2px') throw new Error(`kaffelänkens fokusring: ${outline}`);
+              const popupPromise = lp.waitForEvent('popup', { timeout: T.step });
+              await lp.keyboard.press('Enter');
+              const popup = await popupPromise;
+              try { await popup.waitForURL('https://ko-fi.com/historiagloben'); } finally { await popup.close(); }
+            }
+            if ((lang === 'sv' && width === 1280) || (['sv', 'de', 'fr'].includes(lang) && mobile)) await lp.screenshot({ path: `${OUT}/${vp.name}-3794-${lang}-${width}.png` });
+            if (mobile) await lp.keyboard.press('Escape');
+          }
+        }
+        // Presentation finns bara över 760 px; reglerna ska gömma samtliga tre stödytor direkt.
+        await lp.setViewportSize({ width: 1280, height: 900 });
+        await lp.goto(`${BASE}?presentation=1&ny=3794`);
+        await lp.waitForSelector('.app.presentation-mode', { timeout: T.load });
+        for (const sel of ['.support-chip', '#btn-support', '.about-support']) {
+          if (await lp.locator(sel).evaluate(el => getComputedStyle(el).display) !== 'none') throw new Error(`${sel} syns i presentationsläge`);
+        }
+        await lp.screenshot({ path: `${OUT}/${vp.name}-3794-kaffekopp.png` });
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await context.unroute('https://ko-fi.com/**', popupRoute); }
       return 'fem grupper i Mer (Hjälp och guide överst), Inställningar som eget kort utanför Lager, Stöd som säker länk, Lämna förslag öppnar formuläret, raden om projektet i Om källorna';
     } finally {
       await lp.close();
@@ -4962,7 +5144,8 @@ async function run(browser, vp) {
           else await tapReal(tp, '#btn-more', `${size.width} px: Mer`);
           await tp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
         };
-        for (const [id, opened] of actions) {
+        for (const [actionId, opened] of actions) {
+          const id = actionId === '#btn-support' && size.width > 760 ? '.support-chip' : actionId;
           await open();
           const item = tp.locator(id);
           await item.scrollIntoViewIfNeeded();
@@ -7318,6 +7501,46 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return msg;
     } finally { await tctx.close(); }
+  });
+
+  await check('regionkorten visar lokala pauser i Fokus (#3751)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp);
+    try {
+      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999]]) {
+        await tp.goto(`${BASE}?ny=3751-${region}#y=${start}&f=place:${region}`);
+        await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
+        await tp.locator('#detail [data-close]').click();
+        await tp.locator('#focus-action').click();
+        await tp.waitForFunction(() => !document.getElementById('pause-note').hidden, null, { timeout: T.step });
+        const year = Number(await tp.locator('#track').getAttribute('aria-valuenow'));
+        if (year !== first) throw new Error(`${region}: första lokala pausen kom ${year}, väntade ${first}`);
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'Kalifornien och Västra Kapprovinsen stannar vid sina första lokala pauser';
+    } finally { await tctx.close(); }
+  });
+
+  await check('regionkorten visar rätt typ, land och händelser (#3751)', async () => {
+    const cards = [
+      ['kalifornien', 'Delstat i USA', 'guldrushen-i-kalifornien'],
+      ['new-south-wales', 'Delstat i Australien', 'sydneyoperan-invigs'],
+      ['kyoto', 'Prefektur i Japan', 'kyotoprotokollet'],
+      ['vastra-kapprovinsen', 'Provins i Sydafrika', 'blombosgrottan'],
+      ['cusco', 'Departement i Peru', 'machu-picchu'],
+    ];
+    try {
+      for (const [id, label, event] of cards) {
+        await page.evaluate(id => { location.hash = `#y=2000&f=place:${id}`; }, id);
+        await page.waitForFunction(label => document.querySelector('#detail .place-type')?.textContent.trim() === label,
+          label, { timeout: T.step });
+        await page.waitForSelector(`#detail [data-theme-event="${event}"]`, { state: 'attached', timeout: T.step });
+        if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id} ger sidscroll`);
+      }
+      return 'Fem regionkort med typ, land och en kontrollpunkt vardera';
+    } finally {
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
+    }
   });
 
   // #1159: Skåne är ett landskap vars kontur är länet (Natural Earth admin 1). Kortet säger det på en egen rad, och kustmarginalen
@@ -14322,6 +14545,22 @@ async function run(browser, vp) {
       await page.waitForFunction(want => document.querySelector('#year-big')?.textContent.trim() === want, value, { timeout: T.step });
       await coverage.waitFor({ state: 'visible', timeout: T.step });
     };
+    // Årsbundna källor: dekorationssidorna är fasta, kartposternas sidor följer just årets intervall (#3787).
+    const discDoc = JSON.parse(fs.readFileSync(new URL('../data/upptackt.json', import.meta.url)));
+    const sourceDoc = JSON.parse(fs.readFileSync(new URL('../data/sources.json', import.meta.url)));
+    const sourceIndex = new Map(sourceDoc.sources.map(src => [src.id, src.url]));
+    for (const year of [1500, 1600, 1767, 1900]) {
+      await jump(String(year));
+      const active = (discDoc.knowledge ?? []).filter(k => k.from <= year && (k.to ?? Infinity) >= year);
+      const ids = [...new Set([...(discDoc.decorations ?? []).map(d => d.source), ...active.flatMap(k => k.sources ?? [])])];
+      const urls = ids.map(id => sourceIndex.get(id)).filter(Boolean);
+      await page.waitForFunction(want => JSON.stringify([...document.querySelectorAll('#religion-legend .rl-files a')].map(a => a.getAttribute('href'))) === JSON.stringify(want), urls, { timeout: T.step });
+      const noPost = page.locator('#religion-legend .rl-no-knowledge');
+      if ((await noPost.count()) !== Number(active.length === 0)) throw new Error(`fel besked om kartpost vid ${year}`);
+      if (active.length === 0 && !(await noPost.innerText()).includes('Ingen kartpost')) throw new Error('rå nyckel i tomt kartår');
+      const heading = await page.locator('#religion-legend [data-sect="images"] summary').textContent();
+      if (Number(heading.match(/\d+/)?.[0]) !== urls.length) throw new Error(`fel antal filsidor vid ${year}: ${heading}`);
+    }
     await jump('1500');
     const earlyCoverage = (await coverage.textContent()).trim();
     if (!/\d+ %/.test(earlyCoverage)) throw new Error(`mätaren saknar avrundad procent: ${earlyCoverage}`);
@@ -14343,6 +14582,10 @@ async function run(browser, vp) {
     if (!/^Så läser du vyn/.test((await sect('read').locator('summary').textContent()).trim())) throw new Error('rubriken Så läser du vyn saknas');
     if (!/^Kartbilder · \d+ filsidor/.test((await sect('images').locator('summary').textContent()).trim())) throw new Error('raden med antal filsidor saknas');
     if (!(await coverage.isVisible())) throw new Error('täckningsraden syns inte när avsnitten är hopfällda');
+    await sect('read').locator('summary').click();
+    const perspective = await sect('read').innerText();
+    if (!/europeisk kartografi/.test(perspective) || !/vår tolkning/.test(perspective) || !/obebodda/.test(perspective)) throw new Error('tradition, tolkning eller perspektivets begränsning saknas');
+    await sect('read').locator('summary').click();
     await sect('images').locator('summary').click();
     const small = await page.evaluate(() => [...document.querySelectorAll('#religion-legend .rl-files a')].filter(a => { const r = a.getBoundingClientRect(); return r.width < 24 || r.height < 24; }).length);
     if (small) throw new Error(`${small} filsidelänkar har en träffyta under 24 px`);
@@ -14397,6 +14640,28 @@ async function run(browser, vp) {
     if (r.fore) throw new Error('dimman lyfts över USA innan landet fanns');
     if (r.langtBort) throw new Error('dimman lyfts över USA fast ingen resa har nått landet');
     return `USA 1863: ${r.inne} perioder lyfta; före landet fanns och utan kontakt: inga`;
+  });
+
+  await check('upptäcktsvyn lyfter dimman i takt med kartkunskapens nivå (#3786)', async () => {
+    const r = await page.evaluate(async () => {
+      const { DiscoveryLayer } = await import('./js/layers/discovery.js');
+      const geometry = { type: 'Polygon', coordinates: [[[-45,-30],[45,-30],[45,30],[-45,30],[-45,-30]]] };
+      const layer = new DiscoveryLayer({ knowledge: [{ geometry, from: 1, to: 1, level: 0.5 }, { geometry, from: 2 }] });
+      layer.enabled = true;
+      layer._loadImages = () => {};
+      return [0, 1, 2].map(year => {
+        layer.update({ year });
+        layer._drawFog(1440, 720);
+        const c = layer.fogCanvas;
+        const alpha = c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data[3];
+        return { alpha, coverage: layer._coverage(), partial: layer.partialLevels.size > 0 };
+      });
+    });
+    const [fog, half, full] = r;
+    if (fog.alpha !== 255 || Math.abs(half.alpha - 127.5) > 0.5 || full.alpha !== 0 ||
+        !(fog.coverage < half.coverage && half.coverage < full.coverage) ||
+        fog.partial || !half.partial || full.partial) throw new Error(JSON.stringify(r));
+    return `Dimfri yta ${r.map(x => x.coverage).join(' → ')} %`;
   });
 
   await check('upptäcktsvyn lyfter bara källbelagd kartkunskap under dess tid (#1072)', async () => {
@@ -14488,6 +14753,46 @@ async function run(browser, vp) {
 
   // #872: Europa är känt från vyns början. Utan riken och resor är dimman redan lyft över Europa vid tidslinjens början (Paris, Uppsala,
   // Moskva väster om Ural), men inte över Peking, Ankara eller Sibirien. Gränsen kommer ur data/upptackt-europa.json.
+  // Tabell 2 i 2026-12-15-kartkunskap-luckor-1072.md. Bara kartposter, utan resor, riken och hemregion.
+  const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579'];
+  const maps1700 = [...maps1600, 'australien-vastkust-1659'];
+  const maps1767 = [...maps1700, 'nordamerika-1755'];
+  const maps1800 = [...maps1767, 'sodra-stilla-havet-1777'];
+  const maps1900 = [...maps1800, 'sibirien-1827', 'usa-1839', 'centralasien-1839', 'ryska-fjarran-ostern-1844',
+    'kanada-sydost-1844', 'australien-kuster-1808', 'antarktis-wilkes-land-1844'];
+  // Lucka #3789: ändra östkustens förväntade värden för 1600 och 1700 när posterna läggs till.
+  for (const [year, expected, east, utah] of [
+    [1500, [], false, false], [1600, maps1600, false, false], [1700, maps1700, false, false],
+    [1767, maps1767, true, false], [1800, maps1800, true, false], [1900, maps1900, true, true],
+  ]) {
+    await check(`upptäcktsvyn visar rätt kartposter och provpunkter år ${year} (#3788)`, async () => {
+      const { ids, points } = await page.evaluate(async year => {
+        const { DiscoveryLayer } = await import('./js/layers/discovery.js');
+        const { inGeometry } = await import('./js/place-geo.js');
+        const { knowledge } = await (await fetch('data/upptackt.json')).json();
+        const layer = new DiscoveryLayer({ knowledge, home: { regions: [] } });
+        layer.enabled = true;
+        layer._loadImages = () => {};
+        layer.update({ year });
+        const ids = layer.lifted.map(g => knowledge.find(k => k.geometry === g)?.id).sort();
+        // Fasta provpunkter från Natural Earth 1:50m, avrundade stadskoordinater och punkter inom ytor.
+        const lifted = (lon, lat) => layer.lifted.some(g => inGeometry(g, lon, lat));
+        return { ids, points: {
+          Atlantkusten: lifted(-76.61, 39.28), 'Saint Lawrence': lifted(-71.25, 46.84),
+          Huron: lifted(-82, 45), Ohiodalen: lifted(-84.46, 39.16), Mississippi: lifted(-90.03, 35.14),
+          Hudsonbukten: lifted(-85, 60), Utah: lifted(-111.54, 39.5), 'Great Slave Lake': lifted(-114, 61.5),
+        } };
+      }, year);
+      if (JSON.stringify(ids) !== JSON.stringify([...expected].sort())) throw new Error(`Aktiva kartposter: ${ids.join(', ')}`);
+      const wanted = { Atlantkusten: east, 'Saint Lawrence': east, Huron: east, Ohiodalen: east,
+        Mississippi: east, Hudsonbukten: false, Utah: utah, 'Great Slave Lake': false };
+      for (const [name, value] of Object.entries(wanted)) {
+        if (points[name] !== value) throw new Error(`${name} ska vara ${value ? 'lyft' : 'i dimma'} år ${year}`);
+      }
+      return `${ids.length} kartposter, ${Object.keys(points).length} provpunkter`;
+    });
+  }
+
   await check('upptäcktsvyn lyfter dimman över Europa från vyns början (#872)', async () => {
     const r = await page.evaluate(async () => {
       const { DiscoveryLayer } = await import('./js/layers/discovery.js');
@@ -18007,7 +18312,9 @@ async function run(browser, vp) {
       // För lärare är ingången till Quiz och Samtidighetsjakten (#1575) och är dold för eleverna.
       if (await lessonPage.evaluate(() => getComputedStyle(document.getElementById('btn-teacher')).display) !== 'none') throw new Error('#btn-teacher är inte dold i lektionsläget');
       // Eleverna ska inte uppmanas att ge stöd: Stöd i Mer är dold i lektionsläget (2026-11-14, flyttad från Hjälp i #1575)
-      if (await lessonPage.evaluate(() => getComputedStyle(document.getElementById('btn-support')).display) !== 'none') throw new Error('Stöd i Mer syns för elever i lektionsläget');
+      for (const sel of ['.support-chip', '#btn-support', '.about-support']) {
+        if (await lessonPage.locator(sel).evaluate(el => getComputedStyle(el).display) !== 'none') throw new Error(`${sel} syns för elever i lektionsläget`);
+      }
       if (await lessonPage.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error('lektionsläget ger horisontell scroll');
     };
     try {
@@ -21533,7 +21840,7 @@ async function run(browser, vp) {
             doc: document.documentElement.scrollWidth > innerWidth + 1,
           };
         });
-        const vantat = ['## Hjälp och guide', 'btn-help', 'btn-intro', '## För skolan', 'btn-teacher', '## Läs mer', 'btn-sources', 'btn-about', 'btn-quote', '## Anpassa', 'btn-settings', '## Dela och bidra', 'btn-share', 'btn-feedback', 'btn-support', '---', 'btn-restart'];
+        const vantat = ['## Hjälp och guide', 'btn-help', 'btn-intro', '## För skolan', 'btn-teacher', '## Läs mer', 'btn-sources', 'btn-about', 'btn-quote', '## Anpassa', 'btn-settings', '## Dela och bidra', 'btn-share', 'btn-feedback', ...(width <= 760 ? ['btn-support'] : []), '---', 'btn-restart'];
         if (mer.ordning.join(' ') !== vantat.join(' ')) throw new Error(`${label}: Mer har ordningen ${mer.ordning.join(' ')}`);
         if (mer.helpGrupp !== 'Hjälp och guide' || mer.introGrupp !== 'Hjälp och guide') throw new Error(`${label}: Hjälp och Kom igång ligger under "${mer.helpGrupp}" och "${mer.introGrupp}"`);
         if (mer.restartGrupp === mer.introGrupp) throw new Error(`${label}: Börja om ligger i samma grupp som Kom igång`);

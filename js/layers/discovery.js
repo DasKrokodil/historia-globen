@@ -39,6 +39,15 @@ import { ui } from '../i18n.js';
  * havsmonstren över gränserna (två platser i ritordningen). Vägarnas lager (routes) lyfter dimman. Teckenförklaringen
  * får perspektivet och krediten för kartbilderna, med länk till filsidorna. Bilderna laddas när vyn slås på.
  */
+/** Kartkällor för just året, tillsammans med de oförändrade dekorationskällorna. */
+export function discoverySourcesForYear(doc, year) {
+  const active = Number.isFinite(year) ? (doc?.knowledge ?? []).filter(k => k.from <= year && (k.to ?? Infinity) >= year) : [];
+  return { knowledgeCount: active.length, ids: [...new Set([
+    ...(doc?.decorations ?? []).map(d => d.source),
+    ...active.flatMap(k => k.sources ?? []),
+  ].filter(Boolean))] };
+}
+
 export function entry({ data, refresh, registry }) {
   const layer = new DiscoveryLayer(data.discovery, data.land);
   let raf = 0;
@@ -59,21 +68,20 @@ export function entry({ data, refresh, registry }) {
   // Kartbildernas källor kommer ur källregistret, som laddas när vyn slås på (#337)
   // Kartkunskap har egna källor: den får inte se ut som om den kom från en
   // rutt eller ett rike i appens urval (#1072).
-  const sourceIds = [...new Set([
-    ...(data.discovery?.decorations ?? []).map(d => d.source),
-    ...(data.discovery?.knowledge ?? []).flatMap(k => k.sources ?? []),
-  ])];
-  const note = data.discovery && {
-    title: t(data.discovery.title), perspective: t(data.discovery.perspective), credit: t(data.discovery.credit),
-    get sources() { return sourceIds.map(id => data.srcById[id]).filter(Boolean); },
+  let currentYear = -Infinity;
+  const note = () => {
+    if (!data.discovery) return null;
+    const { ids, knowledgeCount } = discoverySourcesForYear(data.discovery, currentYear);
+    return { title: t(data.discovery.title), perspective: t(data.discovery.perspective), credit: t(data.discovery.credit),
+      sources: ids.map(id => data.srcById[id]).filter(Boolean), knowledgeCount };
   };
   return {
     id: 'discovery', name: ui('layer.discovery'), group: 'perspective', layer, noCompare: true, // en enda cachad dimbild (#3484)
     menu: { on: false, note: ui('layer.discoveryNote') },
     enabled: s => s.layers.discovery && !!data.discovery,
     apply: s => { if (s.on.discovery && !sourcesReady()) loadSources().then(() => refresh()).catch(err => console.error(err)); },
-    update: s => { if (layer.enabled) ensureEmpires(s.wholeYear ?? Math.floor(s.year)); layer.update({ year: s.year, fine: s.fine, lines: registry.get('routes') }); },
-    legend: () => ({ discovery: layer.enabled ? { ...note, coverage: layer.coverage } : null }),
+    update: s => { currentYear = s.fine ? Math.floor(s.year / FINE_STEP) * FINE_STEP : Math.floor(s.year); if (layer.enabled) ensureEmpires(s.wholeYear ?? Math.floor(s.year)); layer.update({ year: s.year, fine: s.fine, lines: registry.get('routes') }); },
+    legend: () => ({ discovery: layer.enabled ? { ...note(), coverage: layer.coverage, partial: layer.partialLevels.size > 0 } : null }),
     passes: [
       { z: Z.paper, draw: (ctx, W, H) => layer.drawPaper(ctx, W, H) },
       { z: Z.discovery, draw: (ctx, W, H) => layer.drawOverlay(ctx, W, H) },
@@ -167,6 +175,7 @@ export class DiscoveryLayer {
     this.regions = [];        // hemregioner som alltid är lyfta (home.regions, #872): [{ id, geometry }], laddas första gången lagret slås på
     this._regionsLoading = false;
     this.empires = new Map(); // rikets grupp-id → { polys: [{ rings, box }], periods: [{ start, end, geometry, polys }] } (#377)
+    this.partialLevels = new Map(); // index i lifted → andel dimma som lyfts (#3786)
     this.coverage = null;     // heltal: dimfri del av jordytan, mätt ur samma bild som visas (#575)
     this.onCoverage = () => {};
   }
@@ -276,7 +285,12 @@ export class DiscoveryLayer {
       // Källbelagd kartkunskap är ett eget lager. Till skillnad från riken
       // beskriver den vad en samtida karta faktiskt återgav, inte vem som
       // styrde området eller vilka av våra rutter som råkar finnas i datan.
-      for (const k of this.doc.knowledge ?? []) if (k.from <= now && (k.to ?? Infinity) >= now) this.lifted.push(k.geometry);
+      this.partialLevels.clear();
+      for (const k of this.doc.knowledge ?? []) {
+        if (k.from > now || (k.to ?? Infinity) < now) continue;
+        if (k.level < 1) this.partialLevels.set(this.lifted.length, k.level);
+        this.lifted.push(k.geometry);
+      }
       for (const e of this.empires.values()) {
         if (!e.periods.some(q => q.start <= now)) continue;
         if (!e.home && now < e.neighbor && !this._contact(e, now, this.reached)) continue;
@@ -406,8 +420,18 @@ export class DiscoveryLayer {
     }
     const reached = this.reached ?? [], lifted = this.lifted ?? [];
     const X = lon => (lon + 180) * deg, Y = lat => (90 - lat) / 180 * h;
-    const areas = ctx => { for (const g of lifted) { tracePath(ctx, g, X, Y); ctx.fill('evenodd'); } };
-    const edges = ctx => { for (const g of lifted) { tracePath(ctx, g, X, Y); strokeEdge(ctx, g, X, Y); } };
+    const drawLifted = (ctx, edge) => {
+      const alpha = ctx.globalAlpha;
+      for (const [i, g] of lifted.entries()) {
+        ctx.globalAlpha = alpha * (this.partialLevels.get(i) ?? 1);
+        tracePath(ctx, g, X, Y);
+        if (edge) strokeEdge(ctx, g, X, Y);
+        else ctx.fill('evenodd');
+      }
+      ctx.globalAlpha = alpha;
+    };
+    const areas = ctx => drawLifted(ctx, false);
+    const edges = ctx => drawLifted(ctx, true);
     const each = () => { for (const pts of reached) traceWrapped(c, pts.length > 1 ? pts : [pts[0], pts[0]], w, h, ctx => ctx.stroke()); };
     c.lineJoin = 'round'; c.lineCap = 'round';
     const width = (fog.corridorDeg ?? 7) * deg, soft = fog.soften ?? 0.6;

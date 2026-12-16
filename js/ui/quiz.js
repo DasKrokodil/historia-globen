@@ -6,7 +6,8 @@
 // och får sedan vad källorna säger, varifrån missuppfattningen kommer och källorna; räknas inte i poängen, eftersom rätt
 // svar alltid är myt) och tid ur data/quiz.json ("Vad kom först?" och "Vad låg närmast?"; svaret och avståndet räknas
 // fram ur händelsernas årtal). Saknas frågor av en sort blir det en samtidighetsfråga.
-import { t, formatEventTime, isVisibleReview, loadSources, needDetails, loadMisconceptions, loadQuizPosts, region } from '../model.js';
+import { t, formatEventTime, isVisibleReview, loadSources, needDetails, loadMisconceptions, loadQuizPosts, loadAllEventDetails, region } from '../model.js';
+import { dailyQuestion } from '../daily-question.js';
 import { ui, LANG } from '../i18n.js';
 import { nextQuestion, nextMythQuestion, nextTime, nextOrder, isOrderRight, turnKind, roundGap, funfactFor } from '../quiz-rules.js';
 
@@ -37,9 +38,9 @@ export class Quiz {
     this.eventLabel = this.event.querySelector('.intro-event-label');
     this.eventLabelText = this.eventLabel?.textContent ?? '';
     this.right = 0; this.total = 0;
-    this.q = null; this.opener = null;
+    this.q = null; this.opener = null; this.daily = false; this.request = 0;
     this.closeBtn.addEventListener('click', () => this.close());
-    this.next.addEventListener('click', () => this.ask());
+    this.next.addEventListener('click', () => this.daily ? this.openDaily(this.opener) : this.ask());
     document.addEventListener('keydown', e => { if (!this.root.hidden) this.onKeydown(e); });
     // Ett klick på den mörka bakgrunden utanför rutan stänger quizet
     this.root.addEventListener('pointerdown', e => { if (e.target === this.root) this.close(); });
@@ -52,6 +53,9 @@ export class Quiz {
   }
 
   open(opener = null) {
+    this.daily = false; this.request += 1;
+    delete this.root.dataset.daily;
+    this.next.textContent = ui('quiz.next');
     this.opener = opener;
     this.root.hidden = false;
     loadMisconceptions(); // laddas medan den första frågan läses; utan dem blir alla frågor om samtidighet
@@ -59,9 +63,34 @@ export class Quiz {
     this.ask();
   }
 
+  /** En fråga, utan poäng eller nästa-runda. Källorna laddas innan frågan visas. */
+  async openDaily(opener = null, date = new Date()) {
+    const request = ++this.request;
+    this.daily = true; this.opener = opener; this.q = null;
+    this.root.dataset.daily = 'true'; this.root.hidden = false;
+    this.title.textContent = ui('daily.title');
+    if (this.eventLabel) this.eventLabel.textContent = this.eventLabelText;
+    if (this.origin) this.origin.hidden = true;
+    this.score.hidden = true; this.event.hidden = true;
+    this.result.hidden = true; this.next.hidden = true;
+    this.options.replaceChildren(); this.question.textContent = ui('daily.loading');
+    this.closeBtn.focus({ preventScroll: true });
+    try {
+      await Promise.all([loadAllEventDetails(), loadSources()]);
+      if (request !== this.request || this.root.hidden || !this.daily) return;
+      const { funfacts, byId, events } = this.data;
+      this.showQuestion(dailyQuestion(funfacts, byId, events, isVisibleReview, date, regionOf), false);
+    } catch {
+      if (request !== this.request || this.root.hidden || !this.daily) return;
+      this.question.textContent = ui('daily.error');
+      this.next.textContent = ui('daily.retry'); this.next.hidden = false;
+      this.next.focus({ preventScroll: true });
+    }
+  }
+
   close(refocus = true) {
     if (this.root.hidden) return;
-    this.root.hidden = true;
+    this.root.hidden = true; this.request += 1;
     if (refocus) {
       const fallback = this.fallbackFocus?.();
       const target = this.opener?.isConnected && this.opener.offsetParent !== null ? this.opener : fallback;
@@ -85,6 +114,11 @@ export class Quiz {
     if (this.eventLabel) this.eventLabel.textContent = this.eventLabelText;
     if (this.origin) this.origin.hidden = true;
     const q = nextQuestion(funfacts, byId, events, isVisibleReview, this.asked, Math.random, regionOf);
+    this.showQuestion(q);
+  }
+
+  showQuestion(q, remember = true) {
+    const { byId } = this.data;
     this.q = q;
     this.result.hidden = true;
     this.next.hidden = true;
@@ -96,8 +130,10 @@ export class Quiz {
       requestAnimationFrame(() => this.closeBtn.focus({ preventScroll: true }));
       return;
     }
-    if (this.asked.has(q.funfact.id)) this.asked.clear(); // alla har kommit en gång: börja om
-    this.asked.add(q.funfact.id);
+    if (remember) {
+      if (this.asked.has(q.funfact.id)) this.asked.clear(); // alla har kommit en gång: börja om
+      this.asked.add(q.funfact.id);
+    }
     // Källorna står i händelsernas långa fält; de laddas medan man läser frågan
     needDetails(q.funfact.events.map(id => byId[id]))?.catch(() => {});
     this.event.hidden = false;
@@ -352,8 +388,10 @@ export class Quiz {
     const q = this.q;
     if (!q || q.myth || q.time || q.order || !this.result.hidden) return;
     const right = id === q.answer.id;
-    this.total += 1;
-    if (right) this.right += 1;
+    if (!this.daily) {
+      this.total += 1;
+      if (right) this.right += 1;
+    }
     for (const b of this.options.querySelectorAll('button')) {
       b.disabled = true;
       b.classList.toggle('is-answer', b.dataset.event === q.answer.id);
@@ -367,8 +405,8 @@ export class Quiz {
     this.showSources(q);
     this.showScore();
     this.result.hidden = false;
-    this.next.hidden = false;
-    this.next.focus({ preventScroll: true });
+    this.next.hidden = this.daily;
+    (this.daily ? this.closeBtn : this.next).focus({ preventScroll: true });
   }
 
   /** Källorna är fun factens händelsers källor (data/funfacts.json, notes), som länkar ur källregistret. */
@@ -382,6 +420,7 @@ export class Quiz {
   }
 
   showScore() {
+    this.score.hidden = this.daily;
     this.score.textContent = this.total ? ui('quiz.score', { right: this.right, total: this.total }) : '';
   }
 

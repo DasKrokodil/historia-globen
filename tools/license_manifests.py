@@ -24,6 +24,16 @@ def required_text(record, key, context):
     return value
 
 
+def image_text(image, key, context):
+    # Manifestets svenska uppgifter och struktur ändras inte vid översättning (#2054).
+    value = image.get(key)
+    if isinstance(value, dict):
+        for lang in ('sv', 'en', 'de', 'es', 'fr'):
+            required_text(value, lang, f'{context}.{key}')
+        return value['sv']
+    return required_text(image, key, context)
+
+
 def build_manifests(root):
     source_data = read_json(root, 'data/sources.json')
     event_data = read_json(root, 'data/events.json')
@@ -64,8 +74,8 @@ def build_manifests(root):
             'eventTitle': event['title']['sv'],
             'file': required_text(image, 'file', f'data/events.json ({event_id}, image)'),
             'kind': required_text(image, 'kind', f'data/events.json ({event_id}, image)'),
-            'credit': required_text(image, 'credit', f'data/events.json ({event_id}, image)'),
-            'license': required_text(image, 'license', f'data/events.json ({event_id}, image)'),
+            'credit': image_text(image, 'credit', f'data/events.json ({event_id}, image)'),
+            'license': image_text(image, 'license', f'data/events.json ({event_id}, image)'),
             'source': sources_by_id[source_id] if source_id is not None else None,
         })
 
@@ -87,8 +97,8 @@ def build_manifests(root):
                 'stepId': required_text(step, 'id', f'data/turer/{tour_id}.json'),
                 'file': required_text(image, 'file', where),
                 'kind': required_text(image, 'kind', where),
-                'credit': required_text(image, 'credit', where),
-                'license': required_text(image, 'license', where),
+                'credit': image_text(image, 'credit', where),
+                'license': image_text(image, 'license', where),
                 'source': sources_by_id[source_id],
             })
 

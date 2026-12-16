@@ -131,7 +131,7 @@ export class ReligionLegend {
   /**
    * items från ReligionsLayer.legendItems(). focus (valfritt, fokusläget): war = ett följt krigs områden syns,
    * fadable = namnen på lager som dämpas (eller skulle dämpas) och keep = om de visas som vanligt (#235).
-   * discovery (upptäcktsvyn, #101) = { perspective, credit, sources: [{ title, url }], coverage } eller null.
+   * discovery (upptäcktsvyn, #101) = { perspective, credit, sources: [{ title, url }], coverage, partial } eller null.
    * spread (människans spridning, #1094) = { items: [{ kind, certainty, color, title, summary, note, sources }], coast } eller null;
    *   coast = raden om kusten (#1565): modellens kust och is, eller dagens kust utanför modellens spann; tom utan områden;
    * listan är också kartans textalternativ (#1106).
@@ -200,9 +200,11 @@ export class ReligionLegend {
     // så att den inte täcker kartan i mobil. Den korta rubriken ligger kvar i knappen.
     const coverageHtml = !discovery || discovery.coverage == null ? '' : `<p class="rl-coverage" role="status">${esc(ui('discovery.coverage', { percent: discovery.coverage }))}</p>
       <p class="rl-note rl-coverage-note">${esc(ui('discovery.coverageNote'))}</p>`;
+    const levelHtml = discovery?.partial ? `<p class="rl-note">${esc(ui('discovery.levelNote'))}</p>` : '';
     const discHtml = !discovery ? '' : `<details class="rl-sect" data-sect="read"${this.sect.read ? ' open' : ''}><summary>${esc(ui('discovery.readTitle'))}</summary><p class="rl-disc" role="note">${esc(discovery.perspective)}</p></details>`;
     // Kartbildernas kredit och filsidor (#1571): krediten står kvar att läsa i ett hopfällt avsnitt med antalet filsidor på raden;
     // filsidorna är 36 px stora rutor i en rullbar lista (under 24 px är träffytan för liten)
+    const noKnowledge = discovery?.knowledgeCount === 0 ? `<p class="rl-note rl-no-knowledge">${esc(ui('discovery.noKnowledge'))}</p>` : '';
     const nSrc = discovery?.sources?.length ?? 0;
     const imagesTitle = n => String(ui('discovery.imagesTitle')[n === 1 ? 0 : 1]).replace('{n}', n);
     const creditHtml = !discovery ? '' : !nSrc ? `<p class="rl-note rl-credit">${esc(discovery.credit)}</p>`
@@ -227,7 +229,7 @@ export class ReligionLegend {
       items.length > shown.length ? `<span class="rl-more">+${items.length - shown.length}</span>` : ''}${
       war ? `<span class="rl-dot rl-hatch" style="--war:${esc(CAT.krig.color)}" title="${esc(ui('legend.warTheatre'))}"></span>` : ''}</span>`;
     const html = `<button type="button" class="rl-toggle" aria-expanded="${open}" aria-controls="rl-body"><span class="rl-title">${esc(title)}</span><span class="rl-chev" aria-hidden="true"></span>${dotsHtml}</button>${hintHtml}
-      <div id="rl-body" class="rl-body" ${open ? '' : 'hidden'}>${coverageHtml}${discHtml}${aboutHtml}${religionsHtml}${symbolsHtml}${areasHtml}${warHtml}${spreadHtml}${imagesHtml}${creditHtml}${themeHtml}${fadeHtml}</div>`;
+      <div id="rl-body" class="rl-body" ${open ? '' : 'hidden'}>${coverageHtml}${levelHtml}${discHtml}${noKnowledge}${aboutHtml}${religionsHtml}${symbolsHtml}${areasHtml}${warHtml}${spreadHtml}${imagesHtml}${creditHtml}${themeHtml}${fadeHtml}</div>`;
     // Samma innehåll ritas inte om, så att musen och tangentbordets fokus ligger kvar på raden (#271)
     if (html !== this._html) {
       const focused = this.legend.contains(document.activeElement) && document.activeElement.dataset.religion;

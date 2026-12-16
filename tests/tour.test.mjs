@@ -316,6 +316,12 @@ test('Det här har du hört: stycken med rubriker på alla fem språk, orden of�
 test('bilden i ett steg kontrolleras (#1794)', () => {
   const ok = { file: 'images/turer/muren.webp', kind: 'photo', caption: { sv: 'Kinesiska muren.' }, credit: 'Wikimedia Commons', license: 'CC0', source: 's1' };
   assert.deepEqual(tourProblems(tour({ steps: [step({ image: ok })] }), known), []);
+  const labels = { sv: 'Bild', en: 'Image', de: 'Bild', es: 'Imagen', fr: 'Image' };
+  const problems = image => tourProblems(tour({ steps: [step({ image })] }), known);
+  for (const key of ['credit', 'license']) {
+    assert.deepEqual(problems({ ...ok, [key]: labels }), []);
+    assert.ok(problems({ ...ok, [key]: { ...labels, fr: ' ' } }).some(s => s.includes('image.' + key)));
+  }
   const bad = tourProblems(tour({ steps: [
     step({ image: { ...ok, file: 'images/events/x.webp' } }),
     step({ id: 'b', image: { ...ok, kind: 'foto' } }),

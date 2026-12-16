@@ -118,3 +118,26 @@ test('årsdagar använder säkra startdatum och sorterar efter år (#489)', asyn
   assert.equal(selectEventsForMonthDay('02-29', list, 2026).length, 0);
   assert.equal(list[0].id, 'sen', 'indata ska inte sorteras om');
 });
+
+test('närmaste årsdag hittar rätt datum över årsskiftet och väljer framåt vid lika avstånd (#3454)', async () => {
+  const { nearestEventsForMonthDay: nearest } = await import('../js/date-events.js');
+  const exact = (id, md, extra = {}) => ev(id, 2001, 2001, { edtf: `2001-${md}`, precision: 11, ...extra });
+  const list = [exact('december', '12-31'), exact('januari', '01-02')];
+  assert.equal(nearest('01-01', list, 2026).monthDay, '01-02');
+  assert.equal(nearest('12-30', list, 2026).monthDay, '12-31');
+  assert.equal(nearest('12-31', list, 2026).events[0].id, 'december');
+  assert.equal(list[0].id, 'december');
+});
+
+test('närmaste årsdag respekterar skottdagar, säkra datum och bakgrundsregeln (#3454)', async () => {
+  const { nearestEventsForMonthDay: nearest } = await import('../js/date-events.js');
+  const leap = ev('skottdag', 2000, 2000, { edtf: '2000-02-29', precision: 11 });
+  const march = ev('mars', 2001, 2001, { edtf: '2001-03-01', precision: 11 });
+  assert.equal(nearest('02-28', [march, leap], 2024).monthDay, '02-29');
+  assert.equal(nearest('02-28', [march, leap], 2025).monthDay, '03-01');
+  const invalid = [ev('ungefar', 2001, 2001, { edtf: '2001-02-27~', precision: 11 }), ev('bakgrund', 1800, 2026, { edtf: '1800-02-28/..', precision: 11 })];
+  assert.equal(nearest('02-28', invalid, 2026), null);
+  assert.equal(nearest('02-31', [march], 2026), null);
+  assert.equal(nearest('02-28', [], 2026), null);
+  assert.equal(nearest('02-28', [march], 0), null);
+});

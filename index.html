@@ -224,6 +224,7 @@
            längst ner i menyn (js/ui/viewmenu.js, ExtraMenu). -->
       <div class="extra-wrap">
         <button id="btn-more" class="chip-btn extra-toggle" type="button" aria-expanded="false" aria-controls="extra-menu" title="Källor, hjälp och dela" data-i18n-title="top.moreTitle"><span class="extra-dots" aria-hidden="true"></span><span data-i18n="top.more">Mer</span></button>
+        <a class="chip-btn support-chip" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer"><svg class="support-cup" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 5h9v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5Zm9 1h1.5a2 2 0 0 1 0 4H11M1 15h13M4 1v2m3-2v2m3-2v2"/></svg><span data-i18n="more.supportCoffee">Bjud på en kaffe</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
         <div id="extra-menu" class="extra-menu" role="group" aria-label="Mer" data-i18n-aria-label="top.more">
           <!-- Mer i grupper (#1575, omgjord i #3500): Hjälp och guide överst, sedan För skolan, Läs mer, Anpassa och Dela och bidra. Börja om står sist, avskild med en linje, så att
                "Kom igång" (introduktionen, överst) och återställningen inte läses som samma sak. Stöd och Lämna förslag är egna, lågmälda rader. -->
@@ -249,7 +250,7 @@
           <button id="btn-share" class="chip-btn" type="button" title="Kopiera en länk till den här vyn" data-i18n-title="share.title" data-i18n="share.button">Dela</button>
           <button id="btn-feedback" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button>
           <!-- Stöd (#1575): flyttat hit från Hjälp; en länk ut ur sidan, öppnas i en ny flik och döljs för elever i lektionsläget -->
-          <a id="btn-support" class="chip-btn" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="Stöd Historia-globen på Ko-fi (öppnas i en ny flik)" data-i18n-aria-label="help.kofiLabel"><span data-i18n="more.support">Stöd</span><span aria-hidden="true"> ↗</span></a>
+          <a id="btn-support" class="chip-btn" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer"><svg class="support-cup" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 5h9v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5Zm9 1h1.5a2 2 0 0 1 0 4H11M1 15h13M4 1v2m3-2v2m3-2v2"/></svg><span data-i18n="more.supportCoffee">Bjud på en kaffe</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
           <!-- Återställ vyn (#3501, ersätter Börja om från #3415): den enda återställningen, samma funktion som knappen i raden Just nu; läget blir som vid ett första besök, språk, Glob/Platt karta och Inställningar står kvar (js/controllers/restart.js). Egen grupp sist, avskild med en linje (#3500). -->
           <span class="extra-sep" role="separator" aria-hidden="true"></span>
           <button id="btn-restart" class="chip-btn" type="button" title="Tillbaka till startåret, startbilden, startförvalet i Lager och alla kategorier, som vid första besöket. Språk, Glob eller Platt karta och Inställningar står kvar." data-i18n-title="restart.title" data-i18n="restart.button">Återställ vyn</button>
@@ -388,6 +389,12 @@
         <button id="teacher-quiz" class="teacher-item" type="button" aria-controls="quiz">
           <span class="teacher-item-title" data-i18n="top.quiz">Quiz</span>
           <span class="teacher-item-text" data-i18n="teacher.quizText">Frågor om vad som hände samtidigt, ur sidans fun facts. Varje svar visar källorna.</span>
+        </button>
+      </li>
+      <li id="teacher-daily-row">
+        <button id="teacher-daily" class="teacher-item" type="button" aria-controls="quiz">
+          <span class="teacher-item-title" data-i18n="daily.title">Dagens fråga</span>
+          <span class="teacher-item-text" data-i18n="daily.about">En fråga om vad som hände samtidigt, samma för alla samma dag. Svaret visar källorna. Ingen poäng.</span>
         </button>
       </li>
       <li id="teacher-hunt-row">
