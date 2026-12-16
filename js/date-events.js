@@ -30,6 +30,38 @@ export function selectEventsForMonthDay(monthDay, events, year) {
   }).sort((a, b) => a.start - b.start);
 }
 
+/** Närmaste årsdag i kalenderåret; vid lika avstånd väljs den kommande dagen. */
+export function nearestEventsForMonthDay(monthDay, events, year) {
+  const stamp = key => {
+    const m = /^(\d{2})-(\d{2})$/.exec(key);
+    if (!m || !Number.isInteger(year) || year < 1 || year > 9999) return null;
+    const date = new Date(0);
+    date.setUTCHours(0, 0, 0, 0);
+    date.setUTCFullYear(year, Number(m[1]) - 1, Number(m[2]));
+    return date.getUTCMonth() === Number(m[1]) - 1 && date.getUTCDate() === Number(m[2]) ? date.getTime() : null;
+  };
+  const target = stamp(monthDay);
+  if (target === null) return null;
+  const days = (stamp('12-31') - stamp('01-01')) / 86400000 + 1;
+  let best = null;
+  const seen = new Set();
+  for (const event of events) {
+    const key = /^(?:\d{4})-(\d{2}-\d{2})/.exec(event.edtf ?? '')?.[1];
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    const time = stamp(key);
+    if (time === null) continue;
+    const found = selectEventsForMonthDay(key, events, year);
+    if (!found.length) continue;
+    const forward = ((time - target) / 86400000 + days) % days;
+    const distance = Math.min(forward, days - forward);
+    if (!best || distance < best.distance || (distance === best.distance && forward < best.forward)) {
+      best = { monthDay: key, events: found, distance, forward };
+    }
+  }
+  return best ? { monthDay: best.monthDay, events: best.events } : null;
+}
+
 // Urval för ett intervall (#569 del 1, #754). En händelse ingår om dess spann överlappar [from, to].
 // Varje träff är en kopia med `partial`: true när händelsen börjar före eller slutar efter intervallet
 // (listan ska då märka den "pågår före/efter intervallet"). Öppna spann som började mer än 100 år före

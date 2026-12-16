@@ -48,7 +48,7 @@ import { list, urval, bredder, ALLTID } from './urval.mjs';
 import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
 import { provaTraffytor } from './traffytor.mjs';
-import { selectEventsForMonthDay } from '../js/date-events.js';
+import { selectEventsForMonthDay, nearestEventsForMonthDay } from '../js/date-events.js';
 import { isVisibleReview } from '../js/model.js';
 
 const require = createRequire(import.meta.url);
@@ -2423,6 +2423,56 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
     return 'sv/en/de/es/fr, datum, ordning, ren text, tangentbord, stängning, tomt och nätfel/återförsök';
   });
+  await check('Idag i historien: annat datum, närmaste årsdag och val i Platt vy (#3454)', async () => {
+    const events = JSON.parse(fs.readFileSync(new URL('../data/events.json', import.meta.url))).events.filter(e => isVisibleReview(e.review) && e.scope !== 'global');
+    const keys = [...new Set(events.map(e => /^(\d{4})-(\d{2}-\d{2})/.exec(e.edtf ?? '')?.[2]).filter(Boolean))];
+    const emptyDay = '02-02'; // Styrt tomt datum: provet överlever att alla kalenderdagar blir täckta i datan.
+    const exactDay = keys.find(k => k !== emptyDay && selectEventsForMonthDay(k, events, 2026).length > 1);
+    for (const e of events) if (e.edtf?.slice(5, 10) === emptyDay) e.precision = 9;
+    if (!exactDay || !emptyDay) throw new Error('testunderlaget saknar årsdagar eller tom dag');
+    const nearest = nearestEventsForMonthDay(emptyDay, events, 2026);
+    if (!nearest) throw new Error('testunderlaget saknar närmaste årsdag');
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route('**/data/genererat/handelser.json', async route => {
+        const response = await route.fetch(), doc = await response.json();
+        for (const e of doc.events) if (e.edtf?.slice(5, 10) === emptyDay) e.precision = 9;
+        await route.fulfill({ response, json: doc });
+      });
+      await tp.clock.setFixedTime(new Date(`2026-${emptyDay}T12:00:00Z`));
+      await tp.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const openHelp = async () => {
+        if (!await tp.locator('#btn-help').isVisible()) await tp.locator(await tp.locator('#more-toggle').isVisible() ? '#more-toggle' : '#btn-more').click();
+        await tp.locator('#btn-help').click();
+      };
+      await openHelp();
+      const section = tp.locator('[data-today-history]');
+      await section.waitFor({ state: 'visible' });
+      if (!(await section.locator('summary').innerText()).startsWith('Närmast:')) throw new Error('tom dag visar inte närmaste datum');
+      await section.locator('summary').click();
+      const ids = () => section.locator('ol button').evaluateAll(bs => bs.map(b => b.dataset.id));
+      if (JSON.stringify(await ids()) !== JSON.stringify(nearest.events.map(e => e.id))) throw new Error('fel närmaste årsdag');
+      const input = section.locator('input[type="date"]');
+      await input.fill(`2026-${exactDay}`); await input.dispatchEvent('change');
+      const expected = selectEventsForMonthDay(exactDay, events, 2026);
+      if (JSON.stringify(await ids()) !== JSON.stringify(expected.map(e => e.id))) throw new Error('datumvalet uppdaterar inte händelserna');
+      await input.focus(); if (!await input.evaluate(e => e === document.activeElement)) throw new Error('datumvalet saknar tangentbordsfokus');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('datumvalet ger horisontell scroll');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-datumval-historien.png`) });
+      await tp.keyboard.press('Escape');
+      // Samma datumval i Platt vy, där det första resultatet ska öppna rätt kort.
+      if (!await tp.locator('#btn-flat').isVisible() && await tp.locator('#more-toggle').isVisible()) await tp.locator('#more-toggle').click();
+      await tp.locator('#btn-flat').click();
+      await openHelp();
+      await section.locator('ol button').first().click();
+      await tp.locator('#detail').waitFor({ state: 'visible' });
+      if (!(await tp.locator('#detail').innerText()).includes(expected[0].title.sv)) throw new Error('datumvalet öppnade fel faktaruta i Platt vy');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'tom dag visar närmaste säkra årsdag; valt datum uppdaterar listan, tangentbord och Platt vy fungerar';
+    } finally { await tctx.close(); }
+  });
+
   await check('Idag i historien: säkra årsdagar och hopp till faktarutan (#489)', async () => {
     const events = JSON.parse(fs.readFileSync(new URL('../data/events.json', import.meta.url))).events.filter(e => e.review !== 'draft');
     const days = [...new Set(events.map(e => /^(\d{4})-(\d{2}-\d{2})/.exec(e.edtf ?? '')?.[2]).filter(Boolean))];

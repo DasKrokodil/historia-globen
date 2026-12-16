@@ -1450,5 +1450,7 @@
   "quote.strip.more": "Mostrar todo",
   "quote.strip.close": "Ocultar la cita del día (sigue en Más)",
   "quote.restoreStrip": "Volver a mostrar la cita bajo el año",
-  "quote.strip.originalLang": "Mostrar el original ({lang})"
+  "quote.strip.originalLang": "Mostrar el original ({lang})",
+  "history.chooseDate": "Elija una fecha",
+  "history.nearest": "Fecha más cercana: {date}"
 }
