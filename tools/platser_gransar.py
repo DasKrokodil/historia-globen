@@ -22,7 +22,7 @@ Grannländerna (#1449): för varje plats skrivs också boundary.neighbours, poly
 (1:50m, via world-atlas) som kommer inom boundary.neighbourKm (30 km) från platsens gräns, klippta till rutor runt gränsen (clip_neighbours).
 placeEvents() i js/place-geo.js räknar en punkt inne i en av dem som utanför platsen, också inom kustmarginalen på 20 km: en punkt
 på land hör bara till landet den ligger i, och marginalen hjälper bara punkter som hamnat i havet av kustens skull. Platsens eget land
-är inte med (för Skåne är det Sverige). Ingen ny datakälla: samma world-atlas som platsernas länder, public domain."""
+är inte med (för Skåne är det Sverige). För admin1 klipps också grannregionerna i samma land ur Natural Earth 1:10m (#3751)."""
 import contextlib, io, json, math, re, sys, urllib.request
 from pathlib import Path
 
@@ -460,7 +460,20 @@ def own_country(countries, place):
     return best
 
 
-def clip_neighbours(countries, place, pad_km=None):
+def nearby_regions(collection, code):
+    """Samma lands övriga admin 1-ytor, även när de ännu saknar kort (#3751).
+    Klipps i clip_neighbours så att kustmarginalen inte tar punkter på andra sidan en landgräns.
+    """
+    for feature in collection['features']:
+        props = feature['properties']
+        if props['adm0_a3'] != code.split('-')[0] or props['adm1_code'] == code:
+            continue
+        geometry = feature['geometry']
+        polygons = geometry['coordinates'] if geometry['type'] == 'MultiPolygon' else [geometry['coordinates']]
+        yield {'properties': {'name': props['name']}}, [poly[0] for poly in polygons]
+
+
+def clip_neighbours(countries, place, pad_km=None, admin1=None):
     """Grannländerna (#1449): varje annat land i Natural Earth admin 0 (1:50m, world-atlas) som kommer inom pad_km från platsens
     gräns, med bara de delar av landets polygon som ligger inom pad_km (rutorna i border_windows; hål lämnas bort, eftersom ett
     hål i ett land är ett annat land, som är med här om det ligger nära). Platsens eget land är inte med: för ett län (Skåne) är det
@@ -472,7 +485,10 @@ def clip_neighbours(countries, place, pad_km=None):
     wins = border_windows(place['boundary']['geometry'], pad_km)
     wins += [(w[0] - 360, w[1], w[2] - 360, w[3]) for w in wins if w[2] > 180] + [(w[0] + 360, w[1], w[2] + 360, w[3]) for w in wins if w[0] < -180]
     out = []
-    for g, rings in countries:
+    neighbours = list(countries)
+    if admin1 is not None and 'admin1' in place['boundary']:
+        neighbours.extend(nearby_regions(admin1, place['boundary']['admin1']))
+    for g, rings in neighbours:
         if g is own:
             continue
         pieces = []
@@ -555,7 +571,7 @@ def main():
         n = sum(len(p[0]) for p in b['geometry']['coordinates'])
         print(f"{place['id']}: {len(b['geometry']['coordinates'])} polygoner, {n} punkter")
         b['neighbourKm'] = NEIGHBOUR_KM
-        b['neighbours'] = clip_neighbours(grannar, place)
+        b['neighbours'] = clip_neighbours(grannar, place, admin1=admin1)
         for nb in b['neighbours']:
             print(f"  granne {nb['name']}: {len(nb['geometry']['coordinates'])} delar, {sum(len(p[0]) for p in nb['geometry']['coordinates'])} punkter")
     FILE.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

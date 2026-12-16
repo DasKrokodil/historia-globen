@@ -7440,6 +7440,29 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('regionkorten visar rätt typ, land och händelser (#3751)', async () => {
+    const cards = [
+      ['kalifornien', 'Delstat i USA', 'guldrushen-i-kalifornien'],
+      ['new-south-wales', 'Delstat i Australien', 'sydneyoperan-invigs'],
+      ['kyoto', 'Prefektur i Japan', 'kyotoprotokollet'],
+      ['vastra-kapprovinsen', 'Provins i Sydafrika', 'blombosgrottan'],
+      ['cusco', 'Departement i Peru', 'machu-picchu'],
+    ];
+    try {
+      for (const [id, label, event] of cards) {
+        await page.evaluate(id => { location.hash = `#y=2000&f=place:${id}`; }, id);
+        await page.waitForFunction(label => document.querySelector('#detail .place-type')?.textContent.trim() === label,
+          label, { timeout: T.step });
+        await page.waitForSelector(`#detail [data-theme-event="${event}"]`, { state: 'attached', timeout: T.step });
+        if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id} ger sidscroll`);
+      }
+      return 'Fem regionkort med typ, land och en kontrollpunkt vardera';
+    } finally {
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
+    }
+  });
+
   // #1159: Skåne är ett landskap vars kontur är länet (Natural Earth admin 1). Kortet säger det på en egen rad, och kustmarginalen
   // (COAST_MARGIN_KM, 20 km) drar in Öresundsförbindelsen (6,5 km från linjen) men inte händelserna i Köpenhamn (22,9–23,6 km).
   await check('platsen Skåne visar landskapet med landskapets kontur och rätt händelser vid kusten (#1159, #2478)', async () => {

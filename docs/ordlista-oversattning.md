@@ -1057,7 +1057,12 @@ Förslag till typer som ännu inte finns i datan. Kolumnen "Kontrollerad" anger 
 | landskap (Sverige) | province (på kortet: Province) | Landschaft (historische Provinz) | provincia histórica | province historique | de: 2026-11-14, de.wikipedia "Landskap (Schweden)": "Landskap ist die schwedische Bezeichnung für eine historische Provinz"; aldrig *Provinz* ensamt, eftersom de.wikipedia "Provinz (Schweden)" leder till *Län*. en: 2026-11-14, en.wikipedia "Provinces of Sweden" ("The 25 provinces of Sweden are historical, geographical and cultural regions"); es: 2026-11-14, es.wikipedia "Escania" ("la provincia histórica o comarca (landskap) más meridional de Suecia"); fr: 2026-11-14, fr.wikipedia "Scanie" ("une province historique en Suède"). Byggd i `place.type.landskap` (#1159) |
 | Bundesland (Tyskland, Österrike) | – | Land / Bundesland | – | – | de: 2026-11-14, de.wikipedia "Land (Deutschland)": *Land* är den officiella termen, "im allgemeinen Sprachgebrauch oft auch Bundesland genannt"; Österrike är inte kontrollerat. På kortet *Bundesland*, inte *Land*, eftersom *Land* redan är typen för ett land (`place.type.country`) |
 | kanton (Schweiz) | – | Kanton | – | – | de: 2026-11-14, de.wikipedia "Schweiz": "26 teilsouveränen Kantonen" |
-| delstat (USA) | state | Bundesstaat (på kortet: US-Bundesstaat, förslag från `sprak-de`) | estado | État | de: 2026-11-14, de.wikipedia "Vereinigte Staaten" ("50 Bundesstaaten"); es: es.wikipedia "Estados Unidos" ("cincuenta estados"); fr: fr.wikipedia "États-Unis" ("cinquante États"); en: – |
+| delstat (USA och Australien) | state | Bundesstaat | estado | État | Kalifornien och New South Wales |
+| prefektur | prefecture | Präfektur | prefectura | préfecture | Kyoto prefektur |
+| provins | province | Provinz | provincia | province | Västra Kapprovinsen |
+| departement (Peru) | department | Region | departamento | département | Cusco |
+
+De fyra sista raderna gäller #3751. Kontrollerade 2026-12-16 mot respektive språkversion av Wikipedia via språklänkarna för Q99, Q3224, Q120730, Q127167 och Q205057 i regionkort-1. Tyska använder *Region Cusco*. Singular står på kortet och plural i listan under landet.
 
 ### 17.2 Landsnamn med artikel och preposition (byggd, #1479)
 
