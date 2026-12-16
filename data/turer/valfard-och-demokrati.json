@@ -58,7 +58,7 @@
     },
     "exitTicket": {
       "sv": "Välj en av turens sju händelser. Skriv först: vad blev nytt, och för vilka gällde det? Skriv sedan om tiden räcker: vad säger källorna säkert, och vad står bara hos en källa eller är osäkert (se noten i Folkpensionen eller Parlamentarismen)?",
-      "en": "Choose one of the tour’s seven events. First write: what was new, and for whom did it apply? Then, if time allows: what do the sources say for certain, and what is given by only one source or is uncertain (see the note in State pension or Parliamentary government)?",
+      "en": "Choose one of the tour’s seven events. First write: what was new, and who did it apply to? Then, if time allows: what do the sources say for certain, and what is given by only one source or is uncertain (see the note in State pension or Parliamentary government)?",
       "de": "Wählen Sie eines der sieben Ereignisse der Tour. Schreiben Sie zuerst: Was war neu, und für wen galt es? Schreiben Sie dann, wenn die Zeit reicht: Was sagen die Quellen sicher, und was steht nur in einer Quelle oder ist unsicher (siehe Notiz bei Volksrente oder Parlamentarismus)?",
       "es": "Elija uno de los siete hechos del recorrido. Escriba primero: ¿qué fue lo nuevo y para quién valía? Después, si da tiempo: ¿qué dicen las fuentes con certeza y qué consta solo en una fuente o es incierto (véase la nota de la pensión popular o del parlamentarismo)?",
       "fr": "Choisissez l’un des sept événements de la visite. Écrivez d’abord : qu’y avait-il de nouveau, et pour qui cela valait-il ? Puis, si le temps le permet : que disent les sources avec certitude, et que ne dit qu’une seule source ou qu’est-ce qui est incertain (voir la note de la retraite populaire ou du parlementarisme) ?"
@@ -424,7 +424,7 @@
       },
       "chapter": {
         "sv": "Jämställdheten",
-        "en": "Equality",
+        "en": "Gender equality",
         "de": "Die Gleichstellung",
         "es": "La igualdad",
         "fr": "L’égalité"

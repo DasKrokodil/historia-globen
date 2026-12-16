@@ -1,0 +1,429 @@
+{
+  "schema": "historia-globen/arter@1",
+  "timeScope": "find",
+  "species": [
+    {
+      "id": "denisovaner",
+      "name": {
+        "sv": "Denisovaner",
+        "en": "Denisovans",
+        "de": "Denisova-Menschen",
+        "es": "Denisovanos",
+        "fr": "Dénisoviens"
+      },
+      "marker": {
+        "letter": "D",
+        "shape": "circle"
+      },
+      "color": "#c4a8e0",
+      "start": -45999,
+      "end": -29999,
+      "place": {
+        "sv": "Baishiyagrottan på Tibetanska högplatån",
+        "en": "Baishiya Karst Cave on the Tibetan Plateau",
+        "de": "Baishiya-Karsthöhle auf dem Tibetischen Hochland",
+        "es": "Cueva kárstica de Baishiya en la meseta tibetana",
+        "fr": "Grotte karstique de Baishiya sur le plateau tibétain"
+      },
+      "find": {
+        "sv": "Proteiner i ett revben knyter fyndet till denisovanerna.",
+        "en": "Proteins in a rib link the find to the Denisovans.",
+        "de": "Proteine in einer Rippe weisen auf Denisova-Menschen hin.",
+        "es": "Las proteínas de una costilla vinculan el hallazgo con los denisovanos.",
+        "fr": "Les protéines d’une côte relient ce vestige aux Dénisoviens."
+      },
+      "dating": {
+        "sv": "Jordlagret är omkring 48 000–32 000 år gammalt.",
+        "en": "The sediment layer is about 48,000–32,000 years old.",
+        "de": "Die Fundschicht ist etwa 48.000–32.000 Jahre alt.",
+        "es": "El estrato tiene entre 48 000 y 32 000 años aproximadamente.",
+        "fr": "La couche date d’environ 48 000 à 32 000 ans."
+      },
+      "note": {
+        "kind": "single-source",
+        "title": {
+          "sv": "En källa",
+          "en": "One source",
+          "de": "Eine Quelle",
+          "es": "Una fuente",
+          "fr": "Une source"
+        },
+        "text": {
+          "sv": "Åldern uppskattas utifrån lagret där revbenet låg.",
+          "en": "The age estimate comes from the layer that held the rib.",
+          "de": "Die Altersschätzung beruht auf der Schicht, in der die Rippe lag.",
+          "es": "La edad se estima a partir del estrato donde se halló la costilla.",
+          "fr": "L’âge est estimé à partir de la couche qui contenait la côte."
+        }
+      },
+      "image": null,
+      "sources": [
+        "xia-2024-baishiya"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "homo-erectus",
+      "name": {
+        "sv": "Homo erectus",
+        "en": "Homo erectus",
+        "de": "Homo erectus",
+        "es": "Homo erectus",
+        "fr": "Homo erectus"
+      },
+      "marker": {
+        "letter": "E",
+        "shape": "triangle"
+      },
+      "color": "#e6a558",
+      "start": -114999,
+      "end": -105999,
+      "place": {
+        "sv": "Ngandong på Java, Indonesien",
+        "en": "Ngandong on Java, Indonesia",
+        "de": "Ngandong auf Java, Indonesien",
+        "es": "Ngandong en Java, Indonesia",
+        "fr": "Ngandong à Java, Indonésie"
+      },
+      "find": {
+        "sv": "Vid floden Solo hittade forskare delar av skallar och skenben.",
+        "en": "Researchers found skull caps and shin bones by the Solo River.",
+        "de": "Am Fluss Solo fanden Forschende Schädeldächer und Schienbeine.",
+        "es": "Junto al río Solo se encontraron bóvedas craneales y tibias.",
+        "fr": "Des calottes crâniennes et des tibias ont été découverts près du fleuve Solo."
+      },
+      "dating": {
+        "sv": "En modell ger benlagret en ålder på cirka 117 000–108 000 år.",
+        "en": "A model dates the bone bed to about 117,000–108,000 years ago.",
+        "de": "Ein Modell datiert die Knochenschicht auf etwa 117.000 bis 108.000 Jahre vor heute.",
+        "es": "Un modelo sitúa la formación de la capa de huesos hace unos 117 000 a 108 000 años.",
+        "fr": "Un modèle situe la formation de la couche osseuse il y a environ 117 000 à 108 000 ans."
+      },
+      "note": {
+        "kind": "disagreement",
+        "title": {
+          "sv": "Källorna skiljer sig",
+          "en": "The sources differ",
+          "de": "Die Quellen unterscheiden sich",
+          "es": "Las fuentes difieren",
+          "fr": "Les sources divergent"
+        },
+        "text": {
+          "sv": "Indriati och medarbetare fick oförenliga åldrar med olika metoder. Tidsintervallet här följer den senare modellen av Rizal och medarbetare.",
+          "en": "Indriati and colleagues obtained conflicting ages with different methods. The range shown here follows the later model by Rizal and colleagues.",
+          "de": "Indriati et al. erhielten mit verschiedenen Methoden unvereinbare Altersangaben. Die Zeitspanne folgt dem späteren Modell von Rizal et al..",
+          "es": "El equipo de Indriati obtuvo edades incompatibles con distintos métodos. El intervalo sigue el modelo posterior del equipo de Rizal.",
+          "fr": "L’équipe d’Indriati a obtenu des âges incompatibles selon les méthodes. L’intervalle suit le modèle plus récent de l’équipe de Rizal."
+        }
+      },
+      "image": null,
+      "sources": [
+        "rizal-2020-ngandong",
+        "indriati-2011-solo-terrace"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "homo-floresiensis",
+      "name": {
+        "sv": "Homo floresiensis",
+        "en": "Homo floresiensis",
+        "de": "Homo floresiensis",
+        "es": "Homo floresiensis",
+        "fr": "Homo floresiensis"
+      },
+      "marker": {
+        "letter": "F",
+        "shape": "square"
+      },
+      "color": "#6eb8ee",
+      "start": -97999,
+      "end": -57999,
+      "place": {
+        "sv": "Liang Bua på Flores, Indonesien",
+        "en": "Liang Bua on Flores, Indonesia",
+        "de": "Liang Bua auf Flores, Indonesien",
+        "es": "Liang Bua en Flores, Indonesia",
+        "fr": "Liang Bua à Florès, Indonésie"
+      },
+      "find": {
+        "sv": "Bland fynden i grottan finns ett överarmsben från individen LB1.",
+        "en": "The cave finds include an upper arm bone from the individual known as LB1.",
+        "de": "Zu den Höhlenfunden gehört ein Oberarmknochen des Individuums LB1.",
+        "es": "Entre los hallazgos de la cueva hay un húmero del individuo LB1.",
+        "fr": "Parmi les vestiges de la grotte figure un humérus de l’individu LB1."
+      },
+      "dating": {
+        "sv": "Fossilen är omkring 100 000–60 000 år gamla.",
+        "en": "The fossils are about 100,000–60,000 years old.",
+        "de": "Die Fossilien sind etwa 100.000 bis 60.000 Jahre alt.",
+        "es": "Los fósiles tienen entre 100 000 y 60 000 años aproximadamente.",
+        "fr": "Les fossiles datent d’environ 100 000 à 60 000 ans."
+      },
+      "note": {
+        "kind": "other",
+        "title": {
+          "sv": "Vad är osäkert?",
+          "en": "What is uncertain?",
+          "de": "Was ist unsicher?",
+          "es": "¿Qué es incierto?",
+          "fr": "Quelles sont les incertitudes ?"
+        },
+        "text": {
+          "sv": "Fynden i Liang Bua visar inte när arten dog ut.",
+          "en": "The Liang Bua finds do not establish when the species died out.",
+          "de": "Die Funde aus Liang Bua belegen nicht, wann die Art ausstarb.",
+          "es": "Los hallazgos de Liang Bua no determinan cuándo se extinguió la especie.",
+          "fr": "Les vestiges de Liang Bua ne permettent pas de dater l’extinction de l’espèce."
+        }
+      },
+      "image": null,
+      "sources": [
+        "kaifu-2024-mata-menge",
+        "curnoe-2025-gua-dagang"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "homo-luzonensis",
+      "name": {
+        "sv": "Homo luzonensis",
+        "en": "Homo luzonensis",
+        "de": "Homo luzonensis",
+        "es": "Homo luzonensis",
+        "fr": "Homo luzonensis"
+      },
+      "marker": {
+        "letter": "L",
+        "shape": "diamond"
+      },
+      "color": "#e79ac4",
+      "start": -64999,
+      "end": -64999,
+      "place": {
+        "sv": "Callaogrottan på Luzon, Filippinerna",
+        "en": "Callao Cave on Luzon, Philippines",
+        "de": "Callao-Höhle auf Luzon, Philippinen",
+        "es": "Cueva de Callao en Luzón, Filipinas",
+        "fr": "Grotte de Callao à Luçon, Philippines"
+      },
+      "find": {
+        "sv": "I samma lager som ett mellanfotsben hittades fler fossil. Forskarna beskrev en ny art utifrån fynden.",
+        "en": "More fossils came from the same layer as a foot bone. Researchers described a new species based on the finds.",
+        "de": "In derselben Schicht wie ein Mittelfußknochen fanden sich weitere Fossilien. Forschende beschrieben anhand der Funde eine neue Art.",
+        "es": "En el mismo estrato que un metatarsiano se hallaron más fósiles. El equipo describió una nueva especie a partir de los hallazgos.",
+        "fr": "D’autres fossiles ont été trouvés dans la même couche qu’un métatarsien. Les chercheurs ont décrit une nouvelle espèce à partir de ces vestiges."
+      },
+      "dating": {
+        "sv": "Mellanfotsbenet är minst omkring 67 000 år gammalt.",
+        "en": "The foot bone is at least about 67,000 years old.",
+        "de": "Der Mittelfußknochen ist mindestens etwa 67.000 Jahre alt.",
+        "es": "La edad mínima estimada del metatarsiano es de unos 67 000 años.",
+        "fr": "L’âge minimal estimé du métatarsien est d’environ 67 000 ans."
+      },
+      "note": {
+        "kind": "other",
+        "title": {
+          "sv": "Vad är osäkert?",
+          "en": "What is uncertain?",
+          "de": "Was ist unsicher?",
+          "es": "¿Qué es incierto?",
+          "fr": "Quelles sont les incertitudes ?"
+        },
+        "text": {
+          "sv": "Enbart mellanfotsbenet räckte inte för att avgöra vilken art det tillhörde.",
+          "en": "The foot bone alone was not enough to identify the species.",
+          "de": "Der Mittelfußknochen allein reichte zur Artbestimmung nicht aus.",
+          "es": "El metatarsiano por sí solo no bastaba para identificar la especie.",
+          "fr": "Le métatarsien seul ne suffisait pas à identifier l’espèce."
+        }
+      },
+      "image": null,
+      "sources": [
+        "mijares-2010-callao",
+        "detroit-2019-homo-luzonensis"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "sapiens",
+      "name": {
+        "sv": "Homo sapiens",
+        "en": "Homo sapiens",
+        "de": "Homo sapiens",
+        "es": "Homo sapiens",
+        "fr": "Homo sapiens"
+      },
+      "marker": {
+        "letter": "S",
+        "shape": "hexagon"
+      },
+      "color": "#eb6473",
+      "start": -297999,
+      "end": -297999,
+      "place": {
+        "sv": "Jebel Irhoud, Marocko",
+        "en": "Jebel Irhoud, Morocco",
+        "de": "Jebel Irhoud, Marokko",
+        "es": "Jebel Irhoud, Marruecos",
+        "fr": "Jebel Irhoud, Maroc"
+      },
+      "find": {
+        "sv": "Ansiktet och tänderna liknar dem hos människor i dag.",
+        "en": "The face and teeth resemble those of people today.",
+        "de": "Gesicht und Zähne ähneln denen heutiger Menschen.",
+        "es": "La cara y los dientes se parecen a los de las personas actuales.",
+        "fr": "Le visage et les dents ressemblent à ceux des humains actuels."
+      },
+      "dating": {
+        "sv": "Fynden är omkring 300 000 år gamla.",
+        "en": "The finds are about 300,000 years old.",
+        "de": "Die Funde sind etwa 300.000 Jahre alt.",
+        "es": "Los restos tienen unos 300 000 años.",
+        "fr": "Les vestiges datent d’environ 300 000 ans."
+      },
+      "note": {
+        "kind": "single-source",
+        "title": {
+          "sv": "En källa",
+          "en": "One source",
+          "de": "Eine Quelle",
+          "es": "Una fuente",
+          "fr": "Une source"
+        },
+        "text": {
+          "sv": "Hjärnskålen saknar den rundade form som är typisk i dag. Olika drag utvecklades vid olika tidpunkter.",
+          "en": "The braincase lacks the rounded shape typical today. Different features developed at different times.",
+          "de": "Dem Hirnschädel fehlt die heute typische rundliche Form. Verschiedene Merkmale entwickelten sich zu unterschiedlichen Zeiten.",
+          "es": "La caja craneal carece de la forma redondeada típica de hoy. Los rasgos se desarrollaron en momentos distintos.",
+          "fr": "La boîte crânienne n’a pas la forme arrondie typique des humains actuels. Les traits sont apparus à des moments différents."
+        }
+      },
+      "image": null,
+      "sources": [
+        "harvati-2022-homo-mlp"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "neandertalare",
+      "name": {
+        "sv": "Neandertalare",
+        "en": "Neanderthals",
+        "de": "Neandertaler",
+        "es": "Neandertales",
+        "fr": "Néandertaliens"
+      },
+      "marker": {
+        "letter": "N",
+        "shape": "cross"
+      },
+      "color": "#8fc1a9",
+      "start": -41650,
+      "end": -39550,
+      "place": {
+        "sv": "Bawa Yawan i Zagrosbergen, Iran",
+        "en": "Bawa Yawan in the Zagros Mountains, Iran",
+        "de": "Bawa Yawan im Zagrosgebirge, Iran",
+        "es": "Bawa Yawan en los montes Zagros, Irán",
+        "fr": "Bawa Yawan dans les monts Zagros, Iran"
+      },
+      "find": {
+        "sv": "En mjölktand från en neandertalare hittades tillsammans med stenredskap.",
+        "en": "A Neanderthal milk tooth was found alongside stone tools.",
+        "de": "Ein Milchzahn eines Neandertalers wurde zusammen mit Steinwerkzeugen gefunden.",
+        "es": "Se halló un diente de leche neandertal junto a herramientas de piedra.",
+        "fr": "Une dent de lait néandertalienne a été trouvée avec des outils en pierre."
+      },
+      "dating": {
+        "sv": "Fyndlagret dateras till cirka 43 600–41 500 kalenderår före 1950.",
+        "en": "The layer dates to about 43,600–41,500 calendar years before 1950.",
+        "de": "Die Fundschicht stammt aus der Zeit von etwa 43.600 bis 41.500 Kalenderjahren vor 1950.",
+        "es": "La datación del estrato es de unos 43 600 a 41 500 años de calendario antes de 1950.",
+        "fr": "La couche date d’environ 43 600 à 41 500 années calendaires avant 1950."
+      },
+      "note": {
+        "kind": "single-source",
+        "title": {
+          "sv": "En källa",
+          "en": "One source",
+          "de": "Eine Quelle",
+          "es": "Una fuente",
+          "fr": "Une source"
+        },
+        "text": {
+          "sv": "Dateringen av lagret är preliminär.",
+          "en": "The dating of the layer is preliminary.",
+          "de": "Die Datierung der Schicht ist vorläufig.",
+          "es": "La datación del estrato es provisional.",
+          "fr": "La datation de la couche est provisoire."
+        }
+      },
+      "image": null,
+      "sources": [
+        "heydari-guran-2021-bawa-yawan"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "arkaisk-manniska",
+      "name": {
+        "sv": "Obestämd arkaisk människa",
+        "en": "Unidentified archaic human",
+        "de": "Archaischer Mensch unbestimmter Art",
+        "es": "Humano arcaico de especie indeterminada",
+        "fr": "Humain archaïque d’espèce indéterminée"
+      },
+      "marker": {
+        "letter": "A",
+        "shape": "ring"
+      },
+      "color": "#c2ca60",
+      "start": -52999,
+      "end": -49999,
+      "place": {
+        "sv": "Gua Dagang på Borneo, Malaysia",
+        "en": "Gua Dagang on Borneo, Malaysia",
+        "de": "Gua Dagang auf Borneo, Malaysia",
+        "es": "Gua Dagang en Borneo, Malasia",
+        "fr": "Gua Dagang à Bornéo, Malaisie"
+      },
+      "find": {
+        "sv": "En framtand från överkäken hittades i grottan.",
+        "en": "An upper incisor was found in the cave.",
+        "de": "In der Höhle wurde ein oberer Schneidezahn gefunden.",
+        "es": "En la cueva se halló un incisivo superior.",
+        "fr": "Une incisive supérieure a été découverte dans la grotte."
+      },
+      "dating": {
+        "sv": "Sedimentet kring tanden är omkring 55 000–52 000 år gammalt.",
+        "en": "The sediment around the tooth is about 55,000–52,000 years old.",
+        "de": "Das Sediment um den Zahn ist etwa 55.000 bis 52.000 Jahre alt.",
+        "es": "El sedimento que rodeaba el diente tiene entre 55 000 y 52 000 años aproximadamente.",
+        "fr": "Le sédiment autour de la dent date d’environ 55 000 à 52 000 ans."
+      },
+      "note": {
+        "kind": "single-source",
+        "title": {
+          "sv": "En källa",
+          "en": "One source",
+          "de": "Eine Quelle",
+          "es": "Una fuente",
+          "fr": "Une source"
+        },
+        "text": {
+          "sv": "Tanden har drag som finns hos flera grupper av arkaiska människor. Arten är obestämd.",
+          "en": "The tooth has features shared by several groups of archaic humans. The species is uncertain.",
+          "de": "Der Zahn zeigt Merkmale mehrerer archaischer Menschengruppen. Die Art ist unbestimmt.",
+          "es": "El diente presenta rasgos comunes a varios grupos humanos arcaicos. La especie queda sin determinar.",
+          "fr": "La dent présente des traits communs à plusieurs groupes humains archaïques. L’espèce reste indéterminée."
+        }
+      },
+      "image": null,
+      "sources": [
+        "curnoe-2025-gua-dagang"
+      ],
+      "review": "source-checked"
+    }
+  ]
+}
