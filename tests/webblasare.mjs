@@ -1461,7 +1461,7 @@ async function run(browser, vp) {
       if (await links.count() !== 15) throw new Error('väntade 15 landslänkar i Sovjetunionens släktband');
       await link.click();
       await page.waitForFunction(() => location.hash.includes('f=place:estland'), null, { timeout: T.step });
-      await page.waitForSelector('#detail .meta-place', { state: 'visible', timeout: T.step });
+      await page.waitForSelector('#detail .place-card-intro', { state: 'visible', timeout: T.step });
       return 'Sovjetunionen → Estland i Fokus';
     } finally {
       await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
