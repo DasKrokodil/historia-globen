@@ -32,9 +32,10 @@ test('platserna finns och har händelser', () => {
 // `major` i ett landskap skulle hamna i Sveriges godkända lista om nio. Har en plats fler än nio synliga händelser krävs minst en
 // markerad, annars pausar den vid alla.
 
-test('varje plats har minst en och högst nio viktiga händelser (top eller major), eller högst nio händelser som alla pausar', () => {
+test('varje plats har minst en och högst nio viktiga händelser (lokala, top eller major), eller högst nio händelser som alla pausar', () => {
   for (const p of places) {
-    const n = important(p).length;
+    const n = p.localStops ? stops(p).length : important(p).length;
+    if (p.localStops) assert.deepEqual(stops(p).map(e => e.id), p.localStops, p.id);
     const shown = visibleEvents(p, events).length;
     if (shown > ALL_STOPS_MAX) assert.ok(n >= 1, `${p.id}: inga viktiga händelser, uppspelningen stannar vid alla ${shown}`);
     const max = MAX_OK[p.id] ?? 9;
@@ -106,4 +107,15 @@ test('capen rör inte platser med högst tre krig och inte krigets markeringar (
   assert.equal(placeStops({ type: 'land' }, omark).length, 5);
   // Ett litet landskap pausar fortfarande vid alla.
   assert.equal(placeStops({ type: 'landskap' }, fyra).length, 5);
+});
+
+test('lokala regionpauser ändrar inte landets stopp eller händelsernas markeringar (#3751)', () => {
+  for (const [region, country, count] of [['kalifornien', 'usa', 5], ['vastra-kapprovinsen', 'sydafrika', 6]]) {
+    const p = places.find(x => x.id === region), parent = places.find(x => x.id === country);
+    const before = stops(parent).map(e => e.id);
+    assert.equal(stops(p).length, count);
+    assert.deepEqual(stops(p).map(e => e.id), p.localStops);
+    assert.deepEqual(stops(parent).map(e => e.id), before);
+    assert.equal(important(p).length, 0);
+  }
 });
