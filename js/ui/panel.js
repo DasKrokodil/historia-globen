@@ -259,7 +259,7 @@ export function figure(e, srcById, evidence = '') {
   const credit = imageCredit(e, srcById);
   const shortCredit = imageCredit(e, srcById, false);
   const src = img.source && srcById[img.source];
-  const license = img.license ?? src?.license ?? '';
+  const license = t(img.license ?? src?.license);
   const visibleCredit = credit && /\bCC BY(?:-SA)?\b/i.test(license);
   return `<figure class="detail-fig${img.placeholder ? ' is-placeholder' : ''}">
     ${img.placeholder ? `<span class="fig-badge">${esc(ui('image.placeholder'))}</span>` : ''}
@@ -280,9 +280,9 @@ export function imageCredit(e, srcById, linkLicense = true) {
   const img = e.image;
   if (!img) return '';
   const src = img.source && srcById[img.source];
-  const licenseText = img.license ?? src?.license ?? '';
+  const licenseText = t(img.license ?? src?.license);
   const license = src && linkLicense ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(licenseText)}</a>` : esc(licenseText);
-  return [img.credit && esc(img.credit), license].filter(Boolean).join(' · ');
+  return [esc(t(img.credit)), license].filter(Boolean).join(' · ');
 }
 
 /**

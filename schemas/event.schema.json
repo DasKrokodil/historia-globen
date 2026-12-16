@@ -16,6 +16,14 @@
         "else": { "required": ["location", "place"] },
         "properties": {
           "id": { "type": "string", "pattern": ".+" },
+          "image": {
+            "type": "object",
+            "required": ["credit", "license"],
+            "properties": {
+              "credit": { "$ref": "#/$defs/imageText" },
+              "license": { "$ref": "#/$defs/imageText" }
+            }
+          },
           "category": { "type": "string", "enum": ["natur", "manniskan", "civilisationer", "religion", "vetenskap", "upptackter", "krig", "kultur", "sport", "ekonomi", "halsa", "klimat", "katastrofer", "rymden"] },
           "start": { "type": "integer" },
           "end": { "type": "integer" },
@@ -87,6 +95,46 @@
     }
   },
   "$defs": {
+    "imageText": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "object",
+          "required": [
+            "sv",
+            "en",
+            "de",
+            "es",
+            "fr"
+          ],
+          "properties": {
+            "sv": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "en": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "de": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "es": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "fr": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      ]
+    },
     "perspective": {
       "type": "object",
       "required": ["side", "title", "sources"],

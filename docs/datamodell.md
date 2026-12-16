@@ -125,7 +125,8 @@ Händelsen har fortfarande `location` (där vittnet eller platsen fanns) och all
 | `kind` | `historisk` (riktig bild) eller `illustration` |
 | `source` | Filsidans id i `sources.json`, krävs för historiska bilder |
 | `style`, `variant` | Bildstil och variant ur `styles.json` |
-| `caption`, `credit`, `license` | Bildtext, upphov och licens, som visas under bilden |
+| `caption` | Bildtext som visas under bilden |
+| `credit`, `license` | Upphov och licens i händelser och tursteg. Varje fält är en gemensam sträng eller ett objekt med fem icke-tomma strängar (`sv`, `en`, `de`, `es`, `fr`). Bara fasta fraser översätts. Namn och CC-beteckningar bevaras. Licensregistren använder svensk text enligt [beslut #2054](beslut/2026-12-16-bildfraser-2054.md). |
 | `prompt` | Exakt prompt för illustrationer |
 | `placeholder` | `true` för platshållare, som märks "Platshållare" |
 | `retake` | Valfritt, för en illustration som ska göras om (#2156): `issue`, `reason` (varför, med öppnad källa) och `prompt` (den nya prompten ur `tools/bildpromptar.py`). Bilden och dess `prompt` står kvar oförändrade tills en människa har gjort den nya bilden; `tools/bilder_in.py` skriver då ett nytt `image` utan `retake`. Visas inte på sidan |
