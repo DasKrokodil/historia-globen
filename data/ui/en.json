@@ -1451,5 +1451,7 @@
   "quote.strip.more": "Show all",
   "quote.strip.close": "Hide the quote of the day (still available under More)",
   "quote.restoreStrip": "Show the quote under the year again",
-  "quote.strip.originalLang": "Show original ({lang})"
+  "quote.strip.originalLang": "Show original ({lang})",
+  "history.chooseDate": "Choose a date",
+  "history.nearest": "Nearest date: {date}"
 }

@@ -305,6 +305,9 @@ body {
   font: 400 13px/1.3 var(--f-body); color: var(--parchment); text-align: left;
   background: var(--night); border: 1px solid var(--control-line); border-radius: 8px; cursor: pointer;
 }
+.help-history-date { display: grid; gap: 6px; margin: 10px 0; font: 400 13px/1.4 var(--f-body); color: var(--parchment); }
+.help-history-date input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid var(--control-line); border-radius: 8px; color: var(--parchment); background: var(--night); color-scheme: dark; font: inherit; }
+.help-history-date input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .jump-date-event::after { content: "›"; flex: none; color: var(--brass); font-size: 16px; }
 .jump-date-event:hover { border-color: var(--brass-deep); }
 @media (max-width: 760px) { .jump-pop.has-date-result .jump-epochs { display: none; } }

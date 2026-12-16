@@ -1451,5 +1451,7 @@
   "quote.strip.more": "Afficher tout",
   "quote.strip.close": "Masquer la citation du jour (reste sous Plus)",
   "quote.restoreStrip": "Afficher de nouveau la citation sous l’année",
-  "quote.strip.originalLang": "Afficher l’original ({lang})"
+  "quote.strip.originalLang": "Afficher l’original ({lang})",
+  "history.chooseDate": "Choisissez une date",
+  "history.nearest": "Date la plus proche : {date}"
 }
