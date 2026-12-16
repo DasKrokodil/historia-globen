@@ -1452,6 +1452,11 @@
   "quote.strip.close": "Ocultar la cita del día (sigue en Más)",
   "quote.restoreStrip": "Volver a mostrar la cita bajo el año",
   "quote.strip.originalLang": "Mostrar el original ({lang})",
+  "daily.title": "Pregunta del día",
+  "daily.about": "Una pregunta sobre lo que ocurrió al mismo tiempo, la misma para todos el mismo día. La respuesta muestra las fuentes. Sin puntuación.",
+  "daily.loading": "Cargando la pregunta del día…",
+  "daily.error": "No se pudo cargar la pregunta del día. Inténtelo de nuevo.",
+  "daily.retry": "Intentar de nuevo",
   "history.chooseDate": "Elija una fecha",
   "history.nearest": "Fecha más cercana: {date}"
 }

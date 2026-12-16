@@ -2770,6 +2770,59 @@ async function run(browser, vp) {
     }
   });
   // Quizet (#65): tre svar ur datan, rätt eller fel med årtal och källor, nästa fråga, bara tangentbord och Escape
+  await check('Dagens fråga: samma datum och svar på två språk, källor utan poäng, vanlig quiz fungerar efteråt (#2666)', async () => {
+    const pp = await context.newPage();
+    const errors = [];
+    pp.on('pageerror', e => errors.push(e.message));
+    pp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) errors.push(m.text()); });
+    let first = null;
+    try {
+      await pp.clock.install({ time: new Date(2026, 3, 12, 12) });
+      const entry = async id => {
+        if (await pp.isHidden('#btn-teacher')) await pp.click(vp.width <= 760 ? '#more-toggle' : '#btn-more');
+        await pp.click('#btn-teacher');
+        await pp.click(id);
+      };
+      for (const lang of ['sv', 'fr']) {
+        await pp.goto(`${BASE}?lang=${lang}&ny=2666#y=1325`);
+        await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await entry('#teacher-daily');
+        await pp.waitForSelector('#quiz-options button', { state: 'visible', timeout: T.load });
+        const dailyTitle = JSON.parse(fs.readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url), 'utf8'))['daily.title'];
+        if ((await pp.textContent('#quiz-title')).trim() !== dailyTitle) throw new Error('Dagens fråga visar fel rubrik');
+        if (await pp.isVisible('#quiz-score') || await pp.isVisible('#quiz-next')) throw new Error('dagsfrågan visar poäng eller Nästa');
+        const ids = await pp.locator('#quiz-options button').evaluateAll(bs => bs.map(b => b.dataset.event));
+        if (ids.length !== 3 || new Set(ids).size !== 3) throw new Error('dagsfrågan saknar tre olika svar');
+        if (first && JSON.stringify(ids) !== JSON.stringify(first)) throw new Error('språket ändrar frågan eller svarsföljden');
+        first = ids;
+        await pp.keyboard.press('Enter');
+        await pp.waitForSelector('#quiz-result:not([hidden])', { timeout: T.step });
+        await pp.waitForSelector('#quiz-sources a', { state: 'visible', timeout: T.step });
+        if (await pp.isVisible('#quiz-score') || await pp.isVisible('#quiz-next')) throw new Error('facit visar poäng eller nästa-runda');
+        if (await pp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('dagsfrågan ger horisontell scroll');
+        await pp.screenshot({ path: path.join(OUT, `${vp.name}-dagens-fraga-${lang}.png`) });
+        await pp.keyboard.press('Escape');
+        if (!(await pp.evaluate(() => document.activeElement?.offsetParent !== null))) throw new Error('fokus hamnade på en dold knapp');
+        await entry('#teacher-daily');
+        await pp.waitForSelector('#quiz-options button', { state: 'visible', timeout: T.load });
+        const reopened = await pp.locator('#quiz-options button').evaluateAll(bs => bs.map(b => b.dataset.event));
+        if (JSON.stringify(reopened) !== JSON.stringify(first)) throw new Error('ett återbesök byter dagsfråga');
+        if (await pp.locator('#quiz-options button:disabled').count()) throw new Error('återbesök har låsta svar');
+        await pp.keyboard.press('Escape');
+        await entry('#teacher-quiz');
+        await pp.waitForSelector('#quiz-options button', { state: 'visible', timeout: T.step });
+        if ((await pp.getAttribute('#quiz-score', 'hidden')) !== null || (await pp.textContent('#quiz-score')).trim()) throw new Error('dagsfrågan påverkade vanlig quizpoäng');
+        await pp.keyboard.press('Enter');
+        await pp.waitForSelector('#quiz-next', { state: 'visible', timeout: T.step });
+        if (!(await pp.textContent('#quiz-score')).trim()) throw new Error('vanliga quizet räknar inte poäng');
+        await pp.keyboard.press('Escape');
+        // Ny sida per språk nollställer det vanliga quizets besökspoäng.
+      }
+      if (errors.length) throw new Error(`sidfel: ${errors.join(' | ')}`);
+      return 'sv/fr: samma tre svar vid omladdning och återbesök; facit har källor men inga poäng; vanliga quizet behåller sitt beteende';
+    } finally { await pp.close(); }
+  });
+
   await check('quizet ställer frågor ur fun facts och går att svara på med tangentbordet (#65)', async () => {
     // Fallerar kontrollen stängs quizet, så att rutan inte täcker sidan för kontrollerna efter
     try { return await quizCheck(); } catch (err) { if (await page.isVisible('#quiz')) await page.keyboard.press('Escape'); throw err; }

@@ -9,14 +9,15 @@ import { Help } from './help.js';
 
 export class TeacherGuide extends Help {
   /**
-   * els: root, button, close, list, empty, linkStatus, quizBtn, quizRow, huntBtn, huntRow, presentationBtn, presentationRow.
+   * els: root, button, close, list, empty, linkStatus, quizBtn, quizRow, dailyBtn, dailyRow, huntBtn, huntRow, presentationBtn, presentationRow.
    * app: { tour, quiz, hunt, presentation, narrow, lesson } från main.js (alla finns när kortet skapas). narrow: matchMedia för smal skärm.
    */
   constructor(els, app) {
     super({ root: els.root, button: els.button, close: els.close });
-    const { list, empty, linkStatus, quizBtn, quizRow, huntBtn, huntRow, presentationBtn, presentationRow } = els; // inte close: det är metoden i Help
-    Object.assign(this, { list, empty, linkStatus, quizBtn, quizRow, huntBtn, huntRow, presentationBtn, presentationRow, app });
+    const { list, empty, linkStatus, quizBtn, quizRow, dailyBtn, dailyRow, huntBtn, huntRow, presentationBtn, presentationRow } = els; // inte close: det är metoden i Help
+    Object.assign(this, { list, empty, linkStatus, quizBtn, quizRow, dailyBtn, dailyRow, huntBtn, huntRow, presentationBtn, presentationRow, app });
     this.quizBtn.addEventListener('click', () => { this.close(false); this.app.quiz.open(this.button); });
+    this.dailyBtn.addEventListener('click', () => { this.close(false); this.app.quiz.openDaily(this.button); });
     this.huntBtn.addEventListener('click', () => { this.close(false); this.app.hunt.start(null, this.button); });
     this.presentationBtn.addEventListener('click', () => {
       this.close(false);
@@ -34,6 +35,7 @@ export class TeacherGuide extends Help {
     if (this.linkStatus) this.linkStatus.hidden = true;
     this.empty.hidden = !!lessons.length; // aldrig ett tomt kort utan förklaring (blind-spots: data saknas)
     this.quizRow.hidden = !quiz?.ready;
+    this.dailyRow.hidden = !quiz?.ready;
     this.huntRow.hidden = !hunt?.ready;
     // Presentationsläget är till för projektor och storskärm: i smal skärm ändrar det bara toppraden, och Avsluta täcker årtalet
     this.presentationRow.hidden = !!this.app.narrow?.matches || !!this.app.presentation?.active; // inget att slå på när läget redan är på
