@@ -17,6 +17,46 @@
     "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } }
   },
   "$defs": {
+    "imageText": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "object",
+          "required": [
+            "sv",
+            "en",
+            "de",
+            "es",
+            "fr"
+          ],
+          "properties": {
+            "sv": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "en": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "de": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "es": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "fr": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      ]
+    },
     "lesson": {
       "type": "object",
       "required": ["grades", "minutes", "curriculum", "teacher", "exitTicket"],
@@ -121,8 +161,8 @@
             "file": { "type": "string", "pattern": "^images/turer/[a-z0-9-]+\\.webp$" },
             "kind": { "type": "string", "enum": ["photo", "illustration"] },
             "caption": { "$ref": "#/$defs/text" },
-            "credit": { "type": "string" },
-            "license": { "type": "string" },
+            "credit": { "$ref": "#/$defs/imageText" },
+            "license": { "$ref": "#/$defs/imageText" },
             "source": { "type": "string" }
           }
         },

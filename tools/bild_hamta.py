@@ -106,7 +106,7 @@ LOC_FRAS = {
     'es': 'La Library of Congress no indica restricciones conocidas para su publicación.',
     'fr': 'La Library of Congress n’indique aucune restriction connue de publication.',
 }
-# credit är en enspråkig svensk sträng i datat (#2054 gör den språkbar): bara 'sv' används i image-fält nu. en/de/es/fr finns för #2054.
+# Bildloggen använder den svenska frasen. Vid inläsning fyller bildfraser.py i alla språk (#2054).
 OKAND = {
     'fotograf': {'sv': 'Okänd fotograf', 'en': 'Unknown photographer', 'de': 'Unbekannter Fotograf',
                  'es': 'Fotógrafo desconocido', 'fr': 'Photographe inconnu'},

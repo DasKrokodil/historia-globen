@@ -17,9 +17,13 @@ Kräver Pillow (pip install pillow).
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bildfraser import translate
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H, MAX_BYTES = 800, 600, 150_000
@@ -64,8 +68,8 @@ def image_field(entry, styles):
     if variant:
         img['variant'] = variant
     img['caption'] = entry['caption']
-    img['credit'] = entry['credit']
-    img['license'] = entry.get('license', 'CC BY 4.0')
+    img['credit'] = translate('credit', entry['credit'])
+    img['license'] = translate('license', entry.get('license', 'CC BY 4.0'))
     for k in ('source', 'prompt'):
         if entry.get(k):
             img[k] = entry[k]
