@@ -4776,10 +4776,11 @@ async function run(browser, vp) {
       await lp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
       const labels = await lp.locator('#extra-menu .extra-label').allTextContents();
       if (labels.map(x => x.trim()).join('|') !== 'Hjälp och guide|För skolan|Läs mer|Anpassa|Dela och bidra') throw new Error(`grupprubrikerna är ${labels.join('|')}`);
-      const support = lp.locator('#btn-support');
-      if (!(await support.isVisible())) throw new Error('Stöd syns inte i Mer');
+      const support = lp.locator(vp.width <= 760 ? '#btn-support' : '.support-chip');
+      if (!(await support.isVisible())) throw new Error('Kaffelänken syns inte på rätt plats');
+      if (vp.width > 760 && await lp.locator('#btn-support').isVisible()) throw new Error('Stöd är dubblerat i Mer på dator');
       if ((await support.getAttribute('target')) !== '_blank' || !/noopener/.test(await support.getAttribute('rel')) || !/^https:\/\//.test(await support.getAttribute('href'))) throw new Error('Stöd är ingen säker länk som öppnas i en ny flik');
-      if (!/ny flik/.test(await support.getAttribute('aria-label'))) throw new Error('Stöd säger inte att länken öppnas i en ny flik');
+      if (await support.getAttribute('aria-label') || !/ny flik/.test(await support.textContent())) throw new Error('Kaffelänken saknar ny-flik-text eller har dubbelt namn');
       if (await lp.isVisible('.help-support')) throw new Error('Stöd ligger kvar i Hjälp');
       // Inställningar (#1574): Lugn rörelse och Pausa vid ligger i ett kort under Mer och inte längre i Lager
       await lp.click('#btn-settings');
@@ -4822,6 +4823,67 @@ async function run(browser, vp) {
       const about = await lp.evaluate(() => { const p = document.querySelector('#sources-body .src-about'); return { text: p.textContent, links: [...p.querySelectorAll('a')].map(a => a.href), button: !!p.querySelector('[data-open-feedback]') }; });
       if (!/GPL-3\.0/.test(about.text) || !/CC BY 4\.0/.test(about.text)) throw new Error('raden om projektet nämner inte licenserna');
       if (!about.button || about.links.length !== 2) throw new Error(`raden om projektet har ${about.links.length} länkar och ${about.button ? 'en' : 'ingen'} förslagsknapp`);
+      // #3794: synlig och tillgänglig text i fem språk; fyra datorbredder och oförändrad mobilrad.
+      await lp.keyboard.press('Escape');
+      const errs = [];
+      lp.on('pageerror', e => errs.push(e.message));
+      lp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) errs.push(`${m.text()} (${m.location()?.url || 'utan adress'})`); });
+      const popupRoute = r => r.fulfill({ status: 200, contentType: 'text/html', body: '<title>Ko-fi länktest</title>' });
+      await context.route('https://ko-fi.com/**', popupRoute);
+      try {
+        for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+          const ui = JSON.parse(fs.readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url)));
+          await lp.goto(`${BASE}?lang=${lang}&ny=3794`);
+          await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          for (const width of [1280, 1100, 1024, 800, 400]) {
+            await lp.setViewportSize({ width, height: 900 });
+            const mobile = width <= 760;
+            if (mobile) await lp.click('#more-toggle');
+            const selector = mobile ? '#btn-support' : '.support-chip';
+            const link = lp.locator(selector);
+            await link.scrollIntoViewIfNeeded();
+            const text = ui['more.supportCoffee'];
+            const name = `${text} ${ui['legend.newTab']}`;
+            if (await lp.getByRole('link', { name, exact: true }).count() !== 1) throw new Error(`${lang}/${width}: kaffelänkens tillgängliga namn är fel`);
+            if ((await link.locator('[data-i18n="more.supportCoffee"]').innerText()).trim() !== text) throw new Error(`${lang}/${width}: synlig text är fel`);
+            const state = await lp.evaluate(sel => {
+              const a = document.querySelector(sel), cup = a.querySelector('svg'), r = a.getBoundingClientRect();
+              const more = document.getElementById('btn-more').getBoundingClientRect();
+              return { x: r.x, right: r.right, y: r.y, height: r.height, moreRight: more.right, moreY: more.y, moreHeight: more.height,
+                scroll: document.scrollingElement.scrollWidth, width: innerWidth,
+                topHidden: getComputedStyle(document.querySelector('.support-chip')).display === 'none',
+                menuHidden: getComputedStyle(document.getElementById('btn-support')).display === 'none',
+                cup: cup?.getAttribute('aria-hidden') === 'true' && cup?.getAttribute('focusable') === 'false' && getComputedStyle(cup).stroke !== 'none',
+                nameOverride: a.hasAttribute('aria-label'), href: a.getAttribute('href'), target: a.target, rel: a.rel };
+            }, selector);
+            if (state.scroll > width + 1 || state.right > width || state.x < 0 || state.height < 44 || !state.cup || state.nameOverride) throw new Error(`${lang}/${width}: yta, kopp eller omflödning: ${JSON.stringify(state)}`);
+            if (state.href !== 'https://ko-fi.com/historiagloben' || state.target !== '_blank' || !state.rel.includes('noopener') || !state.rel.includes('noreferrer')) throw new Error('Ko-fi-adress eller länkskydd ändrat');
+            if (mobile ? !state.topHidden : !state.menuHidden || state.x < state.moreRight || Math.abs(state.y + state.height / 2 - state.moreY - state.moreHeight / 2) > 1) throw new Error(`${lang}/${width}: länken ligger inte bredvid Mer eller är dubblerad`);
+            if (!mobile && width === 1280 && lang === 'sv') {
+              await lp.focus('#btn-more');
+              await lp.keyboard.press('Tab');
+              if (!(await link.evaluate(el => el === document.activeElement))) throw new Error('Tab efter Mer når inte kaffelänken');
+              const outline = await link.evaluate(el => getComputedStyle(el).outlineStyle + ' ' + getComputedStyle(el).outlineWidth);
+              if (outline !== 'solid 2px') throw new Error(`kaffelänkens fokusring: ${outline}`);
+              const popupPromise = lp.waitForEvent('popup', { timeout: T.step });
+              await lp.keyboard.press('Enter');
+              const popup = await popupPromise;
+              try { await popup.waitForURL('https://ko-fi.com/historiagloben'); } finally { await popup.close(); }
+            }
+            if ((lang === 'sv' && width === 1280) || (['sv', 'de', 'fr'].includes(lang) && mobile)) await lp.screenshot({ path: `${OUT}/${vp.name}-3794-${lang}-${width}.png` });
+            if (mobile) await lp.keyboard.press('Escape');
+          }
+        }
+        // Presentation finns bara över 760 px; reglerna ska gömma samtliga tre stödytor direkt.
+        await lp.setViewportSize({ width: 1280, height: 900 });
+        await lp.goto(`${BASE}?presentation=1&ny=3794`);
+        await lp.waitForSelector('.app.presentation-mode', { timeout: T.load });
+        for (const sel of ['.support-chip', '#btn-support', '.about-support']) {
+          if (await lp.locator(sel).evaluate(el => getComputedStyle(el).display) !== 'none') throw new Error(`${sel} syns i presentationsläge`);
+        }
+        await lp.screenshot({ path: `${OUT}/${vp.name}-3794-kaffekopp.png` });
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await context.unroute('https://ko-fi.com/**', popupRoute); }
       return 'fem grupper i Mer (Hjälp och guide överst), Inställningar som eget kort utanför Lager, Stöd som säker länk, Lämna förslag öppnar formuläret, raden om projektet i Om källorna';
     } finally {
       await lp.close();
@@ -5065,7 +5127,8 @@ async function run(browser, vp) {
           else await tapReal(tp, '#btn-more', `${size.width} px: Mer`);
           await tp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
         };
-        for (const [id, opened] of actions) {
+        for (const [actionId, opened] of actions) {
+          const id = actionId === '#btn-support' && size.width > 760 ? '.support-chip' : actionId;
           await open();
           const item = tp.locator(id);
           await item.scrollIntoViewIfNeeded();
@@ -18172,7 +18235,9 @@ async function run(browser, vp) {
       // För lärare är ingången till Quiz och Samtidighetsjakten (#1575) och är dold för eleverna.
       if (await lessonPage.evaluate(() => getComputedStyle(document.getElementById('btn-teacher')).display) !== 'none') throw new Error('#btn-teacher är inte dold i lektionsläget');
       // Eleverna ska inte uppmanas att ge stöd: Stöd i Mer är dold i lektionsläget (2026-11-14, flyttad från Hjälp i #1575)
-      if (await lessonPage.evaluate(() => getComputedStyle(document.getElementById('btn-support')).display) !== 'none') throw new Error('Stöd i Mer syns för elever i lektionsläget');
+      for (const sel of ['.support-chip', '#btn-support', '.about-support']) {
+        if (await lessonPage.locator(sel).evaluate(el => getComputedStyle(el).display) !== 'none') throw new Error(`${sel} syns för elever i lektionsläget`);
+      }
       if (await lessonPage.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error('lektionsläget ger horisontell scroll');
     };
     try {
@@ -21698,7 +21763,7 @@ async function run(browser, vp) {
             doc: document.documentElement.scrollWidth > innerWidth + 1,
           };
         });
-        const vantat = ['## Hjälp och guide', 'btn-help', 'btn-intro', '## För skolan', 'btn-teacher', '## Läs mer', 'btn-sources', 'btn-about', 'btn-quote', '## Anpassa', 'btn-settings', '## Dela och bidra', 'btn-share', 'btn-feedback', 'btn-support', '---', 'btn-restart'];
+        const vantat = ['## Hjälp och guide', 'btn-help', 'btn-intro', '## För skolan', 'btn-teacher', '## Läs mer', 'btn-sources', 'btn-about', 'btn-quote', '## Anpassa', 'btn-settings', '## Dela och bidra', 'btn-share', 'btn-feedback', ...(width <= 760 ? ['btn-support'] : []), '---', 'btn-restart'];
         if (mer.ordning.join(' ') !== vantat.join(' ')) throw new Error(`${label}: Mer har ordningen ${mer.ordning.join(' ')}`);
         if (mer.helpGrupp !== 'Hjälp och guide' || mer.introGrupp !== 'Hjälp och guide') throw new Error(`${label}: Hjälp och Kom igång ligger under "${mer.helpGrupp}" och "${mer.introGrupp}"`);
         if (mer.restartGrupp === mer.introGrupp) throw new Error(`${label}: Börja om ligger i samma grupp som Kom igång`);
