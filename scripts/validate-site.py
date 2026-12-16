@@ -1490,6 +1490,16 @@ if places_doc is not None:
                       or (e['id'] not in claimed and in_place(polys, nb_polys, *e['location']['coordinates'][:2], sib_polys))]
         # Som placeEvents i js/place-geo.js: scope "wide" (#1806) gäller ett större område och är inte platsens händelse
         inside = [e for e in inside_all if e.get('scope') != 'wide']
+        if 'localStops' in pl:
+            local = pl['localStops']
+            if not pl.get('partOf') or not pl.get('boundary', {}).get('admin1'):
+                err(f'{where}: localStops kräver en region med partOf och admin1')
+            if isinstance(local, list):
+                selected = [e for e in inside if e['id'] in local]
+                if len(selected) != len(local):
+                    err(f'{where}: localStops måste vara unika synliga händelser på kortet')
+                if sum(e.get('category') == 'krig' for e in selected) > 3:
+                    err(f'{where}: högst tre krig bland lokala pauser')
         # Kravet: inget för länder (beslut 2026-12-11, alla-lander-far-kort: alla länder har kort, också utan händelser; tidigare fem, sedan tre),
         # tre för landskap (beslut 2026-11-16, punkt 5), fem för övriga platser (regioner)
         need = 0 if pl.get('type') == 'country' else 3 if pl.get('type') == 'landskap' else 5

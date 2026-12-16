@@ -810028,7 +810028,14 @@
     "wikidata",
     "wp-california-gold-rush"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "localStops": [
+    "guldrushen-i-kalifornien",
+    "hubbles-lag",
+    "forsta-meddelandet-pa-arpanet-1969",
+    "ockupationen-av-alcatraz-1969",
+    "torkan-i-kalifornien-2011"
+   ]
   },
   {
    "id": "new-south-wales",
@@ -831702,7 +831709,15 @@
     "wikidata",
     "wp-blombos-cave"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "localStops": [
+    "blombosgrottan",
+    "kapkolonin-1652",
+    "kapobservatoriet-grundas-1820",
+    "forsta-hjarttransplantationen",
+    "mandela-friges",
+    "torkan-i-vastra-kapprovinsen-2015"
+   ]
   },
   {
    "id": "cusco",

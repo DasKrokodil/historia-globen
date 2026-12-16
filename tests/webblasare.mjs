@@ -7440,6 +7440,23 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('regionkorten visar lokala pauser i Fokus (#3751)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp);
+    try {
+      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999]]) {
+        await tp.goto(`${BASE}?ny=3751-${region}#y=${start}&f=place:${region}`);
+        await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
+        await tp.locator('#detail [data-close]').click();
+        await tp.locator('#focus-action').click();
+        await tp.waitForFunction(() => !document.getElementById('pause-note').hidden, null, { timeout: T.step });
+        const year = Number(await tp.locator('#track').getAttribute('aria-valuenow'));
+        if (year !== first) throw new Error(`${region}: första lokala pausen kom ${year}, väntade ${first}`);
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'Kalifornien och Västra Kapprovinsen stannar vid sina första lokala pauser';
+    } finally { await tctx.close(); }
+  });
+
   await check('regionkorten visar rätt typ, land och händelser (#3751)', async () => {
     const cards = [
       ['kalifornien', 'Delstat i USA', 'guldrushen-i-kalifornien'],

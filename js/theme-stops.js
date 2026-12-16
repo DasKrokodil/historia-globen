@@ -39,6 +39,10 @@ export function sparsePlaceEvents(placeEvents = []) {
  * med högst tre krig bland pauserna (#2714).
  */
 export function placeStops(place, placeEvents = []) {
+  if (place?.localStops?.length) {
+    const ids = new Set(place.localStops);
+    return capWarStops(themeSequence(placeEvents.filter(e => ids.has(e.id))) ?? []);
+  }
   if (place?.type === 'landskap' && placeEvents.length <= ALL_STOPS_MAX) {
     return [...placeEvents].sort((a, b) => a.start - b.start || (a.end ?? a.start) - (b.end ?? b.start));
   }
