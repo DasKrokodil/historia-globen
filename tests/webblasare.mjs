@@ -14399,6 +14399,28 @@ async function run(browser, vp) {
     return `USA 1863: ${r.inne} perioder lyfta; före landet fanns och utan kontakt: inga`;
   });
 
+  await check('upptäcktsvyn lyfter dimman i takt med kartkunskapens nivå (#3786)', async () => {
+    const r = await page.evaluate(async () => {
+      const { DiscoveryLayer } = await import('./js/layers/discovery.js');
+      const geometry = { type: 'Polygon', coordinates: [[[-45,-30],[45,-30],[45,30],[-45,30],[-45,-30]]] };
+      const layer = new DiscoveryLayer({ knowledge: [{ geometry, from: 1, to: 1, level: 0.5 }, { geometry, from: 2 }] });
+      layer.enabled = true;
+      layer._loadImages = () => {};
+      return [0, 1, 2].map(year => {
+        layer.update({ year });
+        layer._drawFog(1440, 720);
+        const c = layer.fogCanvas;
+        const alpha = c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data[3];
+        return { alpha, coverage: layer._coverage(), partial: layer.partialLevels.size > 0 };
+      });
+    });
+    const [fog, half, full] = r;
+    if (fog.alpha !== 255 || Math.abs(half.alpha - 127.5) > 0.5 || full.alpha !== 0 ||
+        !(fog.coverage < half.coverage && half.coverage < full.coverage) ||
+        fog.partial || !half.partial || full.partial) throw new Error(JSON.stringify(r));
+    return `Dimfri yta ${r.map(x => x.coverage).join(' → ')} %`;
+  });
+
   await check('upptäcktsvyn lyfter bara källbelagd kartkunskap under dess tid (#1072)', async () => {
     const r = await page.evaluate(async () => {
       const { DiscoveryLayer } = await import('./js/layers/discovery.js');

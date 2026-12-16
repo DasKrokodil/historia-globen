@@ -588,6 +588,7 @@
   "layer.discovery": "Viajes de descubrimiento",
   "layer.discoveryNote": "estilo de mapa antiguo con veleros, monstruos marinos y niebla basada en la evidencia cartográfica",
   "discovery.coverage": "Cobertura de los datos cartográficos actuales de los Viajes de descubrimiento: {percent} %",
+  "discovery.levelNote": "La niebla más tenue indica zonas cuya cartografía era aproximada o está menos documentada.",
   "discovery.coverageNote": "Los datos cartográficos combinan conocimiento cartográfico basado en fuentes con viajes e imperios que aún se están reelaborando. No miden todo el conocimiento humano.",
   "layer.keep": "Mantener mis capas mientras sigo algo",
   "layer.keepNote": "si no, se atenúan los Estados, las áreas y las religiones que no pertenecen a lo que sigue",
