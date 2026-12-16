@@ -1303,5 +1303,6 @@
   "daily.error": "Dagens fråga kunde inte hämtas. Försök igen.",
   "daily.retry": "Försök igen",
   "history.chooseDate": "Välj ett datum",
-  "history.nearest": "Närmast: {date}"
+  "history.nearest": "Närmast: {date}",
+  "discovery.noKnowledge": "Ingen kartpost gäller ännu för det här året. Filsidorna nedan gäller dekorationerna."
 }

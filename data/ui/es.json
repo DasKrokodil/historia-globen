@@ -1459,5 +1459,6 @@
   "daily.error": "No se pudo cargar la pregunta del día. Inténtelo de nuevo.",
   "daily.retry": "Intentar de nuevo",
   "history.chooseDate": "Elija una fecha",
-  "history.nearest": "Fecha más cercana: {date}"
+  "history.nearest": "Fecha más cercana: {date}",
+  "discovery.noKnowledge": "Todavía no hay ningún registro cartográfico para este año. Las páginas de archivo de abajo corresponden a las decoraciones."
 }

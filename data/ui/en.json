@@ -1459,5 +1459,6 @@
   "daily.error": "The question of the day could not be loaded. Please try again.",
   "daily.retry": "Try again",
   "history.chooseDate": "Choose a date",
-  "history.nearest": "Nearest date: {date}"
+  "history.nearest": "Nearest date: {date}",
+  "discovery.noKnowledge": "No cartographic record applies to this year yet. The file pages below are for the decorations."
 }

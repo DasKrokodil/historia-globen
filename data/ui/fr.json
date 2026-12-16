@@ -1459,5 +1459,6 @@
   "daily.error": "La question du jour n’a pas pu être chargée. Veuillez réessayer.",
   "daily.retry": "Réessayer",
   "history.chooseDate": "Choisissez une date",
-  "history.nearest": "Date la plus proche : {date}"
+  "history.nearest": "Date la plus proche : {date}",
+  "discovery.noKnowledge": "Aucune notice cartographique ne s’applique encore à cette année. Les pages de fichiers ci-dessous concernent les décorations."
 }

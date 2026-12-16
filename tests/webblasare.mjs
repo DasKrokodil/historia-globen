@@ -1452,6 +1452,23 @@ async function run(browser, vp) {
     return 'Hände, Pågick då och Strax före eller efter; rätt år, rätt världsdel och varje rad räknad en gång';
   });
 
+  await check('rikeskortet följer ett land från släktbanden (#3783)', async () => {
+    try {
+      await page.evaluate(() => { location.hash = '#y=1980&f=empire:sovjetunionen'; });
+      const links = page.locator('#detail .lineage [data-follow-place]');
+      const link = page.locator('#detail .lineage [data-follow-place="estland"]');
+      await link.waitFor({ state: 'visible', timeout: T.step });
+      if (await links.count() !== 15) throw new Error('väntade 15 landslänkar i Sovjetunionens släktband');
+      await link.click();
+      await page.waitForFunction(() => location.hash.includes('f=place:estland'), null, { timeout: T.step });
+      await page.waitForSelector('#detail .place-card-intro', { state: 'visible', timeout: T.step });
+      return 'Sovjetunionen → Estland i Fokus';
+    } finally {
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
+    }
+  });
+
   // #2770 (pilot ur #2158): en rad högst upp i rikeskortet hoppar till Dagens länder, som ligger flera skärmhöjder ner. Bara när riket har länder.
   await check('rikeskortet har en rad högst upp som hoppar till Dagens länder (#1448, #2770)', async () => {
     try {
@@ -14488,6 +14505,22 @@ async function run(browser, vp) {
       await page.waitForFunction(want => document.querySelector('#year-big')?.textContent.trim() === want, value, { timeout: T.step });
       await coverage.waitFor({ state: 'visible', timeout: T.step });
     };
+    // Årsbundna källor: dekorationssidorna är fasta, kartposternas sidor följer just årets intervall (#3787).
+    const discDoc = JSON.parse(fs.readFileSync(new URL('../data/upptackt.json', import.meta.url)));
+    const sourceDoc = JSON.parse(fs.readFileSync(new URL('../data/sources.json', import.meta.url)));
+    const sourceIndex = new Map(sourceDoc.sources.map(src => [src.id, src.url]));
+    for (const year of [1500, 1600, 1767, 1900]) {
+      await jump(String(year));
+      const active = (discDoc.knowledge ?? []).filter(k => k.from <= year && (k.to ?? Infinity) >= year);
+      const ids = [...new Set([...(discDoc.decorations ?? []).map(d => d.source), ...active.flatMap(k => k.sources ?? [])])];
+      const urls = ids.map(id => sourceIndex.get(id)).filter(Boolean);
+      await page.waitForFunction(want => JSON.stringify([...document.querySelectorAll('#religion-legend .rl-files a')].map(a => a.getAttribute('href'))) === JSON.stringify(want), urls, { timeout: T.step });
+      const noPost = page.locator('#religion-legend .rl-no-knowledge');
+      if ((await noPost.count()) !== Number(active.length === 0)) throw new Error(`fel besked om kartpost vid ${year}`);
+      if (active.length === 0 && !(await noPost.innerText()).includes('Ingen kartpost')) throw new Error('rå nyckel i tomt kartår');
+      const heading = await page.locator('#religion-legend [data-sect="images"] summary').textContent();
+      if (Number(heading.match(/\d+/)?.[0]) !== urls.length) throw new Error(`fel antal filsidor vid ${year}: ${heading}`);
+    }
     await jump('1500');
     const earlyCoverage = (await coverage.textContent()).trim();
     if (!/\d+ %/.test(earlyCoverage)) throw new Error(`mätaren saknar avrundad procent: ${earlyCoverage}`);
@@ -14509,6 +14542,10 @@ async function run(browser, vp) {
     if (!/^Så läser du vyn/.test((await sect('read').locator('summary').textContent()).trim())) throw new Error('rubriken Så läser du vyn saknas');
     if (!/^Kartbilder · \d+ filsidor/.test((await sect('images').locator('summary').textContent()).trim())) throw new Error('raden med antal filsidor saknas');
     if (!(await coverage.isVisible())) throw new Error('täckningsraden syns inte när avsnitten är hopfällda');
+    await sect('read').locator('summary').click();
+    const perspective = await sect('read').innerText();
+    if (!/europeisk kartografi/.test(perspective) || !/vår tolkning/.test(perspective) || !/obebodda/.test(perspective)) throw new Error('tradition, tolkning eller perspektivets begränsning saknas');
+    await sect('read').locator('summary').click();
     await sect('images').locator('summary').click();
     const small = await page.evaluate(() => [...document.querySelectorAll('#religion-legend .rl-files a')].filter(a => { const r = a.getBoundingClientRect(); return r.width < 24 || r.height < 24; }).length);
     if (small) throw new Error(`${small} filsidelänkar har en träffyta under 24 px`);
