@@ -14560,6 +14560,46 @@ async function run(browser, vp) {
 
   // #872: Europa är känt från vyns början. Utan riken och resor är dimman redan lyft över Europa vid tidslinjens början (Paris, Uppsala,
   // Moskva väster om Ural), men inte över Peking, Ankara eller Sibirien. Gränsen kommer ur data/upptackt-europa.json.
+  // Tabell 2 i 2026-12-15-kartkunskap-luckor-1072.md. Bara kartposter, utan resor, riken och hemregion.
+  const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579'];
+  const maps1700 = [...maps1600, 'australien-vastkust-1659'];
+  const maps1767 = [...maps1700, 'nordamerika-1755'];
+  const maps1800 = [...maps1767, 'sodra-stilla-havet-1777'];
+  const maps1900 = [...maps1800, 'sibirien-1827', 'usa-1839', 'centralasien-1839', 'ryska-fjarran-ostern-1844',
+    'kanada-sydost-1844', 'australien-kuster-1808', 'antarktis-wilkes-land-1844'];
+  // Lucka #3789: ändra östkustens förväntade värden för 1600 och 1700 när posterna läggs till.
+  for (const [year, expected, east, utah] of [
+    [1500, [], false, false], [1600, maps1600, false, false], [1700, maps1700, false, false],
+    [1767, maps1767, true, false], [1800, maps1800, true, false], [1900, maps1900, true, true],
+  ]) {
+    await check(`upptäcktsvyn visar rätt kartposter och provpunkter år ${year} (#3788)`, async () => {
+      const { ids, points } = await page.evaluate(async year => {
+        const { DiscoveryLayer } = await import('./js/layers/discovery.js');
+        const { inGeometry } = await import('./js/place-geo.js');
+        const { knowledge } = await (await fetch('data/upptackt.json')).json();
+        const layer = new DiscoveryLayer({ knowledge, home: { regions: [] } });
+        layer.enabled = true;
+        layer._loadImages = () => {};
+        layer.update({ year });
+        const ids = layer.lifted.map(g => knowledge.find(k => k.geometry === g)?.id).sort();
+        // Fasta provpunkter från Natural Earth 1:50m, avrundade stadskoordinater och punkter inom ytor.
+        const lifted = (lon, lat) => layer.lifted.some(g => inGeometry(g, lon, lat));
+        return { ids, points: {
+          Atlantkusten: lifted(-76.61, 39.28), 'Saint Lawrence': lifted(-71.25, 46.84),
+          Huron: lifted(-82, 45), Ohiodalen: lifted(-84.46, 39.16), Mississippi: lifted(-90.03, 35.14),
+          Hudsonbukten: lifted(-85, 60), Utah: lifted(-111.54, 39.5), 'Great Slave Lake': lifted(-114, 61.5),
+        } };
+      }, year);
+      if (JSON.stringify(ids) !== JSON.stringify([...expected].sort())) throw new Error(`Aktiva kartposter: ${ids.join(', ')}`);
+      const wanted = { Atlantkusten: east, 'Saint Lawrence': east, Huron: east, Ohiodalen: east,
+        Mississippi: east, Hudsonbukten: false, Utah: utah, 'Great Slave Lake': false };
+      for (const [name, value] of Object.entries(wanted)) {
+        if (points[name] !== value) throw new Error(`${name} ska vara ${value ? 'lyft' : 'i dimma'} år ${year}`);
+      }
+      return `${ids.length} kartposter, ${Object.keys(points).length} provpunkter`;
+    });
+  }
+
   await check('upptäcktsvyn lyfter dimman över Europa från vyns början (#872)', async () => {
     const r = await page.evaluate(async () => {
       const { DiscoveryLayer } = await import('./js/layers/discovery.js');
