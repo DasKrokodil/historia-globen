@@ -588,6 +588,7 @@
   "layer.discovery": "Grandes découvertes",
   "layer.discoveryNote": "style de carte ancienne avec voiliers, monstres marins et brouillard fondé sur les sources cartographiques",
   "discovery.coverage": "Couverture du fond cartographique actuel des Grandes découvertes : {percent} %",
+  "discovery.levelNote": "Une brume plus légère indique les régions dont la cartographie était approximative ou est moins bien documentée.",
   "discovery.coverageNote": "Le fond combine des connaissances cartographiques sourcées, des voyages et des empires encore en cours de refonte. Il ne mesure pas l’ensemble des connaissances humaines.",
   "layer.keep": "Garder mes calques pendant le suivi",
   "layer.keepNote": "sinon, les États, aires et religions qui ne concernent pas ce que vous suivez sont atténués",
@@ -1455,5 +1456,7 @@
   "daily.about": "Une question sur ce qui s’est passé au même moment, la même pour tous le même jour. La réponse affiche les sources. Sans points.",
   "daily.loading": "Chargement de la question du jour…",
   "daily.error": "La question du jour n’a pas pu être chargée. Veuillez réessayer.",
-  "daily.retry": "Réessayer"
+  "daily.retry": "Réessayer",
+  "history.chooseDate": "Choisissez une date",
+  "history.nearest": "Date la plus proche : {date}"
 }

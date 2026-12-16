@@ -588,6 +588,7 @@
   "layer.discovery": "Entdeckungsreisen",
   "layer.discoveryNote": "alter Kartenstil mit Segelschiffen, Seeungeheuern und Nebel nach dem Kartenuntergrund",
   "discovery.coverage": "Abdeckung in der aktuellen Kartengrundlage der Entdeckungsreisen: {percent} %",
+  "discovery.levelNote": "Dünnerer Nebel kennzeichnet Gebiete, die nur grob kartiert waren oder für die es weniger Belege gibt.",
   "discovery.coverageNote": "Die Kartengrundlage verbindet quellenbelegte Kartographie mit Reisen und Reichen, die noch überarbeitet werden. Sie misst nicht das gesamte menschliche Wissen.",
   "layer.keep": "Meine Ebenen beim Folgen behalten",
   "layer.keepNote": "sonst werden Staaten, Gebiete und Religionen abgeschwächt, die nicht zu dem gehören, dem Sie folgen",
@@ -1455,5 +1456,7 @@
   "daily.about": "Eine Frage dazu, was gleichzeitig geschah, am selben Tag für alle gleich. Die Antwort zeigt die Quellen. Keine Punkte.",
   "daily.loading": "Die Frage des Tages wird geladen…",
   "daily.error": "Die Frage des Tages konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
-  "daily.retry": "Erneut versuchen"
+  "daily.retry": "Erneut versuchen",
+  "history.chooseDate": "Wählen Sie ein Datum",
+  "history.nearest": "Nächstgelegenes Datum: {date}"
 }

@@ -48,7 +48,7 @@ import { list, urval, bredder, ALLTID } from './urval.mjs';
 import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
 import { provaTraffytor } from './traffytor.mjs';
-import { selectEventsForMonthDay } from '../js/date-events.js';
+import { selectEventsForMonthDay, nearestEventsForMonthDay } from '../js/date-events.js';
 import { isVisibleReview } from '../js/model.js';
 
 const require = createRequire(import.meta.url);
@@ -2423,6 +2423,56 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
     return 'sv/en/de/es/fr, datum, ordning, ren text, tangentbord, stängning, tomt och nätfel/återförsök';
   });
+  await check('Idag i historien: annat datum, närmaste årsdag och val i Platt vy (#3454)', async () => {
+    const events = JSON.parse(fs.readFileSync(new URL('../data/events.json', import.meta.url))).events.filter(e => isVisibleReview(e.review) && e.scope !== 'global');
+    const keys = [...new Set(events.map(e => /^(\d{4})-(\d{2}-\d{2})/.exec(e.edtf ?? '')?.[2]).filter(Boolean))];
+    const emptyDay = '02-02'; // Styrt tomt datum: provet överlever att alla kalenderdagar blir täckta i datan.
+    const exactDay = keys.find(k => k !== emptyDay && selectEventsForMonthDay(k, events, 2026).length > 1);
+    for (const e of events) if (e.edtf?.slice(5, 10) === emptyDay) e.precision = 9;
+    if (!exactDay || !emptyDay) throw new Error('testunderlaget saknar årsdagar eller tom dag');
+    const nearest = nearestEventsForMonthDay(emptyDay, events, 2026);
+    if (!nearest) throw new Error('testunderlaget saknar närmaste årsdag');
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route('**/data/genererat/handelser.json', async route => {
+        const response = await route.fetch(), doc = await response.json();
+        for (const e of doc.events) if (e.edtf?.slice(5, 10) === emptyDay) e.precision = 9;
+        await route.fulfill({ response, json: doc });
+      });
+      await tp.clock.setFixedTime(new Date(`2026-${emptyDay}T12:00:00Z`));
+      await tp.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const openHelp = async () => {
+        if (!await tp.locator('#btn-help').isVisible()) await tp.locator(await tp.locator('#more-toggle').isVisible() ? '#more-toggle' : '#btn-more').click();
+        await tp.locator('#btn-help').click();
+      };
+      await openHelp();
+      const section = tp.locator('[data-today-history]');
+      await section.waitFor({ state: 'visible' });
+      if (!(await section.locator('summary').innerText()).startsWith('Närmast:')) throw new Error('tom dag visar inte närmaste datum');
+      await section.locator('summary').click();
+      const ids = () => section.locator('ol button').evaluateAll(bs => bs.map(b => b.dataset.id));
+      if (JSON.stringify(await ids()) !== JSON.stringify(nearest.events.map(e => e.id))) throw new Error('fel närmaste årsdag');
+      const input = section.locator('input[type="date"]');
+      await input.fill(`2026-${exactDay}`); await input.dispatchEvent('change');
+      const expected = selectEventsForMonthDay(exactDay, events, 2026);
+      if (JSON.stringify(await ids()) !== JSON.stringify(expected.map(e => e.id))) throw new Error('datumvalet uppdaterar inte händelserna');
+      await input.focus(); if (!await input.evaluate(e => e === document.activeElement)) throw new Error('datumvalet saknar tangentbordsfokus');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('datumvalet ger horisontell scroll');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-datumval-historien.png`) });
+      await tp.keyboard.press('Escape');
+      // Samma datumval i Platt vy, där det första resultatet ska öppna rätt kort.
+      if (!await tp.locator('#btn-flat').isVisible() && await tp.locator('#more-toggle').isVisible()) await tp.locator('#more-toggle').click();
+      await tp.locator('#btn-flat').click();
+      await openHelp();
+      await section.locator('ol button').first().click();
+      await tp.locator('#detail').waitFor({ state: 'visible' });
+      if (!(await tp.locator('#detail').innerText()).includes(expected[0].title.sv)) throw new Error('datumvalet öppnade fel faktaruta i Platt vy');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'tom dag visar närmaste säkra årsdag; valt datum uppdaterar listan, tangentbord och Platt vy fungerar';
+    } finally { await tctx.close(); }
+  });
+
   await check('Idag i historien: säkra årsdagar och hopp till faktarutan (#489)', async () => {
     const events = JSON.parse(fs.readFileSync(new URL('../data/events.json', import.meta.url))).events.filter(e => e.review !== 'draft');
     const days = [...new Set(events.map(e => /^(\d{4})-(\d{2}-\d{2})/.exec(e.edtf ?? '')?.[2]).filter(Boolean))];
@@ -14452,6 +14502,28 @@ async function run(browser, vp) {
     return `USA 1863: ${r.inne} perioder lyfta; före landet fanns och utan kontakt: inga`;
   });
 
+  await check('upptäcktsvyn lyfter dimman i takt med kartkunskapens nivå (#3786)', async () => {
+    const r = await page.evaluate(async () => {
+      const { DiscoveryLayer } = await import('./js/layers/discovery.js');
+      const geometry = { type: 'Polygon', coordinates: [[[-45,-30],[45,-30],[45,30],[-45,30],[-45,-30]]] };
+      const layer = new DiscoveryLayer({ knowledge: [{ geometry, from: 1, to: 1, level: 0.5 }, { geometry, from: 2 }] });
+      layer.enabled = true;
+      layer._loadImages = () => {};
+      return [0, 1, 2].map(year => {
+        layer.update({ year });
+        layer._drawFog(1440, 720);
+        const c = layer.fogCanvas;
+        const alpha = c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data[3];
+        return { alpha, coverage: layer._coverage(), partial: layer.partialLevels.size > 0 };
+      });
+    });
+    const [fog, half, full] = r;
+    if (fog.alpha !== 255 || Math.abs(half.alpha - 127.5) > 0.5 || full.alpha !== 0 ||
+        !(fog.coverage < half.coverage && half.coverage < full.coverage) ||
+        fog.partial || !half.partial || full.partial) throw new Error(JSON.stringify(r));
+    return `Dimfri yta ${r.map(x => x.coverage).join(' → ')} %`;
+  });
+
   await check('upptäcktsvyn lyfter bara källbelagd kartkunskap under dess tid (#1072)', async () => {
     const r = await page.evaluate(async () => {
       const { DiscoveryLayer } = await import('./js/layers/discovery.js');
@@ -14541,6 +14613,46 @@ async function run(browser, vp) {
 
   // #872: Europa är känt från vyns början. Utan riken och resor är dimman redan lyft över Europa vid tidslinjens början (Paris, Uppsala,
   // Moskva väster om Ural), men inte över Peking, Ankara eller Sibirien. Gränsen kommer ur data/upptackt-europa.json.
+  // Tabell 2 i 2026-12-15-kartkunskap-luckor-1072.md. Bara kartposter, utan resor, riken och hemregion.
+  const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579'];
+  const maps1700 = [...maps1600, 'australien-vastkust-1659'];
+  const maps1767 = [...maps1700, 'nordamerika-1755'];
+  const maps1800 = [...maps1767, 'sodra-stilla-havet-1777'];
+  const maps1900 = [...maps1800, 'sibirien-1827', 'usa-1839', 'centralasien-1839', 'ryska-fjarran-ostern-1844',
+    'kanada-sydost-1844', 'australien-kuster-1808', 'antarktis-wilkes-land-1844'];
+  // Lucka #3789: ändra östkustens förväntade värden för 1600 och 1700 när posterna läggs till.
+  for (const [year, expected, east, utah] of [
+    [1500, [], false, false], [1600, maps1600, false, false], [1700, maps1700, false, false],
+    [1767, maps1767, true, false], [1800, maps1800, true, false], [1900, maps1900, true, true],
+  ]) {
+    await check(`upptäcktsvyn visar rätt kartposter och provpunkter år ${year} (#3788)`, async () => {
+      const { ids, points } = await page.evaluate(async year => {
+        const { DiscoveryLayer } = await import('./js/layers/discovery.js');
+        const { inGeometry } = await import('./js/place-geo.js');
+        const { knowledge } = await (await fetch('data/upptackt.json')).json();
+        const layer = new DiscoveryLayer({ knowledge, home: { regions: [] } });
+        layer.enabled = true;
+        layer._loadImages = () => {};
+        layer.update({ year });
+        const ids = layer.lifted.map(g => knowledge.find(k => k.geometry === g)?.id).sort();
+        // Fasta provpunkter från Natural Earth 1:50m, avrundade stadskoordinater och punkter inom ytor.
+        const lifted = (lon, lat) => layer.lifted.some(g => inGeometry(g, lon, lat));
+        return { ids, points: {
+          Atlantkusten: lifted(-76.61, 39.28), 'Saint Lawrence': lifted(-71.25, 46.84),
+          Huron: lifted(-82, 45), Ohiodalen: lifted(-84.46, 39.16), Mississippi: lifted(-90.03, 35.14),
+          Hudsonbukten: lifted(-85, 60), Utah: lifted(-111.54, 39.5), 'Great Slave Lake': lifted(-114, 61.5),
+        } };
+      }, year);
+      if (JSON.stringify(ids) !== JSON.stringify([...expected].sort())) throw new Error(`Aktiva kartposter: ${ids.join(', ')}`);
+      const wanted = { Atlantkusten: east, 'Saint Lawrence': east, Huron: east, Ohiodalen: east,
+        Mississippi: east, Hudsonbukten: false, Utah: utah, 'Great Slave Lake': false };
+      for (const [name, value] of Object.entries(wanted)) {
+        if (points[name] !== value) throw new Error(`${name} ska vara ${value ? 'lyft' : 'i dimma'} år ${year}`);
+      }
+      return `${ids.length} kartposter, ${Object.keys(points).length} provpunkter`;
+    });
+  }
+
   await check('upptäcktsvyn lyfter dimman över Europa från vyns början (#872)', async () => {
     const r = await page.evaluate(async () => {
       const { DiscoveryLayer } = await import('./js/layers/discovery.js');
