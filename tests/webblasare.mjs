@@ -1452,6 +1452,23 @@ async function run(browser, vp) {
     return 'Hände, Pågick då och Strax före eller efter; rätt år, rätt världsdel och varje rad räknad en gång';
   });
 
+  await check('rikeskortet följer ett land från släktbanden (#3783)', async () => {
+    try {
+      await page.evaluate(() => { location.hash = '#y=1980&f=empire:sovjetunionen'; });
+      const links = page.locator('#detail .lineage [data-follow-place]');
+      const link = page.locator('#detail .lineage [data-follow-place="estland"]');
+      await link.waitFor({ state: 'visible', timeout: T.step });
+      if (await links.count() !== 15) throw new Error('väntade 15 landslänkar i Sovjetunionens släktband');
+      await link.click();
+      await page.waitForFunction(() => location.hash.includes('f=place:estland'), null, { timeout: T.step });
+      await page.waitForSelector('#detail .place-card-intro', { state: 'visible', timeout: T.step });
+      return 'Sovjetunionen → Estland i Fokus';
+    } finally {
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
+    }
+  });
+
   // #2770 (pilot ur #2158): en rad högst upp i rikeskortet hoppar till Dagens länder, som ligger flera skärmhöjder ner. Bara när riket har länder.
   await check('rikeskortet har en rad högst upp som hoppar till Dagens länder (#1448, #2770)', async () => {
     try {

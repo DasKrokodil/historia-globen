@@ -108,6 +108,14 @@ test('kortet visar länderna som knappar med namn för skärmläsare, och i lekt
   assert.ok(!html.at(-1).includes('data-follow-place') && html.at(-1).includes('Sverige'), 'i lektionsläget är landet text');
   Panel.prototype.showFacts.call(make({ onFollowPlace() {} }), { ...opts, places: [] });
   assert.ok(!html.at(-1).includes('empire-places'), 'utan länder ingen lista');
+  const lineage = { groups: [], review: 'source-checked', successors: [
+    { name: { sv: 'Sverige' }, place: 'sverige' }, { name: { sv: 'Utan länk' } },
+  ] };
+  const ties = { ...opts, places: [], lineage };
+  Panel.prototype.showFacts.call(panel, ties);
+  assert.match(html.at(-1), /data-follow-place="sverige" aria-label="Följ Sverige">Sverige<\/button>, Utan länk/);
+  Panel.prototype.showFacts.call(make({ onFollowPlace() {}, followLocked: () => true }), ties);
+  assert.ok(!html.at(-1).includes('data-follow-place') && html.at(-1).includes('Sverige, Utan länk'));
 });
 
 test('de nya texterna finns på alla fem språken med samma platshållare', () => {

@@ -557,6 +557,9 @@ for p in sorted(DIST.rglob('*.js')):
 
 # 7. Filer som data pekar på
 empires = load('data/empires/index.json') if (DIST / 'data/empires/index.json').is_file() else None
+places_doc = load('data/platser.json') if (DIST / 'data/platser.json').is_file() else None
+country_ids = {p['id'] for p in (places_doc or {}).get('places', [])
+               if p.get('id') and p.get('type') == 'country' and p.get('review') != 'draft'}
 group_ids = {g.get('id') for g in (empires or {}).get('groups', [])}
 for g in (empires or {}).get('groups', []):
     v = g.get('vanished') or {}
@@ -569,6 +572,14 @@ for g in (empires or {}).get('groups', []):
     # Föregångare och efterträdare som är riken pekar på en grupp som finns (#72)
     ln = g.get('lineage') or {}  # släktband för ett rike som finns kvar (#1116)
     for x in v.get('predecessors', []) + v.get('successors', []) + ln.get('predecessors', []) + ln.get('successors', []):
+        if 'place' in x:
+            where = f"data/empires/index.json ({g.get('id')}, släktband)"
+            if 'group' in x:
+                err(f'{where}: place och group får inte kombineras')
+            if not isinstance(x['place'], str) or x['place'] not in country_ids:
+                err(f"{where}: place {x['place']} saknar publicerat landskort")
+            if not x.get('wikidata'):
+                err(f'{where}: place kräver ett kontrollerat Wikidata-id')
         if x.get('group') and x['group'] not in group_ids:
             err(f"data/empires/index.json ({g.get('id')}): gruppen {x['group']} finns inte")
     # Område som inte är en stat (#1300, areaKind): faktarutan är obligatorisk, och inget som hör till en stat
@@ -1256,7 +1267,6 @@ def country_warnings(inside):
 
 # 8f. Platser (#579): kurerade kort om platsers historia med dagens gräns som kontur. Händelserna ligger inom gränsen
 # (räknas vid körning i js/place-geo.js), så här kontrolleras källor, gräns och att det finns något att visa.
-places_doc = load('data/platser.json') if (DIST / 'data/platser.json').is_file() else None
 if places_doc is not None:
     validate_schema_file('data/platser.json', places_doc, 'platser.schema.json')
     # partOf är landets id (#1947, beslut 2026-11-18): landet finns, är ett land, har nameIn (frasen på kortet) och pekar inte vidare
