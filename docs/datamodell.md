@@ -793,6 +793,20 @@ En post i `files` är en sökväg från repots rot eller ett filnamn i `data/rou
 
 Etapper får överlappa i tid (till exempel när en flotta delas); varje pågående etapp får då ett skepp. `scripts/validate-site.py` kontrollerar varje rutt mot `schemas/route.schema.json`, att filerna i `files` finns och går att läsa, att vägarnas och etappernas källor finns i `sources.json` och att `event` finns i `events.json`. `tests/flodesmotor.test.mjs` kontrollerar `flow` (källor per period, `flowUnit`, formen på `people`).
 
+## `arter.json`: människogrupper och fynd (#3721)
+
+[Beslutet om alternativ D, punkt 12](beslut/2026-12-15-forstudie-svar-1877.md) skiljer artkorten från spridningslagret. Filen har `schema: "historia-globen/arter@1"`, `timeScope: "find"` och listan `species`. Varje post knyter en grupp till ett utvalt fynd eller en fyndserie. Gruppen för obestämda fynd är ingen egen art.
+
+| Fält | Innehåll |
+|---|---|
+| `id`, `name` | Stabil nyckel och namn på fem språk. Sortera efter namnet på valt språk. |
+| `marker`, `color` | Märket består av `shape` (circle, triangle, square, diamond, hexagon, cross eller ring) och en språkövergripande `letter`. Visa båda även när färgen i sexsiffrig hexkod används. |
+| `start`, `end` | Astronomiska år för fyndets datering. De anger aldrig gruppens uppkomst eller utdöende. Lika år är en ungefärlig tidsmarkör. Visa alltid dateringsförklaringen, särskilt vid minimiåldrar. Samma omräkning som i `spridning.json` nedan, 2001 minus uppgiven ålder i år, eller 1950 minus kalibrerat BP för Bawa Yawan. |
+| `place`, `find`, `dating` | Plats, vad som hittats och vad som faktiskt daterats, på sv, en, de, es och fr. |
+| `note` | Som i händelserna, med `kind`, `title` och `text`. Redovisa skilda dateringar öppet med `disagreement`. |
+| `image` | `null` tills en bild är kontrollerad. Ingen ersättningsbild eller ansiktsrekonstruktion ingår. |
+| `sources`, `review` | Minst ett id i `sources.json` per post. Granskningen avser det valda fyndet. |
+
 ## `spridning.json`: människans spridning (#1094)
 
 Antagna områden och vågor i förhistorien, som lagret Människans spridning (`js/layers/spread.js`) ritar. Allt är **tolkningar av källorna**, aldrig gränser eller vägar (beslutet på #1095, `docs/beslut/2026-11-13-osakerhetens-sprak-forhistoria.md`). Fyndplatserna är vanliga händelser i `handelser/fkr.json`; den här filen innehåller bara det som ligger mellan dem.

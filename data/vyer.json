@@ -106,7 +106,7 @@
     },
     "filter": { "sv": "Status", "en": "Status", "de": "Status", "fr": "Statut", "es": "Estado" },
     "all": { "sv": "Alla", "en": "All", "de": "Alle", "fr": "Tous", "es": "Todos" },
-    "draft": { "sv": "Ej färdiggranskad (utkast)", "en": "Not yet checked (draft)", "de": "Nicht fertig geprüft (Entwurf)", "fr": "Vérification inachevée (brouillon)", "es": "Revisión pendiente (borrador)" },
+    "draft": { "sv": "Ej färdiggranskad (utkast)", "en": "Review incomplete (draft)", "de": "Nicht fertig geprüft (Entwurf)", "fr": "Vérification inachevée (brouillon)", "es": "Revisión pendiente (borrador)" },
     "filtered": { "sv": "med statusen {status}", "en": "with the status {status}", "de": "mit dem Status {status}", "fr": "avec le statut {status}", "es": "con el estado {status}" }
   },
   "empireLegend": {
