@@ -380,6 +380,69 @@ def capital_point_problems(g):
     return found
 
 
+def knowledge_geometry_ok(geometry):
+    if not isinstance(geometry, dict) or geometry.get('type') not in ('Polygon', 'MultiPolygon'):
+        return False
+    coords = geometry.get('coordinates')
+    polygons = [coords] if geometry['type'] == 'Polygon' else coords
+    if not isinstance(polygons, list) or not polygons:
+        return False
+    for polygon in polygons:
+        if not isinstance(polygon, list) or not polygon:
+            return False
+        for ring in polygon:
+            if not isinstance(ring, list) or len(ring) < 4 or ring[0] != ring[-1]:
+                return False
+            for point in ring:
+                if not isinstance(point, list) or len(point) != 2 or any(type(v) not in (int, float) for v in point):
+                    return False
+                if not (-180 <= point[0] <= 180 and -90 <= point[1] <= 90):
+                    return False
+            if len(set(map(tuple, ring))) < 3:
+                return False
+    return True
+
+
+def validate_knowledge(entries, source_ids):
+    if not isinstance(entries, list):
+        err('data/upptackt.json: knowledge ska vara en lista')
+        return
+    seen = set()
+    for i, entry in enumerate(entries):
+        where = f'data/upptackt.json (knowledge[{i}])'
+        if not isinstance(entry, dict):
+            err(f'{where}: posten ska vara ett objekt')
+            continue
+        key = entry.get('id')
+        if not isinstance(key, str) or not key.strip():
+            err(f'{where}: id saknas')
+        else:
+            where = f'data/upptackt.json (knowledge[{i}], {key})'
+            if key in seen:
+                err(f'{where}: dubblerat id')
+            seen.add(key)
+        start = entry.get('from')
+        end = entry.get('to', start)
+        if type(start) is not int or type(end) is not int or start > end:
+            err(f'{where}: from och eventuellt to ska vara heltalsår med from ≤ to')
+        level = entry.get('level', 1)
+        if type(level) not in (int, float) or not 0 < level <= 1:
+            err(f'{where}: level ska vara ett tal större än 0 och högst 1')
+        if not knowledge_geometry_ok(entry.get('geometry')):
+            err(f'{where}: geometry kräver Polygon eller MultiPolygon med slutna ringar och giltiga koordinater')
+        sources = entry.get('sources')
+        if not isinstance(sources, list) or not sources:
+            err(f'{where}: sources ska vara en lista med minst en källa')
+        else:
+            for source in sources:
+                if not isinstance(source, str) or source not in source_ids:
+                    err(f'{where}: källan {source} finns inte i sources.json')
+        note = entry.get('note')
+        for lang in ('sv', 'en'):
+            if not isinstance(note, dict) or not isinstance(note.get(lang), str) or not note[lang].strip():
+                err(f'{where}: note.{lang} saknas')
+
+
 def religion_card_problems(doc, source_ids):
     """Tro utan stat (#2615): ett kort utan snapshots ska ha status, sensitivity och facts med timeframe; alla källor i
     faktarutorna (även tidsramens) ska finnas i sources.json. Ger en lista med fel som text, tom när allt stämmer."""
@@ -646,6 +709,8 @@ for path, r in routes:
 for d in (discovery or {}).get('decorations', []):
     if d.get('source') and d['source'] not in src_ids:
         err(f"data/upptackt.json ({d.get('id')}): källan {d['source']} finns inte i sources.json")
+if discovery is not None:
+    validate_knowledge(discovery.get('knowledge'), src_ids)
 for row, part in image_slices:
     for s in part.get('sources', []) if isinstance(part.get('sources'), list) else []:
         if s not in src_ids:
