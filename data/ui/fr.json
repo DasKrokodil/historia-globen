@@ -1470,5 +1470,9 @@
   "daily.retry": "Réessayer",
   "history.chooseDate": "Choisissez une date",
   "history.nearest": "Date la plus proche : {date}",
-  "discovery.noKnowledge": "Aucune notice cartographique ne s’applique encore à cette année. Les pages de fichiers ci-dessous concernent les décorations."
+  "discovery.noKnowledge": "Aucune notice cartographique ne s’applique encore à cette année. Les pages de fichiers ci-dessous concernent les décorations.",
+  "theme.book.contents": "Sommaire",
+  "theme.book.cover": "Couverture",
+  "theme.book.chapter": "Chapitre {n} sur {total}",
+  "theme.book.openFirst": "Ouvrir le premier chapitre ({year})"
 }

@@ -1314,5 +1314,9 @@
   "daily.retry": "Försök igen",
   "history.chooseDate": "Välj ett datum",
   "history.nearest": "Närmast: {date}",
-  "discovery.noKnowledge": "Ingen kartpost gäller ännu för det här året. Filsidorna nedan gäller dekorationerna."
+  "discovery.noKnowledge": "Ingen kartpost gäller ännu för det här året. Filsidorna nedan gäller dekorationerna.",
+  "theme.book.contents": "Innehåll",
+  "theme.book.cover": "Omslag",
+  "theme.book.chapter": "Kapitel {n} av {total}",
+  "theme.book.openFirst": "Öppna första kapitlet ({year})"
 }

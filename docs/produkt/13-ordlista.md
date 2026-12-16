@@ -89,6 +89,7 @@ Eleven ska inte tro att land och rike är samma sak. Orden nedan beskriver **hur
 | **Nation** | En **grupp människor** som delar identitet, ofta språk och historia, eller medborgarskap i en stat; alltså människorna, inte området. En stat kan rymma flera nationer, och en nation kan bo i flera stater. Ordet är **inget begrepp i gränssnittet** och ingen datatyp, och det används inte som synonym till land. Används det i en text ska det betyda folket. | inget fält |
 | **Region** | **Världsdel** (Europa, Asien, Afrika, Amerika, Oceanien), som förut. Används inte om landskap, delstater eller andra delar av ett land; de är platser med en egen typ. | `REGIONS` i `js/model.js`, `region.<id>` i `data/ui/` |
 | **Tema** | Ett namngivet **urval av befintliga händelser** med en introduktion, till exempel teknik. Har ingen gräns och inget område; händelserna kan ligga var som helst i världen. Skilt från en plats (urval efter gräns) och från en epok (ett tidsspann). | `data/teman.json`, fokus av typen `theme` (`js/focus/theme.js`), `theme.*` i `data/ui/` |
+| **Kapitel** | En befintlig händelse i ett tema, i tidsordning. Temaboken har omslag, Innehåll och kapitelsidor. "Kapitel X av Y" anger platsen i urvalet; Föregående/Nästa finns i fokusraden. | `js/focus/theme.js`, `js/ui/panel.js`, `theme.book.*` i `data/ui/` |
 
 **Varför orden hålls isär:** dagens gräns läst som en gammal gräns ger fel bild ("Sverige har alltid sett ut så"), och ett rike läst som ett land ger samma fel åt andra hållet. Rikets kontur och landets kontur ser olika ut på kartan av samma skäl.
 

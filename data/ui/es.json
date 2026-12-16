@@ -1470,5 +1470,9 @@
   "daily.retry": "Intentar de nuevo",
   "history.chooseDate": "Elija una fecha",
   "history.nearest": "Fecha más cercana: {date}",
-  "discovery.noKnowledge": "Todavía no hay ningún registro cartográfico para este año. Las páginas de archivo de abajo corresponden a las decoraciones."
+  "discovery.noKnowledge": "Todavía no hay ningún registro cartográfico para este año. Las páginas de archivo de abajo corresponden a las decoraciones.",
+  "theme.book.contents": "Contenido",
+  "theme.book.cover": "Portada",
+  "theme.book.chapter": "Capítulo {n} de {total}",
+  "theme.book.openFirst": "Abrir el primer capítulo ({year})"
 }

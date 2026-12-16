@@ -28,7 +28,7 @@ export function entry(app) {
     const turnedOn = f.layersOn?.length ? `. ${ui('theme.layersOn', { layers: f.layersOn.join(', ') })}` : '';
     return {
       text: `${events}${linesText}${turnedOn}`,
-      start: { text: ui('theme.scope.start', { year }) },
+      start: { text: ui('theme.book.openFirst', { year }) },
       lines: !lines ? null : { text: ui(f.linesOnly && !layerOff ? 'theme.lines.all' : 'theme.lines.theme'),
         note: layerOff ? ui('theme.lines.off', { layer: ui('layer.routes') }) : ui(f.linesOnly ? 'theme.lines.onlyTheme' : 'theme.lines.everything') },
     };
@@ -40,34 +40,35 @@ export function entry(app) {
     const year = app.timeline.year;
     return [...f.themeEvents].reverse().find(e => e.start <= year) ?? null;
   }
+  // Bokens kapitel är befintliga händelser. Ingen separat karta, data eller uppspelningsmodell (#3652).
+  panel.themeChapterFor = e => {
+    const f = app.state.focus;
+    if (f?.type !== 'theme') return null;
+    const index = f.themeEvents.findIndex(row => row.id === e.id);
+    return index < 0 ? null : { n: index + 1, total: f.themeEvents.length, contents: () => showCard(f, true) };
+  };
+  function openChapter(f, id) {
+    const e = f.themeEvents.find(row => row.id === id);
+    if (!e || app.state.focus !== f) return;
+    app.timeline.pause?.();
+    app.timeline.year = Math.round(e.start);
+    app.select(e.id, false);
+    $('detail').querySelector('h3')?.focus({ preventScroll: true });
+  }
   /** Temats introduktionskort (#398), med händelserna i tidsordning. Knappen Fakta i fokusraden öppnar det igen. */
-  function showCard(f) {
+  function showCard(f, contents = true) {
+    const currentId = currentEvent(f)?.id ?? null;
     app.store.setSelected(null);
     panel.showSelection({ label: ui('theme.label'), name: f.theme.name, intro: f.theme.intro, notes: [ui('theme.filters')],
-      summary: ui('theme.contents', { count: f.themeEvents.length }), currentId: currentEvent(f)?.id ?? null, events: f.themeEvents, sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
-      scope: { ...scopeOf(f), onStart: () => startAtFirst(f), onToggleLines: () => toggleLines(f) } });
+      summary: ui('theme.contents', { count: f.themeEvents.length }), currentId, events: f.themeEvents, sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
+      scope: { ...scopeOf(f), onStart: () => openChapter(f, f.themeEvents[0].id), onToggleLines: () => toggleLines(f),
+        book: { page: contents ? 'contents' : 'cover', onSwitch: () => showCard(f, !contents), onEvent: id => openChapter(f, id) } } });
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     $('app').classList.add('has-detail');
   }
   /** Raderna om linjerna i det öppna kortet ritas om (växeln eller lagret har ändrats) utan att kortet ritas om. */
   function syncScope(f) {
     if (app.state.focus === f) panel.setSelectionScope(scopeOf(f));
-  }
-  /**
-   * Börja vid första händelsen (#3465): tiden går till temats första år (timeline klämmer det mot fokusspannet) och globen vänder sig dit.
-   * Flyttas året visas raden "Vi hoppade från … till … · Tillbaka till …" (jump-back, #997, #3467), som när temat börjar.
-   */
-  function startAtFirst(f) {
-    const go = () => {
-      app.timeline.pause?.();
-      app.playback.startAt(Math.round(f.from));
-      app.timeline.year = Math.round(f.from);
-      const first = f.themeEvents.find(hasPoint);
-      if (first) { app.globe.flyTo(first._lat, first._lon); app.flatMap.reveal?.(first._lat, first._lon); }
-      app.refresh();
-    };
-    if (!app.jumpBack || Math.abs(app.timeline.year - Math.round(f.from)) < 0.5) { go(); return; }
-    app.jumpBack.run(go, $('detail').querySelector('[data-scope-start]') ?? undefined, { fromTo: true });
   }
   /**
    * Växeln Visa temats linjer / Visa alla linjer (#3465). Visa temats linjer slår också på lagret Resor och handelsvägar om det är av,

@@ -4556,3 +4556,16 @@ span.theme-event:hover { background: none; outline: none; }
   .app:not(.lesson):not(.touring):not(.focusing):has(.year-tip:not([hidden])) #funfact { display: none; }
   .year-tip-close { margin: -24px 0 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 1px; }
 }
+
+/* Temaboken (#3652) använder faktarutans befintliga sida/dragbara ark. Ingen ny yta eller sidvändningsanimation. */
+#detail.detail-theme-book[data-book-page="cover"] { border-color: var(--brass); }
+.detail-theme-book .theme-book-switch, .detail-theme-book .theme-book-chapter .link-btn { box-sizing: border-box; min-height: 44px; padding: 8px 4px; }
+.theme-book-chapter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--card-accent); font: 500 13px/1.4 var(--f-mono); }
+.theme-book-pages[hidden] { display: none; }
+.detail-theme-book .theme-scope-actions .chip-btn { min-height: 44px; }
+@media (min-width: 1101px) and (min-height: 481px) {
+  .app.app.focusing.focus-var #detail.detail-theme-book { max-height: min(42dvh, calc(100dvh - var(--focus-top) - 208px)); }
+}
+@media (min-width: 761px) and (max-height: 480px) {
+  .app.app.focusing.focus-var #detail.detail-theme-book { max-height: calc(100dvh - var(--focus-top) - 48px); }
+}
