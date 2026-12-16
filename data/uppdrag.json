@@ -54,7 +54,7 @@
       "reflection": {
         "sv": "Dina tre händelser hände ungefär samtidigt. Hur vet vi när de hände: från en text, från ett fynd i jorden eller från en berättelse som skrevs ner senare? Titta i faktarutan och i källorna nedan.",
         "en": "Your three events happened at about the same time. How do we know when they happened: from a text, from a find in the ground or from a story that was written down later? Look at the fact box and the sources below.",
-        "de": "Deine drei Ereignisse geschahen ungefähr gleichzeitig. Woher wissen wir, wann sie geschahen: aus einem Text, aus einem Fund im Boden oder aus einer Geschichte, die erst später aufgeschrieben wurde? Sieh dir den Faktenkasten und die Quellen unten an.",
+        "de": "Deine drei Ereignisse geschahen ungefähr gleichzeitig. Woher wissen wir, wann sie geschahen: aus einem Text, aus einem Fund im Boden oder aus einer Geschichte, die erst später aufgeschrieben wurde? Sieh dir das Faktenfeld und die Quellen unten an.",
         "es": "Tus tres acontecimientos ocurrieron más o menos al mismo tiempo. ¿Cómo sabemos cuándo ocurrieron: por un texto, por un hallazgo bajo tierra o por un relato que se escribió más tarde? Mira la ficha y las fuentes de abajo.",
         "fr": "Tes trois événements se sont produits à peu près au même moment. Comment savons-nous quand ils se sont produits : grâce à un texte, à une découverte dans le sol ou à un récit écrit plus tard ? Regarde la fiche et les sources ci-dessous."
       }
@@ -76,16 +76,16 @@
       "task": {
         "sv": "Hitta tre händelser i tre olika världsdelar som pågick år 1945, det sista året av andra världskriget. Öppna en händelse på globen eller i Samtidigt och tryck på Lägg till i jakten.",
         "en": "Find three events on three different continents that were going on in 1945, the last year of the Second World War. Open an event on the globe or in Meanwhile and press Add to the hunt.",
-        "de": "Finden Sie drei Ereignisse auf drei verschiedenen Kontinenten, die im Jahr 1945 stattfanden, dem letzten Jahr des Zweiten Weltkriegs. Öffnen Sie ein Ereignis auf dem Globus oder unter Gleichzeitig und drücken Sie auf Zur Jagd hinzufügen.",
+        "de": "Finden Sie drei Ereignisse auf drei verschiedenen Kontinenten, die im Jahr 1945 im Gange waren, dem letzten Jahr des Zweiten Weltkriegs. Öffnen Sie ein Ereignis auf dem Globus oder unter Gleichzeitig und drücken Sie auf Zur Jagd hinzufügen.",
         "es": "Encuentre tres acontecimientos en tres continentes distintos que tuvieron lugar en 1945, el último año de la Segunda Guerra Mundial. Abra un acontecimiento en el globo o en Al mismo tiempo y pulse Añadir a la caza.",
-        "fr": "Trouvez trois événements sur trois continents différents qui ont eu lieu en 1945, la dernière année de la Seconde Guerre mondiale. Ouvrez un événement sur le globe ou dans Au même moment et appuyez sur Ajouter à la chasse."
+        "fr": "Trouvez trois événements sur trois continents différents qui étaient en cours en 1945, la dernière année de la Seconde Guerre mondiale. Ouvrez un événement sur le globe ou dans Au même moment et appuyez sur Ajouter à la chasse."
       },
       "reflection": {
         "sv": "Dina tre händelser pågick år 1945, i tre olika världsdelar. Började de före kriget eller under det? Hängde de ihop med kriget, eller hände de vid sidan av det? Titta i faktarutan och i källorna nedan.",
         "en": "Your three events were going on in 1945, on three different continents. Did they begin before the war or during it? Were they connected to the war, or did they happen alongside it? Look at the fact box and the sources below.",
-        "de": "Ihre drei Ereignisse fanden im Jahr 1945 auf drei verschiedenen Kontinenten statt. Begannen sie vor dem Krieg oder während des Krieges? Hingen sie mit dem Krieg zusammen, oder geschahen sie unabhängig davon? Sehen Sie sich den Faktenkasten und die Quellen unten an.",
+        "de": "Ihre drei Ereignisse waren im Jahr 1945 auf drei verschiedenen Kontinenten im Gange. Begannen sie vor dem Krieg oder während des Krieges? Hingen sie mit dem Krieg zusammen, oder geschahen sie unabhängig davon? Sehen Sie sich das Faktenfeld und die Quellen unten an.",
         "es": "Sus tres acontecimientos tuvieron lugar en 1945, en tres continentes distintos. ¿Empezaron antes de la guerra o durante ella? ¿Tenían relación con la guerra o sucedieron al margen de ella? Mire la ficha y las fuentes de abajo.",
-        "fr": "Vos trois événements ont eu lieu en 1945, sur trois continents différents. Ont-ils commencé avant la guerre ou pendant celle-ci ? Étaient-ils liés à la guerre, ou se sont-ils produits en marge de celle-ci ? Regardez la fiche et les sources ci-dessous."
+        "fr": "Vos trois événements étaient en cours en 1945, sur trois continents différents. Ont-ils commencé avant la guerre ou pendant celle-ci ? Étaient-ils liés à la guerre, ou se sont-ils produits en marge de celle-ci ? Regardez la fiche et les sources ci-dessous."
       }
     },
     {
@@ -112,7 +112,7 @@
       "reflection": {
         "sv": "Dina tre händelser pågick år 1962, i tre olika världsdelar. Hängde de ihop med motsättningen mellan USA och Sovjetunionen, eller hände de vid sidan av den? Titta i faktarutan och i källorna nedan.",
         "en": "Your three events were going on in 1962, on three different continents. Were they connected to the conflict between the United States and the Soviet Union, or did they happen alongside it? Look at the fact box and the sources below.",
-        "de": "Ihre drei Ereignisse fanden im Jahr 1962 auf drei verschiedenen Kontinenten statt. Hingen sie mit dem Gegensatz zwischen den USA und der Sowjetunion zusammen, oder geschahen sie unabhängig davon? Sehen Sie sich den Faktenkasten und die Quellen unten an.",
+        "de": "Ihre drei Ereignisse fanden im Jahr 1962 auf drei verschiedenen Kontinenten statt. Hingen sie mit dem Gegensatz zwischen den USA und der Sowjetunion zusammen, oder geschahen sie unabhängig davon? Sehen Sie sich das Faktenfeld und die Quellen unten an.",
         "es": "Sus tres acontecimientos tuvieron lugar en 1962, en tres continentes distintos. ¿Tenían relación con el enfrentamiento entre Estados Unidos y la Unión Soviética o sucedieron al margen de él? Mire la ficha y las fuentes de abajo.",
         "fr": "Vos trois événements ont eu lieu en 1962, sur trois continents différents. Étaient-ils liés à l’opposition entre les États-Unis et l’Union soviétique, ou se sont-ils produits en marge de celle-ci ? Regardez la fiche et les sources ci-dessous."
       }
@@ -141,7 +141,7 @@
       "reflection": {
         "sv": "Dina tre händelser pågick år 1917, i tre olika världsdelar. Hängde de ihop med det som hände i Sverige, eller hände de vid sidan av det? Titta i faktarutan och i källorna nedan.",
         "en": "Your three events were going on in 1917, on three different continents. Were they connected to what happened in Sweden, or did they happen alongside it? Look at the fact box and the sources below.",
-        "de": "Ihre drei Ereignisse fanden im Jahr 1917 auf drei verschiedenen Kontinenten statt. Hingen sie mit dem zusammen, was in Schweden geschah, oder geschahen sie unabhängig davon? Sehen Sie sich den Faktenkasten und die Quellen unten an.",
+        "de": "Ihre drei Ereignisse fanden im Jahr 1917 auf drei verschiedenen Kontinenten statt. Hingen sie mit dem zusammen, was in Schweden geschah, oder geschahen sie unabhängig davon? Sehen Sie sich das Faktenfeld und die Quellen unten an.",
         "es": "Sus tres acontecimientos tuvieron lugar en 1917, en tres continentes distintos. ¿Tenían relación con lo que ocurría en Suecia o sucedieron al margen de ello? Mire la ficha y las fuentes de abajo.",
         "fr": "Vos trois événements ont eu lieu en 1917, sur trois continents différents. Étaient-ils liés à ce qui se passait en Suède, ou se sont-ils produits en marge ? Regardez la fiche et les sources ci-dessous."
       }
@@ -170,7 +170,7 @@
       "reflection": {
         "sv": "Dina tre händelser pågick år 1956, i tre olika världsdelar. Hängde de ihop med flykten från Ungern, eller hände de vid sidan av den? Titta i faktarutan och i källorna nedan.",
         "en": "Your three events were going on in 1956, on three different continents. Were they connected to the flight from Hungary, or did they happen alongside it? Look at the fact box and the sources below.",
-        "de": "Ihre drei Ereignisse fanden im Jahr 1956 auf drei verschiedenen Kontinenten statt. Hingen sie mit der Flucht aus Ungarn zusammen, oder geschahen sie unabhängig davon? Sehen Sie sich den Faktenkasten und die Quellen unten an.",
+        "de": "Ihre drei Ereignisse fanden im Jahr 1956 auf drei verschiedenen Kontinenten statt. Hingen sie mit der Flucht aus Ungarn zusammen, oder geschahen sie unabhängig davon? Sehen Sie sich das Faktenfeld und die Quellen unten an.",
         "es": "Sus tres acontecimientos tuvieron lugar en 1956, en tres continentes distintos. ¿Tenían relación con la huida de Hungría o sucedieron al margen de ella? Mire la ficha y las fuentes de abajo.",
         "fr": "Vos trois événements ont eu lieu en 1956, sur trois continents différents. Étaient-ils liés à l’exode hors de Hongrie, ou se sont-ils produits en marge de celui-ci ? Regardez la fiche et les sources ci-dessous."
       }
