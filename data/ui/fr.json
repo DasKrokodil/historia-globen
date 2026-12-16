@@ -588,6 +588,7 @@
   "layer.discovery": "Grandes découvertes",
   "layer.discoveryNote": "style de carte ancienne avec voiliers, monstres marins et brouillard fondé sur les sources cartographiques",
   "discovery.coverage": "Couverture du fond cartographique actuel des Grandes découvertes : {percent} %",
+  "discovery.levelNote": "Une brume plus légère indique les régions dont la cartographie était approximative ou est moins bien documentée.",
   "discovery.coverageNote": "Le fond combine des connaissances cartographiques sourcées, des voyages et des empires encore en cours de refonte. Il ne mesure pas l’ensemble des connaissances humaines.",
   "layer.keep": "Garder mes calques pendant le suivi",
   "layer.keepNote": "sinon, les États, aires et religions qui ne concernent pas ce que vous suivez sont atténués",

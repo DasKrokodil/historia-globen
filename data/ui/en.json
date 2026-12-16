@@ -588,6 +588,7 @@
   "layer.discovery": "Voyages of discovery",
   "layer.discoveryNote": "old map style with sailing ships, sea monsters and fog based on the map evidence",
   "discovery.coverage": "Coverage in the current map data for Voyages of discovery: {percent}%",
+  "discovery.levelNote": "Thinner fog marks areas where mapping was approximate or is less well documented.",
   "discovery.coverageNote": "The map data combines sourced cartographic knowledge with journeys and empires that are still being reworked. It is not a measure of all human knowledge.",
   "layer.keep": "Keep my layers while I follow something",
   "layer.keepNote": "otherwise states, areas and religions that do not belong to what you follow are dimmed",
