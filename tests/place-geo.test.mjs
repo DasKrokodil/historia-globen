@@ -410,3 +410,13 @@ test('Ukrainas landskort följer kartbesluten om Krim och de fyra regionerna (#1
   }
   assert.equal(inGeometry(geometry, 39.000, 45.020), false, 'Krasnodar');
 });
+
+test('regionkortens kustmarginal tar inte med grannregionernas händelser (#3751)', () => {
+  const nsw = idsIn('new-south-wales'), kyoto = idsIn('kyoto');
+  assert.ok(nsw.has('cook-nar-australien'));
+  assert.ok(!nsw.has('mabodomen') && !nsw.has('stillahavskabeln-blir-klar-1902'));
+  assert.ok(kyoto.has('kyotoprotokollet') && !kyoto.has('todai-ji-stora-buddha-752'));
+  assert.ok(idsIn('kalifornien').has('ockupationen-av-alcatraz-1969'));
+  assert.ok(idsIn('vastra-kapprovinsen').has('blombosgrottan'));
+  assert.ok(idsIn('cusco').has('machu-picchu'));
+});
