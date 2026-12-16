@@ -1450,5 +1450,10 @@
   "quote.strip.more": "Afficher tout",
   "quote.strip.close": "Masquer la citation du jour (reste sous Plus)",
   "quote.restoreStrip": "Afficher de nouveau la citation sous l’année",
-  "quote.strip.originalLang": "Afficher l’original ({lang})"
+  "quote.strip.originalLang": "Afficher l’original ({lang})",
+  "daily.title": "Question du jour",
+  "daily.about": "Une question sur ce qui s’est passé au même moment, la même pour tous le même jour. La réponse affiche les sources. Sans points.",
+  "daily.loading": "Chargement de la question du jour…",
+  "daily.error": "La question du jour n’a pas pu être chargée. Veuillez réessayer.",
+  "daily.retry": "Réessayer"
 }

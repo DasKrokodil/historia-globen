@@ -1450,5 +1450,10 @@
   "quote.strip.more": "Ganz anzeigen",
   "quote.strip.close": "Zitat des Tages ausblenden (bleibt unter Mehr)",
   "quote.restoreStrip": "Zitat wieder unter der Jahreszahl anzeigen",
-  "quote.strip.originalLang": "Original anzeigen ({lang})"
+  "quote.strip.originalLang": "Original anzeigen ({lang})",
+  "daily.title": "Frage des Tages",
+  "daily.about": "Eine Frage dazu, was gleichzeitig geschah, am selben Tag für alle gleich. Die Antwort zeigt die Quellen. Keine Punkte.",
+  "daily.loading": "Die Frage des Tages wird geladen…",
+  "daily.error": "Die Frage des Tages konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+  "daily.retry": "Erneut versuchen"
 }

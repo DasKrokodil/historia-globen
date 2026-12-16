@@ -1450,5 +1450,10 @@
   "quote.strip.more": "Show all",
   "quote.strip.close": "Hide the quote of the day (still available under More)",
   "quote.restoreStrip": "Show the quote under the year again",
-  "quote.strip.originalLang": "Show original ({lang})"
+  "quote.strip.originalLang": "Show original ({lang})",
+  "daily.title": "Question of the day",
+  "daily.about": "One question about what happened at the same time, the same for everyone on the same day. The answer shows the sources. No score.",
+  "daily.loading": "Loading the question of the day…",
+  "daily.error": "The question of the day could not be loaded. Please try again.",
+  "daily.retry": "Try again"
 }
