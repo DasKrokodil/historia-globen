@@ -179,3 +179,44 @@ test('slavhandelns flöde i datan: Beninbukten–Karibien håller ihop med käll
   l.update({ year: 1600 });
   assert.equal(l.flowCount(), 0, 'före 1650 finns ingen källa och därmed inga prickar');
 });
+
+test('fem regionpar använder hela årtionden till 1849 utan att dubbelräkna Brasilien (#3749)', () => {
+  const routes = read('data/routes/slavhandeln.json').routes;
+  const brazil = routes.find(r => r.id === 'slavhandel-angola-brasilien');
+  const regions = routes.find(r => r.id === 'slavhandel-regionpar');
+  assert.equal(brazil.legs[1].flow, undefined);
+  assert.equal(regions.legs.length, 4);
+  // Data8, summor av anlända och ombordförda avrundade till personer, kolumner F–BM.
+  const luanda = [13.23, -8.8], brazilEnd = [-38.6, -13.05], caribbean = [-76.8, 17.92];
+  const expected = [
+    [luanda, brazilEnd, 2431464, 2676171],
+    [[8.358, 3.933], caribbean, 1034856, 1263195],
+    [luanda, caribbean, 1063086, 1199571],
+    [[2.1, 6.25], brazilEnd, 999938, 1066015],
+    [[-1.249986, 5.110372], caribbean, 794317, 916352],
+  ];
+  for (const [i, leg] of [brazil.legs[0], ...regions.legs].entries()) {
+    const [start, end, arrived, embarked] = expected[i];
+    assert.deepEqual(leg.path[0], start);
+    assert.deepEqual(leg.path.at(-1), end);
+    let lo = 0, hi = 0, prev = 1649;
+    for (const p of leg.flow) {
+      assert.ok(p.from > prev && p.from % 10 === 0 && p.to === p.from + 9 && p.to <= 1849);
+      prev = p.to;
+      lo += p.people[0];
+      hi += p.people[1];
+    }
+    assert.ok(lo <= arrived && arrived - lo < 1000 * leg.flow.length);
+    assert.ok(hi >= embarked && hi - embarked < 1000 * leg.flow.length);
+  }
+  const layer = new LinesLayer([regions]);
+  layer.update({ year: 1750 });
+  assert.equal(layer.flowCount(), 0);
+  layer.flowOn = true;
+  layer.setFlowOverlay(read('tests/fixtures/flodesprov.json'));
+  layer.update({ year: 1750 });
+  assert.equal(layer.flowCount(), 0, 'inga källvärden bland provdata');
+  layer.setFlowOverlay(null);
+  layer.update({ year: 1750 });
+  assert.ok(layer.flowCount() > 0);
+});
