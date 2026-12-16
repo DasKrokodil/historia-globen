@@ -1077,7 +1077,8 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
   };
   const showDateResult = (date, year, found) => {
     if (!result || !summary || !list) return;
-    summary.textContent = ui(date ? 'jump.dateResult' : 'jump.yearResult', {
+    const resultKey = (date ? 'jump.dateResult' : 'jump.yearResult') + (found.length === 1 ? '.one' : ''); // singular vid en träff
+    summary.textContent = ui(resultKey, {
       date: date ? formatDate(date) : '', year: formatYear(year), count: found.length,
     });
     list.replaceChildren(...found.slice(0, 5).map(event => {
