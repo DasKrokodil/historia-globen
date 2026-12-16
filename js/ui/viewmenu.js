@@ -105,6 +105,7 @@ export class ExtraMenu {
       b.focus = opts => (!narrow.matches && !this.isOpen ? toggle.focus(opts) : own(opts));
     }
     narrow.addEventListener('change', () => this.set(false));
+    addEventListener('resize', () => this.fit());
   }
 
   get isOpen() { return this.wrap.classList.contains('extra-open'); }
@@ -114,7 +115,19 @@ export class ExtraMenu {
     this.toggle.setAttribute('aria-expanded', String(open));
     if (open) {
       this.onOpen(); // som Meny (#3533)
+      this.fit();
       this.menu.querySelector('button')?.focus({ preventScroll: true });
-    }
+    } else this.menu.style.maxHeight = '';
+  }
+
+  /**
+   * Låg höjd (#1712, #3794): menyn får högst så mycket höjd som finns under sin egen överkant, så att alla val går att rulla fram även när toppraden
+   * bryts till fler rader (kaffeknappen vid 800 px bredd gör raden högre). CSS har kvar en fast marginal (146 px) som reserv. Räknas om vid storleksändring.
+   */
+  fit() {
+    if (narrow.matches || !this.isOpen) return;
+    const top = this.menu.getBoundingClientRect().top;
+    // 8 px luft under menyn, 14 px padding och kant (menyn är content-box)
+    this.menu.style.maxHeight = `${Math.max(120, Math.floor(innerHeight - top - 8 - 14))}px`;
   }
 }
