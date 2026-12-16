@@ -21,7 +21,7 @@
     "group-fall": { "sv": "Hur föll det?", "en": "How did it fall?", "fr": "Comment est-il tombé ?", "de": "Wie kam es zum Fall?", "es": "¿Cómo cayó?" },
     "group-kallkritik": { "sv": "Källkritik", "en": "Source criticism", "fr": "Esprit critique", "de": "Quellenkritik", "es": "Crítica de fuentes" },
     "group-krig": { "sv": "Krig", "en": "War", "fr": "Guerre", "de": "Krieg", "es": "Guerra" },
-    "group-tid": { "sv": "Samtidigt i världen", "en": "At the same time in the world", "fr": "Au même moment dans le monde", "de": "Gleichzeitig in der Welt", "es": "A la vez en el mundo" },
+    "group-tid": { "sv": "Samtidigt i världen", "en": "Meanwhile in the world", "fr": "Au même moment dans le monde", "de": "Gleichzeitig in der Welt", "es": "A la vez en el mundo" },
     "locked": { "sv": "Turen styr tiden", "en": "The tour controls the time", "fr": "La visite commande le temps", "de": "Die Tour steuert die Zeit", "es": "El recorrido controla el tiempo" },
     "said": { "sv": "Det sägs", "en": "What is said", "de": "Es heißt", "es": "Se dice", "fr": "On dit" },
     "sourcesSay": { "sv": "Vad källorna säger", "en": "What the sources say", "de": "Was die Quellen sagen", "es": "Lo que dicen las fuentes", "fr": "Ce que disent les sources" },
