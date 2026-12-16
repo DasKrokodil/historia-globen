@@ -6,6 +6,8 @@ Körs för hand: python3 tools/platser_gransar.py
 Ett land väljs med ISO 3166-1 numeriskt id (boundary.ne), eller KOS för Kosovos namngivna polygon utan id. Polygoner vars första punkt ligger i en ruta i boundary.exclude ([väst, syd, öst, nord]) tas bort; Natural Earth
 räknar Tokelau till Nya Zeeland, men Tokelau ingår inte i konturen (beslut 2026-11-10 i #579). Koordinaterna avrundas till två decimaler (cirka 1 km) och polygoner med färre än
 fyra punkter tas bort.
+Sammanslagna regioner (#3760): python3 tools/platser_gransar.py --region=ITA:Lazio ne_10m_admin_1_states_provinces.geojson
+skriver en GeoJSON-geometri till standardutmatningen utan att ändra platser.json. Kräver Shapely 2.
 Ett län eller en delstat väljs med adm1_code (boundary.admin1, till exempel SWE-3429 för Skåne län) ur Natural Earth 1:10m admin 1
 version 5.1.2; koordinaterna avrundas där till tre decimaler (cirka 100 m). Filen är cirka 40 MB; en nedladdad kopia kan ges som
 argument: python3 tools/platser_gransar.py ne_10m_admin_1_states_provinces.geojson
@@ -303,6 +305,44 @@ def geometry(topo, arcs, ne_id, exclude=()):
     return {'type': 'MultiPolygon', 'coordinates': out}
 
 
+# De 16 grupperna i regionkort-1, med antalet enheter i Natural Earth 5.1.2.
+# Kontroll mot officiella listor i docs/granskningar/2026-12-16-regionniva-3760.md.
+REGION_COUNTS = {
+    'FRA:Île-de-France': 8, 'FRA:Auvergne-Rhône-Alpes': 12, 'FRA:Hauts-de-France': 5,
+    'FRA:Grand Est': 10, "FRA:Provence-Alpes-Côte-d'Azur": 6, 'FRA:Centre-Val de Loire': 6,
+    'FRA:Occitanie': 13, 'FRA:Pays de la Loire': 5,
+    'ITA:Lazio': 5, 'ITA:Sicily': 9, 'ITA:Toscana': 10, 'ITA:Veneto': 7, 'ITA:Campania': 5,
+    'ESP:Andalucía': 8, 'ESP:Cataluña': 4, 'ESP:Castilla y León': 9,
+}
+
+
+def region_geometry(collection, key):
+    """Lös upp inre gränser före avrundning. Behåll öar och hål (#3760)."""
+    import shapely
+    from shapely.geometry import shape, mapping
+
+    if key not in REGION_COUNTS:
+        raise ValueError(f'Okontrollerad region: {key}')
+    country, region = key.split(':', 1)
+    members = [f for f in collection['features'] if f['properties'].get('adm0_a3') == country
+               and f['properties'].get('region') == region]
+    ids = {f['properties'].get('adm1_code') for f in members}
+    if not all(ids) or len(ids) != len(members) or len(ids) != REGION_COUNTS[key]:
+        raise ValueError(f'{key}: väntade {REGION_COUNTS[key]} unika enheter, fick {len(members)} ({len(ids)} unika)')
+    polygons = []
+    for f in members:
+        geometry = shape(f['geometry'])
+        if geometry.geom_type not in ('Polygon', 'MultiPolygon') or geometry.is_empty:
+            raise ValueError(f"{key}: ogiltig yta för {f['properties']['adm1_code']}")
+        polygons.append(shapely.make_valid(geometry).buffer(0))
+    merged = shapely.set_precision(shapely.union_all(polygons), 0.001)
+    if merged.is_empty or not merged.is_valid or merged.geom_type not in ('Polygon', 'MultiPolygon'):
+        raise ValueError(f'{key}: sammanslagningen gav ingen giltig yta')
+    if merged.geom_type == 'Polygon':
+        merged = shapely.MultiPolygon([merged])
+    return mapping(shapely.normalize(merged))
+
+
 def admin1_geometry(collection, code):
     f = next(f for f in collection['features'] if f['properties'].get('adm1_code') == code)
     g = f['geometry']
@@ -513,6 +553,16 @@ def clip_neighbours(countries, place, pad_km=None, admin1=None):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1].startswith('--region='):
+        if len(sys.argv) != 3:
+            sys.exit('Använd --region=LAND:region följt av den lokala admin 1-filen.')
+        try:
+            collection = json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))
+            geometry = region_geometry(collection, sys.argv[1].split('=', 1)[1])
+        except (ValueError, OSError) as exc:
+            sys.exit(str(exc))
+        print(json.dumps(geometry, separators=(',', ':')))
+        return
     only, landskap_fil, rest = None, None, []
     for a in sys.argv[1:]:
         if a.startswith('--plats='):
