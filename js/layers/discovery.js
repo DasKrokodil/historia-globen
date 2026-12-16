@@ -39,6 +39,15 @@ import { ui } from '../i18n.js';
  * havsmonstren över gränserna (två platser i ritordningen). Vägarnas lager (routes) lyfter dimman. Teckenförklaringen
  * får perspektivet och krediten för kartbilderna, med länk till filsidorna. Bilderna laddas när vyn slås på.
  */
+/** Kartkällor för just året, tillsammans med de oförändrade dekorationskällorna. */
+export function discoverySourcesForYear(doc, year) {
+  const active = Number.isFinite(year) ? (doc?.knowledge ?? []).filter(k => k.from <= year && (k.to ?? Infinity) >= year) : [];
+  return { knowledgeCount: active.length, ids: [...new Set([
+    ...(doc?.decorations ?? []).map(d => d.source),
+    ...active.flatMap(k => k.sources ?? []),
+  ].filter(Boolean))] };
+}
+
 export function entry({ data, refresh, registry }) {
   const layer = new DiscoveryLayer(data.discovery, data.land);
   let raf = 0;
@@ -59,21 +68,20 @@ export function entry({ data, refresh, registry }) {
   // Kartbildernas källor kommer ur källregistret, som laddas när vyn slås på (#337)
   // Kartkunskap har egna källor: den får inte se ut som om den kom från en
   // rutt eller ett rike i appens urval (#1072).
-  const sourceIds = [...new Set([
-    ...(data.discovery?.decorations ?? []).map(d => d.source),
-    ...(data.discovery?.knowledge ?? []).flatMap(k => k.sources ?? []),
-  ])];
-  const note = data.discovery && {
-    title: t(data.discovery.title), perspective: t(data.discovery.perspective), credit: t(data.discovery.credit),
-    get sources() { return sourceIds.map(id => data.srcById[id]).filter(Boolean); },
+  let currentYear = -Infinity;
+  const note = () => {
+    if (!data.discovery) return null;
+    const { ids, knowledgeCount } = discoverySourcesForYear(data.discovery, currentYear);
+    return { title: t(data.discovery.title), perspective: t(data.discovery.perspective), credit: t(data.discovery.credit),
+      sources: ids.map(id => data.srcById[id]).filter(Boolean), knowledgeCount };
   };
   return {
     id: 'discovery', name: ui('layer.discovery'), group: 'perspective', layer, noCompare: true, // en enda cachad dimbild (#3484)
     menu: { on: false, note: ui('layer.discoveryNote') },
     enabled: s => s.layers.discovery && !!data.discovery,
     apply: s => { if (s.on.discovery && !sourcesReady()) loadSources().then(() => refresh()).catch(err => console.error(err)); },
-    update: s => { if (layer.enabled) ensureEmpires(s.wholeYear ?? Math.floor(s.year)); layer.update({ year: s.year, fine: s.fine, lines: registry.get('routes') }); },
-    legend: () => ({ discovery: layer.enabled ? { ...note, coverage: layer.coverage, partial: layer.partialLevels.size > 0 } : null }),
+    update: s => { currentYear = s.fine ? Math.floor(s.year / FINE_STEP) * FINE_STEP : Math.floor(s.year); if (layer.enabled) ensureEmpires(s.wholeYear ?? Math.floor(s.year)); layer.update({ year: s.year, fine: s.fine, lines: registry.get('routes') }); },
+    legend: () => ({ discovery: layer.enabled ? { ...note(), coverage: layer.coverage, partial: layer.partialLevels.size > 0 } : null }),
     passes: [
       { z: Z.paper, draw: (ctx, W, H) => layer.drawPaper(ctx, W, H) },
       { z: Z.discovery, draw: (ctx, W, H) => layer.drawOverlay(ctx, W, H) },

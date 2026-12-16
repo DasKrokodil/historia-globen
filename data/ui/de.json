@@ -1458,5 +1458,6 @@
   "daily.error": "Die Frage des Tages konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
   "daily.retry": "Erneut versuchen",
   "history.chooseDate": "Wählen Sie ein Datum",
-  "history.nearest": "Nächstgelegenes Datum: {date}"
+  "history.nearest": "Nächstgelegenes Datum: {date}",
+  "discovery.noKnowledge": "Für dieses Jahr gilt noch kein Karteneintrag. Die Dateiseiten unten beziehen sich auf die Verzierungen."
 }
