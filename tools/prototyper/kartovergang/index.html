@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glob ↔ Platt</title>
+<link rel="icon" href="../../../img/favicon.svg">
+<link rel="stylesheet" href="prototype.css">
+<body>
+<main id="app">
+  <header class="masthead">
+    <h1 data-i18n="mapPrototype.title"></h1>
+    <p data-i18n="mapPrototype.scope"></p>
+  </header>
+  <nav class="top-actions">
+    <button id="globe" data-i18n="top.globe" disabled></button>
+    <button id="flat" data-i18n="top.flat" disabled></button>
+    <button id="discovery" hidden></button>
+  </nav>
+  <section id="stage" aria-busy="true">
+    <canvas id="sphere" aria-hidden="true"></canvas>
+    <div id="flat-root" hidden>
+      <div id="flat-box"><canvas id="map" tabindex="0" data-i18n-aria-label="top.flat"></canvas><div id="labels"></div></div>
+      <div id="zoom">
+        <button id="zoom-in" data-i18n-aria-label="mapPrototype.zoomIn">+</button>
+        <button id="zoom-out" data-i18n-aria-label="mapPrototype.zoomOut">−</button>
+        <button id="reset" data-i18n="flat.reset"></button>
+      </div>
+    </div>
+  </section>
+  <footer class="timebar"><p class="controls" id="status" role="status" data-i18n="mapPrototype.loading"></p></footer>
+</main>
+<script type="module" src="prototype.js"></script>
+</body>
+</html>

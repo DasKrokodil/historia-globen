@@ -1322,5 +1322,12 @@
   "olderFinds.button": "← Äldre fynd ({n})",
   "olderFinds.title": "Äldre fynd",
   "olderFinds.count": "{n} fynd",
-  "olderFinds.note": "De här fynden ligger före tidsreglagets början. När du öppnar ett fynd stannar reglagets år vid {year}. Fyndets egen datering visas i kortet."
+  "olderFinds.note": "De här fynden ligger före tidsreglagets början. När du öppnar ett fynd stannar reglagets år vid {year}. Fyndets egen datering visas i kortet.",
+  "mapPrototype.title": "Experiment: glob till platt karta",
+  "mapPrototype.scope": "Prototyp med enbart grundkartan. Markörer, etiketter och bågar ingår inte. Appens vanliga vy påverkas inte.",
+  "mapPrototype.loading": "Laddar kartan…",
+  "mapPrototype.moving": "Byter vy…",
+  "mapPrototype.error": "Kartan kunde inte starta. Ladda om sidan och kontrollera att WebGL är tillgängligt.",
+  "mapPrototype.zoomIn": "Zooma in",
+  "mapPrototype.zoomOut": "Zooma ut"
 }

@@ -1478,5 +1478,12 @@
   "olderFinds.button": "← Older finds ({n})",
   "olderFinds.title": "Older finds",
   "olderFinds.count": "{n} finds",
-  "olderFinds.note": "These finds predate the start of the timeline. When you open a find, the timeline stays at {year}. The card shows the find’s own date."
+  "olderFinds.note": "These finds predate the start of the timeline. When you open a find, the timeline stays at {year}. The card shows the find’s own date.",
+  "mapPrototype.title": "Experiment: globe to flat map",
+  "mapPrototype.scope": "Prototype with the base map only. Markers, labels and arcs are not included. The normal app view is unaffected.",
+  "mapPrototype.loading": "Loading the map…",
+  "mapPrototype.moving": "Changing view…",
+  "mapPrototype.error": "The map could not start. Reload the page and check that WebGL is available.",
+  "mapPrototype.zoomIn": "Zoom in",
+  "mapPrototype.zoomOut": "Zoom out"
 }
