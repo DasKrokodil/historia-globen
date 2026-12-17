@@ -1478,5 +1478,12 @@
   "olderFinds.button": "← Hallazgos antiguos ({n})",
   "olderFinds.title": "Hallazgos antiguos",
   "olderFinds.count": "{n} hallazgos",
-  "olderFinds.note": "Estos hallazgos son anteriores al inicio de la línea temporal. Al abrir un hallazgo, el año de la línea temporal se mantiene en {year}. La ficha muestra la datación del hallazgo."
+  "olderFinds.note": "Estos hallazgos son anteriores al inicio de la línea temporal. Al abrir un hallazgo, el año de la línea temporal se mantiene en {year}. La ficha muestra la datación del hallazgo.",
+  "mapPrototype.title": "Experimento: del globo al mapa plano",
+  "mapPrototype.scope": "Prototipo solo con el mapa base. No incluye marcadores, etiquetas ni arcos. La vista habitual de la aplicación no cambia.",
+  "mapPrototype.loading": "Cargando el mapa…",
+  "mapPrototype.moving": "Cambiando de vista…",
+  "mapPrototype.error": "No se pudo iniciar el mapa. Recarga la página y comprueba que WebGL esté disponible.",
+  "mapPrototype.zoomIn": "Acercar",
+  "mapPrototype.zoomOut": "Alejar"
 }

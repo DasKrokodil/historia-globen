@@ -154,6 +154,7 @@ data/textlangd.json   spärren mot långa faktatexter: sammanfattningar över 30
 data/upptackt.json    upptäcktsvyn: perspektivrad, dimma och kartbilder (#101)
 data/ortnamn/         ortnamn för regionvyn (#1643): en fil per plats med orter, grannländer och hav på fem språk ur Natural Earth; skrivs av tools/ortnamn.py, redigeras inte
 data/vatten.json      sjöar och floder för platsens karta (#2699): Natural Earth 1:10m, public domain, banor i bildrymden 4096 × 2048; laddas först när platsens karta öppnas; skrivs av tools/vatten.py, redigeras inte för hand
+tools/prototyper/kartovergang/  isolerat WebGL-experiment: glob ↔ befintlig Platt vy, förstudie #3817; körs från repots rot, publiceras inte
 tools/hyde_forstudie.py förstudien om odlad mark och bete ur HYDE 3.2.1 (#8): hämtar ur DANS-zippen med Range-anrop, har en egen Deflate64-uppackare; kräver numpy och Pillow; utdata i data/utkast/hyde/ rensades i #3452
 tools/hyde_odling.py  odlad mark ur HYDE 3.2.1 som grova rutnät (0,5°, fyra klasser) per tidssteg i data/hyde/ (#3451) och, med steget bilder, de åtta PNG-bilderna till bildlagret i images/lager/odlad-mark-*.png (#3452); bara standardbiblioteket; bygger på hyde_forstudie.py
 tools/terrang.py      gör terrängskivorna (skuggad relief) för platsens karta ur Natural Earth Shaded Relief 1:10m (#2703); skivorna är raden "terrang" (kind grund) i data/bildlager.json

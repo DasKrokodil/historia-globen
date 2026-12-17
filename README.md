@@ -170,6 +170,7 @@ images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, e
 images/rymd/          månkartan i månvyn (LROC WAC, 2048 × 1024, #1527)
 images/incoming/      nya bilder innan de konverteras
 schemas/              JSON Schema för innehållsformaten, bland annat händelser, riken, turer, teman, platser, bildlager, rymden, Dagens citat (#2616) och religionerna med tro utan stat (#2615)
+tools/prototyper/kartovergang/  isolerat WebGL-experiment: glob ↔ befintlig Platt vy, förstudie #3817; körs från repots rot, publiceras inte
 tools/                hjälpskript som körs för hand (Python): riken, religioner, bildpromptar, bildkonvertering och licensmanifest
 docs/                 dokumentation: referens/ (det som flyttats ut ur CLAUDE.md, AGENTS.md och .orchestra/project.md 2026-11-23: filstruktur, versionsplan, arbetssätt, bilder m.m.), arkitektur, datamodell, beslutslogg, källarbete, bildpromptar, omstridda gränser och Sveriges hållning (omstridda-granser.md, #644); docs/bilder/ har skärmbilderna i README; docs/granskningar/ tar emot externa granskningar
 .orchestra/           arbetsflödet dirigenten och orkestern (MIT-licens)
