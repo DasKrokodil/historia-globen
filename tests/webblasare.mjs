@@ -6398,7 +6398,7 @@ async function run(browser, vp) {
       const wantText = `Det här ingår: ${n} händelser · ${mine.length} ${mine.length === 1 ? 'linje' : 'linjer'}`;
       if (scopeText !== wantText) throw new Error(`kortet säger "${scopeText}", väntade "${wantText}"`);
       const startText = (await lp.textContent('[data-scope-start]')).trim();
-      const startYear = /^Börja vid första händelsen \((.+)\)$/.exec(startText)?.[1];
+      const startYear = /^Öppna första kapitlet \((.+)\)$/.exec(startText)?.[1];
       if (!startYear) throw new Error(`knappen Börja vid första händelsen saknas eller har fel text: "${startText}"`);
       if ((await lp.textContent('[data-scope-lines]')).trim() !== 'Visa alla linjer') throw new Error('växeln heter inte Visa alla linjer när temats linjer visas');
       if (!/Temats linjer syns i full styrka/.test(await lp.textContent('[data-scope-note]'))) throw new Error('raden om linjerna säger inte att temats linjer syns i full styrka');
@@ -6458,7 +6458,7 @@ async function run(browser, vp) {
       await lp.evaluate(() => document.querySelector('[data-scope-start]').click());
       await lp.waitForFunction(t => `${document.getElementById('year-big').textContent.trim()} ${document.getElementById('year-era').textContent.trim()}`.trim() === t, startYear, { timeout: T.step })
         .catch(async () => { throw new Error(`Börja vid första händelsen flyttade inte året till ${startYear} (året står på ${await lp.textContent('#year-big')} ${await lp.textContent('#year-era')})`); });
-      if (await lp.isHidden('[data-scope-text]')) throw new Error('temakortet försvann när året flyttades');
+      if (await lp.isHidden('[data-book-chapter]')) throw new Error('första kapitlet öppnades inte när året flyttades');
       if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
       return `${rows.length} teman i listan; ${theme.id}: ${n} händelser · ${mine.length} linjer, ${st.active.filter(a => a.dim).length} av ${st.active.length} linjer dämpade ${year}${narrow ? '; kortet halvhögt' : ''}`;
     } finally { await lp.close(); }
@@ -6494,7 +6494,7 @@ async function run(browser, vp) {
       await lp.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
       const read = () => lp.evaluate(() => ({
         clock: `${document.getElementById('year-big').textContent} ${document.getElementById('year-era').textContent}`,
-        button: document.querySelector('[data-scope-start]').textContent,
+        button: document.querySelector('[data-scope-start]')?.textContent ?? '',
         row: document.getElementById('jump-back').textContent,
       }));
       const got = await read();
@@ -6722,6 +6722,62 @@ async function run(browser, vp) {
       await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
       const marked = await lp.evaluate(() => [...document.querySelectorAll('#theme-list [aria-current="true"]')].map(b => b.dataset.key));
       if (marked.join() !== 'theme:teknik') throw new Error(`markerade teman: ${marked.join() || 'inga'}`);
+      // #3652: samma ruta är innehåll, valbart omslag och befintligt händelsekort med kapitelrad.
+      const readBook = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url)));
+      const bookById = Object.fromEntries(readBook('data/events.json').events.map(e => [e.id, e]));
+      const bookTheme = readBook('data/teman.json').themes.find(t => t.id === 'teknik');
+      const bookEvents = bookTheme.events.map(id => bookById[id]).filter(e => e && isVisibleReview(e.review)).sort((a, b) => a.start - b.start);
+      const sizes = narrow ? [{ width: 400, height: 800 }] : [{ width: 1280, height: 800 }, { width: 768, height: 1024 }, { width: 800, height: 360 }];
+      for (const lang of ['sv', 'en', 'de', 'es', 'fr']) for (const size of sizes) {
+        const ui = readBook(`data/ui/${lang}.json`);
+        await lp.setViewportSize(size);
+        await lp.goto(`${BASE}?lang=${lang}&ny=3652#y=1325&f=theme:teknik`);
+        await lp.waitForSelector('#detail[data-book-page="contents"] [data-scope-start]', { state: 'visible', timeout: T.load });
+        if (await lp.locator('#detail').getAttribute('aria-live')) throw new Error('hela boken är aria-live');
+        await lp.getByRole('button', { name: ui['theme.book.cover'], exact: true }).click();
+        await lp.waitForSelector('#detail[data-book-page="cover"]', { timeout: T.step });
+        if (await lp.locator('.theme-book-pages').isVisible()) throw new Error('omslag och innehåll ligger ovanpå varandra');
+        const cover = await lp.locator('#detail').boundingBox();
+        if (size.height > 480 && cover.height > size.height / 2) throw new Error(`${lang}/${size.width}: omslaget täcker mer än halva höjden`);
+        const contents = lp.getByRole('button', { name: ui['theme.book.contents'], exact: true });
+        await contents.focus(); await lp.keyboard.press('Enter');
+        await lp.waitForSelector('.theme-book-pages:not([hidden])', { timeout: T.step });
+        // Första kapitlet måste gå att öppna utan att gå via omslaget.
+        await lp.locator('[data-scope-start]').click();
+        await lp.waitForSelector('#detail[data-book-page="chapter"]', { timeout: T.step });
+        const first = bookEvents[0];
+        await lp.waitForFunction(id => document.getElementById('detail').dataset.eventId === id && !document.querySelector('#detail .detail-loading'), first.id, { timeout: T.load });
+        const label = n => ui['theme.book.chapter'].replace('{n}', n).replace('{total}', bookEvents.length);
+        if ((await lp.locator('[data-book-chapter]').innerText()).trim() !== label(1)) throw new Error(`${lang}: första kapitlets nummer är fel`);
+        if (await lp.locator('#detail h3').innerText() !== (first.title[lang] || first.title.en || first.title.sv)) throw new Error(`${lang}: kapitlets titel är fel`);
+        if (Number(await lp.getAttribute('#track', 'aria-valuenow')) !== first.start) throw new Error('kapitelvalet visar inte händelsens exakta år');
+        if (!(await lp.evaluate(() => document.activeElement === document.querySelector('#detail h3')))) throw new Error('kapitelrubriken får inte fokus vid ett val ur boken');
+        if ((await lp.locator('#detail .detail-about').count()) !== 1) throw new Error('kapitlets källor och osäkerhet saknas');
+        await lp.locator('#focus-next-event').click();
+        if (narrow) {
+          // I smal skärm pausar Nästa vid stoppet och lämnar faktarutan stängd, som före temaboken (js/controllers/playback.js, showThemeStop):
+          // kapitlet öppnas ur Innehåll. Här kontrolleras att året flyttades och att Om temat öppnar Innehåll igen.
+          await lp.waitForFunction(v => Number(document.getElementById('track').getAttribute('aria-valuenow')) === v, bookEvents[1].start, { timeout: T.step });
+          if (await lp.locator('#detail').isVisible()) throw new Error(`${lang}: Nästa i smal skärm öppnade faktarutan, men stoppet ska bara pausa`);
+          await lp.locator('#focus-facts').click();
+        } else {
+          await lp.waitForFunction(id => document.getElementById('detail').dataset.eventId === id, bookEvents[1].id, { timeout: T.step });
+          if ((await lp.locator('[data-book-chapter]').innerText()).trim() !== label(2)) throw new Error('Nästa uppdaterar inte kapitelnumret');
+          await lp.locator('[data-book-contents]').click();
+        }
+        await lp.waitForSelector('#detail[data-book-page="contents"]', { timeout: T.step });
+        if (await lp.locator(`[data-theme-event="${bookEvents[1].id}"][aria-current="true"]`).count() !== 1) throw new Error('Innehåll markerar inte det nyss lästa kapitlet');
+        // En rad ur Innehåll flyttar både år och tangentbordsfokus.
+        await lp.locator(`[data-theme-event="${first.id}"]`).click();
+        await lp.waitForSelector('#detail[data-book-page="chapter"]', { timeout: T.step });
+        if (Number(await lp.getAttribute('#track', 'aria-valuenow')) !== first.start) throw new Error('Innehåll flyttar inte året');
+        if (await lp.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error(`${lang}/${size.width}: boken ger horisontell rullning`);
+        await lp.screenshot({ path: `${OUT}/${vp.name}-3652-${lang}-${size.width}.png` });
+        await lp.keyboard.press('Escape');
+        if (await lp.isVisible('#detail') || await lp.isHidden('#focus-bar')) throw new Error('första Escape ska stänga boken och behålla temat');
+        await lp.keyboard.press('Escape');
+        await lp.waitForSelector('#focus-bar', { state: 'hidden', timeout: T.step });
+      }
       if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
       return `${card.rows} rader i Innehåll, Kartlager hopfälld, aktuellt tema markerat`;
     } finally { await lp.close(); }

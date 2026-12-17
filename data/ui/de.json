@@ -1470,5 +1470,9 @@
   "daily.retry": "Erneut versuchen",
   "history.chooseDate": "Wählen Sie ein Datum",
   "history.nearest": "Nächstgelegenes Datum: {date}",
-  "discovery.noKnowledge": "Für dieses Jahr gilt noch kein Karteneintrag. Die Dateiseiten unten beziehen sich auf die Verzierungen."
+  "discovery.noKnowledge": "Für dieses Jahr gilt noch kein Karteneintrag. Die Dateiseiten unten beziehen sich auf die Verzierungen.",
+  "theme.book.contents": "Inhalt",
+  "theme.book.cover": "Umschlag",
+  "theme.book.chapter": "Kapitel {n} von {total}",
+  "theme.book.openFirst": "Erstes Kapitel öffnen ({year})"
 }

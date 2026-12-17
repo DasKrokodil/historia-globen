@@ -1470,5 +1470,9 @@
   "daily.retry": "Try again",
   "history.chooseDate": "Choose a date",
   "history.nearest": "Nearest date: {date}",
-  "discovery.noKnowledge": "No cartographic record applies to this year yet. The file pages below are for the decorations."
+  "discovery.noKnowledge": "No cartographic record applies to this year yet. The file pages below are for the decorations.",
+  "theme.book.contents": "Contents",
+  "theme.book.cover": "Cover",
+  "theme.book.chapter": "Chapter {n} of {total}",
+  "theme.book.openFirst": "Open the first chapter ({year})"
 }

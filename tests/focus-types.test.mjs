@@ -425,3 +425,30 @@ test('mittpunkten för spridda punkter klarar datumgränsen', () => {
   assert.ok(Math.abs(lat) < 1e-9);
   assert.ok(Math.abs(Math.abs(lon) - 180) < 1e-9);
 });
+
+
+test('temaboken: innehåll utan omslagstvång, växling, kapitelnummer och exakt år vid ett val (#3652)', () => {
+  const app = fakeApp();
+  const doc = json('data/teman.json').themes[0];
+  const evs = doc.events.map(id => byId[id]).filter(e => e && isVisibleReview(e.review)).sort((a, b) => a.start - b.start);
+  const f = { type: 'theme', id: doc.id, theme: doc, themeEvents: evs, from: evs[0].start, routeIds: new Set(), linesOnly: false };
+  app.state.focus = f;
+  app.timeline.pause = () => {};
+  const node = app.$(); node.querySelector = () => ({ focus: () => {} }); app.$ = () => node;
+  const driver = createFocusTypes(FOCUS_ENTRIES.map(entry => entry(app))).get('theme');
+  const card = () => app.calls.filter(c => c[0] === 'showSelection').at(-1)[1];
+  driver.start(f);
+  assert.equal(card().scope.book.page, 'contents');
+  card().scope.book.onSwitch();
+  assert.equal(card().scope.book.page, 'cover');
+  card().scope.book.onSwitch();
+  assert.equal(card().scope.book.page, 'contents');
+  assert.equal(app.panel.themeChapterFor(evs[1]).n, 2);
+  assert.equal(app.panel.themeChapterFor(evs[1]).total, evs.length);
+  assert.equal(app.panel.themeChapterFor({ id: 'outside-book' }), null);
+  card().scope.book.onEvent(evs[1].id);
+  assert.equal(app.timeline.year, evs[1].start);
+  assert.deepEqual(app.calls.filter(c => c[0] === 'select').at(-1), ['select', evs[1].id, false]);
+  app.state.focus = { type: 'place' };
+  assert.equal(app.panel.themeChapterFor(evs[1]), null);
+});

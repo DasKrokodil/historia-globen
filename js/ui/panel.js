@@ -1067,7 +1067,7 @@ export class Panel {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
-    this.detail.className = `detail detail-card detail-selection${aboutLabel ? ' detail-place' : ''}${countryCard ? ' detail-country' : ''}`;
+    this.detail.className = `detail detail-card detail-selection${aboutLabel ? ' detail-place' : ''}${countryCard ? ' detail-country' : ''}${scope?.book ? ' detail-theme-book' : ''}`;
     delete this.detail.dataset?.facts; // inget rikeskort längre: dess huvudstad syns inte (#3076)
     // detail-selection: main.js läser upp etiketten (Plats, Tema), också när inget Fokus pågår (#1163). detail-place: platskortet, som är
     // en egen yta i stängregistret (kort, #1865)
@@ -1134,7 +1134,9 @@ export class Panel {
     // Temats kort (#3651, ändrar #3465 och beslutet 2026-12-12): raden om vad som ingår står under namnet, sedan inledningen och Börja vid första
     // händelsen (högst upp, så att listan och inledningen inte skjuter ned knappen), sedan det numrerade Innehållet efter inledningen. Verktygen (linjeväxeln och noten om lagret) ligger i den hopfällda raden Kartlager efter listan.
     const scopeMeta = scope ? `<p class="theme-scope-text" data-scope-text>${esc(scope.text)}</p>` : '';
+    if (scope?.book) { this.shown = null; this.detail.dataset.bookPage = scope.book.page; delete this.detail.dataset.eventId; } else delete this.detail.dataset?.bookPage;
     const scopeStart = scope ? `<div class="theme-scope-actions"><button type="button" class="chip-btn" data-scope-start>${esc(scope.start.text)}</button></div>` : '';
+    const bookSwitch = scope?.book ? `<button type="button" class="link-btn theme-book-switch" data-book-switch>${esc(ui(scope.book.page === 'cover' ? 'theme.book.contents' : 'theme.book.cover'))}</button>` : '';
     const layersHtml = scope ? `<details class="theme-event-list theme-layers" data-scope-layers${scope.lines ? '' : ' hidden'}>
         <summary>${esc(ui('theme.layers.title'))}</summary>
         <div class="theme-scope-actions"><button type="button" class="chip-btn" data-scope-lines>${esc(scope.lines?.text ?? '')}</button></div>
@@ -1156,6 +1158,8 @@ export class Panel {
       </details>` : '';
     const body = placeCard ? [countryCard ? '' : actionHtml, bareCountry ? '' : eventsHtml, empireHtml, aboutHtml, exitHtml]
       : scope ? [actionHtml, eventsHtml, layersHtml, notesHtml, empireHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
+    const selectionBody = body.filter(Boolean).join('\n      ');
+    const bookBody = scope?.book ? `<div class="theme-book-pages"${scope.book.page === 'cover' ? ' hidden' : ''}>${selectionBody}</div>` : selectionBody;
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <div class="story-label">${esc(label)}</div>
@@ -1166,8 +1170,8 @@ export class Panel {
       ${placeCard ? `<p class="place-state" data-place-state${state ? '' : ' hidden'}>${esc(state)}</p>` : ''}
       ${countryCard ? '' : mapNoteHtml}
       ${emblemHtml}
-      ${scopeMeta}${scopeStart}${countryCard ? countryIntro : introHtml}${historyHtml}
-      ${body.filter(Boolean).join('\n      ')}</div>
+      ${scopeMeta}${scopeStart}${bookSwitch}${countryCard ? countryIntro : introHtml}${historyHtml}
+      ${bookBody}</div>
       ${!placeCard && srcs.length ? srcLine(srcs, false) : ''}`;
     this.detail.scrollTop = 0;
     this.setDetailOpen(true, ariaLabel);
@@ -1177,13 +1181,14 @@ export class Panel {
     glossaryButton?.addEventListener('click', () => onGlossary(glossaryButton));
     this.detail.querySelector('[data-selection-action]')?.addEventListener('click', () => action.run());
     this.detail.querySelector('[data-scope-start]')?.addEventListener('click', () => scope.onStart());
+    this.detail.querySelector('[data-book-switch]')?.addEventListener('click', () => scope.book.onSwitch());
     this.detail.querySelector('[data-scope-lines]')?.addEventListener('click', () => scope.onToggleLines());
     const placeEvents = this.detail.querySelector('.place-event-list');
     placeEvents?.addEventListener('toggle', () => {
       placeEvents.querySelector('summary').setAttribute('aria-expanded', String(placeEvents.open));
       if (placeId) (this._placeEventsOpen ??= new Map()).set(placeId, placeEvents.open);
     });
-    for (const b of this.detail.querySelectorAll('[data-theme-event]')) b.addEventListener('click', () => this.onThemeEvent?.(b.dataset.themeEvent));
+    for (const b of this.detail.querySelectorAll('[data-theme-event]')) b.addEventListener('click', () => scope?.book ? scope.book.onEvent(b.dataset.themeEvent) : this.onThemeEvent?.(b.dataset.themeEvent));
     for (const b of this.detail.querySelectorAll('[data-place-empire]')) b.addEventListener('click', () => empires.rows[+b.dataset.placeEmpire].run());
     // Platskortet tar fokus på rubriken (#1260): skärmläsaren läser namnet, och Tab går vidare till Stäng och knapparna.
     // Övriga kort har fokus på Stäng som förut (#246)
@@ -1441,6 +1446,8 @@ export class Panel {
   showDetail(e, show = true) {
     this.selectedId = e?.id ?? null;
     if (!e || !show) { stopReadAloud(); this.shown = null; delete this.detail.dataset.eventId; this.setDetailOpen(false); return; }
+    const chapter = this.themeChapterFor?.(e);
+    const chapterLabel = chapter ? ui('theme.book.chapter', { n: chapter.n, total: chapter.total }) : '';
     const pending = this._whenLoaded(needDetails([e], { misconceptions: true }), () => this.showDetail(e, show)), loading = pending && !e._full;
     // Wikidata länkas till händelsens egen post
     const srcs = (e.sources ?? []).map(id => id === 'wikidata' && e.wikidata
@@ -1451,6 +1458,7 @@ export class Panel {
     const st = styleFor(e, this.styles);
     // En omritning för samma händelse (när detaljfilen har laddats) behåller öppna märkningar
     const same = this.detail.dataset.eventId === e.id;
+    const keepChapterFocus = chapter && same && document.activeElement === this.detail.querySelector('h3');
     const keepOpen = same ? [...this.detail.querySelectorAll('details.tag-mark[open]')].map(d => d.dataset.tag) : [];
     // Noten och Om uppgifterna (#1571) står kvar öppna när samma händelse ritas om
     const noteOpen = same && !!this.detail.querySelector('details.detail-note[open]');
@@ -1458,9 +1466,10 @@ export class Panel {
     if (!same) this.detailYear0 = this.yearNow; // en omritning av samma händelse (språk, laddad detaljfil) behåller året kortet öppnades vid (#3413)
     this.detailEvent = e;
     this.detail.dataset.eventId = e.id;
-    this.detail.className = `detail detail-card frame-${st.frame}`;
+    this.detail.className = `detail detail-card frame-${st.frame}${chapter ? ' detail-theme-book' : ''}`;
     delete this.detail.dataset?.facts; // inget rikeskort längre: dess huvudstad syns inte (#3076)
     this.detail.dataset.style = st.variant?.id ?? st.style.id;
+    if (chapter) this.detail.dataset.bookPage = 'chapter'; else delete this.detail.dataset.bookPage;
     // Rubrik och datumrad först, sedan bilden (#605), så att man ser vad händelsen heter utan att rulla.
     // Platsen står en gång, i datumraden; mobilens knapp "Visa på globen" har platsen i sitt namn (#607).
     // Datumraden får en kort markering när händelsen har raden Historisk osäkerhet (#606).
@@ -1481,7 +1490,8 @@ export class Panel {
     const mark = unc ? (uncertaintyMark(e, 'date', this.uncertainty) || uncertaintyMark(e, 'place', this.uncertainty)) : '';
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
-      <h3${langAttr(e.title)}>${esc(t(e.title))}</h3>
+      ${chapter ? `<div class="theme-book-chapter"><span data-book-chapter>${esc(chapterLabel)}</span><button type="button" class="link-btn" data-book-contents>${esc(ui('theme.book.contents'))}</button></div>` : ''}
+      <h3${chapter ? ' tabindex="-1"' : ''}${langAttr(e.title)}>${esc(t(e.title))}</h3>
       <p class="detail-year-note" data-year-note hidden></p>
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
       <div class="meta meta-where"><span class="meta-place">${esc(placeText)}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
@@ -1527,6 +1537,8 @@ export class Panel {
     this.detail.scrollTop = 0;
     this.setDetailOpen(true);
     this.syncYearNote();
+    this.detail.querySelector('[data-book-contents]')?.addEventListener('click', () => chapter.contents());
+    if (chapter && !same) say(`${chapterLabel}: ${t(e.title)}, ${formatEventTime(e)}`, 'faktaruta', { priority: 2, immediate: true });
     bindReadAloud(this.detail.querySelector('[data-read-aloud]'), this.detail.querySelector('[data-read-aloud-status]'), speechText);
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
     for (const b of this.detail.querySelectorAll('[data-goto]')) b.addEventListener('click', () => this.onSelect(b.dataset.goto));
@@ -1562,6 +1574,7 @@ export class Panel {
         window.prompt(ui('citation.prompt'), citation);
       }
     });
+    if (keepChapterFocus) this.detail.querySelector('h3')?.focus({ preventScroll: true });
     this.bindReport(e.start);
     this.bindLinks();
     this.bindReviewInfo();
