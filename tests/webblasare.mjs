@@ -14624,12 +14624,15 @@ async function run(browser, vp) {
     await visible('#religion-legend #rl-body');
     const coverage = page.locator('#religion-legend .rl-coverage');
     await coverage.waitFor({ state: 'visible', timeout: T.step });
+    // #3900: varje årsbyte ritar om Upptäcktsvyns lager och tog 5–16 s i en lokal mätning (1767 och 1900 längst), så 15 s per steg gav
+    // timeout på en långsam körare vid det sista årsbytet. Väntan på själva årsbytet och på förklaringen får därför samma tak som
+    // sidans laddning (T.load); kraven på vad som ska stå där är oförändrade.
     const jump = async value => {
       if (await page.isHidden('#jump-input')) await page.click('#year-jump');
       await page.fill('#jump-input', value);
       await page.locator('#jump-pop').evaluate(form => form.requestSubmit());
-      await page.waitForFunction(want => document.querySelector('#year-big')?.textContent.trim() === want, value, { timeout: T.step });
-      await coverage.waitFor({ state: 'visible', timeout: T.step });
+      await page.waitForFunction(want => document.querySelector('#year-big')?.textContent.trim() === want, value, { timeout: T.load });
+      await coverage.waitFor({ state: 'visible', timeout: T.load });
     };
     // Årsbundna källor: dekorationssidorna är fasta, kartposternas sidor följer just årets intervall (#3787).
     const discDoc = JSON.parse(fs.readFileSync(new URL('../data/upptackt.json', import.meta.url)));
@@ -14640,7 +14643,11 @@ async function run(browser, vp) {
       const active = (discDoc.knowledge ?? []).filter(k => k.from <= year && (k.to ?? Infinity) >= year);
       const ids = [...new Set([...(discDoc.decorations ?? []).map(d => d.source), ...active.flatMap(k => k.sources ?? [])])];
       const urls = ids.map(id => sourceIndex.get(id)).filter(Boolean);
-      await page.waitForFunction(want => JSON.stringify([...document.querySelectorAll('#religion-legend .rl-files a')].map(a => a.getAttribute('href'))) === JSON.stringify(want), urls, { timeout: T.step });
+      await page.waitForFunction(want => JSON.stringify([...document.querySelectorAll('#religion-legend .rl-files a')].map(a => a.getAttribute('href'))) === JSON.stringify(want), urls, { timeout: T.load })
+        .catch(async err => {
+          const nu = await page.evaluate(() => [...document.querySelectorAll('#religion-legend .rl-files a')].map(a => a.getAttribute('href')));
+          throw new Error(`filsidorna vid ${year}: sidan har ${JSON.stringify(nu)}, väntat ${JSON.stringify(urls)} (${String(err.message).split('\n')[0]})`);
+        });
       const noPost = page.locator('#religion-legend .rl-no-knowledge');
       if ((await noPost.count()) !== Number(active.length === 0)) throw new Error(`fel besked om kartpost vid ${year}`);
       if (active.length === 0 && !(await noPost.innerText()).includes('Ingen kartpost')) throw new Error('rå nyckel i tomt kartår');
@@ -14651,7 +14658,7 @@ async function run(browser, vp) {
     const earlyCoverage = (await coverage.textContent()).trim();
     if (!/\d+ %/.test(earlyCoverage)) throw new Error(`mätaren saknar avrundad procent: ${earlyCoverage}`);
     await jump('1900');
-    await page.waitForFunction(before => document.querySelector('#religion-legend .rl-coverage')?.textContent.trim() !== before, earlyCoverage, { timeout: T.step });
+    await page.waitForFunction(before => document.querySelector('#religion-legend .rl-coverage')?.textContent.trim() !== before, earlyCoverage, { timeout: T.load });
     const note = await page.textContent('#religion-legend .rl-coverage-note');
     if (!/inte ett mått på all mänsklig kunskap/.test(note ?? '')) throw new Error('mätaren förklarar inte sin begränsning');
     await toggle.click();
