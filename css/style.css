@@ -27,6 +27,10 @@
   --zon-c: #60a050;         /* klimatzoner: C tempererat */
   --zon-d: #3c60b0;         /* klimatzoner: D kallt */
   --zon-e: #ecf0f8;         /* klimatzoner: E polärt, ljusast */
+  --skog-1: #d4ecd0;        /* skog förr (#3798): under 20 % träd, samma färg som i images/lager/skog-forr-*.png (tools/skog_forr.py); blågrönt, så att det skiljer sig från odlad mark */
+  --skog-2: #8ccaa0;        /* skog förr: 20-40 % träd */
+  --skog-3: #3c9678;        /* skog förr: 40-60 % träd, också färgen i ränderna för osäkra rutor */
+  --skog-4: #00644c;        /* skog förr: minst 60 % träd */
   --danger: #e0675a;
   --ok: #8fc48e;
   --medal: #10202c;        /* markörernas botten (#242), samma som GROUND i layers/events.js */
@@ -2828,6 +2832,13 @@ details.used-by summary:hover { color: var(--parchment); }
 .religion-legend .rl-zon-c { background: var(--zon-c); }
 .religion-legend .rl-zon-d { background: var(--zon-d); }
 .religion-legend .rl-zon-e { background: var(--zon-e); }
+/* skog förr (#3798): fyra klasser, och diagonala ränder för osäkra rutor som i bilden */
+.religion-legend :is(.rl-skog-1, .rl-skog-2, .rl-skog-3, .rl-skog-4, .rl-skog-osaker) { border: 1px solid var(--parchment-dim); box-sizing: border-box; }
+.religion-legend .rl-skog-1 { background: var(--skog-1); }
+.religion-legend .rl-skog-2 { background: var(--skog-2); }
+.religion-legend .rl-skog-3 { background: var(--skog-3); }
+.religion-legend .rl-skog-4 { background: var(--skog-4); }
+.religion-legend .rl-skog-osaker { background: repeating-linear-gradient(-45deg, var(--skog-3) 0 3px, transparent 3px 6px); }
 .religion-legend .rl-fade { display: block; margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
 .religion-legend .rl-fade .link-btn { font: inherit; padding: 0; }
 .religion-legend .rl-body > .rl-fade:first-child { margin-top: 0; padding-top: 0; border-top: 0; }

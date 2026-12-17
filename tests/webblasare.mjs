@@ -17047,6 +17047,101 @@ async function run(browser, vp) {
     }
   });
 
+  // Skog förr (#3798): pollenskogen i Europa, 25 tidsfönster. Texterna läses ur datan; testet hittar inte på några egna.
+  await check('skog förr: rätt fönster per år, märket i rubriken, klasser och randiga rutor med ord, kredit, ingen bild före 9751 f.Kr. eller efter 1949 och att bilden ritas (#3798)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      await cpAw.goto(`${BASE}#y=1500&l=skog-forr`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await cp.waitForFunction(() => document.querySelector('#layer-menu input[data-layer="skog-forr"]')?.checked, null, { timeout: T.step });
+      const want = await cp.evaluate(async () => {
+        const { t } = await import('./js/model.js');
+        const row = (await (await fetch('data/bildlager.json')).json()).layers.find(r => r.id === 'skog-forr');
+        const at = y => row.slices.find(x => y >= x.from && (x.to == null || y <= x.to));
+        const pick = y => { const x = at(y); return x ? { id: x.id, file: x.file, title: t(x.title), caveat: t(x.caveat), credit: t(x.credit) } : null; };
+        return { name: t(row.name), note: t(row.note), keys: row.keys.map(k => ({ swatch: k.swatch, text: t(k.text) })), y1500: pick(1500), y0: pick(0), y1960: pick(1960), yOld: pick(-9800) };
+      });
+      if (want.y1960 !== null || want.yOld !== null || want.y1500.id !== 'skog-forr-03' || want.y0.id !== 'skog-forr-06') throw new Error(`fel fönster per år: ${want.yOld?.id}, ${want.y1500.id}, ${want.y0.id}, ${want.y1960?.id}`);
+      const menu = await cp.evaluate(() => (document.querySelector('#layer-menu input[data-layer="skog-forr"]')?.closest('label, li, .layer-row, div')?.textContent ?? '').replace(/\s+/g, ' ').trim());
+      if (!menu.includes(want.name) || !menu.includes(want.note)) throw new Error(`raden i Lager saknar namn eller anmärkning: "${menu}"`);
+      await cp.waitForFunction(title => document.querySelector('#religion-legend .rl-title')?.textContent === title, want.y1500.title, { timeout: T.step });
+      await cp.waitForFunction(() => document.querySelectorAll('#religion-legend [data-image-note="skog-forr"] a[href^="https://"]').length >= 1, null, { timeout: T.step }).catch(() => {});
+      // Märket står i rubriken, som syns också när teckenförklaringen är ihopfälld
+      const kollapsad = await cp.evaluate(() => {
+        const lg = document.getElementById('religion-legend'), title = lg.querySelector('.rl-title'), tb = title.getBoundingClientRect();
+        return { hidden: lg.hidden, text: title.textContent, visible: tb.width > 0 && tb.height > 0, size: parseFloat(getComputedStyle(title).fontSize) };
+      });
+      if (kollapsad.hidden || !kollapsad.visible || kollapsad.size < 12) throw new Error(`rubriken syns inte eller är under 12 px: ${JSON.stringify(kollapsad)}`);
+      if (!/uppskattning ur pollen, inte en karta från tiden/.test(kollapsad.text)) throw new Error(`märket saknas i rubriken: "${kollapsad.text}"`);
+      await cp.evaluate(() => { const tg = document.querySelector('#religion-legend .rl-toggle'); if (tg?.getAttribute('aria-expanded') === 'false') tg.click(); });
+      await cp.waitForFunction(() => document.querySelector('#religion-legend [data-image-key] .swatch')?.getBoundingClientRect().width > 0, null, { timeout: T.step });
+      const legend = await cp.evaluate(() => {
+        const lg = document.getElementById('religion-legend');
+        return { note: lg.querySelector('[data-image-note="skog-forr"]')?.textContent ?? '', credit: lg.querySelector('[data-image-credit]')?.textContent ?? '',
+          links: lg.querySelectorAll('[data-image-note="skog-forr"] a[href^="https://"]').length,
+          keys: [...lg.querySelectorAll('[data-image-key]')].map(k => {
+            const sw = k.querySelector('.swatch'), r = sw.getBoundingClientRect();
+            return { swatch: k.getAttribute('data-image-key'), text: k.textContent.trim(), cls: sw.classList.contains(`rl-${k.getAttribute('data-image-key')}`), bg: getComputedStyle(sw).backgroundColor + getComputedStyle(sw).backgroundImage, w: r.width, fontSize: parseFloat(getComputedStyle(k).fontSize) };
+          }) };
+      });
+      if (!legend.note.includes(want.y1500.caveat)) throw new Error(`teckenförklaringen saknar osäkerhetstexten: "${legend.note.slice(0, 120)}"`);
+      if (legend.credit !== want.y1500.credit) throw new Error(`kreditraden stämmer inte: "${legend.credit}"`);
+      if (legend.links !== 1) throw new Error(`${legend.links} källänkar, väntade 1 (LandClimII)`);
+      if (JSON.stringify(legend.keys.map(k => [k.swatch, k.text, k.cls])) !== JSON.stringify(want.keys.map(k => [k.swatch, k.text, true]))) throw new Error(`klasserna i teckenförklaringen stämmer inte: ${JSON.stringify(legend.keys)}`);
+      if (legend.keys.some(k => k.fontSize < 12 || k.w < 10)) throw new Error(`en klass har text under 12 px eller en för smal färgruta: ${JSON.stringify(legend.keys.map(k => [k.fontSize, k.w]))}`);
+      if (new Set(legend.keys.map(k => k.bg)).size !== 5) throw new Error('färgrutorna är inte fem olika (fyra klasser och randig ruta)');
+      if (!/repeating-linear-gradient/.test(legend.keys.at(-1).bg)) throw new Error(`den randiga rutan har inga ränder: ${legend.keys.at(-1).bg}`);
+      // Året byts: till år 0 följer rubriken och fönstrets bild laddas; efter 1949 och före 9751 f.Kr. finns ingen anteckning
+      await cp.evaluate(() => { location.hash = location.hash.replace(/y=-?\d+/, 'y=0'); });
+      await cp.waitForFunction(title => document.querySelector('#religion-legend .rl-title')?.textContent === title, want.y0.title, { timeout: T.step });
+      if (!await cp.evaluate(file => performance.getEntriesByType('resource').some(e => e.name.endsWith(file)), want.y0.file)) throw new Error(`lagret laddade inte ${want.y0.file} vid år 0`);
+      await cp.evaluate(() => { location.hash = location.hash.replace(/y=-?\d+/, 'y=1960'); });
+      await cp.waitForFunction(() => !document.querySelector('#religion-legend [data-image-note="skog-forr"]'), null, { timeout: T.step });
+      await cp.waitForFunction(() => /data till 1949/.test(document.getElementById('layer-coverage-skog-forr')?.textContent ?? ''), null, { timeout: T.step }).catch(() => {});
+      const cov1960 = await cp.evaluate(() => document.getElementById('layer-coverage-skog-forr')?.textContent ?? '');
+      if (!/Ingen data för året/.test(cov1960) || !/data till 1949/.test(cov1960)) throw new Error(`Lager säger inte att skogen finns till 1949 vid år 1960: "${cov1960}"`);
+      await cp.evaluate(() => { location.hash = location.hash.replace(/y=-?\d+/, 'y=-9800'); });
+      await cp.waitForFunction(() => /data från cirka/.test(document.getElementById('layer-coverage-skog-forr')?.textContent ?? ''), null, { timeout: T.step });
+      const overflow = await cp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (overflow > 0) throw new Error(`sidledsscroll: ${overflow} px`);
+      errs.push(...cpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `${cp.viewportSize().width} px: rubriken "${want.y1500.title}" (${kollapsad.size} px), ${legend.keys.length} rader med ord, kredit och ${legend.links} källa, rätt fönster för år 1500 och 0, ingen före 9751 f.Kr. eller efter 1949`;
+    } finally { await cp.close(); }
+  });
+
+  // Och bilden ritas: på Platt vys karta ändras minst 2 000 pixlar när lagret slås på år 1500, och nästan inga år 1960 (efter sista fönstret)
+  await check('skog förr: bilden ritas på kartan år 1500 men inte år 1960 (#3798)', async () => {
+    const wasFlat = await page.isVisible('#flat-view');
+    if (!wasFlat) { await clickView('#btn-flat'); await visible('#flat-view'); }
+    try {
+      await jumpTo(1500);
+      const n = await layerDraws('skog-forr', 2000);
+      await setLayer('skog-forr', false);
+      await jumpTo(1960);
+      await page.mouse.move(1, 1);
+      await settleFlat();
+      await setLayer('skog-forr', true);
+      await page.mouse.move(1, 1);
+      await page.evaluate(installPixelHelpers);
+      await page.waitForTimeout(2500);
+      const m = await page.evaluate(() => window.__hgTestPixels.diff(window.__hgTestBase, window.__hgTestPixels.now()));
+      await setLayer('skog-forr', false);
+      if (m > 500) throw new Error(`${m} pixlar ändras när lagret slås på år 1960, men inget fönster gäller då`);
+      return `${n} pixlar ändras år 1500 och ${m} år 1960`;
+    } finally {
+      if (!wasFlat) { await clickView('#btn-flat'); await hidden('#flat-view'); }
+    }
+  });
+
   // Historisk karta (#2694): Ortelius världskarta 1570 som bildlager med fast tidsskiva, reglage för genomskinlighet, kreditrad och
   // inramning. Texterna läses ur datan och språkfilerna; testet hittar inte på några egna. Pixlarna mäts på Platt vys karta.
   const orteliusRow = JSON.parse(fs.readFileSync(new URL('../data/bildlager.json', import.meta.url), 'utf8')).layers.find(r => r.id === 'ortelius-1570');
