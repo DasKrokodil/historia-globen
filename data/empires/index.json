@@ -6824,7 +6824,8 @@
    "id": "frankerriket",
    "name": {
     "sv": "Frankerriket",
-    "en": "Francia (Kingdom of the Franks)"
+    "en": "Francia (Kingdom of the Franks)",
+    "de": "Frankenreich"
    },
    "color": "#3b62b0",
    "from": 462,
@@ -6835,7 +6836,8 @@
      "id": "merovingiska-riket",
      "name": {
       "sv": "Frankerriket under merovingerna",
-      "en": "Merovingian Empire"
+      "en": "Merovingian Empire",
+      "de": "Merowingerreich"
      },
      "sources": [
       "cliopatria"
@@ -6846,7 +6848,8 @@
      "id": "karolingiska-riket",
      "name": {
       "sv": "Frankerriket under karolingerna",
-      "en": "Carolingian Empire"
+      "en": "Carolingian Empire",
+      "de": "Karolingerreich"
      },
      "sources": [
       "cliopatria"
@@ -6859,7 +6862,8 @@
      "polity": "karolingiska-riket",
      "name": {
       "sv": "Östfrankiska riket",
-      "en": "East Francia"
+      "en": "East Francia",
+      "de": "Ostfrankenreich"
      },
      "relation": "allegiance",
      "from": 911,
@@ -6869,67 +6873,80 @@
    "facts": {
     "summary": {
      "sv": "Frankerriket var det största riket i Västeuropa efter Västroms fall. Det grundades av Klodvig I och styrdes av merovingerna och sedan karolingerna. Under Karl den store blev det ett kejsardöme över stora delar av Väst- och Centraleuropa.",
-     "en": "Francia was the largest state in Western Europe after the fall of the Western Roman Empire. It was founded by Clovis I and ruled by the Merovingians and then the Carolingians. Under Charlemagne it became an empire over large parts of Western and Central Europe."
+     "en": "Francia was the largest state in Western Europe after the fall of the Western Roman Empire. It was founded by Clovis I and ruled by the Merovingians and then the Carolingians. Under Charlemagne it became an empire over large parts of Western and Central Europe.",
+     "de": "Das Frankenreich war nach dem Untergang des Weströmischen Reiches das größte Reich Westeuropas. Chlodwig I. gründete es. Zunächst herrschten die Merowinger, dann die Karolinger. Unter Karl dem Großen wurde es zu einem Kaiserreich, das weite Teile West- und Mitteleuropas umfasste."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Frankiska stammar vid Rhen och Maas bredde ut sig i det romerska Gallien. Klodvig I blev kung omkring 481 och enade frankerna, men exakt när han blev kung över alla franker är okänt. Han tog Soissons 486 och Akvitanien 507 och gjorde Paris till huvudstad 508.",
-       "en": "Frankish tribes on the Rhine and the Meuse spread out into Roman Gaul. Clovis I became king around 481 and united the Franks, but exactly when he became king of all the Franks is unknown. He took Soissons in 486 and Aquitaine in 507 and made Paris the capital in 508."
+       "en": "Frankish tribes on the Rhine and the Meuse spread out into Roman Gaul. Clovis I became king around 481 and united the Franks, but exactly when he became king of all the Franks is unknown. He took Soissons in 486 and Aquitaine in 507 and made Paris the capital in 508.",
+       "de": "Fränkische Stämme von Rhein und Maas breiteten sich im römischen Gallien aus. Chlodwig I. wurde um 481 König und einte die Franken. Wann genau er König aller Franken wurde, ist unbekannt. Er eroberte 486 Soissons und 507 Aquitanien und machte 508 Paris zur Hauptstadt."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Riket delades ofta mellan kungens söner. Efter Ludvig den frommes död 840 delades det 843 i fördraget i Verdun i Västfrankiska, Mellanfrankiska och Östfrankiska riket. Västfrankiska riket blev Frankrike under kapetingerna; den siste frankiske kungen där, Ludvig V, dog 987. Östfrankiska riket blev kungariket Tyskland, kärnan i Tysk-romerska riket.",
-       "en": "The empire was often divided among the king’s sons. After the death of Louis the Pious in 840 it was divided in 843 by the Treaty of Verdun into West Francia, Middle Francia and East Francia. West Francia became France under the Capetians; the last Frankish king there, Louis V, died in 987. East Francia became the Kingdom of Germany, the core of the Holy Roman Empire."
+       "en": "The empire was often divided among the king’s sons. After the death of Louis the Pious in 840 it was divided in 843 by the Treaty of Verdun into West Francia, Middle Francia and East Francia. West Francia became France under the Capetians; the last Frankish king there, Louis V, died in 987. East Francia became the Kingdom of Germany, the core of the Holy Roman Empire.",
+       "de": "Das Reich wurde oft unter den Söhnen des Königs aufgeteilt. Nach dem Tod Ludwigs des Frommen im Jahr 840 teilte der Vertrag von Verdun 843 das Reich in das Westfrankenreich, das Mittelreich und das Ostfrankenreich. Aus dem Westfrankenreich wurde unter den Kapetingern Frankreich. Sein letzter fränkischer König Ludwig V. starb 987. Aus dem Ostfrankenreich wurde das Königreich Deutschland, der Kern des Heiligen Römischen Reiches."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Paris under Klodvig I (från 508). Hans söner hade sina huvudstäder i Reims, Orléans, Paris och Soissons. Karl den store byggde ett stort palats i Aachen, som WHE kallar hans huvudstad.",
-       "en": "Paris under Clovis I (from 508). His sons had their capitals in Reims, Orléans, Paris and Soissons. Charlemagne built a large palace in Aachen, which WHE calls his capital."
+       "en": "Paris under Clovis I (from 508). His sons had their capitals in Reims, Orléans, Paris and Soissons. Charlemagne built a large palace in Aachen, which WHE calls his capital.",
+       "de": "Paris unter Chlodwig I. (ab 508). Seine Söhne hatten ihre Hauptstädte in Reims, Orléans, Paris und Soissons. Karl der Große ließ in Aachen eine große Pfalz bauen. WHE bezeichnet Aachen als seine Hauptstadt."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Klodvig I (cirka 481–511), Pippin den lille, den förste karolingiske kungen (751–768), Karl den store (768–814, kejsare från 800) och Ludvig den fromme (död 840).",
-       "en": "Clovis I (about 481–511), Pepin the Short, the first Carolingian king (751–768), Charlemagne (768–814, emperor from 800) and Louis the Pious (died 840)."
+       "en": "Clovis I (about 481–511), Pepin the Short, the first Carolingian king (751–768), Charlemagne (768–814, emperor from 800) and Louis the Pious (died 840).",
+       "de": "Chlodwig I. (um 481–511), Pippin der Jüngere, der erste karolingische König (751–768), Karl der Große (768–814, Kaiser ab 800) und Ludwig der Fromme (gestorben 840)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 1,2 miljoner km² år 814, enligt Wikipedias faktaruta. Kartdatan (Cliopatria) ger som mest cirka 1,3 miljoner km² 806–813.",
-       "en": "About 1.2 million km² in 814, according to Wikipedia’s fact box. The map data (Cliopatria) gives at most about 1.3 million km² in 806–813."
+       "en": "About 1.2 million km² in 814, according to Wikipedia’s fact box. The map data (Cliopatria) gives at most about 1.3 million km² in 806–813.",
+       "de": "Laut der Infobox bei Wikipedia rund 1,2 Millionen km² im Jahr 814. Die Kartendaten (Cliopatria) ergeben für 806–813 eine maximale Fläche von rund 1,3 Millionen km²."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Religion: katolsk kristendom. Klodvig I gick över till katolicismen; dopet dateras traditionellt till 496 men anses nu ha skett 508. Påven Leo III krönte Karl den store till kejsare i Rom på juldagen år 800.",
-       "en": "Religion: Catholic Christianity. Clovis I converted to Catholicism; the baptism is traditionally dated to 496 but is now thought to have taken place in 508. Pope Leo III crowned Charlemagne emperor in Rome on Christmas Day in the year 800."
+       "en": "Religion: Catholic Christianity. Clovis I converted to Catholicism; the baptism is traditionally dated to 496 but is now thought to have taken place in 508. Pope Leo III crowned Charlemagne emperor in Rome on Christmas Day in the year 800.",
+       "de": "Religion: katholisches Christentum. Chlodwig I. trat zum Katholizismus über. Seine Taufe wird traditionell auf 496 datiert, heute geht man von 508 aus. Am Weihnachtstag des Jahres 800 krönte Papst Leo III. Karl den Großen in Rom zum Kaiser."
       }
      }
     ],
@@ -6938,15 +6955,18 @@
       "year": 486,
       "label": {
        "sv": "486",
-       "en": "486"
+       "en": "486",
+       "de": "486"
       },
       "title": {
        "sv": "Soissons",
-       "en": "Soissons"
+       "en": "Soissons",
+       "de": "Soissons"
       },
       "text": {
        "sv": "Klodvig I besegrar Syagrius, den siste romerske makthavaren i Gallien, och tar Soissons. Därmed styr han hela norra Gallien.",
-       "en": "Clovis I defeats Syagrius, the last Roman ruler in Gaul, and takes Soissons. With that he rules all of northern Gaul."
+       "en": "Clovis I defeats Syagrius, the last Roman ruler in Gaul, and takes Soissons. With that he rules all of northern Gaul.",
+       "de": "Chlodwig I. besiegt Syagrius, den letzten römischen Machthaber in Gallien, und nimmt Soissons ein. Damit beherrscht er ganz Nordgallien."
       },
       "sources": [
        "wp-francia",
@@ -6957,37 +6977,44 @@
       "year": 507,
       "label": {
        "sv": "507",
-       "en": "507"
+       "en": "507",
+       "de": "507"
       },
       "title": {
        "sv": "Slaget vid Vouillé",
-       "en": "The Battle of Vouillé"
+       "en": "The Battle of Vouillé",
+       "de": "Die Schlacht bei Vouillé"
       },
       "text": {
        "sv": "Klodvig besegrar västgoterna vid Vouillé och tar deras land norr om Pyrenéerna, utom Septimanien.",
-       "en": "Clovis defeats the Visigoths at Vouillé and takes their land north of the Pyrenees, except Septimania."
+       "en": "Clovis defeats the Visigoths at Vouillé and takes their land north of the Pyrenees, except Septimania.",
+       "de": "Chlodwig besiegt die Westgoten bei Vouillé und erobert ihre Gebiete nördlich der Pyrenäen mit Ausnahme Septimaniens."
       },
       "sources": [
        "wp-francia"
       ],
       "mapNote": {
        "sv": "Kartan visar den stora ökningen från 510.",
-       "en": "The map shows the large increase from 510."
+       "en": "The map shows the large increase from 510.",
+       "de": "Die Karte zeigt die starke Ausdehnung ab 510."
       }
      },
      {
       "year": 732,
       "label": {
        "sv": "732",
-       "en": "732"
+       "en": "732",
+       "de": "732"
       },
       "title": {
        "sv": "Slaget vid Tours",
-       "en": "The Battle of Tours"
+       "en": "The Battle of Tours",
+       "de": "Die Schlacht bei Tours"
       },
       "text": {
        "sv": "Frankerna under Karl Martell besegrar en umayyadarmé vid Tours, och umayyadernas framryckning i Europa stannar av.",
-       "en": "The Franks under Charles Martel defeat an Umayyad army at Tours, and the Umayyads’ advance in Europe comes to a halt."
+       "en": "The Franks under Charles Martel defeat an Umayyad army at Tours, and the Umayyads’ advance in Europe comes to a halt.",
+       "de": "Die Franken unter Karl Martell besiegen ein Heer der Umayyaden bei Tours. Der Vormarsch der Umayyaden in Europa kommt zum Stillstand."
       },
       "sources": [
        "whe-umayyad-dynasty"
@@ -6997,22 +7024,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket växa kraftigt 732.",
-       "en": "The map shows the empire growing sharply in 732."
+       "en": "The map shows the empire growing sharply in 732.",
+       "de": "Die Karte zeigt für 732 eine starke Ausdehnung des Reiches."
       }
      },
      {
       "year": 751,
       "label": {
        "sv": "751",
-       "en": "751"
+       "en": "751",
+       "de": "751"
       },
       "title": {
        "sv": "Karolingerna tar tronen",
-       "en": "The Carolingians take the throne"
+       "en": "The Carolingians take the throne",
+       "de": "Die Karolinger besteigen den Thron"
       },
       "text": {
        "sv": "Pippin den lille avsätter den siste merovingiske kungen, Childerik III, och blir kung. Karolingernas tid börjar.",
-       "en": "Pepin the Short deposes the last Merovingian king, Childeric III, and becomes king. The Carolingian era begins."
+       "en": "Pepin the Short deposes the last Merovingian king, Childeric III, and becomes king. The Carolingian era begins.",
+       "de": "Pippin der Jüngere setzt den letzten merowingischen König Childerich III. ab und wird selbst König. Die Zeit der Karolinger beginnt."
       },
       "sources": [
        "wp-francia",
@@ -7020,22 +7051,26 @@
       ],
       "mapNote": {
        "sv": "Kartdatan går över från merovingerna till karolingerna redan 718.",
-       "en": "The map data switches from the Merovingians to the Carolingians already in 718."
+       "en": "The map data switches from the Merovingians to the Carolingians already in 718.",
+       "de": "Die Kartendaten wechseln schon 718 von den Merowingern zu den Karolingern."
       }
      },
      {
       "year": 800,
       "label": {
        "sv": "800",
-       "en": "800"
+       "en": "800",
+       "de": "800"
       },
       "title": {
        "sv": "Karl den store kröns till kejsare",
-       "en": "Charlemagne is crowned emperor"
+       "en": "Charlemagne is crowned emperor",
+       "de": "Karl der Große wird zum Kaiser gekrönt"
       },
       "text": {
        "sv": "Påven Leo III kröner Karl den store till kejsare i Rom på juldagen. Riket blir det karolingiska kejsardömet.",
-       "en": "Pope Leo III crowns Charlemagne emperor in Rome on Christmas Day. Francia becomes the Carolingian Empire."
+       "en": "Pope Leo III crowns Charlemagne emperor in Rome on Christmas Day. Francia becomes the Carolingian Empire.",
+       "de": "Papst Leo III. krönt Karl den Großen am Weihnachtstag in Rom zum Kaiser. Aus dem Frankenreich wird das karolingische Kaiserreich."
       },
       "sources": [
        "wp-francia",
@@ -7044,22 +7079,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Karl den stores erövringar som ökningar 775 och 788.",
-       "en": "The map shows Charlemagne’s conquests as increases in 775 and 788."
+       "en": "The map shows Charlemagne’s conquests as increases in 775 and 788.",
+       "de": "Die Karte zeigt die Eroberungen Karls des Großen als Gebietsgewinne in den Jahren 775 und 788."
       }
      },
      {
       "year": 843,
       "label": {
        "sv": "843",
-       "en": "843"
+       "en": "843",
+       "de": "843"
       },
       "title": {
        "sv": "Fördraget i Verdun",
-       "en": "The Treaty of Verdun"
+       "en": "The Treaty of Verdun",
+       "de": "Der Vertrag von Verdun"
       },
       "text": {
        "sv": "Ludvig den frommes tre söner delar riket i Västfrankiska, Mellanfrankiska och Östfrankiska riket.",
-       "en": "Louis the Pious’s three sons divide the empire into West Francia, Middle Francia and East Francia."
+       "en": "Louis the Pious’s three sons divide the empire into West Francia, Middle Francia and East Francia.",
+       "de": "Die drei Söhne Ludwigs des Frommen teilen das Reich in das Westfrankenreich, das Mittelreich und das Ostfrankenreich."
       },
       "sources": [
        "wp-francia",
@@ -7067,35 +7106,41 @@
       ],
       "mapNote": {
        "sv": "Kartdatan räknar alla delarna till riket fram till 910 och därefter främst Västfrankiska riket.",
-       "en": "The map data counts all the parts as the empire until 910 and after that mainly West Francia."
+       "en": "The map data counts all the parts as the empire until 910 and after that mainly West Francia.",
+       "de": "Die Kartendaten rechnen bis 910 alle Teile zum Reich, danach vor allem das Westfrankenreich."
       }
      },
      {
       "year": 987,
       "label": {
        "sv": "987",
-       "en": "987"
+       "en": "987",
+       "de": "987"
       },
       "title": {
        "sv": "Den siste karolingen i väst",
-       "en": "The last Carolingian in the west"
+       "en": "The last Carolingian in the west",
+       "de": "Der letzte Karolinger im Westen"
       },
       "text": {
        "sv": "Ludvig V, den siste frankiske kungen i Västfrankiska riket, dör. Riket går över till kapetingerna och blir Frankrike.",
-       "en": "Louis V, the last Frankish king in West Francia, dies. The kingdom passes to the Capetians and becomes France."
+       "en": "Louis V, the last Frankish king in West Francia, dies. The kingdom passes to the Capetians and becomes France.",
+       "de": "Ludwig V., der letzte fränkische König im Westfrankenreich, stirbt. Das Reich geht an die Kapetinger über und wird zu Frankreich."
       },
       "sources": [
        "wp-francia"
       ],
       "mapNote": {
        "sv": "Kartdatan slutar 989.",
-       "en": "The map data ends in 989."
+       "en": "The map data ends in 989.",
+       "de": "Die Kartendaten enden 989."
       }
      }
     ],
     "mapNote": {
      "sv": "Wikipedia anger cirka 481–843 för Frankerriket som helhet. WHE anger merovingerna till cirka 481–751 och karolingerna till 751–887. Kartdatan (Cliopatria) går 462–989 och byter från merovingerna till karolingerna redan 718.",
-     "en": "Wikipedia gives about 481–843 for the Frankish Empire as a whole. WHE gives the Merovingians as about 481–751 and the Carolingians as 751–887. The map data (Cliopatria) runs 462–989 and switches from the Merovingians to the Carolingians already in 718."
+     "en": "Wikipedia gives about 481–843 for the Frankish Empire as a whole. WHE gives the Merovingians as about 481–751 and the Carolingians as 751–887. The map data (Cliopatria) runs 462–989 and switches from the Merovingians to the Carolingians already in 718.",
+     "de": "Wikipedia nennt für das Frankenreich als Ganzes etwa 481–843. WHE nennt für die Merowinger etwa 481–751 und für die Karolinger 751–887. Die Kartendaten (Cliopatria) umfassen 462–989 und wechseln schon 718 von den Merowingern zu den Karolingern."
     },
     "sources": [
      "wp-francia",
@@ -7114,7 +7159,8 @@
    "id": "tysk-romerska-riket",
    "name": {
     "sv": "Tysk-romerska riket",
-    "en": "Holy Roman Empire"
+    "en": "Holy Roman Empire",
+    "de": "Heiliges Römisches Reich"
    },
    "color": "#d4a017",
    "from": 922,
@@ -7125,7 +7171,8 @@
      "id": "tysk-romerska-riket",
      "name": {
       "sv": "Tysk-romerska riket",
-      "en": "Holy Roman Empire"
+      "en": "Holy Roman Empire",
+      "de": "Heiliges Römisches Reich"
      },
      "sources": [
       "cliopatria"
@@ -7136,77 +7183,92 @@
    "facts": {
     "summary": {
      "sv": "Tysk-romerska riket var ett löst sammanhållet rike i Central- och Västeuropa, lett av en vald kejsare. Det bestod länge av kungarikena Tyskland, Italien och Burgund och fanns i nästan tusen år, fram till 1806.",
-     "en": "The Holy Roman Empire was a loosely held-together empire in Central and Western Europe, led by an elected emperor. For a long time it consisted of the kingdoms of Germany, Italy and Burgundy and existed for almost a thousand years, until 1806."
+     "en": "The Holy Roman Empire was a loosely held-together empire in Central and Western Europe, led by an elected emperor. For a long time it consisted of the kingdoms of Germany, Italy and Burgundy and existed for almost a thousand years, until 1806.",
+     "de": "Das Heilige Römische Reich war ein lockerer Verbund in Mittel- und Westeuropa mit einem gewählten Kaiser an der Spitze. Lange Zeit bestand es aus den Königreichen Deutschland, Italien und Burgund. Es bestand fast tausend Jahre, bis 1806."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Påven Leo III krönte Karl den store till kejsare år 800, men titeln hade fallit bort igen 924. Den återupplivades 962, när påven Johannes XII krönte Otto I, kung av Tyskland, till kejsare. Vissa historiker räknar riket från 800, andra från 962.",
-       "en": "Pope Leo III crowned Charlemagne emperor in the year 800, but the title had lapsed again by 924. It was revived in 962, when Pope John XII crowned Otto I, king of Germany, emperor. Some historians count the empire from 800, others from 962."
+       "en": "Pope Leo III crowned Charlemagne emperor in the year 800, but the title had lapsed again by 924. It was revived in 962, when Pope John XII crowned Otto I, king of Germany, emperor. Some historians count the empire from 800, others from 962.",
+       "de": "Papst Leo III. krönte Karl den Großen im Jahr 800 zum Kaiser. Bis 924 war der Titel wieder erloschen. Er lebte 962 wieder auf, als Papst Johannes XII. Otto I., den König von Deutschland, zum Kaiser krönte. Einige Historiker datieren den Beginn des Reiches auf 800, andere auf 962."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Napoleon skapade Rhenförbundet av tyska stater som stod på Frankrikes sida. Den 6 augusti 1806 abdikerade kejsar Frans II och upplöste riket.",
-       "en": "Napoleon created the Confederation of the Rhine of German states that sided with France. On 6 August 1806 Emperor Francis II abdicated and dissolved the empire."
+       "en": "Napoleon created the Confederation of the Rhine of German states that sided with France. On 6 August 1806 Emperor Francis II abdicated and dissolved the empire.",
+       "de": "Napoleon schuf aus deutschen Staaten, die auf der Seite Frankreichs standen, den Rheinbund. Am 6. August 1806 dankte Kaiser Franz II. ab und löste das Reich auf."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Ingen fast huvudstad. Kungarna valdes och kröntes ofta i Frankfurt och Aachen, och Karl IV gjorde Prag till kejsarens säte. Wien blev huvudstad i Habsburgarnas ärvda länder, men inte i riket.",
-       "en": "No fixed capital. The kings were often elected and crowned in Frankfurt and Aachen, and Charles IV made Prague the emperor’s seat. Vienna became the capital of the Habsburgs’ hereditary lands, but not of the empire."
+       "en": "No fixed capital. The kings were often elected and crowned in Frankfurt and Aachen, and Charles IV made Prague the emperor’s seat. Vienna became the capital of the Habsburgs’ hereditary lands, but not of the empire.",
+       "de": "Keine feste Hauptstadt. Die Könige wurden häufig in Frankfurt und Aachen gewählt und gekrönt. Karl IV. machte Prag zum Kaisersitz. Wien wurde Hauptstadt der habsburgischen Erblande, aber keine Reichshauptstadt."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Otto I (962–973), Fredrik III (1452–1493), Karl V (1519–1556) och den siste, Frans II (1792–1806).",
-       "en": "Otto I (962–973), Frederick III (1452–1493), Charles V (1519–1556) and the last, Francis II (1792–1806)."
+       "en": "Otto I (962–973), Frederick III (1452–1493), Charles V (1519–1556) and the last, Francis II (1792–1806).",
+       "de": "Otto I. (962–973), Friedrich III. (1452–1493), Karl V. (1519–1556) und als letzter Kaiser Franz II. (1792–1806)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Riket hade sin största utbredning och makt i mitten av 1200-talet, under huset Hohenstaufen. Wikipedias faktaruta anger cirka 1,1 miljoner km² år 1150. Kartdatan (Cliopatria) ger som mest cirka 1,2 miljoner km² 1450–1458, då den också räknar Ungern till riket.",
-       "en": "The empire had its greatest extent and power in the middle of the 13th century, under the House of Hohenstaufen. Wikipedia’s fact box gives about 1.1 million km² in 1150. The map data (Cliopatria) gives at most about 1.2 million km² in 1450–1458, when it also counts Hungary as part of the empire."
+       "en": "The empire had its greatest extent and power in the middle of the 13th century, under the House of Hohenstaufen. Wikipedia’s fact box gives about 1.1 million km² in 1150. The map data (Cliopatria) gives at most about 1.2 million km² in 1450–1458, when it also counts Hungary as part of the empire.",
+       "de": "Unter den Staufern erreichte das Reich Mitte des 13. Jahrhunderts seine größte Ausdehnung und Macht. Die Infobox bei Wikipedia nennt für 1150 rund 1,1 Millionen km². Die Kartendaten (Cliopatria) ergeben für 1450–1458 eine maximale Fläche von rund 1,2 Millionen km². Für diese Zeit rechnen sie auch Ungarn zum Reich."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Språk: tyska och medeltida latin (förvaltning, kyrka och ceremonier), och många andra. Religion: latinsk kristendom, och efter reformationen flera officiella religioner. Kejsaren valdes av kurfurstar, både världsliga furstar och ärkebiskopar. Från 1512 kallades riket också Tysk-romerska riket av tysk nation.",
-       "en": "Language: German and medieval Latin (administration, church and ceremonies), and many others. Religion: Latin Christianity, and after the Reformation several official religions. The emperor was elected by prince-electors, both secular princes and archbishops. From 1512 the empire was also called the Holy Roman Empire of the German Nation."
+       "en": "Language: German and medieval Latin (administration, church and ceremonies), and many others. Religion: Latin Christianity, and after the Reformation several official religions. The emperor was elected by prince-electors, both secular princes and archbishops. From 1512 the empire was also called the Holy Roman Empire of the German Nation.",
+       "de": "Sprachen: Deutsch und Mittellatein (Verwaltung, Kirche und Zeremonien) sowie viele weitere. Religion: lateinisches Christentum, nach der Reformation mehrere offiziell anerkannte Religionen. Die Kurfürsten, zu denen weltliche Fürsten und Erzbischöfe gehörten, wählten den Kaiser. Ab 1512 hieß das Reich auch Heiliges Römisches Reich Deutscher Nation."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Riksörnen, en svart örn på guldbotten, var kejsarnas och rikets vapen. Under medeltiden hade örnen oftast ett huvud, som på kartan. Från kejsar Sigismund 1433 blev dubbelörnen rikets vapen fram till slutet 1806.",
-       "en": "The imperial eagle, a black eagle on a golden field, was the arms of the emperors and the empire. In the Middle Ages the eagle usually had one head, as on the map. From Emperor Sigismund in 1433 the double-headed eagle became the empire’s arms until the end in 1806."
+       "en": "The imperial eagle, a black eagle on a golden field, was the arms of the emperors and the empire. In the Middle Ages the eagle usually had one head, as on the map. From Emperor Sigismund in 1433 the double-headed eagle became the empire’s arms until the end in 1806.",
+       "de": "Der Reichsadler, ein schwarzer Adler auf goldenem Grund, war das Wappen der Kaiser und des Reiches. Im Mittelalter hatte der Adler meist einen Kopf, wie auf der Karte. Von 1433 unter Kaiser Sigismund bis zum Ende des Reiches 1806 war der Doppeladler das Reichswappen."
       }
      }
     ],
@@ -7215,15 +7277,18 @@
       "year": 962,
       "label": {
        "sv": "962",
-       "en": "962"
+       "en": "962",
+       "de": "962"
       },
       "title": {
        "sv": "Otto I kröns till kejsare",
-       "en": "Otto I is crowned emperor"
+       "en": "Otto I is crowned emperor",
+       "de": "Otto I. wird zum Kaiser gekrönt"
       },
       "text": {
        "sv": "Påven Johannes XII kröner Otto I, kung av Tyskland och Italien, till kejsare i Rom. Det räknas oftast som rikets början.",
-       "en": "Pope John XII crowns Otto I, king of Germany and Italy, emperor in Rome. This is most often counted as the beginning of the empire."
+       "en": "Pope John XII crowns Otto I, king of Germany and Italy, emperor in Rome. This is most often counted as the beginning of the empire.",
+       "de": "Papst Johannes XII. krönt Otto I., den König von Deutschland und Italien, in Rom zum Kaiser. Das gilt meist als Beginn des Reiches."
       },
       "sources": [
        "wp-holy-roman-empire",
@@ -7231,22 +7296,26 @@
       ],
       "mapNote": {
        "sv": "Kartdatan visar riket redan från 922, med kungariket Tyskland före 962.",
-       "en": "The map data shows the empire already from 922, with the Kingdom of Germany before 962."
+       "en": "The map data shows the empire already from 922, with the Kingdom of Germany before 962.",
+       "de": "Die Kartendaten zeigen das Reich bereits ab 922, für die Zeit vor 962 als Königreich Deutschland."
       }
      },
      {
       "year": 1033,
       "label": {
        "sv": "1033",
-       "en": "1033"
+       "en": "1033",
+       "de": "1033"
       },
       "title": {
        "sv": "Burgund blir en del av riket",
-       "en": "Burgundy becomes part of the empire"
+       "en": "Burgundy becomes part of the empire",
+       "de": "Burgund wird Teil des Reiches"
       },
       "text": {
        "sv": "Konrad II införlivar kungariket Burgund. Riket består nu av tre kungariken: Tyskland, Italien och Burgund. Wikipedia anger både 1032 och 1033.",
-       "en": "Conrad II incorporates the Kingdom of Burgundy. The empire now consists of three kingdoms: Germany, Italy and Burgundy. Wikipedia gives both 1032 and 1033."
+       "en": "Conrad II incorporates the Kingdom of Burgundy. The empire now consists of three kingdoms: Germany, Italy and Burgundy. Wikipedia gives both 1032 and 1033.",
+       "de": "Konrad II. gliedert das Königreich Burgund ein. Das Reich besteht nun aus drei Königreichen: Deutschland, Italien und Burgund. Wikipedia nennt sowohl 1032 als auch 1033."
       },
       "sources": [
        "wp-holy-roman-empire",
@@ -7254,22 +7323,26 @@
       ],
       "mapNote": {
        "sv": "Kartdatan räknar Burgund (Kingdom of Arles) till riket redan från 1010.",
-       "en": "The map data counts Burgundy (the Kingdom of Arles) as part of the empire already from 1010."
+       "en": "The map data counts Burgundy (the Kingdom of Arles) as part of the empire already from 1010.",
+       "de": "Die Kartendaten rechnen Burgund (Königreich Arelat) schon ab 1010 zum Reich."
       }
      },
      {
       "year": 1356,
       "label": {
        "sv": "1356",
-       "en": "1356"
+       "en": "1356",
+       "de": "1356"
       },
       "title": {
        "sv": "Gyllene bullan",
-       "en": "The Golden Bull"
+       "en": "The Golden Bull",
+       "de": "Die Goldene Bulle"
       },
       "text": {
        "sv": "Kejsar Karl IV utfärdar Gyllene bullan. Den bestämmer att sju kurfurstar väljer kejsaren och gäller fram till 1806.",
-       "en": "Emperor Charles IV issues the Golden Bull. It lays down that seven prince-electors elect the emperor and remains in force until 1806."
+       "en": "Emperor Charles IV issues the Golden Bull. It lays down that seven prince-electors elect the emperor and remains in force until 1806.",
+       "de": "Kaiser Karl IV. erlässt die Goldene Bulle. Sie bestimmt, dass sieben Kurfürsten den Kaiser wählen, und gilt bis 1806."
       },
       "sources": [
        "wp-holy-roman-empire",
@@ -7280,15 +7353,18 @@
       "year": 1648,
       "label": {
        "sv": "1648",
-       "en": "1648"
+       "en": "1648",
+       "de": "1648"
       },
       "title": {
        "sv": "Westfaliska freden",
-       "en": "The Peace of Westphalia"
+       "en": "The Peace of Westphalia",
+       "de": "Der Westfälische Friede"
       },
       "text": {
        "sv": "Freden avslutar trettioåriga kriget. Habsburgarna blir kvar som kejsare, men deras makt begränsas allt mer till deras egna österrikiska, böhmiska och ungerska länder.",
-       "en": "The peace ends the Thirty Years’ War. The Habsburgs remain emperors, but their power is increasingly limited to their own Austrian, Bohemian and Hungarian lands."
+       "en": "The peace ends the Thirty Years’ War. The Habsburgs remain emperors, but their power is increasingly limited to their own Austrian, Bohemian and Hungarian lands.",
+       "de": "Der Friedensschluss beendet den Dreißigjährigen Krieg. Die Habsburger stellen weiterhin die Kaiser, doch ihre Macht beschränkt sich zunehmend auf ihre eigenen österreichischen, böhmischen und ungarischen Länder."
       },
       "sources": [
        "whe-holy-roman-empire",
@@ -7300,22 +7376,26 @@
       ],
       "mapNote": {
        "sv": "Från 1648 visar kartan inte längre Schweiz och Förenade Nederländerna. Westfaliska freden gjorde Schweiz formellt självständigt; för Nederländerna anger källorna olika år (1581, 1648 eller 1653).",
-       "en": "From 1648 the map no longer shows Switzerland and the United Netherlands. The Peace of Westphalia made Switzerland formally independent; for the Netherlands the sources give different years (1581, 1648 or 1653)."
+       "en": "From 1648 the map no longer shows Switzerland and the United Netherlands. The Peace of Westphalia made Switzerland formally independent; for the Netherlands the sources give different years (1581, 1648 or 1653).",
+       "de": "Ab 1648 zeigt die Karte die Schweiz und die Vereinigten Niederlande nicht mehr. Durch den Westfälischen Frieden wurde die Schweiz formell unabhängig. Für die Niederlande nennen die Quellen unterschiedliche Jahre (1581, 1648 oder 1653)."
       }
      },
      {
       "year": 1806,
       "label": {
        "sv": "1806",
-       "en": "1806"
+       "en": "1806",
+       "de": "1806"
       },
       "title": {
        "sv": "Riket upplöses",
-       "en": "The empire is dissolved"
+       "en": "The empire is dissolved",
+       "de": "Das Reich wird aufgelöst"
       },
       "text": {
        "sv": "Kejsar Frans II abdikerar och upplöser riket, sedan Napoleon har skapat Rhenförbundet.",
-       "en": "Emperor Francis II abdicates and dissolves the empire, after Napoleon has created the Confederation of the Rhine."
+       "en": "Emperor Francis II abdicates and dissolves the empire, after Napoleon has created the Confederation of the Rhine.",
+       "de": "Nachdem Napoleon den Rheinbund gegründet hat, dankt Kaiser Franz II. ab und löst das Reich auf."
       },
       "sources": [
        "wp-holy-roman-empire",
@@ -7325,7 +7405,8 @@
     ],
     "mapNote": {
      "sv": "Källorna anger 962–1806, och vissa historiker räknar från 800. Kartdatan (Cliopatria) börjar 922 med kungariket Tyskland. 1450–1458 räknar Cliopatria också Ungern och Tyska ordens Preussen till riket, fast de aldrig hörde dit, och därför är riket störst på kartan just då. Från 1459 räknar Cliopatria bara småstaterna till riket och visar de stora staterna som egna riken. Kartan efter 1458 är därför ihopbyggd med tools/riken.py: småstaterna plus de stora staterna i Cliopatria, bland andra Habsburgarnas länder, Böhmen, Brandenburg och Preussen, Sachsen (också under unionen med Polen 1697–1763), Bayern, Hannover, Lothringen, Savojen, Milano och Florens, Spaniens och Danmarks länder i riket och de tyska områden som Sverige höll från 1632. Bara den del av dem som ligger innanför rikets gräns 1458 i Cliopatria räknas, utan Ungern och Preussen. Områden som ett rike utanför tar över, till exempel Frankrikes erövringar i väster, faller bort från kartan, också när de bara var ockuperade en kort tid. Schweiz och Förenade Nederländerna visas till och med 1647. Westfaliska freden 1648 gjorde Schweiz formellt självständigt från riket. För Nederländerna skiljer sig källorna åt: de lämnade riket i praktiken 1581, Spanien erkände republiken 1648 och kejsaren godtog dess neutralitet 1653 (riksdagen 1728). Kartan tar bort dem från 1648. Burgundiska Nederländerna (ungefär dagens Belgien) låg till största delen utanför Cliopatrias gräns 1458 och syns därför inte, fast de hörde till riket. Ytan efter 1458 är räknad ur den ihopbyggda kartan: cirka 0,8 miljoner km² 1460–1600 och cirka 0,7 miljoner km² 1648–1790. Wikipedia anger efter historikern Peter Wilson cirka 690 000 km² för rikets tysk- och tjeckiskspråkiga delar 1648–1792, utan de italienska och franskspråkiga delarna.",
-     "en": "The sources give 962–1806, and some historians count from 800. The map data (Cliopatria) begins in 922 with the Kingdom of Germany. In 1450–1458 Cliopatria also counts Hungary and the Teutonic Order’s Prussia as part of the empire, although they never belonged to it, and that is why the empire is at its largest on the map just then. From 1459 Cliopatria counts only the small states as part of the empire and shows the larger states separately. The map after 1458 is therefore assembled with tools/riken.py: the small states plus the large states in Cliopatria, among others the Habsburgs’ lands, Bohemia, Brandenburg and Prussia, Saxony (also under the union with Poland in 1697–1763), Bavaria, Hanover, Lorraine, Savoy, Milan and Florence, the lands of Spain and Denmark in the empire and the German territories that Sweden held from 1632. Only the part of them that lies inside the empire’s border in 1458 in Cliopatria is counted, without Hungary and Prussia. Territories taken over by an outside power, for example France’s conquests in the west, drop out of the map, also when they were only occupied for a short time. Switzerland and the United Netherlands are shown up to and including 1647. The Peace of Westphalia in 1648 made Switzerland formally independent of the empire. For the Netherlands the sources differ: they left the empire in practice in 1581, Spain recognised the republic in 1648 and the emperor accepted its neutrality in 1653 (the Imperial Diet in 1728). The map removes them from 1648. The Burgundian Netherlands (roughly present-day Belgium) lay for the most part outside Cliopatria’s border in 1458 and are therefore not visible, although they belonged to the empire. The area after 1458 is calculated from the assembled map: about 0.8 million km² in 1460–1600 and about 0.7 million km² in 1648–1790. Wikipedia gives, after the historian Peter Wilson, about 690,000 km² for the empire’s German- and Czech-speaking parts in 1648–1792, without the Italian- and French-speaking parts."
+     "en": "The sources give 962–1806, and some historians count from 800. The map data (Cliopatria) begins in 922 with the Kingdom of Germany. In 1450–1458 Cliopatria also counts Hungary and the Teutonic Order’s Prussia as part of the empire, although they never belonged to it, and that is why the empire is at its largest on the map just then. From 1459 Cliopatria counts only the small states as part of the empire and shows the larger states separately. The map after 1458 is therefore assembled with tools/riken.py: the small states plus the large states in Cliopatria, among others the Habsburgs’ lands, Bohemia, Brandenburg and Prussia, Saxony (also under the union with Poland in 1697–1763), Bavaria, Hanover, Lorraine, Savoy, Milan and Florence, the lands of Spain and Denmark in the empire and the German territories that Sweden held from 1632. Only the part of them that lies inside the empire’s border in 1458 in Cliopatria is counted, without Hungary and Prussia. Territories taken over by an outside power, for example France’s conquests in the west, drop out of the map, also when they were only occupied for a short time. Switzerland and the United Netherlands are shown up to and including 1647. The Peace of Westphalia in 1648 made Switzerland formally independent of the empire. For the Netherlands the sources differ: they left the empire in practice in 1581, Spain recognised the republic in 1648 and the emperor accepted its neutrality in 1653 (the Imperial Diet in 1728). The map removes them from 1648. The Burgundian Netherlands (roughly present-day Belgium) lay for the most part outside Cliopatria’s border in 1458 and are therefore not visible, although they belonged to the empire. The area after 1458 is calculated from the assembled map: about 0.8 million km² in 1460–1600 and about 0.7 million km² in 1648–1790. Wikipedia gives, after the historian Peter Wilson, about 690,000 km² for the empire’s German- and Czech-speaking parts in 1648–1792, without the Italian- and French-speaking parts.",
+     "de": "Die Quellen nennen 962–1806. Einige Historiker setzen den Beginn schon im Jahr 800 an. Die Kartendaten (Cliopatria) beginnen 922 mit dem Königreich Deutschland. Für 1450–1458 rechnet Cliopatria auch Ungarn und das Preußen des Deutschen Ordens zum Reich, obwohl sie nie dazugehörten. Deshalb zeigt die Karte gerade dann die größte Ausdehnung. Ab 1459 zählt Cliopatria nur die Kleinstaaten zum Reich und zeigt die großen Staaten als eigene Reiche. Für die Zeit nach 1458 führt tools/riken.py daher die Kleinstaaten und die großen Staaten aus Cliopatria auf der Karte zusammen. Dazu gehören unter anderem die habsburgischen Länder, Böhmen, Brandenburg und Preußen, Sachsen (auch während der Union mit Polen 1697–1763), Bayern, Hannover, Lothringen, Savoyen, Mailand und Florenz, die Besitzungen Spaniens und Dänemarks im Reich sowie die deutschen Gebiete, die Schweden ab 1632 hielt. Berücksichtigt werden nur die Teile innerhalb der Reichsgrenze von 1458 bei Cliopatria, ohne Ungarn und Preußen. Gebiete, die eine auswärtige Macht übernimmt, etwa die französischen Eroberungen im Westen, entfallen auf der Karte auch bei nur kurzer Besetzung. Die Schweiz und die Vereinigten Niederlande sind bis einschließlich 1647 zu sehen. Der Westfälische Friede von 1648 machte die Schweiz formell vom Reich unabhängig. Für die Niederlande weichen die Quellen voneinander ab. Faktisch schieden sie 1581 aus dem Reich aus. Spanien erkannte die Republik 1648 an und der Kaiser akzeptierte 1653 ihre Neutralität (der Reichstag 1728). Ab 1648 zeigt die Karte sie nicht mehr. Die Burgundischen Niederlande (ungefähr das heutige Belgien) lagen größtenteils außerhalb der Grenze von 1458 bei Cliopatria. Daher sind sie auf der Karte nicht zu sehen, obwohl sie zum Reich gehörten. Die Flächenangaben für die Zeit nach 1458 beruhen auf der zusammengesetzten Karte: rund 0,8 Millionen km² für 1460–1600 und rund 0,7 Millionen km² für 1648–1790. Wikipedia nennt nach dem Historiker Peter Wilson für die deutsch- und tschechischsprachigen Teile des Reiches 1648–1792 rund 690.000 km², ohne die italienisch- und französischsprachigen Teile."
     },
     "sources": [
      "wp-holy-roman-empire",
@@ -7402,7 +7483,8 @@
    "id": "tangdynastin",
    "name": {
     "sv": "Tangdynastin",
-    "en": "Tang dynasty"
+    "en": "Tang dynasty",
+    "de": "Tang-Dynastie"
    },
    "color": "#a8323e",
    "from": 623,
@@ -7413,7 +7495,8 @@
      "id": "tangdynastin",
      "name": {
       "sv": "Tangdynastin",
-      "en": "Tang Dynasty"
+      "en": "Tang Dynasty",
+      "de": "Tang-Dynastie"
      },
      "sources": [
       "cliopatria"
@@ -7424,67 +7507,80 @@
    "facts": {
     "summary": {
      "sv": "Tangdynastin styrde Kina 618–907, med ett avbrott 690–705. Den räknas ofta som en höjdpunkt i Kinas historia, med en kosmopolitisk kultur och den största blomstringen för kinesisk poesi.",
-     "en": "The Tang dynasty ruled China in 618–907, with an interruption in 690–705. It is often regarded as a high point in Chinese history, with a cosmopolitan culture and the greatest flowering of Chinese poetry."
+     "en": "The Tang dynasty ruled China in 618–907, with an interruption in 690–705. It is often regarded as a high point in Chinese history, with a cosmopolitan culture and the greatest flowering of Chinese poetry.",
+     "de": "Die Tang-Dynastie herrschte von 618 bis 907 über China, mit einer Unterbrechung von 690 bis 705. Die Zeit der Tang gilt mit ihrer weltoffenen Kultur und der größten Blüte der chinesischen Dichtung oft als Höhepunkt der chinesischen Geschichte."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Släkten Li grundade dynastin 618, när Suidynastin föll samman. De tidiga kejsarnas fälttåg gav ett större rike än Hanrikets.",
-       "en": "The Li family founded the dynasty in 618, when the Sui dynasty collapsed. The early emperors’ campaigns created an empire larger than the Han Empire."
+       "en": "The Li family founded the dynasty in 618, when the Sui dynasty collapsed. The early emperors’ campaigns created an empire larger than the Han Empire.",
+       "de": "Die Familie Li gründete die Dynastie 618 beim Zusammenbruch der Sui-Dynastie. Durch die Feldzüge der frühen Kaiser wurde das Reich größer als das Han-Reich."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "An Lushans uppror (755–763) ödelade landet och försvagade centralmakten. Under 800-talet fick regionala militärguvernörer (jiedushi) allt mer makt, och bondeuppror ledde till stora befolkningsförluster. År 907 avsatte Zhu den siste kejsaren, Ai, och tog tronen själv. Därefter följde De fem dynastierna och tio kungarikena.",
-       "en": "An Lushan’s rebellion (755–763) devastated the country and weakened central power. In the 9th century regional military governors (jiedushi) gained ever more power, and peasant revolts led to great population losses. In 907 Zhu deposed the last emperor, Ai, and took the throne himself. The Five Dynasties and Ten Kingdoms period then followed."
+       "en": "An Lushan’s rebellion (755–763) devastated the country and weakened central power. In the 9th century regional military governors (jiedushi) gained ever more power, and peasant revolts led to great population losses. In 907 Zhu deposed the last emperor, Ai, and took the throne himself. The Five Dynasties and Ten Kingdoms period then followed.",
+       "de": "Der Aufstand des An Lushan (755–763) verwüstete das Land und schwächte die Zentralgewalt. Im 9. Jahrhundert gewannen regionale Militärgouverneure (Jiedushi) immer mehr Macht. Bauernaufstände führten zu großen Bevölkerungsverlusten. Im Jahr 907 setzte Zhu den letzten Kaiser Ai ab und bestieg selbst den Thron. Es folgte die Zeit der Fünf Dynastien und Zehn Reiche."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Chang'an, dagens Xi'an (618–690 och 705–904), och Luoyang (904–907). Chang'an var under stora delar av perioden världens folkrikaste stad.",
-       "en": "Chang'an, present-day Xi'an (618–690 and 705–904), and Luoyang (904–907). For much of the period Chang'an was the world’s most populous city."
+       "en": "Chang'an, present-day Xi'an (618–690 and 705–904), and Luoyang (904–907). For much of the period Chang'an was the world’s most populous city.",
+       "de": "Chang'an, das heutige Xi'an (618–690 und 705–904), und Luoyang (904–907). Chang'an war über weite Teile dieser Zeit die bevölkerungsreichste Stadt der Welt."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Kejsar Gaozu (618–626), kejsar Taizong (626–649), kejsar Xuanzong (712–756) och den siste, kejsar Ai (904–907). Wu Zetian tog tronen 690 och utropade en egen dynasti, Wu Zhou; hon är den enda erkända kvinnliga kejsaren i Kinas historia.",
-       "en": "Emperor Gaozu (618–626), Emperor Taizong (626–649), Emperor Xuanzong (712–756) and the last, Emperor Ai (904–907). Wu Zetian took the throne in 690 and proclaimed a dynasty of her own, Wu Zhou; she is the only recognised female emperor in Chinese history."
+       "en": "Emperor Gaozu (618–626), Emperor Taizong (626–649), Emperor Xuanzong (712–756) and the last, Emperor Ai (904–907). Wu Zetian took the throne in 690 and proclaimed a dynasty of her own, Wu Zhou; she is the only recognised female emperor in Chinese history.",
+       "de": "Kaiser Gaozu (618–626), Kaiser Taizong (626–649), Kaiser Xuanzong (712–756) und als letzter Kaiser Ai (904–907). Wu Zetian bestieg 690 den Thron und rief eine eigene Dynastie aus, die Wu Zhou. Sie ist die einzige Frau in der Geschichte Chinas, die als Kaiser anerkannt ist."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 5,4 miljoner km² år 715, enligt Wikipedias faktaruta. Kartdatan (Cliopatria) ger som mest cirka 8,7 miljoner km² 661–665. Källorna skiljer sig alltså mycket.",
-       "en": "About 5.4 million km² in 715, according to Wikipedia’s fact box. The map data (Cliopatria) gives at most about 8.7 million km² in 661–665. The sources thus differ greatly."
+       "en": "About 5.4 million km² in 715, according to Wikipedia’s fact box. The map data (Cliopatria) gives at most about 8.7 million km² in 661–665. The sources thus differ greatly.",
+       "de": "Laut der Infobox bei Wikipedia rund 5,4 Millionen km² im Jahr 715. Die Kartendaten (Cliopatria) ergeben für 661–665 eine maximale Fläche von rund 8,7 Millionen km². Die Angaben der Quellen weichen also stark voneinander ab."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Folkräkningar på 600- och 700-talen gav cirka 50 miljoner invånare, och mot slutet uppskattas befolkningen till 80 miljoner. Ämbetsmän rekryterades genom statliga examina. Poeterna Li Bai och Du Fu levde under Tang, och boktryck med träblock utvecklades. Buddhismen fick stort inflytande men trycktes tillbaka av kejsar Wuzong på 840-talet.",
-       "en": "Censuses in the 7th and 8th centuries gave about 50 million inhabitants, and towards the end the population is estimated at 80 million. Officials were recruited through state examinations. The poets Li Bai and Du Fu lived under the Tang, and woodblock printing developed. Buddhism gained great influence but was pushed back by Emperor Wuzong in the 840s."
+       "en": "Censuses in the 7th and 8th centuries gave about 50 million inhabitants, and towards the end the population is estimated at 80 million. Officials were recruited through state examinations. The poets Li Bai and Du Fu lived under the Tang, and woodblock printing developed. Buddhism gained great influence but was pushed back by Emperor Wuzong in the 840s.",
+       "de": "Volkszählungen im 7. und 8. Jahrhundert ergaben rund 50 Millionen Einwohner. Gegen Ende der Zeit der Tang wird die Bevölkerung auf 80 Millionen geschätzt. Beamte wurden durch staatliche Prüfungen ausgewählt. Unter den Tang lebten die Dichter Li Bai und Du Fu und der Holztafeldruck entwickelte sich. Der Buddhismus gewann großen Einfluss, wurde aber in den 840er-Jahren von Kaiser Wuzong zurückgedrängt."
       }
      }
     ],
@@ -7493,15 +7589,18 @@
       "year": 618,
       "label": {
        "sv": "618",
-       "en": "618"
+       "en": "618",
+       "de": "618"
       },
       "title": {
        "sv": "Tangdynastin grundas",
-       "en": "The Tang dynasty is founded"
+       "en": "The Tang dynasty is founded",
+       "de": "Die Tang-Dynastie wird gegründet"
       },
       "text": {
        "sv": "Släkten Li tar makten när Suidynastin faller, och Gaozu blir den förste kejsaren.",
-       "en": "The Li family takes power when the Sui dynasty falls, and Gaozu becomes the first emperor."
+       "en": "The Li family takes power when the Sui dynasty falls, and Gaozu becomes the first emperor.",
+       "de": "Die Familie Li übernimmt beim Sturz der Sui-Dynastie die Macht. Gaozu wird der erste Kaiser."
       },
       "sources": [
        "wp-tang-dynasty",
@@ -7509,44 +7608,52 @@
       ],
       "mapNote": {
        "sv": "Kartdatan börjar 623.",
-       "en": "The map data begins in 623."
+       "en": "The map data begins in 623.",
+       "de": "Die Kartendaten beginnen 623."
       }
      },
      {
       "year": 657,
       "label": {
        "sv": "657",
-       "en": "657"
+       "en": "657",
+       "de": "657"
       },
       "title": {
        "sv": "Västturkarna besegras",
-       "en": "The Western Turks are defeated"
+       "en": "The Western Turks are defeated",
+       "de": "Die Westtürken werden besiegt"
       },
       "text": {
        "sv": "Generalen Su Dingfang besegrar västturkarnas khagan, och Västturkiska khaganatet annekteras. Kejsar Gaozong inrättar protektorat som sträcker Kinas inflytande ända till Herat i dagens Afghanistan.",
-       "en": "The general Su Dingfang defeats the khagan of the Western Turks, and the Western Turkic Khaganate is annexed. Emperor Gaozong sets up protectorates that extend China’s influence all the way to Herat in present-day Afghanistan."
+       "en": "The general Su Dingfang defeats the khagan of the Western Turks, and the Western Turkic Khaganate is annexed. Emperor Gaozong sets up protectorates that extend China’s influence all the way to Herat in present-day Afghanistan.",
+       "de": "General Su Dingfang besiegt den Khagan der Westtürken und das Westtürkische Khaganat wird annektiert. Kaiser Gaozong richtet Protektorate ein, durch die Chinas Einfluss bis nach Herat im heutigen Afghanistan reicht."
       },
       "sources": [
        "wp-tang-dynasty"
       ],
       "mapNote": {
        "sv": "Kartan visar riket växa i steg från 633 och vara som störst 661–665.",
-       "en": "The map shows the empire growing in steps from 633 and being at its largest in 661–665."
+       "en": "The map shows the empire growing in steps from 633 and being at its largest in 661–665.",
+       "de": "Die Karte zeigt ab 633 eine schrittweise Ausdehnung des Reiches und für 661–665 seine größte Ausdehnung."
       }
      },
      {
       "year": 690,
       "label": {
        "sv": "690–705",
-       "en": "690–705"
+       "en": "690–705",
+       "de": "690–705"
       },
       "title": {
        "sv": "Wu Zetian blir kejsare",
-       "en": "Wu Zetian becomes emperor"
+       "en": "Wu Zetian becomes emperor",
+       "de": "Wu Zetian besteigt den Kaiserthron"
       },
       "text": {
        "sv": "Wu Zetian tar tronen och utropar Wu Zhou-dynastin. Tangdynastin återupprättas 705.",
-       "en": "Wu Zetian takes the throne and proclaims the Wu Zhou dynasty. The Tang dynasty is restored in 705."
+       "en": "Wu Zetian takes the throne and proclaims the Wu Zhou dynasty. The Tang dynasty is restored in 705.",
+       "de": "Wu Zetian besteigt den Thron und ruft die Wu-Zhou-Dynastie aus. Im Jahr 705 wird die Tang-Dynastie wiederhergestellt."
       },
       "sources": [
        "wp-tang-dynasty",
@@ -7554,22 +7661,26 @@
       ],
       "mapNote": {
        "sv": "Kartdatan visar inget avbrott 690–705.",
-       "en": "The map data shows no interruption in 690–705."
+       "en": "The map data shows no interruption in 690–705.",
+       "de": "Die Kartendaten zeigen für 690–705 keine Unterbrechung."
       }
      },
      {
       "year": 755,
       "label": {
        "sv": "755–763",
-       "en": "755–763"
+       "en": "755–763",
+       "de": "755–763"
       },
       "title": {
        "sv": "An Lushans uppror",
-       "en": "An Lushan’s rebellion"
+       "en": "An Lushan’s rebellion",
+       "de": "Der Aufstand des An Lushan"
       },
       "text": {
        "sv": "Generalen An Lushan gör uppror, och kriget varar till 763. Det förstör Tangs välstånd. Tibetanerna utnyttjar läget, och efter 763 kan Tang inte ta tillbaka Centralasien.",
-       "en": "The general An Lushan rebels, and the war lasts until 763. It destroys the Tang’s prosperity. The Tibetans take advantage of the situation, and after 763 the Tang cannot take back Central Asia."
+       "en": "The general An Lushan rebels, and the war lasts until 763. It destroys the Tang’s prosperity. The Tibetans take advantage of the situation, and after 763 the Tang cannot take back Central Asia.",
+       "de": "General An Lushan erhebt sich. Der Krieg dauert bis 763 und zerstört den Wohlstand des Tang-Reiches. Die Tibeter nutzen die Lage aus. Nach 763 können die Tang Zentralasien nicht zurückerobern."
       },
       "sources": [
        "wp-tang-dynasty",
@@ -7577,22 +7688,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar minskningen från 757.",
-       "en": "The map shows the decrease from 757."
+       "en": "The map shows the decrease from 757.",
+       "de": "Die Karte zeigt den Rückgang ab 757."
       }
      },
      {
       "year": 907,
       "label": {
        "sv": "907",
-       "en": "907"
+       "en": "907",
+       "de": "907"
       },
       "title": {
        "sv": "Tangdynastin tar slut",
-       "en": "The Tang dynasty ends"
+       "en": "The Tang dynasty ends",
+       "de": "Das Ende der Tang-Dynastie"
       },
       "text": {
        "sv": "Zhu avsätter kejsar Ai och tar tronen. De fem dynastierna och tio kungarikena följer.",
-       "en": "Zhu deposes Emperor Ai and takes the throne. The Five Dynasties and Ten Kingdoms follow."
+       "en": "Zhu deposes Emperor Ai and takes the throne. The Five Dynasties and Ten Kingdoms follow.",
+       "de": "Zhu setzt Kaiser Ai ab und besteigt den Thron. Es folgt die Zeit der Fünf Dynastien und Zehn Reiche."
       },
       "sources": [
        "wp-tang-dynasty",
@@ -7600,13 +7715,15 @@
       ],
       "mapNote": {
        "sv": "Kartdatan slutar 910.",
-       "en": "The map data ends in 910."
+       "en": "The map data ends in 910.",
+       "de": "Die Kartendaten enden 910."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 618–907. Kartdatan (Cliopatria) går 623–910 och visar inget avbrott för Wu Zhou 690–705.",
-     "en": "The sources give 618–907. The map data (Cliopatria) runs 623–910 and shows no interruption for Wu Zhou in 690–705."
+     "en": "The sources give 618–907. The map data (Cliopatria) runs 623–910 and shows no interruption for Wu Zhou in 690–705.",
+     "de": "Die Quellen nennen 618–907. Die Kartendaten (Cliopatria) umfassen 623–910 und zeigen für die Wu Zhou 690–705 keine Unterbrechung."
     },
     "sources": [
      "wp-tang-dynasty",
@@ -7618,7 +7735,8 @@
     {
      "name": {
       "sv": "Chang'an",
-      "en": "Chang'an, Tang Empire"
+      "en": "Chang'an, Tang Empire",
+      "de": "Chang'an"
      },
      "wikidata": "Q10923028",
      "at": [
@@ -7636,7 +7754,8 @@
     {
      "name": {
       "sv": "Chang'an",
-      "en": "Chang'an, Tang Empire"
+      "en": "Chang'an, Tang Empire",
+      "de": "Chang'an"
      },
      "wikidata": "Q10923028",
      "at": [
