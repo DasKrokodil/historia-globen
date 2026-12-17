@@ -2676,6 +2676,68 @@
       ]
     },
     {
+      "id": "skog-i-dag",
+      "kind": "lager",
+      "group": "perspective",
+      "name": {
+        "sv": "Skog i dag (ESA WorldCover 2021)",
+        "en": "Forest today (ESA WorldCover 2021)",
+        "de": "Wald heute (ESA WorldCover 2021)",
+        "es": "Bosque actual (ESA WorldCover 2021)",
+        "fr": "Forêt actuelle (ESA WorldCover 2021)"
+      },
+      "note": {
+        "sv": "dagens trädtäcke ur satellitdata; följer inte tidsreglaget",
+        "en": "today’s tree cover from satellite data; does not follow the time slider",
+        "de": "heutige Baumbedeckung aus Satellitendaten; folgt nicht dem Zeitregler",
+        "es": "cobertura arbórea actual a partir de datos de satélite; no sigue el control de tiempo",
+        "fr": "couvert arboré actuel issu de données satellitaires ; ne suit pas le curseur du temps"
+      },
+      "slices": [
+        {
+          "id": "skog-i-dag-2021",
+          "title": {
+            "sv": "Skog i dag (2021): trädtäcke ur satellitdata, inte skogen vid årets tid",
+            "en": "Forest today (2021): tree cover from satellite data, not the forest of the year shown",
+            "de": "Wald heute (2021): Baumbedeckung aus Satellitendaten, nicht der Wald des gezeigten Jahres",
+            "es": "Bosque actual (2021): cobertura arbórea a partir de datos de satélite, no el bosque del año mostrado",
+            "fr": "Forêt actuelle (2021) : couvert arboré issu de données satellitaires, et non la forêt de l’année affichée"
+          },
+          "format": "raster",
+          "file": "images/lager/skog-2021.webp",
+          "width": 3840,
+          "height": 1920,
+          "small": {
+            "file": "images/lager/skog-2021-1920.webp",
+            "width": 1920,
+            "height": 960
+          },
+          "from": 2021,
+          "fixed": true,
+          "opacity": 0.85,
+          "caveat": {
+            "sv": "Skogen är dagens (2021), mätt med satelliter, inte skogen vid tidslinjens år. Bilden följer inte tidsreglaget. Färgen visar hur stor del av varje bildpunkt (cirka 10 km vid ekvatorn) som är träd enligt ESA WorldCover; buskmark, gräsmark, mangrove och odlad mark räknas inte som träd här. Datan täcker 60° S–82,5° N, så Antarktis och havet längst i norr saknas.",
+            "en": "The forest shown is today’s (2021), measured by satellites, not the forest of the timeline’s year. The image does not follow the time slider. The colour shows how much of each pixel (about 10 km at the equator) is trees according to ESA WorldCover; shrubland, grassland, mangroves and cropland are not counted as trees here. The data cover 60° S–82.5° N, so Antarctica and the far north are missing.",
+            "de": "Der gezeigte Wald ist der heutige (2021), von Satelliten gemessen, nicht der Wald des Jahres auf der Zeitleiste. Das Bild folgt nicht dem Zeitregler. Die Farbe zeigt, wie viel jedes Bildpunkts (etwa 10 km am Äquator) laut ESA WorldCover aus Bäumen besteht; Strauchland, Grasland, Mangroven und Ackerland zählen hier nicht als Bäume. Die Daten reichen von 60° S bis 82,5° N, daher fehlen die Antarktis und der äußerste Norden.",
+            "es": "El bosque mostrado es el actual (2021), medido por satélites, no el bosque del año de la línea de tiempo. La imagen no sigue el control de tiempo. El color muestra qué parte de cada píxel (unos 10 km en el ecuador) son árboles según ESA WorldCover; los matorrales, pastizales, manglares y tierras de cultivo no se cuentan aquí como árboles. Los datos cubren de 60° S a 82,5° N, así que faltan la Antártida y el extremo norte.",
+            "fr": "La forêt affichée est celle d’aujourd’hui (2021), mesurée par satellite, et non celle de l’année de la frise. L’image ne suit pas le curseur du temps. La couleur indique quelle part de chaque pixel (environ 10 km à l’équateur) est couverte d’arbres selon ESA WorldCover ; les fourrés, prairies, mangroves et terres cultivées ne comptent pas ici comme des arbres. Les données couvrent de 60° S à 82,5° N, donc l’Antarctique et l’extrême nord manquent."
+          },
+          "credit": {
+            "sv": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (Zanaga m.fl., 2022, https://doi.org/10.5281/zenodo.7254221), licens CC BY 4.0. Bearbetat av Historia-globen: grov nivå (cirka 590 m) nedskalad till cirka 10 km, andel träd per bildpunkt, omfärgad.",
+            "en": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (Zanaga et al., 2022, https://doi.org/10.5281/zenodo.7254221), licence CC BY 4.0. Processed by Historia-globen: coarse level (about 590 m) scaled down to about 10 km, share of trees per pixel, recoloured.",
+            "de": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (Zanaga et al., 2022, https://doi.org/10.5281/zenodo.7254221), Lizenz CC BY 4.0. Bearbeitet von Historia-globen: grobe Stufe (etwa 590 m) auf etwa 10 km herunterskaliert, Baumanteil je Bildpunkt, umgefärbt.",
+            "es": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (Zanaga et al., 2022, https://doi.org/10.5281/zenodo.7254221), licencia CC BY 4.0. Procesado por Historia-globen: nivel grueso (unos 590 m) reducido a unos 10 km, proporción de árboles por píxel, recoloreado.",
+            "fr": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (Zanaga et al., 2022, https://doi.org/10.5281/zenodo.7254221), licence CC BY 4.0. Traité par Historia-globen : niveau grossier (environ 590 m) réduit à environ 10 km, part d’arbres par pixel, recoloré."
+          },
+          "sources": [
+            "esa-worldcover-2021"
+          ],
+          "review": "source-checked",
+          "license": "CC BY 4.0, bearbetad"
+        }
+      ]
+    },
+    {
       "id": "skog",
       "kind": "grund",
       "group": "perspective",
