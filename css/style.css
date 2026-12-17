@@ -4584,3 +4584,19 @@ span.theme-event:hover { background: none; outline: none; }
      täckte då alla rader och inget gick att trycka på. Här rullar den med listan, så att raderna går att nå. */
   #detail.detail-theme-book .theme-event-list[open] > summary { position: static; }
 }
+
+/* Äldre fynd (#3726): vänster om det äldsta reglaget. De befintliga två skalvalen behålls. */
+#older-finds { pointer-events: auto; box-sizing: border-box; min-height: 44px; max-width: 180px; padding: 3px 6px; white-space: normal; font-size: 12px; line-height: 1.1; }
+#older-finds[hidden] { display: none; }
+#older-finds:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+#scale-switch:has(#older-finds:not([hidden])) { justify-content: flex-start; }
+#scale-switch:has(#older-finds:not([hidden])) > :last-child { margin-left: auto; }
+.theme-event-place { display: block; font-size: 12px; color: var(--card-dim); }
+@media (max-width: 1100px) {
+  #scale-switch:has(#older-finds:not([hidden])) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #scale-switch:has(#older-finds:not([hidden])) > :is(button, .level-btn) { width: 100%; min-width: 0; min-height: 44px; height: auto; margin: 0; padding: 2px 4px; white-space: normal; line-height: 1.1; }
+}
+
+@media (max-width: 1100px) and (max-height: 480px) {
+  #scale-switch:has(#older-finds:not([hidden])) > :is(button, .level-btn) { min-height: 28px; padding-block: 0; }
+}

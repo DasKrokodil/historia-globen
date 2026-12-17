@@ -1474,5 +1474,9 @@
   "theme.book.contents": "Contents",
   "theme.book.cover": "Cover",
   "theme.book.chapter": "Chapter {n} of {total}",
-  "theme.book.openFirst": "Open the first chapter ({year})"
+  "theme.book.openFirst": "Open the first chapter ({year})",
+  "olderFinds.button": "← Older finds ({n})",
+  "olderFinds.title": "Older finds",
+  "olderFinds.count": "{n} finds",
+  "olderFinds.note": "These finds predate the start of the timeline. When you open a find, the timeline stays at {year}. The card shows the find’s own date."
 }
