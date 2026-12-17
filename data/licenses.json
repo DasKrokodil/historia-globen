@@ -91,6 +91,7 @@
         "bundesregierung-herero-nama",
         "congreso-cadiz-1812",
         "env-go-jp-minamata-disease-2002",
+        "esa-rosetta-faktablad",
         "ethw-tokaido-shinkansen-milestone",
         "evora-templo",
         "fmreview-cellini-ungern-1956",
@@ -107,6 +108,7 @@
         "indigenous-gov-au-tent-embassy",
         "indigenous-gov-au-uluru-handback",
         "ise-jingu-ritual",
+        "isro-chandrayaan-3",
         "jma-hyogo-nanbu-1995-summary",
         "kaken-ikeya-16k03165-kozushima",
         "kuzmin-2013-agriculture-russian-far-east",
@@ -2310,6 +2312,7 @@
         "wp-chan-chan",
         "wp-chandela-empire",
         "wp-chandra-dynasty",
+        "wp-chandrayaan-3",
         "wp-changan",
         "wp-changchun-town",
         "wp-change-4",
@@ -3348,6 +3351,7 @@
         "wp-guano-era",
         "wp-guatemala",
         "wp-guatemala-city",
+        "wp-guiana-space-centre",
         "wp-guide-for-the-perplexed",
         "wp-guila-naquitz-cave",
         "wp-guildford",
@@ -3689,6 +3693,7 @@
         "wp-huayna-capac",
         "wp-huayuankou",
         "wp-huazhou-district",
+        "wp-hubble-space-telescope",
         "wp-hubbles-law",
         "wp-hudiksvall",
         "wp-hudson-volcano",
@@ -3831,6 +3836,7 @@
         "wp-jambi-sultanate",
         "wp-james-hansen",
         "wp-james-watt",
+        "wp-james-webb-space-telescope",
         "wp-jamestown",
         "wp-jamtland",
         "wp-jankau",
@@ -3982,6 +3988,7 @@
         "wp-kehl",
         "wp-kemari",
         "wp-kene",
+        "wp-kennedy-space-center",
         "wp-kennewick-man",
         "wp-kenya",
         "wp-kepaniwai",
@@ -4991,6 +4998,7 @@
         "wp-peruvian-war-of-independence",
         "wp-pesse",
         "wp-pesse-canoe",
+        "wp-philae-spacecraft",
         "wp-philippeville",
         "wp-philippines",
         "wp-phnom-penh",
@@ -5235,6 +5243,7 @@
         "wp-roonka-conservation-park",
         "wp-roopkund",
         "wp-rorkes-drift",
+        "wp-rosetta-spacecraft",
         "wp-rosetta-stone",
         "wp-rosia-montana",
         "wp-ross-institute",
@@ -10565,6 +10574,7 @@
         "nasa-nssdca-apollo-16",
         "nasa-nssdca-apollo-17",
         "nasa-nssdca-apollo-landningsplatser",
+        "nasa-nssdca-jwst",
         "nlm-kejsarsnitt-historia"
       ]
     },
@@ -10579,7 +10589,8 @@
     {
       "license": "Public domain (USGS)",
       "sourceIds": [
-        "usgs-fs-113-97-pinatubo"
+        "usgs-fs-113-97-pinatubo",
+        "usgs-gazetteer-statio-shiv-shakti"
       ]
     },
     {
@@ -10681,6 +10692,7 @@
       "sourceIds": [
         "nasa-1p-halley",
         "nasa-hubble-messier-1",
+        "nasa-hubble-uppdrag",
         "nasa-tunguska-115-ar"
       ]
     },
