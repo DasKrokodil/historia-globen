@@ -20595,6 +20595,53 @@ async function run(browser, vp) {
   // kanten, verklig träffyta (44 px i mobil, 32 px, 28 px i liggande telefon), före reglaget i tabbordningen, ingen horisontell scroll och inget som täcker årtalen eller stegknapparna. Ett tryck
   // byter reglage och landar på kanten närmast (-2999 eller -3000); växlaren och statusraden säger vilket reglage man är på (skalraden är dold, #3499). Datorjobbet prövar
   // 1280 px och en liggande telefon (800×360), mobiljobbet 400 px.
+  await check('äldre fynd: lista med år och plats, tangentbord och oförändrad tidsgräns (#3726)', async () => {
+    const read = path => JSON.parse(fs.readFileSync(new URL(`../${path}`, import.meta.url)));
+    const cases = ['sv', 'en', 'de', 'es', 'fr'].map(lang => ({ lang, width: vp.width <= 760 ? 400 : 1280, height: 800 }));
+    if (vp.width > 760) cases.push({ lang: 'sv', width: 800, height: 360 });
+    const notes = [];
+    for (const size of cases) {
+      const { tp, tctx, errs } = await touchPage(size);
+      try {
+        // Båda sidor om skalbytet: den moderna skalan ska inte ha knappen.
+        await tp.goto(`${BASE}?lang=${size.lang}&ny=3726#y=1325`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        if (await tp.isVisible('#older-finds')) throw new Error('Äldre fynd syns vid den moderna skalan');
+        const { min } = await timelineBounds(tp);
+        const finds = read('data/events.json').events.filter(e => isVisibleReview(e.review) && e.end < min).sort((a, b) => a.start - b.start || a.id.localeCompare(b.id));
+        if (!finds.length) throw new Error('provet behöver befintliga fynd före reglaget');
+        const ui = read(`data/ui/${size.lang}.json`);
+        await tp.evaluate(y => { location.hash = `#y=${y}`; }, min);
+        const button = tp.locator('#older-finds');
+        await button.waitFor({ state: 'visible', timeout: T.step });
+        if ((await button.innerText()).trim() !== ui['olderFinds.button'].replace('{n}', finds.length)) throw new Error(`${size.lang}: knappens synliga text eller antal är fel`);
+        const hit = await button.evaluate(el => { const r = el.getBoundingClientRect(); return { height: r.height, own: el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)), inside: r.x >= 0 && r.right <= innerWidth }; });
+        if (!hit.own || !hit.inside || hit.height < (size.height <= 480 ? 28 : 44)) throw new Error(`Äldre fynd har fel träffyta: ${JSON.stringify(hit)}`);
+        await button.focus(); await tp.keyboard.press('Enter');
+        await tp.waitForSelector('#detail.older-finds-list:not([hidden])', { timeout: T.step });
+        const actual = await tp.locator('#detail [data-theme-event]').evaluateAll(rows => rows.map(b => ({ id: b.dataset.themeEvent, year: b.querySelector('.theme-event-year').textContent.trim(), place: b.querySelector('.theme-event-place').textContent.trim() })));
+        if (actual.map(e => e.id).join() !== finds.map(e => e.id).join()) throw new Error('listan har fel urval eller ordning');
+        if (actual.some(e => !e.year || !e.place)) throw new Error('listan saknar år eller plats');
+        if (await button.getAttribute('aria-expanded') !== 'true') throw new Error('knappen anger inte att listan är öppen');
+        await tp.keyboard.press('Escape');
+        await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
+        if (!(await button.evaluate(el => el === document.activeElement))) throw new Error('fokus återgår inte till Äldre fynd');
+        await button.click();
+        const first = finds[0];
+        const row = tp.locator(`#detail [data-theme-event="${first.id}"]`);
+        await row.focus(); await tp.keyboard.press('Enter');
+        await tp.waitForFunction(id => document.getElementById('detail').dataset.eventId === id, first.id, { timeout: T.step });
+        if (Number(await tp.getAttribute('#track', 'aria-valuemin')) !== min || Number(await tp.getAttribute('#track', 'aria-valuenow')) !== min) throw new Error('fyndet flyttar reglagets gräns eller står på fel år');
+        await tp.waitForSelector('#detail .meta-when', { state: 'visible', timeout: T.step });
+        if (await tp.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error('Äldre fynd ger horisontell rullning');
+        if (size.lang === 'sv' || size.lang === 'fr') await tp.screenshot({ path: `${OUT}/${vp.name}-3726-${size.lang}-${size.width}.png` });
+        if (errs.length) throw new Error(errs.join(' | '));
+        notes.push(`${size.lang} ${size.width}: ${finds.length} fynd`);
+      } finally { await tctx.close(); }
+    }
+    return notes.join('; ');
+  });
+
   await check('växlaren mellan tidsreglagen: knappar, namn, tryckytor och byte i tre bredder (#1959)', async () => {
     const layouts = vp.width > 760
       ? [{ name: 'dator 1280×720', width: 1280, height: 720, extra: {} }, { name: 'liggande 800×360', width: 800, height: 360, extra: { isMobile: true } }]

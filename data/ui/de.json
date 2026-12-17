@@ -1474,5 +1474,9 @@
   "theme.book.contents": "Inhalt",
   "theme.book.cover": "Umschlag",
   "theme.book.chapter": "Kapitel {n} von {total}",
-  "theme.book.openFirst": "Erstes Kapitel öffnen ({year})"
+  "theme.book.openFirst": "Erstes Kapitel öffnen ({year})",
+  "olderFinds.button": "← Ältere Funde ({n})",
+  "olderFinds.title": "Ältere Funde",
+  "olderFinds.count": "{n} Funde",
+  "olderFinds.note": "Diese Funde liegen vor dem Beginn des Zeitreglers. Wenn Sie einen Fund öffnen, bleibt das Jahr des Zeitreglers bei {year}. Die Karte zeigt die Datierung des Fundes."
 }

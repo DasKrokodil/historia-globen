@@ -1318,5 +1318,9 @@
   "theme.book.contents": "Innehåll",
   "theme.book.cover": "Omslag",
   "theme.book.chapter": "Kapitel {n} av {total}",
-  "theme.book.openFirst": "Öppna första kapitlet ({year})"
+  "theme.book.openFirst": "Öppna första kapitlet ({year})",
+  "olderFinds.button": "← Äldre fynd ({n})",
+  "olderFinds.title": "Äldre fynd",
+  "olderFinds.count": "{n} fynd",
+  "olderFinds.note": "De här fynden ligger före tidsreglagets början. När du öppnar ett fynd stannar reglagets år vid {year}. Fyndets egen datering visas i kortet."
 }

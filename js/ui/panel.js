@@ -1063,7 +1063,7 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [], scope = null, currentId = null }) {
+  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [], scope = null, currentId = null, eventPlaces = false, onEvent = null }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
@@ -1100,7 +1100,7 @@ export class Panel {
     // Raderna är knappar med data-theme-event i händelsernas ordning. Regionvyn (js/controllers/region.js, #1642) läser dem: den sätter
     // markörernas nummer först på raderna och en ram på den markerade raden, och följer kortet med en MutationObserver. Ändras
     // markupen här ändras regionvyn också (provet i tests/regionvy-markorer.test.mjs fallerar då)
-    const eventItem = e => `<li><button type="button" class="theme-event" data-theme-event="${esc(e.id)}"${e.id === currentId ? ' aria-current="true"' : ''}><span class="theme-event-year">${esc(formatEventTime(e))}</span> <span${langAttr(e.title)}>${esc(t(e.title))}</span>${beforeHumanDomain(e.start) ? ` <span class="theme-event-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</button></li>`;
+    const eventItem = e => `<li><button type="button" class="theme-event" data-theme-event="${esc(e.id)}"${e.id === currentId ? ' aria-current="true"' : ''}><span class="theme-event-year">${esc(formatEventTime(e))}</span> <span${langAttr(e.title)}>${esc(t(e.title))}</span>${eventPlaces ? ` <span class="theme-event-place"${langAttr(e.place)}>${esc(isGlobal(e) ? ui('global.place') : t(e.place))}</span>` : ''}${beforeHumanDomain(e.start) ? ` <span class="theme-event-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</button></li>`;
     // Temats Innehåll (#3651) är en numrerad lista; platsens lista är som förut
     const eventList = rows => scope ? `<ol class="theme-events theme-events-numbered">${rows.map(eventItem).join('')}</ol>` : `<ul class="theme-events">${rows.map(eventItem).join('')}</ul>`;
     // Landskortens årsgränser kommer från händelseindexet. En händelse hör till perioden där den börjar.
@@ -1188,7 +1188,7 @@ export class Panel {
       placeEvents.querySelector('summary').setAttribute('aria-expanded', String(placeEvents.open));
       if (placeId) (this._placeEventsOpen ??= new Map()).set(placeId, placeEvents.open);
     });
-    for (const b of this.detail.querySelectorAll('[data-theme-event]')) b.addEventListener('click', () => scope?.book ? scope.book.onEvent(b.dataset.themeEvent) : this.onThemeEvent?.(b.dataset.themeEvent));
+    for (const b of this.detail.querySelectorAll('[data-theme-event]')) b.addEventListener('click', () => scope?.book ? scope.book.onEvent(b.dataset.themeEvent) : onEvent ? onEvent(b.dataset.themeEvent) : this.onThemeEvent?.(b.dataset.themeEvent));
     for (const b of this.detail.querySelectorAll('[data-place-empire]')) b.addEventListener('click', () => empires.rows[+b.dataset.placeEmpire].run());
     // Platskortet tar fokus på rubriken (#1260): skärmläsaren läser namnet, och Tab går vidare till Stäng och knapparna.
     // Övriga kort har fokus på Stäng som förut (#246)

@@ -40,6 +40,7 @@ import { ViewMode } from './ui/viewmode.js';
 import { createStore, toJSON, timeLock } from './state.js';
 import { LayerRegistry } from './layers/registry.js';
 import { createSelection } from './controllers/selection.js';
+import { createOlderFinds } from './controllers/older-finds.js';
 import { createFacts } from './controllers/facts.js';
 import { createFocus } from './controllers/focus.js';
 import { createDetailFocus } from './controllers/detail-focus.js';
@@ -1136,6 +1137,7 @@ async function start() {
   // Tillståndet i adressen (#501) och knappen Dela (#64). En tur i adressen (t och s, eller ?tur=<id>) startar
   // direkt vid rätt steg och går före en delad vy (#736), till exempel från en lektion eller ett test.
   app.linkNotice = createLinkNotice(app); // raden om en trasig länk (#1324); adressen fyller i den
+  createOlderFinds(app);
   const address = createAddress(app);
   app.address = address;
   await address.start();
