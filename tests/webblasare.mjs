@@ -4985,7 +4985,7 @@ async function run(browser, vp) {
   // #3649: raden Dagens citat har ett × som minns valet (localStorage), och döljs medan ett tema följs. Kortet under Mer finns kvar.
   // Eget sammanhang, så att det sparade valet inte läcker till andra kontroller.
   await check('Dagens citat: × minns valet, och raden döljs medan ett tema följs (#3649)', async () => {
-    const tctx = await newTestContext(browser, { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+    const tctx = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
     const lp = await tctx.newPage();
     const errs = [];
     lp.on('pageerror', e => errs.push(e.message));
@@ -5001,6 +5001,7 @@ async function run(browser, vp) {
       await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { timeout: T.step });
       const visible = () => lp.evaluate(() => { const s = document.getElementById('quote-strip'); return !s.hidden && getComputedStyle(s).display !== 'none'; });
       // Ett tema döljer raden och släpper den igen när temat slutar
+      if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle');
       await lp.click('#btn-themes');
       await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
       await lp.click('#theme-list [data-key="theme:teknik"]');
@@ -5025,7 +5026,11 @@ async function run(browser, vp) {
       await lp.evaluate(() => document.getElementById('btn-quote').click());
       await lp.waitForSelector('#quote:not([hidden]) .quote-restore', { state: 'visible', timeout: T.step });
       await lp.locator('#quote .quote-restore').click();
-      await lp.waitForFunction(() => !document.getElementById('quote-strip').hidden, null, { timeout: T.step });
+      // #3869: renderStrip är asynkron. Vänta på den synliga, färdiga raden, även dess CSS-tillstånd.
+      await lp.waitForFunction(() => {
+        const strip = document.getElementById('quote-strip');
+        return !strip.hidden && getComputedStyle(strip).display !== 'none' && getComputedStyle(strip).visibility !== 'hidden' && strip.querySelector('.qs-text')?.textContent.trim();
+      }, null, { timeout: T.step });
       if (!await visible()) throw new Error('raden visades inte igen efter knappen');
       if (await lp.locator('#quote .quote-restore').count()) throw new Error('knappen ligger kvar efter att raden visats');
       await lp.reload();
