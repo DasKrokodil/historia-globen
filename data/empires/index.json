@@ -8000,7 +8000,10 @@
    "id": "maliriket",
    "name": {
     "sv": "Maliriket",
-    "en": "Mali Empire"
+    "en": "Mali Empire",
+    "de": "Mali-Reich",
+    "es": "Imperio de Malí",
+    "fr": "Empire du Mali"
    },
    "color": "#9c4a2e",
    "from": 1236,
@@ -8011,7 +8014,10 @@
      "id": "maliriket",
      "name": {
       "sv": "Maliriket",
-      "en": "Mali Empire"
+      "en": "Mali Empire",
+      "de": "Mali-Reich",
+      "es": "Imperio de Malí",
+      "fr": "Empire du Mali"
      },
      "sources": [
       "cliopatria"
