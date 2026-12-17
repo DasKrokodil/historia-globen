@@ -825,6 +825,10 @@ Antagna områden och vågor i förhistorien, som lagret Människans spridning (`
   - `sources` (id i `sources.json`) och `review` som för händelser (`draft` visas inte).
 - `scripts/validate-site.py` kontrollerar att källorna och händelserna finns och att varje plats har `event` eller `coord`. `tools/oversattning.py` räknar texterna.
 
+## `data/jordens/`: händelser och släkten i jordens historia (#3773, utkast)
+
+Mappen finns inte än. Formatet är beslutat i [beslutet 2026-12-17](beslut/2026-12-17-jordens-historia-dataformat.md) och schemat ligger som utkast i `schemas/jordens-historia.schema.json`: egen familj skild från `data/handelser/`, tiden som spann i Ma (`span.oldest`, `span.youngest`, `span.table` mot `data/geologi.json`), fynd på släktesnivå, märkning `marking` (fynd, rekonstruktion, omstritt) och forntida plats som verktyget `tools/forntida_rotation.py` bygger per kartsteg och som aldrig skrivs för hand.
+
 ## `rymd-banor.json`: schematiska banor runt jorden (#60, utkast)
 
 Filen finns inte än. Formatet är beslutat i [beslutet 2026-12-17](beslut/2026-12-17-schematiska-banor-60.md) och schemat ligger som utkast i `schemas/rymd-banor.schema.json`: märkta, schematiska markspår med en källa per värde (periapsis, apoapsis, lutning, omloppstid), uppsändning och slut ur öppnade källor, och `card-only` för objekt som inte kretsar kring jorden (JWST). Aldrig levande bandata. Lagret byggs i #3742.
