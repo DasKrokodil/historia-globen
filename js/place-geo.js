@@ -6,19 +6,19 @@ const ringCache = new WeakMap();
  * Ringen uppvikt som traceRing i layers/area-style.js (#1268): varje punkt ligger på den längdgrad som är närmast den förra, så
  * att en ring som korsar datumlinjen (180°) går den korta vägen över den och inte tvärs över kartan. Datan delas redan vid
  * 180° av tools/platser_gransar.py, så ringarna är oftast oförändrade; det här är körningsskyddet för en ring som ändå hoppar.
- * Ger { pts, min, max }: punkterna och deras längdgradsspann. Sparas per ring.
+ * Ger { pts, min, max, south, north }: punkterna, deras längdgradsspann och breddgradsspann. Sparas per ring.
  */
 function unwrapped(ring) {
   let info = ringCache.get(ring);
   if (info) return info;
-  let prev = null, min = Infinity, max = -Infinity, changed = false;
+  let prev = null, min = Infinity, max = -Infinity, south = Infinity, north = -Infinity, changed = false;
   const pts = ring.map(([lon, lat]) => {
     const x = prev === null ? lon : lon - 360 * Math.round((lon - prev) / 360);
     if (x !== lon) changed = true;
-    prev = x; min = Math.min(min, x); max = Math.max(max, x);
+    prev = x; min = Math.min(min, x); max = Math.max(max, x); south = Math.min(south, lat); north = Math.max(north, lat);
     return [x, lat];
   });
-  info = { pts: changed ? pts : ring, min, max };
+  info = { pts: changed ? pts : ring, min, max, south, north };
   ringCache.set(ring, info);
   return info;
 }
@@ -57,7 +57,8 @@ export function edgeKm(geometry, lon, lat, within = Infinity) {
   let best = within;
   for (const poly of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
     for (const ring of poly) {
-      const { pts, min, max } = unwrapped(ring);
+      const { pts, min, max, south, north } = unwrapped(ring);
+      if (Math.max(south - lat, lat - north, 0) * 111.2 >= best) continue; // ringens ruta ligger längre bort i nord–syd än bästa hittills
       for (const shift of [0, 360, -360]) {
         const px = lon + shift;
         if (Math.max(min - px, px - max, 0) * k * 111.2 >= best) continue; // ringens ruta ligger längre bort än bästa hittills
@@ -152,7 +153,8 @@ export function inNeighbour(place, lon, lat) {
  */
 export function inPlace(place, lon, lat) {
   const g = place.boundary.geometry;
-  return inGeometry(g, lon, lat) || (edgeKm(g, lon, lat) <= COAST_MARGIN_KM && !inNeighbour(place, lon, lat) && !inSibling(place, lon, lat));
+  // within = marginalen + 1 km: bara avstånd inom marginalen behövs, så att ringar långt bort hoppas över (platsernas gränser prövas mot alla händelser vid laddning, #3857)
+  return inGeometry(g, lon, lat) || (edgeKm(g, lon, lat, COAST_MARGIN_KM + 1) <= COAST_MARGIN_KM && !inNeighbour(place, lon, lat) && !inSibling(place, lon, lat));
 }
 
 /**

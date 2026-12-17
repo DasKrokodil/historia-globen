@@ -21572,7 +21572,9 @@ async function run(browser, vp) {
         const label = `${width} × ${height}, ${karta}`;
         const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
         try {
-          await tp.addInitScript(() => { localStorage.setItem('hg-year-tip', '1'); sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); });
+          // Provet mäter klusterknapparna, inte vad som råkar ligga över dem: Visste du?-kortet i halvt läge och Dagens citat (olika långt varje dag, #3871)
+          // täcker det mesta av globen i 390 × 664. Kortet minimeras (hg-ff-min) och raden stängs (hg-citat-dolt) som en besökare kan göra, så att klungorna ligger fria
+          await tp.addInitScript(() => { localStorage.setItem('hg-year-tip', '1'); sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); localStorage.setItem('hg-ff-min', '1'); localStorage.setItem('hg-citat-dolt', '1'); });
           await tp.goto(`${BASE}?lang=sv&ny=3502k${width}${karta === 'globen' ? 'g' : 'p'}#y=1945`);
           await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
           if (!(await tp.evaluate(() => matchMedia('(pointer: coarse)').matches))) throw new Error(`${label}: sidan har inte pointer: coarse`);
