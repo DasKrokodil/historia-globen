@@ -24,7 +24,13 @@ const SKOG = [
   'skog-ostergotland', 'skog-vastergotland', 'skog-sodermanland', 'skog-gastrikland', 'skog-uppland',
   'skog-vastmanland', 'skog-halsingland', 'skog-harjedalen', 'skog-medelpad', 'skog-varmland',
   'skog-vasterbotten', 'skog-angermanland', 'skog-dalarna', 'skog-jamtland', 'skog-norrbotten',
-  'skog-lappland',
+  'skog-lappland', 'skog-nauru', 'skog-vatikanstaten', 'skog-grenada', 'skog-seychellerna',
+  'skog-monaco', 'skog-barbados', 'skog-san-marino', 'skog-saint-kitts-och-nevis', 'skog-liechtenstein',
+  'skog-singapore', 'skog-saint-lucia', 'skog-dominica', 'skog-bahrain', 'skog-andorra',
+  'skog-malta', 'skog-mauritius', 'skog-saint-vincent-och-grenadinerna', 'skog-antigua-och-barbuda', 'skog-luxemburg',
+  'skog-brunei', 'skog-komorerna', 'skog-samoa', 'skog-trinidad-och-tobago', 'skog-palestina',
+  'skog-swaziland', 'skog-qatar', 'skog-sao-tome-och-principe', 'skog-libanon', 'skog-djibouti',
+  'skog-kosovo',
 ];
 
 // Omgång 11–26 (terrang-2, #3018): 78 länder med ram på 5–15 grader, i den ordning de lades in (minst ram först)
