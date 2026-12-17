@@ -14364,7 +14364,8 @@
      "id": "svenska-stormaktsvaldet",
      "name": {
       "sv": "Svenska stormaktsväldet",
-      "en": "Swedish Empire"
+      "en": "Swedish Empire",
+      "de": "Schwedisches Großreich"
      },
      "sources": [
       "cliopatria"
@@ -14389,7 +14390,8 @@
      "id": "sverige-norge",
      "name": {
       "sv": "Sverige-Norge",
-      "en": "Sweden-Norway"
+      "en": "Sweden-Norway",
+      "de": "Schweden-Norwegen"
      },
      "sources": [
       "cliopatria"
@@ -14414,7 +14416,8 @@
    "facts": {
     "summary": {
      "sv": "Sverige växte under vikingatiden och medeltiden gradvis samman till ett rike. Under stormaktstiden, 1611–1721, var Sverige en europeisk stormakt som behärskade stora delar av Östersjöområdet. Den slutade när Sverige förlorade stora nordiska kriget. 1814–1905 var Sverige i union med Norge, och sedan 1905 är landet ett eget kungarike.",
-     "en": "Sweden gradually came together as one realm during the Viking Age and the Middle Ages. During the Swedish Empire period, 1611–1721, Sweden was a European great power that controlled large parts of the Baltic region. It ended when Sweden lost the Great Northern War. In 1814–1905 Sweden was in union with Norway, and since 1905 the country has been a kingdom of its own."
+     "en": "Sweden gradually came together as one realm during the Viking Age and the Middle Ages. During the Swedish Empire period, 1611–1721, Sweden was a European great power that controlled large parts of the Baltic region. It ended when Sweden lost the Great Northern War. In 1814–1905 Sweden was in union with Norway, and since 1905 the country has been a kingdom of its own.",
+     "de": "In der Wikingerzeit und im Mittelalter wuchs Schweden allmählich zu einem Reich zusammen. Von 1611 bis 1721 war Schweden eine europäische Großmacht und beherrschte weite Teile des Ostseeraums. Diese Zeit endete mit Schwedens Niederlage im Großen Nordischen Krieg. Von 1814 bis 1905 war Schweden in einer Union mit Norwegen verbunden. Seit 1905 ist es ein eigenständiges Königreich."
     },
     "items": [
      {
@@ -14436,101 +14439,121 @@
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Stormaktstiden räknas från 1611, då Gustav II Adolf blev kung. Efter segrarna i trettioåriga kriget fick Sverige områden i norra Tyskland vid westfaliska freden 1648.",
-       "en": "The Swedish Empire period is counted from 1611, when Gustavus Adolphus became king. After the victories in the Thirty Years’ War Sweden gained territories in northern Germany at the Peace of Westphalia in 1648."
+       "en": "The Swedish Empire period is counted from 1611, when Gustavus Adolphus became king. After the victories in the Thirty Years’ War Sweden gained territories in northern Germany at the Peace of Westphalia in 1648.",
+       "de": "Als Beginn der schwedischen Großmachtzeit gilt das Jahr 1611, als Gustav II. Adolf König wurde. Nach seinen Siegen im Dreißigjährigen Krieg erhielt Schweden im Westfälischen Frieden 1648 Gebiete in Norddeutschland."
       }
      },
      {
       "label": {
        "sv": "Hur stormaktstiden slutade",
-       "en": "How the Swedish Empire period ended"
+       "en": "How the Swedish Empire period ended",
+       "de": "Wie die Großmachtzeit endete"
       },
       "text": {
        "sv": "Karl XII förlorade slaget vid Poltava 1709. När han dog 1718 var riket kraftigt försvagat, och vid freden i Nystad 1721 förlorade Sverige stora områden. Finland avträddes till Ryssland 1809 och Svenska Pommern efter Napoleonkrigen.",
-       "en": "Charles XII lost the Battle of Poltava in 1709. When he died in 1718 the realm was greatly weakened, and at the Peace of Nystad in 1721 Sweden lost large territories. Finland was ceded to Russia in 1809 and Swedish Pomerania after the Napoleonic Wars."
+       "en": "Charles XII lost the Battle of Poltava in 1709. When he died in 1718 the realm was greatly weakened, and at the Peace of Nystad in 1721 Sweden lost large territories. Finland was ceded to Russia in 1809 and Swedish Pomerania after the Napoleonic Wars.",
+       "de": "Karl XII. verlor 1709 die Schlacht bei Poltawa. Als er 1718 starb, war das Reich stark geschwächt. Im Frieden von Nystad 1721 verlor Schweden große Gebiete. Finnland trat Schweden 1809 an Russland ab, Schwedisch-Pommern gab es nach den Napoleonischen Kriegen ab."
       }
      },
      {
       "label": {
        "sv": "Unionen med Norge",
-       "en": "The union with Norway"
+       "en": "The union with Norway",
+       "de": "Die Union mit Norwegen"
       },
       "text": {
        "sv": "Vid freden i Kiel 14 januari 1814 måste Danmark-Norge avträda Norge till Sveriges kung. Norge förklarade sig självständigt och antog en egen grundlag 17 maj 1814, men efter ett kort krig och konventionen i Moss valde stortinget Sveriges kung Karl XIII till Norges kung 4 november 1814. Länderna hade gemensam kung och utrikespolitik men egna grundlagar, riksdagar, arméer och valutor. Fälttåget mot Norge 1814 var sista gången Sverige var i krig.",
-       "en": "At the Treaty of Kiel on 14 January 1814 Denmark-Norway had to cede Norway to the King of Sweden. Norway declared itself independent and adopted a constitution of its own on 17 May 1814, but after a short war and the Convention of Moss the Storting elected Sweden’s King Charles XIII king of Norway on 4 November 1814. The countries had a common king and foreign policy but their own constitutions, parliaments, armies and currencies. The campaign against Norway in 1814 was the last time Sweden was at war."
+       "en": "At the Treaty of Kiel on 14 January 1814 Denmark-Norway had to cede Norway to the King of Sweden. Norway declared itself independent and adopted a constitution of its own on 17 May 1814, but after a short war and the Convention of Moss the Storting elected Sweden’s King Charles XIII king of Norway on 4 November 1814. The countries had a common king and foreign policy but their own constitutions, parliaments, armies and currencies. The campaign against Norway in 1814 was the last time Sweden was at war.",
+       "de": "Im Kieler Frieden vom 14. Januar 1814 musste Dänemark-Norwegen Norwegen an den schwedischen König abtreten. Norwegen erklärte sich für unabhängig und verabschiedete am 17. Mai 1814 eine eigene Verfassung. Nach einem kurzen Krieg und der Konvention von Moss wählte das Storting jedoch am 4. November 1814 den schwedischen König Karl XIII. zum König von Norwegen. Die Länder hatten einen gemeinsamen König und eine gemeinsame Außenpolitik, aber eigene Verfassungen, Parlamente, Armeen und Währungen. Mit dem Feldzug gegen Norwegen 1814 führte Schweden zum letzten Mal Krieg."
       }
      },
      {
       "label": {
        "sv": "Efter 1905",
-       "en": "After 1905"
+       "en": "After 1905",
+       "de": "Nach 1905"
       },
       "text": {
        "sv": "Stortinget förklarade unionen upplöst 7 juni 1905, och Sverige godtog det 26 oktober. Sverige var officiellt neutralt i båda världskrigen, men neutraliteten under andra världskriget är omdiskuterad. Landet gick med i EU 1995 och, efter Rysslands invasion av Ukraina, i Nato 7 mars 2024.",
-       "en": "The Storting declared the union dissolved on 7 June 1905, and Sweden accepted it on 26 October. Sweden was officially neutral in both world wars, but its neutrality during the Second World War is debated. The country joined the EU in 1995 and, after Russia’s invasion of Ukraine, NATO on 7 March 2024."
+       "en": "The Storting declared the union dissolved on 7 June 1905, and Sweden accepted it on 26 October. Sweden was officially neutral in both world wars, but its neutrality during the Second World War is debated. The country joined the EU in 1995 and, after Russia’s invasion of Ukraine, NATO on 7 March 2024.",
+       "de": "Am 7. Juni 1905 erklärte das Storting die Union für aufgelöst. Schweden stimmte dem am 26. Oktober zu. Schweden war in beiden Weltkriegen offiziell neutral, doch seine Neutralität im Zweiten Weltkrieg ist umstritten. Das Land trat 1995 der EU bei und nach dem russischen Einmarsch in die Ukraine am 7. März 2024 der NATO."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Stockholm, officiell huvudstad från 1634. Staden nämns första gången i skrift 1252.",
-       "en": "Stockholm, the official capital from 1634. The city is first mentioned in writing in 1252."
+       "en": "Stockholm, the official capital from 1634. The city is first mentioned in writing in 1252.",
+       "de": "Stockholm, seit 1634 offizielle Hauptstadt. Die Stadt wurde 1252 erstmals schriftlich erwähnt."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Gustav II Adolf (1611–1632), Kristina (1632–1654), Karl X Gustav (1654–1660) och Karl XII.",
-       "en": "Gustavus Adolphus (1611–1632), Christina (1632–1654), Charles X Gustav (1654–1660) and Charles XII."
+       "en": "Gustavus Adolphus (1611–1632), Christina (1632–1654), Charles X Gustav (1654–1660) and Charles XII.",
+       "de": "Gustav II. Adolf (1611–1632), Christina (1632–1654), Karl X. Gustav (1654–1660) und Karl XII."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Sverige var som mäktigast under kriget 1655–1660, när Danmark-Norge tvingades lämna ifrån sig en tredjedel av sitt land vid freden i Roskilde 1658. Källan anger ingen yta.",
-       "en": "Sweden was at its most powerful during the war of 1655–1660, when Denmark-Norway was forced to give up a third of its land at the Peace of Roskilde in 1658. The source gives no area."
+       "en": "Sweden was at its most powerful during the war of 1655–1660, when Denmark-Norway was forced to give up a third of its land at the Peace of Roskilde in 1658. The source gives no area.",
+       "de": "Auf dem Höhepunkt seiner Macht stand Schweden im Krieg von 1655 bis 1660, als Dänemark-Norwegen im Frieden von Roskilde 1658 ein Drittel seines Gebiets abtreten musste. Die Quelle nennt keine Fläche."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Svenska. Svenska kyrkan var statskyrka.",
-       "en": "Swedish. The Church of Sweden was the state church."
+       "en": "Swedish. The Church of Sweden was the state church.",
+       "de": "Schwedisch. Die Schwedische Kirche war Staatskirche."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Sverige hade också kolonier, som Nya Sverige vid Delawarefloden i Nordamerika, grundat 1638.",
-       "en": "Sweden also had colonies, such as New Sweden on the Delaware River in North America, founded in 1638."
+       "en": "Sweden also had colonies, such as New Sweden on the Delaware River in North America, founded in 1638.",
+       "de": "Schweden hatte auch Kolonien, etwa das 1638 gegründete Neuschweden am Delaware in Nordamerika."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Tre kronor, två över och en under, är Sveriges riksvapen. Det äldsta kända vapnet med tre kronor som tecken för Sverige är en målad fris i Avignon från 1330-talet, under Magnus Eriksson, och följande kungar behöll det. Under stormaktstiden var det sedan länge rikets tecken.",
-       "en": "Three Crowns, two above and one below, is Sweden’s national coat of arms. The oldest known coat of arms with three crowns as an emblem for Sweden is a painted frieze in Avignon from the 1330s, under Magnus Eriksson, and the following kings kept it. During the Swedish Empire period it had long been the realm’s emblem."
+       "en": "Three Crowns, two above and one below, is Sweden’s national coat of arms. The oldest known coat of arms with three crowns as an emblem for Sweden is a painted frieze in Avignon from the 1330s, under Magnus Eriksson, and the following kings kept it. During the Swedish Empire period it had long been the realm’s emblem.",
+       "de": "Drei Kronen, zwei oben und eine unten, bilden das schwedische Staatswappen. Die älteste bekannte Darstellung der drei Kronen als Wappen Schwedens findet sich auf einem gemalten Fries in Avignon aus den 1330er Jahren, der Regierungszeit von Magnus Eriksson. Die nachfolgenden Könige behielten das Wappen bei. Zur Großmachtzeit war es schon lange das Zeichen des Reiches."
       }
      }
     ],
@@ -14539,15 +14562,18 @@
       "year": 1611,
       "label": {
        "sv": "1611",
-       "en": "1611"
+       "en": "1611",
+       "de": "1611"
       },
       "title": {
        "sv": "Gustav II Adolf blir kung",
-       "en": "Gustavus Adolphus becomes king"
+       "en": "Gustavus Adolphus becomes king",
+       "de": "Gustav II. Adolf wird König"
       },
       "text": {
        "sv": "Stormaktstiden börjar.",
-       "en": "The Swedish Empire period begins."
+       "en": "The Swedish Empire period begins.",
+       "de": "Die Großmachtzeit beginnt."
       },
       "sources": [
        "wp-swedish-empire",
@@ -14555,22 +14581,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar stormaktsväldet från 1612.",
-       "en": "The map shows the Swedish Empire from 1612."
+       "en": "The map shows the Swedish Empire from 1612.",
+       "de": "Die Karte zeigt das schwedische Großreich ab 1612."
       }
      },
      {
       "year": 1632,
       "label": {
        "sv": "1632",
-       "en": "1632"
+       "en": "1632",
+       "de": "1632"
       },
       "title": {
        "sv": "Gustav II Adolf stupar",
-       "en": "Gustavus Adolphus is killed in battle"
+       "en": "Gustavus Adolphus is killed in battle",
+       "de": "Gustav II. Adolf fällt"
       },
       "text": {
        "sv": "Kungen dör under trettioåriga kriget, och Kristina blir drottning.",
-       "en": "The king dies during the Thirty Years’ War, and Christina becomes queen."
+       "en": "The king dies during the Thirty Years’ War, and Christina becomes queen.",
+       "de": "Der König stirbt im Dreißigjährigen Krieg und Christina wird Königin."
       },
       "sources": [
        "wp-swedish-empire"
@@ -14580,22 +14610,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket som störst 1632–1635.",
-       "en": "The map shows the realm at its largest in 1632–1635."
+       "en": "The map shows the realm at its largest in 1632–1635.",
+       "de": "Auf der Karte erreicht das Reich 1632–1635 seine größte Ausdehnung."
       }
      },
      {
       "year": 1648,
       "label": {
        "sv": "1648",
-       "en": "1648"
+       "en": "1648",
+       "de": "1648"
       },
       "title": {
        "sv": "Westfaliska freden",
-       "en": "The Peace of Westphalia"
+       "en": "The Peace of Westphalia",
+       "de": "Der Westfälische Frieden"
       },
       "text": {
        "sv": "Sverige får områden i norra Tyskland.",
-       "en": "Sweden gains territories in northern Germany."
+       "en": "Sweden gains territories in northern Germany.",
+       "de": "Schweden erhält Gebiete in Norddeutschland."
       },
       "sources": [
        "wp-swedish-empire"
@@ -14608,15 +14642,18 @@
       "year": 1658,
       "label": {
        "sv": "1658",
-       "en": "1658"
+       "en": "1658",
+       "de": "1658"
       },
       "title": {
        "sv": "Freden i Roskilde",
-       "en": "The Peace of Roskilde"
+       "en": "The Peace of Roskilde",
+       "de": "Der Frieden von Roskilde"
       },
       "text": {
        "sv": "Danmark-Norge måste lämna ifrån sig en tredjedel av sitt land, och Sverige är som mäktigast.",
-       "en": "Denmark-Norway has to give up a third of its land, and Sweden is at its most powerful."
+       "en": "Denmark-Norway has to give up a third of its land, and Sweden is at its most powerful.",
+       "de": "Dänemark-Norwegen muss ein Drittel seines Gebiets abtreten. Schweden steht auf dem Höhepunkt seiner Macht."
       },
       "sources": [
        "wp-swedish-empire"
@@ -14626,15 +14663,18 @@
       "year": 1709,
       "label": {
        "sv": "1709",
-       "en": "1709"
+       "en": "1709",
+       "de": "1709"
       },
       "title": {
        "sv": "Slaget vid Poltava",
-       "en": "The Battle of Poltava"
+       "en": "The Battle of Poltava",
+       "de": "Die Schlacht bei Poltawa"
       },
       "text": {
        "sv": "Karl XII:s fälttåg i Ryssland slutar med ett stort nederlag, och Sveriges expansion är över.",
-       "en": "Charles XII’s campaign in Russia ends in a great defeat, and Sweden’s expansion is over."
+       "en": "Charles XII’s campaign in Russia ends in a great defeat, and Sweden’s expansion is over.",
+       "de": "Der Russlandfeldzug Karls XII. endet mit einer schweren Niederlage. Damit endet Schwedens Expansion."
       },
       "sources": [
        "wp-swedish-empire"
@@ -14647,15 +14687,18 @@
       "year": 1721,
       "label": {
        "sv": "1721",
-       "en": "1721"
+       "en": "1721",
+       "de": "1721"
       },
       "title": {
        "sv": "Freden i Nystad",
-       "en": "The Peace of Nystad"
+       "en": "The Peace of Nystad",
+       "de": "Der Frieden von Nystad"
       },
       "text": {
        "sv": "Sverige förlorar stora områden efter stora nordiska kriget, och stormaktstiden är slut.",
-       "en": "Sweden loses large territories after the Great Northern War, and the Swedish Empire period is over."
+       "en": "Sweden loses large territories after the Great Northern War, and the Swedish Empire period is over.",
+       "de": "Nach dem Großen Nordischen Krieg verliert Schweden große Gebiete. Die Großmachtzeit ist vorbei."
       },
       "sources": [
        "wp-swedish-empire",
@@ -14666,22 +14709,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket mindre 1718–1720. Från 1722 heter det Sverige på kartan.",
-       "en": "The map shows the realm smaller in 1718–1720. From 1722 it is called Sweden on the map."
+       "en": "The map shows the realm smaller in 1718–1720. From 1722 it is called Sweden on the map.",
+       "de": "Die Karte zeigt das Reich 1718–1720 kleiner. Ab 1722 heißt es auf der Karte Schweden."
       }
      },
      {
       "year": 1809,
       "label": {
        "sv": "1809",
-       "en": "1809"
+       "en": "1809",
+       "de": "1809"
       },
       "title": {
        "sv": "Finland går förlorat",
-       "en": "Finland is lost"
+       "en": "Finland is lost",
+       "de": "Finnland geht verloren"
       },
       "text": {
        "sv": "Sverige avträder Finland till Ryssland.",
-       "en": "Sweden cedes Finland to Russia."
+       "en": "Sweden cedes Finland to Russia.",
+       "de": "Schweden tritt Finnland an Russland ab."
       },
       "sources": [
        "wp-swedish-empire"
@@ -14691,22 +14738,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar ytan minska från cirka 790 000 till 464 000 km² 1809.",
-       "en": "The map shows the area decreasing from about 790,000 to 464,000 km² in 1809."
+       "en": "The map shows the area decreasing from about 790,000 to 464,000 km² in 1809.",
+       "de": "Auf der Karte schrumpft die Fläche 1809 von etwa 790 000 auf 464 000 km²."
       }
      },
      {
       "year": 1814,
       "label": {
        "sv": "1814",
-       "en": "1814"
+       "en": "1814",
+       "de": "1814"
       },
       "title": {
        "sv": "Unionen med Norge",
-       "en": "The union with Norway"
+       "en": "The union with Norway",
+       "de": "Die Union mit Norwegen"
       },
       "text": {
        "sv": "Efter freden i Kiel och ett kort krig väljer stortinget Sveriges kung till Norges kung 4 november 1814. Unionen är en personalunion med gemensam kung och utrikespolitik.",
-       "en": "After the Treaty of Kiel and a short war the Storting elects Sweden’s king king of Norway on 4 November 1814. The union is a personal union with a common king and foreign policy."
+       "en": "After the Treaty of Kiel and a short war the Storting elects Sweden’s king king of Norway on 4 November 1814. The union is a personal union with a common king and foreign policy.",
+       "de": "Nach dem Kieler Frieden und einem kurzen Krieg wählt das Storting am 4. November 1814 den schwedischen König zum König von Norwegen. Die beiden Länder bilden eine Personalunion mit einem gemeinsamen König und gemeinsamer Außenpolitik."
       },
       "sources": [
        "wp-union-sweden-norway",
@@ -14715,22 +14766,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Norge som eget land 1814 och unionen Sverige-Norge från 1815.",
-       "en": "The map shows Norway as a country of its own in 1814 and the Sweden-Norway union from 1815."
+       "en": "The map shows Norway as a country of its own in 1814 and the Sweden-Norway union from 1815.",
+       "de": "Die Karte zeigt Norwegen 1814 als eigenes Land und ab 1815 die Union Schweden-Norwegen."
       }
      },
      {
       "year": 1905,
       "label": {
        "sv": "1905",
-       "en": "1905"
+       "en": "1905",
+       "de": "1905"
       },
       "title": {
        "sv": "Unionen upplöses",
-       "en": "The union is dissolved"
+       "en": "The union is dissolved",
+       "de": "Die Union wird aufgelöst"
       },
       "text": {
        "sv": "Stortinget förklarar unionen upplöst 7 juni 1905, och Sverige godtar det 26 oktober. Upplösningen sker fredligt.",
-       "en": "The Storting declares the union dissolved on 7 June 1905, and Sweden accepts it on 26 October. The dissolution takes place peacefully."
+       "en": "The Storting declares the union dissolved on 7 June 1905, and Sweden accepts it on 26 October. The dissolution takes place peacefully.",
+       "de": "Am 7. Juni 1905 erklärt das Storting die Union für aufgelöst. Schweden stimmt dem am 26. Oktober zu. Die Auflösung verläuft friedlich."
       },
       "sources": [
        "wp-union-sweden-norway",
@@ -14738,22 +14793,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Sverige utan Norge från 1905.",
-       "en": "The map shows Sweden without Norway from 1905."
+       "en": "The map shows Sweden without Norway from 1905.",
+       "de": "Ab 1905 zeigt die Karte Schweden ohne Norwegen."
       }
      },
      {
       "year": 1995,
       "label": {
        "sv": "1995",
-       "en": "1995"
+       "en": "1995",
+       "de": "1995"
       },
       "title": {
        "sv": "EU",
-       "en": "The EU"
+       "en": "The EU",
+       "de": "EU"
       },
       "text": {
        "sv": "Sverige går med i Europeiska unionen.",
-       "en": "Sweden joins the European Union."
+       "en": "Sweden joins the European Union.",
+       "de": "Schweden tritt der Europäischen Union bei."
       },
       "sources": [
        "wp-sweden"
@@ -14763,15 +14822,18 @@
       "year": 2024,
       "label": {
        "sv": "2024",
-       "en": "2024"
+       "en": "2024",
+       "de": "2024"
       },
       "title": {
        "sv": "Nato",
-       "en": "NATO"
+       "en": "NATO",
+       "de": "NATO"
       },
       "text": {
        "sv": "Efter Rysslands invasion av Ukraina 2022 söker Sverige medlemskap, och blir medlem i Nato 7 mars 2024.",
-       "en": "After Russia’s invasion of Ukraine in 2022 Sweden applies for membership, and becomes a member of NATO on 7 March 2024."
+       "en": "After Russia’s invasion of Ukraine in 2022 Sweden applies for membership, and becomes a member of NATO on 7 March 2024.",
+       "de": "Nach dem russischen Einmarsch in die Ukraine 2022 beantragt Schweden die Mitgliedschaft in der NATO und tritt ihr am 7. März 2024 bei."
       },
       "sources": [
        "wp-sweden"
@@ -14842,7 +14904,8 @@
     {
      "name": {
       "sv": "Stockholm",
-      "en": "Stockholm"
+      "en": "Stockholm",
+      "de": "Stockholm"
      },
      "wikidata": "Q1754",
      "at": [
@@ -14904,77 +14967,92 @@
    "facts": {
     "summary": {
      "sv": "Habsburgska riket var en samling kejsardömen, kungariken och furstendömen som styrdes av huset Habsburg, med Wien som huvudstad. Det kallades Kejsardömet Österrike från 1804 och Österrike-Ungern från 1867.",
-     "en": "The Habsburg Empire was a collection of empires, kingdoms and principalities ruled by the House of Habsburg, with Vienna as its capital. It was called the Austrian Empire from 1804 and Austria-Hungary from 1867."
+     "en": "The Habsburg Empire was a collection of empires, kingdoms and principalities ruled by the House of Habsburg, with Vienna as its capital. It was called the Austrian Empire from 1804 and Austria-Hungary from 1867.",
+     "de": "Die Habsburgermonarchie umfasste mehrere Kaiserreiche, Königreiche und Fürstentümer, die das Haus Habsburg regierte. Hauptstadt war Wien. Ab 1804 hieß das Reich Kaisertum Österreich und ab 1867 Österreich-Ungarn."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Habsburgarna fick hertigdömet Österrike 1282. Ferdinand blev kung av Böhmen och Ungern 1526, efter att Ungerns kung stupat mot osmanerna vid Mohács. Källorna skiljer sig om starten: Wikipedia anger 1282, Wikidata 1526.",
-       "en": "The Habsburgs received the Duchy of Austria in 1282. Ferdinand became king of Bohemia and Hungary in 1526, after the king of Hungary was killed fighting the Ottomans at Mohács. The sources differ about the start: Wikipedia gives 1282, Wikidata 1526."
+       "en": "The Habsburgs received the Duchy of Austria in 1282. Ferdinand became king of Bohemia and Hungary in 1526, after the king of Hungary was killed fighting the Ottomans at Mohács. The sources differ about the start: Wikipedia gives 1282, Wikidata 1526.",
+       "de": "Die Habsburger erhielten 1282 das Herzogtum Österreich. Ferdinand wurde 1526 König von Böhmen und Ungarn, nachdem der ungarische König bei Mohács im Kampf gegen die Osmanen gefallen war. Die Quellen nennen unterschiedliche Anfangsjahre. Wikipedia gibt 1282 an, Wikidata 1526."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Riket föll sönder i slutet av första världskriget och upplöstes 1918.",
-       "en": "The empire fell apart at the end of the First World War and was dissolved in 1918."
+       "en": "The empire fell apart at the end of the First World War and was dissolved in 1918.",
+       "de": "Das Reich zerfiel am Ende des Ersten Weltkriegs und wurde 1918 aufgelöst."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Wien, utom 1583–1611, då huvudstaden låg i Prag.",
-       "en": "Vienna, except 1583–1611, when the capital was in Prague."
+       "en": "Vienna, except 1583–1611, when the capital was in Prague.",
+       "de": "Wien, außer von 1583 bis 1611, als Prag Hauptstadt war."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Maximilian I fick Nederländerna genom giftermål 1482. Karl V styrde också Spanien och dess kolonier men abdikerade 1556, och riket delades mellan hans son Filip II av Spanien och hans bror Ferdinand I. Genom Maria Teresias äktenskap fortsatte dynastin som huset Habsburg-Lothringen efter 1740.",
-       "en": "Maximilian I gained the Netherlands through marriage in 1482. Charles V also ruled Spain and its colonies but abdicated in 1556, and the empire was divided between his son Philip II of Spain and his brother Ferdinand I. Through Maria Theresa’s marriage the dynasty continued as the House of Habsburg-Lorraine after 1740."
+       "en": "Maximilian I gained the Netherlands through marriage in 1482. Charles V also ruled Spain and its colonies but abdicated in 1556, and the empire was divided between his son Philip II of Spain and his brother Ferdinand I. Through Maria Theresa’s marriage the dynasty continued as the House of Habsburg-Lorraine after 1740.",
+       "de": "Maximilian I. erhielt 1482 durch Heirat die Niederlande. Karl V. regierte auch Spanien und dessen Kolonien, dankte aber 1556 ab. Das Reich wurde zwischen seinem Sohn Philipp II. von Spanien und seinem Bruder Ferdinand I. aufgeteilt. Durch die Heirat Maria Theresias bestand die Dynastie nach 1740 als Haus Habsburg-Lothringen fort."
       }
      },
      {
       "label": {
        "sv": "Utbredning",
-       "en": "Extent"
+       "en": "Extent",
+       "de": "Ausdehnung"
       },
       "text": {
        "sv": "Riket var en union av kronor som hölls ihop av en gemensam monark. Det omfattade de österrikiska arvländerna, de böhmiska länderna, Ungern och områden som erövrats från Osmanska riket.",
-       "en": "The empire was a union of crowns held together by a common monarch. It comprised the Austrian hereditary lands, the Bohemian lands, Hungary and areas conquered from the Ottoman Empire."
+       "en": "The empire was a union of crowns held together by a common monarch. It comprised the Austrian hereditary lands, the Bohemian lands, Hungary and areas conquered from the Ottoman Empire.",
+       "de": "Das Reich war ein Verbund von Kronen, den ein gemeinsamer Monarch zusammenhielt. Es umfasste die österreichischen Erblande, die böhmischen Länder, Ungarn und Gebiete, die dem Osmanischen Reich abgerungen worden waren."
       }
      },
      {
       "label": {
        "sv": "Religion",
-       "en": "Religion"
+       "en": "Religion",
+       "de": "Religion"
       },
       "text": {
        "sv": "Romersk-katolsk kristendom var officiell religion.",
-       "en": "Roman Catholic Christianity was the official religion."
+       "en": "Roman Catholic Christianity was the official religion.",
+       "de": "Das römisch-katholische Christentum war die offizielle Religion."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Dubbelörnen var den tysk-romerske kejsarens vapen från 1433, och från Fredrik III var habsburgarna kejsare. Österrike tog dubbelörnen som eget vapen 1804, strax innan det tysk-romerska riket upplöstes. Kartans dubbelörn står alltså för habsburgarnas kejsarvapen.",
-       "en": "The double-headed eagle was the arms of the Holy Roman Emperor from 1433, and from Frederick III the Habsburgs were emperors. Austria took the double-headed eagle as its own arms in 1804, shortly before the Holy Roman Empire was dissolved. The map’s double-headed eagle thus stands for the Habsburgs’ imperial arms."
+       "en": "The double-headed eagle was the arms of the Holy Roman Emperor from 1433, and from Frederick III the Habsburgs were emperors. Austria took the double-headed eagle as its own arms in 1804, shortly before the Holy Roman Empire was dissolved. The map’s double-headed eagle thus stands for the Habsburgs’ imperial arms.",
+       "de": "Seit 1433 war der Doppeladler das Wappen des römisch-deutschen Kaisers. Ab Friedrich III. stellten die Habsburger die Kaiser. Österreich übernahm den Doppeladler 1804 als eigenes Wappen, kurz vor der Auflösung des Heiligen Römischen Reiches. Der Doppeladler auf der Karte steht also für das Kaiserwappen der Habsburger."
       }
      }
     ],
@@ -14983,15 +15061,18 @@
       "year": 1526,
       "label": {
        "sv": "1526",
-       "en": "1526"
+       "en": "1526",
+       "de": "1526"
       },
       "title": {
        "sv": "Böhmen och Ungern",
-       "en": "Bohemia and Hungary"
+       "en": "Bohemia and Hungary",
+       "de": "Böhmen und Ungarn"
       },
       "text": {
        "sv": "Efter slaget vid Mohács väljs Ferdinand till kung av Böhmen och Ungern.",
-       "en": "After the Battle of Mohács Ferdinand is elected king of Bohemia and Hungary."
+       "en": "After the Battle of Mohács Ferdinand is elected king of Bohemia and Hungary.",
+       "de": "Nach der Schlacht bei Mohács wird Ferdinand zum König von Böhmen und Ungarn gewählt."
       },
       "sources": [
        "wp-habsburg-monarchy",
@@ -14999,22 +15080,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket större från 1556.",
-       "en": "The map shows the empire larger from 1556."
+       "en": "The map shows the empire larger from 1556.",
+       "de": "Ab 1556 zeigt die Karte das Reich größer."
       }
      },
      {
       "year": 1556,
       "label": {
        "sv": "1556",
-       "en": "1556"
+       "en": "1556",
+       "de": "1556"
       },
       "title": {
        "sv": "Karl V abdikerar",
-       "en": "Charles V abdicates"
+       "en": "Charles V abdicates",
+       "de": "Karl V. dankt ab"
       },
       "text": {
        "sv": "Riket delas mellan en spansk och en österrikisk gren av släkten.",
-       "en": "The empire is divided between a Spanish and an Austrian branch of the family."
+       "en": "The empire is divided between a Spanish and an Austrian branch of the family.",
+       "de": "Das Reich wird zwischen einem spanischen und einem österreichischen Zweig der Familie aufgeteilt."
       },
       "sources": [
        "wp-habsburg-monarchy"
@@ -15024,37 +15109,44 @@
       "year": 1683,
       "label": {
        "sv": "1683–1699",
-       "en": "1683–1699"
+       "en": "1683–1699",
+       "de": "1683–1699"
       },
       "title": {
        "sv": "Wien och Karlowitz",
-       "en": "Vienna and Karlowitz"
+       "en": "Vienna and Karlowitz",
+       "de": "Wien und Karlowitz"
       },
       "text": {
        "sv": "Efter slaget vid Wien och freden i Karlowitz växer riket på Osmanska rikets bekostnad.",
-       "en": "After the Battle of Vienna and the Peace of Karlowitz the empire grows at the expense of the Ottoman Empire."
+       "en": "After the Battle of Vienna and the Peace of Karlowitz the empire grows at the expense of the Ottoman Empire.",
+       "de": "Nach der Schlacht bei Wien und dem Frieden von Karlowitz wächst das Reich auf Kosten des Osmanischen Reiches."
       },
       "sources": [
        "wp-habsburg-monarchy"
       ],
       "mapNote": {
        "sv": "Kartan visar riket kraftigt större från 1687 och 1696.",
-       "en": "The map shows the empire much larger from 1687 and 1696."
+       "en": "The map shows the empire much larger from 1687 and 1696.",
+       "de": "Auf der Karte wächst das Reich ab 1687 und erneut ab 1696 erheblich."
       }
      },
      {
       "year": 1740,
       "label": {
        "sv": "1740",
-       "en": "1740"
+       "en": "1740",
+       "de": "1740"
       },
       "title": {
        "sv": "Maria Teresia",
-       "en": "Maria Theresa"
+       "en": "Maria Theresa",
+       "de": "Maria Theresia"
       },
       "text": {
        "sv": "Den manliga linjen dör ut, och genom Maria Teresias äktenskap fortsätter dynastin som Habsburg-Lothringen.",
-       "en": "The male line dies out, and through Maria Theresa’s marriage the dynasty continues as Habsburg-Lorraine."
+       "en": "The male line dies out, and through Maria Theresa’s marriage the dynasty continues as Habsburg-Lorraine.",
+       "de": "Die männliche Linie stirbt aus. Durch die Heirat Maria Theresias besteht die Dynastie als Haus Habsburg-Lothringen fort."
       },
       "sources": [
        "wp-habsburg-monarchy"
@@ -15064,22 +15156,26 @@
       "year": 1804,
       "label": {
        "sv": "1804",
-       "en": "1804"
+       "en": "1804",
+       "de": "1804"
       },
       "title": {
        "sv": "Kejsardömet Österrike",
-       "en": "The Austrian Empire"
+       "en": "The Austrian Empire",
+       "de": "Kaisertum Österreich"
       },
       "text": {
        "sv": "De habsburgska länderna förenas i Kejsardömet Österrike.",
-       "en": "The Habsburg lands are united in the Austrian Empire."
+       "en": "The Habsburg lands are united in the Austrian Empire.",
+       "de": "Die habsburgischen Länder werden im Kaisertum Österreich vereint."
       },
       "sources": [
        "wp-habsburg-monarchy"
       ],
       "mapNote": {
        "sv": "Kartan visar Habsburgska riket till och med 1805.",
-       "en": "The map shows the Habsburg Empire up to and including 1805."
+       "en": "The map shows the Habsburg Empire up to and including 1805.",
+       "de": "Die Karte zeigt die Habsburgermonarchie bis einschließlich 1805."
       }
      }
     ],
@@ -15104,7 +15200,8 @@
     {
      "name": {
       "sv": "Wien",
-      "en": "Vienna"
+      "en": "Vienna",
+      "de": "Wien"
      },
      "wikidata": "Q1741",
      "at": [
@@ -15121,7 +15218,8 @@
     {
      "name": {
       "sv": "Prag",
-      "en": "Prague"
+      "en": "Prague",
+      "de": "Prag"
      },
      "wikidata": "Q1085",
      "at": [
@@ -15139,7 +15237,8 @@
     {
      "name": {
       "sv": "Wien",
-      "en": "Vienna"
+      "en": "Vienna",
+      "de": "Wien"
      },
      "wikidata": "Q1741",
      "at": [
