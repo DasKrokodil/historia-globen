@@ -373,6 +373,9 @@ body {
   text-transform: uppercase;
   color: var(--parchment-dim);
 }
+/* Behåll det lilla e:et i franska århundraden, till exempel XIVe siècle (#3411). */
+#year-segment:lang(fr) { text-transform: none; }
+
 /* "Just nu"-raden (#3466) ersätter .segment-note medan man följer något (js/ui/justnu.js). Märken i mässingsram, × och Återställ vyn som knappar
    på minst 28 px; raden radbryts i stället för att rulla i sidled, så ingen sida får horisontell scroll. Mörkt tema och mässing som resten. */
 .just-nu {
@@ -826,6 +829,7 @@ body {
 .panel-sec {
   margin: 12px 8px 2px; font: 600 11px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brass);
 }
+.panel-sec:lang(de) { text-transform: none; }
 .panel-sec-near { color: var(--parchment-dim); }
 .panel-sec .region-count { margin-left: 4px; }
 
@@ -3198,7 +3202,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .lang-item[aria-current="true"] { color: var(--brass); border-color: color-mix(in srgb, var(--brass-deep) 60%, transparent); }
 .lang-beta {
   flex: none; padding: 2px 6px; border: 1px solid var(--line); border-radius: 999px;
-  font: 500 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment-dim);
+  font: 500 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: none; color: var(--parchment-dim);
 }
 .lang-note { /* förklaringen av "beta" under språken (#3499); width 0 + min-width 100% gör att texten bryts vid listans bredd i stället för att göra listan bredare */
   box-sizing: border-box; width: 0; min-width: 100%; margin: 2px 0 0; padding: 8px 6px 2px; border-top: 1px solid var(--line);

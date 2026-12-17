@@ -57,6 +57,8 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 
 ## 4. Namn: regler
 
+- Mansa Musa på svenska, engelska, tyska och spanska. På franska skrivs namnet Mansa Moussa (#3411).
+
 1. **Använd det etablerade namnet på målspråket** (RAE:s Diccionario panhispánico de dudas, Académie française, eller språkets Wikipedia-titel). Finns inget etablerat namn används originalnamnet. **Hitta aldrig på ett namn.**
 2. Namn på riken och dynastier ges med språkets egen versalregel (avsnitt 3).
 3. Ortnamn som saknar etablerat namn behåller originalstavningen (inte translittererat på nytt).
