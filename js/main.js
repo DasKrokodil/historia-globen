@@ -1173,6 +1173,23 @@ function trackFocusBar() {
 }
 const updateFocusTop = trackFocusBar();
 
+/** Knapparna överst kan bli en rad högre än korten räknar med (#3835): kaffelänken efter Mer (#3794) får inte plats bredvid Lager i 761–1350 px
+ *  bred vy och hamnar på en tredje rad. CSS räknar korten under knapparna med 150 px (två rader); här mäts raden, så att faktarutan och Samtidigt-kortet
+ *  får tak under dess verkliga underkant (--top-reserve = underkant + 38 px (8 px luft och kortets padding och kant), aldrig under 150 px) och inte lägger sitt kryss under en knapp. */
+function trackTopActions() {
+  const app = $('app'), actions = document.querySelector('.top-actions');
+  const update = () => {
+    const bottom = actions.getBoundingClientRect().bottom;
+    if (actions.offsetHeight > 0 && bottom + 38 > 150) app.style.setProperty('--top-reserve', `${Math.round(bottom + 38)}px`);
+    else app.style.removeProperty('--top-reserve');
+  };
+  new ResizeObserver(update).observe(actions);
+  new MutationObserver(update).observe(app, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('resize', update);
+  update();
+}
+trackTopActions();
+
 /** Pausraden kan bli flera rader hög (#647). CSS får dess ovankant som --pause-top (avstånd från sidans underkant),
  *  så att fokusraden alltid ligger ovanför den i stället för ett fast antal pixlar upp. */
 function trackPauseNote(after) {
