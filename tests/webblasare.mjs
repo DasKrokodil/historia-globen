@@ -5154,7 +5154,8 @@ async function run(browser, vp) {
           await tp.waitForSelector('#extra-menu', { state: 'visible', timeout: T.step });
         };
         for (const [actionId, opened] of actions) {
-          const id = actionId === '#btn-support' && size.width > 760 ? '.support-chip' : actionId;
+          // Kaffelänken ligger i Mer vid 800 × 360 (bred och låg, #3885): där gömmer CSS länken i toppraden, så att raden förblir två rader
+          const id = actionId;
           await open();
           const item = tp.locator(id);
           await item.scrollIntoViewIfNeeded();
