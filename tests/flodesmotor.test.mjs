@@ -4,7 +4,7 @@
 // node --test tests/flodesmotor.test.mjs
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { register } from 'node:module';
 import { LayerRegistry, FADE } from '../js/layers/registry.js';
 import { flowProvOn, createFlow, FLOW_PROV_URL } from '../js/controllers/flow.js';
@@ -127,9 +127,11 @@ test('provläget slås bara på med ?flodesprov=1, och utan det skapas ingenting
   assert.equal(createFlow(app, { search: '' }), null);
 });
 
-test('provdatan ligger utanför data/, är märkt som provdata och pekar på slavhandelns etapper', () => {
-  assert.ok(!FLOW_PROV_URL.startsWith('data/'), 'provdatan får inte ligga i data/');
-  const prov = read(FLOW_PROV_URL);
+test('provdatan ligger utanför data/ i källträdet, är märkt som provdata och pekar på slavhandelns etapper', () => {
+  // Appen läser data/prov/flodesprov.json, som bara dev-bygget får (scripts/flodesprov.py, #3868); i repot ligger källan i tests/fixtures/
+  assert.equal(FLOW_PROV_URL, 'data/prov/flodesprov.json');
+  assert.ok(!existsSync(new URL('../data/prov', import.meta.url)), 'data/prov/ får inte finnas i repot: provdatan ligger bara i tests/fixtures/');
+  const prov = read('tests/fixtures/flodesprov.json');
   assert.equal(prov.provdata, true);
   assert.match(prov.note, /PROVDATA/);
   assert.ok(prov.perParticle > 0);

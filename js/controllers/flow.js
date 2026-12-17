@@ -4,15 +4,16 @@
 //
 // Flödet är AV för besökare. Det finns inga källbelagda siffror för hur många människor som fördes längs varje väg och period, och
 // inga påhittade siffror får ligga i data/. Därför slås flödet bara på med provparametern ?flodesprov=1 i adressen, och då med
-// provdatan i tests/fixtures/flodesprov.json: syntetiska värden, tydligt märkta, som appen inte läser annars och som inte publiceras
-// (tests/ kopieras inte till dist/). Utan parametern skapas ingenting: ingen flödesbild, ingen sfär, ingen hämtning. Se
+// provdatan i data/prov/flodesprov.json: syntetiska värden, tydligt märkta, som appen inte läser annars. Filen är en kopia av
+// tests/fixtures/flodesprov.json som bygget för dev lägger i dist/ (scripts/flodesprov.py, #3868) och som aldrig publiceras i
+// produktion; lokalt serveras den ur källträdet av tests, som stubbar sökvägen. Utan parametern skapas ingenting: ingen flödesbild, ingen sfär, ingen hämtning. Se
 // docs/flodesmotor.md.
 //
 // Flödets klocka går bara medan uppspelningen spelar, och står still när den är pausad, när Lugn rörelse är vald och när webbläsaren
 // säger prefers-reduced-motion (villkor 3 i beslutet). Prickarna ritas då på sina platser utan att röra sig.
 export const FLOW_PARAM = 'flodesprov';
 export const FLOW_WIDTH_PARAM = 'flodesbredd';
-export const FLOW_PROV_URL = 'tests/fixtures/flodesprov.json';
+export const FLOW_PROV_URL = 'data/prov/flodesprov.json';
 
 /** Är provläget för flödet påslaget i adressen (?flodesprov=1)? */
 export function flowProvOn(search = location.search) {

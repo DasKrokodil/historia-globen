@@ -36,6 +36,7 @@ Användning: python3 scripts/validate-site.py [dist]
 import json
 import math
 import re
+import subprocess
 import sys
 from datetime import date
 from html.parser import HTMLParser
@@ -496,6 +497,13 @@ for p in sorted(DIST.rglob('*')):
     if any(r.startswith(f) for f in FORBIDDEN) or p.name in FORBIDDEN_NAMES \
             or (p.is_file() and p.suffix in FORBIDDEN_SUFFIXES):
         err(f'Intern fil får inte publiceras: {r}')
+
+# 2b. Provdata för flödet (#3868): får bara finnas i bygget för dev och måste vara märkt som provdata
+_prov = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts' / 'flodesprov.py'), 'kontrollera', str(DIST)],
+                       capture_output=True, text=True)
+if _prov.returncode != 0:
+    for _rad in _prov.stderr.strip().splitlines():
+        err(_rad)
 
 # 3. JSON-syntax
 for p in sorted(DIST.rglob('*.json')):
