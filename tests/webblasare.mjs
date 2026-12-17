@@ -5009,6 +5009,9 @@ async function run(browser, vp) {
       await lp.evaluate(() => document.getElementById('focus-exit').click());
       await lp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
       if (!await visible()) throw new Error('citatet kom inte tillbaka när temat slutade');
+      // Adressen skrivs om först när vyn har stått still (två avläsningar, js/controllers/address.js POLL_MS). Laddas sidan om innan
+      // dess öppnas den i temat igen, och raden är då dold av fokusläget, inte av valet: vänta tills adressen har lämnat temat (#3869).
+      await lp.waitForFunction(() => !/[#&]f=/.test(location.hash), null, { timeout: T.step });
       // × döljer raden och valet ligger kvar efter omladdning
       const x = lp.locator('#quote-strip .qs-close');
       const box = await x.boundingBox();
@@ -5019,6 +5022,7 @@ async function run(browser, vp) {
       await lp.reload();
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await lp.waitForTimeout(800);
+      if (await lp.evaluate(() => document.getElementById('app').classList.contains('focusing'))) throw new Error('sidan öppnades i fokusläge efter omladdningen: raden är då dold av läget och säger inget om valet');
       if (await visible()) throw new Error('valet minns inte efter omladdning');
       // Kortet under Mer finns kvar och har en knapp som visar raden igen; valet minns också efter omladdning
       if (!await lp.evaluate(() => !!document.getElementById('btn-quote'))) throw new Error('Dagens citat är borta ur Mer');
@@ -15378,9 +15382,19 @@ async function run(browser, vp) {
     try {
       const title = await sp.textContent('#focus-title');
       if (!/1000|1001/.test(title)) throw new Error(`rubriken säger inte resans spann: ${title}`);
+      // Resan spänner ett år och spelas klart på en sekund eller mindre: Pausa syns bara några bildrutor, och en väntan som pollar
+      // på det hinner missa det i en belastad körning (#3865). En observatör i sidan ser Pausa även om den hinner byta tillbaka.
+      await sp.evaluate(() => {
+        const knapp = document.getElementById('focus-action');
+        window.__sagPausa = knapp.dataset.action === 'pause';
+        new MutationObserver(() => { if (knapp.dataset.action === 'pause') window.__sagPausa = true; }).observe(knapp, { attributes: true, attributeFilter: ['data-action'] });
+      });
       await sp.click('#focus-action');
-      await sp.waitForFunction(() => document.getElementById('focus-action').dataset.action === 'pause', null, { timeout: T.step });
-      await sp.click('#focus-action');
+      await sp.waitForFunction(() => window.__sagPausa === true, null, { timeout: T.step });
+      // Pausa om uppspelningen fortfarande går (i sidan, så att inget hinner mellan avläsningen och trycket), och vänta tills den står still
+      // i båda fallen: på pausen eller på slutet av resan.
+      await sp.evaluate(() => { const knapp = document.getElementById('focus-action'); if (knapp.dataset.action === 'pause') knapp.click(); });
+      await sp.waitForFunction(() => document.getElementById('focus-action').dataset.action !== 'pause', null, { timeout: T.step });
       const row = await stopRow(sp);
       if (row.prev || row.next) throw new Error(`en resa utan stopp visar stegknappar: ${JSON.stringify(row)}`);
       if (await sp.locator('.tdot.route-stop').count()) throw new Error('resan visar stopp på tidslinjen fast den saknar dem');
