@@ -206,6 +206,38 @@
       ],
       "review": "source-checked",
       "checkNote": "Punkten är månlandarens plats enligt NASA NSSDCA:s lista över Apollo-landningsplatser (planetocentriska koordinater, mätt i LRO-bilder enligt Wagner m.fl. 2017); platsnamnet och landningsdatumet står på NSSDCA:s sida för Apollo 17. Wikipedias artikel om Apollo 17 ger samma landningsdatum och koordinater som skiljer sig högst cirka 0,001° från NASA:s, men artikeln hänvisar delvis till NSSDCA, så de är inte oberoende. Någon andra, oberoende koordinatkälla har inte kunnat öppnas: USGS Gazetteer har bara en särskild landningsplatspost (Statio) för Apollo 11, och Gazetteerns sökning gick inte att nå härifrån. Därför är nivån source-checked, inte two-sources. Kontrollerat 2026-12-17."
+    },
+    {
+      "id": "chandrayaan-3-landningsplats",
+      "eventId": "chandrayaan-3-landar-nara-sydpolen",
+      "body": "moon",
+      "coord": [32.31985, -69.37345],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Statio Shiv Shakti",
+        "en": "Statio Shiv Shakti",
+        "de": "Statio Shiv Shakti",
+        "es": "Statio Shiv Shakti",
+        "fr": "Statio Shiv Shakti"
+      },
+      "summary": {
+        "sv": "Landaren Vikram i Indiens Chandrayaan-3 landade den 23 augusti 2023 nära månens sydpol. Platsen heter Statio Shiv Shakti, ett namn som Internationella astronomiska unionen antog den 19 mars 2024 enligt USGS Gazetteer. Punkten på kartan är Gazetteers mittpunkt för platsen.",
+        "en": "The lander Vikram of India’s Chandrayaan-3 landed on 23 August 2023 near the Moon’s south pole. The site is named Statio Shiv Shakti, a name the International Astronomical Union adopted on 19 March 2024 according to the USGS Gazetteer. The point on the map is the Gazetteer’s centre point for the site.",
+        "de": "Die Landeeinheit Vikram von Indiens Chandrayaan-3 landete am 23. August 2023 nahe dem Südpol des Mondes. Der Ort heißt Statio Shiv Shakti; diesen Namen nahm die Internationale Astronomische Union laut USGS Gazetteer am 19. März 2024 an. Der Punkt auf der Karte ist der Mittelpunkt des Ortes im Gazetteer.",
+        "es": "El módulo Vikram del Chandrayaan-3 de la India aluniza el 23 de agosto de 2023 cerca del polo sur de la Luna. El lugar se llama Statio Shiv Shakti, un nombre que la Unión Astronómica Internacional adoptó el 19 de marzo de 2024 según el Gazetteer del USGS. El punto del mapa es el punto central del lugar en el Gazetteer.",
+        "fr": "L’atterrisseur Vikram de la mission indienne Chandrayaan-3 s’est posé le 23 août 2023 près du pôle sud de la Lune. Le site s’appelle Statio Shiv Shakti, un nom que l’Union astronomique internationale a adopté le 19 mars 2024 selon le Gazetteer de l’USGS. Le point sur la carte est le point central du site dans le Gazetteer."
+      },
+      "sources": [
+        "isro-chandrayaan-3",
+        "usgs-gazetteer-statio-shiv-shakti",
+        "wp-chandrayaan-3"
+      ],
+      "coordSources": [
+        "usgs-gazetteer-statio-shiv-shakti",
+        "wp-chandrayaan-3"
+      ],
+      "review": "source-checked",
+      "checkNote": "Punkten är mittpunkten i USGS/IAU Gazetteer of Planetary Nomenclature för Statio Shiv Shakti (Feature 16272): −69,37345° N, 32,31985° Ö (WKT POINT (32.31985 -69.37345); planetografiska koordinater, positiv östlig längd, kontrollnät okänt). Gazetteern anger att platsen är landningsplats för Chandrayaan-3:s landare Vikram, att IAU antog namnet 2024-03-19 och att posten uppdaterades 2024-08-06. Wikipedias artikel om Chandrayaan-3 ger 69° S och artikeln om platsen 69,373° S, 32,319° Ö, men de är inte oberoende av Gazetteern, och ISRO:s sida anger ingen koordinat. Därför är nivån source-checked, inte two-sources. Landningsdatumet 23 augusti 2023 och uppskjutningen 14 juli 2023 står på ISRO:s sida för Chandrayaan-3. Kontrollerat 2026-12-17."
     }
   ]
 }
