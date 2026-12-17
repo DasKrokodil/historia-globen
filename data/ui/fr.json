@@ -1479,7 +1479,7 @@
   "olderFinds.title": "Vestiges anciens",
   "olderFinds.count": "{n} vestiges",
   "olderFinds.note": "Ces vestiges sont antérieurs au début de la frise. Lorsque vous ouvrez un vestige, l’année de la frise reste à {year}. La fiche indique la datation du vestige.",
-  "mapPrototype.title": "Expérience : du globe à la carte plane",
+  "mapPrototype.title": "Expérience : du globe à la carte plane",
   "mapPrototype.scope": "Prototype avec le fond de carte uniquement. Les marqueurs, les étiquettes et les arcs ne sont pas inclus. La vue habituelle de l’application reste inchangée.",
   "mapPrototype.loading": "Chargement de la carte…",
   "mapPrototype.moving": "Changement de vue…",
