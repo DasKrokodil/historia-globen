@@ -11393,8 +11393,15 @@ async function run(browser, vp) {
           await p.click('#btn-focus');
           await p.click('#focus-menu [data-tab="Platser"]');
           await p.fill('#focus-menu .focus-search', 'Danmark');
-          await p.click('#focus-menu [data-key="place:danmark"]');
-          await p.waitForFunction(() => location.hash.includes('f=place:danmark'), null, { timeout: T.step });
+          // #3893: på en långsam körare hann menyn ritas om efter sökningen så att trycket föll bredvid och adressen aldrig fick f=place:danmark
+          // (en gång på 15 s). Trycket görs därför om en gång om fokusbytet inte syns inom en tredjedel av tiden; samma krav, samma mätning.
+          const bytt = () => location.hash.includes('f=place:danmark');
+          await p.locator('#focus-menu [data-key="place:danmark"]').click();
+          const klart = await p.waitForFunction(bytt, null, { timeout: Math.round(T.step / 3) }).then(() => true, () => false);
+          if (!klart) {
+            await p.locator('#focus-menu [data-key="place:danmark"]').click({ timeout: T.step });
+            await p.waitForFunction(bytt, null, { timeout: T.step });
+          }
         }
         await p.waitForFunction(mode => {
           const flat = document.getElementById('flat-view'), globe = document.getElementById('globe-region');
