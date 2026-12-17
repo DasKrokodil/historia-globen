@@ -1478,5 +1478,12 @@
   "olderFinds.button": "← Ältere Funde ({n})",
   "olderFinds.title": "Ältere Funde",
   "olderFinds.count": "{n} Funde",
-  "olderFinds.note": "Diese Funde liegen vor dem Beginn des Zeitreglers. Wenn Sie einen Fund öffnen, bleibt das Jahr des Zeitreglers bei {year}. Die Karte zeigt die Datierung des Fundes."
+  "olderFinds.note": "Diese Funde liegen vor dem Beginn des Zeitreglers. Wenn Sie einen Fund öffnen, bleibt das Jahr des Zeitreglers bei {year}. Die Karte zeigt die Datierung des Fundes.",
+  "mapPrototype.title": "Experiment: vom Globus zur flachen Karte",
+  "mapPrototype.scope": "Prototyp nur mit der Grundkarte. Markierungen, Beschriftungen und Bögen sind nicht enthalten. Die normale App-Ansicht bleibt unverändert.",
+  "mapPrototype.loading": "Karte wird geladen…",
+  "mapPrototype.moving": "Ansicht wird gewechselt…",
+  "mapPrototype.error": "Die Karte konnte nicht gestartet werden. Lade die Seite neu und prüfe, ob WebGL verfügbar ist.",
+  "mapPrototype.zoomIn": "Vergrößern",
+  "mapPrototype.zoomOut": "Verkleinern"
 }
