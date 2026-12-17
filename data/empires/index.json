@@ -18141,7 +18141,8 @@
    "id": "osterrike-ungern",
    "name": {
     "sv": "Österrike-Ungern",
-    "en": "Austria-Hungary"
+    "en": "Austria-Hungary",
+    "de": "Österreich-Ungarn"
    },
    "color": "#b0902e",
    "from": 1868,
@@ -18152,7 +18153,8 @@
      "id": "osterrike-ungern",
      "name": {
       "sv": "Österrike-Ungern",
-      "en": "Austria-Hungary"
+      "en": "Austria-Hungary",
+      "de": "Österreich-Ungarn"
      },
      "sources": [
       "cliopatria"
@@ -18169,7 +18171,8 @@
      {
       "name": {
        "sv": "Kejsardömet Österrike",
-       "en": "The Austrian Empire"
+       "en": "The Austrian Empire",
+       "de": "Kaisertum Österreich"
       },
       "group": "habsburgska-riket",
       "wikidata": "Q131964"
@@ -18177,7 +18180,8 @@
      {
       "name": {
        "sv": "Kungariket Ungern",
-       "en": "The Kingdom of Hungary"
+       "en": "The Kingdom of Hungary",
+       "de": "Königreich Ungarn"
       },
       "wikidata": "Q253094"
      }
@@ -18186,20 +18190,23 @@
      {
       "name": {
        "sv": "Republiken Tysk-Österrike",
-       "en": "The Republic of German-Austria"
+       "en": "The Republic of German-Austria",
+       "de": "Republik Deutschösterreich"
       },
       "wikidata": "Q268970"
      },
      {
       "name": {
        "sv": "Ungern",
-       "en": "Hungary"
+       "en": "Hungary",
+       "de": "Ungarn"
       }
      },
      {
       "name": {
        "sv": "Tjeckoslovakien",
-       "en": "Czechoslovakia"
+       "en": "Czechoslovakia",
+       "de": "Tschechoslowakei"
       },
       "group": "tjeckoslovakien",
       "wikidata": "Q33946"
@@ -18207,7 +18214,8 @@
      {
       "name": {
        "sv": "Sloveners, kroaters och serbers stat (sedan Jugoslavien)",
-       "en": "The State of Slovenes, Croats and Serbs (later Yugoslavia)"
+       "en": "The State of Slovenes, Croats and Serbs (later Yugoslavia)",
+       "de": "Staat der Slowenen, Kroaten und Serben (später Jugoslawien)"
       },
       "group": "jugoslavien",
       "wikidata": "Q718374"
@@ -18215,26 +18223,30 @@
      {
       "name": {
        "sv": "Polen",
-       "en": "Poland"
+       "en": "Poland",
+       "de": "Polen"
       }
      },
      {
       "name": {
        "sv": "Kungariket Rumänien",
-       "en": "The Kingdom of Romania"
+       "en": "The Kingdom of Romania",
+       "de": "Königreich Rumänien"
       },
       "wikidata": "Q203493"
      },
      {
       "name": {
        "sv": "Kungariket Italien",
-       "en": "The Kingdom of Italy"
+       "en": "The Kingdom of Italy",
+       "de": "Königreich Italien"
       }
      },
      {
       "name": {
        "sv": "Västukrainska folkrepubliken",
-       "en": "The West Ukrainian People’s Republic"
+       "en": "The West Ukrainian People’s Republic",
+       "de": "Westukrainische Volksrepublik"
       }
      }
     ],
@@ -18255,67 +18267,80 @@
    "facts": {
     "summary": {
      "sv": "Österrike-Ungern var en dubbelmonarki i Centraleuropa 1867–1918: två i stort sett självstyrande stater, Österrike och Ungern, med samma monark och gemensam utrikes-, försvars- och penningpolitik. Till ytan var det Europas näst största land, efter Ryssland.",
-     "en": "Austria-Hungary was a dual monarchy in Central Europe in 1867–1918: two largely self-governing states, Austria and Hungary, with the same monarch and a common foreign, defence and monetary policy. In area it was Europe’s second largest country, after Russia."
+     "en": "Austria-Hungary was a dual monarchy in Central Europe in 1867–1918: two largely self-governing states, Austria and Hungary, with the same monarch and a common foreign, defence and monetary policy. In area it was Europe’s second largest country, after Russia.",
+     "de": "Österreich-Ungarn war von 1867 bis 1918 eine Doppelmonarchie in Mitteleuropa. Die beiden weitgehend selbstständigen Staaten Österreich und Ungarn hatten denselben Monarchen und eine gemeinsame Außen-, Verteidigungs- und Geldpolitik. Der Fläche nach war Österreich-Ungarn nach Russland das zweitgrößte Land Europas."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Efter nederlagen i Italien och mot Preussen 1866 förhandlade Wien fram en kompromiss med de ungerska ledarna. Kejsar Frans Josef kröntes till kung av Ungern 8 juni 1867 och godkände de nya lagarna 28 juli, då dubbelmonarkin formellt föddes.",
-       "en": "After the defeats in Italy and against Prussia in 1866 Vienna negotiated a compromise with the Hungarian leaders. Emperor Franz Joseph was crowned king of Hungary on 8 June 1867 and approved the new laws on 28 July, when the dual monarchy was formally born."
+       "en": "After the defeats in Italy and against Prussia in 1866 Vienna negotiated a compromise with the Hungarian leaders. Emperor Franz Joseph was crowned king of Hungary on 8 June 1867 and approved the new laws on 28 July, when the dual monarchy was formally born.",
+       "de": "Nach den Niederlagen in Italien und gegen Preußen 1866 handelte Wien mit der ungarischen Führung einen Ausgleich aus. Kaiser Franz Joseph wurde am 8. Juni 1867 zum König von Ungarn gekrönt. Am 28. Juli genehmigte er die neuen Gesetze. Damit entstand formell die Doppelmonarchie."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Riket föll sönder i oktober 1918. Ungerns parlament röstade 17 oktober för att lämna unionen, och 31 oktober sade den nya ungerska regeringen upp kompromissen. Tjeckoslovakien, Polen och det som blev Jugoslavien bildades på rikets område, och 11 november drog sig kejsar Karl tillbaka från styret i Österrike.",
-       "en": "The empire fell apart in October 1918. Hungary’s parliament voted on 17 October to leave the union, and on 31 October the new Hungarian government terminated the Compromise. Czechoslovakia, Poland and what became Yugoslavia were formed on the empire’s territory, and on 11 November Emperor Charles withdrew from governing in Austria."
+       "en": "The empire fell apart in October 1918. Hungary’s parliament voted on 17 October to leave the union, and on 31 October the new Hungarian government terminated the Compromise. Czechoslovakia, Poland and what became Yugoslavia were formed on the empire’s territory, and on 11 November Emperor Charles withdrew from governing in Austria.",
+       "de": "Das Reich zerfiel im Oktober 1918. Am 17. Oktober stimmte das ungarische Parlament für den Austritt aus der Union. Am 31. Oktober kündigte die neue ungarische Regierung den Ausgleich auf. Auf dem Gebiet des Reiches entstanden die Tschechoslowakei, Polen und das spätere Jugoslawien. Am 11. November zog sich Kaiser Karl in Österreich aus den Regierungsgeschäften zurück."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Wien, med hovet och de gemensamma ministerierna. Budapest var huvudstad för den ungerska delen.",
-       "en": "Vienna, with the court and the common ministries. Budapest was the capital of the Hungarian part."
+       "en": "Vienna, with the court and the common ministries. Budapest was the capital of the Hungarian part.",
+       "de": "Wien war Sitz des Hofes und der gemeinsamen Ministerien. Budapest war die Hauptstadt der ungarischen Reichshälfte."
       }
      },
      {
       "label": {
        "sv": "Folk och språk",
-       "en": "Peoples and languages"
+       "en": "Peoples and languages",
+       "de": "Völker und Sprachen"
       },
       "text": {
        "sv": "Ett rike med många folk och språk, bland dem tyska, ungerska, kroatiska, tjeckiska, polska, ruthenska, rumänska, serbiska, slovakiska, slovenska, italienska och jiddisch. Ungerns ledare var mindre villiga än Österrikes att dela makten med minoriteterna, och under världskriget vände sig folken från riket och sökte egna stater.",
-       "en": "An empire of many peoples and languages, among them German, Hungarian, Croatian, Czech, Polish, Ruthenian, Romanian, Serbian, Slovak, Slovene, Italian and Yiddish. Hungary’s leaders were less willing than Austria’s to share power with the minorities, and during the world war the peoples turned away from the empire and sought states of their own."
+       "en": "An empire of many peoples and languages, among them German, Hungarian, Croatian, Czech, Polish, Ruthenian, Romanian, Serbian, Slovak, Slovene, Italian and Yiddish. Hungary’s leaders were less willing than Austria’s to share power with the minorities, and during the world war the peoples turned away from the empire and sought states of their own.",
+       "de": "Im Reich lebten viele Völker. Zu ihren Sprachen gehörten Deutsch, Ungarisch, Kroatisch, Tschechisch, Polnisch, Ruthenisch, Rumänisch, Serbisch, Slowakisch, Slowenisch, Italienisch und Jiddisch. Die ungarische Führung war weniger als die österreichische bereit, die Macht mit den Minderheiten zu teilen. Im Weltkrieg wandten sich die Völker vom Reich ab und strebten nach eigenen Staaten."
       }
      },
      {
       "label": {
        "sv": "Storlek",
-       "en": "Size"
+       "en": "Size",
+       "de": "Größe"
       },
       "text": {
        "sv": "Cirka 622 000 km² år 1905 (239 977 engelska kvadratmil) och 51,4 miljoner invånare 1910.",
-       "en": "About 622,000 km² in 1905 (239,977 English square miles) and 51.4 million inhabitants in 1910."
+       "en": "About 622,000 km² in 1905 (239,977 English square miles) and 51.4 million inhabitants in 1910.",
+       "de": "Etwa 622.000 km² im Jahr 1905 (239.977 englische Quadratmeilen) und 51,4 Millionen Einwohner im Jahr 1910."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Dubbelörnen, habsburgarnas vapen, användes av dubbelmonarkins gemensamma institutioner från 1867. Eftersom den påminde om det tysk-romerska riket och också var den österrikiska rikshalvans tecken drev den ungerska regeringen fram ett nytt gemensamt vapen, som infördes 1915 och förenade de båda rikshalvornas vapen. Dubbelörnen är alltså det gemensamma tecknet 1867–1915.",
-       "en": "The double-headed eagle, the Habsburgs’ coat of arms, was used by the dual monarchy’s common institutions from 1867. Because it was reminiscent of the Holy Roman Empire and was also the emblem of the Austrian half of the empire, the Hungarian government pushed through a new common coat of arms, introduced in 1915, which united the arms of the two halves of the empire. The double-headed eagle is thus the common emblem in 1867–1915."
+       "en": "The double-headed eagle, the Habsburgs’ coat of arms, was used by the dual monarchy’s common institutions from 1867. Because it was reminiscent of the Holy Roman Empire and was also the emblem of the Austrian half of the empire, the Hungarian government pushed through a new common coat of arms, introduced in 1915, which united the arms of the two halves of the empire. The double-headed eagle is thus the common emblem in 1867–1915.",
+       "de": "Die gemeinsamen Institutionen der Doppelmonarchie verwendeten ab 1867 den Doppeladler, das Wappen der Habsburger. Er erinnerte an das Heilige Römische Reich und war zugleich das Zeichen der österreichischen Reichshälfte. Deshalb setzte die ungarische Regierung ein neues gemeinsames Wappen durch. Es wurde 1915 eingeführt und vereinte die Wappen beider Reichshälften. Der Doppeladler war also von 1867 bis 1915 das gemeinsame Zeichen."
       }
      }
     ],
@@ -18324,59 +18349,70 @@
       "year": 1867,
       "label": {
        "sv": "1867",
-       "en": "1867"
+       "en": "1867",
+       "de": "1867"
       },
       "title": {
        "sv": "Kompromissen",
-       "en": "The Compromise"
+       "en": "The Compromise",
+       "de": "Der Ausgleich"
       },
       "text": {
        "sv": "Österrike och Ungern blir två jämställda stater med samma monark. Utrikespolitik och försvar sköts gemensamt.",
-       "en": "Austria and Hungary become two equal states with the same monarch. Foreign policy and defence are managed jointly."
+       "en": "Austria and Hungary become two equal states with the same monarch. Foreign policy and defence are managed jointly.",
+       "de": "Österreich und Ungarn werden zwei gleichberechtigte Staaten mit demselben Monarchen. Außenpolitik und Verteidigung regeln sie gemeinsam."
       },
       "sources": [
        "wp-austria-hungary"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1868.",
-       "en": "The map begins in 1868."
+       "en": "The map begins in 1868.",
+       "de": "Die Karte beginnt 1868."
       }
      },
      {
       "year": 1878,
       "label": {
        "sv": "1878",
-       "en": "1878"
+       "en": "1878",
+       "de": "1878"
       },
       "title": {
        "sv": "Berlinkongressen",
-       "en": "The Congress of Berlin"
+       "en": "The Congress of Berlin",
+       "de": "Der Berliner Kongress"
       },
       "text": {
        "sv": "Vid kongressen får Österrike-Ungern ockupera Bosnien och Hercegovina, men inte annektera det. Ockupationen kräver 150 000 soldater och flera veckors strider.",
-       "en": "At the congress Austria-Hungary is allowed to occupy Bosnia and Herzegovina, but not annex it. The occupation requires 150,000 soldiers and several weeks of fighting."
+       "en": "At the congress Austria-Hungary is allowed to occupy Bosnia and Herzegovina, but not annex it. The occupation requires 150,000 soldiers and several weeks of fighting.",
+       "de": "Auf dem Kongress erhält Österreich-Ungarn die Erlaubnis, Bosnien und Herzegowina zu besetzen, eine Annexion ist jedoch ausgeschlossen. Die Besetzung erfordert 150.000 Soldaten und mehrere Wochen Kampf."
       },
       "sources": [
        "wp-austria-hungary"
       ],
       "mapNote": {
        "sv": "Kartan visar Bosnien från 1880.",
-       "en": "The map shows Bosnia from 1880."
+       "en": "The map shows Bosnia from 1880.",
+       "de": "Die Karte zeigt Bosnien ab 1880."
       }
      },
      {
       "year": 1908,
       "label": {
        "sv": "1908",
-       "en": "1908"
+       "en": "1908",
+       "de": "1908"
       },
       "title": {
        "sv": "Bosnien annekteras",
-       "en": "Bosnia is annexed"
+       "en": "Bosnia is annexed",
+       "de": "Bosnien wird annektiert"
       },
       "text": {
        "sv": "Österrike-Ungern annekterar Bosnien och Hercegovina i oktober. Bosnienkrisen 1908–1909 för Europa till randen av krig och delar kontinenten i två läger.",
-       "en": "Austria-Hungary annexes Bosnia and Herzegovina in October. The Bosnian Crisis of 1908–1909 brings Europe to the brink of war and divides the continent into two camps."
+       "en": "Austria-Hungary annexes Bosnia and Herzegovina in October. The Bosnian Crisis of 1908–1909 brings Europe to the brink of war and divides the continent into two camps.",
+       "de": "Österreich-Ungarn annektiert im Oktober Bosnien und Herzegowina. Die Bosnienkrise 1908–1909 bringt Europa an den Rand eines Krieges und spaltet den Kontinent in zwei Lager."
       },
       "sources": [
        "wp-austria-hungary"
@@ -18386,15 +18422,18 @@
       "year": 1914,
       "label": {
        "sv": "1914",
-       "en": "1914"
+       "en": "1914",
+       "de": "1914"
       },
       "title": {
        "sv": "Skotten i Sarajevo",
-       "en": "The shots in Sarajevo"
+       "en": "The shots in Sarajevo",
+       "de": "Die Schüsse von Sarajevo"
       },
       "text": {
        "sv": "Tronföljaren Franz Ferdinand skjuts i Sarajevo 28 juni. Österrike-Ungern förklarar Serbien krig 28 juli, och första världskriget börjar.",
-       "en": "The heir to the throne Franz Ferdinand is shot in Sarajevo on 28 June. Austria-Hungary declares war on Serbia on 28 July, and the First World War begins."
+       "en": "The heir to the throne Franz Ferdinand is shot in Sarajevo on 28 June. Austria-Hungary declares war on Serbia on 28 July, and the First World War begins.",
+       "de": "Thronfolger Franz Ferdinand wird am 28. Juni in Sarajevo erschossen. Am 28. Juli erklärt Österreich-Ungarn Serbien den Krieg. Der Erste Weltkrieg beginnt."
       },
       "sources": [
        "wp-austria-hungary"
@@ -18405,22 +18444,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar ytan växa från cirka 0,68 till 0,93 miljoner km² 1916–1918, under krigets ockupationer.",
-       "en": "The map shows the area growing from about 0.68 to 0.93 million km² in 1916–1918, during the war’s occupations."
+       "en": "The map shows the area growing from about 0.68 to 0.93 million km² in 1916–1918, during the war’s occupations.",
+       "de": "Die Karte zeigt, wie die Fläche durch die Besetzungen im Krieg 1916–1918 von etwa 0,68 auf 0,93 Millionen km² wächst."
       }
      },
      {
       "year": 1918,
       "label": {
        "sv": "1918",
-       "en": "1918"
+       "en": "1918",
+       "de": "1918"
       },
       "title": {
        "sv": "Riket upplöses",
-       "en": "The empire is dissolved"
+       "en": "The empire is dissolved",
+       "de": "Das Reich löst sich auf"
       },
       "text": {
        "sv": "Ungern lämnar unionen, och de andra folken bildar egna stater. Republiken Tyskösterrike utropas 12 november och Ungerns demokratiska republik 16 november.",
-       "en": "Hungary leaves the union, and the other peoples form states of their own. The Republic of German-Austria is proclaimed on 12 November and the Hungarian Democratic Republic on 16 November."
+       "en": "Hungary leaves the union, and the other peoples form states of their own. The Republic of German-Austria is proclaimed on 12 November and the Hungarian Democratic Republic on 16 November.",
+       "de": "Ungarn verlässt die Union und die anderen Völker gründen eigene Staaten. Am 12. November wird die Republik Deutschösterreich ausgerufen, am 16. November die Ungarische Demokratische Republik."
       },
       "sources": [
        "wp-austria-hungary"
@@ -18448,7 +18491,8 @@
     {
      "name": {
       "sv": "Wien",
-      "en": "Vienna"
+      "en": "Vienna",
+      "de": "Wien"
      },
      "wikidata": "Q1741",
      "at": [
@@ -18467,7 +18511,8 @@
    "id": "japanska-imperiet",
    "name": {
     "sv": "Japanska imperiet",
-    "en": "Empire of Japan"
+    "en": "Empire of Japan",
+    "de": "Japanisches Kaiserreich"
    },
    "color": "#d8603e",
    "from": 1868,
@@ -18478,7 +18523,8 @@
      "id": "japanska-imperiet",
      "name": {
       "sv": "Japanska imperiet",
-      "en": "Empire of Japan"
+      "en": "Empire of Japan",
+      "de": "Japanisches Kaiserreich"
      },
      "sources": [
       "cliopatria"
@@ -18489,73 +18535,87 @@
    "homeland": {
     "name": {
      "sv": "Japan",
-     "en": "Japan"
+     "en": "Japan",
+     "de": "Japan"
     }
    },
    "facts": {
     "summary": {
      "sv": "Japanska imperiet är perioden från Meijirestaurationen 1868 till den nya konstitutionen 1947. Japan moderniserades och industrialiserades snabbt och byggde upp ett kolonialvälde i Östasien: Taiwan, Korea och senare stora erövringar i Kina, Sydostasien och Stilla havet.",
-     "en": "The Japanese Empire is the period from the Meiji Restoration in 1868 to the new constitution in 1947. Japan modernised and industrialised rapidly and built up a colonial empire in East Asia: Taiwan, Korea and later great conquests in China, Southeast Asia and the Pacific."
+     "en": "The Japanese Empire is the period from the Meiji Restoration in 1868 to the new constitution in 1947. Japan modernised and industrialised rapidly and built up a colonial empire in East Asia: Taiwan, Korea and later great conquests in China, Southeast Asia and the Pacific.",
+     "de": "Als Japanisches Kaiserreich bezeichnet man die Zeit von der Meiji-Restauration 1868 bis zur neuen Verfassung 1947. Japan modernisierte und industrialisierte sich rasch und baute in Ostasien ein Kolonialreich auf. Dazu gehörten Taiwan und Korea, später auch große eroberte Gebiete in China, Südostasien und im Pazifik."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Den 3 januari 1868 tog styrkor från Satsuma och Chōshū kejsarpalatset i Kyoto, och kejsaren utropade att han tog tillbaka makten. Shogunatet avskaffades, Edo döptes om till Tokyo, och Meijiperioden varade till 1912.",
-       "en": "On 3 January 1868 forces from Satsuma and Chōshū took the imperial palace in Kyoto, and the emperor proclaimed that he was taking back power. The shogunate was abolished, Edo was renamed Tokyo, and the Meiji period lasted until 1912."
+       "en": "On 3 January 1868 forces from Satsuma and Chōshū took the imperial palace in Kyoto, and the emperor proclaimed that he was taking back power. The shogunate was abolished, Edo was renamed Tokyo, and the Meiji period lasted until 1912.",
+       "de": "Am 3. Januar 1868 nahmen Truppen aus Satsuma und Chōshū den Kaiserpalast in Kyoto ein. Der Kaiser verkündete, dass er die Macht wieder übernehme. Das Shogunat wurde abgeschafft und Edo in Tokio umbenannt. Die Meiji-Zeit dauerte bis 1912."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Kejsaren meddelade Japans kapitulation i radio 15 augusti 1945, och kriget slutade formellt 2 september. Japan ockuperades av de allierade, och den nya konstitutionen 3 maj 1947 avslutade imperiet.",
-       "en": "The emperor announced Japan’s surrender on the radio on 15 August 1945, and the war formally ended on 2 September. Japan was occupied by the Allies, and the new constitution of 3 May 1947 ended the empire."
+       "en": "The emperor announced Japan’s surrender on the radio on 15 August 1945, and the war formally ended on 2 September. Japan was occupied by the Allies, and the new constitution of 3 May 1947 ended the empire.",
+       "de": "Am 15. August 1945 verkündete der Kaiser im Radio die Kapitulation Japans. Der Krieg endete formell am 2. September. Die Alliierten besetzten Japan. Mit der neuen Verfassung vom 3. Mai 1947 endete das Kaiserreich."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Kyoto 1868–1869, sedan Tokyo.",
-       "en": "Kyoto 1868–1869, then Tokyo."
+       "en": "Kyoto 1868–1869, then Tokyo.",
+       "de": "Kyoto 1868–1869, danach Tokio."
       }
      },
      {
       "label": {
        "sv": "Kolonialt styre",
-       "en": "Colonial rule"
+       "en": "Colonial rule",
+       "de": "Kolonialherrschaft"
       },
       "text": {
        "sv": "Korea var japanskt 1910–1945; i Korea kallas tiden ofta \"den japanska tvångsockupationen\". Shinto infördes i Taiwan och Korea. Efter invasionen av Manchuriet 1931 satte Japan upp marionettstaten Manchukuo, med Kinas siste kejsare Puyi som statschef. I Nanjingmassakern 1937 dödades uppskattningsvis 100 000–200 000 människor, och omkring 20 miljoner kineser, mest civila, dödades under andra världskriget.",
-       "en": "Korea was Japanese in 1910–1945; in Korea the time is often called “the Japanese forced occupation”. Shinto was introduced in Taiwan and Korea. After the invasion of Manchuria in 1931 Japan set up the puppet state Manchukuo, with China’s last emperor Puyi as head of state. In the Nanjing Massacre in 1937 an estimated 100,000–200,000 people were killed, and about 20 million Chinese, mostly civilians, were killed during the Second World War."
+       "en": "Korea was Japanese in 1910–1945; in Korea the time is often called “the Japanese forced occupation”. Shinto was introduced in Taiwan and Korea. After the invasion of Manchuria in 1931 Japan set up the puppet state Manchukuo, with China’s last emperor Puyi as head of state. In the Nanjing Massacre in 1937 an estimated 100,000–200,000 people were killed, and about 20 million Chinese, mostly civilians, were killed during the Second World War.",
+       "de": "Korea stand von 1910 bis 1945 unter japanischer Herrschaft. In Korea wird diese Zeit oft als „japanische Zwangsbesetzung“ bezeichnet. In Taiwan und Korea wurde der Shintō eingeführt. Nach dem Einmarsch in die Mandschurei 1931 errichtete Japan den Marionettenstaat Mandschukuo mit Chinas letztem Kaiser Puyi als Staatsoberhaupt. Beim Massaker von Nanjing 1937 wurden schätzungsweise 100.000–200.000 Menschen getötet. Im Zweiten Weltkrieg wurden rund 20 Millionen Chinesen getötet, überwiegend Zivilisten."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 7,4 miljoner km² år 1942. År 1940 hade imperiet 105,2 miljoner invånare, varav 73,1 miljoner i själva Japan (naichi).",
-       "en": "About 7.4 million km² in 1942. In 1940 the empire had 105.2 million inhabitants, of whom 73.1 million were in Japan proper (naichi)."
+       "en": "About 7.4 million km² in 1942. In 1940 the empire had 105.2 million inhabitants, of whom 73.1 million were in Japan proper (naichi).",
+       "de": "Etwa 7,4 Millionen km² im Jahr 1942. 1940 hatte das Reich 105,2 Millionen Einwohner, davon 73,1 Millionen in Japan selbst (Naichi)."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Krysantemumvapnet med sexton blad, kejsarens vapen (kikumon). Under Meijiperioden (1868–1912) fick ingen utom kejsaren använda det. Det används som ett riksvapen, till exempel på japanska pass.",
-       "en": "The chrysanthemum crest with sixteen petals, the emperor’s coat of arms (kikumon). During the Meiji period (1868–1912) no one but the emperor was allowed to use it. It is used as a national emblem, for example on Japanese passports."
+       "en": "The chrysanthemum crest with sixteen petals, the emperor’s coat of arms (kikumon). During the Meiji period (1868–1912) no one but the emperor was allowed to use it. It is used as a national emblem, for example on Japanese passports.",
+       "de": "Die Chrysantheme mit sechzehn Blütenblättern ist das Wappen des Kaisers (Kikumon). In der Meiji-Zeit (1868–1912) durfte nur der Kaiser es verwenden. Es dient als Staatswappen, etwa auf japanischen Reisepässen."
       }
      }
     ],
@@ -18564,15 +18624,18 @@
       "year": 1868,
       "label": {
        "sv": "1868",
-       "en": "1868"
+       "en": "1868",
+       "de": "1868"
       },
       "title": {
        "sv": "Meijirestaurationen",
-       "en": "The Meiji Restoration"
+       "en": "The Meiji Restoration",
+       "de": "Die Meiji-Restauration"
       },
       "text": {
        "sv": "Shogunatet störtas och kejsaren får tillbaka makten. Under parollen \"Rikt land, starka väpnade styrkor\" industrialiseras och rustas Japan, i en takt som ofta räknas som den snabbaste moderniseringen av något land.",
-       "en": "The shogunate is overthrown and the emperor regains power. Under the slogan “Rich country, strong armed forces” Japan industrialises and arms itself, at a pace often counted as the fastest modernisation of any country."
+       "en": "The shogunate is overthrown and the emperor regains power. Under the slogan “Rich country, strong armed forces” Japan industrialises and arms itself, at a pace often counted as the fastest modernisation of any country.",
+       "de": "Das Shogunat wird gestürzt und der Kaiser erhält die Macht zurück. Unter der Losung „Reiches Land, starke Streitkräfte“ treibt Japan die Industrialisierung und die Aufrüstung voran. Das Tempo gilt oft als das schnellste, mit dem sich je ein Land modernisiert hat."
       },
       "sources": [
        "wp-empire-of-japan",
@@ -18583,15 +18646,18 @@
       "year": 1895,
       "label": {
        "sv": "1895",
-       "en": "1895"
+       "en": "1895",
+       "de": "1895"
       },
       "title": {
        "sv": "Taiwan blir japanskt",
-       "en": "Taiwan becomes Japanese"
+       "en": "Taiwan becomes Japanese",
+       "de": "Taiwan kommt unter japanische Herrschaft"
       },
       "text": {
        "sv": "Japan vinner kriget mot Kina 1894–1895 om inflytandet i Korea. Genom freden i Shimonoseki får Japan Taiwan och Liaodonghalvön, men Ryssland, Tyskland och Frankrike tvingar Japan att lämna Liaodong.",
-       "en": "Japan wins the war against China in 1894–1895 over influence in Korea. By the Treaty of Shimonoseki Japan gets Taiwan and the Liaodong Peninsula, but Russia, Germany and France force Japan to give up Liaodong."
+       "en": "Japan wins the war against China in 1894–1895 over influence in Korea. By the Treaty of Shimonoseki Japan gets Taiwan and the Liaodong Peninsula, but Russia, Germany and France force Japan to give up Liaodong.",
+       "de": "Japan gewinnt den Krieg gegen China 1894–1895 um den Einfluss in Korea. Im Frieden von Shimonoseki erhält Japan Taiwan und die Halbinsel Liaodong. Russland, Deutschland und Frankreich zwingen Japan jedoch, Liaodong aufzugeben."
       },
       "sources": [
        "wp-empire-of-japan"
@@ -18601,15 +18667,18 @@
       "year": 1905,
       "label": {
        "sv": "1905",
-       "en": "1905"
+       "en": "1905",
+       "de": "1905"
       },
       "title": {
        "sv": "Segern över Ryssland",
-       "en": "The victory over Russia"
+       "en": "The victory over Russia",
+       "de": "Der Sieg über Russland"
       },
       "text": {
        "sv": "Japan besegrar Ryssland i kriget som började 1904 och får södra Sachalin (Karafuto). Korea blir japanskt protektorat.",
-       "en": "Japan defeats Russia in the war that began in 1904 and gets southern Sakhalin (Karafuto). Korea becomes a Japanese protectorate."
+       "en": "Japan defeats Russia in the war that began in 1904 and gets southern Sakhalin (Karafuto). Korea becomes a Japanese protectorate.",
+       "de": "Japan besiegt Russland in dem 1904 begonnenen Krieg und erhält den Süden Sachalins (Karafuto). Korea wird japanisches Protektorat."
       },
       "sources": [
        "wp-empire-of-japan"
@@ -18619,59 +18688,70 @@
       "year": 1910,
       "label": {
        "sv": "1910",
-       "en": "1910"
+       "en": "1910",
+       "de": "1910"
       },
       "title": {
        "sv": "Korea annekteras",
-       "en": "Korea is annexed"
+       "en": "Korea is annexed",
+       "de": "Korea wird annektiert"
       },
       "text": {
        "sv": "Japan annekterar Korea i augusti och styr landet i 35 år, till kapitulationen 1945.",
-       "en": "Japan annexes Korea in August and rules the country for 35 years, until the surrender in 1945."
+       "en": "Japan annexes Korea in August and rules the country for 35 years, until the surrender in 1945.",
+       "de": "Japan annektiert Korea im August und regiert das Land 35 Jahre lang, bis zur Kapitulation 1945."
       },
       "sources": [
        "wp-empire-of-japan"
       ],
       "mapNote": {
        "sv": "Kartan visar Korea som japanskt från 1911.",
-       "en": "The map shows Korea as Japanese from 1911."
+       "en": "The map shows Korea as Japanese from 1911.",
+       "de": "Die Karte zeigt Korea ab 1911 unter japanischer Herrschaft."
       }
      },
      {
       "year": 1931,
       "label": {
        "sv": "1931",
-       "en": "1931"
+       "en": "1931",
+       "de": "1931"
       },
       "title": {
        "sv": "Manchuriet",
-       "en": "Manchuria"
+       "en": "Manchuria",
+       "de": "Die Mandschurei"
       },
       "text": {
        "sv": "Med en falsk anklagelse om kinesiskt sabotage mot en järnväg vid Mukden invaderar Kwantungarmén Manchuriet, utan regeringens godkännande. Japan sätter upp marionettstaten Manchukuo.",
-       "en": "With a false accusation of Chinese sabotage against a railway at Mukden, the Kwantung Army invades Manchuria, without the government’s approval. Japan sets up the puppet state Manchukuo."
+       "en": "With a false accusation of Chinese sabotage against a railway at Mukden, the Kwantung Army invades Manchuria, without the government’s approval. Japan sets up the puppet state Manchukuo.",
+       "de": "Die Kwantung-Armee beschuldigt die chinesische Seite zu Unrecht, bei Mukden eine Eisenbahnstrecke sabotiert zu haben. Unter diesem Vorwand marschiert sie ohne Zustimmung der Regierung in die Mandschurei ein. Japan errichtet den Marionettenstaat Mandschukuo."
       },
       "sources": [
        "wp-empire-of-japan"
       ],
       "mapNote": {
        "sv": "Kartan visar Manchuriet från 1932.",
-       "en": "The map shows Manchuria from 1932."
+       "en": "The map shows Manchuria from 1932.",
+       "de": "Die Karte zeigt die Mandschurei ab 1932."
       }
      },
      {
       "year": 1937,
       "label": {
        "sv": "1937",
-       "en": "1937"
+       "en": "1937",
+       "de": "1937"
       },
       "title": {
        "sv": "Kriget mot Kina",
-       "en": "The war against China"
+       "en": "The war against China",
+       "de": "Der Krieg gegen China"
       },
       "text": {
        "sv": "Japan invaderar Kina. Nanjing faller 13 december, och i Nanjingmassakern dödas uppskattningsvis 100 000–200 000 människor.",
-       "en": "Japan invades China. Nanjing falls on 13 December, and in the Nanjing Massacre an estimated 100,000–200,000 people are killed."
+       "en": "Japan invades China. Nanjing falls on 13 December, and in the Nanjing Massacre an estimated 100,000–200,000 people are killed.",
+       "de": "Japan marschiert in China ein. Nanjing fällt am 13. Dezember. Beim Massaker von Nanjing werden schätzungsweise 100.000–200.000 Menschen getötet."
       },
       "sources": [
        "wp-empire-of-japan",
@@ -18679,22 +18759,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar de erövrade områdena i Kina från 1938.",
-       "en": "The map shows the conquered areas in China from 1938."
+       "en": "The map shows the conquered areas in China from 1938.",
+       "de": "Die Karte zeigt die eroberten Gebiete in China ab 1938."
       }
      },
      {
       "year": 1941,
       "label": {
        "sv": "1941",
-       "en": "1941"
+       "en": "1941",
+       "de": "1941"
       },
       "title": {
        "sv": "Pearl Harbor",
-       "en": "Pearl Harbor"
+       "en": "Pearl Harbor",
+       "de": "Pearl Harbor"
       },
       "text": {
        "sv": "Japan anfaller den amerikanska flottan i Pearl Harbor 7 december och erövrar stora delar av Sydostasien och Stilla havet. Från 1942, efter Midway och Guadalcanal, tvingas Japan att försvara sig.",
-       "en": "Japan attacks the American fleet at Pearl Harbor on 7 December and conquers large parts of Southeast Asia and the Pacific. From 1942, after Midway and Guadalcanal, Japan is forced onto the defensive."
+       "en": "Japan attacks the American fleet at Pearl Harbor on 7 December and conquers large parts of Southeast Asia and the Pacific. From 1942, after Midway and Guadalcanal, Japan is forced onto the defensive.",
+       "de": "Japan greift am 7. Dezember die amerikanische Flotte in Pearl Harbor an und erobert große Teile Südostasiens und des Pazifiks. Ab 1942, nach Midway und Guadalcanal, gerät Japan in die Defensive."
       },
       "sources": [
        "wp-empire-of-japan"
@@ -18704,22 +18788,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar den största ytan 1943–1944, cirka 7,0 miljoner km²; källan anger 7,4 miljoner km² år 1942.",
-       "en": "The map shows the largest area in 1943–1944, about 7.0 million km²; the source gives 7.4 million km² in 1942."
+       "en": "The map shows the largest area in 1943–1944, about 7.0 million km²; the source gives 7.4 million km² in 1942.",
+       "de": "Die Karte zeigt die größte Ausdehnung 1943–1944 mit etwa 7,0 Millionen km². Die Quelle nennt 7,4 Millionen km² für 1942."
       }
      },
      {
       "year": 1945,
       "label": {
        "sv": "1945",
-       "en": "1945"
+       "en": "1945",
+       "de": "1945"
       },
       "title": {
        "sv": "Kapitulationen",
-       "en": "The surrender"
+       "en": "The surrender",
+       "de": "Die Kapitulation"
       },
       "text": {
        "sv": "Kejsaren meddelar kapitulationen i radio 15 augusti, och den undertecknas 2 september. Japans styre i Korea upphör.",
-       "en": "The emperor announces the surrender on the radio on 15 August, and it is signed on 2 September. Japan’s rule in Korea ends."
+       "en": "The emperor announces the surrender on the radio on 15 August, and it is signed on 2 September. Japan’s rule in Korea ends.",
+       "de": "Der Kaiser verkündet die Kapitulation am 15. August im Radio. Am 2. September wird sie unterzeichnet. Japans Herrschaft über Korea endet."
       },
       "sources": [
        "wp-empire-of-japan",
@@ -18731,13 +18819,15 @@
       ],
       "mapNote": {
        "sv": "Kartan slutar 1945; källan räknar imperiet till 1947.",
-       "en": "The map ends in 1945; the source counts the empire to 1947."
+       "en": "The map ends in 1945; the source counts the empire to 1947.",
+       "de": "Die Karte endet 1945. Laut der Quelle bestand das Kaiserreich bis 1947."
       }
      }
     ],
     "mapNote": {
      "sv": "Källan anger 3 januari 1868–3 maj 1947. Kartan visar imperiet 1868–1945. Cliopatria skiljer inte på Japan och kolonierna; huvudlandet med stjärnan är Japans huvudöar och Ryukyuöarna, avgränsade för hand ur Cliopatrias område.",
-     "en": "The source gives 3 January 1868–3 May 1947. The map shows the empire 1868–1945. Cliopatria does not distinguish between Japan and the colonies; the main country with the star is Japan’s main islands and the Ryukyu Islands, delimited by hand from Cliopatria’s area."
+     "en": "The source gives 3 January 1868–3 May 1947. The map shows the empire 1868–1945. Cliopatria does not distinguish between Japan and the colonies; the main country with the star is Japan’s main islands and the Ryukyu Islands, delimited by hand from Cliopatria’s area.",
+     "de": "Die Quelle nennt den Zeitraum vom 3. Januar 1868 bis zum 3. Mai 1947. Die Karte zeigt das Reich von 1868 bis 1945. Cliopatria unterscheidet nicht zwischen Japan und den Kolonien. Das mit einem Stern gekennzeichnete Mutterland umfasst die japanischen Hauptinseln und die Ryūkyū-Inseln. Es wurde innerhalb des von Cliopatria erfassten Gebiets von Hand abgegrenzt."
     },
     "sources": [
      "wp-empire-of-japan",
@@ -18770,7 +18860,8 @@
     {
      "name": {
       "sv": "Tokyo",
-      "en": "Tokyo"
+      "en": "Tokyo",
+      "de": "Tokio"
      },
      "wikidata": "Q1490",
      "at": [
