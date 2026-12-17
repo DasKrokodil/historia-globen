@@ -14654,11 +14654,28 @@ async function run(browser, vp) {
       const heading = await page.locator('#religion-legend [data-sect="images"] summary').textContent();
       if (Number(heading.match(/\d+/)?.[0]) !== urls.length) throw new Error(`fel antal filsidor vid ${year}: ${heading}`);
     }
+    // #3910: mätaren räknas om först när dimman har stått stilla en stund efter årsbytet (COVERAGE_DELAY_MS, och själva ritningen tar
+    // sekunder på en långsam körare). Raden finns kvar med förra årets värde under tiden, så ett värde som lästes direkt efter hoppet
+    // kunde vara 1900:s, och då skilde sig aldrig texten efter nästa hopp (timeout efter 90 s). Läs därför värdet först när det har
+    // stått stilla i två sekunder.
+    const settledCoverage = async () => {
+      const read = () => page.evaluate(() => document.querySelector('#religion-legend .rl-coverage')?.textContent.trim() ?? '');
+      let last = await read(), since = Date.now();
+      const stop = Date.now() + T.load;
+      while (Date.now() - since < 2000) {
+        if (Date.now() > stop) throw new Error(`mätaren blev aldrig stilla: ${last}`);
+        await page.waitForTimeout(250);
+        const now = await read();
+        if (now !== last) { last = now; since = Date.now(); }
+      }
+      return last;
+    };
     await jump('1500');
-    const earlyCoverage = (await coverage.textContent()).trim();
+    const earlyCoverage = await settledCoverage();
     if (!/\d+ %/.test(earlyCoverage)) throw new Error(`mätaren saknar avrundad procent: ${earlyCoverage}`);
     await jump('1900');
-    await page.waitForFunction(before => document.querySelector('#religion-legend .rl-coverage')?.textContent.trim() !== before, earlyCoverage, { timeout: T.load });
+    await page.waitForFunction(before => document.querySelector('#religion-legend .rl-coverage')?.textContent.trim() !== before, earlyCoverage, { timeout: T.load })
+      .catch(async err => { throw new Error(`mätaren ändras inte mellan 1500 (${earlyCoverage}) och 1900 (${await settledCoverage().catch(() => '?')}): ${String(err.message).split('\n')[0]}`); });
     const note = await page.textContent('#religion-legend .rl-coverage-note');
     if (!/inte ett mått på all mänsklig kunskap/.test(note ?? '')) throw new Error('mätaren förklarar inte sin begränsning');
     await toggle.click();
