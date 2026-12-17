@@ -19874,7 +19874,9 @@ async function run(browser, vp) {
       await lp.screenshot({ path: path.join(OUT, `${vp.name}-3417-turer.png`) });
       // Övriga språk: raden finns översatt (fem språkfiler) och ingen rå nyckel visas
       if (vp.name === 'dator') {
-        for (const [lang, start] of [['en', /^A tour is something you page through yourself/], ['de', /^Eine Tour blättern Sie selbst durch/], ['es', /^Un recorrido lo sigue usted/], ['fr', /^Un parcours, vous le parcourez vous-même/]]) {
+        // #3829: jämför hela språktexten, inte en kopierad äldre formulering.
+        for (const lang of ['en', 'de', 'es', 'fr']) {
+          const expected = JSON.parse(fs.readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url)))['tour.lessonNote'].replace(/\s+/g, ' ').trim();
           const q = await context.newPage();
           try {
             if (THREE_LOCAL) {
@@ -19885,7 +19887,7 @@ async function run(browser, vp) {
             await q.goto(`${BASE}?lang=${lang}&ny=3417${lang}`);
             await q.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
             const txt = await q.evaluate(() => document.querySelector('#tour-menu .tour-lesson-note')?.textContent.replace(/\s+/g, ' ').trim());
-            if (!start.test(txt ?? '')) throw new Error(`${lang}: raden om tur och lektion är "${txt}"`);
+            if (txt !== expected) throw new Error(`${lang}: raden om tur och lektion är "${txt}", väntade "${expected}"`);
           } finally { await q.close(); }
         }
       }
