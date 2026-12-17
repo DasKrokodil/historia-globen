@@ -1,0 +1,342 @@
+{
+ "ruta": [
+  -25,
+  30,
+  60,
+  75
+ ],
+ "faktor": 12,
+ "klasser": [
+  "under 20 %",
+  "20–40 %",
+  "40–60 %",
+  "minst 60 %"
+ ],
+ "fonster": [
+  {
+   "fonster": 1,
+   "arForeNutid": [
+    0,
+    100
+   ],
+   "from": 1850,
+   "to": 1949,
+   "bild": "skog-forr-01.png",
+   "rutorMedData": 303,
+   "varavRandiga": 157,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 2,
+   "arForeNutid": [
+    100,
+    350
+   ],
+   "from": 1600,
+   "to": 1849,
+   "bild": "skog-forr-02.png",
+   "rutorMedData": 321,
+   "varavRandiga": 158,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 3,
+   "arForeNutid": [
+    350,
+    700
+   ],
+   "from": 1250,
+   "to": 1599,
+   "bild": "skog-forr-03.png",
+   "rutorMedData": 356,
+   "varavRandiga": 167,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 4,
+   "arForeNutid": [
+    700,
+    1200
+   ],
+   "from": 750,
+   "to": 1249,
+   "bild": "skog-forr-04.png",
+   "rutorMedData": 357,
+   "varavRandiga": 157,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 5,
+   "arForeNutid": [
+    1200,
+    1700
+   ],
+   "from": 250,
+   "to": 749,
+   "bild": "skog-forr-05.png",
+   "rutorMedData": 370,
+   "varavRandiga": 161,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 6,
+   "arForeNutid": [
+    1700,
+    2200
+   ],
+   "from": -250,
+   "to": 249,
+   "bild": "skog-forr-06.png",
+   "rutorMedData": 368,
+   "varavRandiga": 160,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 7,
+   "arForeNutid": [
+    2200,
+    2700
+   ],
+   "from": -750,
+   "to": -251,
+   "bild": "skog-forr-07.png",
+   "rutorMedData": 362,
+   "varavRandiga": 160,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 8,
+   "arForeNutid": [
+    2700,
+    3200
+   ],
+   "from": -1250,
+   "to": -751,
+   "bild": "skog-forr-08.png",
+   "rutorMedData": 362,
+   "varavRandiga": 156,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 9,
+   "arForeNutid": [
+    3200,
+    3700
+   ],
+   "from": -1750,
+   "to": -1251,
+   "bild": "skog-forr-09.png",
+   "rutorMedData": 361,
+   "varavRandiga": 163,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 10,
+   "arForeNutid": [
+    3700,
+    4200
+   ],
+   "from": -2250,
+   "to": -1751,
+   "bild": "skog-forr-10.png",
+   "rutorMedData": 352,
+   "varavRandiga": 156,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 11,
+   "arForeNutid": [
+    4200,
+    4700
+   ],
+   "from": -2750,
+   "to": -2251,
+   "bild": "skog-forr-11.png",
+   "rutorMedData": 346,
+   "varavRandiga": 156,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 12,
+   "arForeNutid": [
+    4700,
+    5200
+   ],
+   "from": -3250,
+   "to": -2751,
+   "bild": "skog-forr-12.png",
+   "rutorMedData": 344,
+   "varavRandiga": 155,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 13,
+   "arForeNutid": [
+    5200,
+    5700
+   ],
+   "from": -3750,
+   "to": -3251,
+   "bild": "skog-forr-13.png",
+   "rutorMedData": 345,
+   "varavRandiga": 155,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 14,
+   "arForeNutid": [
+    5700,
+    6200
+   ],
+   "from": -4250,
+   "to": -3751,
+   "bild": "skog-forr-14.png",
+   "rutorMedData": 334,
+   "varavRandiga": 145,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 15,
+   "arForeNutid": [
+    6200,
+    6700
+   ],
+   "from": -4750,
+   "to": -4251,
+   "bild": "skog-forr-15.png",
+   "rutorMedData": 322,
+   "varavRandiga": 135,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 16,
+   "arForeNutid": [
+    6700,
+    7200
+   ],
+   "from": -5250,
+   "to": -4751,
+   "bild": "skog-forr-16.png",
+   "rutorMedData": 310,
+   "varavRandiga": 136,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 17,
+   "arForeNutid": [
+    7200,
+    7700
+   ],
+   "from": -5750,
+   "to": -5251,
+   "bild": "skog-forr-17.png",
+   "rutorMedData": 303,
+   "varavRandiga": 131,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 18,
+   "arForeNutid": [
+    7700,
+    8200
+   ],
+   "from": -6250,
+   "to": -5751,
+   "bild": "skog-forr-18.png",
+   "rutorMedData": 297,
+   "varavRandiga": 137,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 19,
+   "arForeNutid": [
+    8200,
+    8700
+   ],
+   "from": -6750,
+   "to": -6251,
+   "bild": "skog-forr-19.png",
+   "rutorMedData": 289,
+   "varavRandiga": 141,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 20,
+   "arForeNutid": [
+    8700,
+    9200
+   ],
+   "from": -7250,
+   "to": -6751,
+   "bild": "skog-forr-20.png",
+   "rutorMedData": 281,
+   "varavRandiga": 131,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 21,
+   "arForeNutid": [
+    9200,
+    9700
+   ],
+   "from": -7750,
+   "to": -7251,
+   "bild": "skog-forr-21.png",
+   "rutorMedData": 269,
+   "varavRandiga": 129,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 22,
+   "arForeNutid": [
+    9700,
+    10200
+   ],
+   "from": -8250,
+   "to": -7751,
+   "bild": "skog-forr-22.png",
+   "rutorMedData": 258,
+   "varavRandiga": 127,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 23,
+   "arForeNutid": [
+    10200,
+    10700
+   ],
+   "from": -8750,
+   "to": -8251,
+   "bild": "skog-forr-23.png",
+   "rutorMedData": 241,
+   "varavRandiga": 112,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 24,
+   "arForeNutid": [
+    10700,
+    11200
+   ],
+   "from": -9250,
+   "to": -8751,
+   "bild": "skog-forr-24.png",
+   "rutorMedData": 221,
+   "varavRandiga": 110,
+   "utanKoordinater": 6
+  },
+  {
+   "fonster": 25,
+   "arForeNutid": [
+    11200,
+    11700
+   ],
+   "from": -9750,
+   "to": -9251,
+   "bild": "skog-forr-25.png",
+   "rutorMedData": 203,
+   "varavRandiga": 108,
+   "utanKoordinater": 6
+  }
+ ]
+}
