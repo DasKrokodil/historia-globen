@@ -123,6 +123,7 @@ Läget enligt Rikard 2026-10-30. Inställningarna görs i Cloudflares kontrollpa
 - En sammanslagning till `production` publicerar historiagloben.se. En sammanslagning till `main` ger en ny förhandsversion av `main`.
 - Arbetsgrenar (`claude/...` m.fl.) får inga egna förhandsversioner längre. Förhandsversioner som redan har skapats ligger kvar i Cloudflare tills de tas bort där.
 - Rekommenderat byggkommando är `bash scripts/build-site.sh` och utdatakatalog `dist` (se [Bygga och kontrollera lokalt](#bygga-och-kontrollera-lokalt)). Vilka värden projektet faktiskt har står inte i repot.
+- **Provdata för flödet (#3868):** bygget för `main` (Cloudflare sätter `CF_PAGES_BRANCH=main`) tar med `data/prov/flodesprov.json`, så att `?flodesprov=1` fungerar på dev; produktionsbygget (`CF_PAGES_BRANCH=production`) tar aldrig med den, och `scripts/validate-site.py` underkänner ett sådant bygge. Inga inställningar i Cloudflare behöver ändras. Lokalt och i CI: `INKLUDERA_FLODESPROV=1 bash scripts/build-site.sh`.
 - Ännu inte dokumenterat: om dev.historiagloben.se är kopplad till förhandsversionen av `main`, och om Cloudflare Access skyddar den (se [Öppna frågor](#öppna-frågor)).
 
 **Det som går att se från GitHub** (Cloudflares egen kontroll "Cloudflare Pages" på varje commit, kontrollerat 2026-10-30):

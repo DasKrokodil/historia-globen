@@ -7,16 +7,23 @@ Animerade flöden längs vägarna i linjelagret, först slavhandelns vägar. Byg
 **Inget flöde visas på globen i dag.** Det finns källbelagda siffror för sex etapper. Underlaget för övriga vägar är ofullständigt. SlaveVoyages-databasen har licensen CC BY-NC och får inte användas som data här (bara som länkad källa för att kontrollera årtal och plats, beslut 2026-10-29). Inga siffror får tas ur minnet. Därför:
 
 - Ouidah–Kingston har flöde för 1650–1869 (väg 5-2, [första granskningen](granskningar/2026-12-15-flodesmotor-kallor-399.md)). Luanda–Salvador företräder hela väg 7-4. Den och fyra [nya regionpar](granskningar/2026-12-16-flodesvagar-3749.md) använder hela årtionden till och med 1849. Provläget läser enbart provvärden även när en etapp saknas i provfilen.
-- Flödet slås bara på med provparametern **`?flodesprov=1`** i adressen. Då läses **provdata** ur `tests/fixtures/flodesprov.json`: syntetiska värden (alla etapper har samma runda tal, 500 000 människor, och en prick står för 1 000), tydligt märkta `"provdata": true`. Filen ligger utanför `data/`, läses inte av appen utan parametern och publiceras inte (`scripts/build-site.sh` kopierar inte `tests/`). På den publicerade sidan svarar adressen därför 404, och appen skriver en varning i konsolen utan att något syns.
+- Flödet slås bara på med provparametern **`?flodesprov=1`** i adressen. Då läses **provdata** ur `data/prov/flodesprov.json`: syntetiska värden (alla etapper har samma runda tal, 500 000 människor, och en prick står för 1 000), tydligt märkta `"provdata": true`. Källan är `tests/fixtures/flodesprov.json`. `scripts/build-site.sh` kopierar den till `dist/data/prov/flodesprov.json` **bara i bygget för dev** (Cloudflares `CF_PAGES_BRANCH` är `main`) eller när `INKLUDERA_FLODESPROV=1` är satt, aldrig i produktionsbygget (`CF_PAGES_BRANCH=production`); `scripts/flodesprov.py` gör kopieringen och `scripts/validate-site.py` underkänner ett bygge där filen finns på fel ställe eller inte är märkt som provdata ([beslutet 2026-12-17](beslut/2026-12-17-provdata-for-flodet-pa-dev-aldrig-i-produktion.md)). Appen läser den bara med parametern. På historiagloben.se svarar sökvägen därför 404, och appen skriver en varning i konsolen utan att något syns.
 - Teckenförklaringen säger i provläget "PROVDATA: siffrorna är påhittade för att prova tekniken" (`legend.flowProv` i `data/ui/`).
 - Valet av etapper i provdatan (triangelns etapp Ouidah–Kingston, båda etapperna Luanda–Brasilien och Zanzibar–Muskat) följer bara i vilken ordning punkterna står i vägens `path`. Riktningen är inte kontrollerad av en historiker.
 
 **Innan flödet visas för besökare** (villkoren i beslutet): källbelagd omfattning per väg och period med spann, en fast siffra per prick som förklaras i teckenförklaringen, flödet bara tillsammans med källan, `historiker` granskar före release, och en mätning på en riktig telefon. Ett sätt att slå på flödet utan provparametern (`LinesLayer.flowOn`) är ett eget beslut när siffrorna finns.
 
-Prova lokalt:
+Prova på dev (till exempel på telefonen, utan lokal server): öppna dev-adressen med parametern.
 
 ```
-python3 -m http.server 8000
+https://dev.historiagloben.se/?flodesprov=1#y=1750&l=routes
+```
+
+Prova lokalt (källträdet har ingen `data/prov/`, så bygg först):
+
+```
+INKLUDERA_FLODESPROV=1 bash scripts/build-site.sh
+python3 -m http.server 8000 --directory dist
 ```
 
 ```

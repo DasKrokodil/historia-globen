@@ -265,7 +265,8 @@ functions/api/feedback.js  Cloudflare Pages Function för besökarnas förslag (
 tests/                tester för serverfunktionen, etikettkontrollen, kategorifärgerna vid färgblindhet och etiketternas kontrast (farger.test.mjs, #1318), Samtidigt-panelens färger (panelens-farger.test.mjs, #1317), startbildens regler (start-view.test.mjs, #1317) och CSS-lagerordningen (#1065) (node --test 'tests/*.test.mjs') och webbläsartestet tests/webblasare.mjs (Playwright, #339), som delas i tre jobb enligt tests/jobb.json (#864) och provtrycker varje knapp med tests/traffytor.mjs (#1932)
 tests/regionfokus.mjs fristående Playwright-kontroll av fokus från platskort till karta, 1280/400 px och reducerad rörelse (#1950); node tests/regionfokus.mjs <port>
 tests/flodesmatning.mjs fristående mätning av flödesmotorn (bilder/s på dator och i mobilprofil, glob och Platt vy, #399); ingen kontroll
-tests/fixtures/flodesprov.json PROVDATA för flödesmotorn (syntetiska värden, läses bara med ?flodesprov=1 och publiceras inte, #399, docs/flodesmotor.md)
+tests/fixtures/flodesprov.json PROVDATA för flödesmotorn (syntetiska värden, läses bara med ?flodesprov=1 som data/prov/flodesprov.json, som bara dev-bygget får, #399, #3868, docs/flodesmotor.md)
+scripts/flodesprov.py     kopierar provdatan till dist/ bara för dev-bygget och kontrollerar att produktion inte får den (#3868)
 .github/workflows/    GitHub Actions: bygger och kontrollerar dist/ vid push till main och PR mot main och production; browser-test.yml öppnar sidan i Chromium; release.yml skapar tagg och GitHub Release; etikettkontroll.yml (logik i .github/scripts/etikettkontroll.cjs) varnar när ett issue har flera ägare (etiketter eller tilldelning) eller både redo och pågår, städar etiketter efter en sammanslagen PR och påminner om ett pågår som legat orört i 7 dagar (#588)
 ```
 

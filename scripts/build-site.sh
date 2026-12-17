@@ -20,6 +20,7 @@
 #   images/events/        bilderna som events.json pekar på (image.file)
 #   images/karta/         upptäcktsvyns bilder som data/upptackt.json pekar på (decorations[].file, #101)
 #   images/rymd/          månkartan som data/rymd.json pekar på (maps.<himlakropp>.file, #1527)
+#   data/prov/flodesprov.json  PROVDATA för flödesmotorn (#3868), bara i bygget för dev (scripts/flodesprov.py), aldrig i produktion
 #   data/moments.json     ögonblicken (#2605), valfri; kopieras för sig längst ned eftersom sidan klarar sig utan den
 #   _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
 #   LICENSE, data/LICENSE licenserna för kod (GPL-3.0) och data (CC BY 4.0) följer med de publicerade filerna
@@ -34,7 +35,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DIST="$ROOT/dist"
+DIST="${DIST_DIR:-$ROOT/dist}"
 cd "$ROOT"
 
 fail() { echo "build-site: $*" >&2; exit 1; }
@@ -197,5 +198,9 @@ fi
 [ -f data/moments.json ] && copy data/moments.json
 
 echo "build-site: $(find "$DIST" -type f | wc -l) filer i dist/ ($(du -sh "$DIST" | cut -f1))"
+
+# Provdata för flödesmotorn (#3868): bara i bygget för dev (CF_PAGES_BRANCH=main) eller med INKLUDERA_FLODESPROV=1, aldrig i produktion.
+# scripts/flodesprov.py kopierar filen; validate-site.py kör samma skripts kontroll.
+python3 -I "$ROOT/scripts/flodesprov.py" kopiera "$DIST"
 
 python3 -I "$ROOT/scripts/validate-site.py" "$DIST"

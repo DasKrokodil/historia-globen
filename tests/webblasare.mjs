@@ -16357,7 +16357,7 @@ async function run(browser, vp) {
   });
 
   // Flödesmotorn (#399, beslut 2026-12-11): flödet är av för besökare (ingen flödesbild, ingen hämtning av provdatan). Med provparametern
-  // ?flodesprov=1 ritas prickar ur provdatan (tests/fixtures/flodesprov.json, som inte publiceras och därför serveras här) på klotet och
+  // ?flodesprov=1 ritas prickar ur provdatan (tests/fixtures/flodesprov.json, som i källträdet inte ligger på appens sökväg data/prov/flodesprov.json och därför serveras här) på klotet och
   // i Platt vy; de rör sig bara medan uppspelningen spelar och står still vid paus och vid minskad rörelse (prefers-reduced-motion)
   await check('flödesprovet (#399): av för besökare, prickar ur provdata på klotet och i Platt vy, stilla vid paus och minskad rörelse', async () => {
     const vanlig = await page.evaluate(() => ({
@@ -16378,7 +16378,7 @@ async function run(browser, vp) {
         await pg.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
         await pg.route(u => isFont(u.href), r => r.abort());
       }
-      await pg.route(u => u.pathname.endsWith('/tests/fixtures/flodesprov.json'), r => r.fulfill({ status: 200, contentType: 'application/json', body: prov }));
+      await pg.route(u => u.pathname.endsWith('/data/prov/flodesprov.json'), r => r.fulfill({ status: 200, contentType: 'application/json', body: prov }));
       await pg.goto(`${BASE}?flodesprov=1#y=1750&l=routes`);
       await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await pg.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.flow?.split(',')[0]) > 0, null, { timeout: T.step });

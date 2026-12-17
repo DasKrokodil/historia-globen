@@ -50,7 +50,7 @@ async function measure(browser, profile, view, mode) {
     await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
     await page.route(u => /fonts\.(googleapis|gstatic)\.com/.test(u.href), r => r.abort());
   }
-  if (!utanFlode(mode)) await page.route(u => u.pathname.endsWith('/tests/fixtures/flodesprov.json'), r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(provMed(Number(mode))) }));
+  if (!utanFlode(mode)) await page.route(u => u.pathname.endsWith('/data/prov/flodesprov.json'), r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(provMed(Number(mode))) }));
   if (profile.cpu > 1) {
     const cdp = await context.newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: profile.cpu });
