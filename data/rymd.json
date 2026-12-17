@@ -46,6 +46,166 @@
       "coordSources": ["nasa-nssdca-apollo-landningsplatser", "usgs-gazetteer-statio-tranquillitatis"],
       "review": "two-sources",
       "checkNote": "Punkten är månlandarens plats enligt NASA NSSDCA (0,67416° N, 23,47314° Ö, planetocentriska koordinater, Mean Earth/Polar Axis, mätt i LRO-bilder enligt Wagner m.fl. 2017). USGS Gazetteer of Planetary Nomenclature (Statio Tranquillitatis, Feature 5684) visar med kontrollnätet LOLA 2011 0,67° N, 23,47° Ö (planetografiska, positiv östlig längd, −180 till 180; på månens referenssfär samma tal som planetocentriska), och mitten av sidans WKT-polygon ligger inom cirka 1–2 meter från NASA:s punkt; Webbsidan visar bara två decimaler; värdena 0,6741° N, 23,4732° Ö kommer ur Gazetteer-filen MOON_nomenclature_center_pts.zip. De äldre kontrollnäten på samma sida (ULCN 2005 och UNKNOWN) ger 0,80° N, 23,50° Ö, cirka 4 km bort, vilket är mindre än en bildpunkt på kartan (cirka 5,3 km vid ekvatorn). Gazetteers polygon bygger troligen också på LRO-bilder, så mätningarna är inte helt oberoende, men källorna kommer från två institutioner. Att landningen skedde i Mare Tranquillitatis står hos NSSDCA (apollo11info.html), och punkten ligger innanför Gazetteers polygon för havet (Feature 3691, LOLA 2011). Namnet Tranquility Base står i citatet ”Houston, Tranquility Base here. The Eagle has landed.” på NSSDCA:s 30-årssida och i Gazetteers ursprungsrad för Statio Tranquillitatis; årtalet 1970 för IAU:s godkännande har bara Gazetteer som källa. Kontrollerat 2026-11-27."
+    },
+    {
+      "id": "apollo-12-landningsplats",
+      "eventId": "apollo-12",
+      "body": "moon",
+      "coord": [-23.4219, -3.0128],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Oceanus Procellarum",
+        "en": "Oceanus Procellarum",
+        "de": "Oceanus Procellarum",
+        "es": "Oceanus Procellarum",
+        "fr": "Oceanus Procellarum"
+      },
+      "summary": {
+        "sv": "Apollo 12:s månlandare Intrepid landade den 19 november 1969 (världstid) i Oceanus Procellarum (Stormarnas ocean). Punkten på kartan är landarens plats, mätt i bilder från rymdsonden Lunar Reconnaissance Orbiter.",
+        "en": "Apollo 12’s lunar module Intrepid landed on 19 November 1969 (UT) in Oceanus Procellarum (the Ocean of Storms). The point on the map is the lander’s position, measured in images from the Lunar Reconnaissance Orbiter spacecraft.",
+        "de": "Die Mondlandefähre Intrepid von Apollo 12 landete am 19. November 1969 (Weltzeit) im Oceanus Procellarum (Ozean der Stürme). Der Punkt auf der Karte ist die Position der Landefähre, gemessen auf Bildern der Raumsonde Lunar Reconnaissance Orbiter.",
+        "es": "El módulo lunar Intrepid del Apolo 12 alunizó el 19 de noviembre de 1969 (hora universal) en el Oceanus Procellarum (Océano de las Tormentas). El punto del mapa es la posición del módulo, medida en imágenes de la sonda Lunar Reconnaissance Orbiter.",
+        "fr": "Le module lunaire Intrepid d’Apollo 12 s’est posé le 19 novembre 1969 (temps universel) dans l’Oceanus Procellarum (océan des Tempêtes). Le point sur la carte est la position du module, mesurée sur des images de la sonde Lunar Reconnaissance Orbiter."
+      },
+      "sources": [
+        "nasa-nssdca-apollo-landningsplatser",
+        "nasa-nssdca-apollo-12",
+        "wp-apollo-12"
+      ],
+      "coordSources": [
+        "nasa-nssdca-apollo-landningsplatser",
+        "wp-apollo-12"
+      ],
+      "review": "source-checked",
+      "checkNote": "Punkten är månlandarens plats enligt NASA NSSDCA:s lista över Apollo-landningsplatser (planetocentriska koordinater, mätt i LRO-bilder enligt Wagner m.fl. 2017); platsnamnet och landningsdatumet står på NSSDCA:s sida för Apollo 12. Wikipedias artikel om Apollo 12 ger samma landningsdatum och koordinater som skiljer sig högst cirka 0,001° från NASA:s, men artikeln hänvisar delvis till NSSDCA, så de är inte oberoende. Någon andra, oberoende koordinatkälla har inte kunnat öppnas: USGS Gazetteer har bara en särskild landningsplatspost (Statio) för Apollo 11, och Gazetteerns sökning gick inte att nå härifrån. Därför är nivån source-checked, inte two-sources. Kontrollerat 2026-12-17."
+    },
+    {
+      "id": "apollo-14-landningsplats",
+      "eventId": "apollo-14",
+      "body": "moon",
+      "coord": [-17.47194, -3.64589],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Fra Mauro",
+        "en": "Fra Mauro",
+        "de": "Fra Mauro",
+        "es": "Fra Mauro",
+        "fr": "Fra Mauro"
+      },
+      "summary": {
+        "sv": "Apollo 14:s månlandare Antares landade den 5 februari 1971 (världstid) i området Fra Mauro. Punkten på kartan är landarens plats, mätt i bilder från rymdsonden Lunar Reconnaissance Orbiter.",
+        "en": "Apollo 14’s lunar module Antares landed on 5 February 1971 (UT) at Fra Mauro. The point on the map is the lander’s position, measured in images from the Lunar Reconnaissance Orbiter spacecraft.",
+        "de": "Die Mondlandefähre Antares von Apollo 14 landete am 5. Februar 1971 (Weltzeit) bei Fra Mauro. Der Punkt auf der Karte ist die Position der Landefähre, gemessen auf Bildern der Raumsonde Lunar Reconnaissance Orbiter.",
+        "es": "El módulo lunar Antares del Apolo 14 alunizó el 5 de febrero de 1971 (hora universal) en Fra Mauro. El punto del mapa es la posición del módulo, medida en imágenes de la sonda Lunar Reconnaissance Orbiter.",
+        "fr": "Le module lunaire Antares d’Apollo 14 s’est posé le 5 février 1971 (temps universel) à Fra Mauro. Le point sur la carte est la position du module, mesurée sur des images de la sonde Lunar Reconnaissance Orbiter."
+      },
+      "sources": [
+        "nasa-nssdca-apollo-landningsplatser",
+        "nasa-nssdca-apollo-14",
+        "wp-apollo-14"
+      ],
+      "coordSources": [
+        "nasa-nssdca-apollo-landningsplatser",
+        "wp-apollo-14"
+      ],
+      "review": "source-checked",
+      "checkNote": "Punkten är månlandarens plats enligt NASA NSSDCA:s lista över Apollo-landningsplatser (planetocentriska koordinater, mätt i LRO-bilder enligt Wagner m.fl. 2017); platsnamnet och landningsdatumet står på NSSDCA:s sida för Apollo 14. Wikipedias artikel om Apollo 14 ger samma landningsdatum och koordinater som skiljer sig högst cirka 0,001° från NASA:s, men artikeln hänvisar delvis till NSSDCA, så de är inte oberoende. Någon andra, oberoende koordinatkälla har inte kunnat öppnas: USGS Gazetteer har bara en särskild landningsplatspost (Statio) för Apollo 11, och Gazetteerns sökning gick inte att nå härifrån. Därför är nivån source-checked, inte two-sources. Kontrollerat 2026-12-17."
+    },
+    {
+      "id": "apollo-15-landningsplats",
+      "eventId": "apollo-15",
+      "body": "moon",
+      "coord": [3.6333, 26.13239],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Hadley Rille",
+        "en": "Hadley Rille",
+        "de": "Hadley Rille",
+        "es": "Hadley Rille",
+        "fr": "Hadley Rille"
+      },
+      "summary": {
+        "sv": "Apollo 15:s månlandare Falcon landade den 30 juli 1971 (världstid) vid Hadley Rille och Apenninerna. Punkten på kartan är landarens plats, mätt i bilder från rymdsonden Lunar Reconnaissance Orbiter.",
+        "en": "Apollo 15’s lunar module Falcon landed on 30 July 1971 (UT) at Hadley Rille and the Apennines. The point on the map is the lander’s position, measured in images from the Lunar Reconnaissance Orbiter spacecraft.",
+        "de": "Die Mondlandefähre Falcon von Apollo 15 landete am 30. Juli 1971 (Weltzeit) bei Hadley Rille und den Apenninen. Der Punkt auf der Karte ist die Position der Landefähre, gemessen auf Bildern der Raumsonde Lunar Reconnaissance Orbiter.",
+        "es": "El módulo lunar Falcon del Apolo 15 alunizó el 30 de julio de 1971 (hora universal) en Hadley Rille y los Apeninos. El punto del mapa es la posición del módulo, medida en imágenes de la sonda Lunar Reconnaissance Orbiter.",
+        "fr": "Le module lunaire Falcon d’Apollo 15 s’est posé le 30 juillet 1971 (temps universel) à Hadley Rille et aux Apennins. Le point sur la carte est la position du module, mesurée sur des images de la sonde Lunar Reconnaissance Orbiter."
+      },
+      "sources": [
+        "nasa-nssdca-apollo-landningsplatser",
+        "nasa-nssdca-apollo-15",
+        "wp-apollo-15"
+      ],
+      "coordSources": [
+        "nasa-nssdca-apollo-landningsplatser",
+        "wp-apollo-15"
+      ],
+      "review": "source-checked",
+      "checkNote": "Punkten är månlandarens plats enligt NASA NSSDCA:s lista över Apollo-landningsplatser (planetocentriska koordinater, mätt i LRO-bilder enligt Wagner m.fl. 2017); platsnamnet och landningsdatumet står på NSSDCA:s sida för Apollo 15. Wikipedias artikel om Apollo 15 ger samma landningsdatum och koordinater som skiljer sig högst cirka 0,001° från NASA:s, men artikeln hänvisar delvis till NSSDCA, så de är inte oberoende. Någon andra, oberoende koordinatkälla har inte kunnat öppnas: USGS Gazetteer har bara en särskild landningsplatspost (Statio) för Apollo 11, och Gazetteerns sökning gick inte att nå härifrån. Därför är nivån source-checked, inte two-sources. Kontrollerat 2026-12-17."
+    },
+    {
+      "id": "apollo-16-landningsplats",
+      "eventId": "apollo-16",
+      "body": "moon",
+      "coord": [15.5011, -8.9734],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Descartes",
+        "en": "Descartes",
+        "de": "Descartes",
+        "es": "Descartes",
+        "fr": "Descartes"
+      },
+      "summary": {
+        "sv": "Apollo 16:s månlandare Orion landade den 21 april 1972 (världstid) (20 april enligt amerikansk östkusttid) vid Descartes. Punkten på kartan är landarens plats, mätt i bilder från rymdsonden Lunar Reconnaissance Orbiter.",
+        "en": "Apollo 16’s lunar module Orion landed on 21 April 1972 (UT) (20 April by US Eastern time) at Descartes. The point on the map is the lander’s position, measured in images from the Lunar Reconnaissance Orbiter spacecraft.",
+        "de": "Die Mondlandefähre Orion von Apollo 16 landete am 21. April 1972 (Weltzeit) (20. April nach US-Ostküstenzeit) bei Descartes. Der Punkt auf der Karte ist die Position der Landefähre, gemessen auf Bildern der Raumsonde Lunar Reconnaissance Orbiter.",
+        "es": "El módulo lunar Orion del Apolo 16 alunizó el 21 de abril de 1972 (hora universal) (20 de abril según la hora de la costa este de EE. UU.) en Descartes. El punto del mapa es la posición del módulo, medida en imágenes de la sonda Lunar Reconnaissance Orbiter.",
+        "fr": "Le module lunaire Orion d’Apollo 16 s’est posé le 21 avril 1972 (temps universel) (20 avril à l’heure de la côte est des États-Unis) à Descartes. Le point sur la carte est la position du module, mesurée sur des images de la sonde Lunar Reconnaissance Orbiter."
+      },
+      "sources": [
+        "nasa-nssdca-apollo-landningsplatser",
+        "nasa-nssdca-apollo-16",
+        "wp-apollo-16"
+      ],
+      "coordSources": [
+        "nasa-nssdca-apollo-landningsplatser",
+        "wp-apollo-16"
+      ],
+      "review": "source-checked",
+      "checkNote": "Punkten är månlandarens plats enligt NASA NSSDCA:s lista över Apollo-landningsplatser (planetocentriska koordinater, mätt i LRO-bilder enligt Wagner m.fl. 2017); platsnamnet och landningsdatumet står på NSSDCA:s sida för Apollo 16. Wikipedias artikel om Apollo 16 ger samma landningsdatum och koordinater som skiljer sig högst cirka 0,001° från NASA:s, men artikeln hänvisar delvis till NSSDCA, så de är inte oberoende. Någon andra, oberoende koordinatkälla har inte kunnat öppnas: USGS Gazetteer har bara en särskild landningsplatspost (Statio) för Apollo 11, och Gazetteerns sökning gick inte att nå härifrån. Därför är nivån source-checked, inte two-sources. Kontrollerat 2026-12-17."
+    },
+    {
+      "id": "apollo-17-landningsplats",
+      "eventId": "apollo-17",
+      "body": "moon",
+      "coord": [30.7723, 20.1911],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Taurus-Littrow",
+        "en": "Taurus-Littrow",
+        "de": "Taurus-Littrow",
+        "es": "Taurus-Littrow",
+        "fr": "Taurus-Littrow"
+      },
+      "summary": {
+        "sv": "Apollo 17:s månlandare Challenger landade den 11 december 1972 (världstid) i Taurus-Littrow. Punkten på kartan är landarens plats, mätt i bilder från rymdsonden Lunar Reconnaissance Orbiter.",
+        "en": "Apollo 17’s lunar module Challenger landed on 11 December 1972 (UT) at Taurus-Littrow. The point on the map is the lander’s position, measured in images from the Lunar Reconnaissance Orbiter spacecraft.",
+        "de": "Die Mondlandefähre Challenger von Apollo 17 landete am 11. Dezember 1972 (Weltzeit) bei Taurus-Littrow. Der Punkt auf der Karte ist die Position der Landefähre, gemessen auf Bildern der Raumsonde Lunar Reconnaissance Orbiter.",
+        "es": "El módulo lunar Challenger del Apolo 17 alunizó el 11 de diciembre de 1972 (hora universal) en Taurus-Littrow. El punto del mapa es la posición del módulo, medida en imágenes de la sonda Lunar Reconnaissance Orbiter.",
+        "fr": "Le module lunaire Challenger d’Apollo 17 s’est posé le 11 décembre 1972 (temps universel) à Taurus-Littrow. Le point sur la carte est la position du module, mesurée sur des images de la sonde Lunar Reconnaissance Orbiter."
+      },
+      "sources": [
+        "nasa-nssdca-apollo-landningsplatser",
+        "nasa-nssdca-apollo-17",
+        "wp-apollo-17"
+      ],
+      "coordSources": [
+        "nasa-nssdca-apollo-landningsplatser",
+        "wp-apollo-17"
+      ],
+      "review": "source-checked",
+      "checkNote": "Punkten är månlandarens plats enligt NASA NSSDCA:s lista över Apollo-landningsplatser (planetocentriska koordinater, mätt i LRO-bilder enligt Wagner m.fl. 2017); platsnamnet och landningsdatumet står på NSSDCA:s sida för Apollo 17. Wikipedias artikel om Apollo 17 ger samma landningsdatum och koordinater som skiljer sig högst cirka 0,001° från NASA:s, men artikeln hänvisar delvis till NSSDCA, så de är inte oberoende. Någon andra, oberoende koordinatkälla har inte kunnat öppnas: USGS Gazetteer har bara en särskild landningsplatspost (Statio) för Apollo 11, och Gazetteerns sökning gick inte att nå härifrån. Därför är nivån source-checked, inte two-sources. Kontrollerat 2026-12-17."
     }
   ]
 }
