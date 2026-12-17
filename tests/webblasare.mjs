@@ -4985,7 +4985,7 @@ async function run(browser, vp) {
   // #3649: raden Dagens citat har ett × som minns valet (localStorage), och döljs medan ett tema följs. Kortet under Mer finns kvar.
   // Eget sammanhang, så att det sparade valet inte läcker till andra kontroller.
   await check('Dagens citat: × minns valet, och raden döljs medan ett tema följs (#3649)', async () => {
-    const tctx = await newTestContext(browser, { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+    const tctx = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
     const lp = await tctx.newPage();
     const errs = [];
     lp.on('pageerror', e => errs.push(e.message));
@@ -5001,6 +5001,7 @@ async function run(browser, vp) {
       await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { timeout: T.step });
       const visible = () => lp.evaluate(() => { const s = document.getElementById('quote-strip'); return !s.hidden && getComputedStyle(s).display !== 'none'; });
       // Ett tema döljer raden och släpper den igen när temat slutar
+      if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle');
       await lp.click('#btn-themes');
       await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
       await lp.click('#theme-list [data-key="theme:teknik"]');
@@ -5009,6 +5010,9 @@ async function run(browser, vp) {
       await lp.evaluate(() => document.getElementById('focus-exit').click());
       await lp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
       if (!await visible()) throw new Error('citatet kom inte tillbaka när temat slutade');
+      // Adressen skrivs om först när vyn har stått still (två avläsningar, js/controllers/address.js POLL_MS). Laddas sidan om innan
+      // dess öppnas den i temat igen, och raden är då dold av fokusläget, inte av valet: vänta tills adressen har lämnat temat (#3869).
+      await lp.waitForFunction(() => !/[#&]f=/.test(location.hash), null, { timeout: T.step });
       // × döljer raden och valet ligger kvar efter omladdning
       const x = lp.locator('#quote-strip .qs-close');
       const box = await x.boundingBox();
@@ -5019,13 +5023,18 @@ async function run(browser, vp) {
       await lp.reload();
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await lp.waitForTimeout(800);
+      if (await lp.evaluate(() => document.getElementById('app').classList.contains('focusing'))) throw new Error('sidan öppnades i fokusläge efter omladdningen: raden är då dold av läget och säger inget om valet');
       if (await visible()) throw new Error('valet minns inte efter omladdning');
       // Kortet under Mer finns kvar och har en knapp som visar raden igen; valet minns också efter omladdning
       if (!await lp.evaluate(() => !!document.getElementById('btn-quote'))) throw new Error('Dagens citat är borta ur Mer');
       await lp.evaluate(() => document.getElementById('btn-quote').click());
       await lp.waitForSelector('#quote:not([hidden]) .quote-restore', { state: 'visible', timeout: T.step });
       await lp.locator('#quote .quote-restore').click();
-      await lp.waitForFunction(() => !document.getElementById('quote-strip').hidden, null, { timeout: T.step });
+      // #3869: renderStrip är asynkron. Vänta på den synliga, färdiga raden, även dess CSS-tillstånd.
+      await lp.waitForFunction(() => {
+        const strip = document.getElementById('quote-strip');
+        return !strip.hidden && getComputedStyle(strip).display !== 'none' && getComputedStyle(strip).visibility !== 'hidden' && strip.querySelector('.qs-text')?.textContent.trim();
+      }, null, { timeout: T.step });
       if (!await visible()) throw new Error('raden visades inte igen efter knappen');
       if (await lp.locator('#quote .quote-restore').count()) throw new Error('knappen ligger kvar efter att raden visats');
       await lp.reload();
@@ -15379,9 +15388,19 @@ async function run(browser, vp) {
     try {
       const title = await sp.textContent('#focus-title');
       if (!/1000|1001/.test(title)) throw new Error(`rubriken säger inte resans spann: ${title}`);
+      // Resan spänner ett år och spelas klart på en sekund eller mindre: Pausa syns bara några bildrutor, och en väntan som pollar
+      // på det hinner missa det i en belastad körning (#3865). En observatör i sidan ser Pausa även om den hinner byta tillbaka.
+      await sp.evaluate(() => {
+        const knapp = document.getElementById('focus-action');
+        window.__sagPausa = knapp.dataset.action === 'pause';
+        new MutationObserver(() => { if (knapp.dataset.action === 'pause') window.__sagPausa = true; }).observe(knapp, { attributes: true, attributeFilter: ['data-action'] });
+      });
       await sp.click('#focus-action');
-      await sp.waitForFunction(() => document.getElementById('focus-action').dataset.action === 'pause', null, { timeout: T.step });
-      await sp.click('#focus-action');
+      await sp.waitForFunction(() => window.__sagPausa === true, null, { timeout: T.step });
+      // Pausa om uppspelningen fortfarande går (i sidan, så att inget hinner mellan avläsningen och trycket), och vänta tills den står still
+      // i båda fallen: på pausen eller på slutet av resan.
+      await sp.evaluate(() => { const knapp = document.getElementById('focus-action'); if (knapp.dataset.action === 'pause') knapp.click(); });
+      await sp.waitForFunction(() => document.getElementById('focus-action').dataset.action !== 'pause', null, { timeout: T.step });
       const row = await stopRow(sp);
       if (row.prev || row.next) throw new Error(`en resa utan stopp visar stegknappar: ${JSON.stringify(row)}`);
       if (await sp.locator('.tdot.route-stop').count()) throw new Error('resan visar stopp på tidslinjen fast den saknar dem');
@@ -21683,6 +21702,11 @@ async function run(browser, vp) {
           };
         });
         const tryck = async (x, y) => { if (mobil) await tp.touchscreen.tap(x, y); else await tp.mouse.click(x, y); };
+        // #3857: knappen kan flyttas/ritas om efter zoom och omstart. Lös upp den vid varje riktigt pektryck.
+        const tryckKlunga = async () => {
+          const knapp = tp.locator(`${karta === 'globen' ? '#labels' : '#flat-labels'} .gcluster[data-events~="${mal[1].id}"]:visible`);
+          if (mobil) await knapp.tap(); else await knapp.click();
+        };
         const klungFokus = () => tp.evaluate(() => { const a = document.activeElement; return !!a && a.classList.contains('gcluster') && a.classList.contains('gcluster-list'); });
         // Öppnar sidan (nr gör adressen ny vid omstart) och går till rätt karta
         const starta = async nr => {
@@ -21705,7 +21729,7 @@ async function run(browser, vp) {
             if (!c.overst || !c.inne) throw new Error(`${label}: klungan med FN-händelserna ligger inte fri på skärmen (${JSON.stringify(c)})`);
             if (!/Zooma in/.test(c.etikett) || c.popup) throw new Error(`${label}: en klunga som går att dela ska säga "Zooma in" och inte öppna en ruta: ${c.etikett} / ${c.popup}`);
             const z0 = await zoomOf();
-            await tryck(c.x, c.y);
+            await tryckKlunga();
             await tp.waitForFunction(([z, g]) => {
               const v = g ? Number(new URLSearchParams(location.hash.slice(1)).get('c')?.split(',')[2]) : Number(document.getElementById('flat-view').dataset.view.split(',')[2]);
               return v > z + 0.05;
@@ -21728,7 +21752,7 @@ async function run(browser, vp) {
 
         // 2. Ett tryck öppnar listan med klungans alla händelser
         const z1 = await zoomOf();
-        await tryck(c.x, c.y);
+        await tryckKlunga();
         await tp.waitForFunction(() => { const l = document.getElementById('cluster-list'); return l && !l.hidden && l.querySelector('.cluster-list-row'); }, null, { timeout: T.step });
         let l = await lista();
         if (await zoomOf() !== z1) throw new Error(`${label}: ett tryck på klungan som inte kan delas ändrade zoomen`);
@@ -21762,19 +21786,19 @@ async function run(browser, vp) {
           if (!(await klungFokus())) throw new Error(`${label}: fokus gick inte tillbaka till klungknappen efter ${tangent} och Escape`);
         }
         // 5. Krysset stänger och lägger fokus på klungan; ett tryck på klungan igen stänger också
-        await tryck(c.x, c.y);
+        await tryckKlunga();
         await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
         const kryss = await tp.evaluate(() => { const r = document.querySelector('#cluster-list [data-close]').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; });
         if (mobil && (kryss.w < 43.5 || kryss.h < 43.5)) throw new Error(`${label}: krysset är mindre än 44 px: ${kryss.w} × ${kryss.h}`);
         await tryck(kryss.x, kryss.y);
         await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step });
         if (!(await klungFokus())) throw new Error(`${label}: fokus gick inte tillbaka till klungknappen efter krysset`);
-        await tryck(c.x, c.y);
+        await tryckKlunga();
         await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
-        await tryck(c.x, c.y); // samma klunga igen: stänger
+        await tryckKlunga(); // samma klunga igen: stänger
         await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step }).catch(() => { throw new Error(`${label}: ett andra tryck på klungan stängde inte listan`); });
         // 6. Ett tryck utanför stänger: en tom punkt på kartan långt från klungorna och listan
-        await tryck(c.x, c.y);
+        await tryckKlunga();
         await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
         const tom = await tp.evaluate(() => {
           const duk = document.getElementById('flat-view').hidden ? document.getElementById('globe-canvas') : document.getElementById('flat-canvas');
@@ -21796,7 +21820,7 @@ async function run(browser, vp) {
         if (!c.lista || !c.overst) throw new Error(`${label}: klungan är inte kvar att trycka på efter omstarten (${JSON.stringify(c)})`);
 
         // 7. Ett tryck på en rad öppnar händelsen som ett tryck på en enskild händelse, och listan stängs
-        await tryck(c.x, c.y);
+        await tryckKlunga();
         await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
         const rad = tp.locator('#cluster-list .cluster-list-row', { hasText: titlar[1] });
         const rb = await rad.boundingBox();
