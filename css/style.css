@@ -2973,12 +2973,13 @@ details.used-by summary:hover { color: var(--parchment); }
 .app.app.focusing.focus-var :is(.funfact, .ff-tab, .detail-card) { bottom: calc(var(--focus-top) + 8px); }
 .app.app.focusing.focus-var :is(.funfact, .ff-tab) { max-height: calc(100dvh - var(--focus-top) - 8px - 150px); }
 /* Faktarutan (och krigets kort, #1858) får samma tak i dator: under knappraden överst (som slutar cirka 112 px ned) oavsett
-   om raden "Tiden flyttades" eller pausraden syns. 150 px = knappraden, 8 px luft och kortets padding och kant. */
+   om raden "Tiden flyttades" eller pausraden syns. 150 px = knappraden, 8 px luft och kortets padding och kant. Får knappraden en tredje rad
+   (till exempel med kaffelänken efter Mer, 1280 × 800) mäter main.js dess nederkant (--actions-b) och kortet börjar under den (#3854). */
 @media (min-width: 761px) {
-  .app.app.focusing.focus-var .detail-card { max-height: min(38vh, calc(100dvh - var(--focus-top) - 8px - 150px)); }
+  .app.app.focusing.focus-var .detail-card { max-height: min(38vh, calc(100dvh - var(--focus-top) - 8px - max(150px, var(--actions-b, 112px) + 38px))); }
 }
 @media (min-width: 761px) and (max-height: 880px) {
-  .app.app.focusing.focus-var .detail-card { max-height: min(56vh, calc(100dvh - var(--focus-top) - 8px - 150px)); }
+  .app.app.focusing.focus-var .detail-card { max-height: min(56vh, calc(100dvh - var(--focus-top) - 8px - max(150px, var(--actions-b, 112px) + 38px))); }
 }
 @media (max-width: 760px) {
   .app.app.focusing.focus-var :is(.funfact, .ff-tab) { max-height: calc(100dvh - var(--focus-top) - 8px - 176px); }
@@ -3327,6 +3328,12 @@ details.used-by summary:hover { color: var(--parchment); }
 }
 @media (max-width: 760px) {
   .support-chip { display: none !important; }
+}
+/* Bred och låg (liggande telefon, 800 × 360; #3855, #3856): med kaffelänken efter Mer fick Mer inte plats bredvid Lager och hamnade på en tredje rad, 46 px lägre.
+   Då följde årtalet med ned och täckte stegknapparna och Före 1325. Länken ligger i Mer i stället (samma länk, 44 px hög), så raden är två rader som före #3827. */
+@media (min-width: 761px) and (max-height: 480px) {
+  .support-chip { display: none !important; }
+  #btn-support { display: inline-flex; }
 }
 
 .place-row { display: none; }

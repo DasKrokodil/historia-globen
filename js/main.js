@@ -1157,13 +1157,17 @@ async function start() {
 /** Korten ovanför fokusraden (#183): fokusraden växer när raden "Tiden flyttades" syns och flyttas upp när pausraden
  *  syns, så CSS får höjden som --focus-top (avstånd från sidans underkant till fokusradens ovankant). */
 function trackFocusBar() {
-  const app = $('app'), bar = $('focus-bar');
+  const app = $('app'), bar = $('focus-bar'), actions = document.querySelector('.top-actions');
   const update = () => {
     const on = !bar.hidden && bar.offsetHeight > 0;
     app.classList.toggle('focus-var', on);
-    if (on) app.style.setProperty('--focus-top', `${Math.round(window.innerHeight - bar.getBoundingClientRect().top)}px`);
+    if (!on) return;
+    app.style.setProperty('--focus-top', `${Math.round(window.innerHeight - bar.getBoundingClientRect().top)}px`);
+    // Knappradens nederkant (--actions-b): Faktarutan och krigets kort tar höjd efter hur många rader knapparna fick, inte efter ett fast tal (#3854)
+    app.style.setProperty('--actions-b', `${Math.round(actions.getBoundingClientRect().bottom)}px`);
   };
   new ResizeObserver(update).observe(bar);
+  new ResizeObserver(update).observe(actions);
   new MutationObserver(update).observe(app, { attributes: true, attributeFilter: ['class'], subtree: true });
   window.addEventListener('resize', update);
   update();
