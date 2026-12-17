@@ -163,6 +163,7 @@
     {
       "license": "CC BY",
       "sourceIds": [
+        "dirks-2017-dinaledi",
         "frontiers-andreev-2021-elgygytgyn",
         "frontiers-takarada-2020-aso4",
         "geoadria-donau-kroatien-serbien",
@@ -8242,6 +8243,13 @@
         "kiruna-kommun-historia",
         "lansstyrelsen-gamla-marknadsplatsen-jokkmokk",
         "lansstyrelsen-laponia"
+      ]
+    },
+    {
+      "license": "Länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-11-12)",
+      "sourceIds": [
+        "berger-hawks-2023-florisbad",
+        "sutikna-2016-liang-bua"
       ]
     },
     {

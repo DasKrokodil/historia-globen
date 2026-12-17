@@ -9477,6 +9477,9 @@
     {"id": "wd-q3551727", "title": "University of the Comoros (Q3551727) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3551727", "license": "CC0", "checked": "2026-12-14"},
     {"id": "manning-liu-2020-jwsr", "title": "Manning och Liu (2020): Research Note on Captive Atlantic Flows: Estimating Missing Data by Slave-Voyage Routes, Journal of World-Systems Research 26(1), 103–125 (tabell 3–5; väg 5-2 Beninbukten–Karibien)", "url": "https://jwsr.pitt.edu/ojs/jwsr/article/view/971", "license": "CC BY 4.0", "checked": "2026-12-15"},
     {"id": "manning-liu-slavvag-dataverse", "title": "Manning och Liu: Slave Routes Datasets, 1650s–1860s, Harvard Dataverse, version 4 (februari 2026), bladet Data8: förslavade per väg och årtionde (doi:10.7910/DVN/6HLXO3)", "url": "https://doi.org/10.7910/DVN/6HLXO3", "license": "CC0 1.0", "checked": "2026-12-15"},
-    {"id": "wp-bight-of-benin", "title": "Bight of Benin – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bight_of_Benin", "license": "CC BY-SA 4.0", "checked": "2026-12-15"}
+    {"id": "wp-bight-of-benin", "title": "Bight of Benin – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bight_of_Benin", "license": "CC BY-SA 4.0", "checked": "2026-12-15"},
+    {"id": "dirks-2017-dinaledi", "title": "Dirks m.fl. 2017: The age of Homo naledi and associated sediments in the Rising Star Cave, South Africa (eLife 6:e24231)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5423772/", "license": "CC BY", "checked": "2026-12-17"},
+    {"id": "berger-hawks-2023-florisbad", "title": "Berger och Hawks 2023: Revisiting the age of the Florisbad hominin material (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/36988108/", "license": "Länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-11-12)", "checked": "2026-12-17"},
+    {"id": "sutikna-2016-liang-bua", "title": "Sutikna m.fl. 2016: Revised stratigraphy and chronology for Homo floresiensis at Liang Bua in Indonesia (PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/27027286/", "license": "Länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-11-12)", "checked": "2026-12-17"}
   ]
 }
