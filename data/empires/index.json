@@ -9622,7 +9622,8 @@
    "id": "aztekriket",
    "name": {
     "sv": "Aztekriket",
-    "en": "Aztec Empire"
+    "en": "Aztec Empire",
+    "de": "Aztekenreich"
    },
    "color": "#8f4a2a",
    "from": 1326,
@@ -9633,7 +9634,8 @@
      "id": "tenochtitlan",
      "name": {
       "sv": "Tenochtitlan",
-      "en": "Tenochtitlan"
+      "en": "Tenochtitlan",
+      "de": "Tenochtitlan"
      },
      "sources": [
       "cliopatria"
@@ -9644,7 +9646,8 @@
      "id": "aztekiska-trippelalliansen",
      "name": {
       "sv": "Aztekiska trippelalliansen",
-      "en": "Aztec Triple Alliance"
+      "en": "Aztec Triple Alliance",
+      "de": "Aztekischer Dreibund"
      },
      "sources": [
       "cliopatria"
@@ -9655,87 +9658,104 @@
    "facts": {
     "summary": {
      "sv": "Aztekriket var ett förbund, en trippelallians, mellan tre nahuatalande stadsstater i Mexikodalen: Tenochtitlan, Texcoco och Tlacopan. Det styrde stora delar av centrala Mexiko tills spanjorerna och deras inhemska allierade besegrade det 1521.",
-     "en": "The Aztec Empire was a confederation, a triple alliance, of three Nahuatl-speaking city-states in the Valley of Mexico: Tenochtitlan, Texcoco and Tlacopan. It ruled large parts of central Mexico until the Spaniards and their Indigenous allies defeated it in 1521."
+     "en": "The Aztec Empire was a confederation, a triple alliance, of three Nahuatl-speaking city-states in the Valley of Mexico: Tenochtitlan, Texcoco and Tlacopan. It ruled large parts of central Mexico until the Spaniards and their Indigenous allies defeated it in 1521.",
+     "de": "Das Aztekenreich war ein Dreibund aus drei Stadtstaaten im Tal von Mexiko, in denen Nahuatl gesprochen wurde. Dazu gehörten Tenochtitlan, Texcoco und Tlacopan. Der Bund beherrschte große Teile Zentralmexikos, bis die Spanier und ihre indigenen Verbündeten ihn 1521 besiegten."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Mexica grundade staden Tenochtitlan på en ö i Texcocosjön 1325. Förbundet bildades 1428, efter ett inbördeskrig mot staden Azcapotzalco och tepanekerna. World History Encyclopedia räknar Aztekriket från cirka 1345, Wikipedia från 1428.",
-       "en": "The Mexica founded the city of Tenochtitlan on an island in Lake Texcoco in 1325. The alliance was formed in 1428, after a civil war against the city of Azcapotzalco and the Tepanecs. World History Encyclopedia counts the Aztec Empire from about 1345, Wikipedia from 1428."
+       "en": "The Mexica founded the city of Tenochtitlan on an island in Lake Texcoco in 1325. The alliance was formed in 1428, after a civil war against the city of Azcapotzalco and the Tepanecs. World History Encyclopedia counts the Aztec Empire from about 1345, Wikipedia from 1428.",
+       "de": "Die Mexica gründeten 1325 die Stadt Tenochtitlan auf einer Insel im Texcoco-See. Der Bund entstand 1428 nach einem Bürgerkrieg gegen die Stadt Azcapotzalco und die Tepaneken. Die World History Encyclopedia datiert den Beginn des Aztekenreichs auf etwa 1345, Wikipedia auf 1428."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Hernán Cortés kom 1519 och slöt förbund med bland andra Tlaxcala och totonakerna, som ville bli fria från aztekerna. En smittkoppsepidemi dödade mer än halva befolkningen i området. Tenochtitlan föll 1521 för spanjorerna och en armé av tlaxcalteker, texcocaner, totonaker och andra.",
-       "en": "Hernán Cortés came in 1519 and made alliances with, among others, Tlaxcala and the Totonacs, who wanted to be free of the Aztecs. A smallpox epidemic killed more than half the population in the area. Tenochtitlan fell in 1521 to the Spaniards and an army of Tlaxcalans, Texcocans, Totonacs and others."
+       "en": "Hernán Cortés came in 1519 and made alliances with, among others, Tlaxcala and the Totonacs, who wanted to be free of the Aztecs. A smallpox epidemic killed more than half the population in the area. Tenochtitlan fell in 1521 to the Spaniards and an army of Tlaxcalans, Texcocans, Totonacs and others.",
+       "de": "Hernán Cortés kam 1519 und verbündete sich unter anderem mit Tlaxcala und den Totonaken, die sich von den Azteken befreien wollten. Eine Pockenepidemie kostete mehr als die Hälfte der Bevölkerung des Gebiets das Leben. 1521 eroberten die Spanier und ein Heer aus Tlaxcalteken, Bewohnern von Texcoco, Totonaken und anderen die Stadt Tenochtitlan."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Tenochtitlan, som med tiden blev förbundets verkliga centrum.",
-       "en": "Tenochtitlan, which with time became the alliance’s real centre."
+       "en": "Tenochtitlan, which with time became the alliance’s real centre.",
+       "de": "Tenochtitlan, das mit der Zeit zum eigentlichen Zentrum des Bundes wurde."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Itzcoatl (1427–1440) grundade förbundet. Ahuitzotl (1486–1502) erövrade Oaxacadalen och Soconuscokusten. Moctezuma II (1502–1520) regerade när spanjorerna kom, och Cuauhtémoc var den siste härskaren.",
-       "en": "Itzcoatl (1427–1440) founded the alliance. Ahuitzotl (1486–1502) conquered the Oaxaca Valley and the Soconusco coast. Moctezuma II (1502–1520) ruled when the Spaniards came, and Cuauhtémoc was the last ruler."
+       "en": "Itzcoatl (1427–1440) founded the alliance. Ahuitzotl (1486–1502) conquered the Oaxaca Valley and the Soconusco coast. Moctezuma II (1502–1520) ruled when the Spaniards came, and Cuauhtémoc was the last ruler.",
+       "de": "Itzcoatl (1427–1440) gründete den Bund. Ahuitzotl (1486–1502) eroberte das Tal von Oaxaca und die Küste von Soconusco. Als die Spanier kamen, regierte Moctezuma II. (1502–1520). Cuauhtémoc war der letzte Herrscher."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 220 000 km² år 1520, det mesta av centrala Mexiko och några mer avlägsna provinser i Mesoamerika.",
-       "en": "About 220,000 km² in 1520, most of central Mexico and some more distant provinces in Mesoamerica."
+       "en": "About 220,000 km² in 1520, most of central Mexico and some more distant provinces in Mesoamerica.",
+       "de": "Etwa 220.000 km² im Jahr 1520. Dazu gehörten der größte Teil Zentralmexikos und einige weiter entfernte Provinzen in Mesoamerika."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Klassisk nahuatl var gemensamt språk. Erövrade folk fick behålla sina egna gudar så länge de också dyrkade rikets krigsgud.",
-       "en": "Classical Nahuatl was the common language. Conquered peoples were allowed to keep their own gods as long as they also worshipped the empire’s god of war."
+       "en": "Classical Nahuatl was the common language. Conquered peoples were allowed to keep their own gods as long as they also worshipped the empire’s god of war.",
+       "de": "Die gemeinsame Sprache war das klassische Nahuatl. Unterworfene Völker durften ihre eigenen Götter behalten, solange sie auch den Kriegsgott des Reiches verehrten."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Aztekerna styrde indirekt: erövrade städer behöll sina härskare om de betalade tribut två gånger om året och ställde upp med soldater.",
-       "en": "The Aztecs ruled indirectly: conquered cities kept their rulers if they paid tribute twice a year and provided soldiers."
+       "en": "The Aztecs ruled indirectly: conquered cities kept their rulers if they paid tribute twice a year and provided soldiers.",
+       "de": "Die Azteken herrschten indirekt. Eroberte Städte behielten ihre Herrscher, wenn sie zweimal im Jahr Tribut zahlten und Soldaten stellten."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Örnen på kaktusen är Tenochtitlans tecken, och så står huvudstaden i Codex Mendoza. Enligt berättelsen om stadens grundande slog sig mexica ned på en ö i Texcocosjön där en örn hade sitt bo på en kaktus, och de tolkade det som ett tecken från sina gudar. I källorna äter örnen ibland en orm, ibland något annat, och i Codex Mendoza står den ensam.",
-       "en": "The eagle on the cactus is Tenochtitlan’s emblem, and that is how the capital appears in the Codex Mendoza. According to the story of the city’s founding the Mexica settled on an island in Lake Texcoco where an eagle had its nest on a cactus, and they interpreted it as a sign from their gods. In the sources the eagle sometimes eats a snake, sometimes something else, and in the Codex Mendoza it stands alone."
+       "en": "The eagle on the cactus is Tenochtitlan’s emblem, and that is how the capital appears in the Codex Mendoza. According to the story of the city’s founding the Mexica settled on an island in Lake Texcoco where an eagle had its nest on a cactus, and they interpreted it as a sign from their gods. In the sources the eagle sometimes eats a snake, sometimes something else, and in the Codex Mendoza it stands alone.",
+       "de": "Der Adler auf dem Kaktus ist das Zeichen Tenochtitlans. So ist die Hauptstadt auch im Codex Mendoza dargestellt. Der Gründungsgeschichte zufolge ließen sich die Mexica auf einer Insel im Texcoco-See nieder, wo ein Adler sein Nest auf einem Kaktus hatte. Sie deuteten das als Zeichen ihrer Götter. In den Quellen frisst der Adler mal eine Schlange, mal etwas anderes. Im Codex Mendoza steht er allein."
       }
      }
     ],
@@ -9744,15 +9764,18 @@
       "year": 1325,
       "label": {
        "sv": "1325",
-       "en": "1325"
+       "en": "1325",
+       "de": "1325"
       },
       "title": {
        "sv": "Tenochtitlan grundas",
-       "en": "Tenochtitlan is founded"
+       "en": "Tenochtitlan is founded",
+       "de": "Tenochtitlan wird gegründet"
       },
       "text": {
        "sv": "Mexica grundar sin stad på en ö i Texcocosjön.",
-       "en": "The Mexica found their city on an island in Lake Texcoco."
+       "en": "The Mexica found their city on an island in Lake Texcoco.",
+       "de": "Die Mexica gründen ihre Stadt auf einer Insel im Texcoco-See."
       },
       "sources": [
        "wp-aztec-empire"
@@ -9762,22 +9785,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar staden Tenochtitlan från 1326.",
-       "en": "The map shows the city of Tenochtitlan from 1326."
+       "en": "The map shows the city of Tenochtitlan from 1326.",
+       "de": "Die Karte zeigt die Stadt Tenochtitlan ab 1326."
       }
      },
      {
       "year": 1428,
       "label": {
        "sv": "1428",
-       "en": "1428"
+       "en": "1428",
+       "de": "1428"
       },
       "title": {
        "sv": "Trippelalliansen bildas",
-       "en": "The Triple Alliance is formed"
+       "en": "The Triple Alliance is formed",
+       "de": "Der Dreibund entsteht"
       },
       "text": {
        "sv": "Tenochtitlan, Texcoco och Tlacopan vinner kriget mot tepanekerna och bildar förbundet. Det börjar genast erövra områden utanför Mexikodalen.",
-       "en": "Tenochtitlan, Texcoco and Tlacopan win the war against the Tepanecs and form the alliance. It immediately begins to conquer areas outside the Valley of Mexico."
+       "en": "Tenochtitlan, Texcoco and Tlacopan win the war against the Tepanecs and form the alliance. It immediately begins to conquer areas outside the Valley of Mexico.",
+       "de": "Tenochtitlan, Texcoco und Tlacopan gewinnen den Krieg gegen die Tepaneken und schließen sich zum Dreibund zusammen. Der Bund beginnt sofort, Gebiete außerhalb des Tals von Mexiko zu erobern."
       },
       "sources": [
        "wp-aztec-empire",
@@ -9785,44 +9812,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar förbundet från 1429.",
-       "en": "The map shows the alliance from 1429."
+       "en": "The map shows the alliance from 1429.",
+       "de": "Die Karte zeigt den Bund ab 1429."
       }
      },
      {
       "year": 1486,
       "label": {
        "sv": "1486–1502",
-       "en": "1486–1502"
+       "en": "1486–1502",
+       "de": "1486–1502"
       },
       "title": {
        "sv": "Ahuitzotls erövringar",
-       "en": "Ahuitzotl’s conquests"
+       "en": "Ahuitzotl’s conquests",
+       "de": "Ahuitzotls Eroberungen"
       },
       "text": {
        "sv": "Ahuitzotl slår ner uppror och erövrar sedan Oaxacadalen och Soconuscokusten nära dagens Guatemala.",
-       "en": "Ahuitzotl puts down revolts and then conquers the Oaxaca Valley and the Soconusco coast near present-day Guatemala."
+       "en": "Ahuitzotl puts down revolts and then conquers the Oaxaca Valley and the Soconusco coast near present-day Guatemala.",
+       "de": "Ahuitzotl schlägt Aufstände nieder und erobert dann das Tal von Oaxaca und die Küste von Soconusco nahe dem heutigen Guatemala."
       },
       "sources": [
        "wp-aztec-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar riket som störst från 1502.",
-       "en": "The map shows the empire at its largest from 1502."
+       "en": "The map shows the empire at its largest from 1502.",
+       "de": "Die Karte zeigt das Reich ab 1502 in seiner größten Ausdehnung."
       }
      },
      {
       "year": 1519,
       "label": {
        "sv": "1519",
-       "en": "1519"
+       "en": "1519",
+       "de": "1519"
       },
       "title": {
        "sv": "Spanjorerna kommer",
-       "en": "The Spaniards arrive"
+       "en": "The Spaniards arrive",
+       "de": "Die Spanier kommen"
       },
       "text": {
        "sv": "Cortés landstiger på kusten och får hjälp av totonaker och tlaxcalteker, som var fiender till aztekerna.",
-       "en": "Cortés lands on the coast and receives help from Totonacs and Tlaxcalans, who were enemies of the Aztecs."
+       "en": "Cortés lands on the coast and receives help from Totonacs and Tlaxcalans, who were enemies of the Aztecs.",
+       "de": "Cortés geht an der Küste an Land. Totonaken und Tlaxcalteken, die mit den Azteken verfeindet waren, helfen ihm."
       },
       "sources": [
        "wp-aztec-empire"
@@ -9835,15 +9870,18 @@
       "year": 1521,
       "label": {
        "sv": "1521",
-       "en": "1521"
+       "en": "1521",
+       "de": "1521"
       },
       "title": {
        "sv": "Tenochtitlan faller",
-       "en": "Tenochtitlan falls"
+       "en": "Tenochtitlan falls",
+       "de": "Tenochtitlan fällt"
       },
       "text": {
        "sv": "Efter en smittkoppsepidemi och en lång belägring faller huvudstaden, och Cuauhtémoc tas till fånga.",
-       "en": "After a smallpox epidemic and a long siege the capital falls, and Cuauhtémoc is taken prisoner."
+       "en": "After a smallpox epidemic and a long siege the capital falls, and Cuauhtémoc is taken prisoner.",
+       "de": "Nach einer Pockenepidemie und einer langen Belagerung fällt die Hauptstadt. Cuauhtémoc gerät in Gefangenschaft."
       },
       "sources": [
        "wp-aztec-empire",
@@ -9854,7 +9892,8 @@
       ],
       "mapNote": {
        "sv": "Kartan visar förbundet till och med 1520.",
-       "en": "The map shows the alliance up to and including 1520."
+       "en": "The map shows the alliance up to and including 1520.",
+       "de": "Die Karte zeigt den Bund bis einschließlich 1520."
       }
      }
     ],
@@ -9881,7 +9920,8 @@
     {
      "name": {
       "sv": "Tenochtitlan",
-      "en": "Tenochtitlan"
+      "en": "Tenochtitlan",
+      "de": "Tenochtitlan"
      },
      "wikidata": "Q13695",
      "at": [
@@ -10073,7 +10113,8 @@
    "id": "inkariket",
    "name": {
     "sv": "Inkariket",
-    "en": "Inca Empire"
+    "en": "Inca Empire",
+    "de": "Inkareich"
    },
    "color": "#8a5a9e",
    "from": 1294,
@@ -10098,7 +10139,8 @@
      "id": "inkariket",
      "name": {
       "sv": "Inkariket",
-      "en": "Inca Empire"
+      "en": "Inca Empire",
+      "de": "Inkareich"
      },
      "sources": [
       "cliopatria"
@@ -10109,87 +10151,104 @@
    "facts": {
     "summary": {
      "sv": "Inkariket, Tawantinsuyu, var det största riket i Amerika före Columbus. Från Cusco i Anderna styrde inkafolket ett område från dagens Ecuador till Chile, tills spanjorerna erövrade det på 1530-talet.",
-     "en": "The Inca Empire, Tawantinsuyu, was the largest empire in the Americas before Columbus. From Cusco in the Andes the Incas ruled an area from present-day Ecuador to Chile, until the Spaniards conquered it in the 1530s."
+     "en": "The Inca Empire, Tawantinsuyu, was the largest empire in the Americas before Columbus. From Cusco in the Andes the Incas ruled an area from present-day Ecuador to Chile, until the Spaniards conquered it in the 1530s.",
+     "de": "Das Inkareich, Tawantinsuyu, war vor Kolumbus das größte Reich Amerikas. Von Cusco in den Anden aus beherrschten die Inka ein Gebiet vom heutigen Ecuador bis nach Chile, bis die Spanier es in den 1530er Jahren eroberten."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Inkafolket bodde i Cuscodalen i Perus högland. Omkring 1438 besegrade Pachacuti folket chanca, och sedan började riket växa åt alla håll.",
-       "en": "The Incas lived in the Cusco Valley in the Peruvian highlands. Around 1438 Pachacuti defeated the Chanca people, and then the empire began to grow in all directions."
+       "en": "The Incas lived in the Cusco Valley in the Peruvian highlands. Around 1438 Pachacuti defeated the Chanca people, and then the empire began to grow in all directions.",
+       "de": "Die Inka lebten im Tal von Cusco im peruanischen Hochland. Um 1438 besiegte Pachacuti das Volk der Chanca. Danach begann das Reich, sich in alle Richtungen auszudehnen."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Efter ett inbördeskrig mellan bröderna Huáscar och Atahualpa (1529–1532) började spanjorerna under Francisco Pizarro erövra riket 1532. Sjukdomar som smittkoppor kan ha spridits i riket redan innan spanjorerna kom. Manco Inca fortsatte motståndet från Vilcabamba, som föll 1572.",
-       "en": "After a civil war between the brothers Huáscar and Atahualpa (1529–1532) the Spaniards under Francisco Pizarro began to conquer the empire in 1532. Diseases such as smallpox may have spread in the empire even before the Spaniards came. Manco Inca continued the resistance from Vilcabamba, which fell in 1572."
+       "en": "After a civil war between the brothers Huáscar and Atahualpa (1529–1532) the Spaniards under Francisco Pizarro began to conquer the empire in 1532. Diseases such as smallpox may have spread in the empire even before the Spaniards came. Manco Inca continued the resistance from Vilcabamba, which fell in 1572.",
+       "de": "Nach einem Bürgerkrieg zwischen den Brüdern Huáscar und Atahualpa (1529–1532) begannen die Spanier unter Francisco Pizarro 1532 mit der Eroberung des Reiches. Krankheiten wie die Pocken könnten sich schon vor der Ankunft der Spanier im Reich ausgebreitet haben. Manco Inca setzte den Widerstand von Vilcabamba aus fort, das 1572 fiel."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Cusco.",
-       "en": "Cusco."
+       "en": "Cusco.",
+       "de": "Cusco."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Pachacuti (1438–1471), Topa Inca Yupanqui (1471–1493), Huayna Capac (1493–1525), Huáscar och Atahualpa.",
-       "en": "Pachacuti (1438–1471), Topa Inca Yupanqui (1471–1493), Huayna Capac (1493–1525), Huáscar and Atahualpa."
+       "en": "Pachacuti (1438–1471), Topa Inca Yupanqui (1471–1493), Huayna Capac (1493–1525), Huáscar and Atahualpa.",
+       "de": "Pachacuti (1438–1471), Topa Inca Yupanqui (1471–1493), Huayna Capac (1493–1525), Huáscar und Atahualpa."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 2 miljoner km² år 1527, från Quito i norr till Santiago i söder. Riket hade omkring 10 miljoner invånare som talade över 30 språk.",
-       "en": "About 2 million km² in 1527, from Quito in the north to Santiago in the south. The empire had about 10 million inhabitants who spoke over 30 languages."
+       "en": "About 2 million km² in 1527, from Quito in the north to Santiago in the south. The empire had about 10 million inhabitants who spoke over 30 languages.",
+       "de": "Etwa 2 Millionen km² im Jahr 1527, von Quito im Norden bis Santiago im Süden. Im Reich lebten rund 10 Millionen Menschen, die über 30 Sprachen sprachen."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Quechua var officiellt språk, men många andra språk talades. Inkafolket främjade dyrkan av solguden Inti, och många lokala heliga platser (huacas) dyrkades vidare.",
-       "en": "Quechua was the official language, but many other languages were spoken. The Incas promoted the worship of the sun god Inti, and many local sacred places (huacas) continued to be worshipped."
+       "en": "Quechua was the official language, but many other languages were spoken. The Incas promoted the worship of the sun god Inti, and many local sacred places (huacas) continued to be worshipped.",
+       "de": "Quechua war die Amtssprache, doch es wurden viele andere Sprachen gesprochen. Die Inka förderten die Verehrung des Sonnengottes Inti. Viele örtliche Heiligtümer (Huacas) wurden weiterhin verehrt."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Inkafolket byggde ett väldigt vägnät och höll räkning med knutna snören, khipu, men hade varken skrift, hjul eller järn. Skatten betalades med arbete i stället för pengar.",
-       "en": "The Incas built an enormous road network and kept count with knotted cords, khipu, but had neither writing, the wheel nor iron. Taxes were paid with labour instead of money."
+       "en": "The Incas built an enormous road network and kept count with knotted cords, khipu, but had neither writing, the wheel nor iron. Taxes were paid with labour instead of money.",
+       "de": "Die Inka bauten ein gewaltiges Straßennetz und führten mit Knotenschnüren, den Khipu, Buch. Sie hatten weder Schrift noch Rad noch Eisen. Steuern wurden durch Arbeit statt mit Geld entrichtet."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Mascapaicha, kungabandet med röd frans och fjädrar, var rikets kejserliga symbol. Bara Sapa Inka, kungen i Cusco och kejsare över Tawantinsuyu, fick bära det, och det var det synliga tecknet för den högsta makten i riket.",
-       "en": "The mascapaicha, the royal headband with a red fringe and feathers, was the empire’s imperial symbol. Only the Sapa Inca, the king in Cusco and emperor of Tawantinsuyu, was allowed to wear it, and it was the visible sign of the highest power in the empire."
+       "en": "The mascapaicha, the royal headband with a red fringe and feathers, was the empire’s imperial symbol. Only the Sapa Inca, the king in Cusco and emperor of Tawantinsuyu, was allowed to wear it, and it was the visible sign of the highest power in the empire.",
+       "de": "Die Mascapaicha, das königliche Stirnband mit roten Fransen und Federn, war das kaiserliche Symbol des Reiches. Nur der Sapa Inka, König in Cusco und Kaiser von Tawantinsuyu, durfte es tragen. Es war das sichtbare Zeichen der höchsten Macht im Reich."
       }
      }
     ],
@@ -10198,15 +10257,18 @@
       "year": 1438,
       "label": {
        "sv": "cirka 1438",
-       "en": "about 1438"
+       "en": "about 1438",
+       "de": "um 1438"
       },
       "title": {
        "sv": "Pachacuti börjar erövra",
-       "en": "Pachacuti begins to conquer"
+       "en": "Pachacuti begins to conquer",
+       "de": "Pachacuti beginnt seine Eroberungen"
       },
       "text": {
        "sv": "Pachacuti besegrar chanca, och inkafolket börjar bygga ett rike i Anderna.",
-       "en": "Pachacuti defeats the Chanca, and the Incas begin to build an empire in the Andes."
+       "en": "Pachacuti defeats the Chanca, and the Incas begin to build an empire in the Andes.",
+       "de": "Pachacuti besiegt die Chanca und die Inka beginnen, in den Anden ein Reich aufzubauen."
       },
       "sources": [
        "wp-inca-empire",
@@ -10217,22 +10279,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket från 1440.",
-       "en": "The map shows the empire from 1440."
+       "en": "The map shows the empire from 1440.",
+       "de": "Die Karte zeigt das Reich ab 1440."
       }
      },
      {
       "year": 1471,
       "label": {
        "sv": "1471–1525",
-       "en": "1471–1525"
+       "en": "1471–1525",
+       "de": "1471–1525"
       },
       "title": {
        "sv": "Riket når sin största storlek",
-       "en": "The empire reaches its greatest size"
+       "en": "The empire reaches its greatest size",
+       "de": "Das Reich erreicht seine größte Ausdehnung"
       },
       "text": {
        "sv": "Topa Inca Yupanqui och Huayna Capac utvidgar riket längs Anderna mot norr och söder.",
-       "en": "Topa Inca Yupanqui and Huayna Capac extend the empire along the Andes to the north and south."
+       "en": "Topa Inca Yupanqui and Huayna Capac extend the empire along the Andes to the north and south.",
+       "de": "Topa Inca Yupanqui und Huayna Capac dehnen das Reich entlang der Anden nach Norden und Süden aus."
       },
       "sources": [
        "wp-inca-empire",
@@ -10240,22 +10306,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar en stor ökning från 1497.",
-       "en": "The map shows a large increase from 1497."
+       "en": "The map shows a large increase from 1497.",
+       "de": "Ab 1497 zeigt die Karte ein deutlich größeres Reich."
       }
      },
      {
       "year": 1532,
       "label": {
        "sv": "1532",
-       "en": "1532"
+       "en": "1532",
+       "de": "1532"
       },
       "title": {
        "sv": "Spanjorerna kommer",
-       "en": "The Spaniards arrive"
+       "en": "The Spaniards arrive",
+       "de": "Die Spanier kommen"
       },
       "text": {
        "sv": "Pizarro tar Atahualpa till fånga i Cajamarca, strax efter inbördeskriget.",
-       "en": "Pizarro takes Atahualpa prisoner at Cajamarca, shortly after the civil war."
+       "en": "Pizarro takes Atahualpa prisoner at Cajamarca, shortly after the civil war.",
+       "de": "Kurz nach dem Bürgerkrieg nimmt Pizarro Atahualpa in Cajamarca gefangen."
       },
       "sources": [
        "wp-inca-empire",
@@ -10270,15 +10340,18 @@
       "year": 1572,
       "label": {
        "sv": "1572",
-       "en": "1572"
+       "en": "1572",
+       "de": "1572"
       },
       "title": {
        "sv": "Vilcabamba faller",
-       "en": "Vilcabamba falls"
+       "en": "Vilcabamba falls",
+       "de": "Vilcabamba fällt"
       },
       "text": {
        "sv": "Den sista inkastaten erövras och den siste härskaren, Túpac Amaru, avrättas.",
-       "en": "The last Inca state is conquered and the last ruler, Túpac Amaru, is executed."
+       "en": "The last Inca state is conquered and the last ruler, Túpac Amaru, is executed.",
+       "de": "Der letzte Inkastaat wird erobert und der letzte Herrscher, Túpac Amaru, hingerichtet."
       },
       "sources": [
        "wp-inca-empire"
@@ -10288,13 +10361,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar från 1540 bara ett litet område, till och med 1571.",
-       "en": "From 1540 the map shows only a small area, up to and including 1571."
+       "en": "From 1540 the map shows only a small area, up to and including 1571.",
+       "de": "Ab 1540 zeigt die Karte bis einschließlich 1571 nur noch ein kleines Gebiet."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1438–1533 för riket och 1572 för den sista inkastatens fall. Kartan visar Inkariket 1440–1571, från 1540 bara ett litet område. Åren 1294–1439 visar kartan föregångaren kungariket Cusco.",
-     "en": "The sources give 1438–1533 for the empire and 1572 for the fall of the last Inca state. The map shows the Inca Empire 1440–1571, from 1540 only a small area. For the years 1294–1439 the map shows its predecessor, the Kingdom of Cusco."
+     "en": "The sources give 1438–1533 for the empire and 1572 for the fall of the last Inca state. The map shows the Inca Empire 1440–1571, from 1540 only a small area. For the years 1294–1439 the map shows its predecessor, the Kingdom of Cusco.",
+     "de": "Die Quellen geben für das Reich den Zeitraum 1438–1533 an und für den Fall des letzten Inkastaates das Jahr 1572. Die Karte zeigt das Inkareich von 1440 bis 1571, ab 1540 nur noch ein kleines Gebiet. Für die Jahre 1294–1439 zeigt die Karte den Vorgänger, das Königreich Cusco."
     },
     "sources": [
      "wp-inca-empire",
@@ -10308,7 +10383,8 @@
     {
      "name": {
       "sv": "Cusco",
-      "en": "Cusco"
+      "en": "Cusco",
+      "de": "Cusco"
      },
      "wikidata": "Q5582862",
      "at": [
@@ -10628,7 +10704,8 @@
    "id": "songhairiket",
    "name": {
     "sv": "Songhairiket",
-    "en": "Songhai Empire"
+    "en": "Songhai Empire",
+    "de": "Songhai-Reich"
    },
    "color": "#7fae4a",
    "from": 1463,
@@ -10639,7 +10716,8 @@
      "id": "songhairiket",
      "name": {
       "sv": "Songhairiket",
-      "en": "Songhai Empire"
+      "en": "Songhai Empire",
+      "de": "Songhai-Reich"
      },
      "sources": [
       "cliopatria"
@@ -10650,77 +10728,92 @@
    "facts": {
     "summary": {
      "sv": "Songhairiket var en stat i västra Sahel på 1400- och 1500-talen, ett av de största rikena i Afrikas historia. Det hade sin huvudstad i Gao vid Nigerfloden och kontrollerade handelsstäderna Timbuktu och Djenné.",
-     "en": "The Songhai Empire was a state in the western Sahel in the 15th and 16th centuries, one of the largest empires in African history. It had its capital at Gao on the Niger River and controlled the trading cities of Timbuktu and Djenné."
+     "en": "The Songhai Empire was a state in the western Sahel in the 15th and 16th centuries, one of the largest empires in African history. It had its capital at Gao on the Niger River and controlled the trading cities of Timbuktu and Djenné.",
+     "de": "Das Songhai-Reich war im 15. und 16. Jahrhundert ein Staat im westlichen Sahel und eines der größten Reiche der afrikanischen Geschichte. Seine Hauptstadt war Gao am Niger. Es kontrollierte die Handelsstädte Timbuktu und Djenné."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "En songhaistat fanns kring Gao redan på 1000-talet och lydde senare under Maliriket. När Mali försvagades växte Songhai. Källorna skiljer sig om när riket började: Wikipedia anger 1430-talet eller 1464, World History Encyclopedia cirka 1460.",
-       "en": "A Songhai state existed around Gao as early as the 11th century and was later subject to the Mali Empire. When Mali weakened, Songhai grew. The sources differ about when the empire began: Wikipedia gives the 1430s or 1464, World History Encyclopedia about 1460."
+       "en": "A Songhai state existed around Gao as early as the 11th century and was later subject to the Mali Empire. When Mali weakened, Songhai grew. The sources differ about when the empire began: Wikipedia gives the 1430s or 1464, World History Encyclopedia about 1460.",
+       "de": "Schon im 11. Jahrhundert gab es um Gao einen Songhai-Staat, der später dem Mali-Reich unterstand. Als Mali schwächer wurde, wuchs Songhai. Die Quellen weichen beim Beginn des Reiches voneinander ab. Wikipedia nennt die 1430er Jahre oder 1464, die World History Encyclopedia etwa 1460."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Efter inbördeskrig skickade den marockanske sultanen Ahmad al-Mansur en armé under Judar pasha. Songhai förlorade slaget vid Tondibi 1591, och Gao, Timbuktu och Djenné plundrades.",
-       "en": "After civil war the Moroccan sultan Ahmad al-Mansur sent an army under Judar Pasha. Songhai lost the Battle of Tondibi in 1591, and Gao, Timbuktu and Djenné were sacked."
+       "en": "After civil war the Moroccan sultan Ahmad al-Mansur sent an army under Judar Pasha. Songhai lost the Battle of Tondibi in 1591, and Gao, Timbuktu and Djenné were sacked.",
+       "de": "Nach einem Bürgerkrieg entsandte der marokkanische Sultan Ahmad al-Mansur ein Heer unter Judar Pascha. Songhai verlor 1591 die Schlacht bei Tondibi. Gao, Timbuktu und Djenné wurden geplündert."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Gao.",
-       "en": "Gao."
+       "en": "Gao.",
+       "de": "Gao."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Sonni Ali (1464–1492) erövrade Timbuktu 1468 och Djenné 1475. Askia Muhammad, Askia den store (1493–1528), gjorde reformer och vallfärdade till Mecka. Askia Ishaq II (1588–1592) var den siste.",
-       "en": "Sonni Ali (1464–1492) conquered Timbuktu in 1468 and Djenné in 1475. Askia Muhammad, Askia the Great (1493–1528), carried out reforms and made the pilgrimage to Mecca. Askia Ishaq II (1588–1592) was the last."
+       "en": "Sonni Ali (1464–1492) conquered Timbuktu in 1468 and Djenné in 1475. Askia Muhammad, Askia the Great (1493–1528), carried out reforms and made the pilgrimage to Mecca. Askia Ishaq II (1588–1592) was the last.",
+       "de": "Sonni Ali (1464–1492) eroberte 1468 Timbuktu und 1475 Djenné. Askia Muhammad, auch Askia der Große genannt (1493–1528), führte Reformen durch und pilgerte nach Mekka. Askia Ishaq II. (1588–1592) war der letzte Herrscher."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 1,4 miljoner km² år 1528. World History Encyclopedia kallar det Västafrikas största rike någonsin.",
-       "en": "About 1.4 million km² in 1528. World History Encyclopedia calls it the largest empire in West Africa ever."
+       "en": "About 1.4 million km² in 1528. World History Encyclopedia calls it the largest empire in West Africa ever.",
+       "de": "Etwa 1,4 Millionen km² im Jahr 1528. Die World History Encyclopedia bezeichnet es als das größte Reich, das es je in Westafrika gab."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Songhai, tuareg, arabiska, mandespråk, fula, hausa och mooré. Sunniislam och traditionella afrikanska religioner.",
-       "en": "Songhai, Tuareg, Arabic, Mande languages, Fula, Hausa and Mooré. Sunni Islam and traditional African religions."
+       "en": "Songhai, Tuareg, Arabic, Mande languages, Fula, Hausa and Mooré. Sunni Islam and traditional African religions.",
+       "de": "Songhai, Tuareg, Arabisch, Mande-Sprachen, Fulfulde, Hausa und Mooré. Sunnitischer Islam und traditionelle afrikanische Religionen."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Riket tjänade på handeln över Sahara, där guld och elfenben byttes mot bland annat salt. Sex av rikets nio härskare avsattes eller dog en våldsam död.",
-       "en": "The empire profited from trade across the Sahara, where gold and ivory were exchanged for, among other things, salt. Six of the empire’s nine rulers were deposed or died a violent death."
+       "en": "The empire profited from trade across the Sahara, where gold and ivory were exchanged for, among other things, salt. Six of the empire’s nine rulers were deposed or died a violent death.",
+       "de": "Das Reich profitierte vom Handel durch die Sahara. Gold und Elfenbein wurden unter anderem gegen Salz getauscht. Sechs der neun Herrscher des Reiches wurden abgesetzt oder starben eines gewaltsamen Todes."
       }
      }
     ],
@@ -10729,15 +10822,18 @@
       "year": 1464,
       "label": {
        "sv": "1464",
-       "en": "1464"
+       "en": "1464",
+       "de": "1464"
       },
       "title": {
        "sv": "Sonni Ali tar makten",
-       "en": "Sonni Ali takes power"
+       "en": "Sonni Ali takes power",
+       "de": "Sonni Ali übernimmt die Macht"
       },
       "text": {
        "sv": "Sonni Ali gör Gao till huvudstad och erövrar stora delar av det försvagade Maliriket.",
-       "en": "Sonni Ali makes Gao the capital and conquers large parts of the weakened Mali Empire."
+       "en": "Sonni Ali makes Gao the capital and conquers large parts of the weakened Mali Empire.",
+       "de": "Sonni Ali macht Gao zur Hauptstadt und erobert große Teile des geschwächten Mali-Reiches."
       },
       "sources": [
        "wp-songhai-empire",
@@ -10745,44 +10841,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket från 1463.",
-       "en": "The map shows the empire from 1463."
+       "en": "The map shows the empire from 1463.",
+       "de": "Die Karte zeigt das Reich ab 1463."
       }
      },
      {
       "year": 1468,
       "label": {
        "sv": "1468 och 1475",
-       "en": "1468 and 1475"
+       "en": "1468 and 1475",
+       "de": "1468 und 1475"
       },
       "title": {
        "sv": "Timbuktu och Djenné",
-       "en": "Timbuktu and Djenné"
+       "en": "Timbuktu and Djenné",
+       "de": "Timbuktu und Djenné"
       },
       "text": {
        "sv": "Songhai erövrar handelsstäderna Timbuktu och Djenné.",
-       "en": "Songhai conquers the trading cities of Timbuktu and Djenné."
+       "en": "Songhai conquers the trading cities of Timbuktu and Djenné.",
+       "de": "Songhai erobert die Handelsstädte Timbuktu und Djenné."
       },
       "sources": [
        "wp-songhai-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar riket mycket större från 1475.",
-       "en": "The map shows the empire much larger from 1475."
+       "en": "The map shows the empire much larger from 1475.",
+       "de": "Ab 1475 zeigt die Karte ein viel größeres Reich."
       }
      },
      {
       "year": 1493,
       "label": {
        "sv": "1493",
-       "en": "1493"
+       "en": "1493",
+       "de": "1493"
       },
       "title": {
        "sv": "Askia den store",
-       "en": "Askia the Great"
+       "en": "Askia the Great",
+       "de": "Askia der Große"
       },
       "text": {
        "sv": "Askia Muhammad störtar Sonni Alis son och gör politiska och ekonomiska reformer. Han inför islamisk lag och vallfärdar till Mecka.",
-       "en": "Askia Muhammad overthrows Sonni Ali’s son and carries out political and economic reforms. He introduces Islamic law and makes the pilgrimage to Mecca."
+       "en": "Askia Muhammad overthrows Sonni Ali’s son and carries out political and economic reforms. He introduces Islamic law and makes the pilgrimage to Mecca.",
+       "de": "Askia Muhammad stürzt den Sohn Sonni Alis und führt politische und wirtschaftliche Reformen durch. Er führt das islamische Recht ein und pilgert nach Mekka."
       },
       "sources": [
        "wp-songhai-empire",
@@ -10793,15 +10897,18 @@
       "year": 1591,
       "label": {
        "sv": "1591",
-       "en": "1591"
+       "en": "1591",
+       "de": "1591"
       },
       "title": {
        "sv": "Slaget vid Tondibi",
-       "en": "The Battle of Tondibi"
+       "en": "The Battle of Tondibi",
+       "de": "Die Schlacht bei Tondibi"
       },
       "text": {
        "sv": "Den marockanska armén besegrar Songhai med hjälp av krutvapen, och riket faller sönder.",
-       "en": "The Moroccan army defeats Songhai with the help of gunpowder weapons, and the empire falls apart."
+       "en": "The Moroccan army defeats Songhai with the help of gunpowder weapons, and the empire falls apart.",
+       "de": "Das marokkanische Heer besiegt Songhai mit Hilfe von Schießpulverwaffen. Das Reich zerfällt."
       },
       "sources": [
        "wp-songhai-empire",
@@ -10812,13 +10919,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar efter 1595 bara ett litet område, till och med 1608.",
-       "en": "After 1595 the map shows only a small area, up to and including 1608."
+       "en": "After 1595 the map shows only a small area, up to and including 1608.",
+       "de": "Nach 1595 zeigt die Karte bis einschließlich 1608 nur noch ein kleines Gebiet."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna skiljer sig om starten (1430-talet, 1464 eller cirka 1460) men är överens om fallet 1591. Kartan visar Songhairiket 1463–1608, från 1595 bara ett litet område.",
-     "en": "The sources differ about the start (the 1430s, 1464 or about 1460) but agree about the fall in 1591. The map shows the Songhai Empire 1463–1608, from 1595 only a small area."
+     "en": "The sources differ about the start (the 1430s, 1464 or about 1460) but agree about the fall in 1591. The map shows the Songhai Empire 1463–1608, from 1595 only a small area.",
+     "de": "Die Quellen weichen beim Beginn des Reiches voneinander ab (1430er Jahre, 1464 oder um 1460), stimmen aber darin überein, dass es 1591 unterging. Die Karte zeigt das Songhai-Reich von 1463 bis 1608, ab 1595 nur noch ein kleines Gebiet."
     },
     "sources": [
      "wp-songhai-empire",
@@ -10830,7 +10939,8 @@
     {
      "name": {
       "sv": "Gao",
-      "en": "Gao"
+      "en": "Gao",
+      "de": "Gao"
      },
      "wikidata": "Q188904",
      "at": [
