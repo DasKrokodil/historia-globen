@@ -70,7 +70,13 @@ export function createJustNu(app) {
     // Märket för ett tema öppnar temakortet (#3648), som knappen Om temat i fokusraden; övriga märken är text
     if (chip.id === 'focus' && state.focus?.type === 'theme') {
       const open = document.createElement('button');
-      open.type = 'button'; open.className = 'just-nu-open'; open.textContent = chip.text;
+      open.type = 'button'; open.className = 'just-nu-open';
+      if (state.focus.theme?.icon) { // ikonen per tema (#3653): dekorativ, märkets text står bredvid
+        const img = document.createElement('img');
+        img.className = 'just-nu-icon'; img.alt = ''; img.width = 18; img.height = 18; img.src = `img/icons/${state.focus.theme.icon}.svg`;
+        open.append(img);
+      }
+      open.append(document.createTextNode(chip.text));
       open.setAttribute('aria-label', ui('justnu.openTheme', { name: state.focus.short }));
       open.addEventListener('click', () => app.showFocusFacts?.());
       label.append(open);

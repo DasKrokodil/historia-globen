@@ -1063,7 +1063,7 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [], scope = null, currentId = null, eventPlaces = false, onEvent = null }) {
+  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [], scope = null, currentId = null, eventPlaces = false, onEvent = null, icon = null }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
@@ -1163,7 +1163,7 @@ export class Panel {
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <div class="story-label">${esc(label)}</div>
-      ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}${countryCard ? actionHtml : ''}</div>` : `<h3>${esc(t(name))}</h3>`}
+      ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}${countryCard ? actionHtml : ''}</div>` : `<h3>${icon ? `<img class="theme-head-icon" src="img/icons/${esc(icon)}.svg" alt="" width="24" height="24">` : ''}${esc(t(name))}</h3>`}
       ${banner ? `<p class="theme-filter-note place-banner">${esc(banner)}</p>` : ''}
       <div class="story">${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
       ${placeCard && caps.length ? placeCapitalHtml(caps) : ''}

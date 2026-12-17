@@ -59,7 +59,7 @@ export function entry(app) {
   function showCard(f, contents = true) {
     const currentId = currentEvent(f)?.id ?? null;
     app.store.setSelected(null);
-    panel.showSelection({ label: ui('theme.label'), name: f.theme.name, intro: f.theme.intro, notes: [ui('theme.filters')],
+    panel.showSelection({ label: ui('theme.label'), icon: f.theme.icon ?? null, name: f.theme.name, intro: f.theme.intro, notes: [ui('theme.filters')],
       summary: ui('theme.contents', { count: f.themeEvents.length }), currentId, events: f.themeEvents, sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
       scope: { ...scopeOf(f), onStart: () => openChapter(f, f.themeEvents[0].id), onToggleLines: () => toggleLines(f),
         book: { page: contents ? 'contents' : 'cover', onSwitch: () => showCard(f, !contents), onEvent: id => openChapter(f, id) } } });

@@ -401,6 +401,8 @@ body {
   border: 0; border-radius: 50%; background: transparent; color: var(--brass); font-size: 18px; line-height: 1;
 }
 .just-nu-open { pointer-events: auto; cursor: pointer; display: inline-flex; align-items: center; min-height: 28px; min-width: 24px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--brass-deep); text-underline-offset: 3px; }
+.just-nu-icon { width: 18px; height: 18px; margin-right: 6px; flex: none; }
+.theme-head-icon { width: 24px; height: 24px; margin-right: 8px; vertical-align: -4px; }
 .just-nu-open:hover { color: var(--brass-light); text-decoration-color: var(--brass); }
 .just-nu-x:hover { background: color-mix(in srgb, var(--brass) 22%, transparent); color: var(--brass-light); }
 .just-nu-reset {
