@@ -336,6 +336,10 @@ async function run(browser, vp) {
   const errors = [];
   const webglWarnings = [];
   const context = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+  // Den falska klockan (clock.install) gäller hela kontexten och ersätter performance för alla senare sidor i den (#3836): getEntriesByType('resource')
+  // blev tomt och bildlagrens kontroller föll. Den delade kontexten får därför inte få en falsk klocka; en kontroll som behöver en använder en egen
+  // kontext (newTestContext) som den stänger efteråt.
+  context.clock.install = async () => { throw new Error('clock.install på den delade kontexten läcker till senare kontroller (#3836): använd en egen kontext (newTestContext)'); };
   const page = await context.newPage();
   let threeOk = false;
 
@@ -2788,12 +2792,21 @@ async function run(browser, vp) {
   });
   // Quizet (#65): tre svar ur datan, rätt eller fel med årtal och källor, nästa fråga, bara tangentbord och Escape
   await check('Dagens fråga: samma datum och svar på två språk, källor utan poäng, vanlig quiz fungerar efteråt (#2666)', async () => {
-    const pp = await context.newPage();
+    // Playwrights falska klocka (clock.install) gäller hela webbläsarkontexten och ersätter också performance (getEntriesByType('resource')
+    // ger då tomt). Egen kontext, så att klockan inte läcker till de delade kontextens senare kontroller (bildlager: odlad mark, istidens
+    // kust, Ortelius 1570, människans spridning, #3836), på samma sätt som Dagens citat nedan.
+    const clockCtx = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+    const pp = await clockCtx.newPage();
     const errors = [];
     pp.on('pageerror', e => errors.push(e.message));
     pp.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) errors.push(m.text()); });
     let first = null;
     try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await pp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await pp.route(u => isFont(u.href), r => r.abort());
+      }
       await pp.clock.install({ time: new Date(2026, 3, 12, 12) });
       const entry = async id => {
         if (await pp.isHidden('#btn-teacher')) await pp.click(vp.width <= 760 ? '#more-toggle' : '#btn-more');
@@ -2837,7 +2850,7 @@ async function run(browser, vp) {
       }
       if (errors.length) throw new Error(`sidfel: ${errors.join(' | ')}`);
       return 'sv/fr: samma tre svar vid omladdning och återbesök; facit har källor men inga poäng; vanliga quizet behåller sitt beteende';
-    } finally { await pp.close(); }
+    } finally { await clockCtx.close(); }
   });
 
   await check('quizet ställer frågor ur fun facts och går att svara på med tangentbordet (#65)', async () => {
