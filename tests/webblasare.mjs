@@ -6754,9 +6754,17 @@ async function run(browser, vp) {
         if (!(await lp.evaluate(() => document.activeElement === document.querySelector('#detail h3')))) throw new Error('kapitelrubriken får inte fokus vid ett val ur boken');
         if ((await lp.locator('#detail .detail-about').count()) !== 1) throw new Error('kapitlets källor och osäkerhet saknas');
         await lp.locator('#focus-next-event').click();
-        await lp.waitForFunction(id => document.getElementById('detail').dataset.eventId === id, bookEvents[1].id, { timeout: T.step });
-        if ((await lp.locator('[data-book-chapter]').innerText()).trim() !== label(2)) throw new Error('Nästa uppdaterar inte kapitelnumret');
-        await lp.locator('[data-book-contents]').click();
+        if (narrow) {
+          // I smal skärm pausar Nästa vid stoppet och lämnar faktarutan stängd, som före temaboken (js/controllers/playback.js, showThemeStop):
+          // kapitlet öppnas ur Innehåll. Här kontrolleras att året flyttades och att Om temat öppnar Innehåll igen.
+          await lp.waitForFunction(v => Number(document.getElementById('track').getAttribute('aria-valuenow')) === v, bookEvents[1].start, { timeout: T.step });
+          if (await lp.locator('#detail').isVisible()) throw new Error(`${lang}: Nästa i smal skärm öppnade faktarutan, men stoppet ska bara pausa`);
+          await lp.locator('#focus-facts').click();
+        } else {
+          await lp.waitForFunction(id => document.getElementById('detail').dataset.eventId === id, bookEvents[1].id, { timeout: T.step });
+          if ((await lp.locator('[data-book-chapter]').innerText()).trim() !== label(2)) throw new Error('Nästa uppdaterar inte kapitelnumret');
+          await lp.locator('[data-book-contents]').click();
+        }
         await lp.waitForSelector('#detail[data-book-page="contents"]', { timeout: T.step });
         if (await lp.locator(`[data-theme-event="${bookEvents[1].id}"][aria-current="true"]`).count() !== 1) throw new Error('Innehåll markerar inte det nyss lästa kapitlet');
         // En rad ur Innehåll flyttar både år och tangentbordsfokus.

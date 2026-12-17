@@ -41,7 +41,7 @@ export function entry(app) {
     return [...f.themeEvents].reverse().find(e => e.start <= year) ?? null;
   }
   // Bokens kapitel är befintliga händelser. Ingen separat karta, data eller uppspelningsmodell (#3652).
-  panel.themeChapterFor = e => {
+  if (panel) panel.themeChapterFor = e => { // panel saknas i prov som bara bygger fokustypens post (tests/domains.test.mjs)
     const f = app.state.focus;
     if (f?.type !== 'theme') return null;
     const index = f.themeEvents.findIndex(row => row.id === e.id);

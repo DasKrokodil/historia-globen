@@ -1134,7 +1134,7 @@ export class Panel {
     // Temats kort (#3651, ändrar #3465 och beslutet 2026-12-12): raden om vad som ingår står under namnet, sedan inledningen och Börja vid första
     // händelsen (högst upp, så att listan och inledningen inte skjuter ned knappen), sedan det numrerade Innehållet efter inledningen. Verktygen (linjeväxeln och noten om lagret) ligger i den hopfällda raden Kartlager efter listan.
     const scopeMeta = scope ? `<p class="theme-scope-text" data-scope-text>${esc(scope.text)}</p>` : '';
-    if (scope?.book) { this.shown = null; this.detail.dataset.bookPage = scope.book.page; delete this.detail.dataset.eventId; } else delete this.detail.dataset.bookPage;
+    if (scope?.book) { this.shown = null; this.detail.dataset.bookPage = scope.book.page; delete this.detail.dataset.eventId; } else delete this.detail.dataset?.bookPage;
     const scopeStart = scope ? `<div class="theme-scope-actions"><button type="button" class="chip-btn" data-scope-start>${esc(scope.start.text)}</button></div>` : '';
     const bookSwitch = scope?.book ? `<button type="button" class="link-btn theme-book-switch" data-book-switch>${esc(ui(scope.book.page === 'cover' ? 'theme.book.contents' : 'theme.book.cover'))}</button>` : '';
     const layersHtml = scope ? `<details class="theme-event-list theme-layers" data-scope-layers${scope.lines ? '' : ' hidden'}>
