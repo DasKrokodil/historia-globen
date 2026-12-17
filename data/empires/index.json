@@ -2494,57 +2494,57 @@
     }
    ],
    "facts": {
-    "summary": {"sv": "Det forntida Egypten hade sitt centrum i Nildalen. Gruppen på kartan visar de tre perioder som kallas riken: gamla riket, pyramidbyggarnas tid, mellersta riket, då landet enades igen efter en tid av splittring, och nya riket, då Egypten var som mäktigast och styrde långt in i Levanten och Nubien. Mellan rikena låg tider av splittring.", "en": "Ancient Egypt had its centre in the Nile Valley. The group on the map shows the three periods called kingdoms: the Old Kingdom, the age of the pyramid builders, the Middle Kingdom, when the land was united again after a time of fragmentation, and the New Kingdom, when Egypt was at its most powerful and ruled far into the Levant and Nubia. Between the kingdoms lay times of fragmentation.", "es": "El antiguo Egipto tenía su centro en el valle del Nilo. El grupo del mapa muestra los tres períodos llamados imperios: el Imperio Antiguo, la época de los constructores de pirámides; el Imperio Medio, cuando el país volvió a unificarse tras un período de fragmentación; y el Imperio Nuevo, cuando Egipto fue más poderoso y gobernó hasta muy adentro del Levante y de Nubia. Entre los imperios hubo épocas de fragmentación.", "fr": "L’Égypte antique avait son centre dans la vallée du Nil. Le groupe sur la carte montre les trois périodes appelées empires : l’Ancien Empire, l’époque des bâtisseurs de pyramides, le Moyen Empire, lorsque le pays fut réunifié après une période de morcellement, et le Nouvel Empire, lorsque l’Égypte était au sommet de sa puissance et dominait de vastes territoires au Levant et en Nubie. Entre les empires se situaient des périodes de morcellement."},
+    "summary": {"sv": "Det forntida Egypten hade sitt centrum i Nildalen. Gruppen på kartan visar de tre perioder som kallas riken: gamla riket, pyramidbyggarnas tid, mellersta riket, då landet enades igen efter en tid av splittring, och nya riket, då Egypten var som mäktigast och styrde långt in i Levanten och Nubien. Mellan rikena låg tider av splittring.", "en": "Ancient Egypt had its centre in the Nile Valley. The group on the map shows the three periods called kingdoms: the Old Kingdom, the age of the pyramid builders, the Middle Kingdom, when the land was united again after a time of fragmentation, and the New Kingdom, when Egypt was at its most powerful and ruled far into the Levant and Nubia. Between the kingdoms lay times of fragmentation.", "es": "El antiguo Egipto tenía su centro en el valle del Nilo. El grupo del mapa muestra los tres períodos llamados imperios: el Imperio Antiguo, la época de los constructores de pirámides; el Imperio Medio, cuando el país volvió a unificarse tras un período de fragmentación; y el Imperio Nuevo, cuando Egipto fue más poderoso y gobernó hasta muy adentro del Levante y de Nubia. Entre los imperios hubo épocas de fragmentación.", "fr": "L’Égypte antique avait son centre dans la vallée du Nil. Le groupe sur la carte montre les trois périodes appelées empires : l’Ancien Empire, l’époque des bâtisseurs de pyramides, le Moyen Empire, lorsque le pays fut réunifié après une période de morcellement, et le Nouvel Empire, lorsque l’Égypte était au sommet de sa puissance et dominait de vastes territoires au Levant et en Nubie. Entre les empires se situaient des périodes de morcellement.", "de": "Das Zentrum des alten Ägypten lag im Niltal. Die Gruppe auf der Karte zeigt die drei Epochen, die als Reiche bezeichnet werden. Das Alte Reich war die Zeit der Pyramidenbauer. Im Mittleren Reich wurde das Land nach einer Zeit der Zersplitterung wieder geeint. Im Neuen Reich erreichte Ägypten den Höhepunkt seiner Macht und herrschte bis weit in die Levante und nach Nubien hinein. Zwischen den Reichen lagen Zeiten der Zersplitterung."},
     "items": [
      {
-      "label": {"sv": "När och var det uppstod", "en": "When and where it arose", "es": "Cuándo y dónde surgió", "fr": "Quand et où il est apparu"},
-      "text": {"sv": "Gamla riket räknas oftast från tredje dynastin, cirka 2686 f.Kr., då kung Djoser började bygga i sten i Saqqara. Nya riket började cirka 1570 f.Kr. med Ahmose I, som drev ut hyksos, ett folk som hade styrt norra Egypten. Källorna skiljer sig om gamla rikets början: World History Encyclopedia räknar från fjärde dynastin, cirka 2613 f.Kr.", "en": "The Old Kingdom is most often counted from the Third Dynasty, about 2686 BC, when King Djoser began building in stone at Saqqara. The New Kingdom began about 1570 BC with Ahmose I, who drove out the Hyksos, a people who had ruled northern Egypt. The sources differ about the beginning of the Old Kingdom: World History Encyclopedia counts from the Fourth Dynasty, about 2613 BC.", "es": "El Imperio Antiguo se cuenta casi siempre desde la III dinastía, hacia 2686 a. C., cuando el rey Djoser empezó a construir en piedra en Saqqara. El Imperio Nuevo comenzó hacia 1570 a. C. con Amosis I, que expulsó a los hicsos, un pueblo que había gobernado el norte de Egipto. Las fuentes difieren sobre el comienzo del Imperio Antiguo: la World History Encyclopedia lo cuenta desde la IV dinastía, hacia 2613 a. C.", "fr": "On fait généralement commencer l’Ancien Empire avec la IIIe dynastie, vers 2686 av. J.-C., lorsque le roi Djéser commença à construire en pierre à Saqqara. Le Nouvel Empire commença vers 1570 av. J.-C. avec Ahmôsis Ier, qui chassa les Hyksôs, un peuple qui avait gouverné le nord de l’Égypte. Les sources diffèrent sur le début de l’Ancien Empire : World History Encyclopedia le fait commencer avec la IVe dynastie, vers 2613 av. J.-C."}
+      "label": {"sv": "När och var det uppstod", "en": "When and where it arose", "es": "Cuándo y dónde surgió", "fr": "Quand et où il est apparu", "de": "Wann und wo es entstand"},
+      "text": {"sv": "Gamla riket räknas oftast från tredje dynastin, cirka 2686 f.Kr., då kung Djoser började bygga i sten i Saqqara. Nya riket började cirka 1570 f.Kr. med Ahmose I, som drev ut hyksos, ett folk som hade styrt norra Egypten. Källorna skiljer sig om gamla rikets början: World History Encyclopedia räknar från fjärde dynastin, cirka 2613 f.Kr.", "en": "The Old Kingdom is most often counted from the Third Dynasty, about 2686 BC, when King Djoser began building in stone at Saqqara. The New Kingdom began about 1570 BC with Ahmose I, who drove out the Hyksos, a people who had ruled northern Egypt. The sources differ about the beginning of the Old Kingdom: World History Encyclopedia counts from the Fourth Dynasty, about 2613 BC.", "es": "El Imperio Antiguo se cuenta casi siempre desde la III dinastía, hacia 2686 a. C., cuando el rey Djoser empezó a construir en piedra en Saqqara. El Imperio Nuevo comenzó hacia 1570 a. C. con Amosis I, que expulsó a los hicsos, un pueblo que había gobernado el norte de Egipto. Las fuentes difieren sobre el comienzo del Imperio Antiguo: la World History Encyclopedia lo cuenta desde la IV dinastía, hacia 2613 a. C.", "fr": "On fait généralement commencer l’Ancien Empire avec la IIIe dynastie, vers 2686 av. J.-C., lorsque le roi Djéser commença à construire en pierre à Saqqara. Le Nouvel Empire commença vers 1570 av. J.-C. avec Ahmôsis Ier, qui chassa les Hyksôs, un peuple qui avait gouverné le nord de l’Égypte. Les sources diffèrent sur le début de l’Ancien Empire : World History Encyclopedia le fait commencer avec la IVe dynastie, vers 2613 av. J.-C.", "de": "Als Beginn des Alten Reiches gilt meist die dritte Dynastie um 2686 v. Chr., als König Djoser in Sakkara begann, in Stein zu bauen. Das Neue Reich begann um 1570 v. Chr. mit Ahmose I., der die Hyksos vertrieb, ein Volk, das über Nordägypten geherrscht hatte. Die Quellen machen unterschiedliche Angaben zum Beginn des Alten Reiches. Die World History Encyclopedia setzt ihn mit der vierten Dynastie um 2613 v. Chr. an."}
      },
      {
-      "label": {"sv": "Hur det slutade", "en": "How it ended", "es": "Cómo terminó", "fr": "Comment il a pris fin"},
-      "text": {"sv": "Under sjätte dynastin blev de regionala guvernörerna allt mer självständiga. Efter Pepi II:s mycket långa regering följde inbördeskrig, och en torka omkring 2200–2150 f.Kr. hindrade Nilens översvämningar. Gamla riket upphörde cirka 2181 f.Kr. Nya riket försvagades av anfall från libyer och sjöfolken och av Amonprästernas växande makt, och upphörde cirka 1069 f.Kr.", "en": "Under the Sixth Dynasty the regional governors became increasingly independent. After Pepi II’s very long reign civil war followed, and a drought around 2200–2150 BC prevented the Nile’s floods. The Old Kingdom ended about 2181 BC. The New Kingdom was weakened by attacks from Libyans and the Sea Peoples and by the growing power of the priests of Amun, and ended about 1069 BC.", "es": "Durante la VI dinastía, los gobernadores regionales se volvieron cada vez más independientes. Tras el larguísimo reinado de Pepi II siguió una guerra civil, y una sequía hacia 2200–2150 a. C. impidió las crecidas del Nilo. El Imperio Antiguo terminó hacia 2181 a. C. El Imperio Nuevo se debilitó por los ataques de los libios y de los Pueblos del Mar y por el creciente poder de los sacerdotes de Amón, y terminó hacia 1069 a. C.", "fr": "Sous la VIe dynastie, les gouverneurs régionaux devinrent de plus en plus indépendants. Après le très long règne de Pépi II, une guerre civile éclata, et une sécheresse vers 2200–2150 av. J.-C. empêcha les crues du Nil. L’Ancien Empire prit fin vers 2181 av. J.-C. Le Nouvel Empire fut affaibli par les attaques des Libyens et des peuples de la mer et par le pouvoir croissant des prêtres d’Amon, et prit fin vers 1069 av. J.-C."}
+      "label": {"sv": "Hur det slutade", "en": "How it ended", "es": "Cómo terminó", "fr": "Comment il a pris fin", "de": "Wie es endete"},
+      "text": {"sv": "Under sjätte dynastin blev de regionala guvernörerna allt mer självständiga. Efter Pepi II:s mycket långa regering följde inbördeskrig, och en torka omkring 2200–2150 f.Kr. hindrade Nilens översvämningar. Gamla riket upphörde cirka 2181 f.Kr. Nya riket försvagades av anfall från libyer och sjöfolken och av Amonprästernas växande makt, och upphörde cirka 1069 f.Kr.", "en": "Under the Sixth Dynasty the regional governors became increasingly independent. After Pepi II’s very long reign civil war followed, and a drought around 2200–2150 BC prevented the Nile’s floods. The Old Kingdom ended about 2181 BC. The New Kingdom was weakened by attacks from Libyans and the Sea Peoples and by the growing power of the priests of Amun, and ended about 1069 BC.", "es": "Durante la VI dinastía, los gobernadores regionales se volvieron cada vez más independientes. Tras el larguísimo reinado de Pepi II siguió una guerra civil, y una sequía hacia 2200–2150 a. C. impidió las crecidas del Nilo. El Imperio Antiguo terminó hacia 2181 a. C. El Imperio Nuevo se debilitó por los ataques de los libios y de los Pueblos del Mar y por el creciente poder de los sacerdotes de Amón, y terminó hacia 1069 a. C.", "fr": "Sous la VIe dynastie, les gouverneurs régionaux devinrent de plus en plus indépendants. Après le très long règne de Pépi II, une guerre civile éclata, et une sécheresse vers 2200–2150 av. J.-C. empêcha les crues du Nil. L’Ancien Empire prit fin vers 2181 av. J.-C. Le Nouvel Empire fut affaibli par les attaques des Libyens et des peuples de la mer et par le pouvoir croissant des prêtres d’Amon, et prit fin vers 1069 av. J.-C.", "de": "Unter der sechsten Dynastie wurden die regionalen Statthalter immer selbstständiger. Auf die sehr lange Herrschaft Pepis II. folgte ein Bürgerkrieg. Wegen einer Dürre um 2200–2150 v. Chr. blieben die Nilüberschwemmungen aus. Das Alte Reich endete um 2181 v. Chr. Angriffe der Libyer und der Seevölker sowie die wachsende Macht der Amunpriester schwächten das Neue Reich. Es endete um 1069 v. Chr."}
      },
      {
-      "label": {"sv": "Huvudstäder", "en": "Capitals", "es": "Capitales", "fr": "Capitales"},
-      "text": {"sv": "Gamla riket: Memfis. Nya riket: Thebe, under Akhenaton Amarna (cirka 1352–1336 f.Kr.), under Ramses II Pi-Ramesses och därefter Memfis.", "en": "The Old Kingdom: Memphis. The New Kingdom: Thebes, under Akhenaten Amarna (about 1352–1336 BC), under Ramesses II Pi-Ramesses and afterwards Memphis.", "es": "Imperio Antiguo: Menfis. Imperio Nuevo: Tebas; bajo Ajenatón, Amarna (aproximadamente 1352–1336 a. C.); bajo Ramsés II, Pi-Ramsés y después Menfis.", "fr": "Ancien Empire : Memphis. Nouvel Empire : Thèbes, puis Amarna sous Akhenaton (vers 1352–1336 av. J.-C.), Pi-Ramsès sous Ramsès II, puis Memphis."}
+      "label": {"sv": "Huvudstäder", "en": "Capitals", "es": "Capitales", "fr": "Capitales", "de": "Hauptstädte"},
+      "text": {"sv": "Gamla riket: Memfis. Nya riket: Thebe, under Akhenaton Amarna (cirka 1352–1336 f.Kr.), under Ramses II Pi-Ramesses och därefter Memfis.", "en": "The Old Kingdom: Memphis. The New Kingdom: Thebes, under Akhenaten Amarna (about 1352–1336 BC), under Ramesses II Pi-Ramesses and afterwards Memphis.", "es": "Imperio Antiguo: Menfis. Imperio Nuevo: Tebas; bajo Ajenatón, Amarna (aproximadamente 1352–1336 a. C.); bajo Ramsés II, Pi-Ramsés y después Menfis.", "fr": "Ancien Empire : Memphis. Nouvel Empire : Thèbes, puis Amarna sous Akhenaton (vers 1352–1336 av. J.-C.), Pi-Ramsès sous Ramsès II, puis Memphis.", "de": "Altes Reich: Memphis. Neues Reich: Theben, unter Echnaton Amarna (um 1352–1336 v. Chr.), unter Ramses II. Pi-Ramesse und danach Memphis."}
      },
      {
-      "label": {"sv": "Kända härskare", "en": "Famous rulers", "es": "Gobernantes célebres", "fr": "Souverains connus"},
-      "text": {"sv": "Gamla riket: Djoser, Snofru, Cheops (2589–2566 f.Kr.), Chefren och Mykerinos. Nya riket: Ahmose I, Hatshepsut, Thutmosis III (cirka 1479–1425 f.Kr.), Akhenaton, Tutankhamon och Ramses II.", "en": "The Old Kingdom: Djoser, Sneferu, Cheops (2589–2566 BC), Khafre and Menkaure. The New Kingdom: Ahmose I, Hatshepsut, Thutmose III (about 1479–1425 BC), Akhenaten, Tutankhamun and Ramesses II.", "es": "Imperio Antiguo: Djoser, Snefru, Keops (2589–2566 a. C.), Kefrén y Micerino. Imperio Nuevo: Amosis I, Hatshepsut, Tutmosis III (aproximadamente 1479–1425 a. C.), Ajenatón, Tutankamón y Ramsés II.", "fr": "Ancien Empire : Djéser, Snéfrou, Khéops (2589–2566 av. J.-C.), Khéphren et Mykérinos. Nouvel Empire : Ahmôsis Ier, Hatchepsout, Thoutmôsis III (vers 1479–1425 av. J.-C.), Akhenaton, Toutânkhamon et Ramsès II."}
+      "label": {"sv": "Kända härskare", "en": "Famous rulers", "es": "Gobernantes célebres", "fr": "Souverains connus", "de": "Bekannte Herrscher"},
+      "text": {"sv": "Gamla riket: Djoser, Snofru, Cheops (2589–2566 f.Kr.), Chefren och Mykerinos. Nya riket: Ahmose I, Hatshepsut, Thutmosis III (cirka 1479–1425 f.Kr.), Akhenaton, Tutankhamon och Ramses II.", "en": "The Old Kingdom: Djoser, Sneferu, Cheops (2589–2566 BC), Khafre and Menkaure. The New Kingdom: Ahmose I, Hatshepsut, Thutmose III (about 1479–1425 BC), Akhenaten, Tutankhamun and Ramesses II.", "es": "Imperio Antiguo: Djoser, Snefru, Keops (2589–2566 a. C.), Kefrén y Micerino. Imperio Nuevo: Amosis I, Hatshepsut, Tutmosis III (aproximadamente 1479–1425 a. C.), Ajenatón, Tutankamón y Ramsés II.", "fr": "Ancien Empire : Djéser, Snéfrou, Khéops (2589–2566 av. J.-C.), Khéphren et Mykérinos. Nouvel Empire : Ahmôsis Ier, Hatchepsout, Thoutmôsis III (vers 1479–1425 av. J.-C.), Akhenaton, Toutânkhamon et Ramsès II.", "de": "Altes Reich: Djoser, Snofru, Cheops (2589–2566 v. Chr.), Chephren und Mykerinos. Neues Reich: Ahmose I., Hatschepsut, Thutmosis III. (um 1479–1425 v. Chr.), Echnaton, Tutanchamun und Ramses II."}
      },
      {
-      "label": {"sv": "Största utbredning", "en": "Greatest extent", "es": "Mayor extensión", "fr": "Extension maximale"},
-      "text": {"sv": "Nya riket var som störst efter Thutmosis III:s fälttåg, som nådde från Eufrat till Nubien. Källan anger ingen yta. Under gamla riket omfattade Egypten Nildalen upp till Elefantine, Sinai och oaserna i västra öknen, och styrde Nubien upp till trakten norr om tredje katarakten.", "en": "The New Kingdom was at its largest after Thutmose III’s campaigns, which reached from the Euphrates to Nubia. The source gives no area. Under the Old Kingdom Egypt comprised the Nile Valley up to Elephantine, Sinai and the oases of the western desert, and ruled Nubia up to the area north of the Third Cataract.", "es": "El Imperio Nuevo alcanzó su mayor extensión tras las campañas de Tutmosis III, que llegaron desde el Éufrates hasta Nubia. La fuente no indica ninguna superficie. Durante el Imperio Antiguo, Egipto abarcaba el valle del Nilo hasta Elefantina, el Sinaí y los oasis del desierto occidental, y gobernaba Nubia hasta la zona al norte de la tercera catarata.", "fr": "Le Nouvel Empire atteignit son extension maximale après les campagnes de Thoutmôsis III, qui allèrent de l’Euphrate à la Nubie. La source ne donne aucune superficie. Sous l’Ancien Empire, l’Égypte comprenait la vallée du Nil jusqu’à Éléphantine, le Sinaï et les oasis du désert occidental, et dominait la Nubie jusqu’à la région au nord de la troisième cataracte."}
+      "label": {"sv": "Största utbredning", "en": "Greatest extent", "es": "Mayor extensión", "fr": "Extension maximale", "de": "Größte Ausdehnung"},
+      "text": {"sv": "Nya riket var som störst efter Thutmosis III:s fälttåg, som nådde från Eufrat till Nubien. Källan anger ingen yta. Under gamla riket omfattade Egypten Nildalen upp till Elefantine, Sinai och oaserna i västra öknen, och styrde Nubien upp till trakten norr om tredje katarakten.", "en": "The New Kingdom was at its largest after Thutmose III’s campaigns, which reached from the Euphrates to Nubia. The source gives no area. Under the Old Kingdom Egypt comprised the Nile Valley up to Elephantine, Sinai and the oases of the western desert, and ruled Nubia up to the area north of the Third Cataract.", "es": "El Imperio Nuevo alcanzó su mayor extensión tras las campañas de Tutmosis III, que llegaron desde el Éufrates hasta Nubia. La fuente no indica ninguna superficie. Durante el Imperio Antiguo, Egipto abarcaba el valle del Nilo hasta Elefantina, el Sinaí y los oasis del desierto occidental, y gobernaba Nubia hasta la zona al norte de la tercera catarata.", "fr": "Le Nouvel Empire atteignit son extension maximale après les campagnes de Thoutmôsis III, qui allèrent de l’Euphrate à la Nubie. La source ne donne aucune superficie. Sous l’Ancien Empire, l’Égypte comprenait la vallée du Nil jusqu’à Éléphantine, le Sinaï et les oasis du désert occidental, et dominait la Nubie jusqu’à la région au nord de la troisième cataracte.", "de": "Das Neue Reich erreichte seine größte Ausdehnung nach den Feldzügen von Thutmosis III., die vom Euphrat bis nach Nubien reichten. Die Quelle nennt keine Fläche. Im Alten Reich umfasste Ägypten das Niltal bis Elephantine, den Sinai und die Oasen der westlichen Wüste. Es beherrschte Nubien bis in die Gegend nördlich des dritten Katarakts."}
      },
      {
-      "label": {"sv": "Språk och religion", "en": "Language and religion", "es": "Idioma y religión", "fr": "Langue et religion"},
-      "text": {"sv": "Egyptiska och fornegyptisk religion. Under Amarnatiden dyrkade Akhenaton solskivan Aton som sin gud, något som ofta tolkas som historiens första exempel på monoteism.", "en": "Egyptian and ancient Egyptian religion. During the Amarna period Akhenaten worshipped the sun disc Aten as his god, something that is often interpreted as the first example of monotheism in history.", "es": "Egipcio y religión del antiguo Egipto. Durante el período de Amarna, Ajenatón adoraba al disco solar Atón como su dios, algo que a menudo se interpreta como el primer ejemplo de monoteísmo de la historia.", "fr": "Égyptien et religion de l’Égypte antique. Pendant la période amarnienne, Akhenaton vénérait le disque solaire Aton comme son dieu, ce qui est souvent interprété comme le premier exemple de monothéisme dans l’histoire."}
+      "label": {"sv": "Språk och religion", "en": "Language and religion", "es": "Idioma y religión", "fr": "Langue et religion", "de": "Sprache und Religion"},
+      "text": {"sv": "Egyptiska och fornegyptisk religion. Under Amarnatiden dyrkade Akhenaton solskivan Aton som sin gud, något som ofta tolkas som historiens första exempel på monoteism.", "en": "Egyptian and ancient Egyptian religion. During the Amarna period Akhenaten worshipped the sun disc Aten as his god, something that is often interpreted as the first example of monotheism in history.", "es": "Egipcio y religión del antiguo Egipto. Durante el período de Amarna, Ajenatón adoraba al disco solar Atón como su dios, algo que a menudo se interpreta como el primer ejemplo de monoteísmo de la historia.", "fr": "Égyptien et religion de l’Égypte antique. Pendant la période amarnienne, Akhenaton vénérait le disque solaire Aton comme son dieu, ce qui est souvent interprété comme le premier exemple de monothéisme dans l’histoire.", "de": "Ägyptisch und altägyptische Religion. In der Amarnazeit verehrte Echnaton die Sonnenscheibe Aton als seinen Gott. Das wird oft als erstes Beispiel für Monotheismus in der Geschichte gedeutet."}
      },
      {
-      "label": {"sv": "Fler fakta", "en": "More facts", "es": "Más datos", "fr": "Autres faits"},
-      "text": {"sv": "Gamla riket kallas pyramidernas tid: Cheops lät bygga den stora pyramiden i Giza. Begreppen gamla och nya riket myntades 1845 av den tyske forskaren Christian von Bunsen.", "en": "The Old Kingdom is called the age of the pyramids: Cheops had the Great Pyramid built at Giza. The terms Old and New Kingdom were coined in 1845 by the German scholar Christian von Bunsen.", "es": "El Imperio Antiguo se llama la época de las pirámides: Keops mandó construir la Gran Pirámide de Guiza. Los términos Imperio Antiguo e Imperio Nuevo fueron acuñados en 1845 por el investigador alemán Christian von Bunsen.", "fr": "L’Ancien Empire est appelé l’époque des pyramides : Khéops fit construire la grande pyramide de Gizeh. Les termes Ancien Empire et Nouvel Empire furent créés en 1845 par le chercheur allemand Christian von Bunsen."}
+      "label": {"sv": "Fler fakta", "en": "More facts", "es": "Más datos", "fr": "Autres faits", "de": "Weitere Fakten"},
+      "text": {"sv": "Gamla riket kallas pyramidernas tid: Cheops lät bygga den stora pyramiden i Giza. Begreppen gamla och nya riket myntades 1845 av den tyske forskaren Christian von Bunsen.", "en": "The Old Kingdom is called the age of the pyramids: Cheops had the Great Pyramid built at Giza. The terms Old and New Kingdom were coined in 1845 by the German scholar Christian von Bunsen.", "es": "El Imperio Antiguo se llama la época de las pirámides: Keops mandó construir la Gran Pirámide de Guiza. Los términos Imperio Antiguo e Imperio Nuevo fueron acuñados en 1845 por el investigador alemán Christian von Bunsen.", "fr": "L’Ancien Empire est appelé l’époque des pyramides : Khéops fit construire la grande pyramide de Gizeh. Les termes Ancien Empire et Nouvel Empire furent créés en 1845 par le chercheur allemand Christian von Bunsen.", "de": "Das Alte Reich wird auch die Zeit der Pyramiden genannt. Cheops ließ die große Pyramide von Gizeh bauen. Die Begriffe Altes Reich und Neues Reich prägte 1845 der deutsche Gelehrte Christian von Bunsen."}
      },
      {
-      "label": {"sv": "Symbolen på kartan", "en": "The symbol on the map", "es": "El símbolo en el mapa", "fr": "Le symbole sur la carte"},
-      "text": {"sv": "Den dubbla kronan, pschent, som faraonerna bar. Den förenade Övre Egyptens vita krona med Nedre Egyptens röda och stod för faraos makt över hela det enade landet. Den förste farao som visas med den är Djet under första dynastin. Ingen krona har bevarats; den är känd från statyer, bilder och inskrifter. Kronan bar också en kobra och en gam som stod för två gudinnor; de är inte med på kartans teckning.", "en": "The double crown, the pschent, worn by the pharaohs. It united the white crown of Upper Egypt with the red crown of Lower Egypt and stood for the pharaoh’s power over the whole united land. The first pharaoh shown with it is Djet in the First Dynasty. No crown has survived; it is known from statues, images and inscriptions. The crown also bore a cobra and a vulture that stood for two goddesses; they are not included in the map’s drawing.", "es": "La doble corona, el pschent, que llevaban los faraones. Unía la corona blanca del Alto Egipto con la corona roja del Bajo Egipto y representaba el poder del faraón sobre todo el país unificado. El primer faraón representado con ella es Djet, de la I dinastía. No se ha conservado ninguna corona; se conoce por estatuas, imágenes e inscripciones. La corona llevaba también una cobra y un buitre que representaban a dos diosas; no aparecen en el dibujo del mapa.", "fr": "La double couronne, le pschent, portée par les pharaons. Elle réunissait la couronne blanche de Haute-Égypte et la rouge de Basse-Égypte, et symbolisait le pouvoir du pharaon sur tout le pays unifié. Le premier pharaon représenté avec elle est Ouadji, sous la Ire dynastie. Aucune couronne n’a été conservée ; on la connaît par les statues, les images et les inscriptions. La couronne portait aussi un cobra et un vautour représentant deux déesses ; ils ne figurent pas sur le dessin de la carte."}
+      "label": {"sv": "Symbolen på kartan", "en": "The symbol on the map", "es": "El símbolo en el mapa", "fr": "Le symbole sur la carte", "de": "Das Symbol auf der Karte"},
+      "text": {"sv": "Den dubbla kronan, pschent, som faraonerna bar. Den förenade Övre Egyptens vita krona med Nedre Egyptens röda och stod för faraos makt över hela det enade landet. Den förste farao som visas med den är Djet under första dynastin. Ingen krona har bevarats; den är känd från statyer, bilder och inskrifter. Kronan bar också en kobra och en gam som stod för två gudinnor; de är inte med på kartans teckning.", "en": "The double crown, the pschent, worn by the pharaohs. It united the white crown of Upper Egypt with the red crown of Lower Egypt and stood for the pharaoh’s power over the whole united land. The first pharaoh shown with it is Djet in the First Dynasty. No crown has survived; it is known from statues, images and inscriptions. The crown also bore a cobra and a vulture that stood for two goddesses; they are not included in the map’s drawing.", "es": "La doble corona, el pschent, que llevaban los faraones. Unía la corona blanca del Alto Egipto con la corona roja del Bajo Egipto y representaba el poder del faraón sobre todo el país unificado. El primer faraón representado con ella es Djet, de la I dinastía. No se ha conservado ninguna corona; se conoce por estatuas, imágenes e inscripciones. La corona llevaba también una cobra y un buitre que representaban a dos diosas; no aparecen en el dibujo del mapa.", "fr": "La double couronne, le pschent, portée par les pharaons. Elle réunissait la couronne blanche de Haute-Égypte et la rouge de Basse-Égypte, et symbolisait le pouvoir du pharaon sur tout le pays unifié. Le premier pharaon représenté avec elle est Ouadji, sous la Ire dynastie. Aucune couronne n’a été conservée ; on la connaît par les statues, les images et les inscriptions. La couronne portait aussi un cobra et un vautour représentant deux déesses ; ils ne figurent pas sur le dessin de la carte.", "de": "Die Doppelkrone der Pharaonen, der Pschent. Sie vereinte die weiße Krone Oberägyptens mit der roten Krone Unterägyptens und stand für die Macht des Pharaos über das gesamte geeinte Land. Der erste Pharao, der mit ihr dargestellt ist, war Djet aus der ersten Dynastie. Keine solche Krone ist erhalten. Wir kennen sie von Statuen, Bildern und Inschriften. Die Krone trug auch eine Kobra und einen Geier als Zeichen für zwei Göttinnen. Beide fehlen in der Zeichnung auf der Karte."}
      }
     ],
     "milestones": [
      {
       "year": -2685,
-      "label": {"sv": "cirka 2686 f.Kr.", "en": "about 2686 BC", "es": "hacia 2686 a. C.", "fr": "vers 2686 av. J.-C."},
-      "title": {"sv": "Gamla riket börjar", "en": "The Old Kingdom begins", "es": "Comienza el Imperio Antiguo", "fr": "Le début de l’Ancien Empire"},
-      "text": {"sv": "Djoser blir kung och inleder tredje dynastin. Hans arkitekt Imhotep räknas som skaparen av stegpyramiden i Saqqara och av byggandet i sten.", "en": "Djoser becomes king and begins the Third Dynasty. His architect Imhotep is regarded as the creator of the step pyramid at Saqqara and of building in stone.", "es": "Djoser se convierte en rey e inaugura la III dinastía. Su arquitecto Imhotep es considerado el creador de la pirámide escalonada de Saqqara y de la construcción en piedra.", "fr": "Djéser devient roi et inaugure la IIIe dynastie. Son architecte Imhotep est considéré comme le créateur de la pyramide à degrés de Saqqara et de la construction en pierre."},
+      "label": {"sv": "cirka 2686 f.Kr.", "en": "about 2686 BC", "es": "hacia 2686 a. C.", "fr": "vers 2686 av. J.-C.", "de": "um 2686 v. Chr."},
+      "title": {"sv": "Gamla riket börjar", "en": "The Old Kingdom begins", "es": "Comienza el Imperio Antiguo", "fr": "Le début de l’Ancien Empire", "de": "Das Alte Reich beginnt"},
+      "text": {"sv": "Djoser blir kung och inleder tredje dynastin. Hans arkitekt Imhotep räknas som skaparen av stegpyramiden i Saqqara och av byggandet i sten.", "en": "Djoser becomes king and begins the Third Dynasty. His architect Imhotep is regarded as the creator of the step pyramid at Saqqara and of building in stone.", "es": "Djoser se convierte en rey e inaugura la III dinastía. Su arquitecto Imhotep es considerado el creador de la pirámide escalonada de Saqqara y de la construcción en piedra.", "fr": "Djéser devient roi et inaugure la IIIe dynastie. Son architecte Imhotep est considéré comme le créateur de la pyramide à degrés de Saqqara et de la construction en pierre.", "de": "Djoser wird König und begründet die dritte Dynastie. Sein Architekt Imhotep gilt als Schöpfer der Stufenpyramide in Sakkara und als Begründer der Steinbauweise."},
       "sources": [
        "wp-old-kingdom-egypt"
       ],
-      "mapNote": {"sv": "Kartan visar gamla riket från 2500 f.Kr., med samma gräns hela tiden.", "en": "The map shows the Old Kingdom from 2500 BC, with the same border throughout.", "es": "El mapa muestra el Imperio Antiguo a partir de 2500 a. C., con la misma frontera todo el tiempo.", "fr": "La carte montre l’Ancien Empire à partir de 2500 av. J.-C., avec la même frontière pendant toute la période."}
+      "mapNote": {"sv": "Kartan visar gamla riket från 2500 f.Kr., med samma gräns hela tiden.", "en": "The map shows the Old Kingdom from 2500 BC, with the same border throughout.", "es": "El mapa muestra el Imperio Antiguo a partir de 2500 a. C., con la misma frontera todo el tiempo.", "fr": "La carte montre l’Ancien Empire à partir de 2500 av. J.-C., avec la même frontière pendant toute la période.", "de": "Die Karte zeigt das Alte Reich ab 2500 v. Chr. mit durchgehend unveränderter Grenze."}
      },
      {
       "year": -2588,
-      "label": {"sv": "2589 f.Kr.", "en": "2589 BC", "es": "2589 a. C.", "fr": "2589 av. J.-C."},
-      "title": {"sv": "Cheops blir kung", "en": "Cheops becomes king", "es": "Keops se convierte en rey", "fr": "Khéops devient roi"},
-      "text": {"sv": "Under fjärde dynastin når gamla riket sin höjdpunkt. Redan Snofru styr från Libyen till Sinai och Nubien, och hans son Cheops låter bygga den stora pyramiden i Giza.", "en": "Under the Fourth Dynasty the Old Kingdom reaches its peak. Sneferu already rules from Libya to Sinai and Nubia, and his son Cheops has the Great Pyramid built at Giza.", "es": "Bajo la IV dinastía, el Imperio Antiguo alcanza su apogeo. Ya Snefru gobierna desde Libia hasta el Sinaí y Nubia, y su hijo Keops manda construir la Gran Pirámide de Guiza.", "fr": "Sous la IVe dynastie, l’Ancien Empire atteint son apogée. Snéfrou régnait déjà de la Libye au Sinaï et à la Nubie, et son fils Khéops fait construire la grande pyramide de Gizeh."},
+      "label": {"sv": "2589 f.Kr.", "en": "2589 BC", "es": "2589 a. C.", "fr": "2589 av. J.-C.", "de": "2589 v. Chr."},
+      "title": {"sv": "Cheops blir kung", "en": "Cheops becomes king", "es": "Keops se convierte en rey", "fr": "Khéops devient roi", "de": "Cheops wird König"},
+      "text": {"sv": "Under fjärde dynastin når gamla riket sin höjdpunkt. Redan Snofru styr från Libyen till Sinai och Nubien, och hans son Cheops låter bygga den stora pyramiden i Giza.", "en": "Under the Fourth Dynasty the Old Kingdom reaches its peak. Sneferu already rules from Libya to Sinai and Nubia, and his son Cheops has the Great Pyramid built at Giza.", "es": "Bajo la IV dinastía, el Imperio Antiguo alcanza su apogeo. Ya Snefru gobierna desde Libia hasta el Sinaí y Nubia, y su hijo Keops manda construir la Gran Pirámide de Guiza.", "fr": "Sous la IVe dynastie, l’Ancien Empire atteint son apogée. Snéfrou régnait déjà de la Libye au Sinaï et à la Nubie, et son fils Khéops fait construire la grande pyramide de Gizeh.", "de": "Unter der vierten Dynastie erreicht das Alte Reich seinen Höhepunkt. Schon Snofru herrscht von Libyen bis zum Sinai und nach Nubien. Sein Sohn Cheops lässt die große Pyramide von Gizeh bauen."},
       "sources": [
        "wp-old-kingdom-egypt"
       ],
@@ -2554,13 +2554,13 @@
      },
      {
       "year": -2180,
-      "label": {"sv": "cirka 2181 f.Kr.", "en": "about 2181 BC", "es": "hacia 2181 a. C.", "fr": "vers 2181 av. J.-C."},
-      "title": {"sv": "Gamla riket upphör", "en": "The Old Kingdom ends", "es": "Termina el Imperio Antiguo", "fr": "La fin de l’Ancien Empire"},
-      "text": {"sv": "Guvernörerna i landskapen har tagit allt mer makt, och efter Pepi II:s död följer inbördeskrig. En torka hindrar Nilens översvämningar, och landet drabbas av svält.", "en": "The governors of the provinces have taken ever more power, and after Pepi II’s death civil war follows. A drought prevents the Nile’s floods, and the land is struck by famine.", "es": "Los gobernadores de las provincias han ido acumulando cada vez más poder, y tras la muerte de Pepi II sigue una guerra civil. Una sequía impide las crecidas del Nilo y el país sufre hambruna.", "fr": "Les gouverneurs des provinces ont pris de plus en plus de pouvoir, et une guerre civile éclate après la mort de Pépi II. Une sécheresse empêche les crues du Nil, et la famine frappe le pays."},
+      "label": {"sv": "cirka 2181 f.Kr.", "en": "about 2181 BC", "es": "hacia 2181 a. C.", "fr": "vers 2181 av. J.-C.", "de": "um 2181 v. Chr."},
+      "title": {"sv": "Gamla riket upphör", "en": "The Old Kingdom ends", "es": "Termina el Imperio Antiguo", "fr": "La fin de l’Ancien Empire", "de": "Das Alte Reich endet"},
+      "text": {"sv": "Guvernörerna i landskapen har tagit allt mer makt, och efter Pepi II:s död följer inbördeskrig. En torka hindrar Nilens översvämningar, och landet drabbas av svält.", "en": "The governors of the provinces have taken ever more power, and after Pepi II’s death civil war follows. A drought prevents the Nile’s floods, and the land is struck by famine.", "es": "Los gobernadores de las provincias han ido acumulando cada vez más poder, y tras la muerte de Pepi II sigue una guerra civil. Una sequía impide las crecidas del Nilo y el país sufre hambruna.", "fr": "Les gouverneurs des provinces ont pris de plus en plus de pouvoir, et une guerre civile éclate après la mort de Pépi II. Une sécheresse empêche les crues du Nil, et la famine frappe le pays.", "de": "Die Statthalter der Provinzen haben immer mehr Macht an sich gezogen. Nach dem Tod Pepis II. bricht ein Bürgerkrieg aus. Wegen einer Dürre bleiben die Nilüberschwemmungen aus und das Land leidet unter einer Hungersnot."},
       "sources": [
        "wp-old-kingdom-egypt"
       ],
-      "mapNote": {"sv": "Kartan visar gamla riket till och med 2201 f.Kr.", "en": "The map shows the Old Kingdom up to and including 2201 BC.", "es": "El mapa muestra el Imperio Antiguo hasta 2201 a. C. inclusive.", "fr": "La carte montre l’Ancien Empire jusqu’en 2201 av. J.-C. inclus."}
+      "mapNote": {"sv": "Kartan visar gamla riket till och med 2201 f.Kr.", "en": "The map shows the Old Kingdom up to and including 2201 BC.", "es": "El mapa muestra el Imperio Antiguo hasta 2201 a. C. inclusive.", "fr": "La carte montre l’Ancien Empire jusqu’en 2201 av. J.-C. inclus.", "de": "Die Karte zeigt das Alte Reich bis einschließlich 2201 v. Chr."}
      },
      {
       "year": -2054,
@@ -2632,30 +2632,30 @@
      },
      {
       "year": -1569,
-      "label": {"sv": "cirka 1570 f.Kr.", "en": "about 1570 BC", "es": "hacia 1570 a. C.", "fr": "vers 1570 av. J.-C."},
-      "title": {"sv": "Nya riket börjar", "en": "The New Kingdom begins", "es": "Comienza el Imperio Nuevo", "fr": "Le début du Nouvel Empire"},
-      "text": {"sv": "Ahmose I driver ut hyksos och grundar artonde dynastin. Egypten växer sedan in i Levanten och långt söderut i Nubien.", "en": "Ahmose I drives out the Hyksos and founds the Eighteenth Dynasty. Egypt then expands into the Levant and far south into Nubia.", "es": "Amosis I expulsa a los hicsos y funda la XVIII dinastía. Egipto se expande entonces hacia el Levante y muy al sur, en Nubia.", "fr": "Ahmôsis Ier chasse les Hyksôs et fonde la XVIIIe dynastie. L’Égypte s’étend ensuite au Levant et loin vers le sud en Nubie."},
+      "label": {"sv": "cirka 1570 f.Kr.", "en": "about 1570 BC", "es": "hacia 1570 a. C.", "fr": "vers 1570 av. J.-C.", "de": "um 1570 v. Chr."},
+      "title": {"sv": "Nya riket börjar", "en": "The New Kingdom begins", "es": "Comienza el Imperio Nuevo", "fr": "Le début du Nouvel Empire", "de": "Das Neue Reich beginnt"},
+      "text": {"sv": "Ahmose I driver ut hyksos och grundar artonde dynastin. Egypten växer sedan in i Levanten och långt söderut i Nubien.", "en": "Ahmose I drives out the Hyksos and founds the Eighteenth Dynasty. Egypt then expands into the Levant and far south into Nubia.", "es": "Amosis I expulsa a los hicsos y funda la XVIII dinastía. Egipto se expande entonces hacia el Levante y muy al sur, en Nubia.", "fr": "Ahmôsis Ier chasse les Hyksôs et fonde la XVIIIe dynastie. L’Égypte s’étend ensuite au Levant et loin vers le sud en Nubie.", "de": "Ahmose I. vertreibt die Hyksos und gründet die achtzehnte Dynastie. Danach reicht Ägyptens Herrschaft bis in die Levante und im Süden bis weit nach Nubien hinein."},
       "sources": [
        "wp-new-kingdom-egypt",
        "whe-new-kingdom-egypt"
       ],
-      "mapNote": {"sv": "Kartan visar nya riket från 1500 f.Kr.", "en": "The map shows the New Kingdom from 1500 BC.", "es": "El mapa muestra el Imperio Nuevo a partir de 1500 a. C.", "fr": "La carte montre le Nouvel Empire à partir de 1500 av. J.-C."}
+      "mapNote": {"sv": "Kartan visar nya riket från 1500 f.Kr.", "en": "The map shows the New Kingdom from 1500 BC.", "es": "El mapa muestra el Imperio Nuevo a partir de 1500 a. C.", "fr": "La carte montre le Nouvel Empire à partir de 1500 av. J.-C.", "de": "Die Karte zeigt das Neue Reich ab 1500 v. Chr."}
      },
      {
       "year": -1478,
-      "label": {"sv": "cirka 1479 f.Kr.", "en": "about 1479 BC", "es": "hacia 1479 a. C.", "fr": "vers 1479 av. J.-C."},
-      "title": {"sv": "Thutmosis III", "en": "Thutmose III", "es": "Tutmosis III", "fr": "Thoutmôsis III"},
-      "text": {"sv": "Thutmosis III styr först tillsammans med Hatshepsut och sedan ensam. Han gör minst 16 fälttåg på 20 år och erövrar stora delar av Främre Orienten, från Eufrat till Nubien.", "en": "Thutmose III rules first together with Hatshepsut and then alone. He makes at least 16 campaigns in 20 years and conquers large parts of the Near East, from the Euphrates to Nubia.", "es": "Tutmosis III gobierna primero junto con Hatshepsut y después en solitario. Realiza al menos 16 campañas en 20 años y conquista gran parte del Oriente Próximo, desde el Éufrates hasta Nubia.", "fr": "Thoutmôsis III règne d’abord avec Hatchepsout, puis seul. Il mène au moins 16 campagnes en 20 ans et conquiert de vastes parties du Proche-Orient, de l’Euphrate à la Nubie."},
+      "label": {"sv": "cirka 1479 f.Kr.", "en": "about 1479 BC", "es": "hacia 1479 a. C.", "fr": "vers 1479 av. J.-C.", "de": "um 1479 v. Chr."},
+      "title": {"sv": "Thutmosis III", "en": "Thutmose III", "es": "Tutmosis III", "fr": "Thoutmôsis III", "de": "Thutmosis III."},
+      "text": {"sv": "Thutmosis III styr först tillsammans med Hatshepsut och sedan ensam. Han gör minst 16 fälttåg på 20 år och erövrar stora delar av Främre Orienten, från Eufrat till Nubien.", "en": "Thutmose III rules first together with Hatshepsut and then alone. He makes at least 16 campaigns in 20 years and conquers large parts of the Near East, from the Euphrates to Nubia.", "es": "Tutmosis III gobierna primero junto con Hatshepsut y después en solitario. Realiza al menos 16 campañas en 20 años y conquista gran parte del Oriente Próximo, desde el Éufrates hasta Nubia.", "fr": "Thoutmôsis III règne d’abord avec Hatchepsout, puis seul. Il mène au moins 16 campagnes en 20 ans et conquiert de vastes parties du Proche-Orient, de l’Euphrate à la Nubie.", "de": "Thutmosis III. regiert zunächst gemeinsam mit Hatschepsut und dann allein. In 20 Jahren unternimmt er mindestens 16 Feldzüge und erobert große Teile des Vorderen Orients, vom Euphrat bis nach Nubien."},
       "sources": [
        "wp-new-kingdom-egypt"
       ],
-      "mapNote": {"sv": "Kartan visar en ökning med cirka 11 procent från 1400 f.Kr.", "en": "The map shows an increase of about 11 per cent from 1400 BC.", "es": "El mapa muestra un aumento de aproximadamente el 11 % a partir de 1400 a. C.", "fr": "La carte montre une augmentation d’environ 11 % à partir de 1400 av. J.-C."}
+      "mapNote": {"sv": "Kartan visar en ökning med cirka 11 procent från 1400 f.Kr.", "en": "The map shows an increase of about 11 per cent from 1400 BC.", "es": "El mapa muestra un aumento de aproximadamente el 11 % a partir de 1400 a. C.", "fr": "La carte montre une augmentation d’environ 11 % à partir de 1400 av. J.-C.", "de": "Die Karte zeigt ab 1400 v. Chr. eine Zunahme um rund 11 Prozent."}
      },
      {
       "year": -1273,
-      "label": {"sv": "maj 1274 f.Kr.", "en": "May 1274 BC", "es": "mayo de 1274 a. C.", "fr": "mai 1274 av. J.-C."},
-      "title": {"sv": "Slaget vid Kadesh", "en": "The Battle of Kadesh", "es": "La batalla de Kadesh", "fr": "La bataille de Qadesh"},
-      "text": {"sv": "Ramses II försöker återta områden i Levanten från hettiterna. Slaget vid Kadesh slutar oavgjort, båda sidor gör anspråk på seger, och till sist sluter rikena fred.", "en": "Ramesses II tries to retake territories in the Levant from the Hittites. The Battle of Kadesh ends in a draw, both sides claim victory, and in the end the empires make peace.", "es": "Ramsés II intenta recuperar territorios del Levante a los hititas. La batalla de Kadesh termina en tablas, ambos bandos reclaman la victoria y, al final, los imperios firman la paz.", "fr": "Ramsès II tente de reprendre aux Hittites des territoires au Levant. La bataille de Qadesh se termine sans vainqueur, les deux camps revendiquent la victoire et les empires finissent par conclure la paix."},
+      "label": {"sv": "maj 1274 f.Kr.", "en": "May 1274 BC", "es": "mayo de 1274 a. C.", "fr": "mai 1274 av. J.-C.", "de": "Mai 1274 v. Chr."},
+      "title": {"sv": "Slaget vid Kadesh", "en": "The Battle of Kadesh", "es": "La batalla de Kadesh", "fr": "La bataille de Qadesh", "de": "Die Schlacht bei Kadesch"},
+      "text": {"sv": "Ramses II försöker återta områden i Levanten från hettiterna. Slaget vid Kadesh slutar oavgjort, båda sidor gör anspråk på seger, och till sist sluter rikena fred.", "en": "Ramesses II tries to retake territories in the Levant from the Hittites. The Battle of Kadesh ends in a draw, both sides claim victory, and in the end the empires make peace.", "es": "Ramsés II intenta recuperar territorios del Levante a los hititas. La batalla de Kadesh termina en tablas, ambos bandos reclaman la victoria y, al final, los imperios firman la paz.", "fr": "Ramsès II tente de reprendre aux Hittites des territoires au Levant. La bataille de Qadesh se termine sans vainqueur, les deux camps revendiquent la victoire et les empires finissent par conclure la paix.", "de": "Ramses II. versucht, Gebiete in der Levante von den Hethitern zurückzuerobern. Die Schlacht bei Kadesch endet unentschieden. Beide Seiten beanspruchen den Sieg für sich. Schließlich schließen die Reiche Frieden."},
       "sources": [
        "wp-new-kingdom-egypt",
        "wp-battle-of-kadesh"
@@ -2667,17 +2667,17 @@
      },
      {
       "year": -1068,
-      "label": {"sv": "cirka 1069 f.Kr.", "en": "about 1069 BC", "es": "hacia 1069 a. C.", "fr": "vers 1069 av. J.-C."},
-      "title": {"sv": "Nya riket upphör", "en": "The New Kingdom ends", "es": "Termina el Imperio Nuevo", "fr": "La fin du Nouvel Empire"},
-      "text": {"sv": "Anfall från libyer och sjöfolken har försvagat riket, och Amonprästerna tar till sist kontroll över tronen.", "en": "Attacks from Libyans and the Sea Peoples have weakened the empire, and the priests of Amun finally take control of the throne.", "es": "Los ataques de los libios y de los Pueblos del Mar han debilitado el imperio, y los sacerdotes de Amón acaban tomando el control del trono.", "fr": "Les attaques des Libyens et des peuples de la mer ont affaibli l’empire, et les prêtres d’Amon finissent par prendre le contrôle du trône."},
+      "label": {"sv": "cirka 1069 f.Kr.", "en": "about 1069 BC", "es": "hacia 1069 a. C.", "fr": "vers 1069 av. J.-C.", "de": "um 1069 v. Chr."},
+      "title": {"sv": "Nya riket upphör", "en": "The New Kingdom ends", "es": "Termina el Imperio Nuevo", "fr": "La fin du Nouvel Empire", "de": "Das Neue Reich endet"},
+      "text": {"sv": "Anfall från libyer och sjöfolken har försvagat riket, och Amonprästerna tar till sist kontroll över tronen.", "en": "Attacks from Libyans and the Sea Peoples have weakened the empire, and the priests of Amun finally take control of the throne.", "es": "Los ataques de los libios y de los Pueblos del Mar han debilitado el imperio, y los sacerdotes de Amón acaban tomando el control del trono.", "fr": "Les attaques des Libyens et des peuples de la mer ont affaibli l’empire, et les prêtres d’Amon finissent par prendre le contrôle du trône.", "de": "Angriffe der Libyer und der Seevölker haben das Reich geschwächt. Schließlich übernehmen die Amunpriester die Kontrolle über den Thron."},
       "sources": [
        "wp-new-kingdom-egypt",
        "whe-new-kingdom-egypt"
       ],
-      "mapNote": {"sv": "Kartan visar nya riket till och med 801 f.Kr., från 1000 f.Kr. med ungefär halva ytan.", "en": "The map shows the New Kingdom up to and including 801 BC, from 1000 BC with about half the area.", "es": "El mapa muestra el Imperio Nuevo hasta 801 a. C. inclusive, y desde 1000 a. C. con aproximadamente la mitad de la superficie.", "fr": "La carte montre le Nouvel Empire jusqu’en 801 av. J.-C. inclus, avec environ la moitié de sa superficie à partir de 1000 av. J.-C."}
+      "mapNote": {"sv": "Kartan visar nya riket till och med 801 f.Kr., från 1000 f.Kr. med ungefär halva ytan.", "en": "The map shows the New Kingdom up to and including 801 BC, from 1000 BC with about half the area.", "es": "El mapa muestra el Imperio Nuevo hasta 801 a. C. inclusive, y desde 1000 a. C. con aproximadamente la mitad de la superficie.", "fr": "La carte montre le Nouvel Empire jusqu’en 801 av. J.-C. inclus, avec environ la moitié de sa superficie à partir de 1000 av. J.-C.", "de": "Die Karte zeigt das Neue Reich bis einschließlich 801 v. Chr., ab 1000 v. Chr. mit etwa halb so großer Fläche."}
      }
     ],
-    "mapNote": {"sv": "Källorna anger gamla riket till cirka 2686–2181 f.Kr. (World History Encyclopedia cirka 2613–2181), mellersta riket till cirka 2055–1650 f.Kr. (eller till cirka 1782 eller 1700, beroende på definition) och nya riket till cirka 1570–1069 f.Kr. Kartan visar gamla riket 2500–2201 f.Kr., mellersta riket 2000–1601 f.Kr. och nya riket 1500–801 f.Kr.", "en": "The sources give the Old Kingdom as about 2686–2181 BC (World History Encyclopedia about 2613–2181), the Middle Kingdom as about 2055–1650 BC (or to about 1782 or 1700, depending on the definition) and the New Kingdom as about 1570–1069 BC. The map shows the Old Kingdom 2500–2201 BC, the Middle Kingdom 2000–1601 BC and the New Kingdom 1500–801 BC.", "es": "Las fuentes sitúan el Imperio Antiguo hacia 2686–2181 a. C. (World History Encyclopedia hacia 2613–2181), el Imperio Medio hacia 2055–1650 a. C. (o hasta hacia 1782 o 1700, según la definición) y el Imperio Nuevo hacia 1570–1069 a. C. El mapa muestra el Imperio Antiguo en 2500–2201 a. C., el Imperio Medio en 2000–1601 a. C. y el Imperio Nuevo en 1500–801 a. C.", "fr": "Les sources situent l’Ancien Empire vers 2686–2181 av. J.-C. (World History Encyclopedia vers 2613–2181), le Moyen Empire vers 2055–1650 av. J.-C. (ou jusqu’à environ 1782 ou 1700, selon la définition) et le Nouvel Empire vers 1570–1069 av. J.-C. La carte montre l’Ancien Empire en 2500–2201 av. J.-C., le Moyen Empire en 2000–1601 av. J.-C. et le Nouvel Empire en 1500–801 av. J.-C."},
+    "mapNote": {"sv": "Källorna anger gamla riket till cirka 2686–2181 f.Kr. (World History Encyclopedia cirka 2613–2181), mellersta riket till cirka 2055–1650 f.Kr. (eller till cirka 1782 eller 1700, beroende på definition) och nya riket till cirka 1570–1069 f.Kr. Kartan visar gamla riket 2500–2201 f.Kr., mellersta riket 2000–1601 f.Kr. och nya riket 1500–801 f.Kr.", "en": "The sources give the Old Kingdom as about 2686–2181 BC (World History Encyclopedia about 2613–2181), the Middle Kingdom as about 2055–1650 BC (or to about 1782 or 1700, depending on the definition) and the New Kingdom as about 1570–1069 BC. The map shows the Old Kingdom 2500–2201 BC, the Middle Kingdom 2000–1601 BC and the New Kingdom 1500–801 BC.", "es": "Las fuentes sitúan el Imperio Antiguo hacia 2686–2181 a. C. (World History Encyclopedia hacia 2613–2181), el Imperio Medio hacia 2055–1650 a. C. (o hasta hacia 1782 o 1700, según la definición) y el Imperio Nuevo hacia 1570–1069 a. C. El mapa muestra el Imperio Antiguo en 2500–2201 a. C., el Imperio Medio en 2000–1601 a. C. y el Imperio Nuevo en 1500–801 a. C.", "fr": "Les sources situent l’Ancien Empire vers 2686–2181 av. J.-C. (World History Encyclopedia vers 2613–2181), le Moyen Empire vers 2055–1650 av. J.-C. (ou jusqu’à environ 1782 ou 1700, selon la définition) et le Nouvel Empire vers 1570–1069 av. J.-C. La carte montre l’Ancien Empire en 2500–2201 av. J.-C., le Moyen Empire en 2000–1601 av. J.-C. et le Nouvel Empire en 1500–801 av. J.-C.", "de": "Den Quellen zufolge bestand das Alte Reich etwa 2686–2181 v. Chr. (laut World History Encyclopedia etwa 2613–2181), das Mittlere Reich etwa 2055–1650 v. Chr. (je nach Definition auch bis etwa 1782 oder 1700) und das Neue Reich etwa 1570–1069 v. Chr. Die Karte zeigt das Alte Reich für 2500–2201 v. Chr., das Mittlere Reich für 2000–1601 v. Chr. und das Neue Reich für 1500–801 v. Chr."},
     "sources": [
      "wp-old-kingdom-egypt",
      "wp-middle-kingdom-egypt",
@@ -2691,7 +2691,7 @@
    "symbol": "pschent",
    "capitals": [
     {
-     "name": {"sv": "Memfis", "en": "Memphis", "es": "Menfis", "fr": "Memphis"},
+     "name": {"sv": "Memfis", "en": "Memphis", "es": "Menfis", "fr": "Memphis", "de": "Memphis"},
      "wikidata": "Q5715",
      "at": [
       31.251,
@@ -2705,7 +2705,7 @@
      "review": "two-sources"
     },
     {
-     "name": {"sv": "Thebe", "en": "Thebes", "es": "Tebas", "fr": "Thèbes"},
+     "name": {"sv": "Thebe", "en": "Thebes", "es": "Tebas", "fr": "Thèbes", "de": "Theben"},
      "wikidata": "Q101583",
      "at": [
       32.61,
@@ -2720,7 +2720,7 @@
      "review": "two-sources"
     },
     {
-     "name": {"sv": "Amarna", "en": "Amarna", "es": "Amarna", "fr": "Amarna"},
+     "name": {"sv": "Amarna", "en": "Amarna", "es": "Amarna", "fr": "Amarna", "de": "Amarna"},
      "wikidata": "Q5736",
      "at": [
       30.906,
@@ -2736,7 +2736,7 @@
      "review": "two-sources"
     },
     {
-     "name": {"sv": "Thebe", "en": "Thebes", "es": "Tebas", "fr": "Thèbes"},
+     "name": {"sv": "Thebe", "en": "Thebes", "es": "Tebas", "fr": "Thèbes", "de": "Theben"},
      "wikidata": "Q101583",
      "at": [
       32.61,
@@ -2750,10 +2750,10 @@
       "wikidata"
      ],
      "review": "source-checked",
-     "note": {"sv": "Åren för Thebe efter Amarnatiden, Pi-Ramesses och Memfis kommer bara från Wikidata; faktarutans källa nämner städerna i den ordningen men utan årtal.", "en": "The years for Thebes after the Amarna period, Pi-Ramesses and Memphis come only from Wikidata; the fact box’s source mentions the cities in that order but without years.", "es": "Los años de Tebas después del período de Amarna, de Pi-Ramsés y de Menfis proceden solo de Wikidata; la fuente del recuadro de datos menciona las ciudades en ese orden, pero sin años.", "fr": "Les années pour Thèbes après la période amarnienne, Pi-Ramsès et Memphis proviennent uniquement de Wikidata ; la source de la fiche cite les villes dans cet ordre, mais sans dates."}
+     "note": {"sv": "Åren för Thebe efter Amarnatiden, Pi-Ramesses och Memfis kommer bara från Wikidata; faktarutans källa nämner städerna i den ordningen men utan årtal.", "en": "The years for Thebes after the Amarna period, Pi-Ramesses and Memphis come only from Wikidata; the fact box’s source mentions the cities in that order but without years.", "es": "Los años de Tebas después del período de Amarna, de Pi-Ramsés y de Menfis proceden solo de Wikidata; la fuente del recuadro de datos menciona las ciudades en ese orden, pero sin años.", "fr": "Les années pour Thèbes après la période amarnienne, Pi-Ramsès et Memphis proviennent uniquement de Wikidata ; la source de la fiche cite les villes dans cet ordre, mais sans dates.", "de": "Die Jahresangaben für Theben nach der Amarnazeit, Pi-Ramesse und Memphis stammen allein aus Wikidata. Die Quelle des Faktenkastens nennt die Städte in dieser Reihenfolge, aber ohne Jahreszahlen."}
     },
     {
-     "name": {"sv": "Pi-Ramses", "en": "Pi-Ramesses", "es": "Pi-Ramsés", "fr": "Pi-Ramsès"},
+     "name": {"sv": "Pi-Ramses", "en": "Pi-Ramesses", "es": "Pi-Ramsés", "fr": "Pi-Ramsès", "de": "Pi-Ramesse"},
      "wikidata": "Q937930",
      "at": [
       31.834,
@@ -2767,10 +2767,10 @@
       "wikidata"
      ],
      "review": "source-checked",
-     "note": {"sv": "Åren för Thebe efter Amarnatiden, Pi-Ramesses och Memfis kommer bara från Wikidata; faktarutans källa nämner städerna i den ordningen men utan årtal.", "en": "The years for Thebes after the Amarna period, Pi-Ramesses and Memphis come only from Wikidata; the fact box’s source mentions the cities in that order but without years.", "es": "Los años de Tebas después del período de Amarna, de Pi-Ramsés y de Menfis proceden solo de Wikidata; la fuente del recuadro de datos menciona las ciudades en ese orden, pero sin años.", "fr": "Les années pour Thèbes après la période amarnienne, Pi-Ramsès et Memphis proviennent uniquement de Wikidata ; la source de la fiche cite les villes dans cet ordre, mais sans dates."}
+     "note": {"sv": "Åren för Thebe efter Amarnatiden, Pi-Ramesses och Memfis kommer bara från Wikidata; faktarutans källa nämner städerna i den ordningen men utan årtal.", "en": "The years for Thebes after the Amarna period, Pi-Ramesses and Memphis come only from Wikidata; the fact box’s source mentions the cities in that order but without years.", "es": "Los años de Tebas después del período de Amarna, de Pi-Ramsés y de Menfis proceden solo de Wikidata; la fuente del recuadro de datos menciona las ciudades en ese orden, pero sin años.", "fr": "Les années pour Thèbes après la période amarnienne, Pi-Ramsès et Memphis proviennent uniquement de Wikidata ; la source de la fiche cite les villes dans cet ordre, mais sans dates.", "de": "Die Jahresangaben für Theben nach der Amarnazeit, Pi-Ramesse und Memphis stammen allein aus Wikidata. Die Quelle des Faktenkastens nennt die Städte in dieser Reihenfolge, aber ohne Jahreszahlen."}
     },
     {
-     "name": {"sv": "Memfis", "en": "Memphis", "es": "Menfis", "fr": "Memphis"},
+     "name": {"sv": "Memfis", "en": "Memphis", "es": "Menfis", "fr": "Memphis", "de": "Memphis"},
      "wikidata": "Q5715",
      "at": [
       31.251,
@@ -2783,7 +2783,7 @@
       "wikidata"
      ],
      "review": "source-checked",
-     "note": {"sv": "Åren för Thebe efter Amarnatiden, Pi-Ramesses och Memfis kommer bara från Wikidata; faktarutans källa nämner städerna i den ordningen men utan årtal.", "en": "The years for Thebes after the Amarna period, Pi-Ramesses and Memphis come only from Wikidata; the fact box’s source mentions the cities in that order but without years.", "es": "Los años de Tebas después del período de Amarna, de Pi-Ramsés y de Menfis proceden solo de Wikidata; la fuente del recuadro de datos menciona las ciudades en ese orden, pero sin años.", "fr": "Les années pour Thèbes après la période amarnienne, Pi-Ramsès et Memphis proviennent uniquement de Wikidata ; la source de la fiche cite les villes dans cet ordre, mais sans dates."}
+     "note": {"sv": "Åren för Thebe efter Amarnatiden, Pi-Ramesses och Memfis kommer bara från Wikidata; faktarutans källa nämner städerna i den ordningen men utan årtal.", "en": "The years for Thebes after the Amarna period, Pi-Ramesses and Memphis come only from Wikidata; the fact box’s source mentions the cities in that order but without years.", "es": "Los años de Tebas después del período de Amarna, de Pi-Ramsés y de Menfis proceden solo de Wikidata; la fuente del recuadro de datos menciona las ciudades en ese orden, pero sin años.", "fr": "Les années pour Thèbes après la période amarnienne, Pi-Ramsès et Memphis proviennent uniquement de Wikidata ; la source de la fiche cite les villes dans cet ordre, mais sans dates.", "de": "Die Jahresangaben für Theben nach der Amarnazeit, Pi-Ramesse und Memphis stammen allein aus Wikidata. Die Quelle des Faktenkastens nennt die Städte in dieser Reihenfolge, aber ohne Jahreszahlen."}
     }
    ]
   },
@@ -2792,7 +2792,8 @@
    "name": {
     "sv": "Assyriska riket",
     "en": "Assyria",
-    "es": "Imperio asirio"
+    "es": "Imperio asirio",
+    "de": "Assyrisches Reich"
    },
    "color": "#6170bd",
    "from": -1799,
@@ -2804,7 +2805,8 @@
      "name": {
       "sv": "Assyrien",
       "en": "Assyria",
-      "es": "Asiria"
+      "es": "Asiria",
+      "de": "Assyrien"
      },
      "sources": [
       "cliopatria"
@@ -2816,7 +2818,8 @@
      "name": {
       "sv": "Nyassyriska riket",
       "en": "Neo-Assyrian Empire",
-      "es": "Imperio neoasirio"
+      "es": "Imperio neoasirio",
+      "de": "Neuassyrisches Reich"
      },
      "sources": [
       "cliopatria"
@@ -2828,91 +2831,106 @@
     "summary": {
      "sv": "Assyrien var en stormakt med centrum kring staden Assur i norra Mesopotamien, i dagens Irak. Under den nyassyriska tiden (911–609 f.Kr.) blev det det största rike världen dittills hade sett. Kartan visar både det äldre Assyrien och det nyassyriska riket.",
      "en": "Assyria was a great power centred on the city of Assur in northern Mesopotamia, in present-day Iraq. During the Neo-Assyrian period (911–609 BC) it became the largest empire the world had seen up to then. The map shows both the older Assyria and the Neo-Assyrian Empire.",
-     "es": "Asiria fue una gran potencia con centro en la ciudad de Assur, en el norte de Mesopotamia, en el actual Irak. Durante el período neoasirio (911–609 a. C.) se convirtió en el mayor imperio que el mundo había visto hasta entonces. El mapa muestra tanto la Asiria más antigua como el Imperio neoasirio."
+     "es": "Asiria fue una gran potencia con centro en la ciudad de Assur, en el norte de Mesopotamia, en el actual Irak. Durante el período neoasirio (911–609 a. C.) se convirtió en el mayor imperio que el mundo había visto hasta entonces. El mapa muestra tanto la Asiria más antigua como el Imperio neoasirio.",
+     "de": "Assyrien war eine Großmacht mit ihrem Zentrum um die Stadt Assur im Norden Mesopotamiens, im heutigen Irak. In neuassyrischer Zeit (911–609 v. Chr.) wurde es zum größten Reich, das die Welt bis dahin gesehen hatte. Die Karte zeigt sowohl das ältere Assyrien als auch das Neuassyrische Reich."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
        "en": "When and where it arose",
-       "es": "Cuándo y dónde surgió"
+       "es": "Cuándo y dónde surgió",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Staden Assur grundades cirka 2600 f.Kr. men blev självständig först omkring 2025 f.Kr. Under Ashur-uballit I på 1300-talet f.Kr. växte det mellanassyriska riket fram. Den nyassyriska tiden räknas från Adad-nirari II:s trontillträde 911 f.Kr.; World History Encyclopedia anger 912 f.Kr.",
        "en": "The city of Assur was founded about 2600 BC but became independent only around 2025 BC. Under Ashur-uballit I in the 14th century BC the Middle Assyrian Empire emerged. The Neo-Assyrian period is counted from Adad-nirari II’s accession in 911 BC; World History Encyclopedia gives 912 BC.",
-       "es": "La ciudad de Assur fue fundada hacia 2600 a. C., pero se hizo independiente solo hacia 2025 a. C. Bajo Ashur-uballit I, en el siglo XIV a. C., surgió el Imperio medioasirio. El período neoasirio se cuenta desde el ascenso al trono de Adad-nirari II en 911 a. C.; la World History Encyclopedia indica 912 a. C."
+       "es": "La ciudad de Assur fue fundada hacia 2600 a. C., pero se hizo independiente solo hacia 2025 a. C. Bajo Ashur-uballit I, en el siglo XIV a. C., surgió el Imperio medioasirio. El período neoasirio se cuenta desde el ascenso al trono de Adad-nirari II en 911 a. C.; la World History Encyclopedia indica 912 a. C.",
+       "de": "Die Stadt Assur wurde um 2600 v. Chr. gegründet, wurde aber erst um 2025 v. Chr. unabhängig. Unter Assur-uballit I. entstand im 14. Jahrhundert v. Chr. das Mittelassyrische Reich. Als Beginn der neuassyrischen Zeit gilt der Regierungsantritt Adad-niraris II. im Jahr 911 v. Chr. Die World History Encyclopedia nennt 912 v. Chr."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
        "en": "How it ended",
-       "es": "Cómo terminó"
+       "es": "Cómo terminó",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Försvagat av inbördeskrig erövrades riket av babylonier och meder: Assur föll 614, Nineve 612 och Harran 609 f.Kr. Varför ett så mäktigt rike föll så snabbt diskuteras fortfarande.",
        "en": "Weakened by civil wars, the empire was conquered by Babylonians and Medes: Assur fell in 614, Nineveh in 612 and Harran in 609 BC. Why such a mighty empire fell so quickly is still debated.",
-       "es": "Debilitado por guerras civiles, el imperio fue conquistado por babilonios y medos: Assur cayó en 614, Nínive en 612 y Harrán en 609 a. C. Por qué un imperio tan poderoso cayó tan rápido sigue debatiéndose."
+       "es": "Debilitado por guerras civiles, el imperio fue conquistado por babilonios y medos: Assur cayó en 614, Nínive en 612 y Harrán en 609 a. C. Por qué un imperio tan poderoso cayó tan rápido sigue debatiéndose.",
+       "de": "Durch Bürgerkriege geschwächt, wurde das Reich von Babyloniern und Medern erobert. Assur fiel 614, Ninive 612 und Harran 609 v. Chr. Warum ein so mächtiges Reich so schnell zusammenbrach, wird bis heute diskutiert."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
        "en": "Capitals",
-       "es": "Capitales"
+       "es": "Capitales",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Assur, Nimrud (från 879 f.Kr.), Dur-Sharrukin (706–705 f.Kr.), Nineve (705–612 f.Kr.) och till sist Harran (612–609 f.Kr.).",
        "en": "Assur, Nimrud (from 879 BC), Dur-Sharrukin (706–705 BC), Nineveh (705–612 BC) and finally Harran (612–609 BC).",
-       "es": "Assur, Nimrud (desde 879 a. C.), Dur-Sharrukin (706–705 a. C.), Nínive (705–612 a. C.) y, por último, Harrán (612–609 a. C.)."
+       "es": "Assur, Nimrud (desde 879 a. C.), Dur-Sharrukin (706–705 a. C.), Nínive (705–612 a. C.) y, por último, Harrán (612–609 a. C.).",
+       "de": "Assur, Nimrud (ab 879 v. Chr.), Dur-Scharrukin (706–705 v. Chr.), Ninive (705–612 v. Chr.) und schließlich Harran (612–609 v. Chr.)."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
        "en": "Famous rulers",
-       "es": "Gobernantes célebres"
+       "es": "Gobernantes célebres",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Shamshi-Adad I (cirka 1808–1776 f.Kr.), Tukulti-Ninurta I (cirka 1243–1207 f.Kr.), Ashurnasirpal II (883–859), Tiglath-Pileser III (745–727), Sargon II (722–705), Sanherib (705–681), Asarhaddon (681–669) och Assurbanipal (669–631 f.Kr.).",
        "en": "Shamshi-Adad I (about 1808–1776 BC), Tukulti-Ninurta I (about 1243–1207 BC), Ashurnasirpal II (883–859), Tiglath-Pileser III (745–727), Sargon II (722–705), Sennacherib (705–681), Esarhaddon (681–669) and Ashurbanipal (669–631 BC).",
-       "es": "Shamshi-Adad I (aproximadamente 1808–1776 a. C.), Tukulti-Ninurta I (aproximadamente 1243–1207 a. C.), Ashurnasirpal II (883–859), Tiglatpileser III (745–727), Sargón II (722–705), Senaquerib (705–681), Asarhadón (681–669) y Asurbanipal (669–631 a. C.)."
+       "es": "Shamshi-Adad I (aproximadamente 1808–1776 a. C.), Tukulti-Ninurta I (aproximadamente 1243–1207 a. C.), Ashurnasirpal II (883–859), Tiglatpileser III (745–727), Sargón II (722–705), Senaquerib (705–681), Asarhadón (681–669) y Asurbanipal (669–631 a. C.).",
+       "de": "Schamschi-Adad I. (um 1808–1776 v. Chr.), Tukulti-Ninurta I. (um 1243–1207 v. Chr.), Assurnasirpal II. (883–859), Tiglat-Pileser III. (745–727), Sargon II. (722–705), Sanherib (705–681), Asarhaddon (681–669) und Assurbanipal (669–631 v. Chr.)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
        "en": "Greatest extent",
-       "es": "Mayor extensión"
+       "es": "Mayor extensión",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Under Asarhaddon, som erövrade Egypten 671 f.Kr. Wikipedias faktaruta anger cirka 1,4 miljoner km² år 670 f.Kr. Riket styrde då hela Mesopotamien, Levanten och Egypten och delar av Anatolien, Arabien och dagens Iran och Armenien.",
        "en": "Under Esarhaddon, who conquered Egypt in 671 BC. Wikipedia’s fact box gives about 1.4 million km² in 670 BC. The empire then ruled all of Mesopotamia, the Levant and Egypt and parts of Anatolia, Arabia and present-day Iran and Armenia.",
-       "es": "Bajo Asarhadón, que conquistó Egipto en 671 a. C. El recuadro de datos de Wikipedia indica aproximadamente 1,4 millones de km² en 670 a. C. El imperio gobernaba entonces toda Mesopotamia, el Levante y Egipto, y partes de Anatolia, Arabia y de los actuales Irán y Armenia."
+       "es": "Bajo Asarhadón, que conquistó Egipto en 671 a. C. El recuadro de datos de Wikipedia indica aproximadamente 1,4 millones de km² en 670 a. C. El imperio gobernaba entonces toda Mesopotamia, el Levante y Egipto, y partes de Anatolia, Arabia y de los actuales Irán y Armenia.",
+       "de": "Unter Asarhaddon, der 671 v. Chr. Ägypten eroberte. Die Infobox bei Wikipedia gibt für 670 v. Chr. rund 1,4 Millionen km² an. Das Reich beherrschte damals ganz Mesopotamien, die Levante und Ägypten sowie Teile Anatoliens, Arabiens, des heutigen Iran und des heutigen Armeniens."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
        "en": "Language and religion",
-       "es": "Idioma y religión"
+       "es": "Idioma y religión",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Akkadiska och rikssarameiska. Arameiskan blev regionens gemensamma språk, bland annat för att riket flyttade delar av erövrade folk till andra provinser. Mesopotamisk religion.",
        "en": "Akkadian and Imperial Aramaic. Aramaic became the common language of the region, among other reasons because the empire moved parts of conquered peoples to other provinces. Mesopotamian religion.",
-       "es": "Acadio y arameo imperial. El arameo se convirtió en el idioma común de la región, entre otras razones porque el imperio trasladaba a parte de los pueblos conquistados a otras provincias. Religión mesopotámica."
+       "es": "Acadio y arameo imperial. El arameo se convirtió en el idioma común de la región, entre otras razones porque el imperio trasladaba a parte de los pueblos conquistados a otras provincias. Religión mesopotámica.",
+       "de": "Akkadisch und Reichsaramäisch. Aramäisch wurde zur gemeinsamen Sprache der Region, unter anderem weil das Reich Teile der unterworfenen Völker in andere Provinzen umsiedelte. Mesopotamische Religion."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
        "en": "More facts",
-       "es": "Más datos"
+       "es": "Más datos",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Riket hade ett system av vägar och reläposter för budbärare, och officiella meddelanden gick inte fortare i Mellanöstern förrän på 1800-talet. Assurbanipals bibliotek, det största i Mesopotamiens historia, hade mer än 30 000 dokument.",
        "en": "The empire had a system of roads and relay posts for messengers, and official messages did not travel faster in the Middle East until the 19th century. Ashurbanipal’s library, the largest in the history of Mesopotamia, held more than 30,000 documents.",
-       "es": "El imperio tenía un sistema de caminos y postas de relevo para mensajeros, y los mensajes oficiales no viajaron más rápido en Oriente Medio hasta el siglo XIX. La biblioteca de Asurbanipal, la mayor de la historia de Mesopotamia, contenía más de 30 000 documentos."
+       "es": "El imperio tenía un sistema de caminos y postas de relevo para mensajeros, y los mensajes oficiales no viajaron más rápido en Oriente Medio hasta el siglo XIX. La biblioteca de Asurbanipal, la mayor de la historia de Mesopotamia, contenía más de 30 000 documentos.",
+       "de": "Das Reich besaß ein Netz von Straßen und Wechselstationen für Boten. Erst im 19. Jahrhundert wurden amtliche Nachrichten im Nahen Osten schneller übermittelt. Die Bibliothek Assurbanipals, die größte in der Geschichte Mesopotamiens, umfasste mehr als 30.000 Dokumente."
       }
      }
     ],
@@ -2922,17 +2940,20 @@
       "label": {
        "sv": "cirka 1363 f.Kr.",
        "en": "about 1363 BC",
-       "es": "hacia 1363 a. C."
+       "es": "hacia 1363 a. C.",
+       "de": "um 1363 v. Chr."
       },
       "title": {
        "sv": "Mellanassyriska riket",
        "en": "The Middle Assyrian Empire",
-       "es": "El Imperio medioasirio"
+       "es": "El Imperio medioasirio",
+       "de": "Mittelassyrisches Reich"
       },
       "text": {
        "sv": "Under Ashur-uballit I växer Assyrien från stadsstat till stormakt, ett av de två stora rikena i Mesopotamien vid sidan av Babylonien.",
        "en": "Under Ashur-uballit I Assyria grows from a city-state into a great power, one of the two major empires in Mesopotamia alongside Babylonia.",
-       "es": "Bajo Ashur-uballit I, Asiria pasa de ciudad-estado a gran potencia, uno de los dos grandes imperios de Mesopotamia junto con Babilonia."
+       "es": "Bajo Ashur-uballit I, Asiria pasa de ciudad-estado a gran potencia, uno de los dos grandes imperios de Mesopotamia junto con Babilonia.",
+       "de": "Unter Assur-uballit I. wächst Assyrien vom Stadtstaat zur Großmacht und wird neben Babylonien eines der beiden großen Reiche Mesopotamiens."
       },
       "sources": [
        "wp-assyria"
@@ -2940,7 +2961,8 @@
       "mapNote": {
        "sv": "Kartan visar den stora tillväxten först från 1300 f.Kr.",
        "en": "The map shows the great growth only from 1300 BC.",
-       "es": "El mapa muestra el gran crecimiento solo a partir de 1300 a. C."
+       "es": "El mapa muestra el gran crecimiento solo a partir de 1300 a. C.",
+       "de": "Die Karte zeigt die starke Ausdehnung erst ab 1300 v. Chr."
       }
      },
      {
@@ -2948,17 +2970,20 @@
       "label": {
        "sv": "911 f.Kr.",
        "en": "911 BC",
-       "es": "911 a. C."
+       "es": "911 a. C.",
+       "de": "911 v. Chr."
       },
       "title": {
        "sv": "Nyassyriska tiden börjar",
        "en": "The Neo-Assyrian period begins",
-       "es": "Comienza el período neoasirio"
+       "es": "Comienza el período neoasirio",
+       "de": "Die neuassyrische Zeit beginnt"
       },
       "text": {
        "sv": "Adad-nirari II blir kung. Han och hans efterträdare återtar de områden i norra Mesopotamien, östra Anatolien och Levanten som gått förlorade på 1000-talet f.Kr.",
        "en": "Adad-nirari II becomes king. He and his successors retake the territories in northern Mesopotamia, eastern Anatolia and the Levant that had been lost in the 11th century BC.",
-       "es": "Adad-nirari II se convierte en rey. Él y sus sucesores recuperan los territorios del norte de Mesopotamia, el este de Anatolia y el Levante que se habían perdido en el siglo XI a. C."
+       "es": "Adad-nirari II se convierte en rey. Él y sus sucesores recuperan los territorios del norte de Mesopotamia, el este de Anatolia y el Levante que se habían perdido en el siglo XI a. C.",
+       "de": "Adad-nirari II. wird König. Er und seine Nachfolger erobern die Gebiete in Nordmesopotamien, Ostanatolien und der Levante zurück, die im 11. Jahrhundert v. Chr. verloren gegangen waren."
       },
       "sources": [
        "wp-neo-assyrian-empire",
@@ -2967,7 +2992,8 @@
       "mapNote": {
        "sv": "Kartan visar Assyrien mycket litet 1000–901 f.Kr. och det nyassyriska riket från 900 f.Kr.",
        "en": "The map shows Assyria as very small in 1000–901 BC and the Neo-Assyrian Empire from 900 BC.",
-       "es": "El mapa muestra Asiria muy pequeña en 1000–901 a. C. y el Imperio neoasirio a partir de 900 a. C."
+       "es": "El mapa muestra Asiria muy pequeña en 1000–901 a. C. y el Imperio neoasirio a partir de 900 a. C.",
+       "de": "Die Karte zeigt für 1000–901 v. Chr. ein sehr kleines Assyrien und ab 900 v. Chr. das Neuassyrische Reich."
       }
      },
      {
@@ -2975,17 +3001,20 @@
       "label": {
        "sv": "745 f.Kr.",
        "en": "745 BC",
-       "es": "745 a. C."
+       "es": "745 a. C.",
+       "de": "745 v. Chr."
       },
       "title": {
        "sv": "Tiglath-Pileser III",
        "en": "Tiglath-Pileser III",
-       "es": "Tiglatpileser III"
+       "es": "Tiglatpileser III",
+       "de": "Tiglat-Pileser III."
       },
       "text": {
        "sv": "Efter en tid då generaler och ämbetsmän styrt återställer Tiglath-Pileser III kungamakten och mer än fördubblar riket. Han erövrar Babylonien och stora delar av Levanten.",
        "en": "After a time when generals and officials had ruled, Tiglath-Pileser III restores royal power and more than doubles the empire. He conquers Babylonia and large parts of the Levant.",
-       "es": "Tras una época en que gobernaron generales y funcionarios, Tiglatpileser III restablece el poder real y más que duplica el imperio. Conquista Babilonia y gran parte del Levante."
+       "es": "Tras una época en que gobernaron generales y funcionarios, Tiglatpileser III restablece el poder real y más que duplica el imperio. Conquista Babilonia y gran parte del Levante.",
+       "de": "Nach einer Zeit, in der Generäle und Beamte regiert haben, stellt Tiglat-Pileser III. die Königsmacht wieder her und vergrößert das Reich auf mehr als das Doppelte. Er erobert Babylonien und große Teile der Levante."
       },
       "sources": [
        "wp-neo-assyrian-empire"
@@ -2993,7 +3022,8 @@
       "mapNote": {
        "sv": "Kartan visar tillväxten först från 700 f.Kr., då ytan nästan fördubblas.",
        "en": "The map shows the growth only from 700 BC, when the area almost doubles.",
-       "es": "El mapa muestra el crecimiento solo a partir de 700 a. C., cuando la superficie casi se duplica."
+       "es": "El mapa muestra el crecimiento solo a partir de 700 a. C., cuando la superficie casi se duplica.",
+       "de": "Die Karte zeigt die Ausdehnung erst ab 700 v. Chr. Dann verdoppelt sich die Fläche fast."
       }
      },
      {
@@ -3001,17 +3031,20 @@
       "label": {
        "sv": "671 f.Kr.",
        "en": "671 BC",
-       "es": "671 a. C."
+       "es": "671 a. C.",
+       "de": "671 v. Chr."
       },
       "title": {
        "sv": "Egypten erövras",
        "en": "Egypt is conquered",
-       "es": "Egipto es conquistado"
+       "es": "Egipto es conquistado",
+       "de": "Ägypten wird erobert"
       },
       "text": {
        "sv": "Asarhaddon erövrar Egypten, och riket når sin största utbredning. Under Sanherib har huvudstaden flyttats till Nineve.",
        "en": "Esarhaddon conquers Egypt, and the empire reaches its greatest extent. Under Sennacherib the capital had been moved to Nineveh.",
-       "es": "Asarhadón conquista Egipto y el imperio alcanza su mayor extensión. Bajo Senaquerib, la capital había sido trasladada a Nínive."
+       "es": "Asarhadón conquista Egipto y el imperio alcanza su mayor extensión. Bajo Senaquerib, la capital había sido trasladada a Nínive.",
+       "de": "Asarhaddon erobert Ägypten und das Reich erreicht seine größte Ausdehnung. Unter Sanherib wurde die Hauptstadt nach Ninive verlegt."
       },
       "sources": [
        "wp-neo-assyrian-empire"
@@ -3019,7 +3052,8 @@
       "mapNote": {
        "sv": "Kartan visar riket som störst 675–616 f.Kr., men utan Egypten. Cliopatria visar det assyriska Egypten som ett eget område 650–616 f.Kr., som inte ingår här.",
        "en": "The map shows the empire at its largest in 675–616 BC, but without Egypt. Cliopatria shows Assyrian Egypt as a separate area in 650–616 BC, which is not included here.",
-       "es": "El mapa muestra el imperio en su máxima extensión en 675–616 a. C., pero sin Egipto. Cliopatria muestra el Egipto asirio como un territorio aparte en 650–616 a. C., que no se incluye aquí."
+       "es": "El mapa muestra el imperio en su máxima extensión en 675–616 a. C., pero sin Egipto. Cliopatria muestra el Egipto asirio como un territorio aparte en 650–616 a. C., que no se incluye aquí.",
+       "de": "Auf der Karte erreicht das Reich 675–616 v. Chr. seine größte Ausdehnung, allerdings ohne Ägypten. Cliopatria zeigt das assyrische Ägypten für 650–616 v. Chr. als eigenes Gebiet, das hier nicht enthalten ist."
       }
      },
      {
@@ -3027,17 +3061,20 @@
       "label": {
        "sv": "612 f.Kr.",
        "en": "612 BC",
-       "es": "612 a. C."
+       "es": "612 a. C.",
+       "de": "612 v. Chr."
       },
       "title": {
        "sv": "Nineve faller",
        "en": "Nineveh falls",
-       "es": "Cae Nínive"
+       "es": "Cae Nínive",
+       "de": "Ninive fällt"
       },
       "text": {
        "sv": "Babylonier och meder intar Nineve. Den siste kungen, Ashur-uballit II, håller ut i Harran till 609 f.Kr.",
        "en": "Babylonians and Medes take Nineveh. The last king, Ashur-uballit II, holds out in Harran until 609 BC.",
-       "es": "Babilonios y medos toman Nínive. El último rey, Ashur-uballit II, resiste en Harrán hasta 609 a. C."
+       "es": "Babilonios y medos toman Nínive. El último rey, Ashur-uballit II, resiste en Harrán hasta 609 a. C.",
+       "de": "Babylonier und Meder nehmen Ninive ein. Der letzte König, Assur-uballit II., hält sich bis 609 v. Chr. in Harran."
       },
       "sources": [
        "wp-neo-assyrian-empire",
@@ -3046,14 +3083,16 @@
       "mapNote": {
        "sv": "Kartan visar ett kraftigt minskat rike 615–601 f.Kr.",
        "en": "The map shows a greatly reduced empire in 615–601 BC.",
-       "es": "El mapa muestra un imperio muy reducido en 615–601 a. C."
+       "es": "El mapa muestra un imperio muy reducido en 615–601 a. C.",
+       "de": "Die Karte zeigt für 615–601 v. Chr. ein stark verkleinertes Reich."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger Assyrien som självständig stat från omkring 2025 till 609 f.Kr. Kartan visar Assyrien från 1800 f.Kr. och det nyassyriska riket till och med 601 f.Kr., några år efter källornas slutår.",
      "en": "The sources give Assyria as an independent state from around 2025 to 609 BC. The map shows Assyria from 1800 BC and the Neo-Assyrian Empire up to and including 601 BC, a few years after the sources’ end year.",
-     "es": "Las fuentes sitúan a Asiria como Estado independiente desde alrededor de 2025 hasta 609 a. C. El mapa muestra Asiria desde 1800 a. C. y el Imperio neoasirio hasta 601 a. C. inclusive, unos años después del último año que indican las fuentes."
+     "es": "Las fuentes sitúan a Asiria como Estado independiente desde alrededor de 2025 hasta 609 a. C. El mapa muestra Asiria desde 1800 a. C. y el Imperio neoasirio hasta 601 a. C. inclusive, unos años después del último año que indican las fuentes.",
+     "de": "Den Quellen zufolge war Assyrien von etwa 2025 bis 609 v. Chr. ein unabhängiger Staat. Die Karte zeigt Assyrien ab 1800 v. Chr. und das Neuassyrische Reich bis einschließlich 601 v. Chr., einige Jahre über das in den Quellen genannte Ende hinaus."
     },
     "sources": [
      "wp-assyria",
@@ -3067,7 +3106,8 @@
      "name": {
       "sv": "Ashur",
       "en": "Assur",
-      "es": "Ashur"
+      "es": "Ashur",
+      "de": "Assur"
      },
      "wikidata": "Q200200",
      "at": [
@@ -3085,7 +3125,8 @@
      "name": {
       "sv": "Nimrud",
       "en": "Nimrud",
-      "es": "Nimrud"
+      "es": "Nimrud",
+      "de": "Nimrud"
      },
      "wikidata": "Q237614",
      "at": [
@@ -3104,7 +3145,8 @@
      "name": {
       "sv": "Dur-Sharrukin",
       "en": "Dur-Sharrukin",
-      "es": "Dur-Sharrukin"
+      "es": "Dur-Sharrukin",
+      "de": "Dur-Scharrukin"
      },
      "wikidata": "Q253208",
      "at": [
@@ -3123,7 +3165,8 @@
      "name": {
       "sv": "Nineve",
       "en": "Nineveh",
-      "es": "Nínive"
+      "es": "Nínive",
+      "de": "Ninive"
      },
      "wikidata": "Q5680",
      "at": [
@@ -3142,7 +3185,8 @@
      "name": {
       "sv": "Harran",
       "en": "Harran",
-      "es": "Harrán"
+      "es": "Harrán",
+      "de": "Harran"
      },
      "wikidata": "Q199547",
      "at": [
@@ -3164,7 +3208,8 @@
    "name": {
     "sv": "Nybabyloniska riket",
     "en": "Neo-Babylonian Empire",
-    "es": "Imperio neobabilónico"
+    "es": "Imperio neobabilónico",
+    "de": "Neubabylonisches Reich"
    },
    "color": "#c7568a",
    "from": -599,
@@ -3176,7 +3221,8 @@
      "name": {
       "sv": "Nybabyloniska riket",
       "en": "Neo-Babylonian Empire",
-      "es": "Imperio neobabilónico"
+      "es": "Imperio neobabilónico",
+      "de": "Neubabylonisches Reich"
      },
      "sources": [
       "cliopatria"
@@ -3188,91 +3234,106 @@
     "summary": {
      "sv": "Nybabyloniska riket, även kallat kaldeiska riket, var det sista riket som styrdes av kungar från det forntida Mesopotamien. Det hade sitt centrum i Babylon och tog över stora delar av det assyriska riket.",
      "en": "The Neo-Babylonian Empire, also called the Chaldean Empire, was the last empire ruled by kings from ancient Mesopotamia. It had its centre in Babylon and took over large parts of the Assyrian Empire.",
-     "es": "El Imperio neobabilónico, también llamado Imperio caldeo, fue el último imperio gobernado por reyes de la antigua Mesopotamia. Tenía su centro en Babilonia y se hizo con gran parte del Imperio asirio."
+     "es": "El Imperio neobabilónico, también llamado Imperio caldeo, fue el último imperio gobernado por reyes de la antigua Mesopotamia. Tenía su centro en Babilonia y se hizo con gran parte del Imperio asirio.",
+     "de": "Das Neubabylonische Reich, auch Chaldäisches Reich genannt, war das letzte Reich unter der Herrschaft von Königen aus dem alten Mesopotamien. Sein Zentrum lag in Babylon. Es übernahm große Teile des Assyrischen Reiches."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
        "en": "When and where it arose",
-       "es": "Cuándo y dónde surgió"
+       "es": "Cuándo y dónde surgió",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Nabopolassar kröntes till kung i Babylon 626 f.Kr. Riket blev en stormakt när det tillsammans med mederna störtade Assyrien 612–609 f.Kr.",
        "en": "Nabopolassar was crowned king in Babylon in 626 BC. The empire became a great power when, together with the Medes, it overthrew Assyria in 612–609 BC.",
-       "es": "Nabopolasar fue coronado rey en Babilonia en 626 a. C. El imperio se convirtió en una gran potencia cuando, junto con los medos, derrocó a Asiria en 612–609 a. C."
+       "es": "Nabopolasar fue coronado rey en Babilonia en 626 a. C. El imperio se convirtió en una gran potencia cuando, junto con los medos, derrocó a Asiria en 612–609 a. C.",
+       "de": "Nabopolassar wurde 626 v. Chr. in Babylon zum König gekrönt. Das Reich stieg zur Großmacht auf, als es 612–609 v. Chr. zusammen mit den Medern Assyrien zu Fall brachte."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
        "en": "How it ended",
-       "es": "Cómo terminó"
+       "es": "Cómo terminó",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Perserkungen Kyros den store erövrade riket 539 f.Kr., efter slaget vid Opis. Den siste kungen, Nabonidus, hade gynnat månguden Sin framför Babylons skyddsgud Marduk, och Kyros framställde sig som Marduks beskyddare.",
        "en": "The Persian king Cyrus the Great conquered the empire in 539 BC, after the Battle of Opis. The last king, Nabonidus, had favoured the moon god Sin over Babylon’s patron god Marduk, and Cyrus presented himself as Marduk’s protector.",
-       "es": "El rey persa Ciro el Grande conquistó el imperio en 539 a. C., tras la batalla de Opis. El último rey, Nabonido, había favorecido al dios lunar Sin por encima de Marduk, dios protector de Babilonia, y Ciro se presentó como protector de Marduk."
+       "es": "El rey persa Ciro el Grande conquistó el imperio en 539 a. C., tras la batalla de Opis. El último rey, Nabonido, había favorecido al dios lunar Sin por encima de Marduk, dios protector de Babilonia, y Ciro se presentó como protector de Marduk.",
+       "de": "Der Perserkönig Kyros der Große eroberte das Reich 539 v. Chr. nach der Schlacht bei Opis. Der letzte König Nabonid hatte den Mondgott Sin dem Stadtgott Babylons, Marduk, vorgezogen. Kyros stellte sich als Beschützer Marduks dar."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
        "en": "Capital",
-       "es": "Capital"
+       "es": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Babylon.",
        "en": "Babylon.",
-       "es": "Babilonia."
+       "es": "Babilonia.",
+       "de": "Babylon."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
        "en": "Famous rulers",
-       "es": "Gobernantes célebres"
+       "es": "Gobernantes célebres",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Nabopolassar (626–605 f.Kr.), Nebukadnessar II (605–562 f.Kr.) och Nabonidus (556–539 f.Kr.).",
        "en": "Nabopolassar (626–605 BC), Nebuchadnezzar II (605–562 BC) and Nabonidus (556–539 BC).",
-       "es": "Nabopolasar (626–605 a. C.), Nabucodonosor II (605–562 a. C.) y Nabonido (556–539 a. C.)."
+       "es": "Nabopolasar (626–605 a. C.), Nabucodonosor II (605–562 a. C.) y Nabonido (556–539 a. C.).",
+       "de": "Nabopolassar (626–605 v. Chr.), Nebukadnezar II. (605–562 v. Chr.) und Nabonid (556–539 v. Chr.)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
        "en": "Greatest extent",
-       "es": "Mayor extensión"
+       "es": "Mayor extensión",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Under Nebukadnessar II. Wikipedias faktaruta anger cirka 500 000 km² år 562 f.Kr.",
        "en": "Under Nebuchadnezzar II. Wikipedia’s fact box gives about 500,000 km² in 562 BC.",
-       "es": "Bajo Nabucodonosor II. El recuadro de datos de Wikipedia indica aproximadamente 500 000 km² en 562 a. C."
+       "es": "Bajo Nabucodonosor II. El recuadro de datos de Wikipedia indica aproximadamente 500 000 km² en 562 a. C.",
+       "de": "Unter Nebukadnezar II. Die Infobox bei Wikipedia gibt für 562 v. Chr. rund 500.000 km² an."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
        "en": "Language and religion",
-       "es": "Idioma y religión"
+       "es": "Idioma y religión",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Akkadiska och rikssarameiska. Babylonisk religion, med Marduk som Babylons skyddsgud.",
        "en": "Akkadian and Imperial Aramaic. Babylonian religion, with Marduk as Babylon’s patron god.",
-       "es": "Acadio y arameo imperial. Religión babilónica, con Marduk como dios protector de Babilonia."
+       "es": "Acadio y arameo imperial. Religión babilónica, con Marduk como dios protector de Babilonia.",
+       "de": "Akkadisch und Reichsaramäisch. Babylonische Religion mit Marduk als Schutzgott Babylons."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
        "en": "More facts",
-       "es": "Más datos"
+       "es": "Más datos",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Nebukadnessar II byggde om Babylon med bland annat Ishtarporten och Processionsgatan. Han belägrade Jerusalem 587 f.Kr., då Salomos tempel förstördes och den babyloniska fångenskapen började. Enligt vissa källor lät han anlägga Babylons hängande trädgårdar, men om de alls fanns är omdiskuterat.",
        "en": "Nebuchadnezzar II rebuilt Babylon with, among other things, the Ishtar Gate and the Processional Way. He besieged Jerusalem in 587 BC, when Solomon’s temple was destroyed and the Babylonian captivity began. According to some sources he had the Hanging Gardens of Babylon laid out, but whether they existed at all is debated.",
-       "es": "Nabucodonosor II reconstruyó Babilonia con, entre otras obras, la Puerta de Ishtar y la Vía Procesional. Asedió Jerusalén en 587 a. C., cuando fue destruido el templo de Salomón y comenzó el cautiverio de Babilonia. Según algunas fuentes mandó construir los Jardines Colgantes de Babilonia, pero se debate si llegaron a existir."
+       "es": "Nabucodonosor II reconstruyó Babilonia con, entre otras obras, la Puerta de Ishtar y la Vía Procesional. Asedió Jerusalén en 587 a. C., cuando fue destruido el templo de Salomón y comenzó el cautiverio de Babilonia. Según algunas fuentes mandó construir los Jardines Colgantes de Babilonia, pero se debate si llegaron a existir.",
+       "de": "Nebukadnezar II. ließ Babylon umbauen. Dabei entstanden unter anderem das Ischtar-Tor und die Prozessionsstraße. Er belagerte 587 v. Chr. Jerusalem. Damals wurde der Tempel Salomos zerstört und die Babylonische Gefangenschaft begann. Laut einigen Quellen ließ er die Hängenden Gärten von Babylon anlegen. Ob es sie überhaupt gab, ist umstritten."
       }
      }
     ],
@@ -3282,17 +3343,20 @@
       "label": {
        "sv": "626 f.Kr.",
        "en": "626 BC",
-       "es": "626 a. C."
+       "es": "626 a. C.",
+       "de": "626 v. Chr."
       },
       "title": {
        "sv": "Nabopolassar blir kung",
        "en": "Nabopolassar becomes king",
-       "es": "Nabopolasar se convierte en rey"
+       "es": "Nabopolasar se convierte en rey",
+       "de": "Nabopolassar wird König"
       },
       "text": {
        "sv": "Nabopolassar kröns till kung i Babylon, som länge har stått under assyriskt styre.",
        "en": "Nabopolassar is crowned king in Babylon, which has long been under Assyrian rule.",
-       "es": "Nabopolasar es coronado rey en Babilonia, que lleva mucho tiempo bajo dominio asirio."
+       "es": "Nabopolasar es coronado rey en Babilonia, que lleva mucho tiempo bajo dominio asirio.",
+       "de": "Nabopolassar wird in Babylon zum König gekrönt. Die Stadt steht schon lange unter assyrischer Herrschaft."
       },
       "sources": [
        "wp-neo-babylonian-empire",
@@ -3301,7 +3365,8 @@
       "mapNote": {
        "sv": "Kartan visar riket först från 600 f.Kr. Före dess visar Cliopatria Babylonien som ett eget rike, som inte ingår här.",
        "en": "The map shows the empire only from 600 BC. Before that Cliopatria shows Babylonia as a separate empire, which is not included here.",
-       "es": "El mapa muestra el imperio solo a partir de 600 a. C. Antes de esa fecha, Cliopatria muestra a Babilonia como un imperio aparte, que no se incluye aquí."
+       "es": "El mapa muestra el imperio solo a partir de 600 a. C. Antes de esa fecha, Cliopatria muestra a Babilonia como un imperio aparte, que no se incluye aquí.",
+       "de": "Die Karte zeigt das Reich erst ab 600 v. Chr. Für die Zeit davor zeigt Cliopatria Babylonien als eigenes Reich, das hier nicht enthalten ist."
       }
      },
      {
@@ -3309,17 +3374,20 @@
       "label": {
        "sv": "612 f.Kr.",
        "en": "612 BC",
-       "es": "612 a. C."
+       "es": "612 a. C.",
+       "de": "612 v. Chr."
       },
       "title": {
        "sv": "Nineve faller",
        "en": "Nineveh falls",
-       "es": "Cae Nínive"
+       "es": "Cae Nínive",
+       "de": "Ninive fällt"
       },
       "text": {
        "sv": "Babylonier och meder intar den assyriska huvudstaden Nineve. Assyriens sista fäste, Harran, faller 609 f.Kr.",
        "en": "Babylonians and Medes take the Assyrian capital Nineveh. Assyria’s last stronghold, Harran, falls in 609 BC.",
-       "es": "Babilonios y medos toman la capital asiria, Nínive. El último bastión de Asiria, Harrán, cae en 609 a. C."
+       "es": "Babilonios y medos toman la capital asiria, Nínive. El último bastión de Asiria, Harrán, cae en 609 a. C.",
+       "de": "Babylonier und Meder nehmen die assyrische Hauptstadt Ninive ein. Assyriens letzte Festung Harran fällt 609 v. Chr."
       },
       "sources": [
        "wp-neo-babylonian-empire"
@@ -3330,17 +3398,20 @@
       "label": {
        "sv": "605 f.Kr.",
        "en": "605 BC",
-       "es": "605 a. C."
+       "es": "605 a. C.",
+       "de": "605 v. Chr."
       },
       "title": {
        "sv": "Nebukadnessar II blir kung",
        "en": "Nebuchadnezzar II becomes king",
-       "es": "Nabucodonosor II se convierte en rey"
+       "es": "Nabucodonosor II se convierte en rey",
+       "de": "Nebukadnezar II. wird König"
       },
       "text": {
        "sv": "Nebukadnessar besegrar farao Necho II vid Karkemish. Kort därefter dör hans far, och Nebukadnessar blir kung. Under hans 43 år som kung blir Babylon Mellanösterns mäktigaste rike.",
        "en": "Nebuchadnezzar defeats Pharaoh Necho II at Carchemish. Shortly afterwards his father dies, and Nebuchadnezzar becomes king. During his 43 years as king Babylon becomes the most powerful empire in the Middle East.",
-       "es": "Nabucodonosor derrota al faraón Necao II en Carquemis. Poco después muere su padre y Nabucodonosor se convierte en rey. Durante sus 43 años de reinado, Babilonia se convierte en el imperio más poderoso de Oriente Medio."
+       "es": "Nabucodonosor derrota al faraón Necao II en Carquemis. Poco después muere su padre y Nabucodonosor se convierte en rey. Durante sus 43 años de reinado, Babilonia se convierte en el imperio más poderoso de Oriente Medio.",
+       "de": "Nebukadnezar besiegt Pharao Necho II. bei Karkemisch. Kurz darauf stirbt sein Vater und Nebukadnezar wird König. In den 43 Jahren seiner Herrschaft wird Babylon zum mächtigsten Reich des Nahen Ostens."
       },
       "sources": [
        "wp-neo-babylonian-empire",
@@ -3352,17 +3423,20 @@
       "label": {
        "sv": "587 f.Kr.",
        "en": "587 BC",
-       "es": "587 a. C."
+       "es": "587 a. C.",
+       "de": "587 v. Chr."
       },
       "title": {
        "sv": "Jerusalem belägras",
        "en": "Jerusalem is besieged",
-       "es": "Asedio de Jerusalén"
+       "es": "Asedio de Jerusalén",
+       "de": "Jerusalem wird belagert"
       },
       "text": {
        "sv": "Babylonierna belägrar Jerusalem, och Salomos tempel förstörs. Händelsen inleder den babyloniska fångenskapen.",
        "en": "The Babylonians besiege Jerusalem, and Solomon’s temple is destroyed. The event begins the Babylonian captivity.",
-       "es": "Los babilonios asedian Jerusalén y el templo de Salomón es destruido. El hecho inicia el cautiverio de Babilonia."
+       "es": "Los babilonios asedian Jerusalén y el templo de Salomón es destruido. El hecho inicia el cautiverio de Babilonia.",
+       "de": "Die Babylonier belagern Jerusalem und der Tempel Salomos wird zerstört. Damit beginnt die Babylonische Gefangenschaft."
       },
       "sources": [
        "wp-neo-babylonian-empire"
@@ -3373,17 +3447,20 @@
       "label": {
        "sv": "539 f.Kr.",
        "en": "539 BC",
-       "es": "539 a. C."
+       "es": "539 a. C.",
+       "de": "539 v. Chr."
       },
       "title": {
        "sv": "Persien erövrar riket",
        "en": "Persia conquers the empire",
-       "es": "Persia conquista el imperio"
+       "es": "Persia conquista el imperio",
+       "de": "Persien erobert das Reich"
       },
       "text": {
        "sv": "Kyros den store besegrar babylonierna vid Opis, och riket faller. Riket har funnits i mindre än hundra år.",
        "en": "Cyrus the Great defeats the Babylonians at Opis, and the empire falls. The empire had existed for less than a hundred years.",
-       "es": "Ciro el Grande derrota a los babilonios en Opis y el imperio cae. El imperio había existido durante menos de cien años."
+       "es": "Ciro el Grande derrota a los babilonios en Opis y el imperio cae. El imperio había existido durante menos de cien años.",
+       "de": "Kyros der Große besiegt die Babylonier bei Opis und das Reich fällt. Es hat weniger als hundert Jahre bestanden."
       },
       "sources": [
        "wp-neo-babylonian-empire",
@@ -3392,14 +3469,16 @@
       "mapNote": {
        "sv": "Kartan visar riket till och med 531 f.Kr.",
        "en": "The map shows the empire up to and including 531 BC.",
-       "es": "El mapa muestra el imperio hasta 531 a. C. inclusive."
+       "es": "El mapa muestra el imperio hasta 531 a. C. inclusive.",
+       "de": "Die Karte zeigt das Reich bis einschließlich 531 v. Chr."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 626–539 f.Kr. Kartan visar riket 600–531 f.Kr. Kartans yta, cirka 700 000 km² 600–551 f.Kr., är större än faktarutans uppskattning.",
      "en": "The sources give 626–539 BC. The map shows the empire 600–531 BC. The map’s area, about 700,000 km² in 600–551 BC, is larger than the fact box’s estimate.",
-     "es": "Las fuentes sitúan el imperio en 626–539 a. C. El mapa lo muestra en 600–531 a. C. La superficie del mapa, de aproximadamente 700 000 km² en 600–551 a. C., es mayor que la estimación del recuadro de datos."
+     "es": "Las fuentes sitúan el imperio en 626–539 a. C. El mapa lo muestra en 600–531 a. C. La superficie del mapa, de aproximadamente 700 000 km² en 600–551 a. C., es mayor que la estimación del recuadro de datos.",
+     "de": "Die Quellen nennen den Zeitraum 626–539 v. Chr. Die Karte zeigt das Reich für 600–531 v. Chr. Die Fläche auf der Karte ist mit rund 700.000 km² für 600–551 v. Chr. größer als die Schätzung im Faktenkasten."
     },
     "sources": [
      "wp-neo-babylonian-empire",
@@ -3413,7 +3492,8 @@
      "name": {
       "sv": "Babylon",
       "en": "Babylon",
-      "es": "Babilonia"
+      "es": "Babilonia",
+      "de": "Babylon"
      },
      "wikidata": "Q5684",
      "at": [
