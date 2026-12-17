@@ -10,7 +10,7 @@ Det gick inte att veta om Andreas agenter faktiskt arbetade med översättningsi
 
 ## Så gäller det nu
 
-1. Den som tar ett översättningsissue sätter `pågår` och tilldelar sig själv, som för andra issues. **Plocka inte ett issue som någon annan nyss rört** (kommentar, `pågår` eller öppen pull request de senaste dygnen): hoppa över det. Andreas kan ta över ett issue genom att tilldela sig själv.
+1. Den som tar ett översättningsissue sätter `pågår` och tilldelar sig själv, som för andra issues. **Plocka inte ett issue som någon annan rört de senaste 24 timmarna** (kommentar, `pågår` eller öppen pull request): hoppa över det. Övergivna issues får tas över enligt [beslutet 2026-12-17](2026-12-17-overgivna-issues-tas-over-efter-24-timmar.md). Andreas kan ta över ett issue genom att tilldela sig själv.
 2. Undantaget från 2026-11-08 gäller som förut: `översättning` får tas även med `data` när uppgiften bara är att översätta eller granska en översättning och ingen fakta skrivs eller ändras. Sakfel i svenskan blir eget issue med `faktafel` och `källkontroll`.
 3. Del-issues i en kedja (till exempel rikesindexet, "starta efter") väntar på sin föregångare; `redo` sätts när föregångaren är ihopslagen.
 4. Översättnings-PR har fortfarande eget tak på 8 och räknas inte mot det vanliga taket ([beslut 2026-11-23](2026-11-23-oversattnings-pr-utanfor-taket.md)); det vanliga PR-taket gäller inte DasKrokodils konto ([beslut 2026-12-15](2026-12-15-inget-pr-tak.md)).
