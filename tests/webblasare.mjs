@@ -24536,15 +24536,18 @@ async function run(browser, vp) {
     };
   });
 
-  await check('månvyn: Visa på månen bara för Apollo 11, öppnas och stängs med Escape och Tillbaka till jorden, och fokus kommer tillbaka (#1527)', async () => {
+  await check('månvyn: Visa på månen bara för händelser med post i rymd.json (Apollo 11–17), öppnas och stängs med Escape och Tillbaka till jorden, och fokus kommer tillbaka (#1527)', async () => {
     const { mp, mpAw, errs, open } = await moonPage('knapp');
     try {
       // En annan händelse samma år har ingen knapp. Vänta först in att listan gäller 1969 (Apollo 11 finns i den), annars läses startårets lista (#3601)
       await mp.waitForSelector('#event-list .event-btn[data-id="apollo-11"]', { state: 'attached', timeout: T.step });
-      const other = await mp.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].map(b => b.dataset.id).find(id => id && id !== 'apollo-11'));
+      // Apollo 12 (1969-11) har också en post i rymd.json sedan #3736, så välj en händelse utan månpost
+      const other = await mp.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].map(b => b.dataset.id).find(id => id && !/^apollo-1[1-7]$/.test(id)));
       if (!other) throw new Error('ingen annan händelse i listan 1969');
       await open(other);
       if (await mp.locator('#detail [data-moon]').count()) throw new Error(`${other} har knappen Visa på månen utan post i data/rymd.json`);
+      await open('apollo-12');
+      await mp.locator('#detail [data-moon]').waitFor({ state: 'visible', timeout: T.step });
       // Apollo 11 har knappen, minst 44 px hög, och namnet börjar med den synliga texten (WCAG 2.5.3)
       await open('apollo-11');
       const btn = mp.locator('#detail [data-moon]');

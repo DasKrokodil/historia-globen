@@ -1805,6 +1805,11 @@
         "wp-apia",
         "wp-apollo-11",
         "wp-apollo-11-cave",
+        "wp-apollo-12",
+        "wp-apollo-14",
+        "wp-apollo-15",
+        "wp-apollo-16",
+        "wp-apollo-17",
         "wp-appian-way",
         "wp-appomattox",
         "wp-aq-qoyunlu",
@@ -10546,6 +10551,11 @@
         "nasa-great-wall",
         "nasa-nssdca-apollo-11",
         "nasa-nssdca-apollo-11-30",
+        "nasa-nssdca-apollo-12",
+        "nasa-nssdca-apollo-14",
+        "nasa-nssdca-apollo-15",
+        "nasa-nssdca-apollo-16",
+        "nasa-nssdca-apollo-17",
         "nasa-nssdca-apollo-landningsplatser",
         "nlm-kejsarsnitt-historia"
       ]
