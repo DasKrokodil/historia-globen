@@ -2971,14 +2971,15 @@ details.used-by summary:hover { color: var(--parchment); }
    Fler klasser än reglerna med fasta avstånd ovan, så att den här vinner i alla bredder. */
 .app.app.app.focusing.pause-var .focus-bar { bottom: calc(var(--pause-top) + 8px); }
 .app.app.focusing.focus-var :is(.funfact, .ff-tab, .detail-card) { bottom: calc(var(--focus-top) + 8px); }
-.app.app.focusing.focus-var :is(.funfact, .ff-tab) { max-height: calc(100dvh - var(--focus-top) - 8px - 150px); }
+.app.app.focusing.focus-var :is(.funfact, .ff-tab) { max-height: calc(100dvh - var(--focus-top) - 8px - var(--top-reserve, 150px)); }
 /* Faktarutan (och krigets kort, #1858) får samma tak i dator: under knappraden överst (som slutar cirka 112 px ned) oavsett
-   om raden "Tiden flyttades" eller pausraden syns. 150 px = knappraden, 8 px luft och kortets padding och kant. */
+   om raden "Tiden flyttades" eller pausraden syns. 150 px = knappraden, 8 px luft och kortets padding och kant. Blir knappraden en rad högre (kaffelänken efter Mer
+   i 761–1350 px bred vy, #3835) mäter js/main.js den som --top-reserve (underkant + 10 px, aldrig under 150 px), så att kortets kryss inte hamnar under en knapp. */
 @media (min-width: 761px) {
-  .app.app.focusing.focus-var .detail-card { max-height: min(38vh, calc(100dvh - var(--focus-top) - 8px - 150px)); }
+  .app.app.focusing.focus-var .detail-card { max-height: min(38vh, calc(100dvh - var(--focus-top) - 8px - var(--top-reserve, 150px))); }
 }
 @media (min-width: 761px) and (max-height: 880px) {
-  .app.app.focusing.focus-var .detail-card { max-height: min(56vh, calc(100dvh - var(--focus-top) - 8px - 150px)); }
+  .app.app.focusing.focus-var .detail-card { max-height: min(56vh, calc(100dvh - var(--focus-top) - 8px - var(--top-reserve, 150px))); }
 }
 @media (max-width: 760px) {
   .app.app.focusing.focus-var :is(.funfact, .ff-tab) { max-height: calc(100dvh - var(--focus-top) - 8px - 176px); }
@@ -3327,6 +3328,13 @@ details.used-by summary:hover { color: var(--parchment); }
 }
 @media (max-width: 760px) {
   .support-chip { display: none !important; }
+}
+/* Bred och låg (liggande telefon, 800 × 360; #3885, #3853): kaffelänken ligger i Mer i stället för efter Mer i toppraden. Med länken i raden fick Mer
+   inte plats bredvid Lager och hamnade på en tredje rad, 52 px lägre (överkant 68 px före, 120 px efter), så Visste du?-kortet och datumknappen,
+   som ligger under menyraden, hamnade för högt. Raden är nu två rader som förut, och länken i menyn är minst 44 px hög som övriga val. */
+@media (min-width: 761px) and (max-height: 480px) {
+  .support-chip { display: none !important; }
+  #btn-support { display: inline-flex; }
 }
 
 .place-row { display: none; }
