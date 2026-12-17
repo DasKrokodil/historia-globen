@@ -12705,7 +12705,8 @@
    "id": "qingdynastin",
    "name": {
     "sv": "Qingdynastin",
-    "en": "Qing dynasty"
+    "en": "Qing dynasty",
+    "de": "Qing-Dynastie"
    },
    "color": "#d6a433",
    "from": 1645,
@@ -12716,7 +12717,8 @@
      "id": "qingdynastin",
      "name": {
       "sv": "Qingdynastin",
-      "en": "Qing Dynasty"
+      "en": "Qing Dynasty",
+      "de": "Qing-Dynastie"
      },
      "sources": [
       "cliopatria"
@@ -12727,87 +12729,104 @@
    "facts": {
     "summary": {
      "sv": "Qingdynastin var Kinas sista kejsardynasti, ledd av manchuer. Den styrde från 1636/1644 till 1912 och lade grunden till det moderna Kinas gränser. Qing kontrollerade mer land än någon annan kinesisk dynasti.",
-     "en": "The Qing dynasty was China’s last imperial dynasty, led by Manchus. It ruled from 1636/1644 to 1912 and laid the foundation for the borders of modern China. The Qing controlled more land than any other Chinese dynasty."
+     "en": "The Qing dynasty was China’s last imperial dynasty, led by Manchus. It ruled from 1636/1644 to 1912 and laid the foundation for the borders of modern China. The Qing controlled more land than any other Chinese dynasty.",
+     "de": "Die von den Mandschu geführte Qing-Dynastie war Chinas letzte Kaiserdynastie. Sie regierte von 1636/1644 bis 1912 und legte den Grundstein für die Grenzen des heutigen China. Die Qing beherrschten mehr Land als jede andere chinesische Dynastie."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Nurhaci enade jurchenstammarna (senare kallade manchuer) och grundade Senare Jin 1616. Hans son Hong Taiji utropades till kejsare av Qing i Shenyang 1636. Qing intog Peking 1644, som brukar räknas som dynastins start i Kina.",
-       "en": "Nurhaci united the Jurchen tribes (later called Manchus) and founded the Later Jin in 1616. His son Hong Taiji was proclaimed emperor of the Qing in Shenyang in 1636. The Qing took Beijing in 1644, which is usually counted as the dynasty’s start in China."
+       "en": "Nurhaci united the Jurchen tribes (later called Manchus) and founded the Later Jin in 1616. His son Hong Taiji was proclaimed emperor of the Qing in Shenyang in 1636. The Qing took Beijing in 1644, which is usually counted as the dynasty’s start in China.",
+       "de": "Nurhaci vereinte die Stämme der Jurchen (später Mandschu genannt) und gründete 1616 die Spätere Jin-Dynastie. Sein Sohn Hong Taiji wurde 1636 in Shenyang zum Kaiser der Qing ausgerufen. Die Qing nahmen 1644 Peking ein. Dieses Jahr gilt meist als Beginn ihrer Herrschaft in China."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Efter förluster i opiumkrigen tvingades Qing skriva under ojämlika fördrag. Xinhairevolutionen bröt ut i oktober 1911, och barnkejsaren Puyi abdikerade den 12 februari 1912.",
-       "en": "After losses in the Opium Wars the Qing were forced to sign unequal treaties. The Xinhai Revolution broke out in October 1911, and the child emperor Puyi abdicated on 12 February 1912."
+       "en": "After losses in the Opium Wars the Qing were forced to sign unequal treaties. The Xinhai Revolution broke out in October 1911, and the child emperor Puyi abdicated on 12 February 1912.",
+       "de": "Nach Niederlagen in den Opiumkriegen mussten die Qing ungleiche Verträge unterzeichnen. Im Oktober 1911 brach die Xinhai-Revolution aus. Am 12. Februar 1912 dankte der Kindkaiser Puyi ab."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Peking (från 1644).",
-       "en": "Beijing (from 1644)."
+       "en": "Beijing (from 1644).",
+       "de": "Peking (ab 1644)."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Kangxi (1661–1722), som regerade längst av alla kinesiska kejsare, och Qianlong (1735–1796), då riket var som mäktigast.",
-       "en": "Kangxi (1661–1722), who reigned longer than any other Chinese emperor, and Qianlong (1735–1796), when the empire was at its most powerful."
+       "en": "Kangxi (1661–1722), who reigned longer than any other Chinese emperor, and Qianlong (1735–1796), when the empire was at its most powerful.",
+       "de": "Kangxi (1661–1722), der länger regierte als alle anderen chinesischen Kaiser, und Qianlong (1735–1796), unter dem das Reich den Höhepunkt seiner Macht erreichte."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 14,7 miljoner km² år 1790, från Japanska havet till Pamirbergen. Riket var också världens folkrikaste stat, med över 426 miljoner invånare 1907.",
-       "en": "About 14.7 million km² in 1790, from the Sea of Japan to the Pamir Mountains. The empire was also the world’s most populous state, with over 426 million inhabitants in 1907."
+       "en": "About 14.7 million km² in 1790, from the Sea of Japan to the Pamir Mountains. The empire was also the world’s most populous state, with over 426 million inhabitants in 1907.",
+       "de": "Etwa 14,7 Millionen km² im Jahr 1790, vom Japanischen Meer bis zum Pamirgebirge. Das Reich war auch der bevölkerungsreichste Staat der Welt mit über 426 Millionen Einwohnern im Jahr 1907."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Manchuiska, mandarin och mongoliska var officiella språk.",
-       "en": "Manchu, Mandarin and Mongolian were official languages."
+       "en": "Manchu, Mandarin and Mongolian were official languages.",
+       "de": "Mandschurisch, Mandarin und Mongolisch waren Amtssprachen."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "År 1645 tvingades alla vuxna hankinesiska män att bära manchuernas frisyr med rakad panna och fläta, annars väntade dödsstraff.",
-       "en": "In 1645 all adult Han Chinese men were forced to wear the Manchus’ hairstyle with a shaved forehead and a queue, or face the death penalty."
+       "en": "In 1645 all adult Han Chinese men were forced to wear the Manchus’ hairstyle with a shaved forehead and a queue, or face the death penalty.",
+       "de": "1645 mussten alle erwachsenen Männer der Han-Chinesen die Frisur der Mandschu mit rasierter Stirn und Zopf tragen. Wer sich weigerte, dem drohte die Todesstrafe."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Drakflaggan, en blå drake på gul botten med en röd pärla. Kartan visar den trekantiga formen 1862–1888 och den rektangulära 1889–1911. Den rektangulära blev Kinas första nationsflagga. Före 1862 visar kartan i stället rikets drakemblem.",
-       "en": "The Dragon Flag, a blue dragon on a yellow field with a red pearl. The map shows the triangular form in 1862–1888 and the rectangular form in 1889–1911. The rectangular version became China’s first national flag. Before 1862 the map instead shows the empire’s dragon emblem."
+       "en": "The Dragon Flag, a blue dragon on a yellow field with a red pearl. The map shows the triangular form in 1862–1888 and the rectangular form in 1889–1911. The rectangular version became China’s first national flag. Before 1862 the map instead shows the empire’s dragon emblem.",
+       "de": "Die Drachenflagge zeigt einen blauen Drachen mit einer roten Perle auf gelbem Grund. Die Karte zeigt von 1862 bis 1888 die dreieckige und von 1889 bis 1911 die rechteckige Form. Die rechteckige wurde Chinas erste Nationalflagge. Vor 1862 zeigt die Karte stattdessen das Drachenemblem des Reiches."
       }
      }
     ],
@@ -12816,15 +12835,18 @@
       "year": 1644,
       "label": {
        "sv": "1644",
-       "en": "1644"
+       "en": "1644",
+       "de": "1644"
       },
       "title": {
        "sv": "Qing intar Peking",
-       "en": "The Qing take Beijing"
+       "en": "The Qing take Beijing",
+       "de": "Die Qing nehmen Peking ein"
       },
       "text": {
        "sv": "Mingdynastin har fallit för upprorsmän. Generalen Wu Sangui släpper in Qings armé genom Shanhaipasset, och Qing tar över Peking.",
-       "en": "The Ming dynasty has fallen to rebels. General Wu Sangui lets the Qing army in through the Shanhai Pass, and the Qing take over Beijing."
+       "en": "The Ming dynasty has fallen to rebels. General Wu Sangui lets the Qing army in through the Shanhai Pass, and the Qing take over Beijing.",
+       "de": "Aufständische haben die Ming-Dynastie gestürzt. General Wu Sangui lässt das Heer der Qing durch den Shanhai-Pass und die Qing übernehmen die Kontrolle über Peking."
       },
       "sources": [
        "wp-qing-dynasty",
@@ -12833,66 +12855,78 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Qing från 1645.",
-       "en": "The map shows the Qing from 1645."
+       "en": "The map shows the Qing from 1645.",
+       "de": "Die Karte zeigt die Qing ab 1645."
       }
      },
      {
       "year": 1683,
       "label": {
        "sv": "1683",
-       "en": "1683"
+       "en": "1683",
+       "de": "1683"
       },
       "title": {
        "sv": "Hela Kina erövrat",
-       "en": "All of China conquered"
+       "en": "All of China conquered",
+       "de": "Ganz China ist erobert"
       },
       "text": {
        "sv": "Motståndet från Mingtrogna och De tre feodalherrarnas uppror är slaget, och Qing styr hela Kina.",
-       "en": "The resistance from Ming loyalists and the Revolt of the Three Feudatories are crushed, and the Qing rule all of China."
+       "en": "The resistance from Ming loyalists and the Revolt of the Three Feudatories are crushed, and the Qing rule all of China.",
+       "de": "Der Widerstand der Ming-Anhänger ist gebrochen und der Aufstand der drei Feudalfürsten niedergeschlagen. Die Qing herrschen über ganz China."
       },
       "sources": [
        "wp-qing-dynasty"
       ],
       "mapNote": {
        "sv": "Kartan visar riket kraftigt större från 1683.",
-       "en": "The map shows the empire much larger from 1683."
+       "en": "The map shows the empire much larger from 1683.",
+       "de": "Ab 1683 zeigt die Karte ein erheblich größeres Reich."
       }
      },
      {
       "year": 1757,
       "label": {
        "sv": "1747–1792",
-       "en": "1747–1792"
+       "en": "1747–1792",
+       "de": "1747–1792"
       },
       "title": {
        "sv": "Qianlongs fälttåg",
-       "en": "Qianlong’s campaigns"
+       "en": "Qianlong’s campaigns",
+       "de": "Qianlongs Feldzüge"
       },
       "text": {
        "sv": "Qianlong leder tio stora fälttåg, och riket når sin största storlek.",
-       "en": "Qianlong leads ten great campaigns, and the empire reaches its greatest size."
+       "en": "Qianlong leads ten great campaigns, and the empire reaches its greatest size.",
+       "de": "Qianlong führt zehn große Feldzüge und das Reich erreicht seine größte Ausdehnung."
       },
       "sources": [
        "wp-qing-dynasty"
       ],
       "mapNote": {
        "sv": "Kartan visar riket som störst från 1757.",
-       "en": "The map shows the empire at its largest from 1757."
+       "en": "The map shows the empire at its largest from 1757.",
+       "de": "Die Karte zeigt das Reich ab 1757 in seiner größten Ausdehnung."
       }
      },
      {
       "year": 1839,
       "label": {
        "sv": "1839–1842",
-       "en": "1839–1842"
+       "en": "1839–1842",
+       "de": "1839–1842"
       },
       "title": {
        "sv": "Opiumkriget",
-       "en": "The Opium War"
+       "en": "The Opium War",
+       "de": "Der Opiumkrieg"
       },
       "text": {
        "sv": "Storbritannien besegrar Qing, och Kina tvingas öppna sig för utländsk handel.",
-       "en": "Britain defeats the Qing, and China is forced to open up to foreign trade."
+       "en": "Britain defeats the Qing, and China is forced to open up to foreign trade.",
+       "de": "Großbritannien besiegt die Qing und China muss sich für den Außenhandel öffnen."
       },
       "sources": [
        "wp-qing-dynasty"
@@ -12905,15 +12939,18 @@
       "year": 1850,
       "label": {
        "sv": "1850–1864",
-       "en": "1850–1864"
+       "en": "1850–1864",
+       "de": "1850–1864"
       },
       "title": {
        "sv": "Taipingupproret",
-       "en": "The Taiping Rebellion"
+       "en": "The Taiping Rebellion",
+       "de": "Der Taiping-Aufstand"
       },
       "text": {
        "sv": "Ett stort uppror skakar riket i fjorton år.",
-       "en": "A great rebellion shakes the empire for fourteen years."
+       "en": "A great rebellion shakes the empire for fourteen years.",
+       "de": "Ein großer Aufstand erschüttert das Reich vierzehn Jahre lang."
       },
       "sources": [
        "wp-qing-dynasty"
@@ -12923,22 +12960,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket mindre på 1860-talet.",
-       "en": "The map shows the empire smaller in the 1860s."
+       "en": "The map shows the empire smaller in the 1860s.",
+       "de": "In den 1860er Jahren zeigt die Karte ein kleineres Reich."
       }
      },
      {
       "year": 1912,
       "label": {
        "sv": "1912",
-       "en": "1912"
+       "en": "1912",
+       "de": "1912"
       },
       "title": {
        "sv": "Kejsaren abdikerar",
-       "en": "The emperor abdicates"
+       "en": "The emperor abdicates",
+       "de": "Der Kaiser dankt ab"
       },
       "text": {
        "sv": "Efter Xinhairevolutionen 1911 abdikerar barnkejsaren Puyi, och Kina blir republik.",
-       "en": "After the Xinhai Revolution of 1911 the child emperor Puyi abdicates, and China becomes a republic."
+       "en": "After the Xinhai Revolution of 1911 the child emperor Puyi abdicates, and China becomes a republic.",
+       "de": "Nach der Xinhai-Revolution von 1911 dankt der Kindkaiser Puyi ab und China wird eine Republik."
       },
       "sources": [
        "wp-qing-dynasty",
@@ -12946,13 +12987,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket till och med 1911.",
-       "en": "The map shows the empire up to and including 1911."
+       "en": "The map shows the empire up to and including 1911.",
+       "de": "Die Karte zeigt das Reich bis einschließlich 1911."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1636 eller 1644 som start och 1912 som slut. Kartan visar Qingdynastin 1645–1911.",
-     "en": "The sources give 1636 or 1644 as the start and 1912 as the end. The map shows the Qing dynasty 1645–1911."
+     "en": "The sources give 1636 or 1644 as the start and 1912 as the end. The map shows the Qing dynasty 1645–1911.",
+     "de": "Die Quellen nennen 1636 oder 1644 als Beginn und 1912 als Ende. Die Karte zeigt die Qing-Dynastie von 1645 bis 1911."
     },
     "sources": [
      "wp-qing-dynasty",
@@ -13000,7 +13043,8 @@
     {
      "name": {
       "sv": "Peking",
-      "en": "Beijing"
+      "en": "Beijing",
+      "de": "Peking"
      },
      "wikidata": "Q7334692",
      "at": [
@@ -13020,7 +13064,8 @@
    "id": "spanska-imperiet",
    "name": {
     "sv": "Spanska imperiet",
-    "en": "Spanish Empire"
+    "en": "Spanish Empire",
+    "de": "Spanisches Weltreich"
    },
    "color": "#d2602e",
    "from": 1516,
@@ -13031,7 +13076,8 @@
      "id": "spanska-imperiet",
      "name": {
       "sv": "Spanska imperiet",
-      "en": "Spanish Empire"
+      "en": "Spanish Empire",
+      "de": "Spanisches Weltreich"
      },
      "sources": [
       "cliopatria"
@@ -13042,93 +13088,111 @@
    "homeland": {
     "name": {
      "sv": "Spanien",
-     "en": "Spain"
+     "en": "Spain",
+     "de": "Spanien"
     }
    },
    "facts": {
     "summary": {
      "sv": "Spanska imperiet var ett kolonialvälde som fanns 1492–1976 och styrde stora delar av Amerika, men också områden i Afrika, Asien, Oceanien och Europa. Det kallades \"riket där solen aldrig går ner\".",
-     "en": "The Spanish Empire was a colonial empire that existed in 1492–1976 and ruled large parts of the Americas, but also areas in Africa, Asia, Oceania and Europe. It was called “the empire on which the sun never sets”."
+     "en": "The Spanish Empire was a colonial empire that existed in 1492–1976 and ruled large parts of the Americas, but also areas in Africa, Asia, Oceania and Europe. It was called “the empire on which the sun never sets”.",
+     "de": "Das Spanische Weltreich war ein Kolonialreich, das von 1492 bis 1976 bestand. Es beherrschte große Teile Amerikas sowie Gebiete in Afrika, Asien, Ozeanien und Europa. Man nannte es „das Reich, in dem die Sonne nie untergeht“."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Riket räknas från Christofer Columbus resa till Amerika 1492. Under mer än tre sekler spred det sig över Karibien, halva Sydamerika, större delen av Centralamerika och stora delar av Nordamerika.",
-       "en": "The empire is counted from Christopher Columbus’s voyage to the Americas in 1492. Over more than three centuries it spread across the Caribbean, half of South America, most of Central America and large parts of North America."
+       "en": "The empire is counted from Christopher Columbus’s voyage to the Americas in 1492. Over more than three centuries it spread across the Caribbean, half of South America, most of Central America and large parts of North America.",
+       "de": "Als Beginn des Reiches gilt die Reise von Christoph Kolumbus nach Amerika im Jahr 1492. Im Laufe von mehr als drei Jahrhunderten breitete es sich über die Karibik, die Hälfte Südamerikas, den größten Teil Mittelamerikas und weite Teile Nordamerikas aus."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "I mitten av 1820-talet hade Spanien förlorat Mexiko, Centralamerika och Sydamerika. Efter spansk-amerikanska kriget 1898 förlorades Kuba, Puerto Rico, Filippinerna och Guam. Sist lämnade Spanien Västsahara 1976.",
-       "en": "By the middle of the 1820s Spain had lost Mexico, Central America and South America. After the Spanish–American War in 1898 Cuba, Puerto Rico, the Philippines and Guam were lost. Spain left Western Sahara last, in 1976."
+       "en": "By the middle of the 1820s Spain had lost Mexico, Central America and South America. After the Spanish–American War in 1898 Cuba, Puerto Rico, the Philippines and Guam were lost. Spain left Western Sahara last, in 1976.",
+       "de": "Bis Mitte der 1820er Jahre hatte Spanien Mexiko, Mittelamerika und Südamerika verloren. Nach dem Spanisch-Amerikanischen Krieg von 1898 verlor es Kuba, Puerto Rico, die Philippinen und Guam. Zuletzt zog sich Spanien 1976 aus der Westsahara zurück."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Hovet flyttade runt till 1561, sedan Madrid (utom 1601–1606, då det låg i Valladolid).",
-       "en": "The court moved around until 1561, then Madrid (except 1601–1606, when it was in Valladolid)."
+       "en": "The court moved around until 1561, then Madrid (except 1601–1606, when it was in Valladolid).",
+       "de": "Bis 1561 wechselte der Hof seinen Sitz. Danach blieb er in Madrid, außer von 1601 bis 1606, als er in Valladolid war."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "De katolska monarkerna (1492–1516) och Filip II (1556–1598), som lät kolonisera Filippinerna från 1565. År 1700 tog huset Bourbon över med Filip V.",
-       "en": "The Catholic Monarchs (1492–1516) and Philip II (1556–1598), who had the Philippines colonised from 1565. In 1700 the House of Bourbon took over with Philip V."
+       "en": "The Catholic Monarchs (1492–1516) and Philip II (1556–1598), who had the Philippines colonised from 1565. In 1700 the House of Bourbon took over with Philip V.",
+       "de": "Die Katholischen Könige (1492–1516) und Philipp II. (1556–1598), der ab 1565 die Philippinen kolonisieren ließ. Im Jahr 1700 übernahm mit Philipp V. das Haus Bourbon die Herrschaft."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 13,7 miljoner km² år 1780.",
-       "en": "About 13.7 million km² in 1780."
+       "en": "About 13.7 million km² in 1780.",
+       "de": "Etwa 13,7 Millionen km² im Jahr 1780."
       }
      },
      {
       "label": {
        "sv": "Ursprungsbefolkningar och motstånd",
-       "en": "Indigenous peoples and resistance"
+       "en": "Indigenous peoples and resistance",
+       "de": "Indigene Völker und Widerstand"
       },
       "text": {
        "sv": "Spanjorerna erövrade Aztekriket med hjälp av inhemska allierade. Krig och sjukdomar decimerade ursprungsbefolkningarna, och i silvergruvorna i Potosí tvingades ursprungsbefolkningen arbeta (mit'a). Mapuche i södra Chile gjorde motstånd i flera hundra år.",
-       "en": "The Spaniards conquered the Aztec Empire with the help of Indigenous allies. War and disease decimated the Indigenous populations, and in the silver mines of Potosí the Indigenous population was forced to work (mit'a). The Mapuche in southern Chile resisted for several hundred years."
+       "en": "The Spaniards conquered the Aztec Empire with the help of Indigenous allies. War and disease decimated the Indigenous populations, and in the silver mines of Potosí the Indigenous population was forced to work (mit'a). The Mapuche in southern Chile resisted for several hundred years.",
+       "de": "Die Spanier eroberten das Aztekenreich mit Hilfe indigener Verbündeter. Kriege und Krankheiten dezimierten die indigene Bevölkerung. In den Silberminen von Potosí mussten indigene Menschen Zwangsarbeit leisten (mit'a). Die Mapuche im Süden Chiles leisteten mehrere hundert Jahre lang Widerstand."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Spanska och katolicism, som var statsreligion. Många ursprungsspråk försvann när spanskan spreds.",
-       "en": "Spanish and Catholicism, which was the state religion. Many Indigenous languages disappeared as Spanish spread."
+       "en": "Spanish and Catholicism, which was the state religion. Many Indigenous languages disappeared as Spanish spread.",
+       "de": "Spanisch und Katholizismus, der Staatsreligion war. Mit der Ausbreitung des Spanischen verschwanden viele indigene Sprachen."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Herkules stoder med bandet Plus Ultra, \"ännu längre\". Karl I (kejsar Karl V) tog dem som sitt personliga emblem 1516, när han blev kung av Spanien, och de blev en del av Spaniens vapen, med syftning på upptäckten av Amerika. De användes i spansk och habsburgsk propaganda. Spaniens militärflagga, Burgundkorset, valdes bort eftersom det är ett kors.",
-       "en": "The Pillars of Hercules with the ribbon Plus Ultra, “further beyond”. Charles I (Emperor Charles V) took them as his personal emblem in 1516, when he became king of Spain, and they became part of Spain’s arms, alluding to the discovery of the Americas. They were used in Spanish and Habsburg propaganda. Spain’s military flag, the Cross of Burgundy, was passed over because it is a cross."
+       "en": "The Pillars of Hercules with the ribbon Plus Ultra, “further beyond”. Charles I (Emperor Charles V) took them as his personal emblem in 1516, when he became king of Spain, and they became part of Spain’s arms, alluding to the discovery of the Americas. They were used in Spanish and Habsburg propaganda. Spain’s military flag, the Cross of Burgundy, was passed over because it is a cross.",
+       "de": "Die Säulen des Herkules mit dem Schriftband Plus Ultra, „noch weiter“. Karl I. (Kaiser Karl V.) wählte sie 1516 zu seinem persönlichen Emblem, als er König von Spanien wurde. Als Anspielung auf die Entdeckung Amerikas wurden sie Teil des spanischen Wappens. Die spanische und die habsburgische Propaganda nutzten sie. Die spanische Militärflagge mit dem Burgunderkreuz wurde wegen des Kreuzes nicht gewählt."
       }
      }
     ],
@@ -13137,15 +13201,18 @@
       "year": 1492,
       "label": {
        "sv": "1492",
-       "en": "1492"
+       "en": "1492",
+       "de": "1492"
       },
       "title": {
        "sv": "Columbus når Amerika",
-       "en": "Columbus reaches the Americas"
+       "en": "Columbus reaches the Americas",
+       "de": "Kolumbus erreicht Amerika"
       },
       "text": {
        "sv": "Columbus resa blir början på Spaniens välde i Amerika.",
-       "en": "Columbus’s voyage becomes the beginning of Spain’s empire in the Americas."
+       "en": "Columbus’s voyage becomes the beginning of Spain’s empire in the Americas.",
+       "de": "Mit der Reise von Kolumbus beginnt die spanische Herrschaft in Amerika."
       },
       "sources": [
        "wp-spanish-empire",
@@ -13156,22 +13223,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar imperiet från 1516.",
-       "en": "The map shows the empire from 1516."
+       "en": "The map shows the empire from 1516.",
+       "de": "Die Karte zeigt das Weltreich ab 1516."
       }
      },
      {
       "year": 1519,
       "label": {
        "sv": "1519–1521",
-       "en": "1519–1521"
+       "en": "1519–1521",
+       "de": "1519–1521"
       },
       "title": {
        "sv": "Aztekriket erövras",
-       "en": "The Aztec Empire is conquered"
+       "en": "The Aztec Empire is conquered",
+       "de": "Das Aztekenreich wird erobert"
       },
       "text": {
        "sv": "Hernán Cortés och hans inhemska allierade erövrar Aztekriket.",
-       "en": "Hernán Cortés and his Indigenous allies conquer the Aztec Empire."
+       "en": "Hernán Cortés and his Indigenous allies conquer the Aztec Empire.",
+       "de": "Hernán Cortés und seine indigenen Verbündeten erobern das Aztekenreich."
       },
       "sources": [
        "wp-spanish-empire"
@@ -13184,15 +13255,18 @@
       "year": 1532,
       "label": {
        "sv": "1532–1572",
-       "en": "1532–1572"
+       "en": "1532–1572",
+       "de": "1532–1572"
       },
       "title": {
        "sv": "Inkariket erövras",
-       "en": "The Inca Empire is conquered"
+       "en": "The Inca Empire is conquered",
+       "de": "Das Inkareich wird erobert"
       },
       "text": {
        "sv": "Spanjorerna erövrar Inkariket. Silvret från Potosí, som hittas 1545, gör den spanska kronan rik.",
-       "en": "The Spaniards conquer the Inca Empire. The silver from Potosí, found in 1545, makes the Spanish crown rich."
+       "en": "The Spaniards conquer the Inca Empire. The silver from Potosí, found in 1545, makes the Spanish crown rich.",
+       "de": "Die Spanier erobern das Inkareich. Das 1545 entdeckte Silber von Potosí macht die spanische Krone reich."
       },
       "sources": [
        "wp-spanish-empire"
@@ -13202,22 +13276,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar imperiet dubbelt så stort från 1540.",
-       "en": "The map shows the empire twice as large from 1540."
+       "en": "The map shows the empire twice as large from 1540.",
+       "de": "Ab 1540 zeigt die Karte ein doppelt so großes Reich."
       }
      },
      {
       "year": 1580,
       "label": {
        "sv": "1580",
-       "en": "1580"
+       "en": "1580",
+       "de": "1580"
       },
       "title": {
        "sv": "Den iberiska unionen",
-       "en": "The Iberian Union"
+       "en": "The Iberian Union",
+       "de": "Die Iberische Union"
       },
       "text": {
        "sv": "Filip II erövrar Portugal, och de två kronorna förenas till 1640.",
-       "en": "Philip II conquers Portugal, and the two crowns are united until 1640."
+       "en": "Philip II conquers Portugal, and the two crowns are united until 1640.",
+       "de": "Philipp II. erobert Portugal. Die beiden Kronen bleiben bis 1640 vereint."
       },
       "sources": [
        "wp-spanish-empire",
@@ -13225,44 +13303,52 @@
       ],
       "mapNote": {
        "sv": "Kartan räknar Portugal och dess kolonier till Spanska imperiet 1582–1639.",
-       "en": "The map counts Portugal and its colonies as part of the Spanish Empire in 1582–1639."
+       "en": "The map counts Portugal and its colonies as part of the Spanish Empire in 1582–1639.",
+       "de": "Auf der Karte gehören Portugal und seine Kolonien von 1582 bis 1639 zum Spanischen Weltreich."
       }
      },
      {
       "year": 1780,
       "label": {
        "sv": "1780",
-       "en": "1780"
+       "en": "1780",
+       "de": "1780"
       },
       "title": {
        "sv": "Imperiet som störst",
-       "en": "The empire at its largest"
+       "en": "The empire at its largest",
+       "de": "Das Weltreich in seiner größten Ausdehnung"
       },
       "text": {
        "sv": "Spanska imperiet är som störst i slutet av 1700-talet och början av 1800-talet.",
-       "en": "The Spanish Empire is at its largest in the late 18th century and early 19th century."
+       "en": "The Spanish Empire is at its largest in the late 18th century and early 19th century.",
+       "de": "Ende des 18. und Anfang des 19. Jahrhunderts erreicht das Spanische Weltreich seine größte Ausdehnung."
       },
       "sources": [
        "wp-spanish-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar imperiet som störst 1778–1810.",
-       "en": "The map shows the empire at its largest in 1778–1810."
+       "en": "The map shows the empire at its largest in 1778–1810.",
+       "de": "Die Karte zeigt das Weltreich von 1778 bis 1810 in seiner größten Ausdehnung."
       }
      },
      {
       "year": 1810,
       "label": {
        "sv": "1810–1826",
-       "en": "1810–1826"
+       "en": "1810–1826",
+       "de": "1810–1826"
       },
       "title": {
        "sv": "Självständighetskrigen",
-       "en": "The wars of independence"
+       "en": "The wars of independence",
+       "de": "Die Unabhängigkeitskriege"
       },
       "text": {
        "sv": "Kolonierna i Amerika gör sig fria, och i mitten av 1820-talet har Spanien förlorat fastlandet.",
-       "en": "The colonies in the Americas break free, and by the middle of the 1820s Spain has lost the mainland."
+       "en": "The colonies in the Americas break free, and by the middle of the 1820s Spain has lost the mainland.",
+       "de": "Die Kolonien in Amerika befreien sich. Bis Mitte der 1820er Jahre hat Spanien das Festland verloren."
       },
       "sources": [
        "wp-spanish-empire"
@@ -13272,22 +13358,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar imperiet mycket mindre från 1822.",
-       "en": "The map shows the empire much smaller from 1822."
+       "en": "The map shows the empire much smaller from 1822.",
+       "de": "Ab 1822 zeigt die Karte ein viel kleineres Reich."
       }
      },
      {
       "year": 1898,
       "label": {
        "sv": "1898",
-       "en": "1898"
+       "en": "1898",
+       "de": "1898"
       },
       "title": {
        "sv": "Spansk-amerikanska kriget",
-       "en": "The Spanish–American War"
+       "en": "The Spanish–American War",
+       "de": "Der Spanisch-Amerikanische Krieg"
       },
       "text": {
        "sv": "Spanien förlorar Kuba, Puerto Rico, Filippinerna och Guam.",
-       "en": "Spain loses Cuba, Puerto Rico, the Philippines and Guam."
+       "en": "Spain loses Cuba, Puerto Rico, the Philippines and Guam.",
+       "de": "Spanien verliert Kuba, Puerto Rico, die Philippinen und Guam."
       },
       "sources": [
        "wp-spanish-empire",
@@ -13295,13 +13385,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar imperiet till och med 1931.",
-       "en": "The map shows the empire up to and including 1931."
+       "en": "The map shows the empire up to and including 1931.",
+       "de": "Die Karte zeigt das Weltreich bis einschließlich 1931."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1492–1976. Kartan visar Spanska imperiet med Spanien 1516–1931; 1582–1639 ingår Portugal och dess kolonier.",
-     "en": "The sources give 1492–1976. The map shows the Spanish Empire with Spain 1516–1931; in 1582–1639 Portugal and its colonies are included."
+     "en": "The sources give 1492–1976. The map shows the Spanish Empire with Spain 1516–1931; in 1582–1639 Portugal and its colonies are included.",
+     "de": "Die Quellen nennen den Zeitraum 1492–1976. Die Karte zeigt das Spanische Weltreich einschließlich Spaniens von 1516 bis 1931. Von 1582 bis 1639 gehören auch Portugal und seine Kolonien dazu."
     },
     "sources": [
      "wp-spanish-empire",
@@ -13316,7 +13408,8 @@
     {
      "name": {
       "sv": "Madrid",
-      "en": "Madrid city"
+      "en": "Madrid city",
+      "de": "Madrid"
      },
      "wikidata": "Q116170766",
      "at": [
@@ -13334,7 +13427,8 @@
     {
      "name": {
       "sv": "Valladolid",
-      "en": "Valladolid city"
+      "en": "Valladolid city",
+      "de": "Valladolid"
      },
      "wikidata": "Q31925679",
      "at": [
@@ -13352,7 +13446,8 @@
     {
      "name": {
       "sv": "Madrid",
-      "en": "Madrid city"
+      "en": "Madrid city",
+      "de": "Madrid"
      },
      "wikidata": "Q116170766",
      "at": [
