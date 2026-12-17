@@ -13467,7 +13467,8 @@
    "id": "portugisiska-imperiet",
    "name": {
     "sv": "Portugisiska imperiet",
-    "en": "Portuguese Empire"
+    "en": "Portuguese Empire",
+    "de": "Portugiesisches Kolonialreich"
    },
    "color": "#2e7d5b",
    "from": 1502,
@@ -13478,7 +13479,8 @@
      "id": "portugisiska-imperiet",
      "name": {
       "sv": "Portugisiska imperiet",
-      "en": "Portuguese Empire"
+      "en": "Portuguese Empire",
+      "de": "Portugiesisches Kolonialreich"
      },
      "sources": [
       "cliopatria"
@@ -13489,93 +13491,111 @@
    "homeland": {
     "name": {
      "sv": "Portugal",
-     "en": "Portugal"
+     "en": "Portugal",
+     "de": "Portugal"
     }
    },
    "facts": {
     "summary": {
      "sv": "Portugisiska imperiet var det första och mest långlivade av de europeiska kolonialväldena, 1415–1999. Det bestod av Brasilien, områden i Afrika och en kedja av hamnar och handelsstationer från Afrika till Japan.",
-     "en": "The Portuguese Empire was the first and longest-lived of the European colonial empires, 1415–1999. It consisted of Brazil, areas in Africa and a chain of ports and trading posts from Africa to Japan."
+     "en": "The Portuguese Empire was the first and longest-lived of the European colonial empires, 1415–1999. It consisted of Brazil, areas in Africa and a chain of ports and trading posts from Africa to Japan.",
+     "de": "Das portugiesische Kolonialreich war das erste der europäischen Kolonialreiche und bestand am längsten (1415–1999). Es umfasste Brasilien, Gebiete in Afrika und eine Kette von Häfen und Handelsstationen von Afrika bis Japan."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Portugal erövrade Ceuta i Nordafrika 1415. Bartolomeu Dias rundade Godahoppsudden 1488, Vasco da Gama nådde Indien 1498 och Pedro Álvares Cabral nådde Brasilien 1500.",
-       "en": "Portugal conquered Ceuta in North Africa in 1415. Bartolomeu Dias rounded the Cape of Good Hope in 1488, Vasco da Gama reached India in 1498 and Pedro Álvares Cabral reached Brazil in 1500."
+       "en": "Portugal conquered Ceuta in North Africa in 1415. Bartolomeu Dias rounded the Cape of Good Hope in 1488, Vasco da Gama reached India in 1498 and Pedro Álvares Cabral reached Brazil in 1500.",
+       "de": "Portugal eroberte 1415 Ceuta in Nordafrika. Bartolomeu Dias umrundete 1488 das Kap der Guten Hoffnung, Vasco da Gama erreichte 1498 Indien und Pedro Álvares Cabral 1500 Brasilien."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Brasilien blev självständigt 1822. Kolonialkriget i Afrika pågick 1961–1974, och efter nejlikerevolutionen 1974 lämnade Portugal de afrikanska kolonierna. Sist lämnades Macao över till Kina 1999.",
-       "en": "Brazil became independent in 1822. The colonial war in Africa lasted 1961–1974, and after the Carnation Revolution in 1974 Portugal left the African colonies. Macao was handed over to China last, in 1999."
+       "en": "Brazil became independent in 1822. The colonial war in Africa lasted 1961–1974, and after the Carnation Revolution in 1974 Portugal left the African colonies. Macao was handed over to China last, in 1999.",
+       "de": "Brasilien wurde 1822 unabhängig. Der Kolonialkrieg in Afrika dauerte von 1961 bis 1974. Nach der Nelkenrevolution 1974 zog sich Portugal aus den afrikanischen Kolonien zurück. Als letztes Gebiet wurde Macau 1999 an China übergeben."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Lissabon (Rio de Janeiro 1808–1821).",
-       "en": "Lisbon (Rio de Janeiro 1808–1821)."
+       "en": "Lisbon (Rio de Janeiro 1808–1821).",
+       "de": "Lissabon (1808–1821 Rio de Janeiro)."
       }
      },
      {
       "label": {
        "sv": "Den iberiska unionen",
-       "en": "The Iberian Union"
+       "en": "The Iberian Union",
+       "de": "Die Iberische Union"
       },
       "text": {
        "sv": "Filip II av Spanien tog den portugisiska kronan 1580. Under 60 år i union med Spanien angreps de portugisiska kolonierna av Spaniens fiender, och imperiet började sakta krympa. Portugal blev självständigt igen 1640.",
-       "en": "Philip II of Spain took the Portuguese crown in 1580. During 60 years in union with Spain the Portuguese colonies were attacked by Spain’s enemies, and the empire began slowly to shrink. Portugal became independent again in 1640."
+       "en": "Philip II of Spain took the Portuguese crown in 1580. During 60 years in union with Spain the Portuguese colonies were attacked by Spain’s enemies, and the empire began slowly to shrink. Portugal became independent again in 1640.",
+       "de": "Philipp II. von Spanien übernahm 1580 die portugiesische Krone. In den 60 Jahren der Union mit Spanien griffen Spaniens Feinde die portugiesischen Kolonien an und das Reich begann langsam zu schrumpfen. Portugal wurde 1640 wieder unabhängig."
       }
      },
      {
       "label": {
        "sv": "Slavhandel och tvångsarbete",
-       "en": "Slave trade and forced labour"
+       "en": "Slave trade and forced labour",
+       "de": "Sklavenhandel und Zwangsarbeit"
       },
       "text": {
        "sv": "Slavhandeln var en stor del av imperiets handel: människor fördes från Väst- och södra Afrika för att arbeta på plantager på Atlantöarna och i Amerika. Långt in på 1900-talet behölls tvångsarbete i kolonierna.",
-       "en": "The slave trade was a large part of the empire’s trade: people were taken from West and southern Africa to work on plantations on the Atlantic islands and in the Americas. Well into the 20th century forced labour was kept in the colonies."
+       "en": "The slave trade was a large part of the empire’s trade: people were taken from West and southern Africa to work on plantations on the Atlantic islands and in the Americas. Well into the 20th century forced labour was kept in the colonies.",
+       "de": "Der Sklavenhandel machte einen großen Teil des Handels im Reich aus. Menschen aus Westafrika und dem südlichen Afrika wurden verschleppt, um auf Plantagen auf den Atlantikinseln und in Amerika zu arbeiten. Bis weit ins 20. Jahrhundert hinein bestand in den Kolonien Zwangsarbeit."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Portugisiska och romersk-katolsk kristendom.",
-       "en": "Portuguese and Roman Catholic Christianity."
+       "en": "Portuguese and Roman Catholic Christianity.",
+       "de": "Portugiesisch und römisch-katholisches Christentum."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "År 1571 förband en kedja av hamnar Lissabon med Nagasaki i Japan. Guld, elfenben, siden, porslin och kryddor fraktades runt världen.",
-       "en": "In 1571 a chain of ports linked Lisbon with Nagasaki in Japan. Gold, ivory, silk, porcelain and spices were shipped around the world."
+       "en": "In 1571 a chain of ports linked Lisbon with Nagasaki in Japan. Gold, ivory, silk, porcelain and spices were shipped around the world.",
+       "de": "1571 verband eine Kette von Häfen Lissabon mit Nagasaki in Japan. Gold, Elfenbein, Seide, Porzellan und Gewürze wurden rund um die Welt verschifft."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Armillarsfären, en modell av himlens cirklar. Den var Manuel I:s personliga tecken i slutet av 1400-talet, och när han använde den på dokument, byggnader och flaggor blev den ett tecken för Portugal och dess välde över haven. Den förknippas med de portugisiska upptäcktsresorna och fanns kvar efter Manuels död. Den finns i dag på Portugals flagga.",
-       "en": "The armillary sphere, a model of the celestial circles. It was Manuel I’s personal emblem in the late 15th century, and when he used it on documents, buildings and flags it became an emblem of Portugal and its dominion over the seas. It is associated with the Portuguese voyages of discovery and remained after Manuel’s death. It is today on Portugal’s flag."
+       "en": "The armillary sphere, a model of the celestial circles. It was Manuel I’s personal emblem in the late 15th century, and when he used it on documents, buildings and flags it became an emblem of Portugal and its dominion over the seas. It is associated with the Portuguese voyages of discovery and remained after Manuel’s death. It is today on Portugal’s flag.",
+       "de": "Die Armillarsphäre ist ein Modell der Himmelskreise. Ende des 15. Jahrhunderts war sie das persönliche Zeichen Manuels I. Er verwendete sie auf Dokumenten, Gebäuden und Flaggen. So wurde sie zum Zeichen Portugals und seiner Herrschaft über die Meere. Sie wird mit den portugiesischen Entdeckungsreisen in Verbindung gebracht und blieb auch nach Manuels Tod in Gebrauch. Heute ist sie auf der Flagge Portugals zu sehen."
       }
      }
     ],
@@ -13584,15 +13604,18 @@
       "year": 1415,
       "label": {
        "sv": "1415",
-       "en": "1415"
+       "en": "1415",
+       "de": "1415"
       },
       "title": {
        "sv": "Ceuta erövras",
-       "en": "Ceuta is conquered"
+       "en": "Ceuta is conquered",
+       "de": "Ceuta wird erobert"
       },
       "text": {
        "sv": "Portugal erövrar Ceuta, en hamn för guld- och slavhandeln över Sahara.",
-       "en": "Portugal conquers Ceuta, a port for the trans-Saharan trade in gold and slaves."
+       "en": "Portugal conquers Ceuta, a port for the trans-Saharan trade in gold and slaves.",
+       "de": "Portugal erobert Ceuta, einen Hafen für den Gold- und Sklavenhandel durch die Sahara."
       },
       "sources": [
        "wp-portuguese-empire",
@@ -13603,37 +13626,44 @@
       "year": 1498,
       "label": {
        "sv": "1498–1500",
-       "en": "1498–1500"
+       "en": "1498–1500",
+       "de": "1498–1500"
       },
       "title": {
        "sv": "Indien och Brasilien",
-       "en": "India and Brazil"
+       "en": "India and Brazil",
+       "de": "Indien und Brasilien"
       },
       "text": {
        "sv": "Vasco da Gama når Indien, och Cabral når Brasilien på väg dit.",
-       "en": "Vasco da Gama reaches India, and Cabral reaches Brazil on the way there."
+       "en": "Vasco da Gama reaches India, and Cabral reaches Brazil on the way there.",
+       "de": "Vasco da Gama erreicht Indien. Cabral erreicht auf dem Weg dorthin Brasilien."
       },
       "sources": [
        "wp-portuguese-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar imperiet från 1502.",
-       "en": "The map shows the empire from 1502."
+       "en": "The map shows the empire from 1502.",
+       "de": "Die Karte zeigt das Reich ab 1502."
       }
      },
      {
       "year": 1510,
       "label": {
        "sv": "1510",
-       "en": "1510"
+       "en": "1510",
+       "de": "1510"
       },
       "title": {
        "sv": "Goa erövras",
-       "en": "Goa is conquered"
+       "en": "Goa is conquered",
+       "de": "Goa wird erobert"
       },
       "text": {
        "sv": "Portugiserna tar Goa från sultanatet Bijapur och gör det till en bas i Indien.",
-       "en": "The Portuguese take Goa from the Bijapur Sultanate and make it a base in India."
+       "en": "The Portuguese take Goa from the Bijapur Sultanate and make it a base in India.",
+       "de": "Die Portugiesen erobern Goa vom Sultanat Bijapur und machen es zu einem Stützpunkt in Indien."
       },
       "sources": [
        "wp-portuguese-empire"
@@ -13643,15 +13673,18 @@
       "year": 1580,
       "label": {
        "sv": "1580–1640",
-       "en": "1580–1640"
+       "en": "1580–1640",
+       "de": "1580–1640"
       },
       "title": {
        "sv": "Unionen med Spanien",
-       "en": "The union with Spain"
+       "en": "The union with Spain",
+       "de": "Die Union mit Spanien"
       },
       "text": {
        "sv": "Spaniens kung tar den portugisiska kronan, och kolonierna angrips av holländare, engelsmän och fransmän.",
-       "en": "Spain’s king takes the Portuguese crown, and the colonies are attacked by the Dutch, English and French."
+       "en": "Spain’s king takes the Portuguese crown, and the colonies are attacked by the Dutch, English and French.",
+       "de": "Der spanische König übernimmt die portugiesische Krone. Niederländer, Engländer und Franzosen greifen die Kolonien an."
       },
       "sources": [
        "wp-portuguese-empire",
@@ -13659,66 +13692,78 @@
       ],
       "mapNote": {
        "sv": "Kartan räknar Portugal och de flesta kolonierna till Spanska imperiet 1582–1639.",
-       "en": "The map counts Portugal and most of the colonies as part of the Spanish Empire in 1582–1639."
+       "en": "The map counts Portugal and most of the colonies as part of the Spanish Empire in 1582–1639.",
+       "de": "Auf der Karte gehören Portugal und die meisten Kolonien von 1582 bis 1639 zum Spanischen Weltreich."
       }
      },
      {
       "year": 1822,
       "label": {
        "sv": "1822",
-       "en": "1822"
+       "en": "1822",
+       "de": "1822"
       },
       "title": {
        "sv": "Brasilien blir självständigt",
-       "en": "Brazil becomes independent"
+       "en": "Brazil becomes independent",
+       "de": "Brasilien wird unabhängig"
       },
       "text": {
        "sv": "Imperiets värdefullaste koloni gör sig fri.",
-       "en": "The empire’s most valuable colony breaks free."
+       "en": "The empire’s most valuable colony breaks free.",
+       "de": "Die wertvollste Kolonie des Reiches befreit sich."
       },
       "sources": [
        "wp-portuguese-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar imperiet mycket mindre från 1824.",
-       "en": "The map shows the empire much smaller from 1824."
+       "en": "The map shows the empire much smaller from 1824.",
+       "de": "Ab 1824 zeigt die Karte das Reich deutlich kleiner."
       }
      },
      {
       "year": 1885,
       "label": {
        "sv": "1884–1885",
-       "en": "1884–1885"
+       "en": "1884–1885",
+       "de": "1884–1885"
       },
       "title": {
        "sv": "Kampen om Afrika",
-       "en": "The Scramble for Africa"
+       "en": "The Scramble for Africa",
+       "de": "Der Wettlauf um Afrika"
       },
       "text": {
        "sv": "Portugals kolonier längs Afrikas kust växer inåt land.",
-       "en": "Portugal’s colonies along the African coast grow inland."
+       "en": "Portugal’s colonies along the African coast grow inland.",
+       "de": "Die portugiesischen Kolonien an der Küste Afrikas dehnen sich ins Landesinnere aus."
       },
       "sources": [
        "wp-portuguese-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar imperiet större från 1885, till och med 1910.",
-       "en": "The map shows the empire larger from 1885, up to and including 1910."
+       "en": "The map shows the empire larger from 1885, up to and including 1910.",
+       "de": "Von 1885 bis einschließlich 1910 zeigt die Karte das Reich größer."
       }
      },
      {
       "year": 1999,
       "label": {
        "sv": "1999",
-       "en": "1999"
+       "en": "1999",
+       "de": "1999"
       },
       "title": {
        "sv": "Macao lämnas över",
-       "en": "Macao is handed over"
+       "en": "Macao is handed over",
+       "de": "Macau wird übergeben"
       },
       "text": {
        "sv": "Det sista territoriet, Macao, lämnas över till Kina.",
-       "en": "The last territory, Macao, is handed over to China."
+       "en": "The last territory, Macao, is handed over to China.",
+       "de": "Das letzte Gebiet, Macau, wird an China übergeben."
       },
       "sources": [
        "wp-portuguese-empire",
@@ -13747,7 +13792,8 @@
     {
      "name": {
       "sv": "Lissabon",
-      "en": "Lisbon"
+      "en": "Lisbon",
+      "de": "Lissabon"
      },
      "wikidata": "Q597",
      "at": [
@@ -13764,7 +13810,8 @@
     {
      "name": {
       "sv": "Rio de Janeiro",
-      "en": "Rio de Janeiro"
+      "en": "Rio de Janeiro",
+      "de": "Rio de Janeiro"
      },
      "wikidata": "Q8678",
      "at": [
@@ -13780,13 +13827,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Wikidata anger 1815–1821; faktarutans källa anger 1808–1821, då hovet flyttade till Rio de Janeiro.",
-      "en": "Wikidata gives 1815–1821; the fact box’s source gives 1808–1821, when the court moved to Rio de Janeiro."
+      "en": "Wikidata gives 1815–1821; the fact box’s source gives 1808–1821, when the court moved to Rio de Janeiro.",
+      "de": "Wikidata nennt den Zeitraum 1815–1821. Die Quelle des Infokastens nennt 1808–1821 und geht vom Umzug des Hofes nach Rio de Janeiro aus."
      }
     },
     {
      "name": {
       "sv": "Lissabon",
-      "en": "Lisbon"
+      "en": "Lisbon",
+      "de": "Lissabon"
      },
      "wikidata": "Q597",
      "at": [
@@ -13806,7 +13855,8 @@
    "id": "ryska-imperiet",
    "name": {
     "sv": "Ryssland: tsardömet och kejsardömet",
-    "en": "Russia: Tsardom and Empire"
+    "en": "Russia: Tsardom and Empire",
+    "de": "Russland: Zarenreich und Kaiserreich"
    },
    "color": "#7a5fa6",
    "from": 1547,
@@ -13817,7 +13867,8 @@
      "id": "ryska-tsardomet",
      "name": {
       "sv": "Ryska tsardömet",
-      "en": "Tsardom of Russia"
+      "en": "Tsardom of Russia",
+      "de": "Russisches Zarenreich"
      },
      "sources": [
       "cliopatria"
@@ -13828,7 +13879,8 @@
      "id": "ryska-imperiet",
      "name": {
       "sv": "Ryska imperiet",
-      "en": "Russian Empire"
+      "en": "Russian Empire",
+      "de": "Russisches Kaiserreich"
      },
      "sources": [
       "cliopatria"
@@ -13839,87 +13891,104 @@
    "facts": {
     "summary": {
      "sv": "Ryssland växte från tsardömet kring Moskva till ett kejsardöme över hela norra Eurasien. På 1800-talet täckte det ungefär en sjättedel av jordens landyta.",
-     "en": "Russia grew from the tsardom around Moscow into an empire across the whole of northern Eurasia. In the 19th century it covered roughly a sixth of the Earth’s land area."
+     "en": "Russia grew from the tsardom around Moscow into an empire across the whole of northern Eurasia. In the 19th century it covered roughly a sixth of the Earth’s land area.",
+     "de": "Aus dem Zarenreich um Moskau wuchs Russland zu einem Kaiserreich heran, das sich über ganz Nordeurasien erstreckte. Im 19. Jahrhundert umfasste es etwa ein Sechstel der Landfläche der Erde."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Ivan IV kröntes till tsar 1547, och tsardömet blev den första fasen av tsarernas Ryssland. Peter den store utropade Ryska imperiet 1721, efter segern över Sverige.",
-       "en": "Ivan IV was crowned tsar in 1547, and the tsardom became the first phase of the tsars’ Russia. Peter the Great proclaimed the Russian Empire in 1721, after the victory over Sweden."
+       "en": "Ivan IV was crowned tsar in 1547, and the tsardom became the first phase of the tsars’ Russia. Peter the Great proclaimed the Russian Empire in 1721, after the victory over Sweden.",
+       "de": "Iwan IV. wurde 1547 zum Zaren gekrönt. Mit dem Zarenreich begann die erste Phase der Zarenherrschaft in Russland. Nach dem Sieg über Schweden rief Peter der Große 1721 das Russische Kaiserreich aus."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Under första världskriget ledde stora förluster och brist på mat till februarirevolutionen 1917. Nikolaj II abdikerade och Ryssland utropades till republik.",
-       "en": "During the First World War heavy losses and shortages of food led to the February Revolution in 1917. Nicholas II abdicated and Russia was proclaimed a republic."
+       "en": "During the First World War heavy losses and shortages of food led to the February Revolution in 1917. Nicholas II abdicated and Russia was proclaimed a republic.",
+       "de": "Im Ersten Weltkrieg führten schwere Verluste und Lebensmittelknappheit zur Februarrevolution 1917. Nikolaus II. dankte ab und Russland wurde zur Republik ausgerufen."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Moskva (1547–1712) och Sankt Petersburg (1712–1917, utom några år på 1720- och 1730-talen då huvudstaden låg i Moskva igen).",
-       "en": "Moscow (1547–1712) and Saint Petersburg (1712–1917, except a few years in the 1720s and 1730s when the capital was in Moscow again)."
+       "en": "Moscow (1547–1712) and Saint Petersburg (1712–1917, except a few years in the 1720s and 1730s when the capital was in Moscow again).",
+       "de": "Moskau (1547–1712) und Sankt Petersburg (1712–1917, mit Ausnahme einiger Jahre in den 1720er und 1730er Jahren, als Moskau wieder Hauptstadt war)."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Ivan IV, Peter den store (makten från 1689), Katarina den stora (1762–1796), Alexander II, som befriade 23 miljoner livegna 1861, och Nikolaj II, den siste.",
-       "en": "Ivan IV, Peter the Great (in power from 1689), Catherine the Great (1762–1796), Alexander II, who freed 23 million serfs in 1861, and Nicholas II, the last."
+       "en": "Ivan IV, Peter the Great (in power from 1689), Catherine the Great (1762–1796), Alexander II, who freed 23 million serfs in 1861, and Nicholas II, the last.",
+       "de": "Iwan IV., Peter der Große (ab 1689 an der Macht), Katharina die Große (1762–1796), Alexander II., der 1861 23 Millionen Leibeigene befreite, und Nikolaus II., der letzte Zar."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 22,8 miljoner km² år 1895, från Östersjön till Stilla havet. Ryssland koloniserade också Alaska 1799–1867 och sålde det sedan till USA.",
-       "en": "About 22.8 million km² in 1895, from the Baltic Sea to the Pacific. Russia also colonised Alaska in 1799–1867 and then sold it to the United States."
+       "en": "About 22.8 million km² in 1895, from the Baltic Sea to the Pacific. Russia also colonised Alaska in 1799–1867 and then sold it to the United States.",
+       "de": "Etwa 22,8 Millionen km² im Jahr 1895, von der Ostsee bis zum Pazifik. Russland kolonisierte von 1799 bis 1867 auch Alaska und verkaufte es anschließend an die USA."
       }
      },
      {
       "label": {
        "sv": "Erövring av Sibirien",
-       "en": "Conquest of Siberia"
+       "en": "Conquest of Siberia",
+       "de": "Eroberung Sibiriens"
       },
       "text": {
        "sv": "Från 1581 trängde kosacker och pälshandlare österut genom Sibirien till Stilla havet. Ursprungsfolken gjorde enligt källan lite motstånd. Senare förde imperiet en hård förryskningspolitik i Polen, Finland och andra gränsområden.",
-       "en": "From 1581 Cossacks and fur traders pushed east through Siberia to the Pacific. According to the source the Indigenous peoples offered little resistance. Later the empire pursued a harsh policy of Russification in Poland, Finland and other border areas."
+       "en": "From 1581 Cossacks and fur traders pushed east through Siberia to the Pacific. According to the source the Indigenous peoples offered little resistance. Later the empire pursued a harsh policy of Russification in Poland, Finland and other border areas.",
+       "de": "Ab 1581 drangen Kosaken und Pelzhändler durch Sibirien nach Osten bis zum Pazifik vor. Der Quelle zufolge leisteten die indigenen Völker wenig Widerstand. Später betrieb das Kaiserreich in Polen, Finnland und anderen Grenzgebieten eine harte Russifizierungspolitik."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Ryska var officiellt språk. Rysk-ortodox kristendom var statsreligion; 1897 var också 11 procent muslimer och 4 procent judar.",
-       "en": "Russian was the official language. Russian Orthodox Christianity was the state religion; in 1897 11 per cent were also Muslims and 4 per cent Jews."
+       "en": "Russian was the official language. Russian Orthodox Christianity was the state religion; in 1897 11 per cent were also Muslims and 4 per cent Jews.",
+       "de": "Russisch war Amtssprache. Das russisch-orthodoxe Christentum war Staatsreligion. 1897 waren außerdem 11 Prozent der Bevölkerung Muslime und 4 Prozent Juden."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Dubbelörnen har varit Rysslands vapen sedan 1400-talet, under Ivan III (1462–1505). Efter Konstantinopels fall 1453 såg storfurstarna i Moskva sig som Bysans arvtagare, och örnen har bysantinska förebilder. Den var vapen för både tsardömet och kejsardömet.",
-       "en": "The double-headed eagle has been Russia’s coat of arms since the 15th century, under Ivan III (1462–1505). After the fall of Constantinople in 1453 the grand princes of Moscow saw themselves as Byzantium’s heirs, and the eagle has Byzantine models. It was the arms of both the tsardom and the empire."
+       "en": "The double-headed eagle has been Russia’s coat of arms since the 15th century, under Ivan III (1462–1505). After the fall of Constantinople in 1453 the grand princes of Moscow saw themselves as Byzantium’s heirs, and the eagle has Byzantine models. It was the arms of both the tsardom and the empire.",
+       "de": "Der Doppeladler ist seit dem 15. Jahrhundert, seit der Herrschaft Iwans III. (1462–1505), das Wappen Russlands. Nach dem Fall Konstantinopels 1453 sahen sich die Moskauer Großfürsten als Erben von Byzanz. Der Adler hat byzantinische Vorbilder. Er war das Wappen sowohl des Zarenreichs als auch des Kaiserreichs."
       }
      }
     ],
@@ -13928,15 +13997,18 @@
       "year": 1547,
       "label": {
        "sv": "1547",
-       "en": "1547"
+       "en": "1547",
+       "de": "1547"
       },
       "title": {
        "sv": "Ivan IV blir tsar",
-       "en": "Ivan IV becomes tsar"
+       "en": "Ivan IV becomes tsar",
+       "de": "Iwan IV. wird Zar"
       },
       "text": {
        "sv": "Ivan IV blir den förste ryske härskaren som kröns till tsar.",
-       "en": "Ivan IV becomes the first Russian ruler to be crowned tsar."
+       "en": "Ivan IV becomes the first Russian ruler to be crowned tsar.",
+       "de": "Iwan IV. wird als erster russischer Herrscher zum Zaren gekrönt."
       },
       "sources": [
        "wp-tsardom-of-russia",
@@ -13944,44 +14016,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar tsardömet från 1547.",
-       "en": "The map shows the tsardom from 1547."
+       "en": "The map shows the tsardom from 1547.",
+       "de": "Die Karte zeigt das Zarenreich ab 1547."
       }
      },
      {
       "year": 1581,
       "label": {
        "sv": "1581",
-       "en": "1581"
+       "en": "1581",
+       "de": "1581"
       },
       "title": {
        "sv": "Erövringen av Sibirien börjar",
-       "en": "The conquest of Siberia begins"
+       "en": "The conquest of Siberia begins",
+       "de": "Die Eroberung Sibiriens beginnt"
       },
       "text": {
        "sv": "Köpmannasläkten Stroganov anlitar kosackledaren Jermak för en expedition in i västra Sibirien. Ryssarna når Stilla havet vid mitten av 1600-talet.",
-       "en": "The merchant family Stroganov hires the Cossack leader Yermak for an expedition into western Siberia. The Russians reach the Pacific in the middle of the 17th century."
+       "en": "The merchant family Stroganov hires the Cossack leader Yermak for an expedition into western Siberia. The Russians reach the Pacific in the middle of the 17th century.",
+       "de": "Die Kaufmannsfamilie Stroganow beauftragt den Kosakenführer Jermak mit einer Expedition nach Westsibirien. Mitte des 17. Jahrhunderts erreichen die Russen den Pazifik."
       },
       "sources": [
        "wp-tsardom-of-russia"
       ],
       "mapNote": {
        "sv": "Kartan visar tsardömet växa kraftigt från 1595 och särskilt på 1630-talet.",
-       "en": "The map shows the tsardom growing sharply from 1595 and especially in the 1630s."
+       "en": "The map shows the tsardom growing sharply from 1595 and especially in the 1630s.",
+       "de": "Die Karte zeigt, wie stark das Zarenreich ab 1595 und besonders in den 1630er Jahren wächst."
       }
      },
      {
       "year": 1598,
       "label": {
        "sv": "1598–1613",
-       "en": "1598–1613"
+       "en": "1598–1613",
+       "de": "1598–1613"
       },
       "title": {
        "sv": "Den stora oredan",
-       "en": "The Time of Troubles"
+       "en": "The Time of Troubles",
+       "de": "Die Zeit der Wirren"
       },
       "text": {
        "sv": "Övergången från Rurik- till Romanovdynastin präglas av krig och kaos.",
-       "en": "The transition from the Rurik to the Romanov dynasty is marked by war and chaos."
+       "en": "The transition from the Rurik to the Romanov dynasty is marked by war and chaos.",
+       "de": "Krieg und Chaos prägen den Übergang von den Rurikiden zu den Romanows."
       },
       "sources": [
        "wp-tsardom-of-russia"
@@ -13991,15 +14071,18 @@
       "year": 1721,
       "label": {
        "sv": "1721",
-       "en": "1721"
+       "en": "1721",
+       "de": "1721"
       },
       "title": {
        "sv": "Ryska imperiet utropas",
-       "en": "The Russian Empire is proclaimed"
+       "en": "The Russian Empire is proclaimed",
+       "de": "Das Russische Kaiserreich wird ausgerufen"
       },
       "text": {
        "sv": "Efter segern i stora nordiska kriget utropar Peter den store Ryska imperiet.",
-       "en": "After the victory in the Great Northern War, Peter the Great proclaims the Russian Empire."
+       "en": "After the victory in the Great Northern War, Peter the Great proclaims the Russian Empire.",
+       "de": "Nach dem Sieg im Großen Nordischen Krieg ruft Peter der Große das Russische Kaiserreich aus."
       },
       "sources": [
        "wp-russian-empire",
@@ -14011,22 +14094,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Ryska imperiet från 1721.",
-       "en": "The map shows the Russian Empire from 1721."
+       "en": "The map shows the Russian Empire from 1721.",
+       "de": "Die Karte zeigt das Russische Kaiserreich ab 1721."
       }
      },
      {
       "year": 1812,
       "label": {
        "sv": "1812",
-       "en": "1812"
+       "en": "1812",
+       "de": "1812"
       },
       "title": {
        "sv": "Napoleon i Ryssland",
-       "en": "Napoleon in Russia"
+       "en": "Napoleon in Russia",
+       "de": "Napoleon in Russland"
       },
       "text": {
        "sv": "Alexander I hjälper till att besegra Napoleon.",
-       "en": "Alexander I helps to defeat Napoleon."
+       "en": "Alexander I helps to defeat Napoleon.",
+       "de": "Alexander I. trägt zum Sieg über Napoleon bei."
       },
       "sources": [
        "wp-russian-empire"
@@ -14039,15 +14126,18 @@
       "year": 1861,
       "label": {
        "sv": "1861",
-       "en": "1861"
+       "en": "1861",
+       "de": "1861"
       },
       "title": {
        "sv": "Livegenskapen avskaffas",
-       "en": "Serfdom is abolished"
+       "en": "Serfdom is abolished",
+       "de": "Die Leibeigenschaft wird abgeschafft"
       },
       "text": {
        "sv": "Alexander II befriar 23 miljoner livegna.",
-       "en": "Alexander II frees 23 million serfs."
+       "en": "Alexander II frees 23 million serfs.",
+       "de": "Alexander II. befreit 23 Millionen Leibeigene."
       },
       "sources": [
        "wp-russian-empire"
@@ -14057,37 +14147,44 @@
       "year": 1867,
       "label": {
        "sv": "1867",
-       "en": "1867"
+       "en": "1867",
+       "de": "1867"
       },
       "title": {
        "sv": "Alaska säljs",
-       "en": "Alaska is sold"
+       "en": "Alaska is sold",
+       "de": "Alaska wird verkauft"
       },
       "text": {
        "sv": "Ryssland säljer Alaska till USA för 7,2 miljoner dollar.",
-       "en": "Russia sells Alaska to the United States for 7.2 million dollars."
+       "en": "Russia sells Alaska to the United States for 7.2 million dollars.",
+       "de": "Russland verkauft Alaska für 7,2 Millionen Dollar an die USA."
       },
       "sources": [
        "wp-russian-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar imperiet något mindre från 1868.",
-       "en": "The map shows the empire somewhat smaller from 1868."
+       "en": "The map shows the empire somewhat smaller from 1868.",
+       "de": "Ab 1868 zeigt die Karte das Reich etwas kleiner."
       }
      },
      {
       "year": 1917,
       "label": {
        "sv": "1917",
-       "en": "1917"
+       "en": "1917",
+       "de": "1917"
       },
       "title": {
        "sv": "Februarirevolutionen",
-       "en": "The February Revolution"
+       "en": "The February Revolution",
+       "de": "Die Februarrevolution"
       },
       "text": {
        "sv": "Nikolaj II abdikerar, och Ryssland blir republik.",
-       "en": "Nicholas II abdicates, and Russia becomes a republic."
+       "en": "Nicholas II abdicates, and Russia becomes a republic.",
+       "de": "Nikolaus II. dankt ab und Russland wird zur Republik."
       },
       "sources": [
        "wp-russian-empire",
@@ -14095,13 +14192,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar imperiet till och med 1916.",
-       "en": "The map shows the empire up to and including 1916."
+       "en": "The map shows the empire up to and including 1916.",
+       "de": "Die Karte zeigt das Reich bis einschließlich 1916."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1547–1721 för tsardömet och 1721–1917 för kejsardömet. Kartan visar tsardömet 1547–1720 och kejsardömet 1721–1916. Efter kejsardömet har Cliopatria posten Russian Republic 1917–1919, som inte finns på kartan än. Källorna anger kortare tid: Ryska republiken fanns enligt Wikipedia från 14 september 1917 till januari 1918 och enligt Wikidata till 25 oktober 1917.",
-     "en": "The sources give 1547–1721 for the tsardom and 1721–1917 for the empire. The map shows the tsardom 1547–1720 and the empire 1721–1916. After the empire Cliopatria has the entry Russian Republic in 1917–1919, which is not on the map yet. The sources give a shorter time: according to Wikipedia the Russian Republic existed from 14 September 1917 to January 1918, and according to Wikidata until 25 October 1917."
+     "en": "The sources give 1547–1721 for the tsardom and 1721–1917 for the empire. The map shows the tsardom 1547–1720 and the empire 1721–1916. After the empire Cliopatria has the entry Russian Republic in 1917–1919, which is not on the map yet. The sources give a shorter time: according to Wikipedia the Russian Republic existed from 14 September 1917 to January 1918, and according to Wikidata until 25 October 1917.",
+     "de": "Die Quellen nennen für das Zarenreich den Zeitraum 1547–1721 und für das Kaiserreich 1721–1917. Die Karte zeigt das Zarenreich 1547–1720 und das Kaiserreich 1721–1916. Auf das Kaiserreich folgt bei Cliopatria der Eintrag „Russian Republic“ für 1917–1919, der auf der Karte noch fehlt. Die Quellen nennen einen kürzeren Zeitraum. Laut Wikipedia bestand die Russische Republik vom 14. September 1917 bis Januar 1918, laut Wikidata bis zum 25. Oktober 1917."
     },
     "sources": [
      "wp-tsardom-of-russia",
@@ -14153,7 +14252,8 @@
     {
      "name": {
       "sv": "Moskva",
-      "en": "Moscow"
+      "en": "Moscow",
+      "de": "Moskau"
      },
      "wikidata": "Q649",
      "at": [
@@ -14171,7 +14271,8 @@
     {
      "name": {
       "sv": "Sankt Petersburg",
-      "en": "Saint Petersburg"
+      "en": "Saint Petersburg",
+      "de": "Sankt Petersburg"
      },
      "wikidata": "Q656",
      "at": [
@@ -14189,7 +14290,8 @@
     {
      "name": {
       "sv": "Moskva",
-      "en": "Moscow"
+      "en": "Moscow",
+      "de": "Moskau"
      },
      "wikidata": "Q649",
      "at": [
@@ -14205,13 +14307,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Faktarutans källa säger bara att huvudstaden låg i Moskva igen några år på 1720- och 1730-talen; åren 1728–1730 kommer från Wikidata.",
-      "en": "The fact box’s source says only that the capital was in Moscow again for some years in the 1720s and 1730s; the years 1728–1730 come from Wikidata."
+      "en": "The fact box’s source says only that the capital was in Moscow again for some years in the 1720s and 1730s; the years 1728–1730 come from Wikidata.",
+      "de": "Die Quelle des Infokastens gibt nur an, dass Moskau in den 1720er und 1730er Jahren für einige Jahre wieder Hauptstadt war. Die Jahresangaben 1728–1730 stammen aus Wikidata."
      }
     },
     {
      "name": {
       "sv": "Sankt Petersburg",
-      "en": "Saint Petersburg"
+      "en": "Saint Petersburg",
+      "de": "Sankt Petersburg"
      },
      "wikidata": "Q656",
      "at": [
