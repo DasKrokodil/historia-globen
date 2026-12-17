@@ -2974,7 +2974,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .app.app.focusing.focus-var :is(.funfact, .ff-tab) { max-height: calc(100dvh - var(--focus-top) - 8px - var(--top-reserve, 150px)); }
 /* Faktarutan (och krigets kort, #1858) får samma tak i dator: under knappraden överst (som slutar cirka 112 px ned) oavsett
    om raden "Tiden flyttades" eller pausraden syns. 150 px = knappraden, 8 px luft och kortets padding och kant. Blir knappraden en rad högre (kaffelänken efter Mer
-   i 761–1350 px bred vy, #3835) mäter js/main.js den som --top-reserve (underkant + 10 px, aldrig under 150 px), så att kortets kryss inte hamnar under en knapp. */
+   i 761–1350 px bred vy, #3835) mäter js/main.js den som --top-reserve (underkant + 38 px (8 px luft och kortets padding och kant), aldrig under 150 px), så att kortets kryss inte hamnar under en knapp. */
 @media (min-width: 761px) {
   .app.app.focusing.focus-var .detail-card { max-height: min(38vh, calc(100dvh - var(--focus-top) - 8px - var(--top-reserve, 150px))); }
 }
