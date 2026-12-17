@@ -16,8 +16,8 @@ Kräver numpy och Pillow (används bara av verktygen, inte av appen). Körs frå
     python3 tools/klimatzoner.py --period 1991_2020    (en period)
     python3 tools/klimatzoner.py --in <mapp> --ut <mapp>
 
-Färgerna är verktygets förslag och skiljer sig tydligt i ljushet (mörkast A, ljusast E), så att de går att skilja även utan färgsyn;
-den slutliga utformningen med teckenförklaring och mönster hör till bildlagret (#3802).
+Färgerna (samma som --zon-a..e i css/style.css och i teckenförklaringen, #3802) skiljer sig tydligt i ljushet (mörkast A, ljusast E)
+och går att skilja åt också vid färgblindhet (tests/klimatzoner.test.mjs).
 """
 import argparse
 import re
@@ -34,7 +34,7 @@ PERIODER = ['1901_1930', '1931_1960', '1961_1990', '1991_2020']
 GRUPPER = 'ABCDE'
 GRUPPNAMN = {'A': 'tropiskt', 'B': 'torrt', 'C': 'tempererat', 'D': 'kallt', 'E': 'polärt'}
 # RGB per huvudgrupp (index 1–5 i bildens palett; 0 = genomskinlig)
-FARGER = {'A': (0, 96, 80), 'B': (214, 168, 74), 'C': (150, 200, 110), 'D': (74, 110, 184), 'E': (228, 232, 242)}
+FARGER = {'A': (0, 80, 70), 'B': (240, 205, 110), 'C': (96, 160, 80), 'D': (60, 96, 176), 'E': (236, 240, 248)}
 ALFA = 204  # 0,8 av 255
 BREDD, HOJD = 3600, 1800
 
