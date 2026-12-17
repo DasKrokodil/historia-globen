@@ -8726,67 +8726,80 @@
    "facts": {
     "summary": {
      "sv": "Maliriket var ett rike i Västafrika, grundat av Sundiata Keita omkring 1235. Det blev känt för sina rika kungar, särskilt Mansa Musa, och var på sin höjdpunkt det största riket i Västafrika.",
-     "en": "The Mali Empire was an empire in West Africa, founded by Sundiata Keita around 1235. It became known for its rich kings, especially Mansa Musa, and at its height was the largest empire in West Africa."
+     "en": "The Mali Empire was an empire in West Africa, founded by Sundiata Keita around 1235. It became known for its rich kings, especially Mansa Musa, and at its height was the largest empire in West Africa.",
+     "de": "Das Mali-Reich lag in Westafrika und wurde um 1235 von Sundiata Keita gegründet. Es war für seine reichen Könige bekannt, besonders für Mansa Musa. Auf dem Höhepunkt seiner Macht war es das größte Reich Westafrikas."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Riket började som ett litet mandinkakungarike vid Nigerflodens övre lopp, i Manding-området. Sundiata Keita besegrade Sossoriket i slaget vid Kirina omkring 1235, och Mali blev en stormakt.",
-       "en": "The empire began as a small Mandinka kingdom on the upper course of the Niger River, in the Manding area. Sundiata Keita defeated the Sosso Empire at the Battle of Kirina around 1235, and Mali became a great power."
+       "en": "The empire began as a small Mandinka kingdom on the upper course of the Niger River, in the Manding area. Sundiata Keita defeated the Sosso Empire at the Battle of Kirina around 1235, and Mali became a great power.",
+       "de": "Das Reich begann als kleines Königreich der Mandinka am Oberlauf des Niger in der Region Manding. Um 1235 besiegte Sundiata Keita das Sosso-Reich in der Schlacht bei Kirina und Mali wurde zur Großmacht."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Efter kung Suleymans död, efter 19 år på tronen från 1341, började en långsam nedgång. Enligt WHE erövrade Songhai det mesta av riket omkring 1468. Enligt Wikipedia var Mali fortfarande stort på 1400-talet och förlorade land till Songhai och andra grannar från 1507. Efter ett svårt nederlag vid Djenne 1599 föll riket sönder, och Keita-släkten drog sig tillbaka till Kangaba.",
-       "en": "After King Suleyman’s death, after 19 years on the throne from 1341, a slow decline began. According to WHE the Songhai conquered most of the empire around 1468. According to Wikipedia Mali was still large in the 15th century and lost land to the Songhai and other neighbours from 1507. After a severe defeat at Djenné in 1599 the empire fell apart, and the Keita family withdrew to Kangaba."
+       "en": "After King Suleyman’s death, after 19 years on the throne from 1341, a slow decline began. According to WHE the Songhai conquered most of the empire around 1468. According to Wikipedia Mali was still large in the 15th century and lost land to the Songhai and other neighbours from 1507. After a severe defeat at Djenné in 1599 the empire fell apart, and the Keita family withdrew to Kangaba.",
+       "de": "König Suleyman bestieg 1341 den Thron und regierte 19 Jahre. Nach seinem Tod begann ein langsamer Niedergang. Laut WHE eroberte Songhai um 1468 den größten Teil des Reiches. Laut Wikipedia war Mali im 15. Jahrhundert noch groß und verlor ab 1507 Gebiete an Songhai und andere Nachbarn. Nach einer schweren Niederlage bei Djenné 1599 zerfiel das Reich und die Familie Keita zog sich nach Kangaba zurück."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Omstritt. WHE anger Niani, en stad som inte finns kvar, troligen nära floden Sankarani. Enligt Wikipedia är platsen omtvistad.",
-       "en": "Disputed. WHE gives Niani, a city that no longer exists, probably near the Sankarani River. According to Wikipedia, the location is contested."
+       "en": "Disputed. WHE gives Niani, a city that no longer exists, probably near the Sankarani River. According to Wikipedia, the location is contested.",
+       "de": "Umstritten. WHE nennt Niani, eine heute nicht mehr bestehende Stadt, die vermutlich nahe dem Fluss Sankarani lag. Laut Wikipedia ist die Lage umstritten."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Sundiata Keita (cirka 1235–1255; WHE anger 1230–1255), Mansa Musa (cirka 1312–1337) och Suleyman (från 1341).",
-       "en": "Sundiata Keita (about 1235–1255; WHE gives 1230–1255), Mansa Musa (about 1312–1337) and Suleyman (from 1341)."
+       "en": "Sundiata Keita (about 1235–1255; WHE gives 1230–1255), Mansa Musa (about 1312–1337) and Suleyman (from 1341).",
+       "de": "Sundiata Keita (um 1235–1255, laut WHE 1230–1255), Mansa Musa (um 1312–1337) und Suleyman (ab 1341)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 1,3 miljoner km² år 1350, enligt Wikipedias faktaruta. Kartdatan (Cliopatria) ger som mest cirka 1,1 miljoner km² 1415–1462.",
-       "en": "About 1.3 million km² in 1350, according to Wikipedia’s fact box. The map data (Cliopatria) gives at most about 1.1 million km² in 1415–1462."
+       "en": "About 1.3 million km² in 1350, according to Wikipedia’s fact box. The map data (Cliopatria) gives at most about 1.1 million km² in 1415–1462.",
+       "de": "Laut der Infobox bei Wikipedia rund 1,3 Millionen km² im Jahr 1350. Die Kartendaten (Cliopatria) ergeben für 1415–1462 eine maximale Fläche von rund 1,1 Millionen km²."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Språk: manding. Religion: traditionell afrikansk religion och islam. Mansa Musas pilgrimsfärd till Mecka 1324–1326 blev berömd: hans gåvor och hans guld orsakade inflation i Egypten. Timbuktu blev ett känt lärdomscentrum, och Ibn Battuta besökte Mali under Suleymans tid.",
-       "en": "Language: Manding. Religion: traditional African religion and Islam. Mansa Musa’s pilgrimage to Mecca in 1324–1326 became famous: his gifts and his gold caused inflation in Egypt. Timbuktu became a famous centre of learning, and Ibn Battuta visited Mali in Suleyman’s time."
+       "en": "Language: Manding. Religion: traditional African religion and Islam. Mansa Musa’s pilgrimage to Mecca in 1324–1326 became famous: his gifts and his gold caused inflation in Egypt. Timbuktu became a famous centre of learning, and Ibn Battuta visited Mali in Suleyman’s time.",
+       "de": "Sprache: Manding. Religionen: traditionelle afrikanische Religion und Islam. Mansa Musas Pilgerreise nach Mekka 1324–1326 wurde berühmt, weil seine Geschenke und sein Gold in Ägypten eine Inflation auslösten. Timbuktu wurde ein bekanntes Zentrum der Gelehrsamkeit. Ibn Battuta besuchte Mali zur Zeit Suleymans."
       }
      }
     ],
@@ -8795,15 +8808,18 @@
       "year": 1235,
       "label": {
        "sv": "cirka 1235",
-       "en": "about 1235"
+       "en": "about 1235",
+       "de": "um 1235"
       },
       "title": {
        "sv": "Slaget vid Kirina",
-       "en": "The Battle of Kirina"
+       "en": "The Battle of Kirina",
+       "de": "Die Schlacht bei Kirina"
       },
       "text": {
        "sv": "Sundiata Keita besegrar Sossoriket vid Kirina. Mali blir en stormakt, och 1240 tar Sundiata Ghanarikets gamla huvudstad.",
-       "en": "Sundiata Keita defeats the Sosso Empire at Kirina. Mali becomes a great power, and in 1240 Sundiata takes the Ghana Empire’s old capital."
+       "en": "Sundiata Keita defeats the Sosso Empire at Kirina. Mali becomes a great power, and in 1240 Sundiata takes the Ghana Empire’s old capital.",
+       "de": "Sundiata Keita besiegt das Sosso-Reich bei Kirina. Mali wird zur Großmacht und 1240 nimmt Sundiata die alte Hauptstadt des Reiches von Ghana ein."
       },
       "sources": [
        "wp-mali-empire",
@@ -8814,22 +8830,26 @@
       ],
       "mapNote": {
        "sv": "Kartdatan börjar 1236.",
-       "en": "The map data begins in 1236."
+       "en": "The map data begins in 1236.",
+       "de": "Die Kartendaten beginnen 1236."
       }
      },
      {
       "year": 1324,
       "label": {
        "sv": "1324–1326",
-       "en": "1324–1326"
+       "en": "1324–1326",
+       "de": "1324–1326"
       },
       "title": {
        "sv": "Mansa Musas pilgrimsfärd",
-       "en": "Mansa Musa’s pilgrimage"
+       "en": "Mansa Musa’s pilgrimage",
+       "de": "Mansa Musas Pilgerreise"
       },
       "text": {
        "sv": "Mansa Musa reser till Mecka via Kairo. Hans gåvor och utgifter i guld gör att guldet sjunker i värde i Egypten.",
-       "en": "Mansa Musa travels to Mecca via Cairo. His gifts and spending in gold make gold fall in value in Egypt."
+       "en": "Mansa Musa travels to Mecca via Cairo. His gifts and spending in gold make gold fall in value in Egypt.",
+       "de": "Mansa Musa reist über Kairo nach Mekka. Weil er so viel Gold verschenkt und ausgibt, sinkt dessen Wert in Ägypten."
       },
       "sources": [
        "wp-mali-empire",
@@ -8844,15 +8864,18 @@
       "year": 1468,
       "label": {
        "sv": "cirka 1468",
-       "en": "about 1468"
+       "en": "about 1468",
+       "de": "um 1468"
       },
       "title": {
        "sv": "Songhai växer",
-       "en": "The Songhai grow"
+       "en": "The Songhai grow",
+       "de": "Songhai wächst"
       },
       "text": {
        "sv": "Enligt WHE erövrar Songhais kung Sunni Ali det mesta av Maliriket omkring 1468. Enligt Wikipedia förlorar Mali land till Songhai och andra grannar först från 1507. Källorna skiljer sig.",
-       "en": "According to WHE the Songhai king Sunni Ali conquers most of the Mali Empire around 1468. According to Wikipedia Mali loses land to the Songhai and other neighbours only from 1507. The sources differ."
+       "en": "According to WHE the Songhai king Sunni Ali conquers most of the Mali Empire around 1468. According to Wikipedia Mali loses land to the Songhai and other neighbours only from 1507. The sources differ.",
+       "de": "Laut WHE erobert Sunni Ali, der König von Songhai, um 1468 den größten Teil des Mali-Reiches. Laut Wikipedia verliert Mali erst ab 1507 Gebiete an Songhai und andere Nachbarn. Die Quellen weichen voneinander ab."
       },
       "sources": [
        "whe-mali-empire",
@@ -8860,22 +8883,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar minskningar 1463 och 1468 och den största 1475.",
-       "en": "The map shows decreases in 1463 and 1468 and the largest in 1475."
+       "en": "The map shows decreases in 1463 and 1468 and the largest in 1475.",
+       "de": "Die Karte zeigt Gebietsverluste in den Jahren 1463 und 1468 und den größten Verlust 1475."
       }
      },
      {
       "year": 1599,
       "label": {
        "sv": "1599",
-       "en": "1599"
+       "en": "1599",
+       "de": "1599"
       },
       "title": {
        "sv": "Nederlaget vid Djenne",
-       "en": "The defeat at Djenné"
+       "en": "The defeat at Djenné",
+       "de": "Die Niederlage bei Djenné"
       },
       "text": {
        "sv": "Mali försöker utnyttja Songhais fall efter Marockos invasion 1590–1591 (slaget vid Tondibi 1591), men ett svårt nederlag utanför Djenne 1599 gör slut på försöket. Riket faller sönder i självständiga hövdingadömen. Källorna skiljer sig: Wikipedias Mali-artikel nämner invasionen 1593 i ingressen, men räknar själv fallet åtta år före 1599, alltså 1591.",
-       "en": "Mali tries to take advantage of the Songhai’s fall after the Moroccan invasion of 1590–1591 (the Battle of Tondibi in 1591), but a severe defeat outside Djenné in 1599 ends the attempt. The empire falls apart into independent chiefdoms. The sources differ: Wikipedia’s Mali article gives 1593 for the invasion in its introduction, but itself places the fall eight years before 1599, that is 1591."
+       "en": "Mali tries to take advantage of the Songhai’s fall after the Moroccan invasion of 1590–1591 (the Battle of Tondibi in 1591), but a severe defeat outside Djenné in 1599 ends the attempt. The empire falls apart into independent chiefdoms. The sources differ: Wikipedia’s Mali article gives 1593 for the invasion in its introduction, but itself places the fall eight years before 1599, that is 1591.",
+       "de": "Mali versucht, den Fall Songhais nach der marokkanischen Invasion von 1590–1591 (Schlacht bei Tondibi 1591) zu nutzen. Eine schwere Niederlage vor Djenné 1599 setzt diesem Versuch ein Ende. Das Reich zerfällt in unabhängige Häuptlingstümer. Die Quellen weichen voneinander ab. Der Wikipedia-Artikel über Mali nennt in der Einleitung 1593 als Jahr der Invasion, datiert den Fall aber selbst auf acht Jahre vor 1599, also auf 1591."
       },
       "sources": [
        "wp-mali-empire",
@@ -8884,13 +8911,15 @@
       ],
       "mapNote": {
        "sv": "Kartdatan slutar 1611.",
-       "en": "The map data ends in 1611."
+       "en": "The map data ends in 1611.",
+       "de": "Die Kartendaten enden 1611."
       }
      }
     ],
     "mapNote": {
      "sv": "Wikipedia anger cirka 1235–1610, WHE 1240–1645. Kartdatan (Cliopatria) går 1236–1611.",
-     "en": "Wikipedia gives about 1235–1610, WHE 1240–1645. The map data (Cliopatria) runs 1236–1611."
+     "en": "Wikipedia gives about 1235–1610, WHE 1240–1645. The map data (Cliopatria) runs 1236–1611.",
+     "de": "Wikipedia nennt etwa 1235–1610, WHE 1240–1645. Die Kartendaten (Cliopatria) umfassen 1236–1611."
     },
     "sources": [
      "wp-mali-empire",
@@ -8903,7 +8932,8 @@
    "id": "kievriket",
    "name": {
     "sv": "Kievriket",
-    "en": "Kievan Rus'"
+    "en": "Kievan Rus'",
+    "de": "Kiewer Rus"
    },
    "color": "#7fb0e0",
    "from": 882,
@@ -8914,7 +8944,8 @@
      "id": "kievriket",
      "name": {
       "sv": "Kievriket",
-      "en": "Kievan Rus'"
+      "en": "Kievan Rus'",
+      "de": "Kiewer Rus"
      },
      "sources": [
       "cliopatria"
@@ -8925,77 +8956,92 @@
    "facts": {
     "summary": {
      "sv": "Kievriket (Kievrus) var den första östslaviska staten, senare ett förbund av furstendömen, i Östeuropa från slutet av 800-talet till mitten av 1200-talet. Det styrdes av Rurikdynastin. Belarus, Ryssland och Ukraina räknar alla Kievriket som sitt kulturella ursprung.",
-     "en": "Kievan Rus’ was the first East Slavic state, later a confederation of principalities, in Eastern Europe from the late 9th century to the middle of the 13th century. It was ruled by the Rurik dynasty. Belarus, Russia and Ukraine all count Kievan Rus’ as their cultural origin."
+     "en": "Kievan Rus’ was the first East Slavic state, later a confederation of principalities, in Eastern Europe from the late 9th century to the middle of the 13th century. It was ruled by the Rurik dynasty. Belarus, Russia and Ukraine all count Kievan Rus’ as their cultural origin.",
+     "de": "Die Kiewer Rus war der erste ostslawische Staat und später ein Bund von Fürstentümern. Sie bestand in Osteuropa vom späten 9. bis zur Mitte des 13. Jahrhunderts. Es herrschte die Dynastie der Rurikiden. Belarus, Russland und die Ukraine sehen alle in der Kiewer Rus ihren kulturellen Ursprung."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Enligt Nestorskrönikan var den varjagiske fursten Oleg den förste som enade de östslaviska länderna. Han utgick från Novgorod, tog kontroll längs Dnepr och tog Kiev, enligt Wikipedia omkring 882. WHE räknar riket från 862, när Rurik grundade dynastin.",
-       "en": "According to the Primary Chronicle the Varangian prince Oleg was the first to unite the East Slavic lands. He set out from Novgorod, took control along the Dnieper and took Kiev, according to Wikipedia around 882. WHE counts the empire from 862, when Rurik founded the dynasty."
+       "en": "According to the Primary Chronicle the Varangian prince Oleg was the first to unite the East Slavic lands. He set out from Novgorod, took control along the Dnieper and took Kiev, according to Wikipedia around 882. WHE counts the empire from 862, when Rurik founded the dynasty.",
+       "de": "Laut der Nestorchronik einte der Warägerfürst Oleg als Erster die ostslawischen Länder. Von Nowgorod aus brachte er die Gebiete entlang des Dnepr unter seine Kontrolle und nahm Kiew ein, laut Wikipedia um 882. WHE setzt den Beginn des Reiches im Jahr 862 an, als Rurik die Dynastie gründete."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Riket började gå tillbaka i slutet av 1000-talet och föll under 1100-talet sönder i rivaliserande furstendömen. Handeln minskade när Bysans försvagades. Mongolernas invasion 1237–1241 och belägringen av Kiev 1240 gjorde slut på riket. WHE anger 1242 som slutår.",
-       "en": "The empire began to decline in the late 11th century and in the 12th century fell apart into rival principalities. Trade decreased as Byzantium weakened. The Mongol invasion of 1237–1241 and the siege of Kiev in 1240 ended the empire. WHE gives 1242 as the end year."
+       "en": "The empire began to decline in the late 11th century and in the 12th century fell apart into rival principalities. Trade decreased as Byzantium weakened. The Mongol invasion of 1237–1241 and the siege of Kiev in 1240 ended the empire. WHE gives 1242 as the end year.",
+       "de": "Der Niedergang des Reiches begann im späten 11. Jahrhundert. Im 12. Jahrhundert zerfiel es in rivalisierende Fürstentümer. Mit der Schwächung von Byzanz ging der Handel zurück. Die mongolische Invasion 1237–1241 und die Belagerung Kiews 1240 beendeten die Geschichte des Reiches. WHE nennt 1242 als Endjahr."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Kiev (882–1240).",
-       "en": "Kiev (882–1240)."
+       "en": "Kiev (882–1240).",
+       "de": "Kiew (882–1240)."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Oleg den vise (cirka 882–912), Svjatoslav I (943–972), Vladimir den store (980–1015) och Jaroslav den vise (1019–1054).",
-       "en": "Oleg the Wise (about 882–912), Sviatoslav I (943–972), Vladimir the Great (980–1015) and Yaroslav the Wise (1019–1054)."
+       "en": "Oleg the Wise (about 882–912), Sviatoslav I (943–972), Vladimir the Great (980–1015) and Yaroslav the Wise (1019–1054).",
+       "de": "Oleg der Weise (um 882–912), Swjatoslaw I. (943–972), Wladimir der Große (980–1015) und Jaroslaw der Weise (1019–1054)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Riket var som störst i mitten av 1000-talet, under Jaroslav den vise, och sträckte sig från Vita havet till Svarta havet och från Karpaterna till Tamanhalvön. Wikipedias faktaruta anger cirka 1,33 miljoner km² och 5,4 miljoner invånare år 1000. Kartdatan (Cliopatria) ger som mest cirka 1,2 miljoner km² 1034–1235.",
-       "en": "The empire was at its largest in the middle of the 11th century, under Yaroslav the Wise, and stretched from the White Sea to the Black Sea and from the Carpathians to the Taman Peninsula. Wikipedia’s fact box gives about 1.33 million km² and 5.4 million inhabitants in 1000. The map data (Cliopatria) gives at most about 1.2 million km² in 1034–1235."
+       "en": "The empire was at its largest in the middle of the 11th century, under Yaroslav the Wise, and stretched from the White Sea to the Black Sea and from the Carpathians to the Taman Peninsula. Wikipedia’s fact box gives about 1.33 million km² and 5.4 million inhabitants in 1000. The map data (Cliopatria) gives at most about 1.2 million km² in 1034–1235.",
+       "de": "Unter Jaroslaw dem Weisen erreichte das Reich Mitte des 11. Jahrhunderts seine größte Ausdehnung. Es reichte vom Weißen Meer bis zum Schwarzen Meer und von den Karpaten bis zur Halbinsel Taman. Die Infobox bei Wikipedia nennt für das Jahr 1000 rund 1,33 Millionen km² und 5,4 Millionen Einwohner. Die Kartendaten (Cliopatria) ergeben für 1034–1235 eine maximale Fläche von rund 1,2 Millionen km²."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Språk: fornöstslaviska, kyrkslaviska (skriftspråk), fornnordiska och finska språk. Religion: slavisk hedendom och sedan ortodox kristendom. Jaroslavs söner gav ut den första skrivna lagen, Russkaja Pravda, strax efter hans död.",
-       "en": "Languages: Old East Slavic, Church Slavonic (written language), Old Norse and Finnic languages. Religion: Slavic paganism and then Orthodox Christianity. Yaroslav’s sons issued the first written law, the Russkaya Pravda, soon after his death."
+       "en": "Languages: Old East Slavic, Church Slavonic (written language), Old Norse and Finnic languages. Religion: Slavic paganism and then Orthodox Christianity. Yaroslav’s sons issued the first written law, the Russkaya Pravda, soon after his death.",
+       "de": "Sprachen: Altostslawisch, Kirchenslawisch (Schriftsprache), Altnordisch und ostseefinnische Sprachen. Religion: slawisches Heidentum, später orthodoxes Christentum. Kurz nach Jaroslaws Tod veröffentlichten seine Söhne das erste schriftlich niedergelegte Gesetz, die Russkaja Prawda."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Treudden finns på guld- och silvermynten som storfursten Vladimir präglade (980–1015) och användes av hans söner, som ett tecken för Rurikätten. Liknande tecken finns på Svjatoslav I:s sigill. Det är alltså belagt för en del av rikets tid. Forskarna är oense om var tecknet kom ifrån; enligt Omeljan Pritsak har det khazariskt ursprung.",
-       "en": "The trident is found on the gold and silver coins that Grand Prince Vladimir minted (980–1015) and was used by his sons, as an emblem of the Rurikid house. Similar emblems are found on Sviatoslav I’s seal. It is thus attested for part of the empire’s time. Scholars disagree about where the emblem came from; according to Omeljan Pritsak it has a Khazar origin."
+       "en": "The trident is found on the gold and silver coins that Grand Prince Vladimir minted (980–1015) and was used by his sons, as an emblem of the Rurikid house. Similar emblems are found on Sviatoslav I’s seal. It is thus attested for part of the empire’s time. Scholars disagree about where the emblem came from; according to Omeljan Pritsak it has a Khazar origin.",
+       "de": "Der Dreizack ist auf den Gold- und Silbermünzen zu sehen, die Großfürst Wladimir prägen ließ (980–1015). Auch seine Söhne verwendeten ihn als Zeichen der Rurikiden. Ähnliche Zeichen finden sich auf dem Siegel Swjatoslaws I. Damit ist das Zeichen für einen Teil der Geschichte des Reiches belegt. Über seinen Ursprung ist sich die Forschung uneinig. Laut Omeljan Pritsak stammt es von den Chasaren."
       }
      }
     ],
@@ -9004,15 +9050,18 @@
       "year": 882,
       "label": {
        "sv": "cirka 882",
-       "en": "about 882"
+       "en": "about 882",
+       "de": "um 882"
       },
       "title": {
        "sv": "Oleg tar Kiev",
-       "en": "Oleg takes Kiev"
+       "en": "Oleg takes Kiev",
+       "de": "Oleg nimmt Kiew ein"
       },
       "text": {
        "sv": "Oleg den vise drar söderut från Novgorod längs Dnepr och tar Kiev, som blir rikets huvudstad.",
-       "en": "Oleg the Wise moves south from Novgorod along the Dnieper and takes Kiev, which becomes the empire’s capital."
+       "en": "Oleg the Wise moves south from Novgorod along the Dnieper and takes Kiev, which becomes the empire’s capital.",
+       "de": "Oleg der Weise zieht von Nowgorod aus am Dnepr entlang nach Süden und nimmt Kiew ein. Die Stadt wird zur Hauptstadt des Reiches."
       },
       "sources": [
        "wp-kievan-rus",
@@ -9020,44 +9069,52 @@
       ],
       "mapNote": {
        "sv": "Kartdatan börjar 882.",
-       "en": "The map data begins in 882."
+       "en": "The map data begins in 882.",
+       "de": "Die Kartendaten beginnen 882."
       }
      },
      {
       "year": 965,
       "label": {
        "sv": "965–969",
-       "en": "965–969"
+       "en": "965–969",
+       "de": "965–969"
       },
       "title": {
        "sv": "Khazarriket erövras",
-       "en": "The Khazar Khaganate is conquered"
+       "en": "The Khazar Khaganate is conquered",
+       "de": "Das Chasarenreich wird erobert"
       },
       "text": {
        "sv": "Svjatoslav I gör den första stora erövringen och besegrar Khazarriket i öster.",
-       "en": "Sviatoslav I makes the first great conquest and defeats the Khazar Khaganate in the east."
+       "en": "Sviatoslav I makes the first great conquest and defeats the Khazar Khaganate in the east.",
+       "de": "Swjatoslaw I. gelingt die erste große Eroberung. Er besiegt das Chasarenreich im Osten."
       },
       "sources": [
        "wp-kievan-rus"
       ],
       "mapNote": {
        "sv": "Kartan visar en ökning 970–979.",
-       "en": "The map shows an increase in 970–979."
+       "en": "The map shows an increase in 970–979.",
+       "de": "Die Karte zeigt für 970–979 einen Gebietsgewinn."
       }
      },
      {
       "year": 988,
       "label": {
        "sv": "cirka 988",
-       "en": "about 988"
+       "en": "about 988",
+       "de": "um 988"
       },
       "title": {
        "sv": "Vladimir döps",
-       "en": "Vladimir is baptised"
+       "en": "Vladimir is baptised",
+       "de": "Wladimir wird getauft"
       },
       "text": {
        "sv": "Vladimir den store döps och inför kristendomen i Kiev och resten av riket.",
-       "en": "Vladimir the Great is baptised and introduces Christianity in Kiev and the rest of the empire."
+       "en": "Vladimir the Great is baptised and introduces Christianity in Kiev and the rest of the empire.",
+       "de": "Wladimir der Große lässt sich taufen und führt das Christentum in Kiew und im übrigen Reich ein."
       },
       "sources": [
        "wp-kievan-rus"
@@ -9067,15 +9124,18 @@
       "year": 1019,
       "label": {
        "sv": "1019–1054",
-       "en": "1019–1054"
+       "en": "1019–1054",
+       "de": "1019–1054"
       },
       "title": {
        "sv": "Jaroslav den vise",
-       "en": "Yaroslav the Wise"
+       "en": "Yaroslav the Wise",
+       "de": "Jaroslaw der Weise"
       },
       "text": {
        "sv": "Under Jaroslav den vise når riket sin största utbredning. Hans söner ger ut lagboken Russkaja Pravda på 1050-talet.",
-       "en": "Under Yaroslav the Wise the empire reaches its greatest extent. His sons issue the law code Russkaya Pravda in the 1050s."
+       "en": "Under Yaroslav the Wise the empire reaches its greatest extent. His sons issue the law code Russkaya Pravda in the 1050s.",
+       "de": "Unter Jaroslaw dem Weisen erreicht das Reich seine größte Ausdehnung. Seine Söhne veröffentlichen in den 1050er-Jahren das Gesetzbuch Russkaja Prawda."
       },
       "sources": [
        "wp-kievan-rus",
@@ -9083,22 +9143,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket som störst från 1034.",
-       "en": "The map shows the empire at its largest from 1034."
+       "en": "The map shows the empire at its largest from 1034.",
+       "de": "Die Karte zeigt das Reich ab 1034 in seiner größten Ausdehnung."
       }
      },
      {
       "year": 1240,
       "label": {
        "sv": "1240",
-       "en": "1240"
+       "en": "1240",
+       "de": "1240"
       },
       "title": {
        "sv": "Kiev faller",
-       "en": "Kiev falls"
+       "en": "Kiev falls",
+       "de": "Kiew fällt"
       },
       "text": {
        "sv": "Mongolernas invasion 1237–1241 når Kiev, som faller efter en belägring 1240.",
-       "en": "The Mongol invasion of 1237–1241 reaches Kiev, which falls after a siege in 1240."
+       "en": "The Mongol invasion of 1237–1241 reaches Kiev, which falls after a siege in 1240.",
+       "de": "Die mongolische Invasion von 1237–1241 erreicht Kiew. Die Stadt fällt 1240 nach einer Belagerung."
       },
       "sources": [
        "wp-kievan-rus",
@@ -9106,13 +9170,15 @@
       ],
       "mapNote": {
        "sv": "Kartdatan visar bara en mycket liten yta 1236–1240.",
-       "en": "The map data shows only a very small area in 1236–1240."
+       "en": "The map data shows only a very small area in 1236–1240.",
+       "de": "Die Kartendaten zeigen für 1236–1240 nur eine sehr kleine Fläche."
       }
      }
     ],
     "mapNote": {
      "sv": "Wikipedia anger cirka 880–1240, WHE 862–1242. Kartdatan (Cliopatria) går 882–1240, med nästan ingen yta de sista åren 1236–1240.",
-     "en": "Wikipedia gives about 880–1240, WHE 862–1242. The map data (Cliopatria) runs 882–1240, with almost no area in the last years 1236–1240."
+     "en": "Wikipedia gives about 880–1240, WHE 862–1242. The map data (Cliopatria) runs 882–1240, with almost no area in the last years 1236–1240.",
+     "de": "Wikipedia nennt etwa 880–1240, WHE 862–1242. Die Kartendaten (Cliopatria) umfassen 882–1240 und zeigen in den letzten Jahren 1236–1240 kaum noch Fläche."
     },
     "sources": [
      "wp-kievan-rus",
@@ -9126,7 +9192,8 @@
     {
      "name": {
       "sv": "Kyiv",
-      "en": "Kyiv"
+      "en": "Kyiv",
+      "de": "Kiew (Kyjiw)"
      },
      "wikidata": "Q1899",
      "at": [
@@ -9147,7 +9214,8 @@
    "id": "timuridriket",
    "name": {
     "sv": "Timuridriket",
-    "en": "Timurid Empire"
+    "en": "Timurid Empire",
+    "de": "Timuridenreich"
    },
    "color": "#4a5fc4",
    "from": 1375,
@@ -9158,7 +9226,8 @@
      "id": "timuridriket",
      "name": {
       "sv": "Timuridriket",
-      "en": "Timurid Empire"
+      "en": "Timurid Empire",
+      "de": "Timuridenreich"
      },
      "sources": [
       "cliopatria"
@@ -9171,7 +9240,8 @@
      "polity": "timuridriket",
      "name": {
       "sv": "Jalayiridernas sultanat",
-      "en": "Jalayirid Sultanate"
+      "en": "Jalayirid Sultanate",
+      "de": "Sultanat der Dschalairiden"
      },
      "relation": "allegiance",
      "from": 1375,
@@ -9181,7 +9251,8 @@
      "polity": "timuridriket",
      "name": {
       "sv": "Kungariket Georgien",
-      "en": "Kingdom of Georgia"
+      "en": "Kingdom of Georgia",
+      "de": "Königreich Georgien"
      },
      "relation": "vassalage",
      "from": 1395,
@@ -9191,7 +9262,8 @@
      "polity": "timuridriket",
      "name": {
       "sv": "Qara Qoyunlu",
-      "en": "Qara Qoyunlu"
+      "en": "Qara Qoyunlu",
+      "de": "Qara Qoyunlu"
      },
      "relation": "vassalage",
      "from": 1407,
@@ -9201,77 +9273,92 @@
    "facts": {
     "summary": {
      "sv": "Timuridriket var ett turkisk-mongoliskt, persiskt präglat muslimskt rike som dominerade Stor-Iran i början av 1400-talet. Det grundades av Timur (Tamerlan) och omfattade dagens Iran, Irak och Afghanistan, stora delar av Centralasien och delar av Kaukasus, Pakistan, Nordindien och Turkiet.",
-     "en": "The Timurid Empire was a Turco-Mongol, Persianate Muslim empire that dominated Greater Iran in the early 15th century. It was founded by Timur (Tamerlane) and comprised present-day Iran, Iraq and Afghanistan, large parts of Central Asia and parts of the Caucasus, Pakistan, northern India and Turkey."
+     "en": "The Timurid Empire was a Turco-Mongol, Persianate Muslim empire that dominated Greater Iran in the early 15th century. It was founded by Timur (Tamerlane) and comprised present-day Iran, Iraq and Afghanistan, large parts of Central Asia and parts of the Caucasus, Pakistan, northern India and Turkey.",
+     "de": "Das Timuridenreich war ein turko-mongolisches, persisch geprägtes muslimisches Reich, das im frühen 15. Jahrhundert den iranischen Großraum beherrschte. Timur (Tamerlan) gründete es. Es umfasste den heutigen Iran, den Irak und Afghanistan, große Teile Zentralasiens sowie Teile des Kaukasus, Pakistans, Nordindiens und der Türkei."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Timur kom från Barlas-stammen, av mongoliskt ursprung men turkiserad i Centralasien. Han började sina erövringar 1363 och grundade riket 1370. Han såg sig som arvtagare till Djingis khans mongolrike.",
-       "en": "Timur came from the Barlas tribe, of Mongol origin but Turkicised in Central Asia. He began his conquests in 1363 and founded the empire in 1370. He saw himself as the heir of Genghis Khan’s Mongol Empire."
+       "en": "Timur came from the Barlas tribe, of Mongol origin but Turkicised in Central Asia. He began his conquests in 1363 and founded the empire in 1370. He saw himself as the heir of Genghis Khan’s Mongol Empire.",
+       "de": "Timur stammte aus dem Stamm der Barlas, der mongolischen Ursprungs war und in Zentralasien turkisiert wurde. Er begann seine Eroberungen 1363 und gründete 1370 das Reich. Er sah sich als Erbe des Mongolischen Reiches von Dschingis Khan."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Timur dog 1405 på väg mot Mingkina. Hans ättlingar förlorade större delen av Persien till Aq Qoyunlu, när Abu Sa'id Mirza besegrades och dog 1469. År 1507 hade uzbekerna under Shaybani khan tagit nästan alla återstående timuridiska furstendömen, däribland Samarkand och Herat. Timuridprinsen Babur grundade 1526 Mogulriket i Indien.",
-       "en": "Timur died in 1405 on the way to Ming China. His descendants lost most of Persia to the Aq Qoyunlu, when Abu Sa'id Mirza was defeated and died in 1469. By 1507 the Uzbeks under Shaybani Khan had taken almost all the remaining Timurid principalities, including Samarkand and Herat. The Timurid prince Babur founded the Mughal Empire in India in 1526."
+       "en": "Timur died in 1405 on the way to Ming China. His descendants lost most of Persia to the Aq Qoyunlu, when Abu Sa'id Mirza was defeated and died in 1469. By 1507 the Uzbeks under Shaybani Khan had taken almost all the remaining Timurid principalities, including Samarkand and Herat. The Timurid prince Babur founded the Mughal Empire in India in 1526.",
+       "de": "Timur starb 1405 auf dem Weg ins China der Ming. Seine Nachkommen verloren den größten Teil Persiens an die Aq Qoyunlu, als Abu Sa'id Mirza 1469 eine Niederlage erlitt und starb. Bis 1507 hatten die Usbeken unter Scheibani Khan fast alle verbliebenen Fürstentümer der Timuriden erobert, darunter Samarkand und Herat. Der Timuridenprinz Babur gründete 1526 das Mogulreich in Indien."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Samarkand (1370–1405 och 1447–1459) och Herat (1405–1447 och 1459–1507).",
-       "en": "Samarkand (1370–1405 and 1447–1459) and Herat (1405–1447 and 1459–1507)."
+       "en": "Samarkand (1370–1405 and 1447–1459) and Herat (1405–1447 and 1459–1507).",
+       "de": "Samarkand (1370–1405 und 1447–1459) und Herat (1405–1447 und 1459–1507)."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Timur (1370–1405), Shah Rukh (1405–1447), hans son astronomen och matematikern Ulugh Beg (1447–1449), Husayn Bayqara (1469–1506) och den siste, Badi al-Zaman (1506–1507).",
-       "en": "Timur (1370–1405), Shah Rukh (1405–1447), his son the astronomer and mathematician Ulugh Beg (1447–1449), Husayn Bayqara (1469–1506) and the last, Badi al-Zaman (1506–1507)."
+       "en": "Timur (1370–1405), Shah Rukh (1405–1447), his son the astronomer and mathematician Ulugh Beg (1447–1449), Husayn Bayqara (1469–1506) and the last, Badi al-Zaman (1506–1507).",
+       "de": "Timur (1370–1405), Schah Ruch (1405–1447), dessen Sohn Ulugh Beg, Astronom und Mathematiker (1447–1449), Husayn Bayqara (1469–1506) und als letzter Herrscher Badi al-Zaman (1506–1507)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 4,4 miljoner km² år 1405, enligt en uppskattning i Wikipedias faktaruta. Kartdatan (Cliopatria) ger som mest cirka 5,1 miljoner km² 1402–1406.",
-       "en": "About 4.4 million km² in 1405, according to an estimate in Wikipedia’s fact box. The map data (Cliopatria) gives at most about 5.1 million km² in 1402–1406."
+       "en": "About 4.4 million km² in 1405, according to an estimate in Wikipedia’s fact box. The map data (Cliopatria) gives at most about 5.1 million km² in 1402–1406.",
+       "de": "Laut einer Schätzung in der Infobox bei Wikipedia rund 4,4 Millionen km² im Jahr 1405. Die Kartendaten (Cliopatria) ergeben für 1402–1406 eine maximale Fläche von rund 5,1 Millionen km²."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Språk: persiska (officiellt, hov och förvaltning), tjagataiturkiska och arabiska. Religion: sunniislam. Under Shah Rukh och Ulugh Beg blomstrade den timuridiska renässansen. Timur tvångsflyttade lärda, konstnärer och hantverkare till Samarkand, som blev en stor kulturstad.",
-       "en": "Language: Persian (official, court and administration), Chagatai Turkic and Arabic. Religion: Sunni Islam. Under Shah Rukh and Ulugh Beg the Timurid Renaissance flourished. Timur forcibly moved scholars, artists and craftsmen to Samarkand, which became a great cultural city."
+       "en": "Language: Persian (official, court and administration), Chagatai Turkic and Arabic. Religion: Sunni Islam. Under Shah Rukh and Ulugh Beg the Timurid Renaissance flourished. Timur forcibly moved scholars, artists and craftsmen to Samarkand, which became a great cultural city.",
+       "de": "Sprachen: Persisch (Amtssprache, Sprache des Hofes und der Verwaltung), Tschagataisch und Arabisch. Religion: sunnitischer Islam. Unter Schah Ruch und Ulugh Beg erlebte die timuridische Renaissance ihre Blüte. Timur ließ Gelehrte, Künstler und Handwerker zwangsweise nach Samarkand umsiedeln. Die Stadt wurde zu einem bedeutenden Kulturzentrum."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Tre ringar i en triangel, Timurs tecken. Den kastiliske sändebudet Ruy de Clavijo, som besökte Timur 1403, och historikern Ibn Arabshah beskrev det på Timurs sigill och mynt. Enligt Clavijo stod ringarna för de tre delar av världen som Timur var herre över, men vad tecknet betydde är inte säkert känt.",
-       "en": "Three rings in a triangle, Timur’s emblem. The Castilian envoy Ruy de Clavijo, who visited Timur in 1403, and the historian Ibn Arabshah described it on Timur’s seals and coins. According to Clavijo the rings stood for the three parts of the world that Timur was lord of, but what the emblem meant is not known for certain."
+       "en": "Three rings in a triangle, Timur’s emblem. The Castilian envoy Ruy de Clavijo, who visited Timur in 1403, and the historian Ibn Arabshah described it on Timur’s seals and coins. According to Clavijo the rings stood for the three parts of the world that Timur was lord of, but what the emblem meant is not known for certain.",
+       "de": "Drei Ringe in einem Dreieck, das Zeichen Timurs. Der kastilische Gesandte Ruy de Clavijo, der Timur 1403 besuchte, und der Historiker Ibn Arabshah beschrieben es auf Timurs Siegeln und Münzen. Laut Clavijo standen die Ringe für die drei Teile der Welt, über die Timur herrschte. Was das Zeichen bedeutete, ist jedoch nicht sicher bekannt."
       }
      }
     ],
@@ -9280,15 +9367,18 @@
       "year": 1370,
       "label": {
        "sv": "1370",
-       "en": "1370"
+       "en": "1370",
+       "de": "1370"
       },
       "title": {
        "sv": "Timur grundar riket",
-       "en": "Timur founds the empire"
+       "en": "Timur founds the empire",
+       "de": "Timur gründet das Reich"
       },
       "text": {
        "sv": "Timur tar ensam makten i Transoxanien och gör Samarkand till huvudstad.",
-       "en": "Timur takes sole power in Transoxiana and makes Samarkand the capital."
+       "en": "Timur takes sole power in Transoxiana and makes Samarkand the capital.",
+       "de": "Timur übernimmt die Alleinherrschaft in Transoxanien und macht Samarkand zur Hauptstadt."
       },
       "sources": [
        "wp-timurid-empire",
@@ -9296,44 +9386,52 @@
       ],
       "mapNote": {
        "sv": "Kartdatan börjar 1375.",
-       "en": "The map data begins in 1375."
+       "en": "The map data begins in 1375.",
+       "de": "Die Kartendaten beginnen 1375."
       }
      },
      {
       "year": 1387,
       "label": {
        "sv": "1380-talet",
-       "en": "The 1380s"
+       "en": "The 1380s",
+       "de": "1380er-Jahre"
       },
       "title": {
        "sv": "Fälttåg västerut",
-       "en": "Campaigns to the west"
+       "en": "Campaigns to the west",
+       "de": "Feldzüge nach Westen"
       },
       "text": {
        "sv": "Timur börjar sina fälttåg västerut 1380. Han tar Isfahan 1387, besegrar muzaffariderna vid Shiraz 1393 och driver ut jalayiriderna ur Bagdad.",
-       "en": "Timur begins his campaigns to the west in 1380. He takes Isfahan in 1387, defeats the Muzaffarids at Shiraz in 1393 and drives the Jalayirids out of Baghdad."
+       "en": "Timur begins his campaigns to the west in 1380. He takes Isfahan in 1387, defeats the Muzaffarids at Shiraz in 1393 and drives the Jalayirids out of Baghdad.",
+       "de": "Timur beginnt 1380 seine Feldzüge nach Westen. Er nimmt 1387 Isfahan ein, besiegt 1393 die Muzaffariden bei Schiras und vertreibt die Dschalairiden aus Bagdad."
       },
       "sources": [
        "wp-timurid-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar riket växa i steg 1385, 1395 och 1402.",
-       "en": "The map shows the empire growing in steps in 1385, 1395 and 1402."
+       "en": "The map shows the empire growing in steps in 1385, 1395 and 1402.",
+       "de": "Die Karte zeigt die schrittweise Ausdehnung des Reiches in den Jahren 1385, 1395 und 1402."
       }
      },
      {
       "year": 1398,
       "label": {
        "sv": "1398–1399",
-       "en": "1398–1399"
+       "en": "1398–1399",
+       "de": "1398–1399"
       },
       "title": {
        "sv": "Delhi plundras",
-       "en": "Delhi is sacked"
+       "en": "Delhi is sacked",
+       "de": "Delhi wird geplündert"
       },
       "text": {
        "sv": "Timur invaderar Delhisultanatet, besegrar sultanens armé och plundrar Delhi.",
-       "en": "Timur invades the Delhi Sultanate, defeats the sultan’s army and sacks Delhi."
+       "en": "Timur invades the Delhi Sultanate, defeats the sultan’s army and sacks Delhi.",
+       "de": "Timur fällt in das Sultanat von Delhi ein, besiegt das Heer des Sultans und plündert Delhi."
       },
       "sources": [
        "wp-timurid-empire",
@@ -9344,15 +9442,18 @@
       "year": 1402,
       "label": {
        "sv": "1402",
-       "en": "1402"
+       "en": "1402",
+       "de": "1402"
       },
       "title": {
        "sv": "Slaget vid Ankara",
-       "en": "The Battle of Ankara"
+       "en": "The Battle of Ankara",
+       "de": "Die Schlacht bei Ankara"
       },
       "text": {
        "sv": "Efter att ha plundrat Bagdad 1401 besegrar Timur osmanerna under sultan Bayezid I vid Ankara.",
-       "en": "After sacking Baghdad in 1401, Timur defeats the Ottomans under Sultan Bayezid I at Ankara."
+       "en": "After sacking Baghdad in 1401, Timur defeats the Ottomans under Sultan Bayezid I at Ankara.",
+       "de": "Nach der Plünderung Bagdads 1401 besiegt Timur bei Ankara die Osmanen unter Sultan Bayezid I."
       },
       "sources": [
        "wp-timurid-empire",
@@ -9360,22 +9461,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket som störst 1402–1406.",
-       "en": "The map shows the empire at its largest in 1402–1406."
+       "en": "The map shows the empire at its largest in 1402–1406.",
+       "de": "Die Karte zeigt die größte Ausdehnung des Reiches für 1402–1406."
       }
      },
      {
       "year": 1405,
       "label": {
        "sv": "1405",
-       "en": "1405"
+       "en": "1405",
+       "de": "1405"
       },
       "title": {
        "sv": "Timur dör",
-       "en": "Timur dies"
+       "en": "Timur dies",
+       "de": "Timur stirbt"
       },
       "text": {
        "sv": "Timur dör på väg mot Mingkina. Shah Rukh styr därefter från Herat, och under honom och Ulugh Beg blomstrar den timuridiska renässansen.",
-       "en": "Timur dies on the way to Ming China. Shah Rukh then rules from Herat, and under him and Ulugh Beg the Timurid Renaissance flourishes."
+       "en": "Timur dies on the way to Ming China. Shah Rukh then rules from Herat, and under him and Ulugh Beg the Timurid Renaissance flourishes.",
+       "de": "Timur stirbt auf dem Weg ins China der Ming. Danach regiert Schah Ruch von Herat aus. Unter ihm und Ulugh Beg erlebt die timuridische Renaissance ihre Blüte."
       },
       "sources": [
        "wp-timurid-empire",
@@ -9383,22 +9488,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar en minskning från 1407.",
-       "en": "The map shows a decrease from 1407."
+       "en": "The map shows a decrease from 1407.",
+       "de": "Die Karte zeigt einen Rückgang ab 1407."
       }
      },
      {
       "year": 1507,
       "label": {
        "sv": "1507",
-       "en": "1507"
+       "en": "1507",
+       "de": "1507"
       },
       "title": {
        "sv": "Uzbekerna tar Herat",
-       "en": "The Uzbeks take Herat"
+       "en": "The Uzbeks take Herat",
+       "de": "Die Usbeken nehmen Herat ein"
       },
       "text": {
        "sv": "Uzbekerna under Shaybani khan har tagit nästan alla timuridiska furstendömen, däribland Samarkand och Herat. Timuridprinsen Babur fortsätter från Kabul och grundar 1526 Mogulriket i Indien.",
-       "en": "The Uzbeks under Shaybani Khan have taken almost all the Timurid principalities, including Samarkand and Herat. The Timurid prince Babur continues from Kabul and founds the Mughal Empire in India in 1526."
+       "en": "The Uzbeks under Shaybani Khan have taken almost all the Timurid principalities, including Samarkand and Herat. The Timurid prince Babur continues from Kabul and founds the Mughal Empire in India in 1526.",
+       "de": "Die Usbeken unter Scheibani Khan haben fast alle Fürstentümer der Timuriden eingenommen, darunter Samarkand und Herat. Der Timuridenprinz Babur setzt seine Unternehmungen von Kabul aus fort und gründet 1526 das Mogulreich in Indien."
       },
       "sources": [
        "wp-timurid-empire"
@@ -9408,13 +9517,15 @@
       ],
       "mapNote": {
        "sv": "Kartdatan fortsätter till 1528 med timuridiska områden kring Kabul.",
-       "en": "The map data continues to 1528 with Timurid territories around Kabul."
+       "en": "The map data continues to 1528 with Timurid territories around Kabul.",
+       "de": "Die Kartendaten reichen mit den timuridischen Gebieten um Kabul bis 1528."
       }
      }
     ],
     "mapNote": {
      "sv": "Wikipedia anger 1370–1507. Kartdatan (Cliopatria) går 1375–1528 och tar med de timuridiska områdena kring Kabul efter 1507.",
-     "en": "Wikipedia gives 1370–1507. The map data (Cliopatria) runs 1375–1528 and includes the Timurid territories around Kabul after 1507."
+     "en": "Wikipedia gives 1370–1507. The map data (Cliopatria) runs 1375–1528 and includes the Timurid territories around Kabul after 1507.",
+     "de": "Wikipedia nennt 1370–1507. Die Kartendaten (Cliopatria) umfassen 1375–1528 und schließen nach 1507 die timuridischen Gebiete um Kabul ein."
     },
     "sources": [
      "wp-timurid-empire",
@@ -9427,7 +9538,8 @@
     {
      "name": {
       "sv": "Samarkand",
-      "en": "Samarkand"
+      "en": "Samarkand",
+      "de": "Samarkand"
      },
      "wikidata": "Q5753",
      "at": [
@@ -9445,7 +9557,8 @@
     {
      "name": {
       "sv": "Herat",
-      "en": "Herat"
+      "en": "Herat",
+      "de": "Herat"
      },
      "wikidata": "Q45313",
      "at": [
@@ -9463,7 +9576,8 @@
     {
      "name": {
       "sv": "Samarkand",
-      "en": "Samarkand"
+      "en": "Samarkand",
+      "de": "Samarkand"
      },
      "wikidata": "Q5753",
      "at": [
@@ -9479,13 +9593,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Källorna skiljer sig: Wikipedia anger att huvudstaden var Samarkand igen 1447–1459, medan Wikidata anger Herat för hela tiden 1405–1507.",
-      "en": "The sources differ: Wikipedia states that the capital was Samarkand again in 1447–1459, while Wikidata gives Herat for the whole period 1405–1507."
+      "en": "The sources differ: Wikipedia states that the capital was Samarkand again in 1447–1459, while Wikidata gives Herat for the whole period 1405–1507.",
+      "de": "Die Quellen weichen voneinander ab. Laut Wikipedia war Samarkand 1447–1459 wieder Hauptstadt. Wikidata nennt für den gesamten Zeitraum 1405–1507 Herat."
      }
     },
     {
      "name": {
       "sv": "Herat",
-      "en": "Herat"
+      "en": "Herat",
+      "de": "Herat"
      },
      "wikidata": "Q45313",
      "at": [
