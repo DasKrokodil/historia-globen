@@ -7,6 +7,12 @@ import { fitAboveTimebar, fitAboveTourExit } from './timebar-room.js';
 
 const LOW_MENU = 280; // px under knapparna: mindre än så räcker inte till rubriken och en rad, och menyn läggs över knapparna (som i Sök och följ, #1951)
 
+// Namnet står alltid bredvid ikonen och är det som läses upp (#3653).
+export function themeIcon(icon) {
+  return typeof icon === 'string' && /^[a-z0-9-]+$/.test(icon)
+    ? `<img class="theme-icon" src="img/icons/${icon}.svg" width="32" height="32" alt="" aria-hidden="true">` : '';
+}
+
 export class ThemeMenu {
   /** button: knappen Teman. menu: rutan. list: ul för korten. */
   constructor({ button, menu, list }) {
@@ -51,7 +57,7 @@ export class ThemeMenu {
     this.list.innerHTML = this.loading ? `<li class="theme-menu-status">${esc(ui('focus.loading'))}</li>`
       : this.items.map(it => {
         const now = it.key === this.current;
-        return `<li><button type="button" class="theme-pick${now ? ' is-current' : ''}" data-key="${esc(it.key)}"${now ? ' aria-current="true"' : ''}><span class="theme-pick-name">${esc(it.label)}${now ? ` <span class="theme-pick-now">${esc(ui('theme.current'))}</span>` : ''}</span><span class="theme-pick-sub">${esc(it.sub)}</span></button></li>`;
+        return `<li><button type="button" class="theme-pick${now ? ' is-current' : ''}" data-key="${esc(it.key)}"${now ? ' aria-current="true"' : ''}>${themeIcon(it.icon)}<span class="theme-pick-name">${esc(it.label)}${now ? ` <span class="theme-pick-now">${esc(ui('theme.current'))}</span>` : ''}</span><span class="theme-pick-sub">${esc(it.sub)}</span></button></li>`;
       }).join('');
   }
 

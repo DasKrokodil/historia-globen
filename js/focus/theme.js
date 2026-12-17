@@ -59,7 +59,7 @@ export function entry(app) {
   function showCard(f, contents = true) {
     const currentId = currentEvent(f)?.id ?? null;
     app.store.setSelected(null);
-    panel.showSelection({ label: ui('theme.label'), name: f.theme.name, intro: f.theme.intro, notes: [ui('theme.filters')],
+    panel.showSelection({ label: ui('theme.label'), name: f.theme.name, icon: f.theme.icon, intro: f.theme.intro, notes: [ui('theme.filters')],
       summary: ui('theme.contents', { count: f.themeEvents.length }), currentId, events: f.themeEvents, sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
       scope: { ...scopeOf(f), onStart: () => openChapter(f, f.themeEvents[0].id), onToggleLines: () => toggleLines(f),
         book: { page: contents ? 'contents' : 'cover', onSwitch: () => showCard(f, !contents), onEvent: id => openChapter(f, id) } } });
@@ -139,7 +139,7 @@ export function entry(app) {
       const evs = visible(th);
       if (!evs.length) return null;
       const to = Math.max(...evs.map(e => e.end));
-      return { key: `theme:${th.id}`, label: t(th.name), terms: langs(th.name), keywords: keywords.get(th.id), sub: `${ui('focus.themeCount', { count: evs.length })} · ${formatYearSpan(evs[0].start, to)}`, from: evs[0].start, to };
+      return { key: `theme:${th.id}`, label: t(th.name), icon: th.icon, terms: langs(th.name), keywords: keywords.get(th.id), sub: `${ui('focus.themeCount', { count: evs.length })} · ${formatYearSpan(evs[0].start, to)}`, from: evs[0].start, to };
     }).filter(Boolean) }],
   };
 }
