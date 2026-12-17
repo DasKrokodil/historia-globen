@@ -1,6 +1,6 @@
 # Jordens läge: vad som stängs av eller anpassas (genomgång, #3774)
 
-**Datum:** 2026-12-17 · **Del av:** #397, #1516 · **Status:** genomgången är gjord, principen väntar på DasKrokodils ja (frågorna 1–2 i #3774). Ingen kod ändras av det här dokumentet.
+**Datum:** 2026-12-17 · **Del av:** #397, #1516 · **Status:** genomgången är gjord. DasKrokodil har 2026-12-17 i chatten sagt att jag ska göra enligt mina egna rekommendationer, så principen nedan och svaren på frågorna 1–3 är antagna enligt dem. Ingen kod ändras av det här dokumentet.
 
 ## Hur genomgången är gjord
 För varje funktion i listan i #3774 (plus funktioner som tillkommit sedan 2026-11-14) har jag läst modulens syfte (rubrikkommentaren) och räknat anropen av `formatYear` och läsningar av året med `grep` på `js/`. **Bedömningen per rad bygger på modulens syfte och antalet anrop, inte på en rad-för-rad-läsning av varje fil.** Arkitekten bör granska tillståndsdelen före #3777 och #3779 (som i #3774). Inget här är en uppgift ur minnet om historia; det är en kodinventering.
@@ -30,7 +30,7 @@ Hellre stänga av än anpassa, och bara anpassa där det är billigt och säkert
 | Delning av länk och adress | **anpassas** | Adressen får fältet `domain` (#3777). Gamla länkar utan domän gäller människans läge oförändrat. | `js/url-state.js`, `js/controllers/address.js` |
 | Tidsreglage, tidsintervall och Just nu | **anpassas** | Det nuvarande året ägs av `Timeline` (princip 3). Året skrivs via domänens format i stället för `formatYear` direkt (12 anrop i `js/timeline.js`). | `js/timeline.js`, `js/controllers/range.js` (3), `js/controllers/jump-back.js` (3), `js/ui/justnu.js` (2), `js/controllers/labels.js` (2), `js/controllers/render.js` (2) |
 | Tillgänglighetstexter (skärmläsare, statusrad, hjälp) | **anpassas** | Statusraden och hjälptexterna nämner år. De går via samma domänformat så att ingen text säger f.Kr./e.Kr. i jordens läge. | `js/ui/status.js`, `js/ui/help.js` (2 anrop) |
-| Månvyn | **behöver beslut** | Månens händelser använder människoår (2 anrop). Om Månen hör till människans läge eller rymden i sig är en fråga för DasKrokodil (#59, #3734). | `js/ui/moon.js` (2 anrop) |
+| Månvyn | **stängs av i jordens läge (antaget)** | Månens händelser använder människoår (2 anrop). Månvyn är en schematisk karta med månplatser och uppdrag från människans tid, så den hör till människans läge; den stängs av i jordens läge. Om rymden ska få ett eget läge prövas i #59 och #3734. | `js/ui/moon.js` (2 anrop) |
 
 ## Alla anrop av `formatYear` (räknat 2026-12-17)
 
@@ -72,10 +72,12 @@ Hellre stänga av än anpassa, och bara anpassa där det är billigt och säkert
 | `js/controllers/labels.js` | 2 |
 | `js/focus/registry.js` | 1 |
 
-## Frågor kvar till DasKrokodil
-1. Principen ovan (stänga av hellre än anpassa) enligt #3774.
-2. Ska något av det avstängda anpassas redan i 8.0? Rekommendation: nej.
-3. Hör Månvyn till människans läge eller till rymden? (raden «Månvyn».)
+## Svar på frågorna i #3774 (antagna enligt mina rekommendationer, 2026-12-17)
+1. Princip: hellre stänga av än anpassa, och bara anpassa där det är billigt och säkert. **Ja.**
+2. Anpassas något av det avstängda redan i 8.0? **Nej.**
+3. Månvyn: **hör till människans läge** och stängs av i jordens läge.
+
+DasKrokodil kan ändra något av detta genom att säga till; tabellen och #3777 och #3779 följer då med.
 
 ## Nästa steg
 När principen är beslutad kan #3777 (tillstånd och adress) och #3779 (avstängningar) skrivas mot tabellen. Mobilmätningen #1521 görs efter.
