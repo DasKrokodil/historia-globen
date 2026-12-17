@@ -16950,6 +16950,103 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Klimatzoner (#3802): fyra perioder 1901–2020 som bildlager. Texterna läses ur datan; testet hittar inte på några egna.
+  await check('klimatzoner: rätt period per år, ingen bild före 1901, märkning, fem huvudgrupper med ord, kredit och att bilden ritas (#3802)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      await cpAw.goto(`${BASE}#y=1975&l=klimatzoner`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await cp.waitForFunction(() => document.querySelector('#layer-menu input[data-layer="klimatzoner"]')?.checked, null, { timeout: T.step });
+      const want = await cp.evaluate(async () => {
+        const { t } = await import('./js/model.js');
+        const row = (await (await fetch('data/bildlager.json')).json()).layers.find(r => r.id === 'klimatzoner');
+        const at = y => row.slices.find(x => y >= x.from && (x.to == null || y <= x.to));
+        const pick = y => { const x = at(y); return x ? { id: x.id, file: x.file, title: t(x.title), caveat: t(x.caveat), credit: t(x.credit) } : null; };
+        return { name: t(row.name), note: t(row.note), keys: row.keys.map(k => ({ swatch: k.swatch, text: t(k.text) })), y1975: pick(1975), y2000: pick(2000), y1850: pick(1850) };
+      });
+      if (want.y1850 !== null || want.y1975.id !== 'klimatzoner-1961-1990' || want.y2000.id !== 'klimatzoner-1991-2020') throw new Error(`fel period per år: ${want.y1850?.id}, ${want.y1975.id}, ${want.y2000.id}`);
+      const menu = await cp.evaluate(() => {
+        const row = document.querySelector('#layer-menu input[data-layer="klimatzoner"]')?.closest('label, li, .layer-row, div');
+        return (row?.textContent ?? '').replace(/\s+/g, ' ').trim();
+      });
+      if (!menu.includes(want.name) || !menu.includes(want.note)) throw new Error(`raden i Lager saknar namn eller anmärkning: "${menu}"`);
+      await cp.waitForFunction(title => document.querySelector('#religion-legend .rl-title')?.textContent === title, want.y1975.title, { timeout: T.step });
+      await cp.waitForFunction(() => document.querySelectorAll('#religion-legend [data-image-note="klimatzoner"] a[href^="https://"]').length >= 1, null, { timeout: T.step }).catch(() => {});
+      // Teckenförklaringen kan stå ihopfälld: fäll ut den, så att färgrutorna går att mäta
+      await cp.evaluate(() => { const tg = document.querySelector('#religion-legend .rl-toggle'); if (tg?.getAttribute('aria-expanded') === 'false') tg.click(); });
+      await cp.waitForFunction(() => document.querySelector('#religion-legend [data-image-key] .swatch')?.getBoundingClientRect().width > 0, null, { timeout: T.step });
+      const legend = await cp.evaluate(() => {
+        const lg = document.getElementById('religion-legend');
+        const title = lg.querySelector('.rl-title'), tb = title.getBoundingClientRect();
+        return { hidden: lg.hidden, titleText: title.textContent, titleVisible: tb.width > 0 && tb.height > 0, titleSize: parseFloat(getComputedStyle(title).fontSize),
+          note: lg.querySelector('[data-image-note="klimatzoner"]')?.textContent ?? '', credit: lg.querySelector('[data-image-credit]')?.textContent ?? '',
+          links: lg.querySelectorAll('[data-image-note="klimatzoner"] a[href^="https://"]').length,
+          keys: [...lg.querySelectorAll('[data-image-key]')].map(k => {
+            const sw = k.querySelector('.swatch'), r = sw.getBoundingClientRect(), ks = k.getBoundingClientRect();
+            return { swatch: k.getAttribute('data-image-key'), text: k.textContent.trim(), cls: sw.classList.contains(`rl-${k.getAttribute('data-image-key')}`), bg: getComputedStyle(sw).backgroundColor, w: r.width, fontSize: parseFloat(getComputedStyle(k).fontSize), h: ks.height };
+          }) };
+      });
+      if (legend.hidden) throw new Error('teckenförklaringen är dold');
+      if (!legend.titleVisible || legend.titleSize < 12) throw new Error(`rubriken syns inte eller är under 12 px (${legend.titleSize} px)`);
+      if (legend.titleText !== want.y1975.title) throw new Error(`rubriken stämmer inte: "${legend.titleText}"`);
+      if (!legend.note.includes(want.y1975.caveat)) throw new Error(`teckenförklaringen saknar osäkerhetstexten: "${legend.note.slice(0, 120)}"`);
+      if (!/förklarar inte rikenas eller religionernas utbredning/.test(legend.note)) throw new Error('texten om att inte läsa zonerna ihop med riken och religion saknas');
+      if (legend.credit !== want.y1975.credit) throw new Error(`kreditraden stämmer inte: "${legend.credit}"`);
+      if (legend.links !== 1) throw new Error(`${legend.links} källänkar, väntade 1 (Beck m.fl.)`);
+      if (JSON.stringify(legend.keys.map(k => [k.swatch, k.text, k.cls])) !== JSON.stringify(want.keys.map(k => [k.swatch, k.text, true]))) throw new Error(`grupperna i teckenförklaringen stämmer inte: ${JSON.stringify(legend.keys)}`);
+      if (legend.keys.some(k => k.fontSize < 12 || k.w < 10)) throw new Error(`en grupp har text under 12 px eller en för smal färgruta: ${JSON.stringify(legend.keys.map(k => [k.fontSize, k.w]))}`);
+      if (new Set(legend.keys.map(k => k.bg)).size !== 5) throw new Error(`färgrutorna är inte fem olika färger: ${legend.keys.map(k => k.bg)}`);
+      // Året byts: till 2000 följer rubriken och 1991–2020-bilden laddas; till 1850 finns ingen anteckning i teckenförklaringen
+      await cp.evaluate(() => { location.hash = location.hash.replace(/y=-?\d+/, 'y=2000'); });
+      await cp.waitForFunction(title => document.querySelector('#religion-legend .rl-title')?.textContent === title, want.y2000.title, { timeout: T.step });
+      const loaded = await cp.evaluate(file => performance.getEntriesByType('resource').some(e => e.name.endsWith(file)), want.y2000.file);
+      if (!loaded) throw new Error(`lagret laddade inte ${want.y2000.file} vid år 2000`);
+      await cp.evaluate(() => { location.hash = location.hash.replace(/y=-?\d+/, 'y=1850'); });
+      await cp.waitForFunction(() => !document.querySelector('#religion-legend [data-image-note="klimatzoner"]'), null, { timeout: T.step });
+      // Raden om täckningen är en egen rad under lagret i Lager (#1960): "Ingen data för året · data från 1901"
+      await cp.waitForFunction(() => /data från 1901/.test(document.getElementById('layer-coverage-klimatzoner')?.textContent ?? ''), null, { timeout: T.step }).catch(() => {});
+      const cov1850 = await cp.evaluate(() => document.getElementById('layer-coverage-klimatzoner')?.textContent ?? '');
+      if (!/Ingen data för året/.test(cov1850) || !/data från 1901/.test(cov1850) || /cirka/.test(cov1850)) throw new Error(`Lager säger inte att zonerna finns från 1901 vid år 1850: "${cov1850}"`);
+      const overflow = await cp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (overflow > 0) throw new Error(`sidledsscroll: ${overflow} px`);
+      errs.push(...cpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `${cp.viewportSize().width} px: rubriken "${want.y1975.title}" (${legend.titleSize} px), ${legend.keys.length} grupper med ord, kredit och ${legend.links} källa, rätt period för 1975 och 2000, ingen före 1901`;
+    } finally { await cp.close(); }
+  });
+
+  // Och bilden ritas: på Platt vys karta ändras minst 5 000 pixlar när lagret slås på år 1975, och nästan inga år 1850 (före första perioden)
+  await check('klimatzoner: bilden ritas på kartan år 1975 men inte år 1850 (#3802)', async () => {
+    const wasFlat = await page.isVisible('#flat-view');
+    if (!wasFlat) { await clickView('#btn-flat'); await visible('#flat-view'); }
+    try {
+      await jumpTo(1975);
+      const n = await layerDraws('klimatzoner', 5000);
+      await setLayer('klimatzoner', false);
+      await jumpTo(1850);
+      await page.mouse.move(1, 1);
+      await settleFlat();
+      await setLayer('klimatzoner', true);
+      await page.mouse.move(1, 1);
+      await page.evaluate(installPixelHelpers);
+      await page.waitForTimeout(2500);
+      const m = await page.evaluate(() => window.__hgTestPixels.diff(window.__hgTestBase, window.__hgTestPixels.now()));
+      await setLayer('klimatzoner', false);
+      if (m > 500) throw new Error(`${m} pixlar ändras när lagret slås på år 1850, men ingen period gäller då`);
+      return `${n} pixlar ändras år 1975 och ${m} år 1850`;
+    } finally {
+      if (!wasFlat) { await clickView('#btn-flat'); await hidden('#flat-view'); }
+    }
+  });
+
   // Historisk karta (#2694): Ortelius världskarta 1570 som bildlager med fast tidsskiva, reglage för genomskinlighet, kreditrad och
   // inramning. Texterna läses ur datan och språkfilerna; testet hittar inte på några egna. Pixlarna mäts på Platt vys karta.
   const orteliusRow = JSON.parse(fs.readFileSync(new URL('../data/bildlager.json', import.meta.url), 'utf8')).layers.find(r => r.id === 'ortelius-1570');

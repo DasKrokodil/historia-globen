@@ -54,7 +54,7 @@ rgba = bild.convert('RGBA')
 kolla(rgba.getpixel((0, 0))[3] == 0 and rgba.getpixel((15, 1))[3] == 0, 'klass 0 och okänt värde ska vara genomskinliga')
 kolla(rgba.getpixel((1, 0))[:3] == kz.FARGER['A'] and rgba.getpixel((1, 0))[3] == kz.ALFA, 'grupp A ska ha sin färg och sitt alfa')
 ljus = {x: sum(c * w for c, w in zip(f, (0.2126, 0.7152, 0.0722))) for x, f in kz.FARGER.items()}
-kolla(ljus['A'] < ljus['D'] < ljus['B'] < ljus['C'] < ljus['E'], f'huvudgrupperna ska skilja sig i ljushet, A mörkast och E ljusast: {ljus}')
+kolla(ljus['A'] < ljus['D'] < ljus['C'] < ljus['B'] < ljus['E'], f'huvudgrupperna ska skilja sig i ljushet, A mörkast och E ljusast: {ljus}')
 
 # De riktiga filerna: storlek, värden, orientering och att perioderna skiljer sig
 varden = {}

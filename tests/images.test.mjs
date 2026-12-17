@@ -151,6 +151,11 @@ test('en fast skiva visas vid alla år och har ingen gräns i tiden (#2694)', ()
   for (const year of [-50000, 0, 1570, 2026, undefined]) assert.equal(sliceAt(fixed, year)?.id, 'karta', `året ${year}`);
   assert.equal(sliceCoverage(fixed), null, 'ingen rad om data som saknas i Lager');
   assert.equal(sliceCoverage([slice()]).from, 1500, 'en vanlig skiva har kvar sin täckning');
+  // En skiva med caveat har ungefärliga gränser, utom när den säger approx: false (#3802, mätperioder med exakta år)
+  const modell = sliceCoverage([slice({ caveat: { sv: 'tolkning' }, from: 1900, to: 1930 })]);
+  assert.deepEqual([modell.approxFrom, modell.approxTo], [true, true], 'caveat ger ungefärlig gräns');
+  const period = sliceCoverage([slice({ caveat: { sv: 'tolkning' }, approx: false, from: 1900, to: 1930 }), slice({ caveat: { sv: 'tolkning' }, approx: false, from: 1931, to: 1960 })]);
+  assert.deepEqual([period.from, period.to, period.approxFrom, period.approxTo], [1900, 1960, false, false], 'approx: false ger exakta gränser');
   const layer = new ImageLayer(fixed, fakeImage);
   layer.enabled = true;
   layer.update(-3000);

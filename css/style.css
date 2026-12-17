@@ -22,6 +22,11 @@
   --odling-1: #52660f;      /* odlad mark (#3452): 5-20 % av rutan, samma färg som i images/lager/odlad-mark-*.png (tools/hyde_odling.py); 3,2:1 mot --land */
   --odling-2: #2f5316;      /* odlad mark: 20-50 % av rutan, 4,4:1 mot --land */
   --odling-3: #0f371a;      /* odlad mark: minst 50 % av rutan, 6,5:1 mot --land */
+  --zon-a: #005046;         /* klimatzoner (#3802): huvudgrupperna A-E, samma färger som i images/lager/klimatzoner-*.png (tools/klimatzoner.py); A tropiskt, mörkast */
+  --zon-b: #f0cd6e;         /* klimatzoner: B torrt */
+  --zon-c: #60a050;         /* klimatzoner: C tempererat */
+  --zon-d: #3c60b0;         /* klimatzoner: D kallt */
+  --zon-e: #ecf0f8;         /* klimatzoner: E polärt, ljusast */
   --danger: #e0675a;
   --ok: #8fc48e;
   --medal: #10202c;        /* markörernas botten (#242), samma som GROUND i layers/events.js */
@@ -2816,6 +2821,13 @@ details.used-by summary:hover { color: var(--parchment); }
 .religion-legend .rl-crop1 { background: var(--odling-1); }
 .religion-legend .rl-crop2 { background: var(--odling-2); }
 .religion-legend .rl-crop3 { background: var(--odling-3); }
+/* klimatzoner (#3802): fem huvudgrupper med tydlig skillnad i ljushet, ljus kant så att den mörkaste rutan syns mot panelen */
+.religion-legend :is(.rl-zon-a, .rl-zon-b, .rl-zon-c, .rl-zon-d, .rl-zon-e) { border: 1px solid var(--parchment-dim); box-sizing: border-box; }
+.religion-legend .rl-zon-a { background: var(--zon-a); }
+.religion-legend .rl-zon-b { background: var(--zon-b); }
+.religion-legend .rl-zon-c { background: var(--zon-c); }
+.religion-legend .rl-zon-d { background: var(--zon-d); }
+.religion-legend .rl-zon-e { background: var(--zon-e); }
 .religion-legend .rl-fade { display: block; margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
 .religion-legend .rl-fade .link-btn { font: inherit; padding: 0; }
 .religion-legend .rl-body > .rl-fade:first-child { margin-top: 0; padding-top: 0; border-top: 0; }

@@ -112,12 +112,13 @@ export function sliceAt(slices, year) {
 
 /**
  * Var radens skivor finns i tiden (#1960): från tidigaste `from` till senaste `to` (spanOf), som sliceAt läser dem.
- * En skiva med caveat är en tolkning med ungefärliga gränser (modellsteg), och då blir gränsen "cirka".
+ * En skiva med caveat är en tolkning med ungefärliga gränser (modellsteg), och då blir gränsen "cirka"; en skiva med `approx: false`
+ * (#3802, klimatzonernas fyra mätperioder) har exakta gränser trots caveat, så raden säger "data från 1901" och inte "cirka 2000".
  * En rad med en fast skiva (#2694) har ingen gräns i tiden: null, så Lager visar aldrig raden om data som saknas.
  */
 export function sliceCoverage(slices) {
   if (slices.some(x => x.fixed)) return null;
-  return spanOf(slices.map(x => ({ from: x.from, to: x.to, approxFrom: !!x.caveat, approxTo: !!x.caveat })));
+  return spanOf(slices.map(x => ({ from: x.from, to: x.to, approxFrom: x.approx ?? !!x.caveat, approxTo: x.approx ?? !!x.caveat })));
 }
 
 /** Filen som ska laddas för skivan: den mindre bilden (small) i smal skärm när skivan har en, annars file (#2694). */
