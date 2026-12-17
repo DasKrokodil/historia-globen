@@ -7776,7 +7776,8 @@
    "id": "songdynastin",
    "name": {
     "sv": "Songdynastin",
-    "en": "Song dynasty"
+    "en": "Song dynasty",
+    "de": "Song-Dynastie"
    },
    "color": "#3fa38c",
    "from": 961,
@@ -7787,7 +7788,8 @@
      "id": "norra-song",
      "name": {
       "sv": "Norra Song",
-      "en": "Northern Song"
+      "en": "Northern Song",
+      "de": "Nördliche Song"
      },
      "sources": [
       "cliopatria"
@@ -7812,67 +7814,80 @@
    "facts": {
     "summary": {
      "sv": "Songdynastin styrde Kina 960–1279. Den delas i Norra Song, med huvudstad i Kaifeng, och Södra Song, med huvudstad i Hangzhou. Perioden är känd för sin ekonomi och sina uppfinningar, bland annat de första sedlarna, krutvapen och kompassen.",
-     "en": "The Song dynasty ruled China in 960–1279. It is divided into the Northern Song, with its capital at Kaifeng, and the Southern Song, with its capital at Hangzhou. The period is known for its economy and its inventions, among them the first banknotes, gunpowder weapons and the compass."
+     "en": "The Song dynasty ruled China in 960–1279. It is divided into the Northern Song, with its capital at Kaifeng, and the Southern Song, with its capital at Hangzhou. The period is known for its economy and its inventions, among them the first banknotes, gunpowder weapons and the compass.",
+     "de": "Die Song-Dynastie regierte China von 960 bis 1279. Man unterscheidet die Nördlichen Song mit der Hauptstadt Kaifeng und die Südlichen Song mit der Hauptstadt Hangzhou. Die Zeit ist für ihre Wirtschaft und ihre Erfindungen bekannt, darunter die ersten Banknoten, Schießpulverwaffen und der Kompass."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Generalen Zhao Kuangyin, kejsar Taizu, tog tronen från Senare Zhou 960 och erövrade sedan resten av De tio kungarikena.",
-       "en": "The general Zhao Kuangyin, Emperor Taizu, took the throne from the Later Zhou in 960 and then conquered the rest of the Ten Kingdoms."
+       "en": "The general Zhao Kuangyin, Emperor Taizu, took the throne from the Later Zhou in 960 and then conquered the rest of the Ten Kingdoms.",
+       "de": "Der General Zhao Kuangyin, Kaiser Taizu, entriss der Späteren Zhou-Dynastie 960 den Thron und eroberte danach die übrigen der Zehn Reiche."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Jurchenfolkets Jindynasti tog norra Kina 1127, och hovet flydde söder om Yangtze. Mongolerna erövrade Jin 1234. Kublai khan grundade Yuandynastin 1271, och efter två decennier av krig besegrades Södra Song vid Yamen 1279.",
-       "en": "The Jurchen people’s Jin dynasty took northern China in 1127, and the court fled south of the Yangtze. The Mongols conquered the Jin in 1234. Kublai Khan founded the Yuan dynasty in 1271, and after two decades of war the Southern Song was defeated at Yamen in 1279."
+       "en": "The Jurchen people’s Jin dynasty took northern China in 1127, and the court fled south of the Yangtze. The Mongols conquered the Jin in 1234. Kublai Khan founded the Yuan dynasty in 1271, and after two decades of war the Southern Song was defeated at Yamen in 1279.",
+       "de": "Die Jin-Dynastie der Jurchen eroberte 1127 Nordchina und der Hof floh in das Gebiet südlich des Jangtse. Die Mongolen eroberten 1234 das Jin-Reich. Kublai Khan gründete 1271 die Yuan-Dynastie. Nach zwei Jahrzehnten Krieg unterlagen die Südlichen Song 1279 bei Yamen."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Bianjing, dagens Kaifeng (960–1127), och under Södra Song Lin'an, dagens Hangzhou. Däremellan låg hovet bland annat i Yingtian och Yangzhou; WHE anger att Hangzhou blev huvudstad 1138.",
-       "en": "Bianjing, present-day Kaifeng (960–1127), and under the Southern Song Lin'an, present-day Hangzhou. In between the court was, among other places, at Yingtian and Yangzhou; WHE states that Hangzhou became the capital in 1138."
+       "en": "Bianjing, present-day Kaifeng (960–1127), and under the Southern Song Lin'an, present-day Hangzhou. In between the court was, among other places, at Yingtian and Yangzhou; WHE states that Hangzhou became the capital in 1138.",
+       "de": "Bianjing, das heutige Kaifeng (960–1127), und unter den Südlichen Song Lin'an, das heutige Hangzhou. Dazwischen hielt sich der Hof unter anderem in Yingtian und Yangzhou auf. Laut WHE wurde Hangzhou 1138 Hauptstadt."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Kejsar Taizu (960–976), som grundade Norra Song, kejsar Gaozong (1127–1162), som grundade Södra Song, och den siste, Zhao Bing (1278–1279).",
-       "en": "Emperor Taizu (960–976), who founded the Northern Song, Emperor Gaozong (1127–1162), who founded the Southern Song, and the last, Zhao Bing (1278–1279)."
+       "en": "Emperor Taizu (960–976), who founded the Northern Song, Emperor Gaozong (1127–1162), who founded the Southern Song, and the last, Zhao Bing (1278–1279).",
+       "de": "Kaiser Taizu (960–976), der die Dynastie der Nördlichen Song gründete, Kaiser Gaozong (1127–1162), der die Dynastie der Südlichen Song gründete, und als letzter Kaiser Zhao Bing (1278–1279)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Enligt Wikipedias faktaruta cirka 3,1 miljoner km² år 980, 2,1 miljoner år 1127 och 1,8 miljoner år 1204. Kartdatan (Cliopatria) ger cirka 2,8 miljoner km² för Norra Song och 2,1 miljoner för Södra Song.",
-       "en": "According to Wikipedia’s fact box about 3.1 million km² in 980, 2.1 million in 1127 and 1.8 million in 1204. The map data (Cliopatria) gives about 2.8 million km² for the Northern Song and 2.1 million for the Southern Song."
+       "en": "According to Wikipedia’s fact box about 3.1 million km² in 980, 2.1 million in 1127 and 1.8 million in 1204. The map data (Cliopatria) gives about 2.8 million km² for the Northern Song and 2.1 million for the Southern Song.",
+       "de": "Laut der Infobox bei Wikipedia rund 3,1 Millionen km² im Jahr 980, 2,1 Millionen im Jahr 1127 und 1,8 Millionen im Jahr 1204. Die Kartendaten (Cliopatria) ergeben für die Nördlichen Song rund 2,8 Millionen km² und für die Südlichen Song 2,1 Millionen."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Norra Song beräknas ha haft cirka 90 miljoner invånare. Song var först i världen med riktiga sedlar och den första kinesiska staten med en stående flotta. Från den här tiden kommer de äldsta bevarade recepten på krut, och kompassen användes för att hitta norr. Boktrycket spreds, och rörliga typer uppfanns på 1000-talet.",
-       "en": "The Northern Song is estimated to have had about 90 million inhabitants. The Song was the first in the world with real banknotes and the first Chinese state with a standing navy. The oldest surviving recipes for gunpowder date from this time, and the compass was used to find north. Printing spread, and movable type was invented in the 11th century."
+       "en": "The Northern Song is estimated to have had about 90 million inhabitants. The Song was the first in the world with real banknotes and the first Chinese state with a standing navy. The oldest surviving recipes for gunpowder date from this time, and the compass was used to find north. Printing spread, and movable type was invented in the 11th century.",
+       "de": "Das Reich der Nördlichen Song hatte schätzungsweise 90 Millionen Einwohner. Das Song-Reich gab als erstes Land der Welt echte Banknoten aus und hatte als erster chinesischer Staat eine ständige Flotte. Aus dieser Zeit stammen die ältesten erhaltenen Rezepte für Schießpulver. Mit dem Kompass bestimmte man die Nordrichtung. Der Buchdruck verbreitete sich und im 11. Jahrhundert wurden bewegliche Lettern erfunden."
       }
      }
     ],
@@ -7881,15 +7896,18 @@
       "year": 960,
       "label": {
        "sv": "960",
-       "en": "960"
+       "en": "960",
+       "de": "960"
       },
       "title": {
        "sv": "Songdynastin grundas",
-       "en": "The Song dynasty is founded"
+       "en": "The Song dynasty is founded",
+       "de": "Die Song-Dynastie wird gegründet"
       },
       "text": {
        "sv": "Armén utropar generalen Zhao Kuangyin till kejsare. Han grundar Songdynastin och erövrar sedan De tio kungarikena.",
-       "en": "The army proclaims the general Zhao Kuangyin emperor. He founds the Song dynasty and then conquers the Ten Kingdoms."
+       "en": "The army proclaims the general Zhao Kuangyin emperor. He founds the Song dynasty and then conquers the Ten Kingdoms.",
+       "de": "Das Heer ruft General Zhao Kuangyin zum Kaiser aus. Er gründet die Song-Dynastie und erobert danach die Zehn Reiche."
       },
       "sources": [
        "wp-song-dynasty",
@@ -7897,22 +7915,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket växa 970 och 980.",
-       "en": "The map shows the empire growing in 970 and 980."
+       "en": "The map shows the empire growing in 970 and 980.",
+       "de": "Die Karte zeigt Gebietsgewinne in den Jahren 970 und 980."
       }
      },
      {
       "year": 1127,
       "label": {
        "sv": "1127",
-       "en": "1127"
+       "en": "1127",
+       "de": "1127"
       },
       "title": {
        "sv": "Jingkang-händelsen",
-       "en": "The Jingkang incident"
+       "en": "The Jingkang incident",
+       "de": "Der Jingkang-Zwischenfall"
       },
       "text": {
        "sv": "Jurchenfolket tar huvudstaden och tillfångatar den förre kejsaren Huizong, kejsar Qinzong och större delen av hovet. Hovet flyr söderut, och Södra Song börjar.",
-       "en": "The Jurchens take the capital and capture the former emperor Huizong, Emperor Qinzong and most of the court. The court flees south, and the Southern Song begins."
+       "en": "The Jurchens take the capital and capture the former emperor Huizong, Emperor Qinzong and most of the court. The court flees south, and the Southern Song begins.",
+       "de": "Die Jurchen nehmen die Hauptstadt ein und nehmen den früheren Kaiser Huizong, Kaiser Qinzong und den Großteil des Hofes gefangen. Der Hof flieht nach Süden. Die Zeit der Südlichen Song beginnt."
       },
       "sources": [
        "wp-song-dynasty",
@@ -7920,44 +7942,52 @@
       ],
       "mapNote": {
        "sv": "Kartdatan går över till Södra Song först 1139. WHE anger 1125 som gränsen mellan Norra och Södra Song.",
-       "en": "The map data switches to the Southern Song only in 1139. WHE dates the transition from the Northern to the Southern Song to 1125."
+       "en": "The map data switches to the Southern Song only in 1139. WHE dates the transition from the Northern to the Southern Song to 1125.",
+       "de": "Die Kartendaten wechseln erst 1139 zu den Südlichen Song. WHE setzt den Übergang von den Nördlichen zu den Südlichen Song im Jahr 1125 an."
       }
      },
      {
       "year": 1235,
       "label": {
        "sv": "1235",
-       "en": "1235"
+       "en": "1235",
+       "de": "1235"
       },
       "title": {
        "sv": "Mongolerna anfaller",
-       "en": "The Mongols attack"
+       "en": "The Mongols attack",
+       "de": "Die Mongolen greifen an"
       },
       "text": {
        "sv": "Mongolerna har erövrat Jin och tagit norra Kina 1234. Året därpå börjar deras anfall mot Song.",
-       "en": "The Mongols conquered the Jin and took northern China in 1234. The year after, their attack on the Song begins."
+       "en": "The Mongols conquered the Jin and took northern China in 1234. The year after, their attack on the Song begins.",
+       "de": "Die Mongolen haben 1234 das Jin-Reich erobert und Nordchina eingenommen. Im folgenden Jahr beginnt ihr Angriff auf die Song."
       },
       "sources": [
        "wp-song-dynasty"
       ],
       "mapNote": {
        "sv": "Kartan visar minskningar från 1241.",
-       "en": "The map shows decreases from 1241."
+       "en": "The map shows decreases from 1241.",
+       "de": "Die Karte zeigt Gebietsverluste ab 1241."
       }
      },
      {
       "year": 1276,
       "label": {
        "sv": "1276",
-       "en": "1276"
+       "en": "1276",
+       "de": "1276"
       },
       "title": {
        "sv": "Lin'an faller",
-       "en": "Lin'an falls"
+       "en": "Lin'an falls",
+       "de": "Lin'an fällt"
       },
       "text": {
        "sv": "Mongolerna tar huvudstaden Lin'an.",
-       "en": "The Mongols take the capital Lin'an."
+       "en": "The Mongols take the capital Lin'an.",
+       "de": "Die Mongolen nehmen die Hauptstadt Lin'an ein."
       },
       "sources": [
        "wp-song-dynasty"
@@ -7967,15 +7997,18 @@
       "year": 1279,
       "label": {
        "sv": "1279",
-       "en": "1279"
+       "en": "1279",
+       "de": "1279"
       },
       "title": {
        "sv": "Slaget vid Yamen",
-       "en": "The Battle of Yamen"
+       "en": "The Battle of Yamen",
+       "de": "Die Schlacht bei Yamen"
       },
       "text": {
        "sv": "Kublai khans armé besegrar Södra Song vid Yamen. Kina enas under Yuandynastin.",
-       "en": "Kublai Khan’s army defeats the Southern Song at Yamen. China is united under the Yuan dynasty."
+       "en": "Kublai Khan’s army defeats the Southern Song at Yamen. China is united under the Yuan dynasty.",
+       "de": "Kublai Khans Heer besiegt die Südlichen Song bei Yamen. China wird unter der Yuan-Dynastie geeint."
       },
       "sources": [
        "wp-song-dynasty",
@@ -7986,13 +8019,15 @@
       ],
       "mapNote": {
        "sv": "Kartdatan slutar 1278.",
-       "en": "The map data ends in 1278."
+       "en": "The map data ends in 1278.",
+       "de": "Die Kartendaten enden 1278."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 960–1279. Kartdatan (Cliopatria) går 961–1278 och byter från Norra till Södra Song 1139. Wikipedia anger 1127 och WHE 1125 för bytet; källorna skiljer sig.",
-     "en": "The sources give 960–1279. The map data (Cliopatria) runs 961–1278 and switches from the Northern to the Southern Song in 1139. Wikipedia gives 1127 and WHE 1125 for the switch; the sources differ."
+     "en": "The sources give 960–1279. The map data (Cliopatria) runs 961–1278 and switches from the Northern to the Southern Song in 1139. Wikipedia gives 1127 and WHE 1125 for the switch; the sources differ.",
+     "de": "Die Quellen nennen 960–1279. Die Kartendaten (Cliopatria) umfassen 961–1278 und wechseln 1139 von den Nördlichen zu den Südlichen Song. Die Quellen datieren den Übergang unterschiedlich. Wikipedia nennt 1127, WHE 1125."
     },
     "sources": [
      "wp-song-dynasty",
@@ -8004,7 +8039,8 @@
     {
      "name": {
       "sv": "Bianjing (Kaifeng)",
-      "en": "Bianjing (Kaifeng)"
+      "en": "Bianjing (Kaifeng)",
+      "de": "Bianjing (Kaifeng)"
      },
      "wikidata": "Q7223839",
      "at": [
@@ -8022,7 +8058,8 @@
     {
      "name": {
       "sv": "Yingtian (Shangqiu)",
-      "en": "Yingtian (Shangqiu)"
+      "en": "Yingtian (Shangqiu)",
+      "de": "Yingtian (Shangqiu)"
      },
      "wikidata": "Q404817",
      "at": [
@@ -8040,7 +8077,8 @@
     {
      "name": {
       "sv": "Yangzhou",
-      "en": "Yangzhou"
+      "en": "Yangzhou",
+      "de": "Yangzhou"
      },
      "wikidata": "Q57906",
      "at": [
@@ -8058,7 +8096,8 @@
     {
      "name": {
       "sv": "Lin'an (Hangzhou)",
-      "en": "Lin'an (Hangzhou)"
+      "en": "Lin'an (Hangzhou)",
+      "de": "Lin'an (Hangzhou)"
      },
      "wikidata": "Q15936775",
      "at": [
@@ -8076,7 +8115,8 @@
     {
      "name": {
       "sv": "Jiangning (Nanjing)",
-      "en": "Jiangning (Nanjing)"
+      "en": "Jiangning (Nanjing)",
+      "de": "Jiangning (Nanjing)"
      },
      "wikidata": "Q16666",
      "at": [
@@ -8094,7 +8134,8 @@
     {
      "name": {
       "sv": "Lin'an (Hangzhou)",
-      "en": "Lin'an (Hangzhou)"
+      "en": "Lin'an (Hangzhou)",
+      "de": "Lin'an (Hangzhou)"
      },
      "wikidata": "Q15936775",
      "at": [
@@ -8115,7 +8156,8 @@
    "id": "khmerriket",
    "name": {
     "sv": "Khmerriket",
-    "en": "Khmer Empire"
+    "en": "Khmer Empire",
+    "de": "Khmer-Reich"
    },
    "color": "#c46fb0",
    "from": 800,
@@ -8126,7 +8168,8 @@
      "id": "khmerriket",
      "name": {
       "sv": "Khmerriket",
-      "en": "Khmer Empire"
+      "en": "Khmer Empire",
+      "de": "Khmer-Reich"
      },
      "sources": [
       "cliopatria"
@@ -8137,67 +8180,80 @@
    "facts": {
     "summary": {
      "sv": "Khmerriket var ett rike i Sydostasien med centrum i dagens norra Kambodja. Perioden kallas Angkortiden efter den mest kända huvudstaden, Angkor, med templen Angkor Wat och Bayon.",
-     "en": "The Khmer Empire was an empire in Southeast Asia centred in present-day northern Cambodia. The period is called the Angkor era after the best-known capital, Angkor, with the temples Angkor Wat and Bayon."
+     "en": "The Khmer Empire was an empire in Southeast Asia centred in present-day northern Cambodia. The period is called the Angkor era after the best-known capital, Angkor, with the temples Angkor Wat and Bayon.",
+     "de": "Das Khmer-Reich lag in Südostasien. Sein Zentrum befand sich im Norden des heutigen Kambodscha. Die Zeit heißt Angkor-Zeit nach der bekanntesten Hauptstadt Angkor mit den Tempeln Angkor Wat und Bayon."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Riket växte fram ur den tidigare Chenla-kulturen. Starten räknas till 802, när prinsen Jayavarman II utropade sig till universell härskare (chakravartin) i Phnom Kulen-bergen.",
-       "en": "The empire emerged from the earlier Chenla culture. The start is counted from 802, when the prince Jayavarman II proclaimed himself universal ruler (chakravartin) in the Phnom Kulen mountains."
+       "en": "The empire emerged from the earlier Chenla culture. The start is counted from 802, when the prince Jayavarman II proclaimed himself universal ruler (chakravartin) in the Phnom Kulen mountains.",
+       "de": "Das Reich ging aus der früheren Chenla-Kultur hervor. Als Beginn gilt das Jahr 802, als sich Prinz Jayavarman II. im Phnom-Kulen-Gebirge zum Weltenherrscher (Chakravartin) ausrief."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Slutet räknas traditionellt till 1431, när Angkor föll för det siamesiska riket Ayutthaya och kungen lämnade staden för trakten kring Phnom Penh. Varför riket föll är omstritt. Forskare pekar bland annat på kraftiga monsunregn följda av svår torka, som skadade vattensystemen.",
-       "en": "The end is traditionally counted from 1431, when Angkor fell to the Siamese kingdom of Ayutthaya and the king left the city for the area around Phnom Penh. Why the empire fell is disputed. Scholars point, among other things, to heavy monsoon rains followed by severe drought, which damaged the water systems."
+       "en": "The end is traditionally counted from 1431, when Angkor fell to the Siamese kingdom of Ayutthaya and the king left the city for the area around Phnom Penh. Why the empire fell is disputed. Scholars point, among other things, to heavy monsoon rains followed by severe drought, which damaged the water systems.",
+       "de": "Als Ende gilt traditionell das Jahr 1431, als Angkor an das siamesische Königreich Ayutthaya fiel und der König die Stadt verließ, um in die Gegend von Phnom Penh zu ziehen. Warum das Reich unterging, ist umstritten. Forschende verweisen unter anderem auf heftige Monsunregen und eine anschließende schwere Dürre, die die Wasserversorgungssysteme beschädigten."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Mahendraparvata (tidigt 800-tal), Hariharalaya (mitten av 800-talet), Yasodharapura, alltså Angkor (sent 800-tal–928 och 944–1431), och Lingapura, dagens Koh Ker (928–944).",
-       "en": "Mahendraparvata (early 9th century), Hariharalaya (middle of the 9th century), Yasodharapura, that is Angkor (late 9th century–928 and 944–1431), and Lingapura, present-day Koh Ker (928–944)."
+       "en": "Mahendraparvata (early 9th century), Hariharalaya (middle of the 9th century), Yasodharapura, that is Angkor (late 9th century–928 and 944–1431), and Lingapura, present-day Koh Ker (928–944).",
+       "de": "Mahendraparvata (frühes 9. Jahrhundert), Hariharalaya (Mitte des 9. Jahrhunderts), Yasodharapura, also Angkor (vom späten 9. Jahrhundert bis 928 und 944–1431), und Lingapura, das heutige Koh Ker (928–944)."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Jayavarman II (från 802), Suryavarman II (1113–1150), som lät bygga Angkor Wat, och Jayavarman VII (från 1181), som räknas som rikets störste kung. Källorna anger olika år för hans död: 1218 eller 1219 i Wikipedia och 1215 i WHE.",
-       "en": "Jayavarman II (from 802), Suryavarman II (1113–1150), who had Angkor Wat built, and Jayavarman VII (from 1181), who is regarded as the empire’s greatest king. The sources give different years for his death: 1218 or 1219 in Wikipedia and 1215 in WHE."
+       "en": "Jayavarman II (from 802), Suryavarman II (1113–1150), who had Angkor Wat built, and Jayavarman VII (from 1181), who is regarded as the empire’s greatest king. The sources give different years for his death: 1218 or 1219 in Wikipedia and 1215 in WHE.",
+       "de": "Jayavarman II. (ab 802), Suryavarman II. (1113–1150), der Angkor Wat bauen ließ, und Jayavarman VII. (ab 1181), der als größter König des Reiches gilt. Die Quellen nennen unterschiedliche Todesjahre für ihn: Wikipedia 1218 oder 1219, WHE 1215."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 1 miljon km² år 1290, enligt Wikipedias faktaruta. Riket omfattade stora delar av dagens Kambodja, Thailand, Laos och södra Vietnam. Kartdatan (Cliopatria) ger som mest cirka 950 000 km² 1206–1219.",
-       "en": "About 1 million km² in 1290, according to Wikipedia’s fact box. The empire comprised large parts of present-day Cambodia, Thailand, Laos and southern Vietnam. The map data (Cliopatria) gives at most about 950,000 km² in 1206–1219."
+       "en": "About 1 million km² in 1290, according to Wikipedia’s fact box. The empire comprised large parts of present-day Cambodia, Thailand, Laos and southern Vietnam. The map data (Cliopatria) gives at most about 950,000 km² in 1206–1219.",
+       "de": "Laut der Infobox bei Wikipedia rund 1 Million km² im Jahr 1290. Das Reich umfasste weite Teile der heutigen Staaten Kambodscha, Thailand und Laos sowie des heutigen Südvietnams. Die Kartendaten (Cliopatria) ergeben für 1206–1219 eine maximale Fläche von rund 950.000 km²."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Språk: fornkhmer, och sanskrit i religionen. Religion: hinduism och buddhism. Angkor Wat byggdes på 1100-talet och var från början tillägnat Vishnu. Satellitbilder visar att Angkor med sitt vattensystem var världens största förindustriella stadskomplex på 1000–1200-talen.",
-       "en": "Language: Old Khmer, and Sanskrit in religion. Religion: Hinduism and Buddhism. Angkor Wat was built in the 12th century and was originally dedicated to Vishnu. Satellite images show that Angkor with its water system was the world’s largest pre-industrial urban complex in the 11th–13th centuries."
+       "en": "Language: Old Khmer, and Sanskrit in religion. Religion: Hinduism and Buddhism. Angkor Wat was built in the 12th century and was originally dedicated to Vishnu. Satellite images show that Angkor with its water system was the world’s largest pre-industrial urban complex in the 11th–13th centuries.",
+       "de": "Sprachen: Altkhmer und im religiösen Bereich Sanskrit. Religionen: Hinduismus und Buddhismus. Angkor Wat wurde im 12. Jahrhundert erbaut und war ursprünglich Vishnu geweiht. Satellitenbilder zeigen, dass Angkor mit seinem Wassersystem vom 11. bis zum 13. Jahrhundert der größte vorindustrielle Stadtkomplex der Welt war."
       }
      }
     ],
@@ -8206,15 +8262,18 @@
       "year": 802,
       "label": {
        "sv": "802",
-       "en": "802"
+       "en": "802",
+       "de": "802"
       },
       "title": {
        "sv": "Jayavarman II",
-       "en": "Jayavarman II"
+       "en": "Jayavarman II",
+       "de": "Jayavarman II."
       },
       "text": {
        "sv": "Jayavarman II utropar sig till universell härskare i Phnom Kulen-bergen. Det räknas som khmerrikets början.",
-       "en": "Jayavarman II proclaims himself universal ruler in the Phnom Kulen mountains. This is counted as the beginning of the Khmer Empire."
+       "en": "Jayavarman II proclaims himself universal ruler in the Phnom Kulen mountains. This is counted as the beginning of the Khmer Empire.",
+       "de": "Jayavarman II. ruft sich im Phnom-Kulen-Gebirge zum Weltenherrscher aus. Das gilt als Beginn des Khmer-Reiches."
       },
       "sources": [
        "wp-khmer-empire",
@@ -8222,22 +8281,26 @@
       ],
       "mapNote": {
        "sv": "Kartdatan visar bara en liten yta 800–805 och riket från 806.",
-       "en": "The map data shows only a small area in 800–805 and the empire from 806."
+       "en": "The map data shows only a small area in 800–805 and the empire from 806.",
+       "de": "Die Kartendaten zeigen für 800–805 nur ein kleines Gebiet und ab 806 das Reich."
       }
      },
      {
       "year": 1113,
       "label": {
        "sv": "1113–1150",
-       "en": "1113–1150"
+       "en": "1113–1150",
+       "de": "1113–1150"
       },
       "title": {
        "sv": "Angkor Wat byggs",
-       "en": "Angkor Wat is built"
+       "en": "Angkor Wat is built",
+       "de": "Angkor Wat wird gebaut"
       },
       "text": {
        "sv": "Under Suryavarman II byggs templet Angkor Wat; WHE anger att bygget började 1122. Hans fälttåg mot Champa och Dai Viet misslyckas, men 1145 plundrar han Champas huvudstad Vijaya.",
-       "en": "Under Suryavarman II the temple Angkor Wat is built; WHE states that construction began in 1122. His campaigns against Champa and Dai Viet fail, but in 1145 he sacks Champa’s capital Vijaya."
+       "en": "Under Suryavarman II the temple Angkor Wat is built; WHE states that construction began in 1122. His campaigns against Champa and Dai Viet fail, but in 1145 he sacks Champa’s capital Vijaya.",
+       "de": "Unter Suryavarman II. entsteht der Tempel Angkor Wat. Laut WHE beginnt der Bau 1122. Seine Feldzüge gegen Champa und Dai Viet scheitern, doch 1145 plündert er Vijaya, die Hauptstadt Champas."
       },
       "sources": [
        "wp-khmer-empire",
@@ -8248,15 +8311,18 @@
       "year": 1177,
       "label": {
        "sv": "1177",
-       "en": "1177"
+       "en": "1177",
+       "de": "1177"
       },
       "title": {
        "sv": "Champa plundrar Angkor",
-       "en": "Champa sacks Angkor"
+       "en": "Champa sacks Angkor",
+       "de": "Champa plündert Angkor"
       },
       "text": {
        "sv": "En flotta från Champa plundrar Angkor, och khmerkungen dödas.",
-       "en": "A fleet from Champa sacks Angkor, and the Khmer king is killed."
+       "en": "A fleet from Champa sacks Angkor, and the Khmer king is killed.",
+       "de": "Eine Flotte aus Champa plündert Angkor. Der König der Khmer wird getötet."
       },
       "sources": [
        "wp-khmer-empire",
@@ -8267,15 +8333,18 @@
       "year": 1203,
       "label": {
        "sv": "1181–1203",
-       "en": "1181–1203"
+       "en": "1181–1203",
+       "de": "1181–1203"
       },
       "title": {
        "sv": "Jayavarman VII",
-       "en": "Jayavarman VII"
+       "en": "Jayavarman VII",
+       "de": "Jayavarman VII."
       },
       "text": {
        "sv": "Jayavarman VII tar tillbaka Angkor och blir kung 1181. Efter 22 år av krig besegrar khmererna Champa 1203 och erövrar stora delar av landet. Han låter bygga Bayon som rikstempel.",
-       "en": "Jayavarman VII takes back Angkor and becomes king in 1181. After 22 years of war the Khmers defeat Champa in 1203 and conquer large parts of the country. He has the Bayon built as the state temple."
+       "en": "Jayavarman VII takes back Angkor and becomes king in 1181. After 22 years of war the Khmers defeat Champa in 1203 and conquer large parts of the country. He has the Bayon built as the state temple.",
+       "de": "Jayavarman VII. erobert Angkor zurück und wird 1181 König. Nach 22 Jahren Krieg besiegen die Khmer 1203 Champa und erobern große Teile des Landes. Jayavarman lässt den Bayon als Staatstempel bauen."
       },
       "sources": [
        "wp-khmer-empire",
@@ -8283,44 +8352,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket växa 1188 och vara som störst 1206–1219.",
-       "en": "The map shows the empire growing in 1188 and being at its largest in 1206–1219."
+       "en": "The map shows the empire growing in 1188 and being at its largest in 1206–1219.",
+       "de": "Die Karte zeigt für 1188 Gebietsgewinne und für 1206–1219 die größte Ausdehnung des Reiches."
       }
      },
      {
       "year": 1220,
       "label": {
        "sv": "1220",
-       "en": "1220"
+       "en": "1220",
+       "de": "1220"
       },
       "title": {
        "sv": "Reträtt från Champa",
-       "en": "Retreat from Champa"
+       "en": "Retreat from Champa",
+       "de": "Rückzug aus Champa"
       },
       "text": {
        "sv": "Under tryck från Dai Viet och dess bundsförvant Champa drar sig khmererna tillbaka från många av de erövrade provinserna.",
-       "en": "Under pressure from Dai Viet and its ally Champa, the Khmers withdraw from many of the conquered provinces."
+       "en": "Under pressure from Dai Viet and its ally Champa, the Khmers withdraw from many of the conquered provinces.",
+       "de": "Unter dem Druck von Dai Viet und dessen Verbündetem Champa ziehen sich die Khmer aus vielen der eroberten Provinzen zurück."
       },
       "sources": [
        "wp-khmer-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar minskningen 1220.",
-       "en": "The map shows the decrease in 1220."
+       "en": "The map shows the decrease in 1220.",
+       "de": "Die Karte zeigt den Gebietsverlust im Jahr 1220."
       }
      },
      {
       "year": 1431,
       "label": {
        "sv": "1431",
-       "en": "1431"
+       "en": "1431",
+       "de": "1431"
       },
       "title": {
        "sv": "Angkor överges",
-       "en": "Angkor is abandoned"
+       "en": "Angkor is abandoned",
+       "de": "Angkor wird aufgegeben"
       },
       "text": {
        "sv": "Ayutthaya tar Angkor, och kungen Ponhea Yat flyttar till trakten kring Phnom Penh. Det räknas som slutet på khmerriket.",
-       "en": "Ayutthaya takes Angkor, and King Ponhea Yat moves to the area around Phnom Penh. This is counted as the end of the Khmer Empire."
+       "en": "Ayutthaya takes Angkor, and King Ponhea Yat moves to the area around Phnom Penh. This is counted as the end of the Khmer Empire.",
+       "de": "Ayutthaya nimmt Angkor ein und König Ponhea Yat zieht in die Gegend von Phnom Penh. Das gilt als Ende des Khmer-Reiches."
       },
       "sources": [
        "wp-khmer-empire",
@@ -8328,13 +8405,15 @@
       ],
       "mapNote": {
        "sv": "Kartdatan fortsätter med det mindre khmerriket fram till 1867.",
-       "en": "The map data continues with the smaller Khmer empire until 1867."
+       "en": "The map data continues with the smaller Khmer empire until 1867.",
+       "de": "Die Kartendaten zeigen das kleinere Khmer-Reich noch bis 1867."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 802–1431. Kartdatan (Cliopatria) går 800–1867 och tar med det mindre kambodjanska riket efter Angkors fall.",
-     "en": "The sources give 802–1431. The map data (Cliopatria) runs 800–1867 and includes the smaller Cambodian kingdom after the fall of Angkor."
+     "en": "The sources give 802–1431. The map data (Cliopatria) runs 800–1867 and includes the smaller Cambodian kingdom after the fall of Angkor.",
+     "de": "Die Quellen nennen 802–1431. Die Kartendaten (Cliopatria) umfassen 800–1867 und schließen das kleinere kambodschanische Königreich nach dem Fall Angkors ein."
     },
     "sources": [
      "wp-khmer-empire",
@@ -8346,7 +8425,8 @@
     {
      "name": {
       "sv": "Lingapura (Koh Ker)",
-      "en": "Lingapura (Koh Ker)"
+      "en": "Lingapura (Koh Ker)",
+      "de": "Lingapura (Koh Ker)"
      },
      "wikidata": "Q1778458",
      "at": [
@@ -8364,7 +8444,8 @@
     {
      "name": {
       "sv": "Yasodharapura (Angkor)",
-      "en": "Yasodharapura (Angkor)"
+      "en": "Yasodharapura (Angkor)",
+      "de": "Yasodharapura (Angkor)"
      },
      "wikidata": "Q2654910",
      "at": [
@@ -8385,7 +8466,8 @@
    "id": "ghanariket",
    "name": {
     "sv": "Ghanariket",
-    "en": "Ghana Empire"
+    "en": "Ghana Empire",
+    "de": "Reich von Ghana"
    },
    "color": "#e08a2e",
    "from": 793,
@@ -8396,7 +8478,8 @@
      "id": "ghanariket",
      "name": {
       "sv": "Ghanariket",
-      "en": "Ghana Empire"
+      "en": "Ghana Empire",
+      "de": "Reich von Ghana"
      },
      "sources": [
       "cliopatria"
@@ -8407,7 +8490,8 @@
    "uncertainBorder": {
     "note": {
      "sv": "Kanten är mjuk eftersom rikets gräns är osäker. Enligt Wikipedia är de skriftliga källorna vaga om hur stort riket var som mest, och riket kan ha varit ett förbund av mindre stater med olika band till kärnan, från direkt styre till en tribut som mest var till namnet.",
-     "en": "The edge is soft because the empire’s border is uncertain. According to Wikipedia, the written sources are vague about how large the empire was at its largest, and the empire may have been a confederation of smaller states with different ties to the core, from direct rule to a tribute that was mostly in name only."
+     "en": "The edge is soft because the empire’s border is uncertain. According to Wikipedia, the written sources are vague about how large the empire was at its largest, and the empire may have been a confederation of smaller states with different ties to the core, from direct rule to a tribute that was mostly in name only.",
+     "de": "Der Rand ist unscharf, weil der Grenzverlauf ungewiss ist. Laut Wikipedia machen die schriftlichen Quellen nur vage Angaben zur größten Ausdehnung des Reiches. Möglicherweise war es ein Bund kleinerer Staaten mit unterschiedlich engen Bindungen an das Kerngebiet. Diese reichten von direkter Herrschaft bis zu einer fast nur dem Namen nach bestehenden Tributpflicht."
     },
     "sources": [
      "wp-ghana-empire"
@@ -8417,67 +8501,80 @@
    "facts": {
     "summary": {
      "sv": "Ghanariket, även kallat Wagadu, var ett rike i västra Sahel, i dagens sydöstra Mauretanien och västra Mali. Det blev rikt på handeln med guld norrut och salt söderut. Det har inget geografiskt samband med dagens Ghana, som tog namnet 1957.",
-     "en": "The Ghana Empire, also called Wagadu, was an empire in the western Sahel, in present-day south-eastern Mauritania and western Mali. It grew rich on the trade in gold to the north and salt to the south. It has no geographical connection with present-day Ghana, which took the name in 1957."
+     "en": "The Ghana Empire, also called Wagadu, was an empire in the western Sahel, in present-day south-eastern Mauritania and western Mali. It grew rich on the trade in gold to the north and salt to the south. It has no geographical connection with present-day Ghana, which took the name in 1957.",
+     "de": "Das Reich von Ghana, auch Wagadu genannt, lag im westlichen Sahel, im heutigen Südosten Mauretaniens und im Westen Malis. Es wurde durch den Handel mit Gold nach Norden und Salz nach Süden reich. Es hat keinen geografischen Bezug zum heutigen Ghana, das den Namen 1957 annahm."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Det är osäkert när riket uppstod. Wikipedia anger cirka år 300 och WHE åtminstone 500-talet. Den första kända skriftliga uppgiften om kungadynastin kommer från al-Khwarizmi år 830.",
-       "en": "It is uncertain when the empire arose. Wikipedia gives about the year 300 and WHE at least the 6th century. The first known written record of the royal dynasty comes from al-Khwarizmi in the year 830."
+       "en": "It is uncertain when the empire arose. Wikipedia gives about the year 300 and WHE at least the 6th century. The first known written record of the royal dynasty comes from al-Khwarizmi in the year 830.",
+       "de": "Wann das Reich entstand, ist ungewiss. Wikipedia nennt die Zeit um das Jahr 300. Laut WHE bestand es spätestens im 6. Jahrhundert. Die erste bekannte schriftliche Erwähnung der Königsdynastie stammt von al-Chwarizmi aus dem Jahr 830."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Riket gick tillbaka från 1100-talet och blev under 1200-talet vasall under Maliriket; Malis kung Sundiata tog den gamla huvudstaden 1240, enligt WHE. Enligt en gammal uppfattning erövrades riket av almoraviderna 1076–1077. WHE skriver att huvudstaden plundrades av almoraviderna omkring 1076, medan Wikipedia skriver att moderna forskare starkt ifrågasätter att någon erövring skedde. Källorna skiljer sig.",
-       "en": "The empire declined from the 12th century and in the 13th century became a vassal of the Mali Empire; Mali’s king Sundiata took the old capital in 1240, according to WHE. According to an old view the empire was conquered by the Almoravids in 1076–1077. WHE writes that the capital was sacked by the Almoravids around 1076, while Wikipedia writes that modern scholars strongly question that any conquest took place. The sources differ."
+       "en": "The empire declined from the 12th century and in the 13th century became a vassal of the Mali Empire; Mali’s king Sundiata took the old capital in 1240, according to WHE. According to an old view the empire was conquered by the Almoravids in 1076–1077. WHE writes that the capital was sacked by the Almoravids around 1076, while Wikipedia writes that modern scholars strongly question that any conquest took place. The sources differ.",
+       "de": "Ab dem 12. Jahrhundert verlor das Reich an Macht. Im 13. Jahrhundert wurde es zum Vasallen des Mali-Reiches. Laut WHE nahm Malis König Sundiata 1240 die alte Hauptstadt ein. Nach älterer Auffassung eroberten die Almoraviden das Reich 1076–1077. Die Quellen weichen voneinander ab. WHE berichtet, die Almoraviden hätten die Hauptstadt um 1076 geplündert. Laut Wikipedia bezweifelt die heutige Forschung stark, dass es überhaupt eine Eroberung gab."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Troligen Koumbi Saleh, enligt Wikipedia möjligen en senare huvudstad. Historikern Dierk Lange menar att rikets kärna i stället låg vid Faguibinesjön vid Nigerkröken.",
-       "en": "Probably Koumbi Saleh, according to Wikipedia possibly a later capital. The historian Dierk Lange holds that the empire’s core instead lay at Lake Faguibine in the Niger Bend."
+       "en": "Probably Koumbi Saleh, according to Wikipedia possibly a later capital. The historian Dierk Lange holds that the empire’s core instead lay at Lake Faguibine in the Niger Bend.",
+       "de": "Wahrscheinlich Koumbi Saleh, laut Wikipedia möglicherweise eine spätere Hauptstadt. Der Historiker Dierk Lange verortet das Kerngebiet des Reiches hingegen am Faguibine-See im Nigerbogen."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Namnen på de tidiga kungarna är okända. Tunka Manin brevväxlade med almoraviderna på 1000-talet. Kungarna kallades också kaya maghan, guldets kung.",
-       "en": "The names of the early kings are unknown. Tunka Manin corresponded with the Almoravids in the 11th century. The kings were also called kaya maghan, king of gold."
+       "en": "The names of the early kings are unknown. Tunka Manin corresponded with the Almoravids in the 11th century. The kings were also called kaya maghan, king of gold.",
+       "de": "Die Namen der frühen Könige sind unbekannt. Tunka Manin stand im 11. Jahrhundert mit den Almoraviden im Briefwechsel. Die Könige trugen auch den Titel Kaya Maghan, König des Goldes."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 650 000 km² år 1000, enligt Wikipedias faktaruta. Kartdatan (Cliopatria) visar ett oförändrat område på cirka 200 000 km² hela tiden.",
-       "en": "About 650,000 km² in 1000, according to Wikipedia’s fact box. The map data (Cliopatria) shows an unchanged area of about 200,000 km² throughout."
+       "en": "About 650,000 km² in 1000, according to Wikipedia’s fact box. The map data (Cliopatria) shows an unchanged area of about 200,000 km² throughout.",
+       "de": "Laut der Infobox bei Wikipedia rund 650.000 km² im Jahr 1000. Die Kartendaten (Cliopatria) zeigen durchgehend ein unverändertes Gebiet von rund 200.000 km²."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Språk: soninke, malinke och andra mandespråk. Religion: traditionell afrikansk religion, senare islam (från 1000-talet). Riket tjänade på monopol på guldet som gick norrut och saltet som gick söderut. Enligt Wikipedia styrde riket inte själva guldfälten, medan WHE nämner guld från fälten i Bambuk bland rikets egna tillgångar.",
-       "en": "Languages: Soninke, Malinke and other Mande languages. Religion: traditional African religion, later Islam (from the 11th century). The empire profited from a monopoly on the gold that went north and the salt that went south. According to Wikipedia, the empire did not itself rule the goldfields, while WHE mentions gold from the Bambuk fields among the empire’s own assets."
+       "en": "Languages: Soninke, Malinke and other Mande languages. Religion: traditional African religion, later Islam (from the 11th century). The empire profited from a monopoly on the gold that went north and the salt that went south. According to Wikipedia, the empire did not itself rule the goldfields, while WHE mentions gold from the Bambuk fields among the empire’s own assets.",
+       "de": "Sprachen: Soninke, Malinke und weitere Mande-Sprachen. Religion: traditionelle afrikanische Religion, später Islam (ab dem 11. Jahrhundert). Das Reich profitierte vom Monopol auf das Gold, das nach Norden ging, und das Salz, das nach Süden ging. Laut Wikipedia beherrschte das Reich die Goldfelder selbst nicht. WHE zählt hingegen Gold aus den Feldern von Bambuk zu den eigenen Reichtümern des Reiches."
       }
      }
     ],
@@ -8486,37 +8583,44 @@
       "year": 830,
       "label": {
        "sv": "830",
-       "en": "830"
+       "en": "830",
+       "de": "830"
       },
       "title": {
        "sv": "Första skriftliga uppgiften",
-       "en": "First written record"
+       "en": "First written record",
+       "de": "Die erste schriftliche Erwähnung"
       },
       "text": {
        "sv": "Al-Khwarizmi nämner Ghanas kungadynasti. Det är den första kända skriftliga uppgiften om den.",
-       "en": "Al-Khwarizmi mentions Ghana’s royal dynasty. It is the first known written record of it."
+       "en": "Al-Khwarizmi mentions Ghana’s royal dynasty. It is the first known written record of it.",
+       "de": "Al-Chwarizmi erwähnt die Königsdynastie von Ghana. Es ist ihre erste bekannte schriftliche Erwähnung."
       },
       "sources": [
        "wp-ghana-empire"
       ],
       "mapNote": {
        "sv": "Kartdatan börjar 793.",
-       "en": "The map data begins in 793."
+       "en": "The map data begins in 793.",
+       "de": "Die Kartendaten beginnen 793."
       }
      },
      {
       "year": 1054,
       "label": {
        "sv": "1054",
-       "en": "1054"
+       "en": "1054",
+       "de": "1054"
       },
       "title": {
        "sv": "Awdaghost faller",
-       "en": "Awdaghost falls"
+       "en": "Awdaghost falls",
+       "de": "Awdaghost fällt"
       },
       "text": {
        "sv": "Almoraviderna tar Awdaghost, som då var ett av kungens säten.",
-       "en": "The Almoravids take Awdaghost, which was then one of the king’s seats."
+       "en": "The Almoravids take Awdaghost, which was then one of the king’s seats.",
+       "de": "Die Almoraviden nehmen Awdaghost ein, damals einer der Sitze des Königs."
       },
       "sources": [
        "wp-ghana-empire"
@@ -8526,15 +8630,18 @@
       "year": 1076,
       "label": {
        "sv": "cirka 1076",
-       "en": "about 1076"
+       "en": "about 1076",
+       "de": "um 1076"
       },
       "title": {
        "sv": "Almoraviderna",
-       "en": "The Almoravids"
+       "en": "The Almoravids",
+       "de": "Die Almoraviden"
       },
       "text": {
        "sv": "Enligt WHE plundrar almoraviderna huvudstaden Koumbi Saleh omkring 1076. Wikipedia skriver att berättelsen om en almoravidisk erövring 1076–1077 starkt ifrågasätts av moderna forskare.",
-       "en": "According to WHE the Almoravids sack the capital Koumbi Saleh around 1076. Wikipedia writes that the story of an Almoravid conquest in 1076–1077 is strongly questioned by modern scholars."
+       "en": "According to WHE the Almoravids sack the capital Koumbi Saleh around 1076. Wikipedia writes that the story of an Almoravid conquest in 1076–1077 is strongly questioned by modern scholars.",
+       "de": "Laut WHE plündern die Almoraviden um 1076 die Hauptstadt Koumbi Saleh. Wikipedia zufolge bezweifelt die heutige Forschung stark, dass die Almoraviden das Reich 1076–1077 eroberten."
       },
       "sources": [
        "wp-ghana-empire",
@@ -8545,15 +8652,18 @@
       "year": 1240,
       "label": {
        "sv": "1240",
-       "en": "1240"
+       "en": "1240",
+       "de": "1240"
       },
       "title": {
        "sv": "Mali tar över",
-       "en": "Mali takes over"
+       "en": "Mali takes over",
+       "de": "Mali übernimmt die Herrschaft"
       },
       "text": {
        "sv": "Sundiata Keita, Malirikets grundare, tar den gamla huvudstaden. Ghana blir en del av Malis maktområde.",
-       "en": "Sundiata Keita, the founder of the Mali Empire, takes the old capital. Ghana becomes part of Mali’s sphere of power."
+       "en": "Sundiata Keita, the founder of the Mali Empire, takes the old capital. Ghana becomes part of Mali’s sphere of power.",
+       "de": "Sundiata Keita, der Gründer des Mali-Reiches, nimmt die alte Hauptstadt ein. Ghana wird Teil des Machtbereichs von Mali."
       },
       "sources": [
        "whe-ghana-empire",
@@ -8562,13 +8672,15 @@
       ],
       "mapNote": {
        "sv": "Kartdatan slutar 1201.",
-       "en": "The map data ends in 1201."
+       "en": "The map data ends in 1201.",
+       "de": "Die Kartendaten enden 1201."
       }
      }
     ],
     "mapNote": {
      "sv": "Wikipedia anger cirka år 300 till mitten av 1200-talet, WHE åtminstone 500-talet till 1200-talet. Kartdatan (Cliopatria) går 793–1201 med samma gräns hela tiden.",
-     "en": "Wikipedia gives about the year 300 to the middle of the 13th century, WHE at least the 6th century to the 13th century. The map data (Cliopatria) runs 793–1201 with the same border throughout."
+     "en": "Wikipedia gives about the year 300 to the middle of the 13th century, WHE at least the 6th century to the 13th century. The map data (Cliopatria) runs 793–1201 with the same border throughout.",
+     "de": "Wikipedia nennt die Zeit von etwa 300 bis zur Mitte des 13. Jahrhunderts. Laut WHE bestand das Reich mindestens vom 6. bis zum 13. Jahrhundert. Die Kartendaten (Cliopatria) umfassen 793–1201 und zeigen durchgehend dieselbe Grenze."
     },
     "sources": [
      "wp-ghana-empire",
