@@ -1549,6 +1549,11 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .theme-pick:hover { background: color-mix(in srgb, var(--brass) 14%, transparent); border-color: var(--brass-deep); }
 .theme-pick:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .theme-pick-name { font: 400 17px/1.2 var(--f-display); }
+/* Ikon per tema (#3653): dekorativ, alltid med namnet bredvid; ikonen står till vänster över båda raderna */
+.theme-pick.has-icon { display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; row-gap: 2px; align-items: center; }
+.theme-pick-icon { grid-row: 1 / span 2; width: 28px; height: 28px; }
+.theme-pick.has-icon > .theme-pick-name, .theme-pick.has-icon > .theme-pick-sub { grid-column: 2; }
+.theme-pick:not(.has-icon) { padding-left: 48px; } /* namnen står i samma kolumn även för teman utan ikon */
 .theme-pick.is-current { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 12%, transparent); }
 .theme-pick-now { margin-left: 6px; font: 600 11px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--brass-light); }
 .theme-pick-sub { font: 500 12px/1.3 var(--f-mono); color: var(--brass); }

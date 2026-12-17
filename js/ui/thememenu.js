@@ -51,7 +51,7 @@ export class ThemeMenu {
     this.list.innerHTML = this.loading ? `<li class="theme-menu-status">${esc(ui('focus.loading'))}</li>`
       : this.items.map(it => {
         const now = it.key === this.current;
-        return `<li><button type="button" class="theme-pick${now ? ' is-current' : ''}" data-key="${esc(it.key)}"${now ? ' aria-current="true"' : ''}><span class="theme-pick-name">${esc(it.label)}${now ? ` <span class="theme-pick-now">${esc(ui('theme.current'))}</span>` : ''}</span><span class="theme-pick-sub">${esc(it.sub)}</span></button></li>`;
+        return `<li><button type="button" class="theme-pick${now ? ' is-current' : ''}${it.icon ? ' has-icon' : ''}" data-key="${esc(it.key)}"${now ? ' aria-current="true"' : ''}>${it.icon ? `<img class="theme-pick-icon" src="img/icons/${esc(it.icon)}.svg" alt="" width="28" height="28">` : ''}<span class="theme-pick-name">${esc(it.label)}${now ? ` <span class="theme-pick-now">${esc(ui('theme.current'))}</span>` : ''}</span><span class="theme-pick-sub">${esc(it.sub)}</span></button></li>`;
       }).join('');
   }
 

@@ -1212,6 +1212,9 @@ if themes_doc is not None:
     view_by_id = {v.get('id'): v for v in (views_doc or {}).get('views', [])}
     ev_by_id = {e['id']: e for e in events['events']}
     seen_themes = set()
+    for _th in themes_doc.get('themes', []):
+        if _th.get('icon'):  # ikonen per tema (#3653) ska finnas som egen fil
+            exists(f'img/icons/{_th["icon"]}.svg', f'data/teman.json ({_th.get("id")}): icon')
     for th in themes_doc.get('themes', []):
         tid = th.get('id', '?')
         where = f'data/teman.json ({tid})'

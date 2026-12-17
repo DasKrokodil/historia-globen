@@ -139,7 +139,7 @@ export function entry(app) {
       const evs = visible(th);
       if (!evs.length) return null;
       const to = Math.max(...evs.map(e => e.end));
-      return { key: `theme:${th.id}`, label: t(th.name), terms: langs(th.name), keywords: keywords.get(th.id), sub: `${ui('focus.themeCount', { count: evs.length })} · ${formatYearSpan(evs[0].start, to)}`, from: evs[0].start, to };
+      return { key: `theme:${th.id}`, icon: th.icon ?? null, label: t(th.name), terms: langs(th.name), keywords: keywords.get(th.id), sub: `${ui('focus.themeCount', { count: evs.length })} · ${formatYearSpan(evs[0].start, to)}`, from: evs[0].start, to };
     }).filter(Boolean) }],
   };
 }
