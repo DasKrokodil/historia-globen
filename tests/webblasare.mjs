@@ -21680,6 +21680,11 @@ async function run(browser, vp) {
           };
         });
         const tryck = async (x, y) => { if (mobil) await tp.touchscreen.tap(x, y); else await tp.mouse.click(x, y); };
+        // #3857: knappen kan flyttas/ritas om efter zoom och omstart. Lös upp den vid varje riktigt pektryck.
+        const tryckKlunga = async () => {
+          const knapp = tp.locator(`${karta === 'globen' ? '#labels' : '#flat-labels'} .gcluster[data-events~="${mal[1].id}"]:visible`);
+          if (mobil) await knapp.tap(); else await knapp.click();
+        };
         const klungFokus = () => tp.evaluate(() => { const a = document.activeElement; return !!a && a.classList.contains('gcluster') && a.classList.contains('gcluster-list'); });
         // Öppnar sidan (nr gör adressen ny vid omstart) och går till rätt karta
         const starta = async nr => {
@@ -21702,7 +21707,7 @@ async function run(browser, vp) {
             if (!c.overst || !c.inne) throw new Error(`${label}: klungan med FN-händelserna ligger inte fri på skärmen (${JSON.stringify(c)})`);
             if (!/Zooma in/.test(c.etikett) || c.popup) throw new Error(`${label}: en klunga som går att dela ska säga "Zooma in" och inte öppna en ruta: ${c.etikett} / ${c.popup}`);
             const z0 = await zoomOf();
-            await tryck(c.x, c.y);
+            await tryckKlunga();
             await tp.waitForFunction(([z, g]) => {
               const v = g ? Number(new URLSearchParams(location.hash.slice(1)).get('c')?.split(',')[2]) : Number(document.getElementById('flat-view').dataset.view.split(',')[2]);
               return v > z + 0.05;
@@ -21725,7 +21730,7 @@ async function run(browser, vp) {
 
         // 2. Ett tryck öppnar listan med klungans alla händelser
         const z1 = await zoomOf();
-        await tryck(c.x, c.y);
+        await tryckKlunga();
         await tp.waitForFunction(() => { const l = document.getElementById('cluster-list'); return l && !l.hidden && l.querySelector('.cluster-list-row'); }, null, { timeout: T.step });
         let l = await lista();
         if (await zoomOf() !== z1) throw new Error(`${label}: ett tryck på klungan som inte kan delas ändrade zoomen`);
@@ -21759,19 +21764,19 @@ async function run(browser, vp) {
           if (!(await klungFokus())) throw new Error(`${label}: fokus gick inte tillbaka till klungknappen efter ${tangent} och Escape`);
         }
         // 5. Krysset stänger och lägger fokus på klungan; ett tryck på klungan igen stänger också
-        await tryck(c.x, c.y);
+        await tryckKlunga();
         await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
         const kryss = await tp.evaluate(() => { const r = document.querySelector('#cluster-list [data-close]').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; });
         if (mobil && (kryss.w < 43.5 || kryss.h < 43.5)) throw new Error(`${label}: krysset är mindre än 44 px: ${kryss.w} × ${kryss.h}`);
         await tryck(kryss.x, kryss.y);
         await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step });
         if (!(await klungFokus())) throw new Error(`${label}: fokus gick inte tillbaka till klungknappen efter krysset`);
-        await tryck(c.x, c.y);
+        await tryckKlunga();
         await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
-        await tryck(c.x, c.y); // samma klunga igen: stänger
+        await tryckKlunga(); // samma klunga igen: stänger
         await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step }).catch(() => { throw new Error(`${label}: ett andra tryck på klungan stängde inte listan`); });
         // 6. Ett tryck utanför stänger: en tom punkt på kartan långt från klungorna och listan
-        await tryck(c.x, c.y);
+        await tryckKlunga();
         await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
         const tom = await tp.evaluate(() => {
           const duk = document.getElementById('flat-view').hidden ? document.getElementById('globe-canvas') : document.getElementById('flat-canvas');
@@ -21793,7 +21798,7 @@ async function run(browser, vp) {
         if (!c.lista || !c.overst) throw new Error(`${label}: klungan är inte kvar att trycka på efter omstarten (${JSON.stringify(c)})`);
 
         // 7. Ett tryck på en rad öppnar händelsen som ett tryck på en enskild händelse, och listan stängs
-        await tryck(c.x, c.y);
+        await tryckKlunga();
         await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
         const rad = tp.locator('#cluster-list .cluster-list-row', { hasText: titlar[1] });
         const rb = await rad.boundingBox();
