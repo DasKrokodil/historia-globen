@@ -16071,7 +16071,8 @@
    "id": "nederlandska-kolonialvaldet",
    "name": {
     "sv": "Nederländska kolonialväldet",
-    "en": "Dutch colonial empire"
+    "en": "Dutch colonial empire",
+    "de": "Niederländisches Kolonialreich"
    },
    "color": "#e0912c",
    "from": 1582,
@@ -16082,7 +16083,8 @@
      "id": "nederlandska-republiken",
      "name": {
       "sv": "Nederländska republiken",
-      "en": "Dutch Republic"
+      "en": "Dutch Republic",
+      "de": "Republik der Vereinigten Niederlande"
      },
      "sources": [
       "cliopatria"
@@ -16093,7 +16095,8 @@
      "id": "bataviska-republiken",
      "name": {
       "sv": "Bataviska republiken",
-      "en": "Batavian Republic"
+      "en": "Batavian Republic",
+      "de": "Batavische Republik"
      },
      "sources": [
       "cliopatria"
@@ -16104,7 +16107,8 @@
      "id": "nederlanderna",
      "name": {
       "sv": "Nederländerna",
-      "en": "Netherlands"
+      "en": "Netherlands",
+      "de": "Niederlande"
      },
      "sources": [
       "cliopatria"
@@ -16115,83 +16119,99 @@
    "homeland": {
     "name": {
      "sv": "Nederländerna",
-     "en": "Netherlands"
+     "en": "Netherlands",
+     "de": "Niederlande"
     }
    },
    "facts": {
     "summary": {
      "sv": "Nederländska kolonialväldet bestod av handelsstationer och kolonier som först styrdes av handelskompanier, Ostindiska kompaniet (VOC, 1602–1799) och Västindiska kompaniet, och sedan av staten. Det viktigaste området var Nederländska Ostindien, dagens Indonesien.",
-     "en": "The Dutch colonial empire consisted of trading posts and colonies that were first ruled by trading companies, the East India Company (VOC, 1602–1799) and the West India Company, and then by the state. The most important area was the Dutch East Indies, present-day Indonesia."
+     "en": "The Dutch colonial empire consisted of trading posts and colonies that were first ruled by trading companies, the East India Company (VOC, 1602–1799) and the West India Company, and then by the state. The most important area was the Dutch East Indies, present-day Indonesia.",
+     "de": "Das niederländische Kolonialreich bestand aus Handelsstationen und Kolonien. Zunächst verwalteten sie zwei Handelsgesellschaften, die Ostindische Kompanie (VOC, 1602–1799) und die Westindische Kompanie. Später übernahm der Staat die Verwaltung. Das wichtigste Gebiet war Niederländisch-Indien, das heutige Indonesien."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "I slutet av 1500-talet seglade nederländska handelsexpeditioner till Asien för att köpa kryddor. År 1602 slog generalstaterna ihop handelsbolagen till Ostindiska kompaniet, som fick monopol på handeln med Asien och rätt att bygga fästen, sluta fördrag och föra krig. Västindiska kompaniet grundades 1621 för Amerika och Västafrika.",
-       "en": "In the late 16th century Dutch trading expeditions sailed to Asia to buy spices. In 1602 the States General merged the trading companies into the East India Company, which received a monopoly on trade with Asia and the right to build forts, conclude treaties and wage war. The West India Company was founded in 1621 for the Americas and West Africa."
+       "en": "In the late 16th century Dutch trading expeditions sailed to Asia to buy spices. In 1602 the States General merged the trading companies into the East India Company, which received a monopoly on trade with Asia and the right to build forts, conclude treaties and wage war. The West India Company was founded in 1621 for the Americas and West Africa.",
+       "de": "Ende des 16. Jahrhunderts segelten niederländische Handelsexpeditionen nach Asien, um Gewürze zu kaufen. 1602 vereinigten die Generalstaaten die Handelsgesellschaften zur Ostindischen Kompanie. Sie erhielt das Monopol auf den Handel mit Asien und das Recht, Festungen zu bauen, Verträge zu schließen und Krieg zu führen. Für Amerika und Westafrika wurde 1621 die Westindische Kompanie gegründet."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Japan ockuperade Nederländska Ostindien 1942. Efter Japans kapitulation 1945 utropade Sukarno och Hatta Indonesiens självständighet, och efter fyra och ett halvt års krig erkände Nederländerna Indonesien i december 1949. Västra Nya Guinea lämnades över 1962 eller 1963 (källorna anger olika år), och Surinam blev självständigt 1975. Aruba, Curaçao och Sint Maarten är i dag självstyrande länder inom kungariket.",
-       "en": "Japan occupied the Dutch East Indies in 1942. After Japan’s surrender in 1945 Sukarno and Hatta proclaimed Indonesia’s independence, and after four and a half years of war the Netherlands recognised Indonesia in December 1949. Western New Guinea was handed over in 1962 or 1963 (the sources give different years), and Suriname became independent in 1975. Aruba, Curaçao and Sint Maarten are today self-governing countries within the Kingdom."
+       "en": "Japan occupied the Dutch East Indies in 1942. After Japan’s surrender in 1945 Sukarno and Hatta proclaimed Indonesia’s independence, and after four and a half years of war the Netherlands recognised Indonesia in December 1949. Western New Guinea was handed over in 1962 or 1963 (the sources give different years), and Suriname became independent in 1975. Aruba, Curaçao and Sint Maarten are today self-governing countries within the Kingdom.",
+       "de": "Japan besetzte 1942 Niederländisch-Indien. Nach der Kapitulation Japans 1945 riefen Sukarno und Hatta die Unabhängigkeit Indonesiens aus. Nach viereinhalb Jahren Krieg erkannten die Niederlande Indonesien im Dezember 1949 an. Westneuguinea wurde 1962 oder 1963 übergeben (die Quellen nennen unterschiedliche Jahre). Suriname wurde 1975 unabhängig. Aruba, Curaçao und Sint Maarten sind heute autonome Länder innerhalb des Königreichs."
       }
      },
      {
       "label": {
        "sv": "Centrum i Asien",
-       "en": "Centre in Asia"
+       "en": "Centre in Asia",
+       "de": "Zentrum in Asien"
       },
       "text": {
        "sv": "Batavia (Jakarta), som Ostindiska kompaniet byggde 1619.",
-       "en": "Batavia (Jakarta), which the East India Company built in 1619."
+       "en": "Batavia (Jakarta), which the East India Company built in 1619.",
+       "de": "Batavia (Jakarta), 1619 von der Ostindischen Kompanie erbaut."
       }
      },
      {
       "label": {
        "sv": "Kolonialt styre",
-       "en": "Colonial rule"
+       "en": "Colonial rule",
+       "de": "Kolonialherrschaft"
       },
       "text": {
        "sv": "Kompaniet tog makten med våld: på Bandaöarna dödades 44 lokala ledare 1621, och tillfångatagna bandaneser såldes som slavar. Kultursystemet från 1830 tvingade bönderna på Java att odla exportgrödor på en femtedel av sin jord. Det gav stora vinster men ledde till svält och sjukdom på 1840-talet. Slaveriet i de karibiska kolonierna avskaffades först 1863.",
-       "en": "The Company took power by force: on the Banda Islands 44 local leaders were killed in 1621, and captured Bandanese were sold as slaves. The Cultivation System from 1830 forced the peasants of Java to grow export crops on a fifth of their land. It gave large profits but led to famine and disease in the 1840s. Slavery in the Caribbean colonies was abolished only in 1863."
+       "en": "The Company took power by force: on the Banda Islands 44 local leaders were killed in 1621, and captured Bandanese were sold as slaves. The Cultivation System from 1830 forced the peasants of Java to grow export crops on a fifth of their land. It gave large profits but led to famine and disease in the 1840s. Slavery in the Caribbean colonies was abolished only in 1863.",
+       "de": "Die Kompanie übernahm die Macht mit Gewalt. Auf den Banda-Inseln wurden 1621 insgesamt 44 einheimische Anführer getötet und gefangene Bandanesen als Sklaven verkauft. Das 1830 eingeführte Kultursystem zwang die Bauern auf Java, auf einem Fünftel ihres Landes Pflanzen für den Export anzubauen. Das brachte hohe Gewinne, führte aber in den 1840er Jahren zu Hunger und Krankheiten. In den karibischen Kolonien wurde die Sklaverei erst 1863 abgeschafft."
       }
      },
      {
       "label": {
        "sv": "Motstånd",
-       "en": "Resistance"
+       "en": "Resistance",
+       "de": "Widerstand"
       },
       "text": {
        "sv": "Länge var många områden självständiga, bland dem Aceh, Bali, Lombok och Borneo. Nederländerna förde krig mot de inhemska staterna: Padrikriget (1821–1838), Javakriget (1825–1830) och Acehkriget, som började 1873 och slutade med acehnesernas kapitulation 1912. Hela övärlden kom under direkt kolonialt styre först 1901–1910.",
-       "en": "For a long time many areas were independent, among them Aceh, Bali, Lombok and Borneo. The Netherlands waged war against the indigenous states: the Padri War (1821–1838), the Java War (1825–1830) and the Aceh War, which began in 1873 and ended with the Acehnese surrender in 1912. The whole archipelago came under direct colonial rule only in 1901–1910."
+       "en": "For a long time many areas were independent, among them Aceh, Bali, Lombok and Borneo. The Netherlands waged war against the indigenous states: the Padri War (1821–1838), the Java War (1825–1830) and the Aceh War, which began in 1873 and ended with the Acehnese surrender in 1912. The whole archipelago came under direct colonial rule only in 1901–1910.",
+       "de": "Viele Gebiete blieben lange unabhängig, darunter Aceh, Bali, Lombok und Borneo. Die Niederlande führten mehrere Kriege gegen die einheimischen Staaten. Dazu gehörten der Padri-Krieg (1821–1838), der Javakrieg (1825–1830) und der Aceh-Krieg, der 1873 begann und 1912 mit der Kapitulation der Acehnesen endete. Erst zwischen 1901 und 1910 geriet die gesamte Inselwelt unter direkte Kolonialherrschaft."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Kring 1652 hade väldet kolonier eller handelsstationer i Nordamerika, Karibien, Sydamerika, Väst- och Sydafrika, Indien, Sri Lanka, Indonesien, Japan och Taiwan. Nederländska Ostindien var störst i början av 1900-talet, när västra Nya Guinea ockuperades.",
-       "en": "Around 1652 the empire had colonies or trading posts in North America, the Caribbean, South America, West and South Africa, India, Sri Lanka, Indonesia, Japan and Taiwan. The Dutch East Indies were largest in the early 20th century, when western New Guinea was occupied."
+       "en": "Around 1652 the empire had colonies or trading posts in North America, the Caribbean, South America, West and South Africa, India, Sri Lanka, Indonesia, Japan and Taiwan. The Dutch East Indies were largest in the early 20th century, when western New Guinea was occupied.",
+       "de": "Um 1652 besaß das Reich Kolonien oder Handelsstationen in Nordamerika, der Karibik, Südamerika, West- und Südafrika, Indien, Sri Lanka, Indonesien, Japan und Taiwan. Niederländisch-Indien erreichte Anfang des 20. Jahrhunderts mit der Besetzung Westneuguineas seine größte Ausdehnung."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Pilknippet med sju pilar ur Nederländernas vapen. Generalstaterna i Förenade Nederländerna (1581–1795) hade ett lejon med krona, svärd och pilknippe; pilarna står för de sju provinserna i Utrechtunionen. Kungariket tog lejonet med pilarna i sitt vapen 1815. Kartan visar bara pilknippet. För åren 1795–1815 (Bataviska republiken) är emblemet inte belagt i källan.",
-       "en": "The bundle of seven arrows from the Netherlands’ coat of arms. The States General of the United Netherlands (1581–1795) had a lion with a crown, sword and bundle of arrows; the arrows stand for the seven provinces of the Union of Utrecht. The Kingdom took the lion with the arrows into its coat of arms in 1815. The map shows only the bundle of arrows. For the years 1795–1815 (the Batavian Republic) the emblem is not attested in the source."
+       "en": "The bundle of seven arrows from the Netherlands’ coat of arms. The States General of the United Netherlands (1581–1795) had a lion with a crown, sword and bundle of arrows; the arrows stand for the seven provinces of the Union of Utrecht. The Kingdom took the lion with the arrows into its coat of arms in 1815. The map shows only the bundle of arrows. For the years 1795–1815 (the Batavian Republic) the emblem is not attested in the source.",
+       "de": "Das Bündel aus sieben Pfeilen stammt aus dem Wappen der Niederlande. Die Generalstaaten der Vereinigten Niederlande (1581–1795) führten einen Löwen mit Krone, Schwert und Pfeilbündel. Die Pfeile stehen für die sieben Provinzen der Utrechter Union. Das Königreich nahm den Löwen mit den Pfeilen 1815 in sein Wappen auf. Die Karte zeigt nur das Pfeilbündel. Für die Jahre 1795–1815 (Batavische Republik) ist das Emblem in der Quelle nicht belegt."
       }
      }
     ],
@@ -16200,15 +16220,18 @@
       "year": 1602,
       "label": {
        "sv": "1602",
-       "en": "1602"
+       "en": "1602",
+       "de": "1602"
       },
       "title": {
        "sv": "Ostindiska kompaniet grundas",
-       "en": "The East India Company is founded"
+       "en": "The East India Company is founded",
+       "de": "Gründung der Ostindischen Kompanie"
       },
       "text": {
        "sv": "Generalstaterna slår ihop handelsbolagen till Ostindiska kompaniet (VOC), med monopol på handeln med Asien. Kompaniet får bygga fästen, sluta fördrag och föra krig, och angriper Portugals handelsstationer.",
-       "en": "The States General merge the trading companies into the East India Company (VOC), with a monopoly on trade with Asia. The Company may build forts, conclude treaties and wage war, and attacks Portugal’s trading posts."
+       "en": "The States General merge the trading companies into the East India Company (VOC), with a monopoly on trade with Asia. The Company may build forts, conclude treaties and wage war, and attacks Portugal’s trading posts.",
+       "de": "Die Generalstaaten vereinigen die Handelsgesellschaften zur Ostindischen Kompanie (VOC), die das Monopol auf den Handel mit Asien erhält. Die Kompanie darf Festungen bauen, Verträge schließen und Krieg führen. Sie greift portugiesische Handelsstationen an."
       },
       "sources": [
        "wp-dutch-colonial-empire",
@@ -16216,22 +16239,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar de första stationerna i Asien från 1600.",
-       "en": "The map shows the first stations in Asia from 1600."
+       "en": "The map shows the first stations in Asia from 1600.",
+       "de": "Die Karte zeigt die ersten Handelsstationen in Asien ab 1600."
       }
      },
      {
       "year": 1619,
       "label": {
        "sv": "1619",
-       "en": "1619"
+       "en": "1619",
+       "de": "1619"
       },
       "title": {
        "sv": "Batavia grundas",
-       "en": "Batavia is founded"
+       "en": "Batavia is founded",
+       "de": "Gründung von Batavia"
       },
       "text": {
        "sv": "Jan Pieterszoon Coen anfaller Banten och Jayakarta, bränner Jayakarta och bygger Batavia på ruinerna. Batavia blir kompaniets centrum i Asien.",
-       "en": "Jan Pieterszoon Coen attacks Banten and Jayakarta, burns Jayakarta and builds Batavia on the ruins. Batavia becomes the Company’s centre in Asia."
+       "en": "Jan Pieterszoon Coen attacks Banten and Jayakarta, burns Jayakarta and builds Batavia on the ruins. Batavia becomes the Company’s centre in Asia.",
+       "de": "Jan Pieterszoon Coen greift Banten und Jayakarta an, brennt Jayakarta nieder und erbaut auf den Ruinen Batavia. Die Stadt wird zum Zentrum der Kompanie in Asien."
       },
       "sources": [
        "wp-dutch-colonial-empire",
@@ -16242,37 +16269,44 @@
       "year": 1652,
       "label": {
        "sv": "1652",
-       "en": "1652"
+       "en": "1652",
+       "de": "1652"
       },
       "title": {
        "sv": "Kapkolonin",
-       "en": "The Cape Colony"
+       "en": "The Cape Colony",
+       "de": "Die Kapkolonie"
       },
       "text": {
        "sv": "Kompaniet grundar en proviantstation för skeppen vid Godahoppsudden. Kolonin växer, och khoikhoi- och sanfolken förlorar sina marker.",
-       "en": "The Company founds a provisioning station for ships at the Cape of Good Hope. The colony grows, and the Khoikhoi and San peoples lose their lands."
+       "en": "The Company founds a provisioning station for ships at the Cape of Good Hope. The colony grows, and the Khoikhoi and San peoples lose their lands.",
+       "de": "Am Kap der Guten Hoffnung gründet die Kompanie eine Versorgungsstation für Schiffe. Die Kolonie wächst und die Khoikhoi und San verlieren ihr Land."
       },
       "sources": [
        "wp-dutch-colonial-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar Kapkolonin från 1653.",
-       "en": "The map shows the Cape Colony from 1653."
+       "en": "The map shows the Cape Colony from 1653.",
+       "de": "Die Karte zeigt die Kapkolonie ab 1653."
       }
      },
      {
       "year": 1795,
       "label": {
        "sv": "1795",
-       "en": "1795"
+       "en": "1795",
+       "de": "1795"
       },
       "title": {
        "sv": "Bataviska republiken",
-       "en": "The Batavian Republic"
+       "en": "The Batavian Republic",
+       "de": "Batavische Republik"
       },
       "text": {
        "sv": "Franska revolutionsarmén invaderar och gör landet till Bataviska republiken. Storbritannien tar nederländska kolonier i Asien, Sydafrika och Karibien. Kompaniet läggs ned, och dess områden blir Nederländska Ostindien 1800. Efter 1814 får Nederländerna tillbaka det mesta, men inte Kapkolonin och Ceylon.",
-       "en": "The French revolutionary army invades and makes the country the Batavian Republic. Britain takes Dutch colonies in Asia, South Africa and the Caribbean. The Company is dissolved, and its territories become the Dutch East Indies in 1800. After 1814 the Netherlands gets back most of it, but not the Cape Colony and Ceylon."
+       "en": "The French revolutionary army invades and makes the country the Batavian Republic. Britain takes Dutch colonies in Asia, South Africa and the Caribbean. The Company is dissolved, and its territories become the Dutch East Indies in 1800. After 1814 the Netherlands gets back most of it, but not the Cape Colony and Ceylon.",
+       "de": "Die französische Revolutionsarmee marschiert ein und macht das Land zur Batavischen Republik. Großbritannien erobert niederländische Kolonien in Asien, Südafrika und der Karibik. Die Kompanie wird aufgelöst. Aus ihren Gebieten entsteht 1800 Niederländisch-Indien. Nach 1814 erhalten die Niederlande die meisten Gebiete zurück, die Kapkolonie und Ceylon bleiben jedoch ausgenommen."
       },
       "sources": [
        "wp-dutch-colonial-empire",
@@ -16280,22 +16314,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar 1811–1814 bara kolonierna, utan Nederländerna, som då styrdes direkt från Frankrike. Britterna erövrade Java 1811, men kartan visar ön som nederländsk.",
-       "en": "In 1811–1814 the map shows only the colonies, without the Netherlands, which was then ruled directly from France. The British conquered Java in 1811, but the map shows the island as Dutch."
+       "en": "In 1811–1814 the map shows only the colonies, without the Netherlands, which was then ruled directly from France. The British conquered Java in 1811, but the map shows the island as Dutch.",
+       "de": "Für 1811–1814 zeigt die Karte nur die Kolonien. Die Niederlande fehlen, da sie damals direkt von Frankreich aus regiert wurden. Die Briten eroberten Java 1811, doch die Karte zeigt die Insel als niederländisch."
       }
      },
      {
       "year": 1830,
       "label": {
        "sv": "1830",
-       "en": "1830"
+       "en": "1830",
+       "de": "1830"
       },
       "title": {
        "sv": "Kultursystemet",
-       "en": "The Cultivation System"
+       "en": "The Cultivation System",
+       "de": "Das Kultursystem"
       },
       "text": {
        "sv": "Bönderna på Java måste odla exportgrödor som indigo, kaffe och socker på en femtedel av sin jord. Vinsten motsvarar ungefär hälften av den nederländska statens inkomster, men systemet leder till svält och sjukdom. Det avskaffas 1870.",
-       "en": "The peasants of Java must grow export crops such as indigo, coffee and sugar on a fifth of their land. The profit corresponds to roughly half of the Dutch state’s revenue, but the system leads to famine and disease. It is abolished in 1870."
+       "en": "The peasants of Java must grow export crops such as indigo, coffee and sugar on a fifth of their land. The profit corresponds to roughly half of the Dutch state’s revenue, but the system leads to famine and disease. It is abolished in 1870.",
+       "de": "Die Bauern auf Java müssen auf einem Fünftel ihres Landes Exportpflanzen wie Indigo, Kaffee und Zuckerrohr anbauen. Die Gewinne entsprechen etwa der Hälfte der niederländischen Staatseinnahmen, doch das System führt zu Hunger und Krankheiten. Es wird 1870 abgeschafft."
       },
       "sources": [
        "wp-dutch-east-indies"
@@ -16305,37 +16343,44 @@
       "year": 1873,
       "label": {
        "sv": "1873",
-       "en": "1873"
+       "en": "1873",
+       "de": "1873"
       },
       "title": {
        "sv": "Acehkriget",
-       "en": "The Aceh War"
+       "en": "The Aceh War",
+       "de": "Der Aceh-Krieg"
       },
       "text": {
        "sv": "Nederländerna invaderar Aceh på norra Sumatra och möter gerillamotstånd fram till 1912. Från 1901 till 1910 läggs resten av övärlden under direkt kolonialt styre.",
-       "en": "The Netherlands invades Aceh in northern Sumatra and meets guerrilla resistance until 1912. From 1901 to 1910 the rest of the archipelago is placed under direct colonial rule."
+       "en": "The Netherlands invades Aceh in northern Sumatra and meets guerrilla resistance until 1912. From 1901 to 1910 the rest of the archipelago is placed under direct colonial rule.",
+       "de": "Die Niederlande marschieren in Aceh im Norden Sumatras ein und stoßen bis 1912 auf den Widerstand von Guerillakämpfern. Von 1901 bis 1910 wird die übrige Inselwelt unter direkte Kolonialherrschaft gestellt."
       },
       "sources": [
        "wp-dutch-east-indies"
       ],
       "mapNote": {
        "sv": "Kartan visar en stor ökning 1873, från cirka 0,85 till 1,3 miljoner km².",
-       "en": "The map shows a large increase in 1873, from about 0.85 to 1.3 million km²."
+       "en": "The map shows a large increase in 1873, from about 0.85 to 1.3 million km².",
+       "de": "Die Karte zeigt 1873 eine starke Zunahme der Fläche von etwa 0,85 auf 1,3 Millionen km²."
       }
      },
      {
       "year": 1945,
       "label": {
        "sv": "1945–1949",
-       "en": "1945–1949"
+       "en": "1945–1949",
+       "de": "1945–1949"
       },
       "title": {
        "sv": "Indonesien blir självständigt",
-       "en": "Indonesia becomes independent"
+       "en": "Indonesia becomes independent",
+       "de": "Indonesien wird unabhängig"
       },
       "text": {
        "sv": "Japan ockuperar kolonin 1942. Två dagar efter Japans kapitulation 1945 utropar Sukarno och Hatta Indonesiens självständighet. Nederländerna skickar omkring 220 000 soldater men erkänner Indonesiens självständighet i december 1949.",
-       "en": "Japan occupies the colony in 1942. Two days after Japan’s surrender in 1945 Sukarno and Hatta proclaim Indonesia’s independence. The Netherlands sends about 220,000 soldiers but recognises Indonesia’s independence in December 1949."
+       "en": "Japan occupies the colony in 1942. Two days after Japan’s surrender in 1945 Sukarno and Hatta proclaim Indonesia’s independence. The Netherlands sends about 220,000 soldiers but recognises Indonesia’s independence in December 1949.",
+       "de": "Japan besetzt die Kolonie 1942. Zwei Tage nach der Kapitulation Japans 1945 rufen Sukarno und Hatta die Unabhängigkeit Indonesiens aus. Die Niederlande entsenden rund 220.000 Soldaten, erkennen aber im Dezember 1949 die Unabhängigkeit Indonesiens an."
       },
       "sources": [
        "wp-dutch-colonial-empire",
@@ -16346,13 +16391,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar 1941–1942 bara kolonin och saknar åren 1943–1944. Kartdatan slutar 1949 och visar inte västra Nya Guinea, Surinam och de karibiska öarna.",
-       "en": "In 1941–1942 the map shows only the colony and lacks the years 1943–1944. The map data ends in 1949 and does not show western New Guinea, Suriname and the Caribbean islands."
+       "en": "In 1941–1942 the map shows only the colony and lacks the years 1943–1944. The map data ends in 1949 and does not show western New Guinea, Suriname and the Caribbean islands.",
+       "de": "Die Karte zeigt 1941–1942 nur die Kolonie. Die Jahre 1943–1944 fehlen. Die Kartendaten enden 1949 und zeigen Westneuguinea, Suriname und die karibischen Inseln nicht."
       }
      }
     ],
     "mapNote": {
      "sv": "Källan räknar väldet från början av 1600-talet till Surinams självständighet 1975. Kartan visar Nederländerna med kolonier 1582–1949; efter 1949 har Cliopatria bara Nederländerna. Kartan saknar åren 1943–1944 och visar kolonierna utan Nederländerna 1811–1814 och 1941–1942.",
-     "en": "The source counts the empire from the early 17th century to Suriname’s independence in 1975. The map shows the Netherlands with colonies 1582–1949; after 1949 Cliopatria has only the Netherlands. The map lacks the years 1943–1944 and shows the colonies without the Netherlands in 1811–1814 and 1941–1942."
+     "en": "The source counts the empire from the early 17th century to Suriname’s independence in 1975. The map shows the Netherlands with colonies 1582–1949; after 1949 Cliopatria has only the Netherlands. The map lacks the years 1943–1944 and shows the colonies without the Netherlands in 1811–1814 and 1941–1942.",
+     "de": "Laut der Quelle bestand das Kolonialreich vom Beginn des 17. Jahrhunderts bis zur Unabhängigkeit Surinames 1975. Die Karte zeigt die Niederlande mit ihren Kolonien von 1582 bis 1949. Nach 1949 verzeichnet Cliopatria nur die Niederlande. Die Jahre 1943–1944 fehlen auf der Karte. Für 1811–1814 und 1941–1942 zeigt sie die Kolonien ohne die Niederlande."
     },
     "sources": [
      "wp-dutch-colonial-empire",
@@ -16367,7 +16414,8 @@
     {
      "name": {
       "sv": "Haag",
-      "en": "The Hague"
+      "en": "The Hague",
+      "de": "Den Haag"
      },
      "wikidata": "Q36600",
      "at": [
@@ -16382,13 +16430,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Republiken hade ingen huvudstad enligt lag; Haag var huvudstad i praktiken.",
-      "en": "The Republic had no capital by law; The Hague was the capital in practice."
+      "en": "The Republic had no capital by law; The Hague was the capital in practice.",
+      "de": "Die Republik hatte keine gesetzlich festgelegte Hauptstadt. In der Praxis war Den Haag die Hauptstadt."
      }
     },
     {
      "name": {
       "sv": "Amsterdam",
-      "en": "Amsterdam"
+      "en": "Amsterdam",
+      "de": "Amsterdam"
      },
      "wikidata": "Q727",
      "at": [
@@ -16403,7 +16453,8 @@
      "review": "source-checked",
      "note": {
       "sv": "Amsterdam är huvudstad enligt grundlagen, medan regeringen och kungahuset sitter i Haag.",
-      "en": "Amsterdam is the capital according to the constitution, while the government and the royal house sit in The Hague."
+      "en": "Amsterdam is the capital according to the constitution, while the government and the royal house sit in The Hague.",
+      "de": "Laut Verfassung ist Amsterdam die Hauptstadt, während Regierung und Königshaus ihren Sitz in Den Haag haben."
      }
     }
    ]
@@ -16504,7 +16555,8 @@
    "id": "tyska-riket",
    "name": {
     "sv": "Tyska riket",
-    "en": "German Empire"
+    "en": "German Empire",
+    "de": "Deutsches Kaiserreich"
    },
    "color": "#7a5aa0",
    "from": 1871,
@@ -16515,7 +16567,8 @@
      "id": "tyska-riket",
      "name": {
       "sv": "Tyska riket",
-      "en": "German Empire"
+      "en": "German Empire",
+      "de": "Deutsches Kaiserreich"
      },
      "sources": [
       "cliopatria"
@@ -16526,83 +16579,99 @@
    "homeland": {
     "name": {
      "sv": "Tyskland",
-     "en": "Germany"
+     "en": "Germany",
+     "de": "Deutschland"
     }
    },
    "facts": {
     "summary": {
      "sv": "Tyska riket bildades 1871, när de sydtyska staterna gick samman med Nordtyska förbundet under Preussens ledning. Det blev kontinentala Europas största ekonomi och skaffade från 1884 kolonier i Afrika och Stilla havet, på ett år det tredje största kolonialväldet efter det brittiska och det franska.",
-     "en": "The German Empire was formed in 1871, when the southern German states joined the North German Confederation under Prussian leadership. It became continental Europe’s largest economy and from 1884 acquired colonies in Africa and the Pacific, in one year the third largest colonial empire after the British and the French."
+     "en": "The German Empire was formed in 1871, when the southern German states joined the North German Confederation under Prussian leadership. It became continental Europe’s largest economy and from 1884 acquired colonies in Africa and the Pacific, in one year the third largest colonial empire after the British and the French.",
+     "de": "Das Deutsche Kaiserreich entstand 1871, als sich die süddeutschen Staaten unter preußischer Führung mit dem Norddeutschen Bund zusammenschlossen. Es wurde zur größten Volkswirtschaft Kontinentaleuropas und erwarb ab 1884 Kolonien in Afrika und im Pazifik. Innerhalb eines Jahres entstand so nach dem britischen und dem französischen das drittgrößte Kolonialreich."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Riket grundades 18 januari 1871. Samma dag utropades Preussens kung Vilhelm I till tysk kejsare i Spegelsalen i Versailles, under belägringen av Paris i fransk-tyska kriget. Riket bestod av 25 delstater; Preussen var störst och hade tre femtedelar av befolkningen.",
-       "en": "The empire was founded on 18 January 1871. The same day Prussia’s King Wilhelm I was proclaimed German emperor in the Hall of Mirrors at Versailles, during the siege of Paris in the Franco-Prussian War. The empire consisted of 25 states; Prussia was the largest and had three fifths of the population."
+       "en": "The empire was founded on 18 January 1871. The same day Prussia’s King Wilhelm I was proclaimed German emperor in the Hall of Mirrors at Versailles, during the siege of Paris in the Franco-Prussian War. The empire consisted of 25 states; Prussia was the largest and had three fifths of the population.",
+       "de": "Das Reich wurde am 18. Januar 1871 gegründet. Am selben Tag wurde der preußische König Wilhelm I. im Spiegelsaal von Versailles zum deutschen Kaiser ausgerufen, während Paris im Deutsch-Französischen Krieg belagert wurde. Das Reich bestand aus 25 Bundesstaaten. Preußen war der größte und stellte drei Fünftel der Bevölkerung."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "I november 1918, med revolution i landet och armén på reträtt, abdikerade kejsaren och alla tyska furstar, och 9 november utropades republik. Genom Versaillesfreden 1919 förlorade Tyskland alla kolonier, som blev mandat under Nationernas förbund.",
-       "en": "In November 1918, with revolution in the country and the army in retreat, the emperor and all the German princes abdicated, and on 9 November a republic was proclaimed. By the Treaty of Versailles in 1919 Germany lost all colonies, which became mandates under the League of Nations."
+       "en": "In November 1918, with revolution in the country and the army in retreat, the emperor and all the German princes abdicated, and on 9 November a republic was proclaimed. By the Treaty of Versailles in 1919 Germany lost all colonies, which became mandates under the League of Nations.",
+       "de": "Im November 1918, als im Land die Revolution ausbrach und die Armee auf dem Rückzug war, dankten der Kaiser und alle deutschen Fürsten ab. Am 9. November wurde die Republik ausgerufen. Durch den Versailler Vertrag von 1919 verlor Deutschland alle Kolonien. Sie wurden Mandatsgebiete des Völkerbundes."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Berlin. Otto von Bismarck var rikskansler 1871–1890.",
-       "en": "Berlin. Otto von Bismarck was imperial chancellor in 1871–1890."
+       "en": "Berlin. Otto von Bismarck was imperial chancellor in 1871–1890.",
+       "de": "Berlin. Otto von Bismarck war von 1871 bis 1890 Reichskanzler."
       }
      },
      {
       "label": {
        "sv": "Kolonier",
-       "en": "Colonies"
+       "en": "Colonies",
+       "de": "Kolonien"
       },
       "text": {
        "sv": "Tyska Sydvästafrika (Namibia), Togo, Kamerun och Tyska Östafrika (fastlandet i Tanzania, Rwanda och Burundi), Nya Guinea och öar i Stilla havet, och senare Kiautschou i Kina och Samoa.",
-       "en": "German South West Africa (Namibia), Togo, Cameroon and German East Africa (mainland Tanzania, Rwanda and Burundi), New Guinea and islands in the Pacific, and later Kiautschou in China and Samoa."
+       "en": "German South West Africa (Namibia), Togo, Cameroon and German East Africa (mainland Tanzania, Rwanda and Burundi), New Guinea and islands in the Pacific, and later Kiautschou in China and Samoa.",
+       "de": "Deutsch-Südwestafrika (Namibia), Togo, Kamerun und Deutsch-Ostafrika (das Festland Tansanias, Ruanda und Burundi), Neuguinea und Inseln im Pazifik, später auch Kiautschou in China und Samoa."
       }
      },
      {
       "label": {
        "sv": "Motstånd och folkmord",
-       "en": "Resistance and genocide"
+       "en": "Resistance and genocide",
+       "de": "Widerstand und Völkermord"
       },
       "text": {
        "sv": "Herero och nama gjorde uppror i Tyska Sydvästafrika 1904. Det slogs ned i ett folkmord där mellan 50 och 70 procent av hererofolket omkom. När Maji Maji-upproret i Tyska Östafrika slogs ned 1905–1907 dog uppskattningsvis 100 000 människor, många av svält efter de tyska truppernas taktik med bränd jord.",
-       "en": "The Herero and Nama rose in revolt in German South West Africa in 1904. It was put down in a genocide in which between 50 and 70 per cent of the Herero people perished. When the Maji Maji Rebellion in German East Africa was put down in 1905–1907 an estimated 100,000 people died, many of them of starvation after the German troops’ scorched-earth tactics."
+       "en": "The Herero and Nama rose in revolt in German South West Africa in 1904. It was put down in a genocide in which between 50 and 70 per cent of the Herero people perished. When the Maji Maji Rebellion in German East Africa was put down in 1905–1907 an estimated 100,000 people died, many of them of starvation after the German troops’ scorched-earth tactics.",
+       "de": "1904 erhoben sich die Herero und Nama in Deutsch-Südwestafrika. Die Niederschlagung des Aufstands war ein Völkermord, bei dem zwischen 50 und 70 Prozent der Herero ums Leben kamen. Bei der Niederschlagung des Maji-Maji-Aufstands in Deutsch-Ostafrika 1905–1907 starben schätzungsweise 100.000 Menschen. Viele verhungerten, weil die deutschen Truppen die Taktik der verbrannten Erde anwandten."
       }
      },
      {
       "label": {
        "sv": "Befolkning och yta",
-       "en": "Population and area"
+       "en": "Population and area",
+       "de": "Bevölkerung und Fläche"
       },
       "text": {
        "sv": "Cirka 41 miljoner invånare 1871 och 68 miljoner 1913. Riket i Europa var 540 858 km² år 1910.",
-       "en": "About 41 million inhabitants in 1871 and 68 million in 1913. The empire in Europe was 540,858 km² in 1910."
+       "en": "About 41 million inhabitants in 1871 and 68 million in 1913. The empire in Europe was 540,858 km² in 1910.",
+       "de": "Rund 41 Millionen Einwohner 1871 und 68 Millionen 1913. Das Reich umfasste 1910 in Europa 540.858 km²."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Riksörnen, en svart örn med ett huvud och kejsarkrona. Den infördes vid kejsarutropet i Versailles 1871 och knöt an till de tysk-romerska kejsarnas medeltida vapen, innan de tog dubbelörnen. Att den bara har ett huvud skiljer den från Tyska förbundets örn.",
-       "en": "The imperial eagle, a black eagle with one head and an imperial crown. It was introduced at the proclamation of the emperor at Versailles in 1871 and drew on the medieval arms of the Holy Roman emperors, before they took the double-headed eagle. That it has only one head distinguishes it from the eagle of the German Confederation."
+       "en": "The imperial eagle, a black eagle with one head and an imperial crown. It was introduced at the proclamation of the emperor at Versailles in 1871 and drew on the medieval arms of the Holy Roman emperors, before they took the double-headed eagle. That it has only one head distinguishes it from the eagle of the German Confederation.",
+       "de": "Der Reichsadler ist ein schwarzer, einköpfiger Adler mit Kaiserkrone. Er wurde 1871 bei der Kaiserproklamation in Versailles eingeführt und knüpfte an das mittelalterliche Wappen der römisch-deutschen Kaiser an, bevor diese den Doppeladler übernahmen. Sein einzelner Kopf unterscheidet ihn vom Adler des Deutschen Bundes."
       }
      }
     ],
@@ -16611,15 +16680,18 @@
       "year": 1871,
       "label": {
        "sv": "1871",
-       "en": "1871"
+       "en": "1871",
+       "de": "1871"
       },
       "title": {
        "sv": "Kejsardömet utropas",
-       "en": "The empire is proclaimed"
+       "en": "The empire is proclaimed",
+       "de": "Das Kaiserreich wird ausgerufen"
       },
       "text": {
        "sv": "Efter segern i fransk-tyska kriget utropas Vilhelm I till tysk kejsare i Versailles 18 januari. Bismarck blir rikskansler och försöker sedan bevara freden i Europa.",
-       "en": "After the victory in the Franco-Prussian War Wilhelm I is proclaimed German emperor at Versailles on 18 January. Bismarck becomes imperial chancellor and then tries to preserve peace in Europe."
+       "en": "After the victory in the Franco-Prussian War Wilhelm I is proclaimed German emperor at Versailles on 18 January. Bismarck becomes imperial chancellor and then tries to preserve peace in Europe.",
+       "de": "Nach dem Sieg im Deutsch-Französischen Krieg wird Wilhelm I. am 18. Januar in Versailles zum deutschen Kaiser ausgerufen. Bismarck wird Reichskanzler und bemüht sich anschließend, den Frieden in Europa zu wahren."
       },
       "sources": [
        "wp-german-empire"
@@ -16629,15 +16701,18 @@
       "year": 1884,
       "label": {
        "sv": "1884",
-       "en": "1884"
+       "en": "1884",
+       "de": "1884"
       },
       "title": {
        "sv": "De första kolonierna",
-       "en": "The first colonies"
+       "en": "The first colonies",
+       "de": "Die ersten Kolonien"
       },
       "text": {
        "sv": "Lüderitz handelsstation blir Tyska Sydvästafrika i april, och i juli följer Togo och Kamerun, sedan nordöstra Nya Guinea. På ett år blir Tyskland den tredje största kolonialmakten. Berlinkonferensen 1884–1885 sätter regler för européernas uppdelning av Afrika.",
-       "en": "Lüderitz’s trading post becomes German South West Africa in April, and in July Togo and Cameroon follow, then north-eastern New Guinea. In one year Germany becomes the third largest colonial power. The Berlin Conference of 1884–1885 sets rules for the Europeans’ partition of Africa."
+       "en": "Lüderitz’s trading post becomes German South West Africa in April, and in July Togo and Cameroon follow, then north-eastern New Guinea. In one year Germany becomes the third largest colonial power. The Berlin Conference of 1884–1885 sets rules for the Europeans’ partition of Africa.",
+       "de": "Im April wird aus der Handelsstation von Lüderitz Deutsch-Südwestafrika. Im Juli folgen Togo und Kamerun, dann der Nordosten Neuguineas. Innerhalb eines Jahres wird Deutschland zur drittgrößten Kolonialmacht. Die Berliner Konferenz 1884–1885 legt Regeln für die Aufteilung Afrikas durch die Europäer fest."
       },
       "sources": [
        "wp-german-colonial-empire",
@@ -16645,22 +16720,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar kolonierna i Afrika från 1885. Redan 1871–1884 har Cliopatria en liten tysk yta i Afrika, cirka 1 900 km².",
-       "en": "The map shows the colonies in Africa from 1885. Already in 1871–1884 Cliopatria has a small German area in Africa, about 1,900 km²."
+       "en": "The map shows the colonies in Africa from 1885. Already in 1871–1884 Cliopatria has a small German area in Africa, about 1,900 km².",
+       "de": "Die Karte zeigt die Kolonien in Afrika ab 1885. Bereits für 1871–1884 verzeichnet Cliopatria ein kleines deutsches Gebiet in Afrika von etwa 1.900 km²."
       }
      },
      {
       "year": 1904,
       "label": {
        "sv": "1904",
-       "en": "1904"
+       "en": "1904",
+       "de": "1904"
       },
       "title": {
        "sv": "Folkmordet på herero och nama",
-       "en": "The genocide of the Herero and Nama"
+       "en": "The genocide of the Herero and Nama",
+       "de": "Der Völkermord an den Herero und Nama"
       },
       "text": {
        "sv": "Efter boskapspest och förlorade betesmarker gör herero och nama uppror. Tyskland skickar omkring 15 000 soldater, och upproret slås ned i ett folkmord. Maji Maji-upproret i Tyska Östafrika 1905–1907 kostar uppskattningsvis 100 000 människor livet.",
-       "en": "After rinderpest and lost grazing land the Herero and Nama rise in revolt. Germany sends about 15,000 soldiers, and the revolt is put down in a genocide. The Maji Maji Rebellion in German East Africa in 1905–1907 costs an estimated 100,000 people their lives."
+       "en": "After rinderpest and lost grazing land the Herero and Nama rise in revolt. Germany sends about 15,000 soldiers, and the revolt is put down in a genocide. The Maji Maji Rebellion in German East Africa in 1905–1907 costs an estimated 100,000 people their lives.",
+       "de": "Nach der Rinderpest und dem Verlust von Weideland erheben sich die Herero und Nama. Deutschland entsendet rund 15.000 Soldaten. Die Niederschlagung des Aufstands ist ein Völkermord. Der Maji-Maji-Aufstand in Deutsch-Ostafrika 1905–1907 kostet schätzungsweise 100.000 Menschen das Leben."
       },
       "sources": [
        "wp-german-colonial-empire"
@@ -16670,15 +16749,18 @@
       "year": 1914,
       "label": {
        "sv": "1914",
-       "en": "1914"
+       "en": "1914",
+       "de": "1914"
       },
       "title": {
        "sv": "Första världskriget",
-       "en": "The First World War"
+       "en": "The First World War",
+       "de": "Der Erste Weltkrieg"
       },
       "text": {
        "sv": "Tyskland går in i kriget tillsammans med Österrike-Ungern. Kolonierna går förlorade tidigt i kriget, men tyska styrkor håller ut i Tyska Östafrika till krigets slut.",
-       "en": "Germany enters the war together with Austria-Hungary. The colonies are lost early in the war, but German forces hold out in German East Africa until the end of the war."
+       "en": "Germany enters the war together with Austria-Hungary. The colonies are lost early in the war, but German forces hold out in German East Africa until the end of the war.",
+       "de": "Deutschland tritt an der Seite Österreich-Ungarns in den Krieg ein. Die Kolonien gehen früh im Krieg verloren, doch in Deutsch-Ostafrika halten deutsche Truppen bis Kriegsende stand."
       },
       "sources": [
        "wp-german-empire",
@@ -16689,44 +16771,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar förlusterna i Afrika 1915–1918.",
-       "en": "The map shows the losses in Africa in 1915–1918."
+       "en": "The map shows the losses in Africa in 1915–1918.",
+       "de": "Die Karte zeigt die Gebietsverluste in Afrika 1915–1918."
       }
      },
      {
       "year": 1918,
       "label": {
        "sv": "1918",
-       "en": "1918"
+       "en": "1918",
+       "de": "1918"
       },
       "title": {
        "sv": "Brest-Litovsk och sammanbrottet",
-       "en": "Brest-Litovsk and the collapse"
+       "en": "Brest-Litovsk and the collapse",
+       "de": "Brest-Litowsk und der Zusammenbruch"
       },
       "text": {
        "sv": "Genom freden i Brest-Litovsk i mars får Tyskland stora områden i öster; Baltikum, Vitryssland och Ukraina läggs under tysk ockupationsförvaltning. I november bryter riket samman: kejsaren abdikerar, och 9 november utropas republik.",
-       "en": "By the Peace of Brest-Litovsk in March Germany gains large territories in the east; the Baltic region, Belarus and Ukraine are placed under German occupation administration. In November the empire collapses: the emperor abdicates, and on 9 November a republic is proclaimed."
+       "en": "By the Peace of Brest-Litovsk in March Germany gains large territories in the east; the Baltic region, Belarus and Ukraine are placed under German occupation administration. In November the empire collapses: the emperor abdicates, and on 9 November a republic is proclaimed.",
+       "de": "Durch den Frieden von Brest-Litowsk im März erhält Deutschland große Gebiete im Osten. Das Baltikum, Belarus und die Ukraine kommen unter deutsche Besatzungsverwaltung. Im November bricht das Reich zusammen. Der Kaiser dankt ab und am 9. November wird die Republik ausgerufen."
       },
       "sources": [
        "wp-german-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar de ockuperade områdena 1918 och riket ett år till, 1919.",
-       "en": "The map shows the occupied territories in 1918 and the empire for one more year, 1919."
+       "en": "The map shows the occupied territories in 1918 and the empire for one more year, 1919.",
+       "de": "Die Karte zeigt die besetzten Gebiete 1918 und das Reich noch ein weiteres Jahr, 1919."
       }
      },
      {
       "year": 1919,
       "label": {
        "sv": "1919",
-       "en": "1919"
+       "en": "1919",
+       "de": "1919"
       },
       "title": {
        "sv": "Versaillesfreden",
-       "en": "The Treaty of Versailles"
+       "en": "The Treaty of Versailles",
+       "de": "Der Versailler Vertrag"
       },
       "text": {
        "sv": "Tyskland måste avstå alla kolonier. De blir mandat under Nationernas förbund och förvaltas av segrarmakterna.",
-       "en": "Germany must cede all colonies. They become mandates under the League of Nations and are administered by the victorious powers."
+       "en": "Germany must cede all colonies. They become mandates under the League of Nations and are administered by the victorious powers.",
+       "de": "Deutschland muss alle Kolonien abtreten. Sie werden Mandatsgebiete des Völkerbundes und von den Siegermächten verwaltet."
       },
       "sources": [
        "wp-german-colonial-empire"
@@ -16778,7 +16868,8 @@
     {
      "name": {
       "sv": "Berlin",
-      "en": "Berlin"
+      "en": "Berlin",
+      "de": "Berlin"
      },
      "wikidata": "Q64",
      "at": [
