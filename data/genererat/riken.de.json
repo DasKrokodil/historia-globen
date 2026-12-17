@@ -25,6 +25,7 @@
 "gronland-koloni":{"capitals":{"0":{"note":{"de":"Laut Wikipedia war Godthåb Sitz der Kolonie Südgrönland und Godhavn bis 1940 Hauptstadt Nordgrönlands, als die Verwaltung in Godthåb vereint wurde. Seit welchem Jahr, wird nicht angegeben."}},"1":{"note":{"de":"Laut Wikipedia war Godthåb Sitz der Kolonie Südgrönland und Godhavn bis 1940 Hauptstadt Nordgrönlands, als die Verwaltung in Godthåb vereint wurde. Seit welchem Jahr, wird nicht angegeben."}}}},
 "danska-indien":{"capitals":{"0":{"note":{"de":"Nur Wikipedia nennt Fort Dansborg; Wikidata nennt keine Hauptstadt für das Reich. Die Lage stammt aus Wikidatas Eintrag zur Stadt."}}}},
 "danska-guldkusten":{"capitals":{"0":{"note":{"de":"Wikipedia nennt das Fort Christiansborg (1658–1850); Wikidata nennt den Stadtteil Osu in Accra. Die Lage ist die des Forts in Wikidata."}}}},
+"mingdynastin":{"capitals":{"1":{"note":{"de":"Die Quellen weichen voneinander ab. Laut einer Quelle wurde Peking 1420 Hauptstadt, laut einer anderen 1421. Hier ist Peking ab 1421 Hauptstadt."}}}},
 "qingdynastin":{"flags":{"0":{"label":{"de":"Dreieckige Drachenflagge der Qing"}},"1":{"label":{"de":"Rechteckige Drachenflagge der Qing"}}}},
 "ryska-imperiet":{"flags":{"0":{"label":{"de":"Schwarz-gelb-weiße Flagge des Russischen Reiches"}},"1":{"label":{"de":"Weiß-blau-rote Flagge des Russischen Reiches"}}}},
 "svenska-stormaktsvaldet":{"flags":{"0":{"label":{"de":"Schwedische Unionsflagge"}},"1":{"label":{"de":"Schwedische blau-gelbe Flagge"}}}},

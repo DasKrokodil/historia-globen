@@ -11656,7 +11656,8 @@
    "id": "mogulriket",
    "name": {
     "sv": "Mogulriket",
-    "en": "Mughal Empire"
+    "en": "Mughal Empire",
+    "de": "Mogulreich"
    },
    "color": "#6b9e3a",
    "from": 1529,
@@ -11667,7 +11668,8 @@
      "id": "mogulriket",
      "name": {
       "sv": "Mogulriket",
-      "en": "Mughal Empire"
+      "en": "Mughal Empire",
+      "de": "Mogulreich"
      },
      "sources": [
       "cliopatria"
@@ -11678,87 +11680,104 @@
    "facts": {
     "summary": {
      "sv": "Mogulriket var ett rike i Sydasien som på sin höjdpunkt sträckte sig från Afghanistan och Kashmir till Assam, Bangladesh och Deccanplatån. Det grundades 1526 och upplöstes av britterna 1857.",
-     "en": "The Mughal Empire was an empire in South Asia that at its height stretched from Afghanistan and Kashmir to Assam, Bangladesh and the Deccan Plateau. It was founded in 1526 and dissolved by the British in 1857."
+     "en": "The Mughal Empire was an empire in South Asia that at its height stretched from Afghanistan and Kashmir to Assam, Bangladesh and the Deccan Plateau. It was founded in 1526 and dissolved by the British in 1857.",
+     "de": "Das Mogulreich in Südasien erstreckte sich auf seinem Höhepunkt von Afghanistan und Kaschmir bis nach Assam, Bangladesch und zum Hochland von Dekkan. Es wurde 1526 gegründet und 1857 von den Briten aufgelöst."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Babur, en timuridisk prins från Ferganadalen i Centralasien, besegrade sultanen av Delhi Ibrahim Lodi vid Panipat 1526.",
-       "en": "Babur, a Timurid prince from the Fergana Valley in Central Asia, defeated the Sultan of Delhi, Ibrahim Lodi, at Panipat in 1526."
+       "en": "Babur, a Timurid prince from the Fergana Valley in Central Asia, defeated the Sultan of Delhi, Ibrahim Lodi, at Panipat in 1526.",
+       "de": "Babur, ein Timuridenprinz aus dem Ferghanatal in Zentralasien, besiegte 1526 bei Panipat den Sultan von Delhi, Ibrahim Lodi."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Efter Aurangzebs död 1707 försvagades riket, och 1760 återstod bara området kring Delhi. Efter upproret 1857 avsattes den siste kejsaren, Bahadur Shah Zafar, av Brittiska Ostindiska kompaniet och förvisades till Rangoon.",
-       "en": "After Aurangzeb’s death in 1707 the empire weakened, and by 1760 only the area around Delhi remained. After the rebellion of 1857 the last emperor, Bahadur Shah Zafar, was deposed by the British East India Company and exiled to Rangoon."
+       "en": "After Aurangzeb’s death in 1707 the empire weakened, and by 1760 only the area around Delhi remained. After the rebellion of 1857 the last emperor, Bahadur Shah Zafar, was deposed by the British East India Company and exiled to Rangoon.",
+       "de": "Nach Aurangzebs Tod 1707 wurde das Reich schwächer. 1760 blieb nur noch das Gebiet um Delhi übrig. Nach dem Aufstand von 1857 setzte die Britische Ostindien-Kompanie den letzten Kaiser Bahadur Shah Zafar ab und verbannte ihn nach Rangun."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Agra, Delhi, Fatehpur Sikri (1571–1585) och Lahore (1586–1598). Från 1639 låg huvudstaden i Delhi.",
-       "en": "Agra, Delhi, Fatehpur Sikri (1571–1585) and Lahore (1586–1598). From 1639 the capital was in Delhi."
+       "en": "Agra, Delhi, Fatehpur Sikri (1571–1585) and Lahore (1586–1598). From 1639 the capital was in Delhi.",
+       "de": "Agra, Delhi, Fatehpur Sikri (1571–1585) und Lahore (1586–1598). Ab 1639 war Delhi die Hauptstadt."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Babur (1526–1530), Humayun, Akbar (1556–1605), Shah Jahan (1628–1658) och Aurangzeb (1658–1707), under vilken riket blev som störst.",
-       "en": "Babur (1526–1530), Humayun, Akbar (1556–1605), Shah Jahan (1628–1658) and Aurangzeb (1658–1707), under whom the empire reached its greatest extent."
+       "en": "Babur (1526–1530), Humayun, Akbar (1556–1605), Shah Jahan (1628–1658) and Aurangzeb (1658–1707), under whom the empire reached its greatest extent.",
+       "de": "Babur (1526–1530), Humayun, Akbar (1556–1605), Shah Jahan (1628–1658) und Aurangzeb (1658–1707), unter dem das Reich seine größte Ausdehnung erreichte."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 4 miljoner km² år 1690, under Aurangzeb.",
-       "en": "About 4 million km² in 1690, under Aurangzeb."
+       "en": "About 4 million km² in 1690, under Aurangzeb.",
+       "de": "Etwa 4 Millionen km² im Jahr 1690 unter Aurangzeb."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Persiska var officiellt språk. Sunniislam var statsreligion, men de flesta invånarna var hinduer.",
-       "en": "Persian was the official language. Sunni Islam was the state religion, but most of the inhabitants were Hindus."
+       "en": "Persian was the official language. Sunni Islam was the state religion, but most of the inhabitants were Hindus.",
+       "de": "Persisch war die Amtssprache. Der sunnitische Islam war Staatsreligion, doch die meisten Einwohner waren Hindus."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Rikedomen byggde på skatter på jordbruket, betalade i silvermynt. Mogulernas byggnader, som Taj Mahal, Röda fortet och Humayuns grav, är i dag världsarv.",
-       "en": "The wealth was built on taxes on agriculture, paid in silver coins. The Mughals’ buildings, such as the Taj Mahal, the Red Fort and Humayun’s Tomb, are today World Heritage Sites."
+       "en": "The wealth was built on taxes on agriculture, paid in silver coins. The Mughals’ buildings, such as the Taj Mahal, the Red Fort and Humayun’s Tomb, are today World Heritage Sites.",
+       "de": "Der Reichtum beruhte auf Steuern auf die Landwirtschaft, die in Silbermünzen bezahlt wurden. Bauwerke der Moguln wie das Taj Mahal, das Rote Fort und das Grabmal Humayuns gehören heute zum Weltkulturerbe."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Lejonet och solen. Mogulkejsarnas viktigaste fana, alam, var grön med lejonet och solen. Den engelske prästen Edward Terry såg den under Jahangir: ett hukande lejon framför solen, buret på en elefant när kejsaren reste. Mogulerna sade att fanan gick tillbaka till Timur. Wikipedias artikel om fanorna har få källhänvisningar.",
-       "en": "The lion and the sun. The Mughal emperors’ most important banner, the alam, was green with the lion and the sun. The English clergyman Edward Terry saw it under Jahangir: a crouching lion in front of the sun, carried on an elephant when the emperor travelled. The Mughals said that the banner went back to Timur. Wikipedia’s article on the banners has few source references."
+       "en": "The lion and the sun. The Mughal emperors’ most important banner, the alam, was green with the lion and the sun. The English clergyman Edward Terry saw it under Jahangir: a crouching lion in front of the sun, carried on an elephant when the emperor travelled. The Mughals said that the banner went back to Timur. Wikipedia’s article on the banners has few source references.",
+       "de": "Löwe und Sonne. Das wichtigste Banner der Mogulkaiser, das Alam, war grün und zeigte einen Löwen und die Sonne. Der englische Geistliche Edward Terry sah es unter Jahangir. Es zeigte einen kauernden Löwen vor der Sonne und wurde auf einem Elefanten mitgeführt, wenn der Kaiser reiste. Die Moguln sagten, das Banner gehe auf Timur zurück. Der Wikipedia-Artikel über die Banner enthält nur wenige Quellenangaben."
       }
      }
     ],
@@ -11767,15 +11786,18 @@
       "year": 1526,
       "label": {
        "sv": "1526",
-       "en": "1526"
+       "en": "1526",
+       "de": "1526"
       },
       "title": {
        "sv": "Slaget vid Panipat",
-       "en": "The Battle of Panipat"
+       "en": "The Battle of Panipat",
+       "de": "Die Schlacht bei Panipat"
       },
       "text": {
        "sv": "Babur besegrar sultanen av Delhi och tar över norra Indiens slätter.",
-       "en": "Babur defeats the Sultan of Delhi and takes over the plains of northern India."
+       "en": "Babur defeats the Sultan of Delhi and takes over the plains of northern India.",
+       "de": "Babur besiegt den Sultan von Delhi und übernimmt die Herrschaft über die Ebenen Nordindiens."
       },
       "sources": [
        "wp-mughal-empire",
@@ -11786,44 +11808,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket från 1529.",
-       "en": "The map shows the empire from 1529."
+       "en": "The map shows the empire from 1529.",
+       "de": "Die Karte zeigt das Reich ab 1529."
       }
      },
      {
       "year": 1540,
       "label": {
        "sv": "1540–1555",
-       "en": "1540–1555"
+       "en": "1540–1555",
+       "de": "1540–1555"
       },
       "title": {
        "sv": "Humayun i exil",
-       "en": "Humayun in exile"
+       "en": "Humayun in exile",
+       "de": "Humayun im Exil"
       },
       "text": {
        "sv": "Upprorsmannen Sher Shah Suri driver Humayun i exil i Persien. Humayun återvänder 1555 men dör året efter.",
-       "en": "The rebel Sher Shah Suri drives Humayun into exile in Persia. Humayun returns in 1555 but dies the year after."
+       "en": "The rebel Sher Shah Suri drives Humayun into exile in Persia. Humayun returns in 1555 but dies the year after.",
+       "de": "Der Aufständische Sher Shah Suri treibt Humayun ins persische Exil. Humayun kehrt 1555 zurück, stirbt aber im Jahr darauf."
       },
       "sources": [
        "wp-mughal-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar riket mycket mindre 1540–1555.",
-       "en": "The map shows the empire much smaller in 1540–1555."
+       "en": "The map shows the empire much smaller in 1540–1555.",
+       "de": "Von 1540 bis 1555 zeigt die Karte ein viel kleineres Reich."
       }
      },
      {
       "year": 1556,
       "label": {
        "sv": "1556",
-       "en": "1556"
+       "en": "1556",
+       "de": "1556"
       },
       "title": {
        "sv": "Akbar tar makten",
-       "en": "Akbar takes power"
+       "en": "Akbar takes power",
+       "de": "Akbar übernimmt die Macht"
       },
       "text": {
        "sv": "Akbar regerar i nästan femtio år och inför skatter på jordbruket som blir grunden för rikets rikedom.",
-       "en": "Akbar reigns for almost fifty years and introduces taxes on agriculture that become the basis of the empire’s wealth."
+       "en": "Akbar reigns for almost fifty years and introduces taxes on agriculture that become the basis of the empire’s wealth.",
+       "de": "Akbar regiert fast fünfzig Jahre und führt Steuern auf die Landwirtschaft ein, die zur Grundlage des Reichtums des Reiches werden."
       },
       "sources": [
        "wp-mughal-empire"
@@ -11836,15 +11866,18 @@
       "year": 1632,
       "label": {
        "sv": "1632",
-       "en": "1632"
+       "en": "1632",
+       "de": "1632"
       },
       "title": {
        "sv": "Taj Mahal byggs",
-       "en": "The Taj Mahal is built"
+       "en": "The Taj Mahal is built",
+       "de": "Das Taj Mahal wird gebaut"
       },
       "text": {
        "sv": "Under Shah Jahan blomstrar konst och arkitektur vid hovet.",
-       "en": "Under Shah Jahan art and architecture flourish at court."
+       "en": "Under Shah Jahan art and architecture flourish at court.",
+       "de": "Unter Shah Jahan blühen Kunst und Architektur am Hof auf."
       },
       "sources": [
        "wp-mughal-empire",
@@ -11858,59 +11891,70 @@
       "year": 1690,
       "label": {
        "sv": "1690",
-       "en": "1690"
+       "en": "1690",
+       "de": "1690"
       },
       "title": {
        "sv": "Störst under Aurangzeb",
-       "en": "Largest under Aurangzeb"
+       "en": "Largest under Aurangzeb",
+       "de": "Größte Ausdehnung unter Aurangzeb"
       },
       "text": {
        "sv": "Under Aurangzeb, som för krig i Deccan 1680–1707, når riket sin största storlek.",
-       "en": "Under Aurangzeb, who wages war in the Deccan in 1680–1707, the empire reaches its greatest size."
+       "en": "Under Aurangzeb, who wages war in the Deccan in 1680–1707, the empire reaches its greatest size.",
+       "de": "Unter Aurangzeb, der von 1680 bis 1707 im Dekkan Krieg führt, erreicht das Reich seine größte Ausdehnung."
       },
       "sources": [
        "wp-mughal-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar riket som störst 1691–1708.",
-       "en": "The map shows the empire at its largest in 1691–1708."
+       "en": "The map shows the empire at its largest in 1691–1708.",
+       "de": "Die Karte zeigt das Reich von 1691 bis 1708 in seiner größten Ausdehnung."
       }
      },
      {
       "year": 1739,
       "label": {
        "sv": "1739",
-       "en": "1739"
+       "en": "1739",
+       "de": "1739"
       },
       "title": {
        "sv": "Nader Shah plundrar Delhi",
-       "en": "Nader Shah sacks Delhi"
+       "en": "Nader Shah sacks Delhi",
+       "de": "Nader Shah plündert Delhi"
       },
       "text": {
        "sv": "Den persiske härskaren Nader Shah plundrar Delhi och tar med sig mogulernas skatter. Riket krymper snabbt.",
-       "en": "The Persian ruler Nader Shah sacks Delhi and takes the Mughals’ treasures with him. The empire shrinks rapidly."
+       "en": "The Persian ruler Nader Shah sacks Delhi and takes the Mughals’ treasures with him. The empire shrinks rapidly.",
+       "de": "Der persische Herrscher Nader Shah plündert Delhi und nimmt die Schätze der Moguln mit. Das Reich schrumpft rasch."
       },
       "sources": [
        "wp-mughal-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar riket mycket mindre från 1741.",
-       "en": "The map shows the empire much smaller from 1741."
+       "en": "The map shows the empire much smaller from 1741.",
+       "de": "Ab 1741 zeigt die Karte ein viel kleineres Reich."
       }
      },
      {
       "year": 1857,
       "label": {
        "sv": "1857",
-       "en": "1857"
+       "en": "1857",
+       "de": "1857"
       },
       "title": {
        "sv": "Den siste kejsaren avsätts",
-       "en": "The last emperor is deposed"
+       "en": "The last emperor is deposed",
+       "de": "Der letzte Kaiser wird abgesetzt"
       },
       "text": {
        "sv": "Efter upproret 1857 avsätter britterna Bahadur Shah Zafar.",
-       "en": "After the rebellion of 1857 the British depose Bahadur Shah Zafar."
+       "en": "After the rebellion of 1857 the British depose Bahadur Shah Zafar.",
+       "de": "Nach dem Aufstand von 1857 setzen die Briten Bahadur Shah Zafar ab."
       },
       "sources": [
        "wp-mughal-empire",
@@ -11921,13 +11965,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket till och med 1858.",
-       "en": "The map shows the empire up to and including 1858."
+       "en": "The map shows the empire up to and including 1858.",
+       "de": "Die Karte zeigt das Reich bis einschließlich 1858."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1526–1857. Kartan visar Mogulriket 1529–1858.",
-     "en": "The sources give 1526–1857. The map shows the Mughal Empire 1529–1858."
+     "en": "The sources give 1526–1857. The map shows the Mughal Empire 1529–1858.",
+     "de": "Die Quellen nennen den Zeitraum 1526–1857. Die Karte zeigt das Mogulreich von 1529 bis 1858."
     },
     "sources": [
      "wp-mughal-empire",
@@ -11942,7 +11988,8 @@
     {
      "name": {
       "sv": "Fatehpur Sikri",
-      "en": "Fatehpur Sikri"
+      "en": "Fatehpur Sikri",
+      "de": "Fatehpur Sikri"
      },
      "wikidata": "Q179046",
      "at": [
@@ -11960,7 +12007,8 @@
     {
      "name": {
       "sv": "Lahore",
-      "en": "Lahore"
+      "en": "Lahore",
+      "de": "Lahore"
      },
      "wikidata": "Q11739",
      "at": [
@@ -11978,7 +12026,8 @@
     {
      "name": {
       "sv": "Delhi",
-      "en": "Delhi"
+      "en": "Delhi",
+      "de": "Delhi"
      },
      "wikidata": "Q1353",
      "at": [
@@ -11998,7 +12047,8 @@
    "id": "safavidriket",
    "name": {
     "sv": "Safavidriket",
-    "en": "Safavid Empire"
+    "en": "Safavid Empire",
+    "de": "Safawidenreich"
    },
    "color": "#3a86b0",
    "from": 1502,
@@ -12009,7 +12059,8 @@
      "id": "safavidriket",
      "name": {
       "sv": "Safavidriket",
-      "en": "Safavid Dynasty"
+      "en": "Safavid Dynasty",
+      "de": "Safawidenreich"
      },
      "sources": [
       "cliopatria"
@@ -12020,87 +12071,104 @@
    "facts": {
     "summary": {
      "sv": "Safavidriket var ett av Irans största och mest långlivade riken, styrt av safaviddynastin 1501–1736. Safaviderna gjorde tolvimamshia till statsreligion i Iran.",
-     "en": "The Safavid Empire was one of Iran’s largest and longest-lived empires, ruled by the Safavid dynasty in 1501–1736. The Safavids made Twelver Shia Islam the state religion in Iran."
+     "en": "The Safavid Empire was one of Iran’s largest and longest-lived empires, ruled by the Safavid dynasty in 1501–1736. The Safavids made Twelver Shia Islam the state religion in Iran.",
+     "de": "Das Safawidenreich war eines der größten und langlebigsten Reiche Irans. Von 1501 bis 1736 regierte dort die Dynastie der Safawiden. Sie machten die Zwölferschia im Iran zur Staatsreligion."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Safaviderna var från början en sufisk orden i Ardabil. Shah Ismail I grundade riket 1501, med stöd av qizilbash, turkmenska stammar som utgjorde huvuddelen av armén.",
-       "en": "The Safavids were originally a Sufi order in Ardabil. Shah Ismail I founded the empire in 1501, with the support of the Qizilbash, Turkmen tribes that made up the main part of the army."
+       "en": "The Safavids were originally a Sufi order in Ardabil. Shah Ismail I founded the empire in 1501, with the support of the Qizilbash, Turkmen tribes that made up the main part of the army.",
+       "de": "Die Safawiden waren ursprünglich ein Sufi-Orden in Ardabil. Schah Ismail I. gründete das Reich 1501 mit Unterstützung der Kizilbasch, turkmenischer Stämme, die den Großteil des Heeres stellten."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Afghaner intog huvudstaden Isfahan 1722, och vissa historiker räknar det som rikets slut. Dynastin återinsattes en kort tid, men den siste shahen, Abbas III, regerade bara till 1736.",
-       "en": "Afghans took the capital Isfahan in 1722, and some historians count that as the end of the empire. The dynasty was restored for a short time, but the last shah, Abbas III, reigned only until 1736."
+       "en": "Afghans took the capital Isfahan in 1722, and some historians count that as the end of the empire. The dynasty was restored for a short time, but the last shah, Abbas III, reigned only until 1736.",
+       "de": "Afghanen nahmen 1722 die Hauptstadt Isfahan ein. Manche Historiker sehen darin das Ende des Reiches. Die Dynastie kehrte kurzzeitig an die Macht zurück, doch der letzte Schah, Abbas III., regierte nur bis 1736."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Tabriz (1501–1555), Qazvin (1555–1598) och Isfahan (1598–1736).",
-       "en": "Tabriz (1501–1555), Qazvin (1555–1598) and Isfahan (1598–1736)."
+       "en": "Tabriz (1501–1555), Qazvin (1555–1598) and Isfahan (1598–1736).",
+       "de": "Täbris (1501–1555), Qazvin (1555–1598) und Isfahan (1598–1736)."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Ismail I (1501–1524), Abbas I, som flyttade huvudstaden till Isfahan 1598, och Abbas III (1732–1736), den siste.",
-       "en": "Ismail I (1501–1524), Abbas I, who moved the capital to Isfahan in 1598, and Abbas III (1732–1736), the last."
+       "en": "Ismail I (1501–1524), Abbas I, who moved the capital to Isfahan in 1598, and Abbas III (1732–1736), the last.",
+       "de": "Ismail I. (1501–1524), Abbas I., der 1598 die Hauptstadt nach Isfahan verlegte, und Abbas III. (1732–1736), der letzte Schah."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 2,9 miljoner km² år 1630: hela dagens Iran, Azerbajdzjan och Armenien, östra Georgien, Irak och delar av grannländerna.",
-       "en": "About 2.9 million km² in 1630: all of present-day Iran, Azerbaijan and Armenia, eastern Georgia, Iraq and parts of neighbouring countries."
+       "en": "About 2.9 million km² in 1630: all of present-day Iran, Azerbaijan and Armenia, eastern Georgia, Iraq and parts of neighbouring countries.",
+       "de": "Etwa 2,9 Millionen km² im Jahr 1630. Das Reich umfasste den gesamten heutigen Iran, Aserbaidschan und Armenien, den Osten Georgiens, den Irak und Teile der Nachbarländer."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Persiska var officiellt språk, men vid hovet talades också turkiska. Tolvimamshia var statsreligion; i riket fanns också sunniter, zoroastrier och kristna.",
-       "en": "Persian was the official language, but Turkic was also spoken at court. Twelver Shia Islam was the state religion; in the empire there were also Sunnis, Zoroastrians and Christians."
+       "en": "Persian was the official language, but Turkic was also spoken at court. Twelver Shia Islam was the state religion; in the empire there were also Sunnis, Zoroastrians and Christians.",
+       "de": "Persisch war die Amtssprache, doch am Hof sprach man auch Türkisch. Die Zwölferschia war Staatsreligion. Im Reich lebten auch Sunniten, Zoroastrier und Christen."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "I Isfahan byggdes efter 1598 några av safavidtidens mest kända byggnader, bland dem Shahens moské, som stod klar 1630.",
-       "en": "In Isfahan, after 1598, some of the Safavid era’s best-known buildings were built, among them the Shah Mosque, which was completed in 1630."
+       "en": "In Isfahan, after 1598, some of the Safavid era’s best-known buildings were built, among them the Shah Mosque, which was completed in 1630.",
+       "de": "In Isfahan entstanden nach 1598 einige der bekanntesten Bauwerke der Safawidenzeit, darunter die 1630 fertiggestellte Schah-Moschee."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Lejonet och solen fanns på safavidernas kopparmynt, fanor och konstverk. Safaviderna använde flera fanor, men under Abbas I (1588–1629) hade lejonet och solen blivit ett av de vanligaste emblemen, så det är belagt säkrast för rikets senare del. Safaviderna tolkade det som statens och religionens två pelare.",
-       "en": "The lion and the sun were found on the Safavids’ copper coins, banners and works of art. The Safavids used several banners, but under Abbas I (1588–1629) the lion and the sun had become one of the most common emblems, so it is most securely attested for the later part of the empire. The Safavids interpreted it as the two pillars of state and religion."
+       "en": "The lion and the sun were found on the Safavids’ copper coins, banners and works of art. The Safavids used several banners, but under Abbas I (1588–1629) the lion and the sun had become one of the most common emblems, so it is most securely attested for the later part of the empire. The Safavids interpreted it as the two pillars of state and religion.",
+       "de": "Löwe und Sonne waren auf Kupfermünzen, Bannern und Kunstwerken der Safawiden zu sehen. Die Safawiden verwendeten mehrere Banner. Unter Abbas I. (1588–1629) gehörte das Motiv von Löwe und Sonne bereits zu den häufigsten Emblemen. Am sichersten ist es daher für die spätere Zeit des Reiches belegt. Die Safawiden sahen darin die beiden Säulen Staat und Religion."
       }
      }
     ],
@@ -12109,15 +12177,18 @@
       "year": 1501,
       "label": {
        "sv": "1501",
-       "en": "1501"
+       "en": "1501",
+       "de": "1501"
       },
       "title": {
        "sv": "Ismail I grundar riket",
-       "en": "Ismail I founds the empire"
+       "en": "Ismail I founds the empire",
+       "de": "Ismail I. gründet das Reich"
       },
       "text": {
        "sv": "Ismail I tar makten med Tabriz som huvudstad och gör tolvimamshia till statsreligion.",
-       "en": "Ismail I takes power with Tabriz as the capital and makes Twelver Shia Islam the state religion."
+       "en": "Ismail I takes power with Tabriz as the capital and makes Twelver Shia Islam the state religion.",
+       "de": "Ismail I. übernimmt die Macht mit Täbris als Hauptstadt und macht die Zwölferschia zur Staatsreligion."
       },
       "sources": [
        "wp-safavid-iran",
@@ -12125,22 +12196,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket från 1502 och mycket större från 1507.",
-       "en": "The map shows the empire from 1502 and much larger from 1507."
+       "en": "The map shows the empire from 1502 and much larger from 1507.",
+       "de": "Die Karte zeigt das Reich ab 1502 und ab 1507 ein viel größeres Gebiet."
       }
      },
      {
       "year": 1598,
       "label": {
        "sv": "1598",
-       "en": "1598"
+       "en": "1598",
+       "de": "1598"
       },
       "title": {
        "sv": "Ny huvudstad i Isfahan",
-       "en": "New capital at Isfahan"
+       "en": "New capital at Isfahan",
+       "de": "Neue Hauptstadt Isfahan"
       },
       "text": {
        "sv": "Abbas I flyttar huvudstaden från Qazvin till Isfahan, där stora moskéer och ett nytt palats byggs.",
-       "en": "Abbas I moves the capital from Qazvin to Isfahan, where great mosques and a new palace are built."
+       "en": "Abbas I moves the capital from Qazvin to Isfahan, where great mosques and a new palace are built.",
+       "de": "Abbas I. verlegt die Hauptstadt von Qazvin nach Isfahan, wo große Moscheen und ein neuer Palast entstehen."
       },
       "sources": [
        "wp-safavid-iran"
@@ -12150,37 +12225,44 @@
       "year": 1722,
       "label": {
        "sv": "1722",
-       "en": "1722"
+       "en": "1722",
+       "de": "1722"
       },
       "title": {
        "sv": "Isfahan faller",
-       "en": "Isfahan falls"
+       "en": "Isfahan falls",
+       "de": "Isfahan fällt"
       },
       "text": {
        "sv": "Afghaner intar Isfahan. Riket faller sönder, och vissa historiker räknar det som slutet.",
-       "en": "Afghans take Isfahan. The empire falls apart, and some historians count that as the end."
+       "en": "Afghans take Isfahan. The empire falls apart, and some historians count that as the end.",
+       "de": "Afghanen nehmen Isfahan ein. Das Reich zerfällt. Manche Historiker sehen darin sein Ende."
       },
       "sources": [
        "wp-safavid-iran"
       ],
       "mapNote": {
        "sv": "Kartan visar riket mycket mindre från 1721 och bara ett litet område från 1727.",
-       "en": "The map shows the empire much smaller from 1721 and only a small area from 1727."
+       "en": "The map shows the empire much smaller from 1721 and only a small area from 1727.",
+       "de": "Ab 1721 zeigt die Karte ein viel kleineres Reich und ab 1727 nur noch ein kleines Gebiet."
       }
      },
      {
       "year": 1736,
       "label": {
        "sv": "1736",
-       "en": "1736"
+       "en": "1736",
+       "de": "1736"
       },
       "title": {
        "sv": "Safavidernas slut",
-       "en": "The end of the Safavids"
+       "en": "The end of the Safavids",
+       "de": "Das Ende der Safawiden"
       },
       "text": {
        "sv": "Den siste safavidiske shahen, Abbas III, regerar till 1736.",
-       "en": "The last Safavid shah, Abbas III, reigns until 1736."
+       "en": "The last Safavid shah, Abbas III, reigns until 1736.",
+       "de": "Der letzte Schah der Safawiden, Abbas III., regiert bis 1736."
       },
       "sources": [
        "wp-safavid-iran",
@@ -12188,13 +12270,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket till och med 1737.",
-       "en": "The map shows the empire up to and including 1737."
+       "en": "The map shows the empire up to and including 1737.",
+       "de": "Die Karte zeigt das Reich bis einschließlich 1737."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1501–1736; vissa historiker räknar slutet till 1722. Kartan visar Safavidriket 1502–1737.",
-     "en": "The sources give 1501–1736; some historians count the end as 1722. The map shows the Safavid Empire 1502–1737."
+     "en": "The sources give 1501–1736; some historians count the end as 1722. The map shows the Safavid Empire 1502–1737.",
+     "de": "Die Quellen nennen den Zeitraum 1501–1736. Manche Historiker datieren das Ende auf 1722. Die Karte zeigt das Safawidenreich von 1502 bis 1737."
     },
     "sources": [
      "wp-safavid-iran",
@@ -12208,7 +12292,8 @@
     {
      "name": {
       "sv": "Tabriz",
-      "en": "Tabriz"
+      "en": "Tabriz",
+      "de": "Täbris"
      },
      "wikidata": "Q80053",
      "at": [
@@ -12226,7 +12311,8 @@
     {
      "name": {
       "sv": "Qazvin",
-      "en": "Qazvin"
+      "en": "Qazvin",
+      "de": "Qazvin"
      },
      "wikidata": "Q181578",
      "at": [
@@ -12244,7 +12330,8 @@
     {
      "name": {
       "sv": "Isfahan",
-      "en": "Isfahan"
+      "en": "Isfahan",
+      "de": "Isfahan"
      },
      "wikidata": "Q42053",
      "at": [
@@ -12265,7 +12352,8 @@
    "id": "mingdynastin",
    "name": {
     "sv": "Mingdynastin",
-    "en": "Ming dynasty"
+    "en": "Ming dynasty",
+    "de": "Ming-Dynastie"
    },
    "color": "#c4463c",
    "from": 1375,
@@ -12276,7 +12364,8 @@
      "id": "mingdynastin",
      "name": {
       "sv": "Mingdynastin",
-      "en": "Ming Dynasty"
+      "en": "Ming Dynasty",
+      "de": "Ming-Dynastie"
      },
      "sources": [
       "cliopatria"
@@ -12287,7 +12376,8 @@
      "id": "sodra-ming",
      "name": {
       "sv": "Södra Ming",
-      "en": "Southern Ming"
+      "en": "Southern Ming",
+      "de": "Südliche Ming"
      },
      "sources": [
       "cliopatria"
@@ -12300,7 +12390,8 @@
      "polity": "mingdynastin",
      "name": {
       "sv": "Joseon (Korea)",
-      "en": "Joseon"
+      "en": "Joseon",
+      "de": "Joseon (Korea)"
      },
      "relation": "allegiance",
      "from": 1395,
@@ -12310,77 +12401,92 @@
    "facts": {
     "summary": {
      "sv": "Mingdynastin styrde Kina 1368–1644, efter det mongoliska Yuanriket. Det var den sista kejsardynastin i Kina som leddes av hankineser. Under Ming byggdes Förbjudna staden och den kinesiska muren fick sin nuvarande form.",
-     "en": "The Ming dynasty ruled China in 1368–1644, after the Mongol Yuan Empire. It was the last imperial dynasty in China led by Han Chinese. Under the Ming the Forbidden City was built and the Great Wall of China took its present form."
+     "en": "The Ming dynasty ruled China in 1368–1644, after the Mongol Yuan Empire. It was the last imperial dynasty in China led by Han Chinese. Under the Ming the Forbidden City was built and the Great Wall of China took its present form.",
+     "de": "Nach dem mongolischen Yuan-Reich herrschte von 1368 bis 1644 die Ming-Dynastie über China. Sie war die letzte Kaiserdynastie Chinas, an deren Spitze Han-Chinesen standen. Unter den Ming entstand die Verbotene Stadt und die Chinesische Mauer erhielt ihre heutige Form."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Zhu Yuanzhang utropade sig till kejsare i Nanjing i januari 1368 och tog namnet Hongwu.",
-       "en": "Zhu Yuanzhang proclaimed himself emperor in Nanjing in January 1368 and took the name Hongwu."
+       "en": "Zhu Yuanzhang proclaimed himself emperor in Nanjing in January 1368 and took the name Hongwu.",
+       "de": "Zhu Yuanzhang rief sich im Januar 1368 in Nanjing zum Kaiser aus und nahm den Namen Hongwu an."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Missväxt, översvämningar och en epidemi försvagade riket. Upprorsledaren Li Zicheng intog Peking 1644, och den siste kejsaren tog livet av sig. Manchuerna tog sedan makten och grundade Qingdynastin. Släktingar till Mingkejsarna höll ut i södra Kina, Södra Ming, till 1662.",
-       "en": "Crop failures, floods and an epidemic weakened the empire. The rebel leader Li Zicheng took Beijing in 1644, and the last emperor took his own life. The Manchus then took power and founded the Qing dynasty. Relatives of the Ming emperors held out in southern China, the Southern Ming, until 1662."
+       "en": "Crop failures, floods and an epidemic weakened the empire. The rebel leader Li Zicheng took Beijing in 1644, and the last emperor took his own life. The Manchus then took power and founded the Qing dynasty. Relatives of the Ming emperors held out in southern China, the Southern Ming, until 1662.",
+       "de": "Missernten, Überschwemmungen und eine Epidemie schwächten das Reich. Der Rebellenführer Li Zicheng nahm 1644 Peking ein und der letzte Kaiser nahm sich das Leben. Danach übernahmen die Mandschu die Macht und gründeten die Qing-Dynastie. Verwandte der Ming-Kaiser hielten sich als Südliche Ming bis 1662 in Südchina."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Nanjing och Peking. Kejsar Yongle gjorde Peking till huvudstad 1420 (en annan källa säger 1421).",
-       "en": "Nanjing and Beijing. Emperor Yongle made Beijing the capital in 1420 (another source says 1421)."
+       "en": "Nanjing and Beijing. Emperor Yongle made Beijing the capital in 1420 (another source says 1421).",
+       "de": "Nanjing und Peking. Kaiser Yongle machte Peking 1420 zur Hauptstadt (eine andere Quelle nennt 1421)."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Hongwu (1368–1398) grundade dynastin. Yongle (1402/1403–1424) byggde Förbjudna staden och skickade amiralen Zheng He på sju stora resor över Indiska oceanen, ända till Arabien och Östafrika.",
-       "en": "Hongwu (1368–1398) founded the dynasty. Yongle (1402/1403–1424) built the Forbidden City and sent Admiral Zheng He on seven great voyages across the Indian Ocean, all the way to Arabia and East Africa."
+       "en": "Hongwu (1368–1398) founded the dynasty. Yongle (1402/1403–1424) built the Forbidden City and sent Admiral Zheng He on seven great voyages across the Indian Ocean, all the way to Arabia and East Africa.",
+       "de": "Hongwu (1368–1398) gründete die Dynastie. Yongle (1402/1403–1424) ließ die Verbotene Stadt bauen und schickte Admiral Zheng He auf sieben große Reisen über den Indischen Ozean bis nach Arabien und Ostafrika."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "de": "Größte Ausdehnung"
       },
       "text": {
        "sv": "Cirka 6,5 miljoner km² år 1450.",
-       "en": "About 6.5 million km² in 1450."
+       "en": "About 6.5 million km² in 1450.",
+       "de": "Etwa 6,5 Millionen km² im Jahr 1450."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Mandarin var officiellt språk. Himmelsdyrkan, taoism, konfucianism, buddhism och folkreligion, men också islam och katolicism.",
-       "en": "Mandarin was the official language. Worship of Heaven, Daoism, Confucianism, Buddhism and folk religion, but also Islam and Catholicism."
+       "en": "Mandarin was the official language. Worship of Heaven, Daoism, Confucianism, Buddhism and folk religion, but also Islam and Catholicism.",
+       "de": "Mandarin war die Amtssprache. Neben Himmelsverehrung, Daoismus, Konfuzianismus, Buddhismus und Volksreligion gab es auch den Islam und den Katholizismus."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "På 1500-talet strömmade silver från Sydamerika in genom handeln med portugiser, spanjorer och holländare, och nya grödor som majs och potatis kom till Kina.",
-       "en": "In the 16th century silver from South America poured in through trade with the Portuguese, Spaniards and Dutch, and new crops such as maize and potatoes came to China."
+       "en": "In the 16th century silver from South America poured in through trade with the Portuguese, Spaniards and Dutch, and new crops such as maize and potatoes came to China.",
+       "de": "Im 16. Jahrhundert strömte durch den Handel mit Portugiesen, Spaniern und Niederländern Silber aus Südamerika ins Land. Neue Nutzpflanzen wie Mais und Kartoffeln kamen nach China."
       }
      }
     ],
@@ -12389,15 +12495,18 @@
       "year": 1368,
       "label": {
        "sv": "1368",
-       "en": "1368"
+       "en": "1368",
+       "de": "1368"
       },
       "title": {
        "sv": "Mingdynastin grundas",
-       "en": "The Ming dynasty is founded"
+       "en": "The Ming dynasty is founded",
+       "de": "Die Ming-Dynastie wird gegründet"
       },
       "text": {
        "sv": "Hongwu utropar sig till kejsare i Nanjing efter Yuanrikets fall.",
-       "en": "Hongwu proclaims himself emperor in Nanjing after the fall of the Yuan Empire."
+       "en": "Hongwu proclaims himself emperor in Nanjing after the fall of the Yuan Empire.",
+       "de": "Nach dem Fall des Yuan-Reiches ruft sich Hongwu in Nanjing zum Kaiser aus."
       },
       "sources": [
        "wp-ming",
@@ -12408,22 +12517,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Mingdynastin från 1375.",
-       "en": "The map shows the Ming dynasty from 1375."
+       "en": "The map shows the Ming dynasty from 1375.",
+       "de": "Die Karte zeigt die Ming-Dynastie ab 1375."
       }
      },
      {
       "year": 1405,
       "label": {
        "sv": "1405–1433",
-       "en": "1405–1433"
+       "en": "1405–1433",
+       "de": "1405–1433"
       },
       "title": {
        "sv": "Zheng Hes resor",
-       "en": "Zheng He’s voyages"
+       "en": "Zheng He’s voyages",
+       "de": "Zheng Hes Reisen"
       },
       "text": {
        "sv": "Kejsar Yongle skickar en väldig flotta under Zheng He till länder runt Indiska oceanen.",
-       "en": "Emperor Yongle sends an enormous fleet under Zheng He to countries around the Indian Ocean."
+       "en": "Emperor Yongle sends an enormous fleet under Zheng He to countries around the Indian Ocean.",
+       "de": "Kaiser Yongle entsendet eine gewaltige Flotte unter Zheng He in Länder rund um den Indischen Ozean."
       },
       "sources": [
        "wp-ming",
@@ -12431,22 +12544,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket som störst 1415–1428.",
-       "en": "The map shows the empire at its largest in 1415–1428."
+       "en": "The map shows the empire at its largest in 1415–1428.",
+       "de": "Die Karte zeigt das Reich von 1415 bis 1428 in seiner größten Ausdehnung."
       }
      },
      {
       "year": 1420,
       "label": {
        "sv": "1420",
-       "en": "1420"
+       "en": "1420",
+       "de": "1420"
       },
       "title": {
        "sv": "Peking blir huvudstad",
-       "en": "Beijing becomes the capital"
+       "en": "Beijing becomes the capital",
+       "de": "Peking wird Hauptstadt"
       },
       "text": {
        "sv": "Yongle flyttar huvudstaden från Nanjing till Peking, närmare gränsen mot mongolerna, och bygger Förbjudna staden.",
-       "en": "Yongle moves the capital from Nanjing to Beijing, closer to the border with the Mongols, and builds the Forbidden City."
+       "en": "Yongle moves the capital from Nanjing to Beijing, closer to the border with the Mongols, and builds the Forbidden City.",
+       "de": "Yongle verlegt die Hauptstadt von Nanjing nach Peking, näher an die Grenze zu den Mongolen, und lässt die Verbotene Stadt bauen."
       },
       "sources": [
        "wp-ming",
@@ -12457,37 +12574,44 @@
       "year": 1449,
       "label": {
        "sv": "1449",
-       "en": "1449"
+       "en": "1449",
+       "de": "1449"
       },
       "title": {
        "sv": "Tumukrisen",
-       "en": "The Tumu Crisis"
+       "en": "The Tumu Crisis",
+       "de": "Die Tumu-Krise"
       },
       "text": {
        "sv": "Kejsar Yingzong tas till fånga. Därefter förfaller flottan, och muren byggs ut och befästs.",
-       "en": "Emperor Yingzong is taken prisoner. After that the fleet decays, and the wall is extended and fortified."
+       "en": "Emperor Yingzong is taken prisoner. After that the fleet decays, and the wall is extended and fortified.",
+       "de": "Kaiser Yingzong gerät in Gefangenschaft. Danach verfällt die Flotte und die Mauer wird ausgebaut und befestigt."
       },
       "sources": [
        "wp-ming"
       ],
       "mapNote": {
        "sv": "Kartan visar riket mindre från 1440 och 1450.",
-       "en": "The map shows the empire smaller from 1440 and 1450."
+       "en": "The map shows the empire smaller from 1440 and 1450.",
+       "de": "Die Karte zeigt ab 1440 und ab 1450 ein kleineres Reich."
       }
      },
      {
       "year": 1644,
       "label": {
        "sv": "1644",
-       "en": "1644"
+       "en": "1644",
+       "de": "1644"
       },
       "title": {
        "sv": "Peking faller",
-       "en": "Beijing falls"
+       "en": "Beijing falls",
+       "de": "Peking fällt"
       },
       "text": {
        "sv": "Li Zichengs upprorsarmé intar Peking. Ming-släktingar fortsätter att styra delar av södra Kina.",
-       "en": "Li Zicheng’s rebel army takes Beijing. Ming relatives continue to rule parts of southern China."
+       "en": "Li Zicheng’s rebel army takes Beijing. Ming relatives continue to rule parts of southern China.",
+       "de": "Li Zichengs Rebellenheer nimmt Peking ein. Verwandte der Ming-Kaiser regieren weiterhin Teile Südchinas."
       },
       "sources": [
        "wp-ming",
@@ -12495,13 +12619,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Mingdynastin till och med 1644 och Södra Ming 1645–1682.",
-       "en": "The map shows the Ming dynasty up to and including 1644 and the Southern Ming in 1645–1682."
+       "en": "The map shows the Ming dynasty up to and including 1644 and the Southern Ming in 1645–1682.",
+       "de": "Die Karte zeigt die Ming-Dynastie bis einschließlich 1644 und die Südlichen Ming von 1645 bis 1682."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1368–1644. Södra Ming höll ut till 1662 enligt Wikipedia och till 1661 enligt Wikidata, men kartan (Cliopatria) visar Södra Ming till och med 1682. Kartan visar Mingdynastin 1375–1644.",
-     "en": "The sources give 1368–1644. The Southern Ming held out until 1662 according to Wikipedia and until 1661 according to Wikidata, but the map (Cliopatria) shows the Southern Ming up to and including 1682. The map shows the Ming dynasty 1375–1644."
+     "en": "The sources give 1368–1644. The Southern Ming held out until 1662 according to Wikipedia and until 1661 according to Wikidata, but the map (Cliopatria) shows the Southern Ming up to and including 1682. The map shows the Ming dynasty 1375–1644.",
+     "de": "Die Quellen nennen den Zeitraum 1368–1644. Die Südlichen Ming hielten sich laut Wikipedia bis 1662 und laut Wikidata bis 1661. Die Karte (Cliopatria) zeigt die Südlichen Ming jedoch bis einschließlich 1682. Die Ming-Dynastie ist auf der Karte von 1375 bis 1644 zu sehen."
     },
     "sources": [
      "wp-ming",
@@ -12514,7 +12640,8 @@
     {
      "name": {
       "sv": "Nanjing",
-      "en": "Nanjing"
+      "en": "Nanjing",
+      "de": "Nanjing"
      },
      "wikidata": "Q16666",
      "at": [
@@ -12532,7 +12659,8 @@
     {
      "name": {
       "sv": "Peking",
-      "en": "Beijing"
+      "en": "Beijing",
+      "de": "Peking"
      },
      "wikidata": "Q956",
      "at": [
@@ -12549,13 +12677,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Källorna skiljer sig: Peking blev huvudstad 1420 enligt en källa och 1421 enligt en annan; här från 1421.",
-      "en": "The sources differ: Beijing became the capital in 1420 according to one source and in 1421 according to another; here from 1421."
+      "en": "The sources differ: Beijing became the capital in 1420 according to one source and in 1421 according to another; here from 1421.",
+      "de": "Die Quellen weichen voneinander ab. Laut einer Quelle wurde Peking 1420 Hauptstadt, laut einer anderen 1421. Hier ist Peking ab 1421 Hauptstadt."
      }
     },
     {
      "name": {
       "sv": "Nanjing",
-      "en": "Nanjing"
+      "en": "Nanjing",
+      "de": "Nanjing"
      },
      "wikidata": "Q16666",
      "at": [
