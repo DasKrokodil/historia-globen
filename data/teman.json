@@ -3,6 +3,7 @@
   "themes": [
     {
       "id": "teknik",
+      "icon": "press",
       "name": {
         "sv": "Teknik och medicin",
         "en": "Technology and medicine",
@@ -56,6 +57,7 @@
     },
     {
       "id": "sprak-skrift",
+      "icon": "scroll",
       "name": {
         "sv": "Språk och skrift",
         "en": "Language and writing",
@@ -306,6 +308,7 @@
     },
     {
       "id": "byggnadsverk",
+      "icon": "columns",
       "name": {
         "sv": "Byggnadsverk",
         "en": "Buildings and monuments",
@@ -346,6 +349,7 @@
     },
     {
       "id": "utbildning",
+      "icon": "book",
       "name": {
         "sv": "Utbildning",
         "en": "Education",
@@ -387,6 +391,7 @@
     },
     {
       "id": "himlen",
+      "icon": "armillary",
       "name": {
         "sv": "Himlen",
         "en": "The sky",
@@ -495,6 +500,7 @@
     },
     {
       "id": "transport-kommunikation",
+      "icon": "ship",
       "view": "resor",
       "name": {
         "sv": "Transport och kommunikation",
@@ -555,6 +561,7 @@
     },
     {
       "id": "miljo",
+      "icon": "mountain-city",
       "name": {
         "sv": "Miljöhistoria",
         "en": "Environmental history",

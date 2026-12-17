@@ -1546,6 +1546,10 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .theme-menu:focus { outline: none; }
 .theme-list { list-style: none; margin: 0; padding: 0 0 4px; display: grid; gap: 4px; }
 .theme-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--parchment); text-align: left; cursor: pointer; }
+.theme-pick:has(.theme-icon) { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 10px; }
+.theme-pick .theme-icon { grid-row: 1 / 3; align-self: center; }
+.detail h3:has(.theme-icon) { display: flex; align-items: center; gap: 10px; }
+.detail h3 .theme-icon { flex: none; width: 32px; height: 32px; margin: 0; }
 .theme-pick:hover { background: color-mix(in srgb, var(--brass) 14%, transparent); border-color: var(--brass-deep); }
 .theme-pick:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .theme-pick-name { font: 400 17px/1.2 var(--f-display); }

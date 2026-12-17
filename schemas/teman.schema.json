@@ -12,6 +12,7 @@
         "required": ["id", "name", "intro", "events", "sources", "review"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "icon": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "name": { "$ref": "#/$defs/text" },
           "intro": { "$ref": "#/$defs/text" },
           "events": { "type": "array", "minItems": 5, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },

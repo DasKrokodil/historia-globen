@@ -136,3 +136,15 @@ test('knappen Teman står först under Utforska bland knapparna som blir kvar i 
   assert.match(read('js/main.js'), /surfaces\.register\('themes', 'meny'/);
   assert.match(read('css/style.css'), /\.app\.lesson #btn-themes/, 'Teman döljs i lektionsläget som Sök och följ');
 });
+
+test('temaikonerna finns lokalt och lämnar Förintelsen utan dekoration (#3653)', () => {
+  const { themes } = JSON.parse(read('data/teman.json'));
+  const icons = themes.filter(th => th.icon);
+  assert.equal(icons.length, 7);
+  assert.equal(themes.find(th => th.id === 'forintelsen').icon, undefined);
+  assert.equal(themes.find(th => th.id === 'teknik').icon, 'press');
+  for (const { icon } of icons) {
+    assert.match(icon, /^[a-z0-9-]+$/);
+    assert.match(read(`img/icons/${icon}.svg`), /<svg\b/);
+  }
+});
