@@ -2105,9 +2105,11 @@
       "year": 1234,
       "label": {"sv": "1234", "en": "1234", "es": "1234", "fr": "1234", "de": "1234"},
       "title": {"sv": "Jindynastin faller", "en": "The Jin dynasty falls", "es": "Cae la dinastía Jin", "fr": "La chute de la dynastie Jin", "de": "Die Jin-Dynastie fällt"},
-      "text": {"sv": "Ögedeis arméer intar Jinrikets huvudstad Kaifeng 1232, och Jindynastin i norra Kina faller 1234, med hjälp från Songdynastin.", "en": "Ögedei’s armies take the Jin capital Kaifeng in 1232, and the Jin dynasty in northern China falls in 1234, with help from the Song dynasty.", "es": "Los ejércitos de Ögedei toman Kaifeng, la capital del Imperio Jin, en 1232, y la dinastía Jin del norte de China cae en 1234, con la ayuda de la dinastía Song.", "fr": "Les armées d’Ögedeï prennent Kaifeng, la capitale des Jin, en 1232, et la dynastie Jin du nord de la Chine s’effondre en 1234, avec l’aide de la dynastie Song.", "de": "Ögedeis Heere nehmen 1232 Kaifeng ein, die Hauptstadt des Jin-Reiches. Mit Hilfe der Song-Dynastie bringen sie 1234 die Jin-Dynastie in Nordchina zu Fall."},
+      "text": {"sv": "Ögedeis arméer belägrar Jinrikets huvudstad Kaifeng från 1232 och tar den 1233, och Jindynastin i norra Kina faller 1234, med hjälp från Songdynastin.", "en": "Ögedei’s armies besiege the Jin capital Kaifeng from 1232 and take it in 1233, and the Jin dynasty in northern China falls in 1234, with help from the Song dynasty.", "es": "Los ejércitos de Ögedei sitian Kaifeng, la capital del Imperio Jin, desde 1232 y la toman en 1233, y la dinastía Jin del norte de China cae en 1234, con la ayuda de la dinastía Song.", "fr": "Les armées d’Ögedeï assiègent Kaifeng, la capitale des Jin, à partir de 1232 et la prennent en 1233, et la dynastie Jin du nord de la Chine s’effondre en 1234, avec l’aide de la dynastie Song.", "de": "Ögedeis Heere belagern ab 1232 Kaifeng, die Hauptstadt des Jin-Reiches, und nehmen es 1233 ein. Mit Hilfe der Song-Dynastie bringen sie 1234 die Jin-Dynastie in Nordchina zu Fall."},
       "sources": [
-       "wp-mongol-empire"
+       "wp-mongol-empire",
+       "wp-siege-of-kaifeng-1232",
+       "wp-jin-song-wars"
       ],
       "mapNote": {"sv": "Kartan visar tillväxten först i perioden från 1236.", "en": "The map shows the growth only in the period from 1236.", "es": "El mapa muestra el crecimiento solo en el período a partir de 1236.", "fr": "La carte ne montre l’expansion que dans la période qui commence en 1236.", "de": "Die Karte zeigt die Ausdehnung erst für den Zeitraum ab 1236."}
      },
@@ -8760,11 +8762,13 @@
        "en": "The defeat at Djenné"
       },
       "text": {
-       "sv": "Mali försöker utnyttja Songhais fall efter Marockos invasion 1593, men ett svårt nederlag utanför Djenne 1599 gör slut på försöket. Riket faller sönder i självständiga hövdingadömen.",
-       "en": "Mali tries to take advantage of the Songhai’s fall after the Moroccan invasion of 1593, but a severe defeat outside Djenné in 1599 ends the attempt. The empire falls apart into independent chiefdoms."
+       "sv": "Mali försöker utnyttja Songhais fall efter Marockos invasion 1590–1591 (slaget vid Tondibi 1591), men ett svårt nederlag utanför Djenne 1599 gör slut på försöket. Riket faller sönder i självständiga hövdingadömen. Källorna skiljer sig: Wikipedias Mali-artikel nämner invasionen 1593 i ingressen, men räknar själv fallet åtta år före 1599, alltså 1591.",
+       "en": "Mali tries to take advantage of the Songhai’s fall after the Moroccan invasion of 1590–1591 (the Battle of Tondibi in 1591), but a severe defeat outside Djenné in 1599 ends the attempt. The empire falls apart into independent chiefdoms. The sources differ: Wikipedia’s Mali article gives 1593 for the invasion in its introduction, but itself places the fall eight years before 1599, that is 1591."
       },
       "sources": [
-       "wp-mali-empire"
+       "wp-mali-empire",
+       "wp-songhai-empire",
+       "wp-battle-tondibi"
       ],
       "mapNote": {
        "sv": "Kartdatan slutar 1611.",
