@@ -19,9 +19,11 @@ const REGION = { region: true, unit: 1 };
 
 // Uppdateras av tools/skog_skiva.py när en skiva är färdig.
 const SKOG = [
-  'skog-oland', 'skog-taiwan', 'skog-cypern', 'skog-belgien', 'skog-nordmakedonien',
-  'skog-albanien', 'skog-slovenien', 'skog-bosnien-och-hercegovina', 'skog-moldavien', 'skog-sverige',
-  'skog-montenegro', 'skog-skane', 'skog-blekinge', 'skog-gotland', 'skog-halland',
+  'skog-oland', 'skog-taiwan', 'skog-cypern', 'skog-nederlanderna', 'skog-belgien',
+  'skog-schweiz', 'skog-nordmakedonien', 'skog-albanien', 'skog-slovenien', 'skog-bosnien-och-hercegovina',
+  'skog-moldavien', 'skog-serbien', 'skog-irland', 'skog-slovakien', 'skog-litauen',
+  'skog-kroatien', 'skog-bulgarien', 'skog-estland', 'skog-sverige', 'skog-montenegro',
+  'skog-senegal', 'skog-skane', 'skog-blekinge', 'skog-gotland', 'skog-halland',
   'skog-smaland', 'skog-bohuslan', 'skog-dalsland', 'skog-narke', 'skog-ostergotland',
   'skog-vastergotland', 'skog-sodermanland', 'skog-gastrikland', 'skog-uppland', 'skog-vastmanland',
   'skog-halsingland', 'skog-harjedalen', 'skog-medelpad', 'skog-varmland', 'skog-vasterbotten',
@@ -29,6 +31,10 @@ const SKOG = [
   'skog-belize', 'skog-kap-verde', 'skog-haiti', 'skog-tonga', 'skog-ekvatorialguinea',
   'skog-gambia', 'skog-guinea-bissau', 'skog-sierra-leone', 'skog-armenien', 'skog-osttimor',
   'skog-costa-rica', 'skog-bhutan', 'skog-dominikanska-republiken', 'skog-sri-lanka', 'skog-israel',
+  'skog-guatemala', 'skog-surinam', 'skog-liberia', 'skog-nicaragua', 'skog-jordanien',
+  'skog-palau', 'skog-forenade-arabemiraten', 'skog-togo', 'skog-kambodja', 'skog-marshalloarna',
+  'skog-uruguay', 'skog-azerbajdzjan', 'skog-uganda', 'skog-bangladesh', 'skog-sydkorea',
+  'skog-panama', 'skog-benin', 'skog-honduras', 'skog-gabon', 'skog-elfenbenskusten',
   'skog-nauru', 'skog-vatikanstaten', 'skog-grenada', 'skog-seychellerna', 'skog-monaco',
   'skog-barbados', 'skog-san-marino', 'skog-saint-kitts-och-nevis', 'skog-liechtenstein', 'skog-singapore',
   'skog-saint-lucia', 'skog-dominica', 'skog-bahrain', 'skog-andorra', 'skog-malta',

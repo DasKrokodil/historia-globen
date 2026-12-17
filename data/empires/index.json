@@ -15258,7 +15258,8 @@
    "id": "tokugawa-japan",
    "name": {
     "sv": "Tokugawa-Japan",
-    "en": "Tokugawa Japan"
+    "en": "Tokugawa Japan",
+    "de": "Tokugawa-Japan"
    },
    "color": "#4b9fb0",
    "from": 1600,
@@ -15269,7 +15270,8 @@
      "id": "tokugawa-japan",
      "name": {
       "sv": "Tokugawa-Japan",
-      "en": "Tokugawa Shogunate"
+      "en": "Tokugawa Shogunate",
+      "de": "Tokugawa-Japan"
      },
      "sources": [
       "cliopatria"
@@ -15280,53 +15282,63 @@
    "facts": {
     "summary": {
      "sv": "Tokugawashogunatet var Japans militärregering 1603–1868. Shogunerna i släkten Tokugawa styrde landet från Edo, dagens Tokyo, tillsammans med feodalherrarna daimyo, medan kejsaren bodde kvar i Kyoto.",
-     "en": "The Tokugawa shogunate was Japan’s military government in 1603–1868. The shoguns of the Tokugawa family ruled the country from Edo, present-day Tokyo, together with the feudal lords, the daimyo, while the emperor remained in Kyoto."
+     "en": "The Tokugawa shogunate was Japan’s military government in 1603–1868. The shoguns of the Tokugawa family ruled the country from Edo, present-day Tokyo, together with the feudal lords, the daimyo, while the emperor remained in Kyoto.",
+     "de": "Das Tokugawa-Shogunat war von 1603 bis 1868 die Militärregierung Japans. Die Shogune aus der Familie Tokugawa regierten das Land von Edo, dem heutigen Tokio, aus gemeinsam mit den Feudalherren, den Daimyō. Der Kaiser lebte weiterhin in Kyoto."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Tokugawa Ieyasu segrade i slaget vid Sekigahara 1600 och blev shogun 1603. Det avslutade inbördeskrigen under Sengokutiden.",
-       "en": "Tokugawa Ieyasu won the Battle of Sekigahara in 1600 and became shogun in 1603. It ended the civil wars of the Sengoku period."
+       "en": "Tokugawa Ieyasu won the Battle of Sekigahara in 1600 and became shogun in 1603. It ended the civil wars of the Sengoku period.",
+       "de": "Tokugawa Ieyasu siegte 1600 in der Schlacht von Sekigahara und wurde 1603 Shogun. Damit endeten die Bürgerkriege der Sengoku-Zeit."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Shogunatet försvagades från 1853 och störtades av kejsarens anhängare i Meijirestaurationen 1868, när den femtonde shogunen Tokugawa Yoshinobu avgick. Tokugawatrogna kämpade vidare till juni 1869.",
-       "en": "The shogunate weakened from 1853 and was overthrown by the emperor’s supporters in the Meiji Restoration in 1868, when the fifteenth shogun Tokugawa Yoshinobu resigned. Tokugawa loyalists fought on until June 1869."
+       "en": "The shogunate weakened from 1853 and was overthrown by the emperor’s supporters in the Meiji Restoration in 1868, when the fifteenth shogun Tokugawa Yoshinobu resigned. Tokugawa loyalists fought on until June 1869.",
+       "de": "Ab 1853 verlor das Shogunat an Macht. Als der fünfzehnte Shogun Tokugawa Yoshinobu zurücktrat, stürzten die Anhänger des Kaisers 1868 in der Meiji-Restauration das Shogunat. Die Anhänger der Tokugawa kämpften bis Juni 1869 weiter."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Edo (shogunens säte). Kejsarens palats låg i Heian-kyo (Kyoto).",
-       "en": "Edo (the shogun’s seat). The emperor’s palace was in Heian-kyō (Kyoto)."
+       "en": "Edo (the shogun’s seat). The emperor’s palace was in Heian-kyō (Kyoto).",
+       "de": "Edo (Sitz des Shoguns). Der Kaiserpalast lag in Heian-kyō (Kyoto)."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "de": "Bekannte Herrscher"
       },
       "text": {
        "sv": "Tokugawa Ieyasu (shogun 1603–1605), hans son Hidetada och sonsonen Iemitsu.",
-       "en": "Tokugawa Ieyasu (shogun 1603–1605), his son Hidetada and grandson Iemitsu."
+       "en": "Tokugawa Ieyasu (shogun 1603–1605), his son Hidetada and grandson Iemitsu.",
+       "de": "Tokugawa Ieyasu (Shogun 1603–1605), sein Sohn Hidetada und sein Enkel Iemitsu."
       }
      },
      {
       "label": {
        "sv": "Stängt land",
-       "en": "Closed country"
+       "en": "Closed country",
+       "de": "Abschließung des Landes"
       },
       "text": {
        "sv": "Med sakoku-politiken stängdes Japan för de flesta utlänningar, och japaner fick inte lämna landet. Kristendomen förbjöds, och bara holländarna fick handla, i Nagasaki.",
@@ -15336,31 +15348,37 @@
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "de": "Sprache und Religion"
       },
       "text": {
        "sv": "Japanska. Buddhism och konfucianism var statsreligioner.",
-       "en": "Japanese. Buddhism and Confucianism were state religions."
+       "en": "Japanese. Buddhism and Confucianism were state religions.",
+       "de": "Japanisch. Buddhismus und Konfuzianismus waren Staatsreligionen."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Under den långa freden växte ekonomin och städerna, och köpmännen och ukiyo-kulturen fick större plats.",
-       "en": "During the long peace the economy and the cities grew, and the merchants and ukiyo culture gained a larger place."
+       "en": "During the long peace the economy and the cities grew, and the merchants and ukiyo culture gained a larger place.",
+       "de": "Während der langen Friedenszeit wuchsen die Wirtschaft und die Städte. Kaufleute und die Ukiyo-Kultur gewannen an Bedeutung."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Tre malvablad (aoi) i en cirkel, Tokugawaättens vapen (mon). Under Edoperioden var det förbjudet för andra att använda shogunatets malvavapen, liksom kejsarhusets krysantemum.",
-       "en": "Three hollyhock leaves (aoi) in a circle, the Tokugawa family’s coat of arms (mon). During the Edo period it was forbidden for others to use the shogunate’s hollyhock crest, as well as the imperial house’s chrysanthemum."
+       "en": "Three hollyhock leaves (aoi) in a circle, the Tokugawa family’s coat of arms (mon). During the Edo period it was forbidden for others to use the shogunate’s hollyhock crest, as well as the imperial house’s chrysanthemum.",
+       "de": "Drei Malvenblätter (Aoi) in einem Kreis bilden das Familienwappen (Mon) der Tokugawa. In der Edo-Zeit durften andere weder das Malvenwappen des Shogunats noch die Chrysantheme des Kaiserhauses verwenden."
       }
      }
     ],
@@ -15369,15 +15387,18 @@
       "year": 1600,
       "label": {
        "sv": "1600",
-       "en": "1600"
+       "en": "1600",
+       "de": "1600"
       },
       "title": {
        "sv": "Slaget vid Sekigahara",
-       "en": "The Battle of Sekigahara"
+       "en": "The Battle of Sekigahara",
+       "de": "Die Schlacht von Sekigahara"
       },
       "text": {
        "sv": "Tokugawa Ieyasu segrar och blir 1603 shogun.",
-       "en": "Tokugawa Ieyasu wins and in 1603 becomes shogun."
+       "en": "Tokugawa Ieyasu wins and in 1603 becomes shogun.",
+       "de": "Tokugawa Ieyasu siegt und wird 1603 Shogun."
       },
       "sources": [
        "wp-tokugawa-shogunate",
@@ -15385,22 +15406,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Tokugawa-Japan från 1600.",
-       "en": "The map shows Tokugawa Japan from 1600."
+       "en": "The map shows Tokugawa Japan from 1600.",
+       "de": "Die Karte zeigt Tokugawa-Japan ab 1600."
       }
      },
      {
       "year": 1616,
       "label": {
        "sv": "1616",
-       "en": "1616"
+       "en": "1616",
+       "de": "1616"
       },
       "title": {
        "sv": "Ieyasu dör",
-       "en": "Ieyasu dies"
+       "en": "Ieyasu dies",
+       "de": "Ieyasu stirbt"
       },
       "text": {
        "sv": "Grundaren dör, men släkten Tokugawa behåller makten i 250 år till.",
-       "en": "The founder dies, but the Tokugawa family keeps power for another 250 years."
+       "en": "The founder dies, but the Tokugawa family keeps power for another 250 years.",
+       "de": "Der Gründer stirbt, doch die Familie Tokugawa bleibt noch 250 Jahre an der Macht."
       },
       "sources": [
        "wp-tokugawa-shogunate",
@@ -15414,15 +15439,18 @@
       "year": 1635,
       "label": {
        "sv": "1635",
-       "en": "1635"
+       "en": "1635",
+       "de": "1635"
       },
       "title": {
        "sv": "Sakoku",
-       "en": "Sakoku"
+       "en": "Sakoku",
+       "de": "Sakoku"
       },
       "text": {
        "sv": "Japan stänger sig för utlänningar och förbjuder japaner att resa utomlands.",
-       "en": "Japan closes itself to foreigners and forbids Japanese to travel abroad."
+       "en": "Japan closes itself to foreigners and forbids Japanese to travel abroad.",
+       "de": "Japan schottet sich gegenüber Ausländern ab und verbietet Japanern, ins Ausland zu reisen."
       },
       "sources": [
        "wp-tokugawa-shogunate",
@@ -15433,15 +15461,18 @@
       "year": 1854,
       "label": {
        "sv": "1853–1854",
-       "en": "1853–1854"
+       "en": "1853–1854",
+       "de": "1853–1854"
       },
       "title": {
        "sv": "Japan öppnas",
-       "en": "Japan is opened"
+       "en": "Japan is opened",
+       "de": "Die Öffnung Japans"
       },
       "text": {
        "sv": "Shogunatet försvagas och skriver 1854 under Kanagawafördraget.",
-       "en": "The shogunate weakens and in 1854 signs the Convention of Kanagawa."
+       "en": "The shogunate weakens and in 1854 signs the Convention of Kanagawa.",
+       "de": "Das Shogunat verliert an Macht und unterzeichnet 1854 den Vertrag von Kanagawa."
       },
       "sources": [
        "wp-tokugawa-shogunate"
@@ -15451,15 +15482,18 @@
       "year": 1868,
       "label": {
        "sv": "1868",
-       "en": "1868"
+       "en": "1868",
+       "de": "1868"
       },
       "title": {
        "sv": "Meijirestaurationen",
-       "en": "The Meiji Restoration"
+       "en": "The Meiji Restoration",
+       "de": "Die Meiji-Restauration"
       },
       "text": {
        "sv": "Shogunen avgår och kejsarmakten återställs.",
-       "en": "The shogun resigns and imperial rule is restored."
+       "en": "The shogun resigns and imperial rule is restored.",
+       "de": "Der Shogun tritt zurück und die Macht des Kaisers wird wiederhergestellt."
       },
       "sources": [
        "wp-tokugawa-shogunate",
@@ -15467,13 +15501,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Tokugawa-Japan till och med 1869.",
-       "en": "The map shows Tokugawa Japan up to and including 1869."
+       "en": "The map shows Tokugawa Japan up to and including 1869.",
+       "de": "Die Karte zeigt Tokugawa-Japan bis einschließlich 1869."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1603–1868. Kartan visar Tokugawa-Japan 1600–1869.",
-     "en": "The sources give 1603–1868. The map shows Tokugawa Japan 1600–1869."
+     "en": "The sources give 1603–1868. The map shows Tokugawa Japan 1600–1869.",
+     "de": "Die Quellen nennen den Zeitraum 1603–1868. Die Karte zeigt Tokugawa-Japan von 1600 bis 1869."
     },
     "sources": [
      "wp-tokugawa-shogunate",
@@ -15488,7 +15524,8 @@
     {
      "name": {
       "sv": "Edo",
-      "en": "Edo"
+      "en": "Edo",
+      "de": "Edo"
      },
      "wikidata": "Q215646",
      "at": [
@@ -15507,7 +15544,8 @@
    "id": "franska-kolonialvaldet",
    "name": {
     "sv": "Franska kolonialväldet",
-    "en": "French colonial empire"
+    "en": "French colonial empire",
+    "de": "Französisches Kolonialreich"
    },
    "color": "#2f6fdc",
    "from": 1792,
@@ -15658,59 +15696,70 @@
    "homeland": {
     "name": {
      "sv": "Frankrike",
-     "en": "France"
+     "en": "France",
+     "de": "Frankreich"
     }
    },
    "facts": {
     "summary": {
      "sv": "Franska kolonialväldet var de kolonier, protektorat och mandat som styrdes från Frankrike. Det första väldet, i Amerika och Indien, var nästan helt förlorat 1814. Det andra väldet, som kartan visar, började med erövringen av Alger 1830 och var före första världskriget det näst största i världen, efter det brittiska.",
-     "en": "The French colonial empire consisted of the colonies, protectorates and mandates that were ruled from France. The first empire, in the Americas and India, was almost entirely lost by 1814. The second empire, which the map shows, began with the conquest of Algiers in 1830 and before the First World War was the second largest in the world, after the British."
+     "en": "The French colonial empire consisted of the colonies, protectorates and mandates that were ruled from France. The first empire, in the Americas and India, was almost entirely lost by 1814. The second empire, which the map shows, began with the conquest of Algiers in 1830 and before the First World War was the second largest in the world, after the British.",
+     "de": "Das französische Kolonialreich umfasste die Kolonien, Protektorate und Mandatsgebiete, die von Frankreich aus regiert wurden. Das erste Kolonialreich in Amerika und Indien war bis 1814 fast vollständig verloren gegangen. Das zweite, das die Karte zeigt, entstand mit der Eroberung von Algier 1830. Vor dem Ersten Weltkrieg war es nach dem britischen das zweitgrößte Kolonialreich der Welt."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Frankrike grundade kolonier i Amerika, Karibien och Indien från 1500-talet, men förlorade det mesta efter sjuårskriget och sålde Louisiana till USA 1803. Det andra kolonialväldet började med invasionen av Alger 1830 och byggdes mest upp efter 1850, framför allt i Afrika, Indokina och Stilla havet.",
-       "en": "France founded colonies in the Americas, the Caribbean and India from the 16th century, but lost most of them after the Seven Years’ War and sold Louisiana to the United States in 1803. The second colonial empire began with the invasion of Algiers in 1830 and was mostly built up after 1850, above all in Africa, Indochina and the Pacific."
+       "en": "France founded colonies in the Americas, the Caribbean and India from the 16th century, but lost most of them after the Seven Years’ War and sold Louisiana to the United States in 1803. The second colonial empire began with the invasion of Algiers in 1830 and was mostly built up after 1850, above all in Africa, Indochina and the Pacific.",
+       "de": "Ab dem 16. Jahrhundert gründete Frankreich Kolonien in Amerika, in der Karibik und in Indien. Nach dem Siebenjährigen Krieg verlor es die meisten davon. 1803 verkaufte es Louisiana an die USA. Das zweite Kolonialreich nahm mit dem Einmarsch in Algier 1830 seinen Anfang. Es entstand größtenteils nach 1850, vor allem in Afrika, Indochina und im Pazifik."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Efter andra världskriget utmanade självständighetsrörelser det franska styret. Frankrike förlorade krigen i Indokina (1946–1954) och Algeriet (1954–1962). Tunisien och Marocko blev självständiga 1956 och nästan alla andra afrikanska kolonier 1960. Djibouti blev självständigt 1977 och Vanuatu, det sista, 1980. Några områden är i dag franska departement och territorier.",
-       "en": "After the Second World War independence movements challenged French rule. France lost the wars in Indochina (1946–1954) and Algeria (1954–1962). Tunisia and Morocco became independent in 1956 and almost all other African colonies in 1960. Djibouti became independent in 1977 and Vanuatu, the last, in 1980. Some territories are today French departments and territories."
+       "en": "After the Second World War independence movements challenged French rule. France lost the wars in Indochina (1946–1954) and Algeria (1954–1962). Tunisia and Morocco became independent in 1956 and almost all other African colonies in 1960. Djibouti became independent in 1977 and Vanuatu, the last, in 1980. Some territories are today French departments and territories.",
+       "de": "Nach dem Zweiten Weltkrieg stellten Unabhängigkeitsbewegungen die französische Herrschaft infrage. Frankreich verlor die Kriege in Indochina (1946–1954) und Algerien (1954–1962). Tunesien und Marokko wurden 1956 unabhängig, fast alle anderen afrikanischen Kolonien 1960. Dschibuti erlangte 1977 die Unabhängigkeit, Vanuatu als letzte Kolonie 1980. Einige Gebiete sind heute französische Départements und Territorien."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Paris.",
-       "en": "Paris."
+       "en": "Paris.",
+       "de": "Paris."
       }
      },
      {
       "label": {
        "sv": "Kolonialt styre",
-       "en": "Colonial rule"
+       "en": "Colonial rule",
+       "de": "Kolonialherrschaft"
       },
       "text": {
        "sv": "Styret motiverades med en \"civiliseringsmission\" som skulle sprida franskt språk och franska institutioner. I de största kolonierna var de infödda till 1946 \"franska undersåtar\" med andra rättigheter än franska medborgare; i Algeriet fick bara 3 000–6 000 muslimer medborgarskap mellan 1830 och 1946. Enligt en uppskattning dog 825 000 algerier under erövringen fram till 1875.",
-       "en": "The rule was justified by a “civilising mission” that was to spread the French language and French institutions. In the largest colonies the natives until 1946 were “French subjects” with different rights from French citizens; in Algeria only 3,000–6,000 Muslims gained citizenship between 1830 and 1946. According to one estimate 825,000 Algerians died during the conquest up to 1875."
+       "en": "The rule was justified by a “civilising mission” that was to spread the French language and French institutions. In the largest colonies the natives until 1946 were “French subjects” with different rights from French citizens; in Algeria only 3,000–6,000 Muslims gained citizenship between 1830 and 1946. According to one estimate 825,000 Algerians died during the conquest up to 1875.",
+       "de": "Die Kolonialherrschaft wurde mit einer „Zivilisierungsmission“ gerechtfertigt, die die französische Sprache und französische Institutionen verbreiten sollte. In den größten Kolonien galt die einheimische Bevölkerung bis 1946 als „französische Untertanen“ und hatte andere Rechte als französische Staatsbürger. In Algerien erhielten zwischen 1830 und 1946 nur 3.000–6.000 Muslime die Staatsbürgerschaft. Einer Schätzung zufolge starben bei der Eroberung bis 1875 insgesamt 825.000 Algerier."
       }
      },
      {
       "label": {
        "sv": "Motstånd",
-       "en": "Resistance"
+       "en": "Resistance",
+       "de": "Widerstand"
       },
       "text": {
        "sv": "Abdelkader stred mot fransmännen i västra Algeriet till 1847, och Mokraniupproret 1871–1872 spreds över stora delar av landet. I Marocko gjorde zaianerna väpnat motstånd 1914–1921, och Abd el-Krims Rifrepublik besegrades av Frankrike och Spanien 1926. Efter 1945 slog Frankrike ned protesterna i Sétif, där mellan 6 000 och 45 000 algerier dödades enligt uppskattningar, och upproret på Madagaskar 1947.",
@@ -15720,21 +15769,25 @@
      {
       "label": {
        "sv": "Storlek och befolkning",
-       "en": "Size and population"
+       "en": "Size and population",
+       "de": "Fläche und Bevölkerung"
       },
       "text": {
        "sv": "År 1870 omfattade de franska områdena utanför Europa cirka 1 miljon km² med över 5 miljoner invånare. Enligt folkräkningen 1936 bodde 69,1 miljoner människor i imperiet utanför Frankrike, varav 25,5 miljoner i Afrika söder om Sahara, 23,2 miljoner i Öst- och Sydostasien och 16,1 miljoner i Nordafrika.",
-       "en": "In 1870 the French territories outside Europe covered about 1 million km² with over 5 million inhabitants. According to the 1936 census 69.1 million people lived in the empire outside France, of whom 25.5 million were in sub-Saharan Africa, 23.2 million in East and Southeast Asia and 16.1 million in North Africa."
+       "en": "In 1870 the French territories outside Europe covered about 1 million km² with over 5 million inhabitants. According to the 1936 census 69.1 million people lived in the empire outside France, of whom 25.5 million were in sub-Saharan Africa, 23.2 million in East and Southeast Asia and 16.1 million in North Africa.",
+       "de": "1870 umfassten die französischen Gebiete außerhalb Europas etwa 1 Million km² mit über 5 Millionen Einwohnern. Laut der Volkszählung von 1936 lebten im Reich außerhalb Frankreichs 69,1 Millionen Menschen, davon 25,5 Millionen in Afrika südlich der Sahara, 23,2 Millionen in Ost- und Südostasien und 16,1 Millionen in Nordafrika."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Kartan visar Frankrikes vita kungaflagga 1815–1829 och trikoloren från 1830. Trikoloren – blå, vit och röd – infördes 1794 och var flagga för kejsardömena och republikerna. Under bourbonernas restauration användes i stället den vita kungaflaggan.",
-       "en": "The map shows France’s royal white flag in 1815–1829 and the tricolour from 1830. The tricolour – blue, white and red – was introduced in 1794 and was the flag of the empires and the republics. During the Bourbon Restoration the white royal flag was used instead."
+       "en": "The map shows France’s royal white flag in 1815–1829 and the tricolour from 1830. The tricolour – blue, white and red – was introduced in 1794 and was the flag of the empires and the republics. During the Bourbon Restoration the white royal flag was used instead.",
+       "de": "Die Karte zeigt für 1815–1829 die weiße Königsflagge Frankreichs und ab 1830 die Trikolore. Die blau-weiß-rote Trikolore wurde 1794 eingeführt und war die Flagge der Kaiserreiche und Republiken. Während der Restauration der Bourbonen wurde stattdessen die weiße Königsflagge verwendet."
       }
      }
     ],
@@ -15743,37 +15796,44 @@
       "year": 1830,
       "label": {
        "sv": "1830",
-       "en": "1830"
+       "en": "1830",
+       "de": "1830"
       },
       "title": {
        "sv": "Alger erövras",
-       "en": "Algiers is conquered"
+       "en": "Algiers is conquered",
+       "de": "Algier wird erobert"
       },
       "text": {
        "sv": "Frankrike landsätter 37 000 soldater, intar Alger och avsätter deyn. Det andra kolonialväldet börjar. Hela Algeriet erövras först i början av 1900-talet.",
-       "en": "France lands 37,000 soldiers, takes Algiers and deposes the dey. The second colonial empire begins. All of Algeria is conquered only in the early 20th century."
+       "en": "France lands 37,000 soldiers, takes Algiers and deposes the dey. The second colonial empire begins. All of Algeria is conquered only in the early 20th century.",
+       "de": "Frankreich setzt 37.000 Soldaten an Land, nimmt Algier ein und setzt den Dey ab. Damit beginnt das zweite Kolonialreich. Erst Anfang des 20. Jahrhunderts wird ganz Algerien erobert."
       },
       "sources": [
        "wp-french-colonial-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar Algeriet från 1830. Kartan kallar Frankrike 1815–1847 för kungadömet.",
-       "en": "The map shows Algeria from 1830. The map calls France the kingdom in 1815–1847."
+       "en": "The map shows Algeria from 1830. The map calls France the kingdom in 1815–1847.",
+       "de": "Die Karte zeigt Algerien ab 1830. Für die Jahre 1815–1847 bezeichnet sie Frankreich als Königreich."
       }
      },
      {
       "year": 1881,
       "label": {
        "sv": "1881",
-       "en": "1881"
+       "en": "1881",
+       "de": "1881"
       },
       "title": {
        "sv": "Tunisien blir protektorat",
-       "en": "Tunisia becomes a protectorate"
+       "en": "Tunisia becomes a protectorate",
+       "de": "Tunesien wird Protektorat"
       },
       "text": {
        "sv": "Frankrike skickar 35 000 soldater från Algeriet och gör Tunisien till protektorat med Bardofördraget. Kring sekelskiftet har Frankrike tagit kontroll över stora delar av Nord-, Väst- och Centralafrika och Madagaskar.",
-       "en": "France sends 35,000 soldiers from Algeria and makes Tunisia a protectorate with the Treaty of Bardo. By the turn of the century France has taken control of large parts of North, West and Central Africa and Madagascar."
+       "en": "France sends 35,000 soldiers from Algeria and makes Tunisia a protectorate with the Treaty of Bardo. By the turn of the century France has taken control of large parts of North, West and Central Africa and Madagascar.",
+       "de": "Frankreich entsendet 35.000 Soldaten aus Algerien und macht Tunesien durch den Vertrag von Bardo zum Protektorat. Um die Jahrhundertwende hat Frankreich die Kontrolle über weite Teile Nord-, West- und Zentralafrikas sowie über Madagaskar erlangt."
       },
       "sources": [
        "wp-french-colonial-empire",
@@ -15781,22 +15841,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar ökningen 1880 och 1885.",
-       "en": "The map shows the increase in 1880 and 1885."
+       "en": "The map shows the increase in 1880 and 1885.",
+       "de": "Die Karte zeigt die Gebietszuwächse 1880 und 1885."
       }
      },
      {
       "year": 1883,
       "label": {
        "sv": "1883–1887",
-       "en": "1883–1887"
+       "en": "1883–1887",
+       "de": "1883–1887"
       },
       "title": {
        "sv": "Franska Indokina",
-       "en": "French Indochina"
+       "en": "French Indochina",
+       "de": "Französisch-Indochina"
       },
       "text": {
        "sv": "Med fördraget i Huế 1883 blir Tonkin och Annam franska protektorat. Tillsammans med Kambodja och Cochinkina bildar de Franska Indokina 1887. Laos läggs till 1893.",
-       "en": "With the Treaty of Huế in 1883 Tonkin and Annam become French protectorates. Together with Cambodia and Cochinchina they form French Indochina in 1887. Laos is added in 1893."
+       "en": "With the Treaty of Huế in 1883 Tonkin and Annam become French protectorates. Together with Cambodia and Cochinchina they form French Indochina in 1887. Laos is added in 1893.",
+       "de": "Durch den Vertrag von Huế werden Tonkin und Annam 1883 französische Protektorate. Zusammen mit Kambodscha und Cochinchina bilden sie 1887 Französisch-Indochina. Laos kommt 1893 hinzu."
       },
       "sources": [
        "wp-french-colonial-empire"
@@ -15806,44 +15870,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar franska områden i Indokina redan från 1860.",
-       "en": "The map shows French territories in Indochina already from 1860."
+       "en": "The map shows French territories in Indochina already from 1860.",
+       "de": "Die Karte zeigt französische Gebiete in Indochina bereits ab 1860."
       }
      },
      {
       "year": 1898,
       "label": {
        "sv": "1898",
-       "en": "1898"
+       "en": "1898",
+       "de": "1898"
       },
       "title": {
        "sv": "Fashoda och Marocko",
-       "en": "Fashoda and Morocco"
+       "en": "Fashoda and Morocco",
+       "de": "Faschoda und Marokko"
       },
       "text": {
        "sv": "Frankrike vill skapa en sammanhängande väst–östlig axel genom Afrika, men drar sig tillbaka efter mötet med en brittisk styrka vid Fashoda i Sudan. Storbritannien behåller Egypten, och Frankrike blir den dominerande makten i Marocko, som blir protektorat 1912.",
-       "en": "France wants to create a contiguous west–east axis across Africa, but withdraws after meeting a British force at Fashoda in Sudan. Britain keeps Egypt, and France becomes the dominant power in Morocco, which becomes a protectorate in 1912."
+       "en": "France wants to create a contiguous west–east axis across Africa, but withdraws after meeting a British force at Fashoda in Sudan. Britain keeps Egypt, and France becomes the dominant power in Morocco, which becomes a protectorate in 1912.",
+       "de": "Frankreich will eine durchgehende West-Ost-Verbindung durch Afrika schaffen, zieht sich aber nach der Begegnung mit einer britischen Truppe bei Faschoda im Sudan zurück. Großbritannien behält Ägypten. Frankreich wird zur vorherrschenden Macht in Marokko, das 1912 zum Protektorat wird."
       },
       "sources": [
        "wp-french-colonial-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar de stora ökningarna i Afrika 1895 och 1905, från cirka 2,4 till 11,5 miljoner km².",
-       "en": "The map shows the large increases in Africa in 1895 and 1905, from about 2.4 to 11.5 million km²."
+       "en": "The map shows the large increases in Africa in 1895 and 1905, from about 2.4 to 11.5 million km².",
+       "de": "Die Karte zeigt die großen Gebietszuwächse in Afrika 1895 und 1905 von etwa 2,4 auf 11,5 Millionen km²."
       }
      },
      {
       "year": 1920,
       "label": {
        "sv": "1920",
-       "en": "1920"
+       "en": "1920",
+       "de": "1920"
       },
       "title": {
        "sv": "Mandat efter världskriget",
-       "en": "Mandates after the world war"
+       "en": "Mandates after the world war",
+       "de": "Mandate nach dem Weltkrieg"
       },
       "text": {
        "sv": "Efter första världskriget får Frankrike mandat över de tidigare osmanska områdena Syrien och Libanon och över större delen av de tidigare tyska kolonierna Togo och Kamerun. Det är de sista stora tillskotten.",
-       "en": "After the First World War France receives mandates over the former Ottoman territories Syria and Lebanon and over most of the former German colonies Togo and Cameroon. These are the last major additions."
+       "en": "After the First World War France receives mandates over the former Ottoman territories Syria and Lebanon and over most of the former German colonies Togo and Cameroon. These are the last major additions.",
+       "de": "Nach dem Ersten Weltkrieg erhält Frankreich Mandate über die ehemals osmanischen Gebiete Syrien und Libanon sowie über den größten Teil der ehemaligen deutschen Kolonien Togo und Kamerun. Das sind die letzten großen Gebietszuwächse."
       },
       "sources": [
        "wp-french-colonial-empire"
@@ -15856,15 +15928,18 @@
       "year": 1940,
       "label": {
        "sv": "1940",
-       "en": "1940"
+       "en": "1940",
+       "de": "1940"
       },
       "title": {
        "sv": "Vichy och Fria Frankrike",
-       "en": "Vichy and Free France"
+       "en": "Vichy and Free France",
+       "de": "Vichy und das Freie Frankreich"
       },
       "text": {
        "sv": "Efter Frankrikes fall strider Vichyregimen och de fria fransmännen under Charles de Gaulle om kolonierna, ibland med vapen. År 1943 har alla kolonier utom det japanskkontrollerade Indokina gått över till de fria fransmännen.",
-       "en": "After the fall of France the Vichy regime and the Free French under Charles de Gaulle fight over the colonies, sometimes with weapons. By 1943 all colonies except the Japanese-controlled Indochina have gone over to the Free French."
+       "en": "After the fall of France the Vichy regime and the Free French under Charles de Gaulle fight over the colonies, sometimes with weapons. By 1943 all colonies except the Japanese-controlled Indochina have gone over to the Free French.",
+       "de": "Nach dem Fall Frankreichs kämpfen das Vichy-Regime und die Freien Franzosen unter Charles de Gaulle um die Kolonien, teils mit Waffengewalt. Bis 1943 haben sich alle Kolonien außer dem von Japan kontrollierten Indochina den Freien Franzosen angeschlossen."
       },
       "sources": [
        "wp-french-colonial-empire"
@@ -15874,22 +15949,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar kolonierna under Vichyregimen 1940–1942 och saknar Frankrike och kolonierna 1943–1944.",
-       "en": "The map shows the colonies under the Vichy regime in 1940–1942 and lacks France and the colonies in 1943–1944."
+       "en": "The map shows the colonies under the Vichy regime in 1940–1942 and lacks France and the colonies in 1943–1944.",
+       "de": "Die Karte zeigt die Kolonien 1940–1942 unter dem Vichy-Regime. Für 1943–1944 fehlen Frankreich und seine Kolonien auf der Karte."
       }
      },
      {
       "year": 1954,
       "label": {
        "sv": "1954",
-       "en": "1954"
+       "en": "1954",
+       "de": "1954"
       },
       "title": {
        "sv": "Điện Biên Phủ och Algerietkriget",
-       "en": "Điện Biên Phủ and the Algerian War"
+       "en": "Điện Biên Phủ and the Algerian War",
+       "de": "Điện Biên Phủ und der Algerienkrieg"
       },
       "text": {
        "sv": "Viet Minh besegrar fransmännen vid Điện Biên Phủ, och Frankrike lämnar Indokina efter Genèveavtalen. Samma år börjar Algerietkriget, som slutar med Algeriets självständighet 1962. Tunisien och Marocko blir självständiga 1956 och nästan alla andra afrikanska kolonier 1960.",
-       "en": "The Viet Minh defeat the French at Điện Biên Phủ, and France leaves Indochina after the Geneva Accords. The same year the Algerian War begins, which ends with Algeria’s independence in 1962. Tunisia and Morocco become independent in 1956 and almost all other African colonies in 1960."
+       "en": "The Viet Minh defeat the French at Điện Biên Phủ, and France leaves Indochina after the Geneva Accords. The same year the Algerian War begins, which ends with Algeria’s independence in 1962. Tunisia and Morocco become independent in 1956 and almost all other African colonies in 1960.",
+       "de": "Die Viet Minh besiegen die Franzosen bei Điện Biên Phủ. Nach den Genfer Abkommen zieht sich Frankreich aus Indochina zurück. Im selben Jahr beginnt der Algerienkrieg, der 1962 mit der Unabhängigkeit Algeriens endet. Tunesien und Marokko werden 1956 unabhängig, fast alle anderen afrikanischen Kolonien 1960."
       },
       "sources": [
        "wp-french-colonial-empire",
@@ -15901,7 +15980,8 @@
       ],
       "mapNote": {
        "sv": "Kartdatan slutar 1957 och visar inte självständigheten 1960 och 1962.",
-       "en": "The map data ends in 1957 and does not show the independence of 1960 and 1962."
+       "en": "The map data ends in 1957 and does not show the independence of 1960 and 1962.",
+       "de": "Die Kartendaten enden 1957 und zeigen die Unabhängigkeit von 1960 und 1962 nicht."
       }
      }
     ],
@@ -15971,7 +16051,8 @@
     {
      "name": {
       "sv": "Paris",
-      "en": "Paris"
+      "en": "Paris",
+      "de": "Paris"
      },
      "wikidata": "Q90",
      "at": [
