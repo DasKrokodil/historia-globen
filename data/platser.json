@@ -913799,7 +913799,17 @@
     "wikidata",
     "wp-maharashtra"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "localStops": [
+    "natya-shastra",
+    "kailasa-templet-i-ellora",
+    "bahmanisultanatet-grundas-1347",
+    "ajantagrottorna-1819",
+    "forsta-passagerartaget-i-indien",
+    "haffkines-pestvaccin-1897",
+    "raja-harishchandra-har-premiar",
+    "ambedkar-blir-buddhist"
+   ]
   },
   {
    "id": "karnataka",
@@ -913817,7 +913827,7 @@
     "en": "Karnataka was formed in 1956 as Mysore State and renamed in 1973; its capital Bengaluru is known as the Silicon Valley of India. Explore a selection of events within today’s borders.",
     "de": "Karnataka entstand 1956 als Bundesstaat Mysore und erhielt 1973 seinen heutigen Namen; die Hauptstadt Bengaluru gilt als das Silicon Valley Indiens. Entdecken Sie ausgewählte Ereignisse innerhalb der heutigen Grenzen.",
     "es": "Karnataka se formó en 1956 como el estado de Mysore y recibió su nombre actual en 1973; su capital, Bengaluru, es conocida como el Silicon Valley de la India. Explore una selección de acontecimientos dentro de los límites actuales.",
-    "fr": "Le Karnataka a été formé en 1956 sous le nom d’État de Mysore et a pris son nom actuel en 1973 ; sa capitale, Bengaluru, est surnommée la Silicon Valley de l’Inde. Découvrez une sélection d’événements dans les limites actuelles."
+    "fr": "Le Karnataka a été formé en 1956 sous le nom d’État de Mysore et a pris son nom actuel en 1973 ; sa capitale, Bengaluru, est surnommée la Silicon Valley de l’Inde. Découvrez une sélection d’événements dans les limites actuelles."
    },
    "view": {
     "center": [
@@ -959220,7 +959230,7 @@
     "en": "Istanbul, formerly Constantinople, lies on both sides of the Bosphorus and was an imperial capital for almost 1,600 years, including under the Byzantine and Ottoman empires. Explore a selection of events within today’s borders.",
     "de": "Istanbul, früher Konstantinopel, liegt auf beiden Seiten des Bosporus und war fast 1600 Jahre lang Reichshauptstadt, unter anderem des Byzantinischen und des Osmanischen Reiches. Entdecken Sie ausgewählte Ereignisse innerhalb der heutigen Grenzen.",
     "es": "Estambul, antes Constantinopla, se extiende a ambos lados del Bósforo y fue capital imperial durante casi 1600 años, entre otros del Imperio bizantino y del otomano. Explore una selección de acontecimientos dentro de los límites actuales.",
-    "fr": "Istanbul, anciennement Constantinople, s’étend de part et d’autre du Bosphore et a été capitale impériale pendant près de 1 600 ans, notamment sous les empires byzantin et ottoman. Découvrez une sélection d’événements dans les limites actuelles."
+    "fr": "Istanbul, anciennement Constantinople, s’étend de part et d’autre du Bosphore et a été capitale impériale pendant près de 1 600 ans, notamment sous les empires byzantin et ottoman. Découvrez une sélection d’événements dans les limites actuelles."
    },
    "view": {
     "center": [
