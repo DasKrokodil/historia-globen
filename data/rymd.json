@@ -520,6 +520,101 @@
       ],
       "review": "two-sources",
       "checkNote": "Punkten är NASA/PDS ODE:s koordinat för \"MSL Gale Landing Site\": 4,59° S, 137,44° Ö (referens Seelos m.fl. 2014, CRISM-observationer). NASA GISS (Mars24) ger samma värde, 137,44° Ö, 4,59° S, kallar platsen \"Bradbury Landing\" och anger landningen den 6 augusti 2012 (UTC); de två källorna kan bygga på samma mätning, så två-källorsnivån är försiktig. NASA NSSDCA:s sida för Mars Science Laboratory anger landningen i Gale-kratern den 6 augusti (05:32 UTC) men ingen koordinat. ODE listar också kandidatplatsen \"Gale (utvald)\" före landningen, 4,4868° S, 137,4239° Ö (Golombek m.fl. 2011), cirka 7 km från landningspunkten; det är inte samma sak och ritas inte. Punkten ligger inom Gales utsträckning i USGS/IAU Gazetteer (Gales mittpunkt är 5,37° S, 137,81° Ö). Kontrollerat 2026-12-18."
+    },
+    {
+      "id": "perseverance-landningsplats",
+      "eventId": "perseverance-landar-i-jezero",
+      "body": "mars",
+      "coord": [77.45, 18.44],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Octavia E. Butler Landing (Jezero)",
+        "en": "Octavia E. Butler Landing (Jezero)",
+        "de": "Octavia E. Butler Landing (Jezero)",
+        "es": "Octavia E. Butler Landing (Jezero)",
+        "fr": "Octavia E. Butler Landing (Jezero)"
+      },
+      "summary": {
+        "sv": "Roveren Perseverance landade den 18 februari 2021 (världstid) i Jezero-kratern på Mars, vid den plats som NASA har döpt till Octavia E. Butler Landing. Punkten på kartan är landningsplatsen enligt NASA GISS, och den ligger inom Jezero enligt USGS/IAU Gazetteer. Jezero är kratern; landningsplatsen är en punkt i den.",
+        "en": "The rover Perseverance landed on 18 February 2021 (UT) in Jezero crater on Mars, at the site NASA has named Octavia E. Butler Landing. The point on the map is the landing site according to NASA GISS, and it lies within Jezero according to the USGS/IAU Gazetteer. Jezero is the crater; the landing site is a point inside it.",
+        "de": "Der Rover Perseverance landete am 18. Februar 2021 (Weltzeit) im Jezero-Krater auf dem Mars, an dem Ort, den die NASA Octavia E. Butler Landing genannt hat. Der Punkt auf der Karte ist der Landeplatz nach NASA GISS; er liegt laut USGS/IAU Gazetteer innerhalb von Jezero. Jezero ist der Krater; der Landeplatz ist ein Punkt darin.",
+        "es": "El róver Perseverance aterrizó el 18 de febrero de 2021 (UT) en el cráter Jezero, en Marte, en el lugar que la NASA ha llamado Octavia E. Butler Landing. El punto del mapa es el lugar de aterrizaje según la NASA GISS y, según el Gazetteer del USGS/IAU, está dentro de Jezero. Jezero es el cráter; el lugar de aterrizaje es un punto dentro de él.",
+        "fr": "Le rover Perseverance s’est posé le 18 février 2021 (temps universel) dans le cratère Jezero, sur Mars, à l’endroit que la NASA a baptisé Octavia E. Butler Landing. Le point sur la carte est le site d’atterrissage d’après la NASA GISS, et il se trouve dans Jezero selon le Gazetteer de l’USGS/IAU. Jezero est le cratère ; le site d’atterrissage est un point à l’intérieur."
+      },
+      "sources": [
+        "nasa-nssdca-mars-2020",
+        "wp-octavia-e-butler-landing",
+        "nasa-giss-mars24-landare",
+        "usgs-gazetteer-mars-namn"
+      ],
+      "coordSources": [
+        "nasa-giss-mars24-landare"
+      ],
+      "review": "source-checked",
+      "checkNote": "Punkten är NASA GISS Mars24:s koordinat för Mars 2020 (Perseverance): 77,45° Ö, 18,44° N (\"Octavia E. Butler Landing\"; Mars24-listan uppdaterad 2023-12-09, två decimaler). Wikipedias artikel om platsen ger samma värde (18,44° N, 77,45° Ö) men är inte oberoende av NASA; NSSDCA:s sida för Mars 2020 anger landningen den 18 februari 2021 kl. 20:55 UT (mottagningstid på jorden) i Jezero-kratern men ingen koordinat, och NASA:s sida om namnet anger ingen koordinat i texten. Nivån är därför source-checked, inte two-sources. Punkten ligger inom Jezeros utsträckning i USGS/IAU Gazetteer (kratern har mittpunkt 18,41° N, 77,69° Ö; landningsplatsen ligger i kratern, inte i dess mitt). Kontrollerat 2026-12-18."
+    },
+    {
+      "id": "insight-landningsplats",
+      "eventId": "insight-landar-pa-elysium-planitia",
+      "body": "mars",
+      "coord": [135.62, 4.5],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Elysium Planitia (InSight)",
+        "en": "Elysium Planitia (InSight)",
+        "de": "Elysium Planitia (InSight)",
+        "es": "Elysium Planitia (InSight)",
+        "fr": "Elysium Planitia (InSight)"
+      },
+      "summary": {
+        "sv": "Landaren InSight landade den 26 november 2018 (världstid) i västra Elysium Planitia, en stor slätt nära Mars ekvator. Punkten på kartan är landningsplatsen enligt NASA GISS, och den ligger inom Elysium Planitia enligt USGS/IAU Gazetteer.",
+        "en": "The InSight lander touched down on 26 November 2018 (UT) in western Elysium Planitia, a large plain near the equator of Mars. The point on the map is the landing site according to NASA GISS, and it lies within Elysium Planitia according to the USGS/IAU Gazetteer.",
+        "de": "Die Landeeinheit InSight landete am 26. November 2018 (Weltzeit) im westlichen Elysium Planitia, einer großen Ebene nahe dem Äquator des Mars. Der Punkt auf der Karte ist der Landeplatz nach NASA GISS; er liegt laut USGS/IAU Gazetteer innerhalb des Elysium Planitia.",
+        "es": "El módulo InSight aterrizó el 26 de noviembre de 2018 (UT) en el oeste de Elysium Planitia, una gran llanura cerca del ecuador de Marte. El punto del mapa es el lugar de aterrizaje según la NASA GISS y, según el Gazetteer del USGS/IAU, está dentro de Elysium Planitia.",
+        "fr": "L’atterrisseur InSight s’est posé le 26 novembre 2018 (temps universel) dans l’ouest d’Elysium Planitia, une vaste plaine près de l’équateur de Mars. Le point sur la carte est le site d’atterrissage d’après la NASA GISS, et il se trouve dans Elysium Planitia selon le Gazetteer de l’USGS/IAU."
+      },
+      "sources": [
+        "nasa-nssdca-insight",
+        "wp-insight-lander",
+        "nasa-giss-mars24-landare",
+        "usgs-gazetteer-mars-namn"
+      ],
+      "coordSources": [
+        "nasa-giss-mars24-landare"
+      ],
+      "review": "source-checked",
+      "checkNote": "Punkten är NASA GISS Mars24:s koordinat för InSight: 135,62° Ö, 4,50° N (två decimaler). Wikipedias artikel om InSight anger 4,5024° N, 135,6234° Ö, mätt i bilder av landaren, vilket stämmer med GISS inom 0,003° men inte är en oberoende källa; NSSDCA:s sida för InSight anger bara \"västra Elysium Planitia\" och landningen den 26 november 2018 kl. 19:52:59 UT. Nivån är därför source-checked, inte two-sources. Punkten ligger inom Elysium Planitias utsträckning i USGS/IAU Gazetteer. Kontrollerat 2026-12-18."
+    },
+    {
+      "id": "tianwen-1-landningsplats",
+      "eventId": "tianwen-1-landar-i-utopia-planitia",
+      "body": "mars",
+      "coord": [109.93, 25.07],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Utopia Planitia (Tianwen-1 och Zhurong)",
+        "en": "Utopia Planitia (Tianwen-1 and Zhurong)",
+        "de": "Utopia Planitia (Tianwen-1 und Zhurong)",
+        "es": "Utopia Planitia (Tianwen-1 y Zhurong)",
+        "fr": "Utopia Planitia (Tianwen-1 et Zhurong)"
+      },
+      "summary": {
+        "sv": "Landaren i Kinas Tianwen-1 landade den 14 maj 2021 (världstid) i södra Utopia Planitia på Mars, och roveren Zhurong rullade ut den 22 maj. Punkten på kartan är landningsplatsen enligt NASA GISS, och den ligger inom Utopia Planitia enligt USGS/IAU Gazetteer.",
+        "en": "The lander of China’s Tianwen-1 touched down on 14 May 2021 (UT) in southern Utopia Planitia on Mars, and the rover Zhurong rolled out on 22 May. The point on the map is the landing site according to NASA GISS, and it lies within Utopia Planitia according to the USGS/IAU Gazetteer.",
+        "de": "Die Landeeinheit von Chinas Tianwen-1 landete am 14. Mai 2021 (Weltzeit) im südlichen Utopia Planitia auf dem Mars, und am 22. Mai rollte der Rover Zhurong hinaus. Der Punkt auf der Karte ist der Landeplatz nach NASA GISS; er liegt laut USGS/IAU Gazetteer innerhalb des Utopia Planitia.",
+        "es": "El módulo del Tianwen-1 de China aterrizó el 14 de mayo de 2021 (UT) en el sur de Utopia Planitia, en Marte, y el róver Zhurong salió el 22 de mayo. El punto del mapa es el lugar de aterrizaje según la NASA GISS y, según el Gazetteer del USGS/IAU, está dentro de Utopia Planitia.",
+        "fr": "L’atterrisseur de Tianwen-1, la sonde chinoise, s’est posé le 14 mai 2021 (temps universel) dans le sud d’Utopia Planitia, sur Mars, et le rover Zhurong en est sorti le 22 mai. Le point sur la carte est le site d’atterrissage d’après la NASA GISS, et il se trouve dans Utopia Planitia selon le Gazetteer de l’USGS/IAU."
+      },
+      "sources": [
+        "wp-tianwen-1",
+        "nasa-giss-mars24-landare",
+        "usgs-gazetteer-mars-namn"
+      ],
+      "coordSources": [
+        "nasa-giss-mars24-landare"
+      ],
+      "review": "source-checked",
+      "checkNote": "Punkten är NASA GISS Mars24:s koordinat för Zhurong/Tianwen-1: 109,93° Ö, 25,07° N (två decimaler), med landningen \"sent den 14 maj 2021 (UTC)\" och att roveren sattes ut den 22 maj 2021. Wikipedias artikel om Tianwen-1 anger landaren vid 25,066° N, 109,925° Ö och landningen kl. 23:18 UTC den 14 maj, vilket stämmer med GISS inom 0,005° men är en sekundärkälla. Ingen primär kinesisk källa (CNSA) har öppnats, och NSSDCA:s sida för Tianwen-1 gick inte att öppna; nivån är därför source-checked. Uppskjutningen den 23 juli 2020 från Wenchang står i Wikipedias artikel. Punkten ligger inom Utopia Planitias utsträckning i USGS/IAU Gazetteer. Kontrollerat 2026-12-18."
     }
   ]
 }

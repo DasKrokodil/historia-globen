@@ -3227,5 +3227,8 @@
 "bal-forsta-matchen-kigali-2021":{"place":{"en":"Kigali Arena, Kigali, Rwanda"},"title":{"en":"The first Basketball Africa League game is played in Kigali"},"note":{"title":{"en":"Good to know"}}},
 "cykel-vm-kigali-2025":{"place":{"en":"Kigali, Rwanda"},"title":{"en":"The road cycling World Championships are held in Kigali, the first in Africa"},"note":{"title":{"en":"Good to know"}}},
 "woza-albert-1981":{"place":{"en":"Market Theatre, Johannesburg, South Africa"},"title":{"en":"Woza Albert! is first performed in Johannesburg"},"note":{"title":{"en":"Protest theatre"}}},
-"bangarra-dance-theatre-grundas-1989":{"place":{"en":"Australia"},"title":{"en":"Bangarra Dance Theatre is founded"},"note":{"title":{"en":"The location is the country"}}}
+"bangarra-dance-theatre-grundas-1989":{"place":{"en":"Australia"},"title":{"en":"Bangarra Dance Theatre is founded"},"note":{"title":{"en":"The location is the country"}}},
+"perseverance-landar-i-jezero":{"place":{"en":"Cape Canaveral, Florida, USA (launch)"},"title":{"en":"Perseverance lands in Jezero crater"}},
+"insight-landar-pa-elysium-planitia":{"place":{"en":"Vandenberg Air Force Base (now Space Force Base), California, USA (launch)"},"title":{"en":"InSight lands on Elysium Planitia"}},
+"tianwen-1-landar-i-utopia-planitia":{"place":{"en":"Wenchang Space Launch Site, Hainan, China (launch)"},"title":{"en":"Tianwen-1 lands in Utopia Planitia"}}
 }}
