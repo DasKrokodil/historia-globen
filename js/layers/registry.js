@@ -233,6 +233,14 @@ export class LayerRegistry {
     return new Set(state.compare ? this.entries.filter(e => e.noCompare && state.layers?.[e.id]).map(e => e.id) : []);
   }
 
+  /**
+   * Lagren i Lager som inte gäller i tidsdomänen (#3779, `domains` i lagrets post, #1513): reglaget står grått med en förklaring
+   * ("Gäller inte jordens historia"). I människans läge, som är det enda som finns för besökare, är mängden alltid tom.
+   */
+  notInDomain(state) {
+    return new Set(this.entries.filter(e => e.menu && !appliesIn(e, state.domain)).map(e => e.id));
+  }
+
   /** Teckenförklaringens delar från lagren, ihopslagna till ett objekt. */
   legend(state) {
     return Object.assign({}, ...this.entries.map(e => e.legend?.(state) ?? {}));
