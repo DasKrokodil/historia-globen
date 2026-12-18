@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/rymd@1",
-  "about": "Rymden, etapp 1 (#1527, beslut docs/beslut/2026-11-14-rymden-forsta-steget.md): händelser på jorden som har en plats på en annan himlakropp. En post kopplar en händelse (eventId) till en punkt på himlakroppen (body); händelsens egen location är alltid en jordplats och ändras inte. Knappen Visa på månen i händelsens faktaruta finns bara när händelsen har en post här, och tas filen bort försvinner funktionen. coord är [längd, bredd] i grader på månen (selenografiska koordinater, östlig längd positiv, −180 till 180, samma som kartan i maps; NASA och kartan anger planetocentriska och Gazetteer planetografiska koordinater, som är samma tal på månens referenssfär). Månkoordinater och namn kommer bara ur öppnade källor (NASA och USGS), aldrig ur minnet. review som för händelserna: two-sources bara när en oberoende andra källa ger samma punkt. js/ui/moon.js visar posten i en platt månvy i en dialog.",
+  "about": "Rymden, etapp 1 (#1527, beslut docs/beslut/2026-11-14-rymden-forsta-steget.md; Mars sedan #3738, beslut 2026-12-18-mars-i-dialogen.md): händelser på jorden som har en plats på en annan himlakropp (body: moon eller mars; maps har en karta per himlakropp). En post kopplar en händelse (eventId) till en punkt på himlakroppen (body); händelsens egen location är alltid en jordplats och ändras inte. Knappen Visa på månen i händelsens faktaruta finns bara när händelsen har en post här, och tas filen bort försvinner funktionen. coord är [längd, bredd] i grader på månen (selenografiska koordinater, östlig längd positiv, −180 till 180, samma som kartan i maps; NASA och kartan anger planetocentriska och Gazetteer planetografiska koordinater, som är samma tal på månens referenssfär). Månkoordinater och namn kommer bara ur öppnade källor (NASA och USGS), aldrig ur minnet. review som för händelserna: two-sources bara när en oberoende andra källa ger samma punkt. js/ui/moon.js visar posten i en platt månvy i en dialog.",
   "maps": {
     "moon": {
       "file": "images/rymd/manen-lroc-wac-2048.webp",
@@ -18,6 +18,29 @@
         "de": "Graustufen, bearbeitet, nicht maßstabsgetreu. Aufnahmen von 2009–2011. Gebiete nahe den Polen sind in Ost-West-Richtung stark gedehnt.",
         "es": "Escala de grises, procesada, no a escala. Imágenes de 2009–2011. Las zonas cercanas a los polos aparecen muy estiradas de este a oeste.",
         "fr": "Niveaux de gris, traitée, pas à l’échelle. Images de 2009–2011. Les régions proches des pôles sont très étirées d’est en ouest."
+      }
+    },
+    "mars": {
+      "file": "images/rymd/mars-viking-2048.webp",
+      "width": 2048,
+      "height": 1024,
+      "projection": "equirectangular",
+      "bounds": [
+        -180,
+        -90,
+        180,
+        90
+      ],
+      "source": "usgs-viking-mdim21-color-mosaic",
+      "credit": "USGS Astrogeology Science Center, NASA Ames, Viking Orbiter (MDIM 2.1)",
+      "license": "Public domain",
+      "made": "Förminskad från USGS egen 1 km-version (Mars_Viking_MDIM21_ClrMosaic_1km.jpg, 21 339 × 10 670 pixlar, SHA-256 fdfcd335559c3dc67052b7e8a9565d850e336ac0d1f3ea7f5eb7826ffb44ecb2) till 2048 × 1024 med Pillow (draft och LANCZOS) och sparad som WebP med kvalitet 70 (#3738). Kartan är ekvirektangulär, längd −180 till 180 (östlig längd; USGS och NASA:s landningsplatslistor anger 0–360° Ö, och längder över 180 ska minskas med 360), bredd 90 till −90.",
+      "caption": {
+        "sv": "Färgsatt av NASA Ames, inte verklig färg, bearbetad, inte skalenlig. Områdena nära polerna är kraftigt utdragna på bredden. Den vita fläcken vid Hellas-bäckenet är väder eller frost i Viking-bilderna, inte en landform.",
+        "en": "Colourised by NASA Ames, not true colour, processed, not to scale. Areas near the poles are greatly stretched from east to west. The white patch at the Hellas basin is weather or frost in the Viking images, not a landform.",
+        "de": "Von der NASA Ames eingefärbt, keine echten Farben, bearbeitet, nicht maßstabsgetreu. Gebiete nahe den Polen sind in Ost-West-Richtung stark gedehnt. Der weiße Fleck beim Hellas-Becken ist Wetter oder Frost auf den Viking-Bildern, keine Landform.",
+        "es": "Coloreada por la NASA Ames, no es el color real, procesada, no a escala. Las zonas cercanas a los polos aparecen muy estiradas de este a oeste. La mancha blanca junto a la cuenca Hellas es clima o escarcha en las imágenes Viking, no un accidente del terreno.",
+        "fr": "Colorisée par la NASA Ames, pas en couleurs réelles, traitée, pas à l’échelle. Les régions proches des pôles sont très étirées d’est en ouest. La tache blanche près du bassin d’Hellas est de la météo ou du givre sur les images Viking, pas un relief."
       }
     }
   },

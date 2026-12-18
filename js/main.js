@@ -1091,7 +1091,7 @@ async function start() {
   // till jorden stänger på samma sätt, och fokus går tillbaka till knappen. Dialogen döljer faktarutan och Samtidigt-kortet medan den är öppen.
   const moon = new MoonView({ root: $('moon-dialog'), title: $('moon-title'), body: $('moon-body'), back: $('moon-back'), live: $('moon-live'), app: $('app') }, data);
   const moonButton = () => $('detail').querySelector('[data-moon]');
-  panel.moonFor = e => spaceFor(e.id, 'moon');
+  panel.moonFor = e => spaceFor(e.id); // en himlakropp i taget per händelse: månen eller Mars (#3738)
   // Byter eller stängs faktarutan medan månvyn är öppen (Bakåt och Framåt, en länk), stängs månvyn utan att flytta fokus
   const detailChanged = panel.onDetailChange;
   panel.onDetailChange = open => {
@@ -1099,7 +1099,7 @@ async function start() {
     if (moon.isOpen && (!open || $('detail').dataset.eventId !== moon.eventId)) moon.close(false);
   };
   panel.onMoon = async e => {
-    const item = spaceFor(e.id, 'moon'), map = data.space?.maps?.[item?.body];
+    const item = spaceFor(e.id), map = data.space?.maps?.[item?.body];
     if (!item || !map) return;
     await loadSources().catch(err => console.warn(err)); // källornas titlar; utan dem står "saknas" och vyn fungerar ändå
     if ($('detail').hidden || $('detail').dataset.eventId !== e.id) return; // faktarutan bytte medan källorna laddades
@@ -1109,7 +1109,7 @@ async function start() {
   loadSpace().then(() => {
     // En faktaruta som öppnades innan filen hade laddats får knappen nu
     const id = $('detail').dataset.eventId, e = id && data.byId[id];
-    if (e && !$('detail').hidden && spaceFor(id, 'moon') && !moonButton() && panel.selectedId === id) panel.showDetail(e);
+    if (e && !$('detail').hidden && spaceFor(id) && !moonButton() && panel.selectedId === id) panel.showDetail(e);
   });
   // Ögonblick (#2605, beslut 2026-12-03-ogonblick-pulse.md): knappen Spela ögonblick i faktarutan spelar ringen på kartan (lagret
   // layers/moments.js, på globen och i Platt vy) och lämnar en stilla markering. Inget startar av sig självt, Lugn rörelse ger bara
