@@ -1,0 +1,41 @@
+{
+  "schema": "historia-globen/humor@1",
+  "notes": "Humorläge (#924, #2623, beslut 2026-12-01 och 2026-12-18). Satir med nyckel = händelsens id i data/events.json. Satiren använder bara årtal, namn och påståenden som redan står i händelsen och dess källor; sarkasmen ligger i tonen, aldrig i en ny uppgift. Den räknas aldrig som källkontrollerad. approved: true sätts bara av en människa (DasKrokodil) efter läsning; utan det visas ingenting. Bara svenska och engelska (undantag 2026-11-12). Krig, folkmord, slaveri, sjukdom och död får aldrig en humorvariant; humorn riktas mot maktens och eftervärldens självbild, aldrig mot drabbade.",
+  "humor": {
+    "columbus": {
+      "text": {
+        "sv": "Den 12 oktober 1492 går Columbus expedition i land på en ö som ursprungsbefolkningen kallade Guanahani. Eftervärlden brukar kalla det en upptäckt, ett ganska djärvt ord om en plats där det redan bodde folk som hade ett namn på den.",
+        "en": "On 12 October 1492 Columbus’s expedition goes ashore on an island that the indigenous people called Guanahani. Posterity likes to call this a discovery, a rather bold word for a place where people already lived and already had a name for it."
+      },
+      "approved": false
+    },
+    "cheopspyramiden": {
+      "text": {
+        "sv": "Den stora pyramiden i Giza byggs under cirka 26 år och blir färdig runt 2600 f.Kr. Dateringarna av murbruket sprider sig däremot över 136 år, från 2620 till 2484 f.Kr. Man kan alltså vara ganska exakt om hur länge bygget tog och ganska luftig om när.",
+        "en": "The Great Pyramid at Giza is built over about 26 years and is completed around 2600 BC. The dates from the mortar, however, are spread over 136 years, from 2620 to 2484 BC. So we can be quite precise about how long it took and rather airy about when."
+      },
+      "approved": false
+    },
+    "mammutar-wrangel": {
+      "text": {
+        "sv": "De sista ullhårsmammutarna lever kvar på Wrangelön till runt 2000 f.Kr., flera sekel efter att Cheopspyramiden byggdes. Skolboken lägger dem gärna i olika kapitel, men de delade alltså tidsålder.",
+        "en": "The last woolly mammoths live on Wrangel Island until around 2000 BC, several centuries after the Pyramid of Cheops was built. The school textbook likes to put them in different chapters, but they did share an age."
+      },
+      "approved": false
+    },
+    "eiffeltornet": {
+      "text": {
+        "sv": "Eiffeltornet byggs som mittpunkt för världsutställningen 1889 i Paris och blir klart i slutet av mars 1889. Som mittpunkt är det svårt att missa, vilket väl var meningen.",
+        "en": "The Eiffel Tower is built as the centrepiece of the 1889 World’s Fair in Paris and is completed at the end of March 1889. As a centrepiece it is hard to miss, which was presumably the idea."
+      },
+      "approved": false
+    },
+    "gutenberg": {
+      "text": {
+        "sv": "Gutenberg börjar arbeta på tryckpressen runt 1436 och den räknas som uppfunnen runt 1440. Hans tryckeri i Mainz var länge det enda i Europa, vilket gav en marknadsandel på hundra procent. Källorna är oense om platsen: Mainz omkring 1440 eller Strasbourg omkring 1439.",
+        "en": "Gutenberg begins work on the printing press around 1436 and it is considered invented around 1440. His print shop in Mainz was for a long time the only one in Europe, which gave him a market share of one hundred per cent. The sources disagree about the place: Mainz around 1440 or Strasbourg around 1439."
+      },
+      "approved": false
+    }
+  }
+}

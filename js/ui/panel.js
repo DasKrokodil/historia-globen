@@ -1,7 +1,7 @@
 // "Samtidigt i världen": lista över synliga händelser per världsdel, kategorifilter
 // (i lagermenyn, #120, och som chips ovanför listan, #311) och faktarutan.
 import { buildAreaCurve } from './areacurve.js';
-import { CATEGORIES, CAT, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
+import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { metrePosition } from '../time-metaphor.js';
 import { themeIcon } from './thememenu.js';
@@ -82,6 +82,36 @@ export function turningPointHtml(e, srcById, pending = false, young = false) {
       <h4>${esc(ui('detail.turningPoint.title'))}</h4>
       <p${langAttr(tp.text)}>${esc(t(tp.text))}</p>
       ${srcLine(srcs, false)}
+    </aside>`;
+}
+/**
+ * Samma krig, andra namn (#558, #2610, beslut 2026-11-03): ett krigs namn och periodisering hos olika sidor, var och en med egen källa.
+ * Märkt som experiment. Bara namn och datum, aldrig anspråk eller förskjutna fakta (beslutet 2026-11-03 punkt 2).
+ * Tom text när kriget saknar fältet, när källregistret laddas (pending) eller i en lektion för åk 4–6 (young): experimentet är
+ * inte prövat för den åldern.
+ */
+export function perspectivesHtml(e, srcById, pending = false, young = false) {
+  const list = e?.kind === 'war' ? e.perspectives : null;
+  if (pending || young || !list?.length) return '';
+  const span = p => {
+    const a = Number.isFinite(p.start), b = Number.isFinite(p.end);
+    return a && b ? `${formatYear(p.start)}–${formatYear(p.end)}`
+      : a ? ui('detail.perspectives.from', { start: formatYear(p.start) })
+        : b ? ui('detail.perspectives.to', { end: formatYear(p.end) }) : '';
+  };
+  const rows = list.map(p => {
+    const srcs = (p.sources ?? []).map(id => srcById?.[id]).filter(Boolean);
+    const when = span(p);
+    return `<li class="perspective" data-perspective>
+        <p class="perspective-head"><b${langAttr(p.side)}>${esc(t(p.side))}</b>: <i${langAttr(p.title)}>${esc(t(p.title))}</i>${when ? ` <span class="perspective-when">${esc(when)}</span>` : ''}</p>
+        ${p.note ? `<p class="perspective-note"${langAttr(p.note)}>${esc(t(p.note))}</p>` : ''}
+        ${srcLine(srcs, false)}
+      </li>`;
+  }).join('');
+  return `<aside class="detail-note detail-perspectives" data-perspectives aria-labelledby="perspectives-title-${esc(e.id)}">
+      <h4 id="perspectives-title-${esc(e.id)}">${esc(ui('detail.perspectives.title'))} <span class="experiment-badge">${esc(ui('detail.perspectives.experiment'))}</span></h4>
+      <p class="perspectives-intro">${esc(ui('detail.perspectives.intro'))}</p>
+      <ul class="perspective-list">${rows}</ul>
     </aside>`;
 }
 /**
@@ -320,9 +350,22 @@ function captionLine(caption, kind) {
   return { short, marker };
 }
 
+/**
+ * Grafisk symbol (#3654, beslut 2026-12-14 punkt 9) för en händelse utan bild: händelsens egen ikon, annars kategorins, stor på en
+ * ram i kategorins färg, med märket "Grafisk symbol" synligt i ramen (aldrig "Illustration" eller foto, det är en teckning
+ * som inte visar något som hände). Ikonen är dekoration (alt="" och aria-hidden); händelsens text står under.
+ */
+export function symbolFigure(e) {
+  const icon = e.icon || CAT_ICON[e.category] || 'star';
+  return `<div class="detail-symbol" aria-hidden="true" style="--sym-color:${esc(CAT[e.category]?.color || 'var(--brass)')}">
+    <span class="detail-symbol-badge">${esc(ui('ff.symbol'))}</span>
+    <img src="img/icons/${esc(icon)}.svg" alt="" width="56" height="56">
+  </div>`;
+}
+
 export function figure(e, srcById, evidence = '') {
   const img = e.image;
-  if (!img) return '';
+  if (!img) return symbolFigure(e);
   const caption = t(img.caption);
   const { short, marker } = captionLine(caption, img.kind);
   const credit = imageCredit(e, srcById);
@@ -704,7 +747,7 @@ export class Panel {
       for (const box of boxes) {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'filter'; b.dataset.cat = c.id; b.setAttribute('aria-pressed', 'true');
-        b.innerHTML = `<span class="dot" style="background:${c.color}"></span>${esc(t(c.name))}`;
+        b.innerHTML = `<span class="dot"${CAT_SHAPE[c.id] ? ` data-shape="${CAT_SHAPE[c.id]}"` : ''} style="background:${c.color};--dot:${c.color}"></span>${esc(t(c.name))}`;
         b.addEventListener('click', () => {
           const on = this.filters.has(c.id);
           on ? this.filters.delete(c.id) : this.filters.add(c.id);
@@ -954,7 +997,7 @@ export class Panel {
     const row = (v, name = '') => { const { e, inside, partial } = v; const cat = CAT[e.category] ? t(CAT[e.category].name) : ''; return `
           <li class="event-item${inside ? '' : ' is-near'}${partial ? ' is-partial' : ''}${e.id === this.selectedId ? ' is-selected' : ''}">
             <button type="button" class="event-btn" data-id="${esc(e.id)}" aria-label="${esc([...offset(v), `${formatEventTime(e)}, ${t(e.title)}${cat ? `, ${cat}` : ''}${name ? `, ${regionName(name)}` : ''}`, ...notes(e, partial), reviewLabel(e.review, 'Händelsen')].join(', '))}"${e.id === this.selectedId ? ' aria-current="true"' : ''}>
-              <span class="dot" style="background:${CAT[e.category]?.color}"></span><span class="ttl"${langAttr(e.title)}>${esc(t(e.title))}</span><span class="meta">${cat ? `<span class="cat">${esc(cat)} · </span>` : ''}${esc([...offset(v), formatEventTime(e), t(e.place), ...notes(e, partial)].join(' · '))}</span>
+              <span class="dot"${CAT_SHAPE[e.category] ? ` data-shape="${CAT_SHAPE[e.category]}"` : ''} style="background:${CAT[e.category]?.color};--dot:${CAT[e.category]?.color}"></span><span class="ttl"${langAttr(e.title)}>${esc(t(e.title))}</span><span class="meta">${cat ? `<span class="cat">${esc(cat)} · </span>` : ''}${esc([...offset(v), formatEventTime(e), t(e.place), ...notes(e, partial)].join(' · '))}</span>
             </button>
           </li>`; };
     const present = [...groups].filter(([, vs]) => vs.length);
@@ -1094,6 +1137,7 @@ export class Panel {
       <h3>${esc(t(war.title))}</h3>
       <div class="meta">${esc(formatEventTime(war))} · ${esc(t(war.place))}</div>
       <div class="story">${body}</div>
+      ${perspectivesHtml(war, this.srcById, pending, !!this.youngReaders?.())}
       ${srcLine(srcs, pending)}
       <div class="detail-actions">
         ${reviewRow(war.review, 'Kriget')}
@@ -1692,8 +1736,10 @@ export class Panel {
       ${loading ? loadingHtml() : paras(summaryText, evidence.marker('summary'), langAttr(e.summary))}
       ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud data-speaking="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
+      ${loading ? '' : (this.humorFor?.(e) ?? '')}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
       ${loading ? '' : turningPointHtml(e, this.srcById, pending, !!this.youngReaders?.())}
+      ${loading ? '' : perspectivesHtml(e, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : watchHtml(e)}
       ${e._war ? `<p class="war-link">${esc(ui('detail.partOf'))} <button type="button" class="link-btn" data-goto="${esc(e._war.id)}">${esc(t(e._war.title))}</button></p>` : ''}

@@ -62,6 +62,7 @@ import { createLinkNotice } from './controllers/link-notice.js';
 import { createPresentation } from './controllers/presentation.js';
 import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView, saveView } from './start-view.js';
 import { TeacherGuide } from './ui/teacher.js';
+import { Humor } from './ui/humor.js';
 import { createSurfaces } from './surfaces.js';
 import { areaAt } from './area-lookup.js';
 // Jordens läge (#3778): den dolda förhandsvisningen ?geologi=1; jordens läge är i övrigt avstängt (GEOLOGIC_ENABLED i state.js)
@@ -1106,7 +1107,9 @@ async function start() {
     if (!item || !map) return;
     await loadSources().catch(err => console.warn(err)); // källornas titlar; utan dem står "saknas" och vyn fungerar ändå
     if ($('detail').hidden || $('detail').dataset.eventId !== e.id) return; // faktarutan bytte medan källorna laddades
-    moon.open({ event: e, item, map, year: timeline.year, opener: moonButton });
+    const journey = moments.enabled ? (await loadMoments()).journeys?.find(j => j.event === e.id && isVisibleReview(j.review)) ?? null : null; // schematisk färd (#2607), av med Ögonblick i Lager
+    if ($('detail').hidden || $('detail').dataset.eventId !== e.id) return;
+    moon.open({ event: e, item, map, year: timeline.year, opener: moonButton, journey });
   };
   surfaces.watch('moon', $('moon-dialog'), 'dialog', refocus => moon.close(refocus !== false), { opener: moonButton });
   // Släktträdet (#3782): Visa släktträd i Kortfattat öppnar ett eget ark; en följbar gren börjar följa riket eller landet, med knappen
@@ -1135,6 +1138,10 @@ async function start() {
   const moments = registry.get('moments');
   const momentOf = id => { const m = moments.momentFor(id); return m && { state: moments.eventId === id ? moments.state : 'idle', replay: m.replay && !state.calm }; };
   panel.momentFor = e => momentOf(e.id);
+  // Humorläget (#924, #2623): satirrutan efter faktatexten och kryssrutan i Inställningar; reglerna står i js/humor-policy.js
+  const humor = new Humor({ input: $('settings').querySelector('input[data-humor]'), note: $('settings').querySelector('[data-humor-note]'), store });
+  panel.humorFor = e => humor.blockFor(e);
+  humor.onChange = () => { const id = $('detail').dataset.eventId, e = id && !$('detail').hidden && data.byId[id]; if (e && panel.selectedId === id && !!humor.blockFor(e) !== !!$('detail').querySelector('[data-humor-block]')) panel.showDetail(e); }; // bara när satirrutan kommer eller går
   const shownEvent = () => { const id = $('detail').dataset.eventId; return id && !$('detail').hidden ? data.byId[id] : null; };
   const redrawCard = () => { const e = shownEvent(); if (e && (moments.items.has(e.id) || $('detail').querySelector('[data-moment]'))) panel.showDetail(e); }; // knappen kommer eller går när datan laddats eller lagret slagits av eller på
   moments.onChange = st => {
