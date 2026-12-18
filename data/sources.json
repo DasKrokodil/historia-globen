@@ -9820,6 +9820,7 @@
     {"id": "wp-northern-territory", "title": "Northern Territory – Wikipedia", "url": "https://en.wikipedia.org/wiki/Northern_Territory", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-queensland", "title": "Queensland – Wikipedia", "url": "https://en.wikipedia.org/wiki/Queensland", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-victoria-state", "title": "Victoria (state) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Victoria_(state)", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-shefa-province", "title": "Shefa Province – Wikipedia", "url": "https://en.wikipedia.org/wiki/Shefa_Province", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-shefa-province", "title": "Shefa Province – Wikipedia", "url": "https://en.wikipedia.org/wiki/Shefa_Province", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    { "id": "wp-valparaiso-region", "title": "Valparaíso Region – Wikipedia", "url": "https://en.wikipedia.org/wiki/Valpara%C3%ADso_Region", "license": "CC BY-SA 4.0", "checked": "2026-12-18" }
   ]
 }
