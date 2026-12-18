@@ -115,6 +115,7 @@ js/ui/sources.js      sidan Om källorna (knappen Källor), inklusive Nytt på s
 js/ui/sources-batches.js  källregistret i omgångar (första vyn kort, Visa fler, #3529)
 js/release-notes.js   kontrollerar och ordnar besökarnas releasepunkter (#553)
 js/ui/moon.js         månvyn: Visa på månen öppnar en platt månkarta i en dialog (#1527)
+js/ui/lineage-sheet.js  släktträdet: Visa släktträd i ett rikes faktaruta öppnar ett ark med före-kolumn, riket och efter-kolumn (#3782)
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
 js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt och knapp för presentationsläget (#1315)
 js/url-state.js       adressformatet för delbara länkar och Bakåt/Framåt (#501, #64)
