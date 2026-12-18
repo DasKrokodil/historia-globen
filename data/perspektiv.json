@@ -1,0 +1,238 @@
+{
+  "schema": "historia-globen/perspektiv@1",
+  "notes": "Jämförelser (#128). Kvoten skrivs aldrig här: den räknas fram ur de två värdena i js/perspektiv.js. Varje värde har en öppnad källa.",
+  "perspektiv": [
+    {
+      "id": "cheops-eiffel",
+      "events": [
+        "cheopspyramiden",
+        "eiffeltornet"
+      ],
+      "show": [
+        1889,
+        1895
+      ],
+      "review": "source-checked",
+      "title": {
+        "sv": "Cheopspyramiden och Eiffeltornet",
+        "en": "The Pyramid of Cheops and the Eiffel Tower",
+        "de": "Die Cheops-Pyramide und der Eiffelturm",
+        "es": "La pirámide de Keops y la torre Eiffel",
+        "fr": "La pyramide de Khéops et la tour Eiffel"
+      },
+      "measure": {
+        "sv": "Höjd",
+        "en": "Height",
+        "de": "Höhe",
+        "es": "Altura",
+        "fr": "Hauteur"
+      },
+      "a": {
+        "label": {
+          "sv": "Cheopspyramiden, ursprunglig höjd",
+          "en": "The Pyramid of Cheops, original height",
+          "de": "Cheops-Pyramide, ursprüngliche Höhe",
+          "es": "Pirámide de Keops, altura original",
+          "fr": "Pyramide de Khéops, hauteur d’origine"
+        },
+        "value": 146.6,
+        "unit": {
+          "sv": "m",
+          "en": "m",
+          "de": "m",
+          "es": "m",
+          "fr": "m"
+        },
+        "note": {
+          "sv": "I dag är pyramiden lägre, 138,5 m.",
+          "en": "Today the pyramid is lower, at 138.5 m.",
+          "de": "Heute ist die Pyramide niedriger, 138,5 m.",
+          "es": "Hoy la pirámide es más baja: 138,5 m.",
+          "fr": "Aujourd’hui la pyramide est plus basse : 138,5 m."
+        },
+        "sources": [
+          "wp-great-pyramid"
+        ]
+      },
+      "b": {
+        "label": {
+          "sv": "Eiffeltornet, arkitektonisk höjd",
+          "en": "The Eiffel Tower, architectural height",
+          "de": "Eiffelturm, architektonische Höhe",
+          "es": "Torre Eiffel, altura arquitectónica",
+          "fr": "Tour Eiffel, hauteur architecturale"
+        },
+        "value": 300,
+        "unit": {
+          "sv": "m",
+          "en": "m",
+          "de": "m",
+          "es": "m",
+          "fr": "m"
+        },
+        "note": {
+          "sv": "Utan antennen; med spetsen är tornet i dag 330 m.",
+          "en": "Without the antenna; including the tip the tower is 330 m today.",
+          "de": "Ohne Antenne; mit der Spitze ist der Turm heute 330 m hoch.",
+          "es": "Sin la antena; con la punta, la torre mide hoy 330 m.",
+          "fr": "Sans l’antenne ; avec la pointe, la tour fait aujourd’hui 330 m."
+        },
+        "sources": [
+          "wp-eiffel-tower"
+        ]
+      }
+    },
+    {
+      "id": "atlanten-columbus-lindbergh",
+      "events": [
+        "columbus",
+        "lindberghs-flygning-new-york-paris-1927"
+      ],
+      "show": [
+        1492,
+        1496
+      ],
+      "review": "source-checked",
+      "title": {
+        "sv": "Över Atlanten 1492 och 1927",
+        "en": "Across the Atlantic in 1492 and 1927",
+        "de": "Über den Atlantik 1492 und 1927",
+        "es": "El Atlántico en 1492 y en 1927",
+        "fr": "L’Atlantique en 1492 et en 1927"
+      },
+      "measure": {
+        "sv": "Tid över Atlanten",
+        "en": "Time to cross the Atlantic",
+        "de": "Zeit für die Atlantiküberquerung",
+        "es": "Tiempo de travesía del Atlántico",
+        "fr": "Durée de la traversée de l’Atlantique"
+      },
+      "a": {
+        "label": {
+          "sv": "Columbus, från La Gomera till landstigningen",
+          "en": "Columbus, from La Gomera to landfall",
+          "de": "Kolumbus, von La Gomera bis zur Landung",
+          "es": "Colón, de La Gomera hasta el desembarco",
+          "fr": "Colomb, de La Gomera à l’arrivée"
+        },
+        "value": 864,
+        "unit": {
+          "sv": "timmar",
+          "en": "hours",
+          "de": "Stunden",
+          "es": "horas",
+          "fr": "heures"
+        },
+        "note": {
+          "sv": "Avresa 6 september, landstigning 12 oktober 1492: 36 dygn.",
+          "en": "Departure 6 September, landfall 12 October 1492: 36 days.",
+          "de": "Abfahrt am 6. September, Landung am 12. Oktober 1492: 36 Tage.",
+          "es": "Salida el 6 de septiembre, desembarco el 12 de octubre de 1492: 36 días.",
+          "fr": "Départ le 6 septembre, arrivée le 12 octobre 1492 : 36 jours."
+        },
+        "sources": [
+          "wp-columbus"
+        ]
+      },
+      "b": {
+        "label": {
+          "sv": "Lindbergh, New York–Paris 1927",
+          "en": "Lindbergh, New York–Paris 1927",
+          "de": "Lindbergh, New York–Paris 1927",
+          "es": "Lindbergh, Nueva York–París 1927",
+          "fr": "Lindbergh, New York–Paris 1927"
+        },
+        "value": 33.5,
+        "unit": {
+          "sv": "timmar",
+          "en": "hours",
+          "de": "Stunden",
+          "es": "horas",
+          "fr": "heures"
+        },
+        "note": {
+          "sv": "33 timmar och 30 minuter utan mellanlandning.",
+          "en": "33 hours 30 minutes without a stop.",
+          "de": "33 Stunden und 30 Minuten ohne Zwischenlandung.",
+          "es": "33 horas y 30 minutos sin escalas.",
+          "fr": "33 heures et 30 minutes sans escale."
+        },
+        "sources": [
+          "wp-spirit-of-st-louis"
+        ]
+      }
+    },
+    {
+      "id": "wright-boeing-747",
+      "events": [
+        "wright"
+      ],
+      "show": [
+        1903,
+        1907
+      ],
+      "review": "source-checked",
+      "title": {
+        "sv": "Wrightbröders första flygning och en Boeing 747",
+        "en": "The Wright brothers’ first flight and a Boeing 747",
+        "de": "Der erste Flug der Brüder Wright und eine Boeing 747",
+        "es": "El primer vuelo de los hermanos Wright y un Boeing 747",
+        "fr": "Le premier vol des frères Wright et un Boeing 747"
+      },
+      "measure": {
+        "sv": "Sträcka respektive vingbredd",
+        "en": "Distance and wingspan",
+        "de": "Strecke bzw. Spannweite",
+        "es": "Distancia y envergadura",
+        "fr": "Distance et envergure"
+      },
+      "a": {
+        "label": {
+          "sv": "Boeing 747-100, vingspann",
+          "en": "Boeing 747-100, wingspan",
+          "de": "Boeing 747-100, Spannweite",
+          "es": "Boeing 747-100, envergadura",
+          "fr": "Boeing 747-100, envergure"
+        },
+        "value": 59.6,
+        "unit": {
+          "sv": "m",
+          "en": "m",
+          "de": "m",
+          "es": "m",
+          "fr": "m"
+        },
+        "sources": [
+          "wp-boeing-747"
+        ]
+      },
+      "b": {
+        "label": {
+          "sv": "Wright Flyers första flygning 1903",
+          "en": "The first flight of the Wright Flyer, 1903",
+          "de": "Erster Flug des Wright Flyer, 1903",
+          "es": "Primer vuelo del Wright Flyer, 1903",
+          "fr": "Premier vol du Wright Flyer, 1903"
+        },
+        "value": 37,
+        "unit": {
+          "sv": "m",
+          "en": "m",
+          "de": "m",
+          "es": "m",
+          "fr": "m"
+        },
+        "note": {
+          "sv": "120 fot, flygningen varade 12 sekunder.",
+          "en": "120 feet; the flight lasted 12 seconds.",
+          "de": "120 Fuß; der Flug dauerte 12 Sekunden.",
+          "es": "120 pies; el vuelo duró 12 segundos.",
+          "fr": "120 pieds ; le vol a duré 12 secondes."
+        },
+        "sources": [
+          "wp-wright-flyer"
+        ]
+      }
+    }
+  ]
+}

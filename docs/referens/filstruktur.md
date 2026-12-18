@@ -64,6 +64,7 @@ js/layers/religions.js lager: religioner som områden, med symboler i områdena 
 js/layers/wars.js     lager: krigsområden runt krigets slag
 js/layers/events.js   punktlager: händelser
 js/layers/lines.js    linjelager: vägar och resor som ritas fram över tiden (#38)
+js/perspektiv.js      I perspektiv (#128): kvoten ur de två värdena och korten för Visste du?-kortet
 js/layers/images.js   bildlager: tidsstyrda rasterbilder ur data/bildlager.json på kartans lagerbild (#54, #1325)
 js/layers/discovery.js upptäcktsvyn: gammal kartstil, havsmonster och dimma som resorna lyfter (#101)
 js/layers/spread.js   människans spridning: antagna områden och vågor i förhistorien som tolkningar (#1094)
@@ -139,6 +140,7 @@ data/missuppfattningar.json vanliga historiska missuppfattningar: påstående, v
 data/platser.json          platser: kort om platsers historia med dagens gräns som kontur, följs i Fokus (#579); gränserna hämtas med tools/platser_gransar.py ur Natural Earth
 data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal
 data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från början (#872); byggs med tools/europa_dimma.py ur Natural Earth
+data/perspektiv.json  I perspektiv: jämförelser med två led, värde och källa; kvoten räknas i js/perspektiv.js (#128)
 data/bildlager.json   bildlager: tidsstyrda rasterbilder och deras källor, bland annat nattljus och istidens kust (#54, #1325)
 data/teman.json        teman: namngivna urval av händelser som följs i Fokus (#398); innehåller temat Teknik (#105)
 data/perioder.json    epoker i fyra indelningar: Lgr22 (fem perioder), Nordens forntid (stenålder, bronsålder, järnålder enligt Historiska museet), antiken och industrialiseringen, med årtal, källa och förenklingstext; epokknapparna i intervallformuläret läser den (#845, #965)

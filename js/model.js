@@ -649,7 +649,7 @@ function mergeLanguages(docs, key, target) {
 let DATA = null; // det loadAll() returnerade; de senare laddningarna fyller i samma objekt
 
 export async function loadAll() {
-  const [events, funfacts, land, empires, styles, discovery, imageLayers] = await Promise.all([
+  const [events, funfacts, land, empires, styles, discovery, imageLayers, perspektiv] = await Promise.all([
     getJSON('data/genererat/handelser.json'),
     getJSON('data/funfacts.json'),
     getJSON('data/land.json'),
@@ -658,6 +658,8 @@ export async function loadAll() {
     // Upptäcktsvyn (#101): liten fil; saknas den fungerar sidan ändå, utan upptäcktsvyn
     getJSON('data/upptackt.json').catch(err => { console.warn('Upptäcktsvyn kunde inte laddas', err); return null; }),
     getJSON('data/bildlager.json').catch(err => { console.warn('Bildlagren kunde inte laddas', err); return { layers: [] }; }),
+    // "I perspektiv" (#128): liten fil; saknas den fungerar sidan ändå, utan jämförelserna
+    getJSON('data/perspektiv.json').catch(err => { console.warn('Jämförelserna kunde inte laddas', err); return { perspektiv: [] }; }),
   ]);
   const byId = Object.fromEntries(events.events.map(e => [e.id, e]));
   // Språkfilerna för händelserna och rikena (#675) läggs på innan något annat räknas ut
@@ -690,7 +692,7 @@ export async function loadAll() {
   // De finns i byId (faktarutan, sökningen, teman) och i globalEvents, som rutan Hela jorden visar (js/ui/global-box.js).
   const { local, global } = splitGlobal(events.events);
   DATA = {
-    events: local, globalEvents: global, byId, funfacts: funfacts.funfacts, land,
+    events: local, globalEvents: global, byId, funfacts: funfacts.funfacts, perspektiv: perspektiv.perspektiv ?? [], land,
     // Källregistret laddas vid första klick (loadSources); sources och srcById fylls i då, i samma objekt och lista
     sources: [], srcById: {},
     // Händelsernas långa fält (sammanfattning, källor, bild, berättelse) ligger per period (loadEventDetails)

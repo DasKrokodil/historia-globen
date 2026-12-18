@@ -45,7 +45,7 @@
     { "id": "wikidata-huvudstad-lander", "title": "Wikidata, egenskapen huvudstad (P36) för dagens länder, hämtad med en SPARQL-fråga på landets ISO-kod (P299); stadens post står i fältet wikidata (#3182)", "url": "https://www.wikidata.org/wiki/Property:P36", "license": "CC0", "checked": "2026-12-10" },
     { "id": "wp-list-of-former-national-capitals", "title": "List of former national capitals – Wikipedia (versionen 1389835485, läst i sin helhet 2026-12-10): tidigare huvudstäder med årtal (#3182, steg 2)", "url": "https://en.wikipedia.org/wiki/List_of_former_national_capitals", "license": "CC BY-SA 4.0", "checked": "2026-12-10" },
     { "id": "natural-earth-huvudstader", "title": "Natural Earth 1:10m Populated Places 5.1.2 (ne_10m_populated_places), fälten FEATURECLA, ADM0CAP och CAPIN: dagens huvudstäder, namn och läge (#3182)", "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/", "license": "Public domain", "checked": "2026-12-10" },
-    { "id": "wp-great-pyramid", "title": "Great Pyramid of Giza – Wikipedia", "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza", "license": "CC BY-SA 4.0", "checked": "2026-10-28" },
+    { "id": "wp-great-pyramid", "title": "Great Pyramid of Giza – Wikipedia", "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
     { "id": "wp-wrangel", "title": "Wrangel Island – Wikipedia", "url": "https://en.wikipedia.org/wiki/Wrangel_Island", "license": "CC BY-SA 4.0", "checked": "2026-10-28" },
     { "id": "pmc-pecnerova-2017", "title": "Pečnerová m.fl. 2017: Mitogenome evolution in the last surviving woolly mammoth population (Evolution Letters, via PMC)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6121868/", "license": "CC BY 4.0", "checked": "2026-10-29" },
     { "id": "wp-qin-unification", "title": "Qin's wars of unification – Wikipedia", "url": "https://en.wikipedia.org/wiki/Qin%27s_wars_of_unification", "license": "CC BY-SA 4.0", "checked": "2026-10-31" },
@@ -211,7 +211,7 @@
     { "id": "wp-blockade-of-biafra", "title": "Blockade of Biafra – Wikipedia", "url": "https://en.wikipedia.org/wiki/Blockade_of_Biafra", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "wp-operation-tail-wind", "title": "Operation Tail-Wind – Wikipedia", "url": "https://en.wikipedia.org/wiki/Operation_Tail-Wind", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "wp-black-death", "title": "Black Death – Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Death", "license": "CC BY-SA 4.0", "checked": "2026-11-13" },
-    { "id": "wp-columbus", "title": "Voyages of Christopher Columbus – Wikipedia", "url": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus", "license": "CC BY-SA 4.0", "checked": "2026-10-28" },
+    { "id": "wp-columbus", "title": "Voyages of Christopher Columbus – Wikipedia", "url": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
     { "id": "wp-columbus-fjarde-resan", "title": "Fourth voyage of Columbus – Wikipedia", "url": "https://en.wikipedia.org/wiki/Fourth_voyage_of_Columbus", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "eb1911-columbus", "title": "Columbus, Christopher – Encyclopædia Britannica, 11:e upplagan 1911 (Wikisource)", "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Columbus,_Christopher", "license": "Public domain", "checked": "2026-10-30" },
     { "id": "major-select-letters-1870", "title": "R. H. Major (red.), Select Letters of Christopher Columbus, Hakluyt Society 1870 (med Chancas brev om andra resan) – Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/77820", "license": "Public domain", "checked": "2026-11-13" },
@@ -353,7 +353,7 @@
     { "id": "wp-real-felipe", "title": "Real Felipe Fortress – Wikipedia", "url": "https://en.wikipedia.org/wiki/Real_Felipe_Fortress", "license": "CC BY-SA 4.0", "checked": "2026-10-29" },
     { "id": "wp-nintendo", "title": "Nintendo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Nintendo", "license": "CC BY-SA 4.0", "checked": "2026-10-28" },
     { "id": "wp-kyoto", "title": "Kyoto – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kyoto", "license": "CC BY-SA 4.0", "checked": "2026-10-28" },
-    { "id": "wp-eiffel-tower", "title": "Eiffel Tower – Wikipedia", "url": "https://en.wikipedia.org/wiki/Eiffel_Tower", "license": "CC BY-SA 4.0", "checked": "2026-10-28" },
+    { "id": "wp-eiffel-tower", "title": "Eiffel Tower – Wikipedia", "url": "https://en.wikipedia.org/wiki/Eiffel_Tower", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
     { "id": "wp-battle-of-kadesh", "title": "Battle of Kadesh – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Kadesh", "license": "CC BY-SA 4.0", "checked": "2026-10-31" },
     { "id": "wp-ramesses-ii", "title": "Ramesses II – Wikipedia", "url": "https://en.wikipedia.org/wiki/Ramesses_II", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "wp-kadesh-syria", "title": "Kadesh (Syria) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kadesh_(Syria)", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
@@ -8869,7 +8869,7 @@
     {"id": "wp-treaty-of-bern", "title": "Treaty of Bern – Wikipedia", "url": "https://en.wikipedia.org/wiki/Treaty_of_Bern", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wp-universal-postal-union", "title": "Universal Postal Union – Wikipedia", "url": "https://en.wikipedia.org/wiki/Universal_Postal_Union", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wp-trans-australian-railway", "title": "Trans-Australian Railway – Wikipedia", "url": "https://en.wikipedia.org/wiki/Trans-Australian_Railway", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
-    {"id": "wp-spirit-of-st-louis", "title": "Spirit of St. Louis – Wikipedia", "url": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "wp-spirit-of-st-louis", "title": "Spirit of St. Louis – Wikipedia", "url": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-telstar-1", "title": "Telstar 1 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Telstar_1", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wp-intelsat-i", "title": "Intelsat I – Wikipedia", "url": "https://en.wikipedia.org/wiki/Intelsat_I", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wp-diolkos", "title": "Diolkos – Wikipedia", "url": "https://en.wikipedia.org/wiki/Diolkos", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
@@ -10036,6 +10036,8 @@
     {"id": "wp-port-melbourne", "title": "Port Melbourne – Wikipedia", "url": "https://en.wikipedia.org/wiki/Port_Melbourne", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-hendra-virus", "title": "Hendra virus – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hendra_virus", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-hendra-queensland", "title": "Hendra, Queensland – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hendra,_Queensland", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "pvs-launching-hokulea-emory", "title": "Launching Hōkūle'a – Kenneth P. Emory (Polynesian Voyaging Society, arkiv)", "url": "https://archive.hokulea.com/ike/kalai_waa/launching_hokulea.html", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-12-18"}
+    {"id": "pvs-launching-hokulea-emory", "title": "Launching Hōkūle'a – Kenneth P. Emory (Polynesian Voyaging Society, arkiv)", "url": "https://archive.hokulea.com/ike/kalai_waa/launching_hokulea.html", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-12-18"},
+    {"id": "wp-wright-flyer", "title": "Wright Flyer – Wikipedia", "url": "https://en.wikipedia.org/wiki/Wright_Flyer", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-boeing-747", "title": "Boeing 747 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Boeing_747", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }
