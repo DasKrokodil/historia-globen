@@ -25473,6 +25473,40 @@ async function run(browser, vp) {
     }
   });
 
+  // Mars landningsplatser (#3739): Viking 1 och Curiosity har knappen Visa på Mars i de verkliga datan, och markören ligger på posten i rymd.json
+  // (längden 0–360° Ö i källan är omräknad till kartans −180 till 180, så Viking 1 ligger vänster om mitten och Curiosity höger om den).
+  await check('månvyn: Mars landningsplatser (#3739, #1527): Viking 1 och Curiosity har Visa på Mars och markören ligger på posten', async () => {
+    const doc = await (await context.request.get(`${BASE}data/rymd.json`)).json();
+    for (const [event, year] of [['viking-1-landar-pa-mars', 1976], ['curiosity-landar-i-galekratern', 2012]]) {
+      const item = doc.items.find(i => i.eventId === event && i.body === 'mars');
+      if (!item) throw new Error(`${event} saknar post i rymd.json`);
+      const { mp, mpAw, errs, open } = await moonPage(`mars-${year}`, false, `y=${year}&l=events`);
+      try {
+        await mp.waitForSelector(`#event-list .event-btn[data-id="${event}"]`, { state: 'attached', timeout: T.step });
+        await open(event);
+        const btn = mp.locator('#detail [data-moon]');
+        await btn.waitFor({ state: 'visible', timeout: T.step });
+        if ((await btn.textContent()).trim() !== 'Visa på Mars') throw new Error(`${event}: knappen heter "${await btn.textContent()}"`);
+        await btn.click();
+        await mp.waitForFunction(() => { const i = document.querySelector('#moon-body .moon-img'); return i && i.complete && i.naturalWidth > 0 && !i.hidden; }, null, { timeout: T.step });
+        const got = await mp.evaluate(() => {
+          const f = document.querySelector('#moon-body [role="img"]'), m = document.querySelector('#moon-body .moon-marker');
+          const fr = f.getBoundingClientRect(), mr = m.getBoundingClientRect();
+          return { x: (mr.left + mr.width / 2 - fr.left) / fr.width, y: (mr.top + mr.height / 2 - fr.top) / fr.height,
+            band: document.querySelector('.moon-band').textContent, place: document.querySelector('#moon-body [data-moon-place]').textContent, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+        });
+        if (Math.abs(got.x - (item.coord[0] + 180) / 360) > 0.01 || Math.abs(got.y - (90 - item.coord[1]) / 180) > 0.01) throw new Error(`${event}: markören ligger fel: ${got.x.toFixed(3)}, ${got.y.toFixed(3)}`);
+        if (!/^Mars/.test(got.band) || !/Landningsplats/.test(got.place)) throw new Error(`${event}: ${JSON.stringify(got)}`);
+        if (got.overflow > 0) throw new Error(`${event}: horisontell scroll ${got.overflow} px`);
+        errs.push(...mpAw.settle());
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally {
+        await mp.close();
+      }
+    }
+    return 'Viking 1 och Curiosity: knappen, bandet, platsen i listan och markören stämmer med posten';
+  });
+
   // #3722 (del av #1877, beslut 2026-12-15-forstudie-svar-1877 punkt 12): temat Människoarter. Artbrickor med märke (form och bokstav), alfabetiskt,
   // minst 44 px höga, aria-pressed, ett kort per vald art, och en art med fynd före reglagets början har noten och en knapp till tidslinjens början.
   await check('temat Människoarter: artbrickor med märke, aria-pressed, kort och fynd före tidslinjens början (#3722)', async () => {
