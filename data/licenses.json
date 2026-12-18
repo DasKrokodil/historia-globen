@@ -225,6 +225,12 @@
       ]
     },
     {
+      "license": "CC BY (enligt sidans fotnot)",
+      "sourceIds": [
+        "owid-human-height"
+      ]
+    },
+    {
       "license": "CC BY 1.0",
       "sourceIds": [
         "commons-bild-kulturrevolutionen",
@@ -11605,6 +11611,7 @@
       "license": "© Smithsonian (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "si-humanorigins-afarensis",
+        "si-humanorigins-floresiensis",
         "si-humanorigins-ramidus"
       ]
     },

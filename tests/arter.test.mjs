@@ -50,16 +50,30 @@ test('tidsaxeln avser fynden, med särskild nollpunkt för kalibrerat BP (#2158)
 test('längd och vikt är spann med antal, källa och text på fem språk, och bara för arter med öppnad källa (#3725)', () => {
   const sources = new Set(read('sources').sources.map(s => s.id));
   const withSize = species.filter(s => s.size).map(s => s.id).sort();
-  assert.deepEqual(withSize, ['homo-erectus', 'neandertalare', 'sapiens']);
+  assert.deepEqual(withSize, ['homo-erectus', 'homo-floresiensis', 'neandertalare', 'sapiens']);
   for (const s of species.filter(s => s.size)) {
     for (const id of s.size.sources) assert.ok(sources.has(id), s.id + ': ' + id);
     for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(s.size.scope[lang]?.trim(), s.id + ': ' + lang);
     for (const key of ['height', 'mass']) {
       const m = s.size[key];
-      assert.ok(m.lo > 0 && m.hi > m.lo && Number.isInteger(m.n) && m.n > 0, s.id + ' ' + key);
+      assert.ok(m.lo > 0 && m.hi >= m.lo && Number.isInteger(m.n) && m.n > 0, s.id + ' ' + key);
+      if (m.lo === m.hi) assert.equal(m.n, 1, s.id + ' ' + key + ': ett värde betyder en individ');
     }
   }
   // Källvärdena ur Will m.fl. 2017, tabell 3 och 4
   const sap = species.find(s => s.id === 'sapiens').size;
   assert.deepEqual([sap.height.lo, sap.height.hi, sap.height.n, sap.mass.lo, sap.mass.hi, sap.mass.n], [144.8, 191.6, 60, 42.7, 91.3, 57]);
+});
+
+test('nutida referens för kroppskonturerna har källa, text på fem språk och ritas mellan kvinnors och mäns medel (#3725)', () => {
+  const doc = read('arter');
+  const sources = new Set(read('sources').sources.map(s => s.id));
+  const r = doc.reference;
+  assert.deepEqual([r.height.women, r.height.men, r.height.drawn], [159, 171, 165]);
+  assert.equal(r.height.drawn, (r.height.women + r.height.men) / 2);
+  for (const id of r.sources) assert.ok(sources.has(id), id);
+  for (const lang of ['sv', 'en', 'de', 'es', 'fr']) { assert.ok(r.label[lang]?.trim(), lang); assert.ok(r.scope[lang]?.trim(), lang); }
+  // Smithsonian: LB1-skelettet, ett värde per mått
+  const fl = species.find(s => s.id === 'homo-floresiensis').size;
+  assert.deepEqual([fl.height.lo, fl.height.hi, fl.height.n, fl.mass.lo, fl.mass.hi, fl.mass.n], [106, 106, 1, 30, 30, 1]);
 });

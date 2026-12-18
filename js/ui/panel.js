@@ -170,8 +170,29 @@ export function speciesTimelineBand(start, end, { from, to }) {
   return { left: (left - from) / (to - from) * 100, width: (right - left) / (to - from) * 100, point: start === end };
 }
 
-/** En kolumn per vald art, ett fält per rad. Längd och vikt (#3725) som text: spann, antal individer och "uppskattat", med en rad om vad måtten gäller; inga konturer eller rekonstruktioner. */
-export function speciesComparisonHtml(rows, axis, srcById = {}) {
+/**
+ * Kroppskontur (#3725): en och samma schematiska människoform för alla, skalad rakt upp och ned efter längden i cm, så att formen inte
+ * påstår något om proportioner. Bredvid står den nutida referensen (grå) på samma längdskala, 0–200 cm. Rent dekor: aria-hidden, tabellens text är alternativet.
+ */
+const BODY_PATH = 'M-13 -82H13L17 -50H13.5L11 -72L9.5 -48L8 0H1.5L0.8 -44H-0.8L-1.5 0H-8L-9.5 -48L-11 -72L-13.5 -50H-17Z';
+export function bodyOutlineSvg(cm, referenceCm, color = 'currentColor') {
+  if (!Number.isFinite(cm) || cm <= 0) return '';
+  const base = 206, figure = (height, x, attrs) => `<g transform="translate(${x} ${base}) scale(${height / 100})"${attrs}><circle cx="0" cy="-93" r="7"/><path d="${BODY_PATH}"/></g>`;
+  const ticks = [0, 50, 100, 150, 200].map(v => `<line x1="24" x2="126" y1="${base - v}" y2="${base - v}" class="species-shape-tick"/><text x="21" y="${base - v + 3.5}" text-anchor="end" class="species-shape-label">${v}</text>`).join('');
+  const ref = Number.isFinite(referenceCm) && referenceCm > 0 ? figure(referenceCm, 50, ' class="species-shape-ref"') : '';
+  return `<svg class="species-shape" viewBox="0 0 130 214" role="presentation" aria-hidden="true" focusable="false">${ticks}${ref}${figure(cm, 98, ` class="species-shape-fig" style="--shape-color:${esc(color)}"`)}</svg>`;
+}
+
+/** Teckenförklaringen till kroppskonturerna (#3725): ligger under tabellramen och inte i den, så att artnamnen i ramens övre kant ligger kvar när tabellen rullas. */
+export function speciesShapeKeyHtml(reference, srcById = {}) {
+  if (!reference) return '';
+  const links = (reference.sources ?? []).map(id => srcById[id]).filter(Boolean).map(source => ` ${sourceLink(source)}`).join('');
+  return `<div class="species-compare-shape-key"><p>${esc(ui('speciesCompare.shapeKey', { label: t(reference.label) }))}</p>
+    <p class="species-size-scope"${langAttr(reference.scope)}>${esc(t(reference.scope))}${links}</p></div>`;
+}
+
+/** En kolumn per vald art, ett fält per rad. Längd och vikt (#3725) som text: spann, antal individer och "uppskattat", med en rad om vad måtten gäller; kroppskonturer (#3725) bara för arter med längd, aldrig rekonstruktioner. */
+export function speciesComparisonHtml(rows, axis, srcById = {}, reference = null) {
   const chosen = [...rows].sort((a, b) => t(a.name).localeCompare(t(b.name), LANG));
   const missing = () => esc(ui('speciesCompare.missing'));
   const text = value => value ? `<span${langAttr(value)}>${esc(t(value))}</span>` : missing();
@@ -187,7 +208,15 @@ export function speciesComparisonHtml(rows, axis, srcById = {}) {
   const size = (key, unit) => s => {
     const m = s.size?.[key];
     if (!m) return missing();
-    return `<span class="species-size">${esc(ui('speciesCompare.sizeValue', { lo: number(m.lo), hi: number(m.hi), unit, n: m.n }))}</span><p class="species-size-scope"${langAttr(s.size.scope)}>${esc(t(s.size.scope))}</p>`;
+    const value = m.lo === m.hi ? ui('speciesCompare.sizeOne', { value: number(m.lo), unit }) : ui('speciesCompare.sizeValue', { lo: number(m.lo), hi: number(m.hi), unit, n: m.n });
+    return `<span class="species-size">${esc(value)}</span><p class="species-size-scope"${langAttr(s.size.scope)}>${esc(t(s.size.scope))}</p>`;
+  };
+  // Kroppskontur (#3725): schematisk, samma kroppsform för alla, skalad efter spannets mitt, bredvid nutida referens på samma längdskala. Bara för arter med längd.
+  const shape = s => {
+    const m = s.size?.height;
+    if (!m) return missing();
+    const cm = (m.lo + m.hi) / 2;
+    return `${bodyOutlineSvg(cm, reference?.height?.drawn, s.color)}<p class="species-size-scope">${esc(ui('speciesCompare.shapeCaption', { cm: number(cm) }))}</p>`;
   };
   const note = s => s.note ? `<div class="species-compare-note${s.note.kind === 'disagreement' ? ' species-compare-disagreement' : ''}"><strong${langAttr(s.note.title)}>${esc(t(s.note.title))}</strong><p${langAttr(s.note.text)}>${esc(t(s.note.text))}</p></div>` : missing();
   const sources = s => {
@@ -197,7 +226,7 @@ export function speciesComparisonHtml(rows, axis, srcById = {}) {
   return `<table class="species-compare-table" style="--species-columns:${chosen.length}">
     <caption id="species-compare-caption">${esc(ui('speciesCompare.caption'))}</caption>
     <thead><tr><th scope="col">${esc(ui('speciesCompare.field'))}</th>${chosen.map(s => `<th scope="col">${speciesMark(s.marker, s.color)}<span${langAttr(s.name)}>${esc(t(s.name))}</span></th>`).join('')}</tr></thead>
-    <tbody>${row('speciesCompare.time', time)}${row('speciesCompare.height', size('height', 'cm'))}${row('speciesCompare.mass', size('mass', 'kg'))}${row('speciesCompare.find', s => text(s.find))}${row('speciesCompare.dating', s => text(s.dating))}${row('speciesCompare.place', s => text(s.place))}${row('speciesCompare.note', note)}${row('speciesCompare.sources', sources)}</tbody></table>`;
+    <tbody>${row('speciesCompare.time', time)}${row('speciesCompare.height', size('height', 'cm'))}${row('speciesCompare.mass', size('mass', 'kg'))}${reference ? row('speciesCompare.shape', shape) : ''}${row('speciesCompare.find', s => text(s.find))}${row('speciesCompare.dating', s => text(s.dating))}${row('speciesCompare.place', s => text(s.place))}${row('speciesCompare.note', note)}${row('speciesCompare.sources', sources)}</tbody></table>`;
 }
 
 /** Börjar händelsen före tidslinjens första år (#942)? Reglaget kan då inte stå på dess första år. */
@@ -1311,7 +1340,8 @@ export class Panel {
         <p class="species-compare-status" data-species-compare-status role="status" aria-live="polite"></p>
         <p class="species-compare-axis">${esc(ui('speciesCompare.axis', { from: formatYear(species.axis.from), to: formatYear(species.axis.to) }))}</p>
         <p class="species-compare-scroll-hint">${esc(ui('speciesCompare.scroll'))}</p>
-        <div id="species-compare-scroll" class="species-compare-scroll" data-species-compare-scroll tabindex="0" role="region" aria-labelledby="species-compare-caption"></div>`;
+        <div id="species-compare-scroll" class="species-compare-scroll" data-species-compare-scroll tabindex="0" role="region" aria-labelledby="species-compare-caption"></div>
+        <div data-species-compare-key></div>`;
       box.querySelector('[data-species-compare-back]').addEventListener('click', () => {
         box.hidden = true; list.hidden = false;
         opener.setAttribute('aria-expanded', 'false');
@@ -1342,7 +1372,8 @@ export class Panel {
       button.setAttribute('aria-disabled', String(on ? ids.size === 2 : ids.size === 4));
     }
     box.querySelector('[data-species-compare-status]').textContent = ui('speciesCompare.selected', { n: ids.size });
-    box.querySelector('[data-species-compare-scroll]').innerHTML = speciesComparisonHtml(species.rows.filter(s => ids.has(s.id)), species.axis, this.srcById);
+    box.querySelector('[data-species-compare-scroll]').innerHTML = speciesComparisonHtml(species.rows.filter(s => ids.has(s.id)), species.axis, this.srcById, species.reference ?? null);
+    box.querySelector('[data-species-compare-key]').innerHTML = speciesShapeKeyHtml(species.reference ?? null, this.srcById);
   }
 
   /** Raderna "Det här ingår" i temakortet (#3465) ritas om efter ett val (växeln för linjerna eller lagret), utan att kortet ritas om och utan att fokus flyttas. */
