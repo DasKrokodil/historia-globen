@@ -1814,6 +1814,8 @@
 "kinabarken-och-grevinnan-av-chinchon-1638":{"place":{"es":"Lima, Virreinato del Perú (hoy Perú)"},"title":{"es":"La historia de la condesa de Chinchón y la quina"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "gottorpglobens-bygge-1650":{"place":{"es":"Castillo de Gottorf, cerca de Schleswig, Schleswig-Holstein, Alemania"},"title":{"es":"La construcción del globo de Gottorf"}},
 "sankt-petersburg-grundas-1703":{"place":{"es":"San Petersburgo, Rusia"},"title":{"es":"Se funda San Petersburgo"}},
+"new-orleans-grundas-1718":{"place":{"es":"Nueva Orleans, Luisiana, EE. UU."},"title":{"es":"Se funda Nueva Orleans"}},
+"slaget-vid-trenton-1776":{"place":{"es":"Trenton, Nueva Jersey, EE. UU."},"title":{"es":"La batalla de Trenton"}},
 "grundlagen-i-cadiz":{"place":{"es":"Cádiz, España"},"title":{"es":"La Constitución de Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"es":"Lima"},"title":{"es":"Se proclama la independencia del Perú"}},
 "forsta-opiumkriget":{"place":{"es":"La costa de China desde el río de las Perlas hasta el Yangtze (comenzó en Kowloon, en el actual Hong Kong)"},"title":{"es":"La primera guerra del Opio"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -2298,6 +2300,8 @@
 "assuandammen-1902":{"place":{"es":"Asuán, Egipto"},"title":{"es":"Se inaugura la antigua presa de Asuán"},"note":{"title":{"es":"El inicio de la construcción se da de forma distinta"}}},
 "hambacher-fest-1832":{"place":{"es":"Castillo de Hambach, cerca de Neustadt an der Weinstraße, Renania-Palatinado, Alemania"},"title":{"es":"La fiesta de Hambach"}},
 "stora-branden-i-abo-1827":{"place":{"es":"Turku (Åbo), Finlandia Propia, Finlandia"},"title":{"es":"El gran incendio de Turku"}},
+"trujillo-forklarar-sig-sjalvstandigt-1820":{"place":{"es":"Trujillo, La Libertad, Perú"},"title":{"es":"Trujillo proclama su independencia de España"}},
+"jordbavningen-i-charleston-1886":{"place":{"es":"Charleston, Carolina del Sur, EE. UU."},"title":{"es":"El terremoto de Charleston"}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -2669,6 +2673,7 @@
 "bauhausbyggnaden-i-dessau-1926":{"place":{"es":"Dessau, Sajonia-Anhalt, Alemania"},"title":{"es":"El edificio de la Bauhaus en Dessau"}},
 "linear-b-tavlor-i-pylos-1939":{"place":{"es":"Palacio de Néstor en Epano Englianos, Mesenia, Peloponeso, Grecia"},"title":{"es":"Se hallan las tablillas en lineal B de Pilos"}},
 "wolfsburg-grundas-1938":{"place":{"es":"Wolfsburgo, Baja Sajonia, Alemania"},"title":{"es":"Se funda Wolfsburgo, ciudad de la industria automovilística"}},
+"pluto-upptacks-i-flagstaff-1930":{"place":{"es":"Observatorio Lowell, Flagstaff, Arizona, EE. UU."},"title":{"es":"Plutón es descubierto en el Observatorio Lowell"}},
 "kvinnor-rostar-1946":{"place":{"es":"Todo Japón (elecciones a la Dieta en todo el país)"},"title":{"es":"Las japonesas votan por primera vez"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "japans-konstitution-1947":{"place":{"es":"Todo Japón (la constitución rige en todo el país)"},"title":{"es":"Entra en vigor la nueva constitución de Japón"}},
 "snowy-mountains-scheme-bors":{"place":{"es":"Adaminaby, Nueva Gales del Sur (obras en las Snowy Mountains)"},"title":{"es":"Comienza el Snowy Mountains Scheme"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -3336,5 +3341,7 @@
 "tianwen-1-landar-i-utopia-planitia":{"place":{"es":"Centro de lanzamiento espacial de Wenchang, Hainan, China (lanzamiento)"},"title":{"es":"El Tianwen-1 aterriza en Utopia Planitia"}},
 "treaty-med-yothu-yindi":{"place":{"es":"Australia"},"title":{"es":"Yothu Yindi lanzan Treaty"},"note":{"title":{"es":"El lanzamiento y la entrada en listas fueron en dos pasos"}}},
 "seo-taiji-and-boys-debuterar":{"place":{"es":"Corea del Sur"},"title":{"es":"Seo Taiji and Boys debutan"},"note":{"title":{"es":"El lugar es el país"}}},
-"kongolesisk-rumba-pa-unescos-lista":{"place":{"es":"Kinshasa y Brazzaville (RD del Congo y República del Congo)"},"title":{"es":"La rumba congoleña entra en la lista de la UNESCO"},"note":{"title":{"es":"Dos ciudades, un punto"}}}
+"kongolesisk-rumba-pa-unescos-lista":{"place":{"es":"Kinshasa y Brazzaville (RD del Congo y República del Congo)"},"title":{"es":"La rumba congoleña entra en la lista de la UNESCO"},"note":{"title":{"es":"Dos ciudades, un punto"}}},
+"sendero-luminoso-bransl-valurnor-i-chuschi-1980":{"place":{"es":"Chuschi, Ayacucho, Perú"},"title":{"es":"Sendero Luminoso quema urnas electorales en Chuschi"}},
+"bombdadet-i-oklahoma-city-1995":{"place":{"es":"Oklahoma City, Oklahoma, EE. UU."},"title":{"es":"El atentado de Oklahoma City"}}
 }}

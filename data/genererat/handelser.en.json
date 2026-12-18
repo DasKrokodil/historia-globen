@@ -1814,6 +1814,8 @@
 "kinabarken-och-grevinnan-av-chinchon-1638":{"place":{"en":"Lima, Viceroyalty of Peru (now Peru)"},"title":{"en":"The story of the Countess of Chinchón and cinchona bark"},"note":{"title":{"en":"The sources differ"}}},
 "gottorpglobens-bygge-1650":{"place":{"en":"Gottorf Castle near Schleswig, Schleswig-Holstein, Germany"},"title":{"en":"Building the Globe of Gottorf"}},
 "sankt-petersburg-grundas-1703":{"place":{"en":"Saint Petersburg, Russia"},"title":{"en":"Saint Petersburg is founded"}},
+"new-orleans-grundas-1718":{"place":{"en":"New Orleans, Louisiana, USA"},"title":{"en":"New Orleans is founded"}},
+"slaget-vid-trenton-1776":{"place":{"en":"Trenton, New Jersey, USA"},"title":{"en":"The Battle of Trenton"}},
 "grundlagen-i-cadiz":{"place":{"en":"Cádiz, Spain"},"title":{"en":"The Constitution of Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"en":"Lima"},"title":{"en":"Peru’s independence is proclaimed"}},
 "forsta-opiumkriget":{"place":{"en":"China’s coast from the Pearl River to the Yangtze (began at Kowloon, in present-day Hong Kong)"},"title":{"en":"First Opium War"},"note":{"title":{"en":"The sources differ"}}},
@@ -2298,6 +2300,8 @@
 "assuandammen-1902":{"place":{"en":"Aswan, Egypt"},"title":{"en":"The Aswan Low Dam is opened"},"note":{"title":{"en":"The start of construction is given differently"}}},
 "hambacher-fest-1832":{"place":{"en":"Hambach Castle near Neustadt an der Weinstraße, Rhineland-Palatinate, Germany"},"title":{"en":"The Hambach Festival"}},
 "stora-branden-i-abo-1827":{"place":{"en":"Turku, Finland Proper, Finland"},"title":{"en":"The Great Fire of Turku"}},
+"trujillo-forklarar-sig-sjalvstandigt-1820":{"place":{"en":"Trujillo, La Libertad, Peru"},"title":{"en":"Trujillo proclaims independence from Spain"}},
+"jordbavningen-i-charleston-1886":{"place":{"en":"Charleston, South Carolina, USA"},"title":{"en":"The Charleston earthquake"}},
 "white-australia-politiken":{"place":{"en":"All of Australia (immigration law)"},"title":{"en":"The White Australia policy: law in 1901, dismantled by 1973"},"note":{"title":{"en":"The sources differ"}}},
 "kvinnor-far-rostratt-1902":{"place":{"en":"All of Australia (federal law)"},"title":{"en":"Australian women win the vote, but Aboriginal people are excluded"}},
 "kiruna-grundas-1900":{"place":{"en":"Kiruna, Sweden"},"title":{"en":"Kiruna is founded"},"note":{"title":{"en":"About the date"}}},
@@ -2669,6 +2673,7 @@
 "bauhausbyggnaden-i-dessau-1926":{"place":{"en":"Dessau, Saxony-Anhalt, Germany"},"title":{"en":"The Bauhaus building in Dessau"}},
 "linear-b-tavlor-i-pylos-1939":{"place":{"en":"Palace of Nestor at Epano Englianos, Messenia, Peloponnese, Greece"},"title":{"en":"Linear B tablets are found at Pylos"}},
 "wolfsburg-grundas-1938":{"place":{"en":"Wolfsburg, Lower Saxony, Germany"},"title":{"en":"Wolfsburg is founded as a car-factory town"}},
+"pluto-upptacks-i-flagstaff-1930":{"place":{"en":"Lowell Observatory, Flagstaff, Arizona, USA"},"title":{"en":"Pluto is discovered at Lowell Observatory"}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -3336,5 +3341,7 @@
 "tianwen-1-landar-i-utopia-planitia":{"place":{"en":"Wenchang Space Launch Site, Hainan, China (launch)"},"title":{"en":"Tianwen-1 lands in Utopia Planitia"}},
 "treaty-med-yothu-yindi":{"place":{"en":"Australia"},"title":{"en":"Yothu Yindi release Treaty"},"note":{"title":{"en":"The release and the chart entry came in two steps"}}},
 "seo-taiji-and-boys-debuterar":{"place":{"en":"South Korea"},"title":{"en":"Seo Taiji and Boys debut"},"note":{"title":{"en":"The place is the country"}}},
-"kongolesisk-rumba-pa-unescos-lista":{"place":{"en":"Kinshasa and Brazzaville (DR Congo and Republic of the Congo)"},"title":{"en":"Congolese rumba is added to the UNESCO list"},"note":{"title":{"en":"Two cities, one point"}}}
+"kongolesisk-rumba-pa-unescos-lista":{"place":{"en":"Kinshasa and Brazzaville (DR Congo and Republic of the Congo)"},"title":{"en":"Congolese rumba is added to the UNESCO list"},"note":{"title":{"en":"Two cities, one point"}}},
+"sendero-luminoso-bransl-valurnor-i-chuschi-1980":{"place":{"en":"Chuschi, Ayacucho, Peru"},"title":{"en":"Shining Path burns ballot boxes in Chuschi"}},
+"bombdadet-i-oklahoma-city-1995":{"place":{"en":"Oklahoma City, Oklahoma, USA"},"title":{"en":"The Oklahoma City bombing"}}
 }}

@@ -42,3 +42,19 @@ Fem huvudstads- och stadsregioner får en femte händelse från en tidigare tids
 | Cetinje | Cetinje-oktoih, första kyrilliska boken i Sydösteuropa, trycks 1494 |
 
 Kandidater som inte byggdes i den här omgången: Čair (Skopje) (Stenbron ligger i kommunen Centar, inte i Čair), Brest (Brestunionen: artikelns ingress anger inte platsen och koordinaten är inte öppnad) och Uppsala län (Silverbibelns skapande- och ankomstår är inte öppnade).
+
+### Omgång 1, Amerika (Del av #3846)
+
+Sju regioner i USA och Peru får en femte händelse:
+
+| Region | Händelse |
+|---|---|
+| Ayacucho | Sendero Luminoso bränner valurnor i Chuschi 1980 |
+| La Libertad | Trujillo förklarar sig självständigt från Spanien 1820 |
+| Arizona | Pluto upptäcks vid Lowell Observatory 1930 |
+| Louisiana | New Orleans grundas 1718 |
+| New Jersey | Slaget vid Trenton 1776 |
+| Oklahoma | Bombdådet i Oklahoma City 1995 |
+| South Carolina | Jordbävningen i Charleston 1886 |
+
+Kandidater som inte byggdes: Yucatán (kastkriget 1847: artikelns ingress ger ingen koordinat, så ingen plats i regionen är öppnad) och Cajamarca (Yanacocha: artikelns ingress anger inget startår). De kan tas i nästa omgång.
