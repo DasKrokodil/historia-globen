@@ -58,3 +58,49 @@ Sju regioner i USA och Peru får en femte händelse:
 | South Carolina | Jordbävningen i Charleston 1886 |
 
 Kandidater som inte byggdes: Yucatán (kastkriget 1847: artikelns ingress ger ingen koordinat, så ingen plats i regionen är öppnad) och Cajamarca (Yanacocha: artikelns ingress anger inget startår). De kan tas i nästa omgång.
+
+### Omgång 1, Oceanien (Del av #3847)
+
+Tre av fyra regioner med fyra händelser får en femte:
+
+| Region | Händelse |
+|---|---|
+| Fiji, Centrala divisionen | Suva blir Fijis huvudstad 1877–1882 |
+| Manawatu-Wanganui | Whanganuifloden får egen juridisk identitet 2017 |
+| Leewardöarna | Taputapuātea på Raiatea blir världsarv 2017 |
+
+Kandidat som inte byggdes: Windwardöarna (Tahiti). Artiklarna om Gauguin och Papeete anger i ingressen varken datum eller plats för en händelse som kan byggas, och den öppnade artikeln om Gauguinmuseet gäller ett museum, inte en tidpunkt. Kan tas när en öppnad källa finns.
+
+**Följdändring:** Fiji har nu tio synliga händelser. Provet `tests/viktiga-platser.test.mjs` kräver minst en markerad händelse (`major`) för en plats med fler än nio, så att uppspelningen inte pausar vid alla. Fijis självständighet 1970 (`fiji-blir-sjalvstandigt`) har därför fått `"major": true`. Urvalet av vilka händelser som är markerade är historikerns (#1620) och kan ändras av DasKrokodil.
+
+### Omgång 3, Europa: tunna kandidater (Del av #3845)
+
+Tre regioner som redan hade fem eller fler händelser men bara två tidsperioder får en händelse från en tredje period, så att de inte längre räknas som tunna:
+
+| Region | Händelse |
+|---|---|
+| Moskva | Moskva nämns för första gången 1147 |
+| Bern | Bern grundas (troligen) 1191 |
+| Tiranë prefektur | Tirana grundas 1614 |
+
+Kandidater som inte byggdes: Schlesiens vojvodskap (Jasna Góra: artikelns ingress anger inget grundår), Florens (artikeln om översvämningen 1966 gick inte att hämta) och Attica (redan 15 händelser).
+
+### Omgång 2, Amerika (Del av #3846)
+
+Fyra händelser i Amerikas regioner (en region med fyra händelser och tre tunna):
+
+| Region | Händelse |
+|---|---|
+| Cajamarca | Cumbemayo byggs omkring 1500 f.Kr. (fyra till fem händelser) |
+| Kujalleq (Grönland) | Kujataa blir världsarv 2017 (bara medeltid tidigare) |
+| Massachusetts | Plymouth Colony grundas 1620; häxprocesserna i Salem 1692–1693 |
+
+Massachusetts hade redan händelser i två tidsperioder och får inte fler perioder av de här två (båda 1600-tal), men de är två av USA:s mest efterfrågade händelser och saknades. Kandidater som inte byggdes: Yucatán (Mérida och Uxmal: artiklarnas ingresser anger varken grundår eller datum), Santiago (grundåret står inte i ingressen), Haitis Nord (Citadelle Laferrière: ingressen anger bara "tidigt 1800-tal").
+
+### Omgång 2, Oceanien (Del av #3847)
+
+Adelaide grundas 1836 (South Australia: tidigare bara förhistoria och 1900-tal, nu även 1800-tal). Kandidater som inte byggdes: Windwardöarna (se omgång 1), Australian Capital Territory (Parliament House 1988 och Canberra 1913 ligger i perioder som regionen redan har), Tongatapu (Haʻamonga ʻa Maui 1200-talet ligger i en period som regionen redan har) och Northland (Kerikeri: ingressen anger inget år).
+
+### Omgång 4, Europa (Del av #3845)
+
+Brest (Brestunionen 1595–1596: artikeln om Brest anger att staden var platsen för unionen) och Uppsala län (Silverbibeln kommer till Uppsala på 1660-talet, enligt artikeln om Codex Argenteus; koordinaten är Carolina Rediviva) går från fyra till fem händelser. Kvar bland regionerna med fyra händelser i Europa: Čair (Skopje). Kandidater som inte byggdes: se omgång 2.
