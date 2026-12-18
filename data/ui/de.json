@@ -1606,5 +1606,6 @@
   "speciesCompare.sizeOne": "{value} {unit} · ein Skelett · geschätzt",
   "speciesCompare.shape": "Körperumriss",
   "speciesCompare.shapeCaption": "Umriss bei {cm} cm (Mitte der Spanne)",
-  "speciesCompare.shapeKey": "Schematische Umrisse mit derselben Körperform für alle Arten, auf derselben Größenskala (0–200 cm). Grauer Umriss: {label}. Farbiger Umriss: die Art, skaliert auf die Mitte ihrer Spanne. Der Text der Tabelle geht dem Bild vor."
+  "speciesCompare.shapeKey": "Schematische Umrisse mit derselben Körperform für alle Arten, auf derselben Größenskala (0–200 cm). Grauer Umriss: {label}. Farbiger Umriss: die Art, skaliert auf die Mitte ihrer Spanne. Der Text der Tabelle geht dem Bild vor.",
+  "layers.domainOff": "Gilt nicht für die Erdgeschichte"
 }
