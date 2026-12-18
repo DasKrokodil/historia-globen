@@ -1591,5 +1591,16 @@
   "speciesCompare.scroll": "La tabla se desplaza lateralmente. Con el teclado, enfoque la tabla y utilice las flechas.",
   "speciesCompare.height": "Estatura",
   "speciesCompare.mass": "Masa corporal",
-  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimado"
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimado",
+  "geo.label": "Control de tiempo de la historia de la Tierra",
+  "geo.play": "Reproducir",
+  "geo.pause": "Pausar",
+  "geo.back": "{n} {unit} atrás",
+  "geo.forward": "{n} {unit} adelante",
+  "geo.unit": "millones de años",
+  "geo.speed": "Velocidad",
+  "geo.speedOption": "{n} {unit} por segundo",
+  "geo.map.exact": "El mapa muestra exactamente este momento.",
+  "geo.map.near": "Mapa más cercano: {ma}.",
+  "geo.map.none": "No hay mapa para este momento."
 }

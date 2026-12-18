@@ -27,7 +27,7 @@
               "type": "object",
               "required": ["swatch", "text"],
               "properties": {
-                "swatch": { "type": "string", "enum": ["shelf", "ice", "crop1", "crop2", "crop3", "zon-a", "zon-b", "zon-c", "zon-d", "zon-e", "skog-1", "skog-2", "skog-3", "skog-4", "skog-osaker"], "description": "Tecknets ytstil i teckenförklaringen (CSS-klassen rl-<swatch>). crop1–crop3 är de tre klasserna för odlad mark (#3452), zon-a–zon-e klimatzonernas fem huvudgrupper (#3802), skog-1–skog-4 och skog-osaker pollenskogens klasser och randiga osäkra rutor (#3798)." },
+                "swatch": { "type": "string", "enum": ["shelf", "ice", "crop1", "crop2", "crop3", "zon-a", "zon-b", "zon-c", "zon-d", "zon-e", "skog-1", "skog-2", "skog-3", "skog-4", "skog-osaker", "bio-1", "bio-2", "bio-3", "bio-4", "bio-5", "bio-6", "bio-7", "bio-8"], "description": "Tecknets ytstil i teckenförklaringen (CSS-klassen rl-<swatch>). crop1–crop3 är de tre klasserna för odlad mark (#3452), zon-a–zon-e klimatzonernas fem huvudgrupper (#3802), skog-1–skog-4 och skog-osaker pollenskogens klasser och randiga osäkra rutor (#3798)." },
                 "text": { "$ref": "#/$defs/text" }
               }
             }
