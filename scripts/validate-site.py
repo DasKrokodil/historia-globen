@@ -13,7 +13,7 @@ Kontroller:
   7. Filer som data pekar på finns: rikesfilerna i data/empires/index.json (file), filerna med vägar
      och resor i data/routes/index.json (files), händelsernas bilder (image.file), upptäcktsvyns bilder
      (decorations[].file i data/upptackt.json) och ikonerna (icon i
-     events.json, CAT_ICON i js/ui/funfact.js, symbol i religions.json och
+     events.json, CAT_ICON i js/model.js, symbol i religions.json och
      symbol i data/empires/index.json).
   8. Varje källa som en händelse, ett krigs berättelse, en väg, en etapp eller en dekoration i
      upptäcktsvyn anger finns i sources.json,
@@ -672,14 +672,14 @@ for e in events['events']:
         exists(e['image']['file'], f"data/events.json ({e['id']}, image.file)")
     if e.get('icon'):
         icons.setdefault(e['icon'], e['id'])
-funfact_js = DIST / 'js/ui/funfact.js'
+funfact_js = DIST / 'js/model.js'  # CAT_ICON flyttades från js/ui/funfact.js till js/model.js (#3654)
 if funfact_js.is_file():
     m = re.search(r'CAT_ICON\s*=\s*\{([^}]*)\}', funfact_js.read_text(encoding='utf-8'))
     if not m:
-        err('js/ui/funfact.js: hittar inte CAT_ICON (ändrad kod? uppdatera validate-site.py)')
+        err('js/model.js: hittar inte CAT_ICON (ändrad kod? uppdatera validate-site.py)')
     else:
         for name in re.findall(r''':\s*['"]([\w-]+)['"]''', m.group(1)):
-            icons.setdefault(name, 'CAT_ICON i js/ui/funfact.js')
+            icons.setdefault(name, 'CAT_ICON i js/model.js')
     icons.setdefault('star', 'standardikonen i js/ui/funfact.js')
 # Religionernas symboler (#271): fältet symbol i religions.json är en ikonfil i img/icons/
 religions = load('data/religions.json') if (DIST / 'data/religions.json').is_file() else None

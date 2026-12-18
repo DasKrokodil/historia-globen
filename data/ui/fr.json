@@ -1610,7 +1610,7 @@
   "speciesCompare.shapeCaption": "Silhouette à {cm} cm (milieu de la fourchette)",
   "speciesCompare.shapeKey": "Silhouettes schématiques avec la même forme de corps pour toutes les espèces, sur la même échelle de taille (0–200 cm). Silhouette grise : {label}. Silhouette colorée : l’espèce, à l’échelle du milieu de sa fourchette. Le texte du tableau prime sur l’image.",
   "layers.domainOff": "Ne s’applique pas à l’histoire de la Terre",
-  "route.mode.ship": "Mode de déplacement : navire (attesté par les sources)",
+  "route.mode.ship": "Mode de déplacement : navire (attesté par les sources)",
   "ff.kind.perspective": "En perspective",
   "ff.perspective.measure": "Mesure : {measure}",
   "ff.perspective.calc": "Calcul :",
