@@ -384,6 +384,18 @@
       <!-- Besked efter Kopiera lärarlänk (#1583) -->
       <p id="teacher-link-status" class="tour-print-status" role="status" hidden></p>
     </section>
+    <!-- Hur lång är tiden? (#1103, beslut 2026-12-18): metern, 1 mm = 100 år. Talen räknas i js/time-metaphor.js och fylls i av js/ui/teacher.js. -->
+    <section class="teacher-section" aria-labelledby="teacher-metre-h" id="teacher-metre">
+      <h3 id="teacher-metre-h" class="teacher-h" data-i18n="teacher.metre.title">Hur lång är tiden?</h3>
+      <p class="teacher-text" data-i18n="teacher.metre.p1">Tänk dig en tidslinje som är ungefär en meter lång. 1 millimeter är 100 år och 1 centimeter är 1 000 år.</p>
+      <div class="metre-bar" aria-hidden="true"><span class="metre-before"></span><span class="metre-recent"></span></div>
+      <p class="metre-labels" aria-hidden="true"><span data-metre="start"></span><span data-metre="end"></span></p>
+      <p class="teacher-text" data-metre="p2"></p>
+      <p class="teacher-text" data-metre="p3"></p>
+      <p class="teacher-text" data-metre="p4"></p>
+      <p class="teacher-text" data-metre="p5"></p>
+      <p class="teacher-text" data-metre="p6"></p>
+    </section>
     <ul class="teacher-actions">
       <li id="teacher-quiz-row">
         <button id="teacher-quiz" class="teacher-item" type="button" aria-controls="quiz">

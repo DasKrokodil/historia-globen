@@ -77,6 +77,7 @@ js/year-clamp.js      gemensam klampning av år mot anroparens gränser (#1512)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/timeline.js        tidsreglage, segmenterad tidsskala, nuvarande år
 js/time-scale.js      människans två skalposter (Före 3000 f.Kr., 3000 f.Kr.–i dag): segment, upplösning, steg, fart och gränser, och valet av post ur året (#1511, #1958)
+js/time-metaphor.js   metern, 1 mm = 100 år: talen ur tidslinjens gränser för kortet i För lärare (#1103)
 js/jordens-skala.js     jordens skalpost: segment, upplösning, steg, fart per nivå, läge i reglaget, enhet vid en tid och kartsteg för en tid, byggd på geologi.json och forntida-kartsteg.json; läses inte av appen än (#3778)
 js/layers/events.js   lager: händelser som punkter
 js/layers/areas.js    lager: riken som områden som ändras över tid

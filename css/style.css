@@ -1255,6 +1255,11 @@ body {
 .teacher-section { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
 .teacher-h { margin: 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .teacher-section .teacher-text { margin-top: 4px; }
+/* Metern (#1103): stapeln är ren dekoration (aria-hidden); talen står som text under och i styckena. Den sista delen är minst 18 px. */
+.metre-bar { display: flex; height: 14px; margin-top: 8px; border-radius: 3px; overflow: hidden; background: var(--night-2); border: 1px solid var(--control-line); }
+.metre-before { flex: 1 1 0; background: var(--night-2); }
+.metre-recent { flex: 0 0 4.9%; min-width: 18px; background: var(--brass); }
+.metre-labels { display: flex; justify-content: space-between; margin: 3px 0 0; font: 400 11px/1.3 var(--f-mono); color: var(--parchment-dim); }
 .teacher-more { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; }
 .teacher-more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font: 600 13px/1.4 var(--f-body); color: var(--brass); }
 .teacher-more summary:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 4px; }
