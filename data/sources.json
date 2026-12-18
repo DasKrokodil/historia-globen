@@ -9921,6 +9921,16 @@
     {"id": "wp-brest-belarus", "title": "Brest, Belarus – Wikipedia", "url": "https://en.wikipedia.org/wiki/Brest,_Belarus", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-codex-argenteus", "title": "Codex Argenteus – Wikipedia", "url": "https://en.wikipedia.org/wiki/Codex_Argenteus", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-carolina-rediviva", "title": "Carolina Rediviva – Wikipedia", "url": "https://en.wikipedia.org/wiki/Carolina_Rediviva", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-almedalen-week", "title": "Almedalen Week – Wikipedia", "url": "https://en.wikipedia.org/wiki/Almedalen_Week", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-almedalen-week", "title": "Almedalen Week – Wikipedia", "url": "https://en.wikipedia.org/wiki/Almedalen_Week", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-sappho", "title": "Sappho – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sappho", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-hypatia", "title": "Hypatia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hypatia", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-wu-zetian", "title": "Wu Zetian – Wikipedia", "url": "https://en.wikipedia.org/wiki/Wu_Zetian", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-hildegard-of-bingen", "title": "Hildegard of Bingen – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hildegard_of_Bingen", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-yaa-asantewaa", "title": "Yaa Asantewaa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Yaa_Asantewaa", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-harriet-tubman", "title": "Harriet Tubman – Wikipedia", "url": "https://en.wikipedia.org/wiki/Harriet_Tubman", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-mary-wollstonecraft", "title": "Mary Wollstonecraft – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mary_Wollstonecraft", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-wangari-maathai", "title": "Wangari Maathai – Wikipedia", "url": "https://en.wikipedia.org/wiki/Wangari_Maathai", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-liliuokalani", "title": "Liliʻuokalani – Wikipedia", "url": "https://en.wikipedia.org/wiki/Liliuokalani", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-benazir-bhutto", "title": "Benazir Bhutto – Wikipedia", "url": "https://en.wikipedia.org/wiki/Benazir_Bhutto", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }
