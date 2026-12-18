@@ -33904,7 +33904,8 @@
    "modernState": true,
    "name": {
     "sv": "Vietnam: Nordvietnam och det enade Vietnam",
-    "en": "Vietnam: North Vietnam and unified Vietnam"
+    "en": "Vietnam: North Vietnam and unified Vietnam",
+    "de": "Vietnam: Nordvietnam und das vereinte Vietnam"
    },
    "color": "#c04040",
    "from": 1956,
@@ -33934,7 +33935,8 @@
      "id": "nordvietnam",
      "name": {
       "sv": "Nordvietnam",
-      "en": "North Vietnam"
+      "en": "North Vietnam",
+      "de": "Nordvietnam"
      },
      "sources": [
       "cliopatria"
@@ -33945,7 +33947,8 @@
      "id": "vietnam",
      "name": {
       "sv": "Vietnam",
-      "en": "Vietnam"
+      "en": "Vietnam",
+      "de": "Vietnam"
      },
      "sources": [
       "cliopatria"
@@ -33956,47 +33959,56 @@
    "facts": {
     "summary": {
      "sv": "Ho Chi Minh utropade Demokratiska republiken Vietnam 2 september 1945. Efter Genèveavtalen 1954 styrde den norra delen av landet, Nordvietnam, och efter segern i Vietnamkriget enades landet 2 juli 1976 som Socialistiska republiken Vietnam.",
-     "en": "Ho Chi Minh proclaimed the Democratic Republic of Vietnam on 2 September 1945. After the Geneva Accords in 1954 it ruled the northern part of the country, North Vietnam, and after the victory in the Vietnam War the country was united on 2 July 1976 as the Socialist Republic of Vietnam."
+     "en": "Ho Chi Minh proclaimed the Democratic Republic of Vietnam on 2 September 1945. After the Geneva Accords in 1954 it ruled the northern part of the country, North Vietnam, and after the victory in the Vietnam War the country was united on 2 July 1976 as the Socialist Republic of Vietnam.",
+     "de": "Ho Chi Minh rief am 2. September 1945 die Demokratische Republik Vietnam aus. Nach dem Genfer Abkommen 1954 regierte sie den nördlichen Teil des Landes, Nordvietnam, und nach dem Sieg im Vietnamkrieg wurde das Land am 2. Juli 1976 als Sozialistische Republik Vietnam vereint."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Vietminh tog makten i augustirevolutionen 1945, och Ho Chi Minh utropade självständigheten 2 september 1945. Genèveavtalen 21 juli 1954 delade Vietnam vid 17:e breddgraden.",
-       "en": "The Viet Minh took power in the August Revolution of 1945, and Ho Chi Minh proclaimed independence on 2 September 1945. The Geneva Accords of 21 July 1954 divided Vietnam at the 17th parallel."
+       "en": "The Viet Minh took power in the August Revolution of 1945, and Ho Chi Minh proclaimed independence on 2 September 1945. The Geneva Accords of 21 July 1954 divided Vietnam at the 17th parallel.",
+       "de": "Die Viet Minh ergriffen in der Augustrevolution 1945 die Macht, und Ho Chi Minh rief am 2. September 1945 die Unabhängigkeit aus. Das Genfer Abkommen vom 21. Juli 1954 teilte Vietnam am 17. Breitengrad."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "Nordvietnam var en kommunistisk enhetsstat med en grundlag efter sovjetisk förebild. Dagens Vietnam är också en kommunistisk enhetsstat.",
-       "en": "North Vietnam was a communist unitary state with a constitution on the Soviet model. Today’s Vietnam is also a communist unitary state."
+       "en": "North Vietnam was a communist unitary state with a constitution on the Soviet model. Today’s Vietnam is also a communist unitary state.",
+       "de": "Nordvietnam war ein kommunistischer Einheitsstaat mit einer Verfassung nach sowjetischem Vorbild. Das heutige Vietnam ist ebenfalls ein kommunistischer Einheitsstaat."
       }
      },
      {
       "label": {
        "sv": "Reformerna",
-       "en": "The reforms"
+       "en": "The reforms",
+       "de": "Die Reformen"
       },
       "text": {
        "sv": "Kommunistpartiet inledde 1986 marknadsreformer under namnet Đổi Mới. Vietnam blev medlem i WTO 11 januari 2007.",
-       "en": "The Communist Party began market reforms in 1986 under the name Đổi Mới. Vietnam became a member of the WTO on 11 January 2007."
+       "en": "The Communist Party began market reforms in 1986 under the name Đổi Mới. Vietnam became a member of the WTO on 11 January 2007.",
+       "de": "Die Kommunistische Partei leitete 1986 unter dem Namen Đổi Mới Marktreformen ein. Vietnam wurde am 11. Januar 2007 Mitglied der WTO."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Hanoi. Nordvietnam hade en yta på 157 880 km² och dagens Vietnam har 331 345 km².",
-       "en": "Hanoi. North Vietnam had an area of 157,880 km² and today’s Vietnam has 331,345 km²."
+       "en": "Hanoi. North Vietnam had an area of 157,880 km² and today’s Vietnam has 331,345 km².",
+       "de": "Hanoi. Nordvietnam hatte eine Fläche von 157.880 km², und das heutige Vietnam hat 331.345 km²."
       }
      }
     ],
@@ -34005,15 +34017,18 @@
       "year": 1945,
       "label": {
        "sv": "1945",
-       "en": "1945"
+       "en": "1945",
+       "de": "1945"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Ho Chi Minh utropar Demokratiska republiken Vietnam 2 september 1945, efter augustirevolutionen och Japans kapitulation.",
-       "en": "Ho Chi Minh proclaims the Democratic Republic of Vietnam on 2 September 1945, after the August Revolution and Japan’s surrender."
+       "en": "Ho Chi Minh proclaims the Democratic Republic of Vietnam on 2 September 1945, after the August Revolution and Japan’s surrender.",
+       "de": "Ho Chi Minh ruft am 2. September 1945, nach der Augustrevolution und der Kapitulation Japans, die Demokratische Republik Vietnam aus."
       },
       "sources": [
        "wp-north-vietnam",
@@ -34021,22 +34036,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar inte staten före 1956. Cliopatria räknar landet 1946 till Franska Indokina.",
-       "en": "The map does not show the state before 1956. Cliopatria counts the country in 1946 as part of French Indochina."
+       "en": "The map does not show the state before 1956. Cliopatria counts the country in 1946 as part of French Indochina.",
+       "de": "Die Karte zeigt den Staat nicht vor 1956. Cliopatria rechnet das Land 1946 zu Französisch-Indochina."
       }
      },
      {
       "year": 1946,
       "label": {
        "sv": "1946",
-       "en": "1946"
+       "en": "1946",
+       "de": "1946"
       },
       "title": {
        "sv": "Indokinakriget",
-       "en": "The Indochina War"
+       "en": "The Indochina War",
+       "de": "Der Indochinakrieg"
       },
       "text": {
        "sv": "Kriget mot Frankrike börjar 19 december 1946.",
-       "en": "The war against France begins on 19 December 1946."
+       "en": "The war against France begins on 19 December 1946.",
+       "de": "Der Krieg gegen Frankreich beginnt am 19. Dezember 1946."
       },
       "sources": [
        "wp-north-vietnam"
@@ -34046,15 +34065,18 @@
       "year": 1954,
       "label": {
        "sv": "1954",
-       "en": "1954"
+       "en": "1954",
+       "de": "1954"
       },
       "title": {
        "sv": "Điện Biên Phủ och Genève",
-       "en": "Điện Biên Phủ and Geneva"
+       "en": "Điện Biên Phủ and Geneva",
+       "de": "Điện Biên Phủ und Genf"
       },
       "text": {
        "sv": "Vietminh besegrar fransmännen vid Điện Biên Phủ 1954. Genèveavtalen 21 juli 1954 delar Vietnam vid 17:e breddgraden, och de val om ett enat land som skulle hållas 1956 blir aldrig av.",
-       "en": "The Viet Minh defeat the French at Điện Biên Phủ in 1954. The Geneva Accords of 21 July 1954 divide Vietnam at the 17th parallel, and the elections on a united country that were to be held in 1956 never take place."
+       "en": "The Viet Minh defeat the French at Điện Biên Phủ in 1954. The Geneva Accords of 21 July 1954 divide Vietnam at the 17th parallel, and the elections on a united country that were to be held in 1956 never take place.",
+       "de": "Die Viet Minh besiegen die Franzosen 1954 bei Điện Biên Phủ. Das Genfer Abkommen vom 21. Juli 1954 teilt Vietnam am 17. Breitengrad, und die Wahlen über ein vereintes Land, die 1956 stattfinden sollten, finden nie statt."
       },
       "sources": [
        "wp-north-vietnam"
@@ -34064,15 +34086,18 @@
       "year": 1964,
       "label": {
        "sv": "1964",
-       "en": "1964"
+       "en": "1964",
+       "de": "1964"
       },
       "title": {
        "sv": "Tonkinbukten",
-       "en": "The Gulf of Tonkin"
+       "en": "The Gulf of Tonkin",
+       "de": "Der Golf von Tonkin"
       },
       "text": {
        "sv": "Efter incidenten i Tonkinbukten i augusti 1964 ger USA:s kongress president Johnson befogenhet att sätta in amerikanska styrkor. USA deltar med egna stridande trupper 1965–1973.",
-       "en": "After the Gulf of Tonkin incident in August 1964 the US Congress gives President Johnson authority to deploy American forces. The United States takes part with its own combat troops in 1965–1973."
+       "en": "After the Gulf of Tonkin incident in August 1964 the US Congress gives President Johnson authority to deploy American forces. The United States takes part with its own combat troops in 1965–1973.",
+       "de": "Nach dem Zwischenfall im Golf von Tonkin im August 1964 ermächtigt der US-Kongress Präsident Johnson, amerikanische Streitkräfte einzusetzen. Die USA nehmen 1965–1973 mit eigenen Kampftruppen teil."
       },
       "sources": [
        "wp-gulf-of-tonkin",
@@ -34087,15 +34112,18 @@
       "year": 1969,
       "label": {
        "sv": "1969",
-       "en": "1969"
+       "en": "1969",
+       "de": "1969"
       },
       "title": {
        "sv": "Ho Chi Minh dör",
-       "en": "Ho Chi Minh dies"
+       "en": "Ho Chi Minh dies",
+       "de": "Ho Chi Minh stirbt"
       },
       "text": {
        "sv": "Ho Chi Minh dör 2 september 1969.",
-       "en": "Ho Chi Minh dies on 2 September 1969."
+       "en": "Ho Chi Minh dies on 2 September 1969.",
+       "de": "Ho Chi Minh stirbt am 2. September 1969."
       },
       "sources": [
        "wp-north-vietnam"
@@ -34105,15 +34133,18 @@
       "year": 1975,
       "label": {
        "sv": "1975",
-       "en": "1975"
+       "en": "1975",
+       "de": "1975"
       },
       "title": {
        "sv": "Saigons fall",
-       "en": "The fall of Saigon"
+       "en": "The fall of Saigon",
+       "de": "Der Fall von Saigon"
       },
       "text": {
        "sv": "Nordvietnams armé och FNL intar Saigon 30 april 1975, och kriget är slut.",
-       "en": "North Vietnam’s army and the NLF take Saigon on 30 April 1975, and the war is over."
+       "en": "North Vietnam’s army and the NLF take Saigon on 30 April 1975, and the war is over.",
+       "de": "Die Armee Nordvietnams und die FNL nehmen am 30. April 1975 Saigon ein, und der Krieg ist zu Ende."
       },
       "sources": [
        "wp-fall-of-saigon"
@@ -34123,22 +34154,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Nordvietnam med en större yta 1973–1975.",
-       "en": "The map shows North Vietnam with a larger area in 1973–1975."
+       "en": "The map shows North Vietnam with a larger area in 1973–1975.",
+       "de": "Die Karte zeigt Nordvietnam 1973–1975 mit einer größeren Fläche."
       }
      },
      {
       "year": 1976,
       "label": {
        "sv": "1976",
-       "en": "1976"
+       "en": "1976",
+       "de": "1976"
       },
       "title": {
        "sv": "Landet enas",
-       "en": "The country is united"
+       "en": "The country is united",
+       "de": "Das Land wird geeint"
       },
       "text": {
        "sv": "Nord och syd enas formellt 2 juli 1976 som Socialistiska republiken Vietnam.",
-       "en": "North and South are formally united on 2 July 1976 as the Socialist Republic of Vietnam."
+       "en": "North and South are formally united on 2 July 1976 as the Socialist Republic of Vietnam.",
+       "de": "Nord und Süd werden am 2. Juli 1976 formell als Sozialistische Republik Vietnam vereint."
       },
       "sources": [
        "wp-north-vietnam",
@@ -34150,15 +34185,18 @@
       "year": 1986,
       "label": {
        "sv": "1986",
-       "en": "1986"
+       "en": "1986",
+       "de": "1986"
       },
       "title": {
        "sv": "Đổi Mới",
-       "en": "Đổi Mới"
+       "en": "Đổi Mới",
+       "de": "Đổi Mới"
       },
       "text": {
        "sv": "Kommunistpartiets sjätte kongress inför marknadsreformerna Đổi Mới 1986.",
-       "en": "The Communist Party’s Sixth Congress introduces the Đổi Mới market reforms in 1986."
+       "en": "The Communist Party’s Sixth Congress introduces the Đổi Mới market reforms in 1986.",
+       "de": "Der Sechste Kongress der Kommunistischen Partei führt 1986 die Marktreformen Đổi Mới ein."
       },
       "sources": [
        "wp-vietnam"
@@ -34167,7 +34205,8 @@
     ],
     "mapNote": {
      "sv": "Kartan visar Nordvietnam 1956–1975 och det enade Vietnam från 1976. Källorna anger 1945 för statens grundande och 1954 för delningen. Cliopatria lägger 1967–2005 också en post för USA över södra Vietnam; kartan visar inte USA där.",
-     "en": "The map shows North Vietnam 1956–1975 and the united Vietnam from 1976. The sources give 1945 for the state’s founding and 1954 for the partition. Cliopatria also places an entry for the United States over southern Vietnam in 1967–2005; the map does not show the United States there."
+     "en": "The map shows North Vietnam 1956–1975 and the united Vietnam from 1976. The sources give 1945 for the state’s founding and 1954 for the partition. Cliopatria also places an entry for the United States over southern Vietnam in 1967–2005; the map does not show the United States there.",
+     "de": "Die Karte zeigt Nordvietnam 1956–1975 und das vereinte Vietnam ab 1976. Die Quellen nennen 1945 für die Gründung des Staates und 1954 für die Teilung. Cliopatria legt 1967–2005 auch einen Eintrag für die USA über Südvietnam; die Karte zeigt die USA dort nicht."
     },
     "sources": [
      "wp-north-vietnam",
@@ -34181,7 +34220,8 @@
     {
      "name": {
       "sv": "Hanoi",
-      "en": "Hanoi"
+      "en": "Hanoi",
+      "de": "Hanoi"
      },
      "wikidata": "Q1858",
      "at": [
@@ -34200,7 +34240,8 @@
    "id": "sydvietnam",
    "name": {
     "sv": "Sydvietnam",
-    "en": "South Vietnam"
+    "en": "South Vietnam",
+    "de": "Südvietnam"
    },
    "color": "#d0b040",
    "from": 1956,
@@ -34230,7 +34271,8 @@
      "id": "sydvietnam",
      "name": {
       "sv": "Sydvietnam",
-      "en": "South Vietnam"
+      "en": "South Vietnam",
+      "de": "Südvietnam"
      },
      "sources": [
       "cliopatria"
@@ -34241,47 +34283,56 @@
    "facts": {
     "summary": {
      "sv": "Sydvietnam, Republiken Vietnam, var en stat i södra Vietnam med huvudstaden Saigon. Republiken utropades 26 oktober 1955 och upphörde när Saigon föll 30 april 1975.",
-     "en": "South Vietnam, the Republic of Vietnam, was a state in southern Vietnam with Saigon as its capital. The republic was proclaimed on 26 October 1955 and ceased to exist when Saigon fell on 30 April 1975."
+     "en": "South Vietnam, the Republic of Vietnam, was a state in southern Vietnam with Saigon as its capital. The republic was proclaimed on 26 October 1955 and ceased to exist when Saigon fell on 30 April 1975.",
+     "de": "Südvietnam, die Republik Vietnam, war ein Staat im Süden Vietnams mit der Hauptstadt Saigon. Die Republik wurde am 26. Oktober 1955 ausgerufen und hörte auf zu bestehen, als Saigon am 30. April 1975 fiel."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Staten Vietnam bildades 1949. Efter en folkomröstning 1955, som präglades av omfattande valfusk, avsattes Bảo Đại och Ngô Đình Diệm utropade republiken 26 oktober 1955.",
-       "en": "The State of Vietnam was formed in 1949. After a referendum in 1955, marked by extensive electoral fraud, Bảo Đại was deposed and Ngô Đình Diệm proclaimed the republic on 26 October 1955."
+       "en": "The State of Vietnam was formed in 1949. After a referendum in 1955, marked by extensive electoral fraud, Bảo Đại was deposed and Ngô Đình Diệm proclaimed the republic on 26 October 1955.",
+       "de": "Der Staat Vietnam wurde 1949 gebildet. Nach einer Volksabstimmung 1955, die von umfangreichem Wahlbetrug geprägt war, wurde Bảo Đại abgesetzt, und Ngô Đình Diệm rief am 26. Oktober 1955 die Republik aus."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "En presidentrepublik 1955–1963, en militärjunta 1963–1967 och en semipresidentiell republik 1967–1975. Presidenter var Ngô Đình Diệm 1955–1963, Nguyễn Văn Thiệu 1967–1975 och Dương Văn Minh 1975.",
-       "en": "A presidential republic 1955–1963, a military junta 1963–1967 and a semi-presidential republic 1967–1975. Presidents were Ngô Đình Diệm 1955–1963, Nguyễn Văn Thiệu 1967–1975 and Dương Văn Minh 1975."
+       "en": "A presidential republic 1955–1963, a military junta 1963–1967 and a semi-presidential republic 1967–1975. Presidents were Ngô Đình Diệm 1955–1963, Nguyễn Văn Thiệu 1967–1975 and Dương Văn Minh 1975.",
+       "de": "Eine Präsidialrepublik 1955–1963, eine Militärjunta 1963–1967 und eine semipräsidentielle Republik 1967–1975. Präsidenten waren Ngô Đình Diệm 1955–1963, Nguyễn Văn Thiệu 1967–1975 und Dương Văn Minh 1975."
       }
      },
      {
       "label": {
        "sv": "Kriget",
-       "en": "The war"
+       "en": "The war",
+       "de": "Der Krieg"
       },
       "text": {
        "sv": "Nordvietnam stödde upproret i söder, och USA stödde Sydvietnam. Amerikanska stridande trupper deltog 1965–1973.",
-       "en": "North Vietnam supported the insurgency in the south, and the United States supported South Vietnam. American combat troops took part in 1965–1973."
+       "en": "North Vietnam supported the insurgency in the south, and the United States supported South Vietnam. American combat troops took part in 1965–1973.",
+       "de": "Nordvietnam unterstützte den Aufstand im Süden, und die USA unterstützten Südvietnam. Amerikanische Kampftruppen nahmen 1965–1973 teil."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Saigon (i dag Ho Chi Minh-staden). Ytan var 173 809 km².",
-       "en": "Saigon (today Ho Chi Minh City). The area was 173,809 km²."
+       "en": "Saigon (today Ho Chi Minh City). The area was 173,809 km².",
+       "de": "Saigon (heute Ho-Chi-Minh-Stadt). Die Fläche betrug 173.809 km²."
       }
      }
     ],
@@ -34290,15 +34341,18 @@
       "year": 1955,
       "label": {
        "sv": "1955",
-       "en": "1955"
+       "en": "1955",
+       "de": "1955"
       },
       "title": {
        "sv": "Republiken utropas",
-       "en": "The republic is proclaimed"
+       "en": "The republic is proclaimed",
+       "de": "Die Republik wird ausgerufen"
       },
       "text": {
        "sv": "Ngô Đình Diệm utropar Republiken Vietnam 26 oktober 1955, efter en folkomröstning med omfattande valfusk.",
-       "en": "Ngô Đình Diệm proclaims the Republic of Vietnam on 26 October 1955, after a referendum with extensive electoral fraud."
+       "en": "Ngô Đình Diệm proclaims the Republic of Vietnam on 26 October 1955, after a referendum with extensive electoral fraud.",
+       "de": "Ngô Đình Diệm ruft am 26. Oktober 1955 nach einer Volksabstimmung mit umfangreichem Wahlbetrug die Republik Vietnam aus."
       },
       "sources": [
        "wp-south-vietnam",
@@ -34306,22 +34360,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Sydvietnam först från 1956.",
-       "en": "The map shows South Vietnam only from 1956."
+       "en": "The map shows South Vietnam only from 1956.",
+       "de": "Die Karte zeigt Südvietnam erst ab 1956."
       }
      },
      {
       "year": 1963,
       "label": {
        "sv": "1963",
-       "en": "1963"
+       "en": "1963",
+       "de": "1963"
       },
       "title": {
        "sv": "Diệm störtas",
-       "en": "Diệm is overthrown"
+       "en": "Diệm is overthrown",
+       "de": "Diệm wird gestürzt"
       },
       "text": {
        "sv": "Diệm dödas 1963 i en militärkupp som leds av general Dương Văn Minh och stöds av CIA.",
-       "en": "Diệm is killed in 1963 in a military coup led by General Dương Văn Minh and supported by the CIA."
+       "en": "Diệm is killed in 1963 in a military coup led by General Dương Văn Minh and supported by the CIA.",
+       "de": "Diệm wird 1963 bei einem Militärputsch getötet, der von General Dương Văn Minh angeführt und von der CIA unterstützt wird."
       },
       "sources": [
        "wp-south-vietnam"
@@ -34331,15 +34389,18 @@
       "year": 1965,
       "label": {
        "sv": "1965",
-       "en": "1965"
+       "en": "1965",
+       "de": "1965"
       },
       "title": {
        "sv": "USA trappar upp",
-       "en": "The United States escalates"
+       "en": "The United States escalates",
+       "de": "Die USA eskalieren"
       },
       "text": {
        "sv": "Amerikanska marinkårs- och armésoldater sätts in 1965. I november står det första stora slaget mellan USA:s och Nordvietnams arméer i Ia Drang.",
-       "en": "American marines and army soldiers are deployed in 1965. In November the first major battle between the American and North Vietnamese armies takes place at Ia Drang."
+       "en": "American marines and army soldiers are deployed in 1965. In November the first major battle between the American and North Vietnamese armies takes place at Ia Drang.",
+       "de": "Amerikanische Marineinfanteristen und Armeesoldaten werden 1965 eingesetzt. Im November findet bei Ia Drang die erste große Schlacht zwischen der amerikanischen und der nordvietnamesischen Armee statt."
       },
       "sources": [
        "wp-south-vietnam",
@@ -34354,15 +34415,18 @@
       "year": 1968,
       "label": {
        "sv": "1968",
-       "en": "1968"
+       "en": "1968",
+       "de": "1968"
       },
       "title": {
        "sv": "Tetoffensiven",
-       "en": "The Tet Offensive"
+       "en": "The Tet Offensive",
+       "de": "Die Tet-Offensive"
       },
       "text": {
        "sv": "Nordvietnams armé och FNL anfaller fler än 100 städer i Sydvietnam 30–31 januari 1968, bland dem Saigon. Anfallen slås tillbaka.",
-       "en": "North Vietnam’s army and the NLF attack more than 100 cities in South Vietnam on 30–31 January 1968, among them Saigon. The attacks are beaten back."
+       "en": "North Vietnam’s army and the NLF attack more than 100 cities in South Vietnam on 30–31 January 1968, among them Saigon. The attacks are beaten back.",
+       "de": "Die Armee Nordvietnams und die FNL greifen am 30.–31. Januar 1968 mehr als 100 Städte in Südvietnam an, darunter Saigon. Die Angriffe werden zurückgeschlagen."
       },
       "sources": [
        "wp-tet-offensive"
@@ -34372,22 +34436,26 @@
       ],
       "mapNote": {
        "sv": "Kartan saknar Sydvietnam 1967–1972, då Cliopatria i stället visar USA över området.",
-       "en": "The map lacks South Vietnam in 1967–1972, when Cliopatria instead shows the United States over the area."
+       "en": "The map lacks South Vietnam in 1967–1972, when Cliopatria instead shows the United States over the area.",
+       "de": "Auf der Karte fehlt Südvietnam 1967–1972, als Cliopatria stattdessen die USA über dem Gebiet zeigt."
       }
      },
      {
       "year": 1973,
       "label": {
        "sv": "1973",
-       "en": "1973"
+       "en": "1973",
+       "de": "1973"
       },
       "title": {
        "sv": "Vapenvilan i Paris",
-       "en": "The Paris ceasefire"
+       "en": "The Paris ceasefire",
+       "de": "Der Pariser Waffenstillstand"
       },
       "text": {
        "sv": "En vapenvila sluts i Paris i januari 1973, men striderna börjar snart igen.",
-       "en": "A ceasefire is concluded in Paris in January 1973, but the fighting soon begins again."
+       "en": "A ceasefire is concluded in Paris in January 1973, but the fighting soon begins again.",
+       "de": "Im Januar 1973 wird in Paris ein Waffenstillstand geschlossen, aber die Kämpfe beginnen bald wieder."
       },
       "sources": [
        "wp-south-vietnam",
@@ -34398,15 +34466,18 @@
       "year": 1975,
       "label": {
        "sv": "1975",
-       "en": "1975"
+       "en": "1975",
+       "de": "1975"
       },
       "title": {
        "sv": "Saigons fall",
-       "en": "The fall of Saigon"
+       "en": "The fall of Saigon",
+       "de": "Der Fall von Saigon"
       },
       "text": {
        "sv": "President Dương Văn Minh kapitulerar 30 april 1975, och Sydvietnam upphör att finnas.",
-       "en": "President Dương Văn Minh surrenders on 30 April 1975, and South Vietnam ceases to exist."
+       "en": "President Dương Văn Minh surrenders on 30 April 1975, and South Vietnam ceases to exist.",
+       "de": "Präsident Dương Văn Minh kapituliert am 30. April 1975, und Südvietnam hört auf zu existieren."
       },
       "sources": [
        "wp-fall-of-saigon",
@@ -34419,7 +34490,8 @@
     ],
     "mapNote": {
      "sv": "Kartan visar Sydvietnam 1956–1966 och 1973–1975. 1967–1972 saknar Cliopatria landet och visar i stället USA över området (till 2005). Kartan visar inte USA där, så området är utan stat 1967–1972. Republiken utropades i oktober 1955.",
-     "en": "The map shows South Vietnam 1956–1966 and 1973–1975. In 1967–1972 Cliopatria lacks the country and instead shows the United States over the area (until 2005). The map does not show the United States there, so the area is without a state in 1967–1972. The republic was proclaimed in October 1955."
+     "en": "The map shows South Vietnam 1956–1966 and 1973–1975. In 1967–1972 Cliopatria lacks the country and instead shows the United States over the area (until 2005). The map does not show the United States there, so the area is without a state in 1967–1972. The republic was proclaimed in October 1955.",
+     "de": "Die Karte zeigt Südvietnam 1956–1966 und 1973–1975. 1967–1972 fehlt das Land bei Cliopatria, die stattdessen die USA über dem Gebiet zeigt (bis 2005). Die Karte zeigt die USA dort nicht, daher ist das Gebiet 1967–1972 ohne Staat. Die Republik wurde im Oktober 1955 ausgerufen."
     },
     "sources": [
      "wp-south-vietnam",
@@ -34431,7 +34503,8 @@
     {
      "name": {
       "sv": "Saigon",
-      "en": "Saigon"
+      "en": "Saigon",
+      "de": "Saigon"
      },
      "wikidata": "Q105076326",
      "at": [
@@ -34450,7 +34523,8 @@
    "id": "taipingriket",
    "name": {
     "sv": "Taipingriket",
-    "en": "Taiping Heavenly Kingdom"
+    "en": "Taiping Heavenly Kingdom",
+    "de": "Taiping-Reich"
    },
    "color": "#b06ab0",
    "from": 1853,
@@ -34461,7 +34535,8 @@
      "id": "taipingriket",
      "name": {
       "sv": "Taipingriket",
-      "en": "Taiping Heavenly Kingdom"
+      "en": "Taiping Heavenly Kingdom",
+      "de": "Taiping-Reich"
      },
      "sources": [
       "cliopatria"
@@ -34472,57 +34547,68 @@
    "facts": {
     "summary": {
      "sv": "Taipings himmelska rike var en teokratisk monarki i södra och östra Kina som ville störta Qingdynastin. Det grundades 1851 av Hong Xiuquan, hade Nanjing som huvudstad från 1853 och föll 1864.",
-     "en": "The Taiping Heavenly Kingdom was a theocratic monarchy in southern and eastern China that wanted to overthrow the Qing dynasty. It was founded in 1851 by Hong Xiuquan, had Nanjing as its capital from 1853 and fell in 1864."
+     "en": "The Taiping Heavenly Kingdom was a theocratic monarchy in southern and eastern China that wanted to overthrow the Qing dynasty. It was founded in 1851 by Hong Xiuquan, had Nanjing as its capital from 1853 and fell in 1864.",
+     "de": "Das Himmlische Reich der Taiping war eine theokratische Monarchie im Süden und Osten Chinas, die die Qing-Dynastie stürzen wollte. Es wurde 1851 von Hong Xiuquan gegründet, hatte ab 1853 Nanjing als Hauptstadt und fiel 1864."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Upproret började i Guangxi 1850, och 11 januari 1851 utropade sig Hong Xiuquan till \"himmelsk kung\" i en ny dynasti.",
-       "en": "The rebellion began in Guangxi in 1850, and on 11 January 1851 Hong Xiuquan proclaimed himself “Heavenly King” of a new dynasty."
+       "en": "The rebellion began in Guangxi in 1850, and on 11 January 1851 Hong Xiuquan proclaimed himself “Heavenly King” of a new dynasty.",
+       "de": "Der Aufstand begann 1850 in Guangxi, und am 11. Januar 1851 rief sich Hong Xiuquan in einer neuen Dynastie zum „Himmlischen König“ aus."
       }
      },
      {
       "label": {
        "sv": "Tro och styre",
-       "en": "Faith and rule"
+       "en": "Faith and rule",
+       "de": "Glaube und Herrschaft"
       },
       "text": {
        "sv": "Hong Xiuquan sade sig vara Jesu yngre bror, och rörelsen blandade protestantisk kristendom med kinesisk religion. Riket var en teokratisk envåldsmonarki.",
-       "en": "Hong Xiuquan claimed to be Jesus’s younger brother, and the movement mixed Protestant Christianity with Chinese religion. The kingdom was a theocratic absolute monarchy."
+       "en": "Hong Xiuquan claimed to be Jesus’s younger brother, and the movement mixed Protestant Christianity with Chinese religion. The kingdom was a theocratic absolute monarchy.",
+       "de": "Hong Xiuquan behauptete, der jüngere Bruder Jesu zu sein, und die Bewegung vermischte protestantisches Christentum mit chinesischer Religion. Das Reich war eine theokratische absolute Monarchie."
       }
      },
      {
       "label": {
        "sv": "Reformerna",
-       "en": "The reforms"
+       "en": "The reforms",
+       "de": "Die Reformen"
       },
       "text": {
        "sv": "Riket avskaffade privat ägande av jord, så att staten ägde och fördelade all mark, och förbjöd fotbindning.",
-       "en": "The kingdom abolished private ownership of land, so that the state owned and distributed all land, and banned foot binding."
+       "en": "The kingdom abolished private ownership of land, so that the state owned and distributed all land, and banned foot binding.",
+       "de": "Das Reich schaffte das Privateigentum an Land ab, sodass der Staat allen Boden besaß und verteilte, und verbot das Füßebinden."
       }
      },
      {
       "label": {
        "sv": "Kriget",
-       "en": "The war"
+       "en": "The war",
+       "de": "Der Krieg"
       },
       "text": {
        "sv": "Taipingupproret räknas som historiens dödligaste inbördeskrig. De flesta uppskattningar ligger på 20–30 miljoner döda.",
-       "en": "The Taiping Rebellion is counted as the deadliest civil war in history. Most estimates are 20–30 million dead."
+       "en": "The Taiping Rebellion is counted as the deadliest civil war in history. Most estimates are 20–30 million dead.",
+       "de": "Der Taiping-Aufstand gilt als der tödlichste Bürgerkrieg der Geschichte. Die meisten Schätzungen liegen bei 20–30 Millionen Toten."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Tianjing, \"den himmelska huvudstaden\", det vill säga Nanjing.",
-       "en": "Tianjing, “the Heavenly Capital”, that is Nanjing."
+       "en": "Tianjing, “the Heavenly Capital”, that is Nanjing.",
+       "de": "Tianjing, „die Himmlische Hauptstadt“, das heißt Nanjing."
       }
      }
     ],
@@ -34531,15 +34617,18 @@
       "year": 1851,
       "label": {
        "sv": "1851",
-       "en": "1851"
+       "en": "1851",
+       "de": "1851"
       },
       "title": {
        "sv": "Riket utropas",
-       "en": "The kingdom is proclaimed"
+       "en": "The kingdom is proclaimed",
+       "de": "Das Reich wird ausgerufen"
       },
       "text": {
        "sv": "Hong Xiuquan utropar upproret i Jintian och grundar Taipings himmelska rike 11 januari 1851.",
-       "en": "Hong Xiuquan proclaims the uprising at Jintian and founds the Taiping Heavenly Kingdom on 11 January 1851."
+       "en": "Hong Xiuquan proclaims the uprising at Jintian and founds the Taiping Heavenly Kingdom on 11 January 1851.",
+       "de": "Hong Xiuquan ruft in Jintian den Aufstand aus und gründet am 11. Januar 1851 das Himmlische Reich der Taiping."
       },
       "sources": [
        "wp-jintian-uprising",
@@ -34552,22 +34641,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket först från 1853.",
-       "en": "The map shows the kingdom only from 1853."
+       "en": "The map shows the kingdom only from 1853.",
+       "de": "Die Karte zeigt das Reich erst ab 1853."
       }
      },
      {
       "year": 1853,
       "label": {
        "sv": "1853",
-       "en": "1853"
+       "en": "1853",
+       "de": "1853"
       },
       "title": {
        "sv": "Nanjing blir Tianjing",
-       "en": "Nanjing becomes Tianjing"
+       "en": "Nanjing becomes Tianjing",
+       "de": "Nanjing wird Tianjing"
       },
       "text": {
        "sv": "Taipingarmén erövrar Nanjing 19 mars 1853 och gör staden till sin huvudstad, Tianjing. En armé ger sig samma år av mot Peking men förintas till 1855.",
-       "en": "The Taiping army conquers Nanjing on 19 March 1853 and makes the city its capital, Tianjing. An army sets out the same year against Beijing but is annihilated by 1855."
+       "en": "The Taiping army conquers Nanjing on 19 March 1853 and makes the city its capital, Tianjing. An army sets out the same year against Beijing but is annihilated by 1855.",
+       "de": "Die Taiping-Armee erobert am 19. März 1853 Nanjing und macht die Stadt zu ihrer Hauptstadt, Tianjing. Eine Armee bricht im selben Jahr gegen Peking auf, wird aber bis 1855 vernichtet."
       },
       "sources": [
        "wp-nanjing-1853",
@@ -34582,15 +34675,18 @@
       "year": 1856,
       "label": {
        "sv": "1856",
-       "en": "1856"
+       "en": "1856",
+       "de": "1856"
       },
       "title": {
        "sv": "Tianjingincidenten",
-       "en": "The Tianjing Incident"
+       "en": "The Tianjing Incident",
+       "de": "Der Tianjing-Zwischenfall"
       },
       "text": {
        "sv": "Taipingledarna strider mot varandra i huvudstaden från 2 september 1856. Yang Xiuqing och mer än 27 000 andra dödas, och rörelsen försvagas.",
-       "en": "The Taiping leaders fight each other in the capital from 2 September 1856. Yang Xiuqing and more than 27,000 others are killed, and the movement is weakened."
+       "en": "The Taiping leaders fight each other in the capital from 2 September 1856. Yang Xiuqing and more than 27,000 others are killed, and the movement is weakened.",
+       "de": "Die Taiping-Führer bekämpfen sich ab dem 2. September 1856 in der Hauptstadt gegenseitig. Yang Xiuqing und mehr als 27.000 andere werden getötet, und die Bewegung wird geschwächt."
       },
       "sources": [
        "wp-tianjing-incident",
@@ -34604,15 +34700,18 @@
       "year": 1861,
       "label": {
        "sv": "1861",
-       "en": "1861"
+       "en": "1861",
+       "de": "1861"
       },
       "title": {
        "sv": "Anqing och Shanghai",
-       "en": "Anqing and Shanghai"
+       "en": "Anqing and Shanghai",
+       "de": "Anqing und Shanghai"
       },
       "text": {
        "sv": "Zeng Guofans armé tar Anqing 5 september 1861 och öppnar vägen mot Nanjing. Taipings anfall mot Shanghai 1861–1862 slås tillbaka.",
-       "en": "Zeng Guofan’s army takes Anqing on 5 September 1861 and opens the way to Nanjing. The Taipings’ attack on Shanghai in 1861–1862 is beaten back."
+       "en": "Zeng Guofan’s army takes Anqing on 5 September 1861 and opens the way to Nanjing. The Taipings’ attack on Shanghai in 1861–1862 is beaten back.",
+       "de": "Zeng Guofans Armee nimmt am 5. September 1861 Anqing ein und öffnet den Weg nach Nanjing. Der Angriff der Taiping auf Shanghai 1861–1862 wird zurückgeschlagen."
       },
       "sources": [
        "wp-anqing-battle",
@@ -34624,22 +34723,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket som störst 1861, cirka 348 000 km².",
-       "en": "The map shows the kingdom at its largest in 1861, about 348,000 km²."
+       "en": "The map shows the kingdom at its largest in 1861, about 348,000 km².",
+       "de": "Die Karte zeigt das Reich 1861 auf seinem größten Stand, etwa 348.000 km²."
       }
      },
      {
       "year": 1864,
       "label": {
        "sv": "1864",
-       "en": "1864"
+       "en": "1864",
+       "de": "1864"
       },
       "title": {
        "sv": "Nanjing faller",
-       "en": "Nanjing falls"
+       "en": "Nanjing falls",
+       "de": "Nanjing fällt"
       },
       "text": {
        "sv": "Hong Xiuquan dör 1 juni 1864, och Qingarmén tar Nanjing 19 juli. Hans son och efterträdare Hong Tianguifu tillfångatas 25 oktober 1864. Spridda taipingstyrkor fortsätter att göra motstånd, och den sista upprorsarmén förintas i augusti 1871.",
-       "en": "Hong Xiuquan dies on 1 June 1864, and the Qing army takes Nanjing on 19 July. His son and successor Hong Tianguifu is captured on 25 October 1864. Scattered Taiping forces continue to resist, and the last rebel army is annihilated in August 1871."
+       "en": "Hong Xiuquan dies on 1 June 1864, and the Qing army takes Nanjing on 19 July. His son and successor Hong Tianguifu is captured on 25 October 1864. Scattered Taiping forces continue to resist, and the last rebel army is annihilated in August 1871.",
+       "de": "Hong Xiuquan stirbt am 1. Juni 1864, und die Qing-Armee nimmt am 19. Juli Nanjing ein. Sein Sohn und Nachfolger Hong Tianguifu wird am 25. Oktober 1864 gefangen genommen. Versprengte Taiping-Truppen leisten weiter Widerstand, und die letzte Aufständischenarmee wird im August 1871 vernichtet."
       },
       "sources": [
        "wp-nanjing-1864",
@@ -34652,7 +34755,8 @@
     ],
     "mapNote": {
      "sv": "Kartan visar riket 1853–1864. Källorna anger att det grundades i januari 1851; Nanjing intogs 1853.",
-     "en": "The map shows the kingdom 1853–1864. The sources state that it was founded in January 1851; Nanjing was taken in 1853."
+     "en": "The map shows the kingdom 1853–1864. The sources state that it was founded in January 1851; Nanjing was taken in 1853.",
+     "de": "Die Karte zeigt das Reich 1853–1864. Die Quellen geben an, dass es im Januar 1851 gegründet wurde; Nanjing wurde 1853 eingenommen."
     },
     "sources": [
      "wp-taiping-heavenly-kingdom",
@@ -34664,7 +34768,8 @@
     {
      "name": {
       "sv": "Nanjing",
-      "en": "Nanjing"
+      "en": "Nanjing",
+      "de": "Nanjing"
      },
      "wikidata": "Q16666",
      "at": [
@@ -34684,7 +34789,8 @@
    "modernState": true,
    "name": {
     "sv": "Nigeria",
-    "en": "Nigeria"
+    "en": "Nigeria",
+    "de": "Nigeria"
    },
    "color": "#3f9a5a",
    "from": 1961,
@@ -34695,7 +34801,8 @@
      "id": "nigeria",
      "name": {
       "sv": "Nigeria",
-      "en": "Nigeria"
+      "en": "Nigeria",
+      "de": "Nigeria"
      },
      "sources": [
       "cliopatria"
@@ -34706,47 +34813,56 @@
    "facts": {
     "summary": {
      "sv": "Nigeria är en förbundsrepublik i Västafrika och Afrikas folkrikaste land, med huvudstaden Abuja. Landet blev självständigt från Storbritannien 1 oktober 1960.",
-     "en": "Nigeria is a federal republic in West Africa and Africa’s most populous country, with Abuja as its capital. The country became independent from Britain on 1 October 1960."
+     "en": "Nigeria is a federal republic in West Africa and Africa’s most populous country, with Abuja as its capital. The country became independent from Britain on 1 October 1960.",
+     "de": "Nigeria ist eine Bundesrepublik in Westafrika und das bevölkerungsreichste Land Afrikas mit der Hauptstadt Abuja. Das Land wurde am 1. Oktober 1960 von Großbritannien unabhängig."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Landet fick sin nuvarande form 1914, när britterna slog ihop protektoraten Södra och Norra Nigeria. Det blev självständigt som förbundsstat 1 oktober 1960.",
-       "en": "The country took its present form in 1914, when the British merged the protectorates of Southern and Northern Nigeria. It became independent as a federal state on 1 October 1960."
+       "en": "The country took its present form in 1914, when the British merged the protectorates of Southern and Northern Nigeria. It became independent as a federal state on 1 October 1960.",
+       "de": "Das Land erhielt 1914 seine heutige Form, als die Briten die Protektorate Süd- und Nordnigeria zusammenlegten. Es wurde am 1. Oktober 1960 als Bundesstaat unabhängig."
       }
      },
      {
       "label": {
        "sv": "Inbördeskriget",
-       "en": "The civil war"
+       "en": "The civil war",
+       "de": "Der Bürgerkrieg"
       },
       "text": {
        "sv": "Emeka Ojukwu utropade sydöstra Nigeria som den självständiga staten Biafra 1967. Kriget började 6 juli 1967 och slutade i januari 1970, efter en lång blockad av Biafra.",
-       "en": "Emeka Ojukwu proclaimed south-eastern Nigeria the independent state of Biafra in 1967. The war began on 6 July 1967 and ended in January 1970, after a long blockade of Biafra."
+       "en": "Emeka Ojukwu proclaimed south-eastern Nigeria the independent state of Biafra in 1967. The war began on 6 July 1967 and ended in January 1970, after a long blockade of Biafra.",
+       "de": "Emeka Ojukwu rief 1967 den Südosten Nigerias als unabhängigen Staat Biafra aus. Der Krieg begann am 6. Juli 1967 und endete im Januar 1970 nach einer langen Blockade Biafras."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "Efter inbördeskriget följde flera militärdiktaturer, med en kort demokratisk period 1979–1983. Sedan 1999 är landet en stabil demokrati, då militärstyret under Abubakar lämnade över makten till den valde presidenten Olusegun Obasanjo.",
-       "en": "After the civil war several military dictatorships followed, with a short democratic period in 1979–1983. The country has been a stable democracy since 1999, when Abubakar’s military government handed power to the elected president Olusegun Obasanjo."
+       "en": "After the civil war several military dictatorships followed, with a short democratic period in 1979–1983. The country has been a stable democracy since 1999, when Abubakar’s military government handed power to the elected president Olusegun Obasanjo.",
+       "de": "Nach dem Bürgerkrieg folgten mehrere Militärdiktaturen, mit einer kurzen demokratischen Phase 1979–1983. Seit 1999 ist das Land eine stabile Demokratie, als die Militärregierung unter Abubakar die Macht an den gewählten Präsidenten Olusegun Obasanjo übergab."
       }
      },
      {
       "label": {
        "sv": "Folk och språk",
-       "en": "Peoples and languages"
+       "en": "Peoples and languages",
+       "de": "Völker und Sprachen"
       },
       "text": {
        "sv": "Över 250 folkgrupper med 500 språk. De största är hausa, yoruba och igbo, tillsammans över 60 procent. Officiellt språk är engelska, och landet är ungefär till hälften muslimskt och till hälften kristet.",
-       "en": "Over 250 ethnic groups with 500 languages. The largest are the Hausa, Yoruba and Igbo, together over 60 per cent. The official language is English, and the country is roughly half Muslim and half Christian."
+       "en": "Over 250 ethnic groups with 500 languages. The largest are the Hausa, Yoruba and Igbo, together over 60 per cent. The official language is English, and the country is roughly half Muslim and half Christian.",
+       "de": "Über 250 Volksgruppen mit 500 Sprachen. Die größten sind die Haussa, Yoruba und Igbo, zusammen über 60 Prozent. Amtssprache ist Englisch, und das Land ist ungefähr zur Hälfte muslimisch und zur Hälfte christlich."
       }
      }
     ],
@@ -34755,15 +34871,18 @@
       "year": 1914,
       "label": {
        "sv": "1914",
-       "en": "1914"
+       "en": "1914",
+       "de": "1914"
       },
       "title": {
        "sv": "Nigeria bildas",
-       "en": "Nigeria is formed"
+       "en": "Nigeria is formed",
+       "de": "Nigeria wird gebildet"
       },
       "text": {
        "sv": "Britterna slår ihop protektoraten Södra och Norra Nigeria.",
-       "en": "The British merge the protectorates of Southern and Northern Nigeria."
+       "en": "The British merge the protectorates of Southern and Northern Nigeria.",
+       "de": "Die Briten legen die Protektorate Süd- und Nordnigeria zusammen."
       },
       "sources": [
        "wp-nigeria"
@@ -34773,37 +34892,44 @@
       "year": 1960,
       "label": {
        "sv": "1960",
-       "en": "1960"
+       "en": "1960",
+       "de": "1960"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Nigeria blir självständigt som förbundsstat 1 oktober 1960.",
-       "en": "Nigeria becomes independent as a federal state on 1 October 1960."
+       "en": "Nigeria becomes independent as a federal state on 1 October 1960.",
+       "de": "Nigeria wird am 1. Oktober 1960 als Bundesstaat unabhängig."
       },
       "sources": [
        "wp-nigeria"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1961.",
-       "en": "The map begins in 1961."
+       "en": "The map begins in 1961.",
+       "de": "Die Karte beginnt 1961."
       }
      },
      {
       "year": 1967,
       "label": {
        "sv": "1967",
-       "en": "1967"
+       "en": "1967",
+       "de": "1967"
       },
       "title": {
        "sv": "Biafrakriget",
-       "en": "The Biafran War"
+       "en": "The Biafran War",
+       "de": "Der Biafra-Krieg"
       },
       "text": {
        "sv": "Biafra utropas, och inbördeskriget varar till januari 1970.",
-       "en": "Biafra is proclaimed, and the civil war lasts until January 1970."
+       "en": "Biafra is proclaimed, and the civil war lasts until January 1970.",
+       "de": "Biafra wird ausgerufen, und der Bürgerkrieg dauert bis Januar 1970."
       },
       "sources": [
        "wp-nigeria",
@@ -34817,15 +34943,18 @@
       "year": 1999,
       "label": {
        "sv": "1999",
-       "en": "1999"
+       "en": "1999",
+       "de": "1999"
       },
       "title": {
        "sv": "Demokratin",
-       "en": "Democracy"
+       "en": "Democracy",
+       "de": "Die Demokratie"
       },
       "text": {
        "sv": "Militärstyret lämnar över makten till den valde presidenten Olusegun Obasanjo 29 maj 1999.",
-       "en": "The military government hands over power to the elected president Olusegun Obasanjo on 29 May 1999."
+       "en": "The military government hands over power to the elected president Olusegun Obasanjo on 29 May 1999.",
+       "de": "Die Militärregierung übergibt am 29. Mai 1999 die Macht an den gewählten Präsidenten Olusegun Obasanjo."
       },
       "sources": [
        "wp-nigeria"
@@ -34834,7 +34963,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger 1 oktober 1960 som självständighetsdag. Kartan visar landet från 1961.",
-     "en": "The source gives 1 October 1960 as the independence day. The map shows the country from 1961."
+     "en": "The source gives 1 October 1960 as the independence day. The map shows the country from 1961.",
+     "de": "Die Quelle nennt den 1. Oktober 1960 als Unabhängigkeitstag. Die Karte zeigt das Land ab 1961."
     },
     "sources": [
      "wp-nigeria"
@@ -34845,7 +34975,8 @@
     {
      "name": {
       "sv": "Lagos",
-      "en": "Lagos"
+      "en": "Lagos",
+      "de": "Lagos"
      },
      "wikidata": "Q8673",
      "at": [
@@ -34861,7 +34992,8 @@
     {
      "name": {
       "sv": "Abuja",
-      "en": "Abuja"
+      "en": "Abuja",
+      "de": "Abuja"
      },
      "wikidata": "Q3787",
      "at": [
@@ -35466,7 +35598,8 @@
    "modernState": true,
    "name": {
     "sv": "Kongo-Kinshasa",
-    "en": "Democratic Republic of the Congo"
+    "en": "Democratic Republic of the Congo",
+    "de": "Kongo-Kinshasa"
    },
    "color": "#4a8ac0",
    "from": 1960,
@@ -35477,7 +35610,8 @@
      "id": "kongo-kinshasa",
      "name": {
       "sv": "Kongo-Kinshasa",
-      "en": "Democratic Republic of the Congo"
+      "en": "Democratic Republic of the Congo",
+      "de": "Kongo-Kinshasa"
      },
      "sources": [
       "cliopatria"
@@ -35488,47 +35622,56 @@
    "facts": {
     "summary": {
      "sv": "Demokratiska republiken Kongo, ofta kallat Kongo-Kinshasa, är ett land i Centralafrika kring Kongobäckenet, med huvudstaden Kinshasa. Det blev självständigt från Belgien 30 juni 1960.",
-     "en": "The Democratic Republic of the Congo, often called Congo-Kinshasa, is a country in Central Africa around the Congo Basin, with Kinshasa as its capital. It became independent from Belgium on 30 June 1960."
+     "en": "The Democratic Republic of the Congo, often called Congo-Kinshasa, is a country in Central Africa around the Congo Basin, with Kinshasa as its capital. It became independent from Belgium on 30 June 1960.",
+     "de": "Die Demokratische Republik Kongo, oft Kongo-Kinshasa genannt, ist ein Land in Zentralafrika rund um das Kongobecken mit der Hauptstadt Kinshasa. Sie wurde am 30. Juni 1960 von Belgien unabhängig."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Belgiens kung Leopold II fick rätten till området 1885 och kallade det Kongostaten. Efter internationella protester mot övergreppen lämnade han över det 1908, och det blev en belgisk koloni. Självständigheten kom 30 juni 1960, under namnet Republiken Kongo.",
-       "en": "Belgium’s King Leopold II received the right to the area in 1885 and called it the Congo Free State. After international protests against the abuses he handed it over in 1908, and it became a Belgian colony. Independence came on 30 June 1960, under the name Republic of the Congo."
+       "en": "Belgium’s King Leopold II received the right to the area in 1885 and called it the Congo Free State. After international protests against the abuses he handed it over in 1908, and it became a Belgian colony. Independence came on 30 June 1960, under the name Republic of the Congo.",
+       "de": "Der belgische König Leopold II. erhielt 1885 das Recht an dem Gebiet und nannte es Kongo-Freistaat. Nach internationalen Protesten gegen die Übergriffe übergab er es 1908, und es wurde eine belgische Kolonie. Die Unabhängigkeit kam am 30. Juni 1960 unter dem Namen Republik Kongo."
       }
      },
      {
       "label": {
        "sv": "Mobutu och Zaire",
-       "en": "Mobutu and Zaire"
+       "en": "Mobutu and Zaire",
+       "de": "Mobutu und Zaire"
       },
       "text": {
        "sv": "Direkt efter självständigheten följde utbrytningar och mordet på premiärminister Patrice Lumumba. Mobutu Sese Seko tog makten 1965 och döpte om landet till Zaire 1971. Han störtades 1997 av Laurent-Désiré Kabila, som gav landet dess namn tillbaka.",
-       "en": "Immediately after independence came secessions and the murder of Prime Minister Patrice Lumumba. Mobutu Sese Seko took power in 1965 and renamed the country Zaire in 1971. He was overthrown in 1997 by Laurent-Désiré Kabila, who gave the country its name back."
+       "en": "Immediately after independence came secessions and the murder of Prime Minister Patrice Lumumba. Mobutu Sese Seko took power in 1965 and renamed the country Zaire in 1971. He was overthrown in 1997 by Laurent-Désiré Kabila, who gave the country its name back.",
+       "de": "Gleich nach der Unabhängigkeit folgten Abspaltungen und der Mord an Ministerpräsident Patrice Lumumba. Mobutu Sese Seko ergriff 1965 die Macht und benannte das Land 1971 in Zaire um. Er wurde 1997 von Laurent-Désiré Kabila gestürzt, der dem Land seinen Namen zurückgab."
       }
      },
      {
       "label": {
        "sv": "Kongokrigen",
-       "en": "The Congo wars"
+       "en": "The Congo wars",
+       "de": "Die Kongokriege"
       },
       "text": {
        "sv": "Första Kongokriget 1996–1997 följde på flyktingströmmen från inbördeskriget i Rwanda. Andra Kongokriget 1998–2003 krävde enligt uppskattningar flera miljoner liv.",
-       "en": "The First Congo War of 1996–1997 followed the flow of refugees from the civil war in Rwanda. The Second Congo War of 1998–2003 claimed, according to estimates, several million lives."
+       "en": "The First Congo War of 1996–1997 followed the flow of refugees from the civil war in Rwanda. The Second Congo War of 1998–2003 claimed, according to estimates, several million lives.",
+       "de": "Der Erste Kongokrieg 1996–1997 folgte dem Flüchtlingsstrom aus dem Bürgerkrieg in Ruanda. Der Zweite Kongokrieg 1998–2003 forderte Schätzungen zufolge mehrere Millionen Menschenleben."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och språk",
-       "en": "Capital and languages"
+       "en": "Capital and languages",
+       "de": "Hauptstadt und Sprachen"
       },
       "text": {
        "sv": "Kinshasa. Franska är officiellt språk; det finns över 200 inhemska språk, och lingala är det mest talade.",
-       "en": "Kinshasa. French is the official language; there are over 200 indigenous languages, and Lingala is the most widely spoken."
+       "en": "Kinshasa. French is the official language; there are over 200 indigenous languages, and Lingala is the most widely spoken.",
+       "de": "Kinshasa. Französisch ist Amtssprache; es gibt über 200 einheimische Sprachen, und Lingala wird am meisten gesprochen."
       }
      }
     ],
@@ -35537,15 +35680,18 @@
       "year": 1885,
       "label": {
        "sv": "1885",
-       "en": "1885"
+       "en": "1885",
+       "de": "1885"
       },
       "title": {
        "sv": "Kongostaten",
-       "en": "The Congo Free State"
+       "en": "The Congo Free State",
+       "de": "Kongo-Freistaat"
       },
       "text": {
        "sv": "Leopold II får rätten till området och kallar det Kongostaten.",
-       "en": "Leopold II receives the right to the area and calls it the Congo Free State."
+       "en": "Leopold II receives the right to the area and calls it the Congo Free State.",
+       "de": "Leopold II. erhält das Recht an dem Gebiet und nennt es Kongo-Freistaat."
       },
       "sources": [
        "wp-dr-congo"
@@ -35558,15 +35704,18 @@
       "year": 1960,
       "label": {
        "sv": "1960",
-       "en": "1960"
+       "en": "1960",
+       "de": "1960"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Belgiska Kongo blir självständigt 30 juni 1960 som Republiken Kongo, med Patrice Lumumba som premiärminister.",
-       "en": "The Belgian Congo becomes independent on 30 June 1960 as the Republic of the Congo, with Patrice Lumumba as prime minister."
+       "en": "The Belgian Congo becomes independent on 30 June 1960 as the Republic of the Congo, with Patrice Lumumba as prime minister.",
+       "de": "Belgisch-Kongo wird am 30. Juni 1960 als Republik Kongo unabhängig, mit Patrice Lumumba als Ministerpräsident."
       },
       "sources": [
        "wp-dr-congo"
@@ -35576,15 +35725,18 @@
       "year": 1965,
       "label": {
        "sv": "1965",
-       "en": "1965"
+       "en": "1965",
+       "de": "1965"
       },
       "title": {
        "sv": "Mobutu",
-       "en": "Mobutu"
+       "en": "Mobutu",
+       "de": "Mobutu"
       },
       "text": {
        "sv": "Mobutu Sese Seko tar makten. Landet heter Zaire från 1971.",
-       "en": "Mobutu Sese Seko takes power. The country is called Zaire from 1971."
+       "en": "Mobutu Sese Seko takes power. The country is called Zaire from 1971.",
+       "de": "Mobutu Sese Seko ergreift die Macht. Das Land heißt ab 1971 Zaire."
       },
       "sources": [
        "wp-dr-congo"
@@ -35594,15 +35746,18 @@
       "year": 1997,
       "label": {
        "sv": "1997",
-       "en": "1997"
+       "en": "1997",
+       "de": "1997"
       },
       "title": {
        "sv": "Mobutu störtas",
-       "en": "Mobutu is overthrown"
+       "en": "Mobutu is overthrown",
+       "de": "Mobutu wird gestürzt"
       },
       "text": {
        "sv": "Laurent-Désiré Kabila störtar Mobutu och ger landet namnet tillbaka.",
-       "en": "Laurent-Désiré Kabila overthrows Mobutu and gives the country its name back."
+       "en": "Laurent-Désiré Kabila overthrows Mobutu and gives the country its name back.",
+       "de": "Laurent-Désiré Kabila stürzt Mobutu und gibt dem Land seinen Namen zurück."
       },
       "sources": [
        "wp-dr-congo"
@@ -35612,15 +35767,18 @@
       "year": 1998,
       "label": {
        "sv": "1998",
-       "en": "1998"
+       "en": "1998",
+       "de": "1998"
       },
       "title": {
        "sv": "Andra Kongokriget",
-       "en": "The Second Congo War"
+       "en": "The Second Congo War",
+       "de": "Der Zweite Kongokrieg"
       },
       "text": {
        "sv": "Kriget varar till 2003 och kräver enligt uppskattningar flera miljoner liv.",
-       "en": "The war lasts until 2003 and claims, according to estimates, several million lives."
+       "en": "The war lasts until 2003 and claims, according to estimates, several million lives.",
+       "de": "Der Krieg dauert bis 2003 und fordert Schätzungen zufolge mehrere Millionen Menschenleben."
       },
       "sources": [
        "wp-dr-congo",
@@ -35633,7 +35791,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger 30 juni 1960, som kartan. Kartan visar landet under samma namn hela tiden, också åren som Zaire.",
-     "en": "The source gives 30 June 1960, like the map. The map shows the country under the same name throughout, also the years as Zaire."
+     "en": "The source gives 30 June 1960, like the map. The map shows the country under the same name throughout, also the years as Zaire.",
+     "de": "Die Quelle nennt den 30. Juni 1960, wie die Karte. Die Karte zeigt das Land durchgehend unter demselben Namen, auch in den Jahren als Zaire."
     },
     "sources": [
      "wp-dr-congo"
@@ -35644,7 +35803,8 @@
     {
      "name": {
       "sv": "Kinshasa",
-      "en": "Kinshasa"
+      "en": "Kinshasa",
+      "de": "Kinshasa"
      },
      "wikidata": "Q3838",
      "at": [
