@@ -824,6 +824,7 @@ for e in events['events']:
                 err(f"data/events.json ({e['id']}, takeaways[{i}]): källan {src} finns inte i sources.json")
 # Guidade turer (#47): registret och turerna finns, och stegen pekar på befintliga händelser och källor.
 # Lagrens id kontrolleras av tests/tour.test.mjs, som läser lagerlistan i js/layers/index.js.
+visible_ev_ids = {e['id'] for e in events['events'] if e.get('review') != 'draft'}
 tours = []
 tours_index = load('data/turer/index.json') if exists('data/turer/index.json', 'Guidade turer') else None
 for tid in (tours_index or {}).get('tours', []):
@@ -856,6 +857,13 @@ for tid in (tours_index or {}).get('tours', []):
         for src in step.get('sources', []):
             if src not in src_ids:
                 err(f'{where}: källan {src} finns inte i sources.json')
+        task = step.get('task')  # uppgiften i en resa (#2625): händelsen är synlig och förklaringens källor finns
+        if isinstance(task, dict):
+            if step.get('open') and step['open'] not in visible_ev_ids:
+                err(f"{where}: uppgiften pekar på {step['open']}, som är ett utkast (draft) och inte visas")
+            for src in (task.get('explain') or {}).get('sources', []):
+                if src not in src_ids:
+                    err(f'{where} (task.explain): källan {src} finns inte i sources.json')
 # Rikenas faktarutor och försvunna länders årtal och efterträdare (#170, #72): källor och händelser finns
 for g in (empires or {}).get('groups', []):
     fa, v = g.get('facts') or {}, g.get('vanished') or {}
