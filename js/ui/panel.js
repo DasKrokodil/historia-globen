@@ -1,7 +1,7 @@
 // "Samtidigt i världen": lista över synliga händelser per världsdel, kategorifilter
 // (i lagermenyn, #120, och som chips ovanför listan, #311) och faktarutan.
 import { buildAreaCurve } from './areacurve.js';
-import { CATEGORIES, CAT, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
+import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { metrePosition } from '../time-metaphor.js';
 import { themeIcon } from './thememenu.js';
@@ -320,9 +320,22 @@ function captionLine(caption, kind) {
   return { short, marker };
 }
 
+/**
+ * Grafisk symbol (#3654, beslut 2026-12-14 punkt 9) för en händelse utan bild: händelsens egen ikon, annars kategorins, stor på en
+ * ram i kategorins färg, med märket "Grafisk symbol" synligt i ramen (aldrig "Illustration" eller foto, det är en teckning
+ * som inte visar något som hände). Ikonen är dekoration (alt="" och aria-hidden); händelsens text står under.
+ */
+export function symbolFigure(e) {
+  const icon = e.icon || CAT_ICON[e.category] || 'star';
+  return `<div class="detail-symbol" aria-hidden="true" style="--sym-color:${esc(CAT[e.category]?.color || 'var(--brass)')}">
+    <span class="detail-symbol-badge">${esc(ui('ff.symbol'))}</span>
+    <img src="img/icons/${esc(icon)}.svg" alt="" width="56" height="56">
+  </div>`;
+}
+
 export function figure(e, srcById, evidence = '') {
   const img = e.image;
-  if (!img) return '';
+  if (!img) return symbolFigure(e);
   const caption = t(img.caption);
   const { short, marker } = captionLine(caption, img.kind);
   const credit = imageCredit(e, srcById);
@@ -704,7 +717,7 @@ export class Panel {
       for (const box of boxes) {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'filter'; b.dataset.cat = c.id; b.setAttribute('aria-pressed', 'true');
-        b.innerHTML = `<span class="dot" style="background:${c.color}"></span>${esc(t(c.name))}`;
+        b.innerHTML = `<span class="dot"${CAT_SHAPE[c.id] ? ` data-shape="${CAT_SHAPE[c.id]}"` : ''} style="background:${c.color};--dot:${c.color}"></span>${esc(t(c.name))}`;
         b.addEventListener('click', () => {
           const on = this.filters.has(c.id);
           on ? this.filters.delete(c.id) : this.filters.add(c.id);
@@ -954,7 +967,7 @@ export class Panel {
     const row = (v, name = '') => { const { e, inside, partial } = v; const cat = CAT[e.category] ? t(CAT[e.category].name) : ''; return `
           <li class="event-item${inside ? '' : ' is-near'}${partial ? ' is-partial' : ''}${e.id === this.selectedId ? ' is-selected' : ''}">
             <button type="button" class="event-btn" data-id="${esc(e.id)}" aria-label="${esc([...offset(v), `${formatEventTime(e)}, ${t(e.title)}${cat ? `, ${cat}` : ''}${name ? `, ${regionName(name)}` : ''}`, ...notes(e, partial), reviewLabel(e.review, 'Händelsen')].join(', '))}"${e.id === this.selectedId ? ' aria-current="true"' : ''}>
-              <span class="dot" style="background:${CAT[e.category]?.color}"></span><span class="ttl"${langAttr(e.title)}>${esc(t(e.title))}</span><span class="meta">${cat ? `<span class="cat">${esc(cat)} · </span>` : ''}${esc([...offset(v), formatEventTime(e), t(e.place), ...notes(e, partial)].join(' · '))}</span>
+              <span class="dot"${CAT_SHAPE[e.category] ? ` data-shape="${CAT_SHAPE[e.category]}"` : ''} style="background:${CAT[e.category]?.color};--dot:${CAT[e.category]?.color}"></span><span class="ttl"${langAttr(e.title)}>${esc(t(e.title))}</span><span class="meta">${cat ? `<span class="cat">${esc(cat)} · </span>` : ''}${esc([...offset(v), formatEventTime(e), t(e.place), ...notes(e, partial)].join(' · '))}</span>
             </button>
           </li>`; };
     const present = [...groups].filter(([, vs]) => vs.length);
