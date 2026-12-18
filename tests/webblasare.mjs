@@ -5724,6 +5724,11 @@ async function run(browser, vp) {
         if (await lp.locator('#detail .meta-when #detail-ago-help').count()) throw new Error(`${lang}: förklaringen ligger i datumraden`);
         const helpText = norm(await help.textContent());
         if (!/40[ .,]000/.test(helpText) || !/42[ .,]000/.test(helpText) || /^detail\./.test(helpText)) throw new Error(`${lang}: förklaringen saknar årtalet (40 000 f.Kr., som i datumet) och siffran: ${helpText}`);
+        // Metern (#1103): en rad i Källor och osäkerhet säger var händelsen ligger på en tidslinje på en meter (siffrorna i språkets format)
+        const metreRow = lp.locator('#detail details.detail-about [data-metre-row]');
+        if (await metreRow.count() !== 1) throw new Error(`${lang}: raden för metern saknas i Källor och osäkerhet`);
+        const metreText = norm(await metreRow.textContent());
+        if (/^detail\./.test(metreText) || !/\d/.test(metreText) || /\{/.test(metreText)) throw new Error(`${lang}: raden för metern är trasig: ${metreText}`);
         // Platsen på rad 2 är klippt till två rader; hela texten ligger i Källor och osäkerhet, som är hopfälld med antal källor och status
         if (await lp.locator('#detail .meta-place').evaluate(el => getComputedStyle(el).webkitLineClamp) !== '2') throw new Error(`${lang}: platsen är inte klippt till två rader`);
         if (await about.evaluate(d => d.open)) throw new Error(`${lang}: Källor och osäkerhet är öppen från början`);
@@ -25653,7 +25658,16 @@ async function run(browser, vp) {
           overflow: document.documentElement.scrollWidth > innerWidth + 1,
           tableScrolls: scroll.scrollWidth > scroll.clientWidth, point: !!table.querySelector('.species-compare-point') };
       });
-      if (!state.caption.includes('Arter') || state.rowHeads !== 6) throw new Error(`tabellsemantik: ${JSON.stringify(state)}`);
+      if (!state.caption.includes('Arter') || state.rowHeads !== 8) throw new Error(`tabellsemantik: ${JSON.stringify(state)}`);
+      // Längd och vikt (#3725): spann med antal och "uppskattat" för arter med mått, "ingen uppgift" för övriga, ingen stapel eller kontur
+      const sizes = await page.evaluate(() => [...document.querySelectorAll('.species-compare-table tbody tr')].filter(r => ['Längd', 'Vikt'].includes(r.querySelector('th').textContent.trim()))
+        .map(r => ({ row: r.querySelector('th').textContent.trim(), cells: [...r.querySelectorAll('td')].map(td => ({ id: td.dataset.speciesColumn, text: td.textContent.replace(/\s+/g, ' ').trim() })) })));
+      if (sizes.length !== 2) throw new Error(`raderna Längd och Vikt saknas: ${JSON.stringify(sizes)}`);
+      for (const r of sizes) for (const c of r.cells) {
+        const has = ['sapiens', 'neandertalare', 'homo-erectus'].includes(c.id);
+        if (has && !(c.text.includes('uppskattat') && /n = \d+/.test(c.text) && /\d–\d/.test(c.text))) throw new Error(`${r.row} för ${c.id} saknar spann, antal eller "uppskattat": ${c.text}`);
+        if (!has && !c.text.includes('Ingen uppgift')) throw new Error(`${r.row} för ${c.id} ska vara "Ingen uppgift": ${c.text}`);
+      }
       if (state.names.join('|') !== [...state.names].sort((a, b) => a.localeCompare(b, 'sv')).join('|')) throw new Error('kolumnerna är inte alfabetiska');
       const axisText = state.ticks[0]?.replace(/\s/g, '') ?? '';
       if (new Set(state.ticks).size !== 1 || !axisText.includes('300000') || !axisText.includes('10000')) throw new Error(`tidsaxlarna skiljer sig: ${state.ticks}`);

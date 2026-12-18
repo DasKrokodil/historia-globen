@@ -121,7 +121,29 @@
         "rizal-2020-ngandong",
         "indriati-2011-solo-terrace"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "size": {
+        "scope": {
+          "sv": "Gäller Homo erectus i vid mening (sensu lato) i studien, inte bara det valda fyndet från Ngandong.",
+          "en": "Applies to Homo erectus in the broad sense (sensu lato) in the study, not only the chosen find from Ngandong.",
+          "de": "Gilt für Homo erectus im weiteren Sinn (sensu lato) in der Studie, nicht nur für den gewählten Fund aus Ngandong.",
+          "es": "Se refiere a Homo erectus en sentido amplio (sensu lato) en el estudio, no solo al hallazgo elegido de Ngandong.",
+          "fr": "Concerne Homo erectus au sens large (sensu lato) dans l’étude, et pas seulement la découverte choisie à Ngandong."
+        },
+        "height": {
+          "lo": 146.69,
+          "hi": 178.0,
+          "n": 21
+        },
+        "mass": {
+          "lo": 46.0,
+          "hi": 81.0,
+          "n": 24
+        },
+        "sources": [
+          "will-2017-body-size"
+        ]
+      }
     },
     {
       "id": "homo-floresiensis",
@@ -303,7 +325,29 @@
       "sources": [
         "harvati-2022-homo-mlp"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "size": {
+        "scope": {
+          "sv": "Gäller Homo sapiens från pleistocen i studien (mellan- och övre paleolitikum), inte bara det valda fyndet.",
+          "en": "Applies to Pleistocene Homo sapiens in the study (Middle and Upper Palaeolithic), not only the chosen find.",
+          "de": "Gilt für pleistozäne Homo sapiens in der Studie (Mittel- und Jungpaläolithikum), nicht nur für den gewählten Fund.",
+          "es": "Se refiere al Homo sapiens del Pleistoceno en el estudio (Paleolítico medio y superior), no solo al hallazgo elegido.",
+          "fr": "Concerne Homo sapiens du Pléistocène dans l’étude (Paléolithique moyen et supérieur), et pas seulement la découverte choisie."
+        },
+        "height": {
+          "lo": 144.8,
+          "hi": 191.6,
+          "n": 60
+        },
+        "mass": {
+          "lo": 42.7,
+          "hi": 91.3,
+          "n": 57
+        },
+        "sources": [
+          "will-2017-body-size"
+        ]
+      }
     },
     {
       "id": "neandertalare",
@@ -363,7 +407,29 @@
       "sources": [
         "heydari-guran-2021-bawa-yawan"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "size": {
+        "scope": {
+          "sv": "Gäller neandertalarna i studien, inte bara det valda fyndet.",
+          "en": "Applies to the Neanderthals in the study, not only the chosen find.",
+          "de": "Gilt für die Neandertaler in der Studie, nicht nur für den gewählten Fund.",
+          "es": "Se refiere a los neandertales del estudio, no solo al hallazgo elegido.",
+          "fr": "Concerne les Néandertaliens de l’étude, et pas seulement la découverte choisie."
+        },
+        "height": {
+          "lo": 148.7,
+          "hi": 181.2,
+          "n": 38
+        },
+        "mass": {
+          "lo": 53.0,
+          "hi": 90.5,
+          "n": 30
+        },
+        "sources": [
+          "will-2017-body-size"
+        ]
+      }
     },
     {
       "id": "arkaisk-manniska",

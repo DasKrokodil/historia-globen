@@ -194,14 +194,20 @@ test('arttabellen har alfabetiska kolumnrubriker, radhuvuden och synlig källkon
   const row = { id: 'a', name: { sv: 'Alfa' }, start: -50, end: -50, span: 'Ett fynd',
     marker: { letter: 'A', shape: 'circle' }, color: '#ffffff', place: { sv: 'Plats <A>' },
     find: { sv: 'Ett <fynd>' }, dating: { sv: 'Datering A' }, sources: ['prov'],
+    size: { scope: { sv: 'Gäller <gruppen>' }, height: { lo: 144.8, hi: 191.6, n: 60 }, mass: { lo: 42.7, hi: 91.3, n: 57 } },
     note: { kind: 'disagreement', title: { sv: 'Källorna skiljer sig' }, text: { sv: 'Metod <ett> och <två>' } } };
-  const rows = [{ ...row, id: 'b', name: { sv: 'Beta' }, start: -90, end: -40 }, row];
+  const rows = [{ ...row, id: 'b', name: { sv: 'Beta' }, start: -90, end: -40, size: undefined }, row];
   const html = speciesComparisonHtml(rows, { from: -100, to: 0 }, { prov: { title: 'Provkälla', url: 'https://example.org/a' } });
   assert.ok(html.indexOf('>Alfa</span>') < html.indexOf('>Beta</span>'));
   assert.deepEqual(rows.map(r => r.id), ['b', 'a'], 'originalordningen får inte ändras');
   assert.match(html, /<caption[^>]*>Arter: fynd och datering<\/caption>/);
   assert.equal((html.match(/<th scope="col">/g) ?? []).length, 3);
-  assert.equal((html.match(/<th scope="row">/g) ?? []).length, 6);
+  assert.equal((html.match(/<th scope="row">/g) ?? []).length, 8);
+  // Längd och vikt (#3725): spann med antal och "uppskattat"; arten utan mått får "ingen uppgift"
+  assert.match(html, /144,8–191,6 cm · n = 60 · uppskattat/);
+  assert.match(html, /42,7–91,3 kg · n = 57 · uppskattat/);
+  assert.match(html, /Gäller &lt;gruppen&gt;/);
+  assert.equal((html.match(/Ingen uppgift i vår data/g) ?? []).length, 2, 'Beta saknar mått');
   assert.match(html, /species-compare-disagreement[^>]*><strong[^>]*>Källorna skiljer sig<\/strong><p[^>]*>Metod &lt;ett&gt; och &lt;två&gt;/);
   assert.ok(!html.includes('<details'), 'konflikten ska synas direkt i cellen');
   assert.match(html, /species-compare-point/);
