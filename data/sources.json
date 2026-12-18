@@ -9563,6 +9563,14 @@
     {"id": "wp-salt-telescope", "title": "Southern African Large Telescope – Wikipedia", "url": "https://en.wikipedia.org/wiki/Southern_African_Large_Telescope", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-timbuktu-manuscripts", "title": "Timbuktu Manuscripts – Wikipedia", "url": "https://en.wikipedia.org/wiki/Timbuktu_Manuscripts", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-cyclone-idai", "title": "Cyclone Idai – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cyclone_Idai", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-beira-mozambique", "title": "Beira, Mozambique – Wikipedia", "url": "https://en.wikipedia.org/wiki/Beira,_Mozambique", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-beira-mozambique", "title": "Beira, Mozambique – Wikipedia", "url": "https://en.wikipedia.org/wiki/Beira,_Mozambique", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    { "id": "wp-west-bengal", "title": "West Bengal – Wikipedia", "url": "https://en.wikipedia.org/wiki/West_Bengal", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-rajasthan", "title": "Rajasthan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Rajasthan", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-gujarat", "title": "Gujarat – Wikipedia", "url": "https://en.wikipedia.org/wiki/Gujarat", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-maharashtra", "title": "Maharashtra – Wikipedia", "url": "https://en.wikipedia.org/wiki/Maharashtra", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-karnataka", "title": "Karnataka – Wikipedia", "url": "https://en.wikipedia.org/wiki/Karnataka", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-tamil-nadu", "title": "Tamil Nadu – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tamil_Nadu", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-punjab-pakistan", "title": "Punjab, Pakistan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Punjab,_Pakistan", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-baghdad-governorate", "title": "Baghdad Governorate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Baghdad_Governorate", "license": "CC BY-SA 4.0", "checked": "2026-12-18" }
   ]
 }

@@ -7585,7 +7585,7 @@ async function run(browser, vp) {
   await check('regionkorten visar lokala pauser i Fokus (#3751)', async () => {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
-      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999]]) {
+      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999], ['vastbengalen', 1700, 1757]]) {
         await tp.goto(`${BASE}?ny=3751-${region}#y=${start}&f=place:${region}`);
         await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
         await tp.locator('#detail [data-close]').click();
@@ -7595,7 +7595,7 @@ async function run(browser, vp) {
         if (year !== first) throw new Error(`${region}: första lokala pausen kom ${year}, väntade ${first}`);
       }
       if (errs.length) throw new Error(errs.join(' | '));
-      return 'Kalifornien och Västra Kapprovinsen stannar vid sina första lokala pauser';
+      return 'Kalifornien, Västra Kapprovinsen och Västbengalen stannar vid sina första lokala pauser';
     } finally { await tctx.close(); }
   });
 
@@ -7606,6 +7606,16 @@ async function run(browser, vp) {
       ['kyoto', 'Prefektur i Japan', 'kyotoprotokollet'],
       ['vastra-kapprovinsen', 'Provins i Sydafrika', 'blombosgrottan'],
       ['cusco', 'Departement i Peru', 'machu-picchu'],
+      // Batch R2 (#3752)
+      ['vastbengalen', 'Delstat i Indien', 'slaget-vid-plassey'],
+      ['rajasthan', 'Delstat i Indien', 'jantar-mantar-jaipur'],
+      ['gujarat', 'Delstat i Indien', 'lothal'],
+      ['maharashtra', 'Delstat i Indien', 'ajantagrottorna-1819'],
+      ['karnataka', 'Delstat i Indien', 'vijayanagarariket-grundas'],
+      ['tamil-nadu', 'Delstat i Indien', 'brihadisvaratemplet'],
+      ['punjab-pakistan', 'Provins i Pakistan', 'lahoreresolutionen-1940'],
+      ['istanbul', 'Provins i Turkiet', 'konstantinopels-fall'],
+      ['bagdad', 'Provins i Irak', 'bagdads-fall-1258'],
     ];
     try {
       for (const [id, label, event] of cards) {
@@ -7615,7 +7625,7 @@ async function run(browser, vp) {
         await page.waitForSelector(`#detail [data-theme-event="${event}"]`, { state: 'attached', timeout: T.step });
         if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id} ger sidscroll`);
       }
-      return 'Fem regionkort med typ, land och en kontrollpunkt vardera';
+      return 'Fjorton regionkort med typ, land och en kontrollpunkt vardera';
     } finally {
       await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
       await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
