@@ -48,6 +48,15 @@ for (const c of CATEGORIES) {
 }
 export const CAT = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
+// Grafisk symbol när en händelse saknar bild (#237, #3654): händelsens egen ikon, annars kategorins.
+export const CAT_ICON = { krig: 'swords', civilisationer: 'crown', religion: 'dome', vetenskap: 'scroll', upptackter: 'ship', kultur: 'columns', rymden: 'rocket', ekonomi: 'ship', klimat: 'mountain-city' };
+
+// Egen form för färgblinda (#1931, docs/beslut/2026-12-18-form-per-kategori-1931.md): händelser utan egen ikon har en prick
+// i kategorins färg. Fem kategorier ersätter pricken med en form, så att alla par som annars blandas ihop vid simulerad
+// färgblindhet (religion/vetenskap, civilisationer/sport, upptäcktsresor/kultur, religion/klimat, sport/ekonomi,
+// vetenskap/klimat, civilisationer/ekonomi) har minst en form som skiljer. Övriga kategorier behåller pricken.
+export const CAT_SHAPE = { religion: 'triangle', vetenskap: 'square', civilisationer: 'diamond', sport: 'triangle-down', upptackter: 'plus' };
+
 // Granskningsstatus (källpolicy). Bara kontrollerade uppgifter visas som standard.
 // Nivån säger hur väl källorna är kontrollerade; ingen människogranskning (#252).
 // Texterna står i data/ui/<språk>.json (review.<status>), label är texten på valt språk.
