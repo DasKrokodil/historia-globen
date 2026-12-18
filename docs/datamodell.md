@@ -164,6 +164,11 @@ Tabellen `near` står överst i filen: `[{ "until": 0, "years": 100 }, { "years"
 
 Korten "När ett krig bröt ut" lagras inte här. De byggs i koden ur händelserna, inom 5 år från krigets start.
 
+
+## `perspektiv.json`: I perspektiv (#128, #2664)
+
+Jämförelser mellan två saker med varsitt mått (beslut [2026-12-18](beslut/2026-12-18-i-perspektiv-datamodell-2664.md)). Varje post har `id`, `events` (id i `events.json`, minst ett), `show` (`[från, till]`, astronomiska år), `review`, `title` och `measure` (per språk, `sv` först) samt två led `a` och `b`. Ett led är `{ label, value, unit, note?, sources }`: `value` är ett positivt tal ur en öppnad källa, `label`, `unit` och `note` finns på alla fem språk och `sources` har minst ett id i `sources.json`. **Kvoten lagras inte**: `js/perspektiv.js` räknar fram den ur de två värdena och avrundar den öppet, och kortet visar uträkningen. Visas som kort av slaget "I perspektiv" i Visste du?-kortet. Kontrolleras av `schemas/perspektiv.schema.json`, `perspektiv_problems` i `scripts/validate-site.py` och `tests/perspektiv.test.mjs`.
+
 ## `geologi.json`: den geologiska tidsskalan (#1514)
 
 Eon, era och period ur ICS International Chronostratigraphic Chart (tabellversion 2026-06, CC BY 4.0), för jordens historia (version 8, #397, [beslut 2026-11-14](beslut/2026-11-14-jordens-historia-design.md) punkt 5). Filen ligger för sig, inte i `perioder.json`, så att epokknapparna i intervallformuläret inte får geologiska perioder. Appen läser den inte än (den publiceras inte av `scripts/build-site.sh`); `scripts/validate-site.py` kontrollerar den ur repot. Beslut: [2026-12-11-geologisk-tidsskala-1514.md](beslut/2026-12-11-geologisk-tidsskala-1514.md).

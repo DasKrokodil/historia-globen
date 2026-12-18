@@ -302,6 +302,49 @@ def turning_point_problems(event, src_ids):
 QUOTE_SHORT_MAX = 300  # tecken i original.text för rights short-quote (citaträtten, #566)
 
 
+def perspektiv_problems(doc, src_ids, event_ids):
+    """I perspektiv (#128): det som den lilla schemakontrollen inte kan uttrycka. Händelser och källor finns, id är unika,
+    värdena är positiva tal (kvoten räknas fram ur dem och lagras aldrig), alla fem språken finns på allt som visas."""
+    found = []
+    seen = set()
+    langs = ('sv', 'en', 'de', 'es', 'fr')
+    for index, p in enumerate((doc or {}).get('perspektiv') or []):
+        if not isinstance(p, dict):
+            continue  # JSON Schema ger ett tydligare formfel.
+        pid = p.get('id', f'[{index}]')
+        where = f'data/perspektiv.json ({pid})'
+        if pid in seen:
+            found.append(f'{where}: id finns flera gånger')
+        seen.add(pid)
+        for ev in p.get('events') or []:
+            if ev not in event_ids:
+                found.append(f'{where}: händelsen {ev} finns inte i events.json')
+        show = p.get('show')
+        if isinstance(show, list) and len(show) == 2 and all(isinstance(y, int) for y in show) and show[0] > show[1]:
+            found.append(f'{where}: show börjar efter att det slutar')
+        for key in ('title', 'measure'):
+            for lang in langs:
+                if not (isinstance(p.get(key), dict) and p[key].get(lang)):
+                    found.append(f'{where}: {key} saknar {lang}')
+        for side in ('a', 'b'):
+            s = p.get(side)
+            if not isinstance(s, dict):
+                continue
+            value = s.get('value')
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+                found.append(f'{where}: {side}.value måste vara ett positivt tal')
+            for key in ('label', 'unit', 'note'):
+                if key == 'note' and key not in s:
+                    continue
+                for lang in langs:
+                    if not (isinstance(s.get(key), dict) and s[key].get(lang)):
+                        found.append(f'{where}: {side}.{key} saknar {lang}')
+            for sid in s.get('sources') or []:
+                if sid not in src_ids:
+                    found.append(f'{where}: källan {sid} finns inte i sources.json')
+    return found
+
+
 def citat_problems(doc, src_ids, event_ids):
     """Dagens citat (#566, #2616): det som den lilla schemakontrollen inte kan uttrycka."""
     found = []
@@ -892,6 +935,12 @@ if space:
     validate_schema_file('data/rymd.json', space, 'rymd.schema.json')  # rymden (#1527)
 if moments:
     validate_schema_file('data/moments.json', moments, 'moments.schema.json')  # ögonblick (#2605)
+# I perspektiv (#128): jämförelserna läses av Visste du?-kortet (js/perspektiv.js); värdena är tal ur öppnade källor
+perspektiv = load('data/perspektiv.json')
+if perspektiv is not None:
+    validate_schema_file('data/perspektiv.json', perspektiv, 'perspektiv.schema.json')
+    for problem in perspektiv_problems(perspektiv, src_ids, ev_ids):
+        err(problem)
 # Dagens citat (#566, #2616, #2617): data/citat.json publiceras och läses av kortet under Mer (js/ui/citat.js), så den måste finnas i dist/.
 quotes = load('data/citat.json')
 if quotes is not None:

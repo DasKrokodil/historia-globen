@@ -66,6 +66,7 @@ import { createSurfaces } from './surfaces.js';
 import { areaAt } from './area-lookup.js';
 // Jordens läge (#3778): den dolda förhandsvisningen ?geologi=1; jordens läge är i övrigt avstängt (GEOLOGIC_ENABLED i state.js)
 import { geologicPreview, mountGeologicPreview } from './geologic-preview.js';
+import { perspectiveCards } from './perspektiv.js';
 
 const $ = id => document.getElementById(id);
 
@@ -194,7 +195,7 @@ async function start() {
     root: $('funfact'), text: $('ff-text'), events: $('ff-events'), review: $('ff-review'),
     pager: $('ff-pager'), next: $('ff-next'), srcBtn: $('ff-sources'),
     pics: $('ff-pics'), kind: $('ff-kind'), min: $('ff-min'), tab: $('ff-tab'), tabCount: $('ff-tab-count'), handle: $('ff-handle'), status: $('screen-reader-status'),
-  }, { funfacts: [...data.funfacts, ...warCards(data.events)], byId: data.byId, srcById: data.srcById, styles: data.styles, surprise: $('ff-surprise') });
+  }, { funfacts: [...data.funfacts, ...warCards(data.events), ...perspectiveCards(data.perspektiv, data.byId)], byId: data.byId, srcById: data.srcById, styles: data.styles, surprise: $('ff-surprise') });
   // Smal skärm (#361): faktarutan som ark nedifrån med tre lägen, och mobilmenyn (#530): Samtidigt och Meny i raden överst
   const detailSheet = new Sheet($('detail'));
   const viewMenu = new ViewMenu({ toggle: $('more-toggle'), menu: $('more-menu'), keep: $('btn-panel'), label: t(views?.menu?.label) });

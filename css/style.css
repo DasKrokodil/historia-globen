@@ -4857,3 +4857,12 @@ span.theme-event:hover { background: none; outline: none; }
   background: linear-gradient(145deg, color-mix(in srgb, var(--sym-color, var(--brass)) 72%, var(--night-2)), color-mix(in srgb, var(--sym-color, var(--brass)) 38%, var(--night))); }
 .detail-symbol img { width: 56px; height: 56px; object-fit: contain; opacity: .85; }
 .detail-symbol-badge { position: absolute; left: 6px; top: 6px; padding: 3px 6px; border-radius: 3px; font: 600 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment); background: rgba(10,15,28,.72); }
+
+/* I perspektiv (#128): jämförelsekort i Visste du?-kortet, två led med värde och källa och en synlig uträkning */
+.ff-persp-head { display: block; font-weight: 600; }
+.ff-persp-measure { display: block; margin-top: 2px; font-size: 12.5px; opacity: .85; }
+.ff-persp-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.ff-persp-side { display: block; overflow-wrap: anywhere; }
+.ff-persp-value { font-family: 'IBM Plex Mono', monospace; font-weight: 600; white-space: nowrap; }
+.ff-persp-note, .ff-persp-src { display: block; font-size: 12.5px; opacity: .85; }
+.ff-persp-calc { display: block; margin-top: 8px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); font-family: 'IBM Plex Mono', monospace; font-size: 13px; overflow-wrap: anywhere; }

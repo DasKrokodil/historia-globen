@@ -24728,6 +24728,43 @@ async function run(browser, vp) {
     return 'provfältet på Machu Picchu ger rutan med rubrik, text och källa; Pompeji får ingen ruta';
   });
 
+  // "I perspektiv" (#128, #2664, #2665): vid Eiffeltornets år visar Visste du?-kortet jämförelsen med de två värdena, var sin källa
+  // och uträkningen, där kvoten räknas fram ur värdena (inte skriven för hand). Sidan får inte rulla i sidled i mobilbredd.
+  await check('Visste du?-kortet visar "I perspektiv" med värden, källor och uträkning (#128)', async () => {
+    const pPage = await context.newPage();
+    const msgs = [];
+    pPage.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) msgs.push(m.text()); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await pPage.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      await pPage.route(u => isFont(u.href), r => r.abort());
+      await pPage.goto(`${BASE}#y=1889`);
+      await pPage.waitForSelector('#ff-text .ff-persp-head, #ff-kind', { timeout: T.load });
+      // Kortet kan ha flera kort i samma år; bläddra till jämförelsen
+      let found = false;
+      for (let i = 0; i < 12 && !found; i++) {
+        found = await pPage.locator('#ff-text .ff-persp-head').count() > 0;
+        if (!found) { if (await pPage.isEnabled('#ff-next')) await pPage.click('#ff-next'); else break; }
+      }
+      if (!found) throw new Error('jämförelsen syns inte i Visste du?-kortet vid 1889');
+      const box = pPage.locator('#ff-text');
+      await pPage.waitForSelector('#ff-text .ff-persp-src a[href^="http"]', { timeout: T.step });
+      const text = (await box.textContent()).replace(/\s+/g, ' ');
+      if (!/Cheopspyramiden/.test(text) || !/Eiffeltornet/.test(text)) throw new Error(`leden saknas: ${text.slice(0, 160)}`);
+      if (!/Uträkning:\s*300\s*m\s*÷\s*146,6\s*m\s*≈\s*2\s*gånger/.test(text)) throw new Error(`uträkningen stämmer inte: ${text.slice(0, 260)}`);
+      if (await box.locator('.ff-persp-side').count() !== 2) throw new Error('ska ha två led');
+      if (await box.locator('.ff-persp-src a[href^="http"]').count() < 2) throw new Error('varje led ska ha en källänk');
+      const w = await pPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
+      if (msgs.length) throw new Error(`konsolfel: ${msgs.slice(0, 3).join(' | ')}`);
+    } finally {
+      await stangSida(pPage);
+    }
+    return 'Cheopspyramiden och Eiffeltornet: två led med källa och uträkningen 300 m ÷ 146,6 m ≈ 2 gånger';
+  });
+
   // Sök och följ med bara tangentbordet (#708): Enter öppnar, sökrutan får fokus (dator), pil ner når listan,
   // Escape stänger och fokus går tillbaka till knappen som öppnade panelen (i mobil: Meny, som bär knappen)
   await check('Sök och följ med tangentbord: fokus in, pil ner, Escape och fokus tillbaka', async () => {

@@ -5,7 +5,8 @@
 // rubrikraden), halv och hel. Man drar i handtaget eller trycker på det, och kortet stängs när man drar i globen.
 import { CAT, CAT_ICON, REVIEW, REGIONS, region, t, formatYear, formatEventTime, styleFor, isVisibleReview, reviewLabel, REVIEW_SUBJECT_HELP, needDetails, pluralUi } from '../model.js';
 import { funfactTiming } from '../samtidighet.js';
-import { ui } from '../i18n.js';
+import { compare } from '../perspektiv.js';
+import { ui, LANG, langAttr } from '../i18n.js';
 import { say, clearStatus } from './status.js';
 
 // Kortets slag (funfact, war, empire, vanished); rubriken står i ff.kind.<slag> i data/ui/ (#670)
@@ -412,6 +413,27 @@ export class FunFacts {
     say(text, 'funfact'); // via statusraden (js/ui/status.js, #1419): faktarutans rubrik går före
   }
 
+  /**
+   * "I perspektiv" (#128): rubriken, de två leden med värde och källa, och uträkningen. Kvoten räknas här ur värdena
+   * (js/perspektiv.js) och avrundas öppet; inget i texten är skrivet för hand.
+   */
+  perspectiveHtml(p) {
+    const c = compare(p);
+    if (!c) return '';
+    const num = n => n.toLocaleString(LANG, { maximumFractionDigits: 2 });
+    const side = s => {
+      const srcs = (s.sources ?? []).map(id => this.srcById?.[id]).filter(Boolean);
+      return `<li class="ff-persp-side"><span class="ff-persp-label"${langAttr(s.label)}>${esc(t(s.label))}</span> <b class="ff-persp-value">${esc(num(s.value))}\u00a0${esc(t(s.unit))}</b>`
+        + (s.note ? `<span class="ff-persp-note"${langAttr(s.note)}>${esc(t(s.note))}</span>` : '')
+        + (srcs.length ? `<span class="ff-persp-src">${esc(ui('detail.source'))} ${srcs.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(', ')}</span>` : '')
+        + `</li>`;
+    };
+    return `<span class="ff-persp-head"${langAttr(p.title)}>${esc(t(p.title))}</span>`
+      + `<span class="ff-persp-measure">${esc(ui('ff.perspective.measure', { measure: t(p.measure) }))}</span>`
+      + `<ul class="ff-persp-list">${side(p.a)}${side(p.b)}</ul>`
+      + `<span class="ff-persp-calc"><b>${esc(ui('ff.perspective.calc'))}</b> ${esc(ui('ff.perspective.calcLine', { big: `${num(c.big.value)}\u00a0${t(c.big.unit)}`, small: `${num(c.small.value)}\u00a0${t(c.small.unit)}`, ratio: num(c.rounded) }))}</span>`;
+  }
+
   _show() {
     const f = this.active[this.index];
     // I smal skärm är det ihopfällda kortet en stängd panel, inte en flik (#239)
@@ -439,6 +461,10 @@ export class FunFacts {
       this.text.innerHTML = `<span class="ff-story-head"><span class="ff-year">${esc(f.label)}</span> ${esc(f.title)}</span>`
         + `<span class="ff-story-text">${esc(f.body)}</span>`
         + (f.mapNote ? `<span class="ff-story-map"><b>${esc(ui('facts.aboutMapInline'))}</b> ${esc(f.mapNote)}</span>` : '');
+    } else if (f.kind === 'perspective') {
+      this.text.innerHTML = this.perspectiveHtml(f.perspective);
+      // Källorna ligger i källregistret, som laddas vid första behov (#337): kortet ritas om när det har kommit
+      needDetails([], { sources: true })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
     } else this.text.textContent = t(f.text);
     this.events.innerHTML = evs.map(e => `<button type="button" class="ff-chip" data-id="${esc(e.id)}">${e.image ? `<img class="ff-thumb" src="${esc(e.image.file)}" alt="" loading="lazy">` : `<span class="dot" style="background:${CAT[e.category]?.color}"></span>`}${f.kind === 'war' ? `<span class="ff-year">${esc(formatYear(e.start))}</span>` : ''}${esc(t(e.title))}</button>`).join('');
     for (const b of this.events.querySelectorAll('.ff-chip')) b.addEventListener('click', () => this.onSelect(b.dataset.id));

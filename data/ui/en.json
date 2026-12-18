@@ -1610,5 +1610,9 @@
   "speciesCompare.shapeCaption": "Outline at {cm} cm (middle of the range)",
   "speciesCompare.shapeKey": "Schematic outlines with the same body shape for every species, on the same height scale (0–200 cm). Grey outline: {label}. Coloured outline: the species, scaled to the middle of its range. The text in the table takes precedence over the picture.",
   "layers.domainOff": "Does not apply to Earth’s history",
-  "route.mode.ship": "Mode of travel: ship (documented in the sources)"
+  "route.mode.ship": "Mode of travel: ship (documented in the sources)",
+  "ff.kind.perspective": "In perspective",
+  "ff.perspective.measure": "Measure: {measure}",
+  "ff.perspective.calc": "Calculation:",
+  "ff.perspective.calcLine": "{big} ÷ {small} ≈ {ratio} times (rounded)"
 }
