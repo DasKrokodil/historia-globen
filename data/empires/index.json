@@ -35663,7 +35663,8 @@
    "modernState": true,
    "name": {
     "sv": "Rwanda",
-    "en": "Rwanda"
+    "en": "Rwanda",
+    "de": "Ruanda"
    },
    "color": "#c08a3a",
    "from": 1963,
@@ -35710,7 +35711,8 @@
      "id": "rwanda",
      "name": {
       "sv": "Rwanda",
-      "en": "Rwanda"
+      "en": "Rwanda",
+      "de": "Ruanda"
      },
      "sources": [
       "cliopatria"
@@ -35721,47 +35723,56 @@
    "facts": {
     "summary": {
      "sv": "Rwanda är ett litet, tätbefolkat land i Östafrikas sjöområde, med huvudstaden Kigali. Det blev självständigt 1 juli 1962.",
-     "en": "Rwanda is a small, densely populated country in East Africa’s lake region, with Kigali as its capital. It became independent on 1 July 1962."
+     "en": "Rwanda is a small, densely populated country in East Africa’s lake region, with Kigali as its capital. It became independent on 1 July 1962.",
+     "de": "Ruanda ist ein kleines, dicht besiedeltes Land in der Seenregion Ostafrikas mit der Hauptstadt Kigali. Es wurde am 1. Juli 1962 unabhängig."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Kungariket Rwanda växte fram på 1400-talet och dominerade området från mitten av 1700-talet. Tyskland gjorde det till en del av Tyska Östafrika 1897, och Belgien tog över 1916. Landet skildes från Burundi och blev självständigt 1 juli 1962.",
-       "en": "The Kingdom of Rwanda emerged in the 15th century and dominated the area from the middle of the 18th century. Germany made it part of German East Africa in 1897, and Belgium took over in 1916. The country was separated from Burundi and became independent on 1 July 1962."
+       "en": "The Kingdom of Rwanda emerged in the 15th century and dominated the area from the middle of the 18th century. Germany made it part of German East Africa in 1897, and Belgium took over in 1916. The country was separated from Burundi and became independent on 1 July 1962.",
+       "de": "Das Königreich Ruanda entstand im 15. Jahrhundert und beherrschte das Gebiet ab der Mitte des 18. Jahrhunderts. Deutschland machte es 1897 zu einem Teil von Deutsch-Ostafrika, und Belgien übernahm es 1916. Das Land wurde von Burundi getrennt und am 1. Juli 1962 unabhängig."
       }
      },
      {
       "label": {
        "sv": "Folkmordet 1994",
-       "en": "The genocide of 1994"
+       "en": "The genocide of 1994",
+       "de": "Der Völkermord von 1994"
       },
       "text": {
        "sv": "Rwandiska patriotiska fronten (RPF) inledde ett inbördeskrig 1990. När president Habyarimanas flygplan sköts ned 6 april 1994 började folkmordet: på omkring 100 dagar dödades mellan 500 000 och 1 000 000 tutsier och moderata hutuer. RPF tog kontroll över landet i mitten av juli.",
-       "en": "The Rwandan Patriotic Front (RPF) began a civil war in 1990. When President Habyarimana’s aircraft was shot down on 6 April 1994 the genocide began: in about 100 days between 500,000 and 1,000,000 Tutsis and moderate Hutus were killed. The RPF took control of the country in mid-July."
+       "en": "The Rwandan Patriotic Front (RPF) began a civil war in 1990. When President Habyarimana’s aircraft was shot down on 6 April 1994 the genocide began: in about 100 days between 500,000 and 1,000,000 Tutsis and moderate Hutus were killed. The RPF took control of the country in mid-July.",
+       "de": "Die Ruandische Patriotische Front (RPF) begann 1990 einen Bürgerkrieg. Als das Flugzeug von Präsident Habyarimana am 6. April 1994 abgeschossen wurde, begann der Völkermord: In etwa 100 Tagen wurden zwischen 500.000 und 1.000.000 Tutsi und gemäßigte Hutu getötet. Die RPF übernahm Mitte Juli die Kontrolle über das Land."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "Sedan 1994 styrs landet i praktiken som en enpartistat av RPF, med Paul Kagame som president sedan 2000.",
-       "en": "Since 1994 the country has in practice been ruled as a one-party state by the RPF, with Paul Kagame as president since 2000."
+       "en": "Since 1994 the country has in practice been ruled as a one-party state by the RPF, with Paul Kagame as president since 2000.",
+       "de": "Seit 1994 wird das Land in der Praxis von der RPF als Einparteienstaat regiert, mit Paul Kagame als Präsident seit 2000."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Kigali. Ytan är 26 338 km².",
-       "en": "Kigali. The area is 26,338 km²."
+       "en": "Kigali. The area is 26,338 km².",
+       "de": "Kigali. Die Fläche beträgt 26.338 km²."
       }
      }
     ],
@@ -35770,37 +35781,44 @@
       "year": 1962,
       "label": {
        "sv": "1962",
-       "en": "1962"
+       "en": "1962",
+       "de": "1962"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Rwanda skiljs från Burundi och blir självständigt 1 juli 1962.",
-       "en": "Rwanda is separated from Burundi and becomes independent on 1 July 1962."
+       "en": "Rwanda is separated from Burundi and becomes independent on 1 July 1962.",
+       "de": "Ruanda wird von Burundi getrennt und am 1. Juli 1962 unabhängig."
       },
       "sources": [
        "wp-rwanda"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1963.",
-       "en": "The map begins in 1963."
+       "en": "The map begins in 1963.",
+       "de": "Die Karte beginnt 1963."
       }
      },
      {
       "year": 1990,
       "label": {
        "sv": "1990",
-       "en": "1990"
+       "en": "1990",
+       "de": "1990"
       },
       "title": {
        "sv": "Inbördeskriget",
-       "en": "The civil war"
+       "en": "The civil war",
+       "de": "Der Bürgerkrieg"
       },
       "text": {
        "sv": "RPF inleder ett inbördeskrig mot regeringen.",
-       "en": "The RPF begins a civil war against the government."
+       "en": "The RPF begins a civil war against the government.",
+       "de": "Die RPF beginnt einen Bürgerkrieg gegen die Regierung."
       },
       "sources": [
        "wp-rwanda"
@@ -35810,15 +35828,18 @@
       "year": 1994,
       "label": {
        "sv": "1994",
-       "en": "1994"
+       "en": "1994",
+       "de": "1994"
       },
       "title": {
        "sv": "Folkmordet",
-       "en": "The genocide"
+       "en": "The genocide",
+       "de": "Der Völkermord"
       },
       "text": {
        "sv": "På omkring 100 dagar dödas mellan 500 000 och 1 000 000 tutsier och moderata hutuer.",
-       "en": "In about 100 days between 500,000 and 1,000,000 Tutsis and moderate Hutus are killed."
+       "en": "In about 100 days between 500,000 and 1,000,000 Tutsis and moderate Hutus are killed.",
+       "de": "In etwa 100 Tagen werden zwischen 500.000 und 1.000.000 Tutsi und gemäßigte Hutu getötet."
       },
       "sources": [
        "wp-rwanda"
@@ -35828,15 +35849,18 @@
       "year": 1998,
       "label": {
        "sv": "1998",
-       "en": "1998"
+       "en": "1998",
+       "de": "1998"
       },
       "title": {
        "sv": "Andra Kongokriget",
-       "en": "The Second Congo War"
+       "en": "The Second Congo War",
+       "de": "Der Zweite Kongokrieg"
       },
       "text": {
        "sv": "Rwandas armé är en av de krigförande i Kongokrigen.",
-       "en": "Rwanda’s army is one of the belligerents in the Congo wars."
+       "en": "Rwanda’s army is one of the belligerents in the Congo wars.",
+       "de": "Ruandas Armee ist eine der Kriegsparteien in den Kongokriegen."
       },
       "sources": [
        "wp-rwanda",
@@ -35849,7 +35873,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger 1 juli 1962 som självständighetsdag. Kartan visar landet från 1963.",
-     "en": "The source gives 1 July 1962 as the independence day. The map shows the country from 1963."
+     "en": "The source gives 1 July 1962 as the independence day. The map shows the country from 1963.",
+     "de": "Die Quelle nennt den 1. Juli 1962 als Unabhängigkeitstag. Die Karte zeigt das Land ab 1963."
     },
     "sources": [
      "wp-rwanda"
@@ -35860,7 +35885,8 @@
     {
      "name": {
       "sv": "Kigali",
-      "en": "Kigali"
+      "en": "Kigali",
+      "de": "Kigali"
      },
      "wikidata": "Q3859",
      "at": [
@@ -35879,7 +35905,8 @@
    "modernState": true,
    "name": {
     "sv": "Uganda",
-    "en": "Uganda"
+    "en": "Uganda",
+    "de": "Uganda"
    },
    "color": "#a04a7a",
    "from": 1963,
@@ -35909,7 +35936,8 @@
      "id": "uganda",
      "name": {
       "sv": "Uganda",
-      "en": "Uganda"
+      "en": "Uganda",
+      "de": "Uganda"
      },
      "sources": [
       "cliopatria"
@@ -35920,47 +35948,56 @@
    "facts": {
     "summary": {
      "sv": "Uganda är ett land i Östafrikas sjöområde, uppkallat efter kungariket Buganda, med huvudstaden Kampala. Det blev självständigt från Storbritannien 9 oktober 1962.",
-     "en": "Uganda is a country in East Africa’s lake region, named after the Kingdom of Buganda, with Kampala as its capital. It became independent from Britain on 9 October 1962."
+     "en": "Uganda is a country in East Africa’s lake region, named after the Kingdom of Buganda, with Kampala as its capital. It became independent from Britain on 9 October 1962.",
+     "de": "Uganda ist ein Land in der Seenregion Ostafrikas, benannt nach dem Königreich Buganda, mit der Hauptstadt Kampala. Es wurde am 9. Oktober 1962 von Großbritannien unabhängig."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Britterna upprättade protektoratet Uganda 1894. Landet blev självständigt 9 oktober 1962, med Milton Obote som förste premiärminister.",
-       "en": "The British established the Uganda Protectorate in 1894. The country became independent on 9 October 1962, with Milton Obote as its first prime minister."
+       "en": "The British established the Uganda Protectorate in 1894. The country became independent on 9 October 1962, with Milton Obote as its first prime minister.",
+       "de": "Die Briten errichteten 1894 das Protektorat Uganda. Das Land wurde am 9. Oktober 1962 unabhängig, mit Milton Obote als erstem Premierminister."
       }
      },
      {
       "label": {
        "sv": "Obote och Amin",
-       "en": "Obote and Amin"
+       "en": "Obote and Amin",
+       "de": "Obote und Amin"
       },
       "text": {
        "sv": "Mengokrisen 1966 ledde till strid med kungariket Buganda och till att landet blev en presidentrepublik. Idi Amin störtade Obote i en militärkupp 1971 och styrde som brutal diktator tills han störtades 1979 i kriget mellan Uganda och Tanzania.",
-       "en": "The Mengo Crisis of 1966 led to conflict with the Kingdom of Buganda and to the country becoming a presidential republic. Idi Amin overthrew Obote in a military coup in 1971 and ruled as a brutal dictator until he was overthrown in 1979 in the war between Uganda and Tanzania."
+       "en": "The Mengo Crisis of 1966 led to conflict with the Kingdom of Buganda and to the country becoming a presidential republic. Idi Amin overthrew Obote in a military coup in 1971 and ruled as a brutal dictator until he was overthrown in 1979 in the war between Uganda and Tanzania.",
+       "de": "Die Mengo-Krise 1966 führte zu einem Konflikt mit dem Königreich Buganda und dazu, dass das Land eine Präsidialrepublik wurde. Idi Amin stürzte Obote 1971 in einem Militärputsch und regierte als brutaler Diktator, bis er 1979 im Krieg zwischen Uganda und Tansania gestürzt wurde."
       }
      },
      {
       "label": {
        "sv": "Museveni",
-       "en": "Museveni"
+       "en": "Museveni",
+       "de": "Museveni"
       },
       "text": {
        "sv": "Efter det omstridda valet 1980 följde ett sexårigt gerillakrig, som Yoweri Musevenis National Resistance Movement vann 1986. Museveni har varit president sedan dess.",
-       "en": "After the disputed election in 1980 a six-year guerrilla war followed, which Yoweri Museveni’s National Resistance Movement won in 1986. Museveni has been president ever since."
+       "en": "After the disputed election in 1980 a six-year guerrilla war followed, which Yoweri Museveni’s National Resistance Movement won in 1986. Museveni has been president ever since.",
+       "de": "Nach der umstrittenen Wahl 1980 folgte ein sechsjähriger Guerillakrieg, den die National Resistance Movement von Yoweri Museveni 1986 gewann. Museveni ist seither Präsident."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och språk",
-       "en": "Capital and languages"
+       "en": "Capital and languages",
+       "de": "Hauptstadt und Sprachen"
       },
       "text": {
        "sv": "Kampala. Officiella språk är engelska och swahili.",
-       "en": "Kampala. Official languages are English and Swahili."
+       "en": "Kampala. Official languages are English and Swahili.",
+       "de": "Kampala. Amtssprachen sind Englisch und Swahili."
       }
      }
     ],
@@ -35969,37 +36006,44 @@
       "year": 1962,
       "label": {
        "sv": "1962",
-       "en": "1962"
+       "en": "1962",
+       "de": "1962"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Uganda blir självständigt 9 oktober 1962.",
-       "en": "Uganda becomes independent on 9 October 1962."
+       "en": "Uganda becomes independent on 9 October 1962.",
+       "de": "Uganda wird am 9. Oktober 1962 unabhängig."
       },
       "sources": [
        "wp-uganda"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1963.",
-       "en": "The map begins in 1963."
+       "en": "The map begins in 1963.",
+       "de": "Die Karte beginnt 1963."
       }
      },
      {
       "year": 1971,
       "label": {
        "sv": "1971",
-       "en": "1971"
+       "en": "1971",
+       "de": "1971"
       },
       "title": {
        "sv": "Idi Amin",
-       "en": "Idi Amin"
+       "en": "Idi Amin",
+       "de": "Idi Amin"
       },
       "text": {
        "sv": "Idi Amin tar makten i en militärkupp och styr som diktator till 1979.",
-       "en": "Idi Amin takes power in a military coup and rules as a dictator until 1979."
+       "en": "Idi Amin takes power in a military coup and rules as a dictator until 1979.",
+       "de": "Idi Amin ergreift in einem Militärputsch die Macht und regiert bis 1979 als Diktator."
       },
       "sources": [
        "wp-uganda"
@@ -36009,15 +36053,18 @@
       "year": 1986,
       "label": {
        "sv": "1986",
-       "en": "1986"
+       "en": "1986",
+       "de": "1986"
       },
       "title": {
        "sv": "Museveni",
-       "en": "Museveni"
+       "en": "Museveni",
+       "de": "Museveni"
       },
       "text": {
        "sv": "Yoweri Musevenis rörelse vinner gerillakriget.",
-       "en": "Yoweri Museveni’s movement wins the guerrilla war."
+       "en": "Yoweri Museveni’s movement wins the guerrilla war.",
+       "de": "Die Bewegung von Yoweri Museveni gewinnt den Guerillakrieg."
       },
       "sources": [
        "wp-uganda"
@@ -36027,15 +36074,18 @@
       "year": 1998,
       "label": {
        "sv": "1998",
-       "en": "1998"
+       "en": "1998",
+       "de": "1998"
       },
       "title": {
        "sv": "Andra Kongokriget",
-       "en": "The Second Congo War"
+       "en": "The Second Congo War",
+       "de": "Der Zweite Kongokrieg"
       },
       "text": {
        "sv": "Uganda är en av de krigförande i Kongokrigen.",
-       "en": "Uganda is one of the belligerents in the Congo wars."
+       "en": "Uganda is one of the belligerents in the Congo wars.",
+       "de": "Uganda ist eine der Kriegsparteien in den Kongokriegen."
       },
       "sources": [
        "wp-uganda",
@@ -36048,7 +36098,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger 9 oktober 1962 som självständighetsdag. Kartan visar landet från 1963.",
-     "en": "The source gives 9 October 1962 as the independence day. The map shows the country from 1963."
+     "en": "The source gives 9 October 1962 as the independence day. The map shows the country from 1963.",
+     "de": "Die Quelle nennt den 9. Oktober 1962 als Unabhängigkeitstag. Die Karte zeigt das Land ab 1963."
     },
     "sources": [
      "wp-uganda"
@@ -36059,7 +36110,8 @@
     {
      "name": {
       "sv": "Kampala",
-      "en": "Kampala"
+      "en": "Kampala",
+      "de": "Kampala"
      },
      "wikidata": "Q3894",
      "at": [
@@ -36077,7 +36129,8 @@
    "id": "zululand",
    "name": {
     "sv": "Zuluriket",
-    "en": "Zulu Kingdom"
+    "en": "Zulu Kingdom",
+    "de": "Zulu-Königreich"
    },
    "color": "#8a6a3a",
    "from": 1820,
@@ -36088,7 +36141,8 @@
      "id": "zuluriket",
      "name": {
       "sv": "Zuluriket",
-      "en": "Zulu Kingdom"
+      "en": "Zulu Kingdom",
+      "de": "Zulu-Königreich"
      },
      "sources": [
       "cliopatria"
@@ -36099,37 +36153,44 @@
    "facts": {
     "summary": {
      "sv": "Zuluriket var ett kungadöme i södra Afrika, längs Indiska oceanens kust mellan floderna Tugela och Pongola, i dagens KwaZulu-Natal i Sydafrika. Shaka byggde upp det på 1810-talet, och britterna erövrade det 1879.",
-     "en": "The Zulu Kingdom was a kingdom in southern Africa, along the Indian Ocean coast between the Tugela and Pongola rivers, in present-day KwaZulu-Natal in South Africa. Shaka built it up in the 1810s, and the British conquered it in 1879."
+     "en": "The Zulu Kingdom was a kingdom in southern Africa, along the Indian Ocean coast between the Tugela and Pongola rivers, in present-day KwaZulu-Natal in South Africa. Shaka built it up in the 1810s, and the British conquered it in 1879.",
+     "de": "Das Zulu-Königreich war ein Königreich im südlichen Afrika, an der Küste des Indischen Ozeans zwischen den Flüssen Tugela und Pongola, im heutigen KwaZulu-Natal in Südafrika. Shaka baute es in den 1810er Jahren auf, und die Briten eroberten es 1879."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Riket växte fram under mfecane, en tid av oro och statsbildning i södra Afrika. Shaka blev zulukung och tog efter Dingiswayos död omkring 1816 ledningen för hela Mthethwa-förbundet. Han byggde en stående armé, amabutho, och utvidgade riket genom krig och diplomati.",
-       "en": "The kingdom emerged during the mfecane, a time of unrest and state formation in southern Africa. Shaka became Zulu king and after Dingiswayo’s death around 1816 took the leadership of the whole Mthethwa confederation. He built a standing army, the amabutho, and expanded the kingdom through war and diplomacy."
+       "en": "The kingdom emerged during the mfecane, a time of unrest and state formation in southern Africa. Shaka became Zulu king and after Dingiswayo’s death around 1816 took the leadership of the whole Mthethwa confederation. He built a standing army, the amabutho, and expanded the kingdom through war and diplomacy.",
+       "de": "Das Reich entstand während des Mfecane, einer Zeit der Unruhe und Staatsbildung im südlichen Afrika. Shaka wurde Zulu-König und übernahm nach dem Tod Dingiswayos um 1816 die Führung der gesamten Mthethwa-Konföderation. Er baute ein stehendes Heer auf, die Amabutho, und erweiterte das Reich durch Krieg und Diplomatie."
       }
      },
      {
       "label": {
        "sv": "Kungar",
-       "en": "Kings"
+       "en": "Kings",
+       "de": "Könige"
       },
       "text": {
        "sv": "Shaka mördades 1828 av sina halvbröder och efterträddes av Dingane. Senare kungar var bland andra Cetshwayo. Ett inbördeskrig på 1850-talet slutade med slaget vid Ndondakusuka 1856 mellan bröderna Cetshwayo och Mbuyazi.",
-       "en": "Shaka was murdered in 1828 by his half-brothers and succeeded by Dingane. Later kings included Cetshwayo. A civil war in the 1850s ended with the Battle of Ndondakusuka in 1856 between the brothers Cetshwayo and Mbuyazi."
+       "en": "Shaka was murdered in 1828 by his half-brothers and succeeded by Dingane. Later kings included Cetshwayo. A civil war in the 1850s ended with the Battle of Ndondakusuka in 1856 between the brothers Cetshwayo and Mbuyazi.",
+       "de": "Shaka wurde 1828 von seinen Halbbrüdern ermordet, und Dingane folgte ihm. Spätere Könige waren unter anderem Cetshwayo. Ein Bürgerkrieg in den 1850er Jahren endete 1856 mit der Schlacht von Ndondakusuka zwischen den Brüdern Cetshwayo und Mbuyazi."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Britterna invaderade Zululand 1879. Zulus segrade vid Isandlwana i januari, men britterna besegrade dem vid Ulundi i juli, och Cetshwayo tillfångatogs 28 augusti. Riket delades mellan elva zuluhövdingar och två andra, och britterna annekterade Zululand 1887. Området blev en del av Natal och senare Sydafrika.",
-       "en": "The British invaded Zululand in 1879. The Zulus won at Isandlwana in January, but the British defeated them at Ulundi in July, and Cetshwayo was captured on 28 August. The kingdom was divided among eleven Zulu chiefs and two others, and the British annexed Zululand in 1887. The area became part of Natal and later South Africa."
+       "en": "The British invaded Zululand in 1879. The Zulus won at Isandlwana in January, but the British defeated them at Ulundi in July, and Cetshwayo was captured on 28 August. The kingdom was divided among eleven Zulu chiefs and two others, and the British annexed Zululand in 1887. The area became part of Natal and later South Africa.",
+       "de": "Die Briten fielen 1879 in Zululand ein. Die Zulu siegten im Januar bei Isandlwana, aber die Briten besiegten sie im Juli bei Ulundi, und Cetshwayo wurde am 28. August gefangen genommen. Das Reich wurde unter elf Zulu-Häuptlinge und zwei andere aufgeteilt, und die Briten annektierten Zululand 1887. Das Gebiet wurde Teil von Natal und später von Südafrika."
       }
      }
     ],
@@ -36138,37 +36199,44 @@
       "year": 1816,
       "label": {
        "sv": "1816",
-       "en": "1816"
+       "en": "1816",
+       "de": "1816"
       },
       "title": {
        "sv": "Shaka",
-       "en": "Shaka"
+       "en": "Shaka",
+       "de": "Shaka"
       },
       "text": {
        "sv": "Shaka tar ledningen för hela Mthethwa-förbundet och bygger ut riket.",
-       "en": "Shaka takes the leadership of the whole Mthethwa confederation and expands the kingdom."
+       "en": "Shaka takes the leadership of the whole Mthethwa confederation and expands the kingdom.",
+       "de": "Shaka übernimmt die Führung der gesamten Mthethwa-Konföderation und baut das Reich aus."
       },
       "sources": [
        "wp-zulu-kingdom"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1820.",
-       "en": "The map begins in 1820."
+       "en": "The map begins in 1820.",
+       "de": "Die Karte beginnt 1820."
       }
      },
      {
       "year": 1828,
       "label": {
        "sv": "1828",
-       "en": "1828"
+       "en": "1828",
+       "de": "1828"
       },
       "title": {
        "sv": "Shaka mördas",
-       "en": "Shaka is murdered"
+       "en": "Shaka is murdered",
+       "de": "Shaka wird ermordet"
       },
       "text": {
        "sv": "Halvbrodern Dingane låter mörda Shaka och blir kung.",
-       "en": "His half-brother Dingane has Shaka murdered and becomes king."
+       "en": "His half-brother Dingane has Shaka murdered and becomes king.",
+       "de": "Sein Halbbruder Dingane lässt Shaka ermorden und wird König."
       },
       "sources": [
        "wp-zulu-kingdom"
@@ -36178,15 +36246,18 @@
       "year": 1838,
       "label": {
        "sv": "1838",
-       "en": "1838"
+       "en": "1838",
+       "de": "1838"
       },
       "title": {
        "sv": "Blood River",
-       "en": "Blood River"
+       "en": "Blood River",
+       "de": "Blood River"
       },
       "text": {
        "sv": "Voortrekkerna under Andries Pretorius slår tillbaka zuluarmén 16 december 1838.",
-       "en": "The Voortrekkers under Andries Pretorius beat back the Zulu army on 16 December 1838."
+       "en": "The Voortrekkers under Andries Pretorius beat back the Zulu army on 16 December 1838.",
+       "de": "Die Voortrekker unter Andries Pretorius schlagen am 16. Dezember 1838 die Zulu-Armee zurück."
       },
       "sources": [
        "wp-zulu-kingdom"
@@ -36196,15 +36267,18 @@
       "year": 1879,
       "label": {
        "sv": "1879",
-       "en": "1879"
+       "en": "1879",
+       "de": "1879"
       },
       "title": {
        "sv": "Anglo-zuluiska kriget",
-       "en": "The Anglo-Zulu War"
+       "en": "The Anglo-Zulu War",
+       "de": "Der Anglo-Zulu-Krieg"
       },
       "text": {
        "sv": "Britterna invaderar. Zulus segrar vid Isandlwana, men förlorar vid Ulundi, och kriget är över.",
-       "en": "The British invade. The Zulus win at Isandlwana but lose at Ulundi, and the war is over."
+       "en": "The British invade. The Zulus win at Isandlwana but lose at Ulundi, and the war is over.",
+       "de": "Die Briten fallen ein. Die Zulu siegen bei Isandlwana, verlieren aber bei Ulundi, und der Krieg ist vorbei."
       },
       "sources": [
        "wp-zulu-kingdom",
@@ -36220,28 +36294,33 @@
       "year": 1887,
       "label": {
        "sv": "1887",
-       "en": "1887"
+       "en": "1887",
+       "de": "1887"
       },
       "title": {
        "sv": "Annekteringen",
-       "en": "The annexation"
+       "en": "The annexation",
+       "de": "Die Annexion"
       },
       "text": {
        "sv": "Britterna annekterar Zululand.",
-       "en": "The British annex Zululand."
+       "en": "The British annex Zululand.",
+       "de": "Die Briten annektieren Zululand."
       },
       "sources": [
        "wp-zulu-kingdom"
       ],
       "mapNote": {
        "sv": "Kartan visar riket till och med 1897.",
-       "en": "The map shows the kingdom up to and including 1897."
+       "en": "The map shows the kingdom up to and including 1897.",
+       "de": "Die Karte zeigt das Reich bis einschließlich 1897."
       }
      }
     ],
     "mapNote": {
      "sv": "Källan säger att Shaka byggde upp riket på 1810-talet och att britterna annekterade det 1887. Kartan visar riket 1820–1897.",
-     "en": "The source says that Shaka built up the kingdom in the 1810s and that the British annexed it in 1887. The map shows the kingdom 1820–1897."
+     "en": "The source says that Shaka built up the kingdom in the 1810s and that the British annexed it in 1887. The map shows the kingdom 1820–1897.",
+     "de": "Die Quelle sagt, dass Shaka das Reich in den 1810er Jahren aufbaute und dass die Briten es 1887 annektierten. Die Karte zeigt das Reich 1820–1897."
     },
     "sources": [
      "wp-zulu-kingdom"
@@ -36252,7 +36331,8 @@
     {
      "name": {
       "sv": "uMgungundlovu",
-      "en": "uMgungundlovu"
+      "en": "uMgungundlovu",
+      "de": "uMgungundlovu"
      },
      "wikidata": "Q2467337",
      "at": [
@@ -36270,13 +36350,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Dingane grundade sin kungliga kraal här 1829, året efter att han tagit makten genom att mörda Shaka. Källan anger inte när den slutade vara huvudstad; här visas den till slutet av hans regering 1840. Shakas huvudstad kwaBulawayo (grundad omkring 1820) visas inte, eftersom dess plats saknar koordinater i Wikidata.",
-      "en": "Dingane founded his royal kraal here in 1829, the year after he took power by murdering Shaka. The source does not say when it ceased to be the capital; here it is shown until the end of his reign in 1840. Shaka’s capital kwaBulawayo (founded around 1820) is not shown, because its location lacks coordinates in Wikidata."
+      "en": "Dingane founded his royal kraal here in 1829, the year after he took power by murdering Shaka. The source does not say when it ceased to be the capital; here it is shown until the end of his reign in 1840. Shaka’s capital kwaBulawayo (founded around 1820) is not shown, because its location lacks coordinates in Wikidata.",
+      "de": "Dingane gründete hier 1829, ein Jahr nachdem er durch den Mord an Shaka die Macht ergriffen hatte, seinen königlichen Kraal. Die Quelle nennt nicht, wann er aufhörte, Hauptstadt zu sein; hier wird er bis zum Ende seiner Herrschaft 1840 gezeigt. Shakas Hauptstadt kwaBulawayo (gegründet um 1820) wird nicht gezeigt, weil ihr Ort bei Wikidata keine Koordinaten hat."
      }
     },
     {
      "name": {
       "sv": "Ulundi",
-      "en": "Ulundi"
+      "en": "Ulundi",
+      "de": "Ulundi"
      },
      "wikidata": "Q1013421",
      "at": [
@@ -36293,7 +36375,8 @@
      "review": "source-checked",
      "note": {
       "sv": "Cetshwayo grundade Ulundi när han blev kung 1873. Britterna intog och jämnade den med marken i slaget vid Ulundi 4 juli 1879.",
-      "en": "Cetshwayo founded Ulundi when he became king in 1873. The British took it and razed it to the ground at the Battle of Ulundi on 4 July 1879."
+      "en": "Cetshwayo founded Ulundi when he became king in 1873. The British took it and razed it to the ground at the Battle of Ulundi on 4 July 1879.",
+      "de": "Cetshwayo gründete Ulundi, als er 1873 König wurde. Die Briten nahmen es ein und machten es in der Schlacht von Ulundi am 4. Juli 1879 dem Erdboden gleich."
      }
     }
    ]
@@ -36303,7 +36386,8 @@
    "modernState": true,
    "name": {
     "sv": "Australien",
-    "en": "Australia"
+    "en": "Australia",
+    "de": "Australien"
    },
    "color": "#d08a3a",
    "from": 1905,
@@ -36333,7 +36417,8 @@
      "id": "australien",
      "name": {
       "sv": "Australien",
-      "en": "Australia"
+      "en": "Australia",
+      "de": "Australien"
      },
      "sources": [
       "cliopatria"
@@ -36344,47 +36429,56 @@
    "facts": {
     "summary": {
      "sv": "Australien är en förbundsstat och konstitutionell monarki som omfattar den australiska kontinenten, med huvudstaden Canberra. Kolonierna gick samman i Australiska statsförbundet 1901.",
-     "en": "Australia is a federal state and constitutional monarchy comprising the Australian continent, with Canberra as its capital. The colonies joined together in the Commonwealth of Australia in 1901."
+     "en": "Australia is a federal state and constitutional monarchy comprising the Australian continent, with Canberra as its capital. The colonies joined together in the Commonwealth of Australia in 1901.",
+     "de": "Australien ist ein Bundesstaat und eine konstitutionelle Monarchie, die den australischen Kontinent umfasst, mit der Hauptstadt Canberra. Die Kolonien schlossen sich 1901 im Commonwealth of Australia zusammen."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Aboriginernas förfäder kom för 50 000–65 000 år sedan. Den brittiska koloniseringen började 1788 med straffkolonin New South Wales. De sex kolonierna gick samman 1901 och bildade Australiska statsförbundet.",
-       "en": "The ancestors of the Aboriginal people arrived 50,000–65,000 years ago. British colonisation began in 1788 with the penal colony of New South Wales. The six colonies joined together in 1901 and formed the Commonwealth of Australia."
+       "en": "The ancestors of the Aboriginal people arrived 50,000–65,000 years ago. British colonisation began in 1788 with the penal colony of New South Wales. The six colonies joined together in 1901 and formed the Commonwealth of Australia.",
+       "de": "Die Vorfahren der Aborigines kamen vor 50.000–65.000 Jahren. Die britische Kolonisierung begann 1788 mit der Strafkolonie New South Wales. Die sechs Kolonien schlossen sich 1901 zusammen und bildeten das Commonwealth of Australia."
       }
      },
      {
       "label": {
        "sv": "Ursprungsbefolkningen",
-       "en": "The Indigenous population"
+       "en": "The Indigenous population",
+       "de": "Die indigene Bevölkerung"
       },
       "text": {
        "sv": "Vid den brittiska bosättningen talade aboriginerna fler än 250 språk. Efter folkomröstningen 1967 fick förbundsregeringen lagstifta om aboriginerna, och de räknades fullt ut i folkräkningen.",
-       "en": "At the time of British settlement the Aboriginal people spoke more than 250 languages. After the referendum in 1967 the federal government was allowed to legislate for Aboriginal people, and they were counted fully in the census."
+       "en": "At the time of British settlement the Aboriginal people spoke more than 250 languages. After the referendum in 1967 the federal government was allowed to legislate for Aboriginal people, and they were counted fully in the census.",
+       "de": "Bei der britischen Besiedlung sprachen die Aborigines mehr als 250 Sprachen. Nach dem Referendum 1967 durfte die Bundesregierung Gesetze für die Aborigines erlassen, und sie wurden bei der Volkszählung vollständig mitgezählt."
       }
      },
      {
       "label": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Självstyret från Storbritannien växte steg för steg, med Westminsterstadgan, som Australien antog 1942, och till sist Australia Act 1986.",
-       "en": "Self-government from Britain grew step by step, with the Statute of Westminster, which Australia adopted in 1942, and finally the Australia Act 1986."
+       "en": "Self-government from Britain grew step by step, with the Statute of Westminster, which Australia adopted in 1942, and finally the Australia Act 1986.",
+       "de": "Die Selbstverwaltung gegenüber Großbritannien wuchs Schritt für Schritt, mit dem Statut von Westminster, das Australien 1942 annahm, und schließlich dem Australia Act 1986."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Canberra. De största städerna är Sydney och Melbourne.",
-       "en": "Canberra. The largest cities are Sydney and Melbourne."
+       "en": "Canberra. The largest cities are Sydney and Melbourne.",
+       "de": "Canberra. Die größten Städte sind Sydney und Melbourne."
       }
      }
     ],
@@ -36393,15 +36487,18 @@
       "year": 1788,
       "label": {
        "sv": "1788",
-       "en": "1788"
+       "en": "1788",
+       "de": "1788"
       },
       "title": {
        "sv": "Kolonisationen",
-       "en": "The colonisation"
+       "en": "The colonisation",
+       "de": "Die Kolonisierung"
       },
       "text": {
        "sv": "Britterna grundar straffkolonin New South Wales.",
-       "en": "The British found the penal colony of New South Wales."
+       "en": "The British found the penal colony of New South Wales.",
+       "de": "Die Briten gründen die Strafkolonie New South Wales."
       },
       "sources": [
        "wp-australia"
@@ -36414,37 +36511,44 @@
       "year": 1901,
       "label": {
        "sv": "1901",
-       "en": "1901"
+       "en": "1901",
+       "de": "1901"
       },
       "title": {
        "sv": "Statsförbundet",
-       "en": "The Commonwealth"
+       "en": "The Commonwealth",
+       "de": "Das Commonwealth"
       },
       "text": {
        "sv": "Kolonierna går samman i Australiska statsförbundet.",
-       "en": "The colonies join together in the Commonwealth of Australia."
+       "en": "The colonies join together in the Commonwealth of Australia.",
+       "de": "Die Kolonien schließen sich im Commonwealth of Australia zusammen."
       },
       "sources": [
        "wp-australia"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1905.",
-       "en": "The map begins in 1905."
+       "en": "The map begins in 1905.",
+       "de": "Die Karte beginnt 1905."
       }
      },
      {
       "year": 1967,
       "label": {
        "sv": "1967",
-       "en": "1967"
+       "en": "1967",
+       "de": "1967"
       },
       "title": {
        "sv": "Folkomröstningen",
-       "en": "The referendum"
+       "en": "The referendum",
+       "de": "Das Referendum"
       },
       "text": {
        "sv": "Förbundsregeringen får lagstifta om aboriginerna, och de räknas fullt ut i folkräkningen.",
-       "en": "The federal government is allowed to legislate for Aboriginal people, and they are counted fully in the census."
+       "en": "The federal government is allowed to legislate for Aboriginal people, and they are counted fully in the census.",
+       "de": "Die Bundesregierung darf Gesetze für die Aborigines erlassen, und sie werden bei der Volkszählung vollständig mitgezählt."
       },
       "sources": [
        "wp-australia"
@@ -36454,15 +36558,18 @@
       "year": 1986,
       "label": {
        "sv": "1986",
-       "en": "1986"
+       "en": "1986",
+       "de": "1986"
       },
       "title": {
        "sv": "Australia Act",
-       "en": "The Australia Act"
+       "en": "The Australia Act",
+       "de": "Der Australia Act"
       },
       "text": {
        "sv": "Australia Act fullbordar den stegvisa frigörelsen från Storbritannien.",
-       "en": "The Australia Act completes the gradual emancipation from Britain."
+       "en": "The Australia Act completes the gradual emancipation from Britain.",
+       "de": "Der Australia Act vollendet die schrittweise Loslösung von Großbritannien."
       },
       "sources": [
        "wp-australia"
@@ -36471,7 +36578,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger 1901 för statsförbundet. Kartan visar landet från 1905 och med större yta 1945.",
-     "en": "The source gives 1901 for the Commonwealth. The map shows the country from 1905 and with a larger area in 1945."
+     "en": "The source gives 1901 for the Commonwealth. The map shows the country from 1905 and with a larger area in 1945.",
+     "de": "Die Quelle nennt 1901 für das Commonwealth. Die Karte zeigt das Land ab 1905 und mit einer größeren Fläche 1945."
     },
     "sources": [
      "wp-australia",
@@ -36483,7 +36591,8 @@
     {
      "name": {
       "sv": "Melbourne",
-      "en": "Melbourne"
+      "en": "Melbourne",
+      "de": "Melbourne"
      },
      "wikidata": "Q3141",
      "at": [
@@ -36499,7 +36608,8 @@
     {
      "name": {
       "sv": "Canberra",
-      "en": "Canberra"
+      "en": "Canberra",
+      "de": "Canberra"
      },
      "wikidata": "Q3114",
      "at": [
@@ -36519,7 +36629,8 @@
    "modernState": true,
    "name": {
     "sv": "Nya Zeeland",
-    "en": "New Zealand"
+    "en": "New Zealand",
+    "de": "Neuseeland"
    },
    "color": "#3a9a8a",
    "from": 1948,
@@ -36549,7 +36660,8 @@
      "id": "nya-zeeland",
      "name": {
       "sv": "Nya Zeeland",
-      "en": "New Zealand"
+      "en": "New Zealand",
+      "de": "Neuseeland"
      },
      "sources": [
       "cliopatria"
@@ -36560,47 +36672,56 @@
    "facts": {
     "summary": {
      "sv": "Nya Zeeland är en önation i sydvästra Stilla havet med huvudstaden Wellington. Polynesier bosatte sig på öarna mellan cirka 1280 och 1350, och landet blev helt självständigt från Storbritannien 1947.",
-     "en": "New Zealand is an island nation in the south-western Pacific with Wellington as its capital. Polynesians settled the islands between about 1280 and 1350, and the country became fully independent from Britain in 1947."
+     "en": "New Zealand is an island nation in the south-western Pacific with Wellington as its capital. Polynesians settled the islands between about 1280 and 1350, and the country became fully independent from Britain in 1947.",
+     "de": "Neuseeland ist ein Inselstaat im südwestlichen Pazifik mit der Hauptstadt Wellington. Polynesier ließen sich zwischen etwa 1280 und 1350 auf den Inseln nieder, und das Land wurde 1947 völlig unabhängig von Großbritannien."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Öarna var det sista stora beboeliga landet som människor bosatte. Polynesier kom mellan cirka 1280 och 1350 och utvecklade maorikulturen. Abel Tasman var den förste europé som såg öarna, 1642, och James Cook den förste som gick i land och kartlade dem, 1769.",
-       "en": "The islands were the last large habitable land that humans settled. Polynesians came between about 1280 and 1350 and developed Māori culture. Abel Tasman was the first European to see the islands, in 1642, and James Cook the first to go ashore and chart them, in 1769."
+       "en": "The islands were the last large habitable land that humans settled. Polynesians came between about 1280 and 1350 and developed Māori culture. Abel Tasman was the first European to see the islands, in 1642, and James Cook the first to go ashore and chart them, in 1769.",
+       "de": "Die Inseln waren das letzte große bewohnbare Land, das Menschen besiedelten. Polynesier kamen zwischen etwa 1280 und 1350 und entwickelten die Māori-Kultur. Abel Tasman war 1642 der erste Europäer, der die Inseln sah, und James Cook 1769 der erste, der an Land ging und sie kartierte."
       }
      },
      {
       "label": {
        "sv": "Kolonin",
-       "en": "The colony"
+       "en": "The colony",
+       "de": "Die Kolonie"
       },
       "text": {
        "sv": "Storbritannien och maorihövdingar skrev under Waitangifördraget 1840, och kolonin Nya Zeeland bildades 1841. I Nya Zeelandkrigen som följde förlorade maorierna stora landområden genom konfiskationer.",
-       "en": "Britain and Māori chiefs signed the Treaty of Waitangi in 1840, and the colony of New Zealand was formed in 1841. In the New Zealand Wars that followed the Māori lost large areas of land through confiscations."
+       "en": "Britain and Māori chiefs signed the Treaty of Waitangi in 1840, and the colony of New Zealand was formed in 1841. In the New Zealand Wars that followed the Māori lost large areas of land through confiscations.",
+       "de": "Großbritannien und Māori-Häuptlinge unterzeichneten 1840 den Vertrag von Waitangi, und die Kolonie Neuseeland wurde 1841 gebildet. In den folgenden Neuseelandkriegen verloren die Māori durch Beschlagnahmungen große Landflächen."
       }
      },
      {
       "label": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Nya Zeeland blev en dominion 1907 och fick full självständighet i lag 1947, med monarken kvar som statschef.",
-       "en": "New Zealand became a dominion in 1907 and gained full independence in law in 1947, with the monarch remaining as head of state."
+       "en": "New Zealand became a dominion in 1907 and gained full independence in law in 1947, with the monarch remaining as head of state.",
+       "de": "Neuseeland wurde 1907 ein Dominion und erhielt 1947 die volle rechtliche Unabhängigkeit, wobei der Monarch Staatsoberhaupt blieb."
       }
      },
      {
       "label": {
        "sv": "Rösträtt för kvinnor",
-       "en": "Votes for women"
+       "en": "Votes for women",
+       "de": "Frauenwahlrecht"
       },
       "text": {
        "sv": "Nya Zeeland var 1893 det första landet i världen som gav alla kvinnor rösträtt.",
-       "en": "In 1893 New Zealand was the first country in the world to give all women the right to vote."
+       "en": "In 1893 New Zealand was the first country in the world to give all women the right to vote.",
+       "de": "Neuseeland war 1893 das erste Land der Welt, das allen Frauen das Wahlrecht gab."
       }
      }
     ],
@@ -36609,15 +36730,18 @@
       "year": 1840,
       "label": {
        "sv": "1840",
-       "en": "1840"
+       "en": "1840",
+       "de": "1840"
       },
       "title": {
        "sv": "Waitangifördraget",
-       "en": "The Treaty of Waitangi"
+       "en": "The Treaty of Waitangi",
+       "de": "Der Vertrag von Waitangi"
       },
       "text": {
        "sv": "Storbritannien och maorihövdingar skriver under fördraget; kolonin bildas 1841.",
-       "en": "Britain and Māori chiefs sign the treaty; the colony is formed in 1841."
+       "en": "Britain and Māori chiefs sign the treaty; the colony is formed in 1841.",
+       "de": "Großbritannien und Māori-Häuptlinge unterzeichnen den Vertrag; die Kolonie wird 1841 gebildet."
       },
       "sources": [
        "wp-new-zealand"
@@ -36627,15 +36751,18 @@
       "year": 1845,
       "label": {
        "sv": "1845",
-       "en": "1845"
+       "en": "1845",
+       "de": "1845"
       },
       "title": {
        "sv": "Nya Zeelandkrigen",
-       "en": "The New Zealand Wars"
+       "en": "The New Zealand Wars",
+       "de": "Die Neuseelandkriege"
       },
       "text": {
        "sv": "Krig mellan kolonialregeringen och maoriska stammar, främst på Nordön.",
-       "en": "Wars between the colonial government and Māori tribes, mainly on the North Island."
+       "en": "Wars between the colonial government and Māori tribes, mainly on the North Island.",
+       "de": "Kriege zwischen der Kolonialregierung und Māori-Stämmen, hauptsächlich auf der Nordinsel."
       },
       "sources": [
        "wp-new-zealand",
@@ -36649,15 +36776,18 @@
       "year": 1893,
       "label": {
        "sv": "1893",
-       "en": "1893"
+       "en": "1893",
+       "de": "1893"
       },
       "title": {
        "sv": "Kvinnlig rösträtt",
-       "en": "Women’s suffrage"
+       "en": "Women’s suffrage",
+       "de": "Frauenwahlrecht"
       },
       "text": {
        "sv": "Nya Zeeland blir det första landet där alla kvinnor får rösta.",
-       "en": "New Zealand becomes the first country where all women get to vote."
+       "en": "New Zealand becomes the first country where all women get to vote.",
+       "de": "Neuseeland wird das erste Land, in dem alle Frauen wählen dürfen."
       },
       "sources": [
        "wp-new-zealand"
@@ -36667,28 +36797,33 @@
       "year": 1947,
       "label": {
        "sv": "1947",
-       "en": "1947"
+       "en": "1947",
+       "de": "1947"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Landet får full självständighet i lag.",
-       "en": "The country gains full independence in law."
+       "en": "The country gains full independence in law.",
+       "de": "Das Land erhält die volle rechtliche Unabhängigkeit."
       },
       "sources": [
        "wp-new-zealand"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1948.",
-       "en": "The map begins in 1948."
+       "en": "The map begins in 1948.",
+       "de": "Die Karte beginnt 1948."
       }
      }
     ],
     "mapNote": {
      "sv": "Källan anger full självständighet 1947. Kartan visar landet från 1948.",
-     "en": "The source gives full independence in 1947. The map shows the country from 1948."
+     "en": "The source gives full independence in 1947. The map shows the country from 1948.",
+     "de": "Die Quelle nennt die volle Unabhängigkeit 1947. Die Karte zeigt das Land ab 1948."
     },
     "sources": [
      "wp-new-zealand"
@@ -36699,7 +36834,8 @@
     {
      "name": {
       "sv": "Wellington",
-      "en": "Wellington"
+      "en": "Wellington",
+      "de": "Wellington"
      },
      "wikidata": "Q23661",
      "at": [
@@ -36718,7 +36854,8 @@
    "modernState": true,
    "name": {
     "sv": "Papua Nya Guinea",
-    "en": "Papua New Guinea"
+    "en": "Papua New Guinea",
+    "de": "Papua-Neuguinea"
    },
    "color": "#a05a3a",
    "from": 1946,
@@ -36748,7 +36885,8 @@
      "id": "papua-nya-guinea",
      "name": {
       "sv": "Papua Nya Guinea",
-      "en": "Papua New Guinea"
+      "en": "Papua New Guinea",
+      "de": "Papua-Neuguinea"
      },
      "sources": [
       "cliopatria"
@@ -36759,47 +36897,56 @@
    "facts": {
     "summary": {
      "sv": "Papua Nya Guinea omfattar östra halvan av Nya Guinea och hundratals öar, med huvudstaden Port Moresby. Det blev självständigt från Australien 16 september 1975 och är världens språkrikaste land.",
-     "en": "Papua New Guinea comprises the eastern half of New Guinea and hundreds of islands, with Port Moresby as its capital. It became independent from Australia on 16 September 1975 and is the world’s most linguistically diverse country."
+     "en": "Papua New Guinea comprises the eastern half of New Guinea and hundreds of islands, with Port Moresby as its capital. It became independent from Australia on 16 September 1975 and is the world’s most linguistically diverse country.",
+     "de": "Papua-Neuguinea umfasst die östliche Hälfte Neuguineas und Hunderte von Inseln, mit der Hauptstadt Port Moresby. Es wurde am 16. September 1975 von Australien unabhängig und ist das sprachenreichste Land der Welt."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Östra Nya Guinea delades 1884 mellan Tyska Nya Guinea i norr och Brittiska Nya Guinea i söder, som Australien tog över 1902. Australien ockuperade den tyska delen under första världskriget, och de två territorierna förenades 1949. Självständigheten kom 16 september 1975.",
-       "en": "Eastern New Guinea was divided in 1884 between German New Guinea in the north and British New Guinea in the south, which Australia took over in 1902. Australia occupied the German part during the First World War, and the two territories were united in 1949. Independence came on 16 September 1975."
+       "en": "Eastern New Guinea was divided in 1884 between German New Guinea in the north and British New Guinea in the south, which Australia took over in 1902. Australia occupied the German part during the First World War, and the two territories were united in 1949. Independence came on 16 September 1975.",
+       "de": "Ost-Neuguinea wurde 1884 zwischen Deutsch-Neuguinea im Norden und Britisch-Neuguinea im Süden aufgeteilt, das Australien 1902 übernahm. Australien besetzte den deutschen Teil im Ersten Weltkrieg, und die beiden Territorien wurden 1949 vereint. Die Unabhängigkeit kam am 16. September 1975."
       }
      },
      {
       "label": {
        "sv": "Bougainville",
-       "en": "Bougainville"
+       "en": "Bougainville",
+       "de": "Bougainville"
       },
       "text": {
        "sv": "Ett nytt uppror på Bougainville började 1988, mot både öns och landets regering.",
-       "en": "A new uprising on Bougainville began in 1988, against both the island’s and the country’s government."
+       "en": "A new uprising on Bougainville began in 1988, against both the island’s and the country’s government.",
+       "de": "Ein neuer Aufstand auf Bougainville begann 1988, gegen die Regierung sowohl der Insel als auch des Landes."
       }
      },
      {
       "label": {
        "sv": "Språk och folk",
-       "en": "Languages and peoples"
+       "en": "Languages and peoples",
+       "de": "Sprachen und Völker"
       },
       "text": {
        "sv": "Det finns 840 kända språk. Engelska och tok pisin fungerar som gemensamma språk. De flesta bor på landsbygden.",
-       "en": "There are 840 known languages. English and Tok Pisin serve as common languages. Most people live in rural areas."
+       "en": "There are 840 known languages. English and Tok Pisin serve as common languages. Most people live in rural areas.",
+       "de": "Es gibt 840 bekannte Sprachen. Englisch und Tok Pisin dienen als gemeinsame Sprachen. Die meisten Menschen leben auf dem Land."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Port Moresby. Ytan är 462 840 km².",
-       "en": "Port Moresby. The area is 462,840 km²."
+       "en": "Port Moresby. The area is 462,840 km².",
+       "de": "Port Moresby. Die Fläche beträgt 462.840 km²."
       }
      }
     ],
@@ -36808,15 +36955,18 @@
       "year": 1884,
       "label": {
        "sv": "1884",
-       "en": "1884"
+       "en": "1884",
+       "de": "1884"
       },
       "title": {
        "sv": "Delningen",
-       "en": "The partition"
+       "en": "The partition",
+       "de": "Die Teilung"
       },
       "text": {
        "sv": "Östra Nya Guinea delas mellan Tyskland och Storbritannien.",
-       "en": "Eastern New Guinea is divided between Germany and Britain."
+       "en": "Eastern New Guinea is divided between Germany and Britain.",
+       "de": "Ost-Neuguinea wird zwischen Deutschland und Großbritannien aufgeteilt."
       },
       "sources": [
        "wp-papua-new-guinea"
@@ -36826,15 +36976,18 @@
       "year": 1949,
       "label": {
        "sv": "1949",
-       "en": "1949"
+       "en": "1949",
+       "de": "1949"
       },
       "title": {
        "sv": "Territorierna förenas",
-       "en": "The territories are united"
+       "en": "The territories are united",
+       "de": "Die Territorien werden vereint"
       },
       "text": {
        "sv": "Efter striderna under andra världskriget förenas de två territorierna under Australien.",
-       "en": "After the fighting in the Second World War the two territories are united under Australia."
+       "en": "After the fighting in the Second World War the two territories are united under Australia.",
+       "de": "Nach den Kämpfen im Zweiten Weltkrieg werden die beiden Territorien unter Australien vereint."
       },
       "sources": [
        "wp-papua-new-guinea"
@@ -36844,15 +36997,18 @@
       "year": 1975,
       "label": {
        "sv": "1975",
-       "en": "1975"
+       "en": "1975",
+       "de": "1975"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Papua Nya Guinea blir självständigt 16 september 1975.",
-       "en": "Papua New Guinea becomes independent on 16 September 1975."
+       "en": "Papua New Guinea becomes independent on 16 September 1975.",
+       "de": "Papua-Neuguinea wird am 16. September 1975 unabhängig."
       },
       "sources": [
        "wp-papua-new-guinea"
@@ -36862,15 +37018,18 @@
       "year": 1988,
       "label": {
        "sv": "1988",
-       "en": "1988"
+       "en": "1988",
+       "de": "1988"
       },
       "title": {
        "sv": "Bougainville",
-       "en": "Bougainville"
+       "en": "Bougainville",
+       "de": "Bougainville"
       },
       "text": {
        "sv": "Ett nytt uppror börjar på Bougainville.",
-       "en": "A new uprising begins on Bougainville."
+       "en": "A new uprising begins on Bougainville.",
+       "de": "Ein neuer Aufstand beginnt auf Bougainville."
       },
       "sources": [
        "wp-papua-new-guinea",
@@ -36883,7 +37042,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger självständighet 16 september 1975. Kartan visar området från 1946, alltså också under Australiens styre.",
-     "en": "The source gives independence on 16 September 1975. The map shows the area from 1946, that is also under Australian rule."
+     "en": "The source gives independence on 16 September 1975. The map shows the area from 1946, that is also under Australian rule.",
+     "de": "Die Quelle nennt die Unabhängigkeit am 16. September 1975. Die Karte zeigt das Gebiet ab 1946, also auch unter australischer Herrschaft."
     },
     "sources": [
      "wp-papua-new-guinea"
@@ -36894,7 +37054,8 @@
     {
      "name": {
       "sv": "Port Moresby",
-      "en": "Port Moresby"
+      "en": "Port Moresby",
+      "de": "Port Moresby"
      },
      "wikidata": "Q36526",
      "at": [
