@@ -1610,7 +1610,7 @@
   "speciesCompare.shapeCaption": "Silhouette à {cm} cm (milieu de la fourchette)",
   "speciesCompare.shapeKey": "Silhouettes schématiques avec la même forme de corps pour toutes les espèces, sur la même échelle de taille (0–200 cm). Silhouette grise : {label}. Silhouette colorée : l’espèce, à l’échelle du milieu de sa fourchette. Le texte du tableau prime sur l’image.",
   "layers.domainOff": "Ne s’applique pas à l’histoire de la Terre",
-  "route.mode.ship": "Mode de déplacement : navire (attesté par les sources)",
+  "route.mode.ship": "Mode de déplacement : navire (attesté par les sources)",
   "journey.title": "Le voyage vers la Lune et retour",
   "journey.schematic": "Trajectoire schématique, sans échelle : les tailles de la Terre et de la Lune et la distance qui les sépare ne sont pas réelles.",
   "journey.alt": "Image schématique du voyage : une trajectoire de la Terre à la Lune et une de retour. Les étapes de la liste sous l’image décrivent le voyage.",
