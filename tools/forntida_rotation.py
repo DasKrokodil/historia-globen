@@ -25,8 +25,22 @@ Användning som modul:
 Från kommandoraden (för att prova en punkt):
 
     python3 tools/forntida_rotation.py MAPP --punkt 18.07 59.33 --ma 300
+
+Batchläge (#3780, beslut 2026-12-17 punkt 5): en roterad plats per kartsteg som ett släkte levde i, för alla släkten i en fil.
+
+    python3 tools/forntida_rotation.py MAPP --slakten data/utkast/jordens-historia/urval-arter.json \
+        --steg-fran SKIVMAPP --ut data/utkast/jordens-historia/forntida-plats.json
+
+Indata är antingen dataformatet (`schemas/jordens-historia.schema.json`, `kind: genera`, fälten `span` och `findSites`) eller
+utkastet `urval-arter.json` (fälten `alder_ma` och `exempelfynd[].plats_nu`). Kartstegen är källans egna: `--steg-fran` läser
+dem ur filnamnen i en mapp med PaleoCoastlines kustskivor (`NMa_CS_v7.shp`, eller `NMa.json` från tools/forntida_kust.mjs),
+`--steg 0,5,10` anger dem för hand. Ett släkte får de kartsteg som ligger inom spannet (yngsta <= steg <= äldsta). Ett steg
+där en plats saknar rotation (utanför plattpolygonerna, eller plattan har ingen rotation vid åldern) ger **fel**, inte ett
+påhittat värde: batchen stannar med exitkod 1 och skriver ingen fil, om inte `--tillat-luckor` anges; då står varje lucka
+med skäl i utdata (`luckor`) och platsen saknas på det steget. PBDB:s egna forntida koordinater (`pln`, `pla`) används aldrig.
 """
 import argparse
+import json
 import math
 import re
 import sys
@@ -229,13 +243,121 @@ def rotera(modell, lng, lat, ma, platta=None):
     return fran_vektor(rotera_vektor(q, till_vektor(lng, lat)))
 
 
+# ---------------------------------------------------------------- batchläge (#3780)
+STEG_FIL = re.compile(r'^(\d+(?:\.\d+)?)Ma(?:_[A-Za-z]+_v\d+)?\.(?:shp|json)$')
+UTSKRIFT_SCHEMA = 'historia-globen/jordens-forntida-plats@1'
+MODELL_NAMN = 'PaleoMAP PaleoCoastlines v7.3, plattmodell v19o_r1c (Kocsis & Scotese, CC BY 4.0, källpost paleocoastlines-v7-3)'
+
+
+def steg_ur_mapp(mapp):
+    """Kartstegen (Ma, stigande) ur filnamnen i en mapp med kustskivor: `NMa_CS_v7.shp` (källans) eller `NMa.json` (tools/forntida_kust.mjs).
+    Kastar Fel om mappen inte finns eller inget namn passar; gissar aldrig några steg."""
+    p = Path(mapp)
+    if not p.is_dir():
+        raise Fel(f'{mapp} är ingen mapp med kustskivor')
+    steg = sorted({float(m.group(1)) for f in p.iterdir() if (m := STEG_FIL.match(f.name))})
+    if not steg:
+        raise Fel(f'inga kartsteg i {mapp} (väntade filnamn som 65Ma_CS_v7.shp eller 65Ma.json)')
+    return [int(x) if x == int(x) else x for x in steg]
+
+
+def steg_i_spann(steg, aldst, yngst):
+    """Kartstegen som ligger inom spannet (yngst <= steg <= aldst), stigande. Ett spann utan kartsteg ger en tom lista (inget närmaste steg väljs)."""
+    if aldst < yngst:
+        raise Fel(f'spannet är omvänt: äldst {aldst} < yngst {yngst}')
+    return [x for x in steg if yngst <= x <= aldst]
+
+
+def las_slakten(doc):
+    """[{id, aldst, yngst, platser: [(lng, lat)]}] ur dataformatet (`kind: genera`, `span`, `findSites`) eller ur utkastet urval-arter.json
+    (`arter`, `alder_ma`, `exempelfynd[].plats_nu`). PBDB:s forntida platser (`plats_forntida`) läses aldrig."""
+    ut = []
+    if isinstance(doc, dict) and isinstance(doc.get('items'), list):
+        for it in doc['items']:
+            ut.append({'id': it['id'], 'aldst': it['span']['oldest'], 'yngst': it['span']['youngest'],
+                       'platser': [(float(a), float(b)) for a, b in it.get('findSites', [])]})
+    elif isinstance(doc, dict) and isinstance(doc.get('arter'), list):
+        for a in doc['arter']:
+            sid = re.sub(r'[^a-z0-9]+', '-', a['namn'].lower()).strip('-')
+            platser = []
+            for f in a.get('exempelfynd', []):
+                n = f.get('plats_nu') or {}
+                if n.get('lng') is not None and n.get('lat') is not None:
+                    platser.append((float(n['lng']), float(n['lat'])))
+            ut.append({'id': sid, 'aldst': a['alder_ma']['aldst'], 'yngst': a['alder_ma']['yngst'], 'platser': platser})
+    else:
+        raise Fel('okänt format: väntade `items` (dataformatet) eller `arter` (urval-arter.json)')
+    ids = [x['id'] for x in ut]
+    if len(ids) != len(set(ids)):
+        raise Fel('två släkten har samma id')
+    return ut
+
+
+def rotera_slakten(modell, slakten, steg):
+    """(resultat, luckor). resultat[id] = {'span': {...}, 'steg': {str(ma): [[lng, lat] | None per plats i ordning]}}; en plats som inte
+    kunde roteras är None på det steget och har en rad i luckor: {id, plats, ma, skal}. Inget värde hittas på."""
+    resultat, luckor = {}, []
+    for s in slakten:
+        per_steg = {}
+        for ma in steg_i_spann(steg, s['aldst'], s['yngst']):
+            rad = []
+            for n, (lng, lat) in enumerate(s['platser']):
+                try:
+                    x, y = rotera(modell, lng, lat, ma)
+                    rad.append([round(x, 2), round(y, 2)])
+                except Fel as e:
+                    rad.append(None)
+                    luckor.append({'id': s['id'], 'plats': n, 'plats_nu': [lng, lat], 'ma': ma, 'skal': str(e)})
+            per_steg[str(ma)] = rad
+        resultat[s['id']] = {'span': {'oldest': s['aldst'], 'youngest': s['yngst']}, 'steg': per_steg,
+                             **({'inget_kartsteg': True} if not per_steg else {})}  # spannet ligger mellan två kartsteg: inget närmaste steg väljs
+    return resultat, luckor
+
+
+def skriv_batch(modell, doc, steg, tillat_luckor=False):
+    """Batchen som ett dokument (UTSKRIFT_SCHEMA). Kastar Fel vid en lucka om inte tillat_luckor."""
+    slakten = las_slakten(doc)
+    resultat, luckor = rotera_slakten(modell, slakten, steg)
+    if luckor and not tillat_luckor:
+        rader = '; '.join(f"{l['id']} plats {l['plats']} vid {l['ma']} Ma: {l['skal']}" for l in luckor[:5])
+        raise Fel(f'{len(luckor)} luckor utan rotation (ingen fil skrivs; --tillat-luckor listar dem): {rader}')
+    antal = sum(1 for r in resultat.values() for v in r['steg'].values() for p in v if p is not None)
+    return {'schema': UTSKRIFT_SCHEMA,
+            'status': 'utkast: byggs av tools/forntida_rotation.py, skrivs aldrig för hand och läses inte av appen (#3780)',
+            'modell': MODELL_NAMN, 'kartsteg': steg, 'antal_platser': antal, 'luckor': luckor, 'items': resultat}
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('mapp', help='mappen med rotationsfilen och plattpolygonerna (zip-filen urpackad)')
-    p.add_argument('--punkt', nargs=2, type=float, metavar=('LNG', 'LAT'), required=True)
-    p.add_argument('--ma', type=float, required=True, help='ålder i miljoner år före nutid')
+    p.add_argument('--punkt', nargs=2, type=float, metavar=('LNG', 'LAT'))
+    p.add_argument('--ma', type=float, help='ålder i miljoner år före nutid')
     p.add_argument('--platta', type=int, help='plattnummer (annars ur polygonerna)')
+    p.add_argument('--slakten', metavar='FIL', help='batchläge: fil med släkten (dataformatet eller urval-arter.json)')
+    p.add_argument('--steg-fran', metavar='MAPP', help='batchläge: mapp med kustskivor, kartstegen ur filnamnen')
+    p.add_argument('--steg', help='batchläge: kartstegen för hand, kommaseparerade (Ma)')
+    p.add_argument('--ut', metavar='FIL', help='batchläge: utdatafil (JSON)')
+    p.add_argument('--tillat-luckor', action='store_true', help='batchläge: skriv filen även när en plats saknar rotation (luckorna listas)')
     a = p.parse_args(argv)
+    if a.slakten:
+        try:
+            if bool(a.steg_fran) == bool(a.steg):
+                raise Fel('ange exakt ett av --steg-fran och --steg')
+            steg = steg_ur_mapp(a.steg_fran) if a.steg_fran else sorted(float(x) for x in a.steg.split(','))
+            steg = [int(x) if x == int(x) else x for x in steg]
+            doc = skriv_batch(las_modell(a.mapp), json.loads(Path(a.slakten).read_text(encoding='utf-8')), steg, a.tillat_luckor)
+        except (Fel, ValueError, OSError) as e:
+            print(f'fel: {e}', file=sys.stderr)
+            return 1
+        text = json.dumps(doc, ensure_ascii=False, indent=1) + '\n'
+        if a.ut:
+            Path(a.ut).write_text(text, encoding='utf-8')
+            print(f"{len(doc['items'])} släkten, {doc['antal_platser']} roterade platser, {len(doc['luckor'])} luckor -> {a.ut}")
+        else:
+            sys.stdout.write(text)
+        return 0
+    if not a.punkt or a.ma is None:
+        p.error('ange --punkt och --ma, eller --slakten för batchläge')
     try:
         m = las_modell(a.mapp)
         platta = a.platta if a.platta is not None else hitta_platta(m['polygoner'], *a.punkt)
