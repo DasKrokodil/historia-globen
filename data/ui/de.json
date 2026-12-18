@@ -1540,5 +1540,21 @@
   "theme.species.note": "Dieses Thema zeigt Arten, keine Ereignisse: Der Globus zeigt hier keine Ereignismarker. Die Karte zeigt die Ausbreitung des Menschen.",
   "theme.species.when": "Fund: {span}",
   "theme.species.goYear": "Jahr des Funds anzeigen ({year})",
-  "theme.species.goStart": "Zum Anfang der Zeitleiste ({year})"
+  "theme.species.goStart": "Zum Anfang der Zeitleiste ({year})",
+  "speciesCompare.open": "Arten – Tabelle",
+  "speciesCompare.caption": "Arten: Funde und Datierung",
+  "speciesCompare.field": "Feld",
+  "speciesCompare.time": "Zeit der Funde",
+  "speciesCompare.find": "Funde",
+  "speciesCompare.dating": "Datierung",
+  "speciesCompare.place": "Fundort",
+  "speciesCompare.note": "Unsicherheit",
+  "speciesCompare.sources": "Quellen",
+  "speciesCompare.missing": "Keine Angabe in unseren Daten",
+  "speciesCompare.back": "← Alle Arten",
+  "speciesCompare.hint": "Wählen Sie zwei bis vier Arten. Die Arten werden alphabetisch angezeigt.",
+  "speciesCompare.choose": "Arten für die Tabelle auswählen",
+  "speciesCompare.selected": "{n} Arten ausgewählt",
+  "speciesCompare.axis": "Gemeinsame Zeitachse: {from}–{to}. Die Markierungen zeigen die Datierungen der Funde.",
+  "speciesCompare.scroll": "Die Tabelle lässt sich seitlich scrollen. Mit der Tastatur: Fokussieren Sie die Tabelle und verwenden Sie die Pfeiltasten."
 }

@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MIN_YEAR } from '../js/state.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { uncertaintyRow, mythsHtml, turningPointHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote } from '../js/ui/panel.js';
+import { uncertaintyRow, mythsHtml, turningPointHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml } from '../js/ui/panel.js';
 
 const events = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url))).events;
 
@@ -177,6 +177,39 @@ test('datumläget skiljer en dag från ett spann inom samma år (#1312)', () => 
 });
 
 // Öppet kort när året flyttas (#3413, U-03)
+test('arttabellens intervall delar axel, klipps till den och skiljs från punkter (#3724)', () => {
+  const axis = { from: -100, to: 0 };
+  assert.deepEqual(speciesTimelineBand(-90, -50, axis), { left: 10, width: 40, point: false });
+  assert.deepEqual(speciesTimelineBand(-80, -40, axis), { left: 20, width: 40, point: false });
+  assert.deepEqual(speciesTimelineBand(-120, -50, axis), { left: 0, width: 50, point: false });
+  assert.deepEqual(speciesTimelineBand(-50, 20, axis), { left: 50, width: 50, point: false });
+  assert.deepEqual(speciesTimelineBand(-50, -50, axis), { left: 50, width: 0, point: true });
+  assert.equal(speciesTimelineBand(-200, -101, axis), null);
+  assert.equal(speciesTimelineBand(-1, -2, axis), null);
+  assert.equal(speciesTimelineBand(NaN, -2, axis), null);
+  assert.equal(speciesTimelineBand(-50, -20, { from: 0, to: 0 }), null);
+});
+
+test('arttabellen har alfabetiska kolumnrubriker, radhuvuden och synlig källkonflikt (#3724)', () => {
+  const row = { id: 'a', name: { sv: 'Alfa' }, start: -50, end: -50, span: 'Ett fynd',
+    marker: { letter: 'A', shape: 'circle' }, color: '#ffffff', place: { sv: 'Plats <A>' },
+    find: { sv: 'Ett <fynd>' }, dating: { sv: 'Datering A' }, sources: ['prov'],
+    note: { kind: 'disagreement', title: { sv: 'Källorna skiljer sig' }, text: { sv: 'Metod <ett> och <två>' } } };
+  const rows = [{ ...row, id: 'b', name: { sv: 'Beta' }, start: -90, end: -40 }, row];
+  const html = speciesComparisonHtml(rows, { from: -100, to: 0 }, { prov: { title: 'Provkälla', url: 'https://example.org/a' } });
+  assert.ok(html.indexOf('>Alfa</span>') < html.indexOf('>Beta</span>'));
+  assert.deepEqual(rows.map(r => r.id), ['b', 'a'], 'originalordningen får inte ändras');
+  assert.match(html, /<caption[^>]*>Arter: fynd och datering<\/caption>/);
+  assert.equal((html.match(/<th scope="col">/g) ?? []).length, 3);
+  assert.equal((html.match(/<th scope="row">/g) ?? []).length, 6);
+  assert.match(html, /species-compare-disagreement[^>]*><strong[^>]*>Källorna skiljer sig<\/strong><p[^>]*>Metod &lt;ett&gt; och &lt;två&gt;/);
+  assert.ok(!html.includes('<details'), 'konflikten ska synas direkt i cellen');
+  assert.match(html, /species-compare-point/);
+  assert.match(html, /href="https:\/\/example.org\/a"/);
+  assert.match(html, /Ett &lt;fynd&gt;/);
+  assert.ok(!html.includes('<img'), 'inga bilder eller rekonstruktioner i tabellen');
+});
+
 test('kortet märks "Från …" när året flyttats bort från händelsen, annars inte', () => {
   const mansa = { id: 'prov', start: 1324, end: 1324, edtf: '1324', title: { sv: 'Mansa Musa i Kairo' } };
   assert.equal(detailYearNote(mansa, 1325, 1325), '', 'året står kvar där kortet öppnades');

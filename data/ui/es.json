@@ -1540,5 +1540,21 @@
   "theme.species.note": "Este tema muestra especies, no acontecimientos: el globo no muestra marcadores de acontecimientos aquí. El mapa muestra la dispersión humana.",
   "theme.species.when": "Hallazgo: {span}",
   "theme.species.goYear": "Mostrar el año del hallazgo ({year})",
-  "theme.species.goStart": "Ir al inicio de la línea de tiempo ({year})"
+  "theme.species.goStart": "Ir al inicio de la línea de tiempo ({year})",
+  "speciesCompare.open": "Especies – tabla",
+  "speciesCompare.caption": "Especies: hallazgos y datación",
+  "speciesCompare.field": "Campo",
+  "speciesCompare.time": "Época de los hallazgos",
+  "speciesCompare.find": "Hallazgos",
+  "speciesCompare.dating": "Datación",
+  "speciesCompare.place": "Lugar del hallazgo",
+  "speciesCompare.note": "Incertidumbre",
+  "speciesCompare.sources": "Fuentes",
+  "speciesCompare.missing": "Sin información en nuestros datos",
+  "speciesCompare.back": "← Todas las especies",
+  "speciesCompare.hint": "Elija entre dos y cuatro especies. Las especies se muestran por orden alfabético.",
+  "speciesCompare.choose": "Elegir especies para la tabla",
+  "speciesCompare.selected": "{n} especies seleccionadas",
+  "speciesCompare.axis": "Eje temporal común: {from}–{to}. Las marcas muestran las dataciones de los hallazgos.",
+  "speciesCompare.scroll": "La tabla se desplaza lateralmente. Con el teclado, enfoque la tabla y utilice las flechas."
 }

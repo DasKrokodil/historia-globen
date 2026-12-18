@@ -1384,5 +1384,21 @@
   "theme.species.note": "Temat visar arter, inte händelser: globen visar inga händelsemarkörer här. Kartan visar Människans spridning.",
   "theme.species.when": "Fynd: {span}",
   "theme.species.goYear": "Visa året för fyndet ({year})",
-  "theme.species.goStart": "Gå till tidslinjens början ({year})"
+  "theme.species.goStart": "Gå till tidslinjens början ({year})",
+  "speciesCompare.open": "Arter – tabell",
+  "speciesCompare.caption": "Arter: fynd och datering",
+  "speciesCompare.field": "Fält",
+  "speciesCompare.time": "Fyndens tid",
+  "speciesCompare.find": "Fynd",
+  "speciesCompare.dating": "Datering",
+  "speciesCompare.place": "Fyndplats",
+  "speciesCompare.note": "Osäkerhet",
+  "speciesCompare.sources": "Källor",
+  "speciesCompare.missing": "Ingen uppgift i vår data",
+  "speciesCompare.back": "← Alla arter",
+  "speciesCompare.hint": "Välj två till fyra arter. Arterna visas i alfabetisk ordning.",
+  "speciesCompare.choose": "Välj arter till tabellen",
+  "speciesCompare.selected": "{n} arter valda",
+  "speciesCompare.axis": "Gemensam tidsaxel: {from}–{to}. Markeringarna visar fyndens dateringar.",
+  "speciesCompare.scroll": "Tabellen kan rullas i sidled. Med tangentbord: fokusera tabellen och använd piltangenterna."
 }

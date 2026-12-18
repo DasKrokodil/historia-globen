@@ -1540,5 +1540,21 @@
   "theme.species.note": "Ce thème présente des espèces, pas des événements : le globe n’affiche ici aucun marqueur d’événement. La carte montre la dispersion humaine.",
   "theme.species.when": "Découverte : {span}",
   "theme.species.goYear": "Afficher l’année de la découverte ({year})",
-  "theme.species.goStart": "Aller au début de la frise ({year})"
+  "theme.species.goStart": "Aller au début de la frise ({year})",
+  "speciesCompare.open": "Espèces – tableau",
+  "speciesCompare.caption": "Espèces : vestiges et datation",
+  "speciesCompare.field": "Champ",
+  "speciesCompare.time": "Époque des vestiges",
+  "speciesCompare.find": "Vestiges",
+  "speciesCompare.dating": "Datation",
+  "speciesCompare.place": "Lieu de découverte",
+  "speciesCompare.note": "Incertitude",
+  "speciesCompare.sources": "Sources",
+  "speciesCompare.missing": "Aucune information dans nos données",
+  "speciesCompare.back": "← Toutes les espèces",
+  "speciesCompare.hint": "Choisissez deux à quatre espèces. Les espèces sont affichées par ordre alphabétique.",
+  "speciesCompare.choose": "Choisir les espèces du tableau",
+  "speciesCompare.selected": "{n} espèces sélectionnées",
+  "speciesCompare.axis": "Axe temporel commun : {from}–{to}. Les repères indiquent les datations des vestiges.",
+  "speciesCompare.scroll": "Le tableau défile horizontalement. Au clavier, placez le focus sur le tableau et utilisez les flèches."
 }

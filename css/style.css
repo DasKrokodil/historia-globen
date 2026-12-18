@@ -4730,3 +4730,33 @@ span.theme-event:hover { background: none; outline: none; }
 .species-card-when { font-family: var(--f-mono); font-size: .9rem; }
 .species-card-place { color: var(--parchment-dim); }
 .species-go { min-height: 44px; margin-top: 6px; }
+
+/* Arter (#3724): tabellen rullar inom temakortet. Formen och bokstaven bär identiteten även utan färg. */
+.species-block, .species-compare { min-width: 0; max-width: 100%; }
+.species-compare[hidden], .species-block [data-species-list][hidden] { display: none; }
+.species-compare-open { min-height: 44px; margin-bottom: 12px; }
+.species-compare-back { min-height: 44px; }
+.species-compare-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.species-compare-choice { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--night); color: var(--parchment); font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.species-compare-choice[aria-pressed="true"] { border-color: var(--brass-light); background: var(--night-2); }
+.species-compare-choice[aria-pressed="true"] > span { text-decoration: underline; text-underline-offset: 3px; }
+.species-compare-choice[aria-disabled="true"] { cursor: default; }
+.species-compare-choice:focus-visible, .species-compare-scroll:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.species-compare-status, .species-compare-axis, .species-compare-scroll-hint { font-size: 13px; line-height: 1.5; }
+.species-compare-scroll { max-width: 100%; max-height: min(40vh, 280px); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 8px; }
+.species-compare-table { width: 100%; min-width: calc(120px + var(--species-columns) * 210px); table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 13px; line-height: 1.5; }
+.species-compare-table caption { padding: 10px; text-align: left; font-weight: 600; }
+.species-compare-table th, .species-compare-table td { padding: 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; border-top: 1px solid var(--line); }
+.species-compare-table th { color: var(--parchment); background: var(--night-2); }
+.species-compare-table tr > :first-child { position: sticky; left: 0; width: 120px; box-sizing: border-box; z-index: 1; background: var(--night-2); }
+.species-compare-table thead th { position: sticky; top: 0; z-index: 2; }
+.species-compare-table thead th:first-child { z-index: 3; }
+.species-compare-table thead th .species-mark { display: block; margin-bottom: 6px; }
+.species-compare-ticks { display: flex; justify-content: space-between; gap: 4px; font: 500 12px/1.5 var(--f-mono); }
+.species-compare-track { position: relative; height: 12px; margin: 6px 0; background: var(--line); overflow: hidden; }
+.species-compare-band { position: absolute; top: 0; height: 100%; min-width: 1px; background: var(--brass-light); }
+.species-compare-band.species-compare-point { min-width: 5px; transform: translateX(-50%); }
+.species-compare-span { font-family: var(--f-mono); font-size: 12px; }
+.species-compare-note p { margin: 4px 0 0; }
+.species-compare-disagreement { padding: 8px; border: 1px dashed var(--brass-light); border-radius: 4px; }
+.species-compare-sources { margin: 0; padding-left: 1em; }

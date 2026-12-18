@@ -4,6 +4,7 @@
 import { loadThemes, loadRoutes, loadSpecies, t, isVisibleReview } from '../model.js';
 import { MIN_YEAR, MAX_YEAR } from '../state.js';
 import { clampYear } from '../year-clamp.js';
+import { PREHISTORY_SCALE } from '../time-scale.js';
 import { ui, LANG } from '../i18n.js';
 import { formatYearSpan } from '../controllers/facts.js';
 import { hasPoint } from '../global-events.js';
@@ -38,7 +39,16 @@ export function entry(app) {
   }
   /** Arternas rader som kortet ritar (js/ui/panel.js): märke, namn, fyndets tid, plats och om fyndet ligger före tidslinjens början. */
   const speciesRows = f => f.species.map(s => ({ id: s.id, name: s.name, marker: s.marker, color: s.color, place: s.place,
+    start: s.start, end: s.end ?? s.start, find: s.find, dating: s.dating, note: s.note, sources: s.sources,
     span: formatYearSpan(s.start, s.end ?? s.start), year: clampYear(s.start, { from: MIN_YEAR, to: MAX_YEAR }), before: s.start < MIN_YEAR }));
+  // Samma axel för hela temat, oberoende av urval. Äldsta fyndet avrundas uppåt till en gällande siffra;
+  // högra kanten är minst förhistoriens befintliga skalbyte. Med dagens data: 300 000–10 000 f.Kr. (#3724).
+  const speciesAxis = f => {
+    const oldest = 1 - Math.min(...f.species.map(s => s.start));
+    const unit = 10 ** Math.floor(Math.log10(oldest));
+    return { from: 1 - Math.ceil(oldest / unit) * unit,
+      to: Math.max(PREHISTORY_SCALE.seams[0].year, ...f.species.map(s => s.end ?? s.start)) };
+  };
   /**
    * Raderna i temakortet under namnet (#3465): vad som ingår, Börja vid första händelsen och växeln mellan temats linjer och alla linjer.
    * Texten och knappen följer f.linesOnly, och om lagret Resor och handelsvägar är av säger raden det i stället för att låta som att linjer syns.
@@ -85,7 +95,7 @@ export function entry(app) {
       app.store.setSelected(null);
       panel.showSelection({ label: ui('theme.label'), name: f.theme.name, icon: f.theme.icon, intro: f.theme.intro, notes: [ui('theme.species.note')],
         summary: '', events: [], sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
-        species: { rows: speciesRows(f), onYear: row => { app.timeline.pause?.(); app.timeline.year = row.year; } } });
+        species: { rows: speciesRows(f), axis: speciesAxis(f), onYear: row => { app.timeline.pause?.(); app.timeline.year = row.year; } } });
       app.surfaces.closeAll({ narrow: app.narrow.matches });
       $('app').classList.add('has-detail');
       return;

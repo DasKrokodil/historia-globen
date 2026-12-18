@@ -25513,6 +25513,88 @@ async function run(browser, vp) {
     }
   });
 
+  await check('arttabellen Arter (#3724): två till fyra val, gemensam axel, tangentbord och sidrullning inom ramen', async () => {
+    try {
+      await page.evaluate(() => { location.hash = '#y=1325&f=theme:manniskoarter'; });
+      const open = page.locator('#detail [data-species-compare-open]');
+      await open.waitFor({ state: 'visible', timeout: T.step });
+      await open.click();
+      const choices = page.locator('#detail [data-species-choice]');
+      const selectedCount = () => page.locator('#detail [data-species-choice][aria-pressed="true"]').count();
+      const box = page.locator('#detail [data-species-compare]');
+      const scroller = page.locator('#detail [data-species-compare-scroll]');
+      const rows = await page.evaluate(async () => {
+        const { loadSpecies, t } = await import('./js/model.js');
+        return (await loadSpecies()).map(s => ({ id: s.id, name: t(s.name), point: s.start === s.end,
+          conflict: s.note?.kind === 'disagreement', note: t(s.note?.text) }));
+      });
+      if (await selectedCount() !== 2) throw new Error('två arter ska vara valda från början');
+      const initial = await page.locator('#detail [data-species-choice][aria-pressed="true"]').first().getAttribute('data-species-choice');
+      await choices.filter({ hasText: rows.find(s => s.id === initial).name }).focus();
+      await page.keyboard.press('Space');
+      if (await selectedCount() !== 2) throw new Error('färre än två arter gick att välja');
+      const wanted = [...new Set([rows.find(s => s.conflict)?.id, rows.find(s => s.point)?.id, ...rows.map(s => s.id)].filter(Boolean))];
+      for (const id of wanted) {
+        if (await selectedCount() === 4) break;
+        const button = page.locator(`#detail [data-species-choice="${id}"]`);
+        if (await button.getAttribute('aria-pressed') === 'true') continue;
+        await button.focus(); await page.keyboard.press('Space');
+        if (!await button.evaluate(el => el === document.activeElement)) throw new Error('fokus tappades när tabellen ritades om');
+      }
+      if (await selectedCount() !== 4) throw new Error('fyra arter gick inte att välja');
+      const extra = page.locator('#detail [data-species-choice][aria-pressed="false"]').first();
+      if (await extra.getAttribute('aria-disabled') !== 'true') throw new Error('femte valet är inte aria-disabled');
+      await extra.focus(); await page.keyboard.press('Space');
+      if (await selectedCount() !== 4) throw new Error('fler än fyra arter gick att välja');
+      const state = await page.evaluate(() => {
+        const table = document.querySelector('.species-compare-table'), scroll = document.querySelector('[data-species-compare-scroll]');
+        return { caption: table.caption.textContent, names: [...table.querySelectorAll('thead th[scope="col"] > span')].map(e => e.textContent.trim()),
+          rowHeads: table.querySelectorAll('tbody th[scope="row"]').length,
+          ticks: [...table.querySelectorAll('.species-compare-ticks')].map(e => e.textContent),
+          small: [...document.querySelectorAll('[data-species-choice]')].some(e => e.getBoundingClientRect().height < 44),
+          overflow: document.documentElement.scrollWidth > innerWidth + 1,
+          tableScrolls: scroll.scrollWidth > scroll.clientWidth, point: !!table.querySelector('.species-compare-point') };
+      });
+      if (!state.caption.includes('Arter') || state.rowHeads !== 6) throw new Error(`tabellsemantik: ${JSON.stringify(state)}`);
+      if (state.names.join('|') !== [...state.names].sort((a, b) => a.localeCompare(b, 'sv')).join('|')) throw new Error('kolumnerna är inte alfabetiska');
+      const axisText = state.ticks[0]?.replace(/\s/g, '') ?? '';
+      if (new Set(state.ticks).size !== 1 || !axisText.includes('300000') || !axisText.includes('10000')) throw new Error(`tidsaxlarna skiljer sig: ${state.ticks}`);
+      if (!state.point || state.small || state.overflow || !state.tableScrolls) throw new Error(`punkt, knappar och sidrullning: ${JSON.stringify(state)}`);
+      for (const s of rows.filter(s => s.conflict)) {
+        if (await page.locator(`#detail [data-species-choice="${s.id}"]`).getAttribute('aria-pressed') !== 'true') continue;
+        const note = box.locator(`td[data-species-column="${s.id}"] .species-compare-disagreement`);
+        if (!(await note.innerText()).includes(s.note) || await note.locator('details').count()) throw new Error('källkonflikten syns inte direkt i cellen');
+      }
+      await scroller.focus();
+      await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(() => document.querySelector('[data-species-compare-scroll]').scrollLeft > 0, null, { timeout: T.step });
+      await shot('3724-arttabell');
+      const sticky = await scroller.evaluate(el => {
+        el.scrollTop = el.scrollHeight;
+        const frame = el.getBoundingClientRect();
+        return [...el.querySelectorAll('thead th')].every(th => {
+          const r = th.getBoundingClientRect();
+          return r.top >= frame.top - 1 && r.bottom <= frame.bottom + 1;
+        });
+      });
+      if (!sticky) throw new Error('artnamnen försvinner när tabellen rullas ned till källorna');
+      await shot('3724-arttabell-kallor');
+      for (let i = 0; i < 2; i++) {
+        const button = page.locator('#detail [data-species-choice][aria-pressed="true"]').last();
+        await button.focus(); await page.keyboard.press('Space');
+      }
+      if (await selectedCount() !== 2) throw new Error('urvalet gick inte tillbaka till två arter');
+      await page.locator('#detail [data-species-compare-back]').click();
+      if (!await open.evaluate(el => el === document.activeElement) || await open.getAttribute('aria-expanded') !== 'false') throw new Error('Tillbaka gav inte fokus till öppnaren');
+      await open.click();
+      if (await selectedCount() !== 2) throw new Error('valen försvann vid återöppning');
+      return '2–4 arter, alfabetiska tabellhuvuden, fynd på gemensam axel, synliga källkonflikter, fokus kvar och bara tabellramen rullar';
+    } finally {
+      await page.evaluate(() => { document.querySelector('#focus-exit')?.click(); location.hash = '#y=1325'; });
+      await page.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step }).catch(() => {});
+    }
+  });
+
   // Språkbytet laddar om sidan även när adressen har en #-del (url-state.js, #501). Med location.assign() till
   // samma adress laddades sidan inte om: valet sparades men texterna stod kvar på svenska. Körs sist, eftersom
   // sidan laddas om, och återställer svenska efteråt.
