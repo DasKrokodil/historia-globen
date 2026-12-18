@@ -503,6 +503,22 @@
       "geometry": {"type": "MultiPolygon", "coordinates": [
         [[[-70.7,42.6],[-69.9,41.8],[-71.5,41.3],[-73.7,40.8],[-74.0,39.7],[-75.1,38.4],[-75.8,37.2],[-76.0,36.7],[-77.3,36.9],[-77.4,38.0],[-77.3,39.3],[-76.5,40.5],[-75.5,41.8],[-74.0,43.0],[-72.6,42.9],[-71.5,42.8],[-70.7,42.6]]]
       ]}
+    },
+    {
+      "id": "nilen-nubien-etiopien-1707",
+      "from": 1707,
+      "level": 0.6,
+      "sources": ["loc-delisle-egypte-abissinie-1707"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume Delisles karta Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) återger Nildalen genom Nubien, kungariket Sennar, ”Royaume d’Éthiopie ou Abissinie” och kungadömena Gingiro och Alaba samt Gallas land söderut, med många ortnamn i höglandet. Ytan har tunnare dimma (nivå 0,6), eftersom södra delen på kartan mest är långa beskrivande texter i stället för detaljer. Kartan bygger på europeiska rapporter och säger inget om vad folken i området kände till.",
+        "en": "Interpretation of European cartography: Guillaume Delisle’s map Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) shows the Nile valley through Nubia, the kingdom of Sennar, the “Royaume d’Éthiopie ou Abissinie” and the kingdoms of Gingiro and Alaba with the land of the Gallas to the south, with many place names in the highlands. The area has thinner fog (level 0.6), because the southern part of the map is mostly long descriptive texts rather than detail. The map rests on European reports and says nothing about what the peoples of the area knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume Delisles Karte Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) zeigt das Niltal durch Nubien, das Königreich Sennar, das „Royaume d’Éthiopie ou Abissinie“ und die Königreiche Gingiro und Alaba mit dem Land der Galla im Süden, mit vielen Ortsnamen im Hochland. Das Gebiet hat dünneren Nebel (Stufe 0,6), weil der südliche Teil der Karte meist aus langen Beschreibungstexten statt aus Einzelheiten besteht. Die Karte beruht auf europäischen Berichten und sagt nichts darüber, was die Völker der Gegend wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Guillaume Delisle Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) muestra el valle del Nilo a través de Nubia, el reino de Sennar, el «Royaume d’Éthiopie ou Abissinie» y los reinos de Gingiro y Alaba con la tierra de los gallas al sur, con muchos topónimos en las tierras altas. La zona tiene niebla más tenue (nivel 0,6), porque la parte sur del mapa son sobre todo textos descriptivos largos y no detalles. El mapa se basa en informes europeos y no dice nada sobre lo que sabían los pueblos de la región.",
+        "fr": "Interprétation de la cartographie européenne : la carte de Guillaume Delisle Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) montre la vallée du Nil à travers la Nubie, le royaume de Sennar, le « Royaume d’Éthiopie ou Abissinie » et les royaumes de Gingiro et d’Alaba avec le pays des Gallas au sud, avec de nombreux noms de lieux sur les hauts plateaux. La zone a un brouillard plus mince (niveau 0,6), car la partie sud de la carte se compose surtout de longs textes descriptifs plutôt que de détails. La carte repose sur des rapports européens et ne dit rien de ce que savaient les peuples de la région."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[30,24],[33,23],[36,22],[37.5,19],[39,16],[41,13.5],[43.5,12],[45,10],[44,7.5],[41,5],[37,5],[34,7],[32,10],[30,13],[29.5,17],[30,21],[30,24]]]
+      ]}
     }
   ],
   "fog": {

@@ -14997,7 +14997,7 @@ async function run(browser, vp) {
   const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579', 'nordamerika-ostkust-1562'];
   const maps1700 = [...maps1600, 'australien-vastkust-1659', 'saint-lawrence-stora-sjoarna-1657', 'atlantkusten-nya-nederlanderna-1657'];
   const maps1767 = [...maps1700, 'nordamerika-1755', 'amazonas-1707', 'hudsonbukten-1718', 'orinoco-1732',
-    'gronland-kuster-1718', 'arabiska-halvon-kuster-1745', 'centralasien-tartarie-1757', 'afrika-nigritie-1718'];
+    'gronland-kuster-1718', 'arabiska-halvon-kuster-1745', 'centralasien-tartarie-1757', 'afrika-nigritie-1718', 'nilen-nubien-etiopien-1707'];
   const maps1800 = [...maps1767, 'sodra-stilla-havet-1777', 'nordvastkusten-alaska-1778', 'nya-zeeland-och-ostra-australien-1791', 'melanesien-kuster-1791'];
   const maps1900 = [...maps1800, 'sibirien-1827', 'usa-1839', 'centralasien-1839', 'ryska-fjarran-ostern-1844',
     'kanada-sydost-1844', 'australien-kuster-1808', 'antarktis-wilkes-land-1844'];
@@ -15024,7 +15024,7 @@ async function run(browser, vp) {
           Huron: lifted(-82, 45), Ohiodalen: lifted(-84.46, 39.16), Mississippi: lifted(-90.03, 35.14),
           Hudsonbukten: lifted(-85, 60), Utah: lifted(-111.54, 39.5), 'Great Slave Lake': lifted(-114, 61.5),
           Amazonfloden: lifted(-60, -3.2), Amazonas_inland: lifted(-62, -10), Prince_William_Sound: lifted(-146.5, 60.8),
-          Alaska_inland: lifted(-150, 66), Gronland_vastkust: lifted(-52, 64.5), Gronland_inlandsis: lifted(-40, 72), Nya_Guinea_kust: lifted(147, -6.5), Nigerbojen: lifted(-1, 16.5), Kongobackenet: lifted(22, -2), Sydney: lifted(151.2, -33.9), Christchurch: lifted(172.6, -43.5), Australiens_inland: lifted(134, -25),
+          Alaska_inland: lifted(-150, 66), Gronland_vastkust: lifted(-52, 64.5), Gronland_inlandsis: lifted(-40, 72), Nya_Guinea_kust: lifted(147, -6.5), Nigerbojen: lifted(-1, 16.5), Etiopiens_hogland: lifted(37.47, 12.6), Kongobackenet: lifted(22, -2), Sydney: lifted(151.2, -33.9), Christchurch: lifted(172.6, -43.5), Australiens_inland: lifted(134, -25),
         } };
       }, year);
       if (JSON.stringify(ids) !== JSON.stringify([...expected].sort())) throw new Error(`Aktiva kartposter: ${ids.join(', ')}`);
@@ -15032,7 +15032,7 @@ async function run(browser, vp) {
       const wanted = { Atlantkusten: east >= 1, 'Saint Lawrence': east >= 2, Huron: east >= 2, Ohiodalen: east >= 3,
         Mississippi: east >= 3, Hudsonbukten: wave >= 1, Utah: utah, 'Great Slave Lake': false,
         Amazonfloden: wave >= 1, Amazonas_inland: false, Prince_William_Sound: wave >= 2,
-        Alaska_inland: false, Gronland_vastkust: wave >= 1, Gronland_inlandsis: false, Nya_Guinea_kust: wave >= 2, Nigerbojen: wave >= 1, Kongobackenet: false, Sydney: wave >= 2, Christchurch: wave >= 2, Australiens_inland: false };
+        Alaska_inland: false, Gronland_vastkust: wave >= 1, Gronland_inlandsis: false, Nya_Guinea_kust: wave >= 2, Nigerbojen: wave >= 1, Etiopiens_hogland: wave >= 1, Kongobackenet: false, Sydney: wave >= 2, Christchurch: wave >= 2, Australiens_inland: false };
       for (const [name, value] of Object.entries(wanted)) {
         if (points[name] !== value) throw new Error(`${name} ska vara ${value ? 'lyft' : 'i dimma'} år ${year}`);
       }
