@@ -162,6 +162,36 @@ function sourceLink(source, target = false) {
 
 const beforeHumanDomain = year => year < clampYear(year, { from: MIN_YEAR });
 
+/** Fyndets position på en gemensam axel (#3724). En punkt får ingen påhittad varaktighet. */
+export function speciesTimelineBand(start, end, { from, to }) {
+  if (![start, end, from, to].every(Number.isFinite) || to <= from || end < start || end < from || start > to) return null;
+  const left = Math.max(from, start), right = Math.min(to, end);
+  return { left: (left - from) / (to - from) * 100, width: (right - left) / (to - from) * 100, point: start === end };
+}
+
+/** En kolumn per vald art, ett fält per rad. Bara befintliga artfält; inga mått eller rekonstruktioner. */
+export function speciesComparisonHtml(rows, axis, srcById = {}) {
+  const chosen = [...rows].sort((a, b) => t(a.name).localeCompare(t(b.name), LANG));
+  const missing = () => esc(ui('speciesCompare.missing'));
+  const text = value => value ? `<span${langAttr(value)}>${esc(t(value))}</span>` : missing();
+  const row = (key, render) => `<tr><th scope="row">${esc(ui(key))}</th>${chosen.map(s => `<td data-species-column="${esc(s.id)}">${render(s)}</td>`).join('')}</tr>`;
+  const time = s => {
+    const band = speciesTimelineBand(s.start, s.end, axis);
+    return `<div class="species-compare-ticks" aria-hidden="true"><span>${esc(formatYear(axis.from))}</span><span>${esc(formatYear(axis.to))}</span></div>
+      <div class="species-compare-track" aria-hidden="true">${band ? `<i class="species-compare-band${band.point ? ' species-compare-point' : ''}" style="left:${band.left}%;width:${band.width}%"></i>` : ''}</div>
+      <span class="species-compare-span">${esc(s.span)}</span>`;
+  };
+  const note = s => s.note ? `<div class="species-compare-note${s.note.kind === 'disagreement' ? ' species-compare-disagreement' : ''}"><strong${langAttr(s.note.title)}>${esc(t(s.note.title))}</strong><p${langAttr(s.note.text)}>${esc(t(s.note.text))}</p></div>` : missing();
+  const sources = s => {
+    const known = (s.sources ?? []).map(id => srcById[id]).filter(Boolean);
+    return known.length ? `<ul class="species-compare-sources">${known.map(source => sourceLink(source)).join('')}</ul>` : missing();
+  };
+  return `<table class="species-compare-table" style="--species-columns:${chosen.length}">
+    <caption id="species-compare-caption">${esc(ui('speciesCompare.caption'))}</caption>
+    <thead><tr><th scope="col">${esc(ui('speciesCompare.field'))}</th>${chosen.map(s => `<th scope="col">${speciesMark(s.marker, s.color)}<span${langAttr(s.name)}>${esc(t(s.name))}</span></th>`).join('')}</tr></thead>
+    <tbody>${row('speciesCompare.time', time)}${row('speciesCompare.find', s => text(s.find))}${row('speciesCompare.dating', s => text(s.dating))}${row('speciesCompare.place', s => text(s.place))}${row('speciesCompare.note', note)}${row('speciesCompare.sources', sources)}</tbody></table>`;
+}
+
 /** Börjar händelsen före tidslinjens första år (#942)? Reglaget kan då inte stå på dess första år. */
 export const beforeTimelineStart = e => Number.isFinite(e?.start) && beforeHumanDomain(e.start);
 
@@ -1125,9 +1155,13 @@ export class Panel {
     const eventsOpen = placeCard ? (this._placeEventsOpen?.get(placeId) ?? false) : scope ? true : !!open; // temats Innehåll är öppet (#3651)
     // Artstemat (#3722): artbrickor i stället för händelselistan; kortet under dem fylls i när en bricka trycks (setSpeciesCard)
     const speciesHtml = species ? `<div class="species-block">
+        <div data-species-list>
         <h4 class="species-title" id="species-title">${esc(ui('theme.species.list'))}</h4>
+        <button type="button" class="chip-btn species-compare-open" data-species-compare-open aria-expanded="false" aria-controls="species-compare">${esc(ui('speciesCompare.open'))}</button>
         <ul class="species-chips" role="group" aria-labelledby="species-title">${species.rows.map(r => `<li><button type="button" class="species-chip" data-species="${esc(r.id)}" aria-pressed="false" aria-controls="species-card">${speciesMark(r.marker, r.color)}<span class="species-chip-text"><span class="species-chip-name"${langAttr(r.name)}>${esc(t(r.name))}</span><span class="species-chip-span">${esc(r.span)}</span></span></button></li>`).join('')}</ul>
         <div class="species-card" id="species-card" data-species-card role="region" aria-live="polite" hidden></div>
+        </div>
+        <section id="species-compare" class="species-compare" data-species-compare hidden></section>
       </div>` : '';
     const eventsHtml = species ? speciesHtml : `<details class="theme-event-list${placeCard ? ' place-event-list' : ''}"${eventsOpen ? ' open' : ''}>
         <summary${placeCard ? ` aria-expanded="${eventsOpen}"` : ''}>${esc(summary)}</summary>
@@ -1193,6 +1227,7 @@ export class Panel {
     this.detail.querySelector('[data-book-switch]')?.addEventListener('click', () => scope.book.onSwitch());
     this.detail.querySelector('[data-scope-lines]')?.addEventListener('click', () => scope.onToggleLines());
     for (const b of this.detail.querySelectorAll('[data-species]')) b.addEventListener('click', () => this.pickSpecies(species, b));
+    this.detail.querySelector('[data-species-compare-open]')?.addEventListener('click', e => this.openSpeciesCompare(species, e.currentTarget));
     const placeEvents = this.detail.querySelector('.place-event-list');
     placeEvents?.addEventListener('toggle', () => {
       placeEvents.querySelector('summary').setAttribute('aria-expanded', String(placeEvents.open));
@@ -1245,6 +1280,54 @@ export class Panel {
       interpBtn.textContent = ui(open ? 'theme.species.hideInterp' : 'theme.species.showInterp');
     });
     box.querySelector('[data-species-year]').addEventListener('click', () => species.onYear(r));
+  }
+
+  /** Arttabellen är en undervy i samma temakort. Valen lever så länge kortets DOM finns. */
+  openSpeciesCompare(species, opener) {
+    const box = this.detail.querySelector('[data-species-compare]');
+    const list = this.detail.querySelector('[data-species-list]');
+    if (!box || !list || !species.axis) return;
+    if (!box.hasChildNodes()) {
+      species.compareIds = new Set(species.rows.slice(0, 2).map(s => s.id));
+      box.innerHTML = `<button type="button" class="link-btn species-compare-back" data-species-compare-back>${esc(ui('speciesCompare.back'))}</button>
+        <h4 class="species-title">${esc(ui('theme.species.list'))}</h4>
+        <p id="species-compare-hint">${esc(ui('speciesCompare.hint'))}</p>
+        <div class="species-compare-choices" role="group" aria-describedby="species-compare-hint" aria-label="${esc(ui('speciesCompare.choose'))}">${species.rows.map(s => `<button type="button" class="species-compare-choice" data-species-choice="${esc(s.id)}" aria-pressed="false" aria-controls="species-compare-scroll">${speciesMark(s.marker, s.color)}<span${langAttr(s.name)}>${esc(t(s.name))}</span></button>`).join('')}</div>
+        <p class="species-compare-status" data-species-compare-status role="status" aria-live="polite"></p>
+        <p class="species-compare-axis">${esc(ui('speciesCompare.axis', { from: formatYear(species.axis.from), to: formatYear(species.axis.to) }))}</p>
+        <p class="species-compare-scroll-hint">${esc(ui('speciesCompare.scroll'))}</p>
+        <div id="species-compare-scroll" class="species-compare-scroll" data-species-compare-scroll tabindex="0" role="region" aria-labelledby="species-compare-caption"></div>`;
+      box.querySelector('[data-species-compare-back]').addEventListener('click', () => {
+        box.hidden = true; list.hidden = false;
+        opener.setAttribute('aria-expanded', 'false');
+        opener.focus();
+      });
+      for (const button of box.querySelectorAll('[data-species-choice]')) button.addEventListener('click', () => {
+        const ids = species.compareIds, id = button.dataset.speciesChoice;
+        if ((ids.has(id) && ids.size === 2) || (!ids.has(id) && ids.size === 4)) {
+          box.querySelector('[data-species-compare-status]').textContent = ui('speciesCompare.hint');
+          return;
+        }
+        if (ids.has(id)) ids.delete(id); else ids.add(id);
+        this.updateSpeciesCompare(species, box);
+      });
+    }
+    list.hidden = true; box.hidden = false;
+    opener.setAttribute('aria-expanded', 'true');
+    this.updateSpeciesCompare(species, box);
+    box.querySelector('[data-species-compare-back]').focus();
+  }
+
+  updateSpeciesCompare(species, box) {
+    const ids = species.compareIds;
+    for (const button of box.querySelectorAll('[data-species-choice]')) {
+      const on = ids.has(button.dataset.speciesChoice);
+      button.setAttribute('aria-pressed', String(on));
+      // aria-disabled behåller knappen i tabbordningen och fokus efter en ändring vid gränsen.
+      button.setAttribute('aria-disabled', String(on ? ids.size === 2 : ids.size === 4));
+    }
+    box.querySelector('[data-species-compare-status]').textContent = ui('speciesCompare.selected', { n: ids.size });
+    box.querySelector('[data-species-compare-scroll]').innerHTML = speciesComparisonHtml(species.rows.filter(s => ids.has(s.id)), species.axis, this.srcById);
   }
 
   /** Raderna "Det här ingår" i temakortet (#3465) ritas om efter ett val (växeln för linjerna eller lagret), utan att kortet ritas om och utan att fokus flyttas. */

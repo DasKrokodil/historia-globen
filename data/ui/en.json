@@ -1560,5 +1560,21 @@
   "theme.species.hideInterp": "Hide the interpretation of the appearance",
   "theme.species.interpLabel": "INTERPRETATION",
   "theme.species.interpEmpty": "There is no interpretation of this species’ appearance yet. When an image is added it will appear here, marked as an interpretation.",
-  "theme.species.interpStandard": "Illustration, interpretation, not a historical image"
+  "theme.species.interpStandard": "Illustration, interpretation, not a historical image",
+  "speciesCompare.open": "Species – table",
+  "speciesCompare.caption": "Species: finds and dating",
+  "speciesCompare.field": "Field",
+  "speciesCompare.time": "Time of the finds",
+  "speciesCompare.find": "Finds",
+  "speciesCompare.dating": "Dating",
+  "speciesCompare.place": "Find location",
+  "speciesCompare.note": "Uncertainty",
+  "speciesCompare.sources": "Sources",
+  "speciesCompare.missing": "No information in our data",
+  "speciesCompare.back": "← All species",
+  "speciesCompare.hint": "Choose two to four species. Species are shown in alphabetical order.",
+  "speciesCompare.choose": "Choose species for the table",
+  "speciesCompare.selected": "{n} species selected",
+  "speciesCompare.axis": "Shared timeline: {from}–{to}. The marks show the dates of the finds.",
+  "speciesCompare.scroll": "The table scrolls sideways. With a keyboard, focus the table and use the arrow keys."
 }
