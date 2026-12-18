@@ -4744,7 +4744,7 @@ span.theme-event:hover { background: none; outline: none; }
 .species-compare-choice:focus-visible, .species-compare-scroll:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .species-compare-status, .species-compare-axis, .species-compare-scroll-hint { font-size: 13px; line-height: 1.5; }
 .species-compare-scroll { max-width: 100%; max-height: min(40vh, 280px); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 8px; }
-.species-compare-table { width: 100%; min-width: calc(120px + var(--species-columns) * 210px); table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 13px; line-height: 1.5; }
+.species-compare-table { width: 100%; min-width: calc(120px + var(--species-columns, 2) * 210px); table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 13px; line-height: 1.5; }
 .species-compare-table caption { padding: 10px; text-align: left; font-weight: 600; }
 .species-compare-table th, .species-compare-table td { padding: 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; border-top: 1px solid var(--line); }
 .species-compare-table th { color: var(--parchment); background: var(--night-2); }
