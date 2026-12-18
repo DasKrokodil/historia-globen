@@ -58,3 +58,15 @@ Sju regioner i USA och Peru får en femte händelse:
 | South Carolina | Jordbävningen i Charleston 1886 |
 
 Kandidater som inte byggdes: Yucatán (kastkriget 1847: artikelns ingress ger ingen koordinat, så ingen plats i regionen är öppnad) och Cajamarca (Yanacocha: artikelns ingress anger inget startår). De kan tas i nästa omgång.
+
+### Omgång 1, Oceanien (Del av #3847)
+
+Tre av fyra regioner med fyra händelser får en femte:
+
+| Region | Händelse |
+|---|---|
+| Fiji, Centrala divisionen | Suva blir Fijis huvudstad 1877–1882 |
+| Manawatu-Wanganui | Whanganuifloden får egen juridisk identitet 2017 |
+| Leewardöarna | Taputapuātea på Raiatea blir världsarv 2017 |
+
+Kandidat som inte byggdes: Windwardöarna (Tahiti). Artiklarna om Gauguin och Papeete anger i ingressen varken datum eller plats för en händelse som kan byggas, och den öppnade artikeln om Gauguinmuseet gäller ett museum, inte en tidpunkt. Kan tas när en öppnad källa finns.
