@@ -1368,5 +1368,11 @@
   "space.noTimeMars": "Tidsreglaget ändrar inte Mars-kartan.",
   "sources.spacePlaceMars": "Platsen på Mars: {name} ({title})",
   "sources.marsMap": "Mars-kartan i Mars-vyn",
-  "review.subject.Platsen på Mars": "Platsen på Mars"
+  "review.subject.Platsen på Mars": "Platsen på Mars",
+  "focus.speciesCount": "{count} arter",
+  "theme.species.list": "Arter",
+  "theme.species.note": "Temat visar arter, inte händelser: globen visar inga händelsemarkörer här. Kartan visar Människans spridning.",
+  "theme.species.when": "Fynd: {span}",
+  "theme.species.goYear": "Visa året för fyndet ({year})",
+  "theme.species.goStart": "Gå till tidslinjens början ({year})"
 }

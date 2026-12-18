@@ -1524,5 +1524,11 @@
   "space.noTimeMars": "Der Zeitleisten-Regler ändert die Marskarte nicht.",
   "sources.spacePlaceMars": "Der Ort auf dem Mars: {name} ({title})",
   "sources.marsMap": "Die Marskarte in der Marsansicht",
-  "review.subject.Platsen på Mars": "Ort auf dem Mars"
+  "review.subject.Platsen på Mars": "Ort auf dem Mars",
+  "focus.speciesCount": "{count} Arten",
+  "theme.species.list": "Arten",
+  "theme.species.note": "Dieses Thema zeigt Arten, keine Ereignisse: Der Globus zeigt hier keine Ereignismarker. Die Karte zeigt die Ausbreitung des Menschen.",
+  "theme.species.when": "Fund: {span}",
+  "theme.species.goYear": "Jahr des Funds anzeigen ({year})",
+  "theme.species.goStart": "Zum Anfang der Zeitleiste ({year})"
 }

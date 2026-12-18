@@ -6391,13 +6391,18 @@ async function run(browser, vp) {
       await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
       if (await lp.getAttribute('#btn-themes', 'aria-expanded') !== 'true') throw new Error('aria-expanded blir inte true');
       const rows = await lp.$$eval('#theme-list .theme-pick', els => els.map(e => ({ key: e.dataset.key, name: e.querySelector('.theme-pick-name')?.textContent.trim(), sub: e.querySelector('.theme-pick-sub')?.textContent.trim() })));
-      const expected = themes.filter(t => visibleEvents(t).length);
+      const expected = themes.filter(t => visibleEvents(t).length || t.species?.length); // artstemat (#3722) räknar arter
       if (rows.length !== expected.length) throw new Error(`${rows.length} kort men ${expected.length} teman med synliga händelser`);
       for (const th of expected) {
         const row = rows.find(r => r.key === `theme:${th.id}`);
         if (!row) throw new Error(`${th.id} saknas i listan`);
         const n = visibleEvents(th).length;
         if (!row.name || /^theme\./.test(row.name)) throw new Error(`${th.id}: namnet är "${row.name}"`);
+        if (th.species) {
+          if (!new RegExp(`^${th.species.length} arter · .*\\d`).test(row.sub ?? '')) throw new Error(`${th.id}: raden säger "${row.sub}", väntade ${th.species.length} arter och ett tidsspann`);
+          if (rows[0].key !== `theme:${th.id}`) throw new Error('artstemat står inte först i listan');
+          continue;
+        }
         if (!new RegExp(`^${n} händelser · .*\\d`).test(row.sub ?? '')) throw new Error(`${th.id}: raden säger "${row.sub}", väntade ${n} händelser och ett tidsspann`);
       }
       const box = await lp.evaluate(() => { const r = document.getElementById('theme-menu').getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom, innerWidth, innerHeight]; });
@@ -25395,6 +25400,46 @@ async function run(browser, vp) {
       return 'Visa på Mars, Mars-kartan med bildtext och markör, fokus tillbaka till knappen';
     } finally {
       await mp.close();
+    }
+  });
+
+  // #3722 (del av #1877, beslut 2026-12-15-forstudie-svar-1877 punkt 12): temat Människoarter. Artbrickor med märke (form och bokstav), alfabetiskt,
+  // minst 44 px höga, aria-pressed, ett kort per vald art, och en art med fynd före reglagets början har noten och en knapp till tidslinjens början.
+  await check('temat Människoarter: artbrickor med märke, aria-pressed, kort och fynd före tidslinjens början (#3722)', async () => {
+    try {
+      await page.evaluate(() => { location.hash = '#y=1325&f=theme:manniskoarter'; });
+      await page.waitForSelector('#detail .species-chip', { state: 'visible', timeout: T.step });
+      const st = await page.evaluate(() => {
+        const chips = [...document.querySelectorAll('#detail .species-chip')];
+        return { names: chips.map(c => c.querySelector('.species-chip-name').textContent.trim()), pressed: chips.map(c => c.getAttribute('aria-pressed')),
+          marks: chips.map(c => c.querySelector('svg.species-mark text')?.textContent), heights: chips.map(c => Math.round(c.getBoundingClientRect().height)),
+          cardHidden: document.querySelector('#detail [data-species-card]').hidden, eventsList: !!document.querySelector('#detail .theme-event-list'),
+          overflow: document.documentElement.scrollWidth > innerWidth + 1, label: document.querySelector('#detail .story-label')?.textContent };
+      });
+      const sorted = [...st.names].sort((a, b) => a.localeCompare(b, 'sv'));
+      if (st.names.length !== 7 || st.names.join('|') !== sorted.join('|')) throw new Error(`artbrickorna är inte sju i alfabetisk ordning: ${st.names.join(', ')}`);
+      if (new Set(st.marks).size !== 7 || st.marks.some(m => !/^[A-Z]$/.test(m ?? ''))) throw new Error(`märkena har inte sju olika bokstäver: ${st.marks}`);
+      if (st.heights.some(h => h < 44)) throw new Error(`en bricka är lägre än 44 px: ${st.heights}`);
+      if (st.pressed.some(p => p !== 'false') || !st.cardHidden) throw new Error('ingen bricka ska vara vald från början');
+      if (st.eventsList) throw new Error('artstemat ska inte ha någon händelselista');
+      if (st.overflow) throw new Error('sidan rullar i sidled');
+      const nean = page.locator('#detail .species-chip', { hasText: 'Neandertalare' });
+      await nean.click();
+      const card = await page.evaluate(() => ({ pressed: [...document.querySelectorAll('#detail .species-chip')].filter(c => c.getAttribute('aria-pressed') === 'true').length,
+        text: document.querySelector('#detail [data-species-card]').textContent, hidden: document.querySelector('#detail [data-species-card]').hidden }));
+      if (card.hidden || card.pressed !== 1 || !card.text.includes('Neandertalare') || !card.text.includes('Bawa Yawan')) throw new Error(`kortet för Neandertalare: ${JSON.stringify(card)}`);
+      if (card.text.includes('börjar före tidslinjens början')) throw new Error('Neandertalare har inget fynd före reglagets början');
+      await nean.click();
+      if (!await page.evaluate(() => document.querySelector('#detail [data-species-card]').hidden)) throw new Error('kortet döljs inte när brickan trycks igen');
+      await page.locator('#detail .species-chip', { hasText: 'Homo sapiens' }).click();
+      const sap = await page.evaluate(() => document.querySelector('#detail [data-species-card]').textContent);
+      if (!sap.includes('börjar före tidslinjens början')) throw new Error('Homo sapiens (fynd före reglagets början) saknar noten');
+      await page.locator('#detail [data-species-year]').click();
+      await page.waitForFunction(() => location.hash.includes('y=-99999'), null, { timeout: T.step });
+      return `7 brickor i ordning med märken A–Z, aria-pressed, kort, och Homo sapiens går till tidslinjens början (${st.names[0]} först)`;
+    } finally {
+      await page.evaluate(() => { document.querySelector('#focus-exit')?.click(); location.hash = '#y=1325'; });
+      await page.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step }).catch(() => {});
     }
   });
 
