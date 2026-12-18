@@ -34,6 +34,11 @@
     { "id": "first-flyktingkonvention-ungern", "kind": "first", "minGap": 5, "events": ["flyktingkonventionen-1951", "sverige-tar-emot-ungerska-flyktingar-1956"] },
     { "id": "first-turkiet-genve", "kind": "first", "minGap": 10, "events": ["rekryteringsavtalet-med-turkiet", "genevekonferensen-om-indokinas-flyktingar-1979"] },
     { "id": "ordna-flykt-dorrar", "kind": "order", "minGap": 5, "events": ["usa-invandringslagen-1924", "evian-konferensen-1938", "flyktingkonventionen-1951", "sverige-tar-emot-ungerska-flyktingar-1956"] },
-    { "id": "ordna-flykt-varlden", "kind": "order", "minGap": 5, "events": ["sverige-tar-emot-ungerska-flyktingar-1956", "rekryteringsavtalet-med-turkiet", "genevekonferensen-om-indokinas-flyktingar-1979", "flyktingkrisen-2015-sverige"] }
+    { "id": "ordna-flykt-varlden", "kind": "order", "minGap": 5, "events": ["sverige-tar-emot-ungerska-flyktingar-1956", "rekryteringsavtalet-med-turkiet", "genevekonferensen-om-indokinas-flyktingar-1979", "flyktingkrisen-2015-sverige"] },
+    { "id": "ordna-forhistoria-spar", "kind": "order", "events": ["blombosgrottan", "chauvetgrottan", "white-sands-fotspar", "jordbrukets-borjan"] },
+    { "id": "first-madjedbebe-chauvet", "kind": "first", "events": ["madjedbebe", "chauvetgrottan"] },
+    { "id": "first-chauvet-jordbruket", "kind": "first", "events": ["chauvetgrottan", "jordbrukets-borjan"] },
+    { "id": "ordna-norden-stenalder", "kind": "order", "events": ["natet-fran-antrea", "tybrind-vig", "alvastra-palbyggnad", "egtvedflickan"] },
+    { "id": "first-barumkvinnan-alta", "kind": "first", "events": ["barumkvinnan", "hallristningarna-i-alta"] }
   ]
 }
