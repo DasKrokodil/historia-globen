@@ -96,3 +96,7 @@ Fyra händelser i Amerikas regioner (en region med fyra händelser och tre tunna
 | Massachusetts | Plymouth Colony grundas 1620; häxprocesserna i Salem 1692–1693 |
 
 Massachusetts hade redan händelser i två tidsperioder och får inte fler perioder av de här två (båda 1600-tal), men de är två av USA:s mest efterfrågade händelser och saknades. Kandidater som inte byggdes: Yucatán (Mérida och Uxmal: artiklarnas ingresser anger varken grundår eller datum), Santiago (grundåret står inte i ingressen), Haitis Nord (Citadelle Laferrière: ingressen anger bara "tidigt 1800-tal").
+
+### Omgång 2, Oceanien (Del av #3847)
+
+Adelaide grundas 1836 (South Australia: tidigare bara förhistoria och 1900-tal, nu även 1800-tal). Kandidater som inte byggdes: Windwardöarna (se omgång 1), Australian Capital Territory (Parliament House 1988 och Canberra 1913 ligger i perioder som regionen redan har), Tongatapu (Haʻamonga ʻa Maui 1200-talet ligger i en period som regionen redan har) och Northland (Kerikeri: ingressen anger inget år).
