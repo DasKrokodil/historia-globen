@@ -28,3 +28,17 @@ Tio regioner får en femte händelse, och Peloponnesos en sjätte:
 | Gotland | Olof Palme talar från en lastbil i Almedalen 1968 |
 
 Alla elva händelserna är hämtade ur öppnade Wikipedia-artiklar (CC BY-SA 4.0, kontrollerade 2026-12-18) och har `source-checked`. Wikipedia är sekundärkälla; `two-sources` sätts inte eftersom ingen andra, oberoende källa har öppnats.
+
+### Omgång 2, Europa (Del av #3845)
+
+Fem huvudstads- och stadsregioner får en femte händelse från en tidigare tidsperiod än deras övriga:
+
+| Region | Händelse |
+|---|---|
+| Pommerns vojvodskap | Tyska ordens borg Marienburg byggs 1274–1406 (byggtiden är omdiskuterad, står som notis) |
+| Minsk | Minsk nämns för första gången 1067 |
+| Bukarest | Bukarest nämns för första gången 1459 |
+| Sankt Petersburg | Sankt Petersburg grundas 1703 |
+| Cetinje | Cetinje-oktoih, första kyrilliska boken i Sydösteuropa, trycks 1494 |
+
+Kandidater som inte byggdes i den här omgången: Čair (Skopje) (Stenbron ligger i kommunen Centar, inte i Čair), Brest (Brestunionen: artikelns ingress anger inte platsen och koordinaten är inte öppnad) och Uppsala län (Silverbibelns skapande- och ankomstår är inte öppnade).
