@@ -13,7 +13,7 @@ Kontroller:
   7. Filer som data pekar på finns: rikesfilerna i data/empires/index.json (file), filerna med vägar
      och resor i data/routes/index.json (files), händelsernas bilder (image.file), upptäcktsvyns bilder
      (decorations[].file i data/upptackt.json) och ikonerna (icon i
-     events.json, CAT_ICON i js/ui/funfact.js, symbol i religions.json och
+     events.json, CAT_ICON i js/model.js, symbol i religions.json och
      symbol i data/empires/index.json).
   8. Varje källa som en händelse, ett krigs berättelse, en väg, en etapp eller en dekoration i
      upptäcktsvyn anger finns i sources.json,
@@ -629,14 +629,14 @@ for e in events['events']:
         exists(e['image']['file'], f"data/events.json ({e['id']}, image.file)")
     if e.get('icon'):
         icons.setdefault(e['icon'], e['id'])
-funfact_js = DIST / 'js/ui/funfact.js'
+funfact_js = DIST / 'js/model.js'  # CAT_ICON flyttades från js/ui/funfact.js till js/model.js (#3654)
 if funfact_js.is_file():
     m = re.search(r'CAT_ICON\s*=\s*\{([^}]*)\}', funfact_js.read_text(encoding='utf-8'))
     if not m:
-        err('js/ui/funfact.js: hittar inte CAT_ICON (ändrad kod? uppdatera validate-site.py)')
+        err('js/model.js: hittar inte CAT_ICON (ändrad kod? uppdatera validate-site.py)')
     else:
         for name in re.findall(r''':\s*['"]([\w-]+)['"]''', m.group(1)):
-            icons.setdefault(name, 'CAT_ICON i js/ui/funfact.js')
+            icons.setdefault(name, 'CAT_ICON i js/model.js')
     icons.setdefault('star', 'standardikonen i js/ui/funfact.js')
 # Religionernas symboler (#271): fältet symbol i religions.json är en ikonfil i img/icons/
 religions = load('data/religions.json') if (DIST / 'data/religions.json').is_file() else None
@@ -801,6 +801,24 @@ if moments:
             err(f'data/moments.json: händelsen {mid} finns inte i events.json')
         elif not isinstance((events_by_id.get(mid) or {}).get('location', {}).get('coordinates'), list):
             err(f'data/moments.json: händelsen {mid} saknar punkt (location) att rita ögonblicket på')
+    # Schematiska färder (#2607): händelsen finns, varje källa finns, ett steg har en unik id och en tid i stigande ordning
+    seen_journeys = set()
+    for jn in moments.get('journeys', []):
+        jid = jn.get('event')
+        if jid in seen_journeys:
+            err(f'data/moments.json: händelsen {jid} har flera färder')
+        seen_journeys.add(jid)
+        if jid not in ev_ids:
+            err(f'data/moments.json (färd): händelsen {jid} finns inte i events.json')
+        for sid in jn.get('sources', []):
+            if sid not in src_ids:
+                err(f'data/moments.json (färd {jid}): källan {sid} finns inte i sources.json')
+        stage_ids = [x.get('id') for x in jn.get('stages', [])]
+        if len(set(stage_ids)) != len(stage_ids):
+            err(f'data/moments.json (färd {jid}): stegens id är inte unika')
+        times = [x.get('utc', '') for x in jn.get('stages', [])]
+        if times != sorted(times):
+            err(f'data/moments.json (färd {jid}): stegen står inte i tidsordning')
 funfacts = load('data/funfacts.json') or {'funfacts': []}
 for f in funfacts['funfacts']:
     for i in f.get('events', []):
