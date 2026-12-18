@@ -28355,7 +28355,8 @@
    "modernState": true,
    "name": {
     "sv": "Brasilien: kejsardömet och republiken",
-    "en": "Brazil: the Empire and the Republic"
+    "en": "Brazil: the Empire and the Republic",
+    "de": "Brasilien: Kaiserreich und Republik"
    },
    "color": "#9ab83a",
    "from": 1822,
@@ -28385,7 +28386,8 @@
      "id": "kejsardomet-brasilien",
      "name": {
       "sv": "Kejsardömet Brasilien",
-      "en": "Empire of Brazil"
+      "en": "Empire of Brazil",
+      "de": "Kaiserreich Brasilien"
      },
      "sources": [
       "cliopatria"
@@ -28396,7 +28398,8 @@
      "id": "brasilien",
      "name": {
       "sv": "Brasilien",
-      "en": "Brazil"
+      "en": "Brazil",
+      "de": "Brasilien"
      },
      "sources": [
       "cliopatria"
@@ -28407,47 +28410,56 @@
    "facts": {
     "summary": {
      "sv": "Brasilien är Sydamerikas största land, med huvudstaden Brasília. Landet blev självständigt från Portugal 1822 som ett kejsardöme och blev republik 1889.",
-     "en": "Brazil is South America’s largest country, with Brasília as its capital. The country became independent from Portugal in 1822 as an empire and became a republic in 1889."
+     "en": "Brazil is South America’s largest country, with Brasília as its capital. The country became independent from Portugal in 1822 as an empire and became a republic in 1889.",
+     "de": "Brasilien ist das größte Land Südamerikas mit der Hauptstadt Brasília. Das Land wurde 1822 als Kaiserreich von Portugal unabhängig und wurde 1889 eine Republik."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Brasilien var portugisisk koloni och från 1815 ett förenat kungarike med Portugal, sedan det portugisiska hovet flyttat till Rio de Janeiro. Prins Pedro förklarade landet självständigt 7 september 1822 och utropades en månad senare till kejsare Pedro I.",
-       "en": "Brazil was a Portuguese colony and from 1815 a united kingdom with Portugal, after the Portuguese court had moved to Rio de Janeiro. Prince Pedro declared the country independent on 7 September 1822 and was proclaimed Emperor Pedro I a month later."
+       "en": "Brazil was a Portuguese colony and from 1815 a united kingdom with Portugal, after the Portuguese court had moved to Rio de Janeiro. Prince Pedro declared the country independent on 7 September 1822 and was proclaimed Emperor Pedro I a month later.",
+       "de": "Brasilien war eine portugiesische Kolonie und ab 1815 ein mit Portugal vereintes Königreich, nachdem der portugiesische Hof nach Rio de Janeiro umgezogen war. Prinz Pedro erklärte das Land am 7. September 1822 für unabhängig und wurde einen Monat später zum Kaiser Pedro I. ausgerufen."
       }
      },
      {
       "label": {
        "sv": "Kejsardömet",
-       "en": "The Empire"
+       "en": "The Empire",
+       "de": "Das Kaiserreich"
       },
       "text": {
        "sv": "Författningen från 1824 gav landet en tvåkammarriksdag och religions- och tryckfrihet. Slaveriet avskaffades stegvis och helt i maj 1888. 15 november 1889 störtades monarkin i en militärkupp.",
-       "en": "The constitution of 1824 gave the country a two-chamber parliament and freedom of religion and the press. Slavery was abolished in stages and completely in May 1888. On 15 November 1889 the monarchy was overthrown in a military coup."
+       "en": "The constitution of 1824 gave the country a two-chamber parliament and freedom of religion and the press. Slavery was abolished in stages and completely in May 1888. On 15 November 1889 the monarchy was overthrown in a military coup.",
+       "de": "Die Verfassung von 1824 gab dem Land ein Zweikammerparlament sowie Religions- und Pressefreiheit. Die Sklaverei wurde schrittweise und im Mai 1888 vollständig abgeschafft. Am 15. November 1889 wurde die Monarchie in einem Militärputsch gestürzt."
       }
      },
      {
       "label": {
        "sv": "Republiken",
-       "en": "The Republic"
+       "en": "The Republic",
+       "de": "Die Republik"
       },
       "text": {
        "sv": "Revolutionen 1930 förde Getúlio Vargas till makten, och hans statskupp 1937 inledde den auktoritära Estado Novo. Demokratin återkom 1945. En militärdiktatur styrde 1964–1985, och den nuvarande författningen är från 1988.",
-       "en": "The revolution of 1930 brought Getúlio Vargas to power, and his coup in 1937 began the authoritarian Estado Novo. Democracy returned in 1945. A military dictatorship ruled in 1964–1985, and the present constitution dates from 1988."
+       "en": "The revolution of 1930 brought Getúlio Vargas to power, and his coup in 1937 began the authoritarian Estado Novo. Democracy returned in 1945. A military dictatorship ruled in 1964–1985, and the present constitution dates from 1988.",
+       "de": "Die Revolution von 1930 brachte Getúlio Vargas an die Macht, und sein Staatsstreich 1937 eröffnete den autoritären Estado Novo. 1945 kehrte die Demokratie zurück. 1964–1985 regierte eine Militärdiktatur, und die heutige Verfassung stammt von 1988."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Rio de Janeiro, och från 1960 den nybyggda staden Brasília.",
-       "en": "Rio de Janeiro, and from 1960 the newly built city of Brasília."
+       "en": "Rio de Janeiro, and from 1960 the newly built city of Brasília.",
+       "de": "Rio de Janeiro und ab 1960 die neu erbaute Stadt Brasília."
       }
      }
     ],
@@ -28456,15 +28468,18 @@
       "year": 1822,
       "label": {
        "sv": "1822",
-       "en": "1822"
+       "en": "1822",
+       "de": "1822"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Prins Pedro förklarar Brasilien självständigt 7 september 1822 och blir kejsare Pedro I.",
-       "en": "Prince Pedro declares Brazil independent on 7 September 1822 and becomes Emperor Pedro I."
+       "en": "Prince Pedro declares Brazil independent on 7 September 1822 and becomes Emperor Pedro I.",
+       "de": "Prinz Pedro erklärt Brasilien am 7. September 1822 für unabhängig und wird Kaiser Pedro I."
       },
       "sources": [
        "wp-brazil"
@@ -28474,37 +28489,44 @@
       "year": 1828,
       "label": {
        "sv": "1828",
-       "en": "1828"
+       "en": "1828",
+       "de": "1828"
       },
       "title": {
        "sv": "Cisplatina går förlorat",
-       "en": "Cisplatina is lost"
+       "en": "Cisplatina is lost",
+       "de": "Cisplatina geht verloren"
       },
       "text": {
        "sv": "Kriget mot Förenade provinserna i Río de la Plata slutar med att provinsen Cisplatina blir den självständiga republiken Uruguay.",
-       "en": "The war against the United Provinces of the Río de la Plata ends with the province of Cisplatina becoming the independent republic of Uruguay."
+       "en": "The war against the United Provinces of the Río de la Plata ends with the province of Cisplatina becoming the independent republic of Uruguay.",
+       "de": "Der Krieg gegen die Vereinigten Provinzen des Río de la Plata endet damit, dass die Provinz Cisplatina die unabhängige Republik Uruguay wird."
       },
       "sources": [
        "wp-empire-of-brazil"
       ],
       "mapNote": {
        "sv": "Kartan visar ytan minska från cirka 8,0 till 7,8 miljoner km² 1828.",
-       "en": "The map shows the area decreasing from about 8.0 to 7.8 million km² in 1828."
+       "en": "The map shows the area decreasing from about 8.0 to 7.8 million km² in 1828.",
+       "de": "Die Karte zeigt, wie die Fläche 1828 von etwa 8,0 auf 7,8 Millionen km² sinkt."
       }
      },
      {
       "year": 1864,
       "label": {
        "sv": "1864",
-       "en": "1864"
+       "en": "1864",
+       "de": "1864"
       },
       "title": {
        "sv": "Paraguaykriget",
-       "en": "The Paraguayan War"
+       "en": "The Paraguayan War",
+       "de": "Der Paraguay-Krieg"
       },
       "text": {
        "sv": "Kejsardömet går i krig mot Paraguay, från 1865 i trippelalliansen med Argentina och Uruguay. Kriget varar till 1870.",
-       "en": "The empire goes to war against Paraguay, from 1865 in the Triple Alliance with Argentina and Uruguay. The war lasts until 1870."
+       "en": "The empire goes to war against Paraguay, from 1865 in the Triple Alliance with Argentina and Uruguay. The war lasts until 1870.",
+       "de": "Das Kaiserreich führt Krieg gegen Paraguay, ab 1865 in der Tripelallianz mit Argentinien und Uruguay. Der Krieg dauert bis 1870."
       },
       "sources": [
        "wp-empire-of-brazil",
@@ -28518,15 +28540,18 @@
       "year": 1888,
       "label": {
        "sv": "1888",
-       "en": "1888"
+       "en": "1888",
+       "de": "1888"
       },
       "title": {
        "sv": "Slaveriet avskaffas",
-       "en": "Slavery is abolished"
+       "en": "Slavery is abolished",
+       "de": "Die Sklaverei wird abgeschafft"
       },
       "text": {
        "sv": "Den gyllene lagen avskaffar slaveriet i maj 1888.",
-       "en": "The Golden Law abolishes slavery in May 1888."
+       "en": "The Golden Law abolishes slavery in May 1888.",
+       "de": "Das Goldene Gesetz schafft die Sklaverei im Mai 1888 ab."
       },
       "sources": [
        "wp-brazil"
@@ -28539,15 +28564,18 @@
       "year": 1889,
       "label": {
        "sv": "1889",
-       "en": "1889"
+       "en": "1889",
+       "de": "1889"
       },
       "title": {
        "sv": "Republiken",
-       "en": "The Republic"
+       "en": "The Republic",
+       "de": "Die Republik"
       },
       "text": {
        "sv": "Monarkin störtas i en militärkupp 15 november 1889.",
-       "en": "The monarchy is overthrown in a military coup on 15 November 1889."
+       "en": "The monarchy is overthrown in a military coup on 15 November 1889.",
+       "de": "Die Monarchie wird am 15. November 1889 in einem Militärputsch gestürzt."
       },
       "sources": [
        "wp-brazil"
@@ -28557,15 +28585,18 @@
       "year": 1930,
       "label": {
        "sv": "1930",
-       "en": "1930"
+       "en": "1930",
+       "de": "1930"
       },
       "title": {
        "sv": "Vargas",
-       "en": "Vargas"
+       "en": "Vargas",
+       "de": "Vargas"
       },
       "text": {
        "sv": "Revolutionen 1930 för Getúlio Vargas till makten. Från 1937 styr han som diktator i Estado Novo, till 1945.",
-       "en": "The revolution of 1930 brings Getúlio Vargas to power. From 1937 he rules as a dictator in the Estado Novo, until 1945."
+       "en": "The revolution of 1930 brings Getúlio Vargas to power. From 1937 he rules as a dictator in the Estado Novo, until 1945.",
+       "de": "Die Revolution von 1930 bringt Getúlio Vargas an die Macht. Ab 1937 regiert er bis 1945 als Diktator im Estado Novo."
       },
       "sources": [
        "wp-brazil"
@@ -28575,15 +28606,18 @@
       "year": 1960,
       "label": {
        "sv": "1960",
-       "en": "1960"
+       "en": "1960",
+       "de": "1960"
       },
       "title": {
        "sv": "Brasília",
-       "en": "Brasília"
+       "en": "Brasília",
+       "de": "Brasília"
       },
       "text": {
        "sv": "Den nya huvudstaden Brasília invigs.",
-       "en": "The new capital Brasília is inaugurated."
+       "en": "The new capital Brasília is inaugurated.",
+       "de": "Die neue Hauptstadt Brasília wird eingeweiht."
       },
       "sources": [
        "wp-brazil"
@@ -28593,15 +28627,18 @@
       "year": 1964,
       "label": {
        "sv": "1964",
-       "en": "1964"
+       "en": "1964",
+       "de": "1964"
       },
       "title": {
        "sv": "Militärdiktaturen",
-       "en": "The military dictatorship"
+       "en": "The military dictatorship",
+       "de": "Die Militärdiktatur"
       },
       "text": {
        "sv": "Militären tar makten med stöd från USA och styr till 1985.",
-       "en": "The military takes power with support from the United States and rules until 1985."
+       "en": "The military takes power with support from the United States and rules until 1985.",
+       "de": "Das Militär ergreift mit Unterstützung der USA die Macht und regiert bis 1985."
       },
       "sources": [
        "wp-brazil"
@@ -28610,7 +28647,8 @@
     ],
     "mapNote": {
      "sv": "Källorna anger 1822 som självständighetsår, som kartan. Cliopatria delar republiken i fyra poster efter styrelseskick (1890–1931 och 1946–1966, 1932–1945, 1967–1986 och från 1987); här visas de som en del.",
-     "en": "The sources give 1822 as the year of independence, like the map. Cliopatria divides the republic into four entries by form of government (1890–1931 and 1946–1966, 1932–1945, 1967–1986 and from 1987); here they are shown as one."
+     "en": "The sources give 1822 as the year of independence, like the map. Cliopatria divides the republic into four entries by form of government (1890–1931 and 1946–1966, 1932–1945, 1967–1986 and from 1987); here they are shown as one.",
+     "de": "Die Quellen nennen 1822 als Jahr der Unabhängigkeit, wie die Karte. Cliopatria teilt die Republik nach Regierungsform in vier Einträge (1890–1931 und 1946–1966, 1932–1945, 1967–1986 und ab 1987); hier werden sie als einer gezeigt."
     },
     "sources": [
      "wp-brazil",
@@ -28622,7 +28660,8 @@
     {
      "name": {
       "sv": "Rio de Janeiro",
-      "en": "Rio de Janeiro"
+      "en": "Rio de Janeiro",
+      "de": "Rio de Janeiro"
      },
      "wikidata": "Q8678",
      "at": [
@@ -28639,7 +28678,8 @@
     {
      "name": {
       "sv": "Brasília",
-      "en": "Brasília"
+      "en": "Brasília",
+      "de": "Brasília"
      },
      "wikidata": "Q2844",
      "at": [
@@ -28660,7 +28700,8 @@
    "modernState": true,
    "name": {
     "sv": "Argentina",
-    "en": "Argentina"
+    "en": "Argentina",
+    "de": "Argentinien"
    },
    "color": "#6fb3d9",
    "from": 1834,
@@ -28671,7 +28712,8 @@
      "id": "argentina",
      "name": {
       "sv": "Argentina",
-      "en": "Argentina"
+      "en": "Argentina",
+      "de": "Argentinien"
      },
      "sources": [
       "cliopatria"
@@ -28700,47 +28742,56 @@
    "facts": {
     "summary": {
      "sv": "Argentina är en förbundsstat i södra Sydamerika med huvudstaden Buenos Aires. Landet växte fram ur det spanska vicekungadömet Río de la Plata och förklarade sig självständigt 9 juli 1816.",
-     "en": "Argentina is a federal state in southern South America with Buenos Aires as its capital. The country emerged from the Spanish Viceroyalty of the Río de la Plata and declared independence on 9 July 1816."
+     "en": "Argentina is a federal state in southern South America with Buenos Aires as its capital. The country emerged from the Spanish Viceroyalty of the Río de la Plata and declared independence on 9 July 1816.",
+     "de": "Argentinien ist ein Bundesstaat im Süden Südamerikas mit der Hauptstadt Buenos Aires. Das Land ging aus dem spanischen Vizekönigreich Río de la Plata hervor und erklärte sich am 9. Juli 1816 für unabhängig."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Majrevolutionen 1810 ersatte vicekungen med en junta i Buenos Aires. Kongressen i Tucumán förklarade landet självständigt 9 juli 1816. Sedan följde ett långt inbördeskrig mellan centralister och federalister, som varade till 1880.",
-       "en": "The May Revolution of 1810 replaced the viceroy with a junta in Buenos Aires. The Congress of Tucumán declared the country independent on 9 July 1816. A long civil war between centralists and federalists followed, lasting until 1880."
+       "en": "The May Revolution of 1810 replaced the viceroy with a junta in Buenos Aires. The Congress of Tucumán declared the country independent on 9 July 1816. A long civil war between centralists and federalists followed, lasting until 1880.",
+       "de": "Die Mairevolution von 1810 ersetzte den Vizekönig durch eine Junta in Buenos Aires. Der Kongress von Tucumán erklärte das Land am 9. Juli 1816 für unabhängig. Darauf folgte ein langer Bürgerkrieg zwischen Zentralisten und Föderalisten, der bis 1880 dauerte."
       }
      },
      {
       "label": {
        "sv": "Namnet",
-       "en": "The name"
+       "en": "The name",
+       "de": "Der Name"
       },
       "text": {
        "sv": "Namnet Argentinska republiken står första gången i 1826 års författning. Argentinska konfederationen slogs fast i författningen från 1853, och 1860 bestämdes namnet till Argentinska republiken.",
-       "en": "The name Argentine Republic appears for the first time in the constitution of 1826. The Argentine Confederation was laid down in the constitution of 1853, and in 1860 the name was fixed as the Argentine Republic."
+       "en": "The name Argentine Republic appears for the first time in the constitution of 1826. The Argentine Confederation was laid down in the constitution of 1853, and in 1860 the name was fixed as the Argentine Republic.",
+       "de": "Der Name Argentinische Republik steht zum ersten Mal in der Verfassung von 1826. Die Argentinische Konföderation wurde in der Verfassung von 1853 festgelegt, und 1860 wurde der Name auf Argentinische Republik festgelegt."
       }
      },
      {
       "label": {
        "sv": "1900-talet",
-       "en": "The 20th century"
+       "en": "The 20th century",
+       "de": "Das 20. Jahrhundert"
       },
       "text": {
        "sv": "Statskuppen 1930 följdes av fler 1943, 1955, 1962, 1966 och 1976. Militärjuntan efter 1976 förföljde och mördade tusentals kritiker i det smutsiga kriget, som varade till valet av Raúl Alfonsín 1983.",
-       "en": "The coup of 1930 was followed by more in 1943, 1955, 1962, 1966 and 1976. The military junta after 1976 persecuted and murdered thousands of critics in the Dirty War, which lasted until the election of Raúl Alfonsín in 1983."
+       "en": "The coup of 1930 was followed by more in 1943, 1955, 1962, 1966 and 1976. The military junta after 1976 persecuted and murdered thousands of critics in the Dirty War, which lasted until the election of Raúl Alfonsín in 1983.",
+       "de": "Auf den Staatsstreich von 1930 folgten weitere 1943, 1955, 1962, 1966 und 1976. Die Militärjunta nach 1976 verfolgte und ermordete im Schmutzigen Krieg Tausende von Kritikern; er dauerte bis zur Wahl von Raúl Alfonsín 1983."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Buenos Aires. Ytan är 2 780 085 km².",
-       "en": "Buenos Aires. The area is 2,780,085 km²."
+       "en": "Buenos Aires. The area is 2,780,085 km².",
+       "de": "Buenos Aires. Die Fläche beträgt 2.780.085 km²."
       }
      }
     ],
@@ -28749,37 +28800,44 @@
       "year": 1816,
       "label": {
        "sv": "1816",
-       "en": "1816"
+       "en": "1816",
+       "de": "1816"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Kongressen i Tucumán förklarar landet självständigt 9 juli 1816.",
-       "en": "The Congress of Tucumán declares the country independent on 9 July 1816."
+       "en": "The Congress of Tucumán declares the country independent on 9 July 1816.",
+       "de": "Der Kongress von Tucumán erklärt das Land am 9. Juli 1816 für unabhängig."
       },
       "sources": [
        "wp-argentina"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1834.",
-       "en": "The map begins in 1834."
+       "en": "The map begins in 1834.",
+       "de": "Die Karte beginnt 1834."
       }
      },
      {
       "year": 1853,
       "label": {
        "sv": "1853",
-       "en": "1853"
+       "en": "1853",
+       "de": "1853"
       },
       "title": {
        "sv": "Författningen",
-       "en": "The constitution"
+       "en": "The constitution",
+       "de": "Die Verfassung"
       },
       "text": {
        "sv": "Efter Juan Manuel de Rosas fall 1852 antas en liberal förbundsförfattning.",
-       "en": "After the fall of Juan Manuel de Rosas in 1852 a liberal federal constitution is adopted."
+       "en": "After the fall of Juan Manuel de Rosas in 1852 a liberal federal constitution is adopted.",
+       "de": "Nach dem Sturz von Juan Manuel de Rosas 1852 wird eine liberale föderale Verfassung angenommen."
       },
       "sources": [
        "wp-argentina"
@@ -28789,37 +28847,44 @@
       "year": 1861,
       "label": {
        "sv": "1861",
-       "en": "1861"
+       "en": "1861",
+       "de": "1861"
       },
       "title": {
        "sv": "Landet enas",
-       "en": "The country is united"
+       "en": "The country is united",
+       "de": "Das Land wird geeint"
       },
       "text": {
        "sv": "Bartolomé Mitre besegrar Urquiza vid Pavón och blir det enade landets förste president.",
-       "en": "Bartolomé Mitre defeats Urquiza at Pavón and becomes the first president of the united country."
+       "en": "Bartolomé Mitre defeats Urquiza at Pavón and becomes the first president of the united country.",
+       "de": "Bartolomé Mitre besiegt Urquiza bei Pavón und wird der erste Präsident des geeinten Landes."
       },
       "sources": [
        "wp-argentina"
       ],
       "mapNote": {
        "sv": "Kartan visar ytan öka från cirka 1,4 till 1,6 miljoner km² 1861.",
-       "en": "The map shows the area increasing from about 1.4 to 1.6 million km² in 1861."
+       "en": "The map shows the area increasing from about 1.4 to 1.6 million km² in 1861.",
+       "de": "Die Karte zeigt, wie die Fläche 1861 von etwa 1,4 auf 1,6 Millionen km² zunimmt."
       }
      },
      {
       "year": 1865,
       "label": {
        "sv": "1865",
-       "en": "1865"
+       "en": "1865",
+       "de": "1865"
       },
       "title": {
        "sv": "Paraguaykriget",
-       "en": "The Paraguayan War"
+       "en": "The Paraguayan War",
+       "de": "Der Paraguay-Krieg"
       },
       "text": {
        "sv": "Argentina förklarar krig mot Paraguay och sluter trippelalliansen med Brasilien och Uruguay.",
-       "en": "Argentina declares war on Paraguay and concludes the Triple Alliance with Brazil and Uruguay."
+       "en": "Argentina declares war on Paraguay and concludes the Triple Alliance with Brazil and Uruguay.",
+       "de": "Argentinien erklärt Paraguay den Krieg und schließt die Tripelallianz mit Brasilien und Uruguay."
       },
       "sources": [
        "wp-paraguayan-war"
@@ -28832,37 +28897,44 @@
       "year": 1878,
       "label": {
        "sv": "1878",
-       "en": "1878"
+       "en": "1878",
+       "de": "1878"
       },
       "title": {
        "sv": "Ökenerövringen",
-       "en": "The Conquest of the Desert"
+       "en": "The Conquest of the Desert",
+       "de": "Der Wüstenfeldzug"
       },
       "text": {
        "sv": "Militära fälttåg 1878–1884 mot ursprungsfolken i Pampas och Patagonien tar deras land.",
-       "en": "Military campaigns in 1878–1884 against the Indigenous peoples of the Pampas and Patagonia take their land."
+       "en": "Military campaigns in 1878–1884 against the Indigenous peoples of the Pampas and Patagonia take their land.",
+       "de": "Militärische Feldzüge 1878–1884 gegen die indigenen Völker der Pampa und Patagoniens nehmen ihnen ihr Land."
       },
       "sources": [
        "wp-argentina"
       ],
       "mapNote": {
        "sv": "Kartan visar ytan öka från cirka 1,7 till 2,0 miljoner km² 1880 och 2,8 miljoner km² 1885.",
-       "en": "The map shows the area increasing from about 1.7 to 2.0 million km² in 1880 and 2.8 million km² in 1885."
+       "en": "The map shows the area increasing from about 1.7 to 2.0 million km² in 1880 and 2.8 million km² in 1885.",
+       "de": "Die Karte zeigt, wie die Fläche 1880 von etwa 1,7 auf 2,0 Millionen km² und 1885 auf 2,8 Millionen km² zunimmt."
       }
      },
      {
       "year": 1976,
       "label": {
        "sv": "1976",
-       "en": "1976"
+       "en": "1976",
+       "de": "1976"
       },
       "title": {
        "sv": "Juntan",
-       "en": "The junta"
+       "en": "The junta",
+       "de": "Die Junta"
       },
       "text": {
        "sv": "Militären störtar Isabel Perón. Juntan förföljer och mördar tusentals kritiker fram till 1983.",
-       "en": "The military overthrows Isabel Perón. The junta persecutes and murders thousands of critics until 1983."
+       "en": "The military overthrows Isabel Perón. The junta persecutes and murders thousands of critics until 1983.",
+       "de": "Das Militär stürzt Isabel Perón. Die Junta verfolgt und ermordet bis 1983 Tausende von Kritikern."
       },
       "sources": [
        "wp-argentina"
@@ -28872,15 +28944,18 @@
       "year": 1982,
       "label": {
        "sv": "1982",
-       "en": "1982"
+       "en": "1982",
+       "de": "1982"
       },
       "title": {
        "sv": "Falklandskriget",
-       "en": "The Falklands War"
+       "en": "The Falklands War",
+       "de": "Der Falklandkrieg"
       },
       "text": {
        "sv": "Argentina invaderar Falklandsöarna 2 april 1982. Styrkorna kapitulerar 14 juni, och militärledningen avgår.",
-       "en": "Argentina invades the Falkland Islands on 2 April 1982. The forces surrender on 14 June, and the military leadership resigns."
+       "en": "Argentina invades the Falkland Islands on 2 April 1982. The forces surrender on 14 June, and the military leadership resigns.",
+       "de": "Argentinien besetzt am 2. April 1982 die Falklandinseln. Die Streitkräfte kapitulieren am 14. Juni, und die Militärführung tritt zurück."
       },
       "sources": [
        "wp-argentina"
@@ -28889,7 +28964,8 @@
     ],
     "mapNote": {
      "sv": "Källorna anger 1816 som självständighetsår. Kartan visar landet från 1834 och kallar det Argentine Confederation ända till 1929, fast namnet Argentinska republiken slogs fast 1860; här heter det Argentina hela tiden.",
-     "en": "The sources give 1816 as the year of independence. The map shows the country from 1834 and calls it the Argentine Confederation all the way to 1929, although the name Argentine Republic was fixed in 1860; here it is called Argentina throughout."
+     "en": "The sources give 1816 as the year of independence. The map shows the country from 1834 and calls it the Argentine Confederation all the way to 1929, although the name Argentine Republic was fixed in 1860; here it is called Argentina throughout.",
+     "de": "Die Quellen nennen 1816 als Jahr der Unabhängigkeit. Die Karte zeigt das Land ab 1834 und nennt es bis 1929 Argentine Confederation, obwohl der Name Argentinische Republik 1860 festgelegt wurde; hier heißt es durchgehend Argentinien."
     },
     "sources": [
      "wp-argentina"
@@ -28900,7 +28976,8 @@
     {
      "name": {
       "sv": "Buenos Aires",
-      "en": "Buenos Aires"
+      "en": "Buenos Aires",
+      "de": "Buenos Aires"
      },
      "wikidata": "Q1486",
      "at": [
@@ -28920,7 +28997,8 @@
    "modernState": true,
    "name": {
     "sv": "Paraguay",
-    "en": "Paraguay"
+    "en": "Paraguay",
+    "de": "Paraguay"
    },
    "color": "#c0504a",
    "from": 1811,
@@ -28950,7 +29028,8 @@
      "id": "paraguay",
      "name": {
       "sv": "Paraguay",
-      "en": "Paraguay"
+      "en": "Paraguay",
+      "de": "Paraguay"
      },
      "sources": [
       "cliopatria"
@@ -28961,57 +29040,68 @@
    "facts": {
     "summary": {
      "sv": "Paraguay är en republik utan kust i Sydamerika med huvudstaden Asunción. Landet räknar sin självständighet från Spanien från 1811.",
-     "en": "Paraguay is a landlocked republic in South America with Asunción as its capital. The country counts its independence from Spain from 1811."
+     "en": "Paraguay is a landlocked republic in South America with Asunción as its capital. The country counts its independence from Spain from 1811.",
+     "de": "Paraguay ist eine Republik ohne Küste in Südamerika mit der Hauptstadt Asunción. Das Land rechnet seine Unabhängigkeit von Spanien ab 1811."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Paraguay störtade den spanska förvaltningen 14 maj 1811. José Gaspar Rodríguez de Francia styrde som diktator 1814–1840 och höll landet nästan isolerat. Carlos Antonio López förklarade landet officiellt självständigt 1842.",
-       "en": "Paraguay overthrew the Spanish administration on 14 May 1811. José Gaspar Rodríguez de Francia ruled as dictator in 1814–1840 and kept the country almost isolated. Carlos Antonio López declared the country officially independent in 1842."
+       "en": "Paraguay overthrew the Spanish administration on 14 May 1811. José Gaspar Rodríguez de Francia ruled as dictator in 1814–1840 and kept the country almost isolated. Carlos Antonio López declared the country officially independent in 1842.",
+       "de": "Paraguay stürzte am 14. Mai 1811 die spanische Verwaltung. José Gaspar Rodríguez de Francia regierte 1814–1840 als Diktator und hielt das Land fast isoliert. Carlos Antonio López erklärte das Land 1842 offiziell für unabhängig."
       }
      },
      {
       "label": {
        "sv": "Trippelallianskriget",
-       "en": "The War of the Triple Alliance"
+       "en": "The War of the Triple Alliance",
+       "de": "Der Tripel-Allianz-Krieg"
       },
       "text": {
        "sv": "Kriget mot Brasilien, Argentina och Uruguay 1864–1870 blev en katastrof. Minst hälften av befolkningen dog, och landet förlorade 25–33 procent av sitt område till Argentina och Brasilien. Argentinska och brasilianska trupper ockuperade landet till 1876.",
-       "en": "The war against Brazil, Argentina and Uruguay in 1864–1870 became a catastrophe. At least half the population died, and the country lost 25–33 per cent of its territory to Argentina and Brazil. Argentine and Brazilian troops occupied the country until 1876."
+       "en": "The war against Brazil, Argentina and Uruguay in 1864–1870 became a catastrophe. At least half the population died, and the country lost 25–33 per cent of its territory to Argentina and Brazil. Argentine and Brazilian troops occupied the country until 1876.",
+       "de": "Der Krieg gegen Brasilien, Argentinien und Uruguay 1864–1870 wurde zu einer Katastrophe. Mindestens die Hälfte der Bevölkerung starb, und das Land verlor 25–33 Prozent seines Gebiets an Argentinien und Brasilien. Argentinische und brasilianische Truppen besetzten das Land bis 1876."
       }
      },
      {
       "label": {
        "sv": "Chacokriget",
-       "en": "The Chaco War"
+       "en": "The Chaco War",
+       "de": "Der Chacokrieg"
       },
       "text": {
        "sv": "I Chacokriget mot Bolivia 1932–1935 vann Paraguay större delen av det omstridda Chacoområdet.",
-       "en": "In the Chaco War against Bolivia in 1932–1935 Paraguay won most of the disputed Chaco area."
+       "en": "In the Chaco War against Bolivia in 1932–1935 Paraguay won most of the disputed Chaco area.",
+       "de": "Im Chacokrieg gegen Bolivien 1932–1935 gewann Paraguay den größten Teil des umstrittenen Chaco-Gebiets."
       }
      },
      {
       "label": {
        "sv": "Diktaturen",
-       "en": "The dictatorship"
+       "en": "The dictatorship",
+       "de": "Die Diktatur"
       },
       "text": {
        "sv": "Alfredo Stroessner styrde 1954–1989 och störtades i en militärkupp, som inledde den nuvarande demokratiska tiden.",
-       "en": "Alfredo Stroessner ruled in 1954–1989 and was overthrown in a military coup, which began the present democratic era."
+       "en": "Alfredo Stroessner ruled in 1954–1989 and was overthrown in a military coup, which began the present democratic era.",
+       "de": "Alfredo Stroessner regierte 1954–1989 und wurde in einem Militärputsch gestürzt, der die heutige demokratische Zeit einleitete."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Asunción, grundad 1537.",
-       "en": "Asunción, founded in 1537."
+       "en": "Asunción, founded in 1537.",
+       "de": "Asunción, gegründet 1537."
       }
      }
     ],
@@ -29020,15 +29110,18 @@
       "year": 1811,
       "label": {
        "sv": "1811",
-       "en": "1811"
+       "en": "1811",
+       "de": "1811"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Paraguay störtar den spanska förvaltningen 14 maj 1811.",
-       "en": "Paraguay overthrows the Spanish administration on 14 May 1811."
+       "en": "Paraguay overthrows the Spanish administration on 14 May 1811.",
+       "de": "Paraguay stürzt am 14. Mai 1811 die spanische Verwaltung."
       },
       "sources": [
        "wp-paraguay"
@@ -29038,15 +29131,18 @@
       "year": 1864,
       "label": {
        "sv": "1864",
-       "en": "1864"
+       "en": "1864",
+       "de": "1864"
       },
       "title": {
        "sv": "Trippelallianskriget",
-       "en": "The War of the Triple Alliance"
+       "en": "The War of the Triple Alliance",
+       "de": "Der Tripel-Allianz-Krieg"
       },
       "text": {
        "sv": "Kriget börjar i slutet av 1864, först mot Brasilien. Argentina och Uruguay går in 1865.",
-       "en": "The war begins at the end of 1864, at first against Brazil. Argentina and Uruguay enter in 1865."
+       "en": "The war begins at the end of 1864, at first against Brazil. Argentina and Uruguay enter in 1865.",
+       "de": "Der Krieg beginnt Ende 1864, zunächst gegen Brasilien. Argentinien und Uruguay treten 1865 ein."
       },
       "sources": [
        "wp-paraguayan-war"
@@ -29059,15 +29155,18 @@
       "year": 1870,
       "label": {
        "sv": "1870",
-       "en": "1870"
+       "en": "1870",
+       "de": "1870"
       },
       "title": {
        "sv": "Krigsslutet",
-       "en": "The end of the war"
+       "en": "The end of the war",
+       "de": "Das Kriegsende"
       },
       "text": {
        "sv": "President Francisco Solano López dödas vid Cerro Corá 1 mars 1870. Landet ockuperas till 1876.",
-       "en": "President Francisco Solano López is killed at Cerro Corá on 1 March 1870. The country is occupied until 1876."
+       "en": "President Francisco Solano López is killed at Cerro Corá on 1 March 1870. The country is occupied until 1876.",
+       "de": "Präsident Francisco Solano López wird am 1. März 1870 bei Cerro Corá getötet. Das Land wird bis 1876 besetzt."
       },
       "sources": [
        "wp-paraguayan-war"
@@ -29077,44 +29176,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar ett mycket litet Paraguay 1868–1869 och saknar landet 1870–1876.",
-       "en": "The map shows a very small Paraguay in 1868–1869 and lacks the country in 1870–1876."
+       "en": "The map shows a very small Paraguay in 1868–1869 and lacks the country in 1870–1876.",
+       "de": "Die Karte zeigt 1868–1869 ein sehr kleines Paraguay, und das Land fehlt 1870–1876."
       }
      },
      {
       "year": 1935,
       "label": {
        "sv": "1935",
-       "en": "1935"
+       "en": "1935",
+       "de": "1935"
       },
       "title": {
        "sv": "Chacokriget",
-       "en": "The Chaco War"
+       "en": "The Chaco War",
+       "de": "Der Chacokrieg"
       },
       "text": {
        "sv": "Paraguay besegrar Bolivia och vinner större delen av Chaco.",
-       "en": "Paraguay defeats Bolivia and wins most of the Chaco."
+       "en": "Paraguay defeats Bolivia and wins most of the Chaco.",
+       "de": "Paraguay besiegt Bolivien und gewinnt den größten Teil des Chaco."
       },
       "sources": [
        "wp-paraguay"
       ],
       "mapNote": {
        "sv": "Kartan visar ytan öka från cirka 159 000 till 402 000 km² 1936.",
-       "en": "The map shows the area increasing from about 159,000 to 402,000 km² in 1936."
+       "en": "The map shows the area increasing from about 159,000 to 402,000 km² in 1936.",
+       "de": "Die Karte zeigt, wie die Fläche 1936 von etwa 159.000 auf 402.000 km² zunimmt."
       }
      },
      {
       "year": 1954,
       "label": {
        "sv": "1954",
-       "en": "1954"
+       "en": "1954",
+       "de": "1954"
       },
       "title": {
        "sv": "Stroessner",
-       "en": "Stroessner"
+       "en": "Stroessner",
+       "de": "Stroessner"
       },
       "text": {
        "sv": "Alfredo Stroessner tar makten och styr som diktator i 35 år.",
-       "en": "Alfredo Stroessner takes power and rules as a dictator for 35 years."
+       "en": "Alfredo Stroessner takes power and rules as a dictator for 35 years.",
+       "de": "Alfredo Stroessner ergreift die Macht und regiert 35 Jahre lang als Diktator."
       },
       "sources": [
        "wp-paraguay"
@@ -29124,15 +29231,18 @@
       "year": 1989,
       "label": {
        "sv": "1989",
-       "en": "1989"
+       "en": "1989",
+       "de": "1989"
       },
       "title": {
        "sv": "Demokratin",
-       "en": "Democracy"
+       "en": "Democracy",
+       "de": "Die Demokratie"
       },
       "text": {
        "sv": "Stroessner störtas i en militärkupp, och den nuvarande demokratiska tiden börjar.",
-       "en": "Stroessner is overthrown in a military coup, and the present democratic era begins."
+       "en": "Stroessner is overthrown in a military coup, and the present democratic era begins.",
+       "de": "Stroessner wird in einem Militärputsch gestürzt, und die heutige demokratische Zeit beginnt."
       },
       "sources": [
        "wp-paraguay"
@@ -29141,7 +29251,8 @@
     ],
     "mapNote": {
      "sv": "Källorna anger 1811 som start, som kartan. Kartan visar ett mycket litet Paraguay 1868–1869, saknar landet 1870–1876 och visar ett mindre land 1877–1935 (cirka 159 000 km²) än från 1936 (cirka 402 000 km²).",
-     "en": "The sources give 1811 as the start, like the map. The map shows a very small Paraguay in 1868–1869, lacks the country in 1870–1876 and shows a smaller country in 1877–1935 (about 159,000 km²) than from 1936 (about 402,000 km²)."
+     "en": "The sources give 1811 as the start, like the map. The map shows a very small Paraguay in 1868–1869, lacks the country in 1870–1876 and shows a smaller country in 1877–1935 (about 159,000 km²) than from 1936 (about 402,000 km²).",
+     "de": "Die Quellen nennen 1811 als Beginn, wie die Karte. Die Karte zeigt 1868–1869 ein sehr kleines Paraguay, 1870–1876 fehlt das Land, und 1877–1935 zeigt sie ein kleineres Land (etwa 159.000 km²) als ab 1936 (etwa 402.000 km²)."
     },
     "sources": [
      "wp-paraguay",
@@ -29153,7 +29264,8 @@
     {
      "name": {
       "sv": "Asunción",
-      "en": "Asunción"
+      "en": "Asunción",
+      "de": "Asunción"
      },
      "wikidata": "Q2933",
      "at": [
@@ -29173,7 +29285,8 @@
    "modernState": true,
    "name": {
     "sv": "Uruguay",
-    "en": "Uruguay"
+    "en": "Uruguay",
+    "de": "Uruguay"
    },
    "color": "#8a6fc4",
    "from": 1828,
@@ -29184,7 +29297,8 @@
      "id": "uruguay",
      "name": {
       "sv": "Uruguay",
-      "en": "Uruguay"
+      "en": "Uruguay",
+      "de": "Uruguay"
      },
      "sources": [
       "cliopatria"
@@ -29213,47 +29327,56 @@
    "facts": {
     "summary": {
      "sv": "Uruguay, officiellt Republiken östra Uruguay, är en republik i sydöstra Sydamerika med huvudstaden Montevideo. Landet blev självständigt 1828, efter en kamp mellan Portugal, Spanien, Förenade provinserna i Río de la Plata och Brasilien.",
-     "en": "Uruguay, officially the Oriental Republic of Uruguay, is a republic in south-eastern South America with Montevideo as its capital. The country became independent in 1828, after a struggle between Portugal, Spain, the United Provinces of the Río de la Plata and Brazil."
+     "en": "Uruguay, officially the Oriental Republic of Uruguay, is a republic in south-eastern South America with Montevideo as its capital. The country became independent in 1828, after a struggle between Portugal, Spain, the United Provinces of the Río de la Plata and Brazil.",
+     "de": "Uruguay, offiziell Republik Östlich des Uruguay, ist eine Republik im Südosten Südamerikas mit der Hauptstadt Montevideo. Das Land wurde 1828 unabhängig, nach einem Kampf zwischen Portugal, Spanien, den Vereinigten Provinzen des Río de la Plata und Brasilien."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Portugisiska trupper tog Montevideo 1817, och området blev provinsen Cisplatina. 25 augusti 1825 förklarade de 33 orientalerna under Juan Antonio Lavalleja självständighet, vilket ledde till Cisplatinakriget. Fördraget i Montevideo 1828 gjorde Uruguay till en självständig stat, och den första författningen antogs 18 juli 1830.",
-       "en": "Portuguese troops took Montevideo in 1817, and the area became the province of Cisplatina. On 25 August 1825 the 33 Orientals under Juan Antonio Lavalleja declared independence, which led to the Cisplatine War. The Treaty of Montevideo in 1828 made Uruguay an independent state, and the first constitution was adopted on 18 July 1830."
+       "en": "Portuguese troops took Montevideo in 1817, and the area became the province of Cisplatina. On 25 August 1825 the 33 Orientals under Juan Antonio Lavalleja declared independence, which led to the Cisplatine War. The Treaty of Montevideo in 1828 made Uruguay an independent state, and the first constitution was adopted on 18 July 1830.",
+       "de": "Portugiesische Truppen nahmen 1817 Montevideo ein, und das Gebiet wurde zur Provinz Cisplatina. Am 25. August 1825 erklärten die 33 Orientalen unter Juan Antonio Lavalleja die Unabhängigkeit, was zum Cisplatinakrieg führte. Der Vertrag von Montevideo 1828 machte Uruguay zu einem unabhängigen Staat, und die erste Verfassung wurde am 18. Juli 1830 angenommen."
       }
      },
      {
       "label": {
        "sv": "Guerra Grande",
-       "en": "Guerra Grande"
+       "en": "Guerra Grande",
+       "de": "Guerra Grande"
       },
       "text": {
        "sv": "Det stora kriget mellan Colorados och Blancos varade i 13 år från 1839 och drog in Argentina, Brasilien, Storbritannien och Frankrike. Montevideo belägrades från 1843.",
-       "en": "The Great War between the Colorados and the Blancos lasted for 13 years from 1839 and drew in Argentina, Brazil, Britain and France. Montevideo was besieged from 1843."
+       "en": "The Great War between the Colorados and the Blancos lasted for 13 years from 1839 and drew in Argentina, Brazil, Britain and France. Montevideo was besieged from 1843.",
+       "de": "Der Große Krieg zwischen den Colorados und den Blancos dauerte ab 1839 13 Jahre und zog Argentinien, Brasilien, Großbritannien und Frankreich hinein. Montevideo wurde ab 1843 belagert."
       }
      },
      {
       "label": {
        "sv": "Diktaturen",
-       "en": "The dictatorship"
+       "en": "The dictatorship",
+       "de": "Die Diktatur"
       },
       "text": {
        "sv": "Militären upplöste parlamentet 1973 och styrde till 1985.",
-       "en": "The military dissolved parliament in 1973 and ruled until 1985."
+       "en": "The military dissolved parliament in 1973 and ruled until 1985.",
+       "de": "Das Militär löste 1973 das Parlament auf und regierte bis 1985."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Montevideo. Ytan är cirka 176 215 km².",
-       "en": "Montevideo. The area is about 176,215 km²."
+       "en": "Montevideo. The area is about 176,215 km².",
+       "de": "Montevideo. Die Fläche beträgt etwa 176.215 km²."
       }
      }
     ],
@@ -29262,37 +29385,44 @@
       "year": 1825,
       "label": {
        "sv": "1825",
-       "en": "1825"
+       "en": "1825",
+       "de": "1825"
       },
       "title": {
        "sv": "De 33 orientalerna",
-       "en": "The 33 Orientals"
+       "en": "The 33 Orientals",
+       "de": "Die 33 Orientalen"
       },
       "text": {
        "sv": "Juan Antonio Lavalleja och de 33 orientalerna förklarar självständighet 25 augusti 1825.",
-       "en": "Juan Antonio Lavalleja and the 33 Orientals declare independence on 25 August 1825."
+       "en": "Juan Antonio Lavalleja and the 33 Orientals declare independence on 25 August 1825.",
+       "de": "Juan Antonio Lavalleja und die 33 Orientalen erklären am 25. August 1825 die Unabhängigkeit."
       },
       "sources": [
        "wp-uruguay"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1828.",
-       "en": "The map begins in 1828."
+       "en": "The map begins in 1828.",
+       "de": "Die Karte beginnt 1828."
       }
      },
      {
       "year": 1828,
       "label": {
        "sv": "1828",
-       "en": "1828"
+       "en": "1828",
+       "de": "1828"
       },
       "title": {
        "sv": "Fördraget i Montevideo",
-       "en": "The Treaty of Montevideo"
+       "en": "The Treaty of Montevideo",
+       "de": "Der Vertrag von Montevideo"
       },
       "text": {
        "sv": "Fördraget gör Uruguay till en självständig stat.",
-       "en": "The treaty makes Uruguay an independent state."
+       "en": "The treaty makes Uruguay an independent state.",
+       "de": "Der Vertrag macht Uruguay zu einem unabhängigen Staat."
       },
       "sources": [
        "wp-uruguay"
@@ -29302,15 +29432,18 @@
       "year": 1839,
       "label": {
        "sv": "1839",
-       "en": "1839"
+       "en": "1839",
+       "de": "1839"
       },
       "title": {
        "sv": "Guerra Grande",
-       "en": "Guerra Grande"
+       "en": "Guerra Grande",
+       "de": "Guerra Grande"
       },
       "text": {
        "sv": "Inbördeskriget mellan Colorados och Blancos börjar och varar i 13 år.",
-       "en": "The civil war between the Colorados and the Blancos begins and lasts for 13 years."
+       "en": "The civil war between the Colorados and the Blancos begins and lasts for 13 years.",
+       "de": "Der Bürgerkrieg zwischen den Colorados und den Blancos beginnt und dauert 13 Jahre."
       },
       "sources": [
        "wp-uruguay"
@@ -29320,15 +29453,18 @@
       "year": 1865,
       "label": {
        "sv": "1865",
-       "en": "1865"
+       "en": "1865",
+       "de": "1865"
       },
       "title": {
        "sv": "Paraguaykriget",
-       "en": "The Paraguayan War"
+       "en": "The Paraguayan War",
+       "de": "Der Paraguay-Krieg"
       },
       "text": {
        "sv": "Uruguay sluter trippelalliansen med Brasilien och Argentina mot Paraguay.",
-       "en": "Uruguay concludes the Triple Alliance with Brazil and Argentina against Paraguay."
+       "en": "Uruguay concludes the Triple Alliance with Brazil and Argentina against Paraguay.",
+       "de": "Uruguay schließt die Tripelallianz mit Brasilien und Argentinien gegen Paraguay."
       },
       "sources": [
        "wp-paraguayan-war"
@@ -29341,15 +29477,18 @@
       "year": 1973,
       "label": {
        "sv": "1973",
-       "en": "1973"
+       "en": "1973",
+       "de": "1973"
       },
       "title": {
        "sv": "Militärstyret",
-       "en": "Military rule"
+       "en": "Military rule",
+       "de": "Die Militärherrschaft"
       },
       "text": {
        "sv": "Militären upplöser parlamentet och styr till 1985.",
-       "en": "The military dissolves parliament and rules until 1985."
+       "en": "The military dissolves parliament and rules until 1985.",
+       "de": "Das Militär löst das Parlament auf und regiert bis 1985."
       },
       "sources": [
        "wp-uruguay"
@@ -29358,7 +29497,8 @@
     ],
     "mapNote": {
      "sv": "Källorna anger 1828 som självständighetsår, som kartan. Gränsen är nästan densamma hela tiden.",
-     "en": "The sources give 1828 as the year of independence, like the map. The border is almost the same throughout."
+     "en": "The sources give 1828 as the year of independence, like the map. The border is almost the same throughout.",
+     "de": "Die Quellen nennen 1828 als Jahr der Unabhängigkeit, wie die Karte. Die Grenze ist die ganze Zeit fast dieselbe."
     },
     "sources": [
      "wp-uruguay",
@@ -29370,7 +29510,8 @@
     {
      "name": {
       "sv": "Montevideo",
-      "en": "Montevideo"
+      "en": "Montevideo",
+      "de": "Montevideo"
      },
      "wikidata": "Q1335",
      "at": [
