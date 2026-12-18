@@ -9594,6 +9594,13 @@
     {"id": "wp-pong", "title": "Pong – Wikipedia", "url": "https://en.wikipedia.org/wiki/Pong", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-space-invaders", "title": "Space Invaders – Wikipedia", "url": "https://en.wikipedia.org/wiki/Space_Invaders", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-tetris", "title": "Tetris – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tetris", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-moscow", "title": "Moscow – Wikipedia", "url": "https://en.wikipedia.org/wiki/Moscow", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-moscow", "title": "Moscow – Wikipedia", "url": "https://en.wikipedia.org/wiki/Moscow", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-kingdom-of-hormuz", "title": "Kingdom of Hormuz – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kingdom_of_Hormuz", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-hormuz-island", "title": "Hormuz Island – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hormuz_Island", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-jami-al-tawarikh", "title": "Jami' al-tawarikh – Wikipedia", "url": "https://en.wikipedia.org/wiki/Jami%27_al-tawarikh", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-daulatabad-fort", "title": "Daulatabad Fort – Wikipedia", "url": "https://en.wikipedia.org/wiki/Daulatabad_Fort", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-hafez", "title": "Hafez – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hafez", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-sabuncuoglu-serafeddin", "title": "Sabuncuoğlu Şerafeddin – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sabuncuo%C4%9Flu_%C5%9Eerafeddin", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-amasya", "title": "Amasya – Wikipedia", "url": "https://en.wikipedia.org/wiki/Amasya", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }
