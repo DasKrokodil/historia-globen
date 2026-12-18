@@ -27,9 +27,15 @@
 // Lugn rörelse står inte i länken: det är besökarens egen inställning för tillgänglighet och ska inte
 // ändras av någon annans länk.
 //
+// Jordens läge (#3777, version 8; beslut docs/beslut/2026-12-18-adressfaltet-domain-och-ma-3777.md):
+//   d     tidsdomänen: d=geologic är jordens historia (tillståndets fält domain). Människans läge skriver inget d, så alla
+//         befintliga länkar är oförändrade.
+//   ma    jordens tid i miljoner år före nutid (decimaltal, 0–4600), till exempel #d=geologic&ma=66. Tillståndets fält ma.
+//   I jordens läge skrivs inte y (och inte y2, p, f, t, s, u, j, js, m, som hör till människans läge): en äldre version av sidan
+//   hittar inget y och öppnar startläget i stället för ett fel år. c, l, k och g skrivs som förut. Läsningen är avstängd tills
+//   hela version 8 är klar (GEOLOGIC_ENABLED i js/state.js): decodeHash läser d och ma bara med { geologic: true }.
+//
 // Reserverade fält (#397, beslut 2026-11-13) skrivs inte än och får inte användas till något annat:
-//   d = tidsdomänen i version 8 (människans eller jordens historia), tillståndets fält domain (RESERVED_STATE_KEYS i
-//   js/state.js). Värdena bestäms när läget byggs. En länk med d öppnas i dag som om d saknades.
 //   b = himlakroppen (#1527, beslut 2026-11-14-rymden-forsta-steget.md), tillståndets fält body: earth (standard), moon eller mars
 //   (CELESTIAL_BODIES i js/state.js). Skrivs inte förrän en vy för en annan himlakropp är ett eget läge; månvyn i etapp 1 är en
 //   dialog. En länk med b öppnas i dag som om b saknades, och ett okänt värde räknas som jorden (celestialBody).
@@ -41,12 +47,14 @@
 // Bara y krävs (eller t, för en tur). Okända fält hoppas över, så att en länk från en senare version ändå öppnas så gott det går.
 // Filen har inga importer från webbläsaren och testas i node (tests/url-state.test.mjs).
 
-import { STATE_VERSION, fromJSON, parseFocusKey, MIN_YEAR, MAX_YEAR } from './state.js';
+import { STATE_VERSION, fromJSON, parseFocusKey, MIN_YEAR, MAX_YEAR, timeDomain, DEFAULT_DOMAIN, geologicMa } from './state.js';
 import { clampYear } from './year-clamp.js';
 
 const ID = /^[a-z0-9-]+$/;
 /** Adressfält som är reserverade för en senare version (#397): fältets namn och tillståndets fält det ska bära. */
-export const RESERVED_HASH_FIELDS = { d: 'domain', b: 'body' };
+export const RESERVED_HASH_FIELDS = { b: 'body' };
+/** Adressfälten för jordens läge (#3777): fältets namn och tillståndets fält det bär. Skrivs bara när domänen inte är människans. */
+export const DOMAIN_HASH_FIELDS = { d: 'domain', ma: 'ma' };
 export const LESSON_MODE = 'lektion';
 /** Lärarens väg i lektionsläget (#885): `r=lararen` i en lektionslänk ger knappen för elev- och lärarblad. Skrivs aldrig tillbaka till adressen. */
 export const TEACHER_ROLE = 'lararen';
@@ -72,6 +80,7 @@ const humanBounds = { from: MIN_YEAR, to: MAX_YEAR };
  * skrivs k inte ut, så att länken blir kort och fortsätter att visa alla när en ny kategori kommer till.
  */
 export function encodeHash(json, allCategories = [], tour = null, mission = null, mode = null, compare = null) {
+  if (timeDomain(json.domain) !== DEFAULT_DOMAIN) return encodeDomainHash(json, allCategories); // jordens läge (#3777): ett eget tidsfält i stället för y
   const parts = [`y=${num(json.year)}`];
   if (json.yearEnd != null) parts.push(`y2=${num(json.yearEnd)}`);
   if (json.yearEnd != null && json.period && ID.test(json.period)) parts.push(`p=${json.period}`); // epoken som valdes (#980); äldre länkar saknar den
@@ -91,6 +100,22 @@ export function encodeHash(json, allCategories = [], tour = null, mission = null
   }
   if (mission && ID.test(mission)) parts.push(`u=${mission}`);
   if (mode === LESSON_MODE && tour?.id) parts.push(`m=${mode}`); // läget hör till en tur
+  return `#${parts.join('&')}`;
+}
+
+/**
+ * Hashen i jordens läge (#3777): `d=<domän>` och `ma=<miljoner år>` i stället för y. Fält som hör till människans läge (y2, p, f, t, s, u, j, m)
+ * skrivs inte, eftersom ett byte av domän avslutar fokus, intervall, tur, lektion, uppdrag och jämförelse. c, l, k och g som förut.
+ */
+function encodeDomainHash(json, allCategories) {
+  const parts = [`d=${timeDomain(json.domain)}`];
+  const ma = geologicMa(json.ma);
+  if (ma != null) parts.push(`ma=${num(ma)}`);
+  if (json.camera) parts.push(`c=${[json.camera.lat, json.camera.lon, json.camera.zoom].map(num).join(',')}`);
+  parts.push(`l=${(json.layers ?? []).join(',')}`);
+  const all = allCategories.length && allCategories.every(c => json.filters.includes(c));
+  if (!all) parts.push(`k=${(json.filters ?? []).join(',')}`);
+  if (json.tag && ID.test(json.tag)) parts.push(`g=${json.tag}`);
   return `#${parts.join('&')}`;
 }
 
@@ -144,15 +169,36 @@ export function decodeProblems(hash, search = '') {
 }
 
 /**
+ * Jordens läge ur en hash (#3777): { ...fromJSON, domain: 'geologic', ma }, eller null när ma saknas eller inte är ett tal (då gäller startläget).
+ * y, y2, p, f, t, s, u, j och m läses inte (de hör till människans läge). year är dagens år, som människoåret när besökaren går tillbaka.
+ */
+function decodeDomainHash(params, text) {
+  const maText = params.get('ma');
+  if (maText == null || maText.trim() === '') return null;
+  const ma = geologicMa(Number(maText));
+  if (ma == null) return null;
+  const list = key => (params.has(key) ? params.get(key).split(',').map(s => s.trim()).filter(s => /^[a-z0-9-]+$/.test(s)) : null);
+  let camera = null;
+  const c = params.get('c')?.split(',').map(Number);
+  if (c?.length === 3 && c.every(Number.isFinite)) camera = { lat: c[0], lon: c[1], zoom: c[2] };
+  const layers = list('l'), filters = list('k');
+  let state;
+  try { state = fromJSON({ v: STATE_VERSION, year: MAX_YEAR, camera, focus: null, layers: layers ?? [], filters: filters ?? [], tag: params.get('g'), calm: false, domain: 'geologic', ma }); } catch { return null; }
+  return { ...state, layers: layers ? state.layers : null, filters: filters ? state.filters : null };
+}
+
+/**
  * Läser en hash ("#y=1325&…") till samma form som fromJSON() ger, med två tillägg: layers och filters är
  * null när de saknas i länken (då behålls sidans vanliga val). Ger null när hashen saknar ett giltigt år,
  * och kastar aldrig: en trasig länk ska ge det vanliga startläget, inte ett fel. Det som inte gick att tolka står i
  * problems (felkanalen, #1324), som bara finns när något är trasigt; ett ogiltigt år ger null och läses med decodeProblems().
  */
-export function decodeHash(hash) {
+export function decodeHash(hash, { geologic = false } = {}) {
   const text = String(hash ?? '').replace(/^#/, '');
   if (!text) return null;
   const params = new URLSearchParams(text);
+  // Jordens läge (#3777): d=geologic med ett giltigt ma. Avstängt tills version 8 är klar: utan { geologic: true } hoppas d och ma över som okända fält
+  if (geologic && params.get('d') === 'geologic') return decodeDomainHash(params, text);
   const yText = params.get('y');
   if (yText == null || yText.trim() === '') return null;
   const year = Number(yText);
@@ -183,9 +229,11 @@ export function decodeHash(hash) {
  */
 export function isNewStep(prev, next, { playing = false } = {}) {
   if (!prev) return false;
+  if ((prev.domain ?? DEFAULT_DOMAIN) !== (next.domain ?? DEFAULT_DOMAIN)) return true; // ett domänbyte är ett eget steg (#3777)
   if (prev.focus !== next.focus) return true;
   if ((prev.yearEnd ?? null) !== (next.yearEnd ?? null) || (prev.period ?? null) !== (next.period ?? null)) return true;
   if ((prev.tag ?? null) !== (next.tag ?? null)) return true;
   if (prev.layers.join() !== next.layers.join() || prev.filters.join() !== next.filters.join()) return true;
+  if (timeDomain(next.domain) !== DEFAULT_DOMAIN) return !playing && Math.abs((prev.ma ?? 0) - (next.ma ?? 0)) >= 1; // jordens tid: en miljon år är ett steg
   return !playing && Math.abs(prev.year - next.year) >= 1;
 }

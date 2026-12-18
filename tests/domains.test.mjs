@@ -1,6 +1,6 @@
 // Tidsdomänen på lager och fokustyper (#1513, #397): fältet `domains` är valfritt och utan det gäller posten människans historia,
 // så inget befintligt lager eller ingen befintlig typ ändras. Ett lager för en annan domän är av, och Sök och följ listar
-// bara typer som gäller i domänen. `domain` skrivs inte i tillståndet än (#1516), så registren läser den mot standardvärdet.
+// bara typer som gäller i domänen. `domain` finns i tillståndet sedan #3777 (standard human), och jordens läge är avstängt för besökare, så registren läser standardvärdet.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TIME_DOMAINS, DEFAULT_DOMAIN, timeDomain, appliesIn, domainsProblem, RESERVED_STATE_KEYS } from '../js/state.js';
@@ -13,7 +13,7 @@ test('domänerna: människans historia är standard och okända värden räknas 
   assert.ok(TIME_DOMAINS.includes('geologic'));
   assert.equal(timeDomain('geologic'), 'geologic');
   for (const v of [undefined, null, '', 'earth', 7]) assert.equal(timeDomain(v), DEFAULT_DOMAIN);
-  assert.ok(RESERVED_STATE_KEYS.includes('domain'), '`domain` är fortfarande ett reserverat namn och skrivs inte');
+  assert.ok(!RESERVED_STATE_KEYS.includes('domain'), '`domain` är byggt i #3777 och inte längre bara reserverat');
 });
 
 test('appliesIn: en post utan domains gäller människans historia, en med domains gäller bara dem', () => {

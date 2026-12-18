@@ -284,7 +284,44 @@ def main():
     jordens_historia()
     jordens_arter()
     bildsok()
+    artbilder()
     print('hamta-lokalt-test: ok')
+
+
+def artbilder():
+    """--artbilder: sökningen per art (inspelade Commons-svar), kandidaterna att hämta och manifestet med licens och upphovsperson."""
+    import urllib.parse
+    fix = ROOT / 'tests' / 'fixtures' / 'bildkandidater'
+    anrop = []
+
+    def opener(url):
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+        anrop.append(q['gsrsearch'][0])
+        return json.loads((fix / 'commons-search.json').read_text(encoding='utf-8'))
+
+    bk = hl.bildkandidater_modul()
+    klient = bk.Klient(opener=opener, sleep=lambda s: None, log=lambda m: None)
+    sok = (('art-a', ('text ett', 'text två')), ('art-b', ('text tre',)))
+    ut = hl.artbilder_sok(klient, logg=lambda *_: None, sok=sok)
+    check(list(ut) == ['art-a', 'art-b'] and len(anrop) == 3 and all(q.endswith('filetype:bitmap') for q in anrop),
+          f'artbilder: en sökning per söktext på Commons: {anrop}')
+    a = ut['art-a']['kandidater']
+    check(a and len({k['fil'] for k in a}) == len(a), 'artbilder: dubbletter mellan söktexterna tas bort')
+    check(all('licensklass' in k and 'upphovsperson' in k and k['kalla'] == 'artbilder' for k in a), 'artbilder: licens och upphovsperson följer med')
+    poster = hl.artbilder_poster(ut, per_art=1)
+    check(len(poster) == len({p['id'] for p in poster}) and all(p['id'] in ('art-a', 'art-b') for p in poster), f'artbilder: högst en per art: {poster}')
+    check(all(p['ref'] in {k['fil'] for d in ut.values() for k in d['kandidater'] if k['licensstatus'] != 'avvisad'} for p in poster),
+          'artbilder: aldrig en avvisad licens')
+    kvar = hl.artbilder_poster(ut, per_art=1, hoppa_over={p['ref'] for p in poster})
+    check(not ({p['ref'] for p in poster} & {p['ref'] for p in kvar}), 'artbilder: hoppa_over tar bort det som redan hämtats')
+    with tempfile.TemporaryDirectory() as tmp:
+        index = {'filer': [{'ref': poster[0]['ref'], 'status': 'ok', 'fil': 'x.jpg'}]} if poster else {}
+        m = hl.skriv_artbilder_manifest(tmp, ut, index, idag='2026-12-18')
+        lagrad = json.loads((Path(tmp) / hl.ARTBILDER_MANIFEST).read_text(encoding='utf-8'))
+        check(lagrad == m and m['schema'] == 'historia-globen/artbilder-inkommande@1' and [x['id'] for x in m['arter']] == ['art-a', 'art-b'],
+              'artbilder: manifestet skrivs')
+        check(any(c.get('hamtad_fil') == 'x.jpg' for x in m['arter'] for c in x['kandidater']) or not poster, 'artbilder: hämtad fil i manifestet')
+        check('skulpt' in m['anmarkning'], 'artbilder: manifestet påminner om skulptörens rätt')
 
 
 def teman():

@@ -19,6 +19,11 @@ export function createState() {
     // Tiden
     year: 0,          // tidslinjens år, decimaltal i fokusläget för korta krig (#204)
     wholeYear: 0,     // hela året, som riken, religioner och fun facts använder
+    // Tidsdomänen (#3777, del av #1516): 'human' (människans historia, standard) eller 'geologic' (jordens historia, version 8).
+    // ma är jordens tid i miljoner år före nutid (decimaltal) och bara satt i 'geologic'; year behåller då människoåret som
+    // gäller när besökaren går tillbaka. Domänen byts bara med store.setDomain, som avslutar lägena.
+    domain: 'human',
+    ma: null,
     areaYear: 0,      // året som riken och religioner ritas för: wholeYear, men i ett tidsintervall slutåret (#756)
     fine: false,      // fokusläget för ett kort krig: tiden räknas i dagar (#204)
     window: 0,        // hur många år runt året som räknas som "samtidigt" (tidslinjens fönster): den längre sidan
@@ -89,29 +94,41 @@ export function snapshot(state) {
 export const STATE_VERSION = 1;
 /**
  * Reserverade namn i tillståndet (#397, beslut 2026-11-13): fält som en senare version ska använda och som ingen annan
- * del får ta. `domain` är tidsdomänen, alltså om globen visar människans historia eller jordens historia (version 8).
+ * del får ta. (`domain` och `ma` var reserverade här tills #3777 byggde dem; de skrivs nu av toJSON() i jordens läge.)
  * `body` är himlakroppen som visas (#1527, beslut 2026-11-14-rymden-forsta-steget.md): CELESTIAL_BODIES nedan, standard earth.
  * Namnet gäller fältet i tillståndet och har inget med DOM-elementet <body> att göra. `body` och `domain` är olika saker
  * (himlakropp mot tidsdomän). Ingen av dem byggs nu: toJSON() skriver dem inte, och fromJSON() hoppar över dem som andra
  * okända fält. Månvyn i etapp 1 är en dialog (js/ui/moon.js), inget tillstånd.
  */
-export const RESERVED_STATE_KEYS = ['domain', 'body'];
+export const RESERVED_STATE_KEYS = ['body'];
 /** Himlakropparna som fältet body får ha (#1527). Den första är standard; ett okänt värde räknas som den (celestialBody). */
 export const CELESTIAL_BODIES = ['earth', 'moon', 'mars'];
 /** Himlakroppen för ett värde ur en länk eller ett sparat tillstånd: ett känt värde, annars jorden (#1527). */
 export const celestialBody = value => (CELESTIAL_BODIES.includes(value) ? value : CELESTIAL_BODIES[0]);
 /**
  * Tidsdomänerna (#1513, #397): vilken tidsskala globen visar. `human` är människans historia (standard, och det enda läget
- * som finns i dag), `geologic` är jordens historia (version 8). Värdena är preliminära; #1516 avgör dem slutgiltigt när
- * `domain` skrivs i tillståndet och `d` i adressen. Ett okänt värde räknas som standard (timeDomain), som för himlakropparna.
+ * som finns i dag), `geologic` är jordens historia (version 8). Värdena är slutgiltiga från #3777: `domain` skrivs i tillståndet
+ * och `d` i adressen (js/url-state.js). Ett okänt värde räknas som standard (timeDomain), som för himlakropparna.
  */
 export const TIME_DOMAINS = ['human', 'geologic'];
 export const DEFAULT_DOMAIN = TIME_DOMAINS[0];
 export const timeDomain = value => (TIME_DOMAINS.includes(value) ? value : DEFAULT_DOMAIN);
 /**
+ * Den avstängda vägen för jordens läge (#3777, beslut 2026-12-18-adressfaltet-domain-och-ma-3777.md): så länge den är false läser adressen
+ * (decodeHash i controllers/address.js) inte `d` och `ma`, så en länk med `d=geologic` öppnas som förut, och inget i gränssnittet kallar
+ * store.setDomain. Den slås på först när hela version 8 är klar (tidsreglaget i #3778 och avstängningarna i #3779). Tillståndet,
+ * adressformatet och domänbytet är redan provade i node (tests/state.test.mjs, tests/url-state.test.mjs).
+ */
+export const GEOLOGIC_ENABLED = false;
+/** Jordens läge, tiden i miljoner år före nutid (`ma`): 0 är i dag. Övre gränsen är rund och generös; de riktiga gränserna kommer ur data/geologi.json i #3778. */
+export const GEOLOGIC_MIN_MA = 0;
+export const GEOLOGIC_MAX_MA = 4600;
+/** Ett värde för `ma` ur en länk eller ett sparat tillstånd: ett tal inom gränserna, annars null. */
+export const geologicMa = value => (typeof value === 'number' && Number.isFinite(value) ? Math.max(GEOLOGIC_MIN_MA, Math.min(GEOLOGIC_MAX_MA, value)) : null);
+/**
  * Gäller en post (ett lager eller en fokustyp) i domänen? Fältet `domains` är valfritt: en post utan det gäller i människans
- * historia, så inget befintligt lager eller ingen befintlig typ ändras. `domain` skrivs inte i tillståndet än, så tillståndet
- * läses mot standardvärdet.
+ * historia, så inget befintligt lager eller ingen befintlig typ ändras. Tillståndets `domain` (#3777) är standardvärdet tills
+ * jordens läge slås på (GEOLOGIC_ENABLED).
  */
 export const appliesIn = (post, domain = DEFAULT_DOMAIN) => (post?.domains ?? [DEFAULT_DOMAIN]).includes(timeDomain(domain));
 /** Det som är fel med fältet `domains` på en post, som en mening, eller null (ett fält som saknas är inget fel). */
@@ -341,6 +358,32 @@ export function createStore(state = createState()) {
       state.calm = !!on;
       notify('calm');
     },
+    /**
+     * Byter tidsdomän (#3777): 'human' eller 'geologic' (ett okänt värde är människans). ma är jordens tid i miljoner år före
+     * nutid och används bara i 'geologic'. Regeln i lägeskontraktet (docs/arkitektur.md): **ett domänbyte avslutar tur, lektion,
+     * fokus, jakt, intervall och jämförelse** och släpper det valda objektet, eftersom ett läge hör till en tidsskala. Lägena
+     * avslutas genom sina onExit (som får 'domain' som takenBy) och sedan leave; ett domänbyte återställer inget ur deras
+     * ögonblicksbilder, eftersom bilden hör till den andra domänen. year behåller människoåret. Byter bara ma när domänen är
+     * densamma. Ger true när domänen bytte.
+     */
+    setDomain(domain, { ma = null } = {}) {
+      const next = timeDomain(domain);
+      const nextMa = next === 'geologic' ? geologicMa(ma) : null;
+      if (next === state.domain) {
+        if (nextMa === state.ma) return false;
+        state.ma = nextMa;
+        notify('ma');
+        return false;
+      }
+      for (const x of [...state.modes]) exits[x.mode]?.('domain');
+      this.leave([...MODES], 'domain'); // de som onExit inte lämnade själva
+      state.focus = null; state.focusWar = null; state.focusRoute = null;
+      state.range = null; state.compare = null; state.selectedId = null;
+      state.domain = next;
+      state.ma = nextMa;
+      notify('domain');
+      return true;
+    },
     /** Tidsintervallet (#755): { from, to } med from < to, eller null för ett enskilt år. */
     setRange(range) {
       state.range = range ? { from: Math.min(range.from, range.to), to: Math.max(range.from, range.to), ...(typeof range.period === 'string' && range.period ? { period: range.period } : {}) } : null;
@@ -366,6 +409,8 @@ export function toJSON(state, camera = null) {
     tag: state.tag ?? null,
     calm: !!state.calm,
     ...(state.range ? { yearEnd: Math.round(state.range.to), ...(state.range.period ? { period: state.range.period } : {}) } : {}),
+    // Jordens läge (#3777): domain och ma skrivs bara där. I människans läge är JSON:en oförändrad, så gamla länkar och sparade tillstånd är orörda
+    ...(timeDomain(state.domain) !== DEFAULT_DOMAIN ? { domain: timeDomain(state.domain), ...(geologicMa(state.ma) != null ? { ma: round(geologicMa(state.ma), 4) } : {}) } : {}),
   };
 }
 
@@ -406,8 +451,11 @@ export function fromJSON(value) {
   // Slutåret (#755) är valfritt: saknas det, är det inget tal eller inte efter året, öppnas tillståndet som ett år
   const yearEnd = typeof doc.yearEnd === 'number' && Number.isFinite(doc.yearEnd) && Math.round(doc.yearEnd) > doc.year ? Math.round(doc.yearEnd) : null;
   const tag = typeof doc.tag === 'string' && /^[a-z0-9-]+$/.test(doc.tag) ? doc.tag : null;
-  return { v: STATE_VERSION, year: doc.year, camera, focus, layers: words(doc.layers, 'Lagren'), filters: words(doc.filters, 'Kategorierna'), tag, calm: !!doc.calm,
-    ...(yearEnd != null ? { yearEnd } : {}),
+  // Jordens läge (#3777): domain och ma läses bara när domänen är en känd annan än människans; annars hoppas de över som okända fält
+  const domain = timeDomain(doc.domain) !== DEFAULT_DOMAIN ? timeDomain(doc.domain) : null;
+  return { v: STATE_VERSION, year: doc.year, camera, focus: domain != null ? null : focus, layers: words(doc.layers, 'Lagren'), filters: words(doc.filters, 'Kategorierna'), tag, calm: !!doc.calm,
+    ...(yearEnd != null && domain == null ? { yearEnd } : {}), // intervallet hör till människans läge: ett domänbyte avslutar det
+    ...(domain != null ? { domain, ma: geologicMa(doc.ma) } : {}),
     // Epokens id (#980) hör till intervallet och är bara en etikett; visningen kontrollerar att åren stämmer
-    ...(yearEnd != null && typeof doc.period === 'string' && /^[a-z0-9-]+$/.test(doc.period) ? { period: doc.period } : {}) };
+    ...(yearEnd != null && domain == null && typeof doc.period === 'string' && /^[a-z0-9-]+$/.test(doc.period) ? { period: doc.period } : {}) };
 }

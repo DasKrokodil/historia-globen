@@ -11,7 +11,7 @@
  "anmarkningar": [
   "Åldrarna är PBDB:s egna, i miljoner år (Ma) och för släktet som helhet: aldst = äldre gränsen för intervallet i släktets första förekomst (PBDB:s fea), yngst = yngre gränsen för intervallet i den sista (lla). Det är spann, inte årtal, och ändras när PBDB uppdateras.",
   "Fynd av dinosaurier ligger skevt (Nordamerika är överrepresenterat i PBDB); urvalet är därför spritt över världsdelar, inte proportionellt.",
-  "Forntida koordinater (plats_forntida) är PBDB:s GPlates-beräkning med den modell som anges; olika modeller ger olika platser, särskilt i längdled.",
+  "PBDB:s egna forntida koordinater (pln, pla) tas inte med (#3780, beslut 7 i docs/beslut/2026-12-11-forntida-kartor-och-rotation-1515.md): forntida plats räknas av tools/forntida_rotation.py ur plats_nu per kartsteg, med samma modell som kartskivorna.",
   "Några släkten har fynd långt utanför kärnområdet eller tidsspannet (till exempel Elasmosaurus i Asien och Mosasaurus i danium); det kan vara osäkra bestämningar. Kontrollera mot källan innan en uppgift används.",
   "Perioden är beräknad ur PBDB:s tidsskala (ICS) för den äldsta och yngsta åldern; ett släkte kan sträcka sig över flera perioder."
  ],
@@ -57,12 +57,6 @@
      "plats_nu": {
       "lng": -68.904999,
       "lat": -31.10111
-     },
-     "plats_forntida": {
-      "lng": -27.45,
-      "lat": -37.31,
-      "modell": "gplates",
-      "platta": "291"
      },
      "intervall": "Tuvalian",
      "alder_ma": {
@@ -116,12 +110,6 @@
       "lng": -68.904999,
       "lat": -31.10111
      },
-     "plats_forntida": {
-      "lng": -27.45,
-      "lat": -37.31,
-      "modell": "gplates",
-      "platta": "291"
-     },
      "intervall": "Tuvalian",
      "alder_ma": {
       "aldst": 233.6,
@@ -173,12 +161,6 @@
      "plats_nu": {
       "lng": -72.76667,
       "lat": 41.397221
-     },
-     "plats_forntida": {
-      "lng": -9.48,
-      "lat": 19.3,
-      "modell": "gplates",
-      "platta": "101"
      },
      "intervall": "Hettangian",
      "alder_ma": {
@@ -242,12 +224,6 @@
       "lng": 11.085229,
       "lat": 50.287254
      },
-     "plats_forntida": {
-      "lng": 19.31,
-      "lat": 39.08,
-      "modell": "gplates",
-      "platta": "305"
-     },
      "intervall": "Hettangian",
      "alder_ma": {
       "aldst": 201.4,
@@ -263,12 +239,6 @@
      "plats_nu": {
       "lng": 6.332844,
       "lat": 48.615555
-     },
-     "plats_forntida": {
-      "lng": 16.68,
-      "lat": 34.23,
-      "modell": "gplates",
-      "platta": "305"
      },
      "intervall": "Rhaetian",
      "alder_ma": {
@@ -286,12 +256,6 @@
       "lng": 8.016667,
       "lat": 47.5
      },
-     "plats_forntida": {
-      "lng": 21.05,
-      "lat": 28.61,
-      "modell": "gplates",
-      "platta": "305"
-     },
      "intervall": "Norian",
      "alder_ma": {
       "aldst": 227.3,
@@ -308,12 +272,6 @@
       "lng": -0.810833,
       "lat": 53.034721
      },
-     "plats_forntida": {
-      "lng": 9.29,
-      "lat": 36.08,
-      "modell": "gplates",
-      "platta": "315"
-     },
      "intervall": "Rhaetian",
      "alder_ma": {
       "aldst": 205.7,
@@ -329,12 +287,6 @@
      "plats_nu": {
       "lng": 2.171667,
       "lat": 61.512501
-     },
-     "plats_forntida": {
-      "lng": 5.75,
-      "lat": 44.28,
-      "modell": "gplates",
-      "platta": "313"
      },
      "intervall": "Rhaetian",
      "alder_ma": {
@@ -391,12 +343,6 @@
       "lng": 28.623056,
       "lat": -28.509443
      },
-     "plats_forntida": {
-      "lng": 16.95,
-      "lat": -42.91,
-      "modell": "gplates",
-      "platta": "701"
-     },
      "intervall": "Hettangian",
      "alder_ma": {
       "aldst": 201.4,
@@ -412,12 +358,6 @@
      "plats_nu": {
       "lng": 28.917299,
       "lat": -19.8939
-     },
-     "plats_forntida": {
-      "lng": 20.79,
-      "lat": -34.83,
-      "modell": "gplates",
-      "platta": "701"
      },
      "intervall": "Hettangian",
      "alder_ma": {
@@ -435,12 +375,6 @@
       "lng": 27.516666,
       "lat": -30.4
      },
-     "plats_forntida": {
-      "lng": 14.8,
-      "lat": -44.36,
-      "modell": "gplates",
-      "platta": "701"
-     },
      "intervall": "Hettangian",
      "alder_ma": {
       "aldst": 201.4,
@@ -456,12 +390,6 @@
      "plats_nu": {
       "lng": 17.3319,
       "lat": -20.3936
-     },
-     "plats_forntida": {
-      "lng": 7.7,
-      "lat": -29.38,
-      "modell": "gplates",
-      "platta": "701"
      },
      "intervall": "Early Jurassic",
      "alder_ma": {
@@ -517,12 +445,6 @@
       "lng": -110.701401,
       "lat": 36.998402
      },
-     "plats_forntida": {
-      "lng": -39.37,
-      "lat": 14.35,
-      "modell": "gplates",
-      "platta": "101"
-     },
      "intervall": "Hettangian",
      "alder_ma": {
       "aldst": 201.4,
@@ -538,12 +460,6 @@
      "plats_nu": {
       "lng": 79.533333,
       "lat": 19.25
-     },
-     "plats_forntida": {
-      "lng": 47.22,
-      "lat": -25.93,
-      "modell": "gplates",
-      "platta": "501"
      },
      "intervall": "Hettangian",
      "alder_ma": {
@@ -596,12 +512,6 @@
      "plats_nu": {
       "lng": 166.449997,
       "lat": -84.333336
-     },
-     "plats_forntida": {
-      "lng": 51.97,
-      "lat": -53.72,
-      "modell": "gplates",
-      "platta": "802"
      },
      "intervall": "Sinemurian",
      "alder_ma": {
@@ -659,12 +569,6 @@
       "lng": -108.120003,
       "lat": 43.380001
      },
-     "plats_forntida": {
-      "lng": -40.87,
-      "lat": 30.53,
-      "modell": "gplates",
-      "platta": "101"
-     },
      "intervall": "Late Kimmeridgian",
      "alder_ma": {
       "aldst": 152.21,
@@ -680,12 +584,6 @@
      "plats_nu": {
       "lng": -9.334167,
       "lat": 39.283611
-     },
-     "plats_forntida": {
-      "lng": 7.26,
-      "lat": 23.91,
-      "modell": "gplates",
-      "platta": "304"
      },
      "intervall": "Early Tithonian",
      "alder_ma": {
@@ -703,12 +601,6 @@
       "lng": 10.067778,
       "lat": 51.778332
      },
-     "plats_forntida": {
-      "lng": 22.35,
-      "lat": 34.93,
-      "modell": "gplates",
-      "platta": "315"
-     },
      "intervall": "Late Kimmeridgian",
      "alder_ma": {
       "aldst": 152.21,
@@ -724,12 +616,6 @@
      "plats_nu": {
       "lng": 6.159888,
       "lat": 46.131725
-     },
-     "plats_forntida": {
-      "lng": 23.25,
-      "lat": 28.93,
-      "modell": "gplates",
-      "platta": "305"
      },
      "intervall": "Berriasian",
      "alder_ma": {
@@ -782,12 +668,6 @@
      "plats_nu": {
       "lng": -109.300552,
       "lat": 40.441387
-     },
-     "plats_forntida": {
-      "lng": -43.88,
-      "lat": 29.36,
-      "modell": "gplates",
-      "platta": "101"
      },
      "intervall": "Early Tithonian",
      "alder_ma": {
@@ -845,12 +725,6 @@
       "lng": -109.300552,
       "lat": 40.441387
      },
-     "plats_forntida": {
-      "lng": -43.88,
-      "lat": 29.36,
-      "modell": "gplates",
-      "platta": "101"
-     },
      "intervall": "Early Tithonian",
      "alder_ma": {
       "aldst": 149.2,
@@ -867,12 +741,6 @@
       "lng": -9.2,
       "lat": 39.169998
      },
-     "plats_forntida": {
-      "lng": 8.17,
-      "lat": 24.13,
-      "modell": "gplates",
-      "platta": "304"
-     },
      "intervall": "Late Kimmeridgian",
      "alder_ma": {
       "aldst": 152.21,
@@ -888,12 +756,6 @@
      "plats_nu": {
       "lng": 103.782219,
       "lat": 35.794445
-     },
-     "plats_forntida": {
-      "lng": 117.43,
-      "lat": 32.03,
-      "modell": "gplates",
-      "platta": "604"
      },
      "intervall": "Barremian",
      "alder_ma": {
@@ -947,12 +809,6 @@
       "lng": 39.229034,
       "lat": -9.675514
      },
-     "plats_forntida": {
-      "lng": 31.29,
-      "lat": -37.94,
-      "modell": "gplates",
-      "platta": "701"
-     },
      "intervall": "Late Kimmeridgian",
      "alder_ma": {
       "aldst": 152.21,
@@ -1004,12 +860,6 @@
      "plats_nu": {
       "lng": 39.213799,
       "lat": -9.679919
-     },
-     "plats_forntida": {
-      "lng": 31.27,
-      "lat": -37.94,
-      "modell": "gplates",
-      "platta": "701"
      },
      "intervall": "Late Kimmeridgian",
      "alder_ma": {
@@ -1065,12 +915,6 @@
       "lng": 90.048332,
       "lat": 44.80389
      },
-     "plats_forntida": {
-      "lng": 92.81,
-      "lat": 48.73,
-      "modell": "gplates",
-      "platta": "401"
-     },
      "intervall": "Early Oxfordian",
      "alder_ma": {
       "aldst": 161.5,
@@ -1087,12 +931,6 @@
       "lng": 95.791664,
       "lat": 44.133331
      },
-     "plats_forntida": {
-      "lng": 96.03,
-      "lat": 49.82,
-      "modell": "gplates",
-      "platta": "401"
-     },
      "intervall": "Tithonian",
      "alder_ma": {
       "aldst": 149.2,
@@ -1108,12 +946,6 @@
      "plats_nu": {
       "lng": 104.433296,
       "lat": 16.26667
-     },
-     "plats_forntida": {
-      "lng": 121.19,
-      "lat": 21.24,
-      "modell": "gplates",
-      "platta": "615"
      },
      "intervall": "Tithonian",
      "alder_ma": {
@@ -1168,12 +1000,6 @@
       "lng": 11.203056,
       "lat": 48.993889
      },
-     "plats_forntida": {
-      "lng": 23.9,
-      "lat": 32.17,
-      "modell": "gplates",
-      "platta": "305"
-     },
      "intervall": "Early Tithonian",
      "alder_ma": {
       "aldst": 149.2,
@@ -1189,12 +1015,6 @@
      "plats_nu": {
       "lng": -1.885278,
       "lat": 40.224445
-     },
-     "plats_forntida": {
-      "lng": 21.41,
-      "lat": 27.04,
-      "modell": "gplates",
-      "platta": "304"
      },
      "intervall": "Early Barremian",
      "alder_ma": {
@@ -1250,12 +1070,6 @@
       "lng": 6.37315,
       "lat": 43.705021
      },
-     "plats_forntida": {
-      "lng": 21.19,
-      "lat": 26.39,
-      "modell": "gplates",
-      "platta": "305"
-     },
      "intervall": "Early Tithonian",
      "alder_ma": {
       "aldst": 149.2,
@@ -1272,12 +1086,6 @@
       "lng": 11.983056,
       "lat": 49.024723
      },
-     "plats_forntida": {
-      "lng": 24.49,
-      "lat": 32.5,
-      "modell": "gplates",
-      "platta": "305"
-     },
      "intervall": "Late Kimmeridgian",
      "alder_ma": {
       "aldst": 152.21,
@@ -1293,12 +1101,6 @@
      "plats_nu": {
       "lng": -8.8,
       "lat": 39.700001
-     },
-     "plats_forntida": {
-      "lng": 9.32,
-      "lat": 24.71,
-      "modell": "gplates",
-      "platta": "304"
      },
      "intervall": "Kimmeridgian",
      "alder_ma": {
@@ -1356,12 +1158,6 @@
       "lng": 11.584697,
       "lat": 48.918259
      },
-     "plats_forntida": {
-      "lng": 24.22,
-      "lat": 32.34,
-      "modell": "gplates",
-      "platta": "305"
-     },
      "intervall": "Late Kimmeridgian",
      "alder_ma": {
       "aldst": 152.21,
@@ -1377,12 +1173,6 @@
      "plats_nu": {
       "lng": -8.95391,
       "lat": 39.909184
-     },
-     "plats_forntida": {
-      "lng": 10.28,
-      "lat": 25.36,
-      "modell": "gplates",
-      "platta": "304"
      },
      "intervall": "Middle Oxfordian",
      "alder_ma": {
@@ -1400,12 +1190,6 @@
       "lng": 39.22842,
       "lat": -9.704556
      },
-     "plats_forntida": {
-      "lng": 31.25,
-      "lat": -38.8,
-      "modell": "gplates",
-      "platta": "701"
-     },
      "intervall": "Tithonian",
      "alder_ma": {
       "aldst": 149.2,
@@ -1421,12 +1205,6 @@
      "plats_nu": {
       "lng": -2.08047,
       "lat": 50.59539
-     },
-     "plats_forntida": {
-      "lng": 13.11,
-      "lat": 32.32,
-      "modell": "gplates",
-      "platta": "315"
      },
      "intervall": "Tithonian",
      "alder_ma": {
@@ -1494,12 +1272,6 @@
       "lng": -0.7,
       "lat": 54.533333
      },
-     "plats_forntida": {
-      "lng": 16.46,
-      "lat": 42.89,
-      "modell": "gplates",
-      "platta": "315"
-     },
      "intervall": "Early Toarcian",
      "alder_ma": {
       "aldst": 184.2,
@@ -1515,12 +1287,6 @@
      "plats_nu": {
       "lng": -0.51,
       "lat": 49.035
-     },
-     "plats_forntida": {
-      "lng": 18.85,
-      "lat": 37.7,
-      "modell": "gplates",
-      "platta": "305"
      },
      "intervall": "Early Toarcian",
      "alder_ma": {
@@ -1538,12 +1304,6 @@
       "lng": -69.940002,
       "lat": -28.200001
      },
-     "plats_forntida": {
-      "lng": -23.66,
-      "lat": -29.33,
-      "modell": "gplates",
-      "platta": "291"
-     },
      "intervall": "Bajocian",
      "alder_ma": {
       "aldst": 170.9,
@@ -1560,12 +1320,6 @@
       "lng": -124.404442,
       "lat": 42.591946
      },
-     "plats_forntida": {
-      "lng": -57.21,
-      "lat": 32.25,
-      "modell": "gplates",
-      "platta": "129"
-     },
      "intervall": "Tithonian",
      "alder_ma": {
       "aldst": 149.2,
@@ -1581,12 +1335,6 @@
      "plats_nu": {
       "lng": 9.51,
       "lat": 48.630001
-     },
-     "plats_forntida": {
-      "lng": 27.0,
-      "lat": 39.43,
-      "modell": "gplates",
-      "platta": "305"
      },
      "intervall": "Falciferum",
      "alder_ma": {
@@ -1639,12 +1387,6 @@
      "plats_nu": {
       "lng": 120.756104,
       "lat": 41.469719
-     },
-     "plats_forntida": {
-      "lng": 131.06,
-      "lat": 40.57,
-      "modell": "gplates",
-      "platta": "604"
      },
      "intervall": "Late Barremian",
      "alder_ma": {
@@ -1701,12 +1443,6 @@
       "lng": 97.966667,
       "lat": 41.466667
      },
-     "plats_forntida": {
-      "lng": 111.34,
-      "lat": 36.39,
-      "modell": "gplates",
-      "platta": "604"
-     },
      "intervall": "Early Albian",
      "alder_ma": {
       "aldst": 113.2,
@@ -1722,12 +1458,6 @@
      "plats_nu": {
       "lng": 101.733887,
       "lat": 45.395
-     },
-     "plats_forntida": {
-      "lng": 113.15,
-      "lat": 41.46,
-      "modell": "gplates",
-      "platta": "401"
      },
      "intervall": "Aptian",
      "alder_ma": {
@@ -1745,12 +1475,6 @@
       "lng": 87.957779,
       "lat": 55.903332
      },
-     "plats_forntida": {
-      "lng": 97.36,
-      "lat": 49.46,
-      "modell": "gplates",
-      "platta": "401"
-     },
      "intervall": "Aptian",
      "alder_ma": {
       "aldst": 121.4,
@@ -1766,12 +1490,6 @@
      "plats_nu": {
       "lng": 102.933296,
       "lat": 16.383329
-     },
-     "plats_forntida": {
-      "lng": 123.3,
-      "lat": 9.54,
-      "modell": "gplates",
-      "platta": "615"
      },
      "intervall": "Aptian",
      "alder_ma": {
@@ -1837,12 +1555,6 @@
       "lng": 0.2,
       "lat": 52.116699
      },
-     "plats_forntida": {
-      "lng": 25.93,
-      "lat": 40.01,
-      "modell": "gplates",
-      "platta": "315"
-     },
      "intervall": "Early Aptian",
      "alder_ma": {
       "aldst": 121.4,
@@ -1858,12 +1570,6 @@
      "plats_nu": {
       "lng": -0.143333,
       "lat": 40.591667
-     },
-     "plats_forntida": {
-      "lng": 23.39,
-      "lat": 28.1,
-      "modell": "gplates",
-      "platta": "304"
      },
      "intervall": "Early Aptian",
      "alder_ma": {
@@ -1881,12 +1587,6 @@
       "lng": 9.110278,
       "lat": 52.260555
      },
-     "plats_forntida": {
-      "lng": 24.31,
-      "lat": 35.2,
-      "modell": "gplates",
-      "platta": "315"
-     },
      "intervall": "Late Berriasian",
      "alder_ma": {
       "aldst": 139.1,
@@ -1903,12 +1603,6 @@
       "lng": 1.605115,
       "lat": 50.78104
      },
-     "plats_forntida": {
-      "lng": 17.31,
-      "lat": 33.08,
-      "modell": "gplates",
-      "platta": "315"
-     },
      "intervall": "Late Tithonian",
      "alder_ma": {
       "aldst": 145.06,
@@ -1924,12 +1618,6 @@
      "plats_nu": {
       "lng": -9.383333,
       "lat": 38.799999
-     },
-     "plats_forntida": {
-      "lng": 15.5,
-      "lat": 30.64,
-      "modell": "gplates",
-      "platta": "304"
      },
      "intervall": "Early Aptian",
      "alder_ma": {
@@ -1988,12 +1676,6 @@
       "lng": -4.836939,
       "lat": 30.505667
      },
-     "plats_forntida": {
-      "lng": 6.52,
-      "lat": 25.22,
-      "modell": "gplates",
-      "platta": "714"
-     },
      "intervall": "Early Cenomanian",
      "alder_ma": {
       "aldst": 100.5,
@@ -2009,12 +1691,6 @@
      "plats_nu": {
       "lng": 28.914782,
       "lat": 28.43112
-     },
-     "plats_forntida": {
-      "lng": 34.83,
-      "lat": 12.94,
-      "modell": "gplates",
-      "platta": "715"
      },
      "intervall": "Early Cenomanian",
      "alder_ma": {
@@ -2032,12 +1708,6 @@
       "lng": 5.616667,
       "lat": 17.933332
      },
-     "plats_forntida": {
-      "lng": 10.74,
-      "lat": 9.98,
-      "modell": "gplates",
-      "platta": "714"
-     },
      "intervall": "Early Cenomanian",
      "alder_ma": {
       "aldst": 100.5,
@@ -2054,12 +1724,6 @@
       "lng": -2.4257,
       "lat": 31.554899
      },
-     "plats_forntida": {
-      "lng": 9.08,
-      "lat": 25.34,
-      "modell": "gplates",
-      "platta": "714"
-     },
      "intervall": "Cenomanian",
      "alder_ma": {
       "aldst": 100.5,
@@ -2075,12 +1739,6 @@
      "plats_nu": {
       "lng": 10.255789,
       "lat": 33.172859
-     },
-     "plats_forntida": {
-      "lng": 24.26,
-      "lat": 18.95,
-      "modell": "gplates",
-      "platta": "715"
      },
      "intervall": "Late Aptian",
      "alder_ma": {
@@ -2134,12 +1792,6 @@
       "lng": -68.75,
       "lat": -39.516388
      },
-     "plats_forntida": {
-      "lng": -33.76,
-      "lat": -38.33,
-      "modell": "gplates",
-      "platta": "291"
-     },
      "intervall": "Early Albian",
      "alder_ma": {
       "aldst": 113.2,
@@ -2191,12 +1843,6 @@
      "plats_nu": {
       "lng": -69.059998,
       "lat": -38.916672
-     },
-     "plats_forntida": {
-      "lng": -35.6,
-      "lat": -38.34,
-      "modell": "gplates",
-      "platta": "291"
      },
      "intervall": "Middle Albian",
      "alder_ma": {
@@ -2250,12 +1896,6 @@
       "lng": 143.800003,
       "lat": -20.883329
      },
-     "plats_forntida": {
-      "lng": 138.99,
-      "lat": -61.46,
-      "modell": "gplates",
-      "platta": "801"
-     },
      "intervall": "Late Albian",
      "alder_ma": {
       "aldst": 106.3,
@@ -2307,12 +1947,6 @@
      "plats_nu": {
       "lng": 143.403885,
       "lat": -38.781387
-     },
-     "plats_forntida": {
-      "lng": 114.67,
-      "lat": -80.63,
-      "modell": "gplates",
-      "platta": "801"
      },
      "intervall": "Early Albian",
      "alder_ma": {
@@ -2368,12 +2002,6 @@
       "lng": -76.868889,
       "lat": 39.070557
      },
-     "plats_forntida": {
-      "lng": -18.18,
-      "lat": 37.81,
-      "modell": "gplates",
-      "platta": "109"
-     },
      "intervall": "Late Aptian",
      "alder_ma": {
       "aldst": 119.57,
@@ -2389,12 +2017,6 @@
      "plats_nu": {
       "lng": -38.316666,
       "lat": -6.733333
-     },
-     "plats_forntida": {
-      "lng": 3.55,
-      "lat": -10.85,
-      "modell": "gplates",
-      "platta": "201"
      },
      "intervall": "Berriasian",
      "alder_ma": {
@@ -2452,12 +2074,6 @@
       "lng": 103.333336,
       "lat": 44.25
      },
-     "plats_forntida": {
-      "lng": 98.4,
-      "lat": 39.15,
-      "modell": "gplates",
-      "platta": "628"
-     },
      "intervall": "Late Campanian",
      "alder_ma": {
       "aldst": 83.6,
@@ -2473,12 +2089,6 @@
      "plats_nu": {
       "lng": 106.723892,
       "lat": 41.788055
-     },
-     "plats_forntida": {
-      "lng": 102.29,
-      "lat": 37.14,
-      "modell": "gplates",
-      "platta": "604"
      },
      "intervall": "Campanian",
      "alder_ma": {
@@ -2496,12 +2106,6 @@
       "lng": 68.535004,
       "lat": 42.761002
      },
-     "plats_forntida": {
-      "lng": 72.63,
-      "lat": 35.43,
-      "modell": "gplates",
-      "platta": "402"
-     },
      "intervall": "Coniacian",
      "alder_ma": {
       "aldst": 89.8,
@@ -2517,12 +2121,6 @@
      "plats_nu": {
       "lng": -111.524582,
       "lat": 50.727234
-     },
-     "plats_forntida": {
-      "lng": -65.73,
-      "lat": 60.92,
-      "modell": "gplates",
-      "platta": "101"
      },
      "intervall": "Late Campanian",
      "alder_ma": {
@@ -2578,12 +2176,6 @@
       "lng": -104.456505,
       "lat": 43.489639
      },
-     "plats_forntida": {
-      "lng": -65.56,
-      "lat": 53.97,
-      "modell": "gplates",
-      "platta": "101"
-     },
      "intervall": "Late Maastrichtian",
      "alder_ma": {
       "aldst": 72.2,
@@ -2600,12 +2192,6 @@
       "lng": -113.0289,
       "lat": 51.906399
      },
-     "plats_forntida": {
-      "lng": -68.22,
-      "lat": 64.06,
-      "modell": "gplates",
-      "platta": "101"
-     },
      "intervall": "Late Maastrichtian",
      "alder_ma": {
       "aldst": 72.2,
@@ -2621,12 +2207,6 @@
      "plats_nu": {
       "lng": -109.0,
       "lat": 31.0
-     },
-     "plats_forntida": {
-      "lng": -77.03,
-      "lat": 43.75,
-      "modell": "gplates",
-      "platta": "101"
      },
      "intervall": "Maastrichtian",
      "alder_ma": {
@@ -2681,12 +2261,6 @@
       "lng": -104.021111,
       "lat": 46.466389
      },
-     "plats_forntida": {
-      "lng": -62.8,
-      "lat": 56.52,
-      "modell": "gplates",
-      "platta": "101"
-     },
      "intervall": "Late Maastrichtian",
      "alder_ma": {
       "aldst": 72.2,
@@ -2702,12 +2276,6 @@
      "plats_nu": {
       "lng": -106.596603,
       "lat": 49.036098
-     },
-     "plats_forntida": {
-      "lng": -63.48,
-      "lat": 59.59,
-      "modell": "gplates",
-      "platta": "101"
      },
      "intervall": "Late Maastrichtian",
      "alder_ma": {
@@ -2761,12 +2329,6 @@
       "lng": 46.582222,
       "lat": -15.907778
      },
-     "plats_forntida": {
-      "lng": 43.75,
-      "lat": -36.57,
-      "modell": "gplates",
-      "platta": "702"
-     },
      "intervall": "Maastrichtian",
      "alder_ma": {
       "aldst": 72.2,
@@ -2819,12 +2381,6 @@
       "lng": 101.275002,
       "lat": 43.491669
      },
-     "plats_forntida": {
-      "lng": 94.52,
-      "lat": 36.55,
-      "modell": "gplates",
-      "platta": "628"
-     },
      "intervall": "Maastrichtian",
      "alder_ma": {
       "aldst": 72.2,
@@ -2876,12 +2432,6 @@
      "plats_nu": {
       "lng": -100.866669,
       "lat": 38.799999
-     },
-     "plats_forntida": {
-      "lng": -61.64,
-      "lat": 46.77,
-      "modell": "gplates",
-      "platta": "101"
      },
      "intervall": "Santonian",
      "alder_ma": {
@@ -2937,12 +2487,6 @@
       "lng": 141.833328,
       "lat": 43.166668
      },
-     "plats_forntida": {
-      "lng": 136.57,
-      "lat": 51.34,
-      "modell": "gplates",
-      "platta": "610"
-     },
      "intervall": "Early Santonian",
      "alder_ma": {
       "aldst": 85.7,
@@ -2958,12 +2502,6 @@
      "plats_nu": {
       "lng": -101.373848,
       "lat": 39.013397
-     },
-     "plats_forntida": {
-      "lng": -62.32,
-      "lat": 47.34,
-      "modell": "gplates",
-      "platta": "101"
      },
      "intervall": "Early Campanian",
      "alder_ma": {
@@ -3050,12 +2588,6 @@
       "lng": -88.4925,
       "lat": 33.512501
      },
-     "plats_forntida": {
-      "lng": -49.58,
-      "lat": 37.58,
-      "modell": "gplates",
-      "platta": "101"
-     },
      "intervall": "Santonian",
      "alder_ma": {
       "aldst": 85.7,
@@ -3071,12 +2603,6 @@
      "plats_nu": {
       "lng": 37.666668,
       "lat": 34.333332
-     },
-     "plats_forntida": {
-      "lng": 39.76,
-      "lat": 12.23,
-      "modell": "gplates",
-      "platta": "503"
      },
      "intervall": "Late Campanian",
      "alder_ma": {
@@ -3094,12 +2620,6 @@
       "lng": -6.633333,
       "lat": 32.883331
      },
-     "plats_forntida": {
-      "lng": 2.19,
-      "lat": 21.07,
-      "modell": "gplates",
-      "platta": "707"
-     },
      "intervall": "Late Maastrichtian",
      "alder_ma": {
       "aldst": 72.2,
@@ -3116,12 +2636,6 @@
       "lng": 21.966667,
       "lat": 51.333332
      },
-     "plats_forntida": {
-      "lng": 28.06,
-      "lat": 37.8,
-      "modell": "gplates",
-      "platta": "302"
-     },
      "intervall": "Late Maastrichtian",
      "alder_ma": {
       "aldst": 72.2,
@@ -3137,12 +2651,6 @@
      "plats_nu": {
       "lng": 5.683333,
       "lat": 50.816666
-     },
-     "plats_forntida": {
-      "lng": 15.08,
-      "lat": 38.41,
-      "modell": "gplates",
-      "platta": "315"
      },
      "intervall": "Late Maastrichtian",
      "alder_ma": {
@@ -3210,12 +2718,6 @@
       "lng": 13.966667,
       "lat": 49.783333
      },
-     "plats_forntida": {
-      "lng": 9.04,
-      "lat": -57.53,
-      "modell": "gplates",
-      "platta": "305"
-     },
      "intervall": "Amgan",
      "alder_ma": {
       "aldst": 508.2,
@@ -3231,12 +2733,6 @@
      "plats_nu": {
       "lng": 37.75,
       "lat": 37.799999
-     },
-     "plats_forntida": {
-      "lng": 62.45,
-      "lat": -57.72,
-      "modell": "gplates",
-      "platta": "504"
      },
      "intervall": "Boomerangian",
      "alder_ma": {
@@ -3254,12 +2750,6 @@
       "lng": -1.766667,
       "lat": 41.658333
      },
-     "plats_forntida": {
-      "lng": -4.91,
-      "lat": -70.78,
-      "modell": "gplates",
-      "platta": "304"
-     },
      "intervall": "Solvan",
      "alder_ma": {
       "aldst": 508.2,
@@ -3276,12 +2766,6 @@
       "lng": -65.658333,
       "lat": 45.424999
      },
-     "plats_forntida": {
-      "lng": -120.73,
-      "lat": -42.49,
-      "modell": "gplates",
-      "platta": "108"
-     },
      "intervall": "Drumian",
      "alder_ma": {
       "aldst": 504.5,
@@ -3297,12 +2781,6 @@
      "plats_nu": {
       "lng": -0.251111,
       "lat": 47.085556
-     },
-     "plats_forntida": {
-      "lng": -5.98,
-      "lat": -65.87,
-      "modell": "gplates",
-      "platta": "305"
      },
      "intervall": "Middle Cambrian",
      "alder_ma": {
@@ -3363,12 +2841,6 @@
       "lng": -115.476593,
       "lat": 34.541073
      },
-     "plats_forntida": {
-      "lng": -138.55,
-      "lat": 30.21,
-      "modell": "gplates",
-      "platta": "101"
-     },
      "intervall": "Delamaran",
      "alder_ma": {
       "aldst": 509.7,
@@ -3384,12 +2856,6 @@
      "plats_nu": {
       "lng": -119.25,
       "lat": 52.833332
-     },
-     "plats_forntida": {
-      "lng": -119.05,
-      "lat": 39.62,
-      "modell": "gplates",
-      "platta": "101"
      },
      "intervall": "Delamaran",
      "alder_ma": {
@@ -3407,12 +2873,6 @@
       "lng": -42.0,
       "lat": 82.0
      },
-     "plats_forntida": {
-      "lng": -84.45,
-      "lat": 26.14,
-      "modell": "gplates",
-      "platta": "102"
-     },
      "intervall": "Dyeran",
      "alder_ma": {
       "aldst": 515.3,
@@ -3429,12 +2889,6 @@
       "lng": 15.946667,
       "lat": 76.849724
      },
-     "plats_forntida": {
-      "lng": -59.62,
-      "lat": 25.02,
-      "modell": "gplates",
-      "platta": "309"
-     },
      "intervall": "Furongian",
      "alder_ma": {
       "aldst": 497,
@@ -3450,12 +2904,6 @@
      "plats_nu": {
       "lng": -111.933334,
       "lat": 30.424999
-     },
-     "plats_forntida": {
-      "lng": -143.96,
-      "lat": 30.19,
-      "modell": "gplates",
-      "platta": "104"
      },
      "intervall": "Dyeran",
      "alder_ma": {
