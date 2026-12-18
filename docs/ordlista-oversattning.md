@@ -1074,6 +1074,7 @@ Förslag till typer som ännu inte finns i datan. Kolumnen "Kontrollerad" anger 
 | prefektur | prefecture | Präfektur | prefectura | préfecture | Kyoto prefektur |
 | provins | province | Provinz | provincia | province | Västra Kapprovinsen |
 | departement (Peru) | department | Region | departamento | département | Cusco |
+| territorium (Australien) | territory | Territorium | territorio | territoire | Northern Territory |
 
 De fyra sista raderna gäller #3751. Kontrollerade 2026-12-16 mot respektive språkversion av Wikipedia via språklänkarna för Q99, Q3224, Q120730, Q127167 och Q205057 i regionkort-1. Tyska använder *Region Cusco*. Singular står på kortet och plural i listan under landet.
 
