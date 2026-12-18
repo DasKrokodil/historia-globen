@@ -3,6 +3,7 @@
 import { buildAreaCurve } from './areacurve.js';
 import { CATEGORIES, CAT, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
+import { metrePosition } from '../time-metaphor.js';
 import { themeIcon } from './thememenu.js';
 import { speciesMark } from './species-mark.js';
 import { say } from './status.js';
@@ -602,6 +603,13 @@ export function panelTimeGroup(v, { range = false, fine = false } = {}) {
     return edtfHasDays(v.e.edtf) && dates[0] === dates.at(-1) ? 'happened' : 'inside';
   }
   return v.e.start === v.e.end ? 'happened' : 'inside';
+}
+
+/** Metern (#1103): var händelsen ligger på en tidslinje på en meter (1 mm = 100 år), för djup tid. Talen i språkets format; "cirka" står i texten. */
+function metreRow(year) {
+  const { fromStart, fromNow } = metrePosition(year);
+  const nf = new Intl.NumberFormat(LANG).format;
+  return ui('detail.metre', { from: nf(fromStart), now: nf(fromNow) });
 }
 
 export class Panel {
@@ -1667,6 +1675,7 @@ export class Panel {
         ${unc}
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
         ${ago ? `<p class="scale-note ago-explain" id="detail-ago-help">${esc(ui('detail.yearsAgo', { year: formatYear(agoYear), n: agoN }))}</p>` : ''}
+        ${ago ? `<p class="scale-note" data-metre-row>${esc(metreRow(agoYear))}</p>` : ''}
         ${beforeTimelineStart(e) ? `<p class="scale-note">${esc(ui('detail.beforeScale', { year: formatYear(MIN_YEAR) }))}</p>` : ''}
         ${evidence.sources || srcLine(srcs, pending)}
         ${pending ? '' : howWeKnowRow(srcs, e.review, sourcesDisagree(e), this.howTour?.())}
