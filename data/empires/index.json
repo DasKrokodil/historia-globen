@@ -38212,7 +38212,8 @@
    "modernState": true,
    "name": {
     "sv": "Kanada",
-    "en": "Canada"
+    "en": "Canada",
+    "de": "Kanada"
    },
    "color": "#c04a4a",
    "from": 1932,
@@ -38223,7 +38224,8 @@
      "id": "kanada",
      "name": {
       "sv": "Kanada",
-      "en": "Canada"
+      "en": "Canada",
+      "de": "Kanada"
      },
      "sources": [
       "cliopatria"
@@ -38252,47 +38254,56 @@
    "facts": {
     "summary": {
      "sv": "Kanada är en förbundsstat och konstitutionell monarki i Nordamerika, världens näst största land till ytan, med huvudstaden Ottawa. Landet bildades som dominion 1867 och blev steg för steg självständigt från Storbritannien.",
-     "en": "Canada is a federal state and constitutional monarchy in North America, the world’s second largest country by area, with Ottawa as its capital. The country was formed as a dominion in 1867 and became independent from Britain step by step."
+     "en": "Canada is a federal state and constitutional monarchy in North America, the world’s second largest country by area, with Ottawa as its capital. The country was formed as a dominion in 1867 and became independent from Britain step by step.",
+     "de": "Kanada ist ein Bundesstaat und eine konstitutionelle Monarchie in Nordamerika, flächenmäßig das zweitgrößte Land der Welt, mit der Hauptstadt Ottawa. Das Land entstand 1867 als Dominion und wurde Schritt für Schritt unabhängig von Großbritannien."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Ursprungsfolk har bott i området i tusentals år. Från 1500-talet utforskade och bosatte britter och fransmän Atlantkusten, och Frankrike avträdde nästan alla sina kolonier i Nordamerika 1763. Tre brittiska kolonier gick samman 1867 och bildade dominion Kanada, med fyra provinser.",
-       "en": "Indigenous peoples have lived in the area for thousands of years. From the 16th century the British and French explored and settled the Atlantic coast, and France ceded almost all its colonies in North America in 1763. Three British colonies joined together in 1867 and formed the Dominion of Canada, with four provinces."
+       "en": "Indigenous peoples have lived in the area for thousands of years. From the 16th century the British and French explored and settled the Atlantic coast, and France ceded almost all its colonies in North America in 1763. Three British colonies joined together in 1867 and formed the Dominion of Canada, with four provinces.",
+       "de": "Indigene Völker leben seit Tausenden von Jahren in dem Gebiet. Ab dem 16. Jahrhundert erkundeten und besiedelten Briten und Franzosen die Atlantikküste, und Frankreich trat 1763 fast alle seine Kolonien in Nordamerika ab. Drei britische Kolonien schlossen sich 1867 zusammen und bildeten das Dominion Kanada mit vier Provinzen."
       }
      },
      {
       "label": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Nya provinser och territorier lades till, vilket trängde undan ursprungsbefolkningen. Westminsterstadgan 1931 gav landet större självständighet, och Canada Act 1982 klippte de sista rättsliga banden till Storbritanniens parlament.",
-       "en": "New provinces and territories were added, which pushed aside the Indigenous population. The Statute of Westminster in 1931 gave the country greater independence, and the Canada Act 1982 cut the last legal ties to the British Parliament."
+       "en": "New provinces and territories were added, which pushed aside the Indigenous population. The Statute of Westminster in 1931 gave the country greater independence, and the Canada Act 1982 cut the last legal ties to the British Parliament.",
+       "de": "Neue Provinzen und Territorien kamen hinzu, wodurch die indigene Bevölkerung verdrängt wurde. Das Statut von Westminster 1931 verschaffte dem Land größere Unabhängigkeit, und der Canada Act 1982 durchtrennte die letzten rechtlichen Bindungen an das britische Parlament."
       }
      },
      {
       "label": {
        "sv": "Språk och styrelseskick",
-       "en": "Language and form of government"
+       "en": "Language and form of government",
+       "de": "Sprache und Regierungsform"
       },
       "text": {
        "sv": "En parlamentarisk demokrati med monarken som formell statschef. Förbundsstaten är officiellt tvåspråkig, med engelska och franska.",
-       "en": "A parliamentary democracy with the monarch as formal head of state. The federation is officially bilingual, with English and French."
+       "en": "A parliamentary democracy with the monarch as formal head of state. The federation is officially bilingual, with English and French.",
+       "de": "Eine parlamentarische Demokratie mit dem Monarchen als formellem Staatsoberhaupt. Der Bundesstaat ist offiziell zweisprachig, mit Englisch und Französisch."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Ottawa. De största storstadsområdena är Toronto, Montréal och Vancouver.",
-       "en": "Ottawa. The largest metropolitan areas are Toronto, Montréal and Vancouver."
+       "en": "Ottawa. The largest metropolitan areas are Toronto, Montréal and Vancouver.",
+       "de": "Ottawa. Die größten Ballungsräume sind Toronto, Montréal und Vancouver."
       }
      }
     ],
@@ -38301,15 +38312,18 @@
       "year": 1763,
       "label": {
        "sv": "1763",
-       "en": "1763"
+       "en": "1763",
+       "de": "1763"
       },
       "title": {
        "sv": "Frankrike avträder sina kolonier",
-       "en": "France cedes its colonies"
+       "en": "France cedes its colonies",
+       "de": "Frankreich tritt seine Kolonien ab"
       },
       "text": {
        "sv": "Frankrike avträder nästan alla sina kolonier i Nordamerika.",
-       "en": "France cedes almost all its colonies in North America."
+       "en": "France cedes almost all its colonies in North America.",
+       "de": "Frankreich tritt fast alle seine Kolonien in Nordamerika ab."
       },
       "sources": [
        "wp-canada"
@@ -38319,15 +38333,18 @@
       "year": 1867,
       "label": {
        "sv": "1867",
-       "en": "1867"
+       "en": "1867",
+       "de": "1867"
       },
       "title": {
        "sv": "Konfederationen",
-       "en": "Confederation"
+       "en": "Confederation",
+       "de": "Die Konföderation"
       },
       "text": {
        "sv": "Tre brittiska kolonier går samman i dominion Kanada.",
-       "en": "Three British colonies join together in the Dominion of Canada."
+       "en": "Three British colonies join together in the Dominion of Canada.",
+       "de": "Drei britische Kolonien schließen sich zum Dominion Kanada zusammen."
       },
       "sources": [
        "wp-canada"
@@ -38337,37 +38354,44 @@
       "year": 1931,
       "label": {
        "sv": "1931",
-       "en": "1931"
+       "en": "1931",
+       "de": "1931"
       },
       "title": {
        "sv": "Westminsterstadgan",
-       "en": "The Statute of Westminster"
+       "en": "The Statute of Westminster",
+       "de": "Das Statut von Westminster"
       },
       "text": {
        "sv": "Kanada får större självständighet från Storbritannien.",
-       "en": "Canada gains greater independence from Britain."
+       "en": "Canada gains greater independence from Britain.",
+       "de": "Kanada erhält größere Unabhängigkeit von Großbritannien."
       },
       "sources": [
        "wp-canada"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1932.",
-       "en": "The map begins in 1932."
+       "en": "The map begins in 1932.",
+       "de": "Die Karte beginnt 1932."
       }
      },
      {
       "year": 1982,
       "label": {
        "sv": "1982",
-       "en": "1982"
+       "en": "1982",
+       "de": "1982"
       },
       "title": {
        "sv": "Canada Act",
-       "en": "The Canada Act"
+       "en": "The Canada Act",
+       "de": "Der Canada Act"
       },
       "text": {
        "sv": "De sista rättsliga banden till Storbritanniens parlament klipps.",
-       "en": "The last legal ties to the British Parliament are cut."
+       "en": "The last legal ties to the British Parliament are cut.",
+       "de": "Die letzten rechtlichen Bindungen an das britische Parlament werden durchtrennt."
       },
       "sources": [
        "wp-canada"
@@ -38376,7 +38400,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger 1867 för dominion Kanada. Kartan visar landet från 1932, efter Westminsterstadgan; före det räknas det till Brittiska imperiet.",
-     "en": "The source gives 1867 for the Dominion of Canada. The map shows the country from 1932, after the Statute of Westminster; before that it is counted as part of the British Empire."
+     "en": "The source gives 1867 for the Dominion of Canada. The map shows the country from 1932, after the Statute of Westminster; before that it is counted as part of the British Empire.",
+     "de": "Die Quelle nennt 1867 für das Dominion Kanada. Die Karte zeigt das Land ab 1932, nach dem Statut von Westminster; davor wird es zum Britischen Weltreich gezählt."
     },
     "sources": [
      "wp-canada"
@@ -38387,7 +38412,8 @@
     {
      "name": {
       "sv": "Ottawa",
-      "en": "Ottawa"
+      "en": "Ottawa",
+      "de": "Ottawa"
      },
      "wikidata": "Q1930",
      "at": [
@@ -38406,7 +38432,8 @@
    "modernState": true,
    "name": {
     "sv": "Chile",
-    "en": "Chile"
+    "en": "Chile",
+    "de": "Chile"
    },
    "color": "#4a6ab0",
    "from": 1812,
@@ -38417,7 +38444,8 @@
      "id": "chile",
      "name": {
       "sv": "Chile",
-      "en": "Chile"
+      "en": "Chile",
+      "de": "Chile"
      },
      "sources": [
       "cliopatria"
@@ -38446,47 +38474,56 @@
    "facts": {
     "summary": {
      "sv": "Chile är en republik längs Sydamerikas västkust, mellan Anderna och Stilla havet, med huvudstaden Santiago. Landet förklarade sig självständigt från Spanien 1818.",
-     "en": "Chile is a republic along South America’s west coast, between the Andes and the Pacific, with Santiago as its capital. The country declared independence from Spain in 1818."
+     "en": "Chile is a republic along South America’s west coast, between the Andes and the Pacific, with Santiago as its capital. The country declared independence from Spain in 1818.",
+     "de": "Chile ist eine Republik an der Westküste Südamerikas, zwischen den Anden und dem Pazifik, mit der Hauptstadt Santiago. Das Land erklärte sich 1818 von Spanien unabhängig."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Spanien erövrade området i mitten av 1500-talet men besegrade aldrig mapuchefolket i söder. Chile förklarade sig självständigt 1818 och blev en relativt stabil auktoritär republik på 1830-talet.",
-       "en": "Spain conquered the area in the middle of the 16th century but never defeated the Mapuche people in the south. Chile declared independence in 1818 and became a relatively stable authoritarian republic in the 1830s."
+       "en": "Spain conquered the area in the middle of the 16th century but never defeated the Mapuche people in the south. Chile declared independence in 1818 and became a relatively stable authoritarian republic in the 1830s.",
+       "de": "Spanien eroberte das Gebiet Mitte des 16. Jahrhunderts, besiegte aber nie das Volk der Mapuche im Süden. Chile erklärte sich 1818 unabhängig und wurde in den 1830er Jahren eine relativ stabile autoritäre Republik."
       }
      },
      {
       "label": {
        "sv": "Utvidgningen",
-       "en": "The expansion"
+       "en": "The expansion",
+       "de": "Die Ausdehnung"
       },
       "text": {
        "sv": "Under 1800-talet växte landet. Mapuchefolkets motstånd bröts på 1880-talet, och i Stillahavskriget mot Peru och Bolivia fick Chile sitt nuvarande norra område.",
-       "en": "During the 19th century the country grew. The Mapuche resistance was broken in the 1880s, and in the War of the Pacific against Peru and Bolivia Chile gained its present northern area."
+       "en": "During the 19th century the country grew. The Mapuche resistance was broken in the 1880s, and in the War of the Pacific against Peru and Bolivia Chile gained its present northern area.",
+       "de": "Im 19. Jahrhundert wuchs das Land. Der Widerstand der Mapuche wurde in den 1880er Jahren gebrochen, und im Salpeterkrieg gegen Peru und Bolivien erhielt Chile sein heutiges Nordgebiet."
       }
      },
      {
       "label": {
        "sv": "Kuppen och diktaturen",
-       "en": "The coup and the dictatorship"
+       "en": "The coup and the dictatorship",
+       "de": "Der Putsch und die Diktatur"
       },
       "text": {
        "sv": "Kuppen 11 september 1973, med stöd från USA, störtade Salvador Allendes valda vänsterregering. Augusto Pinochets militärdiktatur varade i sexton och ett halvt år, med över 3 000 döda och försvunna, och slutade 1990 efter en folkomröstning 1988.",
-       "en": "The coup on 11 September 1973, with support from the United States, overthrew Salvador Allende’s elected left-wing government. Augusto Pinochet’s military dictatorship lasted sixteen and a half years, with over 3,000 dead and disappeared, and ended in 1990 after a referendum in 1988."
+       "en": "The coup on 11 September 1973, with support from the United States, overthrew Salvador Allende’s elected left-wing government. Augusto Pinochet’s military dictatorship lasted sixteen and a half years, with over 3,000 dead and disappeared, and ended in 1990 after a referendum in 1988.",
+       "de": "Der Putsch vom 11. September 1973 stürzte mit Unterstützung der USA die gewählte Linksregierung Salvador Allendes. Augusto Pinochets Militärdiktatur dauerte sechzehneinhalb Jahre, mit über 3.000 Toten und Verschwundenen, und endete 1990 nach einer Volksabstimmung 1988."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Santiago. Ytan är 756 102 km².",
-       "en": "Santiago. The area is 756,102 km²."
+       "en": "Santiago. The area is 756,102 km².",
+       "de": "Santiago. Die Fläche beträgt 756.102 km²."
       }
      }
     ],
@@ -38495,15 +38532,18 @@
       "year": 1818,
       "label": {
        "sv": "1818",
-       "en": "1818"
+       "en": "1818",
+       "de": "1818"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Chile förklarar sig självständigt från Spanien.",
-       "en": "Chile declares independence from Spain."
+       "en": "Chile declares independence from Spain.",
+       "de": "Chile erklärt sich von Spanien unabhängig."
       },
       "sources": [
        "wp-chile"
@@ -38513,15 +38553,18 @@
       "year": 1879,
       "label": {
        "sv": "1879",
-       "en": "1879"
+       "en": "1879",
+       "de": "1879"
       },
       "title": {
        "sv": "Stillahavskriget",
-       "en": "The War of the Pacific"
+       "en": "The War of the Pacific",
+       "de": "Der Salpeterkrieg"
       },
       "text": {
        "sv": "Chile besegrar Peru och Bolivia och får sitt nuvarande norra område. Källorna skiljer sig om slutåret: Wikipedias artikel om Chile anger 1879–1883, artikeln om Peru 1879–1884.",
-       "en": "Chile defeats Peru and Bolivia and gains its present northern area. The sources differ about the end year: Wikipedia’s article on Chile gives 1879–1883, the article on Peru 1879–1884."
+       "en": "Chile defeats Peru and Bolivia and gains its present northern area. The sources differ about the end year: Wikipedia’s article on Chile gives 1879–1883, the article on Peru 1879–1884.",
+       "de": "Chile besiegt Peru und Bolivien und erhält sein heutiges Nordgebiet. Die Quellen unterscheiden sich beim Endjahr: Der Wikipedia-Artikel über Chile nennt 1879–1883, der Artikel über Peru 1879–1884."
       },
       "sources": [
        "wp-chile",
@@ -38529,22 +38572,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar ytan öka från cirka 315 000 till 429 000 km² 1880 och 732 000 km² 1885.",
-       "en": "The map shows the area increasing from about 315,000 to 429,000 km² in 1880 and 732,000 km² in 1885."
+       "en": "The map shows the area increasing from about 315,000 to 429,000 km² in 1880 and 732,000 km² in 1885.",
+       "de": "Die Karte zeigt die Fläche von etwa 315.000 auf 429.000 km² im Jahr 1880 und auf 732.000 km² im Jahr 1885 wachsen."
       }
      },
      {
       "year": 1973,
       "label": {
        "sv": "1973",
-       "en": "1973"
+       "en": "1973",
+       "de": "1973"
       },
       "title": {
        "sv": "Kuppen",
-       "en": "The coup"
+       "en": "The coup",
+       "de": "Der Staatsstreich"
       },
       "text": {
        "sv": "Militären störtar Salvador Allendes regering 11 september 1973.",
-       "en": "The military overthrows Salvador Allende’s government on 11 September 1973."
+       "en": "The military overthrows Salvador Allende’s government on 11 September 1973.",
+       "de": "Das Militär stürzt am 11. September 1973 die Regierung Salvador Allendes."
       },
       "sources": [
        "wp-chile"
@@ -38554,15 +38601,18 @@
       "year": 1990,
       "label": {
        "sv": "1990",
-       "en": "1990"
+       "en": "1990",
+       "de": "1990"
       },
       "title": {
        "sv": "Demokratin",
-       "en": "Democracy"
+       "en": "Democracy",
+       "de": "Die Demokratie"
       },
       "text": {
        "sv": "Pinochets diktatur slutar efter folkomröstningen 1988.",
-       "en": "Pinochet’s dictatorship ends after the referendum of 1988."
+       "en": "Pinochet’s dictatorship ends after the referendum of 1988.",
+       "de": "Pinochets Diktatur endet nach der Volksabstimmung 1988."
       },
       "sources": [
        "wp-chile"
@@ -38571,7 +38621,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger självständighetsförklaringen 1818. Kartan visar landet från 1812, med ett uppehåll 1815–1819.",
-     "en": "The source gives the declaration of independence in 1818. The map shows the country from 1812, with a gap in 1815–1819."
+     "en": "The source gives the declaration of independence in 1818. The map shows the country from 1812, with a gap in 1815–1819.",
+     "de": "Die Quelle nennt die Unabhängigkeitserklärung 1818. Die Karte zeigt das Land ab 1812, mit einer Lücke 1815–1819."
     },
     "sources": [
      "wp-chile"
@@ -38582,7 +38633,8 @@
     {
      "name": {
       "sv": "Santiago de Chile",
-      "en": "Santiago"
+      "en": "Santiago",
+      "de": "Santiago de Chile"
      },
      "wikidata": "Q2887",
      "at": [
@@ -38601,7 +38653,8 @@
    "modernState": true,
    "name": {
     "sv": "Peru",
-    "en": "Peru"
+    "en": "Peru",
+    "de": "Peru"
    },
    "color": "#b04a5a",
    "from": 1822,
@@ -38612,7 +38665,8 @@
      "id": "peru",
      "name": {
       "sv": "Peru",
-      "en": "Peru"
+      "en": "Peru",
+      "de": "Peru"
      },
      "sources": [
       "cliopatria"
@@ -38641,47 +38695,56 @@
    "facts": {
     "summary": {
      "sv": "Peru är en republik i västra Sydamerika med huvudstaden Lima. Här låg Caral–Supe, Amerikas tidigaste civilisation, och Inkariket. Landet utropade sin självständighet från Spanien 1821 och fullbordade den 1824.",
-     "en": "Peru is a republic in western South America with Lima as its capital. Here lay Caral–Supe, the Americas’ earliest civilisation, and the Inca Empire. The country proclaimed its independence from Spain in 1821 and completed it in 1824."
+     "en": "Peru is a republic in western South America with Lima as its capital. Here lay Caral–Supe, the Americas’ earliest civilisation, and the Inca Empire. The country proclaimed its independence from Spain in 1821 and completed it in 1824.",
+     "de": "Peru ist eine Republik im Westen Südamerikas mit der Hauptstadt Lima. Hier lagen Caral–Supe, die früheste Zivilisation Amerikas, und das Inkareich. Das Land proklamierte 1821 seine Unabhängigkeit von Spanien und vollendete sie 1824."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Spanien erövrade området på 1500-talet, och vicekungadömet Peru styrdes från Lima. Peru utropade sin självständighet 1821, och efter fälttågen under O'Higgins, San Martín och Bolívar och det avgörande slaget vid Ayacucho var den fullbordad 1824.",
-       "en": "Spain conquered the area in the 16th century, and the Viceroyalty of Peru was governed from Lima. Peru proclaimed its independence in 1821, and after the campaigns under O'Higgins, San Martín and Bolívar and the decisive Battle of Ayacucho it was completed in 1824."
+       "en": "Spain conquered the area in the 16th century, and the Viceroyalty of Peru was governed from Lima. Peru proclaimed its independence in 1821, and after the campaigns under O'Higgins, San Martín and Bolívar and the decisive Battle of Ayacucho it was completed in 1824.",
+       "de": "Spanien eroberte das Gebiet im 16. Jahrhundert, und das Vizekönigreich Peru wurde von Lima aus regiert. Peru proklamierte 1821 seine Unabhängigkeit, und nach den Feldzügen unter O'Higgins, San Martín und Bolívar und der entscheidenden Schlacht von Ayacucho war sie 1824 vollendet."
       }
      },
      {
       "label": {
        "sv": "Stillahavskriget",
-       "en": "The War of the Pacific"
+       "en": "The War of the Pacific",
+       "de": "Der Salpeterkrieg"
       },
       "text": {
        "sv": "En period av relativ stabilitet tack vare guanoexporten slutade med Stillahavskriget 1879–1884. Källorna skiljer sig om slutåret: Wikipedias artikel om Chile anger 1879–1883, artikeln om Peru 1879–1884.",
-       "en": "A period of relative stability thanks to guano exports ended with the War of the Pacific in 1879–1884. The sources differ about the end year: Wikipedia’s article on Chile gives 1879–1883, the article on Peru 1879–1884."
+       "en": "A period of relative stability thanks to guano exports ended with the War of the Pacific in 1879–1884. The sources differ about the end year: Wikipedia’s article on Chile gives 1879–1883, the article on Peru 1879–1884.",
+       "de": "Eine Zeit relativer Stabilität dank der Guanoexporte endete mit dem Salpeterkrieg 1879–1884. Die Quellen unterscheiden sich beim Endjahr: Der Wikipedia-Artikel über Chile nennt 1879–1883, der Artikel über Peru 1879–1884."
       }
      },
      {
       "label": {
        "sv": "1900-talet",
-       "en": "The 20th century"
+       "en": "The 20th century",
+       "de": "Das 20. Jahrhundert"
       },
       "text": {
        "sv": "Landet präglades av politisk och social oro, bland annat konflikten mellan staten och gerillagrupper som Lysande stigen. Alberto Fujimori styrde auktoritärt på 1990-talet.",
-       "en": "The country was marked by political and social unrest, among other things the conflict between the state and guerrilla groups such as the Shining Path. Alberto Fujimori ruled authoritarianly in the 1990s."
+       "en": "The country was marked by political and social unrest, among other things the conflict between the state and guerrilla groups such as the Shining Path. Alberto Fujimori ruled authoritarianly in the 1990s.",
+       "de": "Das Land war von politischer und sozialer Unruhe geprägt, unter anderem vom Konflikt zwischen dem Staat und Guerillagruppen wie dem Leuchtenden Pfad. Alberto Fujimori regierte in den 1990er Jahren autoritär."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Lima. Ytan är 1 285 216 km².",
-       "en": "Lima. The area is 1,285,216 km²."
+       "en": "Lima. The area is 1,285,216 km².",
+       "de": "Lima. Die Fläche beträgt 1.285.216 km²."
       }
      }
     ],
@@ -38690,37 +38753,44 @@
       "year": 1821,
       "label": {
        "sv": "1821",
-       "en": "1821"
+       "en": "1821",
+       "de": "1821"
       },
       "title": {
        "sv": "Självständigheten utropas",
-       "en": "Independence is proclaimed"
+       "en": "Independence is proclaimed",
+       "de": "Die Unabhängigkeit wird proklamiert"
       },
       "text": {
        "sv": "Peru utropar sin självständighet från Spanien.",
-       "en": "Peru proclaims its independence from Spain."
+       "en": "Peru proclaims its independence from Spain.",
+       "de": "Peru proklamiert seine Unabhängigkeit von Spanien."
       },
       "sources": [
        "wp-peru"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1822.",
-       "en": "The map begins in 1822."
+       "en": "The map begins in 1822.",
+       "de": "Die Karte beginnt 1822."
       }
      },
      {
       "year": 1824,
       "label": {
        "sv": "1824",
-       "en": "1824"
+       "en": "1824",
+       "de": "1824"
       },
       "title": {
        "sv": "Ayacucho",
-       "en": "Ayacucho"
+       "en": "Ayacucho",
+       "de": "Ayacucho"
       },
       "text": {
        "sv": "Segern vid Ayacucho fullbordar självständigheten.",
-       "en": "The victory at Ayacucho completes independence."
+       "en": "The victory at Ayacucho completes independence.",
+       "de": "Der Sieg bei Ayacucho vollendet die Unabhängigkeit."
       },
       "sources": [
        "wp-peru"
@@ -38733,15 +38803,18 @@
       "year": 1879,
       "label": {
        "sv": "1879",
-       "en": "1879"
+       "en": "1879",
+       "de": "1879"
       },
       "title": {
        "sv": "Stillahavskriget",
-       "en": "The War of the Pacific"
+       "en": "The War of the Pacific",
+       "de": "Der Salpeterkrieg"
       },
       "text": {
        "sv": "Peru och Bolivia förlorar kriget mot Chile. Källorna skiljer sig om slutåret: Wikipedias artikel om Chile anger 1879–1883, artikeln om Peru 1879–1884.",
-       "en": "Peru and Bolivia lose the war against Chile. The sources differ about the end year: Wikipedia’s article on Chile gives 1879–1883, the article on Peru 1879–1884."
+       "en": "Peru and Bolivia lose the war against Chile. The sources differ about the end year: Wikipedia’s article on Chile gives 1879–1883, the article on Peru 1879–1884.",
+       "de": "Peru und Bolivien verlieren den Krieg gegen Chile. Die Quellen unterscheiden sich beim Endjahr: Der Wikipedia-Artikel über Chile nennt 1879–1883, der Artikel über Peru 1879–1884."
       },
       "sources": [
        "wp-peru",
@@ -38749,22 +38822,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar ytan minska från cirka 1,37 till 1,25 miljoner km² 1880.",
-       "en": "The map shows the area decreasing from about 1.37 to 1.25 million km² in 1880."
+       "en": "The map shows the area decreasing from about 1.37 to 1.25 million km² in 1880.",
+       "de": "Die Karte zeigt die Fläche von etwa 1,37 auf 1,25 Millionen km² im Jahr 1880 schrumpfen."
       }
      },
      {
       "year": 1990,
       "label": {
        "sv": "1990",
-       "en": "1990"
+       "en": "1990",
+       "de": "1990"
       },
       "title": {
        "sv": "Fujimori",
-       "en": "Fujimori"
+       "en": "Fujimori",
+       "de": "Fujimori"
       },
       "text": {
        "sv": "Alberto Fujimori blir president och styr auktoritärt under 1990-talet.",
-       "en": "Alberto Fujimori becomes president and rules authoritarianly during the 1990s."
+       "en": "Alberto Fujimori becomes president and rules authoritarianly during the 1990s.",
+       "de": "Alberto Fujimori wird Präsident und regiert in den 1990er Jahren autoritär."
       },
       "sources": [
        "wp-peru"
@@ -38773,7 +38850,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger 1821 och 1824. Kartan visar landet från 1822 och saknar det 1836–1839.",
-     "en": "The source gives 1821 and 1824. The map shows the country from 1822 and lacks it in 1836–1839."
+     "en": "The source gives 1821 and 1824. The map shows the country from 1822 and lacks it in 1836–1839.",
+     "de": "Die Quelle nennt 1821 und 1824. Die Karte zeigt das Land ab 1822 und zeigt es 1836–1839 nicht."
     },
     "sources": [
      "wp-peru"
@@ -38784,7 +38862,8 @@
     {
      "name": {
       "sv": "Lima",
-      "en": "Lima"
+      "en": "Lima",
+      "de": "Lima"
      },
      "wikidata": "Q2868",
      "at": [
@@ -38803,7 +38882,8 @@
    "modernState": true,
    "name": {
     "sv": "Bolivia",
-    "en": "Bolivia"
+    "en": "Bolivia",
+    "de": "Bolivien"
    },
    "color": "#5a9a4a",
    "from": 1825,
@@ -38814,7 +38894,8 @@
      "id": "bolivia",
      "name": {
       "sv": "Bolivia",
-      "en": "Bolivia"
+      "en": "Bolivia",
+      "de": "Bolivien"
      },
      "sources": [
       "cliopatria"
@@ -38843,47 +38924,56 @@
    "facts": {
     "summary": {
      "sv": "Bolivia är ett land utan kust i centrala Sydamerika. Regeringen sitter i La Paz, medan Sucre är huvudstad enligt grundlagen. Republiken, uppkallad efter Simón Bolívar, utropades 6 augusti 1825.",
-     "en": "Bolivia is a landlocked country in central South America. The government sits in La Paz, while Sucre is the capital according to the constitution. The republic, named after Simón Bolívar, was proclaimed on 6 August 1825."
+     "en": "Bolivia is a landlocked country in central South America. The government sits in La Paz, while Sucre is the capital according to the constitution. The republic, named after Simón Bolívar, was proclaimed on 6 August 1825.",
+     "de": "Bolivien ist ein Binnenland im Zentrum Südamerikas. Die Regierung sitzt in La Paz, während Sucre laut Verfassung die Hauptstadt ist. Die nach Simón Bolívar benannte Republik wurde am 6. August 1825 ausgerufen."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Området hörde till Tiwanaku, som föll omkring år 1000, och dess västra del kom under Inkariket på 1440-talet. Under Spanien styrdes det av audiencian i Charcas, och silvret i Potosí bar stora delar av det spanska väldet. Efter ett misslyckat uppror i Sucre 1809 följde sexton års krig, tills republiken utropades 6 augusti 1825.",
-       "en": "The area belonged to Tiwanaku, which fell around the year 1000, and its western part came under the Inca Empire in the 1440s. Under Spain it was governed by the Audiencia of Charcas, and the silver of Potosí carried large parts of the Spanish Empire. After a failed uprising in Sucre in 1809 sixteen years of war followed, until the republic was proclaimed on 6 August 1825."
+       "en": "The area belonged to Tiwanaku, which fell around the year 1000, and its western part came under the Inca Empire in the 1440s. Under Spain it was governed by the Audiencia of Charcas, and the silver of Potosí carried large parts of the Spanish Empire. After a failed uprising in Sucre in 1809 sixteen years of war followed, until the republic was proclaimed on 6 August 1825.",
+       "de": "Das Gebiet gehörte zu Tiwanaku, das um das Jahr 1000 unterging, und sein westlicher Teil kam in den 1440er Jahren unter das Inkareich. Unter Spanien wurde es von der Audiencia von Charcas regiert, und das Silber von Potosí trug große Teile des spanischen Reiches. Nach einem gescheiterten Aufstand in Sucre 1809 folgten sechzehn Jahre Krieg, bis die Republik am 6. August 1825 ausgerufen wurde."
       }
      },
      {
       "label": {
        "sv": "Förlorade områden",
-       "en": "Lost territories"
+       "en": "Lost territories",
+       "de": "Verlorene Gebiete"
       },
       "text": {
        "sv": "Bolivia förlorade kusten till Chile från 1879, Acre till Brasilien 1899–1903 och större delen av Gran Chaco till Paraguay i Chacokriget 1932–1935.",
-       "en": "Bolivia lost its coast to Chile from 1879, Acre to Brazil in 1899–1903 and most of the Gran Chaco to Paraguay in the Chaco War of 1932–1935."
+       "en": "Bolivia lost its coast to Chile from 1879, Acre to Brazil in 1899–1903 and most of the Gran Chaco to Paraguay in the Chaco War of 1932–1935.",
+       "de": "Bolivien verlor ab 1879 die Küste an Chile, 1899–1903 Acre an Brasilien und im Chacokrieg 1932–1935 den größten Teil des Gran Chaco an Paraguay."
       }
      },
      {
       "label": {
        "sv": "Revolutionen 1952",
-       "en": "The 1952 revolution"
+       "en": "The 1952 revolution",
+       "de": "Die Revolution von 1952"
       },
       "text": {
        "sv": "Den nationella revolutionen 1952 gav allmän rösträtt, förstatligade tenngruvorna och genomförde en begränsad jordreform. Den siste icke valde militären lämnade makten 1982.",
-       "en": "The national revolution of 1952 gave universal suffrage, nationalised the tin mines and carried out a limited land reform. The last non-elected military ruler left power in 1982."
+       "en": "The national revolution of 1952 gave universal suffrage, nationalised the tin mines and carried out a limited land reform. The last non-elected military ruler left power in 1982.",
+       "de": "Die Nationale Revolution von 1952 brachte das allgemeine Wahlrecht, verstaatlichte die Zinnminen und führte eine begrenzte Landreform durch. Der letzte nicht gewählte Militärherrscher verließ 1982 die Macht."
       }
      },
      {
       "label": {
        "sv": "Språk",
-       "en": "Languages"
+       "en": "Languages",
+       "de": "Sprachen"
       },
       "text": {
        "sv": "Spanska, och 36 inhemska språk med officiell ställning, främst guaraní, aymara och quechua.",
-       "en": "Spanish, and 36 indigenous languages with official status, mainly Guaraní, Aymara and Quechua."
+       "en": "Spanish, and 36 indigenous languages with official status, mainly Guaraní, Aymara and Quechua.",
+       "de": "Spanisch und 36 indigene Sprachen mit offiziellem Status, vor allem Guaraní, Aymara und Quechua."
       }
      }
     ],
@@ -38892,15 +38982,18 @@
       "year": 1825,
       "label": {
        "sv": "1825",
-       "en": "1825"
+       "en": "1825",
+       "de": "1825"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Republiken utropas 6 augusti 1825 och uppkallas efter Bolívar.",
-       "en": "The republic is proclaimed on 6 August 1825 and named after Bolívar."
+       "en": "The republic is proclaimed on 6 August 1825 and named after Bolívar.",
+       "de": "Die Republik wird am 6. August 1825 ausgerufen und nach Bolívar benannt."
       },
       "sources": [
        "wp-bolivia"
@@ -38910,59 +39003,70 @@
       "year": 1879,
       "label": {
        "sv": "1879",
-       "en": "1879"
+       "en": "1879",
+       "de": "1879"
       },
       "title": {
        "sv": "Kusten går förlorad",
-       "en": "The coast is lost"
+       "en": "The coast is lost",
+       "de": "Die Küste geht verloren"
       },
       "text": {
        "sv": "Chile tar Bolivias kustområde.",
-       "en": "Chile takes Bolivia’s coastal area."
+       "en": "Chile takes Bolivia’s coastal area.",
+       "de": "Chile nimmt Boliviens Küstengebiet."
       },
       "sources": [
        "wp-bolivia"
       ],
       "mapNote": {
        "sv": "Kartan visar ytan minska först 1868 och 1905.",
-       "en": "The map first shows a decrease in 1868 and another in 1905."
+       "en": "The map first shows a decrease in 1868 and another in 1905.",
+       "de": "Die Karte zeigt zuerst 1868 und dann 1905 eine Verkleinerung der Fläche."
       }
      },
      {
       "year": 1932,
       "label": {
        "sv": "1932",
-       "en": "1932"
+       "en": "1932",
+       "de": "1932"
       },
       "title": {
        "sv": "Chacokriget",
-       "en": "The Chaco War"
+       "en": "The Chaco War",
+       "de": "Der Chacokrieg"
       },
       "text": {
        "sv": "Kriget mot Paraguay 1932–1935; Bolivia förlorar större delen av Gran Chaco.",
-       "en": "The war against Paraguay in 1932–1935; Bolivia loses most of the Gran Chaco."
+       "en": "The war against Paraguay in 1932–1935; Bolivia loses most of the Gran Chaco.",
+       "de": "Der Krieg gegen Paraguay 1932–1935; Bolivien verliert den größten Teil des Gran Chaco."
       },
       "sources": [
        "wp-bolivia"
       ],
       "mapNote": {
        "sv": "Kartan visar ytan minska från cirka 1,33 till 1,09 miljoner km² 1936.",
-       "en": "The map shows the area decreasing from about 1.33 to 1.09 million km² in 1936."
+       "en": "The map shows the area decreasing from about 1.33 to 1.09 million km² in 1936.",
+       "de": "Die Karte zeigt die Fläche von etwa 1,33 auf 1,09 Millionen km² im Jahr 1936 schrumpfen."
       }
      },
      {
       "year": 1952,
       "label": {
        "sv": "1952",
-       "en": "1952"
+       "en": "1952",
+       "de": "1952"
       },
       "title": {
        "sv": "Revolutionen",
-       "en": "The Revolution"
+       "en": "The Revolution",
+       "de": "Die Revolution"
       },
       "text": {
        "sv": "Allmän rösträtt, förstatligade tenngruvor och en begränsad jordreform.",
-       "en": "Universal suffrage, nationalised tin mines and a limited land reform."
+       "en": "Universal suffrage, nationalised tin mines and a limited land reform.",
+       "de": "Allgemeines Wahlrecht, verstaatlichte Zinnminen und eine begrenzte Landreform."
       },
       "sources": [
        "wp-bolivia"
@@ -38971,7 +39075,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger 6 augusti 1825, som kartan. Kartan saknar landet 1836–1839.",
-     "en": "The source gives 6 August 1825, like the map. The map lacks the country in 1836–1839."
+     "en": "The source gives 6 August 1825, like the map. The map lacks the country in 1836–1839.",
+     "de": "Die Quelle nennt den 6. August 1825, wie die Karte. Die Karte zeigt das Land 1836–1839 nicht."
     },
     "sources": [
      "wp-bolivia"
@@ -38982,7 +39087,8 @@
     {
      "name": {
       "sv": "Sucre",
-      "en": "Sucre"
+      "en": "Sucre",
+      "de": "Sucre"
      },
      "wikidata": "Q2907",
      "at": [
@@ -38997,7 +39103,8 @@
      "review": "source-checked",
      "note": {
       "sv": "Staden hette La Plata när den blev provisorisk huvudstad 1826 och fick namnet Sucre 1839. Sucre är huvudstad enligt grundlagen, men regeringen och parlamentet sitter sedan början av 1900-talet i La Paz.",
-      "en": "The city was called La Plata when it became the provisional capital in 1826 and was named Sucre in 1839. Sucre is the capital according to the constitution, but the government and parliament have sat in La Paz since the early 20th century."
+      "en": "The city was called La Plata when it became the provisional capital in 1826 and was named Sucre in 1839. Sucre is the capital according to the constitution, but the government and parliament have sat in La Paz since the early 20th century.",
+      "de": "Die Stadt hieß La Plata, als sie 1826 provisorische Hauptstadt wurde, und erhielt 1839 den Namen Sucre. Sucre ist laut Verfassung die Hauptstadt, aber Regierung und Parlament sitzen seit dem Anfang des 20. Jahrhunderts in La Paz."
      }
     }
    ]
@@ -39007,7 +39114,8 @@
    "modernState": true,
    "name": {
     "sv": "Colombia: Nya Granada och republiken",
-    "en": "Colombia: New Granada and the Republic"
+    "en": "Colombia: New Granada and the Republic",
+    "de": "Kolumbien: Neugranada und die Republik"
    },
    "color": "#d0a03a",
    "from": 1811,
@@ -39018,7 +39126,8 @@
      "id": "forenade-provinserna-nya-granada",
      "name": {
       "sv": "Förenade provinserna Nya Granada",
-      "en": "United Provinces of New Granada"
+      "en": "United Provinces of New Granada",
+      "de": "Vereinigte Provinzen von Neugranada"
      },
      "sources": [
       "cliopatria"
@@ -39029,7 +39138,8 @@
      "id": "republiken-nya-granada",
      "name": {
       "sv": "Republiken Nya Granada",
-      "en": "Republic of New Granada"
+      "en": "Republic of New Granada",
+      "de": "Republik Neugranada"
      },
      "sources": [
       "cliopatria"
@@ -39040,7 +39150,8 @@
      "id": "colombias-forenta-stater",
      "name": {
       "sv": "Colombias förenta stater",
-      "en": "United States of Colombia"
+      "en": "United States of Colombia",
+      "de": "Vereinigte Staaten von Kolumbien"
      },
      "sources": [
       "cliopatria"
@@ -39051,7 +39162,8 @@
      "id": "colombia",
      "name": {
       "sv": "Colombia",
-      "en": "Colombia"
+      "en": "Colombia",
+      "de": "Kolumbien"
      },
      "sources": [
       "cliopatria"
@@ -39080,47 +39192,56 @@
    "facts": {
     "summary": {
      "sv": "Colombia är en republik i nordvästra Sydamerika med huvudstaden Bogotá. Landet förklarade sig självständigt 1810 och har bytt namn och styrelseskick flera gånger; dagens namn och centralstyrda republik är från 1886.",
-     "en": "Colombia is a republic in north-western South America with Bogotá as its capital. The country declared independence in 1810 and has changed its name and form of government several times; the present name and centralised republic date from 1886."
+     "en": "Colombia is a republic in north-western South America with Bogotá as its capital. The country declared independence in 1810 and has changed its name and form of government several times; the present name and centralised republic date from 1886.",
+     "de": "Kolumbien ist eine Republik im Nordwesten Südamerikas mit der Hauptstadt Bogotá. Das Land erklärte 1810 seine Unabhängigkeit und hat mehrmals Namen und Regierungsform gewechselt; der heutige Name und die zentralistische Republik stammen von 1886."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Spanjorerna landsteg i La Guajira 1499 och hade i mitten av 1500-talet koloniserat större delen av området som Nya Granada. Självständigheten förklarades 1810, och området blev Förenade provinserna i Nya Granada. Efter en spansk återerövring säkrades självständigheten, och Storcolombia bildades 1819.",
-       "en": "The Spaniards landed in La Guajira in 1499 and by the middle of the 16th century had colonised most of the area as New Granada. Independence was declared in 1810, and the area became the United Provinces of New Granada. After a Spanish reconquest independence was secured, and Gran Colombia was formed in 1819."
+       "en": "The Spaniards landed in La Guajira in 1499 and by the middle of the 16th century had colonised most of the area as New Granada. Independence was declared in 1810, and the area became the United Provinces of New Granada. After a Spanish reconquest independence was secured, and Gran Colombia was formed in 1819.",
+       "de": "Die Spanier landeten 1499 in La Guajira und hatten Mitte des 16. Jahrhunderts den größten Teil des Gebiets als Neugranada kolonisiert. 1810 wurde die Unabhängigkeit erklärt, und das Gebiet wurde zu den Vereinigten Provinzen von Neugranada. Nach einer spanischen Rückeroberung wurde die Unabhängigkeit gesichert, und 1819 wurde Großkolumbien gebildet."
       }
      },
      {
       "label": {
        "sv": "Namnen",
-       "en": "The names"
+       "en": "The names",
+       "de": "Die Namen"
       },
       "text": {
        "sv": "Efter Storcolombia följde Granadinska konfederationen (1858), Colombias förenta stater (1863) och från 1886 Republiken Colombia, en centralstyrd republik.",
-       "en": "After Gran Colombia came the Granadine Confederation (1858), the United States of Colombia (1863) and from 1886 the Republic of Colombia, a centralised republic."
+       "en": "After Gran Colombia came the Granadine Confederation (1858), the United States of Colombia (1863) and from 1886 the Republic of Colombia, a centralised republic.",
+       "de": "Auf Großkolumbien folgten die Granadinische Konföderation (1858), die Vereinigten Staaten von Kolumbien (1863) und ab 1886 die Republik Kolumbien, eine zentralistische Republik."
       }
      },
      {
       "label": {
        "sv": "Panama",
-       "en": "Panama"
+       "en": "Panama",
+       "de": "Panama"
       },
       "text": {
        "sv": "Med stöd från USA och Frankrike bröt sig Panama loss 1903, och Colombia fick sina nuvarande gränser.",
-       "en": "With support from the United States and France, Panama broke away in 1903, and Colombia got its present borders."
+       "en": "With support from the United States and France, Panama broke away in 1903, and Colombia got its present borders.",
+       "de": "Mit Unterstützung der USA und Frankreichs spaltete sich Panama 1903 ab, und Kolumbien erhielt seine heutigen Grenzen."
       }
      },
      {
       "label": {
        "sv": "Den väpnade konflikten",
-       "en": "The armed conflict"
+       "en": "The armed conflict",
+       "de": "Der bewaffnete Konflikt"
       },
       "text": {
        "sv": "Sedan 1960-talet har landet drabbats av en väpnad konflikt och politiskt våld, som trappades upp på 1990-talet. Sedan 2000 har säkerheten förbättrats.",
-       "en": "Since the 1960s the country has been affected by an armed conflict and political violence, which escalated in the 1990s. Since 2000 security has improved."
+       "en": "Since the 1960s the country has been affected by an armed conflict and political violence, which escalated in the 1990s. Since 2000 security has improved.",
+       "de": "Seit den 1960er Jahren ist das Land von einem bewaffneten Konflikt und politischer Gewalt betroffen, der sich in den 1990er Jahren verschärfte. Seit 2000 hat sich die Sicherheit verbessert."
       }
      }
     ],
@@ -39129,37 +39250,44 @@
       "year": 1810,
       "label": {
        "sv": "1810",
-       "en": "1810"
+       "en": "1810",
+       "de": "1810"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Självständigheten förklaras, och Förenade provinserna i Nya Granada bildas.",
-       "en": "Independence is declared, and the United Provinces of New Granada are formed."
+       "en": "Independence is declared, and the United Provinces of New Granada are formed.",
+       "de": "Die Unabhängigkeit wird erklärt, und die Vereinigten Provinzen von Neugranada werden gebildet."
       },
       "sources": [
        "wp-colombia"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1811.",
-       "en": "The map begins in 1811."
+       "en": "The map begins in 1811.",
+       "de": "Die Karte beginnt 1811."
       }
      },
      {
       "year": 1819,
       "label": {
        "sv": "1819",
-       "en": "1819"
+       "en": "1819",
+       "de": "1819"
       },
       "title": {
        "sv": "Storcolombia",
-       "en": "Gran Colombia"
+       "en": "Gran Colombia",
+       "de": "Großkolumbien"
       },
       "text": {
        "sv": "Självständigheten säkras, och Storcolombia bildas.",
-       "en": "Independence is secured, and Gran Colombia is formed."
+       "en": "Independence is secured, and Gran Colombia is formed.",
+       "de": "Die Unabhängigkeit wird gesichert, und Großkolumbien wird gebildet."
       },
       "sources": [
        "wp-colombia"
@@ -39172,15 +39300,18 @@
       "year": 1863,
       "label": {
        "sv": "1863",
-       "en": "1863"
+       "en": "1863",
+       "de": "1863"
       },
       "title": {
        "sv": "Colombias förenta stater",
-       "en": "The United States of Colombia"
+       "en": "The United States of Colombia",
+       "de": "Die Vereinigten Staaten von Kolumbien"
       },
       "text": {
        "sv": "Landet blir en federation.",
-       "en": "The country becomes a federation."
+       "en": "The country becomes a federation.",
+       "de": "Das Land wird zur Föderation."
       },
       "sources": [
        "wp-colombia"
@@ -39190,15 +39321,18 @@
       "year": 1886,
       "label": {
        "sv": "1886",
-       "en": "1886"
+       "en": "1886",
+       "de": "1886"
       },
       "title": {
        "sv": "Republiken Colombia",
-       "en": "The Republic of Colombia"
+       "en": "The Republic of Colombia",
+       "de": "Die Republik Kolumbien"
       },
       "text": {
        "sv": "Landet blir en centralstyrd republik med dagens namn.",
-       "en": "The country becomes a centralised republic with its present name."
+       "en": "The country becomes a centralised republic with its present name.",
+       "de": "Das Land wird zu einer zentralistischen Republik mit dem heutigen Namen."
       },
       "sources": [
        "wp-colombia"
@@ -39208,28 +39342,33 @@
       "year": 1903,
       "label": {
        "sv": "1903",
-       "en": "1903"
+       "en": "1903",
+       "de": "1903"
       },
       "title": {
        "sv": "Panama bryter sig loss",
-       "en": "Panama breaks away"
+       "en": "Panama breaks away",
+       "de": "Panama spaltet sich ab"
       },
       "text": {
        "sv": "Panama lämnar Colombia med stöd från USA och Frankrike.",
-       "en": "Panama leaves Colombia with support from the United States and France."
+       "en": "Panama leaves Colombia with support from the United States and France.",
+       "de": "Panama verlässt Kolumbien mit Unterstützung der USA und Frankreichs."
       },
       "sources": [
        "wp-colombia"
       ],
       "mapNote": {
        "sv": "Kartan visar ytan minska från cirka 1,22 till 1,14 miljoner km² 1905.",
-       "en": "The map shows the area decreasing from about 1.22 to 1.14 million km² in 1905."
+       "en": "The map shows the area decreasing from about 1.22 to 1.14 million km² in 1905.",
+       "de": "Die Karte zeigt die Fläche von etwa 1,22 auf 1,14 Millionen km² im Jahr 1905 schrumpfen."
       }
      }
     ],
     "mapNote": {
      "sv": "Kartan visar landet i fyra delar efter namn och styrelseskick, och saknar det 1822–1833 (då det ingick i Storcolombia) och 1859–1862.",
-     "en": "The map shows the country in four parts by name and form of government, and lacks it in 1822–1833 (when it was part of Gran Colombia) and 1859–1862."
+     "en": "The map shows the country in four parts by name and form of government, and lacks it in 1822–1833 (when it was part of Gran Colombia) and 1859–1862.",
+     "de": "Die Karte zeigt das Land in vier Teilen nach Name und Regierungsform und zeigt es 1822–1833 (als es zu Großkolumbien gehörte) und 1859–1862 nicht."
     },
     "sources": [
      "wp-colombia"
@@ -39240,7 +39379,8 @@
     {
      "name": {
       "sv": "Bogotá",
-      "en": "Bogotá"
+      "en": "Bogotá",
+      "de": "Bogotá"
      },
      "wikidata": "Q2841",
      "at": [
