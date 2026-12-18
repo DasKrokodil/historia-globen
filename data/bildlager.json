@@ -4013,6 +4013,19 @@
           "sources": ["gebco-2026"],
           "review": "source-checked",
           "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-indien",
+          "format": "raster",
+          "file": "images/karta/terrang-indien.webp",
+          "width": 1200,
+          "height": 1150,
+          "small": { "file": "images/karta/terrang-indien-small.webp", "width": 800, "height": 767 },
+          "from": -99999,
+          "bounds": [52.749, -7.625, 112.751, 49.875],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
         }
       ]
     },
@@ -6267,6 +6280,18 @@
           "height": 601,
           "from": -99999,
           "bounds": [-91.305, 11.999, -86.525, 15.591],
+          "sources": ["esa-worldcover-2021"],
+          "review": "source-checked",
+          "license": "CC BY 4.0, bearbetad"
+        },
+        {
+          "id": "skog-indien",
+          "format": "raster",
+          "file": "images/karta/skog-indien.webp",
+          "width": 800,
+          "height": 767,
+          "from": -99999,
+          "bounds": [52.749, -7.625, 112.751, 49.875],
           "sources": ["esa-worldcover-2021"],
           "review": "source-checked",
           "license": "CC BY 4.0, bearbetad"
