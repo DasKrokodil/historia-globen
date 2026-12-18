@@ -7653,7 +7653,7 @@ async function run(browser, vp) {
   await check('regionkorten visar lokala pauser i Fokus (#3751)', async () => {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
-      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999]]) {
+      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999], ['vastbengalen', 1700, 1757]]) {
         await tp.goto(`${BASE}?ny=3751-${region}#y=${start}&f=place:${region}`);
         await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
         await tp.locator('#detail [data-close]').click();
@@ -7663,7 +7663,7 @@ async function run(browser, vp) {
         if (year !== first) throw new Error(`${region}: första lokala pausen kom ${year}, väntade ${first}`);
       }
       if (errs.length) throw new Error(errs.join(' | '));
-      return 'Kalifornien och Västra Kapprovinsen stannar vid sina första lokala pauser';
+      return 'Kalifornien, Västra Kapprovinsen och Västbengalen stannar vid sina första lokala pauser';
     } finally { await tctx.close(); }
   });
 
@@ -7674,6 +7674,16 @@ async function run(browser, vp) {
       ['kyoto', 'Prefektur i Japan', 'kyotoprotokollet'],
       ['vastra-kapprovinsen', 'Provins i Sydafrika', 'blombosgrottan'],
       ['cusco', 'Departement i Peru', 'machu-picchu'],
+      // Batch R2 (#3752)
+      ['vastbengalen', 'Delstat i Indien', 'slaget-vid-plassey'],
+      ['rajasthan', 'Delstat i Indien', 'jantar-mantar-jaipur'],
+      ['gujarat', 'Delstat i Indien', 'lothal'],
+      ['maharashtra', 'Delstat i Indien', 'ajantagrottorna-1819'],
+      ['karnataka', 'Delstat i Indien', 'vijayanagarariket-grundas'],
+      ['tamil-nadu', 'Delstat i Indien', 'brihadisvaratemplet'],
+      ['punjab-pakistan', 'Provins i Pakistan', 'lahoreresolutionen-1940'],
+      ['istanbul', 'Provins i Turkiet', 'konstantinopels-fall'],
+      ['bagdad', 'Provins i Irak', 'bagdads-fall-1258'],
     ];
     try {
       for (const [id, label, event] of cards) {
@@ -7683,7 +7693,7 @@ async function run(browser, vp) {
         await page.waitForSelector(`#detail [data-theme-event="${event}"]`, { state: 'attached', timeout: T.step });
         if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id} ger sidscroll`);
       }
-      return 'Fem regionkort med typ, land och en kontrollpunkt vardera';
+      return 'Fjorton regionkort med typ, land och en kontrollpunkt vardera';
     } finally {
       await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
       await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
@@ -25482,7 +25492,7 @@ async function run(browser, vp) {
   // (längden 0–360° Ö i källan är omräknad till kartans −180 till 180, så Viking 1 ligger vänster om mitten och Curiosity höger om den).
   await check('månvyn: Mars landningsplatser (#3739, #1527): Viking 1 och Curiosity har Visa på Mars och markören ligger på posten', async () => {
     const doc = await (await context.request.get(`${BASE}data/rymd.json`)).json();
-    for (const [event, year] of [['viking-1-landar-pa-mars', 1976], ['curiosity-landar-i-galekratern', 2012]]) {
+    for (const [event, year] of [['viking-1-landar-pa-mars', 1976], ['curiosity-landar-i-galekratern', 2012], ['perseverance-landar-i-jezero', 2021], ['insight-landar-pa-elysium-planitia', 2018], ['tianwen-1-landar-i-utopia-planitia', 2021]]) {
       const item = doc.items.find(i => i.eventId === event && i.body === 'mars');
       if (!item) throw new Error(`${event} saknar post i rymd.json`);
       const { mp, mpAw, errs, open } = await moonPage(`mars-${year}`, false, `y=${year}&l=events`);
@@ -25509,7 +25519,7 @@ async function run(browser, vp) {
         await mp.close();
       }
     }
-    return 'Viking 1 och Curiosity: knappen, bandet, platsen i listan och markören stämmer med posten';
+    return 'Viking 1, Curiosity, Perseverance, InSight och Tianwen-1: knappen, bandet, platsen i listan och markören stämmer med posten (#3740 lade till de tre sista)';
   });
 
   // #3722 (del av #1877, beslut 2026-12-15-forstudie-svar-1877 punkt 12): temat Människoarter. Artbrickor med märke (form och bokstav), alfabetiskt,
@@ -25538,6 +25548,17 @@ async function run(browser, vp) {
         text: document.querySelector('#detail [data-species-card]').textContent, hidden: document.querySelector('#detail [data-species-card]').hidden }));
       if (card.hidden || card.pressed !== 1 || !card.text.includes('Neandertalare') || !card.text.includes('Bawa Yawan')) throw new Error(`kortet för Neandertalare: ${JSON.stringify(card)}`);
       if (card.text.includes('börjar före tidslinjens början')) throw new Error('Neandertalare har inget fynd före reglagets början');
+      // Artkortet (#3723): fossilplats, fynd, datering, källor och tolkningen bakom en knapp med etikett, streckad ram och standardtext
+      if (!card.text.includes('Fossilbild saknas än') || !card.text.includes('Fyndet') || !card.text.includes('Datering')) throw new Error(`artkortet saknar fossilplats, fynd eller datering: ${card.text}`);
+      const interp = await page.evaluate(() => { const b = document.querySelector('#detail [data-species-interp]'), box = document.getElementById(b.getAttribute('aria-controls'));
+        return { exp: b.getAttribute('aria-expanded'), hidden: box.hidden, src: document.querySelectorAll('#detail [data-species-card] .src a').length, label: box.querySelector('.species-interp-label')?.textContent,
+          dashed: box.querySelector('.species-interp-frame') && getComputedStyle(box.querySelector('.species-interp-frame')).borderTopStyle, caption: box.querySelector('.species-interp-caption')?.textContent }; });
+      if (interp.exp !== 'false' || !interp.hidden) throw new Error(`tolkningen ska vara dold från början: ${JSON.stringify(interp)}`);
+      if (!interp.src) throw new Error('artkortet saknar källänkar');
+      await page.locator('#detail [data-species-interp]').click();
+      const shown = await page.evaluate(() => { const b = document.querySelector('#detail [data-species-interp]'); const box = document.getElementById(b.getAttribute('aria-controls'));
+        return { exp: b.getAttribute('aria-expanded'), hidden: box.hidden, label: box.querySelector('.species-interp-label').textContent, dashed: getComputedStyle(box.querySelector('.species-interp-frame')).borderTopStyle, caption: box.querySelector('.species-interp-caption').textContent }; });
+      if (shown.exp !== 'true' || shown.hidden || shown.label !== 'TOLKNING' || shown.dashed !== 'dashed' || !shown.caption.startsWith('Illustration, tolkning, inte en historisk bild')) throw new Error(`tolkningen visas fel: ${JSON.stringify(shown)}`);
       await nean.click();
       if (!await page.evaluate(() => document.querySelector('#detail [data-species-card]').hidden)) throw new Error('kortet döljs inte när brickan trycks igen');
       await page.locator('#detail .species-chip', { hasText: 'Homo sapiens' }).click();

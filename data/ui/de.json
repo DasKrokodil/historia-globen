@@ -102,6 +102,10 @@
   "time.groupSep": ".",
   "time.millionYears.one": "{n} Million Jahre",
   "time.millionYears.other": "{n} Millionen Jahre",
+  "time.ma.ago.one": "vor etwa {n} Million Jahren",
+  "time.ma.ago.other": "vor etwa {n} Millionen Jahren",
+  "time.ma.yearsAgo": "vor etwa {n} Jahren",
+  "time.ma.today": "heute",
   "time.ce": "n. Chr.",
   "time.approx": "um ",
   "time.ongoing": "{start}–andauernd",
@@ -1540,5 +1544,13 @@
   "theme.species.note": "Dieses Thema zeigt Arten, keine Ereignisse: Der Globus zeigt hier keine Ereignismarker. Die Karte zeigt die Ausbreitung des Menschen.",
   "theme.species.when": "Fund: {span}",
   "theme.species.goYear": "Jahr des Funds anzeigen ({year})",
-  "theme.species.goStart": "Zum Anfang der Zeitleiste ({year})"
+  "theme.species.goStart": "Zum Anfang der Zeitleiste ({year})",
+  "theme.species.fossilEmpty": "Noch kein Fossilbild",
+  "theme.species.find": "Der Fund",
+  "theme.species.dating": "Datierung",
+  "theme.species.showInterp": "Deutung des Aussehens anzeigen",
+  "theme.species.hideInterp": "Deutung des Aussehens ausblenden",
+  "theme.species.interpLabel": "DEUTUNG",
+  "theme.species.interpEmpty": "Für diese Art gibt es noch keine Deutung des Aussehens. Sobald ein Bild vorliegt, erscheint es hier, als Deutung gekennzeichnet.",
+  "theme.species.interpStandard": "Illustration, Deutung, kein historisches Bild"
 }

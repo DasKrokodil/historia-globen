@@ -102,6 +102,10 @@
   "time.groupSep": "\u00a0",
   "time.millionYears.one": "{n} millón de años",
   "time.millionYears.other": "{n} millones de años",
+  "time.ma.ago.one": "hace aproximadamente {n} millón de años",
+  "time.ma.ago.other": "hace aproximadamente {n} millones de años",
+  "time.ma.yearsAgo": "hace aproximadamente {n} años",
+  "time.ma.today": "hoy",
   "time.ce": "d. C.",
   "time.approx": "hacia ",
   "time.ongoing": "{start}–en curso",
@@ -1540,5 +1544,13 @@
   "theme.species.note": "Este tema muestra especies, no acontecimientos: el globo no muestra marcadores de acontecimientos aquí. El mapa muestra la dispersión humana.",
   "theme.species.when": "Hallazgo: {span}",
   "theme.species.goYear": "Mostrar el año del hallazgo ({year})",
-  "theme.species.goStart": "Ir al inicio de la línea de tiempo ({year})"
+  "theme.species.goStart": "Ir al inicio de la línea de tiempo ({year})",
+  "theme.species.fossilEmpty": "Aún no hay imagen del fósil",
+  "theme.species.find": "El hallazgo",
+  "theme.species.dating": "Datación",
+  "theme.species.showInterp": "Mostrar una interpretación del aspecto",
+  "theme.species.hideInterp": "Ocultar la interpretación del aspecto",
+  "theme.species.interpLabel": "INTERPRETACIÓN",
+  "theme.species.interpEmpty": "Todavía no hay una interpretación del aspecto de esta especie. Cuando se añada una imagen, aparecerá aquí, marcada como interpretación.",
+  "theme.species.interpStandard": "Ilustración, interpretación, no una imagen histórica"
 }

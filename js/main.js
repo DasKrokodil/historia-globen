@@ -64,6 +64,9 @@ import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView
 import { TeacherGuide } from './ui/teacher.js';
 import { createSurfaces } from './surfaces.js';
 import { areaAt } from './area-lookup.js';
+// Jordens skalpost (#3778): rena funktioner som ännu inte används av gränssnittet (jordens läge är avstängt, GEOLOGIC_ENABLED i state.js).
+// Importen gör att filen följer med i dist/ och granskas av valideringen; den ritar och ändrar ingenting.
+import { buildGeologicScale } from './jordens-skala.js'; // eslint-disable-line no-unused-vars
 
 const $ = id => document.getElementById(id);
 
