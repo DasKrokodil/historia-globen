@@ -100,3 +100,7 @@ Massachusetts hade redan händelser i två tidsperioder och får inte fler perio
 ### Omgång 2, Oceanien (Del av #3847)
 
 Adelaide grundas 1836 (South Australia: tidigare bara förhistoria och 1900-tal, nu även 1800-tal). Kandidater som inte byggdes: Windwardöarna (se omgång 1), Australian Capital Territory (Parliament House 1988 och Canberra 1913 ligger i perioder som regionen redan har), Tongatapu (Haʻamonga ʻa Maui 1200-talet ligger i en period som regionen redan har) och Northland (Kerikeri: ingressen anger inget år).
+
+### Omgång 4, Europa (Del av #3845)
+
+Brest (Brestunionen 1595–1596: artikeln om Brest anger att staden var platsen för unionen) och Uppsala län (Silverbibeln kommer till Uppsala på 1660-talet, enligt artikeln om Codex Argenteus; koordinaten är Carolina Rediviva) går från fyra till fem händelser. Kvar bland regionerna med fyra händelser i Europa: Čair (Skopje). Kandidater som inte byggdes: se omgång 2.
