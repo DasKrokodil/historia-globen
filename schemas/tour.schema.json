@@ -11,7 +11,7 @@
     "summary": { "$ref": "#/$defs/text" },
     "war": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "empire": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "group": { "type": "string", "enum": ["kallkritik", "krig", "tid", "fall"] },
+    "group": { "type": "string", "enum": ["kallkritik", "krig", "tid", "fall", "resa"] },
     "review": { "type": "string", "enum": ["draft", "source-checked", "two-sources"] },
     "lesson": { "$ref": "#/$defs/lesson" },
     "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } }
@@ -125,6 +125,46 @@
         "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } }
       }
     },
+    "fullText": {
+      "type": "object",
+      "required": ["sv", "en", "de", "es", "fr"],
+      "properties": {
+        "sv": { "type": "string", "pattern": "\\S" }, "en": { "type": "string", "pattern": "\\S" }, "de": { "type": "string", "pattern": "\\S" },
+        "es": { "type": "string", "pattern": "\\S" }, "fr": { "type": "string", "pattern": "\\S" }
+      },
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "required": ["kind", "prompt"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["goToYear", "openEvent", "answerFromChoices"] },
+        "prompt": { "$ref": "#/$defs/fullText" },
+        "hint": { "$ref": "#/$defs/fullText" },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["id", "text"],
+            "properties": { "id": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "text": { "$ref": "#/$defs/fullText" } },
+            "additionalProperties": false
+          }
+        },
+        "correct": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "explain": {
+          "type": "object",
+          "required": ["text", "sources"],
+          "properties": {
+            "text": { "$ref": "#/$defs/fullText" },
+            "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
     "text": {
       "type": "object",
       "required": ["sv"],
@@ -149,6 +189,7 @@
         "chapter": { "$ref": "#/$defs/text" },
         "question": { "$ref": "#/$defs/text" },
         "answer": { "$ref": "#/$defs/answer" },
+        "task": { "$ref": "#/$defs/task" },
         "status": { "type": "string", "enum": ["belagt", "omtvistat", "okant"] },
         "text": { "$ref": "#/$defs/text" },
         "layers": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },

@@ -405,3 +405,60 @@ test('Det här har du hört: Mingmuren som linje har källa med licens, namn på
   const lons = line.lines.flat().map(p => p[0]);
   assert.ok(Math.min(...lons) > 97 && Math.max(...lons) < 126, 'linjen ska ligga i Kina');
 });
+
+// Resespelet (#2625, beslut 2026-12-11): stegfältet task och gruppen resa
+const all5 = txt => ({ sv: txt, en: `${txt} en`, de: `${txt} de`, es: `${txt} es`, fr: `${txt} fr` });
+const choices = () => [{ id: 'a', text: all5('Svar A') }, { id: 'b', text: all5('Svar B') }, { id: 'c', text: all5('Svar C') }];
+const taskStep = (kind, over = {}, task = {}) => step({
+  id: kind.toLowerCase(), ...(kind === 'goToYear' ? {} : { open: 'e1' }),
+  task: { kind, prompt: all5('Gör så här.'), ...(kind === 'answerFromChoices' ? { choices: choices(), correct: 'b', explain: { text: all5('Därför.'), sources: ['s1'] } } : {}), ...task },
+  ...over,
+});
+const resa = (steps, over = {}) => tour({ group: 'resa', steps, ...over });
+const allKinds = () => [taskStep('goToYear'), taskStep('openEvent'), taskStep('answerFromChoices')];
+
+test('en resa med tre uppgifter har inga problem (#2625)', () => {
+  assert.deepEqual(tourProblems(resa(allKinds()), known), []);
+  assert.deepEqual(tourProblems(resa([taskStep('goToYear', {}, { hint: all5('Titta i biljetten.') })]), known), []);
+});
+
+test('uppgiftens fält kontrolleras (#2625)', () => {
+  const run = (st, over) => tourProblems(resa([st], over), known).join('\n');
+  const cases = [
+    [taskStep('goToYear', {}, { kind: 'flyg' }), 'okänd sort flyg'],
+    [taskStep('goToYear', {}, { prompt: { sv: 'Bara svenska.' } }), 'uppmaningen \\(prompt\\) ska finnas på alla fem språk'],
+    [taskStep('goToYear', {}, { hint: { sv: 'x' } }), 'ledtråden \\(hint\\)'],
+    [taskStep('goToYear', { question: { sv: 'Varför?' } }), 'har inte question eller answer'],
+    [taskStep('goToYear', {}, { correct: 'a' }), 'correct hör bara till answerFromChoices'],
+    [taskStep('openEvent', { open: undefined }), 'openEvent kräver att steget har open'],
+    [taskStep('answerFromChoices', {}, { choices: [{ id: 'a', text: all5('A') }] }), 'choices ska vara 2–3 svar'],
+    [taskStep('answerFromChoices', {}, { choices: [...choices(), { id: 'd', text: all5('D') }, { id: 'e', text: all5('E') }] }), 'choices ska vara 2–3 svar'],
+    [taskStep('answerFromChoices', {}, { choices: [{ id: 'a', text: all5('A') }, { id: 'a', text: all5('B') }] }), 'finns två gånger'],
+    [taskStep('answerFromChoices', {}, { choices: [{ id: 'a', text: { sv: 'A' } }, { id: 'b', text: all5('B') }] }), 'ska ha text på alla fem språk'],
+    [taskStep('answerFromChoices', {}, { choices: [{ id: 'A B', text: all5('A') }, { id: 'b', text: all5('B') }] }), 'inget giltigt id'],
+    [taskStep('answerFromChoices', {}, { correct: 'z' }), 'correct \\(z\\) är inte ett av svaren'],
+    [taskStep('answerFromChoices', {}, { explain: undefined }), 'förklaringen \\(explain\\) krävs'],
+    [taskStep('answerFromChoices', {}, { explain: { text: { sv: 'x' }, sources: ['s1'] } }), 'explain.text'],
+    [taskStep('answerFromChoices', {}, { explain: { text: all5('x'), sources: [] } }), 'saknar källor'],
+    [taskStep('answerFromChoices', {}, { explain: { text: all5('x'), sources: ['s2'] } }), 'källa s2 är inte en av stegets källor'],
+  ];
+  for (const [st, part] of cases) assert.match(run(st), new RegExp(part), `saknar: ${part}`);
+});
+
+test('en resa är en tur med uppgifter och group resa, och bara då (#2625)', () => {
+  const run = t => tourProblems(t, known).join('\n');
+  assert.match(run(tour({ steps: allKinds() })), /har uppgifter \(task\) men group är inte "resa"/);
+  assert.match(run(tour({ group: 'resa', steps: [step()] })), /kräver minst ett steg med uppgift/);
+  assert.match(run(resa(allKinds(), { war: 'e1' })), /en resa har inte war/);
+  assert.match(run(resa(allKinds(), { lesson: {} })), /en resa har inte lesson/);
+  assert.match(run(resa(allKinds(), { empire: 'x' })), /en resa har inte empire/);
+  assert.doesNotMatch(run(tour({ group: 'tid' })), /group/);
+});
+
+test('schemat har gruppen resa och uppgiftens fält (#2625)', () => {
+  const schema = read('schemas/tour.schema.json');
+  assert.ok(schema.properties.group.enum.includes('resa'));
+  assert.deepEqual(schema.$defs.task.properties.kind.enum, ['goToYear', 'openEvent', 'answerFromChoices']);
+  assert.equal(schema.$defs.task.properties.choices.minItems, 2);
+  assert.equal(schema.$defs.task.properties.choices.maxItems, 3);
+});
