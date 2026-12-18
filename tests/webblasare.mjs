@@ -21176,7 +21176,8 @@ async function run(browser, vp) {
         const b = await read();
         expect('efter dörren åt höger', b, { pressed: ['false', 'true'], arrows: ['←', ''], access: [PRE_NAME, HISTORY_NAME], label: 'År, 3000 f.Kr.–i dag', now: -2999 });
         // Skalraden är ingen ständig rad (#3499): reglagets namn står på växlaren och i statusraden, och ett byte av reglage ger ingen mening om tidens fart
-        if (b.note !== null) throw new Error(`${L.name}: skalraden säger "${b.note}" efter bytet av reglage, den ska vara dold`);
+        if (!b.note || !/\d/.test(b.note) || /\{|time\./.test(b.note)) throw new Error(`${L.name}: skalraden saknar raden om metern efter bytet av reglage (#1103): ${b.note}`);
+        if (b.note !== null && !/\b[Mm]etre?\b|\bMeter\b|\bmètre\b|\d\s?cm/.test(b.note)) throw new Error(`${L.name}: skalraden säger "${b.note}" efter bytet av reglage, den ska bara säga hur stor del av metern reglaget är (#1103)`);
         await tp.waitForFunction(() => /[#&]y=-2999(&|$)/.test(location.hash), null, { timeout: T.step }) // adressen skrivs en stund efter bytet; ingen ny nyckel för reglaget
           .catch(async () => { throw new Error(`${L.name}: adressen säger ${await tp.evaluate(() => location.hash)}`); });
         if (/scale|reglage|track/i.test(await tp.evaluate(() => location.hash))) throw new Error(`${L.name}: adressen har fått ett fält för reglaget`);
@@ -21194,7 +21195,7 @@ async function run(browser, vp) {
         if ((await tp.evaluate(() => localStorage.getItem('hg-speed-ars'))) !== speedBefore) throw new Error(`${L.name}: ett tryck på dörren ändrade uppspelningshastigheten`);
         const c = await read();
         expect('efter dörren åt vänster', c, { pressed: ['true', 'false'], arrows: ['', '→'], label: 'År, före 3000 f.Kr.', now: -3000 });
-        if (c.note !== null) throw new Error(`${L.name}: skalraden säger "${c.note}" efter bytet tillbaka, den ska vara dold`);
+        if (c.note !== null && !/\d\s?cm/.test(c.note)) throw new Error(`${L.name}: skalraden säger "${c.note}" efter bytet tillbaka, den ska bara säga hur stor del av metern reglaget är (#1103)`);
         // Att trycka på knappen man redan är på ändrar ingenting; tangentbordet (Enter) fungerar som tryck
         await tp.tap('#scale-switch .level-btn[data-level="human-pre"]');
         if ((await read()).now !== -3000) throw new Error(`${L.name}: ett tryck på nuvarande reglage ändrade året`);

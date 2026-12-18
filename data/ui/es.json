@@ -115,6 +115,8 @@
   "time.trackLabel": "Año, {name}",
   "time.switchLabel": "Controles de la línea de tiempo",
   "time.trackNow": "La línea de tiempo muestra ahora el período {name}",
+  "time.metreFirst": "En una línea del tiempo de un metro, estos son los primeros {n} cm aproximadamente.",
+  "time.metreLast": "En una línea del tiempo de un metro, estos son los últimos {n} cm aproximadamente.",
   "jump.today": "Hoy",
   "time.until": "hasta {end}",
   "time.season.spring": "primavera de {year}",

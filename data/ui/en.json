@@ -115,6 +115,8 @@
   "time.trackLabel": "Year, {name}",
   "time.switchLabel": "Timeline sliders",
   "time.trackNow": "The timeline now shows the period {name}",
+  "time.metreFirst": "On a one-metre timeline, this is the first {n} cm or so.",
+  "time.metreLast": "On a one-metre timeline, this is the last {n} cm or so.",
   "jump.today": "Today",
   "time.until": "until {end}",
   "time.season.spring": "spring {year}",
