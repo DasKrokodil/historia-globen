@@ -9699,6 +9699,14 @@
     {"id": "wp-eniac", "title": "ENIAC – Wikipedia", "url": "https://en.wikipedia.org/wiki/ENIAC", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-pacemaker", "title": "Pacemaker – Wikipedia", "url": "https://en.wikipedia.org/wiki/Pacemaker", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-toronto", "title": "Toronto – Wikipedia", "url": "https://en.wikipedia.org/wiki/Toronto", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-james-till", "title": "James Till – Wikipedia", "url": "https://en.wikipedia.org/wiki/James_Till", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-james-till", "title": "James Till – Wikipedia", "url": "https://en.wikipedia.org/wiki/James_Till", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-lightning-rod", "title": "Lightning rod – Wikipedia", "url": "https://en.wikipedia.org/wiki/Lightning_rod", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-znojmo", "title": "Znojmo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Znojmo", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-esagil-kin-apli", "title": "Esagil-kin-apli – Wikipedia", "url": "https://en.wikipedia.org/wiki/Esagil-kin-apli", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-borsippa", "title": "Borsippa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Borsippa", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-project-cybersyn", "title": "Project Cybersyn – Wikipedia", "url": "https://en.wikipedia.org/wiki/Project_Cybersyn", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-santiago", "title": "Santiago – Wikipedia", "url": "https://en.wikipedia.org/wiki/Santiago", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-cinchona", "title": "Cinchona – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cinchona", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-oswaldo-cruz", "title": "Oswaldo Cruz – Wikipedia", "url": "https://en.wikipedia.org/wiki/Oswaldo_Cruz", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }
