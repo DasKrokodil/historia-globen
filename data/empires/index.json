@@ -31533,7 +31533,8 @@
    "modernState": true,
    "name": {
     "sv": "Indien",
-    "en": "India"
+    "en": "India",
+    "de": "Indien"
    },
    "color": "#e0a040",
    "from": 1947,
@@ -31544,7 +31545,8 @@
      "id": "indien",
      "name": {
       "sv": "Indien",
-      "en": "India"
+      "en": "India",
+      "de": "Indien"
      },
      "sources": [
       "cliopatria"
@@ -31555,47 +31557,56 @@
    "facts": {
     "summary": {
      "sv": "Indien är en federal parlamentarisk republik i Sydasien med huvudstaden New Delhi. Landet blev självständigt 15 augusti 1947, när Brittiska Indien delades i Indien och Pakistan, och blev republik 1950.",
-     "en": "India is a federal parliamentary republic in South Asia with New Delhi as its capital. The country became independent on 15 August 1947, when British India was partitioned into India and Pakistan, and became a republic in 1950."
+     "en": "India is a federal parliamentary republic in South Asia with New Delhi as its capital. The country became independent on 15 August 1947, when British India was partitioned into India and Pakistan, and became a republic in 1950.",
+     "de": "Indien ist eine föderale parlamentarische Republik in Südasien mit der Hauptstadt Neu-Delhi. Das Land wurde am 15. August 1947 unabhängig, als Britisch-Indien in Indien und Pakistan geteilt wurde, und wurde 1950 eine Republik."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Det brittiska styret upphörde vid midnatt mellan 14 och 15 augusti 1947. Brittiska Indien delades då i två stater: Indien med hinduisk majoritet och Pakistan med muslimsk majoritet. Delningen följdes av massvåld och stora flyktingströmmar.",
-       "en": "British rule ended at midnight between 14 and 15 August 1947. British India was then divided into two states: India with a Hindu majority and Pakistan with a Muslim majority. The partition was followed by mass violence and large refugee flows."
+       "en": "British rule ended at midnight between 14 and 15 August 1947. British India was then divided into two states: India with a Hindu majority and Pakistan with a Muslim majority. The partition was followed by mass violence and large refugee flows.",
+       "de": "Die britische Herrschaft endete um Mitternacht zwischen dem 14. und 15. August 1947. Britisch-Indien wurde damals in zwei Staaten geteilt: Indien mit hinduistischer Mehrheit und Pakistan mit muslimischer Mehrheit. Auf die Teilung folgten Massengewalt und große Flüchtlingsströme."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "En federal parlamentarisk republik. Grundlagen trädde i kraft 26 januari 1950. Landet består av 28 delstater och 8 unionsterritorier.",
-       "en": "A federal parliamentary republic. The constitution took effect on 26 January 1950. The country consists of 28 states and 8 union territories."
+       "en": "A federal parliamentary republic. The constitution took effect on 26 January 1950. The country consists of 28 states and 8 union territories.",
+       "de": "Eine föderale parlamentarische Republik. Die Verfassung trat am 26. Januar 1950 in Kraft. Das Land besteht aus 28 Bundesstaaten und 8 Unionsterritorien."
       }
      },
      {
       "label": {
        "sv": "Krig och kriser",
-       "en": "Wars and crises"
+       "en": "Wars and crises",
+       "de": "Kriege und Krisen"
       },
       "text": {
        "sv": "Indien och Pakistan krigade om Kashmir 1947–1948 och igen 1965. Indien krigade mot Kina 1962 och gick 1971 in i Bangladeshs befrielsekrig. Medborgerliga fri- och rättigheter var upphävda 1975–1977.",
-       "en": "India and Pakistan fought over Kashmir in 1947–1948 and again in 1965. India fought a war against China in 1962 and in 1971 entered the Bangladesh Liberation War. Civil liberties were suspended in 1975–1977."
+       "en": "India and Pakistan fought over Kashmir in 1947–1948 and again in 1965. India fought a war against China in 1962 and in 1971 entered the Bangladesh Liberation War. Civil liberties were suspended in 1975–1977.",
+       "de": "Indien und Pakistan führten 1947–1948 und erneut 1965 Krieg um Kaschmir. Indien führte 1962 Krieg gegen China und griff 1971 in den Befreiungskrieg Bangladeschs ein. Die Bürgerrechte waren 1975–1977 aufgehoben."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "New Delhi. Ytan är 3 287 263 km².",
-       "en": "New Delhi. The area is 3,287,263 km²."
+       "en": "New Delhi. The area is 3,287,263 km².",
+       "de": "Neu-Delhi. Die Fläche beträgt 3.287.263 km²."
       }
      }
     ],
@@ -31604,15 +31615,18 @@
       "year": 1947,
       "label": {
        "sv": "1947",
-       "en": "1947"
+       "en": "1947",
+       "de": "1947"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Det brittiska styret upphör vid midnatt mellan 14 och 15 augusti 1947, och Brittiska Indien delas i Indien och Pakistan. Jawaharlal Nehru blir Indiens förste premiärminister.",
-       "en": "British rule ends at midnight between 14 and 15 August 1947, and British India is divided into India and Pakistan. Jawaharlal Nehru becomes India’s first prime minister."
+       "en": "British rule ends at midnight between 14 and 15 August 1947, and British India is divided into India and Pakistan. Jawaharlal Nehru becomes India’s first prime minister.",
+       "de": "Die britische Herrschaft endet um Mitternacht zwischen dem 14. und 15. August 1947, und Britisch-Indien wird in Indien und Pakistan geteilt. Jawaharlal Nehru wird Indiens erster Premierminister."
       },
       "sources": [
        "wp-india",
@@ -31624,22 +31638,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Indien från 1947, med en mindre yta det första året.",
-       "en": "The map shows India from 1947, with a smaller area the first year."
+       "en": "The map shows India from 1947, with a smaller area the first year.",
+       "de": "Die Karte zeigt Indien ab 1947, im ersten Jahr mit einer kleineren Fläche."
       }
      },
      {
       "year": 1950,
       "label": {
        "sv": "1950",
-       "en": "1950"
+       "en": "1950",
+       "de": "1950"
       },
       "title": {
        "sv": "Republiken",
-       "en": "The Republic"
+       "en": "The Republic",
+       "de": "Die Republik"
       },
       "text": {
        "sv": "Indiens grundlag träder i kraft 26 januari 1950, och landet blir en federal republik.",
-       "en": "India’s constitution takes effect on 26 January 1950, and the country becomes a federal republic."
+       "en": "India’s constitution takes effect on 26 January 1950, and the country becomes a federal republic.",
+       "de": "Indiens Verfassung tritt am 26. Januar 1950 in Kraft, und das Land wird eine föderale Republik."
       },
       "sources": [
        "wp-india",
@@ -31650,15 +31668,18 @@
       "year": 1961,
       "label": {
        "sv": "1961",
-       "en": "1961"
+       "en": "1961",
+       "de": "1961"
       },
       "title": {
        "sv": "Goa",
-       "en": "Goa"
+       "en": "Goa",
+       "de": "Goa"
       },
       "text": {
        "sv": "Indien invaderar och annekterar den portugisiska kolonin Goa 1961.",
-       "en": "India invades and annexes the Portuguese colony of Goa in 1961."
+       "en": "India invades and annexes the Portuguese colony of Goa in 1961.",
+       "de": "Indien marschiert 1961 in die portugiesische Kolonie Goa ein und annektiert sie."
       },
       "sources": [
        "wp-history-of-the-republic-of-india"
@@ -31668,15 +31689,18 @@
       "year": 1962,
       "label": {
        "sv": "1962",
-       "en": "1962"
+       "en": "1962",
+       "de": "1962"
       },
       "title": {
        "sv": "Kriget mot Kina",
-       "en": "The war against China"
+       "en": "The war against China",
+       "de": "Der Krieg gegen China"
       },
       "text": {
        "sv": "Indien och Kina utkämpar ett kort gränskrig 1962.",
-       "en": "India and China fight a short border war in 1962."
+       "en": "India and China fight a short border war in 1962.",
+       "de": "Indien und China führen 1962 einen kurzen Grenzkrieg."
       },
       "sources": [
        "wp-history-of-the-republic-of-india",
@@ -31687,15 +31711,18 @@
       "year": 1971,
       "label": {
        "sv": "1971",
-       "en": "1971"
+       "en": "1971",
+       "de": "1971"
       },
       "title": {
        "sv": "Bangladeshs befrielsekrig",
-       "en": "The Bangladesh Liberation War"
+       "en": "The Bangladesh Liberation War",
+       "de": "Bangladesch-Befreiungskrieg"
       },
       "text": {
        "sv": "Indien går in i kriget i Östpakistan, som slutar med Pakistans kapitulation i Dhaka 16 december 1971. Östpakistan blir självständigt som Bangladesh.",
-       "en": "India enters the war in East Pakistan, which ends with Pakistan’s surrender in Dhaka on 16 December 1971. East Pakistan becomes independent as Bangladesh."
+       "en": "India enters the war in East Pakistan, which ends with Pakistan’s surrender in Dhaka on 16 December 1971. East Pakistan becomes independent as Bangladesh.",
+       "de": "Indien greift in den Krieg in Ostpakistan ein, der am 16. Dezember 1971 mit der Kapitulation Pakistans in Dhaka endet. Ostpakistan wird als Bangladesch unabhängig."
       },
       "sources": [
        "wp-bangladesh-liberation-war"
@@ -31709,15 +31736,18 @@
       "year": 1974,
       "label": {
        "sv": "1974",
-       "en": "1974"
+       "en": "1974",
+       "de": "1974"
       },
       "title": {
        "sv": "Första kärnvapenprovet",
-       "en": "The first nuclear test"
+       "en": "The first nuclear test",
+       "de": "Der erste Atomtest"
       },
       "text": {
        "sv": "Indien gör sitt första kärnvapenprov 1974 och ytterligare fem prov 1998.",
-       "en": "India carries out its first nuclear test in 1974 and five more tests in 1998."
+       "en": "India carries out its first nuclear test in 1974 and five more tests in 1998.",
+       "de": "Indien führt 1974 seinen ersten Atomtest durch und 1998 fünf weitere Tests."
       },
       "sources": [
        "wp-history-of-the-republic-of-india"
@@ -31727,15 +31757,18 @@
       "year": 1975,
       "label": {
        "sv": "1975",
-       "en": "1975"
+       "en": "1975",
+       "de": "1975"
       },
       "title": {
        "sv": "Undantagstillståndet",
-       "en": "The Emergency"
+       "en": "The Emergency",
+       "de": "Der Notstand"
       },
       "text": {
        "sv": "De medborgerliga fri- och rättigheterna upphävs 1975–1977.",
-       "en": "Civil liberties are suspended in 1975–1977."
+       "en": "Civil liberties are suspended in 1975–1977.",
+       "de": "Die Bürgerrechte werden 1975–1977 aufgehoben."
       },
       "sources": [
        "wp-india"
@@ -31745,15 +31778,18 @@
       "year": 1991,
       "label": {
        "sv": "1991",
-       "en": "1991"
+       "en": "1991",
+       "de": "1991"
       },
       "title": {
        "sv": "Ekonomiska reformer",
-       "en": "Economic reforms"
+       "en": "Economic reforms",
+       "de": "Wirtschaftsreformen"
       },
       "text": {
        "sv": "Från 1991 öppnar Indien sin ekonomi mer, och reformerna knyter landet närmare världsekonomin.",
-       "en": "From 1991 India opens its economy more, and the reforms tie the country closer to the world economy."
+       "en": "From 1991 India opens its economy more, and the reforms tie the country closer to the world economy.",
+       "de": "Ab 1991 öffnet Indien seine Wirtschaft stärker, und die Reformen binden das Land enger an die Weltwirtschaft."
       },
       "sources": [
        "wp-history-of-the-republic-of-india",
@@ -31763,7 +31799,8 @@
     ],
     "mapNote": {
      "sv": "Kartan visar Indien från 1947, som källorna. Före 1947 räknar Cliopatria området till Brittiska Indien (British Raj) inom Brittiska imperiet. Landets yta på kartan växer 1948 och 1963. Gränsen i Kashmir är omstridd. Kartan visar Cliopatrias linjer, alltså vem som kontrollerar områdena och inte vem de tillhör: en del räknas till Indien, en del till Pakistan och en del i nordost till Kina. Sverige har ingen uttalad hållning om gränsen som vi hittat; UD skriver om det indiska unionsterritoriet Jammu och Kashmir och om den Pakistan-kontrollerade delen av Kashmir (kontrollerad 2026-11-06).",
-     "en": "The map shows India from 1947, like the sources. Before 1947 Cliopatria counts the area as part of British India (the British Raj) within the British Empire. The country’s area on the map grows in 1948 and 1963. The border in Kashmir is disputed. The map shows Cliopatria’s lines, that is who controls the areas and not whom they belong to. Cliopatria assigns one part to India, another to Pakistan and a third, in the north-east of the disputed area, to China. Sweden has no stated position on the border that we have found; UD writes about the Indian union territory of Jammu and Kashmir and about the Pakistan-controlled part of Kashmir (checked 2026-11-06)."
+     "en": "The map shows India from 1947, like the sources. Before 1947 Cliopatria counts the area as part of British India (the British Raj) within the British Empire. The country’s area on the map grows in 1948 and 1963. The border in Kashmir is disputed. The map shows Cliopatria’s lines, that is who controls the areas and not whom they belong to. Cliopatria assigns one part to India, another to Pakistan and a third, in the north-east of the disputed area, to China. Sweden has no stated position on the border that we have found; UD writes about the Indian union territory of Jammu and Kashmir and about the Pakistan-controlled part of Kashmir (checked 2026-11-06).",
+     "de": "Die Karte zeigt Indien ab 1947, wie die Quellen. Vor 1947 rechnet Cliopatria das Gebiet zu Britisch-Indien (British Raj) innerhalb des Britischen Weltreichs. Die Fläche des Landes auf der Karte wächst 1948 und 1963. Die Grenze in Kaschmir ist umstritten. Die Karte zeigt die Linien von Cliopatria, also wer die Gebiete kontrolliert und nicht, wem sie gehören: Ein Teil wird Indien zugerechnet, ein Teil Pakistan und ein Teil im Nordosten China. Schweden hat nach unseren Recherchen keine ausdrückliche Haltung zur Grenze; das schwedische Außenministerium (UD) schreibt über das indische Unionsterritorium Jammu und Kaschmir und über den von Pakistan kontrollierten Teil Kaschmirs (geprüft am 6. November 2026)."
     },
     "sources": [
      "wp-india",
@@ -31796,7 +31833,8 @@
     {
      "name": {
       "sv": "New Delhi",
-      "en": "New Delhi"
+      "en": "New Delhi",
+      "de": "Neu-Delhi"
      },
      "wikidata": "Q987",
      "at": [
@@ -31816,7 +31854,8 @@
    "modernState": true,
    "name": {
     "sv": "Pakistan",
-    "en": "Pakistan"
+    "en": "Pakistan",
+    "de": "Pakistan"
    },
    "color": "#3f8f4f",
    "from": 1947,
@@ -31827,7 +31866,8 @@
      "id": "pakistan",
      "name": {
       "sv": "Pakistan",
-      "en": "Pakistan"
+      "en": "Pakistan",
+      "de": "Pakistan"
      },
      "sources": [
       "cliopatria"
@@ -31838,47 +31878,56 @@
    "facts": {
     "summary": {
      "sv": "Pakistan är en federal parlamentarisk islamisk republik i Sydasien med huvudstaden Islamabad. Landet blev självständigt 14 augusti 1947, när Brittiska Indien delades, och omfattade fram till 1971 också Östpakistan, dagens Bangladesh.",
-     "en": "Pakistan is a federal parliamentary Islamic republic in South Asia with Islamabad as its capital. The country became independent on 14 August 1947, when British India was partitioned, and until 1971 also comprised East Pakistan, present-day Bangladesh."
+     "en": "Pakistan is a federal parliamentary Islamic republic in South Asia with Islamabad as its capital. The country became independent on 14 August 1947, when British India was partitioned, and until 1971 also comprised East Pakistan, present-day Bangladesh.",
+     "de": "Pakistan ist eine föderale parlamentarische islamische Republik in Südasien mit der Hauptstadt Islamabad. Das Land wurde am 14. August 1947 unabhängig, als Britisch-Indien geteilt wurde, und umfasste bis 1971 auch Ostpakistan, das heutige Bangladesch."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Pakistan bildades 14 augusti 1947 av de muslimska majoritetsområdena i nordvästra och östra Brittiska Indien. Landet bestod av två delar långt från varandra, Västpakistan och Östpakistan.",
-       "en": "Pakistan was formed on 14 August 1947 from the Muslim-majority areas of north-western and eastern British India. The country consisted of two parts far from each other, West Pakistan and East Pakistan."
+       "en": "Pakistan was formed on 14 August 1947 from the Muslim-majority areas of north-western and eastern British India. The country consisted of two parts far from each other, West Pakistan and East Pakistan.",
+       "de": "Pakistan wurde am 14. August 1947 aus den Gebieten mit muslimischer Mehrheit im Nordwesten und Osten Britisch-Indiens gebildet. Das Land bestand aus zwei weit voneinander entfernten Teilen, Westpakistan und Ostpakistan."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "En federal parlamentarisk islamisk republik. Grundlagen från 1956 gjorde Pakistan till islamisk republik, och den nuvarande grundlagen är från 1973. Landet har växlat mellan civilt styre och militärstyre: militären tog makten 1958, 1977 och 1999.",
-       "en": "A federal parliamentary Islamic republic. The constitution of 1956 made Pakistan an Islamic republic, and the present constitution dates from 1973. The country has alternated between civilian and military rule: the military took power in 1958, 1977 and 1999."
+       "en": "A federal parliamentary Islamic republic. The constitution of 1956 made Pakistan an Islamic republic, and the present constitution dates from 1973. The country has alternated between civilian and military rule: the military took power in 1958, 1977 and 1999.",
+       "de": "Eine föderale parlamentarische islamische Republik. Die Verfassung von 1956 machte Pakistan zu einer islamischen Republik, und die heutige Verfassung stammt von 1973. Das Land hat zwischen ziviler Regierung und Militärherrschaft gewechselt: Das Militär ergriff 1958, 1977 und 1999 die Macht."
       }
      },
      {
       "label": {
        "sv": "Delningen 1971",
-       "en": "The partition of 1971"
+       "en": "The partition of 1971",
+       "de": "Die Teilung von 1971"
       },
       "text": {
        "sv": "Östpakistan bröt sig ur efter ett nio månader långt krig och blev självständigt som Bangladesh, sedan Pakistan kapitulerat i Dhaka 16 december 1971.",
-       "en": "East Pakistan broke away after a nine-month war and became independent as Bangladesh, after Pakistan surrendered in Dhaka on 16 December 1971."
+       "en": "East Pakistan broke away after a nine-month war and became independent as Bangladesh, after Pakistan surrendered in Dhaka on 16 December 1971.",
+       "de": "Ostpakistan löste sich nach einem neun Monate langen Krieg los und wurde als Bangladesch unabhängig, nachdem Pakistan am 16. Dezember 1971 in Dhaka kapituliert hatte."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Islamabad. Huvudstaden flyttades från Karachi till Islamabad under Ayub Khans tid som president. Ytan är 881 913 km².",
-       "en": "Islamabad. The capital was moved from Karachi to Islamabad during Ayub Khan’s time as president. The area is 881,913 km²."
+       "en": "Islamabad. The capital was moved from Karachi to Islamabad during Ayub Khan’s time as president. The area is 881,913 km².",
+       "de": "Islamabad. Die Hauptstadt wurde unter Ayub Khan als Präsident von Karatschi nach Islamabad verlegt. Die Fläche beträgt 881.913 km²."
       }
      }
     ],
@@ -31887,15 +31936,18 @@
       "year": 1947,
       "label": {
        "sv": "1947",
-       "en": "1947"
+       "en": "1947",
+       "de": "1947"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Brittiska Indien delas 14–15 augusti 1947 i Indien och Pakistan. Pakistan omfattar då också Östbengalen, senare Östpakistan.",
-       "en": "British India is divided on 14–15 August 1947 into India and Pakistan. Pakistan then also comprises East Bengal, later East Pakistan."
+       "en": "British India is divided on 14–15 August 1947 into India and Pakistan. Pakistan then also comprises East Bengal, later East Pakistan.",
+       "de": "Britisch-Indien wird am 14.–15. August 1947 in Indien und Pakistan geteilt. Pakistan umfasst dann auch Ostbengalen, später Ostpakistan."
       },
       "sources": [
        "wp-pakistan",
@@ -31910,15 +31962,18 @@
       "year": 1956,
       "label": {
        "sv": "1956",
-       "en": "1956"
+       "en": "1956",
+       "de": "1956"
       },
       "title": {
        "sv": "Islamisk republik",
-       "en": "Islamic republic"
+       "en": "Islamic republic",
+       "de": "Islamische Republik"
       },
       "text": {
        "sv": "Den nya grundlagen 1956 gör Pakistan till en islamisk republik.",
-       "en": "The new constitution of 1956 makes Pakistan an Islamic republic."
+       "en": "The new constitution of 1956 makes Pakistan an Islamic republic.",
+       "de": "Die neue Verfassung von 1956 macht Pakistan zu einer islamischen Republik."
       },
       "sources": [
        "wp-history-of-pakistan-1947",
@@ -31929,15 +31984,18 @@
       "year": 1958,
       "label": {
        "sv": "1958",
-       "en": "1958"
+       "en": "1958",
+       "de": "1958"
       },
       "title": {
        "sv": "Militären tar makten",
-       "en": "The military takes power"
+       "en": "The military takes power",
+       "de": "Das Militär ergreift die Macht"
       },
       "text": {
        "sv": "President Iskander Mirza inför krigslagar i oktober 1958 och upphäver grundlagen. General Ayub Khan tar sedan över makten.",
-       "en": "President Iskander Mirza introduces martial law in October 1958 and abrogates the constitution. General Ayub Khan then takes over power."
+       "en": "President Iskander Mirza introduces martial law in October 1958 and abrogates the constitution. General Ayub Khan then takes over power.",
+       "de": "Präsident Iskander Mirza verhängt im Oktober 1958 das Kriegsrecht und hebt die Verfassung auf. General Ayub Khan übernimmt dann die Macht."
       },
       "sources": [
        "wp-history-of-pakistan-1947",
@@ -31948,15 +32006,18 @@
       "year": 1971,
       "label": {
        "sv": "1971",
-       "en": "1971"
+       "en": "1971",
+       "de": "1971"
       },
       "title": {
        "sv": "Östpakistan blir Bangladesh",
-       "en": "East Pakistan becomes Bangladesh"
+       "en": "East Pakistan becomes Bangladesh",
+       "de": "Ostpakistan wird Bangladesch"
       },
       "text": {
        "sv": "Pakistans armé slår till mot den bengaliska självständighetsrörelsen i mars 1971. Efter att Indien gått in i kriget kapitulerar Pakistan i Dhaka 16 december, och Östpakistan blir Bangladesh.",
-       "en": "Pakistan’s army cracks down on the Bengali independence movement in March 1971. After India enters the war, Pakistan surrenders in Dhaka on 16 December, and East Pakistan becomes Bangladesh."
+       "en": "Pakistan’s army cracks down on the Bengali independence movement in March 1971. After India enters the war, Pakistan surrenders in Dhaka on 16 December, and East Pakistan becomes Bangladesh.",
+       "de": "Pakistans Armee geht im März 1971 gegen die bengalische Unabhängigkeitsbewegung vor. Nachdem Indien in den Krieg eingegriffen hat, kapituliert Pakistan am 16. Dezember in Dhaka, und Ostpakistan wird Bangladesch."
       },
       "sources": [
        "wp-bangladesh-liberation-war",
@@ -31968,22 +32029,26 @@
       ],
       "mapNote": {
        "sv": "Kartan räknar Östpakistan till Pakistan till och med 1972.",
-       "en": "The map counts East Pakistan as part of Pakistan up to and including 1972."
+       "en": "The map counts East Pakistan as part of Pakistan up to and including 1972.",
+       "de": "Die Karte rechnet Ostpakistan bis einschließlich 1972 zu Pakistan."
       }
      },
      {
       "year": 1973,
       "label": {
        "sv": "1973",
-       "en": "1973"
+       "en": "1973",
+       "de": "1973"
       },
       "title": {
        "sv": "Nya grundlagen",
-       "en": "The new constitution"
+       "en": "The new constitution",
+       "de": "Die neue Verfassung"
       },
       "text": {
        "sv": "Under Zulfikar Ali Bhutto får Pakistan 1973 en grundlag med parlamentariskt styrelseskick.",
-       "en": "Under Zulfikar Ali Bhutto Pakistan gets a constitution in 1973 with a parliamentary form of government."
+       "en": "Under Zulfikar Ali Bhutto Pakistan gets a constitution in 1973 with a parliamentary form of government.",
+       "de": "Unter Zulfikar Ali Bhutto erhält Pakistan 1973 eine Verfassung mit parlamentarischer Regierungsform."
       },
       "sources": [
        "wp-pakistan"
@@ -31993,15 +32058,18 @@
       "year": 1977,
       "label": {
        "sv": "1977",
-       "en": "1977"
+       "en": "1977",
+       "de": "1977"
       },
       "title": {
        "sv": "Zia ul-Haqs militärstyre",
-       "en": "Zia ul-Haq’s military rule"
+       "en": "Zia ul-Haq’s military rule",
+       "de": "Zia ul-Haqs Militärherrschaft"
       },
       "text": {
        "sv": "Grundlagen sätts ur kraft under Zia ul-Haqs krigslagar 1977. Den återinförs med ändringar 1985.",
-       "en": "The constitution is suspended under Zia ul-Haq’s martial law in 1977. It is reinstated with amendments in 1985."
+       "en": "The constitution is suspended under Zia ul-Haq’s martial law in 1977. It is reinstated with amendments in 1985.",
+       "de": "Die Verfassung wird 1977 unter Zia ul-Haqs Kriegsrecht außer Kraft gesetzt. Sie wird 1985 mit Änderungen wieder in Kraft gesetzt."
       },
       "sources": [
        "wp-pakistan"
@@ -32011,15 +32079,18 @@
       "year": 1988,
       "label": {
        "sv": "1988",
-       "en": "1988"
+       "en": "1988",
+       "de": "1988"
       },
       "title": {
        "sv": "Benazir Bhutto",
-       "en": "Benazir Bhutto"
+       "en": "Benazir Bhutto",
+       "de": "Benazir Bhutto"
       },
       "text": {
        "sv": "Zia ul-Haq dör i en flygolycka 1988, och Benazir Bhutto väljs till landets första kvinnliga premiärminister.",
-       "en": "Zia ul-Haq dies in a plane crash in 1988, and Benazir Bhutto is elected the country’s first female prime minister."
+       "en": "Zia ul-Haq dies in a plane crash in 1988, and Benazir Bhutto is elected the country’s first female prime minister.",
+       "de": "Zia ul-Haq stirbt 1988 bei einem Flugzeugabsturz, und Benazir Bhutto wird zur ersten Premierministerin des Landes gewählt."
       },
       "sources": [
        "wp-pakistan"
@@ -32029,15 +32100,18 @@
       "year": 1998,
       "label": {
        "sv": "1998",
-       "en": "1998"
+       "en": "1998",
+       "de": "1998"
       },
       "title": {
        "sv": "Kärnvapenproven",
-       "en": "The nuclear tests"
+       "en": "The nuclear tests",
+       "de": "Die Atomtests"
       },
       "text": {
        "sv": "Pakistan gör sex kärnvapenprov 28 och 30 maj 1998, som svar på Indiens prov samma månad.",
-       "en": "Pakistan carries out six nuclear tests on 28 and 30 May 1998, in response to India’s tests the same month."
+       "en": "Pakistan carries out six nuclear tests on 28 and 30 May 1998, in response to India’s tests the same month.",
+       "de": "Pakistan führt am 28. und 30. Mai 1998 sechs Atomtests durch, als Antwort auf Indiens Tests im selben Monat."
       },
       "sources": [
        "wp-history-of-pakistan-1947",
@@ -32047,7 +32121,8 @@
     ],
     "mapNote": {
      "sv": "Kartan visar Pakistan från 1947, som källorna. Cliopatria räknar Östpakistan till Pakistan till och med 1972, och Bangladesh visas som eget land först från 1973, fast källorna anger 1971. Före 1947 räknar Cliopatria området till Brittiska Indien (British Raj). Gränsen i Kashmir är omstridd. Kartan visar Cliopatrias linjer, alltså vem som kontrollerar områdena och inte vem de tillhör: en del räknas till Indien, en del till Pakistan och en del i nordost till Kina. Sverige har ingen uttalad hållning om gränsen som vi hittat; UD skriver om det indiska unionsterritoriet Jammu och Kashmir och om den Pakistan-kontrollerade delen av Kashmir (kontrollerad 2026-11-06).",
-     "en": "The map shows Pakistan from 1947, like the sources. Cliopatria counts East Pakistan as part of Pakistan up to and including 1972, and Bangladesh is shown as a country of its own only from 1973, although the sources give 1971. Before 1947 Cliopatria counts the area as part of British India (the British Raj). The border in Kashmir is disputed. The map shows Cliopatria’s lines, that is who controls the areas and not whom they belong to. Cliopatria assigns one part to India, another to Pakistan and a third, in the north-east of the disputed area, to China. Sweden has no stated position on the border that we have found; UD writes about the Indian union territory of Jammu and Kashmir and about the Pakistan-controlled part of Kashmir (checked 2026-11-06)."
+     "en": "The map shows Pakistan from 1947, like the sources. Cliopatria counts East Pakistan as part of Pakistan up to and including 1972, and Bangladesh is shown as a country of its own only from 1973, although the sources give 1971. Before 1947 Cliopatria counts the area as part of British India (the British Raj). The border in Kashmir is disputed. The map shows Cliopatria’s lines, that is who controls the areas and not whom they belong to. Cliopatria assigns one part to India, another to Pakistan and a third, in the north-east of the disputed area, to China. Sweden has no stated position on the border that we have found; UD writes about the Indian union territory of Jammu and Kashmir and about the Pakistan-controlled part of Kashmir (checked 2026-11-06).",
+     "de": "Die Karte zeigt Pakistan ab 1947, wie die Quellen. Cliopatria rechnet Ostpakistan bis einschließlich 1972 zu Pakistan, und Bangladesch wird erst ab 1973 als eigenes Land gezeigt, obwohl die Quellen 1971 nennen. Vor 1947 rechnet Cliopatria das Gebiet zu Britisch-Indien (British Raj). Die Grenze in Kaschmir ist umstritten. Die Karte zeigt die Linien von Cliopatria, also wer die Gebiete kontrolliert und nicht, wem sie gehören: Ein Teil wird Indien zugerechnet, ein Teil Pakistan und ein Teil im Nordosten China. Schweden hat nach unseren Recherchen keine ausdrückliche Haltung zur Grenze; das schwedische Außenministerium (UD) schreibt über das indische Unionsterritorium Jammu und Kaschmir und über den von Pakistan kontrollierten Teil Kaschmirs (geprüft am 6. November 2026)."
     },
     "sources": [
      "wp-pakistan",
@@ -32062,7 +32137,8 @@
     {
      "name": {
       "sv": "Karachi",
-      "en": "Karachi"
+      "en": "Karachi",
+      "de": "Karatschi"
      },
      "wikidata": "Q8660",
      "at": [
@@ -32080,7 +32156,8 @@
     {
      "name": {
       "sv": "Rawalpindi",
-      "en": "Rawalpindi"
+      "en": "Rawalpindi",
+      "de": "Rawalpindi"
      },
      "wikidata": "Q93230",
      "at": [
@@ -32096,13 +32173,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Huvudstad i praktiken medan Islamabad byggdes.",
-      "en": "Capital in practice while Islamabad was being built."
+      "en": "Capital in practice while Islamabad was being built.",
+      "de": "Faktische Hauptstadt, während Islamabad gebaut wurde."
      }
     },
     {
      "name": {
       "sv": "Islamabad",
-      "en": "Islamabad"
+      "en": "Islamabad",
+      "de": "Islamabad"
      },
      "wikidata": "Q1362",
      "at": [
@@ -32143,7 +32222,8 @@
    "modernState": true,
    "name": {
     "sv": "Bangladesh",
-    "en": "Bangladesh"
+    "en": "Bangladesh",
+    "de": "Bangladesch"
    },
    "color": "#c0504a",
    "from": 1973,
@@ -32173,7 +32253,8 @@
      "id": "bangladesh",
      "name": {
       "sv": "Bangladesh",
-      "en": "Bangladesh"
+      "en": "Bangladesh",
+      "de": "Bangladesch"
      },
      "sources": [
       "cliopatria"
@@ -32184,47 +32265,56 @@
    "facts": {
     "summary": {
      "sv": "Bangladesh är en parlamentarisk republik i Bengalen med huvudstaden Dhaka. Området var Pakistans östra del, Östpakistan, från 1947 och blev självständigt efter befrielsekriget 1971.",
-     "en": "Bangladesh is a parliamentary republic in Bengal with Dhaka as its capital. The area was Pakistan’s eastern part, East Pakistan, from 1947 and became independent after the Liberation War of 1971."
+     "en": "Bangladesh is a parliamentary republic in Bengal with Dhaka as its capital. The area was Pakistan’s eastern part, East Pakistan, from 1947 and became independent after the Liberation War of 1971.",
+     "de": "Bangladesch ist eine parlamentarische Republik in Bengalen mit der Hauptstadt Dhaka. Das Gebiet war ab 1947 der östliche Teil Pakistans, Ostpakistan, und wurde nach dem Befreiungskrieg 1971 unabhängig."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Vid delningen 1947 blev området Östbengalen, den folkrikaste delen av Pakistan. Det fick namnet Östpakistan 1956. Självständigheten utropades 26 mars 1971, och kriget slutade med Pakistans kapitulation 16 december 1971.",
-       "en": "At the partition in 1947 the area became East Bengal, the most populous part of Pakistan. It was named East Pakistan in 1956. Independence was proclaimed on 26 March 1971, and the war ended with Pakistan’s surrender on 16 December 1971."
+       "en": "At the partition in 1947 the area became East Bengal, the most populous part of Pakistan. It was named East Pakistan in 1956. Independence was proclaimed on 26 March 1971, and the war ended with Pakistan’s surrender on 16 December 1971.",
+       "de": "Bei der Teilung 1947 wurde das Gebiet zu Ostbengalen, dem bevölkerungsreichsten Teil Pakistans. 1956 erhielt es den Namen Ostpakistan. Die Unabhängigkeit wurde am 26. März 1971 ausgerufen, und der Krieg endete am 16. Dezember 1971 mit der Kapitulation Pakistans."
       }
      },
      {
       "label": {
        "sv": "Vägen till självständighet",
-       "en": "The road to independence"
+       "en": "The road to independence",
+       "de": "Der Weg zur Unabhängigkeit"
       },
       "text": {
        "sv": "Regeringen i Pakistan slog hårt ned den bengaliska språkrörelsen 1952 och skötte hjälpen dåligt efter cyklonen Bhola 1970, då över 500 000 människor dog. I valet i december 1970 vann Awami League 167 av Östpakistans 169 platser.",
-       "en": "The government of Pakistan cracked down hard on the Bengali Language Movement in 1952 and handled relief badly after the Bhola cyclone in 1970, when over 500,000 people died. In the election in December 1970 the Awami League won 167 of East Pakistan’s 169 seats."
+       "en": "The government of Pakistan cracked down hard on the Bengali Language Movement in 1952 and handled relief badly after the Bhola cyclone in 1970, when over 500,000 people died. In the election in December 1970 the Awami League won 167 of East Pakistan’s 169 seats.",
+       "de": "Die Regierung Pakistans ging 1952 hart gegen die Bengalische Sprachbewegung vor und leistete nach dem Zyklon Bhola 1970, bei dem über 500.000 Menschen starben, schlechte Hilfe. Bei der Wahl im Dezember 1970 gewann die Awami-Liga 167 der 169 Sitze Ostpakistans."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "En parlamentarisk republik. Grundlagen antogs 4 november 1972; Wikipedias faktaruta anger 16 december 1972 som datum för den nuvarande grundlagen. Sheikh Mujibur Rahman ledde landet tills han mördades 1975. Efter militärstyre återinfördes parlamentarisk demokrati 1991.",
-       "en": "A parliamentary republic. The constitution was adopted on 4 November 1972; Wikipedia’s fact box gives 16 December 1972 as the date of the present constitution. Sheikh Mujibur Rahman led the country until he was murdered in 1975. After military rule parliamentary democracy was reinstated in 1991."
+       "en": "A parliamentary republic. The constitution was adopted on 4 November 1972; Wikipedia’s fact box gives 16 December 1972 as the date of the present constitution. Sheikh Mujibur Rahman led the country until he was murdered in 1975. After military rule parliamentary democracy was reinstated in 1991.",
+       "de": "Eine parlamentarische Republik. Die Verfassung wurde am 4. November 1972 angenommen; der Faktenkasten von Wikipedia nennt den 16. Dezember 1972 als Datum der heutigen Verfassung. Sheikh Mujibur Rahman führte das Land, bis er 1975 ermordet wurde. Nach der Militärherrschaft wurde 1991 die parlamentarische Demokratie wiedereingeführt."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Dhaka. Wikipedia anger ytan till 148 460 km², Wikidata till 147 570 km².",
-       "en": "Dhaka. Wikipedia gives the area as 148,460 km², Wikidata as 147,570 km²."
+       "en": "Dhaka. Wikipedia gives the area as 148,460 km², Wikidata as 147,570 km².",
+       "de": "Dhaka. Wikipedia gibt die Fläche mit 148.460 km² an, Wikidata mit 147.570 km²."
       }
      }
     ],
@@ -32233,15 +32323,18 @@
       "year": 1947,
       "label": {
        "sv": "1947",
-       "en": "1947"
+       "en": "1947",
+       "de": "1947"
       },
       "title": {
        "sv": "Östbengalen blir del av Pakistan",
-       "en": "East Bengal becomes part of Pakistan"
+       "en": "East Bengal becomes part of Pakistan",
+       "de": "Ostbengalen wird Teil Pakistans"
       },
       "text": {
        "sv": "Vid delningen av Brittiska Indien blir Östbengalen Pakistans östra och folkrikaste del.",
-       "en": "At the partition of British India East Bengal becomes Pakistan’s eastern and most populous part."
+       "en": "At the partition of British India East Bengal becomes Pakistan’s eastern and most populous part.",
+       "de": "Bei der Teilung Britisch-Indiens wird Ostbengalen der östliche und bevölkerungsreichste Teil Pakistans."
       },
       "sources": [
        "wp-bangladesh",
@@ -32252,22 +32345,26 @@
       ],
       "mapNote": {
        "sv": "Kartan räknar området till Pakistan 1947–1972.",
-       "en": "The map counts the area as part of Pakistan in 1947–1972."
+       "en": "The map counts the area as part of Pakistan in 1947–1972.",
+       "de": "Die Karte rechnet das Gebiet 1947–1972 zu Pakistan."
       }
      },
      {
       "year": 1971,
       "label": {
        "sv": "1971",
-       "en": "1971"
+       "en": "1971",
+       "de": "1971"
       },
       "title": {
        "sv": "Självständigheten utropas",
-       "en": "Independence is proclaimed"
+       "en": "Independence is proclaimed",
+       "de": "Die Unabhängigkeit wird ausgerufen"
       },
       "text": {
        "sv": "Pakistans armé slår till mot den bengaliska rörelsen natten till 26 mars 1971. Samma dag utropar Sheikh Mujibur Rahman Bangladeshs självständighet.",
-       "en": "Pakistan’s army cracks down on the Bengali movement during the night leading into 26 March 1971. On 26 March, Sheikh Mujibur Rahman proclaims Bangladesh’s independence."
+       "en": "Pakistan’s army cracks down on the Bengali movement during the night leading into 26 March 1971. On 26 March, Sheikh Mujibur Rahman proclaims Bangladesh’s independence.",
+       "de": "Pakistans Armee geht in der Nacht zum 26. März 1971 gegen die bengalische Bewegung vor. Am selben Tag ruft Sheikh Mujibur Rahman die Unabhängigkeit Bangladeschs aus."
       },
       "sources": [
        "wp-bangladesh",
@@ -32283,15 +32380,18 @@
       "year": 1971,
       "label": {
        "sv": "16 december 1971",
-       "en": "16 December 1971"
+       "en": "16 December 1971",
+       "de": "16. Dezember 1971"
       },
       "title": {
        "sv": "Segern",
-       "en": "The victory"
+       "en": "The victory",
+       "de": "Der Sieg"
       },
       "text": {
        "sv": "Efter nio månaders krig, då ett folkmord på bengaler ägde rum, kapitulerar Pakistan i Dhaka 16 december 1971.",
-       "en": "After nine months of war, during which a genocide of Bengalis took place, Pakistan surrenders in Dhaka on 16 December 1971."
+       "en": "After nine months of war, during which a genocide of Bengalis took place, Pakistan surrenders in Dhaka on 16 December 1971.",
+       "de": "Nach neun Monaten Krieg, in denen ein Völkermord an Bengalen stattfand, kapituliert Pakistan am 16. Dezember 1971 in Dhaka."
       },
       "sources": [
        "wp-bangladesh",
@@ -32302,22 +32402,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Bangladesh först från 1973.",
-       "en": "The map shows Bangladesh only from 1973."
+       "en": "The map shows Bangladesh only from 1973.",
+       "de": "Die Karte zeigt Bangladesch erst ab 1973."
       }
      },
      {
       "year": 1972,
       "label": {
        "sv": "1972",
-       "en": "1972"
+       "en": "1972",
+       "de": "1972"
       },
       "title": {
        "sv": "Grundlagen",
-       "en": "The constitution"
+       "en": "The constitution",
+       "de": "Die Verfassung"
       },
       "text": {
        "sv": "Bangladeshs grundlag antas 4 november 1972.",
-       "en": "Bangladesh’s constitution is adopted on 4 November 1972."
+       "en": "Bangladesh’s constitution is adopted on 4 November 1972.",
+       "de": "Bangladeschs Verfassung wird am 4. November 1972 angenommen."
       },
       "sources": [
        "wp-bangladesh"
@@ -32327,15 +32431,18 @@
       "year": 1975,
       "label": {
        "sv": "1975",
-       "en": "1975"
+       "en": "1975",
+       "de": "1975"
       },
       "title": {
        "sv": "Mujib mördas",
-       "en": "Mujib is murdered"
+       "en": "Mujib is murdered",
+       "de": "Mujib wird ermordet"
       },
       "text": {
        "sv": "Sheikh Mujibur Rahman, som lett landet sedan självständigheten, mördas 1975.",
-       "en": "Sheikh Mujibur Rahman, who has led the country since independence, is murdered in 1975."
+       "en": "Sheikh Mujibur Rahman, who has led the country since independence, is murdered in 1975.",
+       "de": "Sheikh Mujibur Rahman, der das Land seit der Unabhängigkeit geführt hat, wird 1975 ermordet."
       },
       "sources": [
        "wp-bangladesh"
@@ -32345,15 +32452,18 @@
       "year": 1991,
       "label": {
        "sv": "1991",
-       "en": "1991"
+       "en": "1991",
+       "de": "1991"
       },
       "title": {
        "sv": "Demokratin återinförs",
-       "en": "Democracy is reinstated"
+       "en": "Democracy is reinstated",
+       "de": "Die Demokratie wird wiedereingeführt"
       },
       "text": {
        "sv": "Militärdiktatorn Hussain Muhammad Ershad störtas i ett folkuppror 1990, och parlamentarisk demokrati återinförs 1991.",
-       "en": "The military dictator Hussain Muhammad Ershad is overthrown in a popular uprising in 1990, and parliamentary democracy is reinstated in 1991."
+       "en": "The military dictator Hussain Muhammad Ershad is overthrown in a popular uprising in 1990, and parliamentary democracy is reinstated in 1991.",
+       "de": "Der Militärdiktator Hussain Muhammad Ershad wird 1990 in einem Volksaufstand gestürzt, und 1991 wird die parlamentarische Demokratie wiedereingeführt."
       },
       "sources": [
        "wp-bangladesh"
@@ -32363,15 +32473,18 @@
       "year": 2024,
       "label": {
        "sv": "2024",
-       "en": "2024"
+       "en": "2024",
+       "de": "2024"
       },
       "title": {
        "sv": "Julirevolten",
-       "en": "The July Revolution"
+       "en": "The July Revolution",
+       "de": "Die Julirevolution"
       },
       "text": {
        "sv": "Efter ett uppror mot den auktoritära regeringen tvingas premiärminister Sheikh Hasina avgå och fly i augusti 2024.",
-       "en": "After an uprising against the authoritarian government Prime Minister Sheikh Hasina is forced to resign and flee in August 2024."
+       "en": "After an uprising against the authoritarian government Prime Minister Sheikh Hasina is forced to resign and flee in August 2024.",
+       "de": "Nach einem Aufstand gegen die autoritäre Regierung muss Premierministerin Sheikh Hasina im August 2024 zurücktreten und fliehen."
       },
       "sources": [
        "wp-bangladesh"
@@ -32380,7 +32493,8 @@
     ],
     "mapNote": {
      "sv": "Kartan visar Bangladesh först från 1973. Cliopatria räknar området till Pakistan till och med 1972, fast självständigheten utropades i mars 1971 och kriget slutade i december 1971.",
-     "en": "The map shows Bangladesh only from 1973. Cliopatria counts the area as part of Pakistan up to and including 1972, although independence was proclaimed in March 1971 and the war ended in December 1971."
+     "en": "The map shows Bangladesh only from 1973. Cliopatria counts the area as part of Pakistan up to and including 1972, although independence was proclaimed in March 1971 and the war ended in December 1971.",
+     "de": "Die Karte zeigt Bangladesch erst ab 1973. Cliopatria rechnet das Gebiet bis einschließlich 1972 zu Pakistan, obwohl die Unabhängigkeit im März 1971 ausgerufen wurde und der Krieg im Dezember 1971 endete."
     },
     "sources": [
      "wp-bangladesh",
@@ -32392,7 +32506,8 @@
     {
      "name": {
       "sv": "Dhaka",
-      "en": "Dhaka"
+      "en": "Dhaka",
+      "de": "Dhaka"
      },
      "wikidata": "Q1354",
      "at": [
@@ -32745,7 +32860,8 @@
    "id": "marathariket",
    "name": {
     "sv": "Marathariket",
-    "en": "Maratha Empire"
+    "en": "Maratha Empire",
+    "de": "Marathenreich"
    },
    "color": "#d06a2a",
    "from": 1677,
@@ -32756,7 +32872,8 @@
      "id": "marathariket",
      "name": {
       "sv": "Marathariket",
-      "en": "Maratha Empire"
+      "en": "Maratha Empire",
+      "de": "Marathenreich"
      },
      "sources": [
       "cliopatria"
@@ -32767,47 +32884,56 @@
    "facts": {
     "summary": {
      "sv": "Marathariket var ett rike i västra och mellersta Indien som Shivaji grundade 1674. Det växte på 1700-talet till en stormakt som tog Delhi, men förlorade vid Panipat 1761 och föll till britterna 1818.",
-     "en": "The Maratha Empire was an empire in western and central India that Shivaji founded in 1674. In the 18th century it grew into a great power that took Delhi, but lost at Panipat in 1761 and fell to the British in 1818."
+     "en": "The Maratha Empire was an empire in western and central India that Shivaji founded in 1674. In the 18th century it grew into a great power that took Delhi, but lost at Panipat in 1761 and fell to the British in 1818.",
+     "de": "Das Marathenreich war ein Reich im Westen und in der Mitte Indiens, das Shivaji 1674 gründete. Im 18. Jahrhundert wuchs es zu einer Großmacht heran, die Delhi einnahm, verlor aber 1761 bei Panipat und fiel 1818 an die Briten."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Shivaji kröntes till chhatrapati 6 juni 1674 och skapade en självständig marathisk stat med Raigad som huvudstad. Senare var Satara kungens säte och Pune peshwans.",
-       "en": "Shivaji was crowned chhatrapati on 6 June 1674 and created an independent Maratha state with Raigad as its capital. Later Satara was the king’s seat and Pune the peshwa’s."
+       "en": "Shivaji was crowned chhatrapati on 6 June 1674 and created an independent Maratha state with Raigad as its capital. Later Satara was the king’s seat and Pune the peshwa’s.",
+       "de": "Shivaji wurde am 6. Juni 1674 zum Chhatrapati gekrönt und schuf einen unabhängigen marathischen Staat mit Raigad als Hauptstadt. Später war Satara der Sitz des Königs und Pune der des Peschwas."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "Envälde fram till 1761. Därefter styrdes riket mer som ett förbund av furstar, med kungen som galjonsfigur. Den verkliga makten låg ofta hos peshwan, en sorts förste minister.",
-       "en": "Absolute rule until 1761. After that the empire was governed more as a confederation of princes, with the king as a figurehead. Real power often lay with the peshwa, a kind of prime minister."
+       "en": "Absolute rule until 1761. After that the empire was governed more as a confederation of princes, with the king as a figurehead. Real power often lay with the peshwa, a kind of prime minister.",
+       "de": "Alleinherrschaft bis 1761. Danach wurde das Reich eher als Bund von Fürsten regiert, mit dem König als Galionsfigur. Die wirkliche Macht lag oft beim Peschwa, einer Art Premierminister."
       }
      },
      {
       "label": {
        "sv": "Krigen",
-       "en": "The wars"
+       "en": "The wars",
+       "de": "Die Kriege"
       },
       "text": {
        "sv": "Mogulkejsaren Aurangzeb förde krig mot Marathas i Deckan 1680–1707. Marathas tog Delhi 1760 men förlorade mot afghanerna vid Panipat 1761. Tre krig mot britterna följde, och efter det tredje, 1817–1818, förlorade riket sin självständighet.",
-       "en": "The Mughal emperor Aurangzeb waged war against the Marathas in the Deccan in 1680–1707. The Marathas took Delhi in 1760 but lost to the Afghans at Panipat in 1761. Three wars against the British followed, and after the third, 1817–1818, the empire lost its independence."
+       "en": "The Mughal emperor Aurangzeb waged war against the Marathas in the Deccan in 1680–1707. The Marathas took Delhi in 1760 but lost to the Afghans at Panipat in 1761. Three wars against the British followed, and after the third, 1817–1818, the empire lost its independence.",
+       "de": "Der Mogulkaiser Aurangzeb führte 1680–1707 Krieg gegen die Marathen im Dekkan. Die Marathen nahmen 1760 Delhi ein, verloren aber 1761 bei Panipat gegen die Afghanen. Es folgten drei Kriege gegen die Briten, und nach dem dritten, 1817–1818, verlor das Reich seine Unabhängigkeit."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Raigad (1674–1689), Jinji (1689–1698) och Satara (1700–1818); peshwan satt i Pune 1728–1818. Som störst, omkring 1760, var riket cirka 2 500 000 km².",
-       "en": "Raigad (1674–1689), Jinji (1689–1698) and Satara (1700–1818); the peshwa sat in Pune in 1728–1818. At its largest, around 1760, the empire was about 2,500,000 km²."
+       "en": "Raigad (1674–1689), Jinji (1689–1698) and Satara (1700–1818); the peshwa sat in Pune in 1728–1818. At its largest, around 1760, the empire was about 2,500,000 km².",
+       "de": "Raigad (1674–1689), Jinji (1689–1698) und Satara (1700–1818); der Peschwa saß 1728–1818 in Pune. Auf dem Höhepunkt, um 1760, umfasste das Reich etwa 2.500.000 km²."
       }
      }
     ],
@@ -32816,15 +32942,18 @@
       "year": 1674,
       "label": {
        "sv": "1674",
-       "en": "1674"
+       "en": "1674",
+       "de": "1674"
       },
       "title": {
        "sv": "Shivaji krönes",
-       "en": "Shivaji is crowned"
+       "en": "Shivaji is crowned",
+       "de": "Shivaji wird gekrönt"
       },
       "text": {
        "sv": "Shivaji krönes till chhatrapati 6 juni 1674 och grundar en självständig marathisk stat med Raigad som huvudstad.",
-       "en": "Shivaji is crowned chhatrapati on 6 June 1674 and founds an independent Maratha state with Raigad as its capital."
+       "en": "Shivaji is crowned chhatrapati on 6 June 1674 and founds an independent Maratha state with Raigad as its capital.",
+       "de": "Shivaji wird am 6. Juni 1674 zum Chhatrapati gekrönt und gründet einen unabhängigen marathischen Staat mit Raigad als Hauptstadt."
       },
       "sources": [
        "wp-maratha-empire",
@@ -32832,22 +32961,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket först från 1677 och saknar det 1691–1717.",
-       "en": "The map shows the empire only from 1677 and lacks it in 1691–1717."
+       "en": "The map shows the empire only from 1677 and lacks it in 1691–1717.",
+       "de": "Die Karte zeigt das Reich erst ab 1677, und es fehlt 1691–1717."
       }
      },
      {
       "year": 1680,
       "label": {
        "sv": "1680",
-       "en": "1680"
+       "en": "1680",
+       "de": "1680"
       },
       "title": {
        "sv": "Krigen i Deckan",
-       "en": "The wars in the Deccan"
+       "en": "The wars in the Deccan",
+       "de": "Die Kriege im Dekkan"
       },
       "text": {
        "sv": "Aurangzeb för krig mot Marathas i Deckan 1680–1707, vilket kostar mogulriket mycket i både soldater och pengar.",
-       "en": "Aurangzeb wages war against the Marathas in the Deccan in 1680–1707, which costs the Mughal Empire dearly in both soldiers and money."
+       "en": "Aurangzeb wages war against the Marathas in the Deccan in 1680–1707, which costs the Mughal Empire dearly in both soldiers and money.",
+       "de": "Aurangzeb führt 1680–1707 Krieg gegen die Marathen im Dekkan, was das Mogulreich sowohl Soldaten als auch Geld kostet."
       },
       "sources": [
        "wp-maratha-empire"
@@ -32857,15 +32990,18 @@
       "year": 1713,
       "label": {
        "sv": "1713",
-       "en": "1713"
+       "en": "1713",
+       "de": "1713"
       },
       "title": {
        "sv": "Peshwan",
-       "en": "The Peshwa"
+       "en": "The Peshwa",
+       "de": "Der Peschwa"
       },
       "text": {
        "sv": "Balaji Vishwanath utses till peshwa 16 november 1713. Under hans son Baji Rao I växer riket kraftigt.",
-       "en": "Balaji Vishwanath is appointed peshwa on 16 November 1713. Under his son Baji Rao I the empire grows sharply."
+       "en": "Balaji Vishwanath is appointed peshwa on 16 November 1713. Under his son Baji Rao I the empire grows sharply.",
+       "de": "Balaji Vishwanath wird am 16. November 1713 zum Peschwa ernannt. Unter seinem Sohn Baji Rao I. wächst das Reich stark."
       },
       "sources": [
        "wp-maratha-empire"
@@ -32875,15 +33011,18 @@
       "year": 1760,
       "label": {
        "sv": "1760",
-       "en": "1760"
+       "en": "1760",
+       "de": "1760"
       },
       "title": {
        "sv": "Delhi intas",
-       "en": "Delhi is taken"
+       "en": "Delhi is taken",
+       "de": "Delhi wird eingenommen"
       },
       "text": {
        "sv": "Marathas under Sadashivrao Bhau intar Delhi i slutet av juli 1760, tillsammans med jatfursten Suraj Mal.",
-       "en": "The Marathas under Sadashivrao Bhau take Delhi in late July 1760, together with the Jat prince Suraj Mal."
+       "en": "The Marathas under Sadashivrao Bhau take Delhi in late July 1760, together with the Jat prince Suraj Mal.",
+       "de": "Die Marathen unter Sadashivrao Bhau nehmen Ende Juli 1760 zusammen mit dem Jat-Fürsten Suraj Mal Delhi ein."
       },
       "sources": [
        "wp-capture-delhi-1760",
@@ -32898,15 +33037,18 @@
       "year": 1761,
       "label": {
        "sv": "1761",
-       "en": "1761"
+       "en": "1761",
+       "de": "1761"
       },
       "title": {
        "sv": "Nederlaget vid Panipat",
-       "en": "The defeat at Panipat"
+       "en": "The defeat at Panipat",
+       "de": "Die Niederlage bei Panipat"
       },
       "text": {
        "sv": "Den 14 januari 1761 förlorar Marathas mot Ahmad Shah Durranis afghanska armé vid Panipat, och rikets snabba utbredning stannar av.",
-       "en": "On 14 January 1761 the Marathas lose to Ahmad Shah Durrani’s Afghan army at Panipat, and the empire’s rapid expansion comes to a halt."
+       "en": "On 14 January 1761 the Marathas lose to Ahmad Shah Durrani’s Afghan army at Panipat, and the empire’s rapid expansion comes to a halt.",
+       "de": "Am 14. Januar 1761 verlieren die Marathen bei Panipat gegen die afghanische Armee von Ahmad Schah Durrani, und die rasche Ausdehnung des Reichs kommt zum Stillstand."
       },
       "sources": [
        "wp-third-panipat",
@@ -32920,15 +33062,18 @@
       "year": 1772,
       "label": {
        "sv": "1772",
-       "en": "1772"
+       "en": "1772",
+       "de": "1772"
       },
       "title": {
        "sv": "Ett förbund",
-       "en": "A confederation"
+       "en": "A confederation",
+       "de": "Ein Bund"
       },
       "text": {
        "sv": "Efter peshwan Madhavrao I:s död 1772 går den marathiska makten nedåt, och riket blir mer ett förbund än ett imperium.",
-       "en": "After Peshwa Madhavrao I’s death in 1772 Maratha power goes downhill, and the empire becomes more a confederation than an empire."
+       "en": "After Peshwa Madhavrao I’s death in 1772 Maratha power goes downhill, and the empire becomes more a confederation than an empire.",
+       "de": "Nach dem Tod des Peschwas Madhavrao I. 1772 geht die Macht der Marathen zurück, und das Reich wird eher ein Bund als ein Imperium."
       },
       "sources": [
        "wp-maratha-empire"
@@ -32938,15 +33083,18 @@
       "year": 1818,
       "label": {
        "sv": "1818",
-       "en": "1818"
+       "en": "1818",
+       "de": "1818"
       },
       "title": {
        "sv": "Britterna tar över",
-       "en": "The British take over"
+       "en": "The British take over",
+       "de": "Die Briten übernehmen"
       },
       "text": {
        "sv": "I det tredje anglo-marathiska kriget förlorar Marathas sin självständighet. Peshwan förvisas, och kärnområdet med Pune hamnar under direkt brittiskt styre. Satara behåller en egen raja tills britterna tar över 1848.",
-       "en": "In the Third Anglo-Maratha War the Marathas lose their independence. The Peshwa is exiled, and the core area with Pune comes under direct British rule. Satara keeps a raja of its own until the British take over in 1848."
+       "en": "In the Third Anglo-Maratha War the Marathas lose their independence. The Peshwa is exiled, and the core area with Pune comes under direct British rule. Satara keeps a raja of its own until the British take over in 1848.",
+       "de": "Im Dritten Anglo-Marathischen Krieg verlieren die Marathen ihre Unabhängigkeit. Der Peschwa wird verbannt, und das Kerngebiet mit Pune kommt unter direkte britische Herrschaft. Satara behält bis zur Übernahme durch die Briten 1848 einen eigenen Radscha."
       },
       "sources": [
        "wp-maratha-empire",
@@ -32954,13 +33102,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar ett litet marathiskt område till och med 1845.",
-       "en": "The map shows a small Maratha area up to and including 1845."
+       "en": "The map shows a small Maratha area up to and including 1845.",
+       "de": "Die Karte zeigt bis einschließlich 1845 ein kleines marathisches Gebiet."
       }
      }
     ],
     "mapNote": {
      "sv": "Kartan visar riket 1677–1690 och 1718–1845, inte från 1674 som källorna. Den saknar riket 1691–1717 och visar efter 1819 bara ett litet område, fast källorna anger att riket föll 1818. Wikipedias infobox anger det tredje anglo-marathiska kriget till 1817–1819 och brödtexten till 1817–1818.",
-     "en": "The map shows the empire in 1677–1690 and 1718–1845, not from 1674 like the sources. It lacks the empire in 1691–1717 and after 1819 shows only a small area, although the sources say that the empire fell in 1818. Wikipedia’s infobox gives the Third Anglo-Maratha War as 1817–1819 and the body text as 1817–1818."
+     "en": "The map shows the empire in 1677–1690 and 1718–1845, not from 1674 like the sources. It lacks the empire in 1691–1717 and after 1819 shows only a small area, although the sources say that the empire fell in 1818. Wikipedia’s infobox gives the Third Anglo-Maratha War as 1817–1819 and the body text as 1817–1818.",
+     "de": "Die Karte zeigt das Reich 1677–1690 und 1718–1845, nicht ab 1674 wie die Quellen. Es fehlt 1691–1717, und nach 1819 wird nur ein kleines Gebiet gezeigt, obwohl die Quellen angeben, dass das Reich 1818 fiel. Die Infobox von Wikipedia nennt den Dritten Anglo-Marathischen Krieg mit 1817–1819 und der Fließtext mit 1817–1818."
     },
     "sources": [
      "wp-maratha-empire",
@@ -32972,7 +33122,8 @@
     {
      "name": {
       "sv": "Raigad",
-      "en": "Raigad"
+      "en": "Raigad",
+      "de": "Raigad"
      },
      "wikidata": "Q3626515",
      "at": [
@@ -32990,7 +33141,8 @@
     {
      "name": {
       "sv": "Jinji",
-      "en": "Jinji (Gingee)"
+      "en": "Jinji (Gingee)",
+      "de": "Jinji"
      },
      "wikidata": "Q3536493",
      "at": [
@@ -33006,13 +33158,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Källan kallar Jinji huvudstad i praktiken (de facto).",
-      "en": "The source calls Jinji the de facto capital."
+      "en": "The source calls Jinji the de facto capital.",
+      "de": "Die Quelle nennt Jinji die faktische Hauptstadt (de facto)."
      }
     },
     {
      "name": {
       "sv": "Satara",
-      "en": "Satara"
+      "en": "Satara",
+      "de": "Satara"
      },
      "wikidata": "Q581562",
      "at": [
@@ -33028,7 +33182,8 @@
      "review": "source-checked",
      "note": {
       "sv": "Kungens säte. Peshwan, rikets förste minister, satt i Pune 1728–1818.",
-      "en": "The king’s seat. The Peshwa, the empire’s prime minister, sat in Pune in 1728–1818."
+      "en": "The king’s seat. The Peshwa, the empire’s prime minister, sat in Pune in 1728–1818.",
+      "de": "Sitz des Königs. Der Peschwa, der Premierminister des Reichs, saß 1728–1818 in Pune."
      }
     }
    ]
