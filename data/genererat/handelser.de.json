@@ -2844,6 +2844,9 @@
 "pong-atari":{"place":{"de":"USA"},"title":{"de":"Atari bringt das Arcade-Spiel Pong heraus"},"note":{"title":{"de":"Der Ort ist das Land"}}},
 "space-invaders-taito":{"place":{"de":"Japan"},"title":{"de":"Taito bringt das Arcade-Spiel Space Invaders heraus"},"note":{"title":{"de":"Drei Daten im Frühjahr und Sommer 1978"}}},
 "la-noire-sembene-1966":{"place":{"de":"Dakar, Senegal, und Antibes, Frankreich (Schauplätze des Films)"},"title":{"de":"Ousmane Sembène dreht den Film „La Noire de…“ (Black Girl)"},"note":{"title":{"de":"Zu wissen"}}},
+"stillahavsspelen-suva-1963":{"place":{"de":"Suva, Fidschi"},"title":{"de":"Die ersten Südpazifikspiele finden in Suva statt"},"note":{"title":{"de":"Zur Datierung"}}},
+"ganefo-jakarta-1963":{"place":{"de":"Gelora Bung Karno, Jakarta, Indonesien"},"title":{"de":"GANEFO, die Spiele der aufstrebenden Kräfte, findet in Jakarta statt"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
+"rumble-in-the-jungle-kinshasa-1974":{"place":{"de":"Stade du 20 Mai, Kinshasa, Zaire (heute DR Kongo)"},"title":{"de":"Rumble in the Jungle: Ali gegen Foreman in Kinshasa"},"note":{"title":{"de":"Zu wissen"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -3177,5 +3180,12 @@
 "cyklonen-idai-2019":{"place":{"de":"Beira, Mosambik (auch Simbabwe, Malawi und Madagaskar)"},"title":{"de":"Der Zyklon Idai trifft Mosambik, Simbabwe und Malawi"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "living-in-bondage-hemmavideo":{"place":{"de":"Nigeria"},"title":{"de":"Living in Bondage wird als Heimvideo ein Erfolg"},"note":{"title":{"de":"Der Ort ist das Land"}}},
 "tetris-moskva":{"place":{"de":"Moskau, Sowjetunion (wo sich die Kopien verbreiteten)"},"title":{"de":"Alexei Paschitnow erschafft Tetris"},"note":{"title":{"de":"1984 oder 1985"}}},
-"m-pesa-lanseras-2007":{"place":{"de":"Kenia"},"title":{"de":"M-Pesa startet in Kenia"},"note":{"title":{"de":"Zur Datierung"}}}
+"m-pesa-lanseras-2007":{"place":{"de":"Kenia"},"title":{"de":"M-Pesa startet in Kenia"},"note":{"title":{"de":"Zur Datierung"}}},
+"nawal-el-moutawakel-guld-1984":{"place":{"de":"Los Angeles Memorial Coliseum, Los Angeles, USA"},"title":{"de":"Nawal El Moutawakel gewinnt den ersten olympischen 400-m-Hürdenlauf der Frauen"},"note":{"title":{"de":"Zu wissen"}}},
+"cathy-freeman-guld-sydney-2000":{"place":{"de":"Sydney, Australien"},"title":{"de":"Cathy Freeman gewinnt Olympia-Gold über 400 m in Sydney"},"note":{"title":{"de":"Zur Datierung"}}},
+"fotbolls-vm-2002-sydkorea-japan":{"place":{"de":"Südkorea und Japan (Finale im International Stadium, Yokohama)"},"title":{"de":"Die Fußball-WM 2002 findet in Südkorea und Japan statt"},"note":{"title":{"de":"Zum Ort"}}},
+"aflw-premiarmatch-melbourne-2017":{"place":{"de":"Ikon Park, Melbourne, Australien"},"title":{"de":"Das erste Punktspiel der AFL Women’s wird in Melbourne ausgetragen"},"note":{"title":{"de":"Zum Ort"}}},
+"pyeongchang-enad-korea-2018":{"place":{"de":"Olympiastadion Pyeongchang, Pyeongchang, Südkorea"},"title":{"de":"Nord- und Südkorea marschieren bei den Winterspielen in Pyeongchang gemeinsam ein"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
+"bal-forsta-matchen-kigali-2021":{"place":{"de":"Kigali Arena, Kigali, Ruanda"},"title":{"de":"Das erste Spiel der Basketball Africa League wird in Kigali ausgetragen"},"note":{"title":{"de":"Zu wissen"}}},
+"cykel-vm-kigali-2025":{"place":{"de":"Kigali, Ruanda"},"title":{"de":"Die Straßenrad-WM findet in Kigali statt, die erste in Afrika"},"note":{"title":{"de":"Zu wissen"}}}
 }}

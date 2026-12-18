@@ -636,6 +636,47 @@
       ],
       "sources": [],
       "review": "source-checked"
+    },
+    {
+      "id": "manniskoarter",
+      "icon": "torches",
+      "name": {
+        "sv": "Människoarter",
+        "en": "Human species",
+        "de": "Menschenarten",
+        "es": "Especies humanas",
+        "fr": "Espèces humaines"
+      },
+      "intro": {
+        "sv": "Här finns de människoarter som globen har ett daterat fynd av. Välj en art för att se när och var fyndet gjordes. Tiden som visas är fyndets, inte artens: en art kan ha funnits både före och efter sina fynd, och fynden är få och svåra att datera. Kartan visar Människans spridning.",
+        "en": "These are the human species for which the globe has a dated find. Choose a species to see when and where the find was made. The time shown is that of the find, not of the species: a species may have existed both before and after its finds, and finds are few and hard to date. The map shows Human dispersal.",
+        "de": "Hier finden Sie die Menschenarten, von denen der Globus einen datierten Fund hat. Wählen Sie eine Art, um zu sehen, wann und wo der Fund gemacht wurde. Die angezeigte Zeit ist die des Funds, nicht die der Art: Eine Art kann vor und nach ihren Funden existiert haben, und Funde sind selten und schwer zu datieren. Die Karte zeigt die Ausbreitung des Menschen.",
+        "es": "Aquí están las especies humanas de las que el globo tiene un hallazgo fechado. Elija una especie para ver cuándo y dónde se hizo el hallazgo. El tiempo mostrado es el del hallazgo, no el de la especie: una especie puede haber existido antes y después de sus hallazgos, y los hallazgos son pocos y difíciles de fechar. El mapa muestra la dispersión humana.",
+        "fr": "Voici les espèces humaines dont le globe possède une découverte datée. Choisissez une espèce pour voir quand et où la découverte a été faite. Le temps indiqué est celui de la découverte, non celui de l’espèce : une espèce a pu exister avant et après ses découvertes, et les découvertes sont rares et difficiles à dater. La carte montre la dispersion humaine."
+      },
+      "events": [],
+      "species": [
+        "denisovaner",
+        "homo-erectus",
+        "homo-floresiensis",
+        "homo-luzonensis",
+        "sapiens",
+        "neandertalare",
+        "arkaisk-manniska"
+      ],
+      "view": "spridning",
+      "sources": [
+        "curnoe-2025-gua-dagang",
+        "detroit-2019-homo-luzonensis",
+        "harvati-2022-homo-mlp",
+        "heydari-guran-2021-bawa-yawan",
+        "indriati-2011-solo-terrace",
+        "kaifu-2024-mata-menge",
+        "mijares-2010-callao",
+        "rizal-2020-ngandong",
+        "xia-2024-baishiya"
+      ],
+      "review": "source-checked"
     }
   ]
 }

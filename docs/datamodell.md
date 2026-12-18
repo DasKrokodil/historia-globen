@@ -345,6 +345,8 @@ Exemplet nedan är en **platshållare**: introduktionen är inte skriven och tem
 - `name` och `intro` har alla fem språk; en översättning ändrar aldrig fakta.
 - **Varning, inte fel:** färre än tre världsdelar bland de synliga händelserna (`region()` i `js/model.js`), eftersom varje paket ska ha innehåll från flera världsdelar ([docs/referens/versionsplan.md](referens/versionsplan.md), Versionsplan); och händelser som börjar före tidslinjens början (se nedan).
 
+**Artstema (`species`, #3722, beslut [2026-12-18-artstema-3722.md](beslut/2026-12-18-artstema-3722.md)):** ett tema kan i stället för händelser ha fältet `species`, en lista med id ur `data/arter.json`. Då är `events` en tom lista (schemat: `species` kräver `events` med `maxItems` 0, annars minst 5 händelser), varje id ska finnas i `arter.json` och minst en art ska synas (källkontrollerad). Ett artstema har inga händelsemarkörer och ingen koppling till händelser: globen visar inga händelser, `view: spridning` slår på kartan, och kortet visar artbrickor i stället för Innehåll. Året klipps till tidslinjens gränser (`clampYear`); en art med fynd före reglagets början visar det verkliga årtalet och noten *börjar före tidslinjens början*. Arterna räknas i menyn ("7 arter · …") och artstemat står först i listan.
+
 ### Hur ett tema väljs i Fokus
 
 1. **Fokusmenyn** får fliken **Teman** bredvid Krig, Riken, Försvunna länder, Religioner och Resor (#543), och temana syns i fliken Alla och i sökningen (#311), som söker i `name` på alla språk. Raden visar namnet, antalet synliga händelser och spannet ("12 händelser · 2200 f.Kr.–1989").

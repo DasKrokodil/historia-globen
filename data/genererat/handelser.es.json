@@ -2844,6 +2844,9 @@
 "pong-atari":{"place":{"es":"Estados Unidos"},"title":{"es":"Atari lanza el juego de arcade Pong"},"note":{"title":{"es":"El lugar es el país"}}},
 "space-invaders-taito":{"place":{"es":"Japón"},"title":{"es":"Taito lanza el juego de arcade Space Invaders"},"note":{"title":{"es":"Tres fechas en primavera y verano de 1978"}}},
 "la-noire-sembene-1966":{"place":{"es":"Dakar, Senegal, y Antibes, Francia (escenarios de la película)"},"title":{"es":"Ousmane Sembène rueda la película La noire de…"},"note":{"title":{"es":"Conviene saber"}}},
+"stillahavsspelen-suva-1963":{"place":{"es":"Suva, Fiyi"},"title":{"es":"Se celebran en Suva los primeros Juegos del Pacífico Sur"},"note":{"title":{"es":"Sobre la fecha"}}},
+"ganefo-jakarta-1963":{"place":{"es":"Gelora Bung Karno, Yakarta, Indonesia"},"title":{"es":"Se celebran en Yakarta los GANEFO, los Juegos de las Nuevas Fuerzas Emergentes"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"rumble-in-the-jungle-kinshasa-1974":{"place":{"es":"Stade du 20 Mai, Kinsasa, Zaire (hoy RD del Congo)"},"title":{"es":"Rumble in the Jungle: Ali contra Foreman en Kinsasa"},"note":{"title":{"es":"Conviene saber"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -3177,5 +3180,12 @@
 "cyklonen-idai-2019":{"place":{"es":"Beira, Mozambique (también Zimbabue, Malaui y Madagascar)"},"title":{"es":"El ciclón Idai golpea Mozambique, Zimbabue y Malaui"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "living-in-bondage-hemmavideo":{"place":{"es":"Nigeria"},"title":{"es":"Living in Bondage triunfa como vídeo doméstico"},"note":{"title":{"es":"El lugar es el país"}}},
 "tetris-moskva":{"place":{"es":"Moscú, Unión Soviética (donde se difundieron las copias)"},"title":{"es":"Alexéi Pázhitnov crea el Tetris"},"note":{"title":{"es":"1984 o 1985"}}},
-"m-pesa-lanseras-2007":{"place":{"es":"Kenia"},"title":{"es":"Se lanza M-Pesa en Kenia"},"note":{"title":{"es":"Sobre la fecha"}}}
+"m-pesa-lanseras-2007":{"place":{"es":"Kenia"},"title":{"es":"Se lanza M-Pesa en Kenia"},"note":{"title":{"es":"Sobre la fecha"}}},
+"nawal-el-moutawakel-guld-1984":{"place":{"es":"Los Angeles Memorial Coliseum, Los Ángeles, EE. UU."},"title":{"es":"Nawal El Moutawakel gana los primeros 400 m vallas femeninos olímpicos"},"note":{"title":{"es":"Conviene saber"}}},
+"cathy-freeman-guld-sydney-2000":{"place":{"es":"Sídney, Australia"},"title":{"es":"Cathy Freeman gana el oro olímpico en los 400 m en Sídney"},"note":{"title":{"es":"Sobre la fecha"}}},
+"fotbolls-vm-2002-sydkorea-japan":{"place":{"es":"Corea del Sur y Japón (final en el International Stadium, Yokohama)"},"title":{"es":"El Mundial de fútbol de 2002 se celebra en Corea del Sur y Japón"},"note":{"title":{"es":"Sobre el lugar"}}},
+"aflw-premiarmatch-melbourne-2017":{"place":{"es":"Ikon Park, Melbourne, Australia"},"title":{"es":"Se juega en Melbourne el primer partido oficial de la AFL Women’s"},"note":{"title":{"es":"Sobre el lugar"}}},
+"pyeongchang-enad-korea-2018":{"place":{"es":"Estadio Olímpico de Pyeongchang, Pyeongchang, Corea del Sur"},"title":{"es":"Corea del Norte y Corea del Sur desfilan juntas en los Juegos de Invierno de Pyeongchang"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"bal-forsta-matchen-kigali-2021":{"place":{"es":"Kigali Arena, Kigali, Ruanda"},"title":{"es":"Se juega en Kigali el primer partido de la Basketball Africa League"},"note":{"title":{"es":"Conviene saber"}}},
+"cykel-vm-kigali-2025":{"place":{"es":"Kigali, Ruanda"},"title":{"es":"El Mundial de ciclismo en ruta se celebra en Kigali, el primero en África"},"note":{"title":{"es":"Conviene saber"}}}
 }}
