@@ -10,7 +10,7 @@
     "maps": {
       "type": "object",
       "required": ["moon"],
-      "properties": { "moon": { "$ref": "#/$defs/map" } }
+      "properties": { "moon": { "$ref": "#/$defs/map" }, "mars": { "$ref": "#/$defs/map" } }
     },
     "items": {
       "type": "array",
@@ -20,7 +20,7 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "eventId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "body": { "enum": ["moon"] },
+          "body": { "enum": ["moon", "mars"] },
           "coord": {
             "type": "array", "minItems": 2,
             "items": { "type": "number", "minimum": -180, "maximum": 180 }

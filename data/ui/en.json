@@ -1514,5 +1514,15 @@
   "tour.resume.changed": "The journey has changed since you were last here. You will start from the beginning.",
   "tour.resume.complete": "You have already completed this journey.",
   "tour.resume.began": "You have already begun this journey.",
-  "tour.resume.notSaved": "This journey is not saved on this device. You can still travel, but you will start over next time."
+  "tour.resume.notSaved": "This journey is not saved on this device. You can still travel, but you will start over next time.",
+  "space.showMars": "Show on Mars",
+  "space.showLabelMars": "Show on Mars: {title}",
+  "space.bandMars": "Mars · a place beyond Earth",
+  "space.mapAltMars": "Map of the whole surface of Mars, laid out flat, in artistically chosen colours and not to scale; areas near the poles are stretched from east to west. Marked place: {places}.",
+  "space.loadingMars": "Loading the map of Mars…",
+  "space.announceMars": "Mars is shown. Marked place: {name}, {type}.",
+  "space.noTimeMars": "The timeline slider does not change the map of Mars.",
+  "sources.spacePlaceMars": "The site on Mars: {name} ({title})",
+  "sources.marsMap": "The map of Mars in the Mars view",
+  "review.subject.Platsen på Mars": "Site on Mars"
 }

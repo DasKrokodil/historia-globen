@@ -1514,5 +1514,15 @@
   "tour.resume.changed": "Le voyage a changé depuis ta dernière visite. Tu recommences depuis le début.",
   "tour.resume.complete": "Tu as déjà terminé ce voyage.",
   "tour.resume.began": "Tu as déjà commencé ce voyage.",
-  "tour.resume.notSaved": "Le voyage n'est pas enregistré sur cet appareil. Tu peux voyager quand même, mais tu recommenceras la prochaine fois."
+  "tour.resume.notSaved": "Le voyage n'est pas enregistré sur cet appareil. Tu peux voyager quand même, mais tu recommenceras la prochaine fois.",
+  "space.showMars": "Afficher sur Mars",
+  "space.showLabelMars": "Afficher sur Mars : {title}",
+  "space.bandMars": "Mars · un lieu hors de la Terre",
+  "space.mapAltMars": "Carte de toute la surface de Mars, mise à plat, aux couleurs choisies de façon artistique et pas à l’échelle ; les régions proches des pôles sont étirées d’est en ouest. Site marqué : {places}.",
+  "space.loadingMars": "Chargement de la carte de Mars…",
+  "space.announceMars": "Mars est affichée. Site marqué : {name}, {type}.",
+  "space.noTimeMars": "Le curseur de la frise ne modifie pas la carte de Mars.",
+  "sources.spacePlaceMars": "Le site sur Mars : {name} ({title})",
+  "sources.marsMap": "La carte de Mars dans la vue de Mars",
+  "review.subject.Platsen på Mars": "Site sur Mars"
 }
