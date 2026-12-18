@@ -9895,7 +9895,6 @@
     {"id": "wp-wolfsburg", "title": "Wolfsburg – Wikipedia", "url": "https://en.wikipedia.org/wiki/Wolfsburg", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-guldengroschen", "title": "Guldengroschen – Wikipedia", "url": "https://en.wikipedia.org/wiki/Guldengroschen", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-hall-in-tirol", "title": "Hall in Tirol – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hall_in_Tirol", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-almedalen-week", "title": "Almedalen Week – Wikipedia", "url": "https://en.wikipedia.org/wiki/Almedalen_Week", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-malbork-castle", "title": "Malbork Castle – Wikipedia", "url": "https://en.wikipedia.org/wiki/Malbork_Castle", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-minsk", "title": "Minsk – Wikipedia", "url": "https://en.wikipedia.org/wiki/Minsk", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-saint-petersburg", "title": "Saint Petersburg – Wikipedia", "url": "https://en.wikipedia.org/wiki/Saint_Petersburg", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
@@ -9907,6 +9906,7 @@
     {"id": "wp-new-orleans", "title": "New Orleans – Wikipedia", "url": "https://en.wikipedia.org/wiki/New_Orleans", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-battle-of-trenton", "title": "Battle of Trenton – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Trenton", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-oklahoma-city-bombing", "title": "Oklahoma City bombing – Wikipedia", "url": "https://en.wikipedia.org/wiki/Oklahoma_City_bombing", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-1886-charleston-earthquake", "title": "1886 Charleston earthquake – Wikipedia", "url": "https://en.wikipedia.org/wiki/1886_Charleston_earthquake", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-1886-charleston-earthquake", "title": "1886 Charleston earthquake – Wikipedia", "url": "https://en.wikipedia.org/wiki/1886_Charleston_earthquake", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-almedalen-week", "title": "Almedalen Week – Wikipedia", "url": "https://en.wikipedia.org/wiki/Almedalen_Week", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }
