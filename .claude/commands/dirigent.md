@@ -88,9 +88,11 @@ bara `user.login` du kör som), och räkna inte de som bara ändrar `tests/`, do
 - Vid gränsfel (kvot): pusha allt som finns, kommentera i issuet och avsluta.
 
 ## Avsluta
-Kort rapport på svenska till DasKrokodil i chatten: vad som är klart (PR och länkar), vad som väntar (gren), vad som
-hoppades över och varför, vilka beslut du behöver från honom, vilka issues som kan stängas, ungefärlig tokenförbrukning om du
-ser den, och **alltid de två sista raderna**:
+Rapporten i chatten (beslut 2026-12-18) består av bara de två raderna nedan, var och en en gång, och inget annat: vad som är klart
+syns i pull requesterna, och en sammanfattning, regelförklaringar eller upprepningar hör inte hemma i tråden. Behöver du ett beslut
+eller ett godkännande av DasKrokodil står frågan som ett eget stycke före de två raderna.
+
+**Alltid, och bara, dessa två rader:**
 
 ```
 Nya issues skapade: ja, #… / nej (inga nya skapades i den här körningen)
