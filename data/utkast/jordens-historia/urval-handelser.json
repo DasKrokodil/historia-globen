@@ -9,7 +9,7 @@
   "PBDB:s tidsskala (ICS-skalan som PBDB återger, CC0) ger gränsvärden för perioder; Wikidata (CC0) ger händelsetid där den finns (P585 tidpunkt, P580/P582 start/slut, P571 bildades) med Wikidatas precision.",
   "Där källorna skiljer sig står det i 'skiljer'. Inget har höjts över draft."
  ],
- "kallkontroll_2026_12_18": "Öppnade 2026-12-18 (#3775): ICS International Chronostratigraphic Chart v2026/06 (CC BY 4.0, gränsvärdena), Burgess m.fl. 2017 (Nature Communications, CC BY 4.0, perm–trias) och Marshall 2023 (Cambridge Prisms: Extinction, CC BY 4.0, krita–paleogen och listan över de fem stora). Fält kallkontroll sitter bara på de fem utdöendena; övriga 14 är inte öppnade mot en källa än och förblir draft. review_forslag är bara ett förslag, läses inte av appen.",
+ "kallkontroll_2026_12_18": "Öppnade 2026-12-18 (#3775): ICS International Chronostratigraphic Chart v2026/06 (CC BY 4.0, gränsvärdena), Burgess m.fl. 2017 (Nature Communications, CC BY 4.0, perm–trias) och Marshall 2023 (Cambridge Prisms: Extinction, CC BY 4.0, krita–paleogen och listan över de fem stora). Fält kallkontroll sitter på de fem utdöendena och, från omgång 2 (2026-12-18, Oliveira m.fl. 2023 och Yang m.fl. 2025, båda CC BY 4.0), på snöbollsjorden och ediacarafaunan (source-checked som förslag); övriga händelser är inte öppnade mot en källa än och förblir draft. review_forslag är bara ett förslag, läses inte av appen.",
  "kallor": {
   "pbdb_tidsskala": "pbdb-tidsskala.json, hämtad 2026-12-11, licens CC0 (https://creativecommons.org/publicdomain/zero/1.0/)",
   "wikidata": "wikidata-teman-1.json, hämtad 2026-12-11, licens CC0",
@@ -52,6 +52,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 720, "yngst": 635}, "anm": "Kryogenium (period)"}
    ],
    "skiljer": "Omstritt: hypotesen om att jorden var helt frusen bestrids av en del forskare (isfri ekvatorzon eller 'slushball'). Märks 'Omstritt' enligt #1518.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "yang-2025-neoproterozoic-timescale", "oppnad": "2026-12-18", "varde": "Sturtian: början 717,4 ± 0,2 till 716,9 ± 0,4 Ma (NV Kanada); slut senast 663,03 ± 0,11 Ma (Sydaustralien, maximiålder) och före 659 Ma i Sydkina. Marinoan: slut cirka 635 Ma (634,57 ± 0,88 och 635,23 ± 0,57 Ma i Sydkina); artikeln skriver att Marinoans början inte är väl bestämd med radioisotopdatering"}], "jamforelse": "Sturtian 717–660 stämmer med artikeln (början cirka 717, slut mellan cirka 663 och 659). Marinoans slut 635 stämmer. Wikipedias 650 för Marinoans början stöds inte av artikeln, som säger att den inte är väl bestämd: skrivs som 'slut cirka 635 Ma' utan början.", "saknas": "en öppen källa som dateras Marinoans början, och en öppen källa för själva hypotesen om en helfrusen jord (omstridd; texten ska säga det).", "review_forslag": "source-checked"},
    "bilder": ["File:Snowball Huronian.jpg"]
   },
   {
@@ -75,7 +76,8 @@
     {"kalla": "Wikipedia", "alder_ma": {"aldst": 635, "yngst": 538.8}, "anm": "levde under ediacarium; en föreslagen snabb diversifiering ('Avalon-explosionen') cirka 575"},
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 635, "yngst": 538.8}, "anm": "Ediacarium (period)"}
    ],
-   "skiljer": null,
+   "skiljer": "Wikipedia och PBDB anger ediacarium (635–538,8 Ma), men den period fynden hör till är inte detsamma som tiden då faunan finns: de daterade fossilförande lagren ligger mellan cirka 574 och 538,6 Ma. Skriv spannet ur lagren, inte periodens.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "yang-2025-neoproterozoic-timescale", "oppnad": "2026-12-18", "varde": "tre sammansättningar av makrofossil: Avalon 574,17 ± 0,19 till 564,13 ± 0,20 Ma (Newfoundland), Vita havet 557,28 ± 0,14 och 552,96 ± 0,19 Ma (askskikt), Nama med övre gräns < 538,74 Ma (cloudinider) och < 538,57 Ma (mjukkroppade); Dickinsonia och Kimberella i lagren runt 557 Ma"}, {"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns ediacarium–kambrium 538,8 Ma (ICS: nedre gräns för kambrium)"}], "jamforelse": "De daterade lagren (cirka 574 till före 538,6 Ma) ligger inom ediacarium (635–538,8), men faunans äldsta daterade fynd är cirka 574 Ma, inte 635. Wikipedias 'Avalon-explosionen cirka 575' stämmer med Avalon-daterna (574,17).", "saknas": "en öppen källa som anger var de äldsta ediacarafossilen finns före 574 Ma, om sådana finns; spannet skrivs som 'cirka 574 till 538,6 Ma enligt daterade lager'.", "review_forslag": "source-checked"},
    "bilder": ["File:DickinsoniaCostata.jpg"]
   },
   {
@@ -187,7 +189,7 @@
    ],
    "skiljer": null,
    "anm": "Hittades inte som Wikidata-post i hämtningen (ingen Q-id). Slås upp separat före bygget.",
-   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns trias–jura 201,4 ± 0,2 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "nämner end-Triassic som ett av de fem stora; ger ingen egen ålder"}], "jamforelse": "Stämmer med PBDB (201,4). Periodgränsen, inte utdöendets egen datering.", "saknas": "Wikidata-post (qid saknas) och en öppen artikel som dateras utdöendet (vulkanismen i CAMP) före source-checked.", "review_forslag": "draft"},
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns trias–jura 201,4 ± 0,2 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "nämner end-Triassic som ett av de fem stora; ger ingen egen ålder"}, {"kalla": "oliveira-2023-camp-ete", "oppnad": "2026-12-18", "varde": "havets utdöende 201,51 ± 0,15 Ma och landlivets utdöende 201,564 ± 0,015 Ma (återgivna ur tidigare studier i artikeln); CAMP-vulkanism i Brasilien 201,579 ± 0,057 Ma och Kanada 201,464 ± 0,017 Ma"}], "jamforelse": "Stämmer: ICS-gränsen trias–jura 201,4 ± 0,2 Ma och PBDB 201,4 ligger nära utdöendets 201,5 Ma inom osäkerheten. Gränsen är en stratigrafisk gräns, utdöendets egen datering är cirka 201,5 Ma.", "saknas": "Wikidata-post (qid saknas; ska slås upp före bygget). Orsaken (CAMP-vulkanismen) beskrivs i artikeln som 'ledande hypotes', inte som bevisad: skrivs så.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
