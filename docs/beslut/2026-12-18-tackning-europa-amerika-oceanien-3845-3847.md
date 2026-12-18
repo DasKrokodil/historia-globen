@@ -72,3 +72,15 @@ Tre av fyra regioner med fyra händelser får en femte:
 Kandidat som inte byggdes: Windwardöarna (Tahiti). Artiklarna om Gauguin och Papeete anger i ingressen varken datum eller plats för en händelse som kan byggas, och den öppnade artikeln om Gauguinmuseet gäller ett museum, inte en tidpunkt. Kan tas när en öppnad källa finns.
 
 **Följdändring:** Fiji har nu tio synliga händelser. Provet `tests/viktiga-platser.test.mjs` kräver minst en markerad händelse (`major`) för en plats med fler än nio, så att uppspelningen inte pausar vid alla. Fijis självständighet 1970 (`fiji-blir-sjalvstandigt`) har därför fått `"major": true`. Urvalet av vilka händelser som är markerade är historikerns (#1620) och kan ändras av DasKrokodil.
+
+### Omgång 3, Europa: tunna kandidater (Del av #3845)
+
+Tre regioner som redan hade fem eller fler händelser men bara två tidsperioder får en händelse från en tredje period, så att de inte längre räknas som tunna:
+
+| Region | Händelse |
+|---|---|
+| Moskva | Moskva nämns för första gången 1147 |
+| Bern | Bern grundas (troligen) 1191 |
+| Tiranë prefektur | Tirana grundas 1614 |
+
+Kandidater som inte byggdes: Schlesiens vojvodskap (Jasna Góra: artikelns ingress anger inget grundår), Florens (artikeln om översvämningen 1966 gick inte att hämta) och Attica (redan 15 händelser).
