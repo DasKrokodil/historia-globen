@@ -27377,7 +27377,8 @@
    "modernState": true,
    "name": {
     "sv": "USA",
-    "en": "United States"
+    "en": "United States",
+    "de": "USA"
    },
    "color": "#4a7ab8",
    "from": 1776,
@@ -27407,7 +27408,8 @@
      "id": "usa",
      "name": {
       "sv": "USA",
-      "en": "United States"
+      "en": "United States",
+      "de": "USA"
      },
      "sources": [
       "cliopatria"
@@ -27418,47 +27420,56 @@
    "facts": {
     "summary": {
      "sv": "USA (Amerikas förenta stater) är en förbundsrepublik i Nordamerika. Landet förklarade sig självständigt från Storbritannien 1776 och växte sedan västerut genom köp, bosättning och erövring av land som europeiska makter och ursprungsfolk kontrollerade.",
-     "en": "The USA (the United States of America) is a federal republic in North America. The country declared its independence from Britain in 1776 and then grew westward through purchase, settlement and conquest of land that European powers and Indigenous peoples controlled."
+     "en": "The USA (the United States of America) is a federal republic in North America. The country declared its independence from Britain in 1776 and then grew westward through purchase, settlement and conquest of land that European powers and Indigenous peoples controlled.",
+     "de": "Die USA (Vereinigte Staaten von Amerika) sind eine Bundesrepublik in Nordamerika. Das Land erklärte sich 1776 von Großbritannien unabhängig und dehnte sich dann durch Kauf, Besiedlung und Eroberung von Land, das europäische Mächte und indigene Völker kontrollierten, nach Westen aus."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "De tretton kolonierna förklarade sig självständiga i juli 1776, mitt under frihetskriget 1775–1783. Freden i Paris 1783 gav landet internationellt erkännande och land västerut till Mississippifloden.",
-       "en": "The Thirteen Colonies declared independence in July 1776, in the midst of the War of Independence of 1775–1783. The Peace of Paris in 1783 gave the country international recognition and land westward to the Mississippi River."
+       "en": "The Thirteen Colonies declared independence in July 1776, in the midst of the War of Independence of 1775–1783. The Peace of Paris in 1783 gave the country international recognition and land westward to the Mississippi River.",
+       "de": "Die Dreizehn Kolonien erklärten im Juli 1776 mitten im Unabhängigkeitskrieg von 1775–1783 ihre Unabhängigkeit. Der Frieden von Paris 1783 brachte dem Land die internationale Anerkennung und Land westwärts bis zum Mississippi."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "Konfederationsartiklarna gällde 1781–1789. Författningen från 1787 trädde i kraft 1789 och gjorde landet till en förbundsrepublik med tre maktgrenar. George Washington blev den förste presidenten.",
-       "en": "The Articles of Confederation were in force in 1781–1789. The constitution of 1787 took effect in 1789 and made the country a federal republic with three branches of power. George Washington became the first president."
+       "en": "The Articles of Confederation were in force in 1781–1789. The constitution of 1787 took effect in 1789 and made the country a federal republic with three branches of power. George Washington became the first president.",
+       "de": "Die Konföderationsartikel galten 1781–1789. Die Verfassung von 1787 trat 1789 in Kraft und machte das Land zu einer Bundesrepublik mit drei Gewalten. George Washington wurde der erste Präsident."
       }
      },
      {
       "label": {
        "sv": "Inbördeskriget",
-       "en": "The civil war"
+       "en": "The civil war",
+       "de": "Der Bürgerkrieg"
       },
       "text": {
        "sv": "Elva sydstater bröt sig ur 1861 och bildade Amerikas konfedererade stater. USA vann kriget 1865, landet enades igen och slaveriet avskaffades.",
-       "en": "Eleven southern states seceded in 1861 and formed the Confederate States of America. The United States won the war in 1865, the country was united again and slavery was abolished."
+       "en": "Eleven southern states seceded in 1861 and formed the Confederate States of America. The United States won the war in 1865, the country was united again and slavery was abolished.",
+       "de": "Elf Südstaaten traten 1861 aus und bildeten die Konföderierten Staaten von Amerika. Die USA gewannen den Krieg 1865, das Land wurde wieder vereint, und die Sklaverei wurde abgeschafft."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Washington, D.C. Ytan anges till mellan 9 629 091 och 9 866 624 km², beroende på hur den räknas.",
-       "en": "Washington, D.C. The area is given as between 9,629,091 and 9,866,624 km², depending on how it is counted."
+       "en": "Washington, D.C. The area is given as between 9,629,091 and 9,866,624 km², depending on how it is counted.",
+       "de": "Washington, D.C. Die Fläche wird je nach Berechnung mit 9.629.091 bis 9.866.624 km² angegeben."
       }
      }
     ],
@@ -27467,15 +27478,18 @@
       "year": 1776,
       "label": {
        "sv": "1776",
-       "en": "1776"
+       "en": "1776",
+       "de": "1776"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Lee-resolutionen 2 juli 1776 förklarar kolonierna självständiga, och självständighetsförklaringen antas två dagar senare.",
-       "en": "The Lee Resolution of 2 July 1776 declares the colonies independent, and the Declaration of Independence is adopted two days later."
+       "en": "The Lee Resolution of 2 July 1776 declares the colonies independent, and the Declaration of Independence is adopted two days later.",
+       "de": "Die Lee-Resolution vom 2. Juli 1776 erklärt die Kolonien für unabhängig, und die Unabhängigkeitserklärung wird zwei Tage später angenommen."
       },
       "sources": [
        "wp-united-states"
@@ -27488,15 +27502,18 @@
       "year": 1783,
       "label": {
        "sv": "1783",
-       "en": "1783"
+       "en": "1783",
+       "de": "1783"
       },
       "title": {
        "sv": "Freden i Paris",
-       "en": "The Peace of Paris"
+       "en": "The Peace of Paris",
+       "de": "Der Frieden von Paris"
       },
       "text": {
        "sv": "Storbritannien erkänner USA, som får land västerut till Mississippifloden, norrut till dagens Kanada och söderut till spanska Florida.",
-       "en": "Britain recognises the United States, which gets land westward to the Mississippi River, northward to present-day Canada and southward to Spanish Florida."
+       "en": "Britain recognises the United States, which gets land westward to the Mississippi River, northward to present-day Canada and southward to Spanish Florida.",
+       "de": "Großbritannien erkennt die USA an, die Land westwärts bis zum Mississippi, nordwärts bis zum heutigen Kanada und südwärts bis zum spanischen Florida erhalten."
       },
       "sources": [
        "wp-united-states"
@@ -27506,59 +27523,70 @@
       "year": 1803,
       "label": {
        "sv": "1803",
-       "en": "1803"
+       "en": "1803",
+       "de": "1803"
       },
       "title": {
        "sv": "Louisianaköpet",
-       "en": "The Louisiana Purchase"
+       "en": "The Louisiana Purchase",
+       "de": "Der Louisiana Purchase"
       },
       "text": {
        "sv": "Köpet av Louisiana från Frankrike nästan fördubblar landets yta. Spanien avträder Florida 1819.",
-       "en": "The purchase of Louisiana from France almost doubles the country’s area. Spain cedes Florida in 1819."
+       "en": "The purchase of Louisiana from France almost doubles the country’s area. Spain cedes Florida in 1819.",
+       "de": "Der Kauf von Louisiana von Frankreich verdoppelt die Fläche des Landes fast. Spanien tritt 1819 Florida ab."
       },
       "sources": [
        "wp-united-states"
       ],
       "mapNote": {
        "sv": "Kartan visar ingen fördubbling 1803: ytan växer stegvis, från cirka 1,2 till 2,1 miljoner km² 1803–1823.",
-       "en": "The map shows no doubling in 1803: the area grows in steps, from about 1.2 to 2.1 million km² in 1803–1823."
+       "en": "The map shows no doubling in 1803: the area grows in steps, from about 1.2 to 2.1 million km² in 1803–1823.",
+       "de": "Die Karte zeigt 1803 keine Verdopplung: Die Fläche wächst schrittweise, 1803–1823 von etwa 1,2 auf 2,1 Millionen km²."
       }
      },
      {
       "year": 1848,
       "label": {
        "sv": "1848",
-       "en": "1848"
+       "en": "1848",
+       "de": "1848"
       },
       "title": {
        "sv": "Kriget mot Mexiko",
-       "en": "The war against Mexico"
+       "en": "The war against Mexico",
+       "de": "Der Krieg gegen Mexiko"
       },
       "text": {
        "sv": "USA annekterar Texas 1845 och får Oregon 1846. Efter kriget 1846–1848 erkänner Mexiko USA:s rätt till Texas, New Mexico och Kalifornien.",
-       "en": "The United States annexes Texas in 1845 and gets Oregon in 1846. After the war of 1846–1848 Mexico recognises the United States’ right to Texas, New Mexico and California."
+       "en": "The United States annexes Texas in 1845 and gets Oregon in 1846. After the war of 1846–1848 Mexico recognises the United States’ right to Texas, New Mexico and California.",
+       "de": "Die USA annektieren 1845 Texas und erhalten 1846 Oregon. Nach dem Krieg von 1846–1848 erkennt Mexiko den Anspruch der USA auf Texas, New Mexico und Kalifornien an."
       },
       "sources": [
        "wp-united-states"
       ],
       "mapNote": {
        "sv": "Kartan visar ytan öka från cirka 3,0 till 3,5 miljoner km² 1846.",
-       "en": "The map shows the area increasing from about 3.0 to 3.5 million km² in 1846."
+       "en": "The map shows the area increasing from about 3.0 to 3.5 million km² in 1846.",
+       "de": "Die Karte zeigt, wie die Fläche 1846 von etwa 3,0 auf 3,5 Millionen km² zunimmt."
       }
      },
      {
       "year": 1861,
       "label": {
        "sv": "1861",
-       "en": "1861"
+       "en": "1861",
+       "de": "1861"
       },
       "title": {
        "sv": "Inbördeskriget",
-       "en": "The civil war"
+       "en": "The civil war",
+       "de": "Der Bürgerkrieg"
       },
       "text": {
        "sv": "Elva sydstater bryter sig ur och bildar Amerikas konfedererade stater. Kriget varar till 1865.",
-       "en": "Eleven southern states secede and form the Confederate States of America. The war lasts until 1865."
+       "en": "Eleven southern states secede and form the Confederate States of America. The war lasts until 1865.",
+       "de": "Elf Südstaaten treten aus und bilden die Konföderierten Staaten von Amerika. Der Krieg dauert bis 1865."
       },
       "sources": [
        "wp-united-states"
@@ -27568,66 +27596,78 @@
       ],
       "mapNote": {
        "sv": "Kartan visar USA utan sydstaterna 1861–1865, och ytan sjunker från cirka 4,2 till 2,5 miljoner km² 1861.",
-       "en": "The map shows the United States without the southern states in 1861–1865, and the area falls from about 4.2 to 2.5 million km² in 1861."
+       "en": "The map shows the United States without the southern states in 1861–1865, and the area falls from about 4.2 to 2.5 million km² in 1861.",
+       "de": "Die Karte zeigt die USA 1861–1865 ohne die Südstaaten, und die Fläche sinkt 1861 von etwa 4,2 auf 2,5 Millionen km²."
       }
      },
      {
       "year": 1867,
       "label": {
        "sv": "1867",
-       "en": "1867"
+       "en": "1867",
+       "de": "1867"
       },
       "title": {
        "sv": "Alaska",
-       "en": "Alaska"
+       "en": "Alaska",
+       "de": "Alaska"
       },
       "text": {
        "sv": "Alaska köps från Ryssland.",
-       "en": "Alaska is bought from Russia."
+       "en": "Alaska is bought from Russia.",
+       "de": "Alaska wird von Russland gekauft."
       },
       "sources": [
        "wp-united-states"
       ],
       "mapNote": {
        "sv": "Kartan visar ytan öka till cirka 5,7 miljoner km² 1866 och 7,9 miljoner km² 1868.",
-       "en": "The map shows the area increasing to about 5.7 million km² in 1866 and 7.9 million km² in 1868."
+       "en": "The map shows the area increasing to about 5.7 million km² in 1866 and 7.9 million km² in 1868.",
+       "de": "Die Karte zeigt, wie die Fläche 1866 auf etwa 5,7 Millionen km² und 1868 auf 7,9 Millionen km² zunimmt."
       }
      },
      {
       "year": 1898,
       "label": {
        "sv": "1898",
-       "en": "1898"
+       "en": "1898",
+       "de": "1898"
       },
       "title": {
        "sv": "Hawaii och kriget mot Spanien",
-       "en": "Hawaii and the war against Spain"
+       "en": "Hawaii and the war against Spain",
+       "de": "Hawaii und der Krieg gegen Spanien"
       },
       "text": {
        "sv": "Hawaii annekteras. Samma år avträder Spanien Puerto Rico, Filippinerna och Guam efter förlusten i kriget mot USA.",
-       "en": "Hawaii is annexed. The same year Spain cedes Puerto Rico, the Philippines and Guam after losing the war against the United States."
+       "en": "Hawaii is annexed. The same year Spain cedes Puerto Rico, the Philippines and Guam after losing the war against the United States.",
+       "de": "Hawaii wird annektiert. Im selben Jahr tritt Spanien nach der Niederlage im Krieg gegen die USA Puerto Rico, die Philippinen und Guam ab."
       },
       "sources": [
        "wp-united-states"
       ],
       "mapNote": {
        "sv": "Kartan visar bara en liten ökning 1898.",
-       "en": "The map shows only a small increase in 1898."
+       "en": "The map shows only a small increase in 1898.",
+       "de": "Die Karte zeigt 1898 nur eine kleine Zunahme."
       }
      },
      {
       "year": 1941,
       "label": {
        "sv": "1941",
-       "en": "1941"
+       "en": "1941",
+       "de": "1941"
       },
       "title": {
        "sv": "Andra världskriget",
-       "en": "The Second World War"
+       "en": "The Second World War",
+       "de": "Der Zweite Weltkrieg"
       },
       "text": {
        "sv": "Japan anfaller Pearl Harbor, och USA går in i andra världskriget på de allierades sida.",
-       "en": "Japan attacks Pearl Harbor, and the United States enters the Second World War on the Allied side."
+       "en": "Japan attacks Pearl Harbor, and the United States enters the Second World War on the Allied side.",
+       "de": "Japan greift Pearl Harbor an, und die USA treten auf der Seite der Alliierten in den Zweiten Weltkrieg ein."
       },
       "sources": [
        "wp-united-states"
@@ -27637,22 +27677,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar ytan öka till cirka 12 miljoner km² 1941–1945.",
-       "en": "The map shows the area increasing to about 12 million km² in 1941–1945."
+       "en": "The map shows the area increasing to about 12 million km² in 1941–1945.",
+       "de": "Die Karte zeigt, wie die Fläche 1941–1945 auf etwa 12 Millionen km² zunimmt."
       }
      },
      {
       "year": 1946,
       "label": {
        "sv": "1946",
-       "en": "1946"
+       "en": "1946",
+       "de": "1946"
       },
       "title": {
        "sv": "Filippinerna självständiga",
-       "en": "The Philippines independent"
+       "en": "The Philippines independent",
+       "de": "Die Philippinen werden unabhängig"
       },
       "text": {
        "sv": "Filippinerna blir helt självständiga 4 juli 1946. Puerto Rico och Guam förblir amerikanska territorier.",
-       "en": "The Philippines becomes fully independent on 4 July 1946. Puerto Rico and Guam remain American territories."
+       "en": "The Philippines becomes fully independent on 4 July 1946. Puerto Rico and Guam remain American territories.",
+       "de": "Die Philippinen werden am 4. Juli 1946 völlig unabhängig. Puerto Rico und Guam bleiben amerikanische Territorien."
       },
       "sources": [
        "wp-united-states"
@@ -27683,7 +27727,8 @@
     {
      "name": {
       "sv": "New York",
-      "en": "New York City"
+      "en": "New York City",
+      "de": "New York City"
      },
      "wikidata": "Q60",
      "at": [
@@ -27699,13 +27744,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Åren kommer bara från Wikidata; faktarutans källa nämner bara Washington, D.C.",
-      "en": "The years come only from Wikidata; the fact box’s source mentions only Washington, D.C."
+      "en": "The years come only from Wikidata; the fact box’s source mentions only Washington, D.C.",
+      "de": "Die Jahre stammen nur von Wikidata; die Quelle des Faktenkastens nennt nur Washington, D.C."
      }
     },
     {
      "name": {
       "sv": "Philadelphia",
-      "en": "Philadelphia"
+      "en": "Philadelphia",
+      "de": "Philadelphia"
      },
      "wikidata": "Q1345",
      "at": [
@@ -27721,13 +27768,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Åren kommer bara från Wikidata; faktarutans källa nämner bara Washington, D.C.",
-      "en": "The years come only from Wikidata; the fact box’s source mentions only Washington, D.C."
+      "en": "The years come only from Wikidata; the fact box’s source mentions only Washington, D.C.",
+      "de": "Die Jahre stammen nur von Wikidata; die Quelle des Faktenkastens nennt nur Washington, D.C."
      }
     },
     {
      "name": {
       "sv": "Washington, D.C.",
-      "en": "Washington, D.C."
+      "en": "Washington, D.C.",
+      "de": "Washington, D.C."
      },
      "wikidata": "Q61",
      "at": [
@@ -27747,7 +27796,8 @@
    "id": "amerikas-konfedererade-stater",
    "name": {
     "sv": "Amerikas konfedererade stater",
-    "en": "Confederate States of America"
+    "en": "Confederate States of America",
+    "de": "Konföderierte Staaten von Amerika"
    },
    "color": "#8c7f6a",
    "from": 1861,
@@ -27758,7 +27808,8 @@
      "id": "amerikas-konfedererade-stater",
      "name": {
       "sv": "Amerikas konfedererade stater",
-      "en": "Confederate States of America"
+      "en": "Confederate States of America",
+      "de": "Konföderierte Staaten von Amerika"
      },
      "sources": [
       "cliopatria"
@@ -27775,7 +27826,8 @@
      {
       "name": {
        "sv": "USA (sydstaterna som bröt sig ur)",
-       "en": "The United States (the southern states that seceded)"
+       "en": "The United States (the southern states that seceded)",
+       "de": "USA (die Südstaaten, die austraten)"
       },
       "group": "usa",
       "wikidata": "Q30"
@@ -27785,7 +27837,8 @@
      {
       "name": {
        "sv": "USA",
-       "en": "The United States"
+       "en": "The United States",
+       "de": "USA"
       },
       "group": "usa",
       "wikidata": "Q30"
@@ -27793,7 +27846,8 @@
     ],
     "note": {
      "sv": "Wikipedia och Wikidata anger båda 1861–1865: bildandet 8 februari 1861 och upplösningen i maj 1865, när de flesta styrkorna hade gett upp. Wikidata anger USA som efterträdare men bara Republiken Mississippi som föregångare; enligt Wikipedia bildades konfederationen av sydstater som hade brutit sig ur USA.",
-     "en": "Wikipedia and Wikidata both give 1861–1865: the formation on 8 February 1861 and the dissolution in May 1865, when most of the forces had surrendered. Wikidata gives the United States as successor but only the Republic of Mississippi as predecessor; according to Wikipedia the Confederacy was formed by southern states that had seceded from the United States."
+     "en": "Wikipedia and Wikidata both give 1861–1865: the formation on 8 February 1861 and the dissolution in May 1865, when most of the forces had surrendered. Wikidata gives the United States as successor but only the Republic of Mississippi as predecessor; according to Wikipedia the Confederacy was formed by southern states that had seceded from the United States.",
+     "de": "Wikipedia und Wikidata nennen beide 1861–1865: die Gründung am 8. Februar 1861 und die Auflösung im Mai 1865, als die meisten Streitkräfte kapituliert hatten. Wikidata nennt die USA als Nachfolger, aber nur die Republik Mississippi als Vorgänger; laut Wikipedia wurde die Konföderation von Südstaaten gebildet, die aus den USA ausgetreten waren."
     },
     "sources": [
      "wp-confederate-states",
@@ -27804,57 +27858,68 @@
    "facts": {
     "summary": {
      "sv": "Amerikas konfedererade stater var en republik i södra USA 1861–1865. Den bildades av delstater som bröt sig ur USA för att skydda slaveriet, och erkändes aldrig som självständig stat, varken av andra länder eller av USA.",
-     "en": "The Confederate States of America was a republic in the southern United States in 1861–1865. It was formed by states that seceded from the United States to protect slavery, and was never recognised as an independent state, either by other countries or by the United States."
+     "en": "The Confederate States of America was a republic in the southern United States in 1861–1865. It was formed by states that seceded from the United States to protect slavery, and was never recognised as an independent state, either by other countries or by the United States.",
+     "de": "Die Konföderierten Staaten von Amerika waren 1861–1865 eine Republik im Süden der USA. Sie wurde von Bundesstaaten gebildet, die aus den USA austraten, um die Sklaverei zu schützen, und wurde weder von anderen Ländern noch von den USA je als unabhängiger Staat anerkannt."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Sju sydstater bildade konfederationen 8 februari 1861, efter att Abraham Lincoln valts till president. Efter anfallet på Fort Sumter i april 1861 anslöt fyra till: Virginia, Arkansas, Tennessee och North Carolina.",
-       "en": "Seven southern states formed the Confederacy on 8 February 1861, after Abraham Lincoln had been elected president. After the attack on Fort Sumter in April 1861 four more joined: Virginia, Arkansas, Tennessee and North Carolina."
+       "en": "Seven southern states formed the Confederacy on 8 February 1861, after Abraham Lincoln had been elected president. After the attack on Fort Sumter in April 1861 four more joined: Virginia, Arkansas, Tennessee and North Carolina.",
+       "de": "Sieben Südstaaten bildeten die Konföderation am 8. Februar 1861, nachdem Abraham Lincoln zum Präsidenten gewählt worden war. Nach dem Angriff auf Fort Sumter im April 1861 schlossen sich vier weitere an: Virginia, Arkansas, Tennessee und North Carolina."
       }
      },
      {
       "label": {
        "sv": "Varför",
-       "en": "Why"
+       "en": "Why",
+       "de": "Warum"
       },
       "text": {
        "sv": "Historikerna är i stort sett eniga om att slaveriet var huvudskälet till utbrytningen. Myten om \"den förlorade saken\" (Lost Cause), som förnekar det, avvisas av forskningen.",
-       "en": "Historians are largely agreed that slavery was the main reason for secession. The myth of the “Lost Cause”, which denies this, is rejected by scholarship."
+       "en": "Historians are largely agreed that slavery was the main reason for secession. The myth of the “Lost Cause”, which denies this, is rejected by scholarship.",
+       "de": "Die Historiker sind sich weitgehend einig, dass die Sklaverei der Hauptgrund für den Austritt war. Der Mythos der „verlorenen Sache“ (Lost Cause), der das bestreitet, wird von der Forschung zurückgewiesen."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Efter fyra års krig hade de flesta av sydstaternas styrkor kapitulerat eller slutat strida i maj 1865. Den viktigaste kapitulationen var general Robert E. Lees 9 april 1865. Delstaterna togs sedan åter in i kongressen, var och en efter att ha godkänt det trettonde tillägget till författningen, som förbjöd slaveriet.",
-       "en": "After four years of war most of the Confederate forces had surrendered or stopped fighting by May 1865. The most important surrender was General Robert E. Lee’s on 9 April 1865. The states were then readmitted to Congress, each after approving the Thirteenth Amendment to the Constitution, which banned slavery."
+       "en": "After four years of war most of the Confederate forces had surrendered or stopped fighting by May 1865. The most important surrender was General Robert E. Lee’s on 9 April 1865. The states were then readmitted to Congress, each after approving the Thirteenth Amendment to the Constitution, which banned slavery.",
+       "de": "Nach vier Jahren Krieg hatten die meisten Streitkräfte der Südstaaten im Mai 1865 kapituliert oder die Kämpfe eingestellt. Die wichtigste Kapitulation war die von General Robert E. Lee am 9. April 1865. Die Staaten wurden dann wieder in den Kongress aufgenommen, jeder nachdem er den 13. Zusatzartikel zur Verfassung gebilligt hatte, der die Sklaverei verbot."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Montgomery i Alabama från februari till maj 1861, sedan Richmond i Virginia.",
-       "en": "Montgomery in Alabama from February to May 1861, then Richmond in Virginia."
+       "en": "Montgomery in Alabama from February to May 1861, then Richmond in Virginia.",
+       "de": "Montgomery in Alabama von Februar bis Mai 1861, danach Richmond in Virginia."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Stridsflaggan: ett brett blått sankt andreaskors med vit kant och vita stjärnor på röd botten, ett förslag till nationsflagga som avvisades och i stället blev arméns stridsflagga. Den var aldrig sydstaternas nationsflagga, men den ingick i de två senare nationsflaggorna (1863–1865) och är i dag sydstaternas mest kända symbol. Efter kriget har den använts mitt i politiska, kulturella och rasmässiga kontroverser i USA. Den första nationsflaggan var \"Stars and Bars\" (1861–1863).",
-       "en": "The battle flag: a broad blue Saint Andrew’s cross with a white border and white stars on a red field, a proposal for a national flag that was rejected and instead became the army’s battle flag. It was never the Confederacy’s national flag, but it was included in the two later national flags (1863–1865) and is today the South’s best-known symbol. After the war it has been used amid political, cultural and racial controversies in the United States. The first national flag was the “Stars and Bars” (1861–1863)."
+       "en": "The battle flag: a broad blue Saint Andrew’s cross with a white border and white stars on a red field, a proposal for a national flag that was rejected and instead became the army’s battle flag. It was never the Confederacy’s national flag, but it was included in the two later national flags (1863–1865) and is today the South’s best-known symbol. After the war it has been used amid political, cultural and racial controversies in the United States. The first national flag was the “Stars and Bars” (1861–1863).",
+       "de": "Die Kampfflagge: ein breites blaues Andreaskreuz mit weißem Rand und weißen Sternen auf rotem Grund, ein Vorschlag für eine Nationalflagge, der abgelehnt wurde und stattdessen die Kampfflagge der Armee wurde. Sie war nie die Nationalflagge der Südstaaten, ging aber in die beiden späteren Nationalflaggen (1863–1865) ein und ist heute das bekannteste Symbol der Südstaaten. Nach dem Krieg wurde sie inmitten politischer, kultureller und rassenbezogener Kontroversen in den USA verwendet. Die erste Nationalflagge war die „Stars and Bars“ (1861–1863)."
       }
      }
     ],
@@ -27863,15 +27928,18 @@
       "year": 1861,
       "label": {
        "sv": "1861",
-       "en": "1861"
+       "en": "1861",
+       "de": "1861"
       },
       "title": {
        "sv": "Utbrytningen",
-       "en": "The secession"
+       "en": "The secession",
+       "de": "Der Austritt"
       },
       "text": {
        "sv": "Sju sydstater bildar konfederationen 8 februari 1861. Efter anfallet på Fort Sumter i april ansluter fyra till, och huvudstaden flyttas till Richmond.",
-       "en": "Seven southern states form the Confederacy on 8 February 1861. After the attack on Fort Sumter in April four more join, and the capital is moved to Richmond."
+       "en": "Seven southern states form the Confederacy on 8 February 1861. After the attack on Fort Sumter in April four more join, and the capital is moved to Richmond.",
+       "de": "Sieben Südstaaten bilden die Konföderation am 8. Februar 1861. Nach dem Angriff auf Fort Sumter im April schließen sich vier weitere an, und die Hauptstadt wird nach Richmond verlegt."
       },
       "sources": [
        "wp-confederate-states"
@@ -27884,15 +27952,18 @@
       "year": 1862,
       "label": {
        "sv": "1862",
-       "en": "1862"
+       "en": "1862",
+       "de": "1862"
       },
       "title": {
        "sv": "Värnplikt",
-       "en": "Conscription"
+       "en": "Conscription",
+       "de": "Wehrpflicht"
       },
       "text": {
        "sv": "Sydstaternas ledning inför en centralregering i Richmond och den första inkallelsen, 16 april 1862.",
-       "en": "The Confederate leadership introduces a central government in Richmond and the first draft, on 16 April 1862."
+       "en": "The Confederate leadership introduces a central government in Richmond and the first draft, on 16 April 1862.",
+       "de": "Die Führung der Südstaaten führt eine Zentralregierung in Richmond und am 16. April 1862 die erste Einberufung ein."
       },
       "sources": [
        "wp-confederate-states"
@@ -27902,15 +27973,18 @@
       "year": 1865,
       "label": {
        "sv": "1865",
-       "en": "1865"
+       "en": "1865",
+       "de": "1865"
       },
       "title": {
        "sv": "Kapitulationen",
-       "en": "The surrender"
+       "en": "The surrender",
+       "de": "Die Kapitulation"
       },
       "text": {
        "sv": "General Robert E. Lee kapitulerar 9 april 1865, och i maj har de flesta av sydstaternas styrkor gett upp.",
-       "en": "General Robert E. Lee surrenders on 9 April 1865, and by May most of the Confederate forces have given up."
+       "en": "General Robert E. Lee surrenders on 9 April 1865, and by May most of the Confederate forces have given up.",
+       "de": "General Robert E. Lee kapituliert am 9. April 1865, und im Mai haben die meisten Streitkräfte der Südstaaten aufgegeben."
       },
       "sources": [
        "wp-confederate-states"
@@ -27922,7 +27996,8 @@
     ],
     "mapNote": {
      "sv": "Källorna anger 1861–1865, som kartan. Kartan visar sydstaternas område krympa från cirka 1,7 miljoner km² 1861 till 1,1 miljoner km² 1865.",
-     "en": "The sources give 1861–1865, like the map. The map shows the Confederate territory shrinking from about 1.7 million km² in 1861 to 1.1 million km² in 1865."
+     "en": "The sources give 1861–1865, like the map. The map shows the Confederate territory shrinking from about 1.7 million km² in 1861 to 1.1 million km² in 1865.",
+     "de": "Die Quellen nennen 1861–1865, wie die Karte. Die Karte zeigt, wie das Gebiet der Südstaaten von etwa 1,7 Millionen km² im Jahr 1861 auf 1,1 Millionen km² im Jahr 1865 schrumpft."
     },
     "sources": [
      "wp-confederate-states",
@@ -27935,7 +28010,8 @@
     {
      "name": {
       "sv": "Montgomery",
-      "en": "Montgomery"
+      "en": "Montgomery",
+      "de": "Montgomery"
      },
      "wikidata": "Q29364",
      "at": [
@@ -27953,7 +28029,8 @@
     {
      "name": {
       "sv": "Richmond",
-      "en": "Richmond"
+      "en": "Richmond",
+      "de": "Richmond"
      },
      "wikidata": "Q43421",
      "at": [
@@ -27974,7 +28051,8 @@
    "modernState": true,
    "name": {
     "sv": "Mexiko",
-    "en": "Mexico"
+    "en": "Mexico",
+    "de": "Mexiko"
    },
    "color": "#2f9a74",
    "from": 1822,
@@ -28004,7 +28082,8 @@
      "id": "forsta-mexikanska-kejsardomet",
      "name": {
       "sv": "Första mexikanska kejsardömet",
-      "en": "First Mexican Empire"
+      "en": "First Mexican Empire",
+      "de": "Erstes Mexikanisches Kaiserreich"
      },
      "sources": [
       "cliopatria"
@@ -28015,7 +28094,8 @@
      "id": "mexikanska-forbundsrepubliken",
      "name": {
       "sv": "Mexikanska förbundsrepubliken",
-      "en": "Mexican Federal Republic"
+      "en": "Mexican Federal Republic",
+      "de": "Mexikanische Bundesrepublik"
      },
      "sources": [
       "cliopatria"
@@ -28026,7 +28106,8 @@
      "id": "centralistiska-republiken-mexiko",
      "name": {
       "sv": "Centralistiska republiken Mexiko",
-      "en": "Centralist Republic of Mexico"
+      "en": "Centralist Republic of Mexico",
+      "de": "Zentralistische Republik Mexiko"
      },
      "sources": [
       "cliopatria"
@@ -28037,7 +28118,8 @@
      "id": "andra-mexikanska-kejsardomet",
      "name": {
       "sv": "Andra mexikanska kejsardömet",
-      "en": "Second Mexican Empire"
+      "en": "Second Mexican Empire",
+      "de": "Zweites Mexikanisches Kaiserreich"
      },
      "sources": [
       "cliopatria"
@@ -28048,7 +28130,8 @@
      "id": "mexiko",
      "name": {
       "sv": "Mexiko",
-      "en": "Mexico"
+      "en": "Mexico",
+      "de": "Mexiko"
      },
      "sources": [
       "cliopatria"
@@ -28059,47 +28142,56 @@
    "facts": {
     "summary": {
      "sv": "Mexiko är en förbundsrepublik i Nordamerika med huvudstaden Mexico City. Landet blev självständigt från Spanien 1821 och förlorade nästan halva sitt område i kriget mot USA 1846–1848.",
-     "en": "Mexico is a federal republic in North America with Mexico City as its capital. The country became independent from Spain in 1821 and lost almost half its territory in the war against the United States in 1846–1848."
+     "en": "Mexico is a federal republic in North America with Mexico City as its capital. The country became independent from Spain in 1821 and lost almost half its territory in the war against the United States in 1846–1848.",
+     "de": "Mexiko ist eine Bundesrepublik in Nordamerika mit der Hauptstadt Mexiko-Stadt. Das Land wurde 1821 von Spanien unabhängig und verlor im Krieg gegen die USA 1846–1848 fast die Hälfte seines Gebiets."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Prästen Miguel Hidalgo inledde frihetskriget 1810 med Grito de Dolores. Kriget varade till 1821, då den siste spanske vicekungen skrev under fördraget i Córdoba 24 augusti.",
-       "en": "The priest Miguel Hidalgo began the war of independence in 1810 with the Grito de Dolores. The war lasted until 1821, when the last Spanish viceroy signed the Treaty of Córdoba on 24 August."
+       "en": "The priest Miguel Hidalgo began the war of independence in 1810 with the Grito de Dolores. The war lasted until 1821, when the last Spanish viceroy signed the Treaty of Córdoba on 24 August.",
+       "de": "Der Priester Miguel Hidalgo eröffnete den Unabhängigkeitskrieg 1810 mit dem Grito de Dolores. Der Krieg dauerte bis 1821, als der letzte spanische Vizekönig am 24. August den Vertrag von Córdoba unterzeichnete."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "Först ett kejsardöme under Agustín I (1822–1823), sedan en förbundsrepublik från 1824. Santa Anna gjorde landet centralstyrt 1835, vilket ledde till inbördeskrig och till att bland annat Texas förklarade sig självständigt. 1864–1867 var landet åter ett kejsardöme, under Maximilian av Habsburg och med stöd av Frankrike.",
-       "en": "First an empire under Agustín I (1822–1823), then a federal republic from 1824. Santa Anna made the country centralised in 1835, which led to civil war and to, among other things, Texas declaring independence. In 1864–1867 the country was again an empire, under Maximilian of Habsburg and with the support of France."
+       "en": "First an empire under Agustín I (1822–1823), then a federal republic from 1824. Santa Anna made the country centralised in 1835, which led to civil war and to, among other things, Texas declaring independence. In 1864–1867 the country was again an empire, under Maximilian of Habsburg and with the support of France.",
+       "de": "Zuerst ein Kaiserreich unter Agustín I. (1822–1823), dann ab 1824 eine Bundesrepublik. Santa Anna machte das Land 1835 zentralistisch, was zu einem Bürgerkrieg und unter anderem dazu führte, dass Texas sich für unabhängig erklärte. 1864–1867 war das Land wieder ein Kaiserreich, unter Maximilian von Habsburg und mit Unterstützung Frankreichs."
       }
      },
      {
       "label": {
        "sv": "Revolutionen",
-       "en": "The Revolution"
+       "en": "The Revolution",
+       "de": "Die Revolution"
       },
       "text": {
        "sv": "Revolutionen 1910–1920 började med uppror mot Porfirio Díaz efter valfusket 1910. Den gav grundlagen från 1917, som fortfarande gäller. Enligt källan dödade kriget 900 000 av landets 15 miljoner invånare.",
-       "en": "The revolution of 1910–1920 began with a revolt against Porfirio Díaz after the electoral fraud of 1910. It produced the constitution of 1917, which is still in force. According to the source the war killed 900,000 of the country’s 15 million inhabitants."
+       "en": "The revolution of 1910–1920 began with a revolt against Porfirio Díaz after the electoral fraud of 1910. It produced the constitution of 1917, which is still in force. According to the source the war killed 900,000 of the country’s 15 million inhabitants.",
+       "de": "Die Revolution von 1910–1920 begann mit einem Aufstand gegen Porfirio Díaz nach der Wahlfälschung von 1910. Sie brachte die Verfassung von 1917 hervor, die noch immer gilt. Laut der Quelle tötete der Krieg 900.000 der 15 Millionen Einwohner des Landes."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Mexico City, grundad på ruinerna av aztekernas Tenochtitlan. Ytan är 1 972 550 km².",
-       "en": "Mexico City, founded on the ruins of the Aztecs’ Tenochtitlan. The area is 1,972,550 km²."
+       "en": "Mexico City, founded on the ruins of the Aztecs’ Tenochtitlan. The area is 1,972,550 km².",
+       "de": "Mexiko-Stadt, gegründet auf den Ruinen von Tenochtitlan, der Stadt der Azteken. Die Fläche beträgt 1.972.550 km²."
       }
      },
      {
@@ -28124,15 +28216,18 @@
       "year": 1821,
       "label": {
        "sv": "1821",
-       "en": "1821"
+       "en": "1821",
+       "de": "1821"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Fördraget i Córdoba 24 augusti 1821 avslutar frihetskriget mot Spanien.",
-       "en": "The Treaty of Córdoba on 24 August 1821 ends the war of independence against Spain."
+       "en": "The Treaty of Córdoba on 24 August 1821 ends the war of independence against Spain.",
+       "de": "Der Vertrag von Córdoba vom 24. August 1821 beendet den Unabhängigkeitskrieg gegen Spanien."
       },
       "sources": [
        "wp-mexico",
@@ -28143,22 +28238,26 @@
       ],
       "mapNote": {
        "sv": "Kartan börjar 1822.",
-       "en": "The map begins in 1822."
+       "en": "The map begins in 1822.",
+       "de": "Die Karte beginnt 1822."
       }
      },
      {
       "year": 1822,
       "label": {
        "sv": "1822",
-       "en": "1822"
+       "en": "1822",
+       "de": "1822"
       },
       "title": {
        "sv": "Kejsardömet",
-       "en": "The Empire"
+       "en": "The Empire",
+       "de": "Das Kaiserreich"
       },
       "text": {
        "sv": "Agustín de Iturbide blir kejsare Agustín I. Han störtas redan 1823, och Centralamerika och Chiapas lämnar unionen.",
-       "en": "Agustín de Iturbide becomes Emperor Agustín I. He is overthrown as early as 1823, and Central America and Chiapas leave the union."
+       "en": "Agustín de Iturbide becomes Emperor Agustín I. He is overthrown as early as 1823, and Central America and Chiapas leave the union.",
+       "de": "Agustín de Iturbide wird Kaiser Agustín I. Er wird schon 1823 gestürzt, und Zentralamerika und Chiapas verlassen die Union."
       },
       "sources": [
        "wp-mexico",
@@ -28169,15 +28268,18 @@
       "year": 1824,
       "label": {
        "sv": "1824",
-       "en": "1824"
+       "en": "1824",
+       "de": "1824"
       },
       "title": {
        "sv": "Förbundsrepubliken",
-       "en": "The federal republic"
+       "en": "The federal republic",
+       "de": "Die Bundesrepublik"
       },
       "text": {
        "sv": "Första mexikanska republiken bildas, med Guadalupe Victoria som förste president.",
-       "en": "The First Mexican Republic is formed, with Guadalupe Victoria as its first president."
+       "en": "The First Mexican Republic is formed, with Guadalupe Victoria as its first president.",
+       "de": "Die Erste Mexikanische Republik wird gebildet, mit Guadalupe Victoria als erstem Präsidenten."
       },
       "sources": [
        "wp-mexico"
@@ -28187,15 +28289,18 @@
       "year": 1836,
       "label": {
        "sv": "1836",
-       "en": "1836"
+       "en": "1836",
+       "de": "1836"
       },
       "title": {
        "sv": "Texas bryter sig loss",
-       "en": "Texas breaks away"
+       "en": "Texas breaks away",
+       "de": "Texas macht sich los"
       },
       "text": {
        "sv": "Efter att Santa Anna gjort landet centralstyrt sprids inbördeskrig, och Texas förklarar sig självständigt.",
-       "en": "After Santa Anna has made the country centralised, civil war spreads, and Texas declares independence."
+       "en": "After Santa Anna has made the country centralised, civil war spreads, and Texas declares independence.",
+       "de": "Nachdem Santa Anna das Land zentralistisch gemacht hat, breitet sich ein Bürgerkrieg aus, und Texas erklärt sich für unabhängig."
       },
       "sources": [
        "wp-mexico"
@@ -28205,44 +28310,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar 1836–1847 både förbundsrepubliken och den centralistiska republiken, i två nyanser av samma färg.",
-       "en": "In 1836–1847 the map shows both the federal republic and the centralist republic, in two shades of the same colour."
+       "en": "In 1836–1847 the map shows both the federal republic and the centralist republic, in two shades of the same colour.",
+       "de": "Die Karte zeigt 1836–1847 sowohl die Bundesrepublik als auch die zentralistische Republik, in zwei Farbtönen derselben Farbe."
       }
      },
      {
       "year": 1848,
       "label": {
        "sv": "1848",
-       "en": "1848"
+       "en": "1848",
+       "de": "1848"
       },
       "title": {
        "sv": "Freden i Guadalupe Hidalgo",
-       "en": "The Treaty of Guadalupe Hidalgo"
+       "en": "The Treaty of Guadalupe Hidalgo",
+       "de": "Der Frieden von Guadalupe Hidalgo"
       },
       "text": {
        "sv": "Efter USA:s invasion 1846 förlorar Mexiko en stor del av sitt område i norr.",
-       "en": "After the United States’ invasion in 1846 Mexico loses a large part of its territory in the north."
+       "en": "After the United States’ invasion in 1846 Mexico loses a large part of its territory in the north.",
+       "de": "Nach der Invasion der USA 1846 verliert Mexiko einen großen Teil seines Gebiets im Norden."
       },
       "sources": [
        "wp-mexico"
       ],
       "mapNote": {
        "sv": "Kartan visar landets yta minska från cirka 2,8 till 2,1 miljoner km² 1848.",
-       "en": "The map shows the country’s area decreasing from about 2.8 to 2.1 million km² in 1848."
+       "en": "The map shows the country’s area decreasing from about 2.8 to 2.1 million km² in 1848.",
+       "de": "Die Karte zeigt, wie die Fläche des Landes 1848 von etwa 2,8 auf 2,1 Millionen km² sinkt."
       }
      },
      {
       "year": 1864,
       "label": {
        "sv": "1864",
-       "en": "1864"
+       "en": "1864",
+       "de": "1864"
       },
       "title": {
        "sv": "Andra kejsardömet",
-       "en": "The Second Empire"
+       "en": "The Second Empire",
+       "de": "Das Zweite Kaiserreich"
       },
       "text": {
        "sv": "Med franskt stöd blir Maximilian av Habsburg kejsare. Republiken under Benito Juárez fortsätter kampen.",
-       "en": "With French support Maximilian of Habsburg becomes emperor. The republic under Benito Juárez continues the struggle."
+       "en": "With French support Maximilian of Habsburg becomes emperor. The republic under Benito Juárez continues the struggle.",
+       "de": "Mit französischer Unterstützung wird Maximilian von Habsburg Kaiser. Die Republik unter Benito Juárez setzt den Kampf fort."
       },
       "sources": [
        "wp-mexico",
@@ -28250,22 +28363,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar kejsardömet först 1865.",
-       "en": "The map shows the empire only from 1865."
+       "en": "The map shows the empire only from 1865.",
+       "de": "Die Karte zeigt das Kaiserreich erst ab 1865."
       }
      },
      {
       "year": 1867,
       "label": {
        "sv": "1867",
-       "en": "1867"
+       "en": "1867",
+       "de": "1867"
       },
       "title": {
        "sv": "Republiken återupprättas",
-       "en": "The republic is restored"
+       "en": "The republic is restored",
+       "de": "Die Republik wird wiederhergestellt"
       },
       "text": {
        "sv": "Maximilian avrättas 19 juni 1867, och Juárez återvänder som president.",
-       "en": "Maximilian is executed on 19 June 1867, and Juárez returns as president."
+       "en": "Maximilian is executed on 19 June 1867, and Juárez returns as president.",
+       "de": "Maximilian wird am 19. Juni 1867 hingerichtet, und Juárez kehrt als Präsident zurück."
       },
       "sources": [
        "wp-mexico",
@@ -28276,15 +28393,18 @@
       "year": 1910,
       "label": {
        "sv": "1910",
-       "en": "1910"
+       "en": "1910",
+       "de": "1910"
       },
       "title": {
        "sv": "Revolutionen",
-       "en": "The Revolution"
+       "en": "The Revolution",
+       "de": "Die Revolution"
       },
       "text": {
        "sv": "Uppror mot Porfirio Díaz efter valfusket 1910 inleder ett tioårigt inbördeskrig.",
-       "en": "A revolt against Porfirio Díaz after the electoral fraud of 1910 begins a ten-year civil war."
+       "en": "A revolt against Porfirio Díaz after the electoral fraud of 1910 begins a ten-year civil war.",
+       "de": "Ein Aufstand gegen Porfirio Díaz nach der Wahlfälschung von 1910 löst einen zehnjährigen Bürgerkrieg aus."
       },
       "sources": [
        "wp-mexico"
@@ -28294,22 +28414,26 @@
       ],
       "mapNote": {
        "sv": "Kartan saknar Mexiko 1913–1919: Cliopatria visar inget land där under revolutionen.",
-       "en": "The map lacks Mexico in 1913–1919: Cliopatria shows no country there during the revolution."
+       "en": "The map lacks Mexico in 1913–1919: Cliopatria shows no country there during the revolution.",
+       "de": "Auf der Karte fehlt Mexiko 1913–1919: Cliopatria zeigt dort während der Revolution kein Land."
       }
      },
      {
       "year": 1917,
       "label": {
        "sv": "1917",
-       "en": "1917"
+       "en": "1917",
+       "de": "1917"
       },
       "title": {
        "sv": "Grundlagen",
-       "en": "The constitution"
+       "en": "The constitution",
+       "de": "Die Verfassung"
       },
       "text": {
        "sv": "Revolutionens segrare antar grundlagen från 1917, som fortfarande gäller.",
-       "en": "The revolution’s victors adopt the constitution of 1917, which is still in force."
+       "en": "The revolution’s victors adopt the constitution of 1917, which is still in force.",
+       "de": "Die Sieger der Revolution nehmen die Verfassung von 1917 an, die noch immer gilt."
       },
       "sources": [
        "wp-mexico"
@@ -28321,7 +28445,8 @@
     ],
     "mapNote": {
      "sv": "Källorna anger 1821 som självständighetsår. Kartan visar landet från 1822 och delar det efter styrelseskick: Första mexikanska kejsardömet 1822–1823, förbundsrepubliken 1824–1865, den centralistiska republiken 1836–1847, Andra mexikanska kejsardömet 1865–1867 och Mexiko från 1868. Kartan saknar Mexiko 1913–1919.",
-     "en": "The sources give 1821 as the year of independence. The map shows the country from 1822 and divides it by form of government: the First Mexican Empire 1822–1823, the federal republic 1824–1865, the centralist republic 1836–1847, the Second Mexican Empire 1865–1867 and Mexico from 1868. The map lacks Mexico in 1913–1919."
+     "en": "The sources give 1821 as the year of independence. The map shows the country from 1822 and divides it by form of government: the First Mexican Empire 1822–1823, the federal republic 1824–1865, the centralist republic 1836–1847, the Second Mexican Empire 1865–1867 and Mexico from 1868. The map lacks Mexico in 1913–1919.",
+     "de": "Die Quellen nennen 1821 als Jahr der Unabhängigkeit. Die Karte zeigt das Land ab 1822 und gliedert es nach der Regierungsform: Erstes Mexikanisches Kaiserreich 1822–1823, Bundesrepublik 1824–1865, zentralistische Republik 1836–1847, Zweites Mexikanisches Kaiserreich 1865–1867 und Mexiko ab 1868. Auf der Karte fehlt Mexiko 1913–1919."
     },
     "sources": [
      "wp-mexico",
@@ -28335,7 +28460,8 @@
     {
      "name": {
       "sv": "Mexico City",
-      "en": "Mexico City"
+      "en": "Mexico City",
+      "de": "Mexiko-Stadt"
      },
      "wikidata": "Q1489",
      "at": [
