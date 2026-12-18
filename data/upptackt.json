@@ -437,6 +437,22 @@
         [[[147.5,-4.2],[149.5,-4.2],[153.5,-2.2],[153.5,-4.9],[152.0,-6.6],[148.0,-6.4],[147.5,-4.2]]],
         [[[155.0,-5.5],[157.5,-6.0],[162.5,-9.0],[162.5,-11.0],[160.0,-11.2],[156.0,-8.0],[155.0,-5.5]]]
       ]}
+    },
+    {
+      "id": "afrika-nigritie-1718",
+      "from": 1718,
+      "level": 0.3,
+      "sources": ["loc-delisle-barbarie-nigritie-1718"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume de l’Isles karta över Barbariet, Nigritien och Guinea (Paris; katalogiserad 1718, bladet bär privilegiet 1707) återger Västafrika från Atlanten till Tchadsjön-trakten med kungariken, öknar och Nigerflodens lopp. Library of Congress påpekar att kartan fortfarande är spekulativ i inlandet, och kartan nämner själv att vissa trodde att Niger var en gren av Nilen. Ytan är därför bred och har tunn dimma (nivå 0,3, otillräckligt belagd); områdena är inte gränser. Den säger inget om vad de folk som bodde i Sudanregionen kände till.",
+        "en": "Interpretation of European cartography: Guillaume de l’Isle’s map of Barbary, Nigritia and Guinea (Paris; catalogued as 1718, the sheet carries a privilege of 1707) shows West Africa from the Atlantic to the Lake Chad region with kingdoms, deserts and the course of the Niger. The Library of Congress points out that the map remains speculative in the interior, and the map itself notes that some believed the Niger to be an arm of the Nile. The area is therefore broad and has thin fog (level 0.3, insufficiently attested); the areas are not borders. It says nothing about what the peoples of the Sudan region knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume de l’Isles Karte der Barbarei, Nigritiens und Guineas (Paris; als 1718 katalogisiert, das Blatt trägt ein Privileg von 1707) zeigt Westafrika vom Atlantik bis in die Gegend des Tschadsees mit Königreichen, Wüsten und dem Lauf des Niger. Die Library of Congress weist darauf hin, dass die Karte im Binnenland spekulativ bleibt, und die Karte selbst vermerkt, manche hielten den Niger für einen Arm des Nils. Das Gebiet ist daher weit gefasst und hat dünnen Nebel (Stufe 0,3, unzureichend belegt); die Flächen sind keine Grenzen. Sie sagt nichts darüber, was die Völker der Sudanregion wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Berbería, Nigricia y Guinea de Guillaume de l’Isle (París; catalogado como de 1718, la hoja lleva un privilegio de 1707) muestra África occidental desde el Atlántico hasta la región del lago Chad con reinos, desiertos y el curso del Níger. La Library of Congress señala que el mapa sigue siendo especulativo en el interior, y el propio mapa anota que algunos creían que el Níger era un brazo del Nilo. La zona es por tanto amplia y tiene niebla tenue (nivel 0,3, insuficientemente documentada); las áreas no son fronteras. No dice nada sobre lo que sabían los pueblos de la región del Sudán.",
+        "fr": "Interprétation de la cartographie européenne : la carte de la Barbarie, de la Nigritie et de la Guinée de Guillaume de l’Isle (Paris ; cataloguée en 1718, la feuille porte un privilège de 1707) montre l’Afrique de l’Ouest de l’Atlantique à la région du lac Tchad, avec royaumes, déserts et le cours du Niger. La Library of Congress souligne que la carte reste spéculative dans l’intérieur, et la carte note elle-même que certains croyaient le Niger être un bras du Nil. La zone est donc large et le brouillard mince (niveau 0,3, insuffisamment attesté) ; les zones ne sont pas des frontières. Elle ne dit rien de ce que savaient les peuples de la région du Soudan."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-17.0,22.0],[-11.0,25.0],[-4.0,26.0],[6.0,26.0],[14.0,26.0],[23.0,25.0],[23.0,12.0],[22.0,5.0],[15.0,2.0],[9.0,1.5],[9.5,4.0],[6.0,4.3],[3.0,6.0],[-3.0,4.8],[-8.0,4.3],[-13.0,8.0],[-16.0,11.5],[-17.0,14.5],[-17.0,22.0]]]
+      ]}
     }
   ],
   "fog": {
