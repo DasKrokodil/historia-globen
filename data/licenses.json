@@ -710,6 +710,12 @@
       ]
     },
     {
+      "license": "CC BY 4.0 (enligt artikelsidan i PMC)",
+      "sourceIds": [
+        "will-2017-body-size"
+      ]
+    },
+    {
       "license": "CC BY-NC (enligt Europe PMC), länkad källa: ingen text kopierad (beslut 2026-10-29)",
       "sourceIds": [
         "gousset-2026-homo-luzonensis"
@@ -1805,6 +1811,7 @@
         "wp-angolan-civil-war",
         "wp-anguillara-sabazia",
         "wp-aniakchak",
+        "wp-anji-bridge",
         "wp-annadale-shimla",
         "wp-annan-plan",
         "wp-annexation-of-crimea",
@@ -2050,6 +2057,7 @@
         "wp-battle-of-hattin",
         "wp-battle-of-hue",
         "wp-battle-of-hydaspes",
+        "wp-battle-of-isly",
         "wp-battle-of-issus",
         "wp-battle-of-jingxing",
         "wp-battle-of-kadesh",
@@ -2073,6 +2081,7 @@
         "wp-battle-of-singapore",
         "wp-battle-of-stiklestad",
         "wp-battle-of-suez",
+        "wp-battle-of-tel-el-kebir",
         "wp-battle-of-the-blues-colombo",
         "wp-battle-of-the-golden-spurs",
         "wp-battle-of-the-teutoburg-forest",
@@ -2252,6 +2261,7 @@
         "wp-budj-bim-heritage-areas",
         "wp-buenos-aires",
         "wp-bulgaria",
+        "wp-bulguksa",
         "wp-bull-leaping",
         "wp-bull-leaping-fresco",
         "wp-bunce-island",
@@ -5669,6 +5679,7 @@
         "wp-sennar",
         "wp-sens",
         "wp-seo-taiji-and-boys",
+        "wp-seokguram",
         "wp-seongsan-ilchulbong",
         "wp-seoul",
         "wp-september-11-attacks",
@@ -5754,6 +5765,7 @@
         "wp-siege-of-montsegur",
         "wp-siege-of-orleans-1428-1429",
         "wp-siege-of-paris",
+        "wp-siege-of-petropavlovsk",
         "wp-siege-of-saguntum",
         "wp-siege-of-tyre-332",
         "wp-siege-of-vienna-1485",
@@ -6314,6 +6326,7 @@
         "wp-te-kooti-war",
         "wp-tegucigalpa",
         "wp-tehran",
+        "wp-tehran-conference",
         "wp-tel-dor",
         "wp-tel-tsaf",
         "wp-telephone",

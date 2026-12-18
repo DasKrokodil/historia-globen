@@ -727,6 +727,7 @@
   "detail.sourceMissing": "fehlt",
   "detail.beforeScale": "Das Ereignis beginnt vor dem Anfang der Zeitleiste ({year}), daher kann der Regler sein erstes Jahr nicht anzeigen.",
   "detail.yearsAgo": "Vor Jahren und v. Chr.: „Vor Jahren“ wird ab heute gezählt (auf Tausender gerundet), die Jahreszahl ab dem Jahr 1. {year} ist daher ≈ vor {n} Jahren.",
+  "detail.metre": "Auf einer Zeitleiste von einem Meter liegt dieses Ereignis etwa {from} cm vom Anfang der Linie und etwa {now} cm von heute entfernt.",
   "detail.yearsAgoShort": "≈ vor {n} Jahren",
   "detail.evidence.ref": "Quelle {n}",
   "detail.evidence.date": "Datum",
@@ -1587,5 +1588,8 @@
   "speciesCompare.choose": "Arten für die Tabelle auswählen",
   "speciesCompare.selected": "{n} Arten ausgewählt",
   "speciesCompare.axis": "Gemeinsame Zeitachse: {from}–{to}. Die Markierungen zeigen die Datierungen der Funde.",
-  "speciesCompare.scroll": "Die Tabelle lässt sich seitlich scrollen. Mit der Tastatur: Fokussieren Sie die Tabelle und verwenden Sie die Pfeiltasten."
+  "speciesCompare.scroll": "Die Tabelle lässt sich seitlich scrollen. Mit der Tastatur: Fokussieren Sie die Tabelle und verwenden Sie die Pfeiltasten.",
+  "speciesCompare.height": "Körpergröße",
+  "speciesCompare.mass": "Körpermasse",
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · geschätzt"
 }
