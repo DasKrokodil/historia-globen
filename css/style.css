@@ -2741,6 +2741,15 @@ details.used-by summary:hover { color: var(--parchment); }
 .detail-turning p { margin: 4px 0 0; }
 .detail-turning .src { margin-top: 8px; }
 .detail-myth .myth-review { margin-top: 6px; }
+/* Samma krig, andra namn (#2610): ruta med en rad per sida, märkt experiment (text, inte bara färg) */
+.detail-perspectives h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.experiment-badge { font: 600 11px/1 'IBM Plex Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 3px 6px; border: 1px dashed currentColor; border-radius: 4px; }
+.detail-perspectives .perspectives-intro { margin: 4px 0 6px; }
+.detail-perspectives .perspective-list { list-style: none; margin: 0; padding: 0; }
+.detail-perspectives .perspective { margin: 0 0 10px; padding: 0; }
+.detail-perspectives .perspective p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.detail-perspectives .perspective-when { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; white-space: nowrap; }
+.detail-perspectives .src { margin-top: 4px; }
 
 /* ---------- faktaruta om en religion (#90) ---------- */
 .story-label .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
@@ -4843,3 +4852,56 @@ span.theme-event:hover { background: none; outline: none; }
 .detail-humor { margin: 12px 0; padding: 10px 12px; border: 1.5px dashed var(--brass); border-radius: 6px; background: color-mix(in srgb, var(--brass) 10%, transparent); }
 .detail-humor-head { margin: 0 0 4px; font: 600 12px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: inherit; }
 .detail-humor p { margin: 0; font-style: italic; overflow-wrap: anywhere; }
+/* Egen form per kategori för färgblinda (#1931): fem kategorier har en form i stället för pricken, samma som markörerna på globen
+   (CAT_SHAPE i js/model.js). Som på markörerna är det en liten mörk botten (--medal) med formen i kategorins färg i mitten. */
+.dot[data-shape] { position: relative; background: var(--medal, #10202c) !important; }
+.dot[data-shape]::after { content: ""; position: absolute; inset: 2px; background: var(--dot, currentColor); }
+.dot[data-shape="square"]::after { inset: 2.5px; }
+.dot[data-shape="diamond"]::after { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.dot[data-shape="triangle"]::after { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.dot[data-shape="triangle-down"]::after { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.dot[data-shape="plus"]::after { clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
+.filter .dot[data-shape], .panel .filter .dot[data-shape] { width: 13px; height: 13px; }
+.panel .event-btn .dot[data-shape] { width: 13px; height: 13px; }
+.filter[aria-pressed="false"] .dot[data-shape]::after { opacity: .4; }
+
+/* Grafisk symbol för händelser utan bild (#3654): ikonen på en ram i kategorins färg, märkt så att det syns att det inte är ett foto */
+.detail-symbol { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 112px; margin: 0 0 10px; border-radius: 4px; overflow: hidden;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--sym-color, var(--brass)) 72%, var(--night-2)), color-mix(in srgb, var(--sym-color, var(--brass)) 38%, var(--night))); }
+.detail-symbol img { width: 56px; height: 56px; object-fit: contain; opacity: .85; }
+.detail-symbol-badge { position: absolute; left: 6px; top: 6px; padding: 3px 6px; border-radius: 3px; font: 600 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment); background: rgba(10,15,28,.72); }
+/* Färden (#2607): schematisk bana i månvyns dialog (js/ui/farden.js). Färger ur variablerna; toningen av markören stängs av med .calm
+   (regeln om transition-duration ovan) och prefers-reduced-motion. */
+.journey { margin: 16px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sheet-body .journey-title { margin: 0 0 8px; }
+.jn-figure { margin: 0; }
+.jn-svg { display: block; width: 100%; height: auto; max-height: 240px; background: var(--night); border: 1px solid var(--line); border-radius: 6px; }
+.jn-earth { fill: var(--ocean); stroke: var(--land); stroke-width: 2; }
+.jn-moon { fill: var(--parchment-dim); stroke: var(--parchment); stroke-width: 1.5; }
+.jn-orbit { fill: none; stroke: var(--control-line); stroke-width: 1; stroke-dasharray: 3 4; }
+.jn-path { fill: none; stroke-width: 2; stroke-dasharray: 6 5; }
+.jn-out { stroke: var(--brass); }
+.jn-back { stroke: var(--brass-light); }
+.jn-label { fill: var(--parchment); font: 500 11px var(--f-mono); }
+.jn-dot { fill: var(--night-3); stroke: var(--control-line); stroke-width: 1.5; }
+.jn-dot.on { fill: var(--brass); stroke: var(--night); }
+.jn-marker { transition: transform .7s ease-in-out; pointer-events: none; }
+.jn-ring { fill: none; stroke: var(--brass-light); stroke-width: 2; }
+.jn-core { fill: var(--parchment); stroke: var(--night); stroke-width: 1.5; }
+.jn-caption { margin: 6px 0 0; color: var(--parchment-dim); font-size: .85rem; line-height: 1.4; }
+.journey .jn-steps { list-style: none; margin-left: 0; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; }
+.jn-step { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--control-line); border-radius: 999px; background: var(--night-2); color: var(--parchment); font: inherit; font-size: .88rem; cursor: pointer; }
+.jn-step.done { border-color: var(--brass-deep); }
+.jn-step.on { border-color: var(--brass); background: var(--night-3); box-shadow: inset 0 0 0 1px var(--brass); }
+.jn-step:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.jn-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--night-3); font: 600 11px var(--f-mono); }
+.jn-step.on .jn-n { background: var(--brass); color: var(--night); }
+.jn-card { padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--night-2); outline: none; }
+.jn-when { margin: 0 0 4px; color: var(--brass-light); font: 500 12.5px/1.4 var(--f-mono); }
+.jn-text { margin: 0; line-height: 1.5; }
+.jn-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.jn-nav .chip-btn { min-height: 44px; }
+.jn-nav .chip-btn:disabled { opacity: .5; cursor: default; }
+.jn-note, .jn-src { margin: 8px 0 0; color: var(--parchment-dim); font-size: .85rem; line-height: 1.45; overflow-wrap: anywhere; }
+.jn-src a { color: var(--brass); }
+@media (prefers-reduced-motion: reduce) { .jn-marker { transition: none; } }

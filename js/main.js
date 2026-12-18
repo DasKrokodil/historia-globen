@@ -1107,7 +1107,9 @@ async function start() {
     if (!item || !map) return;
     await loadSources().catch(err => console.warn(err)); // källornas titlar; utan dem står "saknas" och vyn fungerar ändå
     if ($('detail').hidden || $('detail').dataset.eventId !== e.id) return; // faktarutan bytte medan källorna laddades
-    moon.open({ event: e, item, map, year: timeline.year, opener: moonButton });
+    const journey = moments.enabled ? (await loadMoments()).journeys?.find(j => j.event === e.id && isVisibleReview(j.review)) ?? null : null; // schematisk färd (#2607), av med Ögonblick i Lager
+    if ($('detail').hidden || $('detail').dataset.eventId !== e.id) return;
+    moon.open({ event: e, item, map, year: timeline.year, opener: moonButton, journey });
   };
   surfaces.watch('moon', $('moon-dialog'), 'dialog', refocus => moon.close(refocus !== false), { opener: moonButton });
   // Släktträdet (#3782): Visa släktträd i Kortfattat öppnar ett eget ark; en följbar gren börjar följa riket eller landet, med knappen

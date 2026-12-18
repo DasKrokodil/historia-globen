@@ -43,13 +43,15 @@
         "wp-columbus",
         "eb1911-columbus",
         "whe-columbus",
-        "wikidata"
+        "wikidata",
+        "bourne-northmen-columbus-1906"
       ],
       "review": "source-checked",
       "legs": [
         {
           "from": 1492.591,
           "to": 1492.684,
+          "mode": "ship",
           "edtf": "1492-08-03/1492-09-06",
           "path": [
             [
@@ -129,12 +131,14 @@
           "sources": [
             "wp-columbus",
             "eb1911-columbus",
-            "wikidata"
+            "wikidata",
+            "bourne-northmen-columbus-1906"
           ]
         },
         {
           "from": 1492.684,
           "to": 1492.783,
+          "mode": "ship",
           "edtf": "1492-09-06/1492-10-12",
           "path": [
             [
@@ -184,12 +188,14 @@
             "wp-columbus",
             "eb1911-columbus",
             "whe-columbus",
-            "wikidata"
+            "wikidata",
+            "bourne-northmen-columbus-1906"
           ]
         },
         {
           "from": 1492.783,
           "to": 1492.827,
+          "mode": "ship",
           "edtf": "1492-10-12/1492-10-28",
           "path": [
             [
@@ -262,12 +268,14 @@
           "sources": [
             "wp-columbus",
             "eb1911-columbus",
-            "wikidata"
+            "wikidata",
+            "bourne-northmen-columbus-1906"
           ]
         },
         {
           "from": 1492.827,
           "to": 1492.986,
+          "mode": "ship",
           "edtf": "1492-10-28/1492-12-25",
           "path": [
             [
@@ -339,12 +347,14 @@
           "sources": [
             "wp-columbus",
             "eb1911-columbus",
-            "wikidata"
+            "wikidata",
+            "bourne-northmen-columbus-1906"
           ]
         },
         {
           "from": 1492.986,
           "to": 1493.044,
+          "mode": "ship",
           "edtf": "1492-12-25/1493-01-16",
           "path": [
             [
@@ -407,12 +417,14 @@
           ],
           "sources": [
             "wp-columbus",
-            "wikidata"
+            "wikidata",
+            "bourne-northmen-columbus-1906"
           ]
         },
         {
           "from": 1493.044,
           "to": 1493.131,
+          "mode": "ship",
           "edtf": "1493-01-16/1493-02-17",
           "path": [
             [
@@ -460,12 +472,14 @@
           "sources": [
             "wp-columbus",
             "eb1911-columbus",
-            "wikidata"
+            "wikidata",
+            "bourne-northmen-columbus-1906"
           ]
         },
         {
           "from": 1493.148,
           "to": 1493.172,
+          "mode": "ship",
           "edtf": "1493-02-23/1493-03-04",
           "path": [
             [
@@ -506,12 +520,14 @@
           "sources": [
             "wp-columbus",
             "eb1911-columbus",
-            "wikidata"
+            "wikidata",
+            "bourne-northmen-columbus-1906"
           ]
         },
         {
           "from": 1493.197,
           "to": 1493.203,
+          "mode": "ship",
           "edtf": "1493-03-13/1493-03-15",
           "path": [
             [
@@ -564,7 +580,8 @@
           "sources": [
             "wp-columbus",
             "eb1911-columbus",
-            "wikidata"
+            "wikidata",
+            "bourne-northmen-columbus-1906"
           ]
         }
       ]
@@ -612,13 +629,15 @@
         "eb1911-columbus",
         "whe-columbus",
         "wikidata",
-        "major-select-letters-1870"
+        "major-select-letters-1870",
+        "bourne-northmen-columbus-1906"
       ],
       "review": "source-checked",
       "legs": [
         {
           "from": 1493.734,
           "to": 1493.783,
+          "mode": "ship",
           "edtf": "1493-09-25/1493-10-13",
           "path": [
             [
@@ -695,6 +714,7 @@
         {
           "from": 1493.783,
           "to": 1493.841,
+          "mode": "ship",
           "edtf": "1493-10-13/1493-11-03",
           "path": [
             [
@@ -753,6 +773,7 @@
         {
           "from": 1493.841,
           "to": 1493.884,
+          "mode": "ship",
           "edtf": "1493-11-03/1493-11-19",
           "path": [
             [
@@ -882,12 +903,14 @@
           "sources": [
             "wp-columbus",
             "eb1911-columbus",
-            "wikidata"
+            "wikidata",
+            "major-select-letters-1870"
           ]
         },
         {
           "from": 1493.893,
           "to": 1493.909,
+          "mode": "ship",
           "edtf": "1493-11-22/1493-11-28",
           "path": [
             [
@@ -997,6 +1020,7 @@
         {
           "from": 1493.909,
           "to": 1494.005,
+          "mode": "ship",
           "edtf": "1493-11-28/1494-01-02",
           "path": [
             [
@@ -1039,12 +1063,14 @@
           "sources": [
             "wp-columbus",
             "eb1911-columbus",
-            "wikidata"
+            "wikidata",
+            "bourne-northmen-columbus-1906"
           ]
         },
         {
           "from": 1494.312,
           "to": 1494.454,
+          "mode": "ship",
           "edtf": "1494-04-24/1494-06",
           "path": [
             [
@@ -1142,7 +1168,8 @@
           "sources": [
             "wp-columbus",
             "eb1911-columbus",
-            "wikidata"
+            "wikidata",
+            "major-select-letters-1870"
           ]
         },
         {
@@ -1370,6 +1397,7 @@
         {
           "from": 1496.304,
           "to": 1496.446,
+          "mode": "ship",
           "edtf": "1496-04-20/1496-06-11",
           "path": [
             [
@@ -1515,6 +1543,7 @@
         {
           "from": 1498.411,
           "to": 1498.509,
+          "mode": "ship",
           "edtf": "1498-05-30/1498-07-05",
           "path": [
             [
@@ -1643,6 +1672,7 @@
         {
           "from": 1498.509,
           "to": 1498.58,
+          "mode": "ship",
           "edtf": "1498-07-05/1498-07-31",
           "path": [
             [
@@ -1709,6 +1739,7 @@
         {
           "from": 1498.58,
           "to": 1498.619,
+          "mode": "ship",
           "edtf": "1498-07-31/1498-08-14",
           "path": [
             [
@@ -1813,12 +1844,14 @@
             "wp-columbus",
             "eb1911-columbus",
             "wikidata",
-            "bourne-northmen-columbus-1906"
+            "bourne-northmen-columbus-1906",
+            "major-select-letters-1870"
           ]
         },
         {
           "from": 1498.619,
           "to": 1498.632,
+          "mode": "ship",
           "edtf": "1498-08-14/1498-08-19",
           "path": [
             [
@@ -1878,6 +1911,7 @@
         {
           "from": 1500.789,
           "to": 1500.956,
+          "mode": "ship",
           "edtf": "1500-10/1500-12",
           "path": [
             [
@@ -1954,7 +1988,8 @@
           "sources": [
             "wp-columbus",
             "eb1911-columbus",
-            "wikidata"
+            "wikidata",
+            "major-select-letters-1870"
           ]
         }
       ]
@@ -2010,6 +2045,7 @@
         {
           "from": 1502.353,
           "to": 1502.4,
+          "mode": "ship",
           "edtf": "1502-05-09/1502-05-26",
           "path": [
             [
@@ -2118,6 +2154,7 @@
         {
           "from": 1502.4,
           "to": 1502.454,
+          "mode": "ship",
           "edtf": "1502-05-26/1502-06-15",
           "path": [
             [
@@ -2177,6 +2214,7 @@
         {
           "from": 1502.454,
           "to": 1502.534,
+          "mode": "ship",
           "edtf": "1502-06-15/1502-07-14",
           "path": [
             [
@@ -2252,12 +2290,14 @@
             "wp-columbus",
             "eb1911-columbus",
             "wikidata",
-            "bourne-northmen-columbus-1906"
+            "bourne-northmen-columbus-1906",
+            "major-select-letters-1870"
           ]
         },
         {
           "from": 1502.534,
           "to": 1502.578,
+          "mode": "ship",
           "edtf": "1502-07-14/1502-07-30",
           "path": [
             [
@@ -2347,7 +2387,8 @@
             "wp-columbus",
             "eb1911-columbus",
             "wikidata",
-            "bourne-northmen-columbus-1906"
+            "bourne-northmen-columbus-1906",
+            "major-select-letters-1870"
           ]
         },
         {
@@ -2546,6 +2587,7 @@
         {
           "from": 1502.895,
           "to": 1503.016,
+          "mode": "ship",
           "edtf": "1502-11-23/1503-01-06",
           "path": [
             [
@@ -2601,6 +2643,7 @@
         {
           "from": 1503.29,
           "to": 1503.482,
+          "mode": "ship",
           "edtf": "1503-04-16/1503-06-25",
           "path": [
             [
@@ -2702,12 +2745,14 @@
             "wp-columbus",
             "eb1911-columbus",
             "wikidata",
-            "bourne-northmen-columbus-1906"
+            "bourne-northmen-columbus-1906",
+            "major-select-letters-1870"
           ]
         },
         {
           "from": 1504.496,
           "to": 1504.619,
+          "mode": "ship",
           "edtf": "1504-06-29/1504-08-13",
           "path": [
             [
@@ -2789,12 +2834,14 @@
           "sources": [
             "wp-columbus-fjarde-resan",
             "wp-columbus",
-            "wikidata"
+            "wikidata",
+            "major-select-letters-1870"
           ]
         },
         {
           "from": 1504.701,
           "to": 1504.854,
+          "mode": "ship",
           "edtf": "1504-09-12/1504-11-07",
           "path": [
             [

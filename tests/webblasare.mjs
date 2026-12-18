@@ -24728,6 +24728,57 @@ async function run(browser, vp) {
     return 'provfältet på Machu Picchu ger rutan med rubrik, text och källa; Pompeji får ingen ruta';
   });
 
+  // Samma krig, andra namn (#558, #2608, #2610): andra världskriget har fältet perspectives med en rad per sida, märkt experiment.
+  // Ett krig utan fältet får ingen ruta. Riktig data: inget styrs om i minnet.
+  await check('faktarutan visar "Samma krig, andra namn" märkt experiment, med källa per sida (#2610)', async () => {
+    const pPage = await context.newPage();
+    const msgs = [];
+    pPage.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) msgs.push(m.text()); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await pPage.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      await pPage.route(u => isFont(u.href), r => r.abort());
+      await pPage.goto(BASE);
+      await pPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const open = async (q, key, re) => {
+        if (await pPage.isHidden('#btn-focus') && await pPage.isVisible('#more-toggle')) await pPage.click('#more-toggle');
+        await pPage.click('#btn-focus');
+        await pPage.click('#focus-menu [data-tab="Krig"]');
+        await pPage.fill('#focus-menu .focus-search', q);
+        const krig = pPage.locator(`#focus-menu .focus-item[data-key="${key}"]`);
+        await krig.waitFor({ state: 'visible', timeout: T.step });
+        await krig.click();
+        await pPage.waitForSelector('#detail .story', { timeout: T.step });
+        const title = (await pPage.locator('#detail h3').textContent()).trim();
+        if (!re.test(title)) throw new Error(`fel krig öppnades: ${title}`);
+      };
+      await open('andra världskriget', 'war:andra-varldskriget', /Andra världskriget/i);
+      await pPage.waitForSelector('#detail .detail-perspectives', { timeout: T.step });
+      const box = pPage.locator('#detail .detail-perspectives');
+      const text = (await box.textContent()).replace(/\s+/g, ' ');
+      if (!/Samma krig, andra namn/.test(text)) throw new Error(`rubriken saknas: ${text.slice(0, 120)}`);
+      if (!/Experiment/.test(text)) throw new Error('märkningen Experiment saknas');
+      if (!/Великая Отечественная война/.test(text)) throw new Error('Rysslands namn saknas');
+      const rows = await box.locator('[data-perspective]').count();
+      if (rows < 3) throw new Error(`färre än tre sidor: ${rows}`);
+      const utanKalla = await box.locator('[data-perspective]').evaluateAll(els => els.filter(el => !el.querySelector('.src a[href^="http"]')).length);
+      if (utanKalla) throw new Error(`${utanKalla} sidor saknar källänk`);
+      const w = await pPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
+      if (await box.evaluate(el => !!el.closest('.story'))) throw new Error('perspektiven ska stå utanför krigets berättelse');
+      await pPage.click('#focus-exit');
+      await open('koreakriget', 'war:koreakriget', /Koreakriget/i);
+      if (await pPage.locator('#detail .detail-perspectives').count()) throw new Error('Koreakriget har inga perspektiv men fick en ruta');
+      await pPage.click('#focus-exit');
+      if (msgs.length) throw new Error(`konsolfel: ${msgs.slice(0, 3).join(' | ')}`);
+    } finally {
+      await stangSida(pPage);
+    }
+    return `andra världskriget visar rutan med Experiment, rubrik och källa per sida; Koreakriget får ingen ruta`;
+  });
+
   // Sök och följ med bara tangentbordet (#708): Enter öppnar, sökrutan får fokus (dator), pil ner når listan,
   // Escape stänger och fokus går tillbaka till knappen som öppnade panelen (i mobil: Meny, som bär knappen)
   await check('Sök och följ med tangentbord: fokus in, pil ner, Escape och fokus tillbaka', async () => {
@@ -25084,6 +25135,42 @@ async function run(browser, vp) {
       errs.push(...mpAw.settle());
       if (errs.length) throw new Error(errs.join(' | '));
       return 'bildtexten syns, källraden öppnas med tangentbord, Escape och Tillbaka återställer fokus';
+    } finally {
+      await mp.close();
+    }
+  });
+
+  // Färden (#2607, beslut 2026-12-18-apollo-farden-2607.md): Apollo 11 har en schematisk färd i månvyn med fem steg, märkt som schematisk;
+  // Nästa steg flyttar markören och byter text, och inget startar av sig självt (Spela färden finns inte med Lugn rörelse).
+  await check('månvyn: färden i Apollo 11 har fem steg, är märkt schematisk och startar inte av sig själv (#2607)', async () => {
+    const { mp, mpAw, errs, open } = await moonPage('farden', false, 'y=1969&l=events,moments', false, true);
+    try {
+      await mp.waitForSelector('#event-list .event-btn[data-id="apollo-11"]', { state: 'attached', timeout: T.step });
+      await open('apollo-11');
+      await mp.locator('#detail [data-moon]').click();
+      await mp.waitForSelector('#moon-dialog:not([hidden]) [data-journey]', { timeout: T.step });
+      const j = () => mp.evaluate(() => {
+        const r = document.querySelector('[data-journey]');
+        return { steps: r.querySelectorAll('[data-jn-step]').length, when: r.querySelector('[data-jn-when]').textContent, text: r.querySelector('[data-jn-text]').textContent,
+          caption: r.querySelector('.jn-caption').textContent, svg: r.querySelector('svg').getAttribute('role'), marker: r.querySelector('[data-jn-marker]').style.transform,
+          prev: r.querySelector('[data-jn-prev]').disabled, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      const a = await j();
+      if (a.steps !== 5 || !/^1 \/ 5/.test(a.when)) throw new Error(`steg ${a.steps}, rad "${a.when}"`);
+      if (!/Schematisk|schematic/i.test(a.caption) || a.svg !== 'img') throw new Error(`bilden är inte märkt schematisk: ${a.caption}`);
+      if (!a.prev) throw new Error('Föregående steg är inte avstängd på första steget');
+      await mp.waitForTimeout(3600); // längre än ett steg i Spela färden: ingenting får röra sig av sig självt
+      if ((await j()).when !== a.when) throw new Error('färden steg framåt utan att någon tryckte');
+      await mp.locator('[data-jn-next]').click();
+      const b = await j();
+      if (!/^2 \/ 5/.test(b.when) || b.text === a.text || b.marker === a.marker) throw new Error(`Nästa steg: ${JSON.stringify(b)}`);
+      for (const n of [1, 2, 3]) await mp.locator('[data-jn-next]').click();
+      const e = await j();
+      if (!/^5 \/ 5/.test(e.when) || !/16:50 UTC/.test(e.when)) throw new Error(`sista steget: ${e.when}`);
+      if (e.overflow > 0) throw new Error(`horisontell scroll: ${e.overflow} px`);
+      errs.push(...mpAw.settle());
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'fem steg, märkt schematisk, Nästa steg flyttar markören, inget startar av sig självt';
     } finally {
       await mp.close();
     }
@@ -26105,6 +26192,79 @@ async function runHumor(browser) {
   return results;
 }
 
+// Egen form per kategori (#1931): kategorichipsen har formen i stället för pricken för fem kategorier, och markörens medalj ritas med samma form
+async function runCategoryShapes(browser) {
+  const context = await newTestContext(browser, { viewport: { width: 400, height: 800 } });
+  await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } });
+  const page = await context.newPage();
+  if (THREE_LOCAL) {
+    const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+    await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+    await page.route(u => isFont(u.href), r => r.abort());
+  }
+  try {
+    await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    const r = await page.evaluate(async () => {
+      const { CAT_SHAPE, CATEGORIES } = await import('./js/model.js');
+      const chips = Object.fromEntries(CATEGORIES.map(c => [c.id, [...document.querySelectorAll(`.filter[data-cat="${c.id}"] .dot`)].map(d => d.dataset.shape ?? null)]));
+      return { shapes: CAT_SHAPE, chips };
+    });
+    for (const [cat, shape] of Object.entries(r.shapes)) {
+      const have = r.chips[cat] ?? [];
+      if (have.length && have.some(x => x !== shape)) throw new Error(`chipet ${cat} har formen ${have.join(',')}, väntade ${shape}`);
+    }
+    const withShape = Object.keys(r.shapes).filter(c => (r.chips[c] ?? []).length).length;
+    const wrong = Object.entries(r.chips).filter(([c, v]) => !r.shapes[c] && v.some(x => x)).map(([c]) => c);
+    if (wrong.length) throw new Error(`kategorier utan form har fått en form: ${wrong.join(', ')}`);
+    return [{ name: 'kategoriformer', ok: true, ms: 0, note: `${withShape} kategorichips med form, övriga har pricken` }];
+  } catch (e) {
+    return [{ name: 'kategoriformer', ok: false, ms: 0, note: String(e.message).split('\n')[0] }];
+  } finally {
+    await context.close();
+  }
+}
+
+// Grafisk symbol (#3654): en händelse utan bild får en märkt symbolruta överst i faktarutan, aldrig en bild eller ett foto
+async function runGraphicSymbol(browser) {
+  const context = await newTestContext(browser, { viewport: { width: 1280, height: 800 } });
+  await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } });
+  const page = await context.newPage();
+  if (THREE_LOCAL) {
+    const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+    await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+    await page.route(u => isFont(u.href), r => r.abort());
+  }
+  try {
+    // Samtidigt-kortet har en reservruta för en bildlös händelse vid dessa år (samma år som reservrutekontrollen provar); det första som har en används
+    let opened = false;
+    await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    for (const y of [1861, 1839, 1791, 1895, 1948, 1879]) {
+      await page.click('#year-jump');
+      await page.fill('#jump-input', String(y));
+      await page.press('#jump-input', 'Enter');
+      await page.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === v, String(y), { timeout: T.step });
+      const reserve = page.locator('#ff-pics .ff-pic.ff-reserve').first();
+      if (await reserve.waitFor({ state: 'visible', timeout: 4000 }).then(() => true, () => false)) { await reserve.evaluate(el => el.click()); opened = true; break; }
+    }
+    if (!opened) throw new Error('hittade ingen bildlös händelse i Samtidigt-kortet att öppna');
+    await page.waitForSelector('#detail:not([hidden]) .detail-symbol', { state: 'visible', timeout: T.step });
+    const r = await page.evaluate(() => {
+      const d = document.getElementById('detail'), s = d.querySelector('.detail-symbol');
+      return { badge: s.querySelector('.detail-symbol-badge').textContent.trim(), hidden: s.getAttribute('aria-hidden'), alt: s.querySelector('img').getAttribute('alt'), fig: !!d.querySelector('.detail-fig'), h: Math.round(s.getBoundingClientRect().height) };
+    });
+    if (r.badge !== 'Grafisk symbol') throw new Error(`märket säger "${r.badge}"`);
+    if (r.hidden !== 'true' || r.alt !== '') throw new Error('symbolen är inte dold för skärmläsare');
+    if (r.fig) throw new Error('en bildlös händelse visar både symbol och bild');
+    return [{ name: 'grafisk symbol', ok: true, ms: 0, note: `symbolen märkt "${r.badge}", ${r.h} px hög` }];
+  } catch (e) {
+    return [{ name: 'grafisk symbol', ok: false, ms: 0, note: String(e.message).split('\n')[0] }];
+  } finally {
+    await context.close();
+  }
+}
+
 async function runPresentation(browser) {
   const results = [];
   const presentationUrl = new URL(BASE);
@@ -26253,6 +26413,18 @@ try {
   console.log('\nhumorläge');
   if (MED_AVSNITT && wanted('humorläge')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('humorläge') ? await runHumor(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nkategoriformer');
+  if (MED_AVSNITT && wanted('kategoriformer')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('kategoriformer') ? await runCategoryShapes(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\ngrafisk symbol');
+  if (MED_AVSNITT && wanted('grafisk symbol')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('grafisk symbol') ? await runGraphicSymbol(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
