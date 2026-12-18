@@ -5,7 +5,7 @@ Läser mappen som `python3 tools/hamta_lokalt.py --namn jordens-historia-1 --jor
 (grenen `inkommande/jordens-historia-1`, filerna `pbdb-*.json`) och skriver `data/utkast/jordens-historia/urval-arter.json`.
 
 Skriptet väljer inga uppgifter: listan ARTER nedan är urvalet (släkten, valda av en människa eller agent), och allt
-annat i filen är PBDB:s egna värden (åldrar i miljoner år, fyndplatser, forntida koordinater) oförändrade, med
+annat i filen är PBDB:s egna värden (åldrar i miljoner år och fyndplatser av i dag) oförändrade, med
 PBDB:s licens (CC0) och hämtdatum. Perioderna (trias, jura, krita …) läses ur tidsskalan i samma hämtning.
 Filen läses inte av appen; inget visas på globen förrän tidsmodellen i #397 är bestämd (beslut 2026-12-10).
 
@@ -101,7 +101,6 @@ def exempel(fyndlista, max_antal=5):
     antal = Counter(r.get('cc2') for r in fyndlista)
     valda = sorted(per_land.values(), key=lambda r: -antal[r.get('cc2')])[:max_antal]
     return [{'fynd': r['oid'], 'samling': r.get('cid'), 'land': r.get('cc2'), 'delstat': r.get('stp'), 'plats_nu': {'lng': tal(r.get('lng')), 'lat': tal(r.get('lat'))},
-             'plats_forntida': {'lng': r.get('pln'), 'lat': r.get('pla'), 'modell': r.get('pm1'), 'platta': r.get('gpl')},
              'intervall': r.get('oei'), 'alder_ma': {'aldst': r.get('eag'), 'yngst': r.get('lag')}, 'formation': r.get('sfm')}
             for r in valda]
 
@@ -154,7 +153,7 @@ def bygg(mapp):
         'anmarkningar': [
             'Åldrarna är PBDB:s egna, i miljoner år (Ma) och för släktet som helhet: aldst = äldre gränsen för intervallet i släktets första förekomst (PBDB:s fea), yngst = yngre gränsen för intervallet i den sista (lla). Det är spann, inte årtal, och ändras när PBDB uppdateras.',
             'Fynd av dinosaurier ligger skevt (Nordamerika är överrepresenterat i PBDB); urvalet är därför spritt över världsdelar, inte proportionellt.',
-            'Forntida koordinater (plats_forntida) är PBDB:s GPlates-beräkning med den modell som anges; olika modeller ger olika platser, särskilt i längdled.',
+            'PBDB:s egna forntida koordinater (pln, pla) tas inte med (#3780, beslut 7 i docs/beslut/2026-12-11-forntida-kartor-och-rotation-1515.md): forntida plats räknas av tools/forntida_rotation.py ur plats_nu per kartsteg, med samma modell som kartskivorna.',
             'Några släkten har fynd långt utanför kärnområdet eller tidsspannet (till exempel Elasmosaurus i Asien och Mosasaurus i danium); det kan vara osäkra bestämningar. Kontrollera mot källan innan en uppgift används.',
             'Perioden är beräknad ur PBDB:s tidsskala (ICS) för den äldsta och yngsta åldern; ett släkte kan sträcka sig över flera perioder.',
         ],
