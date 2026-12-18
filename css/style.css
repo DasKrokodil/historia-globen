@@ -31,6 +31,14 @@
   --skog-2: #8ccaa0;        /* skog förr: 20-40 % träd */
   --skog-3: #3c9678;        /* skog förr: 40-60 % träd, också färgen i ränderna för osäkra rutor */
   --skog-4: #00644c;        /* skog förr: minst 60 % träd */
+  --bio-1: #009e73;       /* BIOME 6000 (#3803): tropisk skog, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
+  --bio-2: #56b4e9;       /* BIOME 6000 (#3803): varmtempererad skog, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
+  --bio-3: #0072b2;       /* BIOME 6000 (#3803): tempererad skog, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
+  --bio-4: #cc79a7;       /* BIOME 6000 (#3803): boreal skog, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
+  --bio-5: #e69f00;       /* BIOME 6000 (#3803): savann och torr skog, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
+  --bio-6: #f0e442;       /* BIOME 6000 (#3803): gräsmark och torr buskmark, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
+  --bio-7: #d55e00;       /* BIOME 6000 (#3803): öken, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
+  --bio-8: #bbbbbb;       /* BIOME 6000 (#3803): tundra, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
   --danger: #e0675a;
   --ok: #8fc48e;
   --medal: #10202c;        /* markörernas botten (#242), samma som GROUND i layers/events.js */
@@ -2844,6 +2852,16 @@ details.used-by summary:hover { color: var(--parchment); }
 .religion-legend .rl-skog-3 { background: var(--skog-3); }
 .religion-legend .rl-skog-4 { background: var(--skog-4); }
 .religion-legend .rl-skog-osaker { background: repeating-linear-gradient(-45deg, var(--skog-3) 0 3px, transparent 3px 6px); }
+/* BIOME 6000 (#3803): åtta megabiom som prickar med mörk kant, som i bilden */
+.religion-legend :is(.rl-bio-1, .rl-bio-2, .rl-bio-3, .rl-bio-4, .rl-bio-5, .rl-bio-6, .rl-bio-7, .rl-bio-8) { border: 1px solid var(--parchment-dim); box-sizing: border-box; border-radius: 50%; }
+.religion-legend .rl-bio-1 { background: var(--bio-1); }
+.religion-legend .rl-bio-2 { background: var(--bio-2); }
+.religion-legend .rl-bio-3 { background: var(--bio-3); }
+.religion-legend .rl-bio-4 { background: var(--bio-4); }
+.religion-legend .rl-bio-5 { background: var(--bio-5); }
+.religion-legend .rl-bio-6 { background: var(--bio-6); }
+.religion-legend .rl-bio-7 { background: var(--bio-7); }
+.religion-legend .rl-bio-8 { background: var(--bio-8); }
 .religion-legend .rl-fade { display: block; margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
 .religion-legend .rl-fade .link-btn { font: inherit; padding: 0; }
 .religion-legend .rl-body > .rl-fade:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -4785,6 +4803,25 @@ span.theme-event:hover { background: none; outline: none; }
 .species-size { display: block; font-family: var(--f-mono); font-size: .9rem; }
 .species-size-scope { margin: 4px 0 0; color: var(--parchment-dim); font-size: .82rem; }
 
+/* Jordens tidsreglage (#3778): avstängt för besökare tills jordens läge slås på (GEOLOGIC_ENABLED), därför ingen plats i index.html än */
+.geo-slider { display: grid; gap: 8px; padding: 10px var(--gut, 12px); color: var(--parchment); }
+.geo-readout { margin: 0; font-family: 'IM Fell English', serif; font-size: 1.35rem; color: var(--brass-light); }
+.geo-path { margin: 0; font-size: .85rem; color: var(--parchment-dim); }
+.geo-track { position: relative; height: 64px; }
+.geo-segs { position: absolute; inset: 0 0 auto 0; height: 100%; display: flex; border: 1px solid var(--control-line); border-radius: 6px; overflow: hidden; }
+.geo-seg { display: flex; align-items: flex-start; padding-top: 5px; justify-content: center; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .68rem; color: var(--parchment-dim); background: var(--night-2); }
+.geo-seg:nth-child(even) { background: var(--night-3); }
+.geo-seg + .geo-seg { border-left: 1px solid var(--line); }
+.geo-range { position: absolute; inset: 24px 0 0 0; width: 100%; height: 40px; margin: 0; background: transparent; accent-color: var(--brass); cursor: pointer; }
+.geo-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.geo-step, .geo-play { min-height: 44px; min-width: 44px; padding: 0 10px; font: inherit; font-family: 'IBM Plex Mono', monospace; font-size: .8rem; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 8px; cursor: pointer; }
+.geo-play { padding: 0 16px; font-family: 'Instrument Sans', sans-serif; font-size: .95rem; color: var(--night); background: var(--brass); border-color: var(--brass); }
+.geo-step:disabled { opacity: .4; cursor: default; }
+.geo-step:focus-visible, .geo-play:focus-visible, .geo-range:focus-visible, .geo-speed select:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.geo-speed { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--parchment-dim); }
+.geo-speed select { min-height: 36px; font: inherit; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 6px; }
+.geo-map { margin: 0; font-size: .85rem; color: var(--parchment-dim); }
+@media (max-width: 420px) { .geo-step { min-width: 40px; padding: 0 6px; } }
 /* Kroppskontur i artjämförelsen (#3725): schematisk, samma form för alla, grå nutida referens bredvid på samma längdskala */
 .species-shape { display: block; width: 100%; max-width: 130px; height: auto; }
 .species-shape-tick { stroke: var(--line); stroke-width: .6; }
