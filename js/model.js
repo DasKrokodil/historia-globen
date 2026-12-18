@@ -787,14 +787,24 @@ export function loadThemes() {
  * Människoarterna (data/arter.json, #3721) för temat Människoarter (#3722). Bara de som är kontrollerade (inte draft) behålls.
  * Filen hämtas första gången temat eller menyn behöver den; ett fel ger en tom lista, så att temat bara inte visas.
  */
-let speciesPromise = null;
-export function loadSpecies() {
-  speciesPromise ??= getJSON('data/arter.json').then(doc => (Array.isArray(doc?.species) ? doc.species : [])
-    .filter(s => s && typeof s.id === 'string' && isVisibleReview(s.review))).catch(err => {
+let speciesDocPromise = null;
+function loadSpeciesDoc() {
+  speciesDocPromise ??= getJSON('data/arter.json').catch(err => {
     console.warn('Arterna kunde inte laddas', err);
-    return [];
+    return null;
   });
-  return speciesPromise;
+  return speciesDocPromise;
+}
+export function loadSpecies() {
+  return loadSpeciesDoc().then(doc => (Array.isArray(doc?.species) ? doc.species : [])
+    .filter(s => s && typeof s.id === 'string' && isVisibleReview(s.review)));
+}
+/** Nutida referensen för kroppskonturerna i artjämförelsen (#3725): medellängd för vuxna, med källa. Saknas den ritas inga konturer. */
+export function loadSpeciesReference() {
+  return loadSpeciesDoc().then(doc => {
+    const r = doc?.reference, h = r?.height;
+    return h && [h.women, h.men, h.drawn].every(v => Number.isFinite(v) && v > 0) ? r : null;
+  });
 }
 
 /**

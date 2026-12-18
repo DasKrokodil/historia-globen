@@ -225,6 +225,12 @@
       ]
     },
     {
+      "license": "CC BY (enligt sidans fotnot)",
+      "sourceIds": [
+        "owid-human-height"
+      ]
+    },
+    {
       "license": "CC BY 1.0",
       "sourceIds": [
         "commons-bild-kulturrevolutionen",
@@ -1914,6 +1920,7 @@
         "wp-asuka-nara",
         "wp-asuka-period",
         "wp-aswan-dam",
+        "wp-aswan-low-dam",
         "wp-atahualpa",
         "wp-athens",
         "wp-atlantic-slave-trade",
@@ -2066,6 +2073,7 @@
         "wp-battle-of-khafji",
         "wp-battle-of-kyiv-2022",
         "wp-battle-of-lade",
+        "wp-battle-of-lake-khasan",
         "wp-battle-of-lyndanisse",
         "wp-battle-of-magersfontein",
         "wp-battle-of-marathon",
@@ -4868,6 +4876,7 @@
         "wp-nag-hammadi",
         "wp-nag-hammadi-library",
         "wp-nagapattinam",
+        "wp-nagarakretagama",
         "wp-nagasaki",
         "wp-nagoya",
         "wp-nahal-hemar",
@@ -4983,6 +4992,7 @@
         "wp-nogata-meteorite",
         "wp-noh",
         "wp-nok-culture",
+        "wp-nong-shu",
         "wp-nordlingen-1634",
         "wp-norfolk-island",
         "wp-norfolk-virginia",
@@ -11610,6 +11620,7 @@
       "license": "© Smithsonian (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "si-humanorigins-afarensis",
+        "si-humanorigins-floresiensis",
         "si-humanorigins-ramidus"
       ]
     },

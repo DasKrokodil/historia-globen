@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MIN_YEAR } from '../js/state.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { uncertaintyRow, mythsHtml, turningPointHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml } from '../js/ui/panel.js';
+import { uncertaintyRow, mythsHtml, turningPointHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml, speciesShapeKeyHtml, bodyOutlineSvg } from '../js/ui/panel.js';
 
 const events = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url))).events;
 
@@ -231,4 +231,28 @@ test('kortet märks "Från …" när året flyttats bort från händelsen, annar
   const ongoing = { id: 'x', start: 1900 }; // utan slutår: samma som startåret
   assert.equal(detailYearNote(ongoing, 1900, 1900), '');
   assert.match(detailYearNote(ongoing, 1900, 1901), /^Från 1900/);
+});
+
+test('kroppskonturen skalas efter spannets mitt, har samma form för alla och finns inte för arter utan längd (#3725)', () => {
+  const base = { name: { sv: 'Alfa' }, start: -50, end: -50, span: 'x', marker: { letter: 'A', shape: 'circle' }, color: '#abcdef', sources: [] };
+  const rows = [
+    { ...base, id: 'a', size: { scope: { sv: 's' }, height: { lo: 100, hi: 150, n: 3 }, mass: { lo: 30, hi: 40, n: 3 }, sources: [] } },
+    { ...base, id: 'b', name: { sv: 'Beta' }, size: { scope: { sv: 's' }, height: { lo: 106, hi: 106, n: 1 }, mass: { lo: 30, hi: 30, n: 1 }, sources: [] } },
+    { ...base, id: 'c', name: { sv: 'Gamma' } }];
+  const reference = { label: { sv: 'Nutida vuxna' }, scope: { sv: 'Global medel <159>' }, height: { women: 159, men: 171, drawn: 165 }, sources: [] };
+  const html = speciesComparisonHtml(rows, { from: -100, to: 0 }, {}, reference);
+  assert.equal((html.match(/class="species-shape"/g) ?? []).length, 2, 'bara arter med längd får kontur');
+  assert.match(html, /Kontur vid 125 cm \(spannets mitt\)/);
+  assert.match(html, /Kontur vid 106 cm/);
+  assert.match(html, /106 cm · ett skelett · uppskattat/);
+  assert.match(speciesShapeKeyHtml(reference, {}), /Global medel &lt;159&gt;/);
+  assert.equal(speciesShapeKeyHtml(null), '');
+  assert.match(html, /aria-hidden="true"/);
+  // Samma kroppsform, bara skala: ritas med samma bana och skalfaktorn är längd / 100
+  assert.match(bodyOutlineSvg(125, 165, '#abcdef'), /scale\(1\.25\)/);
+  assert.match(bodyOutlineSvg(125, 165, '#abcdef'), /scale\(1\.65\)/);
+  assert.equal(bodyOutlineSvg(NaN, 165), '');
+  // Utan referens ritas ingen kontur och inga extra rader
+  const plain = speciesComparisonHtml(rows, { from: -100, to: 0 }, {});
+  assert.ok(!plain.includes('species-shape'));
 });

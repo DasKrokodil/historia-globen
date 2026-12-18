@@ -25686,15 +25686,30 @@ async function run(browser, vp) {
           overflow: document.documentElement.scrollWidth > innerWidth + 1,
           tableScrolls: scroll.scrollWidth > scroll.clientWidth, point: !!table.querySelector('.species-compare-point') };
       });
-      if (!state.caption.includes('Arter') || state.rowHeads !== 8) throw new Error(`tabellsemantik: ${JSON.stringify(state)}`);
+      if (!state.caption.includes('Arter') || state.rowHeads !== 9) throw new Error(`tabellsemantik: ${JSON.stringify(state)}`);
       // Längd och vikt (#3725): spann med antal och "uppskattat" för arter med mått, "ingen uppgift" för övriga, ingen stapel eller kontur
       const sizes = await page.evaluate(() => [...document.querySelectorAll('.species-compare-table tbody tr')].filter(r => ['Längd', 'Vikt'].includes(r.querySelector('th').textContent.trim()))
         .map(r => ({ row: r.querySelector('th').textContent.trim(), cells: [...r.querySelectorAll('td')].map(td => ({ id: td.dataset.speciesColumn, text: td.textContent.replace(/\s+/g, ' ').trim() })) })));
       if (sizes.length !== 2) throw new Error(`raderna Längd och Vikt saknas: ${JSON.stringify(sizes)}`);
       for (const r of sizes) for (const c of r.cells) {
-        const has = ['sapiens', 'neandertalare', 'homo-erectus'].includes(c.id);
-        if (has && !(c.text.includes('uppskattat') && /n = \d+/.test(c.text) && /\d–\d/.test(c.text))) throw new Error(`${r.row} för ${c.id} saknar spann, antal eller "uppskattat": ${c.text}`);
+        const has = ['sapiens', 'neandertalare', 'homo-erectus', 'homo-floresiensis'].includes(c.id);
+        if (has && c.id === 'homo-floresiensis' && !(c.text.includes('uppskattat') && c.text.includes('ett skelett'))) throw new Error(`${r.row} för ${c.id} saknar "ett skelett" eller "uppskattat": ${c.text}`);
+        if (has && c.id !== 'homo-floresiensis' && !(c.text.includes('uppskattat') && /n = \d+/.test(c.text) && /\d–\d/.test(c.text))) throw new Error(`${r.row} för ${c.id} saknar spann, antal eller "uppskattat": ${c.text}`);
         if (!has && !c.text.includes('Ingen uppgift')) throw new Error(`${r.row} för ${c.id} ska vara "Ingen uppgift": ${c.text}`);
+      }
+      // Kroppskonturer (#3725): bara för arter med längd, dekor (aria-hidden), samma skala, grå nutida referens bredvid och källa i teckenförklaringen
+      const shapes = await page.evaluate(() => {
+        const row = [...document.querySelectorAll('.species-compare-table tbody tr')].find(r => r.querySelector('th').textContent.trim() === 'Kroppskontur');
+        const key = document.querySelector('.species-compare-shape-key');
+        return { row: !!row, cells: row ? [...row.querySelectorAll('td')].map(td => ({ id: td.dataset.speciesColumn, svgs: td.querySelectorAll('svg.species-shape[aria-hidden="true"]').length,
+          ref: td.querySelectorAll('.species-shape-ref').length, fig: td.querySelectorAll('.species-shape-fig').length, text: td.textContent.replace(/\s+/g, ' ').trim() })) : [],
+          key: key?.textContent.replace(/\s+/g, ' ').trim() ?? '', keyLink: !!key?.querySelector('a[href*="ourworldindata"]') };
+      });
+      if (!shapes.row || !shapes.key.includes('159 cm') || !shapes.keyLink) throw new Error(`kroppskonturens rad eller teckenförklaring saknas: ${JSON.stringify(shapes)}`);
+      for (const c of shapes.cells) {
+        const has = ['sapiens', 'neandertalare', 'homo-erectus', 'homo-floresiensis'].includes(c.id);
+        if (has && (c.svgs !== 1 || c.ref !== 1 || c.fig !== 1 || !c.text.includes('Kontur vid'))) throw new Error(`kontur för ${c.id} saknas eller är fel: ${JSON.stringify(c)}`);
+        if (!has && (c.svgs || !c.text.includes('Ingen uppgift'))) throw new Error(`${c.id} saknar längd och ska inte ha någon kontur: ${JSON.stringify(c)}`);
       }
       if (state.names.join('|') !== [...state.names].sort((a, b) => a.localeCompare(b, 'sv')).join('|')) throw new Error('kolumnerna är inte alfabetiska');
       const axisText = state.ticks[0]?.replace(/\s/g, '') ?? '';
