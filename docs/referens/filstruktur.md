@@ -86,6 +86,7 @@ js/ui/funfact.js      Samtidigt-kortet (fun facts m.m.) och bågar
 js/ui/sources.js      sidan Om källorna
 js/ui/sources-batches.js  källregistret i omgångar: första vyn kort, Visa fler (#3529)
 js/ui/moon.js         månvyn: Visa på månen öppnar en platt månkarta i en dialog, ingen ny renderingsväg (#1527)
+js/ui/lineage-sheet.js  släktträdet: ett ark (dialog) med föregångare, riket och efterföljare som SVG-grenar; följbara och grå noder (#3782, beslut 2026-12-15-slaktrad-alternativ-b)
 js/ui/flatmap.js      Platt vy: platt karta med zoom och panorering
 js/ui/region-marks.js regionvyns numrerade markörer, bricka, högar och ortnamn som knappar och på kartans canvas (#1642)
 js/ui/places-here.js   raden "Länder och landskap här": knappar för platserna under mitten av vyn när konturerna syns (#1954)

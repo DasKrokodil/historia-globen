@@ -822,7 +822,7 @@
   "marks.origin.label": "{name} entstand hier: {event}, {time}. Öffnet das Faktenfeld zur Religion.",
   "facts.lineage.span": "Gegründet und aufgelöst",
   "facts.lineage.predecessors": "Vorgänger",
-  "facts.lineage.successors": "Wurde zu",
+  "facts.lineage.successors": "Nachfolger",
   "facts.mapNote": "Die Grenzen auf der Karte stammen aus {source} (Kartendaten {span}). Die Fakten im Kasten stammen aus seinen Quellen.",
   "empire.areaChoose": "Wählen Sie einen Staat oder ein Gebiet",
   "empire.areaHint": "Tippen Sie auf einen Staat oder ein Gebiet, um mehr zu erfahren",
@@ -1514,5 +1514,14 @@
   "tour.resume.changed": "Die Reise hat sich verändert, seit du zuletzt hier warst. Du beginnst von vorn.",
   "tour.resume.complete": "Du hast diese Reise schon geschafft.",
   "tour.resume.began": "Du hast diese Reise schon begonnen.",
-  "tour.resume.notSaved": "Die Reise wird auf diesem Gerät nicht gespeichert. Du kannst trotzdem reisen, beginnst aber beim nächsten Mal von vorn."
+  "tour.resume.notSaved": "Die Reise wird auf diesem Gerät nicht gespeichert. Du kannst trotzdem reisen, beginnst aber beim nächsten Mal von vorn.",
+  "lineage.open": "Stammbaum anzeigen",
+  "lineage.title": "Stammbaum: {name}",
+  "lineage.back": "Zurück",
+  "lineage.followLabel": "{name} im Fokus verfolgen",
+  "lineage.grayNote": "kein eigener Eintrag in unseren Daten",
+  "lineage.none": "Keine in unseren Daten.",
+  "lineage.legend": "Durchgehender Rahmen mit Pfeil: im Fokus verfolgbar. Gestrichelter Rahmen: nur ein Name in unseren Daten. Die Verbindungen stammen aus den Quellen und haben keine Jahreszahlen.",
+  "lineage.live": "Stammbaum von {name}: {before} davor, {after} danach.",
+  "lineage.originBack": "Zurück zu {name}"
 }

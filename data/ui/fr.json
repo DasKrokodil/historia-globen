@@ -822,7 +822,7 @@
   "marks.origin.label": "Origine de {name} : {event}, {time}. Ouvre la fiche de la religion.",
   "facts.lineage.span": "Fondé et dissous",
   "facts.lineage.predecessors": "Prédécesseurs",
-  "facts.lineage.successors": "Est devenu",
+  "facts.lineage.successors": "Successeurs",
   "facts.mapNote": "Les frontières de la carte proviennent de {source} (données cartographiques {span}). Les faits de l’encadré proviennent de ses sources.",
   "empire.areaChoose": "Choisissez un État ou une aire",
   "empire.areaHint": "Sélectionnez un État ou une aire pour en savoir plus",
@@ -1514,5 +1514,14 @@
   "tour.resume.changed": "Le voyage a changé depuis ta dernière visite. Tu recommences depuis le début.",
   "tour.resume.complete": "Tu as déjà terminé ce voyage.",
   "tour.resume.began": "Tu as déjà commencé ce voyage.",
-  "tour.resume.notSaved": "Le voyage n'est pas enregistré sur cet appareil. Tu peux voyager quand même, mais tu recommenceras la prochaine fois."
+  "tour.resume.notSaved": "Le voyage n'est pas enregistré sur cet appareil. Tu peux voyager quand même, mais tu recommenceras la prochaine fois.",
+  "lineage.open": "Afficher l’arbre généalogique",
+  "lineage.title": "Arbre généalogique : {name}",
+  "lineage.back": "Retour",
+  "lineage.followLabel": "Suivre {name} en Focus",
+  "lineage.grayNote": "pas d’entrée propre dans nos données",
+  "lineage.none": "Aucun dans nos données.",
+  "lineage.legend": "Cadre plein avec une flèche : peut être suivi en Focus. Cadre en pointillés : seulement un nom dans nos données. Les liens sont ceux des sources et n’ont pas de dates.",
+  "lineage.live": "Arbre généalogique de {name} : {before} avant, {after} après.",
+  "lineage.originBack": "Retour à {name}"
 }

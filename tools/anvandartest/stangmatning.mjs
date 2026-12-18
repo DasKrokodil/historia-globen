@@ -102,6 +102,11 @@ const RECEPT = {
     await p.waitForSelector('#detail [data-moon]', { state: 'attached', timeout: 4000 });
     await p.evaluate(() => document.querySelector('#detail [data-moon]').click());
   } },
+  lineage: { markeras: false, rot: '#lineage-dialog', oppnare: '#detail [data-lineage-tree]', dialog: true, oppna: async (p) => {
+    await hook(p, (h) => { h.app.startFocus('empire:sovjetunionen'); });
+    await p.waitForSelector('#detail [data-lineage-tree]', { state: 'attached', timeout: 6000 });
+    await p.evaluate(() => document.querySelector('#detail [data-lineage-tree]').click());
+  } },
   hunt: { markeras: false, rot: '#hunt', oppnare: '#btn-teacher', oppna: async (p) => { await lärare(p); await tryck(p, '#teacher-hunt'); } },
   jump: { rot: '#jump-pop', oppnare: '#year-jump', rullgardin: true, oppna: (p) => tryck(p, '#year-jump') },
   range: { markeras: false, rot: '#range-pop', oppnare: '#range-open', oppna: async (p) => { await tryck(p, '#year-jump'); await tryck(p, '#range-open'); } },
