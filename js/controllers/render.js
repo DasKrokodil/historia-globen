@@ -203,7 +203,7 @@ export function createRender(app) {
     // Ett tema (#398) och en plats (#579) är urval av händelser: ett år utan träff förklaras, med nästa händelse
     const nextThemeEvent = focus?.themeEvents && !visible.length ? focus.themeEvents.find(e => e.start > wholeYear) : null;
     const emptyText = app.focusTypes.of(focus)?.empty; // urvalets egna texter står i dess post (js/focus/, #1327)
-    const themeEmpty = !focus?.themeEvents || visible.length ? null : nextThemeEvent
+    const themeEmpty = !focus?.themeEvents || focus.species || visible.length ? null : nextThemeEvent
       ? ui(emptyText.next, { next: `${formatEventTime(nextThemeEvent)} · ${t(nextThemeEvent.title)}` })
       : ui(emptyText.year);
     // Tillståndsraden i landskortet (#1260): året före landets form eller utan händelser förklaras i kortet, inte bara i listan som är stängd

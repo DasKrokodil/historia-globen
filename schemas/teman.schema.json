@@ -10,12 +10,16 @@
       "items": {
         "type": "object",
         "required": ["id", "name", "intro", "events", "sources", "review"],
+        "if": { "required": ["species"] },
+        "then": { "properties": { "events": { "maxItems": 0 }, "species": { "minItems": 1 } } },
+        "else": { "properties": { "events": { "minItems": 5 } } },
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "icon": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "name": { "$ref": "#/$defs/text" },
           "intro": { "$ref": "#/$defs/text" },
-          "events": { "type": "array", "minItems": 5, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+          "events": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+          "species": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "uniqueItems": true },
           "view": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "sources": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
           "review": { "enum": ["draft", "source-checked", "two-sources"] },
