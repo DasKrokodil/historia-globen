@@ -50,6 +50,7 @@
         {
           "from": 1768.65,
           "to": 1768.872,
+          "mode": "ship",
           "edtf": "1768-08-26/1768-11-15",
           "path": [
             [-4.1, 50.4],
@@ -109,6 +110,7 @@
         {
           "from": 1768.918,
           "to": 1769.279,
+          "mode": "ship",
           "edtf": "1768-12-02/1769-04-13",
           "path": [
             [-43.2, -22.9],
@@ -181,6 +183,7 @@
         {
           "from": 1769.529,
           "to": 1769.603,
+          "mode": "ship",
           "edtf": "1769-07-13/1769-08-09",
           "path": [
             [-149.5, -17.5],
@@ -218,12 +221,14 @@
             "wp-cook-resa-1",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-journal-wharton-1893"
           ]
         },
         {
           "from": 1769.603,
           "to": 1769.764,
+          "mode": "ship",
           "edtf": "1769-08-09/1769-10-07",
           "path": [
             [-151.4, -16.8],
@@ -279,6 +284,7 @@
         {
           "from": 1769.764,
           "to": 1770.038,
+          "mode": "ship",
           "edtf": "1769-10-07/1770-01",
           "path": [
             [178.0, -38.7],
@@ -385,6 +391,7 @@
         {
           "from": 1770.096,
           "to": 1770.244,
+          "mode": "ship",
           "edtf": "1770-02-05/1770-03-31",
           "path": [
             [174.0, -41.2],
@@ -443,12 +450,14 @@
             "wp-cook-resa-1",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-journal-wharton-1893"
           ]
         },
         {
           "from": 1770.244,
           "to": 1770.323,
+          "mode": "ship",
           "edtf": "1770-03-31/1770-04-29",
           "path": [
             [173.9, -41.0],
@@ -507,6 +516,7 @@
         {
           "from": 1770.342,
           "to": 1770.455,
+          "mode": "ship",
           "edtf": "1770-05-06/1770-06-16",
           "path": [
             [151.2, -34.0],
@@ -581,6 +591,7 @@
         {
           "from": 1770.586,
           "to": 1770.773,
+          "mode": "ship",
           "edtf": "1770-08-03/1770-10",
           "path": [
             [145.2, -15.5],
@@ -649,12 +660,14 @@
             "wp-cook-resa-1",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-journal-wharton-1893"
           ]
         },
         {
           "from": 1770.984,
           "to": 1771.526,
+          "mode": "ship",
           "edtf": "1770-12-26/1771-07-12",
           "path": [
             [106.8, -6.2],
@@ -800,6 +813,7 @@
         {
           "from": 1772.53,
           "to": 1772.582,
+          "mode": "ship",
           "edtf": "1772-07-13/1772-08-01",
           "path": [
             [-4.1, 50.4],
@@ -853,6 +867,7 @@
         {
           "from": 1772.59,
           "to": 1772.612,
+          "mode": "ship",
           "edtf": "1772-08/1772-08-12",
           "path": [
             [-16.9, 32.6],
@@ -882,12 +897,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1772.62,
           "to": 1772.828,
+          "mode": "ship",
           "edtf": "1772-08/1772-10-30",
           "path": [
             [-23.5, 14.9],
@@ -919,12 +936,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1772.891,
           "to": 1773.23,
+          "mode": "ship",
           "edtf": "1772-11-22/1773-03-26",
           "path": [
             [18.4, -33.9],
@@ -1009,6 +1028,7 @@
         {
           "from": 1773.342,
           "to": 1773.375,
+          "mode": "ship",
           "edtf": "1773-05/1773-05-18",
           "path": [
             [166.6, -45.8],
@@ -1042,12 +1062,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1773.43,
           "to": 1773.625,
+          "mode": "ship",
           "edtf": "1773-06-07/1773-08",
           "path": [
             [174.0, -41.2],
@@ -1094,12 +1116,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1773.644,
           "to": 1773.767,
+          "mode": "ship",
           "edtf": "1773-08-24/1773-10-08",
           "path": [
             [-149.2, -17.7],
@@ -1176,12 +1200,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1773.767,
           "to": 1773.838,
+          "mode": "ship",
           "edtf": "1773-10-08/1773-11-03",
           "path": [
             [-175.2, -21.2],
@@ -1214,12 +1240,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1773.899,
           "to": 1774.189,
+          "mode": "ship",
           "edtf": "1773-11-25/1774-03-11",
           "path": [
             [174.0, -41.2],
@@ -1315,6 +1343,7 @@
         {
           "from": 1774.203,
           "to": 1774.304,
+          "mode": "ship",
           "edtf": "1774-03-16/1774-04-22",
           "path": [
             [-109.3, -27.1],
@@ -1357,12 +1386,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1774.364,
           "to": 1774.786,
+          "mode": "ship",
           "edtf": "1774-05/1774-10",
           "path": [
             [-149.5, -17.5],
@@ -1489,12 +1520,14 @@
             "wp-cook-resa-2",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-voyage-south-pole-1777"
           ]
         },
         {
           "from": 1774.858,
           "to": 1775.216,
+          "mode": "ship",
           "edtf": "1774-11-10/1775-03",
           "path": [
             [174.0, -41.2],
@@ -1586,6 +1619,7 @@
         {
           "from": 1775.318,
           "to": 1775.575,
+          "mode": "ship",
           "edtf": "1775-04/1775-07-30",
           "path": [
             [18.4, -33.9],
@@ -1715,6 +1749,7 @@
         {
           "from": 1776.527,
           "to": 1776.582,
+          "mode": "ship",
           "edtf": "1776-07-12/1776-08",
           "path": [
             [-4.1, 50.4],
@@ -1768,6 +1803,7 @@
         {
           "from": 1776.59,
           "to": 1776.795,
+          "mode": "ship",
           "edtf": "1776-08-04/1776-10-18",
           "path": [
             [-16.2, 28.5],
@@ -1810,12 +1846,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1776.915,
           "to": 1777.068,
+          "mode": "ship",
           "edtf": "1776-12-01/1777-01-26",
           "path": [
             [18.4, -33.9],
@@ -1869,12 +1907,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1777.079,
           "to": 1777.115,
+          "mode": "ship",
           "edtf": "1777-01/1777-02-12",
           "path": [
             [147.6, -43.6],
@@ -1906,12 +1946,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1777.151,
           "to": 1777.321,
+          "mode": "ship",
           "edtf": "1777-02/1777-04",
           "path": [
             [174.0, -41.2],
@@ -1966,12 +2008,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1777.534,
           "to": 1777.611,
+          "mode": "ship",
           "edtf": "1777-07/1777-08-12",
           "path": [
             [-174.8, -20.6],
@@ -2011,12 +2055,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1777.611,
           "to": 1777.838,
+          "mode": "ship",
           "edtf": "1777-08-12/1777-11-03",
           "path": [
             [-149.5, -17.5],
@@ -2055,12 +2101,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1777.932,
           "to": 1777.978,
+          "mode": "ship",
           "edtf": "1777-12/1777-12-24",
           "path": [
             [-151.4, -16.8],
@@ -2108,12 +2156,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1778.003,
           "to": 1778.088,
+          "mode": "ship",
           "edtf": "1778-01-02/1778-02-02",
           "path": [
             [-157.4, 1.9],
@@ -2176,6 +2226,7 @@
         {
           "from": 1778.088,
           "to": 1778.238,
+          "mode": "ship",
           "edtf": "1778-02-02/1778-03-29",
           "path": [
             [-160.0, 21.8],
@@ -2233,6 +2284,7 @@
         {
           "from": 1778.315,
           "to": 1778.438,
+          "mode": "ship",
           "edtf": "1778-04-26/1778-06",
           "path": [
             [-126.6, 49.8],
@@ -2282,12 +2334,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1778.438,
           "to": 1778.625,
+          "mode": "ship",
           "edtf": "1778-06/1778-08-17",
           "path": [
             [-153.2, 58.9],
@@ -2389,6 +2443,7 @@
         {
           "from": 1778.625,
           "to": 1778.786,
+          "mode": "ship",
           "edtf": "1778-08-17/1778-10",
           "path": [
             [-161.9, 70.68],
@@ -2421,12 +2476,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1778.822,
           "to": 1779.044,
+          "mode": "ship",
           "edtf": "1778-10/1779-01-17",
           "path": [
             [-166.6, 53.7],
@@ -2481,12 +2538,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1779.093,
           "to": 1779.121,
+          "mode": "ship",
           "edtf": "1779-02-04/1779-02-14",
           "path": [
             [-155.9, 19.5],
@@ -2528,6 +2587,7 @@
         {
           "from": 1779.142,
           "to": 1779.323,
+          "mode": "ship",
           "edtf": "1779-02-22/1779-04-29",
           "path": [
             [-155.9, 19.5],
@@ -2572,12 +2632,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1779.447,
           "to": 1779.644,
+          "mode": "ship",
           "edtf": "1779-06-13/1779-08",
           "path": [
             [158.6, 52.9],
@@ -2619,12 +2681,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1779.77,
           "to": 1779.915,
+          "mode": "ship",
           "edtf": "1779-10-09/1779-12-01",
           "path": [
             [158.6, 52.9],
@@ -2679,6 +2743,7 @@
         {
           "from": 1780.033,
           "to": 1780.276,
+          "mode": "ship",
           "edtf": "1780-01-13/1780-04-11",
           "path": [
             [113.5, 22.2],
@@ -2729,12 +2794,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1780.352,
           "to": 1780.634,
+          "mode": "ship",
           "edtf": "1780-05-09/1780-08",
           "path": [
             [18.4, -34.2],
@@ -2772,12 +2839,14 @@
             "wp-cook-resa-3",
             "dnb-cook",
             "eb1911-cook",
-            "wikidata"
+            "wikidata",
+            "cook-king-three-voyages-1821"
           ]
         },
         {
           "from": 1780.648,
           "to": 1780.757,
+          "mode": "ship",
           "edtf": "1780-08/1780-10-04",
           "path": [
             [-3.3, 59.0],
