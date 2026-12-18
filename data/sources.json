@@ -9821,6 +9821,20 @@
     {"id": "wp-queensland", "title": "Queensland – Wikipedia", "url": "https://en.wikipedia.org/wiki/Queensland", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-victoria-state", "title": "Victoria (state) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Victoria_(state)", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-shefa-province", "title": "Shefa Province – Wikipedia", "url": "https://en.wikipedia.org/wiki/Shefa_Province", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "will-2017-body-size", "title": "Will, Pablos och Stock 2017: Long-term patterns of body mass and stature evolution within the hominin lineage, R. Soc. Open Sci. 4:171339 (PMC5717693)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5717693/", "license": "CC BY 4.0 (enligt artikelsidan i PMC)", "checked": "2026-12-18"}
+    {"id": "will-2017-body-size", "title": "Will, Pablos och Stock 2017: Long-term patterns of body mass and stature evolution within the hominin lineage, R. Soc. Open Sci. 4:171339 (PMC5717693)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5717693/", "license": "CC BY 4.0 (enligt artikelsidan i PMC)", "checked": "2026-12-18"},
+    {"id": "wp-new-valley-governorate", "title": "New Valley Governorate – Wikipedia", "url": "https://en.wikipedia.org/wiki/New_Valley_Governorate", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-alexandria-governorate", "title": "Alexandria Governorate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Alexandria_Governorate", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-cairo-governorate", "title": "Cairo Governorate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cairo_Governorate", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-giza-governorate", "title": "Giza Governorate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Giza_Governorate", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-qena-governorate", "title": "Qena Governorate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Qena_Governorate", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-tigray-region", "title": "Tigray Region – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tigray_Region", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-gauteng", "title": "Gauteng – Wikipedia", "url": "https://en.wikipedia.org/wiki/Gauteng", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-agadez-region", "title": "Agadez Region – Wikipedia", "url": "https://en.wikipedia.org/wiki/Agadez_Region", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-valparaiso-region", "title": "Valparaíso Region – Wikipedia", "url": "https://en.wikipedia.org/wiki/Valpara%C3%ADso_Region", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-great-kanto-earthquake", "title": "Great Kantō Earthquake – Wikipedia", "url": "https://en.wikipedia.org/wiki/Great_Kant%C5%8D_Earthquake", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-battle-of-omdurman", "title": "Battle of Omdurman – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Omdurman", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-battle-of-okinawa", "title": "Battle of Okinawa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Okinawa", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-battle-of-hue", "title": "Battle of Huế – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Hu%E1%BA%BF", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-sanxingdui", "title": "Sanxingdui – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sanxingdui", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }

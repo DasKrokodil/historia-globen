@@ -1003,6 +1003,24 @@ async function run(browser, vp) {
     return 'rutan är hopfälld, fälls ut med fyra samtalsfrågor och kortet håller sig inom bredden';
   });
 
+  // Metern (#1103): "Hur lång är tiden?" i För lärare, med talen räknade ur tidslinjens gränser
+  await check('För lärare: kortet Hur lång är tiden? visar metern med talen ur tidslinjens gränser och ger ingen horisontell scroll (#1103)', async () => {
+    await clickView('#btn-teacher');
+    await visible('#teacher');
+    const r = await page.evaluate(() => {
+      const box = document.getElementById('teacher-metre');
+      const years = (() => { const m = box.querySelector('[data-metre="p2"]').textContent.replace(/[\s\u00a0\u202f.,]/g, ''); return m; })();
+      return { text: box.innerText, p2: years, bar: !!box.querySelector('.metre-bar'), ariaHidden: box.querySelector('.metre-bar').getAttribute('aria-hidden'),
+        scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), width: innerWidth };
+    });
+    if (!r.bar || r.ariaHidden !== 'true') throw new Error('stapeln saknas eller är inte dold för skärmläsare');
+    if (!/102\D?025/.test(r.text.replace(/[\u00a0\u202f]/g, ' ').replace(/ /g, '')) && !/102025/.test(r.p2)) throw new Error(`metern visar inte tidslinjens 102 025 år: ${r.text.slice(0, 200)}`);
+    if (r.scroll > r.width + 1) throw new Error('kortet ger horisontell scroll');
+    await page.keyboard.press('Escape');
+    await hidden('#teacher');
+    return 'metern visas med tal ur tidslinjens gränser';
+  });
+
   // För lärare (#1315): en ingång under Mer till lektioner, utskrift, quiz, jakt och presentationsläget
   await check('För lärare: kortet öppnas från Mer och från Hjälp, stängs med Escape och lämnar Platt vy kvar', async () => {
     const returnTo = vp.width > 760 ? 'btn-more' : 'more-toggle'; // knappen ligger i den stängda menyn Mer (#651) eller Meny (#530)
@@ -7698,6 +7716,10 @@ async function run(browser, vp) {
       ['ontario', 'Provins i Kanada', 'insulin-forsta-patienten'],
       ['ancash', 'Departement i Peru', 'chavin-de-huantar'],
       ['havanna', 'Provins på Kuba', 'kubakrisen'],
+      // Resterande från R2 och R3 (#3992): platstyper som kom med R5 och R8
+      ['delhi', 'Territorium i Indien', 'belagringen-av-delhi-1857'],
+      ['mexico-city', 'Stad i Mexiko', 'tenochtitlans-fall'],
+      ['valparaiso', 'Region i Chile', 'moai-rapa-nui'],
     ];
     try {
       for (const [id, label, event] of cards) {
@@ -7707,7 +7729,7 @@ async function run(browser, vp) {
         await page.waitForSelector(`#detail [data-theme-event="${event}"]`, { state: 'attached', timeout: T.step });
         if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id} ger sidscroll`);
       }
-      return 'Tjugotre regionkort med typ, land och en kontrollpunkt vardera';
+      return 'Tjugosex regionkort med typ, land och en kontrollpunkt vardera';
     } finally {
       await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
       await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });

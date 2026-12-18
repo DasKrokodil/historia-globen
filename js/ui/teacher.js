@@ -4,8 +4,9 @@
 // anmäler sig som dialog i stängregistret (js/surfaces.js). Texterna står i index.html; bara lektionslistan byggs här,
 // ur turerna, så att den aldrig säger något annat än turernas data.
 import { t } from '../model.js';
-import { ui } from '../i18n.js';
+import { ui, LANG } from '../i18n.js';
 import { Help } from './help.js';
+import { metreFacts } from '../time-metaphor.js';
 
 export class TeacherGuide extends Help {
   /**
@@ -34,6 +35,7 @@ export class TeacherGuide extends Help {
     this.list.hidden = !lessons.length;
     if (this.linkStatus) this.linkStatus.hidden = true;
     this.empty.hidden = !!lessons.length; // aldrig ett tomt kort utan förklaring (blind-spots: data saknas)
+    this.fillMetre();
     this.quizRow.hidden = !quiz?.ready;
     this.dailyRow.hidden = !quiz?.ready;
     this.huntRow.hidden = !hunt?.ready;
@@ -44,6 +46,24 @@ export class TeacherGuide extends Help {
     huntText.textContent = trip ? ui('teacher.tripLocked') : ui('teacher.huntText');
     // Presentationsläget är till för projektor och storskärm: i smal skärm ändrar det bara toppraden, och Avsluta täcker årtalet
     this.presentationRow.hidden = !!this.app.narrow?.matches || !!this.app.presentation?.active; // inget att slå på när läget redan är på
+  }
+
+  /** Metern (#1103): texterna med tal, räknade ur tidslinjens gränser och skrivna med språkets talformat. Raden "Äldre fynd" nämns vid namn. */
+  fillMetre() {
+    const box = this.root.querySelector('#teacher-metre');
+    if (!box) return;
+    const f = metreFacts();
+    const nf = new Intl.NumberFormat(LANG).format;
+    const p = { years: nf(f.years), mm: nf(f.mm), cm: nf(f.cm), recent: nf(f.recentYears), recentCm: nf(f.recentCm), older: ui('olderFinds.title') };
+    const set = (key, text) => { box.querySelector(`[data-metre="${key}"]`).textContent = text; };
+    set('p2', ui('teacher.metre.p2', p));
+    set('p3', ui('teacher.metre.p3', p));
+    set('p4', ui('teacher.metre.p4', p));
+    set('p5', ui('teacher.metre.p5', p));
+    set('p6', ui('teacher.metre.p6', p));
+    set('start', `${nf(0)}\u00a0cm`);
+    set('end', `${nf(f.cm)}\u00a0cm`);
+    box.querySelector('.metre-recent').style.flexBasis = `${(f.recentShare * 100).toFixed(2)}%`;
   }
 
   row(tourData) {
