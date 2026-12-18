@@ -26012,6 +26012,99 @@ async function runReducedMotion(browser) {
   }
 }
 
+// Humorläget (#924, #2623): satirrutan efter faktatexten, märkt SATIR – inte källtext. Datan styrs här i minnet (page.route), så att kontrollen inte
+// beror på vilka varianter en människa har godkänt: Cheopspyramiden får en godkänd variant, Mammutarna en som inte är godkänd.
+async function runHumor(browser) {
+  const results = [];
+  const base = JSON.parse(fs.readFileSync(new URL('../data/humor/humor.json', import.meta.url), 'utf8'));
+  const styrd = JSON.stringify({ ...base, humor: { ...base.humor, cheopspyramiden: { ...base.humor.cheopspyramiden, approved: true }, 'mammutar-wrangel': { ...base.humor['mammutar-wrangel'], approved: false } } });
+  const run = async (name, { pref, lang = 'sv', hash = '', approved = true }, check) => {
+    const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, locale: lang === 'sv' ? 'sv-SE' : lang });
+    await context.addInitScript(p => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); if (p != null) localStorage.setItem('hg-humor', p); } catch { /* utan lagring */ } }, pref ?? null);
+    const page = await context.newPage();
+    const errors = [];
+    page.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) pushConsole(errors, m); });
+    page.on('pageerror', e => errors.push(e.message));
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await page.route(u => isFont(u.href), r => r.abort());
+    }
+    if (approved) await page.route(u => /data\/humor\/humor\.json$/.test(u.pathname), r => r.fulfill({ status: 200, contentType: 'application/json', body: styrd }));
+    try {
+      await page.goto(`${BASE}${lang === 'sv' ? '' : `?lang=${lang}`}${hash}`, { waitUntil: 'domcontentloaded', timeout: T.load });
+      await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+      const open = async id => {
+        // Fun facten "mammut-pyramid" länkar båda händelserna; kortet visas runt pyramidens tid
+        for (const y of ['2599 f.Kr.', '2300 f.Kr.', '2000 f.Kr.']) {
+          await page.evaluate(() => document.getElementById('year-jump').click());
+          await page.fill('#jump-input', y); await page.press('#jump-input', 'Enter');
+          if (await page.waitForSelector(`#ff-pics .ff-pic[data-id="${id}"]`, { state: 'attached', timeout: 4000 }).then(() => true, () => false)) {
+            await page.evaluate(i => document.querySelector(`#ff-pics .ff-pic[data-id="${i}"]`).click(), id);
+            await page.waitForSelector(`#detail:not([hidden])[data-event-id="${id}"]`, { state: 'attached', timeout: T.step });
+            await page.waitForTimeout(600);
+            return;
+          }
+        }
+        throw new Error(`hittade inget kort att öppna ${id} från`);
+      };
+      await check({ page, open });
+      if (errors.length) throw new Error(errors[0]);
+      results.push({ name, ok: true, ms: 0 });
+    } catch (e) {
+      results.push({ name, ok: false, ms: 0, note: String(e.message).split('\n')[0] });
+    } finally {
+      await context.close();
+    }
+  };
+  const block = page => page.evaluate(() => { const b = document.querySelector('#detail [data-humor-block]'); return b && { head: b.querySelector('h3').textContent.trim(), text: b.querySelector('p').textContent, lang: b.querySelector('p').lang, w: Math.round(b.getBoundingClientRect().width), sw: document.documentElement.scrollWidth, iw: innerWidth }; });
+  const setting = page => page.evaluate(() => { const i = document.querySelector('#settings input[data-humor]'), n = document.querySelector('#settings [data-humor-note]'); return { checked: i.checked, disabled: i.disabled, note: n.textContent.trim() }; });
+  await run('humor på: godkänd variant visas märkt SATIR – inte källtext, efter faktatexten', { pref: '1' }, async ({ page, open }) => {
+    await open('cheopspyramiden');
+    const b = await block(page);
+    if (!b) throw new Error('satirrutan saknas');
+    if (b.head !== 'SATIR – inte källtext') throw new Error(`märkningen säger "${b.head}"`);
+    if (!b.text.includes('136 år') || b.lang !== 'sv') throw new Error(`fel text eller språk: ${b.text.slice(0, 40)} ${b.lang}`);
+    if (b.sw > b.iw) throw new Error('horisontell scroll i 400 px');
+    const order = await page.evaluate(() => { // faktatexten (första stycket i faktarutan) ligger före satirrutan
+      const d = document.getElementById('detail'), h = d.querySelector('[data-humor-block]'), p = [...d.querySelectorAll('p')].find(x => !h.contains(x) && x.textContent.trim().length > 40);
+      return !!p && !!(p.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    if (!order) throw new Error('satirrutan ligger inte efter faktatexten');
+    const st = await setting(page);
+    if (!st.checked || st.disabled) throw new Error(`inställningen: ${JSON.stringify(st)}`);
+  });
+  await run('humor av som standard: ingen satirruta och kryssrutan är av', {}, async ({ page, open }) => {
+    await open('cheopspyramiden');
+    if (await block(page)) throw new Error('satiren visades utan att humor var på');
+    const st = await setting(page);
+    if (st.checked || st.disabled) throw new Error(`inställningen: ${JSON.stringify(st)}`);
+  });
+  await run('humor på men varianten är inte godkänd: vanlig faktaruta, inget tomt block', { pref: '1' }, async ({ page, open }) => {
+    await open('mammutar-wrangel');
+    if (await block(page)) throw new Error('en icke godkänd variant visades');
+  });
+  await run('humor på men ingen variant sparad: vanlig faktaruta', { pref: '1', approved: false }, async ({ page, open }) => {
+    await open('cheopspyramiden');
+    if (await block(page)) throw new Error('satiren visades trots att ingen variant är godkänd i datan');
+  });
+  await run('humor spärras av m=lektion i adressen, också med sparat val', { pref: '1', hash: '#m=lektion' }, async ({ page }) => {
+    await page.waitForTimeout(1500);
+    const st = await setting(page);
+    if (!st.disabled || !/lektioner/.test(st.note)) throw new Error(`spärren syns inte i inställningen: ${JSON.stringify(st)}`);
+    if (await block(page)) throw new Error('satir visades i lektionsläget');
+  });
+  for (const lang of ['de', 'es', 'fr']) {
+    await run(`humor på ${lang}: vanlig text, ingen engelsk reservtext, kryssrutan inaktiv med förklaring`, { pref: '1', lang }, async ({ page, open }) => {
+      await open('cheopspyramiden');
+      if (await block(page)) throw new Error(`satir visades på ${lang}`);
+      const st = await setting(page);
+      if (!st.disabled || !/(Schwedisch|sueco|suédois)/.test(st.note)) throw new Error(`förklaringen saknas: ${JSON.stringify(st)}`);
+    });
+  }
+  return results;
+}
+
 async function runPresentation(browser) {
   const results = [];
   const presentationUrl = new URL(BASE);
@@ -26156,6 +26249,12 @@ try {
   for (const r of MED_AVSNITT && wanted('presentationsläge') ? await runPresentation(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}${r.ms ? ` (${(r.ms / 1000).toFixed(1)} s)` : ''}`);
+  }
+  console.log('\nhumorläge');
+  if (MED_AVSNITT && wanted('humorläge')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('humorläge') ? await runHumor(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
 } finally {
   await browser.close();

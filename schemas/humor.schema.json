@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historia-globen: humorläge (#924, #2623)",
+  "description": "data/humor/humor.json: satirvarianter med händelsens id som nyckel. Texterna är bara svenska och engelska (undantag 2026-11-12). approved: true sätts av en människa. Det som schemat inte kan uttrycka (att händelsen finns och inte är ett krig, en epidemi eller en katastrof) kontrolleras i scripts/validate-site.py (humor_problems).",
+  "type": "object",
+  "required": ["schema", "humor"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "string", "pattern": "^historia-globen/humor@1$" },
+    "notes": { "type": "string" },
+    "humor": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9-]+$" },
+      "additionalProperties": { "$ref": "#/$defs/variant" }
+    }
+  },
+  "$defs": {
+    "variant": {
+      "type": "object",
+      "required": ["text", "approved"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "object",
+          "required": ["sv"],
+          "additionalProperties": false,
+          "properties": {
+            "sv": { "type": "string", "pattern": ".+" },
+            "en": { "type": "string", "pattern": ".+" }
+          }
+        },
+        "approved": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1609,5 +1609,13 @@
   "speciesCompare.shape": "Körperumriss",
   "speciesCompare.shapeCaption": "Umriss bei {cm} cm (Mitte der Spanne)",
   "speciesCompare.shapeKey": "Schematische Umrisse mit derselben Körperform für alle Arten, auf derselben Größenskala (0–200 cm). Grauer Umriss: {label}. Farbiger Umriss: die Art, skaliert auf die Mitte ihrer Spanne. Der Text der Tabelle geht dem Bild vor.",
-  "layers.domainOff": "Gilt nicht für die Erdgeschichte"
+  "layers.domainOff": "Gilt nicht für die Erdgeschichte",
+  "humor.heading": "Anzeige",
+  "humor.label": "Humormodus",
+  "humor.note": "Zeigt deutlich gekennzeichnete Satire neben dem Sachtext an.",
+  "humor.locked": "In Unterrichtsstunden und in der Gleichzeitigkeitsjagd ist der Humor ausgeschaltet.",
+  "humor.langOnly": "Humorvarianten gibt es nur auf Schwedisch und Englisch.",
+  "humor.badge": "SATIRE – kein Quellentext",
+  "humor.statusOn": "Humormodus an",
+  "humor.statusOff": "Humormodus aus"
 }

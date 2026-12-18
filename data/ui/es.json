@@ -1609,5 +1609,13 @@
   "speciesCompare.shape": "Silueta corporal",
   "speciesCompare.shapeCaption": "Silueta a {cm} cm (mitad del intervalo)",
   "speciesCompare.shapeKey": "Siluetas esquemáticas con la misma forma corporal para todas las especies, en la misma escala de estatura (0–200 cm). Silueta gris: {label}. Silueta de color: la especie, a escala de la mitad de su intervalo. El texto de la tabla prevalece sobre la imagen.",
-  "layers.domainOff": "No se aplica a la historia de la Tierra"
+  "layers.domainOff": "No se aplica a la historia de la Tierra",
+  "humor.heading": "Visualización",
+  "humor.label": "Modo humor",
+  "humor.note": "Muestra una sátira claramente señalada junto al texto factual.",
+  "humor.locked": "El humor está desactivado en las lecciones y en la Caza de la simultaneidad.",
+  "humor.langOnly": "Las versiones con humor solo existen en sueco e inglés.",
+  "humor.badge": "SÁTIRA – no es texto de la fuente",
+  "humor.statusOn": "Modo humor activado",
+  "humor.statusOff": "Modo humor desactivado"
 }

@@ -108,6 +108,8 @@ js/layers/discovery.js lager: upptäcktsvyn med dimma som lyfts över Europa, gr
 js/ui/areacurve.js    rikets yta över tid som SVG-kurva i faktarutan (#77)
 js/ui/citation.js     kopierbara hänvisningar till händelsens registrerade källor (#844)
 js/ui/citat.js        kortet Dagens citat under Mer (#2617)
+js/ui/humor.js        humorläget: satirrutan i faktarutan och kryssrutan i Inställningar (#924, #2623)
+js/humor-policy.js    när humor visas: språk, skolspärr och godkänd variant (#924, #2623)
 js/citat-rules.js     urvalet av dagens citat efter datum, spritt över världsdelar och tider (#2617)
 js/watch-links.js     filmtipsen i faktarutan: vilka poster i fältet watch som blir länkar (bara https, högst två) och kontrolldatumet (#2620)
 js/ui/legend.js       teckenförklaring, klickruta för religioner och information om dämpade lager (#166, #235)
@@ -200,6 +202,7 @@ data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal vär
 data/turer/           guidade turer: index.json och en fil per tur med steg (år, kamera, text, lager, händelse, källor) (#47)
 data/sources.json     källregister
 data/citat.json       Dagens citat: original, egna översättningar och exakt plats i källan (#566, #2618)
+data/humor/           humor.json: satirvarianter per händelse, bara sv och en, approved: true sätts av en människa (#924, #2623)
 data/version.json     versionsnummer och länk till releaserna
 data/affisch-a.json   godkända blad för affisch A: vilka händelser och källor år 1000 har (#2582, #2586)
 data/nytt.json        3–6 releasepunkter på fem språk, skrivs i release-PR:en (#553)

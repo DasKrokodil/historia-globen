@@ -1181,3 +1181,19 @@ Ingen fakta, bara hur Lager är ordnat. Namnen står per språk som andra texter
 ## Besökarnas ändringslogg (#553)
 
 `data/nytt.json` har `schema: "historia-globen/nytt@1"` och `releases`, en lista över publicerade releaser. Varje post har unik `version` (`X.Y.Z`, utan `v` eller `-dev`), `date` (`ÅÅÅÅ-MM-DD`, ett giltigt kalenderdatum) och `points` (3–6 objekt med text på `sv`, `en`, `de`, `es`, `fr`). Punkterna skrivs i release-PR:en från det faktiska releaseinnehållet; de är gränssnittsinformation, inte historiska händelser. Tom lista är tillåten före första posten. Se [arbetsgången](nytt-pa-sidan.md) och `schemas/nytt.schema.json`.
+
+## `humor/humor.json`: humorläget (#924, #2623)
+
+Satirvarianter till händelser, i en egen fil och aldrig i `data/handelser/` eller `events.json`. Schema: `schemas/humor.schema.json` (`historia-globen/humor@1`). Beslut: [2026-12-01-humorlage-2622.md](beslut/2026-12-01-humorlage-2622.md) och [2026-12-18-humorlage-faltet-och-vaxeln-2623.md](beslut/2026-12-18-humorlage-faltet-och-vaxeln-2623.md).
+
+```json
+{ "schema": "historia-globen/humor@1",
+  "humor": { "<händelse-id>": { "text": { "sv": "…", "en": "…" }, "approved": false } } }
+```
+
+- Nyckeln är en händelses id i `data/events.json`. Händelsen får inte vara ett krig, en epidemi eller en katastrof (kategorierna `krig`, `halsa`, `katastrofer`); `scripts/validate-site.py` (`humor_problems`) stoppar det.
+- `text` finns bara på `sv` och `en` (undantaget från "översätt samtidigt", 2026-11-12). Saknas språket visas den vanliga texten, aldrig en reservtext från ett annat språk.
+- `approved: true` sätts bara av en människa efter läsning. Utan det visas ingenting.
+- Satiren använder bara årtal, namn och påståenden som redan står i händelsen och dess källor; sarkasmen ligger i tonen, aldrig i en ny uppgift. Den räknas aldrig som källkontrollerad och ingår inte i `tools/oversattning.py`, `tools/dela_data.py` eller någon export (utskrift, affisch, delningsbild).
+- Visningen (`js/humor-policy.js`, `js/ui/humor.js`): kryssrutan **Humorläge** under Mer, Inställningar, Visning; valet sparas i webbläsaren (`hg-humor`, av från början) och följer aldrig med i länkar. Humor är alltid av i Lektion och Samtidighetsjakten (också med `m=lektion` i adressen) och på språk utan varianter.
+
