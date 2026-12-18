@@ -468,6 +468,7 @@ function lineageHtml(v, canFollowPlace) {
       ${v.predecessors?.length ? `<dt>${esc(ui('facts.lineage.predecessors'))}</dt><dd>${names(v.predecessors)}</dd>` : ''}
       ${v.successors?.length ? `<dt>${esc(ui('facts.lineage.successors'))}</dt><dd>${names(v.successors)}</dd>` : ''}
     </dl>
+    ${v.predecessors?.length || v.successors?.length ? `<p class="lineage-tree-row"><button type="button" class="chip-btn lineage-tree-btn" data-lineage-tree aria-haspopup="dialog">${esc(ui('lineage.open'))}</button></p>` : ''}
     ${v.note ? `<p class="lineage-note">${esc(t(v.note))}</p>` : ''}
     <p class="lineage-note"><span class="review-badge ${rv.cls}">${esc(reviewLabel(v.review, Number.isFinite(v.founded) ? 'Årtal och efterträdare' : 'Föregångare och efterföljare'))}</span></p>`;
 }
@@ -1207,7 +1208,7 @@ export class Panel {
   /**
    * En artbricka i artstemat (#3722) trycks: brickan blir intryckt (aria-pressed, en i taget), och kortet under visar arten; trycks samma
    * bricka igen döljs kortet. Kortet är ett första steg (namn, fyndets tid och plats, och en knapp till fyndets år); artkortet med fynd,
-   * datering och källor byggs i #3723.
+   * datering och källor kom i #3723; jämförelsetabellen kommer i #3724.
    */
   pickSpecies(species, button) {
     const box = this.detail.querySelector('[data-species-card]');
@@ -1217,10 +1218,32 @@ export class Panel {
     box.hidden = !on;
     if (!on) { box.textContent = ''; return; }
     const r = species.rows.find(x => x.id === button.dataset.species);
+    const srcs = (r.sources ?? []).map(id => this.srcById?.[id]).filter(Boolean);
+    const note = r.note ? `<aside class="species-note"><strong${langAttr(r.note.title)}>${esc(t(r.note.title))}</strong> <span${langAttr(r.note.text)}>${esc(t(r.note.text))}</span></aside>` : '';
+    const interpId = `species-interp-${r.id}`;
+    // Artkortet (#3723): fossilbild först (platshållare tills en riktig bild finns), sedan fyndplats, fynd och datering, källor, och
+    // sist tolkningen av utseendet bakom en knapp (beslut 2026-12-15, punkt 5): etikett, streckad ram och standardtexten direkt under bilden.
     box.innerHTML = `<h4 class="species-card-name"${langAttr(r.name)}>${esc(t(r.name))}</h4>
+      <figure class="species-fossil"><div class="species-fossil-empty">${speciesMark(r.marker, r.color, 28)}<span>${esc(ui('theme.species.fossilEmpty'))}</span></div></figure>
       <p class="species-card-when">${esc(ui('theme.species.when', { span: r.span }))}${r.before ? `<br><span class="scale-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</p>
       <p class="species-card-place"${langAttr(r.place)}>${esc(t(r.place))}</p>
+      <dl class="species-facts"><dt>${esc(ui('theme.species.find'))}</dt><dd${langAttr(r.find)}>${esc(t(r.find))}</dd>
+        <dt>${esc(ui('theme.species.dating'))}</dt><dd${langAttr(r.dating)}>${esc(t(r.dating))}</dd></dl>
+      ${note}
+      ${srcLine(srcs, false)}
+      <button type="button" class="chip-btn species-interp-btn" data-species-interp aria-expanded="false" aria-controls="${esc(interpId)}">${esc(ui('theme.species.showInterp'))}</button>
+      <div class="species-interp" id="${esc(interpId)}" hidden>
+        <div class="species-interp-frame"><span class="species-interp-label">${esc(ui('theme.species.interpLabel'))}</span><p>${esc(ui('theme.species.interpEmpty'))}</p></div>
+        <p class="species-interp-caption">${esc(ui('theme.species.interpStandard'))}</p>
+      </div>
       <button type="button" class="chip-btn species-go" data-species-year>${esc(ui(r.before ? 'theme.species.goStart' : 'theme.species.goYear', { year: formatYear(r.year) }))}</button>`;
+    const interpBtn = box.querySelector('[data-species-interp]'), interp = box.querySelector('.species-interp');
+    interpBtn.addEventListener('click', () => {
+      const open = interp.hidden;
+      interp.hidden = !open;
+      interpBtn.setAttribute('aria-expanded', String(open));
+      interpBtn.textContent = ui(open ? 'theme.species.hideInterp' : 'theme.species.showInterp');
+    });
     box.querySelector('[data-species-year]').addEventListener('click', () => species.onYear(r));
   }
 
@@ -1390,6 +1413,8 @@ export class Panel {
       box?.querySelector('h4')?.focus({ preventScroll: true });
     });
     for (const b of this.detail.querySelectorAll('[data-follow-place]')) b.addEventListener('click', () => this.onFollowPlace?.(b.dataset.followPlace));
+    // Släktträdet (#3782, beslut 2026-12-15-slaktrad-alternativ-b): ett eget ark; knappen finns bara när riket har föregångare eller efterföljare
+    this.detail.querySelector('[data-lineage-tree]')?.addEventListener('click', ev => this.onLineageTree?.({ name, group: empireId, lineage, opener: ev.currentTarget }));
     for (const b of this.detail.querySelectorAll('[data-goto]')) b.addEventListener('click', () => this.onSelect(b.dataset.goto));
     for (const b of this.detail.querySelectorAll('[data-year]')) b.addEventListener('click', () => this.onYear(Number(b.dataset.year)));
     this.bindLinks();

@@ -36,9 +36,10 @@ export function entry(app) {
     return { title: `${t(theme.name)} · ${formatYearSpan(first, last)}`, short: t(theme.name), from, to, center: [view.lat, view.lon], zoom: view.zoom ?? 1,
       theme, themeEvents: [], eventIds: new Set(), routeIds: new Set(), linesOnly: false, species: rows };
   }
-  /** Arternas rader som kortet ritar (js/ui/panel.js): märke, namn, fyndets tid, plats och om fyndet ligger före tidslinjens början. */
+  /** Arternas rader som kortet ritar (js/ui/panel.js): märke, namn, fyndets tid, plats, fynd, datering, not och källor, och om fyndet ligger före tidslinjens början (#3723). */
   const speciesRows = f => f.species.map(s => ({ id: s.id, name: s.name, marker: s.marker, color: s.color, place: s.place,
-    span: formatYearSpan(s.start, s.end ?? s.start), year: clampYear(s.start, { from: MIN_YEAR, to: MAX_YEAR }), before: s.start < MIN_YEAR }));
+    span: formatYearSpan(s.start, s.end ?? s.start), year: clampYear(s.start, { from: MIN_YEAR, to: MAX_YEAR }), before: s.start < MIN_YEAR,
+    find: s.find, dating: s.dating, note: s.note, sources: s.sources ?? [] }));
   /**
    * Raderna i temakortet under namnet (#3465): vad som ingår, Börja vid första händelsen och växeln mellan temats linjer och alla linjer.
    * Texten och knappen följer f.linesOnly, och om lagret Resor och handelsvägar är av säger raden det i stället för att låta som att linjer syns.

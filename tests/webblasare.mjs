@@ -1456,6 +1456,69 @@ async function run(browser, vp) {
     return 'Hände, Pågick då och Strax före eller efter; rätt år, rätt världsdel och varje rad räknad en gång';
   });
 
+  // #3782 (beslut 2026-12-15-slaktrad-alternativ-b): Visa släktträd i Kortfattat öppnar ett eget ark med före-kolumn, riket och efter-kolumn.
+  // Följbara noder är knappar (ett tabbstopp, pilar, Home och End), grå noder är text med streckad ram, Escape stänger och fokus går tillbaka
+  // till knappen, och en gren börjar följa landet med knappen Tillbaka till Sovjetunionen. Ingen horisontell rullning (dator och mobil).
+  await check('släktträdet: eget ark, följbara och grå noder, tangentbord, Escape och Tillbaka till riket (#3782)', async () => {
+    try {
+      await page.evaluate(() => { location.hash = '#y=1980&f=empire:sovjetunionen'; });
+      const knapp = page.locator('#detail [data-lineage-tree]');
+      await knapp.waitFor({ state: 'attached', timeout: T.step });
+      await knapp.evaluate(el => el.click());
+      await page.waitForSelector('#lineage-dialog:not([hidden])', { timeout: T.step });
+      await page.waitForFunction(() => { const v = document.querySelector('#lineage-dialog .lineage-svg'); return v.hasAttribute('hidden') || v.querySelectorAll('path').length > 0; }, null, { timeout: T.step });
+      const st = await page.evaluate(() => {
+        const d = document.getElementById('lineage-dialog'), nodes = [...d.querySelectorAll('.lineage-follow')];
+        return { focus: document.activeElement?.id, follow: nodes.length, gray: d.querySelectorAll('.lineage-gray').length,
+          tab0: nodes.filter(n => n.getAttribute('tabindex') === '0').length, tabs: nodes.every(n => ['0', '-1'].includes(n.getAttribute('tabindex'))),
+          label: nodes[0]?.getAttribute('aria-label'), title: document.getElementById('lineage-title').textContent,
+          paths: d.querySelectorAll('.lineage-svg path').length, svgShown: !d.querySelector('.lineage-svg').hasAttribute('hidden'),
+          cols: [...d.querySelectorAll('section.lineage-col')].map(c => c.getAttribute('aria-labelledby') || c.getAttribute('aria-label')),
+          overflow: d.querySelector('.sheet-body').scrollWidth > d.querySelector('.sheet-body').clientWidth + 1,
+          detailHidden: getComputedStyle(document.getElementById('detail')).visibility === 'hidden' };
+      });
+      if (st.focus !== 'lineage-title') throw new Error(`fokus står på ${st.focus}, inte på rubriken`);
+      if (st.follow !== 15 || st.gray < 4) throw new Error(`väntade 15 följbara och minst 4 grå noder, fick ${st.follow} och ${st.gray}`);
+      if (st.tab0 !== 1 || !st.tabs) throw new Error('trädet ska ha exakt ett tabbstopp (roving tabindex)');
+      if (!/Följ .+ i Fokus/.test(st.label ?? '')) throw new Error(`knappnamnet är "${st.label}"`);
+      if (!st.title.includes('Sovjetunionen')) throw new Error(`rubriken är "${st.title}"`);
+      if (st.svgShown && st.paths !== st.follow + st.gray) throw new Error(`grenarna är ${st.paths}, noderna ${st.follow + st.gray}`);
+      if (st.overflow) throw new Error('arket rullar i sidled');
+      await page.keyboard.press('Tab');
+      const first = await page.evaluate(() => document.activeElement.className + '|' + document.activeElement.getAttribute('tabindex'));
+      if (!first.startsWith('lineage-node lineage-follow|0')) throw new Error(`Tab gick inte till den följbara noden: ${first}`);
+      await page.keyboard.press('End');
+      const lastIdx = await page.evaluate(() => [...document.querySelectorAll('#lineage-dialog .lineage-follow')].indexOf(document.activeElement));
+      if (lastIdx !== 14) throw new Error(`End gick till nod ${lastIdx}, inte den sista`);
+      await page.keyboard.press('Home');
+      const homeIdx = await page.evaluate(() => [...document.querySelectorAll('#lineage-dialog .lineage-follow')].indexOf(document.activeElement));
+      await page.keyboard.press('ArrowDown');
+      const downIdx = await page.evaluate(() => [...document.querySelectorAll('#lineage-dialog .lineage-follow')].indexOf(document.activeElement));
+      if (homeIdx !== 0 || downIdx !== 1) throw new Error(`Home och pil ner gick till ${homeIdx} och ${downIdx}`);
+      const stopp = await page.evaluate(() => document.querySelectorAll('#lineage-dialog .lineage-follow[tabindex="0"]').length);
+      if (stopp !== 1) throw new Error(`${stopp} tabbstopp efter pilarna`);
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('#lineage-dialog', { state: 'hidden', timeout: T.step });
+      const back = await page.evaluate(() => document.activeElement?.hasAttribute('data-lineage-tree'));
+      if (!back) throw new Error('fokus gick inte tillbaka till Visa släktträd');
+      await knapp.evaluate(el => el.click());
+      await page.waitForSelector('#lineage-dialog:not([hidden])', { timeout: T.step });
+      await page.locator('#lineage-dialog .lineage-follow[data-id="estland"]').evaluate(el => el.click());
+      await page.waitForFunction(() => location.hash.includes('f=place:estland'), null, { timeout: T.step });
+      await page.waitForSelector('#lineage-dialog', { state: 'hidden', timeout: T.step });
+      const origin = page.locator('#focus-origin');
+      await origin.waitFor({ state: 'visible', timeout: T.step });
+      const text = (await origin.textContent()).trim();
+      if (text !== 'Tillbaka till Sovjetunionen') throw new Error(`knappen heter "${text}"`);
+      await origin.click();
+      await page.waitForFunction(() => location.hash.includes('f=empire:sovjetunionen'), null, { timeout: T.step });
+      return `${st.follow} följbara och ${st.gray} grå noder, ett tabbstopp, Escape, Estland och Tillbaka till Sovjetunionen`;
+    } finally {
+      await page.evaluate(() => { document.querySelector('#lineage-back')?.click(); document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
+    }
+  });
+
   await check('rikeskortet följer ett land från släktbanden (#3783)', async () => {
     try {
       await page.evaluate(() => { location.hash = '#y=1980&f=empire:sovjetunionen'; });
@@ -7590,7 +7653,7 @@ async function run(browser, vp) {
   await check('regionkorten visar lokala pauser i Fokus (#3751)', async () => {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
-      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999]]) {
+      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999], ['vastbengalen', 1700, 1757]]) {
         await tp.goto(`${BASE}?ny=3751-${region}#y=${start}&f=place:${region}`);
         await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
         await tp.locator('#detail [data-close]').click();
@@ -7600,7 +7663,7 @@ async function run(browser, vp) {
         if (year !== first) throw new Error(`${region}: första lokala pausen kom ${year}, väntade ${first}`);
       }
       if (errs.length) throw new Error(errs.join(' | '));
-      return 'Kalifornien och Västra Kapprovinsen stannar vid sina första lokala pauser';
+      return 'Kalifornien, Västra Kapprovinsen och Västbengalen stannar vid sina första lokala pauser';
     } finally { await tctx.close(); }
   });
 
@@ -7611,6 +7674,16 @@ async function run(browser, vp) {
       ['kyoto', 'Prefektur i Japan', 'kyotoprotokollet'],
       ['vastra-kapprovinsen', 'Provins i Sydafrika', 'blombosgrottan'],
       ['cusco', 'Departement i Peru', 'machu-picchu'],
+      // Batch R2 (#3752)
+      ['vastbengalen', 'Delstat i Indien', 'slaget-vid-plassey'],
+      ['rajasthan', 'Delstat i Indien', 'jantar-mantar-jaipur'],
+      ['gujarat', 'Delstat i Indien', 'lothal'],
+      ['maharashtra', 'Delstat i Indien', 'ajantagrottorna-1819'],
+      ['karnataka', 'Delstat i Indien', 'vijayanagarariket-grundas'],
+      ['tamil-nadu', 'Delstat i Indien', 'brihadisvaratemplet'],
+      ['punjab-pakistan', 'Provins i Pakistan', 'lahoreresolutionen-1940'],
+      ['istanbul', 'Provins i Turkiet', 'konstantinopels-fall'],
+      ['bagdad', 'Provins i Irak', 'bagdads-fall-1258'],
     ];
     try {
       for (const [id, label, event] of cards) {
@@ -7620,7 +7693,7 @@ async function run(browser, vp) {
         await page.waitForSelector(`#detail [data-theme-event="${event}"]`, { state: 'attached', timeout: T.step });
         if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id} ger sidscroll`);
       }
-      return 'Fem regionkort med typ, land och en kontrollpunkt vardera';
+      return 'Fjorton regionkort med typ, land och en kontrollpunkt vardera';
     } finally {
       await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
       await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
@@ -23290,6 +23363,12 @@ async function run(browser, vp) {
         await knapp.waitFor({ state: 'attached', timeout: T.step });
         await knapp.evaluate(el => el.click()); // i mobilens halva ark ligger knappen nedanför kanten; den nås där genom att arket dras upp
       }, stang: '#moon-back' },
+      lineage: { dialog: true, oppna: async p => {
+        await p.evaluate(h => window[h].app.startFocus('empire:sovjetunionen'), '__stangregler');
+        const knapp = p.locator('#detail [data-lineage-tree]');
+        await knapp.waitFor({ state: 'attached', timeout: T.step });
+        await knapp.evaluate(el => el.click());
+      }, stang: '#lineage-back' },
       hunt: { oppna: async p => { await lärare(p); await p.click('#teacher-hunt'); }, stang: '#hunt-close', kryss: true },
       jump: { oppna: p => p.click('#year-jump'), stang: '#year-jump' },
       range: { oppna: async p => { await p.click('#year-jump'); await p.click('#range-open', { timeout: T.step }); }, stang: '#range-pop .range-x', kryss: true },
@@ -23319,6 +23398,7 @@ async function run(browser, vp) {
         });
         await tp.route(/\/js\/main\.js(\?.*)?$/, route => route.fulfill({ status: 200, contentType: 'application/javascript', body: patched }));
         const ladda = async () => {
+          await tp.goto('about:blank'); // en adress som bara skiljer i fragmentet laddar inte om sidan, och ett kvarstående kort (månvyn, släktträdet) stängde då panelen (#3782)
           await tp.goto(`${BASE}?lang=sv#y=1325`);
           await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
           await tp.waitForFunction(h => !!window[h], '__stangregler', { timeout: T.step });
@@ -25403,6 +25483,40 @@ async function run(browser, vp) {
     }
   });
 
+  // Mars landningsplatser (#3739): Viking 1 och Curiosity har knappen Visa på Mars i de verkliga datan, och markören ligger på posten i rymd.json
+  // (längden 0–360° Ö i källan är omräknad till kartans −180 till 180, så Viking 1 ligger vänster om mitten och Curiosity höger om den).
+  await check('månvyn: Mars landningsplatser (#3739, #1527): Viking 1 och Curiosity har Visa på Mars och markören ligger på posten', async () => {
+    const doc = await (await context.request.get(`${BASE}data/rymd.json`)).json();
+    for (const [event, year] of [['viking-1-landar-pa-mars', 1976], ['curiosity-landar-i-galekratern', 2012], ['perseverance-landar-i-jezero', 2021], ['insight-landar-pa-elysium-planitia', 2018], ['tianwen-1-landar-i-utopia-planitia', 2021]]) {
+      const item = doc.items.find(i => i.eventId === event && i.body === 'mars');
+      if (!item) throw new Error(`${event} saknar post i rymd.json`);
+      const { mp, mpAw, errs, open } = await moonPage(`mars-${year}`, false, `y=${year}&l=events`);
+      try {
+        await mp.waitForSelector(`#event-list .event-btn[data-id="${event}"]`, { state: 'attached', timeout: T.step });
+        await open(event);
+        const btn = mp.locator('#detail [data-moon]');
+        await btn.waitFor({ state: 'visible', timeout: T.step });
+        if ((await btn.textContent()).trim() !== 'Visa på Mars') throw new Error(`${event}: knappen heter "${await btn.textContent()}"`);
+        await btn.click();
+        await mp.waitForFunction(() => { const i = document.querySelector('#moon-body .moon-img'); return i && i.complete && i.naturalWidth > 0 && !i.hidden; }, null, { timeout: T.step });
+        const got = await mp.evaluate(() => {
+          const f = document.querySelector('#moon-body [role="img"]'), m = document.querySelector('#moon-body .moon-marker');
+          const fr = f.getBoundingClientRect(), mr = m.getBoundingClientRect();
+          return { x: (mr.left + mr.width / 2 - fr.left) / fr.width, y: (mr.top + mr.height / 2 - fr.top) / fr.height,
+            band: document.querySelector('.moon-band').textContent, place: document.querySelector('#moon-body [data-moon-place]').textContent, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+        });
+        if (Math.abs(got.x - (item.coord[0] + 180) / 360) > 0.01 || Math.abs(got.y - (90 - item.coord[1]) / 180) > 0.01) throw new Error(`${event}: markören ligger fel: ${got.x.toFixed(3)}, ${got.y.toFixed(3)}`);
+        if (!/^Mars/.test(got.band) || !/Landningsplats/.test(got.place)) throw new Error(`${event}: ${JSON.stringify(got)}`);
+        if (got.overflow > 0) throw new Error(`${event}: horisontell scroll ${got.overflow} px`);
+        errs.push(...mpAw.settle());
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally {
+        await mp.close();
+      }
+    }
+    return 'Viking 1, Curiosity, Perseverance, InSight och Tianwen-1: knappen, bandet, platsen i listan och markören stämmer med posten (#3740 lade till de tre sista)';
+  });
+
   // #3722 (del av #1877, beslut 2026-12-15-forstudie-svar-1877 punkt 12): temat Människoarter. Artbrickor med märke (form och bokstav), alfabetiskt,
   // minst 44 px höga, aria-pressed, ett kort per vald art, och en art med fynd före reglagets början har noten och en knapp till tidslinjens början.
   await check('temat Människoarter: artbrickor med märke, aria-pressed, kort och fynd före tidslinjens början (#3722)', async () => {
@@ -25429,6 +25543,17 @@ async function run(browser, vp) {
         text: document.querySelector('#detail [data-species-card]').textContent, hidden: document.querySelector('#detail [data-species-card]').hidden }));
       if (card.hidden || card.pressed !== 1 || !card.text.includes('Neandertalare') || !card.text.includes('Bawa Yawan')) throw new Error(`kortet för Neandertalare: ${JSON.stringify(card)}`);
       if (card.text.includes('börjar före tidslinjens början')) throw new Error('Neandertalare har inget fynd före reglagets början');
+      // Artkortet (#3723): fossilplats, fynd, datering, källor och tolkningen bakom en knapp med etikett, streckad ram och standardtext
+      if (!card.text.includes('Fossilbild saknas än') || !card.text.includes('Fyndet') || !card.text.includes('Datering')) throw new Error(`artkortet saknar fossilplats, fynd eller datering: ${card.text}`);
+      const interp = await page.evaluate(() => { const b = document.querySelector('#detail [data-species-interp]'), box = document.getElementById(b.getAttribute('aria-controls'));
+        return { exp: b.getAttribute('aria-expanded'), hidden: box.hidden, src: document.querySelectorAll('#detail [data-species-card] .src a').length, label: box.querySelector('.species-interp-label')?.textContent,
+          dashed: box.querySelector('.species-interp-frame') && getComputedStyle(box.querySelector('.species-interp-frame')).borderTopStyle, caption: box.querySelector('.species-interp-caption')?.textContent }; });
+      if (interp.exp !== 'false' || !interp.hidden) throw new Error(`tolkningen ska vara dold från början: ${JSON.stringify(interp)}`);
+      if (!interp.src) throw new Error('artkortet saknar källänkar');
+      await page.locator('#detail [data-species-interp]').click();
+      const shown = await page.evaluate(() => { const b = document.querySelector('#detail [data-species-interp]'); const box = document.getElementById(b.getAttribute('aria-controls'));
+        return { exp: b.getAttribute('aria-expanded'), hidden: box.hidden, label: box.querySelector('.species-interp-label').textContent, dashed: getComputedStyle(box.querySelector('.species-interp-frame')).borderTopStyle, caption: box.querySelector('.species-interp-caption').textContent }; });
+      if (shown.exp !== 'true' || shown.hidden || shown.label !== 'TOLKNING' || shown.dashed !== 'dashed' || !shown.caption.startsWith('Illustration, tolkning, inte en historisk bild')) throw new Error(`tolkningen visas fel: ${JSON.stringify(shown)}`);
       await nean.click();
       if (!await page.evaluate(() => document.querySelector('#detail [data-species-card]').hidden)) throw new Error('kortet döljs inte när brickan trycks igen');
       await page.locator('#detail .species-chip', { hasText: 'Homo sapiens' }).click();

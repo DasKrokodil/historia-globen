@@ -103,7 +103,7 @@ export function createFocus(app) {
       return false;
     }
     const f = { type, id, ...loaded };
-    if (origin?.key) f.origin = { key: origin.key, name: origin.name };
+    if (origin?.key) f.origin = { key: origin.key, name: origin.name, label: origin.label };
     types.checkLoaded(post, f);
     // Något annat tog över medan fokuset laddades, eller ett läge som stoppar Fokus pågår (lektionen, #795)
     if (!app.store.current(ticket) || !app.store.canEnter('fokus')) return false;
@@ -219,7 +219,7 @@ export function createFocus(app) {
   function showOrigin(origin) {
     const button = $('focus-origin');
     button.hidden = !origin;
-    button.textContent = origin ? ui('focus.originPlace', { name: origin.name }) : '';
+    button.textContent = origin ? ui(origin.label ?? 'focus.originPlace', { name: origin.name }) : '';
   }
   $('focus-origin').addEventListener('click', async () => {
     const origin = state.focus?.origin;
