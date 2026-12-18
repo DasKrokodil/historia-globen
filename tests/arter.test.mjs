@@ -21,14 +21,14 @@ test('artkorten har kända källor och text på fem språk (#3721)', () => {
   assert.equal(species.find(s => s.id === 'homo-erectus').note.kind, 'disagreement');
 });
 
-test('sju skilda märken kan läsas utan färg (#1877)', () => {
+test('åtta skilda märken kan läsas utan färg (#1877)', () => {
   const letters = { denisovaner: 'D', 'homo-erectus': 'E', 'homo-floresiensis': 'F',
-    'homo-luzonensis': 'L', sapiens: 'S', neandertalare: 'N', 'arkaisk-manniska': 'A' };
+    'homo-luzonensis': 'L', 'homo-naledi': 'H', sapiens: 'S', neandertalare: 'N', 'arkaisk-manniska': 'A' };
   assert.deepEqual(species.map(s => s.id).sort(), Object.keys(letters).sort());
   assert.equal(new Set(species.map(s => s.marker.shape)).size, species.length);
   for (const s of species) {
     assert.equal(s.marker.letter, letters[s.id]);
-    assert.match(s.marker.shape, /^(circle|triangle|square|diamond|hexagon|cross|ring)$/);
+    assert.match(s.marker.shape, /^(circle|triangle|square|diamond|hexagon|cross|ring|star)$/);
     assert.match(s.color, /^#[0-9a-f]{6}$/i);
   }
   assert.equal(species.find(s => s.id === 'sapiens').color, '#eb6473');
@@ -38,7 +38,7 @@ test('tidsaxeln avser fynden, med särskild nollpunkt för kalibrerat BP (#2158)
   assert.equal(timeScope, 'find');
   const ages = {
     denisovaner: [48000, 32000], 'homo-erectus': [117000, 108000],
-    'homo-floresiensis': [100000, 60000], 'homo-luzonensis': [67000, 67000],
+    'homo-floresiensis': [100000, 60000], 'homo-luzonensis': [67000, 67000], 'homo-naledi': [335000, 236000],
     sapiens: [300000, 300000], neandertalare: [43600, 41500], 'arkaisk-manniska': [55000, 52000],
   };
   for (const s of species) {
@@ -50,7 +50,7 @@ test('tidsaxeln avser fynden, med särskild nollpunkt för kalibrerat BP (#2158)
 test('längd och vikt är spann med antal, källa och text på fem språk, och bara för arter med öppnad källa (#3725)', () => {
   const sources = new Set(read('sources').sources.map(s => s.id));
   const withSize = species.filter(s => s.size).map(s => s.id).sort();
-  assert.deepEqual(withSize, ['homo-erectus', 'homo-floresiensis', 'neandertalare', 'sapiens']);
+  assert.deepEqual(withSize, ['homo-erectus', 'homo-floresiensis', 'homo-naledi', 'neandertalare', 'sapiens']);
   for (const s of species.filter(s => s.size)) {
     for (const id of s.size.sources) assert.ok(sources.has(id), s.id + ': ' + id);
     for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(s.size.scope[lang]?.trim(), s.id + ': ' + lang);
@@ -76,4 +76,13 @@ test('nutida referens för kroppskonturerna har källa, text på fem språk och 
   // Smithsonian: LB1-skelettet, ett värde per mått
   const fl = species.find(s => s.id === 'homo-floresiensis').size;
   assert.deepEqual([fl.height.lo, fl.height.hi, fl.height.n, fl.mass.lo, fl.mass.hi, fl.mass.n], [106, 106, 1, 30, 30, 1]);
+});
+
+test('Homo naledi: längd och vikt ur Berger m.fl. 2015 (eLife, CC BY) och ett fynd i Dinaledikammaren (#3725)', () => {
+  const n = species.find(s => s.id === 'homo-naledi');
+  assert.deepEqual([n.size.height.lo, n.size.height.hi, n.size.height.n, n.size.mass.lo, n.size.mass.hi, n.size.mass.n], [144.5, 147.8, 1, 39.7, 55.8, 8]);
+  assert.deepEqual(n.size.sources, ['elife-berger-2015']);
+  assert.deepEqual(n.sources, ['elife-berger-2015', 'dirks-2017-dinaledi']);
+  assert.equal(read('sources').sources.find(s => s.id === 'elife-berger-2015').license, 'CC BY 4.0');
+  assert.ok(read('teman').themes?.find?.(t => t.id === 'manniskoarter')?.species.includes('homo-naledi') ?? JSON.stringify(read('teman')).includes('"homo-naledi"'));
 });

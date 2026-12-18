@@ -807,7 +807,7 @@ Etapper får överlappa i tid (till exempel när en flotta delas); varje pågåe
 | Fält | Innehåll |
 |---|---|
 | `id`, `name` | Stabil nyckel och namn på fem språk. Sortera efter namnet på valt språk. |
-| `marker`, `color` | Märket består av `shape` (circle, triangle, square, diamond, hexagon, cross eller ring) och en språkövergripande `letter`. Visa båda även när färgen i sexsiffrig hexkod används. |
+| `marker`, `color` | Märket består av `shape` (circle, triangle, square, diamond, hexagon, cross, ring eller star) och en språkövergripande `letter`. Visa båda även när färgen i sexsiffrig hexkod används. |
 | `start`, `end` | Astronomiska år för fyndets datering. De anger aldrig gruppens uppkomst eller utdöende. Lika år är en ungefärlig tidsmarkör. Visa alltid dateringsförklaringen, särskilt vid minimiåldrar. Samma omräkning som i `spridning.json` nedan, 2001 minus uppgiven ålder i år, eller 1950 minus kalibrerat BP för Bawa Yawan. |
 | `place`, `find`, `dating` | Plats, vad som hittats och vad som faktiskt daterats, på sv, en, de, es och fr. |
 | `note` | Som i händelserna, med `kind`, `title` och `text`. Redovisa skilda dateringar öppet med `disagreement`. |

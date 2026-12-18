@@ -25619,8 +25619,8 @@ async function run(browser, vp) {
           overflow: document.documentElement.scrollWidth > innerWidth + 1, label: document.querySelector('#detail .story-label')?.textContent };
       });
       const sorted = [...st.names].sort((a, b) => a.localeCompare(b, 'sv'));
-      if (st.names.length !== 7 || st.names.join('|') !== sorted.join('|')) throw new Error(`artbrickorna är inte sju i alfabetisk ordning: ${st.names.join(', ')}`);
-      if (new Set(st.marks).size !== 7 || st.marks.some(m => !/^[A-Z]$/.test(m ?? ''))) throw new Error(`märkena har inte sju olika bokstäver: ${st.marks}`);
+      if (st.names.length !== 8 || st.names.join('|') !== sorted.join('|')) throw new Error(`artbrickorna är inte åtta i alfabetisk ordning: ${st.names.join(', ')}`);
+      if (new Set(st.marks).size !== 8 || st.marks.some(m => !/^[A-Z]$/.test(m ?? ''))) throw new Error(`märkena har inte åtta olika bokstäver: ${st.marks}`);
       if (st.heights.some(h => h < 44)) throw new Error(`en bricka är lägre än 44 px: ${st.heights}`);
       if (st.pressed.some(p => p !== 'false') || !st.cardHidden) throw new Error('ingen bricka ska vara vald från början');
       if (st.eventsList) throw new Error('artstemat ska inte ha någon händelselista');
@@ -25725,7 +25725,7 @@ async function run(browser, vp) {
       }
       if (state.names.join('|') !== [...state.names].sort((a, b) => a.localeCompare(b, 'sv')).join('|')) throw new Error('kolumnerna är inte alfabetiska');
       const axisText = state.ticks[0]?.replace(/\s/g, '') ?? '';
-      if (new Set(state.ticks).size !== 1 || !axisText.includes('300000') || !axisText.includes('10000')) throw new Error(`tidsaxlarna skiljer sig: ${state.ticks}`);
+      if (new Set(state.ticks).size !== 1 || !axisText.includes('400000') || !axisText.includes('10000')) throw new Error(`tidsaxlarna skiljer sig: ${state.ticks}`);
       if (!state.point || state.small || state.overflow || !state.tableScrolls) throw new Error(`punkt, knappar och sidrullning: ${JSON.stringify(state)}`);
       for (const s of rows.filter(s => s.conflict)) {
         if (await page.locator(`#detail [data-species-choice="${s.id}"]`).getAttribute('aria-pressed') !== 'true') continue;
