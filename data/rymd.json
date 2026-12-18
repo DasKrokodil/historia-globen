@@ -335,7 +335,7 @@
         "en": "The sources differ: 47.64–47.67° N against 48.27° N, about 36 km, more than three pixels on the map.",
         "de": "Die Quellen weichen voneinander ab: 47,64–47,67° N gegenüber 48,27° N, etwa 36 km, mehr als drei Bildpunkte der Karte.",
         "es": "Las fuentes difieren: 47,64–47,67° N frente a 48,27° N, unos 36 km, más de tres píxeles del mapa.",
-        "fr": "Les sources diffèrent : 47,64–47,67° N contre 48,27° N, environ 36 km, plus de trois pixels de la carte."
+        "fr": "Les sources diffèrent : 47,64–47,67° N contre 48,27° N, environ 36 km, plus de trois pixels de la carte."
       },
       "checkNote": "Punkten är NASA/PDS ODE:s koordinat för Viking Lander 2: 47,668° N, 134,280° Ö (referens Folkner m.fl. 1997). NASA NSSDCA:s Viking-sida ger 47,64° N, 134,29° Ö (planetocentriska) och landningen den 3 september 1976 (Viking 2-sidan: kl. 22:37:50 UT). NASA GISS (Mars24) ger däremot 48,27° N, 134,28° Ö (hämtat ur Kuchynka m.fl. 2014, en nyare analys än Folkner 1997). Skillnaden i bredd är 0,6° (cirka 36 km), alltså mer än tre bildpunkter (cirka 10 km var) på 2048 × 1024-kartan, och källorna är därför oense: nivån är source-checked, inte two-sources. Den ritade punkten är ODE:s värde (47,668° N, som också NSSDCA:s 47,64° N stöder); GISS:s nyare värde skulle ligga cirka 3 bildpunkter längre norrut. Punkten ligger inom Utopia Planitias utsträckning i USGS/IAU Gazetteer. Kontrollerat 2026-12-18."
     },
@@ -376,7 +376,7 @@
         "en": "The sources differ: 19.10–19.47° N and 326.45–326.75° E, up to about 25 km, more than two pixels on the map.",
         "de": "Die Quellen weichen voneinander ab: 19,10–19,47° N und 326,45–326,75° O, bis zu etwa 25 km, mehr als zwei Bildpunkte der Karte.",
         "es": "Las fuentes difieren: 19,10–19,47° N y 326,45–326,75° E, hasta unos 25 km, más de dos píxeles del mapa.",
-        "fr": "Les sources diffèrent : 19,10–19,47° N et 326,45–326,75° E, jusqu’à environ 25 km, plus de deux pixels de la carte."
+        "fr": "Les sources diffèrent : 19,10–19,47° N et 326,45–326,75° E, jusqu’à environ 25 km, plus de deux pixels de la carte."
       },
       "checkNote": "Källorna skiljer sig. NASA/PDS ODE ger 19,095° N, 326,747° Ö (kartans längd −33,253°; referens Folkner m.fl. 1997, radiospårning av landaren), NASA NSSDCA:s Pathfinder-sida ger 19,33° N, 33,55° V (−33,55°). NASA GISS (Mars24) ger 19,47° N, 326,75° Ö (hämtat ur Kuchynka m.fl. 2014). Bredden skiljer alltså 0,375° mellan ODE och GISS och 0,235° mellan ODE och NSSDCA, och NSSDCA:s längd ligger 0,3° västerut: som mest cirka 25 km, mer än två bildpunkter (cirka 10 km var) på 2048 × 1024-kartan. Den ritade punkten är ODE:s värde (radiospårning, Folkner m.fl. 1997); GISS:s och NSSDCA:s värden ritas inte. Nivån höjs därför inte till two-sources. Landningen den 4 juli 1997 (kl. 16:56:55 UT), uppskjutningen den 4 december 1996, namnet Sagan Memorial Station står på NSSDCA:s sida. NSSDCA anger 27 september 1997 som när kontakten gick förlorad, GISS 7 oktober 1997 som sista mottagna sändning; därför står inget slutdatum i händelsens text. Punkten ligger inom Ares Vallis utsträckning i USGS/IAU Gazetteer. Kontrollerat 2026-12-18."
     },
