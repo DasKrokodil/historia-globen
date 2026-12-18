@@ -1,0 +1,5 @@
+# Lokala pauser i Västbengalen (#3752)
+
+Regionkortet Västbengalen har tolv synliga händelser och ingen av dem är markerad `top` eller `major`. Testet i `tests/viktiga-platser.test.mjs` kräver då en lista i `localStops`, annars skulle uppspelningen stanna vid alla tolv. Beslutet 2026-12-16 ([lokala pauser i #3751](2026-12-16-lokala-regionpauser-3751.md)) tillåter mekanismen för Kalifornien och Västra Kapprovinsen; här används samma fält för ett kort till, utan att någon markering på händelserna eller något annat korts pauser ändras.
+
+Urvalet är sex händelser, ett par per tema och spridda över tiden: Plassey 1757 (krig), svälten 1769–1770 (katastrof), Brahmo Samaj 1828 (religion), Calcuttauniversitetet 1857 (kultur), Ramaneffekten 1928 (vetenskap) och Pather Panchali 1955 (film). Urvalet är gjort i nattkörningen 2026-12-18 och är ett förslag: DasKrokodil kan byta ut stopp i `localStops` för `vastbengalen` i `data/platser.json`. Övriga åtta kort i batch R2 har högst nio händelser, eller har egna markerade händelser, och behöver ingen lista.
