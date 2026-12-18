@@ -1446,5 +1446,10 @@
   "geo.speedOption": "{n} {unit} per sekund",
   "geo.map.exact": "Kartan visar just den här tiden.",
   "geo.map.near": "Närmaste karta: {ma}.",
-  "geo.map.none": "Det finns ingen karta för den här tiden."
+  "geo.map.none": "Det finns ingen karta för den här tiden.",
+  "speciesCompare.sizeOne": "{value} {unit} · ett skelett · uppskattat",
+  "speciesCompare.shape": "Kroppskontur",
+  "speciesCompare.shapeCaption": "Kontur vid {cm} cm (spannets mitt)",
+  "speciesCompare.shapeKey": "Schematiska konturer med samma kroppsform för alla arter, på samma längdskala (0–200 cm). Grå kontur: {label}. Färgad kontur: arten, skalad efter spannets mitt. Tabellens text gäller före bilden.",
+  "layers.domainOff": "Gäller inte jordens historia"
 }
