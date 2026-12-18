@@ -2815,6 +2815,8 @@
 "east-african-coronation-safari-1953":{"place":{"de":"Kenia, Uganda und Tanganjika (Britisch-Ostafrika)"},"title":{"de":"Die erste Safari-Rallye, die East African Coronation Safari, wird gefahren"},"note":{"title":{"de":"Zu wissen"}}},
 "world-eskimo-olympics-fairbanks-1961":{"place":{"de":"Chena River, Innenstadt von Fairbanks, Alaska, USA"},"title":{"de":"Die ersten World Eskimo Olympics finden in Fairbanks statt"},"note":{"title":{"de":"Zu wissen"}}},
 "nko-skriften-skapas-1949":{"place":{"de":"Bingerville, Elfenbeinküste (später Kankan, Guinea)"},"title":{"de":"Solomana Kanté schafft die N’Ko-Schrift"},"note":{"title":{"de":"Zu Datierung und Ort"}}},
+"viking-1-landar-pa-mars":{"place":{"de":"Cape Canaveral, Florida, USA (Start)"},"title":{"de":"Viking 1 landet auf dem Mars"}},
+"viking-2-landar-pa-mars":{"place":{"de":"Cape Canaveral, Florida, USA (Start)"},"title":{"de":"Viking 2 landet auf dem Mars"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -3145,5 +3147,10 @@
 "hess-teleskopen-namibia-2002":{"place":{"de":"Khomas-Hochland nahe dem Berg Gamsberg, Namibia"},"title":{"de":"Die Gamma-Teleskope von H.E.S.S. beginnen in Namibia zu beobachten"},"note":{"title":{"de":"Zur Datierung"}}},
 "salt-teleskopet-forsta-ljus-2005":{"place":{"de":"Sutherland, Karoo, Südafrika"},"title":{"de":"Das Teleskop SALT sieht erstes Licht"},"note":{"title":{"de":"Zur Datierung"}}},
 "timbuktus-manuskript-raddas-2012":{"place":{"de":"Timbuktu, Mali"},"title":{"de":"Timbuktus Manuskripte werden vor den Islamisten in Sicherheit gebracht"},"note":{"title":{"de":"Nur eine Quelle"}}},
-"cyklonen-idai-2019":{"place":{"de":"Beira, Mosambik (auch Simbabwe, Malawi und Madagaskar)"},"title":{"de":"Der Zyklon Idai trifft Mosambik, Simbabwe und Malawi"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}}
+"cyklonen-idai-2019":{"place":{"de":"Beira, Mosambik (auch Simbabwe, Malawi und Madagaskar)"},"title":{"de":"Der Zyklon Idai trifft Mosambik, Simbabwe und Malawi"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
+"mars-pathfinder-landar":{"place":{"de":"Cape Canaveral, Florida, USA (Start)"},"title":{"de":"Mars Pathfinder landet auf dem Mars"}},
+"spirit-landar-i-gusevkratern":{"place":{"de":"Cape Canaveral, Florida, USA (Start)"},"title":{"de":"Spirit landet im Gusev-Krater"}},
+"opportunity-landar-pa-meridiani-planum":{"place":{"de":"Cape Canaveral, Florida, USA (Start)"},"title":{"de":"Opportunity landet auf Meridiani Planum"}},
+"phoenix-landar-vid-nordpolen":{"place":{"de":"Cape Canaveral, Florida, USA (Start)"},"title":{"de":"Phoenix landet in der Nordpolarregion des Mars"}},
+"curiosity-landar-i-galekratern":{"place":{"de":"Cape Canaveral, Florida, USA (Start)"},"title":{"de":"Curiosity landet im Gale-Krater"}}
 }}

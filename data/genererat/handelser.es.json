@@ -2815,6 +2815,8 @@
 "east-african-coronation-safari-1953":{"place":{"es":"Kenia, Uganda y Tanganica (África Oriental Británica)"},"title":{"es":"Se corre el primer Rally Safari, el East African Coronation Safari"},"note":{"title":{"es":"Conviene saber"}}},
 "world-eskimo-olympics-fairbanks-1961":{"place":{"es":"Río Chena, centro de Fairbanks, Alaska, EE. UU."},"title":{"es":"Se celebran en Fairbanks los primeros World Eskimo Olympics"},"note":{"title":{"es":"Conviene saber"}}},
 "nko-skriften-skapas-1949":{"place":{"es":"Bingerville, Costa de Marfil (después Kankan, Guinea)"},"title":{"es":"Solomana Kanté crea la escritura n’ko"},"note":{"title":{"es":"Sobre la fecha y el lugar"}}},
+"viking-1-landar-pa-mars":{"place":{"es":"Cabo Cañaveral, Florida, Estados Unidos (lanzamiento)"},"title":{"es":"El Viking 1 aterriza en Marte"}},
+"viking-2-landar-pa-mars":{"place":{"es":"Cabo Cañaveral, Florida, Estados Unidos (lanzamiento)"},"title":{"es":"El Viking 2 aterriza en Marte"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -3145,5 +3147,10 @@
 "hess-teleskopen-namibia-2002":{"place":{"es":"Altiplano de Khomas, cerca del monte Gamsberg, Namibia"},"title":{"es":"Los telescopios de rayos gamma H.E.S.S. empiezan a observar en Namibia"},"note":{"title":{"es":"Sobre la fecha"}}},
 "salt-teleskopet-forsta-ljus-2005":{"place":{"es":"Sutherland, Karoo, Sudáfrica"},"title":{"es":"El telescopio SALT recibe su primera luz"},"note":{"title":{"es":"Sobre la fecha"}}},
 "timbuktus-manuskript-raddas-2012":{"place":{"es":"Tombuctú, Malí"},"title":{"es":"Los manuscritos de Tombuctú se ponen a salvo de los islamistas"},"note":{"title":{"es":"Solo una fuente"}}},
-"cyklonen-idai-2019":{"place":{"es":"Beira, Mozambique (también Zimbabue, Malaui y Madagascar)"},"title":{"es":"El ciclón Idai golpea Mozambique, Zimbabue y Malaui"},"note":{"title":{"es":"Las fuentes difieren"}}}
+"cyklonen-idai-2019":{"place":{"es":"Beira, Mozambique (también Zimbabue, Malaui y Madagascar)"},"title":{"es":"El ciclón Idai golpea Mozambique, Zimbabue y Malaui"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"mars-pathfinder-landar":{"place":{"es":"Cabo Cañaveral, Florida, Estados Unidos (lanzamiento)"},"title":{"es":"La Mars Pathfinder aterriza en Marte"}},
+"spirit-landar-i-gusevkratern":{"place":{"es":"Cabo Cañaveral, Florida, Estados Unidos (lanzamiento)"},"title":{"es":"El Spirit aterriza en el cráter Gusev"}},
+"opportunity-landar-pa-meridiani-planum":{"place":{"es":"Cabo Cañaveral, Florida, Estados Unidos (lanzamiento)"},"title":{"es":"El Opportunity aterriza en Meridiani Planum"}},
+"phoenix-landar-vid-nordpolen":{"place":{"es":"Cabo Cañaveral, Florida, Estados Unidos (lanzamiento)"},"title":{"es":"El Phoenix aterriza en la región polar norte de Marte"}},
+"curiosity-landar-i-galekratern":{"place":{"es":"Cabo Cañaveral, Florida, Estados Unidos (lanzamiento)"},"title":{"es":"El Curiosity aterriza en el cráter Gale"}}
 }}
