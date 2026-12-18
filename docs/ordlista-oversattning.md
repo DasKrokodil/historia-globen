@@ -201,7 +201,9 @@ Titel och epitet skrivs med liten bokstav i löpande text (`el rey Luis XIV`, `l
 | Byzantine Empire | Imperio bizantino | Empire byzantin | 2026-11-20: Wikidata Q12544 (etiketterna), es.wikipedia "Imperio bizantino" (#2002) |
 | Ottoman Empire | Imperio otomano | Empire ottoman | – |
 | Mongol Empire | Imperio mongol | Empire mongol | – |
-| Holy Roman Empire | Sacro Imperio Romano Germánico | Saint-Empire romain germanique | – |
+| Holy Roman Empire | Sacro Imperio Romano Germánico | Saint-Empire romain germanique | 2026-12-18: es.wikipedia [Sacro Imperio Romano Germánico](https://es.wikipedia.org/wiki/Sacro_Imperio_Romano_Germ%C3%A1nico), spanska namnet öppnat och kontrollerat (#819); franska ej kontrollerat här |
+| Francia (Kingdom of the Franks) | Francia | – | 2026-12-18: es.wikipedia [Reino franco](https://es.wikipedia.org/wiki/Reino_franco), inledningen anger även Francia; samma spanska namn som i kartnoternas ordlista (#819) |
+| Tang dynasty | Dinastía Tang | – | 2026-12-18: es.wikipedia [Dinastía Tang](https://es.wikipedia.org/wiki/Dinast%C3%ADa_Tang), spanska namnet öppnat och kontrollerat (#819) |
 | Abbasid Caliphate | Califato abasí | Califat abbasside | – |
 | Kingdom of Aksum | Reino de Aksum | Royaume d'Aksoum | – |
 | Empire of Alexander the Great | Imperio de Alejandro Magno | Empire d'Alexandre le Grand | – |
