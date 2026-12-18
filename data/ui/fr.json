@@ -1540,5 +1540,13 @@
   "theme.species.note": "Ce thème présente des espèces, pas des événements : le globe n’affiche ici aucun marqueur d’événement. La carte montre la dispersion humaine.",
   "theme.species.when": "Découverte : {span}",
   "theme.species.goYear": "Afficher l’année de la découverte ({year})",
-  "theme.species.goStart": "Aller au début de la frise ({year})"
+  "theme.species.goStart": "Aller au début de la frise ({year})",
+  "theme.species.fossilEmpty": "Pas encore d’image du fossile",
+  "theme.species.find": "La découverte",
+  "theme.species.dating": "Datation",
+  "theme.species.showInterp": "Afficher une interprétation de l’apparence",
+  "theme.species.hideInterp": "Masquer l’interprétation de l’apparence",
+  "theme.species.interpLabel": "INTERPRÉTATION",
+  "theme.species.interpEmpty": "Il n’existe pas encore d’interprétation de l’apparence de cette espèce. Lorsqu’une image sera ajoutée, elle apparaîtra ici, signalée comme interprétation.",
+  "theme.species.interpStandard": "Illustration, interprétation, pas une image historique"
 }

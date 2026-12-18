@@ -1384,5 +1384,13 @@
   "theme.species.note": "Temat visar arter, inte händelser: globen visar inga händelsemarkörer här. Kartan visar Människans spridning.",
   "theme.species.when": "Fynd: {span}",
   "theme.species.goYear": "Visa året för fyndet ({year})",
-  "theme.species.goStart": "Gå till tidslinjens början ({year})"
+  "theme.species.goStart": "Gå till tidslinjens början ({year})",
+  "theme.species.fossilEmpty": "Fossilbild saknas än",
+  "theme.species.find": "Fyndet",
+  "theme.species.dating": "Datering",
+  "theme.species.showInterp": "Visa tolkning av utseende",
+  "theme.species.hideInterp": "Dölj tolkning av utseende",
+  "theme.species.interpLabel": "TOLKNING",
+  "theme.species.interpEmpty": "Ingen tolkning av utseendet finns än för den här arten. När en bild läggs in visas den här, märkt som tolkning.",
+  "theme.species.interpStandard": "Illustration, tolkning, inte en historisk bild"
 }

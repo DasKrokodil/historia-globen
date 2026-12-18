@@ -25499,6 +25499,17 @@ async function run(browser, vp) {
         text: document.querySelector('#detail [data-species-card]').textContent, hidden: document.querySelector('#detail [data-species-card]').hidden }));
       if (card.hidden || card.pressed !== 1 || !card.text.includes('Neandertalare') || !card.text.includes('Bawa Yawan')) throw new Error(`kortet för Neandertalare: ${JSON.stringify(card)}`);
       if (card.text.includes('börjar före tidslinjens början')) throw new Error('Neandertalare har inget fynd före reglagets början');
+      // Artkortet (#3723): fossilplats, fynd, datering, källor och tolkningen bakom en knapp med etikett, streckad ram och standardtext
+      if (!card.text.includes('Fossilbild saknas än') || !card.text.includes('Fyndet') || !card.text.includes('Datering')) throw new Error(`artkortet saknar fossilplats, fynd eller datering: ${card.text}`);
+      const interp = await page.evaluate(() => { const b = document.querySelector('#detail [data-species-interp]'), box = document.getElementById(b.getAttribute('aria-controls'));
+        return { exp: b.getAttribute('aria-expanded'), hidden: box.hidden, src: document.querySelectorAll('#detail [data-species-card] .src a').length, label: box.querySelector('.species-interp-label')?.textContent,
+          dashed: box.querySelector('.species-interp-frame') && getComputedStyle(box.querySelector('.species-interp-frame')).borderTopStyle, caption: box.querySelector('.species-interp-caption')?.textContent }; });
+      if (interp.exp !== 'false' || !interp.hidden) throw new Error(`tolkningen ska vara dold från början: ${JSON.stringify(interp)}`);
+      if (!interp.src) throw new Error('artkortet saknar källänkar');
+      await page.locator('#detail [data-species-interp]').click();
+      const shown = await page.evaluate(() => { const b = document.querySelector('#detail [data-species-interp]'); const box = document.getElementById(b.getAttribute('aria-controls'));
+        return { exp: b.getAttribute('aria-expanded'), hidden: box.hidden, label: box.querySelector('.species-interp-label').textContent, dashed: getComputedStyle(box.querySelector('.species-interp-frame')).borderTopStyle, caption: box.querySelector('.species-interp-caption').textContent }; });
+      if (shown.exp !== 'true' || shown.hidden || shown.label !== 'TOLKNING' || shown.dashed !== 'dashed' || !shown.caption.startsWith('Illustration, tolkning, inte en historisk bild')) throw new Error(`tolkningen visas fel: ${JSON.stringify(shown)}`);
       await nean.click();
       if (!await page.evaluate(() => document.querySelector('#detail [data-species-card]').hidden)) throw new Error('kortet döljs inte när brickan trycks igen');
       await page.locator('#detail .species-chip', { hasText: 'Homo sapiens' }).click();
