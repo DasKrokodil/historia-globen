@@ -727,6 +727,7 @@
   "detail.sourceMissing": "missing",
   "detail.beforeScale": "The event begins before the start of the timeline ({year}), so the slider cannot show its first year.",
   "detail.yearsAgo": "Years ago and BC: “years ago” is counted back from today (rounded to thousands), while the date is counted from year 1. {year} is therefore ≈ {n} years ago.",
+  "detail.metre": "On a timeline one metre long, this event lies about {from} cm from the start of the line and about {now} cm from today.",
   "detail.yearsAgoShort": "≈ {n} years ago",
   "detail.evidence.ref": "Source {n}",
   "detail.evidence.date": "Date",
@@ -1587,5 +1588,19 @@
   "speciesCompare.choose": "Choose species for the table",
   "speciesCompare.selected": "{n} species selected",
   "speciesCompare.axis": "Shared timeline: {from}–{to}. The marks show the dates of the finds.",
-  "speciesCompare.scroll": "The table scrolls sideways. With a keyboard, focus the table and use the arrow keys."
+  "speciesCompare.scroll": "The table scrolls sideways. With a keyboard, focus the table and use the arrow keys.",
+  "speciesCompare.height": "Height",
+  "speciesCompare.mass": "Body mass",
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimated",
+  "geo.label": "Earth history time slider",
+  "geo.play": "Play",
+  "geo.pause": "Pause",
+  "geo.back": "{n} {unit} back",
+  "geo.forward": "{n} {unit} forward",
+  "geo.unit": "Myr",
+  "geo.speed": "Speed",
+  "geo.speedOption": "{n} {unit} per second",
+  "geo.map.exact": "The map shows exactly this time.",
+  "geo.map.near": "Nearest map: {ma}.",
+  "geo.map.none": "There is no map for this time."
 }

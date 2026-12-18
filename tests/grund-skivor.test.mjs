@@ -55,7 +55,7 @@ const SKOG = [
   'skog-brunei', 'skog-komorerna', 'skog-samoa', 'skog-trinidad-och-tobago', 'skog-palestina',
   'skog-swaziland', 'skog-qatar', 'skog-sao-tome-och-principe', 'skog-libanon', 'skog-djibouti',
   'skog-kosovo', 'skog-kuwait', 'skog-rwanda', 'skog-jamaica', 'skog-burundi',
-  'skog-lesotho', 'skog-el-salvador',
+  'skog-lesotho', 'skog-el-salvador', 'skog-indien',
 ];
 
 // Omgång 11–26 (terrang-2, #3018): 78 länder med ram på 5–15 grader, i den ordning de lades in (minst ram först)
@@ -89,7 +89,7 @@ const TERRANG_SMA = [
   'terrang-palestina', 'terrang-swaziland', 'terrang-qatar', 'terrang-sao-tome-och-principe',
   'terrang-libanon', 'terrang-djibouti', 'terrang-kosovo', 'terrang-kuwait',
   'terrang-rwanda', 'terrang-jamaica', 'terrang-burundi', 'terrang-lesotho',
-  'terrang-el-salvador',
+  'terrang-el-salvador', 'terrang-indien',
 ];
 
 test('bounds är giltiga bara som fyra tal, väst < öst inom ±180 och syd < nord inom ±90', () => {

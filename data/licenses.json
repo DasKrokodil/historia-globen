@@ -426,6 +426,7 @@
         "benjamin-2020-murujuga",
         "berenguer-2024-anakena",
         "bergfeldt-2024-patogener",
+        "biome6000",
         "bolliger-ploca-micov-grad",
         "boualam-2021-malaria-europa",
         "bouzouggar-2018-aterian",
@@ -706,6 +707,12 @@
       "license": "CC BY 4.0 (enligt artikeln och Europe PMC)",
       "sourceIds": [
         "xhauflair-2023-tabon"
+      ]
+    },
+    {
+      "license": "CC BY 4.0 (enligt artikelsidan i PMC)",
+      "sourceIds": [
+        "will-2017-body-size"
       ]
     },
     {
@@ -1804,6 +1811,7 @@
         "wp-angolan-civil-war",
         "wp-anguillara-sabazia",
         "wp-aniakchak",
+        "wp-anji-bridge",
         "wp-annadale-shimla",
         "wp-annan-plan",
         "wp-annexation-of-crimea",
@@ -1985,6 +1993,7 @@
         "wp-ban-chiang",
         "wp-banana",
         "wp-banda-aceh",
+        "wp-bandiagara-escarpment",
         "wp-bangarra-dance-theatre",
         "wp-bangkok",
         "wp-bangladesh",
@@ -2050,6 +2059,7 @@
         "wp-battle-of-hattin",
         "wp-battle-of-hue",
         "wp-battle-of-hydaspes",
+        "wp-battle-of-isly",
         "wp-battle-of-issus",
         "wp-battle-of-jingxing",
         "wp-battle-of-kadesh",
@@ -2057,6 +2067,7 @@
         "wp-battle-of-kyiv-2022",
         "wp-battle-of-lade",
         "wp-battle-of-lyndanisse",
+        "wp-battle-of-magersfontein",
         "wp-battle-of-marathon",
         "wp-battle-of-miani",
         "wp-battle-of-mohacs",
@@ -2073,6 +2084,7 @@
         "wp-battle-of-singapore",
         "wp-battle-of-stiklestad",
         "wp-battle-of-suez",
+        "wp-battle-of-tel-el-kebir",
         "wp-battle-of-the-blues-colombo",
         "wp-battle-of-the-golden-spurs",
         "wp-battle-of-the-teutoburg-forest",
@@ -2254,6 +2266,7 @@
         "wp-budj-bim-heritage-areas",
         "wp-buenos-aires",
         "wp-bulgaria",
+        "wp-bulguksa",
         "wp-bull-leaping",
         "wp-bull-leaping-fresco",
         "wp-bunce-island",
@@ -4294,6 +4307,7 @@
         "wp-kowloon-1839",
         "wp-kozhikode",
         "wp-kozu-shima",
+        "wp-krak-des-chevaliers",
         "wp-kremnica-mint",
         "wp-kristallnacht",
         "wp-kruger-national-park",
@@ -5676,6 +5690,7 @@
         "wp-sennar",
         "wp-sens",
         "wp-seo-taiji-and-boys",
+        "wp-seokguram",
         "wp-seongsan-ilchulbong",
         "wp-seoul",
         "wp-september-11-attacks",
@@ -5761,6 +5776,7 @@
         "wp-siege-of-montsegur",
         "wp-siege-of-orleans-1428-1429",
         "wp-siege-of-paris",
+        "wp-siege-of-petropavlovsk",
         "wp-siege-of-saguntum",
         "wp-siege-of-tyre-332",
         "wp-siege-of-vienna-1485",
@@ -6322,6 +6338,7 @@
         "wp-te-kooti-war",
         "wp-tegucigalpa",
         "wp-tehran",
+        "wp-tehran-conference",
         "wp-tel-dor",
         "wp-tel-tsaf",
         "wp-telephone",
@@ -6877,6 +6894,7 @@
         "wp-younger-dryas",
         "wp-youngest-toba-eruption",
         "wp-yue-state",
+        "wp-yuelu-academy",
         "wp-yugoslavia",
         "wp-yuka-mammoth",
         "wp-yungay",

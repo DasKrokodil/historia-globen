@@ -46,3 +46,20 @@ test('tidsaxeln avser fynden, med särskild nollpunkt för kalibrerat BP (#2158)
     assert.deepEqual([s.start, s.end], ages[s.id].map(age => base - age), s.id);
   }
 });
+
+test('längd och vikt är spann med antal, källa och text på fem språk, och bara för arter med öppnad källa (#3725)', () => {
+  const sources = new Set(read('sources').sources.map(s => s.id));
+  const withSize = species.filter(s => s.size).map(s => s.id).sort();
+  assert.deepEqual(withSize, ['homo-erectus', 'neandertalare', 'sapiens']);
+  for (const s of species.filter(s => s.size)) {
+    for (const id of s.size.sources) assert.ok(sources.has(id), s.id + ': ' + id);
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(s.size.scope[lang]?.trim(), s.id + ': ' + lang);
+    for (const key of ['height', 'mass']) {
+      const m = s.size[key];
+      assert.ok(m.lo > 0 && m.hi > m.lo && Number.isInteger(m.n) && m.n > 0, s.id + ' ' + key);
+    }
+  }
+  // Källvärdena ur Will m.fl. 2017, tabell 3 och 4
+  const sap = species.find(s => s.id === 'sapiens').size;
+  assert.deepEqual([sap.height.lo, sap.height.hi, sap.height.n, sap.mass.lo, sap.mass.hi, sap.mass.n], [144.8, 191.6, 60, 42.7, 91.3, 57]);
+});
