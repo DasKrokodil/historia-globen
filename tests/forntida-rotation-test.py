@@ -119,5 +119,109 @@ try:
 except fr.Fel:
     pass
 
+# ---- batchläge (#3780): en roterad plats per kartsteg inom släktets spann
+import json
+import tempfile
+
+STEG = [0, 5, 10, 30, 50, 60, 100]
+assert fr.steg_i_spann(STEG, 55, 8) == [10, 30, 50], 'stegen inom spannet, inklusive gränserna'
+assert fr.steg_i_spann(STEG, 50, 50) == [50]
+assert fr.steg_i_spann(STEG, 40, 35) == [], 'ett spann mellan två steg ger inget steg (inget närmaste väljs)'
+try:
+    fr.steg_i_spann(STEG, 10, 20)
+    raise AssertionError('ett omvänt spann ska ge Fel')
+except fr.Fel:
+    pass
+
+with tempfile.TemporaryDirectory() as d:
+    for namn in ('0Ma_CS_v7.shp', '65Ma_CS_v7.shp', '65Ma_CS_v7.shp.gplates.xml', '5Ma.json', 'index.json', '12.5Ma.json', 'readme.txt'):
+        (Path(d) / namn).write_text('x')
+    assert fr.steg_ur_mapp(d) == [0, 5, 12.5, 65], fr.steg_ur_mapp(d)
+with tempfile.TemporaryDirectory() as d:
+    try:
+        fr.steg_ur_mapp(d)
+        raise AssertionError('en mapp utan kartsteg ska ge Fel')
+    except fr.Fel:
+        pass
+try:
+    fr.steg_ur_mapp('/finns/inte')
+    raise AssertionError('en saknad mapp ska ge Fel')
+except fr.Fel:
+    pass
+
+# Samma plats som rotera() ger för en enskild punkt: batchen gör ingen egen beräkning. (110, 20) ligger i polygonen för platta 101
+SLAKTE = {'id': 'exempel', 'aldst': 55, 'yngst': 8, 'platser': [(110.0, 20.0)]}
+res, luckor = fr.rotera_slakten(modell, [SLAKTE], STEG)
+assert luckor == [] and list(res['exempel']['steg']) == ['10', '30', '50'], res
+for ma in (10, 30, 50):
+    lng, lat = fr.rotera(modell, 110.0, 20.0, ma)
+    assert res['exempel']['steg'][str(ma)] == [[round(lng, 2), round(lat, 2)]], ma
+assert 'inget_kartsteg' not in res['exempel']
+
+# En plats utanför plattpolygonerna ger en lucka med skäl, aldrig ett värde, och de andra platserna räknas ändå
+res, luckor = fr.rotera_slakten(modell, [{**SLAKTE, 'platser': [(110.0, 20.0), (50.0, 20.0)]}], STEG)
+assert res['exempel']['steg']['30'][1] is None and res['exempel']['steg']['30'][0] is not None
+assert [(l['plats'], l['ma']) for l in luckor] == [(1, 10), (1, 30), (1, 50)] and 'plattpolygon' in luckor[0]['skal'], luckor
+# Ett spann utan kartsteg märks, och ger inga platser
+res, luckor = fr.rotera_slakten(modell, [{**SLAKTE, 'aldst': 40, 'yngst': 35}], STEG)
+assert res['exempel']['steg'] == {} and res['exempel']['inget_kartsteg'] is True and luckor == []
+
+# Båda indataformaten, och PBDB:s egna forntida platser läses aldrig
+DATAFORMAT = {'schema': 'historia-globen/jordens-historia@1', 'kind': 'genera', 'items': [
+    {'id': 'a-slakte', 'span': {'oldest': 55, 'youngest': 8, 'table': '2026-12'}, 'findSites': [[110.0, 20.0]]}]}
+UTKAST = {'arter': [{'namn': 'Aa slakte', 'alder_ma': {'aldst': 55, 'yngst': 8},
+                      'exempelfynd': [{'plats_nu': {'lng': 110.0, 'lat': 20.0}, 'plats_forntida': {'lng': 999.0, 'lat': 999.0}},
+                                      {'plats_nu': {'lng': None, 'lat': None}}]}]}
+assert fr.las_slakten(DATAFORMAT) == [{'id': 'a-slakte', 'aldst': 55, 'yngst': 8, 'platser': [(110.0, 20.0)]}]
+assert fr.las_slakten(UTKAST) == [{'id': 'aa-slakte', 'aldst': 55, 'yngst': 8, 'platser': [(110.0, 20.0)]}]
+for fel_doc in ({}, {'items': 'x'}, {'arter': 5}):
+    try:
+        fr.las_slakten(fel_doc)
+        raise AssertionError('okänt format ska ge Fel')
+    except fr.Fel:
+        pass
+try:
+    fr.las_slakten({'items': [{'id': 'x', 'span': {'oldest': 1, 'youngest': 0}}, {'id': 'x', 'span': {'oldest': 1, 'youngest': 0}}]})
+    raise AssertionError('samma id två gånger ska ge Fel')
+except fr.Fel:
+    pass
+
+# Hela dokumentet: strikt som standard (en lucka stoppar), och med --tillat-luckor listas luckorna
+LUCKA = {'items': [{'id': 'x', 'span': {'oldest': 55, 'youngest': 8, 'table': '2026-12'}, 'findSites': [[110.0, 20.0], [50.0, 20.0]]}]}
+try:
+    fr.skriv_batch(modell, LUCKA, STEG)
+    raise AssertionError('en lucka ska stoppa batchen')
+except fr.Fel as e:
+    assert 'luckor' in str(e) and 'x plats 1' in str(e), e
+doc = fr.skriv_batch(modell, LUCKA, STEG, tillat_luckor=True)
+assert doc['schema'] == fr.UTSKRIFT_SCHEMA and len(doc['luckor']) == 3 and doc['antal_platser'] == 3 and doc['kartsteg'] == STEG
+assert fr.skriv_batch(modell, DATAFORMAT, STEG)['luckor'] == []
+
+# Kommandoraden: exitkod 1 och ingen fil vid en lucka, exitkod 0 och en fil annars
+with tempfile.TemporaryDirectory() as d:
+    rot = Path(d) / 'm.rot'; gpml = Path(d) / 'm.gpml'
+    rot.write_text(ROT); gpml.write_text(GPML)
+    ind = Path(d) / 'in.json'; ut = Path(d) / 'ut.json'
+    ind.write_text(json.dumps(LUCKA))
+    argv = [str(rot), '--slakten', str(ind), '--steg', '10,30,50', '--ut', str(ut)]
+    import contextlib, io
+    with contextlib.redirect_stderr(io.StringIO()):
+        assert fr.main(argv) == 1, 'rot-fil utan plattpolygoner: platserna saknar plattor, alltså luckor'
+    assert not ut.exists(), 'ingen fil skrivs vid en lucka'
+    mapp = Path(d) / 'mapp'; mapp.mkdir()
+    (mapp / fr.ROT_FIL).write_text(ROT); (mapp / fr.GPML_FIL).write_text(GPML)
+    ind.write_text(json.dumps(DATAFORMAT))
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert fr.main([str(mapp), '--slakten', str(ind), '--steg', '10,30,50', '--ut', str(ut)]) == 0
+    skriven = json.loads(ut.read_text(encoding='utf-8'))
+    assert skriven['items']['a-slakte']['steg']['30'] == [[round(v, 2) for v in fr.rotera(modell, 110.0, 20.0, 30)]]
+    ind.write_text(json.dumps(LUCKA))
+    with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+        assert fr.main([str(mapp), '--slakten', str(ind), '--steg', '10,30,50', '--ut', str(Path(d) / 'ut2.json')]) == 1
+        assert not (Path(d) / 'ut2.json').exists()
+        assert fr.main([str(mapp), '--slakten', str(ind), '--steg', '10,30,50', '--ut', str(Path(d) / 'ut3.json'), '--tillat-luckor']) == 0
+        assert fr.main([str(mapp), '--slakten', str(ind)]) == 1, 'varken --steg eller --steg-fran'
+        assert fr.main([str(mapp), '--slakten', str(ind), '--steg', '1', '--steg-fran', d]) == 1, 'båda'
+
 print('ok')
 sys.exit(0)

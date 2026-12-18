@@ -178,7 +178,10 @@ export function createRange(app) {
           const years = document.createElement('span');
           years.className = 'range-preset-years';
           const extra = [r.clippedStart && ui('range.preset.clipped'), r.openEnd && ui('range.preset.today')].filter(Boolean);
-          years.textContent = [rangeText(r.from, r.to), ...extra].join(' · ');
+          // Region först (#1343) så att ingen knapp läses som global, och "cirka" när årtalen är ungefärliga och namnet inte redan säger det
+          const approx = /~/.test(period.edtf ?? '') && !/\d/.test(name.textContent);
+          const range = rangeText(r.from, r.to);
+          years.textContent = [period.region && t(period.region), approx ? ui('range.preset.approx', { range }) : range, ...extra].filter(Boolean).join(' · ');
           // Namn med årtal läses redan i sin helhet. Övriga knappar behåller den egna årsraden och dess förklaringar.
           if (/\d/.test(name.textContent)) years.setAttribute('aria-hidden', 'true');
           b.append(name, years);

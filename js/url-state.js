@@ -36,7 +36,7 @@
 //   hela version 8 är klar (GEOLOGIC_ENABLED i js/state.js): decodeHash läser d och ma bara med { geologic: true }.
 //
 // Reserverade fält (#397, beslut 2026-11-13) skrivs inte än och får inte användas till något annat:
-//   b = himlakroppen (#1527, beslut 2026-11-14-rymden-forsta-steget.md), tillståndets fält body: earth (standard) eller moon
+//   b = himlakroppen (#1527, beslut 2026-11-14-rymden-forsta-steget.md), tillståndets fält body: earth (standard), moon eller mars
 //   (CELESTIAL_BODIES i js/state.js). Skrivs inte förrän en vy för en annan himlakropp är ett eget läge; månvyn i etapp 1 är en
 //   dialog. En länk med b öppnas i dag som om b saknades, och ett okänt värde räknas som jorden (celestialBody).
 //

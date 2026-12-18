@@ -102,7 +102,7 @@ export const STATE_VERSION = 1;
  */
 export const RESERVED_STATE_KEYS = ['body'];
 /** Himlakropparna som fältet body får ha (#1527). Den första är standard; ett okänt värde räknas som den (celestialBody). */
-export const CELESTIAL_BODIES = ['earth', 'moon'];
+export const CELESTIAL_BODIES = ['earth', 'moon', 'mars'];
 /** Himlakroppen för ett värde ur en länk eller ett sparat tillstånd: ett känt värde, annars jorden (#1527). */
 export const celestialBody = value => (CELESTIAL_BODIES.includes(value) ? value : CELESTIAL_BODIES[0]);
 /**

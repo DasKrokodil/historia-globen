@@ -20,7 +20,7 @@ Läs detta först och sök sedan upp det avsnitt du behöver.
 - `funfacts.json` – fun facts kopplade till händelser.
 - `missuppfattningar.json` (#838) – vanliga historiska missuppfattningar.
 - `quiz.json` (#846) – quizets tidsfrågor, som bara pekar på händelser.
-- `perioder.json` (#845, #476) – epoker och perioder, som indelningar med årtal och källa; indelningarna `lgr22`, `norden-forntid`, `antiken` och `industrialiseringen`.
+- `perioder.json` (#845, #476) – epoker och perioder, som indelningar med årtal och källa; indelningarna `manniskans-forhistoria` (först, #1343), `lgr22`, `norden-forntid`, `antiken`, `industrialiseringen` och `jordbrukets-borjan`.
 - `teman.json` (#398) – teman som namngivna urval av befintliga händelser; filen finns sedan bygget (#962), innehåller första temat, teknik (#105, 2026-11-11).
 - `sources.json` – källregistret.
 - `empires/` – riken: registret, faktarutor och rikenas fält.
@@ -205,6 +205,7 @@ Namngivna epoker som data, så att tidsålderstext, bildstilar och snabbknappar 
 | `edtf` | Osäkerhet som i `events`: `0800~/1500~` (ungefärliga gränser) och `1900~/..` för en öppen period |
 | `grades` | Valfritt: årskurser i läroplanen (`4–6`, `7–9`) |
 | `name` | Namn på fem språk. I `lgr22` är det våra egna korta formuleringar (inte Skolverkets rubriker, `docs/beslut/2026-11-08-epoknamn-egna-formuleringar.md`) med årtalen i namnet; en översättning ändrar aldrig årtalen |
+| `region` | Valfritt (#1343): text på fem språk som står först i knappens årsrad ("Norden", "Levanten", "Hela världen"), så att ingen knapp läses som global. Obligatorisk i indelningen `manniskans-forhistoria` och för Nordens forntid (`tests/period-range.test.mjs`) |
 | `note` | Valfritt: text på fem språk när källorna är oense (till exempel järnålderns slut), visas bredvid epoken |
 | `sources`, `review` | Som för händelser. Gränserna står i läroplanstexten eller på museets sidor; ingen text är kopierad |
 
@@ -343,6 +344,8 @@ Exemplet nedan är en **platshållare**: introduktionen är inte skriven och tem
 - Varje id i `view` finns i `data/vyer.json` och saknar `tag`.
 - `name` och `intro` har alla fem språk; en översättning ändrar aldrig fakta.
 - **Varning, inte fel:** färre än tre världsdelar bland de synliga händelserna (`region()` i `js/model.js`), eftersom varje paket ska ha innehåll från flera världsdelar ([docs/referens/versionsplan.md](referens/versionsplan.md), Versionsplan); och händelser som börjar före tidslinjens början (se nedan).
+
+**Artstema (`species`, #3722, beslut [2026-12-18-artstema-3722.md](beslut/2026-12-18-artstema-3722.md)):** ett tema kan i stället för händelser ha fältet `species`, en lista med id ur `data/arter.json`. Då är `events` en tom lista (schemat: `species` kräver `events` med `maxItems` 0, annars minst 5 händelser), varje id ska finnas i `arter.json` och minst en art ska synas (källkontrollerad). Ett artstema har inga händelsemarkörer och ingen koppling till händelser: globen visar inga händelser, `view: spridning` slår på kartan, och kortet visar artbrickor i stället för Innehåll. Året klipps till tidslinjens gränser (`clampYear`); en art med fynd före reglagets början visar det verkliga årtalet och noten *börjar före tidslinjens början*. Arterna räknas i menyn ("7 arter · …") och artstemat står först i listan.
 
 ### Hur ett tema väljs i Fokus
 
@@ -842,13 +845,13 @@ Filen finns inte än. Formatet är beslutat i [beslutet 2026-12-17](beslut/2026-
 Rymden, etapp 1 ([beslut 2026-11-14](beslut/2026-11-14-rymden-forsta-steget.md)): en händelse på jorden som har en plats på månen får knappen **Visa på månen** i faktarutan, och platsen visas på en platt månkarta i en dialog (`js/ui/moon.js`). Kopplingen ligger i den här filen och inte som fält på händelsen: händelsens `location` är alltid en jordplats (WGS 84) och används av platssökning, Platt vy, fokus och bågar. Tas filen bort försvinner knappen och vyn. Schema: `schemas/rymd.schema.json`.
 
 - `schema`: `historia-globen/rymd@1`.
-- `maps.<himlakropp>`: kartan för himlakroppen (i etapp 1 bara `moon`).
+- `maps.<himlakropp>`: kartan för himlakroppen (`moon` och, sedan #3738, `mars`; beslut [2026-12-18](beslut/2026-12-18-mars-i-dialogen.md)). Mars-kartan är USGS Viking MDIM 2.1 färgmosaik (public domain), konstnärligt färgsatt, förminskad till 2048 × 1024 och WebP kvalitet 70 (253 858 byte); bildtexten säger det.
   - `file` (`images/rymd/<namn>.webp`), `width`, `height`: bilden i pixlar. Månkartan är LROC WAC Global Morphology Mosaic 100 m (USGS Astropedia, public domain), förminskad till 2048 × 1024 och WebP kvalitet 45 (286 890 byte). Den laddas först när dialogen öppnas.
   - `projection` (`equirectangular`) och `bounds` `[väst, syd, öst, nord]` i grader (`[-180, -90, 180, 90]`). En punkt `[längd, bredd]` ritas på `(längd − väst) / (öst − väst)` av bredden och `(nord − bredd) / (nord − syd)` av höjden (`mapPosition` i `js/ui/moon.js`).
   - `source` (id i `sources.json`), `credit`, `license` och `caption` (text per språk, "Gråskala, bearbetad, inte skalenlig."), som visas i bildtexten. `made` säger hur bilden gjordes ur originalet.
 - `items[]`, en post per plats:
-  - `id`; `eventId` (händelsens id i `events.json`); `body` (himlakroppen: `moon`, samma värden som `CELESTIAL_BODIES` i `js/state.js` utom `earth`). En händelse har högst en post per himlakropp.
-  - `coord`: `[längd, bredd]` i grader, selenografiska koordinater med östlig längd positiv, −180 till 180 (samma som kartan). Koordinater och namn kommer bara ur öppnade källor (NASA, USGS), aldrig ur minnet.
+  - `id`; `eventId` (händelsens id i `events.json`); `body` (himlakroppen: `moon` eller `mars`, samma värden som `CELESTIAL_BODIES` i `js/state.js` utom `earth`). En händelse har högst en post per himlakropp.
+  - `coord`: `[längd, bredd]` i grader, selenografiska (Mars: areografiska) koordinater med östlig längd positiv, −180 till 180 (samma som kartan; källor som anger 0–360° Ö ska få längder över 180 minskade med 360). Koordinater och namn kommer bara ur öppnade källor (NASA, USGS), aldrig ur minnet.
   - `placeType`: vad platsen är (`landing-site`); texten står i `space.type.<typ>` i `data/ui/<språk>.json`.
   - `name`, `summary`, valfri `note` (till exempel "Källorna skiljer sig"): texter per språk.
   - `sources` (id i `sources.json`) och `coordSources` (de av dem som ger koordinaten). `review` som för händelser: `draft` visas inte, `two-sources` bara när två oberoende källor i `coordSources` ger samma punkt. `checkNote` (valfri, bara svenska, visas inte) säger vad som jämfördes.
@@ -1116,6 +1119,8 @@ Färdigprojicerade SVG-banor i 4096 × 2048 (`path`, `width`, `height`) från Na
 **Kontroller.** `scripts/validate-site.py` kör schemat och det schemat inte kan uttrycka: okända fält, upptagna id och alias, gruppen, `label` för `grund`, bildens storlek, `bounds`, perioder som överlappar (för `grund` bara när rutorna möts utan att den ena ligger helt inom den andra, eller är lika), `bounds` för rasterskivor med `kind: grund`, och att filer och källor finns. `tests/validate-schema-test.py` godkänner exempelfilen `tests/fixtures/bildlager-exempel.json`, som övar hela formatet, och underkänner avsiktliga fel. `tests/images.test.mjs` kontrollerar urvalet av rader och skivor, rutan för `bounds`, rensningen av bilder och att varje lager i länkarkivet finns kvar, direkt eller som alias. `tests/grund-skivor.test.mjs` kontrollerar kartbottnarna: giltiga `bounds`, valet av skiva efter år och plats, att den bara ritas i platsens karta och att bilden släpps (#2702). För #2694 kontrollerar `scripts/validate-site.py` också att en fast skiva är radens enda och saknar `to`, att `small` är mindre än bilden och finns, och att `opacityControl` bara står på `kind: lager`; `tests/images.test.mjs` prövar den fasta skivan, den mindre bilden, reglaget och kreditraden.
 
 **Klimatzoner (#3802, del av #55):** raden `klimatzoner` har fyra skivor, en per 30-årsperiod 1901–2020 (Köppen–Geiger i fem huvudgrupper, Beck m.fl. 2023; `tools/klimatzoner.py`), med `from` och `to` lika med periodens år och `approx: false`, så att raden i Lager säger "data från 1901". Före 1901 och efter 2020 ritas inget. Teckenförklaringen har fem rader (`zon-a` … `zon-e`, färgerna `--zon-a` … `--zon-e`), och en text om att zonerna inte ska läsas ihop med riken och religion ([beslut 2026-12-17](beslut/2026-12-17-klimatzoner-pa-globen-3802.md)).
+
+**Skog förr (#3798, del av #3667):** raden `skog-forr` har 25 skivor med `bounds` `[-25, 30, 60, 75]`, en per tidsfönster i LandClimII (pollenskogen i Europa, `tools/skog_forr.py`), med `from` och `to` ur "år före 1950" (`from` = 1950 − äldre gräns, `to` = 1950 − yngre gräns − 1) och `approx: false` på det yngsta fönstret. Före 9751 f.Kr. och efter 1949 ritas inget. Teckenförklaringen har fem rader (`skog-1` … `skog-4` och `skog-osaker` för randiga osäkra rutor, färgerna `--skog-1` … `--skog-4`), och märket "uppskattning ur pollen, inte en karta från tiden" står i varje skivas rubrik ([beslut 2026-12-17](beslut/2026-12-17-skog-forr-pa-globen-3798.md)).
 
 Första raden är NASA Black Marble 2016 (`nattljus`), från 2016 och framåt. Den andra är **Istidens kust** (`istidens-kust`, #1096): nio skivor med den modellerade kusten 10 000–80 000 år sedan ur PaleoMIST 1.0 (Gowan m.fl. 2021) via rutnäten i Wilmes m.fl. (2023), gjorda med `tools/istidens_kust.py`. Modellens år är år före 1950 (BP), så skivan för 20 000 år sedan börjar år 1950 − 25 000 = −23 050; varje skiva gäller fram till mitten mot nästa steg, den yngsta till 7 500 år sedan. Den äldsta börjar vid modellens äldsta steg, 80 000 år sedan (`from: -78050`), eftersom PaleoMIST inte har något äldre steg ([beslut 2026-11-22](beslut/2026-11-22-istidens-kust-aldsta-skiva.md), #2137). Varje skiva har `caveat` om att kusten är modellerad och att kartans kust annars är nutida ([beslut 2026-11-14](beslut/2026-11-14-istidens-kust.md)). Inlandsisen ritas för sig i en ljus, nästan vit ton ur PaleoMIST:s istjocklek, med en egen rad i teckenförklaringen (`keys`, [beslut 2026-11-14 om inlandsisen](beslut/2026-11-14-inlandsis-i-istidens-kust.md), #1564).
 

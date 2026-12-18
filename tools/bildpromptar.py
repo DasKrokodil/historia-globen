@@ -124,8 +124,11 @@ def main():
            '[docs/beslut/2026-11-14-rekonstruktioner-av-manniskoarter.md](beslut/2026-11-14-rekonstruktioner-av-manniskoarter.md).', '',
            '- **Riktig bild först:** fossil, fyndplatser, verktyg och andra fynd från Wikimedia Commons med tillåten licens '
            '(public domain, CC0, CC BY, CC BY-SA). Annars landskap, djur eller föremål, där människoarten inte visas i närbild.',
-           '- **Inga ansiktsrekonstruktioner som standard**, varken egna illustrationer eller foton av museirekonstruktioner. '
-           'Ett undantag kräver DasKrokodils ja.',
+           '- **Inga ansiktsrekonstruktioner som standard**, och aldrig egna genererade ansikten (verktyget väljer hud, hår och ögon '
+           'själv). Undantaget för #1877 (beslut 2026-12-15, [docs/beslut/2026-12-15-forstudie-svar-1877.md](beslut/2026-12-15-forstudie-svar-1877.md)): '
+           'öppna, gråa, omålade approximationer med fri licens och foton av skulpturer med dokumenterat tillstånd från skulptören, '
+           'bara för arter med skalle som grund, bakom knappen "Visa tolkning av utseende" och märkta som tolkning. Skulptörens rätt '
+           'är ett krav, fotografens licens räcker inte. Kandidaterna söks hemifrån (`--artbilder` i `tools/hamta_lokalt.py`, #3728).',
            '- **Bildtexten** på en illustration börjar med "Illustration, tolkning, inte en historisk bild" '
            '(en: "Illustration, interpretation, not a historical image"; de: "Illustration, Deutung, kein historisches Bild"; '
            'es: "Ilustración, interpretación, no una imagen histórica"; fr: "Illustration, interprétation, pas une image historique"). '
