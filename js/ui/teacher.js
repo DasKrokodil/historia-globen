@@ -37,6 +37,11 @@ export class TeacherGuide extends Help {
     this.quizRow.hidden = !quiz?.ready;
     this.dailyRow.hidden = !quiz?.ready;
     this.huntRow.hidden = !hunt?.ready;
+    // Under en resa (#2625) är jakten och lektionsstart inte valbara, och knappen säger kort varför. Resan har inte lektioner och ett läge i taget är lugnare.
+    const trip = !!tour?.onTrip;
+    this.huntBtn.disabled = trip;
+    const huntText = this.huntBtn.querySelector('.teacher-item-text');
+    huntText.textContent = trip ? ui('teacher.tripLocked') : ui('teacher.huntText');
     // Presentationsläget är till för projektor och storskärm: i smal skärm ändrar det bara toppraden, och Avsluta täcker årtalet
     this.presentationRow.hidden = !!this.app.narrow?.matches || !!this.app.presentation?.active; // inget att slå på när läget redan är på
   }
@@ -57,6 +62,10 @@ export class TeacherGuide extends Help {
     copy.textContent = ui('tour.teacherLinkCopy');
     copy.setAttribute('aria-label', ui('teacher.copyLabel', { title: t(tourData.title) }));
     copy.addEventListener('click', () => this.app.tour.copyTeacherLink(tourData, this.linkStatus));
+    if (this.app.tour?.onTrip) { // inte valbar under en resa (#2625): knappen är avstängd och raden säger varför
+      go.disabled = true;
+      meta.textContent = ui('teacher.tripLocked');
+    }
     li.append(name, meta, go, copy);
     return li;
   }
