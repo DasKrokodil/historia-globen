@@ -7323,8 +7323,11 @@ async function run(browser, vp) {
       const europaRader = await tp.evaluate(() => { const b = document.querySelector('#focus-menu [data-node="r:Europa"]'); return [...document.getElementById(b.getAttribute('aria-controls')).querySelectorAll(':scope > [data-key]')].map(x => x.dataset.key); });
       const wantFel = landerIOrdning(europaRader, EUROPA_KARNA);
       if (wantFel) throw new Error(`Europa: ${wantFel}`);
-      // Pil ner stannar också på knappen för Sveriges ihopfällda landskap, som står efter Sverige
-      const want = europaRader.flatMap(k => k === 'place:sverige' ? [k, 'nod c:sverige:landskap'] : [k]);
+      // Pil ner stannar också på knapparna för ett lands ihopfällda grupper (Sveriges landskap, och sedan regionkorten också provinser, län och
+      // delstater), som står efter landet: de tas ur listan, så att provet inte behöver ändras varje gång ett land får regionkort
+      const grupper = await tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-node^="c:"]')].map(b => b.dataset.node));
+      if (!grupper.includes('c:sverige:landskap')) throw new Error('knappen för Sveriges landskap saknas i listan');
+      const want = europaRader.flatMap(k => [k, ...grupper.filter(n => n.startsWith(`c:${k.replace(/^place:/, '')}:`)).map(n => `nod ${n}`)]);
       const down = await walk(Array(want.length).fill('ArrowDown'));
       if (down.join() !== want.join()) throw new Error(`pil ner gick ${down.join(' → ')}, inte ${want.join(' → ')} (Skåne är ihopfällt och ska hoppas över)`);
       // Fäll ut landskapen med Enter: nu kommer Skåne efter knappen
@@ -20351,7 +20354,7 @@ async function run(browser, vp) {
       if (rows.some(r => r.open)) throw new Error('en tur är utfälld när menyn öppnas');
       const lessons = rows.filter(r => r.lesson);
       if (lessons.length < 5) throw new Error(`bara ${lessons.length} lektionsrader`);
-      for (const r of lessons) if (!/^Lektion · årskurs (\d+–\d+|[\wå]+) · \d+ min$/.test(r.meta ?? '') || !r.shown) throw new Error(`lektionsraden ${r.tour} visar inte årskurs och tid hopfälld: ${JSON.stringify(r)}`);
+      for (const r of lessons) if (!/^Lektion · årskurs ((F|\d+)–\d+|[\wå]+) · \d+ min$/.test(r.meta ?? '') || !r.shown) throw new Error(`lektionsraden ${r.tour} visar inte årskurs och tid hopfälld: ${JSON.stringify(r)}`);
       if (lessons.find(r => r.tour === 'vikingatiden-och-varlden')?.meta !== 'Lektion · årskurs 4–6 · 30 min') throw new Error('Vikingatiden och världen märks inte som lektion för årskurs 4–6, 30 min');
       for (const r of rows.filter(x => !x.lesson)) if (r.meta) throw new Error(`en vanlig tur (${r.tour}) har fått årskurs och tid: ${r.meta}`);
       if (lessons.some(r => r.h < 44)) throw new Error('en lektionsrad är lägre än 44 px');
