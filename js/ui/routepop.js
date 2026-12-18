@@ -23,6 +23,10 @@ function legTime(leg) {
   return a === b ? formatYear(a) : `${formatYear(a)}–${formatYear(b)}`;
 }
 
+/** Färdsättet (#2600): bara där etappen har ett källbelagt mode; texten börjar med " · " så att den hänger på raden för etappen. */
+const modeText = leg => leg?.mode ? ui(`route.mode.${leg.mode}`) : '';
+const modeLabel = leg => leg?.mode ? ` · ${esc(modeText(leg))}` : '';
+
 const narrowView = matchMedia('(max-width: 760px)');
 // Raderna längst ner som kortet inte ska ligga bakom (#3463, som panelerna i #3418): tidslinjen, fokusraden, pausraden och krigets spelknapp
 const BOTTOM_ROWS = '.timebar, #focus-bar, #pause-note, #war-play';
@@ -86,8 +90,8 @@ export class RoutePop {
     this.pop.innerHTML = `<button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <div class="rp-head"><span class="swatch" style="background:${esc(col)}"></span><strong>${esc(t(route.title))}</strong></div>
       <p class="rp-note">${esc(kindLabel(route.kind))} · ${esc(formatEventTime(route))}</p>
-      ${multi && leg ? `<p class="rp-note">${esc(ui('route.leg'))}: ${esc(legTime(leg))}${leg.uncertain ? ` · ${esc(ui('route.uncertain'))}` : ''}</p>`
-        : leg?.uncertain ? `<p class="rp-note">${esc(ui('route.uncertain'))}</p>` : ''}
+      ${multi && leg ? `<p class="rp-note">${esc(ui('route.leg'))}: ${esc(legTime(leg))}${leg.uncertain ? ` · ${esc(ui('route.uncertain'))}` : ''}${modeLabel(leg)}</p>`
+        : leg?.uncertain ? `<p class="rp-note">${esc(ui('route.uncertain'))}${modeLabel(leg)}</p>` : leg?.mode ? `<p class="rp-note">${esc(modeText(leg))}</p>` : ''}
       ${route.summary ? splitParagraphs(t(route.summary)).map(x => `<p class="rp-summary">${esc(x)}</p>`).join('') : ''}
       ${route.note ? `<details class="rp-disc rp-note-d"${noteOpen ? ' open' : ''}><summary>${esc(t(route.note.title))}</summary><p>${esc(t(route.note.text))}</p></details>` : ''}
       ${ev ? `<button type="button" class="info-btn rp-more" data-event="${esc(ev.id)}">${esc(ui('route.readMore', { title: t(ev.title) }))}</button>` : ''}
