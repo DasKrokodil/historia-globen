@@ -14958,14 +14958,15 @@ async function run(browser, vp) {
   // Tabell 2 i 2026-12-15-kartkunskap-luckor-1072.md. Bara kartposter, utan resor, riken och hemregion.
   const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579'];
   const maps1700 = [...maps1600, 'australien-vastkust-1659'];
-  const maps1767 = [...maps1700, 'nordamerika-1755'];
-  const maps1800 = [...maps1767, 'sodra-stilla-havet-1777'];
+  const maps1767 = [...maps1700, 'nordamerika-1755', 'amazonas-1707', 'hudsonbukten-1718', 'orinoco-1732'];
+  const maps1800 = [...maps1767, 'sodra-stilla-havet-1777', 'nordvastkusten-alaska-1778', 'nya-zeeland-och-ostra-australien-1791'];
   const maps1900 = [...maps1800, 'sibirien-1827', 'usa-1839', 'centralasien-1839', 'ryska-fjarran-ostern-1844',
     'kanada-sydost-1844', 'australien-kuster-1808', 'antarktis-wilkes-land-1844'];
-  // Lucka #3789: ändra östkustens förväntade värden för 1600 och 1700 när posterna läggs till.
-  for (const [year, expected, east, utah] of [
-    [1500, [], false, false], [1600, maps1600, false, false], [1700, maps1700, false, false],
-    [1767, maps1767, true, false], [1800, maps1800, true, false], [1900, maps1900, true, true],
+  // Lucka #3789, omgång 1: Hudsonbukten (1718), Amazonas (1707), Orinoco (1732), nordvästkusten (1778) och Nya Zeeland med Australiens
+  // östkust (1791). Östkusten 1600 och 1700 återstår (kräver kartor från före 1700; loc.gov stoppade sådana hämtningar).
+  for (const [year, expected, east, utah, wave] of [
+    [1500, [], false, false, 0], [1600, maps1600, false, false, 0], [1700, maps1700, false, false, 0],
+    [1767, maps1767, true, false, 1], [1800, maps1800, true, false, 2], [1900, maps1900, true, true, 2],
   ]) {
     await check(`upptäcktsvyn visar rätt kartposter och provpunkter år ${year} (#3788)`, async () => {
       const { ids, points } = await page.evaluate(async year => {
@@ -14983,11 +14984,15 @@ async function run(browser, vp) {
           Atlantkusten: lifted(-76.61, 39.28), 'Saint Lawrence': lifted(-71.25, 46.84),
           Huron: lifted(-82, 45), Ohiodalen: lifted(-84.46, 39.16), Mississippi: lifted(-90.03, 35.14),
           Hudsonbukten: lifted(-85, 60), Utah: lifted(-111.54, 39.5), 'Great Slave Lake': lifted(-114, 61.5),
+          Amazonfloden: lifted(-60, -3.2), Amazonas_inland: lifted(-62, -10), Prince_William_Sound: lifted(-146.5, 60.8),
+          Alaska_inland: lifted(-150, 66), Sydney: lifted(151.2, -33.9), Christchurch: lifted(172.6, -43.5), Australiens_inland: lifted(134, -25),
         } };
       }, year);
       if (JSON.stringify(ids) !== JSON.stringify([...expected].sort())) throw new Error(`Aktiva kartposter: ${ids.join(', ')}`);
       const wanted = { Atlantkusten: east, 'Saint Lawrence': east, Huron: east, Ohiodalen: east,
-        Mississippi: east, Hudsonbukten: false, Utah: utah, 'Great Slave Lake': false };
+        Mississippi: east, Hudsonbukten: wave >= 1, Utah: utah, 'Great Slave Lake': false,
+        Amazonfloden: wave >= 1, Amazonas_inland: false, Prince_William_Sound: wave >= 2,
+        Alaska_inland: false, Sydney: wave >= 2, Christchurch: wave >= 2, Australiens_inland: false };
       for (const [name, value] of Object.entries(wanted)) {
         if (points[name] !== value) throw new Error(`${name} ska vara ${value ? 'lyft' : 'i dimma'} år ${year}`);
       }
