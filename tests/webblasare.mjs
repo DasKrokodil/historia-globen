@@ -7698,6 +7698,10 @@ async function run(browser, vp) {
       ['ontario', 'Provins i Kanada', 'insulin-forsta-patienten'],
       ['ancash', 'Departement i Peru', 'chavin-de-huantar'],
       ['havanna', 'Provins på Kuba', 'kubakrisen'],
+      // Resterande från R2 och R3 (#3992): platstyper som kom med R5 och R8
+      ['delhi', 'Territorium i Indien', 'belagringen-av-delhi-1857'],
+      ['mexico-city', 'Stad i Mexiko', 'tenochtitlans-fall'],
+      ['valparaiso', 'Region i Chile', 'moai-rapa-nui'],
     ];
     try {
       for (const [id, label, event] of cards) {
@@ -7707,7 +7711,7 @@ async function run(browser, vp) {
         await page.waitForSelector(`#detail [data-theme-event="${event}"]`, { state: 'attached', timeout: T.step });
         if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id} ger sidscroll`);
       }
-      return 'Tjugotre regionkort med typ, land och en kontrollpunkt vardera';
+      return 'Tjugosex regionkort med typ, land och en kontrollpunkt vardera';
     } finally {
       await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
       await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
