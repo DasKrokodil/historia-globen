@@ -23434,7 +23434,8 @@
    "id": "etiopiska-kejsardomet",
    "name": {
     "sv": "Etiopiska kejsardömet",
-    "en": "Ethiopian Empire"
+    "en": "Ethiopian Empire",
+    "de": "Äthiopisches Kaiserreich"
    },
    "color": "#4f9a45",
    "from": 1272,
@@ -23445,7 +23446,8 @@
      "id": "etiopiska-kejsardomet",
      "name": {
       "sv": "Etiopiska kejsardömet",
-      "en": "Ethiopian Empire"
+      "en": "Ethiopian Empire",
+      "de": "Äthiopisches Kaiserreich"
      },
      "sources": [
       "cliopatria"
@@ -23456,77 +23458,92 @@
    "facts": {
     "summary": {
      "sv": "Etiopiska kejsardömet, även kallat Abessinien, omfattade dagens Etiopien och Eritrea. Det grundades av den salomoniska dynastin omkring 1270 och varade till militärkuppen 1974. Under kolonialtiden var det ett av bara två afrikanska länder som förblev självständiga, tillsammans med Liberia.",
-     "en": "The Ethiopian Empire, also called Abyssinia, comprised present-day Ethiopia and Eritrea. It was founded by the Solomonic dynasty around 1270 and lasted until the military coup in 1974. During the colonial era it was one of only two African countries that remained independent, together with Liberia."
+     "en": "The Ethiopian Empire, also called Abyssinia, comprised present-day Ethiopia and Eritrea. It was founded by the Solomonic dynasty around 1270 and lasted until the military coup in 1974. During the colonial era it was one of only two African countries that remained independent, together with Liberia.",
+     "de": "Das Äthiopische Kaiserreich, auch Abessinien genannt, umfasste das heutige Äthiopien und Eritrea. Es wurde um 1270 von der salomonischen Dynastie gegründet und bestand bis zum Militärputsch von 1974. In der Kolonialzeit war es neben Liberia eines von nur zwei afrikanischen Ländern, die unabhängig blieben."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Yekuno Amlak, som sade sig härstamma från Aksums siste kung och från kung Salomo, tog makten från Zagwedynastin omkring 1270. Riket växte under Amda Seyon I (1314–1344) och Dawit I (1382–1413) och var som starkast under Zara Yaqob (1434–1468).",
-       "en": "Yekuno Amlak, who claimed descent from Aksum’s last king and from King Solomon, took power from the Zagwe dynasty around 1270. The empire grew under Amda Seyon I (1314–1344) and Dawit I (1382–1413) and was at its strongest under Zara Yaqob (1434–1468)."
+       "en": "Yekuno Amlak, who claimed descent from Aksum’s last king and from King Solomon, took power from the Zagwe dynasty around 1270. The empire grew under Amda Seyon I (1314–1344) and Dawit I (1382–1413) and was at its strongest under Zara Yaqob (1434–1468).",
+       "de": "Yekuno Amlak, der sich auf den letzten König von Aksum und auf König Salomo zurückführte, entriss um 1270 der Zagwe-Dynastie die Macht. Das Reich wuchs unter Amda Seyon I. (1314–1344) und Dawit I. (1382–1413) und war unter Zara Yaqob (1434–1468) am mächtigsten."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Svälten i Wollo 1973, missnöje i städerna och höga bränslepriser ledde till revolt 1974. Militärrådet Derg avsatte kejsar Haile Selassie 12 september 1974, och monarkin avskaffades i mars 1975.",
-       "en": "The famine in Wollo in 1973, discontent in the cities and high fuel prices led to revolt in 1974. The military council, the Derg, deposed Emperor Haile Selassie on 12 September 1974, and the monarchy was abolished in March 1975."
+       "en": "The famine in Wollo in 1973, discontent in the cities and high fuel prices led to revolt in 1974. The military council, the Derg, deposed Emperor Haile Selassie on 12 September 1974, and the monarchy was abolished in March 1975.",
+       "de": "Die Hungersnot in Wollo 1973, Unzufriedenheit in den Städten und hohe Treibstoffpreise führten 1974 zum Aufstand. Der Militärrat, der Derg, setzte Kaiser Haile Selassie am 12. September 1974 ab, und im März 1975 wurde die Monarchie abgeschafft."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Ingen fast huvudstad 1270–1635: kejsarna reste runt med hovet och bodde i befästa läger. Sedan Gondar (1635–1855), Debre Tabor, Mekelle och från 1889 Addis Abeba.",
-       "en": "No fixed capital in 1270–1635: the emperors travelled around with the court and lived in fortified camps. Then Gondar (1635–1855), Debre Tabor, Mekelle and from 1889 Addis Ababa."
+       "en": "No fixed capital in 1270–1635: the emperors travelled around with the court and lived in fortified camps. Then Gondar (1635–1855), Debre Tabor, Mekelle and from 1889 Addis Ababa.",
+       "de": "Keine feste Hauptstadt 1270–1635: Die Kaiser zogen mit dem Hof umher und wohnten in befestigten Lagern. Danach Gondar (1635–1855), Debre Tabor, Mekelle und ab 1889 Addis Abeba."
       }
      },
      {
       "label": {
        "sv": "Självständighet",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Unabhängigkeit"
       },
       "text": {
        "sv": "Italien förklarade krig 1895, besegrades vid Adwa 1896 och måste erkänna Etiopiens självständighet. Italien anföll igen 1935, använde senapsgas och ockuperade landet 1936–1941. Med brittisk hjälp återvände Haile Selassie till tronen 5 maj 1941.",
-       "en": "Italy declared war in 1895, was defeated at Adwa in 1896 and had to recognise Ethiopia’s independence. Italy attacked again in 1935, used mustard gas and occupied the country in 1936–1941. With British help Haile Selassie returned to the throne on 5 May 1941."
+       "en": "Italy declared war in 1895, was defeated at Adwa in 1896 and had to recognise Ethiopia’s independence. Italy attacked again in 1935, used mustard gas and occupied the country in 1936–1941. With British help Haile Selassie returned to the throne on 5 May 1941.",
+       "de": "Italien erklärte 1895 den Krieg, wurde 1896 bei Adua besiegt und musste die Unabhängigkeit Äthiopiens anerkennen. 1935 griff Italien erneut an, setzte Senfgas ein und besetzte das Land 1936–1941. Mit britischer Hilfe kehrte Haile Selassie am 5. Mai 1941 auf den Thron zurück."
       }
      },
      {
       "label": {
        "sv": "Erövringar",
-       "en": "Conquests"
+       "en": "Conquests",
+       "de": "Eroberungen"
       },
       "text": {
        "sv": "Menelik II erövrade folk och kungadömen i väster, söder och öster, bland dem Kaffa, Welayta och Harar. År 1898 hade riket i stort sett fått Etiopiens nuvarande gränser.",
-       "en": "Menelik II conquered peoples and kingdoms in the west, south and east, among them Kaffa, Welayta and Harar. By 1898 the empire had largely acquired Ethiopia’s present borders."
+       "en": "Menelik II conquered peoples and kingdoms in the west, south and east, among them Kaffa, Welayta and Harar. By 1898 the empire had largely acquired Ethiopia’s present borders.",
+       "de": "Menelik II. eroberte Völker und Königreiche im Westen, Süden und Osten, darunter Kaffa, Welayta und Harar. Bis 1898 hatte das Reich im Großen und Ganzen die heutigen Grenzen Äthiopiens erreicht."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "de": "Weitere Fakten"
       },
       "text": {
        "sv": "Haile Selassie avskaffade slaveriets lagliga grund 1942. Etiopien var med och grundade FN, och Afrikanska enhetsorganisationen bildades 1963 med huvudkontor i Addis Abeba. Ytan var 1 221 900 km² år 1954.",
-       "en": "Haile Selassie abolished the legal basis of slavery in 1942. Ethiopia took part in founding the UN, and the Organisation of African Unity was formed in 1963 with its headquarters in Addis Ababa. The area was 1,221,900 km² in 1954."
+       "en": "Haile Selassie abolished the legal basis of slavery in 1942. Ethiopia took part in founding the UN, and the Organisation of African Unity was formed in 1963 with its headquarters in Addis Ababa. The area was 1,221,900 km² in 1954.",
+       "de": "Haile Selassie schaffte 1942 die rechtliche Grundlage der Sklaverei ab. Äthiopien gehörte zu den Gründern der UNO, und die Organisation für Afrikanische Einheit wurde 1963 mit Hauptsitz in Addis Abeba gegründet. Die Fläche betrug 1954 1.221.900 km²."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Juda lejon. Det var en titel för kejsarna av den salomoniska ätten, som räknade sin härkomst från kung Salomo, och en karta från 1683 av Hiob Ludolf beskriver lejonet som det etiopiska kejsardömets kungliga tecken. Kartan visar den kejserliga fanan med lejonet 1914–1935 och 1942–1974; däremellan och före 1914 används lejonet som emblem. På Haile Selassies kejsarfana bär lejonet en stav med kors; den förenklade flaggan behåller bara flaggans huvudmotiv.",
-       "en": "The Lion of Judah. It was a title for the emperors of the Solomonic house, who traced their descent from King Solomon, and a map from 1683 by Hiob Ludolf describes the lion as the Ethiopian empire’s royal emblem. The map shows the imperial flag with the lion in 1914–1935 and 1942–1974; between those periods and before 1914 it uses the lion as an emblem. On Haile Selassie’s imperial banner the lion carries a staff with a cross; the simplified flag keeps only the flag’s main motif."
+       "en": "The Lion of Judah. It was a title for the emperors of the Solomonic house, who traced their descent from King Solomon, and a map from 1683 by Hiob Ludolf describes the lion as the Ethiopian empire’s royal emblem. The map shows the imperial flag with the lion in 1914–1935 and 1942–1974; between those periods and before 1914 it uses the lion as an emblem. On Haile Selassie’s imperial banner the lion carries a staff with a cross; the simplified flag keeps only the flag’s main motif.",
+       "de": "Der Löwe von Juda. Das war ein Titel der Kaiser des salomonischen Hauses, die ihre Abstammung auf König Salomo zurückführten, und eine Karte von Hiob Ludolf aus dem Jahr 1683 beschreibt den Löwen als königliches Zeichen des äthiopischen Kaiserreichs. Die Karte zeigt die Kaiserstandarte mit dem Löwen in den Jahren 1914–1935 und 1942–1974; in der Zeit dazwischen und vor 1914 wird der Löwe als Emblem verwendet. Auf der Kaiserstandarte Haile Selassies trägt der Löwe einen Stab mit einem Kreuz; die vereinfachte Flagge behält nur das Hauptmotiv der Flagge."
       }
      }
     ],
@@ -23535,37 +23552,44 @@
       "year": 1270,
       "label": {
        "sv": "omkring 1270",
-       "en": "around 1270"
+       "en": "around 1270",
+       "de": "um 1270"
       },
       "title": {
        "sv": "Den salomoniska dynastin",
-       "en": "The Solomonic dynasty"
+       "en": "The Solomonic dynasty",
+       "de": "Die salomonische Dynastie"
       },
       "text": {
        "sv": "Yekuno Amlak besegrar Zagwekungen och tar tronen, med stöd av den ortodoxa kyrkan.",
-       "en": "Yekuno Amlak defeats the Zagwe king and takes the throne, with the support of the Orthodox Church."
+       "en": "Yekuno Amlak defeats the Zagwe king and takes the throne, with the support of the Orthodox Church.",
+       "de": "Yekuno Amlak besiegt den Zagwe-König und besteigt mit Unterstützung der orthodoxen Kirche den Thron."
       },
       "sources": [
        "wp-ethiopian-empire"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1272.",
-       "en": "The map begins in 1272."
+       "en": "The map begins in 1272.",
+       "de": "Die Karte beginnt 1272."
       }
      },
      {
       "year": 1529,
       "label": {
        "sv": "1529–1543",
-       "en": "1529–1543"
+       "en": "1529–1543",
+       "de": "1529–1543"
       },
       "title": {
        "sv": "Kriget mot Adal",
-       "en": "The war against Adal"
+       "en": "The war against Adal",
+       "de": "Der Krieg gegen Adal"
       },
       "text": {
        "sv": "Imam Ahmed Gran från Adalsultanatet anfaller med osmanskt stöd och besegras först 1543, med portugisisk hjälp. Det försvagade riket förlorar stora delar i söder.",
-       "en": "Imam Ahmed Gran of the Adal Sultanate attacks with Ottoman support and is defeated only in 1543, with Portuguese help. The weakened empire loses large parts in the south."
+       "en": "Imam Ahmed Gran of the Adal Sultanate attacks with Ottoman support and is defeated only in 1543, with Portuguese help. The weakened empire loses large parts in the south.",
+       "de": "Imam Ahmed Gran vom Sultanat Adal greift mit osmanischer Unterstützung an und wird erst 1543 mit portugiesischer Hilfe besiegt. Das geschwächte Reich verliert große Teile im Süden."
       },
       "sources": [
        "wp-ethiopian-empire",
@@ -23576,22 +23600,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket mycket mindre 1534–1546.",
-       "en": "The map shows the empire much smaller in 1534–1546."
+       "en": "The map shows the empire much smaller in 1534–1546.",
+       "de": "Die Karte zeigt das Reich 1534–1546 deutlich kleiner."
       }
      },
      {
       "year": 1636,
       "label": {
        "sv": "1635 eller 1636",
-       "en": "1635 or 1636"
+       "en": "1635 or 1636",
+       "de": "1635 oder 1636"
       },
       "title": {
        "sv": "Gondar blir huvudstad",
-       "en": "Gondar becomes the capital"
+       "en": "Gondar becomes the capital",
+       "de": "Gondar wird Hauptstadt"
       },
       "text": {
        "sv": "Kejsar Fasilides gör Gondar till fast huvudstad, ett blomstrande handelscentrum med palats och kyrkor. Källan anger 1636 i texten och 1635 i faktarutan.",
-       "en": "Emperor Fasilides makes Gondar the permanent capital, a flourishing trading centre with palaces and churches. The source gives 1636 in the text and 1635 in the fact box."
+       "en": "Emperor Fasilides makes Gondar the permanent capital, a flourishing trading centre with palaces and churches. The source gives 1636 in the text and 1635 in the fact box.",
+       "de": "Kaiser Fasilides macht Gondar zur festen Hauptstadt, einem blühenden Handelszentrum mit Palästen und Kirchen. Die Quelle nennt im Text 1636 und im Faktenkasten 1635."
       },
       "sources": [
        "wp-ethiopian-empire"
@@ -23601,15 +23629,18 @@
       "year": 1855,
       "label": {
        "sv": "1855",
-       "en": "1855"
+       "en": "1855",
+       "de": "1855"
       },
       "title": {
        "sv": "Tewodros enar riket",
-       "en": "Tewodros unites the empire"
+       "en": "Tewodros unites the empire",
+       "de": "Tewodros eint das Reich"
       },
       "text": {
        "sv": "Tewodros II gör slut på Zemene Mesafint, en tid av splittring sedan 1769, och enar riket igen. Han dör 1868 under en brittisk straffexpedition.",
-       "en": "Tewodros II ends the Zemene Mesafint, a time of fragmentation since 1769, and unites the empire again. He dies in 1868 during a British punitive expedition."
+       "en": "Tewodros II ends the Zemene Mesafint, a time of fragmentation since 1769, and unites the empire again. He dies in 1868 during a British punitive expedition.",
+       "de": "Tewodros II. beendet die Zemene Mesafint, eine seit 1769 andauernde Zeit der Zersplitterung, und eint das Reich erneut. Er stirbt 1868 während einer britischen Strafexpedition."
       },
       "sources": [
        "wp-ethiopian-empire"
@@ -23619,15 +23650,18 @@
       "year": 1896,
       "label": {
        "sv": "1896",
-       "en": "1896"
+       "en": "1896",
+       "de": "1896"
       },
       "title": {
        "sv": "Segern vid Adwa",
-       "en": "The victory at Adwa"
+       "en": "The victory at Adwa",
+       "de": "Der Sieg bei Adua"
       },
       "text": {
        "sv": "Etiopien besegrar Italien vid Adwa. I freden i Addis Abeba måste Italien erkänna Etiopiens självständighet. Samtidigt erövrar Menelik II stora områden i söder och öster.",
-       "en": "Ethiopia defeats Italy at Adwa. In the Treaty of Addis Ababa Italy has to recognise Ethiopia’s independence. At the same time Menelik II conquers large areas in the south and east."
+       "en": "Ethiopia defeats Italy at Adwa. In the Treaty of Addis Ababa Italy has to recognise Ethiopia’s independence. At the same time Menelik II conquers large areas in the south and east.",
+       "de": "Äthiopien besiegt Italien bei Adua. Im Frieden von Addis Abeba muss Italien die Unabhängigkeit Äthiopiens anerkennen. Gleichzeitig erobert Menelik II. große Gebiete im Süden und Osten."
       },
       "sources": [
        "wp-ethiopian-empire",
@@ -23639,66 +23673,78 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Meneliks erövringar 1890–1908, då ytan växer från cirka 0,24 till 1,13 miljoner km².",
-       "en": "The map shows Menelik’s conquests in 1890–1908, when the area grows from about 0.24 to 1.13 million km²."
+       "en": "The map shows Menelik’s conquests in 1890–1908, when the area grows from about 0.24 to 1.13 million km².",
+       "de": "Die Karte zeigt Meneliks Eroberungen 1890–1908, als die Fläche von etwa 0,24 auf 1,13 Millionen km² wächst."
       }
      },
      {
       "year": 1936,
       "label": {
        "sv": "1936–1941",
-       "en": "1936–1941"
+       "en": "1936–1941",
+       "de": "1936–1941"
       },
       "title": {
        "sv": "Italiensk ockupation",
-       "en": "Italian occupation"
+       "en": "Italian occupation",
+       "de": "Die italienische Besatzung"
       },
       "text": {
        "sv": "Italien intar Addis Abeba 5 maj 1936 och slår ihop Etiopien med Eritrea och Italienska Somaliland till Italienska Östafrika. Haile Selassie går i exil och vädjar till Nationernas förbund. Han återvänder 5 maj 1941.",
-       "en": "Italy takes Addis Ababa on 5 May 1936 and merges Ethiopia with Eritrea and Italian Somaliland into Italian East Africa. Haile Selassie goes into exile and appeals to the League of Nations. He returns on 5 May 1941."
+       "en": "Italy takes Addis Ababa on 5 May 1936 and merges Ethiopia with Eritrea and Italian Somaliland into Italian East Africa. Haile Selassie goes into exile and appeals to the League of Nations. He returns on 5 May 1941.",
+       "de": "Italien nimmt Addis Abeba am 5. Mai 1936 ein und vereinigt Äthiopien mit Eritrea und Italienisch-Somaliland zu Italienisch-Ostafrika. Haile Selassie geht ins Exil und wendet sich an den Völkerbund. Er kehrt am 5. Mai 1941 zurück."
       },
       "sources": [
        "wp-ethiopian-empire"
       ],
       "mapNote": {
        "sv": "Kartan saknar Etiopien 1936–1941.",
-       "en": "The map lacks Ethiopia in 1936–1941."
+       "en": "The map lacks Ethiopia in 1936–1941.",
+       "de": "Auf der Karte fehlt Äthiopien 1936–1941."
       }
      },
      {
       "year": 1952,
       "label": {
        "sv": "1952",
-       "en": "1952"
+       "en": "1952",
+       "de": "1952"
       },
       "title": {
        "sv": "Federation med Eritrea",
-       "en": "Federation with Eritrea"
+       "en": "Federation with Eritrea",
+       "de": "Föderation mit Eritrea"
       },
       "text": {
        "sv": "Efter ett beslut i FN federeras Eritrea med Etiopien 11 september 1952.",
-       "en": "After a UN decision Eritrea is federated with Ethiopia on 11 September 1952."
+       "en": "After a UN decision Eritrea is federated with Ethiopia on 11 September 1952.",
+       "de": "Nach einem Beschluss der UNO wird Eritrea am 11. September 1952 mit Äthiopien föderiert."
       },
       "sources": [
        "wp-ethiopian-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar Eritrea från 1953.",
-       "en": "The map shows Eritrea from 1953."
+       "en": "The map shows Eritrea from 1953.",
+       "de": "Die Karte zeigt Eritrea ab 1953."
       }
      },
      {
       "year": 1974,
       "label": {
        "sv": "1974",
-       "en": "1974"
+       "en": "1974",
+       "de": "1974"
       },
       "title": {
        "sv": "Monarkin faller",
-       "en": "The monarchy falls"
+       "en": "The monarchy falls",
+       "de": "Die Monarchie fällt"
       },
       "text": {
        "sv": "Militärrådet Derg avsätter Haile Selassie 12 september, och monarkin avskaffas i mars 1975.",
-       "en": "The military council, the Derg, deposes Haile Selassie on 12 September, and the monarchy is abolished in March 1975."
+       "en": "The military council, the Derg, deposes Haile Selassie on 12 September, and the monarchy is abolished in March 1975.",
+       "de": "Der Militärrat Derg setzt Haile Selassie am 12. September ab, und im März 1975 wird die Monarchie abgeschafft."
       },
       "sources": [
        "wp-ethiopian-empire"
@@ -23707,7 +23753,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger omkring 1270–1974. Kartan visar riket 1272–1935 och 1942–1974. Efter 1941 bygger kartan på Cliopatrias post för Etiopien (Ethiopia), som här slutar 1974.",
-     "en": "The source gives around 1270–1974. The map shows the empire 1272–1935 and 1942–1974. After 1941 the map is based on Cliopatria’s entry for Ethiopia, which here ends in 1974."
+     "en": "The source gives around 1270–1974. The map shows the empire 1272–1935 and 1942–1974. After 1941 the map is based on Cliopatria’s entry for Ethiopia, which here ends in 1974.",
+     "de": "Die Quelle nennt den Zeitraum um 1270–1974. Die Karte zeigt das Reich 1272–1935 und 1942–1974. Nach 1941 beruht die Karte auf dem Eintrag von Cliopatria zu Äthiopien (Ethiopia), der hier 1974 endet."
     },
     "sources": [
      "wp-ethiopian-empire",
@@ -23757,7 +23804,8 @@
     {
      "name": {
       "sv": "Gondar",
-      "en": "Gondar"
+      "en": "Gondar",
+      "de": "Gondar"
      },
      "wikidata": "Q218861",
      "at": [
@@ -23775,7 +23823,8 @@
     {
      "name": {
       "sv": "Addis Abeba",
-      "en": "Addis Ababa"
+      "en": "Addis Ababa",
+      "de": "Addis Abeba"
      },
      "wikidata": "Q3624",
      "at": [
@@ -23795,7 +23844,8 @@
    "id": "sovjetunionen",
    "name": {
     "sv": "Sovjetunionen",
-    "en": "Soviet Union"
+    "en": "Soviet Union",
+    "de": "Sowjetunion"
    },
    "color": "#9a2a3a",
    "from": 1922,
@@ -23806,7 +23856,8 @@
      "id": "sovjetunionen",
      "name": {
       "sv": "Sovjetunionen",
-      "en": "Union of Soviet Socialist Republics"
+      "en": "Union of Soviet Socialist Republics",
+      "de": "Sowjetunion"
      },
      "sources": [
       "cliopatria"
@@ -23823,28 +23874,32 @@
      {
       "name": {
        "sv": "Ryska SFSR",
-       "en": "The Russian SFSR"
+       "en": "The Russian SFSR",
+       "de": "Russische SFSR"
       },
       "wikidata": "Q2305208"
      },
      {
       "name": {
        "sv": "Ukrainska SSR",
-       "en": "The Ukrainian SSR"
+       "en": "The Ukrainian SSR",
+       "de": "Ukrainische SSR"
       },
       "wikidata": "Q133356"
      },
      {
       "name": {
        "sv": "Vitryska SSR",
-       "en": "The Byelorussian SSR"
+       "en": "The Byelorussian SSR",
+       "de": "Weißrussische SSR"
       },
       "wikidata": "Q2895"
      },
      {
       "name": {
        "sv": "Transkaukasiska SFSR",
-       "en": "The Transcaucasian SFSR"
+       "en": "The Transcaucasian SFSR",
+       "de": "Transkaukasische SFSR"
       },
       "wikidata": "Q545205"
      }
@@ -23853,7 +23908,8 @@
      {
       "name": {
        "sv": "Ryssland",
-       "en": "Russia"
+       "en": "Russia",
+       "de": "Russland"
       },
       "place": "ryssland",
       "wikidata": "Q159"
@@ -23861,7 +23917,8 @@
      {
       "name": {
        "sv": "Ukraina",
-       "en": "Ukraine"
+       "en": "Ukraine",
+       "de": "Ukraine"
       },
       "place": "ukraina",
       "wikidata": "Q212"
@@ -23869,7 +23926,8 @@
      {
       "name": {
        "sv": "Belarus",
-       "en": "Belarus"
+       "en": "Belarus",
+       "de": "Belarus"
       },
       "place": "belarus",
       "wikidata": "Q184"
@@ -23877,7 +23935,8 @@
      {
       "name": {
        "sv": "Moldavien",
-       "en": "Moldova"
+       "en": "Moldova",
+       "de": "Moldau"
       },
       "place": "moldavien",
       "wikidata": "Q217"
@@ -23885,7 +23944,8 @@
      {
       "name": {
        "sv": "Georgien",
-       "en": "Georgia"
+       "en": "Georgia",
+       "de": "Georgien"
       },
       "place": "georgien",
       "wikidata": "Q230"
@@ -23893,7 +23953,8 @@
      {
       "name": {
        "sv": "Armenien",
-       "en": "Armenia"
+       "en": "Armenia",
+       "de": "Armenien"
       },
       "place": "armenien",
       "wikidata": "Q399"
@@ -23901,7 +23962,8 @@
      {
       "name": {
        "sv": "Azerbajdzjan",
-       "en": "Azerbaijan"
+       "en": "Azerbaijan",
+       "de": "Aserbaidschan"
       },
       "place": "azerbajdzjan",
       "wikidata": "Q227"
@@ -23909,7 +23971,8 @@
      {
       "name": {
        "sv": "Kazakstan",
-       "en": "Kazakhstan"
+       "en": "Kazakhstan",
+       "de": "Kasachstan"
       },
       "place": "kazakstan",
       "wikidata": "Q232"
@@ -23917,7 +23980,8 @@
      {
       "name": {
        "sv": "Uzbekistan",
-       "en": "Uzbekistan"
+       "en": "Uzbekistan",
+       "de": "Usbekistan"
       },
       "place": "uzbekistan",
       "wikidata": "Q265"
@@ -23925,7 +23989,8 @@
      {
       "name": {
        "sv": "Turkmenistan",
-       "en": "Turkmenistan"
+       "en": "Turkmenistan",
+       "de": "Turkmenistan"
       },
       "place": "turkmenistan",
       "wikidata": "Q874"
@@ -23933,7 +23998,8 @@
      {
       "name": {
        "sv": "Kirgizistan",
-       "en": "Kyrgyzstan"
+       "en": "Kyrgyzstan",
+       "de": "Kirgisistan"
       },
       "place": "kirgizistan",
       "wikidata": "Q813"
@@ -23941,7 +24007,8 @@
      {
       "name": {
        "sv": "Tadzjikistan",
-       "en": "Tajikistan"
+       "en": "Tajikistan",
+       "de": "Tadschikistan"
       },
       "place": "tadzjikistan",
       "wikidata": "Q863"
@@ -23949,7 +24016,8 @@
      {
       "name": {
        "sv": "Estland",
-       "en": "Estonia"
+       "en": "Estonia",
+       "de": "Estland"
       },
       "place": "estland",
       "wikidata": "Q191"
@@ -23957,7 +24025,8 @@
      {
       "name": {
        "sv": "Lettland",
-       "en": "Latvia"
+       "en": "Latvia",
+       "de": "Lettland"
       },
       "place": "lettland",
       "wikidata": "Q211"
@@ -23965,7 +24034,8 @@
      {
       "name": {
        "sv": "Litauen",
-       "en": "Lithuania"
+       "en": "Lithuania",
+       "de": "Litauen"
       },
       "place": "litauen",
       "wikidata": "Q37"
@@ -23973,7 +24043,8 @@
     ],
     "note": {
      "sv": "Föregångarna är de fyra republiker som bildade unionen enligt Wikipedia. Efterträdarna är de femton staterna enligt Wikidata; Wikipedia nämner Ryssland och de andra postsovjetiska staterna.",
-     "en": "The predecessors are the four republics that formed the union according to Wikipedia. The successors are the fifteen states according to Wikidata; Wikipedia mentions Russia and the other post-Soviet states."
+     "en": "The predecessors are the four republics that formed the union according to Wikipedia. The successors are the fifteen states according to Wikidata; Wikipedia mentions Russia and the other post-Soviet states.",
+     "de": "Die Vorgänger sind die vier Republiken, die laut Wikipedia die Union gebildet haben. Die Nachfolger sind die fünfzehn Staaten laut Wikidata; Wikipedia nennt Russland und die übrigen postsowjetischen Staaten."
     },
     "sources": [
      "wp-soviet-union",
@@ -23984,77 +24055,92 @@
    "facts": {
     "summary": {
      "sv": "Sovjetunionen var en kommunistisk förbundsstat i Europa och Asien 1922–1991, styrd av kommunistpartiet. Det var världens största land till ytan och en av de två supermakterna under kalla kriget.",
-     "en": "The Soviet Union was a communist federal state in Europe and Asia in 1922–1991, ruled by the Communist Party. It was the world’s largest country by area and one of the two superpowers during the Cold War."
+     "en": "The Soviet Union was a communist federal state in Europe and Asia in 1922–1991, ruled by the Communist Party. It was the world’s largest country by area and one of the two superpowers during the Cold War.",
+     "de": "Die Sowjetunion war 1922–1991 ein kommunistischer Bundesstaat in Europa und Asien, der von der Kommunistischen Partei regiert wurde. Sie war flächenmäßig das größte Land der Welt und eine der beiden Supermächte des Kalten Krieges."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Rötterna fanns i oktoberrevolutionen 1917, då bolsjevikerna under Lenin tog makten och bildade Ryska SFSR. Efter inbördeskriget slogs Ryssland, Ukraina, Vitryssland och Transkaukasien ihop till Sovjetunionen i december 1922.",
-       "en": "The roots lay in the October Revolution of 1917, when the Bolsheviks under Lenin took power and formed the Russian SFSR. After the civil war Russia, Ukraine, Belarus and Transcaucasia were merged into the Soviet Union in December 1922."
+       "en": "The roots lay in the October Revolution of 1917, when the Bolsheviks under Lenin took power and formed the Russian SFSR. After the civil war Russia, Ukraine, Belarus and Transcaucasia were merged into the Soviet Union in December 1922.",
+       "de": "Die Wurzeln lagen in der Oktoberrevolution von 1917, als die Bolschewiki unter Lenin die Macht übernahmen und die Russische SFSR bildeten. Nach dem Bürgerkrieg wurden Russland, die Ukraine, Weißrussland und Transkaukasien im Dezember 1922 zur Sowjetunion zusammengeschlossen."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Gorbatjovs reformer på 1980-talet följdes av nationella rörelser i republikerna. Efter ett misslyckat kuppförsök i augusti 1991 lämnade Ryssland, Ukraina och Vitryssland unionen, och 26 december 1991 erkändes upplösningen. Alla femton republiker blev självständiga stater.",
-       "en": "Gorbachev’s reforms in the 1980s were followed by national movements in the republics. After a failed coup attempt in August 1991 Russia, Ukraine and Belarus left the union, and on 26 December 1991 the dissolution was recognised. All fifteen republics became independent states."
+       "en": "Gorbachev’s reforms in the 1980s were followed by national movements in the republics. After a failed coup attempt in August 1991 Russia, Ukraine and Belarus left the union, and on 26 December 1991 the dissolution was recognised. All fifteen republics became independent states.",
+       "de": "Gorbatschows Reformen in den 1980er Jahren wurden von nationalen Bewegungen in den Republiken gefolgt. Nach einem gescheiterten Putschversuch im August 1991 verließen Russland, die Ukraine und Weißrussland die Union, und am 26. Dezember 1991 wurde die Auflösung anerkannt. Alle fünfzehn Republiken wurden unabhängige Staaten."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Moskva.",
-       "en": "Moscow."
+       "en": "Moscow.",
+       "de": "Moskau."
       }
      },
      {
       "label": {
        "sv": "Förtryck",
-       "en": "Repression"
+       "en": "Repression",
+       "de": "Unterdrückung"
       },
       "text": {
        "sv": "Under Stalin ledde tvångskollektiviseringen till en svält på 1930-talet som dödade miljoner. Lägersystemet Gulag byggdes ut, och den stora terrorn i slutet av 1930-talet innebar deportationer, avrättningar och skådeprocesser. Sovjetiska trupper slog senare ned uppror i Östtyskland, Ungern och Tjeckoslovakien.",
-       "en": "Under Stalin forced collectivisation led to a famine in the 1930s that killed millions. The Gulag camp system was expanded, and the Great Terror at the end of the 1930s meant deportations, executions and show trials. Soviet troops later put down uprisings in East Germany, Hungary and Czechoslovakia."
+       "en": "Under Stalin forced collectivisation led to a famine in the 1930s that killed millions. The Gulag camp system was expanded, and the Great Terror at the end of the 1930s meant deportations, executions and show trials. Soviet troops later put down uprisings in East Germany, Hungary and Czechoslovakia.",
+       "de": "Unter Stalin führte die Zwangskollektivierung in den 1930er Jahren zu einer Hungersnot, die Millionen Menschen das Leben kostete. Das Lagersystem Gulag wurde ausgebaut, und der Große Terror Ende der 1930er Jahre bedeutete Deportationen, Hinrichtungen und Schauprozesse. Sowjetische Truppen schlugen später Aufstände in Ostdeutschland, Ungarn und der Tschechoslowakei nieder."
       }
      },
      {
       "label": {
        "sv": "Andra världskriget",
-       "en": "The Second World War"
+       "en": "The Second World War",
+       "de": "Der Zweite Weltkrieg"
       },
       "text": {
        "sv": "Sovjetunionen slöt en icke-angreppspakt med Nazityskland 1939 och invaderade Polen i september. Tyskland anföll 1941. Med omkring 27 miljoner döda drabbades Sovjetunionen värst av alla länder. Efter kriget gjordes länderna som Röda armén hade ockuperat till satellitstater.",
-       "en": "The Soviet Union concluded a non-aggression pact with Nazi Germany in 1939 and invaded Poland in September. Germany attacked in 1941. With about 27 million dead the Soviet Union suffered worst of all countries. After the war the countries the Red Army had occupied were made into satellite states."
+       "en": "The Soviet Union concluded a non-aggression pact with Nazi Germany in 1939 and invaded Poland in September. Germany attacked in 1941. With about 27 million dead the Soviet Union suffered worst of all countries. After the war the countries the Red Army had occupied were made into satellite states.",
+       "de": "Die Sowjetunion schloss 1939 einen Nichtangriffspakt mit Nazideutschland und marschierte im September in Polen ein. Deutschland griff 1941 an. Mit rund 27 Millionen Toten litt die Sowjetunion von allen Ländern am schwersten. Nach dem Krieg wurden die Länder, die die Rote Armee besetzt hatte, zu Satellitenstaaten gemacht."
       }
      },
      {
       "label": {
        "sv": "Storlek",
-       "en": "Size"
+       "en": "Size",
+       "de": "Größe"
       },
       "text": {
        "sv": "22 402 200 km², en sjättedel av jordens landyta.",
-       "en": "22,402,200 km², a sixth of the Earth’s land area."
+       "en": "22,402,200 km², a sixth of the Earth’s land area.",
+       "de": "22.402.200 km², ein Sechstel der Landfläche der Erde."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Hammaren och skäran, en symbol för arbetet och arbetarnas enhet, kom till 1918 under revolutionen. Det var mitten av Sovjetunionens statsvapen, som antogs 1923 och användes tills staten upplöstes 1991, och fanns också på flaggan.",
-       "en": "The hammer and sickle, a symbol of labour and the unity of workers, came into being in 1918 during the revolution. It was the centre of the Soviet Union’s coat of arms, adopted in 1923 and used until the state was dissolved in 1991, and was also on the flag."
+       "en": "The hammer and sickle, a symbol of labour and the unity of workers, came into being in 1918 during the revolution. It was the centre of the Soviet Union’s coat of arms, adopted in 1923 and used until the state was dissolved in 1991, and was also on the flag.",
+       "de": "Hammer und Sichel, ein Symbol für die Arbeit und die Einheit der Arbeiter, entstanden 1918 während der Revolution. Sie bildeten die Mitte des sowjetischen Staatswappens, das 1923 angenommen und bis zur Auflösung des Staates 1991 verwendet wurde, und waren auch auf der Flagge zu sehen."
       }
      }
     ],
@@ -24063,15 +24149,18 @@
       "year": 1922,
       "label": {
        "sv": "1922",
-       "en": "1922"
+       "en": "1922",
+       "de": "1922"
       },
       "title": {
        "sv": "Unionen bildas",
-       "en": "The union is formed"
+       "en": "The union is formed",
+       "de": "Die Union wird gebildet"
       },
       "text": {
        "sv": "Ryska SFSR och de andra sovjetrepublikerna går samman i Sovjetunionen i december. Lenin dör 1924, och Stalin tar makten efter en maktkamp.",
-       "en": "The Russian SFSR and the other Soviet republics join together in the Soviet Union in December. Lenin dies in 1924, and Stalin takes power after a power struggle."
+       "en": "The Russian SFSR and the other Soviet republics join together in the Soviet Union in December. Lenin dies in 1924, and Stalin takes power after a power struggle.",
+       "de": "Die Russische SFSR und die anderen Sowjetrepubliken schließen sich im Dezember zur Sowjetunion zusammen. Lenin stirbt 1924, und Stalin übernimmt nach einem Machtkampf die Macht."
       },
       "sources": [
        "wp-soviet-union"
@@ -24081,15 +24170,18 @@
       "year": 1929,
       "label": {
        "sv": "1928–1929",
-       "en": "1928–1929"
+       "en": "1928–1929",
+       "de": "1928–1929"
       },
       "title": {
        "sv": "Kollektiviseringen",
-       "en": "Collectivisation"
+       "en": "Collectivisation",
+       "de": "Die Kollektivierung"
       },
       "text": {
        "sv": "Stalin överger NEP och inför planekonomi och tvångskollektivisering av jordbruket. Landet industrialiseras snabbt, men svälten på 1930-talet dödar miljoner.",
-       "en": "Stalin abandons the NEP and introduces a planned economy and forced collectivisation of agriculture. The country industrialises rapidly, but the famine of the 1930s kills millions."
+       "en": "Stalin abandons the NEP and introduces a planned economy and forced collectivisation of agriculture. The country industrialises rapidly, but the famine of the 1930s kills millions.",
+       "de": "Stalin gibt die NEP auf und führt eine Planwirtschaft und die Zwangskollektivierung der Landwirtschaft ein. Das Land industrialisiert sich rasch, doch die Hungersnot der 1930er Jahre fordert Millionen Todesopfer."
       },
       "sources": [
        "wp-soviet-union"
@@ -24099,15 +24191,18 @@
       "year": 1939,
       "label": {
        "sv": "1939",
-       "en": "1939"
+       "en": "1939",
+       "de": "1939"
       },
       "title": {
        "sv": "Pakten med Hitler",
-       "en": "The pact with Hitler"
+       "en": "The pact with Hitler",
+       "de": "Der Pakt mit Hitler"
       },
       "text": {
        "sv": "Genom Molotov–Ribbentrop-pakten får Sovjetunionen kontroll över stora delar av Östeuropa. Tyskland anfaller Polen i september, och Sovjetunionen invaderar senare samma månad.",
-       "en": "Through the Molotov–Ribbentrop Pact the Soviet Union gains control of large parts of Eastern Europe. Germany attacks Poland in September, and the Soviet Union invades later the same month."
+       "en": "Through the Molotov–Ribbentrop Pact the Soviet Union gains control of large parts of Eastern Europe. Germany attacks Poland in September, and the Soviet Union invades later the same month.",
+       "de": "Durch den Molotow-Ribbentrop-Pakt erhält die Sowjetunion die Kontrolle über große Teile Osteuropas. Deutschland greift im September Polen an, und die Sowjetunion marschiert später im selben Monat ein."
       },
       "sources": [
        "wp-soviet-union"
@@ -24117,22 +24212,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar ytan växa först 1940.",
-       "en": "The map shows the area growing only in 1940."
+       "en": "The map shows the area growing only in 1940.",
+       "de": "Die Karte zeigt die Fläche erst 1940 wachsen."
       }
      },
      {
       "year": 1941,
       "label": {
        "sv": "1941",
-       "en": "1941"
+       "en": "1941",
+       "de": "1941"
       },
       "title": {
        "sv": "Tyskland anfaller",
-       "en": "Germany attacks"
+       "en": "Germany attacks",
+       "de": "Deutschland greift an"
       },
       "text": {
        "sv": "Tyskland anfaller Sovjetunionen i historiens största landinvasion, och östfronten öppnas. Sovjetunionen spelar en avgörande roll när axelmakterna besegras.",
-       "en": "Germany attacks the Soviet Union in the largest land invasion in history, and the Eastern Front opens. The Soviet Union plays a decisive role when the Axis powers are defeated."
+       "en": "Germany attacks the Soviet Union in the largest land invasion in history, and the Eastern Front opens. The Soviet Union plays a decisive role when the Axis powers are defeated.",
+       "de": "Deutschland greift die Sowjetunion in der größten Landinvasion der Geschichte an, und die Ostfront wird eröffnet. Die Sowjetunion spielt bei der Niederlage der Achsenmächte eine entscheidende Rolle."
       },
       "sources": [
        "wp-soviet-union"
@@ -24142,22 +24241,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar ytan minska 1942–1944 och växa igen 1945.",
-       "en": "The map shows the area decreasing in 1942–1944 and growing again in 1945."
+       "en": "The map shows the area decreasing in 1942–1944 and growing again in 1945.",
+       "de": "Die Karte zeigt die Fläche 1942–1944 schrumpfen und 1945 wieder wachsen."
       }
      },
      {
       "year": 1945,
       "label": {
        "sv": "1945",
-       "en": "1945"
+       "en": "1945",
+       "de": "1945"
       },
       "title": {
        "sv": "Segern och östblocket",
-       "en": "Victory and the Eastern Bloc"
+       "en": "Victory and the Eastern Bloc",
+       "de": "Der Sieg und der Ostblock"
       },
       "text": {
        "sv": "Sovjetunionen kommer ur kriget som supermakt och gör de ockuperade länderna i Central- och Östeuropa till satellitstater. Warszawapakten bildas 1955.",
-       "en": "The Soviet Union emerges from the war as a superpower and makes the occupied countries in Central and Eastern Europe into satellite states. The Warsaw Pact is formed in 1955."
+       "en": "The Soviet Union emerges from the war as a superpower and makes the occupied countries in Central and Eastern Europe into satellite states. The Warsaw Pact is formed in 1955.",
+       "de": "Die Sowjetunion geht als Supermacht aus dem Krieg hervor und macht die besetzten Länder in Mittel- und Osteuropa zu Satellitenstaaten. Der Warschauer Pakt wird 1955 gegründet."
       },
       "sources": [
        "wp-soviet-union"
@@ -24170,15 +24273,18 @@
       "year": 1957,
       "label": {
        "sv": "1957",
-       "en": "1957"
+       "en": "1957",
+       "de": "1957"
       },
       "title": {
        "sv": "Rymdkapplöpningen",
-       "en": "The Space Race"
+       "en": "The Space Race",
+       "de": "Der Wettlauf ins All"
       },
       "text": {
        "sv": "Sovjetunionen skjuter upp Sputnik 1, den första satelliten, och 12 april 1961 blir Jurij Gagarin den första människan i rymden.",
-       "en": "The Soviet Union launches Sputnik 1, the first satellite, and on 12 April 1961 Yuri Gagarin becomes the first human in space."
+       "en": "The Soviet Union launches Sputnik 1, the first satellite, and on 12 April 1961 Yuri Gagarin becomes the first human in space.",
+       "de": "Die Sowjetunion startet Sputnik 1, den ersten Satelliten, und am 12. April 1961 wird Juri Gagarin der erste Mensch im Weltraum."
       },
       "sources": [
        "wp-soviet-union"
@@ -24191,15 +24297,18 @@
       "year": 1991,
       "label": {
        "sv": "1991",
-       "en": "1991"
+       "en": "1991",
+       "de": "1991"
       },
       "title": {
        "sv": "Upplösningen",
-       "en": "The dissolution"
+       "en": "The dissolution",
+       "de": "Die Auflösung"
       },
       "text": {
        "sv": "Efter kuppförsöket i augusti lämnar Ryssland, Ukraina och Vitryssland unionen. Gorbatjov erkänner upplösningen 26 december, och femton självständiga stater tar över.",
-       "en": "After the coup attempt in August, Russia, Ukraine and Belarus leave the union. Gorbachev recognises the dissolution on 26 December, and fifteen independent states take over."
+       "en": "After the coup attempt in August, Russia, Ukraine and Belarus leave the union. Gorbachev recognises the dissolution on 26 December, and fifteen independent states take over.",
+       "de": "Nach dem Putschversuch im August verlassen Russland, die Ukraine und Weißrussland die Union. Gorbatschow erkennt die Auflösung am 26. Dezember an, und fünfzehn unabhängige Staaten treten an ihre Stelle."
       },
       "sources": [
        "wp-soviet-union"
@@ -24233,7 +24342,8 @@
     {
      "name": {
       "sv": "Moskva",
-      "en": "Moscow"
+      "en": "Moscow",
+      "de": "Moskau"
      },
      "wikidata": "Q649",
      "at": [
@@ -24252,7 +24362,8 @@
    "id": "kalmarunionen",
    "name": {
     "sv": "Kalmarunionen",
-    "en": "Kalmar Union"
+    "en": "Kalmar Union",
+    "de": "Kalmarer Union"
    },
    "color": "#c84b4b",
    "from": 1402,
@@ -24263,7 +24374,8 @@
      "id": "kalmarunionen",
      "name": {
       "sv": "Kalmarunionen",
-      "en": "Kalmar Union"
+      "en": "Kalmar Union",
+      "de": "Kalmarer Union"
      },
      "sources": [
       "cliopatria"
@@ -24280,19 +24392,22 @@
      {
       "name": {
        "sv": "Kungariket Danmark",
-       "en": "The Kingdom of Denmark"
+       "en": "The Kingdom of Denmark",
+       "de": "Königreich Dänemark"
       }
      },
      {
       "name": {
        "sv": "Kungariket Norge",
-       "en": "The Kingdom of Norway"
+       "en": "The Kingdom of Norway",
+       "de": "Königreich Norwegen"
       }
      },
      {
       "name": {
        "sv": "Kungariket Sverige",
-       "en": "The Kingdom of Sweden"
+       "en": "The Kingdom of Sweden",
+       "de": "Königreich Schweden"
       }
      }
     ],
@@ -24300,20 +24415,23 @@
      {
       "name": {
        "sv": "Danmark-Norge",
-       "en": "Denmark-Norway"
+       "en": "Denmark-Norway",
+       "de": "Dänemark-Norwegen"
       },
       "wikidata": "Q62651"
      },
      {
       "name": {
        "sv": "Kungariket Sverige",
-       "en": "The Kingdom of Sweden"
+       "en": "The Kingdom of Sweden",
+       "de": "Königreich Schweden"
       }
      }
     ],
     "note": {
      "sv": "Föregångare och efterträdare enligt Wikipedia; Wikidata anger dem inte. Båda anger 1397–1523.",
-     "en": "Predecessors and successors according to Wikipedia; Wikidata does not give them. Both give 1397–1523."
+     "en": "Predecessors and successors according to Wikipedia; Wikidata does not give them. Both give 1397–1523.",
+     "de": "Vorgänger und Nachfolger laut Wikipedia; Wikidata nennt sie nicht. Beide geben 1397–1523 an."
     },
     "sources": [
      "wp-kalmar-union",
@@ -24324,67 +24442,80 @@
    "facts": {
     "summary": {
      "sv": "Kalmarunionen var en personalunion i Norden 1397–1523. Danmark, Sverige (med stora delar av dagens Finland) och Norge med öarna i Nordatlanten hade samma kung, men behöll egna lagar och eget styre. Unionen hölls inte ihop hela tiden, och i Sverige var den från mitten av 1400-talet ofta bara ett namn.",
-     "en": "The Kalmar Union was a personal union in the Nordic countries in 1397–1523. Denmark, Sweden (with large parts of present-day Finland) and Norway with the islands in the North Atlantic had the same king but kept their own laws and their own government. The union did not hold together the whole time, and in Sweden it was often only a name from the middle of the 15th century."
+     "en": "The Kalmar Union was a personal union in the Nordic countries in 1397–1523. Denmark, Sweden (with large parts of present-day Finland) and Norway with the islands in the North Atlantic had the same king but kept their own laws and their own government. The union did not hold together the whole time, and in Sweden it was often only a name from the middle of the 15th century.",
+     "de": "Die Kalmarer Union war 1397–1523 eine Personalunion in den nordischen Ländern. Dänemark, Schweden (mit großen Teilen des heutigen Finnland) und Norwegen mit den Inseln im Nordatlantik hatten denselben König, behielten aber ihre eigenen Gesetze und ihre eigene Regierung. Die Union hielt nicht die ganze Zeit zusammen, und in Schweden war sie ab der Mitte des 15. Jahrhunderts oft nur ein Name."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Drottning Margareta av Danmark låg bakom unionen. Hennes adoptivson Erik av Pommern valdes till kung i Danmark och Sverige 1396 och kröntes i Kalmar 17 juni 1397. Ett viktigt skäl var att hålla emot den nordtyska Hansans makt kring Östersjön.",
-       "en": "Queen Margaret of Denmark was behind the union. Her adopted son Eric of Pomerania was elected king in Denmark and Sweden in 1396 and crowned in Kalmar on 17 June 1397. An important reason was to hold back the power of the North German Hanseatic League around the Baltic Sea."
+       "en": "Queen Margaret of Denmark was behind the union. Her adopted son Eric of Pomerania was elected king in Denmark and Sweden in 1396 and crowned in Kalmar on 17 June 1397. An important reason was to hold back the power of the North German Hanseatic League around the Baltic Sea.",
+       "de": "Königin Margarete von Dänemark stand hinter der Union. Ihr Adoptivsohn Erich von Pommern wurde 1396 zum König von Dänemark und Schweden gewählt und am 17. Juni 1397 in Kalmar gekrönt. Ein wichtiger Grund war, die Macht der norddeutschen Hanse im Ostseeraum einzudämmen."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Gustav Vasa valdes till kung av Sverige 6 juni 1523 och tågade in i Stockholm elva dagar senare. Då lämnade Sverige unionen för gott. Fredrik I avsade sig sina anspråk på Sverige i Malmö 1524. Danmark och Norge fortsatte tillsammans som Danmark-Norge.",
-       "en": "Gustav Vasa was elected king of Sweden on 6 June 1523 and marched into Stockholm eleven days later. Sweden then left the union for good. Frederick I renounced his claims to Sweden at Malmö in 1524. Denmark and Norway continued together as Denmark-Norway."
+       "en": "Gustav Vasa was elected king of Sweden on 6 June 1523 and marched into Stockholm eleven days later. Sweden then left the union for good. Frederick I renounced his claims to Sweden at Malmö in 1524. Denmark and Norway continued together as Denmark-Norway.",
+       "de": "Gustav Vasa wurde am 6. Juni 1523 zum König von Schweden gewählt und zog elf Tage später in Stockholm ein. Damit verließ Schweden die Union endgültig. Friedrich I. verzichtete 1524 in Malmö auf seine Ansprüche auf Schweden. Dänemark und Norwegen setzten ihren gemeinsamen Weg als Dänemark-Norwegen fort."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Ingen enligt lag. Wikipedia anger Köpenhamn som huvudstad i praktiken, men utan källa.",
-       "en": "None by law. Wikipedia gives Copenhagen as the capital in practice, but without a source."
+       "en": "None by law. Wikipedia gives Copenhagen as the capital in practice, but without a source.",
+       "de": "Keine nach dem Gesetz. Wikipedia nennt Kopenhagen als faktische Hauptstadt, jedoch ohne Quellenangabe."
       }
      },
      {
       "label": {
        "sv": "Strider inom unionen",
-       "en": "Conflicts within the union"
+       "en": "Conflicts within the union",
+       "de": "Streit innerhalb der Union"
       },
       "text": {
        "sv": "Den svenska adeln var missnöjd med att Danmark och Holstein dominerade. Engelbrektsupproret, som började 1434, ledde till att kung Erik avsattes. Efter 1448 hade länderna ofta olika kungar, och Sverige styrdes länge av riksföreståndare.",
-       "en": "The Swedish nobility was dissatisfied that Denmark and Holstein dominated. The Engelbrekt rebellion, which began in 1434, led to King Eric being deposed. After 1448 the countries often had different kings, and Sweden was for a long time governed by regents."
+       "en": "The Swedish nobility was dissatisfied that Denmark and Holstein dominated. The Engelbrekt rebellion, which began in 1434, led to King Eric being deposed. After 1448 the countries often had different kings, and Sweden was for a long time governed by regents.",
+       "de": "Der schwedische Adel war unzufrieden damit, dass Dänemark und Holstein dominierten. Der 1434 beginnende Engelbrekt-Aufstand führte dazu, dass König Erich abgesetzt wurde. Nach 1448 hatten die Länder oft verschiedene Könige, und Schweden wurde lange von Reichsverwesern regiert."
       }
      },
      {
       "label": {
        "sv": "Språk",
-       "en": "Languages"
+       "en": "Languages",
+       "de": "Sprachen"
       },
       "text": {
        "sv": "Medeltida danska, svenska och norska samt latin användes officiellt. Dessutom talades bland annat isländska, färöiska, finska, samiska och lågtyska.",
-       "en": "Medieval Danish, Swedish and Norwegian as well as Latin were used officially. In addition, among others, Icelandic, Faroese, Finnish, Sámi and Low German were spoken."
+       "en": "Medieval Danish, Swedish and Norwegian as well as Latin were used officially. In addition, among others, Icelandic, Faroese, Finnish, Sámi and Low German were spoken.",
+       "de": "Mittelalterliches Dänisch, Schwedisch und Norwegisch sowie Latein wurden offiziell verwendet. Außerdem wurden unter anderem Isländisch, Färöisch, Finnisch, Samisch und Niederdeutsch gesprochen."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Ingen symbol. Källan anger inget vapen för unionen, bara att Erik av Pommern valdes till kung under ätten Griffens fana.",
-       "en": "No emblem. The source gives no coat of arms for the union, only that Eric of Pomerania was elected king under the banner of the House of the Griffin."
+       "en": "No emblem. The source gives no coat of arms for the union, only that Eric of Pomerania was elected king under the banner of the House of the Griffin.",
+       "de": "Kein Symbol. Die Quelle nennt kein Wappen für die Union, sondern nur, dass Erich von Pommern unter dem Banner des Hauses Greif zum König gewählt wurde."
       }
      }
     ],
@@ -24393,37 +24524,44 @@
       "year": 1397,
       "label": {
        "sv": "1397",
-       "en": "1397"
+       "en": "1397",
+       "de": "1397"
       },
       "title": {
        "sv": "Kröningen i Kalmar",
-       "en": "The coronation in Kalmar"
+       "en": "The coronation in Kalmar",
+       "de": "Die Krönung in Kalmar"
       },
       "text": {
        "sv": "Erik av Pommern kröns i Kalmar 17 juni 1397. De tre rikena har nu samma kung.",
-       "en": "Eric of Pomerania is crowned in Kalmar on 17 June 1397. The three kingdoms now have the same king."
+       "en": "Eric of Pomerania is crowned in Kalmar on 17 June 1397. The three kingdoms now have the same king.",
+       "de": "Erich von Pommern wird am 17. Juni 1397 in Kalmar gekrönt. Die drei Reiche haben nun denselben König."
       },
       "sources": [
        "wp-kalmar-union"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1402.",
-       "en": "The map begins in 1402."
+       "en": "The map begins in 1402.",
+       "de": "Die Karte beginnt 1402."
       }
      },
      {
       "year": 1434,
       "label": {
        "sv": "1434",
-       "en": "1434"
+       "en": "1434",
+       "de": "1434"
       },
       "title": {
        "sv": "Engelbrektsupproret",
-       "en": "The Engelbrekt rebellion"
+       "en": "The Engelbrekt rebellion",
+       "de": "Der Engelbrekt-Aufstand"
       },
       "text": {
        "sv": "Ett uppror i Sverige börjar 1434. Det leder till att kung Erik avsätts i Danmark och Sverige 1439 och i Norge 1442.",
-       "en": "A rebellion in Sweden begins in 1434. It leads to King Eric being deposed in Denmark and Sweden in 1439 and in Norway in 1442."
+       "en": "A rebellion in Sweden begins in 1434. It leads to King Eric being deposed in Denmark and Sweden in 1439 and in Norway in 1442.",
+       "de": "Ein Aufstand in Schweden beginnt 1434. Er führt dazu, dass König Erich 1439 in Dänemark und Schweden und 1442 in Norwegen abgesetzt wird."
       },
       "sources": [
        "wp-kalmar-union"
@@ -24433,37 +24571,44 @@
       "year": 1520,
       "label": {
        "sv": "1520",
-       "en": "1520"
+       "en": "1520",
+       "de": "1520"
       },
       "title": {
        "sv": "Stockholms blodbad",
-       "en": "The Stockholm Bloodbath"
+       "en": "The Stockholm Bloodbath",
+       "de": "Das Stockholmer Blutbad"
       },
       "text": {
        "sv": "Kristian II går in i Sverige med en stor här. Sten Sture den yngre dödas i slaget vid Bogesund, Kristian kröns till kung av Sverige, och Stures anhängare avrättas i stort antal i Stockholms blodbad i november.",
-       "en": "Christian II enters Sweden with a large army. Sten Sture the Younger is killed at the Battle of Bogesund, Christian is crowned king of Sweden, and Sture’s supporters are executed in large numbers in the Stockholm Bloodbath in November."
+       "en": "Christian II enters Sweden with a large army. Sten Sture the Younger is killed at the Battle of Bogesund, Christian is crowned king of Sweden, and Sture’s supporters are executed in large numbers in the Stockholm Bloodbath in November.",
+       "de": "Christian II. zieht mit einem großen Heer in Schweden ein. Sten Sture der Jüngere fällt in der Schlacht bei Bogesund, Christian wird zum König von Schweden gekrönt, und Stures Anhänger werden im November im Stockholmer Blutbad in großer Zahl hingerichtet."
       },
       "sources": [
        "wp-kalmar-union"
       ],
       "mapNote": {
        "sv": "Kartan räknar inte Sverige till unionen 1502–1520, när riksföreståndare styrde, och visar det igen 1521–1525.",
-       "en": "The map does not count Sweden as part of the union in 1502–1520, when regents ruled, and shows it again in 1521–1525."
+       "en": "The map does not count Sweden as part of the union in 1502–1520, when regents ruled, and shows it again in 1521–1525.",
+       "de": "Die Karte rechnet Schweden 1502–1520, als Reichsverweser regierten, nicht zur Union und zeigt es 1521–1525 wieder."
       }
      },
      {
       "year": 1523,
       "label": {
        "sv": "1523",
-       "en": "1523"
+       "en": "1523",
+       "de": "1523"
       },
       "title": {
        "sv": "Sverige lämnar unionen",
-       "en": "Sweden leaves the union"
+       "en": "Sweden leaves the union",
+       "de": "Schweden verlässt die Union"
       },
       "text": {
        "sv": "Gustav Vasa, som har lett upproret mot Kristian II från Dalarna med stöd av Lübeck, väljs till kung av Sverige 6 juni 1523.",
-       "en": "Gustav Vasa, who has led the revolt against Christian II from Dalarna with the support of Lübeck, is elected king of Sweden on 6 June 1523."
+       "en": "Gustav Vasa, who has led the revolt against Christian II from Dalarna with the support of Lübeck, is elected king of Sweden on 6 June 1523.",
+       "de": "Gustav Vasa, der den Aufstand gegen Christian II. von Dalarna aus mit Unterstützung Lübecks angeführt hat, wird am 6. Juni 1523 zum König von Schweden gewählt."
       },
       "sources": [
        "wp-kalmar-union"
@@ -24473,13 +24618,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar unionen till och med 1525.",
-       "en": "The map shows the union up to and including 1525."
+       "en": "The map shows the union up to and including 1525.",
+       "de": "Die Karte zeigt die Union bis einschließlich 1525."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1397–1523. Kartan visar unionen 1402–1525.",
-     "en": "The sources give 1397–1523. The map shows the union 1402–1525."
+     "en": "The sources give 1397–1523. The map shows the union 1402–1525.",
+     "de": "Die Quellen nennen den Zeitraum 1397–1523. Die Karte zeigt die Union 1402–1525."
     },
     "sources": [
      "wp-kalmar-union"
@@ -25946,7 +26093,8 @@
    "id": "storcolombia",
    "name": {
     "sv": "Storcolombia",
-    "en": "Gran Colombia"
+    "en": "Gran Colombia",
+    "de": "Großkolumbien"
    },
    "color": "#d4b13a",
    "from": 1822,
@@ -25957,7 +26105,8 @@
      "id": "storcolombia",
      "name": {
       "sv": "Storcolombia",
-      "en": "Gran Colombia"
+      "en": "Gran Colombia",
+      "de": "Großkolumbien"
      },
      "sources": [
       "cliopatria"
@@ -25974,14 +26123,16 @@
      {
       "name": {
        "sv": "Vicekungadömet Nya Granada",
-       "en": "The Viceroyalty of New Granada"
+       "en": "The Viceroyalty of New Granada",
+       "de": "Vizekönigreich Neugranada"
       },
       "wikidata": "Q8965"
      },
      {
       "name": {
        "sv": "Generalkaptenskapet Venezuela",
-       "en": "The Captaincy General of Venezuela"
+       "en": "The Captaincy General of Venezuela",
+       "de": "Generalkapitanat Venezuela"
       }
      }
     ],
@@ -25989,14 +26140,16 @@
      {
       "name": {
        "sv": "Republiken Nya Granada (senare Colombia, som Panama skildes från 1903)",
-       "en": "The Republic of New Granada (later Colombia, from which Panama was separated in 1903)"
+       "en": "The Republic of New Granada (later Colombia, from which Panama was separated in 1903)",
+       "de": "Republik Neugranada (später Kolumbien, von dem Panama 1903 abgetrennt wurde)"
       },
       "wikidata": "Q630882"
      },
      {
       "name": {
        "sv": "Venezuela",
-       "en": "Venezuela"
+       "en": "Venezuela",
+       "de": "Venezuela"
       },
       "place": "venezuela",
       "wikidata": "Q717"
@@ -26004,7 +26157,8 @@
      {
       "name": {
        "sv": "Ecuador",
-       "en": "Ecuador"
+       "en": "Ecuador",
+       "de": "Ecuador"
       },
       "place": "ecuador",
       "wikidata": "Q736"
@@ -26012,7 +26166,8 @@
     ],
     "note": {
      "sv": "Wikipedia och Wikidata anger båda 1819–1831 och Nya Granada, Venezuela och Ecuador som efterträdare. Båda räknar också Brittiska Guyana (det omstridda Essequibo), och Wikidata dessutom Centralamerikanska federationen.",
-     "en": "Wikipedia and Wikidata both give 1819–1831 and New Granada, Venezuela and Ecuador as successors. Both also count British Guiana (the disputed Essequibo), and Wikidata in addition the Federal Republic of Central America."
+     "en": "Wikipedia and Wikidata both give 1819–1831 and New Granada, Venezuela and Ecuador as successors. Both also count British Guiana (the disputed Essequibo), and Wikidata in addition the Federal Republic of Central America.",
+     "de": "Wikipedia und Wikidata nennen beide 1819–1831 und Neugranada, Venezuela und Ecuador als Nachfolger. Beide zählen auch Britisch-Guayana (das umstrittene Essequibo) dazu und Wikidata zusätzlich die Zentralamerikanische Föderation."
     },
     "sources": [
      "wp-gran-colombia",
@@ -26023,57 +26178,68 @@
    "facts": {
     "summary": {
      "sv": "Storcolombia, officiellt Republiken Colombia, var en stat i norra Sydamerika 1819–1831. Den omfattade dagens Colombia, Ecuadors fastland, Panama och Venezuela samt delar av norra Peru och nordvästra Brasilien.",
-     "en": "Gran Colombia, officially the Republic of Colombia, was a state in northern South America in 1819–1831. It comprised present-day Colombia, mainland Ecuador, Panama and Venezuela as well as parts of northern Peru and north-western Brazil."
+     "en": "Gran Colombia, officially the Republic of Colombia, was a state in northern South America in 1819–1831. It comprised present-day Colombia, mainland Ecuador, Panama and Venezuela as well as parts of northern Peru and north-western Brazil.",
+     "de": "Großkolumbien, offiziell Republik Kolumbien, war 1819–1831 ein Staat im Norden Südamerikas. Es umfasste das heutige Kolumbien, das Festland Ecuadors, Panama und Venezuela sowie Teile des nördlichen Peru und des nordwestlichen Brasilien."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Staten utropades i en grundlag vid kongressen i Angostura 1819, under kriget mot Spanien, men kom till på riktigt först när kongressen i Cúcuta antog en författning 1821.",
-       "en": "The state was proclaimed in a fundamental law at the Congress of Angostura in 1819, during the war against Spain, but came into being in earnest only when the Congress of Cúcuta adopted a constitution in 1821."
+       "en": "The state was proclaimed in a fundamental law at the Congress of Angostura in 1819, during the war against Spain, but came into being in earnest only when the Congress of Cúcuta adopted a constitution in 1821.",
+       "de": "Der Staat wurde 1819 auf dem Kongress von Angostura während des Krieges gegen Spanien in einem Grundgesetz ausgerufen, entstand aber erst richtig, als der Kongress von Cúcuta 1821 eine Verfassung annahm."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Striden mellan anhängare av en stark centralmakt kring Simón Bolívar och anhängare av en federation kring Francisco de Paula Santander, och motsättningar mellan regionerna, splittrade staten. Bolívar avgick 1830, förbundet löstes upp i slutet av året och avskaffades formellt 1831. Venezuela, Ecuador och Nya Granada blev egna stater.",
-       "en": "The struggle between supporters of a strong central power around Simón Bolívar and supporters of a federation around Francisco de Paula Santander, and conflicts between the regions, split the state. Bolívar resigned in 1830. The union was dissolved at the end of the year and formally abolished in 1831. Venezuela, Ecuador and New Granada became states of their own."
+       "en": "The struggle between supporters of a strong central power around Simón Bolívar and supporters of a federation around Francisco de Paula Santander, and conflicts between the regions, split the state. Bolívar resigned in 1830. The union was dissolved at the end of the year and formally abolished in 1831. Venezuela, Ecuador and New Granada became states of their own.",
+       "de": "Der Streit zwischen den Anhängern einer starken Zentralmacht um Simón Bolívar und den Anhängern einer Föderation um Francisco de Paula Santander sowie Gegensätze zwischen den Regionen spalteten den Staat. Bolívar trat 1830 zurück, der Bund löste sich gegen Ende des Jahres auf und wurde 1831 formell abgeschafft. Venezuela, Ecuador und Neugranada wurden eigene Staaten."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Bogotá.",
-       "en": "Bogotá."
+       "en": "Bogotá.",
+       "de": "Bogotá."
       }
      },
      {
       "label": {
        "sv": "Storlek",
-       "en": "Size"
+       "en": "Size",
+       "de": "Größe"
       },
       "text": {
        "sv": "Cirka 3 064 800 km² och 2,58 miljoner invånare 1825.",
-       "en": "About 3,064,800 km² and 2.58 million inhabitants in 1825."
+       "en": "About 3,064,800 km² and 2.58 million inhabitants in 1825.",
+       "de": "Etwa 3.064.800 km² und 2,58 Millionen Einwohner im Jahr 1825."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Riksvapnet från 6 oktober 1821: två ymnighetshorn med blommor och frukter kring ett knippe spjut och pilar, bundna med ett band i flaggans färger, som tecken på rikedom, styrka och enighet. Före det användes andra vapen 1819–1821.",
-       "en": "The coat of arms from 6 October 1821: two cornucopias with flowers and fruit around a bundle of spears and arrows, bound with a ribbon in the colours of the flag, as a sign of wealth, strength and unity. Before that other arms were used in 1819–1821."
+       "en": "The coat of arms from 6 October 1821: two cornucopias with flowers and fruit around a bundle of spears and arrows, bound with a ribbon in the colours of the flag, as a sign of wealth, strength and unity. Before that other arms were used in 1819–1821.",
+       "de": "Das Staatswappen vom 6. Oktober 1821: zwei Füllhörner mit Blumen und Früchten um ein Bündel aus Speeren und Pfeilen, zusammengebunden mit einem Band in den Farben der Flagge, als Zeichen für Reichtum, Stärke und Einigkeit. Davor wurden 1819–1821 andere Wappen verwendet."
       }
      }
     ],
@@ -26082,15 +26248,18 @@
       "year": 1819,
       "label": {
        "sv": "1819",
-       "en": "1819"
+       "en": "1819",
+       "de": "1819"
       },
       "title": {
        "sv": "Angostura",
-       "en": "Angostura"
+       "en": "Angostura",
+       "de": "Angostura"
       },
       "text": {
        "sv": "Kongressen i Angostura antar grundlagen för Republiken Colombia.",
-       "en": "The Congress of Angostura adopts the fundamental law for the Republic of Colombia."
+       "en": "The Congress of Angostura adopts the fundamental law for the Republic of Colombia.",
+       "de": "Der Kongress von Angostura nimmt das Grundgesetz der Republik Kolumbien an."
       },
       "sources": [
        "wp-gran-colombia"
@@ -26100,22 +26269,26 @@
       ],
       "mapNote": {
        "sv": "Kartan börjar 1822.",
-       "en": "The map begins in 1822."
+       "en": "The map begins in 1822.",
+       "de": "Die Karte beginnt 1822."
       }
      },
      {
       "year": 1821,
       "label": {
        "sv": "1821",
-       "en": "1821"
+       "en": "1821",
+       "de": "1821"
       },
       "title": {
        "sv": "Författningen i Cúcuta",
-       "en": "The constitution of Cúcuta"
+       "en": "The constitution of Cúcuta",
+       "de": "Die Verfassung von Cúcuta"
       },
       "text": {
        "sv": "Kongressen i Cúcuta antar en författning 30 augusti 1821. Staten blir en centralstyrd enhetsstat.",
-       "en": "The Congress of Cúcuta adopts a constitution on 30 August 1821. The state becomes a centrally governed unitary state."
+       "en": "The Congress of Cúcuta adopts a constitution on 30 August 1821. The state becomes a centrally governed unitary state.",
+       "de": "Der Kongress von Cúcuta nimmt am 30. August 1821 eine Verfassung an. Der Staat wird ein zentral regierter Einheitsstaat."
       },
       "sources": [
        "wp-gran-colombia"
@@ -26125,15 +26298,18 @@
       "year": 1826,
       "label": {
        "sv": "1826",
-       "en": "1826"
+       "en": "1826",
+       "de": "1826"
       },
       "title": {
        "sv": "Venezuela gör uppror",
-       "en": "Venezuela rebels"
+       "en": "Venezuela rebels",
+       "de": "Venezuela erhebt sich"
       },
       "text": {
        "sv": "José Antonio Páez trotsar regeringen, och Venezuela är nära att bryta sig loss. Bolívar lugnar läget med amnesti i januari 1827.",
-       "en": "José Antonio Páez defies the government, and Venezuela comes close to breaking away. Bolívar calms the situation with an amnesty in January 1827."
+       "en": "José Antonio Páez defies the government, and Venezuela comes close to breaking away. Bolívar calms the situation with an amnesty in January 1827.",
+       "de": "José Antonio Páez widersetzt sich der Regierung, und Venezuela steht kurz davor, sich loszulösen. Bolívar beruhigt die Lage im Januar 1827 mit einer Amnestie."
       },
       "sources": [
        "wp-gran-colombia"
@@ -26143,15 +26319,18 @@
       "year": 1828,
       "label": {
        "sv": "1828",
-       "en": "1828"
+       "en": "1828",
+       "de": "1828"
       },
       "title": {
        "sv": "Krig mot Peru",
-       "en": "War against Peru"
+       "en": "War against Peru",
+       "de": "Krieg gegen Peru"
       },
       "text": {
        "sv": "Bolívar förklarar krig mot Peru 3 juni 1828 om områdena Jaén och Maynas. Kriget slutar med fördraget i Guayaquil 1829.",
-       "en": "Bolívar declares war on Peru on 3 June 1828 over the territories of Jaén and Maynas. The war ends with the Treaty of Guayaquil in 1829."
+       "en": "Bolívar declares war on Peru on 3 June 1828 over the territories of Jaén and Maynas. The war ends with the Treaty of Guayaquil in 1829.",
+       "de": "Bolívar erklärt Peru am 3. Juni 1828 wegen der Gebiete Jaén und Maynas den Krieg. Der Krieg endet 1829 mit dem Vertrag von Guayaquil."
       },
       "sources": [
        "wp-gran-colombia"
@@ -26161,28 +26340,33 @@
       "year": 1830,
       "label": {
        "sv": "1830",
-       "en": "1830"
+       "en": "1830",
+       "de": "1830"
       },
       "title": {
        "sv": "Upplösningen",
-       "en": "The dissolution"
+       "en": "The dissolution",
+       "de": "Die Auflösung"
       },
       "text": {
        "sv": "Bolívar avgår, och förbundet löses upp under årets sista månader. Det avskaffas formellt 1831.",
-       "en": "Bolívar resigns, and the union is dissolved in the last months of the year. It is formally abolished in 1831."
+       "en": "Bolívar resigns, and the union is dissolved in the last months of the year. It is formally abolished in 1831.",
+       "de": "Bolívar tritt zurück, und der Bund löst sich in den letzten Monaten des Jahres auf. Er wird 1831 formell abgeschafft."
       },
       "sources": [
        "wp-gran-colombia"
       ],
       "mapNote": {
        "sv": "Kartan visar Storcolombia till och med 1833.",
-       "en": "The map shows Gran Colombia up to and including 1833."
+       "en": "The map shows Gran Colombia up to and including 1833.",
+       "de": "Die Karte zeigt Großkolumbien bis einschließlich 1833."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1819–1831. Kartan visar staten 1822–1833.",
-     "en": "The sources give 1819–1831. The map shows the state 1822–1833."
+     "en": "The sources give 1819–1831. The map shows the state 1822–1833.",
+     "de": "Die Quellen nennen den Zeitraum 1819–1831. Die Karte zeigt den Staat 1822–1833."
     },
     "sources": [
      "wp-gran-colombia",
@@ -26195,7 +26379,8 @@
     {
      "name": {
       "sv": "Bogotá",
-      "en": "Bogotá"
+      "en": "Bogotá",
+      "de": "Bogotá"
      },
      "wikidata": "Q2841",
      "at": [
@@ -26214,7 +26399,8 @@
    "id": "republiken-texas",
    "name": {
     "sv": "Republiken Texas",
-    "en": "Republic of Texas"
+    "en": "Republic of Texas",
+    "de": "Republik Texas"
    },
    "color": "#8f5fbf",
    "from": 1836,
@@ -26225,7 +26411,8 @@
      "id": "republiken-texas",
      "name": {
       "sv": "Republiken Texas",
-      "en": "Republic of Texas"
+      "en": "Republic of Texas",
+      "de": "Republik Texas"
      },
      "sources": [
       "cliopatria"
@@ -26242,7 +26429,8 @@
      {
       "name": {
        "sv": "Mexiko (delstaten Coahuila y Tejas)",
-       "en": "Mexico (the state of Coahuila y Tejas)"
+       "en": "Mexico (the state of Coahuila y Tejas)",
+       "de": "Mexiko (der Bundesstaat Coahuila y Tejas)"
       }
      }
     ],
@@ -26250,20 +26438,23 @@
      {
       "name": {
        "sv": "Delstaten Texas i USA",
-       "en": "The state of Texas in the United States"
+       "en": "The state of Texas in the United States",
+       "de": "Bundesstaat Texas in den USA"
       },
       "wikidata": "Q1439"
      },
      {
       "name": {
        "sv": "Delar av amerikanska territorier (New Mexico, Utah, Kansas och Nebraska, där republiken gjorde anspråk på land)",
-       "en": "Parts of American territories (New Mexico, Utah, Kansas and Nebraska, where the republic claimed land)"
+       "en": "Parts of American territories (New Mexico, Utah, Kansas and Nebraska, where the republic claimed land)",
+       "de": "Teile amerikanischer Territorien (New Mexico, Utah, Kansas und Nebraska, wo die Republik Land beanspruchte)"
       }
      }
     ],
     "note": {
      "sv": "Wikipedia och Wikidata anger båda 2 mars 1836 till 19 februari 1846 och delstaten Texas som efterträdare. Wikipedia nämner också territorierna.",
-     "en": "Wikipedia and Wikidata both give 2 March 1836 to 19 February 1846 and the state of Texas as successor. Wikipedia also mentions the territories."
+     "en": "Wikipedia and Wikidata both give 2 March 1836 to 19 February 1846 and the state of Texas as successor. Wikipedia also mentions the territories.",
+     "de": "Wikipedia und Wikidata nennen beide den 2. März 1836 bis 19. Februar 1846 und den Bundesstaat Texas als Nachfolger. Wikipedia erwähnt auch die Territorien."
     },
     "sources": [
      "wp-republic-of-texas",
@@ -26274,57 +26465,68 @@
    "facts": {
     "summary": {
      "sv": "Republiken Texas var ett självständigt land i Nordamerika från 2 mars 1836 till 19 februari 1846, mellan Mexiko och USA. Mexiko erkände aldrig självständigheten och såg Texas som en upprorisk provins.",
-     "en": "The Republic of Texas was an independent country in North America from 2 March 1836 to 19 February 1846, between Mexico and the United States. Mexico never recognised the independence and regarded Texas as a rebellious province."
+     "en": "The Republic of Texas was an independent country in North America from 2 March 1836 to 19 February 1846, between Mexico and the United States. Mexico never recognised the independence and regarded Texas as a rebellious province.",
+     "de": "Die Republik Texas war vom 2. März 1836 bis zum 19. Februar 1846 ein unabhängiges Land in Nordamerika zwischen Mexiko und den USA. Mexiko erkannte die Unabhängigkeit nie an und betrachtete Texas als aufständische Provinz."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Texasrevolutionen bröt ut 2 oktober 1835, sedan Mexikos president Santa Anna hade avskaffat delstaternas självstyre. 2 mars 1836 antog ett konvent i Washington-on-the-Brazos en självständighetsförklaring. De stora striderna slutade 21 april 1836, och i fördragen i Velasco erkände den tillfångatagne Santa Anna självständigheten. Mexikos kongress godkände aldrig fördragen.",
-       "en": "The Texas Revolution broke out on 2 October 1835, after Mexico’s President Santa Anna had abolished the states’ self-government. On 2 March 1836 a convention at Washington-on-the-Brazos adopted a declaration of independence. The major fighting ended on 21 April 1836, and in the Treaties of Velasco the captured Santa Anna recognised the independence. Mexico’s congress never approved the treaties."
+       "en": "The Texas Revolution broke out on 2 October 1835, after Mexico’s President Santa Anna had abolished the states’ self-government. On 2 March 1836 a convention at Washington-on-the-Brazos adopted a declaration of independence. The major fighting ended on 21 April 1836, and in the Treaties of Velasco the captured Santa Anna recognised the independence. Mexico’s congress never approved the treaties.",
+       "de": "Die Texanische Revolution brach am 2. Oktober 1835 aus, nachdem Mexikos Präsident Santa Anna die Selbstverwaltung der Bundesstaaten abgeschafft hatte. Am 2. März 1836 nahm ein Konvent in Washington-on-the-Brazos eine Unabhängigkeitserklärung an. Die großen Kämpfe endeten am 21. April 1836, und in den Verträgen von Velasco erkannte der gefangene Santa Anna die Unabhängigkeit an. Der mexikanische Kongress genehmigte die Verträge nie."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "USA tog upp Texas som den 28:e delstaten 29 december 1845, och makten lämnades över 19 februari 1846. USA ärvde gränstvisten med Mexiko, och annekteringen ledde till mexikansk-amerikanska kriget.",
-       "en": "The United States admitted Texas as the 28th state on 29 December 1845, and power was handed over on 19 February 1846. The United States inherited the border dispute with Mexico, and the annexation led to the Mexican–American War."
+       "en": "The United States admitted Texas as the 28th state on 29 December 1845, and power was handed over on 19 February 1846. The United States inherited the border dispute with Mexico, and the annexation led to the Mexican–American War.",
+       "de": "Die USA nahmen Texas am 29. Dezember 1845 als 28. Bundesstaat auf, und die Macht wurde am 19. Februar 1846 übergeben. Die USA erbten den Grenzstreit mit Mexiko, und die Annexion führte zum Mexikanisch-Amerikanischen Krieg."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Fem tillfälliga huvudstäder 1836, bland dem Washington-on-the-Brazos, sedan Houston (1837–1839) och Austin (1839–1846).",
-       "en": "Five temporary capitals in 1836, among them Washington-on-the-Brazos, then Houston (1837–1839) and Austin (1839–1846)."
+       "en": "Five temporary capitals in 1836, among them Washington-on-the-Brazos, then Houston (1837–1839) and Austin (1839–1846).",
+       "de": "Fünf provisorische Hauptstädte im Jahr 1836, darunter Washington-on-the-Brazos, dann Houston (1837–1839) und Austin (1839–1846)."
       }
      },
      {
       "label": {
        "sv": "Folk",
-       "en": "People"
+       "en": "People",
+       "de": "Bevölkerung"
       },
       "text": {
        "sv": "Omkring 135 000 invånare 1845 (uppskattning). Mexiko eller komancherna kontrollerade eller gjorde anspråk på stora delar av det område som republiken räknade som sitt.",
-       "en": "About 135,000 inhabitants in 1845 (estimate). Mexico or the Comanche controlled or claimed large parts of the territory that the republic counted as its own."
+       "en": "About 135,000 inhabitants in 1845 (estimate). Mexico or the Comanche controlled or claimed large parts of the territory that the republic counted as its own.",
+       "de": "Etwa 135.000 Einwohner im Jahr 1845 (Schätzung). Mexiko oder die Comanche kontrollierten oder beanspruchten große Teile des Gebiets, das die Republik als ihr eigenes betrachtete."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Den ensamma stjärnan. Republikens första flagga hade en guldstjärna på blått, och 1839 antogs Lone Star-flaggan. Republikens sigill från 25 januari 1839 är förebilden för delstatens sigill, som har en femuddig stjärna.",
-       "en": "The lone star. The republic’s first flag had a gold star on blue, and in 1839 the Lone Star flag was adopted. The republic’s seal from 25 January 1839 is the model for the state’s seal, which has a five-pointed star."
+       "en": "The lone star. The republic’s first flag had a gold star on blue, and in 1839 the Lone Star flag was adopted. The republic’s seal from 25 January 1839 is the model for the state’s seal, which has a five-pointed star.",
+       "de": "Der einsame Stern. Die erste Flagge der Republik hatte einen goldenen Stern auf Blau, und 1839 wurde die Lone-Star-Flagge angenommen. Das Siegel der Republik vom 25. Januar 1839 ist das Vorbild für das Siegel des Bundesstaates, das einen fünfzackigen Stern zeigt."
       }
      }
     ],
@@ -26333,15 +26535,18 @@
       "year": 1836,
       "label": {
        "sv": "1836",
-       "en": "1836"
+       "en": "1836",
+       "de": "1836"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Konventet i Washington-on-the-Brazos förklarar Texas självständigt 2 mars 1836.",
-       "en": "The convention at Washington-on-the-Brazos declares Texas independent on 2 March 1836."
+       "en": "The convention at Washington-on-the-Brazos declares Texas independent on 2 March 1836.",
+       "de": "Der Konvent in Washington-on-the-Brazos erklärt Texas am 2. März 1836 für unabhängig."
       },
       "sources": [
        "wp-republic-of-texas",
@@ -26355,15 +26560,18 @@
       "year": 1837,
       "label": {
        "sv": "1837",
-       "en": "1837"
+       "en": "1837",
+       "de": "1837"
       },
       "title": {
        "sv": "Houston blir huvudstad",
-       "en": "Houston becomes the capital"
+       "en": "Houston becomes the capital",
+       "de": "Houston wird Hauptstadt"
       },
       "text": {
        "sv": "President Sam Houston flyttar huvudstaden till staden Houston.",
-       "en": "President Sam Houston moves the capital to the city of Houston."
+       "en": "President Sam Houston moves the capital to the city of Houston.",
+       "de": "Präsident Sam Houston verlegt die Hauptstadt in die Stadt Houston."
       },
       "sources": [
        "wp-republic-of-texas"
@@ -26373,15 +26581,18 @@
       "year": 1839,
       "label": {
        "sv": "1839",
-       "en": "1839"
+       "en": "1839",
+       "de": "1839"
       },
       "title": {
        "sv": "Austin",
-       "en": "Austin"
+       "en": "Austin",
+       "de": "Austin"
       },
       "text": {
        "sv": "Nästa president, Mirabeau B. Lamar, flyttar huvudstaden till den nya staden Austin.",
-       "en": "The next president, Mirabeau B. Lamar, moves the capital to the new city of Austin."
+       "en": "The next president, Mirabeau B. Lamar, moves the capital to the new city of Austin.",
+       "de": "Der nächste Präsident, Mirabeau B. Lamar, verlegt die Hauptstadt in die neue Stadt Austin."
       },
       "sources": [
        "wp-republic-of-texas"
@@ -26391,28 +26602,33 @@
       "year": 1845,
       "label": {
        "sv": "1845",
-       "en": "1845"
+       "en": "1845",
+       "de": "1845"
       },
       "title": {
        "sv": "Annekteringen",
-       "en": "The annexation"
+       "en": "The annexation",
+       "de": "Die Annexion"
       },
       "text": {
        "sv": "Texas blir USA:s 28:e delstat 29 december 1845. Makten lämnas över 19 februari 1846.",
-       "en": "Texas becomes the 28th state of the United States on 29 December 1845. Power is handed over on 19 February 1846."
+       "en": "Texas becomes the 28th state of the United States on 29 December 1845. Power is handed over on 19 February 1846.",
+       "de": "Texas wird am 29. Dezember 1845 der 28. Bundesstaat der USA. Die Macht wird am 19. Februar 1846 übergeben."
       },
       "sources": [
        "wp-republic-of-texas"
       ],
       "mapNote": {
        "sv": "Kartan slutar 1845.",
-       "en": "The map ends in 1845."
+       "en": "The map ends in 1845.",
+       "de": "Die Karte endet 1845."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1836–1846. Kartan visar republiken 1836–1845, med samma område hela tiden.",
-     "en": "The sources give 1836–1846. The map shows the republic 1836–1845, with the same area throughout."
+     "en": "The sources give 1836–1846. The map shows the republic 1836–1845, with the same area throughout.",
+     "de": "Die Quellen nennen den Zeitraum 1836–1846. Die Karte zeigt die Republik 1836–1845, durchgehend mit demselben Gebiet."
     },
     "sources": [
      "wp-republic-of-texas",
@@ -26426,7 +26642,8 @@
     {
      "name": {
       "sv": "Houston",
-      "en": "Houston"
+      "en": "Houston",
+      "de": "Houston"
      },
      "wikidata": "Q16555",
      "at": [
@@ -26444,7 +26661,8 @@
     {
      "name": {
       "sv": "Austin",
-      "en": "Austin"
+      "en": "Austin",
+      "de": "Austin"
      },
      "wikidata": "Q16559",
      "at": [
@@ -26464,7 +26682,8 @@
    "id": "kungariket-hawaii",
    "name": {
     "sv": "Kungariket Hawaii",
-    "en": "Hawaiian Kingdom"
+    "en": "Hawaiian Kingdom",
+    "de": "Königreich Hawaii"
    },
    "color": "#3fae7a",
    "from": 1791,
@@ -26475,7 +26694,8 @@
      "id": "kungariket-hawaii",
      "name": {
       "sv": "Kungariket Hawaii",
-      "en": "Hawaiian Kingdom"
+      "en": "Hawaiian Kingdom",
+      "de": "Königreich Hawaii"
      },
      "sources": [
       "cliopatria"
@@ -26492,7 +26712,8 @@
      {
       "name": {
        "sv": "Det forna Hawaii, med hövdingar på de olika öarna",
-       "en": "The former Hawaii, with chiefs on the different islands"
+       "en": "The former Hawaii, with chiefs on the different islands",
+       "de": "Das frühere Hawaii mit Häuptlingen auf den verschiedenen Inseln"
       }
      }
     ],
@@ -26500,14 +26721,16 @@
      {
       "name": {
        "sv": "Hawaiis provisoriska regering (1893–1894), sedan Republiken Hawaii (1894–1898) och Hawaiiterritoriet i USA",
-       "en": "Hawaii’s Provisional Government (1893–1894), then the Republic of Hawaii (1894–1898) and the Territory of Hawaii in the United States"
+       "en": "Hawaii’s Provisional Government (1893–1894), then the Republic of Hawaii (1894–1898) and the Territory of Hawaii in the United States",
+       "de": "Provisorische Regierung Hawaiis (1893–1894), danach die Republik Hawaii (1894–1898) und das Hawaii-Territorium der USA"
       },
       "wikidata": "Q2593459"
      }
     ],
     "note": {
      "sv": "Källorna skiljer sig. Wikipedia anger 1795–1893, med monarkins fall 17 januari 1893 som slut. Wikidata anger 24 januari 1895, dagen då Liliʻuokalani i husarrest tvingades skriva under en abdikation.",
-     "en": "The sources differ. Wikipedia gives 1795–1893, with the fall of the monarchy on 17 January 1893 as the end. Wikidata gives 24 January 1895, the day Liliʻuokalani, under house arrest, was forced to sign an abdication."
+     "en": "The sources differ. Wikipedia gives 1795–1893, with the fall of the monarchy on 17 January 1893 as the end. Wikidata gives 24 January 1895, the day Liliʻuokalani, under house arrest, was forced to sign an abdication.",
+     "de": "Die Quellen unterscheiden sich. Wikipedia nennt 1795–1893 mit dem Sturz der Monarchie am 17. Januar 1893 als Ende. Wikidata nennt den 24. Januar 1895, den Tag, an dem Liliʻuokalani unter Hausarrest gezwungen wurde, eine Abdankung zu unterschreiben."
     },
     "sources": [
      "wp-hawaiian-kingdom",
@@ -26518,57 +26741,68 @@
    "facts": {
     "summary": {
      "sv": "Kungariket Hawaii var en östat i Stilla havet 1795–1893 som till slut omfattade alla bebodda Hawaiiöar. Det styrdes av huset Kamehameha och från 1874 av Kalākaua-dynastin, tills monarkin störtades 1893.",
-     "en": "The Kingdom of Hawaii was an island state in the Pacific in 1795–1893 that finally comprised all the inhabited Hawaiian Islands. It was ruled by the House of Kamehameha and from 1874 by the Kalākaua dynasty, until the monarchy was overthrown in 1893."
+     "en": "The Kingdom of Hawaii was an island state in the Pacific in 1795–1893 that finally comprised all the inhabited Hawaiian Islands. It was ruled by the House of Kamehameha and from 1874 by the Kalākaua dynasty, until the monarchy was overthrown in 1893.",
+     "de": "Das Königreich Hawaii war 1795–1893 ein Inselstaat im Pazifik, der schließlich alle bewohnten Hawaii-Inseln umfasste. Es wurde vom Haus Kamehameha und ab 1874 von der Kalākaua-Dynastie regiert, bis die Monarchie 1893 gestürzt wurde."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Kamehameha I erövrade Oʻahu, Maui, Molokaʻi och Lānaʻi 1795 och enade dem under ett styre. 1810 gick Kauaʻi och Niʻihau frivilligt med, och då var alla öarna enade.",
-       "en": "Kamehameha I conquered Oʻahu, Maui, Molokaʻi and Lānaʻi in 1795 and united them under one rule. In 1810 Kauaʻi and Niʻihau joined voluntarily, and by then all the islands were united."
+       "en": "Kamehameha I conquered Oʻahu, Maui, Molokaʻi and Lānaʻi in 1795 and united them under one rule. In 1810 Kauaʻi and Niʻihau joined voluntarily, and by then all the islands were united.",
+       "de": "Kamehameha I. eroberte 1795 Oʻahu, Maui, Molokaʻi und Lānaʻi und vereinte sie unter einer Herrschaft. 1810 schlossen sich Kauaʻi und Niʻihau freiwillig an, und damit waren alle Inseln vereint."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "1887 tvingades kung Kalākaua godta en ny grundlag under hot från en beväpnad milis. När drottning Liliʻuokalani ville ersätta den störtades hon 17 januari 1893 av Säkerhetskommittén, med stöd av amerikanska marinsoldater. Republiken Hawaii utropades 4 juli 1894, och USA annekterade öarna 1898.",
-       "en": "In 1887 King Kalākaua was forced to accept a new constitution under threat from an armed militia. When Queen Liliʻuokalani wanted to replace it she was overthrown on 17 January 1893 by the Committee of Safety, with the support of American marines. The Republic of Hawaii was proclaimed on 4 July 1894, and the United States annexed the islands in 1898."
+       "en": "In 1887 King Kalākaua was forced to accept a new constitution under threat from an armed militia. When Queen Liliʻuokalani wanted to replace it she was overthrown on 17 January 1893 by the Committee of Safety, with the support of American marines. The Republic of Hawaii was proclaimed on 4 July 1894, and the United States annexed the islands in 1898.",
+       "de": "1887 wurde König Kalākaua unter der Drohung einer bewaffneten Miliz gezwungen, eine neue Verfassung anzunehmen. Als Königin Liliʻuokalani sie ersetzen wollte, wurde sie am 17. Januar 1893 vom Sicherheitskomitee mit Unterstützung amerikanischer Marinesoldaten gestürzt. Die Republik Hawaii wurde am 4. Juli 1894 ausgerufen, und die USA annektierten die Inseln 1898."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Waikīkī, Honolulu och Kailua-Kona, efter hur Kamehameha I flyttade (1795–1820), sedan Lāhainā (1820–1845) och Honolulu (1845–1893).",
-       "en": "Waikīkī, Honolulu and Kailua-Kona, depending on where Kamehameha I moved (1795–1820), then Lāhainā (1820–1845) and Honolulu (1845–1893)."
+       "en": "Waikīkī, Honolulu and Kailua-Kona, depending on where Kamehameha I moved (1795–1820), then Lāhainā (1820–1845) and Honolulu (1845–1893).",
+       "de": "Waikīkī, Honolulu und Kailua-Kona, je nachdem, wohin Kamehameha I. umzog (1795–1820), danach Lāhainā (1820–1845) und Honolulu (1845–1893)."
       }
      },
      {
       "label": {
        "sv": "Befolkning",
-       "en": "Population"
+       "en": "Population",
+       "de": "Bevölkerung"
       },
       "text": {
        "sv": "Cirka 250 000 invånare år 1800, 130 313 år 1832 och 89 990 år 1890. Sjukdomar som européer och amerikaner förde med sig fick den infödda befolkningen att minska snabbt.",
-       "en": "About 250,000 inhabitants in 1800, 130,313 in 1832 and 89,990 in 1890. Diseases that Europeans and Americans brought with them caused the Indigenous population to decline rapidly."
+       "en": "About 250,000 inhabitants in 1800, 130,313 in 1832 and 89,990 in 1890. Diseases that Europeans and Americans brought with them caused the Indigenous population to decline rapidly.",
+       "de": "Etwa 250.000 Einwohner im Jahr 1800, 130.313 im Jahr 1832 und 89.990 im Jahr 1890. Krankheiten, die Europäer und Amerikaner mitbrachten, ließen die einheimische Bevölkerung rasch schrumpfen."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "En pūloʻuloʻu, en boll klädd i kapa på en stav, som bars framför en hövding som tecken för kapu (helgd) och beskydd. Den står i två fält i kungarikets vapen, som antogs 1845.",
-       "en": "A pūloʻuloʻu, a ball covered in kapa on a staff, which was carried in front of a chief as a sign of kapu (sacredness) and protection. It stands in two fields in the kingdom’s coat of arms, adopted in 1845."
+       "en": "A pūloʻuloʻu, a ball covered in kapa on a staff, which was carried in front of a chief as a sign of kapu (sacredness) and protection. It stands in two fields in the kingdom’s coat of arms, adopted in 1845.",
+       "de": "Ein Pūloʻuloʻu, eine mit Kapa bezogene Kugel an einem Stab, die vor einem Häuptling getragen wurde als Zeichen für Kapu (Geweihtheit) und Schutz. Er steht in zwei Feldern im Wappen des Königreichs, das 1845 angenommen wurde."
       }
      }
     ],
@@ -26577,15 +26811,18 @@
       "year": 1795,
       "label": {
        "sv": "1795",
-       "en": "1795"
+       "en": "1795",
+       "de": "1795"
       },
       "title": {
        "sv": "Kungariket grundas",
-       "en": "The kingdom is founded"
+       "en": "The kingdom is founded",
+       "de": "Das Königreich wird gegründet"
       },
       "text": {
        "sv": "Kamehameha I erövrar Oʻahu och enar de flesta öarna.",
-       "en": "Kamehameha I conquers Oʻahu and unites most of the islands."
+       "en": "Kamehameha I conquers Oʻahu and unites most of the islands.",
+       "de": "Kamehameha I. erobert Oʻahu und eint die meisten Inseln."
       },
       "sources": [
        "wp-hawaiian-kingdom"
@@ -26598,15 +26835,18 @@
       "year": 1810,
       "label": {
        "sv": "1810",
-       "en": "1810"
+       "en": "1810",
+       "de": "1810"
       },
       "title": {
        "sv": "Alla öar enade",
-       "en": "All islands united"
+       "en": "All islands united",
+       "de": "Alle Inseln vereint"
       },
       "text": {
        "sv": "Kauaʻi och Niʻihau går med i kungariket.",
-       "en": "Kauaʻi and Niʻihau join the kingdom."
+       "en": "Kauaʻi and Niʻihau join the kingdom.",
+       "de": "Kauaʻi und Niʻihau schließen sich dem Königreich an."
       },
       "sources": [
        "wp-hawaiian-kingdom"
@@ -26619,15 +26859,18 @@
       "year": 1840,
       "label": {
        "sv": "1840",
-       "en": "1840"
+       "en": "1840",
+       "de": "1840"
       },
       "title": {
        "sv": "Grundlagen",
-       "en": "The constitution"
+       "en": "The constitution",
+       "de": "Die Verfassung"
       },
       "text": {
        "sv": "Hawaii blir en konstitutionell monarki 8 oktober 1840.",
-       "en": "Hawaii becomes a constitutional monarchy on 8 October 1840."
+       "en": "Hawaii becomes a constitutional monarchy on 8 October 1840.",
+       "de": "Hawaii wird am 8. Oktober 1840 eine konstitutionelle Monarchie."
       },
       "sources": [
        "wp-hawaiian-kingdom"
@@ -26637,15 +26880,18 @@
       "year": 1887,
       "label": {
        "sv": "1887",
-       "en": "1887"
+       "en": "1887",
+       "de": "1887"
       },
       "title": {
        "sv": "Bajonettgrundlagen",
-       "en": "The Bayonet Constitution"
+       "en": "The Bayonet Constitution",
+       "de": "Die Bajonettverfassung"
       },
       "text": {
        "sv": "Kalākaua tvingas godta en grundlag som minskar kungens makt.",
-       "en": "Kalākaua is forced to accept a constitution that reduces the king’s power."
+       "en": "Kalākaua is forced to accept a constitution that reduces the king’s power.",
+       "de": "Kalākaua wird gezwungen, eine Verfassung anzunehmen, die die Macht des Königs verringert."
       },
       "sources": [
        "wp-hawaiian-kingdom"
@@ -26655,15 +26901,18 @@
       "year": 1893,
       "label": {
        "sv": "1893",
-       "en": "1893"
+       "en": "1893",
+       "de": "1893"
       },
       "title": {
        "sv": "Monarkin störtas",
-       "en": "The monarchy is overthrown"
+       "en": "The monarchy is overthrown",
+       "de": "Die Monarchie wird gestürzt"
       },
       "text": {
        "sv": "Säkerhetskommittén avsätter Liliʻuokalani 17 januari 1893 och tillsätter en provisorisk regering.",
-       "en": "The Committee of Safety deposes Liliʻuokalani on 17 January 1893 and installs a provisional government."
+       "en": "The Committee of Safety deposes Liliʻuokalani on 17 January 1893 and installs a provisional government.",
+       "de": "Das Sicherheitskomitee setzt Liliʻuokalani am 17. Januar 1893 ab und setzt eine provisorische Regierung ein."
       },
       "sources": [
        "wp-overthrow-hawaiian-kingdom"
@@ -26673,13 +26922,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar kungariket till och med 1894.",
-       "en": "The map shows the kingdom up to and including 1894."
+       "en": "The map shows the kingdom up to and including 1894.",
+       "de": "Die Karte zeigt das Königreich bis einschließlich 1894."
       }
      }
     ],
     "mapNote": {
      "sv": "Wikipedia anger 1795–1893, Wikidata 1795–1895. Kartan visar kungariket 1791–1894; de första åren är Kamehamehas rike innan alla öar var enade.",
-     "en": "Wikipedia gives 1795–1893, Wikidata 1795–1895. The map shows the kingdom 1791–1894; the first years are Kamehameha’s realm before all the islands were united."
+     "en": "Wikipedia gives 1795–1893, Wikidata 1795–1895. The map shows the kingdom 1791–1894; the first years are Kamehameha’s realm before all the islands were united.",
+     "de": "Wikipedia nennt 1795–1893, Wikidata 1795–1895. Die Karte zeigt das Königreich 1791–1894; die ersten Jahre sind das Reich Kamehamehas, bevor alle Inseln vereint waren."
     },
     "sources": [
      "wp-hawaiian-kingdom",
@@ -26694,7 +26945,8 @@
     {
      "name": {
       "sv": "Lahaina",
-      "en": "Lahaina"
+      "en": "Lahaina",
+      "de": "Lahaina"
      },
      "wikidata": "Q1012971",
      "at": [
@@ -26712,7 +26964,8 @@
     {
      "name": {
       "sv": "Honolulu",
-      "en": "Honolulu"
+      "en": "Honolulu",
+      "de": "Honolulu"
      },
      "wikidata": "Q18094",
      "at": [
@@ -26733,7 +26986,8 @@
    "id": "neutrala-moresnet",
    "name": {
     "sv": "Neutrala Moresnet",
-    "en": "Neutral Moresnet"
+    "en": "Neutral Moresnet",
+    "de": "Neutral-Moresnet"
    },
    "color": "#e0a0c0",
    "from": 1816,
@@ -26755,7 +27009,8 @@
      {
       "name": {
        "sv": "Distriktet Moresnet, som hade hört till Första franska kejsardömet",
-       "en": "The district of Moresnet, which had belonged to the First French Empire"
+       "en": "The district of Moresnet, which had belonged to the First French Empire",
+       "de": "Der Distrikt Moresnet, der zum Ersten Französischen Kaiserreich gehört hatte"
       },
       "wikidata": "Q71084"
      }
@@ -26764,14 +27019,16 @@
      {
       "name": {
        "sv": "Belgien (kommunen Kelmis)",
-       "en": "Belgium (the municipality of Kelmis)"
+       "en": "Belgium (the municipality of Kelmis)",
+       "de": "Belgien (die Gemeinde Kelmis)"
       },
       "wikidata": "Q31"
      }
     ],
     "note": {
      "sv": "Båda källorna anger 26 juni 1816 och 10 januari 1920 och samma plats. Föregångaren skiljer sig något: Wikidata anger Första franska kejsardömet, Wikipedia kungariket Frankrike. Wikipedia nämner också Weimarrepubliken bland efterträdarna, Wikidata bara Kelmis.",
-     "en": "Both sources give 26 June 1816 and 10 January 1920 and the same place. The predecessor differs somewhat: Wikidata gives the First French Empire, Wikipedia the Kingdom of France. Wikipedia also mentions the Weimar Republic among the successors, Wikidata only Kelmis."
+     "en": "Both sources give 26 June 1816 and 10 January 1920 and the same place. The predecessor differs somewhat: Wikidata gives the First French Empire, Wikipedia the Kingdom of France. Wikipedia also mentions the Weimar Republic among the successors, Wikidata only Kelmis.",
+     "de": "Beide Quellen nennen den 26. Juni 1816 und den 10. Januar 1920 sowie denselben Ort. Der Vorgänger unterscheidet sich etwas: Wikidata nennt das Erste Französische Kaiserreich, Wikipedia das Königreich Frankreich. Wikipedia erwähnt unter den Nachfolgern auch die Weimarer Republik, Wikidata nur Kelmis."
     },
     "sources": [
      "wp-neutral-moresnet",
@@ -26782,57 +27039,68 @@
    "facts": {
     "summary": {
      "sv": "Neutrala Moresnet var ett litet område på 3,5 km² mellan dagens Belgien och Tyskland, som grannländerna styrde gemensamt 1816–1920. Det var 1,5 km brett och 2,5 km långt.",
-     "en": "Neutral Moresnet was a small area of 3.5 km² between present-day Belgium and Germany, which the neighbouring countries governed jointly in 1816–1920. It was 1.5 km wide and 2.5 km long."
+     "en": "Neutral Moresnet was a small area of 3.5 km² between present-day Belgium and Germany, which the neighbouring countries governed jointly in 1816–1920. It was 1.5 km wide and 2.5 km long.",
+     "de": "Neutral-Moresnet war ein kleines Gebiet von 3,5 km² zwischen dem heutigen Belgien und Deutschland, das die Nachbarländer 1816–1920 gemeinsam verwalteten. Es war 1,5 km breit und 2,5 km lang."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Efter Wienkongressen kunde Nederländerna och Preussen inte enas om vem som skulle få zinkgruvan Altenberg (Vieille Montagne). I Aachen 26 juni 1816 delades distriktet Moresnet i tre delar. Gruvan och byn intill blev neutrala tills vidare och styrdes gemensamt, och ingen av arméerna fick gå in där. Belgien tog över Nederländernas roll 1830.",
-       "en": "After the Congress of Vienna the Netherlands and Prussia could not agree on who should get the Altenberg zinc mine (Vieille Montagne). At Aachen on 26 June 1816 the district of Moresnet was divided into three parts. The mine and the adjoining village became neutral until further notice and were governed jointly, and neither army was allowed to enter. Belgium took over the Netherlands’ role in 1830."
+       "en": "After the Congress of Vienna the Netherlands and Prussia could not agree on who should get the Altenberg zinc mine (Vieille Montagne). At Aachen on 26 June 1816 the district of Moresnet was divided into three parts. The mine and the adjoining village became neutral until further notice and were governed jointly, and neither army was allowed to enter. Belgium took over the Netherlands’ role in 1830.",
+       "de": "Nach dem Wiener Kongress konnten sich die Niederlande und Preußen nicht einigen, wer die Zinkmine Altenberg (Vieille Montagne) bekommen sollte. In Aachen wurde der Distrikt Moresnet am 26. Juni 1816 in drei Teile geteilt. Die Mine und das angrenzende Dorf wurden bis auf Weiteres neutral und gemeinsam verwaltet, und keine der Armeen durfte dort einmarschieren. Belgien übernahm 1830 die Rolle der Niederlande."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Tyskland annekterade området under första världskriget. Versaillesfreden gav det till Belgien, och från januari 1920 blev det kommunen Kelmis.",
-       "en": "Germany annexed the area during the First World War. The Treaty of Versailles gave it to Belgium, and from January 1920 it became the municipality of Kelmis."
+       "en": "Germany annexed the area during the First World War. The Treaty of Versailles gave it to Belgium, and from January 1920 it became the municipality of Kelmis.",
+       "de": "Deutschland annektierte das Gebiet im Ersten Weltkrieg. Der Versailler Vertrag sprach es Belgien zu, und ab Januar 1920 wurde es die Gemeinde Kelmis."
       }
      },
      {
       "label": {
        "sv": "Styre",
-       "en": "Government"
+       "en": "Government",
+       "de": "Verwaltung"
       },
       "text": {
        "sv": "Två kungliga kommissarier, en från varje granne, och en borgmästare som de utsåg. Ett kommunalråd tillkom 1859, men invånarna hade ingen rösträtt.",
-       "en": "Two royal commissioners, one from each neighbour, and a mayor whom they appointed. A municipal council was added in 1859, but the inhabitants had no right to vote."
+       "en": "Two royal commissioners, one from each neighbour, and a mayor whom they appointed. A municipal council was added in 1859, but the inhabitants had no right to vote.",
+       "de": "Zwei königliche Kommissare, einer von jedem Nachbarn, und ein Bürgermeister, den sie ernannten. 1859 kam ein Gemeinderat hinzu, aber die Einwohner hatten kein Wahlrecht."
       }
      },
      {
       "label": {
        "sv": "Gruvan och invånarna",
-       "en": "The mine and the inhabitants"
+       "en": "The mine and the inhabitants",
+       "de": "Die Mine und die Einwohner"
       },
       "text": {
        "sv": "Gruvbolaget Vieille Montagne var största arbetsgivare och drev bostäder, affärer, sjukhus och bank. Invånarna ökade från 256 år 1815 till 4 668 år 1914. Gruvan tog slut 1885. Ett försök med egna frimärken 1886 och ett kasino 1903 stoppades, och 1908 föreslogs att området skulle bli en esperantostat, Amikejo.",
-       "en": "The mining company Vieille Montagne was the largest employer and ran housing, shops, a hospital and a bank. The inhabitants increased from 256 in 1815 to 4,668 in 1914. The mine ran out in 1885. An attempt at stamps of its own in 1886 and a casino in 1903 were stopped, and in 1908 it was proposed that the area should become an Esperanto state, Amikejo."
+       "en": "The mining company Vieille Montagne was the largest employer and ran housing, shops, a hospital and a bank. The inhabitants increased from 256 in 1815 to 4,668 in 1914. The mine ran out in 1885. An attempt at stamps of its own in 1886 and a casino in 1903 were stopped, and in 1908 it was proposed that the area should become an Esperanto state, Amikejo.",
+       "de": "Die Bergbaugesellschaft Vieille Montagne war der größte Arbeitgeber und betrieb Wohnungen, Läden, ein Krankenhaus und eine Bank. Die Einwohnerzahl stieg von 256 im Jahr 1815 auf 4.668 im Jahr 1914. Die Mine war 1885 erschöpft. Ein Versuch mit eigenen Briefmarken 1886 und ein Kasino 1903 wurden gestoppt, und 1908 wurde vorgeschlagen, das Gebiet zu einem Esperanto-Staat zu machen, Amikejo."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Ingen symbol. Källan visar bara en flagga för området, inget vapen.",
-       "en": "No emblem. The source shows only a flag for the area, no coat of arms."
+       "en": "No emblem. The source shows only a flag for the area, no coat of arms.",
+       "de": "Kein Symbol. Die Quelle zeigt für das Gebiet nur eine Flagge, kein Wappen."
       }
      }
     ],
@@ -26841,15 +27109,18 @@
       "year": 1816,
       "label": {
        "sv": "1816",
-       "en": "1816"
+       "en": "1816",
+       "de": "1816"
       },
       "title": {
        "sv": "Kompromissen i Aachen",
-       "en": "The Aachen compromise"
+       "en": "The Aachen compromise",
+       "de": "Der Kompromiss von Aachen"
       },
       "text": {
        "sv": "Nederländerna och Preussen delar Moresnet 26 juni 1816 och gör området kring zinkgruvan neutralt.",
-       "en": "The Netherlands and Prussia divide Moresnet on 26 June 1816 and make the area around the zinc mine neutral."
+       "en": "The Netherlands and Prussia divide Moresnet on 26 June 1816 and make the area around the zinc mine neutral.",
+       "de": "Die Niederlande und Preußen teilen Moresnet am 26. Juni 1816 und machen das Gebiet um die Zinkmine neutral."
       },
       "sources": [
        "wp-neutral-moresnet"
@@ -26859,15 +27130,18 @@
       "year": 1885,
       "label": {
        "sv": "1885",
-       "en": "1885"
+       "en": "1885",
+       "de": "1885"
       },
       "title": {
        "sv": "Gruvan tar slut",
-       "en": "The mine runs out"
+       "en": "The mine runs out",
+       "de": "Die Mine ist erschöpft"
       },
       "text": {
        "sv": "När zinkgruvan är uttömd blir det osäkert om området kan finnas kvar.",
-       "en": "When the zinc mine is exhausted it becomes uncertain whether the area can continue to exist."
+       "en": "When the zinc mine is exhausted it becomes uncertain whether the area can continue to exist.",
+       "de": "Als die Zinkmine ausgebeutet ist, wird ungewiss, ob das Gebiet weiter bestehen kann."
       },
       "sources": [
        "wp-neutral-moresnet"
@@ -26877,15 +27151,18 @@
       "year": 1908,
       "label": {
        "sv": "1908",
-       "en": "1908"
+       "en": "1908",
+       "de": "1908"
       },
       "title": {
        "sv": "Amikejo",
-       "en": "Amikejo"
+       "en": "Amikejo",
+       "de": "Amikejo"
       },
       "text": {
        "sv": "Gruvläkaren Wilhelm Molly föreslår att Neutrala Moresnet ska bli världens första stat där man talar esperanto.",
-       "en": "The mine doctor Wilhelm Molly proposes that Neutral Moresnet should become the world’s first state where Esperanto is spoken."
+       "en": "The mine doctor Wilhelm Molly proposes that Neutral Moresnet should become the world’s first state where Esperanto is spoken.",
+       "de": "Der Grubenarzt Wilhelm Molly schlägt vor, dass Neutral-Moresnet der erste Staat der Welt werden soll, in dem Esperanto gesprochen wird."
       },
       "sources": [
        "wp-neutral-moresnet"
@@ -26895,15 +27172,18 @@
       "year": 1915,
       "label": {
        "sv": "1915",
-       "en": "1915"
+       "en": "1915",
+       "de": "1915"
       },
       "title": {
        "sv": "Tyskland annekterar",
-       "en": "Germany annexes"
+       "en": "Germany annexes",
+       "de": "Deutschland annektiert"
       },
       "text": {
        "sv": "Tyskland annekterar området 27 juni 1915, under första världskriget.",
-       "en": "Germany annexes the area on 27 June 1915, during the First World War."
+       "en": "Germany annexes the area on 27 June 1915, during the First World War.",
+       "de": "Deutschland annektiert das Gebiet am 27. Juni 1915 im Ersten Weltkrieg."
       },
       "sources": [
        "wp-neutral-moresnet"
@@ -26916,15 +27196,18 @@
       "year": 1920,
       "label": {
        "sv": "1920",
-       "en": "1920"
+       "en": "1920",
+       "de": "1920"
       },
       "title": {
        "sv": "Belgiskt",
-       "en": "Belgian"
+       "en": "Belgian",
+       "de": "Belgisch"
       },
       "text": {
        "sv": "Versaillesfreden ger området till Belgien, och 10 januari 1920 blir det kommunen Kelmis.",
-       "en": "The Treaty of Versailles gives the area to Belgium, and on 10 January 1920 it becomes the municipality of Kelmis."
+       "en": "The Treaty of Versailles gives the area to Belgium, and on 10 January 1920 it becomes the municipality of Kelmis.",
+       "de": "Der Versailler Vertrag spricht das Gebiet Belgien zu, und am 10. Januar 1920 wird es die Gemeinde Kelmis."
       },
       "sources": [
        "wp-neutral-moresnet"
@@ -26936,7 +27219,8 @@
     ],
     "mapNote": {
      "sv": "Cliopatria har ingen gräns för Neutrala Moresnet: området räknas till Tyska förbundet och Tyska riket och från 1919 till Belgien. Det är för litet för kartan och visas som en punkt vid Kelmis, med koordinater från Wikipedia och Wikidata.",
-     "en": "Cliopatria has no border for Neutral Moresnet: the area is counted as part of the German Confederation and the German Empire and from 1919 of Belgium. It is too small for the map and is shown as a point at Kelmis, with coordinates from Wikipedia and Wikidata."
+     "en": "Cliopatria has no border for Neutral Moresnet: the area is counted as part of the German Confederation and the German Empire and from 1919 of Belgium. It is too small for the map and is shown as a point at Kelmis, with coordinates from Wikipedia and Wikidata.",
+     "de": "Cliopatria hat keine Grenze für Neutral-Moresnet: Das Gebiet wird dem Deutschen Bund und dem Deutschen Reich und ab 1919 Belgien zugerechnet. Es ist zu klein für die Karte und wird als Punkt bei Kelmis gezeigt, mit Koordinaten von Wikipedia und Wikidata."
     },
     "sources": [
      "wp-neutral-moresnet"
@@ -27377,7 +27661,8 @@
    "modernState": true,
    "name": {
     "sv": "USA",
-    "en": "United States"
+    "en": "United States",
+    "de": "USA"
    },
    "color": "#4a7ab8",
    "from": 1776,
@@ -27407,7 +27692,8 @@
      "id": "usa",
      "name": {
       "sv": "USA",
-      "en": "United States"
+      "en": "United States",
+      "de": "USA"
      },
      "sources": [
       "cliopatria"
@@ -27418,47 +27704,56 @@
    "facts": {
     "summary": {
      "sv": "USA (Amerikas förenta stater) är en förbundsrepublik i Nordamerika. Landet förklarade sig självständigt från Storbritannien 1776 och växte sedan västerut genom köp, bosättning och erövring av land som europeiska makter och ursprungsfolk kontrollerade.",
-     "en": "The USA (the United States of America) is a federal republic in North America. The country declared its independence from Britain in 1776 and then grew westward through purchase, settlement and conquest of land that European powers and Indigenous peoples controlled."
+     "en": "The USA (the United States of America) is a federal republic in North America. The country declared its independence from Britain in 1776 and then grew westward through purchase, settlement and conquest of land that European powers and Indigenous peoples controlled.",
+     "de": "Die USA (Vereinigte Staaten von Amerika) sind eine Bundesrepublik in Nordamerika. Das Land erklärte sich 1776 von Großbritannien unabhängig und dehnte sich dann durch Kauf, Besiedlung und Eroberung von Land, das europäische Mächte und indigene Völker kontrollierten, nach Westen aus."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "De tretton kolonierna förklarade sig självständiga i juli 1776, mitt under frihetskriget 1775–1783. Freden i Paris 1783 gav landet internationellt erkännande och land västerut till Mississippifloden.",
-       "en": "The Thirteen Colonies declared independence in July 1776, in the midst of the War of Independence of 1775–1783. The Peace of Paris in 1783 gave the country international recognition and land westward to the Mississippi River."
+       "en": "The Thirteen Colonies declared independence in July 1776, in the midst of the War of Independence of 1775–1783. The Peace of Paris in 1783 gave the country international recognition and land westward to the Mississippi River.",
+       "de": "Die Dreizehn Kolonien erklärten im Juli 1776 mitten im Unabhängigkeitskrieg von 1775–1783 ihre Unabhängigkeit. Der Frieden von Paris 1783 brachte dem Land die internationale Anerkennung und Land westwärts bis zum Mississippi."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "Konfederationsartiklarna gällde 1781–1789. Författningen från 1787 trädde i kraft 1789 och gjorde landet till en förbundsrepublik med tre maktgrenar. George Washington blev den förste presidenten.",
-       "en": "The Articles of Confederation were in force in 1781–1789. The constitution of 1787 took effect in 1789 and made the country a federal republic with three branches of power. George Washington became the first president."
+       "en": "The Articles of Confederation were in force in 1781–1789. The constitution of 1787 took effect in 1789 and made the country a federal republic with three branches of power. George Washington became the first president.",
+       "de": "Die Konföderationsartikel galten 1781–1789. Die Verfassung von 1787 trat 1789 in Kraft und machte das Land zu einer Bundesrepublik mit drei Gewalten. George Washington wurde der erste Präsident."
       }
      },
      {
       "label": {
        "sv": "Inbördeskriget",
-       "en": "The civil war"
+       "en": "The civil war",
+       "de": "Der Bürgerkrieg"
       },
       "text": {
        "sv": "Elva sydstater bröt sig ur 1861 och bildade Amerikas konfedererade stater. USA vann kriget 1865, landet enades igen och slaveriet avskaffades.",
-       "en": "Eleven southern states seceded in 1861 and formed the Confederate States of America. The United States won the war in 1865, the country was united again and slavery was abolished."
+       "en": "Eleven southern states seceded in 1861 and formed the Confederate States of America. The United States won the war in 1865, the country was united again and slavery was abolished.",
+       "de": "Elf Südstaaten traten 1861 aus und bildeten die Konföderierten Staaten von Amerika. Die USA gewannen den Krieg 1865, das Land wurde wieder vereint, und die Sklaverei wurde abgeschafft."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Washington, D.C. Ytan anges till mellan 9 629 091 och 9 866 624 km², beroende på hur den räknas.",
-       "en": "Washington, D.C. The area is given as between 9,629,091 and 9,866,624 km², depending on how it is counted."
+       "en": "Washington, D.C. The area is given as between 9,629,091 and 9,866,624 km², depending on how it is counted.",
+       "de": "Washington, D.C. Die Fläche wird je nach Berechnung mit 9.629.091 bis 9.866.624 km² angegeben."
       }
      }
     ],
@@ -27467,15 +27762,18 @@
       "year": 1776,
       "label": {
        "sv": "1776",
-       "en": "1776"
+       "en": "1776",
+       "de": "1776"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Lee-resolutionen 2 juli 1776 förklarar kolonierna självständiga, och självständighetsförklaringen antas två dagar senare.",
-       "en": "The Lee Resolution of 2 July 1776 declares the colonies independent, and the Declaration of Independence is adopted two days later."
+       "en": "The Lee Resolution of 2 July 1776 declares the colonies independent, and the Declaration of Independence is adopted two days later.",
+       "de": "Die Lee-Resolution vom 2. Juli 1776 erklärt die Kolonien für unabhängig, und die Unabhängigkeitserklärung wird zwei Tage später angenommen."
       },
       "sources": [
        "wp-united-states"
@@ -27488,15 +27786,18 @@
       "year": 1783,
       "label": {
        "sv": "1783",
-       "en": "1783"
+       "en": "1783",
+       "de": "1783"
       },
       "title": {
        "sv": "Freden i Paris",
-       "en": "The Peace of Paris"
+       "en": "The Peace of Paris",
+       "de": "Der Frieden von Paris"
       },
       "text": {
        "sv": "Storbritannien erkänner USA, som får land västerut till Mississippifloden, norrut till dagens Kanada och söderut till spanska Florida.",
-       "en": "Britain recognises the United States, which gets land westward to the Mississippi River, northward to present-day Canada and southward to Spanish Florida."
+       "en": "Britain recognises the United States, which gets land westward to the Mississippi River, northward to present-day Canada and southward to Spanish Florida.",
+       "de": "Großbritannien erkennt die USA an, die Land westwärts bis zum Mississippi, nordwärts bis zum heutigen Kanada und südwärts bis zum spanischen Florida erhalten."
       },
       "sources": [
        "wp-united-states"
@@ -27506,59 +27807,70 @@
       "year": 1803,
       "label": {
        "sv": "1803",
-       "en": "1803"
+       "en": "1803",
+       "de": "1803"
       },
       "title": {
        "sv": "Louisianaköpet",
-       "en": "The Louisiana Purchase"
+       "en": "The Louisiana Purchase",
+       "de": "Der Louisiana Purchase"
       },
       "text": {
        "sv": "Köpet av Louisiana från Frankrike nästan fördubblar landets yta. Spanien avträder Florida 1819.",
-       "en": "The purchase of Louisiana from France almost doubles the country’s area. Spain cedes Florida in 1819."
+       "en": "The purchase of Louisiana from France almost doubles the country’s area. Spain cedes Florida in 1819.",
+       "de": "Der Kauf von Louisiana von Frankreich verdoppelt die Fläche des Landes fast. Spanien tritt 1819 Florida ab."
       },
       "sources": [
        "wp-united-states"
       ],
       "mapNote": {
        "sv": "Kartan visar ingen fördubbling 1803: ytan växer stegvis, från cirka 1,2 till 2,1 miljoner km² 1803–1823.",
-       "en": "The map shows no doubling in 1803: the area grows in steps, from about 1.2 to 2.1 million km² in 1803–1823."
+       "en": "The map shows no doubling in 1803: the area grows in steps, from about 1.2 to 2.1 million km² in 1803–1823.",
+       "de": "Die Karte zeigt 1803 keine Verdopplung: Die Fläche wächst schrittweise, 1803–1823 von etwa 1,2 auf 2,1 Millionen km²."
       }
      },
      {
       "year": 1848,
       "label": {
        "sv": "1848",
-       "en": "1848"
+       "en": "1848",
+       "de": "1848"
       },
       "title": {
        "sv": "Kriget mot Mexiko",
-       "en": "The war against Mexico"
+       "en": "The war against Mexico",
+       "de": "Der Krieg gegen Mexiko"
       },
       "text": {
        "sv": "USA annekterar Texas 1845 och får Oregon 1846. Efter kriget 1846–1848 erkänner Mexiko USA:s rätt till Texas, New Mexico och Kalifornien.",
-       "en": "The United States annexes Texas in 1845 and gets Oregon in 1846. After the war of 1846–1848 Mexico recognises the United States’ right to Texas, New Mexico and California."
+       "en": "The United States annexes Texas in 1845 and gets Oregon in 1846. After the war of 1846–1848 Mexico recognises the United States’ right to Texas, New Mexico and California.",
+       "de": "Die USA annektieren 1845 Texas und erhalten 1846 Oregon. Nach dem Krieg von 1846–1848 erkennt Mexiko den Anspruch der USA auf Texas, New Mexico und Kalifornien an."
       },
       "sources": [
        "wp-united-states"
       ],
       "mapNote": {
        "sv": "Kartan visar ytan öka från cirka 3,0 till 3,5 miljoner km² 1846.",
-       "en": "The map shows the area increasing from about 3.0 to 3.5 million km² in 1846."
+       "en": "The map shows the area increasing from about 3.0 to 3.5 million km² in 1846.",
+       "de": "Die Karte zeigt, wie die Fläche 1846 von etwa 3,0 auf 3,5 Millionen km² zunimmt."
       }
      },
      {
       "year": 1861,
       "label": {
        "sv": "1861",
-       "en": "1861"
+       "en": "1861",
+       "de": "1861"
       },
       "title": {
        "sv": "Inbördeskriget",
-       "en": "The civil war"
+       "en": "The civil war",
+       "de": "Der Bürgerkrieg"
       },
       "text": {
        "sv": "Elva sydstater bryter sig ur och bildar Amerikas konfedererade stater. Kriget varar till 1865.",
-       "en": "Eleven southern states secede and form the Confederate States of America. The war lasts until 1865."
+       "en": "Eleven southern states secede and form the Confederate States of America. The war lasts until 1865.",
+       "de": "Elf Südstaaten treten aus und bilden die Konföderierten Staaten von Amerika. Der Krieg dauert bis 1865."
       },
       "sources": [
        "wp-united-states"
@@ -27568,66 +27880,78 @@
       ],
       "mapNote": {
        "sv": "Kartan visar USA utan sydstaterna 1861–1865, och ytan sjunker från cirka 4,2 till 2,5 miljoner km² 1861.",
-       "en": "The map shows the United States without the southern states in 1861–1865, and the area falls from about 4.2 to 2.5 million km² in 1861."
+       "en": "The map shows the United States without the southern states in 1861–1865, and the area falls from about 4.2 to 2.5 million km² in 1861.",
+       "de": "Die Karte zeigt die USA 1861–1865 ohne die Südstaaten, und die Fläche sinkt 1861 von etwa 4,2 auf 2,5 Millionen km²."
       }
      },
      {
       "year": 1867,
       "label": {
        "sv": "1867",
-       "en": "1867"
+       "en": "1867",
+       "de": "1867"
       },
       "title": {
        "sv": "Alaska",
-       "en": "Alaska"
+       "en": "Alaska",
+       "de": "Alaska"
       },
       "text": {
        "sv": "Alaska köps från Ryssland.",
-       "en": "Alaska is bought from Russia."
+       "en": "Alaska is bought from Russia.",
+       "de": "Alaska wird von Russland gekauft."
       },
       "sources": [
        "wp-united-states"
       ],
       "mapNote": {
        "sv": "Kartan visar ytan öka till cirka 5,7 miljoner km² 1866 och 7,9 miljoner km² 1868.",
-       "en": "The map shows the area increasing to about 5.7 million km² in 1866 and 7.9 million km² in 1868."
+       "en": "The map shows the area increasing to about 5.7 million km² in 1866 and 7.9 million km² in 1868.",
+       "de": "Die Karte zeigt, wie die Fläche 1866 auf etwa 5,7 Millionen km² und 1868 auf 7,9 Millionen km² zunimmt."
       }
      },
      {
       "year": 1898,
       "label": {
        "sv": "1898",
-       "en": "1898"
+       "en": "1898",
+       "de": "1898"
       },
       "title": {
        "sv": "Hawaii och kriget mot Spanien",
-       "en": "Hawaii and the war against Spain"
+       "en": "Hawaii and the war against Spain",
+       "de": "Hawaii und der Krieg gegen Spanien"
       },
       "text": {
        "sv": "Hawaii annekteras. Samma år avträder Spanien Puerto Rico, Filippinerna och Guam efter förlusten i kriget mot USA.",
-       "en": "Hawaii is annexed. The same year Spain cedes Puerto Rico, the Philippines and Guam after losing the war against the United States."
+       "en": "Hawaii is annexed. The same year Spain cedes Puerto Rico, the Philippines and Guam after losing the war against the United States.",
+       "de": "Hawaii wird annektiert. Im selben Jahr tritt Spanien nach der Niederlage im Krieg gegen die USA Puerto Rico, die Philippinen und Guam ab."
       },
       "sources": [
        "wp-united-states"
       ],
       "mapNote": {
        "sv": "Kartan visar bara en liten ökning 1898.",
-       "en": "The map shows only a small increase in 1898."
+       "en": "The map shows only a small increase in 1898.",
+       "de": "Die Karte zeigt 1898 nur eine kleine Zunahme."
       }
      },
      {
       "year": 1941,
       "label": {
        "sv": "1941",
-       "en": "1941"
+       "en": "1941",
+       "de": "1941"
       },
       "title": {
        "sv": "Andra världskriget",
-       "en": "The Second World War"
+       "en": "The Second World War",
+       "de": "Der Zweite Weltkrieg"
       },
       "text": {
        "sv": "Japan anfaller Pearl Harbor, och USA går in i andra världskriget på de allierades sida.",
-       "en": "Japan attacks Pearl Harbor, and the United States enters the Second World War on the Allied side."
+       "en": "Japan attacks Pearl Harbor, and the United States enters the Second World War on the Allied side.",
+       "de": "Japan greift Pearl Harbor an, und die USA treten auf der Seite der Alliierten in den Zweiten Weltkrieg ein."
       },
       "sources": [
        "wp-united-states"
@@ -27637,22 +27961,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar ytan öka till cirka 12 miljoner km² 1941–1945.",
-       "en": "The map shows the area increasing to about 12 million km² in 1941–1945."
+       "en": "The map shows the area increasing to about 12 million km² in 1941–1945.",
+       "de": "Die Karte zeigt, wie die Fläche 1941–1945 auf etwa 12 Millionen km² zunimmt."
       }
      },
      {
       "year": 1946,
       "label": {
        "sv": "1946",
-       "en": "1946"
+       "en": "1946",
+       "de": "1946"
       },
       "title": {
        "sv": "Filippinerna självständiga",
-       "en": "The Philippines independent"
+       "en": "The Philippines independent",
+       "de": "Die Philippinen werden unabhängig"
       },
       "text": {
        "sv": "Filippinerna blir helt självständiga 4 juli 1946. Puerto Rico och Guam förblir amerikanska territorier.",
-       "en": "The Philippines becomes fully independent on 4 July 1946. Puerto Rico and Guam remain American territories."
+       "en": "The Philippines becomes fully independent on 4 July 1946. Puerto Rico and Guam remain American territories.",
+       "de": "Die Philippinen werden am 4. Juli 1946 völlig unabhängig. Puerto Rico und Guam bleiben amerikanische Territorien."
       },
       "sources": [
        "wp-united-states"
@@ -27683,7 +28011,8 @@
     {
      "name": {
       "sv": "New York",
-      "en": "New York City"
+      "en": "New York City",
+      "de": "New York City"
      },
      "wikidata": "Q60",
      "at": [
@@ -27699,13 +28028,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Åren kommer bara från Wikidata; faktarutans källa nämner bara Washington, D.C.",
-      "en": "The years come only from Wikidata; the fact box’s source mentions only Washington, D.C."
+      "en": "The years come only from Wikidata; the fact box’s source mentions only Washington, D.C.",
+      "de": "Die Jahre stammen nur von Wikidata; die Quelle des Faktenkastens nennt nur Washington, D.C."
      }
     },
     {
      "name": {
       "sv": "Philadelphia",
-      "en": "Philadelphia"
+      "en": "Philadelphia",
+      "de": "Philadelphia"
      },
      "wikidata": "Q1345",
      "at": [
@@ -27721,13 +28052,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Åren kommer bara från Wikidata; faktarutans källa nämner bara Washington, D.C.",
-      "en": "The years come only from Wikidata; the fact box’s source mentions only Washington, D.C."
+      "en": "The years come only from Wikidata; the fact box’s source mentions only Washington, D.C.",
+      "de": "Die Jahre stammen nur von Wikidata; die Quelle des Faktenkastens nennt nur Washington, D.C."
      }
     },
     {
      "name": {
       "sv": "Washington, D.C.",
-      "en": "Washington, D.C."
+      "en": "Washington, D.C.",
+      "de": "Washington, D.C."
      },
      "wikidata": "Q61",
      "at": [
@@ -27747,7 +28080,8 @@
    "id": "amerikas-konfedererade-stater",
    "name": {
     "sv": "Amerikas konfedererade stater",
-    "en": "Confederate States of America"
+    "en": "Confederate States of America",
+    "de": "Konföderierte Staaten von Amerika"
    },
    "color": "#8c7f6a",
    "from": 1861,
@@ -27758,7 +28092,8 @@
      "id": "amerikas-konfedererade-stater",
      "name": {
       "sv": "Amerikas konfedererade stater",
-      "en": "Confederate States of America"
+      "en": "Confederate States of America",
+      "de": "Konföderierte Staaten von Amerika"
      },
      "sources": [
       "cliopatria"
@@ -27775,7 +28110,8 @@
      {
       "name": {
        "sv": "USA (sydstaterna som bröt sig ur)",
-       "en": "The United States (the southern states that seceded)"
+       "en": "The United States (the southern states that seceded)",
+       "de": "USA (die Südstaaten, die austraten)"
       },
       "group": "usa",
       "wikidata": "Q30"
@@ -27785,7 +28121,8 @@
      {
       "name": {
        "sv": "USA",
-       "en": "The United States"
+       "en": "The United States",
+       "de": "USA"
       },
       "group": "usa",
       "wikidata": "Q30"
@@ -27793,7 +28130,8 @@
     ],
     "note": {
      "sv": "Wikipedia och Wikidata anger båda 1861–1865: bildandet 8 februari 1861 och upplösningen i maj 1865, när de flesta styrkorna hade gett upp. Wikidata anger USA som efterträdare men bara Republiken Mississippi som föregångare; enligt Wikipedia bildades konfederationen av sydstater som hade brutit sig ur USA.",
-     "en": "Wikipedia and Wikidata both give 1861–1865: the formation on 8 February 1861 and the dissolution in May 1865, when most of the forces had surrendered. Wikidata gives the United States as successor but only the Republic of Mississippi as predecessor; according to Wikipedia the Confederacy was formed by southern states that had seceded from the United States."
+     "en": "Wikipedia and Wikidata both give 1861–1865: the formation on 8 February 1861 and the dissolution in May 1865, when most of the forces had surrendered. Wikidata gives the United States as successor but only the Republic of Mississippi as predecessor; according to Wikipedia the Confederacy was formed by southern states that had seceded from the United States.",
+     "de": "Wikipedia und Wikidata nennen beide 1861–1865: die Gründung am 8. Februar 1861 und die Auflösung im Mai 1865, als die meisten Streitkräfte kapituliert hatten. Wikidata nennt die USA als Nachfolger, aber nur die Republik Mississippi als Vorgänger; laut Wikipedia wurde die Konföderation von Südstaaten gebildet, die aus den USA ausgetreten waren."
     },
     "sources": [
      "wp-confederate-states",
@@ -27804,57 +28142,68 @@
    "facts": {
     "summary": {
      "sv": "Amerikas konfedererade stater var en republik i södra USA 1861–1865. Den bildades av delstater som bröt sig ur USA för att skydda slaveriet, och erkändes aldrig som självständig stat, varken av andra länder eller av USA.",
-     "en": "The Confederate States of America was a republic in the southern United States in 1861–1865. It was formed by states that seceded from the United States to protect slavery, and was never recognised as an independent state, either by other countries or by the United States."
+     "en": "The Confederate States of America was a republic in the southern United States in 1861–1865. It was formed by states that seceded from the United States to protect slavery, and was never recognised as an independent state, either by other countries or by the United States.",
+     "de": "Die Konföderierten Staaten von Amerika waren 1861–1865 eine Republik im Süden der USA. Sie wurde von Bundesstaaten gebildet, die aus den USA austraten, um die Sklaverei zu schützen, und wurde weder von anderen Ländern noch von den USA je als unabhängiger Staat anerkannt."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Sju sydstater bildade konfederationen 8 februari 1861, efter att Abraham Lincoln valts till president. Efter anfallet på Fort Sumter i april 1861 anslöt fyra till: Virginia, Arkansas, Tennessee och North Carolina.",
-       "en": "Seven southern states formed the Confederacy on 8 February 1861, after Abraham Lincoln had been elected president. After the attack on Fort Sumter in April 1861 four more joined: Virginia, Arkansas, Tennessee and North Carolina."
+       "en": "Seven southern states formed the Confederacy on 8 February 1861, after Abraham Lincoln had been elected president. After the attack on Fort Sumter in April 1861 four more joined: Virginia, Arkansas, Tennessee and North Carolina.",
+       "de": "Sieben Südstaaten bildeten die Konföderation am 8. Februar 1861, nachdem Abraham Lincoln zum Präsidenten gewählt worden war. Nach dem Angriff auf Fort Sumter im April 1861 schlossen sich vier weitere an: Virginia, Arkansas, Tennessee und North Carolina."
       }
      },
      {
       "label": {
        "sv": "Varför",
-       "en": "Why"
+       "en": "Why",
+       "de": "Warum"
       },
       "text": {
        "sv": "Historikerna är i stort sett eniga om att slaveriet var huvudskälet till utbrytningen. Myten om \"den förlorade saken\" (Lost Cause), som förnekar det, avvisas av forskningen.",
-       "en": "Historians are largely agreed that slavery was the main reason for secession. The myth of the “Lost Cause”, which denies this, is rejected by scholarship."
+       "en": "Historians are largely agreed that slavery was the main reason for secession. The myth of the “Lost Cause”, which denies this, is rejected by scholarship.",
+       "de": "Die Historiker sind sich weitgehend einig, dass die Sklaverei der Hauptgrund für den Austritt war. Der Mythos der „verlorenen Sache“ (Lost Cause), der das bestreitet, wird von der Forschung zurückgewiesen."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Efter fyra års krig hade de flesta av sydstaternas styrkor kapitulerat eller slutat strida i maj 1865. Den viktigaste kapitulationen var general Robert E. Lees 9 april 1865. Delstaterna togs sedan åter in i kongressen, var och en efter att ha godkänt det trettonde tillägget till författningen, som förbjöd slaveriet.",
-       "en": "After four years of war most of the Confederate forces had surrendered or stopped fighting by May 1865. The most important surrender was General Robert E. Lee’s on 9 April 1865. The states were then readmitted to Congress, each after approving the Thirteenth Amendment to the Constitution, which banned slavery."
+       "en": "After four years of war most of the Confederate forces had surrendered or stopped fighting by May 1865. The most important surrender was General Robert E. Lee’s on 9 April 1865. The states were then readmitted to Congress, each after approving the Thirteenth Amendment to the Constitution, which banned slavery.",
+       "de": "Nach vier Jahren Krieg hatten die meisten Streitkräfte der Südstaaten im Mai 1865 kapituliert oder die Kämpfe eingestellt. Die wichtigste Kapitulation war die von General Robert E. Lee am 9. April 1865. Die Staaten wurden dann wieder in den Kongress aufgenommen, jeder nachdem er den 13. Zusatzartikel zur Verfassung gebilligt hatte, der die Sklaverei verbot."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Montgomery i Alabama från februari till maj 1861, sedan Richmond i Virginia.",
-       "en": "Montgomery in Alabama from February to May 1861, then Richmond in Virginia."
+       "en": "Montgomery in Alabama from February to May 1861, then Richmond in Virginia.",
+       "de": "Montgomery in Alabama von Februar bis Mai 1861, danach Richmond in Virginia."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Stridsflaggan: ett brett blått sankt andreaskors med vit kant och vita stjärnor på röd botten, ett förslag till nationsflagga som avvisades och i stället blev arméns stridsflagga. Den var aldrig sydstaternas nationsflagga, men den ingick i de två senare nationsflaggorna (1863–1865) och är i dag sydstaternas mest kända symbol. Efter kriget har den använts mitt i politiska, kulturella och rasmässiga kontroverser i USA. Den första nationsflaggan var \"Stars and Bars\" (1861–1863).",
-       "en": "The battle flag: a broad blue Saint Andrew’s cross with a white border and white stars on a red field, a proposal for a national flag that was rejected and instead became the army’s battle flag. It was never the Confederacy’s national flag, but it was included in the two later national flags (1863–1865) and is today the South’s best-known symbol. After the war it has been used amid political, cultural and racial controversies in the United States. The first national flag was the “Stars and Bars” (1861–1863)."
+       "en": "The battle flag: a broad blue Saint Andrew’s cross with a white border and white stars on a red field, a proposal for a national flag that was rejected and instead became the army’s battle flag. It was never the Confederacy’s national flag, but it was included in the two later national flags (1863–1865) and is today the South’s best-known symbol. After the war it has been used amid political, cultural and racial controversies in the United States. The first national flag was the “Stars and Bars” (1861–1863).",
+       "de": "Die Kampfflagge: ein breites blaues Andreaskreuz mit weißem Rand und weißen Sternen auf rotem Grund, ein Vorschlag für eine Nationalflagge, der abgelehnt wurde und stattdessen die Kampfflagge der Armee wurde. Sie war nie die Nationalflagge der Südstaaten, ging aber in die beiden späteren Nationalflaggen (1863–1865) ein und ist heute das bekannteste Symbol der Südstaaten. Nach dem Krieg wurde sie inmitten politischer, kultureller und rassenbezogener Kontroversen in den USA verwendet. Die erste Nationalflagge war die „Stars and Bars“ (1861–1863)."
       }
      }
     ],
@@ -27863,15 +28212,18 @@
       "year": 1861,
       "label": {
        "sv": "1861",
-       "en": "1861"
+       "en": "1861",
+       "de": "1861"
       },
       "title": {
        "sv": "Utbrytningen",
-       "en": "The secession"
+       "en": "The secession",
+       "de": "Der Austritt"
       },
       "text": {
        "sv": "Sju sydstater bildar konfederationen 8 februari 1861. Efter anfallet på Fort Sumter i april ansluter fyra till, och huvudstaden flyttas till Richmond.",
-       "en": "Seven southern states form the Confederacy on 8 February 1861. After the attack on Fort Sumter in April four more join, and the capital is moved to Richmond."
+       "en": "Seven southern states form the Confederacy on 8 February 1861. After the attack on Fort Sumter in April four more join, and the capital is moved to Richmond.",
+       "de": "Sieben Südstaaten bilden die Konföderation am 8. Februar 1861. Nach dem Angriff auf Fort Sumter im April schließen sich vier weitere an, und die Hauptstadt wird nach Richmond verlegt."
       },
       "sources": [
        "wp-confederate-states"
@@ -27884,15 +28236,18 @@
       "year": 1862,
       "label": {
        "sv": "1862",
-       "en": "1862"
+       "en": "1862",
+       "de": "1862"
       },
       "title": {
        "sv": "Värnplikt",
-       "en": "Conscription"
+       "en": "Conscription",
+       "de": "Wehrpflicht"
       },
       "text": {
        "sv": "Sydstaternas ledning inför en centralregering i Richmond och den första inkallelsen, 16 april 1862.",
-       "en": "The Confederate leadership introduces a central government in Richmond and the first draft, on 16 April 1862."
+       "en": "The Confederate leadership introduces a central government in Richmond and the first draft, on 16 April 1862.",
+       "de": "Die Führung der Südstaaten führt eine Zentralregierung in Richmond und am 16. April 1862 die erste Einberufung ein."
       },
       "sources": [
        "wp-confederate-states"
@@ -27902,15 +28257,18 @@
       "year": 1865,
       "label": {
        "sv": "1865",
-       "en": "1865"
+       "en": "1865",
+       "de": "1865"
       },
       "title": {
        "sv": "Kapitulationen",
-       "en": "The surrender"
+       "en": "The surrender",
+       "de": "Die Kapitulation"
       },
       "text": {
        "sv": "General Robert E. Lee kapitulerar 9 april 1865, och i maj har de flesta av sydstaternas styrkor gett upp.",
-       "en": "General Robert E. Lee surrenders on 9 April 1865, and by May most of the Confederate forces have given up."
+       "en": "General Robert E. Lee surrenders on 9 April 1865, and by May most of the Confederate forces have given up.",
+       "de": "General Robert E. Lee kapituliert am 9. April 1865, und im Mai haben die meisten Streitkräfte der Südstaaten aufgegeben."
       },
       "sources": [
        "wp-confederate-states"
@@ -27922,7 +28280,8 @@
     ],
     "mapNote": {
      "sv": "Källorna anger 1861–1865, som kartan. Kartan visar sydstaternas område krympa från cirka 1,7 miljoner km² 1861 till 1,1 miljoner km² 1865.",
-     "en": "The sources give 1861–1865, like the map. The map shows the Confederate territory shrinking from about 1.7 million km² in 1861 to 1.1 million km² in 1865."
+     "en": "The sources give 1861–1865, like the map. The map shows the Confederate territory shrinking from about 1.7 million km² in 1861 to 1.1 million km² in 1865.",
+     "de": "Die Quellen nennen 1861–1865, wie die Karte. Die Karte zeigt, wie das Gebiet der Südstaaten von etwa 1,7 Millionen km² im Jahr 1861 auf 1,1 Millionen km² im Jahr 1865 schrumpft."
     },
     "sources": [
      "wp-confederate-states",
@@ -27935,7 +28294,8 @@
     {
      "name": {
       "sv": "Montgomery",
-      "en": "Montgomery"
+      "en": "Montgomery",
+      "de": "Montgomery"
      },
      "wikidata": "Q29364",
      "at": [
@@ -27953,7 +28313,8 @@
     {
      "name": {
       "sv": "Richmond",
-      "en": "Richmond"
+      "en": "Richmond",
+      "de": "Richmond"
      },
      "wikidata": "Q43421",
      "at": [
@@ -27974,7 +28335,8 @@
    "modernState": true,
    "name": {
     "sv": "Mexiko",
-    "en": "Mexico"
+    "en": "Mexico",
+    "de": "Mexiko"
    },
    "color": "#2f9a74",
    "from": 1822,
@@ -28004,7 +28366,8 @@
      "id": "forsta-mexikanska-kejsardomet",
      "name": {
       "sv": "Första mexikanska kejsardömet",
-      "en": "First Mexican Empire"
+      "en": "First Mexican Empire",
+      "de": "Erstes Mexikanisches Kaiserreich"
      },
      "sources": [
       "cliopatria"
@@ -28015,7 +28378,8 @@
      "id": "mexikanska-forbundsrepubliken",
      "name": {
       "sv": "Mexikanska förbundsrepubliken",
-      "en": "Mexican Federal Republic"
+      "en": "Mexican Federal Republic",
+      "de": "Mexikanische Bundesrepublik"
      },
      "sources": [
       "cliopatria"
@@ -28026,7 +28390,8 @@
      "id": "centralistiska-republiken-mexiko",
      "name": {
       "sv": "Centralistiska republiken Mexiko",
-      "en": "Centralist Republic of Mexico"
+      "en": "Centralist Republic of Mexico",
+      "de": "Zentralistische Republik Mexiko"
      },
      "sources": [
       "cliopatria"
@@ -28037,7 +28402,8 @@
      "id": "andra-mexikanska-kejsardomet",
      "name": {
       "sv": "Andra mexikanska kejsardömet",
-      "en": "Second Mexican Empire"
+      "en": "Second Mexican Empire",
+      "de": "Zweites Mexikanisches Kaiserreich"
      },
      "sources": [
       "cliopatria"
@@ -28048,7 +28414,8 @@
      "id": "mexiko",
      "name": {
       "sv": "Mexiko",
-      "en": "Mexico"
+      "en": "Mexico",
+      "de": "Mexiko"
      },
      "sources": [
       "cliopatria"
@@ -28059,47 +28426,56 @@
    "facts": {
     "summary": {
      "sv": "Mexiko är en förbundsrepublik i Nordamerika med huvudstaden Mexico City. Landet blev självständigt från Spanien 1821 och förlorade nästan halva sitt område i kriget mot USA 1846–1848.",
-     "en": "Mexico is a federal republic in North America with Mexico City as its capital. The country became independent from Spain in 1821 and lost almost half its territory in the war against the United States in 1846–1848."
+     "en": "Mexico is a federal republic in North America with Mexico City as its capital. The country became independent from Spain in 1821 and lost almost half its territory in the war against the United States in 1846–1848.",
+     "de": "Mexiko ist eine Bundesrepublik in Nordamerika mit der Hauptstadt Mexiko-Stadt. Das Land wurde 1821 von Spanien unabhängig und verlor im Krieg gegen die USA 1846–1848 fast die Hälfte seines Gebiets."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Prästen Miguel Hidalgo inledde frihetskriget 1810 med Grito de Dolores. Kriget varade till 1821, då den siste spanske vicekungen skrev under fördraget i Córdoba 24 augusti.",
-       "en": "The priest Miguel Hidalgo began the war of independence in 1810 with the Grito de Dolores. The war lasted until 1821, when the last Spanish viceroy signed the Treaty of Córdoba on 24 August."
+       "en": "The priest Miguel Hidalgo began the war of independence in 1810 with the Grito de Dolores. The war lasted until 1821, when the last Spanish viceroy signed the Treaty of Córdoba on 24 August.",
+       "de": "Der Priester Miguel Hidalgo eröffnete den Unabhängigkeitskrieg 1810 mit dem Grito de Dolores. Der Krieg dauerte bis 1821, als der letzte spanische Vizekönig am 24. August den Vertrag von Córdoba unterzeichnete."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "Först ett kejsardöme under Agustín I (1822–1823), sedan en förbundsrepublik från 1824. Santa Anna gjorde landet centralstyrt 1835, vilket ledde till inbördeskrig och till att bland annat Texas förklarade sig självständigt. 1864–1867 var landet åter ett kejsardöme, under Maximilian av Habsburg och med stöd av Frankrike.",
-       "en": "First an empire under Agustín I (1822–1823), then a federal republic from 1824. Santa Anna made the country centralised in 1835, which led to civil war and to, among other things, Texas declaring independence. In 1864–1867 the country was again an empire, under Maximilian of Habsburg and with the support of France."
+       "en": "First an empire under Agustín I (1822–1823), then a federal republic from 1824. Santa Anna made the country centralised in 1835, which led to civil war and to, among other things, Texas declaring independence. In 1864–1867 the country was again an empire, under Maximilian of Habsburg and with the support of France.",
+       "de": "Zuerst ein Kaiserreich unter Agustín I. (1822–1823), dann ab 1824 eine Bundesrepublik. Santa Anna machte das Land 1835 zentralistisch, was zu einem Bürgerkrieg und unter anderem dazu führte, dass Texas sich für unabhängig erklärte. 1864–1867 war das Land wieder ein Kaiserreich, unter Maximilian von Habsburg und mit Unterstützung Frankreichs."
       }
      },
      {
       "label": {
        "sv": "Revolutionen",
-       "en": "The Revolution"
+       "en": "The Revolution",
+       "de": "Die Revolution"
       },
       "text": {
        "sv": "Revolutionen 1910–1920 började med uppror mot Porfirio Díaz efter valfusket 1910. Den gav grundlagen från 1917, som fortfarande gäller. Enligt källan dödade kriget 900 000 av landets 15 miljoner invånare.",
-       "en": "The revolution of 1910–1920 began with a revolt against Porfirio Díaz after the electoral fraud of 1910. It produced the constitution of 1917, which is still in force. According to the source the war killed 900,000 of the country’s 15 million inhabitants."
+       "en": "The revolution of 1910–1920 began with a revolt against Porfirio Díaz after the electoral fraud of 1910. It produced the constitution of 1917, which is still in force. According to the source the war killed 900,000 of the country’s 15 million inhabitants.",
+       "de": "Die Revolution von 1910–1920 begann mit einem Aufstand gegen Porfirio Díaz nach der Wahlfälschung von 1910. Sie brachte die Verfassung von 1917 hervor, die noch immer gilt. Laut der Quelle tötete der Krieg 900.000 der 15 Millionen Einwohner des Landes."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Mexico City, grundad på ruinerna av aztekernas Tenochtitlan. Ytan är 1 972 550 km².",
-       "en": "Mexico City, founded on the ruins of the Aztecs’ Tenochtitlan. The area is 1,972,550 km²."
+       "en": "Mexico City, founded on the ruins of the Aztecs’ Tenochtitlan. The area is 1,972,550 km².",
+       "de": "Mexiko-Stadt, gegründet auf den Ruinen von Tenochtitlan, der Stadt der Azteken. Die Fläche beträgt 1.972.550 km²."
       }
      },
      {
@@ -28124,15 +28500,18 @@
       "year": 1821,
       "label": {
        "sv": "1821",
-       "en": "1821"
+       "en": "1821",
+       "de": "1821"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Fördraget i Córdoba 24 augusti 1821 avslutar frihetskriget mot Spanien.",
-       "en": "The Treaty of Córdoba on 24 August 1821 ends the war of independence against Spain."
+       "en": "The Treaty of Córdoba on 24 August 1821 ends the war of independence against Spain.",
+       "de": "Der Vertrag von Córdoba vom 24. August 1821 beendet den Unabhängigkeitskrieg gegen Spanien."
       },
       "sources": [
        "wp-mexico",
@@ -28143,22 +28522,26 @@
       ],
       "mapNote": {
        "sv": "Kartan börjar 1822.",
-       "en": "The map begins in 1822."
+       "en": "The map begins in 1822.",
+       "de": "Die Karte beginnt 1822."
       }
      },
      {
       "year": 1822,
       "label": {
        "sv": "1822",
-       "en": "1822"
+       "en": "1822",
+       "de": "1822"
       },
       "title": {
        "sv": "Kejsardömet",
-       "en": "The Empire"
+       "en": "The Empire",
+       "de": "Das Kaiserreich"
       },
       "text": {
        "sv": "Agustín de Iturbide blir kejsare Agustín I. Han störtas redan 1823, och Centralamerika och Chiapas lämnar unionen.",
-       "en": "Agustín de Iturbide becomes Emperor Agustín I. He is overthrown as early as 1823, and Central America and Chiapas leave the union."
+       "en": "Agustín de Iturbide becomes Emperor Agustín I. He is overthrown as early as 1823, and Central America and Chiapas leave the union.",
+       "de": "Agustín de Iturbide wird Kaiser Agustín I. Er wird schon 1823 gestürzt, und Zentralamerika und Chiapas verlassen die Union."
       },
       "sources": [
        "wp-mexico",
@@ -28169,15 +28552,18 @@
       "year": 1824,
       "label": {
        "sv": "1824",
-       "en": "1824"
+       "en": "1824",
+       "de": "1824"
       },
       "title": {
        "sv": "Förbundsrepubliken",
-       "en": "The federal republic"
+       "en": "The federal republic",
+       "de": "Die Bundesrepublik"
       },
       "text": {
        "sv": "Första mexikanska republiken bildas, med Guadalupe Victoria som förste president.",
-       "en": "The First Mexican Republic is formed, with Guadalupe Victoria as its first president."
+       "en": "The First Mexican Republic is formed, with Guadalupe Victoria as its first president.",
+       "de": "Die Erste Mexikanische Republik wird gebildet, mit Guadalupe Victoria als erstem Präsidenten."
       },
       "sources": [
        "wp-mexico"
@@ -28187,15 +28573,18 @@
       "year": 1836,
       "label": {
        "sv": "1836",
-       "en": "1836"
+       "en": "1836",
+       "de": "1836"
       },
       "title": {
        "sv": "Texas bryter sig loss",
-       "en": "Texas breaks away"
+       "en": "Texas breaks away",
+       "de": "Texas macht sich los"
       },
       "text": {
        "sv": "Efter att Santa Anna gjort landet centralstyrt sprids inbördeskrig, och Texas förklarar sig självständigt.",
-       "en": "After Santa Anna has made the country centralised, civil war spreads, and Texas declares independence."
+       "en": "After Santa Anna has made the country centralised, civil war spreads, and Texas declares independence.",
+       "de": "Nachdem Santa Anna das Land zentralistisch gemacht hat, breitet sich ein Bürgerkrieg aus, und Texas erklärt sich für unabhängig."
       },
       "sources": [
        "wp-mexico"
@@ -28205,44 +28594,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar 1836–1847 både förbundsrepubliken och den centralistiska republiken, i två nyanser av samma färg.",
-       "en": "In 1836–1847 the map shows both the federal republic and the centralist republic, in two shades of the same colour."
+       "en": "In 1836–1847 the map shows both the federal republic and the centralist republic, in two shades of the same colour.",
+       "de": "Die Karte zeigt 1836–1847 sowohl die Bundesrepublik als auch die zentralistische Republik, in zwei Farbtönen derselben Farbe."
       }
      },
      {
       "year": 1848,
       "label": {
        "sv": "1848",
-       "en": "1848"
+       "en": "1848",
+       "de": "1848"
       },
       "title": {
        "sv": "Freden i Guadalupe Hidalgo",
-       "en": "The Treaty of Guadalupe Hidalgo"
+       "en": "The Treaty of Guadalupe Hidalgo",
+       "de": "Der Frieden von Guadalupe Hidalgo"
       },
       "text": {
        "sv": "Efter USA:s invasion 1846 förlorar Mexiko en stor del av sitt område i norr.",
-       "en": "After the United States’ invasion in 1846 Mexico loses a large part of its territory in the north."
+       "en": "After the United States’ invasion in 1846 Mexico loses a large part of its territory in the north.",
+       "de": "Nach der Invasion der USA 1846 verliert Mexiko einen großen Teil seines Gebiets im Norden."
       },
       "sources": [
        "wp-mexico"
       ],
       "mapNote": {
        "sv": "Kartan visar landets yta minska från cirka 2,8 till 2,1 miljoner km² 1848.",
-       "en": "The map shows the country’s area decreasing from about 2.8 to 2.1 million km² in 1848."
+       "en": "The map shows the country’s area decreasing from about 2.8 to 2.1 million km² in 1848.",
+       "de": "Die Karte zeigt, wie die Fläche des Landes 1848 von etwa 2,8 auf 2,1 Millionen km² sinkt."
       }
      },
      {
       "year": 1864,
       "label": {
        "sv": "1864",
-       "en": "1864"
+       "en": "1864",
+       "de": "1864"
       },
       "title": {
        "sv": "Andra kejsardömet",
-       "en": "The Second Empire"
+       "en": "The Second Empire",
+       "de": "Das Zweite Kaiserreich"
       },
       "text": {
        "sv": "Med franskt stöd blir Maximilian av Habsburg kejsare. Republiken under Benito Juárez fortsätter kampen.",
-       "en": "With French support Maximilian of Habsburg becomes emperor. The republic under Benito Juárez continues the struggle."
+       "en": "With French support Maximilian of Habsburg becomes emperor. The republic under Benito Juárez continues the struggle.",
+       "de": "Mit französischer Unterstützung wird Maximilian von Habsburg Kaiser. Die Republik unter Benito Juárez setzt den Kampf fort."
       },
       "sources": [
        "wp-mexico",
@@ -28250,22 +28647,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar kejsardömet först 1865.",
-       "en": "The map shows the empire only from 1865."
+       "en": "The map shows the empire only from 1865.",
+       "de": "Die Karte zeigt das Kaiserreich erst ab 1865."
       }
      },
      {
       "year": 1867,
       "label": {
        "sv": "1867",
-       "en": "1867"
+       "en": "1867",
+       "de": "1867"
       },
       "title": {
        "sv": "Republiken återupprättas",
-       "en": "The republic is restored"
+       "en": "The republic is restored",
+       "de": "Die Republik wird wiederhergestellt"
       },
       "text": {
        "sv": "Maximilian avrättas 19 juni 1867, och Juárez återvänder som president.",
-       "en": "Maximilian is executed on 19 June 1867, and Juárez returns as president."
+       "en": "Maximilian is executed on 19 June 1867, and Juárez returns as president.",
+       "de": "Maximilian wird am 19. Juni 1867 hingerichtet, und Juárez kehrt als Präsident zurück."
       },
       "sources": [
        "wp-mexico",
@@ -28276,15 +28677,18 @@
       "year": 1910,
       "label": {
        "sv": "1910",
-       "en": "1910"
+       "en": "1910",
+       "de": "1910"
       },
       "title": {
        "sv": "Revolutionen",
-       "en": "The Revolution"
+       "en": "The Revolution",
+       "de": "Die Revolution"
       },
       "text": {
        "sv": "Uppror mot Porfirio Díaz efter valfusket 1910 inleder ett tioårigt inbördeskrig.",
-       "en": "A revolt against Porfirio Díaz after the electoral fraud of 1910 begins a ten-year civil war."
+       "en": "A revolt against Porfirio Díaz after the electoral fraud of 1910 begins a ten-year civil war.",
+       "de": "Ein Aufstand gegen Porfirio Díaz nach der Wahlfälschung von 1910 löst einen zehnjährigen Bürgerkrieg aus."
       },
       "sources": [
        "wp-mexico"
@@ -28294,22 +28698,26 @@
       ],
       "mapNote": {
        "sv": "Kartan saknar Mexiko 1913–1919: Cliopatria visar inget land där under revolutionen.",
-       "en": "The map lacks Mexico in 1913–1919: Cliopatria shows no country there during the revolution."
+       "en": "The map lacks Mexico in 1913–1919: Cliopatria shows no country there during the revolution.",
+       "de": "Auf der Karte fehlt Mexiko 1913–1919: Cliopatria zeigt dort während der Revolution kein Land."
       }
      },
      {
       "year": 1917,
       "label": {
        "sv": "1917",
-       "en": "1917"
+       "en": "1917",
+       "de": "1917"
       },
       "title": {
        "sv": "Grundlagen",
-       "en": "The constitution"
+       "en": "The constitution",
+       "de": "Die Verfassung"
       },
       "text": {
        "sv": "Revolutionens segrare antar grundlagen från 1917, som fortfarande gäller.",
-       "en": "The revolution’s victors adopt the constitution of 1917, which is still in force."
+       "en": "The revolution’s victors adopt the constitution of 1917, which is still in force.",
+       "de": "Die Sieger der Revolution nehmen die Verfassung von 1917 an, die noch immer gilt."
       },
       "sources": [
        "wp-mexico"
@@ -28321,7 +28729,8 @@
     ],
     "mapNote": {
      "sv": "Källorna anger 1821 som självständighetsår. Kartan visar landet från 1822 och delar det efter styrelseskick: Första mexikanska kejsardömet 1822–1823, förbundsrepubliken 1824–1865, den centralistiska republiken 1836–1847, Andra mexikanska kejsardömet 1865–1867 och Mexiko från 1868. Kartan saknar Mexiko 1913–1919.",
-     "en": "The sources give 1821 as the year of independence. The map shows the country from 1822 and divides it by form of government: the First Mexican Empire 1822–1823, the federal republic 1824–1865, the centralist republic 1836–1847, the Second Mexican Empire 1865–1867 and Mexico from 1868. The map lacks Mexico in 1913–1919."
+     "en": "The sources give 1821 as the year of independence. The map shows the country from 1822 and divides it by form of government: the First Mexican Empire 1822–1823, the federal republic 1824–1865, the centralist republic 1836–1847, the Second Mexican Empire 1865–1867 and Mexico from 1868. The map lacks Mexico in 1913–1919.",
+     "de": "Die Quellen nennen 1821 als Jahr der Unabhängigkeit. Die Karte zeigt das Land ab 1822 und gliedert es nach der Regierungsform: Erstes Mexikanisches Kaiserreich 1822–1823, Bundesrepublik 1824–1865, zentralistische Republik 1836–1847, Zweites Mexikanisches Kaiserreich 1865–1867 und Mexiko ab 1868. Auf der Karte fehlt Mexiko 1913–1919."
     },
     "sources": [
      "wp-mexico",
@@ -28335,7 +28744,8 @@
     {
      "name": {
       "sv": "Mexico City",
-      "en": "Mexico City"
+      "en": "Mexico City",
+      "de": "Mexiko-Stadt"
      },
      "wikidata": "Q1489",
      "at": [
