@@ -25477,7 +25477,7 @@ async function run(browser, vp) {
   // (längden 0–360° Ö i källan är omräknad till kartans −180 till 180, så Viking 1 ligger vänster om mitten och Curiosity höger om den).
   await check('månvyn: Mars landningsplatser (#3739, #1527): Viking 1 och Curiosity har Visa på Mars och markören ligger på posten', async () => {
     const doc = await (await context.request.get(`${BASE}data/rymd.json`)).json();
-    for (const [event, year] of [['viking-1-landar-pa-mars', 1976], ['curiosity-landar-i-galekratern', 2012]]) {
+    for (const [event, year] of [['viking-1-landar-pa-mars', 1976], ['curiosity-landar-i-galekratern', 2012], ['perseverance-landar-i-jezero', 2021], ['insight-landar-pa-elysium-planitia', 2018], ['tianwen-1-landar-i-utopia-planitia', 2021]]) {
       const item = doc.items.find(i => i.eventId === event && i.body === 'mars');
       if (!item) throw new Error(`${event} saknar post i rymd.json`);
       const { mp, mpAw, errs, open } = await moonPage(`mars-${year}`, false, `y=${year}&l=events`);
@@ -25504,7 +25504,7 @@ async function run(browser, vp) {
         await mp.close();
       }
     }
-    return 'Viking 1 och Curiosity: knappen, bandet, platsen i listan och markören stämmer med posten';
+    return 'Viking 1, Curiosity, Perseverance, InSight och Tianwen-1: knappen, bandet, platsen i listan och markören stämmer med posten (#3740 lade till de tre sista)';
   });
 
   // #3722 (del av #1877, beslut 2026-12-15-forstudie-svar-1877 punkt 12): temat Människoarter. Artbrickor med märke (form och bokstav), alfabetiskt,
