@@ -25946,7 +25946,8 @@
    "id": "storcolombia",
    "name": {
     "sv": "Storcolombia",
-    "en": "Gran Colombia"
+    "en": "Gran Colombia",
+    "de": "Großkolumbien"
    },
    "color": "#d4b13a",
    "from": 1822,
@@ -25957,7 +25958,8 @@
      "id": "storcolombia",
      "name": {
       "sv": "Storcolombia",
-      "en": "Gran Colombia"
+      "en": "Gran Colombia",
+      "de": "Großkolumbien"
      },
      "sources": [
       "cliopatria"
@@ -25974,14 +25976,16 @@
      {
       "name": {
        "sv": "Vicekungadömet Nya Granada",
-       "en": "The Viceroyalty of New Granada"
+       "en": "The Viceroyalty of New Granada",
+       "de": "Vizekönigreich Neugranada"
       },
       "wikidata": "Q8965"
      },
      {
       "name": {
        "sv": "Generalkaptenskapet Venezuela",
-       "en": "The Captaincy General of Venezuela"
+       "en": "The Captaincy General of Venezuela",
+       "de": "Generalkapitanat Venezuela"
       }
      }
     ],
@@ -25989,14 +25993,16 @@
      {
       "name": {
        "sv": "Republiken Nya Granada (senare Colombia, som Panama skildes från 1903)",
-       "en": "The Republic of New Granada (later Colombia, from which Panama was separated in 1903)"
+       "en": "The Republic of New Granada (later Colombia, from which Panama was separated in 1903)",
+       "de": "Republik Neugranada (später Kolumbien, von dem Panama 1903 abgetrennt wurde)"
       },
       "wikidata": "Q630882"
      },
      {
       "name": {
        "sv": "Venezuela",
-       "en": "Venezuela"
+       "en": "Venezuela",
+       "de": "Venezuela"
       },
       "place": "venezuela",
       "wikidata": "Q717"
@@ -26004,7 +26010,8 @@
      {
       "name": {
        "sv": "Ecuador",
-       "en": "Ecuador"
+       "en": "Ecuador",
+       "de": "Ecuador"
       },
       "place": "ecuador",
       "wikidata": "Q736"
@@ -26012,7 +26019,8 @@
     ],
     "note": {
      "sv": "Wikipedia och Wikidata anger båda 1819–1831 och Nya Granada, Venezuela och Ecuador som efterträdare. Båda räknar också Brittiska Guyana (det omstridda Essequibo), och Wikidata dessutom Centralamerikanska federationen.",
-     "en": "Wikipedia and Wikidata both give 1819–1831 and New Granada, Venezuela and Ecuador as successors. Both also count British Guiana (the disputed Essequibo), and Wikidata in addition the Federal Republic of Central America."
+     "en": "Wikipedia and Wikidata both give 1819–1831 and New Granada, Venezuela and Ecuador as successors. Both also count British Guiana (the disputed Essequibo), and Wikidata in addition the Federal Republic of Central America.",
+     "de": "Wikipedia und Wikidata nennen beide 1819–1831 und Neugranada, Venezuela und Ecuador als Nachfolger. Beide zählen auch Britisch-Guayana (das umstrittene Essequibo) dazu und Wikidata zusätzlich die Zentralamerikanische Föderation."
     },
     "sources": [
      "wp-gran-colombia",
@@ -26023,57 +26031,68 @@
    "facts": {
     "summary": {
      "sv": "Storcolombia, officiellt Republiken Colombia, var en stat i norra Sydamerika 1819–1831. Den omfattade dagens Colombia, Ecuadors fastland, Panama och Venezuela samt delar av norra Peru och nordvästra Brasilien.",
-     "en": "Gran Colombia, officially the Republic of Colombia, was a state in northern South America in 1819–1831. It comprised present-day Colombia, mainland Ecuador, Panama and Venezuela as well as parts of northern Peru and north-western Brazil."
+     "en": "Gran Colombia, officially the Republic of Colombia, was a state in northern South America in 1819–1831. It comprised present-day Colombia, mainland Ecuador, Panama and Venezuela as well as parts of northern Peru and north-western Brazil.",
+     "de": "Großkolumbien, offiziell Republik Kolumbien, war 1819–1831 ein Staat im Norden Südamerikas. Es umfasste das heutige Kolumbien, das Festland Ecuadors, Panama und Venezuela sowie Teile des nördlichen Peru und des nordwestlichen Brasilien."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Staten utropades i en grundlag vid kongressen i Angostura 1819, under kriget mot Spanien, men kom till på riktigt först när kongressen i Cúcuta antog en författning 1821.",
-       "en": "The state was proclaimed in a fundamental law at the Congress of Angostura in 1819, during the war against Spain, but came into being in earnest only when the Congress of Cúcuta adopted a constitution in 1821."
+       "en": "The state was proclaimed in a fundamental law at the Congress of Angostura in 1819, during the war against Spain, but came into being in earnest only when the Congress of Cúcuta adopted a constitution in 1821.",
+       "de": "Der Staat wurde 1819 auf dem Kongress von Angostura während des Krieges gegen Spanien in einem Grundgesetz ausgerufen, entstand aber erst richtig, als der Kongress von Cúcuta 1821 eine Verfassung annahm."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Striden mellan anhängare av en stark centralmakt kring Simón Bolívar och anhängare av en federation kring Francisco de Paula Santander, och motsättningar mellan regionerna, splittrade staten. Bolívar avgick 1830, förbundet löstes upp i slutet av året och avskaffades formellt 1831. Venezuela, Ecuador och Nya Granada blev egna stater.",
-       "en": "The struggle between supporters of a strong central power around Simón Bolívar and supporters of a federation around Francisco de Paula Santander, and conflicts between the regions, split the state. Bolívar resigned in 1830. The union was dissolved at the end of the year and formally abolished in 1831. Venezuela, Ecuador and New Granada became states of their own."
+       "en": "The struggle between supporters of a strong central power around Simón Bolívar and supporters of a federation around Francisco de Paula Santander, and conflicts between the regions, split the state. Bolívar resigned in 1830. The union was dissolved at the end of the year and formally abolished in 1831. Venezuela, Ecuador and New Granada became states of their own.",
+       "de": "Der Streit zwischen den Anhängern einer starken Zentralmacht um Simón Bolívar und den Anhängern einer Föderation um Francisco de Paula Santander sowie Gegensätze zwischen den Regionen spalteten den Staat. Bolívar trat 1830 zurück, der Bund löste sich gegen Ende des Jahres auf und wurde 1831 formell abgeschafft. Venezuela, Ecuador und Neugranada wurden eigene Staaten."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Bogotá.",
-       "en": "Bogotá."
+       "en": "Bogotá.",
+       "de": "Bogotá."
       }
      },
      {
       "label": {
        "sv": "Storlek",
-       "en": "Size"
+       "en": "Size",
+       "de": "Größe"
       },
       "text": {
        "sv": "Cirka 3 064 800 km² och 2,58 miljoner invånare 1825.",
-       "en": "About 3,064,800 km² and 2.58 million inhabitants in 1825."
+       "en": "About 3,064,800 km² and 2.58 million inhabitants in 1825.",
+       "de": "Etwa 3.064.800 km² und 2,58 Millionen Einwohner im Jahr 1825."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Riksvapnet från 6 oktober 1821: två ymnighetshorn med blommor och frukter kring ett knippe spjut och pilar, bundna med ett band i flaggans färger, som tecken på rikedom, styrka och enighet. Före det användes andra vapen 1819–1821.",
-       "en": "The coat of arms from 6 October 1821: two cornucopias with flowers and fruit around a bundle of spears and arrows, bound with a ribbon in the colours of the flag, as a sign of wealth, strength and unity. Before that other arms were used in 1819–1821."
+       "en": "The coat of arms from 6 October 1821: two cornucopias with flowers and fruit around a bundle of spears and arrows, bound with a ribbon in the colours of the flag, as a sign of wealth, strength and unity. Before that other arms were used in 1819–1821.",
+       "de": "Das Staatswappen vom 6. Oktober 1821: zwei Füllhörner mit Blumen und Früchten um ein Bündel aus Speeren und Pfeilen, zusammengebunden mit einem Band in den Farben der Flagge, als Zeichen für Reichtum, Stärke und Einigkeit. Davor wurden 1819–1821 andere Wappen verwendet."
       }
      }
     ],
@@ -26082,15 +26101,18 @@
       "year": 1819,
       "label": {
        "sv": "1819",
-       "en": "1819"
+       "en": "1819",
+       "de": "1819"
       },
       "title": {
        "sv": "Angostura",
-       "en": "Angostura"
+       "en": "Angostura",
+       "de": "Angostura"
       },
       "text": {
        "sv": "Kongressen i Angostura antar grundlagen för Republiken Colombia.",
-       "en": "The Congress of Angostura adopts the fundamental law for the Republic of Colombia."
+       "en": "The Congress of Angostura adopts the fundamental law for the Republic of Colombia.",
+       "de": "Der Kongress von Angostura nimmt das Grundgesetz der Republik Kolumbien an."
       },
       "sources": [
        "wp-gran-colombia"
@@ -26100,22 +26122,26 @@
       ],
       "mapNote": {
        "sv": "Kartan börjar 1822.",
-       "en": "The map begins in 1822."
+       "en": "The map begins in 1822.",
+       "de": "Die Karte beginnt 1822."
       }
      },
      {
       "year": 1821,
       "label": {
        "sv": "1821",
-       "en": "1821"
+       "en": "1821",
+       "de": "1821"
       },
       "title": {
        "sv": "Författningen i Cúcuta",
-       "en": "The constitution of Cúcuta"
+       "en": "The constitution of Cúcuta",
+       "de": "Die Verfassung von Cúcuta"
       },
       "text": {
        "sv": "Kongressen i Cúcuta antar en författning 30 augusti 1821. Staten blir en centralstyrd enhetsstat.",
-       "en": "The Congress of Cúcuta adopts a constitution on 30 August 1821. The state becomes a centrally governed unitary state."
+       "en": "The Congress of Cúcuta adopts a constitution on 30 August 1821. The state becomes a centrally governed unitary state.",
+       "de": "Der Kongress von Cúcuta nimmt am 30. August 1821 eine Verfassung an. Der Staat wird ein zentral regierter Einheitsstaat."
       },
       "sources": [
        "wp-gran-colombia"
@@ -26125,15 +26151,18 @@
       "year": 1826,
       "label": {
        "sv": "1826",
-       "en": "1826"
+       "en": "1826",
+       "de": "1826"
       },
       "title": {
        "sv": "Venezuela gör uppror",
-       "en": "Venezuela rebels"
+       "en": "Venezuela rebels",
+       "de": "Venezuela erhebt sich"
       },
       "text": {
        "sv": "José Antonio Páez trotsar regeringen, och Venezuela är nära att bryta sig loss. Bolívar lugnar läget med amnesti i januari 1827.",
-       "en": "José Antonio Páez defies the government, and Venezuela comes close to breaking away. Bolívar calms the situation with an amnesty in January 1827."
+       "en": "José Antonio Páez defies the government, and Venezuela comes close to breaking away. Bolívar calms the situation with an amnesty in January 1827.",
+       "de": "José Antonio Páez widersetzt sich der Regierung, und Venezuela steht kurz davor, sich loszulösen. Bolívar beruhigt die Lage im Januar 1827 mit einer Amnestie."
       },
       "sources": [
        "wp-gran-colombia"
@@ -26143,15 +26172,18 @@
       "year": 1828,
       "label": {
        "sv": "1828",
-       "en": "1828"
+       "en": "1828",
+       "de": "1828"
       },
       "title": {
        "sv": "Krig mot Peru",
-       "en": "War against Peru"
+       "en": "War against Peru",
+       "de": "Krieg gegen Peru"
       },
       "text": {
        "sv": "Bolívar förklarar krig mot Peru 3 juni 1828 om områdena Jaén och Maynas. Kriget slutar med fördraget i Guayaquil 1829.",
-       "en": "Bolívar declares war on Peru on 3 June 1828 over the territories of Jaén and Maynas. The war ends with the Treaty of Guayaquil in 1829."
+       "en": "Bolívar declares war on Peru on 3 June 1828 over the territories of Jaén and Maynas. The war ends with the Treaty of Guayaquil in 1829.",
+       "de": "Bolívar erklärt Peru am 3. Juni 1828 wegen der Gebiete Jaén und Maynas den Krieg. Der Krieg endet 1829 mit dem Vertrag von Guayaquil."
       },
       "sources": [
        "wp-gran-colombia"
@@ -26161,28 +26193,33 @@
       "year": 1830,
       "label": {
        "sv": "1830",
-       "en": "1830"
+       "en": "1830",
+       "de": "1830"
       },
       "title": {
        "sv": "Upplösningen",
-       "en": "The dissolution"
+       "en": "The dissolution",
+       "de": "Die Auflösung"
       },
       "text": {
        "sv": "Bolívar avgår, och förbundet löses upp under årets sista månader. Det avskaffas formellt 1831.",
-       "en": "Bolívar resigns, and the union is dissolved in the last months of the year. It is formally abolished in 1831."
+       "en": "Bolívar resigns, and the union is dissolved in the last months of the year. It is formally abolished in 1831.",
+       "de": "Bolívar tritt zurück, und der Bund löst sich in den letzten Monaten des Jahres auf. Er wird 1831 formell abgeschafft."
       },
       "sources": [
        "wp-gran-colombia"
       ],
       "mapNote": {
        "sv": "Kartan visar Storcolombia till och med 1833.",
-       "en": "The map shows Gran Colombia up to and including 1833."
+       "en": "The map shows Gran Colombia up to and including 1833.",
+       "de": "Die Karte zeigt Großkolumbien bis einschließlich 1833."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1819–1831. Kartan visar staten 1822–1833.",
-     "en": "The sources give 1819–1831. The map shows the state 1822–1833."
+     "en": "The sources give 1819–1831. The map shows the state 1822–1833.",
+     "de": "Die Quellen nennen den Zeitraum 1819–1831. Die Karte zeigt den Staat 1822–1833."
     },
     "sources": [
      "wp-gran-colombia",
@@ -26195,7 +26232,8 @@
     {
      "name": {
       "sv": "Bogotá",
-      "en": "Bogotá"
+      "en": "Bogotá",
+      "de": "Bogotá"
      },
      "wikidata": "Q2841",
      "at": [
@@ -26214,7 +26252,8 @@
    "id": "republiken-texas",
    "name": {
     "sv": "Republiken Texas",
-    "en": "Republic of Texas"
+    "en": "Republic of Texas",
+    "de": "Republik Texas"
    },
    "color": "#8f5fbf",
    "from": 1836,
@@ -26225,7 +26264,8 @@
      "id": "republiken-texas",
      "name": {
       "sv": "Republiken Texas",
-      "en": "Republic of Texas"
+      "en": "Republic of Texas",
+      "de": "Republik Texas"
      },
      "sources": [
       "cliopatria"
@@ -26242,7 +26282,8 @@
      {
       "name": {
        "sv": "Mexiko (delstaten Coahuila y Tejas)",
-       "en": "Mexico (the state of Coahuila y Tejas)"
+       "en": "Mexico (the state of Coahuila y Tejas)",
+       "de": "Mexiko (der Bundesstaat Coahuila y Tejas)"
       }
      }
     ],
@@ -26250,20 +26291,23 @@
      {
       "name": {
        "sv": "Delstaten Texas i USA",
-       "en": "The state of Texas in the United States"
+       "en": "The state of Texas in the United States",
+       "de": "Bundesstaat Texas in den USA"
       },
       "wikidata": "Q1439"
      },
      {
       "name": {
        "sv": "Delar av amerikanska territorier (New Mexico, Utah, Kansas och Nebraska, där republiken gjorde anspråk på land)",
-       "en": "Parts of American territories (New Mexico, Utah, Kansas and Nebraska, where the republic claimed land)"
+       "en": "Parts of American territories (New Mexico, Utah, Kansas and Nebraska, where the republic claimed land)",
+       "de": "Teile amerikanischer Territorien (New Mexico, Utah, Kansas und Nebraska, wo die Republik Land beanspruchte)"
       }
      }
     ],
     "note": {
      "sv": "Wikipedia och Wikidata anger båda 2 mars 1836 till 19 februari 1846 och delstaten Texas som efterträdare. Wikipedia nämner också territorierna.",
-     "en": "Wikipedia and Wikidata both give 2 March 1836 to 19 February 1846 and the state of Texas as successor. Wikipedia also mentions the territories."
+     "en": "Wikipedia and Wikidata both give 2 March 1836 to 19 February 1846 and the state of Texas as successor. Wikipedia also mentions the territories.",
+     "de": "Wikipedia und Wikidata nennen beide den 2. März 1836 bis 19. Februar 1846 und den Bundesstaat Texas als Nachfolger. Wikipedia erwähnt auch die Territorien."
     },
     "sources": [
      "wp-republic-of-texas",
@@ -26274,57 +26318,68 @@
    "facts": {
     "summary": {
      "sv": "Republiken Texas var ett självständigt land i Nordamerika från 2 mars 1836 till 19 februari 1846, mellan Mexiko och USA. Mexiko erkände aldrig självständigheten och såg Texas som en upprorisk provins.",
-     "en": "The Republic of Texas was an independent country in North America from 2 March 1836 to 19 February 1846, between Mexico and the United States. Mexico never recognised the independence and regarded Texas as a rebellious province."
+     "en": "The Republic of Texas was an independent country in North America from 2 March 1836 to 19 February 1846, between Mexico and the United States. Mexico never recognised the independence and regarded Texas as a rebellious province.",
+     "de": "Die Republik Texas war vom 2. März 1836 bis zum 19. Februar 1846 ein unabhängiges Land in Nordamerika zwischen Mexiko und den USA. Mexiko erkannte die Unabhängigkeit nie an und betrachtete Texas als aufständische Provinz."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Texasrevolutionen bröt ut 2 oktober 1835, sedan Mexikos president Santa Anna hade avskaffat delstaternas självstyre. 2 mars 1836 antog ett konvent i Washington-on-the-Brazos en självständighetsförklaring. De stora striderna slutade 21 april 1836, och i fördragen i Velasco erkände den tillfångatagne Santa Anna självständigheten. Mexikos kongress godkände aldrig fördragen.",
-       "en": "The Texas Revolution broke out on 2 October 1835, after Mexico’s President Santa Anna had abolished the states’ self-government. On 2 March 1836 a convention at Washington-on-the-Brazos adopted a declaration of independence. The major fighting ended on 21 April 1836, and in the Treaties of Velasco the captured Santa Anna recognised the independence. Mexico’s congress never approved the treaties."
+       "en": "The Texas Revolution broke out on 2 October 1835, after Mexico’s President Santa Anna had abolished the states’ self-government. On 2 March 1836 a convention at Washington-on-the-Brazos adopted a declaration of independence. The major fighting ended on 21 April 1836, and in the Treaties of Velasco the captured Santa Anna recognised the independence. Mexico’s congress never approved the treaties.",
+       "de": "Die Texanische Revolution brach am 2. Oktober 1835 aus, nachdem Mexikos Präsident Santa Anna die Selbstverwaltung der Bundesstaaten abgeschafft hatte. Am 2. März 1836 nahm ein Konvent in Washington-on-the-Brazos eine Unabhängigkeitserklärung an. Die großen Kämpfe endeten am 21. April 1836, und in den Verträgen von Velasco erkannte der gefangene Santa Anna die Unabhängigkeit an. Der mexikanische Kongress genehmigte die Verträge nie."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "USA tog upp Texas som den 28:e delstaten 29 december 1845, och makten lämnades över 19 februari 1846. USA ärvde gränstvisten med Mexiko, och annekteringen ledde till mexikansk-amerikanska kriget.",
-       "en": "The United States admitted Texas as the 28th state on 29 December 1845, and power was handed over on 19 February 1846. The United States inherited the border dispute with Mexico, and the annexation led to the Mexican–American War."
+       "en": "The United States admitted Texas as the 28th state on 29 December 1845, and power was handed over on 19 February 1846. The United States inherited the border dispute with Mexico, and the annexation led to the Mexican–American War.",
+       "de": "Die USA nahmen Texas am 29. Dezember 1845 als 28. Bundesstaat auf, und die Macht wurde am 19. Februar 1846 übergeben. Die USA erbten den Grenzstreit mit Mexiko, und die Annexion führte zum Mexikanisch-Amerikanischen Krieg."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Fem tillfälliga huvudstäder 1836, bland dem Washington-on-the-Brazos, sedan Houston (1837–1839) och Austin (1839–1846).",
-       "en": "Five temporary capitals in 1836, among them Washington-on-the-Brazos, then Houston (1837–1839) and Austin (1839–1846)."
+       "en": "Five temporary capitals in 1836, among them Washington-on-the-Brazos, then Houston (1837–1839) and Austin (1839–1846).",
+       "de": "Fünf provisorische Hauptstädte im Jahr 1836, darunter Washington-on-the-Brazos, dann Houston (1837–1839) und Austin (1839–1846)."
       }
      },
      {
       "label": {
        "sv": "Folk",
-       "en": "People"
+       "en": "People",
+       "de": "Bevölkerung"
       },
       "text": {
        "sv": "Omkring 135 000 invånare 1845 (uppskattning). Mexiko eller komancherna kontrollerade eller gjorde anspråk på stora delar av det område som republiken räknade som sitt.",
-       "en": "About 135,000 inhabitants in 1845 (estimate). Mexico or the Comanche controlled or claimed large parts of the territory that the republic counted as its own."
+       "en": "About 135,000 inhabitants in 1845 (estimate). Mexico or the Comanche controlled or claimed large parts of the territory that the republic counted as its own.",
+       "de": "Etwa 135.000 Einwohner im Jahr 1845 (Schätzung). Mexiko oder die Comanche kontrollierten oder beanspruchten große Teile des Gebiets, das die Republik als ihr eigenes betrachtete."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Den ensamma stjärnan. Republikens första flagga hade en guldstjärna på blått, och 1839 antogs Lone Star-flaggan. Republikens sigill från 25 januari 1839 är förebilden för delstatens sigill, som har en femuddig stjärna.",
-       "en": "The lone star. The republic’s first flag had a gold star on blue, and in 1839 the Lone Star flag was adopted. The republic’s seal from 25 January 1839 is the model for the state’s seal, which has a five-pointed star."
+       "en": "The lone star. The republic’s first flag had a gold star on blue, and in 1839 the Lone Star flag was adopted. The republic’s seal from 25 January 1839 is the model for the state’s seal, which has a five-pointed star.",
+       "de": "Der einsame Stern. Die erste Flagge der Republik hatte einen goldenen Stern auf Blau, und 1839 wurde die Lone-Star-Flagge angenommen. Das Siegel der Republik vom 25. Januar 1839 ist das Vorbild für das Siegel des Bundesstaates, das einen fünfzackigen Stern zeigt."
       }
      }
     ],
@@ -26333,15 +26388,18 @@
       "year": 1836,
       "label": {
        "sv": "1836",
-       "en": "1836"
+       "en": "1836",
+       "de": "1836"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Konventet i Washington-on-the-Brazos förklarar Texas självständigt 2 mars 1836.",
-       "en": "The convention at Washington-on-the-Brazos declares Texas independent on 2 March 1836."
+       "en": "The convention at Washington-on-the-Brazos declares Texas independent on 2 March 1836.",
+       "de": "Der Konvent in Washington-on-the-Brazos erklärt Texas am 2. März 1836 für unabhängig."
       },
       "sources": [
        "wp-republic-of-texas",
@@ -26355,15 +26413,18 @@
       "year": 1837,
       "label": {
        "sv": "1837",
-       "en": "1837"
+       "en": "1837",
+       "de": "1837"
       },
       "title": {
        "sv": "Houston blir huvudstad",
-       "en": "Houston becomes the capital"
+       "en": "Houston becomes the capital",
+       "de": "Houston wird Hauptstadt"
       },
       "text": {
        "sv": "President Sam Houston flyttar huvudstaden till staden Houston.",
-       "en": "President Sam Houston moves the capital to the city of Houston."
+       "en": "President Sam Houston moves the capital to the city of Houston.",
+       "de": "Präsident Sam Houston verlegt die Hauptstadt in die Stadt Houston."
       },
       "sources": [
        "wp-republic-of-texas"
@@ -26373,15 +26434,18 @@
       "year": 1839,
       "label": {
        "sv": "1839",
-       "en": "1839"
+       "en": "1839",
+       "de": "1839"
       },
       "title": {
        "sv": "Austin",
-       "en": "Austin"
+       "en": "Austin",
+       "de": "Austin"
       },
       "text": {
        "sv": "Nästa president, Mirabeau B. Lamar, flyttar huvudstaden till den nya staden Austin.",
-       "en": "The next president, Mirabeau B. Lamar, moves the capital to the new city of Austin."
+       "en": "The next president, Mirabeau B. Lamar, moves the capital to the new city of Austin.",
+       "de": "Der nächste Präsident, Mirabeau B. Lamar, verlegt die Hauptstadt in die neue Stadt Austin."
       },
       "sources": [
        "wp-republic-of-texas"
@@ -26391,28 +26455,33 @@
       "year": 1845,
       "label": {
        "sv": "1845",
-       "en": "1845"
+       "en": "1845",
+       "de": "1845"
       },
       "title": {
        "sv": "Annekteringen",
-       "en": "The annexation"
+       "en": "The annexation",
+       "de": "Die Annexion"
       },
       "text": {
        "sv": "Texas blir USA:s 28:e delstat 29 december 1845. Makten lämnas över 19 februari 1846.",
-       "en": "Texas becomes the 28th state of the United States on 29 December 1845. Power is handed over on 19 February 1846."
+       "en": "Texas becomes the 28th state of the United States on 29 December 1845. Power is handed over on 19 February 1846.",
+       "de": "Texas wird am 29. Dezember 1845 der 28. Bundesstaat der USA. Die Macht wird am 19. Februar 1846 übergeben."
       },
       "sources": [
        "wp-republic-of-texas"
       ],
       "mapNote": {
        "sv": "Kartan slutar 1845.",
-       "en": "The map ends in 1845."
+       "en": "The map ends in 1845.",
+       "de": "Die Karte endet 1845."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 1836–1846. Kartan visar republiken 1836–1845, med samma område hela tiden.",
-     "en": "The sources give 1836–1846. The map shows the republic 1836–1845, with the same area throughout."
+     "en": "The sources give 1836–1846. The map shows the republic 1836–1845, with the same area throughout.",
+     "de": "Die Quellen nennen den Zeitraum 1836–1846. Die Karte zeigt die Republik 1836–1845, durchgehend mit demselben Gebiet."
     },
     "sources": [
      "wp-republic-of-texas",
@@ -26426,7 +26495,8 @@
     {
      "name": {
       "sv": "Houston",
-      "en": "Houston"
+      "en": "Houston",
+      "de": "Houston"
      },
      "wikidata": "Q16555",
      "at": [
@@ -26444,7 +26514,8 @@
     {
      "name": {
       "sv": "Austin",
-      "en": "Austin"
+      "en": "Austin",
+      "de": "Austin"
      },
      "wikidata": "Q16559",
      "at": [
@@ -26464,7 +26535,8 @@
    "id": "kungariket-hawaii",
    "name": {
     "sv": "Kungariket Hawaii",
-    "en": "Hawaiian Kingdom"
+    "en": "Hawaiian Kingdom",
+    "de": "Königreich Hawaii"
    },
    "color": "#3fae7a",
    "from": 1791,
@@ -26475,7 +26547,8 @@
      "id": "kungariket-hawaii",
      "name": {
       "sv": "Kungariket Hawaii",
-      "en": "Hawaiian Kingdom"
+      "en": "Hawaiian Kingdom",
+      "de": "Königreich Hawaii"
      },
      "sources": [
       "cliopatria"
@@ -26492,7 +26565,8 @@
      {
       "name": {
        "sv": "Det forna Hawaii, med hövdingar på de olika öarna",
-       "en": "The former Hawaii, with chiefs on the different islands"
+       "en": "The former Hawaii, with chiefs on the different islands",
+       "de": "Das frühere Hawaii mit Häuptlingen auf den verschiedenen Inseln"
       }
      }
     ],
@@ -26500,14 +26574,16 @@
      {
       "name": {
        "sv": "Hawaiis provisoriska regering (1893–1894), sedan Republiken Hawaii (1894–1898) och Hawaiiterritoriet i USA",
-       "en": "Hawaii’s Provisional Government (1893–1894), then the Republic of Hawaii (1894–1898) and the Territory of Hawaii in the United States"
+       "en": "Hawaii’s Provisional Government (1893–1894), then the Republic of Hawaii (1894–1898) and the Territory of Hawaii in the United States",
+       "de": "Provisorische Regierung Hawaiis (1893–1894), danach die Republik Hawaii (1894–1898) und das Hawaii-Territorium der USA"
       },
       "wikidata": "Q2593459"
      }
     ],
     "note": {
      "sv": "Källorna skiljer sig. Wikipedia anger 1795–1893, med monarkins fall 17 januari 1893 som slut. Wikidata anger 24 januari 1895, dagen då Liliʻuokalani i husarrest tvingades skriva under en abdikation.",
-     "en": "The sources differ. Wikipedia gives 1795–1893, with the fall of the monarchy on 17 January 1893 as the end. Wikidata gives 24 January 1895, the day Liliʻuokalani, under house arrest, was forced to sign an abdication."
+     "en": "The sources differ. Wikipedia gives 1795–1893, with the fall of the monarchy on 17 January 1893 as the end. Wikidata gives 24 January 1895, the day Liliʻuokalani, under house arrest, was forced to sign an abdication.",
+     "de": "Die Quellen unterscheiden sich. Wikipedia nennt 1795–1893 mit dem Sturz der Monarchie am 17. Januar 1893 als Ende. Wikidata nennt den 24. Januar 1895, den Tag, an dem Liliʻuokalani unter Hausarrest gezwungen wurde, eine Abdankung zu unterschreiben."
     },
     "sources": [
      "wp-hawaiian-kingdom",
@@ -26518,57 +26594,68 @@
    "facts": {
     "summary": {
      "sv": "Kungariket Hawaii var en östat i Stilla havet 1795–1893 som till slut omfattade alla bebodda Hawaiiöar. Det styrdes av huset Kamehameha och från 1874 av Kalākaua-dynastin, tills monarkin störtades 1893.",
-     "en": "The Kingdom of Hawaii was an island state in the Pacific in 1795–1893 that finally comprised all the inhabited Hawaiian Islands. It was ruled by the House of Kamehameha and from 1874 by the Kalākaua dynasty, until the monarchy was overthrown in 1893."
+     "en": "The Kingdom of Hawaii was an island state in the Pacific in 1795–1893 that finally comprised all the inhabited Hawaiian Islands. It was ruled by the House of Kamehameha and from 1874 by the Kalākaua dynasty, until the monarchy was overthrown in 1893.",
+     "de": "Das Königreich Hawaii war 1795–1893 ein Inselstaat im Pazifik, der schließlich alle bewohnten Hawaii-Inseln umfasste. Es wurde vom Haus Kamehameha und ab 1874 von der Kalākaua-Dynastie regiert, bis die Monarchie 1893 gestürzt wurde."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Kamehameha I erövrade Oʻahu, Maui, Molokaʻi och Lānaʻi 1795 och enade dem under ett styre. 1810 gick Kauaʻi och Niʻihau frivilligt med, och då var alla öarna enade.",
-       "en": "Kamehameha I conquered Oʻahu, Maui, Molokaʻi and Lānaʻi in 1795 and united them under one rule. In 1810 Kauaʻi and Niʻihau joined voluntarily, and by then all the islands were united."
+       "en": "Kamehameha I conquered Oʻahu, Maui, Molokaʻi and Lānaʻi in 1795 and united them under one rule. In 1810 Kauaʻi and Niʻihau joined voluntarily, and by then all the islands were united.",
+       "de": "Kamehameha I. eroberte 1795 Oʻahu, Maui, Molokaʻi und Lānaʻi und vereinte sie unter einer Herrschaft. 1810 schlossen sich Kauaʻi und Niʻihau freiwillig an, und damit waren alle Inseln vereint."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "1887 tvingades kung Kalākaua godta en ny grundlag under hot från en beväpnad milis. När drottning Liliʻuokalani ville ersätta den störtades hon 17 januari 1893 av Säkerhetskommittén, med stöd av amerikanska marinsoldater. Republiken Hawaii utropades 4 juli 1894, och USA annekterade öarna 1898.",
-       "en": "In 1887 King Kalākaua was forced to accept a new constitution under threat from an armed militia. When Queen Liliʻuokalani wanted to replace it she was overthrown on 17 January 1893 by the Committee of Safety, with the support of American marines. The Republic of Hawaii was proclaimed on 4 July 1894, and the United States annexed the islands in 1898."
+       "en": "In 1887 King Kalākaua was forced to accept a new constitution under threat from an armed militia. When Queen Liliʻuokalani wanted to replace it she was overthrown on 17 January 1893 by the Committee of Safety, with the support of American marines. The Republic of Hawaii was proclaimed on 4 July 1894, and the United States annexed the islands in 1898.",
+       "de": "1887 wurde König Kalākaua unter der Drohung einer bewaffneten Miliz gezwungen, eine neue Verfassung anzunehmen. Als Königin Liliʻuokalani sie ersetzen wollte, wurde sie am 17. Januar 1893 vom Sicherheitskomitee mit Unterstützung amerikanischer Marinesoldaten gestürzt. Die Republik Hawaii wurde am 4. Juli 1894 ausgerufen, und die USA annektierten die Inseln 1898."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "de": "Hauptstädte"
       },
       "text": {
        "sv": "Waikīkī, Honolulu och Kailua-Kona, efter hur Kamehameha I flyttade (1795–1820), sedan Lāhainā (1820–1845) och Honolulu (1845–1893).",
-       "en": "Waikīkī, Honolulu and Kailua-Kona, depending on where Kamehameha I moved (1795–1820), then Lāhainā (1820–1845) and Honolulu (1845–1893)."
+       "en": "Waikīkī, Honolulu and Kailua-Kona, depending on where Kamehameha I moved (1795–1820), then Lāhainā (1820–1845) and Honolulu (1845–1893).",
+       "de": "Waikīkī, Honolulu und Kailua-Kona, je nachdem, wohin Kamehameha I. umzog (1795–1820), danach Lāhainā (1820–1845) und Honolulu (1845–1893)."
       }
      },
      {
       "label": {
        "sv": "Befolkning",
-       "en": "Population"
+       "en": "Population",
+       "de": "Bevölkerung"
       },
       "text": {
        "sv": "Cirka 250 000 invånare år 1800, 130 313 år 1832 och 89 990 år 1890. Sjukdomar som européer och amerikaner förde med sig fick den infödda befolkningen att minska snabbt.",
-       "en": "About 250,000 inhabitants in 1800, 130,313 in 1832 and 89,990 in 1890. Diseases that Europeans and Americans brought with them caused the Indigenous population to decline rapidly."
+       "en": "About 250,000 inhabitants in 1800, 130,313 in 1832 and 89,990 in 1890. Diseases that Europeans and Americans brought with them caused the Indigenous population to decline rapidly.",
+       "de": "Etwa 250.000 Einwohner im Jahr 1800, 130.313 im Jahr 1832 und 89.990 im Jahr 1890. Krankheiten, die Europäer und Amerikaner mitbrachten, ließen die einheimische Bevölkerung rasch schrumpfen."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "En pūloʻuloʻu, en boll klädd i kapa på en stav, som bars framför en hövding som tecken för kapu (helgd) och beskydd. Den står i två fält i kungarikets vapen, som antogs 1845.",
-       "en": "A pūloʻuloʻu, a ball covered in kapa on a staff, which was carried in front of a chief as a sign of kapu (sacredness) and protection. It stands in two fields in the kingdom’s coat of arms, adopted in 1845."
+       "en": "A pūloʻuloʻu, a ball covered in kapa on a staff, which was carried in front of a chief as a sign of kapu (sacredness) and protection. It stands in two fields in the kingdom’s coat of arms, adopted in 1845.",
+       "de": "Ein Pūloʻuloʻu, eine mit Kapa bezogene Kugel an einem Stab, die vor einem Häuptling getragen wurde als Zeichen für Kapu (Geweihtheit) und Schutz. Er steht in zwei Feldern im Wappen des Königreichs, das 1845 angenommen wurde."
       }
      }
     ],
@@ -26577,15 +26664,18 @@
       "year": 1795,
       "label": {
        "sv": "1795",
-       "en": "1795"
+       "en": "1795",
+       "de": "1795"
       },
       "title": {
        "sv": "Kungariket grundas",
-       "en": "The kingdom is founded"
+       "en": "The kingdom is founded",
+       "de": "Das Königreich wird gegründet"
       },
       "text": {
        "sv": "Kamehameha I erövrar Oʻahu och enar de flesta öarna.",
-       "en": "Kamehameha I conquers Oʻahu and unites most of the islands."
+       "en": "Kamehameha I conquers Oʻahu and unites most of the islands.",
+       "de": "Kamehameha I. erobert Oʻahu und eint die meisten Inseln."
       },
       "sources": [
        "wp-hawaiian-kingdom"
@@ -26598,15 +26688,18 @@
       "year": 1810,
       "label": {
        "sv": "1810",
-       "en": "1810"
+       "en": "1810",
+       "de": "1810"
       },
       "title": {
        "sv": "Alla öar enade",
-       "en": "All islands united"
+       "en": "All islands united",
+       "de": "Alle Inseln vereint"
       },
       "text": {
        "sv": "Kauaʻi och Niʻihau går med i kungariket.",
-       "en": "Kauaʻi and Niʻihau join the kingdom."
+       "en": "Kauaʻi and Niʻihau join the kingdom.",
+       "de": "Kauaʻi und Niʻihau schließen sich dem Königreich an."
       },
       "sources": [
        "wp-hawaiian-kingdom"
@@ -26619,15 +26712,18 @@
       "year": 1840,
       "label": {
        "sv": "1840",
-       "en": "1840"
+       "en": "1840",
+       "de": "1840"
       },
       "title": {
        "sv": "Grundlagen",
-       "en": "The constitution"
+       "en": "The constitution",
+       "de": "Die Verfassung"
       },
       "text": {
        "sv": "Hawaii blir en konstitutionell monarki 8 oktober 1840.",
-       "en": "Hawaii becomes a constitutional monarchy on 8 October 1840."
+       "en": "Hawaii becomes a constitutional monarchy on 8 October 1840.",
+       "de": "Hawaii wird am 8. Oktober 1840 eine konstitutionelle Monarchie."
       },
       "sources": [
        "wp-hawaiian-kingdom"
@@ -26637,15 +26733,18 @@
       "year": 1887,
       "label": {
        "sv": "1887",
-       "en": "1887"
+       "en": "1887",
+       "de": "1887"
       },
       "title": {
        "sv": "Bajonettgrundlagen",
-       "en": "The Bayonet Constitution"
+       "en": "The Bayonet Constitution",
+       "de": "Die Bajonettverfassung"
       },
       "text": {
        "sv": "Kalākaua tvingas godta en grundlag som minskar kungens makt.",
-       "en": "Kalākaua is forced to accept a constitution that reduces the king’s power."
+       "en": "Kalākaua is forced to accept a constitution that reduces the king’s power.",
+       "de": "Kalākaua wird gezwungen, eine Verfassung anzunehmen, die die Macht des Königs verringert."
       },
       "sources": [
        "wp-hawaiian-kingdom"
@@ -26655,15 +26754,18 @@
       "year": 1893,
       "label": {
        "sv": "1893",
-       "en": "1893"
+       "en": "1893",
+       "de": "1893"
       },
       "title": {
        "sv": "Monarkin störtas",
-       "en": "The monarchy is overthrown"
+       "en": "The monarchy is overthrown",
+       "de": "Die Monarchie wird gestürzt"
       },
       "text": {
        "sv": "Säkerhetskommittén avsätter Liliʻuokalani 17 januari 1893 och tillsätter en provisorisk regering.",
-       "en": "The Committee of Safety deposes Liliʻuokalani on 17 January 1893 and installs a provisional government."
+       "en": "The Committee of Safety deposes Liliʻuokalani on 17 January 1893 and installs a provisional government.",
+       "de": "Das Sicherheitskomitee setzt Liliʻuokalani am 17. Januar 1893 ab und setzt eine provisorische Regierung ein."
       },
       "sources": [
        "wp-overthrow-hawaiian-kingdom"
@@ -26673,13 +26775,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar kungariket till och med 1894.",
-       "en": "The map shows the kingdom up to and including 1894."
+       "en": "The map shows the kingdom up to and including 1894.",
+       "de": "Die Karte zeigt das Königreich bis einschließlich 1894."
       }
      }
     ],
     "mapNote": {
      "sv": "Wikipedia anger 1795–1893, Wikidata 1795–1895. Kartan visar kungariket 1791–1894; de första åren är Kamehamehas rike innan alla öar var enade.",
-     "en": "Wikipedia gives 1795–1893, Wikidata 1795–1895. The map shows the kingdom 1791–1894; the first years are Kamehameha’s realm before all the islands were united."
+     "en": "Wikipedia gives 1795–1893, Wikidata 1795–1895. The map shows the kingdom 1791–1894; the first years are Kamehameha’s realm before all the islands were united.",
+     "de": "Wikipedia nennt 1795–1893, Wikidata 1795–1895. Die Karte zeigt das Königreich 1791–1894; die ersten Jahre sind das Reich Kamehamehas, bevor alle Inseln vereint waren."
     },
     "sources": [
      "wp-hawaiian-kingdom",
@@ -26694,7 +26798,8 @@
     {
      "name": {
       "sv": "Lahaina",
-      "en": "Lahaina"
+      "en": "Lahaina",
+      "de": "Lahaina"
      },
      "wikidata": "Q1012971",
      "at": [
@@ -26712,7 +26817,8 @@
     {
      "name": {
       "sv": "Honolulu",
-      "en": "Honolulu"
+      "en": "Honolulu",
+      "de": "Honolulu"
      },
      "wikidata": "Q18094",
      "at": [
@@ -26733,7 +26839,8 @@
    "id": "neutrala-moresnet",
    "name": {
     "sv": "Neutrala Moresnet",
-    "en": "Neutral Moresnet"
+    "en": "Neutral Moresnet",
+    "de": "Neutral-Moresnet"
    },
    "color": "#e0a0c0",
    "from": 1816,
@@ -26755,7 +26862,8 @@
      {
       "name": {
        "sv": "Distriktet Moresnet, som hade hört till Första franska kejsardömet",
-       "en": "The district of Moresnet, which had belonged to the First French Empire"
+       "en": "The district of Moresnet, which had belonged to the First French Empire",
+       "de": "Der Distrikt Moresnet, der zum Ersten Französischen Kaiserreich gehört hatte"
       },
       "wikidata": "Q71084"
      }
@@ -26764,14 +26872,16 @@
      {
       "name": {
        "sv": "Belgien (kommunen Kelmis)",
-       "en": "Belgium (the municipality of Kelmis)"
+       "en": "Belgium (the municipality of Kelmis)",
+       "de": "Belgien (die Gemeinde Kelmis)"
       },
       "wikidata": "Q31"
      }
     ],
     "note": {
      "sv": "Båda källorna anger 26 juni 1816 och 10 januari 1920 och samma plats. Föregångaren skiljer sig något: Wikidata anger Första franska kejsardömet, Wikipedia kungariket Frankrike. Wikipedia nämner också Weimarrepubliken bland efterträdarna, Wikidata bara Kelmis.",
-     "en": "Both sources give 26 June 1816 and 10 January 1920 and the same place. The predecessor differs somewhat: Wikidata gives the First French Empire, Wikipedia the Kingdom of France. Wikipedia also mentions the Weimar Republic among the successors, Wikidata only Kelmis."
+     "en": "Both sources give 26 June 1816 and 10 January 1920 and the same place. The predecessor differs somewhat: Wikidata gives the First French Empire, Wikipedia the Kingdom of France. Wikipedia also mentions the Weimar Republic among the successors, Wikidata only Kelmis.",
+     "de": "Beide Quellen nennen den 26. Juni 1816 und den 10. Januar 1920 sowie denselben Ort. Der Vorgänger unterscheidet sich etwas: Wikidata nennt das Erste Französische Kaiserreich, Wikipedia das Königreich Frankreich. Wikipedia erwähnt unter den Nachfolgern auch die Weimarer Republik, Wikidata nur Kelmis."
     },
     "sources": [
      "wp-neutral-moresnet",
@@ -26782,57 +26892,68 @@
    "facts": {
     "summary": {
      "sv": "Neutrala Moresnet var ett litet område på 3,5 km² mellan dagens Belgien och Tyskland, som grannländerna styrde gemensamt 1816–1920. Det var 1,5 km brett och 2,5 km långt.",
-     "en": "Neutral Moresnet was a small area of 3.5 km² between present-day Belgium and Germany, which the neighbouring countries governed jointly in 1816–1920. It was 1.5 km wide and 2.5 km long."
+     "en": "Neutral Moresnet was a small area of 3.5 km² between present-day Belgium and Germany, which the neighbouring countries governed jointly in 1816–1920. It was 1.5 km wide and 2.5 km long.",
+     "de": "Neutral-Moresnet war ein kleines Gebiet von 3,5 km² zwischen dem heutigen Belgien und Deutschland, das die Nachbarländer 1816–1920 gemeinsam verwalteten. Es war 1,5 km breit und 2,5 km lang."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Efter Wienkongressen kunde Nederländerna och Preussen inte enas om vem som skulle få zinkgruvan Altenberg (Vieille Montagne). I Aachen 26 juni 1816 delades distriktet Moresnet i tre delar. Gruvan och byn intill blev neutrala tills vidare och styrdes gemensamt, och ingen av arméerna fick gå in där. Belgien tog över Nederländernas roll 1830.",
-       "en": "After the Congress of Vienna the Netherlands and Prussia could not agree on who should get the Altenberg zinc mine (Vieille Montagne). At Aachen on 26 June 1816 the district of Moresnet was divided into three parts. The mine and the adjoining village became neutral until further notice and were governed jointly, and neither army was allowed to enter. Belgium took over the Netherlands’ role in 1830."
+       "en": "After the Congress of Vienna the Netherlands and Prussia could not agree on who should get the Altenberg zinc mine (Vieille Montagne). At Aachen on 26 June 1816 the district of Moresnet was divided into three parts. The mine and the adjoining village became neutral until further notice and were governed jointly, and neither army was allowed to enter. Belgium took over the Netherlands’ role in 1830.",
+       "de": "Nach dem Wiener Kongress konnten sich die Niederlande und Preußen nicht einigen, wer die Zinkmine Altenberg (Vieille Montagne) bekommen sollte. In Aachen wurde der Distrikt Moresnet am 26. Juni 1816 in drei Teile geteilt. Die Mine und das angrenzende Dorf wurden bis auf Weiteres neutral und gemeinsam verwaltet, und keine der Armeen durfte dort einmarschieren. Belgien übernahm 1830 die Rolle der Niederlande."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "de": "Wie es endete"
       },
       "text": {
        "sv": "Tyskland annekterade området under första världskriget. Versaillesfreden gav det till Belgien, och från januari 1920 blev det kommunen Kelmis.",
-       "en": "Germany annexed the area during the First World War. The Treaty of Versailles gave it to Belgium, and from January 1920 it became the municipality of Kelmis."
+       "en": "Germany annexed the area during the First World War. The Treaty of Versailles gave it to Belgium, and from January 1920 it became the municipality of Kelmis.",
+       "de": "Deutschland annektierte das Gebiet im Ersten Weltkrieg. Der Versailler Vertrag sprach es Belgien zu, und ab Januar 1920 wurde es die Gemeinde Kelmis."
       }
      },
      {
       "label": {
        "sv": "Styre",
-       "en": "Government"
+       "en": "Government",
+       "de": "Verwaltung"
       },
       "text": {
        "sv": "Två kungliga kommissarier, en från varje granne, och en borgmästare som de utsåg. Ett kommunalråd tillkom 1859, men invånarna hade ingen rösträtt.",
-       "en": "Two royal commissioners, one from each neighbour, and a mayor whom they appointed. A municipal council was added in 1859, but the inhabitants had no right to vote."
+       "en": "Two royal commissioners, one from each neighbour, and a mayor whom they appointed. A municipal council was added in 1859, but the inhabitants had no right to vote.",
+       "de": "Zwei königliche Kommissare, einer von jedem Nachbarn, und ein Bürgermeister, den sie ernannten. 1859 kam ein Gemeinderat hinzu, aber die Einwohner hatten kein Wahlrecht."
       }
      },
      {
       "label": {
        "sv": "Gruvan och invånarna",
-       "en": "The mine and the inhabitants"
+       "en": "The mine and the inhabitants",
+       "de": "Die Mine und die Einwohner"
       },
       "text": {
        "sv": "Gruvbolaget Vieille Montagne var största arbetsgivare och drev bostäder, affärer, sjukhus och bank. Invånarna ökade från 256 år 1815 till 4 668 år 1914. Gruvan tog slut 1885. Ett försök med egna frimärken 1886 och ett kasino 1903 stoppades, och 1908 föreslogs att området skulle bli en esperantostat, Amikejo.",
-       "en": "The mining company Vieille Montagne was the largest employer and ran housing, shops, a hospital and a bank. The inhabitants increased from 256 in 1815 to 4,668 in 1914. The mine ran out in 1885. An attempt at stamps of its own in 1886 and a casino in 1903 were stopped, and in 1908 it was proposed that the area should become an Esperanto state, Amikejo."
+       "en": "The mining company Vieille Montagne was the largest employer and ran housing, shops, a hospital and a bank. The inhabitants increased from 256 in 1815 to 4,668 in 1914. The mine ran out in 1885. An attempt at stamps of its own in 1886 and a casino in 1903 were stopped, and in 1908 it was proposed that the area should become an Esperanto state, Amikejo.",
+       "de": "Die Bergbaugesellschaft Vieille Montagne war der größte Arbeitgeber und betrieb Wohnungen, Läden, ein Krankenhaus und eine Bank. Die Einwohnerzahl stieg von 256 im Jahr 1815 auf 4.668 im Jahr 1914. Die Mine war 1885 erschöpft. Ein Versuch mit eigenen Briefmarken 1886 und ein Kasino 1903 wurden gestoppt, und 1908 wurde vorgeschlagen, das Gebiet zu einem Esperanto-Staat zu machen, Amikejo."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "de": "Das Symbol auf der Karte"
       },
       "text": {
        "sv": "Ingen symbol. Källan visar bara en flagga för området, inget vapen.",
-       "en": "No emblem. The source shows only a flag for the area, no coat of arms."
+       "en": "No emblem. The source shows only a flag for the area, no coat of arms.",
+       "de": "Kein Symbol. Die Quelle zeigt für das Gebiet nur eine Flagge, kein Wappen."
       }
      }
     ],
@@ -26841,15 +26962,18 @@
       "year": 1816,
       "label": {
        "sv": "1816",
-       "en": "1816"
+       "en": "1816",
+       "de": "1816"
       },
       "title": {
        "sv": "Kompromissen i Aachen",
-       "en": "The Aachen compromise"
+       "en": "The Aachen compromise",
+       "de": "Der Kompromiss von Aachen"
       },
       "text": {
        "sv": "Nederländerna och Preussen delar Moresnet 26 juni 1816 och gör området kring zinkgruvan neutralt.",
-       "en": "The Netherlands and Prussia divide Moresnet on 26 June 1816 and make the area around the zinc mine neutral."
+       "en": "The Netherlands and Prussia divide Moresnet on 26 June 1816 and make the area around the zinc mine neutral.",
+       "de": "Die Niederlande und Preußen teilen Moresnet am 26. Juni 1816 und machen das Gebiet um die Zinkmine neutral."
       },
       "sources": [
        "wp-neutral-moresnet"
@@ -26859,15 +26983,18 @@
       "year": 1885,
       "label": {
        "sv": "1885",
-       "en": "1885"
+       "en": "1885",
+       "de": "1885"
       },
       "title": {
        "sv": "Gruvan tar slut",
-       "en": "The mine runs out"
+       "en": "The mine runs out",
+       "de": "Die Mine ist erschöpft"
       },
       "text": {
        "sv": "När zinkgruvan är uttömd blir det osäkert om området kan finnas kvar.",
-       "en": "When the zinc mine is exhausted it becomes uncertain whether the area can continue to exist."
+       "en": "When the zinc mine is exhausted it becomes uncertain whether the area can continue to exist.",
+       "de": "Als die Zinkmine ausgebeutet ist, wird ungewiss, ob das Gebiet weiter bestehen kann."
       },
       "sources": [
        "wp-neutral-moresnet"
@@ -26877,15 +27004,18 @@
       "year": 1908,
       "label": {
        "sv": "1908",
-       "en": "1908"
+       "en": "1908",
+       "de": "1908"
       },
       "title": {
        "sv": "Amikejo",
-       "en": "Amikejo"
+       "en": "Amikejo",
+       "de": "Amikejo"
       },
       "text": {
        "sv": "Gruvläkaren Wilhelm Molly föreslår att Neutrala Moresnet ska bli världens första stat där man talar esperanto.",
-       "en": "The mine doctor Wilhelm Molly proposes that Neutral Moresnet should become the world’s first state where Esperanto is spoken."
+       "en": "The mine doctor Wilhelm Molly proposes that Neutral Moresnet should become the world’s first state where Esperanto is spoken.",
+       "de": "Der Grubenarzt Wilhelm Molly schlägt vor, dass Neutral-Moresnet der erste Staat der Welt werden soll, in dem Esperanto gesprochen wird."
       },
       "sources": [
        "wp-neutral-moresnet"
@@ -26895,15 +27025,18 @@
       "year": 1915,
       "label": {
        "sv": "1915",
-       "en": "1915"
+       "en": "1915",
+       "de": "1915"
       },
       "title": {
        "sv": "Tyskland annekterar",
-       "en": "Germany annexes"
+       "en": "Germany annexes",
+       "de": "Deutschland annektiert"
       },
       "text": {
        "sv": "Tyskland annekterar området 27 juni 1915, under första världskriget.",
-       "en": "Germany annexes the area on 27 June 1915, during the First World War."
+       "en": "Germany annexes the area on 27 June 1915, during the First World War.",
+       "de": "Deutschland annektiert das Gebiet am 27. Juni 1915 im Ersten Weltkrieg."
       },
       "sources": [
        "wp-neutral-moresnet"
@@ -26916,15 +27049,18 @@
       "year": 1920,
       "label": {
        "sv": "1920",
-       "en": "1920"
+       "en": "1920",
+       "de": "1920"
       },
       "title": {
        "sv": "Belgiskt",
-       "en": "Belgian"
+       "en": "Belgian",
+       "de": "Belgisch"
       },
       "text": {
        "sv": "Versaillesfreden ger området till Belgien, och 10 januari 1920 blir det kommunen Kelmis.",
-       "en": "The Treaty of Versailles gives the area to Belgium, and on 10 January 1920 it becomes the municipality of Kelmis."
+       "en": "The Treaty of Versailles gives the area to Belgium, and on 10 January 1920 it becomes the municipality of Kelmis.",
+       "de": "Der Versailler Vertrag spricht das Gebiet Belgien zu, und am 10. Januar 1920 wird es die Gemeinde Kelmis."
       },
       "sources": [
        "wp-neutral-moresnet"
@@ -26936,7 +27072,8 @@
     ],
     "mapNote": {
      "sv": "Cliopatria har ingen gräns för Neutrala Moresnet: området räknas till Tyska förbundet och Tyska riket och från 1919 till Belgien. Det är för litet för kartan och visas som en punkt vid Kelmis, med koordinater från Wikipedia och Wikidata.",
-     "en": "Cliopatria has no border for Neutral Moresnet: the area is counted as part of the German Confederation and the German Empire and from 1919 of Belgium. It is too small for the map and is shown as a point at Kelmis, with coordinates from Wikipedia and Wikidata."
+     "en": "Cliopatria has no border for Neutral Moresnet: the area is counted as part of the German Confederation and the German Empire and from 1919 of Belgium. It is too small for the map and is shown as a point at Kelmis, with coordinates from Wikipedia and Wikidata.",
+     "de": "Cliopatria hat keine Grenze für Neutral-Moresnet: Das Gebiet wird dem Deutschen Bund und dem Deutschen Reich und ab 1919 Belgien zugerechnet. Es ist zu klein für die Karte und wird als Punkt bei Kelmis gezeigt, mit Koordinaten von Wikipedia und Wikidata."
     },
     "sources": [
      "wp-neutral-moresnet"
