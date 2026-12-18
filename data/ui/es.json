@@ -1609,5 +1609,10 @@
   "speciesCompare.shape": "Silueta corporal",
   "speciesCompare.shapeCaption": "Silueta a {cm} cm (mitad del intervalo)",
   "speciesCompare.shapeKey": "Siluetas esquemáticas con la misma forma corporal para todas las especies, en la misma escala de estatura (0–200 cm). Silueta gris: {label}. Silueta de color: la especie, a escala de la mitad de su intervalo. El texto de la tabla prevalece sobre la imagen.",
-  "layers.domainOff": "No se aplica a la historia de la Tierra"
+  "layers.domainOff": "No se aplica a la historia de la Tierra",
+  "detail.perspectives.title": "La misma guerra, otros nombres",
+  "detail.perspectives.experiment": "Experimento",
+  "detail.perspectives.intro": "Distintas partes dan a la guerra nombres diferentes y la cuentan desde fechas distintas. Cada línea tiene su propia fuente. Se trata de nombres y de periodización, no de hechos distintos sobre lo ocurrido.",
+  "detail.perspectives.from": "desde {start}",
+  "detail.perspectives.to": "hasta {end}"
 }

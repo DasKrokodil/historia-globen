@@ -1609,5 +1609,10 @@
   "speciesCompare.shape": "Silhouette du corps",
   "speciesCompare.shapeCaption": "Silhouette à {cm} cm (milieu de la fourchette)",
   "speciesCompare.shapeKey": "Silhouettes schématiques avec la même forme de corps pour toutes les espèces, sur la même échelle de taille (0–200 cm). Silhouette grise : {label}. Silhouette colorée : l’espèce, à l’échelle du milieu de sa fourchette. Le texte du tableau prime sur l’image.",
-  "layers.domainOff": "Ne s’applique pas à l’histoire de la Terre"
+  "layers.domainOff": "Ne s’applique pas à l’histoire de la Terre",
+  "detail.perspectives.title": "La même guerre, d’autres noms",
+  "detail.perspectives.experiment": "Expérience",
+  "detail.perspectives.intro": "Selon les camps, la guerre porte des noms différents et se compte à partir de dates différentes. Chaque ligne a sa propre source. Il s’agit de noms et de périodisation, non de faits différents sur le déroulement.",
+  "detail.perspectives.from": "à partir de {start}",
+  "detail.perspectives.to": "jusqu’en {end}"
 }

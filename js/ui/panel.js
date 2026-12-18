@@ -85,6 +85,36 @@ export function turningPointHtml(e, srcById, pending = false, young = false) {
     </aside>`;
 }
 /**
+ * Samma krig, andra namn (#558, #2610, beslut 2026-11-03): ett krigs namn och periodisering hos olika sidor, var och en med egen källa.
+ * Märkt som experiment. Bara namn och datum, aldrig anspråk eller förskjutna fakta (beslutet 2026-11-03 punkt 2).
+ * Tom text när kriget saknar fältet, när källregistret laddas (pending) eller i en lektion för åk 4–6 (young): experimentet är
+ * inte prövat för den åldern.
+ */
+export function perspectivesHtml(e, srcById, pending = false, young = false) {
+  const list = e?.kind === 'war' ? e.perspectives : null;
+  if (pending || young || !list?.length) return '';
+  const span = p => {
+    const a = Number.isFinite(p.start), b = Number.isFinite(p.end);
+    return a && b ? `${formatYear(p.start)}–${formatYear(p.end)}`
+      : a ? ui('detail.perspectives.from', { start: formatYear(p.start) })
+        : b ? ui('detail.perspectives.to', { end: formatYear(p.end) }) : '';
+  };
+  const rows = list.map(p => {
+    const srcs = (p.sources ?? []).map(id => srcById?.[id]).filter(Boolean);
+    const when = span(p);
+    return `<li class="perspective" data-perspective>
+        <p class="perspective-head"><b${langAttr(p.side)}>${esc(t(p.side))}</b>: <i${langAttr(p.title)}>${esc(t(p.title))}</i>${when ? ` <span class="perspective-when">${esc(when)}</span>` : ''}</p>
+        ${p.note ? `<p class="perspective-note"${langAttr(p.note)}>${esc(t(p.note))}</p>` : ''}
+        ${srcLine(srcs, false)}
+      </li>`;
+  }).join('');
+  return `<aside class="detail-note detail-perspectives" data-perspectives aria-labelledby="perspectives-title-${esc(e.id)}">
+      <h4 id="perspectives-title-${esc(e.id)}">${esc(ui('detail.perspectives.title'))} <span class="experiment-badge">${esc(ui('detail.perspectives.experiment'))}</span></h4>
+      <p class="perspectives-intro">${esc(ui('detail.perspectives.intro'))}</p>
+      <ul class="perspective-list">${rows}</ul>
+    </aside>`;
+}
+/**
  * Filmtips (#2620, fältet watch från #2619): en vanlig länk i ny flik, ingen inbäddad spelare (inga externa skript eller kakor).
  * Märkt som tips från kanalen och inte som källa; kontrolldatumet står vid varje länk. Kanalens namn står i data/ui
  * (watch.channel.<id>), och en kanal utan namn visas inte. tools/filmlankar.py hittar filmer som tagits bort.
@@ -1094,6 +1124,7 @@ export class Panel {
       <h3>${esc(t(war.title))}</h3>
       <div class="meta">${esc(formatEventTime(war))} · ${esc(t(war.place))}</div>
       <div class="story">${body}</div>
+      ${perspectivesHtml(war, this.srcById, pending, !!this.youngReaders?.())}
       ${srcLine(srcs, pending)}
       <div class="detail-actions">
         ${reviewRow(war.review, 'Kriget')}
@@ -1694,6 +1725,7 @@ export class Panel {
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
       ${loading ? '' : turningPointHtml(e, this.srcById, pending, !!this.youngReaders?.())}
+      ${loading ? '' : perspectivesHtml(e, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : watchHtml(e)}
       ${e._war ? `<p class="war-link">${esc(ui('detail.partOf'))} <button type="button" class="link-btn" data-goto="${esc(e._war.id)}">${esc(t(e._war.title))}</button></p>` : ''}

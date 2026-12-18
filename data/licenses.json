@@ -2824,6 +2824,7 @@
         "wp-easter-island",
         "wp-easter-rising",
         "wp-eastern-agricultural-complex",
+        "wp-eastern-front-ww2",
         "wp-eastern-ganga-dynasty",
         "wp-eastern-wei",
         "wp-eastern-wu",
@@ -3479,6 +3480,7 @@
         "wp-great-mosque-of-touba",
         "wp-great-northern-war",
         "wp-great-orme",
+        "wp-great-patriotic-war-term",
         "wp-great-pyramid",
         "wp-great-siege-of-malta",
         "wp-great-smog-of-london",
@@ -5579,6 +5581,7 @@
         "wp-ru-sibirskij-neolit",
         "wp-ru-transsibirskaja-magistral",
         "wp-ru-turgaj-kostanaj",
+        "wp-ru-velikaya-otechestvennaya",
         "wp-ruanda-urundi",
         "wp-ruapekapeka",
         "wp-ruben-dario",
@@ -8767,6 +8770,12 @@
       ]
     },
     {
+      "license": "Officiell författningstext (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "npc-victory-day-2014"
+      ]
+    },
+    {
       "license": "PNAS-licens (öppen via PMC, ingen CC-licens bekräftad; bara länkad, ingen text kopierad)",
       "sourceIds": [
         "pmc-braun-2019-ledi-geraru"
@@ -10966,6 +10975,9 @@
       "license": "Public domain (USA:s federala myndighet)",
       "sourceIds": [
         "commons-bild-ghanas-sjalvstandighet",
+        "nara-day-of-infamy-1941",
+        "nara-japanese-surrender",
+        "nara-ve-day-2025",
         "nasa-great-wall",
         "nasa-nssdca-apollo-11",
         "nasa-nssdca-apollo-11-30",

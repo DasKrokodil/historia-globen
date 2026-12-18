@@ -24728,6 +24728,57 @@ async function run(browser, vp) {
     return 'provfältet på Machu Picchu ger rutan med rubrik, text och källa; Pompeji får ingen ruta';
   });
 
+  // Samma krig, andra namn (#558, #2608, #2610): andra världskriget har fältet perspectives med en rad per sida, märkt experiment.
+  // Ett krig utan fältet får ingen ruta. Riktig data: inget styrs om i minnet.
+  await check('faktarutan visar "Samma krig, andra namn" märkt experiment, med källa per sida (#2610)', async () => {
+    const pPage = await context.newPage();
+    const msgs = [];
+    pPage.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) msgs.push(m.text()); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await pPage.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      await pPage.route(u => isFont(u.href), r => r.abort());
+      await pPage.goto(BASE);
+      await pPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const open = async (q, key, re) => {
+        if (await pPage.isHidden('#btn-focus') && await pPage.isVisible('#more-toggle')) await pPage.click('#more-toggle');
+        await pPage.click('#btn-focus');
+        await pPage.click('#focus-menu [data-tab="Krig"]');
+        await pPage.fill('#focus-menu .focus-search', q);
+        const krig = pPage.locator(`#focus-menu .focus-item[data-key="${key}"]`);
+        await krig.waitFor({ state: 'visible', timeout: T.step });
+        await krig.click();
+        await pPage.waitForSelector('#detail .story', { timeout: T.step });
+        const title = (await pPage.locator('#detail h3').textContent()).trim();
+        if (!re.test(title)) throw new Error(`fel krig öppnades: ${title}`);
+      };
+      await open('andra världskriget', 'war:andra-varldskriget', /Andra världskriget/i);
+      await pPage.waitForSelector('#detail .detail-perspectives', { timeout: T.step });
+      const box = pPage.locator('#detail .detail-perspectives');
+      const text = (await box.textContent()).replace(/\s+/g, ' ');
+      if (!/Samma krig, andra namn/.test(text)) throw new Error(`rubriken saknas: ${text.slice(0, 120)}`);
+      if (!/Experiment/.test(text)) throw new Error('märkningen Experiment saknas');
+      if (!/Великая Отечественная война/.test(text)) throw new Error('Rysslands namn saknas');
+      const rows = await box.locator('[data-perspective]').count();
+      if (rows < 3) throw new Error(`färre än tre sidor: ${rows}`);
+      const utanKalla = await box.locator('[data-perspective]').evaluateAll(els => els.filter(el => !el.querySelector('.src a[href^="http"]')).length);
+      if (utanKalla) throw new Error(`${utanKalla} sidor saknar källänk`);
+      const w = await pPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
+      if (await box.evaluate(el => !!el.closest('.story'))) throw new Error('perspektiven ska stå utanför krigets berättelse');
+      await pPage.click('#focus-exit');
+      await open('koreakriget', 'war:koreakriget', /Koreakriget/i);
+      if (await pPage.locator('#detail .detail-perspectives').count()) throw new Error('Koreakriget har inga perspektiv men fick en ruta');
+      await pPage.click('#focus-exit');
+      if (msgs.length) throw new Error(`konsolfel: ${msgs.slice(0, 3).join(' | ')}`);
+    } finally {
+      await stangSida(pPage);
+    }
+    return `andra världskriget visar rutan med Experiment, rubrik och källa per sida; Koreakriget får ingen ruta`;
+  });
+
   // Sök och följ med bara tangentbordet (#708): Enter öppnar, sökrutan får fokus (dator), pil ner når listan,
   // Escape stänger och fokus går tillbaka till knappen som öppnade panelen (i mobil: Meny, som bär knappen)
   await check('Sök och följ med tangentbord: fokus in, pil ner, Escape och fokus tillbaka', async () => {
