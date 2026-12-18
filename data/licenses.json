@@ -2183,6 +2183,7 @@
         "wp-borodino",
         "wp-borom-sarret",
         "wp-boron-mali",
+        "wp-borsippa",
         "wp-bose-einstein-statistics",
         "wp-bosnia-and-herzegovina",
         "wp-bosnian-war",
@@ -2445,6 +2446,7 @@
         "wp-chunkey",
         "wp-church-of-christ-lds",
         "wp-church-of-st-panteleimon-gorno-nerezi",
+        "wp-cinchona",
         "wp-cipher",
         "wp-cirta",
         "wp-cishan-culture",
@@ -2945,6 +2947,7 @@
         "wp-es-distrito-de-chilca",
         "wp-es-kanato-de-jiva",
         "wp-esa",
+        "wp-esagil-kin-apli",
         "wp-estadio-centenario",
         "wp-estonia",
         "wp-estonian-declaration-of-independence",
@@ -4449,6 +4452,7 @@
         "wp-libya",
         "wp-liechtenstein",
         "wp-lighthouse-of-alexandria",
+        "wp-lightning-rod",
         "wp-ligo",
         "wp-lima",
         "wp-lima-culture",
@@ -5060,6 +5064,7 @@
         "wp-ostrogothic-kingdom",
         "wp-ostroh-academy",
         "wp-osu-castle",
+        "wp-oswaldo-cruz",
         "wp-ottoman",
         "wp-ottoman-mamluk-war",
         "wp-ottoman-tripolitania",
@@ -5274,6 +5279,7 @@
         "wp-proclamation-indonesia",
         "wp-proclamation-kingdom-of-italy",
         "wp-proclamation-of-the-prc",
+        "wp-project-cybersyn",
         "wp-promontory-utah",
         "wp-prospero",
         "wp-protectorate-of-bohemia-and-moravia",
@@ -5560,6 +5566,7 @@
         "wp-santa-ana-la-florida",
         "wp-santa-cruz-california",
         "wp-santa-fe-new-mexico",
+        "wp-santiago",
         "wp-santo-domingo",
         "wp-sao-paulo",
         "wp-sao-tome-and-principe",
@@ -6856,6 +6863,7 @@
         "wp-zipser-germans",
         "wp-zirid-dynasty",
         "wp-ziyadid-dynasty",
+        "wp-znojmo",
         "wp-zu-chongzhi",
         "wp-zuiderzee",
         "wp-zulu-kingdom",
@@ -10867,6 +10875,16 @@
       "license": "Public domain (USGS; metadata i MOON_nomenclature_center_pts.zip)",
       "sourceIds": [
         "usgs-gazetteer-statio-tranquillitatis"
+      ]
+    },
+    {
+      "license": "Public domain (karta från 1700-talet; Library of Congress anger inga begränsningar)",
+      "sourceIds": [
+        "loc-bowles-world-1791",
+        "loc-delisle-canada-1718",
+        "loc-fritz-maranon-1707",
+        "loc-orinoco-1732",
+        "loc-vancouver-nw-america-1778"
       ]
     },
     {
