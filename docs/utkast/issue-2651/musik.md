@@ -4,7 +4,7 @@
 
 ## Kortfattat
 
-- **15 kandidater plus 6 reserver.** Varje rad har en källa som öppnades 2026-12-18 (engelska Wikipedia, sidan hämtad direkt från molnet). Wikipedia är sekundärkälla; bygget (#3712) letar en andra källa där det går och lämnar annars raden på `source-checked` med en källa.
+- **15 kandidater plus 5 reserver.** Varje rad har en källa som öppnades 2026-12-18 (engelska Wikipedia, sidan hämtad direkt från molnet). Wikipedia är sekundärkälla; bygget (#3712) letar en andra källa där det går och lämnar annars raden på `source-checked` med en källa.
 - **Kvoten uppfylls:** Europa 3 (högst 5), Asien 5 (minst 3), Afrika 3 (minst 3), Amerika 3 (minst 2), Oceanien 1 (minst 1). **Före 1500:** sex av femton (kravet är minst fem).
 - **Dubbletter:** jämfört mot `data/events.json` 2026-12-18. Redan i repot finns personposterna för Bach, Mozart, Beethoven och Elvis, händelserna om Beethovens nionde, Peking-operan, zaju, Khediveoperan, Sydneyoperan, de estniska och lettiska sångfestivalerna, Đông Sơn-trummorna och Setukesernas sång. Ingen av kandidaterna nedan finns där.
 - **Bara dateringar som sidan ger.** Där sidan anger ett spann eller en tradition utan exakt år ligger posten på spann eller landnivå, och osäkerheten skrivs öppet.
@@ -34,7 +34,7 @@
 
 **Fördelning:** Europa M4, M7, M8 (3), Asien M1, M2, M3, M5, M14 (5), Afrika M6, M12, M15 (3), Amerika M9, M10, M11 (3), Oceanien M13 (1). **Före 1500:** M1–M6 (sex av femton; kravet är minst fem).
 
-## Reserver (6)
+## Reserver (5)
 
 | Nr | Kandidat | År | Världsdel | Anmärkning |
 |---:|---|---|---|---|
@@ -43,7 +43,6 @@
 | M18 | Gamelan på Unescos lista | 15 december 2021 | Asien | Indonesisk ensemble; sidan anger också en myt om ursprunget (cirka 230), som inte duger som datering. |
 | M19 | Mbira | tusentals år (spann) | Afrika | Sidan ger bara att lamellofoner funnits i tusentals år; ingen daterbar händelse. |
 | M20 | Gagaku | oklart | Asien | Sidans text är en översättning från japanska Wikipedia med varning om kvalitet; inte öppnad som underlag. |
-| M21 | Beethovens nionde, Bach m.fl. | | Europa | Finns redan i data. |
 
 ## Begränsningar
 
