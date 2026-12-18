@@ -1610,5 +1610,15 @@
   "speciesCompare.shapeCaption": "Silueta a {cm} cm (mitad del intervalo)",
   "speciesCompare.shapeKey": "Siluetas esquemáticas con la misma forma corporal para todas las especies, en la misma escala de estatura (0–200 cm). Silueta gris: {label}. Silueta de color: la especie, a escala de la mitad de su intervalo. El texto de la tabla prevalece sobre la imagen.",
   "layers.domainOff": "No se aplica a la historia de la Tierra",
-  "route.mode.ship": "Medio de transporte: barco (documentado en las fuentes)"
+  "route.mode.ship": "Medio de transporte: barco (documentado en las fuentes)",
+  "journey.title": "El viaje a la Luna y de vuelta",
+  "journey.schematic": "Trayectoria esquemática, sin escala: los tamaños de la Tierra y la Luna y la distancia entre ellas no son reales.",
+  "journey.alt": "Imagen esquemática del viaje: una trayectoria de la Tierra a la Luna y otra de vuelta. Los pasos de la lista bajo la imagen describen el viaje.",
+  "journey.earth": "Tierra",
+  "journey.moon": "Luna",
+  "journey.prev": "Paso anterior",
+  "journey.next": "Paso siguiente",
+  "journey.play": "Reproducir el viaje",
+  "journey.pause": "Pausar",
+  "journey.stepLabel": "Paso {n}: {title}"
 }

@@ -1,9 +1,122 @@
 {
   "schema": "historia-globen/moments@1",
-  "notes": "Ögonblick (#454, #2605): ett kort sken på kartan vid en händelse, som besökaren själv startar med knappen Spela ögonblick i faktarutan. Filen innehåller inga fakta och inga texter: händelsens plats och årtal kommer ur events.json, knapptexterna ur data/ui/. Typen pulse är en ring som sprider sig från platsen; duration är hur många millisekunder den pågår och replay om den går att spela igen. Prototypen har tre händelser från tre världsdelar.",
+  "notes": "Ögonblick (#454, #2605): ett kort sken på kartan vid en händelse, som besökaren själv startar med knappen Spela ögonblick i faktarutan. Ögonblicken (moments) innehåller inga fakta och inga texter: händelsens plats och årtal kommer ur events.json, knapptexterna ur data/ui/. Färderna (journeys, #2607) är schematiska banor i månvyn med steg som har tid (UTC), text på fem språk och en källa. Typen pulse är en ring som sprider sig från platsen; duration är hur många millisekunder den pågår och replay om den går att spela igen. Prototypen har tre händelser från tre världsdelar.",
   "moments": [
     { "event": "cheopspyramiden", "type": "pulse", "duration": 1800, "replay": true },
     { "event": "terrakottaarmen", "type": "pulse", "duration": 1800, "replay": true },
     { "event": "apollo-11", "type": "pulse", "duration": 1800, "replay": true }
+  ],
+  "journeys": [
+    {
+      "event": "apollo-11",
+      "review": "source-checked",
+      "sources": [
+        "nasa-apollo11-sp4029"
+      ],
+      "note": {
+        "sv": "Tiderna är UTC (världstid) och kommer ur NASA:s sammanfattning av Apollo 11 (SP-4029). Månbanans datum räknas ur flygtiden (75 timmar 49 minuter efter uppskjutningen kl. 13.32 UTC den 16 juli).",
+        "en": "Times are UTC and come from NASA’s summary of Apollo 11 (SP-4029). The date of lunar orbit is worked out from the elapsed flight time (75 hours 49 minutes after the 13:32 UTC launch on 16 July).",
+        "de": "Die Zeiten sind UTC und stammen aus der NASA-Zusammenfassung zu Apollo 11 (SP-4029). Das Datum der Mondumlaufbahn ist aus der Flugzeit errechnet (75 Stunden 49 Minuten nach dem Start um 13:32 UTC am 16. Juli).",
+        "es": "Las horas son UTC y proceden del resumen de la NASA sobre el Apolo 11 (SP-4029). La fecha de la órbita lunar se calcula a partir del tiempo de vuelo (75 horas y 49 minutos después del lanzamiento, a las 13:32 UTC del 16 de julio).",
+        "fr": "Les heures sont en UTC et proviennent du résumé de la NASA sur Apollo 11 (SP-4029). La date de l’orbite lunaire est calculée à partir du temps de vol (75 heures et 49 minutes après le lancement à 13 h 32 UTC le 16 juillet)."
+      },
+      "stages": [
+        {
+          "id": "uppskjutning",
+          "at": "launch",
+          "utc": "1969-07-16T13:32:00Z",
+          "title": {
+            "sv": "Uppskjutning",
+            "en": "Launch",
+            "de": "Start",
+            "es": "Lanzamiento",
+            "fr": "Lancement"
+          },
+          "text": {
+            "sv": "En Saturn V-raket lyfter från Kennedy Space Center i Florida med Armstrong, Collins och Aldrin. Först går farkosten in i en bana runt jorden; efter ett och ett halvt varv startas motorn igen och färden mot månen börjar.",
+            "en": "A Saturn V rocket lifts off from Kennedy Space Center in Florida with Armstrong, Collins and Aldrin. The spacecraft first enters orbit around the Earth; after one and a half orbits the engine is fired again and the journey to the Moon begins.",
+            "de": "Eine Saturn-V-Rakete hebt mit Armstrong, Collins und Aldrin vom Kennedy Space Center in Florida ab. Das Raumschiff geht zunächst in eine Erdumlaufbahn; nach anderthalb Umläufen wird das Triebwerk erneut gezündet, und die Reise zum Mond beginnt.",
+            "es": "Un cohete Saturno V despega del Centro Espacial Kennedy, en Florida, con Armstrong, Collins y Aldrin. La nave entra primero en órbita alrededor de la Tierra; tras una órbita y media se vuelve a encender el motor y comienza el viaje a la Luna.",
+            "fr": "Une fusée Saturn V décolle du Centre spatial Kennedy, en Floride, avec Armstrong, Collins et Aldrin. Le vaisseau se place d’abord en orbite autour de la Terre ; après un tour et demi, le moteur est rallumé et le voyage vers la Lune commence."
+          }
+        },
+        {
+          "id": "manbana",
+          "at": "orbit",
+          "utc": "1969-07-19",
+          "title": {
+            "sv": "Månbana",
+            "en": "Lunar orbit",
+            "de": "Mondumlaufbahn",
+            "es": "Órbita lunar",
+            "fr": "Orbite lunaire"
+          },
+          "text": {
+            "sv": "Efter ungefär tre dygn på väg mot månen bromsas farkosten med sin huvudmotor och går in i en bana runt månen, 75 timmar och 49 minuter efter uppskjutningen.",
+            "en": "After about three days on its way to the Moon, the spacecraft brakes with its main engine and enters orbit around the Moon, 75 hours and 49 minutes after launch.",
+            "de": "Nach etwa drei Tagen auf dem Weg zum Mond bremst das Raumschiff mit seinem Haupttriebwerk ab und geht 75 Stunden und 49 Minuten nach dem Start in eine Mondumlaufbahn.",
+            "es": "Tras unos tres días de viaje hacia la Luna, la nave frena con su motor principal y entra en órbita lunar 75 horas y 49 minutos después del lanzamiento.",
+            "fr": "Après environ trois jours de trajet vers la Lune, le vaisseau freine avec son moteur principal et se place en orbite lunaire, 75 heures et 49 minutes après le lancement."
+          }
+        },
+        {
+          "id": "landning",
+          "at": "landing",
+          "utc": "1969-07-20T20:17:00Z",
+          "title": {
+            "sv": "Landning",
+            "en": "Landing",
+            "de": "Landung",
+            "es": "Alunizaje",
+            "fr": "Alunissage"
+          },
+          "text": {
+            "sv": "Månlandaren Eagle med Armstrong och Aldrin landar i Stillhetens hav (Mare Tranquillitatis). Collins stannar kvar i Columbia i bana runt månen.",
+            "en": "The lunar module Eagle, with Armstrong and Aldrin, lands in the Sea of Tranquility (Mare Tranquillitatis). Collins stays in orbit around the Moon in Columbia.",
+            "de": "Die Mondlandefähre Eagle mit Armstrong und Aldrin landet im Meer der Ruhe (Mare Tranquillitatis). Collins bleibt in der Columbia in der Mondumlaufbahn.",
+            "es": "El módulo lunar Eagle, con Armstrong y Aldrin, aterriza en el Mar de la Tranquilidad (Mare Tranquillitatis). Collins permanece en órbita lunar a bordo del Columbia.",
+            "fr": "Le module lunaire Eagle, avec Armstrong et Aldrin, se pose dans la mer de la Tranquillité (Mare Tranquillitatis). Collins reste en orbite autour de la Lune à bord de Columbia."
+          }
+        },
+        {
+          "id": "forsta-steget",
+          "at": "surface",
+          "utc": "1969-07-21T02:56:00Z",
+          "title": {
+            "sv": "Första steget",
+            "en": "First step",
+            "de": "Erster Schritt",
+            "es": "Primer paso",
+            "fr": "Premier pas"
+          },
+          "text": {
+            "sv": "Armstrong sätter foten på månytan, första gången en människa står på en annan himlakropp. Hans första ord där återges olika i källorna; se noten under händelsen. I USA:s östra tidszon (sommartid, EDT) var klockan 22.56 den 20 juli.",
+            "en": "Armstrong steps onto the surface of the Moon, the first time a human being stands on another world. The sources give his first words there in different versions; see the note under the event. In the US Eastern time zone (daylight time, EDT) it was 22:56 on 20 July.",
+            "de": "Armstrong betritt die Mondoberfläche, zum ersten Mal steht ein Mensch auf einem anderen Himmelskörper. Seine ersten Worte dort werden in den Quellen unterschiedlich wiedergegeben; siehe die Anmerkung unter dem Ereignis. In der östlichen US-Zeitzone (Sommerzeit, EDT) war es am 20. Juli 22:56 Uhr.",
+            "es": "Armstrong pisa la superficie de la Luna, la primera vez que un ser humano está en otro cuerpo celeste. Las fuentes recogen sus primeras palabras allí en versiones distintas; véase la nota bajo el suceso. En la zona horaria del este de EE. UU. (hora de verano, EDT) eran las 22:56 del 20 de julio.",
+            "fr": "Armstrong pose le pied sur le sol lunaire, la première fois qu’un être humain se tient sur un autre astre. Les sources rapportent ses premiers mots de façons différentes ; voir la note sous l’événement. Dans le fuseau horaire de l’Est des États-Unis (heure d’été, EDT), il était 22 h 56 le 20 juillet."
+          }
+        },
+        {
+          "id": "hemkomst",
+          "at": "splashdown",
+          "utc": "1969-07-24T16:50:00Z",
+          "title": {
+            "sv": "Hemkomst",
+            "en": "Return",
+            "de": "Rückkehr",
+            "es": "Regreso",
+            "fr": "Retour"
+          },
+          "text": {
+            "sv": "Efter start från månen den 21 juli och ytterligare några dygn i rymden landar kommandomodulen med fallskärmar i Stilla havet, nära bärgningsfartyget USS Hornet.",
+            "en": "After leaving the Moon on 21 July and a few more days in space, the command module splashes down on parachutes in the Pacific Ocean, near the recovery ship USS Hornet.",
+            "de": "Nach dem Start vom Mond am 21. Juli und einigen weiteren Tagen im All wassert die Kommandokapsel an Fallschirmen im Pazifik, nahe dem Bergungsschiff USS Hornet.",
+            "es": "Tras despegar de la Luna el 21 de julio y pasar unos días más en el espacio, el módulo de mando amerriza con paracaídas en el océano Pacífico, cerca del buque de recuperación USS Hornet.",
+            "fr": "Après avoir quitté la Lune le 21 juillet et passé encore quelques jours dans l’espace, le module de commande amerrit sous ses parachutes dans l’océan Pacifique, près du navire de récupération USS Hornet."
+          }
+        }
+      ]
+    }
   ]
 }

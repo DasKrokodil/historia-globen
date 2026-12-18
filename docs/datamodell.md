@@ -897,6 +897,11 @@ Datamodellen för Dagens citat ([beslut 2026-12-03](beslut/2026-12-03-dagens-cit
   - `duration`: hur länge ringen spelas, i millisekunder (500–4000). Efter tiden står en stilla markering kvar.
   - `replay`: om ögonblicket går att spela om (knappen heter då Spela om ögonblicket i stället för att vara inaktiv).
 - Prototypens tre händelser, från tre världsdelar: `cheopspyramiden` (Giza, Afrika), `terrakottaarmen` (Lintong vid Xi'an, Asien) och `apollo-11` (Kennedy Space Center, Nordamerika). Apollo 11 har också Visa på månen (`rymd.json`); de två knapparna ligger bredvid varandra.
+- `journeys[]` (#2607, [beslut 2026-12-18](beslut/2026-12-18-apollo-farden-2607.md)): schematiska färder som visas i månvyns dialog (`js/ui/farden.js`), högst en per händelse. Till skillnad från `moments[]` innehåller de fakta, och följer därför källpolicyn:
+  - `event`: händelsens id. `review` (`draft`, `source-checked`, `two-sources`) och `sources` (id:n i `sources.json`, minst en; de ska också stå i händelsens egna källor).
+  - `note`: text på alla fem språken om vad tiderna är och hur något räknats fram.
+  - `stages[]` (2–8 steg, i tidsordning): `id`, `at` (var bilden placerar steget: `launch`, `orbit`, `landing`, `surface` eller `splashdown`), `utc` (`ÅÅÅÅ-MM-DD` eller `ÅÅÅÅ-MM-DDTHH:MM:SSZ`, världstid), `title` och `text` på alla fem språken.
+  - Banan är en schematisk bild och märks så (`journey.schematic` i `data/ui/`); den visar inga avstånd eller storlekar.
 - `scripts/validate-site.py` kontrollerar schemat, att varje `event` finns i `events.json` och har en punkt, och att en händelse bara har ett ögonblick. `scripts/build-site.sh` kopierar filen om den finns.
 
 ## `upptackt.json`: upptäcktsvyn (#101)
