@@ -1610,6 +1610,7 @@
   "speciesCompare.shapeCaption": "Outline at {cm} cm (middle of the range)",
   "speciesCompare.shapeKey": "Schematic outlines with the same body shape for every species, on the same height scale (0–200 cm). Grey outline: {label}. Coloured outline: the species, scaled to the middle of its range. The text in the table takes precedence over the picture.",
   "layers.domainOff": "Does not apply to Earth’s history",
+  "route.mode.ship": "Mode of travel: ship (documented in the sources)",
   "journey.title": "The journey to the Moon and back",
   "journey.schematic": "Schematic path, not to scale: the sizes of the Earth and the Moon and the distance between them are not real.",
   "journey.alt": "Schematic picture of the journey: a path from the Earth to the Moon and a path back. The steps in the list below the picture describe the journey.",
