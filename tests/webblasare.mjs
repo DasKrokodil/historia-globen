@@ -17212,6 +17212,40 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Jordens läge, den dolda förhandsvisningen (#3778): ?geologi=1&ma=252 monterar jordens tidsreglage i tidsraden. Utan ?geologi=1 finns det inte.
+  await check('jordens läge: förhandsvisningen ?geologi=1 visar "cirka N miljoner år sedan", steg och uppspelning, och finns inte utan flaggan (#3778)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      await cpAw.goto(`${BASE}#y=2000`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await cp.locator('#geo-slider').count()) throw new Error('reglaget finns utan ?geologi=1');
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?geologi=1&ma=252#y=2000`);
+      await cp.waitForSelector('#geo-slider .geo-readout', { timeout: T.load });
+      const text = () => cp.evaluate(() => document.querySelector('#geo-slider .geo-readout').textContent.trim());
+      const first = await text();
+      if (!/252/.test(first)) throw new Error(`tidsraden säger ${JSON.stringify(first)}, väntade 252`);
+      const path = await cp.evaluate(() => document.querySelector('#geo-slider .geo-path').textContent);
+      if (!/Mesozoikum|Paleozoikum/.test(path)) throw new Error(`enheterna: ${path}`);
+      if (await cp.evaluate(() => getComputedStyle(document.getElementById('track')).display) !== 'none') throw new Error('människans tidsreglage syns i förhandsvisningen');
+      await cp.click('#geo-slider .geo-step[data-step="10"]');
+      await cp.waitForFunction(old => document.querySelector('#geo-slider .geo-readout').textContent.trim() !== old, first, { timeout: T.step });
+      const second = await text();
+      await cp.click('#geo-slider .geo-play');
+      await cp.waitForFunction(old => document.querySelector('#geo-slider .geo-readout').textContent.trim() !== old, second, { timeout: T.step });
+      await cp.click('#geo-slider .geo-play');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `tidsraden "${first}" → "${second}", uppspelning går, människans reglage dolt`;
+    } finally { await cp.close(); }
+  });
+
   // Skog förr (#3798): pollenskogen i Europa, 25 tidsfönster. Texterna läses ur datan; testet hittar inte på några egna.
   await check('skog förr: rätt fönster per år, märket i rubriken, klasser och randiga rutor med ord, kredit, ingen bild före 9751 f.Kr. eller efter 1949 och att bilden ritas (#3798)', async () => {
     const cp = await context.newPage();

@@ -64,11 +64,8 @@ import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView
 import { TeacherGuide } from './ui/teacher.js';
 import { createSurfaces } from './surfaces.js';
 import { areaAt } from './area-lookup.js';
-// Jordens skalpost, spelare och reglage (#3778): ännu inte använda av gränssnittet (jordens läge är avstängt, GEOLOGIC_ENABLED i state.js).
-// Importen gör att filen följer med i dist/ och granskas av valideringen; den ritar och ändrar ingenting.
-import { buildGeologicScale } from './jordens-skala.js'; // eslint-disable-line no-unused-vars
-import { GeologicPlayer } from './jordens-spelare.js'; // eslint-disable-line no-unused-vars
-import { GeologicSlider } from './ui/jordens-reglage.js'; // eslint-disable-line no-unused-vars
+// Jordens läge (#3778): den dolda förhandsvisningen ?geologi=1; jordens läge är i övrigt avstängt (GEOLOGIC_ENABLED i state.js)
+import { geologicPreview, mountGeologicPreview } from './geologic-preview.js';
 
 const $ = id => document.getElementById(id);
 
@@ -1163,6 +1160,10 @@ async function start() {
   const address = createAddress(app);
   app.address = address;
   await address.start();
+  // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
+  if (geologicPreview(location.search)) {
+    try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
+  }
   // Språkbytet (#3410) laddar om sidan: Platt karta, som adressen inte bär, öppnas igen (Upptäcktsresor står i adressens l=)
   if (takeReturnView()?.flat) app.viewMode.setSurface('flat');
   // Startvyn (#2559) är kortet och dess egna händelser: står sidan i den när adressen är läst (nytt besök, eller en länk eller ett
