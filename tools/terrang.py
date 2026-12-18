@@ -9,7 +9,8 @@ Vatten är en jämn grå ton. Landet inom bilden maskas därför mot Natural Ear
 grundkartan och data/vatten.json ritar), inte mot gråtonen: en slätt är lika grå som vatten.
 
 Vad verktyget gör för varje plats i PLATSER:
-  1. Ramen runt platsen: ortnamn.frame(plats, PLATSER[plats]) [väst, syd, öst, nord], samma beräkning som ortnamn och vatten.
+  1. Ramen runt platsen: ortnamn.frame(plats, PLATSER[plats]) [väst, syd, öst, nord], samma beräkning som ortnamn och vatten. Ramen klipps vid ±180°
+     (en ö nära datumlinjen får en kant där) och Australien räknas ur en egen ruta, RUTA (#4015).
   2. Beskär reliefbilden till ramen och räknar om den till bildpunkter per grad (PPD) som ger högst LONG_SIDE bildpunkter på längsta
      sidan och högst MAX_UPSCALE gånger källans upplösning. Bilden är ekvirektangulär: en grad i öst–väst och en grad i nord–syd är
      lika många bildpunkter, och platsens karta sträcker den med cos(mittbredden) som resten av kartan.
@@ -270,9 +271,26 @@ def save(rgba, path, w, h, quality=QUALITY):
     Image.fromarray(rgba, 'RGBA').resize((w, h), Image.LANCZOS).save(path, 'WEBP', quality=quality, alpha_quality=ALPHA_QUALITY, method=6)
 
 
+# Platser vars ram räknas ur en egen ruta [väst, syd, öst, nord] i stället för hela gränsen (#4015). Australiens gräns har med
+# Macquarieön (54,7° S) och Torres sund, vilket gjorde ramen 94° × 89° med 13 px/grad; rutan är fastlandet och Tasmanien.
+# Marginalen står i PLATSER som för andra: 0,08 ger cirka 25 px/grad. Ramen är en ruta för skivan, inte platsens gräns.
+RUTA = {'australien': [112.9, -43.7, 153.7, -10.0]}
+RUTA_PLATSER = {'australien': 0.08}
+
+
 def ram(place, pid):
-    """Ramen [väst, syd, öst, nord] avrundad som den skrivs i data/bildlager.json."""
-    return [round(v, 3) for v in ortnamn.frame(place, PLATSER.get(pid, MARGINAL))[0]]
+    """Ramen [väst, syd, öst, nord] avrundad som den skrivs i data/bildlager.json. Ligger platsens egen ruta inom ±180° men ramen
+    sticker ut över datumlinjen klipps ramen vid ±180° (#4015; reliefbilden går bara till 180). En plats som själv korsar datumlinjen
+    (Aotearoa) ger en ram över 180 som före, och hoppas över (over_datumlinjen)."""
+    if pid in RUTA:
+        w, s, e, n = RUTA[pid]
+        egen = {'boundary': {'geometry': {'coordinates': [[[[w, s], [e, s], [e, n], [w, n], [w, s]]]]}}}
+        fr, ruta, _ = ortnamn.frame(egen, RUTA_PLATSER.get(pid, MARGINAL))
+    else:
+        fr, ruta, _ = ortnamn.frame(place, PLATSER.get(pid, MARGINAL))
+    if -180 <= ruta[0] and ruta[2] <= 180:
+        fr = [max(-180.0, fr[0]), fr[1], min(180.0, fr[2]), fr[3]]
+    return [round(v, 3) for v in fr]
 
 
 def langsta_sida(fr):
@@ -300,7 +318,8 @@ def markstorlek(plats):
 
 
 def over_datumlinjen(fr):
-    """Ligger ramen [väst, syd, öst, nord] utanför reliefbilden i längd (över datumlinjen)? Sådana ramar delas i två skivor, vilket inte är byggt."""
+    """Ligger ramen [väst, syd, öst, nord] utanför reliefbilden i längd (över datumlinjen)? Det gäller bara platser som själva korsar
+    datumlinjen; andra ramar klipps vid ±180° i ram() (#4015). Sådana ramar delas i två skivor, vilket inte är byggt."""
     return fr[0] < -180 or fr[2] > 180
 
 
