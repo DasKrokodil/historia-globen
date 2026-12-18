@@ -9836,13 +9836,13 @@
     {"id": "wp-battle-of-okinawa", "title": "Battle of Okinawa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Okinawa", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-battle-of-hue", "title": "Battle of Huế – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Hu%E1%BA%BF", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-sanxingdui", "title": "Sanxingdui – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sanxingdui", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "biome6000", "title": "BIOME 6000 DB classified plotfile version 1 (Harrison 2017, University of Reading)", "url": "https://doi.org/10.17864/1947.99", "license": "CC BY 4.0", "checked": "2026-12-18"},
     {"id": "wp-anji-bridge", "title": "Anji Bridge – Wikipedia", "url": "https://en.wikipedia.org/wiki/Anji_Bridge", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-bulguksa", "title": "Bulguksa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bulguksa", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-seokguram", "title": "Seokguram – Wikipedia", "url": "https://en.wikipedia.org/wiki/Seokguram", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-tehran-conference", "title": "Tehran Conference – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tehran_Conference", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-battle-of-tel-el-kebir", "title": "Battle of Tel El Kebir – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Tell_El_Kebir", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-battle-of-isly", "title": "Battle of Isly – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Isly", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-siege-of-petropavlovsk", "title": "Siege of Petropavlovsk – Wikipedia", "url": "https://en.wikipedia.org/wiki/Siege_of_Petropavlovsk", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "biome6000", "title": "BIOME 6000 DB classified plotfile version 1 (Harrison 2017, University of Reading)", "url": "https://doi.org/10.17864/1947.99", "license": "CC BY 4.0", "checked": "2026-12-18"}
+    {"id": "wp-siege-of-petropavlovsk", "title": "Siege of Petropavlovsk – Wikipedia", "url": "https://en.wikipedia.org/wiki/Siege_of_Petropavlovsk", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }
