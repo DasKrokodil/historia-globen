@@ -660,6 +660,7 @@
         "homo-erectus",
         "homo-floresiensis",
         "homo-luzonensis",
+        "homo-naledi",
         "sapiens",
         "neandertalare",
         "arkaisk-manniska"
@@ -668,6 +669,8 @@
       "sources": [
         "curnoe-2025-gua-dagang",
         "detroit-2019-homo-luzonensis",
+        "dirks-2017-dinaledi",
+        "elife-berger-2015",
         "harvati-2022-homo-mlp",
         "heydari-guran-2021-bawa-yawan",
         "indriati-2011-solo-terrace",

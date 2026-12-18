@@ -42,7 +42,7 @@ export function entry(app) {
     start: s.start, end: s.end ?? s.start, find: s.find, dating: s.dating, note: s.note, size: s.size, sources: s.sources ?? [],
     span: formatYearSpan(s.start, s.end ?? s.start), year: clampYear(s.start, { from: MIN_YEAR, to: MAX_YEAR }), before: s.start < MIN_YEAR }));
   // Samma axel för hela temat, oberoende av urval. Äldsta fyndet avrundas uppåt till en gällande siffra;
-  // högra kanten är minst förhistoriens befintliga skalbyte. Med dagens data: 300 000–10 000 f.Kr. (#3724).
+  // högra kanten är minst förhistoriens befintliga skalbyte. Med dagens data: 400 000–10 000 f.Kr. (#3724; äldsta fyndet är H. naledi, cirka 335 000 år).
   const speciesAxis = f => {
     const oldest = 1 - Math.min(...f.species.map(s => s.start));
     const unit = 10 ** Math.floor(Math.log10(oldest));

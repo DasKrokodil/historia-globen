@@ -14,6 +14,6 @@ DasKrokodil svarade ja på frågorna 2–6 i förstudien för #1877 (se [2026-12
 
 ## Inte gjort
 
-- *Homo naledi* har ingen post i `data/arter.json`; att lägga till en art är ett eget beslut. Måttet (Jungers m.fl. 2016) ligger under "All rights reserved" och används inte.
+- *Homo naledi* lades till som egen art i ett separat steg, se [2026-12-18-homo-naledi-3725.md](2026-12-18-homo-naledi-3725.md).
 - Jungers m.fl. 2016 ger 27,5 kg och 1,05 m för LB1 men är inte öppen licens, så Smithsonians siffror används; de skiljer sig (30 kg, 106 cm). Skillnaden är en vanlig osäkerhet i uppskattningar och ska ses i batchgranskningen före release (`forhistoriker`).
 - Vikt påverkar inte konturens bredd.
