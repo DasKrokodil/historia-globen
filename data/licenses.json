@@ -8899,6 +8899,7 @@
         "citat-haiti-slaveriet-1805",
         "citat-he-whakaputanga-rongo",
         "citat-jacobs-ingen-fiktion",
+        "citat-lazarus-new-colossus",
         "citat-lei-aurea-artikel-ett",
         "citat-liliuokalani-kronjorden",
         "citat-nya-zeeland-petitionen",
@@ -8910,6 +8911,7 @@
         "citat-vergilius-minnet",
         "citat-wells-southern-horrors",
         "citat-wheatley-fantasin",
+        "citat-wollstonecraft-vindication",
         "citat-zitkala-sa-fri-som-vinden",
         "clapperton-1828-narrative-band-2",
         "commons-bild-228-handelsen",
@@ -11189,6 +11191,12 @@
       "license": "Public domain (verket); sidans licens inte angiven, bara länkad",
       "sourceIds": [
         "latinlibrary-augustinus-confessiones-1"
+      ]
+    },
+    {
+      "license": "Public domain (verket); skanningen bara länkad",
+      "sourceIds": [
+        "ia-wollstonecraft-vindication-1792"
       ]
     },
     {
