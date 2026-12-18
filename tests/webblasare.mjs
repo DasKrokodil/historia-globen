@@ -19758,7 +19758,7 @@ async function run(browser, vp) {
         if (!groups || await form.getByRole('heading', { level: 2 }).count() !== groups || !snapshot.includes('[level=2]')) throw new Error(`${lang}: epokgrupperna saknar rubriker`);
         for (const button of await pp.locator('.range-preset').all()) {
           const name = await button.ariaSnapshot();
-          const years = name.match(/\d+/g) ?? [];
+          const years = name.replace(/(\d)[\s\u00a0\u202f.,](?=\d{3}\b)/g, '$1').match(/\d+/g) ?? []; // tusentalsavgränsare bort, så att 100 000 och 25 000 inte räknas som två 000 (#1343)
           if (new Set(years).size !== years.length) throw new Error(`${lang}: upprepade årtal i ${name}`);
         }
         // En knapp utan år i namnet behåller datumen och förklaringen om klippningen.
@@ -19858,7 +19858,7 @@ async function run(browser, vp) {
       await openForm();
       const { min: firstYear } = await timelineBounds(tp);
       const stone = await text('[data-period="nordisk-stenalder"] .range-preset-years');
-      if (!stone.replace(/\s/g, ' ').startsWith('12 000–1700 f.Kr.')) throw new Error(`stenåldern säger ${stone}`);
+      if (!stone.replace(/\s/g, ' ').startsWith('Norden · cirka 12 000–1700 f.Kr.')) throw new Error(`stenåldern säger ${stone}`); // region och cirka sedan #1343
       const today = await text('[data-period="demokratisering-globalisering-1900-"] .range-preset-years');
       if (!/^1900–\d{4} · /.test(today)) throw new Error(`1900 till nutid säger ${today}`);
       await tp.click('[data-period="nordisk-stenalder"]');

@@ -20,7 +20,7 @@ Läs detta först och sök sedan upp det avsnitt du behöver.
 - `funfacts.json` – fun facts kopplade till händelser.
 - `missuppfattningar.json` (#838) – vanliga historiska missuppfattningar.
 - `quiz.json` (#846) – quizets tidsfrågor, som bara pekar på händelser.
-- `perioder.json` (#845, #476) – epoker och perioder, som indelningar med årtal och källa; indelningarna `lgr22`, `norden-forntid`, `antiken` och `industrialiseringen`.
+- `perioder.json` (#845, #476) – epoker och perioder, som indelningar med årtal och källa; indelningarna `manniskans-forhistoria` (först, #1343), `lgr22`, `norden-forntid`, `antiken`, `industrialiseringen` och `jordbrukets-borjan`.
 - `teman.json` (#398) – teman som namngivna urval av befintliga händelser; filen finns sedan bygget (#962), innehåller första temat, teknik (#105, 2026-11-11).
 - `sources.json` – källregistret.
 - `empires/` – riken: registret, faktarutor och rikenas fält.
@@ -205,6 +205,7 @@ Namngivna epoker som data, så att tidsålderstext, bildstilar och snabbknappar 
 | `edtf` | Osäkerhet som i `events`: `0800~/1500~` (ungefärliga gränser) och `1900~/..` för en öppen period |
 | `grades` | Valfritt: årskurser i läroplanen (`4–6`, `7–9`) |
 | `name` | Namn på fem språk. I `lgr22` är det våra egna korta formuleringar (inte Skolverkets rubriker, `docs/beslut/2026-11-08-epoknamn-egna-formuleringar.md`) med årtalen i namnet; en översättning ändrar aldrig årtalen |
+| `region` | Valfritt (#1343): text på fem språk som står först i knappens årsrad ("Norden", "Levanten", "Hela världen"), så att ingen knapp läses som global. Obligatorisk i indelningen `manniskans-forhistoria` och för Nordens forntid (`tests/period-range.test.mjs`) |
 | `note` | Valfritt: text på fem språk när källorna är oense (till exempel järnålderns slut), visas bredvid epoken |
 | `sources`, `review` | Som för händelser. Gränserna står i läroplanstexten eller på museets sidor; ingen text är kopierad |
 

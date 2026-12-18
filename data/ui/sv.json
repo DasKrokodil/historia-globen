@@ -806,6 +806,7 @@
   "range.blocked": "Ett tidsintervall går inte att välja under en tur, en lektion eller Samtidighetsjakten. Avsluta den först.",
   "range.preset.clipped": "börjar före tidslinjens början",
   "range.preset.today": "till i dag",
+  "range.preset.approx": "cirka {range}",
   "range.at": "under {range}",
   "range.segment": "Tidsintervall",
   "range.count": ["{count} händelse", "{count} händelser"],

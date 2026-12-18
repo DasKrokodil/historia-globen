@@ -2787,6 +2787,7 @@
         "wp-en-california-drought-2011-2017",
         "wp-en-caliphate-of-hamdullahi",
         "wp-en-cape-town-water-crisis",
+        "wp-en-chalcolithic",
         "wp-en-companys-garden",
         "wp-en-crimean-khanate",
         "wp-en-doji-bara-famine",
@@ -2810,6 +2811,7 @@
         "wp-en-great-famine-1876-1878",
         "wp-en-gujin-tushu-jicheng",
         "wp-en-hermannsdenkmal",
+        "wp-en-holocene",
         "wp-en-irish-famine-1740",
         "wp-en-kabuki",
         "wp-en-kaitai-shinsho",
@@ -2823,11 +2825,16 @@
         "wp-en-lunda-empire",
         "wp-en-majeerteen-sultanate",
         "wp-en-makassan-contact-with-australia",
+        "wp-en-mesolithic",
+        "wp-en-middle-stone-age",
         "wp-en-national-foundation-day-japan",
+        "wp-en-neolithic",
         "wp-en-nobel-prize",
         "wp-en-nogai-horde",
         "wp-en-oku-no-hosomichi",
+        "wp-en-paleolithic",
         "wp-en-pedro-paez",
+        "wp-en-pleistocene",
         "wp-en-refugee-convention",
         "wp-en-regency-of-algiers",
         "wp-en-rock-art-of-alta",
@@ -8043,7 +8050,8 @@
         "wd-ilin-island",
         "wd-la-mojarra",
         "wd-la-tolita",
-        "wd-lawley-river"
+        "wd-lawley-river",
+        "wikidata-forhistoriska-epoker"
       ]
     },
     {

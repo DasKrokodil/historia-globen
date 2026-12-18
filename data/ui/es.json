@@ -1063,6 +1063,7 @@
   "range.blocked": "No se puede elegir un intervalo de tiempo durante un recorrido, una lección o la búsqueda de simultaneidad. Termínelo primero.",
   "range.preset.clipped": "comienza antes del inicio de la línea de tiempo",
   "range.preset.today": "hasta hoy",
+  "range.preset.approx": "hacia {range}",
   "range.at": "durante {range}",
   "range.segment": "Intervalo de tiempo",
   "range.count": ["{count} acontecimiento", "{count} acontecimientos"],
