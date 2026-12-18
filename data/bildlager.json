@@ -1697,6 +1697,143 @@
       ]
     },
     {
+      "id": "biome6000",
+      "kind": "lager",
+      "group": "perspective",
+      "name": {
+        "sv": "Vegetation för 6 000 år sedan (pollen, BIOME 6000)",
+        "en": "Vegetation 6,000 years ago (pollen, BIOME 6000)",
+        "de": "Vegetation vor 6000 Jahren (Pollen, BIOME 6000)",
+        "es": "Vegetación hace 6000 años (polen, BIOME 6000)",
+        "fr": "Végétation il y a 6 000 ans (pollen, BIOME 6000)"
+      },
+      "note": {
+        "sv": "Prickar för pollenprov, inte klimatet och inte en karta; glest utanför Europa och Nordamerika",
+        "en": "Dots for pollen samples, not the climate and not a map; sparse outside Europe and North America",
+        "de": "Punkte für Pollenproben, nicht das Klima und keine Karte; dünn außerhalb Europas und Nordamerikas",
+        "es": "Puntos de muestras de polen, no el clima ni un mapa; escaso fuera de Europa y América del Norte",
+        "fr": "Points d’échantillons de pollen, ni le climat ni une carte ; clairsemé hors d’Europe et d’Amérique du Nord"
+      },
+      "keys": [
+        {
+          "swatch": "bio-1",
+          "text": {
+            "sv": "Tropisk skog",
+            "en": "Tropical forest",
+            "de": "Tropischer Wald",
+            "es": "Bosque tropical",
+            "fr": "Forêt tropicale"
+          }
+        },
+        {
+          "swatch": "bio-2",
+          "text": {
+            "sv": "Varmtempererad skog",
+            "en": "Warm-temperate forest",
+            "de": "Warmgemäßigter Wald",
+            "es": "Bosque templado cálido",
+            "fr": "Forêt tempérée chaude"
+          }
+        },
+        {
+          "swatch": "bio-3",
+          "text": {
+            "sv": "Tempererad skog",
+            "en": "Temperate forest",
+            "de": "Gemäßigter Wald",
+            "es": "Bosque templado",
+            "fr": "Forêt tempérée"
+          }
+        },
+        {
+          "swatch": "bio-4",
+          "text": {
+            "sv": "Boreal skog",
+            "en": "Boreal forest",
+            "de": "Borealer Wald",
+            "es": "Bosque boreal",
+            "fr": "Forêt boréale"
+          }
+        },
+        {
+          "swatch": "bio-5",
+          "text": {
+            "sv": "Savann och torr skog",
+            "en": "Savanna and dry woodland",
+            "de": "Savanne und Trockenwald",
+            "es": "Sabana y bosque seco",
+            "fr": "Savane et forêt sèche"
+          }
+        },
+        {
+          "swatch": "bio-6",
+          "text": {
+            "sv": "Gräsmark och torr buskmark",
+            "en": "Grassland and dry shrubland",
+            "de": "Grasland und trockenes Strauchland",
+            "es": "Pastizal y matorral seco",
+            "fr": "Prairie et brousse sèche"
+          }
+        },
+        {
+          "swatch": "bio-7",
+          "text": {
+            "sv": "Öken",
+            "en": "Desert",
+            "de": "Wüste",
+            "es": "Desierto",
+            "fr": "Désert"
+          }
+        },
+        {
+          "swatch": "bio-8",
+          "text": {
+            "sv": "Tundra",
+            "en": "Tundra",
+            "de": "Tundra",
+            "es": "Tundra",
+            "fr": "Toundra"
+          }
+        }
+      ],
+      "slices": [
+        {
+          "id": "biome6000-6ka",
+          "title": {
+            "sv": "Vegetation för 6 000 år sedan ur pollen: en prick per provplats, inte klimatet och inte en karta",
+            "en": "Vegetation 6,000 years ago from pollen: one dot per sample site, not the climate and not a map",
+            "de": "Vegetation vor 6000 Jahren aus Pollen: ein Punkt je Probenort, nicht das Klima und keine Karte",
+            "es": "Vegetación hace 6000 años a partir de polen: un punto por sitio de muestreo, no el clima ni un mapa",
+            "fr": "Végétation il y a 6 000 ans d’après le pollen : un point par site d’échantillonnage, ni le climat ni une carte"
+          },
+          "format": "raster",
+          "file": "images/lager/biome6000-6ka.webp",
+          "width": 2048,
+          "height": 1024,
+          "from": -4550,
+          "to": -3550,
+          "opacity": 0.95,
+          "caveat": {
+            "sv": "Vegetation för cirka 6 000 år sedan enligt pollen på 1 819 provplatser (BIOME 6000, Harrison 2017). Varje prick är en provplats och färgen är platsens megabiom. Det är vegetationen, inte klimatet, och inte en karta: platser utan prov är tomma, och det betyder inte att där saknades växter. Proven finns där det fanns sjöar och torvmarker och är tätast i Nordamerika, Europa och norra Asien; Sahara, Amazonas, Centralasien och stora delar av Oceanien är nästan tomma. Ingenting är interpolerat. Tidsskivan kallas 6 ka (mellersta holocen); dateringarna skiljer sig mellan regionerna (i Latinamerika anges den som 6 000 radiokolår), och fönstret på tidslinjen, cirka 4550–3550 f.Kr., är ungefärligt.",
+            "en": "Vegetation about 6,000 years ago according to pollen at 1,819 sample sites (BIOME 6000, Harrison 2017). Each dot is a sample site and the colour is the site’s megabiome. This is vegetation, not climate, and not a map: places without samples are empty, which does not mean there were no plants. Samples exist where there were lakes and peat bogs and are densest in North America, Europe and northern Asia; the Sahara, the Amazon, Central Asia and large parts of Oceania are almost empty. Nothing is interpolated. The time slice is called 6 ka (mid-Holocene); the dating differs between regions (in Latin America it is given as 6,000 radiocarbon years), and the window on the timeline, about 4550–3550 BC, is approximate.",
+            "de": "Vegetation vor etwa 6000 Jahren nach Pollen an 1819 Probenorten (BIOME 6000, Harrison 2017). Jeder Punkt ist ein Probenort, die Farbe ist das Megabiom des Ortes. Das ist Vegetation, nicht Klima und keine Karte: Orte ohne Proben sind leer, das heißt nicht, dass dort keine Pflanzen wuchsen. Proben gibt es dort, wo es Seen und Moore gab; am dichtesten sind sie in Nordamerika, Europa und Nordasien, die Sahara, der Amazonas, Zentralasien und große Teile Ozeaniens sind fast leer. Nichts ist interpoliert. Die Zeitscheibe heißt 6 ka (mittleres Holozän); die Datierungen unterscheiden sich zwischen den Regionen (in Lateinamerika werden 6000 Radiokarbonjahre angegeben), und das Fenster auf der Zeitleiste, etwa 4550–3550 v. Chr., ist ungefähr.",
+            "es": "Vegetación hace unos 6000 años según el polen en 1819 sitios de muestreo (BIOME 6000, Harrison 2017). Cada punto es un sitio de muestreo y el color es el megabioma del sitio. Es vegetación, no clima, y no es un mapa: los lugares sin muestras están vacíos, lo que no significa que allí no hubiera plantas. Hay muestras donde había lagos y turberas, y son más densas en América del Norte, Europa y el norte de Asia; el Sáhara, el Amazonas, Asia central y buena parte de Oceanía están casi vacíos. No hay nada interpolado. La rebanada de tiempo se llama 6 ka (Holoceno medio); las dataciones difieren entre regiones (en América Latina se indica como 6000 años radiocarbono), y la ventana de la línea de tiempo, hacia 4550–3550 a. C., es aproximada.",
+            "fr": "Végétation il y a environ 6 000 ans d’après le pollen sur 1 819 sites d’échantillonnage (BIOME 6000, Harrison 2017). Chaque point est un site et la couleur est le mégabiome du site. C’est de la végétation, pas du climat, et pas une carte : les lieux sans échantillon sont vides, ce qui ne signifie pas qu’il n’y avait pas de plantes. Les échantillons se trouvent là où il y avait des lacs et des tourbières et sont les plus denses en Amérique du Nord, en Europe et en Asie du Nord ; le Sahara, l’Amazonie, l’Asie centrale et une grande partie de l’Océanie sont presque vides. Rien n’est interpolé. La tranche de temps s’appelle 6 ka (Holocène moyen) ; les datations diffèrent selon les régions (en Amérique latine elle est donnée en 6 000 années radiocarbone), et la fenêtre sur la frise, vers 4550–3550 av. J.-C., est approximative."
+          },
+          "credit": {
+            "sv": "© University of Reading / Sandy Harrison: BIOME 6000 DB classified plotfile version 1 (2017, https://doi.org/10.17864/1947.99), licens CC BY 4.0. Bearbetat av Historia-globen: bara provplatserna för 6 ka, en prick per plats, färg per megabiom, ritad med tools/biome_bild.py.",
+            "en": "© University of Reading / Sandy Harrison: BIOME 6000 DB classified plotfile version 1 (2017, https://doi.org/10.17864/1947.99), licence CC BY 4.0. Processed by Historia-globen: only the 6 ka sample sites, one dot per site, colour per megabiome, drawn with tools/biome_bild.py.",
+            "de": "© University of Reading / Sandy Harrison: BIOME 6000 DB classified plotfile version 1 (2017, https://doi.org/10.17864/1947.99), Lizenz CC BY 4.0. Bearbeitet von Historia-globen: nur die Probenorte für 6 ka, ein Punkt je Ort, Farbe je Megabiom, gezeichnet mit tools/biome_bild.py.",
+            "es": "© University of Reading / Sandy Harrison: BIOME 6000 DB classified plotfile version 1 (2017, https://doi.org/10.17864/1947.99), licencia CC BY 4.0. Procesado por Historia-globen: solo los sitios de muestreo de 6 ka, un punto por sitio, color por megabioma, dibujado con tools/biome_bild.py.",
+            "fr": "© University of Reading / Sandy Harrison : BIOME 6000 DB classified plotfile version 1 (2017, https://doi.org/10.17864/1947.99), licence CC BY 4.0. Traité par Historia-globen : seulement les sites de 6 ka, un point par site, couleur par mégabiome, dessiné avec tools/biome_bild.py."
+          },
+          "sources": ["biome6000"],
+          "review": "source-checked",
+          "license": "CC BY 4.0, bearbetad"
+        }
+      ]
+    },
+    {
       "id": "terrang",
       "kind": "grund",
       "group": "perspective",

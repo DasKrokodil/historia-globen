@@ -9834,6 +9834,7 @@
     {"id": "wp-battle-of-omdurman", "title": "Battle of Omdurman – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Omdurman", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-battle-of-okinawa", "title": "Battle of Okinawa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Okinawa", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-battle-of-hue", "title": "Battle of Huế – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Hu%E1%BA%BF", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-sanxingdui", "title": "Sanxingdui – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sanxingdui", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-sanxingdui", "title": "Sanxingdui – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sanxingdui", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "biome6000", "title": "BIOME 6000 DB classified plotfile version 1 (Harrison 2017, University of Reading)", "url": "https://doi.org/10.17864/1947.99", "license": "CC BY 4.0", "checked": "2026-12-18"}
   ]
 }

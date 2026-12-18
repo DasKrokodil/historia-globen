@@ -17168,6 +17168,34 @@ async function run(browser, vp) {
     }
   });
 
+  // Vegetation för 6 000 år sedan ur pollen (BIOME 6000, #3803): en prick per provplats. Märket "inte klimatet och inte en karta" står i rubriken,
+  // åtta megabiom i teckenförklaringen, skivan gäller bara fönstret runt år −4050 och bilden ritas utan fel i konsolen.
+  await check('BIOME 6000: märket i rubriken, åtta megabiom i teckenförklaringen, bara i sitt tidsfönster (#3803)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      await cpAw.goto(`${BASE}#y=-4050&l=biome6000`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await cp.waitForFunction(() => document.querySelector('#layer-menu input[data-layer="biome6000"]')?.checked, null, { timeout: T.step });
+      await cp.waitForFunction(() => /inte klimatet och inte en karta/.test(document.querySelector('#religion-legend .rl-title')?.textContent ?? ''), null, { timeout: T.step });
+      await cp.evaluate(() => { const tg = document.querySelector('#religion-legend .rl-toggle'); if (tg?.getAttribute('aria-expanded') === 'false') tg.click(); });
+      await cp.waitForFunction(() => document.querySelectorAll('#religion-legend [data-image-key]').length === 8, null, { timeout: T.step });
+      const keys = await cp.evaluate(() => [...document.querySelectorAll('#religion-legend [data-image-key]')].map(k => ({ key: k.getAttribute('data-image-key'), text: k.textContent.trim(), w: k.querySelector('.swatch')?.getBoundingClientRect().width ?? 0 })));
+      if (keys.some(k => !(k.w > 0) || !k.text)) throw new Error(`teckenförklaringen är ofullständig: ${JSON.stringify(keys)}`);
+      await cp.evaluate(() => { location.hash = '#y=-5000&l=biome6000'; });
+      await cp.waitForFunction(() => !/inte klimatet och inte en karta/.test(document.querySelector('#religion-legend .rl-title')?.textContent ?? ''), null, { timeout: T.step });
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `åtta megabiom i teckenförklaringen (${keys.map(k => k.text).join(', ')}), märket bara vid år −4050`;
+    } finally { await cp.close(); }
+  });
+
   // Skog förr (#3798): pollenskogen i Europa, 25 tidsfönster. Texterna läses ur datan; testet hittar inte på några egna.
   await check('skog förr: rätt fönster per år, märket i rubriken, klasser och randiga rutor med ord, kredit, ingen bild före 9751 f.Kr. eller efter 1949 och att bilden ritas (#3798)', async () => {
     const cp = await context.newPage();
