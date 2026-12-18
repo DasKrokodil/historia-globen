@@ -32412,7 +32412,8 @@
    "modernState": true,
    "name": {
     "sv": "Afghanistan: Durranis rike, emiratet, kungariket och republiken",
-    "en": "Afghanistan: the Durrani Empire, the Emirate, the Kingdom and the Republic"
+    "en": "Afghanistan: the Durrani Empire, the Emirate, the Kingdom and the Republic",
+    "de": "Afghanistan: das Durrani-Reich, das Emirat, das Königreich und die Republik"
    },
    "color": "#9a7a4a",
    "from": 1748,
@@ -32423,7 +32424,8 @@
      "id": "durranis-rike",
      "name": {
       "sv": "Durranis rike",
-      "en": "Durrani Empire"
+      "en": "Durrani Empire",
+      "de": "Durrani-Reich"
      },
      "sources": [
       "cliopatria"
@@ -32434,7 +32436,8 @@
      "id": "emiratet-afghanistan",
      "name": {
       "sv": "Emiratet Afghanistan",
-      "en": "Emirate of Afghanistan"
+      "en": "Emirate of Afghanistan",
+      "de": "Emirat Afghanistan"
      },
      "sources": [
       "cliopatria"
@@ -32445,7 +32448,8 @@
      "id": "kungariket-afghanistan",
      "name": {
       "sv": "Kungariket Afghanistan",
-      "en": "Kingdom of Afghanistan"
+      "en": "Kingdom of Afghanistan",
+      "de": "Königreich Afghanistan"
      },
      "sources": [
       "cliopatria"
@@ -32456,7 +32460,8 @@
      "id": "afghanistan",
      "name": {
       "sv": "Afghanistan",
-      "en": "Afghanistan"
+      "en": "Afghanistan",
+      "de": "Afghanistan"
      },
      "sources": [
       "cliopatria"
@@ -32467,57 +32472,68 @@
    "facts": {
     "summary": {
      "sv": "Afghanistan i Centralasien har sin grund i Durranis rike, som Ahmad Shah Durrani grundade 1747. Därefter kom emiratet (från 1823), kungariket (1926–1973) och republiken från 1973. Talibanerna har styrt landet sedan 2021. Huvudstaden är Kabul.",
-     "en": "Afghanistan in Central Asia has its foundation in the Durrani Empire, which Ahmad Shah Durrani founded in 1747. Then came the emirate (from 1823), the kingdom (1926–1973) and the republic from 1973. The Taliban have ruled the country since 2021. The capital is Kabul."
+     "en": "Afghanistan in Central Asia has its foundation in the Durrani Empire, which Ahmad Shah Durrani founded in 1747. Then came the emirate (from 1823), the kingdom (1926–1973) and the republic from 1973. The Taliban have ruled the country since 2021. The capital is Kabul.",
+     "de": "Afghanistan in Zentralasien hat seinen Ursprung im Durrani-Reich, das Ahmad Schah Durrani 1747 gründete. Danach kamen das Emirat (ab 1823), das Königreich (1926–1973) und ab 1973 die Republik. Die Taliban regieren das Land seit 2021. Die Hauptstadt ist Kabul."
     },
     "items": [
      {
       "label": {
        "sv": "Durranis rike",
-       "en": "The Durrani Empire"
+       "en": "The Durrani Empire",
+       "de": "Das Durrani-Reich"
       },
       "text": {
        "sv": "Efter Nader Shahs död valde en stamförsamling (loya jirga) nära Kandahar Ahmad Shah Durrani till shah 1747. Riket hade Kandahar som huvudstad och från 1776 Kabul. Det tog mogulområden 1749 och plundrade Delhi 1757. Kabul föll till Barakzaiklanen i mars 1823.",
-       "en": "After Nader Shah’s death a tribal assembly (loya jirga) near Kandahar chose Ahmad Shah Durrani as shah in 1747. The empire had Kandahar as its capital and from 1776 Kabul. It took Mughal territories in 1749 and sacked Delhi in 1757. Kabul fell to the Barakzai clan in March 1823."
+       "en": "After Nader Shah’s death a tribal assembly (loya jirga) near Kandahar chose Ahmad Shah Durrani as shah in 1747. The empire had Kandahar as its capital and from 1776 Kabul. It took Mughal territories in 1749 and sacked Delhi in 1757. Kabul fell to the Barakzai clan in March 1823.",
+       "de": "Nach dem Tod Nader Schahs wählte eine Stammesversammlung (Loya Dschirga) bei Kandahar 1747 Ahmad Schah Durrani zum Schah. Das Reich hatte Kandahar als Hauptstadt und ab 1776 Kabul. Es nahm 1749 Gebiete des Mogulreichs und plünderte 1757 Delhi. Kabul fiel im März 1823 an den Barakzai-Klan."
       }
      },
      {
       "label": {
        "sv": "Emiratet",
-       "en": "The emirate"
+       "en": "The emirate",
+       "de": "Das Emirat"
       },
       "text": {
        "sv": "Emiratet grundades 1823 och styrdes från 1834 av emirer, först Dost Mohammad Khan. Britterna försökte ta landet i det första anglo-afghanska kriget 1838–1842 men drog sig tillbaka. Efter det andra kriget 1878–1880 tog Storbritannien över de afghanska områdena i dagens Pakistan. Landet var brittiskt protektorat tills ett fördrag 1919 gav det full självständighet; Wikipedia anger både 8 och 19 augusti 1919.",
-       "en": "The emirate was founded in 1823 and from 1834 ruled by emirs, first Dost Mohammad Khan. The British tried to take the country in the First Anglo-Afghan War of 1838–1842 but withdrew. After the second war of 1878–1880 Britain took over the Afghan areas in present-day Pakistan. The country was a British protectorate until a treaty in 1919 gave it full independence; Wikipedia gives both 8 and 19 August 1919."
+       "en": "The emirate was founded in 1823 and from 1834 ruled by emirs, first Dost Mohammad Khan. The British tried to take the country in the First Anglo-Afghan War of 1838–1842 but withdrew. After the second war of 1878–1880 Britain took over the Afghan areas in present-day Pakistan. The country was a British protectorate until a treaty in 1919 gave it full independence; Wikipedia gives both 8 and 19 August 1919.",
+       "de": "Das Emirat wurde 1823 gegründet und ab 1834 von Emiren regiert, zuerst von Dost Mohammad Khan. Die Briten versuchten, das Land im Ersten Anglo-Afghanischen Krieg 1838–1842 einzunehmen, zogen sich aber zurück. Nach dem zweiten Krieg 1878–1880 übernahm Großbritannien die afghanischen Gebiete im heutigen Pakistan. Das Land war ein britisches Protektorat, bis ein Vertrag 1919 ihm die volle Unabhängigkeit gab; Wikipedia nennt sowohl den 8. als auch den 19. August 1919."
       }
      },
      {
       "label": {
        "sv": "Kungariket",
-       "en": "The Kingdom"
+       "en": "The Kingdom",
+       "de": "Das Königreich"
       },
       "text": {
        "sv": "Amanullah Khan utropade sig till kung 9 juni 1926. Han störtades 1929, och Nadir Shah blev kung i oktober samma år. Zahir Shah regerade från 1933. Landet var neutralt i andra världskriget, gick med i FN 1946 och fick en ny grundlag 1964.",
-       "en": "Amanullah Khan proclaimed himself king on 9 June 1926. He was overthrown in 1929, and Nadir Shah became king in October the same year. Zahir Shah reigned from 1933. The country was neutral in the Second World War, joined the UN in 1946 and got a new constitution in 1964."
+       "en": "Amanullah Khan proclaimed himself king on 9 June 1926. He was overthrown in 1929, and Nadir Shah became king in October the same year. Zahir Shah reigned from 1933. The country was neutral in the Second World War, joined the UN in 1946 and got a new constitution in 1964.",
+       "de": "Amanullah Khan rief sich am 9. Juni 1926 zum König aus. Er wurde 1929 gestürzt, und Nadir Schah wurde im Oktober desselben Jahres König. Zahir Schah regierte ab 1933. Das Land war im Zweiten Weltkrieg neutral, trat 1946 der UNO bei und erhielt 1964 eine neue Verfassung."
       }
      },
      {
       "label": {
        "sv": "Republiken och krigen",
-       "en": "The republic and the wars"
+       "en": "The republic and the wars",
+       "de": "Die Republik und die Kriege"
       },
       "text": {
        "sv": "Daoud Khan störtade kungen 1973. Kommunisterna tog makten i april 1978, och Sovjetunionen invaderade landet i december 1979 och drog sig tillbaka 1989. Därefter följde inbördeskrig, talibanernas styre från 1996, den USA-ledda invasionen 2001 och talibanernas återkomst 2021.",
-       "en": "Daoud Khan overthrew the king in 1973. The Communists took power in April 1978, and the Soviet Union invaded the country in December 1979 and withdrew in 1989. What followed was civil war, Taliban rule from 1996, the US-led invasion in 2001 and the Taliban’s return in 2021."
+       "en": "Daoud Khan overthrew the king in 1973. The Communists took power in April 1978, and the Soviet Union invaded the country in December 1979 and withdrew in 1989. What followed was civil war, Taliban rule from 1996, the US-led invasion in 2001 and the Taliban’s return in 2021.",
+       "de": "Daoud Khan stürzte 1973 den König. Die Kommunisten ergriffen im April 1978 die Macht, und die Sowjetunion marschierte im Dezember 1979 in das Land ein und zog sich 1989 zurück. Danach folgten ein Bürgerkrieg, die Herrschaft der Taliban ab 1996, die von den USA geführte Invasion 2001 und die Rückkehr der Taliban 2021."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Kabul. Wikipedia anger ytan till 652 864 km², Wikidata till 652 230 km².",
-       "en": "Kabul. Wikipedia gives the area as 652,864 km², Wikidata as 652,230 km²."
+       "en": "Kabul. Wikipedia gives the area as 652,864 km², Wikidata as 652,230 km².",
+       "de": "Kabul. Wikipedia gibt die Fläche mit 652.864 km² an, Wikidata mit 652.230 km²."
       }
      }
     ],
@@ -32526,15 +32542,18 @@
       "year": 1747,
       "label": {
        "sv": "1747",
-       "en": "1747"
+       "en": "1747",
+       "de": "1747"
       },
       "title": {
        "sv": "Durranis rike grundas",
-       "en": "The Durrani Empire is founded"
+       "en": "The Durrani Empire is founded",
+       "de": "Das Durrani-Reich wird gegründet"
       },
       "text": {
        "sv": "Ahmad Shah Durrani väljs till shah nära Kandahar efter Nader Shahs död och grundar Durranis rike.",
-       "en": "Ahmad Shah Durrani is chosen shah near Kandahar after Nader Shah’s death and founds the Durrani Empire."
+       "en": "Ahmad Shah Durrani is chosen shah near Kandahar after Nader Shah’s death and founds the Durrani Empire.",
+       "de": "Ahmad Schah Durrani wird nach dem Tod Nader Schahs bei Kandahar zum Schah gewählt und gründet das Durrani-Reich."
       },
       "sources": [
        "wp-durrani-empire",
@@ -32543,22 +32562,26 @@
       ],
       "mapNote": {
        "sv": "Wikipedia anger både 1747 och att riket formellt grundades 1748. Kartan visar riket från 1748, och Cliopatria räknar landets mitt till Afsharidernas Iran till 1750.",
-       "en": "Wikipedia gives both 1747 and that the empire was formally founded in 1748. The map shows the empire from 1748, and Cliopatria counts the country’s middle as part of Afsharid Iran until 1750."
+       "en": "Wikipedia gives both 1747 and that the empire was formally founded in 1748. The map shows the empire from 1748, and Cliopatria counts the country’s middle as part of Afsharid Iran until 1750.",
+       "de": "Wikipedia nennt sowohl 1747 als auch, dass das Reich formell 1748 gegründet wurde. Die Karte zeigt das Reich ab 1748, und Cliopatria rechnet die Mitte des Landes bis 1750 zum Iran der Afschariden."
       }
      },
      {
       "year": 1761,
       "label": {
        "sv": "1761",
-       "en": "1761"
+       "en": "1761",
+       "de": "1761"
       },
       "title": {
        "sv": "Tredje slaget vid Panipat",
-       "en": "The Third Battle of Panipat"
+       "en": "The Third Battle of Panipat",
+       "de": "Die Dritte Schlacht bei Panipat"
       },
       "text": {
        "sv": "Den 14 januari 1761 besegrar Ahmad Shah Durranis afghanska armé Marathas armé vid Panipat norr om Delhi. Slaget räknas som ett av 1700-talets största och blodigaste.",
-       "en": "On 14 January 1761 Ahmad Shah Durrani’s Afghan army defeats the Maratha army at Panipat north of Delhi. The battle is counted as one of the largest and bloodiest of the 18th century."
+       "en": "On 14 January 1761 Ahmad Shah Durrani’s Afghan army defeats the Maratha army at Panipat north of Delhi. The battle is counted as one of the largest and bloodiest of the 18th century.",
+       "de": "Am 14. Januar 1761 besiegt die afghanische Armee Ahmad Schah Durranis die Armee der Marathen bei Panipat nördlich von Delhi. Die Schlacht gilt als eine der größten und blutigsten des 18. Jahrhunderts."
       },
       "sources": [
        "wp-third-panipat",
@@ -32573,15 +32596,18 @@
       "year": 1823,
       "label": {
        "sv": "1823",
-       "en": "1823"
+       "en": "1823",
+       "de": "1823"
       },
       "title": {
        "sv": "Emiratet",
-       "en": "The emirate"
+       "en": "The emirate",
+       "de": "Das Emirat"
       },
       "text": {
        "sv": "Barakzaiklanen tar Kabul i mars 1823, och Durranis rike ersätts av emiratet Afghanistan.",
-       "en": "The Barakzai clan takes Kabul in March 1823, and the Durrani Empire is replaced by the Emirate of Afghanistan."
+       "en": "The Barakzai clan takes Kabul in March 1823, and the Durrani Empire is replaced by the Emirate of Afghanistan.",
+       "de": "Der Barakzai-Klan nimmt im März 1823 Kabul ein, und das Durrani-Reich wird durch das Emirat Afghanistan ersetzt."
       },
       "sources": [
        "wp-durrani-empire",
@@ -32589,22 +32615,26 @@
       ],
       "mapNote": {
        "sv": "Wikidata anger att Durranis rike upphörde 1826. Kartan visar Durranis rike till 1827 och emiratet från 1828.",
-       "en": "Wikidata states that the Durrani Empire ended in 1826. The map shows the Durrani Empire until 1827 and the emirate from 1828."
+       "en": "Wikidata states that the Durrani Empire ended in 1826. The map shows the Durrani Empire until 1827 and the emirate from 1828.",
+       "de": "Wikidata nennt als Ende des Durrani-Reichs das Jahr 1826. Die Karte zeigt das Durrani-Reich bis 1827 und das Emirat ab 1828."
       }
      },
      {
       "year": 1926,
       "label": {
        "sv": "1926",
-       "en": "1926"
+       "en": "1926",
+       "de": "1926"
       },
       "title": {
        "sv": "Kungariket",
-       "en": "The Kingdom"
+       "en": "The Kingdom",
+       "de": "Das Königreich"
       },
       "text": {
        "sv": "Amanullah Khan utropar sig till kung 9 juni 1926, sju år efter att landet blivit fritt från brittiskt inflytande 1919.",
-       "en": "Amanullah Khan proclaims himself king on 9 June 1926, seven years after the country became free of British influence in 1919."
+       "en": "Amanullah Khan proclaims himself king on 9 June 1926, seven years after the country became free of British influence in 1919.",
+       "de": "Amanullah Khan ruft sich am 9. Juni 1926 zum König aus, sieben Jahre nachdem das Land 1919 vom britischen Einfluss frei geworden war."
       },
       "sources": [
        "wp-kingdom-of-afghanistan",
@@ -32616,15 +32646,18 @@
       "year": 1973,
       "label": {
        "sv": "1973",
-       "en": "1973"
+       "en": "1973",
+       "de": "1973"
       },
       "title": {
        "sv": "Republiken",
-       "en": "The Republic"
+       "en": "The Republic",
+       "de": "Die Republik"
       },
       "text": {
        "sv": "Medan kung Zahir Shah är i Italien griper hans kusin Daoud Khan makten i en blodlös statskupp 17 juli 1973, och Afghanistan blir republik.",
-       "en": "While King Zahir Shah is in Italy his cousin Daoud Khan seizes power in a bloodless coup on 17 July 1973, and Afghanistan becomes a republic."
+       "en": "While King Zahir Shah is in Italy his cousin Daoud Khan seizes power in a bloodless coup on 17 July 1973, and Afghanistan becomes a republic.",
+       "de": "Während König Zahir Schah in Italien ist, ergreift sein Cousin Daoud Khan am 17. Juli 1973 in einem unblutigen Staatsstreich die Macht, und Afghanistan wird eine Republik."
       },
       "sources": [
        "wp-kingdom-of-afghanistan",
@@ -32635,37 +32668,44 @@
       "year": 1996,
       "label": {
        "sv": "1996",
-       "en": "1996"
+       "en": "1996",
+       "de": "1996"
       },
       "title": {
        "sv": "Talibanerna tar Kabul",
-       "en": "The Taliban take Kabul"
+       "en": "The Taliban take Kabul",
+       "de": "Die Taliban nehmen Kabul ein"
       },
       "text": {
        "sv": "Talibanerna, som uppstod 1994, driver ut Rabbanis regering från Kabul 1996 och utropar ett emirat.",
-       "en": "The Taliban, who arose in 1994, drive Rabbani’s government out of Kabul in 1996 and proclaim an emirate."
+       "en": "The Taliban, who arose in 1994, drive Rabbani’s government out of Kabul in 1996 and proclaim an emirate.",
+       "de": "Die Taliban, die 1994 entstanden, vertreiben 1996 die Regierung Rabbanis aus Kabul und rufen ein Emirat aus."
       },
       "sources": [
        "wp-afghanistan"
       ],
       "mapNote": {
        "sv": "Kartan saknar Afghanistan som helhet 1987–1995, då Cliopatria räknar landets mitt till mujahedin. 1996–2005 visar kartan bara en liten del av landet som Afghanistan och räknar mitten till talibanerna.",
-       "en": "The map lacks Afghanistan as a whole in 1987–1995, when Cliopatria counts the country’s middle as part of the mujahideen. In 1996–2005 the map shows only a small part of the country as Afghanistan and counts the middle as part of the Taliban."
+       "en": "The map lacks Afghanistan as a whole in 1987–1995, when Cliopatria counts the country’s middle as part of the mujahideen. In 1996–2005 the map shows only a small part of the country as Afghanistan and counts the middle as part of the Taliban.",
+       "de": "Auf der Karte fehlt Afghanistan 1987–1995 als Ganzes, als Cliopatria die Mitte des Landes zu den Mudschaheddin rechnet. 1996–2005 zeigt die Karte nur einen kleinen Teil des Landes als Afghanistan und rechnet die Mitte den Taliban zu."
       }
      },
      {
       "year": 2001,
       "label": {
        "sv": "2001",
-       "en": "2001"
+       "en": "2001",
+       "de": "2001"
       },
       "title": {
        "sv": "Invasionen",
-       "en": "The invasion"
+       "en": "The invasion",
+       "de": "Die Invasion"
       },
       "text": {
        "sv": "USA och Storbritannien inleder flyganfall 7 oktober 2001. Norra alliansen tar Kabul 13 november, och i december är talibanernas regering störtad.",
-       "en": "The United States and Britain begin air strikes on 7 October 2001. The Northern Alliance takes Kabul on 13 November, and by December the Taliban government is overthrown."
+       "en": "The United States and Britain begin air strikes on 7 October 2001. The Northern Alliance takes Kabul on 13 November, and by December the Taliban government is overthrown.",
+       "de": "Die USA und Großbritannien beginnen am 7. Oktober 2001 mit Luftangriffen. Die Nordallianz nimmt am 13. November Kabul ein, und im Dezember ist die Regierung der Taliban gestürzt."
       },
       "sources": [
        "wp-us-invasion-afghanistan",
@@ -32680,15 +32720,18 @@
       "year": 2021,
       "label": {
        "sv": "2021",
-       "en": "2021"
+       "en": "2021",
+       "de": "2021"
       },
       "title": {
        "sv": "Talibanerna tillbaka",
-       "en": "The Taliban return"
+       "en": "The Taliban return",
+       "de": "Die Taliban kehren zurück"
       },
       "text": {
        "sv": "Talibanerna intar Kabul 15 augusti 2021 utan motstånd. President Ashraf Ghani flyr, och Islamiska republiken faller.",
-       "en": "The Taliban take Kabul on 15 August 2021 without resistance. President Ashraf Ghani flees, and the Islamic Republic falls."
+       "en": "The Taliban take Kabul on 15 August 2021 without resistance. President Ashraf Ghani flees, and the Islamic Republic falls.",
+       "de": "Die Taliban nehmen am 15. August 2021 ohne Widerstand Kabul ein. Präsident Aschraf Ghani flieht, und die Islamische Republik fällt."
       },
       "sources": [
        "wp-fall-of-kabul-2021",
@@ -32726,7 +32769,8 @@
     {
      "name": {
       "sv": "Kabul",
-      "en": "Kabul"
+      "en": "Kabul",
+      "de": "Kabul"
      },
      "wikidata": "Q5838",
      "at": [
@@ -33037,7 +33081,8 @@
    "id": "korea",
    "name": {
     "sv": "Korea: Joseon och Koreanska kejsardömet",
-    "en": "Korea: Joseon and the Korean Empire"
+    "en": "Korea: Joseon and the Korean Empire",
+    "de": "Korea: Joseon und das Koreanische Kaiserreich"
    },
    "color": "#4a9ab0",
    "from": 1395,
@@ -33048,7 +33093,8 @@
      "id": "joseon",
      "name": {
       "sv": "Joseon (Korea)",
-      "en": "Joseon"
+      "en": "Joseon",
+      "de": "Joseon (Korea)"
      },
      "sources": [
       "cliopatria"
@@ -33059,7 +33105,8 @@
      "id": "koreanska-kejsardomet",
      "name": {
       "sv": "Koreanska kejsardömet",
-      "en": "Korean Empire"
+      "en": "Korean Empire",
+      "de": "Koreanisches Kaiserreich"
      },
      "sources": [
       "cliopatria"
@@ -33070,47 +33117,56 @@
    "facts": {
     "summary": {
      "sv": "Joseon var ett kungarike på Koreahalvön som grundades 1392 och styrdes av samma kungaätt i mer än 500 år. År 1897 blev det Koreanska kejsardömet, som Japan annekterade 1910.",
-     "en": "Joseon was a kingdom on the Korean Peninsula that was founded in 1392 and ruled by the same royal house for more than 500 years. In 1897 it became the Korean Empire, which Japan annexed in 1910."
+     "en": "Joseon was a kingdom on the Korean Peninsula that was founded in 1392 and ruled by the same royal house for more than 500 years. In 1897 it became the Korean Empire, which Japan annexed in 1910.",
+     "de": "Joseon war ein Königreich auf der Koreanischen Halbinsel, das 1392 gegründet wurde und mehr als 500 Jahre vom selben Königshaus regiert wurde. 1897 wurde es das Koreanische Kaiserreich, das Japan 1910 annektierte."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Generalen Yi Seong-gye gjorde en statskupp i huvudstaden Kaegyŏng (dagens Kaesong), störtade Goryeos kung och blev själv kung, under namnet Taejo, 5 augusti 1392. Landet fick namnet Joseon 1393.",
-       "en": "The general Yi Seong-gye staged a coup in the capital Kaegyŏng (present-day Kaesong), overthrew Goryeo’s king and became king himself, under the name Taejo, on 5 August 1392. The country was named Joseon in 1393."
+       "en": "The general Yi Seong-gye staged a coup in the capital Kaegyŏng (present-day Kaesong), overthrew Goryeo’s king and became king himself, under the name Taejo, on 5 August 1392. The country was named Joseon in 1393.",
+       "de": "General Yi Seong-gye führte in der Hauptstadt Kaegyŏng (dem heutigen Kaesong) einen Staatsstreich durch, stürzte den König von Goryeo und wurde am 5. August 1392 selbst König, unter dem Namen Taejo. Das Land erhielt 1393 den Namen Joseon."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "Joseon var en envåldsmonarki. Det Koreanska kejsardömet var formellt också en envåldsmonarki men i praktiken en konstitutionell monarki, med Gojong som kejsare 1897–1907 och Sunjong 1907–1910.",
-       "en": "Joseon was an absolute monarchy. The Korean Empire was formally also an absolute monarchy but in practice a constitutional monarchy, with Gojong as emperor 1897–1907 and Sunjong 1907–1910."
+       "en": "Joseon was an absolute monarchy. The Korean Empire was formally also an absolute monarchy but in practice a constitutional monarchy, with Gojong as emperor 1897–1907 and Sunjong 1907–1910.",
+       "de": "Joseon war eine absolute Monarchie. Das Koreanische Kaiserreich war formal ebenfalls eine absolute Monarchie, in der Praxis aber eine konstitutionelle Monarchie, mit Gojong als Kaiser 1897–1907 und Sunjong 1907–1910."
       }
      },
      {
       "label": {
        "sv": "Krig och invasioner",
-       "en": "Wars and invasions"
+       "en": "Wars and invasions",
+       "de": "Kriege und Invasionen"
       },
       "text": {
        "sv": "Japan invaderade Korea 1592 och 1597–1598 utan att lyckas. Senare jin-dynastin anföll 1627 och Qingdynastin 1636–1637.",
-       "en": "Japan invaded Korea in 1592 and 1597–1598 without succeeding. The Later Jin dynasty attacked in 1627 and the Qing dynasty in 1636–1637."
+       "en": "Japan invaded Korea in 1592 and 1597–1598 without succeeding. The Later Jin dynasty attacked in 1627 and the Qing dynasty in 1636–1637.",
+       "de": "Japan fiel 1592 und 1597–1598 in Korea ein, ohne Erfolg zu haben. Die Spätere Jin-Dynastie griff 1627 an und die Qing-Dynastie 1636–1637."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Hanseong (dagens Seoul) var huvudstad från 1394, med ett avbrott 1399–1405 då Kaegyŏng åter var huvudstad. Wikipedia anger ingen yta; Wikidata anger cirka 220 000 km² för Joseon och 220 750 km² för kejsardömet.",
-       "en": "Hanseong (present-day Seoul) was the capital from 1394, with an interruption in 1399–1405 when Kaegyŏng was again the capital. Wikipedia gives no area; Wikidata gives about 220,000 km² for Joseon and 220,750 km² for the empire."
+       "en": "Hanseong (present-day Seoul) was the capital from 1394, with an interruption in 1399–1405 when Kaegyŏng was again the capital. Wikipedia gives no area; Wikidata gives about 220,000 km² for Joseon and 220,750 km² for the empire.",
+       "de": "Hanseong (das heutige Seoul) war ab 1394 die Hauptstadt, mit einer Unterbrechung 1399–1405, als Kaegyŏng wieder Hauptstadt war. Wikipedia nennt keine Fläche; Wikidata nennt etwa 220.000 km² für Joseon und 220.750 km² für das Kaiserreich."
       }
      }
     ],
@@ -33119,15 +33175,18 @@
       "year": 1392,
       "label": {
        "sv": "1392",
-       "en": "1392"
+       "en": "1392",
+       "de": "1392"
       },
       "title": {
        "sv": "Joseon grundas",
-       "en": "Joseon is founded"
+       "en": "Joseon is founded",
+       "de": "Joseon wird gegründet"
       },
       "text": {
        "sv": "Yi Seong-gye störtar Goryeos kung och blir kung Taejo 5 augusti 1392.",
-       "en": "Yi Seong-gye overthrows Goryeo’s king and becomes King Taejo on 5 August 1392."
+       "en": "Yi Seong-gye overthrows Goryeo’s king and becomes King Taejo on 5 August 1392.",
+       "de": "Yi Seong-gye stürzt den König von Goryeo und wird am 5. August 1392 König Taejo."
       },
       "sources": [
        "wp-joseon",
@@ -33135,22 +33194,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Joseon först från 1395. Före det visar Cliopatria Goryeo.",
-       "en": "The map shows Joseon only from 1395. Before that Cliopatria shows Goryeo."
+       "en": "The map shows Joseon only from 1395. Before that Cliopatria shows Goryeo.",
+       "de": "Die Karte zeigt Joseon erst ab 1395. Davor zeigt Cliopatria Goryeo."
       }
      },
      {
       "year": 1393,
       "label": {
        "sv": "1393",
-       "en": "1393"
+       "en": "1393",
+       "de": "1393"
       },
       "title": {
        "sv": "Nytt namn och ny huvudstad",
-       "en": "New name and new capital"
+       "en": "New name and new capital",
+       "de": "Neuer Name und neue Hauptstadt"
       },
       "text": {
        "sv": "Landet får namnet Joseon 1393, och huvudstaden flyttas från Kaegyŏng till Hanseong. Wikipedia anger 1393 för flytten i inledningen men 1394 i faktarutan.",
-       "en": "The country is named Joseon in 1393, and the capital is moved from Kaegyŏng to Hanseong. Wikipedia gives 1393 for the move in the introduction but 1394 in the fact box."
+       "en": "The country is named Joseon in 1393, and the capital is moved from Kaegyŏng to Hanseong. Wikipedia gives 1393 for the move in the introduction but 1394 in the fact box.",
+       "de": "Das Land erhält 1393 den Namen Joseon, und die Hauptstadt wird von Kaegyŏng nach Hanseong verlegt. Wikipedia nennt für die Verlegung in der Einleitung 1393, im Faktenkasten aber 1394."
       },
       "sources": [
        "wp-joseon"
@@ -33160,15 +33223,18 @@
       "year": 1443,
       "label": {
        "sv": "1443",
-       "en": "1443"
+       "en": "1443",
+       "de": "1443"
       },
       "title": {
        "sv": "Hangul",
-       "en": "Hangul"
+       "en": "Hangul",
+       "de": "Hangul"
       },
       "text": {
        "sv": "Kung Sejong skapar det koreanska alfabetet, hangul, 1443. Det kungörs 9 oktober 1446.",
-       "en": "King Sejong creates the Korean alphabet, hangul, in 1443. It is promulgated on 9 October 1446."
+       "en": "King Sejong creates the Korean alphabet, hangul, in 1443. It is promulgated on 9 October 1446.",
+       "de": "König Sejong schafft 1443 das koreanische Alphabet, Hangul. Es wird am 9. Oktober 1446 verkündet."
       },
       "sources": [
        "wp-joseon"
@@ -33178,15 +33244,18 @@
       "year": 1592,
       "label": {
        "sv": "1592",
-       "en": "1592"
+       "en": "1592",
+       "de": "1592"
       },
       "title": {
        "sv": "Imjinkriget",
-       "en": "The Imjin War"
+       "en": "The Imjin War",
+       "de": "Der Imjin-Krieg"
       },
       "text": {
        "sv": "Japans härskare Toyotomi Hideyoshi invaderar Korea 1592 och igen 1597. Korea och Mingkina driver ut japanerna, men Korea ödeläggs. Amiral Yi Sun-sins flotta stör japanernas förbindelser över havet.",
-       "en": "Japan’s ruler Toyotomi Hideyoshi invades Korea in 1592 and again in 1597. Korea and Ming China drive out the Japanese, but Korea is devastated. Admiral Yi Sun-sin’s fleet disrupts the Japanese maritime links."
+       "en": "Japan’s ruler Toyotomi Hideyoshi invades Korea in 1592 and again in 1597. Korea and Ming China drive out the Japanese, but Korea is devastated. Admiral Yi Sun-sin’s fleet disrupts the Japanese maritime links.",
+       "de": "Japans Herrscher Toyotomi Hideyoshi fällt 1592 und erneut 1597 in Korea ein. Korea und Ming-China vertreiben die Japaner, aber Korea wird verwüstet. Die Flotte von Admiral Yi Sun-sin stört die Verbindungen der Japaner über das Meer."
       },
       "sources": [
        "wp-imjin-war",
@@ -33200,44 +33269,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Joseon med en mindre yta 1595–1599.",
-       "en": "The map shows Joseon with a smaller area in 1595–1599."
+       "en": "The map shows Joseon with a smaller area in 1595–1599.",
+       "de": "Die Karte zeigt Joseon 1595–1599 mit einer kleineren Fläche."
       }
      },
      {
       "year": 1636,
       "label": {
        "sv": "1636",
-       "en": "1636"
+       "en": "1636",
+       "de": "1636"
       },
       "title": {
        "sv": "Qingdynastins invasion",
-       "en": "The Qing dynasty’s invasion"
+       "en": "The Qing dynasty’s invasion",
+       "de": "Die Invasion der Qing-Dynastie"
       },
       "text": {
        "sv": "Senare jin-dynastin har anfallit 1627, och 1636–1637 invaderar Qingdynastin Joseon.",
-       "en": "The Later Jin dynasty attacked in 1627. In 1636–1637 the Qing dynasty invades Joseon."
+       "en": "The Later Jin dynasty attacked in 1627. In 1636–1637 the Qing dynasty invades Joseon.",
+       "de": "Die Spätere Jin-Dynastie hat 1627 angegriffen, und 1636–1637 fällt die Qing-Dynastie in Joseon ein."
       },
       "sources": [
        "wp-joseon"
       ],
       "mapNote": {
        "sv": "Kartan visar Joseon med en mindre yta 1636–1639.",
-       "en": "The map shows Joseon with a smaller area in 1636–1639."
+       "en": "The map shows Joseon with a smaller area in 1636–1639.",
+       "de": "Die Karte zeigt Joseon 1636–1639 mit einer kleineren Fläche."
       }
      },
      {
       "year": 1897,
       "label": {
        "sv": "1897",
-       "en": "1897"
+       "en": "1897",
+       "de": "1897"
       },
       "title": {
        "sv": "Kejsardömet utropas",
-       "en": "The empire is proclaimed"
+       "en": "The empire is proclaimed",
+       "de": "Das Kaiserreich wird ausgerufen"
       },
       "text": {
        "sv": "Kung Gojong utropar det Koreanska kejsardömet i oktober 1897. Wikipedia anger 13 oktober och Wikidata 12 oktober.",
-       "en": "King Gojong proclaims the Korean Empire in October 1897. Wikipedia gives 13 October and Wikidata 12 October."
+       "en": "King Gojong proclaims the Korean Empire in October 1897. Wikipedia gives 13 October and Wikidata 12 October.",
+       "de": "König Gojong ruft im Oktober 1897 das Koreanische Kaiserreich aus. Wikipedia nennt den 13. Oktober und Wikidata den 12. Oktober."
       },
       "sources": [
        "wp-korean-empire",
@@ -33246,22 +33323,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar kejsardömet först från 1898.",
-       "en": "The map shows the empire only from 1898."
+       "en": "The map shows the empire only from 1898.",
+       "de": "Die Karte zeigt das Kaiserreich erst ab 1898."
       }
      },
      {
       "year": 1905,
       "label": {
        "sv": "1905",
-       "en": "1905"
+       "en": "1905",
+       "de": "1905"
       },
       "title": {
        "sv": "Japanskt protektorat",
-       "en": "Japanese protectorate"
+       "en": "Japanese protectorate",
+       "de": "Japanisches Protektorat"
       },
       "text": {
        "sv": "Genom Eulsafördraget 17 november 1905 blir kejsardömet ett protektorat under Japan.",
-       "en": "By the Eulsa Treaty of 17 November 1905 the empire becomes a protectorate under Japan."
+       "en": "By the Eulsa Treaty of 17 November 1905 the empire becomes a protectorate under Japan.",
+       "de": "Durch den Eulsa-Vertrag vom 17. November 1905 wird das Kaiserreich ein Protektorat unter Japan."
       },
       "sources": [
        "wp-korean-empire"
@@ -33271,15 +33352,18 @@
       "year": 1910,
       "label": {
        "sv": "1910",
-       "en": "1910"
+       "en": "1910",
+       "de": "1910"
       },
       "title": {
        "sv": "Japan annekterar Korea",
-       "en": "Japan annexes Korea"
+       "en": "Japan annexes Korea",
+       "de": "Japan annektiert Korea"
       },
       "text": {
        "sv": "Japan annekterar Korea 29 augusti 1910, och kejsardömet upphör.",
-       "en": "Japan annexes Korea on 29 August 1910, and the empire ceases to exist."
+       "en": "Japan annexes Korea on 29 August 1910, and the empire ceases to exist.",
+       "de": "Japan annektiert Korea am 29. August 1910, und das Kaiserreich endet."
       },
       "sources": [
        "wp-korean-empire",
@@ -33289,7 +33373,8 @@
     ],
     "mapNote": {
      "sv": "Kartan visar Joseon 1395–1897 och kejsardömet 1898–1910. Källorna anger 1392 för Joseons grundande och oktober 1897 för kejsardömet. Ytan på kartan är mindre 1595–1599 och 1636–1639.",
-     "en": "The map shows Joseon 1395–1897 and the empire 1898–1910. The sources give 1392 for Joseon’s founding and October 1897 for the empire. The area on the map is smaller in 1595–1599 and 1636–1639."
+     "en": "The map shows Joseon 1395–1897 and the empire 1898–1910. The sources give 1392 for Joseon’s founding and October 1897 for the empire. The area on the map is smaller in 1595–1599 and 1636–1639.",
+     "de": "Die Karte zeigt Joseon 1395–1897 und das Kaiserreich 1898–1910. Die Quellen nennen 1392 für die Gründung Joseons und Oktober 1897 für das Kaiserreich. Die Fläche auf der Karte ist 1595–1599 und 1636–1639 kleiner."
     },
     "sources": [
      "wp-joseon",
@@ -33303,7 +33388,8 @@
     {
      "name": {
       "sv": "Hanseong (Seoul)",
-      "en": "Hanseong (Seoul)"
+      "en": "Hanseong (Seoul)",
+      "de": "Hanseong (Seoul)"
      },
      "wikidata": "Q624467",
      "at": [
@@ -33323,7 +33409,8 @@
    "modernState": true,
    "name": {
     "sv": "Nordkorea",
-    "en": "North Korea"
+    "en": "North Korea",
+    "de": "Nordkorea"
    },
    "color": "#b0404a",
    "from": 1948,
@@ -33353,7 +33440,8 @@
      "id": "nordkorea",
      "name": {
       "sv": "Nordkorea",
-      "en": "North Korea"
+      "en": "North Korea",
+      "de": "Nordkorea"
      },
      "sources": [
       "cliopatria"
@@ -33364,47 +33452,56 @@
    "facts": {
     "summary": {
      "sv": "Nordkorea, Demokratiska folkrepubliken Korea, är en kommunistisk stat på norra delen av Koreahalvön. Den bildades 9 september 1948 och har sedan dess styrts av Kim Il Sung, hans son och hans sonson.",
-     "en": "North Korea, the Democratic People’s Republic of Korea, is a communist state in the northern part of the Korean Peninsula. It was formed on 9 September 1948 and has since been ruled by Kim Il Sung, his son and his grandson."
+     "en": "North Korea, the Democratic People’s Republic of Korea, is a communist state in the northern part of the Korean Peninsula. It was formed on 9 September 1948 and has since been ruled by Kim Il Sung, his son and his grandson.",
+     "de": "Nordkorea, die Demokratische Volksrepublik Korea, ist ein kommunistischer Staat im Norden der Koreanischen Halbinsel. Es wurde am 9. September 1948 gebildet und wird seither von Kim Il Sung, seinem Sohn und seinem Enkel regiert."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Efter Japans kapitulation 1945 delades Korea i två zoner längs 38:e breddgraden. Sovjetunionen styrde norr om gränsen från 24 augusti 1945, och Demokratiska folkrepubliken Korea bildades 9 september 1948.",
-       "en": "After Japan’s surrender in 1945 Korea was divided into two zones along the 38th parallel. The Soviet Union ruled north of the border from 24 August 1945, and the Democratic People’s Republic of Korea was formed on 9 September 1948."
+       "en": "After Japan’s surrender in 1945 Korea was divided into two zones along the 38th parallel. The Soviet Union ruled north of the border from 24 August 1945, and the Democratic People’s Republic of Korea was formed on 9 September 1948.",
+       "de": "Nach der Kapitulation Japans 1945 wurde Korea entlang des 38. Breitengrads in zwei Zonen geteilt. Die Sowjetunion regierte ab dem 24. August 1945 nördlich der Grenze, und die Demokratische Volksrepublik Korea wurde am 9. September 1948 gebildet."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "En kommunistisk enhetsstat med juche som statsideologi. Den nuvarande grundlagen är från 27 december 1972.",
-       "en": "A communist unitary state with juche as the state ideology. The present constitution dates from 27 December 1972."
+       "en": "A communist unitary state with juche as the state ideology. The present constitution dates from 27 December 1972.",
+       "de": "Ein kommunistischer Einheitsstaat mit Juche als Staatsideologie. Die heutige Verfassung stammt vom 27. Dezember 1972."
       }
      },
      {
       "label": {
        "sv": "Ledarna",
-       "en": "The leaders"
+       "en": "The leaders",
+       "de": "Die Führer"
       },
       "text": {
        "sv": "Kim Il Sung var landets förste ledare. Efter hans död 1994 tog sonen Kim Jong Il över, och när Kim Jong Il dog 17 december 2011 efterträddes han av sin son Kim Jong Un.",
-       "en": "Kim Il Sung was the country’s first leader. After his death in 1994 his son Kim Jong Il took over, and when Kim Jong Il died on 17 December 2011 he was succeeded by his son Kim Jong Un."
+       "en": "Kim Il Sung was the country’s first leader. After his death in 1994 his son Kim Jong Il took over, and when Kim Jong Il died on 17 December 2011 he was succeeded by his son Kim Jong Un.",
+       "de": "Kim Il Sung war der erste Führer des Landes. Nach seinem Tod 1994 übernahm sein Sohn Kim Jong Il, und als Kim Jong Il am 17. Dezember 2011 starb, folgte ihm sein Sohn Kim Jong Un."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Pyongyang. Ytan är cirka 120 540 km².",
-       "en": "Pyongyang. The area is about 120,540 km²."
+       "en": "Pyongyang. The area is about 120,540 km².",
+       "de": "Pjöngjang. Die Fläche beträgt etwa 120.540 km²."
       }
      }
     ],
@@ -33413,15 +33510,18 @@
       "year": 1948,
       "label": {
        "sv": "1948",
-       "en": "1948"
+       "en": "1948",
+       "de": "1948"
       },
       "title": {
        "sv": "Staten bildas",
-       "en": "The state is formed"
+       "en": "The state is formed",
+       "de": "Der Staat wird gebildet"
       },
       "text": {
        "sv": "Demokratiska folkrepubliken Korea bildas 9 september 1948 norr om 38:e breddgraden.",
-       "en": "The Democratic People’s Republic of Korea is formed on 9 September 1948 north of the 38th parallel."
+       "en": "The Democratic People’s Republic of Korea is formed on 9 September 1948 north of the 38th parallel.",
+       "de": "Die Demokratische Volksrepublik Korea wird am 9. September 1948 nördlich des 38. Breitengrads gebildet."
       },
       "sources": [
        "wp-north-korea",
@@ -33432,15 +33532,18 @@
       "year": 1950,
       "label": {
        "sv": "1950",
-       "en": "1950"
+       "en": "1950",
+       "de": "1950"
       },
       "title": {
        "sv": "Anfallet på Sydkorea",
-       "en": "The attack on South Korea"
+       "en": "The attack on South Korea",
+       "de": "Der Angriff auf Südkorea"
       },
       "text": {
        "sv": "Nordkoreanska styrkor går över 38:e breddgraden 25 juni 1950, och Koreakriget börjar.",
-       "en": "North Korean forces cross the 38th parallel on 25 June 1950, and the Korean War begins."
+       "en": "North Korean forces cross the 38th parallel on 25 June 1950, and the Korean War begins.",
+       "de": "Nordkoreanische Streitkräfte überschreiten am 25. Juni 1950 den 38. Breitengrad, und der Koreakrieg beginnt."
       },
       "sources": [
        "wp-operation-pokpung",
@@ -33455,15 +33558,18 @@
       "year": 1953,
       "label": {
        "sv": "1953",
-       "en": "1953"
+       "en": "1953",
+       "de": "1953"
       },
       "title": {
        "sv": "Vapenstilleståndet",
-       "en": "The armistice"
+       "en": "The armistice",
+       "de": "Der Waffenstillstand"
       },
       "text": {
        "sv": "Vapenstilleståndet skrivs under i Panmunjom 27 juli 1953. Det skapar den demilitariserade zonen mellan Nord- och Sydkorea, men något fredsavtal sluts aldrig.",
-       "en": "The armistice is signed at Panmunjom on 27 July 1953. It creates the demilitarised zone between North and South Korea, but no peace treaty is ever concluded."
+       "en": "The armistice is signed at Panmunjom on 27 July 1953. It creates the demilitarised zone between North and South Korea, but no peace treaty is ever concluded.",
+       "de": "Der Waffenstillstand wird am 27. Juli 1953 in Panmunjom unterzeichnet. Er schafft die entmilitarisierte Zone zwischen Nord- und Südkorea, aber ein Friedensvertrag wird nie geschlossen."
       },
       "sources": [
        "wp-korean-armistice"
@@ -33473,22 +33579,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Nordkorea med en något mindre yta från 1953.",
-       "en": "The map shows North Korea with a somewhat smaller area from 1953."
+       "en": "The map shows North Korea with a somewhat smaller area from 1953.",
+       "de": "Die Karte zeigt Nordkorea ab 1953 mit einer etwas kleineren Fläche."
       }
      },
      {
       "year": 1972,
       "label": {
        "sv": "1972",
-       "en": "1972"
+       "en": "1972",
+       "de": "1972"
       },
       "title": {
        "sv": "Ny grundlag",
-       "en": "New constitution"
+       "en": "New constitution",
+       "de": "Neue Verfassung"
       },
       "text": {
        "sv": "Den nuvarande grundlagen antas 27 december 1972.",
-       "en": "The present constitution is adopted on 27 December 1972."
+       "en": "The present constitution is adopted on 27 December 1972.",
+       "de": "Die heutige Verfassung wird am 27. Dezember 1972 angenommen."
       },
       "sources": [
        "wp-north-korea"
@@ -33498,15 +33608,18 @@
       "year": 1991,
       "label": {
        "sv": "1991",
-       "en": "1991"
+       "en": "1991",
+       "de": "1991"
       },
       "title": {
        "sv": "Medlem i FN",
-       "en": "Member of the UN"
+       "en": "Member of the UN",
+       "de": "Mitglied der UNO"
       },
       "text": {
        "sv": "Nordkorea går med i FN 1991, samtidigt som Sydkorea.",
-       "en": "North Korea joins the UN in 1991, at the same time as South Korea."
+       "en": "North Korea joins the UN in 1991, at the same time as South Korea.",
+       "de": "Nordkorea tritt 1991 gleichzeitig mit Südkorea der UNO bei."
       },
       "sources": [
        "wp-north-korea"
@@ -33516,15 +33629,18 @@
       "year": 1994,
       "label": {
        "sv": "1994",
-       "en": "1994"
+       "en": "1994",
+       "de": "1994"
       },
       "title": {
        "sv": "Kim Jong Il och svälten",
-       "en": "Kim Jong Il and the famine"
+       "en": "Kim Jong Il and the famine",
+       "de": "Kim Jong Il und die Hungersnot"
       },
       "text": {
        "sv": "Kim Il Sung dör 1994, och sonen Kim Jong Il tar över. Svälten i mitten av 1990-talet kostar uppskattningsvis 240 000–420 000 människor livet.",
-       "en": "Kim Il Sung dies in 1994, and his son Kim Jong Il takes over. The famine in the mid-1990s costs an estimated 240,000–420,000 people their lives."
+       "en": "Kim Il Sung dies in 1994, and his son Kim Jong Il takes over. The famine in the mid-1990s costs an estimated 240,000–420,000 people their lives.",
+       "de": "Kim Il Sung stirbt 1994, und sein Sohn Kim Jong Il übernimmt. Die Hungersnot Mitte der 1990er Jahre kostet schätzungsweise 240.000–420.000 Menschen das Leben."
       },
       "sources": [
        "wp-north-korea"
@@ -33534,15 +33650,18 @@
       "year": 2006,
       "label": {
        "sv": "2006",
-       "en": "2006"
+       "en": "2006",
+       "de": "2006"
       },
       "title": {
        "sv": "Första kärnvapenprovet",
-       "en": "The first nuclear test"
+       "en": "The first nuclear test",
+       "de": "Der erste Atomtest"
       },
       "text": {
        "sv": "Nordkorea meddelar 2006 att landet har genomfört sitt första kärnvapenprov.",
-       "en": "North Korea announces in 2006 that the country has carried out its first nuclear test."
+       "en": "North Korea announces in 2006 that the country has carried out its first nuclear test.",
+       "de": "Nordkorea gibt 2006 bekannt, dass das Land seinen ersten Atomtest durchgeführt hat."
       },
       "sources": [
        "wp-north-korea"
@@ -33552,15 +33671,18 @@
       "year": 2011,
       "label": {
        "sv": "2011",
-       "en": "2011"
+       "en": "2011",
+       "de": "2011"
       },
       "title": {
        "sv": "Kim Jong Un",
-       "en": "Kim Jong Un"
+       "en": "Kim Jong Un",
+       "de": "Kim Jong Un"
       },
       "text": {
        "sv": "Kim Jong Il dör 17 december 2011, och sonen Kim Jong Un blir landets ledare.",
-       "en": "Kim Jong Il dies on 17 December 2011, and his son Kim Jong Un becomes the country’s leader."
+       "en": "Kim Jong Il dies on 17 December 2011, and his son Kim Jong Un becomes the country’s leader.",
+       "de": "Kim Jong Il stirbt am 17. Dezember 2011, und sein Sohn Kim Jong Un wird Führer des Landes."
       },
       "sources": [
        "wp-north-korea"
@@ -33569,7 +33691,8 @@
     ],
     "mapNote": {
      "sv": "Kartan visar Nordkorea från 1948, som källorna. Före det räknar Cliopatria området till Japanska imperiet.",
-     "en": "The map shows North Korea from 1948, like the sources. Before that Cliopatria counts the area as part of the Japanese Empire."
+     "en": "The map shows North Korea from 1948, like the sources. Before that Cliopatria counts the area as part of the Japanese Empire.",
+     "de": "Die Karte zeigt Nordkorea ab 1948, wie die Quellen. Davor rechnet Cliopatria das Gebiet zum Japanischen Kaiserreich."
     },
     "sources": [
      "wp-north-korea",
@@ -33581,7 +33704,8 @@
     {
      "name": {
       "sv": "Pyongyang",
-      "en": "Pyongyang"
+      "en": "Pyongyang",
+      "de": "Pjöngjang"
      },
      "wikidata": "Q18808",
      "at": [
@@ -33601,7 +33725,8 @@
    "modernState": true,
    "name": {
     "sv": "Sydkorea",
-    "en": "South Korea"
+    "en": "South Korea",
+    "de": "Südkorea"
    },
    "color": "#4a7ac0",
    "from": 1948,
@@ -33648,7 +33773,8 @@
      "id": "sydkorea",
      "name": {
       "sv": "Sydkorea",
-      "en": "South Korea"
+      "en": "South Korea",
+      "de": "Südkorea"
      },
      "sources": [
       "cliopatria"
@@ -33659,47 +33785,56 @@
    "facts": {
     "summary": {
      "sv": "Sydkorea, Republiken Korea, ligger på södra delen av Koreahalvön och bildades 15 augusti 1948. Landet gick från fattigdom och diktatur till en stark ekonomi och, efter 1987, demokrati.",
-     "en": "South Korea, the Republic of Korea, lies in the southern part of the Korean Peninsula and was formed on 15 August 1948. The country went from poverty and dictatorship to a strong economy and, after 1987, democracy."
+     "en": "South Korea, the Republic of Korea, lies in the southern part of the Korean Peninsula and was formed on 15 August 1948. The country went from poverty and dictatorship to a strong economy and, after 1987, democracy.",
+     "de": "Südkorea, die Republik Korea, liegt im Süden der Koreanischen Halbinsel und wurde am 15. August 1948 gebildet. Das Land entwickelte sich von Armut und Diktatur zu einer starken Wirtschaft und, nach 1987, zur Demokratie."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Efter Japans kapitulation 1945 delades Korea längs 38:e breddgraden, och USA styrde söder om gränsen från 8 september 1945. Republiken Korea bildades 15 augusti 1948.",
-       "en": "After Japan’s surrender in 1945 Korea was divided along the 38th parallel, and the United States ruled south of the border from 8 September 1945. The Republic of Korea was formed on 15 August 1948."
+       "en": "After Japan’s surrender in 1945 Korea was divided along the 38th parallel, and the United States ruled south of the border from 8 September 1945. The Republic of Korea was formed on 15 August 1948.",
+       "de": "Nach der Kapitulation Japans 1945 wurde Korea entlang des 38. Breitengrads geteilt, und die USA regierten ab dem 8. September 1945 südlich der Grenze. Die Republik Korea wurde am 15. August 1948 gebildet."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "En presidentrepublik. Den nuvarande grundlagen är från 29 oktober 1987, efter demokratirörelsen samma år.",
-       "en": "A presidential republic. The present constitution dates from 29 October 1987, after the democracy movement the same year."
+       "en": "A presidential republic. The present constitution dates from 29 October 1987, after the democracy movement the same year.",
+       "de": "Eine Präsidialrepublik. Die heutige Verfassung stammt vom 29. Oktober 1987, nach der Demokratiebewegung im selben Jahr."
       }
      },
      {
       "label": {
        "sv": "Ekonomin",
-       "en": "The economy"
+       "en": "The economy",
+       "de": "Die Wirtschaft"
       },
       "text": {
        "sv": "Under perioden som kallas \"Undret vid Hanfloden\" växte ekonomin med i genomsnitt 10 procent om året mellan 1962 och 1994.",
-       "en": "During the period called the “Miracle on the Han River” the economy grew by an average of 10 per cent a year between 1962 and 1994."
+       "en": "During the period called the “Miracle on the Han River” the economy grew by an average of 10 per cent a year between 1962 and 1994.",
+       "de": "In der Zeit, die „Wunder am Han“ genannt wird, wuchs die Wirtschaft zwischen 1962 und 1994 durchschnittlich um 10 Prozent im Jahr."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Seoul. Ytan är 100 472 km².",
-       "en": "Seoul. The area is 100,472 km²."
+       "en": "Seoul. The area is 100,472 km².",
+       "de": "Seoul. Die Fläche beträgt 100.472 km²."
       }
      }
     ],
@@ -33708,15 +33843,18 @@
       "year": 1948,
       "label": {
        "sv": "1948",
-       "en": "1948"
+       "en": "1948",
+       "de": "1948"
       },
       "title": {
        "sv": "Republiken bildas",
-       "en": "The republic is formed"
+       "en": "The republic is formed",
+       "de": "Die Republik wird gebildet"
       },
       "text": {
        "sv": "Republiken Korea bildas 15 augusti 1948 söder om 38:e breddgraden. Samma år hålls landets första direkta val.",
-       "en": "The Republic of Korea is formed on 15 August 1948 south of the 38th parallel. The same year the country’s first direct election is held."
+       "en": "The Republic of Korea is formed on 15 August 1948 south of the 38th parallel. The same year the country’s first direct election is held.",
+       "de": "Die Republik Korea wird am 15. August 1948 südlich des 38. Breitengrads gebildet. Im selben Jahr findet die erste direkte Wahl des Landes statt."
       },
       "sources": [
        "wp-south-korea",
@@ -33724,22 +33862,26 @@
       ],
       "mapNote": {
        "sv": "Cliopatria lägger 1948–1966 också en post för USA över landets mitt.",
-       "en": "Cliopatria also places an entry for the United States over the country’s middle in 1948–1966."
+       "en": "Cliopatria also places an entry for the United States over the country’s middle in 1948–1966.",
+       "de": "Cliopatria legt 1948–1966 auch einen Eintrag für die USA über die Mitte des Landes."
       }
      },
      {
       "year": 1950,
       "label": {
        "sv": "1950",
-       "en": "1950"
+       "en": "1950",
+       "de": "1950"
       },
       "title": {
        "sv": "Koreakriget",
-       "en": "The Korean War"
+       "en": "The Korean War",
+       "de": "Koreakrieg"
       },
       "text": {
        "sv": "Nordkorea anfaller 25 juni 1950 och intar Seoul. FN-styrkorna håller Pusanperimetern och vänder kriget med landstigningen vid Inchon 15 september.",
-       "en": "North Korea attacks on 25 June 1950 and takes Seoul. The UN forces hold the Pusan Perimeter and turn the war with the landing at Inchon on 15 September."
+       "en": "North Korea attacks on 25 June 1950 and takes Seoul. The UN forces hold the Pusan Perimeter and turn the war with the landing at Inchon on 15 September.",
+       "de": "Nordkorea greift am 25. Juni 1950 an und nimmt Seoul ein. Die UN-Streitkräfte halten den Pusan-Perimeter und wenden den Krieg mit der Landung bei Incheon am 15. September."
       },
       "sources": [
        "wp-operation-pokpung",
@@ -33757,15 +33899,18 @@
       "year": 1953,
       "label": {
        "sv": "1953",
-       "en": "1953"
+       "en": "1953",
+       "de": "1953"
       },
       "title": {
        "sv": "Vapenstilleståndet",
-       "en": "The armistice"
+       "en": "The armistice",
+       "de": "Der Waffenstillstand"
       },
       "text": {
        "sv": "Striderna upphör med vapenstilleståndet 27 juli 1953. Sydkorea skriver inte under, och något fredsavtal sluts aldrig.",
-       "en": "The fighting ends with the armistice on 27 July 1953. South Korea does not sign, and no peace treaty is ever concluded."
+       "en": "The fighting ends with the armistice on 27 July 1953. South Korea does not sign, and no peace treaty is ever concluded.",
+       "de": "Die Kämpfe enden mit dem Waffenstillstand am 27. Juli 1953. Südkorea unterschreibt nicht, und ein Friedensvertrag wird nie geschlossen."
       },
       "sources": [
        "wp-korean-armistice"
@@ -33778,15 +33923,18 @@
       "year": 1960,
       "label": {
        "sv": "1960",
-       "en": "1960"
+       "en": "1960",
+       "de": "1960"
       },
       "title": {
        "sv": "Aprilrevolutionen",
-       "en": "The April Revolution"
+       "en": "The April Revolution",
+       "de": "Die Aprilrevolution"
       },
       "text": {
        "sv": "Ett studentuppror, aprilrevolutionen, tvingar den enväldige presidenten Syngman Rhee att avgå 1960.",
-       "en": "A student uprising, the April Revolution, forces the autocratic president Syngman Rhee to resign in 1960."
+       "en": "A student uprising, the April Revolution, forces the autocratic president Syngman Rhee to resign in 1960.",
+       "de": "Ein Studentenaufstand, die Aprilrevolution, zwingt den autokratischen Präsidenten Syngman Rhee 1960 zum Rücktritt."
       },
       "sources": [
        "wp-south-korea"
@@ -33796,15 +33944,18 @@
       "year": 1961,
       "label": {
        "sv": "1961",
-       "en": "1961"
+       "en": "1961",
+       "de": "1961"
       },
       "title": {
        "sv": "Park Chung Hees kupp",
-       "en": "Park Chung Hee’s coup"
+       "en": "Park Chung Hee’s coup",
+       "de": "Park Chung Hees Putsch"
       },
       "text": {
        "sv": "General Park Chung Hee tar makten i en militärkupp 16 maj 1961.",
-       "en": "General Park Chung Hee takes power in a military coup on 16 May 1961."
+       "en": "General Park Chung Hee takes power in a military coup on 16 May 1961.",
+       "de": "General Park Chung Hee ergreift am 16. Mai 1961 in einem Militärputsch die Macht."
       },
       "sources": [
        "wp-south-korea"
@@ -33814,15 +33965,18 @@
       "year": 1980,
       "label": {
        "sv": "1980",
-       "en": "1980"
+       "en": "1980",
+       "de": "1980"
       },
       "title": {
        "sv": "Gwangju",
-       "en": "Gwangju"
+       "en": "Gwangju",
+       "de": "Gwangju"
       },
       "text": {
        "sv": "Specialstyrkor slår ned demokratirörelsen i Gwangju 18–27 maj 1980. Troligen dödas mellan 500 och 2 000 civila.",
-       "en": "Special forces crush the democracy movement in Gwangju on 18–27 May 1980. Probably between 500 and 2,000 civilians are killed."
+       "en": "Special forces crush the democracy movement in Gwangju on 18–27 May 1980. Probably between 500 and 2,000 civilians are killed.",
+       "de": "Spezialeinheiten schlagen die Demokratiebewegung in Gwangju vom 18. bis 27. Mai 1980 nieder. Wahrscheinlich werden zwischen 500 und 2.000 Zivilisten getötet."
       },
       "sources": [
        "wp-south-korea"
@@ -33832,15 +33986,18 @@
       "year": 1987,
       "label": {
        "sv": "1987",
-       "en": "1987"
+       "en": "1987",
+       "de": "1987"
       },
       "title": {
        "sv": "Demokratin",
-       "en": "Democracy"
+       "en": "Democracy",
+       "de": "Die Demokratie"
       },
       "text": {
        "sv": "Junirörelsen 1987 gör slut på det auktoritära styret, och en ny grundlag antas 29 oktober 1987.",
-       "en": "The June movement of 1987 ends the authoritarian rule, and a new constitution is adopted on 29 October 1987."
+       "en": "The June movement of 1987 ends the authoritarian rule, and a new constitution is adopted on 29 October 1987.",
+       "de": "Die Juni-Bewegung von 1987 beendet die autoritäre Herrschaft, und am 29. Oktober 1987 wird eine neue Verfassung angenommen."
       },
       "sources": [
        "wp-south-korea"
@@ -33850,15 +34007,18 @@
       "year": 1988,
       "label": {
        "sv": "1988",
-       "en": "1988"
+       "en": "1988",
+       "de": "1988"
       },
       "title": {
        "sv": "OS i Seoul",
-       "en": "The Seoul Olympics"
+       "en": "The Seoul Olympics",
+       "de": "Die Olympischen Spiele in Seoul"
       },
       "text": {
        "sv": "Seoul står värd för olympiska sommarspelen 1988.",
-       "en": "Seoul hosts the Summer Olympics in 1988."
+       "en": "Seoul hosts the Summer Olympics in 1988.",
+       "de": "Seoul richtet 1988 die Olympischen Sommerspiele aus."
       },
       "sources": [
        "wp-south-korea"
@@ -33884,7 +34044,8 @@
     {
      "name": {
       "sv": "Seoul",
-      "en": "Seoul"
+      "en": "Seoul",
+      "de": "Seoul"
      },
      "wikidata": "Q8684",
      "at": [
