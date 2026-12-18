@@ -1614,5 +1614,6 @@
   "detail.perspectives.experiment": "Experiment",
   "detail.perspectives.intro": "Verschiedene Seiten geben dem Krieg unterschiedliche Namen und zählen ihn ab unterschiedlichen Daten. Jede Zeile hat ihre eigene Quelle. Es geht um Namen und Datierung, nicht um abweichende Tatsachen über den Verlauf.",
   "detail.perspectives.from": "ab {start}",
-  "detail.perspectives.to": "bis {end}"
+  "detail.perspectives.to": "bis {end}",
+  "route.mode.ship": "Fortbewegung: Schiff (quellenbelegt)"
 }

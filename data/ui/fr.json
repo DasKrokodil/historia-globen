@@ -1614,5 +1614,6 @@
   "detail.perspectives.experiment": "Expérience",
   "detail.perspectives.intro": "Selon les camps, la guerre porte des noms différents et se compte à partir de dates différentes. Chaque ligne a sa propre source. Il s’agit de noms et de périodisation, non de faits différents sur le déroulement.",
   "detail.perspectives.from": "à partir de {start}",
-  "detail.perspectives.to": "jusqu’en {end}"
+  "detail.perspectives.to": "jusqu’en {end}",
+  "route.mode.ship": "Mode de déplacement : navire (attesté par les sources)"
 }

@@ -1614,5 +1614,6 @@
   "detail.perspectives.experiment": "Experiment",
   "detail.perspectives.intro": "Different sides give the war different names and count it from different dates. Each line has its own source. These are names and ways of dating the war, not different facts about what happened.",
   "detail.perspectives.from": "from {start}",
-  "detail.perspectives.to": "until {end}"
+  "detail.perspectives.to": "until {end}",
+  "route.mode.ship": "Mode of travel: ship (documented in the sources)"
 }

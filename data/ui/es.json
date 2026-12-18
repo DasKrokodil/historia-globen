@@ -1614,5 +1614,6 @@
   "detail.perspectives.experiment": "Experimento",
   "detail.perspectives.intro": "Distintas partes dan a la guerra nombres diferentes y la cuentan desde fechas distintas. Cada línea tiene su propia fuente. Se trata de nombres y de periodización, no de hechos distintos sobre lo ocurrido.",
   "detail.perspectives.from": "desde {start}",
-  "detail.perspectives.to": "hasta {end}"
+  "detail.perspectives.to": "hasta {end}",
+  "route.mode.ship": "Medio de transporte: barco (documentado en las fuentes)"
 }

@@ -1458,5 +1458,6 @@
   "detail.perspectives.experiment": "Experiment",
   "detail.perspectives.intro": "Olika sidor har olika namn på kriget och räknar det från olika datum. Varje rad har sin egen källa. Det är namn och periodisering, inte olika fakta om förloppet.",
   "detail.perspectives.from": "från {start}",
-  "detail.perspectives.to": "till {end}"
+  "detail.perspectives.to": "till {end}",
+  "route.mode.ship": "Färdsätt: fartyg (källbelagt)"
 }
