@@ -169,3 +169,21 @@ Världsdel: Europa 59, Asien 29, Amerika 17, Afrika 10. Kön: 95 män, 20 kvinno
 - Uppslagsverken är inte öppnade; alla poäng är screeningmått. Ingen person är `source-checked`.
 - **Det automatiska fältet i `personer-poang.json` duger inte som facit.** Det räknar yrkesetiketter och blev fel för 19 av de första 112: Aristoteles (vetenskap → idéer); Konfucius (konst → idéer); Leonardo da Vinci (vetenskap → konst); Platon (konst → idéer); René Descartes (vetenskap → idéer); Voltaire (konst → idéer); Immanuel Kant (vetenskap → idéer); Friedrich Nietzsche (konst → idéer); Martin Luther King (religion → idéer); Elvis Presley (politik → konst); Omar Khayyam (vetenskap → konst); Timur Lenk ((krigare, erövrare) → politik); Robert Mugabe (idéer → politik); Ibn Battuta (vetenskap → upptäckt och resor); Lao Zi (konst → idéer); Moder Teresa (konst → religion); Jeanne d’Arc (politik → religion); Rosa Luxemburg (idéer → politik); Aisha (konst → religion). Fältet sätts därför per person i #2644 ur källan. Fält och kulturkrets är bedömningar. Wikidatas osäkra och flera födelse- och dödsår står i `personer-poang.json`; #2644 löser dem mot källa.
 - Poängkörningen gjordes 2026-12-10 mot Wikidata; posterna kan ändras.
+
+## Tillägg 2026-12-18: elva avlidna kvinnor (kontrollrunden K2, [beslut](../../beslut/2026-12-18-personer-urval-161.md))
+
+Byggda i `data/handelser/` med en öppnad Wikipedia-artikel per person (högst `source-checked`).
+
+| Namn | Q-id | Född–död (astr. år, ~ osäkert) | Fält | Världsdel |
+|---|---|---|---|---|
+| Hatshepsut | Q129234 | -1504~–-1457~ | politik | Afrika |
+| Sapfo | Q17892 | -629~–-569~ | konst | Europa |
+| Hypatia | Q11903 | 360~–415 | vetenskap | Afrika |
+| Wu Zetian | Q9738 | 624–705 | politik | Asien |
+| Hildegard av Bingen | Q70991 | 1098~–1179 | religion | Europa |
+| Yaa Asantewaa | Q467803 | 1840~–1921 | politik | Afrika |
+| Harriet Tubman | Q102870 | 1822~–1913 | politik | Amerika |
+| Mary Wollstonecraft | Q101638 | 1759–1797 | idéer | Europa |
+| Wangari Maathai | Q46795 | 1940–2011 | natur och politik | Afrika |
+| Liliʻuokalani | Q107288 | 1838–1917 | politik | Oceanien |
+| Benazir Bhutto | Q34413 | 1953–2007 | politik | Asien |
