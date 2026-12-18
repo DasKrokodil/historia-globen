@@ -115,6 +115,8 @@
   "time.trackLabel": "Year, {name}",
   "time.switchLabel": "Timeline sliders",
   "time.trackNow": "The timeline now shows the period {name}",
+  "time.metreFirst": "On a one-metre timeline, this is the first {n} cm or so.",
+  "time.metreLast": "On a one-metre timeline, this is the last {n} cm or so.",
   "jump.today": "Today",
   "time.until": "until {end}",
   "time.season.spring": "spring {year}",
@@ -1606,5 +1608,6 @@
   "speciesCompare.sizeOne": "{value} {unit} · one skeleton · estimated",
   "speciesCompare.shape": "Body outline",
   "speciesCompare.shapeCaption": "Outline at {cm} cm (middle of the range)",
-  "speciesCompare.shapeKey": "Schematic outlines with the same body shape for every species, on the same height scale (0–200 cm). Grey outline: {label}. Coloured outline: the species, scaled to the middle of its range. The text in the table takes precedence over the picture."
+  "speciesCompare.shapeKey": "Schematic outlines with the same body shape for every species, on the same height scale (0–200 cm). Grey outline: {label}. Coloured outline: the species, scaled to the middle of its range. The text in the table takes precedence over the picture.",
+  "layers.domainOff": "Does not apply to Earth’s history"
 }

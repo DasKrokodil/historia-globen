@@ -7676,7 +7676,7 @@ async function run(browser, vp) {
   await check('regionkorten visar lokala pauser i Fokus (#3751)', async () => {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
-      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999], ['vastbengalen', 1700, 1757]]) {
+      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999], ['vastbengalen', 1700, 1757], ['henan', -8000, -6999]]) {
         await tp.goto(`${BASE}?ny=3751-${region}#y=${start}&f=place:${region}`);
         await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
         await tp.locator('#detail [data-close]').click();
@@ -7686,7 +7686,7 @@ async function run(browser, vp) {
         if (year !== first) throw new Error(`${region}: första lokala pausen kom ${year}, väntade ${first}`);
       }
       if (errs.length) throw new Error(errs.join(' | '));
-      return 'Kalifornien, Västra Kapprovinsen och Västbengalen stannar vid sina första lokala pauser';
+      return 'Kalifornien, Västra Kapprovinsen, Västbengalen och Henan stannar vid sina första lokala pauser';
     } finally { await tctx.close(); }
   });
 
@@ -7725,6 +7725,16 @@ async function run(browser, vp) {
       ['delhi', 'Territorium i Indien', 'belagringen-av-delhi-1857'],
       ['mexico-city', 'Stad i Mexiko', 'tenochtitlans-fall'],
       ['valparaiso', 'Region i Chile', 'moai-rapa-nui'],
+      // Batch R4 (#3754)
+      ['guangdong', 'Provins i Kina', 'slaget-vid-yamen'],
+      ['zhejiang', 'Provins i Kina', 'liangzhu-och-dammarna'],
+      ['shaanxi', 'Provins i Kina', 'terrakottaarmen'],
+      ['shanxi', 'Provins i Kina', 'tangdynastin-grundas'],
+      ['henan', 'Provins i Kina', 'orakelben-skrift'],
+      ['hubei', 'Provins i Kina', 'de-tre-ravinernas-damm-byggs'],
+      ['fukuoka', 'Prefektur i Japan', 'forsta-slaget-i-hakatabukten'],
+      ['nagasaki', 'Prefektur i Japan', 'nederlandarna-till-dejima'],
+      ['tokyo', 'Prefektur i Japan', 'japans-kapitulation'],
     ];
     try {
       for (const [id, label, event] of cards) {
@@ -7734,7 +7744,7 @@ async function run(browser, vp) {
         await page.waitForSelector(`#detail [data-theme-event="${event}"]`, { state: 'attached', timeout: T.step });
         if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id} ger sidscroll`);
       }
-      return 'Tjugosex regionkort med typ, land och en kontrollpunkt vardera';
+      return 'Trettionio regionkort med typ, land och en kontrollpunkt vardera';
     } finally {
       await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
       await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
@@ -14920,8 +14930,8 @@ async function run(browser, vp) {
         siberiaBefore: inside([110, 65], lifted(1826)),
         siberia1827: inside([110, 65], lifted(1827)),
         siberiaSource: doc.knowledge?.find(k => k.id === 'sibirien-1827')?.sources?.[0],
-        canadaBefore: inside([-61, 48], lifted(1843)),
-        canada1844: inside([-61, 48], lifted(1844)),
+        canadaBefore: inside([-90, 50], lifted(1843)),
+        canada1844: inside([-90, 50], lifted(1844)),
         canadaSource: doc.knowledge?.find(k => k.id === 'kanada-sydost-1844')?.sources?.[0],
         baffinBefore: inside([-62, 74], lifted(1902)),
         baffin1903: inside([-62, 74], lifted(1903)),
@@ -14984,18 +14994,18 @@ async function run(browser, vp) {
   // #872: Europa är känt från vyns början. Utan riken och resor är dimman redan lyft över Europa vid tidslinjens början (Paris, Uppsala,
   // Moskva väster om Ural), men inte över Peking, Ankara eller Sibirien. Gränsen kommer ur data/upptackt-europa.json.
   // Tabell 2 i 2026-12-15-kartkunskap-luckor-1072.md. Bara kartposter, utan resor, riken och hemregion.
-  const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579'];
-  const maps1700 = [...maps1600, 'australien-vastkust-1659'];
+  const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579', 'nordamerika-ostkust-1562'];
+  const maps1700 = [...maps1600, 'australien-vastkust-1659', 'saint-lawrence-stora-sjoarna-1657', 'atlantkusten-nya-nederlanderna-1657'];
   const maps1767 = [...maps1700, 'nordamerika-1755', 'amazonas-1707', 'hudsonbukten-1718', 'orinoco-1732',
     'gronland-kuster-1718', 'arabiska-halvon-kuster-1745', 'centralasien-tartarie-1757', 'afrika-nigritie-1718'];
   const maps1800 = [...maps1767, 'sodra-stilla-havet-1777', 'nordvastkusten-alaska-1778', 'nya-zeeland-och-ostra-australien-1791', 'melanesien-kuster-1791'];
   const maps1900 = [...maps1800, 'sibirien-1827', 'usa-1839', 'centralasien-1839', 'ryska-fjarran-ostern-1844',
     'kanada-sydost-1844', 'australien-kuster-1808', 'antarktis-wilkes-land-1844'];
   // Lucka #3789, omgång 1 och #3790, omgång 2 (Grönland 1718, Arabiska halvön 1745, Centralasien 1757, Melanesien 1791): Hudsonbukten (1718), Amazonas (1707), Orinoco (1732), nordvästkusten (1778) och Nya Zeeland med Australiens
-  // östkust (1791). Östkusten 1600 och 1700 återstår (kräver kartor från före 1700; loc.gov stoppade sådana hämtningar).
+  // östkust (1791). Östkusten: kustbandet ur Gutiérrez 1562 (#3789) lyfter Atlantkusten 1600, Bressani 1657 lyfter Saint Lawrence och Stora sjöarna 1700.
   for (const [year, expected, east, utah, wave] of [
-    [1500, [], false, false, 0], [1600, maps1600, false, false, 0], [1700, maps1700, false, false, 0],
-    [1767, maps1767, true, false, 1], [1800, maps1800, true, false, 2], [1900, maps1900, true, true, 2],
+    [1500, [], 0, false, 0], [1600, maps1600, 1, false, 0], [1700, maps1700, 2, false, 0],
+    [1767, maps1767, 3, false, 1], [1800, maps1800, 3, false, 2], [1900, maps1900, 3, true, 2],
   ]) {
     await check(`upptäcktsvyn visar rätt kartposter och provpunkter år ${year} (#3788)`, async () => {
       const { ids, points } = await page.evaluate(async year => {
@@ -15018,8 +15028,9 @@ async function run(browser, vp) {
         } };
       }, year);
       if (JSON.stringify(ids) !== JSON.stringify([...expected].sort())) throw new Error(`Aktiva kartposter: ${ids.join(', ')}`);
-      const wanted = { Atlantkusten: east, 'Saint Lawrence': east, Huron: east, Ohiodalen: east,
-        Mississippi: east, Hudsonbukten: wave >= 1, Utah: utah, 'Great Slave Lake': false,
+      // east: 0 inget, 1 kustbandet ur Gutiérrez 1562, 2 också Saint Lawrence och Stora sjöarna ur Bressani 1657, 3 också Ohiodalen och Mississippi (Mitchell 1755)
+      const wanted = { Atlantkusten: east >= 1, 'Saint Lawrence': east >= 2, Huron: east >= 2, Ohiodalen: east >= 3,
+        Mississippi: east >= 3, Hudsonbukten: wave >= 1, Utah: utah, 'Great Slave Lake': false,
         Amazonfloden: wave >= 1, Amazonas_inland: false, Prince_William_Sound: wave >= 2,
         Alaska_inland: false, Gronland_vastkust: wave >= 1, Gronland_inlandsis: false, Nya_Guinea_kust: wave >= 2, Nigerbojen: wave >= 1, Kongobackenet: false, Sydney: wave >= 2, Christchurch: wave >= 2, Australiens_inland: false };
       for (const [name, value] of Object.entries(wanted)) {
@@ -21176,7 +21187,8 @@ async function run(browser, vp) {
         const b = await read();
         expect('efter dörren åt höger', b, { pressed: ['false', 'true'], arrows: ['←', ''], access: [PRE_NAME, HISTORY_NAME], label: 'År, 3000 f.Kr.–i dag', now: -2999 });
         // Skalraden är ingen ständig rad (#3499): reglagets namn står på växlaren och i statusraden, och ett byte av reglage ger ingen mening om tidens fart
-        if (b.note !== null) throw new Error(`${L.name}: skalraden säger "${b.note}" efter bytet av reglage, den ska vara dold`);
+        if (!b.note || !/\d/.test(b.note) || /\{|time\./.test(b.note)) throw new Error(`${L.name}: skalraden saknar raden om metern efter bytet av reglage (#1103): ${b.note}`);
+        if (b.note !== null && !/\b[Mm]etre?\b|\bMeter\b|\bmètre\b|\d\s?cm/.test(b.note)) throw new Error(`${L.name}: skalraden säger "${b.note}" efter bytet av reglage, den ska bara säga hur stor del av metern reglaget är (#1103)`);
         await tp.waitForFunction(() => /[#&]y=-2999(&|$)/.test(location.hash), null, { timeout: T.step }) // adressen skrivs en stund efter bytet; ingen ny nyckel för reglaget
           .catch(async () => { throw new Error(`${L.name}: adressen säger ${await tp.evaluate(() => location.hash)}`); });
         if (/scale|reglage|track/i.test(await tp.evaluate(() => location.hash))) throw new Error(`${L.name}: adressen har fått ett fält för reglaget`);
@@ -21194,7 +21206,7 @@ async function run(browser, vp) {
         if ((await tp.evaluate(() => localStorage.getItem('hg-speed-ars'))) !== speedBefore) throw new Error(`${L.name}: ett tryck på dörren ändrade uppspelningshastigheten`);
         const c = await read();
         expect('efter dörren åt vänster', c, { pressed: ['true', 'false'], arrows: ['', '→'], label: 'År, före 3000 f.Kr.', now: -3000 });
-        if (c.note !== null) throw new Error(`${L.name}: skalraden säger "${c.note}" efter bytet tillbaka, den ska vara dold`);
+        if (c.note !== null && !/\d\s?cm/.test(c.note)) throw new Error(`${L.name}: skalraden säger "${c.note}" efter bytet tillbaka, den ska bara säga hur stor del av metern reglaget är (#1103)`);
         // Att trycka på knappen man redan är på ändrar ingenting; tangentbordet (Enter) fungerar som tryck
         await tp.tap('#scale-switch .level-btn[data-level="human-pre"]');
         if ((await read()).now !== -3000) throw new Error(`${L.name}: ett tryck på nuvarande reglage ändrade året`);

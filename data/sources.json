@@ -25,6 +25,7 @@
     { "id": "loc-delisle-tartary-1757", "title": "Guillaume de l’Isle: Carte de Tartarie, Amsterdam, Covens & Mortier 1757 (senare upplaga av en karta från 1706; Library of Congress, World Digital Library)", "url": "https://www.loc.gov/item/2021668613/", "license": "Public domain (karta från 1700-talet; Library of Congress anger inga begränsningar)", "checked": "2026-12-18" },
     { "id": "loc-fritz-maranon-1707", "title": "Samuel Fritz: El gran Rio Marañon o Amazonas, Quito 1707 (Library of Congress, World Digital Library)", "url": "https://www.loc.gov/item/2021668377/", "license": "Public domain (karta från 1700-talet; Library of Congress anger inga begränsningar)", "checked": "2026-12-18" },
     { "id": "loc-orinoco-1732", "title": "Orinoco, nuebamente obserbado en bajante, año 1732 (handritad karta, Library of Congress, World Digital Library)", "url": "https://www.loc.gov/item/89696372/", "license": "Public domain (karta från 1700-talet; Library of Congress anger inga begränsningar)", "checked": "2026-12-18" },
+    { "id": "loc-bressani-new-france-1657", "title": "Francesco Giuseppe Bressani (tillskriven): Novae Franciae accurata delineatio, 1657 (Bibliothèque nationale de France, via Library of Congress, World Digital Library)", "url": "https://www.loc.gov/item/2021668642/", "license": "Public domain (karta från 1600-talet; Library of Congress anger inga begränsningar)", "checked": "2026-12-18" },
     { "id": "nasa-black-marble-2016", "title": "NASA Earth Observatory: Black Marble 2016, global nattljusbild (3600 × 1800)", "url": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/", "license": "Public domain i USA enligt NASA:s riktlinjer för bilder", "checked": "2026-11-13" },
     { "id": "nasa-media-guidelines", "title": "NASA: Guidelines for using NASA Images and Media", "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/", "license": "Public domain i USA enligt NASA:s riktlinjer för bilder", "checked": "2026-11-13" },
     { "id": "ortelius-1570-typus", "title": "Abraham Ortelius, Typus Orbis Terrarum (Antwerpen 1570, graverad av Frans Hogenberg), ur Theatrum orbis terrarum; skanning Library of Congress, Geography and Map Division, via Wikimedia Commons (File:OrteliusWorldMap1570.jpg)", "url": "https://commons.wikimedia.org/wiki/File:OrteliusWorldMap1570.jpg", "license": "Public domain (Commons: PD-Art, PD-old-auto-expired; Library of Congress: public domain, free to use and reuse)", "checked": "2026-12-02" },
@@ -9853,6 +9854,23 @@
     {"id": "wp-yuelu-academy", "title": "Yuelu Academy – Wikipedia", "url": "https://en.wikipedia.org/wiki/Yuelu_Academy", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-bandiagara-escarpment", "title": "Bandiagara Escarpment – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bandiagara_Escarpment", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-aswan-low-dam", "title": "Aswan Low Dam – Wikipedia", "url": "https://en.wikipedia.org/wiki/Aswan_Low_Dam", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-battle-of-lake-khasan", "title": "Battle of Lake Khasan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Lake_Khasan", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-battle-of-lake-khasan", "title": "Battle of Lake Khasan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Lake_Khasan", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    { "id": "wp-guangdong", "title": "Guangdong – Wikipedia", "url": "https://en.wikipedia.org/wiki/Guangdong", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-zhejiang", "title": "Zhejiang – Wikipedia", "url": "https://en.wikipedia.org/wiki/Zhejiang", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-shaanxi", "title": "Shaanxi – Wikipedia", "url": "https://en.wikipedia.org/wiki/Shaanxi", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-henan", "title": "Henan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Henan", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-hubei", "title": "Hubei – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hubei", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-fukuoka-prefecture", "title": "Fukuoka Prefecture – Wikipedia", "url": "https://en.wikipedia.org/wiki/Fukuoka_Prefecture", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-nagasaki-prefecture", "title": "Nagasaki Prefecture – Wikipedia", "url": "https://en.wikipedia.org/wiki/Nagasaki_Prefecture", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-tokyo", "title": "Tokyo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tokyo", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    {"id": "wp-saxony", "title": "Saxony – Wikipedia", "url": "https://en.wikipedia.org/wiki/Saxony", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-bavaria", "title": "Bavaria – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bavaria", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-north-rhine-westphalia", "title": "North Rhine-Westphalia – Wikipedia", "url": "https://en.wikipedia.org/wiki/North_Rhine-Westphalia", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-baden-wurttemberg", "title": "Baden-Württemberg – Wikipedia", "url": "https://en.wikipedia.org/wiki/Baden-W%C3%BCrttemberg", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-districts-of-luxembourg", "title": "Districts of Luxembourg – Wikipedia", "url": "https://en.wikipedia.org/wiki/Districts_of_Luxembourg", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-bratislava-region", "title": "Bratislava Region – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bratislava_Region", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-presov-region", "title": "Prešov Region – Wikipedia", "url": "https://en.wikipedia.org/wiki/Pre%C5%A1ov_Region", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-masovian-voivodeship", "title": "Masovian Voivodeship – Wikipedia", "url": "https://en.wikipedia.org/wiki/Masovian_Voivodeship", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-silesian-voivodeship", "title": "Silesian Voivodeship – Wikipedia", "url": "https://en.wikipedia.org/wiki/Silesian_Voivodeship", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }
