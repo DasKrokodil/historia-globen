@@ -5724,6 +5724,11 @@ async function run(browser, vp) {
         if (await lp.locator('#detail .meta-when #detail-ago-help').count()) throw new Error(`${lang}: förklaringen ligger i datumraden`);
         const helpText = norm(await help.textContent());
         if (!/40[ .,]000/.test(helpText) || !/42[ .,]000/.test(helpText) || /^detail\./.test(helpText)) throw new Error(`${lang}: förklaringen saknar årtalet (40 000 f.Kr., som i datumet) och siffran: ${helpText}`);
+        // Metern (#1103): en rad i Källor och osäkerhet säger var händelsen ligger på en tidslinje på en meter (siffrorna i språkets format)
+        const metreRow = lp.locator('#detail details.detail-about [data-metre-row]');
+        if (await metreRow.count() !== 1) throw new Error(`${lang}: raden för metern saknas i Källor och osäkerhet`);
+        const metreText = norm(await metreRow.textContent());
+        if (/^detail\./.test(metreText) || !/\d/.test(metreText) || /\{/.test(metreText)) throw new Error(`${lang}: raden för metern är trasig: ${metreText}`);
         // Platsen på rad 2 är klippt till två rader; hela texten ligger i Källor och osäkerhet, som är hopfälld med antal källor och status
         if (await lp.locator('#detail .meta-place').evaluate(el => getComputedStyle(el).webkitLineClamp) !== '2') throw new Error(`${lang}: platsen är inte klippt till två rader`);
         if (await about.evaluate(d => d.open)) throw new Error(`${lang}: Källor och osäkerhet är öppen från början`);
