@@ -4760,3 +4760,18 @@ span.theme-event:hover { background: none; outline: none; }
 .species-compare-note p { margin: 4px 0 0; }
 .species-compare-disagreement { padding: 8px; border: 1px dashed var(--brass-light); border-radius: 4px; }
 .species-compare-sources { margin: 0; padding-left: 1em; }
+
+/* Artkortet (#3723): fossilplats, fakta, och tolkningen av utseende bakom en knapp med streckad ram (beslut 2026-12-15, punkt 5). */
+.species-fossil { margin: 8px 0; }
+.species-fossil-empty { display: flex; align-items: center; gap: 10px; min-height: 96px; padding: 10px 12px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px; background: var(--night); color: var(--parchment-dim); font-size: .9rem; }
+.species-facts { margin: 8px 0; display: grid; gap: 2px 0; }
+.species-facts dt { margin-top: 6px; font: 600 11.5px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--brass); }
+.species-facts dd { margin: 0; }
+.species-note { margin: 8px 0; padding: 6px 10px; border-left: 2px solid var(--brass); color: var(--parchment-dim); font-size: .9rem; }
+.species-interp-btn { min-height: 44px; margin: 8px 8px 0 0; }
+.species-interp[hidden] { display: none; }
+.species-interp { margin-top: 8px; }
+.species-interp-frame { position: relative; padding: 28px 12px 12px; border: 2px dashed var(--brass); border-radius: 6px; color: var(--parchment-dim); }
+.species-interp-frame p { margin: 0; }
+.species-interp-label { position: absolute; top: 6px; left: 10px; font: 700 11px/1 var(--f-mono); letter-spacing: .12em; color: var(--brass-light); }
+.species-interp-caption { margin: 6px 0 0; font-size: .85rem; color: var(--parchment); }
