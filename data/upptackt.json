@@ -368,6 +368,75 @@
         [[[172.2,-40.3],[174.6,-41.2],[174.0,-42.8],[172.9,-43.9],[171.5,-45.0],[170.8,-46.0],[169.0,-46.9],[166.0,-46.5],[166.0,-45.2],[167.8,-44.0],[170.0,-42.5],[171.5,-41.2],[172.2,-40.3]]],
         [[[143.96,-10.26],[144.95,-13.46],[146.52,-14.57],[147.27,-16.37],[148.06,-18.39],[150.39,-20.09],[151.99,-22.37],[154.68,-24.32],[154.78,-27.36],[155.31,-28.8],[154.71,-30.85],[152.98,-34.35],[152.56,-35.51],[151.83,-37.88],[147.81,-37.04],[148.69,-34.6],[149.29,-33.13],[151.16,-29.64],[151.55,-28.8],[151.08,-27.67],[151.43,-25.82],[149.37,-24.63],[147.77,-22.31],[145.28,-20.39],[144.04,-17.54],[143.83,-16.61],[141.98,-15.09],[140.75,-11.23],[143.96,-10.26]]]
       ]}
+    },
+    {
+      "id": "arabiska-halvon-kuster-1745",
+      "from": 1745,
+      "level": 0.5,
+      "sources": ["loc-bellin-arabia-1745"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Jacques-Nicolas Bellins kustkarta över Arabien, Röda havet och Persiska viken (Paris, 1745–1746; bladet daterat 1740) återger kusterna med hamnar och namn, medan inlandet står i stort sett tomt. Ytan är därför bara tre kustremsor (Röda havet, sydkusten och Persiska viken) med halv nivå (0,5); inlandet lämnas i dimma. Den säger inget om vad de som bodde och reste där kände till.",
+        "en": "Interpretation of European cartography: Jacques-Nicolas Bellin’s coastal chart of Arabia, the Red Sea and the Persian Gulf (Paris, 1745–1746; sheet dated 1740) shows the coasts with ports and names, while the interior is largely blank. The area is therefore only three coastal strips (the Red Sea, the south coast and the Persian Gulf) at half level (0.5); the interior stays in fog. It says nothing about what the people who lived and travelled there knew.",
+        "de": "Deutung europäischer Kartografie: Jacques-Nicolas Bellins Küstenkarte von Arabien, dem Roten Meer und dem Persischen Golf (Paris, 1745–1746; Blatt auf 1740 datiert) zeigt die Küsten mit Häfen und Namen, während das Binnenland weitgehend leer ist. Das Gebiet besteht daher nur aus drei Küstenstreifen (Rotes Meer, Südküste und Persischer Golf) auf halber Stufe (0,5); das Binnenland bleibt im Nebel. Sie sagt nichts darüber, was die dort lebenden und reisenden Menschen wussten.",
+        "es": "Interpretación de la cartografía europea: la carta costera de Arabia, el mar Rojo y el golfo Pérsico de Jacques-Nicolas Bellin (París, 1745–1746; hoja fechada en 1740) muestra las costas con puertos y nombres, mientras que el interior está en gran parte en blanco. La zona son por tanto solo tres franjas costeras (el mar Rojo, la costa sur y el golfo Pérsico) con nivel medio (0,5); el interior sigue en la niebla. No dice nada sobre lo que sabían las personas que vivían y viajaban allí.",
+        "fr": "Interprétation de la cartographie européenne : la carte des côtes d’Arabie, de la mer Rouge et du golfe Persique de Jacques-Nicolas Bellin (Paris, 1745-1746 ; feuille datée de 1740) montre les côtes avec ports et noms, tandis que l’intérieur est en grande partie vide. La zone se réduit donc à trois bandes côtières (la mer Rouge, la côte sud et le golfe Persique) à demi-niveau (0,5) ; l’intérieur reste dans le brouillard. Elle ne dit rien de ce que savaient les personnes qui y vivaient et y voyageaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[36.92,29.88],[37.15,28.66],[38.72,26.41],[40.24,23.81],[40.95,22.26],[42.12,19.95],[44.2,17.27],[45.01,13.9],[41.7,13.17],[41.08,15.86],[39.15,18.21],[37.74,20.87],[37.05,22.32],[35.57,24.74],[33.76,27.27],[33.22,29.18],[36.92,29.88]]],
+        [[[43.37,14.5],[44.58,14.55],[46.22,15.13],[48.15,16.2],[51.28,17.66],[54.07,18.56],[56.17,20.29],[57.16,21.44],[58.03,23.25],[61.27,21.87],[60.16,19.71],[58.61,17.93],[55.78,15.7],[52.6,14.62],[49.71,13.27],[47.65,12.14],[45.35,11.34],[43.6,11.2],[43.37,14.5]]],
+        [[[57.42,22.09],[56.07,23.04],[54.83,22.63],[51.4,22.38],[49.73,24.32],[48.89,25.13],[48.33,25.98],[46.84,27.74],[49.88,29.68],[51.39,27.85],[51.84,27.09],[52.79,26.11],[52.5,25.53],[54.22,25.88],[56.86,26.26],[59.4,24.85],[57.42,22.09]]]
+      ]}
+    },
+    {
+      "id": "centralasien-tartarie-1757",
+      "from": 1757,
+      "level": 0.5,
+      "sources": ["loc-delisle-tartary-1757"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume de l’Isles karta över \"Tartarie\" (Amsterdam 1757, en senare upplaga av en karta från 1706) återger Centralasien och Mongoliet med floder, bergskedjor, städer och riken, byggd på resenärers berättelser. Ytan är bred och har halv nivå (0,5), eftersom kartan blandar iakttagelser med rykten och stora områden är tunt belagda. Den säger inget om vad stäppfolken och städerna i Centralasien själva kände till.",
+        "en": "Interpretation of European cartography: Guillaume de l’Isle’s map of \"Tartarie\" (Amsterdam 1757, a later edition of a map from 1706) shows Central Asia and Mongolia with rivers, mountain ranges, towns and realms, built on travellers’ accounts. The area is broad and at half level (0.5), because the map mixes observation with hearsay and large areas are thinly attested. It says nothing about what the steppe peoples and the towns of Central Asia themselves knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume de l’Isles Karte der „Tartarie“ (Amsterdam 1757, eine spätere Auflage einer Karte von 1706) zeigt Zentralasien und die Mongolei mit Flüssen, Gebirgen, Städten und Reichen, gestützt auf Reiseberichte. Das Gebiet ist weit gefasst und auf halber Stufe (0,5), weil die Karte Beobachtung mit Hörensagen mischt und große Gebiete nur dünn belegt sind. Sie sagt nichts darüber, was die Steppenvölker und die Städte Zentralasiens selbst wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de la «Tartarie» de Guillaume de l’Isle (Ámsterdam 1757, una edición posterior de un mapa de 1706) muestra Asia Central y Mongolia con ríos, cordilleras, ciudades y reinos, basado en relatos de viajeros. La zona es amplia y de nivel medio (0,5), porque el mapa mezcla observación con rumores y amplias áreas están poco documentadas. No dice nada sobre lo que sabían los pueblos de la estepa y las ciudades de Asia Central.",
+        "fr": "Interprétation de la cartographie européenne : la carte de la « Tartarie » de Guillaume de l’Isle (Amsterdam, 1757, édition tardive d’une carte de 1706) montre l’Asie centrale et la Mongolie avec fleuves, chaînes de montagnes, villes et royaumes, d’après des récits de voyageurs. La zone est large et à demi-niveau (0,5), car la carte mêle observation et ouï-dire et de vastes régions sont peu attestées. Elle ne dit rien de ce que savaient les peuples de la steppe et les villes d’Asie centrale."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[52,40],[52,47],[60,52],[75,54],[90,52],[105,52],[118,50],[120,42],[110,38],[100,35],[88,34],[78,35],[70,36],[60,36],[52,40]]]
+      ]}
+    },
+    {
+      "id": "gronland-kuster-1718",
+      "from": 1718,
+      "level": 0.4,
+      "sources": ["loc-delisle-canada-1718"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume de l’Isles karta över Kanada (katalogiserad 1718; bladet daterat 1703) återger Grönlands västkust och en bit av östkusten med uddar och fjordar. Ytorna är två smala kustremsor med tunn dimma (nivå 0,4); inlandsisen och norra Grönland lämnas i dimma. Den säger inget om vad inuiterna kände till.",
+        "en": "Interpretation of European cartography: Guillaume de l’Isle’s map of Canada (catalogued as 1718; the sheet itself is dated 1703) shows the west coast of Greenland and part of the east coast with capes and fjords. The areas are two narrow coastal strips with thin fog (level 0.4); the ice sheet and northern Greenland stay in fog. It says nothing about what the Inuit knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume de l’Isles Karte von Kanada (als 1718 katalogisiert; das Blatt selbst ist auf 1703 datiert) zeigt die Westküste Grönlands und einen Teil der Ostküste mit Kaps und Fjorden. Die Flächen sind zwei schmale Küstenstreifen mit dünnem Nebel (Stufe 0,4); das Inlandeis und Nordgrönland bleiben im Nebel. Sie sagt nichts darüber, was die Inuit wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Canadá de Guillaume de l’Isle (catalogado como de 1718; la hoja misma está fechada en 1703) muestra la costa occidental de Groenlandia y parte de la oriental con cabos y fiordos. Las zonas son dos franjas costeras estrechas con niebla tenue (nivel 0,4); el casquete glaciar y el norte de Groenlandia siguen en la niebla. No dice nada sobre lo que sabían los inuit.",
+        "fr": "Interprétation de la cartographie européenne : la carte du Canada de Guillaume de l’Isle (cataloguée en 1718 ; la feuille elle-même est datée de 1703) montre la côte ouest du Groenland et une partie de la côte est, avec caps et fjords. Les zones sont deux bandes côtières étroites au brouillard mince (niveau 0,4) ; la calotte glaciaire et le nord du Groenland restent dans le brouillard. Elle ne dit rien de ce que savaient les Inuits."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-45.36,58.63],[-47.99,59.66],[-52.6,61.6],[-55.26,63.97],[-57.1,66.07],[-58.99,68.17],[-60.32,70.09],[-62.49,71.43],[-50.52,72.95],[-48.8,71.19],[-48.35,69.06],[-47.49,67.22],[-46.57,65.38],[-45.67,64.0],[-42.68,62.7],[-40.41,61.76],[-45.36,58.63]]],
+        [[[-48.09,61.29],[-46.79,62.52],[-46.01,64.03],[-43.29,66.47],[-39.16,68.37],[-34.32,69.91],[-29.1,71.79],[-20.94,68.93],[-27.41,66.86],[-32.51,65.38],[-35.63,64.12],[-37.99,62.38],[-39.13,60.89],[-41.23,59.23],[-48.09,61.29]]]
+      ]}
+    },
+    {
+      "id": "melanesien-kuster-1791",
+      "from": 1791,
+      "level": 0.3,
+      "sources": ["loc-bowles-world-1791"],
+      "note": {
+        "sv": "Tolkning av en världskarta i fickformat från 1791 (Bowles) som återger Nya Guineas kuster (\"Papua or New Guinea\"), Nya Britannien, Nya Irland, Louisiaderna och Salomonöarna efter Cooks och Bougainvilles resor. Bladet är litet och grovt: Nya Guinea är bara en kontur och inlandet är tomt. Ytorna är därför breda och har tunn dimma (nivå 0,3, otillräckligt belagd). Den säger inget om vad folken i Melanesien kände till.",
+        "en": "Interpretation of a pocket-sized world map of 1791 (Bowles) that shows the coasts of New Guinea (\"Papua or New Guinea\"), New Britain, New Ireland, the Louisiade and the Solomon Islands following the voyages of Cook and Bougainville. The sheet is small and coarse: New Guinea is only an outline and the interior is blank. The areas are therefore broad and have thin fog (level 0.3, insufficiently attested). It says nothing about what the peoples of Melanesia knew.",
+        "de": "Deutung einer Weltkarte im Taschenformat von 1791 (Bowles), die die Küsten Neuguineas („Papua or New Guinea“), Neubritannien, Neuirland, die Louisiaden und die Salomonen nach den Reisen von Cook und Bougainville zeigt. Das Blatt ist klein und grob: Neuguinea ist nur ein Umriss, das Binnenland leer. Die Flächen sind daher weit gefasst und haben dünnen Nebel (Stufe 0,3, unzureichend belegt). Sie sagt nichts darüber, was die Völker Melanesiens wussten.",
+        "es": "Interpretación de un mapamundi de bolsillo de 1791 (Bowles) que muestra las costas de Nueva Guinea («Papua or New Guinea»), Nueva Bretaña, Nueva Irlanda, las Luisiadas y las islas Salomón tras los viajes de Cook y Bougainville. La hoja es pequeña y tosca: Nueva Guinea es solo un contorno y el interior está en blanco. Las zonas son por tanto amplias y con niebla tenue (nivel 0,3, insuficientemente documentadas). No dice nada sobre lo que sabían los pueblos de Melanesia.",
+        "fr": "Interprétation d’un planisphère de poche de 1791 (Bowles) qui montre les côtes de la Nouvelle-Guinée (« Papua or New Guinea »), la Nouvelle-Bretagne, la Nouvelle-Irlande, les Louisiade et les îles Salomon après les voyages de Cook et de Bougainville. La feuille est petite et grossière : la Nouvelle-Guinée n’est qu’un contour et l’intérieur est vide. Les zones sont donc larges et au brouillard mince (niveau 0,3, insuffisamment attesté). Elle ne dit rien de ce que savaient les peuples de Mélanésie."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[130.5,-0.5],[134,-0.3],[138,-1.2],[142,-2.2],[146,-4],[148.5,-5.5],[151.5,-9],[151.5,-11],[148,-10.8],[144,-9.5],[141,-9.8],[138,-9],[135,-6],[133,-4.5],[131.5,-3.5],[130.5,-0.5]]],
+        [[[147.5,-4.2],[149.5,-4.2],[153.5,-2.2],[153.5,-4.9],[152.0,-6.6],[148.0,-6.4],[147.5,-4.2]]],
+        [[[155.0,-5.5],[157.5,-6.0],[162.5,-9.0],[162.5,-11.0],[160.0,-11.2],[156.0,-8.0],[155.0,-5.5]]]
+      ]}
     }
   ],
   "fog": {

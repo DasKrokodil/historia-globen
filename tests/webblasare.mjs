@@ -14902,7 +14902,8 @@ async function run(browser, vp) {
         asiaBefore: inside([75, 30], lifted(1578)),
         asia: inside([75, 30], lifted(1579)),
         asiaSource: doc.knowledge?.find(k => k.id === 'asien-1579')?.sources?.[0],
-        centralAsiaBefore: inside([75, 40], lifted(1838)),
+        centralAsiaBefore: inside([75, 40], lifted(1756)), // tartarie-1757 (#3790) lyfter Centralasien från 1757; Berghaus 1839 lägger till Iran och Turan
+        centralAsia1757: inside([75, 40], lifted(1757)),
         centralAsia1839: inside([75, 40], lifted(1839)),
         centralAsiaSource: doc.knowledge?.find(k => k.id === 'centralasien-1839')?.sources?.[0],
         farEastBefore: inside([160, 55], lifted(1843)),
@@ -14931,7 +14932,7 @@ async function run(browser, vp) {
     if (r.caribbeanSource !== 'loc-gutierrez-americas-1562' || r.caribbeanBefore || !r.caribbean1562) throw new Error(`Karibiens kartkunskap har fel källa eller tid: ${JSON.stringify(r)}`);
     if (r.pacificSource !== 'loc-cook-south-pacific-1777' || r.pacificBefore || !r.pacific1777) throw new Error(`Södra Stilla havets kartkunskap har fel källa eller tid: ${JSON.stringify(r)}`);
     if (r.asiaSource !== 'loc-ortelius-asia-1579' || r.asiaBefore || !r.asia) throw new Error(`Asiens källbelagda område har fel källa eller tid: ${JSON.stringify(r)}`);
-    if (r.centralAsiaSource !== 'loc-berghaus-central-asia-1839' || r.centralAsiaBefore || !r.centralAsia1839) throw new Error(`Centralasiens senare kartkunskap har fel källa eller tid: ${JSON.stringify(r)}`);
+    if (r.centralAsiaSource !== 'loc-berghaus-central-asia-1839' || r.centralAsiaBefore || !r.centralAsia1757 || !r.centralAsia1839) throw new Error(`Centralasiens senare kartkunskap har fel källa eller tid: ${JSON.stringify(r)}`);
     if (r.farEastSource !== 'loc-russian-asia-1844' || r.farEastBefore || !r.farEast1844) throw new Error(`Ryska Fjärran österns kartkunskap har fel källa eller tid: ${JSON.stringify(r)}`);
     if (r.australiaSource !== 'loc-blaeu-new-holland-1659' || r.australiaBefore || !r.australia) throw new Error(`Australiens källbelagda område har fel källa eller tid: ${JSON.stringify(r)}`);
     if (r.australiaEastSource !== 'loc-freycinet-new-holland-1808' || r.australiaEastBefore || !r.australiaEast1808 || r.australiaInterior) throw new Error(`Australiens senare kartkunskap har fel källa, tid eller för brett inland: ${JSON.stringify(r)}`);
@@ -14944,11 +14945,12 @@ async function run(browser, vp) {
   // Tabell 2 i 2026-12-15-kartkunskap-luckor-1072.md. Bara kartposter, utan resor, riken och hemregion.
   const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579'];
   const maps1700 = [...maps1600, 'australien-vastkust-1659'];
-  const maps1767 = [...maps1700, 'nordamerika-1755', 'amazonas-1707', 'hudsonbukten-1718', 'orinoco-1732'];
-  const maps1800 = [...maps1767, 'sodra-stilla-havet-1777', 'nordvastkusten-alaska-1778', 'nya-zeeland-och-ostra-australien-1791'];
+  const maps1767 = [...maps1700, 'nordamerika-1755', 'amazonas-1707', 'hudsonbukten-1718', 'orinoco-1732',
+    'gronland-kuster-1718', 'arabiska-halvon-kuster-1745', 'centralasien-tartarie-1757'];
+  const maps1800 = [...maps1767, 'sodra-stilla-havet-1777', 'nordvastkusten-alaska-1778', 'nya-zeeland-och-ostra-australien-1791', 'melanesien-kuster-1791'];
   const maps1900 = [...maps1800, 'sibirien-1827', 'usa-1839', 'centralasien-1839', 'ryska-fjarran-ostern-1844',
     'kanada-sydost-1844', 'australien-kuster-1808', 'antarktis-wilkes-land-1844'];
-  // Lucka #3789, omgång 1: Hudsonbukten (1718), Amazonas (1707), Orinoco (1732), nordvästkusten (1778) och Nya Zeeland med Australiens
+  // Lucka #3789, omgång 1 och #3790, omgång 2 (Grönland 1718, Arabiska halvön 1745, Centralasien 1757, Melanesien 1791): Hudsonbukten (1718), Amazonas (1707), Orinoco (1732), nordvästkusten (1778) och Nya Zeeland med Australiens
   // östkust (1791). Östkusten 1600 och 1700 återstår (kräver kartor från före 1700; loc.gov stoppade sådana hämtningar).
   for (const [year, expected, east, utah, wave] of [
     [1500, [], false, false, 0], [1600, maps1600, false, false, 0], [1700, maps1700, false, false, 0],
@@ -14971,14 +14973,14 @@ async function run(browser, vp) {
           Huron: lifted(-82, 45), Ohiodalen: lifted(-84.46, 39.16), Mississippi: lifted(-90.03, 35.14),
           Hudsonbukten: lifted(-85, 60), Utah: lifted(-111.54, 39.5), 'Great Slave Lake': lifted(-114, 61.5),
           Amazonfloden: lifted(-60, -3.2), Amazonas_inland: lifted(-62, -10), Prince_William_Sound: lifted(-146.5, 60.8),
-          Alaska_inland: lifted(-150, 66), Sydney: lifted(151.2, -33.9), Christchurch: lifted(172.6, -43.5), Australiens_inland: lifted(134, -25),
+          Alaska_inland: lifted(-150, 66), Gronland_vastkust: lifted(-52, 64.5), Gronland_inlandsis: lifted(-40, 72), Nya_Guinea_kust: lifted(147, -6.5), Sydney: lifted(151.2, -33.9), Christchurch: lifted(172.6, -43.5), Australiens_inland: lifted(134, -25),
         } };
       }, year);
       if (JSON.stringify(ids) !== JSON.stringify([...expected].sort())) throw new Error(`Aktiva kartposter: ${ids.join(', ')}`);
       const wanted = { Atlantkusten: east, 'Saint Lawrence': east, Huron: east, Ohiodalen: east,
         Mississippi: east, Hudsonbukten: wave >= 1, Utah: utah, 'Great Slave Lake': false,
         Amazonfloden: wave >= 1, Amazonas_inland: false, Prince_William_Sound: wave >= 2,
-        Alaska_inland: false, Sydney: wave >= 2, Christchurch: wave >= 2, Australiens_inland: false };
+        Alaska_inland: false, Gronland_vastkust: wave >= 1, Gronland_inlandsis: false, Nya_Guinea_kust: wave >= 2, Sydney: wave >= 2, Christchurch: wave >= 2, Australiens_inland: false };
       for (const [name, value] of Object.entries(wanted)) {
         if (points[name] !== value) throw new Error(`${name} ska vara ${value ? 'lyft' : 'i dimma'} år ${year}`);
       }
