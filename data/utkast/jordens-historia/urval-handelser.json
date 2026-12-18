@@ -9,6 +9,7 @@
   "PBDB:s tidsskala (ICS-skalan som PBDB återger, CC0) ger gränsvärden för perioder; Wikidata (CC0) ger händelsetid där den finns (P585 tidpunkt, P580/P582 start/slut, P571 bildades) med Wikidatas precision.",
   "Där källorna skiljer sig står det i 'skiljer'. Inget har höjts över draft."
  ],
+ "kallkontroll_2026_12_18": "Öppnade 2026-12-18 (#3775): ICS International Chronostratigraphic Chart v2026/06 (CC BY 4.0, gränsvärdena), Burgess m.fl. 2017 (Nature Communications, CC BY 4.0, perm–trias) och Marshall 2023 (Cambridge Prisms: Extinction, CC BY 4.0, krita–paleogen och listan över de fem stora). Fält kallkontroll sitter bara på de fem utdöendena; övriga 14 är inte öppnade mot en källa än och förblir draft. review_forslag är bara ett förslag, läses inte av appen.",
  "kallor": {
   "pbdb_tidsskala": "pbdb-tidsskala.json, hämtad 2026-12-11, licens CC0 (https://creativecommons.org/publicdomain/zero/1.0/)",
   "wikidata": "wikidata-teman-1.json, hämtad 2026-12-11, licens CC0",
@@ -116,6 +117,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 445.2, "yngst": 443.1}, "anm": "Hirnantium"}
    ],
    "skiljer": "Mindre skillnad (443,8 mot cirka 445). Båda ligger inom hirnantium, så ett spann 445,2–443,1 är ärligast.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns ordovicium–silur 443,1 ± 0,9 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "nämner end-Ordovician som ett av de fem stora; ger ingen egen ålder"}], "jamforelse": "ICS-gränsen 443,1 ± 0,9 stämmer med PBDB (443,1) och ligger inom Wikidatas 443,8, men det är periodgränsen, inte utdöendets egen datering.", "saknas": "en öppen artikel som dateras utdöendets två pulser (inom hirnantium) före source-checked; skrivs tills dess som spann 445,2–443,1 Ma enligt PBDB.", "review_forslag": "draft"},
    "bilder": ["File:Ordovician extinction.jpg"]
   },
   {
@@ -130,6 +132,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"frasnium_famennium": 372.15, "devon_karbon": 358.86}}
    ],
    "skiljer": "Stämmer. Wikidata har bara det första skedet; ska skrivas som två skeden med osäkerheten öppen.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns frasnium–famennium 372,15 ± 0,46 Ma och devon–karbon 358,86 ± 0,19 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "nämner Late Devonian som ett av de fem stora; ger ingen egen ålder"}], "jamforelse": "Stämmer med PBDB (372,15 och 358,86). Det är stadiegränserna runt de två skedena, inte själva utdöendenas datering.", "saknas": "en öppen artikel som dateras Kellwasser- och Hangenberghändelserna och hur utdraget förloppet var (0,5–25 miljoner år enligt Wikipedia) före source-checked.", "review_forslag": "draft"},
    "bilder": []
   },
   {
@@ -170,6 +173,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": 251.902, "anm": "gräns perm–trias"}
    ],
    "skiljer": "Stämmer. Andelarna i artikeln (till exempel 81 % av havets arter) hör till den artikelns uppskattning och ska följa med som 'uppskattning'.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns perm–trias 251,902 ± 0,024 Ma"}, {"kalla": "burgess-2017-siberian-traps", "oppnad": "2026-12-18", "varde": "utdöendet börjar 251,941 ± 0,037 Ma (U–Pb-dateringar, Nature Communications)"}], "jamforelse": "Stämmer inom osäkerheten: Burgess avser utdöendets början, ICS periodgränsen (skillnad 0,039 Ma). Skrivs som spann, inte som ett år.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -183,6 +187,7 @@
    ],
    "skiljer": null,
    "anm": "Hittades inte som Wikidata-post i hämtningen (ingen Q-id). Slås upp separat före bygget.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns trias–jura 201,4 ± 0,2 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "nämner end-Triassic som ett av de fem stora; ger ingen egen ålder"}], "jamforelse": "Stämmer med PBDB (201,4). Periodgränsen, inte utdöendets egen datering.", "saknas": "Wikidata-post (qid saknas) och en öppen artikel som dateras utdöendet (vulkanismen i CAMP) före source-checked.", "review_forslag": "draft"},
    "bilder": []
   },
   {
@@ -210,6 +215,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": 66, "anm": "gräns krita–paleogen"}
    ],
    "skiljer": "Stämmer. Det finns forskare som tillmäter vulkanismen (Dekkan) en roll vid sidan av nedslaget; öppet i texten.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns krita–paleogen 66,00 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "66,043 ± 0,043 Ma (2σ); Marshall återger Sprain m.fl. 2018 och skriver att utdöendet här inte sammanfaller med ett glapp i bergarterna"}], "jamforelse": "Stämmer (66,043 mot 66,00, inom osäkerheten).", "review_forslag": "source-checked"},
    "bilder": ["File:Impact event.jpg", "File:KT-impact.jpg"]
   },
   {
