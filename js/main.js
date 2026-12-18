@@ -20,6 +20,7 @@ import { Panel } from './ui/panel.js';
 import { FunFacts } from './ui/funfact.js';
 import { SourcesDialog } from './ui/sources.js';
 import { MoonView } from './ui/moon.js';
+import { LineageSheet } from './ui/lineage-sheet.js';
 import { LayerMenu, loadViews } from './ui/layers.js';
 import { ReligionLegend, EmpireLegend, EmpireAreaPop } from './ui/legend.js';
 import { RoutePop } from './ui/routepop.js';
@@ -63,6 +64,9 @@ import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView
 import { TeacherGuide } from './ui/teacher.js';
 import { createSurfaces } from './surfaces.js';
 import { areaAt } from './area-lookup.js';
+// Jordens skalpost (#3778): rena funktioner som ännu inte används av gränssnittet (jordens läge är avstängt, GEOLOGIC_ENABLED i state.js).
+// Importen gör att filen följer med i dist/ och granskas av valideringen; den ritar och ändrar ingenting.
+import { buildGeologicScale } from './jordens-skala.js'; // eslint-disable-line no-unused-vars
 
 const $ = id => document.getElementById(id);
 
@@ -1106,6 +1110,21 @@ async function start() {
     moon.open({ event: e, item, map, year: timeline.year, opener: moonButton });
   };
   surfaces.watch('moon', $('moon-dialog'), 'dialog', refocus => moon.close(refocus !== false), { opener: moonButton });
+  // Släktträdet (#3782): Visa släktträd i Kortfattat öppnar ett eget ark; en följbar gren börjar följa riket eller landet, med knappen
+  // Tillbaka till {rike} i fokusraden (origin, #1713). Faktarutan göms medan arket är öppet (lineage-open), som för månvyn.
+  const lineageSheet = new LineageSheet({ root: $('lineage-dialog'), title: $('lineage-title'), body: $('lineage-body'), back: $('lineage-back'), live: $('lineage-live'), app: $('app') });
+  const lineageButton = () => $('detail').querySelector('[data-lineage-tree]');
+  panel.onLineageTree = ({ name, group, lineage, opener }) => lineageSheet.open({ name, group, lineage, opener: lineageButton || opener,
+    canFollowPlace: !!panel.onFollowPlace && !panel.followLocked?.(),
+    onFollow: (node, from) => {
+      const origin = from.group ? { key: `empire:${from.group}`, name: from.name, label: 'lineage.originBack' } : null;
+      if (node.kind === 'group') { if (!(app.lesson?.active && app.showEmpireFacts(node.id))) app.startFocus(`empire:${node.id}`, { origin }); }
+      else app.startFocus(`place:${node.id}`, { origin });
+    } });
+  // Byter eller stängs faktarutan medan arket är öppet, stängs arket utan att flytta fokus
+  const detailChanged2 = panel.onDetailChange;
+  panel.onDetailChange = open => { detailChanged2(open); if (lineageSheet.isOpen && !open) lineageSheet.close(false); };
+  surfaces.watch('lineage', $('lineage-dialog'), 'dialog', refocus => lineageSheet.close(refocus !== false), { opener: lineageButton });
   loadSpace().then(() => {
     // En faktaruta som öppnades innan filen hade laddats får knappen nu
     const id = $('detail').dataset.eventId, e = id && data.byId[id];
