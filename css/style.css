@@ -4780,3 +4780,7 @@ span.theme-event:hover { background: none; outline: none; }
 .species-interp-frame p { margin: 0; }
 .species-interp-label { position: absolute; top: 6px; left: 10px; font: 700 11px/1 var(--f-mono); letter-spacing: .12em; color: var(--brass-light); }
 .species-interp-caption { margin: 6px 0 0; font-size: .85rem; color: var(--parchment); }
+
+/* Längd och vikt i artjämförelsen (#3725): text i cellen, spann med antal och "uppskattat"; ingen stapel eller kontur */
+.species-size { display: block; font-family: var(--f-mono); font-size: .9rem; }
+.species-size-scope { margin: 4px 0 0; color: var(--parchment-dim); font-size: .82rem; }

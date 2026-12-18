@@ -1587,5 +1587,8 @@
   "speciesCompare.choose": "Arten für die Tabelle auswählen",
   "speciesCompare.selected": "{n} Arten ausgewählt",
   "speciesCompare.axis": "Gemeinsame Zeitachse: {from}–{to}. Die Markierungen zeigen die Datierungen der Funde.",
-  "speciesCompare.scroll": "Die Tabelle lässt sich seitlich scrollen. Mit der Tastatur: Fokussieren Sie die Tabelle und verwenden Sie die Pfeiltasten."
+  "speciesCompare.scroll": "Die Tabelle lässt sich seitlich scrollen. Mit der Tastatur: Fokussieren Sie die Tabelle und verwenden Sie die Pfeiltasten.",
+  "speciesCompare.height": "Körpergröße",
+  "speciesCompare.mass": "Körpermasse",
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · geschätzt"
 }

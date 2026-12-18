@@ -169,7 +169,7 @@ export function speciesTimelineBand(start, end, { from, to }) {
   return { left: (left - from) / (to - from) * 100, width: (right - left) / (to - from) * 100, point: start === end };
 }
 
-/** En kolumn per vald art, ett fält per rad. Bara befintliga artfält; inga mått eller rekonstruktioner. */
+/** En kolumn per vald art, ett fält per rad. Längd och vikt (#3725) som text: spann, antal individer och "uppskattat", med en rad om vad måtten gäller; inga konturer eller rekonstruktioner. */
 export function speciesComparisonHtml(rows, axis, srcById = {}) {
   const chosen = [...rows].sort((a, b) => t(a.name).localeCompare(t(b.name), LANG));
   const missing = () => esc(ui('speciesCompare.missing'));
@@ -181,6 +181,13 @@ export function speciesComparisonHtml(rows, axis, srcById = {}) {
       <div class="species-compare-track" aria-hidden="true">${band ? `<i class="species-compare-band${band.point ? ' species-compare-point' : ''}" style="left:${band.left}%;width:${band.width}%"></i>` : ''}</div>
       <span class="species-compare-span">${esc(s.span)}</span>`;
   };
+  // Mått (#3725): spann med antal och "uppskattat", aldrig ett genomsnitt; arter utan mått får "ingen uppgift" i stället för en påhittad siffra
+  const number = n => n.toLocaleString(LANG, { maximumFractionDigits: 2 });
+  const size = (key, unit) => s => {
+    const m = s.size?.[key];
+    if (!m) return missing();
+    return `<span class="species-size">${esc(ui('speciesCompare.sizeValue', { lo: number(m.lo), hi: number(m.hi), unit, n: m.n }))}</span><p class="species-size-scope"${langAttr(s.size.scope)}>${esc(t(s.size.scope))}</p>`;
+  };
   const note = s => s.note ? `<div class="species-compare-note${s.note.kind === 'disagreement' ? ' species-compare-disagreement' : ''}"><strong${langAttr(s.note.title)}>${esc(t(s.note.title))}</strong><p${langAttr(s.note.text)}>${esc(t(s.note.text))}</p></div>` : missing();
   const sources = s => {
     const known = (s.sources ?? []).map(id => srcById[id]).filter(Boolean);
@@ -189,7 +196,7 @@ export function speciesComparisonHtml(rows, axis, srcById = {}) {
   return `<table class="species-compare-table" style="--species-columns:${chosen.length}">
     <caption id="species-compare-caption">${esc(ui('speciesCompare.caption'))}</caption>
     <thead><tr><th scope="col">${esc(ui('speciesCompare.field'))}</th>${chosen.map(s => `<th scope="col">${speciesMark(s.marker, s.color)}<span${langAttr(s.name)}>${esc(t(s.name))}</span></th>`).join('')}</tr></thead>
-    <tbody>${row('speciesCompare.time', time)}${row('speciesCompare.find', s => text(s.find))}${row('speciesCompare.dating', s => text(s.dating))}${row('speciesCompare.place', s => text(s.place))}${row('speciesCompare.note', note)}${row('speciesCompare.sources', sources)}</tbody></table>`;
+    <tbody>${row('speciesCompare.time', time)}${row('speciesCompare.height', size('height', 'cm'))}${row('speciesCompare.mass', size('mass', 'kg'))}${row('speciesCompare.find', s => text(s.find))}${row('speciesCompare.dating', s => text(s.dating))}${row('speciesCompare.place', s => text(s.place))}${row('speciesCompare.note', note)}${row('speciesCompare.sources', sources)}</tbody></table>`;
 }
 
 /** Börjar händelsen före tidslinjens första år (#942)? Reglaget kan då inte stå på dess första år. */
