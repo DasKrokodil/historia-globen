@@ -261,6 +261,265 @@
       ],
       "review": "source-checked",
       "checkNote": "Punkten är mittpunkten i USGS/IAU Gazetteer of Planetary Nomenclature för Statio Shiv Shakti (Feature 16272): −69,37345° N, 32,31985° Ö (WKT POINT (32.31985 -69.37345); planetografiska koordinater, positiv östlig längd, kontrollnät okänt). Gazetteern anger att platsen är landningsplats för Chandrayaan-3:s landare Vikram, att IAU antog namnet 2024-03-19 och att posten uppdaterades 2024-08-06. Wikipedias artikel om Chandrayaan-3 ger 69° S och artikeln om platsen 69,373° S, 32,319° Ö, men de är inte oberoende av Gazetteern, och ISRO:s sida anger ingen koordinat. Därför är nivån source-checked, inte two-sources. Landningsdatumet 23 augusti 2023 och uppskjutningen 14 juli 2023 står på ISRO:s sida för Chandrayaan-3. Kontrollerat 2026-12-17."
+    },
+    {
+      "id": "viking-1-landningsplats",
+      "eventId": "viking-1-landar-pa-mars",
+      "body": "mars",
+      "coord": [-47.951, 22.269],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Chryse Planitia",
+        "en": "Chryse Planitia",
+        "de": "Chryse Planitia",
+        "es": "Chryse Planitia",
+        "fr": "Chryse Planitia"
+      },
+      "summary": {
+        "sv": "Viking 1:s landare landade den 20 juli 1976 på Chryse Planitia, en stor slätt på Mars. Punkten på kartan är landningsplatsen enligt NASA:s koordinater, och den ligger inom Chryse Planitia enligt USGS/IAU Gazetteer.",
+        "en": "The Viking 1 lander touched down on 20 July 1976 on Chryse Planitia, a large plain on Mars. The point on the map is the landing site according to NASA’s coordinates, and it lies within Chryse Planitia according to the USGS/IAU Gazetteer.",
+        "de": "Die Landeeinheit von Viking 1 landete am 20. Juli 1976 auf der Chryse Planitia, einer großen Ebene auf dem Mars. Der Punkt auf der Karte ist der Landeplatz nach den Koordinaten der NASA; er liegt laut USGS/IAU Gazetteer innerhalb der Chryse Planitia.",
+        "es": "El módulo de aterrizaje del Viking 1 se posó el 20 de julio de 1976 en Chryse Planitia, una gran llanura de Marte. El punto del mapa es el lugar de aterrizaje según las coordenadas de la NASA y, según el Gazetteer del USGS/IAU, está dentro de Chryse Planitia.",
+        "fr": "L’atterrisseur de Viking 1 s’est posé le 20 juillet 1976 sur Chryse Planitia, une vaste plaine de Mars. Le point sur la carte est le site d’atterrissage d’après les coordonnées de la NASA, et il se trouve dans Chryse Planitia selon le Gazetteer de l’USGS/IAU."
+      },
+      "sources": [
+        "nasa-nssdca-viking",
+        "nasa-nssdca-viking-1",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare",
+        "usgs-gazetteer-mars-namn"
+      ],
+      "coordSources": [
+        "nasa-nssdca-viking",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare"
+      ],
+      "review": "two-sources",
+      "checkNote": "Punkten är NASA/PDS ODE:s koordinat för Viking Lander 1: 22,269° N, 312,049° Ö (kartans längd 312,049 − 360 = −47,951°; referens Folkner m.fl. 1997). NASA NSSDCA:s Viking-sida ger 22,27° N, 312,05° Ö (planetocentriska) och landningen den 20 juli 1976 (Viking 1-sidan: kl. 11:56:06 UT). NASA GISS (Mars24, lista över landare) ger 312,05° Ö, 22,27° N (hämtat ur Kuchynka m.fl. 2014) och landningsdatumet 20 juli 1976. De tre värdena stämmer inom 0,002°, långt under kartans upplösning (en bildpunkt på 2048 × 1024 är cirka 0,18°); de bygger delvis på samma mätningar. Punkten ligger inom Chryse Planitias utsträckning i USGS/IAU Gazetteer. Kontrollerat 2026-12-18."
+    },
+    {
+      "id": "viking-2-landningsplats",
+      "eventId": "viking-2-landar-pa-mars",
+      "body": "mars",
+      "coord": [134.28, 47.668],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Utopia Planitia",
+        "en": "Utopia Planitia",
+        "de": "Utopia Planitia",
+        "es": "Utopia Planitia",
+        "fr": "Utopia Planitia"
+      },
+      "summary": {
+        "sv": "Viking 2:s landare landade den 3 september 1976 på Utopia Planitia, en stor slätt på Mars norra halvklot. Punkten på kartan är landningsplatsen enligt NASA:s koordinater, och den ligger inom Utopia Planitia enligt USGS/IAU Gazetteer.",
+        "en": "The Viking 2 lander touched down on 3 September 1976 on Utopia Planitia, a large plain in the northern hemisphere of Mars. The point on the map is the landing site according to NASA’s coordinates, and it lies within Utopia Planitia according to the USGS/IAU Gazetteer.",
+        "de": "Die Landeeinheit von Viking 2 landete am 3. September 1976 auf der Utopia Planitia, einer großen Ebene auf der Nordhalbkugel des Mars. Der Punkt auf der Karte ist der Landeplatz nach den Koordinaten der NASA; er liegt laut USGS/IAU Gazetteer innerhalb der Utopia Planitia.",
+        "es": "El módulo de aterrizaje del Viking 2 se posó el 3 de septiembre de 1976 en Utopia Planitia, una gran llanura del hemisferio norte de Marte. El punto del mapa es el lugar de aterrizaje según las coordenadas de la NASA y, según el Gazetteer del USGS/IAU, está dentro de Utopia Planitia.",
+        "fr": "L’atterrisseur de Viking 2 s’est posé le 3 septembre 1976 sur Utopia Planitia, une vaste plaine de l’hémisphère nord de Mars. Le point sur la carte est le site d’atterrissage d’après les coordonnées de la NASA, et il se trouve dans Utopia Planitia selon le Gazetteer de l’USGS/IAU."
+      },
+      "sources": [
+        "nasa-nssdca-viking",
+        "nasa-nssdca-viking-2",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare",
+        "usgs-gazetteer-mars-namn"
+      ],
+      "coordSources": [
+        "nasa-nssdca-viking",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: 47,64–47,67° N mot 48,27° N, cirka 36 km, mer än tre bildpunkter på kartan.",
+        "en": "The sources differ: 47.64–47.67° N against 48.27° N, about 36 km, more than three pixels on the map.",
+        "de": "Die Quellen weichen voneinander ab: 47,64–47,67° N gegenüber 48,27° N, etwa 36 km, mehr als drei Bildpunkte der Karte.",
+        "es": "Las fuentes difieren: 47,64–47,67° N frente a 48,27° N, unos 36 km, más de tres píxeles del mapa.",
+        "fr": "Les sources diffèrent : 47,64–47,67° N contre 48,27° N, environ 36 km, plus de trois pixels de la carte."
+      },
+      "checkNote": "Punkten är NASA/PDS ODE:s koordinat för Viking Lander 2: 47,668° N, 134,280° Ö (referens Folkner m.fl. 1997). NASA NSSDCA:s Viking-sida ger 47,64° N, 134,29° Ö (planetocentriska) och landningen den 3 september 1976 (Viking 2-sidan: kl. 22:37:50 UT). NASA GISS (Mars24) ger däremot 48,27° N, 134,28° Ö (hämtat ur Kuchynka m.fl. 2014, en nyare analys än Folkner 1997). Skillnaden i bredd är 0,6° (cirka 36 km), alltså mer än tre bildpunkter (cirka 10 km var) på 2048 × 1024-kartan, och källorna är därför oense: nivån är source-checked, inte two-sources. Den ritade punkten är ODE:s värde (47,668° N, som också NSSDCA:s 47,64° N stöder); GISS:s nyare värde skulle ligga cirka 3 bildpunkter längre norrut. Punkten ligger inom Utopia Planitias utsträckning i USGS/IAU Gazetteer. Kontrollerat 2026-12-18."
+    },
+    {
+      "id": "mars-pathfinder-landningsplats",
+      "eventId": "mars-pathfinder-landar",
+      "body": "mars",
+      "coord": [-33.253, 19.095],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Ares Vallis (Sagan Memorial Station)",
+        "en": "Ares Vallis (Sagan Memorial Station)",
+        "de": "Ares Vallis (Sagan Memorial Station)",
+        "es": "Ares Vallis (Sagan Memorial Station)",
+        "fr": "Ares Vallis (Sagan Memorial Station)"
+      },
+      "summary": {
+        "sv": "Mars Pathfinder landade den 4 juli 1997 i Ares Vallis, en stor utflödeskanal på Mars. Landaren fick namnet Sagan Memorial Station. Punkten på kartan är landningsplatsen enligt NASA/PDS, och den ligger inom Ares Vallis enligt USGS/IAU Gazetteer.",
+        "en": "Mars Pathfinder landed on 4 July 1997 in Ares Vallis, a large outflow channel on Mars. The lander was named the Sagan Memorial Station. The point on the map is the landing site according to NASA/PDS, and it lies within Ares Vallis according to the USGS/IAU Gazetteer.",
+        "de": "Mars Pathfinder landete am 4. Juli 1997 im Ares Vallis, einem großen Ausflusstal auf dem Mars. Die Landeeinheit erhielt den Namen Sagan Memorial Station. Der Punkt auf der Karte ist der Landeplatz nach NASA/PDS; er liegt laut USGS/IAU Gazetteer innerhalb des Ares Vallis.",
+        "es": "La Mars Pathfinder aterrizó el 4 de julio de 1997 en Ares Vallis, un gran canal de desagüe de Marte. El módulo recibió el nombre de Sagan Memorial Station. El punto del mapa es el lugar de aterrizaje según la NASA/PDS y, según el Gazetteer del USGS/IAU, está dentro de Ares Vallis.",
+        "fr": "Mars Pathfinder s’est posée le 4 juillet 1997 dans Ares Vallis, un grand chenal d’écoulement de Mars. L’atterrisseur a été nommé Sagan Memorial Station. Le point sur la carte est le site d’atterrissage d’après la NASA/PDS, et il se trouve dans Ares Vallis selon le Gazetteer de l’USGS/IAU."
+      },
+      "sources": [
+        "nasa-nssdca-mars-pathfinder",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare",
+        "usgs-gazetteer-mars-namn"
+      ],
+      "coordSources": [
+        "nasa-nssdca-mars-pathfinder",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: 19,10–19,47° N och 326,45–326,75° Ö, upp till cirka 25 km, mer än två bildpunkter på kartan.",
+        "en": "The sources differ: 19.10–19.47° N and 326.45–326.75° E, up to about 25 km, more than two pixels on the map.",
+        "de": "Die Quellen weichen voneinander ab: 19,10–19,47° N und 326,45–326,75° O, bis zu etwa 25 km, mehr als zwei Bildpunkte der Karte.",
+        "es": "Las fuentes difieren: 19,10–19,47° N y 326,45–326,75° E, hasta unos 25 km, más de dos píxeles del mapa.",
+        "fr": "Les sources diffèrent : 19,10–19,47° N et 326,45–326,75° E, jusqu’à environ 25 km, plus de deux pixels de la carte."
+      },
+      "checkNote": "Källorna skiljer sig. NASA/PDS ODE ger 19,095° N, 326,747° Ö (kartans längd −33,253°; referens Folkner m.fl. 1997, radiospårning av landaren), NASA NSSDCA:s Pathfinder-sida ger 19,33° N, 33,55° V (−33,55°). NASA GISS (Mars24) ger 19,47° N, 326,75° Ö (hämtat ur Kuchynka m.fl. 2014). Bredden skiljer alltså 0,375° mellan ODE och GISS och 0,235° mellan ODE och NSSDCA, och NSSDCA:s längd ligger 0,3° västerut: som mest cirka 25 km, mer än två bildpunkter (cirka 10 km var) på 2048 × 1024-kartan. Den ritade punkten är ODE:s värde (radiospårning, Folkner m.fl. 1997); GISS:s och NSSDCA:s värden ritas inte. Nivån höjs därför inte till two-sources. Landningen den 4 juli 1997 (kl. 16:56:55 UT), uppskjutningen den 4 december 1996, namnet Sagan Memorial Station står på NSSDCA:s sida. NSSDCA anger 27 september 1997 som när kontakten gick förlorad, GISS 7 oktober 1997 som sista mottagna sändning; därför står inget slutdatum i händelsens text. Punkten ligger inom Ares Vallis utsträckning i USGS/IAU Gazetteer. Kontrollerat 2026-12-18."
+    },
+    {
+      "id": "spirit-landningsplats",
+      "eventId": "spirit-landar-i-gusevkratern",
+      "body": "mars",
+      "coord": [175.47848, -14.571892],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Gusevkratern",
+        "en": "Gusev crater",
+        "de": "Gusev-Krater",
+        "es": "Cráter Gusev",
+        "fr": "Cratère Gusev"
+      },
+      "summary": {
+        "sv": "Roveren Spirit landade den 4 januari 2004 (världstid) i Gusevkratern på Mars. Punkten på kartan är landningsplatsen enligt NASA:s koordinater, och den ligger inom Gusev enligt USGS/IAU Gazetteer.",
+        "en": "The rover Spirit landed on 4 January 2004 (UT) in Gusev crater on Mars. The point on the map is the landing site according to NASA’s coordinates, and it lies within Gusev according to the USGS/IAU Gazetteer.",
+        "de": "Der Rover Spirit landete am 4. Januar 2004 (Weltzeit) im Gusev-Krater auf dem Mars. Der Punkt auf der Karte ist der Landeplatz nach den Koordinaten der NASA; er liegt laut USGS/IAU Gazetteer innerhalb von Gusev.",
+        "es": "El róver Spirit aterrizó el 4 de enero de 2004 (UT) en el cráter Gusev, en Marte. El punto del mapa es el lugar de aterrizaje según las coordenadas de la NASA y, según el Gazetteer del USGS/IAU, está dentro de Gusev.",
+        "fr": "Le rover Spirit s’est posé le 4 janvier 2004 (temps universel) dans le cratère Gusev, sur Mars. Le point sur la carte est le site d’atterrissage d’après les coordonnées de la NASA, et il se trouve dans Gusev selon le Gazetteer de l’USGS/IAU."
+      },
+      "sources": [
+        "nasa-nssdca-spirit",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare",
+        "usgs-gazetteer-mars-namn"
+      ],
+      "coordSources": [
+        "nasa-nssdca-spirit",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare"
+      ],
+      "review": "two-sources",
+      "checkNote": "Punkten är NASA/PDS ODE:s radiometriska lösning (Doppler) för Spirit: 14,571892° S, 175,47848° Ö (referens Arvidson m.fl. 2004; ODE anger också 14,5692° S, 175,4729° Ö med kartmässig triangulering). NASA NSSDCA:s Spirit-sida ger 14,572° S, 175,478° Ö och landningen den 4 januari 2004 kl. 04:35 UT (mottagningstid på jorden). NASA GISS (Mars24) ger 175,48° Ö, 14,57° S och landningsdatumet 4 januari 2004 (UTC). Värdena stämmer inom 0,001° (Doppler) respektive 0,005° (triangulering), långt under kartans upplösning. Punkten ligger inom Gusevs utsträckning i USGS/IAU Gazetteer. Kontrollerat 2026-12-18."
+    },
+    {
+      "id": "opportunity-landningsplats",
+      "eventId": "opportunity-landar-pa-meridiani-planum",
+      "body": "mars",
+      "coord": [-5.52583, -1.9483],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Meridiani Planum",
+        "en": "Meridiani Planum",
+        "de": "Meridiani Planum",
+        "es": "Meridiani Planum",
+        "fr": "Meridiani Planum"
+      },
+      "summary": {
+        "sv": "Roveren Opportunity landade den 25 januari 2004 (världstid) i en liten krater på Meridiani Planum på Mars. Punkten på kartan är landningsplatsen enligt NASA:s koordinater, och den ligger inom Meridiani Planum enligt USGS/IAU Gazetteer.",
+        "en": "The rover Opportunity landed on 25 January 2004 (UT) in a small crater on Meridiani Planum on Mars. The point on the map is the landing site according to NASA’s coordinates, and it lies within Meridiani Planum according to the USGS/IAU Gazetteer.",
+        "de": "Der Rover Opportunity landete am 25. Januar 2004 (Weltzeit) in einem kleinen Krater auf Meridiani Planum auf dem Mars. Der Punkt auf der Karte ist der Landeplatz nach den Koordinaten der NASA; er liegt laut USGS/IAU Gazetteer innerhalb von Meridiani Planum.",
+        "es": "El róver Opportunity aterrizó el 25 de enero de 2004 (UT) en un pequeño cráter de Meridiani Planum, en Marte. El punto del mapa es el lugar de aterrizaje según las coordenadas de la NASA y, según el Gazetteer del USGS/IAU, está dentro de Meridiani Planum.",
+        "fr": "Le rover Opportunity s’est posé le 25 janvier 2004 (temps universel) dans un petit cratère de Meridiani Planum, sur Mars. Le point sur la carte est le site d’atterrissage d’après les coordonnées de la NASA, et il se trouve dans Meridiani Planum selon le Gazetteer de l’USGS/IAU."
+      },
+      "sources": [
+        "nasa-nssdca-opportunity",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare",
+        "usgs-gazetteer-mars-namn"
+      ],
+      "coordSources": [
+        "nasa-nssdca-opportunity",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare"
+      ],
+      "review": "two-sources",
+      "checkNote": "Punkten är NASA/PDS ODE:s radiometriska lösning (Doppler) för Opportunity: 1,9483° S, 354,47417° Ö (kartans längd −5,52583°; referens Arvidson m.fl. 2004; ODE anger också 1,9462° S, 354,4734° Ö med kartmässig triangulering). NASA NSSDCA:s Opportunity-sida ger 1,946° S, 354,473° Ö (IAU 2000) och landningen den 25 januari 2004 kl. 04:54:22,7 UT. NASA GISS (Mars24) ger 354,47° Ö, 1,95° S och landningsdatumet 25 januari 2004. Värdena stämmer inom 0,003°, långt under kartans upplösning. NSSDCA kallar området Terra Meridiani; Gazettern har Meridiani Planum, och punkten ligger inom dess utsträckning. Kontrollerat 2026-12-18."
+    },
+    {
+      "id": "phoenix-landningsplats",
+      "eventId": "phoenix-landar-vid-nordpolen",
+      "body": "mars",
+      "coord": [-125.75, 68.22],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Phoenix landningsplats",
+        "en": "Phoenix landing site",
+        "de": "Landeplatz von Phoenix",
+        "es": "Lugar de aterrizaje del Phoenix",
+        "fr": "Site d’atterrissage de Phoenix"
+      },
+      "summary": {
+        "sv": "Landaren Phoenix landade den 25 maj 2008 (världstid) på Mars norra slätter nära 68° N. Punkten på kartan är landningsplatsen enligt NASA/PDS, och NASA:s sida ger ett värde som skiljer sig lite.",
+        "en": "The Phoenix lander touched down on 25 May 2008 (UT) on the northern plains of Mars near 68° N. The point on the map is the landing site according to NASA/PDS, and NASA’s page gives a slightly different value.",
+        "de": "Die Landeeinheit Phoenix landete am 25. Mai 2008 (Weltzeit) in den nördlichen Ebenen des Mars nahe 68° N. Der Punkt auf der Karte ist der Landeplatz nach NASA/PDS; die Seite der NASA nennt einen leicht abweichenden Wert.",
+        "es": "El módulo Phoenix aterrizó el 25 de mayo de 2008 (UT) en las llanuras del norte de Marte, cerca de los 68° N. El punto del mapa es el lugar de aterrizaje según la NASA/PDS, y la página de la NASA da un valor algo distinto.",
+        "fr": "L’atterrisseur Phoenix s’est posé le 25 mai 2008 (temps universel) sur les plaines du nord de Mars, près de 68° N. Le point sur la carte est le site d’atterrissage d’après la NASA/PDS, et la page de la NASA donne une valeur légèrement différente."
+      },
+      "sources": [
+        "nasa-nssdca-phoenix",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare",
+        "usgs-gazetteer-mars-namn"
+      ],
+      "coordSources": [
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare"
+      ],
+      "review": "two-sources",
+      "note": {
+        "sv": "NASA:s Phoenix-sida anger ett nominellt (planerat) värde som ligger cirka 4 km från de två andra.",
+        "en": "NASA’s Phoenix page gives a nominal (planned) value about 4 km from the other two.",
+        "de": "Die Phoenix-Seite der NASA nennt einen nominellen (geplanten) Wert, der etwa 4 km von den beiden anderen abweicht.",
+        "es": "La página de la NASA sobre Phoenix da un valor nominal (previsto) a unos 4 km de los otros dos.",
+        "fr": "La page de la NASA sur Phoenix donne une valeur nominale (prévue) à environ 4 km des deux autres."
+      },
+      "checkNote": "NASA/PDS ODE ger 68,22° N, 234,25° Ö (kartans längd −125,75°; referens Smith m.fl. 2009). NASA NSSDCA:s Phoenix-sida ger \"nominellt\" 68,15° N, 125,9° V (−125,9°) och säger att landningsplatsen ligger i norra polartrakten mellan 65° och 72° N; landningen den 25 maj 2008 kl. 23:53:44 UT står där. NASA GISS (Mars24) ger 68,22° N, 234,25° Ö, alltså samma värde som ODE, och landningsdatumet 25 maj 2008. NSSDCA:s nominella värde skiljer 0,07° i bredd och 0,15° i längd (cirka 4 km), mindre än en bildpunkt på kartan, men är uttryckligen planerat och ingen mätning; det räknas inte som bekräftelse. Nivån är two-sources på ODE och GISS, som ger samma värde och kan bygga på samma mätning (Smith m.fl. 2009). Den ritade punkten är ODE:s värde. Punkten ligger inom Vastitas Borealis utsträckning i USGS/IAU Gazetteer. Kontrollerat 2026-12-18."
+    },
+    {
+      "id": "curiosity-landningsplats",
+      "eventId": "curiosity-landar-i-galekratern",
+      "body": "mars",
+      "coord": [137.44, -4.59],
+      "placeType": "landing-site",
+      "name": {
+        "sv": "Gale-kratern",
+        "en": "Gale crater",
+        "de": "Gale-Krater",
+        "es": "Cráter Gale",
+        "fr": "Cratère Gale"
+      },
+      "summary": {
+        "sv": "Roveren Curiosity landade den 6 augusti 2012 (världstid) i Gale-kratern på Mars. Punkten på kartan är landningsplatsen enligt NASA/PDS, och den ligger inom Gale enligt USGS/IAU Gazetteer.",
+        "en": "The rover Curiosity landed on 6 August 2012 (UT) in Gale crater on Mars. The point on the map is the landing site according to NASA/PDS, and it lies within Gale according to the USGS/IAU Gazetteer. The landing site has only one source for its coordinates.",
+        "de": "Der Rover Curiosity landete am 6. August 2012 (Weltzeit) im Gale-Krater auf dem Mars. Der Punkt auf der Karte ist der Landeplatz nach NASA/PDS; er liegt laut USGS/IAU Gazetteer innerhalb von Gale.",
+        "es": "El róver Curiosity aterrizó el 6 de agosto de 2012 (UT) en el cráter Gale, en Marte. El punto del mapa es el lugar de aterrizaje según la NASA/PDS y, según el Gazetteer del USGS/IAU, está dentro de Gale.",
+        "fr": "Le rover Curiosity s’est posé le 6 août 2012 (temps universel) dans le cratère Gale, sur Mars. Le point sur la carte est le site d’atterrissage d’après la NASA/PDS, et il se trouve dans Gale selon le Gazetteer de l’USGS/IAU."
+      },
+      "sources": [
+        "nasa-nssdca-msl-curiosity",
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare",
+        "usgs-gazetteer-mars-namn"
+      ],
+      "coordSources": [
+        "nasa-pds-ode-mars-landningsplatser",
+        "nasa-giss-mars24-landare"
+      ],
+      "review": "two-sources",
+      "checkNote": "Punkten är NASA/PDS ODE:s koordinat för \"MSL Gale Landing Site\": 4,59° S, 137,44° Ö (referens Seelos m.fl. 2014, CRISM-observationer). NASA GISS (Mars24) ger samma värde, 137,44° Ö, 4,59° S, kallar platsen \"Bradbury Landing\" och anger landningen den 6 augusti 2012 (UTC); de två källorna kan bygga på samma mätning, så två-källorsnivån är försiktig. NASA NSSDCA:s sida för Mars Science Laboratory anger landningen i Gale-kratern den 6 augusti (05:32 UTC) men ingen koordinat. ODE listar också kandidatplatsen \"Gale (utvald)\" före landningen, 4,4868° S, 137,4239° Ö (Golombek m.fl. 2011), cirka 7 km från landningspunkten; det är inte samma sak och ritas inte. Punkten ligger inom Gales utsträckning i USGS/IAU Gazetteer (Gales mittpunkt är 5,37° S, 137,81° Ö). Kontrollerat 2026-12-18."
     }
   ]
 }

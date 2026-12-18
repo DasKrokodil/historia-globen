@@ -337,8 +337,23 @@ def main(argv=None):
     p.add_argument('--steg-fran', metavar='MAPP', help='batchläge: mapp med kustskivor, kartstegen ur filnamnen')
     p.add_argument('--steg', help='batchläge: kartstegen för hand, kommaseparerade (Ma)')
     p.add_argument('--ut', metavar='FIL', help='batchläge: utdatafil (JSON)')
+    p.add_argument('--kartsteg-ut', metavar='FIL', help='skriv bara kartstegen (--steg-fran) som data/forntida-kartsteg.json (#3778) och sluta')
     p.add_argument('--tillat-luckor', action='store_true', help='batchläge: skriv filen även när en plats saknar rotation (luckorna listas)')
     a = p.parse_args(argv)
+    if a.kartsteg_ut:
+        try:
+            if not a.steg_fran:
+                raise Fel('--kartsteg-ut kräver --steg-fran (mappen med kustskivor)')
+            steg = steg_ur_mapp(a.steg_fran)
+        except Fel as e:
+            print(f'fel: {e}', file=sys.stderr)
+            return 1
+        doc = {'schema': 'historia-globen/forntida-kartsteg@1',
+               'note': 'Kartstegen (miljoner år före nutid) i PaleoMAP PaleoCoastlines v7.3, källans egna steg utan mellanliggande (#3778). Byggd av tools/forntida_rotation.py --kartsteg-ut ur filnamnen på kustskivorna, skrivs aldrig för hand.',
+               'source': 'paleocoastlines-v7-3', 'unit': 'Ma', 'steps': steg}
+        Path(a.kartsteg_ut).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        print(f'{len(steg)} kartsteg ({steg[0]}–{steg[-1]} Ma) -> {a.kartsteg_ut}')
+        return 0
     if a.slakten:
         try:
             if bool(a.steg_fran) == bool(a.steg):
