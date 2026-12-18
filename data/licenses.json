@@ -225,6 +225,12 @@
       ]
     },
     {
+      "license": "CC BY (enligt sidans fotnot)",
+      "sourceIds": [
+        "owid-human-height"
+      ]
+    },
+    {
       "license": "CC BY 1.0",
       "sourceIds": [
         "commons-bild-kulturrevolutionen",
@@ -1969,6 +1975,7 @@
         "wp-bac-ninh-campaign",
         "wp-badami",
         "wp-badarian-culture",
+        "wp-baden-wurttemberg",
         "wp-baekje",
         "wp-baghdad",
         "wp-baghdad-governorate",
@@ -2108,6 +2115,7 @@
         "wp-battles-of-latrun",
         "wp-bauhaus",
         "wp-baumettes",
+        "wp-bavaria",
         "wp-baxian-caves",
         "wp-baysamun",
         "wp-before-present",
@@ -2227,6 +2235,7 @@
         "wp-bramble-cay-melomys",
         "wp-brasilia",
         "wp-bratislava",
+        "wp-bratislava-region",
         "wp-brattahlid",
         "wp-brazil",
         "wp-brazilian-gold-rush",
@@ -2718,6 +2727,7 @@
         "wp-dissolution-norway-sweden",
         "wp-dissolution-of-czechoslovakia",
         "wp-dissolution-of-the-soviet-union",
+        "wp-districts-of-luxembourg",
         "wp-diyarbakir",
         "wp-djenne-djenno",
         "wp-djibouti",
@@ -4661,6 +4671,7 @@
         "wp-martin-fierro",
         "wp-marubi-national-museum-of-photography",
         "wp-mascapaicha",
+        "wp-masovian-voivodeship",
         "wp-massalia",
         "wp-master-paul-of-levoca",
         "wp-mataauvave",
@@ -4997,6 +5008,7 @@
         "wp-north-jeolla",
         "wp-north-korea",
         "wp-north-macedonia",
+        "wp-north-rhine-westphalia",
         "wp-north-sea-empire",
         "wp-north-sea-flood-of-1953",
         "wp-north-vietnam",
@@ -5319,6 +5331,7 @@
         "wp-prehistoric-egypt",
         "wp-prehistoric-korea",
         "wp-prehistory-of-australia",
+        "wp-presov-region",
         "wp-pretoria",
         "wp-principality-of-albania",
         "wp-principality-of-hungary",
@@ -5649,6 +5662,7 @@
         "wp-saudeleur-dynasty",
         "wp-saudi-arabia",
         "wp-savanna-pastoral-neolithic",
+        "wp-saxony",
         "wp-sayyid-dynasty",
         "wp-schengen-agreement",
         "wp-schleswig-plebiscites",
@@ -5799,6 +5813,7 @@
         "wp-sikhote-alin-meteorite",
         "wp-silbo-gomero",
         "wp-silchar",
+        "wp-silesian-voivodeship",
         "wp-silk-road",
         "wp-silk-road-khotan",
         "wp-silla",
@@ -10954,6 +10969,12 @@
       ]
     },
     {
+      "license": "Public domain (karta från 1600-talet; Library of Congress anger inga begränsningar)",
+      "sourceIds": [
+        "loc-bressani-new-france-1657"
+      ]
+    },
+    {
       "license": "Public domain (karta från 1700-talet; Library of Congress anger inga begränsningar)",
       "sourceIds": [
         "loc-bellin-arabia-1745",
@@ -11613,6 +11634,7 @@
       "license": "© Smithsonian (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "si-humanorigins-afarensis",
+        "si-humanorigins-floresiensis",
         "si-humanorigins-ramidus"
       ]
     },

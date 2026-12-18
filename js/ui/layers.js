@@ -121,23 +121,26 @@ export class LayerMenu {
    * unsupported = registry.unsupported(state) (#3484): lager som är valda men av för att jämförelsen av två tider är på och inte stöder
    * dem; raden säger det i stället. De räknas inte som saknad data i gruppernas räknare.
    */
-  setCoverage(gaps, unsupported = new Set()) {
+  setCoverage(gaps, unsupported = new Set(), notInDomain = new Set()) {
     this.coverageLines ??= new Map();
     this.coverageGaps = gaps; // gruppernas räknare (syncGroups) räknar ur samma svar som raderna
     for (const input of this.menu.querySelectorAll('input[data-layer]')) {
       const id = input.dataset.layer, gap = gaps.get(id), off = unsupported.has(id); // off: lagret stöds inte i jämförelsen av två tider (#3484)
+      const away = notInDomain.has(id); // away: lagret gäller inte i tidsdomänen (jordens historia, #3779); reglaget är grått med en förklaring
+      if (input.disabled !== away) input.disabled = away;
+      input.closest('label')?.classList.toggle('layer-away', away);
       let line = this.coverageLines.get(id);
       if (!line) {
-        if (!gap && !off) continue;
+        if (!gap && !off && !away) continue;
         line = document.createElement('div');
         line.className = 'layer-coverage'; line.id = `layer-coverage-${id}`; line.hidden = true;
         input.closest('label').after(line);
         this.coverageLines.set(id, line);
       }
-      const text = off ? ui('layers.compareOff') : gap ? ui(`layers.coverage${gap.side === 'before' ? 'Before' : 'After'}${gap.approx ? 'Approx' : ''}`, { year: coverageYear(gap.limit, formatYear) }) : '';
+      const text = away ? ui('layers.domainOff') : off ? ui('layers.compareOff') : gap ? ui(`layers.coverage${gap.side === 'before' ? 'Before' : 'After'}${gap.approx ? 'Approx' : ''}`, { year: coverageYear(gap.limit, formatYear) }) : '';
       if (line.textContent !== text) line.textContent = text;
-      line.hidden = !gap && !off;
-      if (gap || off) input.setAttribute('aria-describedby', line.id); else input.removeAttribute('aria-describedby');
+      line.hidden = !gap && !off && !away;
+      if (gap || off || away) input.setAttribute('aria-describedby', line.id); else input.removeAttribute('aria-describedby');
     }
     this.syncGroups();
   }

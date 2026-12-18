@@ -1,7 +1,7 @@
 // Fokustypen tema (#398): ett namngivet urval av händelser, valt med en händelselista (data/teman.json).
 // Temats linjer (#3465) räknas ur route.event mot temats händelser (js/theme-lines.js); temat visar dem i full styrka och dämpar övriga
 // linjer (js/layers/lines.js, emphasis) tills besökaren väljer Visa alla linjer i temakortet.
-import { loadThemes, loadRoutes, loadSpecies, t, isVisibleReview } from '../model.js';
+import { loadThemes, loadRoutes, loadSpecies, loadSpeciesReference, t, isVisibleReview } from '../model.js';
 import { MIN_YEAR, MAX_YEAR } from '../state.js';
 import { clampYear } from '../year-clamp.js';
 import { PREHISTORY_SCALE } from '../time-scale.js';
@@ -26,7 +26,7 @@ export function entry(app) {
    * (selectionSpan, js/year-clamp.js); kortet visar det verkliga årtalet och noten theme.beforeScale. Rader i alfabetisk ordning efter språk.
    */
   async function loadSpeciesTheme(theme) {
-    const all = await loadSpecies();
+    const [all, reference] = await Promise.all([loadSpecies(), loadSpeciesReference()]);
     const rows = theme.species.map(id => all.find(s => s.id === id)).filter(Boolean)
       .sort((a, b) => t(a.name).localeCompare(t(b.name), LANG));
     if (!rows.length) return { unavailable: 'theme.unavailable' };
@@ -35,7 +35,7 @@ export function entry(app) {
     const to = clampYear(last, { from, to: MAX_YEAR });
     const view = app.globe.view; // arterna har ingen plats att flyga till: kameran står kvar
     return { title: `${t(theme.name)} · ${formatYearSpan(first, last)}`, short: t(theme.name), from, to, center: [view.lat, view.lon], zoom: view.zoom ?? 1,
-      theme, themeEvents: [], eventIds: new Set(), routeIds: new Set(), linesOnly: false, species: rows };
+      theme, themeEvents: [], eventIds: new Set(), routeIds: new Set(), linesOnly: false, species: rows, speciesReference: reference };
   }
   /** Arternas rader som kortet ritar (js/ui/panel.js): märke, namn, fyndets tid, plats, fynd, datering, not och källor, och om fyndet ligger före tidslinjens början (#3723). */
   const speciesRows = f => f.species.map(s => ({ id: s.id, name: s.name, marker: s.marker, color: s.color, place: s.place,
@@ -95,7 +95,7 @@ export function entry(app) {
       app.store.setSelected(null);
       panel.showSelection({ label: ui('theme.label'), name: f.theme.name, icon: f.theme.icon, intro: f.theme.intro, notes: [ui('theme.species.note')],
         summary: '', events: [], sources: f.theme.sources, ariaLabel: ui('theme.cardLabel'),
-        species: { rows: speciesRows(f), axis: speciesAxis(f), onYear: row => { app.timeline.pause?.(); app.timeline.year = row.year; } } });
+        species: { rows: speciesRows(f), axis: speciesAxis(f), reference: f.speciesReference ?? null, onYear: row => { app.timeline.pause?.(); app.timeline.year = row.year; } } });
       app.surfaces.closeAll({ narrow: app.narrow.matches });
       $('app').classList.add('has-detail');
       return;

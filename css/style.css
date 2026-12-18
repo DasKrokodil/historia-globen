@@ -4822,3 +4822,16 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-speed select { min-height: 36px; font: inherit; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 6px; }
 .geo-map { margin: 0; font-size: .85rem; color: var(--parchment-dim); }
 @media (max-width: 420px) { .geo-step { min-width: 40px; padding: 0 6px; } }
+/* Kroppskontur i artjämförelsen (#3725): schematisk, samma form för alla, grå nutida referens bredvid på samma längdskala */
+.species-shape { display: block; width: 100%; max-width: 130px; height: auto; }
+.species-shape-tick { stroke: var(--line); stroke-width: .6; }
+.species-shape-label { fill: var(--parchment-dim); font: 10px var(--f-mono); }
+.species-shape-ref { fill: none; stroke: var(--parchment-dim); stroke-width: 1.4; }
+.species-shape-fig { fill: var(--shape-color, var(--brass-light)); fill-opacity: .4; stroke: var(--shape-color, var(--brass-light)); stroke-width: 1.6; stroke-dasharray: 3 2; }
+.species-compare-shape-key { margin-top: 8px; font-size: 13px; line-height: 1.5; }
+.species-compare-shape-key p { margin: 0 0 4px; }
+.species-shape-ref *, .species-shape-fig * { vector-effect: non-scaling-stroke; }
+
+/* Lager som inte gäller i tidsdomänen (#3779): grått reglage med förklaring; syns bara i jordens läge, som är avstängt för besökare */
+.layer-row.layer-away { opacity: .55; cursor: not-allowed; }
+.layer-row.layer-away input { cursor: not-allowed; }

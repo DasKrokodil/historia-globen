@@ -453,6 +453,56 @@
       "geometry": {"type": "MultiPolygon", "coordinates": [
         [[[-17.0,22.0],[-11.0,25.0],[-4.0,26.0],[6.0,26.0],[14.0,26.0],[23.0,25.0],[23.0,12.0],[22.0,5.0],[15.0,2.0],[9.0,1.5],[9.5,4.0],[6.0,4.3],[3.0,6.0],[-3.0,4.8],[-8.0,4.3],[-13.0,8.0],[-16.0,11.5],[-17.0,14.5],[-17.0,22.0]]]
       ]}
+    },
+    {
+      "id": "nordamerika-ostkust-1562",
+      "from": 1562,
+      "level": 0.3,
+      "sources": ["loc-gutierrez-americas-1562"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Diego Gutiérrez karta över Amerika (graverad i Antwerpen 1562) återger Nordamerikas Atlantkust från Florida till Newfoundland och Labrador med namn som Tierra Francisca, Norumbega, Canada och Baccalaos, men inlandet är bara antytt och en inskription på kartan anger att landet längre västerut förblev okänt. Ytan är därför ett kustband med mycket tunn dimma (nivå 0,3, otillräckligt belagd); den är inte gränser. Den säger inget om vad de folk som bodde där kände till.",
+        "en": "Interpretation of European cartography: Diego Gutiérrez’s map of the Americas (engraved in Antwerp, 1562) shows the Atlantic coast of North America from Florida to Newfoundland and Labrador with names such as Tierra Francisca, Norumbega, Canada and Baccalaos, but the interior is only suggested and an inscription on the map says that the land further west remained unknown. The area is therefore a coastal band with very thin fog (level 0.3, insufficiently attested); it is not borders. It says nothing about what the peoples who lived there knew.",
+        "de": "Deutung europäischer Kartografie: Diego Gutiérrez’ Amerikakarte (Antwerpen 1562 gestochen) zeigt die atlantische Küste Nordamerikas von Florida bis Neufundland und Labrador mit Namen wie Tierra Francisca, Norumbega, Canada und Baccalaos, doch das Landesinnere ist nur angedeutet, und eine Inschrift auf der Karte besagt, dass das Land weiter im Westen unbekannt blieb. Das Gebiet ist daher ein Küstenband mit sehr dünnem Nebel (Stufe 0,3, unzureichend belegt); es sind keine Grenzen. Sie sagt nichts darüber, was die dort lebenden Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de América de Diego Gutiérrez (grabado en Amberes en 1562) muestra la costa atlántica de Norteamérica desde Florida hasta Terranova y Labrador con nombres como Tierra Francisca, Norumbega, Canadá y Baccalaos, pero el interior solo se insinúa y una inscripción del mapa indica que la tierra más al oeste seguía siendo desconocida. La zona es por tanto una franja costera con niebla muy tenue (nivel 0,3, insuficientemente documentada); no son fronteras. No dice nada sobre lo que sabían los pueblos que vivían allí.",
+        "fr": "Interprétation de la cartographie européenne : la carte de l’Amérique de Diego Gutiérrez (gravée à Anvers en 1562) montre la côte atlantique de l’Amérique du Nord de la Floride à Terre-Neuve et au Labrador, avec des noms comme Tierra Francisca, Norumbega, Canada et Baccalaos, mais l’intérieur n’est qu’esquissé et une inscription de la carte indique que la terre plus à l’ouest restait inconnue. La zone est donc une bande côtière au brouillard très mince (niveau 0,3, insuffisamment attesté) ; ce ne sont pas des frontières. Elle ne dit rien de ce que savaient les peuples qui y vivaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-81.0,25.0],[-79.8,25.3],[-80.4,28.6],[-81.2,30.4],[-79.0,33.6],[-75.4,35.4],[-75.0,38.4],[-73.9,40.6],[-70.0,41.7],[-70.6,43.0],[-66.8,44.6],[-65.8,43.7],[-61.0,45.5],[-60.0,46.2],[-60.3,47.2],[-64.5,47.8],[-65.5,48.3],[-68.0,47.0],[-70.5,45.2],[-72.5,43.2],[-74.5,41.5],[-77.3,39.5],[-77.0,37.5],[-79.5,35.0],[-82.0,33.5],[-83.0,30.5],[-82.0,27.0],[-81.0,25.0]]],
+        [[[-59.5,47.6],[-56.0,46.8],[-52.7,46.7],[-52.8,48.5],[-55.5,51.5],[-57.5,50.5],[-59.4,48.5],[-59.5,47.6]]],
+        [[[-60.0,50.2],[-56.0,51.5],[-55.8,53.5],[-57.5,55.5],[-60.8,56.8],[-62.5,55.5],[-60.5,53.0],[-61.5,51.0],[-60.0,50.2]]]
+      ]}
+    },
+    {
+      "id": "saint-lawrence-stora-sjoarna-1657",
+      "from": 1657,
+      "level": 0.8,
+      "sources": ["loc-bressani-new-france-1657"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: jesuiten Francesco Bressanis karta över Nya Frankrike (Novae Franciae accurata delineatio, 1657) återger Saint Lawrence-floden med dess mynning i Sankt Lorenzbukten (Sinus S. Laurentii), Acadia och Anticosti samt Ontariosjön och andra av Stora sjöarna (Huronsjön som Mare Dulce), med huronernas land i en egen karta. Library of Congress beskriver Stora sjöarna som anmärkningsvärt noggranna. Ytan är bred och har tunnare dimma (nivå 0,8), eftersom inlandet söder och norr om sjöarna bara är antytt. Kartan bygger på jesuiternas mission hos huronerna och säger inget om vad huroner, irokeser, algonkiner, mi’kmaq och andra folk kände till.",
+        "en": "Interpretation of European cartography: the Jesuit Francesco Bressani’s map of New France (Novae Franciae accurata delineatio, 1657) shows the St Lawrence River with its mouth in the Gulf of St Lawrence (Sinus S. Laurentii), Acadia and Anticosti, as well as Lake Ontario and other Great Lakes (Lake Huron as Mare Dulce), with the Huron country in an inset. The Library of Congress describes the Great Lakes as remarkably accurate. The area is broad and has thinner fog (level 0.8), because the interior to the south and north of the lakes is only suggested. The map rests on the Jesuit mission among the Huron and says nothing about what the Huron, Iroquois, Algonquin, Mi’kmaq and other peoples knew.",
+        "de": "Deutung europäischer Kartografie: Die Karte Neufrankreichs des Jesuiten Francesco Bressani (Novae Franciae accurata delineatio, 1657) zeigt den Sankt-Lorenz-Strom mit seiner Mündung im Sankt-Lorenz-Golf (Sinus S. Laurentii), Akadien und Anticosti, dazu den Ontariosee und andere der Großen Seen (den Huronsee als Mare Dulce), mit dem Huronenland in einer Nebenkarte. Die Library of Congress beschreibt die Großen Seen als bemerkenswert genau. Das Gebiet ist weit gefasst und hat dünneren Nebel (Stufe 0,8), weil das Binnenland südlich und nördlich der Seen nur angedeutet ist. Die Karte beruht auf der Jesuitenmission bei den Huronen und sagt nichts darüber, was Huronen, Irokesen, Algonkin, Mi’kmaq und andere Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Nueva Francia del jesuita Francesco Bressani (Novae Franciae accurata delineatio, 1657) muestra el río San Lorenzo con su desembocadura en el golfo de San Lorenzo (Sinus S. Laurentii), Acadia y Anticosti, además del lago Ontario y otros de los Grandes Lagos (el lago Hurón como Mare Dulce), con el país de los hurones en un mapa aparte. La Library of Congress describe los Grandes Lagos como notablemente precisos. La zona es amplia y tiene niebla más tenue (nivel 0,8), porque el interior al sur y al norte de los lagos solo se insinúa. El mapa se basa en la misión jesuita entre los hurones y no dice nada sobre lo que sabían los hurones, iroqueses, algonquinos, mi’kmaq y otros pueblos.",
+        "fr": "Interprétation de la cartographie européenne : la carte de la Nouvelle-France du jésuite Francesco Bressani (Novae Franciae accurata delineatio, 1657) montre le Saint-Laurent avec son embouchure dans le golfe du Saint-Laurent (Sinus S. Laurentii), l’Acadie et Anticosti, de même que le lac Ontario et d’autres Grands Lacs (le lac Huron sous le nom de Mare Dulce), avec le pays des Hurons dans une carte à part. La Library of Congress décrit les Grands Lacs comme remarquablement précis. La zone est large et le brouillard plus mince (niveau 0,8), car l’intérieur au sud et au nord des lacs n’est qu’esquissé. La carte repose sur la mission jésuite chez les Hurons et ne dit rien de ce que savaient les Hurons, les Iroquois, les Algonquins, les Micmacs et d’autres peuples."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-84.6,45.8],[-83.6,46.5],[-81.0,46.8],[-79.2,46.6],[-77.0,46.4],[-74.5,47.0],[-72.0,47.8],[-69.5,48.8],[-67.0,49.4],[-64.5,49.8],[-62.0,49.6],[-60.4,48.2],[-59.8,46.3],[-60.3,45.6],[-61.5,45.0],[-63.5,44.5],[-65.8,43.7],[-66.8,44.5],[-68.5,44.5],[-70.2,43.8],[-71.5,43.7],[-73.2,44.7],[-75.5,43.6],[-77.5,43.4],[-79.2,42.9],[-80.5,42.2],[-82.7,41.5],[-83.4,42.0],[-82.5,43.2],[-83.3,44.2],[-84.3,45.3],[-84.6,45.8]]]
+      ]}
+    },
+    {
+      "id": "atlantkusten-nya-nederlanderna-1657",
+      "from": 1657,
+      "level": 0.5,
+      "sources": ["loc-bressani-new-france-1657"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: samma karta av Francesco Bressani (1657) återger kusten söder om Nya Frankrike, med namnen Nova Belgium, Nova Suecia och Virginia, flodmynningar och en antydd kustlinje, men inlandet är schematiskt. Ytan är därför ett kustband med tunn dimma (nivå 0,5); den är inte gränser. Den säger inget om vad de folk som bodde där kände till.",
+        "en": "Interpretation of European cartography: the same map by Francesco Bressani (1657) shows the coast south of New France, with the names Nova Belgium, Nova Suecia and Virginia, river mouths and a suggested shoreline, but the interior is schematic. The area is therefore a coastal band with thin fog (level 0.5); it is not borders. It says nothing about what the peoples who lived there knew.",
+        "de": "Deutung europäischer Kartografie: Dieselbe Karte von Francesco Bressani (1657) zeigt die Küste südlich von Neufrankreich mit den Namen Nova Belgium, Nova Suecia und Virginia, Flussmündungen und einer angedeuteten Küstenlinie, doch das Binnenland ist schematisch. Das Gebiet ist daher ein Küstenband mit dünnem Nebel (Stufe 0,5); es sind keine Grenzen. Sie sagt nichts darüber, was die dort lebenden Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mismo mapa de Francesco Bressani (1657) muestra la costa al sur de Nueva Francia, con los nombres Nova Belgium, Nova Suecia y Virginia, desembocaduras de ríos y una línea de costa insinuada, pero el interior es esquemático. La zona es por tanto una franja costera con niebla tenue (nivel 0,5); no son fronteras. No dice nada sobre lo que sabían los pueblos que vivían allí.",
+        "fr": "Interprétation de la cartographie européenne : la même carte de Francesco Bressani (1657) montre la côte au sud de la Nouvelle-France, avec les noms Nova Belgium, Nova Suecia et Virginia, des embouchures de fleuves et un tracé de côte esquissé, mais l’intérieur est schématique. La zone est donc une bande côtière au brouillard mince (niveau 0,5) ; ce ne sont pas des frontières. Elle ne dit rien de ce que savaient les peuples qui y vivaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-70.7,42.6],[-69.9,41.8],[-71.5,41.3],[-73.7,40.8],[-74.0,39.7],[-75.1,38.4],[-75.8,37.2],[-76.0,36.7],[-77.3,36.9],[-77.4,38.0],[-77.3,39.3],[-76.5,40.5],[-75.5,41.8],[-74.0,43.0],[-72.6,42.9],[-71.5,42.8],[-70.7,42.6]]]
+      ]}
     }
   ],
   "fog": {

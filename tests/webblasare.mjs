@@ -14930,8 +14930,8 @@ async function run(browser, vp) {
         siberiaBefore: inside([110, 65], lifted(1826)),
         siberia1827: inside([110, 65], lifted(1827)),
         siberiaSource: doc.knowledge?.find(k => k.id === 'sibirien-1827')?.sources?.[0],
-        canadaBefore: inside([-61, 48], lifted(1843)),
-        canada1844: inside([-61, 48], lifted(1844)),
+        canadaBefore: inside([-90, 50], lifted(1843)),
+        canada1844: inside([-90, 50], lifted(1844)),
         canadaSource: doc.knowledge?.find(k => k.id === 'kanada-sydost-1844')?.sources?.[0],
         baffinBefore: inside([-62, 74], lifted(1902)),
         baffin1903: inside([-62, 74], lifted(1903)),
@@ -14994,18 +14994,18 @@ async function run(browser, vp) {
   // #872: Europa är känt från vyns början. Utan riken och resor är dimman redan lyft över Europa vid tidslinjens början (Paris, Uppsala,
   // Moskva väster om Ural), men inte över Peking, Ankara eller Sibirien. Gränsen kommer ur data/upptackt-europa.json.
   // Tabell 2 i 2026-12-15-kartkunskap-luckor-1072.md. Bara kartposter, utan resor, riken och hemregion.
-  const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579'];
-  const maps1700 = [...maps1600, 'australien-vastkust-1659'];
+  const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579', 'nordamerika-ostkust-1562'];
+  const maps1700 = [...maps1600, 'australien-vastkust-1659', 'saint-lawrence-stora-sjoarna-1657', 'atlantkusten-nya-nederlanderna-1657'];
   const maps1767 = [...maps1700, 'nordamerika-1755', 'amazonas-1707', 'hudsonbukten-1718', 'orinoco-1732',
     'gronland-kuster-1718', 'arabiska-halvon-kuster-1745', 'centralasien-tartarie-1757', 'afrika-nigritie-1718'];
   const maps1800 = [...maps1767, 'sodra-stilla-havet-1777', 'nordvastkusten-alaska-1778', 'nya-zeeland-och-ostra-australien-1791', 'melanesien-kuster-1791'];
   const maps1900 = [...maps1800, 'sibirien-1827', 'usa-1839', 'centralasien-1839', 'ryska-fjarran-ostern-1844',
     'kanada-sydost-1844', 'australien-kuster-1808', 'antarktis-wilkes-land-1844'];
   // Lucka #3789, omgång 1 och #3790, omgång 2 (Grönland 1718, Arabiska halvön 1745, Centralasien 1757, Melanesien 1791): Hudsonbukten (1718), Amazonas (1707), Orinoco (1732), nordvästkusten (1778) och Nya Zeeland med Australiens
-  // östkust (1791). Östkusten 1600 och 1700 återstår (kräver kartor från före 1700; loc.gov stoppade sådana hämtningar).
+  // östkust (1791). Östkusten: kustbandet ur Gutiérrez 1562 (#3789) lyfter Atlantkusten 1600, Bressani 1657 lyfter Saint Lawrence och Stora sjöarna 1700.
   for (const [year, expected, east, utah, wave] of [
-    [1500, [], false, false, 0], [1600, maps1600, false, false, 0], [1700, maps1700, false, false, 0],
-    [1767, maps1767, true, false, 1], [1800, maps1800, true, false, 2], [1900, maps1900, true, true, 2],
+    [1500, [], 0, false, 0], [1600, maps1600, 1, false, 0], [1700, maps1700, 2, false, 0],
+    [1767, maps1767, 3, false, 1], [1800, maps1800, 3, false, 2], [1900, maps1900, 3, true, 2],
   ]) {
     await check(`upptäcktsvyn visar rätt kartposter och provpunkter år ${year} (#3788)`, async () => {
       const { ids, points } = await page.evaluate(async year => {
@@ -15028,8 +15028,9 @@ async function run(browser, vp) {
         } };
       }, year);
       if (JSON.stringify(ids) !== JSON.stringify([...expected].sort())) throw new Error(`Aktiva kartposter: ${ids.join(', ')}`);
-      const wanted = { Atlantkusten: east, 'Saint Lawrence': east, Huron: east, Ohiodalen: east,
-        Mississippi: east, Hudsonbukten: wave >= 1, Utah: utah, 'Great Slave Lake': false,
+      // east: 0 inget, 1 kustbandet ur Gutiérrez 1562, 2 också Saint Lawrence och Stora sjöarna ur Bressani 1657, 3 också Ohiodalen och Mississippi (Mitchell 1755)
+      const wanted = { Atlantkusten: east >= 1, 'Saint Lawrence': east >= 2, Huron: east >= 2, Ohiodalen: east >= 3,
+        Mississippi: east >= 3, Hudsonbukten: wave >= 1, Utah: utah, 'Great Slave Lake': false,
         Amazonfloden: wave >= 1, Amazonas_inland: false, Prince_William_Sound: wave >= 2,
         Alaska_inland: false, Gronland_vastkust: wave >= 1, Gronland_inlandsis: false, Nya_Guinea_kust: wave >= 2, Nigerbojen: wave >= 1, Kongobackenet: false, Sydney: wave >= 2, Christchurch: wave >= 2, Australiens_inland: false };
       for (const [name, value] of Object.entries(wanted)) {
@@ -25696,15 +25697,30 @@ async function run(browser, vp) {
           overflow: document.documentElement.scrollWidth > innerWidth + 1,
           tableScrolls: scroll.scrollWidth > scroll.clientWidth, point: !!table.querySelector('.species-compare-point') };
       });
-      if (!state.caption.includes('Arter') || state.rowHeads !== 8) throw new Error(`tabellsemantik: ${JSON.stringify(state)}`);
+      if (!state.caption.includes('Arter') || state.rowHeads !== 9) throw new Error(`tabellsemantik: ${JSON.stringify(state)}`);
       // Längd och vikt (#3725): spann med antal och "uppskattat" för arter med mått, "ingen uppgift" för övriga, ingen stapel eller kontur
       const sizes = await page.evaluate(() => [...document.querySelectorAll('.species-compare-table tbody tr')].filter(r => ['Längd', 'Vikt'].includes(r.querySelector('th').textContent.trim()))
         .map(r => ({ row: r.querySelector('th').textContent.trim(), cells: [...r.querySelectorAll('td')].map(td => ({ id: td.dataset.speciesColumn, text: td.textContent.replace(/\s+/g, ' ').trim() })) })));
       if (sizes.length !== 2) throw new Error(`raderna Längd och Vikt saknas: ${JSON.stringify(sizes)}`);
       for (const r of sizes) for (const c of r.cells) {
-        const has = ['sapiens', 'neandertalare', 'homo-erectus'].includes(c.id);
-        if (has && !(c.text.includes('uppskattat') && /n = \d+/.test(c.text) && /\d–\d/.test(c.text))) throw new Error(`${r.row} för ${c.id} saknar spann, antal eller "uppskattat": ${c.text}`);
+        const has = ['sapiens', 'neandertalare', 'homo-erectus', 'homo-floresiensis'].includes(c.id);
+        if (has && c.id === 'homo-floresiensis' && !(c.text.includes('uppskattat') && c.text.includes('ett skelett'))) throw new Error(`${r.row} för ${c.id} saknar "ett skelett" eller "uppskattat": ${c.text}`);
+        if (has && c.id !== 'homo-floresiensis' && !(c.text.includes('uppskattat') && /n = \d+/.test(c.text) && /\d–\d/.test(c.text))) throw new Error(`${r.row} för ${c.id} saknar spann, antal eller "uppskattat": ${c.text}`);
         if (!has && !c.text.includes('Ingen uppgift')) throw new Error(`${r.row} för ${c.id} ska vara "Ingen uppgift": ${c.text}`);
+      }
+      // Kroppskonturer (#3725): bara för arter med längd, dekor (aria-hidden), samma skala, grå nutida referens bredvid och källa i teckenförklaringen
+      const shapes = await page.evaluate(() => {
+        const row = [...document.querySelectorAll('.species-compare-table tbody tr')].find(r => r.querySelector('th').textContent.trim() === 'Kroppskontur');
+        const key = document.querySelector('.species-compare-shape-key');
+        return { row: !!row, cells: row ? [...row.querySelectorAll('td')].map(td => ({ id: td.dataset.speciesColumn, svgs: td.querySelectorAll('svg.species-shape[aria-hidden="true"]').length,
+          ref: td.querySelectorAll('.species-shape-ref').length, fig: td.querySelectorAll('.species-shape-fig').length, text: td.textContent.replace(/\s+/g, ' ').trim() })) : [],
+          key: key?.textContent.replace(/\s+/g, ' ').trim() ?? '', keyLink: !!key?.querySelector('a[href*="ourworldindata"]') };
+      });
+      if (!shapes.row || !shapes.key.includes('159 cm') || !shapes.keyLink) throw new Error(`kroppskonturens rad eller teckenförklaring saknas: ${JSON.stringify(shapes)}`);
+      for (const c of shapes.cells) {
+        const has = ['sapiens', 'neandertalare', 'homo-erectus', 'homo-floresiensis'].includes(c.id);
+        if (has && (c.svgs !== 1 || c.ref !== 1 || c.fig !== 1 || !c.text.includes('Kontur vid'))) throw new Error(`kontur för ${c.id} saknas eller är fel: ${JSON.stringify(c)}`);
+        if (!has && (c.svgs || !c.text.includes('Ingen uppgift'))) throw new Error(`${c.id} saknar längd och ska inte ha någon kontur: ${JSON.stringify(c)}`);
       }
       if (state.names.join('|') !== [...state.names].sort((a, b) => a.localeCompare(b, 'sv')).join('|')) throw new Error('kolumnerna är inte alfabetiska');
       const axisText = state.ticks[0]?.replace(/\s/g, '') ?? '';

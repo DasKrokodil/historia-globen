@@ -1602,5 +1602,10 @@
   "geo.speedOption": "{n} {unit} par seconde",
   "geo.map.exact": "La carte montre exactement cette époque.",
   "geo.map.near": "Carte la plus proche : {ma}.",
-  "geo.map.none": "Il n’y a pas de carte pour cette époque."
+  "geo.map.none": "Il n’y a pas de carte pour cette époque.",
+  "speciesCompare.sizeOne": "{value} {unit} · un squelette · estimé",
+  "speciesCompare.shape": "Silhouette du corps",
+  "speciesCompare.shapeCaption": "Silhouette à {cm} cm (milieu de la fourchette)",
+  "speciesCompare.shapeKey": "Silhouettes schématiques avec la même forme de corps pour toutes les espèces, sur la même échelle de taille (0–200 cm). Silhouette grise : {label}. Silhouette colorée : l’espèce, à l’échelle du milieu de sa fourchette. Le texte du tableau prime sur l’image.",
+  "layers.domainOff": "Ne s’applique pas à l’histoire de la Terre"
 }

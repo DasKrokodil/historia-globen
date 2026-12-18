@@ -90,3 +90,13 @@ test('de riktiga fokustyperna har inget domains än och gäller alla människans
   assert.deepEqual(types.available().map(p => p.type), types.all().map(p => p.type));
   assert.deepEqual(types.available('geologic'), [], 'ingen befintlig typ gäller i jordens historia');
 });
+
+test('lagerregistret: notInDomain ger Lager-raderna som inte gäller i domänen (grå rad med förklaring, #3779), och är tom i människans läge', () => {
+  const reg = new LayerRegistry();
+  const mk = (id, extra = {}) => reg.add({ id, layer: { enabled: undefined }, enabled: s => !!s.layers[id], menu: { label: id }, ...extra });
+  mk('plain'); mk('ancient', { domains: ['geologic'] }); mk('both', { domains: ['human', 'geologic'] });
+  reg.add({ id: 'utanMeny', layer: { enabled: undefined }, enabled: () => true }); // lager utan rad i Lager räknas inte
+  assert.deepEqual([...reg.notInDomain({})], ['ancient'], 'utan domain i tillståndet: människans läge');
+  assert.deepEqual([...reg.notInDomain({ domain: 'human' })], ['ancient']);
+  assert.deepEqual([...reg.notInDomain({ domain: 'geologic' })].sort(), ['plain']);
+});
