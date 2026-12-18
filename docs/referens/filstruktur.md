@@ -45,6 +45,7 @@ js/year-clamp.js      gemensam klampning av år mot anroparens gränser (#1512)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/timeline.js        tidsreglage, segmenterad skala, uppspelning
 js/time-scale.js      människans två skalposter, Före 3000 f.Kr. och 3000 f.Kr.–i dag: segment, skalstreck, skarvar, minsta fönster, upplösning, steg, fart och gränser, och `scaleForYear` som väljer post ur året (#1511, #1958)
+js/jordens-skala.js   jordens skalpost (#3778): segment, upplösning, steg, fart per nivå, läge i reglaget, enhet vid en tid och kartsteg för en tid, ur data/geologi.json och data/forntida-kartsteg.json; läses inte av appen än
 js/layers/registry.js lagerregistret: ritordning, Lager-menyn, uppdatering och toning (#338)
 js/layers/index.js    listan över lagren i Lager-menyns ordning; ett nytt lager läggs till här (#338)
 js/focus/             fokustyperna som poster (#1327): registry.js (registret och kontraktet), index.js (listan) och en fil per typ (krig, rike, religion, resa, tema, plats)
@@ -136,6 +137,7 @@ data/bildlager.json   bildlager: tidsstyrda rasterbilder och deras källor, blan
 data/teman.json        teman: namngivna urval av händelser som följs i Fokus (#398); innehåller temat Teknik (#105)
 data/perioder.json    epoker i fyra indelningar: Lgr22 (fem perioder), Nordens forntid (stenålder, bronsålder, järnålder enligt Historiska museet), antiken och industrialiseringen, med årtal, källa och förenklingstext; epokknapparna i intervallformuläret läser den (#845, #965)
 data/geologi.json     den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
+data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, byggd av tools/forntida_rotation.py --kartsteg-ut (#3778); läses inte av appen än
 data/intro.json       introduktionens steg och referenser till befintliga händelser/fun facts (#363)
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
 data/turer/           guidade turer: index.json och en fil per tur (#47, beslut 2026-11-01)
