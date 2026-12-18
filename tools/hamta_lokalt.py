@@ -26,6 +26,11 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  motiv utan att söka om. Begränsa med --region, --limit N och --per-handelse N; --sok-om söker även händelser som
                  redan har kandidater. Händelser vars sökning stoppades av 429 tas om vid nästa körning av samma kommando.
                  Verktyget godkänner ingen bild och väljer inget motiv
+  --artbilder    kandidater till artkortens steg "Visa tolkning av utseende" (#3728, del av #1877): för neandertalare, tidig
+                 sapiens (Jebel Irhoud), Harbin och LB1 söker skriptet Commons (fasta söktexter, ARTBILDER_SOK) och hämtar de
+                 --per-art främsta träffarna per art. Licens, upphovsperson, kredit och beskrivning sparas i artbilder.json.
+                 Verktyget godkänner ingen bild: skulptörens rätt (uppladdad av skulptören, VRTS-bekräftelse eller fritt av
+                 ålder) och fotografens licens bedöms av en agent som öppnar filsidan (beslut 2026-12-15-ansiktsrekonstruktioner-1877)
   --huvudstader ID,ID eller FIL
                  källorna för rikenas huvudstäder (#3181, del av #3074): rikenas id i data/empires/index.json, kommaseparerade
                  eller en fil med ett id per rad (# är kommentar). Hämtar Wikidatas huvudstad (P36) med årtal och städernas
@@ -116,6 +121,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn kandidater-afrika --bildkandidater --region Afrika --push
     python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt --push
     python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
+    python3 tools/hamta_lokalt.py --namn artbilder-1 --artbilder --push
     python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
     python3 tools/hamta_lokalt.py --namn huvudstader-sedan --huvudstader-sedan kvar --push
@@ -447,6 +453,67 @@ def skriv_bildsok_manifest(mapp, val, handelser, index=None, rot=None, idag=None
                        'Händelser utan kandidater eller med ej_hamtad är inte avgjorda; ingen slutsats om att en fri bild saknas.',
          'handelser': ut}
     (Path(mapp) / BILDSOK_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return d
+
+
+# ---------------------------------------------------------------- kandidater till artkortens utseendebilder (#3728, del av #1877)
+ARTBILDER_MANIFEST = 'artbilder.json'
+# Söktexterna per art. Bara sökord: verktyget väljer ingen bild och påstår inget om arten. Ordningen är träffarnas rangordning.
+ARTBILDER_SOK = (
+    ('neandertalare', ('Neanderthal facial reconstruction', 'Homo neanderthalensis reconstruction bust', 'Neanderthal sculpture museum')),
+    ('tidig-sapiens', ('Jebel Irhoud reconstruction', 'Jebel Irhoud skull', 'early Homo sapiens facial reconstruction')),
+    ('harbin', ('Harbin cranium reconstruction', 'Harbin skull Homo longi', 'Homo longi reconstruction')),
+    ('lb1', ('Homo floresiensis facial reconstruction', 'Homo floresiensis LB1 reconstruction', 'Homo floresiensis sculpture')),
+)
+ARTBILDER_PER_ART = 6
+
+
+def artbilder_sok(klient=None, logg=print, sok=ARTBILDER_SOK):
+    """Söker Commons efter varje arts söktexter. Returnerar {art: [kandidat, …]} utan dubbletter, i träffordning.
+    En söktext som stoppas (429, nätfel) hoppas över och noteras i kandidatlistans 'ej_sokt' (tas om vid nästa körning)."""
+    bk = bildkandidater_modul()
+    klient = klient or bk.Klient(cache_dir=bk.cache_katalog(), log=logg)
+    ut = {}
+    for art, texter in sok:
+        funna, ej = [], []
+        for text in texter:
+            try:
+                for k in bk.commons_sok(klient, {}, text, 'artbilder'):
+                    k['soktext'] = text
+                    if k['fil'] not in {f['fil'] for f in funna}:
+                        funna.append(k)
+            except bk.Hamtningsfel as e:
+                ej.append(f'{text}: {e}')
+                logg(f'  {art}: sökningen "{text}" stoppades ({e})')
+        ut[art] = {'kandidater': funna, 'ej_sokt': ej}
+    return ut
+
+
+def artbilder_poster(sokning, per_art=ARTBILDER_PER_ART, hoppa_over=()):
+    """Poster att hämta: högst per_art per art, inte avvisade licenser, bredare före smala, annars i träffordning."""
+    poster, sedda = [], set(hoppa_over)
+    for art, d in sokning.items():
+        ok = [c for c in d['kandidater'] if c.get('licensstatus') in ('trolig', 'flagga')]
+        ok.sort(key=lambda c: (c['licensstatus'] != 'trolig', bool(c.get('smal'))))
+        for c in [c for c in ok if c['fil'] not in sedda][:per_art]:
+            sedda.add(c['fil'])
+            poster.append({'ref': c['fil'], 'id': art, 'passa': False, 'filnamn': None})
+    return poster
+
+
+def skriv_artbilder_manifest(mapp, sokning, index=None, idag=None):
+    """artbilder.json: per art kandidaterna med licensklass, upphovsperson, kredit, beskrivning och filsida, och vilka som hämtades."""
+    hamtade = {f['ref']: f.get('fil') for f in (index or {}).get('filer', []) if f.get('status') == 'ok'}
+    arter = [{'id': art, 'ej_sokt': d['ej_sokt'],
+              'kandidater': [dict(c, hamtad_fil=hamtade.get(c['fil'])) for c in d['kandidater']]}
+             for art, d in sokning.items()]
+    d = {'schema': 'historia-globen/artbilder-inkommande@1', 'datum': idag or date.today().isoformat(),
+         'anmarkning': 'FÖRSLAG, inte beslut. En bild kan bara användas om skulptörens eller illustratörens rätt är klarlagd (uppladdad av '
+                       'upphovspersonen, VRTS-bekräftelse som namnger och täcker verket, eller fritt av ålder) och om motivet är en öppen, '
+                       'grå, omålad approximation; fotografens licens räcker inte. En agent öppnar filsidan och bedömer (docs/bilder-riktiga.md); '
+                       '"ej_sokt" betyder att en sökning stoppades, inte att en fri bild saknas.',
+         'arter': arter}
+    (Path(mapp) / ARTBILDER_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     return d
 
 
@@ -2257,6 +2324,9 @@ def main(argv=None):
     ap.add_argument('--bildkandidater', action='store_true', help='kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild')
     ap.add_argument('--bildsok', metavar='TEMA|ID,ID|alla',
                     help='söker och hämtar bilder i ett kommando för händelser som saknar bild: ett tema i data/teman.json, händelse-id eller alla (#2463–#2467)')
+    ap.add_argument('--artbilder', action='store_true',
+                    help='kandidater till artkortens utseendebilder (#3728): söker och hämtar rekonstruktioner och skulpturer, men väljer inget')
+    ap.add_argument('--per-art', type=int, default=ARTBILDER_PER_ART, help=f'med --artbilder: högst så många kandidater per art (standard {ARTBILDER_PER_ART})')
     ap.add_argument('--sok-om', action='store_true', help='med --bildsok: sök även händelser som redan har kandidater')
     ap.add_argument('--limit', type=int, help='med --bildsok: högst så många händelser')
     ap.add_argument('--region', help='med --bildkandidater och --bildsok: bara en världsdel (Afrika, Amerika, Asien, Europa, Oceanien)')
@@ -2338,6 +2408,21 @@ def main(argv=None):
                 return 130
         poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut),
                                  ids={h['id'] for h in sokta})
+    artsok = None
+    if a.artbilder:
+        if a.push:
+            try:
+                kontrollera_git_identitet(Path.cwd())
+            except RuntimeError as e:
+                print(f'\nKan inte använda --push än: {e}')
+                return 2
+        try:
+            artsok = artbilder_sok()
+        except KeyboardInterrupt:
+            print('\nAvbrutet. Sökningarna som redan gjorts ligger i cachen; kör samma kommando igen för att fortsätta.')
+            return 130
+        poster += artbilder_poster(artsok, per_art=a.per_art, hoppa_over=redan_hamtade_filer(a.ut, utom=a.namn))
+        print(f'{sum(len(d["kandidater"]) for d in artsok.values())} kandidater hittades för {len(artsok)} arter; {len(poster)} hämtas.')
     riken = []
     if a.huvudstader:
         try:
@@ -2402,6 +2487,12 @@ def main(argv=None):
         poster += lander_poster()
     if a.regionkort and (a.lander or a.huvudstader or a.teman is not None or a.jordens_historia):
         ap.error('--regionkort körs för sig (det skriver ett eget manifest)')
+    if not poster and a.artbilder:
+        mapp = Path(a.ut) / a.namn
+        mapp.mkdir(parents=True, exist_ok=True)
+        skriv_artbilder_manifest(mapp, artsok)
+        print(f'Inga kandidater att hämta: sökningen gav inga träffar med fri licens, eller så stoppades den. Läget står i {mapp / ARTBILDER_MANIFEST}.')
+        return 0
     if not poster and a.bildsok:
         mapp = Path(a.ut) / a.namn
         mapp.mkdir(parents=True, exist_ok=True)
@@ -2410,7 +2501,7 @@ def main(argv=None):
               f'Läget står i {mapp / BILDSOK_MANIFEST}; kör samma kommando igen senare om sökningen stoppades.')
         return 0
     if not poster:
-        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --huvudstader-sedan, --teman, --lander, --regionkort, --jordens-historia, --jordens-arter, --bildbacklogg, --bildkandidater eller --bildsok (eller så finns inget kvar att hämta)')
+        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --huvudstader-sedan, --teman, --lander, --regionkort, --jordens-historia, --jordens-arter, --bildbacklogg, --bildkandidater, --bildsok eller --artbilder (eller så finns inget kvar att hämta)')
     sedda, unika = set(), []
     for p in poster:
         if p['ref'] not in sedda:
@@ -2489,6 +2580,8 @@ def main(argv=None):
             skriv_jord_manifest(mapp, index)
         if a.bildsok:
             skriv_bildsok_manifest(mapp, a.bildsok, sokta, index)
+        if a.artbilder:
+            skriv_artbilder_manifest(mapp, artsok, index)
         if a.lander:
             # Andra och tredje varvet kräver listan över länder från första varvet
             befintliga = befintliga_landnummer()

@@ -24,7 +24,7 @@
 //   lyssnas på redan innan startens egen inställning är klar, så att en vy som byts medan ett fokus laddas inte går
 //   förlorad. Vilka lägen som får börja står i lägeskontraktet (MODE_RULES i js/state.js).
 
-import { toJSON } from '../state.js';
+import { toJSON, GEOLOGIC_ENABLED } from '../state.js';
 import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, decodeMode, decodeRole, isNewStep, LESSON_MODE } from '../url-state.js';
 import { ui } from '../i18n.js';
 import { imageAliases } from '../layers/images.js';
@@ -224,7 +224,7 @@ export function createAddress(app) {
       }
       if (app.tour?.active) app.tour.end(); // tar lektionsläget med sig (js/ui/tour.js)
       followMission();
-      const t = decodeHash(location.hash);
+      const t = decodeHash(location.hash, { geologic: GEOLOGIC_ENABLED });
       if (t) apply(t).then(more => { if (more) announce(location.hash, location.search, [...found, ...more]); });
       else { done = ++version; settle(); announce(location.hash, location.search, found); }
     });
@@ -234,7 +234,7 @@ export function createAddress(app) {
     const tl = read ? decodeTour(hash, query) : null, lessonWanted = !!decodeMode(hash);
     const touring = read && applyTour(tl, lessonWanted, !!decodeRole(location.hash));
     // Den vanliga hashen går före den korta, äldre ?c=-formen om båda finns i en länk.
-    const s = read && !touring ? (decodeHash(location.hash) ?? legacyCamera()) : null;
+    const s = read && !touring ? (decodeHash(location.hash, { geologic: GEOLOGIC_ENABLED }) ?? legacyCamera()) : null;
     const before = version;
     // Felkanalen (#1324): turen som inte startade (en lektionslänk förklaras av bandet, #877) och det apply() inte hittade
     const found = tl && !touring && !lessonWanted ? [tourProblem(tl.id)] : [];
