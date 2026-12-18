@@ -1078,6 +1078,9 @@ Förslag till typer som ännu inte finns i datan. Kolumnen "Kontrollerad" anger 
 | län (Estland, maakond) | county | Kreis | condado | comté | Harjumaa |
 | region (Finland) | region | Region | región | région | Nyland |
 | stad (huvudstad som eget kort) | city | Stadt | ciudad | ville | Kiev, Chișinău |
+| guvernement (Egypten) | governorate | Gouvernement | gobernación | gouvernorat | Kairo, Giza |
+
+Raden *guvernement* gäller #3756 (R6): typordet följer Wikidatas typ för Egyptens förvaltningsområden (Q204910, governorate) och sv.wikipedias "guvernement"; `sprak-*` granskar före release. Tigray, Agadez och Addis Abeba använder *region* och *stad* ovan.
 
 De tre sista raderna gäller #3758 (R8). Typordet följer Natural Earths och Wikidatas typ för regionen (County, Region, City); `sprak-*` granskar före release, särskilt svenska "grevskap" för Irland och "län" för Estland samt tyska "Grafschaft" (Wikidata har "Kreis Harju" för Harjumaa).
 
