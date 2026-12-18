@@ -1435,5 +1435,9 @@
   "speciesCompare.scroll": "Tabellen kan rullas i sidled. Med tangentbord: fokusera tabellen och använd piltangenterna.",
   "speciesCompare.height": "Längd",
   "speciesCompare.mass": "Vikt",
-  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · uppskattat"
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · uppskattat",
+  "speciesCompare.sizeOne": "{value} {unit} · ett skelett · uppskattat",
+  "speciesCompare.shape": "Kroppskontur",
+  "speciesCompare.shapeCaption": "Kontur vid {cm} cm (spannets mitt)",
+  "speciesCompare.shapeKey": "Schematiska konturer med samma kroppsform för alla arter, på samma längdskala (0–200 cm). Grå kontur: {label}. Färgad kontur: arten, skalad efter spannets mitt. Tabellens text gäller före bilden."
 }

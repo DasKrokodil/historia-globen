@@ -1591,5 +1591,9 @@
   "speciesCompare.scroll": "The table scrolls sideways. With a keyboard, focus the table and use the arrow keys.",
   "speciesCompare.height": "Height",
   "speciesCompare.mass": "Body mass",
-  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimated"
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimated",
+  "speciesCompare.sizeOne": "{value} {unit} · one skeleton · estimated",
+  "speciesCompare.shape": "Body outline",
+  "speciesCompare.shapeCaption": "Outline at {cm} cm (middle of the range)",
+  "speciesCompare.shapeKey": "Schematic outlines with the same body shape for every species, on the same height scale (0–200 cm). Grey outline: {label}. Coloured outline: the species, scaled to the middle of its range. The text in the table takes precedence over the picture."
 }

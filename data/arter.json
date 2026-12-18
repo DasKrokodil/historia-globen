@@ -1,6 +1,30 @@
 {
   "schema": "historia-globen/arter@1",
   "timeScope": "find",
+  "reference": {
+    "label": {
+      "sv": "Nutida vuxna",
+      "en": "Adults today",
+      "de": "Erwachsene heute",
+      "es": "Adultos actuales",
+      "fr": "Adultes aujourd’hui"
+    },
+    "scope": {
+      "sv": "Global medellängd för vuxna födda 1996: kvinnor 159 cm, män 171 cm (NCD-RisC 2016, återgiven av Our World in Data). Konturen är ritad vid 165 cm, mitt emellan de två värdena.",
+      "en": "Global mean height of adults born in 1996: women 159 cm, men 171 cm (NCD-RisC 2016, as presented by Our World in Data). The outline is drawn at 165 cm, midway between the two values.",
+      "de": "Globale Durchschnittsgröße Erwachsener, geboren 1996: Frauen 159 cm, Männer 171 cm (NCD-RisC 2016, wiedergegeben von Our World in Data). Die Kontur ist bei 165 cm gezeichnet, in der Mitte zwischen beiden Werten.",
+      "es": "Estatura media mundial de los adultos nacidos en 1996: mujeres 159 cm, hombres 171 cm (NCD-RisC 2016, recogido por Our World in Data). El contorno se dibuja a 165 cm, a medio camino entre ambos valores.",
+      "fr": "Taille moyenne mondiale des adultes nés en 1996 : femmes 159 cm, hommes 171 cm (NCD-RisC 2016, reprise par Our World in Data). Le contour est tracé à 165 cm, à mi-chemin entre les deux valeurs."
+    },
+    "height": {
+      "women": 159,
+      "men": 171,
+      "drawn": 165
+    },
+    "sources": [
+      "owid-human-height"
+    ]
+  },
   "species": [
     {
       "id": "denisovaner",
@@ -204,7 +228,29 @@
         "kaifu-2024-mata-menge",
         "curnoe-2025-gua-dagang"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "size": {
+        "scope": {
+          "sv": "Gäller ett enda kvinnligt skelett, inte arten i stort: Smithsonian anger längd och vikt som uppskattning från det.",
+          "en": "Applies to a single female skeleton, not the species as a whole: the Smithsonian gives height and weight as an estimate from it.",
+          "de": "Gilt für ein einzelnes weibliches Skelett, nicht für die Art insgesamt: Das Smithsonian nennt Größe und Gewicht als Schätzung daraus.",
+          "es": "Se refiere a un solo esqueleto femenino, no a la especie en conjunto: el Smithsonian da la estatura y el peso como estimación a partir de él.",
+          "fr": "Concerne un seul squelette féminin, et non l’espèce entière : le Smithsonian donne la taille et le poids comme une estimation à partir de lui."
+        },
+        "height": {
+          "lo": 106,
+          "hi": 106,
+          "n": 1
+        },
+        "mass": {
+          "lo": 30,
+          "hi": 30,
+          "n": 1
+        },
+        "sources": [
+          "si-humanorigins-floresiensis"
+        ]
+      }
     },
     {
       "id": "homo-luzonensis",

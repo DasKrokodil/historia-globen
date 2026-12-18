@@ -1591,5 +1591,9 @@
   "speciesCompare.scroll": "La tabla se desplaza lateralmente. Con el teclado, enfoque la tabla y utilice las flechas.",
   "speciesCompare.height": "Estatura",
   "speciesCompare.mass": "Masa corporal",
-  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimado"
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimado",
+  "speciesCompare.sizeOne": "{value} {unit} · un esqueleto · estimado",
+  "speciesCompare.shape": "Silueta corporal",
+  "speciesCompare.shapeCaption": "Silueta a {cm} cm (mitad del intervalo)",
+  "speciesCompare.shapeKey": "Siluetas esquemáticas con la misma forma corporal para todas las especies, en la misma escala de estatura (0–200 cm). Silueta gris: {label}. Silueta de color: la especie, a escala de la mitad de su intervalo. El texto de la tabla prevalece sobre la imagen."
 }

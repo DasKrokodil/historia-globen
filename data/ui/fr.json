@@ -1591,5 +1591,9 @@
   "speciesCompare.scroll": "Le tableau défile horizontalement. Au clavier, placez le focus sur le tableau et utilisez les flèches.",
   "speciesCompare.height": "Taille",
   "speciesCompare.mass": "Masse corporelle",
-  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimé"
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimé",
+  "speciesCompare.sizeOne": "{value} {unit} · un squelette · estimé",
+  "speciesCompare.shape": "Silhouette du corps",
+  "speciesCompare.shapeCaption": "Silhouette à {cm} cm (milieu de la fourchette)",
+  "speciesCompare.shapeKey": "Silhouettes schématiques avec la même forme de corps pour toutes les espèces, sur la même échelle de taille (0–200 cm). Silhouette grise : {label}. Silhouette colorée : l’espèce, à l’échelle du milieu de sa fourchette. Le texte du tableau prime sur l’image."
 }
