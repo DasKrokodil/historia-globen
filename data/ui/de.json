@@ -1591,5 +1591,16 @@
   "speciesCompare.scroll": "Die Tabelle lässt sich seitlich scrollen. Mit der Tastatur: Fokussieren Sie die Tabelle und verwenden Sie die Pfeiltasten.",
   "speciesCompare.height": "Körpergröße",
   "speciesCompare.mass": "Körpermasse",
-  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · geschätzt"
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · geschätzt",
+  "geo.label": "Zeitregler der Erdgeschichte",
+  "geo.play": "Abspielen",
+  "geo.pause": "Pause",
+  "geo.back": "{n} {unit} zurück",
+  "geo.forward": "{n} {unit} vor",
+  "geo.unit": "Mio. Jahre",
+  "geo.speed": "Geschwindigkeit",
+  "geo.speedOption": "{n} {unit} pro Sekunde",
+  "geo.map.exact": "Die Karte zeigt genau diese Zeit.",
+  "geo.map.near": "Nächstgelegene Karte: {ma}.",
+  "geo.map.none": "Für diese Zeit gibt es keine Karte."
 }
