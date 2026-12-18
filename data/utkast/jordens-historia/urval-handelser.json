@@ -9,7 +9,7 @@
   "PBDB:s tidsskala (ICS-skalan som PBDB återger, CC0) ger gränsvärden för perioder; Wikidata (CC0) ger händelsetid där den finns (P585 tidpunkt, P580/P582 start/slut, P571 bildades) med Wikidatas precision.",
   "Där källorna skiljer sig står det i 'skiljer'. Inget har höjts över draft."
  ],
- "kallkontroll_2026_12_18": "Öppnade 2026-12-18 (#3775): ICS International Chronostratigraphic Chart v2026/06 (CC BY 4.0, gränsvärdena), Burgess m.fl. 2017 (Nature Communications, CC BY 4.0, perm–trias) och Marshall 2023 (Cambridge Prisms: Extinction, CC BY 4.0, krita–paleogen och listan över de fem stora). Fält kallkontroll sitter på de fem utdöendena och, från omgång 2 (2026-12-18, Oliveira m.fl. 2023 och Yang m.fl. 2025, båda CC BY 4.0), på snöbollsjorden och ediacarafaunan (source-checked som förslag); övriga händelser är inte öppnade mot en källa än och förblir draft. review_forslag är bara ett förslag, läses inte av appen.",
+ "kallkontroll_2026_12_18": "Öppnade 2026-12-18 (#3775): ICS International Chronostratigraphic Chart v2026/06 (CC BY 4.0, gränsvärdena), Burgess m.fl. 2017 (Nature Communications, CC BY 4.0, perm–trias) och Marshall 2023 (Cambridge Prisms: Extinction, CC BY 4.0, krita–paleogen och listan över de fem stora). Fält kallkontroll sitter på de fem utdöendena och, från omgång 2 (2026-12-18, Oliveira m.fl. 2023 och Yang m.fl. 2025, båda CC BY 4.0), på snöbollsjorden och ediacarafaunan (source-checked som förslag); omgång 3 (2026-12-18, Batchelor m.fl. 2019, Kadoya m.fl. 2020, Zhuravlev & Wood 2018, Li m.fl. 2022 och Patterson m.fl. 2024, alla CC BY 4.0) på kambriska explosionen, kvartära istider, PETM, syresättningen, senaste istidsmaximum och Chicxulub (de två sista som draft med uppgift om vad som saknas). Sökta men utan öppen källa med licens som går att använda: Rodinia, ordoviciska diversifieringen, karbonskogens kollaps, Pangaea och Gondwana; de förblir draft. Kollisionsteorin (månens bildande) är inte sökt. review_forslag är bara ett förslag, läses inte av appen.",
  "kallor": {
   "pbdb_tidsskala": "pbdb-tidsskala.json, hämtad 2026-12-11, licens CC0 (https://creativecommons.org/publicdomain/zero/1.0/)",
   "wikidata": "wikidata-teman-1.json, hämtad 2026-12-11, licens CC0",
@@ -39,6 +39,7 @@
     {"kalla": "Wikidata", "alder_ma": "2 450", "anm": "P585, precision tiotals miljoner år"}
    ],
    "skiljer": "Mindre skillnad: Wikidata anger en tidpunkt (2 450), Wikipedia ett spann (2 460 till 2 060). Spannet följer.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "kadoya-2020-mantle-great-oxidation", "oppnad": "2026-12-18", "varde": "'den cirka 2,4 Ga stora syresättningen' (Great Oxidation Event); syretransienter redan vid 2,5 Ga; atmosfären var syrefattig i hundratals miljoner år före"}], "jamforelse": "Början (Wikipedia 2 460–2 426 Ma) stämmer ungefär med artikelns cirka 2,4 Ga. Slutet (2 060 Ma) och spannets bredd finns inte i den öppna artikeln.", "saknas": "En öppen källa för när syresättningen anses avslutad (Wikipedias 2 060 Ma, rhyacium) före source-checked på hela spannet; en artikel som går att öppna fritt hittades i omgång 2 bara med licensen CC BY-NC-ND (används inte). Skrivs tills dess som 'från cirka 2,4 miljarder år sedan'.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -92,6 +93,7 @@
     {"kalla": "Wikidata", "alder_ma": "543", "anm": "P585, precision miljoner år"}
    ],
    "skiljer": "Källorna skiljer sig: Wikidata anger 543 Ma, vilket är den äldre gränsen för kambrium; den nuvarande ICS-skalan (PBDB, Wikipedia) har 538,8. 538,8 följer.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns ediacarium–kambrium (kambriums bas) 538,8 ± 0,6 Ma"}, {"kalla": "zhuravlev-wood-2018-cambrian-explosion", "oppnad": "2026-12-18", "varde": "skelettbärande stamgrupper dyker upp i terminala ediacarium (cirka 542 Ma) och diversifieras i tidiga kambrium; kronrupper av armfotingar och blötdjur från Fortunian (cirka 537 Ma) och strålar ut i stadium 3 (cirka 522 Ma); Sinsk-händelsen (cirka 513 Ma) slår ut många. Artikeln beskriver förloppet som två faser"}], "jamforelse": "538,8 stämmer med ICS (± 0,6). Wikidatas 543 och artikelns cirka 542 hör till den äldre gränsen mellan ediacarium och kambrium. Explosionen är ett förlopp, inte ett ögonblick: skrivs som början cirka 538,8 Ma med strålningen i tidiga kambrium (cirka 537–513 Ma enligt artikeln).", "saknas": "Wikipedias 'varade 13–25 miljoner år' är inte öppnad mot en källa och ska inte skrivas före det.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -232,6 +234,7 @@
     {"kalla": "Wikidata", "alder_ma": "66", "anm": "P571 bildades, precision miljoner år"}
    ],
    "skiljer": null,
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns krita–paleogen 66,00 Ma"}, {"kalla": "marshall-2023-big-five", "oppnad": "2026-12-18", "varde": "66,043 ± 0,043 Ma för utdöendet vid krita–paleogen (återger Sprain m.fl. 2018)"}], "jamforelse": "Wikipedias 'något över 66' och Wikidatas 66 stämmer med gränsen och med Marshalls datering av utdöendet. Det är utdöendets och gränsens ålder, inte kraterns egen datering.", "saknas": "En öppen artikel som daterar själva nedslaget vid Chicxulub (kratern) före source-checked; Marshalls fulltext gick inte att läsa om i den här omgången (Europe PMC svarade 503).", "review_forslag": "draft"},
    "bilder": ["File:Chicxulub.jpg", "File:Chicxulub Impact Crater, Gulf of Mexico (33789560443).jpg"]
   },
   {
@@ -245,6 +248,7 @@
    ],
    "skiljer": null,
    "anm": "Hittades inte som Wikidata-post i hämtningen (ingen Q-id). Slås upp separat före bygget.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "gräns paleocen–eocen (ypresiums bas) 56,00 Ma"}, {"kalla": "li-2022-petm-astrochronology", "oppnad": "2026-12-18", "varde": "astrokronologi vid Atlantiska kustslätten: starten på PETM:s kolisotopskift (CIE) tog cirka 6 000 år; kurvorna ritas för tidsfönstret 55,66–55,41 Ma (modellen La2004); tidigare studier, som artikeln refererar, ger cirka 210–220 000 år för hela PETM"}], "jamforelse": "ICS-gränsen 56,00 Ma och artikelns modellfönster 55,66–55,41 Ma skiljer cirka 0,3–0,6 Ma; fönstret är modellens tidsaxel för kurvorna, inte en ny datering av gränsen. Längden cirka 200 000 år stämmer med de 210–220 000 år artikeln refererar. Skrivs som 'cirka 56 Ma' med spannet öppet.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -257,6 +261,7 @@
     {"kalla": "PBDB-tidsskalan", "alder_ma": {"aldst": 2.58, "yngst": 0}, "anm": "Kvartär (period)"}
    ],
    "skiljer": null,
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "ics-chart-2026-06", "oppnad": "2026-12-18", "varde": "kvartärens bas 2,58 Ma; holocenens bas 0,0117 Ma"}, {"kalla": "batchelor-2019-ice-sheets", "oppnad": "2026-12-18", "varde": "inlandsisar på norra halvklotet fluktuerar under 'de senaste 2,6 Ma (kvartärperioden)'; den tidiga Matuyama-kronen (1,78–2,6 Ma) rymmer starten på stor nedisning på norra halvklotet, belagd på land cirka 2,4–2,5 Ma"}], "jamforelse": "Perioden 2,58 Ma till nu stämmer med ICS. Själva nedisningen på norra halvklotet börjar enligt artikeln något senare (cirka 2,4–2,5 Ma) än periodgränsen. Skrivs som 'kvartärperioden, cirka 2,58 Ma till nu, med stor nedisning på norra halvklotet från cirka 2,4–2,5 Ma'. Att vi lever i en mellanistid följer av holocenens bas (11,7 tusen år) i ICS.", "review_forslag": "source-checked"},
    "bilder": []
   },
   {
@@ -269,6 +274,7 @@
     {"kalla": "Wikidata", "alder_ma": "årtal -19000 (före vår tideräkning), precision tusen år", "anm": "P585; ett kalenderår, inte 'år före nutid'"}
    ],
    "skiljer": "Källorna skiljer sig om hur tiden anges: Wikidata ger ett kalenderår (cirka 21 000 år sedan om -19000 läses som år), Wikipedia ett spann (26 000–20 000 år sedan). Inte samma tidsmodell som dagens heltalsår; avgörs i #397.",
+   "kallkontroll": {"oppnad": "2026-12-18", "kallor": [{"kalla": "batchelor-2019-ice-sheets", "oppnad": "2026-12-18", "varde": "'det relativt väldefinierade senaste istidsmaximum, cirka 26,5 ka'"}, {"kalla": "patterson-2024-pgm-lgm", "oppnad": "2026-12-18", "varde": "använder cirka 21 ka som tid för senaste istidsmaximum (LGM) i en klimat–inlandsismodell, med växthusgaser och instrålning jämförda med PGM för cirka 140 000 år sedan"}], "jamforelse": "Wikipedias spann 26 000–20 000 år sedan rymmer båda öppna uppgifterna (26,5 ka som start, cirka 21 ka som typtid). Wikidatas -19000 är ett kalenderår och kan inte jämföras direkt.", "saknas": "En öppen källa som anger när maximum tar slut (Wikipedias 20 000 år sedan) före source-checked på hela spannet.", "review_forslag": "draft"},
    "bilder": []
   }
  ],
