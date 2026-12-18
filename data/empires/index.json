@@ -30341,7 +30341,8 @@
    "modernState": true,
    "name": {
     "sv": "Jordanien",
-    "en": "Jordan"
+    "en": "Jordan",
+    "de": "Jordanien"
    },
    "color": "#5aa860",
    "from": 1947,
@@ -30371,7 +30372,8 @@
      "id": "jordanien",
      "name": {
       "sv": "Jordanien",
-      "en": "Jordan"
+      "en": "Jordan",
+      "de": "Jordanien"
      },
      "sources": [
       "cliopatria"
@@ -30382,47 +30384,56 @@
    "facts": {
     "summary": {
      "sv": "Jordanien är ett kungarike i Mellanöstern med huvudstaden Amman. Det började som emiratet Transjordanien under brittiskt beskydd 1921 och blev ett självständigt kungarike 1946.",
-     "en": "Jordan is a kingdom in the Middle East with Amman as its capital. It began as the Emirate of Transjordan under British protection in 1921 and became an independent kingdom in 1946."
+     "en": "Jordan is a kingdom in the Middle East with Amman as its capital. It began as the Emirate of Transjordan under British protection in 1921 and became an independent kingdom in 1946.",
+     "de": "Jordanien ist ein Königreich im Nahen Osten mit der Hauptstadt Amman. Es begann 1921 als Emirat Transjordanien unter britischem Schutz und wurde 1946 ein unabhängiges Königreich."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Emiratet Transjordanien bildades 11 april 1921 med Abdullah som emir och blev ett brittiskt protektorat. Den 25 maj 1946 blev landet ett självständigt kungarike med Abdullah som förste kung.",
-       "en": "The Emirate of Transjordan was formed on 11 April 1921 with Abdullah as emir and became a British protectorate. On 25 May 1946 the country became an independent kingdom with Abdullah as its first king."
+       "en": "The Emirate of Transjordan was formed on 11 April 1921 with Abdullah as emir and became a British protectorate. On 25 May 1946 the country became an independent kingdom with Abdullah as its first king.",
+       "de": "Das Emirat Transjordanien wurde am 11. April 1921 mit Abdullah als Emir gebildet und wurde ein britisches Protektorat. Am 25. Mai 1946 wurde das Land ein unabhängiges Königreich mit Abdullah als erstem König."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "En halvkonstitutionell monarki där kungen har stor makt över både regering och lagstiftning.",
-       "en": "A semi-constitutional monarchy where the king has great power over both government and legislation."
+       "en": "A semi-constitutional monarchy where the king has great power over both government and legislation.",
+       "de": "Eine halbkonstitutionelle Monarchie, in der der König große Macht über Regierung und Gesetzgebung hat."
       }
      },
      {
       "label": {
        "sv": "Västbanken",
-       "en": "The West Bank"
+       "en": "The West Bank",
+       "de": "Das Westjordanland"
       },
       "text": {
        "sv": "Jordanien tog kontroll över Västbanken i kriget 1948 och annekterade den 24 april 1950. Israel ockuperade området i sexdagarskriget 1967. År 1988 avsade sig Jordanien sina anspråk till förmån för palestinierna och PLO.",
-       "en": "Jordan took control of the West Bank in the war of 1948 and annexed it on 24 April 1950. Israel occupied the area in the Six-Day War in 1967. In 1988 Jordan renounced its claims in favour of the Palestinians and the PLO."
+       "en": "Jordan took control of the West Bank in the war of 1948 and annexed it on 24 April 1950. Israel occupied the area in the Six-Day War in 1967. In 1988 Jordan renounced its claims in favour of the Palestinians and the PLO.",
+       "de": "Jordanien übernahm im Krieg von 1948 die Kontrolle über das Westjordanland und annektierte es am 24. April 1950. Israel besetzte das Gebiet im Sechstagekrieg 1967. 1988 verzichtete Jordanien zugunsten der Palästinenser und der PLO auf seine Ansprüche."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Amman. Ytan är 89 342 km².",
-       "en": "Amman. The area is 89,342 km²."
+       "en": "Amman. The area is 89,342 km².",
+       "de": "Amman. Die Fläche beträgt 89.342 km²."
       }
      }
     ],
@@ -30431,15 +30442,18 @@
       "year": 1921,
       "label": {
        "sv": "1921",
-       "en": "1921"
+       "en": "1921",
+       "de": "1921"
       },
       "title": {
        "sv": "Transjordanien",
-       "en": "Transjordan"
+       "en": "Transjordan",
+       "de": "Transjordanien"
       },
       "text": {
        "sv": "Emiratet Transjordanien bildas 11 april 1921 med Abdullah som emir.",
-       "en": "The Emirate of Transjordan is formed on 11 April 1921 with Abdullah as emir."
+       "en": "The Emirate of Transjordan is formed on 11 April 1921 with Abdullah as emir.",
+       "de": "Das Emirat Transjordanien wird am 11. April 1921 mit Abdullah als Emir gebildet."
       },
       "sources": [
        "wp-jordan"
@@ -30449,15 +30463,18 @@
       "year": 1946,
       "label": {
        "sv": "1946",
-       "en": "1946"
+       "en": "1946",
+       "de": "1946"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Transjordanien blir ett självständigt kungarike 25 maj 1946.",
-       "en": "Transjordan becomes an independent kingdom on 25 May 1946."
+       "en": "Transjordan becomes an independent kingdom on 25 May 1946.",
+       "de": "Transjordanien wird am 25. Mai 1946 ein unabhängiges Königreich."
       },
       "sources": [
        "wp-jordan",
@@ -30465,44 +30482,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar landet först från 1947. Före dess räknar Cliopatria det till Brittiska imperiet.",
-       "en": "The map shows the country only from 1947. Before that Cliopatria counts it as part of the British Empire."
+       "en": "The map shows the country only from 1947. Before that Cliopatria counts it as part of the British Empire.",
+       "de": "Die Karte zeigt das Land erst ab 1947. Davor rechnet Cliopatria es zum Britischen Weltreich."
       }
      },
      {
       "year": 1950,
       "label": {
        "sv": "1950",
-       "en": "1950"
+       "en": "1950",
+       "de": "1950"
       },
       "title": {
        "sv": "Västbanken annekteras",
-       "en": "The West Bank is annexed"
+       "en": "The West Bank is annexed",
+       "de": "Das Westjordanland wird annektiert"
       },
       "text": {
        "sv": "Jordanien annekterar Västbanken 24 april 1950.",
-       "en": "Jordan annexes the West Bank on 24 April 1950."
+       "en": "Jordan annexes the West Bank on 24 April 1950.",
+       "de": "Jordanien annektiert das Westjordanland am 24. April 1950."
       },
       "sources": [
        "wp-jordan"
       ],
       "mapNote": {
        "sv": "Kartan räknar Västbanken till Jordanien redan från 1949.",
-       "en": "The map counts the West Bank as part of Jordan already from 1949."
+       "en": "The map counts the West Bank as part of Jordan already from 1949.",
+       "de": "Die Karte rechnet das Westjordanland schon ab 1949 zu Jordanien."
       }
      },
      {
       "year": 1967,
       "label": {
        "sv": "1967",
-       "en": "1967"
+       "en": "1967",
+       "de": "1967"
       },
       "title": {
        "sv": "Sexdagarskriget",
-       "en": "The Six-Day War"
+       "en": "The Six-Day War",
+       "de": "Sechstagekrieg"
       },
       "text": {
        "sv": "Israel ockuperar Västbanken och Östra Jerusalem.",
-       "en": "Israel occupies the West Bank and East Jerusalem."
+       "en": "Israel occupies the West Bank and East Jerusalem.",
+       "de": "Israel besetzt das Westjordanland und Ostjerusalem."
       },
       "sources": [
        "wp-jordan",
@@ -30517,15 +30542,18 @@
       "year": 1988,
       "label": {
        "sv": "1988",
-       "en": "1988"
+       "en": "1988",
+       "de": "1988"
       },
       "title": {
        "sv": "Anspråken på Västbanken",
-       "en": "The claims to the West Bank"
+       "en": "The claims to the West Bank",
+       "de": "Die Ansprüche auf das Westjordanland"
       },
       "text": {
        "sv": "Jordanien avsäger sig sina anspråk på Västbanken till förmån för palestinierna och PLO.",
-       "en": "Jordan renounces its claims to the West Bank in favour of the Palestinians and the PLO."
+       "en": "Jordan renounces its claims to the West Bank in favour of the Palestinians and the PLO.",
+       "de": "Jordanien verzichtet zugunsten der Palästinenser und der PLO auf seine Ansprüche auf das Westjordanland."
       },
       "sources": [
        "wp-jordan"
@@ -30535,15 +30563,18 @@
       "year": 1994,
       "label": {
        "sv": "1994",
-       "en": "1994"
+       "en": "1994",
+       "de": "1994"
       },
       "title": {
        "sv": "Freden med Israel",
-       "en": "Peace with Israel"
+       "en": "Peace with Israel",
+       "de": "Der Frieden mit Israel"
       },
       "text": {
        "sv": "Jordanien och Israel sluter fred 1994.",
-       "en": "Jordan and Israel make peace in 1994."
+       "en": "Jordan and Israel make peace in 1994.",
+       "de": "Jordanien und Israel schließen 1994 Frieden."
       },
       "sources": [
        "wp-jordan"
@@ -30552,7 +30583,8 @@
     ],
     "mapNote": {
      "sv": "Kartan börjar 1947 och saknar Jordanien 1958–1959, då Cliopatria i stället visar en federation mellan Irak och Jordanien.",
-     "en": "The map begins in 1947 and lacks Jordan in 1958–1959, when Cliopatria instead shows a federation between Iraq and Jordan."
+     "en": "The map begins in 1947 and lacks Jordan in 1958–1959, when Cliopatria instead shows a federation between Iraq and Jordan.",
+     "de": "Die Karte beginnt 1947 und zeigt Jordanien 1958–1959 nicht, als Cliopatria stattdessen eine Föderation zwischen dem Irak und Jordanien zeigt."
     },
     "sources": [
      "wp-jordan",
@@ -30564,7 +30596,8 @@
     {
      "name": {
       "sv": "Amman",
-      "en": "Amman"
+      "en": "Amman",
+      "de": "Amman"
      },
      "wikidata": "Q3805",
      "at": [
@@ -30584,7 +30617,8 @@
    "modernState": true,
    "name": {
     "sv": "Irak: kungariket och republiken",
-    "en": "Iraq: the Kingdom and the Republic"
+    "en": "Iraq: the Kingdom and the Republic",
+    "de": "Irak: das Königreich und die Republik"
    },
    "color": "#8a5fb0",
    "from": 1932,
@@ -30699,7 +30733,8 @@
      "id": "kungariket-irak",
      "name": {
       "sv": "Kungariket Irak",
-      "en": "Kingdom of Iraq"
+      "en": "Kingdom of Iraq",
+      "de": "Königreich Irak"
      },
      "sources": [
       "cliopatria"
@@ -30710,7 +30745,8 @@
      "id": "irak",
      "name": {
       "sv": "Irak",
-      "en": "Iraq"
+      "en": "Iraq",
+      "de": "Irak"
      },
      "sources": [
       "cliopatria"
@@ -30721,47 +30757,56 @@
    "facts": {
     "summary": {
      "sv": "Irak är en förbundsrepublik vid Eufrat och Tigris med huvudstaden Bagdad. Landet blev ett kungarike under brittiskt mandat 1921, självständigt 1932 och republik 1958.",
-     "en": "Iraq is a federal republic on the Euphrates and Tigris with Baghdad as its capital. The country became a kingdom under a British mandate in 1921, independent in 1932 and a republic in 1958."
+     "en": "Iraq is a federal republic on the Euphrates and Tigris with Baghdad as its capital. The country became a kingdom under a British mandate in 1921, independent in 1932 and a republic in 1958.",
+     "de": "Der Irak ist eine Bundesrepublik am Euphrat und Tigris mit der Hauptstadt Bagdad. Das Land wurde 1921 ein Königreich unter britischem Mandat, 1932 unabhängig und 1958 eine Republik."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Storbritannien fick mandat över Mesopotamien 1920 och satte 23 augusti 1921 Faisal I på tronen i det nya kungariket Irak. Landet blev självständigt 3 oktober 1932 och gick med i Nationernas förbund.",
-       "en": "Britain received a mandate over Mesopotamia in 1920 and on 23 August 1921 put Faisal I on the throne of the new Kingdom of Iraq. The country became independent on 3 October 1932 and joined the League of Nations."
+       "en": "Britain received a mandate over Mesopotamia in 1920 and on 23 August 1921 put Faisal I on the throne of the new Kingdom of Iraq. The country became independent on 3 October 1932 and joined the League of Nations.",
+       "de": "Großbritannien erhielt 1920 ein Mandat über Mesopotamien und setzte am 23. August 1921 Faisal I. auf den Thron des neuen Königreichs Irak. Das Land wurde am 3. Oktober 1932 unabhängig und trat dem Völkerbund bei."
       }
      },
      {
       "label": {
        "sv": "Republiken",
-       "en": "The Republic"
+       "en": "The Republic",
+       "de": "Die Republik"
       },
       "text": {
        "sv": "En kupp under Abd al-Karim Qasim störtade monarkin 14 juli 1958. Baathpartiet tog makten i en kupp i februari 1963 och åter 17 juli 1968. Saddam Hussein blev president 16 juli 1979.",
-       "en": "A coup under Abd al-Karim Qasim overthrew the monarchy on 14 July 1958. The Baath Party took power in a coup in February 1963 and again on 17 July 1968. Saddam Hussein became president on 16 July 1979."
+       "en": "A coup under Abd al-Karim Qasim overthrew the monarchy on 14 July 1958. The Baath Party took power in a coup in February 1963 and again on 17 July 1968. Saddam Hussein became president on 16 July 1979.",
+       "de": "Ein Putsch unter Abd al-Karim Qasim stürzte die Monarchie am 14. Juli 1958. Die Baath-Partei ergriff im Februar 1963 und erneut am 17. Juli 1968 in einem Putsch die Macht. Saddam Hussein wurde am 16. Juli 1979 Präsident."
       }
      },
      {
       "label": {
        "sv": "Krigen",
-       "en": "The wars"
+       "en": "The wars",
+       "de": "Die Kriege"
       },
       "text": {
        "sv": "Irak anföll Iran 1980, och kriget slutade oavgjort 1988. Den 2 augusti 1990 invaderade och annekterade Irak Kuwait, vilket ledde till Gulfkriget. En USA-ledd koalition invaderade Irak 2003 och störtade regeringen.",
-       "en": "Iraq attacked Iran in 1980, and the war ended in a stalemate in 1988. On 2 August 1990 Iraq invaded and annexed Kuwait, which led to the Gulf War. A US-led coalition invaded Iraq in 2003 and overthrew the government."
+       "en": "Iraq attacked Iran in 1980, and the war ended in a stalemate in 1988. On 2 August 1990 Iraq invaded and annexed Kuwait, which led to the Gulf War. A US-led coalition invaded Iraq in 2003 and overthrew the government.",
+       "de": "Der Irak griff 1980 den Iran an, und der Krieg endete 1988 unentschieden. Am 2. August 1990 fiel der Irak in Kuwait ein und annektierte es, was zum Golfkrieg führte. Eine von den USA geführte Koalition marschierte 2003 im Irak ein und stürzte die Regierung."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Bagdad. Ytan är 438 317 km².",
-       "en": "Baghdad. The area is 438,317 km²."
+       "en": "Baghdad. The area is 438,317 km².",
+       "de": "Bagdad. Die Fläche beträgt 438.317 km²."
       }
      },
      {
@@ -30786,15 +30831,18 @@
       "year": 1921,
       "label": {
        "sv": "1921",
-       "en": "1921"
+       "en": "1921",
+       "de": "1921"
       },
       "title": {
        "sv": "Kungariket",
-       "en": "The Kingdom"
+       "en": "The Kingdom",
+       "de": "Das Königreich"
       },
       "text": {
        "sv": "Storbritannien sätter Faisal I på tronen 23 augusti 1921.",
-       "en": "Britain puts Faisal I on the throne on 23 August 1921."
+       "en": "Britain puts Faisal I on the throne on 23 August 1921.",
+       "de": "Großbritannien setzt Faisal I. am 23. August 1921 auf den Thron."
       },
       "sources": [
        "wp-iraq"
@@ -30804,15 +30852,18 @@
       "year": 1932,
       "label": {
        "sv": "1932",
-       "en": "1932"
+       "en": "1932",
+       "de": "1932"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Irak blir självständigt 3 oktober 1932.",
-       "en": "Iraq becomes independent on 3 October 1932."
+       "en": "Iraq becomes independent on 3 October 1932.",
+       "de": "Der Irak wird am 3. Oktober 1932 unabhängig."
       },
       "sources": [
        "wp-iraq",
@@ -30820,44 +30871,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Irak först från 1932, och 1943–1946 räknar Cliopatria landet till Brittiska imperiet.",
-       "en": "The map shows Iraq only from 1932, and in 1943–1946 Cliopatria counts the country as part of the British Empire."
+       "en": "The map shows Iraq only from 1932, and in 1943–1946 Cliopatria counts the country as part of the British Empire.",
+       "de": "Die Karte zeigt den Irak erst ab 1932, und 1943–1946 rechnet Cliopatria das Land zum Britischen Weltreich."
       }
      },
      {
       "year": 1958,
       "label": {
        "sv": "1958",
-       "en": "1958"
+       "en": "1958",
+       "de": "1958"
       },
       "title": {
        "sv": "Revolutionen",
-       "en": "The Revolution"
+       "en": "The Revolution",
+       "de": "Die Revolution"
       },
       "text": {
        "sv": "Abd al-Karim Qasims kupp störtar monarkin 14 juli 1958.",
-       "en": "Abd al-Karim Qasim’s coup overthrows the monarchy on 14 July 1958."
+       "en": "Abd al-Karim Qasim’s coup overthrows the monarchy on 14 July 1958.",
+       "de": "Der Putsch von Abd al-Karim Qasim stürzt die Monarchie am 14. Juli 1958."
       },
       "sources": [
        "wp-iraq"
       ],
       "mapNote": {
        "sv": "Kartan saknar Irak 1958–1959, då Cliopatria i stället visar en federation mellan Irak och Jordanien.",
-       "en": "The map lacks Iraq in 1958–1959, when Cliopatria instead shows a federation between Iraq and Jordan."
+       "en": "The map lacks Iraq in 1958–1959, when Cliopatria instead shows a federation between Iraq and Jordan.",
+       "de": "Auf der Karte fehlt der Irak 1958–1959, als Cliopatria stattdessen eine Föderation zwischen dem Irak und Jordanien zeigt."
       }
      },
      {
       "year": 1980,
       "label": {
        "sv": "1980",
-       "en": "1980"
+       "en": "1980",
+       "de": "1980"
       },
       "title": {
        "sv": "Iran–Irak-kriget",
-       "en": "The Iran–Iraq War"
+       "en": "The Iran–Iraq War",
+       "de": "Der Iran-Irak-Krieg"
       },
       "text": {
        "sv": "Irak anfaller Iran i september 1980. Kriget slutar 1988.",
-       "en": "Iraq attacks Iran in September 1980. The war ends in 1988."
+       "en": "Iraq attacks Iran in September 1980. The war ends in 1988.",
+       "de": "Der Irak greift den Iran im September 1980 an. Der Krieg endet 1988."
       },
       "sources": [
        "wp-iraq",
@@ -30872,15 +30931,18 @@
       "year": 1990,
       "label": {
        "sv": "1990",
-       "en": "1990"
+       "en": "1990",
+       "de": "1990"
       },
       "title": {
        "sv": "Invasionen av Kuwait",
-       "en": "The invasion of Kuwait"
+       "en": "The invasion of Kuwait",
+       "de": "Die Invasion Kuwaits"
       },
       "text": {
        "sv": "Irak invaderar och annekterar Kuwait 2 augusti 1990.",
-       "en": "Iraq invades and annexes Kuwait on 2 August 1990."
+       "en": "Iraq invades and annexes Kuwait on 2 August 1990.",
+       "de": "Der Irak fällt am 2. August 1990 in Kuwait ein und annektiert es."
       },
       "sources": [
        "wp-iraq"
@@ -30891,22 +30953,26 @@
       ],
       "mapNote": {
        "sv": "Kartan räknar Kuwait till Irak 1990.",
-       "en": "The map counts Kuwait as part of Iraq in 1990."
+       "en": "The map counts Kuwait as part of Iraq in 1990.",
+       "de": "Die Karte rechnet Kuwait 1990 zum Irak."
       }
      },
      {
       "year": 2003,
       "label": {
        "sv": "2003",
-       "en": "2003"
+       "en": "2003",
+       "de": "2003"
       },
       "title": {
        "sv": "Invasionen 2003",
-       "en": "The 2003 invasion"
+       "en": "The 2003 invasion",
+       "de": "Die Invasion von 2003"
       },
       "text": {
        "sv": "En USA-ledd koalition invaderar och ockuperar Irak och störtar regeringen. Irakkriget slutar 2011.",
-       "en": "A US-led coalition invades and occupies Iraq and overthrows the government. The Iraq War ends in 2011."
+       "en": "A US-led coalition invades and occupies Iraq and overthrows the government. The Iraq War ends in 2011.",
+       "de": "Eine von den USA geführte Koalition marschiert im Irak ein, besetzt ihn und stürzt die Regierung. Der Irakkrieg endet 2011."
       },
       "sources": [
        "wp-iraq"
@@ -30917,7 +30983,8 @@
       ],
       "mapNote": {
        "sv": "Kartan saknar Irak 2006–2013, då Cliopatria räknar landet till USA, och visar USA ovanpå Irak från 2014.",
-       "en": "The map lacks Iraq in 2006–2013, when Cliopatria counts the country as part of the United States, and shows the United States on top of Iraq from 2014."
+       "en": "The map lacks Iraq in 2006–2013, when Cliopatria counts the country as part of the United States, and shows the United States on top of Iraq from 2014.",
+       "de": "Auf der Karte fehlt der Irak 2006–2013, als Cliopatria das Land zu den USA rechnet, und ab 2014 zeigt sie die USA über dem Irak."
       }
      }
     ],
@@ -30945,7 +31012,8 @@
     {
      "name": {
       "sv": "Bagdad",
-      "en": "Baghdad"
+      "en": "Baghdad",
+      "de": "Bagdad"
      },
      "wikidata": "Q1530",
      "at": [
@@ -30965,7 +31033,8 @@
    "modernState": true,
    "name": {
     "sv": "Iran: qajarerna, pahlavi och islamiska republiken",
-    "en": "Iran: the Qajars, the Pahlavis and the Islamic Republic"
+    "en": "Iran: the Qajars, the Pahlavis and the Islamic Republic",
+    "de": "Iran: die Kadscharen, die Pahlavi und die Islamische Republik"
    },
    "color": "#d07a3a",
    "from": 1788,
@@ -30976,7 +31045,8 @@
      "id": "qajarernas-iran",
      "name": {
       "sv": "Qajarernas Iran",
-      "en": "Qajar Iran"
+      "en": "Qajar Iran",
+      "de": "Kadscharen-Iran"
      },
      "sources": [
       "cliopatria"
@@ -30987,7 +31057,8 @@
      "id": "pahlavis-iran",
      "name": {
       "sv": "Pahlavis Iran",
-      "en": "Pahlavi Iran"
+      "en": "Pahlavi Iran",
+      "de": "Pahlavi-Iran"
      },
      "sources": [
       "cliopatria"
@@ -30998,7 +31069,8 @@
      "id": "islamiska-republiken-iran",
      "name": {
       "sv": "Islamiska republiken Iran",
-      "en": "Islamic Republic of Iran"
+      "en": "Islamic Republic of Iran",
+      "de": "Islamische Republik Iran"
      },
      "sources": [
       "cliopatria"
@@ -31009,57 +31081,68 @@
    "facts": {
     "summary": {
      "sv": "Iran, länge kallat Persien i väst, är en islamisk republik med huvudstaden Teheran. Kartan visar landet från qajardynastin i slutet av 1700-talet, genom Pahlavidynastin 1925–1979, till den islamiska republiken.",
-     "en": "Iran, long called Persia in the West, is an Islamic republic with Tehran as its capital. The map shows the country from the Qajar dynasty in the late 18th century, through the Pahlavi dynasty 1925–1979, to the Islamic republic."
+     "en": "Iran, long called Persia in the West, is an Islamic republic with Tehran as its capital. The map shows the country from the Qajar dynasty in the late 18th century, through the Pahlavi dynasty 1925–1979, to the Islamic republic.",
+     "de": "Der Iran, im Westen lange Persien genannt, ist eine islamische Republik mit der Hauptstadt Teheran. Die Karte zeigt das Land von der Kadscharen-Dynastie Ende des 18. Jahrhunderts über die Pahlavi-Dynastie 1925–1979 bis zur Islamischen Republik."
     },
     "items": [
      {
       "label": {
        "sv": "Qajarerna",
-       "en": "The Qajars"
+       "en": "The Qajars",
+       "de": "Die Kadscharen"
       },
       "text": {
        "sv": "Qajardynastin tog makten från 1789, och Agha Mohammad Khan kröntes till shah 1796 och gjorde Teheran till sin huvudstad. Efter krig mot Ryssland fick Iran avstå större delen av sina områden i Kaukasus 1813 och resten 1828.",
-       "en": "The Qajar dynasty took power from 1789, and Agha Mohammad Khan was crowned shah in 1796 and made Tehran his capital. After wars against Russia Iran had to cede most of its territories in the Caucasus in 1813 and the rest in 1828."
+       "en": "The Qajar dynasty took power from 1789, and Agha Mohammad Khan was crowned shah in 1796 and made Tehran his capital. After wars against Russia Iran had to cede most of its territories in the Caucasus in 1813 and the rest in 1828.",
+       "de": "Die Kadscharen-Dynastie ergriff ab 1789 die Macht, und Agha Mohammad Khan wurde 1796 zum Schah gekrönt und machte Teheran zu seiner Hauptstadt. Nach Kriegen gegen Russland musste der Iran 1813 den größten Teil seiner Gebiete im Kaukasus abtreten und 1828 den Rest."
       }
      },
      {
       "label": {
        "sv": "Den konstitutionella revolutionen",
-       "en": "The Constitutional Revolution"
+       "en": "The Constitutional Revolution",
+       "de": "Die Konstitutionelle Revolution"
       },
       "text": {
        "sv": "Revolutionen gav landet ett valt parlament, majlis, som samlades första gången 1906.",
-       "en": "The revolution gave the country an elected parliament, the majlis, which met for the first time in 1906."
+       "en": "The revolution gave the country an elected parliament, the majlis, which met for the first time in 1906.",
+       "de": "Die Revolution gab dem Land ein gewähltes Parlament, den Madschlis, der 1906 zum ersten Mal zusammentrat."
       }
      },
      {
       "label": {
        "sv": "Pahlavidynastin",
-       "en": "The Pahlavi dynasty"
+       "en": "The Pahlavi dynasty",
+       "de": "Die Pahlavi-Dynastie"
       },
       "text": {
        "sv": "Parlamentet avsatte qajardynastin 1925 och utropade premiärministern Reza Khan till shah. År 1935 bad han utländska regeringar att använda namnet Iran. Brittiska och sovjetiska trupper invaderade landet 25 augusti 1941, och Reza Shah tvingades abdikera till förmån för sin son Mohammad Reza Pahlavi. En kupp som brittisk och amerikansk underrättelsetjänst låg bakom störtade premiärministern Mossadegh 19 augusti 1953.",
-       "en": "The parliament deposed the Qajar dynasty in 1925 and proclaimed the prime minister Reza Khan shah. In 1935 he asked foreign governments to use the name Iran. British and Soviet troops invaded the country on 25 August 1941, and Reza Shah was forced to abdicate in favour of his son Mohammad Reza Pahlavi. A coup that British and American intelligence services were behind overthrew Prime Minister Mossadegh on 19 August 1953."
+       "en": "The parliament deposed the Qajar dynasty in 1925 and proclaimed the prime minister Reza Khan shah. In 1935 he asked foreign governments to use the name Iran. British and Soviet troops invaded the country on 25 August 1941, and Reza Shah was forced to abdicate in favour of his son Mohammad Reza Pahlavi. A coup that British and American intelligence services were behind overthrew Prime Minister Mossadegh on 19 August 1953.",
+       "de": "Das Parlament setzte 1925 die Kadscharen-Dynastie ab und rief Ministerpräsident Reza Khan zum Schah aus. 1935 bat er ausländische Regierungen, den Namen Iran zu verwenden. Britische und sowjetische Truppen marschierten am 25. August 1941 in das Land ein, und Reza Schah musste zugunsten seines Sohnes Mohammad Reza Pahlavi abdanken. Ein Putsch, hinter dem britische und amerikanische Geheimdienste standen, stürzte Ministerpräsident Mossadegh am 19. August 1953."
       }
      },
      {
       "label": {
        "sv": "Den islamiska republiken",
-       "en": "The Islamic Republic"
+       "en": "The Islamic Republic",
+       "de": "Die Islamische Republik"
       },
       "text": {
        "sv": "Monarkin föll 11 februari 1979, och den islamiska republiken utropades 1 april 1979 med Ruhollah Khomeini som högste ledare. Irak anföll landet 1980, och kriget varade i åtta år.",
-       "en": "The monarchy fell on 11 February 1979, and the Islamic republic was proclaimed on 1 April 1979 with Ruhollah Khomeini as Supreme Leader. Iraq attacked the country in 1980, and the war lasted eight years."
+       "en": "The monarchy fell on 11 February 1979, and the Islamic republic was proclaimed on 1 April 1979 with Ruhollah Khomeini as Supreme Leader. Iraq attacked the country in 1980, and the war lasted eight years.",
+       "de": "Die Monarchie fiel am 11. Februar 1979, und die Islamische Republik wurde am 1. April 1979 mit Ruhollah Chomeini als Oberstem Führer ausgerufen. Der Irak griff das Land 1980 an, und der Krieg dauerte acht Jahre."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Teheran. Ytan är 1 648 195 km².",
-       "en": "Tehran. The area is 1,648,195 km²."
+       "en": "Tehran. The area is 1,648,195 km².",
+       "de": "Teheran. Die Fläche beträgt 1.648.195 km²."
       }
      }
     ],
@@ -31068,37 +31151,44 @@
       "year": 1796,
       "label": {
        "sv": "1796",
-       "en": "1796"
+       "en": "1796",
+       "de": "1796"
       },
       "title": {
        "sv": "Agha Mohammad Khan",
-       "en": "Agha Mohammad Khan"
+       "en": "Agha Mohammad Khan",
+       "de": "Agha Mohammad Khan"
       },
       "text": {
        "sv": "Qajarernas ledare Agha Mohammad Khan kröns till shah 1796.",
-       "en": "The Qajars’ leader Agha Mohammad Khan is crowned shah in 1796."
+       "en": "The Qajars’ leader Agha Mohammad Khan is crowned shah in 1796.",
+       "de": "Agha Mohammad Khan, der Anführer der Kadscharen, wird 1796 zum Schah gekrönt."
       },
       "sources": [
        "wp-qajar-iran"
       ],
       "mapNote": {
        "sv": "Kartan börjar 1788, ett år före källornas 1789.",
-       "en": "The map begins in 1788, a year before the sources’ 1789."
+       "en": "The map begins in 1788, a year before the sources’ 1789.",
+       "de": "Die Karte beginnt 1788, ein Jahr vor dem Jahr 1789 der Quellen."
       }
      },
      {
       "year": 1828,
       "label": {
        "sv": "1828",
-       "en": "1828"
+       "en": "1828",
+       "de": "1828"
       },
       "title": {
        "sv": "Kaukasus förloras",
-       "en": "The Caucasus is lost"
+       "en": "The Caucasus is lost",
+       "de": "Der Kaukasus geht verloren"
       },
       "text": {
        "sv": "Genom freden i Turkmenchay 1828 erkänner Iran rysk överhöghet över hela Sydkaukasien och Dagestan.",
-       "en": "By the Treaty of Turkmenchay in 1828 Iran recognises Russian suzerainty over the whole of the South Caucasus and Dagestan."
+       "en": "By the Treaty of Turkmenchay in 1828 Iran recognises Russian suzerainty over the whole of the South Caucasus and Dagestan.",
+       "de": "Im Frieden von Turkmantschai 1828 erkennt der Iran die russische Oberhoheit über den gesamten Südkaukasus und Dagestan an."
       },
       "sources": [
        "wp-qajar-iran"
@@ -31108,15 +31198,18 @@
       "year": 1906,
       "label": {
        "sv": "1906",
-       "en": "1906"
+       "en": "1906",
+       "de": "1906"
       },
       "title": {
        "sv": "Det första parlamentet",
-       "en": "The first parliament"
+       "en": "The first parliament",
+       "de": "Das erste Parlament"
       },
       "text": {
        "sv": "Den konstitutionella revolutionen ger Iran ett valt parlament, som samlas första gången 1906.",
-       "en": "The Constitutional Revolution gives Iran an elected parliament, which meets for the first time in 1906."
+       "en": "The Constitutional Revolution gives Iran an elected parliament, which meets for the first time in 1906.",
+       "de": "Die Konstitutionelle Revolution gibt dem Iran ein gewähltes Parlament, das 1906 zum ersten Mal zusammentritt."
       },
       "sources": [
        "wp-qajar-iran"
@@ -31126,15 +31219,18 @@
       "year": 1925,
       "label": {
        "sv": "1925",
-       "en": "1925"
+       "en": "1925",
+       "de": "1925"
       },
       "title": {
        "sv": "Pahlavidynastin",
-       "en": "The Pahlavi dynasty"
+       "en": "The Pahlavi dynasty",
+       "de": "Die Pahlavi-Dynastie"
       },
       "text": {
        "sv": "Parlamentet avsätter qajardynastin, och Reza Khan blir shah i december 1925.",
-       "en": "The parliament deposes the Qajar dynasty, and Reza Khan becomes shah in December 1925."
+       "en": "The parliament deposes the Qajar dynasty, and Reza Khan becomes shah in December 1925.",
+       "de": "Das Parlament setzt die Kadscharen-Dynastie ab, und Reza Khan wird im Dezember 1925 Schah."
       },
       "sources": [
        "wp-pahlavi-iran",
@@ -31142,44 +31238,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Pahlavidynastin redan från 1924.",
-       "en": "The map shows the Pahlavi dynasty already from 1924."
+       "en": "The map shows the Pahlavi dynasty already from 1924.",
+       "de": "Die Karte zeigt die Pahlavi-Dynastie schon ab 1924."
       }
      },
      {
       "year": 1941,
       "label": {
        "sv": "1941",
-       "en": "1941"
+       "en": "1941",
+       "de": "1941"
       },
       "title": {
        "sv": "Invasionen",
-       "en": "The invasion"
+       "en": "The invasion",
+       "de": "Die Invasion"
       },
       "text": {
        "sv": "Brittiska och sovjetiska trupper invaderar Iran 25 augusti 1941. Reza Shah abdikerar, och hans son Mohammad Reza Pahlavi blir shah.",
-       "en": "British and Soviet troops invade Iran on 25 August 1941. Reza Shah abdicates, and his son Mohammad Reza Pahlavi becomes shah."
+       "en": "British and Soviet troops invade Iran on 25 August 1941. Reza Shah abdicates, and his son Mohammad Reza Pahlavi becomes shah.",
+       "de": "Britische und sowjetische Truppen marschieren am 25. August 1941 in den Iran ein. Reza Schah dankt ab, und sein Sohn Mohammad Reza Pahlavi wird Schah."
       },
       "sources": [
        "wp-pahlavi-iran"
       ],
       "mapNote": {
        "sv": "Kartan visar ett mindre Iran 1942–1946, när Cliopatria räknar de ockuperade delarna till Brittiska imperiet och Sovjetunionen.",
-       "en": "The map shows a smaller Iran in 1942–1946, when Cliopatria counts the occupied parts as part of the British Empire and the Soviet Union."
+       "en": "The map shows a smaller Iran in 1942–1946, when Cliopatria counts the occupied parts as part of the British Empire and the Soviet Union.",
+       "de": "Die Karte zeigt 1942–1946 einen kleineren Iran, als Cliopatria die besetzten Teile zum Britischen Weltreich und zur Sowjetunion rechnet."
       }
      },
      {
       "year": 1953,
       "label": {
        "sv": "1953",
-       "en": "1953"
+       "en": "1953",
+       "de": "1953"
       },
       "title": {
        "sv": "Kuppen mot Mossadegh",
-       "en": "The coup against Mossadegh"
+       "en": "The coup against Mossadegh",
+       "de": "Der Putsch gegen Mossadegh"
       },
       "text": {
        "sv": "En kupp som brittisk och amerikansk underrättelsetjänst låg bakom störtar premiärministern Mossadegh 19 augusti 1953.",
-       "en": "A coup that British and American intelligence services were behind overthrows Prime Minister Mossadegh on 19 August 1953."
+       "en": "A coup that British and American intelligence services were behind overthrows Prime Minister Mossadegh on 19 August 1953.",
+       "de": "Ein Putsch, hinter dem britische und amerikanische Geheimdienste standen, stürzt Ministerpräsident Mossadegh am 19. August 1953."
       },
       "sources": [
        "wp-pahlavi-iran"
@@ -31189,15 +31293,18 @@
       "year": 1979,
       "label": {
        "sv": "1979",
-       "en": "1979"
+       "en": "1979",
+       "de": "1979"
       },
       "title": {
        "sv": "Revolutionen",
-       "en": "The Revolution"
+       "en": "The Revolution",
+       "de": "Die Revolution"
       },
       "text": {
        "sv": "Monarkin faller 11 februari 1979, och den islamiska republiken utropas 1 april 1979.",
-       "en": "The monarchy falls on 11 February 1979, and the Islamic republic is proclaimed on 1 April 1979."
+       "en": "The monarchy falls on 11 February 1979, and the Islamic republic is proclaimed on 1 April 1979.",
+       "de": "Die Monarchie fällt am 11. Februar 1979, und die Islamische Republik wird am 1. April 1979 ausgerufen."
       },
       "sources": [
        "wp-iran",
@@ -31208,15 +31315,18 @@
       "year": 1980,
       "label": {
        "sv": "1980",
-       "en": "1980"
+       "en": "1980",
+       "de": "1980"
       },
       "title": {
        "sv": "Iran–Irak-kriget",
-       "en": "The Iran–Iraq War"
+       "en": "The Iran–Iraq War",
+       "de": "Der Iran-Irak-Krieg"
       },
       "text": {
        "sv": "Irak anfaller Iran i september 1980. Kriget slutar med en vapenvila i augusti 1988.",
-       "en": "Iraq attacks Iran in September 1980. The war ends with a ceasefire in August 1988."
+       "en": "Iraq attacks Iran in September 1980. The war ends with a ceasefire in August 1988.",
+       "de": "Der Irak greift den Iran im September 1980 an. Der Krieg endet im August 1988 mit einem Waffenstillstand."
       },
       "sources": [
        "wp-iran-iraq-war"
@@ -31230,7 +31340,8 @@
     ],
     "mapNote": {
      "sv": "Kartan börjar 1788 med qajardynastin. Tidigare persiska riken finns som egna riken på kartan, till exempel Safavidriket.",
-     "en": "The map begins in 1788 with the Qajar dynasty. Earlier Persian empires exist as empires of their own on the map, for example the Safavid Empire."
+     "en": "The map begins in 1788 with the Qajar dynasty. Earlier Persian empires exist as empires of their own on the map, for example the Safavid Empire.",
+     "de": "Die Karte beginnt 1788 mit der Kadscharen-Dynastie. Frühere persische Reiche gibt es auf der Karte als eigene Reiche, zum Beispiel das Safawidenreich."
     },
     "sources": [
      "wp-iran",
@@ -31244,7 +31355,8 @@
     {
      "name": {
       "sv": "Teheran",
-      "en": "Tehran"
+      "en": "Tehran",
+      "de": "Teheran"
      },
      "wikidata": "Q3616",
      "at": [
@@ -31260,7 +31372,8 @@
      "review": "source-checked",
      "note": {
       "sv": "Faktarutans källa anger att Agha Mohammad Khan, som kröntes till shah 1796, gjorde Teheran till huvudstad, men inte vilket år.",
-      "en": "The fact box’s source states that Agha Mohammad Khan, who was crowned shah in 1796, made Tehran the capital, but not in which year."
+      "en": "The fact box’s source states that Agha Mohammad Khan, who was crowned shah in 1796, made Tehran the capital, but not in which year.",
+      "de": "Die Quelle des Faktenkastens nennt, dass Agha Mohammad Khan, der 1796 zum Schah gekrönt wurde, Teheran zur Hauptstadt machte, aber nicht in welchem Jahr."
      }
     }
    ]
@@ -31270,7 +31383,8 @@
    "modernState": true,
    "name": {
     "sv": "Kuwait",
-    "en": "Kuwait"
+    "en": "Kuwait",
+    "de": "Kuwait"
    },
    "color": "#a0507a",
    "from": 1757,
@@ -31300,7 +31414,8 @@
      "id": "kuwait",
      "name": {
       "sv": "Kuwait",
-      "en": "Kuwait"
+      "en": "Kuwait",
+      "de": "Kuwait"
      },
      "sources": [
       "cliopatria"
@@ -31311,57 +31426,68 @@
    "facts": {
     "summary": {
      "sv": "Kuwait är ett emirat vid Persiska viken med huvudstaden Kuwait City. Familjen al-Sabah har styrt sedan mitten av 1700-talet, och landet blev självständigt från Storbritannien 1961.",
-     "en": "Kuwait is an emirate on the Persian Gulf with Kuwait City as its capital. The al-Sabah family has ruled since the middle of the 18th century, and the country became independent from Britain in 1961."
+     "en": "Kuwait is an emirate on the Persian Gulf with Kuwait City as its capital. The al-Sabah family has ruled since the middle of the 18th century, and the country became independent from Britain in 1961.",
+     "de": "Kuwait ist ein Emirat am Persischen Golf mit der Hauptstadt Kuwait-Stadt. Die Familie al-Sabah regiert seit der Mitte des 18. Jahrhunderts, und das Land wurde 1961 von Großbritannien unabhängig."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Bani Utbah slog sig ner i Kuwait någon gång i mitten av 1700-talet. Att familjen Sabah valdes att styra brukar dateras till 1752.",
-       "en": "The Bani Utbah settled in Kuwait some time in the middle of the 18th century. The selection of the Sabah family to rule is usually dated to 1752."
+       "en": "The Bani Utbah settled in Kuwait some time in the middle of the 18th century. The selection of the Sabah family to rule is usually dated to 1752.",
+       "de": "Die Bani Utbah ließen sich irgendwann in der Mitte des 18. Jahrhunderts in Kuwait nieder. Die Wahl der Familie Sabah zur Herrscherfamilie wird gewöhnlich auf 1752 datiert."
       }
      },
      {
       "label": {
        "sv": "Brittiskt beskydd och olja",
-       "en": "British protection and oil"
+       "en": "British protection and oil",
+       "de": "Britischer Schutz und Öl"
       },
       "text": {
        "sv": "Sjejk Mubarak skrev i januari 1899 ett avtal med britterna som gjorde Kuwait till ett brittiskt protektorat. Olja hittades i Burganfältet 22 februari 1938.",
-       "en": "Sheikh Mubarak signed an agreement with the British in January 1899 that made Kuwait a British protectorate. Oil was found in the Burgan field on 22 February 1938."
+       "en": "Sheikh Mubarak signed an agreement with the British in January 1899 that made Kuwait a British protectorate. Oil was found in the Burgan field on 22 February 1938.",
+       "de": "Scheich Mubarak schloss im Januar 1899 ein Abkommen mit den Briten, das Kuwait zu einem britischen Protektorat machte. Am 22. Februar 1938 wurde im Burgan-Feld Öl gefunden."
       }
      },
      {
       "label": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Kuwait blev självständigt 19 juni 1961. Irak vägrade först erkänna landet och hävdade att det var en del av Irak. Britterna skickade trupper, och Arabförbundet tog sedan över gränsskyddet. År 1963 erkände Irak Kuwaits gräns.",
-       "en": "Kuwait became independent on 19 June 1961. Iraq at first refused to recognise the country and claimed that it was part of Iraq. The British sent troops, and the Arab League then took over the protection of the border. In 1963 Iraq recognised Kuwait’s border."
+       "en": "Kuwait became independent on 19 June 1961. Iraq at first refused to recognise the country and claimed that it was part of Iraq. The British sent troops, and the Arab League then took over the protection of the border. In 1963 Iraq recognised Kuwait’s border.",
+       "de": "Kuwait wurde am 19. Juni 1961 unabhängig. Der Irak weigerte sich zunächst, das Land anzuerkennen, und behauptete, es sei ein Teil des Irak. Die Briten schickten Truppen, und die Arabische Liga übernahm dann den Grenzschutz. 1963 erkannte der Irak die Grenze Kuwaits an."
       }
      },
      {
       "label": {
        "sv": "Ockupationen",
-       "en": "The occupation"
+       "en": "The occupation",
+       "de": "Die Besetzung"
       },
       "text": {
        "sv": "Irak invaderade Kuwait 2 augusti 1990 och annekterade landet 8 augusti. Ockupationen slutade i slutet av februari 1991; Wikipedia anger både 26 och 28 februari.",
-       "en": "Iraq invaded Kuwait on 2 August 1990 and annexed the country on 8 August. The occupation ended at the end of February 1991; Wikipedia gives both 26 and 28 February."
+       "en": "Iraq invaded Kuwait on 2 August 1990 and annexed the country on 8 August. The occupation ended at the end of February 1991; Wikipedia gives both 26 and 28 February.",
+       "de": "Der Irak fiel am 2. August 1990 in Kuwait ein und annektierte das Land am 8. August. Die Besetzung endete Ende Februar 1991; Wikipedia nennt sowohl den 26. als auch den 28. Februar."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick, huvudstad och yta",
-       "en": "Form of government, capital and area"
+       "en": "Form of government, capital and area",
+       "de": "Regierungsform, Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Ett emirat där emiren är statschef. Författningen trädde i kraft 11 november 1962, men nationalförsamlingen är avstängd sedan 10 maj 2024. Huvudstaden är Kuwait City, och ytan är 17 818 km².",
-       "en": "An emirate where the emir is head of state. The constitution took effect on 11 November 1962, but the National Assembly has been suspended since 10 May 2024. The capital is Kuwait City, and the area is 17,818 km²."
+       "en": "An emirate where the emir is head of state. The constitution took effect on 11 November 1962, but the National Assembly has been suspended since 10 May 2024. The capital is Kuwait City, and the area is 17,818 km².",
+       "de": "Ein Emirat, in dem der Emir Staatsoberhaupt ist. Die Verfassung trat am 11. November 1962 in Kraft, aber die Nationalversammlung ist seit dem 10. Mai 2024 suspendiert. Die Hauptstadt ist Kuwait-Stadt, und die Fläche beträgt 17.818 km²."
       }
      }
     ],
@@ -31370,37 +31496,44 @@
       "year": 1752,
       "label": {
        "sv": "1752",
-       "en": "1752"
+       "en": "1752",
+       "de": "1752"
       },
       "title": {
        "sv": "Familjen Sabah",
-       "en": "The Sabah family"
+       "en": "The Sabah family",
+       "de": "Die Familie Sabah"
       },
       "text": {
        "sv": "Familjen Sabah väljs att styra Kuwait, enligt den vanliga dateringen 1752.",
-       "en": "The Sabah family is chosen to rule Kuwait, according to the usual dating 1752."
+       "en": "The Sabah family is chosen to rule Kuwait, according to the usual dating 1752.",
+       "de": "Die Familie Sabah wird zur Herrscherfamilie Kuwaits gewählt, nach der üblichen Datierung 1752."
       },
       "sources": [
        "wp-history-of-kuwait"
       ],
       "mapNote": {
        "sv": "Kartan visar Kuwait 1757–1872 och sedan först från 1961.",
-       "en": "The map shows Kuwait 1757–1872 and then only from 1961."
+       "en": "The map shows Kuwait 1757–1872 and then only from 1961.",
+       "de": "Die Karte zeigt Kuwait 1757–1872 und danach erst ab 1961."
       }
      },
      {
       "year": 1899,
       "label": {
        "sv": "1899",
-       "en": "1899"
+       "en": "1899",
+       "de": "1899"
       },
       "title": {
        "sv": "Brittiskt protektorat",
-       "en": "British protectorate"
+       "en": "British protectorate",
+       "de": "Britisches Protektorat"
       },
       "text": {
        "sv": "Sjejk Mubarak skriver i januari 1899 ett avtal som gör Kuwait till ett brittiskt protektorat.",
-       "en": "Sheikh Mubarak signs an agreement in January 1899 that makes Kuwait a British protectorate."
+       "en": "Sheikh Mubarak signs an agreement in January 1899 that makes Kuwait a British protectorate.",
+       "de": "Scheich Mubarak schließt im Januar 1899 ein Abkommen, das Kuwait zu einem britischen Protektorat macht."
       },
       "sources": [
        "wp-kuwait",
@@ -31411,15 +31544,18 @@
       "year": 1938,
       "label": {
        "sv": "1938",
-       "en": "1938"
+       "en": "1938",
+       "de": "1938"
       },
       "title": {
        "sv": "Oljan",
-       "en": "The oil"
+       "en": "The oil",
+       "de": "Das Öl"
       },
       "text": {
        "sv": "Olja hittas i Burganfältet 22 februari 1938.",
-       "en": "Oil is found in the Burgan field on 22 February 1938."
+       "en": "Oil is found in the Burgan field on 22 February 1938.",
+       "de": "Im Burgan-Feld wird am 22. Februar 1938 Öl gefunden."
       },
       "sources": [
        "wp-kuwait"
@@ -31429,15 +31565,18 @@
       "year": 1961,
       "label": {
        "sv": "1961",
-       "en": "1961"
+       "en": "1961",
+       "de": "1961"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Kuwait blir självständigt 19 juni 1961.",
-       "en": "Kuwait becomes independent on 19 June 1961."
+       "en": "Kuwait becomes independent on 19 June 1961.",
+       "de": "Kuwait wird am 19. Juni 1961 unabhängig."
       },
       "sources": [
        "wp-kuwait",
@@ -31448,15 +31587,18 @@
       "year": 1990,
       "label": {
        "sv": "1990",
-       "en": "1990"
+       "en": "1990",
+       "de": "1990"
       },
       "title": {
        "sv": "Iraks invasion",
-       "en": "Iraq’s invasion"
+       "en": "Iraq’s invasion",
+       "de": "Die Invasion des Irak"
       },
       "text": {
        "sv": "Irak invaderar Kuwait 2 augusti 1990 och annekterar landet 8 augusti.",
-       "en": "Iraq invades Kuwait on 2 August 1990 and annexes the country on 8 August."
+       "en": "Iraq invades Kuwait on 2 August 1990 and annexes the country on 8 August.",
+       "de": "Der Irak fällt am 2. August 1990 in Kuwait ein und annektiert das Land am 8. August."
       },
       "sources": [
        "wp-history-of-kuwait"
@@ -31467,22 +31609,26 @@
       ],
       "mapNote": {
        "sv": "Kartan räknar Kuwait till Irak 1990.",
-       "en": "The map counts Kuwait as part of Iraq in 1990."
+       "en": "The map counts Kuwait as part of Iraq in 1990.",
+       "de": "Die Karte rechnet Kuwait 1990 zum Irak."
       }
      },
      {
       "year": 1991,
       "label": {
        "sv": "1991",
-       "en": "1991"
+       "en": "1991",
+       "de": "1991"
       },
       "title": {
        "sv": "Befrielsen",
-       "en": "The liberation"
+       "en": "The liberation",
+       "de": "Die Befreiung"
       },
       "text": {
        "sv": "Koalitionens marktrupper går in i Kuwait 24 februari 1991, och ockupationen slutar några dagar senare.",
-       "en": "The coalition’s ground forces enter Kuwait on 24 February 1991, and the occupation ends a few days later."
+       "en": "The coalition’s ground forces enter Kuwait on 24 February 1991, and the occupation ends a few days later.",
+       "de": "Die Bodentruppen der Koalition marschieren am 24. Februar 1991 in Kuwait ein, und die Besetzung endet einige Tage später."
       },
       "sources": [
        "wp-liberation-of-kuwait",
@@ -31513,7 +31659,8 @@
     {
      "name": {
       "sv": "Kuwait City",
-      "en": "Kuwait City"
+      "en": "Kuwait City",
+      "de": "Kuwait-Stadt"
      },
      "wikidata": "Q35178",
      "at": [
