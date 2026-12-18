@@ -1239,6 +1239,19 @@ if themes_doc is not None:
                 err(f"{where}: vyn {th['view']} finns inte i data/vyer.json")
             elif v.get('tag'):
                 err(f"{where}: vyn {th['view']} har en tagg (tag), vilket inte är tillåtet i ett tema")
+        if th.get('species') is not None:
+            # Ett artstema (#3722, beslut 2026-12-15 punkt 12): artposter ur data/arter.json i stället för händelser
+            arter_doc = load('data/arter.json') if (DIST / 'data/arter.json').is_file() else {'species': []}
+            known = {a['id']: a for a in arter_doc.get('species', [])}
+            for i in th['species']:
+                if i not in known:
+                    err(f'{where}: arten {i} finns inte i arter.json')
+            if not [i for i in th['species'] if known.get(i, {}).get('review') in VISIBLE]:
+                err(f'{where}: minst en art ska synas (källkontrollerad)')
+            before = [i for i in th['species'] if known.get(i, {}).get('start', 0) < EARLIEST_YEAR]
+            if before:
+                print(f"validate-site: VARNING: {where}: arter med fynd före tidslinjens början: {', '.join(before)}", file=sys.stderr)
+            continue
         ids = th.get('events', [])
         if len(set(ids)) != len(ids):
             err(f'{where}: events har dubbletter')

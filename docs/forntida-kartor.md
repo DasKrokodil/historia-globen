@@ -52,6 +52,17 @@ Samma regler som GPlates använder för en total rekonstruktionsrotation: radern
 - **PBDB:s egna forntida koordinater (`pln`, `pla`) ligger på land i 49 %** av samma fynd och går inte att använda som facit. PBDB använder en annan platt- och rotationsmodell: dess plattnummer 302 och 485 finns inte i v19o_r1c, och även med samma plattnummer skiljer det i median 9° för dinosaurier och 47° för trilobiter (v3-modellen i samma Zenodo-post ger samma avstånd). Fynd i #52 ska därför roteras med den här funktionen och inte tas ur PBDB:s `pln`/`pla`, annars hamnar de på en annan karta än kustlinjerna.
 - Alla punkter i en omgång som inte kan roteras ska rapporteras och utelämnas, inte flyttas till närmaste plats.
 
+### Batchläge: en roterad plats per kartsteg (#3780)
+
+```bash
+python3 tools/forntida_rotation.py /tmp/paleo/rot --slakten data/utkast/jordens-historia/urval-arter.json \
+    --steg-fran /tmp/paleo/shp/CS --ut data/utkast/jordens-historia/forntida-plats.json --tillat-luckor
+```
+
+Läser släkten (dataformatet i `schemas/jordens-historia.schema.json`, `kind: genera`, eller utkastet `urval-arter.json`) och skriver en roterad plats för varje fyndplats och varje **kartsteg som släktet levde i** (yngsta ≤ steg ≤ äldsta; ett spann mellan två steg ger `inget_kartsteg`, inget närmaste steg väljs). Kartstegen är källans egna och läses ur filnamnen i skivmappen (`--steg-fran`, 81 steg: `NMa_CS_v7.shp` eller `NMa.json`) eller anges med `--steg 0,5,10`. En plats som inte kan roteras (utanför plattpolygonerna, eller plattan saknar rotation vid åldern) är en **lucka**: utan `--tillat-luckor` stannar batchen med exitkod 1 och skriver ingen fil, med flaggan listas varje lucka med skäl i `luckor` och platsen är `null` på det steget. PBDB:s `pln` och `pla` läses aldrig. Utdata (`historia-globen/jordens-forntida-plats@1`) är genererad och skrivs aldrig för hand. Prov i `tests/forntida-rotation-test.py` (samma plats som `rotera()`, steg inom spann, lucka, båda indataformaten, kommandoraden).
+
+Första körningen (2026-12-18, `urval-arter.json`, 36 släkten): 485 roterade platser. Två luckor: Cryolophosaurus plats i Antarktis (lat −84,3) ligger inte i någon plattpolygon vid 185 och 195 Ma. Tre släkten har inget kartsteg i sitt spann (Giganotosaurus, Argentinosaurus och Leaellynasaura; spannen ligger kring 100 Ma, där källan saknar steg).
+
 Prov: `python3 -I tests/forntida-rotation-test.py` (syntetiska rotationer och polygoner) och `NODE_PATH=… node --test tests/forntida-kust.test.mjs` (shapefile-läsaren utan d3-geo; projektion, pol och datumgräns när d3-geo finns).
 
 ## Licens

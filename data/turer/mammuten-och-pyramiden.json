@@ -1,0 +1,212 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "mammuten-och-pyramiden",
+  "group": "resa",
+  "title": {
+    "sv": "Mammuten och pyramiden",
+    "en": "The mammoth and the pyramid",
+    "de": "Das Mammut und die Pyramide",
+    "es": "El mamut y la pirámide",
+    "fr": "Le mammouth et la pyramide"
+  },
+  "summary": {
+    "sv": "En kort resa med tre uppgifter: pyramiden i Egypten byggdes medan det fortfarande fanns mammutar på Wrangelön.",
+    "en": "A short journey with three tasks: the pyramid in Egypt was built while mammoths still lived on Wrangel Island.",
+    "de": "Eine kurze Reise mit drei Aufgaben: Die Pyramide in Ägypten wurde gebaut, als auf der Wrangelinsel noch Mammuts lebten.",
+    "es": "Un viaje corto con tres tareas: la pirámide de Egipto se construyó cuando aún vivían mamuts en la isla de Wrangel.",
+    "fr": "Un court voyage avec trois tâches : la pyramide d'Égypte a été construite alors que des mammouths vivaient encore sur l'île Wrangel."
+  },
+  "audience": {
+    "sv": "Från 9 år",
+    "en": "From age 9",
+    "de": "Ab 9 Jahren",
+    "es": "Desde los 9 años",
+    "fr": "Dès 9 ans"
+  },
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "biljetten",
+      "at": -2599,
+      "camera": {
+        "lat": 29.98,
+        "lon": 31.13,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Biljetten",
+        "en": "The ticket",
+        "de": "Das Ticket",
+        "es": "El billete",
+        "fr": "Le billet"
+      },
+      "text": {
+        "sv": "Du är tidsresenär och har fått en biljett. På biljetten står ett år: 2600 f.Kr. Det är ungefär då den stora pyramiden i Giza i Egypten blir färdig. Resan är ett spel, men pyramiden är på riktigt.",
+        "en": "You are a time traveller and you have been given a ticket. The ticket shows a year: 2600 BC. That is about when the Great Pyramid at Giza in Egypt is finished. The journey is a game, but the pyramid is real.",
+        "de": "Du bist auf Zeitreise und hast ein Ticket bekommen. Auf dem Ticket steht ein Jahr: 2600 v. Chr. Ungefähr dann wird die Große Pyramide von Gizeh in Ägypten fertig. Die Reise ist ein Spiel, aber die Pyramide ist echt.",
+        "es": "Viajas en el tiempo y te han dado un billete. En el billete hay un año: 2600 a. C. Es más o menos cuando se termina la Gran Pirámide de Guiza, en Egipto. El viaje es un juego, pero la pirámide es real.",
+        "fr": "Tu voyages dans le temps et tu as reçu un billet. Sur le billet, il y a une année : 2600 av. J.-C. C'est à peu près à ce moment-là que la grande pyramide de Gizeh, en Égypte, est terminée. Le voyage est un jeu, mais la pyramide est bien réelle."
+      },
+      "layers": [
+        "events"
+      ],
+      "sources": [
+        "wp-great-pyramid",
+        "wikidata"
+      ],
+      "task": {
+        "kind": "goToYear",
+        "prompt": {
+          "sv": "Tryck på knappen med biljettens år.",
+          "en": "Press the button with the year on your ticket.",
+          "de": "Tippe auf den Knopf mit dem Jahr von deinem Ticket.",
+          "es": "Pulsa el botón con el año de tu billete.",
+          "fr": "Appuie sur le bouton avec l'année de ton billet."
+        },
+        "hint": {
+          "sv": "Året står på knappen.",
+          "en": "The year is on the button.",
+          "de": "Das Jahr steht auf dem Knopf.",
+          "es": "El año está en el botón.",
+          "fr": "L'année est sur le bouton."
+        }
+      }
+    },
+    {
+      "id": "pyramiden",
+      "at": -2599,
+      "camera": {
+        "lat": 29.98,
+        "lon": 31.13,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "Pyramiden i Giza",
+        "en": "The pyramid at Giza",
+        "de": "Die Pyramide von Gizeh",
+        "es": "La pirámide de Guiza",
+        "fr": "La pyramide de Gizeh"
+      },
+      "text": {
+        "sv": "Du har landat i Egypten. Här byggs den stora pyramiden i Giza i ungefär 26 år.",
+        "en": "You have landed in Egypt. Here the Great Pyramid at Giza is built over about 26 years.",
+        "de": "Du bist in Ägypten gelandet. Hier wird die Große Pyramide von Gizeh in etwa 26 Jahren gebaut.",
+        "es": "Has aterrizado en Egipto. Aquí se construye la Gran Pirámide de Guiza a lo largo de unos 26 años.",
+        "fr": "Tu as atterri en Égypte. Ici, on construit la grande pyramide de Gizeh en environ 26 ans."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "cheopspyramiden",
+      "sources": [
+        "wp-great-pyramid",
+        "wikidata"
+      ],
+      "task": {
+        "kind": "openEvent",
+        "prompt": {
+          "sv": "Öppna händelsen om pyramiden. Tryck på markören på kartan eller på Läs om händelsen.",
+          "en": "Open the event about the pyramid. Press the marker on the map or Read about the event.",
+          "de": "Öffne das Ereignis zur Pyramide. Tippe auf die Markierung auf der Karte oder auf „Mehr über das Ereignis“.",
+          "es": "Abre el acontecimiento de la pirámide. Pulsa la marca del mapa o «Leer sobre el acontecimiento».",
+          "fr": "Ouvre l'événement sur la pyramide. Appuie sur le repère de la carte ou sur « En savoir plus sur l'événement »."
+        }
+      }
+    },
+    {
+      "id": "mammutarna",
+      "at": -2599,
+      "camera": {
+        "lat": 71.23,
+        "lon": -179.42,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Mammutarna på Wrangelön",
+        "en": "The mammoths on Wrangel Island",
+        "de": "Die Mammuts auf der Wrangelinsel",
+        "es": "Los mamuts de la isla de Wrangel",
+        "fr": "Les mammouths de l'île Wrangel"
+      },
+      "text": {
+        "sv": "Nu flyger din biljett långt norrut, till Wrangelön i Norra ishavet. Året är fortfarande ungefär 2600 f.Kr. Läs i faktarutan och svara sedan på frågan.",
+        "en": "Now your ticket flies far to the north, to Wrangel Island in the Arctic Ocean. The year is still about 2600 BC. Read the fact box and then answer the question.",
+        "de": "Jetzt fliegt dein Ticket weit nach Norden, zur Wrangelinsel im Nordpolarmeer. Es ist immer noch ungefähr das Jahr 2600 v. Chr. Lies den Infokasten und beantworte dann die Frage.",
+        "es": "Ahora tu billete vuela muy al norte, a la isla de Wrangel, en el océano Ártico. Seguimos más o menos en el año 2600 a. C. Lee la ficha y responde después a la pregunta.",
+        "fr": "Maintenant, ton billet vole loin vers le nord, jusqu'à l'île Wrangel, dans l'océan Arctique. Nous sommes toujours vers 2600 av. J.-C. Lis la fiche, puis réponds à la question."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "mammutar-wrangel",
+      "sources": [
+        "wp-wrangel",
+        "pmc-pecnerova-2017"
+      ],
+      "task": {
+        "kind": "answerFromChoices",
+        "prompt": {
+          "sv": "Vilket djur lever fortfarande på Wrangelön medan pyramiden byggs?",
+          "en": "Which animal is still living on Wrangel Island while the pyramid is being built?",
+          "de": "Welches Tier lebt auf der Wrangelinsel noch, während die Pyramide gebaut wird?",
+          "es": "¿Qué animal sigue viviendo en la isla de Wrangel mientras se construye la pirámide?",
+          "fr": "Quel animal vit encore sur l'île Wrangel pendant qu'on construit la pyramide ?"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": {
+              "sv": "Dinosaurier",
+              "en": "Dinosaurs",
+              "de": "Dinosaurier",
+              "es": "Dinosaurios",
+              "fr": "Dinosaures"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "sv": "Ullhårsmammutar",
+              "en": "Woolly mammoths",
+              "de": "Wollhaarmammuts",
+              "es": "Mamuts lanudos",
+              "fr": "Mammouths laineux"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "sv": "Pingviner",
+              "en": "Penguins",
+              "de": "Pinguine",
+              "es": "Pingüinos",
+              "fr": "Manchots"
+            }
+          }
+        ],
+        "correct": "b",
+        "hint": {
+          "sv": "Läs i faktarutan om Wrangelön.",
+          "en": "Read the fact box about Wrangel Island.",
+          "de": "Lies im Infokasten über die Wrangelinsel.",
+          "es": "Lee la ficha sobre la isla de Wrangel.",
+          "fr": "Lis la fiche sur l'île Wrangel."
+        },
+        "explain": {
+          "text": {
+            "sv": "Ullhårsmammutar. De sista levde kvar på Wrangelön till omkring 2000 f.Kr., alltså flera sekel efter att den stora pyramiden byggdes.",
+            "en": "Woolly mammoths. The last ones lived on Wrangel Island until around 2000 BC, several centuries after the Great Pyramid was built.",
+            "de": "Wollhaarmammuts. Die letzten lebten bis etwa 2000 v. Chr. auf der Wrangelinsel, also mehrere Jahrhunderte nachdem die Große Pyramide gebaut wurde.",
+            "es": "Mamuts lanudos. Los últimos vivieron en la isla de Wrangel hasta hacia el 2000 a. C., varios siglos después de que se construyera la Gran Pirámide.",
+            "fr": "Des mammouths laineux. Les derniers ont vécu sur l'île Wrangel jusque vers 2000 av. J.-C., donc plusieurs siècles après la construction de la grande pyramide."
+          },
+          "sources": [
+            "wp-wrangel",
+            "pmc-pecnerova-2017"
+          ]
+        }
+      }
+    }
+  ]
+}

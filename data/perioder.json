@@ -3,6 +3,251 @@
   "note": "Epoker enligt den svenska kursplanen i historia (Lgr22, gäller från 2022-07-01), beslut DasKrokodil 2026-11-08 (#845, #476). Bara de ungefärliga årtalen och stadiet (årskurserna) är hämtade ur Skolverkets centrala innehåll; periodnamnen är våra egna korta formuleringar, och ingen text är kopierad (beslut 2026-11-08, docs/beslut/2026-11-08-epoknamn-egna-formuleringar.md). Perioderna överlappar eftersom de hör till olika stadier. Epoknamn som läroplanen nämner utan årtal (stenålder, antiken m.fl.) ligger inte i lgr22. Del 2a (2026-11-08) är de tre nordiska åldrarna i en egen indelning, norden-forntid, med Historiska museets årtal; Del 2b börjar med antiken i en egen indelning, antiken (källorna är oense om slutet); industrialiseringen (2026-11-08) är en egen indelning, döpt om 2026-11-09 till den brittiska industriella revolutionen (#978) med källorna oense om början och slut; jordbrukets början (2026-12-13, #3479) är en egen indelning, jordbrukets-borjan, med källorna oense om början och slut; högkulturer väntar (Egypten har bara ett startår; Uruk-perioden ryms sedan tidslinjen började gå tillbaka till 100 000 f.Kr., #1088). Appen läser filen för epokknapparna i intervallformuläret (#965).",
   "divisions": [
     {
+      "id": "manniskans-forhistoria",
+      "name": {
+        "sv": "Människans förhistoria (hela världen och per region)",
+        "en": "Human prehistory (the whole world and by region)",
+        "de": "Frühe Menschheitsgeschichte (weltweit und nach Region)",
+        "es": "Prehistoria humana (todo el mundo y por región)",
+        "fr": "Préhistoire humaine (monde entier et par région)"
+      },
+      "simplification": {
+        "sv": "Förhistorien har ingen enda gräns: skriften kom på olika håll vid olika tider. De två första raderna är geologiska och gäller hela världen; övriga är kulturella stadier som bara gäller regionen som står vid knappen. Årtalen är ungefärliga, källorna skiljer sig, och indelningen är en förenkling. Att fynd saknas betyder inte att ingen bodde där.",
+        "en": "Prehistory has no single boundary: writing arrived in different places at different times. The first two rows are geological and apply to the whole world; the others are cultural stages that apply only to the region named on the button. The years are approximate, the sources differ, and the division is a simplification. A lack of finds does not mean nobody lived there.",
+        "de": "Die Frühzeit hat keine einzige Grenze: Die Schrift kam an verschiedenen Orten zu verschiedenen Zeiten. Die ersten beiden Zeilen sind geologisch und gelten weltweit; die übrigen sind kulturelle Stufen, die nur für die Region auf der Schaltfläche gelten. Die Jahreszahlen sind ungefähr, die Quellen weichen voneinander ab, und die Einteilung ist eine Vereinfachung. Fehlende Funde bedeuten nicht, dass dort niemand lebte.",
+        "es": "La prehistoria no tiene un único límite: la escritura llegó en lugares distintos y en momentos distintos. Las dos primeras filas son geológicas y valen para todo el mundo; las demás son etapas culturales que solo valen para la región que figura en el botón. Los años son aproximados, las fuentes difieren y la división es una simplificación. La falta de hallazgos no significa que nadie viviera allí.",
+        "fr": "La préhistoire n’a pas de limite unique : l’écriture est apparue à des endroits et à des moments différents. Les deux premières lignes sont géologiques et valent pour le monde entier ; les autres sont des stades culturels qui ne valent que pour la région indiquée sur le bouton. Les années sont approximatives, les sources diffèrent et la division est une simplification. L’absence de découvertes ne signifie pas que personne n’y vivait."
+      },
+      "periods": [
+        {
+          "id": "forhistoria-pleistocen",
+          "start": -2579999,
+          "end": -9699,
+          "edtf": "Y-2579999~/-9699~",
+          "name": {
+            "sv": "Pleistocen",
+            "en": "Pleistocene",
+            "de": "Pleistozän",
+            "es": "Pleistoceno",
+            "fr": "Pléistocène"
+          },
+          "region": {
+            "sv": "Hela världen",
+            "en": "The whole world",
+            "de": "Weltweit",
+            "es": "Todo el mundo",
+            "fr": "Monde entier"
+          },
+          "note": {
+            "sv": "Geologisk epok. ICS-tabellen (chart.ttl) anger början till 2,58 miljoner år och slutet till 0,0117 miljoner år före nutid; Wikipedia räknar slutet som 11 700 år före 2000, alltså cirka 9700 f.Kr. Wikidata har slutet som 9701 f.Kr. (Wikidatas år saknar år 0, så det blir 9700 f.Kr. hos oss). Här används cirka 9700 f.Kr.",
+            "en": "Geological epoch. The ICS chart data (chart.ttl) gives the start as 2.58 million years and the end as 0.0117 million years before the present; Wikipedia counts the end as 11,700 years before 2000, that is about 9700 BC. Wikidata has the end as 9701 BC (Wikidata has no year 0, so it becomes 9700 BC here). About 9700 BC is used.",
+            "de": "Geologische Epoche. Die ICS-Tabelle (chart.ttl) nennt den Beginn mit 2,58 Millionen Jahren und das Ende mit 0,0117 Millionen Jahren vor der Gegenwart; Wikipedia rechnet das Ende als 11.700 Jahre vor 2000, also etwa 9700 v. Chr. Wikidata hat das Ende als 9701 v. Chr. (Wikidata kennt kein Jahr 0, es wird hier also 9700 v. Chr.). Verwendet wird etwa 9700 v. Chr.",
+            "es": "Época geológica. La tabla del ICS (chart.ttl) da el inicio en 2,58 millones de años y el final en 0,0117 millones de años antes del presente; Wikipedia cuenta el final como 11 700 años antes de 2000, es decir, hacia 9700 a. C. Wikidata lo da como 9701 a. C. (Wikidata no tiene año 0, así que aquí es 9700 a. C.). Se usa hacia 9700 a. C.",
+            "fr": "Époque géologique. Le tableau de l’ICS (chart.ttl) donne le début à 2,58 millions d’années et la fin à 0,0117 million d’années avant le présent ; Wikipédia compte la fin à 11 700 ans avant 2000, soit vers 9700 av. J.-C. Wikidata la donne à 9701 av. J.-C. (Wikidata n’a pas d’année 0, cela donne ici 9700 av. J.-C.). On utilise vers 9700 av. J.-C."
+          },
+          "sources": [
+            "ics-chart-data",
+            "wp-en-pleistocene",
+            "wikidata-forhistoriska-epoker"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "forhistoria-holocen",
+          "start": -9699,
+          "open": true,
+          "edtf": "-9699~/..",
+          "name": {
+            "sv": "Holocen",
+            "en": "Holocene",
+            "de": "Holozän",
+            "es": "Holoceno",
+            "fr": "Holocène"
+          },
+          "region": {
+            "sv": "Hela världen",
+            "en": "The whole world",
+            "de": "Weltweit",
+            "es": "Todo el mundo",
+            "fr": "Monde entier"
+          },
+          "note": {
+            "sv": "Geologisk epok, den vi lever i. ICS-tabellen anger början till 0,0117 miljoner år före nutid; Wikipedia räknar det som 11 700 år före 2000 eller cirka 9700 f.Kr., och sätter gränsen vid slutet av Yngre dryas. Wikidata har 9701 f.Kr. (utan år 0). Här används cirka 9700 f.Kr.",
+            "en": "Geological epoch, the one we live in. The ICS chart data gives the start as 0.0117 million years before the present; Wikipedia counts it as 11,700 years before 2000, about 9700 BC, and puts the boundary at the end of the Younger Dryas. Wikidata has 9701 BC (without a year 0). About 9700 BC is used.",
+            "de": "Geologische Epoche, in der wir leben. Die ICS-Tabelle nennt den Beginn mit 0,0117 Millionen Jahren vor der Gegenwart; Wikipedia rechnet 11.700 Jahre vor 2000, also etwa 9700 v. Chr., und setzt die Grenze an das Ende der Jüngeren Dryaszeit. Wikidata hat 9701 v. Chr. (ohne Jahr 0). Verwendet wird etwa 9700 v. Chr.",
+            "es": "Época geológica, la que vivimos. La tabla del ICS da el inicio en 0,0117 millones de años antes del presente; Wikipedia lo cuenta como 11 700 años antes de 2000, hacia 9700 a. C., y sitúa el límite al final del Dryas reciente. Wikidata tiene 9701 a. C. (sin año 0). Se usa hacia 9700 a. C.",
+            "fr": "Époque géologique dans laquelle nous vivons. Le tableau de l’ICS donne le début à 0,0117 million d’années avant le présent ; Wikipédia le compte à 11 700 ans avant 2000, soit vers 9700 av. J.-C., et place la limite à la fin du Dryas récent. Wikidata a 9701 av. J.-C. (sans année 0). On utilise vers 9700 av. J.-C."
+          },
+          "sources": [
+            "ics-chart-data",
+            "wp-en-holocene",
+            "wikidata-forhistoriska-epoker"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "forhistoria-paleolitikum",
+          "start": -3299999,
+          "end": -9699,
+          "edtf": "Y-3299999~/-9699~",
+          "name": {
+            "sv": "Paleolitikum (äldre stenåldern)",
+            "en": "Palaeolithic (Old Stone Age)",
+            "de": "Paläolithikum (Altsteinzeit)",
+            "es": "Paleolítico",
+            "fr": "Paléolithique"
+          },
+          "region": {
+            "sv": "Afrika, Europa och Asien",
+            "en": "Africa, Europe and Asia",
+            "de": "Afrika, Europa und Asien",
+            "es": "África, Europa y Asia",
+            "fr": "Afrique, Europe et Asie"
+          },
+          "note": {
+            "sv": "Wikipedia (Paleolithic) anger början till cirka 3,3 miljoner år sedan (de äldsta kända stenverktygen) och slutet till cirka 11 650 år före nutid, och säger att övergången till mesolitikum skiljer sig med flera tusen år mellan regioner. Wikidata har slutet som 13 000 f.Kr., utan referens: källorna skiljer sig. Regionen är vår sammanfattning; sidan anger ingen. Mesolitikum är ingen global epok: Wikipedia (Mesolithic) säger att Skandinavien saknar en vedertagen mesolitisk period, och därför finns ingen knapp för den.",
+            "en": "Wikipedia (Paleolithic) gives the start as about 3.3 million years ago (the oldest known stone tools) and the end as about 11,650 years before the present, and says the transition to the Mesolithic differs by several thousand years between regions. Wikidata has the end as 13,000 BC, without a reference: the sources differ. The region is our summary; the page gives none. The Mesolithic is not a global epoch: Wikipedia (Mesolithic) says Scandinavia has no accepted Mesolithic period, so there is no button for it.",
+            "de": "Wikipedia (Paleolithic) nennt den Beginn mit etwa 3,3 Millionen Jahren (die ältesten bekannten Steinwerkzeuge) und das Ende mit etwa 11.650 Jahren vor der Gegenwart und sagt, dass der Übergang zum Mesolithikum sich zwischen den Regionen um mehrere tausend Jahre unterscheidet. Wikidata hat das Ende als 13.000 v. Chr., ohne Beleg: Die Quellen weichen voneinander ab. Die Region ist unsere Zusammenfassung; die Seite nennt keine. Das Mesolithikum ist keine globale Epoche: Laut Wikipedia (Mesolithic) hat Skandinavien keine anerkannte mesolithische Periode, deshalb gibt es dafür keine Schaltfläche.",
+            "es": "Wikipedia (Paleolithic) da el inicio hacia 3,3 millones de años (las herramientas de piedra más antiguas conocidas) y el final hacia 11 650 años antes del presente, y dice que la transición al Mesolítico difiere en varios miles de años según la región. Wikidata da el final como 13 000 a. C., sin referencia: las fuentes difieren. La región es nuestro resumen; la página no indica ninguna. El Mesolítico no es una época global: según Wikipedia (Mesolithic), Escandinavia no tiene un período mesolítico aceptado, por eso no hay botón para él.",
+            "fr": "Wikipédia (Paleolithic) donne le début vers 3,3 millions d’années (les plus anciens outils de pierre connus) et la fin vers 11 650 ans avant le présent, et dit que la transition vers le Mésolithique varie de plusieurs milliers d’années selon les régions. Wikidata donne la fin à 13 000 av. J.-C., sans référence : les sources diffèrent. La région est notre résumé ; la page n’en indique aucune. Le Mésolithique n’est pas une époque mondiale : selon Wikipédia (Mesolithic), la Scandinavie n’a pas de période mésolithique reconnue, il n’y a donc pas de bouton pour lui."
+          },
+          "sources": [
+            "wp-en-paleolithic",
+            "wp-en-mesolithic",
+            "wikidata-forhistoriska-epoker"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "forhistoria-afrika-middle-stone-age",
+          "start": -279999,
+          "end": -24999,
+          "edtf": "Y-279999~/-24999~",
+          "name": {
+            "sv": "Middle Stone Age i Afrika",
+            "en": "Middle Stone Age in Africa",
+            "de": "Middle Stone Age in Afrika",
+            "es": "Middle Stone Age en África",
+            "fr": "Middle Stone Age en Afrique"
+          },
+          "region": {
+            "sv": "Afrika söder om Sahara",
+            "en": "Sub-Saharan Africa",
+            "de": "Subsahara-Afrika",
+            "es": "África subsahariana",
+            "fr": "Afrique subsaharienne"
+          },
+          "note": {
+            "sv": "Wikipedia (Middle Stone Age) anger att perioden vanligen räknas börja för cirka 280 000 år sedan och sluta för 50 000–25 000 år sedan; här används den senare gränsen. Äldre verktyg förs ibland till 550 000–500 000 år sedan, och i Västafrika finns platser ända fram till holocens början. Gränserna är alltså inte överens. Begreppet gäller Afrika och används på engelska i alla språken, eftersom tyskans Mittelsteinzeit betyder mesolitikum.",
+            "en": "Wikipedia (Middle Stone Age) says the period is generally considered to have begun about 280,000 years ago and ended 50,000–25,000 years ago; the later limit is used here. Older tools are sometimes placed 550,000–500,000 years ago, and West Africa has sites down to the start of the Holocene. The limits do not agree. The term applies to Africa and is used in English in all languages, because German Mittelsteinzeit means the Mesolithic.",
+            "de": "Wikipedia (Middle Stone Age) sagt, die Periode werde meist auf den Beginn vor etwa 280.000 Jahren und das Ende vor 50.000–25.000 Jahren gelegt; hier wird die spätere Grenze verwendet. Ältere Werkzeuge werden manchmal auf 550.000–500.000 Jahre zurückdatiert, und in Westafrika gibt es Fundplätze bis zum Beginn des Holozäns. Die Grenzen stimmen also nicht überein. Der Begriff gilt für Afrika und wird in allen Sprachen englisch verwendet, weil die deutsche Mittelsteinzeit das Mesolithikum meint.",
+            "es": "Wikipedia (Middle Stone Age) dice que el período se considera generalmente iniciado hace unos 280 000 años y terminado hace 50 000–25 000 años; aquí se usa el límite más reciente. A veces se sitúan herramientas más antiguas hace 550 000–500 000 años, y en África occidental hay yacimientos hasta el comienzo del Holoceno. Los límites no coinciden. El término se aplica a África y se usa en inglés en todos los idiomas, porque el alemán Mittelsteinzeit significa Mesolítico.",
+            "fr": "Wikipédia (Middle Stone Age) dit que la période est généralement considérée comme ayant commencé il y a environ 280 000 ans et fini il y a 50 000–25 000 ans ; la limite la plus récente est utilisée ici. Des outils plus anciens sont parfois placés il y a 550 000–500 000 ans, et l’Afrique de l’Ouest a des sites jusqu’au début de l’Holocène. Les limites ne concordent donc pas. Le terme s’applique à l’Afrique et reste en anglais dans toutes les langues, car l’allemand Mittelsteinzeit désigne le Mésolithique."
+          },
+          "sources": [
+            "wp-en-middle-stone-age"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "forhistoria-neolitikum-levanten",
+          "start": -10199,
+          "end": -4499,
+          "edtf": "Y-10199~/-4499~",
+          "name": {
+            "sv": "Neolitikum i Levanten",
+            "en": "Neolithic in the Levant",
+            "de": "Neolithikum in der Levante",
+            "es": "Neolítico en el Levante",
+            "fr": "Néolithique au Levant"
+          },
+          "region": {
+            "sv": "Levanten",
+            "en": "The Levant",
+            "de": "Levante",
+            "es": "Levante",
+            "fr": "Levant"
+          },
+          "note": {
+            "sv": "Wikipedia (Neolithic) anger att neolitikum började cirka 10 200 f.Kr. i Levanten och att kopparåldern tar vid för cirka 6500 år sedan (4500 f.Kr.). Wikipedia (Chalcolithic) sätter kopparålderns början i Västasien till 6000 f.Kr.: källorna skiljer sig om slutet. Wikidata har tre olika startvärden och två slutvärden utan referens och används inte.",
+            "en": "Wikipedia (Neolithic) says the Neolithic began about 10,200 BC in the Levant and that the Copper Age follows about 6,500 years ago (4500 BC). Wikipedia (Chalcolithic) puts the start of the Copper Age in Western Asia at 6000 BC: the sources differ on the end. Wikidata has three different start values and two end values without references and is not used.",
+            "de": "Wikipedia (Neolithic) sagt, das Neolithikum habe um 10.200 v. Chr. in der Levante begonnen und die Kupferzeit folge vor etwa 6500 Jahren (4500 v. Chr.). Wikipedia (Chalcolithic) setzt den Beginn der Kupferzeit in Westasien auf 6000 v. Chr.: Die Quellen weichen beim Ende voneinander ab. Wikidata hat drei verschiedene Startwerte und zwei Endwerte ohne Beleg und wird nicht verwendet.",
+            "es": "Wikipedia (Neolithic) dice que el Neolítico comenzó hacia 10 200 a. C. en el Levante y que la Edad del Cobre le sigue hace unos 6500 años (4500 a. C.). Wikipedia (Chalcolithic) sitúa el comienzo de la Edad del Cobre en Asia occidental en 6000 a. C.: las fuentes difieren sobre el final. Wikidata tiene tres valores de inicio y dos de final sin referencia y no se usa.",
+            "fr": "Wikipédia (Neolithic) dit que le Néolithique a commencé vers 10 200 av. J.-C. au Levant et que l’âge du cuivre lui succède il y a environ 6500 ans (4500 av. J.-C.). Wikipédia (Chalcolithic) place le début de l’âge du cuivre en Asie occidentale en 6000 av. J.-C. : les sources diffèrent sur la fin. Wikidata a trois valeurs de début et deux de fin sans référence et n’est pas utilisé."
+          },
+          "sources": [
+            "wp-en-neolithic",
+            "wp-en-chalcolithic",
+            "wikidata-forhistoriska-epoker"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "forhistoria-neolitikum-nordvast",
+          "start": -4499,
+          "end": -1699,
+          "edtf": "Y-4499~/-1699~",
+          "name": {
+            "sv": "Neolitikum i Nordvästeuropa",
+            "en": "Neolithic in north-west Europe",
+            "de": "Neolithikum in Nordwesteuropa",
+            "es": "Neolítico en el noroeste de Europa",
+            "fr": "Néolithique en Europe du Nord-Ouest"
+          },
+          "region": {
+            "sv": "Nordvästeuropa",
+            "en": "North-west Europe",
+            "de": "Nordwesteuropa",
+            "es": "Noroeste de Europa",
+            "fr": "Europe du Nord-Ouest"
+          },
+          "note": {
+            "sv": "Wikipedia (Neolithic) anger cirka 4500–1700 f.Kr. för Nordvästeuropa. Samma sida låter neolitikum börja cirka 10 200 f.Kr. i Levanten: det börjar alltså vid olika tider på olika håll. Det är inte samma sak som Nordens stenålder, som har en egen indelning.",
+            "en": "Wikipedia (Neolithic) gives about 4500–1700 BC for north-west Europe. The same page has the Neolithic begin about 10,200 BC in the Levant: it begins at different times in different places. It is not the same as the Nordic Stone Age, which has its own division.",
+            "de": "Wikipedia (Neolithic) nennt für Nordwesteuropa etwa 4500–1700 v. Chr. Dieselbe Seite lässt das Neolithikum um 10.200 v. Chr. in der Levante beginnen: Es beginnt also an verschiedenen Orten zu verschiedenen Zeiten. Es ist nicht dasselbe wie die nordische Steinzeit, die eine eigene Einteilung hat.",
+            "es": "Wikipedia (Neolithic) da hacia 4500–1700 a. C. para el noroeste de Europa. La misma página hace comenzar el Neolítico hacia 10 200 a. C. en el Levante: comienza en momentos distintos según el lugar. No es lo mismo que la Edad de Piedra nórdica, que tiene su propia división.",
+            "fr": "Wikipédia (Neolithic) donne vers 4500–1700 av. J.-C. pour l’Europe du Nord-Ouest. La même page fait commencer le Néolithique vers 10 200 av. J.-C. au Levant : il débute donc à des moments différents selon les lieux. Ce n’est pas la même chose que l’âge de la pierre dans les pays nordiques, qui a sa propre division."
+          },
+          "sources": [
+            "wp-en-neolithic"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "forhistoria-kopparalder-vastasien",
+          "start": -5999,
+          "end": -3499,
+          "edtf": "Y-5999~/-3499~",
+          "name": {
+            "sv": "Kopparålder i Västasien",
+            "en": "Chalcolithic in Western Asia",
+            "de": "Kupferzeit (Chalkolithikum) in Westasien",
+            "es": "Calcolítico en Asia occidental",
+            "fr": "Chalcolithique en Asie occidentale"
+          },
+          "region": {
+            "sv": "Västasien",
+            "en": "Western Asia",
+            "de": "Westasien",
+            "es": "Asia occidental",
+            "fr": "Asie occidentale"
+          },
+          "note": {
+            "sv": "Wikipedia (Chalcolithic) anger cirka 6000–3500 f.Kr. för Västasien och cirka 6200–2200 f.Kr. för Europa, och säger att kopparåldern kom vid olika tider och saknades på en del håll. Wikipedia (Neolithic) låter kopparåldern börja cirka 4500 f.Kr.: källorna skiljer sig. Den här knappen är den svagaste i indelningen.",
+            "en": "Wikipedia (Chalcolithic) gives about 6000–3500 BC for Western Asia and about 6200–2200 BC for Europe, and says the Copper Age came at different times and was absent in some places. Wikipedia (Neolithic) has the Copper Age begin about 4500 BC: the sources differ. This button is the weakest in the division.",
+            "de": "Wikipedia (Chalcolithic) nennt für Westasien etwa 6000–3500 v. Chr. und für Europa etwa 6200–2200 v. Chr. und sagt, die Kupferzeit sei zu verschiedenen Zeiten gekommen und habe mancherorts gefehlt. Wikipedia (Neolithic) lässt die Kupferzeit um 4500 v. Chr. beginnen: Die Quellen weichen voneinander ab. Diese Schaltfläche ist die schwächste der Einteilung.",
+            "es": "Wikipedia (Chalcolithic) da hacia 6000–3500 a. C. para Asia occidental y hacia 6200–2200 a. C. para Europa, y dice que la Edad del Cobre llegó en momentos distintos y faltó en algunos lugares. Wikipedia (Neolithic) hace empezar la Edad del Cobre hacia 4500 a. C.: las fuentes difieren. Este botón es el más débil de la división.",
+            "fr": "Wikipédia (Chalcolithic) donne vers 6000–3500 av. J.-C. pour l’Asie occidentale et vers 6200–2200 av. J.-C. pour l’Europe, et dit que l’âge du cuivre est venu à des moments différents et a manqué par endroits. Wikipédia (Neolithic) fait commencer l’âge du cuivre vers 4500 av. J.-C. : les sources diffèrent. Ce bouton est le plus faible de la division."
+          },
+          "sources": [
+            "wp-en-chalcolithic",
+            "wp-en-neolithic"
+          ],
+          "review": "source-checked"
+        }
+      ]
+    },
+    {
       "id": "lgr22",
       "name": {
         "sv": "Skolans epoker (enligt Lgr22)",
@@ -118,14 +363,14 @@
         "en": "Prehistory of the Nordic countries (according to the Swedish History Museum)",
         "de": "Vorgeschichte der nordischen Länder (nach dem Staatlichen historischen Museum in Stockholm)",
         "es": "Prehistoria de los países nórdicos (según el Museo de Historia de Suecia)",
-        "fr": "Préhistoire des pays nordiques (selon le Musée historique de Stockholm)"
+        "fr": "Périodes anciennes des pays nordiques (selon le Musée historique de Stockholm)"
       },
       "simplification": {
-        "sv": "Stenålder, bronsålder och järnålder är nordiska forskningsbegrepp, och årtalen är ungefärliga och följer Historiska museet. Perioderna började och slutade vid andra tider i andra delar av världen, och även inom Norden skiljer sig kulturerna mellan norr och söder. Indelningen är en förenkling, och källorna är inte helt överens om järnålderns slut.",
-        "en": "Stone Age, Bronze Age and Iron Age are Nordic research terms, and the years are approximate and follow the Swedish History Museum. The periods began and ended at other times in other parts of the world, and even within the Nordic countries the cultures differ between north and south. The division is a simplification, and the sources do not fully agree on when the Iron Age ended.",
-        "de": "Steinzeit, Bronzezeit und Eisenzeit sind nordische Forschungsbegriffe, und die Jahreszahlen sind ungefähr und folgen dem Staatlichen historischen Museum in Stockholm. In anderen Teilen der Welt begannen und endeten die Zeiträume zu anderen Zeiten, und auch innerhalb der nordischen Länder unterscheiden sich die Kulturen zwischen Norden und Süden. Die Einteilung ist eine Vereinfachung, und die Quellen sind sich über das Ende der Eisenzeit nicht ganz einig.",
-        "es": "La Edad de Piedra, la Edad del Bronce y la Edad del Hierro son conceptos de investigación nórdicos, y los años son aproximados y siguen al Museo de Historia de Suecia. En otras partes del mundo, los períodos comenzaron y terminaron en otros momentos, y también dentro de los países nórdicos las culturas difieren entre el norte y el sur. La división es una simplificación, y las fuentes no coinciden del todo sobre el final de la Edad del Hierro.",
-        "fr": "L’âge de la pierre, l’âge du bronze et l’âge du fer sont des notions de recherche nordiques, et les années sont approximatives et suivent le Musée historique de Stockholm. Dans d’autres régions du monde, ces périodes ont commencé et fini à d’autres moments, et même dans les pays nordiques les cultures diffèrent entre le nord et le sud. Cette division est une simplification, et les sources ne s’accordent pas entièrement sur la fin de l’âge du fer."
+        "sv": "Det här är Nordens indelning och gäller inte världen; under delar av tiden fanns skrift och stat i Mellanöstern. Stenålder, bronsålder och järnålder är nordiska forskningsbegrepp, och årtalen är ungefärliga och följer Historiska museet. Perioderna började och slutade vid andra tider i andra delar av världen, och även inom Norden skiljer sig kulturerna mellan norr och söder. Indelningen är en förenkling, och källorna är inte helt överens om järnålderns slut.",
+        "en": "This is the Nordic division, not a world one; for part of that time the Middle East had writing and states. Stone Age, Bronze Age and Iron Age are Nordic research terms, and the years are approximate and follow the Swedish History Museum. The periods began and ended at other times in other parts of the world, and even within the Nordic countries the cultures differ between north and south. The division is a simplification, and the sources do not fully agree on when the Iron Age ended.",
+        "de": "Das ist die Einteilung des Nordens, nicht der Welt; im Nahen Osten gab es zeitweise Schrift und Staaten. Steinzeit, Bronzezeit und Eisenzeit sind nordische Forschungsbegriffe, und die Jahreszahlen sind ungefähr und folgen dem Staatlichen historischen Museum in Stockholm. In anderen Teilen der Welt begannen und endeten die Zeiträume zu anderen Zeiten, und auch innerhalb der nordischen Länder unterscheiden sich die Kulturen zwischen Norden und Süden. Die Einteilung ist eine Vereinfachung, und die Quellen sind sich über das Ende der Eisenzeit nicht ganz einig.",
+        "es": "Esta es la división del Norte de Europa, no la del mundo; durante parte de ese tiempo había escritura y estados en Oriente Próximo. La Edad de Piedra, la Edad del Bronce y la Edad del Hierro son conceptos de investigación nórdicos, y los años son aproximados y siguen al Museo de Historia de Suecia. En otras partes del mundo, los períodos comenzaron y terminaron en otros momentos, y también dentro de los países nórdicos las culturas difieren entre el norte y el sur. La división es una simplificación, y las fuentes no coinciden del todo sobre el final de la Edad del Hierro.",
+        "fr": "Voici la division des pays nordiques, pas celle du monde ; pendant une partie de cette période, le Proche-Orient avait écriture et États. L’âge de la pierre, l’âge du bronze et l’âge du fer sont des notions de recherche nordiques, et les années sont approximatives et suivent le Musée historique de Stockholm. Dans d’autres régions du monde, ces périodes ont commencé et fini à d’autres moments, et même dans les pays nordiques les cultures diffèrent entre le nord et le sud. Cette division est une simplification, et les sources ne s’accordent pas entièrement sur la fin de l’âge du fer."
       },
       "periods": [
         {
@@ -138,13 +383,20 @@
             "en": "Nordic Stone Age",
             "de": "Nordische Steinzeit",
             "es": "Edad de Piedra nórdica",
-            "fr": "Âge de la pierre nordique"
+            "fr": "Âge de la pierre dans les pays nordiques"
           },
           "sources": [
             "historiska-stenalder",
             "historiska-perioder"
           ],
-          "review": "source-checked"
+          "review": "source-checked",
+          "region": {
+            "sv": "Norden",
+            "en": "The Nordic countries",
+            "de": "Nordische Länder",
+            "es": "Países nórdicos",
+            "fr": "Pays nordiques"
+          }
         },
         {
           "id": "nordisk-bronsalder",
@@ -156,13 +408,20 @@
             "en": "Nordic Bronze Age",
             "de": "Nordische Bronzezeit",
             "es": "Edad del Bronce nórdica",
-            "fr": "Âge du bronze nordique"
+            "fr": "Âge du bronze dans les pays nordiques"
           },
           "sources": [
             "historiska-bronsalder",
             "historiska-perioder"
           ],
-          "review": "source-checked"
+          "review": "source-checked",
+          "region": {
+            "sv": "Norden",
+            "en": "The Nordic countries",
+            "de": "Nordische Länder",
+            "es": "Países nórdicos",
+            "fr": "Pays nordiques"
+          }
         },
         {
           "id": "nordisk-jarnalder",
@@ -174,7 +433,7 @@
             "en": "Nordic Iron Age",
             "de": "Nordische Eisenzeit",
             "es": "Edad del Hierro nórdica",
-            "fr": "Âge du fer nordique"
+            "fr": "Âge du fer dans les pays nordiques"
           },
           "note": {
             "sv": "Källorna skiljer sig: Historiska museets översikt slutar järnåldern år 550 e.Kr. (och räknar vikingatiden, 793–1050, som en egen period), medan museets sida om järnåldern anger 500 f.Kr.–1100 e.Kr. Här används 550.",
@@ -187,7 +446,14 @@
             "historiska-jarnalder",
             "historiska-perioder"
           ],
-          "review": "source-checked"
+          "review": "source-checked",
+          "region": {
+            "sv": "Norden",
+            "en": "The Nordic countries",
+            "de": "Nordische Länder",
+            "es": "Países nórdicos",
+            "fr": "Pays nordiques"
+          }
         }
       ]
     },
