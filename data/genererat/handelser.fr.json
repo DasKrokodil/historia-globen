@@ -2700,6 +2700,8 @@
 "kina-avskaffar-slaveriet-1910":{"place":{"fr":"Chine"},"title":{"fr":"La dynastie Qing abolit nominalement l’esclavage"},"note":{"title":{"fr":"1909 ou 1910"}}},
 "matilde-hidalgo-roster-1924":{"place":{"fr":"Machala, Équateur"},"title":{"fr":"Matilde Hidalgo vote en Équateur"},"note":{"title":{"fr":"« Première » repose sur un livre"}}},
 "donoughmoreforfattningen-ceylon-1931":{"place":{"fr":"Ceylan (aujourd’hui le Sri Lanka)"},"title":{"fr":"Suffrage universel adulte à Ceylan"},"note":{"title":{"fr":"Le lieu est le pays"}}},
+"plunketsallskapet-grundas-i-dunedin-1907":{"place":{"fr":"Dunedin, Nouvelle-Zélande"},"title":{"fr":"La Plunket Society est fondée pour la santé des nourrissons"},"note":{"title":{"fr":"Ce qui a fait baisser la mortalité infantile"}}},
+"lidwill-aterupplivar-nyfott-barn-med-el-1926":{"place":{"fr":"Crown Street Women’s Hospital, Surry Hills, Sydney, Australie"},"title":{"fr":"Lidwill réanime un nouveau-né avec des impulsions électriques"},"note":{"title":{"fr":"Ce que la source dit et ne dit pas"}}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s’applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3015,6 +3017,8 @@
 "folkomrostningen-om-zwentendorf-1978":{"place":{"fr":"Zwentendorf an der Donau, Basse-Autriche, Autriche"},"title":{"fr":"Le référendum sur la centrale nucléaire de Zwentendorf"}},
 "palme-talar-fran-en-lastbil-i-almedalen-1968":{"place":{"fr":"Almedalen, Visby, Gotland, Suède"},"title":{"fr":"Olof Palme parle depuis un camion à Almedalen"}},
 "tokyoprocessen-1946":{"place":{"fr":"Ichigaya, Tokyo, Japon"},"title":{"fr":"Le procès de Tokyo"},"note":{"title":{"fr":"Accusation et jugement sont distingués"}}},
+"arl-flight-memory-unit-1956":{"place":{"fr":"Aeronautical Research Laboratories, Port Melbourne, Victoria, Australie (point : Port Melbourne)"},"title":{"fr":"L'enregistreur de vol ARL Flight Memory Unit est construit à Melbourne"},"note":{"title":{"fr":"1956 ou 1957"}}},
+"hokulea-sjosatts-1975":{"place":{"fr":"Kualoa Regional Park, baie de Kāneʻohe, Oʻahu, Hawaï"},"title":{"fr":"Le canoë à double coque Hōkūleʻa est mis à l’eau"},"note":{"title":{"fr":"Le lieu et les sources"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "glasnost-i-sovjetunionen":{"place":{"fr":"Union soviétique (Moscou)"},"title":{"fr":"Glasnost : l’Union soviétique devient plus ouverte"},"note":{"title":{"fr":"Usage de l’histoire en Union soviétique"}}},
@@ -3374,5 +3378,7 @@
 "taputapuatea-blir-varldsarv-2017":{"place":{"fr":"Taputapuatea, Raiatea, îles Sous-le-Vent, Polynésie française"},"title":{"fr":"Taputapuatea, sur Raiatea, devient site du patrimoine mondial"}},
 "kujataa-blir-varldsarv-2017":{"place":{"fr":"Brattahlíð (Qassiarsuk), Kujalleq, Groenland"},"title":{"fr":"Kujataa, agriculture nordique et inuite au Groenland, devient site du patrimoine mondial"}},
 "bombdadet-i-oklahoma-city-1995":{"place":{"fr":"Oklahoma City, Oklahoma, États-Unis"},"title":{"fr":"L'attentat d'Oklahoma City"}},
-"mauretanien-avskaffar-slaveriet-1981":{"place":{"fr":"Mauritanie"},"title":{"fr":"La Mauritanie abolit l’esclavage"},"note":{"title":{"fr":"Les estimations divergent"}}}
+"mauretanien-avskaffar-slaveriet-1981":{"place":{"fr":"Mauritanie"},"title":{"fr":"La Mauritanie abolit l’esclavage"},"note":{"title":{"fr":"Les estimations divergent"}}},
+"helicobacter-pylori-odlas-i-perth-1982":{"place":{"fr":"Perth, Australie-Occidentale"},"title":{"fr":"La bactérie Helicobacter pylori est cultivée à Perth"},"note":{"title":{"fr":"1979, 1982, 1983 ou 1984"}}},
+"hendraviruset-forsta-utbrottet-1994":{"place":{"fr":"Hendra, Brisbane, Queensland, Australie"},"title":{"fr":"La première épidémie connue du virus Hendra"},"note":{"title":{"fr":"Le nombre de chevaux"}}}
 }}
