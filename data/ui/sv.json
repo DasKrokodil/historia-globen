@@ -1346,5 +1346,17 @@
   "tour.badgeNote": "Du har klarat alla uppgifter på resan.",
   "teacher.tripLocked": "Inte under en resa. Avsluta resan först.",
   "tour.trip.confirm": "Du håller på med något annat. Vill du avsluta det och börja resan?",
-  "tour.trip.endAndStart": "Avsluta det du gör och börja resan"
+  "tour.trip.endAndStart": "Avsluta det du gör och börja resan",
+  "tour.listen": "Lyssna",
+  "tour.listenStop": "Stoppa",
+  "tour.resume.begin": "Börja resan",
+  "tour.resume.restart": "Res från början",
+  "tour.resume.continue": "Fortsätt där du var",
+  "tour.resume.confirm": "Vill du börja om? Dina klara uppgifter nollställs.",
+  "tour.resume.yes": "Ja, res från början",
+  "tour.resume.no": "Tillbaka",
+  "tour.resume.changed": "Resan har ändrats sedan du var här. Du börjar om från början.",
+  "tour.resume.complete": "Du har redan klarat den här resan.",
+  "tour.resume.began": "Du har redan börjat den här resan.",
+  "tour.resume.notSaved": "Resan sparas inte på den här enheten. Du kan resa ändå, men börjar om nästa gång."
 }

@@ -1502,5 +1502,17 @@
   "tour.badgeNote": "Du hast alle Aufgaben der Reise geschafft.",
   "teacher.tripLocked": "Nicht während einer Reise. Beende zuerst die Reise.",
   "tour.trip.confirm": "Du bist gerade mit etwas anderem beschäftigt. Möchtest du es beenden und die Reise beginnen?",
-  "tour.trip.endAndStart": "Das Aktuelle beenden und die Reise beginnen"
+  "tour.trip.endAndStart": "Das Aktuelle beenden und die Reise beginnen",
+  "tour.listen": "Vorlesen",
+  "tour.listenStop": "Stopp",
+  "tour.resume.begin": "Reise beginnen",
+  "tour.resume.restart": "Von vorn reisen",
+  "tour.resume.continue": "Dort weitermachen, wo du warst",
+  "tour.resume.confirm": "Möchtest du neu beginnen? Deine erledigten Aufgaben werden zurückgesetzt.",
+  "tour.resume.yes": "Ja, von vorn beginnen",
+  "tour.resume.no": "Zurück",
+  "tour.resume.changed": "Die Reise hat sich verändert, seit du zuletzt hier warst. Du beginnst von vorn.",
+  "tour.resume.complete": "Du hast diese Reise schon geschafft.",
+  "tour.resume.began": "Du hast diese Reise schon begonnen.",
+  "tour.resume.notSaved": "Die Reise wird auf diesem Gerät nicht gespeichert. Du kannst trotzdem reisen, beginnst aber beim nächsten Mal von vorn."
 }

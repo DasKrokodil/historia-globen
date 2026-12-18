@@ -42,6 +42,29 @@ export async function loadTours() {
 /** Sätter ihop meningar för uppläsning: en punkt emellan, men ingen dubbel när delen redan slutar med skiljetecken ("Texten.", "Frågan?"). */
 const sentences = parts => parts.filter(Boolean).reduce((out, part) => (out ? `${out}${/[.!?…:]$/.test(out) ? ' ' : '. '}${part}` : part), '');
 
+/** Resans framsteg (#2625, beslut 2026-12-11): egen nyckel hg-resa i localStorage, { v: 1, tours: { <tur-id>: { step, done: [steg-id] } } }.
+ *  Allt går genom try/catch: nekad eller full lagring stoppar inte spelet. Inget annat än steg-id sparas (inga namn, svar, felförsök eller tider). */
+export const TRIP_KEY = 'hg-resa';
+export function readTrips() {
+  try {
+    const raw = localStorage.getItem(TRIP_KEY);
+    if (!raw) return { ok: true, tours: {} };
+    const doc = JSON.parse(raw);
+    return { ok: true, tours: doc?.v === 1 && doc.tours && typeof doc.tours === 'object' && !Array.isArray(doc.tours) ? doc.tours : {} };
+  } catch { return { ok: false, tours: {} }; }
+}
+export function writeTrips(tours) {
+  try { localStorage.setItem(TRIP_KEY, JSON.stringify({ v: 1, tours })); return true; } catch { return false; }
+}
+/** Sparat framsteg som passar resan (alla steg-id finns), annars null. changed: true när något sparat finns men inte passar (resan har ändrats). */
+export function tripProgress(tour, trips) {
+  const saved = trips?.[tour.id];
+  if (!saved || typeof saved !== 'object') return { saved: null, changed: false };
+  const ids = new Set(tour.steps.map(x => x.id)), done = Array.isArray(saved.done) ? saved.done : null;
+  if (typeof saved.step !== 'string' || !ids.has(saved.step) || !done || !done.every(id => typeof id === 'string' && ids.has(id))) return { saved: null, changed: true };
+  return { saved: { step: saved.step, done }, changed: false };
+}
+
 const fill = (text, values) => Object.entries(values).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), text);
 
 export class TourPlayer {
@@ -93,6 +116,8 @@ export class TourPlayer {
     this.endBtn?.addEventListener('click', () => (this.ending ? this.restart() : this.end()));
     this.setupMore();
     this.setupTask();
+    this.setupResume();
+    this.setupListen();
     this.read.addEventListener('click', () => {
       const s = this.step;
       if (s?.open) app.select(s.open, false);
@@ -307,6 +332,7 @@ export class TourPlayer {
     this.name.textContent = t(tour.title);
     this.card.hidden = false;
     app.root.classList.add('touring');
+    if (tour.group === 'resa') { this.index = 0; this.showResume(tour); return true; } // startkortet först (#2625)
     this.go(this.stepIndex(stepId));
     if (tour.group !== 'resa') requestAnimationFrame(() => this.next.focus({ preventScroll: true })); // en resa lägger fokus på rubriken (go)
     return true;
@@ -319,6 +345,8 @@ export class TourPlayer {
     this.card.hidden = false;
     this.app.root.classList.add('touring');
     this.hideEndCard();
+    this.hideResume();
+    this.stopListening();
     const stepVersion = this.stepVersion = (this.stepVersion ?? 0) + 1;
     const { app } = this, { timeline, globe, flatMap } = app;
     this.index = Math.max(0, Math.min(i, this.tour.steps.length - 1));
@@ -332,6 +360,7 @@ export class TourPlayer {
     const holdYear = pending && step.task.kind === 'goToYear', holdOpen = pending && step.task.kind === 'openEvent';
     this.picked = null;
     this.card.classList.toggle('is-resa', this.tour.group === 'resa');
+    this.saveTrip();
     if (!holdYear) timeline.year = step.at;
     // Faktarutan först (den flyttar kameran till händelsen), sedan stegets egen kamera
     // I smal skärm markeras händelsen bara på globen (krigets händelser syns annars inte utzoomat), och
@@ -409,6 +438,142 @@ export class TourPlayer {
     });
   }
 
+  /** Sparar var i resan barnet är (steg och klara uppgifter). done: slutkortet, då är resan klar och sista steget sparas. */
+  saveTrip(complete = false) {
+    if (!this.onTrip || this.starting) return;
+    const trips = readTrips();
+    const steps = this.tour.steps;
+    trips.tours[this.tour.id] = { step: complete ? steps[steps.length - 1].id : this.step.id, done: steps.filter(x => this.doneTasks.has(x.id)).map(x => x.id) };
+    this.tripSaved = writeTrips(trips.tours);
+  }
+
+  clearTrip(id) {
+    const trips = readTrips();
+    if (!(id in trips.tours)) return;
+    delete trips.tours[id];
+    writeTrips(trips.tours);
+  }
+
+  /** Startkortet (#2625): Res från början (förstaval, med bekräftelse när något är sparat) och Fortsätt där du var, eller bara Börja resan. */
+  setupResume() {
+    const $ = id => document.getElementById(id);
+    const e = this.resumeEls = { box: $('tour-resume'), lead: $('tour-resume-lead'), note: $('tour-resume-note'), restart: $('tour-resume-restart'), cont: $('tour-resume-continue'), confirm: $('tour-resume-confirm'), confirmText: $('tour-resume-confirm-text'), yes: $('tour-resume-yes'), no: $('tour-resume-no') };
+    if (!e.box) return;
+    e.restart.addEventListener('click', () => {
+      if (!this.resumeSaved) return this.beginTrip(false);
+      e.confirmText.textContent = ui('tour.resume.confirm');
+      e.confirm.hidden = false;
+      e.yes.focus({ preventScroll: true });
+    });
+    e.yes.addEventListener('click', () => this.beginTrip(false));
+    e.no.addEventListener('click', () => { e.confirm.hidden = true; e.restart.focus({ preventScroll: true }); });
+    e.cont.addEventListener('click', () => this.beginTrip(true));
+  }
+
+  showResume(tour) {
+    const e = this.resumeEls;
+    this.starting = true;
+    this.hideEndCard();
+    const trips = readTrips();
+    const { saved, changed } = tripProgress(tour, trips.tours);
+    this.resumeSaved = saved;
+    this.card.classList.add('is-starting', 'is-resa');
+    this.card.dataset.starting = '1';
+    this.progress.textContent = '';
+    this.title.hidden = true;
+    const complete = !!saved && tour.steps.filter(x => x.task).every(x => saved.done.includes(x.id));
+    const canSave = trips.ok && writeTrips(trips.tours);
+    e.lead.textContent = changed ? ui('tour.resume.changed') : saved ? ui(complete ? 'tour.resume.complete' : 'tour.resume.began') : (t(tour.summary) || t(tour.title));
+    e.note.textContent = ui('tour.resume.notSaved');
+    e.note.hidden = canSave;
+    e.restart.textContent = saved ? ui('tour.resume.restart') : ui('tour.resume.begin');
+    e.cont.textContent = ui('tour.resume.continue');
+    e.yes.textContent = ui('tour.resume.yes'); e.no.textContent = ui('tour.resume.no');
+    e.cont.hidden = !saved;
+    e.confirm.hidden = true;
+    e.box.hidden = false;
+    this.next.hidden = true; this.back.hidden = true;
+    if (this.endBtn) { this.endBtn.hidden = false; this.endBtn.textContent = ui('tour.endTrip'); }
+    this.app.timeline.pause();
+    this.app.globe.setViewLift(0);
+    this.lift();
+    this.app.timeline.announce([t(tour.title), e.lead.textContent].join('. '), 3);
+    this.updateListen();
+    requestAnimationFrame(() => { if (this.starting) e.restart.focus({ preventScroll: true }); });
+  }
+
+  hideResume() {
+    this.starting = false;
+    this.card.classList.remove('is-starting');
+    delete this.card.dataset.starting;
+    if (this.resumeEls?.box) this.resumeEls.box.hidden = true;
+  }
+
+  /** Från startkortet: fortsätt där barnet var (keep) eller res från början. */
+  beginTrip(keep) {
+    const tour = this.tour;
+    if (!tour || !this.starting) return;
+    const saved = keep ? this.resumeSaved : null;
+    this.doneTasks = new Set(saved?.done ?? []);
+    if (!keep) this.clearTrip(tour.id);
+    this.go(saved ? this.stepIndex(saved.step) : 0);
+  }
+
+  /** Lyssna (#2625): webbläsarens talsyntes, inget beroende. Ingen automatisk start, Stoppa avbryter, och knappen finns bara när en röst på språket finns (texten står alltid kvar). */
+  setupListen() {
+    this.listenBtn = document.getElementById('tour-listen');
+    if (!this.listenBtn || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    this.listening = false;
+    this.listenBtn.addEventListener('click', () => (this.listening ? this.stopListening() : this.startListening()));
+    window.speechSynthesis.addEventListener?.('voiceschanged', () => this.updateListen());
+  }
+
+  get speechLang() { return { sv: 'sv-SE', en: 'en-GB', de: 'de-DE', es: 'es-ES', fr: 'fr-FR' }[document.documentElement.lang] ?? 'sv-SE'; }
+
+  /** Visa Lyssna bara i en resa och bara när webbläsaren har en röst på språket. */
+  updateListen() {
+    const b = this.listenBtn;
+    if (!b) return;
+    let voice = false;
+    try { const lang = this.speechLang.slice(0, 2).toLowerCase(); voice = window.speechSynthesis.getVoices().some(v => String(v.lang).toLowerCase().startsWith(lang)); } catch { voice = false; }
+    b.hidden = !(this.onTrip && voice);
+    b.textContent = ui(this.listening ? 'tour.listenStop' : 'tour.listen');
+  }
+
+  /** Texten som läses upp: vad som står på kortet just nu. */
+  listenText() {
+    const tour = this.tour, step = this.step;
+    if (!tour) return '';
+    if (this.starting) return sentences([t(tour.title), this.resumeEls.lead.textContent, this.resumeEls.note.hidden ? '' : this.resumeEls.note.textContent]);
+    if (this.ending) return sentences([this.title.textContent, document.getElementById('tour-endcard-lead')?.textContent, document.querySelector('#tour-endcard-body .tour-badge:not([hidden])')?.textContent]);
+    const task = step.task, done = this.doneTasks.has(step.id);
+    const choices = task?.kind === 'answerFromChoices' ? (task.choices ?? []).map((c, i) => `${i + 1}. ${t(c.text)}`).join(' ') : '';
+    return sentences([t(step.title), t(step.text).replace(/\s*\n\n+\s*/g, ' '), task ? t(task.prompt) : '', choices, done ? this.taskEls.feedback.textContent : '']);
+  }
+
+  startListening() {
+    if (!this.listenBtn || !this.tour) return;
+    const text = this.listenText();
+    if (!text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = this.speechLang;
+      u.onend = u.onerror = () => { this.listening = false; this.updateListen(); };
+      this.listening = true;
+      this.updateListen();
+      window.speechSynthesis.speak(u);
+    } catch { this.listening = false; this.updateListen(); }
+  }
+
+  stopListening() {
+    if (!this.listenBtn) return;
+    const was = this.listening;
+    this.listening = false;
+    try { window.speechSynthesis.cancel(); } catch { /* ingen talsyntes */ }
+    this.updateListen();
+  }
+
   /** Uppgiften i steget väntar på barnet (#2625): Fortsätt och spelknappen går inte vidare. */
   get taskPending() { const s = this.step; return !!s?.task && !this.doneTasks.has(s.id); }
 
@@ -447,6 +612,7 @@ export class TourPlayer {
   completeTask(step) {
     if (this.doneTasks.has(step.id)) return;
     this.doneTasks.add(step.id);
+    this.saveTrip();
     this.renderTask(step, true);
     if (step.task.kind !== 'answerFromChoices') requestAnimationFrame(() => { if (this.step === step && !this.next.hidden) this.next.focus({ preventScroll: true }); });
     this.updateMore();
@@ -543,6 +709,8 @@ export class TourPlayer {
 
   showEndCard(war) {
     const { app } = this, tour = this.tour;
+    this.stopListening();
+    this.saveTrip(true);
     this.ending = true;
     this.card.classList.add('is-ending');
     this.card.dataset.ending = '1';
@@ -610,6 +778,7 @@ export class TourPlayer {
   restart() {
     const id = this.tour?.id, opener = this.opener;
     if (!id) return;
+    if (this.onTrip) this.clearTrip(id); // Starta om från slutkortet börjar om utan frågor (#2625)
     this.end({ done: true });
     this.start(id, opener);
   }
@@ -856,7 +1025,9 @@ export class TourPlayer {
     app.lesson?.leave(); // en tur som slutar tar lektionsläget med sig (#795)
     this.next.hidden = false;
     this.tour = null; this.target = null; this.huntHidden = false;
+    this.stopListening();
     this.hideEndCard();
+    this.hideResume();
     this.card.hidden = true;
     app.root.classList.remove('touring');
     app.globe.setViewLift(0);

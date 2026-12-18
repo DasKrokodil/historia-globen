@@ -679,6 +679,8 @@
   <section id="tour-card" class="tour-card" aria-labelledby="tour-name" hidden>
     <div class="tour-head">
       <p id="tour-progress" class="tour-progress"></p>
+      <!-- Lyssna (#2625): läser upp kortet med webbläsarens talsyntes (speechSynthesis); visas bara i en resa och bara när webbläsaren har en röst på språket -->
+      <button id="tour-listen" class="link-btn tour-listen" type="button" hidden data-i18n="tour.listen">Lyssna</button>
       <!-- Kryssknappen är dold (#1572): Lämna turen i kortets fot är den enda utgången, så att det inte finns tre knappar som gör samma sak -->
       <button id="tour-close" class="panel-x" type="button" aria-label="Avsluta turen" data-i18n-aria-label="tour.close" hidden>×</button>
     </div>
@@ -711,6 +713,22 @@
     <div class="tour-links">
       <button id="tour-read" class="link-btn" type="button" aria-controls="detail"></button>
       <button id="tour-sources" class="link-btn" type="button"></button>
+    </div>
+    <!-- Startkortet i en resa (#2625): Res från början och Fortsätt där du var (framsteget sparas lokalt i hg-resa), eller Börja resan -->
+    <div id="tour-resume" class="tour-resume" hidden>
+      <p id="tour-resume-lead" class="tour-resume-lead"></p>
+      <p id="tour-resume-note" class="tour-resume-note" hidden></p>
+      <div class="tour-resume-actions">
+        <button id="tour-resume-restart" class="tour-next" type="button"></button>
+        <button id="tour-resume-continue" class="chip-btn" type="button" hidden></button>
+      </div>
+      <div id="tour-resume-confirm" class="tour-resume-confirm" role="group" aria-labelledby="tour-resume-confirm-text" hidden>
+        <p id="tour-resume-confirm-text" class="tour-resume-lead"></p>
+        <div class="tour-resume-actions">
+          <button id="tour-resume-yes" class="chip-btn" type="button"></button>
+          <button id="tour-resume-no" class="chip-btn" type="button"></button>
+        </div>
+      </div>
     </div>
     <!-- Slutkortet (#1866): efter Klar i sista steget, med det viktigaste att ta med sig (krigets story.takeaways, #500) eller stegens rubriker -->
     <div id="tour-endcard" class="tour-endcard" hidden>

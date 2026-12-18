@@ -1502,5 +1502,17 @@
   "tour.badgeNote": "Has completado todas las tareas del viaje.",
   "teacher.tripLocked": "No durante un viaje. Termina primero el viaje.",
   "tour.trip.confirm": "Estás en medio de otra cosa. ¿Quieres terminarla y empezar el viaje?",
-  "tour.trip.endAndStart": "Terminar lo que haces y empezar el viaje"
+  "tour.trip.endAndStart": "Terminar lo que haces y empezar el viaje",
+  "tour.listen": "Escuchar",
+  "tour.listenStop": "Parar",
+  "tour.resume.begin": "Empezar el viaje",
+  "tour.resume.restart": "Viajar desde el principio",
+  "tour.resume.continue": "Continuar donde lo dejaste",
+  "tour.resume.confirm": "¿Quieres empezar de nuevo? Tus tareas completadas se borrarán.",
+  "tour.resume.yes": "Sí, desde el principio",
+  "tour.resume.no": "Volver",
+  "tour.resume.changed": "El viaje ha cambiado desde tu última visita. Empezarás desde el principio.",
+  "tour.resume.complete": "Ya has completado este viaje.",
+  "tour.resume.began": "Ya has empezado este viaje.",
+  "tour.resume.notSaved": "El viaje no se guarda en este dispositivo. Puedes viajar igualmente, pero la próxima vez empezarás de nuevo."
 }

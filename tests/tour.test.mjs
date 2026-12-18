@@ -462,3 +462,28 @@ test('schemat har gruppen resa och uppgiftens fält (#2625)', () => {
   assert.equal(schema.$defs.task.properties.choices.minItems, 2);
   assert.equal(schema.$defs.task.properties.choices.maxItems, 3);
 });
+
+test('Mammuten och pyramiden: resan följer händelsernas data och har uppgifterna på alla fem språk (#2625)', () => {
+  const t = read('data/turer/mammuten-och-pyramiden.json');
+  const events = Object.fromEntries(read('data/events.json').events.map(e => [e.id, e]));
+  const sources = new Set(read('data/sources.json').sources.map(s => s.id));
+  assert.equal(t.group, 'resa');
+  assert.deepEqual(t.steps.map(s => s.task.kind), ['goToYear', 'openEvent', 'answerFromChoices']);
+  assert.deepEqual(tourProblems(t, { events: new Set(Object.keys(events)), layers: new Set(['events']), sources }), []);
+  const pyramid = events.cheopspyramiden, mammoth = events['mammutar-wrangel'];
+  // Biljettens år är pyramidens år (samma värde som händelsen), och båda händelserna syns det året
+  assert.equal(t.steps[0].at, pyramid.start);
+  for (const s of t.steps) assert.equal(s.at, pyramid.start);
+  assert.ok(mammoth.start <= pyramid.start && pyramid.start <= mammoth.end, 'mammutarna ska synas pyramidens år');
+  for (const id of ['cheopspyramiden', 'mammutar-wrangel']) assert.notEqual(events[id].review, 'draft');
+  // Rätt svar avgörs av id och förklaringen säger det som händelsens uppgifter säger (omkring 2000 f.Kr.)
+  const q = t.steps[2].task;
+  assert.equal(q.correct, 'b');
+  assert.match(q.choices.find(c => c.id === q.correct).text.sv, /mammut/i);
+  assert.match(q.explain.text.sv, /2000 f\.Kr\./);
+  assert.deepEqual([...q.explain.sources].sort(), [...mammoth.sources].sort());
+  // Samma uppgift står i det källkontrollerade fun factet
+  const ff = read('data/funfacts.json').funfacts.find(f => f.id === 'mammut-pyramid');
+  assert.deepEqual([...ff.events].sort(), ['cheopspyramiden', 'mammutar-wrangel']);
+  assert.match(ff.text.sv, /2000 f\.Kr\./);
+});

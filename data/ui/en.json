@@ -1502,5 +1502,17 @@
   "tour.badgeNote": "You have completed every task on the journey.",
   "teacher.tripLocked": "Not during a journey. End the journey first.",
   "tour.trip.confirm": "You are in the middle of something else. Do you want to end it and start the journey?",
-  "tour.trip.endAndStart": "End what you are doing and start the journey"
+  "tour.trip.endAndStart": "End what you are doing and start the journey",
+  "tour.listen": "Listen",
+  "tour.listenStop": "Stop",
+  "tour.resume.begin": "Begin the journey",
+  "tour.resume.restart": "Start from the beginning",
+  "tour.resume.continue": "Carry on where you were",
+  "tour.resume.confirm": "Do you want to start over? Your finished tasks will be reset.",
+  "tour.resume.yes": "Yes, start from the beginning",
+  "tour.resume.no": "Back",
+  "tour.resume.changed": "The journey has changed since you were last here. You will start from the beginning.",
+  "tour.resume.complete": "You have already completed this journey.",
+  "tour.resume.began": "You have already begun this journey.",
+  "tour.resume.notSaved": "This journey is not saved on this device. You can still travel, but you will start over next time."
 }
