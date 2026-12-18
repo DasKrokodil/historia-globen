@@ -222,10 +222,39 @@ export function formatYear(y) {
  * (time.millionYears.one och .other) och decimaltecknet ur Intl. `years` är antalet år, inte ett astronomiskt år.
  */
 export function formatYearCount(years) {
-  const m = years / 1e6;
-  const n = new Intl.NumberFormat(NUM_LOCALE, { maximumFractionDigits: 1 }).format(m);
-  const form = new Intl.PluralRules(NUM_LOCALE).select(Number(m.toFixed(1))) === 'one' ? 'one' : 'other';
-  return ui(`time.millionYears.${form}`).replace('{n}', n);
+  return millionYears(years / 1e6, 1);
+}
+
+// "N miljoner år" med högst `digits` decimaler; singular och plural väljs på det avrundade talet. `key` är språkfilens nyckel utan
+// .one/.other (delas av formatYearCount, time.millionYears, och formatMa, time.ma.ago, som har hela frasen för att ordföljden och böjningen följer språket).
+function millionYears(m, digits, key = 'time.millionYears') {
+  const n = new Intl.NumberFormat(NUM_LOCALE, { maximumFractionDigits: digits }).format(m);
+  const form = new Intl.PluralRules(NUM_LOCALE).select(Number(m.toFixed(digits))) === 'one' ? 'one' : 'other';
+  return ui(`${key}.${form}`).replace('{n}', n);
+}
+
+/**
+ * En tid i jordens läge (#3778): miljoner år före nutid som text, "cirka 66 miljoner år sedan", "cirka 251,9 miljoner år sedan",
+ * "cirka 12 000 år sedan" och "i dag". Avrundningen följer hur bred osäkerheten är: `margin` (± i miljoner år, som i data/geologi.json)
+ * på 5 eller mer ger jämna tiotal, på 0,5 eller mer hela miljoner, annars en decimal (aldrig fler, så att ingen falsk exakthet
+ * visas); utan margin visas tal från 100 som hela miljoner och mindre tal med en decimal om talet inte är helt. Under en miljon år
+ * visas hela år avrundade till två gällande siffror. Hela frasen ligger i språkfilen (time.ma.ago.one och .other, time.ma.yearsAgo och time.ma.today),
+ * så att ordföljd och böjning följer språket (tyskans "vor etwa 66 Millionen Jahren"). Ett värde som inte är ett tal ger tom text.
+ */
+export function formatMa(ma, margin = 0) {
+  if (typeof ma !== 'number' || !Number.isFinite(ma) || ma < 0) return '';
+  if (ma === 0) return ui('time.ma.today');
+  if (ma < 1) {
+    const years = ma * 1e6;
+    const unit = 10 ** Math.max(0, Math.floor(Math.log10(years)) - 1);
+    return ui('time.ma.yearsAgo').replace('{n}', groupDigits(Math.max(unit, Math.round(years / unit) * unit)));
+  }
+  const m = Number.isFinite(margin) && margin > 0 ? margin : 0;
+  let value = ma, digits = 1;
+  if (m >= 5) { value = Math.round(ma / 10) * 10; digits = 0; }
+  else if (m >= 0.5 || (m === 0 && ma >= 100)) { value = Math.round(ma); digits = 0; }
+  else value = Math.round(ma * 10) / 10;
+  return millionYears(value, digits, 'time.ma.ago');
 }
 
 /**

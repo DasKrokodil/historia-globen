@@ -52,3 +52,35 @@ test('two-sources kräver två källor för koordinaten, och osäkerheten står 
   const phoenix = space.items.find(x => x.id === 'phoenix-landningsplats');
   assert.deepEqual([...phoenix.coordSources].sort(), ['nasa-giss-mars24-landare', 'nasa-pds-ode-mars-landningsplatser']);
 });
+
+// #3740: Perseverance, InSight och Zhurong finns inte i ODE-listan; koordinaten är NASA GISS Mars24:s (öppnad 2026-12-18), två decimaler.
+const GISS = { // post-id: [bredd, längd 0–360° Ö]
+  'perseverance-landningsplats': [18.44, 77.45],
+  'insight-landningsplats': [4.50, 135.62],
+  'tianwen-1-landningsplats': [25.07, 109.93],
+};
+
+test('Perseverance, InSight och Tianwen-1 ligger på GISS-punkten och är source-checked med en källa för koordinaten', () => {
+  const items = space.items.filter(i => i.body === 'mars');
+  for (const [id, [lat, lon]] of Object.entries(GISS)) {
+    const item = items.find(i => i.id === id);
+    assert.ok(item, `posten ${id} saknas`);
+    assert.ok(Math.abs(item.coord[0] - toMapLon(lon)) < 1e-4 && Math.abs(item.coord[1] - lat) < 1e-4, `${id}: ${item.coord}`);
+    // Wikipedia ger samma värde men är inte oberoende av NASA, och ingen NSSDCA-sida har koordinaten: aldrig two-sources
+    assert.equal(item.review, 'source-checked', `${id}: bara en oberoende koordinatkälla`);
+    assert.deepEqual(item.coordSources, ['nasa-giss-mars24-landare']);
+    assert.ok(item.sources.includes('usgs-gazetteer-mars-namn'));
+  }
+});
+
+test('händelserna för #3740 har uppskjutningsplatsen som plats och Mars-posten pekar på dem', () => {
+  const events = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url), 'utf8'));
+  const list = events.events ?? events;
+  for (const [ev, place] of [['perseverance-landar-i-jezero', 'Cape Canaveral'], ['insight-landar-pa-elysium-planitia', 'Vandenberg'], ['tianwen-1-landar-i-utopia-planitia', 'Wenchang']]) {
+    const e = list.find(x => x.id === ev);
+    assert.ok(e, `${ev} saknas`);
+    assert.equal(e.category, 'rymden');
+    assert.ok(e.place.sv.includes(place), `${ev}: platsen ${e.place.sv}`);
+    assert.ok(space.items.some(i => i.eventId === ev && i.body === 'mars'), `${ev} saknar Mars-post`);
+  }
+});
