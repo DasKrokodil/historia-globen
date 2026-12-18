@@ -1812,6 +1812,8 @@
 "kumulipo-skapelsedikten":{"place":{"fr":"Hawaï, États-Unis"},"title":{"fr":"Le Kumulipo, chant de la création d’Hawaï, est consigné pour la première fois"},"note":{"title":{"fr":"L’année exacte manque"}}},
 "divis-meteorologiska-maskin-1754":{"place":{"fr":"Přímětice (quartier de Znojmo), Moravie, Tchéquie"},"title":{"fr":"Prokop Diviš érige une « machine météorologique »"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kinabarken-och-grevinnan-av-chinchon-1638":{"place":{"fr":"Lima, vice-royauté du Pérou (aujourd'hui Pérou)"},"title":{"fr":"L'histoire de la comtesse de Chinchón et du quinquina"},"note":{"title":{"fr":"Les sources divergent"}}},
+"new-orleans-grundas-1718":{"place":{"fr":"La Nouvelle-Orléans, Louisiane, États-Unis"},"title":{"fr":"Fondation de La Nouvelle-Orléans"}},
+"slaget-vid-trenton-1776":{"place":{"fr":"Trenton, New Jersey, États-Unis"},"title":{"fr":"La bataille de Trenton"}},
 "sankt-petersburg-grundas-1703":{"place":{"fr":"Saint-Pétersbourg, Russie"},"title":{"fr":"Fondation de Saint-Pétersbourg"}},
 "gottorpglobens-bygge-1650":{"place":{"fr":"Château de Gottorf, près de Schleswig, Schleswig-Holstein, Allemagne"},"title":{"fr":"La construction du globe de Gottorf"}},
 "grundlagen-i-cadiz":{"place":{"fr":"Cadix, Espagne"},"title":{"fr":"La Constitution de Cadix"}},
@@ -2298,6 +2300,8 @@
 "assuandammen-1902":{"place":{"fr":"Assouan, Égypte"},"title":{"fr":"Inauguration du vieux barrage d'Assouan"},"note":{"title":{"fr":"Le début des travaux est donné différemment"}}},
 "hambacher-fest-1832":{"place":{"fr":"Château de Hambach, près de Neustadt an der Weinstrasse, Rhénanie-Palatinat, Allemagne"},"title":{"fr":"La fête de Hambach"}},
 "stora-branden-i-abo-1827":{"place":{"fr":"Turku (Åbo), Finlande propre, Finlande"},"title":{"fr":"Le grand incendie de Turku"}},
+"trujillo-forklarar-sig-sjalvstandigt-1820":{"place":{"fr":"Trujillo, La Libertad, Pérou"},"title":{"fr":"Trujillo proclame son indépendance de l'Espagne"}},
+"jordbavningen-i-charleston-1886":{"place":{"fr":"Charleston, Caroline du Sud, États-Unis"},"title":{"fr":"Le séisme de Charleston"}},
 "white-australia-politiken":{"place":{"fr":"Toute l’Australie (législation sur l’immigration)"},"title":{"fr":"La politique de l’Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l’Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -2669,6 +2673,7 @@
 "bauhausbyggnaden-i-dessau-1926":{"place":{"fr":"Dessau, Saxe-Anhalt, Allemagne"},"title":{"fr":"Le bâtiment du Bauhaus à Dessau"}},
 "linear-b-tavlor-i-pylos-1939":{"place":{"fr":"Palais de Nestor à Epano Englianos, Messénie, Péloponnèse, Grèce"},"title":{"fr":"Découverte des tablettes en linéaire B à Pylos"}},
 "wolfsburg-grundas-1938":{"place":{"fr":"Wolfsburg, Basse-Saxe, Allemagne"},"title":{"fr":"Fondation de Wolfsburg, ville de l'automobile"}},
+"pluto-upptacks-i-flagstaff-1930":{"place":{"fr":"Observatoire Lowell, Flagstaff, Arizona, États-Unis"},"title":{"fr":"Pluton est découverte à l'observatoire Lowell"}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s’applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3336,5 +3341,7 @@
 "tianwen-1-landar-i-utopia-planitia":{"place":{"fr":"Site de lancement spatial de Wenchang, Hainan, Chine (lancement)"},"title":{"fr":"Tianwen-1 se pose dans Utopia Planitia"}},
 "treaty-med-yothu-yindi":{"place":{"fr":"Australie"},"title":{"fr":"Yothu Yindi sortent Treaty"},"note":{"title":{"fr":"La sortie et l’entrée au classement se firent en deux temps"}}},
 "seo-taiji-and-boys-debuterar":{"place":{"fr":"Corée du Sud"},"title":{"fr":"Seo Taiji and Boys font leurs débuts"},"note":{"title":{"fr":"Le lieu est le pays"}}},
-"kongolesisk-rumba-pa-unescos-lista":{"place":{"fr":"Kinshasa et Brazzaville (RD Congo et République du Congo)"},"title":{"fr":"La rumba congolaise est inscrite sur la liste de l’UNESCO"},"note":{"title":{"fr":"Deux villes, un point"}}}
+"kongolesisk-rumba-pa-unescos-lista":{"place":{"fr":"Kinshasa et Brazzaville (RD Congo et République du Congo)"},"title":{"fr":"La rumba congolaise est inscrite sur la liste de l’UNESCO"},"note":{"title":{"fr":"Deux villes, un point"}}},
+"sendero-luminoso-bransl-valurnor-i-chuschi-1980":{"place":{"fr":"Chuschi, Ayacucho, Pérou"},"title":{"fr":"Le Sentier lumineux brûle des urnes à Chuschi"}},
+"bombdadet-i-oklahoma-city-1995":{"place":{"fr":"Oklahoma City, Oklahoma, États-Unis"},"title":{"fr":"L'attentat d'Oklahoma City"}}
 }}

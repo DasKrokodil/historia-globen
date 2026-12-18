@@ -1812,6 +1812,8 @@
 "kumulipo-skapelsedikten":{"place":{"de":"Hawaii, USA"},"title":{"de":"Das Kumulipo, Hawaiis Schöpfungsgesang, wird erstmals aufgezeichnet"},"note":{"title":{"de":"Das genaue Jahr fehlt"}}},
 "divis-meteorologiska-maskin-1754":{"place":{"de":"Přímětice (Teil von Znojmo), Mähren, Tschechien"},"title":{"de":"Prokop Diviš errichtet eine \"meteorologische Maschine\""},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "kinabarken-och-grevinnan-av-chinchon-1638":{"place":{"de":"Lima, Vizekönigreich Peru (heute Peru)"},"title":{"de":"Die Geschichte der Gräfin von Chinchón und der Chinarinde"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
+"new-orleans-grundas-1718":{"place":{"de":"New Orleans, Louisiana, USA"},"title":{"de":"New Orleans wird gegründet"}},
+"slaget-vid-trenton-1776":{"place":{"de":"Trenton, New Jersey, USA"},"title":{"de":"Die Schlacht von Trenton"}},
 "sankt-petersburg-grundas-1703":{"place":{"de":"Sankt Petersburg, Russland"},"title":{"de":"Sankt Petersburg wird gegründet"}},
 "gottorpglobens-bygge-1650":{"place":{"de":"Schloss Gottorf bei Schleswig, Schleswig-Holstein, Deutschland"},"title":{"de":"Der Bau des Gottorfer Globus"}},
 "grundlagen-i-cadiz":{"place":{"de":"Cádiz, Spanien"},"title":{"de":"Die Verfassung von Cádiz"}},
@@ -2298,6 +2300,8 @@
 "assuandammen-1902":{"place":{"de":"Assuan, Ägypten"},"title":{"de":"Der alte Assuan-Staudamm wird eröffnet"},"note":{"title":{"de":"Der Baubeginn wird unterschiedlich angegeben"}}},
 "hambacher-fest-1832":{"place":{"de":"Hambacher Schloss bei Neustadt an der Weinstraße, Rheinland-Pfalz, Deutschland"},"title":{"de":"Das Hambacher Fest"}},
 "stora-branden-i-abo-1827":{"place":{"de":"Turku (Åbo), Egentliga Finnland, Finnland"},"title":{"de":"Der Große Brand von Turku"}},
+"trujillo-forklarar-sig-sjalvstandigt-1820":{"place":{"de":"Trujillo, La Libertad, Peru"},"title":{"de":"Trujillo erklärt sich von Spanien unabhängig"}},
+"jordbavningen-i-charleston-1886":{"place":{"de":"Charleston, South Carolina, USA"},"title":{"de":"Das Erdbeben von Charleston"}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "kiruna-grundas-1900":{"place":{"de":"Kiruna, Schweden"},"title":{"de":"Kiruna wird gegründet"},"note":{"title":{"de":"Zum Datum"}}},
@@ -2669,6 +2673,7 @@
 "bauhausbyggnaden-i-dessau-1926":{"place":{"de":"Dessau, Sachsen-Anhalt, Deutschland"},"title":{"de":"Das Bauhausgebäude in Dessau"}},
 "linear-b-tavlor-i-pylos-1939":{"place":{"de":"Nestorpalast bei Epano Englianos, Messenien, Peloponnes, Griechenland"},"title":{"de":"Linear-B-Tafeln in Pylos gefunden"}},
 "wolfsburg-grundas-1938":{"place":{"de":"Wolfsburg, Niedersachsen, Deutschland"},"title":{"de":"Wolfsburg wird als Autostadt gegründet"}},
+"pluto-upptacks-i-flagstaff-1930":{"place":{"de":"Lowell-Observatorium, Flagstaff, Arizona, USA"},"title":{"de":"Pluto wird am Lowell-Observatorium entdeckt"}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Parlamentswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -3336,5 +3341,7 @@
 "tianwen-1-landar-i-utopia-planitia":{"place":{"de":"Raumfahrtbahnhof Wenchang, Hainan, China (Start)"},"title":{"de":"Tianwen-1 landet in Utopia Planitia"}},
 "treaty-med-yothu-yindi":{"place":{"de":"Australien"},"title":{"de":"Yothu Yindi veröffentlichen Treaty"},"note":{"title":{"de":"Veröffentlichung und Chart-Einstieg erfolgten in zwei Schritten"}}},
 "seo-taiji-and-boys-debuterar":{"place":{"de":"Südkorea"},"title":{"de":"Seo Taiji and Boys debütieren"},"note":{"title":{"de":"Der Ort ist das Land"}}},
-"kongolesisk-rumba-pa-unescos-lista":{"place":{"de":"Kinshasa und Brazzaville (DR Kongo und Republik Kongo)"},"title":{"de":"Die kongolesische Rumba kommt auf die UNESCO-Liste"},"note":{"title":{"de":"Zwei Städte, ein Punkt"}}}
+"kongolesisk-rumba-pa-unescos-lista":{"place":{"de":"Kinshasa und Brazzaville (DR Kongo und Republik Kongo)"},"title":{"de":"Die kongolesische Rumba kommt auf die UNESCO-Liste"},"note":{"title":{"de":"Zwei Städte, ein Punkt"}}},
+"sendero-luminoso-bransl-valurnor-i-chuschi-1980":{"place":{"de":"Chuschi, Ayacucho, Peru"},"title":{"de":"Der Leuchtende Pfad verbrennt Wahlurnen in Chuschi"}},
+"bombdadet-i-oklahoma-city-1995":{"place":{"de":"Oklahoma City, Oklahoma, USA"},"title":{"de":"Der Bombenanschlag von Oklahoma City"}}
 }}
