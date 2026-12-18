@@ -1609,5 +1609,15 @@
   "speciesCompare.shape": "Körperumriss",
   "speciesCompare.shapeCaption": "Umriss bei {cm} cm (Mitte der Spanne)",
   "speciesCompare.shapeKey": "Schematische Umrisse mit derselben Körperform für alle Arten, auf derselben Größenskala (0–200 cm). Grauer Umriss: {label}. Farbiger Umriss: die Art, skaliert auf die Mitte ihrer Spanne. Der Text der Tabelle geht dem Bild vor.",
-  "layers.domainOff": "Gilt nicht für die Erdgeschichte"
+  "layers.domainOff": "Gilt nicht für die Erdgeschichte",
+  "journey.title": "Die Reise zum Mond und zurück",
+  "journey.schematic": "Schematische Bahn, nicht maßstabsgetreu: Größe von Erde und Mond und ihr Abstand sind nicht echt.",
+  "journey.alt": "Schematische Darstellung der Reise: eine Bahn von der Erde zum Mond und eine zurück. Die Schritte in der Liste unter dem Bild beschreiben die Reise.",
+  "journey.earth": "Erde",
+  "journey.moon": "Mond",
+  "journey.prev": "Vorheriger Schritt",
+  "journey.next": "Nächster Schritt",
+  "journey.play": "Reise abspielen",
+  "journey.pause": "Pause",
+  "journey.stepLabel": "Schritt {n}: {title}"
 }

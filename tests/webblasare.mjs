@@ -25089,6 +25089,42 @@ async function run(browser, vp) {
     }
   });
 
+  // Färden (#2607, beslut 2026-12-18-apollo-farden-2607.md): Apollo 11 har en schematisk färd i månvyn med fem steg, märkt som schematisk;
+  // Nästa steg flyttar markören och byter text, och inget startar av sig självt (Spela färden finns inte med Lugn rörelse).
+  await check('månvyn: färden i Apollo 11 har fem steg, är märkt schematisk och startar inte av sig själv (#2607)', async () => {
+    const { mp, mpAw, errs, open } = await moonPage('farden', false, 'y=1969&l=events,moments', false, true);
+    try {
+      await mp.waitForSelector('#event-list .event-btn[data-id="apollo-11"]', { state: 'attached', timeout: T.step });
+      await open('apollo-11');
+      await mp.locator('#detail [data-moon]').click();
+      await mp.waitForSelector('#moon-dialog:not([hidden]) [data-journey]', { timeout: T.step });
+      const j = () => mp.evaluate(() => {
+        const r = document.querySelector('[data-journey]');
+        return { steps: r.querySelectorAll('[data-jn-step]').length, when: r.querySelector('[data-jn-when]').textContent, text: r.querySelector('[data-jn-text]').textContent,
+          caption: r.querySelector('.jn-caption').textContent, svg: r.querySelector('svg').getAttribute('role'), marker: r.querySelector('[data-jn-marker]').style.transform,
+          prev: r.querySelector('[data-jn-prev]').disabled, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      const a = await j();
+      if (a.steps !== 5 || !/^1 \/ 5/.test(a.when)) throw new Error(`steg ${a.steps}, rad "${a.when}"`);
+      if (!/Schematisk|schematic/i.test(a.caption) || a.svg !== 'img') throw new Error(`bilden är inte märkt schematisk: ${a.caption}`);
+      if (!a.prev) throw new Error('Föregående steg är inte avstängd på första steget');
+      await mp.waitForTimeout(3600); // längre än ett steg i Spela färden: ingenting får röra sig av sig självt
+      if ((await j()).when !== a.when) throw new Error('färden steg framåt utan att någon tryckte');
+      await mp.locator('[data-jn-next]').click();
+      const b = await j();
+      if (!/^2 \/ 5/.test(b.when) || b.text === a.text || b.marker === a.marker) throw new Error(`Nästa steg: ${JSON.stringify(b)}`);
+      for (const n of [1, 2, 3]) await mp.locator('[data-jn-next]').click();
+      const e = await j();
+      if (!/^5 \/ 5/.test(e.when) || !/16:50 UTC/.test(e.when)) throw new Error(`sista steget: ${e.when}`);
+      if (e.overflow > 0) throw new Error(`horisontell scroll: ${e.overflow} px`);
+      errs.push(...mpAw.settle());
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'fem steg, märkt schematisk, Nästa steg flyttar markören, inget startar av sig självt';
+    } finally {
+      await mp.close();
+    }
+  });
+
   // Ögonblick (#454, #2605, beslut 2026-12-03-ogonblick-pulse.md): knappen Spela ögonblick i faktarutan för de tre händelserna i
   // data/moments.json (Giza, Xi'an, Kennedy Space Center), ringen på lagerbilden (syns i Platt vy), den stilla markeringen efteråt,
   // Lugn rörelse, raden Ögonblick i Lager och att knappen inte krockar med Visa på månen (apollo-11 har båda).

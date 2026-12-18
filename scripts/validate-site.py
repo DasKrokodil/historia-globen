@@ -801,6 +801,24 @@ if moments:
             err(f'data/moments.json: händelsen {mid} finns inte i events.json')
         elif not isinstance((events_by_id.get(mid) or {}).get('location', {}).get('coordinates'), list):
             err(f'data/moments.json: händelsen {mid} saknar punkt (location) att rita ögonblicket på')
+    # Schematiska färder (#2607): händelsen finns, varje källa finns, ett steg har en unik id och en tid i stigande ordning
+    seen_journeys = set()
+    for jn in moments.get('journeys', []):
+        jid = jn.get('event')
+        if jid in seen_journeys:
+            err(f'data/moments.json: händelsen {jid} har flera färder')
+        seen_journeys.add(jid)
+        if jid not in ev_ids:
+            err(f'data/moments.json (färd): händelsen {jid} finns inte i events.json')
+        for sid in jn.get('sources', []):
+            if sid not in src_ids:
+                err(f'data/moments.json (färd {jid}): källan {sid} finns inte i sources.json')
+        stage_ids = [x.get('id') for x in jn.get('stages', [])]
+        if len(set(stage_ids)) != len(stage_ids):
+            err(f'data/moments.json (färd {jid}): stegens id är inte unika')
+        times = [x.get('utc', '') for x in jn.get('stages', [])]
+        if times != sorted(times):
+            err(f'data/moments.json (färd {jid}): stegen står inte i tidsordning')
 funfacts = load('data/funfacts.json') or {'funfacts': []}
 for f in funfacts['funfacts']:
     for i in f.get('events', []):

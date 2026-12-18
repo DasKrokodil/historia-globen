@@ -1453,5 +1453,15 @@
   "speciesCompare.shape": "Kroppskontur",
   "speciesCompare.shapeCaption": "Kontur vid {cm} cm (spannets mitt)",
   "speciesCompare.shapeKey": "Schematiska konturer med samma kroppsform för alla arter, på samma längdskala (0–200 cm). Grå kontur: {label}. Färgad kontur: arten, skalad efter spannets mitt. Tabellens text gäller före bilden.",
-  "layers.domainOff": "Gäller inte jordens historia"
+  "layers.domainOff": "Gäller inte jordens historia",
+  "journey.title": "Färden till månen och tillbaka",
+  "journey.schematic": "Schematisk bana, inte skalenlig: jordens och månens storlek och avståndet mellan dem är inte riktiga.",
+  "journey.alt": "Schematisk bild av färden: en bana från jorden till månen och en bana tillbaka. Stegen i listan under bilden beskriver färden.",
+  "journey.earth": "Jorden",
+  "journey.moon": "Månen",
+  "journey.prev": "Föregående steg",
+  "journey.next": "Nästa steg",
+  "journey.play": "Spela färden",
+  "journey.pause": "Pausa",
+  "journey.stepLabel": "Steg {n}: {title}"
 }
