@@ -1063,6 +1063,7 @@
   "range.blocked": "Impossible de choisir un intervalle de temps pendant une visite, une leçon ou la chasse à la simultanéité. Terminez-la d’abord.",
   "range.preset.clipped": "commence avant le début de la frise chronologique",
   "range.preset.today": "jusqu’à aujourd’hui",
+  "range.preset.approx": "vers {range}",
   "range.at": "pendant {range}",
   "range.segment": "Intervalle de temps",
   "range.count": ["{count} événement", "{count} événements"],

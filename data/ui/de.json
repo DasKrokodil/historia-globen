@@ -1063,6 +1063,7 @@
   "range.blocked": "Während einer Tour, einer Unterrichtsstunde oder der Gleichzeitigkeitsjagd kann kein Zeitraum gewählt werden. Beenden Sie sie zuerst.",
   "range.preset.clipped": "beginnt vor dem Beginn der Zeitleiste",
   "range.preset.today": "bis heute",
+  "range.preset.approx": "ca. {range}",
   "range.at": "im Zeitraum {range}",
   "range.segment": "Zeitraum",
   "range.count": ["{count} Ereignis", "{count} Ereignisse"],

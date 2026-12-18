@@ -9577,6 +9577,21 @@
     {"id": "wp-salt-telescope", "title": "Southern African Large Telescope – Wikipedia", "url": "https://en.wikipedia.org/wiki/Southern_African_Large_Telescope", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-timbuktu-manuscripts", "title": "Timbuktu Manuscripts – Wikipedia", "url": "https://en.wikipedia.org/wiki/Timbuktu_Manuscripts", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-cyclone-idai", "title": "Cyclone Idai – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cyclone_Idai", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-beira-mozambique", "title": "Beira, Mozambique – Wikipedia", "url": "https://en.wikipedia.org/wiki/Beira,_Mozambique", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-beira-mozambique", "title": "Beira, Mozambique – Wikipedia", "url": "https://en.wikipedia.org/wiki/Beira,_Mozambique", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-en-pleistocene", "title": "Pleistocene – Wikipedia", "url": "https://en.wikipedia.org/wiki/Pleistocene", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-en-holocene", "title": "Holocene – Wikipedia", "url": "https://en.wikipedia.org/wiki/Holocene", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-en-paleolithic", "title": "Paleolithic – Wikipedia", "url": "https://en.wikipedia.org/wiki/Paleolithic", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-en-middle-stone-age", "title": "Middle Stone Age – Wikipedia", "url": "https://en.wikipedia.org/wiki/Middle_Stone_Age", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-en-neolithic", "title": "Neolithic – Wikipedia", "url": "https://en.wikipedia.org/wiki/Neolithic", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-en-chalcolithic", "title": "Chalcolithic – Wikipedia", "url": "https://en.wikipedia.org/wiki/Chalcolithic", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-en-mesolithic", "title": "Mesolithic – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mesolithic", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wikidata-forhistoriska-epoker", "title": "Wikidata: Pleistocene (Q25546), Holocene (Q25445), Palaeolithic (Q40203), Neolithic (Q36422)", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q25445.json", "license": "CC0 1.0", "checked": "2026-12-18"},
+    {"id": "wp-kingdom-of-hormuz", "title": "Kingdom of Hormuz – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kingdom_of_Hormuz", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-hormuz-island", "title": "Hormuz Island – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hormuz_Island", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-jami-al-tawarikh", "title": "Jami' al-tawarikh – Wikipedia", "url": "https://en.wikipedia.org/wiki/Jami%27_al-tawarikh", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-daulatabad-fort", "title": "Daulatabad Fort – Wikipedia", "url": "https://en.wikipedia.org/wiki/Daulatabad_Fort", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-hafez", "title": "Hafez – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hafez", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-sabuncuoglu-serafeddin", "title": "Sabuncuoğlu Şerafeddin – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sabuncuo%C4%9Flu_%C5%9Eerafeddin", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-amasya", "title": "Amasya – Wikipedia", "url": "https://en.wikipedia.org/wiki/Amasya", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }
