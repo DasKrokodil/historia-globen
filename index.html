@@ -882,6 +882,20 @@
     </div>
   </div>
 
+  <!-- Släktträdet (#3782): ett eget ark med före-kolumn, riket och efter-kolumn, öppnas med Visa släktträd i Kortfattat (js/ui/lineage-sheet.js) -->
+  <div id="lineage-dialog" class="sheet lineage-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="lineage-title">
+    <div class="sheet-inner lineage-inner">
+      <div class="sheet-head lineage-head">
+        <h2 id="lineage-title" tabindex="-1"></h2>
+      </div>
+      <div id="lineage-body" class="sheet-body lineage-body"></div>
+      <div class="lineage-foot">
+        <button id="lineage-back" class="chip-btn lineage-back" type="button" data-i18n="lineage.back">Tillbaka</button>
+      </div>
+      <p id="lineage-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+
   <div id="loading" class="loading" data-i18n="common.loading">Laddar globen…</div>
 </div>
 

@@ -109,11 +109,13 @@ js/ui/legend.js       teckenförklaring, klickruta för religioner och informati
 js/ui/level-switch.js nivåväxlaren: en rad knappar för nivåer i ordning med en dörr (pil) vid kanten; används för tidsreglagen "Före 3000 f.Kr." och "3000 f.Kr.–i dag" och delas med lägesväxlaren i #1517 (#1959)
 js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för faktarutans rubrik (#1419)
 js/ui/panel.js        "Samtidigt i världen" per världsdel, kategorifilter och detaljvy
+js/ui/species-mark.js  märke (form + bokstav) för människoarter i artbrickor och kort (#3722)
 js/ui/funfact.js      Visste du?-kortet (fun facts, när ett krig bröt ut) och bågar på globen
 js/ui/sources.js      sidan Om källorna (knappen Källor), inklusive Nytt på sidan
 js/ui/sources-batches.js  källregistret i omgångar (första vyn kort, Visa fler, #3529)
 js/release-notes.js   kontrollerar och ordnar besökarnas releasepunkter (#553)
 js/ui/moon.js         månvyn: Visa på månen öppnar en platt månkarta i en dialog (#1527)
+js/ui/lineage-sheet.js  släktträdet: Visa släktträd i ett rikes faktaruta öppnar ett ark med före-kolumn, riket och efter-kolumn (#3782)
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
 js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt och knapp för presentationsläget (#1315)
 js/url-state.js       adressformatet för delbara länkar och Bakåt/Framåt (#501, #64)

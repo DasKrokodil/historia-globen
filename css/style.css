@@ -4670,3 +4670,63 @@ span.theme-event:hover { background: none; outline: none; }
 .tour-resume-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 12px; }
 .tour-resume-actions :is(button) { min-height: 44px; }
 .tour-resume-confirm { margin: 16px 0 0; padding: 10px 12px; border: 1px solid var(--brass-deep); border-radius: 8px; }
+
+/* Släktträdet (#3782, js/ui/lineage-sheet.js): ett ark som Månvyn, med före-kolumn, riket och efter-kolumn. Grenarna är SVG i datorn och
+   ett streck i CSS när kolumnerna står under varandra (smal skärm). Följbar nod: hel ram och pil (▸). Grå nod: streckad ram, dämpad text,
+   ingen pil. Identiteten bärs aldrig av färg ensam. */
+.lineage-inner { width: min(980px, 100%); }
+.lineage-head h2 { outline: none; }
+.lineage-head h2:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; border-radius: 2px; }
+.lineage-tree { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, .8fr) minmax(0, 1fr); column-gap: clamp(40px, 8vw, 96px); align-items: center; padding: 4px 0; }
+.lineage-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.lineage-svg[hidden] { display: none; }
+.lineage-branch { fill: none; stroke: var(--brass); stroke-width: 1.5; }
+.lineage-branch-gray { stroke: var(--parchment-dim); stroke-dasharray: 4 4; }
+.lineage-col { position: relative; z-index: 1; }
+.sheet-body .lineage-col h3 { margin-top: 0; }
+.lineage-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.lineage-node { display: flex; align-items: center; gap: 6px; box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 6px; font: inherit; text-align: left; overflow-wrap: anywhere; }
+.lineage-follow { border: 1.5px solid var(--brass); background: var(--night); color: var(--parchment); cursor: pointer; }
+.lineage-follow:hover { background: var(--night-2); border-color: var(--brass-light); }
+.lineage-follow:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.lineage-arrow { color: var(--brass); flex: none; }
+.lineage-gray { border: 1.5px dashed var(--parchment-dim); color: var(--parchment-dim); background: transparent; }
+.lineage-center { display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center; text-align: center; min-height: 64px; padding: 12px; border: 2px solid var(--brass); border-radius: 8px; background: var(--night); position: relative; z-index: 1; }
+.lineage-span { color: var(--parchment-dim); font: 500 12.5px/1.4 var(--f-mono); }
+.lineage-none { margin: 0; color: var(--parchment-dim); font-size: .9rem; }
+.lineage-legend { margin: 16px 0 0; color: var(--parchment-dim); font-size: .85rem; }
+.lineage-foot { display: flex; justify-content: flex-end; padding: 10px 18px; border-top: 1px solid var(--line); }
+.lineage-back { min-height: 44px; }
+.lineage-tree-row { margin: 10px 0 2px; }
+.lineage-tree-btn { min-height: 44px; }
+@media (max-width: 760px) {
+  .lineage-sheet { align-items: end; padding: 0; }
+  .lineage-inner { width: 100%; max-height: 88dvh; border-radius: var(--r) var(--r) 0 0; }
+  .lineage-tree { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .lineage-mid { order: 2; }
+  .lineage-pre { order: 1; }
+  .lineage-suc { order: 3; }
+  .lineage-col:not(.lineage-mid) { padding-left: 14px; border-left: 2px solid var(--brass); }
+}
+.app.lineage-open :is(#detail, #funfact) { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { .lineage-sheet:not([hidden]) { animation: moon-fade .2s ease-out; } }
+/* Artstemat (#3722, js/ui/panel.js, js/ui/species-mark.js): artbrickor med märke (form och bokstav), alfabetiskt. Minst 44 px höga knappar,
+   aria-pressed, ram och understruken text för den intryckta (inte bara färg). */
+.species-title { margin: 14px 0 8px; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.species-chips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.species-chip { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; min-height: 48px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--night); color: var(--parchment); font: inherit; text-align: left; cursor: pointer; }
+.species-chip:hover { border-color: var(--brass); }
+.species-chip:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.species-chip[aria-pressed="true"] { border-color: var(--brass-light); background: var(--night-2); box-shadow: inset 0 0 0 1px var(--brass-light); }
+.species-chip[aria-pressed="true"] .species-chip-name { text-decoration: underline; text-underline-offset: 3px; }
+.species-mark { flex: none; }
+.species-chip-text { display: flex; flex-direction: column; min-width: 0; }
+.species-chip-name { font-weight: 600; overflow-wrap: anywhere; }
+.species-chip-span { color: var(--parchment-dim); font: 500 11.5px/1.35 var(--f-mono); }
+.species-card { margin: 12px 0 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--night-2); }
+.species-card[hidden] { display: none; }
+.species-card-name { margin: 0 0 4px; font: 400 18px/1.2 var(--f-display); }
+.species-card-when, .species-card-place { margin: 4px 0; }
+.species-card-when { font-family: var(--f-mono); font-size: .9rem; }
+.species-card-place { color: var(--parchment-dim); }
+.species-go { min-height: 44px; margin-top: 6px; }

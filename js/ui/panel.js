@@ -4,6 +4,7 @@ import { buildAreaCurve } from './areacurve.js';
 import { CATEGORIES, CAT, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { themeIcon } from './thememenu.js';
+import { speciesMark } from './species-mark.js';
 import { say } from './status.js';
 import { MIN_YEAR, MAX_YEAR } from '../state.js';
 import { clampYear } from '../year-clamp.js';
@@ -467,6 +468,7 @@ function lineageHtml(v, canFollowPlace) {
       ${v.predecessors?.length ? `<dt>${esc(ui('facts.lineage.predecessors'))}</dt><dd>${names(v.predecessors)}</dd>` : ''}
       ${v.successors?.length ? `<dt>${esc(ui('facts.lineage.successors'))}</dt><dd>${names(v.successors)}</dd>` : ''}
     </dl>
+    ${v.predecessors?.length || v.successors?.length ? `<p class="lineage-tree-row"><button type="button" class="chip-btn lineage-tree-btn" data-lineage-tree aria-haspopup="dialog">${esc(ui('lineage.open'))}</button></p>` : ''}
     ${v.note ? `<p class="lineage-note">${esc(t(v.note))}</p>` : ''}
     <p class="lineage-note"><span class="review-badge ${rv.cls}">${esc(reviewLabel(v.review, Number.isFinite(v.founded) ? 'Årtal och efterträdare' : 'Föregångare och efterföljare'))}</span></p>`;
 }
@@ -1064,7 +1066,7 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, icon, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [], scope = null, currentId = null, eventPlaces = false, onEvent = null }) {
+  showSelection({ label, name, icon, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, eventPeriods = [], onGlossary = null, placeId = null, capitals = [], scope = null, currentId = null, eventPlaces = false, onEvent = null, species = null }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
@@ -1121,7 +1123,13 @@ export class Panel {
     // Nya platser börjar hopfällda. Besökarens val sparas per plats i den här sidans session (#2552),
     // även när kortet ritas om efter ett språkbyte eller öppnas igen efter en händelse.
     const eventsOpen = placeCard ? (this._placeEventsOpen?.get(placeId) ?? false) : scope ? true : !!open; // temats Innehåll är öppet (#3651)
-    const eventsHtml = `<details class="theme-event-list${placeCard ? ' place-event-list' : ''}"${eventsOpen ? ' open' : ''}>
+    // Artstemat (#3722): artbrickor i stället för händelselistan; kortet under dem fylls i när en bricka trycks (setSpeciesCard)
+    const speciesHtml = species ? `<div class="species-block">
+        <h4 class="species-title" id="species-title">${esc(ui('theme.species.list'))}</h4>
+        <ul class="species-chips" role="group" aria-labelledby="species-title">${species.rows.map(r => `<li><button type="button" class="species-chip" data-species="${esc(r.id)}" aria-pressed="false" aria-controls="species-card">${speciesMark(r.marker, r.color)}<span class="species-chip-text"><span class="species-chip-name"${langAttr(r.name)}>${esc(t(r.name))}</span><span class="species-chip-span">${esc(r.span)}</span></span></button></li>`).join('')}</ul>
+        <div class="species-card" id="species-card" data-species-card role="region" aria-live="polite" hidden></div>
+      </div>` : '';
+    const eventsHtml = species ? speciesHtml : `<details class="theme-event-list${placeCard ? ' place-event-list' : ''}"${eventsOpen ? ' open' : ''}>
         <summary${placeCard ? ` aria-expanded="${eventsOpen}"` : ''}>${esc(summary)}</summary>
         ${lists}
       </details>`;
@@ -1184,6 +1192,7 @@ export class Panel {
     this.detail.querySelector('[data-scope-start]')?.addEventListener('click', () => scope.onStart());
     this.detail.querySelector('[data-book-switch]')?.addEventListener('click', () => scope.book.onSwitch());
     this.detail.querySelector('[data-scope-lines]')?.addEventListener('click', () => scope.onToggleLines());
+    for (const b of this.detail.querySelectorAll('[data-species]')) b.addEventListener('click', () => this.pickSpecies(species, b));
     const placeEvents = this.detail.querySelector('.place-event-list');
     placeEvents?.addEventListener('toggle', () => {
       placeEvents.querySelector('summary').setAttribute('aria-expanded', String(placeEvents.open));
@@ -1194,6 +1203,26 @@ export class Panel {
     // Platskortet tar fokus på rubriken (#1260): skärmläsaren läser namnet, och Tab går vidare till Stäng och knapparna.
     // Övriga kort har fokus på Stäng som förut (#246)
     if (focus) (placeCard ? this.detail.querySelector('h3') : this.detail.querySelector('[data-close]')).focus({ preventScroll: true });
+  }
+
+  /**
+   * En artbricka i artstemat (#3722) trycks: brickan blir intryckt (aria-pressed, en i taget), och kortet under visar arten; trycks samma
+   * bricka igen döljs kortet. Kortet är ett första steg (namn, fyndets tid och plats, och en knapp till fyndets år); artkortet med fynd,
+   * datering och källor byggs i #3723.
+   */
+  pickSpecies(species, button) {
+    const box = this.detail.querySelector('[data-species-card]');
+    if (!box) return;
+    const on = button.getAttribute('aria-pressed') !== 'true';
+    for (const b of this.detail.querySelectorAll('[data-species]')) b.setAttribute('aria-pressed', String(b === button && on));
+    box.hidden = !on;
+    if (!on) { box.textContent = ''; return; }
+    const r = species.rows.find(x => x.id === button.dataset.species);
+    box.innerHTML = `<h4 class="species-card-name"${langAttr(r.name)}>${esc(t(r.name))}</h4>
+      <p class="species-card-when">${esc(ui('theme.species.when', { span: r.span }))}${r.before ? `<br><span class="scale-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</p>
+      <p class="species-card-place"${langAttr(r.place)}>${esc(t(r.place))}</p>
+      <button type="button" class="chip-btn species-go" data-species-year>${esc(ui(r.before ? 'theme.species.goStart' : 'theme.species.goYear', { year: formatYear(r.year) }))}</button>`;
+    box.querySelector('[data-species-year]').addEventListener('click', () => species.onYear(r));
   }
 
   /** Raderna "Det här ingår" i temakortet (#3465) ritas om efter ett val (växeln för linjerna eller lagret), utan att kortet ritas om och utan att fokus flyttas. */
@@ -1362,6 +1391,8 @@ export class Panel {
       box?.querySelector('h4')?.focus({ preventScroll: true });
     });
     for (const b of this.detail.querySelectorAll('[data-follow-place]')) b.addEventListener('click', () => this.onFollowPlace?.(b.dataset.followPlace));
+    // Släktträdet (#3782, beslut 2026-12-15-slaktrad-alternativ-b): ett eget ark; knappen finns bara när riket har föregångare eller efterföljare
+    this.detail.querySelector('[data-lineage-tree]')?.addEventListener('click', ev => this.onLineageTree?.({ name, group: empireId, lineage, opener: ev.currentTarget }));
     for (const b of this.detail.querySelectorAll('[data-goto]')) b.addEventListener('click', () => this.onSelect(b.dataset.goto));
     for (const b of this.detail.querySelectorAll('[data-year]')) b.addEventListener('click', () => this.onYear(Number(b.dataset.year)));
     this.bindLinks();
