@@ -2741,6 +2741,15 @@ details.used-by summary:hover { color: var(--parchment); }
 .detail-turning p { margin: 4px 0 0; }
 .detail-turning .src { margin-top: 8px; }
 .detail-myth .myth-review { margin-top: 6px; }
+/* Samma krig, andra namn (#2610): ruta med en rad per sida, märkt experiment (text, inte bara färg) */
+.detail-perspectives h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.experiment-badge { font: 600 11px/1 'IBM Plex Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 3px 6px; border: 1px dashed currentColor; border-radius: 4px; }
+.detail-perspectives .perspectives-intro { margin: 4px 0 6px; }
+.detail-perspectives .perspective-list { list-style: none; margin: 0; padding: 0; }
+.detail-perspectives .perspective { margin: 0 0 10px; padding: 0; }
+.detail-perspectives .perspective p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.detail-perspectives .perspective-when { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; white-space: nowrap; }
+.detail-perspectives .src { margin-top: 4px; }
 
 /* ---------- faktaruta om en religion (#90) ---------- */
 .story-label .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }

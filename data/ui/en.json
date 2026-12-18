@@ -238,7 +238,7 @@
   "help.feedback": "Missing something, or found an error?",
   "help.feedbackBtn": "Send a suggestion",
   "intro.close": "Close the introduction",
-  "legend.religions": "Legend for religions",
+  "legend.religions": "Religions",
   "pop.religion": "Religion in the area",
   "pop.route": "Route or journey",
   "layers.categories": "Categories",
@@ -327,8 +327,14 @@
   "justnu.viewSr": "Preset chosen in Layers: ",
   "justnu.removeView": "Remove {what} (Layers return to the starting preset)",
   "justnu.viewCustom": "Preset changed",
-  "justnu.windowYears": ["Showing {n} year before and after", "Showing {n} years before and after"],
-  "justnu.windowDays": ["Showing {n} day before and after", "Showing {n} days before and after"],
+  "justnu.windowYears": [
+    "Showing {n} year before and after",
+    "Showing {n} years before and after"
+  ],
+  "justnu.windowDays": [
+    "Showing {n} day before and after",
+    "Showing {n} days before and after"
+  ],
   "justnu.windowExplain": "Events are shown on the map within the time window before and after the year. The window follows what you are following and cannot be changed here.",
   "justnu.windowPlaceMap": "Showing events that have started by {year}",
   "justnu.windowPlaceMapExplain": "The map shows events that have started by this year. The year follows the time slider.",
@@ -392,7 +398,10 @@
   "place.placeholder": "Type a place",
   "place.searchLabel": "Search for a place",
   "place.hint": "Only places that appear among the events can be found here.",
-  "place.result": ["{count} event within {km} km of {place}", "{count} events within {km} km of {place}"],
+  "place.result": [
+    "{count} event within {km} km of {place}",
+    "{count} events within {km} km of {place}"
+  ],
   "place.empty": "No event lies within {km} km of {place}. Choose another place.",
   "place.noMatch": "No place in the data contains “{query}”.",
   "place.approx": "approximate location",
@@ -429,8 +438,14 @@
   "theme.emptyYear": "There are no events in the theme this year.",
   "theme.emptyYearNext": "There are no events in the theme this year. Next: {next}.",
   "theme.unavailable": "This theme is not available. Choose another theme in Search and follow.",
-  "theme.scope.events": ["This includes: {count} event", "This includes: {count} events"],
-  "theme.scope.lines": [" · {count} line", " · {count} lines"],
+  "theme.scope.events": [
+    "This includes: {count} event",
+    "This includes: {count} events"
+  ],
+  "theme.scope.lines": [
+    " · {count} line",
+    " · {count} lines"
+  ],
   "theme.scope.start": "Start at the first event ({year})",
   "theme.jumpNote": "The theme starts at its first event. You can jump back to the year you were on.",
   "theme.lines.all": "Show all lines",
@@ -481,7 +496,10 @@
   "place.capital": "Capital today",
   "place.capitals": "Capitals today",
   "place.mapContext": "The border, coastline and place names of today.",
-  "place.eventsWithin": ["{count} event within today’s border", "{count} events within today’s border"],
+  "place.eventsWithin": [
+    "{count} event within today’s border",
+    "{count} events within today’s border"
+  ],
   "place.filters": "All events within the border are shown regardless of your category choices.",
   "place.exit": "Stop following the place",
   "place.about": "About the map and sources",
@@ -510,8 +528,14 @@
   "regionView.shownGlobe": "Place map on the globe: {place}, {events}. Only the place’s border and events are shown; Escape or “Close the place map” returns to the previous view.",
   "regionView.leftGlobe": "The place map is closed. Back to the globe.",
   "regionView.leftDiscovery": "The place map is closed. Back to Voyages of discovery.",
-  "regionView.count": ["{n} event", "{n} events"],
-  "regionView.whole": ["{n} applies to the whole of {place}", "{n} apply to the whole of {place}"],
+  "regionView.count": [
+    "{n} event",
+    "{n} events"
+  ],
+  "regionView.whole": [
+    "{n} applies to the whole of {place}",
+    "{n} apply to the whole of {place}"
+  ],
   "regionView.brick": "All of {place}",
   "regionView.brickLabel": "All of {place}: {count} for the whole place, in the list: {numbers}",
   "regionView.pileLabel": "{name}: {count} close together, {years}, numbers {numbers} in the list",
@@ -519,14 +543,37 @@
   "regionView.open": "Open the fact box: {n}. {title}",
   "regionView.marks": "Events on the map: {place}",
   "regionView.keys": "The arrow keys move between the markers in the order of the events list. Enter highlights a marker, and pressing Enter again opens the fact box. Enter on a stack or badge fans it out, and Escape folds it up.",
-  "regionView.placeCut": [" near ", " at ", " outside ", " north of ", " west of ", " east of ", " south of ", " and ", " between "],
-  "regionView.placePrefix": ["north of ", "west of ", "east of ", "south of ", "near ", "by "],
+  "regionView.placeCut": [
+    " near ",
+    " at ",
+    " outside ",
+    " north of ",
+    " west of ",
+    " east of ",
+    " south of ",
+    " and ",
+    " between "
+  ],
+  "regionView.placePrefix": [
+    "north of ",
+    "west of ",
+    "east of ",
+    "south of ",
+    "near ",
+    "by "
+  ],
   "regionView.legend": "Dashed ring: approximate location",
   "regionView.groundSource": "Source:",
   "regionView.groundBadge": "Relief today",
-  "regionView.pileApprox": ["{n} of them with an approximate location", "{n} of them with an approximate location"],
+  "regionView.pileApprox": [
+    "{n} of them with an approximate location",
+    "{n} of them with an approximate location"
+  ],
   "regionView.pileApproxPlace": "Approximate location in {place}",
-  "regionView.fanOpen": ["{name} fanned out, {n} event", "{name} fanned out, {n} events"],
+  "regionView.fanOpen": [
+    "{name} fanned out, {n} event",
+    "{name} fanned out, {n} events"
+  ],
   "regionView.fanClosed": "{name} folded up",
   "regionView.marked": "Highlighted: {n}. {title}. Enter or another tap opens the fact box.",
   "regionView.markedHint": "highlighted, Enter opens the fact box",
@@ -619,23 +666,52 @@
   "layer.keep": "Keep my layers while I follow something",
   "layer.keepNote": "otherwise states, areas and religions that do not belong to what you follow are dimmed",
   "layer.factsAbout": "Facts about {name}",
-  "time.windowYears": ["{where} · ±{n} year", "{where} · ±{n} years"],
+  "time.windowYears": [
+    "{where} · ±{n} year",
+    "{where} · ±{n} years"
+  ],
   "time.windowYearsAsym": "{where} · {before} years before, {after} years after",
-  "time.windowNote": ["Faded markers happened up to {n} year before or after. They are not simultaneous, only close in time.", "Faded markers happened up to {n} years before or after. They are not simultaneous, only close in time."],
+  "time.windowNote": [
+    "Faded markers happened up to {n} year before or after. They are not simultaneous, only close in time.",
+    "Faded markers happened up to {n} years before or after. They are not simultaneous, only close in time."
+  ],
   "time.windowNoteAsym": "Faded markers happened up to {before} years before or {after} years after. They are not simultaneous, only close in time.",
-  "time.followYears": ["Following {name} · showing {n} year before and after", "Following {name} · showing {n} years before and after"],
-  "time.followDays": ["Following {name} · showing {n} day before and after", "Following {name} · showing {n} days before and after"],
-  "time.beforeLabel": ["{n} year before ({year})", "{n} years before ({year})"],
-  "time.afterLabel": ["in {n} year ({year})", "in {n} years ({year})"],
+  "time.followYears": [
+    "Following {name} · showing {n} year before and after",
+    "Following {name} · showing {n} years before and after"
+  ],
+  "time.followDays": [
+    "Following {name} · showing {n} day before and after",
+    "Following {name} · showing {n} days before and after"
+  ],
+  "time.beforeLabel": [
+    "{n} year before ({year})",
+    "{n} years before ({year})"
+  ],
+  "time.afterLabel": [
+    "in {n} year ({year})",
+    "in {n} years ({year})"
+  ],
   "time.century.ce": "{n} century",
   "time.century.bce": "{n} century BC",
   "time.century1.ce": "1st century",
   "time.century1.bce": "1st century BC",
-  "time.ordSuffix": ["st", "nd", "rd", "th"],
+  "time.ordSuffix": [
+    "st",
+    "nd",
+    "rd",
+    "th"
+  ],
   "time.centuryStyle": "ordinal",
-  "time.withinYears": ["±{n} year", "±{n} years"],
+  "time.withinYears": [
+    "±{n} year",
+    "±{n} years"
+  ],
   "time.withinYearsAsym": "{before} years before and {after} years after",
-  "time.withinDays": ["±{n} day", "±{n} days"],
+  "time.withinDays": [
+    "±{n} day",
+    "±{n} days"
+  ],
   "time.onDate": "on {date}",
   "region.Europa": "Europe",
   "region.Asien": "Asia",
@@ -643,17 +719,35 @@
   "region.Amerika": "Americas",
   "region.Oceanien": "Oceania",
   "panel.atYear": "in {year}",
-  "panel.inside": ["{count} event ongoing {at}", "{count} events ongoing {at}"],
+  "panel.inside": [
+    "{count} event ongoing {at}",
+    "{count} events ongoing {at}"
+  ],
   "panel.noneAt": "Nothing ongoing exactly {at}",
   "status.year": "{at}: {count}.",
-  "status.hits": ["{n} event", "{n} events"],
+  "status.hits": [
+    "{n} event",
+    "{n} events"
+  ],
   "status.noCard": "No “Did you know?” card for this year.",
   "panel.near": "{count} more within {within}",
   "panel.countNote": "The numbers on the tabs count what is under way and what is close in time. The number on the Meanwhile button counts only what is under way.",
-  "panel.earlier": ["{n} year before", "{n} years before"],
-  "panel.later": ["in {n} year", "in {n} years"],
-  "panel.earlierDays": ["{n} day before", "{n} days before"],
-  "panel.laterDays": ["in {n} day", "in {n} days"],
+  "panel.earlier": [
+    "{n} year before",
+    "{n} years before"
+  ],
+  "panel.later": [
+    "in {n} year",
+    "in {n} years"
+  ],
+  "panel.earlierDays": [
+    "{n} day before",
+    "{n} days before"
+  ],
+  "panel.laterDays": [
+    "in {n} day",
+    "in {n} days"
+  ],
   "panel.empty": "Nothing in the data within {within} of {at}.",
   "panel.emptyPrehistory": "No finds in our data within {within} of {at}.",
   "panel.emptyHelp": "Drag the timeline or press play to find the next event. The dots below the timeline show where there is data.",
@@ -666,14 +760,20 @@
   "panel.groupInside": "Ongoing then",
   "panel.groupNear": "Shortly before or after",
   "panel.groupNearWide": "Before or after, within ±{n} years",
-  "panel.tabLabel": ["{region}, {count} event", "{region}, {count} events"],
+  "panel.tabLabel": [
+    "{region}, {count} event",
+    "{region}, {count} events"
+  ],
   "panel.regionsLabel": "Continent",
   "panel.filterAll": "Categories: all {total}",
   "panel.filterSome": "Categories: {on} of {total}",
   "panel.overviewNote": "Overview: a selection, about {count} events.",
   "panel.overviewAll": "Show all",
   "panel.overviewAllLabel": "Show all events instead of the selection",
-  "view.progressNote": ["This preset only shows events that the source itself describes as progress. So far there is {count} event.", "This preset only shows events that the source itself describes as progress. So far there are {count} events."],
+  "view.progressNote": [
+    "This preset only shows events that the source itself describes as progress. So far there is {count} event.",
+    "This preset only shows events that the source itself describes as progress. So far there are {count} events."
+  ],
   "panel.showLessIn": "{label} in {region}",
   "detail.loading": "Loading…",
   "detail.readAloud": "Read aloud",
@@ -700,7 +800,10 @@
   "compare.blocked.narrow": "Comparing two years needs a taller window. Turn the phone upright or make the window taller.",
   "compare.blocked.flat": "The comparison is available on the globe. Choose Globe first.",
   "compare.blocked.mode": "The comparison cannot start during a tour, a lesson or a hunt. Leave it first.",
-  "layers.groupMissing": ["{n} has no data here", "{n} have no data here"],
+  "layers.groupMissing": [
+    "{n} has no data here",
+    "{n} have no data here"
+  ],
   "layers.fixedYear": "Map year: {year}. It does not follow the time slider.",
   "layers.opacity": "Transparency",
   "layers.opacityLabel": "Transparency: {name}",
@@ -722,7 +825,10 @@
   "about.title": "About the project",
   "about.close": "Close About the project",
   "sources.sourceCode": "Source code",
-  "detail.aboutData": ["Sources and uncertainty · {n} source", "Sources and uncertainty · {n} sources"],
+  "detail.aboutData": [
+    "Sources and uncertainty · {n} source",
+    "Sources and uncertainty · {n} sources"
+  ],
   "detail.imageCredit": "Image:",
   "detail.imageAbout": "About the image and source",
   "route.sourcesCount": "Sources ({n})",
@@ -857,7 +963,6 @@
   "legend.hint": "Click a coloured area to see the religion and the state.",
   "legend.hintClose": "Close the tip",
   "legend.title": "Map key",
-  "legend.religions": "Religions",
   "legend.empires": "States and areas",
   "legend.warAreas": "War areas",
   "legend.followLayers": "Layers while following",
@@ -876,7 +981,10 @@
   "legend.aboutReligions": "Read about the religions",
   "legend.filePages": "File pages:",
   "discovery.readTitle": "How to read this view",
-  "discovery.imagesTitle": ["Map images · {n} file page", "Map images · {n} file pages"],
+  "discovery.imagesTitle": [
+    "Map images · {n} file page",
+    "Map images · {n} file pages"
+  ],
   "legend.newTab": "(opens in a new tab)",
   "legend.symbols": "What do the symbols mean?",
   "legend.symbols.medal": "Medal: an event. The symbol and the inner colour show the category.",
@@ -937,8 +1045,14 @@
   "ff.kind.vanished": "The country's story",
   "ff.relation.together": "At the same time",
   "ff.relation.togetherApprox": "At about the same time",
-  "ff.relation.near": ["Close in time: {n} year apart", "Close in time: {n} years apart"],
-  "ff.relation.nearApprox": ["Close in time: about {n} year apart", "Close in time: about {n} years apart"],
+  "ff.relation.near": [
+    "Close in time: {n} year apart",
+    "Close in time: {n} years apart"
+  ],
+  "ff.relation.nearApprox": [
+    "Close in time: about {n} year apart",
+    "Close in time: about {n} years apart"
+  ],
   "ff.relation.apart": "Comparing distances in time",
   "ff.sheet.closed": "closed",
   "ff.sheet.half": "half open",
@@ -1085,10 +1199,16 @@
   "range.preset.approx": "about {range}",
   "range.at": "during {range}",
   "range.segment": "Time range",
-  "range.count": ["{count} event", "{count} events"],
+  "range.count": [
+    "{count} event",
+    "{count} events"
+  ],
   "range.partial": "partly within the range",
   "range.uncertain": "uncertain date",
-  "range.partialCount": ["{count} also continues before or after the range", "{count} also continue before or after the range"],
+  "range.partialCount": [
+    "{count} also continues before or after the range",
+    "{count} also continue before or after the range"
+  ],
   "range.empty": "Nothing in the data during {range}.",
   "range.areasAt": "Areas are shown for the year {year}",
   "range.capped": "The globe shows the {shown} most important of {total} markers. The rest are in the list.",
@@ -1127,7 +1247,10 @@
   "scale.faster": "Time moves faster here: each step is longer.",
   "scale.slower": "Time moves slower here: each step is shorter.",
   "scale.seg": "{label}: about {n} years per 10% of the slider",
-  "time.stepNow": ["Each step is now {n} year.", "Each step is now {n} years."],
+  "time.stepNow": [
+    "Each step is now {n} year.",
+    "Each step is now {n} years."
+  ],
   "time.rateDays": "{rate} {unit}/s",
   "time.dayShort": "d",
   "time.speedLabel": "Playback speed: {rate}. Press to change.",
@@ -1426,7 +1549,10 @@
   "feedback.submit": "Send suggestion",
   "feedback.thanks": "Thank you for your suggestion! It has been received for review. Historical information is checked against reliable sources before it is published.",
   "feedback.again": "Send another suggestion",
-  "focus.places.sample": ["A selection: {count} country. More to come.", "A selection: {count} countries. More to come."],
+  "focus.places.sample": [
+    "A selection: {count} country. More to come.",
+    "A selection: {count} countries. More to come."
+  ],
   "focus.places.sampleRegions": "A selection: {countries} countries and {regions} provinces. More to come.",
   "focus.places.missing": "No card matches “{query}”. You can still search for events near a place.",
   "focus.places.toNear": "Go to Near a place",
@@ -1450,7 +1576,10 @@
   "space.back": "Back to Earth",
   "space.mapAlt": "Map of the whole surface of the Moon, laid out flat and not to scale; areas near the poles are stretched from east to west. Marked site: {places}.",
   "space.mapCredit": "Map: {credit} · {license}",
-  "space.aboutData": ["Sources and map · {n} source", "Sources and map · {n} sources"],
+  "space.aboutData": [
+    "Sources and map · {n} source",
+    "Sources and map · {n} sources"
+  ],
   "space.places": "Sites on the map",
   "space.loading": "Loading the map of the Moon…",
   "space.missing": "The map image could not be loaded. The site is listed below.",
@@ -1610,6 +1739,11 @@
   "speciesCompare.shapeCaption": "Outline at {cm} cm (middle of the range)",
   "speciesCompare.shapeKey": "Schematic outlines with the same body shape for every species, on the same height scale (0–200 cm). Grey outline: {label}. Coloured outline: the species, scaled to the middle of its range. The text in the table takes precedence over the picture.",
   "layers.domainOff": "Does not apply to Earth’s history",
+  "detail.perspectives.title": "The same war, other names",
+  "detail.perspectives.experiment": "Experiment",
+  "detail.perspectives.intro": "Different sides give the war different names and count it from different dates. Each line has its own source. These are names and ways of dating the war, not different facts about what happened.",
+  "detail.perspectives.from": "from {start}",
+  "detail.perspectives.to": "until {end}",
   "route.mode.ship": "Mode of travel: ship (documented in the sources)",
   "journey.title": "The journey to the Moon and back",
   "journey.schematic": "Schematic path, not to scale: the sizes of the Earth and the Moon and the distance between them are not real.",

@@ -189,6 +189,7 @@ const identicalUiExceptions = {
   'layers.opacityValue': ['de', 'es', 'fr'], // Bara platshållare, hårt mellanrum och procenttecken (#2694); engelskan har inget mellanrum.
   'place.type.region': ['en', 'de'], // Region stavas lika (regionkort, #3758).
   'place.type.territory': ['de'], // Territorium heter det på svenska och tyska (#3755).
+  'detail.perspectives.experiment': ['en', 'de'], // Experiment stavas lika (märkningen av perspektivrutan, #2610).
   'watch.channel.nasa': ['en'], // NASA utan artikel på engelska; de, es och fr har artikel (#2620).
 };
 
