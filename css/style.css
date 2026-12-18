@@ -4838,3 +4838,15 @@ span.theme-event:hover { background: none; outline: none; }
 /* Lager som inte gäller i tidsdomänen (#3779): grått reglage med förklaring; syns bara i jordens läge, som är avstängt för besökare */
 .layer-row.layer-away { opacity: .55; cursor: not-allowed; }
 .layer-row.layer-away input { cursor: not-allowed; }
+
+/* Egen form per kategori för färgblinda (#1931): fem kategorier har en form i stället för pricken, samma som markörerna på globen
+   (CAT_SHAPE i js/model.js). Formen klipps ut, så konturen som pricken har mot ljus panel ersätts av en något större yta. */
+.dot[data-shape] { border-radius: 0; }
+.dot[data-shape="square"] { clip-path: inset(0); }
+.dot[data-shape="diamond"] { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.dot[data-shape="triangle"] { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.dot[data-shape="triangle-down"] { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.dot[data-shape="plus"] { clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
+.filter .dot[data-shape], .panel .filter .dot[data-shape] { width: 11px; height: 11px; outline: none; }
+.panel .event-btn .dot[data-shape] { width: 13px; height: 13px; outline: none; }
+.filter[aria-pressed="false"] .dot[data-shape], .panel .filter[aria-pressed="false"] .dot[data-shape] { background: var(--dot, currentColor) !important; opacity: .4; outline: none; }
