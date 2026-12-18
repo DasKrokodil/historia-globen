@@ -1736,6 +1736,7 @@ export class Panel {
       ${loading ? loadingHtml() : paras(summaryText, evidence.marker('summary'), langAttr(e.summary))}
       ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud data-speaking="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
+      ${loading ? '' : (this.humorFor?.(e) ?? '')}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
       ${loading ? '' : turningPointHtml(e, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : perspectivesHtml(e, this.srcById, pending, !!this.youngReaders?.())}
