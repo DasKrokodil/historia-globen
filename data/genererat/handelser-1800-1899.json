@@ -459,5 +459,6 @@
 "staden-malabo":{"summary":{"sv":"År 1827 grundas den stad vid Guineabukten som i dag heter Malabo. Den har varit Ekvatorialguineas huvudstad."},"sources":["wd-q3818","wd-q41430"]},
 "staden-djibouti":{"summary":{"sv":"År 1888 grundas staden Djibouti vid Tadjourahviken. I dag är den huvudstad i landet med samma namn."},"sources":["wd-q3604","wd-q772806"]},
 "staden-maseru":{"summary":{"sv":"År 1869 grundas Maseru. I dag är staden Lesothos huvudstad."},"sources":["wd-q3909"]},
-"katedralen-i-victoria":{"summary":{"sv":"Katedralen Immaculate Conception i Victoria på Seychellerna får sitt ursprung år 1874, enligt Wikidata."},"sources":["wd-q16507143","wd-q3940"]}
+"katedralen-i-victoria":{"summary":{"sv":"Katedralen Immaculate Conception i Victoria på Seychellerna får sitt ursprung år 1874, enligt Wikidata."},"sources":["wd-q16507143","wd-q3940"]},
+"haffkine-kolera-vaccin-1892":{"summary":{"sv":"Den 18 juli 1892 testade mikrobiologen Waldemar Haffkine sitt försvagade kolerarvaccin på sig själv och rapporterade resultatet den 30 juli. Han fick sedan pröva vaccinet i stor skala i Indien 1893, där hundratusentals dog i koleran."},"note":[{"kind":"place","title":{"sv":"Om platsen"},"text":{"sv":"Wikipedia säger att Haffkine arbetade vid Pasteurinstitutet i Paris, där han utvecklade vaccinet, och att han rapporterade till Biologiska sällskapet. Artikeln anger inte uttryckligen var själva självtestet gjordes; punkten är Paris. Antalet döda i Indien gäller pandemin i stort, \"hundratusentals\" enligt artikeln."}}],"sources":["wp-waldemar-haffkine"]}
 }}
