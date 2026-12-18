@@ -7674,6 +7674,19 @@ async function run(browser, vp) {
       ['kyoto', 'Prefektur i Japan', 'kyotoprotokollet'],
       ['vastra-kapprovinsen', 'Provins i Sydafrika', 'blombosgrottan'],
       ['cusco', 'Departement i Peru', 'machu-picchu'],
+      ['ohio', 'Delstat i USA', 'adenakulturen'],
+      ['new-mexico', 'Delstat i USA', 'chaco-canyon'],
+      ['alaska', 'Delstat i USA', 'alaskakopet-1867'],
+      ['hawaii', 'Delstat i USA', 'hawaiis-enande'],
+      ['illinois', 'Delstat i USA', 'cahokia'],
+      ['chiapas', 'Delstat i Mexiko', 'pakal-i-palenque'],
+      ['veracruz', 'Delstat i Mexiko', 'olmekerna-san-lorenzo'],
+      ['oaxaca', 'Delstat i Mexiko', 'monte-alban-grundas'],
+      ['puebla', 'Delstat i Mexiko', 'massakern-i-cholula'],
+      ['delstaten-mexiko', 'Delstat i Mexiko', 'teotihuacan'],
+      ['ontario', 'Provins i Kanada', 'insulin-forsta-patienten'],
+      ['ancash', 'Departement i Peru', 'chavin-de-huantar'],
+      ['havanna', 'Provins på Kuba', 'kubakrisen'],
     ];
     try {
       for (const [id, label, event] of cards) {
@@ -7683,7 +7696,7 @@ async function run(browser, vp) {
         await page.waitForSelector(`#detail [data-theme-event="${event}"]`, { state: 'attached', timeout: T.step });
         if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id} ger sidscroll`);
       }
-      return 'Fem regionkort med typ, land och en kontrollpunkt vardera';
+      return 'Arton regionkort med typ, land och en kontrollpunkt vardera';
     } finally {
       await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
       await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
