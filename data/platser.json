@@ -1383921,7 +1383921,18 @@
     "wikidata",
     "wp-shaanxi"
    ],
-   "review": "source-checked"
+   "review": "source-checked",
+   "localStops": [
+    "person-qin-shi-huangdi",
+    "terrakottaarmen",
+    "te-i-han-yangling",
+    "chu-han-kriget",
+    "zhang-qian-sidenvagen",
+    "han-folkrakningen-ar-2",
+    "polospelare-i-zhanghuais-grav",
+    "jordbavningen-i-shaanxi-1556",
+    "torkan-i-shaanxi-1627"
+   ]
   },
   {
    "id": "shanxi",
