@@ -468,6 +468,7 @@ function lineageHtml(v, canFollowPlace) {
       ${v.predecessors?.length ? `<dt>${esc(ui('facts.lineage.predecessors'))}</dt><dd>${names(v.predecessors)}</dd>` : ''}
       ${v.successors?.length ? `<dt>${esc(ui('facts.lineage.successors'))}</dt><dd>${names(v.successors)}</dd>` : ''}
     </dl>
+    ${v.predecessors?.length || v.successors?.length ? `<p class="lineage-tree-row"><button type="button" class="chip-btn lineage-tree-btn" data-lineage-tree aria-haspopup="dialog">${esc(ui('lineage.open'))}</button></p>` : ''}
     ${v.note ? `<p class="lineage-note">${esc(t(v.note))}</p>` : ''}
     <p class="lineage-note"><span class="review-badge ${rv.cls}">${esc(reviewLabel(v.review, Number.isFinite(v.founded) ? 'Årtal och efterträdare' : 'Föregångare och efterföljare'))}</span></p>`;
 }
@@ -1390,6 +1391,8 @@ export class Panel {
       box?.querySelector('h4')?.focus({ preventScroll: true });
     });
     for (const b of this.detail.querySelectorAll('[data-follow-place]')) b.addEventListener('click', () => this.onFollowPlace?.(b.dataset.followPlace));
+    // Släktträdet (#3782, beslut 2026-12-15-slaktrad-alternativ-b): ett eget ark; knappen finns bara när riket har föregångare eller efterföljare
+    this.detail.querySelector('[data-lineage-tree]')?.addEventListener('click', ev => this.onLineageTree?.({ name, group: empireId, lineage, opener: ev.currentTarget }));
     for (const b of this.detail.querySelectorAll('[data-goto]')) b.addEventListener('click', () => this.onSelect(b.dataset.goto));
     for (const b of this.detail.querySelectorAll('[data-year]')) b.addEventListener('click', () => this.onYear(Number(b.dataset.year)));
     this.bindLinks();
