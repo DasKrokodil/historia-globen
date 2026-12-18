@@ -9855,6 +9855,8 @@
     {"id": "wp-bandiagara-escarpment", "title": "Bandiagara Escarpment – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bandiagara_Escarpment", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-aswan-low-dam", "title": "Aswan Low Dam – Wikipedia", "url": "https://en.wikipedia.org/wiki/Aswan_Low_Dam", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-battle-of-lake-khasan", "title": "Battle of Lake Khasan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Lake_Khasan", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "oliveira-2023-camp-ete", "title": "Oliveira, A. L. m.fl. (2023): New U–Pb geochronology for the Central Atlantic Magmatic Province, critical reevaluation of high-precision ages and their impact on the end-Triassic extinction event. Scientific Reports 13 (PMC10073112)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10073112/", "license": "CC BY 4.0", "checked": "2026-12-18"},
+    {"id": "yang-2025-neoproterozoic-timescale", "title": "Yang, C., Bowyer, F. T., Condon, D. J. m.fl. (2025): High-precision CA-ID-TIMS zircon U-Pb geochronology: a review of the Neoproterozoic time scale. National Science Review 12(9) (PMC12342614)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12342614/", "license": "CC BY 4.0", "checked": "2026-12-18"},
     { "id": "wp-guangdong", "title": "Guangdong – Wikipedia", "url": "https://en.wikipedia.org/wiki/Guangdong", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
     { "id": "wp-zhejiang", "title": "Zhejiang – Wikipedia", "url": "https://en.wikipedia.org/wiki/Zhejiang", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
     { "id": "wp-shaanxi", "title": "Shaanxi – Wikipedia", "url": "https://en.wikipedia.org/wiki/Shaanxi", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
@@ -9871,8 +9873,6 @@
     {"id": "wp-bratislava-region", "title": "Bratislava Region – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bratislava_Region", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-presov-region", "title": "Prešov Region – Wikipedia", "url": "https://en.wikipedia.org/wiki/Pre%C5%A1ov_Region", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-masovian-voivodeship", "title": "Masovian Voivodeship – Wikipedia", "url": "https://en.wikipedia.org/wiki/Masovian_Voivodeship", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-silesian-voivodeship", "title": "Silesian Voivodeship – Wikipedia", "url": "https://en.wikipedia.org/wiki/Silesian_Voivodeship", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "oliveira-2023-camp-ete", "title": "Oliveira, A. L. m.fl. (2023): New U–Pb geochronology for the Central Atlantic Magmatic Province, critical reevaluation of high-precision ages and their impact on the end-Triassic extinction event. Scientific Reports 13 (PMC10073112)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10073112/", "license": "CC BY 4.0", "checked": "2026-12-18"},
-    {"id": "yang-2025-neoproterozoic-timescale", "title": "Yang, C., Bowyer, F. T., Condon, D. J. m.fl. (2025): High-precision CA-ID-TIMS zircon U-Pb geochronology: a review of the Neoproterozoic time scale. National Science Review 12(9) (PMC12342614)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12342614/", "license": "CC BY 4.0", "checked": "2026-12-18"}
+    {"id": "wp-silesian-voivodeship", "title": "Silesian Voivodeship – Wikipedia", "url": "https://en.wikipedia.org/wiki/Silesian_Voivodeship", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }
