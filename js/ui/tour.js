@@ -64,6 +64,7 @@ export class TourPlayer {
       return !problems.length && isVisibleReview(tour.review);
     });
     this.tour = null; this.index = 0; this.target = null; this.opener = null; this.huntHidden = false; this.stepVersion = 0; this.ending = false; this.finishing = false;
+    this.doneTasks = new Set(); this.picked = null; // klara uppgifter i resan (steg-id) och valt svar i steget (#2625)
     this.button.hidden = !this.tours.length;
     if (!this.tours.length) return;
 
@@ -91,6 +92,7 @@ export class TourPlayer {
     this.closeBtn.addEventListener('click', () => this.end());
     this.endBtn?.addEventListener('click', () => (this.ending ? this.restart() : this.end()));
     this.setupMore();
+    this.setupTask();
     this.read.addEventListener('click', () => {
       const s = this.step;
       if (s?.open) app.select(s.open, false);
@@ -104,6 +106,7 @@ export class TourPlayer {
     // Fortsätt i pausraden och spelknappen: nästa steg. Är det nära i tiden spelas tiden fram dit (change nedan).
     timeline.addEventListener('beforeplay', e => {
       if (!this.tour || this.last) return;
+      if (this.taskPending) { e.preventDefault(); return; } // ingen väg förbi en uppgift som inte är klar (#2625)
       const next = this.tour.steps[this.index + 1];
       const gap = next.at - timeline.year;
       if (gap > 0 && gap / timeline.yearsPerSecond <= PLAY_SECONDS) { this.target = this.index + 1; return; }
@@ -111,6 +114,7 @@ export class TourPlayer {
       this.go(this.index + 1);
     });
     timeline.addEventListener('change', () => {
+      this.checkTask();
       if (!this.tour || this.target == null || !timeline.playing) return;
       if (timeline.year >= this.tour.steps[this.target].at) this.go(this.target);
     });
@@ -129,15 +133,17 @@ export class TourPlayer {
   get step() { return this.tour?.steps[this.index] ?? null; }
   get last() { return !!this.tour && this.index >= this.tour.steps.length - 1; }
   get active() { return !!this.tour; }
+  /** Pågår en resa (#2625)? Då är jakten och lektionsstart inte valbara (js/ui/teacher.js). */
+  get onTrip() { return this.tour?.group === 'resa'; }
 
   /**
    * Menyn (#1573, ersätter gruppen "Hur föll det?" från #1280): turerna ligger under rubriker (Källkritik, Krig, Samtidigt i
-   * världen, Hur föll det?), en tät rad per tur. Raden fälls ut med sammanfattningen och startknapparna. Gruppen kommer ur turens
+   * världen, Hur föll det?, Resor genom tiden #2625), en tät rad per tur. Raden fälls ut med sammanfattningen och startknapparna. Gruppen kommer ur turens
    * fält group, annars ur war (krig) och empire (fall). Saknas rubrikerna i registret står alla turer i registrets ordning, utan grupp.
    */
   buildMenu() {
     const groupOf = tour => tour.group ?? (tour.empire ? 'fall' : tour.war ? 'krig' : null);
-    const order = ['kallkritik', 'krig', 'tid', 'fall'];
+    const order = ['kallkritik', 'krig', 'tid', 'fall', 'resa'];
     const heading = id => t(this.labels[`group-${id}`]);
     const grouped = order.every(id => heading(id));
     const rows = [];
@@ -276,10 +282,18 @@ export class TourPlayer {
    * Startar turen med id, vid steget stepId om det finns (en länk med t och s, #736), annars vid första steget.
    * Besökarens lager, fokus och kamera sparas, så att Avsluta kan återställa dem. Ger false för en okänd tur.
    */
-  start(id, opener = null, stepId = null) {
+  start(id, opener = null, stepId = null, confirmed = false) {
     const tour = this.tours.find(x => x.id === id);
     if (!tour) return false;
     const { app } = this;
+    // En resa börjar inte tyst över en jakt eller lektion som pågår (#2625): två val, Avsluta det du gör och börja resan eller Tillbaka (Stäng)
+    if (tour.group === 'resa' && !confirmed && (app.hunt?.active || app.lesson?.active) && app.linkNotice) {
+      app.linkNotice.showText(ui('tour.trip.confirm'), {
+        ms: 60000,
+        action: { label: ui('tour.trip.endAndStart'), run: () => { if (app.lesson?.active) this.end(); app.hunt?.end(false); this.start(id, opener, stepId, true); } },
+      });
+      return false;
+    }
     // Läget Tur börjar (#893): ögonblicksbilden tas bara när ingen tur pågår, och ett fokus slutar (MODE_RULES i js/state.js)
     const hadFocus = !!app.focusKey();
     if (app.store) app.store.enter('tur', this.tour ? null : app.snapshot());
@@ -287,12 +301,14 @@ export class TourPlayer {
     if (hadFocus && app.lesson?.active) app.lesson.applyLock(); // endFocus släpper tidslåset (#795)
     // Turen visar alla händelser i turens år (#1181). Spara vyn först ovan; end återställer urvalet efter lagren.
     app.layers.setTag(null);
+    if (tour.group === 'resa') stepId = null; // s= i en delad länk ignoreras för en resa, så att en länk inte kan hoppa över uppgifter (#2625)
+    if (this.tour?.id !== tour.id) this.doneTasks = new Set();
     this.tour = tour; this.opener = opener; this.target = null;
     this.name.textContent = t(tour.title);
     this.card.hidden = false;
     app.root.classList.add('touring');
     this.go(this.stepIndex(stepId));
-    requestAnimationFrame(() => this.next.focus({ preventScroll: true }));
+    if (tour.group !== 'resa') requestAnimationFrame(() => this.next.focus({ preventScroll: true })); // en resa lägger fokus på rubriken (go)
     return true;
   }
 
@@ -311,7 +327,12 @@ export class TourPlayer {
     const step = this.step;
     timeline.pause();
     this.setLayers(app.lesson?.layers ?? step.layers); // en lektion kan låsa lagren för hela turen (#795)
-    timeline.year = step.at;
+    // En uppgift som inte är klar (#2625): goToYear låter året stå kvar tills barnet har tryckt, och openEvent öppnar inte faktarutan åt barnet
+    const pending = !!step.task && !this.doneTasks.has(step.id);
+    const holdYear = pending && step.task.kind === 'goToYear', holdOpen = pending && step.task.kind === 'openEvent';
+    this.picked = null;
+    this.card.classList.toggle('is-resa', this.tour.group === 'resa');
+    if (!holdYear) timeline.year = step.at;
     // Faktarutan först (den flyttar kameran till händelsen), sedan stegets egen kamera
     // I smal skärm markeras händelsen bara på globen (krigets händelser syns annars inte utzoomat), och
     // faktarutan öppnas med "Läs om händelsen", så att arket inte täcker kortet
@@ -322,7 +343,7 @@ export class TourPlayer {
     if (step.line) app.places?.lineStep({ file: step.line.file, label: t(step.line.label), current: () => this.stepVersion === stepVersion });
     this.card.dataset.line = step.line ? step.line.file : '';
     this.card.dataset.mark = step.mark ? t(step.mark.label) : ''; // för webbläsartestet
-    if (step.open && !app.narrow.matches) app.select(step.open, false);
+    if (step.open && !app.narrow.matches && !holdOpen) app.select(step.open, false);
     else if (step.open) app.mark(step.open);
     else app.select(null, false);
     // Ett steg med en plats (#1163): konturen på kartan och, utom i smal skärm, platsens kort (inget Fokus, turen pågår)
@@ -351,10 +372,11 @@ export class TourPlayer {
     this.read.hidden = !step.open && !step.place;
     this.read.textContent = this.readLabel(step);
     this.back.hidden = this.index === 0;
-    if (this.endBtn) { this.endBtn.hidden = this.last; this.endBtn.textContent = t(this.labels.end); } // sista steget: Klar öppnar slutkortet (#1866)
+    if (this.endBtn) { this.endBtn.hidden = this.last; this.endBtn.textContent = this.tour.group === 'resa' ? ui('tour.endTrip') : t(this.labels.end); } // sista steget: Klar öppnar slutkortet (#1866)
     this.next.textContent = this.last ? t(this.labels.done) : `${t(this.labels.next)} →`;
     // I en lektion står slutkortet (uppdragslänkarna) kvar efter sista steget och Klar avslutar lektionen (#1861, som Lämna lektionen i bandet)
     this.next.hidden = false;
+    this.renderTask(step);
     app.lesson?.renderEnd(this.last);
     // Pausraden visar turen och läses upp; Fortsätt där går till nästa steg (beforeplay ovan)
     // Pausraden säger också varför tidsknapparna är låsta (#1280)
@@ -366,7 +388,7 @@ export class TourPlayer {
     // Kortet som steget öppnar på dator (en händelse eller en plats) säger sin rubrik när det öppnas (main.js, prioritet 2) och tog förut bort
     // stegets text. Nu sägs stegets text och kortets rubrik som en enda uppläsning ("Steg 2 av 3. Platsen. Plats: Grönland", #1464).
     // En händelses kort öppnas direkt, en plats laddas först (showPlace): uppläsningen väntar då tills kortet har öppnats.
-    const cardOpens = !app.narrow.matches && !!(step.open || step.place);
+    const cardOpens = !app.narrow.matches && !!((step.open && !holdOpen) || step.place);
     const speak = heading => {
       const text = sentences([say, heading, end]);
       // Prioritet 3 för slutannonsen (#878): den ska inte tappas när slutstegets faktaruta, som har prioritet 2 i statusraden (#1419), öppnas samtidigt
@@ -378,6 +400,123 @@ export class TourPlayer {
     else if (step.open && cardOpens) speak(this.cardHeading());
     else if (this.last) speak('');
     this.updateMore();
+    // En resa (#2625): fokus på rubriken vid stegbyte, när innehållet är ritat. Kortets namn är reserv när steget saknar rubrik (och det är dolt i smal skärm).
+    if (this.tour.group === 'resa') requestAnimationFrame(() => {
+      if (!this.tour || this.stepVersion !== stepVersion || this.ending) return;
+      const target = !this.title.hidden ? this.title : this.name.offsetParent ? this.name : this.progress;
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    });
+  }
+
+  /** Uppgiften i steget väntar på barnet (#2625): Fortsätt och spelknappen går inte vidare. */
+  get taskPending() { const s = this.step; return !!s?.task && !this.doneTasks.has(s.id); }
+
+  /** Knyter uppgiftens delar i kortet (index.html) till spelaren: årsknappen, svaren, ledtråden och faktarutan som kan göra en uppgift klar. */
+  setupTask() {
+    const $ = id => document.getElementById(id);
+    this.taskEls = { box: $('tour-task'), prompt: $('tour-task-prompt'), year: $('tour-task-year'), choices: $('tour-task-choices'), hintBtn: $('tour-task-hint-btn'), hint: $('tour-task-hint'), feedback: $('tour-task-feedback') };
+    const e = this.taskEls;
+    if (!e.box) return;
+    e.year.addEventListener('click', () => {
+      const s = this.step;
+      if (!this.taskPending || s.task.kind !== 'goToYear') return;
+      this.app.timeline.year = s.at;
+      this.checkTask();
+    });
+    e.hintBtn.addEventListener('click', () => {
+      e.hint.hidden = false; e.hintBtn.hidden = true;
+      e.hint.focus({ preventScroll: true });
+    });
+    // Faktarutan som öppnas (klick på markören eller Läs om händelsen) gör en openEvent-uppgift klar
+    const detail = $('detail');
+    if (detail && typeof MutationObserver === 'function') new MutationObserver(() => this.checkTask()).observe(detail, { attributes: true, attributeFilter: ['hidden', 'data-event-id'] });
+  }
+
+  /** Är uppgiften i steget klar nu? goToYear: tidslinjen visar stegets år. openEvent: faktarutan för stegets händelse är öppen. */
+  checkTask() {
+    if (!this.tour || !this.taskPending) return;
+    const s = this.step, kind = s.task.kind;
+    if (kind === 'goToYear' && Math.round(this.app.timeline.year) === Math.round(s.at)) this.completeTask(s);
+    else if (kind === 'openEvent') {
+      const d = document.getElementById('detail');
+      if (d && !d.hidden && d.dataset.eventId === s.open) this.completeTask(s);
+    }
+  }
+
+  completeTask(step) {
+    if (this.doneTasks.has(step.id)) return;
+    this.doneTasks.add(step.id);
+    this.renderTask(step, true);
+    if (step.task.kind !== 'answerFromChoices') requestAnimationFrame(() => { if (this.step === step && !this.next.hidden) this.next.focus({ preventScroll: true }); });
+    this.updateMore();
+  }
+
+  /**
+   * Ritar uppgiften i kortet (#2625). Fortsätt (Nästa/Klar) visas först när uppgiften är klar. Rätt svar avgörs av id (task.correct), aldrig
+   * av ordning eller text. Valt svar märks med ordet Valt och en ram, rätt svar med Rätt. Återkopplingen läses upp (aria-live) och sparar ingenting.
+   * live: true när uppgiften just blev klar (rätt svar eller gjord handling), så att återkopplingen sägs; annars ritas den tyst.
+   */
+  renderTask(step, live = false) {
+    const e = this.taskEls, task = step.task;
+    if (!e?.box) return;
+    const done = this.doneTasks.has(step.id);
+    e.box.hidden = !task;
+    this.next.hidden = !!task && !done;
+    if (!task) { e.feedback.textContent = ''; return; }
+    e.prompt.textContent = t(task.prompt);
+    e.year.hidden = task.kind !== 'goToYear';
+    e.year.textContent = ui('tour.task.goYear', { year: formatYear(Math.round(step.at)) });
+    e.year.setAttribute('aria-disabled', String(done));
+    e.choices.hidden = task.kind !== 'answerFromChoices';
+    if (task.kind === 'answerFromChoices') {
+      const buttons = (task.choices ?? []).map(c => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'tour-choice'; b.dataset.choice = c.id;
+        const label = document.createElement('span'); label.className = 'tour-choice-text'; label.textContent = t(c.text);
+        const mark = document.createElement('span'); mark.className = 'tour-choice-mark';
+        b.append(label, mark);
+        b.addEventListener('click', () => this.pick(step, c.id));
+        return b;
+      });
+      e.choices.replaceChildren(...buttons);
+      if (done) this.picked = task.correct;
+      this.markChoices(step);
+    } else e.choices.replaceChildren();
+    e.hintBtn.hidden = !task.hint || done;
+    e.hint.hidden = true; e.hint.textContent = task.hint ? t(task.hint) : '';
+    const feedback = this.doneText(step);
+    const put = () => { if (this.step === step) e.feedback.textContent = done ? feedback : ''; };
+    if (live) requestAnimationFrame(put); else put();
+  }
+
+  /** Texten när uppgiften är klar: gjort-raden, och för ett svar förklaringen med källornas namn. */
+  doneText(step) {
+    const task = step.task;
+    if (task.kind === 'goToYear') return ui('tour.task.doneYear', { year: formatYear(Math.round(step.at)) });
+    if (task.kind === 'openEvent') return ui('tour.task.doneEvent');
+    const src = (task.explain?.sources ?? []).map(id => this.app.srcById?.[id]).filter(Boolean).map(x => (typeof x.title === 'string' ? x.title : t(x.title)));
+    return [ui('tour.task.right'), t(task.explain?.text), src.length ? `${ui('tour.task.sources')}: ${src.join('; ')}.` : '', ui('tour.task.goOn')].filter(Boolean).join(' ');
+  }
+
+  /** Ett tryck på ett svar. Fel svar är ingen straff: en vänlig rad, inget sparas, inga poäng. */
+  pick(step, id) {
+    if (!this.taskPending || this.step !== step) return;
+    this.picked = id;
+    this.markChoices(step);
+    if (id === step.task.correct) this.completeTask(step);
+    else this.taskEls.feedback.textContent = ui('tour.task.retry');
+  }
+
+  /** Markerar valt svar (ordet Valt, ram och aria-pressed) och, när uppgiften är klar, rätt svar (ordet Rätt). Aldrig bara med färg. */
+  markChoices(step) {
+    const done = this.doneTasks.has(step.id);
+    for (const b of this.taskEls.choices.children) {
+      const picked = b.dataset.choice === this.picked;
+      b.setAttribute('aria-pressed', String(picked));
+      b.setAttribute('aria-disabled', String(done));
+      b.querySelector('.tour-choice-mark').textContent = picked ? (done ? ui('tour.task.correct') : ui('tour.task.chosen')) : '';
+    }
   }
 
   /**
@@ -416,7 +555,7 @@ export class TourPlayer {
     document.getElementById('tour-endcard-lead').textContent = lead;
     const body = document.getElementById('tour-endcard-body');
     if (takeaways) body.innerHTML = takeaways; // krigets punkter ersätter stegens rubriker när de finns
-    else body.replaceChildren(this.recapList(tour));
+    else body.replaceChildren(...(tour.group === 'resa' ? [this.badge(tour)] : []), this.recapList(tour));
     document.getElementById('tour-endcard').hidden = false;
     this.back.hidden = false;
     this.next.hidden = false;
@@ -426,6 +565,20 @@ export class TourPlayer {
     this.title.focus({ preventScroll: true });
     this.lift();
     this.updateMore();
+  }
+
+  /** Passmärket (#2625): gränssnitt, inget datafält och ingen bild. Visas bara när alla uppgifter i resan är klara. */
+  badge(tour) {
+    const all = tour.steps.filter(x => x.task).every(x => this.doneTasks.has(x.id));
+    const box = document.createElement('div');
+    box.className = 'tour-badge'; box.hidden = !all;
+    const icon = document.createElement('span'); icon.className = 'tour-badge-icon'; icon.setAttribute('aria-hidden', 'true'); icon.textContent = '★';
+    const text = document.createElement('span');
+    const title = document.createElement('span'); title.className = 'tour-badge-title'; title.textContent = ui('tour.badge', { title: t(tour.title) });
+    const note = document.createElement('span'); note.className = 'tour-badge-note'; note.textContent = ui('tour.badgeNote');
+    text.append(title, note);
+    box.append(icon, text);
+    return box;
   }
 
   /** Slutkortets lista: stegens rubriker i turens ordning, med stegets status (#499) som punkt när den finns. Inget annat än det turen redan säger. */

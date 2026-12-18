@@ -683,7 +683,7 @@
       <button id="tour-close" class="panel-x" type="button" aria-label="Avsluta turen" data-i18n-aria-label="tour.close" hidden>×</button>
     </div>
     <div id="tour-meter" class="tour-meter" aria-hidden="true"></div>
-    <h2 id="tour-name" class="tour-name"></h2>
+    <h2 id="tour-name" class="tour-name" tabindex="-1"></h2>
     <p id="tour-chapter" class="tour-chapter" hidden></p>
     <div id="tour-headrow" class="tour-headrow">
       <h3 id="tour-title" class="tour-title" tabindex="-1"></h3>
@@ -698,6 +698,16 @@
     </figure>
     <div id="tour-text" class="tour-text"></div>
     <div id="tour-question" class="tour-question" hidden><span id="tour-question-label" class="tour-question-label"></span> <span id="tour-question-text"></span></div>
+    <!-- Uppgiften i en resa (#2625): bara ett steg med task visar den. Fortsätt (Nästa) visas först när uppgiften är klar. -->
+    <div id="tour-task" class="tour-task" hidden>
+      <p id="tour-task-label" class="tour-task-label" data-i18n="tour.task.label">Uppgift</p>
+      <p id="tour-task-prompt" class="tour-task-prompt"></p>
+      <button id="tour-task-year" class="tour-task-year" type="button" hidden></button>
+      <div id="tour-task-choices" class="tour-task-choices" role="group" aria-labelledby="tour-task-prompt" hidden></div>
+      <button id="tour-task-hint-btn" class="link-btn tour-task-hint-btn" type="button" data-i18n="tour.task.hint" hidden>Visa en ledtråd</button>
+      <p id="tour-task-hint" class="tour-task-hint" tabindex="-1" hidden></p>
+      <p id="tour-task-feedback" class="tour-task-feedback" role="status" aria-live="polite"></p>
+    </div>
     <div class="tour-links">
       <button id="tour-read" class="link-btn" type="button" aria-controls="detail"></button>
       <button id="tour-sources" class="link-btn" type="button"></button>

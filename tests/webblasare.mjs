@@ -24990,6 +24990,138 @@ async function run(browser, vp) {
     }
   });
 
+  // Resespelet (#2625, beslut 2026-12-11): uppgifterna i ett steg, Fortsätt först när de är klara, fokus på rubriken, Avsluta resan och passmärket.
+  // Resan är en provtur som läggs in i turlistan med route (ingen riktig resa finns än); händelsen och källan är riktiga (columbus, wp-columbus).
+  const allaSprak = x => ({ sv: x, en: `${x} (en)`, de: `${x} (de)`, es: `${x} (es)`, fr: `${x} (fr)` });
+  const resaTour = () => ({
+    schema: 'historia-globen/tur@1', version: 1, id: 'test-resa', title: { sv: 'Provresa' }, group: 'resa', review: 'source-checked',
+    steps: [
+      { id: 'steg-1', at: 1492, camera: { lat: 25, lon: -74, zoom: 1.6 }, title: { sv: 'Biljetten' }, text: { sv: 'Du får en biljett.' }, layers: ['events'], sources: ['wp-columbus'],
+        task: { kind: 'goToYear', prompt: allaSprak('Tryck på biljettens år.'), hint: allaSprak('Året står på knappen.') } },
+      { id: 'steg-2', at: 1492, camera: { lat: 24, lon: -74.5, zoom: 2.2 }, title: { sv: 'Händelsen' }, text: { sv: 'Öppna händelsen.' }, layers: ['events'], open: 'columbus', sources: ['wp-columbus'],
+        task: { kind: 'openEvent', prompt: allaSprak('Öppna händelsen.') } },
+      { id: 'steg-3', at: 1492, camera: { lat: 24, lon: -74.5, zoom: 2.2 }, title: { sv: 'Frågan' }, text: { sv: 'Svara på frågan.' }, layers: ['events'], open: 'columbus', sources: ['wp-columbus'],
+        task: { kind: 'answerFromChoices', prompt: allaSprak('Vilket svar är rätt?'), choices: [{ id: 'a', text: allaSprak('Svar A') }, { id: 'b', text: allaSprak('Svar B') }, { id: 'c', text: allaSprak('Svar C') }], correct: 'b',
+          explain: { text: allaSprak('Därför är B rätt.'), sources: ['wp-columbus'] } } },
+    ],
+  });
+  await check('resespelet: uppgifter, Fortsätt först när de är klara, fokus på rubriken och passmärke (#2625)', async () => {
+    const t = await touchPage();
+    const { tp, tctx, errs } = t;
+    try {
+      await tp.route('**/data/turer/index.json', async r => {
+        const j = await (await r.fetch()).json();
+        await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ...j, tours: [...j.tours, 'test-resa'] }) });
+      });
+      await tp.route('**/data/turer/test-resa.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(resaTour()) }));
+      // s=steg-3 ska ignoreras för en resa: den börjar alltid vid steg 1
+      await tp.goto(`${BASE}?ny=resa2625#t=test-resa&s=steg-3`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      const stepIs = n => tp.waitForFunction(x => new RegExp(`^Steg ${x} av 3$`).test(document.getElementById('tour-progress').textContent.trim()), n, { timeout: T.step });
+      const yearNow = () => tp.textContent('#year-big').then(x => x.trim());
+      const focusId = () => tp.evaluate(() => document.activeElement?.id || '');
+      await stepIs(1);
+      if (!(await tp.isVisible('#tour-task'))) throw new Error('uppgiften syns inte i steg 1');
+      if (!(await tp.isHidden('#tour-next'))) throw new Error('Nästa syns innan uppgiften är klar');
+      if ((await yearNow()) === '1492') throw new Error('året flyttades av steget till 1492; det ska stå kvar tills barnet trycker');
+      await tp.waitForFunction(() => ['tour-title', 'tour-name'].includes(document.activeElement?.id), null, { timeout: T.step });
+      if (!/Provresa|Biljetten/.test(await tp.evaluate(() => document.activeElement.textContent))) throw new Error('fokus ligger inte på rubriken');
+      if (!/Avsluta resan/.test(await tp.textContent('#tour-end'))) throw new Error(`utgången heter ${await tp.textContent('#tour-end')}, inte Avsluta resan`);
+      // Ledtråden visas först på begäran
+      if (await tp.isVisible('#tour-task-hint')) throw new Error('ledtråden syns innan man bett om den');
+      await tp.click('#tour-task-hint-btn');
+      await tp.waitForSelector('#tour-task-hint', { state: 'visible', timeout: T.step });
+      // Tryck på årsknappen: tidslinjen visar stegets år, uppgiften är klar och Nästa finns
+      const year = await tp.locator('#tour-task-year').boundingBox();
+      if (!year || year.height < 44) throw new Error(`årsknappen är lägre än 44 px (${year?.height})`);
+      await tp.click('#tour-task-year');
+      await tp.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1492', null, { timeout: T.step });
+      await tp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      if (!/1492/.test(await tp.textContent('#tour-task-feedback'))) throw new Error('återkopplingen säger inte att året är nått');
+      if (await tp.getAttribute('#tour-task-feedback', 'aria-live') !== 'polite') throw new Error('återkopplingen är inte aria-live polite');
+      await tp.click('#tour-next');
+      // Steg 2: händelsen öppnas inte av sig själv; markören eller Läs om händelsen gör uppgiften klar
+      await stepIs(2);
+      await tp.waitForFunction(() => ['tour-title', 'tour-name'].includes(document.activeElement?.id), null, { timeout: T.step });
+      if (!(await tp.isHidden('#detail'))) throw new Error('faktarutan öppnades av sig själv i ett openEvent-steg');
+      if (!(await tp.isHidden('#tour-next'))) throw new Error('Nästa syns innan händelsen är öppnad');
+      await tp.waitForSelector('#tour-read', { state: 'visible', timeout: T.step });
+      await tp.click('#tour-read');
+      await tp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
+      if (narrowVp) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
+      await tp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      await tp.click('#tour-next');
+      // Steg 3: fel svar ger en vänlig rad och ingen Fortsätt; rätt svar (avgörs av id) ger förklaring, Rätt och Fortsätt (Klar)
+      await stepIs(3);
+      if (narrowVp) { await tp.click('#tour-read'); if (await tp.isHidden('#detail')) throw new Error('Läs om händelsen öppnade ingen faktaruta'); await tp.click('#detail [data-close]'); }
+      const choices = tp.locator('#tour-task-choices .tour-choice');
+      if ((await choices.count()) !== 3) throw new Error(`${await choices.count()} svar, inte 3`);
+      for (let i = 0; i < 3; i++) { const b = await choices.nth(i).boundingBox(); if (!b || b.height < 44) throw new Error(`svar ${i + 1} är lägre än 44 px`); }
+      await tp.click('#tour-task-choices [data-choice="a"]');
+      await tp.waitForFunction(() => /Inte riktigt/.test(document.getElementById('tour-task-feedback').textContent), null, { timeout: T.step });
+      if (!/Valt/.test(await tp.textContent('#tour-task-choices [data-choice="a"]'))) throw new Error('valt svar märks inte med ordet Valt');
+      if (await tp.getAttribute('#tour-task-choices [data-choice="a"]', 'aria-pressed') !== 'true') throw new Error('valt svar har inte aria-pressed');
+      if (!(await tp.isHidden('#tour-next'))) throw new Error('Klar syns efter ett fel svar');
+      await tp.click('#tour-task-choices [data-choice="b"]');
+      await tp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      const fb = await tp.textContent('#tour-task-feedback');
+      if (!/Rätt!/.test(fb) || !/Därför är B rätt/.test(fb)) throw new Error(`förklaringen saknas: ${fb}`);
+      if (!/Rätt/.test(await tp.textContent('#tour-task-choices [data-choice="b"]'))) throw new Error('rätt svar märks inte med ordet Rätt');
+      // Slutkortet har passmärket när alla uppgifter är klara
+      await tp.click('#tour-next');
+      await tp.waitForSelector('#tour-endcard:not([hidden])', { timeout: T.step });
+      if (!(await tp.isVisible('.tour-badge'))) throw new Error('passmärket syns inte på slutkortet');
+      if (!/Passmärke: Provresa/.test(await tp.textContent('.tour-badge'))) throw new Error(`passmärkets text: ${await tp.textContent('.tour-badge')}`);
+      await tp.click('#tour-next'); // Stäng
+      await tp.waitForSelector('#tour-card', { state: 'hidden', timeout: T.step });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error('horisontell scroll efter resan');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'tre uppgifter, Fortsätt först när de är klara, rubriken får fokus, passmärke på slutkortet';
+    } finally { await tctx.close(); }
+  });
+
+  // Resespelet (#2625): en resa börjar inte tyst över en jakt (två val), och under en resa är jakten inte valbar och knappen säger varför.
+  await check('resespelet: en resa börjar inte tyst över en jakt, och jakten är inte valbar under en resa (#2625)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route('**/data/turer/index.json', async r => {
+        const j = await (await r.fetch()).json();
+        await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ...j, tours: [...j.tours, 'test-resa'] }) });
+      });
+      await tp.route('**/data/turer/test-resa.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(resaTour()) }));
+      await tp.goto(`${BASE}?ny=resa2625b`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const visa = async sel => {
+        if (await tp.isVisible(sel)) return;
+        if (await tp.isVisible('#more-toggle')) await tp.click('#more-toggle'); else if (await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      };
+      const openTeacher = async () => { await visa('#btn-teacher'); await tp.click('#btn-teacher', { timeout: T.step }); await tp.waitForSelector('#teacher', { state: 'visible', timeout: T.step }); };
+      const startResa = async () => {
+        await visa('#btn-tour');
+        await tp.click('#btn-tour');
+        await tp.click('#tour-menu details.tour-row[data-tour="test-resa"] > summary');
+        await tp.click('#tour-menu .tour-start-btn[data-tour="test-resa"]');
+      };
+      await openTeacher();
+      await tp.click('#teacher-hunt');
+      await tp.waitForSelector('#hunt', { state: 'visible', timeout: T.step });
+      await startResa();
+      await tp.waitForSelector('#link-notice-card', { state: 'visible', timeout: T.step });
+      if (!/Du håller på med något annat/.test(await tp.textContent('#link-notice-text'))) throw new Error(`beskedet säger: ${await tp.textContent('#link-notice-text')}`);
+      if (await tp.isVisible('#tour-card')) throw new Error('resan började tyst över jakten');
+      if (!/Avsluta det du gör och börja resan/.test(await tp.textContent('#link-notice-action'))) throw new Error('knappen i beskedet har fel text');
+      await tp.click('#link-notice-action');
+      await tp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      if (await tp.isVisible('#hunt')) throw new Error('jakten pågick kvar efter att resan börjat');
+      await openTeacher();
+      if (!(await tp.isDisabled('#teacher-hunt'))) throw new Error('jakten är valbar under en resa');
+      if (!/Inte under en resa/.test(await tp.textContent('#teacher-hunt'))) throw new Error(`knappen säger inte varför: ${await tp.textContent('#teacher-hunt')}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'beskedet med två val, jakten avslutas på begäran, och jakten är avstängd med förklaring under resan';
+    } finally { await tctx.close(); }
+  });
+
   // Språkbytet laddar om sidan även när adressen har en #-del (url-state.js, #501). Med location.assign() till
   // samma adress laddades sidan inte om: valet sparades men texterna stod kvar på svenska. Körs sist, eftersom
   // sidan laddas om, och återställer svenska efteråt.
