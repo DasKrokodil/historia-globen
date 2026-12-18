@@ -102,6 +102,10 @@
   "time.groupSep": ",",
   "time.millionYears.one": "{n} million years",
   "time.millionYears.other": "{n} million years",
+  "time.ma.ago.one": "about {n} million years ago",
+  "time.ma.ago.other": "about {n} million years ago",
+  "time.ma.yearsAgo": "about {n} years ago",
+  "time.ma.today": "today",
   "time.ce": "AD",
   "time.approx": "c. ",
   "time.ongoing": "{start}–ongoing",
@@ -1540,5 +1544,13 @@
   "theme.species.note": "This theme shows species, not events: the globe shows no event markers here. The map shows Human dispersal.",
   "theme.species.when": "Find: {span}",
   "theme.species.goYear": "Show the year of the find ({year})",
-  "theme.species.goStart": "Go to the start of the timeline ({year})"
+  "theme.species.goStart": "Go to the start of the timeline ({year})",
+  "theme.species.fossilEmpty": "No fossil image yet",
+  "theme.species.find": "The find",
+  "theme.species.dating": "Dating",
+  "theme.species.showInterp": "Show an interpretation of the appearance",
+  "theme.species.hideInterp": "Hide the interpretation of the appearance",
+  "theme.species.interpLabel": "INTERPRETATION",
+  "theme.species.interpEmpty": "There is no interpretation of this species’ appearance yet. When an image is added it will appear here, marked as an interpretation.",
+  "theme.species.interpStandard": "Illustration, interpretation, not a historical image"
 }

@@ -25486,6 +25486,40 @@ async function run(browser, vp) {
     }
   });
 
+  // Mars landningsplatser (#3739): Viking 1 och Curiosity har knappen Visa på Mars i de verkliga datan, och markören ligger på posten i rymd.json
+  // (längden 0–360° Ö i källan är omräknad till kartans −180 till 180, så Viking 1 ligger vänster om mitten och Curiosity höger om den).
+  await check('månvyn: Mars landningsplatser (#3739, #1527): Viking 1 och Curiosity har Visa på Mars och markören ligger på posten', async () => {
+    const doc = await (await context.request.get(`${BASE}data/rymd.json`)).json();
+    for (const [event, year] of [['viking-1-landar-pa-mars', 1976], ['curiosity-landar-i-galekratern', 2012], ['perseverance-landar-i-jezero', 2021], ['insight-landar-pa-elysium-planitia', 2018], ['tianwen-1-landar-i-utopia-planitia', 2021]]) {
+      const item = doc.items.find(i => i.eventId === event && i.body === 'mars');
+      if (!item) throw new Error(`${event} saknar post i rymd.json`);
+      const { mp, mpAw, errs, open } = await moonPage(`mars-${year}`, false, `y=${year}&l=events`);
+      try {
+        await mp.waitForSelector(`#event-list .event-btn[data-id="${event}"]`, { state: 'attached', timeout: T.step });
+        await open(event);
+        const btn = mp.locator('#detail [data-moon]');
+        await btn.waitFor({ state: 'visible', timeout: T.step });
+        if ((await btn.textContent()).trim() !== 'Visa på Mars') throw new Error(`${event}: knappen heter "${await btn.textContent()}"`);
+        await btn.click();
+        await mp.waitForFunction(() => { const i = document.querySelector('#moon-body .moon-img'); return i && i.complete && i.naturalWidth > 0 && !i.hidden; }, null, { timeout: T.step });
+        const got = await mp.evaluate(() => {
+          const f = document.querySelector('#moon-body [role="img"]'), m = document.querySelector('#moon-body .moon-marker');
+          const fr = f.getBoundingClientRect(), mr = m.getBoundingClientRect();
+          return { x: (mr.left + mr.width / 2 - fr.left) / fr.width, y: (mr.top + mr.height / 2 - fr.top) / fr.height,
+            band: document.querySelector('.moon-band').textContent, place: document.querySelector('#moon-body [data-moon-place]').textContent, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+        });
+        if (Math.abs(got.x - (item.coord[0] + 180) / 360) > 0.01 || Math.abs(got.y - (90 - item.coord[1]) / 180) > 0.01) throw new Error(`${event}: markören ligger fel: ${got.x.toFixed(3)}, ${got.y.toFixed(3)}`);
+        if (!/^Mars/.test(got.band) || !/Landningsplats/.test(got.place)) throw new Error(`${event}: ${JSON.stringify(got)}`);
+        if (got.overflow > 0) throw new Error(`${event}: horisontell scroll ${got.overflow} px`);
+        errs.push(...mpAw.settle());
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally {
+        await mp.close();
+      }
+    }
+    return 'Viking 1, Curiosity, Perseverance, InSight och Tianwen-1: knappen, bandet, platsen i listan och markören stämmer med posten (#3740 lade till de tre sista)';
+  });
+
   // #3722 (del av #1877, beslut 2026-12-15-forstudie-svar-1877 punkt 12): temat Människoarter. Artbrickor med märke (form och bokstav), alfabetiskt,
   // minst 44 px höga, aria-pressed, ett kort per vald art, och en art med fynd före reglagets början har noten och en knapp till tidslinjens början.
   await check('temat Människoarter: artbrickor med märke, aria-pressed, kort och fynd före tidslinjens början (#3722)', async () => {
@@ -25512,6 +25546,17 @@ async function run(browser, vp) {
         text: document.querySelector('#detail [data-species-card]').textContent, hidden: document.querySelector('#detail [data-species-card]').hidden }));
       if (card.hidden || card.pressed !== 1 || !card.text.includes('Neandertalare') || !card.text.includes('Bawa Yawan')) throw new Error(`kortet för Neandertalare: ${JSON.stringify(card)}`);
       if (card.text.includes('börjar före tidslinjens början')) throw new Error('Neandertalare har inget fynd före reglagets början');
+      // Artkortet (#3723): fossilplats, fynd, datering, källor och tolkningen bakom en knapp med etikett, streckad ram och standardtext
+      if (!card.text.includes('Fossilbild saknas än') || !card.text.includes('Fyndet') || !card.text.includes('Datering')) throw new Error(`artkortet saknar fossilplats, fynd eller datering: ${card.text}`);
+      const interp = await page.evaluate(() => { const b = document.querySelector('#detail [data-species-interp]'), box = document.getElementById(b.getAttribute('aria-controls'));
+        return { exp: b.getAttribute('aria-expanded'), hidden: box.hidden, src: document.querySelectorAll('#detail [data-species-card] .src a').length, label: box.querySelector('.species-interp-label')?.textContent,
+          dashed: box.querySelector('.species-interp-frame') && getComputedStyle(box.querySelector('.species-interp-frame')).borderTopStyle, caption: box.querySelector('.species-interp-caption')?.textContent }; });
+      if (interp.exp !== 'false' || !interp.hidden) throw new Error(`tolkningen ska vara dold från början: ${JSON.stringify(interp)}`);
+      if (!interp.src) throw new Error('artkortet saknar källänkar');
+      await page.locator('#detail [data-species-interp]').click();
+      const shown = await page.evaluate(() => { const b = document.querySelector('#detail [data-species-interp]'); const box = document.getElementById(b.getAttribute('aria-controls'));
+        return { exp: b.getAttribute('aria-expanded'), hidden: box.hidden, label: box.querySelector('.species-interp-label').textContent, dashed: getComputedStyle(box.querySelector('.species-interp-frame')).borderTopStyle, caption: box.querySelector('.species-interp-caption').textContent }; });
+      if (shown.exp !== 'true' || shown.hidden || shown.label !== 'TOLKNING' || shown.dashed !== 'dashed' || !shown.caption.startsWith('Illustration, tolkning, inte en historisk bild')) throw new Error(`tolkningen visas fel: ${JSON.stringify(shown)}`);
       await nean.click();
       if (!await page.evaluate(() => document.querySelector('#detail [data-species-card]').hidden)) throw new Error('kortet döljs inte när brickan trycks igen');
       await page.locator('#detail .species-chip', { hasText: 'Homo sapiens' }).click();
