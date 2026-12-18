@@ -1453,5 +1453,6 @@
   "speciesCompare.shape": "Kroppskontur",
   "speciesCompare.shapeCaption": "Kontur vid {cm} cm (spannets mitt)",
   "speciesCompare.shapeKey": "Schematiska konturer med samma kroppsform för alla arter, på samma längdskala (0–200 cm). Grå kontur: {label}. Färgad kontur: arten, skalad efter spannets mitt. Tabellens text gäller före bilden.",
-  "layers.domainOff": "Gäller inte jordens historia"
+  "layers.domainOff": "Gäller inte jordens historia",
+  "route.mode.ship": "Färdsätt: fartyg (källbelagt)"
 }
