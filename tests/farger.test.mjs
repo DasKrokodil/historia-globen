@@ -88,3 +88,16 @@ test('Lab-omvandlingen ger svart L=0 och vitt L=100', () => {
   assert.ok(Math.abs(lab([0, 0, 0])[0]) < 0.01);
   assert.ok(Math.abs(lab([255, 255, 255])[0] - 100) < 0.01);
 });
+
+// Egen form per kategori (#1931): varje par som ses ihop ofta och saknar ikon ska ha minst en form som skiljer, och två former får inte vara lika
+test('kategoriformer (#1931): de sju paren som annars blandas ihop har minst en form, och formerna är olika', async () => {
+  const { CAT_SHAPE } = await import('../js/model.js');
+  const PAREN = [['religion', 'vetenskap'], ['civilisationer', 'sport'], ['upptackter', 'kultur'], ['religion', 'klimat'], ['sport', 'ekonomi'], ['vetenskap', 'klimat'], ['civilisationer', 'ekonomi']];
+  for (const [a, b] of PAREN) {
+    assert.ok(CAT_SHAPE[a] || CAT_SHAPE[b], `${a}/${b} saknar form`);
+    assert.notEqual(CAT_SHAPE[a] ?? 'prick', CAT_SHAPE[b] ?? 'prick', `${a}/${b} har samma form`);
+  }
+  const former = Object.values(CAT_SHAPE);
+  assert.equal(new Set(former).size, former.length, 'varje form används av en kategori');
+  assert.ok(Object.keys(CAT_SHAPE).every(id => CATEGORIES.some(c => c.id === id)), 'formerna hör till riktiga kategorier');
+});

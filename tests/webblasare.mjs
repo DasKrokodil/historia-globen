@@ -26012,6 +26012,79 @@ async function runReducedMotion(browser) {
   }
 }
 
+// Egen form per kategori (#1931): kategorichipsen har formen i stället för pricken för fem kategorier, och markörens medalj ritas med samma form
+async function runCategoryShapes(browser) {
+  const context = await newTestContext(browser, { viewport: { width: 400, height: 800 } });
+  await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } });
+  const page = await context.newPage();
+  if (THREE_LOCAL) {
+    const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+    await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+    await page.route(u => isFont(u.href), r => r.abort());
+  }
+  try {
+    await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    const r = await page.evaluate(async () => {
+      const { CAT_SHAPE, CATEGORIES } = await import('./js/model.js');
+      const chips = Object.fromEntries(CATEGORIES.map(c => [c.id, [...document.querySelectorAll(`.filter[data-cat="${c.id}"] .dot`)].map(d => d.dataset.shape ?? null)]));
+      return { shapes: CAT_SHAPE, chips };
+    });
+    for (const [cat, shape] of Object.entries(r.shapes)) {
+      const have = r.chips[cat] ?? [];
+      if (have.length && have.some(x => x !== shape)) throw new Error(`chipet ${cat} har formen ${have.join(',')}, väntade ${shape}`);
+    }
+    const withShape = Object.keys(r.shapes).filter(c => (r.chips[c] ?? []).length).length;
+    const wrong = Object.entries(r.chips).filter(([c, v]) => !r.shapes[c] && v.some(x => x)).map(([c]) => c);
+    if (wrong.length) throw new Error(`kategorier utan form har fått en form: ${wrong.join(', ')}`);
+    return [{ name: 'kategoriformer', ok: true, ms: 0, note: `${withShape} kategorichips med form, övriga har pricken` }];
+  } catch (e) {
+    return [{ name: 'kategoriformer', ok: false, ms: 0, note: String(e.message).split('\n')[0] }];
+  } finally {
+    await context.close();
+  }
+}
+
+// Grafisk symbol (#3654): en händelse utan bild får en märkt symbolruta överst i faktarutan, aldrig en bild eller ett foto
+async function runGraphicSymbol(browser) {
+  const context = await newTestContext(browser, { viewport: { width: 1280, height: 800 } });
+  await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } });
+  const page = await context.newPage();
+  if (THREE_LOCAL) {
+    const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+    await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+    await page.route(u => isFont(u.href), r => r.abort());
+  }
+  try {
+    // Samtidigt-kortet har en reservruta för en bildlös händelse vid dessa år (samma år som reservrutekontrollen provar); det första som har en används
+    let opened = false;
+    await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    for (const y of [1861, 1839, 1791, 1895, 1948, 1879]) {
+      await page.click('#year-jump');
+      await page.fill('#jump-input', String(y));
+      await page.press('#jump-input', 'Enter');
+      await page.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === v, String(y), { timeout: T.step });
+      const reserve = page.locator('#ff-pics .ff-pic.ff-reserve').first();
+      if (await reserve.waitFor({ state: 'visible', timeout: 4000 }).then(() => true, () => false)) { await reserve.evaluate(el => el.click()); opened = true; break; }
+    }
+    if (!opened) throw new Error('hittade ingen bildlös händelse i Samtidigt-kortet att öppna');
+    await page.waitForSelector('#detail:not([hidden]) .detail-symbol', { state: 'visible', timeout: T.step });
+    const r = await page.evaluate(() => {
+      const d = document.getElementById('detail'), s = d.querySelector('.detail-symbol');
+      return { badge: s.querySelector('.detail-symbol-badge').textContent.trim(), hidden: s.getAttribute('aria-hidden'), alt: s.querySelector('img').getAttribute('alt'), fig: !!d.querySelector('.detail-fig'), h: Math.round(s.getBoundingClientRect().height) };
+    });
+    if (r.badge !== 'Grafisk symbol') throw new Error(`märket säger "${r.badge}"`);
+    if (r.hidden !== 'true' || r.alt !== '') throw new Error('symbolen är inte dold för skärmläsare');
+    if (r.fig) throw new Error('en bildlös händelse visar både symbol och bild');
+    return [{ name: 'grafisk symbol', ok: true, ms: 0, note: `symbolen märkt "${r.badge}", ${r.h} px hög` }];
+  } catch (e) {
+    return [{ name: 'grafisk symbol', ok: false, ms: 0, note: String(e.message).split('\n')[0] }];
+  } finally {
+    await context.close();
+  }
+}
+
 async function runPresentation(browser) {
   const results = [];
   const presentationUrl = new URL(BASE);
@@ -26156,6 +26229,18 @@ try {
   for (const r of MED_AVSNITT && wanted('presentationsläge') ? await runPresentation(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}${r.ms ? ` (${(r.ms / 1000).toFixed(1)} s)` : ''}`);
+  }
+  console.log('\nkategoriformer');
+  if (MED_AVSNITT && wanted('kategoriformer')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('kategoriformer') ? await runCategoryShapes(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\ngrafisk symbol');
+  if (MED_AVSNITT && wanted('grafisk symbol')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('grafisk symbol') ? await runGraphicSymbol(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
 } finally {
   await browser.close();
