@@ -225,6 +225,12 @@
       ]
     },
     {
+      "license": "CC BY (enligt sidans fotnot)",
+      "sourceIds": [
+        "owid-human-height"
+      ]
+    },
+    {
       "license": "CC BY 1.0",
       "sourceIds": [
         "commons-bild-kulturrevolutionen",
@@ -1971,6 +1977,7 @@
         "wp-bac-ninh-campaign",
         "wp-badami",
         "wp-badarian-culture",
+        "wp-baden-wurttemberg",
         "wp-baekje",
         "wp-baghdad",
         "wp-baghdad-governorate",
@@ -2110,6 +2117,7 @@
         "wp-battles-of-latrun",
         "wp-bauhaus",
         "wp-baumettes",
+        "wp-bavaria",
         "wp-baxian-caves",
         "wp-baysamun",
         "wp-before-present",
@@ -2229,6 +2237,7 @@
         "wp-bramble-cay-melomys",
         "wp-brasilia",
         "wp-bratislava",
+        "wp-bratislava-region",
         "wp-brattahlid",
         "wp-brazil",
         "wp-brazilian-gold-rush",
@@ -2720,6 +2729,7 @@
         "wp-dissolution-norway-sweden",
         "wp-dissolution-of-czechoslovakia",
         "wp-dissolution-of-the-soviet-union",
+        "wp-districts-of-luxembourg",
         "wp-diyarbakir",
         "wp-djenne-djenno",
         "wp-djibouti",
@@ -3295,6 +3305,7 @@
         "wp-froso-runestone",
         "wp-fucine-lake",
         "wp-fujiwara-kyo",
+        "wp-fukuoka-prefecture",
         "wp-funan",
         "wp-funj-sultanate",
         "wp-fuorigrotta",
@@ -3479,6 +3490,7 @@
         "wp-guam",
         "wp-guam-national-wildlife-refuge",
         "wp-guaman-poma",
+        "wp-guangdong",
         "wp-guangsheng-temple",
         "wp-guano-era",
         "wp-guatemala",
@@ -3595,6 +3607,7 @@
         "wp-helvetic-republic",
         "wp-hemming-of-denmark",
         "wp-hemudu-culture",
+        "wp-henan",
         "wp-henan-famine-1942",
         "wp-henbury-craters",
         "wp-henderson-island",
@@ -3840,6 +3853,7 @@
         "wp-huazhou-district",
         "wp-hubble-space-telescope",
         "wp-hubbles-law",
+        "wp-hubei",
         "wp-hubert-ogunde",
         "wp-hudiksvall",
         "wp-hudson-volcano",
@@ -4659,6 +4673,7 @@
         "wp-martin-fierro",
         "wp-marubi-national-museum-of-photography",
         "wp-mascapaicha",
+        "wp-masovian-voivodeship",
         "wp-massalia",
         "wp-master-paul-of-levoca",
         "wp-mataauvave",
@@ -4869,6 +4884,7 @@
         "wp-nagapattinam",
         "wp-nagarakretagama",
         "wp-nagasaki",
+        "wp-nagasaki-prefecture",
         "wp-nagoya",
         "wp-nahal-hemar",
         "wp-naigani",
@@ -4994,6 +5010,7 @@
         "wp-north-jeolla",
         "wp-north-korea",
         "wp-north-macedonia",
+        "wp-north-rhine-westphalia",
         "wp-north-sea-empire",
         "wp-north-sea-flood-of-1953",
         "wp-north-vietnam",
@@ -5316,6 +5333,7 @@
         "wp-prehistoric-egypt",
         "wp-prehistoric-korea",
         "wp-prehistory-of-australia",
+        "wp-presov-region",
         "wp-pretoria",
         "wp-principality-of-albania",
         "wp-principality-of-hungary",
@@ -5646,6 +5664,7 @@
         "wp-saudeleur-dynasty",
         "wp-saudi-arabia",
         "wp-savanna-pastoral-neolithic",
+        "wp-saxony",
         "wp-sayyid-dynasty",
         "wp-schengen-agreement",
         "wp-schleswig-plebiscites",
@@ -5706,6 +5725,7 @@
         "wp-seventeenth-dynasty-of-egypt",
         "wp-seveso-disaster",
         "wp-seychelles",
+        "wp-shaanxi",
         "wp-shabaka-stone",
         "wp-shahnameh",
         "wp-shahr-e-sukhteh",
@@ -5795,6 +5815,7 @@
         "wp-sikhote-alin-meteorite",
         "wp-silbo-gomero",
         "wp-silchar",
+        "wp-silesian-voivodeship",
         "wp-silk-road",
         "wp-silk-road-khotan",
         "wp-silla",
@@ -6447,6 +6468,7 @@
         "wp-tokugawa-clan",
         "wp-tokugawa-ieyasu",
         "wp-tokugawa-shogunate",
+        "wp-tokyo",
         "wp-tokyo-national-museum",
         "wp-toltec",
         "wp-toltec-empire",
@@ -6920,6 +6942,7 @@
         "wp-zhang-qian",
         "wp-zhangye",
         "wp-zhao-state",
+        "wp-zhejiang",
         "wp-zheng-he",
         "wp-zheng-state",
         "wp-zhengzhou",
@@ -10948,6 +10971,12 @@
       ]
     },
     {
+      "license": "Public domain (karta från 1600-talet; Library of Congress anger inga begränsningar)",
+      "sourceIds": [
+        "loc-bressani-new-france-1657"
+      ]
+    },
+    {
       "license": "Public domain (karta från 1700-talet; Library of Congress anger inga begränsningar)",
       "sourceIds": [
         "loc-bellin-arabia-1745",
@@ -11607,6 +11636,7 @@
       "license": "© Smithsonian (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "si-humanorigins-afarensis",
+        "si-humanorigins-floresiensis",
         "si-humanorigins-ramidus"
       ]
     },

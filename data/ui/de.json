@@ -115,6 +115,8 @@
   "time.trackLabel": "Jahr, {name}",
   "time.switchLabel": "Zeitleisten-Regler",
   "time.trackNow": "Die Zeitleiste zeigt jetzt den Zeitraum {name}",
+  "time.metreFirst": "Auf einer Zeitleiste von einem Meter sind das die ersten etwa {n} cm.",
+  "time.metreLast": "Auf einer Zeitleiste von einem Meter sind das die letzten etwa {n} cm.",
   "jump.today": "Heute",
   "time.until": "bis {end}",
   "time.season.spring": "Frühjahr {year}",
@@ -1602,5 +1604,10 @@
   "geo.speedOption": "{n} {unit} pro Sekunde",
   "geo.map.exact": "Die Karte zeigt genau diese Zeit.",
   "geo.map.near": "Nächstgelegene Karte: {ma}.",
-  "geo.map.none": "Für diese Zeit gibt es keine Karte."
+  "geo.map.none": "Für diese Zeit gibt es keine Karte.",
+  "speciesCompare.sizeOne": "{value} {unit} · ein Skelett · geschätzt",
+  "speciesCompare.shape": "Körperumriss",
+  "speciesCompare.shapeCaption": "Umriss bei {cm} cm (Mitte der Spanne)",
+  "speciesCompare.shapeKey": "Schematische Umrisse mit derselben Körperform für alle Arten, auf derselben Größenskala (0–200 cm). Grauer Umriss: {label}. Farbiger Umriss: die Art, skaliert auf die Mitte ihrer Spanne. Der Text der Tabelle geht dem Bild vor.",
+  "layers.domainOff": "Gilt nicht für die Erdgeschichte"
 }
