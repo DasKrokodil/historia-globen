@@ -1485,5 +1485,15 @@
   "mapPrototype.moving": "Cambiando de vista…",
   "mapPrototype.error": "No se pudo iniciar el mapa. Recarga la página y comprueba que WebGL esté disponible.",
   "mapPrototype.zoomIn": "Acercar",
-  "mapPrototype.zoomOut": "Alejar"
+  "mapPrototype.zoomOut": "Alejar",
+  "space.showMars": "Mostrar en Marte",
+  "space.showLabelMars": "Mostrar en Marte: {title}",
+  "space.bandMars": "Marte · un lugar fuera de la Tierra",
+  "space.mapAltMars": "Mapa de toda la superficie de Marte, extendido en plano, con colores elegidos de forma artística y sin escala; las zonas cercanas a los polos aparecen estiradas de este a oeste. Lugar marcado: {places}.",
+  "space.loadingMars": "Cargando el mapa de Marte…",
+  "space.announceMars": "Se muestra Marte. Lugar marcado: {name}, {type}.",
+  "space.noTimeMars": "El control de la línea de tiempo no cambia el mapa de Marte.",
+  "sources.spacePlaceMars": "El lugar en Marte: {name} ({title})",
+  "sources.marsMap": "El mapa de Marte en la vista de Marte",
+  "review.subject.Platsen på Mars": "Lugar en Marte"
 }

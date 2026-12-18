@@ -1485,5 +1485,15 @@
   "mapPrototype.moving": "Ansicht wird gewechselt…",
   "mapPrototype.error": "Die Karte konnte nicht gestartet werden. Lade die Seite neu und prüfe, ob WebGL verfügbar ist.",
   "mapPrototype.zoomIn": "Vergrößern",
-  "mapPrototype.zoomOut": "Verkleinern"
+  "mapPrototype.zoomOut": "Verkleinern",
+  "space.showMars": "Auf dem Mars zeigen",
+  "space.showLabelMars": "Auf dem Mars zeigen: {title}",
+  "space.bandMars": "Der Mars · ein Ort außerhalb der Erde",
+  "space.mapAltMars": "Karte der gesamten Marsoberfläche, flach ausgebreitet, in künstlerisch gewählten Farben und nicht maßstabsgetreu; Gebiete nahe den Polen sind in Ost-West-Richtung gedehnt. Markierter Ort: {places}.",
+  "space.loadingMars": "Marskarte wird geladen…",
+  "space.announceMars": "Der Mars wird angezeigt. Markierter Ort: {name}, {type}.",
+  "space.noTimeMars": "Der Zeitleisten-Regler ändert die Marskarte nicht.",
+  "sources.spacePlaceMars": "Der Ort auf dem Mars: {name} ({title})",
+  "sources.marsMap": "Die Marskarte in der Marsansicht",
+  "review.subject.Platsen på Mars": "Ort auf dem Mars"
 }

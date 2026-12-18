@@ -1329,5 +1329,15 @@
   "mapPrototype.moving": "Byter vy…",
   "mapPrototype.error": "Kartan kunde inte starta. Ladda om sidan och kontrollera att WebGL är tillgängligt.",
   "mapPrototype.zoomIn": "Zooma in",
-  "mapPrototype.zoomOut": "Zooma ut"
+  "mapPrototype.zoomOut": "Zooma ut",
+  "space.showMars": "Visa på Mars",
+  "space.showLabelMars": "Visa på Mars: {title}",
+  "space.bandMars": "Mars · en plats utanför jorden",
+  "space.mapAltMars": "Karta över hela Mars yta, utlagd platt, i konstnärligt satta färger och inte skalenlig; områdena nära polerna är utdragna på bredden. Markerad plats: {places}.",
+  "space.loadingMars": "Laddar Mars-kartan…",
+  "space.announceMars": "Mars visas. Markerad plats: {name}, {type}.",
+  "space.noTimeMars": "Tidsreglaget ändrar inte Mars-kartan.",
+  "sources.spacePlaceMars": "Platsen på Mars: {name} ({title})",
+  "sources.marsMap": "Mars-kartan i Mars-vyn",
+  "review.subject.Platsen på Mars": "Platsen på Mars"
 }

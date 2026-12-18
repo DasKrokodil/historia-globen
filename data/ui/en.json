@@ -1485,5 +1485,15 @@
   "mapPrototype.moving": "Changing view…",
   "mapPrototype.error": "The map could not start. Reload the page and check that WebGL is available.",
   "mapPrototype.zoomIn": "Zoom in",
-  "mapPrototype.zoomOut": "Zoom out"
+  "mapPrototype.zoomOut": "Zoom out",
+  "space.showMars": "Show on Mars",
+  "space.showLabelMars": "Show on Mars: {title}",
+  "space.bandMars": "Mars · a place beyond Earth",
+  "space.mapAltMars": "Map of the whole surface of Mars, laid out flat, in artistically chosen colours and not to scale; areas near the poles are stretched from east to west. Marked place: {places}.",
+  "space.loadingMars": "Loading the map of Mars…",
+  "space.announceMars": "Mars is shown. Marked place: {name}, {type}.",
+  "space.noTimeMars": "The timeline slider does not change the map of Mars.",
+  "sources.spacePlaceMars": "The site on Mars: {name} ({title})",
+  "sources.marsMap": "The map of Mars in the Mars view",
+  "review.subject.Platsen på Mars": "Site on Mars"
 }

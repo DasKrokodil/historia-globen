@@ -24641,7 +24641,7 @@ async function run(browser, vp) {
   // Kontrollerna ligger i jobbet matris (tests/jobb.json), som kör både dator och mobil (400 px).
   // freshCalm: Lugn rörelse sparas i localStorage (hg-calm), som delas av alla sidor i kontexten, och "Platt vy stängs" slår på den i mobil. En kontroll som
   // kräver att en animation spelas (Spela ögonblick, #2605: med Lugn rörelse hoppar den direkt till den stilla markeringen) nollställer valet vid första laddningen (#2755).
-  const moonPage = async (name, broken = false, hash = 'y=1969&l=events', reduced = false, freshCalm = false) => {
+  const moonPage = async (name, broken = false, hash = 'y=1969&l=events', reduced = false, freshCalm = false, prepare = null) => {
     const mp = await context.newPage();
     if (freshCalm) await mp.addInitScript(() => { try { if (!sessionStorage.getItem('hg-test-calm-reset')) { localStorage.removeItem('hg-calm'); sessionStorage.setItem('hg-test-calm-reset', '1'); } } catch { /* utan lagring */ } });
     if (reduced) await mp.emulateMedia({ reducedMotion: 'reduce' }); // Lugn rörelse följer webbläsarens val tills besökaren väljer själv (#246)
@@ -24659,6 +24659,7 @@ async function run(browser, vp) {
       await mp.route(u => isFont(u.href), r => r.abort());
     }
     if (broken) await mp.route(u => /images\/rymd\//.test(u.href), r => r.abort());
+    await prepare?.(mp); // Mars-provet lägger in en provpost i rymd.json (#3738)
     await mpAw.goto(`${BASE}?manen=${name}#${hash}`);
     await mp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
     // Adressens år läggs på efter att laddningsrutan gått (WebKit hinner annars läsa listan för startåret, #3601): vänta in året
@@ -24985,6 +24986,65 @@ async function run(browser, vp) {
       errs.push(...mpAw.settle());
       if (errs.length) throw new Error(errs.join(' | '));
       return 'lugn text, platsen i listan och vägen tillbaka fungerar utan bild';
+    } finally {
+      await mp.close();
+    }
+  });
+
+  // Mars i dialogen (#3738, beslut 2026-12-18-mars-i-dialogen.md): samma vy för en annan himlakropp. data/rymd.json har ännu inga Mars-poster
+  // (de kommer i #3739), så provet lägger in en provpost för en händelse i svaret på rymd.json; ingenting skrivs i datan. Provet bevisar
+  // knappens text, bandet, kartan, bildtexten och markörens plats (längd 77,7° Ö, bredd 18,4° N); månens egna prov ligger ovanför.
+  await check('månvyn: Mars (#3738, #1527): knappen Visa på Mars, kartan, bildtexten och markören', async () => {
+    const provpost = { id: 'prov-mars', eventId: 'mangalyaan-nar-mars', body: 'mars', coord: [77.7, 18.4], placeType: 'landing-site',
+      name: { sv: 'Provplats på Mars', en: 'Test site on Mars', de: 'Testort auf dem Mars', es: 'Lugar de prueba en Marte', fr: 'Site d’essai sur Mars' },
+      summary: { sv: 'En provpost som bara finns i webbläsarprovet.', en: 'A test entry that exists only in the browser test.', de: 'Ein Testeintrag nur im Browsertest.', es: 'Una entrada de prueba solo para el test.', fr: 'Une entrée d’essai pour le test.' },
+      sources: ['usgs-viking-mdim21-color-mosaic'], review: 'source-checked' };
+    const { mp, mpAw, errs, open } = await moonPage('mars', false, 'y=2013&l=events', false, false, async pg => {
+      await pg.route(u => /\/data\/rymd\.json/.test(u.pathname), async r => {
+        const doc = await (await r.fetch()).json();
+        doc.items.push(provpost);
+        await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(doc) });
+      });
+    });
+    try {
+      await mp.waitForSelector('#event-list .event-btn[data-id="mangalyaan-nar-mars"]', { state: 'attached', timeout: T.step });
+      await open('mangalyaan-nar-mars');
+      const btn = mp.locator('#detail [data-moon]');
+      await btn.waitFor({ state: 'visible', timeout: T.step });
+      const b = await btn.evaluate(el => ({ text: el.textContent.trim(), label: el.getAttribute('aria-label'), h: el.getBoundingClientRect().height }));
+      if (b.text !== 'Visa på Mars' || !b.label?.startsWith(b.text)) throw new Error(`knappen är fel: ${JSON.stringify(b)}`);
+      if (b.h < 44) throw new Error(`knappen är ${b.h} px hög (minst 44)`);
+      await btn.click();
+      await mp.waitForSelector('#moon-dialog:not([hidden])', { timeout: T.step });
+      await mp.waitForFunction(() => { const i = document.querySelector('#moon-body .moon-img'); return i && i.complete && i.naturalWidth > 0 && !i.hidden; }, null, { timeout: T.step });
+      const dlg = await mp.evaluate(() => {
+        const f = document.querySelector('#moon-body [role="img"]'), m = document.querySelector('#moon-body .moon-marker'), i = document.querySelector('#moon-body .moon-img');
+        const fr = f.getBoundingClientRect(), mr = m.getBoundingClientRect();
+        return {
+          band: document.querySelector('.moon-band').textContent, alt: f.getAttribute('aria-label'), src: i.getAttribute('src'), nat: i.naturalWidth,
+          caption: document.querySelector('.moon-map figcaption').textContent, note: document.querySelector('.moon-note').textContent,
+          line: document.querySelector('#moon-body details.detail-about summary').textContent, announce: document.getElementById('moon-live').textContent,
+          x: (mr.left + mr.width / 2 - fr.left) / fr.width, y: (mr.top + mr.height / 2 - fr.top) / fr.height,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      if (!/^Mars · en plats utanför jorden$/.test(dlg.band)) throw new Error(`bandet är fel: "${dlg.band}"`);
+      if (!/Mars/.test(dlg.alt) || !/Provplats på Mars/.test(dlg.alt) || !/inte skalenlig/.test(dlg.alt)) throw new Error(`textalternativet är fel: "${dlg.alt}"`);
+      if (!/images\/rymd\/mars-viking-2048\.webp$/.test(dlg.src) || dlg.nat !== 2048) throw new Error(`fel kartbild: ${dlg.src} (${dlg.nat} px)`);
+      const caption = (await (await context.request.get(`${BASE}data/rymd.json`)).json()).maps.mars.caption.sv;
+      if (dlg.caption.trim() !== caption || !/inte verklig färg/.test(caption) || !/NASA Ames/.test(caption) || !/inte skalenlig/.test(caption)) throw new Error(`bildtexten är fel: "${dlg.caption}"`);
+      if (!/Mars-kartan/.test(dlg.note)) throw new Error(`tidsraden säger fel kropp: "${dlg.note}"`);
+      if (!/Platsen på Mars/.test(dlg.line)) throw new Error(`källraden saknar Mars: "${dlg.line}"`);
+      if (!/Mars visas/.test(dlg.announce)) throw new Error(`skärmläsarraden är fel: "${dlg.announce}"`);
+      if (Math.abs(dlg.x - (77.7 + 180) / 360) > 0.01 || Math.abs(dlg.y - (90 - 18.4) / 180) > 0.01) throw new Error(`markören ligger fel: ${dlg.x.toFixed(3)}, ${dlg.y.toFixed(3)}`);
+      if (dlg.overflow > 0) throw new Error(`horisontell scroll: ${dlg.overflow} px`);
+      await mp.keyboard.press('Escape');
+      await mp.waitForSelector('#moon-dialog', { state: 'hidden', timeout: T.step });
+      const st = await moonState(mp);
+      if (st.focus !== 'data-moon' || !st.detailShown) throw new Error(`efter Escape: ${JSON.stringify(st)}`);
+      errs.push(...mpAw.settle());
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'Visa på Mars, Mars-kartan med bildtext och markör, fokus tillbaka till knappen';
     } finally {
       await mp.close();
     }
