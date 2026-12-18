@@ -29390,7 +29390,8 @@
    "modernState": true,
    "name": {
     "sv": "Israel",
-    "en": "Israel"
+    "en": "Israel",
+    "de": "Israel"
    },
    "color": "#7aa6e0",
    "from": 1948,
@@ -29461,7 +29462,8 @@
      "id": "israel",
      "name": {
       "sv": "Israel",
-      "en": "Israel"
+      "en": "Israel",
+      "de": "Israel"
      },
      "sources": [
       "cliopatria"
@@ -29472,47 +29474,56 @@
    "facts": {
     "summary": {
      "sv": "Israel är en parlamentarisk republik vid Medelhavets östra kust. Staten utropades 14 maj 1948, när det brittiska mandatet för Palestina upphörde, och dagen efter gick grannländernas arméer till anfall.",
-     "en": "Israel is a parliamentary republic on the eastern shore of the Mediterranean. The state was proclaimed on 14 May 1948, when the British Mandate for Palestine ended, and the day after the neighbouring countries’ armies attacked."
+     "en": "Israel is a parliamentary republic on the eastern shore of the Mediterranean. The state was proclaimed on 14 May 1948, when the British Mandate for Palestine ended, and the day after the neighbouring countries’ armies attacked.",
+     "de": "Israel ist eine parlamentarische Republik an der Ostküste des Mittelmeers. Der Staat wurde am 14. Mai 1948 ausgerufen, als das britische Mandat für Palästina endete, und am Tag darauf griffen die Armeen der Nachbarländer an."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Israel utropades 14 maj 1948, när det brittiska mandatet för Palestina upphörde. Vapenstilleståndet 1949 lämnade landet med ett större område än FN:s delningsplan hade gett det.",
-       "en": "Israel was proclaimed on 14 May 1948, when the British Mandate for Palestine ended. The armistice of 1949 left the country with a larger area than the UN partition plan had given it."
+       "en": "Israel was proclaimed on 14 May 1948, when the British Mandate for Palestine ended. The armistice of 1949 left the country with a larger area than the UN partition plan had given it.",
+       "de": "Israel wurde am 14. Mai 1948 ausgerufen, als das britische Mandat für Palästina endete. Der Waffenstillstand von 1949 ließ dem Land ein größeres Gebiet, als der Teilungsplan der UNO ihm zugewiesen hatte."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "En parlamentarisk republik. Parlamentet, Knesset, väljs proportionellt, och presidenten har främst ceremoniella uppgifter.",
-       "en": "A parliamentary republic. The parliament, the Knesset, is elected proportionally, and the president has mainly ceremonial duties."
+       "en": "A parliamentary republic. The parliament, the Knesset, is elected proportionally, and the president has mainly ceremonial duties.",
+       "de": "Eine parlamentarische Republik. Das Parlament, die Knesset, wird nach dem Verhältniswahlrecht gewählt, und der Präsident hat vor allem zeremonielle Aufgaben."
       }
      },
      {
       "label": {
        "sv": "Krigen och freden",
-       "en": "The wars and peace"
+       "en": "The wars and peace",
+       "de": "Die Kriege und der Frieden"
       },
       "text": {
        "sv": "I sexdagarskriget 1967 ockuperade Israel Västbanken, Gaza och Egyptens Sinaihalvö, och landet annekterade sedan Östra Jerusalem och Golanhöjderna. Fred slöts med Egypten 1979, och Sinai lämnades tillbaka 1982. Fred med Jordanien följde 1994.",
-       "en": "In the Six-Day War in 1967 Israel occupied the West Bank, Gaza and Egypt’s Sinai Peninsula, and the country then annexed East Jerusalem and the Golan Heights. Peace was made with Egypt in 1979, and Sinai was returned in 1982. Peace with Jordan followed in 1994."
+       "en": "In the Six-Day War in 1967 Israel occupied the West Bank, Gaza and Egypt’s Sinai Peninsula, and the country then annexed East Jerusalem and the Golan Heights. Peace was made with Egypt in 1979, and Sinai was returned in 1982. Peace with Jordan followed in 1994.",
+       "de": "Im Sechstagekrieg 1967 besetzte Israel das Westjordanland, den Gazastreifen und die ägyptische Sinai-Halbinsel, und das Land annektierte anschließend Ostjerusalem und die Golanhöhen. 1979 wurde Frieden mit Ägypten geschlossen, und der Sinai wurde 1982 zurückgegeben. 1994 folgte der Frieden mit Jordanien."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Jerusalem är regeringens säte och utropad huvudstad, men dess ställning är omstridd och har begränsat internationellt erkännande. Ytan anges till 20 770 eller 22 072 km², beroende på källa.",
-       "en": "Jerusalem is the seat of government and the proclaimed capital, but its status is disputed and has limited international recognition. The area is given as 20,770 or 22,072 km², depending on the source."
+       "en": "Jerusalem is the seat of government and the proclaimed capital, but its status is disputed and has limited international recognition. The area is given as 20,770 or 22,072 km², depending on the source.",
+       "de": "Jerusalem ist Regierungssitz und ausgerufene Hauptstadt, doch sein Status ist umstritten und international nur begrenzt anerkannt. Die Fläche wird je nach Quelle mit 20.770 oder 22.072 km² angegeben."
       }
      }
     ],
@@ -29521,15 +29532,18 @@
       "year": 1948,
       "label": {
        "sv": "1948",
-       "en": "1948"
+       "en": "1948",
+       "de": "1948"
       },
       "title": {
        "sv": "Staten utropas",
-       "en": "The state is proclaimed"
+       "en": "The state is proclaimed",
+       "de": "Der Staat wird ausgerufen"
       },
       "text": {
        "sv": "David Ben-Gurion utropar staten Israel 14 maj 1948 i Tel Aviv. Nästa morgon går arméer från Egypten, Transjordanien, Syrien och Irak in i Palestina.",
-       "en": "David Ben-Gurion proclaims the State of Israel on 14 May 1948 in Tel Aviv. The next morning armies from Egypt, Transjordan, Syria and Iraq enter Palestine."
+       "en": "David Ben-Gurion proclaims the State of Israel on 14 May 1948 in Tel Aviv. The next morning armies from Egypt, Transjordan, Syria and Iraq enter Palestine.",
+       "de": "David Ben-Gurion ruft am 14. Mai 1948 in Tel Aviv den Staat Israel aus. Am nächsten Morgen marschieren Armeen aus Ägypten, Transjordanien, Syrien und dem Irak in Palästina ein."
       },
       "sources": [
        "wp-israeli-declaration-independence",
@@ -29544,15 +29558,18 @@
       "year": 1949,
       "label": {
        "sv": "1949",
-       "en": "1949"
+       "en": "1949",
+       "de": "1949"
       },
       "title": {
        "sv": "Vapenstilleståndet",
-       "en": "The armistice"
+       "en": "The armistice",
+       "de": "Der Waffenstillstand"
       },
       "text": {
        "sv": "Israel sluter vapenstillestånd med Egypten 24 februari 1949 och senare samma år med Libanon, Transjordanien och Syrien.",
-       "en": "Israel concludes an armistice with Egypt on 24 February 1949 and later the same year with Lebanon, Transjordan and Syria."
+       "en": "Israel concludes an armistice with Egypt on 24 February 1949 and later the same year with Lebanon, Transjordan and Syria.",
+       "de": "Israel schließt am 24. Februar 1949 einen Waffenstillstand mit Ägypten und später im selben Jahr mit dem Libanon, Transjordanien und Syrien."
       },
       "sources": [
        "wp-1949-armistice-agreements"
@@ -29565,15 +29582,18 @@
       "year": 1967,
       "label": {
        "sv": "1967",
-       "en": "1967"
+       "en": "1967",
+       "de": "1967"
       },
       "title": {
        "sv": "Sexdagarskriget",
-       "en": "The Six-Day War"
+       "en": "The Six-Day War",
+       "de": "Sechstagekrieg"
       },
       "text": {
        "sv": "Israel erövrar och ockuperar Sinaihalvön, Gazaremsan, Västbanken med Östra Jerusalem och Golanhöjderna 5–10 juni 1967.",
-       "en": "Israel conquers and occupies the Sinai Peninsula, the Gaza Strip, the West Bank with East Jerusalem and the Golan Heights on 5–10 June 1967."
+       "en": "Israel conquers and occupies the Sinai Peninsula, the Gaza Strip, the West Bank with East Jerusalem and the Golan Heights on 5–10 June 1967.",
+       "de": "Israel erobert und besetzt vom 5. bis 10. Juni 1967 die Sinai-Halbinsel, den Gazastreifen, das Westjordanland mit Ostjerusalem und die Golanhöhen."
       },
       "sources": [
        "wp-six-day-war",
@@ -29585,22 +29605,26 @@
       ],
       "mapNote": {
        "sv": "Kartan räknar Sinai till Israel från 1967, som Cliopatria. Västbanken med Östra Jerusalem, Gaza och Golanhöjderna räknas inte till Israel, eftersom kartan följer Sveriges hållning enligt UD (kontrollerad 2026-11-06).",
-       "en": "The map counts Sinai as part of Israel from 1967, like Cliopatria. The West Bank with East Jerusalem, Gaza and the Golan Heights are not counted as part of Israel, because the map follows Sweden’s position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06)."
+       "en": "The map counts Sinai as part of Israel from 1967, like Cliopatria. The West Bank with East Jerusalem, Gaza and the Golan Heights are not counted as part of Israel, because the map follows Sweden’s position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06).",
+       "de": "Die Karte rechnet den Sinai ab 1967 zu Israel, wie Cliopatria. Das Westjordanland mit Ostjerusalem, der Gazastreifen und die Golanhöhen werden nicht zu Israel gerechnet, weil die Karte der Haltung Schwedens laut dem schwedischen Außenministerium (UD) folgt (geprüft am 6. November 2026)."
       }
      },
      {
       "year": 1973,
       "label": {
        "sv": "1973",
-       "en": "1973"
+       "en": "1973",
+       "de": "1973"
       },
       "title": {
        "sv": "Jom kippurkriget",
-       "en": "The Yom Kippur War"
+       "en": "The Yom Kippur War",
+       "de": "Jom-Kippur-Krieg"
       },
       "text": {
        "sv": "Egypten och Syrien anfaller 6 oktober 1973, på den judiska helgdagen jom kippur. Striderna slutar 25 oktober.",
-       "en": "Egypt and Syria attack on 6 October 1973, on the Jewish holiday of Yom Kippur. The fighting ends on 25 October."
+       "en": "Egypt and Syria attack on 6 October 1973, on the Jewish holiday of Yom Kippur. The fighting ends on 25 October.",
+       "de": "Ägypten und Syrien greifen am 6. Oktober 1973 am jüdischen Feiertag Jom Kippur an. Die Kämpfe enden am 25. Oktober."
       },
       "sources": [
        "wp-yom-kippur-war"
@@ -29610,22 +29634,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Sinai utanför Israel 1973–1975 och åter inom Israel 1976–1982.",
-       "en": "The map shows Sinai outside Israel in 1973–1975 and again inside Israel in 1976–1982."
+       "en": "The map shows Sinai outside Israel in 1973–1975 and again inside Israel in 1976–1982.",
+       "de": "Die Karte zeigt den Sinai 1973–1975 außerhalb Israels und 1976–1982 wieder innerhalb Israels."
       }
      },
      {
       "year": 1979,
       "label": {
        "sv": "1979",
-       "en": "1979"
+       "en": "1979",
+       "de": "1979"
       },
       "title": {
        "sv": "Freden med Egypten",
-       "en": "Peace with Egypt"
+       "en": "Peace with Egypt",
+       "de": "Der Frieden mit Ägypten"
       },
       "text": {
        "sv": "Israel och Egypten sluter fred 1979, och Sinai lämnas tillbaka till Egypten 1982.",
-       "en": "Israel and Egypt make peace in 1979, and Sinai is returned to Egypt in 1982."
+       "en": "Israel and Egypt make peace in 1979, and Sinai is returned to Egypt in 1982.",
+       "de": "Israel und Ägypten schließen 1979 Frieden, und der Sinai wird 1982 an Ägypten zurückgegeben."
       },
       "sources": [
        "wp-israel"
@@ -29635,15 +29663,18 @@
       "year": 1993,
       "label": {
        "sv": "1993",
-       "en": "1993"
+       "en": "1993",
+       "de": "1993"
       },
       "title": {
        "sv": "Osloavtalen",
-       "en": "The Oslo Accords"
+       "en": "The Oslo Accords",
+       "de": "Die Oslo-Abkommen"
       },
       "text": {
        "sv": "Osloavtalen ger palestinierna ett begränsat självstyre på Västbanken och i Gaza.",
-       "en": "The Oslo Accords give the Palestinians limited self-government in the West Bank and Gaza."
+       "en": "The Oslo Accords give the Palestinians limited self-government in the West Bank and Gaza.",
+       "de": "Die Oslo-Abkommen geben den Palästinensern eine begrenzte Selbstverwaltung im Westjordanland und im Gazastreifen."
       },
       "sources": [
        "wp-israel"
@@ -29653,15 +29684,18 @@
       "year": 1994,
       "label": {
        "sv": "1994",
-       "en": "1994"
+       "en": "1994",
+       "de": "1994"
       },
       "title": {
        "sv": "Freden med Jordanien",
-       "en": "Peace with Jordan"
+       "en": "Peace with Jordan",
+       "de": "Der Frieden mit Jordanien"
       },
       "text": {
        "sv": "Israel och Jordanien sluter fred 1994.",
-       "en": "Israel and Jordan make peace in 1994."
+       "en": "Israel and Jordan make peace in 1994.",
+       "de": "Israel und Jordanien schließen 1994 Frieden."
       },
       "sources": [
        "wp-israel",
@@ -29671,7 +29705,8 @@
     ],
     "mapNote": {
      "sv": "Gränsen är omstridd. Kartan följer Cliopatria, utom i nutida omstridda gränser, där den följer Sveriges officiella hållning enligt UD (kontrollerad 2026-11-06): Västbanken med Östra Jerusalem, Gaza och Golanhöjderna räknas inte till Israel från 1967, eftersom Sverige ser dem som ockuperade områden utanför Israel inom 1967 års gränser. Gränserna för de områdena kommer ur Natural Earth; Cliopatria räknar dem till Israel. Sinai (1956–1957, 1967–1972 och 1976–1982), Gaza 1956–1957 och södra Libanon 1983–1986 visas som i Cliopatria. Källorna beskriver Västbanken, Gaza och Sinai som ockuperade områden.",
-     "en": "The border is disputed. The map follows Cliopatria, except in present-day disputed borders, where it follows Sweden’s official position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06): the West Bank with East Jerusalem, Gaza and the Golan Heights are not counted as part of Israel from 1967, because Sweden sees them as occupied territories outside Israel within the 1967 borders. The borders of those areas come from Natural Earth; Cliopatria counts them as part of Israel. Sinai (1956–1957, 1967–1972 and 1976–1982), Gaza in 1956–1957 and southern Lebanon in 1983–1986 are shown as in Cliopatria. The sources describe the West Bank, Gaza and Sinai as occupied territories."
+     "en": "The border is disputed. The map follows Cliopatria, except in present-day disputed borders, where it follows Sweden’s official position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06): the West Bank with East Jerusalem, Gaza and the Golan Heights are not counted as part of Israel from 1967, because Sweden sees them as occupied territories outside Israel within the 1967 borders. The borders of those areas come from Natural Earth; Cliopatria counts them as part of Israel. Sinai (1956–1957, 1967–1972 and 1976–1982), Gaza in 1956–1957 and southern Lebanon in 1983–1986 are shown as in Cliopatria. The sources describe the West Bank, Gaza and Sinai as occupied territories.",
+     "de": "Die Grenze ist umstritten. Die Karte folgt Cliopatria, außer bei heutigen umstrittenen Grenzen, wo sie der offiziellen Haltung Schwedens laut dem schwedischen Außenministerium (UD) folgt (geprüft am 6. November 2026): Das Westjordanland mit Ostjerusalem, der Gazastreifen und die Golanhöhen werden ab 1967 nicht zu Israel gerechnet, weil Schweden sie als besetzte Gebiete außerhalb Israels innerhalb der Grenzen von 1967 betrachtet. Die Grenzen dieser Gebiete stammen aus Natural Earth; Cliopatria rechnet sie zu Israel. Der Sinai (1956–1957, 1967–1972 und 1976–1982), der Gazastreifen 1956–1957 und der Südlibanon 1983–1986 werden wie bei Cliopatria gezeigt. Die Quellen beschreiben das Westjordanland, den Gazastreifen und den Sinai als besetzte Gebiete."
     },
     "sources": [
      "wp-israel",
@@ -29734,33 +29769,39 @@
    "facts": {
     "summary": {
      "sv": "Staten Palestina består enligt Sveriges hållning av Västbanken med Östra Jerusalem och Gaza, områden som Israel ockuperade 1967. Sverige erkände Staten Palestina 30 oktober 2014.",
-     "en": "According to Sweden’s position the State of Palestine consists of the West Bank with East Jerusalem and Gaza, areas that Israel occupied in 1967. Sweden recognised the State of Palestine on 30 October 2014."
+     "en": "According to Sweden’s position the State of Palestine consists of the West Bank with East Jerusalem and Gaza, areas that Israel occupied in 1967. Sweden recognised the State of Palestine on 30 October 2014.",
+     "de": "Der Staat Palästina besteht nach der Haltung Schwedens aus dem Westjordanland mit Ostjerusalem und dem Gazastreifen, Gebieten, die Israel 1967 besetzte. Schweden erkannte den Staat Palästina am 30. Oktober 2014 an."
     },
     "items": [
      {
       "label": {
        "sv": "Sveriges erkännande",
-       "en": "Sweden’s recognition"
+       "en": "Sweden’s recognition",
+       "de": "Die Anerkennung durch Schweden"
       },
       "text": {
        "sv": "Sverige erkände Staten Palestina 30 oktober 2014. Sveriges generalkonsulat i Jerusalem, sedan 1991 med utsänd personal, sköter de officiella kontakterna med den palestinska myndigheten.",
-       "en": "Sweden recognised the State of Palestine on 30 October 2014. Sweden’s Consulate General in Jerusalem, with seconded staff since 1991, handles the official contacts with the Palestinian Authority."
+       "en": "Sweden recognised the State of Palestine on 30 October 2014. Sweden’s Consulate General in Jerusalem, with seconded staff since 1991, handles the official contacts with the Palestinian Authority.",
+       "de": "Schweden erkannte den Staat Palästina am 30. Oktober 2014 an. Das schwedische Generalkonsulat in Jerusalem, seit 1991 mit entsandtem Personal, führt die offiziellen Kontakte mit der Palästinensischen Autonomiebehörde."
       }
      },
      {
       "label": {
        "sv": "Ockuperade områden",
-       "en": "Occupied territories"
+       "en": "Occupied territories",
+       "de": "Besetzte Gebiete"
       },
       "text": {
        "sv": "Enligt UD gäller EU:s avtal med Israel staten Israel inom 1967 års gränser och inte Västbanken, Östra Jerusalem, Gaza eller Golanhöjderna, som räknas som ockuperade områden. EU och Sverige anser att de israeliska bosättningarna på Västbanken och i Östra Jerusalem strider mot folkrätten.",
-       "en": "According to the Swedish Foreign Ministry (UD) the EU’s agreements with Israel apply to the State of Israel within the 1967 borders and not to the West Bank, East Jerusalem, Gaza or the Golan Heights, which are counted as occupied territories. The EU and Sweden hold that the Israeli settlements in the West Bank and East Jerusalem are contrary to international law."
+       "en": "According to the Swedish Foreign Ministry (UD) the EU’s agreements with Israel apply to the State of Israel within the 1967 borders and not to the West Bank, East Jerusalem, Gaza or the Golan Heights, which are counted as occupied territories. The EU and Sweden hold that the Israeli settlements in the West Bank and East Jerusalem are contrary to international law.",
+       "de": "Laut dem schwedischen Außenministerium (UD) gelten die Abkommen der EU mit Israel für den Staat Israel innerhalb der Grenzen von 1967 und nicht für das Westjordanland, Ostjerusalem, den Gazastreifen oder die Golanhöhen, die als besetzte Gebiete gelten. Die EU und Schweden sind der Ansicht, dass die israelischen Siedlungen im Westjordanland und in Ostjerusalem gegen das Völkerrecht verstoßen."
       }
      }
     ],
     "mapNote": {
      "sv": "Gränsen är omstridd. Cliopatria har ingen palestinsk stat efter 1948 och räknar Västbanken, Östra Jerusalem och Gaza till Israel från 1967. Kartan följer Sveriges officiella hållning enligt UD (kontrollerad 2026-11-06) och visar Staten Palestina från Sveriges erkännande 2014, med gränser ur Natural Earth. Kartan säger inget om vem som kontrollerar områdena; Israel ockuperar dem enligt UD. Före 2014 visas områdena utan stat.",
-     "en": "The border is disputed. Cliopatria has no Palestinian state after 1948 and counts the West Bank, East Jerusalem and Gaza as part of Israel from 1967. The map follows Sweden’s official position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06) and shows the State of Palestine from Sweden’s recognition in 2014, with borders from Natural Earth. The map says nothing about who controls the areas; Israel occupies them according to UD. Before 2014 the areas are shown without a state."
+     "en": "The border is disputed. Cliopatria has no Palestinian state after 1948 and counts the West Bank, East Jerusalem and Gaza as part of Israel from 1967. The map follows Sweden’s official position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06) and shows the State of Palestine from Sweden’s recognition in 2014, with borders from Natural Earth. The map says nothing about who controls the areas; Israel occupies them according to UD. Before 2014 the areas are shown without a state.",
+     "de": "Die Grenze ist umstritten. Cliopatria hat nach 1948 keinen palästinensischen Staat und rechnet das Westjordanland, Ostjerusalem und den Gazastreifen ab 1967 zu Israel. Die Karte folgt der offiziellen Haltung Schwedens laut dem schwedischen Außenministerium (UD) (geprüft am 6. November 2026) und zeigt den Staat Palästina ab der Anerkennung durch Schweden 2014, mit Grenzen aus Natural Earth. Die Karte sagt nichts darüber, wer die Gebiete kontrolliert; laut UD besetzt Israel sie. Vor 2014 werden die Gebiete ohne Staat gezeigt."
     },
     "sources": [
      "ud-palestina",
@@ -29774,7 +29815,8 @@
    "modernState": true,
    "name": {
     "sv": "Egypten från 1922",
-    "en": "Egypt since 1922"
+    "en": "Egypt since 1922",
+    "de": "Ägypten seit 1922"
    },
    "color": "#c9a23a",
    "from": 1922,
@@ -29785,7 +29827,8 @@
      "id": "kungariket-egypten",
      "name": {
       "sv": "Kungariket Egypten",
-      "en": "Kingdom of Egypt"
+      "en": "Kingdom of Egypt",
+      "de": "Königreich Ägypten"
      },
      "sources": [
       "cliopatria"
@@ -29796,7 +29839,8 @@
      "id": "republiken-egypten",
      "name": {
       "sv": "Republiken Egypten",
-      "en": "Republic of Egypt"
+      "en": "Republic of Egypt",
+      "de": "Republik Ägypten"
      },
      "sources": [
       "cliopatria"
@@ -29807,7 +29851,8 @@
      "id": "forenade-arabrepubliken",
      "name": {
       "sv": "Förenade arabrepubliken",
-      "en": "United Arab Republic"
+      "en": "United Arab Republic",
+      "de": "Vereinigte Arabische Republik"
      },
      "sources": [
       "cliopatria"
@@ -29818,7 +29863,8 @@
      "id": "arabrepubliken-egypten",
      "name": {
       "sv": "Arabrepubliken Egypten",
-      "en": "Arab Republic of Egypt"
+      "en": "Arab Republic of Egypt",
+      "de": "Arabische Republik Ägypten"
      },
      "sources": [
       "cliopatria"
@@ -29829,47 +29875,56 @@
    "facts": {
     "summary": {
      "sv": "Egypten blev ett självständigt kungarike 1922, när Storbritannien ensidigt förklarade landet självständigt, och en republik 1953. Huvudstaden är Kairo. Det forntida Egypten finns som ett eget rike på kartan.",
-     "en": "Egypt became an independent kingdom in 1922, when Britain unilaterally declared the country independent, and a republic in 1953. The capital is Cairo. Ancient Egypt exists as a separate empire on the map."
+     "en": "Egypt became an independent kingdom in 1922, when Britain unilaterally declared the country independent, and a republic in 1953. The capital is Cairo. Ancient Egypt exists as a separate empire on the map.",
+     "de": "Ägypten wurde 1922 ein unabhängiges Königreich, als Großbritannien das Land einseitig für unabhängig erklärte, und 1953 eine Republik. Die Hauptstadt ist Kairo. Das alte Ägypten gibt es auf der Karte als eigenes Reich."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Storbritannien förklarade Egypten självständigt i februari 1922, och Fuad I blev kung 15 mars samma år. Wikipedia anger både 22 och 28 februari för förklaringen; Wikidata anger 28 februari.",
-       "en": "Britain declared Egypt independent in February 1922, and Fuad I became king on 15 March the same year. Wikipedia gives both 22 and 28 February for the declaration; Wikidata gives 28 February."
+       "en": "Britain declared Egypt independent in February 1922, and Fuad I became king on 15 March the same year. Wikipedia gives both 22 and 28 February for the declaration; Wikidata gives 28 February.",
+       "de": "Großbritannien erklärte Ägypten im Februar 1922 für unabhängig, und Fuad I. wurde am 15. März desselben Jahres König. Wikipedia nennt für die Erklärung sowohl den 22. als auch den 28. Februar; Wikidata nennt den 28. Februar."
       }
      },
      {
       "label": {
        "sv": "Kungariket",
-       "en": "The Kingdom"
+       "en": "The Kingdom",
+       "de": "Das Königreich"
       },
       "text": {
        "sv": "Fuad I regerade 1922–1936 och Farouk I 1936–1952. Ett fördrag med Storbritannien 1936 tvingade britterna att dra tillbaka sina trupper från Egypten, utom från Suezkanalzonen.",
-       "en": "Fuad I reigned in 1922–1936 and Farouk I in 1936–1952. A treaty with Britain in 1936 forced the British to withdraw their troops from Egypt, except from the Suez Canal Zone."
+       "en": "Fuad I reigned in 1922–1936 and Farouk I in 1936–1952. A treaty with Britain in 1936 forced the British to withdraw their troops from Egypt, except from the Suez Canal Zone.",
+       "de": "Fuad I. regierte 1922–1936 und Faruk I. 1936–1952. Ein Vertrag mit Großbritannien 1936 zwang die Briten, ihre Truppen aus Ägypten abzuziehen, außer aus der Suezkanalzone."
       }
      },
      {
       "label": {
        "sv": "Republiken",
-       "en": "The Republic"
+       "en": "The Republic",
+       "de": "Die Republik"
       },
       "text": {
        "sv": "Fria officerare under Muhammad Naguib och Gamal Abdel Nasser störtade kung Farouk 22–23 juli 1952, och Egypten utropades till republik 18 juni 1953. Nasser blev president 1956.",
-       "en": "Free Officers under Muhammad Naguib and Gamal Abdel Nasser overthrew King Farouk on 22–23 July 1952, and Egypt was proclaimed a republic on 18 June 1953. Nasser became president in 1956."
+       "en": "Free Officers under Muhammad Naguib and Gamal Abdel Nasser overthrew King Farouk on 22–23 July 1952, and Egypt was proclaimed a republic on 18 June 1953. Nasser became president in 1956.",
+       "de": "Freie Offiziere unter Muhammad Nagib und Gamal Abdel Nasser stürzten König Faruk am 22.–23. Juli 1952, und Ägypten wurde am 18. Juni 1953 zur Republik ausgerufen. Nasser wurde 1956 Präsident."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Kairo. Ytan är 1 010 408 km².",
-       "en": "Cairo. The area is 1,010,408 km²."
+       "en": "Cairo. The area is 1,010,408 km².",
+       "de": "Kairo. Die Fläche beträgt 1.010.408 km²."
       }
      }
     ],
@@ -29878,15 +29933,18 @@
       "year": 1922,
       "label": {
        "sv": "1922",
-       "en": "1922"
+       "en": "1922",
+       "de": "1922"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Storbritannien förklarar Egypten självständigt i februari 1922, och Fuad I blir kung.",
-       "en": "Britain declares Egypt independent in February 1922, and Fuad I becomes king."
+       "en": "Britain declares Egypt independent in February 1922, and Fuad I becomes king.",
+       "de": "Großbritannien erklärt Ägypten im Februar 1922 für unabhängig, und Fuad I. wird König."
       },
       "sources": [
        "wp-kingdom-of-egypt",
@@ -29898,15 +29956,18 @@
       "year": 1952,
       "label": {
        "sv": "1952",
-       "en": "1952"
+       "en": "1952",
+       "de": "1952"
       },
       "title": {
        "sv": "Revolutionen",
-       "en": "The Revolution"
+       "en": "The Revolution",
+       "de": "Die Revolution"
       },
       "text": {
        "sv": "De fria officerarna störtar kung Farouk 22–23 juli 1952. Egypten blir republik 18 juni 1953.",
-       "en": "The Free Officers overthrow King Farouk on 22–23 July 1952. Egypt becomes a republic on 18 June 1953."
+       "en": "The Free Officers overthrow King Farouk on 22–23 July 1952. Egypt becomes a republic on 18 June 1953.",
+       "de": "Die Freien Offiziere stürzen König Faruk am 22.–23. Juli 1952. Ägypten wird am 18. Juni 1953 Republik."
       },
       "sources": [
        "wp-egypt",
@@ -29917,37 +29978,44 @@
       "year": 1956,
       "label": {
        "sv": "1956",
-       "en": "1956"
+       "en": "1956",
+       "de": "1956"
       },
       "title": {
        "sv": "Suezkrisen",
-       "en": "The Suez Crisis"
+       "en": "The Suez Crisis",
+       "de": "Die Suezkrise"
       },
       "text": {
        "sv": "Nasser förstatligar Suezkanalen 26 juli 1956. Israel går in i Sinai med stöd av Frankrike och Storbritannien.",
-       "en": "Nasser nationalises the Suez Canal on 26 July 1956. Israel enters Sinai with the support of France and Britain."
+       "en": "Nasser nationalises the Suez Canal on 26 July 1956. Israel enters Sinai with the support of France and Britain.",
+       "de": "Nasser verstaatlicht den Suezkanal am 26. Juli 1956. Israel marschiert mit Unterstützung Frankreichs und Großbritanniens im Sinai ein."
       },
       "sources": [
        "wp-egypt"
       ],
       "mapNote": {
        "sv": "Kartan räknar Sinai till Israel 1956–1957.",
-       "en": "The map counts Sinai as part of Israel in 1956–1957."
+       "en": "The map counts Sinai as part of Israel in 1956–1957.",
+       "de": "Die Karte rechnet den Sinai 1956–1957 zu Israel."
       }
      },
      {
       "year": 1958,
       "label": {
        "sv": "1958",
-       "en": "1958"
+       "en": "1958",
+       "de": "1958"
       },
       "title": {
        "sv": "Förenade arabrepubliken",
-       "en": "The United Arab Republic"
+       "en": "The United Arab Republic",
+       "de": "Die Vereinigte Arabische Republik"
       },
       "text": {
        "sv": "Egypten och Syrien går samman 22 februari 1958. Unionen upphör efter en kupp i Syrien 28 september 1961.",
-       "en": "Egypt and Syria join together on 22 February 1958. The union ends after a coup in Syria on 28 September 1961."
+       "en": "Egypt and Syria join together on 22 February 1958. The union ends after a coup in Syria on 28 September 1961.",
+       "de": "Ägypten und Syrien schließen sich am 22. Februar 1958 zusammen. Die Union endet nach einem Putsch in Syrien am 28. September 1961."
       },
       "sources": [
        "wp-syria",
@@ -29955,22 +30023,26 @@
       ],
       "mapNote": {
        "sv": "Kartan räknar Syrien till Förenade arabrepubliken till 1966 och visar 1961–1966 också Syrien som eget land.",
-       "en": "The map counts Syria as part of the United Arab Republic until 1966 and in 1961–1966 also shows Syria as a country of its own."
+       "en": "The map counts Syria as part of the United Arab Republic until 1966 and in 1961–1966 also shows Syria as a country of its own.",
+       "de": "Die Karte rechnet Syrien bis 1966 zur Vereinigten Arabischen Republik und zeigt 1961–1966 auch Syrien als eigenes Land."
       }
      },
      {
       "year": 1967,
       "label": {
        "sv": "1967",
-       "en": "1967"
+       "en": "1967",
+       "de": "1967"
       },
       "title": {
        "sv": "Sexdagarskriget",
-       "en": "The Six-Day War"
+       "en": "The Six-Day War",
+       "de": "Sechstagekrieg"
       },
       "text": {
        "sv": "Israel erövrar Sinaihalvön och Gazaremsan.",
-       "en": "Israel conquers the Sinai Peninsula and the Gaza Strip."
+       "en": "Israel conquers the Sinai Peninsula and the Gaza Strip.",
+       "de": "Israel erobert die Sinai-Halbinsel und den Gazastreifen."
       },
       "sources": [
        "wp-egypt",
@@ -29984,15 +30056,18 @@
       "year": 1973,
       "label": {
        "sv": "1973",
-       "en": "1973"
+       "en": "1973",
+       "de": "1973"
       },
       "title": {
        "sv": "Jom kippurkriget",
-       "en": "The Yom Kippur War"
+       "en": "The Yom Kippur War",
+       "de": "Jom-Kippur-Krieg"
       },
       "text": {
        "sv": "Egyptiska styrkor går över Suezkanalen 6 oktober 1973 och slår ut Israels befästningar längs kanalen.",
-       "en": "Egyptian forces cross the Suez Canal on 6 October 1973 and knock out Israel’s fortifications along the canal."
+       "en": "Egyptian forces cross the Suez Canal on 6 October 1973 and knock out Israel’s fortifications along the canal.",
+       "de": "Ägyptische Streitkräfte überqueren am 6. Oktober 1973 den Suezkanal und schalten Israels Befestigungen entlang des Kanals aus."
       },
       "sources": [
        "wp-operation-badr-1973"
@@ -30006,37 +30081,44 @@
       "year": 1978,
       "label": {
        "sv": "1978",
-       "en": "1978"
+       "en": "1978",
+       "de": "1978"
       },
       "title": {
        "sv": "Camp David",
-       "en": "Camp David"
+       "en": "Camp David",
+       "de": "Camp David"
       },
       "text": {
        "sv": "Egypten undertecknar Camp David-avtalen 1978 och erkänner Israel. Sinai lämnas helt tillbaka till Egypten 1982.",
-       "en": "Egypt signs the Camp David Accords in 1978 and recognises Israel. Sinai is returned completely to Egypt in 1982."
+       "en": "Egypt signs the Camp David Accords in 1978 and recognises Israel. Sinai is returned completely to Egypt in 1982.",
+       "de": "Ägypten unterzeichnet 1978 das Abkommen von Camp David und erkennt Israel an. Der Sinai wird 1982 vollständig an Ägypten zurückgegeben."
       },
       "sources": [
        "wp-egypt"
       ],
       "mapNote": {
        "sv": "Kartan räknar Sinai till Egypten 1973–1975, till Israel 1976–1982 och sedan åter till Egypten.",
-       "en": "The map counts Sinai as part of Egypt in 1973–1975, as part of Israel in 1976–1982 and then again as part of Egypt."
+       "en": "The map counts Sinai as part of Egypt in 1973–1975, as part of Israel in 1976–1982 and then again as part of Egypt.",
+       "de": "Die Karte rechnet den Sinai 1973–1975 zu Ägypten, 1976–1982 zu Israel und danach wieder zu Ägypten."
       }
      },
      {
       "year": 2011,
       "label": {
        "sv": "2011",
-       "en": "2011"
+       "en": "2011",
+       "de": "2011"
       },
       "title": {
        "sv": "Revolutionen 2011",
-       "en": "The 2011 revolution"
+       "en": "The 2011 revolution",
+       "de": "Die Revolution von 2011"
       },
       "text": {
        "sv": "Hosni Mubarak störtas i revolutionen 2011.",
-       "en": "Hosni Mubarak is overthrown in the revolution of 2011."
+       "en": "Hosni Mubarak is overthrown in the revolution of 2011.",
+       "de": "Hosni Mubarak wird in der Revolution von 2011 gestürzt."
       },
       "sources": [
        "wp-egypt"
@@ -30045,7 +30127,8 @@
     ],
     "mapNote": {
      "sv": "Kartan börjar 1922, som källorna. Den följer Cliopatrias namn: Förenade arabrepubliken 1958–1972 och Arabrepubliken Egypten från 1973.",
-     "en": "The map begins in 1922, like the sources. It follows Cliopatria’s names: the United Arab Republic 1958–1972 and the Arab Republic of Egypt from 1973."
+     "en": "The map begins in 1922, like the sources. It follows Cliopatria’s names: the United Arab Republic 1958–1972 and the Arab Republic of Egypt from 1973.",
+     "de": "Die Karte beginnt 1922, wie die Quellen. Sie folgt den Namen von Cliopatria: Vereinigte Arabische Republik 1958–1972 und Arabische Republik Ägypten ab 1973."
     },
     "sources": [
      "wp-egypt",
@@ -30058,7 +30141,8 @@
     {
      "name": {
       "sv": "Kairo",
-      "en": "Cairo"
+      "en": "Cairo",
+      "de": "Kairo"
      },
      "wikidata": "Q85",
      "at": [
@@ -30078,7 +30162,8 @@
    "modernState": true,
    "name": {
     "sv": "Syrien",
-    "en": "Syria"
+    "en": "Syria",
+    "de": "Syrien"
    },
    "color": "#b0485a",
    "from": 1946,
@@ -30089,7 +30174,8 @@
      "id": "syrien",
      "name": {
       "sv": "Syrien",
-      "en": "Syria"
+      "en": "Syria",
+      "de": "Syrien"
      },
      "sources": [
       "cliopatria"
@@ -30100,57 +30186,68 @@
    "facts": {
     "summary": {
      "sv": "Syrien är en republik i Mellanöstern med huvudstaden Damaskus. Landet blev självständigt från Frankrike efter andra världskriget. Baathpartiet tog makten 1963, och Assadregimen, som kom till makten 1970, föll i december 2024.",
-     "en": "Syria is a republic in the Middle East with Damascus as its capital. The country became independent from France after the Second World War. The Baath Party took power in 1963, and the Assad regime, which came to power in 1970, fell in December 2024."
+     "en": "Syria is a republic in the Middle East with Damascus as its capital. The country became independent from France after the Second World War. The Baath Party took power in 1963, and the Assad regime, which came to power in 1970, fell in December 2024.",
+     "de": "Syrien ist eine Republik im Nahen Osten mit der Hauptstadt Damaskus. Das Land wurde nach dem Zweiten Weltkrieg von Frankreich unabhängig. Die Baath-Partei ergriff 1963 die Macht, und das Assad-Regime, das 1970 an die Macht kam, fiel im Dezember 2024."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Syrien var franskt mandat efter första världskriget. Landet blev självständigt på papperet 1945, när det gick med i FN, och i praktiken när de franska trupperna lämnade landet i april 1946.",
-       "en": "Syria was a French mandate after the First World War. The country became independent on paper in 1945, when it joined the UN, and in practice when the French troops left the country in April 1946."
+       "en": "Syria was a French mandate after the First World War. The country became independent on paper in 1945, when it joined the UN, and in practice when the French troops left the country in April 1946.",
+       "de": "Syrien war nach dem Ersten Weltkrieg ein französisches Mandat. Das Land wurde 1945, als es der UNO beitrat, auf dem Papier unabhängig und in der Praxis, als die französischen Truppen das Land im April 1946 verließen."
       }
      },
      {
       "label": {
        "sv": "Förenade arabrepubliken",
-       "en": "The United Arab Republic"
+       "en": "The United Arab Republic",
+       "de": "Die Vereinigte Arabische Republik"
       },
       "text": {
        "sv": "Syrien gick samman med Egypten 22 februari 1958. Unionen upphörde efter en kupp i Syrien 28 september 1961.",
-       "en": "Syria joined Egypt on 22 February 1958. The union ended after a coup in Syria on 28 September 1961."
+       "en": "Syria joined Egypt on 22 February 1958. The union ended after a coup in Syria on 28 September 1961.",
+       "de": "Syrien schloss sich am 22. Februar 1958 mit Ägypten zusammen. Die Union endete nach einem Putsch in Syrien am 28. September 1961."
       }
      },
      {
       "label": {
        "sv": "Baathpartiet och Assad",
-       "en": "The Baath Party and Assad"
+       "en": "The Baath Party and Assad",
+       "de": "Die Baath-Partei und Assad"
       },
       "text": {
        "sv": "Baathpartiets militärkommitté tog makten i en kupp 8 mars 1963 och gjorde Syrien till en enpartistat. Genom en ny kupp 1970 kom Hafez al-Assad till makten.",
-       "en": "The Baath Party’s military committee took power in a coup on 8 March 1963 and made Syria a one-party state. Through a new coup in 1970 Hafez al-Assad came to power."
+       "en": "The Baath Party’s military committee took power in a coup on 8 March 1963 and made Syria a one-party state. Through a new coup in 1970 Hafez al-Assad came to power.",
+       "de": "Das Militärkomitee der Baath-Partei ergriff am 8. März 1963 in einem Putsch die Macht und machte Syrien zum Einparteienstaat. Durch einen neuen Putsch 1970 kam Hafiz al-Assad an die Macht."
       }
      },
      {
       "label": {
        "sv": "Inbördeskriget",
-       "en": "The civil war"
+       "en": "The civil war",
+       "de": "Der Bürgerkrieg"
       },
       "text": {
        "sv": "Protesterna 2011 växte till ett inbördeskrig som pågick i 13 år. Assadregimen föll 8 december 2024, och landet styrs sedan av en övergångsregering.",
-       "en": "The protests of 2011 grew into a civil war that lasted for 13 years. The Assad regime fell on 8 December 2024, and the country has since been governed by a transitional government."
+       "en": "The protests of 2011 grew into a civil war that lasted for 13 years. The Assad regime fell on 8 December 2024, and the country has since been governed by a transitional government.",
+       "de": "Die Proteste von 2011 wuchsen zu einem Bürgerkrieg aus, der 13 Jahre dauerte. Das Assad-Regime fiel am 8. Dezember 2024, und das Land wird seither von einer Übergangsregierung regiert."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Damaskus. Ytan är 185 180 km².",
-       "en": "Damascus. The area is 185,180 km²."
+       "en": "Damascus. The area is 185,180 km².",
+       "de": "Damaskus. Die Fläche beträgt 185.180 km²."
       }
      }
     ],
@@ -30159,59 +30256,70 @@
       "year": 1946,
       "label": {
        "sv": "1946",
-       "en": "1946"
+       "en": "1946",
+       "de": "1946"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "De franska trupperna lämnar Syrien i april 1946, och landet blir självständigt i praktiken.",
-       "en": "The French troops leave Syria in April 1946, and the country becomes independent in practice."
+       "en": "The French troops leave Syria in April 1946, and the country becomes independent in practice.",
+       "de": "Die französischen Truppen verlassen Syrien im April 1946, und das Land wird in der Praxis unabhängig."
       },
       "sources": [
        "wp-syria"
       ],
       "mapNote": {
        "sv": "Kartan visar Syrien som eget land först från 1946. Under mandattiden visar Cliopatria landet som franskt mandat.",
-       "en": "The map shows Syria as a country of its own only from 1946. During the mandate period Cliopatria shows the country as a French mandate."
+       "en": "The map shows Syria as a country of its own only from 1946. During the mandate period Cliopatria shows the country as a French mandate.",
+       "de": "Die Karte zeigt Syrien erst ab 1946 als eigenes Land. In der Mandatszeit zeigt Cliopatria das Land als französisches Mandat."
       }
      },
      {
       "year": 1958,
       "label": {
        "sv": "1958",
-       "en": "1958"
+       "en": "1958",
+       "de": "1958"
       },
       "title": {
        "sv": "Unionen med Egypten",
-       "en": "The union with Egypt"
+       "en": "The union with Egypt",
+       "de": "Die Union mit Ägypten"
       },
       "text": {
        "sv": "Syrien och Egypten bildar Förenade arabrepubliken 22 februari 1958. Syrien bryter sig ur 28 september 1961.",
-       "en": "Syria and Egypt form the United Arab Republic on 22 February 1958. Syria breaks away from the union on 28 September 1961."
+       "en": "Syria and Egypt form the United Arab Republic on 22 February 1958. Syria breaks away from the union on 28 September 1961.",
+       "de": "Syrien und Ägypten bilden am 22. Februar 1958 die Vereinigte Arabische Republik. Syrien löst sich am 28. September 1961 aus der Union."
       },
       "sources": [
        "wp-syria"
       ],
       "mapNote": {
        "sv": "Kartan räknar Syrien till Förenade arabrepubliken 1958–1966 och visar 1961–1966 också Syrien som eget land.",
-       "en": "The map counts Syria as part of the United Arab Republic in 1958–1966 and in 1961–1966 also shows Syria as a country of its own."
+       "en": "The map counts Syria as part of the United Arab Republic in 1958–1966 and in 1961–1966 also shows Syria as a country of its own.",
+       "de": "Die Karte rechnet Syrien 1958–1966 zur Vereinigten Arabischen Republik und zeigt 1961–1966 auch Syrien als eigenes Land."
       }
      },
      {
       "year": 1963,
       "label": {
        "sv": "1963",
-       "en": "1963"
+       "en": "1963",
+       "de": "1963"
       },
       "title": {
        "sv": "Baathkuppen",
-       "en": "The Baath coup"
+       "en": "The Baath coup",
+       "de": "Der Baath-Putsch"
       },
       "text": {
        "sv": "Baathpartiets militärkommitté tar makten 8 mars 1963.",
-       "en": "The Baath Party’s military committee takes power on 8 March 1963."
+       "en": "The Baath Party’s military committee takes power on 8 March 1963.",
+       "de": "Das Militärkomitee der Baath-Partei ergreift am 8. März 1963 die Macht."
       },
       "sources": [
        "wp-syria"
@@ -30221,15 +30329,18 @@
       "year": 1967,
       "label": {
        "sv": "1967",
-       "en": "1967"
+       "en": "1967",
+       "de": "1967"
       },
       "title": {
        "sv": "Golanhöjderna",
-       "en": "The Golan Heights"
+       "en": "The Golan Heights",
+       "de": "Golanhöhen"
       },
       "text": {
        "sv": "Israel erövrar Golanhöjderna i sexdagarskrigets två sista dagar, 9–10 juni 1967.",
-       "en": "Israel conquers the Golan Heights in the last two days of the Six-Day War, 9–10 June 1967."
+       "en": "Israel conquers the Golan Heights in the last two days of the Six-Day War, 9–10 June 1967.",
+       "de": "Israel erobert die Golanhöhen in den letzten beiden Tagen des Sechstagekrieges, am 9.–10. Juni 1967."
       },
       "sources": [
        "wp-six-day-war",
@@ -30241,22 +30352,26 @@
       ],
       "mapNote": {
        "sv": "Golanhöjderna räknas inte till Israel från 1967, eftersom kartan följer Sveriges hållning att de är ockuperade (UD, kontrollerad 2026-11-06). Cliopatria räknar dem inte till Syrien, så området är tomt på kartan.",
-       "en": "The Golan Heights are not counted as part of Israel from 1967, because the map follows Sweden’s position that they are occupied (UD, checked 2026-11-06). Cliopatria does not count them as part of Syria, so the area is empty on the map."
+       "en": "The Golan Heights are not counted as part of Israel from 1967, because the map follows Sweden’s position that they are occupied (UD, checked 2026-11-06). Cliopatria does not count them as part of Syria, so the area is empty on the map.",
+       "de": "Die Golanhöhen werden ab 1967 nicht zu Israel gerechnet, weil die Karte der Haltung Schwedens folgt, dass sie besetzt sind (UD, geprüft am 6. November 2026). Cliopatria rechnet sie nicht zu Syrien, daher ist das Gebiet auf der Karte leer."
       }
      },
      {
       "year": 1973,
       "label": {
        "sv": "1973",
-       "en": "1973"
+       "en": "1973",
+       "de": "1973"
       },
       "title": {
        "sv": "Jom kippurkriget",
-       "en": "The Yom Kippur War"
+       "en": "The Yom Kippur War",
+       "de": "Jom-Kippur-Krieg"
       },
       "text": {
        "sv": "Syrien anfaller på Golanhöjderna 6 oktober 1973, samtidigt som Egypten går över Suezkanalen.",
-       "en": "Syria attacks on the Golan Heights on 6 October 1973, at the same time as Egypt crosses the Suez Canal."
+       "en": "Syria attacks on the Golan Heights on 6 October 1973, at the same time as Egypt crosses the Suez Canal.",
+       "de": "Syrien greift am 6. Oktober 1973 auf den Golanhöhen an, zur selben Zeit, als Ägypten den Suezkanal überquert."
       },
       "sources": [
        "wp-operation-badr-1973"
@@ -30270,37 +30385,44 @@
       "year": 2011,
       "label": {
        "sv": "2011",
-       "en": "2011"
+       "en": "2011",
+       "de": "2011"
       },
       "title": {
        "sv": "Inbördeskriget",
-       "en": "The civil war"
+       "en": "The civil war",
+       "de": "Der Bürgerkrieg"
       },
       "text": {
        "sv": "Protesterna 2011 växer till ett inbördeskrig.",
-       "en": "The protests of 2011 grow into a civil war."
+       "en": "The protests of 2011 grow into a civil war.",
+       "de": "Die Proteste von 2011 wachsen zu einem Bürgerkrieg aus."
       },
       "sources": [
        "wp-syria"
       ],
       "mapNote": {
        "sv": "Kartan visar en mindre yta från 2014, cirka 119 000 km² mot 186 000 km² före.",
-       "en": "The map shows a smaller area from 2014, about 119,000 km² compared with 186,000 km² before."
+       "en": "The map shows a smaller area from 2014, about 119,000 km² compared with 186,000 km² before.",
+       "de": "Die Karte zeigt ab 2014 eine kleinere Fläche, etwa 119.000 km² gegenüber 186.000 km² zuvor."
       }
      },
      {
       "year": 2024,
       "label": {
        "sv": "2024",
-       "en": "2024"
+       "en": "2024",
+       "de": "2024"
       },
       "title": {
        "sv": "Assadregimen faller",
-       "en": "The Assad regime falls"
+       "en": "The Assad regime falls",
+       "de": "Das Assad-Regime fällt"
       },
       "text": {
        "sv": "Assadregimen faller 8 december 2024.",
-       "en": "The Assad regime falls on 8 December 2024."
+       "en": "The Assad regime falls on 8 December 2024.",
+       "de": "Das Assad-Regime fällt am 8. Dezember 2024."
       },
       "sources": [
        "wp-syria"
@@ -30309,7 +30431,8 @@
     ],
     "mapNote": {
      "sv": "Kartan börjar 1946. Cliopatria räknar Syrien till Förenade arabrepubliken 1958–1966, så landet saknas som eget 1958–1960 och finns dubbelt 1961–1966.",
-     "en": "The map begins in 1946. Cliopatria counts Syria as part of the United Arab Republic in 1958–1966, so the country is missing as a country of its own in 1958–1960 and appears twice in 1961–1966."
+     "en": "The map begins in 1946. Cliopatria counts Syria as part of the United Arab Republic in 1958–1966, so the country is missing as a country of its own in 1958–1960 and appears twice in 1961–1966.",
+     "de": "Die Karte beginnt 1946. Cliopatria rechnet Syrien 1958–1966 zur Vereinigten Arabischen Republik, daher fehlt das Land 1958–1960 als eigenes Land und erscheint 1961–1966 doppelt."
     },
     "sources": [
      "wp-syria",
@@ -30321,7 +30444,8 @@
     {
      "name": {
       "sv": "Damaskus",
-      "en": "Damascus"
+      "en": "Damascus",
+      "de": "Damaskus"
      },
      "wikidata": "Q3766",
      "at": [
