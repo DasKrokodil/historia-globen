@@ -77,6 +77,7 @@ js/year-clamp.js      gemensam klampning av år mot anroparens gränser (#1512)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/timeline.js        tidsreglage, segmenterad tidsskala, nuvarande år
 js/time-scale.js      människans två skalposter (Före 3000 f.Kr., 3000 f.Kr.–i dag): segment, upplösning, steg, fart och gränser, och valet av post ur året (#1511, #1958)
+js/jordens-skala.js     jordens skalpost: segment, upplösning, steg, fart per nivå, läge i reglaget, enhet vid en tid och kartsteg för en tid, byggd på geologi.json och forntida-kartsteg.json; läses inte av appen än (#3778)
 js/layers/events.js   lager: händelser som punkter
 js/layers/areas.js    lager: riken som områden som ändras över tid
 js/layers/area-style.js  mjuk kant för osäkra gränser och prickat inflytande (lydriken)
@@ -189,6 +190,7 @@ data/bildlager.json   bildlager: tidsstyrda rasterbilder och deras källor, blan
 data/teman.json            teman: namngivna urval av händelser som följs i Fokus (#398); innehåller temat Teknik (#105)
 data/perioder.json         epoker i fyra indelningar: Lgr22 (fem perioder), Nordens forntid (stenålder, bronsålder, järnålder enligt Historiska museet), antiken och industrialiseringen, med årtal, källa och förenklingstext; epokknapparna i intervallformuläret läser den (#845, #965)
 data/geologi.json          den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
+data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, 81 steg, byggd av tools/forntida_rotation.py --kartsteg-ut; läses inte av appen än (#3778)
 data/intro.json       introduktionens startår, texter och referenser till befintliga händelser/fun facts (#363, #516)
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
 data/turer/           guidade turer: index.json och en fil per tur med steg (år, kamera, text, lager, händelse, källor) (#47)
