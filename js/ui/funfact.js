@@ -3,7 +3,7 @@
 // mellan de platser som hör ihop. Det kan fällas ihop till en flik (#120).
 // I smal skärm (högst 760 px) är kortet en panel underifrån med tre lägen (#239): stängd (handtag och
 // rubrikraden), halv och hel. Man drar i handtaget eller trycker på det, och kortet stängs när man drar i globen.
-import { CAT, REVIEW, REGIONS, region, t, formatYear, formatEventTime, styleFor, isVisibleReview, reviewLabel, REVIEW_SUBJECT_HELP, needDetails, pluralUi } from '../model.js';
+import { CAT, CAT_ICON, REVIEW, REGIONS, region, t, formatYear, formatEventTime, styleFor, isVisibleReview, reviewLabel, REVIEW_SUBJECT_HELP, needDetails, pluralUi } from '../model.js';
 import { funfactTiming } from '../samtidighet.js';
 import { ui } from '../i18n.js';
 import { say, clearStatus } from './status.js';
@@ -39,8 +39,6 @@ export function empireStory(group, byId) {
     sources: m.sources ?? [], review: group.facts.review,
   }));
 }
-// Grafisk symbol när ett krigskort saknar bilder (#237): händelsens egen ikon, annars kategorins.
-const CAT_ICON = { krig: 'swords', civilisationer: 'crown', religion: 'dome', vetenskap: 'scroll', upptackter: 'ship', kultur: 'columns', rymden: 'rocket', ekonomi: 'ship', klimat: 'mountain-city' };
 // Panelens lägen i smal skärm (#239), från minst till störst
 const SHEET = ['closed', 'half', 'full'];
 const narrow = matchMedia('(max-width: 760px)');

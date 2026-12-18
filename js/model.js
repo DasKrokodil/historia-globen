@@ -48,6 +48,9 @@ for (const c of CATEGORIES) {
 }
 export const CAT = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
+// Grafisk symbol när en händelse saknar bild (#237, #3654): händelsens egen ikon, annars kategorins.
+export const CAT_ICON = { krig: 'swords', civilisationer: 'crown', religion: 'dome', vetenskap: 'scroll', upptackter: 'ship', kultur: 'columns', rymden: 'rocket', ekonomi: 'ship', klimat: 'mountain-city' };
+
 // Egen form för färgblinda (#1931, docs/beslut/2026-12-18-form-per-kategori-1931.md): händelser utan egen ikon har en prick
 // i kategorins färg. Fem kategorier ersätter pricken med en form, så att alla par som annars blandas ihop vid simulerad
 // färgblindhet (religion/vetenskap, civilisationer/sport, upptäcktsresor/kultur, religion/klimat, sport/ekonomi,

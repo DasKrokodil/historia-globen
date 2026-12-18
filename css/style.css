@@ -4851,3 +4851,9 @@ span.theme-event:hover { background: none; outline: none; }
 .filter .dot[data-shape], .panel .filter .dot[data-shape] { width: 13px; height: 13px; }
 .panel .event-btn .dot[data-shape] { width: 13px; height: 13px; }
 .filter[aria-pressed="false"] .dot[data-shape]::after { opacity: .4; }
+
+/* Grafisk symbol för händelser utan bild (#3654): ikonen på en ram i kategorins färg, märkt så att det syns att det inte är ett foto */
+.detail-symbol { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 112px; margin: 0 0 10px; border-radius: 4px; overflow: hidden;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--sym-color, var(--brass)) 72%, var(--night-2)), color-mix(in srgb, var(--sym-color, var(--brass)) 38%, var(--night))); }
+.detail-symbol img { width: 56px; height: 56px; object-fit: contain; opacity: .85; }
+.detail-symbol-badge { position: absolute; left: 6px; top: 6px; padding: 3px 6px; border-radius: 3px; font: 600 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment); background: rgba(10,15,28,.72); }
