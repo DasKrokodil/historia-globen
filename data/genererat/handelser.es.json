@@ -2700,6 +2700,8 @@
 "kina-avskaffar-slaveriet-1910":{"place":{"es":"China"},"title":{"es":"La dinastía Qing abole nominalmente la esclavitud"},"note":{"title":{"es":"1909 o 1910"}}},
 "matilde-hidalgo-roster-1924":{"place":{"es":"Machala, Ecuador"},"title":{"es":"Matilde Hidalgo vota en Ecuador"},"note":{"title":{"es":"«Primera» se basa en un libro"}}},
 "donoughmoreforfattningen-ceylon-1931":{"place":{"es":"Ceilán (hoy Sri Lanka)"},"title":{"es":"Sufragio universal adulto en Ceilán"},"note":{"title":{"es":"El lugar es el país"}}},
+"plunketsallskapet-grundas-i-dunedin-1907":{"place":{"es":"Dunedin, Nueva Zelanda"},"title":{"es":"Se funda la Plunket Society para la salud infantil"},"note":{"title":{"es":"Qué redujo la mortalidad infantil"}}},
+"lidwill-aterupplivar-nyfott-barn-med-el-1926":{"place":{"es":"Crown Street Women’s Hospital, Surry Hills, Sídney, Australia"},"title":{"es":"Lidwill reanima a un recién nacido con impulsos eléctricos"},"note":{"title":{"es":"Lo que la fuente dice y no dice"}}},
 "kvinnor-rostar-1946":{"place":{"es":"Todo Japón (elecciones a la Dieta en todo el país)"},"title":{"es":"Las japonesas votan por primera vez"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "japans-konstitution-1947":{"place":{"es":"Todo Japón (la constitución rige en todo el país)"},"title":{"es":"Entra en vigor la nueva constitución de Japón"}},
 "snowy-mountains-scheme-bors":{"place":{"es":"Adaminaby, Nueva Gales del Sur (obras en las Snowy Mountains)"},"title":{"es":"Comienza el Snowy Mountains Scheme"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -3015,6 +3017,8 @@
 "folkomrostningen-om-zwentendorf-1978":{"place":{"es":"Zwentendorf an der Donau, Baja Austria, Austria"},"title":{"es":"El referéndum sobre la central nuclear de Zwentendorf"}},
 "palme-talar-fran-en-lastbil-i-almedalen-1968":{"place":{"es":"Almedalen, Visby, Gotland, Suecia"},"title":{"es":"Olof Palme habla desde un camión en Almedalen"}},
 "tokyoprocessen-1946":{"place":{"es":"Ichigaya, Tokio, Japón"},"title":{"es":"El Juicio de Tokio"},"note":{"title":{"es":"Acusación y sentencia se mantienen separadas"}}},
+"arl-flight-memory-unit-1956":{"place":{"es":"Aeronautical Research Laboratories, Port Melbourne, Victoria, Australia (punto: Port Melbourne)"},"title":{"es":"Se construye en Melbourne el registrador de vuelo ARL Flight Memory Unit"},"note":{"title":{"es":"1956 o 1957"}}},
+"hokulea-sjosatts-1975":{"place":{"es":"Kualoa Regional Park, bahía de Kāneʻohe, Oʻahu, Hawái"},"title":{"es":"Se bota al agua la canoa de doble casco Hōkūleʻa"},"note":{"title":{"es":"El lugar y las fuentes"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -3374,5 +3378,7 @@
 "taputapuatea-blir-varldsarv-2017":{"place":{"es":"Taputapuatea, Raiatea, islas de Sotavento, Polinesia Francesa"},"title":{"es":"Taputapuatea, en Raiatea, es declarada Patrimonio Mundial"}},
 "kujataa-blir-varldsarv-2017":{"place":{"es":"Brattahlíð (Qassiarsuk), Kujalleq, Groenlandia"},"title":{"es":"Kujataa, la agricultura nórdica e inuit en Groenlandia, es declarada Patrimonio Mundial"}},
 "bombdadet-i-oklahoma-city-1995":{"place":{"es":"Oklahoma City, Oklahoma, EE. UU."},"title":{"es":"El atentado de Oklahoma City"}},
-"mauretanien-avskaffar-slaveriet-1981":{"place":{"es":"Mauritania"},"title":{"es":"Mauritania abole la esclavitud"},"note":{"title":{"es":"Las estimaciones difieren"}}}
+"mauretanien-avskaffar-slaveriet-1981":{"place":{"es":"Mauritania"},"title":{"es":"Mauritania abole la esclavitud"},"note":{"title":{"es":"Las estimaciones difieren"}}},
+"helicobacter-pylori-odlas-i-perth-1982":{"place":{"es":"Perth, Australia Occidental"},"title":{"es":"Se cultiva en Perth la bacteria Helicobacter pylori"},"note":{"title":{"es":"1979, 1982, 1983 o 1984"}}},
+"hendraviruset-forsta-utbrottet-1994":{"place":{"es":"Hendra, Brisbane, Queensland, Australia"},"title":{"es":"El primer brote conocido del virus Hendra"},"note":{"title":{"es":"El número de caballos"}}}
 }}
