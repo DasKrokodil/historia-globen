@@ -50,8 +50,8 @@ FAKTOR = 12
 GRANSER = [(0, 100), (100, 350), (350, 700), (700, 1200), (1200, 1700)] + [(a, a + 500) for a in range(1700, 11700, 500)]
 KLASSGRANSER = (20, 40, 60)  # under 20, 20-40, 40-60, minst 60 (procent träd)
 KLASSNAMN = ['under 20 %', '20–40 %', '40–60 %', 'minst 60 %']
-# Palettens färger för klass 1-4 (ljust till mörkt grönt); 0 = genomskinlig
-FARGER = [(214, 232, 170), (160, 200, 110), (88, 150, 70), (30, 96, 52)]
+# Palettens färger för klass 1-4 (ljust till mörkt blågrönt, så att de skiljer sig från Odlad mark); samma som --skog-1..4 i css/style.css (#3798); 0 = genomskinlig
+FARGER = [(212, 236, 208), (140, 202, 160), (60, 150, 120), (0, 100, 76)]
 RUTAS_KOD = {'klass': 1, 'rand': 5}  # solid klass k = k (1-4), randig klass k = 4 + k (5-8)
 NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 

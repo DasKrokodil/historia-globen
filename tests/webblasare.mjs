@@ -17047,6 +17047,101 @@ async function run(browser, vp) {
     }
   });
 
+  // Skog förr (#3798): pollenskogen i Europa, 25 tidsfönster. Texterna läses ur datan; testet hittar inte på några egna.
+  await check('skog förr: rätt fönster per år, märket i rubriken, klasser och randiga rutor med ord, kredit, ingen bild före 9751 f.Kr. eller efter 1949 och att bilden ritas (#3798)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      await cpAw.goto(`${BASE}#y=1500&l=skog-forr`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await cp.waitForFunction(() => document.querySelector('#layer-menu input[data-layer="skog-forr"]')?.checked, null, { timeout: T.step });
+      const want = await cp.evaluate(async () => {
+        const { t } = await import('./js/model.js');
+        const row = (await (await fetch('data/bildlager.json')).json()).layers.find(r => r.id === 'skog-forr');
+        const at = y => row.slices.find(x => y >= x.from && (x.to == null || y <= x.to));
+        const pick = y => { const x = at(y); return x ? { id: x.id, file: x.file, title: t(x.title), caveat: t(x.caveat), credit: t(x.credit) } : null; };
+        return { name: t(row.name), note: t(row.note), keys: row.keys.map(k => ({ swatch: k.swatch, text: t(k.text) })), y1500: pick(1500), y0: pick(0), y1960: pick(1960), yOld: pick(-9800) };
+      });
+      if (want.y1960 !== null || want.yOld !== null || want.y1500.id !== 'skog-forr-03' || want.y0.id !== 'skog-forr-06') throw new Error(`fel fönster per år: ${want.yOld?.id}, ${want.y1500.id}, ${want.y0.id}, ${want.y1960?.id}`);
+      const menu = await cp.evaluate(() => (document.querySelector('#layer-menu input[data-layer="skog-forr"]')?.closest('label, li, .layer-row, div')?.textContent ?? '').replace(/\s+/g, ' ').trim());
+      if (!menu.includes(want.name) || !menu.includes(want.note)) throw new Error(`raden i Lager saknar namn eller anmärkning: "${menu}"`);
+      await cp.waitForFunction(title => document.querySelector('#religion-legend .rl-title')?.textContent === title, want.y1500.title, { timeout: T.step });
+      await cp.waitForFunction(() => document.querySelectorAll('#religion-legend [data-image-note="skog-forr"] a[href^="https://"]').length >= 1, null, { timeout: T.step }).catch(() => {});
+      // Märket står i rubriken, som syns också när teckenförklaringen är ihopfälld
+      const kollapsad = await cp.evaluate(() => {
+        const lg = document.getElementById('religion-legend'), title = lg.querySelector('.rl-title'), tb = title.getBoundingClientRect();
+        return { hidden: lg.hidden, text: title.textContent, visible: tb.width > 0 && tb.height > 0, size: parseFloat(getComputedStyle(title).fontSize) };
+      });
+      if (kollapsad.hidden || !kollapsad.visible || kollapsad.size < 12) throw new Error(`rubriken syns inte eller är under 12 px: ${JSON.stringify(kollapsad)}`);
+      if (!/uppskattning ur pollen, inte en karta från tiden/.test(kollapsad.text)) throw new Error(`märket saknas i rubriken: "${kollapsad.text}"`);
+      await cp.evaluate(() => { const tg = document.querySelector('#religion-legend .rl-toggle'); if (tg?.getAttribute('aria-expanded') === 'false') tg.click(); });
+      await cp.waitForFunction(() => document.querySelector('#religion-legend [data-image-key] .swatch')?.getBoundingClientRect().width > 0, null, { timeout: T.step });
+      const legend = await cp.evaluate(() => {
+        const lg = document.getElementById('religion-legend');
+        return { note: lg.querySelector('[data-image-note="skog-forr"]')?.textContent ?? '', credit: lg.querySelector('[data-image-credit]')?.textContent ?? '',
+          links: lg.querySelectorAll('[data-image-note="skog-forr"] a[href^="https://"]').length,
+          keys: [...lg.querySelectorAll('[data-image-key]')].map(k => {
+            const sw = k.querySelector('.swatch'), r = sw.getBoundingClientRect();
+            return { swatch: k.getAttribute('data-image-key'), text: k.textContent.trim(), cls: sw.classList.contains(`rl-${k.getAttribute('data-image-key')}`), bg: getComputedStyle(sw).backgroundColor + getComputedStyle(sw).backgroundImage, w: r.width, fontSize: parseFloat(getComputedStyle(k).fontSize) };
+          }) };
+      });
+      if (!legend.note.includes(want.y1500.caveat)) throw new Error(`teckenförklaringen saknar osäkerhetstexten: "${legend.note.slice(0, 120)}"`);
+      if (legend.credit !== want.y1500.credit) throw new Error(`kreditraden stämmer inte: "${legend.credit}"`);
+      if (legend.links !== 1) throw new Error(`${legend.links} källänkar, väntade 1 (LandClimII)`);
+      if (JSON.stringify(legend.keys.map(k => [k.swatch, k.text, k.cls])) !== JSON.stringify(want.keys.map(k => [k.swatch, k.text, true]))) throw new Error(`klasserna i teckenförklaringen stämmer inte: ${JSON.stringify(legend.keys)}`);
+      if (legend.keys.some(k => k.fontSize < 12 || k.w < 10)) throw new Error(`en klass har text under 12 px eller en för smal färgruta: ${JSON.stringify(legend.keys.map(k => [k.fontSize, k.w]))}`);
+      if (new Set(legend.keys.map(k => k.bg)).size !== 5) throw new Error('färgrutorna är inte fem olika (fyra klasser och randig ruta)');
+      if (!/repeating-linear-gradient/.test(legend.keys.at(-1).bg)) throw new Error(`den randiga rutan har inga ränder: ${legend.keys.at(-1).bg}`);
+      // Året byts: till år 0 följer rubriken och fönstrets bild laddas; efter 1949 och före 9751 f.Kr. finns ingen anteckning
+      await cp.evaluate(() => { location.hash = location.hash.replace(/y=-?\d+/, 'y=0'); });
+      await cp.waitForFunction(title => document.querySelector('#religion-legend .rl-title')?.textContent === title, want.y0.title, { timeout: T.step });
+      if (!await cp.evaluate(file => performance.getEntriesByType('resource').some(e => e.name.endsWith(file)), want.y0.file)) throw new Error(`lagret laddade inte ${want.y0.file} vid år 0`);
+      await cp.evaluate(() => { location.hash = location.hash.replace(/y=-?\d+/, 'y=1960'); });
+      await cp.waitForFunction(() => !document.querySelector('#religion-legend [data-image-note="skog-forr"]'), null, { timeout: T.step });
+      await cp.waitForFunction(() => /data till 1949/.test(document.getElementById('layer-coverage-skog-forr')?.textContent ?? ''), null, { timeout: T.step }).catch(() => {});
+      const cov1960 = await cp.evaluate(() => document.getElementById('layer-coverage-skog-forr')?.textContent ?? '');
+      if (!/Ingen data för året/.test(cov1960) || !/data till 1949/.test(cov1960)) throw new Error(`Lager säger inte att skogen finns till 1949 vid år 1960: "${cov1960}"`);
+      await cp.evaluate(() => { location.hash = location.hash.replace(/y=-?\d+/, 'y=-9800'); });
+      await cp.waitForFunction(() => /data från cirka/.test(document.getElementById('layer-coverage-skog-forr')?.textContent ?? ''), null, { timeout: T.step });
+      const overflow = await cp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (overflow > 0) throw new Error(`sidledsscroll: ${overflow} px`);
+      errs.push(...cpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `${cp.viewportSize().width} px: rubriken "${want.y1500.title}" (${kollapsad.size} px), ${legend.keys.length} rader med ord, kredit och ${legend.links} källa, rätt fönster för år 1500 och 0, ingen före 9751 f.Kr. eller efter 1949`;
+    } finally { await cp.close(); }
+  });
+
+  // Och bilden ritas: på Platt vys karta ändras minst 2 000 pixlar när lagret slås på år 1500, och nästan inga år 1960 (efter sista fönstret)
+  await check('skog förr: bilden ritas på kartan år 1500 men inte år 1960 (#3798)', async () => {
+    const wasFlat = await page.isVisible('#flat-view');
+    if (!wasFlat) { await clickView('#btn-flat'); await visible('#flat-view'); }
+    try {
+      await jumpTo(1500);
+      const n = await layerDraws('skog-forr', 2000);
+      await setLayer('skog-forr', false);
+      await jumpTo(1960);
+      await page.mouse.move(1, 1);
+      await settleFlat();
+      await setLayer('skog-forr', true);
+      await page.mouse.move(1, 1);
+      await page.evaluate(installPixelHelpers);
+      await page.waitForTimeout(2500);
+      const m = await page.evaluate(() => window.__hgTestPixels.diff(window.__hgTestBase, window.__hgTestPixels.now()));
+      await setLayer('skog-forr', false);
+      if (m > 500) throw new Error(`${m} pixlar ändras när lagret slås på år 1960, men inget fönster gäller då`);
+      return `${n} pixlar ändras år 1500 och ${m} år 1960`;
+    } finally {
+      if (!wasFlat) { await clickView('#btn-flat'); await hidden('#flat-view'); }
+    }
+  });
+
   // Historisk karta (#2694): Ortelius världskarta 1570 som bildlager med fast tidsskiva, reglage för genomskinlighet, kreditrad och
   // inramning. Texterna läses ur datan och språkfilerna; testet hittar inte på några egna. Pixlarna mäts på Platt vys karta.
   const orteliusRow = JSON.parse(fs.readFileSync(new URL('../data/bildlager.json', import.meta.url), 'utf8')).layers.find(r => r.id === 'ortelius-1570');
@@ -24989,6 +25084,259 @@ async function run(browser, vp) {
     } finally {
       await mp.close();
     }
+  });
+
+  // Resespelet (#2625, beslut 2026-12-11): uppgifterna i ett steg, Fortsätt först när de är klara, fokus på rubriken, Avsluta resan och passmärket.
+  // Resan är en provtur som läggs in i turlistan med route (ingen riktig resa finns än); händelsen och källan är riktiga (columbus, wp-columbus).
+  const allaSprak = x => ({ sv: x, en: `${x} (en)`, de: `${x} (de)`, es: `${x} (es)`, fr: `${x} (fr)` });
+  const resaTour = () => ({
+    schema: 'historia-globen/tur@1', version: 1, id: 'test-resa', title: { sv: 'Provresa' }, group: 'resa', review: 'source-checked',
+    steps: [
+      { id: 'steg-1', at: 1492, camera: { lat: 25, lon: -74, zoom: 1.6 }, title: { sv: 'Biljetten' }, text: { sv: 'Du får en biljett.' }, layers: ['events'], sources: ['wp-columbus'],
+        task: { kind: 'goToYear', prompt: allaSprak('Tryck på biljettens år.'), hint: allaSprak('Året står på knappen.') } },
+      { id: 'steg-2', at: 1492, camera: { lat: 24, lon: -74.5, zoom: 2.2 }, title: { sv: 'Händelsen' }, text: { sv: 'Öppna händelsen.' }, layers: ['events'], open: 'columbus', sources: ['wp-columbus'],
+        task: { kind: 'openEvent', prompt: allaSprak('Öppna händelsen.') } },
+      { id: 'steg-3', at: 1492, camera: { lat: 24, lon: -74.5, zoom: 2.2 }, title: { sv: 'Frågan' }, text: { sv: 'Svara på frågan.' }, layers: ['events'], open: 'columbus', sources: ['wp-columbus'],
+        task: { kind: 'answerFromChoices', prompt: allaSprak('Vilket svar är rätt?'), choices: [{ id: 'a', text: allaSprak('Svar A') }, { id: 'b', text: allaSprak('Svar B') }, { id: 'c', text: allaSprak('Svar C') }], correct: 'b',
+          explain: { text: allaSprak('Därför är B rätt.'), sources: ['wp-columbus'] } } },
+    ],
+  });
+  await check('resespelet: uppgifter, Fortsätt först när de är klara, fokus på rubriken och passmärke (#2625)', async () => {
+    const t = await touchPage();
+    const { tp, tctx, errs } = t;
+    try {
+      await tp.route('**/data/turer/index.json', async r => {
+        const j = await (await r.fetch()).json();
+        await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ...j, tours: [...j.tours, 'test-resa'] }) });
+      });
+      await tp.route('**/data/turer/test-resa.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(resaTour()) }));
+      // s=steg-3 ska ignoreras för en resa: den börjar alltid vid steg 1
+      await tp.goto(`${BASE}?ny=resa2625#t=test-resa&s=steg-3`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      const stepIs = n => tp.waitForFunction(x => new RegExp(`^Steg ${x} av 3$`).test(document.getElementById('tour-progress').textContent.trim()), n, { timeout: T.step });
+      const yearNow = () => tp.textContent('#year-big').then(x => x.trim());
+      // Startkortet (första gången): bara Börja resan, ingen Fortsätt där du var; fokus på knappen
+      await tp.waitForSelector('#tour-resume:not([hidden])', { timeout: T.step });
+      if (!(await tp.isHidden('#tour-resume-continue'))) throw new Error('Fortsätt där du var syns utan sparat framsteg');
+      if (!/Börja resan/.test(await tp.textContent('#tour-resume-restart'))) throw new Error(`startknappen heter ${await tp.textContent('#tour-resume-restart')}`);
+      await tp.waitForFunction(() => document.activeElement?.id === 'tour-resume-restart', null, { timeout: T.step });
+      if (!(await tp.isHidden('#tour-next'))) throw new Error('Nästa syns på startkortet');
+      await tp.click('#tour-resume-restart');
+      await stepIs(1);
+      if (!(await tp.isVisible('#tour-task'))) throw new Error('uppgiften syns inte i steg 1');
+      if (!(await tp.isHidden('#tour-next'))) throw new Error('Nästa syns innan uppgiften är klar');
+      if ((await yearNow()) === '1492') throw new Error('året flyttades av steget till 1492; det ska stå kvar tills barnet trycker');
+      await tp.waitForFunction(() => ['tour-title', 'tour-name'].includes(document.activeElement?.id), null, { timeout: T.step });
+      if (!/Provresa|Biljetten/.test(await tp.evaluate(() => document.activeElement.textContent))) throw new Error('fokus ligger inte på rubriken');
+      if (!/Avsluta resan/.test(await tp.textContent('#tour-end'))) throw new Error(`utgången heter ${await tp.textContent('#tour-end')}, inte Avsluta resan`);
+      // Ledtråden visas först på begäran
+      if (await tp.isVisible('#tour-task-hint')) throw new Error('ledtråden syns innan man bett om den');
+      await tp.click('#tour-task-hint-btn');
+      await tp.waitForSelector('#tour-task-hint', { state: 'visible', timeout: T.step });
+      // Tryck på årsknappen: tidslinjen visar stegets år, uppgiften är klar och Nästa finns
+      const year = await tp.locator('#tour-task-year').boundingBox();
+      if (!year || year.height < 44) throw new Error(`årsknappen är lägre än 44 px (${year?.height})`);
+      await tp.click('#tour-task-year');
+      await tp.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1492', null, { timeout: T.step });
+      await tp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      if (!/1492/.test(await tp.textContent('#tour-task-feedback'))) throw new Error('återkopplingen säger inte att året är nått');
+      if (await tp.getAttribute('#tour-task-feedback', 'aria-live') !== 'polite') throw new Error('återkopplingen är inte aria-live polite');
+      await tp.click('#tour-next');
+      // Steg 2: händelsen öppnas inte av sig själv; markören eller Läs om händelsen gör uppgiften klar
+      await stepIs(2);
+      await tp.waitForFunction(() => ['tour-title', 'tour-name'].includes(document.activeElement?.id), null, { timeout: T.step });
+      if (!(await tp.isHidden('#detail'))) throw new Error('faktarutan öppnades av sig själv i ett openEvent-steg');
+      if (!(await tp.isHidden('#tour-next'))) throw new Error('Nästa syns innan händelsen är öppnad');
+      await tp.waitForSelector('#tour-read', { state: 'visible', timeout: T.step });
+      await tp.click('#tour-read');
+      await tp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
+      if (narrowVp) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
+      await tp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      await tp.click('#tour-next');
+      // Steg 3: fel svar ger en vänlig rad och ingen Fortsätt; rätt svar (avgörs av id) ger förklaring, Rätt och Fortsätt (Klar)
+      await stepIs(3);
+      if (narrowVp) { await tp.click('#tour-read'); if (await tp.isHidden('#detail')) throw new Error('Läs om händelsen öppnade ingen faktaruta'); await tp.click('#detail [data-close]'); }
+      const choices = tp.locator('#tour-task-choices .tour-choice');
+      if ((await choices.count()) !== 3) throw new Error(`${await choices.count()} svar, inte 3`);
+      for (let i = 0; i < 3; i++) { const b = await choices.nth(i).boundingBox(); if (!b || b.height < 44) throw new Error(`svar ${i + 1} är lägre än 44 px`); }
+      await tp.click('#tour-task-choices [data-choice="a"]');
+      await tp.waitForFunction(() => /Inte riktigt/.test(document.getElementById('tour-task-feedback').textContent), null, { timeout: T.step });
+      if (!/Valt/.test(await tp.textContent('#tour-task-choices [data-choice="a"]'))) throw new Error('valt svar märks inte med ordet Valt');
+      if (await tp.getAttribute('#tour-task-choices [data-choice="a"]', 'aria-pressed') !== 'true') throw new Error('valt svar har inte aria-pressed');
+      if (!(await tp.isHidden('#tour-next'))) throw new Error('Klar syns efter ett fel svar');
+      await tp.click('#tour-task-choices [data-choice="b"]');
+      await tp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      const fb = await tp.textContent('#tour-task-feedback');
+      if (!/Rätt!/.test(fb) || !/Därför är B rätt/.test(fb)) throw new Error(`förklaringen saknas: ${fb}`);
+      if (!/Rätt/.test(await tp.textContent('#tour-task-choices [data-choice="b"]'))) throw new Error('rätt svar märks inte med ordet Rätt');
+      // Slutkortet har passmärket när alla uppgifter är klara
+      await tp.click('#tour-next');
+      await tp.waitForSelector('#tour-endcard:not([hidden])', { timeout: T.step });
+      if (!(await tp.isVisible('.tour-badge'))) throw new Error('passmärket syns inte på slutkortet');
+      if (!/Passmärke: Provresa/.test(await tp.textContent('.tour-badge'))) throw new Error(`passmärkets text: ${await tp.textContent('.tour-badge')}`);
+      await tp.click('#tour-next'); // Stäng
+      await tp.waitForSelector('#tour-card', { state: 'hidden', timeout: T.step });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error('horisontell scroll efter resan');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'tre uppgifter, Fortsätt först när de är klara, rubriken får fokus, passmärke på slutkortet';
+    } finally { await tctx.close(); }
+  });
+
+  // Resespelet (#2625): en resa börjar inte tyst över en jakt (två val), och under en resa är jakten inte valbar och knappen säger varför.
+  await check('resespelet: en resa börjar inte tyst över en jakt, och jakten är inte valbar under en resa (#2625)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route('**/data/turer/index.json', async r => {
+        const j = await (await r.fetch()).json();
+        await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ...j, tours: [...j.tours, 'test-resa'] }) });
+      });
+      await tp.route('**/data/turer/test-resa.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(resaTour()) }));
+      await tp.goto(`${BASE}?ny=resa2625b`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const visa = async sel => {
+        if (await tp.isVisible(sel)) return;
+        if (await tp.isVisible('#more-toggle')) await tp.click('#more-toggle'); else if (await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      };
+      const openTeacher = async () => { await visa('#btn-teacher'); await tp.click('#btn-teacher', { timeout: T.step }); await tp.waitForSelector('#teacher', { state: 'visible', timeout: T.step }); };
+      const startResa = async () => {
+        await visa('#btn-tour');
+        await tp.click('#btn-tour');
+        await tp.click('#tour-menu details.tour-row[data-tour="test-resa"] > summary');
+        await tp.click('#tour-menu .tour-start-btn[data-tour="test-resa"]');
+      };
+      await openTeacher();
+      await tp.click('#teacher-hunt');
+      await tp.waitForSelector('#hunt', { state: 'visible', timeout: T.step });
+      await startResa();
+      await tp.waitForSelector('#link-notice-card', { state: 'visible', timeout: T.step });
+      if (!/Du håller på med något annat/.test(await tp.textContent('#link-notice-text'))) throw new Error(`beskedet säger: ${await tp.textContent('#link-notice-text')}`);
+      if (await tp.isVisible('#tour-card')) throw new Error('resan började tyst över jakten');
+      if (!/Avsluta det du gör och börja resan/.test(await tp.textContent('#link-notice-action'))) throw new Error('knappen i beskedet har fel text');
+      await tp.click('#link-notice-action');
+      await tp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      if (await tp.isVisible('#hunt')) throw new Error('jakten pågick kvar efter att resan börjat');
+      await tp.waitForSelector('#tour-resume:not([hidden])', { timeout: T.step });
+      await openTeacher();
+      if (!(await tp.isDisabled('#teacher-hunt'))) throw new Error('jakten är valbar under en resa');
+      if (!/Inte under en resa/.test(await tp.textContent('#teacher-hunt'))) throw new Error(`knappen säger inte varför: ${await tp.textContent('#teacher-hunt')}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'beskedet med två val, jakten avslutas på begäran, och jakten är avstängd med förklaring under resan';
+    } finally { await tctx.close(); }
+  });
+
+  // Resespelet (#2625): framsteget sparas lokalt (hg-resa), startkortet har Res från början (med bekräftelse) och Fortsätt där du var, och
+  // en nekad lagring stoppar inte spelet men startkortet säger det. Lyssna visas bara med en röst, läser kortet och slutar vid Stoppa och stegbyte.
+  const resaSida = async (extraInit, name) => {
+    const t = await touchPage();
+    if (extraInit) await t.tp.addInitScript(extraInit);
+    await t.tp.route('**/data/turer/index.json', async r => {
+      const j = await (await r.fetch()).json();
+      await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ...j, tours: [...j.tours, 'test-resa'] }) });
+    });
+    await t.tp.route('**/data/turer/test-resa.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(resaTour()) }));
+    await t.tp.goto(`${BASE}?ny=${name}#t=test-resa`);
+    await t.tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+    await t.tp.waitForSelector('#tour-resume:not([hidden])', { timeout: T.step });
+    return t;
+  };
+  await check('resespelet: framsteget sparas, Fortsätt där du var och Res från början med bekräftelse, och en nekad lagring stoppar inte resan (#2625)', async () => {
+    const { tp, tctx, errs } = await resaSida(null, 'resa2625c');
+    try {
+      await tp.click('#tour-resume-restart');
+      await tp.waitForSelector('#tour-task-year', { state: 'visible', timeout: T.step });
+      await tp.click('#tour-task-year');
+      await tp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      const saved = await tp.evaluate(() => JSON.parse(localStorage.getItem('hg-resa')));
+      if (saved?.v !== 1 || saved.tours?.['test-resa']?.step !== 'steg-1' || saved.tours['test-resa'].done.join() !== 'steg-1') throw new Error(`sparat: ${JSON.stringify(saved)}`);
+      if (/svar|fel|tid/i.test(JSON.stringify(Object.keys(saved.tours['test-resa'])))) throw new Error('något annat än steg sparas');
+      await tp.click('#tour-next'); // steg 2
+      await tp.waitForFunction(() => /^Steg 2 av 3$/.test(document.getElementById('tour-progress').textContent.trim()), null, { timeout: T.step });
+      // Avsluta resan kräver ingen bekräftelse och behåller framsteget
+      await tp.click('#tour-end');
+      await tp.waitForSelector('#tour-card', { state: 'hidden', timeout: T.step });
+      if (!(await tp.evaluate(() => localStorage.getItem('hg-resa')))) throw new Error('Avsluta resan raderade framsteget');
+      // Starta om resan från menyn: startkortet erbjuder båda valen, Res från början först
+      await tp.evaluate(() => { document.getElementById('btn-tour')?.click(); });
+      const visa = async sel => { if (await tp.isVisible(sel)) return; if (await tp.isVisible('#more-toggle')) await tp.click('#more-toggle'); else if (await tp.isVisible('#btn-more')) await tp.click('#btn-more'); };
+      await visa('#btn-tour');
+      if (await tp.isHidden('#tour-menu')) await tp.click('#btn-tour');
+      await tp.click('#tour-menu details.tour-row[data-tour="test-resa"] > summary');
+      await tp.click('#tour-menu .tour-start-btn[data-tour="test-resa"]');
+      await tp.waitForSelector('#tour-resume:not([hidden])', { timeout: T.step });
+      if (!/Res från början/.test(await tp.textContent('#tour-resume-restart'))) throw new Error('förstavalet är inte Res från början');
+      if (!(await tp.isVisible('#tour-resume-continue'))) throw new Error('Fortsätt där du var saknas med sparat framsteg');
+      await tp.waitForFunction(() => document.activeElement?.id === 'tour-resume-restart', null, { timeout: T.step });
+      // Res från början kräver bekräftelse; Tillbaka ändrar inget
+      await tp.click('#tour-resume-restart');
+      await tp.waitForSelector('#tour-resume-confirm:not([hidden])', { timeout: T.step });
+      await tp.click('#tour-resume-no');
+      await tp.waitForSelector('#tour-resume-confirm', { state: 'hidden', timeout: T.step });
+      if (!(await tp.evaluate(() => JSON.parse(localStorage.getItem('hg-resa')).tours['test-resa']))) throw new Error('Tillbaka raderade framsteget');
+      await tp.click('#tour-resume-continue');
+      await tp.waitForFunction(() => /^Steg 2 av 3$/.test(document.getElementById('tour-progress').textContent.trim()), null, { timeout: T.step });
+      if (!(await tp.isHidden('#tour-task-year')) && await tp.isVisible('#tour-task-year') && (await tp.getAttribute('#tour-task-year', 'aria-disabled')) !== 'true') throw new Error('en klar uppgift är inte klar efter Fortsätt där du var');
+      // Ett sparat steg som inte finns längre: "Resan har ändrats" och bara Res från början
+      await tp.click('#tour-end');
+      await tp.evaluate(() => localStorage.setItem('hg-resa', JSON.stringify({ v: 1, tours: { 'test-resa': { step: 'finns-inte', done: ['x'] } } })));
+      await visa('#btn-tour');
+      if (await tp.isHidden('#tour-menu')) await tp.click('#btn-tour');
+      await tp.click('#tour-menu details.tour-row[data-tour="test-resa"] > summary');
+      await tp.click('#tour-menu .tour-start-btn[data-tour="test-resa"]');
+      await tp.waitForSelector('#tour-resume:not([hidden])', { timeout: T.step });
+      if (!/Resan har ändrats/.test(await tp.textContent('#tour-resume-lead'))) throw new Error(`startkortet säger: ${await tp.textContent('#tour-resume-lead')}`);
+      if (!(await tp.isHidden('#tour-resume-continue'))) throw new Error('Fortsätt där du var syns för ett ändrat framsteg');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+    } finally { await tctx.close(); }
+    // Nekad lagring: resan går att spela och startkortet säger att den inte sparas
+    const nekad = await resaSida(() => {
+      const get = Storage.prototype.getItem, set = Storage.prototype.setItem;
+      Storage.prototype.getItem = function (k) { if (k === 'hg-resa') throw new Error('nekad'); return get.call(this, k); };
+      Storage.prototype.setItem = function (k, v) { if (k === 'hg-resa') throw new Error('full'); return set.call(this, k, v); };
+    }, 'resa2625d');
+    try {
+      if (await nekad.tp.isHidden('#tour-resume-note') || !/inte på den här enheten/.test(await nekad.tp.textContent('#tour-resume-note'))) throw new Error('startkortet säger inte att resan inte sparas');
+      await nekad.tp.click('#tour-resume-restart');
+      await nekad.tp.waitForSelector('#tour-task-year', { state: 'visible', timeout: T.step });
+      await nekad.tp.click('#tour-task-year');
+      await nekad.tp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      if (nekad.errs.length) throw new Error(`fel i konsolen: ${nekad.errs.join(' | ')}`);
+    } finally { await nekad.tctx.close(); }
+    return 'framsteget sparas som steg-id, båda valen på startkortet, bekräftelse, ändrad resa och nekad lagring';
+  });
+  await check('resespelet: Lyssna finns bara med en röst, läser kortet och stoppar vid Stoppa och stegbyte (#2625)', async () => {
+    const synth = `window.__sagt = []; window.__avbrutet = 0;
+      window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => window.__roster ?? [{ lang: 'sv-SE' }], speak: u => window.__sagt.push(u.text), cancel: () => { window.__avbrutet++; }, addEventListener() {} } });`;
+    const utanRost = await resaSida(new Function(`${synth} window.__roster = [];`), 'resa2625e');
+    try {
+      if (await utanRost.tp.isVisible('#tour-listen')) throw new Error('Lyssna syns utan en röst på språket');
+    } finally { await utanRost.tctx.close(); }
+    const { tp, tctx, errs } = await resaSida(new Function(synth), 'resa2625f');
+    try {
+      if (!(await tp.isVisible('#tour-listen'))) throw new Error('Lyssna syns inte med en röst');
+      if ((await tp.evaluate(() => window.__sagt.length)) !== 0) throw new Error('talsyntesen startade av sig själv');
+      await tp.click('#tour-resume-restart');
+      await tp.waitForSelector('#tour-task-year', { state: 'visible', timeout: T.step });
+      const box = await tp.locator('#tour-listen').boundingBox();
+      if (!box || box.height < 44) throw new Error(`Lyssna är lägre än 44 px (${box?.height})`);
+      await tp.click('#tour-listen');
+      const said = await tp.evaluate(() => window.__sagt.at(-1));
+      if (!/Du får en biljett/.test(said) || !/Tryck på biljettens år/.test(said)) throw new Error(`uppläsningen: ${said}`);
+      if (!/Stoppa/.test(await tp.textContent('#tour-listen'))) throw new Error('knappen heter inte Stoppa medan det läses');
+      const before = await tp.evaluate(() => window.__avbrutet);
+      await tp.click('#tour-listen');
+      if ((await tp.evaluate(() => window.__avbrutet)) <= before) throw new Error('Stoppa avbröt inte talsyntesen');
+      if (!/Lyssna/.test(await tp.textContent('#tour-listen'))) throw new Error('knappen heter inte Lyssna efter Stoppa');
+      await tp.click('#tour-listen');
+      const before2 = await tp.evaluate(() => window.__avbrutet);
+      await tp.click('#tour-task-year');
+      await tp.click('#tour-next');
+      await tp.waitForFunction(() => /^Steg 2 av 3$/.test(document.getElementById('tour-progress').textContent.trim()), null, { timeout: T.step });
+      if ((await tp.evaluate(() => window.__avbrutet)) <= before2) throw new Error('uppläsningen stoppade inte vid stegbyte');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'dold utan röst, ingen automatisk start, läser stegets text och uppgiften, Stoppa och stegbyte avbryter';
+    } finally { await tctx.close(); }
   });
 
   // Mars i dialogen (#3738, beslut 2026-12-18-mars-i-dialogen.md): samma vy för en annan himlakropp. data/rymd.json har ännu inga Mars-poster
