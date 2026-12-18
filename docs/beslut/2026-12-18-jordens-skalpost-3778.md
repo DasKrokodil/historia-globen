@@ -17,3 +17,9 @@ Tidsreglagets ritning av posten, uppspelning i jordens läge och grundkartans v�
 
 ## Prov
 `tests/jordens-skala.test.mjs` (segment som ansluter, rundtur mellan tid och läge, upplösning, enhet vid en tid, fart, kartsteg, trasig tabell, människans skalor orörda) och `tests/jordens-format.test.mjs` (alla fem språk, böjning, avrundning, oförändrat `formatYearCount`).
+
+## Den dolda förhandsvisningen (tillägg 2026-12-18, nattkörningen, del av #3778)
+- **`?geologi=1`** (och valfritt `&ma=252`, annars 66) i adressen monterar jordens tidsreglage överst i tidsraden (`js/geologic-preview.js`, kopplad i `js/main.js` efter `address.start()`). Människans tidsreglage döljs med klassen `geo-preview` på `body`; utan flaggan händer ingenting och tabellerna hämtas inte. Exempel: `?geologi=1&ma=252`.
+- **Inte kopplad till adressfältet.** Hashen skriver fortfarande människans vy; kopplingen (att `d=geologic&ma=…` läses och skrivs av `controllers/address.js`) görs när `GEOLOGIC_ENABLED` slås på, så att människans läge inte riskeras i förväg. `GEOLOGIC_ENABLED` är fortfarande `false`.
+- **Avstängningarna är #3779:** i förhandsvisningen visar globen, händelserna och panelerna fortfarande människans läge (de Lager som inte gäller är gråa sedan #4027). Det är avsett och ska inte tolkas som jordens historia.
+- **Siffrorna** för segmentbredd och uppspelningsfart är förslagen ovan; DasKrokodil provar dem i den här länken. Kartraden säger vilket av de 81 kartstegen som gäller; själva kartbilderna (#51, #1517) finns inte än.

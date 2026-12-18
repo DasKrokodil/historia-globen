@@ -503,6 +503,54 @@
       "geometry": {"type": "MultiPolygon", "coordinates": [
         [[[-70.7,42.6],[-69.9,41.8],[-71.5,41.3],[-73.7,40.8],[-74.0,39.7],[-75.1,38.4],[-75.8,37.2],[-76.0,36.7],[-77.3,36.9],[-77.4,38.0],[-77.3,39.3],[-76.5,40.5],[-75.5,41.8],[-74.0,43.0],[-72.6,42.9],[-71.5,42.8],[-70.7,42.6]]]
       ]}
+    },
+    {
+      "id": "nilen-nubien-etiopien-1707",
+      "from": 1707,
+      "level": 0.6,
+      "sources": ["loc-delisle-egypte-abissinie-1707"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume Delisles karta Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) återger Nildalen genom Nubien, kungariket Sennar, ”Royaume d’Éthiopie ou Abissinie” och kungadömena Gingiro och Alaba samt Gallas land söderut, med många ortnamn i höglandet. Ytan har tunnare dimma (nivå 0,6), eftersom södra delen på kartan mest är långa beskrivande texter i stället för detaljer. Kartan bygger på europeiska rapporter och säger inget om vad folken i området kände till.",
+        "en": "Interpretation of European cartography: Guillaume Delisle’s map Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) shows the Nile valley through Nubia, the kingdom of Sennar, the “Royaume d’Éthiopie ou Abissinie” and the kingdoms of Gingiro and Alaba with the land of the Gallas to the south, with many place names in the highlands. The area has thinner fog (level 0.6), because the southern part of the map is mostly long descriptive texts rather than detail. The map rests on European reports and says nothing about what the peoples of the area knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume Delisles Karte Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) zeigt das Niltal durch Nubien, das Königreich Sennar, das „Royaume d’Éthiopie ou Abissinie“ und die Königreiche Gingiro und Alaba mit dem Land der Galla im Süden, mit vielen Ortsnamen im Hochland. Das Gebiet hat dünneren Nebel (Stufe 0,6), weil der südliche Teil der Karte meist aus langen Beschreibungstexten statt aus Einzelheiten besteht. Die Karte beruht auf europäischen Berichten und sagt nichts darüber, was die Völker der Gegend wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Guillaume Delisle Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) muestra el valle del Nilo a través de Nubia, el reino de Sennar, el «Royaume d’Éthiopie ou Abissinie» y los reinos de Gingiro y Alaba con la tierra de los gallas al sur, con muchos topónimos en las tierras altas. La zona tiene niebla más tenue (nivel 0,6), porque la parte sur del mapa son sobre todo textos descriptivos largos y no detalles. El mapa se basa en informes europeos y no dice nada sobre lo que sabían los pueblos de la región.",
+        "fr": "Interprétation de la cartographie européenne : la carte de Guillaume Delisle Carte de l’Egypte, de la Nubie, de l’Abissinie (1707) montre la vallée du Nil à travers la Nubie, le royaume de Sennar, le « Royaume d’Éthiopie ou Abissinie » et les royaumes de Gingiro et d’Alaba avec le pays des Gallas au sud, avec de nombreux noms de lieux sur les hauts plateaux. La zone a un brouillard plus mince (niveau 0,6), car la partie sud de la carte se compose surtout de longs textes descriptifs plutôt que de détails. La carte repose sur des rapports européens et ne dit rien de ce que savaient les peuples de la région."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[30,24],[33,23],[36,22],[37.5,19],[39,16],[41,13.5],[43.5,12],[45,10],[44,7.5],[41,5],[37,5],[34,7],[32,10],[30,13],[29.5,17],[30,21],[30,24]]]
+      ]}
+    },
+    {
+      "id": "mississippi-ohio-1718",
+      "from": 1718,
+      "level": 0.8,
+      "sources": ["loc-delisle-louisiane-1718"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume Delisles karta Carte de la Louisiane et du cours du Mississipi (1718, ”dressée sur un grand nombre de mémoires”) återger Mississippi från mynningen vid Mexikanska golfen upp mot Saint Anthony-fallen, Ohio (”Ohio ou la Belle Rivière”), Illinoisfloden och floderna i Mississippis östra sida ner mot Mobile, med många namn på folk och orter. Ytan följer det kartan tecknar noggrannast och har tunnare dimma (nivå 0,8). Kartan bygger på franska rapporter och säger inget om vad de folk som bodde längs floderna kände till.",
+        "en": "Interpretation of European cartography: Guillaume Delisle’s map Carte de la Louisiane et du cours du Mississipi (1718, “dressée sur un grand nombre de mémoires”, drawn up from a large number of memoirs) shows the Mississippi from its mouth at the Gulf of Mexico up towards the Falls of Saint Anthony, the Ohio (“Ohio ou la Belle Rivière”), the Illinois River and the rivers on the Mississippi’s eastern side down towards Mobile, with many names of peoples and places. The area follows what the map draws most carefully and has thinner fog (level 0.8). The map rests on French reports and says nothing about what the peoples living along the rivers knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume Delisles Karte Carte de la Louisiane et du cours du Mississipi (1718, „dressée sur un grand nombre de mémoires“, nach zahlreichen Berichten gezeichnet) zeigt den Mississippi von der Mündung am Golf von Mexiko bis hinauf zu den Saint-Anthony-Fällen, den Ohio („Ohio ou la Belle Rivière“), den Illinois River und die Flüsse auf der Ostseite des Mississippi hinunter Richtung Mobile, mit vielen Namen von Völkern und Orten. Das Gebiet folgt dem, was die Karte am genauesten zeichnet, und hat dünneren Nebel (Stufe 0,8). Die Karte beruht auf französischen Berichten und sagt nichts darüber, was die an den Flüssen lebenden Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Guillaume Delisle Carte de la Louisiane et du cours du Mississipi (1718, «dressée sur un grand nombre de mémoires», trazado a partir de numerosas memorias) muestra el Misisipi desde su desembocadura en el golfo de México hasta las cataratas de San Antonio, el Ohio («Ohio ou la Belle Rivière»), el río Illinois y los ríos de la orilla oriental del Misisipi hacia Mobile, con muchos nombres de pueblos y lugares. La zona sigue lo que el mapa dibuja con más esmero y tiene niebla más tenue (nivel 0,8). El mapa se basa en informes franceses y no dice nada sobre lo que sabían los pueblos que vivían a lo largo de los ríos.",
+        "fr": "Interprétation de la cartographie européenne : la carte de Guillaume Delisle Carte de la Louisiane et du cours du Mississipi (1718, « dressée sur un grand nombre de mémoires ») montre le Mississippi de son embouchure dans le golfe du Mexique jusqu’aux chutes de Saint-Antoine, l’Ohio (« Ohio ou la Belle Rivière »), la rivière des Illinois et les rivières de la rive est du Mississippi jusqu’à la Mobile, avec de nombreux noms de peuples et de lieux. La zone suit ce que la carte dessine le plus soigneusement et le brouillard est plus mince (niveau 0,8). La carte repose sur des rapports français et ne dit rien de ce que savaient les peuples qui vivaient le long des fleuves."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-94,46],[-87,46],[-84.5,44],[-83,41.8],[-80.5,41.3],[-80,39.7],[-81.5,37.7],[-83.5,36.2],[-84.5,34.5],[-85.3,32.5],[-85.3,30.6],[-87.5,30.2],[-89.2,29.3],[-91,29.2],[-93.5,29.6],[-95.5,28.8],[-96.5,31],[-96.5,35],[-96,39],[-95.5,42.5],[-94,46]]]
+      ]}
+    },
+    {
+      "id": "vastra-louisiana-1718",
+      "from": 1718,
+      "level": 0.4,
+      "sources": ["loc-delisle-louisiane-1718"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: samma karta av Guillaume Delisle (1718) tecknar också landet väster om Mississippi, med Missouri, Pays des Osages, Pays des Apaches et des Padoucas, Nouveau Mexique och kusten mot Rio Grande. Här är kartan glesare och en anteckning säger att uppgifter kommer från indianernas berättelser, så ytan har tätare dimma (nivå 0,4). Kartan säger inget om vad folken i området kände till.",
+        "en": "Interpretation of European cartography: the same map by Guillaume Delisle (1718) also draws the land west of the Mississippi, with the Missouri, Pays des Osages, Pays des Apaches et des Padoucas, Nouveau Mexique and the coast towards the Rio Grande. Here the map is sparser and a note says that some information comes from what Indigenous people reported, so the area has denser fog (level 0.4). The map says nothing about what the peoples of the area knew.",
+        "de": "Deutung europäischer Kartografie: Dieselbe Karte von Guillaume Delisle (1718) zeichnet auch das Land westlich des Mississippi, mit dem Missouri, Pays des Osages, Pays des Apaches et des Padoucas, Nouveau Mexique und der Küste Richtung Rio Grande. Hier ist die Karte spärlicher, und eine Anmerkung sagt, dass einige Angaben aus Berichten Indigener stammen; das Gebiet hat deshalb dichteren Nebel (Stufe 0,4). Die Karte sagt nichts darüber, was die Völker der Gegend wussten.",
+        "es": "Interpretación de la cartografía europea: el mismo mapa de Guillaume Delisle (1718) dibuja también la tierra al oeste del Misisipi, con el Misuri, Pays des Osages, Pays des Apaches et des Padoucas, Nouveau Mexique y la costa hacia el Río Grande. Aquí el mapa es más escaso y una nota dice que algunos datos proceden de lo que contaron los indígenas, por eso la zona tiene niebla más densa (nivel 0,4). El mapa no dice nada sobre lo que sabían los pueblos de la región.",
+        "fr": "Interprétation de la cartographie européenne : la même carte de Guillaume Delisle (1718) dessine aussi le pays à l’ouest du Mississippi, avec le Missouri, le Pays des Osages, le Pays des Apaches et des Padoucas, le Nouveau Mexique et la côte vers le Rio Grande. Ici la carte est plus clairsemée et une note indique que certaines informations viennent de ce que des Indiens ont rapporté, de sorte que la zone a un brouillard plus dense (niveau 0,4). La carte ne dit rien de ce que savaient les peuples de la région."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-106.5,26.5],[-97.3,26.5],[-97.3,28.3],[-95.5,28.8],[-96.5,31],[-96.5,35],[-96,39],[-95.5,42.5],[-94,46],[-106.5,46],[-106.5,26.5]]]
+      ]}
     }
   ],
   "fog": {

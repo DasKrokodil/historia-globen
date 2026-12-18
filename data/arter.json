@@ -314,6 +314,89 @@
       "review": "source-checked"
     },
     {
+      "id": "homo-naledi",
+      "name": {
+        "sv": "Homo naledi",
+        "en": "Homo naledi",
+        "de": "Homo naledi",
+        "es": "Homo naledi",
+        "fr": "Homo naledi"
+      },
+      "marker": {
+        "letter": "H",
+        "shape": "star"
+      },
+      "color": "#45c9c0",
+      "start": -332999,
+      "end": -233999,
+      "place": {
+        "sv": "Dinaledikammaren i grottsystemet Rising Star, Sydafrika",
+        "en": "Dinaledi Chamber in the Rising Star cave system, South Africa",
+        "de": "Dinaledi-Kammer im Höhlensystem Rising Star, Südafrika",
+        "es": "Cámara de Dinaledi en el sistema de cuevas Rising Star, Sudáfrica",
+        "fr": "Chambre de Dinaledi dans le réseau de grottes de Rising Star, Afrique du Sud"
+      },
+      "find": {
+        "sv": "I kammaren hittades ben från minst 15 individer.",
+        "en": "Bones from at least 15 individuals were found in the chamber.",
+        "de": "In der Kammer wurden Knochen von mindestens 15 Individuen gefunden.",
+        "es": "En la cámara se hallaron huesos de al menos 15 individuos.",
+        "fr": "Des ossements d’au moins 15 individus ont été trouvés dans la chambre."
+      },
+      "dating": {
+        "sv": "Dateringar av tänder och avlagringar ovanför fossilen tyder på omkring 335 000–236 000 år.",
+        "en": "Dating of teeth and deposits above the fossils suggests about 335,000 to 236,000 years.",
+        "de": "Datierungen von Zähnen und Ablagerungen über den Fossilien deuten auf etwa 335.000 bis 236.000 Jahre hin.",
+        "es": "Las dataciones de dientes y depósitos sobre los fósiles indican unos 335 000 a 236 000 años.",
+        "fr": "La datation de dents et de dépôts au-dessus des fossiles suggère environ 335 000 à 236 000 ans."
+      },
+      "note": {
+        "kind": "other",
+        "title": {
+          "sv": "Vad är osäkert?",
+          "en": "What is uncertain?",
+          "de": "Was ist unsicher?",
+          "es": "¿Qué es incierto?",
+          "fr": "Quelles sont les incertitudes ?"
+        },
+        "text": {
+          "sv": "Åldern är ett spann: dateringarna ger inte ett enskilt år för när benen hamnade i kammaren.",
+          "en": "The age is a range: the dating does not give a single year for when the bones ended up in the chamber.",
+          "de": "Das Alter ist eine Spanne: Die Datierungen ergeben kein einzelnes Jahr dafür, wann die Knochen in die Kammer gelangten.",
+          "es": "La edad es un intervalo: las dataciones no dan un único año para cuando los huesos llegaron a la cámara.",
+          "fr": "L’âge est un intervalle : les datations ne donnent pas une année précise pour le dépôt des ossements dans la chambre."
+        }
+      },
+      "image": null,
+      "sources": [
+        "elife-berger-2015",
+        "dirks-2017-dinaledi"
+      ],
+      "review": "source-checked",
+      "size": {
+        "scope": {
+          "sv": "Längden är en uppskattning för en enda individ (ett skenben), vikten för åtta lårbensfynd.",
+          "en": "The height is an estimate for a single individual (one shin bone), the mass for eight thigh-bone specimens.",
+          "de": "Die Körperhöhe ist eine Schätzung für ein einzelnes Individuum (ein Schienbein), das Gewicht für acht Oberschenkelknochen.",
+          "es": "La estatura es una estimación para un solo individuo (una tibia), el peso para ocho fémures.",
+          "fr": "La taille est une estimation pour un seul individu (un tibia), la masse pour huit fémurs."
+        },
+        "height": {
+          "lo": 144.5,
+          "hi": 147.8,
+          "n": 1
+        },
+        "mass": {
+          "lo": 39.7,
+          "hi": 55.8,
+          "n": 8
+        },
+        "sources": [
+          "elife-berger-2015"
+        ]
+      }
+    },
+    {
       "id": "sapiens",
       "name": {
         "sv": "Homo sapiens",

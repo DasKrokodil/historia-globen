@@ -14997,7 +14997,7 @@ async function run(browser, vp) {
   const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579', 'nordamerika-ostkust-1562'];
   const maps1700 = [...maps1600, 'australien-vastkust-1659', 'saint-lawrence-stora-sjoarna-1657', 'atlantkusten-nya-nederlanderna-1657'];
   const maps1767 = [...maps1700, 'nordamerika-1755', 'amazonas-1707', 'hudsonbukten-1718', 'orinoco-1732',
-    'gronland-kuster-1718', 'arabiska-halvon-kuster-1745', 'centralasien-tartarie-1757', 'afrika-nigritie-1718'];
+    'gronland-kuster-1718', 'arabiska-halvon-kuster-1745', 'centralasien-tartarie-1757', 'afrika-nigritie-1718', 'mississippi-ohio-1718', 'vastra-louisiana-1718', 'nilen-nubien-etiopien-1707'];
   const maps1800 = [...maps1767, 'sodra-stilla-havet-1777', 'nordvastkusten-alaska-1778', 'nya-zeeland-och-ostra-australien-1791', 'melanesien-kuster-1791'];
   const maps1900 = [...maps1800, 'sibirien-1827', 'usa-1839', 'centralasien-1839', 'ryska-fjarran-ostern-1844',
     'kanada-sydost-1844', 'australien-kuster-1808', 'antarktis-wilkes-land-1844'];
@@ -15024,15 +15024,15 @@ async function run(browser, vp) {
           Huron: lifted(-82, 45), Ohiodalen: lifted(-84.46, 39.16), Mississippi: lifted(-90.03, 35.14),
           Hudsonbukten: lifted(-85, 60), Utah: lifted(-111.54, 39.5), 'Great Slave Lake': lifted(-114, 61.5),
           Amazonfloden: lifted(-60, -3.2), Amazonas_inland: lifted(-62, -10), Prince_William_Sound: lifted(-146.5, 60.8),
-          Alaska_inland: lifted(-150, 66), Gronland_vastkust: lifted(-52, 64.5), Gronland_inlandsis: lifted(-40, 72), Nya_Guinea_kust: lifted(147, -6.5), Nigerbojen: lifted(-1, 16.5), Kongobackenet: lifted(22, -2), Sydney: lifted(151.2, -33.9), Christchurch: lifted(172.6, -43.5), Australiens_inland: lifted(134, -25),
+          Alaska_inland: lifted(-150, 66), Gronland_vastkust: lifted(-52, 64.5), Gronland_inlandsis: lifted(-40, 72), Nya_Guinea_kust: lifted(147, -6.5), Nigerbojen: lifted(-1, 16.5), Etiopiens_hogland: lifted(37.47, 12.6), Kongobackenet: lifted(22, -2), Sydney: lifted(151.2, -33.9), Christchurch: lifted(172.6, -43.5), Australiens_inland: lifted(134, -25),
         } };
       }, year);
       if (JSON.stringify(ids) !== JSON.stringify([...expected].sort())) throw new Error(`Aktiva kartposter: ${ids.join(', ')}`);
-      // east: 0 inget, 1 kustbandet ur Gutiérrez 1562, 2 också Saint Lawrence och Stora sjöarna ur Bressani 1657, 3 också Ohiodalen och Mississippi (Mitchell 1755)
+      // east: 0 inget, 1 kustbandet ur Gutiérrez 1562, 2 också Saint Lawrence och Stora sjöarna ur Bressani 1657, 3 också Ohiodalen och Mississippi (Delisle 1718, sedan Mitchell 1755)
       const wanted = { Atlantkusten: east >= 1, 'Saint Lawrence': east >= 2, Huron: east >= 2, Ohiodalen: east >= 3,
         Mississippi: east >= 3, Hudsonbukten: wave >= 1, Utah: utah, 'Great Slave Lake': false,
         Amazonfloden: wave >= 1, Amazonas_inland: false, Prince_William_Sound: wave >= 2,
-        Alaska_inland: false, Gronland_vastkust: wave >= 1, Gronland_inlandsis: false, Nya_Guinea_kust: wave >= 2, Nigerbojen: wave >= 1, Kongobackenet: false, Sydney: wave >= 2, Christchurch: wave >= 2, Australiens_inland: false };
+        Alaska_inland: false, Gronland_vastkust: wave >= 1, Gronland_inlandsis: false, Nya_Guinea_kust: wave >= 2, Nigerbojen: wave >= 1, Etiopiens_hogland: wave >= 1, Kongobackenet: false, Sydney: wave >= 2, Christchurch: wave >= 2, Australiens_inland: false };
       for (const [name, value] of Object.entries(wanted)) {
         if (points[name] !== value) throw new Error(`${name} ska vara ${value ? 'lyft' : 'i dimma'} år ${year}`);
       }
@@ -17209,6 +17209,40 @@ async function run(browser, vp) {
       await cp.waitForFunction(() => !/inte klimatet och inte en karta/.test(document.querySelector('#religion-legend .rl-title')?.textContent ?? ''), null, { timeout: T.step });
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `åtta megabiom i teckenförklaringen (${keys.map(k => k.text).join(', ')}), märket bara vid år −4050`;
+    } finally { await cp.close(); }
+  });
+
+  // Jordens läge, den dolda förhandsvisningen (#3778): ?geologi=1&ma=252 monterar jordens tidsreglage i tidsraden. Utan ?geologi=1 finns det inte.
+  await check('jordens läge: förhandsvisningen ?geologi=1 visar "cirka N miljoner år sedan", steg och uppspelning, och finns inte utan flaggan (#3778)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      await cpAw.goto(`${BASE}#y=2000`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await cp.locator('#geo-slider').count()) throw new Error('reglaget finns utan ?geologi=1');
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?geologi=1&ma=252#y=2000`);
+      await cp.waitForSelector('#geo-slider .geo-readout', { timeout: T.load });
+      const text = () => cp.evaluate(() => document.querySelector('#geo-slider .geo-readout').textContent.trim());
+      const first = await text();
+      if (!/252/.test(first)) throw new Error(`tidsraden säger ${JSON.stringify(first)}, väntade 252`);
+      const path = await cp.evaluate(() => document.querySelector('#geo-slider .geo-path').textContent);
+      if (!/Mesozoikum|Paleozoikum/.test(path)) throw new Error(`enheterna: ${path}`);
+      if (await cp.evaluate(() => getComputedStyle(document.getElementById('track')).display) !== 'none') throw new Error('människans tidsreglage syns i förhandsvisningen');
+      await cp.click('#geo-slider .geo-step[data-step="10"]');
+      await cp.waitForFunction(old => document.querySelector('#geo-slider .geo-readout').textContent.trim() !== old, first, { timeout: T.step });
+      const second = await text();
+      await cp.click('#geo-slider .geo-play');
+      await cp.waitForFunction(old => document.querySelector('#geo-slider .geo-readout').textContent.trim() !== old, second, { timeout: T.step });
+      await cp.click('#geo-slider .geo-play');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `tidsraden "${first}" → "${second}", uppspelning går, människans reglage dolt`;
     } finally { await cp.close(); }
   });
 
@@ -25619,8 +25653,8 @@ async function run(browser, vp) {
           overflow: document.documentElement.scrollWidth > innerWidth + 1, label: document.querySelector('#detail .story-label')?.textContent };
       });
       const sorted = [...st.names].sort((a, b) => a.localeCompare(b, 'sv'));
-      if (st.names.length !== 7 || st.names.join('|') !== sorted.join('|')) throw new Error(`artbrickorna är inte sju i alfabetisk ordning: ${st.names.join(', ')}`);
-      if (new Set(st.marks).size !== 7 || st.marks.some(m => !/^[A-Z]$/.test(m ?? ''))) throw new Error(`märkena har inte sju olika bokstäver: ${st.marks}`);
+      if (st.names.length !== 8 || st.names.join('|') !== sorted.join('|')) throw new Error(`artbrickorna är inte åtta i alfabetisk ordning: ${st.names.join(', ')}`);
+      if (new Set(st.marks).size !== 8 || st.marks.some(m => !/^[A-Z]$/.test(m ?? ''))) throw new Error(`märkena har inte åtta olika bokstäver: ${st.marks}`);
       if (st.heights.some(h => h < 44)) throw new Error(`en bricka är lägre än 44 px: ${st.heights}`);
       if (st.pressed.some(p => p !== 'false') || !st.cardHidden) throw new Error('ingen bricka ska vara vald från början');
       if (st.eventsList) throw new Error('artstemat ska inte ha någon händelselista');
@@ -25725,7 +25759,7 @@ async function run(browser, vp) {
       }
       if (state.names.join('|') !== [...state.names].sort((a, b) => a.localeCompare(b, 'sv')).join('|')) throw new Error('kolumnerna är inte alfabetiska');
       const axisText = state.ticks[0]?.replace(/\s/g, '') ?? '';
-      if (new Set(state.ticks).size !== 1 || !axisText.includes('300000') || !axisText.includes('10000')) throw new Error(`tidsaxlarna skiljer sig: ${state.ticks}`);
+      if (new Set(state.ticks).size !== 1 || !axisText.includes('400000') || !axisText.includes('10000')) throw new Error(`tidsaxlarna skiljer sig: ${state.ticks}`);
       if (!state.point || state.small || state.overflow || !state.tableScrolls) throw new Error(`punkt, knappar och sidrullning: ${JSON.stringify(state)}`);
       for (const s of rows.filter(s => s.conflict)) {
         if (await page.locator(`#detail [data-species-choice="${s.id}"]`).getAttribute('aria-pressed') !== 'true') continue;
