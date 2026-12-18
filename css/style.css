@@ -4670,3 +4670,24 @@ span.theme-event:hover { background: none; outline: none; }
 .tour-resume-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 12px; }
 .tour-resume-actions :is(button) { min-height: 44px; }
 .tour-resume-confirm { margin: 16px 0 0; padding: 10px 12px; border: 1px solid var(--brass-deep); border-radius: 8px; }
+
+/* Artstemat (#3722, js/ui/panel.js, js/ui/species-mark.js): artbrickor med märke (form och bokstav), alfabetiskt. Minst 44 px höga knappar,
+   aria-pressed, ram och understruken text för den intryckta (inte bara färg). */
+.species-title { margin: 14px 0 8px; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.species-chips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.species-chip { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; min-height: 48px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--night); color: var(--parchment); font: inherit; text-align: left; cursor: pointer; }
+.species-chip:hover { border-color: var(--brass); }
+.species-chip:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.species-chip[aria-pressed="true"] { border-color: var(--brass-light); background: var(--night-2); box-shadow: inset 0 0 0 1px var(--brass-light); }
+.species-chip[aria-pressed="true"] .species-chip-name { text-decoration: underline; text-underline-offset: 3px; }
+.species-mark { flex: none; }
+.species-chip-text { display: flex; flex-direction: column; min-width: 0; }
+.species-chip-name { font-weight: 600; overflow-wrap: anywhere; }
+.species-chip-span { color: var(--parchment-dim); font: 500 11.5px/1.35 var(--f-mono); }
+.species-card { margin: 12px 0 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--night-2); }
+.species-card[hidden] { display: none; }
+.species-card-name { margin: 0 0 4px; font: 400 18px/1.2 var(--f-display); }
+.species-card-when, .species-card-place { margin: 4px 0; }
+.species-card-when { font-family: var(--f-mono); font-size: .9rem; }
+.species-card-place { color: var(--parchment-dim); }
+.species-go { min-height: 44px; margin-top: 6px; }

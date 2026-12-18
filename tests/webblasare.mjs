@@ -6391,13 +6391,18 @@ async function run(browser, vp) {
       await lp.waitForSelector('#theme-menu .theme-pick', { state: 'visible', timeout: T.step });
       if (await lp.getAttribute('#btn-themes', 'aria-expanded') !== 'true') throw new Error('aria-expanded blir inte true');
       const rows = await lp.$$eval('#theme-list .theme-pick', els => els.map(e => ({ key: e.dataset.key, name: e.querySelector('.theme-pick-name')?.textContent.trim(), sub: e.querySelector('.theme-pick-sub')?.textContent.trim() })));
-      const expected = themes.filter(t => visibleEvents(t).length);
+      const expected = themes.filter(t => visibleEvents(t).length || t.species?.length); // artstemat (#3722) räknar arter
       if (rows.length !== expected.length) throw new Error(`${rows.length} kort men ${expected.length} teman med synliga händelser`);
       for (const th of expected) {
         const row = rows.find(r => r.key === `theme:${th.id}`);
         if (!row) throw new Error(`${th.id} saknas i listan`);
         const n = visibleEvents(th).length;
         if (!row.name || /^theme\./.test(row.name)) throw new Error(`${th.id}: namnet är "${row.name}"`);
+        if (th.species) {
+          if (!new RegExp(`^${th.species.length} arter · .*\\d`).test(row.sub ?? '')) throw new Error(`${th.id}: raden säger "${row.sub}", väntade ${th.species.length} arter och ett tidsspann`);
+          if (rows[0].key !== `theme:${th.id}`) throw new Error('artstemat står inte först i listan');
+          continue;
+        }
         if (!new RegExp(`^${n} händelser · .*\\d`).test(row.sub ?? '')) throw new Error(`${th.id}: raden säger "${row.sub}", väntade ${n} händelser och ett tidsspann`);
       }
       const box = await lp.evaluate(() => { const r = document.getElementById('theme-menu').getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom, innerWidth, innerHeight]; });
@@ -19758,7 +19763,7 @@ async function run(browser, vp) {
         if (!groups || await form.getByRole('heading', { level: 2 }).count() !== groups || !snapshot.includes('[level=2]')) throw new Error(`${lang}: epokgrupperna saknar rubriker`);
         for (const button of await pp.locator('.range-preset').all()) {
           const name = await button.ariaSnapshot();
-          const years = name.match(/\d+/g) ?? [];
+          const years = name.replace(/(\d)[\s\u00a0\u202f.,](?=\d{3}\b)/g, '$1').match(/\d+/g) ?? []; // tusentalsavgränsare bort, så att 100 000 och 25 000 inte räknas som två 000 (#1343)
           if (new Set(years).size !== years.length) throw new Error(`${lang}: upprepade årtal i ${name}`);
         }
         // En knapp utan år i namnet behåller datumen och förklaringen om klippningen.
@@ -19858,7 +19863,7 @@ async function run(browser, vp) {
       await openForm();
       const { min: firstYear } = await timelineBounds(tp);
       const stone = await text('[data-period="nordisk-stenalder"] .range-preset-years');
-      if (!stone.replace(/\s/g, ' ').startsWith('12 000–1700 f.Kr.')) throw new Error(`stenåldern säger ${stone}`);
+      if (!stone.replace(/\s/g, ' ').startsWith('Norden · cirka 12 000–1700 f.Kr.')) throw new Error(`stenåldern säger ${stone}`); // region och cirka sedan #1343
       const today = await text('[data-period="demokratisering-globalisering-1900-"] .range-preset-years');
       if (!/^1900–\d{4} · /.test(today)) throw new Error(`1900 till nutid säger ${today}`);
       await tp.click('[data-period="nordisk-stenalder"]');
@@ -24736,7 +24741,7 @@ async function run(browser, vp) {
   // Kontrollerna ligger i jobbet matris (tests/jobb.json), som kör både dator och mobil (400 px).
   // freshCalm: Lugn rörelse sparas i localStorage (hg-calm), som delas av alla sidor i kontexten, och "Platt vy stängs" slår på den i mobil. En kontroll som
   // kräver att en animation spelas (Spela ögonblick, #2605: med Lugn rörelse hoppar den direkt till den stilla markeringen) nollställer valet vid första laddningen (#2755).
-  const moonPage = async (name, broken = false, hash = 'y=1969&l=events', reduced = false, freshCalm = false) => {
+  const moonPage = async (name, broken = false, hash = 'y=1969&l=events', reduced = false, freshCalm = false, prepare = null) => {
     const mp = await context.newPage();
     if (freshCalm) await mp.addInitScript(() => { try { if (!sessionStorage.getItem('hg-test-calm-reset')) { localStorage.removeItem('hg-calm'); sessionStorage.setItem('hg-test-calm-reset', '1'); } } catch { /* utan lagring */ } });
     if (reduced) await mp.emulateMedia({ reducedMotion: 'reduce' }); // Lugn rörelse följer webbläsarens val tills besökaren väljer själv (#246)
@@ -24754,6 +24759,7 @@ async function run(browser, vp) {
       await mp.route(u => isFont(u.href), r => r.abort());
     }
     if (broken) await mp.route(u => /images\/rymd\//.test(u.href), r => r.abort());
+    await prepare?.(mp); // Mars-provet lägger in en provpost i rymd.json (#3738)
     await mpAw.goto(`${BASE}?manen=${name}#${hash}`);
     await mp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
     // Adressens år läggs på efter att laddningsrutan gått (WebKit hinner annars läsa listan för startåret, #3601): vänta in året
@@ -25336,6 +25342,105 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return 'dold utan röst, ingen automatisk start, läser stegets text och uppgiften, Stoppa och stegbyte avbryter';
     } finally { await tctx.close(); }
+  });
+
+  // Mars i dialogen (#3738, beslut 2026-12-18-mars-i-dialogen.md): samma vy för en annan himlakropp. data/rymd.json har ännu inga Mars-poster
+  // (de kommer i #3739), så provet lägger in en provpost för en händelse i svaret på rymd.json; ingenting skrivs i datan. Provet bevisar
+  // knappens text, bandet, kartan, bildtexten och markörens plats (längd 77,7° Ö, bredd 18,4° N); månens egna prov ligger ovanför.
+  await check('månvyn: Mars (#3738, #1527): knappen Visa på Mars, kartan, bildtexten och markören', async () => {
+    const provpost = { id: 'prov-mars', eventId: 'mangalyaan-nar-mars', body: 'mars', coord: [77.7, 18.4], placeType: 'landing-site',
+      name: { sv: 'Provplats på Mars', en: 'Test site on Mars', de: 'Testort auf dem Mars', es: 'Lugar de prueba en Marte', fr: 'Site d’essai sur Mars' },
+      summary: { sv: 'En provpost som bara finns i webbläsarprovet.', en: 'A test entry that exists only in the browser test.', de: 'Ein Testeintrag nur im Browsertest.', es: 'Una entrada de prueba solo para el test.', fr: 'Une entrée d’essai pour le test.' },
+      sources: ['usgs-viking-mdim21-color-mosaic'], review: 'source-checked' };
+    const { mp, mpAw, errs, open } = await moonPage('mars', false, 'y=2013&l=events', false, false, async pg => {
+      await pg.route(u => /\/data\/rymd\.json/.test(u.pathname), async r => {
+        const doc = await (await r.fetch()).json();
+        doc.items.push(provpost);
+        await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(doc) });
+      });
+    });
+    try {
+      await mp.waitForSelector('#event-list .event-btn[data-id="mangalyaan-nar-mars"]', { state: 'attached', timeout: T.step });
+      await open('mangalyaan-nar-mars');
+      const btn = mp.locator('#detail [data-moon]');
+      await btn.waitFor({ state: 'visible', timeout: T.step });
+      const b = await btn.evaluate(el => ({ text: el.textContent.trim(), label: el.getAttribute('aria-label'), h: el.getBoundingClientRect().height }));
+      if (b.text !== 'Visa på Mars' || !b.label?.startsWith(b.text)) throw new Error(`knappen är fel: ${JSON.stringify(b)}`);
+      if (b.h < 44) throw new Error(`knappen är ${b.h} px hög (minst 44)`);
+      await btn.click();
+      await mp.waitForSelector('#moon-dialog:not([hidden])', { timeout: T.step });
+      await mp.waitForFunction(() => { const i = document.querySelector('#moon-body .moon-img'); return i && i.complete && i.naturalWidth > 0 && !i.hidden; }, null, { timeout: T.step });
+      const dlg = await mp.evaluate(() => {
+        const f = document.querySelector('#moon-body [role="img"]'), m = document.querySelector('#moon-body .moon-marker'), i = document.querySelector('#moon-body .moon-img');
+        const fr = f.getBoundingClientRect(), mr = m.getBoundingClientRect();
+        return {
+          band: document.querySelector('.moon-band').textContent, alt: f.getAttribute('aria-label'), src: i.getAttribute('src'), nat: i.naturalWidth,
+          caption: document.querySelector('.moon-map figcaption').textContent, note: document.querySelector('.moon-note').textContent,
+          line: document.querySelector('#moon-body details.detail-about summary').textContent, announce: document.getElementById('moon-live').textContent,
+          x: (mr.left + mr.width / 2 - fr.left) / fr.width, y: (mr.top + mr.height / 2 - fr.top) / fr.height,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      if (!/^Mars · en plats utanför jorden$/.test(dlg.band)) throw new Error(`bandet är fel: "${dlg.band}"`);
+      if (!/Mars/.test(dlg.alt) || !/Provplats på Mars/.test(dlg.alt) || !/inte skalenlig/.test(dlg.alt)) throw new Error(`textalternativet är fel: "${dlg.alt}"`);
+      if (!/images\/rymd\/mars-viking-2048\.webp$/.test(dlg.src) || dlg.nat !== 2048) throw new Error(`fel kartbild: ${dlg.src} (${dlg.nat} px)`);
+      const caption = (await (await context.request.get(`${BASE}data/rymd.json`)).json()).maps.mars.caption.sv;
+      if (dlg.caption.trim() !== caption || !/inte verklig färg/.test(caption) || !/NASA Ames/.test(caption) || !/inte skalenlig/.test(caption)) throw new Error(`bildtexten är fel: "${dlg.caption}"`);
+      if (!/Mars-kartan/.test(dlg.note)) throw new Error(`tidsraden säger fel kropp: "${dlg.note}"`);
+      if (!/Platsen på Mars/.test(dlg.line)) throw new Error(`källraden saknar Mars: "${dlg.line}"`);
+      if (!/Mars visas/.test(dlg.announce)) throw new Error(`skärmläsarraden är fel: "${dlg.announce}"`);
+      if (Math.abs(dlg.x - (77.7 + 180) / 360) > 0.01 || Math.abs(dlg.y - (90 - 18.4) / 180) > 0.01) throw new Error(`markören ligger fel: ${dlg.x.toFixed(3)}, ${dlg.y.toFixed(3)}`);
+      if (dlg.overflow > 0) throw new Error(`horisontell scroll: ${dlg.overflow} px`);
+      await mp.keyboard.press('Escape');
+      await mp.waitForSelector('#moon-dialog', { state: 'hidden', timeout: T.step });
+      const st = await moonState(mp);
+      if (st.focus !== 'data-moon' || !st.detailShown) throw new Error(`efter Escape: ${JSON.stringify(st)}`);
+      errs.push(...mpAw.settle());
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'Visa på Mars, Mars-kartan med bildtext och markör, fokus tillbaka till knappen';
+    } finally {
+      await mp.close();
+    }
+  });
+
+  // #3722 (del av #1877, beslut 2026-12-15-forstudie-svar-1877 punkt 12): temat Människoarter. Artbrickor med märke (form och bokstav), alfabetiskt,
+  // minst 44 px höga, aria-pressed, ett kort per vald art, och en art med fynd före reglagets början har noten och en knapp till tidslinjens början.
+  await check('temat Människoarter: artbrickor med märke, aria-pressed, kort och fynd före tidslinjens början (#3722)', async () => {
+    try {
+      await page.evaluate(() => { location.hash = '#y=1325&f=theme:manniskoarter'; });
+      await page.waitForSelector('#detail .species-chip', { state: 'visible', timeout: T.step });
+      const st = await page.evaluate(() => {
+        const chips = [...document.querySelectorAll('#detail .species-chip')];
+        return { names: chips.map(c => c.querySelector('.species-chip-name').textContent.trim()), pressed: chips.map(c => c.getAttribute('aria-pressed')),
+          marks: chips.map(c => c.querySelector('svg.species-mark text')?.textContent), heights: chips.map(c => Math.round(c.getBoundingClientRect().height)),
+          cardHidden: document.querySelector('#detail [data-species-card]').hidden, eventsList: !!document.querySelector('#detail .theme-event-list'),
+          overflow: document.documentElement.scrollWidth > innerWidth + 1, label: document.querySelector('#detail .story-label')?.textContent };
+      });
+      const sorted = [...st.names].sort((a, b) => a.localeCompare(b, 'sv'));
+      if (st.names.length !== 7 || st.names.join('|') !== sorted.join('|')) throw new Error(`artbrickorna är inte sju i alfabetisk ordning: ${st.names.join(', ')}`);
+      if (new Set(st.marks).size !== 7 || st.marks.some(m => !/^[A-Z]$/.test(m ?? ''))) throw new Error(`märkena har inte sju olika bokstäver: ${st.marks}`);
+      if (st.heights.some(h => h < 44)) throw new Error(`en bricka är lägre än 44 px: ${st.heights}`);
+      if (st.pressed.some(p => p !== 'false') || !st.cardHidden) throw new Error('ingen bricka ska vara vald från början');
+      if (st.eventsList) throw new Error('artstemat ska inte ha någon händelselista');
+      if (st.overflow) throw new Error('sidan rullar i sidled');
+      const nean = page.locator('#detail .species-chip', { hasText: 'Neandertalare' });
+      await nean.click();
+      const card = await page.evaluate(() => ({ pressed: [...document.querySelectorAll('#detail .species-chip')].filter(c => c.getAttribute('aria-pressed') === 'true').length,
+        text: document.querySelector('#detail [data-species-card]').textContent, hidden: document.querySelector('#detail [data-species-card]').hidden }));
+      if (card.hidden || card.pressed !== 1 || !card.text.includes('Neandertalare') || !card.text.includes('Bawa Yawan')) throw new Error(`kortet för Neandertalare: ${JSON.stringify(card)}`);
+      if (card.text.includes('börjar före tidslinjens början')) throw new Error('Neandertalare har inget fynd före reglagets början');
+      await nean.click();
+      if (!await page.evaluate(() => document.querySelector('#detail [data-species-card]').hidden)) throw new Error('kortet döljs inte när brickan trycks igen');
+      await page.locator('#detail .species-chip', { hasText: 'Homo sapiens' }).click();
+      const sap = await page.evaluate(() => document.querySelector('#detail [data-species-card]').textContent);
+      if (!sap.includes('börjar före tidslinjens början')) throw new Error('Homo sapiens (fynd före reglagets början) saknar noten');
+      await page.locator('#detail [data-species-year]').click();
+      await page.waitForFunction(() => location.hash.includes('y=-99999'), null, { timeout: T.step });
+      return `7 brickor i ordning med märken A–Z, aria-pressed, kort, och Homo sapiens går till tidslinjens början (${st.names[0]} först)`;
+    } finally {
+      await page.evaluate(() => { document.querySelector('#focus-exit')?.click(); location.hash = '#y=1325'; });
+      await page.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step }).catch(() => {});
+    }
   });
 
   // Språkbytet laddar om sidan även när adressen har en #-del (url-state.js, #501). Med location.assign() till

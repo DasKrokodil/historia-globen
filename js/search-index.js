@@ -27,7 +27,7 @@ export function keywordWords(texts, min = 4) {
  * ("urval", "följ", "händelser") säger inget om just det temat och tas bort: ett ord får finnas i högst max teman
  * (standard en femtedel av temana, lägst två). Ger en Map: temats id → orden, som keywordWords ger dem.
  */
-export function themeKeywords(themes, max = Math.max(2, Math.ceil(themes.length / 5))) {
+export function themeKeywords(themes, max = Math.max(2, Math.ceil(themes.filter(th => !th.species).length / 5))) { // artstemat (#3722) räknas inte: gränsen är satt för händelseteman
   const own = new Map(themes.map(th => [th.id, keywordWords(allLangs(th.intro))]));
   const count = new Map();
   for (const words of own.values()) for (const w of words) count.set(w, (count.get(w) ?? 0) + 1);
