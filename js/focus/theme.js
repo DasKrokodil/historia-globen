@@ -39,7 +39,7 @@ export function entry(app) {
   }
   /** Arternas rader som kortet ritar (js/ui/panel.js): märke, namn, fyndets tid, plats, fynd, datering, not och källor, och om fyndet ligger före tidslinjens början (#3723). */
   const speciesRows = f => f.species.map(s => ({ id: s.id, name: s.name, marker: s.marker, color: s.color, place: s.place,
-    start: s.start, end: s.end ?? s.start, find: s.find, dating: s.dating, note: s.note, sources: s.sources ?? [],
+    start: s.start, end: s.end ?? s.start, find: s.find, dating: s.dating, note: s.note, size: s.size, sources: s.sources ?? [],
     span: formatYearSpan(s.start, s.end ?? s.start), year: clampYear(s.start, { from: MIN_YEAR, to: MAX_YEAR }), before: s.start < MIN_YEAR }));
   // Samma axel för hela temat, oberoende av urval. Äldsta fyndet avrundas uppåt till en gällande siffra;
   // högra kanten är minst förhistoriens befintliga skalbyte. Med dagens data: 300 000–10 000 f.Kr. (#3724).

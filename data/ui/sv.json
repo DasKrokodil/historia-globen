@@ -1422,5 +1422,8 @@
   "speciesCompare.choose": "Välj arter till tabellen",
   "speciesCompare.selected": "{n} arter valda",
   "speciesCompare.axis": "Gemensam tidsaxel: {from}–{to}. Markeringarna visar fyndens dateringar.",
-  "speciesCompare.scroll": "Tabellen kan rullas i sidled. Med tangentbord: fokusera tabellen och använd piltangenterna."
+  "speciesCompare.scroll": "Tabellen kan rullas i sidled. Med tangentbord: fokusera tabellen och använd piltangenterna.",
+  "speciesCompare.height": "Längd",
+  "speciesCompare.mass": "Vikt",
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · uppskattat"
 }

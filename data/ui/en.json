@@ -1578,5 +1578,8 @@
   "speciesCompare.choose": "Choose species for the table",
   "speciesCompare.selected": "{n} species selected",
   "speciesCompare.axis": "Shared timeline: {from}–{to}. The marks show the dates of the finds.",
-  "speciesCompare.scroll": "The table scrolls sideways. With a keyboard, focus the table and use the arrow keys."
+  "speciesCompare.scroll": "The table scrolls sideways. With a keyboard, focus the table and use the arrow keys.",
+  "speciesCompare.height": "Height",
+  "speciesCompare.mass": "Body mass",
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimated"
 }
