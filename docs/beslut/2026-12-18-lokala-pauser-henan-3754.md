@@ -1,0 +1,5 @@
+# Lokala pauser i Henan (#3754)
+
+Regionkortet Henan har sexton synliga händelser och ingen av dem är markerad `top` eller `major`. Testet i `tests/viktiga-platser.test.mjs` kräver då en lista i `localStops`, annars skulle uppspelningen stanna vid alla sexton. Beslutet 2026-12-16 ([lokala pauser i #3751](2026-12-16-lokala-regionpauser-3751.md)) tillåter mekanismen för Kalifornien och Västra Kapprovinsen, och [Västbengalen](2026-12-18-lokala-pauser-vastbengalen-3752.md) fick samma fält i batch R2. Här används fältet för ett kort till, utan att någon markering på händelserna eller något annat korts pauser ändras.
+
+Urvalet är åtta händelser spridda över tiden: dryckesresterna i Jiahu (cirka 7000 f.Kr.), orakelbenens skrift, Handynastins grundande, Vita hästens tempel, Zhang Hengs seismoskop, Su Songs astronomiska urtorn, Gula flodens översvämning 1887 och svälten 1942. Urvalet är gjort i nattkörningen 2026-12-18 och är ett förslag: DasKrokodil kan byta ut stopp i `localStops` för `henan` i `data/platser.json`. Övriga åtta kort i batch R4 har högst nio händelser, eller har egna markerade händelser (Tokyo), och behöver ingen lista.

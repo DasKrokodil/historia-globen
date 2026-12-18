@@ -7676,7 +7676,7 @@ async function run(browser, vp) {
   await check('regionkorten visar lokala pauser i Fokus (#3751)', async () => {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
-      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999], ['vastbengalen', 1700, 1757]]) {
+      for (const [region, start, first] of [['kalifornien', 1800, 1848], ['vastra-kapprovinsen', -80000, -72999], ['vastbengalen', 1700, 1757], ['henan', -8000, -6999]]) {
         await tp.goto(`${BASE}?ny=3751-${region}#y=${start}&f=place:${region}`);
         await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
         await tp.locator('#detail [data-close]').click();
@@ -7686,7 +7686,7 @@ async function run(browser, vp) {
         if (year !== first) throw new Error(`${region}: första lokala pausen kom ${year}, väntade ${first}`);
       }
       if (errs.length) throw new Error(errs.join(' | '));
-      return 'Kalifornien, Västra Kapprovinsen och Västbengalen stannar vid sina första lokala pauser';
+      return 'Kalifornien, Västra Kapprovinsen, Västbengalen och Henan stannar vid sina första lokala pauser';
     } finally { await tctx.close(); }
   });
 
@@ -7725,6 +7725,16 @@ async function run(browser, vp) {
       ['delhi', 'Territorium i Indien', 'belagringen-av-delhi-1857'],
       ['mexico-city', 'Stad i Mexiko', 'tenochtitlans-fall'],
       ['valparaiso', 'Region i Chile', 'moai-rapa-nui'],
+      // Batch R4 (#3754)
+      ['guangdong', 'Provins i Kina', 'slaget-vid-yamen'],
+      ['zhejiang', 'Provins i Kina', 'liangzhu-och-dammarna'],
+      ['shaanxi', 'Provins i Kina', 'terrakottaarmen'],
+      ['shanxi', 'Provins i Kina', 'tangdynastin-grundas'],
+      ['henan', 'Provins i Kina', 'orakelben-skrift'],
+      ['hubei', 'Provins i Kina', 'de-tre-ravinernas-damm-byggs'],
+      ['fukuoka', 'Prefektur i Japan', 'forsta-slaget-i-hakatabukten'],
+      ['nagasaki', 'Prefektur i Japan', 'nederlandarna-till-dejima'],
+      ['tokyo', 'Prefektur i Japan', 'japans-kapitulation'],
     ];
     try {
       for (const [id, label, event] of cards) {
@@ -7734,7 +7744,7 @@ async function run(browser, vp) {
         await page.waitForSelector(`#detail [data-theme-event="${event}"]`, { state: 'attached', timeout: T.step });
         if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id} ger sidscroll`);
       }
-      return 'Tjugosex regionkort med typ, land och en kontrollpunkt vardera';
+      return 'Trettionio regionkort med typ, land och en kontrollpunkt vardera';
     } finally {
       await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); location.hash = '#y=1325'; });
       await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
