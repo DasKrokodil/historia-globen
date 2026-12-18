@@ -79,7 +79,7 @@
 "kanada":{"flags":{"0":{"label":{"de":"Kanadische Ahornblattflagge"}}}},
 "chile":{"flags":{"0":{"label":{"de":"Chiles Flagge mit einzelnem Stern"}}}},
 "peru":{"flags":{"0":{"label":{"de":"Peruanische rot-weiße Flagge"}}}},
-"bolivia":{"flags":{"0":{"label":{"de":"Bolivianische rot-gelb-grüne Trikolore"}}}},
+"bolivia":{"flags":{"0":{"label":{"de":"Bolivianische rot-gelb-grüne Trikolore"}}},"capitals":{"0":{"note":{"de":"Die Stadt hieß La Plata, als sie 1826 provisorische Hauptstadt wurde, und erhielt 1839 den Namen Sucre. Sucre ist laut Verfassung die Hauptstadt, aber Regierung und Parlament sitzen seit dem Anfang des 20. Jahrhunderts in La Paz."}}}},
 "colombia":{"flags":{"0":{"label":{"de":"Kolumbianische gelb-blau-rote Trikolore"}}}},
 "ecuador":{"flags":{"0":{"label":{"de":"Flagge Ecuadors 1860–1900"}},"1":{"label":{"de":"Zivilflagge Ecuadors"}}}},
 "ukraina":{"flags":{"0":{"label":{"de":"Flagge der Ukraine"}}}},
