@@ -99,7 +99,7 @@
   "review.help.source-checked": "la fecha, el lugar y las afirmaciones se han comprobado en la fuente.",
   "review.help.two-sources": "además, se han comparado con una segunda fuente independiente.",
   "time.bce": "a. C.",
-  "time.groupSep": "\u00a0",
+  "time.groupSep": " ",
   "time.millionYears.one": "{n} millón de años",
   "time.millionYears.other": "{n} millones de años",
   "time.ma.ago.one": "hace aproximadamente {n} millón de años",
@@ -238,7 +238,7 @@
   "help.feedback": "¿Echa algo en falta o ha encontrado un error?",
   "help.feedbackBtn": "Enviar una sugerencia",
   "intro.close": "Cerrar la introducción",
-  "legend.religions": "Leyenda de las religiones",
+  "legend.religions": "Religiones",
   "pop.religion": "Religión en la zona",
   "pop.route": "Ruta o viaje",
   "layers.categories": "Categorías",
@@ -327,8 +327,14 @@
   "justnu.viewSr": "Preajuste elegido en Capas: ",
   "justnu.removeView": "Quitar {what} (Capas vuelve al preajuste inicial)",
   "justnu.viewCustom": "Preajuste modificado",
-  "justnu.windowYears": ["Muestra {n} año antes y después", "Muestra {n} años antes y después"],
-  "justnu.windowDays": ["Muestra {n} día antes y después", "Muestra {n} días antes y después"],
+  "justnu.windowYears": [
+    "Muestra {n} año antes y después",
+    "Muestra {n} años antes y después"
+  ],
+  "justnu.windowDays": [
+    "Muestra {n} día antes y después",
+    "Muestra {n} días antes y después"
+  ],
   "justnu.windowExplain": "Los acontecimientos se muestran en el mapa dentro de la ventana de tiempo antes y después del año. La ventana depende de lo que usted sigue y no se puede cambiar aquí.",
   "justnu.windowPlaceMap": "Muestra los acontecimientos que comenzaron a más tardar en {year}",
   "justnu.windowPlaceMapExplain": "El mapa muestra los acontecimientos que comenzaron a más tardar en este año. El año sigue a la línea de tiempo.",
@@ -392,7 +398,10 @@
   "place.placeholder": "Escriba un lugar",
   "place.searchLabel": "Buscar un lugar",
   "place.hint": "Aquí solo se encuentran lugares que aparecen entre los acontecimientos.",
-  "place.result": ["{count} acontecimiento a menos de {km} km de {place}", "{count} acontecimientos a menos de {km} km de {place}"],
+  "place.result": [
+    "{count} acontecimiento a menos de {km} km de {place}",
+    "{count} acontecimientos a menos de {km} km de {place}"
+  ],
   "place.empty": "Ningún acontecimiento se sitúa a menos de {km} km de {place}. Elija otro lugar.",
   "place.noMatch": "Ningún lugar de los datos contiene «{query}».",
   "place.approx": "lugar aproximado",
@@ -429,8 +438,14 @@
   "theme.emptyYear": "No hay acontecimientos del tema este año.",
   "theme.emptyYearNext": "No hay acontecimientos del tema este año. Siguiente acontecimiento: {next}.",
   "theme.unavailable": "Este tema no está disponible. Elija otro tema en Buscar y seguir.",
-  "theme.scope.events": ["Incluye: {count} acontecimiento", "Incluye: {count} acontecimientos"],
-  "theme.scope.lines": [" · {count} línea", " · {count} líneas"],
+  "theme.scope.events": [
+    "Incluye: {count} acontecimiento",
+    "Incluye: {count} acontecimientos"
+  ],
+  "theme.scope.lines": [
+    " · {count} línea",
+    " · {count} líneas"
+  ],
   "theme.scope.start": "Empezar por el primer acontecimiento ({year})",
   "theme.jumpNote": "El tema empieza en su primer acontecimiento. Puede volver al año en el que estaba.",
   "theme.lines.all": "Mostrar todas las líneas",
@@ -481,7 +496,10 @@
   "place.capital": "Capital actual",
   "place.capitals": "Capitales actuales",
   "place.mapContext": "Frontera, costa y nombres actuales.",
-  "place.eventsWithin": ["{count} acontecimiento dentro de la frontera actual", "{count} acontecimientos dentro de la frontera actual"],
+  "place.eventsWithin": [
+    "{count} acontecimiento dentro de la frontera actual",
+    "{count} acontecimientos dentro de la frontera actual"
+  ],
   "place.filters": "Se muestran todos los acontecimientos dentro de la frontera, sin importar las categorías que haya elegido.",
   "place.exit": "Dejar de seguir el lugar",
   "place.about": "Sobre el mapa y las fuentes",
@@ -510,8 +528,14 @@
   "regionView.shownGlobe": "Mapa del lugar en el globo: {place}, {events}. Solo se muestran la frontera y los acontecimientos del lugar. Con Escape o con el botón «Cerrar el mapa del lugar» vuelve a la vista anterior.",
   "regionView.leftGlobe": "El mapa del lugar está cerrado. De vuelta al globo.",
   "regionView.leftDiscovery": "El mapa del lugar está cerrado. De vuelta a los viajes de descubrimiento.",
-  "regionView.count": ["{n} acontecimiento", "{n} acontecimientos"],
-  "regionView.whole": ["{n} se refiere a todo {place}", "{n} se refieren a todo {place}"],
+  "regionView.count": [
+    "{n} acontecimiento",
+    "{n} acontecimientos"
+  ],
+  "regionView.whole": [
+    "{n} se refiere a todo {place}",
+    "{n} se refieren a todo {place}"
+  ],
   "regionView.brick": "Todo el lugar: {place}",
   "regionView.brickLabel": "Todo el lugar, {place}: {count}, en la lista: {numbers}",
   "regionView.pileLabel": "{name}: {count} cerca unos de otros, {years}, números {numbers} de la lista",
@@ -519,14 +543,37 @@
   "regionView.open": "Abrir la ficha: {n}. {title}",
   "regionView.marks": "Acontecimientos en el mapa: {place}",
   "regionView.keys": "Las flechas pasan de un marcador a otro en el orden de la lista. Intro resalta un marcador y otro Intro abre la ficha. Intro sobre una pila o etiqueta la despliega, y Escape la vuelve a plegar.",
-  "regionView.placeCut": [" cerca de ", " junto a ", " en las afueras de ", " al norte de ", " al oeste de ", " al este de ", " al sur de ", " y ", " entre "],
-  "regionView.placePrefix": ["al norte de ", "al oeste de ", "al este de ", "al sur de ", "cerca de ", "junto a "],
+  "regionView.placeCut": [
+    " cerca de ",
+    " junto a ",
+    " en las afueras de ",
+    " al norte de ",
+    " al oeste de ",
+    " al este de ",
+    " al sur de ",
+    " y ",
+    " entre "
+  ],
+  "regionView.placePrefix": [
+    "al norte de ",
+    "al oeste de ",
+    "al este de ",
+    "al sur de ",
+    "cerca de ",
+    "junto a "
+  ],
   "regionView.legend": "Anillo discontinuo: lugar aproximado",
   "regionView.groundSource": "Fuente:",
   "regionView.groundBadge": "Relieve actual",
-  "regionView.pileApprox": ["{n} de ellos con lugar aproximado", "{n} de ellos con lugar aproximado"],
+  "regionView.pileApprox": [
+    "{n} de ellos con lugar aproximado",
+    "{n} de ellos con lugar aproximado"
+  ],
   "regionView.pileApproxPlace": "Lugar aproximado: {place}",
-  "regionView.fanOpen": ["Desplegado: {name}, {n} acontecimiento", "Desplegado: {name}, {n} acontecimientos"],
+  "regionView.fanOpen": [
+    "Desplegado: {name}, {n} acontecimiento",
+    "Desplegado: {name}, {n} acontecimientos"
+  ],
   "regionView.fanClosed": "Plegado: {name}",
   "regionView.marked": "Resaltado: {n}. {title}. Intro u otro toque abre la ficha.",
   "regionView.markedHint": "resaltado, Intro abre la ficha",
@@ -619,23 +666,52 @@
   "layer.keep": "Mantener mis capas mientras sigo algo",
   "layer.keepNote": "si no, se atenúan los Estados, las áreas y las religiones que no pertenecen a lo que sigue",
   "layer.factsAbout": "Datos sobre {name}",
-  "time.windowYears": ["{where} · ±{n} año", "{where} · ±{n} años"],
+  "time.windowYears": [
+    "{where} · ±{n} año",
+    "{where} · ±{n} años"
+  ],
   "time.windowYearsAsym": "{where} · {before} años antes, {after} años después",
-  "time.windowNote": ["Los marcadores atenuados ocurrieron hasta {n} año antes o después. No son simultáneos, solo cercanos en el tiempo.", "Los marcadores atenuados ocurrieron hasta {n} años antes o después. No son simultáneos, solo cercanos en el tiempo."],
+  "time.windowNote": [
+    "Los marcadores atenuados ocurrieron hasta {n} año antes o después. No son simultáneos, solo cercanos en el tiempo.",
+    "Los marcadores atenuados ocurrieron hasta {n} años antes o después. No son simultáneos, solo cercanos en el tiempo."
+  ],
   "time.windowNoteAsym": "Los marcadores atenuados ocurrieron hasta {before} años antes o {after} años después. No son simultáneos, solo cercanos en el tiempo.",
-  "time.followYears": ["Siguiendo: {name} · muestra {n} año antes y después", "Siguiendo: {name} · muestra {n} años antes y después"],
-  "time.followDays": ["Siguiendo: {name} · muestra {n} día antes y después", "Siguiendo: {name} · muestra {n} días antes y después"],
-  "time.beforeLabel": ["{n} año antes ({year})", "{n} años antes ({year})"],
-  "time.afterLabel": ["{n} año después ({year})", "{n} años después ({year})"],
+  "time.followYears": [
+    "Siguiendo: {name} · muestra {n} año antes y después",
+    "Siguiendo: {name} · muestra {n} años antes y después"
+  ],
+  "time.followDays": [
+    "Siguiendo: {name} · muestra {n} día antes y después",
+    "Siguiendo: {name} · muestra {n} días antes y después"
+  ],
+  "time.beforeLabel": [
+    "{n} año antes ({year})",
+    "{n} años antes ({year})"
+  ],
+  "time.afterLabel": [
+    "{n} año después ({year})",
+    "{n} años después ({year})"
+  ],
   "time.century.ce": "siglo {n}",
   "time.century.bce": "siglo {n} a. C.",
   "time.century1.ce": "siglo I",
   "time.century1.bce": "siglo I a. C.",
-  "time.ordSuffix": ["", "", "", ""],
+  "time.ordSuffix": [
+    "",
+    "",
+    "",
+    ""
+  ],
   "time.centuryStyle": "roman",
-  "time.withinYears": ["±{n} año", "±{n} años"],
+  "time.withinYears": [
+    "±{n} año",
+    "±{n} años"
+  ],
   "time.withinYearsAsym": "{before} años antes y {after} años después",
-  "time.withinDays": ["±{n} día", "±{n} días"],
+  "time.withinDays": [
+    "±{n} día",
+    "±{n} días"
+  ],
   "time.onDate": "el {date}",
   "region.Europa": "Europa",
   "region.Asien": "Asia",
@@ -643,17 +719,35 @@
   "region.Amerika": "América",
   "region.Oceanien": "Oceanía",
   "panel.atYear": "en {year}",
-  "panel.inside": ["{count} acontecimiento en curso {at}", "{count} acontecimientos en curso {at}"],
+  "panel.inside": [
+    "{count} acontecimiento en curso {at}",
+    "{count} acontecimientos en curso {at}"
+  ],
   "panel.noneAt": "Nada en curso exactamente {at}",
   "status.year": "{at}: {count}.",
-  "status.hits": ["{n} acontecimiento", "{n} acontecimientos"],
+  "status.hits": [
+    "{n} acontecimiento",
+    "{n} acontecimientos"
+  ],
   "status.noCard": "No hay tarjeta «¿Sabía que…?» para este año.",
   "panel.near": "{count} más en {within}",
   "panel.countNote": "Los números de las pestañas cuentan lo que está en curso y lo que está cerca en el tiempo. El número del botón Al mismo tiempo cuenta solo lo que está en curso.",
-  "panel.earlier": ["{n} año antes", "{n} años antes"],
-  "panel.later": ["{n} año después", "{n} años después"],
-  "panel.earlierDays": ["{n} día antes", "{n} días antes"],
-  "panel.laterDays": ["{n} día después", "{n} días después"],
+  "panel.earlier": [
+    "{n} año antes",
+    "{n} años antes"
+  ],
+  "panel.later": [
+    "{n} año después",
+    "{n} años después"
+  ],
+  "panel.earlierDays": [
+    "{n} día antes",
+    "{n} días antes"
+  ],
+  "panel.laterDays": [
+    "{n} día después",
+    "{n} días después"
+  ],
   "panel.empty": "Nada en los datos en {within} de {at}.",
   "panel.emptyPrehistory": "Ningún hallazgo en nuestros datos en {within} de {at}.",
   "panel.emptyHelp": "Arrastre la línea de tiempo o pulse reproducir para encontrar el siguiente acontecimiento. Los puntos bajo la línea de tiempo muestran dónde hay datos.",
@@ -666,14 +760,20 @@
   "panel.groupInside": "En curso entonces",
   "panel.groupNear": "Poco antes o después",
   "panel.groupNearWide": "Antes o después, dentro de ±{n} años",
-  "panel.tabLabel": ["{region}, {count} acontecimiento", "{region}, {count} acontecimientos"],
+  "panel.tabLabel": [
+    "{region}, {count} acontecimiento",
+    "{region}, {count} acontecimientos"
+  ],
   "panel.regionsLabel": "Continente",
   "panel.filterAll": "Categorías: todas ({total})",
   "panel.filterSome": "Categorías: {on} de {total}",
   "panel.overviewNote": "Resumen: una selección, unos {count} acontecimientos.",
   "panel.overviewAll": "Mostrar todos",
   "panel.overviewAllLabel": "Mostrar todos los acontecimientos en lugar de la selección",
-  "view.progressNote": ["Este preajuste solo muestra los acontecimientos que la propia fuente describe como progreso. Por ahora hay {count} acontecimiento.", "Este preajuste solo muestra los acontecimientos que la propia fuente describe como progreso. Por ahora hay {count} acontecimientos."],
+  "view.progressNote": [
+    "Este preajuste solo muestra los acontecimientos que la propia fuente describe como progreso. Por ahora hay {count} acontecimiento.",
+    "Este preajuste solo muestra los acontecimientos que la propia fuente describe como progreso. Por ahora hay {count} acontecimientos."
+  ],
   "panel.showLessIn": "{label} en {region}",
   "detail.loading": "Cargando…",
   "detail.readAloud": "Leer en voz alta",
@@ -700,7 +800,10 @@
   "compare.blocked.narrow": "La comparación de dos épocas necesita una ventana más alta. Ponga el teléfono en vertical o aumente la altura de la ventana.",
   "compare.blocked.flat": "La comparación está disponible en el globo. Elija primero «Globo».",
   "compare.blocked.mode": "La comparación no puede empezar durante un recorrido, una lección o una caza. Salga primero de ella.",
-  "layers.groupMissing": ["{n} no tiene datos aquí", "{n} no tienen datos aquí"],
+  "layers.groupMissing": [
+    "{n} no tiene datos aquí",
+    "{n} no tienen datos aquí"
+  ],
   "layers.fixedYear": "Año del mapa: {year}. No sigue el control deslizante del tiempo.",
   "layers.opacity": "Transparencia",
   "layers.opacityLabel": "Transparencia: {name}",
@@ -722,7 +825,10 @@
   "about.title": "Sobre el proyecto",
   "about.close": "Cerrar Sobre el proyecto",
   "sources.sourceCode": "Código fuente",
-  "detail.aboutData": ["Fuentes e incertidumbre · {n} fuente", "Fuentes e incertidumbre · {n} fuentes"],
+  "detail.aboutData": [
+    "Fuentes e incertidumbre · {n} fuente",
+    "Fuentes e incertidumbre · {n} fuentes"
+  ],
   "detail.imageCredit": "Imagen:",
   "detail.imageAbout": "Acerca de la imagen y la fuente",
   "route.sourcesCount": "Fuentes ({n})",
@@ -857,7 +963,6 @@
   "legend.hint": "Haga clic en una zona coloreada para ver la religión y el Estado.",
   "legend.hintClose": "Cerrar el consejo",
   "legend.title": "Leyenda",
-  "legend.religions": "Religiones",
   "legend.empires": "Estados y áreas",
   "legend.warAreas": "Zonas de guerra",
   "legend.followLayers": "Capas durante el seguimiento",
@@ -876,7 +981,10 @@
   "legend.aboutReligions": "Lea sobre las religiones",
   "legend.filePages": "Páginas de los archivos:",
   "discovery.readTitle": "Cómo leer esta vista",
-  "discovery.imagesTitle": ["Imágenes del mapa · {n} página de archivo", "Imágenes del mapa · {n} páginas de archivo"],
+  "discovery.imagesTitle": [
+    "Imágenes del mapa · {n} página de archivo",
+    "Imágenes del mapa · {n} páginas de archivo"
+  ],
   "legend.newTab": "(se abre en una pestaña nueva)",
   "legend.symbols": "¿Qué significan los símbolos?",
   "legend.symbols.medal": "Medalla: un acontecimiento. El símbolo y el color interior indican la categoría.",
@@ -937,8 +1045,14 @@
   "ff.kind.vanished": "La historia del país",
   "ff.relation.together": "Al mismo tiempo",
   "ff.relation.togetherApprox": "Más o menos al mismo tiempo",
-  "ff.relation.near": ["Cerca en el tiempo: {n} año de diferencia", "Cerca en el tiempo: {n} años de diferencia"],
-  "ff.relation.nearApprox": ["Cerca en el tiempo: aproximadamente {n} año de diferencia", "Cerca en el tiempo: unos {n} años de diferencia"],
+  "ff.relation.near": [
+    "Cerca en el tiempo: {n} año de diferencia",
+    "Cerca en el tiempo: {n} años de diferencia"
+  ],
+  "ff.relation.nearApprox": [
+    "Cerca en el tiempo: aproximadamente {n} año de diferencia",
+    "Cerca en el tiempo: unos {n} años de diferencia"
+  ],
   "ff.relation.apart": "Distancias en el tiempo comparadas",
   "ff.sheet.closed": "cerrada",
   "ff.sheet.half": "medio abierta",
@@ -1085,10 +1199,16 @@
   "range.preset.approx": "hacia {range}",
   "range.at": "durante {range}",
   "range.segment": "Intervalo de tiempo",
-  "range.count": ["{count} acontecimiento", "{count} acontecimientos"],
+  "range.count": [
+    "{count} acontecimiento",
+    "{count} acontecimientos"
+  ],
   "range.partial": "en parte dentro del intervalo",
   "range.uncertain": "fecha incierta",
-  "range.partialCount": ["{count} continúa también antes o después del intervalo", "{count} continúan también antes o después del intervalo"],
+  "range.partialCount": [
+    "{count} continúa también antes o después del intervalo",
+    "{count} continúan también antes o después del intervalo"
+  ],
   "range.empty": "Nada en los datos durante {range}.",
   "range.areasAt": "Las áreas se muestran para el año {year}",
   "range.capped": "El globo muestra los {shown} marcadores más importantes de {total}. El resto está en la lista.",
@@ -1127,7 +1247,10 @@
   "scale.faster": "El tiempo va más rápido: cada paso es más largo.",
   "scale.slower": "El tiempo va más lento: cada paso es más corto.",
   "scale.seg": "{label}: unos {n} años por cada 10 % del control",
-  "time.stepNow": ["Ahora cada paso es de {n} año.", "Ahora cada paso es de {n} años."],
+  "time.stepNow": [
+    "Ahora cada paso es de {n} año.",
+    "Ahora cada paso es de {n} años."
+  ],
   "time.rateDays": "{rate} {unit}/s",
   "time.dayShort": "d",
   "time.speedLabel": "Velocidad de reproducción: {rate}. Pulse para cambiarla.",
@@ -1426,7 +1549,10 @@
   "feedback.submit": "Enviar sugerencia",
   "feedback.thanks": "¡Gracias por su sugerencia! Se ha recibido para su revisión. Los datos históricos se comprueban con fuentes fiables antes de publicarse.",
   "feedback.again": "Enviar otra sugerencia",
-  "focus.places.sample": ["Una selección: {count} país. Habrá más.", "Una selección: {count} países. Habrá más."],
+  "focus.places.sample": [
+    "Una selección: {count} país. Habrá más.",
+    "Una selección: {count} países. Habrá más."
+  ],
   "focus.places.sampleRegions": "Una selección: {countries} países y {regions} provincias históricas. Habrá más.",
   "focus.places.missing": "Ninguna ficha coincide con «{query}». Aun así, puede buscar acontecimientos cerca de un lugar.",
   "focus.places.toNear": "Ir a «Cerca de un lugar»",
@@ -1450,7 +1576,10 @@
   "space.back": "Volver a la Tierra",
   "space.mapAlt": "Mapa de toda la superficie de la Luna, extendida en plano y no a escala; las zonas cercanas a los polos aparecen estiradas de este a oeste. Lugar marcado: {places}.",
   "space.mapCredit": "Mapa: {credit} · {license}",
-  "space.aboutData": ["Fuentes y mapa · {n} fuente", "Fuentes y mapa · {n} fuentes"],
+  "space.aboutData": [
+    "Fuentes y mapa · {n} fuente",
+    "Fuentes y mapa · {n} fuentes"
+  ],
   "space.places": "Lugares en el mapa",
   "space.loading": "Cargando el mapa de la Luna…",
   "space.missing": "No se ha podido cargar la imagen del mapa. El lugar figura en la lista de abajo.",
@@ -1614,5 +1743,28 @@
   "ff.kind.perspective": "En perspectiva",
   "ff.perspective.measure": "Medida: {measure}",
   "ff.perspective.calc": "Cálculo:",
-  "ff.perspective.calcLine": "{big} ÷ {small} ≈ {ratio} veces (redondeado)"
+  "ff.perspective.calcLine": "{big} ÷ {small} ≈ {ratio} veces (redondeado)",
+  "humor.heading": "Visualización",
+  "humor.label": "Modo humor",
+  "humor.note": "Muestra una sátira claramente señalada junto al texto factual.",
+  "humor.locked": "El humor está desactivado en las lecciones y en la Caza de la simultaneidad.",
+  "humor.langOnly": "Las versiones con humor solo existen en sueco e inglés.",
+  "humor.badge": "SÁTIRA – no es texto de la fuente",
+  "humor.statusOn": "Modo humor activado",
+  "humor.statusOff": "Modo humor desactivado",
+  "detail.perspectives.title": "La misma guerra, otros nombres",
+  "detail.perspectives.experiment": "Experimento",
+  "detail.perspectives.intro": "Distintas partes dan a la guerra nombres diferentes y la cuentan desde fechas distintas. Cada línea tiene su propia fuente. Se trata de nombres y de periodización, no de hechos distintos sobre lo ocurrido.",
+  "detail.perspectives.from": "desde {start}",
+  "detail.perspectives.to": "hasta {end}",
+  "journey.title": "El viaje a la Luna y de vuelta",
+  "journey.schematic": "Trayectoria esquemática, sin escala: los tamaños de la Tierra y la Luna y la distancia entre ellas no son reales.",
+  "journey.alt": "Imagen esquemática del viaje: una trayectoria de la Tierra a la Luna y otra de vuelta. Los pasos de la lista bajo la imagen describen el viaje.",
+  "journey.earth": "Tierra",
+  "journey.moon": "Luna",
+  "journey.prev": "Paso anterior",
+  "journey.next": "Paso siguiente",
+  "journey.play": "Reproducir el viaje",
+  "journey.pause": "Pausar",
+  "journey.stepLabel": "Paso {n}: {title}"
 }

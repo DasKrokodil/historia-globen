@@ -299,6 +299,22 @@ def turning_point_problems(event, src_ids):
     return found
 
 
+HUMOR_FORBIDDEN_CATEGORIES = {'krig', 'halsa', 'katastrofer'}  # krig, sjukdom, död och katastrofer får aldrig en humorvariant (#924)
+
+
+def humor_problems(doc, events_by_id):
+    """Humorläget (#924, #2623): att händelsen finns och att humorn inte hamnar på förbjudet ämne."""
+    found = []
+    for eid, variant in ((doc or {}).get('humor') or {}).items():
+        e = events_by_id.get(eid)
+        where = f'data/humor/humor.json ({eid})'
+        if e is None:
+            found.append(f'{where}: händelsen finns inte i data/events.json')
+        elif e.get('category') in HUMOR_FORBIDDEN_CATEGORIES or e.get('kind') == 'war':
+            found.append(f'{where}: humor är förbjudet för kategorin {e.get("category")} (krig, sjukdom, död och katastrofer)')
+    return found
+
+
 QUOTE_SHORT_MAX = 300  # tecken i original.text för rights short-quote (citaträtten, #566)
 
 
@@ -844,6 +860,24 @@ if moments:
             err(f'data/moments.json: händelsen {mid} finns inte i events.json')
         elif not isinstance((events_by_id.get(mid) or {}).get('location', {}).get('coordinates'), list):
             err(f'data/moments.json: händelsen {mid} saknar punkt (location) att rita ögonblicket på')
+    # Schematiska färder (#2607): händelsen finns, varje källa finns, ett steg har en unik id och en tid i stigande ordning
+    seen_journeys = set()
+    for jn in moments.get('journeys', []):
+        jid = jn.get('event')
+        if jid in seen_journeys:
+            err(f'data/moments.json: händelsen {jid} har flera färder')
+        seen_journeys.add(jid)
+        if jid not in ev_ids:
+            err(f'data/moments.json (färd): händelsen {jid} finns inte i events.json')
+        for sid in jn.get('sources', []):
+            if sid not in src_ids:
+                err(f'data/moments.json (färd {jid}): källan {sid} finns inte i sources.json')
+        stage_ids = [x.get('id') for x in jn.get('stages', [])]
+        if len(set(stage_ids)) != len(stage_ids):
+            err(f'data/moments.json (färd {jid}): stegens id är inte unika')
+        times = [x.get('utc', '') for x in jn.get('stages', [])]
+        if times != sorted(times):
+            err(f'data/moments.json (färd {jid}): stegen står inte i tidsordning')
 funfacts = load('data/funfacts.json') or {'funfacts': []}
 for f in funfacts['funfacts']:
     for i in f.get('events', []):
@@ -946,6 +980,12 @@ quotes = load('data/citat.json')
 if quotes is not None:
     validate_schema_file('data/citat.json', quotes, 'citat.schema.json')
     for problem in citat_problems(quotes, src_ids, ev_ids):
+        err(problem)
+# Humorläget (#924, #2623): data/humor/humor.json läses av js/ui/humor.js bara när besökaren har slagit på humor
+humor_doc = load('data/humor/humor.json')
+if humor_doc is not None:
+    validate_schema_file('data/humor/humor.json', humor_doc, 'humor.schema.json')
+    for problem in humor_problems(humor_doc, {e.get('id'): e for e in events['events']}):
         err(problem)
 validate_schema_file('data/turer/index.json', tours_index or {}, 'tours-index.schema.json')
 # Religionerna (#391) och tro utan stat som kort (#2615, beslut 2026-12-03): schemat, och det som schemat inte kan uttrycka

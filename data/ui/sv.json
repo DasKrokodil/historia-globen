@@ -16,7 +16,7 @@
   "review.help.source-checked": "årtal, plats och påståenden är kontrollerade mot källan.",
   "review.help.two-sources": "dessutom jämförda med en andra, oberoende källa.",
   "time.bce": "f.Kr.",
-  "time.groupSep": "\u00a0",
+  "time.groupSep": " ",
   "time.millionYears.one": "{n} miljon år",
   "time.millionYears.other": "{n} miljoner år",
   "time.ma.ago.one": "cirka {n} miljon år sedan",
@@ -40,8 +40,34 @@
   "time.season.summer": "sommaren {year}",
   "time.season.autumn": "hösten {year}",
   "time.season.winter": "vintern {year}",
-  "time.months": ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"],
-  "time.monthsShort": ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
+  "time.months": [
+    "januari",
+    "februari",
+    "mars",
+    "april",
+    "maj",
+    "juni",
+    "juli",
+    "augusti",
+    "september",
+    "oktober",
+    "november",
+    "december"
+  ],
+  "time.monthsShort": [
+    "jan",
+    "feb",
+    "mar",
+    "apr",
+    "maj",
+    "jun",
+    "jul",
+    "aug",
+    "sep",
+    "okt",
+    "nov",
+    "dec"
+  ],
   "time.error.input": "Skriv ett år eller ett giltigt datum.",
   "time.error.date": "Ogiltigt datum: datumet finns inte.",
   "share.button": "Dela",
@@ -61,8 +87,14 @@
   "justnu.viewSr": "Valt förval i Lager: ",
   "justnu.removeView": "Ta bort {what} (Lager går tillbaka till startförvalet)",
   "justnu.viewCustom": "Förval ändrat",
-  "justnu.windowYears": ["Visar {n} år före och efter", "Visar {n} år före och efter"],
-  "justnu.windowDays": ["Visar {n} dag före och efter", "Visar {n} dagar före och efter"],
+  "justnu.windowYears": [
+    "Visar {n} år före och efter",
+    "Visar {n} år före och efter"
+  ],
+  "justnu.windowDays": [
+    "Visar {n} dag före och efter",
+    "Visar {n} dagar före och efter"
+  ],
   "justnu.windowExplain": "Händelser visas på kartan inom tidsfönstret före och efter året. Fönstret följer det du följer och går inte att ändra här.",
   "justnu.windowPlaceMap": "Visar händelser som har börjat senast {year}",
   "justnu.windowPlaceMapExplain": "Kartan visar händelser som har börjat senast det här året. Året följer tidsreglaget.",
@@ -133,7 +165,10 @@
   "place.placeholder": "Skriv en plats",
   "place.searchLabel": "Sök en plats",
   "place.hint": "Här hittas bara platser som finns bland händelserna.",
-  "place.result": ["{count} händelse inom {km} km från {place}", "{count} händelser inom {km} km från {place}"],
+  "place.result": [
+    "{count} händelse inom {km} km från {place}",
+    "{count} händelser inom {km} km från {place}"
+  ],
   "place.empty": "Ingen händelse ligger inom {km} km från {place}. Välj en annan plats.",
   "place.noMatch": "Ingen plats i datan innehåller ”{query}”.",
   "place.approx": "ungefärlig plats",
@@ -170,8 +205,14 @@
   "theme.emptyYear": "Inga händelser i temat det här året.",
   "theme.emptyYearNext": "Inga händelser i temat det här året. Nästa: {next}.",
   "theme.unavailable": "Temat är inte tillgängligt. Välj ett annat tema i Sök och följ.",
-  "theme.scope.events": ["Det här ingår: {count} händelse", "Det här ingår: {count} händelser"],
-  "theme.scope.lines": [" · {count} linje", " · {count} linjer"],
+  "theme.scope.events": [
+    "Det här ingår: {count} händelse",
+    "Det här ingår: {count} händelser"
+  ],
+  "theme.scope.lines": [
+    " · {count} linje",
+    " · {count} linjer"
+  ],
   "theme.scope.start": "Börja vid första händelsen ({year})",
   "theme.jumpNote": "Temat börjar vid sin första händelse. Du kan hoppa tillbaka till året du stod på.",
   "theme.lines.all": "Visa alla linjer",
@@ -222,7 +263,10 @@
   "place.capital": "Huvudstad i dag",
   "place.capitals": "Huvudstäder i dag",
   "place.mapContext": "Dagens gräns, kust och ortnamn.",
-  "place.eventsWithin": ["{count} händelse inom dagens gräns", "{count} händelser inom dagens gräns"],
+  "place.eventsWithin": [
+    "{count} händelse inom dagens gräns",
+    "{count} händelser inom dagens gräns"
+  ],
   "place.filters": "Alla händelser inom gränsen visas oavsett dina kategorival.",
   "place.exit": "Sluta följa platsen",
   "place.about": "Om kartan och källor",
@@ -251,8 +295,14 @@
   "regionView.shownGlobe": "Platsens karta på globen: {place}, {events}. Bara platsens gräns och händelser visas; Escape eller ”Stäng platsens karta” går tillbaka till föregående vy.",
   "regionView.leftGlobe": "Platsens karta är stängd. Tillbaka till globen.",
   "regionView.leftDiscovery": "Platsens karta är stängd. Tillbaka till Upptäcktsresor.",
-  "regionView.count": ["{n} händelse", "{n} händelser"],
-  "regionView.whole": ["{n} gäller hela {place}", "{n} gäller hela {place}"],
+  "regionView.count": [
+    "{n} händelse",
+    "{n} händelser"
+  ],
+  "regionView.whole": [
+    "{n} gäller hela {place}",
+    "{n} gäller hela {place}"
+  ],
   "regionView.brick": "Hela {place}",
   "regionView.brickLabel": "Hela {place}: {count} som gäller hela platsen, nummer {numbers} i listan",
   "regionView.pileLabel": "{name}: {count} nära varandra, {years}, nummer {numbers} i listan",
@@ -260,14 +310,37 @@
   "regionView.open": "Öppna faktarutan: {n}. {title}",
   "regionView.marks": "Händelserna på kartan: {place}",
   "regionView.keys": "Piltangenterna går mellan markörerna i listans ordning. Enter markerar en markör, och Enter en gång till öppnar faktarutan. Enter på en hög eller bricka fäller ut den, och Escape fäller ihop den.",
-  "regionView.placeCut": [" nära ", " vid ", " utanför ", " norr om ", " väster om ", " öster om ", " söder om ", " och ", " mellan "],
-  "regionView.placePrefix": ["norr om ", "väster om ", "öster om ", "söder om ", "nära ", "vid "],
+  "regionView.placeCut": [
+    " nära ",
+    " vid ",
+    " utanför ",
+    " norr om ",
+    " väster om ",
+    " öster om ",
+    " söder om ",
+    " och ",
+    " mellan "
+  ],
+  "regionView.placePrefix": [
+    "norr om ",
+    "väster om ",
+    "öster om ",
+    "söder om ",
+    "nära ",
+    "vid "
+  ],
   "regionView.legend": "Streckad ring: ungefärlig plats",
   "regionView.groundSource": "Källa:",
   "regionView.groundBadge": "Relief i dag",
-  "regionView.pileApprox": ["varav {n} med ungefärlig plats", "varav {n} med ungefärlig plats"],
+  "regionView.pileApprox": [
+    "varav {n} med ungefärlig plats",
+    "varav {n} med ungefärlig plats"
+  ],
   "regionView.pileApproxPlace": "Ungefärlig plats i {place}",
-  "regionView.fanOpen": ["{name} utfälld, {n} händelse", "{name} utfälld, {n} händelser"],
+  "regionView.fanOpen": [
+    "{name} utfälld, {n} händelse",
+    "{name} utfälld, {n} händelser"
+  ],
   "regionView.fanClosed": "{name} hopfälld",
   "regionView.marked": "Markerad: {n}. {title}. Enter eller ett tryck till öppnar faktarutan.",
   "regionView.markedHint": "markerad, Enter öppnar faktarutan",
@@ -360,23 +433,52 @@
   "layer.keep": "Behåll mina lager medan jag följer något",
   "layer.keepNote": "annars dämpas stater, områden och religioner som inte hör till det man följer",
   "layer.factsAbout": "Fakta om {name}",
-  "time.windowYears": ["{where} · ±{n} år", "{where} · ±{n} år"],
+  "time.windowYears": [
+    "{where} · ±{n} år",
+    "{where} · ±{n} år"
+  ],
   "time.windowYearsAsym": "{where} · {before} år före, {after} år efter",
-  "time.windowNote": ["Tonade markörer hände upp till {n} år före eller efter. De är inte samtida, bara nära i tid.", "Tonade markörer hände upp till {n} år före eller efter. De är inte samtida, bara nära i tid."],
+  "time.windowNote": [
+    "Tonade markörer hände upp till {n} år före eller efter. De är inte samtida, bara nära i tid.",
+    "Tonade markörer hände upp till {n} år före eller efter. De är inte samtida, bara nära i tid."
+  ],
   "time.windowNoteAsym": "Tonade markörer hände upp till {before} år före eller {after} år efter. De är inte samtida, bara nära i tid.",
-  "time.followYears": ["Följer {name} · visar {n} år före och efter", "Följer {name} · visar {n} år före och efter"],
-  "time.followDays": ["Följer {name} · visar {n} dag före och efter", "Följer {name} · visar {n} dagar före och efter"],
-  "time.beforeLabel": ["{n} år före ({year})", "{n} år före ({year})"],
-  "time.afterLabel": ["om {n} år ({year})", "om {n} år ({year})"],
+  "time.followYears": [
+    "Följer {name} · visar {n} år före och efter",
+    "Följer {name} · visar {n} år före och efter"
+  ],
+  "time.followDays": [
+    "Följer {name} · visar {n} dag före och efter",
+    "Följer {name} · visar {n} dagar före och efter"
+  ],
+  "time.beforeLabel": [
+    "{n} år före ({year})",
+    "{n} år före ({year})"
+  ],
+  "time.afterLabel": [
+    "om {n} år ({year})",
+    "om {n} år ({year})"
+  ],
   "time.century.ce": "{n}-talet",
   "time.century.bce": "{n}-talet f.Kr.",
   "time.century1.ce": "första århundradet",
   "time.century1.bce": "första århundradet f.Kr.",
-  "time.ordSuffix": ["", "", "", ""],
+  "time.ordSuffix": [
+    "",
+    "",
+    "",
+    ""
+  ],
   "time.centuryStyle": "hundred",
-  "time.withinYears": ["±{n} år", "±{n} år"],
+  "time.withinYears": [
+    "±{n} år",
+    "±{n} år"
+  ],
   "time.withinYearsAsym": "{before} år före och {after} år efter",
-  "time.withinDays": ["±{n} dag", "±{n} dagar"],
+  "time.withinDays": [
+    "±{n} dag",
+    "±{n} dagar"
+  ],
   "time.onDate": "den {date}",
   "common.close": "Stäng",
   "sources.title": "Om källorna",
@@ -392,17 +494,35 @@
   "region.Amerika": "Amerika",
   "region.Oceanien": "Oceanien",
   "panel.atYear": "år {year}",
-  "panel.inside": ["{count} händelse pågår {at}", "{count} händelser pågår {at}"],
+  "panel.inside": [
+    "{count} händelse pågår {at}",
+    "{count} händelser pågår {at}"
+  ],
   "panel.noneAt": "Inget pågår exakt {at}",
   "status.year": "{at}: {count}.",
-  "status.hits": ["{n} händelse", "{n} händelser"],
+  "status.hits": [
+    "{n} händelse",
+    "{n} händelser"
+  ],
   "status.noCard": "Inget Visste du?-kort för det här året.",
   "panel.near": "{count} till inom {within}",
   "panel.countNote": "Flikarnas siffror räknar det som pågår och det som ligger nära i tid. Talet på knappen Samtidigt räknar bara det som pågår.",
-  "panel.earlier": ["{n} år före", "{n} år före"],
-  "panel.later": ["om {n} år", "om {n} år"],
-  "panel.earlierDays": ["{n} dag före", "{n} dagar före"],
-  "panel.laterDays": ["om {n} dag", "om {n} dagar"],
+  "panel.earlier": [
+    "{n} år före",
+    "{n} år före"
+  ],
+  "panel.later": [
+    "om {n} år",
+    "om {n} år"
+  ],
+  "panel.earlierDays": [
+    "{n} dag före",
+    "{n} dagar före"
+  ],
+  "panel.laterDays": [
+    "om {n} dag",
+    "om {n} dagar"
+  ],
   "panel.empty": "Inget i datan inom {within} från {at}.",
   "panel.emptyPrehistory": "Inga fynd i vår data inom {within} från {at}.",
   "panel.emptyHelp": "Dra i tidslinjen eller tryck på uppspelning för att hitta nästa händelse. Prickarna under tidslinjen visar var det finns data.",
@@ -415,14 +535,20 @@
   "panel.groupInside": "Pågick då",
   "panel.groupNear": "Strax före eller efter",
   "panel.groupNearWide": "Före eller efter, inom ±{n} år",
-  "panel.tabLabel": ["{region}, {count} händelse", "{region}, {count} händelser"],
+  "panel.tabLabel": [
+    "{region}, {count} händelse",
+    "{region}, {count} händelser"
+  ],
   "panel.regionsLabel": "Världsdel",
   "panel.filterAll": "Kategorier: alla {total}",
   "panel.filterSome": "Kategorier: {on} av {total}",
   "panel.overviewNote": "Översikt: ett urval, cirka {count} händelser.",
   "panel.overviewAll": "Visa alla",
   "panel.overviewAllLabel": "Visa alla händelser i stället för urvalet",
-  "view.progressNote": ["Det här förvalet visar bara händelser som källan själv beskriver som framsteg. Än så länge är det {count} händelse.", "Det här förvalet visar bara händelser som källan själv beskriver som framsteg. Än så länge är det {count} händelser."],
+  "view.progressNote": [
+    "Det här förvalet visar bara händelser som källan själv beskriver som framsteg. Än så länge är det {count} händelse.",
+    "Det här förvalet visar bara händelser som källan själv beskriver som framsteg. Än så länge är det {count} händelser."
+  ],
   "panel.showLessIn": "{label} i {region}",
   "detail.label": "Om händelsen",
   "detail.loading": "Laddar…",
@@ -450,7 +576,10 @@
   "compare.blocked.narrow": "Jämförelsen av två tider behöver ett högre fönster. Vrid telefonen stående eller gör fönstret högre.",
   "compare.blocked.flat": "Jämförelsen finns på globen. Välj Glob först.",
   "compare.blocked.mode": "Jämförelsen går inte att starta under en tur, en lektion eller en jakt. Lämna den först.",
-  "layers.groupMissing": ["{n} saknar data här", "{n} saknar data här"],
+  "layers.groupMissing": [
+    "{n} saknar data här",
+    "{n} saknar data här"
+  ],
   "layers.fixedYear": "Kartans år: {year}. Den följer inte tidsreglaget.",
   "layers.opacity": "Genomskinlighet",
   "layers.opacityLabel": "Genomskinlighet: {name}",
@@ -474,7 +603,10 @@
   "about.title": "Om projektet",
   "about.close": "Stäng Om projektet",
   "sources.sourceCode": "Källkod",
-  "detail.aboutData": ["Källor och osäkerhet · {n} källa", "Källor och osäkerhet · {n} källor"],
+  "detail.aboutData": [
+    "Källor och osäkerhet · {n} källa",
+    "Källor och osäkerhet · {n} källor"
+  ],
   "detail.imageCredit": "Bild:",
   "detail.imageAbout": "Om bilden och källan",
   "route.sourcesCount": "Källor ({n})",
@@ -625,7 +757,10 @@
   "legend.aboutReligions": "Läs om religionerna",
   "legend.filePages": "Filsidor:",
   "discovery.readTitle": "Så läser du vyn",
-  "discovery.imagesTitle": ["Kartbilder · {n} filsida", "Kartbilder · {n} filsidor"],
+  "discovery.imagesTitle": [
+    "Kartbilder · {n} filsida",
+    "Kartbilder · {n} filsidor"
+  ],
   "legend.newTab": "(öppnas i en ny flik)",
   "legend.symbols": "Vad betyder symbolerna?",
   "legend.symbols.medal": "Medalj: en händelse. Symbolen och den inre färgen visar kategorin.",
@@ -686,8 +821,14 @@
   "ff.kind.vanished": "Landets berättelse",
   "ff.relation.together": "Samtidigt",
   "ff.relation.togetherApprox": "Ungefär samtidigt",
-  "ff.relation.near": ["Nära i tid: {n} år isär", "Nära i tid: {n} år isär"],
-  "ff.relation.nearApprox": ["Nära i tid: cirka {n} år isär", "Nära i tid: cirka {n} år isär"],
+  "ff.relation.near": [
+    "Nära i tid: {n} år isär",
+    "Nära i tid: {n} år isär"
+  ],
+  "ff.relation.nearApprox": [
+    "Nära i tid: cirka {n} år isär",
+    "Nära i tid: cirka {n} år isär"
+  ],
   "ff.relation.apart": "Jämför avstånd i tid",
   "ff.sheet.closed": "stängt",
   "ff.sheet.half": "halvt",
@@ -828,10 +969,16 @@
   "range.preset.approx": "cirka {range}",
   "range.at": "under {range}",
   "range.segment": "Tidsintervall",
-  "range.count": ["{count} händelse", "{count} händelser"],
+  "range.count": [
+    "{count} händelse",
+    "{count} händelser"
+  ],
   "range.partial": "delvis inom intervallet",
   "range.uncertain": "osäkert datum",
-  "range.partialCount": ["{count} pågår också före eller efter intervallet", "{count} pågår också före eller efter intervallet"],
+  "range.partialCount": [
+    "{count} pågår också före eller efter intervallet",
+    "{count} pågår också före eller efter intervallet"
+  ],
   "range.empty": "Inget i datan under {range}.",
   "range.areasAt": "Områden visas för år {year}",
   "range.capped": "Globen visar de {shown} viktigaste av {total} markörerna. Resten finns i listan.",
@@ -877,7 +1024,10 @@
   "scale.faster": "Här går tiden snabbare: varje steg är längre.",
   "scale.slower": "Här går tiden långsammare: varje steg är kortare.",
   "scale.seg": "{label}: cirka {n} år för varje 10 % av reglaget",
-  "time.stepNow": ["Nu är varje steg {n} år.", "Nu är varje steg {n} år."],
+  "time.stepNow": [
+    "Nu är varje steg {n} år.",
+    "Nu är varje steg {n} år."
+  ],
   "time.rateDays": "{rate} {unit}/s",
   "time.dayShort": "d",
   "time.speedLabel": "Uppspelningshastighet: {rate}. Tryck för att byta.",
@@ -1271,7 +1421,10 @@
   "feedback.submit": "Skicka förslag",
   "feedback.thanks": "Tack för ditt förslag! Det har tagits emot för granskning. Historiska uppgifter kontrolleras mot tillförlitliga källor innan de publiceras.",
   "feedback.again": "Skicka ett förslag till",
-  "focus.places.sample": ["Ett urval: {count} land. Fler kommer.", "Ett urval: {count} länder. Fler kommer."],
+  "focus.places.sample": [
+    "Ett urval: {count} land. Fler kommer.",
+    "Ett urval: {count} länder. Fler kommer."
+  ],
   "focus.places.sampleRegions": "Ett urval: {countries} länder och {regions} landskap. Fler kommer.",
   "focus.places.missing": "Inget kort matchar ”{query}”. Händelser nära en plats kan du ändå söka efter.",
   "focus.places.toNear": "Gå till Nära en plats",
@@ -1295,7 +1448,10 @@
   "space.back": "Tillbaka till jorden",
   "space.mapAlt": "Karta över hela månens yta, utlagd platt och inte skalenlig; områdena nära polerna är utdragna på bredden. Markerad plats: {places}.",
   "space.mapCredit": "Karta: {credit} · {license}",
-  "space.aboutData": ["Källor och karta · {n} källa", "Källor och karta · {n} källor"],
+  "space.aboutData": [
+    "Källor och karta · {n} källa",
+    "Källor och karta · {n} källor"
+  ],
   "space.places": "Platser på kartan",
   "space.loading": "Laddar månkartan…",
   "space.missing": "Kartbilden kunde inte laddas. Platsen står i listan nedan.",
@@ -1458,5 +1614,28 @@
   "ff.kind.perspective": "I perspektiv",
   "ff.perspective.measure": "Mått: {measure}",
   "ff.perspective.calc": "Uträkning:",
-  "ff.perspective.calcLine": "{big} ÷ {small} ≈ {ratio} gånger (avrundat)"
+  "ff.perspective.calcLine": "{big} ÷ {small} ≈ {ratio} gånger (avrundat)",
+  "humor.heading": "Visning",
+  "humor.label": "Humorläge",
+  "humor.note": "Visa tydligt märkt satir bredvid faktatexten.",
+  "humor.locked": "Humor är av i lektioner och Samtidighetsjakten.",
+  "humor.langOnly": "Humorvarianter finns bara på svenska och engelska.",
+  "humor.badge": "SATIR – inte källtext",
+  "humor.statusOn": "Humorläge på",
+  "humor.statusOff": "Humorläge av",
+  "detail.perspectives.title": "Samma krig, andra namn",
+  "detail.perspectives.experiment": "Experiment",
+  "detail.perspectives.intro": "Olika sidor har olika namn på kriget och räknar det från olika datum. Varje rad har sin egen källa. Det är namn och periodisering, inte olika fakta om förloppet.",
+  "detail.perspectives.from": "från {start}",
+  "detail.perspectives.to": "till {end}",
+  "journey.title": "Färden till månen och tillbaka",
+  "journey.schematic": "Schematisk bana, inte skalenlig: jordens och månens storlek och avståndet mellan dem är inte riktiga.",
+  "journey.alt": "Schematisk bild av färden: en bana från jorden till månen och en bana tillbaka. Stegen i listan under bilden beskriver färden.",
+  "journey.earth": "Jorden",
+  "journey.moon": "Månen",
+  "journey.prev": "Föregående steg",
+  "journey.next": "Nästa steg",
+  "journey.play": "Spela färden",
+  "journey.pause": "Pausa",
+  "journey.stepLabel": "Steg {n}: {title}"
 }

@@ -89,6 +89,8 @@ done
 copy data/watch-kanaler.json
 # Dagens citat (#2617): citaten som kortet under Mer laddar när det öppnas (js/ui/citat.js)
 copy data/citat.json
+# Humorläget (#924, #2623): satirvarianterna som js/ui/humor.js laddar när humor är på
+copy data/humor/humor.json
 copy data/licenses.json
 
 # Ortnamn för regionvyn (#1643): en fil per plats, skriven av tools/ortnamn.py
