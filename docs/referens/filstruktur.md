@@ -82,6 +82,7 @@ js/ui/legend.js       teckenförklaring, klickruta för religioner och informati
 js/ui/level-switch.js nivåväxlaren: en rad knappar för nivåer i ordning med en dörr (pil) vid kanten; används för tidsreglagen "Före 3000 f.Kr." och "3000 f.Kr.–i dag" och delas med lägesväxlaren i #1517 (#1959)
 js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för faktarutans rubrik (#1419)
 js/ui/panel.js        "Samtidigt i världen" per världsdel, filter, detaljvy
+js/ui/species-mark.js  märke (form + bokstav) för människoarter i artbrickor och kort (#3722)
 js/ui/funfact.js      Samtidigt-kortet (fun facts m.m.) och bågar
 js/ui/sources.js      sidan Om källorna
 js/ui/sources-batches.js  källregistret i omgångar: första vyn kort, Visa fler (#3529)
