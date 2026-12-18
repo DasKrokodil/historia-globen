@@ -1591,5 +1591,16 @@
   "speciesCompare.scroll": "The table scrolls sideways. With a keyboard, focus the table and use the arrow keys.",
   "speciesCompare.height": "Height",
   "speciesCompare.mass": "Body mass",
-  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimated"
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimated",
+  "geo.label": "Earth history time slider",
+  "geo.play": "Play",
+  "geo.pause": "Pause",
+  "geo.back": "{n} {unit} back",
+  "geo.forward": "{n} {unit} forward",
+  "geo.unit": "Myr",
+  "geo.speed": "Speed",
+  "geo.speedOption": "{n} {unit} per second",
+  "geo.map.exact": "The map shows exactly this time.",
+  "geo.map.near": "Nearest map: {ma}.",
+  "geo.map.none": "There is no map for this time."
 }

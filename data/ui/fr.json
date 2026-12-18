@@ -1591,5 +1591,16 @@
   "speciesCompare.scroll": "Le tableau défile horizontalement. Au clavier, placez le focus sur le tableau et utilisez les flèches.",
   "speciesCompare.height": "Taille",
   "speciesCompare.mass": "Masse corporelle",
-  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimé"
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimé",
+  "geo.label": "Curseur du temps de l’histoire de la Terre",
+  "geo.play": "Lecture",
+  "geo.pause": "Pause",
+  "geo.back": "{n} {unit} en arrière",
+  "geo.forward": "{n} {unit} en avant",
+  "geo.unit": "millions d’années",
+  "geo.speed": "Vitesse",
+  "geo.speedOption": "{n} {unit} par seconde",
+  "geo.map.exact": "La carte montre exactement cette époque.",
+  "geo.map.near": "Carte la plus proche : {ma}.",
+  "geo.map.none": "Il n’y a pas de carte pour cette époque."
 }

@@ -4784,3 +4784,23 @@ span.theme-event:hover { background: none; outline: none; }
 /* Längd och vikt i artjämförelsen (#3725): text i cellen, spann med antal och "uppskattat"; ingen stapel eller kontur */
 .species-size { display: block; font-family: var(--f-mono); font-size: .9rem; }
 .species-size-scope { margin: 4px 0 0; color: var(--parchment-dim); font-size: .82rem; }
+
+/* Jordens tidsreglage (#3778): avstängt för besökare tills jordens läge slås på (GEOLOGIC_ENABLED), därför ingen plats i index.html än */
+.geo-slider { display: grid; gap: 8px; padding: 10px var(--gut, 12px); color: var(--parchment); }
+.geo-readout { margin: 0; font-family: 'IM Fell English', serif; font-size: 1.35rem; color: var(--brass-light); }
+.geo-path { margin: 0; font-size: .85rem; color: var(--parchment-dim); }
+.geo-track { position: relative; height: 64px; }
+.geo-segs { position: absolute; inset: 0 0 auto 0; height: 100%; display: flex; border: 1px solid var(--control-line); border-radius: 6px; overflow: hidden; }
+.geo-seg { display: flex; align-items: flex-start; padding-top: 5px; justify-content: center; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .68rem; color: var(--parchment-dim); background: var(--night-2); }
+.geo-seg:nth-child(even) { background: var(--night-3); }
+.geo-seg + .geo-seg { border-left: 1px solid var(--line); }
+.geo-range { position: absolute; inset: 24px 0 0 0; width: 100%; height: 40px; margin: 0; background: transparent; accent-color: var(--brass); cursor: pointer; }
+.geo-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.geo-step, .geo-play { min-height: 44px; min-width: 44px; padding: 0 10px; font: inherit; font-family: 'IBM Plex Mono', monospace; font-size: .8rem; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 8px; cursor: pointer; }
+.geo-play { padding: 0 16px; font-family: 'Instrument Sans', sans-serif; font-size: .95rem; color: var(--night); background: var(--brass); border-color: var(--brass); }
+.geo-step:disabled { opacity: .4; cursor: default; }
+.geo-step:focus-visible, .geo-play:focus-visible, .geo-range:focus-visible, .geo-speed select:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.geo-speed { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--parchment-dim); }
+.geo-speed select { min-height: 36px; font: inherit; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 6px; }
+.geo-map { margin: 0; font-size: .85rem; color: var(--parchment-dim); }
+@media (max-width: 420px) { .geo-step { min-width: 40px; padding: 0 6px; } }

@@ -1435,5 +1435,16 @@
   "speciesCompare.scroll": "Tabellen kan rullas i sidled. Med tangentbord: fokusera tabellen och använd piltangenterna.",
   "speciesCompare.height": "Längd",
   "speciesCompare.mass": "Vikt",
-  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · uppskattat"
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · uppskattat",
+  "geo.label": "Jordens tidsreglage",
+  "geo.play": "Spela upp",
+  "geo.pause": "Pausa",
+  "geo.back": "{n} {unit} bakåt",
+  "geo.forward": "{n} {unit} framåt",
+  "geo.unit": "milj. år",
+  "geo.speed": "Fart",
+  "geo.speedOption": "{n} {unit} per sekund",
+  "geo.map.exact": "Kartan visar just den här tiden.",
+  "geo.map.near": "Närmaste karta: {ma}.",
+  "geo.map.none": "Det finns ingen karta för den här tiden."
 }
