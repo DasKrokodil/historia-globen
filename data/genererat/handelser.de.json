@@ -695,6 +695,7 @@
 "esagil-kin-apli-diagnoshandbok":{"place":{"de":"Borsippa, Babylonien (heute Irak)"},"title":{"de":"Esagil-kin-apli und das Diagnosehandbuch Sakikkū"},"note":{"title":{"de":"Zur Datierung"}}},
 "sanxingdui-bronsaldersstaden":{"place":{"de":"Sanxingdui, Guanghan, Sichuan, China"},"title":{"de":"Sanxingdui, eine bronzezeitliche Kultur in Sichuan"},"note":{"title":{"de":"Zwei Datierungen"}}},
 "napata-plundras-593-fkr":{"place":{"de":"Napata (Karima), Nördlicher Staat, Sudan"},"title":{"de":"Napata wird geplündert, Kusch verlegt die Hauptstadt nach Meroë"},"note":{"title":{"de":"Eine einzige Quelle"}}},
+"cumbemayo-byggs-omkring-1500-fkr":{"place":{"de":"Cumbemayo, bei Cajamarca, Peru"},"title":{"de":"Cumbemayo wird angelegt"}},
 "forsta-hijra-till-aksum":{"place":{"de":"Das Königreich Aksum (Markierung bei Aksum)"},"title":{"de":"Die ersten Muslime suchen Zuflucht in Aksum"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "ise-helgedomen-byggs-om":{"place":{"de":"Ise"},"title":{"de":"Der Schrein von Ise wird alle zwanzig Jahre neu errichtet"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "todai-ji-stora-buddha-752":{"place":{"de":"Tōdai-ji in Nara"},"title":{"de":"Der Große Buddha des Tōdai-ji wird geweiht"},"note":{"title":{"de":"Zur Datierung"}}},
@@ -1819,6 +1820,8 @@
 "new-orleans-grundas-1718":{"place":{"de":"New Orleans, Louisiana, USA"},"title":{"de":"New Orleans wird gegründet"}},
 "slaget-vid-trenton-1776":{"place":{"de":"Trenton, New Jersey, USA"},"title":{"de":"Die Schlacht von Trenton"}},
 "tirana-grundas-1614":{"place":{"de":"Tirana, Albanien"},"title":{"de":"Tirana wird gegründet"}},
+"plymouth-colony-grundas-1620":{"place":{"de":"Plymouth, Massachusetts, USA"},"title":{"de":"Die Plymouth-Kolonie wird gegründet"}},
+"hexprocesserna-i-salem-1692":{"place":{"de":"Salem, Massachusetts, USA"},"title":{"de":"Die Hexenprozesse von Salem"}},
 "grundlagen-i-cadiz":{"place":{"de":"Cádiz, Spanien"},"title":{"de":"Die Verfassung von Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"de":"Lima"},"title":{"de":"Perus Unabhängigkeit wird ausgerufen"}},
 "forsta-opiumkriget":{"place":{"de":"Küste Chinas von der Perlflussmündung bis zum Jangtse (begann bei Kowloon, im heutigen Hongkong)"},"title":{"de":"Erster Opiumkrieg"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -3349,5 +3352,6 @@
 "sendero-luminoso-bransl-valurnor-i-chuschi-1980":{"place":{"de":"Chuschi, Ayacucho, Peru"},"title":{"de":"Der Leuchtende Pfad verbrennt Wahlurnen in Chuschi"}},
 "bombdadet-i-oklahoma-city-1995":{"place":{"de":"Oklahoma City, Oklahoma, USA"},"title":{"de":"Der Bombenanschlag von Oklahoma City"}},
 "whanganuifloden-far-egen-juridisk-identitet-2017":{"place":{"de":"Whanganui, Manawatū-Whanganui, Neuseeland"},"title":{"de":"Der Whanganui erhält eine eigene Rechtspersönlichkeit"}},
-"taputapuatea-blir-varldsarv-2017":{"place":{"de":"Taputapuatea, Raiatea, Leeward-Inseln, Französisch-Polynesien"},"title":{"de":"Taputapuatea auf Raiatea wird Welterbe"}}
+"taputapuatea-blir-varldsarv-2017":{"place":{"de":"Taputapuatea, Raiatea, Leeward-Inseln, Französisch-Polynesien"},"title":{"de":"Taputapuatea auf Raiatea wird Welterbe"}},
+"kujataa-blir-varldsarv-2017":{"place":{"de":"Brattahlíð (Qassiarsuk), Kujalleq, Grönland"},"title":{"de":"Kujataa, nordischer und Inuit-Ackerbau in Grönland, wird Welterbe"}}
 }}

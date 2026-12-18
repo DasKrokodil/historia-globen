@@ -695,6 +695,7 @@
 "esagil-kin-apli-diagnoshandbok":{"place":{"en":"Borsippa, Babylonia (now Iraq)"},"title":{"en":"Esagil-kin-apli and the Diagnostic Handbook Sakikkū"},"note":{"title":{"en":"About the date"}}},
 "sanxingdui-bronsaldersstaden":{"place":{"en":"Sanxingdui, Guanghan, Sichuan, China"},"title":{"en":"Sanxingdui, a Bronze Age culture in Sichuan"},"note":{"title":{"en":"Two dates"}}},
 "napata-plundras-593-fkr":{"place":{"en":"Napata (Karima), Northern State, Sudan"},"title":{"en":"Napata is sacked and Kush moves its capital to Meroë"},"note":{"title":{"en":"A single source"}}},
+"cumbemayo-byggs-omkring-1500-fkr":{"place":{"en":"Cumbemayo, near Cajamarca, Peru"},"title":{"en":"Cumbemayo is built"}},
 "forsta-hijra-till-aksum":{"place":{"en":"The Kingdom of Aksum (marker at Aksum)"},"title":{"en":"The first Muslims seek refuge in Aksum"},"note":{"title":{"en":"The sources differ"}}},
 "ise-helgedomen-byggs-om":{"place":{"en":"Ise"},"title":{"en":"The Ise shrine is rebuilt every twenty years"},"note":{"title":{"en":"The sources differ"}}},
 "todai-ji-stora-buddha-752":{"place":{"en":"Tōdai-ji in Nara"},"title":{"en":"The Great Buddha of Tōdai-ji is consecrated"},"note":{"title":{"en":"About the dating"}}},
@@ -1819,6 +1820,8 @@
 "new-orleans-grundas-1718":{"place":{"en":"New Orleans, Louisiana, USA"},"title":{"en":"New Orleans is founded"}},
 "slaget-vid-trenton-1776":{"place":{"en":"Trenton, New Jersey, USA"},"title":{"en":"The Battle of Trenton"}},
 "tirana-grundas-1614":{"place":{"en":"Tirana, Albania"},"title":{"en":"Tirana is founded"}},
+"plymouth-colony-grundas-1620":{"place":{"en":"Plymouth, Massachusetts, USA"},"title":{"en":"Plymouth Colony is founded"}},
+"hexprocesserna-i-salem-1692":{"place":{"en":"Salem, Massachusetts, USA"},"title":{"en":"The Salem witch trials"}},
 "grundlagen-i-cadiz":{"place":{"en":"Cádiz, Spain"},"title":{"en":"The Constitution of Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"en":"Lima"},"title":{"en":"Peru’s independence is proclaimed"}},
 "forsta-opiumkriget":{"place":{"en":"China’s coast from the Pearl River to the Yangtze (began at Kowloon, in present-day Hong Kong)"},"title":{"en":"First Opium War"},"note":{"title":{"en":"The sources differ"}}},
@@ -3349,5 +3352,6 @@
 "sendero-luminoso-bransl-valurnor-i-chuschi-1980":{"place":{"en":"Chuschi, Ayacucho, Peru"},"title":{"en":"Shining Path burns ballot boxes in Chuschi"}},
 "bombdadet-i-oklahoma-city-1995":{"place":{"en":"Oklahoma City, Oklahoma, USA"},"title":{"en":"The Oklahoma City bombing"}},
 "whanganuifloden-far-egen-juridisk-identitet-2017":{"place":{"en":"Whanganui River, Manawatū-Whanganui, New Zealand"},"title":{"en":"The Whanganui River is given its own legal identity"}},
-"taputapuatea-blir-varldsarv-2017":{"place":{"en":"Taputapuatea, Raiatea, Leeward Islands, French Polynesia"},"title":{"en":"Taputapuatea on Raiatea becomes a World Heritage Site"}}
+"taputapuatea-blir-varldsarv-2017":{"place":{"en":"Taputapuatea, Raiatea, Leeward Islands, French Polynesia"},"title":{"en":"Taputapuatea on Raiatea becomes a World Heritage Site"}},
+"kujataa-blir-varldsarv-2017":{"place":{"en":"Brattahlíð (Qassiarsuk), Kujalleq, Greenland"},"title":{"en":"Kujataa, Norse and Inuit farming in Greenland, becomes a World Heritage Site"}}
 }}

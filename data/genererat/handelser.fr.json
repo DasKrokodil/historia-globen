@@ -695,6 +695,7 @@
 "esagil-kin-apli-diagnoshandbok":{"place":{"fr":"Borsippa, Babylonie (aujourd'hui Irak)"},"title":{"fr":"Esagil-kin-apli et le Manuel de diagnostic Sakikkū"},"note":{"title":{"fr":"À propos de la date"}}},
 "sanxingdui-bronsaldersstaden":{"place":{"fr":"Sanxingdui, Guanghan, Sichuan, Chine"},"title":{"fr":"Sanxingdui, une culture de l'âge du bronze au Sichuan"},"note":{"title":{"fr":"Deux datations"}}},
 "napata-plundras-593-fkr":{"place":{"fr":"Napata (Karima), État du Nord, Soudan"},"title":{"fr":"Napata est pillée et Koush déplace sa capitale à Méroé"},"note":{"title":{"fr":"Une seule source"}}},
+"cumbemayo-byggs-omkring-1500-fkr":{"place":{"fr":"Cumbemayo, près de Cajamarca, Pérou"},"title":{"fr":"Construction de Cumbemayo"}},
 "forsta-hijra-till-aksum":{"place":{"fr":"Le royaume d’Aksoum (repère à Aksoum)"},"title":{"fr":"Les premiers musulmans cherchent refuge à Aksoum"},"note":{"title":{"fr":"Les sources divergent"}}},
 "ise-helgedomen-byggs-om":{"place":{"fr":"Ise"},"title":{"fr":"Le sanctuaire d’Ise est reconstruit tous les vingt ans"},"note":{"title":{"fr":"Les sources divergent"}}},
 "todai-ji-stora-buddha-752":{"place":{"fr":"Tōdai-ji, à Nara"},"title":{"fr":"Le Grand Bouddha du Tōdai-ji est consacré"},"note":{"title":{"fr":"À propos de la datation"}}},
@@ -1819,6 +1820,8 @@
 "new-orleans-grundas-1718":{"place":{"fr":"La Nouvelle-Orléans, Louisiane, États-Unis"},"title":{"fr":"Fondation de La Nouvelle-Orléans"}},
 "slaget-vid-trenton-1776":{"place":{"fr":"Trenton, New Jersey, États-Unis"},"title":{"fr":"La bataille de Trenton"}},
 "tirana-grundas-1614":{"place":{"fr":"Tirana, Albanie"},"title":{"fr":"Fondation de Tirana"}},
+"plymouth-colony-grundas-1620":{"place":{"fr":"Plymouth, Massachusetts, États-Unis"},"title":{"fr":"Fondation de la colonie de Plymouth"}},
+"hexprocesserna-i-salem-1692":{"place":{"fr":"Salem, Massachusetts, États-Unis"},"title":{"fr":"Les procès des sorcières de Salem"}},
 "grundlagen-i-cadiz":{"place":{"fr":"Cadix, Espagne"},"title":{"fr":"La Constitution de Cadix"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"fr":"Lima"},"title":{"fr":"L’indépendance du Pérou est proclamée"}},
 "forsta-opiumkriget":{"place":{"fr":"Côte chinoise, du fleuve des Perles au Yangtsé (début à Kowloon, dans l’actuel Hong Kong)"},"title":{"fr":"La première guerre de l’opium"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3349,5 +3352,6 @@
 "sendero-luminoso-bransl-valurnor-i-chuschi-1980":{"place":{"fr":"Chuschi, Ayacucho, Pérou"},"title":{"fr":"Le Sentier lumineux brûle des urnes à Chuschi"}},
 "bombdadet-i-oklahoma-city-1995":{"place":{"fr":"Oklahoma City, Oklahoma, États-Unis"},"title":{"fr":"L'attentat d'Oklahoma City"}},
 "whanganuifloden-far-egen-juridisk-identitet-2017":{"place":{"fr":"Fleuve Whanganui, Manawatū-Whanganui, Nouvelle-Zélande"},"title":{"fr":"Le fleuve Whanganui reçoit une identité juridique propre"}},
-"taputapuatea-blir-varldsarv-2017":{"place":{"fr":"Taputapuatea, Raiatea, îles Sous-le-Vent, Polynésie française"},"title":{"fr":"Taputapuatea, sur Raiatea, devient site du patrimoine mondial"}}
+"taputapuatea-blir-varldsarv-2017":{"place":{"fr":"Taputapuatea, Raiatea, îles Sous-le-Vent, Polynésie française"},"title":{"fr":"Taputapuatea, sur Raiatea, devient site du patrimoine mondial"}},
+"kujataa-blir-varldsarv-2017":{"place":{"fr":"Brattahlíð (Qassiarsuk), Kujalleq, Groenland"},"title":{"fr":"Kujataa, agriculture nordique et inuite au Groenland, devient site du patrimoine mondial"}}
 }}
