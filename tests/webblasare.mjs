@@ -14997,7 +14997,7 @@ async function run(browser, vp) {
   const maps1600 = ['afrika-1575', 'sydamerika-1562', 'karibien-1562', 'asien-1579', 'nordamerika-ostkust-1562'];
   const maps1700 = [...maps1600, 'australien-vastkust-1659', 'saint-lawrence-stora-sjoarna-1657', 'atlantkusten-nya-nederlanderna-1657'];
   const maps1767 = [...maps1700, 'nordamerika-1755', 'amazonas-1707', 'hudsonbukten-1718', 'orinoco-1732',
-    'gronland-kuster-1718', 'arabiska-halvon-kuster-1745', 'centralasien-tartarie-1757', 'afrika-nigritie-1718'];
+    'gronland-kuster-1718', 'arabiska-halvon-kuster-1745', 'centralasien-tartarie-1757', 'afrika-nigritie-1718', 'mississippi-ohio-1718', 'vastra-louisiana-1718'];
   const maps1800 = [...maps1767, 'sodra-stilla-havet-1777', 'nordvastkusten-alaska-1778', 'nya-zeeland-och-ostra-australien-1791', 'melanesien-kuster-1791'];
   const maps1900 = [...maps1800, 'sibirien-1827', 'usa-1839', 'centralasien-1839', 'ryska-fjarran-ostern-1844',
     'kanada-sydost-1844', 'australien-kuster-1808', 'antarktis-wilkes-land-1844'];
@@ -15028,7 +15028,7 @@ async function run(browser, vp) {
         } };
       }, year);
       if (JSON.stringify(ids) !== JSON.stringify([...expected].sort())) throw new Error(`Aktiva kartposter: ${ids.join(', ')}`);
-      // east: 0 inget, 1 kustbandet ur Gutiérrez 1562, 2 också Saint Lawrence och Stora sjöarna ur Bressani 1657, 3 också Ohiodalen och Mississippi (Mitchell 1755)
+      // east: 0 inget, 1 kustbandet ur Gutiérrez 1562, 2 också Saint Lawrence och Stora sjöarna ur Bressani 1657, 3 också Ohiodalen och Mississippi (Delisle 1718, sedan Mitchell 1755)
       const wanted = { Atlantkusten: east >= 1, 'Saint Lawrence': east >= 2, Huron: east >= 2, Ohiodalen: east >= 3,
         Mississippi: east >= 3, Hudsonbukten: wave >= 1, Utah: utah, 'Great Slave Lake': false,
         Amazonfloden: wave >= 1, Amazonas_inland: false, Prince_William_Sound: wave >= 2,
