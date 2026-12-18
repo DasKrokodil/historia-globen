@@ -70,3 +70,5 @@ Tre av fyra regioner med fyra händelser får en femte:
 | Leewardöarna | Taputapuātea på Raiatea blir världsarv 2017 |
 
 Kandidat som inte byggdes: Windwardöarna (Tahiti). Artiklarna om Gauguin och Papeete anger i ingressen varken datum eller plats för en händelse som kan byggas, och den öppnade artikeln om Gauguinmuseet gäller ett museum, inte en tidpunkt. Kan tas när en öppnad källa finns.
+
+**Följdändring:** Fiji har nu tio synliga händelser. Provet `tests/viktiga-platser.test.mjs` kräver minst en markerad händelse (`major`) för en plats med fler än nio, så att uppspelningen inte pausar vid alla. Fijis självständighet 1970 (`fiji-blir-sjalvstandigt`) har därför fått `"major": true`. Urvalet av vilka händelser som är markerade är historikerns (#1620) och kan ändras av DasKrokodil.
