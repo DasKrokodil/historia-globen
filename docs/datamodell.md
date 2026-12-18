@@ -413,6 +413,10 @@ Vad många tror, vad källorna säger och var missuppfattningen kom ifrån (besl
 `scripts/validate-site.py` kontrollerar schemat och att `events` och `sources` finns. Texterna ingår i `tools/oversattning.py`.
 
 
+## Tillståndets och adressens tidsdomän (#3777)
+
+Tillståndets JSON (`toJSON` i `js/state.js`) får **valfritt** `domain` (`geologic`; människans läge skriver inget) och `ma` (jordens tid i miljoner år före nutid, decimaltal 0–4600, bara tillsammans med `domain`). `year` finns kvar och är då människoåret som gäller när besökaren går tillbaka. Utan `domain` är JSON:en som förut och `STATE_VERSION` är oförändrad. Adressen skriver `#d=geologic&ma=66` i stället för `y`. Se [beslutet](beslut/2026-12-18-adressfaltet-domain-och-ma-3777.md) och [arkitektur.md](arkitektur.md). Läsningen är avstängd för besökare (`GEOLOGIC_ENABLED`).
+
 ## `quiz.json`: quizets tidsfrågor (#846)
 
 Frågor av sorten "Vad kom först?" och "Vad låg närmast i tid?" (beslut 2026-11-12, `docs/beslut/2026-11-12-quiz-sant-eller-myt.md`). En fråga är `{ "id", "kind", "events" }`:

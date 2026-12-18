@@ -1,9 +1,9 @@
 // Adressformatet (#501, #64): js/url-state.js. Kör: node --test 'tests/*.test.mjs'
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { encodeHash, decodeHash, decodeCompare, decodeProblems, decodeTour, decodeMode, decodeMission, decodeRole, isNewStep, RESERVED_HASH_FIELDS } from '../js/url-state.js';
+import { encodeHash, decodeHash, decodeCompare, decodeProblems, decodeTour, decodeMode, decodeMission, decodeRole, isNewStep, RESERVED_HASH_FIELDS, DOMAIN_HASH_FIELDS } from '../js/url-state.js';
 import { noticeText, noticeKey, cleanName, NAME_MAX } from '../js/controllers/link-notice.js';
-import { MIN_YEAR, MAX_YEAR, RESERVED_STATE_KEYS, CELESTIAL_BODIES, celestialBody, toJSON, fromJSON } from '../js/state.js';
+import { MIN_YEAR, MAX_YEAR, RESERVED_STATE_KEYS, CELESTIAL_BODIES, celestialBody, toJSON, fromJSON, GEOLOGIC_ENABLED, GEOLOGIC_MAX_MA } from '../js/state.js';
 import { readFileSync } from 'node:fs';
 
 const base = { v: 1, year: 1325, camera: { lat: 34, lon: -50, zoom: 1.6 }, focus: null, layers: ['areas', 'events'], filters: ['krig', 'kultur'], calm: false };
@@ -222,25 +222,89 @@ test('länkarkivet täcker varje släppt version, varje adressdel och varje foku
   const keys = new Set(archive.links.flatMap(l => [...new URLSearchParams(l.hash.replace(/^#/, '')).keys(), ...new URLSearchParams(l.search ?? '').keys()]));
   // Adressdelarna i kommentaren överst i js/url-state.js, plus p (epok, #980), r (lärarlänken, #885) och ?tur=
   const header = readFileSync(new URL('../js/url-state.js', import.meta.url), 'utf8').match(/^\/\/ {3}([a-z0-9]+) {2,}/gm).map(s => s.trim().split(/\s+/)[1]);
-  for (const key of [...header, 'p', 'r', 'tur']) assert.ok(keys.has(key), `ingen länk i arkivet har ${key}=; lägg till en (se "om" i tests/lankarkiv.json)`);
+  // d och ma (#3777) är nya och har ingen släppt länk i arkivet (jordens läge är avstängt); de provas i testerna för jordens läge nedan
+  for (const key of [...header.filter(k => !(k in DOMAIN_HASH_FIELDS)), 'p', 'r', 'tur']) assert.ok(keys.has(key), `ingen länk i arkivet har ${key}=; lägg till en (se "om" i tests/lankarkiv.json)`);
   const focusTypes = new Set(archive.links.map(l => l.expected.state?.focus?.split(':')[0]).filter(Boolean));
   for (const type of ['war', 'empire', 'religion', 'route', 'theme', 'place']) assert.ok(focusTypes.has(type), `ingen länk följer ${type}`);
 });
 
-// Reserverade namn för tidsdomänen i version 8 (#397, beslut 2026-11-13): d i adressen, domain i tillståndet
-test('d och domain är reserverade: de skrivs inte, och en länk med d öppnas som förut (#397)', () => {
-  assert.deepEqual(RESERVED_HASH_FIELDS, { d: 'domain', b: 'body' }); // b och body: himlakroppen (#1527)
-  assert.ok(RESERVED_STATE_KEYS.includes('domain'));
-  // Inget fält som skrivs i dag får ha ett reserverat namn
+// Tidsdomänen i version 8 (#3777, beslut 2026-12-18-adressfaltet-domain-och-ma-3777.md): d och ma i adressen, domain och ma i tillståndet.
+// Den här kontrollen stoppade tidigare allt skrivande av d (#397); den är ändrad medvetet i #3777 och prövar nu det nya formatet.
+test('jordens läge: d och ma skrivs bara där, människans läge är oförändrat och y skrivs inte (#3777)', () => {
+  assert.deepEqual(DOMAIN_HASH_FIELDS, { d: 'domain', ma: 'ma' });
+  assert.deepEqual(RESERVED_HASH_FIELDS, { b: 'body' }); // b och body: himlakroppen (#1527)
+  assert.ok(!RESERVED_STATE_KEYS.includes('domain'), 'domain är inte längre bara reserverat');
+  // Människans läge skriver varken d eller ma, vad tillståndet än har för fält
   const full = encodeHash({ ...base, focus: 'war:hundraarskriget', yearEnd: 1400, period: 'medeltiden', tag: 'oversikt' }, [], { id: 'en-tur', step: 'ett-steg' }, 'ett-uppdrag', 'lektion');
   const written = [...new URLSearchParams(full.slice(1)).keys()];
-  for (const key of Object.keys(RESERVED_HASH_FIELDS)) assert.ok(!written.includes(key), `${key}= är reserverat (#397)`);
-  // En länk med d (till exempel från version 8) öppnas som om d saknades
+  for (const key of Object.keys(DOMAIN_HASH_FIELDS)) assert.ok(!written.includes(key), `${key}= skrivs inte i människans läge`);
+  assert.equal(encodeHash({ ...base, domain: 'human', ma: 66 }), encodeHash(base), 'domain: human och ma ändrar inget');
+  // Jordens läge: d och ma i stället för y; fält som hör till människans läge skrivs inte
+  const geo = { ...base, domain: 'geologic', ma: 66, focus: 'war:hundraarskriget', yearEnd: 1400, period: 'medeltiden', tag: 'oversikt' };
+  const hash = encodeHash(geo, [], { id: 'en-tur', step: 'ett-steg' }, 'ett-uppdrag', 'lektion', { year: 1900, split: 0.5 });
+  assert.equal(hash, '#d=geologic&ma=66&c=34,-50,1.6&l=areas,events&k=krig,kultur&g=oversikt');
+  assert.equal(encodeHash({ ...base, domain: 'geologic', ma: 251.902 }, ['krig', 'kultur']), '#d=geologic&ma=251.902&c=34,-50,1.6&l=areas,events');
+  assert.ok(!new URLSearchParams(hash.slice(1)).has('y'), 'y skrivs inte i jordens läge');
+});
+
+test('jordens läge: avstängd väg, en länk med d öppnas som förut (#3777)', () => {
+  assert.equal(GEOLOGIC_ENABLED, false, 'jordens läge är avstängt för besökare tills version 8 är klar');
+  // Utan { geologic: true } är d och ma okända fält: länken med y öppnas som om d saknades, och en länk utan y ger startläget
+  assert.deepEqual(decodeHash('#y=1325&d=geologic&ma=66&l=areas'), decodeHash('#y=1325&l=areas'));
   assert.deepEqual(decodeHash('#y=1325&d=jorden&l=areas'), decodeHash('#y=1325&l=areas'));
-  // Tillståndet skriver inte domain, och läser det som ett okänt fält
-  const json = toJSON({ year: 1325, focus: null, layers: { areas: true }, filters: new Set(['krig']), tag: null, calm: false, range: null });
-  for (const key of RESERVED_STATE_KEYS) assert.ok(!(key in json), `${key} är reserverat (#397)`);
-  assert.ok(!('domain' in fromJSON({ ...json, domain: 'jorden' })));
+  assert.equal(decodeHash('#d=geologic&ma=66'), null, 'en länk utan y öppnar startläget');
+  assert.equal(decodeHash('#d=geologic&ma=66', { geologic: false }), null);
+  assert.equal(decodeHash('#d=geologic&ma=66', { geologic: true }).domain, 'geologic');
+});
+
+test('jordens läge: en länk med d=geologic öppnas på rätt tid när vägen är på, och trasiga länkar ger startläget (#3777)', () => {
+  const on = { geologic: true };
+  const s = decodeHash('#d=geologic&ma=66&c=10,20,1.5&l=areas&k=krig&g=oversikt', on);
+  assert.equal(s.domain, 'geologic');
+  assert.equal(s.ma, 66);
+  assert.deepEqual(s.camera, { lat: 10, lon: 20, zoom: 1.5 });
+  assert.deepEqual(s.layers, ['areas']);
+  assert.deepEqual(s.filters, ['krig']);
+  assert.equal(s.tag, 'oversikt');
+  assert.equal(s.focus, null);
+  assert.equal(s.year, MAX_YEAR, 'människoåret är dagens år när länken inte säger något annat');
+  assert.equal(decodeHash('#d=geologic&ma=66', on).layers, null, 'saknade fält behåller sidans val');
+  assert.equal(decodeHash('#d=geologic&ma=251.902', on).ma, 251.902, 'decimaltal');
+  assert.equal(decodeHash('#d=geologic&ma=0', on).ma, 0);
+  assert.equal(decodeHash('#d=geologic&ma=99999', on).ma, GEOLOGIC_MAX_MA, 'klipps vid övre gränsen');
+  assert.equal(decodeHash('#d=geologic&ma=-5', on).ma, 0, 'klipps vid i dag');
+  for (const bad of ['#d=geologic', '#d=geologic&ma=', '#d=geologic&ma=abc', '#d=geologic&ma=Infinity']) assert.equal(decodeHash(bad, on), null, bad);
+  // y, y2, f, t och m i en länk med d=geologic hör till människans läge och läses inte
+  const mixed = decodeHash('#d=geologic&ma=66&y=1325&y2=1400&f=war:hundraarskriget&t=en-tur&m=lektion', on);
+  assert.equal(mixed.domain, 'geologic'); assert.equal(mixed.focus, null); assert.equal(mixed.yearEnd, undefined); assert.equal(mixed.year, MAX_YEAR);
+  // d med ett annat värde än geologic är människans läge: länken läses som förut
+  assert.deepEqual(decodeHash('#y=1325&d=human&l=areas', on), decodeHash('#y=1325&l=areas', on));
+  assert.equal(decodeHash('#d=jorden&ma=66', on), null);
+  // Fram och tillbaka
+  for (const ma of [0, 66, 251.902, 541, 4540]) {
+    const r = decodeHash(encodeHash({ ...base, domain: 'geologic', ma }, ['krig', 'kultur']), on);
+    assert.equal(r.ma, ma); assert.equal(r.domain, 'geologic');
+  }
+});
+
+test('jordens läge: tillståndet skriver domain och ma bara där, och en äldre version hoppar över dem (#3777)', () => {
+  const human = { year: 1325, focus: null, layers: { areas: true }, filters: new Set(['krig']), tag: null, calm: false, range: null };
+  const json = toJSON(human);
+  for (const key of ['domain', 'ma']) assert.ok(!(key in json), `${key} skrivs inte i människans läge`);
+  assert.deepEqual(toJSON({ ...human, domain: 'human', ma: 5 }), json);
+  assert.ok(!('domain' in fromJSON({ ...json, domain: 'jorden' })), 'ett okänt domain är människans läge');
+  assert.ok(!('domain' in fromJSON({ ...json, domain: 'human' })));
+  const geo = toJSON({ ...human, domain: 'geologic', ma: 66.123456789 });
+  assert.equal(geo.domain, 'geologic'); assert.equal(geo.ma, 66.1235); assert.equal(geo.year, 1325, 'människoåret behålls');
+  const back = fromJSON(geo);
+  assert.equal(back.domain, 'geologic'); assert.equal(back.ma, 66.1235); assert.equal(back.focus, null);
+  assert.equal(fromJSON({ ...geo, ma: 'x' }).ma, null);
+  assert.equal(fromJSON({ ...geo, focus: 'war:hundraarskriget', yearEnd: 1400 }).focus, null, 'fokus och intervall hör till människans läge');
+  assert.equal(fromJSON({ ...geo, yearEnd: 1400 }).yearEnd, undefined);
+  assert.equal(fromJSON({ ...json, focus: 'war:hundraarskriget' }).focus, 'war:hundraarskriget', 'människans läge oförändrat');
+  assert.equal(isNewStep({ ...base, domain: 'human' }, { ...base, domain: 'geologic', ma: 66, focus: null, layers: base.layers, filters: base.filters }), true, 'ett domänbyte är ett eget steg');
+  const g = ma => ({ ...base, domain: 'geologic', ma });
+  assert.equal(isNewStep(g(66), g(66.4)), false); assert.equal(isNewStep(g(66), g(65)), true); assert.equal(isNewStep(g(66), g(65), { playing: true }), false);
 });
 
 // Himlakroppen (#1527, beslut 2026-11-14-rymden-forsta-steget.md): b i adressen, body i tillståndet. Reserverade, skrivs inte i etapp 1

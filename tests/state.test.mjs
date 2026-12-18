@@ -299,3 +299,39 @@ test('läget Jämför: avslutar Fokus och intervall, stoppas av tur, lektion och
   assert.deepEqual(store.state.modes.map(x => x.mode), ['jamfor']);
   assert.equal(timeLock([{ mode: 'jamfor' }]), null, 'jämförelsen låser inte reglaget');
 });
+
+test('domänbyte (#3777): avslutar tur, lektion, fokus, jakt, intervall och jämförelse, släpper valet och återställer inget', () => {
+  const store = createStore();
+  assert.equal(store.state.domain, 'human'); assert.equal(store.state.ma, null);
+  const seen = [], exited = [];
+  store.subscribe(({ type }) => seen.push(type));
+  for (const m of ['fokus', 'tur', 'lektion', 'jakt', 'intervall', 'jamfor']) store.onExit(m, takenBy => exited.push([m, takenBy]));
+  store.setFocus({ type: 'war', id: 'andra-varldskriget' }, { war: {} });
+  store.enter('fokus', { layers: ['events'], camera: null }); // ögonblicksbilden hör till människans läge
+  store.enter('jakt');
+  store.setSelected('x');
+  seen.length = 0; exited.length = 0;
+  assert.equal(store.setDomain('geologic', { ma: 66 }), true);
+  assert.equal(store.state.domain, 'geologic'); assert.equal(store.state.ma, 66);
+  assert.deepEqual(store.state.modes, [], 'inga lägen pågår efter bytet');
+  assert.equal(store.state.focus, null); assert.equal(store.state.focusWar, null); assert.equal(store.state.range, null); assert.equal(store.state.selectedId, null);
+  assert.ok(exited.length && exited.every(([, by]) => by === 'domain'), 'onExit får "domain" som takenBy');
+  assert.ok(seen.includes('domain'));
+  assert.equal(store.state.year, 0, 'människoåret står kvar');
+});
+
+test('domänbyte (#3777): samma domän byter bara ma, ett okänt värde är människans läge och tillbaka nollar ma', () => {
+  const store = createStore();
+  const seen = [];
+  store.subscribe(({ type }) => seen.push(type));
+  assert.equal(store.setDomain('human'), false); assert.deepEqual(seen, []);
+  store.setDomain('geologic', { ma: 541 });
+  store.enter('intervall'); // intervallet hör till människans läge, men enter hindras inte här; bytet tillbaka avslutar det
+  assert.equal(store.setDomain('geologic', { ma: 252 }), false, 'samma domän');
+  assert.equal(store.state.ma, 252); assert.ok(store.active('intervall'), 'ett byte av ma avslutar inga lägen');
+  assert.equal(store.setDomain('jorden'), true); // okänt = människans läge
+  assert.equal(store.state.domain, 'human'); assert.equal(store.state.ma, null); assert.equal(store.active('intervall'), false);
+  assert.deepEqual(seen.filter(t => t === 'domain' || t === 'ma'), ['domain', 'ma', 'domain']);
+  store.setDomain('geologic', { ma: 99999 }); assert.equal(store.state.ma, 4600, 'klipps vid övre gränsen');
+  store.setDomain('human'); store.setDomain('geologic', { ma: 'x' }); assert.equal(store.state.ma, null);
+});
