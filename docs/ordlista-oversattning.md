@@ -1074,6 +1074,7 @@ Förslag till typer som ännu inte finns i datan. Kolumnen "Kontrollerad" anger 
 | prefektur | prefecture | Präfektur | prefectura | préfecture | Kyoto prefektur |
 | provins | province | Provinz | provincia | province | Västra Kapprovinsen |
 | departement (Peru) | department | Region | departamento | département | Cusco |
+| territorium (Australien) | territory | Territorium | territorio | territoire | Northern Territory |
 | grevskap (Irland) | county | Grafschaft | condado | comté | County Dublin |
 | län (Estland, maakond) | county | Kreis | condado | comté | Harjumaa |
 | region (Finland) | region | Region | región | région | Nyland |
