@@ -9,6 +9,7 @@ import { MIN_YEAR, MAX_YEAR } from './state.js'; // gränserna bor i state.js (#
 export { MIN_YEAR, MAX_YEAR };
 
 import { warpPos, warpYear } from './focus-warp.js';
+import { metreFacts } from './time-metaphor.js';
 import { HUMAN_SCALE, HUMAN_SCALES, scaleForYear, scaleEntryYear, nominal } from './time-scale.js';
 export { HUMAN_SCALE, HUMAN_SCALES, scaleForYear };
 // Alla delar och skarvar i tidsordning, över båda reglagen (människans reglage är "Före 3000 f.Kr." och "3000 f.Kr.–i dag", #1958)
@@ -258,13 +259,13 @@ export class Timeline extends EventTarget {
     if (segBefore && segBefore !== now) this._scaleFrom = segBefore;
     else if (el.hidden) this._scaleFrom = null;
     const text = this._scaleFrom ? scaleText(this._year, this._scaleFrom, this.scale) : '';
-    if (!text) { this._hideScale(); return; }
+    if (!text) { if (!this._metreShown) this._hideScale(); return; } // raden om metern (#1103) står kvar sin tid
     el.textContent = text;
     el.hidden = false;
     clearTimeout(this._scaleTimer);
     this._scaleTimer = setTimeout(() => (this._held ? this._showScale(segFor(this._year, this.scale)) : this._hideScale()), SCALE_NOTE_MS); // ligger fingret kvar står raden kvar
   }
-  _hideScale() { clearTimeout(this._scaleTimer); this._scaleFrom = null; if (this.scaleNoteEl) this.scaleNoteEl.hidden = true; }
+  _hideScale() { clearTimeout(this._scaleTimer); this._scaleFrom = null; this._metreShown = false; if (this.scaleNoteEl) this.scaleNoteEl.hidden = true; }
   /** Beskedet sedan senast om byte av reglage (#1958), ny skala och ny upplösning, eller tom text. Läses en gång. */
   takeStepNote() { const n = [this._trackNote, this._stepNote].filter(Boolean).join(' '); this._trackNote = this._stepNote = ''; return n; }
   /**
@@ -612,6 +613,7 @@ export class Timeline extends EventTarget {
    * aria-valuemin och aria-valuemax är fokusspannet i Fokus (_render) och berörs inte av bytet.
    */
   _swapScale(from) {
+    let metre = '';
     if (this.focus) this._labelTrack();
     else {
       this._drawScale();
@@ -619,6 +621,8 @@ export class Timeline extends EventTarget {
       if (this._marks) this.setMarks(...this._marks);
       this._placeRange();
       this._hideScale();
+      metre = this._metreNote(this.scale); // metern (#1103): en rad som säger hur stor del av en meter reglaget är
+      if (metre && this.scaleNoteEl) { this.scaleNoteEl.textContent = metre; this.scaleNoteEl.hidden = false; this._metreShown = true; clearTimeout(this._scaleTimer); this._scaleTimer = setTimeout(() => this._hideScale(), SCALE_NOTE_MS); }
       if (!(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
         this.track.classList.remove('scale-swap');
         void this.track.offsetWidth; // starta om övertoningen om ett nytt byte kommer medan den spelar
@@ -630,9 +634,15 @@ export class Timeline extends EventTarget {
     // uppspelningen passerar gränsen, eftersom året inte läses upp medan det spelar
     // Namnet slutar ofta på "f.Kr." och meddelandet får ändå bara en punkt; mallen i språkfilen har ingen slutpunkt
     const sentence = ui('time.trackNow', { name: this._trackName(this.scale) });
-    const note = /[.!?]$/.test(sentence) ? sentence : `${sentence}.`;
+    const note = [/[.!?]$/.test(sentence) ? sentence : `${sentence}.`, metre].filter(Boolean).join(' ');
     if (this.playing) this._announce(note); else this._trackNote = note;
     this.dispatchEvent(new CustomEvent('scalechange', { detail: { from, to: this.scale } }));
+  }
+  /** Metern (#1103): "På en tidslinje på en meter är det här de första 97 cm." Tom text när det bara finns ett reglage. */
+  _metreNote(sc) {
+    if (this.scales.length !== 2) return '';
+    const m = metreFacts();
+    return sc === this.scales[0] ? ui('time.metreFirst', { n: m.beforeCm }) : ui('time.metreLast', { n: m.recentCm });
   }
   /** Reglagets namn efter tid: "före 3000 f.Kr." och "3000 f.Kr.–i dag" (språkfilens text med årtalet från skalposten, #1958). */
   _trackName(sc) {

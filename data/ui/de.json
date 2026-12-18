@@ -115,6 +115,8 @@
   "time.trackLabel": "Jahr, {name}",
   "time.switchLabel": "Zeitleisten-Regler",
   "time.trackNow": "Die Zeitleiste zeigt jetzt den Zeitraum {name}",
+  "time.metreFirst": "Auf einer Zeitleiste von einem Meter sind das die ersten etwa {n} cm.",
+  "time.metreLast": "Auf einer Zeitleiste von einem Meter sind das die letzten etwa {n} cm.",
   "jump.today": "Heute",
   "time.until": "bis {end}",
   "time.season.spring": "Frühjahr {year}",
