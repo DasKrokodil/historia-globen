@@ -4163,6 +4163,19 @@
           "sources": ["natural-earth-relief"],
           "review": "source-checked",
           "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-australien",
+          "format": "raster",
+          "file": "images/karta/terrang-australien.webp",
+          "width": 1200,
+          "height": 1002,
+          "small": { "file": "images/karta/terrang-australien-small.webp", "width": 800, "height": 668 },
+          "from": -99999,
+          "bounds": [109.636, -46.612, 156.964, -7.088],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
         }
       ]
     },
@@ -6429,6 +6442,18 @@
           "height": 767,
           "from": -99999,
           "bounds": [52.749, -7.625, 112.751, 49.875],
+          "sources": ["esa-worldcover-2021"],
+          "review": "source-checked",
+          "license": "CC BY 4.0, bearbetad"
+        },
+        {
+          "id": "skog-australien",
+          "format": "raster",
+          "file": "images/karta/skog-australien.webp",
+          "width": 800,
+          "height": 668,
+          "from": -99999,
+          "bounds": [109.636, -46.612, 156.964, -7.088],
           "sources": ["esa-worldcover-2021"],
           "review": "source-checked",
           "license": "CC BY 4.0, bearbetad"

@@ -55,7 +55,7 @@ const SKOG = [
   'skog-brunei', 'skog-komorerna', 'skog-samoa', 'skog-trinidad-och-tobago', 'skog-palestina',
   'skog-swaziland', 'skog-qatar', 'skog-sao-tome-och-principe', 'skog-libanon', 'skog-djibouti',
   'skog-kosovo', 'skog-kuwait', 'skog-rwanda', 'skog-jamaica', 'skog-burundi',
-  'skog-lesotho', 'skog-el-salvador', 'skog-indien',
+  'skog-lesotho', 'skog-el-salvador', 'skog-indien', 'skog-australien',
 ];
 
 // Omgång 11–26 (terrang-2, #3018): 78 länder med ram på 5–15 grader, i den ordning de lades in (minst ram först)
@@ -89,7 +89,7 @@ const TERRANG_SMA = [
   'terrang-palestina', 'terrang-swaziland', 'terrang-qatar', 'terrang-sao-tome-och-principe',
   'terrang-libanon', 'terrang-djibouti', 'terrang-kosovo', 'terrang-kuwait',
   'terrang-rwanda', 'terrang-jamaica', 'terrang-burundi', 'terrang-lesotho',
-  'terrang-el-salvador', 'terrang-indien',
+  'terrang-el-salvador', 'terrang-indien', 'terrang-australien',
 ];
 
 test('bounds är giltiga bara som fyra tal, väst < öst inom ±180 och syd < nord inom ±90', () => {
@@ -179,7 +179,12 @@ test('varje terrängskiva väljs för sin egen plats och täcker hela platsens r
     const place = places.find(p => p.id === id);
     assert.ok(place, `${x.id}: platsen ${id} finns i data/platser.json`);
     const b = placeBounds(place);
-    assert.equal(boundsCover(x.bounds, b), 1, `${x.id}: skivan täcker hela rutan för ${id}`);
+    if (id === 'australien') {
+      // Skivan är fastlandet och Tasmanien (#4015); Macquarieön (54,7° S) i landets gräns ligger utanför för att skivan ska bli skarp
+      assert.ok(boundsCover(x.bounds, b) >= 0.75 && boundsCover(x.bounds, { west: 112.9, south: -43.7, east: 153.7, north: -10.0 }) === 1, `${x.id}: skivan täcker fastlandet och Tasmanien`);
+    } else {
+      assert.equal(boundsCover(x.bounds, b), 1, `${x.id}: skivan täcker hela rutan för ${id}`);
+    }
     assert.equal(groundSliceFor(slices, 1900, b)?.id, x.id, `${x.id}: väljs för ${id}, inte för en granne`);
     assert.ok(existsSync(new URL(`../${x.file}`, import.meta.url)), `${x.file} finns`);
     if (x.small) assert.ok(existsSync(new URL(`../${x.small.file}`, import.meta.url)) && x.small.width < x.width, `${x.small.file} finns och är mindre`);

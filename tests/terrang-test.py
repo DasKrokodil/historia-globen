@@ -54,13 +54,20 @@ def main():
     check(t.kvar_platser(places, set(), 1, min_grader=liten) == [('liten', liten)], 'exakt på nedre gränsen')
     check(t.kvar_platser(places, set(), 1, min_grader=liten + 0.01) == kvar[:1], 'strax under gränsen')
     check(t.kvar_platser(places, {'liten'}, 1, min_grader=0) == kvar[:1], 'redan gjord liten skiva')
-    # En ram över datumlinjen (Tuvalu) hoppas över i stället för att stoppa hela omgången
-    dl = {**places, 'ö': plats('ö', 176, 0, 179.9, 3.9)}
-    dl['ö']['boundary']['geometry']['coordinates'][0][0] = [[176, 0], [179.9, 0], [179.9, 3.9], [176, 3.9], [176, 0]]
-    fr_o = t.ram(dl['ö'], 'ö')
+    # En ram som sticker ut över datumlinjen klipps vid 180° (#4015); en plats som själv korsar linjen (Aotearoa) hoppas över
+    dl = {**places, 'ö': plats('ö', 176, 0, 179.9, 3.9), 'ö2': plats('ö2', -179.9, 0, -176, 3.9)}
+    fr_o, fr_o2 = t.ram(dl['ö'], 'ö'), t.ram(dl['ö2'], 'ö2')
+    check(fr_o[2] == 180.0 and fr_o[0] < 176 and fr_o2[0] == -180.0 and fr_o2[2] > -176, f'ram: klippt vid ±180: {fr_o} {fr_o2}')
+    check(not t.over_datumlinjen(fr_o) and not t.over_datumlinjen(fr_o2) and 'ö' in [i for i, _ in t.kvar_platser(dl, set(), antal=None)], 'kvar: klippta ramar byggs')
+    korsar = plats('korsar', 176, 0, 179.9, 3.9)
+    korsar['boundary']['geometry']['coordinates'].append([[[-179.9, 0], [-176, 0], [-176, 3.9], [-179.9, 3.9], [-179.9, 0]]])
+    dl['korsar'] = korsar
+    check(t.over_datumlinjen(t.ram(korsar, 'korsar')), 'ram: en plats som själv korsar datumlinjen ger en ram över 180')
     check(t.over_datumlinjen([174.0, -11.0, 181.8, -3.8]) and not t.over_datumlinjen([-90.6, 14.6, -86.4, 19.8]), 'over_datumlinjen')
-    if t.over_datumlinjen(fr_o):
-        check('ö' not in [i for i, _ in t.kvar_platser(dl, set(), antal=None)] and t.skippade_datumlinje(dl, set()) == ['ö'], 'kvar: ramar över datumlinjen hoppas över och redovisas')
+    check('korsar' not in [i for i, _ in t.kvar_platser(dl, set(), antal=None)], 'kvar: platser som korsar datumlinjen hoppas över (de får globflyget i alla fall)')
+    # Australien (#4015): ramen ur fastlandet och Tasmanien, inte hela gränsen med Macquarieön
+    aus = t.ram(places['stor'], 'australien')
+    check(aus == [109.636, -46.612, 156.964, -7.088] and t.size_for(aus)[0] >= 25, f'RUTA: Australiens ram ger minst 25 px/grad: {aus}')
     check(t.markstorlek(places['stor']) < 15 < t.markstorlek(places['enorm']), 'markstorlek: landets ruta på marken avgör om platsen får platsens karta')
 
     # Terrängfilerna som redan finns: -small räknas inte som en egen plats
@@ -114,13 +121,15 @@ def main():
             patch.object(t, 'OUT', Path(tmp) / 'ut'), patch.object(t, 'har_terrang', return_value=set()), \
             patch.object(t, 'fetch', side_effect=AssertionError('inget nätverk i provet')):
         (t.ROOT / 'data').mkdir()
-        prov = [places['liten'], places['fem'], plats('datum', 179, 0, 179.99, 1)]
+        datum = plats('datum', 179, 0, 179.99, 1)
+        datum['boundary']['geometry']['coordinates'].append([[[-179.9, 0], [-179, 0], [-179, 1], [-179.9, 1], [-179.9, 0]]])
+        prov = [places['liten'], places['fem'], datum]
         (t.ROOT / 'data/platser.json').write_text(json.dumps({'places': prov}), encoding='utf-8')
         kod, ut = kor('--visa-kvar')
         check(kod == 0 and '  liten' not in ut and '  fem' in ut, 'standardgränsen är fortfarande fem')
         kod, ut = kor('--visa-kvar', '--min-grader', '0', '--hojd')
         check(kod == 0 and '2 platser' in ut and ut.index('  liten') < ut.index('  fem'), 'visa även små ramar')
-        check('Hoppar över datum' in ut and '--min-grader 0 --hojd' in ut, 'datumlinjen och nästa kommando')
+        check('Hoppar över datum' not in ut and '--min-grader 0 --hojd' in ut, 'platser som korsar datumlinjen listas inte (globflyg), och nästa kommando')
         for fel in ('-1', '46', 'nan', 'inf'):
             check(kor('--visa-kvar', '--min-grader', fel)[0] == 2, f'ogiltig gräns {fel}')
         check(kor('--min-grader', '0')[0] == 2, 'gränsen kräver en kö')
