@@ -9895,7 +9895,6 @@
     {"id": "wp-wolfsburg", "title": "Wolfsburg – Wikipedia", "url": "https://en.wikipedia.org/wiki/Wolfsburg", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-guldengroschen", "title": "Guldengroschen – Wikipedia", "url": "https://en.wikipedia.org/wiki/Guldengroschen", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-hall-in-tirol", "title": "Hall in Tirol – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hall_in_Tirol", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-almedalen-week", "title": "Almedalen Week – Wikipedia", "url": "https://en.wikipedia.org/wiki/Almedalen_Week", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-malbork-castle", "title": "Malbork Castle – Wikipedia", "url": "https://en.wikipedia.org/wiki/Malbork_Castle", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-minsk", "title": "Minsk – Wikipedia", "url": "https://en.wikipedia.org/wiki/Minsk", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-saint-petersburg", "title": "Saint Petersburg – Wikipedia", "url": "https://en.wikipedia.org/wiki/Saint_Petersburg", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
@@ -9912,6 +9911,7 @@
     {"id": "wp-tirana", "title": "Tirana – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tirana", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-plymouth-colony", "title": "Plymouth Colony – Wikipedia", "url": "https://en.wikipedia.org/wiki/Plymouth_Colony", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-cumbemayo", "title": "Cumbemayo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cumbemayo", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-adelaide", "title": "Adelaide – Wikipedia", "url": "https://en.wikipedia.org/wiki/Adelaide", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-adelaide", "title": "Adelaide – Wikipedia", "url": "https://en.wikipedia.org/wiki/Adelaide", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-almedalen-week", "title": "Almedalen Week – Wikipedia", "url": "https://en.wikipedia.org/wiki/Almedalen_Week", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }
