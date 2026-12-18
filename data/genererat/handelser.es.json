@@ -2309,9 +2309,9 @@
 "hambacher-fest-1832":{"place":{"es":"Castillo de Hambach, cerca de Neustadt an der Weinstraße, Renania-Palatinado, Alemania"},"title":{"es":"La fiesta de Hambach"}},
 "stora-branden-i-abo-1827":{"place":{"es":"Turku (Åbo), Finlandia Propia, Finlandia"},"title":{"es":"El gran incendio de Turku"}},
 "trujillo-forklarar-sig-sjalvstandigt-1820":{"place":{"es":"Trujillo, La Libertad, Perú"},"title":{"es":"Trujillo proclama su independencia de España"}},
-"jordbavningen-i-charleston-1886":{"place":{"es":"Charleston, Carolina del Sur, EE. UU."},"title":{"es":"El terremoto de Charleston"}},
 "suva-blir-fijis-huvudstad-1877":{"place":{"es":"Suva, División Central, Fiyi"},"title":{"es":"Suva se convierte en la capital de Fiyi"}},
 "adelaide-grundas-1836":{"place":{"es":"Adelaida, Australia Meridional, Australia"},"title":{"es":"Se funda Adelaida"}},
+"jordbavningen-i-charleston-1886":{"place":{"es":"Charleston, Carolina del Sur, EE. UU."},"title":{"es":"El terremoto de Charleston"}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -3353,8 +3353,8 @@
 "seo-taiji-and-boys-debuterar":{"place":{"es":"Corea del Sur"},"title":{"es":"Seo Taiji and Boys debutan"},"note":{"title":{"es":"El lugar es el país"}}},
 "kongolesisk-rumba-pa-unescos-lista":{"place":{"es":"Kinshasa y Brazzaville (RD del Congo y República del Congo)"},"title":{"es":"La rumba congoleña entra en la lista de la UNESCO"},"note":{"title":{"es":"Dos ciudades, un punto"}}},
 "sendero-luminoso-bransl-valurnor-i-chuschi-1980":{"place":{"es":"Chuschi, Ayacucho, Perú"},"title":{"es":"Sendero Luminoso quema urnas electorales en Chuschi"}},
-"bombdadet-i-oklahoma-city-1995":{"place":{"es":"Oklahoma City, Oklahoma, EE. UU."},"title":{"es":"El atentado de Oklahoma City"}},
 "whanganuifloden-far-egen-juridisk-identitet-2017":{"place":{"es":"Río Whanganui, Manawatū-Whanganui, Nueva Zelanda"},"title":{"es":"El río Whanganui obtiene identidad jurídica propia"}},
 "taputapuatea-blir-varldsarv-2017":{"place":{"es":"Taputapuatea, Raiatea, islas de Sotavento, Polinesia Francesa"},"title":{"es":"Taputapuatea, en Raiatea, es declarada Patrimonio Mundial"}},
-"kujataa-blir-varldsarv-2017":{"place":{"es":"Brattahlíð (Qassiarsuk), Kujalleq, Groenlandia"},"title":{"es":"Kujataa, la agricultura nórdica e inuit en Groenlandia, es declarada Patrimonio Mundial"}}
+"kujataa-blir-varldsarv-2017":{"place":{"es":"Brattahlíð (Qassiarsuk), Kujalleq, Groenlandia"},"title":{"es":"Kujataa, la agricultura nórdica e inuit en Groenlandia, es declarada Patrimonio Mundial"}},
+"bombdadet-i-oklahoma-city-1995":{"place":{"es":"Oklahoma City, Oklahoma, EE. UU."},"title":{"es":"El atentado de Oklahoma City"}}
 }}
