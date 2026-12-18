@@ -9873,6 +9873,7 @@
     {"id": "wp-bratislava-region", "title": "Bratislava Region – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bratislava_Region", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-presov-region", "title": "Prešov Region – Wikipedia", "url": "https://en.wikipedia.org/wiki/Pre%C5%A1ov_Region", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-masovian-voivodeship", "title": "Masovian Voivodeship – Wikipedia", "url": "https://en.wikipedia.org/wiki/Masovian_Voivodeship", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-silesian-voivodeship", "title": "Silesian Voivodeship – Wikipedia", "url": "https://en.wikipedia.org/wiki/Silesian_Voivodeship", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-silesian-voivodeship", "title": "Silesian Voivodeship – Wikipedia", "url": "https://en.wikipedia.org/wiki/Silesian_Voivodeship", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    {"id": "wp-napata", "title": "Napata – Wikipedia", "url": "https://en.wikipedia.org/wiki/Napata", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
   ]
 }
