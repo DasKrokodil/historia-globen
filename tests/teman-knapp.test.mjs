@@ -140,7 +140,7 @@ test('knappen Teman står först under Utforska bland knapparna som blir kvar i 
 test('temaikonerna finns lokalt och lämnar Förintelsen utan dekoration (#3653)', () => {
   const { themes } = JSON.parse(read('data/teman.json'));
   const icons = themes.filter(th => th.icon);
-  assert.equal(icons.length, 7);
+  assert.equal(icons.length, 8); // sju händelseteman och artstemat (#3722)
   assert.equal(themes.find(th => th.id === 'forintelsen').icon, undefined);
   assert.equal(themes.find(th => th.id === 'teknik').icon, 'press');
   for (const { icon } of icons) {

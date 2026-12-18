@@ -14,7 +14,7 @@
 //
 // Medan månvyn är öppen döljs faktarutan och Samtidigt-kortet (klassen moon-open på #app), så att ett kort visas i taget; de kommer
 // tillbaka oförändrade när man går tillbaka till jorden.
-import { t, formatYear, formatEventTime, pluralUi, reviewLabel } from '../model.js';
+import { t, formatYear, formatEventTime, pluralUi, reviewLabel, spaceKey } from '../model.js';
 import { ui, LANG, langAttr, textLang } from '../i18n.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -76,18 +76,22 @@ export class MoonView {
     const srcs = (item.sources ?? []).map(id => this.srcById[id] && { ...this.srcById[id], id }).filter(Boolean);
     const credit = ui('space.mapCredit', { credit: map.credit, license: map.license });
     const sourcesHeading = pluralUi('space.aboutData', srcs.length);
-    const review = reviewLabel(item.review, 'Platsen på månen');
+    // Månen eller Mars (#3738): rubrikens band, kartans text och meningarna följer himlakroppen (spaceKey), allt på alla fem språken
+    const k = base => spaceKey(base, item.body);
+    const review = reviewLabel(item.review, item.body === 'mars' ? 'Platsen på Mars' : 'Platsen på månen');
+    const band = this.root.querySelector('.moon-band');
+    if (band) band.textContent = ui(k('space.band'));
     this.title.textContent = t(e.title);
     const titleLang = textLang(e.title); // rubriken på ett reservspråk får lang (#1308)
     if (titleLang && titleLang !== LANG) this.title.setAttribute('lang', titleLang); else this.title.removeAttribute('lang');
     this.body.innerHTML = `
       <p class="moon-year" id="moon-year">${esc(ui('space.year', { year: formatYear(Math.round(year)) }))}<br><span class="moon-when">${esc(ui('space.eventWhen', { when: formatEventTime(e) }))}</span></p>
       <figure class="moon-map">
-        <div class="moon-frame" role="img" aria-label="${esc(ui('space.mapAlt', { places: `${name}, ${typeInline}, ${coord}` }))}">
+        <div class="moon-frame" role="img" aria-label="${esc(ui(k('space.mapAlt'), { places: `${name}, ${typeInline}, ${coord}` }))}">
           <img class="moon-img" alt="" width="${map.width}" height="${map.height}" decoding="async" hidden>
           <span class="moon-marker" data-moon-marker="${esc(item.id)}" style="left:${pos.x.toFixed(3)}%;top:${pos.y.toFixed(3)}%" aria-hidden="true"></span>
         </div>
-        <p class="moon-loading" data-moon-loading>${esc(ui('space.loading'))}</p>
+        <p class="moon-loading" data-moon-loading>${esc(ui(k('space.loading')))}</p>
         <p class="moon-missing" data-moon-missing hidden>${esc(ui('space.missing'))}</p>
         <figcaption data-moon-caption${langAttr(map.caption)}>${esc(t(map.caption))}</figcaption>
       </figure>
@@ -99,7 +103,7 @@ export class MoonView {
         </button></li>
       </ul>
       <p class="moon-summary"${langAttr(item.summary)}>${esc(t(item.summary))}</p>
-      <p class="moon-note">${esc(ui('space.noTime'))}</p>
+      <p class="moon-note">${esc(ui(k('space.noTime')))}</p>
       <details class="detail-about">
         <summary>${esc(sourcesHeading)} · ${esc(review)}</summary>
         <p class="moon-credit">${esc(credit)}</p>
@@ -131,7 +135,7 @@ export class MoonView {
     this.root.hidden = false; // stängregistret märker öppnandet (surfaces.watch) och stänger andra dialoger
     this.body.scrollTop = 0;
     this.title.focus({ preventScroll: true });
-    this.say(ui('space.announce', { name, type: typeInline }));
+    this.say(ui(k('space.announce'), { name, type: typeInline }));
   }
 
   /** Säg något i dialogens egen rad aria-live (töms först, så att samma text kan läsas igen). */
