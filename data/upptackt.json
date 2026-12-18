@@ -279,6 +279,95 @@
       "geometry": {"type": "MultiPolygon", "coordinates": [
         [[[110,-65],[126,-64],[140,-65],[150,-67],[149,-70],[136,-70],[123,-69],[110,-68],[110,-65]]]
       ]}
+    },
+    {
+      "id": "amazonas-1707",
+      "from": 1707,
+      "level": 0.8,
+      "sources": ["loc-fritz-maranon-1707"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: jesuitmissionären Samuel Fritz karta från 1707 återger Amazonflodens huvudfåra med bifloderna Marañón, Ucayali, Napo, Negro och Madeira. Ytan är ett försiktigt band längs floderna, med tunnare dimma (nivå 0,8), och inlandet däremellan lämnas i dimma. Kartan säger inget om vad de folk som bodde där kände till.",
+        "en": "Interpretation of European cartography: the Jesuit missionary Samuel Fritz’s 1707 map shows the main stem of the Amazon with its tributaries the Marañón, Ucayali, Napo, Negro and Madeira. The area is a cautious band along the rivers, with thinner fog (level 0.8); the interior between them stays in fog. The map says nothing about what the peoples who lived there knew.",
+        "de": "Deutung europäischer Kartografie: Die Karte des Jesuitenmissionars Samuel Fritz von 1707 zeigt den Hauptstrom des Amazonas mit den Nebenflüssen Marañón, Ucayali, Napo, Negro und Madeira. Das Gebiet ist ein vorsichtiges Band entlang der Flüsse mit dünnerem Nebel (Stufe 0,8); das Binnenland dazwischen bleibt im Nebel. Die Karte sagt nichts darüber, was die dort lebenden Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa del misionero jesuita Samuel Fritz de 1707 muestra el cauce principal del Amazonas con sus afluentes Marañón, Ucayali, Napo, Negro y Madeira. La zona es una banda prudente a lo largo de los ríos, con niebla más tenue (nivel 0,8); el interior entre ellos sigue en la niebla. El mapa no dice nada sobre lo que sabían los pueblos que vivían allí.",
+        "fr": "Interprétation de la cartographie européenne : la carte du missionnaire jésuite Samuel Fritz de 1707 montre le cours principal de l’Amazone avec ses affluents, le Marañón, l’Ucayali, le Napo, le Negro et le Madeira. La zone est une bande prudente le long des fleuves, avec un brouillard plus mince (niveau 0,8) ; l’intérieur entre eux reste dans le brouillard. La carte ne dit rien de ce que savaient les peuples qui y vivaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-77.66,-3.3],[-75.74,-3.22],[-73.37,-2.5],[-70.12,-2.91],[-67.19,-1.91],[-64.72,-2.1],[-60.13,-1.81],[-57.31,-1.34],[-55.81,-0.74],[-52.87,-0.25],[-51.08,0.66],[-49.92,-1.66],[-52.13,-2.75],[-55.19,-3.26],[-56.69,-3.86],[-59.87,-4.39],[-64.68,-4.7],[-66.81,-4.49],[-69.88,-5.49],[-73.23,-5.1],[-75.26,-5.78],[-77.54,-5.9],[-77.66,-3.3]]],
+        [[[-76.3,-4.6],[-76.3,-6.83],[-75.74,-8.64],[-75.33,-10.05],[-77.87,-10.75],[-78.26,-9.36],[-78.9,-7.17],[-78.9,-4.6],[-76.3,-4.6]]],
+        [[[-72.05,-4.98],[-72.94,-7.84],[-73.61,-10.7],[-76.19,-10.1],[-75.46,-7.16],[-74.55,-4.22],[-72.05,-4.98]]],
+        [[[-73.76,-4.75],[-76.17,-4.02],[-78.47,-1.96],[-76.73,-0.04],[-74.83,-1.78],[-73.04,-2.25],[-73.76,-4.75]]],
+        [[[-60.7,-4.2],[-63.62,-2.34],[-67.04,-0.78],[-65.96,1.58],[-62.38,-0.06],[-59.3,-2.0],[-60.7,-4.2]]],
+        [[[-57.91,-4.45],[-60.64,-6.97],[-63.65,-9.49],[-65.35,-7.51],[-62.36,-5.03],[-59.69,-2.55],[-57.91,-4.45]]]
+      ]}
+    },
+    {
+      "id": "hudsonbukten-1718",
+      "from": 1718,
+      "level": 0.7,
+      "sources": ["loc-delisle-canada-1718"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Guillaume de l’Isles karta över Kanada (Paris, katalogiserad 1718; själva bladet är daterat 1703) återger Hudsonbukten med James Bay och Hudsonsundet med kuster och namngivna handelsplatser. Ytan är bred och har tunnare dimma (nivå 0,7), eftersom inlandet bara är schematiskt ritat och norra delen av kartan visar gissade \"arktiska länder\". Den säger inget om vad Cree, Inuit och andra folk kände till.",
+        "en": "Interpretation of European cartography: Guillaume de l’Isle’s map of Canada (Paris, catalogued as 1718; the sheet itself is dated 1703) shows Hudson Bay with James Bay and Hudson Strait, with coasts and named trading posts. The area is broad and has thinner fog (level 0.7), because the interior is only drawn schematically and the northern part of the map shows conjectural \"Arctic lands\". It says nothing about what the Cree, Inuit and other peoples knew.",
+        "de": "Deutung europäischer Kartografie: Guillaume de l’Isles Karte von Kanada (Paris, als 1718 katalogisiert; das Blatt selbst ist auf 1703 datiert) zeigt die Hudsonbai mit der James Bay und die Hudsonstraße mit Küsten und benannten Handelsposten. Das Gebiet ist weit gefasst und hat dünneren Nebel (Stufe 0,7), weil das Binnenland nur schematisch gezeichnet ist und der Norden der Karte vermutete „arktische Länder“ zeigt. Sie sagt nichts darüber, was Cree, Inuit und andere Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa de Canadá de Guillaume de l’Isle (París, catalogado como de 1718; la hoja misma está fechada en 1703) muestra la bahía de Hudson con la bahía James y el estrecho de Hudson, con costas y factorías con nombre. La zona es amplia y tiene niebla más tenue (nivel 0,7), porque el interior solo está dibujado de forma esquemática y el norte del mapa muestra «tierras árticas» conjeturales. No dice nada sobre lo que sabían los cree, los inuit y otros pueblos.",
+        "fr": "Interprétation de la cartographie européenne : la carte du Canada de Guillaume de l’Isle (Paris, cataloguée en 1718 ; la feuille elle-même est datée de 1703) montre la baie d’Hudson avec la baie James et le détroit d’Hudson, avec leurs côtes et des comptoirs nommés. La zone est large et le brouillard plus mince (niveau 0,7), car l’intérieur n’est dessiné que de façon schématique et le nord de la carte montre des « terres arctiques » conjecturales. Elle ne dit rien de ce que savaient les Cris, les Inuits et d’autres peuples."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-95.5,51.5],[-95.5,56],[-95,59.5],[-93,62],[-90.5,64.2],[-87,65.8],[-82,66],[-78.5,64.2],[-77,62.8],[-76,60.5],[-76.5,57.5],[-77.5,55],[-78,52.8],[-79.5,51],[-82,50.3],[-85.5,51.3],[-89,52],[-92,53],[-95.5,51.5]]],
+        [[[-78,62.6],[-74,62.5],[-70,61.8],[-66,60.5],[-64,60.3],[-64,62],[-67,63.5],[-71,64.2],[-75,64.2],[-78,64.2],[-78,62.6]]]
+      ]}
+    },
+    {
+      "id": "orinoco-1732",
+      "from": 1732,
+      "level": 0.8,
+      "sources": ["loc-orinoco-1732"],
+      "note": {
+        "sv": "Tolkning av en handritad spansk karta från 1732 över Orinoco med raviner, öar, bifloder, missioner och folkgrupper längs floden. Ytan är ett smalt band längs huvudfåran från deltat upp till Guaviare, med tunnare dimma (nivå 0,8); kartan är orienterad med norr nedåt och bifloderna går bara en bit in i landet. Folken längs floden är namngivna på kartan, men kartan visar spansk missionskunskap, inte deras egen.",
+        "en": "Interpretation of a Spanish manuscript map of 1732 of the Orinoco with rapids, islands, tributaries, missions and peoples along the river. The area is a narrow band along the main stem from the delta up to the Guaviare, with thinner fog (level 0.8); the map is oriented with north at the bottom and the tributaries run only a short way inland. The peoples along the river are named on the map, but it shows Spanish mission knowledge, not their own.",
+        "de": "Deutung einer handschriftlichen spanischen Karte des Orinoco von 1732 mit Stromschnellen, Inseln, Nebenflüssen, Missionen und Völkern entlang des Flusses. Das Gebiet ist ein schmales Band entlang des Hauptstroms vom Delta bis zum Guaviare mit dünnerem Nebel (Stufe 0,8); die Karte ist nach Süden ausgerichtet (Norden unten), und die Nebenflüsse reichen nur ein Stück ins Land. Die Völker am Fluss sind auf der Karte benannt, doch sie zeigt das Wissen der spanischen Mission, nicht ihr eigenes.",
+        "es": "Interpretación de un mapa manuscrito español de 1732 del Orinoco con raudales, islas, afluentes, misiones y pueblos a lo largo del río. La zona es una banda estrecha a lo largo del cauce principal desde el delta hasta el Guaviare, con niebla más tenue (nivel 0,8); el mapa está orientado con el norte abajo y los afluentes entran solo un trecho en el interior. Los pueblos del río están nombrados en el mapa, pero este muestra el conocimiento de la misión española, no el suyo.",
+        "fr": "Interprétation d’une carte manuscrite espagnole de 1732 de l’Orénoque, avec rapides, îles, affluents, missions et peuples le long du fleuve. La zone est une bande étroite le long du cours principal, du delta jusqu’au Guaviare, avec un brouillard plus mince (niveau 0,8) ; la carte est orientée avec le nord en bas et les affluents ne pénètrent que de peu dans les terres. Les peuples du fleuve sont nommés sur la carte, mais elle montre le savoir de la mission espagnole, pas le leur."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-60.78,7.52],[-61.84,7.35],[-63.16,6.85],[-64.56,6.62],[-65.37,6.59],[-65.83,5.46],[-66.37,5.16],[-66.4,3.92],[-69.0,4.08],[-68.83,6.04],[-67.97,6.94],[-67.03,8.61],[-65.04,9.18],[-63.84,9.35],[-62.56,9.85],[-61.22,10.08],[-60.78,7.52]]]
+      ]}
+    },
+    {
+      "id": "nordvastkusten-alaska-1778",
+      "from": 1778,
+      "level": 0.5,
+      "sources": ["loc-vancouver-nw-america-1778"],
+      "note": {
+        "sv": "Tolkning av en handritad brittisk sjökarta över nordvästkusten från 1778 (George Vancouver, midskeppsman på Cooks tredje resa): Alaskabukten från Mount Saint Elias till Alaskahalvön, samt Norton Sound och Berings sund. Bara kustsektorer, med halv nivå (0,5) eftersom det är en löpande kustmätning och inlandet är okänt för kartan. Den säger inget om vad de folk som bodde där kände till.",
+        "en": "Interpretation of a hand-drawn British sea chart of the north-west coast from 1778 (George Vancouver, a midshipman on Cook’s third voyage): the Gulf of Alaska from Mount Saint Elias to the Alaska Peninsula, plus Norton Sound and the Bering Strait. Coastal sectors only, at half level (0.5) because it is a running coastal survey and the interior is unknown to the chart. It says nothing about what the peoples who lived there knew.",
+        "de": "Deutung einer handgezeichneten britischen Seekarte der Nordwestküste von 1778 (George Vancouver, Seekadett auf Cooks dritter Reise): der Golf von Alaska vom Mount Saint Elias bis zur Alaska-Halbinsel sowie Norton Sound und Beringstraße. Nur Küstenabschnitte, mit halber Stufe (0,5), weil es sich um eine laufende Küstenaufnahme handelt und das Binnenland für die Karte unbekannt ist. Sie sagt nichts darüber, was die dort lebenden Völker wussten.",
+        "es": "Interpretación de una carta náutica británica dibujada a mano de la costa noroeste de 1778 (George Vancouver, guardiamarina en el tercer viaje de Cook): el golfo de Alaska desde el monte Saint Elias hasta la península de Alaska, además de Norton Sound y el estrecho de Bering. Solo tramos costeros, con nivel medio (0,5), porque es un levantamiento costero en marcha y el interior es desconocido para la carta. No dice nada sobre lo que sabían los pueblos que vivían allí.",
+        "fr": "Interprétation d’une carte marine britannique dessinée à la main de la côte nord-ouest, 1778 (George Vancouver, aspirant lors du troisième voyage de Cook) : le golfe d’Alaska du mont Saint-Élie à la péninsule de l’Alaska, ainsi que Norton Sound et le détroit de Béring. Seulement des tronçons côtiers, à demi-niveau (0,5), car il s’agit d’un relevé côtier en cours et l’intérieur est inconnu de la carte. Elle ne dit rien de ce que savaient les peuples qui y vivaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[-141,59.0],[-141,61.5],[-146,62.0],[-150,61.8],[-152.5,60.8],[-156,58.8],[-159,57.2],[-163,55.6],[-165,54.6],[-163,53.6],[-158,54.4],[-153,56.2],[-149,58.0],[-145,58.6],[-141,59.0]]],
+        [[[-167.5,63.0],[-161.5,63.0],[-160.5,64.9],[-163,66.0],[-166,66.6],[-169,66.8],[-170.5,66.5],[-170.5,65.4],[-168.5,64.3],[-167.5,63.0]]]
+      ]}
+    },
+    {
+      "id": "nya-zeeland-och-ostra-australien-1791",
+      "from": 1791,
+      "level": 0.5,
+      "sources": ["loc-bowles-world-1791"],
+      "note": {
+        "sv": "Tolkning av en världskarta i fickformat från 1791 (Bowles) som återger Nya Zeelands två öar och New South Wales östkust efter Cooks resor. Bladet är litet och grovt, så ytorna är breda och har halv nivå (0,5): bara kustremsan söderut till Kap Howe, inte inlandet. Den säger inget om vad maorierna och Australiens ursprungsfolk kände till.",
+        "en": "Interpretation of a pocket-sized world map of 1791 (Bowles) that shows the two islands of New Zealand and the east coast of New South Wales following Cook’s voyages. The sheet is small and coarse, so the areas are broad and at half level (0.5): only the coastal strip south to Cape Howe, not the interior. It says nothing about what the Māori and Australia’s First Peoples knew.",
+        "de": "Deutung einer Weltkarte im Taschenformat von 1791 (Bowles), die die beiden Inseln Neuseelands und die Ostküste von New South Wales nach Cooks Reisen zeigt. Das Blatt ist klein und grob, daher sind die Flächen weit gefasst und auf halber Stufe (0,5): nur der Küstenstreifen südwärts bis Kap Howe, nicht das Binnenland. Sie sagt nichts darüber, was die Māori und die Ureinwohner Australiens wussten.",
+        "es": "Interpretación de un mapamundi de bolsillo de 1791 (Bowles) que muestra las dos islas de Nueva Zelanda y la costa oriental de Nueva Gales del Sur tras los viajes de Cook. La hoja es pequeña y tosca, de modo que las zonas son amplias y de nivel medio (0,5): solo la franja costera hacia el sur hasta cabo Howe, no el interior. No dice nada sobre lo que sabían los maoríes y los pueblos originarios de Australia.",
+        "fr": "Interprétation d’un planisphère de poche de 1791 (Bowles) qui montre les deux îles de la Nouvelle-Zélande et la côte orientale de la Nouvelle-Galles du Sud après les voyages de Cook. La feuille est petite et grossière, si bien que les zones sont larges et à demi-niveau (0,5) : seulement la bande côtière vers le sud jusqu’au cap Howe, pas l’intérieur. Elle ne dit rien de ce que savaient les Māori et les peuples premiers d’Australie."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[172.3,-34.2],[175.8,-35.2],[179.0,-37.0],[179.0,-39.0],[177.3,-40.0],[176.0,-41.8],[174.2,-41.8],[173.8,-39.5],[172.3,-34.2]]],
+        [[[172.2,-40.3],[174.6,-41.2],[174.0,-42.8],[172.9,-43.9],[171.5,-45.0],[170.8,-46.0],[169.0,-46.9],[166.0,-46.5],[166.0,-45.2],[167.8,-44.0],[170.0,-42.5],[171.5,-41.2],[172.2,-40.3]]],
+        [[[143.96,-10.26],[144.95,-13.46],[146.52,-14.57],[147.27,-16.37],[148.06,-18.39],[150.39,-20.09],[151.99,-22.37],[154.68,-24.32],[154.78,-27.36],[155.31,-28.8],[154.71,-30.85],[152.98,-34.35],[152.56,-35.51],[151.83,-37.88],[147.81,-37.04],[148.69,-34.6],[149.29,-33.13],[151.16,-29.64],[151.55,-28.8],[151.08,-27.67],[151.43,-25.82],[149.37,-24.63],[147.77,-22.31],[145.28,-20.39],[144.04,-17.54],[143.83,-16.61],[141.98,-15.09],[140.75,-11.23],[143.96,-10.26]]]
+      ]}
     }
   ],
   "fog": {
