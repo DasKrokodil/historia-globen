@@ -10,7 +10,7 @@ Mätningen i [#1318](2026-11-17-kategorifarger-och-etiketter-1318.md) visade att
 2. **Händelser med egen ikon** (svärdet för krig, satelliten för rymden och så vidare) är oförändrade: ikonen skiljer redan.
 3. **Platser:** medaljerna på globen och i Platt vy (`medalTexture` i `js/layers/events.js`, formen kommer ur `markerInfo`), samt prickarna i kategorichipsen och i händelselistan i Samtidigt-panelen (`data-shape` på `.dot`, regler sist i `css/style.css`). Formerna definieras på ett ställe: `CAT_SHAPE` i `js/model.js`.
 4. **Oförändrat:** färgerna, kategorilistan, medaljens ring, tidsbåge och betydelsemärke, klustring och etiketter. Ingen ny gränssnittstext (formen är en redundant kodning av kategorin som redan står som text i chips, lista och etikett).
-5. Prickarna i listorna har en kontur mot ljus panel. En utklippt form kan inte ha den, så de formade prickarna är lite större (11 respektive 13 px) och saknar kontur. Avstängd kategori visas som svag form (40 procent).
+5. I chips och listor har prickarna en mörk botten (`--medal`) mot ljus panel. De formade prickarna behåller den: en liten mörk skiva (13 px) med formen i kategorins färg i mitten, som på markörerna. Avstängd kategori visas som svag form (40 procent).
 
 ## Test
 `tests/farger.test.mjs` låser att de sju paren alltid har minst en form, att formerna är olika och att de hör till riktiga kategorier.
