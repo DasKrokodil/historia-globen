@@ -479,6 +479,7 @@
   "detail.sourceMissing": "saknas",
   "detail.beforeScale": "Händelsen börjar före tidslinjens början ({year}), så reglaget kan inte visa dess första år.",
   "detail.yearsAgo": "Skillnaden mellan år sedan och f.Kr.: ”år sedan” räknas från i dag (avrundat till tusental) och årtalet räknas från år 1. {year} är därför ≈ {n} år sedan.",
+  "detail.metre": "På en tidslinje på en meter ligger händelsen cirka {from} cm från linjens början och cirka {now} cm från i dag.",
   "detail.yearsAgoShort": "≈ {n} år sedan",
   "detail.evidence.ref": "Källa {n}",
   "detail.evidence.date": "Datum",
@@ -1431,5 +1432,8 @@
   "speciesCompare.choose": "Välj arter till tabellen",
   "speciesCompare.selected": "{n} arter valda",
   "speciesCompare.axis": "Gemensam tidsaxel: {from}–{to}. Markeringarna visar fyndens dateringar.",
-  "speciesCompare.scroll": "Tabellen kan rullas i sidled. Med tangentbord: fokusera tabellen och använd piltangenterna."
+  "speciesCompare.scroll": "Tabellen kan rullas i sidled. Med tangentbord: fokusera tabellen och använd piltangenterna.",
+  "speciesCompare.height": "Längd",
+  "speciesCompare.mass": "Vikt",
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · uppskattat"
 }

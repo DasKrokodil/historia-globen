@@ -727,6 +727,7 @@
   "detail.sourceMissing": "manquante",
   "detail.beforeScale": "L’événement commence avant le début de la frise ({year}), le curseur ne peut donc pas afficher sa première année.",
   "detail.yearsAgo": "« Il y a … ans » et av. J.-C. : « il y a … ans » se compte à partir d’aujourd’hui (arrondi au millier) et la date se compte à partir de l’an 1. {year} correspond donc à ≈ il y a {n} ans.",
+  "detail.metre": "Sur une frise d’un mètre, cet événement se situe à environ {from} cm du début de la ligne et à environ {now} cm d’aujourd’hui.",
   "detail.yearsAgoShort": "≈ il y a {n} ans",
   "detail.evidence.ref": "Source {n}",
   "detail.evidence.date": "Date",
@@ -1587,5 +1588,8 @@
   "speciesCompare.choose": "Choisir les espèces du tableau",
   "speciesCompare.selected": "{n} espèces sélectionnées",
   "speciesCompare.axis": "Axe temporel commun : {from}–{to}. Les repères indiquent les datations des vestiges.",
-  "speciesCompare.scroll": "Le tableau défile horizontalement. Au clavier, placez le focus sur le tableau et utilisez les flèches."
+  "speciesCompare.scroll": "Le tableau défile horizontalement. Au clavier, placez le focus sur le tableau et utilisez les flèches.",
+  "speciesCompare.height": "Taille",
+  "speciesCompare.mass": "Masse corporelle",
+  "speciesCompare.sizeValue": "{lo}–{hi} {unit} · n = {n} · estimé"
 }

@@ -3,6 +3,7 @@
 import { buildAreaCurve } from './areacurve.js';
 import { CATEGORIES, CAT, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
+import { metrePosition } from '../time-metaphor.js';
 import { themeIcon } from './thememenu.js';
 import { speciesMark } from './species-mark.js';
 import { say } from './status.js';
@@ -169,7 +170,7 @@ export function speciesTimelineBand(start, end, { from, to }) {
   return { left: (left - from) / (to - from) * 100, width: (right - left) / (to - from) * 100, point: start === end };
 }
 
-/** En kolumn per vald art, ett fält per rad. Bara befintliga artfält; inga mått eller rekonstruktioner. */
+/** En kolumn per vald art, ett fält per rad. Längd och vikt (#3725) som text: spann, antal individer och "uppskattat", med en rad om vad måtten gäller; inga konturer eller rekonstruktioner. */
 export function speciesComparisonHtml(rows, axis, srcById = {}) {
   const chosen = [...rows].sort((a, b) => t(a.name).localeCompare(t(b.name), LANG));
   const missing = () => esc(ui('speciesCompare.missing'));
@@ -181,6 +182,13 @@ export function speciesComparisonHtml(rows, axis, srcById = {}) {
       <div class="species-compare-track" aria-hidden="true">${band ? `<i class="species-compare-band${band.point ? ' species-compare-point' : ''}" style="left:${band.left}%;width:${band.width}%"></i>` : ''}</div>
       <span class="species-compare-span">${esc(s.span)}</span>`;
   };
+  // Mått (#3725): spann med antal och "uppskattat", aldrig ett genomsnitt; arter utan mått får "ingen uppgift" i stället för en påhittad siffra
+  const number = n => n.toLocaleString(LANG, { maximumFractionDigits: 2 });
+  const size = (key, unit) => s => {
+    const m = s.size?.[key];
+    if (!m) return missing();
+    return `<span class="species-size">${esc(ui('speciesCompare.sizeValue', { lo: number(m.lo), hi: number(m.hi), unit, n: m.n }))}</span><p class="species-size-scope"${langAttr(s.size.scope)}>${esc(t(s.size.scope))}</p>`;
+  };
   const note = s => s.note ? `<div class="species-compare-note${s.note.kind === 'disagreement' ? ' species-compare-disagreement' : ''}"><strong${langAttr(s.note.title)}>${esc(t(s.note.title))}</strong><p${langAttr(s.note.text)}>${esc(t(s.note.text))}</p></div>` : missing();
   const sources = s => {
     const known = (s.sources ?? []).map(id => srcById[id]).filter(Boolean);
@@ -189,7 +197,7 @@ export function speciesComparisonHtml(rows, axis, srcById = {}) {
   return `<table class="species-compare-table" style="--species-columns:${chosen.length}">
     <caption id="species-compare-caption">${esc(ui('speciesCompare.caption'))}</caption>
     <thead><tr><th scope="col">${esc(ui('speciesCompare.field'))}</th>${chosen.map(s => `<th scope="col">${speciesMark(s.marker, s.color)}<span${langAttr(s.name)}>${esc(t(s.name))}</span></th>`).join('')}</tr></thead>
-    <tbody>${row('speciesCompare.time', time)}${row('speciesCompare.find', s => text(s.find))}${row('speciesCompare.dating', s => text(s.dating))}${row('speciesCompare.place', s => text(s.place))}${row('speciesCompare.note', note)}${row('speciesCompare.sources', sources)}</tbody></table>`;
+    <tbody>${row('speciesCompare.time', time)}${row('speciesCompare.height', size('height', 'cm'))}${row('speciesCompare.mass', size('mass', 'kg'))}${row('speciesCompare.find', s => text(s.find))}${row('speciesCompare.dating', s => text(s.dating))}${row('speciesCompare.place', s => text(s.place))}${row('speciesCompare.note', note)}${row('speciesCompare.sources', sources)}</tbody></table>`;
 }
 
 /** Börjar händelsen före tidslinjens första år (#942)? Reglaget kan då inte stå på dess första år. */
@@ -595,6 +603,13 @@ export function panelTimeGroup(v, { range = false, fine = false } = {}) {
     return edtfHasDays(v.e.edtf) && dates[0] === dates.at(-1) ? 'happened' : 'inside';
   }
   return v.e.start === v.e.end ? 'happened' : 'inside';
+}
+
+/** Metern (#1103): var händelsen ligger på en tidslinje på en meter (1 mm = 100 år), för djup tid. Talen i språkets format; "cirka" står i texten. */
+function metreRow(year) {
+  const { fromStart, fromNow } = metrePosition(year);
+  const nf = new Intl.NumberFormat(LANG).format;
+  return ui('detail.metre', { from: nf(fromStart), now: nf(fromNow) });
 }
 
 export class Panel {
@@ -1660,6 +1675,7 @@ export class Panel {
         ${unc}
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
         ${ago ? `<p class="scale-note ago-explain" id="detail-ago-help">${esc(ui('detail.yearsAgo', { year: formatYear(agoYear), n: agoN }))}</p>` : ''}
+        ${ago ? `<p class="scale-note" data-metre-row>${esc(metreRow(agoYear))}</p>` : ''}
         ${beforeTimelineStart(e) ? `<p class="scale-note">${esc(ui('detail.beforeScale', { year: formatYear(MIN_YEAR) }))}</p>` : ''}
         ${evidence.sources || srcLine(srcs, pending)}
         ${pending ? '' : howWeKnowRow(srcs, e.review, sourcesDisagree(e), this.howTour?.())}

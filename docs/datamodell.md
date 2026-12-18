@@ -811,12 +811,13 @@ Etapper får överlappa i tid (till exempel när en flotta delas); varje pågåe
 | `start`, `end` | Astronomiska år för fyndets datering. De anger aldrig gruppens uppkomst eller utdöende. Lika år är en ungefärlig tidsmarkör. Visa alltid dateringsförklaringen, särskilt vid minimiåldrar. Samma omräkning som i `spridning.json` nedan, 2001 minus uppgiven ålder i år, eller 1950 minus kalibrerat BP för Bawa Yawan. |
 | `place`, `find`, `dating` | Plats, vad som hittats och vad som faktiskt daterats, på sv, en, de, es och fr. |
 | `note` | Som i händelserna, med `kind`, `title` och `text`. Redovisa skilda dateringar öppet med `disagreement`. |
+| `size` | Valfritt (#3725): `height` och `mass`, vardera `lo`, `hi` (spannets ändar, cm och kg) och `n` (antal individer), `scope` (på fem språk: vad måtten gäller, ofta hela gruppen i studien och inte bara det valda fyndet) och `sources`. Alltid spann och uppskattat, aldrig ett genomsnitt. Saknas fältet visas "ingen uppgift"; inget mått hittas på. Nu: sapiens, neandertalare och *Homo erectus* ur Will m.fl. 2017 (tabell 3 och 4). |
 | `image` | `null` tills en bild är kontrollerad. Ingen ersättningsbild eller ansiktsrekonstruktion ingår. |
 | `sources`, `review` | Minst ett id i `sources.json` per post. Granskningen avser det valda fyndet. |
 
 ### Tabellen Arter (#3724)
 
-Temakortets knapp **Arter – tabell** öppnar en undervy i samma kort. Välj 2–4 poster; kolumnerna sorteras alfabetiskt på valt språk. Tabellen återanvänder `find`, `dating`, `place`, hela `note` och källorna per post. Källkonflikter är synliga direkt i cellen. Inga nya datafält, mått eller bilder tillkommer.
+Temakortets knapp **Arter – tabell** öppnar en undervy i samma kort. Välj 2–4 poster; kolumnerna sorteras alfabetiskt på valt språk. Tabellen återanvänder `find`, `dating`, `place`, hela `note` och källorna per post. Källkonflikter är synliga direkt i cellen. Raderna Längd och Vikt (#3725) visar `size` som text; arter utan `size` får "ingen uppgift". Konturer och referensfigur kommer senare.
 
 Tidsraden använder `start`/`end` för fynden och visar lika år som en punkt. Alla kolumner delar en axel, räknad ur hela temat: den äldsta dateringen avrundas utåt till en gällande siffra och den yngre kanten når minst det förhistoriska reglagets första skalbyte. Med nuvarande data blir det 300 000–10 000 f.Kr. Axelns ändar ändras inte med urvalet. Dateringsförklaringen och osäkerheten står kvar som text; markeringarna beskriver inte arternas hela existens.
 
