@@ -9752,6 +9752,14 @@
     {"id": "wp-new-york-state", "title": "New York (state) – Wikipedia", "url": "https://en.wikipedia.org/wiki/New_York_(state)", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-pedagogy-of-the-oppressed", "title": "Pedagogy of the Oppressed – Wikipedia", "url": "https://en.wikipedia.org/wiki/Pedagogy_of_the_Oppressed", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
     {"id": "wp-kumulipo", "title": "Kumulipo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kumulipo", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
-    {"id": "wp-hawaii", "title": "Hawaii – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hawaii", "license": "CC BY-SA 4.0", "checked": "2026-12-18"}
+    {"id": "wp-hawaii", "title": "Hawaii – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hawaii", "license": "CC BY-SA 4.0", "checked": "2026-12-18"},
+    { "id": "wp-guangdong", "title": "Guangdong – Wikipedia", "url": "https://en.wikipedia.org/wiki/Guangdong", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-zhejiang", "title": "Zhejiang – Wikipedia", "url": "https://en.wikipedia.org/wiki/Zhejiang", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-shaanxi", "title": "Shaanxi – Wikipedia", "url": "https://en.wikipedia.org/wiki/Shaanxi", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-henan", "title": "Henan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Henan", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-hubei", "title": "Hubei – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hubei", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-fukuoka-prefecture", "title": "Fukuoka Prefecture – Wikipedia", "url": "https://en.wikipedia.org/wiki/Fukuoka_Prefecture", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-nagasaki-prefecture", "title": "Nagasaki Prefecture – Wikipedia", "url": "https://en.wikipedia.org/wiki/Nagasaki_Prefecture", "license": "CC BY-SA 4.0", "checked": "2026-12-18" },
+    { "id": "wp-tokyo", "title": "Tokyo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tokyo", "license": "CC BY-SA 4.0", "checked": "2026-12-18" }
   ]
 }
