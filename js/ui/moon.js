@@ -16,6 +16,7 @@
 // tillbaka oförändrade när man går tillbaka till jorden.
 import { t, formatYear, formatEventTime, pluralUi, reviewLabel, spaceKey } from '../model.js';
 import { ui, LANG, langAttr, textLang } from '../i18n.js';
+import { journeyHtml, wireJourney } from './farden.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NUM_LOCALE = LANG === 'en' ? 'en-GB' : LANG;
@@ -64,7 +65,8 @@ export class MoonView {
    * Öppna månvyn för händelsen e med posten item och kartan map (maps[item.body] i data/rymd.json). year är jordens år som visas
    * (tidslinjen styr oförändrat, beslutet punkt 4). opener är knappen som fokus går tillbaka till (eller en funktion som hittar den).
    */
-  open({ event: e, item, map, year, opener }) {
+  open({ event: e, item, map, year, opener, journey = null }) {
+    this.journey?.stop(); // en färd som spelades för en annan händelse (#2607)
     this.opener = opener;
     this.eventId = e.id;
     const pos = mapPosition(item.coord, map.bounds);
@@ -104,11 +106,15 @@ export class MoonView {
       </ul>
       <p class="moon-summary"${langAttr(item.summary)}>${esc(t(item.summary))}</p>
       <p class="moon-note">${esc(ui(k('space.noTime')))}</p>
+      ${journey ? journeyHtml(journey, (journey.sources ?? []).map(id => this.srcById[id] && { ...this.srcById[id], id }).filter(Boolean)) : ''}
       <details class="detail-about">
         <summary>${esc(sourcesHeading)} · ${esc(review)}</summary>
         <p class="moon-credit">${esc(credit)}</p>
         <div class="src">${esc(ui('detail.source'))} ${srcs.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ') || esc(ui('detail.sourceMissing'))}</div>
       </details>`;
+    // Färden (#2607): stegen, markören och Spela färden kopplas; texten läses upp i dialogens aria-live-rad
+    const jn = this.body.querySelector('[data-journey]');
+    this.journey = jn && journey ? wireJourney(jn, journey, text => this.say(text)) : null;
     // Kartan laddas först nu (lazy). Fel eller offline: en lugn text, och listan och Tillbaka till jorden fungerar ändå
     const img = this.body.querySelector('.moon-img'), loading = this.body.querySelector('[data-moon-loading]');
     const frame = this.body.querySelector('.moon-frame');
@@ -151,6 +157,7 @@ export class MoonView {
   close(refocus = true) {
     if (this.root.hidden) return;
     this.root.hidden = true;
+    this.journey?.stop();
     this.app?.classList.remove('moon-open');
     this.live.textContent = '';
     const img = this.body.querySelector('.moon-img');

@@ -4866,3 +4866,38 @@ span.theme-event:hover { background: none; outline: none; }
   background: linear-gradient(145deg, color-mix(in srgb, var(--sym-color, var(--brass)) 72%, var(--night-2)), color-mix(in srgb, var(--sym-color, var(--brass)) 38%, var(--night))); }
 .detail-symbol img { width: 56px; height: 56px; object-fit: contain; opacity: .85; }
 .detail-symbol-badge { position: absolute; left: 6px; top: 6px; padding: 3px 6px; border-radius: 3px; font: 600 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment); background: rgba(10,15,28,.72); }
+/* Färden (#2607): schematisk bana i månvyns dialog (js/ui/farden.js). Färger ur variablerna; toningen av markören stängs av med .calm
+   (regeln om transition-duration ovan) och prefers-reduced-motion. */
+.journey { margin: 16px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sheet-body .journey-title { margin: 0 0 8px; }
+.jn-figure { margin: 0; }
+.jn-svg { display: block; width: 100%; height: auto; max-height: 240px; background: var(--night); border: 1px solid var(--line); border-radius: 6px; }
+.jn-earth { fill: var(--ocean); stroke: var(--land); stroke-width: 2; }
+.jn-moon { fill: var(--parchment-dim); stroke: var(--parchment); stroke-width: 1.5; }
+.jn-orbit { fill: none; stroke: var(--control-line); stroke-width: 1; stroke-dasharray: 3 4; }
+.jn-path { fill: none; stroke-width: 2; stroke-dasharray: 6 5; }
+.jn-out { stroke: var(--brass); }
+.jn-back { stroke: var(--brass-light); }
+.jn-label { fill: var(--parchment); font: 500 11px var(--f-mono); }
+.jn-dot { fill: var(--night-3); stroke: var(--control-line); stroke-width: 1.5; }
+.jn-dot.on { fill: var(--brass); stroke: var(--night); }
+.jn-marker { transition: transform .7s ease-in-out; pointer-events: none; }
+.jn-ring { fill: none; stroke: var(--brass-light); stroke-width: 2; }
+.jn-core { fill: var(--parchment); stroke: var(--night); stroke-width: 1.5; }
+.jn-caption { margin: 6px 0 0; color: var(--parchment-dim); font-size: .85rem; line-height: 1.4; }
+.journey .jn-steps { list-style: none; margin-left: 0; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; }
+.jn-step { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--control-line); border-radius: 999px; background: var(--night-2); color: var(--parchment); font: inherit; font-size: .88rem; cursor: pointer; }
+.jn-step.done { border-color: var(--brass-deep); }
+.jn-step.on { border-color: var(--brass); background: var(--night-3); box-shadow: inset 0 0 0 1px var(--brass); }
+.jn-step:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.jn-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--night-3); font: 600 11px var(--f-mono); }
+.jn-step.on .jn-n { background: var(--brass); color: var(--night); }
+.jn-card { padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--night-2); outline: none; }
+.jn-when { margin: 0 0 4px; color: var(--brass-light); font: 500 12.5px/1.4 var(--f-mono); }
+.jn-text { margin: 0; line-height: 1.5; }
+.jn-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.jn-nav .chip-btn { min-height: 44px; }
+.jn-nav .chip-btn:disabled { opacity: .5; cursor: default; }
+.jn-note, .jn-src { margin: 8px 0 0; color: var(--parchment-dim); font-size: .85rem; line-height: 1.45; overflow-wrap: anywhere; }
+.jn-src a { color: var(--brass); }
+@media (prefers-reduced-motion: reduce) { .jn-marker { transition: none; } }
