@@ -39399,7 +39399,8 @@
    "modernState": true,
    "name": {
     "sv": "Venezuela",
-    "en": "Venezuela"
+    "en": "Venezuela",
+    "de": "Venezuela"
    },
    "color": "#8a4ab0",
    "from": 1811,
@@ -39410,7 +39411,8 @@
      "id": "venezuela",
      "name": {
       "sv": "Venezuela",
-      "en": "Venezuela"
+      "en": "Venezuela",
+      "de": "Venezuela"
      },
      "sources": [
       "cliopatria"
@@ -39421,47 +39423,56 @@
    "facts": {
     "summary": {
      "sv": "Venezuela är en förbundsrepublik på Sydamerikas nordkust med huvudstaden Caracas. Landet förklarade sig självständigt från Spanien 1811 och blev en egen stat 1830.",
-     "en": "Venezuela is a federal republic on South America’s north coast with Caracas as its capital. The country declared independence from Spain in 1811 and became a state of its own in 1830."
+     "en": "Venezuela is a federal republic on South America’s north coast with Caracas as its capital. The country declared independence from Spain in 1811 and became a state of its own in 1830.",
+     "de": "Venezuela ist eine Bundesrepublik an der Nordküste Südamerikas mit der Hauptstadt Caracas. Das Land erklärte sich 1811 von Spanien unabhängig und wurde 1830 ein eigener Staat."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Spanien koloniserade området från 1522, mot ursprungsfolkens motstånd. Venezuela var 1811 ett av de första spanskamerikanska områdena som förklarade sig självständigt, och det ingick sedan i Storcolombia. Landet blev en helt självständig stat 1830.",
-       "en": "Spain colonised the area from 1522, against the resistance of Indigenous peoples. Venezuela was in 1811 one of the first Spanish American areas to declare independence, and it was then part of Gran Colombia. The country became a fully independent state in 1830."
+       "en": "Spain colonised the area from 1522, against the resistance of Indigenous peoples. Venezuela was in 1811 one of the first Spanish American areas to declare independence, and it was then part of Gran Colombia. The country became a fully independent state in 1830.",
+       "de": "Spanien kolonisierte das Gebiet ab 1522 gegen den Widerstand der indigenen Völker. Venezuela war 1811 eines der ersten spanischamerikanischen Gebiete, die ihre Unabhängigkeit erklärten, und gehörte danach zu Großkolumbien. 1830 wurde das Land ein völlig unabhängiger Staat."
       }
      },
      {
       "label": {
        "sv": "Diktaturer och demokrati",
-       "en": "Dictatorships and democracy"
+       "en": "Dictatorships and democracy",
+       "de": "Diktaturen und Demokratie"
       },
       "text": {
        "sv": "Under 1800-talet dominerades landet av regionala militärdiktatorer, ända in på 1900-talet. Från 1958 hade det demokratiska regeringar, som ett undantag i en region med militärdiktaturer.",
-       "en": "During the 19th century the country was dominated by regional military dictators, well into the 20th century. From 1958 it had democratic governments, as an exception in a region of military dictatorships."
+       "en": "During the 19th century the country was dominated by regional military dictators, well into the 20th century. From 1958 it had democratic governments, as an exception in a region of military dictatorships.",
+       "de": "Im 19. Jahrhundert wurde das Land von regionalen Militärdiktatoren beherrscht, bis weit in das 20. Jahrhundert hinein. Ab 1958 hatte es demokratische Regierungen, als Ausnahme in einer Region mit Militärdiktaturen."
       }
      },
      {
       "label": {
        "sv": "Kriser",
-       "en": "Crises"
+       "en": "Crises",
+       "de": "Krisen"
       },
       "text": {
        "sv": "Ekonomiska chocker på 1980- och 1990-talen ledde till kravallerna Caracazo 1989 och två kuppförsök 1992. Hugo Chávez valdes 1998, och en ny grundlag skrevs 1999. Valen 2013, 2018 och 2024 var omstridda.",
-       "en": "Economic shocks in the 1980s and 1990s led to the Caracazo riots in 1989 and two coup attempts in 1992. Hugo Chávez was elected in 1998, and a new constitution was written in 1999. The elections of 2013, 2018 and 2024 were disputed."
+       "en": "Economic shocks in the 1980s and 1990s led to the Caracazo riots in 1989 and two coup attempts in 1992. Hugo Chávez was elected in 1998, and a new constitution was written in 1999. The elections of 2013, 2018 and 2024 were disputed.",
+       "de": "Wirtschaftliche Schocks in den 1980er und 1990er Jahren führten 1989 zu den Caracazo-Unruhen und 1992 zu zwei Putschversuchen. Hugo Chávez wurde 1998 gewählt, und 1999 wurde eine neue Verfassung geschrieben. Die Wahlen 2013, 2018 und 2024 waren umstritten."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Caracas. Ytan är 912 050 km².",
-       "en": "Caracas. The area is 912,050 km²."
+       "en": "Caracas. The area is 912,050 km².",
+       "de": "Caracas. Die Fläche beträgt 912.050 km²."
       }
      }
     ],
@@ -39470,15 +39481,18 @@
       "year": 1811,
       "label": {
        "sv": "1811",
-       "en": "1811"
+       "en": "1811",
+       "de": "1811"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Venezuela förklarar sig självständigt från Spanien.",
-       "en": "Venezuela declares independence from Spain."
+       "en": "Venezuela declares independence from Spain.",
+       "de": "Venezuela erklärt sich von Spanien unabhängig."
       },
       "sources": [
        "wp-venezuela"
@@ -39488,37 +39502,44 @@
       "year": 1830,
       "label": {
        "sv": "1830",
-       "en": "1830"
+       "en": "1830",
+       "de": "1830"
       },
       "title": {
        "sv": "En egen stat",
-       "en": "A state of its own"
+       "en": "A state of its own",
+       "de": "Ein eigener Staat"
       },
       "text": {
        "sv": "Venezuela lämnar Storcolombia och blir helt självständigt.",
-       "en": "Venezuela leaves Gran Colombia and becomes fully independent."
+       "en": "Venezuela leaves Gran Colombia and becomes fully independent.",
+       "de": "Venezuela verlässt Großkolumbien und wird völlig unabhängig."
       },
       "sources": [
        "wp-venezuela"
       ],
       "mapNote": {
        "sv": "Kartan visar landet från 1834.",
-       "en": "The map shows the country from 1834."
+       "en": "The map shows the country from 1834.",
+       "de": "Die Karte zeigt das Land ab 1834."
       }
      },
      {
       "year": 1958,
       "label": {
        "sv": "1958",
-       "en": "1958"
+       "en": "1958",
+       "de": "1958"
       },
       "title": {
        "sv": "Demokratin",
-       "en": "Democracy"
+       "en": "Democracy",
+       "de": "Die Demokratie"
       },
       "text": {
        "sv": "En rad demokratiska regeringar börjar.",
-       "en": "A series of democratic governments begins."
+       "en": "A series of democratic governments begins.",
+       "de": "Eine Reihe demokratischer Regierungen beginnt."
       },
       "sources": [
        "wp-venezuela"
@@ -39528,15 +39549,18 @@
       "year": 1998,
       "label": {
        "sv": "1998",
-       "en": "1998"
+       "en": "1998",
+       "de": "1998"
       },
       "title": {
        "sv": "Chávez",
-       "en": "Chávez"
+       "en": "Chávez",
+       "de": "Chávez"
       },
       "text": {
        "sv": "Hugo Chávez väljs till president, och den bolivarianska revolutionen börjar.",
-       "en": "Hugo Chávez is elected president, and the Bolivarian Revolution begins."
+       "en": "Hugo Chávez is elected president, and the Bolivarian Revolution begins.",
+       "de": "Hugo Chávez wird zum Präsidenten gewählt, und die Bolivarische Revolution beginnt."
       },
       "sources": [
        "wp-venezuela"
@@ -39545,7 +39569,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger 1811 och 1830. Kartan visar landet 1811 och 1814 och sedan från 1834.",
-     "en": "The source gives 1811 and 1830. The map shows the country in 1811 and 1814 and then from 1834."
+     "en": "The source gives 1811 and 1830. The map shows the country in 1811 and 1814 and then from 1834.",
+     "de": "Die Quelle nennt 1811 und 1830. Die Karte zeigt das Land 1811 und 1814 und dann ab 1834."
     },
     "sources": [
      "wp-venezuela"
@@ -39556,7 +39581,8 @@
     {
      "name": {
       "sv": "Caracas",
-      "en": "Caracas"
+      "en": "Caracas",
+      "de": "Caracas"
      },
      "wikidata": "Q1533",
      "at": [
@@ -39575,7 +39601,8 @@
    "modernState": true,
    "name": {
     "sv": "Ecuador",
-    "en": "Ecuador"
+    "en": "Ecuador",
+    "de": "Ecuador"
    },
    "color": "#3a9ab0",
    "from": 1834,
@@ -39620,7 +39647,8 @@
      "id": "ecuador",
      "name": {
       "sv": "Ecuador",
-      "en": "Ecuador"
+      "en": "Ecuador",
+      "de": "Ecuador"
      },
      "sources": [
       "cliopatria"
@@ -39631,47 +39659,56 @@
    "facts": {
     "summary": {
      "sv": "Ecuador är en republik i nordvästra Sydamerika med huvudstaden Quito, och omfattar också Galápagosöarna. Landet blev självständigt 1820 som en del av Storcolombia och en egen stat 13 maj 1830.",
-     "en": "Ecuador is a republic in north-western South America with Quito as its capital, and also comprises the Galápagos Islands. The country became independent in 1820 as part of Gran Colombia and a state of its own on 13 May 1830."
+     "en": "Ecuador is a republic in north-western South America with Quito as its capital, and also comprises the Galápagos Islands. The country became independent in 1820 as part of Gran Colombia and a state of its own on 13 May 1830.",
+     "de": "Ecuador ist eine Republik im Nordwesten Südamerikas mit der Hauptstadt Quito und umfasst auch die Galápagos-Inseln. Das Land wurde 1820 als Teil Großkolumbiens unabhängig und am 13. Mai 1830 ein eigener Staat."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Ursprungsfolken i området blev en del av Inkariket på 1400-talet, och Spanien koloniserade det på 1500-talet. Ecuador blev självständigt 1820 som en del av Storcolombia och bröt sig loss 13 maj 1830. Den förste presidenten var general Juan José Flores.",
-       "en": "The Indigenous peoples of the area became part of the Inca Empire in the 15th century, and Spain colonised it in the 16th century. Ecuador became independent in 1820 as part of Gran Colombia and broke away on 13 May 1830. The first president was General Juan José Flores."
+       "en": "The Indigenous peoples of the area became part of the Inca Empire in the 15th century, and Spain colonised it in the 16th century. Ecuador became independent in 1820 as part of Gran Colombia and broke away on 13 May 1830. The first president was General Juan José Flores.",
+       "de": "Die indigenen Völker des Gebiets wurden im 15. Jahrhundert Teil des Inkareichs, und Spanien kolonisierte es im 16. Jahrhundert. Ecuador wurde 1820 als Teil Großkolumbiens unabhängig und löste sich am 13. Mai 1830 los. Erster Präsident war General Juan José Flores."
       }
      },
      {
       "label": {
        "sv": "Naturens rättigheter",
-       "en": "Rights of nature"
+       "en": "Rights of nature",
+       "de": "Rechte der Natur"
       },
       "text": {
        "sv": "Grundlagen från 2008 var den första i världen som gav naturen rättigheter som går att kräva ut i domstol.",
-       "en": "The constitution of 2008 was the first in the world to give nature rights that can be enforced in court."
+       "en": "The constitution of 2008 was the first in the world to give nature rights that can be enforced in court.",
+       "de": "Die Verfassung von 2008 war die erste der Welt, die der Natur Rechte gab, die vor Gericht eingeklagt werden können."
       }
      },
      {
       "label": {
        "sv": "Folk och språk",
-       "en": "Peoples and languages"
+       "en": "Peoples and languages",
+       "de": "Völker und Sprachen"
       },
       "text": {
        "sv": "De flesta är mestiser. Spanska är officiellt språk, och 13 inhemska språk är erkända, bland dem quechua och shuar.",
-       "en": "Most are mestizos. Spanish is the official language, and 13 indigenous languages are recognised, among them Quechua and Shuar."
+       "en": "Most are mestizos. Spanish is the official language, and 13 indigenous languages are recognised, among them Quechua and Shuar.",
+       "de": "Die meisten sind Mestizen. Spanisch ist Amtssprache, und 13 indigene Sprachen sind anerkannt, darunter Quechua und Shuar."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Quito. Den största staden är Guayaquil.",
-       "en": "Quito. The largest city is Guayaquil."
+       "en": "Quito. The largest city is Guayaquil.",
+       "de": "Quito. Die größte Stadt ist Guayaquil."
       }
      },
      {
@@ -39696,15 +39733,18 @@
       "year": 1820,
       "label": {
        "sv": "1820",
-       "en": "1820"
+       "en": "1820",
+       "de": "1820"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Ecuador blir självständigt som en del av Storcolombia.",
-       "en": "Ecuador becomes independent as part of Gran Colombia."
+       "en": "Ecuador becomes independent as part of Gran Colombia.",
+       "de": "Ecuador wird als Teil Großkolumbiens unabhängig."
       },
       "sources": [
        "wp-ecuador"
@@ -39714,37 +39754,44 @@
       "year": 1830,
       "label": {
        "sv": "1830",
-       "en": "1830"
+       "en": "1830",
+       "de": "1830"
       },
       "title": {
        "sv": "En egen stat",
-       "en": "A state of its own"
+       "en": "A state of its own",
+       "de": "Ein eigener Staat"
       },
       "text": {
        "sv": "Ecuador lämnar Storcolombia 13 maj 1830.",
-       "en": "Ecuador leaves Gran Colombia on 13 May 1830."
+       "en": "Ecuador leaves Gran Colombia on 13 May 1830.",
+       "de": "Ecuador verlässt Großkolumbien am 13. Mai 1830."
       },
       "sources": [
        "wp-ecuador"
       ],
       "mapNote": {
        "sv": "Kartan visar landet från 1834.",
-       "en": "The map shows the country from 1834."
+       "en": "The map shows the country from 1834.",
+       "de": "Die Karte zeigt das Land ab 1834."
       }
      },
      {
       "year": 2008,
       "label": {
        "sv": "2008",
-       "en": "2008"
+       "en": "2008",
+       "de": "2008"
       },
       "title": {
        "sv": "Grundlagen",
-       "en": "The constitution"
+       "en": "The constitution",
+       "de": "Die Verfassung"
       },
       "text": {
        "sv": "Den nya grundlagen ger naturen rättigheter.",
-       "en": "The new constitution gives nature rights."
+       "en": "The new constitution gives nature rights.",
+       "de": "Die neue Verfassung gibt der Natur Rechte."
       },
       "sources": [
        "wp-ecuador"
@@ -39753,7 +39800,8 @@
     ],
     "mapNote": {
      "sv": "Källan anger 13 maj 1830. Kartan visar landet från 1834.",
-     "en": "The source gives 13 May 1830. The map shows the country from 1834."
+     "en": "The source gives 13 May 1830. The map shows the country from 1834.",
+     "de": "Die Quelle nennt den 13. Mai 1830. Die Karte zeigt das Land ab 1834."
     },
     "sources": [
      "wp-ecuador",
@@ -39765,7 +39813,8 @@
     {
      "name": {
       "sv": "Quito",
-      "en": "Quito"
+      "en": "Quito",
+      "de": "Quito"
      },
      "wikidata": "Q2900",
      "at": [
@@ -39784,7 +39833,8 @@
    "modernState": true,
    "name": {
     "sv": "Haiti",
-    "en": "Haiti"
+    "en": "Haiti",
+    "de": "Haiti"
    },
    "color": "#3a5ab0",
    "from": 1792,
@@ -39795,7 +39845,8 @@
      "id": "saint-domingue",
      "name": {
       "sv": "Saint-Domingue under revolutionen",
-      "en": "Saint-Domingue during the revolution"
+      "en": "Saint-Domingue during the revolution",
+      "de": "Saint-Domingue während der Revolution"
      },
      "sources": [
       "cliopatria"
@@ -39806,7 +39857,8 @@
      "id": "haiti-1805",
      "name": {
       "sv": "Haiti 1805–1915",
-      "en": "Haiti 1805–1915"
+      "en": "Haiti 1805–1915",
+      "de": "Haiti 1805–1915"
      },
      "sources": [
       "cliopatria"
@@ -39817,7 +39869,8 @@
      "id": "haiti",
      "name": {
       "sv": "Haiti",
-      "en": "Haiti"
+      "en": "Haiti",
+      "de": "Haiti"
      },
      "sources": [
       "cliopatria"
@@ -39828,47 +39881,56 @@
    "facts": {
     "summary": {
      "sv": "Haiti ligger på västra delen av ön Hispaniola, med huvudstaden Port-au-Prince. Haitiska revolutionen 1791–1804 gjorde landet till den enda stat i historien som skapats genom ett slavuppror.",
-     "en": "Haiti lies on the western part of the island of Hispaniola, with Port-au-Prince as its capital. The Haitian Revolution of 1791–1804 made the country the only state in history created through a slave uprising."
+     "en": "Haiti lies on the western part of the island of Hispaniola, with Port-au-Prince as its capital. The Haitian Revolution of 1791–1804 made the country the only state in history created through a slave uprising.",
+     "de": "Haiti liegt im westlichen Teil der Insel Hispaniola, mit der Hauptstadt Port-au-Prince. Die Haitianische Revolution 1791–1804 machte das Land zum einzigen Staat der Geschichte, der durch einen Sklavenaufstand entstanden ist."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Ön beboddes av taínofolket. Columbus grundade La Navidad 1492, och ön hörde till Spanien tills västra delen avträddes till Frankrike 1697 och blev plantagekolonin Saint-Domingue. Ledarna för revolutionen utropade självständigheten 1 januari 1804, och Dessalines blev kejsare.",
-       "en": "The island was inhabited by the Taíno people. Columbus founded La Navidad in 1492, and the island belonged to Spain until the western part was ceded to France in 1697 and became the plantation colony of Saint-Domingue. The leaders of the revolution proclaimed independence on 1 January 1804, and Dessalines became emperor."
+       "en": "The island was inhabited by the Taíno people. Columbus founded La Navidad in 1492, and the island belonged to Spain until the western part was ceded to France in 1697 and became the plantation colony of Saint-Domingue. The leaders of the revolution proclaimed independence on 1 January 1804, and Dessalines became emperor.",
+       "de": "Die Insel wurde vom Volk der Taíno bewohnt. Kolumbus gründete 1492 La Navidad, und die Insel gehörte zu Spanien, bis der westliche Teil 1697 an Frankreich abgetreten wurde und zur Plantagenkolonie Saint-Domingue wurde. Die Anführer der Revolution riefen am 1. Januar 1804 die Unabhängigkeit aus, und Dessalines wurde Kaiser."
       }
      },
      {
       "label": {
        "sv": "1800-talet",
-       "en": "The 19th century"
+       "en": "The 19th century",
+       "de": "Das 19. Jahrhundert"
       },
       "text": {
        "sv": "Den nya staten var först ett kejsardöme, delades sedan i två och enades igen 1820. Faustin Soulouque grundade ett andra kejsardöme innan republiken återkom 1859. Landet led under politisk oro, isolering och en förlamande skuld till Frankrike.",
-       "en": "The new state was at first an empire, was then divided in two and reunited in 1820. Faustin Soulouque founded a second empire before the republic returned in 1859. The country suffered from political unrest, isolation and a crippling debt to France."
+       "en": "The new state was at first an empire, was then divided in two and reunited in 1820. Faustin Soulouque founded a second empire before the republic returned in 1859. The country suffered from political unrest, isolation and a crippling debt to France.",
+       "de": "Der neue Staat war zunächst ein Kaiserreich, wurde dann in zwei Teile geteilt und 1820 wieder vereint. Faustin Soulouque gründete ein zweites Kaiserreich, bevor 1859 die Republik zurückkehrte. Das Land litt unter politischer Unruhe, Isolation und einer lähmenden Schuld an Frankreich."
       }
      },
      {
       "label": {
        "sv": "1900-talet och i dag",
-       "en": "The 20th century and today"
+       "en": "The 20th century and today",
+       "de": "Das 20. Jahrhundert und heute"
       },
       "text": {
        "sv": "USA ockuperade Haiti 1915–1934, och familjen Duvalier styrde som diktatorer 1957–1986. En jordbävning och ett koleraurbrott drabbade landet på 2010-talet. Presidentposten har varit tom sedan mordet på Jovenel Moïse i juli 2021.",
-       "en": "The United States occupied Haiti in 1915–1934, and the Duvalier family ruled as dictators in 1957–1986. An earthquake and a cholera outbreak struck the country in the 2010s. The presidency has been vacant since the murder of Jovenel Moïse in July 2021."
+       "en": "The United States occupied Haiti in 1915–1934, and the Duvalier family ruled as dictators in 1957–1986. An earthquake and a cholera outbreak struck the country in the 2010s. The presidency has been vacant since the murder of Jovenel Moïse in July 2021.",
+       "de": "Die USA besetzten Haiti 1915–1934, und die Familie Duvalier regierte 1957–1986 als Diktatoren. In den 2010er Jahren trafen ein Erdbeben und ein Choleraausbruch das Land. Das Präsidentenamt ist seit der Ermordung von Jovenel Moïse im Juli 2021 unbesetzt."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "de": "Hauptstadt"
       },
       "text": {
        "sv": "Port-au-Prince.",
-       "en": "Port-au-Prince."
+       "en": "Port-au-Prince.",
+       "de": "Port-au-Prince."
       }
      }
     ],
@@ -39877,15 +39939,18 @@
       "year": 1791,
       "label": {
        "sv": "1791",
-       "en": "1791"
+       "en": "1791",
+       "de": "1791"
       },
       "title": {
        "sv": "Revolutionen",
-       "en": "The Revolution"
+       "en": "The Revolution",
+       "de": "Die Revolution"
       },
       "text": {
        "sv": "Slavupproret i Saint-Domingue inleder revolutionen.",
-       "en": "The slave uprising in Saint-Domingue begins the revolution."
+       "en": "The slave uprising in Saint-Domingue begins the revolution.",
+       "de": "Der Sklavenaufstand in Saint-Domingue leitet die Revolution ein."
       },
       "sources": [
        "wp-haiti",
@@ -39899,15 +39964,18 @@
       "year": 1804,
       "label": {
        "sv": "1804",
-       "en": "1804"
+       "en": "1804",
+       "de": "1804"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Haiti förklarar sig självständigt 1 januari 1804.",
-       "en": "Haiti declares independence on 1 January 1804."
+       "en": "Haiti declares independence on 1 January 1804.",
+       "de": "Haiti erklärt sich am 1. Januar 1804 unabhängig."
       },
       "sources": [
        "wp-haiti"
@@ -39920,37 +39988,44 @@
       "year": 1915,
       "label": {
        "sv": "1915",
-       "en": "1915"
+       "en": "1915",
+       "de": "1915"
       },
       "title": {
        "sv": "USA:s ockupation",
-       "en": "The US occupation"
+       "en": "The US occupation",
+       "de": "Die Besetzung durch die USA"
       },
       "text": {
        "sv": "USA ockuperar Haiti till 1934.",
-       "en": "The United States occupies Haiti until 1934."
+       "en": "The United States occupies Haiti until 1934.",
+       "de": "Die USA besetzen Haiti bis 1934."
       },
       "sources": [
        "wp-haiti"
       ],
       "mapNote": {
        "sv": "Kartan saknar Haiti 1916–1935.",
-       "en": "The map lacks Haiti in 1916–1935."
+       "en": "The map lacks Haiti in 1916–1935.",
+       "de": "Die Karte zeigt Haiti 1916–1935 nicht."
       }
      },
      {
       "year": 1957,
       "label": {
        "sv": "1957",
-       "en": "1957"
+       "en": "1957",
+       "de": "1957"
       },
       "title": {
        "sv": "Duvalier",
-       "en": "Duvalier"
+       "en": "Duvalier",
+       "de": "Duvalier"
       },
       "text": {
        "sv": "Familjen Duvalier styr som diktatorer till 1986.",
-       "en": "The Duvalier family rules as dictators until 1986."
+       "en": "The Duvalier family rules as dictators until 1986.",
+       "de": "Die Familie Duvalier regiert bis 1986 als Diktatoren."
       },
       "sources": [
        "wp-haiti"
@@ -39959,7 +40034,8 @@
     ],
     "mapNote": {
      "sv": "Kartan visar Saint-Domingue 1792–1802, Haiti 1805–1915 och från 1936. Åren 1822–1845 visar kartan ett större område, cirka 84 000 km² mot annars cirka 31 000 km².",
-     "en": "The map shows Saint-Domingue 1792–1802, Haiti 1805–1915 and from 1936. In 1822–1845 the map shows a larger area, about 84,000 km² compared with otherwise about 31,000 km²."
+     "en": "The map shows Saint-Domingue 1792–1802, Haiti 1805–1915 and from 1936. In 1822–1845 the map shows a larger area, about 84,000 km² compared with otherwise about 31,000 km².",
+     "de": "Die Karte zeigt Saint-Domingue 1792–1802, Haiti 1805–1915 und ab 1936. In den Jahren 1822–1845 zeigt die Karte ein größeres Gebiet, etwa 84.000 km² gegenüber sonst etwa 31.000 km²."
     },
     "sources": [
      "wp-haiti",
@@ -39971,7 +40047,8 @@
     {
      "name": {
       "sv": "Port-au-Prince",
-      "en": "Port-au-Prince"
+      "en": "Port-au-Prince",
+      "de": "Port-au-Prince"
      },
      "wikidata": "Q34261",
      "at": [
@@ -39990,7 +40067,8 @@
    "modernState": true,
    "name": {
     "sv": "Ukraina",
-    "en": "Ukraine"
+    "en": "Ukraine",
+    "de": "Ukraine"
    },
    "color": "#e0c040",
    "from": 1992,
@@ -40019,7 +40097,8 @@
      "id": "ukraina",
      "name": {
       "sv": "Ukraina",
-      "en": "Ukraine"
+      "en": "Ukraine",
+      "de": "Ukraine"
      },
      "sources": [
       "cliopatria"
@@ -40030,57 +40109,68 @@
    "facts": {
     "summary": {
      "sv": "Ukraina är en republik i östra Europa med Kyiv som huvudstad. Landet blev självständigt 1991, när Sovjetunionen upplöstes. År 2014 började kriget med Ryssland.",
-     "en": "Ukraine is a republic in Eastern Europe with Kyiv as its capital. The country became independent in 1991, when the Soviet Union was dissolved. In 2014 the war with Russia began."
+     "en": "Ukraine is a republic in Eastern Europe with Kyiv as its capital. The country became independent in 1991, when the Soviet Union was dissolved. In 2014 the war with Russia began.",
+     "de": "Die Ukraine ist eine Republik in Osteuropa mit Kiew als Hauptstadt. Das Land wurde 1991 unabhängig, als die Sowjetunion aufgelöst wurde. 2014 begann der Krieg mit Russland."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Ukrainska SSR:s högsta sovjet antog självständighetsförklaringen 24 augusti 1991. I en folkomröstning 1 december 1991 röstade över 90 procent för självständigheten. Polen och Kanada erkände landet först, 2 december, och Sovjetunionen upplöstes 26 december 1991.",
-       "en": "The Supreme Soviet of the Ukrainian SSR adopted the declaration of independence on 24 August 1991. In a referendum on 1 December 1991 over 90 per cent voted for independence. Poland and Canada were the first to recognise the country, on 2 December, and the Soviet Union was dissolved on 26 December 1991."
+       "en": "The Supreme Soviet of the Ukrainian SSR adopted the declaration of independence on 24 August 1991. In a referendum on 1 December 1991 over 90 per cent voted for independence. Poland and Canada were the first to recognise the country, on 2 December, and the Soviet Union was dissolved on 26 December 1991.",
+       "de": "Der Oberste Sowjet der Ukrainischen SSR verabschiedete die Unabhängigkeitserklärung am 24. August 1991. In einer Volksabstimmung am 1. Dezember 1991 stimmten über 90 Prozent für die Unabhängigkeit. Polen und Kanada erkannten das Land als Erste an, am 2. Dezember, und die Sowjetunion wurde am 26. Dezember 1991 aufgelöst."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "En semipresidentiell republik.",
-       "en": "A semi-presidential republic."
+       "en": "A semi-presidential republic.",
+       "de": "Eine semipräsidentielle Republik."
       }
      },
      {
       "label": {
        "sv": "Två revolutioner",
-       "en": "Two revolutions"
+       "en": "Two revolutions",
+       "de": "Zwei Revolutionen"
       },
       "text": {
        "sv": "Orangea revolutionen 2004–2005 följde på ett presidentval som enligt kritikerna var fullt av fusk. Revolutionen i februari 2014, i slutet av Euromajdanprotesterna, ledde till att parlamentet avsatte president Viktor Janukovytj.",
-       "en": "The Orange Revolution of 2004–2005 followed a presidential election that according to critics was full of fraud. The revolution in February 2014, at the end of the Euromaidan protests, led to parliament removing President Viktor Yanukovych."
+       "en": "The Orange Revolution of 2004–2005 followed a presidential election that according to critics was full of fraud. The revolution in February 2014, at the end of the Euromaidan protests, led to parliament removing President Viktor Yanukovych.",
+       "de": "Die Orangene Revolution 2004–2005 folgte auf eine Präsidentschaftswahl, die nach Ansicht von Kritikern voller Wahlfälschungen war. Die Revolution im Februar 2014, am Ende der Euromaidan-Proteste, führte dazu, dass das Parlament Präsident Wiktor Janukowytsch absetzte."
       }
      },
      {
       "label": {
        "sv": "Kriget med Ryssland",
-       "en": "The war with Russia"
+       "en": "The war with Russia",
+       "de": "Der Krieg mit Russland"
       },
       "text": {
        "sv": "Efter revolutionen 2014 ockuperade och annekterade Ryssland Krimhalvön, och i Donbas började ett krig mellan Ukraina och separatister med ryskt stöd. Den 24 februari 2022 inledde Ryssland en fullskalig invasion av Ukraina.",
-       "en": "After the revolution of 2014 Russia occupied and annexed the Crimean Peninsula, and in Donbas a war began between Ukraine and separatists with Russian support. On 24 February 2022 Russia launched a full-scale invasion of Ukraine."
+       "en": "After the revolution of 2014 Russia occupied and annexed the Crimean Peninsula, and in Donbas a war began between Ukraine and separatists with Russian support. On 24 February 2022 Russia launched a full-scale invasion of Ukraine.",
+       "de": "Nach der Revolution 2014 besetzte und annektierte Russland die Halbinsel Krim, und im Donbass begann ein Krieg zwischen der Ukraine und von Russland unterstützten Separatisten. Am 24. Februar 2022 begann Russland eine umfassende Invasion der Ukraine."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Kyiv. Ytan är 603 628 km² enligt Wikipedia och 603 550 km² enligt Wikidata.",
-       "en": "Kyiv. The area is 603,628 km² according to Wikipedia and 603,550 km² according to Wikidata."
+       "en": "Kyiv. The area is 603,628 km² according to Wikipedia and 603,550 km² according to Wikidata.",
+       "de": "Kiew. Die Fläche beträgt laut Wikipedia 603.628 km² und laut Wikidata 603.550 km²."
       }
      }
     ],
@@ -40089,15 +40179,18 @@
       "year": 1991,
       "label": {
        "sv": "1991",
-       "en": "1991"
+       "en": "1991",
+       "de": "1991"
       },
       "title": {
        "sv": "Självständigheten",
-       "en": "Independence"
+       "en": "Independence",
+       "de": "Die Unabhängigkeit"
       },
       "text": {
        "sv": "Ukrainska SSR:s högsta sovjet förklarar Ukraina självständigt 24 augusti 1991, med 346 röster mot 1. I folkomröstningen 1 december röstar över 90 procent ja, och 84 procent av de röstberättigade deltar.",
-       "en": "The Supreme Soviet of the Ukrainian SSR declares Ukraine independent on 24 August 1991, with 346 votes to 1. In the referendum on 1 December over 90 per cent vote yes, and 84 per cent of those entitled to vote take part."
+       "en": "The Supreme Soviet of the Ukrainian SSR declares Ukraine independent on 24 August 1991, with 346 votes to 1. In the referendum on 1 December over 90 per cent vote yes, and 84 per cent of those entitled to vote take part.",
+       "de": "Der Oberste Sowjet der Ukrainischen SSR erklärt die Ukraine am 24. August 1991 mit 346 gegen 1 Stimme für unabhängig. In der Volksabstimmung am 1. Dezember stimmen über 90 Prozent mit Ja, und 84 Prozent der Wahlberechtigten beteiligen sich."
       },
       "sources": [
        "wp-declaration-independence-ukraine",
@@ -40106,22 +40199,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Ukraina först från 1992. År 1991 räknar Cliopatria området till Sovjetunionen.",
-       "en": "The map shows Ukraine only from 1992. In 1991 Cliopatria counts the area as part of the Soviet Union."
+       "en": "The map shows Ukraine only from 1992. In 1991 Cliopatria counts the area as part of the Soviet Union.",
+       "de": "Die Karte zeigt die Ukraine erst ab 1992. Im Jahr 1991 zählt Cliopatria das Gebiet zur Sowjetunion."
       }
      },
      {
       "year": 2004,
       "label": {
        "sv": "2004",
-       "en": "2004"
+       "en": "2004",
+       "de": "2004"
       },
       "title": {
        "sv": "Orangea revolutionen",
-       "en": "The Orange Revolution"
+       "en": "The Orange Revolution",
+       "de": "Die Orangene Revolution"
       },
       "text": {
        "sv": "Efter den andra valomgången i presidentvalet 21 november 2004 mellan Viktor Jusjtjenko och Viktor Janukovytj protesterar människor mot valfusk. Högsta domstolen beslutar om ett omval, som hålls 26 december, och Jusjtjenko vinner med omkring 52 procent av rösterna.",
-       "en": "After the second round of the presidential election on 21 November 2004 between Viktor Yushchenko and Viktor Yanukovych, people protest against electoral fraud. The Supreme Court orders a rerun, which is held on 26 December, and Yushchenko wins with about 52 per cent of the votes."
+       "en": "After the second round of the presidential election on 21 November 2004 between Viktor Yushchenko and Viktor Yanukovych, people protest against electoral fraud. The Supreme Court orders a rerun, which is held on 26 December, and Yushchenko wins with about 52 per cent of the votes.",
+       "de": "Nach der zweiten Runde der Präsidentschaftswahl am 21. November 2004 zwischen Wiktor Juschtschenko und Wiktor Janukowytsch protestieren die Menschen gegen Wahlfälschung. Das Oberste Gericht ordnet eine Wiederholung an, die am 26. Dezember stattfindet, und Juschtschenko gewinnt mit etwa 52 Prozent der Stimmen."
       },
       "sources": [
        "wp-orange-revolution",
@@ -40132,15 +40229,18 @@
       "year": 2014,
       "label": {
        "sv": "feb 2014",
-       "en": "Feb 2014"
+       "en": "Feb 2014",
+       "de": "Feb. 2014"
       },
       "title": {
        "sv": "Revolutionen i februari",
-       "en": "The February revolution"
+       "en": "The February revolution",
+       "de": "Die Februarrevolution"
       },
       "text": {
        "sv": "Euromajdanprotesterna börjar i november 2013, när president Janukovytj plötsligt bestämmer sig för att inte skriva under associeringsavtalet med EU. I februari 2014 dödas många demonstranter av regeringens styrkor i Kyiv, och 22 februari röstar parlamentet för att avsätta Janukovytj.",
-       "en": "The Euromaidan protests begin in November 2013, when President Yanukovych suddenly decides not to sign the association agreement with the EU. In February 2014 many demonstrators are killed by government forces in Kyiv, and on 22 February parliament votes to remove Yanukovych."
+       "en": "The Euromaidan protests begin in November 2013, when President Yanukovych suddenly decides not to sign the association agreement with the EU. In February 2014 many demonstrators are killed by government forces in Kyiv, and on 22 February parliament votes to remove Yanukovych.",
+       "de": "Die Euromaidan-Proteste beginnen im November 2013, als Präsident Janukowytsch plötzlich beschließt, das Assoziierungsabkommen mit der EU nicht zu unterzeichnen. Im Februar 2014 werden in Kiew viele Demonstranten von Regierungskräften getötet, und am 22. Februar stimmt das Parlament dafür, Janukowytsch abzusetzen."
       },
       "sources": [
        "wp-revolution-of-dignity",
@@ -40151,15 +40251,18 @@
       "year": 2014,
       "label": {
        "sv": "mars 2014",
-       "en": "Mar 2014"
+       "en": "Mar 2014",
+       "de": "März 2014"
       },
       "title": {
        "sv": "Ryssland annekterar Krim",
-       "en": "Russia annexes Crimea"
+       "en": "Russia annexes Crimea",
+       "de": "Russland annektiert die Krim"
       },
       "text": {
        "sv": "Den 27 februari 2014 börjar ryska specialstyrkor utan gradbeteckningar ta kontroll över viktiga platser på Krim. Efter en folkomröstning som Wikipedia kallar illegitim införlivar Ryssland halvön 18 mars 2014. FN:s generalförsamling bekräftar i resolution 68/262 Ukrainas gränser, och Ukraina och många andra länder ser annekteringen som ett brott mot folkrätten.",
-       "en": "On 27 February 2014 Russian special forces without rank insignia begin to take control of key places in Crimea. After a referendum that Wikipedia calls illegitimate, Russia incorporates the peninsula on 18 March 2014. The UN General Assembly confirms Ukraine’s borders in Resolution 68/262, and Ukraine and many other countries regard the annexation as a violation of international law."
+       "en": "On 27 February 2014 Russian special forces without rank insignia begin to take control of key places in Crimea. After a referendum that Wikipedia calls illegitimate, Russia incorporates the peninsula on 18 March 2014. The UN General Assembly confirms Ukraine’s borders in Resolution 68/262, and Ukraine and many other countries regard the annexation as a violation of international law.",
+       "de": "Am 27. Februar 2014 beginnen russische Spezialkräfte ohne Rangabzeichen, wichtige Orte auf der Krim unter ihre Kontrolle zu bringen. Nach einem Referendum, das Wikipedia als illegitim bezeichnet, gliedert Russland die Halbinsel am 18. März 2014 ein. Die UN-Generalversammlung bestätigt in der Resolution 68/262 die Grenzen der Ukraine, und die Ukraine und viele andere Länder sehen die Annexion als Verstoß gegen das Völkerrecht."
       },
       "sources": [
        "wp-annexation-of-crimea",
@@ -40169,22 +40272,26 @@
       ],
       "mapNote": {
        "sv": "Gränsen är omstridd. Ryssland annekterade Krim 2014, men Sverige erkänner inte annekteringen och räknar Krim och Sevastopol till Ukraina. Kartan följer Sveriges officiella hållning enligt UD (kontrollerad 2026-11-06). Cliopatria räknar Krim också till Ryssland 2014–2023 och bara till Ryssland 2024.",
-       "en": "The border is disputed. Russia annexed Crimea in 2014, but Sweden does not recognise the annexation and counts Crimea and Sevastopol as part of Ukraine. The map follows Sweden’s official position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06). Cliopatria also counts Crimea as part of Russia in 2014–2023 and only as part of Russia in 2024."
+       "en": "The border is disputed. Russia annexed Crimea in 2014, but Sweden does not recognise the annexation and counts Crimea and Sevastopol as part of Ukraine. The map follows Sweden’s official position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06). Cliopatria also counts Crimea as part of Russia in 2014–2023 and only as part of Russia in 2024.",
+       "de": "Die Grenze ist umstritten. Russland annektierte 2014 die Krim, aber Schweden erkennt die Annexion nicht an und zählt die Krim und Sewastopol zur Ukraine. Die Karte folgt der offiziellen Haltung Schwedens laut dem schwedischen Außenministerium (UD) (geprüft am 6. November 2026). Cliopatria zählt die Krim in den Jahren 2014–2023 auch zu Russland und 2024 nur zu Russland."
       }
      },
      {
       "year": 2014,
       "label": {
        "sv": "april 2014",
-       "en": "Apr 2014"
+       "en": "Apr 2014",
+       "de": "Apr. 2014"
       },
       "title": {
        "sv": "Kriget i Donbas",
-       "en": "The war in Donbas"
+       "en": "The war in Donbas",
+       "de": "Der Krieg im Donbass"
       },
       "text": {
        "sv": "I april 2014 börjar paramilitära grupper med ryskt stöd ett uppror i östra Ukraina, och Ukrainas armé går till motangrepp. Rysslands militär deltar i hemlighet. Ett nytt vapenstillestånd, Minsk II, sluts 12 februari 2015. Omkring 14 000 människor dödas innan kriget 2022 går upp i den fullskaliga invasionen.",
-       "en": "In April 2014 paramilitary groups with Russian support begin an uprising in eastern Ukraine, and Ukraine’s army counterattacks. Russia’s military takes part in secret. A new ceasefire, Minsk II, is concluded on 12 February 2015. About 14,000 people are killed before the war escalates in 2022 into the full-scale invasion."
+       "en": "In April 2014 paramilitary groups with Russian support begin an uprising in eastern Ukraine, and Ukraine’s army counterattacks. Russia’s military takes part in secret. A new ceasefire, Minsk II, is concluded on 12 February 2015. About 14,000 people are killed before the war escalates in 2022 into the full-scale invasion.",
+       "de": "Im April 2014 beginnen paramilitärische Gruppen mit russischer Unterstützung einen Aufstand in der Ostukraine, und die Armee der Ukraine geht zum Gegenangriff über. Russlands Militär beteiligt sich heimlich. Am 12. Februar 2015 wird ein neuer Waffenstillstand, Minsk II, geschlossen. Etwa 14.000 Menschen werden getötet, bevor der Krieg 2022 in die umfassende Invasion übergeht."
       },
       "sources": [
        "wp-war-in-donbas"
@@ -40194,15 +40301,18 @@
       "year": 2022,
       "label": {
        "sv": "feb 2022",
-       "en": "Feb 2022"
+       "en": "Feb 2022",
+       "de": "Feb. 2022"
       },
       "title": {
        "sv": "Rysslands invasion",
-       "en": "Russia’s invasion"
+       "en": "Russia’s invasion",
+       "de": "Russlands Invasion"
       },
       "text": {
        "sv": "Den 24 februari 2022 anfaller Ryssland Ukraina, en kraftig upptrappning av kriget som började 2014. Ryska styrkor försöker inta Kyiv från norr, men 2 april är Kyiv och Kyiv oblast åter under ukrainsk kontroll.",
-       "en": "On 24 February 2022 Russia attacks Ukraine, a sharp escalation of the war that began in 2014. Russian forces try to take Kyiv from the north, but by 2 April Kyiv and Kyiv Oblast are again under Ukrainian control."
+       "en": "On 24 February 2022 Russia attacks Ukraine, a sharp escalation of the war that began in 2014. Russian forces try to take Kyiv from the north, but by 2 April Kyiv and Kyiv Oblast are again under Ukrainian control.",
+       "de": "Am 24. Februar 2022 greift Russland die Ukraine an, eine starke Eskalation des 2014 begonnenen Krieges. Russische Kräfte versuchen, Kiew vom Norden her einzunehmen, doch am 2. April stehen Kiew und das Gebiet Kiew wieder unter ukrainischer Kontrolle."
       },
       "sources": [
        "wp-russian-invasion-ukraine",
@@ -40218,15 +40328,18 @@
       "year": 2022,
       "label": {
        "sv": "sep 2022",
-       "en": "Sep 2022"
+       "en": "Sep 2022",
+       "de": "Sept. 2022"
       },
       "title": {
        "sv": "Annekteringen av fyra provinser",
-       "en": "The annexation of four provinces"
+       "en": "The annexation of four provinces",
+       "de": "Die Annexion von vier Provinzen"
       },
       "text": {
        "sv": "Den 30 september 2022 förklarar Ryssland ensidigt att det annekterar Donetsk, Luhansk, Zaporizjzja och Cherson oblast, efter folkomröstningar som de ryska ockupationsmyndigheterna har ordnat. Ryssland kontrollerar inte någon av provinserna helt. Annekteringen erkänns inte av omvärlden, utom av Nordkorea, och 143 av FN:s medlemsländer fördömer den som olaglig.",
-       "en": "On 30 September 2022 Russia unilaterally declares that it is annexing the Donetsk, Luhansk, Zaporizhzhia and Kherson oblasts, after referendums organised by the Russian occupation authorities. Russia does not control any of the provinces completely. The annexation is not recognised by the rest of the world, except by North Korea, and 143 of the UN’s member states condemn it as illegal."
+       "en": "On 30 September 2022 Russia unilaterally declares that it is annexing the Donetsk, Luhansk, Zaporizhzhia and Kherson oblasts, after referendums organised by the Russian occupation authorities. Russia does not control any of the provinces completely. The annexation is not recognised by the rest of the world, except by North Korea, and 143 of the UN’s member states condemn it as illegal.",
+       "de": "Am 30. September 2022 erklärt Russland einseitig, dass es die Gebiete Donezk, Luhansk, Saporischschja und Cherson annektiert, nach Referenden, die von den russischen Besatzungsbehörden organisiert wurden. Russland kontrolliert keine der Provinzen vollständig. Die Annexion wird von der übrigen Welt nicht anerkannt, außer von Nordkorea, und 143 UN-Mitgliedstaaten verurteilen sie als rechtswidrig."
       },
       "sources": [
        "wp-russian-annexation-southeastern-ukraine",
@@ -40234,13 +40347,15 @@
       ],
       "mapNote": {
        "sv": "Kartan räknar de områden som Ryssland har ockuperat sedan 2022 till Ukraina, och visar inte frontlinjen.",
-       "en": "The map counts the areas that Russia has occupied since 2022 as part of Ukraine, and does not show the front line."
+       "en": "The map counts the areas that Russia has occupied since 2022 as part of Ukraine, and does not show the front line.",
+       "de": "Die Karte zählt die Gebiete, die Russland seit 2022 besetzt hat, zur Ukraine und zeigt nicht die Frontlinie."
       }
      }
     ],
     "mapNote": {
      "sv": "Kartan visar Ukraina från 1992; enligt källorna blev landet självständigt 24 augusti 1991, och Sovjetunionen upplöstes 26 december 1991. Krim och Sevastopol visas som en del av Ukraina hela tiden, också efter Rysslands annektering 2014, eftersom kartan i omstridda gränser följer Sveriges officiella hållning enligt UD (kontrollerad 2026-11-06). Cliopatria räknar Krim också till Ryssland 2014–2023 och bara till Ryssland 2024. De områden som Ryssland har ockuperat sedan 2022 visas som en del av Ukraina, i enlighet med både Cliopatria och Sveriges hållning. Kartan slutar 2024 och säger inget om läget därefter.",
-     "en": "The map shows Ukraine from 1992; according to the sources the country became independent on 24 August 1991, and the Soviet Union was dissolved on 26 December 1991. Crimea and Sevastopol are shown as part of Ukraine throughout, also after Russia’s annexation in 2014, because in disputed borders the map follows Sweden’s official position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06). Cliopatria also counts Crimea as part of Russia in 2014–2023 and only as part of Russia in 2024. The areas that Russia has occupied since 2022 are shown as part of Ukraine, in accordance with both Cliopatria and Sweden’s position. The map ends in 2024 and says nothing about the situation after that."
+     "en": "The map shows Ukraine from 1992; according to the sources the country became independent on 24 August 1991, and the Soviet Union was dissolved on 26 December 1991. Crimea and Sevastopol are shown as part of Ukraine throughout, also after Russia’s annexation in 2014, because in disputed borders the map follows Sweden’s official position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06). Cliopatria also counts Crimea as part of Russia in 2014–2023 and only as part of Russia in 2024. The areas that Russia has occupied since 2022 are shown as part of Ukraine, in accordance with both Cliopatria and Sweden’s position. The map ends in 2024 and says nothing about the situation after that.",
+     "de": "Die Karte zeigt die Ukraine ab 1992; laut den Quellen wurde das Land am 24. August 1991 unabhängig, und die Sowjetunion wurde am 26. Dezember 1991 aufgelöst. Die Krim und Sewastopol werden durchgehend als Teil der Ukraine gezeigt, auch nach Russlands Annexion 2014, weil die Karte bei umstrittenen Grenzen der offiziellen Haltung Schwedens laut dem schwedischen Außenministerium (UD) folgt (geprüft am 6. November 2026). Cliopatria zählt die Krim in den Jahren 2014–2023 auch zu Russland und 2024 nur zu Russland. Die Gebiete, die Russland seit 2022 besetzt hat, werden als Teil der Ukraine gezeigt, im Einklang mit Cliopatria und mit der Haltung Schwedens. Die Karte endet 2024 und sagt nichts über die Lage danach."
     },
     "sources": [
      "wp-ukraine",
@@ -40255,7 +40370,8 @@
     {
      "name": {
       "sv": "Kyiv",
-      "en": "Kyiv"
+      "en": "Kyiv",
+      "de": "Kiew (Kyjiw)"
      },
      "wikidata": "Q1899",
      "at": [
@@ -40275,7 +40391,8 @@
    "modernState": true,
    "name": {
     "sv": "Ryska federationen",
-    "en": "Russian Federation"
+    "en": "Russian Federation",
+    "de": "Russische Föderation"
    },
    "color": "#7a5fa6",
    "from": 1992,
@@ -40305,7 +40422,8 @@
      "id": "ryska-federationen",
      "name": {
       "sv": "Ryska federationen",
-      "en": "Russian Federation"
+      "en": "Russian Federation",
+      "de": "Russische Föderation"
      },
      "sources": [
       "cliopatria"
@@ -40316,47 +40434,56 @@
    "facts": {
     "summary": {
      "sv": "Ryska federationen, eller Ryssland, uppstod ur Ryska SFSR när Sovjetunionen upplöstes 1991, och den räknas som Sovjetunionens efterträdarstat. Huvudstaden är Moskva.",
-     "en": "The Russian Federation, or Russia, emerged from the Russian SFSR when the Soviet Union was dissolved in 1991, and is counted as the Soviet Union’s successor state. The capital is Moscow."
+     "en": "The Russian Federation, or Russia, emerged from the Russian SFSR when the Soviet Union was dissolved in 1991, and is counted as the Soviet Union’s successor state. The capital is Moscow.",
+     "de": "Die Russische Föderation, oder Russland, entstand aus der Russischen SFSR, als die Sowjetunion 1991 aufgelöst wurde, und gilt als Nachfolgestaat der Sowjetunion. Die Hauptstadt ist Moskau."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "de": "Wann und wo es entstand"
       },
       "text": {
        "sv": "Ryska SFSR förklarade sig suveränt 12 juni 1990. Den 8 december 1991 skrev ledarna för Ryssland, Ukraina och Belarus under Belovezjavtalen, som slog fast att Sovjetunionen inte längre fanns. Sovjetunionen upplöstes formellt 26 december 1991. Wikidata anger 25 december 1991 som Ryska federationens början.",
-       "en": "The Russian SFSR declared itself sovereign on 12 June 1990. On 8 December 1991 the leaders of Russia, Ukraine and Belarus signed the Belovezha Accords, which stated that the Soviet Union no longer existed. The Soviet Union was formally dissolved on 26 December 1991. Wikidata gives 25 December 1991 as the beginning of the Russian Federation."
+       "en": "The Russian SFSR declared itself sovereign on 12 June 1990. On 8 December 1991 the leaders of Russia, Ukraine and Belarus signed the Belovezha Accords, which stated that the Soviet Union no longer existed. The Soviet Union was formally dissolved on 26 December 1991. Wikidata gives 25 December 1991 as the beginning of the Russian Federation.",
+       "de": "Die Russische SFSR erklärte sich am 12. Juni 1990 für souverän. Am 8. Dezember 1991 unterzeichneten die Staatsführer Russlands, der Ukraine und Belarus das Abkommen von Beloweschskaja Puschtscha, das festhielt, dass die Sowjetunion nicht mehr existierte. Die Sowjetunion wurde am 26. Dezember 1991 formell aufgelöst. Wikidata nennt den 25. Dezember 1991 als Beginn der Russischen Föderation."
       }
      },
      {
       "label": {
        "sv": "Styrelseskick",
-       "en": "Form of government"
+       "en": "Form of government",
+       "de": "Regierungsform"
       },
       "text": {
        "sv": "En federal, semipresidentiell republik. Författningen är från 12 december 1993. Sedan sekelskiftet har Vladimir Putin dominerat politiken, och enligt Wikipedia har landet blivit allt mer auktoritärt under hans ledning.",
-       "en": "A federal, semi-presidential republic. The constitution dates from 12 December 1993. Since the turn of the century Vladimir Putin has dominated politics, and according to Wikipedia the country has become increasingly authoritarian under his leadership."
+       "en": "A federal, semi-presidential republic. The constitution dates from 12 December 1993. Since the turn of the century Vladimir Putin has dominated politics, and according to Wikipedia the country has become increasingly authoritarian under his leadership.",
+       "de": "Eine föderale, semipräsidentielle Republik. Die Verfassung stammt vom 12. Dezember 1993. Seit der Jahrhundertwende hat Wladimir Putin die Politik dominiert, und laut Wikipedia ist das Land unter seiner Führung zunehmend autoritär geworden."
       }
      },
      {
       "label": {
        "sv": "Krigen",
-       "en": "The wars"
+       "en": "The wars",
+       "de": "Die Kriege"
       },
       "text": {
        "sv": "Ryssland förde två krig i Tjetjenien, 1994–1996 och från 1999, och ett krig mot Georgien 2008. År 2014 annekterade Ryssland Krim, vilket inte erkänns internationellt, och sedan dess för landet krig mot Ukraina. Efter invasionen 2022 förklarade Ryssland ytterligare fyra ukrainska provinser annekterade.",
-       "en": "Russia fought two wars in Chechnya, in 1994–1996 and from 1999, and a war against Georgia in 2008. In 2014 Russia annexed Crimea, which is not recognised internationally, and since then the country has been at war against Ukraine. After the invasion of 2022 Russia declared four more Ukrainian provinces annexed."
+       "en": "Russia fought two wars in Chechnya, in 1994–1996 and from 1999, and a war against Georgia in 2008. In 2014 Russia annexed Crimea, which is not recognised internationally, and since then the country has been at war against Ukraine. After the invasion of 2022 Russia declared four more Ukrainian provinces annexed.",
+       "de": "Russland führte zwei Kriege in Tschetschenien, 1994–1996 und ab 1999, und 2008 einen Krieg gegen Georgien. 2014 annektierte Russland die Krim, was international nicht anerkannt wird, und führt seither Krieg gegen die Ukraine. Nach der Invasion 2022 erklärte Russland vier weitere ukrainische Provinzen für annektiert."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
-       "en": "Capital and area"
+       "en": "Capital and area",
+       "de": "Hauptstadt und Fläche"
       },
       "text": {
        "sv": "Moskva. Ytan inom de internationellt erkända gränserna är 17 098 246 km² enligt Wikipedia; Wikidata anger 17 075 400 km².",
-       "en": "Moscow. The area within the internationally recognised borders is 17,098,246 km² according to Wikipedia; Wikidata gives 17,075,400 km²."
+       "en": "Moscow. The area within the internationally recognised borders is 17,098,246 km² according to Wikipedia; Wikidata gives 17,075,400 km².",
+       "de": "Moskau. Die Fläche innerhalb der international anerkannten Grenzen beträgt laut Wikipedia 17.098.246 km²; Wikidata nennt 17.075.400 km²."
       }
      }
     ],
@@ -40365,15 +40492,18 @@
       "year": 1991,
       "label": {
        "sv": "1991",
-       "en": "1991"
+       "en": "1991",
+       "de": "1991"
       },
       "title": {
        "sv": "Sovjetunionen upplöses",
-       "en": "The Soviet Union is dissolved"
+       "en": "The Soviet Union is dissolved",
+       "de": "Die Sowjetunion wird aufgelöst"
       },
       "text": {
        "sv": "Ledarna för Ryssland, Ukraina och Belarus skriver under Belovezjavtalen 8 december 1991. Michail Gorbatjov avgår 25 december och lämnar över sina befogenheter, också kontrollen över kärnvapnen, till Boris Jeltsin. Dagen efter upplöses Sovjetunionen formellt, och Ryssland blir dess erkända efterträdarstat.",
-       "en": "The leaders of Russia, Ukraine and Belarus sign the Belovezha Accords on 8 December 1991. Mikhail Gorbachev resigns on 25 December and hands over his powers, also the control of nuclear weapons, to Boris Yeltsin. The next day the Soviet Union is formally dissolved, and Russia becomes its recognised successor state."
+       "en": "The leaders of Russia, Ukraine and Belarus sign the Belovezha Accords on 8 December 1991. Mikhail Gorbachev resigns on 25 December and hands over his powers, also the control of nuclear weapons, to Boris Yeltsin. The next day the Soviet Union is formally dissolved, and Russia becomes its recognised successor state.",
+       "de": "Die Staatsführer Russlands, der Ukraine und Belarus unterzeichnen am 8. Dezember 1991 das Abkommen von Beloweschskaja Puschtscha. Michail Gorbatschow tritt am 25. Dezember zurück und übergibt seine Befugnisse, auch die Kontrolle über die Atomwaffen, an Boris Jelzin. Am Tag darauf wird die Sowjetunion formell aufgelöst, und Russland wird ihr anerkannter Nachfolgestaat."
       },
       "sources": [
        "wp-dissolution-of-the-soviet-union",
@@ -40382,22 +40512,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Ryska federationen först från 1992. År 1991 räknar Cliopatria området till Sovjetunionen.",
-       "en": "The map shows the Russian Federation only from 1992. In 1991 Cliopatria counts the area as part of the Soviet Union."
+       "en": "The map shows the Russian Federation only from 1992. In 1991 Cliopatria counts the area as part of the Soviet Union.",
+       "de": "Die Karte zeigt die Russische Föderation erst ab 1992. Im Jahr 1991 zählt Cliopatria das Gebiet zur Sowjetunion."
       }
      },
      {
       "year": 1993,
       "label": {
        "sv": "1993",
-       "en": "1993"
+       "en": "1993",
+       "de": "1993"
       },
       "title": {
        "sv": "Författningskrisen",
-       "en": "The constitutional crisis"
+       "en": "The constitutional crisis",
+       "de": "Die Verfassungskrise"
       },
       "text": {
        "sv": "Den 21 september 1993 upplöser president Jeltsin parlamentet, i strid med den dåvarande författningen. Den 4 oktober stormar armén parlamentsbyggnaden i Moskva; enligt den ryska regeringens siffror dödas 147 människor. En ny författning antas 12 december 1993.",
-       "en": "On 21 September 1993 President Yeltsin dissolves parliament, in violation of the constitution then in force. On 4 October the army storms the parliament building in Moscow; according to the Russian government’s figures 147 people are killed. A new constitution is adopted on 12 December 1993."
+       "en": "On 21 September 1993 President Yeltsin dissolves parliament, in violation of the constitution then in force. On 4 October the army storms the parliament building in Moscow; according to the Russian government’s figures 147 people are killed. A new constitution is adopted on 12 December 1993.",
+       "de": "Am 21. September 1993 löst Präsident Jelzin das Parlament auf, im Widerspruch zur damals geltenden Verfassung. Am 4. Oktober stürmt die Armee das Parlamentsgebäude in Moskau; nach Angaben der russischen Regierung werden 147 Menschen getötet. Am 12. Dezember 1993 wird eine neue Verfassung angenommen."
       },
       "sources": [
        "wp-1993-russian-constitutional-crisis",
@@ -40408,15 +40542,18 @@
       "year": 1994,
       "label": {
        "sv": "1994",
-       "en": "1994"
+       "en": "1994",
+       "de": "1994"
       },
       "title": {
        "sv": "Första Tjetjenienkriget",
-       "en": "The First Chechen War"
+       "en": "The First Chechen War",
+       "de": "Der Erste Tschetschenienkrieg"
       },
       "text": {
        "sv": "Ryska trupper går in i Tjetjenien 11 december 1994. Kriget slutar 31 augusti 1996 med Khasavjurtavtalet, och de ryska styrkorna drar sig tillbaka. Mellan 30 000 och 100 000 tjetjenska civila beräknas ha dödats.",
-       "en": "Russian troops enter Chechnya on 11 December 1994. The war ends on 31 August 1996 with the Khasavyurt Accord, and the Russian forces withdraw. Between 30,000 and 100,000 Chechen civilians are estimated to have been killed."
+       "en": "Russian troops enter Chechnya on 11 December 1994. The war ends on 31 August 1996 with the Khasavyurt Accord, and the Russian forces withdraw. Between 30,000 and 100,000 Chechen civilians are estimated to have been killed.",
+       "de": "Russische Truppen marschieren am 11. Dezember 1994 in Tschetschenien ein. Der Krieg endet am 31. August 1996 mit dem Abkommen von Chasawjurt, und die russischen Streitkräfte ziehen sich zurück. Schätzungsweise 30.000 bis 100.000 tschetschenische Zivilisten wurden getötet."
       },
       "sources": [
        "wp-first-chechen-war"
@@ -40426,15 +40563,18 @@
       "year": 1999,
       "label": {
        "sv": "1999",
-       "en": "1999"
+       "en": "1999",
+       "de": "1999"
       },
       "title": {
        "sv": "Andra Tjetjenienkriget och Putin",
-       "en": "The Second Chechen War and Putin"
+       "en": "The Second Chechen War and Putin",
+       "de": "Der Zweite Tschetschenienkrieg und Putin"
       },
       "text": {
        "sv": "I augusti 1999 tränger islamister från Tjetjenien in i Dagestan, och kriget i Tjetjenien börjar på nytt. Jeltsin avgår 31 december 1999, och premiärminister Vladimir Putin blir tillförordnad president; han väljs i mars 2000. Regeringens operation i Tjetjenien avslutas officiellt i april 2009.",
-       "en": "In August 1999 Islamists from Chechnya push into Dagestan, and the war in Chechnya begins anew. Yeltsin resigns on 31 December 1999, and Prime Minister Vladimir Putin becomes acting president; he is elected in March 2000. The government’s operation in Chechnya is officially ended in April 2009."
+       "en": "In August 1999 Islamists from Chechnya push into Dagestan, and the war in Chechnya begins anew. Yeltsin resigns on 31 December 1999, and Prime Minister Vladimir Putin becomes acting president; he is elected in March 2000. The government’s operation in Chechnya is officially ended in April 2009.",
+       "de": "Im August 1999 dringen Islamisten aus Tschetschenien in Dagestan ein, und der Krieg in Tschetschenien beginnt von Neuem. Jelzin tritt am 31. Dezember 1999 zurück, und Ministerpräsident Wladimir Putin wird amtierender Präsident; im März 2000 wird er gewählt. Die Operation der Regierung in Tschetschenien wird im April 2009 offiziell beendet."
       },
       "sources": [
        "wp-second-chechen-war",
@@ -40445,15 +40585,18 @@
       "year": 2014,
       "label": {
        "sv": "2014",
-       "en": "2014"
+       "en": "2014",
+       "de": "2014"
       },
       "title": {
        "sv": "Krim annekteras",
-       "en": "Crimea is annexed"
+       "en": "Crimea is annexed",
+       "de": "Die Krim wird annektiert"
       },
       "text": {
        "sv": "Ryska specialstyrkor utan gradbeteckningar börjar ta kontroll över Krim 27 februari 2014, och 18 mars införlivar Ryssland halvön med Ryssland. Annekteringen erkänns inte internationellt, och samma vår börjar kriget i Donbas.",
-       "en": "Russian special forces without rank insignia begin to take control of Crimea on 27 February 2014, and on 18 March Russia incorporates the peninsula into Russia. The annexation is not recognised internationally, and the same spring the war in Donbas begins."
+       "en": "Russian special forces without rank insignia begin to take control of Crimea on 27 February 2014, and on 18 March Russia incorporates the peninsula into Russia. The annexation is not recognised internationally, and the same spring the war in Donbas begins.",
+       "de": "Russische Spezialkräfte ohne Rangabzeichen beginnen am 27. Februar 2014, die Krim unter ihre Kontrolle zu bringen, und am 18. März gliedert Russland die Halbinsel in Russland ein. Die Annexion wird international nicht anerkannt, und im selben Frühjahr beginnt der Krieg im Donbass."
       },
       "sources": [
        "wp-annexation-of-crimea",
@@ -40463,22 +40606,26 @@
       ],
       "mapNote": {
        "sv": "Gränsen är omstridd. Ryssland annekterade Krim 2014, men Sverige erkänner inte annekteringen och räknar Krim och Sevastopol till Ukraina. Kartan följer Sveriges officiella hållning enligt UD (kontrollerad 2026-11-06). Cliopatria räknar Krim till Ryssland från 2014.",
-       "en": "The border is disputed. Russia annexed Crimea in 2014, but Sweden does not recognise the annexation and counts Crimea and Sevastopol as part of Ukraine. The map follows Sweden’s official position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06). Cliopatria counts Crimea as part of Russia from 2014."
+       "en": "The border is disputed. Russia annexed Crimea in 2014, but Sweden does not recognise the annexation and counts Crimea and Sevastopol as part of Ukraine. The map follows Sweden’s official position according to the Swedish Foreign Ministry (UD) (checked 2026-11-06). Cliopatria counts Crimea as part of Russia from 2014.",
+       "de": "Die Grenze ist umstritten. Russland annektierte 2014 die Krim, aber Schweden erkennt die Annexion nicht an und zählt die Krim und Sewastopol zur Ukraine. Die Karte folgt der offiziellen Haltung Schwedens laut dem schwedischen Außenministerium (UD) (geprüft am 6. November 2026). Cliopatria zählt die Krim ab 2014 zu Russland."
       }
      },
      {
       "year": 2022,
       "label": {
        "sv": "2022",
-       "en": "2022"
+       "en": "2022",
+       "de": "2022"
       },
       "title": {
        "sv": "Invasionen av Ukraina",
-       "en": "The invasion of Ukraine"
+       "en": "The invasion of Ukraine",
+       "de": "Die Invasion der Ukraine"
       },
       "text": {
        "sv": "Den 24 februari 2022 anfaller Ryssland Ukraina, en kraftig upptrappning av kriget som började 2014. Den 30 september 2022 förklarar Ryssland fyra ukrainska provinser annekterade, fast landet inte kontrollerar någon av dem helt. Annekteringen erkänns inte av omvärlden, utom av Nordkorea.",
-       "en": "On 24 February 2022 Russia attacks Ukraine, a sharp escalation of the war that began in 2014. On 30 September 2022 Russia declares four Ukrainian provinces annexed, although it does not control any of them completely. The annexation is not recognised by the rest of the world, except by North Korea."
+       "en": "On 24 February 2022 Russia attacks Ukraine, a sharp escalation of the war that began in 2014. On 30 September 2022 Russia declares four Ukrainian provinces annexed, although it does not control any of them completely. The annexation is not recognised by the rest of the world, except by North Korea.",
+       "de": "Am 24. Februar 2022 greift Russland die Ukraine an, eine starke Eskalation des 2014 begonnenen Krieges. Am 30. September 2022 erklärt Russland vier ukrainische Provinzen für annektiert, obwohl es keine von ihnen vollständig kontrolliert. Die Annexion wird von der übrigen Welt nicht anerkannt, außer von Nordkorea."
       },
       "sources": [
        "wp-russian-invasion-ukraine",
@@ -40490,13 +40637,15 @@
       ],
       "mapNote": {
        "sv": "Kartan räknar inte de områden i Ukraina som Ryssland har ockuperat sedan 2022 till Ryssland.",
-       "en": "The map does not count the areas in Ukraine that Russia has occupied since 2022 as part of Russia."
+       "en": "The map does not count the areas in Ukraine that Russia has occupied since 2022 as part of Russia.",
+       "de": "Die Karte zählt die Gebiete in der Ukraine, die Russland seit 2022 besetzt hat, nicht zu Russland."
       }
      }
     ],
     "mapNote": {
      "sv": "Kartan visar Ryska federationen från 1992; enligt källorna upplöstes Sovjetunionen i december 1991. Krim och Sevastopol räknas inte till Ryssland, eftersom kartan i omstridda gränser följer Sveriges officiella hållning enligt UD: Sverige erkänner inte annekteringen 2014 (kontrollerad 2026-11-06). Cliopatria räknar Krim till Ryssland 2014–2024. De områden i Ukraina som Ryssland har ockuperat sedan 2022 räknas inte heller till Ryssland. Kartan slutar 2024 och säger inget om läget därefter. Kaliningradområdet har Rysslands gräns ur Natural Earth, eftersom den förenklade gränsen annars lämnar stora tomma ytor (till exempel Baltijsk).",
-     "en": "The map shows the Russian Federation from 1992; according to the sources the Soviet Union was dissolved in December 1991. Crimea and Sevastopol are not counted as part of Russia, because in disputed borders the map follows Sweden’s official position according to the Swedish Foreign Ministry (UD): Sweden does not recognise the annexation of 2014 (checked 2026-11-06). Cliopatria counts Crimea as part of Russia in 2014–2024. The areas in Ukraine that Russia has occupied since 2022 are not counted as part of Russia either. The map ends in 2024 and says nothing about the situation after that. The Kaliningrad region has Russia’s border from Natural Earth, since the simplified border would otherwise leave large empty areas (for example Baltiysk)."
+     "en": "The map shows the Russian Federation from 1992; according to the sources the Soviet Union was dissolved in December 1991. Crimea and Sevastopol are not counted as part of Russia, because in disputed borders the map follows Sweden’s official position according to the Swedish Foreign Ministry (UD): Sweden does not recognise the annexation of 2014 (checked 2026-11-06). Cliopatria counts Crimea as part of Russia in 2014–2024. The areas in Ukraine that Russia has occupied since 2022 are not counted as part of Russia either. The map ends in 2024 and says nothing about the situation after that. The Kaliningrad region has Russia’s border from Natural Earth, since the simplified border would otherwise leave large empty areas (for example Baltiysk).",
+     "de": "Die Karte zeigt die Russische Föderation ab 1992; laut den Quellen wurde die Sowjetunion im Dezember 1991 aufgelöst. Die Krim und Sewastopol werden nicht zu Russland gezählt, weil die Karte bei umstrittenen Grenzen der offiziellen Haltung Schwedens laut dem schwedischen Außenministerium (UD) folgt: Schweden erkennt die Annexion von 2014 nicht an (geprüft am 6. November 2026). Cliopatria zählt die Krim in den Jahren 2014–2024 zu Russland. Die Gebiete in der Ukraine, die Russland seit 2022 besetzt hat, werden ebenfalls nicht zu Russland gezählt. Die Karte endet 2024 und sagt nichts über die Lage danach. Das Gebiet Kaliningrad hat die Grenze Russlands aus Natural Earth, weil die vereinfachte Grenze sonst große leere Flächen lässt (zum Beispiel Baltijsk)."
     },
     "sources": [
      "wp-russia",
@@ -40511,7 +40660,8 @@
     {
      "name": {
       "sv": "Moskva",
-      "en": "Moscow"
+      "en": "Moscow",
+      "de": "Moskau"
      },
      "wikidata": "Q649",
      "at": [
