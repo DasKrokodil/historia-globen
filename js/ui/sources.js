@@ -1,7 +1,7 @@
 // "Om källorna": källpolicy och källregistret från data/sources.json.
 // Källorna grupperas efter vad de används till (#141). Grupperna räknas fram ur datan:
 // vilka händelser, fun facts, riken, religioner, kartlager och bilder som pekar på varje källa.
-import { t, settings, loadReligions, loadForSources } from '../model.js';
+import { t, settings, loadReligions, loadForSources, spaceKey } from '../model.js';
 import { LANG, ui } from '../i18n.js';
 import { releaseNotes } from '../release-notes.js';
 import { imageRows } from '../layers/images.js';
@@ -53,7 +53,7 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
   // Rymden (#1527): platsen på månen för en händelse har egna källor och egen status
   for (const x of space?.items ?? []) {
     if (!settings.showDrafts && x.review === 'draft') continue;
-    add('events', x.sources ?? [], ui('sources.spacePlace', { name: t(x.name), title: t(events.find(e => e.id === x.eventId)?.title ?? '') }), x.review);
+    add('events', x.sources ?? [], ui(spaceKey('sources.spacePlace', x.body), { name: t(x.name), title: t(events.find(e => e.id === x.eventId)?.title ?? '') }), x.review);
   }
   for (const p of polities) add('empires', p.sources ?? [], t(p.name), p.review);
   // Faktarutan om riket (#170) och dess nyckelår
@@ -94,7 +94,7 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
   if (land?.source) add('maps', [land.source], ui('sources.baseMap'), null);
   if (borders?.source) add('maps', [borders.source], ui('sources.modernBorders'), null);
   // Månkartan i månvyn (#1527): en kartbild utan egen granskningsnivå, som upptäcktsvyns bilder
-  for (const m of Object.values(space?.maps ?? {})) if (m.source) add('maps', [m.source], ui('sources.moonMap'), null, false);
+  for (const [body, m] of Object.entries(space?.maps ?? {})) if (m.source) add('maps', [m.source], ui(body === 'moon' ? 'sources.moonMap' : `sources.${body}Map`), null, false);
   // Upptäcktsvyns kartbilder (#101): havsmonster och kompassrosor ur gamla kartor, public domain
   for (const d of new Map((discovery?.decorations ?? []).map(d => [d.source, d])).values()) if (d.source) add('maps', [d.source], ui('sources.discovery', { title: t(d.title) }), null, false);
   // Bildlagren (#54, #1325): varje skiva som sidan visar (imageRows tar bort utkast) med sin källa och granskningsstatus (#1410)

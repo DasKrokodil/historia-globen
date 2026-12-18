@@ -311,7 +311,7 @@ test('jordens läge: tillståndet skriver domain och ma bara där, och en äldre
 test('b och body är reserverade för himlakroppen: de skrivs inte, gamla länkar bryts inte och ett okänt värde är jorden (#1527)', () => {
   assert.equal(RESERVED_HASH_FIELDS.b, 'body');
   assert.ok(RESERVED_STATE_KEYS.includes('body'));
-  assert.deepEqual(CELESTIAL_BODIES, ['earth', 'moon']);
+  assert.deepEqual(CELESTIAL_BODIES, ['earth', 'moon', 'mars']);
   // Inget fält som skrivs i dag heter b, inte heller i en tur, ett uppdrag eller en lektion
   const full = encodeHash({ ...base, focus: 'war:hundraarskriget', yearEnd: 1400, period: 'medeltiden', tag: 'oversikt' }, [], { id: 'en-tur', step: 'ett-steg' }, 'ett-uppdrag', 'lektion');
   assert.ok(![...new URLSearchParams(full.slice(1)).keys()].includes('b'), 'b= är reserverat (#1527)');
@@ -327,7 +327,8 @@ test('b och body är reserverade för himlakroppen: de skrivs inte, gamla länka
   assert.ok(!('body' in fromJSON({ ...json, body: 'moon' })));
   // Ett okänt eller saknat värde räknas som jorden
   assert.equal(celestialBody('moon'), 'moon');
-  for (const x of ['mars', '', null, undefined, 'MOON', 'jorden']) assert.equal(celestialBody(x), 'earth', String(x));
+  assert.equal(celestialBody('mars'), 'mars');
+  for (const x of ['', null, undefined, 'MOON', 'jorden']) assert.equal(celestialBody(x), 'earth', String(x));
 });
 
 // Felkanalen (#1324): vad i en länk som inte gick att tolka. Länken öppnas som förut; kanalen ändrar inget i tolkningen.

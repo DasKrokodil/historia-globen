@@ -872,6 +872,17 @@ Nya termer i gränssnittet för epokknapparna i intervallformuläret. Tidslinjen
 | börjar före tidslinjens början | beginnt vor dem Beginn der Zeitleiste | comienza antes del inicio de la línea de tiempo | commence avant le début de la frise chronologique |
 | till i dag | bis heute | hasta hoy | jusqu’à aujourd’hui |
 
+Epokgrupperna (#1343, beslut 2026-12-18). Termerna är hämtade ur Wikipedia/Wikidata på respektive språk i samband med #1343 och ska granskas av `sprak-*` före release.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| Människans förhistoria | Human prehistory | Frühe Menschheitsgeschichte (inte *Vorgeschichte*, som bara används för Nordens indelning) | Prehistoria humana | Préhistoire humaine |
+| Pleistocen, Holocen | Pleistocene, Holocene | Pleistozän, Holozän | Pleistoceno, Holoceno | Pléistocène, Holocène |
+| Paleolitikum (äldre stenåldern) | Palaeolithic (Old Stone Age) | Paläolithikum (Altsteinzeit) | Paleolítico | Paléolithique |
+| Middle Stone Age (Afrika) | Middle Stone Age | Middle Stone Age (inte *Mittelsteinzeit*, som är mesolitikum) | Middle Stone Age | Middle Stone Age |
+| Neolitikum, kopparålder | Neolithic, Chalcolithic | Neolithikum, Kupferzeit (Chalkolithikum) | Neolítico, Calcolítico | Néolithique, Chalcolithique |
+| Nordens forntid | Prehistory of the Nordic countries | Vorgeschichte der nordischen Länder | Prehistoria de los países nórdicos | Périodes anciennes des pays nordiques (bronsålder och järnålder är *protohistoire*) |
+
 ## Gränssnittsenheter (#672)
 
 Tidslinjens kompakta hastighetsenheter följer språkfilen; samma numeriska hastighet och uppspelningslogik används i alla språk.
