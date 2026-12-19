@@ -10076,6 +10076,8 @@
     {"id": "wp-fourth-fitna", "title": "Fourth Fitna – Wikipedia", "url": "https://en.wikipedia.org/wiki/Fourth_Fitna", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "wp-anarchy-at-samarra", "title": "Anarchy at Samarra – Wikipedia", "url": "https://en.wikipedia.org/wiki/Anarchy_at_Samarra", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "wp-zanj-rebellion", "title": "Zanj Rebellion – Wikipedia", "url": "https://en.wikipedia.org/wiki/Zanj_Rebellion", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
-    {"id": "wp-al-nasir", "title": "Al-Nasir – Wikipedia", "url": "https://en.wikipedia.org/wiki/Al-Nasir", "license": "CC BY-SA 4.0", "checked": "2026-12-19"}
+    {"id": "wp-al-nasir", "title": "Al-Nasir – Wikipedia", "url": "https://en.wikipedia.org/wiki/Al-Nasir", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    { "id": "wp-old-norse-religion", "title": "Old Norse religion – Wikipedia", "url": "https://en.wikipedia.org/wiki/Old_Norse_religion", "license": "CC BY-SA 4.0", "checked": "2026-12-19" },
+    { "id": "wp-olaf-ii-of-norway", "title": "Olaf II of Norway – Wikipedia", "url": "https://en.wikipedia.org/wiki/Olaf_II_of_Norway", "license": "CC BY-SA 4.0", "checked": "2026-12-19" }
   ]
 }
