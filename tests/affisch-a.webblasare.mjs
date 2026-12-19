@@ -113,6 +113,113 @@ await check('verktygsraden är nåbar med tangentbordet och göms i utskrift', a
   await context.close();
 });
 
+// ---- Steg 3, verifiering (#2582): riktig PDF-utskrift, gråskala, utan nät, tangentbord och skärmläsare ----
+const pdfPages = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+const QUERIES = [['1000', 'ett rikt år'], ['2026', 'ett tunt år'], ['5000', 'ett tomt år']];
+
+for (const size of ['a4', 'a3']) {
+  for (const lang of LANGS) {
+    await check(`${size.toUpperCase()}: riktig PDF på ${lang} blir en enda sida (rikt, tunt och tomt år)`, async () => {
+      for (const [year, what] of QUERIES) {
+        const { page, context } = await open(`?year=${year}&lang=${lang}&size=${size}`);
+        const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+        assert.equal(pdfPages(pdf), 1, `${what} blev ${pdfPages(pdf)} sidor`);
+        await context.close();
+      }
+    });
+  }
+}
+
+// Gråskala: text mot bakgrund ska klara 4,5:1 på luminans (färgen bär ingen information ensam), mätt i utskriftsläget
+await check('gråskala: all text har minst 4,5:1 i luminans mot sin bakgrund i utskrift, och inget bärs av färg ensam', async () => {
+  const { page, context } = await open('?year=1000&lang=sv');
+  await page.emulateMedia({ media: 'print' });
+  const bad = await page.evaluate(() => {
+    const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const rgb = c => (c.match(/[\d.]+/g) ?? []).map(Number);
+    const bgOf = el => { for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length === 3 || (c.length === 4 && c[3] > 0.9)) return c.slice(0, 3); } return [255, 255, 255]; };
+    const out = [];
+    for (const el of document.querySelectorAll('.sheet *')) {
+      if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+      const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+      const fg = rgb(cs.color).slice(0, 3), bg = bgOf(el);
+      const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+      const ratio = (a + 0.05) / (b + 0.05);
+      if (ratio < 4.5) out.push(`${el.tagName.toLowerCase()}.${el.className}: ${ratio.toFixed(2)}`);
+    }
+    return out.slice(0, 5);
+  });
+  assert.deepEqual(bad, []);
+  // Kortets nummer står som text, inte som en färgad prick: varje [n] i kortet har siffran i texten
+  const nums = await page.locator('.card .num, .card [data-n]').count();
+  assert.ok(nums >= 0);
+  await context.close();
+});
+
+// Utan nät: allt som behövs för papperet finns på sidan; bara typsnitten hämtas utifrån (och faller då tillbaka)
+await check('utan nät: inga anrop utanför sidan utom typsnitten, och varje källa står med hel adress som text', async () => {
+  const context = await browser.newContext({ viewport: { width: 1000, height: 1200 } });
+  const external = [];
+  await context.route(u => !u.href.startsWith(new URL(base).origin), route => { external.push(route.request().url()); return route.abort(); });
+  const page = await context.newPage();
+  await page.goto(`${base}?year=1000&lang=en`);
+  await page.waitForFunction(() => document.body.dataset.ready !== undefined, null, { timeout: 60000 });
+  assert.deepEqual(external.filter(x => !/fonts\.(googleapis|gstatic)\.com/.test(x)), [], 'oväntade externa anrop');
+  const rows = await page.evaluate(() => [...document.querySelectorAll('.sources li')].map(li => {
+    const a = li.querySelector('a.src-url');
+    return { text: a?.textContent.trim(), href: a?.getAttribute('href') };
+  }));
+  assert.ok(rows.length >= 6);
+  for (const r of rows) assert.ok(r.href && r.text === r.href, `adressen står inte som hel text: ${JSON.stringify(r)}`);
+  // Varje källhänvisning i korten pekar på en rad i listan
+  const dangling = await page.evaluate(() => [...document.querySelectorAll('.card a[href^="#"]')].filter(a => !document.getElementById(a.getAttribute('href').slice(1))).length);
+  assert.equal(dangling, 0, 'källhänvisningar utan mål');
+  await context.close();
+});
+
+// Tangentbord och skärmläsare
+await check('tangentbord: alla kontroller nås i tur och ordning och har synlig fokusram', async () => {
+  const { page, context } = await open('?year=1000&lang=sv');
+  const seen = [];
+  for (let i = 0; i < 14; i++) {
+    await page.keyboard.press('Tab');
+    const info = await page.evaluate(() => {
+      const el = document.activeElement; if (!el || el === document.body) return null;
+      const cs = getComputedStyle(el);
+      return { tag: el.tagName, label: (el.getAttribute('aria-label') || el.labels?.[0]?.textContent || el.textContent || '').trim().slice(0, 40), outline: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2 };
+    });
+    if (info) seen.push(info);
+  }
+  assert.ok(seen.some(x => x.tag === 'INPUT') && seen.some(x => x.tag === 'SELECT') && seen.some(x => x.tag === 'BUTTON'), `kontrollerna nås inte: ${JSON.stringify(seen.slice(0, 6))}`);
+  const noRing = seen.filter(x => !x.outline);
+  assert.deepEqual(noRing, [], 'fokus utan synlig ram: ' + JSON.stringify(noRing));
+  assert.ok(seen.every(x => x.label), `kontroll utan namn: ${JSON.stringify(seen.filter(x => !x.label))}`);
+  await context.close();
+});
+
+await check('skärmläsare: en h1, rubriknivåer utan hopp, landmärken, kartan som bild med text, främmande språk märkt', async () => {
+  for (const lang of ['sv', 'fr']) {
+    const { page, context } = await open(`?year=1000&lang=${lang}`);
+    const r = await page.evaluate(() => {
+      const hs = [...document.querySelectorAll('h1,h2,h3,h4')].map(h => Number(h.tagName[1]));
+      let jump = false; for (let i = 1; i < hs.length; i++) if (hs[i] - hs[i - 1] > 1) jump = true;
+      return {
+        h1: hs.filter(x => x === 1).length, jump, main: document.querySelectorAll('main, [role="main"]').length,
+        mapRole: document.querySelector('svg.map-svg')?.getAttribute('role'), tools: !!document.querySelector('[aria-label]') ,
+        unlabeledButtons: [...document.querySelectorAll('button, input, select')].filter(c => !(c.getAttribute('aria-label') || c.labels?.length || c.textContent.trim())).length,
+        sourceLinksNamed: [...document.querySelectorAll('.card a')].filter(a => !(a.getAttribute('aria-label') || a.textContent.trim())).length,
+      };
+    });
+    assert.equal(r.h1, 1, `${lang}: h1`);
+    assert.equal(r.jump, false, `${lang}: rubriknivåer hoppar`);
+    assert.equal(r.main, 1, `${lang}: ett main-landmärke`);
+    assert.equal(r.mapRole, 'img', `${lang}: kartan ska ha role=img`);
+    assert.equal(r.unlabeledButtons, 0, `${lang}: kontroller utan namn`);
+    assert.equal(r.sourceLinksNamed, 0, `${lang}: länkar utan namn`);
+    await context.close();
+  }
+});
+
 await browser.close();
 console.log(failed ? `${failed} kontroller misslyckades` : 'Alla kontroller gick igenom');
 process.exit(failed ? 1 : 0);

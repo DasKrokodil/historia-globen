@@ -614,6 +614,7 @@
   "detail.beforeScale": "Händelsen börjar före tidslinjens början ({year}), så reglaget kan inte visa dess första år.",
   "detail.yearsAgo": "Skillnaden mellan år sedan och f.Kr.: ”år sedan” räknas från i dag (avrundat till tusental) och årtalet räknas från år 1. {year} är därför ≈ {n} år sedan.",
   "detail.metre": "På en tidslinje på en meter ligger händelsen cirka {from} cm från linjens början och cirka {now} cm från i dag.",
+  "detail.deepAges": "Så här långt tillbaka är åldrar ofta spann, och de kan ändras med nya fynd och mätningar. Läs mer under {teacher}.",
   "detail.yearsAgoShort": "≈ {n} år sedan",
   "detail.evidence.ref": "Källa {n}",
   "detail.evidence.date": "Datum",
@@ -1518,6 +1519,8 @@
   "quote.strip.less": "Visa mindre",
   "quote.strip.more": "Visa hela",
   "quote.strip.close": "Dölj Dagens citat (finns kvar i Mer)",
+  "quote.strip.expand": "Visa Dagens citat",
+  "quote.strip.collapse": "Fäll ihop Dagens citat",
   "quote.restoreStrip": "Visa citatet under årtalet igen",
   "quote.strip.originalLang": "Visa originalet ({lang})",
   "daily.title": "Dagens fråga",
@@ -1667,5 +1670,12 @@
   "journey.next": "Nästa steg",
   "journey.play": "Spela färden",
   "journey.pause": "Pausa",
-  "journey.stepLabel": "Steg {n}: {title}"
+  "journey.stepLabel": "Steg {n}: {title}",
+  "detail.audio.label": "Ljudklipp",
+  "detail.audio.recording": "Inspelning",
+  "detail.audio.reconstructed": "Rekonstruerat uttal enligt {basis}, ingen inspelning från tiden",
+  "detail.audio.means": "betyder: ”{text}”",
+  "detail.audio.play": "Lyssna: {text}",
+  "detail.audio.speaker": "Talare: {speaker}",
+  "detail.audio.file": "Filsida"
 }
