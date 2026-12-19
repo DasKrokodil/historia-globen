@@ -1020,6 +1020,27 @@ if space:
     validate_schema_file('data/rymd.json', space, 'rymd.schema.json')  # rymden (#1527)
 if moments:
     validate_schema_file('data/moments.json', moments, 'moments.schema.json')  # ögonblick (#2605)
+# Banor runt jorden (#3742): schemat, att varje källa finns och att varje banvärde har sin källa bland objektets egna, att id är unika
+# och att slutet inte ligger före uppsändningen. Lagret ritar bara kurvor för earth-orbit; card-only (Webb) har ingen bana (schemat).
+orbits = load('data/rymd-banor.json')
+if orbits:
+    validate_schema_file('data/rymd-banor.json', orbits, 'rymd-banor.schema.json')
+    seen_orbits = set()
+    for o in orbits.get('objects', []):
+        oid = o.get('id')
+        if oid in seen_orbits:
+            err(f'data/rymd-banor.json: id {oid} förekommer flera gånger')
+        seen_orbits.add(oid)
+        own = set(o.get('sources', []))
+        for s in own:
+            if s not in src_ids:
+                err(f'data/rymd-banor.json ({oid}): källan {s} finns inte i sources.json')
+        for field, v in (o.get('orbit') or {}).items():
+            if isinstance(v, dict) and v.get('source') not in own:
+                err(f"data/rymd-banor.json ({oid}): källan {v.get('source')} för {field} saknas i objektets sources")
+        launch, end = (o.get('launch') or {}).get('edtf', ''), (o.get('end') or {}).get('edtf', '')
+        if end and end < launch:
+            err(f'data/rymd-banor.json ({oid}): end {end} ligger före launch {launch}')
 # I perspektiv (#128): jämförelserna läses av Visste du?-kortet (js/perspektiv.js); värdena är tal ur öppnade källor
 perspektiv = load('data/perspektiv.json')
 if perspektiv is not None:
@@ -1283,6 +1304,33 @@ if geo_path.is_file():
             spec.loader.exec_module(geologi_ics)
             for problem in geologi_ics.kontrollera_skala(geo):
                 err(f'data/geologi.json: {problem}')
+
+# 8d3. Händelser och släkten i jordens historia (#3773, #53): data/jordens/*.json läses inte av appen än och publiceras inte;
+# de kontrolleras ur repot mot schemas/jordens-historia.schema.json. Spannet är Ma (äldst före yngst) och gäller samma tabellversion
+# som data/geologi.json; varje källa finns i sources.json och ett id förekommer bara en gång per fil.
+for jp in sorted((ROOT / 'data' / 'jordens').glob('*.json')):
+    jrel = jp.relative_to(ROOT).as_posix()
+    try:
+        jd = json.loads(jp.read_text(encoding='utf-8'))
+    except ValueError as e:
+        err(f'{jrel}: går inte att läsa ({e})')
+        continue
+    validate_schema_file(jrel, jd, 'jordens-historia.schema.json')
+    table_version = (geo or {}).get('table', {}).get('version') if geo_path.is_file() else None
+    seen_ids = set()
+    for it in jd.get('items', []):
+        iid = it.get('id', '?')
+        if iid in seen_ids:
+            err(f'{jrel}: id {iid} förekommer flera gånger')
+        seen_ids.add(iid)
+        sp = it.get('span') or {}
+        if isinstance(sp.get('oldest'), (int, float)) and isinstance(sp.get('youngest'), (int, float)) and sp['oldest'] < sp['youngest']:
+            err(f'{jrel} ({iid}): span.oldest ({sp["oldest"]}) är yngre än span.youngest ({sp["youngest"]})')
+        if table_version and sp.get('table') and sp['table'] != table_version:
+            err(f'{jrel} ({iid}): span.table {sp["table"]} är inte tabellversionen i data/geologi.json ({table_version})')
+        for src in it.get('sources', []):
+            if src not in src_ids:
+                err(f'{jrel} ({iid}): källan {src} finns inte i sources.json')
 
 # 8e. Teman (#398): filen publiceras (scripts/build-site.sh) och Fokus läser den. Ett tema är ett urval av befintliga
 # händelser; regler och format står i docs/datamodell.md (teman.json). Varningar stoppar inte bygget.
