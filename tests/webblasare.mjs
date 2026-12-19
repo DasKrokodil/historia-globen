@@ -3073,7 +3073,7 @@ async function run(browser, vp) {
       li.querySelector('.tour-group-title') ? `#${li.querySelector('.tour-group-title').textContent.trim()}` : li.querySelector('.tour-pick')?.dataset.tour)));
     // Turerna ligger under rubriker (#1573): Källkritik, Krig, Samtidigt i världen och Hur föll det?, en tät rad per tur
     const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'historiebruk-1911-1938', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forintelsen', 'forsta-varldskriget', 'kalla-kriget',
-      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', 'kolonierna', 'valfard-och-demokrati', 'flykt-och-migration', 'manniskans-vandring', 'stenaldern-i-norden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', '#Resor genom tiden', 'mammuten-och-pyramiden'];
+      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', 'kolonierna', 'valfard-och-demokrati', 'flykt-och-migration', 'manniskans-vandring', 'stenaldern-i-norden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', '#Resor genom tiden', 'mammuten-och-pyramiden'];
     if (rows.join() !== want.join()) throw new Error(`Turer-menyn har fel rubriker eller ordning: ${rows.join(', ')}`);
     if (await page.locator('#tour-list > li[role="presentation"]').count() !== 5) throw new Error('rubrikraderna ska vara role=presentation (fem)');
     // Raderna är hopfällda och ryms: start- och lektionsknapparna syns först när raden fälls ut
@@ -6240,6 +6240,37 @@ async function run(browser, vp) {
     if (await page.isVisible('#detail')) await page.click('#detail [data-close]');
     await jumpTo(startYear);
     return 'Följ fallet i Mingdynastins ruta; orsakerna och slutdatumet märkta omtvistat';
+  });
+
+  // Abbasidkalifatets fall (#531): rikets ruta startar turen; steg 1 handlar om Harun al-Rashid (belagt), steg 11 (plundringen), 12 (orsakerna) och sista steget (när tog det slut?) är omtvistade
+  await check('rikets faktaruta startar turen om Abbasidkalifatets fall; plundringen, orsakerna och slutåret är märkta omtvistat (#531)', async () => {
+    const startYear = Number(await page.getAttribute('#track', 'aria-valuenow'));
+    await clickView('#btn-focus');
+    await page.fill('#focus-menu input', 'Abbasidkalifatet');
+    await page.click('#focus-menu [data-key="empire:abbasidkalifatet"]');
+    const start = page.locator('#detail .story-tour[data-tour="abbasidkalifatet-fall"]');
+    await start.waitFor({ state: 'visible', timeout: T.step });
+    await start.click();
+    await visible('#tour-card');
+    if (!/Harun al-Rashid/.test(await page.textContent('#tour-card'))) throw new Error('första steget ska handla om Harun al-Rashid omkring 800');
+    if ((await page.textContent('#tour-status')).trim() !== 'Det här vet vi från källorna') throw new Error('första steget ska vara märkt belagt');
+    for (let i = 0; i < 10; i++) await page.click('#tour-next');
+    if ((await page.textContent('#tour-status')).trim() !== 'Här är forskare inte överens') throw new Error('steget om plundringen och dödssiffrorna är inte märkt som omtvistat');
+    await page.click('#tour-next');
+    if ((await page.textContent('#tour-status')).trim() !== 'Här är forskare inte överens') throw new Error('steget om orsakerna är inte märkt som omtvistat');
+    if (!/ingen förklaring/.test(await page.textContent('#tour-card'))) throw new Error('orsakssteget saknar raden om att turen inte väljer någon förklaring');
+    await page.click('#tour-next');
+    if ((await page.textContent('#tour-status')).trim() !== 'Här är forskare inte överens') throw new Error('sista steget (när tog det slut?) är inte märkt som omtvistat');
+    if (!/1258/.test(await page.textContent('#tour-card')) || !/1517/.test(await page.textContent('#tour-card'))) throw new Error('sista steget ska nämna både 1258 och 1517');
+    await page.click('#tour-next'); // sista steget: Klar öppnar slutkortet, ett klick till lämnar turen
+    await page.waitForSelector('#tour-endcard:not([hidden])', { timeout: T.step });
+    await page.click('#tour-next');
+    await hidden('#tour-card');
+    if (!(await page.evaluate(() => document.getElementById('focus-bar').hidden))) await page.click('#focus-exit');
+    await page.$eval('#focus-menu input', el => { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    if (await page.isVisible('#detail')) await page.click('#detail [data-close]');
+    await jumpTo(startYear);
+    return 'Följ fallet i Abbasidkalifatets ruta; plundringen, orsakerna och slutåret märkta omtvistat';
   });
 
   await check('rikets faktaruta startar turen om rikets fall med status per steg (#499)', async () => {

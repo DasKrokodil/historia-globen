@@ -1,0 +1,564 @@
+{
+ "schema": "historia-globen/tur@1",
+ "version": 1,
+ "id": "abbasidkalifatet-fall",
+ "title": {
+  "sv": "Hur föll Abbasidkalifatet?",
+  "en": "How did the Abbasid Caliphate fall?",
+  "de": "Wie fiel das Abbasiden-Kalifat?",
+  "es": "¿Cómo cayó el califato abasí?",
+  "fr": "Comment le califat abbasside est-il tombé ?"
+ },
+ "summary": {
+  "sv": "Från Harun al-Rashids Bagdad omkring 800 via soldaterna, provinserna och buyiderna till mongolernas erövring 1258, och varför källorna inte är överens om orsakerna eller om när kalifatet tog slut.",
+  "en": "From Harun al-Rashid’s Baghdad around 800, through the soldiers, the provinces and the Buyids, to the Mongol conquest of 1258, and why the sources disagree about the causes and about when the caliphate ended.",
+  "de": "Von Harun ar-Raschids Bagdad um 800 über die Soldaten, die Provinzen und die Buyiden bis zur mongolischen Eroberung 1258, und warum die Quellen sich über die Ursachen und über das Ende des Kalifats nicht einig sind.",
+  "es": "Del Bagdad de Harún al-Rashid hacia 800, pasando por los soldados, las provincias y los búyidas, hasta la conquista mongola de 1258, y por qué las fuentes discrepan sobre las causas y sobre cuándo terminó el califato.",
+  "fr": "De la Bagdad de Haroun al-Rachid vers 800, en passant par les soldats, les provinces et les Bouyides, jusqu’à la conquête mongole de 1258, et pourquoi les sources ne s’accordent ni sur les causes ni sur la date de la fin du califat."
+ },
+ "empire": "abbasidkalifatet",
+ "review": "source-checked",
+ "steps": [
+  {
+   "id": "hojdpunkten",
+   "at": 800,
+   "camera": {
+    "lat": 33.3,
+    "lon": 44.4,
+    "zoom": 1.5
+   },
+   "chapter": {
+    "sv": "På höjdpunkten",
+    "en": "At its height",
+    "de": "Auf dem Höhepunkt",
+    "es": "En su apogeo",
+    "fr": "À son apogée"
+   },
+   "title": {
+    "sv": "Störst under Harun al-Rashid, omkring 800",
+    "en": "At its greatest under Harun al-Rashid, around 800",
+    "de": "Am größten unter Harun ar-Raschid, um 800",
+    "es": "En su mayor esplendor con Harún al-Rashid, hacia 800",
+    "fr": "À son sommet sous Haroun al-Rachid, vers 800"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Abbasiderna störtar umayyaderna 750, och al-Mansur grundar Bagdad 762. Enligt artikeln om kalifatet når riket sin höjdpunkt under Harun al-Rashid, som regerar 786–809. Redan då finns tecken på det som kommer: han ger Ifriqiya (dagens Tunisien) som ärftligt emirat åt Ibrahim ibn al-Aghlab, och hans plan att dela arvet mellan sönerna al-Amin och al-Ma'mun leder enligt artikeln efter hans död 809 till inbördeskrig. När Bagdad faller 813 avrättas al-Amin, första gången en abbasidisk härskare avrättas offentligt, och det skadade enligt artikeln kalifatets anseende bestående. Det är turens utgångspunkt.",
+    "en": "The Abbasids overthrow the Umayyads in 750, and al-Mansur founds Baghdad in 762. According to the article on the caliphate, the empire reaches its peak under Harun al-Rashid, who reigns 786–809. Signs of what is to come are already there: he grants Ifriqiya (present-day Tunisia) as a hereditary emirate to Ibrahim ibn al-Aghlab, and his plan to divide the succession between his sons al-Amin and al-Ma’mun leads, according to the article, to civil war after his death in 809. When Baghdad falls in 813, al-Amin is executed, the first time an Abbasid ruler is publicly executed, and the article says this damaged the prestige of the caliphate for good. That is the starting point of the tour.",
+    "de": "Die Abbasiden stürzen 750 die Umayyaden, und al-Mansur gründet 762 Bagdad. Laut dem Artikel über das Kalifat erreicht das Reich seinen Höhepunkt unter Harun ar-Raschid, der von 786 bis 809 regiert. Schon damals zeigen sich Vorzeichen des Kommenden: Er überlässt Ifriqiya (das heutige Tunesien) als erbliches Emirat Ibrahim ibn al-Aghlab, und sein Plan, die Nachfolge zwischen seinen Söhnen al-Amin und al-Ma’mun aufzuteilen, führt laut dem Artikel nach seinem Tod 809 zum Bürgerkrieg. Als Bagdad 813 fällt, wird al-Amin hingerichtet, zum ersten Mal wird ein abbasidischer Herrscher öffentlich hingerichtet, und das schadete laut dem Artikel dem Ansehen des Kalifats dauerhaft. Das ist der Ausgangspunkt der Tour.",
+    "es": "Los abasíes derrocan a los omeyas en 750 y al-Mansur funda Bagdad en 762. Según el artículo sobre el califato, el imperio alcanza su apogeo con Harún al-Rashid, que reina de 786 a 809. Ya entonces hay señales de lo que vendrá: concede Ifriqiya (la actual Túnez) como emirato hereditario a Ibrahim ibn al-Aglab, y su plan de dividir la sucesión entre sus hijos al-Amin y al-Mamún conduce, según el artículo, a una guerra civil tras su muerte en 809. Cuando Bagdad cae en 813, al-Amin es ejecutado, la primera vez que un gobernante abasí es ejecutado públicamente, y el artículo dice que eso dañó de forma duradera el prestigio del califato. Ese es el punto de partida del recorrido.",
+    "fr": "Les Abbassides renversent les Omeyyades en 750, et al-Mansur fonde Bagdad en 762. Selon l’article sur le califat, l’empire atteint son apogée sous Haroun al-Rachid, qui règne de 786 à 809. Des signes de ce qui va venir sont déjà là : il accorde l’Ifriqiya (l’actuelle Tunisie) comme émirat héréditaire à Ibrahim ibn al-Aghlab, et son projet de partager la succession entre ses fils al-Amin et al-Mamoun mène, selon l’article, à une guerre civile après sa mort en 809. Quand Bagdad tombe en 813, al-Amin est exécuté, la première fois qu’un souverain abbasside est exécuté publiquement, et l’article dit que cela a durablement entamé le prestige du califat. C’est le point de départ de la visite."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-abbasid-caliphate"
+   ]
+  },
+  {
+   "id": "ny-arme-samarra",
+   "at": 836,
+   "camera": {
+    "lat": 33.9,
+    "lon": 44.1,
+    "zoom": 2.0
+   },
+   "chapter": {
+    "sv": "Armén tar över",
+    "en": "The army takes over",
+    "de": "Das Heer übernimmt",
+    "es": "El ejército toma el control",
+    "fr": "L’armée prend le dessus"
+   },
+   "title": {
+    "sv": "En ny armé och en ny huvudstad, 836",
+    "en": "A new army and a new capital, 836",
+    "de": "Ein neues Heer und eine neue Hauptstadt, 836",
+    "es": "Un nuevo ejército y una nueva capital, 836",
+    "fr": "Une nouvelle armée et une nouvelle capitale, 836"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Efter inbördeskriget ansågs de gamla stödtrupperna inte längre pålitliga. Kalifen al-Mu'tasim (833–842) bygger enligt artikeln om kalifatet en ny, avlönad armé, främst av så kallade ”turkar”, troligen turkfolk från Centralasien. Många var köpta eller tillfångatagna slavar men fick lön och frigavs sannolikt; deras exakta rättsliga ställning har diskuterats av forskare. Eftersom de saknade band till de gamla eliterna var deras lojalitet kalifens ensam. Spänningar mellan de nya trupperna och Bagdads invånare var en av huvudorsakerna till att al-Mu'tasim 836 grundade Samarra, norr om Bagdad, som ny huvudstad. Artikeln kallar hans regering slutet på de starka kaliferna.",
+    "en": "After the civil war the old mainstays of the army were no longer seen as reliable. According to the article on the caliphate, the caliph al-Mu’tasim (833–842) builds a new, salaried army, mainly of so-called “Turks”, probably Turkic peoples from Central Asia. Many were bought or captured slaves but were paid regular salaries and were probably freed; scholars have debated their exact legal status. Having no ties to the old elites, they owed their loyalty to the caliph alone. Tensions between the new troops and the inhabitants of Baghdad were one of the main reasons why al-Mu’tasim founded Samarra, north of Baghdad, as a new capital in 836. The article says his reign marked the end of the strong caliphs.",
+    "de": "Nach dem Bürgerkrieg galten die alten Stützen des Heeres nicht mehr als zuverlässig. Laut dem Artikel über das Kalifat baut Kalif al-Mutasim (833–842) ein neues, besoldetes Heer auf, vor allem aus sogenannten „Türken“, wahrscheinlich Turkvölkern aus Zentralasien. Viele waren gekaufte oder gefangene Sklaven, wurden aber regelmäßig bezahlt und wohl freigelassen; ihren genauen Rechtsstatus hat die Forschung diskutiert. Da sie keine Bindungen an die alten Eliten hatten, galt ihre Loyalität allein dem Kalifen. Spannungen zwischen den neuen Truppen und den Einwohnern Bagdads waren einer der Hauptgründe, warum al-Mutasim 836 Samarra nördlich von Bagdad als neue Hauptstadt gründete. Der Artikel nennt seine Regierung das Ende der starken Kalifen.",
+    "es": "Tras la guerra civil, los antiguos pilares del ejército ya no se consideraban fiables. Según el artículo sobre el califato, el califa al-Mutasim (833–842) crea un nuevo ejército asalariado, sobre todo de los llamados «turcos», probablemente pueblos túrquicos de Asia central. Muchos eran esclavos comprados o capturados, pero cobraban un sueldo regular y probablemente fueron manumitidos; los especialistas han debatido su estatus jurídico exacto. Al no tener vínculos con las antiguas élites, su lealtad era solo para el califa. Las tensiones entre las nuevas tropas y los habitantes de Bagdad fueron una de las razones principales por las que al-Mutasim fundó en 836 Samarra, al norte de Bagdad, como nueva capital. El artículo dice que su reinado marcó el fin de los califas fuertes.",
+    "fr": "Après la guerre civile, les anciens piliers de l’armée n’étaient plus jugés fiables. Selon l’article sur le califat, le calife al-Mutasim (833–842) met sur pied une nouvelle armée soldée, formée surtout de « Turcs », vraisemblablement des peuples turciques d’Asie centrale. Beaucoup étaient des esclaves achetés ou capturés, mais ils recevaient une solde régulière et furent probablement affranchis ; les spécialistes ont débattu de leur statut juridique exact. N’ayant pas d’attaches avec les anciennes élites, ils ne devaient fidélité qu’au calife. Les tensions entre ces nouvelles troupes et les habitants de Bagdad furent l’une des principales raisons pour lesquelles al-Mutasim fonda en 836 Samarra, au nord de Bagdad, comme nouvelle capitale. L’article dit que son règne marque la fin des califes forts."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-abbasid-caliphate"
+   ]
+  },
+  {
+   "id": "anarkin-i-samarra",
+   "at": 861,
+   "camera": {
+    "lat": 34.2,
+    "lon": 43.9,
+    "zoom": 2.0
+   },
+   "chapter": {
+    "sv": "Armén tar över",
+    "en": "The army takes over",
+    "de": "Das Heer übernimmt",
+    "es": "El ejército toma el control",
+    "fr": "L’armée prend le dessus"
+   },
+   "title": {
+    "sv": "Kalifen mördas och soldaterna styr, 861–870",
+    "en": "The caliph is murdered and the soldiers rule, 861–870",
+    "de": "Der Kalif wird ermordet, die Soldaten herrschen, 861–870",
+    "es": "El califa es asesinado y mandan los soldados, 861–870",
+    "fr": "Le calife est assassiné et les soldats dirigent, 861–870"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Kalifen al-Mutawakkil mördas 861 vid ett party av turkiska soldater. Artikeln om kalifatet kallar det första gången militären ingrep så direkt vid hovet. Därefter följer ”Anarkin i Samarra” (861–870): fyra kaliffer avlöser varandra och blir marionetter åt militära grupper. Al-Musta'in flyr till Bagdad 865 men avsätts efter en belägring och avrättas 866, al-Mutazz avsätts och dör 869, al-Muhtadi dödas 870. Artiklarna pekar på att skatteintäkterna sinade och att pengarna inte räckte till soldaternas lön. De skriver att perioden gjorde bestående skada på statens uppbyggnad och anseende och uppmuntrade utbrytarförsök i provinserna. Artikeln om zanjupproret räknar sex kaliffer under 860-talet; artiklarna om anarkin räknar fyra.",
+    "en": "The caliph al-Mutawakkil is murdered at a party by Turkish soldiers in 861. The article on the caliphate calls it the first time the military intervened so directly at court. The “Anarchy at Samarra” (861–870) follows: four caliphs come and go and become puppets of military factions. Al-Musta’in flees to Baghdad in 865 but is deposed after a siege and executed in 866, al-Mu’tazz is deposed and dies in 869, and al-Muhtadi is killed in 870. The articles point out that tax revenue dried up and that there was not enough money to pay the soldiers. They say the period did lasting damage to the structures and prestige of the state and encouraged breakaway attempts in the provinces. The article on the Zanj rebellion counts six caliphs in the 860s; the articles on the Anarchy count four.",
+    "de": "Kalif al-Mutawakkil wird 861 bei einem Fest von türkischen Soldaten ermordet. Der Artikel über das Kalifat nennt es das erste Mal, dass das Militär am Hof so direkt eingriff. Es folgt die „Anarchie von Samarra“ (861–870): Vier Kalifen kommen und gehen und werden zu Marionetten militärischer Gruppen. Al-Mustain flieht 865 nach Bagdad, wird aber nach einer Belagerung abgesetzt und 866 hingerichtet, al-Mutazz wird 869 abgesetzt und stirbt, al-Muhtadi wird 870 getötet. Die Artikel weisen darauf hin, dass die Steuereinnahmen versiegten und das Geld nicht für den Sold reichte. Sie schreiben, die Zeit habe die Strukturen und das Ansehen des Staates dauerhaft geschädigt und Abspaltungsversuche in den Provinzen begünstigt. Der Artikel über den Zandsch-Aufstand zählt sechs Kalifen in den 860er-Jahren, die Artikel über die Anarchie zählen vier.",
+    "es": "El califa al-Mutawakkil es asesinado en una fiesta por soldados turcos en 861. El artículo sobre el califato lo llama la primera vez que los militares intervinieron de forma tan directa en la corte. Sigue la «Anarquía de Samarra» (861–870): cuatro califas se suceden y se convierten en títeres de facciones militares. Al-Mustain huye a Bagdad en 865, pero es depuesto tras un asedio y ejecutado en 866, al-Mutazz es depuesto y muere en 869 y al-Muhtadi es asesinado en 870. Los artículos señalan que los ingresos fiscales se agotaron y que no había dinero suficiente para pagar a los soldados. Dicen que el periodo causó un daño duradero a las estructuras y al prestigio del Estado y alentó intentos de secesión en las provincias. El artículo sobre la rebelión de los zanj cuenta seis califas en los años 860; los artículos sobre la anarquía cuentan cuatro.",
+    "fr": "Le calife al-Mutawakkil est assassiné lors d’une fête par des soldats turcs en 861. L’article sur le califat y voit la première fois que l’armée est intervenue aussi directement à la cour. Commence alors l’« anarchie de Samarra » (861–870) : quatre califes se succèdent et deviennent les marionnettes de factions militaires. Al-Mustain fuit à Bagdad en 865, mais il est déposé après un siège et exécuté en 866, al-Mutazz est déposé et meurt en 869, al-Muhtadi est tué en 870. Les articles soulignent que les recettes fiscales se sont taries et que l’argent manquait pour payer les soldats. Ils écrivent que cette période a durablement endommagé les structures et le prestige de l’État et encouragé les tentatives de sécession dans les provinces. L’article sur la révolte des Zanj compte six califes dans les années 860 ; les articles sur l’anarchie en comptent quatre."
+   },
+   "question": {
+    "sv": "Varför kan det få en stat att falla när pengarna inte räcker till soldaternas lön? Vad skulle man behöva veta för att avgöra om det var orsaken eller en följd?",
+    "en": "Why can it bring a state down when there is not enough money to pay its soldiers? What would you need to know to decide whether that was the cause or a consequence?",
+    "de": "Warum kann es einen Staat zu Fall bringen, wenn das Geld nicht für den Sold der Soldaten reicht? Was müsste man wissen, um zu entscheiden, ob das die Ursache oder eine Folge war?",
+    "es": "¿Por qué puede hundir a un Estado que el dinero no alcance para pagar a los soldados? ¿Qué habría que saber para decidir si eso fue la causa o una consecuencia?",
+    "fr": "Pourquoi le manque d’argent pour payer les soldats peut-il faire tomber un État ? Que faudrait-il savoir pour décider si c’était la cause ou une conséquence ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-anarchy-at-samarra",
+    "wp-abbasid-caliphate",
+    "wp-zanj-rebellion"
+   ]
+  },
+  {
+   "id": "zanjupproret",
+   "at": 869,
+   "camera": {
+    "lat": 30.5,
+    "lon": 47.8,
+    "zoom": 2.0
+   },
+   "chapter": {
+    "sv": "Armén tar över",
+    "en": "The army takes over",
+    "de": "Das Heer übernimmt",
+    "es": "El ejército toma el control",
+    "fr": "L’armée prend le dessus"
+   },
+   "title": {
+    "sv": "Zanjupproret vid Basra, 869–883",
+    "en": "The Zanj rebellion near Basra, 869–883",
+    "de": "Der Zandsch-Aufstand bei Basra, 869–883",
+    "es": "La rebelión de los zanj cerca de Basora, 869–883",
+    "fr": "La révolte des Zanj près de Bassora, 869–883"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Medan hovet är lamslaget bryter ett uppror ut vid Basra i södra Irak. Slavar, främst från Afrika, hade fått rensa saltmarker åt rika markägare under svåra förhållanden. Ali ibn Muhammad värvar dem 869 och kallas ”zanjernas hövding”. Basra faller i september 871 och bränns, och 879 når upproret som längst, enligt artikeln till omkring 80 kilometer från Bagdad. Efter en kampanj under al-Muwaffaq faller rebellernas huvudstad al-Mukhtara i augusti 883. Antalet döda är osäkert: Masudi nämner 500 000 som ”måttlig” uppskattning men kallar den själv tomt gissande, andra källor anger 1,5 och 2,5 miljoner, och moderna historiker anser siffrorna grovt överdrivna. Hur många av rebellerna som var slavar diskuteras också.",
+    "en": "While the court is paralysed, a revolt breaks out near Basra in southern Iraq. Enslaved people, mostly from Africa, had been made to clear salt marshes for wealthy landowners in harsh conditions. Ali ibn Muhammad recruits them in 869 and becomes known as the “Chief of the Zanj”. Basra falls in September 871 and is burned, and in 879 the rebellion reaches its furthest extent, within fifty miles (about 80 km) of Baghdad according to the article. After a campaign under al-Muwaffaq, the rebels’ capital al-Mukhtara falls in August 883. The number of dead is uncertain: al-Masudi gives 500,000 as a “moderate” estimate but calls it empty conjecture himself, other sources give 1.5 and 2.5 million, and modern historians consider the figures gross exaggerations. How many of the rebels were slaves is also debated.",
+    "de": "Während der Hof gelähmt ist, bricht bei Basra im südlichen Irak ein Aufstand aus. Versklavte Menschen, meist aus Afrika, mussten für reiche Landbesitzer unter harten Bedingungen Salzsümpfe räumen. Ali ibn Muhammad wirbt sie 869 an und wird „Anführer der Zandsch“ genannt. Basra fällt im September 871 und wird niedergebrannt, und 879 erreicht der Aufstand laut dem Artikel seine größte Ausdehnung, bis auf etwa 80 Kilometer an Bagdad heran. Nach einem Feldzug unter al-Muwaffaq fällt im August 883 die Hauptstadt der Aufständischen, al-Mukhtara. Die Zahl der Toten ist unsicher: al-Masudi nennt 500 000 als „maßvolle“ Schätzung, bezeichnet sie aber selbst als leere Vermutung, andere Quellen nennen 1,5 und 2,5 Millionen, und die moderne Forschung hält die Zahlen für grob übertrieben. Wie viele der Aufständischen Sklaven waren, ist ebenfalls umstritten.",
+    "es": "Mientras la corte está paralizada, estalla una revuelta cerca de Basora, en el sur de Irak. Personas esclavizadas, sobre todo de África, habían sido obligadas a limpiar marismas salobres para ricos terratenientes en condiciones duras. Ali ibn Muhammad las recluta en 869 y pasa a ser llamado «jefe de los zanj». Basora cae en septiembre de 871 y es incendiada, y en 879 la rebelión alcanza su mayor extensión, según el artículo a unos 80 kilómetros de Bagdad. Tras una campaña dirigida por al-Muwaffaq, la capital de los rebeldes, al-Mujtara, cae en agosto de 883. El número de muertos es incierto: al-Masudi da 500 000 como estimación «moderada», pero él mismo la llama pura conjetura, otras fuentes dan 1,5 y 2,5 millones, y los historiadores modernos consideran las cifras muy exageradas. También se debate cuántos de los rebeldes eran esclavos.",
+    "fr": "Alors que la cour est paralysée, une révolte éclate près de Bassora, dans le sud de l’Irak. Des personnes réduites en esclavage, surtout venues d’Afrique, avaient été employées à dégager des marais salants pour de riches propriétaires dans des conditions très dures. Ali ibn Muhammad les recrute en 869 et devient le « chef des Zanj ». Bassora tombe en septembre 871 et est incendiée, et en 879 la révolte atteint son extension maximale, selon l’article à quelque quatre-vingts kilomètres de Bagdad. Après une campagne menée par al-Muwaffaq, la capitale des rebelles, al-Mukhtara, tombe en août 883. Le nombre de morts est incertain : al-Masudi donne 500 000 comme estimation « modérée » mais la qualifie lui-même de pure conjecture, d’autres sources donnent 1,5 et 2,5 millions, et les historiens modernes jugent ces chiffres très exagérés. On débat aussi du nombre de rebelles qui étaient esclaves."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-zanj-rebellion",
+    "wp-anarchy-at-samarra",
+    "wp-abbasid-caliphate"
+   ]
+  },
+  {
+   "id": "provinserna-och-fatimiderna",
+   "at": 909,
+   "camera": {
+    "lat": 31.0,
+    "lon": 38.0,
+    "zoom": 1.0
+   },
+   "chapter": {
+    "sv": "Kalifen utan makt",
+    "en": "A caliph without power",
+    "de": "Ein Kalif ohne Macht",
+    "es": "Un califa sin poder",
+    "fr": "Un calife sans pouvoir"
+   },
+   "title": {
+    "sv": "Provinserna går egna vägar, och Nordafrika går förlorat 909",
+    "en": "The provinces go their own ways, and North Africa is lost in 909",
+    "de": "Die Provinzen gehen eigene Wege, und Nordafrika geht 909 verloren",
+    "es": "Las provincias siguen su propio camino y el norte de África se pierde en 909",
+    "fr": "Les provinces prennent leur indépendance et l’Afrique du Nord est perdue en 909"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Från 800-talet styrs provinser av egna dynastier: aghlabiderna i Ifriqiya, tahiriderna och saffariderna i öster, samaniderna i Transoxiana och tuluniderna i Egypten. Många erkände kalifen men skickade inte alltid skatt. Under al-Muqtadir (908–932) börjar kalifen dela ut iqta, skatteuppbörd som förläning, vilket enligt artikeln minskade kalifatets egna skatteintäkter. År 909 går Nordafrika förlorat till fatimiderna, en ismailitisk shiitisk dynasti; de erövrar Egypten 969 och utmanar enligt artikeln abbasiderna om ledningen av muslimerna. Mahmud av Ghazni tar titeln sultan i stället för amir, vilket artikeln tolkar som ett tecken på självständighet från kalifen.",
+    "en": "From the 9th century, provinces are ruled by dynasties of their own: the Aghlabids in Ifriqiya, the Tahirids and Saffarids in the east, the Samanids in Transoxiana and the Tulunids in Egypt. Many acknowledged the caliph but did not always send taxes. Under al-Muqtadir (908–932) the caliph begins to hand out iqtas, tax farms granted as fiefs, which according to the article reduced the caliphate’s own tax revenue. In 909 North Africa is lost to the Fatimids, an Isma’ili Shia dynasty; they conquer Egypt in 969 and, according to the article, challenge the Abbasids for leadership of the Muslim community. Mahmud of Ghazni takes the title sultan instead of amir, which the article reads as a sign of independence from the caliph.",
+    "de": "Ab dem 9. Jahrhundert werden Provinzen von eigenen Dynastien regiert: den Aghlabiden in Ifriqiya, den Tahiriden und Saffariden im Osten, den Samaniden in Transoxanien und den Tuluniden in Ägypten. Viele erkannten den Kalifen an, schickten aber nicht immer Steuern. Unter al-Muqtadir (908–932) beginnt der Kalif, Iqta zu vergeben, also Steuerpacht als Lehen, was laut dem Artikel die eigenen Steuereinnahmen des Kalifats verringerte. 909 geht Nordafrika an die Fatimiden verloren, eine ismailitisch-schiitische Dynastie; sie erobern 969 Ägypten und fordern laut dem Artikel die Abbasiden um die Führung der Muslime heraus. Mahmud von Ghazni nimmt den Titel Sultan statt Amir an, was der Artikel als Zeichen der Unabhängigkeit vom Kalifen deutet.",
+    "es": "Desde el siglo IX, las provincias son gobernadas por dinastías propias: los aglabíes en Ifriqiya, los tahiríes y los safáridas en el este, los samánidas en Transoxiana y los tuluníes en Egipto. Muchos reconocían al califa, pero no siempre enviaban impuestos. Con al-Muqtadir (908–932) el califa empieza a repartir iqtas, la recaudación de impuestos concedida como feudo, lo que según el artículo redujo los propios ingresos fiscales del califato. En 909 el norte de África se pierde a manos de los fatimíes, una dinastía chií ismailí; conquistan Egipto en 969 y, según el artículo, disputan a los abasíes el liderazgo de los musulmanes. Mahmud de Gazni adopta el título de sultán en lugar del de emir, lo que el artículo interpreta como señal de independencia respecto al califa.",
+    "fr": "À partir du IXe siècle, des provinces sont gouvernées par des dynasties propres : les Aghlabides en Ifriqiya, les Tahirides et les Saffarides à l’est, les Samanides en Transoxiane et les Toulounides en Égypte. Beaucoup reconnaissaient le calife mais n’envoyaient pas toujours d’impôts. Sous al-Muqtadir (908–932), le calife commence à distribuer des iqtas, des perceptions d’impôts concédées en fief, ce qui, selon l’article, réduisit les propres recettes fiscales du califat. En 909, l’Afrique du Nord passe aux Fatimides, une dynastie chiite ismaélienne ; ils conquièrent l’Égypte en 969 et, selon l’article, disputent aux Abbassides la direction des musulmans. Mahmoud de Ghazni prend le titre de sultan plutôt que d’émir, ce que l’article interprète comme un signe d’indépendance vis-à-vis du calife."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-abbasid-caliphate"
+   ]
+  },
+  {
+   "id": "amir-al-umara",
+   "at": 936,
+   "camera": {
+    "lat": 33.3,
+    "lon": 44.4,
+    "zoom": 1.8
+   },
+   "chapter": {
+    "sv": "Kalifen utan makt",
+    "en": "A caliph without power",
+    "de": "Ein Kalif ohne Macht",
+    "es": "Un califa sin poder",
+    "fr": "Un calife sans pouvoir"
+   },
+   "title": {
+    "sv": "Kalifen får en ”härförarnas härförare”, 936",
+    "en": "The caliph gets a “commander of commanders”, 936",
+    "de": "Der Kalif bekommt einen „Befehlshaber der Befehlshaber“, 936",
+    "es": "El califa recibe un «comandante de comandantes», 936",
+    "fr": "Le calife reçoit un « commandant des commandants », 936"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Kring 930 hotas kalifatet också av karmaterna, en ismailitisk rörelse i Östarabien. De kommer enligt artikeln nära att inta Bagdad 927 och plundrar Mecka 930, där de tar med sig Svarta stenen; abbasiderna betalade en stor summa för att få tillbaka den 952. Under kalifen al-Radi (934–941) vägrar guvernörer att skicka skatt. Efter vesiren Ibn Muqlas fall i april 936 utser al-Radi Ibn Ra'iq till amir al-umara, ”härförarnas härförare”, ett nytt militärt ämbete som blir den faktiske härskaren. Kalifen behåller bara Bagdad och närmaste omgivning, och amirens namn nämns i fredagsbönen vid sidan av kalifens. Artikeln om al-Radi återger omdömet att han är ”den siste riktige kalifen”.",
+    "en": "Around 930 the caliphate is also threatened by the Qarmatians, an Isma’ili movement in eastern Arabia. According to the article they come close to capturing Baghdad in 927 and sack Mecca in 930, taking the Black Stone with them; the Abbasids paid a huge sum to get it back in 952. Under the caliph al-Radi (934–941) governors refuse to send taxes. After the vizier Ibn Muqla’s fall in April 936, al-Radi appoints Ibn Ra’iq as amir al-umara, “commander of commanders”, a new military office that becomes the real ruler. The caliph keeps only Baghdad and its surroundings, and the amir’s name is mentioned in the Friday prayer beside the caliph’s. The article on al-Radi repeats the verdict that he is “the last of the real caliphs”.",
+    "de": "Um 930 wird das Kalifat auch von den Karmaten bedroht, einer ismailitischen Bewegung in Ostarabien. Laut dem Artikel kommen sie 927 nahe an die Einnahme Bagdads heran und plündern 930 Mekka, wobei sie den Schwarzen Stein mitnehmen; die Abbasiden zahlten 952 eine hohe Summe, um ihn zurückzubekommen. Unter Kalif al-Radi (934–941) weigern sich Statthalter, Steuern zu schicken. Nach dem Sturz des Wesirs Ibn Muqla im April 936 ernennt al-Radi Ibn Raiq zum Amir al-Umara, „Befehlshaber der Befehlshaber“, einem neuen Militäramt, das zum eigentlichen Herrscher wird. Der Kalif behält nur Bagdad und seine Umgebung, und der Name des Amirs wird im Freitagsgebet neben dem des Kalifen genannt. Der Artikel über al-Radi gibt das Urteil wieder, er sei „der letzte wirkliche Kalif“.",
+    "es": "Hacia 930 el califato también está amenazado por los qarmatas, un movimiento ismailí de Arabia oriental. Según el artículo, estuvieron cerca de tomar Bagdad en 927 y saquean La Meca en 930, llevándose la Piedra Negra; los abasíes pagaron una gran suma para recuperarla en 952. Con el califa al-Radi (934–941) los gobernadores se niegan a enviar impuestos. Tras la caída del visir Ibn Muqla en abril de 936, al-Radi nombra a Ibn Raiq amir al-umara, «comandante de comandantes», un nuevo cargo militar que se convierte en el gobernante real. El califa conserva solo Bagdad y sus alrededores, y el nombre del emir se menciona en la oración del viernes junto al del califa. El artículo sobre al-Radi recoge el juicio de que fue «el último califa verdadero».",
+    "fr": "Vers 930, le califat est aussi menacé par les Qarmates, un mouvement ismaélien d’Arabie orientale. Selon l’article, ils manquent de peu de prendre Bagdad en 927 et pillent La Mecque en 930, emportant la Pierre noire ; les Abbassides payèrent une forte somme pour la récupérer en 952. Sous le calife al-Radi (934–941), des gouverneurs refusent d’envoyer les impôts. Après la chute du vizir Ibn Muqla en avril 936, al-Radi nomme Ibn Raïq amir al-umara, « commandant des commandants », une nouvelle charge militaire qui devient le véritable maître. Le calife ne garde que Bagdad et ses environs, et le nom de l’émir est mentionné dans la prière du vendredi à côté de celui du calife. L’article sur al-Radi rapporte le jugement selon lequel il serait « le dernier des vrais califes »."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-al-radi",
+    "wp-qarmatians",
+    "wp-abbasid-caliphate"
+   ]
+  },
+  {
+   "id": "buyider-och-seljuker",
+   "at": 945,
+   "camera": {
+    "lat": 33.3,
+    "lon": 44.4,
+    "zoom": 1.8
+   },
+   "chapter": {
+    "sv": "Kalifen utan makt",
+    "en": "A caliph without power",
+    "de": "Ein Kalif ohne Macht",
+    "es": "Un califa sin poder",
+    "fr": "Un calife sans pouvoir"
+   },
+   "title": {
+    "sv": "Buyiderna 945 och seljukerna 1055",
+    "en": "The Buyids in 945 and the Seljuks in 1055",
+    "de": "Die Buyiden 945 und die Seldschuken 1055",
+    "es": "Los búyidas en 945 y los selyúcidas en 1055",
+    "fr": "Les Bouyides en 945 et les Seldjoukides en 1055"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "År 945 tar buyiderna, en persisk dynasti från Daylam, Bagdad under Ahmad ibn Buya. Kalifatartikeln skriver att perioden av lokal sekulär kontroll varade i nästan hundra år. Buyiderna var shiiter, men de lät den sunnitiske kalifen behålla sitt hov och sitt religiösa ämbete: hans namn lästes i fredagsbönen och stod på mynten, men han saknade enligt buyidartikeln all världslig makt. 1055 tar seljukerna, ett turkiskt oghuzfolk, Bagdad under Tughril Beg. Artiklarna är inte helt överens: seljukartikeln säger att han kom på kalifens uppdrag och att kalifen sedan var en marionett, medan kalifatartikeln säger att seljukerna tog makten från både buyider och abbasider och att kalifen förblev gemenskapens formella överhuvud.",
+    "en": "In 945 the Buyids, a Persian dynasty from Daylam, take Baghdad under Ahmad ibn Buya. The article on the caliphate says this period of local secular control lasted nearly a hundred years. The Buyids were Shia, but they let the Sunni caliph keep his court and his religious office: his name was read in the Friday prayer and struck on coins, but according to the Buyid article he had no worldly power left. In 1055 the Seljuks, an Oghuz Turkic people, take Baghdad under Tughril Beg. The articles do not fully agree: the Seljuk article says he came under a commission from the caliph and that the caliph was afterwards a puppet, while the article on the caliphate says the Seljuks took power from both the Buyids and the Abbasids and that the caliph remained the titular head of the community.",
+    "de": "945 nehmen die Buyiden, eine persische Dynastie aus Daylam, unter Ahmad ibn Buya Bagdad ein. Der Artikel über das Kalifat schreibt, diese Zeit lokaler weltlicher Herrschaft habe fast hundert Jahre gedauert. Die Buyiden waren Schiiten, ließen aber dem sunnitischen Kalifen seinen Hof und sein religiöses Amt: Sein Name wurde im Freitagsgebet verlesen und auf Münzen geprägt, doch weltliche Macht hatte er laut dem Buyiden-Artikel nicht mehr. 1055 nehmen die Seldschuken, ein oghusisches Turkvolk, unter Tughril Beg Bagdad ein. Die Artikel sind sich nicht ganz einig: Der Seldschuken-Artikel sagt, er sei im Auftrag des Kalifen gekommen und der Kalif sei danach eine Marionette gewesen, während der Artikel über das Kalifat sagt, die Seldschuken hätten die Macht sowohl den Buyiden als auch den Abbasiden abgenommen, und der Kalif sei das formale Oberhaupt der Gemeinschaft geblieben.",
+    "es": "En 945 los búyidas, una dinastía persa de Daylam, toman Bagdad bajo Ahmad ibn Buya. El artículo sobre el califato dice que este periodo de control secular local duró casi cien años. Los búyidas eran chiíes, pero dejaron al califa suní su corte y su cargo religioso: su nombre se leía en la oración del viernes y figuraba en las monedas, pero según el artículo sobre los búyidas ya no tenía poder terrenal. En 1055 los selyúcidas, un pueblo túrquico oguz, toman Bagdad bajo Tugrul Beg. Los artículos no coinciden del todo: el artículo sobre los selyúcidas dice que llegó por encargo del califa y que después el califa fue un títere, mientras que el artículo sobre el califato dice que los selyúcidas arrebataron el poder tanto a los búyidas como a los abasíes y que el califa siguió siendo el jefe nominal de la comunidad.",
+    "fr": "En 945, les Bouyides, une dynastie persane du Daylam, prennent Bagdad sous Ahmad ibn Bouya. L’article sur le califat dit que cette période de contrôle séculier local dura près de cent ans. Les Bouyides étaient chiites, mais ils laissèrent au calife sunnite sa cour et sa charge religieuse : son nom était lu dans la prière du vendredi et frappé sur les monnaies, mais selon l’article sur les Bouyides il n’avait plus de pouvoir temporel. En 1055, les Seldjoukides, un peuple turcique oghouze, prennent Bagdad sous Toghrul Beg. Les articles ne s’accordent pas tout à fait : l’article sur les Seldjoukides dit qu’il est venu sur mandat du calife et que le calife fut ensuite une marionnette, tandis que l’article sur le califat dit que les Seldjoukides ont pris le pouvoir aux Bouyides comme aux Abbassides et que le calife est resté le chef nominal de la communauté."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-buyid-dynasty",
+    "wp-seljuk-empire",
+    "wp-abbasid-caliphate"
+   ]
+  },
+  {
+   "id": "aterhamtningen",
+   "at": 1180,
+   "camera": {
+    "lat": 33.3,
+    "lon": 44.4,
+    "zoom": 1.5
+   },
+   "chapter": {
+    "sv": "Ett sista uppsving",
+    "en": "One last revival",
+    "de": "Ein letzter Aufschwung",
+    "es": "Un último resurgir",
+    "fr": "Un dernier sursaut"
+   },
+   "title": {
+    "sv": "Kalifen reser sig igen, 1118–1242",
+    "en": "The caliphs rise again, 1118–1242",
+    "de": "Die Kalifen erheben sich wieder, 1118–1242",
+    "es": "Los califas se levantan de nuevo, 1118–1242",
+    "fr": "Les califes se redressent, 1118–1242"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "När seljukernas välde försvagas får kalifen friare händer. Al-Mustarshid (1118–1135) bygger en egen armé, men han besegras av en seljukisk här 1135 och mördas kort därefter. Under al-Muqtafi (1136–1160) och hans vesir Ibn Hubayra växer enligt artikeln en ny kalifstat fram i Irak, och Bagdad klarar en seljukisk belägring 1157. Al-Mustanjid förklarar sig oberoende av seljukerna 1165. Al-Nasir (1180–1225) utvidgar makten till delar av västra Iran och bygger anseende genom ett brödraskap, futuwwa. Al-Mustansir (1226–1242) låter öppna Mustansiriyya-madrasan 1234, den första som lär ut alla fyra sunnitiska rättsskolor. Kalifatartikeln kallar tiden en återupprättad kalifstat.",
+    "en": "When the Seljuk realm weakens, the caliph gains a freer hand. Al-Mustarshid (1118–1135) builds an army of his own, but he is defeated by a Seljuk army in 1135 and assassinated soon after. Under al-Muqtafi (1136–1160) and his vizier Ibn Hubayra a new caliphal state emerges in Iraq, according to the article, and Baghdad withstands a Seljuk siege in 1157. Al-Mustanjid declares himself independent of the Seljuks in 1165. Al-Nasir (1180–1225) extends his control over parts of western Iran and builds prestige through a brotherhood, the futuwwa. Al-Mustansir (1226–1242) has the Mustansiriyya Madrasa inaugurated in 1234, the first to teach all four Sunni schools of jurisprudence. The article on the caliphate calls this period a revival of the caliphal state.",
+    "de": "Als das Seldschukenreich schwächer wird, bekommt der Kalif freiere Hand. Al-Mustarshid (1118–1135) baut ein eigenes Heer auf, wird aber 1135 von einem seldschukischen Heer besiegt und kurz darauf ermordet. Unter al-Muqtafi (1136–1160) und seinem Wesir Ibn Hubayra entsteht laut dem Artikel im Irak ein neuer Kalifatsstaat, und Bagdad übersteht 1157 eine seldschukische Belagerung. Al-Mustanjid erklärt sich 1165 von den Seldschuken unabhängig. Al-Nasir (1180–1225) dehnt seine Herrschaft auf Teile des westlichen Iran aus und baut durch eine Bruderschaft, die Futuwwa, Ansehen auf. Al-Mustansir (1226–1242) lässt 1234 die Mustansiriyya-Madrasa einweihen, die erste, die alle vier sunnitischen Rechtsschulen lehrt. Der Artikel über das Kalifat nennt diese Zeit eine Wiederbelebung des Kalifatsstaates.",
+    "es": "Cuando el poder selyúcida se debilita, el califa gana mayor libertad. Al-Mustarshid (1118–1135) crea un ejército propio, pero es derrotado por un ejército selyúcida en 1135 y asesinado poco después. Con al-Muqtafi (1136–1160) y su visir Ibn Hubayra surge, según el artículo, un nuevo Estado califal en Irak, y Bagdad resiste un asedio selyúcida en 1157. Al-Mustanyid se declara independiente de los selyúcidas en 1165. Al-Nasir (1180–1225) extiende su control a partes del oeste de Irán y se gana prestigio mediante una cofradía, la futuwwa. Al-Mustansir (1226–1242) inaugura en 1234 la madrasa Mustansiriyya, la primera que enseña las cuatro escuelas jurídicas suníes. El artículo sobre el califato llama a esta época un resurgir del Estado califal.",
+    "fr": "Quand l’empire seldjoukide s’affaiblit, le calife gagne en liberté. Al-Mustarshid (1118–1135) crée une armée à lui, mais il est vaincu par une armée seldjoukide en 1135 et assassiné peu après. Sous al-Muqtafi (1136–1160) et son vizir Ibn Hubayra, un nouvel État califal émerge en Irak, selon l’article, et Bagdad résiste à un siège seldjoukide en 1157. Al-Mustanjid se déclare indépendant des Seldjoukides en 1165. Al-Nasir (1180–1225) étend son contrôle sur une partie de l’ouest de l’Iran et construit son prestige grâce à une confrérie, la futuwwa. Al-Mustansir (1226–1242) fait inaugurer en 1234 la madrasa Mustansiriyya, la première à enseigner les quatre écoles juridiques sunnites. L’article sur le califat qualifie cette époque de renouveau de l’État califal."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-abbasid-caliphate"
+   ]
+  },
+  {
+   "id": "hulegu-1257",
+   "at": 1257,
+   "camera": {
+    "lat": 34.5,
+    "lon": 46.0,
+    "zoom": 1.3
+   },
+   "chapter": {
+    "sv": "Mongolerna",
+    "en": "The Mongols",
+    "de": "Die Mongolen",
+    "es": "Los mongoles",
+    "fr": "Les Mongols"
+   },
+   "title": {
+    "sv": "Mongolerna kräver underkastelse, 1257",
+    "en": "The Mongols demand submission, 1257",
+    "de": "Die Mongolen fordern Unterwerfung, 1257",
+    "es": "Los mongoles exigen sumisión, 1257",
+    "fr": "Les Mongols exigent la soumission, 1257"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Mongolerna hade prövat kalifens gräns sedan 1230-talet: de belägrade Irbil 1237 och red enligt belägringsartikeln fram till Bagdads murar 1238, men Bagdad stod emot och besegrade en mongolisk styrka 1245. När Möngke blir storkhan 1251 skickar han brodern Hülegü västerut med en mycket stor här, som artikeln beräknar till mellan 138 000 och 300 000 man. Hülegü krossar ismailiterna, de så kallade assassinerna, 1256 och skriver hösten 1257 till kalifen al-Musta'sim och kräver underkastelse. Kalifen vägrar. Kalifatartikeln anger att Hülegüs ställning som icke-muslim, till skillnad från buyiderna och seljukerna, sannolikt spelade en roll. Belägringsartikeln tillägger att kalifen kallade honom ung och okunnig.",
+    "en": "The Mongols had been testing the caliph’s borders since the 1230s: they besieged Irbil in 1237 and, according to the article on the siege, rode up to the walls of Baghdad in 1238, but Baghdad held out and defeated a Mongol force in 1245. When Möngke becomes Great Khan in 1251 he sends his brother Hülegü westwards with a very large army, which the article puts at between 138,000 and 300,000 men. Hülegü crushes the Ismailis, the so-called Assassins, in 1256 and in autumn 1257 writes to the caliph al-Musta’sim demanding submission. The caliph refuses. The article on the caliphate says Hülegü’s status as a non-Muslim, unlike the Buyids and Seljuks, was likely a factor. The article on the siege adds that the caliph called him young and ignorant.",
+    "de": "Die Mongolen testeten die Grenzen des Kalifen seit den 1230er-Jahren: Sie belagerten 1237 Erbil und ritten laut dem Artikel über die Belagerung 1238 bis an die Mauern Bagdads, doch Bagdad hielt stand und besiegte 1245 eine mongolische Streitmacht. Als Möngke 1251 Großkhan wird, schickt er seinen Bruder Hülegü mit einem sehr großen Heer nach Westen, das der Artikel auf 138 000 bis 300 000 Mann beziffert. Hülegü zerschlägt 1256 die Ismailiten, die sogenannten Assassinen, und schreibt im Herbst 1257 an Kalif al-Mustasim und fordert Unterwerfung. Der Kalif weigert sich. Der Artikel über das Kalifat sagt, dass Hülegüs Status als Nichtmuslim, anders als die Buyiden und Seldschuken, wahrscheinlich eine Rolle spielte. Der Artikel über die Belagerung fügt hinzu, der Kalif habe ihn jung und unwissend genannt.",
+    "es": "Los mongoles ponían a prueba las fronteras del califa desde la década de 1230: asediaron Arbil en 1237 y, según el artículo sobre el asedio, llegaron hasta las murallas de Bagdad en 1238, pero Bagdad resistió y derrotó a una fuerza mongola en 1245. Cuando Möngke se convierte en gran jan en 1251, envía a su hermano Hülegü hacia el oeste con un ejército enorme, que el artículo calcula entre 138 000 y 300 000 hombres. Hülegü aplasta a los ismailíes, los llamados asesinos, en 1256 y en otoño de 1257 escribe al califa al-Mustasim exigiéndole sumisión. El califa se niega. El artículo sobre el califato dice que la condición de no musulmán de Hülegü, a diferencia de los búyidas y los selyúcidas, probablemente influyó. El artículo sobre el asedio añade que el califa lo llamó joven e ignorante.",
+    "fr": "Les Mongols éprouvaient les frontières du calife depuis les années 1230 : ils assiégèrent Erbil en 1237 et, selon l’article sur le siège, poussèrent jusqu’aux murs de Bagdad en 1238, mais Bagdad résista et battit une force mongole en 1245. Quand Möngke devient grand khan en 1251, il envoie son frère Hülegü vers l’ouest avec une armée très nombreuse, que l’article évalue entre 138 000 et 300 000 hommes. Hülegü écrase les Ismaéliens, les « Assassins », en 1256 et écrit à l’automne 1257 au calife al-Mustasim pour exiger sa soumission. Le calife refuse. L’article sur le califat dit que le statut de non-musulman de Hülegü, à la différence des Bouyides et des Seldjoukides, a probablement joué un rôle. L’article sur le siège ajoute que le calife l’a traité de jeune et d’ignorant."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-siege-baghdad-1258",
+    "wp-abbasid-caliphate",
+    "wp-hulagu-khan"
+   ]
+  },
+  {
+   "id": "belagringen",
+   "at": 1258,
+   "camera": {
+    "lat": 33.35,
+    "lon": 44.4,
+    "zoom": 2.2
+   },
+   "chapter": {
+    "sv": "Mongolerna",
+    "en": "The Mongols",
+    "de": "Die Mongolen",
+    "es": "Los mongoles",
+    "fr": "Les Mongols"
+   },
+   "title": {
+    "sv": "Belägringen av Bagdad, 29 januari–10 februari 1258",
+    "en": "The siege of Baghdad, 29 January–10 February 1258",
+    "de": "Die Belagerung Bagdads, 29. Januar–10. Februar 1258",
+    "es": "El asedio de Bagdad, 29 de enero–10 de febrero de 1258",
+    "fr": "Le siège de Bagdad, 29 janvier–10 février 1258"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Den 16–17 januari 1258 slår mongolerna kalifens fältarmé genom att bryta dammar och översvämma dess läger. Hülegü når stadens östra förorter den 22 januari. Belägringen börjar den 29 januari enligt kalifat- och Hülegü-artiklarna, den 29 eller 30 januari enligt belägringsartikeln. Muren bryts efter några dagar, och mongolerna behärskar den östra muren den 4 eller 5 februari. Kalifen skickar förhandlare, men Hülegü kräver villkorslös underkastelse. Den 10 februari ger al-Musta'sim upp staden och kommer ut med sin familj och 3 000 ledande män.",
+    "en": "On 16–17 January 1258 the Mongols defeat the caliph’s field army by breaking dykes and flooding its camp. Hülegü reaches the eastern suburbs on 22 January. The siege begins on 29 January according to the articles on the caliphate and on Hülegü, and on 29 or 30 January according to the article on the siege. The wall is breached after a few days, and the Mongols control the eastern wall on 4 or 5 February. The caliph sends negotiators, but Hülegü demands unconditional surrender. On 10 February al-Musta’sim gives up the city and comes out with his family and 3,000 dignitaries.",
+    "de": "Am 16./17. Januar 1258 schlagen die Mongolen das Feldheer des Kalifen, indem sie Dämme durchbrechen und sein Lager überfluten. Hülegü erreicht am 22. Januar die östlichen Vororte. Die Belagerung beginnt laut den Artikeln über das Kalifat und über Hülegü am 29. Januar, laut dem Artikel über die Belagerung am 29. oder 30. Januar. Die Mauer wird nach wenigen Tagen durchbrochen, und die Mongolen beherrschen die Ostmauer am 4. oder 5. Februar. Der Kalif schickt Unterhändler, doch Hülegü verlangt bedingungslose Unterwerfung. Am 10. Februar gibt al-Mustasim die Stadt auf und kommt mit seiner Familie und 3000 Würdenträgern heraus.",
+    "es": "El 16 y 17 de enero de 1258 los mongoles derrotan al ejército de campaña del califa rompiendo diques e inundando su campamento. Hülegü llega a los suburbios orientales el 22 de enero. El asedio comienza el 29 de enero según los artículos sobre el califato y sobre Hülegü, y el 29 o 30 de enero según el artículo sobre el asedio. La muralla se abre brecha tras unos días y los mongoles controlan la muralla oriental el 4 o 5 de febrero. El califa envía negociadores, pero Hülegü exige una rendición incondicional. El 10 de febrero al-Mustasim entrega la ciudad y sale con su familia y 3000 dignatarios.",
+    "fr": "Les 16 et 17 janvier 1258, les Mongols battent l’armée de campagne du calife en rompant des digues et en inondant son camp. Hülegü atteint les faubourgs orientaux le 22 janvier. Le siège commence le 29 janvier selon les articles sur le califat et sur Hülegü, le 29 ou le 30 janvier selon l’article sur le siège. La muraille est percée au bout de quelques jours et les Mongols contrôlent le mur oriental les 4 ou 5 février. Le calife envoie des négociateurs, mais Hülegü exige une reddition sans condition. Le 10 février, al-Mustasim livre la ville et sort avec sa famille et 3 000 dignitaires."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "open": "bagdads-fall-1258",
+   "sources": [
+    "wp-siege-baghdad-1258",
+    "wp-abbasid-caliphate",
+    "wp-hulagu-khan"
+   ]
+  },
+  {
+   "id": "plundringen",
+   "at": 1258,
+   "camera": {
+    "lat": 33.35,
+    "lon": 44.4,
+    "zoom": 2.2
+   },
+   "chapter": {
+    "sv": "Mongolerna",
+    "en": "The Mongols",
+    "de": "Die Mongolen",
+    "es": "Los mongoles",
+    "fr": "Les Mongols"
+   },
+   "title": {
+    "sv": "Plundringen och kalifens död: vad vet vi?",
+    "en": "The sack and the caliph’s death: what do we know?",
+    "de": "Die Plünderung und der Tod des Kalifen: Was wissen wir?",
+    "es": "El saqueo y la muerte del califa: ¿qué sabemos?",
+    "fr": "Le pillage et la mort du calife : que savons-nous ?"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "Plundringen börjar den 13 februari och varar enligt belägringsartikeln en vecka; kristna, lärda och köpmän med band till mongolerna skonas. Kalifen avrättas den 20 februari: Hülegü-artikeln säger att de flesta historiker tror på berättelserna om att han rullades in i en matta och trampades ihjäl av hästar, eftersom mongolerna undvek att spilla kungligt blod. Marco Polo skriver att han svalt ihjäl bland sina skatter, men det saknar enligt artikeln stöd. Hur många som dog är omstritt: Hülegü-artikeln anger en låg uppskattning på cirka 90 000 och högre mellan 200 000 och en miljon, senare muslimska författare 800 000–2 miljoner, och Hülegü själv uppges ha påstått två miljoner, vilket belägringsartikeln kallar uppenbart uppblåst. Även förstörelsen är omstridd: berättelsen att Tigris färgades svart av böcker står mot historikern Michal Birans slutsats att stora bibliotek öppnade igen inom två år.",
+    "en": "The sack begins on 13 February and lasts a week according to the article on the siege; Christians, scholars and merchants with ties to the Mongols are spared. The caliph is executed on 20 February: the article on Hülegü says most historians believe the accounts that he was rolled up in a carpet and trampled to death by horses, because the Mongols avoided spilling royal blood. Marco Polo writes that he starved to death among his treasures, but the article says there is no corroborating evidence for that. How many died is disputed: the article on Hülegü gives a low estimate of about 90,000 and higher ones between 200,000 and a million, later Muslim writers give 800,000–2 million, and Hülegü himself is said to have claimed two million, which the article on the siege calls obviously inflated. The destruction is disputed too: the story that the Tigris ran black with ink from books stands against the historian Michal Biran’s conclusion that large libraries reopened within two years.",
+    "de": "Die Plünderung beginnt am 13. Februar und dauert laut dem Artikel über die Belagerung eine Woche; Christen, Gelehrte und Kaufleute mit Verbindungen zu den Mongolen werden verschont. Der Kalif wird am 20. Februar hingerichtet: Der Hülegü-Artikel sagt, die meisten Historiker glaubten den Berichten, er sei in einen Teppich gerollt und von Pferden zu Tode getrampelt worden, weil die Mongolen das Vergießen königlichen Blutes mieden. Marco Polo schreibt, er sei unter seinen Schätzen verhungert, doch dafür gibt es laut dem Artikel keine Bestätigung. Wie viele starben, ist umstritten: Der Hülegü-Artikel nennt eine niedrige Schätzung von etwa 90 000 und höhere zwischen 200 000 und einer Million, spätere muslimische Autoren 800 000 bis 2 Millionen, und Hülegü selbst soll zwei Millionen behauptet haben, was der Artikel über die Belagerung offensichtlich übertrieben nennt. Auch das Ausmaß der Zerstörung ist umstritten: Die Erzählung, der Tigris sei von Büchertinte schwarz geworden, steht der Schlussfolgerung des Historikers Michal Biran gegenüber, dass große Bibliotheken innerhalb von zwei Jahren wieder öffneten.",
+    "es": "El saqueo comienza el 13 de febrero y dura una semana según el artículo sobre el asedio; los cristianos, los eruditos y los comerciantes con vínculos con los mongoles se salvan. El califa es ejecutado el 20 de febrero: el artículo sobre Hülegü dice que la mayoría de los historiadores creen los relatos de que fue enrollado en una alfombra y pisoteado por caballos, porque los mongoles evitaban derramar sangre real. Marco Polo escribe que murió de hambre entre sus tesoros, pero según el artículo no hay pruebas que lo respalden. Cuántos murieron es discutido: el artículo sobre Hülegü da una estimación baja de unos 90 000 y otras más altas de entre 200 000 y un millón, autores musulmanes posteriores dan de 800 000 a 2 millones, y se dice que el propio Hülegü afirmó dos millones, cifra que el artículo sobre el asedio califica de claramente inflada. También se discute la destrucción: el relato de que el Tigris se tiñó de negro con la tinta de los libros se opone a la conclusión del historiador Michal Biran de que grandes bibliotecas reabrieron en dos años.",
+    "fr": "Le pillage commence le 13 février et dure une semaine selon l’article sur le siège ; les chrétiens, les lettrés et les marchands liés aux Mongols sont épargnés. Le calife est exécuté le 20 février : l’article sur Hülegü dit que la plupart des historiens croient les récits selon lesquels il fut roulé dans un tapis et piétiné par des chevaux, les Mongols évitant de verser le sang royal. Marco Polo écrit qu’il serait mort de faim au milieu de ses trésors, mais selon l’article rien ne le corrobore. Le nombre de morts est contesté : l’article sur Hülegü donne une estimation basse d’environ 90 000 et des estimations plus hautes de 200 000 à un million, des auteurs musulmans postérieurs 800 000 à 2 millions, et Hülegü lui-même aurait affirmé deux millions, chiffre que l’article sur le siège juge manifestement gonflé. L’ampleur des destructions est aussi contestée : le récit selon lequel le Tigre aurait noirci de l’encre des livres s’oppose à la conclusion de l’historien Michal Biran selon laquelle de grandes bibliothèques ont rouvert en moins de deux ans."
+   },
+   "question": {
+    "sv": "Varför skiljer sig dödssiffrorna så mycket mellan källorna, och vem kan ha haft skäl att överdriva eller förminska?",
+    "en": "Why do the death tolls differ so much between the sources, and who may have had reasons to exaggerate or play down?",
+    "de": "Warum unterscheiden sich die Totenzahlen zwischen den Quellen so stark, und wer könnte Gründe gehabt haben, zu übertreiben oder zu verharmlosen?",
+    "es": "¿Por qué difieren tanto las cifras de muertos entre las fuentes, y quién pudo tener motivos para exagerar o minimizar?",
+    "fr": "Pourquoi les bilans humains diffèrent-ils autant d’une source à l’autre, et qui pouvait avoir intérêt à exagérer ou à minimiser ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-siege-baghdad-1258",
+    "wp-hulagu-khan",
+    "wp-abbasid-caliphate"
+   ]
+  },
+  {
+   "id": "orsaker",
+   "at": 1258,
+   "camera": {
+    "lat": 33.3,
+    "lon": 44.4,
+    "zoom": 1.4
+   },
+   "chapter": {
+    "sv": "Varför och när?",
+    "en": "Why and when?",
+    "de": "Warum und wann?",
+    "es": "¿Por qué y cuándo?",
+    "fr": "Pourquoi et quand ?"
+   },
+   "title": {
+    "sv": "Varför föll Bagdad?",
+    "en": "Why did Baghdad fall?",
+    "de": "Warum fiel Bagdad?",
+    "es": "¿Por qué cayó Bagdad?",
+    "fr": "Pourquoi Bagdad est-elle tombée ?"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "Artiklarna ger olika förklaringar. Kalifatartikeln pekar på politiska rivaliteter, spänningar mellan sunniter och shiiter och skadliga översvämningar, och på att kalifen vägrade underkasta sig. Belägringsartikeln lägger vikt vid att kalifen inte skickade trupper mot ismailiterna och svarade skrytsamt, och att staden var försvagad av översvämning, förfallna murar och en outbildad garnison; mamlukerna i Egypten var fientliga mot kalifen, så ingen kom till hjälp. Om vesiren al-Alqami, en shiit, förrådde staden går uppgifterna isär: kalifatartikeln säger att han senare anklagades för samverkan med mongolerna, Hülegü-artikeln anger hans svek som orsak till upproret i Bagdads armé, och belägringsartikeln påpekar att Hülegü skulle ha låtit avrätta en förrädare men i stället behöll honom som vesir. Turen väljer ingen förklaring.",
+    "en": "The articles give different explanations. The article on the caliphate points to political rivalries, sectarian tensions between Sunnis and Shias and damaging floods, and to the caliph’s refusal to submit. The article on the siege stresses that the caliph did not send troops against the Ismailis and replied boastfully, and that the city was weakened by flooding, crumbling walls and an untrained garrison; the Mamluks in Egypt were hostile to the caliph, so no help came. Whether the vizier al-Alqami, a Shia, betrayed the city is told differently: the caliphate article says he was later accused of colluding with the Mongols, the article on Hülegü gives his treason as the cause of an uprising in Baghdad’s army, and the article on the siege points out that Hülegü would have had a traitor executed but kept him as vizier instead. The tour does not choose between the explanations.",
+    "de": "Die Artikel geben unterschiedliche Erklärungen. Der Artikel über das Kalifat verweist auf politische Rivalitäten, konfessionelle Spannungen zwischen Sunniten und Schiiten und schädliche Überschwemmungen sowie auf die Weigerung des Kalifen, sich zu unterwerfen. Der Artikel über die Belagerung betont, dass der Kalif keine Truppen gegen die Ismailiten schickte und großspurig antwortete und dass die Stadt durch Überschwemmung, verfallene Mauern und eine ungeübte Garnison geschwächt war; die Mamluken in Ägypten waren dem Kalifen feindlich gesinnt, sodass keine Hilfe kam. Ob der Wesir al-Alqami, ein Schiit, die Stadt verriet, wird unterschiedlich erzählt: Der Kalifatsartikel sagt, er sei später der Zusammenarbeit mit den Mongolen beschuldigt worden, der Hülegü-Artikel nennt seinen Verrat als Ursache eines Aufstands im Heer Bagdads, und der Artikel über die Belagerung weist darauf hin, dass Hülegü einen Verräter hätte hinrichten lassen, ihn aber stattdessen als Wesir behielt. Die Tour entscheidet sich für keine der Erklärungen.",
+    "es": "Los artículos ofrecen explicaciones distintas. El artículo sobre el califato señala las rivalidades políticas, las tensiones sectarias entre suníes y chiíes y las inundaciones dañinas, además de la negativa del califa a someterse. El artículo sobre el asedio destaca que el califa no envió tropas contra los ismailíes y respondió con arrogancia, y que la ciudad estaba debilitada por las inundaciones, las murallas deterioradas y una guarnición sin entrenar; los mamelucos de Egipto eran hostiles al califa, así que no llegó ayuda. Si el visir al-Alqami, un chií, traicionó la ciudad se cuenta de forma distinta: el artículo sobre el califato dice que más tarde fue acusado de colaborar con los mongoles, el artículo sobre Hülegü da su traición como causa de una sublevación en el ejército de Bagdad, y el artículo sobre el asedio señala que Hülegü habría hecho ejecutar a un traidor, pero lo mantuvo como visir. El recorrido no elige entre las explicaciones.",
+    "fr": "Les articles donnent des explications différentes. L’article sur le califat met en avant les rivalités politiques, les tensions confessionnelles entre sunnites et chiites et les inondations dévastatrices, ainsi que le refus du calife de se soumettre. L’article sur le siège souligne que le calife n’a pas envoyé de troupes contre les Ismaéliens et a répondu avec morgue, et que la ville était affaiblie par les inondations, des murailles délabrées et une garnison sans formation ; les Mamelouks d’Égypte étaient hostiles au calife, si bien qu’aucun secours n’est venu. La question de savoir si le vizir al-Alqami, un chiite, a trahi la ville est racontée différemment : l’article sur le califat dit qu’il fut plus tard accusé d’avoir collaboré avec les Mongols, l’article sur Hülegü donne sa trahison comme cause d’un soulèvement dans l’armée de Bagdad, et l’article sur le siège relève que Hülegü aurait fait exécuter un traître mais l’a gardé comme vizir. La visite ne tranche pas entre ces explications."
+   },
+   "question": {
+    "sv": "Hur kan man pröva om en enskild persons svek, en religiös splittring eller en översvämning avgjorde när en stad föll? Vilka belägg skulle behövas, och vem skrev dem?",
+    "en": "How could one test whether one person’s betrayal, a religious split or a flood decided when a city fell? What evidence would be needed, and who wrote it?",
+    "de": "Wie ließe sich prüfen, ob der Verrat einer einzelnen Person, eine religiöse Spaltung oder eine Überschwemmung den Fall einer Stadt entschied? Welche Belege wären nötig, und wer hat sie verfasst?",
+    "es": "¿Cómo podría comprobarse si la traición de una persona, una división religiosa o una inundación decidieron la caída de una ciudad? ¿Qué pruebas harían falta y quién las escribió?",
+    "fr": "Comment vérifier si la trahison d’une personne, une division religieuse ou une inondation ont décidé de la chute d’une ville ? Quelles preuves faudrait-il, et qui les a écrites ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-abbasid-caliphate",
+    "wp-siege-baghdad-1258",
+    "wp-hulagu-khan"
+   ]
+  },
+  {
+   "id": "nar-tog-det-slut",
+   "at": 1517,
+   "camera": {
+    "lat": 31.0,
+    "lon": 33.0,
+    "zoom": 1.2
+   },
+   "chapter": {
+    "sv": "Varför och när?",
+    "en": "Why and when?",
+    "de": "Warum und wann?",
+    "es": "¿Por qué y cuándo?",
+    "fr": "Pourquoi et quand ?"
+   },
+   "title": {
+    "sv": "När tog kalifatet slut?",
+    "en": "When did the caliphate end?",
+    "de": "Wann endete das Kalifat?",
+    "es": "¿Cuándo terminó el califato?",
+    "fr": "Quand le califat a-t-il pris fin ?"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "Källorna ger flera svar. Kalifatartikeln kallar 1258 det faktiska slutet, men skriver också att mamlukerna under Baybars 1260–1261 installerade en överlevande abbasid som kalif i Kairo. Han försvinner 1262 på ett försök att återta Bagdad och ersätts av en annan släkting. Kalifer utan politisk makt finns enligt artikeln kvar i Kairo tills osmanerna erövrar Egypten 1517, då al-Mutawakkil III förs till Konstantinopel. Berättelsen att han ”överlät” ämbetet till den osmanske sultanen kallar artikeln en legend från 1800-talet som saknar stöd i samtida källor. Den som räknar makten i stället för titeln kan välja 936 eller 945, då kalifen förlorade den verkliga makten. Hülegü-artikeln beskriver 1258 som slutet på den islamiska guldåldern, men belägringsartikeln kallar det förenklat.",
+    "en": "The sources give several answers. The article on the caliphate calls 1258 the effective end, but also writes that the Mamluks under Baybars installed a surviving Abbasid as caliph in Cairo in 1260–1261. He disappears in 1262 on an attempt to retake Baghdad and is replaced by another relative. Caliphs without political power remain in Cairo, according to the article, until the Ottomans conquer Egypt in 1517 and al-Mutawakkil III is sent to Constantinople. The story that he “transferred” the office to the Ottoman sultan the article calls a legend elaborated in the 19th century and not corroborated by contemporary accounts. Someone who counts power rather than the title could choose 936 or 945, when the caliph lost real power. The article on Hülegü describes 1258 as the end of the Islamic Golden Age, but the article on the siege calls that simplistic.",
+    "de": "Die Quellen geben mehrere Antworten. Der Kalifatsartikel nennt 1258 das faktische Ende, schreibt aber auch, dass die Mamluken unter Baybars 1260–1261 einen überlebenden Abbasiden als Kalifen in Kairo einsetzten. Er verschwindet 1262 bei einem Versuch, Bagdad zurückzuerobern, und wird durch einen anderen Verwandten ersetzt. Kalifen ohne politische Macht gibt es laut dem Artikel in Kairo bis zur osmanischen Eroberung Ägyptens 1517, als al-Mutawakkil III. nach Konstantinopel gebracht wird. Die Erzählung, er habe das Amt dem osmanischen Sultan „übertragen“, nennt der Artikel eine im 19. Jahrhundert ausgeschmückte Legende ohne Bestätigung durch zeitgenössische Berichte. Wer die Macht statt des Titels zählt, kann 936 oder 945 wählen, als der Kalif die wirkliche Macht verlor. Der Hülegü-Artikel beschreibt 1258 als Ende des islamischen Goldenen Zeitalters, der Artikel über die Belagerung nennt das vereinfachend.",
+    "es": "Las fuentes dan varias respuestas. El artículo sobre el califato llama a 1258 el fin efectivo, pero también escribe que los mamelucos, bajo Baybars, instalaron en 1260–1261 a un abasí superviviente como califa en El Cairo. Desaparece en 1262 en un intento de reconquistar Bagdad y es sustituido por otro pariente. Según el artículo, siguen existiendo califas sin poder político en El Cairo hasta que los otomanos conquistan Egipto en 1517 y al-Mutawakkil III es enviado a Constantinopla. El relato de que «transfirió» el cargo al sultán otomano lo califica el artículo de leyenda elaborada en el siglo XIX y sin respaldo en fuentes contemporáneas. Quien cuente el poder y no el título puede elegir 936 o 945, cuando el califa perdió el poder real. El artículo sobre Hülegü describe 1258 como el fin de la Edad de Oro islámica, pero el artículo sobre el asedio lo considera una simplificación.",
+    "fr": "Les sources donnent plusieurs réponses. L’article sur le califat qualifie 1258 de fin effective, mais écrit aussi que les Mamelouks, sous Baybars, installèrent en 1260–1261 un Abbasside survivant comme calife au Caire. Il disparaît en 1262 lors d’une tentative de reprendre Bagdad et est remplacé par un autre parent. Selon l’article, des califes sans pouvoir politique subsistent au Caire jusqu’à la conquête ottomane de l’Égypte en 1517, quand al-Mutawakkil III est envoyé à Constantinople. Le récit selon lequel il aurait « transmis » la charge au sultan ottoman est qualifié par l’article de légende élaborée au XIXe siècle et non corroborée par les sources contemporaines. Qui compte le pouvoir plutôt que le titre peut choisir 936 ou 945, quand le calife perdit le pouvoir réel. L’article sur Hülegü décrit 1258 comme la fin de l’âge d’or islamique, mais l’article sur le siège juge cela simpliste."
+   },
+   "question": {
+    "sv": "Vilket år är rimligast som slutår för Abbasidkalifatet, och vad avgör valet: titeln, makten, huvudstaden eller att någon erkänner den?",
+    "en": "Which year is most reasonable as the end of the Abbasid Caliphate, and what decides the choice: the title, the power, the capital, or someone’s recognition of it?",
+    "de": "Welches Jahr ist als Ende des Abbasiden-Kalifats am plausibelsten, und was entscheidet die Wahl: der Titel, die Macht, die Hauptstadt oder dass jemand es anerkennt?",
+    "es": "¿Qué año es más razonable como final del califato abasí, y qué decide la elección: el título, el poder, la capital o que alguien lo reconozca?",
+    "fr": "Quelle année est la plus raisonnable comme fin du califat abbasside, et qu’est-ce qui décide du choix : le titre, le pouvoir, la capitale ou la reconnaissance par quelqu’un ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-abbasid-caliphate",
+    "wp-hulagu-khan",
+    "wp-siege-baghdad-1258"
+   ]
+  }
+ ]
+}

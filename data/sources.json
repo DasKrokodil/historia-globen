@@ -276,7 +276,7 @@
     { "id": "wp-electorate-saxony", "title": "Electorate of Saxony – Wikipedia", "url": "https://en.wikipedia.org/wiki/Electorate_of_Saxony", "license": "CC BY-SA 4.0", "checked": "2026-10-31" },
     {"id": "wp-umayyad-caliphate", "title": "Umayyad Caliphate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Umayyad_Caliphate", "license": "CC BY-SA 4.0", "checked": "2026-10-31"},
     {"id": "whe-umayyad-dynasty", "title": "Umayyad Dynasty – World History Encyclopedia (Syed Muhammad Khan, 2020)", "url": "https://www.worldhistory.org/Umayyad_Dynasty/", "license": "CC BY-NC-SA 4.0 (bara länkad, ingen text kopierad)", "checked": "2026-10-31"},
-    {"id": "wp-abbasid-caliphate", "title": "Abbasid Caliphate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Abbasid_Caliphate", "license": "CC BY-SA 4.0", "checked": "2026-10-31"},
+    {"id": "wp-abbasid-caliphate", "title": "Abbasid Caliphate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Abbasid_Caliphate", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "whe-abbasid-dynasty", "title": "Abbasid Dynasty – World History Encyclopedia (Syed Muhammad Khan, 2020)", "url": "https://www.worldhistory.org/Abbasid_Dynasty/", "license": "CC BY-NC-SA 4.0 (bara länkad, ingen text kopierad)", "checked": "2026-10-31"},
     {"id": "wp-francia", "title": "Francia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Francia", "license": "CC BY-SA 4.0", "checked": "2026-10-31"},
     {"id": "whe-merovingian-dynasty", "title": "Merovingian Dynasty – World History Encyclopedia (Harrison W. Mark, 2023)", "url": "https://www.worldhistory.org/Merovingian_Dynasty/", "license": "CC BY-NC-SA 4.0 (bara länkad, ingen text kopierad)", "checked": "2026-10-31"},
@@ -833,7 +833,7 @@
     { "id": "wp-congress-berlin", "title": "Congress of Berlin – Wikipedia", "url": "https://en.wikipedia.org/wiki/Congress_of_Berlin", "license": "CC BY-SA 4.0", "checked": "2026-10-29" },
     { "id": "wp-mudros", "title": "Armistice of Mudros – Wikipedia", "url": "https://en.wikipedia.org/wiki/Armistice_of_Mudros", "license": "CC BY-SA 4.0", "checked": "2026-10-29" },
     { "id": "wp-mongol-khwarazm", "title": "Mongol invasion of the Khwarazmian Empire – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mongol_invasion_of_the_Khwarazmian_Empire", "license": "CC BY-SA 4.0", "checked": "2026-10-29" },
-    { "id": "wp-siege-baghdad-1258", "title": "Siege of Baghdad (1258) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Siege_of_Baghdad", "license": "CC BY-SA 4.0", "checked": "2026-10-29" },
+    { "id": "wp-siege-baghdad-1258", "title": "Siege of Baghdad (1258) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Siege_of_Baghdad", "license": "CC BY-SA 4.0", "checked": "2026-12-19" },
     { "id": "wp-mongol-song", "title": "Mongol conquest of the Song dynasty – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty", "license": "CC BY-SA 4.0", "checked": "2026-10-29" },
     { "id": "wp-han-xiongnu-wars", "title": "Han–Xiongnu wars – Wikipedia", "url": "https://en.wikipedia.org/wiki/Han–Xiongnu_wars", "license": "CC BY-SA 4.0", "checked": "2026-10-29" },
     { "id": "wp-western-regions", "title": "Protectorate of the Western Regions – Wikipedia", "url": "https://en.wikipedia.org/wiki/Protectorate_of_the_Western_Regions", "license": "CC BY-SA 4.0", "checked": "2026-10-29" },
@@ -6763,7 +6763,7 @@
     {"id": "wp-vandal-kingdom", "title": "Vandal Kingdom – Wikipedia", "url": "https://en.wikipedia.org/wiki/Vandal_Kingdom", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wp-republic-of-venice", "title": "Republic of Venice – Wikipedia", "url": "https://en.wikipedia.org/wiki/Republic_of_Venice", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wp-goryeo", "title": "Goryeo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Goryeo", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
-    {"id": "wp-buyid-dynasty", "title": "Buyid dynasty – Wikipedia", "url": "https://en.wikipedia.org/wiki/Buyid_dynasty", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "wp-buyid-dynasty", "title": "Buyid dynasty – Wikipedia", "url": "https://en.wikipedia.org/wiki/Buyid_dynasty", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "wp-zengid-dynasty", "title": "Zengid dynasty – Wikipedia", "url": "https://en.wikipedia.org/wiki/Zengid_dynasty", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wp-vladimir-suzdal", "title": "Vladimir-Suzdal – Wikipedia", "url": "https://en.wikipedia.org/wiki/Vladimir-Suzdal", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wp-bahmani-kingdom", "title": "Bahmani Kingdom – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bahmani_Kingdom", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
@@ -8794,7 +8794,7 @@
     {"id": "wp-nanzhao", "title": "Nanzhao – Wikipedia", "url": "https://en.wikipedia.org/wiki/Nanzhao", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wd-q1045322", "title": "Kingdom of Nanzhao (Q1045322) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1045322", "license": "CC0", "checked": "2026-12-11"},
     {"id": "wd-q146597", "title": "Zand Iran (Q146597) – Wikidata", "url": "https://www.wikidata.org/wiki/Q146597", "license": "CC0", "checked": "2026-12-11"},
-    {"id": "wp-seljuk-empire", "title": "Seljuk Empire – Wikipedia", "url": "https://en.wikipedia.org/wiki/Seljuk_Empire", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "wp-seljuk-empire", "title": "Seljuk Empire – Wikipedia", "url": "https://en.wikipedia.org/wiki/Seljuk_Empire", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "wd-q3708094", "title": "Seljuk Empire (Q3708094) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3708094", "license": "CC0", "checked": "2026-12-11"},
     {"id": "wp-sui-dynasty", "title": "Sui dynasty – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sui_dynasty", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wd-q7405", "title": "Sui dynasty (Q7405) – Wikidata", "url": "https://www.wikidata.org/wiki/Q7405", "license": "CC0", "checked": "2026-12-11"},
@@ -10072,6 +10072,11 @@
     {"id": "wp-battle-of-shanhai-pass", "title": "Battle of Shanhai Pass – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Shanhai_Pass", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "wp-transition-from-ming-to-qing", "title": "Transition from Ming to Qing – Wikipedia", "url": "https://en.wikipedia.org/wiki/Transition_from_Ming_to_Qing", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "wp-southern-ming", "title": "Southern Ming – Wikipedia", "url": "https://en.wikipedia.org/wiki/Southern_Ming", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
-    {"id": "wp-the-general-crisis", "title": "The General Crisis – Wikipedia", "url": "https://en.wikipedia.org/wiki/The_General_Crisis", "license": "CC BY-SA 4.0", "checked": "2026-12-19"}
+    {"id": "wp-the-general-crisis", "title": "The General Crisis – Wikipedia", "url": "https://en.wikipedia.org/wiki/The_General_Crisis", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-anarchy-at-samarra", "title": "Anarchy at Samarra – Wikipedia", "url": "https://en.wikipedia.org/wiki/Anarchy_at_Samarra", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-zanj-rebellion", "title": "Zanj Rebellion – Wikipedia", "url": "https://en.wikipedia.org/wiki/Zanj_Rebellion", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-al-radi", "title": "Al-Radi – Wikipedia", "url": "https://en.wikipedia.org/wiki/Al-Radi", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-qarmatians", "title": "Qarmatians – Wikipedia", "url": "https://en.wikipedia.org/wiki/Qarmatians", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-hulagu-khan", "title": "Hulagu Khan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hulagu_Khan", "license": "CC BY-SA 4.0", "checked": "2026-12-19"}
   ]
 }
