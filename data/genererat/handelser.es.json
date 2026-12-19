@@ -3438,5 +3438,11 @@
 "rugby-vm-final-ellis-park-1995":{"place":{"es":"Ellis Park, Johannesburgo, Sudáfrica"},"title":{"es":"Sudáfrica gana la final del Mundial de rugby en Ellis Park"},"note":{"title":{"es":"La asistencia difiere"}}},
 "cricket-vm-final-mumbai-2011":{"place":{"es":"Estadio Wankhede, Bombay, India"},"title":{"es":"India gana la final del Mundial de críquet en Bombay"},"note":{"title":{"es":"Solo una fuente"}}},
 "helicobacter-pylori-odlas-i-perth-1982":{"place":{"es":"Perth, Australia Occidental"},"title":{"es":"Se cultiva en Perth la bacteria Helicobacter pylori"},"note":{"title":{"es":"1979, 1982, 1983 o 1984"}}},
-"hendraviruset-forsta-utbrottet-1994":{"place":{"es":"Hendra, Brisbane, Queensland, Australia"},"title":{"es":"El primer brote conocido del virus Hendra"},"note":{"title":{"es":"El número de caballos"}}}
+"hendraviruset-forsta-utbrottet-1994":{"place":{"es":"Hendra, Brisbane, Queensland, Australia"},"title":{"es":"El primer brote conocido del virus Hendra"},"note":{"title":{"es":"El número de caballos"}}},
+"sts-1-columbia-forsta-rymdfarjan-1981":{"place":{"es":"Centro Espacial Kennedy, Florida, EE. UU. (el lugar de lanzamiento)"},"title":{"es":"El transbordador espacial Columbia realiza el primer vuelo"}},
+"challenger-olyckan-1986":{"place":{"es":"Océano Atlántico, frente a la costa de Florida, EE. UU."},"title":{"es":"El transbordador espacial Challenger se desintegra"}},
+"mir-skjuts-upp-1986":{"place":{"es":"Cosmódromo de Baikonur, Kazajistán (el lugar de lanzamiento)"},"title":{"es":"Se lanza la estación espacial Mir"},"note":{"title":{"es":"Sobre la fecha"}}},
+"fem-sonder-moter-halleys-komet-1986":{"place":{"es":"Kourou, Guayana Francesa (el lugar de lanzamiento de Giotto)"},"title":{"es":"Cinco sondas espaciales se encuentran con el cometa Halley"}},
+"buran-flyger-en-gang-1988":{"place":{"es":"Cosmódromo de Baikonur, Kazajistán (el lugar de lanzamiento)"},"title":{"es":"El transbordador soviético Buran realiza su único vuelo"}},
+"voyager-2-passerar-neptunus-1989":{"place":{"es":"Cabo Cañaveral, Florida, EE. UU. (el lugar de lanzamiento en 1977)"},"title":{"es":"La Voyager 2 sobrevuela Neptuno"}}
 }}

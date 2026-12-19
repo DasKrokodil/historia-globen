@@ -3438,5 +3438,11 @@
 "rugby-vm-final-ellis-park-1995":{"place":{"de":"Ellis Park, Johannesburg, Südafrika"},"title":{"de":"Südafrika gewinnt das Rugby-WM-Finale im Ellis Park"},"note":{"title":{"de":"Die Zuschauerzahl weicht ab"}}},
 "cricket-vm-final-mumbai-2011":{"place":{"de":"Wankhede-Stadion, Mumbai, Indien"},"title":{"de":"Indien gewinnt das Cricket-WM-Finale in Mumbai"},"note":{"title":{"de":"Nur eine Quelle"}}},
 "helicobacter-pylori-odlas-i-perth-1982":{"place":{"de":"Perth, Westaustralien"},"title":{"de":"Das Bakterium Helicobacter pylori wird in Perth kultiviert"},"note":{"title":{"de":"1979, 1982, 1983 oder 1984"}}},
-"hendraviruset-forsta-utbrottet-1994":{"place":{"de":"Hendra, Brisbane, Queensland, Australien"},"title":{"de":"Der erste bekannte Ausbruch des Hendra-Virus"},"note":{"title":{"de":"Die Zahl der Pferde"}}}
+"hendraviruset-forsta-utbrottet-1994":{"place":{"de":"Hendra, Brisbane, Queensland, Australien"},"title":{"de":"Der erste bekannte Ausbruch des Hendra-Virus"},"note":{"title":{"de":"Die Zahl der Pferde"}}},
+"sts-1-columbia-forsta-rymdfarjan-1981":{"place":{"de":"Kennedy Space Center, Florida, USA (der Startplatz)"},"title":{"de":"Das Space Shuttle Columbia absolviert den ersten Flug"}},
+"challenger-olyckan-1986":{"place":{"de":"Atlantik vor der Küste Floridas, USA"},"title":{"de":"Das Space Shuttle Challenger bricht auseinander"}},
+"mir-skjuts-upp-1986":{"place":{"de":"Raumfahrtbahnhof Baikonur, Kasachstan (der Startplatz)"},"title":{"de":"Die Raumstation Mir wird gestartet"},"note":{"title":{"de":"Zum Datum"}}},
+"fem-sonder-moter-halleys-komet-1986":{"place":{"de":"Kourou, Französisch-Guayana (der Startplatz von Giotto)"},"title":{"de":"Fünf Raumsonden begegnen dem Halleyschen Kometen"}},
+"buran-flyger-en-gang-1988":{"place":{"de":"Raumfahrtbahnhof Baikonur, Kasachstan (der Startplatz)"},"title":{"de":"Die sowjetische Raumfähre Buran absolviert ihren einzigen Flug"}},
+"voyager-2-passerar-neptunus-1989":{"place":{"de":"Cape Canaveral, Florida, USA (der Startplatz 1977)"},"title":{"de":"Voyager 2 passiert Neptun"}}
 }}

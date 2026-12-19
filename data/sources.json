@@ -10072,6 +10072,18 @@
     {"id": "wp-battle-of-shanhai-pass", "title": "Battle of Shanhai Pass – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Shanhai_Pass", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "wp-transition-from-ming-to-qing", "title": "Transition from Ming to Qing – Wikipedia", "url": "https://en.wikipedia.org/wiki/Transition_from_Ming_to_Qing", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "wp-southern-ming", "title": "Southern Ming – Wikipedia", "url": "https://en.wikipedia.org/wiki/Southern_Ming", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
-    {"id": "wp-the-general-crisis", "title": "The General Crisis – Wikipedia", "url": "https://en.wikipedia.org/wiki/The_General_Crisis", "license": "CC BY-SA 4.0", "checked": "2026-12-19"}
+    {"id": "wp-the-general-crisis", "title": "The General Crisis – Wikipedia", "url": "https://en.wikipedia.org/wiki/The_General_Crisis", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "nasa-sts-1", "title": "NASA: STS-1 (uppdragssida: uppskjutning 12 april 1981, landning 14 april, 37 varv)", "url": "https://www.nasa.gov/mission/sts-1/", "license": "Public domain i USA enligt NASA:s riktlinjer för media", "checked": "2026-12-19"},
+    {"id": "wp-sts-1", "title": "STS-1 – Wikipedia", "url": "https://en.wikipedia.org/wiki/STS-1", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-space-shuttle-challenger-disaster", "title": "Space Shuttle Challenger disaster – Wikipedia", "url": "https://en.wikipedia.org/wiki/Space_Shuttle_Challenger_disaster", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-mir", "title": "Mir – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mir", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-baikonur-cosmodrome", "title": "Baikonur Cosmodrome – Wikipedia", "url": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-halley-armada", "title": "Halley Armada – Wikipedia", "url": "https://en.wikipedia.org/wiki/Halley_Armada", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "esa-giotto-overview", "title": "ESA: Giotto overview (uppskjutning 2 juli 1985, förbiflygning 1986)", "url": "https://www.esa.int/Science_Exploration/Space_Science/Giotto_overview", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-12-19"},
+    {"id": "wp-giotto-spacecraft", "title": "Giotto (spacecraft) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Giotto_(spacecraft)", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-buran-spacecraft", "title": "Buran (spacecraft) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Buran_(spacecraft)", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "nasa-nssdca-voyager-2", "title": "NASA NSSDCA: Voyager 2 (uppskjutning 20 augusti 1977, förbiflygning Neptunus 25 augusti 1989)", "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-076A", "license": "Public domain (USA:s federala myndighet)", "checked": "2026-12-19"},
+    {"id": "wp-voyager-2", "title": "Voyager 2 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Voyager_2", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-cape-canaveral-space-force-station", "title": "Cape Canaveral Space Force Station – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Force_Station", "license": "CC BY-SA 4.0", "checked": "2026-12-19"}
   ]
 }

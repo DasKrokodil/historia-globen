@@ -3438,5 +3438,11 @@
 "rugby-vm-final-ellis-park-1995":{"place":{"en":"Ellis Park, Johannesburg, South Africa"},"title":{"en":"South Africa wins the Rugby World Cup final at Ellis Park"},"note":{"title":{"en":"The attendance differs"}}},
 "cricket-vm-final-mumbai-2011":{"place":{"en":"Wankhede Stadium, Mumbai, India"},"title":{"en":"India wins the Cricket World Cup final in Mumbai"},"note":{"title":{"en":"Only one source"}}},
 "helicobacter-pylori-odlas-i-perth-1982":{"place":{"en":"Perth, Western Australia"},"title":{"en":"The bacterium Helicobacter pylori is cultured in Perth"},"note":{"title":{"en":"1979, 1982, 1983 or 1984"}}},
-"hendraviruset-forsta-utbrottet-1994":{"place":{"en":"Hendra, Brisbane, Queensland, Australia"},"title":{"en":"The first known outbreak of Hendra virus"},"note":{"title":{"en":"The number of horses"}}}
+"hendraviruset-forsta-utbrottet-1994":{"place":{"en":"Hendra, Brisbane, Queensland, Australia"},"title":{"en":"The first known outbreak of Hendra virus"},"note":{"title":{"en":"The number of horses"}}},
+"sts-1-columbia-forsta-rymdfarjan-1981":{"place":{"en":"Kennedy Space Center, Florida, USA (the launch site)"},"title":{"en":"The Space Shuttle Columbia makes the first flight"}},
+"challenger-olyckan-1986":{"place":{"en":"Atlantic Ocean, off the coast of Florida, USA"},"title":{"en":"The Space Shuttle Challenger breaks apart"}},
+"mir-skjuts-upp-1986":{"place":{"en":"Baikonur Cosmodrome, Kazakhstan (the launch site)"},"title":{"en":"The space station Mir is launched"},"note":{"title":{"en":"About the date"}}},
+"fem-sonder-moter-halleys-komet-1986":{"place":{"en":"Kourou, French Guiana (the launch site of Giotto)"},"title":{"en":"Five space probes meet Halley’s Comet"}},
+"buran-flyger-en-gang-1988":{"place":{"en":"Baikonur Cosmodrome, Kazakhstan (the launch site)"},"title":{"en":"The Soviet space shuttle Buran flies its only mission"}},
+"voyager-2-passerar-neptunus-1989":{"place":{"en":"Cape Canaveral, Florida, USA (the launch site in 1977)"},"title":{"en":"Voyager 2 flies past Neptune"}}
 }}

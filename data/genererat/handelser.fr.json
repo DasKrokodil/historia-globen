@@ -3438,5 +3438,11 @@
 "rugby-vm-final-ellis-park-1995":{"place":{"fr":"Ellis Park, Johannesburg, Afrique du Sud"},"title":{"fr":"L’Afrique du Sud remporte la finale de la Coupe du monde de rugby à Ellis Park"},"note":{"title":{"fr":"L’affluence diffère"}}},
 "cricket-vm-final-mumbai-2011":{"place":{"fr":"Stade Wankhede, Bombay, Inde"},"title":{"fr":"L’Inde remporte la finale de la Coupe du monde de cricket à Bombay"},"note":{"title":{"fr":"Une seule source"}}},
 "helicobacter-pylori-odlas-i-perth-1982":{"place":{"fr":"Perth, Australie-Occidentale"},"title":{"fr":"La bactérie Helicobacter pylori est cultivée à Perth"},"note":{"title":{"fr":"1979, 1982, 1983 ou 1984"}}},
-"hendraviruset-forsta-utbrottet-1994":{"place":{"fr":"Hendra, Brisbane, Queensland, Australie"},"title":{"fr":"La première épidémie connue du virus Hendra"},"note":{"title":{"fr":"Le nombre de chevaux"}}}
+"hendraviruset-forsta-utbrottet-1994":{"place":{"fr":"Hendra, Brisbane, Queensland, Australie"},"title":{"fr":"La première épidémie connue du virus Hendra"},"note":{"title":{"fr":"Le nombre de chevaux"}}},
+"sts-1-columbia-forsta-rymdfarjan-1981":{"place":{"fr":"Centre spatial Kennedy, Floride, États-Unis (le site de lancement)"},"title":{"fr":"La navette spatiale Columbia effectue le premier vol"}},
+"challenger-olyckan-1986":{"place":{"fr":"océan Atlantique, au large de la Floride, États-Unis"},"title":{"fr":"La navette spatiale Challenger se désintègre"}},
+"mir-skjuts-upp-1986":{"place":{"fr":"Cosmodrome de Baïkonour, Kazakhstan (le site de lancement)"},"title":{"fr":"La station spatiale Mir est lancée"},"note":{"title":{"fr":"À propos de la date"}}},
+"fem-sonder-moter-halleys-komet-1986":{"place":{"fr":"Kourou, Guyane française (le site de lancement de Giotto)"},"title":{"fr":"Cinq sondes spatiales rencontrent la comète de Halley"}},
+"buran-flyger-en-gang-1988":{"place":{"fr":"Cosmodrome de Baïkonour, Kazakhstan (le site de lancement)"},"title":{"fr":"La navette soviétique Bourane effectue son unique vol"}},
+"voyager-2-passerar-neptunus-1989":{"place":{"fr":"Cap Canaveral, Floride, États-Unis (le site de lancement en 1977)"},"title":{"fr":"Voyager 2 survole Neptune"}}
 }}
