@@ -1021,6 +1021,49 @@ async function run(browser, vp) {
     return 'metern visas med tal ur tidslinjens gränser';
   });
 
+  // Tidsbilden (#1103, del 4): en lektion som når före 3000 f.Kr. får en mätfråga på elevbladet och rutan Tidsbild på lärarbladet,
+  // och en lektion som inte gör det får ingen av dem. Riktig PDF: elevblad och lärarblad är två sidor på alla fem språk.
+  await check('utskrift: Tidsbild och mätfråga bara i lektioner som når före 3000 f.Kr., och bladen ryms på två A4 på alla språk (#1103)', async () => {
+    const langs = ['sv', 'en', 'de', 'es', 'fr'];
+    for (const lang of langs) {
+      const tp = await context.newPage();
+      const errs = [];
+      tp.on('pageerror', e => errs.push(e.message));
+      try {
+        if (THREE_LOCAL) await tp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await tp.route(u => isFont(u.href), r => r.abort());
+        await tp.goto(`${BASE}?ny=1103d&lang=${lang}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const run = tour => tp.evaluate(async id => {
+          const { printLesson } = await import('./js/ui/print-sheet.js');
+          const tour = await (await fetch(`data/turer/${id}.json`)).json();
+          const root = document.getElementById('print-sheet');
+          await printLesson(tour, root, { print: () => {} });
+          const q = document.querySelector('#print-sheet .print-student .print-time-q');
+          const box = document.querySelector('#print-sheet .print-teacher .print-time');
+          return {
+            pages: document.querySelectorAll('#print-sheet .print-page').length, question: q?.innerText ?? null, box: box?.innerText ?? null,
+            barHidden: box?.querySelector('.print-time-bar')?.getAttribute('aria-hidden') ?? null,
+          };
+        }, tour);
+        const deep = await run('manniskans-vandring');
+        if (!deep.question || !deep.box) throw new Error(`${lang}: lektionen före 3000 f.Kr. saknar mätfrågan eller Tidsbilden`);
+        if (deep.barHidden !== 'true') throw new Error(`${lang}: linjen är inte dold för hjälpmedel`);
+        if (/\{[a-zA-Z]+\}|print\.time|undefined|NaN/.test(deep.question + deep.box)) throw new Error(`${lang}: platshållare eller nyckel kvar: ${deep.box.slice(0, 160)}`);
+        if (!/102/.test(deep.box)) throw new Error(`${lang}: Tidsbilden nämner inte 102 mm/cm: ${deep.box.slice(0, 160)}`);
+        await tp.emulateMedia({ media: 'print' });
+        const pdf = await tp.pdf({ preferCSSPageSize: true, printBackground: true });
+        const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+        if (pages !== deep.pages) throw new Error(`${lang}: ${deep.pages} blad blir ${pages} sidor i PDF`);
+        await tp.emulateMedia({ media: 'screen' });
+        const plain = await run('vikingatiden-och-varlden');
+        if (plain.question || plain.box) throw new Error(`${lang}: en lektion efter 3000 f.Kr. fick Tidsbild`);
+        if (errs.length) throw new Error(`${lang}: sidfel ${errs[0]}`);
+      } finally { await tp.close(); }
+    }
+    return 'fem språk: mätfrågan och Tidsbilden finns bara i lektionen som når före 3000 f.Kr., och bladen blir lika många sidor i PDF som blad';
+  });
+
   // Förhistorien (#1102): "Vad är säkert och vad är tolkning" och sex begrepp, hopfällda tills man öppnar dem
   await check('För lärare: kortet om förhistorien är hopfällt, fälls ut med fyra stycken, sex begrepp och källänkar utan råa nycklar (#1102)', async () => {
     await clickView('#btn-teacher');
