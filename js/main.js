@@ -1172,7 +1172,7 @@ async function start() {
   await address.start();
   // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
   if (geologicPreview(location.search)) {
-    try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
+    try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
   }
   // Språkbytet (#3410) laddar om sidan: Platt karta, som adressen inte bär, öppnas igen (Upptäcktsresor står i adressens l=)
   if (takeReturnView()?.flat) app.viewMode.setSurface('flat');

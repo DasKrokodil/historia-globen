@@ -4,7 +4,7 @@
 // Timeline rörs inte.
 import { ui } from '../i18n.js';
 import { formatMa, t } from '../model.js';
-import { maToPos, posToMa, stepAt } from '../jordens-skala.js';
+import { stepAt, viewOf, viewPos, viewMa, keepView } from '../jordens-skala.js';
 
 const RES = 1000; // reglagets upplösning: 6 segment på 1 000 lägen räcker för dragning; de små stegen tas med stegknapparna
 const fmtNum = n => new Intl.NumberFormat(document.documentElement.lang || 'sv', { maximumFractionDigits: 1 }).format(n);
@@ -15,8 +15,10 @@ export class GeologicSlider {
    * @param {import('../jordens-spelare.js').GeologicPlayer} player
    * @param {{ subscribe: Function }} store tillståndet; reglaget ritar om när `ma` eller `domain` ändras
    */
-  constructor(root, player, store) {
+  constructor(root, player, store, { bigHost = null } = {}) {
     this.root = root;
+    this.viewId = null; // nivån som visas (#1517): null = hela jorden, annars en enhets id (eon, era eller period)
+    this.view = viewOf(player.scale, null);
     this.player = player;
     this.scale = player.scale;
     this.store = store;
@@ -25,14 +27,18 @@ export class GeologicSlider {
     root.setAttribute('aria-label', ui('geo.label'));
     this.readout = el('p', 'geo-readout');
     this.readout.setAttribute('aria-live', 'polite');
-    this.path = el('p', 'geo-path');
+    this.path = el('nav', 'geo-path');
+    this.path.setAttribute('aria-label', ui('geo.crumbs.label'));
+    this.big = bigHost ? el('p', 'geo-big') : null; // den stora avläsningen i huvudet (#1517); skärmläsaren läser den i readout
+    if (this.big) { this.big.setAttribute('aria-hidden', 'true'); bigHost.append(this.big); }
+    this.ends = el('p', 'geo-ends');
 
     this.range = el('input', 'geo-range');
     Object.assign(this.range, { type: 'range', min: 0, max: RES, step: 1 });
     this.range.setAttribute('aria-label', ui('geo.label'));
     this.range.addEventListener('input', () => {
       this.player.pause();
-      this.player.setMa(posToMa(this.scale, Number(this.range.value) / RES));
+      this.player.setMa(viewMa(this.scale, this.view, Number(this.range.value) / RES));
       this._sync();
     });
     // Ett tangenttryck ska alltid flytta tiden ett helt steg (reglagets egna steg är mindre än upplösningen och fastnar på samma tid)
@@ -42,7 +48,7 @@ export class GeologicSlider {
       if (e.key === 'Home' || e.key === 'End') {
         e.preventDefault();
         this.player.pause();
-        this.player.setMa(e.key === 'Home' ? this.scale.oldest : this.scale.youngest);
+        this.player.setMa(e.key === 'Home' ? this.view.oldest : this.view.youngest);
         return;
       }
       if (!dir) return;
@@ -51,12 +57,6 @@ export class GeologicSlider {
     });
     this.segs = el('div', 'geo-segs');
     this.segs.setAttribute('aria-hidden', 'true');
-    for (const s of this.scale.segments) {
-      const d = el('div', 'geo-seg');
-      d.style.width = `${(s.b - s.a) * 100}%`;
-      d.textContent = t(this.scale.units.find(u => u.id === s.id).name);
-      this.segs.append(d);
-    }
     const track = el('div', 'geo-track');
     track.append(this.segs, this.range);
 
@@ -74,7 +74,7 @@ export class GeologicSlider {
     this.speedLabel.append(el('span'), this.speedSelect);
     this.mapNote = el('p', 'geo-map');
 
-    root.replaceChildren(this.readout, this.path, track, controls, this.speedLabel, this.mapNote);
+    root.replaceChildren(this.readout, this.path, track, this.ends, controls, this.speedLabel, this.mapNote);
     this._unsub = store.subscribe(({ type }) => { if (type === 'ma' || type === 'domain') this._sync(); });
     player.onChange = () => this._sync();
     this._sync();
@@ -90,20 +90,53 @@ export class GeologicSlider {
     return b;
   }
 
+  /** Väljer nivån som visas (en enhets id, eller null för hela jorden). Tiden flyttas in i nivån om den ligger utanför. */
+  setView(id) {
+    const view = viewOf(this.scale, id);
+    this.player.pause();
+    this.viewId = view.id;
+    this.view = view;
+    this.player.setLevel(view.speedLevel);
+    const ma = this.player.ma;
+    if (ma > view.oldest) this.player.setMa(view.oldest);
+    else if (ma < view.youngest) this.player.setMa(view.youngest);
+    this._sync();
+  }
+
+  _drawSegments() {
+    const narrow = c => c.b - c.a;
+    this.segs.replaceChildren(...this.view.children.map(c => {
+      const d = el('div', 'geo-seg');
+      d.style.width = `${(c.b - c.a) * 100}%`;
+      d.textContent = d.title = t(this.scale.units.find(u => u.id === c.id).name);
+      if (narrow(c) < 0.1) d.classList.add('geo-seg-narrow');
+      else if (narrow(c) < 0.24) d.classList.add('geo-seg-mid');
+      return d;
+    }));
+    this.segsFor = this.viewId;
+  }
+
   /** Ritar om allt som beror på tiden: texten, reglagets läge, knapparnas läge, farten och kartraden. */
   _sync() {
     const p = this.player;
     const ma = p.ma, units = p.units;
+    // Flyttas tiden ur nivån (ett steg över en gräns, en länk) följer nivån med till grannen på samma djup
+    const keep = keepView(this.scale, this.viewId, ma);
+    if (keep !== this.viewId) { this.viewId = keep; this.view = viewOf(this.scale, keep); }
+    p.setLevel(this.view.speedLevel);
+    if (this.segsFor !== this.viewId || !this.segs.firstChild) this._drawSegments();
     const text = formatMa(ma, units.at(-1)?.youngest?.margin ?? 0);
     this.readout.textContent = text;
-    this.range.value = String(Math.round(maToPos(this.scale, ma) * RES));
+    if (this.big) this.big.textContent = text;
+    this.range.value = String(Math.round(viewPos(this.scale, this.view, ma) * RES));
     this.range.setAttribute('aria-valuetext', text);
-    this.path.textContent = units.map(u => t(u.name)).join(' › ');
+    this._drawCrumbs(units);
+    this.ends.textContent = ui('geo.span', { from: formatMa(this.view.oldest), to: formatMa(this.view.youngest) });
     this.playBtn.textContent = ui(p.playing ? 'geo.pause' : 'geo.play');
     this.playBtn.setAttribute('aria-pressed', p.playing ? 'true' : 'false');
-    for (const b of this.back) b.disabled = ma >= this.scale.oldest;
+    for (const b of this.back) b.disabled = ma >= this.scale.oldest; // stegen går över nivåns gräns; vyn följer med till grannen (keepView)
     for (const b of this.fwd) b.disabled = ma <= this.scale.youngest;
-    const speeds = this.scale.speeds[units.at(-1)?.level ?? 'eon'];
+    const speeds = this.scale.speeds[this.view.speedLevel];
     this.speedLabel.firstChild.textContent = ui('geo.speed');
     this.speedSelect.replaceChildren(...speeds.map(n => {
       const o = el('option');
@@ -116,10 +149,29 @@ export class GeologicSlider {
     this.mapNote.textContent = !map ? ui('geo.map.none') : map.distance === 0 ? ui('geo.map.exact') : ui('geo.map.near', { ma: formatMa(map.ma) });
   }
 
+  /** Brödsmulan: hela jorden och enheterna tiden ligger i. Ett tryck på en nivå visar den nivån; den som visas är markerad. */
+  _drawCrumbs(units) {
+    const items = [{ id: null, label: ui('geo.crumbs.root') }, ...units.map(u => ({ id: u.id, label: t(u.name) }))];
+    const nodes = [];
+    items.forEach((it, i) => {
+      if (i) { const sep = el('span', 'geo-crumb-sep'); sep.setAttribute('aria-hidden', 'true'); sep.textContent = '›'; nodes.push(sep); }
+      const b = el('button', 'geo-crumb');
+      b.type = 'button';
+      b.dataset.unit = it.id ?? '';
+      b.textContent = it.label;
+      if (it.id === this.viewId) b.setAttribute('aria-current', 'true');
+      else b.setAttribute('aria-label', ui('geo.crumbs.show', { name: it.label }));
+      b.addEventListener('click', () => this.setView(it.id));
+      nodes.push(b);
+    });
+    this.path.replaceChildren(...nodes);
+  }
+
   destroy() {
     this._unsub?.();
     this.player.pause();
     this.player.onChange = () => {};
+    this.big?.remove();
     this.root.replaceChildren();
     this.root.classList.remove('geo-slider');
   }
