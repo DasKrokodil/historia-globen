@@ -17433,6 +17433,39 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Jordens läge, märkningen av kartan (#1518): texten om dagens kust står alltid, har streckad kant (inte bara färg), och "Om kartan" förklarar
+  // Fynd, Rekonstruktion och Omstritt som text. Ingen text får påstå att något "levde" där eller att frånvaro av fynd betyder att något inte fanns.
+  await check('jordens läge: märkningen av kartan står alltid med streckad kant och "Om kartan" förklarar Fynd, Rekonstruktion och Omstritt (#1518)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?geologi=1&ma=150`);
+      await cp.waitForSelector('.masthead .geo-mark', { timeout: T.load });
+      const mark = await cp.evaluate(() => { const e = document.querySelector('.masthead .geo-mark'); const cs = getComputedStyle(e); return { text: e.textContent, border: cs.borderTopStyle, shown: e.getClientRects().length > 0 }; });
+      if (!mark.shown || mark.border !== 'dashed' || !/dagens kust/.test(mark.text)) throw new Error(`märkningen: ${JSON.stringify(mark)}`);
+      // Märkningen står kvar för äldre tid, också när ingen karta finns
+      await cp.evaluate(() => { location.hash = '#d=geologic&ma=2000'; });
+      await cp.waitForFunction(() => /ma=2000/.test(location.hash) || /2 000/.test(document.querySelector('.geo-big').textContent), null, { timeout: T.step });
+      if (!(await cp.locator('.masthead .geo-mark').isVisible())) throw new Error('märkningen försvann för tid utan karta');
+      const open = () => cp.evaluate(() => document.querySelector('#geo-slider .geo-about').open);
+      if (await open()) throw new Error('Om kartan är öppen från start');
+      await cp.click('#geo-slider .geo-about summary');
+      if (!(await open())) throw new Error('Om kartan öppnades inte');
+      const text = await cp.evaluate(() => document.querySelector('#geo-slider .geo-about').innerText);
+      for (const w of ['Fynd', 'Rekonstruktion', 'Omstritt', 'Källorna skiljer sig', 'PaleoMAP PaleoCoastlines v7.3', 'ICS']) if (!text.includes(w)) throw new Error(`Om kartan saknar "${w}"`);
+      if (/(^|[^”" ])här levde/i.test(text.replace(/”här levde”/g, ''))) throw new Error('Om kartan påstår "här levde"');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'märkningen med streckad kant står kvar för tid med och utan karta, Om kartan förklarar de tre nivåerna';
+    } finally { await cp.close(); }
+  });
+
   // Jordens läge, domänvakten (#3779): det som hör till människans år är avstängt, ingen synlig text visar ett människoår, inget läge går att nå
   // med en länk eller en knapp, och i människans läge är allt som förut.
   await check('jordens läge: domänvakten stänger av det som hör till människans år och ingen text visar f.Kr., e.Kr. eller ett människoår (#3779)', async () => {
