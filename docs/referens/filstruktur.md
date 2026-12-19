@@ -51,6 +51,7 @@ js/jordens-skala.js   jordens skalpost (#3778): segment, upplösning, steg, fart
 js/geologic-preview.js den dolda förhandsvisningen av jordens läge (?geologi=1, #3778): monterar jordens tidsreglage; utan flaggan sker ingenting
 js/jordens-spelare.js jordens spelare (#3778): sätta, stega och spela upp `ma` i jordens läge; utan DOM och egen klocka; läses inte av appen än
 js/ui/jordens-reglage.js jordens tidsreglage (#3778, #1517): segment, brödsmula i nivåer, tidsrad, stegknappar, uppspelning, fart och kartrad; monteras inte än
+js/ui/jordens-oversikt.js översiktsraden i jordens läge (#1519): hela jordens historia på en rad i ärlig skala
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen
 js/layers/registry.js lagerregistret: ritordning, Lager-menyn, uppdatering och toning (#338)
 js/layers/index.js    listan över lagren i Lager-menyns ordning; ett nytt lager läggs till här (#338)
