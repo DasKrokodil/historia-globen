@@ -1010,7 +1010,7 @@
   "legend.spreadSources": "Sources :",
   "legend.flowTitle": "Flux (essai)",
   "legend.flowUnit": "Un point = {n} personnes par décennie.",
-  "legend.flowProv": "DONNÉES D’ESSAI : les chiffres sont inventés pour tester la technique. Ils ne montrent pas combien de personnes ont été transportées sur ces routes. Les sources sont celles sur lesquelles reposent les vrais chiffres pour ces routes.",
+  "legend.flowProv": "DONNÉES D’ESSAI : les chiffres sont inventés pour tester la technique. Ils ne montrent pas combien de personnes ont été transportées sur ces routes. Les sources sont celles sur lesquelles reposent les vrais chiffres pour ces routes.",
   "legend.spreadDetails": "résumé et sources",
   "legend.and": " et ",
   "legend.layersNormal": "{layers} s’affichent comme d’habitude.",
