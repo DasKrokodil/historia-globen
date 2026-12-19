@@ -43,6 +43,7 @@ js/start-view.js      startbilden: kameran och startzoomen utan delad adress (#1
 js/globe-detail.js    skarpt utsnitt av kartan vid inzoomning: samma ritning i högre upplösning för det som syns
 js/year-clamp.js      gemensam klampning av år mot anroparens gränser (#1512)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
+js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
 js/timeline.js        tidsreglage, segmenterad skala, uppspelning
 js/time-scale.js      människans två skalposter, Före 3000 f.Kr. och 3000 f.Kr.–i dag: segment, skalstreck, skarvar, minsta fönster, upplösning, steg, fart och gränser, och `scaleForYear` som väljer post ur året (#1511, #1958)
 js/time-metaphor.js   metern, 1 mm = 100 år: talen ur tidslinjens gränser för kortet i För lärare (#1103)
@@ -68,6 +69,7 @@ js/perspektiv.js      I perspektiv (#128): kvoten ur de två värdena och korten
 js/layers/images.js   bildlager: tidsstyrda rasterbilder ur data/bildlager.json på kartans lagerbild (#54, #1325)
 js/layers/discovery.js upptäcktsvyn: gammal kartstil, havsmonster och dimma som resorna lyfter (#101)
 js/layers/spread.js   människans spridning: antagna områden och vågor i förhistorien som tolkningar (#1094)
+js/layers/orbits.js   lager: schematiska banor runt jorden (av som standard), ritas ur data/rymd-banor.json (#3742)
 js/layers/moments.js  ögonblick: ringen som spelas på lagerbilden vid en händelse och den stilla markeringen efteråt, på globen och i Platt vy (#2605)
 js/ui/clusters.js     klustring av händelser som ligger nära varandra
 js/ui/cluster-list.js lista över en klunga som inte kan delas av zoom: ett tryck öppnar händelserna (#3551)
@@ -173,6 +175,7 @@ tools/hyde_odling.py  odlad mark ur HYDE 3.2.1 som grova rutnät (0,5°, fyra kl
 tools/terrang.py      gör terrängskivorna (skuggad relief) för platsens karta ur Natural Earth Shaded Relief 1:10m (#2703); skivorna är raden "terrang" (kind grund) i data/bildlager.json
 data/spridning.json   människans spridning: områden och vågor med platser ur händelser och Wikidata (#1094)
 data/rymd.json        platser på andra himlakroppar (händelse, punkt på månen, källor) och månkartan, schema i schemas/rymd.schema.json (#1527)
+data/rymd-banor.json schematiska banor runt jorden: Sputnik 1, Explorer 1, Mir, Hubble, ISS och Webb (bara kort), en källa per värde, schema i schemas/rymd-banor.schema.json (#3742)
 data/moments.json     ögonblick (händelse, typ pulse, längd, replay), inga fakta eller texter, schema i schemas/moments.schema.json (#2605)
 data/vyer.json        grupperna och förvalen (förut förinställda vyer) i Lager (#357, #3468)
 data/ui/              gränssnittets texter: sprak.json (språken, vem som översatte och granskade) och en fil per språk (#63)

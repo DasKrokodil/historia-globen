@@ -850,9 +850,15 @@ Antagna områden och vågor i förhistorien, som lagret Människans spridning (`
 
 Mappen finns inte än. Formatet är beslutat i [beslutet 2026-12-17](beslut/2026-12-17-jordens-historia-dataformat.md) och schemat ligger som utkast i `schemas/jordens-historia.schema.json`: egen familj skild från `data/handelser/`, tiden som spann i Ma (`span.oldest`, `span.youngest`, `span.table` mot `data/geologi.json`), fynd på släktesnivå, märkning `marking` (fynd, rekonstruktion, omstritt) och forntida plats som verktyget `tools/forntida_rotation.py` bygger per kartsteg och som aldrig skrivs för hand.
 
-## `rymd-banor.json`: schematiska banor runt jorden (#60, utkast)
+## `rymd-banor.json`: schematiska banor runt jorden (#60, #3742)
 
-Filen finns inte än. Formatet är beslutat i [beslutet 2026-12-17](beslut/2026-12-17-schematiska-banor-60.md) och schemat ligger som utkast i `schemas/rymd-banor.schema.json`: märkta, schematiska markspår med en källa per värde (periapsis, apoapsis, lutning, omloppstid), uppsändning och slut ur öppnade källor, och `card-only` för objekt som inte kretsar kring jorden (JWST). Aldrig levande bandata. Lagret byggs i #3742.
+Lagret **Banor runt jorden** (`js/layers/orbits.js`, gruppen Rymden i Lager, **av som standard**) ritar märkta, schematiska markspår för ett fåtal rymdobjekt. Formatet är beslutat i [beslutet 2026-12-17](beslut/2026-12-17-schematiska-banor-60.md), schemat ligger i `schemas/rymd-banor.schema.json` och prövas av `scripts/validate-site.py`. Datan laddas först när lagret slås på (och av Om källorna), som människans spridning. Aldrig levande bandata och aldrig verklig position.
+
+- `schema`: `historia-globen/rymd-banor@1`. `about`: fri text om filen.
+- `caption`: den fasta bildtexten på alla fem språken ("schematisk bana, inte verklig position …"); den står först i lagrets teckenförklaring.
+- `objects[]`: `id`, `name` (fem språk), `kind` (`earth-orbit` ritas, `card-only` ritas aldrig; Webb kretsar kring solen vid L2), `launch` och valfritt `end` (`{ edtf, precision }`, ur öppnade källor; saknas `end` pågår objektet), `orbit` (bara för `earth-orbit`: `inclinationDeg` och `periodMin` är obligatoriska, `periapsisKm` och `apoapsisKm` tas med bara när en källa anger båda; varje värde är `{ value, source }` med en egen källa som också står i objektets `sources`), `note` (valfri, fem språk: där källorna skiljer sig), `sources`, `review`.
+- **Ritningen** (`js/orbit-track.js`): ett varv av en sinuskurva ur lutningen, utan jordens rotation och utan höjd, förskjutet i längd så att banorna inte ligger ovanpå varandra (`shiftFor`). Det är en schematisk kurva, inte en position. Ett objekt syns hela år från uppsändningsåret till slutåret; delårsmekanismen (#204) används inte. Banorna står stilla, så Lugn rörelse behöver ingen särbehandling.
+- Ett `card-only`-objekt får bara en rad i teckenförklaringen, aldrig en kurva.
 
 ## `rymd.json`: platser på andra himlakroppar (#1527)
 

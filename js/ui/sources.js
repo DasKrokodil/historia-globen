@@ -38,7 +38,7 @@ async function loadVersion() {
 }
 
 /** Räknar fram vilka uppgifter som pekar på varje källa, grupp för grupp. */
-function collect({ sources, events, funfacts, polities, empireGroups = [], land, borders, discovery, imageLayers, space }, religionsDoc) {
+function collect({ sources, events, funfacts, polities, empireGroups = [], land, borders, discovery, imageLayers, space, orbits }, religionsDoc) {
   const groups = Object.fromEntries(GROUPS.map(g => [g.id, { ...g, uses: new Map(), items: [] }]));
   const add = (gid, ids, label, review, item = true) => {
     const g = groups[gid];
@@ -54,6 +54,11 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
   for (const x of space?.items ?? []) {
     if (!settings.showDrafts && x.review === 'draft') continue;
     add('events', x.sources ?? [], ui(spaceKey('sources.spacePlace', x.body), { name: t(x.name), title: t(events.find(e => e.id === x.eventId)?.title ?? '') }), x.review);
+  }
+  // Banor runt jorden (#3742): objektets uppgifter och varje banvärde har egna källor och egen status
+  for (const o of orbits?.objects ?? []) {
+    if (!settings.showDrafts && o.review === 'draft') continue;
+    add('events', [...(o.sources ?? []), ...Object.values(o.orbit ?? {}).map(v => v?.source).filter(Boolean)], ui('sources.orbit', { name: t(o.name) }), o.review);
   }
   for (const p of polities) add('empires', p.sources ?? [], t(p.name), p.review);
   // Faktarutan om riket (#170) och dess nyckelår
