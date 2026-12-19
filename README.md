@@ -174,6 +174,7 @@ img/icons/            ikoner för händelser och religionernas symboler (egna SV
 img/flags/            förenklade, källbelagda historiska flaggor för rikesmarkörer (#462)
 img/favicon.svg       sidans ikon i webbläsarfliken (och PNG-versioner för äldre webbläsare och hemskärm)
 images/events/        bilder till händelser (historiska bilder och märkta illustrationer)
+images/jordens/       bilder till släkten och händelser i jordens historia, <id>.webp, 800 × 600, hela bilden inpassad (Wikimedia Commons, märkta rekonstruktioner där det inte är ett fynd; #3776); läses inte av appen än
 images/karta/         upptäcktsvyns detaljer ur gamla kartor (havsmonster och kompassros, public domain) och terrängskivorna för platsens karta, terrang-<plats>.webp (Natural Earth och för landskap GEBCO, public domain, #2703, #3019) och skogsskivorna skog-<plats>.webp (skogen ur ESA WorldCover 2021 inbakad i reliefen, CC BY 4.0, #3022)
 images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), odlad mark ur HYDE 3.2.1, en PNG per tidssteg (#3452), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)
 images/rymd/          månkartan (LROC WAC, 2048 × 1024, #1527) och Mars-kartan (Viking MDIM 2.1, färgsatt, 2048 × 1024, #3738) i rymdvyn

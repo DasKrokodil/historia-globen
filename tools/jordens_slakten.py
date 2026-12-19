@@ -10,7 +10,7 @@ skrivs ur ett gammalt svar:
   * Wikidata (CC0, Special:EntityData): start (P580) och slut (P582). Skiljer de sig från PBDB med mer än 10 miljoner år
     står det öppet i `note` (källpolicyn punkt 4); PBDB:s spann används.
 
-Texterna är mallar på fem språk ur samma siffror; ingen text kopieras. Forntida plats skrivs aldrig här: den byggs av
+Texterna är mallar på fem språk ur samma siffror; ingen text kopieras. Fältet `image` (bilder, #3776) behålls från den befintliga filen. Forntida plats skrivs aldrig här: den byggs av
 tools/forntida_rotation.py (--slakten).
 
   python3 tools/jordens_slakten.py                 öppnar källorna och skriver data/jordens/slakten.json
@@ -120,7 +120,17 @@ def wikidata_tid(qid):
     return varde('P580'), varde('P582')
 
 
+def tidigare_bilder():
+    """{id: image} ur den befintliga filen: bilderna väljs av en människa eller agent och ska inte tappas vid ombyggnad."""
+    try:
+        gammal = json.loads(UT.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    return {p['id']: p['image'] for p in gammal.get('items', []) if 'image' in p}
+
+
 def bygg(nat=True):
+    bilder = tidigare_bilder()
     urval = json.loads((UTKAST / 'urval-arter.json').read_text(encoding='utf-8'))
     underlag = {a['namn']: a for a in json.loads((UTKAST / 'arter-underlag.json').read_text(encoding='utf-8'))['arter']}
     poster, avvikelser = [], []
@@ -157,6 +167,8 @@ def bygg(nat=True):
         }
         if wd_start is not None and wd_slut is not None and (abs(wd_start - aldst) > SKILJER_MA or abs(wd_slut - yngst) > SKILJER_MA):
             post['note'] = anmarkning(aldst, yngst, wd_start, wd_slut)
+        if post['id'] in bilder:
+            post['image'] = bilder[post['id']]
         poster.append(post)
     doc = {
         'schema': 'historia-globen/jordens-historia@1',

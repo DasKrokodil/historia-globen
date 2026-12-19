@@ -1259,6 +1259,15 @@ for jp in sorted((ROOT / 'data' / 'jordens').glob('*.json')):
         for src in it.get('sources', []):
             if src not in src_ids:
                 err(f'{jrel} ({iid}): källan {src} finns inte i sources.json')
+        img = it.get('image')
+        if img is not None:
+            if not (ROOT / str(img.get('file', ''))).is_file():
+                err(f'{jrel} ({iid}): bildfilen {img.get("file")} finns inte')
+            if img.get('source') not in src_ids:
+                err(f'{jrel} ({iid}): bildkällan {img.get("source")} finns inte i sources.json')
+            for fält in ('kind', 'caption', 'credit', 'license'):
+                if not img.get(fält):
+                    err(f'{jrel} ({iid}): image.{fält} saknas')
 
 # 8e. Teman (#398): filen publiceras (scripts/build-site.sh) och Fokus läser den. Ett tema är ett urval av befintliga
 # händelser; regler och format står i docs/datamodell.md (teman.json). Varningar stoppar inte bygget.
