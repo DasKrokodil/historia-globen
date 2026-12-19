@@ -44,3 +44,7 @@ Kandidater som inte byggdes: Ica (artikeln om jordbävningen 2007 ger bara en ep
 | Tongatapu | Tupou College grundas 1866 i Nukuʻalofa (flyttade 1948 till Toloa; koordinat ur artikeln om Nukuʻalofa) |
 
 Bougainville (fem av sju händelser är krig) och Northland (fyra av sju är krig, en period) byggdes inte: de behöver fler händelser än den här omgången ger.
+
+## Tillägg: Franska Guyana (Del av #3846)
+
+Franska Guyana hade fyra händelser, alla rymdfärd. Cayenne grundas 1643 (tidigmodern tid) blev den femte. Artikeln ger 1643 i texten men kategoriserar staden som grundad 1664; händelsen har en `note` om att källorna skiljer sig. Čair (Skopje) är den enda regionen med fyra händelser som återstår i Europa och Amerika; ingen kandidat med öppnad källa hittades.
