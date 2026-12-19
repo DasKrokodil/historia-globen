@@ -30,6 +30,8 @@ import { ui } from '../i18n.js';
 import { imageAliases } from '../layers/images.js';
 
 const POLL_MS = 700;
+/** En länk med d=geologic (#3779): jordens läge har varken tur, lektion, uppdrag eller jämförelse, så de fälten i hashen läses inte. */
+const isGeoLink = hash => geologicAllowed() && new URLSearchParams(String(hash ?? '').replace(/^#/, '')).get('d') === 'geologic';
 
 export function createAddress(app) {
   const { state, globe, timeline, layers, panel, data, views } = app;
@@ -219,11 +221,12 @@ export function createAddress(app) {
       // Bakåt ut ur lektionen ska kunna öppna jakten igen
       const followMission = () => {
         // Elevuppdraget följer adressen: Bakåt till innan jakten avslutar den, Framåt startar den igen (#741)
-        const m = decodeMission(location.hash);
+        const m = isGeoLink(location.hash) ? null : decodeMission(location.hash);
         if (m && m !== mission()) app.hunt?.start(m);
         else if (!m && app.hunt?.active) app.hunt.end(false);
       };
-      const tl = decodeTour(location.hash), lessonWanted = !!decodeMode(location.hash);
+      const geo = isGeoLink(location.hash);
+      const tl = geo ? null : decodeTour(location.hash), lessonWanted = !geo && !!decodeMode(location.hash);
       const found = [];
       if (tl) {
         const mine = ++version; // turen tar över från en inställning som pågår
@@ -240,7 +243,9 @@ export function createAddress(app) {
     // Länken som den var när sidan öppnades: adressen skrivs om längre ner, och felkanalen ska läsa den ursprungliga
     const hash = location.hash, query = location.search;
     // En tur i länken går före en delad vy; finns turen inte läses resten av länken som vanligt
-    const tl = read ? decodeTour(hash, query) : null, lessonWanted = !!decodeMode(hash);
+    // En länk med d=geologic (#3779) har varken tur, lektion, uppdrag eller jämförelse: de hör till människans år
+    const geoLink = isGeoLink(hash);
+    const tl = read && !geoLink ? decodeTour(hash, query) : null, lessonWanted = !geoLink && !!decodeMode(hash);
     const touring = read && applyTour(tl, lessonWanted, !!decodeRole(location.hash));
     // Den vanliga hashen går före den korta, äldre ?c=-formen om båda finns i en länk.
     const s = read && !touring ? (decodeHash(location.hash, { geologic: geologicAllowed() }) ?? legacyCamera()) : null;
@@ -252,7 +257,7 @@ export function createAddress(app) {
     // Har Bakåt eller en ändrad hash tagit över medan startens inställning pågick, äger den adressen nu
     if (version !== before + (s ? 1 : 0)) return touring || !!s;
     // Ett elevuppdrag i länken (u, #741) startar efter vyn, så att uppdragets år gäller
-    const missionId = read ? decodeMission(location.hash) : null;
+    const missionId = read && !geoLink ? decodeMission(location.hash) : null;
     const hunting = !!missionId && !!app.hunt?.start(missionId);
     // Startläget får också en adress, så att Bakåt efter första steget kommer tillbaka hit
     settle();

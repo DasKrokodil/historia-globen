@@ -261,7 +261,9 @@ export class FlatMap {
       const note = document.querySelector('#just-nu:not([hidden])') ?? document.getElementById('year-segment'), chip = document.getElementById('flat-region'); // raden Just nu ersätter underrubriken i Fokus (#3466)
       if (note && chip && !chip.hidden) top = Math.max(top, Math.ceil(note.getBoundingClientRect().bottom + parseFloat(getComputedStyle(note).fontSize) - (parseFloat(getComputedStyle(chip).top) || 0)));
     }
-    const bottom = document.querySelector('.timebar .controls').getBoundingClientRect().top - 8;
+    // I jordens läge (#3779) är människans knappar gömda och kartan slutar ovanför jordens tidsreglage
+    const below = document.body.dataset.domain === 'geologic' ? document.getElementById('geo-slider') : document.querySelector('.timebar .controls');
+    const bottom = below.getBoundingClientRect().top - 8;
     return { top: Math.round(top), height: Math.max(120, Math.round(bottom - top)) };
   }
 

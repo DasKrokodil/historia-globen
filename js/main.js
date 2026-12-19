@@ -57,6 +57,7 @@ import { createGround } from './controllers/ground.js';
 import { createAddress } from './controllers/address.js';
 import { createJumpBack } from './controllers/jump-back.js';
 import { createRestart } from './controllers/restart.js';
+import { createDomain } from './controllers/domain.js';
 import { createJustNu } from './ui/justnu.js';
 import { createLinkNotice } from './controllers/link-notice.js';
 import { createPresentation } from './controllers/presentation.js';
@@ -378,7 +379,7 @@ async function start() {
   // I fokusläge syns det man följer även om lagret är avslaget i menyn
   const applyLayers = () => {
     registry.apply(state);
-    ff.enabled = layers.on.funfacts;
+    ff.enabled = layers.on.funfacts && state.domain !== 'geologic'; // Visste du? jämför människoår och gäller inte i jordens läge (#3779)
   };
   applyLayers();
   // Controllerna (#402). Ordningen följer den gamla main.js, så att lyssnarna kopplas i samma ordning.
@@ -1164,6 +1165,7 @@ async function start() {
   // Tillståndet i adressen (#501) och knappen Dela (#64). En tur i adressen (t och s, eller ?tur=<id>) startar
   // direkt vid rätt steg och går före en delad vy (#736), till exempel från en lektion eller ett test.
   app.linkNotice = createLinkNotice(app); // raden om en trasig länk (#1324); adressen fyller i den
+  createDomain(app); // domänvakten (#3779): jordens läge stänger av det som hör till människans år; före adressen, som kan byta domän
   createOlderFinds(app);
   const address = createAddress(app);
   app.address = address;

@@ -576,6 +576,7 @@
   "compare.blocked.narrow": "Jämförelsen av två tider behöver ett högre fönster. Vrid telefonen stående eller gör fönstret högre.",
   "compare.blocked.flat": "Jämförelsen finns på globen. Välj Glob först.",
   "compare.blocked.mode": "Jämförelsen går inte att starta under en tur, en lektion eller en jakt. Lämna den först.",
+  "compare.blocked.domain": "Jämförelsen gäller inte jordens historia.",
   "layers.groupMissing": [
     "{n} saknar data här",
     "{n} saknar data här"

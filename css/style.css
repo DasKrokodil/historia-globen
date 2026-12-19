@@ -4915,3 +4915,11 @@ span.theme-event:hover { background: none; outline: none; }
 .jn-note, .jn-src { margin: 8px 0 0; color: var(--parchment-dim); font-size: .85rem; line-height: 1.45; overflow-wrap: anywhere; }
 .jn-src a { color: var(--brass); }
 @media (prefers-reduced-motion: reduce) { .jn-marker { transition: none; } }
+
+/* Domänvakten (#3779): i jordens läge (body[data-domain="geologic"], js/controllers/domain.js) göms det som visar människoår, och knappar som bara
+   gäller människans läge blir grå. Människans läge har inget av detta. */
+body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note, #just-nu, #quote-strip, #panel, #detail, #funfact, #ff-tab,
+  #religion-legend, #empire-legend, #compare-bar, #pause-note, #lesson-band, #lesson-confirm, #lesson-notice, #tour-card, #focus-bar,
+  #timeline-legend, #timeline-mark-note, #timeline-scale-note, #year-tip, #scale-switch) { display: none !important; }
+.domain-off, .domain-off:hover { opacity: .45; cursor: not-allowed; }
+.domain-off:focus-visible { opacity: .8; }

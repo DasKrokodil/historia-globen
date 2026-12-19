@@ -800,6 +800,7 @@
   "compare.blocked.narrow": "La comparación de dos épocas necesita una ventana más alta. Ponga el teléfono en vertical o aumente la altura de la ventana.",
   "compare.blocked.flat": "La comparación está disponible en el globo. Elija primero «Globo».",
   "compare.blocked.mode": "La comparación no puede empezar durante un recorrido, una lección o una caza. Salga primero de ella.",
+  "compare.blocked.domain": "La comparación no se aplica a la historia de la Tierra.",
   "layers.groupMissing": [
     "{n} no tiene datos aquí",
     "{n} no tienen datos aquí"

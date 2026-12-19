@@ -17364,6 +17364,75 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Jordens läge, domänvakten (#3779): det som hör till människans år är avstängt, ingen synlig text visar ett människoår, inget läge går att nå
+  // med en länk eller en knapp, och i människans läge är allt som förut.
+  await check('jordens läge: domänvakten stänger av det som hör till människans år och ingen text visar f.Kr., e.Kr. eller ett människoår (#3779)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      const base = BASE.replace(/#.*$/, '');
+      await cpAw.goto(`${base}?geologi=1#y=1500`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const offIds = ['btn-panel', 'btn-themes', 'btn-focus', 'btn-tour', 'btn-compare', 'btn-discovery'];
+      const offState = () => cp.evaluate(ids => ids.map(id => { const b = document.getElementById(id); return [id, b.getAttribute('aria-disabled'), b.classList.contains('domain-off')]; }), offIds);
+      for (const [id, aria, cls] of await offState()) if (aria || cls) throw new Error(`${id} är avstängd i människans läge`);
+      // Människans läge har årtalet i huvudet och inget d i adressen
+      const humanText = await cp.evaluate(() => document.body.innerText);
+      if (!/1500/.test(humanText)) throw new Error('människans läge visar inte året');
+      // Jordens läge via en länk, med en tur, ett uppdrag och en lektion som den inte ska öppna
+      const tours = await cp.evaluate(() => fetch('data/turer/index.json').then(r => r.json()).then(d => d.tours));
+      await cpAw.goto(`${base}?geologi=1&jamfor=1500#d=geologic&ma=100&t=${tours[0]}&s=1&m=lektion&u=x&f=war:x`);
+      await cp.waitForSelector('#geo-slider .geo-readout', { timeout: T.load });
+      await cp.waitForFunction(() => document.body.dataset.domain === 'geologic' && document.getElementById('panel-count').textContent.trim() === '0', null, { timeout: T.step });
+      for (const [id, aria, cls] of await offState()) if (aria !== 'true' || !cls) throw new Error(`${id} är inte avstängd i jordens läge (aria-disabled=${aria})`);
+      const hiddenIds = ['panel', 'detail', 'funfact', 'tour-card', 'focus-bar', 'lesson-band', 'compare-bar', 'quote-strip', 'just-nu'];
+      const shown = await cp.evaluate(ids => ids.filter(id => { const e = document.getElementById(id); return e && e.getClientRects().length > 0; }), hiddenIds);
+      if (shown.length) throw new Error(`syns i jordens läge: ${shown.join(', ')}`);
+      const modes = await cp.evaluate(() => location.hash);
+      if (/[#&](t|s|m|u|f|y)=/.test(modes)) throw new Error(`länken i jordens läge bär fält som hör till människans läge: ${modes}`);
+      // Ingen synlig text (och ingen skärmläsartext) med f.Kr., e.Kr., "-talet" eller ett människoår
+      const text = await cp.evaluate(() => document.body.innerText);
+      const bad = text.match(/f\.\s?Kr\.|e\.\s?Kr\.|\bBCE\b|\bCE\b|\d\s?-talet|(^|[^\d])(1[0-9]{3}|20[0-2][0-9])([^\d]|$)/m);
+      if (bad) throw new Error(`texten i jordens läge visar ${JSON.stringify(bad[0])}: ${JSON.stringify(text.slice(Math.max(0, bad.index - 60), bad.index + 60))}`);
+      // Ett tryck på en avstängd knapp öppnar ingenting och förklarar varför
+      // I smal skärm ligger knapparna i menyn (Meny): den öppnas först
+      const reach = async id => {
+        if (!(await cp.locator(`#${id}`).isVisible()) && await cp.locator('#more-toggle').isVisible()) {
+          if ((await cp.locator('#more-toggle').getAttribute('aria-expanded')) !== 'true') await cp.click('#more-toggle');
+        }
+        if (!(await cp.locator(`#${id}`).isVisible()) && await cp.locator('#btn-more').isVisible() && id === 'btn-teacher') await cp.click('#btn-more');
+      };
+      for (const id of ['btn-focus', 'btn-themes', 'btn-tour', 'btn-compare', 'btn-panel']) {
+        await reach(id);
+        await cp.click(`#${id}`, { force: true });
+        const open = await cp.evaluate(() => ['focus-menu', 'theme-menu', 'tour-menu', 'panel', 'compare-bar'].filter(i => document.getElementById(i)?.getClientRects().length > 0));
+        if (open.length) throw new Error(`ett tryck på ${id} öppnade ${open.join(', ')}`);
+      }
+      await cp.waitForFunction(() => /Gäller inte jordens historia/.test(document.getElementById('link-notice-text')?.textContent ?? ''), null, { timeout: T.step });
+      // Lärarens ytor: knappen under Mer är avstängd och dialogen går inte att öppna
+      await reach('btn-teacher');
+      await cp.click('#btn-teacher', { force: true });
+      if (await cp.evaluate(() => document.getElementById('teacher')?.getClientRects().length > 0)) throw new Error('lärarytan öppnades i jordens läge');
+      // Tillbaka till människans läge: knapparna fungerar igen, året syns och menyerna öppnas
+      await cp.evaluate(() => { location.hash = '#y=1500'; });
+      await cp.waitForFunction(() => document.body.dataset.domain === 'human', null, { timeout: T.step });
+      for (const [id, aria, cls] of await offState()) if (aria || cls) throw new Error(`${id} är kvar avstängd efter bytet tillbaka`);
+      await reach('btn-focus');
+      await cp.click('#btn-focus');
+      await cp.waitForSelector('#focus-menu', { state: 'visible', timeout: T.step });
+      if (!/1500/.test(await cp.evaluate(() => document.body.innerText))) throw new Error('människans läge visar inte året efter bytet tillbaka');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'knapparna grå med förklaring, inga människoår i synlig text, tur, lektion, uppdrag, fokus och jämförelse går inte att nå, människans läge som förut';
+    } finally { await cp.close(); }
+  });
+
   // Skog förr (#3798): pollenskogen i Europa, 25 tidsfönster. Texterna läses ur datan; testet hittar inte på några egna.
   await check('skog förr: rätt fönster per år, märket i rubriken, klasser och randiga rutor med ord, kredit, ingen bild före 9751 f.Kr. eller efter 1949 och att bilden ritas (#3798)', async () => {
     const cp = await context.newPage();
