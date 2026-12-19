@@ -3073,7 +3073,7 @@ async function run(browser, vp) {
       li.querySelector('.tour-group-title') ? `#${li.querySelector('.tour-group-title').textContent.trim()}` : li.querySelector('.tour-pick')?.dataset.tour)));
     // Turerna ligger under rubriker (#1573): Källkritik, Krig, Samtidigt i världen och Hur föll det?, en tät rad per tur
     const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'historiebruk-1911-1938', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forintelsen', 'forsta-varldskriget', 'kalla-kriget',
-      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', 'kolonierna', 'valfard-och-demokrati', 'flykt-och-migration', 'manniskans-vandring', 'stenaldern-i-norden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall', '#Resor genom tiden', 'mammuten-och-pyramiden'];
+      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', 'kolonierna', 'valfard-och-demokrati', 'flykt-och-migration', 'manniskans-vandring', 'stenaldern-i-norden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall', 'osmanska-riket-fall', '#Resor genom tiden', 'mammuten-och-pyramiden'];
     if (rows.join() !== want.join()) throw new Error(`Turer-menyn har fel rubriker eller ordning: ${rows.join(', ')}`);
     if (await page.locator('#tour-list > li[role="presentation"]').count() !== 5) throw new Error('rubrikraderna ska vara role=presentation (fem)');
     // Raderna är hopfällda och ryms: start- och lektionsknapparna syns först när raden fälls ut
@@ -6136,6 +6136,29 @@ async function run(browser, vp) {
     } finally {
       await lp.close();
     }
+  });
+
+  // Osmanska rikets fall (#531): rikets ruta startar turen; steg 1 är Wien 1683 med status belagt, steg 3 (nedgångstesen) är omtvistat
+  await check('rikets faktaruta startar turen om Osmanska rikets fall; nedgångstesen är märkt omtvistat (#531)', async () => {
+    const startYear = Number(await page.getAttribute('#track', 'aria-valuenow'));
+    await clickView('#btn-focus');
+    await page.fill('#focus-menu input', 'Osmanska riket');
+    await page.click('#focus-menu [data-key="empire:osmanska-riket"]');
+    const start = page.locator('#detail .story-tour[data-tour="osmanska-riket-fall"]');
+    await start.waitFor({ state: 'visible', timeout: T.step });
+    await start.click();
+    await visible('#tour-card');
+    if (!/Wien/.test(await page.textContent('#tour-card'))) throw new Error('första steget ska handla om Wien 1683');
+    for (let i = 0; i < 2; i++) await page.click('#tour-next');
+    if ((await page.textContent('#tour-status')).trim() !== 'Här är forskare inte överens') throw new Error('steget om nedgångstesen är inte märkt som omtvistat');
+    if (!/myt/.test(await page.textContent('#tour-card'))) throw new Error('steget om nedgångstesen saknar texten om att förfallsbilden är en myt');
+    await page.click('#tour-end');
+    await hidden('#tour-card');
+    if (!(await page.evaluate(() => document.getElementById('focus-bar').hidden))) await page.click('#focus-exit');
+    await page.$eval('#focus-menu input', el => { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    if (await page.isVisible('#detail')) await page.click('#detail [data-close]');
+    await jumpTo(startYear);
+    return 'Följ fallet i Osmanska rikets ruta; nedgångstesen märkt omtvistat';
   });
 
   await check('rikets faktaruta startar turen om rikets fall med status per steg (#499)', async () => {
