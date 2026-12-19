@@ -24778,6 +24778,9 @@ async function run(browser, vp) {
       if (!/Cheopspyramiden/.test(text) || !/Eiffeltornet/.test(text)) throw new Error(`leden saknas: ${text.slice(0, 160)}`);
       if (!/Uträkning:\s*300\s*m\s*÷\s*146,6\s*m\s*≈\s*2\s*gånger/.test(text)) throw new Error(`uträkningen stämmer inte: ${text.slice(0, 260)}`);
       if (await box.locator('.ff-persp-side').count() !== 2) throw new Error('ska ha två led');
+      // Uppläsningen (statusraden) har samma text som kortet, även med hårda mellanrum mellan tal och enhet
+      const cardText = text.trim();
+      await pPage.waitForFunction(t => document.getElementById('screen-reader-status')?.textContent.includes(t), cardText, { timeout: T.step });
       if (await box.locator('.ff-persp-src a[href^="http"]').count() < 2) throw new Error('varje led ska ha en källänk');
       const w = await pPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
