@@ -17,7 +17,7 @@ import { Z } from './registry.js';
 import { ZOOM_LEVELS } from '../ui/zoomlevels.js';
 import { ui } from '../i18n.js';
 import { spanOf } from '../layer-coverage.js';
-import { isCapitalPointGroup, activeCapitalPoints, capitalPointSpan, drawRhombus, STATE_R, STATE_FLAT_MIN_PX } from '../capital-point.js';
+import { isCapitalPointGroup, activeCapitalPoints, capitalPointSpan, drawRhombus, STATE_R, STATE_FLAT_MIN_PX, STATE_MIN_PX_TOUCH } from '../capital-point.js';
 
 /**
  * Lagrets post i registret (#338): på som standard. I fokusläget syns riket man följer även om lagret är av, bara
@@ -351,8 +351,12 @@ export class AreasLayer {
     }
     // Staternas namn (#2930) som de små staternas: till höger om romben, annars till vänster, från zoomnivån Världsdel och när
     // det finns plats (alltid i Fokus). Utzoomat syns bara romben
+    // På globen ligger 3D-romben (24–36 px) över lagerbildens, så namnet står minst en halv markör plus lite luft från mitten (#2982:
+    // "Jolof" hamnade under markören). I Platt karta finns ingen 3D-markör
+    const markGap = v.minMedalPx ? (STATE_MIN_PX_TOUCH / 2 + 4) / unit : 0;
     for (const st of states) {
-      const w = mw(t(st.g.name), font), g = st.r * 1.6 / kx;
+      st.gap = Math.max(st.r * 1.6, markGap);
+      const w = mw(t(st.g.name), font), g = st.gap / kx;
       const right = { x0: st.x + g, x1: st.x + g + w, y0: st.y - size * 0.55, y1: st.y + size * 0.55 };
       const left = { x0: st.x - g - w, x1: st.x - g, y0: right.y0, y1: right.y1 };
       const nb = [right, left].filter(b => b.x0 >= 0 && b.x1 <= 2048).find(b => keep || (v.level >= 1 && free(b)));
@@ -638,7 +642,7 @@ export class AreasLayer {
       if (!st.named) continue;
       ctx.globalAlpha = this.labelAlpha * alpha;
       ctx.textAlign = st.left ? 'right' : 'left';
-      write(t(st.g.name), st.x + (st.left ? -1 : 1) * st.r * 1.6 * ky / k, st.y);
+      write(t(st.g.name), st.x + (st.left ? -1 : 1) * st.gap * ky / k, st.y);
       ctx.textAlign = 'center';
     }
     ctx.restore();

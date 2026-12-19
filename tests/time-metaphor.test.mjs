@@ -36,3 +36,19 @@ test('metern klipper år utanför tidslinjen till kanterna', () => {
   assert.equal(p.fromStart, 0);
   assert.equal(p.fromNow, 102);
 });
+
+test('Tidsbilden på lektionsbladen: bara när något steg eller lock.years når före 3000 f.Kr. (#1103, del 4)', async () => {
+  const { reachesDeepTime, paperFacts, questionAnswer } = await import('../js/time-metaphor.js');
+  const step = at => ({ at });
+  assert.equal(reachesDeepTime({ steps: [step(1939), step(1945)] }), false);
+  assert.equal(reachesDeepTime({ steps: [step(-2999), step(100)] }), false, '-2999 är första året i det historiska reglaget, inte djup tid');
+  assert.equal(reachesDeepTime({ steps: [step(-3000), step(100)] }), true);
+  assert.equal(reachesDeepTime({ steps: [step(1900)], lesson: { lock: { years: [-99999, -9999] } } }), true);
+  assert.equal(reachesDeepTime({}), false);
+  const f = paperFacts({ steps: [step(-99999), step(-8539)] }, { min: -99999, max: 2026, split: -3000 });
+  assert.equal(f.paperMm, 102);
+  assert.equal(f.paperRecentMm, 5);
+  assert.equal(f.firstCm, 0);
+  assert.equal(f.lastCm, 91);
+  assert.deepEqual(questionAnswer(), { years: 3000, mm: 30, cm: 3 });
+});
