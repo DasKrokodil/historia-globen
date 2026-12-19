@@ -5809,6 +5809,11 @@ async function run(browser, vp) {
         if (await metreRow.count() !== 1) throw new Error(`${lang}: raden för metern saknas i Källor och osäkerhet`);
         const metreText = norm(await metreRow.textContent());
         if (/^detail\./.test(metreText) || !/\d/.test(metreText) || /\{/.test(metreText)) throw new Error(`${lang}: raden för metern är trasig: ${metreText}`);
+        // Lärarstödet (#1102): en rad om att åldrar är spann som kan ändras, med vägen till För lärare (bara i Källor och osäkerhet för djup tid)
+        const deepAges = lp.locator('#detail details.detail-about [data-deep-ages]');
+        if (await deepAges.count() !== 1) throw new Error(`${lang}: raden om åldrar som kan ändras saknas i Källor och osäkerhet`);
+        const deepText = norm(await deepAges.textContent());
+        if (/^detail\./.test(deepText) || /\{|undefined/.test(deepText) || deepText.length < 40) throw new Error(`${lang}: raden om åldrar är trasig: ${deepText}`);
         // Platsen på rad 2 är klippt till två rader; hela texten ligger i Källor och osäkerhet, som är hopfälld med antal källor och status
         if (await lp.locator('#detail .meta-place').evaluate(el => getComputedStyle(el).webkitLineClamp) !== '2') throw new Error(`${lang}: platsen är inte klippt till två rader`);
         if (await about.evaluate(d => d.open)) throw new Error(`${lang}: Källor och osäkerhet är öppen från början`);
