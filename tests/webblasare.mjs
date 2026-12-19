@@ -19785,6 +19785,43 @@ async function run(browser, vp) {
     }
   });
 
+  // #1877: varje post har artens färg och märke (form och bokstav) och artens namn, så att färgen inte är det enda tecknet.
+  await check('människans spridning: posterna visar artens märke, namn och färg ur arter.json (#1877)', async () => {
+    const tp = await context.newPage();
+    const tpAw = abortWatch(tp);
+    const errors = [];
+    tp.on('pageerror', e => { if (!tpAw.defer(e.message)) errors.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        await tp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await tp.route(u => isFont(u.href), r => r.abort());
+      }
+      await tpAw.goto(`${BASE}?ny=1877#y=-60000&l=events,spread`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#religion-legend .rl-spread', { state: 'attached', timeout: T.step });
+      if (await tp.getAttribute('#religion-legend .rl-toggle', 'aria-expanded') !== 'true') await tp.click('#religion-legend .rl-toggle');
+      await tp.waitForSelector('#religion-legend .rl-species', { state: 'visible', timeout: T.step });
+      const want = JSON.parse(fs.readFileSync(new URL('../data/arter.json', import.meta.url), 'utf8')).species.find(s => s.id === 'sapiens');
+      const got = await tp.evaluate(() => {
+        const items = [...document.querySelectorAll('#religion-legend .rl-spread-item')];
+        return items.map(li => {
+          const sp = li.querySelector('.rl-species'), svg = sp?.querySelector('svg.species-mark');
+          return { name: sp?.textContent.trim() ?? '', letter: svg?.querySelector('text')?.textContent ?? '', fill: svg?.querySelector('g')?.getAttribute('fill') ?? '', hidden: svg?.getAttribute('aria-hidden') };
+        });
+      });
+      if (!got.length) throw new Error('listan är tom år 60 000 f.Kr.');
+      const bad = got.filter(g => !g.name || !g.letter || g.hidden !== 'true' || /^(undefined|null)$/.test(g.name));
+      if (bad.length) throw new Error(`poster utan artens märke eller namn: ${JSON.stringify(bad.slice(0, 3))}`);
+      const sap = got.find(g => g.letter === want.marker.letter);
+      if (sap && sap.fill.toLowerCase() !== want.color.toLowerCase()) throw new Error(`sapiens ska ha ${want.color}, fick ${sap.fill}`);
+      errors.push(...tpAw.settle());
+      if (errors.length) throw new Error(`sidfel: ${errors[0]}`);
+      return `${got.length} poster med märke och artnamn (${[...new Set(got.map(g => g.letter))].join(', ')})`;
+    } finally {
+      await tp.close();
+    }
+  });
+
   // #1418: i smal skärm visar listan bara namn, tecken och säkerhet per post; sammanfattning, not och källor fälls ut med en
   // riktig knapp (aria-expanded, tangentbord, minst 24 px hög). I bred skärm står allt utfällt. Sammanfattningen står i
   // brödtextens typsnitt, inte i mono.
