@@ -183,6 +183,7 @@ data/styles.json      bildstilar efter tidsålder och plats (ramar och promptar)
 data/hyde/            odlad mark över tid ur HYDE 3.2.1 (#3451): odling-<steg>.json (längdkodade rutnät 720 × 360, klass 0–3) och odling-summor.json (summor mot artikelns tabeller, filstorlekar); skrivs av tools/hyde_odling.py, läses inte av appen än och publiceras inte (bildlagret byggs i #3452)
 data/utkast/          utkast från massimport (draft), läses inte av appen; data/utkast/minne/ är utkast ur minnet som ska jämföras med källa med tools/kalla_hamta.py innan de flyttas (beslut 2026-12-01); hced.json byggs med tools/hced.py, bildkandidater/ med tools/bildkandidater.py och bildbatch/ med tools/bildbatch.py (granskningslistor, #2183) och fakta/ med tools/faktakandidater.py (#2583); program skriver bara hit (beslut 2026-11-22)
 images/events/        bilder till händelser, <händelse-id>.webp, 800 × 600
+audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3, mono, under cirka 100 kB (#2407, beslut 2026-12-19)
 images/licenses.json  genererat register över händelsebildernas licenser (#393)
 images/karta/         kartbilder till upptäcktsvyn (public domain, ur gamla kartor) och terrängskivorna terrang-<plats>.webp för platsens karta (Natural Earth, #2703)
 images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), odlad mark ur HYDE 3.2.1, en PNG per tidssteg (#3452), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)
