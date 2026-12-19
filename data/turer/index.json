@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/turer@1",
-  "tours": ["hur-vet-vi-det-har", "det-har-har-du-hort", "historiebruk-1911-1938", "vad-vet-vi-egentligen", "andra-varldskriget", "forintelsen", "forsta-varldskriget", "kalla-kriget", "vastroms-fall", "hanrikets-fall", "songhairikets-fall", "aztekriket-fall", "inkariket-fall", "osmanska-riket-fall", "mongolvaldet-fall", "tre-platser-1325", "vikingatiden-och-varlden", "kolonierna", "valfard-och-demokrati", "flykt-och-migration", "mammuten-och-pyramiden", "manniskans-vandring", "stenaldern-i-norden"],
+  "tours": ["hur-vet-vi-det-har", "det-har-har-du-hort", "historiebruk-1911-1938", "vad-vet-vi-egentligen", "andra-varldskriget", "forintelsen", "forsta-varldskriget", "kalla-kriget", "vastroms-fall", "hanrikets-fall", "songhairikets-fall", "aztekriket-fall", "inkariket-fall", "osmanska-riket-fall", "mongolvaldet-fall", "ming-fall", "tre-platser-1325", "vikingatiden-och-varlden", "kolonierna", "valfard-och-demokrati", "flykt-och-migration", "mammuten-och-pyramiden", "manniskans-vandring", "stenaldern-i-norden"],
   "labels": {
     "button": { "sv": "Turer", "en": "Tours", "fr": "Visites", "de": "Touren", "es": "Recorridos" },
     "menuTitle": { "sv": "Guidade turer", "en": "Guided tours", "fr": "Visites guidées", "de": "Geführte Touren", "es": "Recorridos guiados" },
