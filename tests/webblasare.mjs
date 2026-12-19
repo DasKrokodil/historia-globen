@@ -1021,6 +1021,30 @@ async function run(browser, vp) {
     return 'metern visas med tal ur tidslinjens gränser';
   });
 
+  // Förhistorien (#1102): "Vad är säkert och vad är tolkning" och sex begrepp, hopfällda tills man öppnar dem
+  await check('För lärare: kortet om förhistorien är hopfällt, fälls ut med fyra stycken, sex begrepp och källänkar utan råa nycklar (#1102)', async () => {
+    await clickView('#btn-teacher');
+    await visible('#teacher');
+    const box = page.locator('#teacher-prehistory');
+    if (await box.evaluate(el => el.open)) throw new Error('kortet ska vara hopfällt från början');
+    await box.locator('summary').click();
+    const r = await page.evaluate(() => {
+      const el = document.getElementById('teacher-prehistory');
+      const links = [...el.querySelectorAll('.teacher-prehist-sources a')].map(a => { const b = a.getBoundingClientRect(); return { h: b.height, rel: a.rel, target: a.target }; });
+      return { text: el.innerText, terms: el.querySelectorAll('.teacher-term').length, paras: el.querySelectorAll('p.teacher-text:not(.teacher-term)').length,
+        links, scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), width: innerWidth };
+    });
+    if (r.terms !== 6) throw new Error(`${r.terms} begrepp, väntade 6`);
+    if (r.paras !== 4) throw new Error(`${r.paras} stycken, väntade 4`);
+    if (/teacher\.prehist|undefined|\bnull\b/.test(r.text)) throw new Error(`rå nyckel i kortet: ${r.text.slice(0, 200)}`);
+    if (!/Schöningen/.test(r.text)) throw new Error('exemplet om Schöningen saknas');
+    if (r.links.length < 10 || r.links.some(l => l.h < 24 || !/noopener/.test(l.rel) || l.target !== '_blank')) throw new Error(`källänkarna är för få, för små eller saknar rel: ${JSON.stringify(r.links.slice(0, 3))}`);
+    if (r.scroll > r.width + 1) throw new Error('kortet ger horisontell scroll');
+    await page.keyboard.press('Escape');
+    await hidden('#teacher');
+    return `${r.terms} begrepp, ${r.paras} stycken, ${r.links.length} källänkar`;
+  });
+
   // För lärare (#1315): en ingång under Mer till lektioner, utskrift, quiz, jakt och presentationsläget
   await check('För lärare: kortet öppnas från Mer och från Hjälp, stängs med Escape och lämnar Platt vy kvar', async () => {
     const returnTo = vp.width > 760 ? 'btn-more' : 'more-toggle'; // knappen ligger i den stängda menyn Mer (#651) eller Meny (#530)
