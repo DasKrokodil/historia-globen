@@ -599,6 +599,7 @@ body {
 .layer-subrow .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 .focus-item { width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; }
 .focus-item .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.focus-item .swatch.swatch-rhombus { width: 9px; height: 9px; margin: 0 1.5px; border-radius: 0; transform: rotate(45deg); } /* en stat utan känd gräns: romb som på kartan (#2982) */
 .focus-more { width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; margin-top: 6px; color: var(--brass); font: 500 13px/1.2 var(--f-body); }
 .layer-heading.first { border-top: 0; padding-top: 2px; }
 .layer-note.pad { padding: 6px 10px; }
@@ -2981,6 +2982,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .empire-area-choice:hover { background: var(--night-3); }
 .empire-area-choice:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
 .empire-area-choice .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+/* Stat utan känd gräns i valmenyn (#2982): romben i statens färg, som på kartan, och årtalen efter namnet */
+.empire-area-choice .swatch.swatch-rhombus { width: 9px; height: 9px; margin: 0 1.5px; border-radius: 0; transform: rotate(45deg); }
+.empire-area-choice .empire-area-span { margin-left: 4px; color: var(--parchment-dim); font: 400 12px/1 var(--f-mono); white-space: nowrap; }
 .empire-area-tip { max-width: 240px; }
 .gcluster.gcluster-list { cursor: pointer; } /* en klunga som inte kan delas öppnar en lista i stället för att zooma (#3551) */
 /* Listan över en klunga som inte kan delas (#3551): en popover intill klungan, högst cirka åtta rader synliga och sedan rullning, varje rad
@@ -3775,6 +3779,7 @@ span.theme-event:hover { background: none; outline: none; }
   .review-badge, .controls .speed, .controls .step, .tick, .timeline-legend summary, .timeline-legend, .layer-heading, .focus-sort-label,
   .focus-sort .chip-btn, .layer-note, .layer-coverage, .focus-group-count, .tour-lesson-meta, .view-chip, .view-chip-desc, .empire-legend-button { font-size: 12px; }
   .focus-group-toggle, .focus-group-toggle > span { font-size: 12px; }
+  .empire-legend .el-heading, .empire-legend li .rl-name { font-size: 12px; } /* teckenförklaringens rubriker och rader för stater, områden och riken (#2982) */
   /* Ytor som tillkommit efter det första mobilprovet (#1713). */
   .action-label, .extra-label, .layer-subheading, .teacher-h, .teacher-lesson-meta, .flat-region-name, .flat-region-legend,
   .detail-selection .story-label, .detail-selection .meta, .place-emblem, .focus-state, .religion-legend .rl-title { font-size: 12px; }
