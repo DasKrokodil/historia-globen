@@ -4555,8 +4555,10 @@ async function run(browser, vp) {
           heads: [...body.querySelectorAll('.takeaway-head')].map(h => h.textContent.trim()), list: !!body.querySelector('.tour-recap'),
           raw: /takeaway\.|undefined|\bnull\b/.test(body.innerText),
           badge: !!body.querySelector('.tour-badge') && body.querySelector('.tour-badge').getClientRects().length > 0,
+          headTags: [...body.querySelectorAll('.takeaway-head')].map(h => h.tagName),
         };
       });
+      if (w.headTags.some(x => x !== 'H4')) throw new Error(`statusrubrikerna är ${w.headTags} (ska vara H4, direkt under kortets H3)`);
       if (w.title !== 'Det viktigaste att ta med sig' || w.list) throw new Error(`rubrik "${w.title}", stegens lista ${w.list}`);
       if (w.n < 3 || w.withSource !== w.n) throw new Error(`${w.n} punkter, ${w.withSource} med källa`);
       if (!w.badge) throw new Error('passmärket syns inte över punkterna när alla uppgifter är klara (#2625)');
@@ -17772,6 +17774,46 @@ async function run(browser, vp) {
       if (/(^|[^”" ])här levde/i.test(text.replace(/”här levde”/g, ''))) throw new Error('Om kartan påstår "här levde"');
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return 'märkningen med streckad kant står kvar för tid med och utan karta, Om kartan förklarar de tre nivåerna';
+    } finally { await cp.close(); }
+  });
+
+  // Jordens läge, översiktsraden (#1519): hela jordens historia på en rad i ärlig skala; ett drag flyttar tiden också före fanerozoikum, där en förklaring
+  // om att kartan saknas står synlig; människans historia ritas inte som ett streck utan förklaras i text.
+  await check('jordens läge: översiktsraden visar hela jordens historia, flyttar tiden före fanerozoikum med förklaring och säger att människans historia inte ryms (#1519)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?geologi=1&ma=150`);
+      await cp.waitForSelector('#geo-slider .geo-ov-range', { timeout: T.load });
+      const notes = await cp.evaluate(() => [...document.querySelectorAll('#geo-slider .geo-ov-note')].map(n => n.textContent));
+      if (!/539 miljoner år/.test(notes[0] ?? '') || !/12 %/.test(notes[0])) throw new Error(`fanerozoikums andel: ${notes[0]}`);
+      if (!/100\s000 år/.test(notes[1] ?? '') || !/0,002 %/.test(notes[1]) || !/bildpunkt/.test(notes[1])) throw new Error(`människans historia: ${notes[1]}`);
+      // Raden har ett namn för skärmläsare och ingen ritad människotid (inget element utöver bandens ram och tummen)
+      const label = await cp.getAttribute('#geo-slider .geo-ov-range', 'aria-label');
+      if (!/hela jordens historia/i.test(label ?? '')) throw new Error(`reglagets namn: ${label}`);
+      if (await cp.locator('#geo-slider .geo-nomap:visible').count()) throw new Error('förklaringen om kartan syns där en karta finns');
+      // Ett drag till före fanerozoikum (läge 2300 av 4600 = cirka 2 300 miljoner år sedan) flyttar tiden och visar förklaringen
+      await cp.locator('#geo-slider .geo-ov-range').fill('2300');
+      await cp.waitForFunction(() => /2\s?300/.test(document.querySelector('.geo-big').textContent), null, { timeout: T.step });
+      await cp.waitForSelector('#geo-slider .geo-nomap', { state: 'visible', timeout: T.step });
+      const why = await cp.textContent('#geo-slider .geo-nomap');
+      if (!/fanerozoikum/i.test(why)) throw new Error(`förklaringen: ${why}`);
+      // Tillbaka in i fanerozoikum: förklaringen försvinner
+      await cp.locator('#geo-slider .geo-ov-range').fill('4300');
+      await cp.waitForSelector('#geo-slider .geo-nomap', { state: 'hidden', timeout: T.step });
+      // 400 px: ingen sidled scroll
+      await cp.setViewportSize({ width: 400, height: 800 });
+      const over = await cp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (over > 0) throw new Error(`sidled scroll i smal skärm: ${over} px`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'raden har namn, tal ur skalan och en text om att människans historia inte ryms; ett drag före fanerozoikum visar förklaringen, och 400 px går utan sidled scroll';
     } finally { await cp.close(); }
   });
 
