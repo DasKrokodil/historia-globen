@@ -122,3 +122,16 @@ test('kartsteg och enheter följer tiden', () => {
   assert.equal(p.mapStep.ma, 65);
   assert.deepEqual(p.units.map(u => u.level), ['eon', 'era', 'period']);
 });
+
+test('setLevel låter reglagets nivå styra farten (#1517), null går tillbaka till den finaste nivån vid tiden', () => {
+  const { p } = rig(150); // jura: finaste nivån är period
+  assert.equal(p.speeds.level, 'period');
+  p.setLevel('eon');
+  assert.equal(p.speeds.level, 'eon');
+  assert.equal(p.currentSpeed, S.defaultSpeed.eon);
+  p.setLevel('finns-inte');
+  assert.equal(p.speeds.level, 'period', 'ett okänt värde tas bort');
+  p.setLevel('era');
+  p.setLevel(null);
+  assert.equal(p.speeds.level, 'period');
+});

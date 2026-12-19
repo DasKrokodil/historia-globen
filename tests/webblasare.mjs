@@ -17637,6 +17637,108 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Jordens läge, lägesväxlaren och nivåerna (#1517): förhandsvisningen startar i människans läge, växlaren byter, brödsmulan väljer nivå
+  // (segmenten, tidsspannet och farten följer nivån) och inget går ur sidled i smal skärm. Utan ?geologi=1 finns ingen växlare.
+  await check('jordens läge: lägesväxlaren byter läge och brödsmulan väljer nivå, med segment och fart efter nivån och utan sidled scroll (#1517)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      const base = BASE.replace(/#.*$/, '');
+      await cpAw.goto(`${base}#y=1500`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await cp.locator('#mode-switch').count()) throw new Error('lägesväxlaren finns utan ?geologi=1');
+      await cpAw.goto(`${base}?geologi=1#y=1500`);
+      await cp.waitForSelector('#mode-switch', { timeout: T.load });
+      const pressed = () => cp.evaluate(() => [...document.querySelectorAll('#mode-switch button')].map(b => `${b.dataset.domain}=${b.getAttribute('aria-pressed')}`).join(' '));
+      if (await pressed() !== 'human=true geologic=false') throw new Error(`förhandsvisningen startar inte i människans läge: ${await pressed()}`);
+      if (await cp.evaluate(() => document.body.dataset.domain) !== 'human') throw new Error('domänen är inte människans');
+      await cp.click('#mode-switch button[data-domain="geologic"]');
+      await cp.waitForSelector('#geo-slider .geo-crumb', { timeout: T.step });
+      if (await pressed() !== 'human=false geologic=true') throw new Error(`växlaren visar inte jordens läge: ${await pressed()}`);
+      const hashNow = await cp.evaluate(() => location.hash);
+      await cp.waitForFunction(() => /(^|[#&])d=geologic(&|$)/.test(location.hash), null, { timeout: T.step });
+      const big = await cp.evaluate(() => document.querySelector('.geo-big').textContent.trim());
+      if (!/66/.test(big)) throw new Error(`den stora avläsningen: ${JSON.stringify(big)} (${hashNow})`);
+      const crumbs = () => cp.evaluate(() => [...document.querySelectorAll('#geo-slider .geo-crumb')].map(b => `${b.textContent}${b.hasAttribute('aria-current') ? '*' : ''}`));
+      const rootCrumbs = await crumbs();
+      if (rootCrumbs[0] !== 'Jordens historia*' || rootCrumbs.length < 3) throw new Error(`brödsmulan: ${rootCrumbs.join(' › ')}`);
+      const segs = () => cp.evaluate(() => [...document.querySelectorAll('#geo-slider .geo-seg')].map(x => x.textContent));
+      if ((await segs()).length !== 6) throw new Error(`hela jorden ska ha sex segment: ${(await segs()).join(', ')}`);
+      const speeds = () => cp.evaluate(() => [...document.querySelectorAll('#geo-slider .geo-speed option')].map(o => o.value).join(','));
+      const eonSpeeds = await speeds();
+      // Ett tryck på Kenozoikum visar dess perioder
+      await cp.click('#geo-slider .geo-crumb[data-unit="cenozoic"]');
+      await cp.waitForFunction(() => document.querySelector('#geo-slider .geo-crumb[aria-current]')?.dataset.unit === 'cenozoic', null, { timeout: T.step });
+      const periods = await segs();
+      if (periods.join(',') !== 'Paleogen,Neogen,Kvartär') throw new Error(`kenozoikums perioder: ${periods.join(', ')}`);
+      const periodSpeeds = await speeds();
+      if (periodSpeeds === eonSpeeds) throw new Error('farten följer inte nivån');
+      const ends = await cp.evaluate(() => document.querySelector('#geo-slider .geo-ends').textContent);
+      if (!/→ i dag$/.test(ends)) throw new Error(`tidsspannet: ${ends}`);
+      // Ett steg ur nivån (över nutid kan man inte; äldre går över till grannen): 66 − 10 → ... stegar bakåt över gränsen till mesozoikum
+      await cp.click('#geo-slider .geo-step[data-step="-10"]');
+      await cp.waitForFunction(() => document.querySelector('#geo-slider .geo-crumb[aria-current]')?.dataset.unit === 'mesozoic', null, { timeout: T.step });
+      if ((await segs()).join(',') !== 'Trias,Jura,Krita') throw new Error('grannens perioder saknas efter steget över gränsen');
+      // Hela jorden igen, och tillbaka till människans läge med året kvar
+      await cp.click('#geo-slider .geo-crumb[data-unit=""]');
+      await cp.waitForFunction(() => document.querySelectorAll('#geo-slider .geo-seg').length === 6, null, { timeout: T.step });
+      // Smal skärm: ingen sidled scroll och knapparna är minst 44 px
+      await cp.setViewportSize({ width: 400, height: 800 });
+      const over = await cp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (over > 0) throw new Error(`sidled scroll i smal skärm: ${over} px`);
+      const small = await cp.evaluate(() => [...document.querySelectorAll('#mode-switch button, #geo-slider .geo-crumb')].filter(b => b.getBoundingClientRect().height < 43).map(b => b.textContent));
+      if (small.length) throw new Error(`för små träffytor: ${small.join(', ')}`);
+      await cp.setViewportSize({ width: 1280, height: 800 });
+      await cp.click('#mode-switch button[data-domain="human"]');
+      await cp.waitForFunction(() => document.body.dataset.domain === 'human' && document.getElementById('geo-slider').hidden && /[#&]y=1500(&|$)/.test(location.hash), null, { timeout: T.step });
+      // Bakåt tar tillbaka jordens läge
+      await cp.evaluate(() => history.back());
+      await cp.waitForFunction(() => document.body.dataset.domain === 'geologic' && !document.getElementById('geo-slider').hidden, null, { timeout: T.step });
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'förhandsvisningen startar i människans läge, växlaren byter och Bakåt går tillbaka, brödsmulan väljer nivå (segment, tidsspann och fart följer nivån, steg över en gräns byter vy), ingen sidled scroll i 400 px';
+    } finally { await cp.close(); }
+  });
+
+  // Jordens läge, märkningen av kartan (#1518): texten om dagens kust står alltid, har streckad kant (inte bara färg), och "Om kartan" förklarar
+  // Fynd, Rekonstruktion och Omstritt som text. Ingen text får påstå att något "levde" där eller att frånvaro av fynd betyder att något inte fanns.
+  await check('jordens läge: märkningen av kartan står alltid med streckad kant och "Om kartan" förklarar Fynd, Rekonstruktion och Omstritt (#1518)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?geologi=1&ma=150`);
+      await cp.waitForSelector('.masthead .geo-mark', { timeout: T.load });
+      const mark = await cp.evaluate(() => { const e = document.querySelector('.masthead .geo-mark'); const cs = getComputedStyle(e); return { text: e.textContent, border: cs.borderTopStyle, shown: e.getClientRects().length > 0 }; });
+      if (!mark.shown || mark.border !== 'dashed' || !/dagens kust/.test(mark.text)) throw new Error(`märkningen: ${JSON.stringify(mark)}`);
+      // Märkningen står kvar för äldre tid, också när ingen karta finns
+      await cp.evaluate(() => { location.hash = '#d=geologic&ma=2000'; });
+      await cp.waitForFunction(() => /ma=2000/.test(location.hash) || /2 000/.test(document.querySelector('.geo-big').textContent), null, { timeout: T.step });
+      if (!(await cp.locator('.masthead .geo-mark').isVisible())) throw new Error('märkningen försvann för tid utan karta');
+      const open = () => cp.evaluate(() => document.querySelector('#geo-slider .geo-about').open);
+      if (await open()) throw new Error('Om kartan är öppen från start');
+      await cp.click('#geo-slider .geo-about summary');
+      if (!(await open())) throw new Error('Om kartan öppnades inte');
+      const text = await cp.evaluate(() => document.querySelector('#geo-slider .geo-about').innerText);
+      for (const w of ['Fynd', 'Rekonstruktion', 'Omstritt', 'Källorna skiljer sig', 'PaleoMAP PaleoCoastlines v7.3', 'ICS']) if (!text.includes(w)) throw new Error(`Om kartan saknar "${w}"`);
+      if (/(^|[^”" ])här levde/i.test(text.replace(/”här levde”/g, ''))) throw new Error('Om kartan påstår "här levde"');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'märkningen med streckad kant står kvar för tid med och utan karta, Om kartan förklarar de tre nivåerna';
+    } finally { await cp.close(); }
+  });
+
   // Jordens läge, domänvakten (#3779): det som hör till människans år är avstängt, ingen synlig text visar ett människoår, inget läge går att nå
   // med en länk eller en knapp, och i människans läge är allt som förut.
   await check('jordens läge: domänvakten stänger av det som hör till människans år och ingen text visar f.Kr., e.Kr. eller ett människoår (#3779)', async () => {
