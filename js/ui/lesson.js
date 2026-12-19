@@ -149,6 +149,7 @@ export class LessonMode {
   enter(id, { teacher = false } = {}) {
     const tour = this.app.tour?.tours.find(x => x.id === id);
     if (!tour?.lesson) return false;
+    if (this.app.store?.state?.domain === 'geologic') return false; // lektionerna hör till människans år (#3779)
     if (this.tour && this.tour.id !== tour.id) this.leave();
     this.teacher = teacher || (this.tour?.id === tour.id && this.teacher); // Bakåt/Framåt i samma lektion behåller rollen
     // Läget Lektion börjar (#893) och avslutar ett fokus (MODE_RULES i js/state.js); bilden tas bara första gången

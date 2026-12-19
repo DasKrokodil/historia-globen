@@ -89,7 +89,7 @@
         <button id="flat-in" class="flat-zbtn" type="button" aria-label="Zooma in" data-i18n-aria-label="flat.in" title="Zooma in" data-i18n-title="flat.in">+</button>
         <button id="flat-out" class="flat-zbtn" type="button" aria-label="Zooma ut" data-i18n-aria-label="flat.out" title="Zooma ut" data-i18n-title="flat.out">−</button>
         <button id="flat-reset" class="flat-zbtn" type="button" aria-label="Hela världen" data-i18n-aria-label="flat.world" title="Hela världen" data-i18n-title="flat.world"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><ellipse cx="8" cy="8" rx="2.7" ry="6.3"/><path d="M1.7 8h12.6"/></g></svg></button>
-        <button id="flat-poster" class="flat-zbtn flat-poster" type="button"></button>
+        <button id="flat-poster" data-human-only class="flat-zbtn flat-poster" type="button"></button>
       </div>
       <!-- Regionvyn (#1641): vilken plats som visas och vägen ut; texterna skrivs av js/controllers/region.js -->
       <div id="flat-region" class="flat-region" role="group" aria-labelledby="flat-region-name" hidden>
@@ -132,14 +132,14 @@
   <header class="masthead">
     <h1 class="brand">Historia-globen</h1>
     <div class="year-readout">
-      <button id="year-jump" class="year-jump" type="button" aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title">
+      <button id="year-jump" data-human-only class="year-jump" type="button" aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title">
         <span class="year-side" hidden data-i18n="compare.before">Före</span>
         <span id="year-big" class="year-big">1325</span>
         <span id="year-era" class="year-era"></span>
         <svg class="year-pen" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M11.2 2.3l2.5 2.5-8 8L2.5 13.5l.7-3.2z M9.8 3.7l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
       </button>
       <!-- Jämför två tider (#3485): det andra årtalet ("efter") och sidorna. Dolt tills jämförelsen börjar (js/ui/comparebar.js); öppnar samma Hoppa till år-ruta -->
-      <button id="year-jump-2" class="year-jump year-jump-2" type="button" hidden aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title">
+      <button id="year-jump-2" data-human-only class="year-jump year-jump-2" type="button" hidden aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title">
         <span class="year-side" hidden data-i18n="compare.after">Efter</span>
         <span id="year-big-2" class="year-big"></span>
         <span id="year-era-2" class="year-era"></span>
@@ -206,19 +206,19 @@
       </div>
       <div class="action-group style-mode" role="group" aria-labelledby="ag-style">
         <span id="ag-style" class="action-label" data-i18n="top.style">Stil</span>
-        <button id="btn-discovery" class="chip-btn" type="button" aria-pressed="false" title="Världen som européerna kände den, med dimma som resorna lyfter" data-i18n-title="top.discoveryTitle" data-i18n="top.discovery">Upptäckts&shy;resor</button>
+        <button id="btn-discovery" data-human-only class="chip-btn" type="button" aria-pressed="false" title="Världen som européerna kände den, med dimma som resorna lyfter" data-i18n-title="top.discoveryTitle" data-i18n="top.discovery">Upptäckts&shy;resor</button>
       </div>
       <div class="action-group" role="group" aria-labelledby="ag-explore">
         <span id="ag-explore" class="action-label" data-i18n="top.explore">Utforska</span>
-        <button id="btn-panel" class="chip-btn panel-toggle" type="button" aria-expanded="false" aria-controls="panel" data-i18n="top.panel">Samtidigt <span id="panel-count" class="count">0</span></button>
+        <button id="btn-panel" data-human-only class="chip-btn panel-toggle" type="button" aria-expanded="false" aria-controls="panel" data-i18n="top.panel">Samtidigt <span id="panel-count" class="count">0</span></button>
         <!-- Teman (#3465, del av #3460): en kortlista med temana (namn, antal händelser och tidsspann); ett val startar temat som i Sök och följ (js/ui/thememenu.js) -->
-        <button id="btn-themes" class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes">Teman</button>
+        <button id="btn-themes" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes">Teman</button>
         <!-- Sök och följ (#651): Fokus och Sök (#570) i en ruta. Händelser öppnas, krig, riken, länder, religioner och resor följs. -->
-        <button id="btn-focus" class="chip-btn" type="button" aria-expanded="false" aria-controls="focus-menu" data-i18n="top.focus">Sök och följ</button>
-        <button id="btn-tour" class="chip-btn" type="button" aria-expanded="false" aria-controls="tour-menu" hidden data-i18n="top.tours">Turer</button>
+        <button id="btn-focus" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="focus-menu" data-i18n="top.focus">Sök och följ</button>
+        <button id="btn-tour" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="tour-menu" hidden data-i18n="top.tours">Turer</button>
         <button id="btn-layers" class="chip-btn" type="button" aria-expanded="false" aria-controls="layer-menu" data-i18n="top.layers">Lager</button>
         <!-- Jämför två tider (#3485, mobil #3550): döljs i låga fönster (liggande telefon, css); js/ui/comparebar.js hämtas vid första trycket -->
-        <button id="btn-compare" class="chip-btn btn-compare" type="button" aria-pressed="false" title="Se två år på samma glob med ett reglage mellan" data-i18n-title="top.compareTitle" data-i18n="top.compare">Jämför</button>
+        <button id="btn-compare" data-human-only class="chip-btn btn-compare" type="button" aria-pressed="false" title="Se två år på samma glob med ett reglage mellan" data-i18n-title="top.compareTitle" data-i18n="top.compare">Jämför</button>
       </div>
       <!-- Mer (#651): Källor, Hjälp och Dela (Språk står i översta raden sedan #1167). I datorn en liten meny bakom knappen Mer, i mobilen en rad
            längst ner i menyn (js/ui/viewmenu.js, ExtraMenu). -->
@@ -231,17 +231,17 @@
           <span class="extra-label" data-i18n="more.help">Hjälp och guide</span>
           <button id="btn-help" class="chip-btn" type="button" aria-expanded="false" aria-controls="help" data-i18n="top.help">Hjälp</button>
           <!-- Kom igång (#996): introduktionen i tre stilla steg; öppnas aldrig av sig själv (#516) -->
-          <button id="btn-intro" class="chip-btn" type="button" aria-expanded="false" aria-controls="intro"></button>
+          <button id="btn-intro" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="intro"></button>
           <!-- För skolan (#3417): en lärare ska hitta För lärare utan att leta -->
           <span class="extra-label" data-i18n="more.school">För skolan</span>
           <!-- För lärare (#1315): lektioner, utskrift, quiz, jakt och presentationsläge på ett ställe (js/ui/teacher.js). Quiz (#65) och Samtidighetsjakten (#741) har bara den ingången (#1575). -->
-          <button id="btn-teacher" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="teacher" title="Lektioner, utskrift, quiz och storskärm" data-i18n-title="top.teacherTitle" data-i18n="top.teacher">För lärare</button>
+          <button id="btn-teacher" data-human-only class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="teacher" title="Lektioner, utskrift, quiz och storskärm" data-i18n-title="top.teacherTitle" data-i18n="top.teacher">För lärare</button>
           <span class="extra-label" data-i18n="more.learn">Läs mer</span>
           <button id="btn-sources" class="chip-btn" type="button" aria-expanded="false" aria-controls="sources-dialog" title="Om källorna: källpolicy och källregister" data-i18n-title="top.sourcesTitle" data-i18n="top.sources">Källor</button>
           <!-- Om projektet (#3414, beslut 6 i #3394): vem som står bakom, licenser och hur urvalet görs; texterna är samma som överst i Om källorna (js/ui/sources.js) -->
           <button id="btn-about" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="about" data-i18n="about.title">Om projektet</button>
           <!-- Dagens citat (#2617, del av #566): ett citat per dag ur data/citat.json; urvalet i js/citat-rules.js -->
-          <button id="btn-quote" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="quote" data-i18n="quote.title">Dagens citat</button>
+          <button id="btn-quote" data-human-only class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="quote" data-i18n="quote.title">Dagens citat</button>
           <span class="extra-label" data-i18n="more.customize">Anpassa</span>
           <!-- Inställningar (#1574): Lugn rörelse och Pausa vid, flyttade från Lager -->
           <button id="btn-settings" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings" data-i18n="top.settings">Inställningar</button>
@@ -253,7 +253,7 @@
           <a id="btn-support" class="chip-btn" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer"><svg class="support-cup" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 5h9v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5Zm9 1h1.5a2 2 0 0 1 0 4H11M1 15h13M4 1v2m3-2v2m3-2v2"/></svg><span data-i18n="more.supportCoffee">Bjud på en kaffe</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
           <!-- Återställ vyn (#3501, ersätter Börja om från #3415): den enda återställningen, samma funktion som knappen i raden Just nu; läget blir som vid ett första besök, språk, Glob/Platt karta och Inställningar står kvar (js/controllers/restart.js). Egen grupp sist, avskild med en linje (#3500). -->
           <span class="extra-sep" role="separator" aria-hidden="true"></span>
-          <button id="btn-restart" class="chip-btn" type="button" title="Tillbaka till startåret, startbilden, startförvalet i Lager och alla kategorier, som vid första besöket. Språk, Glob eller Platt karta och Inställningar står kvar." data-i18n-title="restart.title" data-i18n="restart.button">Återställ vyn</button>
+          <button id="btn-restart" data-human-only class="chip-btn" type="button" title="Tillbaka till startåret, startbilden, startförvalet i Lager och alla kategorier, som vid första besöket. Språk, Glob eller Platt karta och Inställningar står kvar." data-i18n-title="restart.title" data-i18n="restart.button">Återställ vyn</button>
         </div>
       </div>
     </div>
@@ -445,6 +445,39 @@
       <p class="teacher-text" data-i18n="teacher.young.terms">Förr, nu och sedan (dåtid, nutid och framtid), för länge sedan, äldre och yngre, samtidigt.</p>
       <h3 class="teacher-h teacher-h-print" data-i18n="teacher.young.ch">Att tänka på</h3>
       <p class="teacher-text" data-i18n="teacher.young.care">Yngre barn blandar lätt ihop tider som ligger mycket långt från varandra: visa på tidslinjen hur långt det är mellan två händelser innan ni jämför dem. Några händelser handlar om krig och död, och globen varnar inte för det: välj händelserna själva i förväg.</p>
+    </details>
+    <!-- Förhistorien: begrepp och "Vad är säkert och vad är tolkning" (#1102, beslut 2026-12-18). Texterna och källorna står i docs/lararstod/forhistoria-begrepp-och-tolkning-1102.md; du-form för åk 4–6. -->
+    <details class="teacher-more teacher-prehistory" id="teacher-prehistory">
+      <summary data-i18n="teacher.prehist.title">Förhistoria: vad är säkert och vad är tolkning?</summary>
+      <h3 class="teacher-h teacher-h-print" data-i18n="teacher.prehist.sh">Vad är säkert och vad är tolkning?</h3>
+      <p class="teacher-text"><strong data-i18n="teacher.prehist.s1">Hur vet man?</strong> <span data-i18n="teacher.prehist.p1">Forskare hittar spår som människor och djur lämnat: ben, verktyg, bostäder och gravar. Fynden ligger i lager i marken, och lagren längst ned är oftast äldst. Dessutom mäter man ålder. Kol-14-metoden mäter hur mycket av en sorts kol som finns kvar i ett ben eller en bit trä, och fungerar för prover yngre än cirka 60 000 år.</span></p>
+      <p class="teacher-text"><strong data-i18n="teacher.prehist.s2">Osäkerhet.</strong> <span data-i18n="teacher.prehist.p2">Därför skriver vi ofta "cirka" och visar ett spann (från ett årtal till ett annat), till exempel 337 000–300 000 år sedan. Varje mätning har en felmarginal, alltså en möjlig avvikelse, och ett exakt år skulle ge sken av att vi vet mer än vi gör. Det som finns kvar efter så lång tid är dessutom ofta litet och svårt att tolka.</span></p>
+      <p class="teacher-text"><strong data-i18n="teacher.prehist.s3">Åldrar kan ändras.</strong> <span data-i18n="teacher.prehist.p3">Spjuten från Schöningen i Tyskland daterades först utifrån jordlagret till 380 000–400 000 år. Sedan fick man 337 000–300 000 år genom att mäta brända flintor under dem. En studie 2025 föreslog cirka 200 000 år. Forskarna är alltså inte helt överens, och nya fynd och mätningar kan ändra svaret.</span></p>
+      <p class="teacher-text"><strong data-i18n="teacher.prehist.s4">Ett träd, inte en stege.</strong> <span data-i18n="teacher.prehist.p4">Människans släkt är ingen stege där en art blir nästa. Den liknar ett träd med många grenar. Ibland levde flera människoarter samtidigt, till exempel neandertalare och vi, Homo sapiens. Många arter är kusiner till oss, inte förfäder. Neandertalare kallades förr primitiva, men de gjorde verktyg, höll eld vid liv och begravde sina döda.</span></p>
+      <h3 class="teacher-h teacher-h-print" data-i18n="teacher.prehist.ch">Begrepp</h3>
+      <p class="teacher-text teacher-term"><strong data-i18n="teacher.prehist.t1">Art</strong> <span data-i18n="teacher.prehist.d1">En art är en sorts levande varelse, till exempel Homo sapiens (vi). Ofta menar man att individer av samma art kan få ungar ihop. Det finns dock över tjugo definitioner, och hos fossil (gamla lämningar) går det inte att pröva.</span></p>
+      <p class="teacher-text teacher-term"><strong data-i18n="teacher.prehist.t2">Förhistoria</strong> <span data-i18n="teacher.prehist.d2">Förhistoria är tiden innan det finns skrivna källor som berättar om samhället. Då får man i stället studera det människor lämnade efter sig. Gränsen ligger olika: omkring 3000 f.Kr. i Egypten, men först på 1000-talet e.Kr. i Skandinavien.</span></p>
+      <p class="teacher-text teacher-term"><strong data-i18n="teacher.prehist.t3">Jägare-samlare</strong> <span data-i18n="teacher.prehist.d3">Jägare-samlare är människor som skaffar mat genom att jaga, fiska och samla växter. De flyttar ofta runt och följer djuren och växterna, men kommer gärna tillbaka till samma platser under en viss årstid.</span></p>
+      <p class="teacher-text teacher-term"><strong data-i18n="teacher.prehist.t4">Arkeologi</strong> <span data-i18n="teacher.prehist.d4">Arkeologi är vetenskapen om det människor har lämnat efter sig, som verktyg och gravar. Arkeologer kartlägger platser och gräver fram fynd. Det behövs, för det mesta av människans historia skrevs aldrig ner.</span></p>
+      <p class="teacher-text teacher-term"><strong data-i18n="teacher.prehist.t5">Datering</strong> <span data-i18n="teacher.prehist.d5">Datering är att ta reda på hur gammalt något är. Lagren i marken visar vad som är äldre eller yngre. Mätningar, till exempel med kol-14, ger ett ålderstal med felmarginal. Svaret blir ofta ett spann, inte ett exakt år.</span></p>
+      <p class="teacher-text teacher-term"><strong data-i18n="teacher.prehist.t6">Tolkning</strong> <span data-i18n="teacher.prehist.d6">Tolkning är forskarnas förklaring av vad fynd betyder. Fynden är fakta, men vad de berättar är ofta en bedömning. Olika forskare kan tolka olika, och en tolkning kan ändras när man hittar mer.</span> <span data-i18n="teacher.prehist.ex">Vid Barum låg ett jaktvapen i en grav. Först antog arkeologer att den döde var en man. Senare har man sett att jaktredskap också lades hos kvinnor.</span></p>
+      <h3 class="teacher-h teacher-h-print" data-i18n="print.sources">Källor</h3>
+      <ul class="teacher-text teacher-prehist-sources">
+        <li><a href="https://sv.wikipedia.org/wiki/Art_(biologi)" target="_blank" rel="noopener noreferrer">Wikipedia: Art<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://sv.wikipedia.org/wiki/F%C3%B6rhistoria" target="_blank" rel="noopener noreferrer">Wikipedia: Förhistoria<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://sv.wikipedia.org/wiki/J%C3%A4gare-samlare" target="_blank" rel="noopener noreferrer">Wikipedia: Jägare-samlare<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://sv.wikipedia.org/wiki/Arkeologi" target="_blank" rel="noopener noreferrer">Wikipedia: Arkeologi<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://sv.wikipedia.org/wiki/Datering" target="_blank" rel="noopener noreferrer">Wikipedia: Datering<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://sv.wikipedia.org/wiki/Stratigrafi" target="_blank" rel="noopener noreferrer">Wikipedia: Stratigrafi<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://sv.wikipedia.org/wiki/Kol-14-metoden" target="_blank" rel="noopener noreferrer">Wikipedia: Kol-14-metoden<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://historiska.se/en/explore-history/history-hub/intro-to-the-nordic-stone-age/" target="_blank" rel="noopener noreferrer">Historiska museet: Nordic Stone Age<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://historiska.se/en/explore-history/history-hub/the-woman-from-barum/" target="_blank" rel="noopener noreferrer">Historiska museet: The woman from Barum<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Sch%C3%B6ningen_spears" target="_blank" rel="noopener noreferrer">Wikipedia: Schöningen spears<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Human_evolution" target="_blank" rel="noopener noreferrer">Wikipedia: Human evolution<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Neanderthal" target="_blank" rel="noopener noreferrer">Wikipedia: Neanderthal<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://www.nhm.ac.uk/discover/human-evolution.html" target="_blank" rel="noopener noreferrer">Natural History Museum: Human evolution<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+        <li><a href="https://humanorigins.si.edu/evidence/human-fossils" target="_blank" rel="noopener noreferrer">Smithsonian Human Origins: Human fossils<span class="sr-only"> <span data-i18n="legend.newTab">(öppnas i en ny flik)</span></span></a></li>
+      </ul>
     </details>
     <!-- Fast "Stäng" längst ned på mobil (#3518): kortet rullar och × rullar då bort med texten. Dold över 760 px, där × ligger kvar överst. -->
     <div class="help-foot"><button class="chip-btn help-foot-close" type="button" data-help-foot-close data-i18n="common.close">Stäng</button></div>

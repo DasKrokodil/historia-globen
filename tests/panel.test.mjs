@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MIN_YEAR } from '../js/state.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { uncertaintyRow, mythsHtml, turningPointHtml, perspectivesHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml, speciesShapeKeyHtml, bodyOutlineSvg } from '../js/ui/panel.js';
+import { uncertaintyRow, mythsHtml, audioHtml, turningPointHtml, perspectivesHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml, speciesShapeKeyHtml, bodyOutlineSvg } from '../js/ui/panel.js';
 
 const events = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url))).events;
 
@@ -282,4 +282,34 @@ test('kroppskonturen skalas efter spannets mitt, har samma form för alla och fi
   // Utan referens ritas ingen kontur och inga extra rader
   const plain = speciesComparisonHtml(rows, { from: -100, to: 0 }, {});
   assert.ok(!plain.includes('species-shape'));
+});
+
+// Ljudklipp (#2407, #2627): påhittade testexempel, ingen riktig data
+
+const audioSrcs = { a: { id: 'a', title: 'Filsida A', url: 'https://example.org/a', license: 'CC BY-SA 4.0' }, r: { id: 'r', title: 'Rekonstruktionen', url: 'https://example.org/r', license: 'CC BY 4.0' } };
+const clip = { file: 'audio/prov-1.mp3', source: 'a', speaker: 'Anna <b>Test</b>', lang: 'xx', text: 'Provtext', translation: { sv: 'Provöversättning' }, reconstructed: false };
+
+test('ljudrutan har spelare utan autouppspelning, text, talare och licens med länk till filsidan', () => {
+  const html = audioHtml({ id: 'prov', audio: [clip] }, audioSrcs);
+  assert.match(html, /<audio controls preload="none" src="audio\/prov-1\.mp3"/);
+  assert.ok(!/autoplay/.test(html), 'aldrig autouppspelning');
+  assert.match(html, /lang="xx">Provtext</);
+  assert.match(html, /Provöversättning/);
+  assert.match(html, /Anna &lt;b&gt;Test&lt;\/b&gt;/);
+  assert.ok(!html.includes('<b>Test</b>'), 'talarens namn ska undfly HTML');
+  assert.match(html, /<a href="https:\/\/example\.org\/a"[^>]*>CC BY-SA 4\.0/);
+  assert.ok(!/is-reconstructed/.test(html));
+});
+
+test('ett rekonstruerat klipp märks "ingen inspelning från tiden" med källa', () => {
+  const html = audioHtml({ id: 'prov', audio: [{ ...clip, reconstructed: true, reconstruction: { text: { sv: 'Provmetoden' }, source: 'r' } }] }, audioSrcs);
+  assert.match(html, /is-reconstructed/);
+  assert.match(html, /Rekonstruerat uttal enligt Provmetoden, ingen inspelning från tiden/);
+  assert.match(html, /href="https:\/\/example\.org\/r"/);
+});
+
+test('ljudrutan ritas inte utan klipp, medan källorna laddas eller när filsidan saknas i registret', () => {
+  assert.equal(audioHtml({ id: 'x' }, audioSrcs), '');
+  assert.equal(audioHtml({ id: 'x', audio: [clip] }, audioSrcs, true), '');
+  assert.equal(audioHtml({ id: 'x', audio: [{ ...clip, source: 'saknas' }] }, audioSrcs), '');
 });
