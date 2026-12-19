@@ -385,7 +385,7 @@ export class EmpireAreaPop {
     this.pop.innerHTML = `<button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <h3 class="rp-head">${esc(ui('empire.areaChoose'))}</h3>
       <ul class="empire-area-choices">${items.map((item, i) => `<li><button type="button" class="empire-area-choice" data-empire-choice="${i}">
-        <span class="swatch" style="background:${esc(item.color)}"></span><span>${esc(item.label)}</span></button></li>`).join('')}</ul>`;
+        <span class="swatch${item.state ? ' swatch-rhombus' : ''}" style="background:${esc(item.color)}"></span><span>${esc(item.label)}${item.state && item.span ? ` <span class="empire-area-span">${esc(item.span)}</span>` : ''}</span></button></li>`).join('')}</ul>`;
     this.pop.hidden = false;
     const host = this.pop.offsetParent?.getBoundingClientRect() ?? { left: 0, top: 0, width: innerWidth, height: innerHeight };
     const w = this.pop.offsetWidth, h = this.pop.offsetHeight;
@@ -469,7 +469,7 @@ export class EmpireLegend {
       // En stat utan känd gräns (#2930): skärmläsaren hör vad romben betyder; raden öppnar också faktarutan (main.js, onPin)
       const aria = kindWord ? ` aria-label="${esc(`${name}, ${kindWord}`)}"`
         : group.capitalPoint ? ` aria-label="${esc(`${name}, ${ui('facts.kind.capitalPoint')}`)}"` : '';
-      return `<li data-empire="${esc(group.id)}" tabindex="0" role="button"${aria} aria-pressed="${this.pinned === group.id}" class="${this.highlight === group.id ? 'on' : ''}" title="${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}"><span class="swatch" style="background:${esc(group.color)}"></span>${mark}<span class="rl-name">${esc(label)}</span></li>`;
+      return `<li data-empire="${esc(group.id)}" tabindex="0" role="button"${aria} aria-pressed="${this.pinned === group.id}" class="${this.highlight === group.id ? 'on' : ''}" title="${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}">${group.capitalPoint && !kindWord ? '' : `<span class="swatch" style="background:${esc(group.color)}"></span>`}${mark}<span class="rl-name">${esc(label)}</span></li>`;
     };
     const areasHtml = areas.length ? `<p class="el-heading">${esc(ui('legend.areaKinds'))}</p><ul>${areas.map(item).join('')}</ul>` : '';
     const statesHtml = states.length ? `<p class="el-heading">${esc(ui('legend.capitalPoint'))}</p><ul>${states.map(item).join('')}</ul>` : '';
