@@ -1,0 +1,573 @@
+{
+ "schema": "historia-globen/tur@1",
+ "version": 1,
+ "id": "ming-fall",
+ "title": {
+  "sv": "Hur föll Mingdynastin?",
+  "en": "How did the Ming dynasty fall?",
+  "de": "Wie fiel die Ming-Dynastie?",
+  "es": "¿Cómo cayó la dinastía Ming?",
+  "fr": "Comment la dynastie Ming est-elle tombée ?"
+ },
+ "summary": {
+  "sv": "Från kejsarens fångenskap 1449 till Tungningrikets fall 1683, och varför forskare inte är överens om vad som fällde Ming eller när det föll.",
+  "en": "From the emperor’s captivity in 1449 to the fall of Tungning in 1683, and why scholars disagree about what brought down the Ming or when it fell.",
+  "de": "Von der Gefangenschaft des Kaisers 1449 bis zum Fall von Tungning 1683, und warum die Forschung uneins ist, was die Ming zu Fall brachte und wann sie fielen.",
+  "es": "De la cautividad del emperador en 1449 a la caída de Tungning en 1683, y por qué los especialistas discrepan sobre qué hundió a los Ming y cuándo cayeron.",
+  "fr": "De la captivité de l’empereur en 1449 à la chute de Tungning en 1683, et pourquoi les spécialistes ne s’accordent pas sur ce qui a fait tomber les Ming ni sur le moment de leur chute."
+ },
+ "empire": "mingdynastin",
+ "review": "source-checked",
+ "steps": [
+  {
+   "id": "tumu-1449",
+   "at": 1449,
+   "camera": {
+    "lat": 40.4,
+    "lon": 115.6,
+    "zoom": 1.7
+   },
+   "chapter": {
+    "sv": "Sprickor i makten",
+    "en": "Cracks in imperial power",
+    "de": "Risse in der Kaisermacht",
+    "es": "Grietas en el poder imperial",
+    "fr": "Des fissures dans le pouvoir impérial"
+   },
+   "title": {
+    "sv": "Kejsaren tas till fånga, 1449",
+    "en": "The emperor is captured, 1449",
+    "de": "Der Kaiser wird gefangen genommen, 1449",
+    "es": "El emperador cae prisionero, 1449",
+    "fr": "L’empereur est capturé, 1449"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "I juli 1449 går oiraternas ledare Esen Taishi till storanfall mot Mingriket. Eunucken Wang Zhen, som dominerar hovet, får kejsar Zhengtong att själv leda sin här mot honom, och i början av september krossas den vid Tumu och kejsaren tas till fånga (artiklarna anger 1 respektive 8 september). Wikipedia kallar nederlaget ett av de största militära misslyckandena under Mings tre sekler, och skyller det mest på dålig ledning. Peking räddas av Yu Qian, kejsarens bror blir kejsare som Jingtai, och den fångne kejsaren släpps 1450.",
+    "en": "In July 1449 the Oirat leader Esen Taishi launches a large invasion of Ming China. The eunuch Wang Zhen, who dominates the court, persuades Emperor Zhengtong to lead his army against him in person; in early September it is crushed at Tumu and the emperor is captured (the articles give 1 and 8 September). Wikipedia calls the defeat one of the biggest military failures in the Ming’s three centuries, largely put down to poor leadership. Beijing is saved by Yu Qian, the emperor’s brother becomes emperor as Jingtai, and the captive emperor is released in 1450.",
+    "de": "Im Juli 1449 startet der Oiratenführer Esen Taishi einen großen Einfall nach Ming-China. Der Eunuch Wang Zhen, der den Hof beherrscht, bringt Kaiser Zhengtong dazu, das Heer selbst gegen ihn zu führen; Anfang September wird es bei Tumu vernichtet, und der Kaiser gerät in Gefangenschaft (die Artikel nennen den 1. bzw. den 8. September). Wikipedia nennt die Niederlage eines der größten militärischen Fehlschläge in den drei Jahrhunderten der Ming und führt sie vor allem auf schlechte Führung zurück. Peking wird von Yu Qian gerettet, der Bruder des Kaisers wird als Jingtai Kaiser, und der gefangene Kaiser wird 1450 freigelassen.",
+    "es": "En julio de 1449, el líder oirato Esen Taishi lanza una gran invasión de la China Ming. El eunuco Wang Zhen, que domina la corte, convence al emperador Zhengtong de dirigir en persona su ejército contra él; a principios de septiembre es aplastado en Tumu y el emperador cae prisionero (los artículos dan el 1 y el 8 de septiembre). Wikipedia califica la derrota de uno de los mayores fracasos militares de los tres siglos de los Ming y la atribuye sobre todo a un mal mando. Pekín se salva gracias a Yu Qian, el hermano del emperador pasa a ser emperador como Jingtai, y el emperador cautivo es liberado en 1450.",
+    "fr": "En juillet 1449, le chef oïrate Esen Taishi lance une grande invasion de la Chine des Ming. L’eunuque Wang Zhen, qui domine la cour, pousse l’empereur Zhengtong à mener lui-même son armée contre lui ; début septembre, elle est écrasée à Tumu et l’empereur est capturé (les articles donnent le 1er et le 8 septembre). Wikipédia qualifie la défaite de l’un des plus grands échecs militaires des trois siècles des Ming, qu’elle attribue surtout à une mauvaise direction. Pékin est sauvée par Yu Qian, le frère de l’empereur devient empereur sous le nom de Jingtai, et l’empereur prisonnier est libéré en 1450."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-tumu-crisis",
+    "wp-ming"
+   ]
+  },
+  {
+   "id": "wanli-1572",
+   "at": 1572,
+   "camera": {
+    "lat": 39.9,
+    "lon": 116.4,
+    "zoom": 1.6
+   },
+   "chapter": {
+    "sv": "Sprickor i makten",
+    "en": "Cracks in imperial power",
+    "de": "Risse in der Kaisermacht",
+    "es": "Grietas en el poder imperial",
+    "fr": "Des fissures dans le pouvoir impérial"
+   },
+   "title": {
+    "sv": "Kejsaren som drog sig undan, 1572–1620",
+    "en": "The emperor who withdrew, 1572–1620",
+    "de": "Der Kaiser, der sich zurückzog, 1572–1620",
+    "es": "El emperador que se retiró, 1572–1620",
+    "fr": "L’empereur qui s’est retiré, 1572–1620"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Under Wanli-kejsaren (1572–1620) fungerar hovet allt sämre. Storsekreteraren Zhang Juzheng bygger fram till 1582 upp ett nätverk av allianser bland de högsta ämbetsmännen, men ingen efter honom klarar att hålla ihop det, och ämbetsmännen delar upp sig i rivaliserande partier. Wanli tröttnar på grälet och stannar innanför Förbjudna staden. Eunuckerna blir mellanhänder mellan kejsaren och ämbetsmännen, och på 1590-talet ger han dem makt att driva in skatter i provinserna. Under hans tid förs flera krig, bland dem Imjin-kriget.",
+    "en": "Under the Wanli Emperor (1572–1620) the court works ever worse. Grand Secretary Zhang Juzheng builds up, until 1582, a network of alliances among the senior officials, but no one after him is able to keep it together, and the officials split into rival factions. Wanli grows tired of the quarrelling and stays behind the walls of the Forbidden City. Eunuchs become the go-betweens between the emperor and the officials, and in the 1590s he gives them the power to collect taxes in the provinces. Several wars are fought in his reign, among them the Imjin War.",
+    "de": "Unter dem Wanli-Kaiser (1572–1620) arbeitet der Hof immer schlechter. Großsekretär Zhang Juzheng baut bis 1582 ein Netz von Bündnissen unter den hohen Beamten auf, doch nach ihm schafft es niemand, es zusammenzuhalten, und die Beamten spalten sich in rivalisierende Parteien. Wanli wird des Streits müde und bleibt hinter den Mauern der Verbotenen Stadt. Eunuchen werden zu Mittlern zwischen Kaiser und Beamten, und in den 1590er-Jahren überträgt er ihnen das Recht, in den Provinzen Steuern einzutreiben. Unter seiner Herrschaft werden mehrere Kriege geführt, darunter der Imjin-Krieg.",
+    "es": "Bajo el emperador Wanli (1572–1620) la corte funciona cada vez peor. El gran secretario Zhang Juzheng construye hasta 1582 una red de alianzas entre los altos funcionarios, pero nadie después de él logra mantenerla unida, y los funcionarios se dividen en facciones rivales. Wanli se cansa de las disputas y se queda tras los muros de la Ciudad Prohibida. Los eunucos pasan a ser intermediarios entre el emperador y los funcionarios, y en la década de 1590 les da poder para recaudar impuestos en las provincias. En su reinado se libran varias guerras, entre ellas la guerra Imjin.",
+    "fr": "Sous l’empereur Wanli (1572–1620), la cour fonctionne de plus en plus mal. Le grand secrétaire Zhang Juzheng bâtit jusqu’en 1582 un réseau d’alliances parmi les hauts fonctionnaires, mais personne après lui ne parvient à le maintenir, et les fonctionnaires se divisent en factions rivales. Wanli se lasse des querelles et reste derrière les murs de la Cité interdite. Les eunuques deviennent les intermédiaires entre l’empereur et les fonctionnaires, et dans les années 1590, il leur donne le pouvoir de lever les impôts dans les provinces. Plusieurs guerres sont menées sous son règne, dont la guerre d’Imjin."
+   },
+   "question": {
+    "sv": "Vad händer i en stat där alla stora beslut ska gå via en kejsare som inte vill fatta dem? Vem får makten då?",
+    "en": "What happens in a state where every major decision has to go through an emperor who does not want to make them? Who ends up with the power?",
+    "de": "Was geschieht in einem Staat, in dem jede wichtige Entscheidung über einen Kaiser laufen muss, der sie nicht treffen will? Wer bekommt dann die Macht?",
+    "es": "¿Qué ocurre en un Estado donde toda decisión importante debe pasar por un emperador que no quiere tomarla? ¿Quién se queda entonces con el poder?",
+    "fr": "Que se passe-t-il dans un État où toute grande décision doit passer par un empereur qui ne veut pas la prendre ? Qui obtient alors le pouvoir ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-ming"
+   ]
+  },
+  {
+   "id": "imjin-1592",
+   "at": 1592,
+   "camera": {
+    "lat": 36.0,
+    "lon": 128.0,
+    "zoom": 1.5
+   },
+   "chapter": {
+    "sv": "Sprickor i makten",
+    "en": "Cracks in imperial power",
+    "de": "Risse in der Kaisermacht",
+    "es": "Grietas en el poder imperial",
+    "fr": "Des fissures dans le pouvoir impérial"
+   },
+   "title": {
+    "sv": "Kriget i Korea, 1592–1598",
+    "en": "The war in Korea, 1592–1598",
+    "de": "Der Krieg in Korea, 1592–1598",
+    "es": "La guerra en Corea, 1592–1598",
+    "fr": "La guerre de Corée, 1592–1598"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Japans härskare Toyotomi Hideyoshi invaderade Korea två gånger, 1592 och 1597, med målet att erövra Kina. Korea och Mingkina drev till slut ut japanerna, men Korea ödelades. Ming skickade enligt Wikipedia sammanlagt 166 700 man (troligen aldrig fler än 80 000 på en gång) och silver och förnödenheter för 17 miljoner liang. Artikeln räknar den tunga finansiella bördan bland flera orsaker, bredvid fallande skatteintäkter, desertering, utländskt silver, dålig magasinsförvaltning och hårt väder, som så småningom ledde till Mings kollaps.",
+    "en": "Japan’s ruler Toyotomi Hideyoshi invaded Korea twice, in 1592 and 1597, with the aim of conquering China. Korea and Ming China eventually drove the Japanese out, but Korea was devastated. According to Wikipedia the Ming sent a total of 166,700 troops (probably never more than 80,000 at once) and silver and supplies worth 17 million liang. The article counts the heavy financial burden among several causes, alongside falling tax revenues, desertions, foreign silver, poor granary supervision and harsh weather, that eventually led to the Ming’s collapse.",
+    "de": "Japans Herrscher Toyotomi Hideyoshi fiel zweimal in Korea ein, 1592 und 1597, mit dem Ziel, China zu erobern. Korea und das Ming-China vertrieben die Japaner schließlich, doch Korea wurde verwüstet. Laut Wikipedia schickten die Ming insgesamt 166.700 Soldaten (wohl nie mehr als 80.000 auf einmal) sowie Silber und Nachschub im Wert von 17 Millionen Liang. Der Artikel zählt die schwere finanzielle Last zu mehreren Ursachen, neben sinkenden Steuereinnahmen, Desertionen, ausländischem Silber, schlechter Speicherverwaltung und hartem Wetter, die schließlich zum Zusammenbruch der Ming führten.",
+    "es": "El gobernante japonés Toyotomi Hideyoshi invadió Corea dos veces, en 1592 y 1597, con el objetivo de conquistar China. Corea y la China Ming acabaron expulsando a los japoneses, pero Corea quedó devastada. Según Wikipedia, los Ming enviaron en total 166 700 soldados (probablemente nunca más de 80 000 a la vez) y plata y suministros por valor de 17 millones de liang. El artículo cuenta la pesada carga financiera entre varias causas, junto a la caída de los ingresos fiscales, las deserciones, la plata extranjera, la mala gestión de los graneros y el mal tiempo, que acabaron llevando al colapso de los Ming.",
+    "fr": "Le dirigeant japonais Toyotomi Hideyoshi envahit la Corée à deux reprises, en 1592 et en 1597, dans le but de conquérir la Chine. La Corée et la Chine des Ming finirent par chasser les Japonais, mais la Corée fut dévastée. Selon Wikipédia, les Ming envoyèrent en tout 166 700 soldats (probablement jamais plus de 80 000 à la fois) ainsi que de l’argent et des vivres pour 17 millions de liang. L’article range ce lourd fardeau financier parmi plusieurs causes, à côté de la baisse des recettes fiscales, des désertions, de l’argent étranger, de la mauvaise gestion des greniers et du mauvais temps, qui conduisirent finalement à l’effondrement des Ming."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "open": "imjinkriget",
+   "sources": [
+    "wp-imjin-war"
+   ]
+  },
+  {
+   "id": "nurhaci-1618",
+   "at": 1618,
+   "camera": {
+    "lat": 41.8,
+    "lon": 123.4,
+    "zoom": 1.6
+   },
+   "chapter": {
+    "sv": "Hot utifrån och inifrån",
+    "en": "Threats from outside and within",
+    "de": "Bedrohungen von außen und innen",
+    "es": "Amenazas desde fuera y desde dentro",
+    "fr": "Des menaces extérieures et intérieures"
+   },
+   "title": {
+    "sv": "Nurhaci bryter med Ming, 1616–1618",
+    "en": "Nurhaci breaks with the Ming, 1616–1618",
+    "de": "Nurhaci bricht mit den Ming, 1616–1618",
+    "es": "Nurhaci rompe con los Ming, 1616–1618",
+    "fr": "Nurhaci rompt avec les Ming, 1616–1618"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Nurhaci, ledare för jianzhou-jurchenerna, var från början en Ming-vasall som såg sig som rikets gränsvakt. Han enade de andra jurchenklanerna, och 1616 utropade han sig till khan och grundade Senare Jin. År 1618 sade han upp lydnaden mot Ming och lade fram de ”sju klagomålen”, vilket i praktiken var en krigsförklaring. Redan 1621 hade Mings fästningsstäder Fushun, Shenyang och Liaoyang överlämnats till Senare Jin av förrädare och överlöpare.",
+    "en": "Nurhaci, leader of the Jianzhou Jurchens, began as a Ming vassal who saw himself as a guardian of the empire’s border. He united the other Jurchen clans, and in 1616 he proclaimed himself khan and founded the Later Jin. In 1618 he renounced Ming overlordship and issued the “Seven Grievances”, which was in effect a declaration of war. By 1621 the Ming’s Liaodong fortress cities of Fushun, Shenyang and Liaoyang had been handed over to the Later Jin by traitors and defectors.",
+    "de": "Nurhaci, Anführer der Jianzhou-Jurchen, war zunächst ein Vasall der Ming, der sich als Wächter der Reichsgrenze verstand. Er einte die anderen Jurchen-Klans, und 1616 rief er sich zum Khan aus und gründete die Spätere Jin-Dynastie. 1618 kündigte er die Oberherrschaft der Ming auf und verkündete die „Sieben Klagen“, was faktisch eine Kriegserklärung war. Bis 1621 waren die Festungsstädte der Ming in Liaodong, Fushun, Shenyang und Liaoyang, durch Verräter und Überläufer an die Spätere Jin übergeben worden.",
+    "es": "Nurhaci, líder de los jurchen de Jianzhou, empezó como vasallo de los Ming y se veía como guardián de la frontera del imperio. Unió a los demás clanes jurchen y en 1616 se proclamó kan y fundó los Jin Posteriores. En 1618 renunció a la soberanía Ming y presentó los «Siete Agravios», lo que en la práctica era una declaración de guerra. En 1621, las ciudades fortaleza Ming de Liaodong, Fushun, Shenyang y Liaoyang, habían sido entregadas a los Jin Posteriores por traidores y desertores.",
+    "fr": "Nurhaci, chef des Jurchens de Jianzhou, fut d’abord un vassal des Ming qui se voyait comme un gardien de la frontière de l’empire. Il unit les autres clans jurchens et, en 1616, se proclama khan et fonda les Jin postérieurs. En 1618, il rejeta la suzeraineté des Ming et présenta les « Sept Griefs », ce qui équivalait à une déclaration de guerre. En 1621, les villes fortes des Ming dans le Liaodong, Fushun, Shenyang et Liaoyang, avaient été livrées aux Jin postérieurs par des traîtres et des transfuges."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-transition-from-ming-to-qing",
+    "wp-ming"
+   ]
+  },
+  {
+   "id": "chongzhen-1627",
+   "at": 1627,
+   "camera": {
+    "lat": 39.9,
+    "lon": 116.4,
+    "zoom": 1.6
+   },
+   "chapter": {
+    "sv": "Hot utifrån och inifrån",
+    "en": "Threats from outside and within",
+    "de": "Bedrohungen von außen und innen",
+    "es": "Amenazas desde fuera y desde dentro",
+    "fr": "Des menaces extérieures et intérieures"
+   },
+   "title": {
+    "sv": "En ung kejsare och en tom skattkammare, 1627",
+    "en": "A young emperor and an empty treasury, 1627",
+    "de": "Ein junger Kaiser und eine leere Schatzkammer, 1627",
+    "es": "Un joven emperador y un tesoro vacío, 1627",
+    "fr": "Un jeune empereur et un trésor vide, 1627"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "När Tianqi-kejsaren dör i oktober 1627 utan överlevande son blir hans bror Zhu Youjian, omkring 16 år gammal, kejsare som Chongzhen. Han avlägsnar genast den mäktige eunucken Wei Zhongxian och försöker hejda nedgången, men korruption och en tom skattkammare gör det nästan omöjligt att hitta dugliga ministrar. Han misstror sina underlydande och låter avrätta dussintals fältherrar, bland dem Yuan Chonghuan, som lett försvaret mot manchuerna. Under sina 16 år byter han försvarsminister 14 gånger och utser omkring 50 ministrar i storsekretariatet, två tredjedelar av alla som haft posten under hela Ming. Artikeln säger att han inte var särskilt oduglig med de sena Mingtidernas mått, men att Mings makt redan var långt försvagad.",
+    "en": "When the Tianqi Emperor dies in October 1627 with no surviving son, his brother Zhu Youjian, about 16 years old, becomes emperor as Chongzhen. He at once removes the powerful eunuch Wei Zhongxian and tries to stem the decline, but corruption and an empty treasury make it almost impossible to find capable ministers. He distrusts his subordinates and has dozens of field commanders executed, among them Yuan Chonghuan, who had directed the defence against the Manchus. In his 16 years he replaces his minister of defence 14 times and appoints about 50 ministers to the Grand Secretariat, two-thirds of all who held the post in the whole Ming. The article says he was not especially incompetent by the standards of the later Ming, but that Ming power was already far in decline.",
+    "de": "Als der Tianqi-Kaiser im Oktober 1627 ohne überlebenden Sohn stirbt, wird sein Bruder Zhu Youjian, etwa 16 Jahre alt, als Chongzhen Kaiser. Er entfernt sofort den mächtigen Eunuchen Wei Zhongxian und versucht, den Niedergang aufzuhalten, doch Korruption und eine leere Schatzkammer machen es fast unmöglich, fähige Minister zu finden. Er misstraut seinen Untergebenen und lässt Dutzende Feldkommandeure hinrichten, darunter Yuan Chonghuan, der die Verteidigung gegen die Mandschu geleitet hatte. In seinen 16 Jahren wechselt er den Kriegsminister 14-mal und ernennt etwa 50 Minister ins Großsekretariat, zwei Drittel aller, die den Posten in der gesamten Ming-Zeit innehatten. Der Artikel sagt, er sei an den Maßstäben der späten Ming gemessen nicht besonders unfähig gewesen, doch die Macht der Ming sei schon weit geschwunden.",
+    "es": "Cuando el emperador Tianqi muere en octubre de 1627 sin hijo superviviente, su hermano Zhu Youjian, de unos 16 años, se convierte en emperador como Chongzhen. Aparta de inmediato al poderoso eunuco Wei Zhongxian e intenta frenar el declive, pero la corrupción y un tesoro vacío hacen casi imposible encontrar ministros capaces. Desconfía de sus subordinados y manda ejecutar a decenas de comandantes de campo, entre ellos Yuan Chonghuan, que había dirigido la defensa contra los manchúes. En sus 16 años cambia 14 veces de ministro de Defensa y nombra a unos 50 ministros en la Gran Secretaría, dos tercios de todos los que ocuparon el cargo en toda la dinastía Ming. El artículo dice que no fue especialmente incompetente para los criterios de los Ming tardíos, pero que el poder Ming ya estaba muy debilitado.",
+    "fr": "Quand l’empereur Tianqi meurt en octobre 1627 sans fils survivant, son frère Zhu Youjian, âgé d’environ 16 ans, devient empereur sous le nom de Chongzhen. Il écarte aussitôt le puissant eunuque Wei Zhongxian et tente d’enrayer le déclin, mais la corruption et un trésor vide rendent presque impossible de trouver des ministres capables. Il se méfie de ses subordonnés et fait exécuter des dizaines de commandants, dont Yuan Chonghuan, qui dirigeait la défense contre les Mandchous. En 16 ans, il change 14 fois de ministre de la Défense et nomme environ 50 ministres au Grand Secrétariat, soit les deux tiers de tous ceux qui ont tenu ce poste sous les Ming. L’article dit qu’il n’était pas particulièrement incompétent selon les critères des derniers Ming, mais que la puissance des Ming était déjà très affaiblie."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-chongzhen-emperor",
+    "wp-late-ming-peasant-rebellions"
+   ]
+  },
+  {
+   "id": "torka-1627",
+   "at": 1627,
+   "camera": {
+    "lat": 35.6,
+    "lon": 109.3,
+    "zoom": 1.3
+   },
+   "chapter": {
+    "sv": "Hot utifrån och inifrån",
+    "en": "Threats from outside and within",
+    "de": "Bedrohungen von außen und innen",
+    "es": "Amenazas desde fuera y desde dentro",
+    "fr": "Des menaces extérieures et intérieures"
+   },
+   "title": {
+    "sv": "Torka, kyla och silver: vad fällde Ming?",
+    "en": "Drought, cold and silver: what brought down the Ming?",
+    "de": "Dürre, Kälte und Silber: Was brachte die Ming zu Fall?",
+    "es": "Sequía, frío y plata: ¿qué hundió a los Ming?",
+    "fr": "Sécheresse, froid et argent : qu’est-ce qui a fait tomber les Ming ?"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "En torka i Shaanxi 1627 ledde enligt Wikipedia till massvält, och kyla och torka plågade norra Kina i början av 1600-talet; en pest härjade 1633–1644. Silver, som skatterna betalades i, blev knappt när Spanien stramade åt silverhandeln över Stilla havet. På 1630-talet motsvarade tusen kopparmynt en uns silver, 1643 bara en tredjedels uns, och bönderna betalade skatt i silver men sålde sin skörd för koppar. Forskare är oense om vad som vägde tyngst. Artiklarna lyfter fram silverbristen (Atwell m.fl.), klimatet och lilla istiden, spänningen mellan kejsarhuset och militärledningen (Swope) samt klimat, ohederliga ämbetsmän och Kinas inblandning i världsekonomin (Wakeman). De påpekar också att lilla istiden inte var en samtidig global köldperiod och att en del forskare avvisar hela idén om en ”allmän kris” på 1600-talet. Turen väljer ingen förklaring.",
+    "en": "A drought in Shaanxi in 1627 led, according to Wikipedia, to mass starvation, and cold and drought afflicted northern China in the early 17th century; a plague raged in 1633–1644. Silver, in which taxes were paid, became scarce when Spain cracked down on the silver trade across the Pacific. In the 1630s a string of a thousand copper coins equalled an ounce of silver, but by 1643 only a third of an ounce, and peasants paid taxes in silver but sold their crops for copper. Scholars disagree about what weighed most. The articles stress the silver shortage (Atwell and others), the climate and the Little Ice Age, the strained relations between the imperial house and the military leadership (Swope), and climate, dishonest officials and China’s involvement in the world economy (Wakeman). They also note that the Little Ice Age was not a globally simultaneous cold period and that some scholars reject the whole idea of a “general crisis” in the 17th century. The tour chooses no explanation.",
+    "de": "Eine Dürre in Shaanxi führte 1627 laut Wikipedia zu Massenhunger, und Kälte und Trockenheit plagten Nordchina Anfang des 17. Jahrhunderts; 1633–1644 wütete eine Seuche. Silber, in dem die Steuern gezahlt wurden, wurde knapp, als Spanien den Silberhandel über den Pazifik einschränkte. In den 1630er-Jahren entsprachen tausend Kupfermünzen einer Unze Silber, 1643 nur noch einem Drittel einer Unze, und die Bauern zahlten Steuern in Silber, verkauften ihre Ernte aber gegen Kupfer. Die Forschung ist sich uneins, was am schwersten wog. Die Artikel betonen den Silbermangel (Atwell u. a.), das Klima und die Kleine Eiszeit, das gespannte Verhältnis zwischen Kaiserhaus und Militärführung (Swope) sowie Klima, unehrliche Beamte und Chinas Einbindung in die Weltwirtschaft (Wakeman). Sie weisen auch darauf hin, dass die Kleine Eiszeit keine weltweit gleichzeitige Kaltphase war und dass manche Forschende den ganzen Gedanken einer „allgemeinen Krise“ des 17. Jahrhunderts ablehnen. Die Tour wählt keine Erklärung.",
+    "es": "Una sequía en Shaanxi en 1627 provocó, según Wikipedia, hambre masiva, y el frío y la sequía asolaron el norte de China a comienzos del siglo XVII; una peste hizo estragos en 1633–1644. La plata, en la que se pagaban los impuestos, escaseó cuando España frenó el comercio de plata a través del Pacífico. En la década de 1630, mil monedas de cobre equivalían a una onza de plata; en 1643, solo a un tercio de onza, y los campesinos pagaban impuestos en plata pero vendían sus cosechas por cobre. Los especialistas discrepan sobre qué pesó más. Los artículos destacan la escasez de plata (Atwell y otros), el clima y la Pequeña Edad de Hielo, la tensión entre la casa imperial y los mandos militares (Swope), y el clima, los funcionarios deshonestos y la implicación de China en la economía mundial (Wakeman). También señalan que la Pequeña Edad de Hielo no fue un periodo frío simultáneo en todo el mundo y que algunos investigadores rechazan la idea misma de una «crisis general» en el siglo XVII. El recorrido no elige ninguna explicación.",
+    "fr": "Une sécheresse au Shaanxi provoqua en 1627, selon Wikipédia, une famine massive, et le froid et la sécheresse frappèrent le nord de la Chine au début du XVIIe siècle ; une peste fit rage en 1633–1644. L’argent, dans lequel on payait les impôts, devint rare quand l’Espagne restreignit le commerce de l’argent à travers le Pacifique. Dans les années 1630, mille pièces de cuivre valaient une once d’argent ; en 1643, seulement un tiers d’once, et les paysans payaient l’impôt en argent mais vendaient leurs récoltes contre du cuivre. Les spécialistes ne s’accordent pas sur ce qui a pesé le plus. Les articles mettent en avant la pénurie d’argent (Atwell et d’autres), le climat et le Petit Âge glaciaire, les tensions entre la maison impériale et le commandement militaire (Swope), ainsi que le climat, des fonctionnaires malhonnêtes et l’insertion de la Chine dans l’économie mondiale (Wakeman). Ils notent aussi que le Petit Âge glaciaire n’a pas été une période froide simultanée dans le monde entier et que certains chercheurs rejettent l’idée même d’une « crise générale » au XVIIe siècle. La visite ne retient aucune explication."
+   },
+   "question": {
+    "sv": "Kan en torka, en brist på silver eller en kall period ensam fälla ett rike? Vad skulle man behöva jämföra med för att veta vilken förklaring som väger tyngst?",
+    "en": "Can a drought, a shortage of silver or a cold period bring down an empire on its own? What would you need to compare with to know which explanation weighs most?",
+    "de": "Kann eine Dürre, ein Silbermangel oder eine Kaltphase allein ein Reich zu Fall bringen? Womit müsste man vergleichen, um zu wissen, welche Erklärung am schwersten wiegt?",
+    "es": "¿Puede una sequía, una escasez de plata o un periodo frío hundir por sí solo un imperio? ¿Con qué habría que comparar para saber qué explicación pesa más?",
+    "fr": "Une sécheresse, une pénurie d’argent ou une période froide peuvent-elles à elles seules faire tomber un empire ? Avec quoi faudrait-il comparer pour savoir quelle explication pèse le plus ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "open": "torkan-i-shaanxi-1627",
+   "sources": [
+    "wp-ming",
+    "wp-late-ming-peasant-rebellions",
+    "wp-little-ice-age",
+    "wp-the-general-crisis",
+    "wp-transition-from-ming-to-qing"
+   ]
+  },
+  {
+   "id": "upproren-1628",
+   "at": 1628,
+   "camera": {
+    "lat": 34.5,
+    "lon": 111.0,
+    "zoom": 1.4
+   },
+   "chapter": {
+    "sv": "Hot utifrån och inifrån",
+    "en": "Threats from outside and within",
+    "de": "Bedrohungen von außen und innen",
+    "es": "Amenazas desde fuera y desde dentro",
+    "fr": "Des menaces extérieures et intérieures"
+   },
+   "title": {
+    "sv": "Upproren i norr, 1628–1644",
+    "en": "Rebellions in the north, 1628–1644",
+    "de": "Aufstände im Norden, 1628–1644",
+    "es": "Rebeliones en el norte, 1628–1644",
+    "fr": "Révoltes dans le nord, 1628–1644"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "De sena Mingupproren varade 1628–1644 och började i Shaanxi, Shanxi och Henan, där naturkatastroferna var värst. Kejsaren drog in pengar till postväsendet, och många män i provinserna vid Gula floden blev arbetslösa; sådana män bildade rövarband. Soldaten Li Zicheng gjorde myteri i Shaanxi, och 1641 tog han Luoyang medan en annan före detta soldat, Zhang Xianzhong, tog Xiangyang. Kaifeng belägrades 1642 och översvämmades när Gula floden leddes in; artiklarna är oense om vem som gjorde det. År 1643 kallade sig Li prins av Shun och Zhang prins av Xi. Samma höst slogs Mings sista större offensiv sönder, och Li intog Xi’an.",
+    "en": "The late Ming rebellions lasted from 1628 to 1644 and began in Shaanxi, Shanxi and Henan, where the natural disasters were worst. The emperor cut funding for the postal service, and many men in the provinces along the Yellow River lost their jobs; such men formed bandit groups. The soldier Li Zicheng mutinied in Shaanxi, and in 1641 he took Luoyang while another former soldier, Zhang Xianzhong, took Xiangyang. Kaifeng was besieged in 1642 and flooded when the Yellow River was let in; the articles disagree about who did it. In 1643 Li called himself Prince of Shun and Zhang Prince of Xi. That autumn the last major Ming offensive was destroyed, and Li took Xi’an.",
+    "de": "Die Aufstände der späten Ming dauerten von 1628 bis 1644 und begannen in Shaanxi, Shanxi und Henan, wo die Naturkatastrophen am schlimmsten waren. Der Kaiser kürzte die Mittel für die Post, und viele Männer in den Provinzen am Gelben Fluss wurden arbeitslos; solche Männer bildeten Räuberbanden. Der Soldat Li Zicheng meuterte in Shaanxi, und 1641 nahm er Luoyang, während ein anderer ehemaliger Soldat, Zhang Xianzhong, Xiangyang einnahm. Kaifeng wurde 1642 belagert und überflutet, als der Gelbe Fluss hineingeleitet wurde; die Artikel sind sich uneins, wer das tat. 1643 nannte sich Li Prinz von Shun und Zhang Prinz von Xi. Im Herbst wurde die letzte große Offensive der Ming vernichtet, und Li nahm Xi’an ein.",
+    "es": "Las rebeliones del final de los Ming duraron de 1628 a 1644 y comenzaron en Shaanxi, Shanxi y Henan, donde los desastres naturales eran peores. El emperador recortó los fondos del servicio postal y muchos hombres de las provincias del río Amarillo se quedaron sin trabajo; hombres así formaron bandas de bandidos. El soldado Li Zicheng se amotinó en Shaanxi y en 1641 tomó Luoyang, mientras otro antiguo soldado, Zhang Xianzhong, tomaba Xiangyang. Kaifeng fue sitiada en 1642 y quedó inundada cuando se desvió el río Amarillo hacia la ciudad; los artículos discrepan sobre quién lo hizo. En 1643, Li se llamó príncipe de Shun y Zhang príncipe de Xi. Ese otoño fue destruida la última gran ofensiva Ming, y Li tomó Xi’an.",
+    "fr": "Les révoltes de la fin des Ming durèrent de 1628 à 1644 et commencèrent dans le Shaanxi, le Shanxi et le Henan, où les catastrophes naturelles étaient les pires. L’empereur réduisit le financement de la poste, et beaucoup d’hommes des provinces du fleuve Jaune perdirent leur emploi ; de tels hommes formèrent des bandes de brigands. Le soldat Li Zicheng se mutina au Shaanxi et, en 1641, prit Luoyang, tandis qu’un autre ancien soldat, Zhang Xianzhong, prenait Xiangyang. Kaifeng fut assiégée en 1642 et inondée quand on y fit entrer le fleuve Jaune ; les articles ne s’accordent pas sur l’auteur de ce geste. En 1643, Li se proclama prince de Shun et Zhang prince de Xi. Cet automne-là, la dernière grande offensive des Ming fut anéantie, et Li prit Xi’an."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-late-ming-peasant-rebellions",
+    "wp-ming",
+    "wp-transition-from-ming-to-qing"
+   ]
+  },
+  {
+   "id": "hongtaiji-1636",
+   "at": 1636,
+   "camera": {
+    "lat": 41.8,
+    "lon": 123.4,
+    "zoom": 1.7
+   },
+   "chapter": {
+    "sv": "Hot utifrån och inifrån",
+    "en": "Threats from outside and within",
+    "de": "Bedrohungen von außen und innen",
+    "es": "Amenazas desde fuera y desde dentro",
+    "fr": "Des menaces extérieures et intérieures"
+   },
+   "title": {
+    "sv": "Qing utropas i Mukden, 1636",
+    "en": "The Qing is proclaimed at Mukden, 1636",
+    "de": "Die Qing werden in Mukden ausgerufen, 1636",
+    "es": "Se proclama la dinastía Qing en Mukden, 1636",
+    "fr": "Les Qing sont proclamés à Moukden, 1636"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Den 14 maj 1636 tar Nurhacis son Hong Taiji kejsartiteln i Mukden, i dag Shenyang, och byter namn på sitt rike från Jin till Qing. Folket får namnet manchuer i stället för jurchener. Han hade infört examina och ministerier efter Mings förebild, och många av Mings skickligaste officerare hade gått över till honom, särskilt efter att Dalinghe överlämnats 1631. Åren 1636–1637 besegrar hans arméer Joseon i Korea och gör det till en biflod till Qing. Efteråt bröt koreanerna med sin gamla lojalitet mot Ming.",
+    "en": "On 14 May 1636 Nurhaci’s son Hong Taiji takes the imperial title at Mukden, today’s Shenyang, and renames his state from Jin to Qing. His people are given the name Manchu instead of Jurchen. He had introduced examinations and ministries on the Ming model, and many of the Ming’s ablest officers had gone over to him, especially after Dalinghe surrendered in 1631. In 1636–1637 his armies defeat Joseon in Korea and make it a tributary of the Qing. Afterwards the Koreans broke with their old loyalty to the Ming.",
+    "de": "Am 14. Mai 1636 nimmt Nurhacis Sohn Hong Taiji in Mukden, dem heutigen Shenyang, den Kaisertitel an und benennt sein Reich von Jin in Qing um. Sein Volk erhält den Namen Mandschu statt Jurchen. Er hatte Prüfungen und Ministerien nach dem Vorbild der Ming eingeführt, und viele der fähigsten Offiziere der Ming waren zu ihm übergelaufen, besonders nach der Übergabe von Dalinghe 1631. 1636–1637 besiegen seine Heere Joseon in Korea und machen es zu einem Tributstaat der Qing. Danach brachen die Koreaner mit ihrer alten Treue zu den Ming.",
+    "es": "El 14 de mayo de 1636, Hong Taiji, hijo de Nurhaci, toma el título imperial en Mukden, la actual Shenyang, y cambia el nombre de su Estado de Jin a Qing. Su pueblo recibe el nombre de manchú en lugar de jurchen. Había introducido exámenes y ministerios según el modelo Ming, y muchos de los mejores oficiales Ming se habían pasado a su bando, sobre todo tras la rendición de Dalinghe en 1631. En 1636–1637 sus ejércitos derrotan a Joseon en Corea y la convierten en tributaria de los Qing. Después, los coreanos rompieron con su antigua lealtad a los Ming.",
+    "fr": "Le 14 mai 1636, Hong Taiji, fils de Nurhaci, prend le titre impérial à Moukden, aujourd’hui Shenyang, et rebaptise son État de Jin en Qing. Son peuple reçoit le nom de Mandchous au lieu de Jurchens. Il avait introduit des examens et des ministères sur le modèle des Ming, et beaucoup des meilleurs officiers des Ming étaient passés de son côté, surtout après la reddition de Dalinghe en 1631. En 1636–1637, ses armées battent le Joseon en Corée et en font un tributaire des Qing. Ensuite, les Coréens rompirent avec leur ancienne loyauté envers les Ming."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-transition-from-ming-to-qing",
+    "wp-ming"
+   ]
+  },
+  {
+   "id": "peking-1644",
+   "at": 1644,
+   "camera": {
+    "lat": 39.9,
+    "lon": 116.4,
+    "zoom": 1.8
+   },
+   "chapter": {
+    "sv": "Peking 1644",
+    "en": "Beijing, 1644",
+    "de": "Peking 1644",
+    "es": "Pekín, 1644",
+    "fr": "Pékin, 1644"
+   },
+   "title": {
+    "sv": "Peking faller, april 1644",
+    "en": "Beijing falls, April 1644",
+    "de": "Peking fällt, April 1644",
+    "es": "Cae Pekín, abril de 1644",
+    "fr": "Pékin tombe, avril 1644"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "I februari 1644 utropar Li Zicheng sin Shun-dynasti i Xi’an, och i mars tar hans trupper Taiyuan. Chongzhen avvisar förslag att flytta hovet söderut. Pekings försvarare är gamla och hungriga män som inte fått lön på nästan ett år, och kanonerna skjuter bara krut. Den 24 april bryter Li igenom stadens murar (Ming-artikeln anger 25 april för stadens fall). Dessförinnan har Chongzhen dödat flera i sin familj. Den 25 april går han upp på kullen Meishan bakom Förbjudna staden och tar sitt liv, enligt en uppgift genom att hänga sig, enligt en annan genom att strypa sig med ett skärp.",
+    "en": "In February 1644 Li Zicheng proclaims his Shun dynasty at Xi’an, and in March his troops take Taiyuan. Chongzhen rejects proposals to move the court south. Beijing’s defenders are old and starving men who have gone almost a year without pay, and the cannon fire only powder. On 24 April Li breaks through the city walls (the Ming article gives 25 April for the city’s fall). Before that Chongzhen has killed several members of his family. On 25 April he walks up Meishan hill behind the Forbidden City and takes his own life, according to one account by hanging himself, according to another by strangling himself with a sash.",
+    "de": "Im Februar 1644 ruft Li Zicheng in Xi’an seine Shun-Dynastie aus, und im März nehmen seine Truppen Taiyuan ein. Chongzhen lehnt Vorschläge ab, den Hof nach Süden zu verlegen. Pekings Verteidiger sind alte, hungernde Männer, die fast ein Jahr keinen Sold erhalten haben, und die Kanonen schießen nur Pulver. Am 24. April durchbricht Li die Stadtmauern (der Ming-Artikel nennt den 25. April für den Fall der Stadt). Zuvor hat Chongzhen mehrere Mitglieder seiner Familie getötet. Am 25. April steigt er auf den Hügel Meishan hinter der Verbotenen Stadt und nimmt sich das Leben, nach einer Angabe durch Erhängen, nach einer anderen durch Strangulieren mit einem Gürtel.",
+    "es": "En febrero de 1644, Li Zicheng proclama su dinastía Shun en Xi’an, y en marzo sus tropas toman Taiyuan. Chongzhen rechaza las propuestas de trasladar la corte al sur. Los defensores de Pekín son hombres viejos y hambrientos que llevan casi un año sin cobrar, y los cañones solo disparan pólvora. El 24 de abril Li abre brecha en las murallas de la ciudad (el artículo sobre los Ming da el 25 de abril para la caída de la ciudad). Antes, Chongzhen ha matado a varios miembros de su familia. El 25 de abril sube a la colina de Meishan, detrás de la Ciudad Prohibida, y se quita la vida: según un relato, ahorcándose; según otro, estrangulándose con una faja.",
+    "fr": "En février 1644, Li Zicheng proclame sa dynastie Shun à Xi’an, et en mars ses troupes prennent Taiyuan. Chongzhen rejette les propositions de déplacer la cour vers le sud. Les défenseurs de Pékin sont des hommes âgés et affamés, sans solde depuis presque un an, et les canons ne tirent que de la poudre. Le 24 avril, Li ouvre une brèche dans les murs de la ville (l’article sur les Ming donne le 25 avril pour la chute de la ville). Auparavant, Chongzhen a tué plusieurs membres de sa famille. Le 25 avril, il monte sur la colline de Meishan, derrière la Cité interdite, et se donne la mort, selon un récit en se pendant, selon un autre en s’étranglant avec une ceinture."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "open": "ming",
+   "sources": [
+    "wp-chongzhen-emperor",
+    "wp-battle-of-shanhai-pass",
+    "wp-late-ming-peasant-rebellions",
+    "wp-ming"
+   ]
+  },
+  {
+   "id": "shanhai-1644",
+   "at": 1644,
+   "camera": {
+    "lat": 40.0,
+    "lon": 119.8,
+    "zoom": 1.8
+   },
+   "chapter": {
+    "sv": "Peking 1644",
+    "en": "Beijing, 1644",
+    "de": "Peking 1644",
+    "es": "Pekín, 1644",
+    "fr": "Pékin, 1644"
+   },
+   "title": {
+    "sv": "Wu Sangui och Shanhai-passet, maj 1644",
+    "en": "Wu Sangui and Shanhai Pass, May 1644",
+    "de": "Wu Sangui und der Shanhai-Pass, Mai 1644",
+    "es": "Wu Sangui y el paso de Shanhai, mayo de 1644",
+    "fr": "Wu Sangui et la passe de Shanhai, mai 1644"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Generalen Wu Sangui, som bevakade Mings nordöstra gräns, marscherade mot Peking men vände vid Shanhai-passet, där Kinesiska muren möter havet, när han hörde att staden fallit. Han bad prins Dorgon, som styrde för Qing, om hjälp mot Li Zicheng. Dorgon och hans rådgivare ville i stället ta ”himlens mandat” åt Qing och bad Wu tjäna dem; Ming-artikeln säger att Wu öppnade passet för Qing. Den 27 maj 1644 besegrade Wu och Qings kavalleri Li Zicheng vid passet. Li lämnade Peking i början av juni, och Dorgon och Wu tågade in i staden. Qing räknar sitt styre i Kina från juni 1644. Hur stora arméerna var är omtvistat: för Lis armé varierar uppgifterna från 60 000 till 200 000 man.",
+    "en": "General Wu Sangui, who guarded the Ming’s north-eastern border, marched towards Beijing but turned back at Shanhai Pass, where the Great Wall meets the sea, when he heard the city had fallen. He asked Prince Dorgon, who ruled for the Qing, for help against Li Zicheng. Dorgon and his advisers wanted instead to claim the “Mandate of Heaven” for the Qing and asked Wu to serve them; the Ming article says Wu opened the pass to the Qing. On 27 May 1644 Wu and the Qing cavalry defeated Li Zicheng at the pass. Li left Beijing in early June, and Dorgon and Wu rode into the city. The Qing date their rule in China from June 1644. How large the armies were is disputed: figures for Li’s army range from 60,000 to 200,000.",
+    "de": "General Wu Sangui, der die Nordostgrenze der Ming bewachte, marschierte auf Peking, kehrte aber am Shanhai-Pass, wo die Große Mauer auf das Meer trifft, um, als er hörte, dass die Stadt gefallen war. Er bat Prinz Dorgon, der für die Qing regierte, um Hilfe gegen Li Zicheng. Dorgon und seine Berater wollten stattdessen das „Mandat des Himmels“ für die Qing beanspruchen und baten Wu, ihnen zu dienen; der Ming-Artikel sagt, Wu habe den Pass für die Qing geöffnet. Am 27. Mai 1644 besiegten Wu und die Qing-Reiterei Li Zicheng am Pass. Li verließ Peking Anfang Juni, und Dorgon und Wu zogen in die Stadt ein. Die Qing datieren ihre Herrschaft in China ab Juni 1644. Wie groß die Heere waren, ist umstritten: Die Angaben für Lis Heer reichen von 60.000 bis 200.000 Mann.",
+    "es": "El general Wu Sangui, que vigilaba la frontera noreste de los Ming, marchó hacia Pekín, pero regresó al paso de Shanhai, donde la Gran Muralla se encuentra con el mar, al enterarse de que la ciudad había caído. Pidió ayuda al príncipe Dorgon, que gobernaba por los Qing, contra Li Zicheng. Dorgon y sus consejeros querían, en cambio, reclamar el «Mandato del Cielo» para los Qing y pidieron a Wu que los sirviera; el artículo sobre los Ming dice que Wu abrió el paso a los Qing. El 27 de mayo de 1644, Wu y la caballería Qing derrotaron a Li Zicheng en el paso. Li abandonó Pekín a principios de junio, y Dorgon y Wu entraron en la ciudad. Los Qing datan su dominio en China desde junio de 1644. El tamaño de los ejércitos es discutido: las cifras para el ejército de Li van de 60 000 a 200 000 hombres.",
+    "fr": "Le général Wu Sangui, qui gardait la frontière nord-est des Ming, marcha vers Pékin mais fit demi-tour à la passe de Shanhai, où la Grande Muraille rejoint la mer, en apprenant que la ville était tombée. Il demanda de l’aide au prince Dorgon, qui gouvernait pour les Qing, contre Li Zicheng. Dorgon et ses conseillers voulaient plutôt revendiquer le « mandat du Ciel » pour les Qing et demandèrent à Wu de les servir ; l’article sur les Ming dit que Wu ouvrit la passe aux Qing. Le 27 mai 1644, Wu et la cavalerie Qing battirent Li Zicheng à la passe. Li quitta Pékin début juin, et Dorgon et Wu entrèrent dans la ville. Les Qing datent leur pouvoir en Chine de juin 1644. La taille des armées est discutée : les chiffres pour l’armée de Li vont de 60 000 à 200 000 hommes."
+   },
+   "question": {
+    "sv": "Wu Sangui stod mellan två fiender. Vilka val hade han, och vad kan en historiker egentligen veta om varför han valde som han gjorde?",
+    "en": "Wu Sangui stood between two enemies. What choices did he have, and what can a historian really know about why he chose as he did?",
+    "de": "Wu Sangui stand zwischen zwei Feinden. Welche Möglichkeiten hatte er, und was lässt sich historisch wirklich darüber wissen, warum er so entschied?",
+    "es": "Wu Sangui estaba entre dos enemigos. ¿Qué opciones tenía y qué se puede saber realmente sobre por qué eligió como lo hizo?",
+    "fr": "Wu Sangui se trouvait entre deux ennemis. Quels choix avait-il, et que peut-on vraiment savoir des raisons de sa décision ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "open": "qingdynastin-i-peking",
+   "sources": [
+    "wp-battle-of-shanhai-pass",
+    "wp-ming",
+    "wp-transition-from-ming-to-qing"
+   ]
+  },
+  {
+   "id": "sodra-ming-1645",
+   "at": 1645,
+   "camera": {
+    "lat": 32.06,
+    "lon": 118.8,
+    "zoom": 1.6
+   },
+   "chapter": {
+    "sv": "Ming efter Ming",
+    "en": "The Ming after the Ming",
+    "de": "Die Ming nach den Ming",
+    "es": "Los Ming después de los Ming",
+    "fr": "Les Ming après les Ming"
+   },
+   "title": {
+    "sv": "Södra Ming och Nanjing, 1645",
+    "en": "The Southern Ming and Nanjing, 1645",
+    "de": "Die Südlichen Ming und Nanjing, 1645",
+    "es": "Los Ming del Sur y Nankín, 1645",
+    "fr": "Les Ming du Sud et Nankin, 1645"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Efter Chongzhens död kröntes Zhu Yousong, prinsen av Fu, i Nanjing den 19 juni 1644 som Hongguang-kejsaren. Hovet ville samarbeta med Qing mot rebellerna och splittrades av maktstrider. När Qings arméer gick över Yangtzefloden 1645 flydde kejsaren, Nanjing gav upp utan strid den 8 juni, och Zhu fångades den 15 juni och fördes senare till Peking, där han dog året efter. Nanjing slapp våld, men städer som gjorde motstånd, bland dem Yangzhou och Guangzhou, drabbades av massakrer. Den 21 juli 1645 befallde Qing alla män att raka pannan och bära hårfläta, och motståndet hårdnade. ”Södra Ming” är ett namn som historiker på 1800-talet gav de spridda Mingresterna; enligt en artikel fanns det vid mitten av 1600-talet elva regimer som utgav sig för att vara det äkta Ming.",
+    "en": "After Chongzhen’s death, Zhu Yousong, the Prince of Fu, was crowned at Nanjing on 19 June 1644 as the Hongguang Emperor. The court wanted to cooperate with the Qing against the rebels and was split by power struggles. When the Qing armies crossed the Yangtze in 1645 the emperor fled, Nanjing surrendered without a fight on 8 June, and Zhu was captured on 15 June and later taken to Beijing, where he died the following year. Nanjing was spared violence, but cities that resisted, among them Yangzhou and Guangzhou, suffered massacres. On 21 July 1645 the Qing ordered all men to shave their foreheads and wear a queue, and resistance hardened. “Southern Ming” is a name 19th-century historians gave to the scattered Ming remnants; according to one article, by the mid-17th century there were eleven regimes claiming to be the true Ming.",
+    "de": "Nach Chongzhens Tod wurde Zhu Yousong, der Prinz von Fu, am 19. Juni 1644 in Nanjing als Hongguang-Kaiser gekrönt. Der Hof wollte mit den Qing gegen die Rebellen zusammenarbeiten und wurde von Machtkämpfen zerrissen. Als die Qing-Heere 1645 den Jangtse überquerten, floh der Kaiser, Nanjing ergab sich am 8. Juni ohne Kampf, und Zhu wurde am 15. Juni gefangen genommen und später nach Peking gebracht, wo er im Jahr darauf starb. Nanjing blieb von Gewalt verschont, doch Städte, die Widerstand leisteten, darunter Yangzhou und Guangzhou, erlitten Massaker. Am 21. Juli 1645 befahlen die Qing allen Männern, die Stirn zu rasieren und einen Zopf zu tragen, und der Widerstand verhärtete sich. „Südliche Ming“ ist ein Name, den Historiker des 19. Jahrhunderts den verstreuten Ming-Resten gaben; laut einem Artikel gab es Mitte des 17. Jahrhunderts elf Regime, die sich als das wahre Ming-Reich ausgaben.",
+    "es": "Tras la muerte de Chongzhen, Zhu Yousong, príncipe de Fu, fue coronado en Nankín el 19 de junio de 1644 como emperador Hongguang. La corte quería cooperar con los Qing contra los rebeldes y estaba dividida por luchas de poder. Cuando los ejércitos Qing cruzaron el Yangtsé en 1645, el emperador huyó, Nankín se rindió sin combatir el 8 de junio, y Zhu fue capturado el 15 de junio y llevado después a Pekín, donde murió al año siguiente. Nankín se libró de la violencia, pero las ciudades que resistieron, entre ellas Yangzhou y Cantón, sufrieron matanzas. El 21 de julio de 1645, los Qing ordenaron a todos los hombres afeitarse la frente y llevar coleta, y la resistencia se endureció. «Ming del Sur» es un nombre que los historiadores del siglo XIX dieron a los restos dispersos de los Ming; según un artículo, a mediados del siglo XVII había once regímenes que se decían el verdadero Ming.",
+    "fr": "Après la mort de Chongzhen, Zhu Yousong, prince de Fu, fut couronné à Nankin le 19 juin 1644 sous le nom d’empereur Hongguang. La cour voulait coopérer avec les Qing contre les rebelles et fut déchirée par des luttes de pouvoir. Quand les armées Qing franchirent le Yangzi en 1645, l’empereur s’enfuit, Nankin se rendit sans combat le 8 juin, et Zhu fut capturé le 15 juin puis emmené à Pékin, où il mourut l’année suivante. Nankin fut épargnée, mais les villes qui résistèrent, dont Yangzhou et Canton, subirent des massacres. Le 21 juillet 1645, les Qing ordonnèrent à tous les hommes de se raser le front et de porter la natte, et la résistance se durcit. « Ming du Sud » est un nom que les historiens du XIXe siècle ont donné aux restes dispersés des Ming ; selon un article, il y avait au milieu du XVIIe siècle onze régimes qui se disaient le vrai Ming."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-southern-ming",
+    "wp-transition-from-ming-to-qing",
+    "wp-battle-of-shanhai-pass",
+    "wp-ming"
+   ]
+  },
+  {
+   "id": "yongli-1662",
+   "at": 1662,
+   "camera": {
+    "lat": 23.0,
+    "lon": 99.0,
+    "zoom": 1.4
+   },
+   "chapter": {
+    "sv": "Ming efter Ming",
+    "en": "The Ming after the Ming",
+    "de": "Die Ming nach den Ming",
+    "es": "Los Ming después de los Ming",
+    "fr": "Les Ming après les Ming"
+   },
+   "title": {
+    "sv": "Den sista kejsaren, 1662",
+    "en": "The last emperor, 1662",
+    "de": "Der letzte Kaiser, 1662",
+    "es": "El último emperador, 1662",
+    "fr": "Le dernier empereur, 1662"
+   },
+   "status": "belagt",
+   "text": {
+    "sv": "Yongli-kejsaren Zhu Youlang höll ut längst av Södra Mings kejsare. I januari 1659 intog en Qing-här Yunnans huvudstad, och han flydde över gränsen till Burma, där han avväpnades och hölls under bevakning. Mingtrogna generaler angrep Ava 1660–1661 men misslyckades, en ny burmesisk kung inledde förhandlingar med Qing, och 1662 fångades Yongli nära Ava av Wu Sangui, samme man vars övergång 1644 öppnat Shanhai-passet. Han avrättades genom strypning i Yunnan. Ming-artikeln beskriver Zhu Youlang som den sista kejsaren i Södra Ming.",
+    "en": "The Yongli Emperor, Zhu Youlang, held out longest of the Southern Ming emperors. In January 1659 a Qing army took the capital of Yunnan, and he fled across the border into Burma, where he was disarmed and kept under guard. Ming loyalist generals attacked Ava in 1660–1661 but failed, a new Burmese king opened negotiations with the Qing, and in 1662 Yongli was captured near Ava by Wu Sangui, the same man whose defection in 1644 had opened Shanhai Pass. He was executed by strangulation in Yunnan. The Ming article describes Zhu Youlang as the last Southern Ming emperor.",
+    "de": "Der Yongli-Kaiser Zhu Youlang hielt von allen Kaisern der Südlichen Ming am längsten durch. Im Januar 1659 nahm ein Qing-Heer die Hauptstadt von Yunnan ein, und er floh über die Grenze nach Birma, wo er entwaffnet und bewacht wurde. Ming-treue Generäle griffen 1660–1661 Ava an, scheiterten aber, ein neuer birmanischer König nahm Verhandlungen mit den Qing auf, und 1662 wurde Yongli nahe Ava von Wu Sangui gefangen genommen, demselben Mann, dessen Übertritt 1644 den Shanhai-Pass geöffnet hatte. Er wurde in Yunnan durch Erdrosseln hingerichtet. Der Ming-Artikel beschreibt Zhu Youlang als den letzten Kaiser der Südlichen Ming.",
+    "es": "El emperador Yongli, Zhu Youlang, resistió más que ningún otro emperador de los Ming del Sur. En enero de 1659 un ejército Qing tomó la capital de Yunnan, y él huyó al otro lado de la frontera, a Birmania, donde fue desarmado y vigilado. Generales leales a los Ming atacaron Ava en 1660–1661 sin éxito, un nuevo rey birmano abrió negociaciones con los Qing, y en 1662 Yongli fue capturado cerca de Ava por Wu Sangui, el mismo hombre cuyo cambio de bando en 1644 había abierto el paso de Shanhai. Fue ejecutado por estrangulamiento en Yunnan. El artículo sobre los Ming describe a Zhu Youlang como el último emperador de los Ming del Sur.",
+    "fr": "L’empereur Yongli, Zhu Youlang, tint plus longtemps que tous les empereurs des Ming du Sud. En janvier 1659, une armée Qing prit la capitale du Yunnan, et il s’enfuit de l’autre côté de la frontière, en Birmanie, où il fut désarmé et gardé. Des généraux fidèles aux Ming attaquèrent Ava en 1660–1661 sans succès, un nouveau roi birman ouvrit des négociations avec les Qing, et en 1662 Yongli fut capturé près d’Ava par Wu Sangui, le même homme dont le ralliement en 1644 avait ouvert la passe de Shanhai. Il fut exécuté par strangulation au Yunnan. L’article sur les Ming décrit Zhu Youlang comme le dernier empereur des Ming du Sud."
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "sources": [
+    "wp-transition-from-ming-to-qing",
+    "wp-southern-ming",
+    "wp-ming"
+   ]
+  },
+  {
+   "id": "nar-foll-det",
+   "at": 1683,
+   "camera": {
+    "lat": 23.1,
+    "lon": 120.2,
+    "zoom": 1.6
+   },
+   "chapter": {
+    "sv": "Ming efter Ming",
+    "en": "The Ming after the Ming",
+    "de": "Die Ming nach den Ming",
+    "es": "Los Ming después de los Ming",
+    "fr": "Les Ming après les Ming"
+   },
+   "title": {
+    "sv": "När föll Ming egentligen?",
+    "en": "When did the Ming really fall?",
+    "de": "Wann fielen die Ming wirklich?",
+    "es": "¿Cuándo cayeron realmente los Ming?",
+    "fr": "Quand les Ming sont-ils vraiment tombés ?"
+   },
+   "status": "omtvistat",
+   "text": {
+    "sv": "Det beror på vem man frågar. Ming-artikeln anger dynastins tid som 1368–1644, med Chongzhens död och Pekings fall som slutet, men beskriver också att motståndet fortsatte: den sista Södra Ming-kejsaren avrättades 1662, och 1683 intog Qing Taiwan och upplöste Tungningriket, den sista fästningen för Mingtrogna styrkor. Artikeln om övergången säger att Qing räknade sin dynasti från juni 1644 men att striderna fortsatte till 1683, då de 17 Mingprinsar som fanns på Taiwan skickades till fastlandet. Qings egen start räknas dessutom olika: 1616, 1636 eller 1644. Artikeln uppskattar att omkring 25 miljoner människor dog i Kina under hela perioden. Turen väljer inget slutdatum.",
+    "en": "It depends on whom you ask. The Ming article gives the dynasty’s span as 1368–1644, with Chongzhen’s death and the fall of Beijing as the end, but it also describes how resistance went on: the last Southern Ming emperor was executed in 1662, and in 1683 the Qing took Taiwan and dismantled the Kingdom of Tungning, the final stronghold of forces loyal to the Ming. The article on the transition says the Qing dated their dynasty from June 1644 but that fighting continued until 1683, when the 17 Ming princes living on Taiwan were sent back to the mainland. The Qing’s own start is also dated differently: 1616, 1636 or 1644. The article estimates that some 25 million people died in China during the whole period. The tour chooses no end date.",
+    "de": "Das hängt davon ab, wen man fragt. Der Ming-Artikel gibt die Zeit der Dynastie mit 1368–1644 an, mit Chongzhens Tod und dem Fall Pekings als Ende, beschreibt aber auch, dass der Widerstand weiterging: Der letzte Kaiser der Südlichen Ming wurde 1662 hingerichtet, und 1683 nahmen die Qing Taiwan ein und lösten das Königreich Tungning auf, die letzte Bastion Ming-treuer Kräfte. Der Artikel über den Übergang sagt, die Qing hätten ihre Dynastie ab Juni 1644 gezählt, doch die Kämpfe hätten bis 1683 angedauert, als die 17 auf Taiwan lebenden Ming-Prinzen aufs Festland geschickt wurden. Auch der Beginn der Qing wird unterschiedlich datiert: 1616, 1636 oder 1644. Der Artikel schätzt, dass in China während der gesamten Zeit etwa 25 Millionen Menschen starben. Die Tour wählt kein Enddatum.",
+    "es": "Depende de a quién se pregunte. El artículo sobre los Ming da como duración de la dinastía 1368–1644, con la muerte de Chongzhen y la caída de Pekín como final, pero también describe cómo siguió la resistencia: el último emperador de los Ming del Sur fue ejecutado en 1662, y en 1683 los Qing tomaron Taiwán y disolvieron el reino de Tungning, el último bastión de las fuerzas leales a los Ming. El artículo sobre la transición dice que los Qing contaban su dinastía desde junio de 1644, pero que los combates continuaron hasta 1683, cuando los 17 príncipes Ming que vivían en Taiwán fueron enviados de vuelta al continente. También el comienzo de los Qing se data de forma distinta: 1616, 1636 o 1644. El artículo estima que unos 25 millones de personas murieron en China durante todo el periodo. El recorrido no elige ninguna fecha final.",
+    "fr": "Cela dépend de qui l’on interroge. L’article sur les Ming donne pour la dynastie la période 1368–1644, avec la mort de Chongzhen et la chute de Pékin pour fin, mais il décrit aussi la poursuite de la résistance : le dernier empereur des Ming du Sud fut exécuté en 1662, et en 1683 les Qing prirent Taïwan et dissolurent le royaume de Tungning, dernier bastion des forces fidèles aux Ming. L’article sur la transition dit que les Qing comptaient leur dynastie à partir de juin 1644, mais que les combats se poursuivirent jusqu’en 1683, quand les 17 princes Ming vivant à Taïwan furent renvoyés sur le continent. Le début des Qing est lui aussi daté différemment : 1616, 1636 ou 1644. L’article estime qu’environ 25 millions de personnes sont mortes en Chine pendant toute la période. La visite ne retient aucune date de fin."
+   },
+   "question": {
+    "sv": "Vad ska man kalla slutet på ett rike: när huvudstaden faller, när den siste kejsaren dör eller när den sista anhängaren ger upp? Vilket datum skulle du välja, och varför?",
+    "en": "What should count as the end of an empire: when the capital falls, when the last emperor dies, or when the last supporter gives up? Which date would you choose, and why?",
+    "de": "Was soll als Ende eines Reiches gelten: wenn die Hauptstadt fällt, wenn der letzte Kaiser stirbt oder wenn der letzte Anhänger aufgibt? Welches Datum würdest du wählen, und warum?",
+    "es": "¿Qué debe considerarse el final de un imperio: cuando cae la capital, cuando muere el último emperador o cuando se rinde el último partidario? ¿Qué fecha elegirías y por qué?",
+    "fr": "Qu’est-ce qui doit marquer la fin d’un empire : la chute de la capitale, la mort du dernier empereur ou la reddition du dernier partisan ? Quelle date choisirais-tu, et pourquoi ?"
+   },
+   "layers": [
+    "events",
+    "areas"
+   ],
+   "open": "tungningriket",
+   "sources": [
+    "wp-ming",
+    "wp-transition-from-ming-to-qing",
+    "wp-qing-dynasty",
+    "wp-kingdom-of-tungning"
+   ]
+  }
+ ]
+}
