@@ -110,6 +110,15 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  inkommande/<namn> redan på GitHub hämtas ingenting. naturdata.json anger källa, licens och det som skiljer
                  sig mellan källorna. Verktyget väljer inga steg och skriver ingen data i data/
 
+  --allt-kvar    ETT kommando för allt som ännu väntar på en nedladdning (beslut 2026-12-10, skript för stora hämtningar): kör en
+                 omgång i taget enligt ALLT_KVAR (i dag artbilder #3728 och huvudstäderna som saknas #3074) och dessutom varje
+                 fil *.txt i data/utkast/hamta-kvar/ som en --urls-lista (filnamnet blir omgångens namn). En omgång vars gren
+                 inkommande/<namn> redan finns på GitHub hoppas över, så att det som redan är hämtat aldrig hämtas om, även i en
+                 ny kopia av repot. Står ensamt (ingen --namn): till exempel
+                     python3 tools/hamta_lokalt.py --allt-kvar --push
+                 --torr visar bara vad som skulle köras. Hämtningen stannar inte vid första felet; en omgång som stoppas av 429
+                 tas om vid nästa körning av samma kommando
+
 Vad som hämtas för en Commons-fil:
   standard       en bild i 960 px bredd (samma storlek som bildverktyget ber om, vanligen 100–300 kB); misslyckas den hämtas
                  originalfilen i stället om den är högst --max-mb stor
@@ -134,6 +143,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn jordens-historia-1 --jordens-historia --push
     python3 tools/hamta_lokalt.py --namn jordens-historia-2 --jordens-arter --push
     python3 tools/hamta_lokalt.py --namn naturdata-1 --naturdata --push
+    python3 tools/hamta_lokalt.py --allt-kvar --push
 
 Mappen blir inkommande/<namn>/ med filerna och index.json. Kör du samma kommando igen hoppar verktyget över det som redan
 är hämtat och fortsätter där det slutade (bra när Wikimedia säger åt oss att vänta). --push lägger mappen på en egen gren
@@ -2314,7 +2324,86 @@ def naturdata_main(a, logg=print):
     return 0 if not ej else 1
 
 
+ALLT_KVAR_MAPP = 'data/utkast/hamta-kvar'
+# (omgångens namn, argument till läget, vad det är). Ta bort en rad när omgången är inläst och inte behövs mer.
+ALLT_KVAR = [
+    ('artbilder-1', ['--artbilder'], 'artbilder: rekonstruktioner och skulpturer av människoarter (#3728, del av #1877)'),
+    ('huvudstader-sista', ['--huvudstader', 'kvar', '--stader', '--hela'], 'huvudstäder för de riken som ännu saknar dem (#3074)'),
+]
+
+
+def allt_kvar_steg(rot=None):
+    """Alla omgångar som ska köras: den fasta listan och en --urls-lista per *.txt i data/utkast/hamta-kvar/."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    steg = [(n, list(arg), text) for n, arg, text in ALLT_KVAR]
+    mapp = rot / ALLT_KVAR_MAPP
+    if mapp.is_dir():
+        for f in sorted(mapp.glob('*.txt')):
+            namn = sakert_filnamn(f.stem)
+            steg.append((namn, ['--urls', str(f)], f'adresserna i {ALLT_KVAR_MAPP}/{f.name}'))
+    return steg
+
+
+def gren_finns_pa_github(namn, rot=None):
+    """True/False, eller None om det inte gick att fråga (ingen git eller inget nät)."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    try:
+        return bool(git(['ls-remote', '--heads', 'origin', f'inkommande/{namn}'], rot, check=False))
+    except (RuntimeError, OSError):
+        return None
+
+
+def allt_kvar_main(argv, kor_steg=None, frag_gren=None):
+    ap = argparse.ArgumentParser(prog='hamta_lokalt.py --allt-kvar',
+                                 description='Kör alla omgångar som väntar på nedladdning, en i taget, och hoppar över dem vars gren redan finns på GitHub.')
+    ap.add_argument('--allt-kvar', action='store_true', required=True)
+    ap.add_argument('--push', action='store_true', help='lägg varje omgång på sin egen gren inkommande/<namn> och pusha den')
+    ap.add_argument('--torr', action='store_true', help='visa bara vad som skulle köras')
+    ap.add_argument('--ut', default='inkommande')
+    ap.add_argument('--max-vanta', type=int, default=MAX_VANTA)
+    ap.add_argument('--paus', type=float, default=PAUS)
+    ap.add_argument('--max-mb', type=int, default=MAX_MB)
+    a = ap.parse_args(argv)
+    kor_steg = kor_steg or main
+    frag_gren = frag_gren or gren_finns_pa_github
+    if a.push and not a.torr:
+        try:
+            kontrollera_git_identitet(Path.cwd())
+        except RuntimeError as e:
+            print(f'\nKan inte använda --push än: {e}')
+            return 2
+    steg = allt_kvar_steg()
+    resultat = []
+    for namn, arg, text in steg:
+        finns = frag_gren(namn)
+        if finns:
+            resultat.append((namn, 'hoppas över (grenen finns redan på GitHub)'))
+            print(f'\n[{namn}] {text}: grenen inkommande/{namn} finns redan, hoppas över.')
+            continue
+        if finns is None:
+            print(f'\n[{namn}] Kunde inte fråga GitHub om grenen finns; kör ändå (en omgång som redan är hämtad hoppas över lokalt).')
+        if a.torr:
+            resultat.append((namn, 'skulle köras'))
+            print(f'\n[{namn}] {text}\n  skulle köra: python3 tools/hamta_lokalt.py --namn {namn} {" ".join(arg)}{" --push" if a.push else ""}')
+            continue
+        print(f'\n===== [{namn}] {text} =====')
+        argv2 = ['--namn', namn, *arg, '--ut', a.ut, '--max-vanta', str(a.max_vanta), '--paus', str(a.paus), '--max-mb', str(a.max_mb)]
+        if a.push:
+            argv2.append('--push')
+        try:
+            kod = kor_steg(argv2)
+        except SystemExit as e:  # argparse-fel i en omgång stoppar inte de andra
+            kod = e.code if isinstance(e.code, int) else 2
+        resultat.append((namn, 'klar' if kod == 0 else f'kod {kod}: kör samma kommando igen för att ta det som saknas'))
+    print('\nSammanfattning:')
+    for namn, status in resultat:
+        print(f'  {namn}: {status}')
+    return 0 if all(st in ('klar',) or st.startswith(('hoppas', 'skulle')) for _, st in resultat) else 1
+
+
 def main(argv=None):
+    if '--allt-kvar' in (sys.argv[1:] if argv is None else argv):
+        return allt_kvar_main(sys.argv[1:] if argv is None else argv)
     ap = argparse.ArgumentParser(description='Hämtar filer lokalt (Commons och andra adresser) och kan lägga upp dem på en gren.')
     ap.add_argument('--namn', required=True, help='namn på omgången: filerna hamnar i inkommande/<namn>/ (bokstäver, siffror, bindestreck)')
     ap.add_argument('--lista', action='append', default=[], metavar='FIL', help='referens<TAB>händelse-id per rad (som tools/bild_hamta.py)')

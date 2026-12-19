@@ -313,6 +313,20 @@ python3 -I tools/hyde_odling.py alla --kvar
 
 Förstudiens verktyg `tools/hyde_forstudie.py` (numpy och Pillow, bete och steget 8000 f.Kr.) finns kvar eftersom `hyde_odling.py` hämtar med dess kod; dess utdata i `data/utkast/hyde/` rensades i #3452. Bilderna till bildlagret ritas ur de incheckade rutnäten, utan nätverk: `python3 -I tools/hyde_odling.py bilder` (en PNG per steg i `images/lager/`).
 
+## Allt som väntar, med ett kommando (`--allt-kvar`)
+
+Beslut 2026-12-10: för varje stor hämtning ett skript som själv hittar det som återstår. Det här läget kör alla omgångar som ännu väntar, en i taget:
+
+```bash
+python3 tools/hamta_lokalt.py --allt-kvar --push
+```
+
+- Omgångarna står i `ALLT_KVAR` i `tools/hamta_lokalt.py` (i dag artbilderna #3728 och de huvudstäder som saknas #3074). Ta bort en rad när omgången är inläst.
+- Varje fil `*.txt` i `data/utkast/hamta-kvar/` körs som en `--urls`-lista (`adress<TAB>filnamn` per rad); filnamnet blir omgångens namn. Så läggs kartor, citat och andra enstaka källor till utan att koden ändras.
+- En omgång vars gren `inkommande/<namn>` redan finns på GitHub hoppas över, även i en ny kopia av repot. Det som redan är hämtat hämtas alltså inte om.
+- `--torr` visar bara vad som skulle köras. Ett fel i en omgång stoppar inte de andra; sammanfattningen sist visar vad som är klart. Stoppar Wikimedia (429) kör du samma kommando igen.
+- Kräver bara Python 3 och git. Skriv sedan till Claude Code: "Grenarna är pushade", så läser en agent in dem enligt beskrivningarna ovan.
+
 ## Om något går fel
 
 | Du ser | Gör så här |
