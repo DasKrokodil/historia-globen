@@ -21,11 +21,11 @@
     {
       "status": "belagt",
       "text": {
-        "sv": "Den stora pyramiden i Giza byggdes omkring 2600 f.Kr., och det tog ungefär 26 år.",
-        "en": "The Great Pyramid at Giza was built around 2600 BC, and it took about 26 years.",
-        "de": "Die Große Pyramide von Gizeh wurde um 2600 v. Chr. gebaut, und das dauerte etwa 26 Jahre.",
-        "es": "La Gran Pirámide de Guiza se construyó hacia el 2600 a. C. y llevó unos 26 años.",
-        "fr": "La grande pyramide de Gizeh a été construite vers 2600 av. J.-C., et cela a pris environ 26 ans."
+        "sv": "Den stora pyramiden i Giza byggdes ungefär 2600 f.Kr. Byggtiden uppskattas till cirka 26 år.",
+        "en": "The Great Pyramid at Giza was built around 2600 BC. The building time is estimated at about 26 years.",
+        "de": "Die Große Pyramide von Gizeh wurde um 2600 v. Chr. gebaut. Die Bauzeit wird auf etwa 26 Jahre geschätzt.",
+        "es": "La Gran Pirámide de Guiza se construyó hacia el 2600 a. C. Se calcula que las obras duraron unos 26 años.",
+        "fr": "La grande pyramide de Gizeh a été construite vers 2600 av. J.-C. La durée du chantier est estimée à environ 26 ans."
       },
       "sources": [
         "wp-great-pyramid"
@@ -34,11 +34,11 @@
     {
       "status": "belagt",
       "text": {
-        "sv": "Ullhårsmammutar levde kvar på Wrangelön i Norra ishavet till omkring 2000 f.Kr., alltså flera sekel efter att pyramiden byggdes.",
-        "en": "Woolly mammoths were still living on Wrangel Island in the Arctic Ocean until around 2000 BC, several centuries after the pyramid was built.",
-        "de": "Auf der Wrangelinsel im Nordpolarmeer lebten Wollhaarmammuts noch bis etwa 2000 v. Chr., also mehrere Jahrhunderte nach dem Bau der Pyramide.",
-        "es": "Los mamuts lanudos aún vivían en la isla de Wrangel, en el océano Ártico, hasta hacia el 2000 a. C., varios siglos después de que se construyera la pirámide.",
-        "fr": "Des mammouths laineux vivaient encore sur l’île Wrangel, dans l’océan Arctique, jusque vers 2000 av. J.-C., donc plusieurs siècles après la construction de la pyramide."
+        "sv": "Ullhårsmammutar levde kvar på Wrangelön i Norra ishavet till omkring 2000 f.Kr., alltså flera hundra år efter att pyramiden byggdes.",
+        "en": "Woolly mammoths were still living on Wrangel Island in the Arctic Ocean until around 2000 BC, several hundred years after the pyramid was built.",
+        "de": "Auf der Wrangelinsel im Nordpolarmeer lebten Wollhaarmammuts noch bis etwa 2000 v. Chr., also mehrere Hundert Jahre nach dem Bau der Pyramide.",
+        "es": "Los mamuts lanudos aún vivían en la isla de Wrangel, en el océano Glacial Ártico, hasta hacia el 2000 a. C., varios siglos después de que se construyera la pirámide.",
+        "fr": "Des mammouths laineux vivaient encore sur l’île Wrangel, dans l’océan Arctique, jusque vers 2000 av. J.-C., donc plusieurs centaines d’années après la construction de la pyramide."
       },
       "sources": [
         "wp-wrangel",
@@ -48,11 +48,11 @@
     {
       "status": "okant",
       "text": {
-        "sv": "Vilket år pyramiden blev färdig vet vi inte exakt: dateringar av murbruket ger ett spann mellan 2620 och 2484 f.Kr.",
-        "en": "We do not know exactly which year the pyramid was finished: datings of the mortar give a span between 2620 and 2484 BC.",
-        "de": "Wir wissen nicht genau, in welchem Jahr die Pyramide fertig wurde: Datierungen des Mörtels ergeben einen Zeitraum zwischen 2620 und 2484 v. Chr.",
-        "es": "No sabemos con exactitud en qué año se terminó la pirámide: las dataciones del mortero dan un intervalo entre 2620 y 2484 a. C.",
-        "fr": "Nous ne savons pas exactement en quelle année la pyramide a été terminée : les datations du mortier donnent une fourchette entre 2620 et 2484 av. J.-C."
+        "sv": "Vilket år pyramiden blev färdig vet vi inte exakt: en ny analys av de yngre proverna på bruket mellan stenarna ger ett spann mellan 2620 och 2484 f.Kr.",
+        "en": "We do not know exactly which year the pyramid was finished: a new analysis of the younger samples of the mortar between the stones gives a span between 2620 and 2484 BC.",
+        "de": "Wir wissen nicht genau, in welchem Jahr die Pyramide fertig wurde: Eine neue Analyse der jüngeren Proben des Mörtels zwischen den Steinen ergibt einen Zeitraum zwischen 2620 und 2484 v. Chr.",
+        "es": "No sabemos con exactitud en qué año se terminó la pirámide: un nuevo análisis de las muestras más recientes del mortero entre las piedras da un intervalo entre 2620 y 2484 a. C.",
+        "fr": "Nous ne savons pas exactement en quelle année la pyramide a été terminée : une nouvelle analyse des échantillons les plus récents du mortier entre les pierres donne une fourchette entre 2620 et 2484 av. J.-C."
       },
       "sources": [
         "wp-great-pyramid"
@@ -61,14 +61,15 @@
     {
       "status": "okant",
       "text": {
-        "sv": "Exakt när de sista mammutarna dog vet vi inte: källorna anger bara cirka 2000 f.Kr. (omkring 4 000 år sedan), efter radiokoldateringar.",
-        "en": "We do not know exactly when the last mammoths died: the sources only give about 2000 BC (around 4,000 years ago), based on radiocarbon dating.",
-        "de": "Wann genau die letzten Mammuts starben, wissen wir nicht: Die Quellen geben nur etwa 2000 v. Chr. an (vor rund 4.000 Jahren), nach Radiokarbondatierungen.",
-        "es": "No sabemos exactamente cuándo murieron los últimos mamuts: las fuentes solo indican hacia el 2000 a. C. (hace unos 4000 años), según dataciones por radiocarbono.",
-        "fr": "Nous ne savons pas exactement quand les derniers mammouths sont morts : les sources indiquent seulement vers 2000 av. J.-C. (il y a environ 4 000 ans), d’après des datations au radiocarbone."
+        "sv": "Exakt när de sista mammutarna dog vet vi inte: källorna anger bara cirka 2000 f.Kr. (omkring 4 000 år sedan), efter mätningar med kol-14.",
+        "en": "We do not know exactly when the last mammoths died: the sources only give about 2000 BC (around 4,000 years ago), based on carbon-14 measurements.",
+        "de": "Wann genau die letzten Mammuts starben, wissen wir nicht: Die Quellen geben nur etwa 2000 v. Chr. an (vor rund 4.000 Jahren), nach Messungen mit Kohlenstoff-14.",
+        "es": "No sabemos exactamente cuándo murieron los últimos mamuts: las fuentes solo indican hacia el 2000 a. C. (hace unos 4000 años), según mediciones con carbono 14.",
+        "fr": "Nous ne savons pas exactement quand les derniers mammouths sont morts : les sources indiquent seulement vers 2000 av. J.-C. (il y a environ 4 000 ans), d’après des mesures au carbone 14."
       },
       "sources": [
-        "wp-wrangel"
+        "wp-wrangel",
+        "pmc-pecnerova-2017"
       ]
     }
   ],

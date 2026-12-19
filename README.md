@@ -75,6 +75,7 @@ js/start-view.js      startbilden: kameran och startzoomen när sidan öppnas ut
 js/globe-detail.js    skarpt utsnitt av kartan vid inzoomning
 js/year-clamp.js      gemensam klampning av år mot anroparens gränser (#1512)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
+js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
 js/timeline.js        tidsreglage, segmenterad tidsskala, nuvarande år
 js/time-scale.js      människans två skalposter (Före 3000 f.Kr., 3000 f.Kr.–i dag): segment, upplösning, steg, fart och gränser, och valet av post ur året (#1511, #1958)
 js/time-metaphor.js   metern, 1 mm = 100 år: talen ur tidslinjens gränser för kortet i För lärare (#1103)
@@ -82,6 +83,7 @@ js/jordens-skala.js     jordens skalpost: segment, upplösning, steg, fart per n
 js/geologic-preview.js  den dolda förhandsvisningen av jordens läge (?geologi=1&ma=252): monterar jordens tidsreglage i tidsraden; utan flaggan sker ingenting (#3778)
 js/jordens-spelare.js   jordens spelare: sätta, stega och spela upp tiden (`ma`) i jordens läge, med skalpostens upplösning och fart per nivå; utan DOM och egen klocka; läses inte av appen än (#3778)
 js/ui/jordens-reglage.js jordens tidsreglage: segment, brödsmula i nivåer, tidsrad, stegknappar, uppspelning, fart och kartrad; monteras inte förrän jordens läge slås på (#3778, #1517)
+js/ui/jordens-oversikt.js översiktsraden: hela jordens historia på en rad i ärlig skala (#1519)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet; bara i förhandsvisningen (#1517)
 js/layers/events.js   lager: händelser som punkter
 js/layers/areas.js    lager: riken som områden som ändras över tid
@@ -90,6 +92,7 @@ js/layers/area-transition.js  mjuk övergång när ett rike byter period, delas 
 js/layers/borders.js  lager: dagens landsgränser (av som standard)
 js/layers/places.js   lager: konturen av platsen man följer i Fokus (#579) och de prickade konturerna runt platser med kort när man har zoomat in (#1161)
 js/layers/spread.js   lager: människans spridning, antagna områden och vågor i förhistorien (#1094)
+js/layers/orbits.js   lager: schematiska banor runt jorden (av som standard), ritas ur data/rymd-banor.json (#3742)
 js/layers/moments.js  lager: ögonblick, en ring som spelas på kartan vid en händelse när man trycker Spela ögonblick (#2605)
 js/area-kind.js      områden som inte är en stat (stadsstäder och kulturer, `areaKind` på en grupp i data/empires/index.json): typordet som visas i stället för "rike" (#1300)
 js/capital-point.js  stater utan känd gräns (`capitalPoint` på en grupp i data/empires/index.json): vilka romber som syns ett år, träffytan och årtalen som text, delas med testerna (#2930)
@@ -199,6 +202,7 @@ data/teman.json            teman: namngivna urval av händelser som följs i Fok
 data/perioder.json         epoker i fyra indelningar: Lgr22 (fem perioder), Nordens forntid (stenålder, bronsålder, järnålder enligt Historiska museet), antiken och industrialiseringen, med årtal, källa och förenklingstext; epokknapparna i intervallformuläret läser den (#845, #965)
 data/geologi.json          den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
 data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, 81 steg, byggd av tools/forntida_rotation.py --kartsteg-ut; läses inte av appen än (#3778)
+data/jordens/handelser.json  de fem stora massutdöendena som händelser: tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53, format: beslut 2026-12-17)
 data/intro.json       introduktionens startår, texter och referenser till befintliga händelser/fun facts (#363, #516)
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
 data/turer/           guidade turer: index.json och en fil per tur med steg (år, kamera, text, lager, händelse, källor) (#47)
@@ -267,6 +271,7 @@ data/ortnamn-komplettering.json orter som Natural Earth saknar, med namn och pun
 data/upptackt.json    upptäcktsvyn: perspektivraden, den åldrade kartstilen, dimmans täckning och korridorens bredd, dekorationernas platser
 data/spridning.json   människans spridning: antagna områden och vågor som tolkningar av källorna (#1094)
 data/rymd.json        platser på andra himlakroppar: Apollo 11:s landningsplats på månen och månkartan (#1527)
+data/rymd-banor.json schematiska banor runt jorden: Sputnik 1, Explorer 1, Mir, Hubble, ISS och Webb (bara kort), en källa per värde, schema i schemas/rymd-banor.schema.json (#3742)
 data/moments.json     ögonblick: tre händelser (Giza, Xi'an, Kennedy Space Center) som har ett kort sken på kartan, utan egna fakta eller texter (#2605)
 data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från början (#872); byggs med tools/europa_dimma.py ur Natural Earth
 data/vyer.json        grupperna och förvalen (förut förinställda vyer) i Lager (#357, #3468)
