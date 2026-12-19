@@ -158,6 +158,8 @@ export function createFacts(app) {
     else if (g.file) loadEmpire(g).then(ps => panel.setCurve(g.id, ps, g, timeline.year)).catch(err => console.error(err));
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     app.refresh();
+    // En stat utan känd gräns är en romb: i Platt karta på smal skärm flyttas kartan så att romben syns ovanför kortet (#2982)
+    if (capitalPoint) app.revealAboveSheet?.(...[...g.capitalPoint.point.coordinates].reverse());
     return true;
   }
   /** Huvudstäderna (#3076, capitals): en rad per stad i tidsordning, med åren den gällde och källornas not, så att flyttarna syns
