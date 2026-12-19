@@ -4555,8 +4555,10 @@ async function run(browser, vp) {
           heads: [...body.querySelectorAll('.takeaway-head')].map(h => h.textContent.trim()), list: !!body.querySelector('.tour-recap'),
           raw: /takeaway\.|undefined|\bnull\b/.test(body.innerText),
           badge: !!body.querySelector('.tour-badge') && body.querySelector('.tour-badge').getClientRects().length > 0,
+          headTags: [...body.querySelectorAll('.takeaway-head')].map(h => h.tagName),
         };
       });
+      if (w.headTags.some(x => x !== 'H4')) throw new Error(`statusrubrikerna är ${w.headTags} (ska vara H4, direkt under kortets H3)`);
       if (w.title !== 'Det viktigaste att ta med sig' || w.list) throw new Error(`rubrik "${w.title}", stegens lista ${w.list}`);
       if (w.n < 3 || w.withSource !== w.n) throw new Error(`${w.n} punkter, ${w.withSource} med källa`);
       if (!w.badge) throw new Error('passmärket syns inte över punkterna när alla uppgifter är klara (#2625)');

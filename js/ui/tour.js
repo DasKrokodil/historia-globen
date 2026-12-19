@@ -6,7 +6,7 @@
 // - faktarutan för en befintlig händelse (select).
 // Fortsätt och spelknappen går till nästa steg. Ligger nästa steg nära i tiden spelas tiden fram dit och pausar;
 // annars hoppar tidslinjen. Avsluta återställer besökarens lager, fokus och kamera och lämnar året där turen var.
-import { t, isVisibleReview, formatYear, needDetails } from '../model.js';
+import { t, isVisibleReview, formatYear, needDetails, loadSources } from '../model.js';
 import { tourProblems, LOW_WINDOW } from '../tour-format.js';
 import { teacherLink } from './print-sheet.js';
 import { ui } from '../i18n.js';
@@ -697,7 +697,8 @@ export class TourPlayer {
     if (!this.tour || !this.last) return this.end();
     if (this.app.lesson?.active) return this.app.lesson.finish(this.next);
     const war = this.tour.war ? this.app.events?.[this.tour.war] : null;
-    const loading = war ? needDetails([war]) : null; // krigets berättelse ligger i de långa fälten, som laddas först när de behövs
+    // krigets berättelse ligger i de långa fälten, som laddas först när de behövs; en tur med egna punkter behöver källregistret (srcById är tomt tills det laddats)
+    const loading = war ? needDetails([war]) : this.tour.takeaways?.length ? loadSources() : null;
     if (!loading) return this.showEndCard(war);
     if (this.finishing) return;
     const version = this.stepVersion = (this.stepVersion ?? 0) + 1;
@@ -719,7 +720,7 @@ export class TourPlayer {
     const year = formatYear(Math.round(app.timeline.year));
     const lead = ui('tour.left', { year });
     // Krigsturen visar krigets punkter (#500); en annan tur kan ha egna (#1920); annars stegens rubriker
-    const takeaways = takeawaysHtml(war ? war.story?.takeaways : tour.takeaways, app.srcById, false);
+    const takeaways = takeawaysHtml(war ? war.story?.takeaways : tour.takeaways, app.srcById, false, 4) // rubrikerna ligger direkt under kortets titel (H3), den dolda rubriken är H4;
     this.title.textContent = takeaways ? ui('story.takeaways') : ui('tour.recap');
     this.title.hidden = false;
     document.getElementById('tour-endcard-lead').textContent = lead;
