@@ -44,7 +44,6 @@ tibet-aldre	Shigatse
 tibet-aldre	Lhasa
 ghuriderna	Firozkoh
 funan	Angkor Borei
-funan	Ba Phnom
 sundariket	Pakuan Pajajaran
 sundariket	Bogor
 sundariket	Kawali
@@ -65,7 +64,6 @@ rouran	Mumocheng
 heian-japan	Kyoto
 naraperiodens-japan	Nara, Nara
 asukaperiodens-japan	Asuka, Nara
-avarkhanatet	Ring of the Avars
 stormahren	Mikulčice
 stormahren	Veligrad
 kungariket-mataram	Medang Kamulan
