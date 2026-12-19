@@ -325,6 +325,7 @@ python3 tools/hamta_lokalt.py --allt-kvar --push
 - Varje fil `*.txt` i `data/utkast/hamta-kvar/` körs som en `--urls`-lista (`adress<TAB>filnamn` per rad); filnamnet blir omgångens namn. Så läggs kartor, citat och andra enstaka källor till utan att koden ändras.
 - En omgång vars gren `inkommande/<namn>` redan finns på GitHub hoppas över, även i en ny kopia av repot. Det som redan är hämtat hämtas alltså inte om.
 - `--torr` visar bara vad som skulle köras. Ett fel i en omgång stoppar inte de andra; sammanfattningen sist visar vad som är klart. Stoppar Wikimedia (429) kör du samma kommando igen.
+- **Från telefonen, utan dator:** arbetsflödet `.github/workflows/hamta-kvar.yml` kör samma kommando på GitHubs servrar. Öppna GitHub-appen, repot, fliken Actions, "Hämta allt kvar", "Run workflow" (kryssa i "Bara visa" först om du vill se planen). Det kan bara startas från `main` och pushar bara till `inkommande/<namn>`.
 - Kräver bara Python 3 och git. Skriv sedan till Claude Code: "Grenarna är pushade", så läser en agent in dem enligt beskrivningarna ovan.
 
 ## Om något går fel
