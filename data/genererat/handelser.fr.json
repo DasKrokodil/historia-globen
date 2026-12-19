@@ -1867,6 +1867,9 @@
 "toscana-avskaffar-dodsstraffet-1786":{"place":{"fr":"Grand-duché de Toscane (aujourd’hui l’Italie)"},"title":{"fr":"La Toscane abolit la peine de mort"},"note":{"title":{"fr":"« Premier » est l’affirmation de l’article"}}},
 "rova-antananarivo-1610-1625":{"place":{"fr":"Rova, Antananarivo, Madagascar"},"title":{"fr":"La citadelle royale Rova d’Antananarivo commence à être bâtie"},"note":{"title":{"fr":"1610 ou 1625"}}},
 "bombardemanget-av-bryssel-1695":{"place":{"fr":"Bruxelles, Belgique"},"title":{"fr":"La France bombarde Bruxelles"}},
+"nojpeten-erovras-1697":{"place":{"fr":"Nojpetén (aujourd'hui Flores), Petén, Guatemala"},"title":{"fr":"Les Espagnols prennent Nojpetén"}},
+"virreinatet-rio-de-la-plata-1776":{"place":{"fr":"Buenos Aires, Argentine"},"title":{"fr":"Création de la vice-royauté du Río de la Plata"}},
+"santiago-grundas-1541":{"place":{"fr":"Santiago, Chili"},"title":{"fr":"Fondation de Santiago"}},
 "grundlagen-i-cadiz":{"place":{"fr":"Cadix, Espagne"},"title":{"fr":"La Constitution de Cadix"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"fr":"Lima"},"title":{"fr":"L’indépendance du Pérou est proclamée"}},
 "forsta-opiumkriget":{"place":{"fr":"Côte chinoise, du fleuve des Perles au Yangtsé (début à Kowloon, dans l’actuel Hong Kong)"},"title":{"fr":"La première guerre de l’opium"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -2373,6 +2376,10 @@
 "tunisien-avskaffar-slaveriet-1846":{"place":{"fr":"Tunisie"},"title":{"fr":"La Tunisie abolit l’esclavage"},"note":{"title":{"fr":"Le lieu est le pays"}}},
 "tongas-forfattning-1875":{"place":{"fr":"Tonga"},"title":{"fr":"Les Tonga reçoivent leur constitution"},"note":{"title":{"fr":"Le lieu est le pays"}}},
 "rsdap-forsta-kongress-minsk-1898":{"place":{"fr":"Minsk, Biélorussie (alors Empire russe)"},"title":{"fr":"Le premier congrès du Parti ouvrier social-démocrate de Russie"}},
+"republiken-yucatan-forklaras-sjalvstandig-1841":{"place":{"fr":"Yucatán, Mexique"},"title":{"fr":"La République du Yucatán déclare son indépendance"}},
+"pomare-iv-blir-drottning-av-tahiti-1827":{"place":{"fr":"Tahiti, Polynésie française"},"title":{"fr":"Pōmare IV devient reine de Tahiti"}},
+"lanyon-homestead-byggs-1859":{"place":{"fr":"Lanyon Homestead, Territoire de la capitale australienne, Australie"},"title":{"fr":"Construction de Lanyon Homestead"}},
+"tupou-college-grundas-1866":{"place":{"fr":"Nukuʻalofa, Tongatapu, Tonga"},"title":{"fr":"Fondation du Tupou College"}},
 "white-australia-politiken":{"place":{"fr":"Toute l’Australie (législation sur l’immigration)"},"title":{"fr":"La politique de l’Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l’Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -3442,5 +3449,8 @@
 "rugby-vm-final-ellis-park-1995":{"place":{"fr":"Ellis Park, Johannesburg, Afrique du Sud"},"title":{"fr":"L’Afrique du Sud remporte la finale de la Coupe du monde de rugby à Ellis Park"},"note":{"title":{"fr":"L’affluence diffère"}}},
 "cricket-vm-final-mumbai-2011":{"place":{"fr":"Stade Wankhede, Bombay, Inde"},"title":{"fr":"L’Inde remporte la finale de la Coupe du monde de cricket à Bombay"},"note":{"title":{"fr":"Une seule source"}}},
 "helicobacter-pylori-odlas-i-perth-1982":{"place":{"fr":"Perth, Australie-Occidentale"},"title":{"fr":"La bactérie Helicobacter pylori est cultivée à Perth"},"note":{"title":{"fr":"1979, 1982, 1983 ou 1984"}}},
-"hendraviruset-forsta-utbrottet-1994":{"place":{"fr":"Hendra, Brisbane, Queensland, Australie"},"title":{"fr":"La première épidémie connue du virus Hendra"},"note":{"title":{"fr":"Le nombre de chevaux"}}}
+"hendraviruset-forsta-utbrottet-1994":{"place":{"fr":"Hendra, Brisbane, Queensland, Australie"},"title":{"fr":"La première épidémie connue du virus Hendra"},"note":{"title":{"fr":"Le nombre de chevaux"}}},
+"attacken-mot-kapitolium-2021":{"place":{"fr":"Capitole, Washington, D.C., États-Unis"},"title":{"fr":"Attaque du Capitole"}},
+"goodridge-mot-halsodepartementet-2003":{"place":{"fr":"Cour suprême judiciaire du Massachusetts, Boston, États-Unis"},"title":{"fr":"L'arrêt Goodridge : les couples de même sexe peuvent se marier au Massachusetts"}},
+"tornadon-i-greensburg-2007":{"place":{"fr":"Greensburg, Kansas, États-Unis"},"title":{"fr":"La tornade de Greensburg"}}
 }}

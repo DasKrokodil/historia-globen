@@ -1867,6 +1867,9 @@
 "toscana-avskaffar-dodsstraffet-1786":{"place":{"es":"Gran Ducado de Toscana (hoy Italia)"},"title":{"es":"La Toscana abole la pena de muerte"},"note":{"title":{"es":"«Primero» es la afirmación del artículo"}}},
 "rova-antananarivo-1610-1625":{"place":{"es":"Rova, Antananarivo, Madagascar"},"title":{"es":"Comienza a construirse la ciudadela real Rova de Antananarivo"},"note":{"title":{"es":"1610 o 1625"}}},
 "bombardemanget-av-bryssel-1695":{"place":{"es":"Bruselas, Bélgica"},"title":{"es":"Francia bombardea Bruselas"}},
+"nojpeten-erovras-1697":{"place":{"es":"Nojpetén (hoy Flores), Petén, Guatemala"},"title":{"es":"Los españoles conquistan Nojpetén"}},
+"virreinatet-rio-de-la-plata-1776":{"place":{"es":"Buenos Aires, Argentina"},"title":{"es":"Se crea el Virreinato del Río de la Plata"}},
+"santiago-grundas-1541":{"place":{"es":"Santiago, Chile"},"title":{"es":"Se funda Santiago"}},
 "grundlagen-i-cadiz":{"place":{"es":"Cádiz, España"},"title":{"es":"La Constitución de Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"es":"Lima"},"title":{"es":"Se proclama la independencia del Perú"}},
 "forsta-opiumkriget":{"place":{"es":"La costa de China desde el río de las Perlas hasta el Yangtze (comenzó en Kowloon, en el actual Hong Kong)"},"title":{"es":"La primera guerra del Opio"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -2373,6 +2376,10 @@
 "tunisien-avskaffar-slaveriet-1846":{"place":{"es":"Túnez"},"title":{"es":"Túnez abole la esclavitud"},"note":{"title":{"es":"El lugar es el país"}}},
 "tongas-forfattning-1875":{"place":{"es":"Tonga"},"title":{"es":"Tonga recibe su constitución"},"note":{"title":{"es":"El lugar es el país"}}},
 "rsdap-forsta-kongress-minsk-1898":{"place":{"es":"Minsk, Bielorrusia (entonces Imperio ruso)"},"title":{"es":"El primer congreso del Partido Obrero Socialdemócrata de Rusia"}},
+"republiken-yucatan-forklaras-sjalvstandig-1841":{"place":{"es":"Yucatán, México"},"title":{"es":"La República de Yucatán declara su independencia"}},
+"pomare-iv-blir-drottning-av-tahiti-1827":{"place":{"es":"Tahití, Polinesia Francesa"},"title":{"es":"Pōmare IV se convierte en reina de Tahití"}},
+"lanyon-homestead-byggs-1859":{"place":{"es":"Lanyon Homestead, Territorio de la Capital Australiana, Australia"},"title":{"es":"Se construye Lanyon Homestead"}},
+"tupou-college-grundas-1866":{"place":{"es":"Nukuʻalofa, Tongatapu, Tonga"},"title":{"es":"Se funda el Tupou College"}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -3442,5 +3449,8 @@
 "rugby-vm-final-ellis-park-1995":{"place":{"es":"Ellis Park, Johannesburgo, Sudáfrica"},"title":{"es":"Sudáfrica gana la final del Mundial de rugby en Ellis Park"},"note":{"title":{"es":"La asistencia difiere"}}},
 "cricket-vm-final-mumbai-2011":{"place":{"es":"Estadio Wankhede, Bombay, India"},"title":{"es":"India gana la final del Mundial de críquet en Bombay"},"note":{"title":{"es":"Solo una fuente"}}},
 "helicobacter-pylori-odlas-i-perth-1982":{"place":{"es":"Perth, Australia Occidental"},"title":{"es":"Se cultiva en Perth la bacteria Helicobacter pylori"},"note":{"title":{"es":"1979, 1982, 1983 o 1984"}}},
-"hendraviruset-forsta-utbrottet-1994":{"place":{"es":"Hendra, Brisbane, Queensland, Australia"},"title":{"es":"El primer brote conocido del virus Hendra"},"note":{"title":{"es":"El número de caballos"}}}
+"hendraviruset-forsta-utbrottet-1994":{"place":{"es":"Hendra, Brisbane, Queensland, Australia"},"title":{"es":"El primer brote conocido del virus Hendra"},"note":{"title":{"es":"El número de caballos"}}},
+"attacken-mot-kapitolium-2021":{"place":{"es":"Capitolio, Washington D. C., EE. UU."},"title":{"es":"Ataque al Capitolio"}},
+"goodridge-mot-halsodepartementet-2003":{"place":{"es":"Tribunal Supremo Judicial de Massachusetts, Boston, EE. UU."},"title":{"es":"La sentencia Goodridge: las parejas del mismo sexo pueden casarse en Massachusetts"}},
+"tornadon-i-greensburg-2007":{"place":{"es":"Greensburg, Kansas, EE. UU."},"title":{"es":"El tornado de Greensburg"}}
 }}

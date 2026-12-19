@@ -1867,6 +1867,9 @@
 "toscana-avskaffar-dodsstraffet-1786":{"place":{"en":"Grand Duchy of Tuscany (today Italy)"},"title":{"en":"Tuscany abolishes the death penalty"},"note":{"title":{"en":"“First” is the article’s claim"}}},
 "rova-antananarivo-1610-1625":{"place":{"en":"Rova, Antananarivo, Madagascar"},"title":{"en":"The royal citadel Rova of Antananarivo begins to be built"},"note":{"title":{"en":"1610 or 1625"}}},
 "bombardemanget-av-bryssel-1695":{"place":{"en":"Brussels, Belgium"},"title":{"en":"France bombards Brussels"}},
+"nojpeten-erovras-1697":{"place":{"en":"Nojpetén (now Flores), Petén, Guatemala"},"title":{"en":"The Spanish capture Nojpetén"}},
+"virreinatet-rio-de-la-plata-1776":{"place":{"en":"Buenos Aires, Argentina"},"title":{"en":"The Viceroyalty of the Río de la Plata is established"}},
+"santiago-grundas-1541":{"place":{"en":"Santiago, Chile"},"title":{"en":"Santiago is founded"}},
 "grundlagen-i-cadiz":{"place":{"en":"Cádiz, Spain"},"title":{"en":"The Constitution of Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"en":"Lima"},"title":{"en":"Peru’s independence is proclaimed"}},
 "forsta-opiumkriget":{"place":{"en":"China’s coast from the Pearl River to the Yangtze (began at Kowloon, in present-day Hong Kong)"},"title":{"en":"First Opium War"},"note":{"title":{"en":"The sources differ"}}},
@@ -2373,6 +2376,10 @@
 "tunisien-avskaffar-slaveriet-1846":{"place":{"en":"Tunisia"},"title":{"en":"Tunisia abolishes slavery"},"note":{"title":{"en":"The place is the country"}}},
 "tongas-forfattning-1875":{"place":{"en":"Tonga"},"title":{"en":"Tonga gets its constitution"},"note":{"title":{"en":"The place is the country"}}},
 "rsdap-forsta-kongress-minsk-1898":{"place":{"en":"Minsk, Belarus (then the Russian Empire)"},"title":{"en":"The first congress of the Russian Social Democratic Labour Party"}},
+"republiken-yucatan-forklaras-sjalvstandig-1841":{"place":{"en":"Yucatán, Mexico"},"title":{"en":"The Republic of Yucatán declares independence"}},
+"pomare-iv-blir-drottning-av-tahiti-1827":{"place":{"en":"Tahiti, French Polynesia"},"title":{"en":"Pōmare IV becomes Queen of Tahiti"}},
+"lanyon-homestead-byggs-1859":{"place":{"en":"Lanyon Homestead, Australian Capital Territory, Australia"},"title":{"en":"Lanyon Homestead is built"}},
+"tupou-college-grundas-1866":{"place":{"en":"Nukuʻalofa, Tongatapu, Tonga"},"title":{"en":"Tupou College is founded"}},
 "white-australia-politiken":{"place":{"en":"All of Australia (immigration law)"},"title":{"en":"The White Australia policy: law in 1901, dismantled by 1973"},"note":{"title":{"en":"The sources differ"}}},
 "kvinnor-far-rostratt-1902":{"place":{"en":"All of Australia (federal law)"},"title":{"en":"Australian women win the vote, but Aboriginal people are excluded"}},
 "kiruna-grundas-1900":{"place":{"en":"Kiruna, Sweden"},"title":{"en":"Kiruna is founded"},"note":{"title":{"en":"About the date"}}},
@@ -3442,5 +3449,8 @@
 "rugby-vm-final-ellis-park-1995":{"place":{"en":"Ellis Park, Johannesburg, South Africa"},"title":{"en":"South Africa wins the Rugby World Cup final at Ellis Park"},"note":{"title":{"en":"The attendance differs"}}},
 "cricket-vm-final-mumbai-2011":{"place":{"en":"Wankhede Stadium, Mumbai, India"},"title":{"en":"India wins the Cricket World Cup final in Mumbai"},"note":{"title":{"en":"Only one source"}}},
 "helicobacter-pylori-odlas-i-perth-1982":{"place":{"en":"Perth, Western Australia"},"title":{"en":"The bacterium Helicobacter pylori is cultured in Perth"},"note":{"title":{"en":"1979, 1982, 1983 or 1984"}}},
-"hendraviruset-forsta-utbrottet-1994":{"place":{"en":"Hendra, Brisbane, Queensland, Australia"},"title":{"en":"The first known outbreak of Hendra virus"},"note":{"title":{"en":"The number of horses"}}}
+"hendraviruset-forsta-utbrottet-1994":{"place":{"en":"Hendra, Brisbane, Queensland, Australia"},"title":{"en":"The first known outbreak of Hendra virus"},"note":{"title":{"en":"The number of horses"}}},
+"attacken-mot-kapitolium-2021":{"place":{"en":"United States Capitol, Washington, D.C., USA"},"title":{"en":"The Capitol is attacked"}},
+"goodridge-mot-halsodepartementet-2003":{"place":{"en":"Massachusetts Supreme Judicial Court, Boston, USA"},"title":{"en":"The Goodridge ruling: same-sex couples may marry in Massachusetts"}},
+"tornadon-i-greensburg-2007":{"place":{"en":"Greensburg, Kansas, USA"},"title":{"en":"The Greensburg tornado"}}
 }}
