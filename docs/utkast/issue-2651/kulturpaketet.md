@@ -2,6 +2,8 @@
 
 **Status:** GODKÄNT 2026-12-10 enligt rekommendationerna i frågeavsnittet (beslut: [2026-12-10-urval-politik-kultur-krigare-godkanda](../../beslut/2026-12-10-urval-politik-kultur-krigare-godkanda.md)). Ursprungligen FÖRSLAG för DasKrokodils godkännande. Inget är skrivet i `data/`, och appen läser inte filen. Gjord av Claude Code 2026-12-10. Paketet omfattar #477 (bildkonst), #104 (litteratur), #102 (musik), #106 (filosofi), #459 (scenkonst och film) och #475 (spel).
 
+**Läge 2026-12-19:** batch 1 av bildkonst är byggd i #2652 (K1–K6, K8, K9, K11, K13, K14, K15), se [beslutet](../../beslut/2026-12-19-bildkonst-batch-1-2652.md). Batcherna för litteratur, musik, filosofi, scenkonst och film och spel är redan byggda i sina egna issues.
+
 ## Kortfattat
 
 - **Ordningen** är den du sa ja till 2026-12-01: konst, litteratur, musik, filosofi, scenkonst, sist film och spel. Den här filen innehåller den **gemensamma regeln** (kvot per världsdel, kategori, källor) och den **första listan: bildkonst, 15 kandidater**, alla med en öppnad källa. Listorna för de andra delarna görs i samma format när du har godkänt regeln, en del i taget.

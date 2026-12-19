@@ -1605,6 +1605,21 @@
       }
     },
     {
+      "eventId": "bayeuxtapeten-tillverkas",
+      "eventTitle": "Bayeuxtapeten tillverkas",
+      "file": "images/events/bayeuxtapeten-tillverkas.webp",
+      "kind": "historisk",
+      "credit": "Myrabella / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-bayeuxtapeten-tillverkas",
+        "title": "Bayeux Tapestry scene1 EDWARD REX – Myrabella (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene1_EDWARD_REX.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-19"
+      }
+    },
+    {
       "eventId": "befjadrade-ormens-tempel",
       "eventTitle": "Den befjädrade ormens tempel i Teotihuacan",
       "file": "images/events/befjadrade-ormens-tempel.webp",
@@ -2007,6 +2022,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mapa_do_Caminho_de_Ferro_de_Benguela.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-14"
+      }
+    },
+    {
+      "eventId": "beninbronserna-gjuts",
+      "eventTitle": "Beninbronserna gjuts för kungapalatset",
+      "file": "images/events/beninbronserna-gjuts.webp",
+      "kind": "historisk",
+      "credit": "Daderot / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-beninbronserna-gjuts",
+        "title": "Benin plaque in the Ethnological Museum, Berlin - 069 – Daderot (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Benin_plaque_in_the_Ethnological_Museum,_Berlin_-_069.JPG",
+        "license": "CC0",
+        "checked": "2026-12-19"
       }
     },
     {
@@ -4542,6 +4572,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Eruption_of_Eyjafjallaj%C3%B6kull_Volcano,_Iceland_Germany_2010-04-16_large.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "fajansflodhasten-william-fran-meir",
+      "eventTitle": "Fajansflodhästen ”William” tillverkas",
+      "file": "images/events/fajansflodhasten-william-fran-meir.webp",
+      "kind": "historisk",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "met-bild-fajansflodhasten-william-fran-meir",
+        "title": "The Metropolitan Museum of Art – Hippopotamus (“William”), 17.9.1, museets foto (Open Access)",
+        "url": "https://www.metmuseum.org/art/collection/search/544227",
+        "license": "CC0",
+        "checked": "2026-12-19"
       }
     },
     {
@@ -15240,6 +15285,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Varberg_Radio_Station.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "rafael-malar-skolan-i-aten",
+      "eventTitle": "Rafael målar Skolan i Aten",
+      "file": "images/events/rafael-malar-skolan-i-aten.webp",
+      "kind": "historisk",
+      "credit": "Raphael Sanzio / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-rafael-malar-skolan-i-aten",
+        "title": "The School of Athens by Raffaello Sanzio da Urbino – Raphael Sanzio (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-19"
       }
     },
     {
