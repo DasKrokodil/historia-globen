@@ -1,0 +1,1639 @@
+{
+  "schema": "historia-globen/jordens-historia@1",
+  "kind": "genera",
+  "note": "36 släkten ur The Paleobiology Database (CC0, hämtad 2026-12-11 och öppnad på nytt vid bygget). Åldrarna är PBDB:s spann för släktet som helhet i miljoner år före nutid. Fynden i PBDB är skevt fördelade (Nordamerika är överrepresenterat) och släktena är ett urval, inte en fullständig bild. `findSites` är några fyndplatser av i dag; forntida plats byggs av tools/forntida_rotation.py (--slakten) och skrivs aldrig för hand. Byggs av tools/jordens_slakten.py. Filen läses inte av appen än (#397).",
+  "items": [
+    {
+      "id": "herrerasaurus",
+      "name": {
+        "sv": "Herrerasaurus",
+        "en": "Herrerasaurus",
+        "de": "Herrerasaurus",
+        "es": "Herrerasaurus",
+        "fr": "Herrerasaurus"
+      },
+      "scientificName": "Herrerasaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 237,
+        "youngest": 227.3,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Herrerasaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Sydamerika. Släktet är känt från cirka 237–227,3 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Herrerasaurus is a genus in the group Dinosauria. Fossils have been found in South America. The genus is known from about 237–227.3 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Herrerasaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Südamerika gefunden. Die Gattung ist von vor etwa 237 bis 227,3 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Herrerasaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Sudamérica. El género se conoce de hace unos 237–227,3 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Herrerasaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Sud. Le genre est connu d’il y a environ 237 à 227,3 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -68.905,
+          -31.1011
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "eoraptor",
+      "name": {
+        "sv": "Eoraptor",
+        "en": "Eoraptor",
+        "de": "Eoraptor",
+        "es": "Eoraptor",
+        "fr": "Eoraptor"
+      },
+      "scientificName": "Eoraptor",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 233.6,
+        "youngest": 227.3,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Eoraptor är ett släkte inom gruppen Dinosauria. Fossil har hittats i Sydamerika. Släktet är känt från cirka 233,6–227,3 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Eoraptor is a genus in the group Dinosauria. Fossils have been found in South America. The genus is known from about 233.6–227.3 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Eoraptor ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Südamerika gefunden. Die Gattung ist von vor etwa 233,6 bis 227,3 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Eoraptor es un género del grupo Dinosauria. Se han encontrado fósiles en Sudamérica. El género se conoce de hace unos 233,6–227,3 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Eoraptor est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Sud. Le genre est connu d’il y a environ 233,6 à 227,3 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -68.905,
+          -31.1011
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "coelophysis",
+      "name": {
+        "sv": "Coelophysis",
+        "en": "Coelophysis",
+        "de": "Coelophysis",
+        "es": "Coelophysis",
+        "fr": "Cœlophysis"
+      },
+      "scientificName": "Coelophysis",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 227.3,
+        "youngest": 192.9,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Coelophysis är ett släkte inom gruppen Dinosauria. Fossil har hittats i Nordamerika. Släktet är känt från cirka 227,3–192,9 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Coelophysis is a genus in the group Dinosauria. Fossils have been found in North America. The genus is known from about 227.3–192.9 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Coelophysis ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Nordamerika gefunden. Die Gattung ist von vor etwa 227,3 bis 192,9 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Coelophysis es un género del grupo Dinosauria. Se han encontrado fósiles en Norteamérica. El género se conoce de hace unos 227,3–192,9 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Coelophysis est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Nord. Le genre est connu d’il y a environ 227,3 à 192,9 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -72.7667,
+          41.3972
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 227,3–192,9 miljoner år sedan, Wikidata 216–196. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 227.3–192.9 million years ago, Wikidata 216–196. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 227,3–192,9 Millionen Jahre, Wikidata 216–196. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 227,3–192,9 millones de años, Wikidata 216–196. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 227,3 à 192,9 millions d’années, Wikidata 216 à 196. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "plateosaurus",
+      "name": {
+        "sv": "Plateosaurus",
+        "en": "Plateosaurus",
+        "de": "Plateosaurus",
+        "es": "Plateosaurus",
+        "fr": "Platéosaure"
+      },
+      "scientificName": "Plateosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 227.3,
+        "youngest": 199.5,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Plateosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Sydamerika, Nordamerika, Europa och Afrika. Släktet är känt från cirka 227,3–199,5 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Plateosaurus is a genus in the group Dinosauria. Fossils have been found in South America, North America, Europe and Africa. The genus is known from about 227.3–199.5 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Plateosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Südamerika, Nordamerika, Europa und Afrika gefunden. Die Gattung ist von vor etwa 227,3 bis 199,5 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Plateosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Sudamérica, Norteamérica, Europa y África. El género se conoce de hace unos 227,3–199,5 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Plateosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Sud, Amérique du Nord, Europe et Afrique. Le genre est connu d’il y a environ 227,3 à 199,5 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          11.0852,
+          50.2873
+        ],
+        [
+          6.3328,
+          48.6156
+        ],
+        [
+          8.0167,
+          47.5
+        ],
+        [
+          -0.8108,
+          53.0347
+        ],
+        [
+          2.1717,
+          61.5125
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 227,3–199,5 miljoner år sedan, Wikidata 214–204. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 227.3–199.5 million years ago, Wikidata 214–204. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 227,3–199,5 Millionen Jahre, Wikidata 214–204. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 227,3–199,5 millones de años, Wikidata 214–204. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 227,3 à 199,5 millions d’années, Wikidata 214 à 204. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "massospondylus",
+      "name": {
+        "sv": "Massospondylus",
+        "en": "Massospondylus",
+        "de": "Massospondylus",
+        "es": "Massospondylus",
+        "fr": "Massospondylus"
+      },
+      "scientificName": "Massospondylus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 237,
+        "youngest": 174.7,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Massospondylus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Afrika. Släktet är känt från cirka 237–174,7 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Massospondylus is a genus in the group Dinosauria. Fossils have been found in Africa. The genus is known from about 237–174.7 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Massospondylus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Afrika gefunden. Die Gattung ist von vor etwa 237 bis 174,7 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Massospondylus es un género del grupo Dinosauria. Se han encontrado fósiles en África. El género se conoce de hace unos 237–174,7 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Massospondylus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Afrique. Le genre est connu d’il y a environ 237 à 174,7 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          28.6231,
+          -28.5094
+        ],
+        [
+          28.9173,
+          -19.8939
+        ],
+        [
+          27.5167,
+          -30.4
+        ],
+        [
+          17.3319,
+          -20.3936
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 237–174,7 miljoner år sedan, Wikidata 200–183. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 237–174.7 million years ago, Wikidata 200–183. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 237–174,7 Millionen Jahre, Wikidata 200–183. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 237–174,7 millones de años, Wikidata 200–183. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 237 à 174,7 millions d’années, Wikidata 200 à 183. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "dilophosaurus",
+      "name": {
+        "sv": "Dilophosaurus",
+        "en": "Dilophosaurus",
+        "de": "Dilophosaurus",
+        "es": "Dilophosaurus",
+        "fr": "Dilophosaurus"
+      },
+      "scientificName": "Dilophosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 201.4,
+        "youngest": 184.2,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Dilophosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Nordamerika och Asien. Släktet är känt från cirka 201,4–184,2 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Dilophosaurus is a genus in the group Dinosauria. Fossils have been found in North America and Asia. The genus is known from about 201.4–184.2 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Dilophosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Nordamerika und Asien gefunden. Die Gattung ist von vor etwa 201,4 bis 184,2 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Dilophosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Norteamérica y Asia. El género se conoce de hace unos 201,4–184,2 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Dilophosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Nord et Asie. Le genre est connu d’il y a environ 201,4 à 184,2 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -110.7014,
+          36.9984
+        ],
+        [
+          79.5333,
+          19.25
+        ]
+      ],
+      "sources": [
+        "pbdb"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "cryolophosaurus",
+      "name": {
+        "sv": "Cryolophosaurus ellioti",
+        "en": "Cryolophosaurus ellioti",
+        "de": "Cryolophosaurus ellioti",
+        "es": "Cryolophosaurus ellioti",
+        "fr": "Cryolophosaurus ellioti"
+      },
+      "scientificName": "Cryolophosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 199.5,
+        "youngest": 184.2,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Cryolophosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Antarktis. Släktet är känt från cirka 199,5–184,2 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Cryolophosaurus is a genus in the group Dinosauria. Fossils have been found in Antarctica. The genus is known from about 199.5–184.2 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Cryolophosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Antarktis gefunden. Die Gattung ist von vor etwa 199,5 bis 184,2 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Cryolophosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Antártida. El género se conoce de hace unos 199,5–184,2 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Cryolophosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Antarctique. Le genre est connu d’il y a environ 199,5 à 184,2 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          166.45,
+          -84.3333
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "allosaurus",
+      "name": {
+        "sv": "Allosaurus",
+        "en": "Allosaurus",
+        "de": "Allosaurus",
+        "es": "Allosaurus",
+        "fr": "Allosaurus"
+      },
+      "scientificName": "Allosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 161.5,
+        "youngest": 137.05,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Allosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Nordamerika och Europa. Släktet är känt från cirka 161,5–137,05 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Allosaurus is a genus in the group Dinosauria. Fossils have been found in North America and Europe. The genus is known from about 161.5–137.05 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Allosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Nordamerika und Europa gefunden. Die Gattung ist von vor etwa 161,5 bis 137,05 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Allosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Norteamérica y Europa. El género se conoce de hace unos 161,5–137,05 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Allosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Nord et Europe. Le genre est connu d’il y a environ 161,5 à 137,05 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -108.12,
+          43.38
+        ],
+        [
+          -9.3342,
+          39.2836
+        ],
+        [
+          10.0678,
+          51.7783
+        ],
+        [
+          6.1599,
+          46.1317
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "diplodocus",
+      "name": {
+        "sv": "Diplodocus",
+        "en": "Diplodocus",
+        "de": "Diplodocus",
+        "es": "Diplodocus",
+        "fr": "Diplodocus"
+      },
+      "scientificName": "Diplodocus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 157.9,
+        "youngest": 143.1,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Diplodocus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Nordamerika. Släktet är känt från cirka 157,9–143,1 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Diplodocus is a genus in the group Dinosauria. Fossils have been found in North America. The genus is known from about 157.9–143.1 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Diplodocus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Nordamerika gefunden. Die Gattung ist von vor etwa 157,9 bis 143,1 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Diplodocus es un género del grupo Dinosauria. Se han encontrado fósiles en Norteamérica. El género se conoce de hace unos 157,9–143,1 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Diplodocus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Nord. Le genre est connu d’il y a environ 157,9 à 143,1 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -109.3006,
+          40.4414
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "stegosaurus",
+      "name": {
+        "sv": "Stegosaurus",
+        "en": "Stegosaurus",
+        "de": "Stegosaurus",
+        "es": "Stegosaurus",
+        "fr": "Stegosaurus"
+      },
+      "scientificName": "Stegosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 161.5,
+        "youngest": 93.9,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Stegosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Nordamerika, Europa och Asien. Släktet är känt från cirka 161,5–93,9 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Stegosaurus is a genus in the group Dinosauria. Fossils have been found in North America, Europe and Asia. The genus is known from about 161.5–93.9 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Stegosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Nordamerika, Europa und Asien gefunden. Die Gattung ist von vor etwa 161,5 bis 93,9 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Stegosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Norteamérica, Europa y Asia. El género se conoce de hace unos 161,5–93,9 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Stegosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Nord, Europe et Asie. Le genre est connu d’il y a environ 161,5 à 93,9 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -109.3006,
+          40.4414
+        ],
+        [
+          -9.2,
+          39.17
+        ],
+        [
+          103.7822,
+          35.7944
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 161,5–93,9 miljoner år sedan, Wikidata 155–150. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 161.5–93.9 million years ago, Wikidata 155–150. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 161,5–93,9 Millionen Jahre, Wikidata 155–150. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 161,5–93,9 millones de años, Wikidata 155–150. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 161,5 à 93,9 millions d’années, Wikidata 155 à 150. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "giraffatitan",
+      "name": {
+        "sv": "Giraffatitan",
+        "en": "Giraffatitan",
+        "de": "Giraffatitan",
+        "es": "Giraffatitan",
+        "fr": "Giraffatitan"
+      },
+      "scientificName": "Giraffatitan",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 161.5,
+        "youngest": 143.1,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Giraffatitan är ett släkte inom gruppen Dinosauria. Fossil har hittats i Afrika. Släktet är känt från cirka 161,5–143,1 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Giraffatitan is a genus in the group Dinosauria. Fossils have been found in Africa. The genus is known from about 161.5–143.1 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Giraffatitan ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Afrika gefunden. Die Gattung ist von vor etwa 161,5 bis 143,1 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Giraffatitan es un género del grupo Dinosauria. Se han encontrado fósiles en África. El género se conoce de hace unos 161,5–143,1 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Giraffatitan est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Afrique. Le genre est connu d’il y a environ 161,5 à 143,1 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          39.229,
+          -9.6755
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 161,5–143,1 miljoner år sedan, Wikidata 150–145. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 161.5–143.1 million years ago, Wikidata 150–145. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 161,5–143,1 Millionen Jahre, Wikidata 150–145. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 161,5–143,1 millones de años, Wikidata 150–145. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 161,5 à 143,1 millions d’années, Wikidata 150 à 145. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "kentrosaurus",
+      "name": {
+        "sv": "Kentrosaurus",
+        "en": "Kentrosaurus",
+        "de": "Kentrosaurus",
+        "es": "Kentrosaurus",
+        "fr": "Kentrosaurus"
+      },
+      "scientificName": "Kentrosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 161.5,
+        "youngest": 143.1,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Kentrosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Afrika. Släktet är känt från cirka 161,5–143,1 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Kentrosaurus is a genus in the group Dinosauria. Fossils have been found in Africa. The genus is known from about 161.5–143.1 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Kentrosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Afrika gefunden. Die Gattung ist von vor etwa 161,5 bis 143,1 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Kentrosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en África. El género se conoce de hace unos 161,5–143,1 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Kentrosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Afrique. Le genre est connu d’il y a environ 161,5 à 143,1 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          39.2138,
+          -9.6799
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "mamenchisaurus",
+      "name": {
+        "sv": "Mamenchisaurus",
+        "en": "Mamenchisaurus",
+        "de": "Mamenchisaurus",
+        "es": "Mamenchisaurus",
+        "fr": "Mamenchisaurus"
+      },
+      "scientificName": "Mamenchisaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 168.2,
+        "youngest": 113.2,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Mamenchisaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Asien. Släktet är känt från cirka 168,2–113,2 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Mamenchisaurus is a genus in the group Dinosauria. Fossils have been found in Asia. The genus is known from about 168.2–113.2 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Mamenchisaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Asien gefunden. Die Gattung ist von vor etwa 168,2 bis 113,2 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Mamenchisaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Asia. El género se conoce de hace unos 168,2–113,2 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Mamenchisaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Asie. Le genre est connu d’il y a environ 168,2 à 113,2 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          90.0483,
+          44.8039
+        ],
+        [
+          95.7917,
+          44.1333
+        ],
+        [
+          104.4333,
+          16.2667
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "archaeopteryx",
+      "name": {
+        "sv": "Archaeopteryx",
+        "en": "Archaeopteryx",
+        "de": "Archaeopteryx",
+        "es": "Archaeopteryx",
+        "fr": "Archaeopteryx"
+      },
+      "scientificName": "Archaeopteryx",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 149.2,
+        "youngest": 121.4,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Archaeopteryx är ett släkte inom gruppen Dinosauria. Fossil har hittats i Europa. Släktet är känt från cirka 149,2–121,4 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Archaeopteryx is a genus in the group Dinosauria. Fossils have been found in Europe. The genus is known from about 149.2–121.4 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Archaeopteryx ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Europa gefunden. Die Gattung ist von vor etwa 149,2 bis 121,4 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Archaeopteryx es un género del grupo Dinosauria. Se han encontrado fósiles en Europa. El género se conoce de hace unos 149,2–121,4 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Archaeopteryx est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Europe. Le genre est connu d’il y a environ 149,2 à 121,4 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          11.2031,
+          48.9939
+        ],
+        [
+          -1.8853,
+          40.2244
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 149,2–121,4 miljoner år sedan, Wikidata 150,8–148,5. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 149.2–121.4 million years ago, Wikidata 150.8–148.5. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 149,2–121,4 Millionen Jahre, Wikidata 150,8–148,5. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 149,2–121,4 millones de años, Wikidata 150,8–148,5. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 149,2 à 121,4 millions d’années, Wikidata 150,8 à 148,5. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "compsognathus",
+      "name": {
+        "sv": "Compsognathus",
+        "en": "Compsognathus",
+        "de": "Compsognathus",
+        "es": "Compsognathus",
+        "fr": "Compsognathus"
+      },
+      "scientificName": "Compsognathus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 154.8,
+        "youngest": 145.06,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Compsognathus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Europa. Släktet är känt från cirka 154,8–145,06 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Compsognathus is a genus in the group Dinosauria. Fossils have been found in Europe. The genus is known from about 154.8–145.06 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Compsognathus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Europa gefunden. Die Gattung ist von vor etwa 154,8 bis 145,06 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Compsognathus es un género del grupo Dinosauria. Se han encontrado fósiles en Europa. El género se conoce de hace unos 154,8–145,06 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Compsognathus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Europe. Le genre est connu d’il y a environ 154,8 à 145,06 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          6.3731,
+          43.705
+        ],
+        [
+          11.9831,
+          49.0247
+        ],
+        [
+          -8.8,
+          39.7
+        ]
+      ],
+      "sources": [
+        "pbdb"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "rhamphorhynchus",
+      "name": {
+        "sv": "Rhamphorhynchus",
+        "en": "Rhamphorhynchus",
+        "de": "Rhamphorhynchus",
+        "es": "Rhamphorhynchus",
+        "fr": "Rhamphorhynchus"
+      },
+      "scientificName": "Rhamphorhynchus",
+      "group": "Pterosauria",
+      "span": {
+        "oldest": 159,
+        "youngest": 143.1,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Rhamphorhynchus är ett släkte inom gruppen Pterosauria. Fossil har hittats i Europa och Afrika. Släktet är känt från cirka 159–143,1 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Rhamphorhynchus is a genus in the group Pterosauria. Fossils have been found in Europe and Africa. The genus is known from about 159–143.1 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Rhamphorhynchus ist eine Gattung innerhalb der Gruppe Pterosauria. Fossilien wurden in Europa und Afrika gefunden. Die Gattung ist von vor etwa 159 bis 143,1 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Rhamphorhynchus es un género del grupo Pterosauria. Se han encontrado fósiles en Europa y África. El género se conoce de hace unos 159–143,1 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Rhamphorhynchus est un genre du groupe Pterosauria. Des fossiles ont été trouvés en Europe et Afrique. Le genre est connu d’il y a environ 159 à 143,1 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          11.5847,
+          48.9183
+        ],
+        [
+          -8.9539,
+          39.9092
+        ],
+        [
+          39.2284,
+          -9.7046
+        ],
+        [
+          -2.0805,
+          50.5954
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "ichthyosaurus",
+      "name": {
+        "sv": "Ichthyosaurus",
+        "en": "Ichthyosaurus",
+        "de": "Ichthyosaurus",
+        "es": "Ichthyosaurus",
+        "fr": "Ichthyosaurus"
+      },
+      "scientificName": "Ichthyosaurus",
+      "group": "Ichthyosauria",
+      "span": {
+        "oldest": 227.3,
+        "youngest": 100.5,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Ichthyosaurus är ett släkte inom gruppen Ichthyosauria. Fossil har hittats i Sydamerika, Nordamerika, Europa och Asien. Släktet är känt från cirka 227,3–100,5 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Ichthyosaurus is a genus in the group Ichthyosauria. Fossils have been found in South America, North America, Europe and Asia. The genus is known from about 227.3–100.5 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Ichthyosaurus ist eine Gattung innerhalb der Gruppe Ichthyosauria. Fossilien wurden in Südamerika, Nordamerika, Europa und Asien gefunden. Die Gattung ist von vor etwa 227,3 bis 100,5 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Ichthyosaurus es un género del grupo Ichthyosauria. Se han encontrado fósiles en Sudamérica, Norteamérica, Europa y Asia. El género se conoce de hace unos 227,3–100,5 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Ichthyosaurus est un genre du groupe Ichthyosauria. Des fossiles ont été trouvés en Amérique du Sud, Amérique du Nord, Europe et Asie. Le genre est connu d’il y a environ 227,3 à 100,5 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -0.7,
+          54.5333
+        ],
+        [
+          -0.51,
+          49.035
+        ],
+        [
+          -69.94,
+          -28.2
+        ],
+        [
+          -124.4044,
+          42.5919
+        ],
+        [
+          9.51,
+          48.63
+        ]
+      ],
+      "sources": [
+        "pbdb"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "yutyrannus",
+      "name": {
+        "sv": "Yutyrannus",
+        "en": "Yutyrannus",
+        "de": "Yutyrannus",
+        "es": "Yutyrannus",
+        "fr": "Yutyrannus"
+      },
+      "scientificName": "Yutyrannus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 125.77,
+        "youngest": 119.57,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Yutyrannus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Asien. Släktet är känt från cirka 125,77–119,57 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Yutyrannus is a genus in the group Dinosauria. Fossils have been found in Asia. The genus is known from about 125.77–119.57 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Yutyrannus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Asien gefunden. Die Gattung ist von vor etwa 125,77 bis 119,57 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Yutyrannus es un género del grupo Dinosauria. Se han encontrado fósiles en Asia. El género se conoce de hace unos 125,77–119,57 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Yutyrannus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Asie. Le genre est connu d’il y a environ 125,77 à 119,57 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          120.7561,
+          41.4697
+        ]
+      ],
+      "sources": [
+        "pbdb"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "psittacosaurus",
+      "name": {
+        "sv": "Psittacosaurus",
+        "en": "Psittacosaurus",
+        "de": "Psittacosaurus",
+        "es": "Psittacosaurus",
+        "fr": "Psittacosaurus"
+      },
+      "scientificName": "Psittacosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 137.05,
+        "youngest": 100.5,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Psittacosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Asien. Släktet är känt från cirka 137,05–100,5 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Psittacosaurus is a genus in the group Dinosauria. Fossils have been found in Asia. The genus is known from about 137.05–100.5 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Psittacosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Asien gefunden. Die Gattung ist von vor etwa 137,05 bis 100,5 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Psittacosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Asia. El género se conoce de hace unos 137,05–100,5 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Psittacosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Asie. Le genre est connu d’il y a environ 137,05 à 100,5 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          97.9667,
+          41.4667
+        ],
+        [
+          101.7339,
+          45.395
+        ],
+        [
+          87.9578,
+          55.9033
+        ],
+        [
+          102.9333,
+          16.3833
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 137,05–100,5 miljoner år sedan, Wikidata 126–101. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 137.05–100.5 million years ago, Wikidata 126–101. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 137,05–100,5 Millionen Jahre, Wikidata 126–101. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 137,05–100,5 millones de años, Wikidata 126–101. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 137,05 à 100,5 millions d’années, Wikidata 126 à 101. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "iguanodon",
+      "name": {
+        "sv": "Iguanodon",
+        "en": "Iguanodon",
+        "de": "Iguanodon",
+        "es": "Iguanodon",
+        "fr": "Iguanodon"
+      },
+      "scientificName": "Iguanodon",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 154.8,
+        "youngest": 66,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Iguanodon är ett släkte inom gruppen Dinosauria. Fossil har hittats i Nordamerika, Europa, Afrika och Asien. Släktet är känt från cirka 154,8–66 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Iguanodon is a genus in the group Dinosauria. Fossils have been found in North America, Europe, Africa and Asia. The genus is known from about 154.8–66 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Iguanodon ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Nordamerika, Europa, Afrika und Asien gefunden. Die Gattung ist von vor etwa 154,8 bis 66 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Iguanodon es un género del grupo Dinosauria. Se han encontrado fósiles en Norteamérica, Europa, África y Asia. El género se conoce de hace unos 154,8–66 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Iguanodon est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Nord, Europe, Afrique et Asie. Le genre est connu d’il y a environ 154,8 à 66 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          0.2,
+          52.1167
+        ],
+        [
+          -0.1433,
+          40.5917
+        ],
+        [
+          9.1103,
+          52.2606
+        ],
+        [
+          1.6051,
+          50.781
+        ],
+        [
+          -9.3833,
+          38.8
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 154,8–66 miljoner år sedan, Wikidata 126–122. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 154.8–66 million years ago, Wikidata 126–122. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 154,8–66 Millionen Jahre, Wikidata 126–122. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 154,8–66 millones de años, Wikidata 126–122. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 154,8 à 66 millions d’années, Wikidata 126 à 122. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "spinosaurus",
+      "name": {
+        "sv": "Spinosaurus",
+        "en": "Spinosaurus",
+        "de": "Spinosaurus",
+        "es": "Spinosaurus",
+        "fr": "Spinosaurus"
+      },
+      "scientificName": "Spinosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 125.77,
+        "youngest": 72.2,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Spinosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Afrika. Släktet är känt från cirka 125,77–72,2 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Spinosaurus is a genus in the group Dinosauria. Fossils have been found in Africa. The genus is known from about 125.77–72.2 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Spinosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Afrika gefunden. Die Gattung ist von vor etwa 125,77 bis 72,2 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Spinosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en África. El género se conoce de hace unos 125,77–72,2 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Spinosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Afrique. Le genre est connu d’il y a environ 125,77 à 72,2 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -4.8369,
+          30.5057
+        ],
+        [
+          28.9148,
+          28.4311
+        ],
+        [
+          5.6167,
+          17.9333
+        ],
+        [
+          -2.4257,
+          31.5549
+        ],
+        [
+          10.2558,
+          33.1729
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 125,77–72,2 miljoner år sedan, Wikidata 130,03–93,5. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 125.77–72.2 million years ago, Wikidata 130.03–93.5. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 125,77–72,2 Millionen Jahre, Wikidata 130,03–93,5. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 125,77–72,2 millones de años, Wikidata 130,03–93,5. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 125,77 à 72,2 millions d’années, Wikidata 130,03 à 93,5. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "giganotosaurus",
+      "name": {
+        "sv": "Giganotosaurus",
+        "en": "Giganotosaurus",
+        "de": "Giganotosaurus",
+        "es": "Giganotosaurus carolinii",
+        "fr": "Giganotosaurus"
+      },
+      "scientificName": "Giganotosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 113.2,
+        "youngest": 106.3,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Giganotosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Sydamerika. Släktet är känt från cirka 113,2–106,3 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Giganotosaurus is a genus in the group Dinosauria. Fossils have been found in South America. The genus is known from about 113.2–106.3 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Giganotosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Südamerika gefunden. Die Gattung ist von vor etwa 113,2 bis 106,3 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Giganotosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Sudamérica. El género se conoce de hace unos 113,2–106,3 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Giganotosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Sud. Le genre est connu d’il y a environ 113,2 à 106,3 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -68.75,
+          -39.5164
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 113,2–106,3 miljoner år sedan, Wikidata 98–97. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 113.2–106.3 million years ago, Wikidata 98–97. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 113,2–106,3 Millionen Jahre, Wikidata 98–97. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 113,2–106,3 millones de años, Wikidata 98–97. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 113,2 à 106,3 millions d’années, Wikidata 98 à 97. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "argentinosaurus",
+      "name": {
+        "sv": "Argentinosaurus",
+        "en": "Argentinosaurus",
+        "de": "Argentinosaurus",
+        "es": "Argentinosaurus",
+        "fr": "Argentinosaurus"
+      },
+      "scientificName": "Argentinosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 110.1,
+        "youngest": 106.3,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Argentinosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Sydamerika. Släktet är känt från cirka 110,1–106,3 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Argentinosaurus is a genus in the group Dinosauria. Fossils have been found in South America. The genus is known from about 110.1–106.3 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Argentinosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Südamerika gefunden. Die Gattung ist von vor etwa 110,1 bis 106,3 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Argentinosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Sudamérica. El género se conoce de hace unos 110,1–106,3 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Argentinosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Sud. Le genre est connu d’il y a environ 110,1 à 106,3 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -69.06,
+          -38.9167
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 110,1–106,3 miljoner år sedan, Wikidata 9,6–9,2. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 110.1–106.3 million years ago, Wikidata 9.6–9.2. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 110,1–106,3 Millionen Jahre, Wikidata 9,6–9,2. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 110,1–106,3 millones de años, Wikidata 9,6–9,2. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 110,1 à 106,3 millions d’années, Wikidata 9,6 à 9,2. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "muttaburrasaurus",
+      "name": {
+        "sv": "Muttaburrasaurus",
+        "en": "Muttaburrasaurus",
+        "de": "Muttaburrasaurus",
+        "es": "Muttaburrasaurus",
+        "fr": "Muttaburrasaurus"
+      },
+      "scientificName": "Muttaburrasaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 106.3,
+        "youngest": 93.9,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Muttaburrasaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Oceanien. Släktet är känt från cirka 106,3–93,9 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Muttaburrasaurus is a genus in the group Dinosauria. Fossils have been found in Oceania. The genus is known from about 106.3–93.9 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Muttaburrasaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Ozeanien gefunden. Die Gattung ist von vor etwa 106,3 bis 93,9 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Muttaburrasaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Oceanía. El género se conoce de hace unos 106,3–93,9 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Muttaburrasaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Océanie. Le genre est connu d’il y a environ 106,3 à 93,9 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          143.8,
+          -20.8833
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "leaellynasaura",
+      "name": {
+        "sv": "Leaellynasaura",
+        "en": "Leaellynasaura",
+        "de": "Leaellynasaura",
+        "es": "Leaellynasaura",
+        "fr": "Leaellynasaura"
+      },
+      "scientificName": "Leaellynasaura",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 113.2,
+        "youngest": 110.1,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Leaellynasaura är ett släkte inom gruppen Dinosauria. Fossil har hittats i Oceanien. Släktet är känt från cirka 113,2–110,1 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Leaellynasaura is a genus in the group Dinosauria. Fossils have been found in Oceania. The genus is known from about 113.2–110.1 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Leaellynasaura ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Ozeanien gefunden. Die Gattung ist von vor etwa 113,2 bis 110,1 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Leaellynasaura es un género del grupo Dinosauria. Se han encontrado fósiles en Oceanía. El género se conoce de hace unos 113,2–110,1 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Leaellynasaura est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Océanie. Le genre est connu d’il y a environ 113,2 à 110,1 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          143.4039,
+          -38.7814
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "deinonychus",
+      "name": {
+        "sv": "Deinonychus",
+        "en": "Deinonychus",
+        "de": "Deinonychus",
+        "es": "Deinonychus",
+        "fr": "Deinonychus"
+      },
+      "scientificName": "Deinonychus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 143.1,
+        "youngest": 93.9,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Deinonychus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Sydamerika och Nordamerika. Släktet är känt från cirka 143,1–93,9 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Deinonychus is a genus in the group Dinosauria. Fossils have been found in South America and North America. The genus is known from about 143.1–93.9 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Deinonychus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Südamerika und Nordamerika gefunden. Die Gattung ist von vor etwa 143,1 bis 93,9 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Deinonychus es un género del grupo Dinosauria. Se han encontrado fósiles en Sudamérica y Norteamérica. El género se conoce de hace unos 143,1–93,9 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Deinonychus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Sud et Amérique du Nord. Le genre est connu d’il y a environ 143,1 à 93,9 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -76.8689,
+          39.0706
+        ],
+        [
+          -38.3167,
+          -6.7333
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 143,1–93,9 miljoner år sedan, Wikidata 115–108. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 143.1–93.9 million years ago, Wikidata 115–108. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 143,1–93,9 Millionen Jahre, Wikidata 115–108. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 143,1–93,9 millones de años, Wikidata 115–108. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 143,1 à 93,9 millions d’années, Wikidata 115 à 108. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "velociraptor",
+      "name": {
+        "sv": "Velociraptor",
+        "en": "Velociraptor",
+        "de": "Velociraptor",
+        "es": "Velociraptor",
+        "fr": "Velociraptor"
+      },
+      "scientificName": "Velociraptor",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 89.8,
+        "youngest": 66,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Velociraptor är ett släkte inom gruppen Dinosauria. Fossil har hittats i Nordamerika och Asien. Släktet är känt från cirka 89,8–66 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Velociraptor is a genus in the group Dinosauria. Fossils have been found in North America and Asia. The genus is known from about 89.8–66 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Velociraptor ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Nordamerika und Asien gefunden. Die Gattung ist von vor etwa 89,8 bis 66 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Velociraptor es un género del grupo Dinosauria. Se han encontrado fósiles en Norteamérica y Asia. El género se conoce de hace unos 89,8–66 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Velociraptor est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Nord et Asie. Le genre est connu d’il y a environ 89,8 à 66 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          103.3333,
+          44.25
+        ],
+        [
+          106.7239,
+          41.7881
+        ],
+        [
+          68.535,
+          42.761
+        ],
+        [
+          -111.5246,
+          50.7272
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 89,8–66 miljoner år sedan, Wikidata 75–71. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 89.8–66 million years ago, Wikidata 75–71. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 89,8–66 Millionen Jahre, Wikidata 75–71. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 89,8–66 millones de años, Wikidata 75–71. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 89,8 à 66 millions d’années, Wikidata 75 à 71. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "tyrannosaurus",
+      "name": {
+        "sv": "Tyrannosaurus",
+        "en": "Tyrannosaurus",
+        "de": "Tyrannosaurus",
+        "es": "Tyrannosaurus",
+        "fr": "Tyrannosaurus"
+      },
+      "scientificName": "Tyrannosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 83.6,
+        "youngest": 66,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Tyrannosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Nordamerika. Släktet är känt från cirka 83,6–66 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Tyrannosaurus is a genus in the group Dinosauria. Fossils have been found in North America. The genus is known from about 83.6–66 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Tyrannosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Nordamerika gefunden. Die Gattung ist von vor etwa 83,6 bis 66 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Tyrannosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Norteamérica. El género se conoce de hace unos 83,6–66 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Tyrannosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Nord. Le genre est connu d’il y a environ 83,6 à 66 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -104.4565,
+          43.4896
+        ],
+        [
+          -113.0289,
+          51.9064
+        ],
+        [
+          -109.0,
+          31.0
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 83,6–66 miljoner år sedan, Wikidata 68–66. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 83.6–66 million years ago, Wikidata 68–66. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 83,6–66 Millionen Jahre, Wikidata 68–66. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 83,6–66 millones de años, Wikidata 68–66. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 83,6 à 66 millions d’années, Wikidata 68 à 66. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "triceratops",
+      "name": {
+        "sv": "Triceratops",
+        "en": "Triceratops",
+        "de": "Triceratops",
+        "es": "Triceratops",
+        "fr": "Triceratops"
+      },
+      "scientificName": "Triceratops",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 83.6,
+        "youngest": 66,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Triceratops är ett släkte inom gruppen Dinosauria. Fossil har hittats i Nordamerika. Släktet är känt från cirka 83,6–66 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Triceratops is a genus in the group Dinosauria. Fossils have been found in North America. The genus is known from about 83.6–66 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Triceratops ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Nordamerika gefunden. Die Gattung ist von vor etwa 83,6 bis 66 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Triceratops es un género del grupo Dinosauria. Se han encontrado fósiles en Norteamérica. El género se conoce de hace unos 83,6–66 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Triceratops est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Amérique du Nord. Le genre est connu d’il y a environ 83,6 à 66 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -104.0211,
+          46.4664
+        ],
+        [
+          -106.5966,
+          49.0361
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 83,6–66 miljoner år sedan, Wikidata 68–65. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 83.6–66 million years ago, Wikidata 68–65. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 83,6–66 Millionen Jahre, Wikidata 68–65. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 83,6–66 millones de años, Wikidata 68–65. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 83,6 à 66 millions d’années, Wikidata 68 à 65. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "majungasaurus",
+      "name": {
+        "sv": "Majungasaurus",
+        "en": "Majungasaurus",
+        "de": "Majungasaurus",
+        "es": "Majungasaurus",
+        "fr": "Majungasaurus"
+      },
+      "scientificName": "Majungasaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 72.2,
+        "youngest": 66,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Majungasaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Afrika. Släktet är känt från cirka 72,2–66 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Majungasaurus is a genus in the group Dinosauria. Fossils have been found in Africa. The genus is known from about 72.2–66 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Majungasaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Afrika gefunden. Die Gattung ist von vor etwa 72,2 bis 66 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Majungasaurus es un género del grupo Dinosauria. Se han encontrado fósiles en África. El género se conoce de hace unos 72,2–66 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Majungasaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Afrique. Le genre est connu d’il y a environ 72,2 à 66 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          46.5822,
+          -15.9078
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "therizinosaurus",
+      "name": {
+        "sv": "Therizinosaurus",
+        "en": "Therizinosaurus",
+        "de": "Therizinosaurus",
+        "es": "Therizinosaurus",
+        "fr": "Therizinosaurus"
+      },
+      "scientificName": "Therizinosaurus",
+      "group": "Dinosauria",
+      "span": {
+        "oldest": 72.2,
+        "youngest": 66,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Therizinosaurus är ett släkte inom gruppen Dinosauria. Fossil har hittats i Asien. Släktet är känt från cirka 72,2–66 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Therizinosaurus is a genus in the group Dinosauria. Fossils have been found in Asia. The genus is known from about 72.2–66 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Therizinosaurus ist eine Gattung innerhalb der Gruppe Dinosauria. Fossilien wurden in Asien gefunden. Die Gattung ist von vor etwa 72,2 bis 66 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Therizinosaurus es un género del grupo Dinosauria. Se han encontrado fósiles en Asia. El género se conoce de hace unos 72,2–66 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Therizinosaurus est un genre du groupe Dinosauria. Des fossiles ont été trouvés en Asie. Le genre est connu d’il y a environ 72,2 à 66 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          101.275,
+          43.4917
+        ]
+      ],
+      "sources": [
+        "pbdb"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "pteranodon",
+      "name": {
+        "sv": "Pteranodon",
+        "en": "Pteranodon",
+        "de": "Pteranodon",
+        "es": "Pteranodon",
+        "fr": "Pteranodon"
+      },
+      "scientificName": "Pteranodon",
+      "group": "Pterosauria",
+      "span": {
+        "oldest": 89.8,
+        "youngest": 72.2,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Pteranodon är ett släkte inom gruppen Pterosauria. Fossil har hittats i Nordamerika. Släktet är känt från cirka 89,8–72,2 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Pteranodon is a genus in the group Pterosauria. Fossils have been found in North America. The genus is known from about 89.8–72.2 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Pteranodon ist eine Gattung innerhalb der Gruppe Pterosauria. Fossilien wurden in Nordamerika gefunden. Die Gattung ist von vor etwa 89,8 bis 72,2 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Pteranodon es un género del grupo Pterosauria. Se han encontrado fósiles en Norteamérica. El género se conoce de hace unos 89,8–72,2 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Pteranodon est un genre du groupe Pterosauria. Des fossiles ont été trouvés en Amérique du Nord. Le genre est connu d’il y a environ 89,8 à 72,2 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -100.8667,
+          38.8
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "elasmosaurus",
+      "name": {
+        "sv": "Elasmosaurus",
+        "en": "Elasmosaurus",
+        "de": "Elasmosaurus",
+        "es": "Elasmosaurus",
+        "fr": "Elasmosaurus"
+      },
+      "scientificName": "Elasmosaurus",
+      "group": "Plesiosauria",
+      "span": {
+        "oldest": 93.9,
+        "youngest": 72.2,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Elasmosaurus är ett släkte inom gruppen Plesiosauria. Fossil har hittats i Nordamerika och Asien. Släktet är känt från cirka 93,9–72,2 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Elasmosaurus is a genus in the group Plesiosauria. Fossils have been found in North America and Asia. The genus is known from about 93.9–72.2 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Elasmosaurus ist eine Gattung innerhalb der Gruppe Plesiosauria. Fossilien wurden in Nordamerika und Asien gefunden. Die Gattung ist von vor etwa 93,9 bis 72,2 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Elasmosaurus es un género del grupo Plesiosauria. Se han encontrado fósiles en Norteamérica y Asia. El género se conoce de hace unos 93,9–72,2 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Elasmosaurus est un genre du groupe Plesiosauria. Des fossiles ont été trouvés en Amérique du Nord et Asie. Le genre est connu d’il y a environ 93,9 à 72,2 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          141.8333,
+          43.1667
+        ],
+        [
+          -101.3738,
+          39.0134
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 93,9–72,2 miljoner år sedan, Wikidata 80,5–72,1. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 93.9–72.2 million years ago, Wikidata 80.5–72.1. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 93,9–72,2 Millionen Jahre, Wikidata 80,5–72,1. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 93,9–72,2 millones de años, Wikidata 80,5–72,1. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 93,9 à 72,2 millions d’années, Wikidata 80,5 à 72,1. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "mosasaurus",
+      "name": {
+        "sv": "Mosasaurus",
+        "en": "Mosasaurus",
+        "de": "Mosasaurus",
+        "es": "Mosasaurus",
+        "fr": "Mosasaurus"
+      },
+      "scientificName": "Mosasaurus",
+      "group": "Mosasauridae",
+      "span": {
+        "oldest": 100.5,
+        "youngest": 61.66,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Mosasaurus är ett släkte inom gruppen Mosasauridae. Fossil har hittats i Sydamerika, Nordamerika, Europa, Afrika, Asien, Oceanien och Antarktis. Släktet är känt från cirka 100,5–61,66 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Mosasaurus is a genus in the group Mosasauridae. Fossils have been found in South America, North America, Europe, Africa, Asia, Oceania and Antarctica. The genus is known from about 100.5–61.66 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Mosasaurus ist eine Gattung innerhalb der Gruppe Mosasauridae. Fossilien wurden in Südamerika, Nordamerika, Europa, Afrika, Asien, Ozeanien und Antarktis gefunden. Die Gattung ist von vor etwa 100,5 bis 61,66 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Mosasaurus es un género del grupo Mosasauridae. Se han encontrado fósiles en Sudamérica, Norteamérica, Europa, África, Asia, Oceanía y Antártida. El género se conoce de hace unos 100,5–61,66 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Mosasaurus est un genre du groupe Mosasauridae. Des fossiles ont été trouvés en Amérique du Sud, Amérique du Nord, Europe, Afrique, Asie, Océanie et Antarctique. Le genre est connu d’il y a environ 100,5 à 61,66 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -88.4925,
+          33.5125
+        ],
+        [
+          37.6667,
+          34.3333
+        ],
+        [
+          -6.6333,
+          32.8833
+        ],
+        [
+          21.9667,
+          51.3333
+        ],
+        [
+          5.6833,
+          50.8167
+        ]
+      ],
+      "sources": [
+        "pbdb",
+        "wikidata"
+      ],
+      "review": "source-checked",
+      "note": {
+        "sv": "Källorna skiljer sig: PBDB anger cirka 100,5–61,66 miljoner år sedan, Wikidata 82–65. PBDB:s spann används.",
+        "en": "The sources differ: PBDB gives about 100.5–61.66 million years ago, Wikidata 82–65. The PBDB span is used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 100,5–61,66 Millionen Jahre, Wikidata 82–65. Verwendet wird die PBDB-Zeitspanne.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 100,5–61,66 millones de años, Wikidata 82–65. Se usa el intervalo de la PBDB.",
+        "fr": "Les sources divergent : la PBDB indique environ 100,5 à 61,66 millions d’années, Wikidata 82 à 65. L’intervalle de la PBDB est utilisé."
+      }
+    },
+    {
+      "id": "paradoxides",
+      "name": {
+        "sv": "Paradoxides",
+        "en": "Paradoxides",
+        "de": "Paradoxides",
+        "es": "Paradoxides",
+        "fr": "Paradoxides"
+      },
+      "scientificName": "Paradoxides",
+      "group": "Trilobita",
+      "span": {
+        "oldest": 516.2,
+        "youngest": 497,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Paradoxides är ett släkte inom gruppen Trilobita. Fossil har hittats i Nordamerika, Europa och Asien. Släktet är känt från cirka 516,2–497 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Paradoxides is a genus in the group Trilobita. Fossils have been found in North America, Europe and Asia. The genus is known from about 516.2–497 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Paradoxides ist eine Gattung innerhalb der Gruppe Trilobita. Fossilien wurden in Nordamerika, Europa und Asien gefunden. Die Gattung ist von vor etwa 516,2 bis 497 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Paradoxides es un género del grupo Trilobita. Se han encontrado fósiles en Norteamérica, Europa y Asia. El género se conoce de hace unos 516,2–497 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Paradoxides est un genre du groupe Trilobita. Des fossiles ont été trouvés en Amérique du Nord, Europe et Asie. Le genre est connu d’il y a environ 516,2 à 497 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          13.9667,
+          49.7833
+        ],
+        [
+          37.75,
+          37.8
+        ],
+        [
+          -1.7667,
+          41.6583
+        ],
+        [
+          -65.6583,
+          45.425
+        ],
+        [
+          -0.2511,
+          47.0856
+        ]
+      ],
+      "sources": [
+        "pbdb"
+      ],
+      "review": "source-checked"
+    },
+    {
+      "id": "olenellus",
+      "name": {
+        "sv": "Olenellus",
+        "en": "Olenellus",
+        "de": "Olenellus",
+        "es": "Olenellus",
+        "fr": "Olenellus"
+      },
+      "scientificName": "Olenellus",
+      "group": "Trilobita",
+      "span": {
+        "oldest": 521,
+        "youngest": 486.85,
+        "table": "2026-06"
+      },
+      "marking": "find",
+      "summary": {
+        "sv": "Olenellus är ett släkte inom gruppen Trilobita. Fossil har hittats i Sydamerika, Nordamerika och Europa. Släktet är känt från cirka 521–486,85 miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.",
+        "en": "Olenellus is a genus in the group Trilobita. Fossils have been found in South America, North America and Europe. The genus is known from about 521–486.85 million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.",
+        "de": "Olenellus ist eine Gattung innerhalb der Gruppe Trilobita. Fossilien wurden in Südamerika, Nordamerika und Europa gefunden. Die Gattung ist von vor etwa 521 bis 486,85 Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.",
+        "es": "Olenellus es un género del grupo Trilobita. Se han encontrado fósiles en Sudamérica, Norteamérica y Europa. El género se conoce de hace unos 521–486,85 millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.",
+        "fr": "Olenellus est un genre du groupe Trilobita. Des fossiles ont été trouvés en Amérique du Sud, Amérique du Nord et Europe. Le genre est connu d’il y a environ 521 à 486,85 millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait."
+      },
+      "findSites": [
+        [
+          -115.4766,
+          34.5411
+        ],
+        [
+          -119.25,
+          52.8333
+        ],
+        [
+          -42.0,
+          82.0
+        ],
+        [
+          15.9467,
+          76.8497
+        ],
+        [
+          -111.9333,
+          30.425
+        ]
+      ],
+      "sources": [
+        "pbdb"
+      ],
+      "review": "source-checked"
+    }
+  ]
+}
