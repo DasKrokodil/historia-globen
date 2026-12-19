@@ -1,0 +1,204 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Gure Arbasoak - Primateak - Posterra.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Gure_Arbasoak_-_Primateak_-_Posterra.jpg",
+   "bytes": 270812,
+   "sha256": "fe380de23cfa2533b4273b318621736a37bc29723e344d273a0634b72ed9ad06",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gure_Arbasoak_-_Primateak_-_Posterra.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Museum of Neandertals in Krapina, sculpture of cave cat.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Museum_of_Neandertals_in_Krapina,_sculpture_of_cave_cat.jpg",
+   "bytes": 399257,
+   "sha256": "c203b55d507743b1b7330f4f7517820c31b0d32ac9972f8a0fe4db871a037b64",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Museum_of_Neandertals_in_Krapina%2C_sculpture_of_cave_cat.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Museum of Neandertals in Krapina, sculpture of cave bear.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Museum_of_Neandertals_in_Krapina,_sculpture_of_cave_bear.jpg",
+   "bytes": 394473,
+   "sha256": "cb1b888f013c6f7fe09b24faf44556d1cec500f2dbc9fc48998acd098a183ee1",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Museum_of_Neandertals_in_Krapina%2C_sculpture_of_cave_bear.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Memoria mundi in the neanderthal.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Memoria_mundi_in_the_neanderthal.jpg",
+   "bytes": 265934,
+   "sha256": "46cdbd4b7549bfebf2110c2d595218e85b6c4d764ce63bfc5f9fc2aac1a7c9e5",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Memoria_mundi_in_the_neanderthal.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Memoria mundi.jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Memoria_mundi.jpg",
+   "bytes": 266268,
+   "sha256": "72c57dfb2062394985b1f5306e70082fc1d399a7237a399d6d2efc8bea9a089c",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Memoria_mundi.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Mettmann, Eidamshauser Straße, Helmut Büchter (3).jpg",
+   "id": "neandertalare",
+   "status": "ok",
+   "fil": "neandertalare__Mettmann,_Eidamshauser_Straße,_Helmut_Büchter_(3).jpg",
+   "bytes": 516110,
+   "sha256": "b8231389e748fa4914ca622056f668d96984a1c556541ceed434665e909155ac",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mettmann%2C_Eidamshauser_Stra%C3%9Fe%2C_Helmut_B%C3%BCchter_%283%29.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Homo sapiens sapiens (Fundort Jebel Irhoud Marokko).jpg",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Homo_sapiens_sapiens_(Fundort_Jebel_Irhoud_Marokko).jpg",
+   "bytes": 403687,
+   "sha256": "9c083c72b31cc7583401d8093d0888199739a1c6cbdb1a662ac16812a24c1d70",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_sapiens_sapiens_%28Fundort_Jebel_Irhoud_Marokko%29.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Modern H. sapiens.jpg",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Modern_H._sapiens.jpg",
+   "bytes": 277696,
+   "sha256": "f9ccec787319af246dcbcc5900373781489ae1bd7c064ed90afb747d57983437",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Modern_H._sapiens.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Sculptural reconstruction of Homo Sapiens from the Kostenki 14 site by M.M. Gerasimov.jpg",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Sculptural_reconstruction_of_Homo_Sapiens_from_the_Kostenki_14_site_by_M.M._Gerasimov.jpg",
+   "bytes": 477642,
+   "sha256": "cd2cc32f21dec8b928f4ae32ab6ba9c58db413d0438c04d42b207911884db508",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sculptural_reconstruction_of_Homo_Sapiens_from_the_Kostenki_14_site_by_M.M._Gerasimov.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Homo sapiens from Jebel Irhoud.jpg",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Homo_sapiens_from_Jebel_Irhoud.jpg",
+   "bytes": 17357,
+   "sha256": "e0670e69f9b9aa49741e21960d8b266fe659d6ed91bbfd1d335a47c21dc7402f",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_sapiens_from_Jebel_Irhoud.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Jebel Irhoud Reconstitution Crane.jpg",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Jebel_Irhoud_Reconstitution_Crane.jpg",
+   "bytes": 34590,
+   "sha256": "e0794d33d9bb350ab704dbd53d2321ab7b48820d926661981f17899486047c19",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jebel_Irhoud_Reconstitution_Crane.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Oldest Homo sapiens skull.webp",
+   "id": "tidig-sapiens",
+   "status": "ok",
+   "fil": "tidig-sapiens__Oldest_Homo_sapiens_skull.webp",
+   "bytes": 41546,
+   "sha256": "3c0f820458fbd53b26b3a0a9f1b788bd5d5986318a09a8d0e57c13aab59dde12",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Oldest_Homo_sapiens_skull.webp?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Homo floresiensis - facial approximation - color 2.jpg",
+   "id": "lb1",
+   "status": "ok",
+   "fil": "lb1__Homo_floresiensis_-_facial_approximation_-_color_2.jpg",
+   "bytes": 159623,
+   "sha256": "f7db481925ef0aa7efba0846ab380cfec159271c7fe115ae3ea28c809d961394",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_floresiensis_-_facial_approximation_-_color_2.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Homo floresiensis - facial approximation - grey 2.jpg",
+   "id": "lb1",
+   "status": "ok",
+   "fil": "lb1__Homo_floresiensis_-_facial_approximation_-_grey_2.jpg",
+   "bytes": 120299,
+   "sha256": "4f33f3b594440b74d4059b93d38e383b3df13a6821a1ab36423d0df4f338b434",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_floresiensis_-_facial_approximation_-_grey_2.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Homo floresiensis - facial approximation - grey 4.jpg",
+   "id": "lb1",
+   "status": "ok",
+   "fil": "lb1__Homo_floresiensis_-_facial_approximation_-_grey_4.jpg",
+   "bytes": 117209,
+   "sha256": "ad9f1adfcdcba6e6485972917d4a99b2cef5882ae653e30e31d503da77e06d4d",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_floresiensis_-_facial_approximation_-_grey_4.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Homo floresiensis - facial approximation - cover 1.jpg",
+   "id": "lb1",
+   "status": "ok",
+   "fil": "lb1__Homo_floresiensis_-_facial_approximation_-_cover_1.jpg",
+   "bytes": 87941,
+   "sha256": "880e3d95d7e90cef285d1416a6b7a798b7613d82541d23832887d208b2d0df95",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_floresiensis_-_facial_approximation_-_cover_1.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Homo floresiensis - facial approximation - grey 3.jpg",
+   "id": "lb1",
+   "status": "ok",
+   "fil": "lb1__Homo_floresiensis_-_facial_approximation_-_grey_3.jpg",
+   "bytes": 117704,
+   "sha256": "0b3062809d675db158f7b5e7914d7cb514c22a49f79fbf795807379ac6381b12",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_floresiensis_-_facial_approximation_-_grey_3.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Homo floresiensis v 2-0.jpg",
+   "id": "lb1",
+   "status": "ok",
+   "fil": "lb1__Homo_floresiensis_v_2-0.jpg",
+   "bytes": 110674,
+   "sha256": "abb58f754c764918d3c3bbbaa0be6889f0995b12e2486f71bdaa6f1f1cc4becc",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_floresiensis_v_2-0.jpg?width=960",
+   "datum": "2026-12-19"
+  }
+ ],
+ "stoppad": null
+}
