@@ -109,6 +109,7 @@
         "indigenous-gov-au-tent-embassy",
         "indigenous-gov-au-uluru-handback",
         "ise-jingu-ritual",
+        "isro-chandrayaan-1",
         "isro-chandrayaan-3",
         "jma-hyogo-nanbu-1995-summary",
         "kaken-ikeya-16k03165-kozushima",
@@ -149,6 +150,12 @@
         "vic-gov-bringing-them-home",
         "wamuseum-hougoumont",
         "wikisource-constitution-empire-of-japan"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, ingen text kopierad (sidan kräver skriftligt tillstånd för kopiering)",
+      "sourceIds": [
+        "cnsa-change-5"
       ]
     },
     {
@@ -2382,6 +2389,7 @@
         "wp-caodaism",
         "wp-cap-haitien",
         "wp-cape-canaveral-space-force-station",
+        "wp-cape-canaveral-space-launch-complex-41",
         "wp-cape-guardafui",
         "wp-cape-route",
         "wp-cape-town",
@@ -2451,10 +2459,12 @@
         "wp-chan-chan",
         "wp-chandela-empire",
         "wp-chandra-dynasty",
+        "wp-chandrayaan-1",
         "wp-chandrayaan-3",
         "wp-changan",
         "wp-changchun-town",
         "wp-change-4",
+        "wp-change-5",
         "wp-changes-in-course-yellow-river",
         "wp-changsha",
         "wp-chankillo",
@@ -2672,6 +2682,7 @@
         "wp-crawford-long",
         "wp-cretan-hieroglyphs",
         "wp-crete-a-pierrot",
+        "wp-crew-dragon-demo-2",
         "wp-cricket-in-india",
         "wp-cricket-in-japan",
         "wp-cricket-in-south-africa",
@@ -4286,6 +4297,7 @@
         "wp-kemari",
         "wp-kene",
         "wp-kennedy-space-center",
+        "wp-kennedy-space-center-launch-complex-39a",
         "wp-kennewick-man",
         "wp-kenya",
         "wp-kepaniwai",
@@ -5094,6 +5106,7 @@
         "wp-nevali-cori",
         "wp-new-britain",
         "wp-new-caledonia",
+        "wp-new-horizons",
         "wp-new-ireland",
         "wp-new-kingdom-egypt",
         "wp-new-laws",
@@ -11150,6 +11163,7 @@
         "nasa-nssdca-mars-2020",
         "nasa-nssdca-mars-pathfinder",
         "nasa-nssdca-msl-curiosity",
+        "nasa-nssdca-new-horizons",
         "nasa-nssdca-opportunity",
         "nasa-nssdca-phoenix",
         "nasa-nssdca-spirit",
@@ -11301,8 +11315,12 @@
       "license": "Public domain i USA enligt NASA:s riktlinjer för media",
       "sourceIds": [
         "nasa-1p-halley",
+        "nasa-blog-crew-dragon-docks",
+        "nasa-chandrayaan-1",
+        "nasa-demo-2-top-10",
         "nasa-hubble-messier-1",
         "nasa-hubble-uppdrag",
+        "nasa-new-horizons",
         "nasa-sts-1",
         "nasa-tunguska-115-ar"
       ]

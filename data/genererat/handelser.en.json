@@ -3444,5 +3444,9 @@
 "mir-skjuts-upp-1986":{"place":{"en":"Baikonur Cosmodrome, Kazakhstan (the launch site)"},"title":{"en":"The space station Mir is launched"},"note":{"title":{"en":"About the date"}}},
 "fem-sonder-moter-halleys-komet-1986":{"place":{"en":"Kourou, French Guiana (the launch site of Giotto)"},"title":{"en":"Five space probes meet Halley’s Comet"}},
 "buran-flyger-en-gang-1988":{"place":{"en":"Baikonur Cosmodrome, Kazakhstan (the launch site)"},"title":{"en":"The Soviet space shuttle Buran flies its only mission"}},
-"voyager-2-passerar-neptunus-1989":{"place":{"en":"Cape Canaveral, Florida, USA (the launch site in 1977)"},"title":{"en":"Voyager 2 flies past Neptune"}}
+"voyager-2-passerar-neptunus-1989":{"place":{"en":"Cape Canaveral, Florida, USA (the launch site in 1977)"},"title":{"en":"Voyager 2 flies past Neptune"}},
+"chandrayaan-1-skjuts-upp-2008":{"place":{"en":"Satish Dhawan Space Centre, Sriharikota, Andhra Pradesh, India (the launch site)"},"title":{"en":"Chandrayaan-1, India’s first Moon probe, is launched"}},
+"new-horizons-flyger-forbi-pluto-2015":{"place":{"en":"Cape Canaveral, Florida, USA (the launch site in 2006)"},"title":{"en":"New Horizons flies past Pluto"}},
+"crew-dragon-demo-2-2020":{"place":{"en":"Launch Complex 39A, Kennedy Space Center, Florida, USA (the launch site)"},"title":{"en":"Crew Dragon Demo-2: first crewed launch from the United States since 2011"}},
+"change-5-hamtar-manprover-2020":{"place":{"en":"Wenchang, Hainan, China (the launch site)"},"title":{"en":"Chang’e 5 brings back samples from the Moon"},"note":{"title":{"en":"About the dates"}}}
 }}

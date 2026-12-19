@@ -3444,5 +3444,9 @@
 "mir-skjuts-upp-1986":{"place":{"de":"Raumfahrtbahnhof Baikonur, Kasachstan (der Startplatz)"},"title":{"de":"Die Raumstation Mir wird gestartet"},"note":{"title":{"de":"Zum Datum"}}},
 "fem-sonder-moter-halleys-komet-1986":{"place":{"de":"Kourou, Französisch-Guayana (der Startplatz von Giotto)"},"title":{"de":"Fünf Raumsonden begegnen dem Halleyschen Kometen"}},
 "buran-flyger-en-gang-1988":{"place":{"de":"Raumfahrtbahnhof Baikonur, Kasachstan (der Startplatz)"},"title":{"de":"Die sowjetische Raumfähre Buran absolviert ihren einzigen Flug"}},
-"voyager-2-passerar-neptunus-1989":{"place":{"de":"Cape Canaveral, Florida, USA (der Startplatz 1977)"},"title":{"de":"Voyager 2 passiert Neptun"}}
+"voyager-2-passerar-neptunus-1989":{"place":{"de":"Cape Canaveral, Florida, USA (der Startplatz 1977)"},"title":{"de":"Voyager 2 passiert Neptun"}},
+"chandrayaan-1-skjuts-upp-2008":{"place":{"de":"Satish Dhawan Space Centre, Sriharikota, Andhra Pradesh, Indien (der Startplatz)"},"title":{"de":"Chandrayaan-1, Indiens erste Mondsonde, wird gestartet"}},
+"new-horizons-flyger-forbi-pluto-2015":{"place":{"de":"Cape Canaveral, Florida, USA (der Startplatz 2006)"},"title":{"de":"New Horizons fliegt an Pluto vorbei"}},
+"crew-dragon-demo-2-2020":{"place":{"de":"Launch Complex 39A, Kennedy Space Center, Florida, USA (der Startplatz)"},"title":{"de":"Crew Dragon Demo-2: erster bemannter Start aus den USA seit 2011"}},
+"change-5-hamtar-manprover-2020":{"place":{"de":"Wenchang, Hainan, China (der Startplatz)"},"title":{"de":"Chang’e 5 bringt Proben vom Mond zurück"},"note":{"title":{"de":"Zu den Daten"}}}
 }}
