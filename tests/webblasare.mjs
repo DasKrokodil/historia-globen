@@ -4445,6 +4445,62 @@ async function run(browser, vp) {
     }
   });
 
+  // #1920: en tur utan krig kan ha egna punkter att ta med sig (pilot: mammuten och pyramiden); övriga turer visar stegens rubriker som förut
+  await check('turkortet: slutkortet för pilotturen visar turens egna punkter med källor och vad vi inte vet (#1920)', async () => {
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      await lp.setViewportSize(page.viewportSize().width <= 760 ? { width: 400, height: 800 } : { width: 1280, height: 800 });
+      const narrowVp = lp.viewportSize().width <= 760;
+      await lp.goto(`${BASE}?ny=1920#t=mammuten-och-pyramiden`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForSelector('#tour-resume:not([hidden])', { timeout: T.step });
+      await lp.click('#tour-resume-restart');
+      const stepIs = n => lp.waitForFunction(x => new RegExp(`^Steg ${x} av 3$`).test(document.getElementById('tour-progress').textContent.trim()), n, { timeout: T.step });
+      // Resans tre uppgifter måste lösas innan Klar: trycka på årsknappen, öppna händelsen och svara rätt (Ullhårsmammutar)
+      await stepIs(1);
+      await lp.click('#tour-task-year');
+      await lp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      await lp.click('#tour-next');
+      await stepIs(2);
+      await lp.waitForSelector('#tour-read', { state: 'visible', timeout: T.step });
+      await lp.click('#tour-read');
+      await lp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
+      if (narrowVp) { await lp.click('#detail [data-close]'); await lp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
+      await lp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      await lp.click('#tour-next');
+      await stepIs(3);
+      if (narrowVp) { await lp.click('#tour-read'); await lp.click('#detail [data-close]'); }
+      await lp.click('#tour-task-choices [data-choice="b"]');
+      await lp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      await lp.click('#tour-next');
+      await lp.waitForSelector('#tour-endcard:not([hidden]) .takeaway-box', { timeout: T.step });
+      const w = await lp.evaluate(() => {
+        const body = document.getElementById('tour-endcard-body');
+        return {
+          title: document.getElementById('tour-title').textContent.trim(), n: body.querySelectorAll('.takeaways li').length,
+          withSource: [...body.querySelectorAll('.takeaways li')].filter(li => li.querySelector('.takeaway-src a')).length,
+          heads: [...body.querySelectorAll('.takeaway-head')].map(h => h.textContent.trim()), list: !!body.querySelector('.tour-recap'),
+          raw: /takeaway\.|undefined|\bnull\b/.test(body.innerText),
+          badge: !!body.querySelector('.tour-badge') && body.querySelector('.tour-badge').getClientRects().length > 0,
+        };
+      });
+      if (w.title !== 'Det viktigaste att ta med sig' || w.list) throw new Error(`rubrik "${w.title}", stegens lista ${w.list}`);
+      if (w.n < 3 || w.withSource !== w.n) throw new Error(`${w.n} punkter, ${w.withSource} med källa`);
+      if (!w.badge) throw new Error('passmärket syns inte över punkterna när alla uppgifter är klara (#2625)');
+      if (w.heads.length < 2 || w.raw) throw new Error(`statusrubriker ${JSON.stringify(w.heads)}, rå nyckel ${w.raw}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return `${w.n} punkter, alla med källa, under ${w.heads.join(' / ')}`;
+    } finally {
+      await lp.close();
+    }
+  });
+
   // #1873: turen om första världskriget. Stegets händelse har en riktig bild, som syns i faktarutan med bildtext och kredit
   // (i bred skärm öppnas faktarutan av steget, i smal skärm med Läs om händelsen)
   await check('turen om första världskriget: faktarutan i steget visar händelsens bild med bildtext och kredit (#1873)', async () => {

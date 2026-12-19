@@ -922,6 +922,10 @@ for tid in (tours_index or {}).get('tours', []):
         for src in c.get('sources', []):
             if src not in src_ids:
                 err(f'{path} (lesson): källan {src} finns inte i sources.json')
+    for i, tk in enumerate(tour.get('takeaways', [])):  # turens egna punkter att ta med sig (#1920): källorna finns
+        for src in tk.get('sources', []):
+            if src not in src_ids:
+                err(f"{path} (takeaways[{i + 1}]): källan {src} finns inte i sources.json")
     for i, step in enumerate(tour.get('steps', [])):
         where = f"{path} (steg {i + 1}, {step.get('id', '?')})"
         if step.get('open') and step['open'] not in ev_ids:
