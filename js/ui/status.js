@@ -34,5 +34,13 @@ export function clearStatus(source) {
   last = { source: '', priority: 0, at: 0 };
 }
 
+/** Tömmer raden oavsett vem som skrev (ett domänbyte, #3779: uppläsningar av människoår ska inte stå kvar i jordens läge). */
+export function clearAnyStatus() {
+  if (!el) return;
+  request++;
+  el.textContent = '';
+  last = { source: '', priority: 0, at: 0 };
+}
+
 /** Bara för tester: nollställer modulen. */
 export function resetStatus() { el = null; request = 0; last = { source: '', priority: 0, at: 0 }; }

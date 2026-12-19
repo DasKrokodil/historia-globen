@@ -129,6 +129,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn bilder --bildbacklogg --push
     python3 tools/hamta_lokalt.py --namn kandidater-afrika --bildkandidater --region Afrika --push
     python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt --push
+    python3 tools/hamta_lokalt.py --namn ljud --original --lista data/utkast/ljud/hamta.txt --push   (ljudklipp, #2628)
     python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
     python3 tools/hamta_lokalt.py --namn artbilder-1 --artbilder --push
     python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
@@ -224,6 +225,15 @@ def filtyp(data):
         return 'tif'
     if data[:5] == b'%PDF-':
         return 'pdf'
+    # Ljud (#2407, #2628): ogg (Vorbis och Opus), mp3, wav (Lingua Libre) och flac. Hämtas med --original och en --lista
+    if data[:4] == b'OggS':
+        return 'ogg'
+    if data[:4] == b'RIFF' and data[8:12] == b'WAVE':
+        return 'wav'
+    if data[:4] == b'fLaC':
+        return 'flac'
+    if data[:3] == b'ID3' or (len(data) > 2 and data[0] == 0xFF and data[1] & 0xE0 == 0xE0 and data[1] & 0x06 != 0):
+        return 'mp3'
     if data[:4] == b'PK\x03\x04':
         return 'zip'  # datafiler som Gazetteers platsnamn (#3735); packas inte upp här
     huvud = data[:2000].lstrip(b'\xef\xbb\xbf \t\r\n').lower()
@@ -2329,6 +2339,10 @@ ALLT_KVAR_MAPP = 'data/utkast/hamta-kvar'
 ALLT_KVAR = [
     ('artbilder-1', ['--artbilder'], 'artbilder: rekonstruktioner och skulpturer av människoarter (#3728, del av #1877)'),
     ('huvudstader-sista', ['--huvudstader', 'kvar', '--stader', '--hela'], 'huvudstäder för de riken som ännu saknar dem (#3074)'),
+    ('krigare-bilder', ['--bildsok', 'krigare-och-vapen'], 'bilder till händelserna i temat Krigare och vapen som saknar bild (#2655, #436)'),
+    ('bildkonst-1', ['--bildsok', 'lantingji-xu-orkidepaviljongen-353,ajantagrottornas-vaggmalningar,bonampaks-vaggmalningar-790,'
+                     'jingdezhen-ugnscentrum-1004,shah-tahmasps-shahnameh-illustreras,yirrkala-barkpetitionerna-1963,'
+                     'fere-seyons-triptyk-etiopien'], 'bilder till bildkonstbatchen som saknar bild (#2652; händelserna finns först när PR #4119 är ihopslagen)'),
 ]
 
 

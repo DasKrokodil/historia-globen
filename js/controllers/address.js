@@ -24,12 +24,14 @@
 //   lyssnas på redan innan startens egen inställning är klar, så att en vy som byts medan ett fokus laddas inte går
 //   förlorad. Vilka lägen som får börja står i lägeskontraktet (MODE_RULES i js/state.js).
 
-import { toJSON, GEOLOGIC_ENABLED } from '../state.js';
+import { toJSON, geologicAllowed } from '../state.js';
 import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, decodeMode, decodeRole, isNewStep, LESSON_MODE } from '../url-state.js';
 import { ui } from '../i18n.js';
 import { imageAliases } from '../layers/images.js';
 
 const POLL_MS = 700;
+/** En länk med d=geologic (#3779): jordens läge har varken tur, lektion, uppdrag eller jämförelse, så de fälten i hashen läses inte. */
+const isGeoLink = hash => geologicAllowed() && new URLSearchParams(String(hash ?? '').replace(/^#/, '')).get('d') === 'geologic';
 
 export function createAddress(app) {
   const { state, globe, timeline, layers, panel, data, views } = app;
@@ -113,6 +115,15 @@ export function createAddress(app) {
       layers.setTag(views?.tags?.[s.tag] ? s.tag : null);
       if (s.filters) panel.setFilters(s.filters.filter(c => allCategories.includes(c)));
       timeline.pause();
+      // Jordens läge (#3777, #3778): en länk med d=geologic sätter domänen och tiden (ma) och rör inget i människans läge; en länk i
+      // människans läge när sidan står i jordens läge byter tillbaka först (domänbytet avslutar fokus, tur och intervall).
+      if (s.domain === 'geologic') {
+        app.store.setDomain('geologic', { ma: s.ma });
+        if (s.camera) { globe.flyTo(s.camera.lat, s.camera.lon, 600); globe.setZoom(s.camera.zoom); }
+        app.refresh();
+        return found;
+      }
+      if (state.domain === 'geologic') app.store.setDomain('human');
       // Tidsintervallet (#755): en adress med y2 och utan fokus väljer intervallet, annars stängs ett valt intervall
       const wantRange = s.yearEnd != null && !s.focus;
       // Jämförelsen (#3550) hör till en vy utan fokus och utan intervall; annars lämnas den
@@ -210,11 +221,12 @@ export function createAddress(app) {
       // Bakåt ut ur lektionen ska kunna öppna jakten igen
       const followMission = () => {
         // Elevuppdraget följer adressen: Bakåt till innan jakten avslutar den, Framåt startar den igen (#741)
-        const m = decodeMission(location.hash);
+        const m = isGeoLink(location.hash) ? null : decodeMission(location.hash);
         if (m && m !== mission()) app.hunt?.start(m);
         else if (!m && app.hunt?.active) app.hunt.end(false);
       };
-      const tl = decodeTour(location.hash), lessonWanted = !!decodeMode(location.hash);
+      const geo = isGeoLink(location.hash);
+      const tl = geo ? null : decodeTour(location.hash), lessonWanted = !geo && !!decodeMode(location.hash);
       const found = [];
       if (tl) {
         const mine = ++version; // turen tar över från en inställning som pågår
@@ -224,17 +236,19 @@ export function createAddress(app) {
       }
       if (app.tour?.active) app.tour.end(); // tar lektionsläget med sig (js/ui/tour.js)
       followMission();
-      const t = decodeHash(location.hash, { geologic: GEOLOGIC_ENABLED });
+      const t = decodeHash(location.hash, { geologic: geologicAllowed() });
       if (t) apply(t).then(more => { if (more) announce(location.hash, location.search, [...found, ...more]); });
       else { done = ++version; settle(); announce(location.hash, location.search, found); }
     });
     // Länken som den var när sidan öppnades: adressen skrivs om längre ner, och felkanalen ska läsa den ursprungliga
     const hash = location.hash, query = location.search;
     // En tur i länken går före en delad vy; finns turen inte läses resten av länken som vanligt
-    const tl = read ? decodeTour(hash, query) : null, lessonWanted = !!decodeMode(hash);
+    // En länk med d=geologic (#3779) har varken tur, lektion, uppdrag eller jämförelse: de hör till människans år
+    const geoLink = isGeoLink(hash);
+    const tl = read && !geoLink ? decodeTour(hash, query) : null, lessonWanted = !geoLink && !!decodeMode(hash);
     const touring = read && applyTour(tl, lessonWanted, !!decodeRole(location.hash));
     // Den vanliga hashen går före den korta, äldre ?c=-formen om båda finns i en länk.
-    const s = read && !touring ? (decodeHash(location.hash, { geologic: GEOLOGIC_ENABLED }) ?? legacyCamera()) : null;
+    const s = read && !touring ? (decodeHash(location.hash, { geologic: geologicAllowed() }) ?? legacyCamera()) : null;
     const before = version;
     // Felkanalen (#1324): turen som inte startade (en lektionslänk förklaras av bandet, #877) och det apply() inte hittade
     const found = tl && !touring && !lessonWanted ? [tourProblem(tl.id)] : [];
@@ -243,7 +257,7 @@ export function createAddress(app) {
     // Har Bakåt eller en ändrad hash tagit över medan startens inställning pågick, äger den adressen nu
     if (version !== before + (s ? 1 : 0)) return touring || !!s;
     // Ett elevuppdrag i länken (u, #741) startar efter vyn, så att uppdragets år gäller
-    const missionId = read ? decodeMission(location.hash) : null;
+    const missionId = read && !geoLink ? decodeMission(location.hash) : null;
     const hunting = !!missionId && !!app.hunt?.start(missionId);
     // Startläget får också en adress, så att Bakåt efter första steget kommer tillbaka hit
     settle();

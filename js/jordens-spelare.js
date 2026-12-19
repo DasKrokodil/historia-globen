@@ -26,6 +26,7 @@ export class GeologicPlayer {
     this.onChange = onChange ?? (() => {});
     this.playing = false;
     this.speed = null; // null = den förvalda farten för nivån
+    this.level = null; // nivån som styr farten (reglagets vy, #1517); null = den finaste nivån som finns för tiden
     this._raf = null;
     this._last = 0;
     this._exact = null; // tiden i flyttal under uppspelning; tillståndet får det avrundade värdet
@@ -45,10 +46,21 @@ export class GeologicPlayer {
 
   /** Farten nu (Ma per sekund): den valda om nivån har den, annars närmaste i nivåns lista, annars den förvalda. */
   get currentSpeed() {
-    const s = speedsAt(this.scale, this.ma);
+    const s = this.speeds;
     if (!s) return null;
     if (this.speed == null) return s.defaultSpeed;
     return s.speeds.reduce((a, b) => (Math.abs(b - this.speed) < Math.abs(a - this.speed) ? b : a));
+  }
+
+  /** Fartnivåerna och den förvalda farten: för nivån som reglaget visar (setLevel), annars för den finaste nivån vid tiden. */
+  get speeds() {
+    if (this.level && this.scale.speeds[this.level]) return { level: this.level, speeds: this.scale.speeds[this.level], defaultSpeed: this.scale.defaultSpeed[this.level] };
+    return speedsAt(this.scale, this.ma);
+  }
+
+  /** Låter nivån (eon, era eller period) styra farten, som i reglagets nivåvy (#1517); null går tillbaka till den finaste nivån vid tiden. */
+  setLevel(level) {
+    this.level = typeof level === 'string' && this.scale.speeds[level] ? level : null;
   }
 
   /** Sätter tiden (Ma). Rundas efter upplösningen och klampas till domänen. Ger true när tiden ändrades. Utan jordens läge sker inget. */
