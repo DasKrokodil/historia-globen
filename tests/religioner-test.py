@@ -116,8 +116,8 @@ for bad in ({'religion': 'okand', 'since': 1, 'sources': ['a']}, {'religion': 'i
         pass
 
 
-def rad(text, conv=None):
-    entry = {'name': 'X', **({'conversion': conv} if conv else {})}
+def rad(text, conv=None, before=None):
+    entry = {'name': 'X', **({'conversion': conv} if conv else {}), **({'before': before} if before else {})}
     return religioner.Row({'FromYear': 0, 'ToYear': 2000, 'Name': 'X'}, None, {'text': text}, entry)
 
 
@@ -130,6 +130,31 @@ check(rad('African traditional religion ; Later Islam').religion_at(1100) == ('a
 alodia = rad('Coptic Orthodox Christianity ; Traditional African religion', {'religion': 'kristendom', 'since': 580, 'sources': ['a']})
 check(alodia.religion_at(500) == (None, False), f'Alodia 500 gav {alodia.religion_at(500)}')
 check(alodia.religion_at(600) == ('kristendom', True), f'Alodia 600 gav {alodia.religion_at(600)}')
+
+# Religion före kristnandet (before, #866): osäker, till året i conversion eller till "until", annars hela rikets tid
+before_religion = religioner.before_religion
+check(before_religion('X', {'religion': 'germansk', 'sources': ['a']}, ('kristendom', 965)) == ('germansk', 965),
+      'before med conversion ger inte (religion, conversion-året)')
+check(before_religion('X', {'religion': 'germansk', 'sources': ['a']}, None) == ('germansk', None),
+      'before utan conversion och until ger inte (religion, None)')
+check(before_religion('X', {'religion': 'germansk', 'sources': ['a'], 'until': 1002}, None) == ('germansk', 1002),
+      'before med until ger inte (religion, until)')
+for bad in ({'religion': 'okand', 'sources': ['a']}, {'religion': 'germansk'}, {'religion': 'germansk', 'sources': []},
+            {'religion': 'germansk', 'sources': ['a'], 'until': '1002'}, {'religion': 'germansk', 'sources': ['a'], 'until': True},
+            {'religion': 'germansk', 'sources': ['a'], 'note': {'en': 'x'}}):
+    try:
+        before_religion('X', bad, None)
+        fel.append(f'before {bad!r} stoppar inte bygget')
+    except ValueError:
+        pass
+danmark = rad(None, {'religion': 'kristendom', 'since': 965, 'sources': ['a']}, {'religion': 'germansk', 'sources': ['a']})
+check(danmark.religion_at(900) == ('germansk', False), f'Danmark 900 gav {danmark.religion_at(900)}')
+check(danmark.religion_at(965) == ('kristendom', True), f'Danmark 965 gav {danmark.religion_at(965)}')
+check(rad(None, {'religion': 'kristendom', 'since': 965, 'sources': ['a']}).religion_at(900) == (None, False),
+      'Danmark utan before ändras')
+smakungar = rad(None, None, {'religion': 'germansk', 'sources': ['a'], 'until': 1003})
+check(smakungar.religion_at(600) == ('germansk', False) and smakungar.religion_at(1003) == (None, False),
+      f'småkungadömen med until gav {smakungar.religion_at(600)} och {smakungar.religion_at(1003)}')
 
 if fel:
     print('\n'.join(fel))

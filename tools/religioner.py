@@ -18,6 +18,10 @@ Regler för ett rikes religion ett visst år (religion_at):
   mening "note" per språk för rutan, #2162, beslut 2026-11-25) har den religionen från det året. Före året visas texten
   som vanligt, utom när texten redan gav samma religion (då visas ingen religion före bytet). Fältet ersätter det äldre
   christianSince och source (samma regel, religionen kristendom).
+- Riken med en känd religion före kristnandet (before = {"religion": id, "sources": [källor], "until": år, "note": {...}}, #866,
+  beslut 2026-12-19) har den religionen före bytet i conversion (till exempel germansk och nordisk religion i Danmark, Sverige och
+  Norge före kristnandet), eller före "until" när riket saknar conversion. Området är alltid osäkert (sure = false): religionen
+  är inte angiven i rikets faktaruta utan följer av källorna om kristnandet. Valfri mening "note" per språk för rutan.
 - Ett handplockat val per rike (religionOverride = {"religion": id, "sources": [källor]}, #2140) ersätter religionen som
   texten gav, när en öppnad källa uttryckligen säger vilken religion faktarutans allmännare ord betyder (till exempel
   Zapotekernas "Polytheistic" = mesoamerikansk religion). Regeln och säkerheten (sure) är desamma som för texten, och årtalet (since)
@@ -220,6 +224,25 @@ def conversion(name, conv):
     return rel, since
 
 
+def before_religion(name, before, conv):
+    """(religion, år) i ett rikes religion före kristnandet (before, #866). Året är bytets år (conversion.since) när riket har ett
+    byte, annars valfritt "until" (None = hela rikets tid). Kastar ValueError när religionen är okänd, källa saknas eller
+    "until" saknar mening (inget byte och inget heltal), eller när note saknar svenska."""
+    rel = before.get('religion')
+    if rel not in RELIGION_IDS:
+        raise ValueError(f'{name}: before.religion {rel!r} är ingen religion i RELIGIONS')
+    srcs = before.get('sources')
+    if not isinstance(srcs, list) or not srcs or not all(isinstance(x, str) and x for x in srcs):
+        raise ValueError(f'{name}: before saknar sources (minst en källa i sources.json)')
+    until = conv[1] if conv else before.get('until')
+    if until is not None and (not isinstance(until, int) or isinstance(until, bool)):
+        raise ValueError(f'{name}: before.until {until!r} är inget år (heltal)')
+    note = before.get('note')
+    if note is not None and not (isinstance(note, dict) and isinstance(note.get('sv'), str) and note['sv']):
+        raise ValueError(f'{name}: before.note saknar svensk text')
+    return rel, until
+
+
 def steps():
     """Ögonblicksbildernas startår: tätare ju närmare nutiden. Stegen räknas i Cliopatrias år (3400 f.Kr., 3300 f.Kr. …,
     år 0, 50, 100 …) och lämnas som astronomiska år, så att 3400 f.Kr. blir -3399 (#1989)."""
@@ -273,13 +296,14 @@ def merge(snaps):
 
 class Row:
     """En period av ett rike i Cliopatria med uppgifterna om religion."""
-    __slots__ = ('a', 'b', 'name', 'g', 'text', 'rel', 'sure', 'rule', 'conv', 'modern', 'since', '_s')
+    __slots__ = ('a', 'b', 'name', 'g', 'text', 'rel', 'sure', 'rule', 'conv', 'before', 'modern', 'since', '_s')
 
     def __init__(self, props, geometry, rec, entry):
         self.a, self.b, self.name, self.g = props['FromYear'], props['ToYear'], props['Name'], geometry
         self.text = rec.get('text')
         self.rel, self.sure, self.rule = classify(self.text)
         self.conv = conversion(entry['name'], entry['conversion']) if 'conversion' in entry else None  # (religion, år)
+        self.before = before_religion(entry['name'], entry['before'], self.conv) if 'before' in entry else None  # (religion, år)
         self.modern = rec.get('modern') if self.rule in ('saknas', 'okänd') else None
         self.since = since(self.text, self.rel)
         override = entry.get('religionOverride')
@@ -296,6 +320,8 @@ class Row:
         """(religion, säker) det här året, eller (None, False) om faktarutan inte anger någon som gäller då."""
         if self.modern and y >= CENSUS_FROM:
             return self.modern['religion'], self.modern['majority']
+        if self.before and (self.before[1] is None or y < self.before[1]):
+            return self.before[0], False  # religionen före kristnandet (#866): alltid osäker, följer av källorna om kristnandet
         text = self.text or ''
         if '%' in text and y < CENSUS_FROM and not (self.conv and y >= self.conv[1]):
             # Procentsiffror: en folkräkning, ofta nutida. Undantag: religionen anges som officiell utan årtal.
@@ -346,7 +372,7 @@ def main():
             info['since'] = r.since
         if r.modern:
             info['modern'] = r.modern
-        for k in ('conversion', 'religionOverride', 'variants'):
+        for k in ('conversion', 'before', 'religionOverride', 'variants'):
             if k in e:
                 info[k] = e[k]
         polities[r.name] = info
@@ -435,7 +461,9 @@ def main():
              'den enda religionen som nämns (sure = true). Där flera religioner nämns utan att någon är markerad väljs den först nämnda '
              '(regel "först nämnd", sure = false), och området visas ljusare med streckad kant. För riken med ett kontrollerat '
              'religionsbyte med källa (conversion: religion, since, sources, #2162) visas den religionen från det året, till exempel '
-             'kristendomen efter kristnandet och islam i Ghanariket från 1076. Ett handplockat val med källa (religionOverride, #2140) ersätter '
+             'kristendomen efter kristnandet och islam i Ghanariket från 1076. Riken med en religion före kristnandet med källa (before: religion, '
+             'sources, until, #866) visas med den religionen före bytet, osäkert (sure = false), till exempel germansk och nordisk religion '
+             'i Danmark, Sverige och Norge före kristnandet. Ett handplockat val med källa (religionOverride, #2140) ersätter '
              'religionen som faktarutans text gav när en öppnad källa uttryckligen säger vilken religion faktarutans ord betyder; '
              'regeln och säkerheten är desamma som för texten. '
              'Områdena är sammanslagna per religion i ögonblicksbilder (start–end) och förenklade (0.25 grader, avrundat till 0.1 grad). '

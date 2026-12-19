@@ -111,7 +111,7 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  sig mellan källorna. Verktyget väljer inga steg och skriver ingen data i data/
 
   --allt-kvar    ETT kommando för allt som ännu väntar på en nedladdning (beslut 2026-12-10, skript för stora hämtningar): kör en
-                 omgång i taget enligt ALLT_KVAR (i dag artbilder #3728 och huvudstäderna som saknas #3074) och dessutom varje
+                 omgång i taget enligt ALLT_KVAR (i dag artbilder #3728, huvudstäderna som saknas #3074 och ljudklippen #2628) och dessutom varje
                  fil *.txt i data/utkast/hamta-kvar/ som en --urls-lista (filnamnet blir omgångens namn). En omgång vars gren
                  inkommande/<namn> redan finns på GitHub hoppas över, så att det som redan är hämtat aldrig hämtas om, även i en
                  ny kopia av repot. Står ensamt (ingen --namn): till exempel
@@ -2343,6 +2343,7 @@ ALLT_KVAR = [
     ('bildkonst-1', ['--bildsok', 'lantingji-xu-orkidepaviljongen-353,ajantagrottornas-vaggmalningar,bonampaks-vaggmalningar-790,'
                      'jingdezhen-ugnscentrum-1004,shah-tahmasps-shahnameh-illustreras,yirrkala-barkpetitionerna-1963,'
                      'fere-seyons-triptyk-etiopien'], 'bilder till bildkonstbatchen som saknar bild (#2652; händelserna finns först när PR #4119 är ihopslagen)'),
+    ('ljud', ['--original', '--lista', 'data/utkast/ljud/hamta.txt'], 'ljudklippen till pilotens händelser, originalfiler från Commons (#2628, del av #2407; läses in med tools/ljud_in.py)'),
 ]
 
 

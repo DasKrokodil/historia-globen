@@ -1862,6 +1862,7 @@
         "wp-alula-somalia",
         "wp-alvaro-de-mendana",
         "wp-amadou-bamba",
+        "wp-amanirenas",
         "wp-amaravati-stupa",
         "wp-amasya",
         "wp-amba-alagi-1895",
@@ -2491,6 +2492,7 @@
         "wp-cave-of-swimmers",
         "wp-cavendish-laboratory",
         "wp-caverna-da-pedra-pintada",
+        "wp-cayenne",
         "wp-ceide-fields",
         "wp-celaya-1915",
         "wp-census-in-china",
@@ -3825,6 +3827,7 @@
         "wp-hildegard-of-bingen",
         "wp-hill-of-crosses",
         "wp-hillsborough-north-carolina",
+        "wp-himiko",
         "wp-himyar",
         "wp-himyarite-kingdom",
         "wp-hinduism",
@@ -4057,6 +4060,7 @@
         "wp-huia",
         "wp-huining-prefecture",
         "wp-huldrych-zwingli",
+        "wp-hulegu-khan",
         "wp-human-zoo",
         "wp-humboldt",
         "wp-hunchun",
@@ -4293,6 +4297,7 @@
         "wp-june-deportation",
         "wp-juneteenth",
         "wp-jutland",
+        "wp-kaahumanu",
         "wp-kaali-crater",
         "wp-kabuki",
         "wp-kabul",
@@ -4587,6 +4592,7 @@
         "wp-kyrgyzstan",
         "wp-la-brea-tar-pits",
         "wp-la-isabela",
+        "wp-la-malinche",
         "wp-la-mojarra-stela-1",
         "wp-la-moneda",
         "wp-la-tene-culture",
@@ -5330,11 +5336,13 @@
         "wp-okavango-delta",
         "wp-okinawa-reversion-agreement",
         "wp-oklahoma-city-bombing",
+        "wp-olaf-ii-of-norway",
         "wp-old-copper-complex",
         "wp-old-covenant-iceland",
         "wp-old-kingdom-egypt",
         "wp-old-new-style",
         "wp-old-new-synagogue",
+        "wp-old-norse-religion",
         "wp-old-parliament-house-canberra",
         "wp-old-port-of-marseille",
         "wp-old-st-peters-basilica",
@@ -5712,6 +5720,7 @@
         "wp-rattanakosin",
         "wp-ravenna",
         "wp-ray-iran",
+        "wp-razia-sultana",
         "wp-real-alto",
         "wp-real-felipe",
         "wp-real-tennis",
@@ -5885,6 +5894,7 @@
         "wp-saladoid",
         "wp-salem-witch-trials",
         "wp-salisbury-cathedral-clock",
+        "wp-salote-tupou-iii",
         "wp-salpausselka",
         "wp-salt-march",
         "wp-salt-telescope",
@@ -7283,6 +7293,7 @@
         "wp-zengid-dynasty",
         "wp-zengpiyan",
         "wp-zeno-of-citium",
+        "wp-zenobia",
         "wp-zh-chuiwan",
         "wp-zh-shuishenmiao-bihua",
         "wp-zhang-heng",
@@ -11375,6 +11386,12 @@
       "license": "Public domain (talet); sidan © Ashbrook Center, bara länkad",
       "sourceIds": [
         "tah-douglass-fourth-of-july"
+      ]
+    },
+    {
+      "license": "Public domain (tryckt 1875)",
+      "sourceIds": [
+        "smith-1875-signa-militaria"
       ]
     },
     {
