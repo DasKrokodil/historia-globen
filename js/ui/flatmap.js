@@ -217,6 +217,36 @@ export class FlatMap {
     this.draw();
   }
 
+  /**
+   * Flytta kartan så att platsen hamnar ovanför limitY (sidans skärmpixlar, till exempel faktarutans överkant), med lite luft, och
+   * mitt i den fria ytan ovanför. Gör ingenting om platsen redan ligger fritt (#2982: kortet täckte romben för en stat på 400 px).
+   * Ryms hela världen i höjd går kartan inte att flytta uppåt: då zoomas den in en bit kring platsen (högst fyra steg) tills den kan
+   * flyttas. Sant om kartan ändrades.
+   */
+  revealAbove(lat, lon, limitY, margin = 28) {
+    if (this.hidden || !this.h) return false;
+    const free = limitY - this.canvas.getBoundingClientRect().top - margin; // fria ytans underkant i kartans skärmpixlar
+    if (free < 80) return false;
+    // Fritt = under knapparna uppe, ovanför arket och inte under zoomknapparna och Affisch till höger (cirka 96 px)
+    const fits = () => { const p = this._toScreen(lat, lon); return p.y >= 40 && p.y <= free && p.x >= 40 && p.x <= this.w - 96; };
+    if (fits()) return false;
+    let changed = false;
+    for (let i = 0; i < 5; i++) {
+      const before = [this.cx, this.cy], p = this._toScreen(lat, lon);
+      this.cy += (p.y - free / 2) / this.scale; // platsen till mitten av den fria ytan
+      if (p.x < 40 || p.x > this.w - 96) this.cx += (p.x - (this.w - 56) / 2) / this.sx; // och i sidled, om den ligger under knapparna
+      this._clamp();
+      changed ||= this.cy !== before[1] || this.cx !== before[0];
+      if (fits() || i === 4) break;
+      const zoom = this.zoom;
+      this.zoomBy(1.25, this._toScreen(lat, lon), false); // punkten under at ligger kvar medan kartan zoomas
+      if (this.zoom === zoom) break;
+      changed = true;
+    }
+    if (changed) this.draw();
+    return changed;
+  }
+
   /** Kartans mitt och zoom, till exempel ett steg i en guidad tur (#47). Globens zoom (0.8–3.2) används som den är,
    *  inom kartans gränser. Sparas också när Platt vy är stängd, så att kartan öppnas där. */
   setView(lat, lon, zoom = 1) {
@@ -602,7 +632,7 @@ export class FlatMap {
     const empire = !hit && !place && !!this.empireAt?.(ll);
     this.canvas.classList.toggle('on-place', place);
     this.canvas.classList.toggle('on-empire', empire);
-    this.onEmpireHover?.(empire ? { x: e.clientX, y: e.clientY } : null);
+    this.onEmpireHover?.(empire ? { x: e.clientX, y: e.clientY } : null, ll); // ll: platsen under pekaren, för tipset om en stat (#2982)
     this.onRouteHover?.(hit ? null : ll); // linjen under pekaren får visa sitt namn (#3463)
   }
 
