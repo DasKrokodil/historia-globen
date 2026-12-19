@@ -93,7 +93,7 @@ Ordning: #3786, #3787, #3788, #3789, #3790, därefter #1072 steg 2 (högst 15 ny
 
 ## Spår 8: Rymden (gränssnitt och data)
 Filer: `js/ui/moon.js`, nya rymdmoduler, `data/` för månen och Mars, `data/ui/*.json`.
-Ordning: #3736, #3738, #3741, #3739, #3740. #3735 är klart (zip i `--urls` ligger på main). **Parkerade, hoppa över (DasKrokodil 2026-12-15, rekommendationen säger VÄNTAR):** #3737 (rymdhändelser efter 1979), #3742 (banlagret, väntar på #3737 och #3741) och #3743 (månklot och marsklot).
+Ordning: #3736, #3738, #3741, #3739, #3740. #3735 är klart (zip i `--urls` ligger på main). **Tas (DasKrokodil har sagt ja: #3737 "gör denna" 2026-12-15, #3742 "ja till att göra detta"; rättat 2026-12-19):** #3737 (rymdhändelser efter 1979), sedan #3742 (banlagret, avstängt som standard; efter #3737 och #3741). **Parkerad, hoppa över:** #3743 (månklot och marsklot, väntar på mätning på mobil).
 
 ## Spår 9: Jordens historia (version 8)
 Filer: `docs/forstudier/`, `schemas/`, `data/utkast/jordens-historia/`, `data/geologi.json`, tillståndskod för `domain`.
