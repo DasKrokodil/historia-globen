@@ -1248,7 +1248,7 @@ body {
 .qs-fold::after { content: ""; position: absolute; inset: -8px -10px; } /* tryckyta minst 44 px hög utan att raden växer */
 .qs-fold:hover { color: var(--parchment); }
 .qs-fold:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
-.qs-chevron { display: inline-block; font-size: 11px; line-height: 1; transition: transform .15s; }
+.qs-chevron { display: inline-block; font-size: 12px; line-height: 1; transition: transform .15s; }
 .quote-strip.is-open .qs-chevron { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .qs-chevron { transition: none; } }
 .app.touring .quote-strip, .app.lesson .quote-strip, .app.lesson-notice .quote-strip, .app.presentation-mode .quote-strip, .app.region-view .quote-strip,

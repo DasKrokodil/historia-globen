@@ -62,7 +62,12 @@ const SKOG = [
   'skog-istanbul', 'skog-kairo', 'skog-kantonen-geneve', 'skog-kiev', 'skog-kyoto',
   'skog-mexico-city', 'skog-nagasaki', 'skog-peking', 'skog-prag', 'skog-presov-region',
   'skog-qena', 'skog-schlesiens-vojvodskap', 'skog-seoul', 'skog-shefa', 'skog-sofia-stad',
-  'skog-wien',
+  'skog-wien', 'skog-baden-wurttemberg', 'skog-bayern', 'skog-chiapas', 'skog-cusco',
+  'skog-giza', 'skog-masoviens-vojvodskap', 'skog-nordrhein-westfalen', 'skog-nyland', 'skog-oaxaca',
+  'skog-ohio', 'skog-puebla', 'skog-sachsen', 'skog-tasmanien', 'skog-tigray',
+  'skog-veracruz', 'skog-zhejiang', 'skog-agadez', 'skog-al-wadi-al-jadid', 'skog-guangdong',
+  'skog-henan', 'skog-hubei', 'skog-illinois', 'skog-kalifornien', 'skog-new-mexico',
+  'skog-shaanxi', 'skog-shanxi', 'skog-victoria-australien',
 ];
 
 // Omgång 11–26 (terrang-2, #3018): 78 länder med ram på 5–15 grader, i den ordning de lades in (minst ram först)
@@ -104,6 +109,13 @@ const TERRANG_SMA = [
   'terrang-kyoto', 'terrang-mexico-city', 'terrang-nagasaki', 'terrang-peking', 'terrang-prag',
   'terrang-presov-region', 'terrang-qena', 'terrang-schlesiens-vojvodskap', 'terrang-seoul', 'terrang-shefa',
   'terrang-sofia-stad', 'terrang-wien',
+  'terrang-baden-wurttemberg', 'terrang-bayern', 'terrang-chiapas', 'terrang-cusco', 'terrang-giza',
+  'terrang-masoviens-vojvodskap', 'terrang-nordrhein-westfalen', 'terrang-nyland', 'terrang-oaxaca', 'terrang-ohio',
+  'terrang-puebla', 'terrang-sachsen', 'terrang-tasmanien', 'terrang-tigray', 'terrang-veracruz',
+  'terrang-zhejiang',
+  'terrang-agadez', 'terrang-al-wadi-al-jadid', 'terrang-guangdong', 'terrang-henan', 'terrang-hubei',
+  'terrang-illinois', 'terrang-kalifornien', 'terrang-new-mexico', 'terrang-shaanxi', 'terrang-shanxi',
+  'terrang-victoria-australien',
 ];
 
 test('bounds är giltiga bara som fyra tal, väst < öst inom ±180 och syd < nord inom ±90', () => {
@@ -187,7 +199,7 @@ test('varje terrängskiva väljs för sin egen plats och täcker hela platsens r
   const { placeBounds } = await import('../js/place-geo.js');
   const places = read('data/platser.json').places;
   const slices = groundRows(read('data/bildlager.json')).find(r => r.id === 'terrang').slices;
-  assert.ok(slices.length >= 216);
+  assert.ok(slices.length >= 243);
   for (const x of slices) {
     const id = x.id.replace(/^terrang-/, '');
     const place = places.find(p => p.id === id);
