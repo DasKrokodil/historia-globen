@@ -41,6 +41,6 @@ asukaperiodens-japan	Fujiwara-kyō
 odrysiska-riket	Odrysian kingdom
 thrakiska-kungariket	Bizye
 lysimachos-rike	Lysimachia (Thrace)
-sjolandsdynastin	Sealand dynasty
+sjolandsdynastin	First Sealand dynasty
 hertigdomet-akvitanien	Poitiers
 kidariterna	Kidarite Kingdom
