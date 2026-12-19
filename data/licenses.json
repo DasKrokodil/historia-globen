@@ -31,6 +31,12 @@
       ]
     },
     {
+      "license": "Bara länkad källa (The Journal of the Walters Art Museum, licens inte läst)",
+      "sourceIds": [
+        "walters-ethiopian-icon-painting-2023"
+      ]
+    },
+    {
       "license": "Bara länkad källa (USGS)",
       "sourceIds": [
         "usgs-plafker-1971"
@@ -1874,6 +1880,7 @@
         "wp-apollo-15",
         "wp-apollo-16",
         "wp-apollo-17",
+        "wp-apostolic-palace",
         "wp-appian-way",
         "wp-appomattox",
         "wp-aq-qoyunlu",
@@ -2156,6 +2163,7 @@
         "wp-baumettes",
         "wp-bavaria",
         "wp-baxian-caves",
+        "wp-bayeux-tapestry",
         "wp-baysamun",
         "wp-before-present",
         "wp-beguines-and-beghards",
@@ -2180,6 +2188,8 @@
         "wp-benguela-railway",
         "wp-beni-hasan",
         "wp-benin",
+        "wp-benin-bronzes",
+        "wp-benin-city",
         "wp-benz-patent-motorwagen",
         "wp-beowulf",
         "wp-berar-sultanate",
@@ -2245,6 +2255,7 @@
         "wp-bogor-botanical-gardens",
         "wp-bois-caiman",
         "wp-bolivia",
+        "wp-bonampak",
         "wp-bongaon",
         "wp-bonn-copenhagen-declarations",
         "wp-bonneville-flood",
@@ -2372,6 +2383,7 @@
         "wp-canal-du-midi",
         "wp-canberra",
         "wp-canoe",
+        "wp-canterbury",
         "wp-canton-of-geneva",
         "wp-canton-of-jura",
         "wp-canton-of-redange",
@@ -4149,6 +4161,8 @@
         "wp-jin-dynasty-266-420",
         "wp-jin-korean-state",
         "wp-jin-song-wars",
+        "wp-jingdezhen",
+        "wp-jingdezhen-porcelain",
         "wp-jingnan",
         "wp-jingxing-pass",
         "wp-jingzhou",
@@ -4537,6 +4551,7 @@
         "wp-lanna-kingdom",
         "wp-lanse-amour",
         "wp-lanse-aux-meadows",
+        "wp-lantingji-xu",
         "wp-laos",
         "wp-lapa-do-santo",
         "wp-lapita-culture",
@@ -4841,6 +4856,7 @@
         "wp-mehrgarh",
         "wp-meiji-constitution",
         "wp-meiji-restoration",
+        "wp-meir",
         "wp-melbourne",
         "wp-melbourne-cricket-ground",
         "wp-melite",
@@ -4859,6 +4875,7 @@
         "wp-mesonjetorja",
         "wp-mesrop-mashtots",
         "wp-mexican-american-war",
+        "wp-mexican-muralism",
         "wp-mexican-revolution",
         "wp-mexico",
         "wp-mexico-city",
@@ -5881,6 +5898,7 @@
         "wp-shabaka-stone",
         "wp-shah-alam-ii",
         "wp-shahnameh",
+        "wp-shahnameh-of-shah-tahmasp",
         "wp-shahr-e-sukhteh",
         "wp-shaishunaga-dynasty",
         "wp-shakespeare",
@@ -5893,6 +5911,7 @@
         "wp-shangjing-longquanfu",
         "wp-shangshan",
         "wp-shanxi",
+        "wp-shaoxing",
         "wp-sheba",
         "wp-shefa-province",
         "wp-sheffield-fc",
@@ -6563,6 +6582,7 @@
         "wp-the-general-crisis",
         "wp-the-night-watch",
         "wp-the-potato-eaters",
+        "wp-the-school-of-athens",
         "wp-theater-am-karntnertor",
         "wp-theodor-bilharz",
         "wp-theresienstadt-ghetto",
@@ -7093,6 +7113,8 @@
         "wp-yilan-crater",
         "wp-yinchuan",
         "wp-yinxu",
+        "wp-yirrkala",
+        "wp-yirrkala-bark-petitions",
         "wp-yokohama",
         "wp-yokohama-country-athletic-club",
         "wp-yom-kippur-war",
@@ -7171,6 +7193,7 @@
         "commons-bild-a-gruppen-i-nedre-nubien",
         "commons-bild-babyn-jar-1941",
         "commons-bild-belagringen-av-cawnpore",
+        "commons-bild-beninbronserna-gjuts",
         "commons-bild-budj-bim-utbrottet",
         "commons-bild-burakulturen",
         "commons-bild-cern-grundas",
@@ -7225,6 +7248,7 @@
         "commons-bild-zetski-dom-oppnar",
         "commons-bild-zhang-hengs-seismoskop",
         "lantmateriet-distriktsindelning",
+        "met-bild-fajansflodhasten-william-fran-meir",
         "pbdb",
         "svenska-landskap-geojson",
         "wd-363-galilee-earthquake",
@@ -8559,7 +8583,8 @@
       "license": "CC0 (föremålsdata, The Met Open Access)",
       "sourceIds": [
         "met-akan-317673",
-        "met-akan-317676"
+        "met-akan-317676",
+        "met-hippopotamus-17-9-1"
       ]
     },
     {
@@ -9011,6 +9036,7 @@
         "commons-bild-batavernas-uppror",
         "commons-bild-batavia-1619",
         "commons-bild-batavia-forliser",
+        "commons-bild-bayeuxtapeten-tillverkas",
         "commons-bild-befrielsen-av-kuwait",
         "commons-bild-behring-kitasato-antitoxin-1890",
         "commons-bild-belagringen-av-akko-1189",
@@ -9448,6 +9474,7 @@
         "commons-bild-potatisatarna-1885",
         "commons-bild-queiros-pa-espiritu-santo",
         "commons-bild-rabindranath-tagore-dor-1941",
+        "commons-bild-rafael-malar-skolan-i-aten",
         "commons-bild-rahima-banu-sista-fallet-av-variola-major-1975",
         "commons-bild-rangitoto-bildas",
         "commons-bild-regalskeppet-kronan-sjunker",
