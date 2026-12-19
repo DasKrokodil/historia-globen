@@ -739,7 +739,7 @@
 "mongolerna-intar-buchara":{"place":{"fr":"Boukhara, Empire khwarezmien (aujourd’hui en Ouzbékistan)"},"title":{"fr":"Les Mongols prennent Boukhara"}},
 "slaget-vid-kalka":{"place":{"fr":"Rivière Kalka, actuelle Ukraine"},"title":{"fr":"La bataille de la Kalka"}},
 "slaget-vid-mohi":{"place":{"fr":"Mohi, sur la rivière Sajó, Hongrie"},"title":{"fr":"La bataille de Mohi"}},
-"bagdads-fall-1258":{"place":{"fr":"Bagdad, capitale du califat abbasside (aujourd’hui en Irak)"},"title":{"fr":"La chute de Bagdad"}},
+"bagdads-fall-1258":{"place":{"fr":"Bagdad, capitale du califat abbasside (aujourd’hui en Irak)"},"title":{"fr":"La chute de Bagdad"},"note":{"title":{"fr":"Les sources divergent"}}},
 "slaget-vid-ain-jalut":{"place":{"fr":"Aïn Djalout, dans la vallée de Jezréel, en Galilée"},"title":{"fr":"La bataille d’Aïn Djalout"}},
 "slaget-vid-yamen":{"place":{"fr":"Yamen, dans le Guangdong, Chine du Sud"},"title":{"fr":"La bataille de Yamen : la dynastie Song s’effondre"},"note":{"title":{"fr":"À propos du calendrier"}}},
 "ming":{"place":{"fr":"Nankin, Chine"},"title":{"fr":"La dynastie Ming"}},
