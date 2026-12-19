@@ -21,4 +21,23 @@ Läget före omgången: tolv regioner i Afrika och Asien hade exakt fyra synliga
 
 Senegal fick med Dakar tio händelser; testet för viktiga platser kräver då en `major`-händelse, så Mouridorden (1883) markerades som `major` (landets största sufiorden, Touba är dess huvudort).
 
-Fortfarande kvar: ett trettiotal regioner med tre händelser i Afrika och Asien (listade i issuet #3762) som behöver två nya händelser vardera.
+Fortfarande kvar: ett fyrtiotal regioner med tre händelser i Afrika och Asien (listade i issuet #3762) som behöver två nya händelser vardera.
+
+## Andra omgången: resterande fyrahändelseregioner och tunna regioner (Del av #3762, #3761, #3846)
+
+| Region | Händelse |
+|---|---|
+| Nineve (Irak) | Nineves fall 612 f.Kr. (astronomiskt år −611) |
+| Nagano | Vinter-OS i Nagano 1998 (koordinat ur artikeln om staden) |
+| Okinawa | Gusuku-platserna blir världsarv 2000 (flera platser; markören är prefekturens) |
+| Metro Manila | Folkmaktsrevolutionen 1986 (`locationPrecision: region`) |
+| Huế | Huế monumentkomplex blir världsarv 1993 |
+| Ica (Peru, #3846) | Pisco grundas 1640 |
+| Amhara | Fasil Ghebbi (Gondar) blir världsarv 1979 |
+| Jiangsu | Yangtzebron i Nanjing öppnas 1968 |
+| Shandong | Tsingtao-bryggeriet grundas 1903 (koordinat ur artikeln om Qingdao) |
+| Jerusalem | Hebreiska universitetet grundas 1918 |
+| Teheran | Teheran blir huvudstad 1786 (artikelns uppgift om tidigare 1700-tal utelämnas, den är inkonsekvent) |
+| Bihar | Champaran-satyagraha 1917 (`locationPrecision: region`) |
+
+De sista sex är regioner som räknades som tunna (högst två perioder) och fick en händelse i en ny period.
