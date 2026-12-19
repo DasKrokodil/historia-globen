@@ -278,7 +278,10 @@ export function createStore(state = createState()) {
     /** fn(takenBy) avslutar läget i gränssnittet när ett annat läge som avslutar det börjar (MODE_RULES). */
     onExit(mode, fn) { exits[mode] = fn; },
     /** Får läget börja nu? Nej när ett läge som pågår stoppar det. */
-    canEnter(mode) { return !state.modes.some(x => x.mode !== mode && modeRelation(mode, x.mode) === 'stoppas'); },
+    // Jordens läge stoppar alla lägen (#3779, genomgången i docs/forstudier/2026-12-17-jordens-lage-avstangningar.md): Fokus, Tur, Lektion, Jakt,
+    // Intervall och Jämför hör till människans år. Då kan inget av dem startas av en länk, en knapp eller ett tangenttryck; Pangea-turen
+    // (8.3, #1520) får en egen post här när den finns.
+    canEnter(mode) { return state.domain !== 'geologic' && !state.modes.some(x => x.mode !== mode && modeRelation(mode, x.mode) === 'stoppas'); },
     /**
      * Läget börjar. snapshot är ögonblicksbilden från före läget (år, lager, fokus, kamera, kategorier), eller null; en funktion
      * anropas först när lägena som det avslutar har slutat (#3467), så att bilden inte får med ett avslutat lägets lager.
