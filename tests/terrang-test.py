@@ -221,6 +221,11 @@ def main():
         check("'terrang-fem', 'terrang-liten'," in prov.read_text(encoding='utf-8') and 'slices.length >= 3' in prov.read_text(encoding='utf-8'), 'registrera: provlistan och antalet')
         check(json.loads(lager.read_text(encoding='utf-8'))['layers'][1]['id'] == 'skog', 'registrera: skogsraden orörd')
         check(t.registrera(places, True, lager, prov, out) == [], 'registrera: idempotent')
+        Image.new('RGBA', (30, 20)).save(out / 'terrang-sex.webp')
+        Image.new('RGBA', (30, 20)).save(out / 'terrang-tio.webp')
+        check(t.registrera(places, False, lager, prov, out, ids={'sex'}) == ['terrang-sex'], 'registrera: ids begränsar')
+        rad = {x['id']: x for x in json.loads(lager.read_text(encoding='utf-8'))['layers'][0]['slices']}
+        check(rad['terrang-sex']['sources'] == ['natural-earth-relief'] and 'terrang-tio' not in rad, 'registrera: källan följer --hojd')
     print('terrang-test: ok')
 
 
