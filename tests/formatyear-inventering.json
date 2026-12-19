@@ -33,6 +33,7 @@
   "js/ui/panel.js": "Samtidigt-panelen och faktarutan: gömda i jordens läge",
   "js/ui/routepop.js": "resornas stopp; vägarnas lager gäller inte i jordens läge",
   "js/ui/tour.js": "turer: start stoppas i jordens läge (tour.start, store.canEnter)",
-  "js/ui/uppdrag.js": "elevuppdrag: jakten stoppas i jordens läge (store.canEnter)"
+  "js/ui/uppdrag.js": "elevuppdrag: jakten stoppas i jordens läge (store.canEnter)",
+  "js/ui/print-sheet.js": "utskrift av en lektionstur och lärarblad; lektionen kan inte öppnas i jordens läge (lesson.enter säger nej, canEnter ger false) och utskriften ligger bakom lektionen och turen"
  }
 }
