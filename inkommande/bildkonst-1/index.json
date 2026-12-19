@@ -1,0 +1,72 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Bonampak, Temple of the Murals, musicians (14179847567).jpg",
+   "id": "bonampaks-vaggmalningar-790",
+   "status": "ok",
+   "fil": "bonampaks-vaggmalningar-790__Bonampak,_Temple_of_the_Murals,_musicians_(14179847567).jpg",
+   "bytes": 218041,
+   "sha256": "3d6e301b2078750c03ea0763d1af175da7384ad34b419d2340effe92e30d3865",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bonampak%2C_Temple_of_the_Murals%2C_musicians_%2814179847567%29.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Bonampak, Temple of the Murals, musicians.jpg",
+   "id": "bonampaks-vaggmalningar-790",
+   "status": "ok",
+   "fil": "bonampaks-vaggmalningar-790__Bonampak,_Temple_of_the_Murals,_musicians.jpg",
+   "bytes": 169641,
+   "sha256": "7d186fd1eebe8e4404e692056c78b375d772a2be267412e94cf4fffdcc5d5844",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bonampak%2C_Temple_of_the_Murals%2C_musicians.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Ajanta, cave 10, chaitya-griha, with votive stupa (9842209134).jpg",
+   "id": "ajantagrottornas-vaggmalningar",
+   "status": "ok",
+   "fil": "ajantagrottornas-vaggmalningar__Ajanta,_cave_10,_chaitya-griha,_with_votive_stupa_(9842209134).jpg",
+   "bytes": 437161,
+   "sha256": "b970209e5a9c1a7576a454f01e863d4bb2ae349d3f65ea9a229c58d7ae320fc2",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ajanta%2C_cave_10%2C_chaitya-griha%2C_with_votive_stupa_%289842209134%29.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:19th century painting of Ajanta Caves being painted on canvas.jpg",
+   "id": "ajantagrottornas-vaggmalningar",
+   "status": "ok",
+   "fil": "ajantagrottornas-vaggmalningar__19th_century_painting_of_Ajanta_Caves_being_painted_on_canvas.jpg",
+   "bytes": 128163,
+   "sha256": "da8040fbec1362557a4eaf7211c0efa9fb31878b086f7743d0f9c158da4366ca",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/19th_century_painting_of_Ajanta_Caves_being_painted_on_canvas.jpg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Qaran Unhorses Barman, a folio from the Shahnameh of Shah Tahmasp, Tabriz, about 1523 – 35. The Sarikhani Collection, I.MS.4025.jpeg",
+   "id": "shah-tahmasps-shahnameh-illustreras",
+   "status": "ok",
+   "fil": "shah-tahmasps-shahnameh-illustreras__Qaran_Unhorses_Barman,_a_folio_from_the_Shahnameh_of_Shah_Tahmasp,_Tabriz,_about_1523_35._The_Sarikhani_Collection,_I.MS.jpg",
+   "bytes": 725406,
+   "sha256": "07fc4e5bd1b24f079c5b0739d0d611cd4ce39c03b240db1891810024d56c0032",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Qaran_Unhorses_Barman%2C_a_folio_from_the_Shahnameh_of_Shah_Tahmasp%2C_Tabriz%2C_about_1523_%E2%80%93_35._The_Sarikhani_Collection%2C_I.MS.4025.jpeg?width=960",
+   "datum": "2026-12-19"
+  },
+  {
+   "ref": "File:Folio from the Shahnameh of Shah Tahmasp, attributed to Aqa Mirak, circa 1525–35, Sotheby's (cropped).jpg",
+   "id": "shah-tahmasps-shahnameh-illustreras",
+   "status": "ok",
+   "fil": "shah-tahmasps-shahnameh-illustreras__Folio_from_the_Shahnameh_of_Shah_Tahmasp,_attributed_to_Aqa_Mirak,_circa_1525_35,_Sotheby_s_(cropped).jpg",
+   "bytes": 478997,
+   "sha256": "c9db5515c19d5936ebb3806794752bfd9dd9e7760922182fef38d14d0f0630ac",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Folio_from_the_Shahnameh_of_Shah_Tahmasp%2C_attributed_to_Aqa_Mirak%2C_circa_1525%E2%80%9335%2C_Sotheby%27s_%28cropped%29.jpg?width=960",
+   "datum": "2026-12-19"
+  }
+ ],
+ "stoppad": null
+}
