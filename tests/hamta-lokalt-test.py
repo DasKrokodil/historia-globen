@@ -990,6 +990,10 @@ def prov_allt_kvar():
     """--allt-kvar: ett kommando för allt som väntar; omgångar vars gren finns hoppas över; listor i hamta-kvar/ blir --urls-omgångar."""
     fasta = [n for n, _, _ in hl.ALLT_KVAR]
     check(len(set(fasta)) == len(fasta), 'allt-kvar: omgångarnas namn är unika')
+    ljud = [(n, arg) for n, arg, _ in hl.ALLT_KVAR if n == 'ljud']
+    check(len(ljud) == 1 and '--original' in ljud[0][1] and ljud[0][1][ljud[0][1].index('--lista') + 1] == 'data/utkast/ljud/hamta.txt',
+          'allt-kvar: ljudomgången hämtar originalfilerna ur data/utkast/ljud/hamta.txt (#2628)')
+    check((ROOT / 'data/utkast/ljud/hamta.txt').is_file(), 'allt-kvar: listan för ljudomgången finns')
     check(all(re.fullmatch(r'[\w\-]+', n) for n in fasta), 'allt-kvar: namnen går att använda som gren')
     with tempfile.TemporaryDirectory() as tmp:
         rot = Path(tmp)
