@@ -599,6 +599,7 @@ body {
 .layer-subrow .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 .focus-item { width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; }
 .focus-item .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.focus-item .swatch.swatch-rhombus { width: 9px; height: 9px; margin: 0 1.5px; border-radius: 0; transform: rotate(45deg); } /* en stat utan känd gräns: romb som på kartan (#2982) */
 .focus-more { width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; margin-top: 6px; color: var(--brass); font: 500 13px/1.2 var(--f-body); }
 .layer-heading.first { border-top: 0; padding-top: 2px; }
 .layer-note.pad { padding: 6px 10px; }
@@ -1242,6 +1243,14 @@ body {
 .qs-source:focus-visible, .qs-toggle:focus-visible, .qs-more:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
 .qs-original { margin: 4px 0 0; padding-left: 8px; border-left: 2px solid var(--brass); font-family: var(--f-display); font-size: 15px; line-height: 1.4; color: var(--parchment); overflow-wrap: anywhere; }
 .qs-original[hidden] { display: none; }
+/* Knappen som fäller ut eller ihop raden (#4134): bara på smal skärm (se @media nedan); på bred skärm visas hela raden och etiketten är ingen knapp */
+.qs-fold { display: none; pointer-events: auto; cursor: pointer; position: relative; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: uppercase; color: var(--brass-light); }
+.qs-fold::after { content: ""; position: absolute; inset: -8px -10px; } /* tryckyta minst 44 px hög utan att raden växer */
+.qs-fold:hover { color: var(--parchment); }
+.qs-fold:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
+.qs-chevron { display: inline-block; font-size: 11px; line-height: 1; transition: transform .15s; }
+.quote-strip.is-open .qs-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .qs-chevron { transition: none; } }
 .app.touring .quote-strip, .app.lesson .quote-strip, .app.lesson-notice .quote-strip, .app.presentation-mode .quote-strip, .app.region-view .quote-strip,
 .app.focusing .quote-strip, .app.comparing .quote-strip, .app:has(#flat-view:not([hidden])) .quote-strip, body:has(.religion-legend:not([hidden])) .quote-strip, body:has(.places-here:not([hidden])) .quote-strip { display: none; } /* Platt karta och Jämför: raden täckte kartans övre del och knappar (UX-granskning av #3560). Teckenförklaringen (Lager på) ligger under rubrikplattan i samma kolumn och behöver platsen. Länder och landskap här (#1954) ligger på samma plats som raden och lades ovanpå den (UX-granskning inför 6.8.0, A2). */
 @media (max-height: 480px) and (orientation: landscape) { .quote-strip { display: none; } }
@@ -1251,6 +1260,12 @@ body {
   .qs-text { line-height: 1.25; }
   .qs-by { margin-top: 1px; }
   .qs-work { display: none; } /* verket står i kortet under Mer; i smal vy får personen och året en rad */
+  /* Smal skärm (#4134): raden är en liten rad ("Dagens citat ▾  ×") tills besökaren trycker på den; då fälls citatet ut som förut. Valet minns under sessionen (js/ui/citat.js). */
+  .qs-head > .qs-label { display: none; }
+  .qs-fold { display: inline-flex; }
+  .quote-strip:not(.is-open) .qs-own, .quote-strip:not(.is-open) .qs-text, .quote-strip:not(.is-open) .qs-by,
+  .quote-strip:not(.is-open) .qs-actions, .quote-strip:not(.is-open) .qs-original { display: none; }
+  .quote-strip:not(.is-open) .qs-head { margin-bottom: 0; }
   .qs-head { margin-bottom: 1px; }
   .qs-actions { margin-top: 0; }
 }
@@ -1274,6 +1289,11 @@ body {
 .teacher-h-print { margin-top: 10px; }
 .teacher-young-list { margin: 4px 0 0; padding-left: 20px; }
 .teacher-young-list li + li { margin-top: 4px; }
+/* Förhistorien (#1102): begreppen som egna stycken, källorna som lista med länkar på minst 24 px */
+.teacher-term { margin-top: 6px; }
+.teacher-prehist-sources { margin: 4px 0 0; padding-left: 20px; }
+.teacher-prehist-sources a { display: inline-block; min-height: 24px; line-height: 24px; color: var(--brass); }
+.teacher-prehist-sources a:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
 .teacher-lessons, .teacher-actions { list-style: none; margin: 8px 0 0; padding: 0; }
 .teacher-lessons[hidden], .teacher-empty[hidden] { display: none; }
 .teacher-lesson { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding: 8px 0; }
@@ -2740,6 +2760,18 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Vändpunkt enligt källan (#2612): samma ruta som missuppfattningen, källan direkt under texten */
 .detail-turning p { margin: 4px 0 0; }
 .detail-turning .src { margin-top: 8px; }
+/* Ljudklipp (#2407, #2627): webbläsarens egen spelare, texten alltid synlig; märket skiljer inspelning från rekonstruktion */
+.detail-audio { padding-bottom: 4px; }
+.detail-audio h4 { margin: 8px 0 4px; }
+.audio-list { list-style: none; margin: 0; padding: 0; }
+.audio-clip { margin: 0 0 12px; }
+.audio-clip p { margin: 2px 0; }
+.audio-marker { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--brass); }
+.audio-clip.is-reconstructed .audio-marker { border-left: 2px solid var(--brass); padding-left: 6px; }
+.audio-text { font-size: 15px; }
+.audio-translation { color: var(--parchment-dim); }
+.audio-clip audio { display: block; width: 100%; max-width: 100%; height: 36px; margin: 6px 0; }
+.audio-credit { font-size: 12px; }
 .detail-myth .myth-review { margin-top: 6px; }
 /* Samma krig, andra namn (#2610): ruta med en rad per sida, märkt experiment (text, inte bara färg) */
 .detail-perspectives h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
@@ -2981,6 +3013,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .empire-area-choice:hover { background: var(--night-3); }
 .empire-area-choice:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
 .empire-area-choice .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+/* Stat utan känd gräns i valmenyn (#2982): romben i statens färg, som på kartan, och årtalen efter namnet */
+.empire-area-choice .swatch.swatch-rhombus { width: 9px; height: 9px; margin: 0 1.5px; border-radius: 0; transform: rotate(45deg); }
+.empire-area-choice .empire-area-span { margin-left: 4px; color: var(--parchment-dim); font: 400 12px/1 var(--f-mono); white-space: nowrap; }
 .empire-area-tip { max-width: 240px; }
 .gcluster.gcluster-list { cursor: pointer; } /* en klunga som inte kan delas öppnar en lista i stället för att zooma (#3551) */
 /* Listan över en klunga som inte kan delas (#3551): en popover intill klungan, högst cirka åtta rader synliga och sedan rullning, varje rad
@@ -3775,6 +3810,7 @@ span.theme-event:hover { background: none; outline: none; }
   .review-badge, .controls .speed, .controls .step, .tick, .timeline-legend summary, .timeline-legend, .layer-heading, .focus-sort-label,
   .focus-sort .chip-btn, .layer-note, .layer-coverage, .focus-group-count, .tour-lesson-meta, .view-chip, .view-chip-desc, .empire-legend-button { font-size: 12px; }
   .focus-group-toggle, .focus-group-toggle > span { font-size: 12px; }
+  .empire-legend .el-heading, .empire-legend li .rl-name { font-size: 12px; } /* teckenförklaringens rubriker och rader för stater, områden och riken (#2982) */
   /* Ytor som tillkommit efter det första mobilprovet (#1713). */
   .action-label, .extra-label, .layer-subheading, .teacher-h, .teacher-lesson-meta, .flat-region-name, .flat-region-legend,
   .detail-selection .story-label, .detail-selection .meta, .place-emblem, .focus-state, .religion-legend .rl-title { font-size: 12px; }

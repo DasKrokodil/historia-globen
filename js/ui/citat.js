@@ -27,6 +27,12 @@ function span(quote) {
 const DISMISS_KEY = 'hg-citat-dolt'; // × på raden i toppen (#3649): valet minns i webbläsaren
 const stored = () => { try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch { return false; } };
 
+// Smal skärm (#4134): raden är hopfälld till en liten rad tills besökaren trycker på den. Valet (utfälld eller hopfälld) minns under sessionen,
+// så att raden inte fälls ut igen vid varje omritning. På bred skärm styr det inget (CSS visar hela raden).
+const OPEN_KEY = 'hg-citat-utfallt';
+const openStored = () => { try { return sessionStorage.getItem(OPEN_KEY) === '1'; } catch { return false; } };
+const storeOpen = open => { try { sessionStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch { /* utan lagring: valet gäller tills sidan laddas om */ } };
+
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -76,10 +82,33 @@ export class QuoteCard {
     const sameLang = quote.original.lang.split('-')[0] === LANG;
     const translated = !sameLang && !!quote.translation;
     this.strip.classList.remove('is-full');
+    this.strip.classList.toggle('is-open', openStored()); // bara smal skärm: utan is-open visas raden som en liten rad (#4134)
     const head = el('p', 'qs-head');
     const label = el('span', 'qs-label', ui('quote.title'));
     label.setAttribute('aria-hidden', 'true'); // rubriken finns redan som dold h2 för skärmläsare
     head.append(label);
+    // Smal skärm (#4134): etiketten blir en knapp som fäller ut eller ihop raden; på bred skärm döljs knappen och etiketten ovan syns
+    const fold = el('button', 'qs-fold');
+    fold.type = 'button';
+    fold.setAttribute('aria-controls', 'quote-strip-text');
+    const foldLabel = el('span', 'qs-fold-label', ui('quote.title'));
+    foldLabel.setAttribute('aria-hidden', 'true');
+    const chevron = el('span', 'qs-chevron', '▾');
+    chevron.setAttribute('aria-hidden', 'true');
+    fold.append(foldLabel, chevron);
+    const syncFold = () => {
+      const open = this.strip.classList.contains('is-open');
+      fold.setAttribute('aria-expanded', String(open));
+      fold.setAttribute('aria-label', ui(open ? 'quote.strip.collapse' : 'quote.strip.expand'));
+    };
+    fold.addEventListener('click', () => {
+      const open = !this.strip.classList.contains('is-open');
+      this.strip.classList.toggle('is-open', open);
+      storeOpen(open);
+      syncFold();
+    });
+    syncFold();
+    head.append(fold);
     if (translated) head.append(el('span', 'qs-own', ui('quote.strip.own')));
     const text = el('blockquote', 'qs-text');
     text.id = 'quote-strip-text';

@@ -76,6 +76,7 @@ def main():
     # --- filtyp efter innehållet, inte efter vad servern säger
     check([hl.filtyp(x) for x in (JPEG, PNG, SVG, HTML, b'', b'GIF89a..', b'%PDF-1.4')] == ['jpg', 'png', 'svg', None, None, 'gif', 'pdf'], 'filtyp')
     check(hl.filtyp(b'\xef\xbb\xbf<svg xmlns="x"></svg>') == 'svg', 'SVG med BOM')
+    check([hl.filtyp(x) for x in (b'OggS\x00\x02' + b'0' * 20, b'RIFF\x00\x00\x00\x00WAVEfmt ', b'fLaC\x00\x00', b'ID3\x04\x00', b'\xff\xfb\x90\x00', b'<html>')] == ['ogg', 'wav', 'flac', 'mp3', 'mp3', None], 'ljudfiler (#2628)')
     check(hl.filtyp(b'PK\x03\x04' + b'0' * 50) == 'zip' and hl.filtyp(b'PK') is None, 'zip (#3735), men inte en avskuren rad')
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -1025,6 +1026,10 @@ def prov_allt_kvar():
     kod, text = tyst(argv=['--allt-kvar'], frag_gren=lambda n: None)
     check([k[1] for k in korda] == fasta and 'Kunde inte fråga GitHub' in text, 'allt-kvar: går grenen inte att fråga körs alla omgångar, med varning')
     check('--allt-kvar' in hl.__doc__, 'allt-kvar: läget finns i hjälptexten')
+
+    # ljud_in.py (#2628) provas här, så att det körs i samma CI-steg
+    r = subprocess.run([sys.executable, '-I', str(ROOT / 'tests' / 'ljud-in-test.py')], capture_output=True, text=True)
+    check(r.returncode == 0, f'ljud-in-test: {r.stdout.strip()} {r.stderr.strip()}')
 
 
 if __name__ == '__main__':

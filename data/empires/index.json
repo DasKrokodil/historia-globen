@@ -19745,7 +19745,8 @@
       },
       "text": {
        "sv": "Med sakoku-politiken stängdes Japan för de flesta utlänningar, och japaner fick inte lämna landet. Kristendomen förbjöds. Av européerna fick bara holländarna handla, i Nagasaki, där även kineser handlade; handeln med Korea gick via Tsushima.",
-       "en": "With the sakoku policy Japan was closed to most foreigners, and Japanese were not allowed to leave the country. Christianity was banned. Of the Europeans only the Dutch were allowed to trade, in Nagasaki, where Chinese merchants also traded; trade with Korea went through Tsushima."
+       "en": "With the sakoku policy Japan was closed to most foreigners, and Japanese were not allowed to leave the country. Christianity was banned. Of the Europeans only the Dutch were allowed to trade, in Nagasaki, where Chinese merchants also traded; trade with Korea went through Tsushima.",
+       "de": "Mit der Sakoku-Politik wurde Japan für die meisten Ausländer abgeschlossen, und Japaner durften das Land nicht verlassen. Das Christentum wurde verboten. Von den Europäern durften nur die Niederländer Handel treiben, und zwar in Nagasaki, wo auch Chinesen handelten; der Handel mit Korea lief über Tsushima."
       }
      },
      {
@@ -20166,7 +20167,8 @@
       },
       "text": {
        "sv": "Abdelkader stred mot fransmännen i västra Algeriet till 1847, och Mokraniupproret 1871–1872 spreds över stora delar av landet. I Marocko gjorde zaianerna väpnat motstånd 1914–1921, och Abd el-Krims Rifrepublik besegrades av Frankrike och Spanien 1926. I maj 1945 slog Frankrike ned protesterna i Sétif, där mellan 6 000 och 45 000 algerier dödades enligt uppskattningar, och upproret på Madagaskar 1947.",
-       "en": "Abdelkader fought the French in western Algeria until 1847, and the Mokrani Revolt of 1871–1872 spread across large parts of the country. In Morocco the Zaian offered armed resistance in 1914–1921, and Abd el-Krim’s Republic of the Rif was defeated by France and Spain in 1926. In May 1945 France put down the protests in Sétif, where between 6,000 and 45,000 Algerians were killed according to estimates, and the uprising in Madagascar in 1947."
+       "en": "Abdelkader fought the French in western Algeria until 1847, and the Mokrani Revolt of 1871–1872 spread across large parts of the country. In Morocco the Zaian offered armed resistance in 1914–1921, and Abd el-Krim’s Republic of the Rif was defeated by France and Spain in 1926. In May 1945 France put down the protests in Sétif, where between 6,000 and 45,000 Algerians were killed according to estimates, and the uprising in Madagascar in 1947.",
+       "de": "Abdelkader kämpfte bis 1847 im Westen Algeriens gegen die Franzosen, und der Mokrani-Aufstand 1871–1872 breitete sich über weite Teile des Landes aus. In Marokko leisteten die Zaian 1914–1921 bewaffneten Widerstand, und Abd el-Krims Republik Rif wurde 1926 von Frankreich und Spanien besiegt. Im Mai 1945 schlug Frankreich die Proteste in Sétif nieder, wobei Schätzungen zufolge zwischen 6.000 und 45.000 Algerier getötet wurden, und 1947 den Aufstand auf Madagaskar."
       }
      },
      {
@@ -59126,6 +59128,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Herat", "en": "Herat", "de": "Herat", "es": "Herat", "fr": "Hérat"}, "wikidata": "Q45313", "at": [62.203, 34.342], "sources": ["wp-ghurid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedias faktaruta anger tre huvudstäder: Firozkoh, Herat och Ghazni (1170-talet–1215), utan årtal för de två första. Firozkoh saknar koordinat i Wikidata och visas därför inte på kartan. Artikeln säger också att Muhammad av Ghor styrde från Ghazni medan hans äldre bror Ghiyath al-Din styrde den västra delen från Firozkoh.", "en": "Wikipedia's infobox gives three capitals: Firozkoh, Herat and Ghazni (1170s–1215), with no years for the first two. Firozkoh has no coordinates in Wikidata and is therefore not shown on the map. The article also says that Muhammad of Ghor ruled from Ghazni while his elder brother Ghiyath al-Din governed the western part from Firozkoh.", "de": "Der Infokasten von Wikipedia nennt drei Hauptstädte: Firozkoh, Herat und Ghazni (1170er–1215), ohne Jahreszahlen für die ersten beiden. Firozkoh hat in Wikidata keine Koordinaten und wird deshalb nicht auf der Karte gezeigt. Der Artikel sagt auch, dass Muhammad von Ghor von Ghazni aus regierte, während sein älterer Bruder Ghiyath ad-Din den westlichen Teil von Firozkoh aus verwaltete.", "es": "El recuadro de Wikipedia indica tres capitales: Firozkoh, Herat y Ghazni (década de 1170–1215), sin años para las dos primeras. Firozkoh no tiene coordenadas en Wikidata y por eso no se muestra en el mapa. El artículo añade que Muhammad de Ghor gobernaba desde Ghazni mientras que su hermano mayor Ghiyath al-Din administraba la parte occidental desde Firozkoh.", "fr": "L'encadré de Wikipédia indique trois capitales : Fîrouz-Kôh, Hérat et Ghazni (années 1170–1215), sans années pour les deux premières. Fîrouz-Kôh n'a pas de coordonnées dans Wikidata et n'apparaît donc pas sur la carte. L'article précise aussi que Muhammad de Ghor gouvernait depuis Ghazni tandis que son frère aîné Ghiyath al-Din administrait la partie occidentale depuis Fîrouz-Kôh."}},
+    {"name": {"sv": "Ghazni", "en": "Ghazni", "de": "Ghazni", "es": "Gazni", "fr": "Ghazni"}, "wikidata": "Q173731", "at": [68.423, 33.549], "from": 1170, "to": 1215, "sources": ["wp-ghurid-dynasty", "wp-ghazni", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger 1170-talet–1215, så startåret 1170 är ungefärligt.", "en": "Wikipedia gives the 1170s–1215, so the start year 1170 is approximate.", "de": "Wikipedia nennt die 1170er–1215, das Startjahr 1170 ist daher ungefähr.", "es": "Wikipedia indica la década de 1170–1215, por lo que el año de inicio 1170 es aproximado.", "fr": "Wikipédia indique les années 1170–1215 ; l'année de début 1170 est donc approximative."}}
    ]
   },
   {
@@ -83669,7 +83675,10 @@
      "wd-first-turkic-khaganate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Suyab", "en": "Suyab", "de": "Ak-Beschim (Suyab)", "es": "Suyab", "fr": "Suyab"}, "wikidata": "Q413452", "at": [75.267, 42.8], "sources": ["wp-first-turkic-khaganate", "wd-first-turkic-khaganate", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger två huvudstäder: Ötüken i öster och Suyab i väster. Wikidata anger Suyab. Ötüken saknar koordinat i källorna och visas därför inte på kartan. Årtal för huvudstäderna anges inte.", "en": "Wikipedia gives two capitals: Ötüken in the east and Suyab in the west. Wikidata gives Suyab. Ötüken has no coordinates in the sources and is therefore not shown on the map. No years are given for the capitals.", "de": "Wikipedia nennt zwei Hauptstädte: Ötüken im Osten und Suyab im Westen. Wikidata nennt Suyab. Ötüken hat in den Quellen keine Koordinaten und wird deshalb nicht auf der Karte gezeigt. Jahreszahlen für die Hauptstädte werden nicht genannt.", "es": "Wikipedia indica dos capitales: Ötüken en el este y Suyab en el oeste. Wikidata indica Suyab. Ötüken no tiene coordenadas en las fuentes y por eso no se muestra en el mapa. No se dan años para las capitales.", "fr": "Wikipédia indique deux capitales : Ötüken à l'est et Suyab à l'ouest. Wikidata indique Suyab. Ötüken n'a pas de coordonnées dans les sources et n'apparaît donc pas sur la carte. Aucune année n'est donnée pour les capitales."}}
+   ]
   },
   {
    "id": "koryo",
