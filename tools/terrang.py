@@ -33,7 +33,7 @@ Kör från projektets rot:
     python3 tools/terrang.py [--relief SR_HR.tif] [--land ne_10m_land.geojson] [--plats oland polen egypten]
     python3 tools/terrang.py --kvar [N] [--typ country]   de N (standard 5) minsta platserna som får platsens karta (landet högst 15 grader) och har ram på 5–45 grader utan terräng (#3018, #3356)
     python3 tools/terrang.py --kvar 5 --min-grader 0 --hojd    även små ramar, med finare relief ur GEBCO (#3668)
-    python3 tools/terrang.py --registrera [--hojd]   skriver raderna i data/bildlager.json och provlistan för nya skivor i images/karta/ (#3668)
+    python3 tools/terrang.py --registrera [--hojd] [--plats id …]   skriver raderna i data/bildlager.json och provlistan för nya skivor i images/karta/ (#3668); --hojd för skivor ur GEBCO, --plats begränsar till vissa (en körning per källa)
     python3 tools/terrang.py --visa-kvar     bara listan över dem som återstår, utan nedladdning
     python3 tools/terrang.py --kvar 99 --typ country --push terrang-1   hemifrån: alla länder som återstår, bilderna i inkommande/terrang-1/
                                              och uppladdade på grenen inkommande/terrang-1 (#3018, beslutet att hämta hemifrån)
@@ -430,10 +430,11 @@ def rad_text(post):
     return '        {\n' + ',\n'.join(rader) + '\n        }'
 
 
-def registrera(places, hojd, lagerfil=None, testfil=None, out=OUT):
+def registrera(places, hojd, lagerfil=None, testfil=None, out=OUT, ids=None):
     """Skriver raderna i data/bildlager.json för de terrängskivor i out som saknar rad (#3668): id, mått, ram och källa. Ramen räknas
     ur platsen som verktyget gör den (ram()), så den blir densamma som när bilden gjordes. Lägger även id:na sist i TERRANG_SMA i
-    tests/grund-skivor.test.mjs och höjer provets lägsta antal. Ändrar ingenting om allt redan har rad. Returnerar de nya id:na."""
+    tests/grund-skivor.test.mjs och höjer provets lägsta antal. ids begränsar till vissa platser (när skivorna har olika källa: en körning
+    per källa). Ändrar ingenting om allt redan har rad. Returnerar de nya id:na."""
     lagerfil = Path(lagerfil or ROOT / 'data' / 'bildlager.json')
     testfil = Path(testfil or ROOT / 'tests' / 'grund-skivor.test.mjs')
     text = lagerfil.read_text(encoding='utf-8')
@@ -445,7 +446,7 @@ def registrera(places, hojd, lagerfil=None, testfil=None, out=OUT):
         if f.name.endswith('-small.webp'):
             continue
         pid = f.name[len('terrang-'):-len('.webp')]
-        if pid in finns:
+        if pid in finns or (ids and pid not in ids):
             continue
         if pid not in places:
             sys.exit(f'{f.name}: platsen {pid} finns inte i data/platser.json')
@@ -496,7 +497,7 @@ def main():
     args = ap.parse_args()
     places = {p['id']: p for p in json.loads((ROOT / 'data' / 'platser.json').read_text(encoding='utf-8'))['places']}
     if args.registrera:
-        nya = registrera(places, args.hojd)
+        nya = registrera(places, args.hojd, ids=set(args.plats or []))
         print(f'Skrev {len(nya)} rader i data/bildlager.json: {", ".join(nya)}' if nya else 'Inget att registrera: alla skivor har redan rad.')
         return
     if args.kvar is not None and args.plats:
