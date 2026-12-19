@@ -1,6 +1,6 @@
 # Begrepp och "Vad är säkert och vad är tolkning" för förhistorien (#1102)
 
-**Status:** text och källor klara, ännu inte inlagda i appen. Texterna är avsedda som kort text i faktarutan och som innehåll under För lärare när förhistoriespåret (#1098, artspåret #3721–#3727) byggs. `larare` och `forhistoriker` granskar före release (beslut 2026-11-23, batchgranskning). Skrivet 2026-12-18 på delegerat ok (nattkörningen, #3805); DasKrokodil sa ja till rekommendationerna i #1102 (2026-11-14).
+**Status:** text och källor klara och inlagda i appen som det hopfällda kortet "Förhistoria: vad är säkert och vad är tolkning?" under För lärare (nycklarna `teacher.prehist.*` i `data/ui/`, #1102). Ändras texten här ska nycklarna ändras i samma pull request. Texterna är avsedda som kort text i faktarutan och som innehåll under För lärare när förhistoriespåret (#1098, artspåret #3721–#3727) byggs. `larare` och `forhistoriker` granskar före release (beslut 2026-11-23, batchgranskning). Skrivet 2026-12-18 på delegerat ok (nattkörningen, #3805); DasKrokodil sa ja till rekommendationerna i #1102 (2026-11-14).
 
 **Tilltal:** du-form för elever i åk 4–6 (beslut 2026-11-08, tilltal efter ålder), på alla fem språk. Alla källor nedan öppnades 2026-12-18; inga uppgifter är ur minnet. Texterna är egna korta sammanfattningar, inga meningar är kopierade.
 
