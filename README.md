@@ -174,6 +174,7 @@ img/icons/            ikoner för händelser och religionernas symboler (egna SV
 img/flags/            förenklade, källbelagda historiska flaggor för rikesmarkörer (#462)
 img/favicon.svg       sidans ikon i webbläsarfliken (och PNG-versioner för äldre webbläsare och hemskärm)
 images/events/        bilder till händelser (historiska bilder och märkta illustrationer)
+audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3 (#2407, beslut 2026-12-19; finns först när pilotens klipp är inlästa, #2628)
 images/karta/         upptäcktsvyns detaljer ur gamla kartor (havsmonster och kompassros, public domain) och terrängskivorna för platsens karta, terrang-<plats>.webp (Natural Earth och för landskap GEBCO, public domain, #2703, #3019) och skogsskivorna skog-<plats>.webp (skogen ur ESA WorldCover 2021 inbakad i reliefen, CC BY 4.0, #3022)
 images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), odlad mark ur HYDE 3.2.1, en PNG per tidssteg (#3452), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)
 images/rymd/          månkartan (LROC WAC, 2048 × 1024, #1527) och Mars-kartan (Viking MDIM 2.1, färgsatt, 2048 × 1024, #3738) i rymdvyn
@@ -232,6 +233,7 @@ tools/jordens_arter_underlag.py  samlar per släkte (36 st) PBDB-åldrar, Wikida
 tools/geologi_ics.py  bygger data/geologi.json (eon, era och period ur ICS-tabellen) ur ICS:s datafil och kontrollerar den mot den tryckta tabellen och Macrostrat (#1514)
 tools/forntida_kust.mjs  bygger kartskivor med forntida kuster ur PaleoMAP PaleoCoastlines (shapefiler till samma path-form som data/land.json, en fil per tidssteg), körs i förväg (#1515, docs/forntida-kartor.md)
 tools/forntida_rotation.py  flyttar en plats i dag till var den låg för ett visst antal miljoner år sedan, med PaleoMAP-modellen v19o_r1c, utan beroenden (#1515); batchläge (`--slakten`) ger en roterad plats per kartsteg och släkte (#3780)
+tools/ljud_in.py      läser in ljudklipp efter en hämtning hemifrån: kodar om till mp3, lägger källposten och fältet audio (#2628; underlag i data/utkast/ljud/urval.json)
 tools/hamta_lokalt.py  hämtar filer från Commons (och andra adresser) till DasKrokodils dator, när molnets adress stoppas med 429, och kan lägga dem på en egen gren; bild_hamta.py --lokal-mapp läser dem därifrån (docs/hamta-lokalt.md); med --huvudstader också källorna för rikenas huvudstäder (#3181)
 tools/huvudstader_lokalt.py sammanställer de hemifrån hämtade källorna för huvudstäder (Wikidata och Wikipedias faktaruta) per rike, väljer ingen huvudstad (#3181)
 tools/licens_commons.py en gemensam licensklassning för Commons som bild_hamta.py och bildkandidater.py delar (#2183)

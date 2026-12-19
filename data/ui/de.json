@@ -1766,5 +1766,12 @@
   "journey.next": "Nächster Schritt",
   "journey.play": "Reise abspielen",
   "journey.pause": "Pause",
-  "journey.stepLabel": "Schritt {n}: {title}"
+  "journey.stepLabel": "Schritt {n}: {title}",
+  "detail.audio.label": "Hörprobe",
+  "detail.audio.recording": "Aufnahme",
+  "detail.audio.reconstructed": "Rekonstruierte Aussprache nach {basis}, keine Aufnahme aus der damaligen Zeit",
+  "detail.audio.means": "bedeutet: „{text}“",
+  "detail.audio.play": "Anhören: {text}",
+  "detail.audio.speaker": "Gesprochen von {speaker}",
+  "detail.audio.file": "Dateiseite"
 }

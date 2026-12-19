@@ -299,6 +299,50 @@ def turning_point_problems(event, src_ids):
     return found
 
 
+AUDIO_MAX_BYTES = 110 * 1024  # "under cirka 100 kB per klipp" (beslut 2026-12-19, #2627)
+AUDIO_LICENSE_OK = re.compile(r'^(CC0|CC BY(?:-SA)? \d(?:\.\d)?(?: [A-Za-z]{2,3})?|Public domain|PD)\b', re.I)
+
+
+def audio_problems(event, sources_by_id, audio_root=None):
+    """Ljudklipp (#2407, #2627): källan (filsidan) finns och har en tillåten licens (PD, CC0, CC BY, CC BY-SA, aldrig NC), filen
+    finns under audio/ med rätt namn och inte över storleksgränsen, ett rekonstruerat klipp har en rekonstruktion med öppnad källa,
+    och `reconstruction` står aldrig på en inspelning."""
+    found = []
+    clips = event.get('audio')
+    if not isinstance(clips, list):
+        return found
+    eid = event.get('id', '?')
+    for index, clip in enumerate(clips):
+        if not isinstance(clip, dict):
+            continue  # JSON Schema ger ett tydligare formfel.
+        where = f"data/events.json ({eid}, audio[{index}])"
+        src = clip.get('source')
+        if isinstance(src, str):
+            record = sources_by_id.get(src)
+            if record is None:
+                found.append(f"{where}: källan {src} finns inte i sources.json")
+            elif not AUDIO_LICENSE_OK.match(str(record.get('license', '')).strip()) \
+                    or re.search(r'\bNC\b|\bND\b|-NC|-ND|rights reserved', str(record.get('license', '')), re.I):
+                found.append(f"{where}: licensen {record.get('license')!r} på källan {src} är inte tillåten för ljud (PD, CC0, CC BY, CC BY-SA)")
+        rec = clip.get('reconstruction')
+        if clip.get('reconstructed') is True and not isinstance(rec, dict):
+            found.append(f"{where}: reconstructed är true men reconstruction (text och källa) saknas")
+        if clip.get('reconstructed') is False and rec is not None:
+            found.append(f"{where}: reconstruction hör bara till ett rekonstruerat klipp (reconstructed true)")
+        if isinstance(rec, dict) and isinstance(rec.get('source'), str) and rec['source'] not in sources_by_id:
+            found.append(f"{where}: reconstruction.source {rec['source']} finns inte i sources.json")
+        f = clip.get('file')
+        if isinstance(f, str) and f.startswith('audio/') and audio_root is not None:
+            path = (audio_root / f).resolve()
+            if audio_root.resolve() not in path.parents or not path.is_file():
+                found.append(f"{where}: {f} saknas i dist/")
+            elif path.stat().st_size > AUDIO_MAX_BYTES:
+                found.append(f"{where}: {f} är {path.stat().st_size // 1024} kB, gränsen är cirka 100 kB")
+            if not f.startswith(f'audio/{eid}-'):
+                found.append(f"{where}: filnamnet ska börja med audio/{eid}-")
+    return found
+
+
 HUMOR_FORBIDDEN_CATEGORIES = {'krig', 'halsa', 'katastrofer'}  # krig, sjukdom, död och katastrofer får aldrig en humorvariant (#924)
 
 
@@ -732,6 +776,7 @@ for row, part in image_slices:
 # 8. Källor och fun facts
 sources = load('data/sources.json') or {'sources': []}
 src_ids = {s['id'] for s in sources['sources']}
+sources_by_id = {s['id']: s for s in sources['sources']}
 ev_ids = {e['id'] for e in events['events']}
 evidence_fields = {'summary', 'date', 'location', 'image', 'uncertainty'}
 for e in events['events']:
@@ -755,6 +800,8 @@ for e in events['events']:
     for problem in perspective_problems(e, src_ids):
         err(problem)
     for problem in turning_point_problems(e, src_ids):
+        err(problem)
+    for problem in audio_problems(e, sources_by_id, DIST):
         err(problem)
     for s in e.get('sources', []) + (e.get('story') or {}).get('sources', []):
         if s not in src_ids:

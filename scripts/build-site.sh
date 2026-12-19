@@ -18,6 +18,7 @@
 #   images/turer/, data/turer/linjer/  bilderna och linjerna som turernas steg pekar på (image.file, line.file, #1794, #1785)
 #   data/ui/              gränssnittets texter: sprak.json och en fil per språk (#63)
 #   images/events/        bilderna som events.json pekar på (image.file)
+#   audio/                ljudklippen som events.json pekar på (audio[].file, #2407)
 #   images/karta/         upptäcktsvyns bilder som data/upptackt.json pekar på (decorations[].file, #101)
 #   images/rymd/          månkartan och Mars-kartan som data/rymd.json pekar på (maps.<himlakropp>.file, #1527)
 #   data/prov/flodesprov.json  PROVDATA för flödesmotorn (#3868), bara i bygget för dev (scripts/flodesprov.py), aldrig i produktion
@@ -156,6 +157,15 @@ import json
 for e in json.load(open('data/events.json'))['events']:
     if e.get('image', {}).get('file'):
         print(e['image']['file'])
+PY
+)
+
+# Händelsernas ljudklipp (#2407, #2627): audio/<händelse-id>-<n>.mp3 enligt audio[].file
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+for e in json.load(open('data/events.json'))['events']:
+    for clip in e.get('audio') or []:
+        print(clip['file'])
 PY
 )
 

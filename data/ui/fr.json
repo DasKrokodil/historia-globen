@@ -1766,5 +1766,12 @@
   "journey.next": "Étape suivante",
   "journey.play": "Lire le voyage",
   "journey.pause": "Pause",
-  "journey.stepLabel": "Étape {n} : {title}"
+  "journey.stepLabel": "Étape {n} : {title}",
+  "detail.audio.label": "Extrait sonore",
+  "detail.audio.recording": "Enregistrement",
+  "detail.audio.reconstructed": "Prononciation reconstituée d’après {basis}, pas un enregistrement de l’époque",
+  "detail.audio.means": "signifie : « {text} »",
+  "detail.audio.play": "Écouter : {text}",
+  "detail.audio.speaker": "Voix : {speaker}",
+  "detail.audio.file": "Page du fichier"
 }

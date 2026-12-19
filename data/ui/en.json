@@ -1766,5 +1766,12 @@
   "journey.next": "Next step",
   "journey.play": "Play the journey",
   "journey.pause": "Pause",
-  "journey.stepLabel": "Step {n}: {title}"
+  "journey.stepLabel": "Step {n}: {title}",
+  "detail.audio.label": "Audio clip",
+  "detail.audio.recording": "Recording",
+  "detail.audio.reconstructed": "Reconstructed pronunciation according to {basis}, not a recording from the time",
+  "detail.audio.means": "means: “{text}”",
+  "detail.audio.play": "Listen: {text}",
+  "detail.audio.speaker": "Speaker: {speaker}",
+  "detail.audio.file": "File page"
 }

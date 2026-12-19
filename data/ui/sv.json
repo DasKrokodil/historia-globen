@@ -1637,5 +1637,12 @@
   "journey.next": "Nästa steg",
   "journey.play": "Spela färden",
   "journey.pause": "Pausa",
-  "journey.stepLabel": "Steg {n}: {title}"
+  "journey.stepLabel": "Steg {n}: {title}",
+  "detail.audio.label": "Ljudklipp",
+  "detail.audio.recording": "Inspelning",
+  "detail.audio.reconstructed": "Rekonstruerat uttal enligt {basis}, ingen inspelning från tiden",
+  "detail.audio.means": "betyder: ”{text}”",
+  "detail.audio.play": "Lyssna: {text}",
+  "detail.audio.speaker": "Talare: {speaker}",
+  "detail.audio.file": "Filsida"
 }
