@@ -182,7 +182,22 @@
         "marshall-2023-big-five",
         "pickersgill-2026-chicxulub-hydrothermal"
       ],
-      "review": "source-checked"
+      "review": "source-checked",
+      "image": {
+        "file": "images/jordens/krita-paleogen-utdoendet.webp",
+        "kind": "illustration",
+        "style": "grotta",
+        "caption": {
+          "sv": "Rekonstruktion: konstnärlig bild av ett asteroidnedslag, inte ett fynd. Bild: NASA. Licens: Public domain.",
+          "en": "Reconstruction: artist’s image of an asteroid impact, not a find. Image: NASA. Licence: Public domain.",
+          "de": "Rekonstruktion: künstlerische Darstellung eines Asteroideneinschlags, kein Fund. Bild: NASA. Lizenz: Public Domain.",
+          "es": "Reconstrucción: imagen artística del impacto de un asteroide, no un hallazgo. Imagen: NASA. Licencia: dominio público.",
+          "fr": "Reconstitution : image d’artiste d’un impact d’astéroïde, pas une découverte. Image : NASA. Licence : domaine public."
+        },
+        "credit": "NASA / Wikimedia Commons",
+        "license": "Public domain",
+        "source": "commons-bild-krita-paleogen-utdoendet"
+      }
     }
   ]
 }
