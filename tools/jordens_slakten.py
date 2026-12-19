@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Bygger data/jordens/slakten.json ur urvalet av släkten (#52, del av #397, format: beslut 2026-12-17, #3773).
+
+Indata är utkasten i data/utkast/jordens-historia/ (urval-arter.json: PBDB:s ålder och några fyndplatser av i dag per
+släkte, arter-underlag.json: Wikidatas namn och tider). Skriptet öppnar källorna på nytt för varje släkte, så att inget
+skrivs ur ett gammalt svar:
+
+  * PBDB (CC0, taxa/single.json): äldsta och yngsta ålder (fea, lla) ska vara samma som i urvalet. Stämmer de blir
+    posten `source-checked`, annars `draft` och skillnaden skrivs ut.
+  * Wikidata (CC0, Special:EntityData): start (P580) och slut (P582). Skiljer de sig från PBDB med mer än 10 miljoner år
+    står det öppet i `note` (källpolicyn punkt 4); PBDB:s spann används.
+
+Texterna är mallar på fem språk ur samma siffror; ingen text kopieras. Forntida plats skrivs aldrig här: den byggs av
+tools/forntida_rotation.py (--slakten).
+
+  python3 tools/jordens_slakten.py                 öppnar källorna och skriver data/jordens/slakten.json
+  python3 tools/jordens_slakten.py --utan-nat      bygger ur utkasten utan att öppna källorna (allt `draft`)
+"""
+import argparse
+import json
+import re
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+UTKAST = ROOT / 'data' / 'utkast' / 'jordens-historia'
+UT = ROOT / 'data' / 'jordens' / 'slakten.json'
+UA = 'Historia-globen (https://github.com/DasKrokodil/historia-globen)'
+LANGS = ('sv', 'en', 'de', 'es', 'fr')
+TABELL = '2026-06'
+SKILJER_MA = 10
+MAX_PLATSER = 12
+
+VARLDSDELAR = {
+    'Sydamerika': ('Sydamerika', 'South America', 'Südamerika', 'Sudamérica', 'Amérique du Sud'),
+    'Nordamerika': ('Nordamerika', 'North America', 'Nordamerika', 'Norteamérica', 'Amérique du Nord'),
+    'Europa': ('Europa', 'Europe', 'Europa', 'Europa', 'Europe'),
+    'Afrika': ('Afrika', 'Africa', 'Afrika', 'África', 'Afrique'),
+    'Asien': ('Asien', 'Asia', 'Asien', 'Asia', 'Asie'),
+    'Oceanien': ('Oceanien', 'Oceania', 'Ozeanien', 'Oceanía', 'Océanie'),
+    'Antarktis': ('Antarktis', 'Antarctica', 'Antarktis', 'Antártida', 'Antarctique'),
+}
+OCH = {'sv': 'och', 'en': 'and', 'de': 'und', 'es': 'y', 'fr': 'et'}
+
+
+def siffra(x, sprak):
+    """Tal med högst tre decimaler utan avslutande nollor; decimalkomma utom på engelska."""
+    s = f'{x:.3f}'.rstrip('0').rstrip('.')
+    return s if sprak == 'en' else s.replace('.', ',')
+
+
+def lista(delar, sprak):
+    idx = LANGS.index(sprak)
+    namn = [VARLDSDELAR[d][idx] for d in delar]
+    if len(namn) == 1:
+        return namn[0]
+    return ', '.join(namn[:-1]) + f' {OCH[sprak]} ' + namn[-1]
+
+
+def sammanfattning(namn, grupp, delar, aldst, yngst):
+    t = {}
+    for s in LANGS:
+        a, y, d = siffra(aldst, s), siffra(yngst, s), lista(delar, s)
+        t[s] = {
+            'sv': f'{namn} är ett släkte inom gruppen {grupp}. Fossil har hittats i {d}. Släktet är känt från cirka {a}–{y} miljoner år sedan (PBDB:s spann för släktet som helhet). Fynden visar var fossil har hittats, inte var djuret levde.',
+            'en': f'{namn} is a genus in the group {grupp}. Fossils have been found in {d}. The genus is known from about {a}–{y} million years ago (the PBDB span for the genus as a whole). The finds show where fossils have been found, not where the animal lived.',
+            'de': f'{namn} ist eine Gattung innerhalb der Gruppe {grupp}. Fossilien wurden in {d} gefunden. Die Gattung ist von vor etwa {a} bis {y} Millionen Jahren bekannt (die PBDB-Zeitspanne für die Gattung insgesamt). Die Funde zeigen, wo Fossilien gefunden wurden, nicht, wo das Tier lebte.',
+            'es': f'{namn} es un género del grupo {grupp}. Se han encontrado fósiles en {d}. El género se conoce de hace unos {a}–{y} millones de años (el intervalo de la PBDB para el género en conjunto). Los hallazgos muestran dónde se han encontrado fósiles, no dónde vivió el animal.',
+            'fr': f'{namn} est un genre du groupe {grupp}. Des fossiles ont été trouvés en {d}. Le genre est connu d’il y a environ {a} à {y} millions d’années (l’intervalle de la PBDB pour le genre dans son ensemble). Les découvertes montrent où des fossiles ont été trouvés, pas où l’animal vivait.',
+        }[s]
+    return t
+
+
+def anmarkning(aldst, yngst, wd_start, wd_slut):
+    t = {}
+    for s in LANGS:
+        a, y, ws, wl = siffra(aldst, s), siffra(yngst, s), siffra(wd_start, s), siffra(wd_slut, s)
+        t[s] = {
+            'sv': f'Källorna skiljer sig: PBDB anger cirka {a}–{y} miljoner år sedan, Wikidata {ws}–{wl}. PBDB:s spann används.',
+            'en': f'The sources differ: PBDB gives about {a}–{y} million years ago, Wikidata {ws}–{wl}. The PBDB span is used.',
+            'de': f'Die Quellen weichen voneinander ab: Die PBDB nennt etwa {a}–{y} Millionen Jahre, Wikidata {ws}–{wl}. Verwendet wird die PBDB-Zeitspanne.',
+            'es': f'Las fuentes discrepan: la PBDB indica unos {a}–{y} millones de años, Wikidata {ws}–{wl}. Se usa el intervalo de la PBDB.',
+            'fr': f'Les sources divergent : la PBDB indique environ {a} à {y} millions d’années, Wikidata {ws} à {wl}. L’intervalle de la PBDB est utilisé.',
+        }[s]
+    return t
+
+
+def hamta(url):
+    req = urllib.request.Request(url, headers={'User-Agent': UA})
+    for forsok in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except Exception:
+            if forsok == 3:
+                raise
+            time.sleep(3 * (forsok + 1))
+
+
+def pbdb_alder(pbdb_id):
+    svar = hamta(f'https://paleobiodb.org/data1.2/taxa/single.json?id={pbdb_id}&show=app')
+    post = svar['records'][0]
+    return post['nam'], post['fea'], post['lla']
+
+
+def wikidata_tid(qid):
+    svar = hamta(f'https://www.wikidata.org/wiki/Special:EntityData/{qid}.json')
+    claims = svar['entities'][qid]['claims']
+
+    def varde(prop):
+        for c in claims.get(prop, []):
+            v = (c.get('mainsnak', {}).get('datavalue') or {}).get('value')
+            if isinstance(v, dict) and 'time' in v:
+                m = re.match(r'([+-]\d+)-', v['time'])
+                if m and v.get('precision', 11) <= 6:
+                    return round(-int(m.group(1)) / 1e6, 3)
+        return None
+    return varde('P580'), varde('P582')
+
+
+def bygg(nat=True):
+    urval = json.loads((UTKAST / 'urval-arter.json').read_text(encoding='utf-8'))
+    underlag = {a['namn']: a for a in json.loads((UTKAST / 'arter-underlag.json').read_text(encoding='utf-8'))['arter']}
+    poster, avvikelser = [], []
+    for a in urval['arter']:
+        namn = a['namn']
+        aldst, yngst = a['alder_ma']['aldst'], a['alder_ma']['yngst']
+        granskad = False
+        wd_start = wd_slut = None
+        if nat:
+            pnamn, fea, lla = pbdb_alder(a['pbdb_id'])
+            if pnamn != namn or fea != aldst or lla != yngst:
+                avvikelser.append(f'{namn}: PBDB nu {pnamn} {fea}–{lla}, urvalet {aldst}–{yngst}')
+            else:
+                granskad = True
+            wd_start, wd_slut = wikidata_tid(underlag[namn]['qid'])
+        delar = [d for d in VARLDSDELAR if d in a['varldsdelar']]
+        platser = []
+        for f in a['exempelfynd']:
+            p = [round(f['plats_nu']['lng'], 4), round(f['plats_nu']['lat'], 4)]
+            if p not in platser:
+                platser.append(p)
+        namn_wd = underlag[namn]['namn_wikidata']
+        post = {
+            'id': re.sub(r'[^a-z0-9]+', '-', namn.lower()).strip('-'),
+            'name': {s: namn_wd.get(s) or namn for s in LANGS},
+            'scientificName': namn,
+            'group': a['grupp'],
+            'span': {'oldest': aldst, 'youngest': yngst, 'table': TABELL},
+            'marking': 'find',
+            'summary': sammanfattning(namn, a['grupp'], delar, aldst, yngst),
+            'findSites': platser[:MAX_PLATSER],
+            'sources': ['pbdb'] + (['wikidata'] if wd_start is not None and wd_slut is not None else []),
+            'review': 'source-checked' if granskad else 'draft',
+        }
+        if wd_start is not None and wd_slut is not None and (abs(wd_start - aldst) > SKILJER_MA or abs(wd_slut - yngst) > SKILJER_MA):
+            post['note'] = anmarkning(aldst, yngst, wd_start, wd_slut)
+        poster.append(post)
+    doc = {
+        'schema': 'historia-globen/jordens-historia@1',
+        'kind': 'genera',
+        'note': ('36 släkten ur The Paleobiology Database (CC0, hämtad 2026-12-11 och öppnad på nytt vid bygget). Åldrarna är PBDB:s '
+                 'spann för släktet som helhet i miljoner år före nutid. Fynden i PBDB är skevt fördelade (Nordamerika är '
+                 'överrepresenterat) och släktena är ett urval, inte en fullständig bild. `findSites` är några fyndplatser av i dag; '
+                 'forntida plats byggs av tools/forntida_rotation.py (--slakten) och skrivs aldrig för hand. Byggs av '
+                 'tools/jordens_slakten.py. Filen läses inte av appen än (#397).'),
+        'items': poster,
+    }
+    return doc, avvikelser
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--utan-nat', action='store_true', help='bygg ur utkasten utan att öppna källorna (allt draft)')
+    args = ap.parse_args(argv)
+    doc, avvikelser = bygg(nat=not args.utan_nat)
+    for rad in avvikelser:
+        print('AVVIKELSE', rad, file=sys.stderr)
+    UT.parent.mkdir(parents=True, exist_ok=True)
+    UT.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    antal = {}
+    for p in doc['items']:
+        antal[p['review']] = antal.get(p['review'], 0) + 1
+    print(f'{UT.relative_to(ROOT)}: {len(doc["items"])} släkten, {antal}, {sum(1 for p in doc["items"] if "note" in p)} med öppen avvikelse mellan källorna')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
