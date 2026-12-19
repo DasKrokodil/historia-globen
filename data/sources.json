@@ -10095,6 +10095,18 @@
     {"id": "wp-papeete", "title": "Papeete – Wikipedia", "url": "https://en.wikipedia.org/wiki/Papeete", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "wp-lanyon-homestead", "title": "Lanyon Homestead – Wikipedia", "url": "https://en.wikipedia.org/wiki/Lanyon_Homestead", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "wp-tupou-college", "title": "Tupou College – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tupou_College", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
-    {"id": "wp-nukualofa", "title": "Nukuʻalofa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Nuku%CA%BBalofa", "license": "CC BY-SA 4.0", "checked": "2026-12-19"}
+    {"id": "wp-nukualofa", "title": "Nukuʻalofa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Nuku%CA%BBalofa", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-ismailia", "title": "Ismailia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Ismailia", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-mombasa", "title": "Mombasa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mombasa", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-battle-of-gao", "title": "Battle of Gao – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Gao", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-gashaka-gumti-national-park", "title": "Gashaka-Gumti National Park – Wikipedia", "url": "https://en.wikipedia.org/wiki/Gashaka_Gumti_National_Park", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-polokwane", "title": "Polokwane – Wikipedia", "url": "https://en.wikipedia.org/wiki/Polokwane", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-mukden-palace", "title": "Mukden Palace – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mukden_Palace", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-shenyang", "title": "Shenyang – Wikipedia", "url": "https://en.wikipedia.org/wiki/Shenyang", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-amaravati-stupa", "title": "Amaravati Stupa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Amaravati_Stupa", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-treaty-of-giyanti", "title": "Treaty of Giyanti – Wikipedia", "url": "https://en.wikipedia.org/wiki/Treaty_of_Giyanti", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-karanganyar-regency", "title": "Karanganyar Regency – Wikipedia", "url": "https://en.wikipedia.org/wiki/Karanganyar_Regency", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-sidoarjo-mud-flow", "title": "Sidoarjo mud flow – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sidoarjo_mud_flow", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-national-monument-indonesia", "title": "National Monument (Indonesia) – Wikipedia", "url": "https://en.wikipedia.org/wiki/National_Monument_(Indonesia)", "license": "CC BY-SA 4.0", "checked": "2026-12-19"}
   ]
 }
