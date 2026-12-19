@@ -2478,6 +2478,7 @@
         "wp-cave-of-swimmers",
         "wp-cavendish-laboratory",
         "wp-caverna-da-pedra-pintada",
+        "wp-cayenne",
         "wp-ceide-fields",
         "wp-celaya-1915",
         "wp-census-in-china",
@@ -4045,6 +4046,7 @@
         "wp-huia",
         "wp-huining-prefecture",
         "wp-huldrych-zwingli",
+        "wp-hulegu-khan",
         "wp-human-zoo",
         "wp-humboldt",
         "wp-hunchun",
@@ -11364,6 +11366,12 @@
       "license": "Public domain (talet); sidan © Ashbrook Center, bara länkad",
       "sourceIds": [
         "tah-douglass-fourth-of-july"
+      ]
+    },
+    {
+      "license": "Public domain (tryckt 1875)",
+      "sourceIds": [
+        "smith-1875-signa-militaria"
       ]
     },
     {
