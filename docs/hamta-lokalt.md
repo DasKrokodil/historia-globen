@@ -328,7 +328,7 @@ Beslut 2026-12-10: för varje stor hämtning ett skript som själv hittar det so
 python3 tools/hamta_lokalt.py --allt-kvar --push
 ```
 
-- Omgångarna står i `ALLT_KVAR` i `tools/hamta_lokalt.py` (i dag artbilderna #3728 och de huvudstäder som saknas #3074). Ta bort en rad när omgången är inläst.
+- Omgångarna står i `ALLT_KVAR` i `tools/hamta_lokalt.py` (i dag artbilderna #3728, de huvudstäder som saknas #3074 och ljudklippen till ljudpiloten #2628, som `ljud`: originalfiler ur `data/utkast/ljud/hamta.txt`, inlästa med `tools/ljud_in.py`). Ta bort en rad när omgången är inläst.
 - Varje fil `*.txt` i `data/utkast/hamta-kvar/` körs som en `--urls`-lista (`adress<TAB>filnamn` per rad); filnamnet blir omgångens namn. Så läggs kartor, citat och andra enstaka källor till utan att koden ändras.
 - En omgång vars gren `inkommande/<namn>` redan finns på GitHub hoppas över, även i en ny kopia av repot. Det som redan är hämtat hämtas alltså inte om.
 - `--torr` visar bara vad som skulle köras. Ett fel i en omgång stoppar inte de andra; sammanfattningen sist visar vad som är klart. Stoppar Wikimedia (429) kör du samma kommando igen.
