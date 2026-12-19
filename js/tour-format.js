@@ -97,6 +97,7 @@ export function tourProblems(tour, known = {}) {
   if (tour.empire != null && (typeof tour.empire !== 'string' || (known.empires && !known.empires.has(tour.empire)))) say(`riket ${tour.empire} finns inte.`);
   if (tour.group != null && !TOUR_GROUPS.includes(tour.group)) say(`okänd grupp ${tour.group} (${TOUR_GROUPS.join(', ')}).`);
   if (tour.lesson != null) lessonProblems(tour.lesson, known, tour).forEach(say);
+  if (tour.takeaways != null) takeawayProblems(tour, known).forEach(say);
   if (!Array.isArray(tour.steps) || !tour.steps.length) { say('har inga steg.'); return out; }
   const hasTask = tour.steps.some(s => s && typeof s === 'object' && s.task != null);
   if (hasTask && tour.group !== 'resa') say('har uppgifter (task) men group är inte "resa".');
@@ -290,6 +291,23 @@ function glossaryProblems(list, tourSources) {
     if (!g || !isText(g.text)) out.push(`${where}: förklaringen saknas (text.sv).`);
     if (!Array.isArray(g?.sources) || !g.sources.length) out.push(`${where}: källor saknas (sources).`);
     else for (const id of g.sources) if (!tourSources.has(id)) out.push(`${where}: källan ${id} anges inte av något steg i turen.`);
+  });
+  return out;
+}
+
+const TAKEAWAY_STATUS = ['belagt', 'omtvistat', 'okant'];
+/** Turens egna punkter att ta med sig (#1920): samma form som krigets story.takeaways (#500), med källa per punkt. Inte på krigsturer. */
+function takeawayProblems(tour, known) {
+  const out = [];
+  if (!Array.isArray(tour.takeaways) || !tour.takeaways.length) return ['takeaways ska vara en lista med minst en punkt.'];
+  if (tour.war != null) out.push('en krigstur visar krigets punkter, inte egna takeaways.');
+  tour.takeaways.forEach((x, i) => {
+    const where = `takeaways[${i + 1}]`;
+    if (!x || typeof x !== 'object' || Array.isArray(x)) { out.push(`${where}: ska vara ett objekt.`); return; }
+    if (!TAKEAWAY_STATUS.includes(x.status)) out.push(`${where}: okänd status ${x.status} (${TAKEAWAY_STATUS.join(', ')}).`);
+    if (!isText(x.text)) out.push(`${where}: texten saknas (text.sv).`);
+    if (!Array.isArray(x.sources) || !x.sources.length) out.push(`${where}: källor saknas (sources).`);
+    else for (const id of x.sources) if (typeof id !== 'string' || (known.sources && !known.sources.has(id))) out.push(`${where}: källan ${id} finns inte.`);
   });
   return out;
 }

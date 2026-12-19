@@ -55,6 +55,27 @@ test('träffytan räknas i grader runt huvudstaden, också över datumlinjen (#2
   assert.equal(got.outside, 0, 'utanför statens år går romben inte att träffa');
 });
 
+test('två tätt liggande romber: den närmaste väljs ensam, mitt emellan visas båda (#2982)', () => {
+  const got = run('sv', `
+    // Dahomey och Benin låg cirka 14 px isär utzoomat: 0,1 grad per skärmpixel och träffytan 22 px (finger)
+    const a = { ...state({ point: { type: 'Point', coordinates: [10, 5] } }), id: 'a' }, b = { ...state({ point: { type: 'Point', coordinates: [11.4, 5] } }), id: 'b' };
+    const tol = 2.2; // 22 px * 0,1 grad
+    const pick = (lon, lat = 5) => cp.decisiveCapitalPoints([a, b], 1200, lon, lat, tol, tol).map(x => x.id);
+    const plain = lon => cp.capitalPointsNear([a, b], 1200, lon, 5, tol, tol).map(x => x.id);
+    console.log(JSON.stringify({ onA: pick(10.2), offA: pick(9.3), beside: pick(10.6), mid: pick(10.7, 6), nearB: pick(11.0), onB: pick(11.5), far: pick(20),
+      plainOnA: plain(10.2), only: cp.decisiveCapitalPoints([a], 1200, 10.1, 5, tol, tol).map(x => x.id) }));
+  `);
+  assert.deepEqual(got.onA, ['a'], 'ett tryck nära Dahomey ger Dahomey direkt');
+  assert.deepEqual(got.offA, ['a'], 'också på sidan bort från grannen');
+  assert.deepEqual(got.beside, ['a'], 'på linjen mellan dem är det alltid den närmaste');
+  assert.deepEqual(got.mid, ['a', 'b'], 'ett tryck mitt emellan, vid sidan av linjen mellan dem, går inte att avgöra: valmenyn visar båda, närmast först');
+  assert.deepEqual(got.nearB, ['b'], 'och nära den andra ger den andra direkt');
+  assert.deepEqual(got.onB, ['b']);
+  assert.deepEqual(got.far, []);
+  assert.deepEqual(got.plainOnA, ['a', 'b'], 'capitalPointsNear är oförändrad: båda träffas');
+  assert.deepEqual(got.only, ['a']);
+});
+
 test('närmaste romben i skärmpixlar, sökningen och teckningen (#2930)', async () => {
   const got = run('sv', `
     const g = state();

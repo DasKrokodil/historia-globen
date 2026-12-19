@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { HUMAN_SCALES } from '../js/time-scale.js';
 import {
   buildGeologicScale, SEGMENT_UNITS, stepAt, roundMa, maToPos, posToMa, unitsAt, levelAt, speedsAt, mapStepAt, MAP_OLDER_LIMIT_MA,
+  viewOf, viewPos, viewMa, inView, keepView, levelDepth,
 } from '../js/jordens-skala.js';
 
 const json = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
@@ -128,4 +129,61 @@ test('kartstegen är desamma som verktygets utkast (data/utkast/jordens-historia
 test('människans skalor är orörda av jordens skalpost', () => {
   assert.deepEqual(HUMAN_SCALES.map(p => p.id), ['human-pre', 'human-history']);
   assert.ok(HUMAN_SCALES.every(p => !('mapSteps' in p) && !('unit' in p)));
+});
+
+// ---------- nivåer (#1517) ----------
+test('nivåvyn: hela jorden är skalpostens segment, en enhet visar sina barn med bredd efter längd', () => {
+  const all = viewOf(S, null);
+  assert.equal(all.id, null);
+  assert.equal(all.children, S.segments);
+  assert.equal(all.speedLevel, 'eon');
+  const meso = viewOf(S, 'mesozoic');
+  assert.deepEqual(meso.children.map(c => c.id), ['triassic', 'jurassic', 'cretaceous']);
+  assert.equal(meso.oldest, 251.902);
+  assert.equal(meso.youngest, 66);
+  assert.equal(meso.children[0].a, 0);
+  assert.equal(meso.children.at(-1).b, 1);
+  assert.equal(meso.speedLevel, 'period');
+  for (let i = 0; i < meso.children.length - 1; i++) assert.ok(Math.abs(meso.children[i].b - meso.children[i + 1].a) < 1e-12);
+  // Jura är 201,4–143,1 Ma: andelen är dess längd av mesozoikums
+  const jura = meso.children[1];
+  assert.ok(Math.abs((jura.b - jura.a) - (201.4 - 143.1) / (251.902 - 66)) < 1e-9);
+  assert.equal(viewOf(S, 'phanerozoic').speedLevel, 'era');
+  assert.equal(viewOf(S, 'hadean').oldest, 4600, 'hadeikum börjar vid domänens gräns');
+});
+
+test('nivåvyn: en enhet utan barn visas som ett enda segment', () => {
+  const jurassic = viewOf(S, 'jurassic');
+  assert.deepEqual(jurassic.children.map(c => c.id), ['jurassic']);
+  assert.equal(jurassic.speedLevel, 'period');
+  const hadean = viewOf(S, 'hadean');
+  assert.deepEqual(hadean.children.map(c => c.id), ['hadean']);
+  assert.equal(viewOf(S, 'finns-inte').id, null, 'ett okänt id ger hela jorden');
+});
+
+test('nivåvyn: läget och tiden är varandras omvändning och följer vyns gränser', () => {
+  for (const id of [null, 'phanerozoic', 'mesozoic', 'jurassic', 'proterozoic']) {
+    const v = viewOf(S, id);
+    assert.equal(viewPos(S, v, v.oldest), 0, `${id}: äldst är 0`);
+    assert.ok(Math.abs(viewPos(S, v, v.youngest) - 1) < 1e-12, `${id}: yngst är 1`);
+    for (const pos of [0, 0.1, 0.37, 0.5, 0.9, 1]) {
+      const ma = viewMa(S, v, pos);
+      assert.ok(Math.abs(viewPos(S, v, ma) - pos) < 1e-9, `${id} ${pos}`);
+    }
+  }
+  assert.equal(viewMa(S, viewOf(S, 'mesozoic'), NaN), null);
+  assert.equal(viewPos(S, viewOf(S, 'mesozoic'), 1000), 0, 'en tid utanför vyn klampas till kanten');
+});
+
+test('nivåvyn: tiden ligger kvar i vyn eller vyn går till grannen på samma djup', () => {
+  assert.equal(inView(viewOf(S, 'mesozoic'), 66), true, 'gränsen hör till vyn');
+  assert.equal(inView(viewOf(S, 'mesozoic'), 60), false);
+  assert.equal(inView(viewOf(S, null), 4000), true);
+  assert.equal(keepView(S, null, 100), null);
+  assert.equal(keepView(S, 'mesozoic', 150), 'mesozoic');
+  assert.equal(keepView(S, 'mesozoic', 60), 'cenozoic', 'ett steg över gränsen byter era');
+  assert.equal(keepView(S, 'jurassic', 60), 'paleogene');
+  assert.equal(keepView(S, 'phanerozoic', 1000), 'proterozoic');
+  assert.equal(keepView(S, 'jurassic', 1000), 'tonian', 'äldre än perioderna: perioden som finns på djupet');
+  assert.deepEqual(['eon', 'era', 'period', 'x'].map(levelDepth), [0, 1, 2, -1]);
 });

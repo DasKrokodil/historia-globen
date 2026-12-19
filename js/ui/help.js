@@ -26,7 +26,8 @@ export class Help {
       // Escape och ett tryck utanför stänger som förut. Den vanliga hjälpens tangentbeteende ändras inte.
       if (e.key !== 'Tab' || root.getAttribute('role') !== 'dialog') return;
       const items = [...root.querySelectorAll('button, a[href], input, select, textarea, summary, [tabindex]')]
-        .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+        .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'
+          && !(el.closest('details:not([open])') && !el.matches('details:not([open]) > summary'))); // innehåll i en hopfälld details går inte att fokusera
       const first = items[0], last = items.at(-1);
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }

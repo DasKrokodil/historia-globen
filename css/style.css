@@ -599,6 +599,7 @@ body {
 .layer-subrow .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 .focus-item { width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; }
 .focus-item .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.focus-item .swatch.swatch-rhombus { width: 9px; height: 9px; margin: 0 1.5px; border-radius: 0; transform: rotate(45deg); } /* en stat utan känd gräns: romb som på kartan (#2982) */
 .focus-more { width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; margin-top: 6px; color: var(--brass); font: 500 13px/1.2 var(--f-body); }
 .layer-heading.first { border-top: 0; padding-top: 2px; }
 .layer-note.pad { padding: 6px 10px; }
@@ -1242,6 +1243,14 @@ body {
 .qs-source:focus-visible, .qs-toggle:focus-visible, .qs-more:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
 .qs-original { margin: 4px 0 0; padding-left: 8px; border-left: 2px solid var(--brass); font-family: var(--f-display); font-size: 15px; line-height: 1.4; color: var(--parchment); overflow-wrap: anywhere; }
 .qs-original[hidden] { display: none; }
+/* Knappen som fäller ut eller ihop raden (#4134): bara på smal skärm (se @media nedan); på bred skärm visas hela raden och etiketten är ingen knapp */
+.qs-fold { display: none; pointer-events: auto; cursor: pointer; position: relative; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: uppercase; color: var(--brass-light); }
+.qs-fold::after { content: ""; position: absolute; inset: -8px -10px; } /* tryckyta minst 44 px hög utan att raden växer */
+.qs-fold:hover { color: var(--parchment); }
+.qs-fold:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
+.qs-chevron { display: inline-block; font-size: 12px; line-height: 1; transition: transform .15s; }
+.quote-strip.is-open .qs-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .qs-chevron { transition: none; } }
 .app.touring .quote-strip, .app.lesson .quote-strip, .app.lesson-notice .quote-strip, .app.presentation-mode .quote-strip, .app.region-view .quote-strip,
 .app.focusing .quote-strip, .app.comparing .quote-strip, .app:has(#flat-view:not([hidden])) .quote-strip, body:has(.religion-legend:not([hidden])) .quote-strip, body:has(.places-here:not([hidden])) .quote-strip { display: none; } /* Platt karta och Jämför: raden täckte kartans övre del och knappar (UX-granskning av #3560). Teckenförklaringen (Lager på) ligger under rubrikplattan i samma kolumn och behöver platsen. Länder och landskap här (#1954) ligger på samma plats som raden och lades ovanpå den (UX-granskning inför 6.8.0, A2). */
 @media (max-height: 480px) and (orientation: landscape) { .quote-strip { display: none; } }
@@ -1251,6 +1260,12 @@ body {
   .qs-text { line-height: 1.25; }
   .qs-by { margin-top: 1px; }
   .qs-work { display: none; } /* verket står i kortet under Mer; i smal vy får personen och året en rad */
+  /* Smal skärm (#4134): raden är en liten rad ("Dagens citat ▾  ×") tills besökaren trycker på den; då fälls citatet ut som förut. Valet minns under sessionen (js/ui/citat.js). */
+  .qs-head > .qs-label { display: none; }
+  .qs-fold { display: inline-flex; }
+  .quote-strip:not(.is-open) .qs-own, .quote-strip:not(.is-open) .qs-text, .quote-strip:not(.is-open) .qs-by,
+  .quote-strip:not(.is-open) .qs-actions, .quote-strip:not(.is-open) .qs-original { display: none; }
+  .quote-strip:not(.is-open) .qs-head { margin-bottom: 0; }
   .qs-head { margin-bottom: 1px; }
   .qs-actions { margin-top: 0; }
 }
@@ -2745,6 +2760,18 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Vändpunkt enligt källan (#2612): samma ruta som missuppfattningen, källan direkt under texten */
 .detail-turning p { margin: 4px 0 0; }
 .detail-turning .src { margin-top: 8px; }
+/* Ljudklipp (#2407, #2627): webbläsarens egen spelare, texten alltid synlig; märket skiljer inspelning från rekonstruktion */
+.detail-audio { padding-bottom: 4px; }
+.detail-audio h4 { margin: 8px 0 4px; }
+.audio-list { list-style: none; margin: 0; padding: 0; }
+.audio-clip { margin: 0 0 12px; }
+.audio-clip p { margin: 2px 0; }
+.audio-marker { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--brass); }
+.audio-clip.is-reconstructed .audio-marker { border-left: 2px solid var(--brass); padding-left: 6px; }
+.audio-text { font-size: 15px; }
+.audio-translation { color: var(--parchment-dim); }
+.audio-clip audio { display: block; width: 100%; max-width: 100%; height: 36px; margin: 6px 0; }
+.audio-credit { font-size: 12px; }
 .detail-myth .myth-review { margin-top: 6px; }
 /* Samma krig, andra namn (#2610): ruta med en rad per sida, märkt experiment (text, inte bara färg) */
 .detail-perspectives h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
@@ -2986,6 +3013,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .empire-area-choice:hover { background: var(--night-3); }
 .empire-area-choice:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
 .empire-area-choice .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+/* Stat utan känd gräns i valmenyn (#2982): romben i statens färg, som på kartan, och årtalen efter namnet */
+.empire-area-choice .swatch.swatch-rhombus { width: 9px; height: 9px; margin: 0 1.5px; border-radius: 0; transform: rotate(45deg); }
+.empire-area-choice .empire-area-span { margin-left: 4px; color: var(--parchment-dim); font: 400 12px/1 var(--f-mono); white-space: nowrap; }
 .empire-area-tip { max-width: 240px; }
 .gcluster.gcluster-list { cursor: pointer; } /* en klunga som inte kan delas öppnar en lista i stället för att zooma (#3551) */
 /* Listan över en klunga som inte kan delas (#3551): en popover intill klungan, högst cirka åtta rader synliga och sedan rullning, varje rad
@@ -3641,6 +3671,13 @@ details.used-by summary:hover { color: var(--parchment); }
   .print-detective-teacher { font-size: 8pt; line-height: 1.2; }
   .print-detective-teacher h2 { margin: 3pt 0 2pt; font-size: 9.5pt; }
   .print-detective-teacher li { margin-bottom: 2pt !important; }
+  /* Tidsbilden (#1103, del 4): en linje på 102 mm (1 mm = 1 000 år) med de sista cirka 5 mm svarta, och raderna som text; på lärarbladet ska allt ändå rymmas på ett A4 */
+  .print-time { font-size: 8pt; line-height: 1.2; break-inside: avoid; }
+  .print-time h2 { margin: 3pt 0 2pt; font-size: 9.5pt; }
+  .print-time p { margin: 0 0 2pt; }
+  .print-time-bar { position: relative; width: 102mm; max-width: 100%; height: 3mm; margin: 3pt 0; border: .75pt solid var(--print-ink); box-sizing: border-box; }
+  .print-time-bar span { position: absolute; top: 0; right: 0; bottom: 0; background: var(--print-ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-time-q { margin-top: 4pt; }
   .print-sources ul, .print-sources-inline { margin: 2pt 0 0; padding-left: 14pt; font-size: 8pt; line-height: 1.1; }
   .print-sources ul { columns: 2; column-gap: 14pt; }
   .print-sources li { break-inside: avoid; }
@@ -3780,6 +3817,7 @@ span.theme-event:hover { background: none; outline: none; }
   .review-badge, .controls .speed, .controls .step, .tick, .timeline-legend summary, .timeline-legend, .layer-heading, .focus-sort-label,
   .focus-sort .chip-btn, .layer-note, .layer-coverage, .focus-group-count, .tour-lesson-meta, .view-chip, .view-chip-desc, .empire-legend-button { font-size: 12px; }
   .focus-group-toggle, .focus-group-toggle > span { font-size: 12px; }
+  .empire-legend .el-heading, .empire-legend li .rl-name { font-size: 12px; } /* teckenförklaringens rubriker och rader för stater, områden och riken (#2982) */
   /* Ytor som tillkommit efter det första mobilprovet (#1713). */
   .action-label, .extra-label, .layer-subheading, .teacher-h, .teacher-lesson-meta, .flat-region-name, .flat-region-legend,
   .detail-selection .story-label, .detail-selection .meta, .place-emblem, .focus-state, .religion-legend .rl-title { font-size: 12px; }
@@ -4818,16 +4856,32 @@ span.theme-event:hover { background: none; outline: none; }
 .species-size-scope { margin: 4px 0 0; color: var(--parchment-dim); font-size: .82rem; }
 
 /* Jordens tidsreglage (#3778): syns bara i den dolda förhandsvisningen ?geologi=1 (js/geologic-preview.js); människans reglage döljs då */
+.geo-slider[hidden] { display: none; }
 .geo-slider { display: grid; gap: 8px; padding: 10px var(--gut, 12px); color: var(--parchment); }
-.geo-readout { margin: 0; font-family: 'IM Fell English', serif; font-size: 1.35rem; color: var(--brass-light); }
-.geo-path { margin: 0; font-size: .85rem; color: var(--parchment-dim); }
-.geo-track { position: relative; height: 64px; }
+.geo-readout { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* uppläsningen; den synliga stora avläsningen ligger i huvudet (.geo-big) */
+.geo-path { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: .85rem; color: var(--parchment-dim); }
+/* Brödsmulan (#1517): varje nivå är en knapp med 44 px träffyta; den som visas är mässing och understruken (inte bara färg) */
+.geo-crumb { min-height: 44px; padding: 0 8px; font: inherit; color: var(--parchment); background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.geo-crumb:hover { background: var(--night-2); }
+.geo-crumb[aria-current] { color: var(--brass-light); text-decoration: underline; text-underline-offset: 4px; cursor: default; }
+.geo-crumb:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.geo-crumb-sep { color: var(--parchment-dim); }
+.geo-ends { margin: 0; font: 500 .72rem/1.3 'IBM Plex Mono', monospace; color: var(--parchment-dim); }
+.geo-track { position: relative; height: 96px; }
 .geo-segs { position: absolute; inset: 0 0 auto 0; height: 100%; display: flex; border: 1px solid var(--control-line); border-radius: 6px; overflow: hidden; }
 .geo-seg { display: flex; align-items: flex-start; padding-top: 5px; justify-content: center; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .68rem; color: var(--parchment-dim); background: var(--night-2); }
 .geo-seg:nth-child(even) { background: var(--night-3); }
 .geo-seg + .geo-seg { border-left: 1px solid var(--line); }
-.geo-range { position: absolute; inset: 24px 0 0 0; width: 100%; height: 40px; margin: 0; background: transparent; accent-color: var(--brass); cursor: pointer; }
+/* Smala segment (Hadeikum, Kvartär) skriver namnet på höjden så att det ryms utan att klippas; på smal skärm gäller det även medelsmala */
+.geo-seg-narrow { writing-mode: vertical-rl; justify-content: flex-start; align-items: center; padding: 5px 0 0; font-size: .62rem; }
+@media (max-width: 520px) {
+  .geo-seg-mid { writing-mode: vertical-rl; justify-content: flex-start; align-items: center; padding: 5px 0 0; font-size: .62rem; }
+  .geo-track { height: 120px; }
+  .geo-range { inset: 80px 0 0 0; }
+}
+.geo-range { position: absolute; inset: 56px 0 0 0; width: 100%; height: 40px; margin: 0; background: transparent; accent-color: var(--brass); cursor: pointer; }
 .geo-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.geo-controls .geo-speed { margin-left: 8px; }
 .geo-step, .geo-play { min-height: 44px; min-width: 44px; padding: 0 10px; font: inherit; font-family: 'IBM Plex Mono', monospace; font-size: .8rem; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 8px; cursor: pointer; }
 .geo-play { padding: 0 16px; font-family: 'Instrument Sans', sans-serif; font-size: .95rem; color: var(--night); background: var(--brass); border-color: var(--brass); }
 .geo-step:disabled { opacity: .4; cursor: default; }
@@ -4835,7 +4889,36 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-speed { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--parchment-dim); }
 .geo-speed select { min-height: 36px; font: inherit; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 6px; }
 .geo-map { margin: 0; font-size: .85rem; color: var(--parchment-dim); }
+/* Märkningen av kartan (#1518): streckad kant, så att "inte en observation" syns utan färg. "Om kartan" är en vanlig details med 44 px sammanfattning. */
+.geo-mark { display: none; margin: 6px 0 0; padding: 6px 10px; max-width: 46ch; font-size: .8rem; line-height: 1.35; color: var(--parchment); border: 1px dashed var(--brass); border-radius: 6px; background: color-mix(in srgb, var(--night-2) 60%, transparent); }
+.geo-preview .geo-mark, .geo-slider > .geo-mark { display: block; }
+.geo-about { font-size: .85rem; line-height: 1.4; color: var(--parchment-dim); }
+.geo-about summary { display: flex; align-items: center; min-height: 44px; color: var(--parchment); cursor: pointer; }
+.geo-about summary:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.geo-about ul { margin: 0 0 8px; padding-left: 1.2em; }
+.geo-about li { margin-bottom: 4px; }
+.geo-about p { margin: 0 0 8px; }
 .geo-preview footer.timebar > :not(#geo-slider) { display: none; }
+/* Lägesväxlaren (#1517) och den stora avläsningen i huvudet. Växlaren finns bara i förhandsvisningen (js/geologic-preview.js). */
+.mode-switch { display: inline-flex; margin-top: 4px; pointer-events: auto; border: 1px solid var(--control-line); border-radius: 999px; overflow: hidden; }
+.mode-switch button { min-height: 44px; padding: 0 14px; font: 500 .8rem/1 'Instrument Sans', sans-serif; color: var(--parchment); background: var(--night-2); border: 0; cursor: pointer; }
+.mode-switch button + button { border-left: 1px solid var(--control-line); }
+.mode-switch button[aria-pressed="true"] { color: var(--night); background: var(--brass); cursor: default; }
+.mode-switch button:focus-visible { outline: 2px solid var(--brass-light); outline-offset: -3px; }
+.geo-big { display: none; margin: 4px 0 0; font-family: var(--f-display); font-size: clamp(22px, 3.4vw, 40px); line-height: 1.1; color: var(--parchment); }
+.geo-preview .geo-big { display: block; }
+/* Huvudet i jordens läge: avläsning, växlare och märkning i en kolumn (ordningen styrs med order) */
+.geo-preview .masthead { display: flex; flex-direction: column; align-items: flex-start; max-width: min(520px, calc(100vw - 2 * var(--gut))); }
+.geo-preview .masthead > .brand { order: 0; }
+.geo-preview .geo-big { order: 1; }
+.geo-preview .mode-switch { order: 2; }
+.geo-preview .masthead > .geo-mark { order: 3; }
+@media (max-width: 760px) {
+  /* Smal skärm: den övre raden är kontrollerna, så växlaren läggs under dem, sedan avläsningen och märkningen */
+  .geo-preview .mode-switch { order: 1; margin-top: 44px; }
+  .geo-preview .geo-big { order: 2; font-size: 24px; }
+}
+@media (max-width: 420px) { .mode-switch button { padding: 0 10px; font-size: .74rem; } }
 .geo-preview #geo-slider { background: var(--night); border-top: 1px solid var(--line); }
 .geo-preview #year-jump, .geo-preview #year-jump-2 { visibility: hidden; }
 @media (max-width: 420px) { .geo-step { min-width: 40px; padding: 0 6px; } }
@@ -4919,3 +5002,11 @@ span.theme-event:hover { background: none; outline: none; }
 .jn-note, .jn-src { margin: 8px 0 0; color: var(--parchment-dim); font-size: .85rem; line-height: 1.45; overflow-wrap: anywhere; }
 .jn-src a { color: var(--brass); }
 @media (prefers-reduced-motion: reduce) { .jn-marker { transition: none; } }
+
+/* Domänvakten (#3779): i jordens läge (body[data-domain="geologic"], js/controllers/domain.js) göms det som visar människoår, och knappar som bara
+   gäller människans läge blir grå. Människans läge har inget av detta. */
+body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note, #just-nu, #quote-strip, #panel, #detail, #funfact, #ff-tab,
+  #religion-legend, #empire-legend, #compare-bar, #pause-note, #lesson-band, #lesson-confirm, #lesson-notice, #tour-card, #focus-bar,
+  #timeline-legend, #timeline-mark-note, #timeline-scale-note, #year-tip, #scale-switch) { display: none !important; }
+.domain-off, .domain-off:hover { opacity: .45; cursor: not-allowed; }
+.domain-off:focus-visible { opacity: .8; }
