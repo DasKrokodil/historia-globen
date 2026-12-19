@@ -326,12 +326,22 @@ test('domänbyte (#3777): samma domän byter bara ma, ett okänt värde är män
   store.subscribe(({ type }) => seen.push(type));
   assert.equal(store.setDomain('human'), false); assert.deepEqual(seen, []);
   store.setDomain('geologic', { ma: 541 });
-  store.enter('intervall'); // intervallet hör till människans läge, men enter hindras inte här; bytet tillbaka avslutar det
   assert.equal(store.setDomain('geologic', { ma: 252 }), false, 'samma domän');
-  assert.equal(store.state.ma, 252); assert.ok(store.active('intervall'), 'ett byte av ma avslutar inga lägen');
+  assert.equal(store.state.ma, 252);
   assert.equal(store.setDomain('jorden'), true); // okänt = människans läge
-  assert.equal(store.state.domain, 'human'); assert.equal(store.state.ma, null); assert.equal(store.active('intervall'), false);
+  assert.equal(store.state.domain, 'human'); assert.equal(store.state.ma, null);
   assert.deepEqual(seen.filter(t => t === 'domain' || t === 'ma'), ['domain', 'ma', 'domain']);
   store.setDomain('geologic', { ma: 99999 }); assert.equal(store.state.ma, 4600, 'klipps vid övre gränsen');
   store.setDomain('human'); store.setDomain('geologic', { ma: 'x' }); assert.equal(store.state.ma, null);
+});
+
+test('jordens läge stoppar alla lägen (#3779): inget läge går att starta, i människans läge är allt som förut', () => {
+  const store = createStore();
+  for (const m of MODES) assert.equal(store.canEnter(m), true, `${m} går att starta i människans läge`);
+  store.setDomain('geologic', { ma: 66 });
+  for (const m of MODES) { assert.equal(store.canEnter(m), false, `${m} stoppas i jordens läge`); assert.equal(store.enter(m), false); }
+  assert.deepEqual(store.state.modes, [], 'inget läge har börjat');
+  store.setDomain('human');
+  for (const m of MODES) assert.equal(store.canEnter(m), true, `${m} går att starta igen`);
+  assert.equal(store.enter('fokus'), true);
 });

@@ -48,6 +48,7 @@ export function createRender(app) {
   const capital = s => (s ? s[0].toLocaleUpperCase(LANG) + s.slice(1) : s);
   function announceYear() {
     statusTimer = 0;
+    if (state.domain === 'geologic') return; // människoåret hör inte till jordens läge (#3779); reglaget där läser upp sin egen tid
     if (timeline.playing || state.range || app.tour?.active || !$('pause-note').hidden) return;
     const year = timeline.year, fine = !!state.focus?.fine;
     // Året som i rubriken, i förhistorien avrundat till reglagets upplösning (#1320)
