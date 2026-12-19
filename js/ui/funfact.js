@@ -393,7 +393,8 @@ export class FunFacts {
 
   /** Texten som skärmläsaren får när ett nytt Samtidigt-kort visas. */
   announcement() {
-    return `${this.kind.textContent.trim()}. ${this.text.textContent.trim()}`;
+    // Hårda mellanrum och radbrytningar blir vanliga mellanrum, så att uppläsningen och kortets text är samma text (jämförelsekortet, #128)
+    return `${this.kind.textContent.trim()}. ${this.text.textContent.replace(/\s+/g, ' ').trim()}`;
   }
 
   /** Intervallets egen live-rad får tala utan ett konkurrerande Samtidigt-kort (#977). */
@@ -424,13 +425,13 @@ export class FunFacts {
     const side = s => {
       const srcs = (s.sources ?? []).map(id => this.srcById?.[id]).filter(Boolean);
       return `<li class="ff-persp-side"><span class="ff-persp-label"${langAttr(s.label)}>${esc(t(s.label))}</span> <b class="ff-persp-value">${esc(num(s.value))}\u00a0${esc(t(s.unit))}</b>`
-        + (s.note ? `<span class="ff-persp-note"${langAttr(s.note)}>${esc(t(s.note))}</span>` : '')
-        + (srcs.length ? `<span class="ff-persp-src">${esc(ui('detail.source'))} ${srcs.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(', ')}</span>` : '')
+        + (s.note ? ` <span class="ff-persp-note"${langAttr(s.note)}>${esc(t(s.note))}</span>` : '')
+        + (srcs.length ? ` <span class="ff-persp-src">${esc(ui('detail.source'))} ${srcs.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(', ')}</span>` : '')
         + `</li>`;
     };
-    return `<span class="ff-persp-head"${langAttr(p.title)}>${esc(t(p.title))}</span>`
-      + `<span class="ff-persp-measure">${esc(ui('ff.perspective.measure', { measure: t(p.measure) }))}</span>`
-      + `<ul class="ff-persp-list">${side(p.a)}${side(p.b)}</ul>`
+    return `<span class="ff-persp-head"${langAttr(p.title)}>${esc(t(p.title))}</span> `
+      + `<span class="ff-persp-measure">${esc(ui('ff.perspective.measure', { measure: t(p.measure) }))}</span> `
+      + `<ul class="ff-persp-list">${side(p.a)} ${side(p.b)}</ul> `
       + `<span class="ff-persp-calc"><b>${esc(ui('ff.perspective.calc'))}</b> ${esc(ui('ff.perspective.calcLine', { big: `${num(c.big.value)}\u00a0${t(c.big.unit)}`, small: `${num(c.small.value)}\u00a0${t(c.small.unit)}`, ratio: num(c.rounded) }))}</span>`;
   }
 
