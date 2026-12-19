@@ -2339,6 +2339,10 @@ ALLT_KVAR_MAPP = 'data/utkast/hamta-kvar'
 ALLT_KVAR = [
     ('artbilder-1', ['--artbilder'], 'artbilder: rekonstruktioner och skulpturer av människoarter (#3728, del av #1877)'),
     ('huvudstader-sista', ['--huvudstader', 'kvar', '--stader', '--hela'], 'huvudstäder för de riken som ännu saknar dem (#3074)'),
+    ('krigare-bilder', ['--bildsok', 'krigare-och-vapen'], 'bilder till händelserna i temat Krigare och vapen som saknar bild (#2655, #436)'),
+    ('bildkonst-1', ['--bildsok', 'lantingji-xu-orkidepaviljongen-353,ajantagrottornas-vaggmalningar,bonampaks-vaggmalningar-790,'
+                     'jingdezhen-ugnscentrum-1004,shah-tahmasps-shahnameh-illustreras,yirrkala-barkpetitionerna-1963,'
+                     'fere-seyons-triptyk-etiopien'], 'bilder till bildkonstbatchen som saknar bild (#2652; händelserna finns först när PR #4119 är ihopslagen)'),
 ]
 
 
