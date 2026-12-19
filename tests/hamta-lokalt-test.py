@@ -4,6 +4,7 @@ och sömnen är falsk, så 429, Retry-After, omförsök och stopp går att prova
 import importlib.util
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -981,6 +982,49 @@ def jordens_arter():
         except ValueError as e:
             check('inga släkten' in str(e), f'arter: tom lista ger fel: {e}')
     check('--jordens-arter' in hl.__doc__, 'arter: lägesraden finns i hjälptexten')
+    prov_allt_kvar()
+
+
+def prov_allt_kvar():
+    """--allt-kvar: ett kommando för allt som väntar; omgångar vars gren finns hoppas över; listor i hamta-kvar/ blir --urls-omgångar."""
+    fasta = [n for n, _, _ in hl.ALLT_KVAR]
+    check(len(set(fasta)) == len(fasta), 'allt-kvar: omgångarnas namn är unika')
+    check(all(re.fullmatch(r'[\w\-]+', n) for n in fasta), 'allt-kvar: namnen går att använda som gren')
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        check([n for n, _, _ in hl.allt_kvar_steg(rot)] == fasta, 'allt-kvar: utan listor körs bara den fasta listan')
+        (rot / hl.ALLT_KVAR_MAPP).mkdir(parents=True)
+        (rot / hl.ALLT_KVAR_MAPP / 'kartor-loc.txt').write_text('https://example.org/a.jpg\ta.jpg\n', encoding='utf-8')
+        (rot / hl.ALLT_KVAR_MAPP / 'README.md').write_text('inte en lista', encoding='utf-8')
+        steg = hl.allt_kvar_steg(rot)
+        check(len(steg) == len(fasta) + 1, 'allt-kvar: bara *.txt räknas')
+        check(steg[-1][0] == 'kartor-loc' and steg[-1][1][0] == '--urls', f'allt-kvar: varje .txt blir en --urls-omgång: {steg[-1]}')
+    korda = []
+
+    def falsk_kor(argv2):
+        korda.append(argv2)
+        return 1 if argv2[1] == fasta[1] else 0
+
+    def tyst(**kw):
+        gamla, ut = sys.stdout, io.StringIO()
+        sys.stdout = ut
+        try:
+            kod = hl.allt_kvar_main(kor_steg=falsk_kor, **kw)
+        finally:
+            sys.stdout = gamla
+        return kod, ut.getvalue()
+
+    kod, text = tyst(argv=['--allt-kvar', '--torr'], frag_gren=lambda n: n == fasta[0])
+    check(kod == 0 and not korda, f'allt-kvar: --torr kör ingenting: {kod} {korda}')
+    check('hoppas över' in text and 'skulle köras' in text, 'allt-kvar: --torr visar både hoppade och väntande omgångar')
+    kod, _ = tyst(argv=['--allt-kvar'], frag_gren=lambda n: n == fasta[0])
+    check([k[1] for k in korda] == fasta[1:2], f'allt-kvar: en gren som finns körs inte, resten körs: {korda}')
+    check(kod == 1, 'allt-kvar: en omgång som inte blev helt klar ger kod 1')
+    check('--push' not in korda[0], 'allt-kvar: utan --push pushas inget')
+    korda.clear()
+    kod, text = tyst(argv=['--allt-kvar'], frag_gren=lambda n: None)
+    check([k[1] for k in korda] == fasta and 'Kunde inte fråga GitHub' in text, 'allt-kvar: går grenen inte att fråga körs alla omgångar, med varning')
+    check('--allt-kvar' in hl.__doc__, 'allt-kvar: läget finns i hjälptexten')
 
 
 if __name__ == '__main__':
