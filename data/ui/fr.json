@@ -1617,6 +1617,8 @@
   "quote.strip.less": "Afficher moins",
   "quote.strip.more": "Afficher tout",
   "quote.strip.close": "Masquer la citation du jour (reste sous Plus)",
+  "quote.strip.expand": "Afficher la citation du jour",
+  "quote.strip.collapse": "Replier la citation du jour",
   "quote.restoreStrip": "Afficher de nouveau la citation sous l’année",
   "quote.strip.originalLang": "Afficher l’original ({lang})",
   "daily.title": "Question du jour",

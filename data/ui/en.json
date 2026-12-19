@@ -1617,6 +1617,8 @@
   "quote.strip.less": "Show less",
   "quote.strip.more": "Show all",
   "quote.strip.close": "Hide the quote of the day (still available under More)",
+  "quote.strip.expand": "Show the quote of the day",
+  "quote.strip.collapse": "Collapse the quote of the day",
   "quote.restoreStrip": "Show the quote under the year again",
   "quote.strip.originalLang": "Show original ({lang})",
   "daily.title": "Question of the day",

@@ -1488,6 +1488,8 @@
   "quote.strip.less": "Visa mindre",
   "quote.strip.more": "Visa hela",
   "quote.strip.close": "Dölj Dagens citat (finns kvar i Mer)",
+  "quote.strip.expand": "Visa Dagens citat",
+  "quote.strip.collapse": "Fäll ihop Dagens citat",
   "quote.restoreStrip": "Visa citatet under årtalet igen",
   "quote.strip.originalLang": "Visa originalet ({lang})",
   "daily.title": "Dagens fråga",
