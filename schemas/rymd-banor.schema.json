@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Historia-globen: schematiska banor runt jorden (#60, utkast, beslut 2026-12-17)",
-  "description": "UTKAST. Filen data/rymd-banor.json finns inte än och läses inte av appen (U8, #3742, bygger lagret). Banorna är märkta, schematiska markspår med egen data, aldrig verklig position och aldrig levande bandata.",
+  "title": "Historia-globen: schematiska banor runt jorden (#60, #3742, beslut 2026-12-17)",
+  "description": "Filen data/rymd-banor.json läses av lagret Banor runt jorden (js/layers/orbits.js, #3742), som är av som standard. Banorna är märkta, schematiska markspår med egen data, aldrig verklig position och aldrig levande bandata.",
   "type": "object",
   "required": ["schema", "objects"],
   "properties": {

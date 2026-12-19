@@ -370,16 +370,17 @@
       "image": null,
       "sources": [
         "elife-berger-2015",
+        "will-2017-body-size",
         "dirks-2017-dinaledi"
       ],
       "review": "source-checked",
       "size": {
         "scope": {
-          "sv": "Längden är en uppskattning för en enda individ (ett skenben), vikten för åtta lårbensfynd.",
-          "en": "The height is an estimate for a single individual (one shin bone), the mass for eight thigh-bone specimens.",
-          "de": "Die Körperhöhe ist eine Schätzung für ein einzelnes Individuum (ein Schienbein), das Gewicht für acht Oberschenkelknochen.",
-          "es": "La estatura es una estimación para un solo individuo (una tibia), el peso para ocho fémures.",
-          "fr": "La taille est une estimation pour un seul individu (un tibia), la masse pour huit fémurs."
+          "sv": "Längden är en uppskattning för en enda individ (ett skenben), vikten för åtta lårbensfynd. Will m.fl. 2017 ger lägre värden: 141,1–143,2 cm (två individer) och 33,5–43,5 kg (åtta).",
+          "en": "The height is an estimate for a single individual (one shin bone), the mass for eight thigh-bone specimens. Will et al. 2017 give lower values: 141.1–143.2 cm (two individuals) and 33.5–43.5 kg (eight).",
+          "de": "Die Körperhöhe ist eine Schätzung für ein einzelnes Individuum (ein Schienbein), das Gewicht für acht Oberschenkelknochen. Will et al. 2017 nennen niedrigere Werte: 141,1–143,2 cm (zwei Individuen) und 33,5–43,5 kg (acht).",
+          "es": "La estatura es una estimación para un solo individuo (una tibia), el peso para ocho fémures. Will et al. 2017 dan valores más bajos: 141,1–143,2 cm (dos individuos) y 33,5–43,5 kg (ocho).",
+          "fr": "La taille est une estimation pour un seul individu (un tibia), la masse pour huit fémurs. Will et al. 2017 donnent des valeurs plus basses : 141,1–143,2 cm (deux individus) et 33,5–43,5 kg (huit)."
         },
         "height": {
           "lo": 144.5,
@@ -392,7 +393,8 @@
           "n": 8
         },
         "sources": [
-          "elife-berger-2015"
+          "elife-berger-2015",
+          "will-2017-body-size"
         ]
       }
     },
