@@ -1021,6 +1021,30 @@ async function run(browser, vp) {
     return 'metern visas med tal ur tidslinjens gränser';
   });
 
+  // Förhistorien (#1102): "Vad är säkert och vad är tolkning" och sex begrepp, hopfällda tills man öppnar dem
+  await check('För lärare: kortet om förhistorien är hopfällt, fälls ut med fyra stycken, sex begrepp och källänkar utan råa nycklar (#1102)', async () => {
+    await clickView('#btn-teacher');
+    await visible('#teacher');
+    const box = page.locator('#teacher-prehistory');
+    if (await box.evaluate(el => el.open)) throw new Error('kortet ska vara hopfällt från början');
+    await box.locator('summary').click();
+    const r = await page.evaluate(() => {
+      const el = document.getElementById('teacher-prehistory');
+      const links = [...el.querySelectorAll('.teacher-prehist-sources a')].map(a => { const b = a.getBoundingClientRect(); return { h: b.height, rel: a.rel, target: a.target }; });
+      return { text: el.innerText, terms: el.querySelectorAll('.teacher-term').length, paras: el.querySelectorAll('p.teacher-text:not(.teacher-term)').length,
+        links, scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), width: innerWidth };
+    });
+    if (r.terms !== 6) throw new Error(`${r.terms} begrepp, väntade 6`);
+    if (r.paras !== 4) throw new Error(`${r.paras} stycken, väntade 4`);
+    if (/teacher\.prehist|undefined|\bnull\b/.test(r.text)) throw new Error(`rå nyckel i kortet: ${r.text.slice(0, 200)}`);
+    if (!/Schöningen/.test(r.text)) throw new Error('exemplet om Schöningen saknas');
+    if (r.links.length < 10 || r.links.some(l => l.h < 24 || !/noopener/.test(l.rel) || l.target !== '_blank')) throw new Error(`källänkarna är för få, för små eller saknar rel: ${JSON.stringify(r.links.slice(0, 3))}`);
+    if (r.scroll > r.width + 1) throw new Error('kortet ger horisontell scroll');
+    await page.keyboard.press('Escape');
+    await hidden('#teacher');
+    return `${r.terms} begrepp, ${r.paras} stycken, ${r.links.length} källänkar`;
+  });
+
   // För lärare (#1315): en ingång under Mer till lektioner, utskrift, quiz, jakt och presentationsläget
   await check('För lärare: kortet öppnas från Mer och från Hjälp, stängs med Escape och lämnar Platt vy kvar', async () => {
     const returnTo = vp.width > 760 ? 'btn-more' : 'more-toggle'; // knappen ligger i den stängda menyn Mer (#651) eller Meny (#530)
@@ -4440,6 +4464,62 @@ async function run(browser, vp) {
       if (w.next !== 'Stäng') throw new Error(`Nästa heter "${w.next}"`);
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
       return `${w.n} punkter ur krigets berättelse, alla med källa, under rubriken Det viktigaste att ta med sig`;
+    } finally {
+      await lp.close();
+    }
+  });
+
+  // #1920: en tur utan krig kan ha egna punkter att ta med sig (pilot: mammuten och pyramiden); övriga turer visar stegens rubriker som förut
+  await check('turkortet: slutkortet för pilotturen visar turens egna punkter med källor och vad vi inte vet (#1920)', async () => {
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      await lp.setViewportSize(page.viewportSize().width <= 760 ? { width: 400, height: 800 } : { width: 1280, height: 800 });
+      const narrowVp = lp.viewportSize().width <= 760;
+      await lp.goto(`${BASE}?ny=1920#t=mammuten-och-pyramiden`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForSelector('#tour-resume:not([hidden])', { timeout: T.step });
+      await lp.click('#tour-resume-restart');
+      const stepIs = n => lp.waitForFunction(x => new RegExp(`^Steg ${x} av 3$`).test(document.getElementById('tour-progress').textContent.trim()), n, { timeout: T.step });
+      // Resans tre uppgifter måste lösas innan Klar: trycka på årsknappen, öppna händelsen och svara rätt (Ullhårsmammutar)
+      await stepIs(1);
+      await lp.click('#tour-task-year');
+      await lp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      await lp.click('#tour-next');
+      await stepIs(2);
+      await lp.waitForSelector('#tour-read', { state: 'visible', timeout: T.step });
+      await lp.click('#tour-read');
+      await lp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
+      if (narrowVp) { await lp.click('#detail [data-close]'); await lp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
+      await lp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      await lp.click('#tour-next');
+      await stepIs(3);
+      if (narrowVp) { await lp.click('#tour-read'); await lp.click('#detail [data-close]'); }
+      await lp.click('#tour-task-choices [data-choice="b"]');
+      await lp.waitForSelector('#tour-next', { state: 'visible', timeout: T.step });
+      await lp.click('#tour-next');
+      await lp.waitForSelector('#tour-endcard:not([hidden]) .takeaway-box', { timeout: T.step });
+      const w = await lp.evaluate(() => {
+        const body = document.getElementById('tour-endcard-body');
+        return {
+          title: document.getElementById('tour-title').textContent.trim(), n: body.querySelectorAll('.takeaways li').length,
+          withSource: [...body.querySelectorAll('.takeaways li')].filter(li => li.querySelector('.takeaway-src a')).length,
+          heads: [...body.querySelectorAll('.takeaway-head')].map(h => h.textContent.trim()), list: !!body.querySelector('.tour-recap'),
+          raw: /takeaway\.|undefined|\bnull\b/.test(body.innerText),
+          badge: !!body.querySelector('.tour-badge') && body.querySelector('.tour-badge').getClientRects().length > 0,
+        };
+      });
+      if (w.title !== 'Det viktigaste att ta med sig' || w.list) throw new Error(`rubrik "${w.title}", stegens lista ${w.list}`);
+      if (w.n < 3 || w.withSource !== w.n) throw new Error(`${w.n} punkter, ${w.withSource} med källa`);
+      if (!w.badge) throw new Error('passmärket syns inte över punkterna när alla uppgifter är klara (#2625)');
+      if (w.heads.length < 2 || w.raw) throw new Error(`statusrubriker ${JSON.stringify(w.heads)}, rå nyckel ${w.raw}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return `${w.n} punkter, alla med källa, under ${w.heads.join(' / ')}`;
     } finally {
       await lp.close();
     }
@@ -19815,6 +19895,43 @@ async function run(browser, vp) {
     }
   });
 
+  // #1877: varje post har artens färg och märke (form och bokstav) och artens namn, så att färgen inte är det enda tecknet.
+  await check('människans spridning: posterna visar artens märke, namn och färg ur arter.json (#1877)', async () => {
+    const tp = await context.newPage();
+    const tpAw = abortWatch(tp);
+    const errors = [];
+    tp.on('pageerror', e => { if (!tpAw.defer(e.message)) errors.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        await tp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await tp.route(u => isFont(u.href), r => r.abort());
+      }
+      await tpAw.goto(`${BASE}?ny=1877#y=-60000&l=events,spread`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#religion-legend .rl-spread', { state: 'attached', timeout: T.step });
+      if (await tp.getAttribute('#religion-legend .rl-toggle', 'aria-expanded') !== 'true') await tp.click('#religion-legend .rl-toggle');
+      await tp.waitForSelector('#religion-legend .rl-species', { state: 'visible', timeout: T.step });
+      const want = JSON.parse(fs.readFileSync(new URL('../data/arter.json', import.meta.url), 'utf8')).species.find(s => s.id === 'sapiens');
+      const got = await tp.evaluate(() => {
+        const items = [...document.querySelectorAll('#religion-legend .rl-spread-item')];
+        return items.map(li => {
+          const sp = li.querySelector('.rl-species'), svg = sp?.querySelector('svg.species-mark');
+          return { name: sp?.textContent.trim() ?? '', letter: svg?.querySelector('text')?.textContent ?? '', fill: svg?.querySelector('g')?.getAttribute('fill') ?? '', hidden: svg?.getAttribute('aria-hidden') };
+        });
+      });
+      if (!got.length) throw new Error('listan är tom år 60 000 f.Kr.');
+      const bad = got.filter(g => !g.name || !g.letter || g.hidden !== 'true' || /^(undefined|null)$/.test(g.name));
+      if (bad.length) throw new Error(`poster utan artens märke eller namn: ${JSON.stringify(bad.slice(0, 3))}`);
+      const sap = got.find(g => g.letter === want.marker.letter);
+      if (sap && sap.fill.toLowerCase() !== want.color.toLowerCase()) throw new Error(`sapiens ska ha ${want.color}, fick ${sap.fill}`);
+      errors.push(...tpAw.settle());
+      if (errors.length) throw new Error(`sidfel: ${errors[0]}`);
+      return `${got.length} poster med märke och artnamn (${[...new Set(got.map(g => g.letter))].join(', ')})`;
+    } finally {
+      await tp.close();
+    }
+  });
+
   // #1418: i smal skärm visar listan bara namn, tecken och säkerhet per post; sammanfattning, not och källor fälls ut med en
   // riktig knapp (aria-expanded, tangentbord, minst 24 px hög). I bred skärm står allt utfällt. Sammanfattningen står i
   // brödtextens typsnitt, inte i mono.
@@ -24860,6 +24977,70 @@ async function run(browser, vp) {
       await stangSida(tpPage);
     }
     return 'provfältet på Machu Picchu ger rutan med rubrik, text och källa; Pompeji får ingen ruta';
+  });
+
+  // Ljudklipp (#2407, #2628, beslut 2026-12-19): en händelse med fältet audio får en ruta med webbläsarens spelare (ingen
+  // autouppspelning, inget laddas före tryck), texten och översättningen synliga, talare och licens med länk, och märket som skiljer
+  // en inspelning från ett rekonstruerat uttal. Ingen riktig händelse har fältet förrän pilotens klipp är inlästa, så periodfilen
+  // styrs i minnet med page.route (påhittade provexempel, ingenting i data/ rörs) och ljudfilen är en tom provfil.
+  await check('faktarutan visar ljudklipp med spelare, text, talare och licens (#2628)', async () => {
+    const auPage = await context.newPage();
+    const msgs = [];
+    const audioRequests = [];
+    auPage.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) msgs.push(m.text()); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await auPage.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      await auPage.route(u => isFont(u.href), r => r.abort());
+      await auPage.route(u => new URL(u.href).pathname.startsWith('/audio/'), r => { audioRequests.push(r.request().url()); r.fulfill({ status: 200, contentType: 'audio/mpeg', body: Buffer.from([0xff, 0xfb, 0x90, 0x00]) }); });
+      await auPage.route(u => new URL(u.href).pathname.endsWith('/data/genererat/handelser-1-1499.json'), async route => {
+        const res = await route.fetch();
+        const doc = await res.json();
+        const ev = doc.events?.['machu-picchu'];
+        const src = ev?.sources?.[0] ?? 'wp-machu-picchu';
+        if (ev) ev.audio = [
+          { file: 'audio/machu-picchu-1.mp3', source: src, speaker: 'Provtalare', lang: 'xx', text: 'Provord', translation: { sv: 'provbetydelse' }, reconstructed: false },
+          { file: 'audio/machu-picchu-2.mp3', source: src, speaker: 'Provinspelare', lang: 'xx', text: 'Provord två', translation: { sv: 'provbetydelse två' }, reconstructed: true, reconstruction: { text: { sv: 'Provrekonstruktionen' }, source: src } }
+        ];
+        await route.fulfill({ response: res, json: doc });
+      });
+      await auPage.goto(BASE);
+      await auPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const open = async q => {
+        if (await auPage.isHidden('#btn-focus') && await auPage.isVisible('#more-toggle')) await auPage.click('#more-toggle');
+        await auPage.click('#btn-focus');
+        await auPage.click('#focus-menu [data-tab="Alla"]');
+        await auPage.fill('#focus-menu .focus-search', q);
+        await auPage.waitForSelector('#focus-menu [data-key^="event:"]', { timeout: T.step });
+        await auPage.press('#focus-menu .focus-search', 'Enter');
+        await auPage.waitForSelector('#detail details.detail-about', { timeout: T.step });
+      };
+      await open('machu picchu');
+      await auPage.waitForSelector('#detail .detail-audio', { timeout: T.step });
+      const box = auPage.locator('#detail .detail-audio');
+      const text = (await box.textContent()).replace(/\s+/g, ' ');
+      for (const need of ['Provord', 'provbetydelse', 'Provtalare', 'Rekonstruerat uttal enligt Provrekonstruktionen, ingen inspelning från tiden', 'Inspelning'])
+        if (!text.includes(need)) throw new Error(`"${need}" saknas i ljudrutan: ${text.slice(0, 200)}`);
+      if (await box.locator('audio').count() !== 2) throw new Error('två spelare ska finnas');
+      const attrs = await box.locator('audio').evaluateAll(els => els.map(a => ({ controls: a.controls, preload: a.getAttribute('preload'), autoplay: a.autoplay, label: a.getAttribute('aria-label') })));
+      for (const a of attrs) {
+        if (!a.controls || a.preload !== 'none' || a.autoplay || !a.label) throw new Error(`spelaren ska ha controls, preload=none, ingen autoplay och en etikett: ${JSON.stringify(a)}`);
+      }
+      if (audioRequests.length) throw new Error(`ljudet hämtades innan någon tryckte: ${audioRequests.join(', ')}`);
+      if (!await box.locator('.audio-credit a[href^="http"]').count()) throw new Error('licensen saknar länk till filsidan');
+      if (await box.evaluate(el => !!el.closest('details.detail-about'))) throw new Error('ljudrutan ska stå i egen ruta, inte under Om uppgifterna');
+      const w = await auPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
+      await auPage.keyboard.press('Escape');
+      await open('pompeji');
+      if (await auPage.locator('#detail .detail-audio').count()) throw new Error('Pompeji har inget ljudklipp men fick en ruta');
+      if (msgs.length) throw new Error(`konsolfel: ${msgs.slice(0, 3).join(' | ')}`);
+    } finally {
+      await stangSida(auPage);
+    }
+    return 'provfältet på Machu Picchu ger två spelare utan autouppspelning, med text, talare, licens och märke; Pompeji får ingen ruta';
   });
 
   // "I perspektiv" (#128, #2664, #2665): vid Eiffeltornets år visar Visste du?-kortet jämförelsen med de två värdena, var sin källa

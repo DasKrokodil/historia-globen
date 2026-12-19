@@ -33,6 +33,7 @@ Kör från projektets rot:
     python3 tools/terrang.py [--relief SR_HR.tif] [--land ne_10m_land.geojson] [--plats oland polen egypten]
     python3 tools/terrang.py --kvar [N] [--typ country]   de N (standard 5) minsta platserna som får platsens karta (landet högst 15 grader) och har ram på 5–45 grader utan terräng (#3018, #3356)
     python3 tools/terrang.py --kvar 5 --min-grader 0 --hojd    även små ramar, med finare relief ur GEBCO (#3668)
+    python3 tools/terrang.py --registrera [--hojd]   skriver raderna i data/bildlager.json och provlistan för nya skivor i images/karta/ (#3668)
     python3 tools/terrang.py --visa-kvar     bara listan över dem som återstår, utan nedladdning
     python3 tools/terrang.py --kvar 99 --typ country --push terrang-1   hemifrån: alla länder som återstår, bilderna i inkommande/terrang-1/
                                              och uppladdade på grenen inkommande/terrang-1 (#3018, beslutet att hämta hemifrån)
@@ -412,6 +413,70 @@ def hamta_lokalt_modul():
     return m
 
 
+def rad_text(post):
+    """En rad i raden "terrang" i data/bildlager.json, i filens stil (bounds och small på en rad)."""
+    falt = [('id', post['id']), ('format', 'raster'), ('file', post['file']), ('width', post['width']), ('height', post['height'])]
+    if post.get('small'):
+        falt.append(('small', post['small']))
+    falt += [('from', -99999), ('bounds', post['bounds']), ('sources', post['sources']), ('review', 'source-checked'),
+             ('license', 'Public domain, bearbetad')]
+    rader = []
+    for k, v in falt:
+        if k == 'small':
+            v = '{ "file": %s, "width": %d, "height": %d }' % (json.dumps(v['file']), v['width'], v['height'])
+        else:
+            v = json.dumps(v, ensure_ascii=False)
+        rader.append(f'          "{k}": {v}')
+    return '        {\n' + ',\n'.join(rader) + '\n        }'
+
+
+def registrera(places, hojd, lagerfil=None, testfil=None, out=OUT):
+    """Skriver raderna i data/bildlager.json för de terrängskivor i out som saknar rad (#3668): id, mått, ram och källa. Ramen räknas
+    ur platsen som verktyget gör den (ram()), så den blir densamma som när bilden gjordes. Lägger även id:na sist i TERRANG_SMA i
+    tests/grund-skivor.test.mjs och höjer provets lägsta antal. Ändrar ingenting om allt redan har rad. Returnerar de nya id:na."""
+    lagerfil = Path(lagerfil or ROOT / 'data' / 'bildlager.json')
+    testfil = Path(testfil or ROOT / 'tests' / 'grund-skivor.test.mjs')
+    text = lagerfil.read_text(encoding='utf-8')
+    doc = json.loads(text)
+    rad = next(x for x in doc['layers'] if x['id'] == 'terrang')
+    finns = {x['id'][len('terrang-'):] for x in rad['slices']}
+    nya = []
+    for f in sorted(Path(out).glob('terrang-*.webp')):
+        if f.name.endswith('-small.webp'):
+            continue
+        pid = f.name[len('terrang-'):-len('.webp')]
+        if pid in finns:
+            continue
+        if pid not in places:
+            sys.exit(f'{f.name}: platsen {pid} finns inte i data/platser.json')
+        fr = ram(places[pid], pid)
+        with Image.open(f) as im:
+            w, h = im.size
+        post = {'id': f'terrang-{pid}', 'file': f'images/karta/{f.name}', 'width': w, 'height': h, 'bounds': fr,
+                'sources': ['gebco-2026' if hojd else 'natural-earth-relief']}
+        kf = f.with_name(f'terrang-{pid}-small.webp')
+        if kf.is_file():
+            with Image.open(kf) as im:
+                post['small'] = {'file': f'images/karta/{kf.name}', 'width': im.size[0], 'height': im.size[1]}
+        nya.append(post)
+    if not nya:
+        return []
+    start = text.index('[', text.index('"slices"', re.search(r'"id"\s*:\s*"terrang"', text).end()))
+    _, slut = json.JSONDecoder().raw_decode(text, start)
+    ny = text[:slut - 1].rstrip() + ',\n' + ',\n'.join(rad_text(p) for p in nya) + '\n      ' + text[slut - 1:]
+    json.loads(ny)
+    prov = testfil.read_text(encoding='utf-8')
+    i = prov.index('const TERRANG_SMA = [')
+    j = prov.index('];', i)
+    namn = [repr(p['id']) for p in nya]
+    rader = ''.join('  ' + ', '.join(namn[k:k + 5]) + ',\n' for k in range(0, len(namn), 5))
+    prov2 = prov[:j].rstrip() + '\n' + rader + prov[j:]
+    prov2 = re.sub(r'(slices\.length >= )\d+', lambda m: m.group(1) + str(len(finns) + len(nya)), prov2, count=1)
+    lagerfil.write_text(ny, encoding='utf-8')
+    testfil.write_text(prov2, encoding='utf-8')
+    return [p['id'] for p in nya]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--relief', help='SR_HR.tif (annars hämtas SR_HR.zip)')
@@ -426,9 +491,14 @@ def main():
     ap.add_argument('--typ', help='med --kvar och --visa-kvar: bara en platstyp i data/platser.json (till exempel country)')
     ap.add_argument('--push', metavar='NAMN', help='lägg skivorna i inkommande/NAMN/ i stället för images/karta/ och pusha dem på grenen inkommande/NAMN '
                     '(för körning hemifrån, när adressen är spärrad i molnet)')
+    ap.add_argument('--registrera', action='store_true', help='skriv raderna i data/bildlager.json och provlistan för skivor i images/karta/ som saknar rad (#3668); med --hojd om de gjordes ur GEBCO')
     ap.add_argument('--visa-kvar', action='store_true', help='skriv bara ut vilka som återstår och avsluta (ingen nedladdning)')
     args = ap.parse_args()
     places = {p['id']: p for p in json.loads((ROOT / 'data' / 'platser.json').read_text(encoding='utf-8'))['places']}
+    if args.registrera:
+        nya = registrera(places, args.hojd)
+        print(f'Skrev {len(nya)} rader i data/bildlager.json: {", ".join(nya)}' if nya else 'Inget att registrera: alla skivor har redan rad.')
+        return
     if args.kvar is not None and args.plats:
         ap.error('--kvar och --plats går inte att kombinera')
     urval = args.kvar is not None or args.visa_kvar

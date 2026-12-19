@@ -487,3 +487,22 @@ test('Mammuten och pyramiden: resan följer händelsernas data och har uppgifter
   assert.deepEqual([...ff.events].sort(), ['cheopspyramiden', 'mammutar-wrangel']);
   assert.match(ff.text.sv, /2000 f\.Kr\./);
 });
+
+test('turens egna punkter att ta med sig kontrolleras och finns på pilotturen (#1920)', () => {
+  const k = { ...known, sources: new Set(['s1', 's2']) };
+  const ok = tour({ takeaways: [{ status: 'belagt', text: { sv: 'Ett påstående.' }, sources: ['s1'] }, { status: 'okant', text: { sv: 'Ett vi inte vet.' }, sources: ['s2'] }] });
+  assert.deepEqual(tourProblems(ok, k), []);
+  const bad = tour({ war: 'e1', takeaways: [{ status: 'vet-ej', text: { en: 'x' }, sources: [] }, { status: 'belagt', text: { sv: 'Y.' }, sources: ['saknas'] }] });
+  const all = tourProblems(bad, k).join('\n');
+  for (const part of ['krigstur', 'okänd status vet-ej', 'texten saknas', 'källor saknas', 'källan saknas finns inte']) assert.match(all, new RegExp(part), `saknar ${part}`);
+  assert.match(tourProblems(tour({ takeaways: [] }), k).join('\n'), /minst en punkt/);
+  // Pilotturen: varje punkt har text på alla fem språk och källor som finns, och minst en punkt säger vad vi inte vet
+  const sources = new Set(read('data/sources.json').sources.map(x => x.id));
+  const pilot = read('data/turer/mammuten-och-pyramiden.json');
+  assert.ok(pilot.takeaways.length >= 3);
+  assert.ok(pilot.takeaways.some(x => x.status === 'okant'));
+  for (const x of pilot.takeaways) {
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(x.text[lang]?.trim(), `${x.sources}: ${lang}`);
+    for (const id of x.sources) assert.ok(sources.has(id), id);
+  }
+});

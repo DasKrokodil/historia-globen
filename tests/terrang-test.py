@@ -196,6 +196,31 @@ def main():
     check(ppd == 240 and (w, h) == (1023, 572), f'GEBCO: högst källans egen upplösning: {ppd} {w} {h}')
     check(t.size_for([-3.5, 48.5, 38.8, 75.9], t.GEBCO_PPD)[0] < 240, 'stora ramar begränsas av LONG_SIDE')
     check(t.size_for([0, 0, 10, 10])[0] == 120.0, 'Natural Earth: högst tre gånger källan (oförändrat)')
+    # --registrera (#3668): rader i bildlager och provlistan för skivor som saknar rad; idempotent
+    from PIL import Image
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        out = tmp / 'karta'
+        out.mkdir()
+        Image.new('RGBA', (30, 20)).save(out / 'terrang-liten.webp')
+        Image.new('RGBA', (60, 40)).save(out / 'terrang-fem.webp')
+        Image.new('RGBA', (30, 20)).save(out / 'terrang-fem-small.webp')
+        Image.new('RGBA', (30, 20)).save(out / 'terrang-redan.webp')
+        lager = tmp / 'bildlager.json'
+        lager.write_text('{\n  "layers": [\n    {\n      "id": "terrang",\n      "slices": [\n        {\n          "id": "terrang-redan"\n        }\n      ]\n    },\n    {\n      "id": "skog",\n      "slices": []\n    }\n  ]\n}\n', encoding='utf-8')
+        prov = tmp / 'prov.mjs'
+        prov.write_text("const TERRANG_SMA = [\n  'terrang-a',\n];\n  assert.ok(slices.length >= 5);\n", encoding='utf-8')
+        nya = t.registrera(places, True, lager, prov, out)
+        check(nya == ['terrang-fem', 'terrang-liten'], f'registrera: nya id i ordning {nya}')
+        rader = {x['id']: x for x in json.loads(lager.read_text(encoding='utf-8'))['layers'][0]['slices']}
+        check(set(rader) == {'terrang-redan', 'terrang-fem', 'terrang-liten'}, 'registrera: raden för redan finns kvar, två nya')
+        r = rader['terrang-fem']
+        check(r['width'] == 60 and r['height'] == 40 and r['small'] == {'file': 'images/karta/terrang-fem-small.webp', 'width': 30, 'height': 20}
+              and r['sources'] == ['gebco-2026'] and r['bounds'] == t.ram(places['fem'], 'fem') and r['review'] == 'source-checked', f'registrera: raden {r}')
+        check('small' not in rader['terrang-liten'], 'registrera: ingen small utan fil')
+        check("'terrang-fem', 'terrang-liten'," in prov.read_text(encoding='utf-8') and 'slices.length >= 3' in prov.read_text(encoding='utf-8'), 'registrera: provlistan och antalet')
+        check(json.loads(lager.read_text(encoding='utf-8'))['layers'][1]['id'] == 'skog', 'registrera: skogsraden orörd')
+        check(t.registrera(places, True, lager, prov, out) == [], 'registrera: idempotent')
     print('terrang-test: ok')
 
 

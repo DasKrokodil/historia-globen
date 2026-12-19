@@ -17,7 +17,7 @@
 // linjer klipps inte: de visar riktning, inte väg. Utanför spannet klipps bara Afrika (clipLand) mot dagens land.
 import { Z } from './registry.js';
 import { imageRows, sliceAt } from './images.js';
-import { loadSpread, t } from '../model.js';
+import { loadSpread, loadSpecies, t } from '../model.js';
 import { ui } from '../i18n.js';
 import { spanOf, edtfApprox } from '../layer-coverage.js';
 
@@ -34,8 +34,9 @@ export function entry({ data, refresh }) {
     // Första gången lagret syns laddas datan och källregistret (för källornas namn i teckenförklaringen)
     apply: s => {
       if (!s.on.spread || layer.items || loading) return;
-      loading = loadSpread()
-        .then(doc => { layer.setData(doc); refresh(); })
+      // Arterna (data/arter.json) ger färg och märke per art; faller de bort gäller färgerna i spridning.json (#1877)
+      loading = Promise.all([loadSpread(), loadSpecies()])
+        .then(([doc, species]) => { layer.setData(doc, species); refresh(); })
         .catch(err => { loading = null; console.error(err); });
     },
     update: s => {
@@ -80,9 +81,14 @@ export class SpreadLayer {
     this.labelScale = 1; // namnens storlek relativt grundstorleken, som rikenas namn (labels.scale, #1416)
   }
 
-  /** doc = data/spridning.json. Platserna (fyndplatser och platser ur Wikidata) blir [lon, lat]. */
-  setData(doc) {
-    this.colors = doc.colors ?? {};
+  /**
+   * doc = data/spridning.json. Platserna (fyndplatser och platser ur Wikidata) blir [lon, lat].
+   * species = arterna ur data/arter.json (#1877): en post vars group är en arts id får artens färg och märke (form och bokstav),
+   * så att färgen aldrig är det enda tecknet. Grupper utan art behåller färgen i spridning.json.
+   */
+  setData(doc, species = []) {
+    this.species = Object.fromEntries(species.map(s => [s.id, s]));
+    this.colors = { ...(doc.colors ?? {}), ...Object.fromEntries(species.filter(s => /^#[0-9a-f]{6}$/i.test(s.color ?? '')).map(s => [s.id, s.color])) };
     this.items = (doc.items ?? []).filter(i => i.review !== 'draft').map(i => ({
       ...i,
       // Ett område är en eller flera delar (parts); varje del blir ett hölje, och delarna ritas som en yta.
@@ -183,6 +189,7 @@ export class SpreadLayer {
       coast: !areas ? '' : ui(this.maskImage() ? 'legend.spreadCoastModel' : 'legend.spreadCoastToday'),
       items: this.active.map(({ item }) => ({
         id: item.id, kind: item.kind, certainty: item.certainty, color: this.colors[item.group] ?? '#e9c46a',
+        species: this.species?.[item.group] ? { name: t(this.species[item.group].name), marker: this.species[item.group].marker } : null,
         title: t(item.title), summary: t(item.summary), note: item.note ? t(item.note) : '',
         sources: (item.sources ?? []).map(id => this.srcById[id]).filter(Boolean).map(s => ({ title: s.title, url: s.url })),
       })),
