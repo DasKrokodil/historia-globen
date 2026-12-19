@@ -1227,7 +1227,7 @@ if per_path.is_file():
                     if src not in src_ids:
                         err(f'data/perioder.json ({did}/{pid}): källan {src} finns inte i sources.json')
 
-# 8d2. Den geologiska tidsskalan (#1514): filen läses inte av appen än och publiceras inte; den kontrolleras ur repot.
+# 8d2. Den geologiska tidsskalan (#1514): filen läses bara av den dolda förhandsvisningen ?geologi=1 (#3778; den kopieras till dist/, #4100); den kontrolleras ur repot.
 # Strukturen (unika id, rätt förälder och nivå, äldst före yngst, enheter som följer på varandra utan glapp) kontrolleras av
 # tools/geologi_ics.py, samma kod som bygger filen.
 geo_path = ROOT / 'data' / 'geologi.json'

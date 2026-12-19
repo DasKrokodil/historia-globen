@@ -22,6 +22,7 @@
 #   images/rymd/          månkartan och Mars-kartan som data/rymd.json pekar på (maps.<himlakropp>.file, #1527)
 #   data/prov/flodesprov.json  PROVDATA för flödesmotorn (#3868), bara i bygget för dev (scripts/flodesprov.py), aldrig i produktion
 #   data/rymd-banor.json  schematiska banor runt jorden (#3742), laddas när lagret slås på
+#   data/geologi.json, data/forntida-kartsteg.json  jordens skala och kartsteg för den dolda förhandsvisningen ?geologi=1 (#3778, #4100)
 #   data/moments.json     ögonblicken (#2605), valfri; kopieras för sig längst ned eftersom sidan klarar sig utan den
 #   _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
 #   LICENSE, data/LICENSE licenserna för kod (GPL-3.0) och data (CC BY 4.0) följer med de publicerade filerna
@@ -93,6 +94,10 @@ copy data/citat.json
 # Humorläget (#924, #2623): satirvarianterna som js/ui/humor.js laddar när humor är på
 copy data/humor/humor.json
 copy data/licenses.json
+# Jordens läge (#3778): skalan och kartstegen som den dolda förhandsvisningen ?geologi=1 (js/geologic-preview.js) hämtar. De saknades
+# i dist/ och gav 404 i CI (webbläsartestet serverar dist/, #4100); utan flaggan hämtas de aldrig.
+copy data/geologi.json
+copy data/forntida-kartsteg.json
 
 # Ortnamn för regionvyn (#1643): en fil per plats, skriven av tools/ortnamn.py
 for f in data/ortnamn/*.json; do [ -f "$f" ] && copy "$f"; done
