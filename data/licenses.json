@@ -11211,6 +11211,12 @@
       ]
     },
     {
+      "license": "Public domain (tryckt 1875)",
+      "sourceIds": [
+        "smith-1875-signa-militaria"
+      ]
+    },
+    {
       "license": "Public domain (verket); Darwin Online: citat med hänvisning kräver inget tillstånd",
       "sourceIds": [
         "darwin-online-origin-1859"
