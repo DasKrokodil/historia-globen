@@ -314,12 +314,16 @@ export class ReligionLegend {
 
   /**
    * Meningen om rikets religionsbyte (conversion.note i religions.json, #2162), till exempel att källorna skiljer sig om
-   * hur Ghanariket blev muslimskt. Den visas bara när området har religionen som riket bytte till, från bytets år.
+   * hur Ghanariket blev muslimskt. Den visas bara när området har religionen som riket bytte till, från bytets år. Före bytet visas
+   * meningen om religionen före kristnandet (before.note, #866) när området har den religionen.
    */
   conversionNote(hit) {
     const { religion: r, snapshot: s, polities, here } = hit;
     if (s.inherited) return '';
-    const c = (here?.[0] ?? (polities.length === 1 ? polities[0] : null))?.conversion;
+    const p = here?.[0] ?? (polities.length === 1 ? polities[0] : null);
+    const c = p?.conversion, b = p?.before;
+    // Före kristnandet (before.note, #866): meningen om varför riket visas med sin äldre religion, till bytets år (eller until)
+    if (b?.note && b.religion === r.id && s.start < (c?.since ?? b.until ?? Infinity)) return `<p class="rp-note">${esc(t(b.note))}</p>`;
     return c?.note && c.religion === r.id && s.start >= c.since ? `<p class="rp-note">${esc(t(c.note))}</p>` : '';
   }
 
