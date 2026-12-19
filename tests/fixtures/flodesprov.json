@@ -1,18 +1,111 @@
 {
   "schema": "historia-globen/flodesprov@1",
   "provdata": true,
-  "note": "PROVDATA, INTE HISTORISKA SIFFROR. Syntetiska värden för att prova flödesmotorn (#399): alla etapper har samma runda tal under hela vägens tid. De säger ingenting om hur många människor som fördes längs vägarna. Läses bara i provläget ?flodesprov=1 (js/controllers/flow.js) och publiceras bara i bygget för dev (data/prov/flodesprov.json, scripts/flodesprov.py), aldrig i produktion. Riktiga siffror kräver öppnade källor med tillåten licens och historikerns godkännande; se docs/flodesmotor.md.",
+  "note": "PROVDATA, INTE HISTORISKA SIFFROR. Syntetiska värden för att prova flödesmotorn (#399, #4124): en mjuk kurva per etapp med några tiotal prickar per årtionde (en prick = 1 000 människor under ett årtionde), så att provläget ser ut ungefär som det kan göra med riktiga siffror. Siffrorna är påhittade och säger ingenting om hur många människor som fördes längs vägarna. Läses bara i provläget ?flodesprov=1 (js/controllers/flow.js) och publiceras bara i bygget för dev (data/prov/flodesprov.json, scripts/flodesprov.py), aldrig i produktion. Riktiga siffror kräver öppnade källor med tillåten licens och historikerns godkännande; se docs/flodesmotor.md.",
   "perParticle": 1000,
   "routes": {
     "slavhandel-triangeln": {
-      "1": [{ "from": 1525, "to": 1867, "people": 500000 }]
+      "1": [
+        {"from": 1640, "to": 1649, "people": 3000},
+        {"from": 1650, "to": 1659, "people": 4000},
+        {"from": 1660, "to": 1669, "people": 6000},
+        {"from": 1670, "to": 1679, "people": 8000},
+        {"from": 1680, "to": 1689, "people": 14000},
+        {"from": 1690, "to": 1699, "people": 13000},
+        {"from": 1700, "to": 1709, "people": 22000},
+        {"from": 1710, "to": 1719, "people": 25000},
+        {"from": 1720, "to": 1729, "people": 29000},
+        {"from": 1730, "to": 1739, "people": 35000},
+        {"from": 1740, "to": 1749, "people": 40000},
+        {"from": 1750, "to": 1759, "people": 43000},
+        {"from": 1760, "to": 1769, "people": 41000},
+        {"from": 1770, "to": 1779, "people": 29000},
+        {"from": 1780, "to": 1789, "people": 31000},
+        {"from": 1790, "to": 1799, "people": 27000},
+        {"from": 1800, "to": 1809, "people": 21000},
+        {"from": 1810, "to": 1819, "people": 23000},
+        {"from": 1820, "to": 1829, "people": 14000},
+        {"from": 1830, "to": 1839, "people": 10000},
+        {"from": 1840, "to": 1849, "people": 9000},
+        {"from": 1850, "to": 1859, "people": 6000},
+        {"from": 1860, "to": 1867, "people": 4000}
+      ]
     },
     "slavhandel-angola-brasilien": {
-      "0": [{ "from": 1540, "to": 1850, "people": 500000 }],
-      "1": [{ "from": 1540, "to": 1850, "people": 500000 }]
+      "0": [
+        {"from": 1650, "to": 1659, "people": 2000},
+        {"from": 1660, "to": 1669, "people": 3000},
+        {"from": 1670, "to": 1679, "people": 4000},
+        {"from": 1680, "to": 1689, "people": 7000},
+        {"from": 1690, "to": 1699, "people": 8000},
+        {"from": 1700, "to": 1709, "people": 12000},
+        {"from": 1710, "to": 1719, "people": 19000},
+        {"from": 1720, "to": 1729, "people": 25000},
+        {"from": 1730, "to": 1739, "people": 25000},
+        {"from": 1740, "to": 1749, "people": 36000},
+        {"from": 1750, "to": 1759, "people": 33000},
+        {"from": 1760, "to": 1769, "people": 42000},
+        {"from": 1770, "to": 1779, "people": 43000},
+        {"from": 1780, "to": 1789, "people": 54000},
+        {"from": 1790, "to": 1799, "people": 51000},
+        {"from": 1800, "to": 1809, "people": 52000},
+        {"from": 1810, "to": 1819, "people": 40000},
+        {"from": 1820, "to": 1829, "people": 40000},
+        {"from": 1830, "to": 1839, "people": 31000},
+        {"from": 1840, "to": 1849, "people": 23000},
+        {"from": 1850, "to": 1850, "people": 24000}
+      ],
+      "1": [
+        {"from": 1630, "to": 1639, "people": 2000},
+        {"from": 1640, "to": 1649, "people": 3000},
+        {"from": 1650, "to": 1659, "people": 4000},
+        {"from": 1660, "to": 1669, "people": 8000},
+        {"from": 1670, "to": 1679, "people": 11000},
+        {"from": 1680, "to": 1689, "people": 14000},
+        {"from": 1690, "to": 1699, "people": 16000},
+        {"from": 1700, "to": 1709, "people": 21000},
+        {"from": 1710, "to": 1719, "people": 23000},
+        {"from": 1720, "to": 1729, "people": 21000},
+        {"from": 1730, "to": 1739, "people": 23000},
+        {"from": 1740, "to": 1749, "people": 26000},
+        {"from": 1750, "to": 1759, "people": 22000},
+        {"from": 1760, "to": 1769, "people": 20000},
+        {"from": 1770, "to": 1779, "people": 15000},
+        {"from": 1780, "to": 1789, "people": 11000},
+        {"from": 1790, "to": 1799, "people": 7000},
+        {"from": 1800, "to": 1809, "people": 5000},
+        {"from": 1810, "to": 1819, "people": 3000},
+        {"from": 1820, "to": 1829, "people": 2000}
+      ]
     },
     "slavhandel-indiska-oceanen": {
-      "0": [{ "from": 850, "to": 1873, "people": 500000 }]
+      "0": [
+        {"from": 1630, "to": 1639, "people": 1000},
+        {"from": 1640, "to": 1649, "people": 1000},
+        {"from": 1650, "to": 1659, "people": 1000},
+        {"from": 1660, "to": 1669, "people": 2000},
+        {"from": 1670, "to": 1679, "people": 2000},
+        {"from": 1680, "to": 1689, "people": 3000},
+        {"from": 1690, "to": 1699, "people": 3000},
+        {"from": 1700, "to": 1709, "people": 3000},
+        {"from": 1710, "to": 1719, "people": 6000},
+        {"from": 1720, "to": 1729, "people": 5000},
+        {"from": 1730, "to": 1739, "people": 7000},
+        {"from": 1740, "to": 1749, "people": 8000},
+        {"from": 1750, "to": 1759, "people": 10000},
+        {"from": 1760, "to": 1769, "people": 12000},
+        {"from": 1770, "to": 1779, "people": 10000},
+        {"from": 1780, "to": 1789, "people": 12000},
+        {"from": 1790, "to": 1799, "people": 12000},
+        {"from": 1800, "to": 1809, "people": 15000},
+        {"from": 1810, "to": 1819, "people": 13000},
+        {"from": 1820, "to": 1829, "people": 15000},
+        {"from": 1830, "to": 1839, "people": 12000},
+        {"from": 1840, "to": 1849, "people": 15000},
+        {"from": 1850, "to": 1859, "people": 12000},
+        {"from": 1860, "to": 1869, "people": 13000},
+        {"from": 1870, "to": 1873, "people": 10000}
+      ]
     }
   }
 }

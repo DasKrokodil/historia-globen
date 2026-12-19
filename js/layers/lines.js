@@ -62,6 +62,10 @@ const TRADE = 0.6;        // handelsvägarnas dämpade färg
 const DIM = 0.28;         // en linje utanför betoningen (emphasis, #3465): ungefär en fjärdedel av sin vanliga styrka
 const FLOW_DEG_PER_S = 4; // flödets fart längs etappen, i grader (storcirkel) per sekund medan uppspelningen går
 const FLOW_JITTER = 2.2;  // prickarna sprids så här många bildpunkter (på en 1024-bild) åt sidan, så att flödet blir ett band och inte ett pärlband
+const FLOW_DOT = 1.15;    // prickens radie i bildpunkter på en 1024-bild (#4124: en liten, skarp cirkel i stället för en fyrkant som flyter ihop med grannarna)
+const FLOW_RIM = 0.4;     // tunn mörk kant runt pricken, samma enhet
+const FLOW_DOT_ALPHA = 0.7; // genomskinlighet: täta band blir ljusare där prickar ligger över varandra, så att tätheten syns
+const FLOW_BATCH = 1500;  // över så här många prickar ritas de i ett svep (utan genomskinlig ackumulering) för att hålla ritningstiden nere i mobil
 
 /** De redan källbelagda stoppen används både av Fokus-pauser och tidslinjemärken (#376, #378). */
 export function routeStops(route) {
@@ -388,7 +392,10 @@ export class LinesLayer {
         const period = l.flow?.find(p => year >= p.from && year <= p.to);
         const people = Array.isArray(period?.people) ? period.people[0] : period?.people;
         const count = Math.round((Number(people) || 0) / flowUnit);
-        if (count > 0) this.flow.push({ route, track: l.track ??= flowTrack(l.prep), count, unit: flowUnit });
+        // Källorna för teckenförklaringen (#3750): de som periodernas riktiga siffror bygger på. Provdatan har inga egna källor, så i provläget
+        // visas källorna för etappens riktiga flöde, om det finns något, och teckenförklaringen säger öppet att siffrorna är påhittade.
+        const sources = [...new Set((l.leg.flow ?? []).flatMap(p => p.sources ?? []))];
+        if (count > 0) this.flow.push({ route, track: l.track ??= flowTrack(l.prep), count, unit: flowUnit, sources });
       }
     }
   }
@@ -396,21 +403,21 @@ export class LinesLayer {
   /** Antalet prickar i flödet just nu (0 när flödet är av eller inget flöde finns i året). */
   flowCount() { return this.flow.reduce((n, f) => n + f.count, 0); }
 
-  /** Teckenförklaringens del för flödet: hur många människor en prick står för, och om siffrorna är provdata. */
+  /** Teckenförklaringens del för flödet: hur många människor en prick står för (per årtionde), källornas id och om siffrorna är provdata. */
   flowLegend() {
     if (!this.flow.length) return {};
-    return { flow: { units: [...new Set(this.flow.map(f => f.unit))], prov: !!this.flowOverlay?.provdata } };
+    return { flow: { units: [...new Set(this.flow.map(f => f.unit))], sources: [...new Set(this.flow.flatMap(f => f.sources ?? []))], prov: !!this.flowOverlay?.provdata } };
   }
 
   /**
    * Ritar flödets prickar på flödesbilden (W × H, ekvirektangulär, beslut 1). t är flödets klocka i sekunder: prickarna flyttas
-   * FLOW_DEG_PER_S grader per sekund längs etappen, i den ordning vägens punkter står. Allt i två fill: en mörk kant och en ljus prick.
+   * FLOW_DEG_PER_S grader per sekund längs etappen, i den ordning vägens punkter står. Varje prick är en liten cirkel med tunn mörk kant (#4124).
    * Returnerar antalet prickar.
    */
   drawFlow(ctx, W, H, t = 0) {
     const n = this.flowCount();
     if (!this.enabled || !n) return 0;
-    const k = W / 1024, r = 1.3 * k, rim = r + 0.9 * k, jit = FLOW_JITTER * k;
+    const k = W / 1024, r = FLOW_DOT * k, jit = FLOW_JITTER * k;
     const xs = this._flowX?.length >= n ? this._flowX : (this._flowX = new Float32Array(n * 2));
     const ys = this._flowY?.length >= n ? this._flowY : (this._flowY = new Float32Array(n * 2));
     let m = 0;
@@ -428,14 +435,23 @@ export class LinesLayer {
         m++;
       }
     }
+    // Varje prick är en liten skarp cirkel med tunn mörk kant och hög genomskinlighet (#4124): där många ligger tätt syns det som en
+    // ljusare yta, och prickarna flyter inte ihop till ett vitt band. Över FLOW_BATCH prickar ritas de i ett svep, för ritningstiden.
     ctx.save();
     const alpha = ctx.globalAlpha;
-    ctx.beginPath();
-    for (let i = 0; i < m; i++) ctx.rect(xs[i] - rim, ys[i] - rim, 2 * rim, 2 * rim);
-    ctx.globalAlpha = alpha * 0.55; ctx.fillStyle = '#0b1219'; ctx.fill();
-    ctx.beginPath();
-    for (let i = 0; i < m; i++) ctx.rect(xs[i] - r, ys[i] - r, 2 * r, 2 * r);
-    ctx.globalAlpha = alpha; ctx.fillStyle = '#ecdfc2'; ctx.fill();
+    ctx.fillStyle = '#ecdfc2'; ctx.strokeStyle = '#0b1219'; ctx.lineWidth = FLOW_RIM * k;
+    if (m > FLOW_BATCH) {
+      ctx.beginPath();
+      for (let i = 0; i < m; i++) { ctx.moveTo(xs[i] + r, ys[i]); ctx.arc(xs[i], ys[i], r, 0, 2 * Math.PI); }
+      ctx.globalAlpha = alpha * FLOW_DOT_ALPHA; ctx.fill();
+      ctx.globalAlpha = alpha * 0.6; ctx.stroke();
+    } else {
+      for (let i = 0; i < m; i++) {
+        ctx.beginPath(); ctx.arc(xs[i], ys[i], r, 0, 2 * Math.PI);
+        ctx.globalAlpha = alpha * FLOW_DOT_ALPHA; ctx.fill();
+        ctx.globalAlpha = alpha * 0.6; ctx.stroke();
+      }
+    }
     ctx.restore();
     return m;
   }

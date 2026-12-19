@@ -2858,7 +2858,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .religion-legend .rl-image-fixed { margin: 3px 0 0; font: 500 11.5px/1.35 var(--f-mono); color: var(--brass); }
 .religion-legend .rl-image-credit { display: block; margin-top: 4px; }
 /* Flödets prick i teckenförklaringen (#399): som på kartan, en ljus prick med mörk kant */
-.religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 1px; background: var(--parchment); box-shadow: 0 0 0 1.5px var(--night); }
+.religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--parchment) 75%, transparent); box-shadow: 0 0 0 1px var(--night); } /* som pricken på kartan: en liten cirkel med tunn mörk kant (#4124) */
 .religion-legend .rl-shelf { border-bottom: 2px solid var(--shelf-ink); box-sizing: border-box; background: repeating-linear-gradient(45deg, var(--shelf-ink) 0 1.2px, var(--shelf) 1.2px 5px); }
 .religion-legend .rl-ice { border: 1px solid var(--ice-edge); box-sizing: border-box; background: var(--ice); }
 /* odlad mark (#3452): tre gröna steg med ljus kant, så att den mörkaste rutan syns mot panelen */

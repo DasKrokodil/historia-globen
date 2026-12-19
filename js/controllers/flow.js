@@ -11,9 +11,18 @@
 //
 // Flödets klocka går bara medan uppspelningen spelar, och står still när den är pausad, när Lugn rörelse är vald och när webbläsaren
 // säger prefers-reduced-motion (villkor 3 i beslutet). Prickarna ritas då på sina platser utan att röra sig.
+import { loadSources } from '../model.js';
+
 export const FLOW_PARAM = 'flodesprov';
 export const FLOW_WIDTH_PARAM = 'flodesbredd';
 export const FLOW_PROV_URL = 'data/prov/flodesprov.json';
+// Flödesbildens bredd (#4124, B): på 1024 blev prickarna suddiga när bilden sträcktes över klotet. Smal skärm och pekskärm får 1536 × 768
+// (cirka 4,7 MB), bred skärm 2048 × 1024 (cirka 8 MB); mobilens egen klotbild är också 2048 × 1024 (#1421). &flodesbredd=<bredd> styr för hand.
+export const FLOW_WIDTH_NARROW = 1536;
+export const FLOW_WIDTH_WIDE = 2048;
+export function defaultFlowWidth({ narrow = innerWidth <= 760, coarse = matchMedia('(pointer: coarse)').matches } = {}) {
+  return narrow || coarse ? FLOW_WIDTH_NARROW : FLOW_WIDTH_WIDE;
+}
 
 /** Är provläget för flödet påslaget i adressen (?flodesprov=1)? */
 export function flowProvOn(search = location.search) {
@@ -29,7 +38,7 @@ export function createFlow(app, { search = location.search } = {}) {
   const { registry, globe, flatMap, timeline, state } = app;
   const routes = registry.get('routes');
   const width = new URLSearchParams(search).get(FLOW_WIDTH_PARAM);
-  const canvas = globe.enableFlow(width ? Number(width) : undefined);
+  const canvas = globe.enableFlow(width ? Number(width) : defaultFlowWidth());
   flatMap.enableFlow(canvas);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let clock = 0, last = null, raf = 0, frames = 0, particles = 0, paintMs = 0;
@@ -61,6 +70,8 @@ export function createFlow(app, { search = location.search } = {}) {
   }
 
   routes.flowOn = true;
+  // Källorna i teckenförklaringen (#3750) kommer ur källregistret; det laddas bara i provläget och teckenförklaringen ritas om när det finns
+  loadSources().then(() => app.refresh()).catch(err => console.warn('Källregistret kunde inte laddas för flödets teckenförklaring', err));
   fetch(FLOW_PROV_URL)
     .then(r => (r.ok ? r.json() : Promise.reject(new Error(`${FLOW_PROV_URL}: ${r.status}`))))
     .then(prov => { routes.setFlowOverlay(prov); app.refresh(); })

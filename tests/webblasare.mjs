@@ -16752,12 +16752,19 @@ async function run(browser, vp) {
     let note = '';
     try {
       const a = await status(pg);
-      if (a.size !== '1024x512') throw new Error(`flödesbilden är ${a.size}, inte 1024x512`);
+      // #4124 (B): smal skärm och pekskärm får 1536 × 768, bred skärm 2048 × 1024 (js/controllers/flow.js, defaultFlowWidth)
+      const wantSize = await pg.evaluate(() => (innerWidth <= 760 || matchMedia('(pointer: coarse)').matches ? '1536x768' : '2048x1024'));
+      if (a.size !== wantSize) throw new Error(`flödesbilden är ${a.size}, inte ${wantSize}`);
       if (a.frames !== 0 || a.clock !== 0) throw new Error(`flödet rör sig utan uppspelning: ${JSON.stringify(a)}`);
       // Teckenförklaringen: en prick står för ett fast antal människor, och att siffrorna är provdata (synlig text, inga råa nycklar)
       const legend = await pg.evaluate(() => document.querySelector('#religion-legend [data-image-note="flow"]')?.textContent ?? '');
       const unit = sv['legend.flowUnit'].split('{n}')[0].trim();
       if (!legend.includes(unit) || !legend.includes(sv['legend.flowProv'].slice(0, 20)) || /legend\.flow/.test(legend)) throw new Error(`teckenförklaringen saknar flödets rad: "${legend.slice(0, 160)}"`);
+      // #4124, #3750: enheten säger "under ett årtionde" och källan står med länk (källregistret laddas i provläget och raden ritas om)
+      if (!/årtionde/.test(legend)) throw new Error(`teckenförklaringen säger inte att en prick gäller under ett årtionde: "${legend.slice(0, 160)}"`);
+      await pg.waitForSelector('#religion-legend [data-image-note="flow"] a.rl-spread-src', { state: 'attached', timeout: T.step });
+      const src = await pg.evaluate(() => { const a = document.querySelector('#religion-legend [data-image-note="flow"] a.rl-spread-src'); return { href: a.href, target: a.target, rel: a.rel }; });
+      if (!/^https:\/\//.test(src.href) || src.target !== '_blank' || !/noopener/.test(src.rel)) throw new Error(`källänken i flödets teckenförklaring är ${JSON.stringify(src)}`);
       await playBtn(pg);
       await pg.waitForFunction(() => { const s = document.getElementById('globe-canvas').dataset.flow.split(','); return Number(s[1]) > 5 && Number(s[2]) > 0; }, null, { timeout: T.step });
       await playBtn(pg);

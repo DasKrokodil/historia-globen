@@ -7,7 +7,7 @@ import test from 'node:test';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { register } from 'node:module';
 import { LayerRegistry, FADE } from '../js/layers/registry.js';
-import { flowProvOn, createFlow, FLOW_PROV_URL } from '../js/controllers/flow.js';
+import { flowProvOn, createFlow, defaultFlowWidth, FLOW_PROV_URL } from '../js/controllers/flow.js';
 
 // Linjelagret importerar moduler som hämtar three.js från en adress; här byts den mot en tom modul (ingenting ritas)
 register('data:text/javascript,' + encodeURIComponent(`
@@ -27,14 +27,16 @@ const route = (flow, flowUnit = 1000) => ({
 });
 const PERIODS = [{ from: 1700, to: 1750, people: 500000 }, { from: 1751, to: 1800, people: [200000, 400000] }];
 
-/** En ritsyta som räknar anropen och sparar rektanglarnas mitt. */
+/** En ritsyta som räknar anropen och sparar cirklarnas mitt och radie (#4124: varje prick är en cirkel, ingen fyrkant). */
 function fakeCtx() {
-  const rects = [];
+  const rects = [], radii = [], alphas = [];
   return {
-    rects, fills: 0, globalAlpha: 1, fillStyle: '',
-    save() {}, restore() {}, beginPath() {},
-    rect(x, y, w, h) { rects.push([x + w / 2, y + h / 2]); },
-    fill() { this.fills++; },
+    rects, radii, alphas, fills: 0, strokes: 0, rectCalls: 0, globalAlpha: 1, fillStyle: '', strokeStyle: '', lineWidth: 1,
+    save() {}, restore() {}, beginPath() {}, moveTo() {},
+    rect() { this.rectCalls++; },
+    arc(x, y, r) { rects.push([x, y]); radii.push(r); },
+    fill() { this.fills++; alphas.push(this.globalAlpha); },
+    stroke() { this.strokes++; },
   };
 }
 
@@ -51,7 +53,7 @@ test('antalet prickar är periodens människor delat med flowUnit, och spannets 
   l.flowOn = true;
   l.update({ year: 1720 });
   assert.equal(l.flowCount(), 500);
-  assert.deepEqual(l.flowLegend(), { flow: { units: [1000], prov: false } });
+  assert.deepEqual(l.flowLegend(), { flow: { units: [1000], sources: [], prov: false } });
   l.update({ year: 1760 });
   assert.equal(l.flowCount(), 200, 'ett spann ger det lägsta värdet, aldrig mer än källorna säger säkert');
   l.update({ year: 1650 });
@@ -70,14 +72,19 @@ test('utan flowUnit eller utan flow blir det inga prickar', () => {
   }
 });
 
-test('drawFlow ritar varje prick två gånger (kant och prick) i två fill, och rör prickarna bara när klockan går', () => {
+test('drawFlow ritar varje prick som en liten genomskinlig cirkel med tunn kant, och rör prickarna bara när klockan går', () => {
   const l = new LinesLayer([route(PERIODS)]);
   l.flowOn = true;
   l.update({ year: 1720 });
   const a = fakeCtx(), b = fakeCtx(), c = fakeCtx();
   assert.equal(l.drawFlow(a, 1024, 512, 0), 500);
-  assert.equal(a.rects.length, 1000);
-  assert.equal(a.fills, 2);
+  assert.equal(a.rects.length, 500, 'en cirkel per prick');
+  assert.equal(a.rectCalls, 0, 'inga fyrkanter (#4124)');
+  assert.equal(a.fills, 500);
+  assert.equal(a.strokes, 500, 'tunn mörk kant runt varje prick');
+  assert.ok(a.radii.every(r => r > 0.5 && r < 1.5), 'pricken är liten på en 1024-bild');
+  assert.ok(a.alphas.every(x => x > 0.4 && x < 0.9), 'hög genomskinlighet så att tätheten syns');
+  assert.equal(a.lineWidth, 0.4);
   l.drawFlow(b, 1024, 512, 0);
   assert.deepEqual(a.rects, b.rects, 'samma klocka, samma platser');
   l.drawFlow(c, 1024, 512, 1.5);
@@ -96,7 +103,7 @@ test('provdatan läggs ovanpå vägarna utan att ändra dem, med etappens index 
   l.setFlowOverlay({ provdata: true, perParticle: 500, routes: { 'prov-vag': { 0: [{ from: 1700, to: 1800, people: 100000 }] } } });
   l.update({ year: 1720 });
   assert.equal(l.flowCount(), 200);
-  assert.deepEqual(l.flowLegend(), { flow: { units: [500], prov: true } });
+  assert.deepEqual(l.flowLegend(), { flow: { units: [500], sources: [], prov: true } });
   assert.equal(r.legs[0].flow, undefined, 'vägens data är orörd');
 });
 
@@ -177,7 +184,7 @@ test('slavhandelns flöde i datan: Beninbukten–Karibien håller ihop med käll
   l.flowOn = true;
   l.update({ year: 1725 });
   assert.equal(l.flowCount(), 99, 'år 1725: spannets lägsta värde 99 000 delat med 1 000');
-  assert.deepEqual(l.flowLegend(), { flow: { units: [1000], prov: false } });
+  assert.deepEqual(l.flowLegend(), { flow: { units: [1000], sources: ['manning-liu-2020-jwsr', 'manning-liu-slavvag-dataverse'], prov: false } }, 'teckenförklaringen visar källorna för periodernas siffror (#3750)');
   l.update({ year: 1600 });
   assert.equal(l.flowCount(), 0, 'före 1650 finns ingen källa och därmed inga prickar');
 });
@@ -221,4 +228,26 @@ test('fem regionpar använder hela årtionden till 1849 utan att dubbelräkna Br
   layer.setFlowOverlay(null);
   layer.update({ year: 1750 });
   assert.ok(layer.flowCount() > 0);
+});
+
+test('flödesbildens bredd: 1536 på smal skärm och pekskärm, 2048 på bred skärm (#4124, B)', () => {
+  assert.equal(defaultFlowWidth({ narrow: true, coarse: false }), 1536);
+  assert.equal(defaultFlowWidth({ narrow: false, coarse: true }), 1536);
+  assert.equal(defaultFlowWidth({ narrow: false, coarse: false }), 2048);
+});
+
+test('provdatan har färre prickar än förut: högst ett par tiotal per etapp och årtionde, och periodernas människor går jämnt upp i prickar (#4124, D)', () => {
+  const prov = read('tests/fixtures/flodesprov.json');
+  for (const [id, legs] of Object.entries(prov.routes)) {
+    for (const [i, periods] of Object.entries(legs)) {
+      assert.ok(periods.length > 3, `${id}/${i}: flera perioder, inte en enda stor`);
+      for (const p of periods) {
+        assert.equal(p.to - p.from <= 9, true, `${id}/${i}: perioden ${p.from}–${p.to} är högst ett årtionde`);
+        assert.equal(p.people % prov.perParticle, 0);
+        assert.ok(p.people / prov.perParticle <= 60, `${id}/${i}: ${p.people / prov.perParticle} prickar ${p.from}–${p.to} är fler än provdatan ska ha`);
+      }
+    }
+  }
+  assert.match(prov.note, /årtionde/);
+  assert.match(prov.note, /PROVDATA/);
 });
