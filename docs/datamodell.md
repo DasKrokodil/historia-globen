@@ -832,7 +832,7 @@ Tabellen har `caption`, kolumn- och radhuvuden och rullar i sin egen fokuserbara
 
 Antagna områden och vågor i förhistorien, som lagret Människans spridning (`js/layers/spread.js`) ritar. Allt är **tolkningar av källorna**, aldrig gränser eller vägar (beslutet på #1095, `docs/beslut/2026-11-13-osakerhetens-sprak-forhistoria.md`). Fyndplatserna är vanliga händelser i `handelser/fkr.json`; den här filen innehåller bara det som ligger mellan dem.
 
-- `colors`: färg per grupp (`sapiens`, `neandertalare`, `denisovaner`). Färgen skiljer grupperna åt; formen visar säkerheten.
+- `colors`: färg per grupp (`sapiens`, `neandertalare`, `denisovaner`). Färgen skiljer grupperna åt; formen visar säkerheten. En grupp är alltid en art i `arter.json` (id och färg ska vara desamma, `tests/spread-arter.test.mjs`): lagret tar färg och märke (form och bokstav) ur `arter.json` och visar märket och artens namn vid varje post i teckenförklaringen, så att färgen inte är det enda tecknet (#1877, [beslutet](beslut/2026-12-15-forstudie-svar-1877.md) punkt 6 och 17). Färgerna här är reserv om `arter.json` inte kan läsas.
 - `items[]`, en post per område eller våg:
   - `id`, `kind` (`area` eller `wave`), `group`, `certainty`: `tolkning` (antaget område), `hypotes`, `huvudvag`, `mojlig` eller `omstridd`.
   - `start`, `end`, `edtf`: år med astronomisk årsräkning. *X tusen år sedan* skrivs `2001 − 1000 · X` (45 000 år sedan = `-42999`), som de äldre händelserna i `fkr.json`. Nya uppgifter med kalibrerat BP skrivs `1950 − BP` ([beslut 2026-12-03](beslut/2026-12-03-ar-sedan-och-bp-1950.md)); de äldre årtalen är oförändrade till DasKrokodil har valt (öppen fråga i beslutet). Skillnaden är 51 år.
