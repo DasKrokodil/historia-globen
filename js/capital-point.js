@@ -78,16 +78,33 @@ export function nearestCapitalPoint(groups, year, lon, lat, deg, maxPx) {
   return best;
 }
 
+/** Avståndet från { lon, lat } till statens punkt, i enheten tolLon × tolLat (1 = ytterkanten av träffytan), över datumlinjen. */
+const distTo = (g, lon, lat, tolLon, tolLat) => {
+  const [x, y] = g.capitalPoint.point.coordinates;
+  let dx = Math.abs(x - lon); if (dx > 180) dx = 360 - dx; // över datumlinjen
+  return Math.hypot(dx / tolLon, (y - lat) / tolLat);
+};
+
 /**
  * Staterna vars punkt ligger nära { lon, lat }, närmast först. tolLon och tolLat är hur nära i grader (räknas av den som
  * anropar ur skärmpixlar, så att träffytan blir lika stor på skärmen vid alla zoomnivåer). Ger grupperna.
  */
 export function capitalPointsNear(groups, year, lon, lat, tolLon, tolLat, only = null) {
-  const dist = g => {
-    const [x, y] = g.capitalPoint.point.coordinates;
-    let dx = Math.abs(x - lon); if (dx > 180) dx = 360 - dx; // över datumlinjen
-    return Math.hypot(dx / tolLon, (y - lat) / tolLat);
-  };
-  return activeCapitalPoints(groups, year, only).map(g => [g, dist(g)]).filter(([, d]) => d <= 1)
+  return activeCapitalPoints(groups, year, only).map(g => [g, distTo(g, lon, lat, tolLon, tolLat)]).filter(([, d]) => d <= 1)
     .sort((a, b) => a[1] - b[1]).map(([g]) => g);
+}
+
+/**
+ * Som capitalPointsNear, men när två romber ligger så tätt att träffytorna överlappar (Dahomey och Benin, cirka 14 px isär) väljs
+ * den närmaste ensam så fort trycket ligger närmare den än halva avståndet mellan rombernas mitt (#2982). Annars skulle varje
+ * tryck i närheten öppna valmenyn, och träffytan för en enskild romb blev mindre än 24 px (WCAG 2.5.8). Vid sidan av linjen
+ * mellan de två, mitt emellan dem, där man faktiskt inte kan avgöra vilken som menades, visas valmenyn som förut.
+ */
+export function decisiveCapitalPoints(groups, year, lon, lat, tolLon, tolLat, only = null) {
+  const near = capitalPointsNear(groups, year, lon, lat, tolLon, tolLat, only);
+  if (near.length < 2) return near;
+  const [a, b] = near;
+  const [bx, by] = b.capitalPoint.point.coordinates;
+  const between = distTo(a, bx, by, tolLon, tolLat); // avståndet mellan de två rombernas mitt, i samma enhet
+  return distTo(a, lon, lat, tolLon, tolLat) < between / 2 ? [a] : near;
 }

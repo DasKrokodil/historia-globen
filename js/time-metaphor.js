@@ -30,3 +30,22 @@ export function metrePosition(year, { min = MIN_YEAR, max = MAX_YEAR } = {}) {
   const fromStart = Math.round((y - min) / YEARS_PER_MM / 10);
   return { fromStart, fromNow: Math.round((max - y) / YEARS_PER_MM / 10) };
 }
+
+/** Når lektionen före 3000 f.Kr. (#1103, del 4)? Utläses ur turen: något stegs år eller lesson.lock.years är PREHISTORY_LAST eller tidigare. */
+export function reachesDeepTime(tour, split = PREHISTORY_LAST) {
+  const years = [...(Array.isArray(tour?.steps) ? tour.steps : []).map(s => s?.at), ...(tour?.lesson?.lock?.years ?? [])];
+  return years.some(y => Number.isFinite(y) && y <= split);
+}
+
+/** Tal för Tidsbilden på lektionsbladen: papperets skala 1 mm = 1 000 år, och lektionens steg på meterremsan (1 mm = 100 år). */
+export function paperFacts(tour, opts = {}) {
+  const f = metreFacts(opts);
+  const years = (Array.isArray(tour?.steps) ? tour.steps : []).map(s => s?.at).filter(Number.isFinite);
+  const first = years.length ? metrePosition(Math.min(...years), opts).fromStart : 0;
+  const last = years.length ? metrePosition(Math.max(...years), opts).fromStart : f.cm;
+  return { ...f, paperMm: Math.round(f.years / 1000), paperRecentMm: Math.round(f.recentYears / 1000), firstCm: first, lastCm: last };
+}
+
+/** Mätfrågan på elevbladet: {years} år delat med YEARS_PER_MM, och svaret i mm och cm (3 000 år: 30 mm, 3 cm). */
+export const QUESTION_YEARS = 3000;
+export const questionAnswer = () => { const mm = QUESTION_YEARS / YEARS_PER_MM; return { years: QUESTION_YEARS, mm, cm: mm / 10 }; };
