@@ -3671,6 +3671,13 @@ details.used-by summary:hover { color: var(--parchment); }
   .print-detective-teacher { font-size: 8pt; line-height: 1.2; }
   .print-detective-teacher h2 { margin: 3pt 0 2pt; font-size: 9.5pt; }
   .print-detective-teacher li { margin-bottom: 2pt !important; }
+  /* Tidsbilden (#1103, del 4): en linje på 102 mm (1 mm = 1 000 år) med de sista cirka 5 mm svarta, och raderna som text; på lärarbladet ska allt ändå rymmas på ett A4 */
+  .print-time { font-size: 8pt; line-height: 1.2; break-inside: avoid; }
+  .print-time h2 { margin: 3pt 0 2pt; font-size: 9.5pt; }
+  .print-time p { margin: 0 0 2pt; }
+  .print-time-bar { position: relative; width: 102mm; max-width: 100%; height: 3mm; margin: 3pt 0; border: .75pt solid var(--print-ink); box-sizing: border-box; }
+  .print-time-bar span { position: absolute; top: 0; right: 0; bottom: 0; background: var(--print-ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-time-q { margin-top: 4pt; }
   .print-sources ul, .print-sources-inline { margin: 2pt 0 0; padding-left: 14pt; font-size: 8pt; line-height: 1.1; }
   .print-sources ul { columns: 2; column-gap: 14pt; }
   .print-sources li { break-inside: avoid; }
@@ -4849,6 +4856,7 @@ span.theme-event:hover { background: none; outline: none; }
 .species-size-scope { margin: 4px 0 0; color: var(--parchment-dim); font-size: .82rem; }
 
 /* Jordens tidsreglage (#3778): syns bara i den dolda förhandsvisningen ?geologi=1 (js/geologic-preview.js); människans reglage döljs då */
+.geo-slider[hidden] { display: none; }
 .geo-slider { display: grid; gap: 8px; padding: 10px var(--gut, 12px); color: var(--parchment); }
 .geo-readout { margin: 0; font-family: 'IM Fell English', serif; font-size: 1.35rem; color: var(--brass-light); }
 .geo-path { margin: 0; font-size: .85rem; color: var(--parchment-dim); }
@@ -4950,3 +4958,11 @@ span.theme-event:hover { background: none; outline: none; }
 .jn-note, .jn-src { margin: 8px 0 0; color: var(--parchment-dim); font-size: .85rem; line-height: 1.45; overflow-wrap: anywhere; }
 .jn-src a { color: var(--brass); }
 @media (prefers-reduced-motion: reduce) { .jn-marker { transition: none; } }
+
+/* Domänvakten (#3779): i jordens läge (body[data-domain="geologic"], js/controllers/domain.js) göms det som visar människoår, och knappar som bara
+   gäller människans läge blir grå. Människans läge har inget av detta. */
+body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note, #just-nu, #quote-strip, #panel, #detail, #funfact, #ff-tab,
+  #religion-legend, #empire-legend, #compare-bar, #pause-note, #lesson-band, #lesson-confirm, #lesson-notice, #tour-card, #focus-bar,
+  #timeline-legend, #timeline-mark-note, #timeline-scale-note, #year-tip, #scale-switch) { display: none !important; }
+.domain-off, .domain-off:hover { opacity: .45; cursor: not-allowed; }
+.domain-off:focus-visible { opacity: .8; }

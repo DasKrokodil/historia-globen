@@ -48,12 +48,13 @@ export function createCompare(app) {
 
   /**
    * Varför läget inte får börja just nu, som en nyckel efter 'compare.blocked.': 'narrow' (ett lågt fönster, till exempel en liggande telefon; stående mobil är med sedan #3550, mätt på en iPhone 14 Pro),
-   * 'flat' (Platt vy visar inte klotet) eller 'mode' (en tur, en lektion eller en jakt stoppar det, MODE_RULES). Annars null.
+   * 'flat' (Platt vy visar inte klotet), 'domain' (jordens läge, #3779) eller 'mode' (en tur, en lektion eller en jakt stoppar det, MODE_RULES). Annars null.
    */
   function blocked() {
     if (canvas) return null;
     if (typeof matchMedia === 'function' && !matchMedia('(min-height: 601px)').matches) return 'narrow'; // en liggande telefon eller ett lågt fönster: för lite plats för reglaget (mobilen stående är med, #3550)
     if (globe._flatView) return 'flat';
+    if (store.state?.domain === 'geologic') return 'domain'; // jämförelsen hör till människans år (#3779)
     if (!store.canEnter('jamfor')) return 'mode';
     return null;
   }

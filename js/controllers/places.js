@@ -29,7 +29,7 @@ export function createPlaces(app) {
   let cards = [], request = null, loading = null, pending = 0, lastSaid = null, announceTimer = 0;
 
   /** Vanligt läge: inget Fokus, ingen tur, lektion eller intervall (en jakt pågår bredvid, #893). */
-  const allowed = () => !state.focus && !state.modes.some(m => m.mode !== 'jakt');
+  const allowed = () => state.domain !== 'geologic' && !state.focus && !state.modes.some(m => m.mode !== 'jakt'); // dagens länder hör inte till jordens läge (#3779)
   /** Syns konturerna just nu, och är platserna laddade? Då går ett tryck på dem att göra. */
   const hintsOn = () => !!state.labels?.placeHints && cards.length > 0;
   /** Platsen man följer (Fokus på en plats, också i regionvyn, #1791): ett tryck på dess yta öppnar kortet igen, utan nytt Fokus. */

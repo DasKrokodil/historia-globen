@@ -1021,6 +1021,49 @@ async function run(browser, vp) {
     return 'metern visas med tal ur tidslinjens gränser';
   });
 
+  // Tidsbilden (#1103, del 4): en lektion som når före 3000 f.Kr. får en mätfråga på elevbladet och rutan Tidsbild på lärarbladet,
+  // och en lektion som inte gör det får ingen av dem. Riktig PDF: elevblad och lärarblad är två sidor på alla fem språk.
+  await check('utskrift: Tidsbild och mätfråga bara i lektioner som når före 3000 f.Kr., och bladen ryms på två A4 på alla språk (#1103)', async () => {
+    const langs = ['sv', 'en', 'de', 'es', 'fr'];
+    for (const lang of langs) {
+      const tp = await context.newPage();
+      const errs = [];
+      tp.on('pageerror', e => errs.push(e.message));
+      try {
+        if (THREE_LOCAL) await tp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await tp.route(u => isFont(u.href), r => r.abort());
+        await tp.goto(`${BASE}?ny=1103d&lang=${lang}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const run = tour => tp.evaluate(async id => {
+          const { printLesson } = await import('./js/ui/print-sheet.js');
+          const tour = await (await fetch(`data/turer/${id}.json`)).json();
+          const root = document.getElementById('print-sheet');
+          await printLesson(tour, root, { print: () => {} });
+          const q = document.querySelector('#print-sheet .print-student .print-time-q');
+          const box = document.querySelector('#print-sheet .print-teacher .print-time');
+          return {
+            pages: document.querySelectorAll('#print-sheet .print-page').length, question: q?.innerText ?? null, box: box?.innerText ?? null,
+            barHidden: box?.querySelector('.print-time-bar')?.getAttribute('aria-hidden') ?? null,
+          };
+        }, tour);
+        const deep = await run('manniskans-vandring');
+        if (!deep.question || !deep.box) throw new Error(`${lang}: lektionen före 3000 f.Kr. saknar mätfrågan eller Tidsbilden`);
+        if (deep.barHidden !== 'true') throw new Error(`${lang}: linjen är inte dold för hjälpmedel`);
+        if (/\{[a-zA-Z]+\}|print\.time|undefined|NaN/.test(deep.question + deep.box)) throw new Error(`${lang}: platshållare eller nyckel kvar: ${deep.box.slice(0, 160)}`);
+        if (!/102/.test(deep.box)) throw new Error(`${lang}: Tidsbilden nämner inte 102 mm/cm: ${deep.box.slice(0, 160)}`);
+        await tp.emulateMedia({ media: 'print' });
+        const pdf = await tp.pdf({ preferCSSPageSize: true, printBackground: true });
+        const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+        if (pages !== deep.pages) throw new Error(`${lang}: ${deep.pages} blad blir ${pages} sidor i PDF`);
+        await tp.emulateMedia({ media: 'screen' });
+        const plain = await run('vikingatiden-och-varlden');
+        if (plain.question || plain.box) throw new Error(`${lang}: en lektion efter 3000 f.Kr. fick Tidsbild`);
+        if (errs.length) throw new Error(`${lang}: sidfel ${errs[0]}`);
+      } finally { await tp.close(); }
+    }
+    return 'fem språk: mätfrågan och Tidsbilden finns bara i lektionen som når före 3000 f.Kr., och bladen blir lika många sidor i PDF som blad';
+  });
+
   // Förhistorien (#1102): "Vad är säkert och vad är tolkning" och sex begrepp, hopfällda tills man öppnar dem
   await check('För lärare: kortet om förhistorien är hopfällt, fälls ut med fyra stycken, sex begrepp och källänkar utan råa nycklar (#1102)', async () => {
     await clickView('#btn-teacher');
@@ -17578,8 +17621,88 @@ async function run(browser, vp) {
       await cp.click('#geo-slider .geo-play');
       await cp.waitForFunction(old => document.querySelector('#geo-slider .geo-readout').textContent.trim() !== old, second, { timeout: T.step });
       await cp.click('#geo-slider .geo-play');
+      // Adressen (#3778): en länk med d=geologic öppnas på rätt tid, reglaget skriver d och ma, en länk i människans läge byter tillbaka
+      // och Bakåt kommer till jordens läge igen.
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?geologi=1#d=geologic&ma=100`);
+      await cp.waitForSelector('#geo-slider .geo-readout', { timeout: T.load });
+      if (!/100/.test(await text())) throw new Error(`länken d=geologic&ma=100 öppnades på ${JSON.stringify(await text())}`);
+      await cp.click('#geo-slider .geo-step[data-step="-10"]');
+      await cp.waitForFunction(() => /(^|[#&])d=geologic(&|$)/.test(location.hash) && /[#&]ma=110(&|$)/.test(location.hash) && !/[#&]y=/.test(location.hash), null, { timeout: T.step });
+      await cp.evaluate(() => { location.hash = '#y=1500'; });
+      await cp.waitForFunction(() => document.getElementById('geo-slider').hidden && getComputedStyle(document.getElementById('track')).display !== 'none', null, { timeout: T.step });
+      await cp.evaluate(() => history.back());
+      await cp.waitForFunction(() => !document.getElementById('geo-slider').hidden && /ma=110/.test(location.hash) && getComputedStyle(document.getElementById('track')).display === 'none', null, { timeout: T.step });
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
-      return `tidsraden "${first}" → "${second}", uppspelning går, människans reglage dolt`;
+      return `tidsraden "${first}" → "${second}", uppspelning går, människans reglage dolt; adressen bär d och ma och Bakåt tar tillbaka jordens läge`;
+    } finally { await cp.close(); }
+  });
+
+  // Jordens läge, domänvakten (#3779): det som hör till människans år är avstängt, ingen synlig text visar ett människoår, inget läge går att nå
+  // med en länk eller en knapp, och i människans läge är allt som förut.
+  await check('jordens läge: domänvakten stänger av det som hör till människans år och ingen text visar f.Kr., e.Kr. eller ett människoår (#3779)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      const base = BASE.replace(/#.*$/, '');
+      await cpAw.goto(`${base}?geologi=1#y=1500`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const offIds = ['btn-panel', 'btn-themes', 'btn-focus', 'btn-tour', 'btn-compare', 'btn-discovery'];
+      const offState = () => cp.evaluate(ids => ids.map(id => { const b = document.getElementById(id); return [id, b.getAttribute('aria-disabled'), b.classList.contains('domain-off')]; }), offIds);
+      for (const [id, aria, cls] of await offState()) if (aria || cls) throw new Error(`${id} är avstängd i människans läge`);
+      // Människans läge har årtalet i huvudet och inget d i adressen
+      const humanText = await cp.evaluate(() => document.body.innerText);
+      if (!/1500/.test(humanText)) throw new Error('människans läge visar inte året');
+      // Jordens läge via en länk, med en tur, ett uppdrag och en lektion som den inte ska öppna
+      const tours = await cp.evaluate(() => fetch('data/turer/index.json').then(r => r.json()).then(d => d.tours));
+      await cpAw.goto(`${base}?geologi=1&jamfor=1500#d=geologic&ma=100&t=${tours[0]}&s=1&m=lektion&u=x&f=war:x`);
+      await cp.waitForSelector('#geo-slider .geo-readout', { timeout: T.load });
+      await cp.waitForFunction(() => document.body.dataset.domain === 'geologic' && document.getElementById('panel-count').textContent.trim() === '0', null, { timeout: T.step });
+      for (const [id, aria, cls] of await offState()) if (aria !== 'true' || !cls) throw new Error(`${id} är inte avstängd i jordens läge (aria-disabled=${aria})`);
+      const hiddenIds = ['panel', 'detail', 'funfact', 'tour-card', 'focus-bar', 'lesson-band', 'compare-bar', 'quote-strip', 'just-nu'];
+      const shown = await cp.evaluate(ids => ids.filter(id => { const e = document.getElementById(id); return e && e.getClientRects().length > 0; }), hiddenIds);
+      if (shown.length) throw new Error(`syns i jordens läge: ${shown.join(', ')}`);
+      const modes = await cp.evaluate(() => location.hash);
+      if (/[#&](t|s|m|u|f|y)=/.test(modes)) throw new Error(`länken i jordens läge bär fält som hör till människans läge: ${modes}`);
+      // Ingen synlig text (och ingen skärmläsartext) med f.Kr., e.Kr., "-talet" eller ett människoår
+      const text = await cp.evaluate(() => document.body.innerText);
+      const bad = text.match(/f\.\s?Kr\.|e\.\s?Kr\.|\bBCE\b|\bCE\b|\d\s?-talet|(^|[^\d])(1[0-9]{3}|20[0-2][0-9])([^\d]|$)/m);
+      if (bad) throw new Error(`texten i jordens läge visar ${JSON.stringify(bad[0])}: ${JSON.stringify(text.slice(Math.max(0, bad.index - 60), bad.index + 60))}`);
+      // Ett tryck på en avstängd knapp öppnar ingenting och förklarar varför
+      // I smal skärm ligger knapparna i menyn (Meny): den öppnas först
+      const reach = async id => {
+        if (!(await cp.locator(`#${id}`).isVisible()) && await cp.locator('#more-toggle').isVisible()) {
+          if ((await cp.locator('#more-toggle').getAttribute('aria-expanded')) !== 'true') await cp.click('#more-toggle');
+        }
+        if (!(await cp.locator(`#${id}`).isVisible()) && await cp.locator('#btn-more').isVisible() && id === 'btn-teacher') await cp.click('#btn-more');
+      };
+      for (const id of ['btn-focus', 'btn-themes', 'btn-tour', 'btn-compare', 'btn-panel']) {
+        await reach(id);
+        await cp.click(`#${id}`, { force: true });
+        const open = await cp.evaluate(() => ['focus-menu', 'theme-menu', 'tour-menu', 'panel', 'compare-bar'].filter(i => document.getElementById(i)?.getClientRects().length > 0));
+        if (open.length) throw new Error(`ett tryck på ${id} öppnade ${open.join(', ')}`);
+      }
+      await cp.waitForFunction(() => /Gäller inte jordens historia/.test(document.getElementById('link-notice-text')?.textContent ?? ''), null, { timeout: T.step });
+      // Lärarens ytor: knappen under Mer är avstängd och dialogen går inte att öppna
+      await reach('btn-teacher');
+      await cp.click('#btn-teacher', { force: true });
+      if (await cp.evaluate(() => document.getElementById('teacher')?.getClientRects().length > 0)) throw new Error('lärarytan öppnades i jordens läge');
+      // Tillbaka till människans läge: knapparna fungerar igen, året syns och menyerna öppnas
+      await cp.evaluate(() => { location.hash = '#y=1500'; });
+      await cp.waitForFunction(() => document.body.dataset.domain === 'human', null, { timeout: T.step });
+      for (const [id, aria, cls] of await offState()) if (aria || cls) throw new Error(`${id} är kvar avstängd efter bytet tillbaka`);
+      await reach('btn-focus');
+      await cp.click('#btn-focus');
+      await cp.waitForSelector('#focus-menu', { state: 'visible', timeout: T.step });
+      if (!/1500/.test(await cp.evaluate(() => document.body.innerText))) throw new Error('människans läge visar inte året efter bytet tillbaka');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'knapparna grå med förklaring, inga människoår i synlig text, tur, lektion, uppdrag, fokus och jämförelse går inte att nå, människans läge som förut';
     } finally { await cp.close(); }
   });
 

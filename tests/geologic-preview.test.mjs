@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { geologicPreview, previewMa, DEFAULT_PREVIEW_MA } from '../js/geologic-preview.js';
+import { geologicAllowed, GEOLOGIC_ENABLED } from '../js/state.js';
 
 test('förhandsvisningen kräver ?geologi=1 i adressen', () => {
   assert.equal(geologicPreview('?geologi=1'), true);
@@ -25,4 +26,12 @@ test('bygget kopierar de datafiler som förhandsvisningen hämtar', async () => 
   const files = [...src.matchAll(/load\('(data\/[^']+\.json)'\)/g)].map(m => m[1]);
   assert.ok(files.length >= 2, 'förhandsvisningen hämtar skalan och kartstegen');
   for (const f of files) assert.match(build, new RegExp(`^copy ${f.replace(/[.]/g, '\\.')}$`, 'm'), `${f} saknas i scripts/build-site.sh`);
+});
+
+test('adressen får läsa jordens läge bara med flaggan (eller när det är slaget på för alla)', () => {
+  assert.equal(geologicAllowed('?geologi=1'), true);
+  assert.equal(geologicAllowed('?geologi=1&ma=5'), true);
+  assert.equal(geologicAllowed(''), GEOLOGIC_ENABLED);
+  assert.equal(geologicAllowed('?geologi=0'), GEOLOGIC_ENABLED);
+  assert.equal(geologicAllowed(null), GEOLOGIC_ENABLED);
 });

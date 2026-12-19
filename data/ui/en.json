@@ -800,6 +800,7 @@
   "compare.blocked.narrow": "Comparing two years needs a taller window. Turn the phone upright or make the window taller.",
   "compare.blocked.flat": "The comparison is available on the globe. Choose Globe first.",
   "compare.blocked.mode": "The comparison cannot start during a tour, a lesson or a hunt. Leave it first.",
+  "compare.blocked.domain": "The comparison does not apply to Earth’s history.",
   "layers.groupMissing": [
     "{n} has no data here",
     "{n} have no data here"
@@ -1127,6 +1128,12 @@
   "print.mission": "Task",
   "print.missionStudent": "Task after the tour – {title}",
   "print.missionTeacher": "{title}, on the globe after the tour. Not included in the lesson time: at the end if time allows, or as homework/next lesson.",
+  "print.timeline": "Time scale",
+  "print.timelineIntro": "The lesson reaches back before 3000 BC. On a timeline where 1 millimetre is 100 years, the whole timeline is about {cm} cm long, and the time since 3000 BC is about {recentCm} cm. The line below is the same timeline at 1 millimetre = 1,000 years, about {paperMm} mm.",
+  "print.timelineMarks": "From the start to {split} is about {before} mm, and the whole line is about {mm} mm. The black part is the time since {split}.",
+  "print.timelineLesson": "The steps of the lesson lie about {from} to {to} cm from the start on a one-metre timeline (1 mm = 100 years).",
+  "print.timelineAnswer": "Answer to the measuring question on the student sheet: {mm} millimetres, that is {cm} centimetres ({years} divided by 100).",
+  "print.timeQuestion": "Imagine a timeline where 1 millimetre is 100 years. How many millimetres is {years} years? Work it out: {years} divided by 100.",
   "top.hunt": "Same-time hunt",
   "top.huntTitle": "Find events on different continents at the same time",
   "hunt.close": "End the hunt",

@@ -311,6 +311,7 @@ export class TourPlayer {
     const tour = this.tours.find(x => x.id === id);
     if (!tour) return false;
     const { app } = this;
+    if (app.store?.state?.domain === 'geologic') return false; // turerna hör till människans år (#3779)
     // En resa börjar inte tyst över en jakt eller lektion som pågår (#2625): två val, Avsluta det du gör och börja resan eller Tillbaka (Stäng)
     if (tour.group === 'resa' && !confirmed && (app.hunt?.active || app.lesson?.active) && app.linkNotice) {
       app.linkNotice.showText(ui('tour.trip.confirm'), {
