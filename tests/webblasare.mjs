@@ -1021,6 +1021,30 @@ async function run(browser, vp) {
     return 'metern visas med tal ur tidslinjens gränser';
   });
 
+  // Förhistorien (#1102): "Vad är säkert och vad är tolkning" och sex begrepp, hopfällda tills man öppnar dem
+  await check('För lärare: kortet om förhistorien är hopfällt, fälls ut med fyra stycken, sex begrepp och källänkar utan råa nycklar (#1102)', async () => {
+    await clickView('#btn-teacher');
+    await visible('#teacher');
+    const box = page.locator('#teacher-prehistory');
+    if (await box.evaluate(el => el.open)) throw new Error('kortet ska vara hopfällt från början');
+    await box.locator('summary').click();
+    const r = await page.evaluate(() => {
+      const el = document.getElementById('teacher-prehistory');
+      const links = [...el.querySelectorAll('.teacher-prehist-sources a')].map(a => { const b = a.getBoundingClientRect(); return { h: b.height, rel: a.rel, target: a.target }; });
+      return { text: el.innerText, terms: el.querySelectorAll('.teacher-term').length, paras: el.querySelectorAll('p.teacher-text:not(.teacher-term)').length,
+        links, scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), width: innerWidth };
+    });
+    if (r.terms !== 6) throw new Error(`${r.terms} begrepp, väntade 6`);
+    if (r.paras !== 4) throw new Error(`${r.paras} stycken, väntade 4`);
+    if (/teacher\.prehist|undefined|\bnull\b/.test(r.text)) throw new Error(`rå nyckel i kortet: ${r.text.slice(0, 200)}`);
+    if (!/Schöningen/.test(r.text)) throw new Error('exemplet om Schöningen saknas');
+    if (r.links.length < 10 || r.links.some(l => l.h < 24 || !/noopener/.test(l.rel) || l.target !== '_blank')) throw new Error(`källänkarna är för få, för små eller saknar rel: ${JSON.stringify(r.links.slice(0, 3))}`);
+    if (r.scroll > r.width + 1) throw new Error('kortet ger horisontell scroll');
+    await page.keyboard.press('Escape');
+    await hidden('#teacher');
+    return `${r.terms} begrepp, ${r.paras} stycken, ${r.links.length} källänkar`;
+  });
+
   // För lärare (#1315): en ingång under Mer till lektioner, utskrift, quiz, jakt och presentationsläget
   await check('För lärare: kortet öppnas från Mer och från Hjälp, stängs med Escape och lämnar Platt vy kvar', async () => {
     const returnTo = vp.width > 760 ? 'btn-more' : 'more-toggle'; // knappen ligger i den stängda menyn Mer (#651) eller Meny (#530)
@@ -3073,7 +3097,7 @@ async function run(browser, vp) {
       li.querySelector('.tour-group-title') ? `#${li.querySelector('.tour-group-title').textContent.trim()}` : li.querySelector('.tour-pick')?.dataset.tour)));
     // Turerna ligger under rubriker (#1573): Källkritik, Krig, Samtidigt i världen och Hur föll det?, en tät rad per tur
     const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'historiebruk-1911-1938', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forintelsen', 'forsta-varldskriget', 'kalla-kriget',
-      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', 'kolonierna', 'valfard-och-demokrati', 'flykt-och-migration', 'manniskans-vandring', 'stenaldern-i-norden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', '#Resor genom tiden', 'mammuten-och-pyramiden'];
+      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', 'kolonierna', 'valfard-och-demokrati', 'flykt-och-migration', 'manniskans-vandring', 'stenaldern-i-norden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', '#Resor genom tiden', 'mammuten-och-pyramiden'];
     if (rows.join() !== want.join()) throw new Error(`Turer-menyn har fel rubriker eller ordning: ${rows.join(', ')}`);
     if (await page.locator('#tour-list > li[role="presentation"]').count() !== 5) throw new Error('rubrikraderna ska vara role=presentation (fem)');
     // Raderna är hopfällda och ryms: start- och lektionsknapparna syns först när raden fälls ut
@@ -6240,6 +6264,36 @@ async function run(browser, vp) {
     if (await page.isVisible('#detail')) await page.click('#detail [data-close]');
     await jumpTo(startYear);
     return 'Följ fallet i Mingdynastins ruta; orsakerna och slutdatumet märkta omtvistat';
+  });
+
+  // Abbasidkalifatets fall (#531): rikets ruta startar turen; steg 1 är Fjärde fitnan 813, steg 6 (seldjukerna), 9 (dödstal och följder) och 12 (när föll det?) är omtvistade
+  await check('rikets faktaruta startar turen om Abbasidkalifatets fall; seldjukerna, dödstalet och slutdatumet är märkta omtvistat (#531)', async () => {
+    const startYear = Number(await page.getAttribute('#track', 'aria-valuenow'));
+    await clickView('#btn-focus');
+    await page.fill('#focus-menu input', 'Abbasidkalifatet');
+    await page.click('#focus-menu [data-key="empire:abbasidkalifatet"]');
+    const start = page.locator('#detail .story-tour[data-tour="abbasidkalifatet-fall"]');
+    await start.waitFor({ state: 'visible', timeout: T.step });
+    await start.click();
+    await visible('#tour-card');
+    if (!/Fjärde fitnan/.test(await page.textContent('#tour-card'))) throw new Error('första steget ska handla om Fjärde fitnan 813');
+    for (let i = 0; i < 5; i++) await page.click('#tour-next');
+    if ((await page.textContent('#tour-status')).trim() !== 'Här är forskare inte överens') throw new Error('steget om seldjukerna är inte märkt som omtvistat');
+    for (let i = 0; i < 3; i++) await page.click('#tour-next');
+    if ((await page.textContent('#tour-status')).trim() !== 'Här är forskare inte överens') throw new Error('steget om dödstalet är inte märkt som omtvistat');
+    if (!/200 000/.test(await page.textContent('#tour-card')) || !/två miljoner/.test(await page.textContent('#tour-card'))) throw new Error('dödstalssteget ska nämna både 200 000 och två miljoner');
+    for (let i = 0; i < 3; i++) await page.click('#tour-next');
+    if ((await page.textContent('#tour-status')).trim() !== 'Här är forskare inte överens') throw new Error('sista steget (när föll Abbasidkalifatet?) är inte märkt som omtvistat');
+    for (const y of ['1258', '1261', '1517']) if (!(await page.textContent('#tour-card')).includes(y)) throw new Error('sista steget ska nämna ' + y);
+    await page.click('#tour-next'); // sista steget: Klar öppnar slutkortet, ett klick till lämnar turen
+    await page.waitForSelector('#tour-endcard:not([hidden])', { timeout: T.step });
+    await page.click('#tour-next');
+    await hidden('#tour-card');
+    if (!(await page.evaluate(() => document.getElementById('focus-bar').hidden))) await page.click('#focus-exit');
+    await page.$eval('#focus-menu input', el => { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    if (await page.isVisible('#detail')) await page.click('#detail [data-close]');
+    await jumpTo(startYear);
+    return 'Följ fallet i Abbasidkalifatets ruta; seldjukerna, dödstalet och slutdatumet märkta omtvistat';
   });
 
   await check('rikets faktaruta startar turen om rikets fall med status per steg (#499)', async () => {
@@ -19791,6 +19845,43 @@ async function run(browser, vp) {
       errors.push(...tpAw.settle());
       if (errors.length) throw new Error(`sidfel: ${errors[0]}`);
       return `${got.items} poster med h3, ${got.links.length} källänkar på minst 24 × 24 px`;
+    } finally {
+      await tp.close();
+    }
+  });
+
+  // #1877: varje post har artens färg och märke (form och bokstav) och artens namn, så att färgen inte är det enda tecknet.
+  await check('människans spridning: posterna visar artens märke, namn och färg ur arter.json (#1877)', async () => {
+    const tp = await context.newPage();
+    const tpAw = abortWatch(tp);
+    const errors = [];
+    tp.on('pageerror', e => { if (!tpAw.defer(e.message)) errors.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        await tp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await tp.route(u => isFont(u.href), r => r.abort());
+      }
+      await tpAw.goto(`${BASE}?ny=1877#y=-60000&l=events,spread`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#religion-legend .rl-spread', { state: 'attached', timeout: T.step });
+      if (await tp.getAttribute('#religion-legend .rl-toggle', 'aria-expanded') !== 'true') await tp.click('#religion-legend .rl-toggle');
+      await tp.waitForSelector('#religion-legend .rl-species', { state: 'visible', timeout: T.step });
+      const want = JSON.parse(fs.readFileSync(new URL('../data/arter.json', import.meta.url), 'utf8')).species.find(s => s.id === 'sapiens');
+      const got = await tp.evaluate(() => {
+        const items = [...document.querySelectorAll('#religion-legend .rl-spread-item')];
+        return items.map(li => {
+          const sp = li.querySelector('.rl-species'), svg = sp?.querySelector('svg.species-mark');
+          return { name: sp?.textContent.trim() ?? '', letter: svg?.querySelector('text')?.textContent ?? '', fill: svg?.querySelector('g')?.getAttribute('fill') ?? '', hidden: svg?.getAttribute('aria-hidden') };
+        });
+      });
+      if (!got.length) throw new Error('listan är tom år 60 000 f.Kr.');
+      const bad = got.filter(g => !g.name || !g.letter || g.hidden !== 'true' || /^(undefined|null)$/.test(g.name));
+      if (bad.length) throw new Error(`poster utan artens märke eller namn: ${JSON.stringify(bad.slice(0, 3))}`);
+      const sap = got.find(g => g.letter === want.marker.letter);
+      if (sap && sap.fill.toLowerCase() !== want.color.toLowerCase()) throw new Error(`sapiens ska ha ${want.color}, fick ${sap.fill}`);
+      errors.push(...tpAw.settle());
+      if (errors.length) throw new Error(`sidfel: ${errors[0]}`);
+      return `${got.length} poster med märke och artnamn (${[...new Set(got.map(g => g.letter))].join(', ')})`;
     } finally {
       await tp.close();
     }
