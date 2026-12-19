@@ -6,7 +6,7 @@
     "en": "Schematic orbit, not the real position: one revolution drawn from the orbit’s inclination, without Earth’s rotation and without altitude.",
     "de": "Schematische Bahn, keine echte Position: ein Umlauf, aus der Bahnneigung gezeichnet, ohne Erdrotation und ohne Höhe.",
     "es": "Órbita esquemática, no la posición real: una vuelta dibujada a partir de la inclinación de la órbita, sin la rotación de la Tierra y sin altura.",
-    "fr": "Orbite schématique, pas la position réelle : un tour tracé d’après l’inclinaison de l’orbite, sans la rotation de la Terre et sans altitude."
+    "fr": "Orbite schématique, pas la position réelle : un tour tracé d’après l’inclinaison de l’orbite, sans la rotation de la Terre et sans altitude."
   },
   "objects": [
     {
@@ -50,7 +50,7 @@
         "en": "The sources differ slightly: Wikipedia gives 215 × 939 km, 65.10° and 96.20 minutes; NASA gives about 90 minutes.",
         "de": "Die Quellen weichen leicht ab: Wikipedia nennt 215 × 939 km, 65,10° und 96,20 Minuten; die NASA nennt etwa 90 Minuten.",
         "es": "Las fuentes difieren un poco: Wikipedia indica 215 × 939 km, 65,10° y 96,20 minutos; la NASA indica unos 90 minutos.",
-        "fr": "Les sources divergent légèrement : Wikipédia indique 215 × 939 km, 65,10° et 96,20 minutes ; la NASA indique environ 90 minutes."
+        "fr": "Les sources divergent légèrement : Wikipédia indique 215 × 939 km, 65,10° et 96,20 minutes ; la NASA indique environ 90 minutes."
       },
       "sources": [
         "skyrocket-sputnik-1",
@@ -100,7 +100,7 @@
         "en": "The sources differ: NASA gives 224 × 1,575 miles (about 360 × 2,535 km) and 114.9 minutes.",
         "de": "Die Quellen weichen ab: Die NASA nennt 224 × 1 575 Meilen (etwa 360 × 2 535 km) und 114,9 Minuten.",
         "es": "Las fuentes difieren: la NASA indica 224 × 1575 millas (unos 360 × 2535 km) y 114,9 minutos.",
-        "fr": "Les sources divergent : la NASA indique 224 × 1 575 miles (environ 360 × 2 535 km) et 114,9 minutes."
+        "fr": "Les sources divergent : la NASA indique 224 × 1 575 miles (environ 360 × 2 535 km) et 114,9 minutes."
       },
       "sources": [
         "wp-explorer-1",
@@ -149,7 +149,7 @@
         "en": "The altitude changed over the years; another source gives about 350 × 400 km.",
         "de": "Die Höhe änderte sich im Lauf der Jahre; eine andere Quelle nennt etwa 350 × 400 km.",
         "es": "La altura cambió con los años; otra fuente indica unos 350 × 400 km.",
-        "fr": "L’altitude a varié au fil des ans ; une autre source indique environ 350 × 400 km."
+        "fr": "L’altitude a varié au fil des ans ; une autre source indique environ 350 × 400 km."
       },
       "sources": [
         "wp-mir",
@@ -186,7 +186,7 @@
         "en": "NASA gives about 95 minutes, 28.5° and an altitude of about 483 km; Wikipedia gives 28.47° and 94.0 minutes.",
         "de": "Die NASA nennt etwa 95 Minuten, 28,5° und eine Höhe von etwa 483 km; Wikipedia nennt 28,47° und 94,0 Minuten.",
         "es": "La NASA indica unos 95 minutos, 28,5° y una altura de unos 483 km; Wikipedia indica 28,47° y 94,0 minutos.",
-        "fr": "La NASA indique environ 95 minutes, 28,5° et une altitude d’environ 483 km ; Wikipédia indique 28,47° et 94,0 minutes."
+        "fr": "La NASA indique environ 95 minutes, 28,5° et une altitude d’environ 483 km ; Wikipédia indique 28,47° et 94,0 minutes."
       },
       "sources": [
         "nasa-hubble-fakta",
@@ -225,7 +225,7 @@
         "en": "The altitude varies: ESA gives 370–460 km and NASA gives 90–93 minutes per orbit depending on altitude. The launch date is that of the first module, Zarya.",
         "de": "Die Bahnhöhe schwankt: Die ESA nennt 370–460 km und die NASA 90–93 Minuten pro Umlauf je nach Höhe. Der Start ist der des ersten Moduls, Zarja.",
         "es": "La altura varía: la ESA indica 370–460 km y la NASA 90–93 minutos por órbita según la altura. El lanzamiento es el del primer módulo, Zaryá.",
-        "fr": "L’altitude varie : l’ESA indique 370–460 km et la NASA 90–93 minutes par orbite selon l’altitude. Le lancement est celui du premier module, Zarya."
+        "fr": "L’altitude varie : l’ESA indique 370–460 km et la NASA 90–93 minutes par orbite selon l’altitude. Le lancement est celui du premier module, Zarya."
       },
       "sources": [
         "nasa-eol-iss-bana",
@@ -254,7 +254,7 @@
         "en": "NASA: Webb orbits the Sun, about 1.5 million km from Earth at the point called L2.",
         "de": "NASA: Webb umkreist die Sonne, etwa 1,5 Millionen km von der Erde entfernt am Punkt L2.",
         "es": "NASA: Webb orbita el Sol, a unos 1,5 millones de km de la Tierra, en el punto L2.",
-        "fr": "NASA : Webb tourne autour du Soleil, à environ 1,5 million de km de la Terre, au point L2."
+        "fr": "NASA : Webb tourne autour du Soleil, à environ 1,5 million de km de la Terre, au point L2."
       },
       "sources": [
         "nasa-webb-bana",
