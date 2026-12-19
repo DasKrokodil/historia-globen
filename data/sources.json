@@ -10193,6 +10193,7 @@
     {"id": "wp-omid", "title": "Omid – Wikipedia", "url": "https://en.wikipedia.org/wiki/Omid", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
     {"id": "sciam-omid-2009", "title": "Scientific American: Iran launches a satellite into space (3 februari 2009)", "url": "https://www.scientificamerican.com/blog/news-blog/iran-launches-a-satellite-into-spac-2009-02-03/", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-12-19"},
     {"id": "inss-omid-2009", "title": "INSS: An Iranian Satellite in Space (9 februari 2009)", "url": "https://www.inss.org.il/publication/an-iranian-satellite-in-space/", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-12-19"},
-    {"id": "wp-semnan-space-center", "title": "Semnan Space Center – Wikipedia", "url": "https://en.wikipedia.org/wiki/Semnan_Space_Center", "license": "CC BY-SA 4.0", "checked": "2026-12-19"}
+    {"id": "wp-semnan-space-center", "title": "Semnan Space Center – Wikipedia", "url": "https://en.wikipedia.org/wiki/Semnan_Space_Center", "license": "CC BY-SA 4.0", "checked": "2026-12-19"},
+    {"id": "wp-cayenne", "title": "Cayenne – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cayenne", "license": "CC BY-SA 4.0", "checked": "2026-12-19"}
   ]
 }
