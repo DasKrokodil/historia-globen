@@ -75,6 +75,7 @@ js/start-view.js      startbilden: kameran och startzoomen när sidan öppnas ut
 js/globe-detail.js    skarpt utsnitt av kartan vid inzoomning
 js/year-clamp.js      gemensam klampning av år mot anroparens gränser (#1512)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
+js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
 js/timeline.js        tidsreglage, segmenterad tidsskala, nuvarande år
 js/time-scale.js      människans två skalposter (Före 3000 f.Kr., 3000 f.Kr.–i dag): segment, upplösning, steg, fart och gränser, och valet av post ur året (#1511, #1958)
 js/time-metaphor.js   metern, 1 mm = 100 år: talen ur tidslinjens gränser för kortet i För lärare (#1103)
@@ -91,6 +92,7 @@ js/layers/area-transition.js  mjuk övergång när ett rike byter period, delas 
 js/layers/borders.js  lager: dagens landsgränser (av som standard)
 js/layers/places.js   lager: konturen av platsen man följer i Fokus (#579) och de prickade konturerna runt platser med kort när man har zoomat in (#1161)
 js/layers/spread.js   lager: människans spridning, antagna områden och vågor i förhistorien (#1094)
+js/layers/orbits.js   lager: schematiska banor runt jorden (av som standard), ritas ur data/rymd-banor.json (#3742)
 js/layers/moments.js  lager: ögonblick, en ring som spelas på kartan vid en händelse när man trycker Spela ögonblick (#2605)
 js/area-kind.js      områden som inte är en stat (stadsstäder och kulturer, `areaKind` på en grupp i data/empires/index.json): typordet som visas i stället för "rike" (#1300)
 js/capital-point.js  stater utan känd gräns (`capitalPoint` på en grupp i data/empires/index.json): vilka romber som syns ett år, träffytan och årtalen som text, delas med testerna (#2930)
@@ -268,6 +270,7 @@ data/ortnamn-komplettering.json orter som Natural Earth saknar, med namn och pun
 data/upptackt.json    upptäcktsvyn: perspektivraden, den åldrade kartstilen, dimmans täckning och korridorens bredd, dekorationernas platser
 data/spridning.json   människans spridning: antagna områden och vågor som tolkningar av källorna (#1094)
 data/rymd.json        platser på andra himlakroppar: Apollo 11:s landningsplats på månen och månkartan (#1527)
+data/rymd-banor.json schematiska banor runt jorden: Sputnik 1, Explorer 1, Mir, Hubble, ISS och Webb (bara kort), en källa per värde, schema i schemas/rymd-banor.schema.json (#3742)
 data/moments.json     ögonblick: tre händelser (Giza, Xi'an, Kennedy Space Center) som har ett kort sken på kartan, utan egna fakta eller texter (#2605)
 data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från början (#872); byggs med tools/europa_dimma.py ur Natural Earth
 data/vyer.json        grupperna och förvalen (förut förinställda vyer) i Lager (#357, #3468)

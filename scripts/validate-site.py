@@ -1020,6 +1020,27 @@ if space:
     validate_schema_file('data/rymd.json', space, 'rymd.schema.json')  # rymden (#1527)
 if moments:
     validate_schema_file('data/moments.json', moments, 'moments.schema.json')  # ögonblick (#2605)
+# Banor runt jorden (#3742): schemat, att varje källa finns och att varje banvärde har sin källa bland objektets egna, att id är unika
+# och att slutet inte ligger före uppsändningen. Lagret ritar bara kurvor för earth-orbit; card-only (Webb) har ingen bana (schemat).
+orbits = load('data/rymd-banor.json')
+if orbits:
+    validate_schema_file('data/rymd-banor.json', orbits, 'rymd-banor.schema.json')
+    seen_orbits = set()
+    for o in orbits.get('objects', []):
+        oid = o.get('id')
+        if oid in seen_orbits:
+            err(f'data/rymd-banor.json: id {oid} förekommer flera gånger')
+        seen_orbits.add(oid)
+        own = set(o.get('sources', []))
+        for s in own:
+            if s not in src_ids:
+                err(f'data/rymd-banor.json ({oid}): källan {s} finns inte i sources.json')
+        for field, v in (o.get('orbit') or {}).items():
+            if isinstance(v, dict) and v.get('source') not in own:
+                err(f"data/rymd-banor.json ({oid}): källan {v.get('source')} för {field} saknas i objektets sources")
+        launch, end = (o.get('launch') or {}).get('edtf', ''), (o.get('end') or {}).get('edtf', '')
+        if end and end < launch:
+            err(f'data/rymd-banor.json ({oid}): end {end} ligger före launch {launch}')
 # I perspektiv (#128): jämförelserna läses av Visste du?-kortet (js/perspektiv.js); värdena är tal ur öppnade källor
 perspektiv = load('data/perspektiv.json')
 if perspektiv is not None:

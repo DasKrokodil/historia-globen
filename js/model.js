@@ -700,7 +700,7 @@ export async function loadAll() {
     // Rikena ligger i en fil per rike (R1): indexet vid start, själva gränserna med loadEmpire(), faktarutorna med loadEmpireFacts()
     empireGroups: empires.groups, polities: empires.groups.flatMap(g => g.polities.map(p => ({ ...p, group: g.id }))),
     // Dagens gränser laddas när lagret slås på (loadBorders)
-    borders: null, styles, discovery, imageLayers,
+    borders: null, orbits: null, styles, discovery, imageLayers,
   };
   return DATA;
 }
@@ -921,6 +921,14 @@ export function loadSpread() {
   return spreadPromise;
 }
 
+/** Schematiska banor runt jorden (data/rymd-banor.json, #3742) och källregistret, när lagret slås på eller Om källorna öppnas. */
+let orbitsPromise = null;
+export function loadOrbits() {
+  orbitsPromise ??= Promise.all([getJSON('data/rymd-banor.json'), loadSources()]).then(([doc]) => (DATA.orbits = doc))
+    .catch(err => { orbitsPromise = null; throw err; });
+  return orbitsPromise;
+}
+
 /**
  * Rymden (data/rymd.json, #1527): platser på andra himlakroppar. Filen är liten och laddas efter starten, så att knappen
  * Visa på månen kan visas i faktarutan; själva månkartan (bilden) laddas först när månvyn öppnas. Saknas filen, eller
@@ -959,7 +967,7 @@ export const spaceKey = (base, body) => (!body || body === 'moon' ? base : `${ba
 
 /** Allt som Om källorna räknar med: källregistret, alla händelsers källor och bilder, rikenas faktarutor och gränserna, och rymden (#1527). */
 export function loadForSources() {
-  return Promise.all([loadSources(), loadAllEventDetails(), loadEmpireFacts(), loadBorders(), loadSpace()]);
+  return Promise.all([loadSources(), loadAllEventDetails(), loadEmpireFacts(), loadBorders(), loadSpace(), loadOrbits()]);
 }
 
 /** Ett rikes gränser (data/empires/<grupp>.json), laddas första gången riket behövs.
