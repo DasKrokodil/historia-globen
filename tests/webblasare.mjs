@@ -17297,6 +17297,42 @@ async function run(browser, vp) {
     return `${n} pixlar ändras år 1500 och ${m} år 3000 f.Kr.; raden: ${row.slice(0, 80)}`;
   });
 
+  // Terrängen på globen (#3020): dagens relief som fast bild som visas vid alla år
+  await check('terräng i dag på globen syns vid alla år och är märkt som dagens relief (#3020)', async () => {
+    // Reliefen är en svag ton: bara de tydligaste skuggorna ändrar en bildpunkt med mer än 30, i smal skärm (400 px) cirka 3 400 st, därför lägre tröskel än skogens 5 000.
+    await jumpTo(1500);
+    // Pixelmätningen sker på den platta kartan; slå på Platt vy om den inte redan är på (och lämna den som den var)
+    const wasFlat = await page.isVisible('#flat-view');
+    if (!wasFlat) { await clickView('#btn-flat'); await visible('#flat-view'); }
+    // Bilden är 1,5 MB och ritas om i en stor canvas, så väntan får samma tak som sidans laddning (T.load)
+    await setLayer('terrang-i-dag', false);
+    await page.mouse.move(1, 1);
+    await settleFlat();
+    await setLayer('terrang-i-dag', true);
+    await page.mouse.move(1, 1);
+    await page.evaluate(installPixelHelpers);
+    const n = await (await page.waitForFunction(min => {
+      const px = window.__hgTestPixels, d = px.diff(window.__hgTestBase, px.now());
+      return d >= min && d;
+    }, 1500, { polling: 300, timeout: T.load })).jsonValue();
+    const row = await page.evaluate(() => document.querySelector('#layer-menu input[data-layer="terrang-i-dag"]')?.closest('label, li, div')?.textContent.replace(/\s+/g, ' ').trim() ?? '');
+    if (!/Terräng i dag/.test(row)) throw new Error(`raden i Lager heter inte Terräng i dag: "${row}"`);
+    await jumpTo(-3000);
+    await setLayer('terrang-i-dag', false);
+    await page.mouse.move(1, 1);
+    await settleFlat();
+    await setLayer('terrang-i-dag', true);
+    await page.mouse.move(1, 1);
+    await page.evaluate(installPixelHelpers);
+    const m = await (await page.waitForFunction(min => {
+      const px = window.__hgTestPixels, d = px.diff(window.__hgTestBase, px.now());
+      return d >= min && d;
+    }, 1500, { polling: 300, timeout: T.load })).jsonValue();
+    await setLayer('terrang-i-dag', false);
+    if (!wasFlat) { await clickView('#btn-flat'); await hidden('#flat-view'); }
+    return `${n} pixlar ändras år 1500 och ${m} år 3000 f.Kr.; raden: ${row.slice(0, 80)}`;
+  });
+
   // Bildlagren (#1325): nattljuset hette images som lager före formatet med rader; en äldre delad länk ska slå på det
   await check('en äldre länk med l=images slår på nattljuset', async () => {
     const linkPage = await context.newPage();
@@ -17703,6 +17739,39 @@ async function run(browser, vp) {
       await cp.waitForFunction(() => document.body.dataset.domain === 'geologic' && !document.getElementById('geo-slider').hidden, null, { timeout: T.step });
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return 'förhandsvisningen startar i människans läge, växlaren byter och Bakåt går tillbaka, brödsmulan väljer nivå (segment, tidsspann och fart följer nivån, steg över en gräns byter vy), ingen sidled scroll i 400 px';
+    } finally { await cp.close(); }
+  });
+
+  // Jordens läge, märkningen av kartan (#1518): texten om dagens kust står alltid, har streckad kant (inte bara färg), och "Om kartan" förklarar
+  // Fynd, Rekonstruktion och Omstritt som text. Ingen text får påstå att något "levde" där eller att frånvaro av fynd betyder att något inte fanns.
+  await check('jordens läge: märkningen av kartan står alltid med streckad kant och "Om kartan" förklarar Fynd, Rekonstruktion och Omstritt (#1518)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await cp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await cp.route(u => isFont(u.href), r => r.abort());
+      }
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?geologi=1&ma=150`);
+      await cp.waitForSelector('.masthead .geo-mark', { timeout: T.load });
+      const mark = await cp.evaluate(() => { const e = document.querySelector('.masthead .geo-mark'); const cs = getComputedStyle(e); return { text: e.textContent, border: cs.borderTopStyle, shown: e.getClientRects().length > 0 }; });
+      if (!mark.shown || mark.border !== 'dashed' || !/dagens kust/.test(mark.text)) throw new Error(`märkningen: ${JSON.stringify(mark)}`);
+      // Märkningen står kvar för äldre tid, också när ingen karta finns
+      await cp.evaluate(() => { location.hash = '#d=geologic&ma=2000'; });
+      await cp.waitForFunction(() => /ma=2000/.test(location.hash) || /2 000/.test(document.querySelector('.geo-big').textContent), null, { timeout: T.step });
+      if (!(await cp.locator('.masthead .geo-mark').isVisible())) throw new Error('märkningen försvann för tid utan karta');
+      const open = () => cp.evaluate(() => document.querySelector('#geo-slider .geo-about').open);
+      if (await open()) throw new Error('Om kartan är öppen från start');
+      await cp.click('#geo-slider .geo-about summary');
+      if (!(await open())) throw new Error('Om kartan öppnades inte');
+      const text = await cp.evaluate(() => document.querySelector('#geo-slider .geo-about').innerText);
+      for (const w of ['Fynd', 'Rekonstruktion', 'Omstritt', 'Källorna skiljer sig', 'PaleoMAP PaleoCoastlines v7.3', 'ICS']) if (!text.includes(w)) throw new Error(`Om kartan saknar "${w}"`);
+      if (/(^|[^”" ])här levde/i.test(text.replace(/”här levde”/g, ''))) throw new Error('Om kartan påstår "här levde"');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'märkningen med streckad kant står kvar för tid med och utan karta, Om kartan förklarar de tre nivåerna';
     } finally { await cp.close(); }
   });
 

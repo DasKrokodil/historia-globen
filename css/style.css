@@ -1248,7 +1248,7 @@ body {
 .qs-fold::after { content: ""; position: absolute; inset: -8px -10px; } /* tryckyta minst 44 px hög utan att raden växer */
 .qs-fold:hover { color: var(--parchment); }
 .qs-fold:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
-.qs-chevron { display: inline-block; font-size: 11px; line-height: 1; transition: transform .15s; }
+.qs-chevron { display: inline-block; font-size: 12px; line-height: 1; transition: transform .15s; }
 .quote-strip.is-open .qs-chevron { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .qs-chevron { transition: none; } }
 .app.touring .quote-strip, .app.lesson .quote-strip, .app.lesson-notice .quote-strip, .app.presentation-mode .quote-strip, .app.region-view .quote-strip,
@@ -4881,6 +4881,7 @@ span.theme-event:hover { background: none; outline: none; }
 }
 .geo-range { position: absolute; inset: 56px 0 0 0; width: 100%; height: 40px; margin: 0; background: transparent; accent-color: var(--brass); cursor: pointer; }
 .geo-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.geo-controls .geo-speed { margin-left: 8px; }
 .geo-step, .geo-play { min-height: 44px; min-width: 44px; padding: 0 10px; font: inherit; font-family: 'IBM Plex Mono', monospace; font-size: .8rem; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 8px; cursor: pointer; }
 .geo-play { padding: 0 16px; font-family: 'Instrument Sans', sans-serif; font-size: .95rem; color: var(--night); background: var(--brass); border-color: var(--brass); }
 .geo-step:disabled { opacity: .4; cursor: default; }
@@ -4888,6 +4889,15 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-speed { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--parchment-dim); }
 .geo-speed select { min-height: 36px; font: inherit; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 6px; }
 .geo-map { margin: 0; font-size: .85rem; color: var(--parchment-dim); }
+/* Märkningen av kartan (#1518): streckad kant, så att "inte en observation" syns utan färg. "Om kartan" är en vanlig details med 44 px sammanfattning. */
+.geo-mark { display: none; margin: 6px 0 0; padding: 6px 10px; max-width: 46ch; font-size: .8rem; line-height: 1.35; color: var(--parchment); border: 1px dashed var(--brass); border-radius: 6px; background: color-mix(in srgb, var(--night-2) 60%, transparent); }
+.geo-preview .geo-mark, .geo-slider > .geo-mark { display: block; }
+.geo-about { font-size: .85rem; line-height: 1.4; color: var(--parchment-dim); }
+.geo-about summary { display: flex; align-items: center; min-height: 44px; color: var(--parchment); cursor: pointer; }
+.geo-about summary:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.geo-about ul { margin: 0 0 8px; padding-left: 1.2em; }
+.geo-about li { margin-bottom: 4px; }
+.geo-about p { margin: 0 0 8px; }
 .geo-preview footer.timebar > :not(#geo-slider) { display: none; }
 /* Lägesväxlaren (#1517) och den stora avläsningen i huvudet. Växlaren finns bara i förhandsvisningen (js/geologic-preview.js). */
 .mode-switch { display: inline-flex; margin-top: 4px; pointer-events: auto; border: 1px solid var(--control-line); border-radius: 999px; overflow: hidden; }
@@ -4897,11 +4907,16 @@ span.theme-event:hover { background: none; outline: none; }
 .mode-switch button:focus-visible { outline: 2px solid var(--brass-light); outline-offset: -3px; }
 .geo-big { display: none; margin: 4px 0 0; font-family: var(--f-display); font-size: clamp(22px, 3.4vw, 40px); line-height: 1.1; color: var(--parchment); }
 .geo-preview .geo-big { display: block; }
+/* Huvudet i jordens läge: avläsning, växlare och märkning i en kolumn (ordningen styrs med order) */
+.geo-preview .masthead { display: flex; flex-direction: column; align-items: flex-start; max-width: min(520px, calc(100vw - 2 * var(--gut))); }
+.geo-preview .masthead > .brand { order: 0; }
+.geo-preview .geo-big { order: 1; }
+.geo-preview .mode-switch { order: 2; }
+.geo-preview .masthead > .geo-mark { order: 3; }
 @media (max-width: 760px) {
-  /* Smal skärm: den övre raden är kontrollerna, så växlaren och avläsningen läggs under dem (som människans årtal ligger bredvid) */
-  .geo-preview .masthead { display: flex; flex-direction: column; align-items: flex-start; max-width: calc(100vw - 2 * var(--gut)); }
-  .geo-preview .mode-switch { order: 2; margin-top: 44px; }
-  .geo-preview .geo-big { order: 3; font-size: 24px; }
+  /* Smal skärm: den övre raden är kontrollerna, så växlaren läggs under dem, sedan avläsningen och märkningen */
+  .geo-preview .mode-switch { order: 1; margin-top: 44px; }
+  .geo-preview .geo-big { order: 2; font-size: 24px; }
 }
 @media (max-width: 420px) { .mode-switch button { padding: 0 10px; font-size: .74rem; } }
 .geo-preview #geo-slider { background: var(--night); border-top: 1px solid var(--line); }

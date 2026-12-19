@@ -73,8 +73,16 @@ export class GeologicSlider {
     this.speedSelect.addEventListener('change', () => { this.player.setSpeed(Number(this.speedSelect.value)); this._sync(); });
     this.speedLabel.append(el('span'), this.speedSelect);
     this.mapNote = el('p', 'geo-map');
+    // Märkningen av kartan (#1518): står alltid, med streckad kant (inte bara färg). Tills kustkartorna finns (#51) ritar globen dagens kust.
+    this.mark = el('p', 'geo-mark');
+    this.about = this._aboutBox();
 
-    root.replaceChildren(this.readout, this.path, track, this.ends, controls, this.speedLabel, this.mapNote);
+    controls.append(this.speedLabel);
+    // Märkningen står i huvudet under den stora avläsningen (alltid synlig, även när panelen är hopfälld); stegraden om kartan ligger i "Om kartan"
+    if (bigHost) bigHost.append(this.mark);
+    else root.append(this.mark);
+    this.about.firstChild.after(this.mapNote);
+    root.replaceChildren(this.readout, this.path, track, this.ends, controls, ...(bigHost ? [] : [this.mark]), this.about);
     this._unsub = store.subscribe(({ type }) => { if (type === 'ma' || type === 'domain') this._sync(); });
     player.onChange = () => this._sync();
     this._sync();
@@ -145,8 +153,28 @@ export class GeologicSlider {
       o.selected = n === p.currentSpeed;
       return o;
     }));
+    this.mark.textContent = ui('geo.mark.today');
     const map = p.mapStep;
     this.mapNote.textContent = !map ? ui('geo.map.none') : map.distance === 0 ? ui('geo.map.exact') : ui('geo.map.near', { ma: formatMa(map.ma) });
+  }
+
+  /** "Om kartan" (#1518): de tre nivåerna Fynd, Rekonstruktion och Omstritt som text, hur åldrar anges och var kustlinjerna kommer ifrån. */
+  _aboutBox() {
+    const box = el('details', 'geo-about');
+    const sum = el('summary');
+    sum.textContent = ui('facts.aboutMap');
+    const list = el('ul');
+    for (const key of ['geo.about.find', 'geo.about.recon', 'geo.about.disputed', 'geo.about.noFinds']) {
+      const li = el('li');
+      li.textContent = ui(key);
+      list.append(li);
+    }
+    const dug = el('p'), dating = el('p'), source = el('p');
+    dug.textContent = ui('geo.about.dug');
+    dating.textContent = ui('geo.about.dating');
+    source.textContent = ui('geo.about.source');
+    box.append(sum, list, dug, dating, source);
+    return box;
   }
 
   /** Brödsmulan: hela jorden och enheterna tiden ligger i. Ett tryck på en nivå visar den nivån; den som visas är markerad. */
@@ -172,6 +200,7 @@ export class GeologicSlider {
     this.player.pause();
     this.player.onChange = () => {};
     this.big?.remove();
+    this.mark?.remove();
     this.root.replaceChildren();
     this.root.classList.remove('geo-slider');
   }
