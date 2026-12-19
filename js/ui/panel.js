@@ -1753,6 +1753,7 @@ export class Panel {
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
         ${ago ? `<p class="scale-note ago-explain" id="detail-ago-help">${esc(ui('detail.yearsAgo', { year: formatYear(agoYear), n: agoN }))}</p>` : ''}
         ${ago ? `<p class="scale-note" data-metre-row>${esc(metreRow(agoYear))}</p>` : ''}
+        ${ago ? `<p class="scale-note" data-deep-ages>${esc(ui('detail.deepAges', { teacher: ui('top.teacher') }))}</p>` : ''}
         ${beforeTimelineStart(e) ? `<p class="scale-note">${esc(ui('detail.beforeScale', { year: formatYear(MIN_YEAR) }))}</p>` : ''}
         ${evidence.sources || srcLine(srcs, pending)}
         ${pending ? '' : howWeKnowRow(srcs, e.review, sourcesDisagree(e), this.howTour?.())}
