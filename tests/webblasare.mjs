@@ -17024,6 +17024,42 @@ async function run(browser, vp) {
     return `${n} pixlar ändras år 1500 och ${m} år 3000 f.Kr.; raden: ${row.slice(0, 80)}`;
   });
 
+  // Terrängen på globen (#3020): dagens relief som fast bild som visas vid alla år
+  await check('terräng i dag på globen syns vid alla år och är märkt som dagens relief (#3020)', async () => {
+    // Reliefen är en svag ton: bara de tydligaste skuggorna ändrar en bildpunkt med mer än 30, i smal skärm (400 px) cirka 3 400 st, därför lägre tröskel än skogens 5 000.
+    await jumpTo(1500);
+    // Pixelmätningen sker på den platta kartan; slå på Platt vy om den inte redan är på (och lämna den som den var)
+    const wasFlat = await page.isVisible('#flat-view');
+    if (!wasFlat) { await clickView('#btn-flat'); await visible('#flat-view'); }
+    // Bilden är 1,5 MB och ritas om i en stor canvas, så väntan får samma tak som sidans laddning (T.load)
+    await setLayer('terrang-i-dag', false);
+    await page.mouse.move(1, 1);
+    await settleFlat();
+    await setLayer('terrang-i-dag', true);
+    await page.mouse.move(1, 1);
+    await page.evaluate(installPixelHelpers);
+    const n = await (await page.waitForFunction(min => {
+      const px = window.__hgTestPixels, d = px.diff(window.__hgTestBase, px.now());
+      return d >= min && d;
+    }, 1500, { polling: 300, timeout: T.load })).jsonValue();
+    const row = await page.evaluate(() => document.querySelector('#layer-menu input[data-layer="terrang-i-dag"]')?.closest('label, li, div')?.textContent.replace(/\s+/g, ' ').trim() ?? '');
+    if (!/Terräng i dag/.test(row)) throw new Error(`raden i Lager heter inte Terräng i dag: "${row}"`);
+    await jumpTo(-3000);
+    await setLayer('terrang-i-dag', false);
+    await page.mouse.move(1, 1);
+    await settleFlat();
+    await setLayer('terrang-i-dag', true);
+    await page.mouse.move(1, 1);
+    await page.evaluate(installPixelHelpers);
+    const m = await (await page.waitForFunction(min => {
+      const px = window.__hgTestPixels, d = px.diff(window.__hgTestBase, px.now());
+      return d >= min && d;
+    }, 1500, { polling: 300, timeout: T.load })).jsonValue();
+    await setLayer('terrang-i-dag', false);
+    if (!wasFlat) { await clickView('#btn-flat'); await hidden('#flat-view'); }
+    return `${n} pixlar ändras år 1500 och ${m} år 3000 f.Kr.; raden: ${row.slice(0, 80)}`;
+  });
+
   // Bildlagren (#1325): nattljuset hette images som lager före formatet med rader; en äldre delad länk ska slå på det
   await check('en äldre länk med l=images slår på nattljuset', async () => {
     const linkPage = await context.newPage();

@@ -4917,6 +4917,68 @@
       ]
     },
     {
+      "id": "terrang-i-dag",
+      "kind": "lager",
+      "group": "perspective",
+      "name": {
+        "sv": "Terräng i dag (Natural Earth)",
+        "en": "Terrain today (Natural Earth)",
+        "de": "Gelände heute (Natural Earth)",
+        "es": "Terreno actual (Natural Earth)",
+        "fr": "Relief actuel (Natural Earth)"
+      },
+      "note": {
+        "sv": "dagens relief som en svag ton över landet; följer inte tidsreglaget",
+        "en": "today’s relief as a faint tone over the land; does not follow the time slider",
+        "de": "heutiges Relief als schwacher Ton über dem Land; folgt nicht dem Zeitregler",
+        "es": "relieve actual como un tono tenue sobre la tierra; no sigue el control de tiempo",
+        "fr": "relief actuel en teinte discrète sur les terres ; ne suit pas le curseur du temps"
+      },
+      "slices": [
+        {
+          "id": "terrang-i-dag-2026",
+          "title": {
+            "sv": "Terräng i dag: skuggad relief ur modern höjddata, inte landskapet vid årets tid",
+            "en": "Terrain today: shaded relief from modern elevation data, not the landscape of the year shown",
+            "de": "Gelände heute: Schummerung aus modernen Höhendaten, nicht die Landschaft des gezeigten Jahres",
+            "es": "Terreno actual: relieve sombreado a partir de datos de elevación modernos, no el paisaje del año mostrado",
+            "fr": "Relief actuel : ombrage issu de données d’altitude modernes, et non le paysage de l’année affichée"
+          },
+          "format": "raster",
+          "file": "images/lager/terrang-2026.webp",
+          "width": 4096,
+          "height": 2048,
+          "small": {
+            "file": "images/lager/terrang-2026-2048.webp",
+            "width": 2048,
+            "height": 1024
+          },
+          "from": 2026,
+          "fixed": true,
+          "opacity": 0.85,
+          "caveat": {
+            "sv": "Reliefen är dagens, ur moderna höjddata, inte landskapet vid tidslinjens år. Bilden följer inte tidsreglaget. Skuggorna visar berg och dalar som en svag ton över landet; hav och jämn mark är genomskinliga. Skivan har cirka 11 bildpunkter per grad (cirka 10 km vid ekvatorn), så små detaljer syns bara i platsens karta.",
+            "en": "The relief shown is today’s, from modern elevation data, not the landscape of the timeline’s year. The image does not follow the time slider. The shading shows mountains and valleys as a faint tone over the land; sea and flat ground are transparent. The image has about 11 pixels per degree (about 10 km at the equator), so small details are only visible in a place’s map.",
+            "de": "Das gezeigte Relief ist das heutige, aus modernen Höhendaten, nicht die Landschaft des Jahres auf der Zeitleiste. Das Bild folgt nicht dem Zeitregler. Die Schummerung zeigt Berge und Täler als schwachen Ton über dem Land; Meer und ebenes Land sind durchsichtig. Das Bild hat etwa 11 Bildpunkte pro Grad (etwa 10 km am Äquator), kleine Einzelheiten sieht man daher nur in der Karte eines Ortes.",
+            "es": "El relieve mostrado es el actual, a partir de datos de elevación modernos, no el paisaje del año de la línea de tiempo. La imagen no sigue el control de tiempo. El sombreado muestra montañas y valles como un tono tenue sobre la tierra; el mar y el terreno llano son transparentes. La imagen tiene unos 11 píxeles por grado (unos 10 km en el ecuador), así que los detalles pequeños solo se ven en el mapa de un lugar.",
+            "fr": "Le relief affiché est celui d’aujourd’hui, issu de données d’altitude modernes, et non le paysage de l’année de la frise. L’image ne suit pas le curseur du temps. L’ombrage montre montagnes et vallées comme une teinte discrète sur les terres ; la mer et le terrain plat sont transparents. L’image compte environ 11 pixels par degré (environ 10 km à l’équateur) ; les petits détails ne se voient donc que dans la carte d’un lieu."
+          },
+          "credit": {
+            "sv": "Natural Earth Shaded Relief 1:10m (SR_HR, Tom Patterson och Nathaniel Vaughn Kelso m.fl.) och ne_10m_land, public domain. Bearbetat av Historia-globen: hela jorden omräknad till 4096 × 2048 bildpunkter, tonad i sepia och pergament, klippt mot kusten.",
+            "en": "Natural Earth Shaded Relief 1:10m (SR_HR, Tom Patterson, Nathaniel Vaughn Kelso et al.) and ne_10m_land, public domain. Processed by Historia-globen: whole Earth resampled to 4096 × 2048 pixels, toned in sepia and parchment, clipped to the coast.",
+            "de": "Natural Earth Shaded Relief 1:10m (SR_HR, Tom Patterson, Nathaniel Vaughn Kelso u. a.) und ne_10m_land, gemeinfrei. Bearbeitet von Historia-globen: ganze Erde auf 4096 × 2048 Bildpunkte umgerechnet, in Sepia und Pergament getönt, an der Küste beschnitten.",
+            "es": "Natural Earth Shaded Relief 1:10m (SR_HR, Tom Patterson, Nathaniel Vaughn Kelso y otros) y ne_10m_land, dominio público. Procesado por Historia-globen: toda la Tierra remuestreada a 4096 × 2048 píxeles, teñida en sepia y pergamino, recortada por la costa.",
+            "fr": "Natural Earth Shaded Relief 1:10m (SR_HR, Tom Patterson, Nathaniel Vaughn Kelso et autres) et ne_10m_land, domaine public. Traité par Historia-globen : toute la Terre rééchantillonnée à 4096 × 2048 pixels, teintée en sépia et parchemin, découpée selon la côte."
+          },
+          "sources": [
+            "natural-earth-relief"
+          ],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        }
+      ]
+    },
+    {
       "id": "skog-i-dag",
       "kind": "lager",
       "group": "perspective",
