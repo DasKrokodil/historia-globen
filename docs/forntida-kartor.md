@@ -34,7 +34,11 @@ Skriver `NNNMa.json` i samma form som `data/land.json` (`source`, `note`, `width
 - **Segment över datumgränsen** klipps av d3 vid ±180°.
 - **Ingen förfining.** Projektionen ritar varje kant rakt i planet (`precision(0)`) och lägger inga punkter mellan källans. Mätt på alla 81 kustskivor: 461 964 punkter i källan och 462 330 i path; de 366 extra är klippningen vid datumgränsen och polen (omkring sex per skiva). Verktyget varnar om en skiva blir tätare än källan.
 - **Mätt storlek** (kustlinjer, en decimal): alla 81 skivor tillsammans 6,0 MB (5,7 MiB), 10–217 kB per skiva, störst 50 Ma. Kontinentalsocklarna: 1,6 MB, störst 117 kB. Det ersätter antagandet i issuet (fyra skivor mättes, summan inte). Att d3-geo klarar polytorna är nu prövat: alla skivor ritades, och fyra av dem (0, 105, 250 och 535 Ma) kontrollerades som bild (poltäckning, Pangaea, Gondwana över sydpolen).
-- Skivor skrivs inte in i repot här. #51 väljer vilka som används och om de behöver förenklas ytterligare för webbläsaren.
+- Skivorna är inlagda i repot i #51 (steg 1): alla 81 kustskivor ligger oförenklade i `data/forntida-kust/` och körs in med `python3 tools/forntida_kust_in.py <skivmapp>` (se nedan).
+
+### Inlagda som osynlig grundkarta (#51, steg 1)
+
+`tools/forntida_kust_in.py` kopierar skivorna till `data/forntida-kust/` och skriver raden `forntida-kust` i `data/bildlager.json`: `kind: grund`, `domains: ["geologic"]`, märkningen (`label`), en vektorskiva per kartsteg med källan `paleocoastlines-v7-3`, `source-checked` och licensen CC BY 4.0. Raden gäller aldrig i människans historia (`appliesIn`), och jordens läge är avstängt (`GEOLOGIC_ENABLED`), så inget syns. Skivans `from` och `to` är kartstegets ålder i miljoner år före nutid, lika för båda: skivan gäller vid exakt sitt steg. Hur reglaget hittar ett steg och vad som visas mellan två steg hör till #3778 och #1517; kreditrad och osäkerhetstext (`credit`, `caveat`) läggs till med märkningen (#1518). Prov: `tests/base-map.test.mjs`.
 
 ## Roterade punkter: `tools/forntida_rotation.py`
 

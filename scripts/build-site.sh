@@ -9,6 +9,7 @@
 #   img/                  sidans ikoner, markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
 #                         namnen kommer ur data och hämtas med fetch)
 #   data/*.json           filerna (perioder.json för epokknapparna, #965, teman.json för temana i Fokus, #398, platser.json för platserna i Fokus, #579) (inklusive land-10m.json för det skarpa utsnittet och vatten.json för platsens karta, #2699) som js/model.js och js/ui/layers.js (vyer.json, #357) laddar med getJSON (events.json läses också av functions/api/feedback.js)
+#   data/forntida-kust/   kustskivorna för raden forntida-kust i data/bildlager.json (#51), osynliga tills jordens läge byggs
 #   data/licenses.json    licensuppgifter ur sources.json, genererad av tools/license_manifests.py (#393)
 #   data/genererat/       händelser och riken uppdelade i mindre filer (#337), som tools/dela_data.py skriver ur
 #                         data/events.json och data/empires/index.json; validate-site.py kontrollerar att de stämmer
@@ -96,6 +97,9 @@ copy data/licenses.json
 # Ortnamn för regionvyn (#1643): en fil per plats, skriven av tools/ortnamn.py
 for f in data/ortnamn/*.json; do [ -f "$f" ] && copy "$f"; done
 copy images/licenses.json
+
+# Forntida kustlinjer (#51): skivorna som raden forntida-kust i data/bildlager.json pekar på (osynliga tills jordens läge byggs), skrivna av tools/forntida_kust_in.py
+for f in data/forntida-kust/*.json; do [ -f "$f" ] && copy "$f"; done
 
 # Gränssnittets språk (#63): sprak.json och en fil per språk som js/i18n.js laddar
 copy data/ui/sprak.json
