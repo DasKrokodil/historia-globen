@@ -742,7 +742,7 @@
 "mongolerna-intar-buchara":{"place":{"de":"Buchara, Choresmisches Reich (heute Usbekistan)"},"title":{"de":"Die Mongolen nehmen Buchara ein"}},
 "slaget-vid-kalka":{"place":{"de":"Fluss Kalka, heute Ukraine"},"title":{"de":"Die Schlacht am Kalka"}},
 "slaget-vid-mohi":{"place":{"de":"Muhi am Fluss Sajó, Ungarn"},"title":{"de":"Die Schlacht bei Muhi"}},
-"bagdads-fall-1258":{"place":{"de":"Bagdad, Hauptstadt des Abbasidenkalifats (heute Irak)"},"title":{"de":"Der Fall Bagdads"}},
+"bagdads-fall-1258":{"place":{"de":"Bagdad, Hauptstadt des Abbasidenkalifats (heute Irak)"},"title":{"de":"Der Fall Bagdads"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "slaget-vid-ain-jalut":{"place":{"de":"Ain Dschalut im Jesreeltal, Galiläa"},"title":{"de":"Die Schlacht bei Ain Dschalut"}},
 "slaget-vid-yamen":{"place":{"de":"Yamen in Guangdong, Südchina"},"title":{"de":"Die Schlacht von Yamen: Die Song-Dynastie fällt"},"note":{"title":{"de":"Zum Kalender"}}},
 "ming":{"place":{"de":"Nanjing, China"},"title":{"de":"Die Ming-Dynastie"}},
