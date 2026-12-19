@@ -311,6 +311,7 @@ export class TourPlayer {
     const tour = this.tours.find(x => x.id === id);
     if (!tour) return false;
     const { app } = this;
+    if (app.store?.state?.domain === 'geologic') return false; // turerna hör till människans år (#3779)
     // En resa börjar inte tyst över en jakt eller lektion som pågår (#2625): två val, Avsluta det du gör och börja resan eller Tillbaka (Stäng)
     if (tour.group === 'resa' && !confirmed && (app.hunt?.active || app.lesson?.active) && app.linkNotice) {
       app.linkNotice.showText(ui('tour.trip.confirm'), {
@@ -687,7 +688,7 @@ export class TourPlayer {
 
   /**
    * Slutkortet (#1866): Klar i sista steget öppnar det i turkortet i stället för att lämna turen. Det säger var man står, och visar det
-   * viktigaste att ta med sig: för en krigstur krigets story.takeaways (#500, med källor), annars stegens rubriker ur turen. Turen pågår
+   * viktigaste att ta med sig: för en krigstur krigets story.takeaways (#500, med källor), för en tur med egna takeaways (#1920) dem, annars stegens rubriker ur turen. Turen pågår
    * fortfarande, så Samtidigt-kortet väntar tills slutkortet stängs (klassen touring). Stäng lämnar turen, och Starta om turen börjar om.
    * Lektionen har sitt eget slut (#795): Klar i en lektion går till lektionens utgång (frågan till eleven, läraren lämnar direkt, #1861)
    * och slutkortet med uppdragslänkarna står kvar.
@@ -717,12 +718,16 @@ export class TourPlayer {
     this.card.scrollTop = 0;
     const year = formatYear(Math.round(app.timeline.year));
     const lead = ui('tour.left', { year });
-    const takeaways = war ? takeawaysHtml(war.story?.takeaways, app.srcById, false) : '';
+    // Krigsturen visar krigets punkter (#500); en annan tur kan ha egna (#1920); annars stegens rubriker
+    const takeaways = takeawaysHtml(war ? war.story?.takeaways : tour.takeaways, app.srcById, false);
     this.title.textContent = takeaways ? ui('story.takeaways') : ui('tour.recap');
     this.title.hidden = false;
     document.getElementById('tour-endcard-lead').textContent = lead;
     const body = document.getElementById('tour-endcard-body');
-    if (takeaways) body.innerHTML = takeaways; // krigets punkter ersätter stegens rubriker när de finns
+    if (takeaways) { // punkterna ersätter stegens rubriker när de finns; en resa behåller passmärket (#2625) ovanför
+      body.innerHTML = takeaways;
+      if (!war && tour.group === 'resa') body.prepend(this.badge(tour));
+    }
     else body.replaceChildren(...(tour.group === 'resa' ? [this.badge(tour)] : []), this.recapList(tour));
     document.getElementById('tour-endcard').hidden = false;
     this.back.hidden = false;

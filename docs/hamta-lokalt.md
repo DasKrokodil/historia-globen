@@ -157,6 +157,13 @@ Allt hämtas som med `--stader`, och dessutom hela den engelska artikeln (`wikip
 
 Skriptet väljer ingen huvudstad. Agenten sammanställer källorna med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3`, jämför Wikipedia och Wikidata och skriver datan enligt källpolicyn, och tar bort mappen i sin pull request.
 
+**Resultat, omgången `huvudstader-sista` (inläst 2026-12-19):** 106 filer för 27 riken (4 av 114 filer hämtades aldrig: tre Wikipedia-titlar som inte finns, rättade i listorna). Två riken fick huvudstad, bara där källorna ger både stad och koordinat: Ghuriderna (Herat och Ghazni; Firozkoh saknar koordinat) och Gökturkiska khaganatet (Suyab; Ötüken saknar koordinat). De 25 övriga får ingen markering, av dessa skäl:
+- Staden finns i källorna men saknar koordinat, så den kan inte ritas: Akkadiska riket (Akkad), Funan (Vyadhapura), Khazarerna (Balanjar, Samandar, Atil), Östturkiska khaganatet (Ötüken, där Wikidata i stället anger Ordu Baliq), Kimek-Kipchak, Rouran, Tarumanagara (Sundapura, med "citation needed" i Wikipedia).
+- Källorna anger ingen huvudstad, eller anger att den är okänd eller omstridd: Maliriket ("Location disputed"), Jin (Korea) ("Unknown"), Västra regionernas protektorat, Era of Fragmentation, Jämtland, Four Oirats, Oiratförbundet, Tümed, Avarkhanatet, Sjölandsdynastin, Shanstaterna (Wikipedia anger bara dagens Taunggyi).
+- Artikeln gäller en annan enhet än riket, så uppgiften går inte att överföra utan eget antagande: Lilla nogajhorden (Nogajhorden), Södra Xiongnu (Xiongnu), Vita och Blå horden (Gyllene horden), Hertigdömet Akvitanien (artikeln som hämtades var Poitiers), Kastilianska kronan (huvudstäderna Madrid och Valladolid gäller 1561 och senare, riket här 1236–1515).
+- Tysk-romerska riket: Wikipedia anger "Multiple" och hänvisar till avsnittet om huvudstäder och förvaltningscentra. Det är hämtat (`wikipedia-hel__Holy_Roman_Empire.json`) men inte inlagt; det kräver ett eget urval.
+Ingen av dessa har lagts i `utan-huvudstad.txt`, eftersom det är DasKrokodils beslut (2026-12-11) vilka riken som får stå där. De räknas därför fortfarande som saknade av `--huvudstader kvar`.
+
 ## Källor och bilder för de godkända temana (beslut 2026-12-10)
 
 Urvalen för byggnadsverk (#2646), utbildning (#2648), teknik och medicin (#2663), politik (#2649), kulturpaketet (#2651), krigare (#2655) och personerna (#2643) är godkända. Ett kommando hämtar underlaget för alla sju:

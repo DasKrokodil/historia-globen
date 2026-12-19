@@ -119,6 +119,41 @@ export function perspectivesHtml(e, srcById, pending = false, young = false) {
  * Märkt som tips från kanalen och inte som källa; kontrolldatumet står vid varje länk. Kanalens namn står i data/ui
  * (watch.channel.<id>), och en kanal utan namn visas inte. tools/filmlankar.py hittar filmer som tagits bort.
  */
+/**
+ * Ljudklipp (#2407, #2627, beslut 2026-12-19): en ruta per klipp med webbläsarens egen spelare (`preload="none"`, ingen
+ * autouppspelning), texten och översättningen alltid synliga (textversionen), talare och licens (länk till filsidan) och ett
+ * märke som skiljer en inspelning från ett rekonstruerat uttal ("ingen inspelning från tiden"). Tom text när händelsen saknar
+ * klipp eller när källregistret laddas (pending), eftersom licensen står i källposten.
+ */
+export function audioHtml(e, srcById, pending = false) {
+  const clips = e?.audio;
+  if (pending || !clips?.length) return '';
+  const link = (src, text) => `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(text)}<span class="sr-only"> ${esc(ui('common.opensNewTab'))}</span></a>`;
+  const items = clips.map((c, i) => {
+    const src = srcById?.[c.source];
+    if (!src || !c.file) return '';
+    const rec = c.reconstructed ? c.reconstruction : null;
+    const recSrc = rec ? srcById?.[rec.source] : null;
+    const marker = rec
+      ? `${esc(ui('detail.audio.reconstructed', { basis: t(rec.text) }))}${recSrc ? ` (${link(recSrc, recSrc.title)})` : ''}`
+      : esc(ui('detail.audio.recording'));
+    const id = `audio-${esc(e.id)}-${i}`;
+    return `<li class="audio-clip${rec ? ' is-reconstructed' : ''}" data-audio-clip>
+      <p class="audio-marker" id="${id}-m">${marker}</p>
+      <p class="audio-text"><span lang="${esc(c.lang)}">${esc(c.text)}</span>${c.translation ? ` <span class="audio-translation"${langAttr(c.translation)}>${esc(ui('detail.audio.means', { text: t(c.translation) }))}</span>` : ''}</p>
+      <audio controls preload="none" src="${esc(c.file)}" aria-label="${esc(ui('detail.audio.play', { text: c.text }))}" aria-describedby="${id}-m"></audio>
+      <p class="audio-credit meta">${esc(ui('detail.audio.speaker', { speaker: c.speaker }))} · ${link(src, src.license || ui('detail.audio.file'))}</p>
+    </li>`;
+  }).join('');
+  return items ? `<section class="detail-note detail-audio" aria-label="${esc(ui('detail.audio.label'))}"><h4>${esc(ui('detail.audio.label'))}</h4><ul class="audio-list">${items}</ul></section>` : '';
+}
+
+/** Högst ett ljudklipp spelar åt gången: startar ett klipp pausas alla andra i faktarutan (beslut 2026-12-19, punkt 3). */
+export function bindAudioClips(root) {
+  const players = [...(root?.querySelectorAll('.detail-audio audio') ?? [])];
+  for (const a of players) a.addEventListener('play', () => { for (const o of players) if (o !== a) o.pause(); });
+}
+
 function watchHtml(e) {
   const links = watchLinks(e.watch, id => ui(`watch.channel.${id}`) !== `watch.channel.${id}`);
   if (!links.length) return '';
@@ -1741,6 +1776,7 @@ export class Panel {
       ${loading ? '' : turningPointHtml(e, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : perspectivesHtml(e, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
+      ${loading ? '' : audioHtml(e, this.srcById, pending)}
       ${loading ? '' : watchHtml(e)}
       ${e._war ? `<p class="war-link">${esc(ui('detail.partOf'))} <button type="button" class="link-btn" data-goto="${esc(e._war.id)}">${esc(t(e._war.title))}</button></p>` : ''}
       ${e.kind === 'war' ? `<button type="button" class="chip-btn focus-btn" data-focus="${esc(e.id)}">▶ ${esc(ui('detail.followWar'))}</button>` : ''}
@@ -1753,6 +1789,7 @@ export class Panel {
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
         ${ago ? `<p class="scale-note ago-explain" id="detail-ago-help">${esc(ui('detail.yearsAgo', { year: formatYear(agoYear), n: agoN }))}</p>` : ''}
         ${ago ? `<p class="scale-note" data-metre-row>${esc(metreRow(agoYear))}</p>` : ''}
+        ${ago ? `<p class="scale-note" data-deep-ages>${esc(ui('detail.deepAges', { teacher: ui('top.teacher') }))}</p>` : ''}
         ${beforeTimelineStart(e) ? `<p class="scale-note">${esc(ui('detail.beforeScale', { year: formatYear(MIN_YEAR) }))}</p>` : ''}
         ${evidence.sources || srcLine(srcs, pending)}
         ${pending ? '' : howWeKnowRow(srcs, e.review, sourcesDisagree(e), this.howTour?.())}
@@ -1771,6 +1808,7 @@ export class Panel {
     this.detail.querySelector('[data-book-contents]')?.addEventListener('click', () => chapter.contents());
     if (chapter && !same) say(`${chapterLabel}: ${t(e.title)}, ${formatEventTime(e)}`, 'faktaruta', { priority: 2, immediate: true });
     bindReadAloud(this.detail.querySelector('[data-read-aloud]'), this.detail.querySelector('[data-read-aloud-status]'), speechText);
+    bindAudioClips(this.detail);
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
     for (const b of this.detail.querySelectorAll('[data-goto]')) b.addEventListener('click', () => this.onSelect(b.dataset.goto));
     this.detail.querySelector('[data-focus]')?.addEventListener('click', ev => this.onFocus(ev.currentTarget.dataset.focus));
