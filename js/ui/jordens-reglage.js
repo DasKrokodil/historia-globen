@@ -4,6 +4,7 @@
 // Timeline rörs inte.
 import { ui } from '../i18n.js';
 import { formatMa, t } from '../model.js';
+import { buildOverview } from './jordens-oversikt.js';
 import { stepAt, viewOf, viewPos, viewMa, keepView } from '../jordens-skala.js';
 
 const RES = 1000; // reglagets upplösning: 6 segment på 1 000 lägen räcker för dragning; de små stegen tas med stegknapparna
@@ -76,13 +77,16 @@ export class GeologicSlider {
     // Märkningen av kartan (#1518): står alltid, med streckad kant (inte bara färg). Tills kustkartorna finns (#51) ritar globen dagens kust.
     this.mark = el('p', 'geo-mark');
     this.about = this._aboutBox();
+    // Översiktsraden (#1519): hela jordens historia på en rad; ett drag där flyttar tiden (också före fanerozoikum, där kartan saknas)
+    this.overview = buildOverview({ scale: this.scale, player, onJump: () => this._sync() });
+    this.noMap = el('p', 'geo-nomap'); // förklaringen står synlig när ingen karta finns, inte bara i "Om kartan"
 
     controls.append(this.speedLabel);
     // Märkningen står i huvudet under den stora avläsningen (alltid synlig, även när panelen är hopfälld); stegraden om kartan ligger i "Om kartan"
     if (bigHost) bigHost.append(this.mark);
     else root.append(this.mark);
     this.about.firstChild.after(this.mapNote);
-    root.replaceChildren(this.readout, this.path, track, this.ends, controls, ...(bigHost ? [] : [this.mark]), this.about);
+    root.replaceChildren(this.readout, this.path, track, this.ends, controls, this.noMap, ...(bigHost ? [] : [this.mark]), this.overview.root, this.about);
     this._unsub = store.subscribe(({ type }) => { if (type === 'ma' || type === 'domain') this._sync(); });
     player.onChange = () => this._sync();
     this._sync();
@@ -154,8 +158,11 @@ export class GeologicSlider {
       return o;
     }));
     this.mark.textContent = ui('geo.mark.today');
+    this.overview.sync(this.view);
     const map = p.mapStep;
-    this.mapNote.textContent = !map ? ui('geo.map.none') : map.distance === 0 ? ui('geo.map.exact') : ui('geo.map.near', { ma: formatMa(map.ma) });
+    this.noMap.textContent = map ? '' : ui('geo.map.none');
+    this.noMap.hidden = !!map;
+    this.mapNote.textContent = !map ? '' : map.distance === 0 ? ui('geo.map.exact') : ui('geo.map.near', { ma: formatMa(map.ma) });
   }
 
   /** "Om kartan" (#1518): de tre nivåerna Fynd, Rekonstruktion och Omstritt som text, hur åldrar anges och var kustlinjerna kommer ifrån. */

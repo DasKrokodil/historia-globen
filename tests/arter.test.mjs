@@ -81,8 +81,9 @@ test('nutida referens för kroppskonturerna har källa, text på fem språk och 
 test('Homo naledi: längd och vikt ur Berger m.fl. 2015 (eLife, CC BY) och ett fynd i Dinaledikammaren (#3725)', () => {
   const n = species.find(s => s.id === 'homo-naledi');
   assert.deepEqual([n.size.height.lo, n.size.height.hi, n.size.height.n, n.size.mass.lo, n.size.mass.hi, n.size.mass.n], [144.5, 147.8, 1, 39.7, 55.8, 8]);
-  assert.deepEqual(n.size.sources, ['elife-berger-2015']);
-  assert.deepEqual(n.sources, ['elife-berger-2015', 'dirks-2017-dinaledi']);
+  // Will m.fl. 2017 ger lägre värden och nämns i scope (granskning 2026-12-19)
+  assert.deepEqual(n.size.sources, ['elife-berger-2015', 'will-2017-body-size']);
+  assert.deepEqual(n.sources, ['elife-berger-2015', 'will-2017-body-size', 'dirks-2017-dinaledi']);
   assert.equal(read('sources').sources.find(s => s.id === 'elife-berger-2015').license, 'CC BY 4.0');
   assert.ok(read('teman').themes?.find?.(t => t.id === 'manniskoarter')?.species.includes('homo-naledi') ?? JSON.stringify(read('teman')).includes('"homo-naledi"'));
 });
