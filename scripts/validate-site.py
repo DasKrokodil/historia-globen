@@ -1233,6 +1233,33 @@ if geo_path.is_file():
             for problem in geologi_ics.kontrollera_skala(geo):
                 err(f'data/geologi.json: {problem}')
 
+# 8d3. Händelser och släkten i jordens historia (#3773, #53): data/jordens/*.json läses inte av appen än och publiceras inte;
+# de kontrolleras ur repot mot schemas/jordens-historia.schema.json. Spannet är Ma (äldst före yngst) och gäller samma tabellversion
+# som data/geologi.json; varje källa finns i sources.json och ett id förekommer bara en gång per fil.
+for jp in sorted((ROOT / 'data' / 'jordens').glob('*.json')):
+    jrel = jp.relative_to(ROOT).as_posix()
+    try:
+        jd = json.loads(jp.read_text(encoding='utf-8'))
+    except ValueError as e:
+        err(f'{jrel}: går inte att läsa ({e})')
+        continue
+    validate_schema_file(jrel, jd, 'jordens-historia.schema.json')
+    table_version = (geo or {}).get('table', {}).get('version') if geo_path.is_file() else None
+    seen_ids = set()
+    for it in jd.get('items', []):
+        iid = it.get('id', '?')
+        if iid in seen_ids:
+            err(f'{jrel}: id {iid} förekommer flera gånger')
+        seen_ids.add(iid)
+        sp = it.get('span') or {}
+        if isinstance(sp.get('oldest'), (int, float)) and isinstance(sp.get('youngest'), (int, float)) and sp['oldest'] < sp['youngest']:
+            err(f'{jrel} ({iid}): span.oldest ({sp["oldest"]}) är yngre än span.youngest ({sp["youngest"]})')
+        if table_version and sp.get('table') and sp['table'] != table_version:
+            err(f'{jrel} ({iid}): span.table {sp["table"]} är inte tabellversionen i data/geologi.json ({table_version})')
+        for src in it.get('sources', []):
+            if src not in src_ids:
+                err(f'{jrel} ({iid}): källan {src} finns inte i sources.json')
+
 # 8e. Teman (#398): filen publiceras (scripts/build-site.sh) och Fokus läser den. Ett tema är ett urval av befintliga
 # händelser; regler och format står i docs/datamodell.md (teman.json). Varningar stoppar inte bygget.
 VISIBLE = {'source-checked', 'two-sources'}
