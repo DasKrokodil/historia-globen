@@ -169,3 +169,65 @@ export function mapStepAt(scale, value) {
   for (const s of steps) if (Math.abs(s - v) < Math.abs(best - v)) best = s; // stigande lista: vid lika avstånd stannar det yngre
   return { ma: best, distance: Math.abs(best - v) };
 }
+
+// ---------- nivåer (#1517) ----------
+// Reglaget visar en nivå i taget: hela jorden (segmenten ovan) eller en enhet (en eon, era eller period) med sina barn som segment.
+// En vy är då { id, level, oldest, youngest, children, speedLevel }; id är null för hela jorden. Barnens bredd är deras längd i tid
+// (hela jorden har skalpostens egna andelar). En enhet utan barn (en period, eller en era före fanerozoikum, där tabellen saknar
+// perioder) visas som ett enda segment. Farten följer nivån på segmenten som visas, inte det finaste som finns för tiden.
+const LEVELS = ['eon', 'era', 'period'];
+
+/** Djupet i brödsmulan för en nivå: eon 0, era 1, period 2. */
+export const levelDepth = level => LEVELS.indexOf(level);
+
+/** Vyn för en enhet (id) eller hela jorden (null). Okänt id ger null (hela jorden). */
+export function viewOf(scale, id) {
+  const unit = id == null ? null : scale.units.find(u => u.id === id);
+  if (!unit) return { id: null, level: null, oldest: scale.oldest, youngest: scale.youngest, children: scale.segments, speedLevel: 'eon' };
+  const oldest = unit.level === 'eon' && unit.oldest.ma < scale.oldest && !scale.units.some(u => u.level === 'eon' && u.oldest.ma > unit.oldest.ma) ? scale.oldest : unit.oldest.ma;
+  const youngest = unit.youngest.ma;
+  const kids = scale.units.filter(u => u.parent === unit.id).sort((a, b) => b.oldest.ma - a.oldest.ma);
+  const span = oldest - youngest;
+  let at = 0;
+  const children = (kids.length ? kids : [unit]).map((k, i, all) => {
+    const o = i === 0 ? oldest : k.oldest.ma, y = i === all.length - 1 ? youngest : k.youngest.ma;
+    const seg = { id: k.id, level: k.level, oldest: o, youngest: y, a: at, b: at + (o - y) / span };
+    at = seg.b;
+    return seg;
+  });
+  children.at(-1).b = 1;
+  return { id: unit.id, level: unit.level, oldest, youngest, children, speedLevel: children[0].level };
+}
+
+/** Läget i vyn (0 = äldst i vyn, 1 = yngst) för en tid. Hela jorden följer skalpostens egna andelar, en enhet är linjär. */
+export function viewPos(scale, view, value) {
+  if (view.id == null) return maToPos(scale, value);
+  const v = Math.max(view.youngest, Math.min(view.oldest, value));
+  const s = view.children.find(c => v >= c.youngest) ?? view.children.at(-1);
+  return s.a + ((s.oldest - Math.min(v, s.oldest)) / (s.oldest - s.youngest)) * (s.b - s.a);
+}
+
+/** Tiden (Ma) vid ett läge i vyn; omvänt mot viewPos. */
+export function viewMa(scale, view, pos) {
+  if (view.id == null) return posToMa(scale, pos);
+  if (typeof pos !== 'number' || !Number.isFinite(pos)) return null;
+  const p = Math.max(0, Math.min(1, pos));
+  const s = view.children.find(c => p <= c.b) ?? view.children.at(-1);
+  return s.oldest - ((p - s.a) / (s.b - s.a)) * (s.oldest - s.youngest);
+}
+
+/** Ligger tiden i vyn (gränserna inräknade)? Hela jorden rymmer allt. */
+export const inView = (view, value) => view.id == null || (value <= view.oldest && value >= view.youngest);
+
+/**
+ * Vyns id (null = hela jorden) efter att tiden flyttats: ligger tiden kvar i vyn står den kvar; annars väljs enheten på samma djup
+ * som vyn, den som tiden ligger i (eller den finaste som finns). Ett steg över en gräns byter alltså till grannen på samma nivå.
+ */
+export function keepView(scale, viewId, value) {
+  if (viewId == null) return null;
+  const view = viewOf(scale, viewId);
+  if (view.id == null || inView(view, value)) return view.id;
+  const chain = unitsAt(scale, value);
+  const depth = Math.min(levelDepth(view.level), chain.length - 1);
+  return chain[depth]?.id ?? null;
+}

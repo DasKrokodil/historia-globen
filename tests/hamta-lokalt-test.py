@@ -1019,7 +1019,7 @@ def prov_allt_kvar():
     check(kod == 0 and not korda, f'allt-kvar: --torr kör ingenting: {kod} {korda}')
     check('hoppas över' in text and 'skulle köras' in text, 'allt-kvar: --torr visar både hoppade och väntande omgångar')
     kod, _ = tyst(argv=['--allt-kvar'], frag_gren=lambda n: n == fasta[0])
-    check([k[1] for k in korda] == fasta[1:2], f'allt-kvar: en gren som finns körs inte, resten körs: {korda}')
+    check([k[1] for k in korda] == fasta[1:], f'allt-kvar: en gren som finns körs inte, resten körs: {korda}')
     check(kod == 1, 'allt-kvar: en omgång som inte blev helt klar ger kod 1')
     check('--push' not in korda[0], 'allt-kvar: utan --push pushas inget')
     korda.clear()
