@@ -3073,7 +3073,7 @@ async function run(browser, vp) {
       li.querySelector('.tour-group-title') ? `#${li.querySelector('.tour-group-title').textContent.trim()}` : li.querySelector('.tour-pick')?.dataset.tour)));
     // Turerna ligger under rubriker (#1573): Källkritik, Krig, Samtidigt i världen och Hur föll det?, en tät rad per tur
     const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'historiebruk-1911-1938', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forintelsen', 'forsta-varldskriget', 'kalla-kriget',
-      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', 'kolonierna', 'valfard-och-demokrati', 'flykt-och-migration', 'manniskans-vandring', 'stenaldern-i-norden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall', 'osmanska-riket-fall', 'ming-fall', '#Resor genom tiden', 'mammuten-och-pyramiden'];
+      '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', 'kolonierna', 'valfard-och-demokrati', 'flykt-och-migration', 'manniskans-vandring', 'stenaldern-i-norden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall', 'aztekriket-fall', 'inkariket-fall', 'osmanska-riket-fall', 'mongolvaldet-fall', 'ming-fall', '#Resor genom tiden', 'mammuten-och-pyramiden'];
     if (rows.join() !== want.join()) throw new Error(`Turer-menyn har fel rubriker eller ordning: ${rows.join(', ')}`);
     if (await page.locator('#tour-list > li[role="presentation"]').count() !== 5) throw new Error('rubrikraderna ska vara role=presentation (fem)');
     // Raderna är hopfällda och ryms: start- och lektionsknapparna syns först när raden fälls ut
@@ -6159,6 +6159,31 @@ async function run(browser, vp) {
     if (await page.isVisible('#detail')) await page.click('#detail [data-close]');
     await jumpTo(startYear);
     return 'Följ fallet i Osmanska rikets ruta; nedgångstesen märkt omtvistat';
+  });
+
+  // Mongolväldets fall (#531): rikets ruta startar turen; steg 1 (Möngkes död, dödsorsaken omtvistad) och steg 6 (när riket delades) är märkta omtvistat
+  await check('rikets faktaruta startar turen om Mongolväldets fall; delningen är märkt omtvistat (#531)', async () => {
+    const startYear = Number(await page.getAttribute('#track', 'aria-valuenow'));
+    await clickView('#btn-focus');
+    await page.fill('#focus-menu input', 'Mongolriket');
+    await page.click('#focus-menu [data-key="empire:mongolriket"]');
+    const start = page.locator('#detail .story-tour[data-tour="mongolvaldet-fall"]');
+    await start.waitFor({ state: 'visible', timeout: T.step });
+    await start.click();
+    await visible('#tour-card');
+    if (!/Möngke/.test(await page.textContent('#tour-card'))) throw new Error('första steget ska handla om Möngkes död 1259');
+    if ((await page.textContent('#tour-status')).trim() !== 'Här är forskare inte överens') throw new Error('steget om Möngkes död är inte märkt som omtvistat');
+    for (let i = 0; i < 5; i++) await page.click('#tour-next');
+    if (!/Ett rike eller fyra/.test(await page.textContent('#tour-card'))) throw new Error('steg 6 ska handla om när riket delades');
+    if ((await page.textContent('#tour-status')).trim() !== 'Här är forskare inte överens') throw new Error('steget om delningen är inte märkt som omtvistat');
+    if (!/1304/.test(await page.textContent('#tour-card'))) throw new Error('steget om delningen saknar fredsavtalet 1304');
+    await page.click('#tour-end');
+    await hidden('#tour-card');
+    if (!(await page.evaluate(() => document.getElementById('focus-bar').hidden))) await page.click('#focus-exit');
+    await page.$eval('#focus-menu input', el => { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    if (await page.isVisible('#detail')) await page.click('#detail [data-close]');
+    await jumpTo(startYear);
+    return 'Följ fallet i Mongolväldets ruta; Möngkes död och delningen märkta omtvistat';
   });
 
   // Mingdynastins fall (#531): rikets ruta startar turen; steg 1 är Tumu 1449, steg 6 (orsakerna) och sista steget (när föll det?) är omtvistade
