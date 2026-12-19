@@ -1642,6 +1642,8 @@
   "quote.strip.less": "Mostrar menos",
   "quote.strip.more": "Mostrar todo",
   "quote.strip.close": "Ocultar la cita del día (sigue en Más)",
+  "quote.strip.expand": "Mostrar la cita del día",
+  "quote.strip.collapse": "Contraer la cita del día",
   "quote.restoreStrip": "Volver a mostrar la cita bajo el año",
   "quote.strip.originalLang": "Mostrar el original ({lang})",
   "daily.title": "Pregunta del día",

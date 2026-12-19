@@ -1243,6 +1243,14 @@ body {
 .qs-source:focus-visible, .qs-toggle:focus-visible, .qs-more:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
 .qs-original { margin: 4px 0 0; padding-left: 8px; border-left: 2px solid var(--brass); font-family: var(--f-display); font-size: 15px; line-height: 1.4; color: var(--parchment); overflow-wrap: anywhere; }
 .qs-original[hidden] { display: none; }
+/* Knappen som fäller ut eller ihop raden (#4134): bara på smal skärm (se @media nedan); på bred skärm visas hela raden och etiketten är ingen knapp */
+.qs-fold { display: none; pointer-events: auto; cursor: pointer; position: relative; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: uppercase; color: var(--brass-light); }
+.qs-fold::after { content: ""; position: absolute; inset: -8px -10px; } /* tryckyta minst 44 px hög utan att raden växer */
+.qs-fold:hover { color: var(--parchment); }
+.qs-fold:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
+.qs-chevron { display: inline-block; font-size: 11px; line-height: 1; transition: transform .15s; }
+.quote-strip.is-open .qs-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .qs-chevron { transition: none; } }
 .app.touring .quote-strip, .app.lesson .quote-strip, .app.lesson-notice .quote-strip, .app.presentation-mode .quote-strip, .app.region-view .quote-strip,
 .app.focusing .quote-strip, .app.comparing .quote-strip, .app:has(#flat-view:not([hidden])) .quote-strip, body:has(.religion-legend:not([hidden])) .quote-strip, body:has(.places-here:not([hidden])) .quote-strip { display: none; } /* Platt karta och Jämför: raden täckte kartans övre del och knappar (UX-granskning av #3560). Teckenförklaringen (Lager på) ligger under rubrikplattan i samma kolumn och behöver platsen. Länder och landskap här (#1954) ligger på samma plats som raden och lades ovanpå den (UX-granskning inför 6.8.0, A2). */
 @media (max-height: 480px) and (orientation: landscape) { .quote-strip { display: none; } }
@@ -1252,6 +1260,12 @@ body {
   .qs-text { line-height: 1.25; }
   .qs-by { margin-top: 1px; }
   .qs-work { display: none; } /* verket står i kortet under Mer; i smal vy får personen och året en rad */
+  /* Smal skärm (#4134): raden är en liten rad ("Dagens citat ▾  ×") tills besökaren trycker på den; då fälls citatet ut som förut. Valet minns under sessionen (js/ui/citat.js). */
+  .qs-head > .qs-label { display: none; }
+  .qs-fold { display: inline-flex; }
+  .quote-strip:not(.is-open) .qs-own, .quote-strip:not(.is-open) .qs-text, .quote-strip:not(.is-open) .qs-by,
+  .quote-strip:not(.is-open) .qs-actions, .quote-strip:not(.is-open) .qs-original { display: none; }
+  .quote-strip:not(.is-open) .qs-head { margin-bottom: 0; }
   .qs-head { margin-bottom: 1px; }
   .qs-actions { margin-top: 0; }
 }

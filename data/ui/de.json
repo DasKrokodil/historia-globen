@@ -1642,6 +1642,8 @@
   "quote.strip.less": "Weniger anzeigen",
   "quote.strip.more": "Ganz anzeigen",
   "quote.strip.close": "Zitat des Tages ausblenden (bleibt unter Mehr)",
+  "quote.strip.expand": "Zitat des Tages anzeigen",
+  "quote.strip.collapse": "Zitat des Tages einklappen",
   "quote.restoreStrip": "Zitat wieder unter der Jahreszahl anzeigen",
   "quote.strip.originalLang": "Original anzeigen ({lang})",
   "daily.title": "Frage des Tages",

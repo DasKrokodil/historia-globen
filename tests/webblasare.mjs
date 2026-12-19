@@ -5172,7 +5172,7 @@ async function run(browser, vp) {
       }
       await lp.goto(`${BASE}?ny=3649&lang=sv#y=1325`);
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { timeout: T.step });
+      await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { state: 'attached', timeout: T.step }); // på smal skärm är raden hopfälld och texten dold (#4134)
       const visible = () => lp.evaluate(() => { const s = document.getElementById('quote-strip'); return !s.hidden && getComputedStyle(s).display !== 'none'; });
       // Ett tema döljer raden och släpper den igen när temat slutar
       if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle');
@@ -5213,7 +5213,7 @@ async function run(browser, vp) {
       if (await lp.locator('#quote .quote-restore').count()) throw new Error('knappen ligger kvar efter att raden visats');
       await lp.reload();
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { timeout: T.step });
+      await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { state: 'attached', timeout: T.step }); // på smal skärm är raden hopfälld och texten dold (#4134)
       if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
       return '× minns valet, temat döljer raden, knappen i Mer visar raden igen';
     } finally { await lp.close(); await tctx.close(); }
@@ -5235,10 +5235,40 @@ async function run(browser, vp) {
         await lp.setViewportSize({ width, height: 800 });
         await lp.goto(`${BASE}?ny=3558-${width}-${lang}&lang=${lang}#y=1325`);
         await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-        await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { timeout: T.step });
+        await lp.waitForSelector('#quote-strip:not([hidden]) .qs-text', { state: 'attached', timeout: T.step }); // på smal skärm är raden hopfälld och texten dold (#4134)
         // Källregistret (2,4 MB) laddas inte vid sidstart utan när någon närmar sig källänken (#337, #891)
         await lp.waitForTimeout(500);
         if (registerHamtat) throw new Error(`${width} px ${lang}: källregistret hämtades redan vid sidstart, bara för raden med dagens citat`);
+        // Smal skärm (#4134): raden är en liten rad med en knapp som fäller ut citatet, hopfälld som förval; valet minns under sessionen
+        if (width <= 760) {
+          const f = await lp.evaluate(() => {
+            const strip = document.getElementById('quote-strip'), r = strip.getBoundingClientRect(), b = strip.querySelector('.qs-fold'), br = b.getBoundingClientRect();
+            const shown = sel => { const e = strip.querySelector(sel); return !!e && e.getClientRects().length > 0; };
+            return { h: r.height, top: r.top, bottom: r.bottom, innerH: innerHeight, btn: { h: br.height, w: br.width, visible: b.getClientRects().length > 0, expanded: b.getAttribute('aria-expanded'), label: b.getAttribute('aria-label'), controls: b.getAttribute('aria-controls') },
+              text: shown('.qs-text'), by: shown('.qs-by'), actions: shown('.qs-actions'), close: shown('.qs-close'), wideLabel: shown('.qs-head > .qs-label'), stored: sessionStorage.getItem('hg-citat-utfallt') };
+          });
+          if (!f.btn.visible || f.btn.expanded !== 'false' || !f.btn.label || f.btn.controls !== 'quote-strip-text') throw new Error(`${width} px ${lang}: knappen som fäller ut raden är ${JSON.stringify(f.btn)}`);
+          if (f.text || f.by || f.actions || f.wideLabel) throw new Error(`${width} px ${lang}: raden är inte hopfälld som förval: ${JSON.stringify(f)}`);
+          if (!f.close) throw new Error(`${width} px ${lang}: × saknas på den hopfällda raden`);
+          if (f.h > 48) throw new Error(`${width} px ${lang}: den hopfällda raden är ${f.h} px hög (högst 48 px, ska vara en liten rad)`);
+          if (f.btn.h < 24) throw new Error(`${width} px ${lang}: knappen är ${f.btn.h} px hög, under 24 px`);
+          // Tryck fäller ut, tryck igen fäller ihop; valet ligger kvar efter omladdning (sessionStorage)
+          await lp.click('#quote-strip .qs-fold');
+          await lp.waitForSelector('#quote-strip .qs-text', { state: 'visible', timeout: T.step });
+          if (await lp.getAttribute('#quote-strip .qs-fold', 'aria-expanded') !== 'true') throw new Error(`${width} px ${lang}: aria-expanded blev inte true`);
+          await lp.reload();
+          await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          await lp.waitForSelector('#quote-strip .qs-text', { state: 'visible', timeout: T.step });
+          await lp.click('#quote-strip .qs-fold');
+          await lp.waitForSelector('#quote-strip .qs-text', { state: 'hidden', timeout: T.step });
+          await lp.reload();
+          await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          await lp.waitForSelector('#quote-strip:not([hidden]) .qs-fold', { timeout: T.step });
+          await lp.waitForTimeout(300);
+          if (await lp.isVisible('#quote-strip .qs-text')) throw new Error(`${width} px ${lang}: raden fälldes ut igen efter omladdning fast besökaren fällt ihop den`);
+          await lp.click('#quote-strip .qs-fold');
+          await lp.waitForSelector('#quote-strip .qs-text', { state: 'visible', timeout: T.step });
+        }
         await lp.locator('#quote-strip .qs-source').focus();
         await lp.waitForFunction(() => /^https:\/\//.test(document.querySelector('#quote-strip .qs-source')?.href ?? ''), null, { timeout: T.step });
         const m = await lp.evaluate(() => {
@@ -5262,7 +5292,7 @@ async function run(browser, vp) {
         });
         if (!m.visible || m.menuOpen) throw new Error(`${width} px ${lang}: raden ska synas utan meny: ${JSON.stringify({ visible: m.visible, menuOpen: m.menuOpen })}`);
         if (!m.text) throw new Error(`${width} px ${lang}: citatet saknas`);
-        if (!m.label || await lp.locator('#quote-strip .qs-label').evaluate(e => getComputedStyle(e).display === 'none' || parseFloat(getComputedStyle(e).fontSize) < 12)) throw new Error(`${width} px ${lang}: etiketten Dagens citat syns inte eller är för liten: "${m.label}"`);
+        if (!m.label || await lp.locator(width <= 760 ? '#quote-strip .qs-fold-label' : '#quote-strip .qs-label').evaluate(e => getComputedStyle(e).display === 'none' || parseFloat(getComputedStyle(e).fontSize) < 12)) throw new Error(`${width} px ${lang}: etiketten Dagens citat syns inte eller är för liten: "${m.label}"`);
         if (m.toggle && !m.own) throw new Error(`${width} px ${lang}: översatt citat utan märkning av översättningen`);
         if (m.toggle && !/\(.+\)/.test(m.toggleText)) throw new Error(`${width} px ${lang}: originalknappen säger inte originalets språk: "${m.toggleText}"`);
         // Visa hela finns bara när texten är kapad, och fäller ut den utan att röra originalet
