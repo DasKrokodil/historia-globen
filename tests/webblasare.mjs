@@ -17621,8 +17621,19 @@ async function run(browser, vp) {
       await cp.click('#geo-slider .geo-play');
       await cp.waitForFunction(old => document.querySelector('#geo-slider .geo-readout').textContent.trim() !== old, second, { timeout: T.step });
       await cp.click('#geo-slider .geo-play');
+      // Adressen (#3778): en länk med d=geologic öppnas på rätt tid, reglaget skriver d och ma, en länk i människans läge byter tillbaka
+      // och Bakåt kommer till jordens läge igen.
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?geologi=1#d=geologic&ma=100`);
+      await cp.waitForSelector('#geo-slider .geo-readout', { timeout: T.load });
+      if (!/100/.test(await text())) throw new Error(`länken d=geologic&ma=100 öppnades på ${JSON.stringify(await text())}`);
+      await cp.click('#geo-slider .geo-step[data-step="-10"]');
+      await cp.waitForFunction(() => /(^|[#&])d=geologic(&|$)/.test(location.hash) && /[#&]ma=110(&|$)/.test(location.hash) && !/[#&]y=/.test(location.hash), null, { timeout: T.step });
+      await cp.evaluate(() => { location.hash = '#y=1500'; });
+      await cp.waitForFunction(() => document.getElementById('geo-slider').hidden && getComputedStyle(document.getElementById('track')).display !== 'none', null, { timeout: T.step });
+      await cp.evaluate(() => history.back());
+      await cp.waitForFunction(() => !document.getElementById('geo-slider').hidden && /ma=110/.test(location.hash) && getComputedStyle(document.getElementById('track')).display === 'none', null, { timeout: T.step });
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
-      return `tidsraden "${first}" → "${second}", uppspelning går, människans reglage dolt`;
+      return `tidsraden "${first}" → "${second}", uppspelning går, människans reglage dolt; adressen bär d och ma och Bakåt tar tillbaka jordens läge`;
     } finally { await cp.close(); }
   });
 

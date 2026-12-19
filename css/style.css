@@ -4856,6 +4856,7 @@ span.theme-event:hover { background: none; outline: none; }
 .species-size-scope { margin: 4px 0 0; color: var(--parchment-dim); font-size: .82rem; }
 
 /* Jordens tidsreglage (#3778): syns bara i den dolda förhandsvisningen ?geologi=1 (js/geologic-preview.js); människans reglage döljs då */
+.geo-slider[hidden] { display: none; }
 .geo-slider { display: grid; gap: 8px; padding: 10px var(--gut, 12px); color: var(--parchment); }
 .geo-readout { margin: 0; font-family: 'IM Fell English', serif; font-size: 1.35rem; color: var(--brass-light); }
 .geo-path { margin: 0; font-size: .85rem; color: var(--parchment-dim); }

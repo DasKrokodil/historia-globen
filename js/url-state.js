@@ -33,7 +33,7 @@
 //   ma    jordens tid i miljoner år före nutid (decimaltal, 0–4600), till exempel #d=geologic&ma=66. Tillståndets fält ma.
 //   I jordens läge skrivs inte y (och inte y2, p, f, t, s, u, j, js, m, som hör till människans läge): en äldre version av sidan
 //   hittar inget y och öppnar startläget i stället för ett fel år. c, l, k och g skrivs som förut. Läsningen är avstängd tills
-//   hela version 8 är klar (GEOLOGIC_ENABLED i js/state.js): decodeHash läser d och ma bara med { geologic: true }.
+//   hela version 8 är klar (GEOLOGIC_ENABLED i js/state.js) eller förhandsvisningen ?geologi=1 är begärd (geologicAllowed): decodeHash läser d och ma bara med { geologic: true }.
 //
 // Reserverade fält (#397, beslut 2026-11-13) skrivs inte än och får inte användas till något annat:
 //   b = himlakroppen (#1527, beslut 2026-11-14-rymden-forsta-steget.md), tillståndets fält body: earth (standard), moon eller mars

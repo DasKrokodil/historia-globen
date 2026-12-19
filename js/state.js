@@ -120,6 +120,11 @@ export const timeDomain = value => (TIME_DOMAINS.includes(value) ? value : DEFAU
  * adressformatet och domänbytet är redan provade i node (tests/state.test.mjs, tests/url-state.test.mjs).
  */
 export const GEOLOGIC_ENABLED = false;
+/** Den dolda förhandsvisningen (#3778): `?geologi=1` i adressen. Bara den som har flaggan når jordens läge; allt annat är som förut. */
+const PREVIEW_FLAG = /(?:^|[?&])geologi=1(?:&|$)/;
+export const geologicPreview = search => PREVIEW_FLAG.test(String(search ?? ''));
+/** Får adressen läsa och skriva jordens läge (`d` och `ma`)? Ja när det är slaget på för alla (GEOLOGIC_ENABLED) eller förhandsvisningen är begärd. */
+export const geologicAllowed = (search = globalThis.location?.search) => GEOLOGIC_ENABLED || geologicPreview(search);
 /** Jordens läge, tiden i miljoner år före nutid (`ma`): 0 är i dag. Övre gränsen är rund och generös; de riktiga gränserna kommer ur data/geologi.json i #3778. */
 export const GEOLOGIC_MIN_MA = 0;
 export const GEOLOGIC_MAX_MA = 4600;

@@ -7,13 +7,12 @@
 import { buildGeologicScale } from './jordens-skala.js';
 import { GeologicPlayer } from './jordens-spelare.js';
 import { GeologicSlider } from './ui/jordens-reglage.js';
-import { GEOLOGIC_MIN_MA, GEOLOGIC_MAX_MA } from './state.js';
+import { GEOLOGIC_MIN_MA, GEOLOGIC_MAX_MA, geologicPreview as inPreview, geologicMa } from './state.js';
 
-const FLAG = /(?:^|[?&])geologi=1(?:&|$)/;
 export const DEFAULT_PREVIEW_MA = 66;
 
 /** Ber adressen (location.search) om förhandsvisningen? */
-export const geologicPreview = search => FLAG.test(String(search ?? ''));
+export const geologicPreview = inPreview;
 
 /** Tiden i förhandsvisningen ur adressen (&ma=252), annars DEFAULT_PREVIEW_MA; alltid ett tal inom domänen. */
 export function previewMa(search) {
@@ -25,6 +24,10 @@ export function previewMa(search) {
 /**
  * Monterar förhandsvisningen. host är tidsraden (footer.timebar), där reglaget hamnar överst och människans reglage döljs med
  * klassen geo-preview på body (css/style.css). load(url) ger JSON; den kan bytas i prov.
+ *
+ * Adressen (#3778): en länk med #d=geologic&ma=252 har redan satt domänen och tiden när den här körs (controllers/address.js), och då
+ * står tiden kvar; annars får förhandsvisningen sin tid ur &ma= i frågesträngen. Reglaget visas bara medan domänen är jordens: ett
+ * Bakåt till en länk i människans läge döljer det (klassen på body), och Framåt visar det igen.
  */
 export async function mountGeologicPreview({ store, host, body = document.body, search = '', load = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); }) }) {
   const [geologi, kartsteg] = await Promise.all([load('data/geologi.json'), load('data/forntida-kartsteg.json')]);
@@ -32,9 +35,12 @@ export async function mountGeologicPreview({ store, host, body = document.body, 
   const root = document.createElement('section');
   root.id = 'geo-slider';
   host.prepend(root);
-  store.setDomain('geologic', { ma: previewMa(search) });
+  if (store.state.domain !== 'geologic') store.setDomain('geologic', { ma: previewMa(search) });
+  else if (geologicMa(store.state.ma) == null) store.setDomain('geologic', { ma: previewMa(search) });
   const player = new GeologicPlayer(scale, store);
   const slider = new GeologicSlider(root, player, store);
-  body.classList.add('geo-preview');
+  const show = () => { const on = store.state.domain === 'geologic'; body.classList.toggle('geo-preview', on); root.hidden = !on; if (!on) player.pause(); };
+  store.subscribe(({ type }) => { if (type === 'domain') show(); });
+  show();
   return { scale, player, slider, root };
 }

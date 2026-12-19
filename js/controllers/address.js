@@ -24,7 +24,7 @@
 //   lyssnas på redan innan startens egen inställning är klar, så att en vy som byts medan ett fokus laddas inte går
 //   förlorad. Vilka lägen som får börja står i lägeskontraktet (MODE_RULES i js/state.js).
 
-import { toJSON, GEOLOGIC_ENABLED } from '../state.js';
+import { toJSON, geologicAllowed } from '../state.js';
 import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, decodeMode, decodeRole, isNewStep, LESSON_MODE } from '../url-state.js';
 import { ui } from '../i18n.js';
 import { imageAliases } from '../layers/images.js';
@@ -113,6 +113,15 @@ export function createAddress(app) {
       layers.setTag(views?.tags?.[s.tag] ? s.tag : null);
       if (s.filters) panel.setFilters(s.filters.filter(c => allCategories.includes(c)));
       timeline.pause();
+      // Jordens läge (#3777, #3778): en länk med d=geologic sätter domänen och tiden (ma) och rör inget i människans läge; en länk i
+      // människans läge när sidan står i jordens läge byter tillbaka först (domänbytet avslutar fokus, tur och intervall).
+      if (s.domain === 'geologic') {
+        app.store.setDomain('geologic', { ma: s.ma });
+        if (s.camera) { globe.flyTo(s.camera.lat, s.camera.lon, 600); globe.setZoom(s.camera.zoom); }
+        app.refresh();
+        return found;
+      }
+      if (state.domain === 'geologic') app.store.setDomain('human');
       // Tidsintervallet (#755): en adress med y2 och utan fokus väljer intervallet, annars stängs ett valt intervall
       const wantRange = s.yearEnd != null && !s.focus;
       // Jämförelsen (#3550) hör till en vy utan fokus och utan intervall; annars lämnas den
@@ -224,7 +233,7 @@ export function createAddress(app) {
       }
       if (app.tour?.active) app.tour.end(); // tar lektionsläget med sig (js/ui/tour.js)
       followMission();
-      const t = decodeHash(location.hash, { geologic: GEOLOGIC_ENABLED });
+      const t = decodeHash(location.hash, { geologic: geologicAllowed() });
       if (t) apply(t).then(more => { if (more) announce(location.hash, location.search, [...found, ...more]); });
       else { done = ++version; settle(); announce(location.hash, location.search, found); }
     });
@@ -234,7 +243,7 @@ export function createAddress(app) {
     const tl = read ? decodeTour(hash, query) : null, lessonWanted = !!decodeMode(hash);
     const touring = read && applyTour(tl, lessonWanted, !!decodeRole(location.hash));
     // Den vanliga hashen går före den korta, äldre ?c=-formen om båda finns i en länk.
-    const s = read && !touring ? (decodeHash(location.hash, { geologic: GEOLOGIC_ENABLED }) ?? legacyCamera()) : null;
+    const s = read && !touring ? (decodeHash(location.hash, { geologic: geologicAllowed() }) ?? legacyCamera()) : null;
     const before = version;
     // Felkanalen (#1324): turen som inte startade (en lektionslänk förklaras av bandet, #877) och det apply() inte hittade
     const found = tl && !touring && !lessonWanted ? [tourProblem(tl.id)] : [];
