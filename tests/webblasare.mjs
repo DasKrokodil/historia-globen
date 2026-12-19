@@ -24923,6 +24923,70 @@ async function run(browser, vp) {
     return 'provfältet på Machu Picchu ger rutan med rubrik, text och källa; Pompeji får ingen ruta';
   });
 
+  // Ljudklipp (#2407, #2628, beslut 2026-12-19): en händelse med fältet audio får en ruta med webbläsarens spelare (ingen
+  // autouppspelning, inget laddas före tryck), texten och översättningen synliga, talare och licens med länk, och märket som skiljer
+  // en inspelning från ett rekonstruerat uttal. Ingen riktig händelse har fältet förrän pilotens klipp är inlästa, så periodfilen
+  // styrs i minnet med page.route (påhittade provexempel, ingenting i data/ rörs) och ljudfilen är en tom provfil.
+  await check('faktarutan visar ljudklipp med spelare, text, talare och licens (#2628)', async () => {
+    const auPage = await context.newPage();
+    const msgs = [];
+    const audioRequests = [];
+    auPage.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) msgs.push(m.text()); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await auPage.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      await auPage.route(u => isFont(u.href), r => r.abort());
+      await auPage.route(u => new URL(u.href).pathname.startsWith('/audio/'), r => { audioRequests.push(r.request().url()); r.fulfill({ status: 200, contentType: 'audio/mpeg', body: Buffer.from([0xff, 0xfb, 0x90, 0x00]) }); });
+      await auPage.route(u => new URL(u.href).pathname.endsWith('/data/genererat/handelser-1-1499.json'), async route => {
+        const res = await route.fetch();
+        const doc = await res.json();
+        const ev = doc.events?.['machu-picchu'];
+        const src = ev?.sources?.[0] ?? 'wp-machu-picchu';
+        if (ev) ev.audio = [
+          { file: 'audio/machu-picchu-1.mp3', source: src, speaker: 'Provtalare', lang: 'xx', text: 'Provord', translation: { sv: 'provbetydelse' }, reconstructed: false },
+          { file: 'audio/machu-picchu-2.mp3', source: src, speaker: 'Provinspelare', lang: 'xx', text: 'Provord två', translation: { sv: 'provbetydelse två' }, reconstructed: true, reconstruction: { text: { sv: 'Provrekonstruktionen' }, source: src } }
+        ];
+        await route.fulfill({ response: res, json: doc });
+      });
+      await auPage.goto(BASE);
+      await auPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const open = async q => {
+        if (await auPage.isHidden('#btn-focus') && await auPage.isVisible('#more-toggle')) await auPage.click('#more-toggle');
+        await auPage.click('#btn-focus');
+        await auPage.click('#focus-menu [data-tab="Alla"]');
+        await auPage.fill('#focus-menu .focus-search', q);
+        await auPage.waitForSelector('#focus-menu [data-key^="event:"]', { timeout: T.step });
+        await auPage.press('#focus-menu .focus-search', 'Enter');
+        await auPage.waitForSelector('#detail details.detail-about', { timeout: T.step });
+      };
+      await open('machu picchu');
+      await auPage.waitForSelector('#detail .detail-audio', { timeout: T.step });
+      const box = auPage.locator('#detail .detail-audio');
+      const text = (await box.textContent()).replace(/\s+/g, ' ');
+      for (const need of ['Provord', 'provbetydelse', 'Provtalare', 'Rekonstruerat uttal enligt Provrekonstruktionen, ingen inspelning från tiden', 'Inspelning'])
+        if (!text.includes(need)) throw new Error(`"${need}" saknas i ljudrutan: ${text.slice(0, 200)}`);
+      if (await box.locator('audio').count() !== 2) throw new Error('två spelare ska finnas');
+      const attrs = await box.locator('audio').evaluateAll(els => els.map(a => ({ controls: a.controls, preload: a.getAttribute('preload'), autoplay: a.autoplay, label: a.getAttribute('aria-label') })));
+      for (const a of attrs) {
+        if (!a.controls || a.preload !== 'none' || a.autoplay || !a.label) throw new Error(`spelaren ska ha controls, preload=none, ingen autoplay och en etikett: ${JSON.stringify(a)}`);
+      }
+      if (audioRequests.length) throw new Error(`ljudet hämtades innan någon tryckte: ${audioRequests.join(', ')}`);
+      if (!await box.locator('.audio-credit a[href^="http"]').count()) throw new Error('licensen saknar länk till filsidan');
+      if (await box.evaluate(el => !!el.closest('details.detail-about'))) throw new Error('ljudrutan ska stå i egen ruta, inte under Om uppgifterna');
+      const w = await auPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
+      await auPage.keyboard.press('Escape');
+      await open('pompeji');
+      if (await auPage.locator('#detail .detail-audio').count()) throw new Error('Pompeji har inget ljudklipp men fick en ruta');
+      if (msgs.length) throw new Error(`konsolfel: ${msgs.slice(0, 3).join(' | ')}`);
+    } finally {
+      await stangSida(auPage);
+    }
+    return 'provfältet på Machu Picchu ger två spelare utan autouppspelning, med text, talare, licens och märke; Pompeji får ingen ruta';
+  });
+
   // "I perspektiv" (#128, #2664, #2665): vid Eiffeltornets år visar Visste du?-kortet jämförelsen med de två värdena, var sin källa
   // och uträkningen, där kvoten räknas fram ur värdena (inte skriven för hand). Sidan får inte rulla i sidled i mobilbredd.
   await check('Visste du?-kortet visar "I perspektiv" med värden, källor och uträkning (#128)', async () => {
