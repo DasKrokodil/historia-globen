@@ -196,7 +196,7 @@ function timeBox(tour) {
   recent.style.width = `${(f.recentShare * 100).toFixed(2)}%`;
   bar.append(recent);
   box.append(bar);
-  box.append(el('p', null, ui('print.timelineMarks', { split: formatYear(PREHISTORY_LAST + 1), before: nf(f.paperMm - f.paperRecentMm), mm: nf(f.paperMm) })));
+  box.append(el('p', null, ui('print.timelineMarks', { split: formatYear(PREHISTORY_LAST + 1), before: nf(f.paperMm - f.paperRecentMm), mm: nf(f.paperMm) }).replace(/\.\.(?=\s|$)/g, '.'))); // årtalet slutar redan på punkt
   box.append(el('p', null, ui('print.timelineLesson', { from: nf(f.firstCm), to: nf(f.lastCm) })));
   box.append(el('p', null, ui('print.timelineAnswer', { years: nf(a.years), mm: nf(a.mm), cm: nf(a.cm) })));
   return box;

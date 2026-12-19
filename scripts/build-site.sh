@@ -22,6 +22,7 @@
 #   images/karta/         upptäcktsvyns bilder som data/upptackt.json pekar på (decorations[].file, #101)
 #   images/rymd/          månkartan och Mars-kartan som data/rymd.json pekar på (maps.<himlakropp>.file, #1527)
 #   data/prov/flodesprov.json  PROVDATA för flödesmotorn (#3868), bara i bygget för dev (scripts/flodesprov.py), aldrig i produktion
+#   data/rymd-banor.json  schematiska banor runt jorden (#3742), laddas när lagret slås på
 #   data/geologi.json, data/forntida-kartsteg.json  jordens skala och kartsteg för den dolda förhandsvisningen ?geologi=1 (#3778, #4100)
 #   data/moments.json     ögonblicken (#2605), valfri; kopieras för sig längst ned eftersom sidan klarar sig utan den
 #   _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
@@ -209,6 +210,9 @@ for m in json.load(open('data/rymd.json')).get('maps', {}).values():
 PY
 )
 fi
+
+# Banor runt jorden (#3742): data/rymd-banor.json laddas när lagret Banor runt jorden slås på och av Om källorna (js/model.js loadOrbits)
+copy data/rymd-banor.json
 
 # Ögonblick (#2605): data/moments.json är liten och valfri. Tas filen bort försvinner knappen Spela ögonblick, och bygget och
 # kontrollen fungerar som förut (docs/datamodell.md)

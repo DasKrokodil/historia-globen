@@ -236,7 +236,7 @@ export function createRender(app) {
     const flowNotes = legend.flow ? [{ id: 'flow', title: ui('legend.flowTitle'), text: legend.flow.prov ? ui('legend.flowProv') : '', sources: [],
       keys: legend.flow.units.map(n => ({ swatch: 'flow', text: ui('legend.flowUnit', { n: groupDigits(n) }) })) }] : [];
     // Märkningen av en annan grundkarta (#1420) står först och alltid, före bildlagrens egna noter
-    const images = [...(legend.baseNote ? [legend.baseNote] : []), ...(legend.images ?? []), ...flowNotes];
+    const images = [...(legend.baseNote ? [legend.baseNote] : []), ...(legend.orbits ?? []), ...(legend.images ?? []), ...flowNotes];
     relLegend.update(legend.items ?? [], { areas: !!legend.areas, war: !!legend.war, fadable: registry.fadable(state).map(e => e.name), keep: !!layers.on.keep,
       discovery: legend.discovery ?? null, spread: legend.spread ?? null, images: images.length ? images : null,
       // Lager medan du följer ett tema (#3467): lagren i Lager som är på (inte inställningarna), med Lagers egna namn
