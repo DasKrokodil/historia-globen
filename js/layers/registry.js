@@ -79,6 +79,8 @@ export const Z = {
 
 /** Hur starkt ett dämpat lager ritas (#235): religionernas fyllning blir då cirka 18 procent, rikenas cirka 11. */
 export const FADE = 0.35;
+/** Valen som ett lager utanför domänen ser (#3779): inget lager är valt. Vilket namn som helst ger false. */
+const NO_LAYERS = new Proxy(Object.freeze({}), { get: (_t, key) => (typeof key === 'symbol' ? undefined : false) });
 
 /**
  * Reglaget för genomskinlighet under en rad i Lager (#2694): ett vanligt range-reglage (piltangenterna ändrar 5 %, Page Up och
@@ -202,7 +204,7 @@ export class LayerRegistry {
    */
   update(state) {
     const out = {};
-    for (const e of this.entries) if (e.update && !(state.view === 'compare' && e.noCompare)) out[e.id] = e.update(state);
+    for (const e of this.entries) if (e.update && !(state.view === 'compare' && e.noCompare)) out[e.id] = e.update(this.stateFor(e, state));
     state.faded = new Set(state.layers.keep ? [] : this.fadable(state).map(e => e.id));
     return out;
   }
@@ -244,20 +246,30 @@ export class LayerRegistry {
 
   /** Teckenförklaringens delar från lagren, ihopslagna till ett objekt. */
   legend(state) {
-    return Object.assign({}, ...this.entries.map(e => e.legend?.(state) ?? {}));
+    return Object.assign({}, ...this.entries.map(e => e.legend?.(this.stateFor(e, state)) ?? {}));
+  }
+
+  /**
+   * Tillståndet som lagret ser (#3779). Ett lager som gäller i domänen ser tillståndet som det är. Ett som inte gäller (alla lager utan
+   * `domains` i jordens läge) ser ett tillstånd där inget lager är valt och inget följs, så att det tömmer sina markörer, sina urval och
+   * sin ritning i stället för att visa människans år i jordens läge; `layer.enabled` räcker inte, eftersom flera lager läser valen i state.layers.
+   */
+  stateFor(entry, state) {
+    if (appliesIn(entry, state.domain)) return state;
+    return { ...state, layers: NO_LAYERS, on: NO_LAYERS, focus: null, focusWar: null, focusRoute: null, highlight: new Set(), selectedId: null, compare: null, range: null };
   }
 
   /** 3D-markörerna, när det är känt vilka lager som är dämpade. */
-  markers(state) { for (const e of this.entries) e.markers?.(state); }
+  markers(state) { for (const e of this.entries) e.markers?.(this.stateFor(e, state)); }
 
   /** Tidslinjemärken från de lager som faktiskt är valda just nu. */
-  marks(state) { return this.entries.flatMap(e => e.marks?.(state) ?? []); }
+  marks(state) { return this.entries.flatMap(e => e.marks?.(this.stateFor(e, state)) ?? []); }
 
   /** Varje bildruta. */
-  frame(now, state) { for (const e of this.entries) e.frame?.(now, state); }
+  frame(now, state) { for (const e of this.entries) e.frame?.(now, this.stateFor(e, state)); }
 
   /** Har något 3D-lager en tidsstyrd bildruta även när kameran står still? */
-  frameAnimating(state) { return this.entries.some(e => e.frameAnimating?.(state)); }
+  frameAnimating(state) { return this.entries.some(e => e.frameAnimating?.(this.stateFor(e, state))); }
 
   /** Händelser vars medalj täcks av ett lagers egen 3D-markör (religionens symbol där den uppstod, #271). */
   coveredEvents() {
@@ -295,7 +307,7 @@ export class LayerRegistry {
    * bildens storlek (placePx), eftersom globens 4096-bild och skarpa utsnitt ritas som vanligt.
    */
   draw(ctx, W, H, state, drawFaded, view = null) {
-    const passes = this.entries.filter(e => (!view?.region || e.region) && !(state.view === 'compare' && e.noCompare))
+    const passes = this.entries.filter(e => (!view?.region || e.region) && !(state.view === 'compare' && e.noCompare) && appliesIn(e, state.domain))
       .flatMap(e => (e.passes ?? (e.drawOverlay ? [{ z: e.z, draw: e.drawOverlay }] : [])).map(p => ({ ...p, id: e.id })));
     passes.sort((a, b) => a.z - b.z);
     for (const p of passes) {

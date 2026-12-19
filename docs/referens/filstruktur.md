@@ -15,6 +15,7 @@ js/main.js            startar allt och kopplar ihop delarna
 js/controllers/       main.js uppdelad i val, fokus, faktarutor, omritning, uppspelning, berättelse, etiketter (#402), adressen (#501), tidsintervallet (range.js, #755), raden om en trasig länk (link-notice.js, #1324), återgång efter hopp (jump-back.js, #997), Börja om under Mer (restart.js, #3415), tryck på platsens kontur (places.js, #1161), fokus när faktarutan stängs (detail-focus.js, #1436) och presentationsläget (presentation.js, #488, #1315)
 js/controllers/region.js regionvyn i Platt vy: knappen "Visa i regionvy", ramen, rutan, markörerna och listan som hör ihop, Escape och vägen ut (#1641, #1642)
 js/controllers/flow.js   flödesmotorn: flödesbilden på klotet och i Platt vy och flödets klocka; bara i provläget ?flodesprov=1 (#399, docs/flodesmotor.md)
+js/controllers/domain.js domänvakten (#3779): i jordens läge sätts body[data-domain], knappar med data-human-only blir grå med förklaring, lagren räknas om och ytor som hör till människans år stängs (docs/beslut/2026-12-19-jordens-lage-avstangningar-3779.md)
 js/controllers/compare.js jämför två tider (#248): läget Jämför (MODE_RULES), den andra lagerbilden, skiljelinjen och ritningen av den andra tiden, som bara ritas om när något i den ändrats; på dator (#3484, #3485, docs/beslut/2026-12-12-jamfor-tva-tider-ritvag.md, docs/beslut/2026-12-13-jamfor-tva-tider-reglaget.md)
 js/compare-rules.js    jämförelsens rena regler utan DOM: det andra årtalets reglage, skiljelinjens plats, startparet och nyckeln som avgör om den andra bilden ska ritas om (#3485)
 js/controllers/ground.js kartbotten i platsens karta: ger raderna med kind "grund" i data/bildlager.json platsens ruta, släpper bilden när vyn stängs och visar märkningen med källa och licens (#2702)
@@ -50,7 +51,8 @@ js/time-metaphor.js   metern, 1 mm = 100 år: talen ur tidslinjens gränser för
 js/jordens-skala.js   jordens skalpost (#3778): segment, upplösning, steg, fart per nivå, läge i reglaget, enhet vid en tid och kartsteg för en tid, ur data/geologi.json och data/forntida-kartsteg.json; läses inte av appen än
 js/geologic-preview.js den dolda förhandsvisningen av jordens läge (?geologi=1, #3778): monterar jordens tidsreglage; utan flaggan sker ingenting
 js/jordens-spelare.js jordens spelare (#3778): sätta, stega och spela upp `ma` i jordens läge; utan DOM och egen klocka; läses inte av appen än
-js/ui/jordens-reglage.js jordens tidsreglage (#3778): segment, tidsrad, stegknappar, uppspelning, fart och kartrad; monteras inte än
+js/ui/jordens-reglage.js jordens tidsreglage (#3778, #1517): segment, brödsmula i nivåer, tidsrad, stegknappar, uppspelning, fart och kartrad; monteras inte än
+js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen
 js/layers/registry.js lagerregistret: ritordning, Lager-menyn, uppdatering och toning (#338)
 js/layers/index.js    listan över lagren i Lager-menyns ordning; ett nytt lager läggs till här (#338)
 js/focus/             fokustyperna som poster (#1327): registry.js (registret och kontraktet), index.js (listan) och en fil per typ (krig, rike, religion, resa, tema, plats)
@@ -185,6 +187,7 @@ data/styles.json      bildstilar efter tidsålder och plats (ramar och promptar)
 data/hyde/            odlad mark över tid ur HYDE 3.2.1 (#3451): odling-<steg>.json (längdkodade rutnät 720 × 360, klass 0–3) och odling-summor.json (summor mot artikelns tabeller, filstorlekar); skrivs av tools/hyde_odling.py, läses inte av appen än och publiceras inte (bildlagret byggs i #3452)
 data/utkast/          utkast från massimport (draft), läses inte av appen; data/utkast/minne/ är utkast ur minnet som ska jämföras med källa med tools/kalla_hamta.py innan de flyttas (beslut 2026-12-01); hced.json byggs med tools/hced.py, bildkandidater/ med tools/bildkandidater.py och bildbatch/ med tools/bildbatch.py (granskningslistor, #2183) och fakta/ med tools/faktakandidater.py (#2583); program skriver bara hit (beslut 2026-11-22)
 images/events/        bilder till händelser, <händelse-id>.webp, 800 × 600
+audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3, mono, under cirka 100 kB (#2407, beslut 2026-12-19)
 images/licenses.json  genererat register över händelsebildernas licenser (#393)
 images/karta/         kartbilder till upptäcktsvyn (public domain, ur gamla kartor) och terrängskivorna terrang-<plats>.webp för platsens karta (Natural Earth, #2703)
 images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), odlad mark ur HYDE 3.2.1, en PNG per tidssteg (#3452), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)

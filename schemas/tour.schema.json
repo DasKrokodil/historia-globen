@@ -9,6 +9,7 @@
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "title": { "$ref": "#/$defs/text" },
     "summary": { "$ref": "#/$defs/text" },
+    "takeaways": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/takeaway" } },
     "war": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "empire": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "group": { "type": "string", "enum": ["kallkritik", "krig", "tid", "fall", "resa"] },
@@ -17,6 +18,16 @@
     "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } }
   },
   "$defs": {
+    "takeaway": {
+      "type": "object",
+      "required": ["status", "text", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["belagt", "omtvistat", "okant"] },
+        "text": { "$ref": "#/$defs/text" },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } }
+      }
+    },
     "imageText": {
       "anyOf": [
         {
