@@ -202,6 +202,7 @@ data/teman.json            teman: namngivna urval av händelser som följs i Fok
 data/perioder.json         epoker i fyra indelningar: Lgr22 (fem perioder), Nordens forntid (stenålder, bronsålder, järnålder enligt Historiska museet), antiken och industrialiseringen, med årtal, källa och förenklingstext; epokknapparna i intervallformuläret läser den (#845, #965)
 data/geologi.json          den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
 data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, 81 steg, byggd av tools/forntida_rotation.py --kartsteg-ut; läses inte av appen än (#3778)
+data/jordens/handelser.json  de fem stora massutdöendena som händelser: tiden som spann i Ma, märkning, föreslagen orsak, källor; läses inte av appen än (#53, format: beslut 2026-12-17)
 data/intro.json       introduktionens startår, texter och referenser till befintliga händelser/fun facts (#363, #516)
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
 data/turer/           guidade turer: index.json och en fil per tur med steg (år, kamera, text, lager, händelse, källor) (#47)

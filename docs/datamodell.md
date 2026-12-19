@@ -849,7 +849,7 @@ Antagna områden och vågor i förhistorien, som lagret Människans spridning (`
 
 ## `data/jordens/`: händelser och släkten i jordens historia (#3773, utkast)
 
-Mappen finns inte än. Formatet är beslutat i [beslutet 2026-12-17](beslut/2026-12-17-jordens-historia-dataformat.md) och schemat ligger som utkast i `schemas/jordens-historia.schema.json`: egen familj skild från `data/handelser/`, tiden som spann i Ma (`span.oldest`, `span.youngest`, `span.table` mot `data/geologi.json`), fynd på släktesnivå, märkning `marking` (fynd, rekonstruktion, omstritt) och forntida plats som verktyget `tools/forntida_rotation.py` bygger per kartsteg och som aldrig skrivs för hand.
+Mappen finns sedan #53 med `handelser.json` (de fem stora massutdöendena; `slakten.json` kommer i #52). Filerna läses inte av appen än och publiceras inte; `scripts/validate-site.py` kontrollerar dem mot schemat, att varje källa finns i `sources.json`, att `span.oldest` inte är yngre än `span.youngest` och att `span.table` är tabellversionen i `data/geologi.json`. Formatet är beslutat i [beslutet 2026-12-17](beslut/2026-12-17-jordens-historia-dataformat.md) och schemat ligger som utkast i `schemas/jordens-historia.schema.json`: egen familj skild från `data/handelser/`, tiden som spann i Ma (`span.oldest`, `span.youngest`, `span.table` mot `data/geologi.json`), fynd på släktesnivå, märkning `marking` (fynd, rekonstruktion, omstritt) och forntida plats som verktyget `tools/forntida_rotation.py` bygger per kartsteg och som aldrig skrivs för hand.
 
 ## `rymd-banor.json`: schematiska banor runt jorden (#60, #3742)
 
