@@ -3,7 +3,7 @@
 // Ansvaret ligger i js/controllers/ (#402): val av händelse, fokusläget, faktarutor om riken och religioner,
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
 import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, isPerson, CAT } from './model.js';
-import { capitalPointsNear, nearestCapitalPoint, isCapitalPointGroup, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
+import { decisiveCapitalPoints, nearestCapitalPoint, isCapitalPointGroup, capitalPointSpan, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
 import { buildIndex, search as searchIndex, isGroupQuery } from './search-index.js';
 import { isGlobal, hasPoint } from './global-events.js';
 import { createGlobalBox } from './ui/global-box.js';
@@ -172,8 +172,9 @@ async function start() {
   const empireChoicesAt = (ll, tol = null) => {
     if (!ll || !areas.enabled || state.faded.has('areas')) return [];
     const choices = new Map();
-    if (tol) for (const group of capitalPointsNear(areas.activeStates, areas.year, ll.lon, ll.lat, tol.lon, tol.lat)) {
-      choices.set(group.id, { group, polity: null, period: null, label: t(group.name), color: group.color });
+    // En romb som ligger tydligt närmast väljs ensam, så att två tätt liggande stater inte alltid ger valmenyn (#2982)
+    if (tol) for (const group of decisiveCapitalPoints(areas.activeStates, areas.year, ll.lon, ll.lat, tol.lon, tol.lat)) {
+      choices.set(group.id, { group, polity: null, period: null, label: t(group.name), color: group.color, state: true, span: capitalPointSpan(group.capitalPoint) });
     }
     for (const hit of areaAt(areas.active, ll.lon, ll.lat, { geometry: item => item.period.geometry }).items) {
       const group = empireGroups.get(hit.polity.group);
@@ -187,6 +188,14 @@ async function start() {
     return [...choices.values()].sort((a, b) => a.group.id.localeCompare(b.group.id) || (a.polity?.id ?? '').localeCompare(b.polity?.id ?? ''));
   };
   app.empireAt = (ll, tol = null) => empireChoicesAt(ll, tol).length > 0;
+  // Platt karta, smal skärm: faktarutan som ark täcker nedre delen av kartan. Flytta kartan så att platsen syns ovanför arket (#2982).
+  // Arket flyttar sig i en övergång, så kontrollen görs en gång direkt och en gång när det har lagt sig.
+  app.revealAboveSheet = (lat, lon) => {
+    if (flatMap.hidden || !app.narrow.matches) return;
+    const run = () => { const sheet = $('detail'); if (!sheet.hidden && !flatMap.hidden) flatMap.revealAbove(lat, lon, sheet.getBoundingClientRect().top); };
+    requestAnimationFrame(() => requestAnimationFrame(run));
+    setTimeout(run, 400);
+  };
   const panel = new Panel({
     root: $('panel'), list: $('event-list'), filters: $('filters'), chips: $('panel-filters'), detail: $('detail'),
     sub: $('panel-sub'), count: $('panel-count'), toggle: $('btn-panel'), close: $('panel-close'),
@@ -605,11 +614,14 @@ async function start() {
   const empireAreaTip = $('empire-area-tip');
   let empireAreaHintSeen = false;
   try { empireAreaHintSeen = localStorage.getItem('hg-empire-area-hint') === '1'; } catch { /* utan lagring */ }
-  const showEmpireAreaTip = point => {
-    if (!point || empireAreaHintSeen) { empireAreaTip.hidden = true; return; }
-    empireAreaHintSeen = true;
-    try { localStorage.setItem('hg-empire-area-hint', '1'); } catch { /* utan lagring */ }
-    empireAreaTip.textContent = ui('empire.areaHint');
+  // text = tipset för en romb (statens namn och årtal, #2982): visas varje gång pekaren står på den, inte bara första gången
+  const showEmpireAreaTip = (point, text = null) => {
+    if (!point || (empireAreaHintSeen && !text)) { empireAreaTip.hidden = true; return; }
+    if (!text) {
+      empireAreaHintSeen = true;
+      try { localStorage.setItem('hg-empire-area-hint', '1'); } catch { /* utan lagring */ }
+    }
+    empireAreaTip.textContent = text ?? ui('empire.areaHint');
     empireAreaTip.hidden = false;
     const host = empireAreaTip.offsetParent?.getBoundingClientRect() ?? { left: 0, top: 0, width: innerWidth, height: innerHeight };
     const w = empireAreaTip.offsetWidth;
@@ -633,7 +645,11 @@ async function start() {
     return !!near && near.px < markerPx;
   };
   flatMap.empireAt = ll => !higherPriorityAreaAt(ll) && !app.places.canTapAt(ll) && app.empireAt(ll, flatTol('mouse'));
-  flatMap.onEmpireHover = showEmpireAreaTip;
+  // Över en romb visar tipset statens namn och årtal, som titeln på globen (#2982); annars den vanliga tipsraden
+  flatMap.onEmpireHover = (point, ll) => {
+    const state = point && ll ? empireChoicesAt(ll, flatTol('mouse')).find(c => c.state) : null;
+    showEmpireAreaTip(point, state ? [state.label, state.span].filter(Boolean).join(' · ') : null);
+  };
   {
     const canvas = $('globe-canvas');
     let raf = 0;

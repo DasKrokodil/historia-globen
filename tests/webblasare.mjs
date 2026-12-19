@@ -8265,6 +8265,91 @@ async function run(browser, vp) {
     }
   });
 
+  // #2982: stater utan känd gräns (romben) i Platt karta på 400 px: kortet täcker inte romben, tipset säger namn och årtal och den
+  // närmaste av två tätt liggande romber väljs direkt. Pilotdatan (Dahomey, Benin och Kaffa år 1700) är det som provas.
+  await check('Stater utan känd gräns i Platt karta: romben syns ovanför kortet, tipset har namn och årtal, närmaste romb väljs direkt (#2982)', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 });
+    try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-ff-min', '1'); } catch { /* utan lagring */ } }); // Visste du? litet, så att kortet inte täcker kartan
+      const marker = '// Riket på just den platsen (#194): rikenas gränser laddas vid det första klicket.';
+      const mainSrc = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+      if (!mainSrc.includes(marker)) throw new Error('main.js har flyttat kommentaren som testet använder för att ansluta till klickflödet');
+      await tp.route(/\/js\/main\.js(\?.*)?$/, route => route.fulfill({ status: 200, contentType: 'application/javascript',
+        body: mainSrc.replace(marker, `window.__stateTest = { areas, flatMap };\n  ${marker}`) }));
+      // Varje del börjar på en nyladdad sida: ett öppnat kort flyttar och zoomar kartan, och ett landskort kan då ligga närmare än romben
+      const fresh = async () => {
+        await tp.goto(`${BASE}?ny=stat2982-${Date.now()}#y=1700&l=areas`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => window.__stateTest?.areas.activeStates?.length >= 3, null, { timeout: T.load });
+        if ((await tp.getAttribute('#btn-flat', 'aria-pressed')) !== 'true') {
+          if (await tp.isHidden('#btn-flat') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+          await tp.click('#btn-flat');
+        }
+        await tp.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(600);
+      };
+      // Var romben står på sidan just nu (skärmpixlar)
+      const where = id => tp.evaluate(id => {
+        const T = window.__stateTest, g = T.areas.activeStates.find(x => x.id === id);
+        if (!g) return null;
+        const [lon, lat] = g.capitalPoint.point.coordinates, r = T.flatMap.canvas.getBoundingClientRect(), p = T.flatMap.screenOf(lat, lon);
+        return { x: r.left + p.x, y: r.top + p.y };
+      }, id);
+      const detailTitle = () => tp.evaluate(() => { const d = document.getElementById('detail'); return d.hidden ? '' : d.querySelector('h3')?.textContent ?? ''; });
+      const closeDetail = async () => { if (await tp.isVisible('#detail [data-close]')) await tp.click('#detail [data-close]'); await tp.waitForTimeout(300); };
+
+      // 1. Två tätt liggande romber: ett tryck tätt intill Dahomey ger Dahomey direkt, och tätt intill Benin ger Benin, aldrig valmenyn
+      await fresh();
+      const dahomey = await where('dahomey'), benin = await where('kungariket-benin');
+      if (!dahomey || !benin) throw new Error('Dahomey och Benin syns inte år 1700');
+      const apart = Math.hypot(dahomey.x - benin.x, dahomey.y - benin.y);
+      if (apart > 36) throw new Error(`Dahomey och Benin ligger ${Math.round(apart)} px isär: provet förutsätter tätt liggande romber (högst 36 px)`);
+      // Kartan flyttas när ett kort öppnas (se 2 nedan), så rombernas plats räknas om före varje tryck
+      for (const [fromId, toId, want] of [['dahomey', 'kungariket-benin', 'Dahomey'], ['kungariket-benin', 'dahomey', 'Benin']]) {
+        await fresh();
+        const [from, to] = [await where(fromId), await where(toId)];
+        const at = { x: from.x + (to.x - from.x) * 0.15, y: from.y + (to.y - from.y) * 0.15 };
+        await tp.touchscreen.tap(at.x, at.y);
+        await tp.waitForSelector('#detail:not([hidden]) h3', { timeout: T.step });
+        if (await tp.isVisible('#empire-pop')) throw new Error(`ett tryck intill ${want} öppnade valmenyn i stället för staten`);
+        const title = await detailTitle();
+        if (!title.includes(want)) throw new Error(`ett tryck intill ${want} öppnade "${title}"`);
+        await closeDetail();
+      }
+
+      // 2. Kaffa: kortet står över nedre delen, och kartan har flyttats så att romben syns ovanför det (inte under knapparna till höger)
+      await fresh();
+      const kaffa = await where('kungariket-kaffa');
+      if (!kaffa) throw new Error('Kaffa syns inte år 1700');
+      await tp.touchscreen.tap(kaffa.x, kaffa.y);
+      await tp.waitForSelector('#detail:not([hidden]) h3', { timeout: T.step });
+      await tp.waitForTimeout(900); // arket lägger sig och kartan flyttas
+      const after = await where('kungariket-kaffa');
+      const sheetTop = await tp.evaluate(() => document.getElementById('detail').getBoundingClientRect().top);
+      if (!(after.y < sheetTop - 8)) throw new Error(`romben ligger under kortet: y ${Math.round(after.y)}, kortets överkant ${Math.round(sheetTop)}`);
+      if (after.x < 20 || after.x > 400 - 90) throw new Error(`romben ligger under knapparna till höger eller utanför: x ${Math.round(after.x)}`);
+      await closeDetail();
+
+      // 3. Tipset över en romb säger statens namn och årtal (inte bara "Tryck på en stat")
+      await fresh();
+      const now = await where('kungariket-kaffa');
+      await tp.mouse.move(now.x - 20, now.y - 20);
+      await tp.mouse.move(now.x, now.y, { steps: 4 });
+      await tp.waitForFunction(() => { const t = document.getElementById('empire-area-tip'); return t && !t.hidden && /Kaffa/.test(t.textContent) && /1390/.test(t.textContent); }, null, { timeout: T.step });
+
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll i 400 px');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `Dahomey och Benin (${Math.round(apart)} px isär) väljs direkt, Kaffas romb ligger ovanför kortet (y ${Math.round(after.y)} mot kortets ${Math.round(sheetTop)}) och tipset säger namn och årtal`;
+    } finally {
+      try {
+        await tp.unroute(/\/js\/main\.js(\?.*)?$/).catch(() => {});
+        if (await tp.isVisible('#detail [data-close]')) await tp.click('#detail [data-close]');
+      } finally {
+        await tctx.close();
+      }
+    }
+  });
+
   await check('platskortets händelselista: stängt förval, tangentbord och eget sessionsval per plats (#2552)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
