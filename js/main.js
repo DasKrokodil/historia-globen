@@ -1207,6 +1207,9 @@ async function start() {
     say(text, 'dela', { priority: 1, immediate: true });
     if (kind === 'copied') app.linkNotice.showText(text, { ms: SHARE_NOTICE_MS, announce: false });
   }));
+  // PROTOTYP (prototyp/stora-grepp-ny-start): "Ögonblicket först", ny startupplevelse i js/ui/forsta-minuten.js
+  Object.assign(app, { timeline, layers, ff, panel });
+  import('./ui/forsta-minuten.js').then(m => m.mount(app)).catch(err => console.warn('Första minuten kunde inte starta', err));
 }
 
 

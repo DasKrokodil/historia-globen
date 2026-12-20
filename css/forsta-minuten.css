@@ -1,0 +1,222 @@
+/* PROTOTYP (prototyp/stora-grepp-ny-start): "Ögonblicket först". Bara befintliga färg- och typsnittsvariabler. */
+
+/* ---- Vad som göms i varje steg -------------------------------------------- */
+.app[class*="fm-"] .masthead, .app[class*="fm-"] .top-actions, .app[class*="fm-"] #funfact, .app[class*="fm-"] #ff-tab,
+.app[class*="fm-"] .timebar, .app[class*="fm-"] #labels, .app[class*="fm-"] #panel, .app[class*="fm-"] #detail {
+  transition: opacity .6s ease, transform .6s ease;
+}
+.app.fm-s-deck .masthead, .app.fm-s-travel .masthead,
+.app.fm-s-deck .top-actions, .app.fm-s-travel .top-actions, .app.fm-s-drag .top-actions,
+.app.fm-s-deck .timebar, .app.fm-s-travel .timebar,
+.app.fm-s-deck #funfact, .app.fm-s-travel #funfact, .app.fm-s-drag #funfact,
+.app.fm-s-deck #ff-tab, .app.fm-s-travel #ff-tab, .app.fm-s-drag #ff-tab,
+.app.fm-s-deck #labels, .app.fm-s-travel #labels,
+.app.fm-s-deck #panel, .app.fm-s-travel #panel, .app.fm-s-drag #panel,
+.app.fm-s-deck #detail, .app.fm-s-travel #detail, .app.fm-s-drag #detail {
+  opacity: 0 !important; pointer-events: none !important; visibility: hidden;
+}
+/* Startdäcket: globen lyfts upp så att den syns ovanför korten */
+#globe-canvas { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.app.fm-s-deck #globe-canvas { transform: translateY(-17vh) scale(.86); }
+.app.fm-punching #globe-canvas { transform: translateY(-15vh); }
+.app.fm-punching ~ .fm .fm-odometer, body:has(.app.fm-punching) .fm-odometer { top: 14px; }
+body:has(.app.fm-punching) .fm-odo-year { font-size: clamp(40px, 6vw, 64px); }
+/* Efter introt: lugnare startbild. Dagens citat flyttas ut (designgranskningens punkt 7) och Visste du? börjar hopfällt. */
+.app.fm-calm .masthead .quote-strip { display: none !important; }
+/* I steget "dra själv" syns bara årtalet och tidsraden; citatet och underrubriken göms */
+.app.fm-s-drag .masthead .quote-strip, .app.fm-s-drag .masthead .just-nu, .app.fm-s-drag .masthead .jump-back { display: none !important; }
+/* Hela gränssnittet tonar in när introt är slut */
+.app.fm-reveal .top-actions, .app.fm-reveal .masthead, .app.fm-reveal .timebar { animation: fm-rise .9s ease both; }
+.app.fm-reveal .top-actions { animation-delay: .15s; }
+@keyframes fm-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.fm { position: fixed; inset: 0; z-index: 40; pointer-events: none; font-family: var(--f-body); color: var(--parchment); }
+.fm > * { pointer-events: auto; }
+.fm, .fm *, .fm-proto { box-sizing: border-box; }
+.fm .fm-pin { pointer-events: none; }
+
+.fm-eyebrow { margin: 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.fm-brand { position: absolute; top: 18px; left: 20px; }
+.fm-brand .fm-eyebrow { font-family: var(--f-display); font-size: 22px; letter-spacing: 0; text-transform: none; color: var(--parchment); }
+
+.fm-skip { position: absolute; top: 14px; right: 16px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--control-line);
+  background: color-mix(in srgb, var(--night) 70%, transparent); color: var(--parchment); font: 500 14px var(--f-body); cursor: pointer; }
+.fm-skip:hover { border-color: var(--brass); }
+
+/* ---- 1. Startdäcket --------------------------------------------------------- */
+.fm-deck { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); width: min(940px, calc(100vw - 32px));
+  padding: 22px 24px 16px; border-radius: 18px; background: color-mix(in srgb, var(--night-2) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, var(--line)); box-shadow: 0 20px 60px rgba(0,0,0,.55); animation: fm-up .7s ease both; }
+@keyframes fm-up { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.fm-title { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 36px; line-height: 1.05; color: var(--parchment); }
+.fm-deck-head { display: flex; align-items: baseline; gap: 8px 22px; flex-wrap: wrap; margin-bottom: 14px; }
+.fm-deck-head .fm-lead { margin: 0; flex: 1 1 320px; }
+.fm-lead { margin: 6px 0 16px; font-size: 16px; line-height: 1.45; color: var(--parchment-dim); max-width: 60ch; }
+.fm-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.fm-cards.fm-n2 { grid-template-columns: repeat(2, 1fr); }
+.fm-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; cursor: pointer; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--night-3); color: var(--parchment); font: inherit; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.fm-card:hover, .fm-card:focus-visible { transform: translateY(-3px); border-color: var(--brass); box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+.fm-card:focus-visible { outline: 3px solid var(--brass-light); outline-offset: 2px; }
+.fm-pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 112px; }
+.fm-img { position: relative; display: block; overflow: hidden; background: var(--night); }
+.fm-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fm-img-none { background: linear-gradient(135deg, var(--night-3), var(--ocean)); }
+.fm-ill { position: absolute; left: 6px; bottom: 6px; padding: 2px 6px; border-radius: 4px; background: rgba(11,18,25,.82); color: var(--parchment);
+  font: 500 10px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.fm-amp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--brass); color: var(--night); font: 400 24px/1 var(--f-display); box-shadow: 0 0 0 4px var(--night-3); }
+.fm-card-body { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 14px; }
+.fm-card-year { font: 500 13px var(--f-mono); color: var(--brass); }
+.fm-card-a { font-family: var(--f-display); font-size: 20px; line-height: 1.15; }
+.fm-card-b { font-size: 15px; line-height: 1.3; color: var(--parchment); }
+.fm-same { color: var(--parchment-dim); font-style: italic; }
+.fm-deck-foot { display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; margin-top: 12px; }
+.fm-link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--brass-light); font: 500 15px var(--f-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- 2. Resan ------------------------------------------------------------------- */
+.fm-odometer { position: absolute; left: 50%; top: 9vh; transform: translateX(-50%); pointer-events: none; text-align: center; transition: top .6s ease; }
+.fm-odo-year { transition: font-size .6s ease; }
+.fm-odo-year { font-family: var(--f-display); font-size: clamp(56px, 11vw, 120px); line-height: 1; color: var(--parchment);
+  text-shadow: 0 4px 30px rgba(0,0,0,.7); font-variant-numeric: tabular-nums; }
+.fm-odometer.fm-landed .fm-odo-year { color: var(--brass-light); transition: color .4s, font-size .6s; }
+.fm-pin { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .5s; will-change: transform; }
+.fm-pin.fm-in { opacity: 1; }
+.fm-pin.fm-behind { opacity: .0; }
+.fm-pin-dot { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--brass);
+  box-shadow: 0 0 0 4px rgba(214,176,106,.35), 0 0 22px 6px rgba(214,176,106,.55); animation: fm-pulse 1.8s ease-out infinite; }
+@keyframes fm-pulse { 0% { box-shadow: 0 0 0 0 rgba(214,176,106,.7), 0 0 22px 6px rgba(214,176,106,.5); } 100% { box-shadow: 0 0 0 22px rgba(214,176,106,0), 0 0 22px 6px rgba(214,176,106,.5); } }
+.fm-pin-card { position: absolute; left: 18px; top: -32px; display: flex; gap: 10px; align-items: center; width: max-content; max-width: 300px;
+  padding: 6px 12px 6px 6px; border-radius: 12px; background: var(--parchment); color: var(--night); box-shadow: 0 8px 26px rgba(0,0,0,.5); }
+.fm-pin-img { width: 52px; height: 52px; border-radius: 8px; flex: none; }
+.fm-pin-img .fm-ill { display: none; }
+.fm-pin-text { display: flex; flex-direction: column; }
+.fm-pin-title { font-family: var(--f-display); font-size: 18px; line-height: 1.1; }
+.fm-pin-meta { font: 12px var(--f-mono); color: #4a3d28; margin-top: 2px; }
+
+.fm-punch { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); width: min(720px, calc(100vw - 32px));
+  padding: 20px 24px 16px; border-radius: 18px; background: var(--parchment); color: var(--night); box-shadow: 0 20px 60px rgba(0,0,0,.55); animation: fm-up .6s ease both; }
+.fm-punch .fm-eyebrow { color: #6d531f; }
+.fm-punch-text { margin: 8px 0 10px; font-family: var(--f-display); font-size: 26px; line-height: 1.25; }
+.fm-src { font-size: 14px; color: #3d3222; }
+.fm-src summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.fm-src ul { margin: 4px 0 6px; padding-left: 18px; }
+.fm-src a { color: #3d3222; }
+.fm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.fm-btn { min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid #8d7448; background: transparent; color: var(--night);
+  font: 600 16px var(--f-body); cursor: pointer; }
+.fm-btn.fm-primary { background: var(--night); color: var(--parchment); border-color: var(--night); }
+.fm-deck .fm-btn.fm-primary { background: var(--brass); color: var(--night); border-color: var(--brass); }
+.fm-btn:focus-visible { outline: 3px solid #4a2f00; outline-offset: 2px; }
+
+/* ---- 3. Dra själv ----------------------------------------------------------------- */
+.fm-coach { position: absolute; left: 0; bottom: 140px; width: min(360px, calc(100vw - 16px)); padding: 14px 16px 12px; border-radius: 14px;
+  background: var(--parchment); color: var(--night); box-shadow: 0 14px 40px rgba(0,0,0,.55); animation: fm-fade .5s ease both; }
+@keyframes fm-fade { from { opacity: 0; } to { opacity: 1; } }
+.fm-coach::after { content: ""; position: absolute; left: calc(var(--hand-x, 50%) - 9px); bottom: -9px; width: 18px; height: 18px; background: var(--parchment); transform: rotate(45deg); }
+.fm-coach-text { margin: 0; font-size: 17px; line-height: 1.35; font-weight: 500; }
+.fm-count { margin: 8px 0 0; font: 500 14px var(--f-mono); color: #6d531f; }
+.fm-hand { position: absolute; left: calc(var(--hand-x, 50%) - 14px); bottom: -58px; width: 28px; height: 28px; border-radius: 50%;
+  border: 3px solid var(--brass-light); animation: fm-swipe 1.8s ease-in-out infinite; pointer-events: none; }
+@keyframes fm-swipe { 0%, 100% { transform: translateX(-34px); opacity: .2; } 50% { transform: translateX(34px); opacity: 1; } }
+
+.fm-toast { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); margin: 0;
+  padding: 14px 44px 14px 16px; border-radius: 12px; background: var(--parchment); color: var(--night); font-size: 16px; line-height: 1.4;
+  box-shadow: 0 14px 40px rgba(0,0,0,.5); animation: fm-fade .5s ease both; }
+.fm-toast-x { position: absolute; right: 4px; top: 4px; width: 40px; height: 40px; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--night); }
+
+/* ---- 4. Andra besöket ----------------------------------------------------------------- */
+.fm-back { position: absolute; left: 50%; bottom: 128px; transform: translateX(-50%); width: min(760px, calc(100vw - 24px)); padding: 12px 14px 14px;
+  border-radius: 16px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid color-mix(in srgb, var(--brass) 40%, var(--line));
+  box-shadow: 0 16px 44px rgba(0,0,0,.55); animation: fm-up .6s ease both; }
+.fm-back-head { display: flex; align-items: center; gap: 12px; }
+.fm-back-title { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 24px; }
+.fm-seen { font: 12px var(--f-mono); color: var(--brass); margin-left: auto; }
+.fm-x { width: 44px; height: 44px; border: 0; background: none; color: var(--parchment); font-size: 24px; cursor: pointer; }
+.fm-back-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; margin-top: 6px; }
+.fm-back-row:has(> :only-child) { grid-template-columns: 1fr; }
+.fm-back-opt { display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 8px 12px; text-align: left; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--night-3); color: var(--parchment); font: inherit; cursor: pointer; }
+.fm-back-opt:hover, .fm-back-opt:focus-visible { border-color: var(--brass); }
+.fm-continue { flex-direction: column; align-items: flex-start; justify-content: center; }
+.fm-mini { width: 48px; height: 48px; border-radius: 8px; flex: none; }
+.fm-mini .fm-ill { display: none; }
+.fm-opt-text { display: flex; flex-direction: column; }
+.fm-opt-k { font: 500 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.fm-opt-v { font-size: 15px; line-height: 1.3; }
+.app.fm-has-back #funfact, .app.fm-has-back #ff-tab { visibility: hidden; }
+
+/* ---- 5. Klassrummet (projektor) -------------------------------------------------------- */
+.fm-klass-intro { width: min(860px, calc(100vw - 32px)); bottom: 50%; transform: translate(-50%, 50%); animation: none; text-align: left; }
+.fm-klass-body .fm-title { font-size: clamp(38px, 4.2vw, 64px); }
+.fm-klass-body .fm-lead { font-size: clamp(17px, 1.6vw, 24px); }
+.fm-klass-body .fm-punch { width: min(980px, calc(100vw - 32px)); }
+.fm-klass-body .fm-punch-text { font-size: clamp(26px, 2.6vw, 40px); }
+.fm-klass-body .fm-eyebrow { font-size: clamp(12px, 1vw, 16px); }
+.fm-klass-body .fm-pin-title { font-size: clamp(18px, 1.6vw, 28px); }
+.fm-klass-body .fm-pin-meta { font-size: clamp(12px, 1vw, 16px); }
+.fm-klass-body .fm-pin-img { width: clamp(52px, 5vw, 84px); height: clamp(52px, 5vw, 84px); }
+.fm-klass-body .fm-pin-card { max-width: 420px; }
+.fm-q-event { margin: 6px 0 0; font-family: var(--f-display); font-size: clamp(30px, 3vw, 48px); line-height: 1.1; }
+.fm-q-place { margin: 2px 0 6px; font: clamp(13px, 1.1vw, 18px) var(--f-mono); color: #4a3d28; }
+.fm-question .fm-punch-text { font-family: var(--f-body); font-weight: 600; color: #6d531f; font-size: clamp(18px, 1.8vw, 28px); }
+.fm-keys { margin: 10px 0 0; font: 13px var(--f-mono); color: var(--parchment-dim); }
+.fm-klass-body .fm-proto { display: none; }
+
+/* ---- Elevlänken: större och lugnare --------------------------------------------------- */
+.app.fm-aud-elev ~ .fm .fm-title, .fm-aud-elev .fm-title { font-size: 44px; }
+body:has(.app.fm-aud-elev) .fm-card-a { font-size: 24px; }
+body:has(.app.fm-aud-elev) .fm-pair { height: 170px; }
+body:has(.app.fm-aud-elev) .fm-punch-text { font-size: 28px; }
+body:has(.app.fm-aud-elev) .fm-coach-text { font-size: 19px; }
+
+/* ---- Prototypens remsa: en liten flik nere till vänster som fälls ut ------------------------- */
+.fm-proto { position: fixed; right: 8px; bottom: 8px; z-index: 60; border-radius: 8px; background: #5a1f16; color: #fff; font: 11px var(--f-mono); max-width: calc(100vw - 16px); }
+.fm-proto summary { cursor: pointer; padding: 4px 8px; font-weight: 700; letter-spacing: .1em; list-style: none; }
+.fm-proto summary::after { content: " ▸"; }
+.fm-proto[open] summary::after { content: " ▾"; }
+.fm-proto nav { display: flex; flex-direction: column; padding: 0 4px 6px; }
+.fm-proto a { color: #ffe3c4; padding: 6px; }
+/* ---- Mobil (smal skärm) -------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .fm-brand { top: 14px; left: 14px; }
+  .fm-brand .fm-eyebrow { font-size: 19px; }
+  .fm-skip { top: 8px; right: 8px; font-size: 13px; padding: 0 12px; }
+  .fm-deck { bottom: 18px; padding: 16px 14px 8px; border-radius: 16px; max-height: calc(100dvh - 210px); overflow-y: auto; }
+  .fm-title { font-size: 30px; }
+  .fm-lead { font-size: 15px; margin-bottom: 12px; }
+  .fm-cards, .fm-cards.fm-n2 { grid-template-columns: 1fr; gap: 8px; }
+  .fm-card { flex-direction: row; min-height: 84px; }
+  .fm-pair { width: 128px; height: auto; min-height: 84px; flex: none; }
+  .fm-amp { width: 28px; height: 28px; font-size: 17px; box-shadow: 0 0 0 3px var(--night-3); }
+  .fm-ill { font-size: 8px; padding: 1px 4px; left: 3px; bottom: 3px; }
+  .fm-card-body { padding: 8px 10px; justify-content: center; }
+  .fm-card-a { font-size: 17px; }
+  .fm-card-b { font-size: 13.5px; }
+  .fm-deck-foot { margin-top: 4px; }
+  body:has(.app.fm-aud-elev) .fm-pair { height: auto; width: 150px; min-height: 110px; }
+  body:has(.app.fm-aud-elev) .fm-card-a { font-size: 20px; }
+  body:has(.app.fm-aud-elev) .fm-title { font-size: 34px; }
+  .fm-klass-intro { bottom: 18px; transform: translateX(-50%); }
+  .fm-odometer { top: 64px; }
+  .fm-punch { bottom: 18px; padding: 16px 16px 12px; }
+  .fm-punch-text { font-size: 21px; }
+  body:has(.app.fm-aud-elev) .fm-punch-text { font-size: 22px; }
+  .fm-actions { justify-content: stretch; }
+  .fm-actions .fm-btn { flex: 1 1 auto; }
+  .fm-pin-card { max-width: min(220px, 58vw); top: -26px; padding: 4px 10px 4px 4px; }
+  .fm-pin-img { width: 40px; height: 40px; }
+  .fm-pin-title { font-size: 15px; }
+  .fm-pin-meta { font-size: 11px; }
+  .fm-back { bottom: 176px; padding: 8px 10px 10px; }
+  .fm-back-opt { min-height: 56px; }
+  .fm-seen { display: none; }
+  .fm-back-row { grid-template-columns: 1fr; }
+  .fm-back-title { font-size: 20px; }
+  .fm-toast { top: 84px; }
+  .fm-proto { bottom: auto; top: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-pin-dot, .fm-hand { animation: none; }
+  .fm-deck, .fm-punch, .fm-back { animation: none; }
+}

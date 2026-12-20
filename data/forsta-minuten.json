@@ -1,0 +1,88 @@
+{
+  "schema": "historia-globen/forsta-minuten@0-prototyp",
+  "note": "PROTOTYP (gren prototyp/stora-grepp-ny-start). Bara urval och gränssnittstext. Alla fakta, årtal, platser, bilder och källor hämtas ur funfacts.json, events.json och sources.json. Texterna här är bara på svenska; de fyra andra språken krävs innan något byggs på riktigt.",
+  "decks": {
+    "vuxen": [
+      "mammut-pyramid",
+      "angkor-cahokia",
+      "www-berlinmuren",
+      "genji-vinland",
+      "taj-harvard",
+      "nintendo-eiffel",
+      "stora-zimbabwe-cahokia",
+      "machu-picchu-moai",
+      "ghana-sputnik"
+    ],
+    "elev": [
+      "mammut-pyramid",
+      "nintendo-eiffel",
+      "machu-picchu-moai",
+      "stonehenge-saqqaq",
+      "angkor-cahokia",
+      "www-berlinmuren"
+    ],
+    "klass": [
+      "mammut-pyramid",
+      "stonehenge-saqqaq",
+      "angkor-cahokia",
+      "machu-picchu-moai",
+      "nintendo-eiffel"
+    ]
+  },
+  "texts": {
+    "vuxen": {
+      "eyebrow": "Historia-globen",
+      "title": "Vad hände samtidigt?",
+      "lead": "Välj ett ögonblick. Globen reser dit och visar vad som hände på två ställen i världen samma tid.",
+      "self": "Jag vill dra i tiden själv",
+      "teacher": "Visa för en klass",
+      "skip": "Hoppa över",
+      "again": "Ett ögonblick till",
+      "drag": "Nu drar jag själv",
+      "punchEyebrow": "Samtidigt",
+      "sources": "Källor",
+      "coach": "Dra i mässingshandtaget. Varje prick på globen är något som händer just då.",
+      "count": "{n} händelser pågår år {year}",
+      "unlocked": "Nu reser du själv. Fler sätt att utforska finns uppe till höger. Samtidigt listar allt som händer året du står på.",
+      "backTitle": "Välkommen tillbaka",
+      "backLast": "Förra gången stod du på {year}",
+      "backContinue": "Fortsätt där",
+      "backDaily": "Dagens ögonblick",
+      "backSeen": "Du har sett {n} av {total} ögonblick"
+    },
+    "elev": {
+      "eyebrow": "Historia-globen",
+      "title": "Tryck på en bild!",
+      "lead": "Globen reser bakåt i tiden. Du får se två saker som hände samtidigt på olika ställen.",
+      "self": "Jag vill styra tiden själv",
+      "skip": "Hoppa över",
+      "again": "En till!",
+      "drag": "Nu vill jag styra",
+      "punchEyebrow": "Samtidigt!",
+      "sources": "Var kommer det här ifrån?",
+      "coach": "Dra i den gula knappen åt sidan. Då reser du i tiden.",
+      "count": "{n} saker händer år {year}",
+      "unlocked": "Bra! Nu kan du resa själv. Knapparna uppe till höger har mer."
+    },
+    "klass": {
+      "eyebrow": "Klassrumsstart",
+      "title": "Samtidigt: gissa och se",
+      "lead": "Globen visar en händelse. Klassen gissar vad som hände någon annanstans i världen samtidigt. Tryck på mellanslag för att visa svaret.",
+      "start": "Starta",
+      "question": "Vad hände någon annanstans i världen ungefär samtidigt?",
+      "reveal": "Visa svaret",
+      "next": "Nästa ögonblick",
+      "done": "Klart! Utforska fritt",
+      "progress": "{n} av {total}",
+      "keys": "Mellanslag: nästa · Esc: avsluta"
+    },
+    "proto": {
+      "tag": "PROTOTYP",
+      "first": "Visa som första besöket",
+      "return": "Visa som andra besöket",
+      "child": "Elevlänk",
+      "class": "Projektorläge",
+      "sketch": "SKISS"
+    }
+  }
+}
