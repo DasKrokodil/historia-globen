@@ -3534,7 +3534,6 @@ async function run(browser, vp) {
       }
       await fp.goto(`${BASE}?lang=sv`);
       await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-<<<<<<< HEAD
       const syns = () => fp.evaluate(() => {
         const vis = id => { const e = document.getElementById(id); if (!e || e.hidden) return false; const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && cs.display !== 'none' && e.getClientRects().length > 0; };
         return { kort: vis('funfact'), flik: vis('ff-tab'), jamfor: document.getElementById('app').classList.contains('comparing') };
@@ -3562,20 +3561,6 @@ async function run(browser, vp) {
       const efter = await syns();
       if (efter.kort !== fore.kort || efter.flik !== fore.flik) throw new Error(`Visste du?-kortet kom inte tillbaka oförändrat: före ${JSON.stringify(fore)}, efter ${JSON.stringify(efter)}`);
       return `kort ${fore.kort ? 'öppet' : 'som flik'} före, dolt under jämförelsen, tillbaka efteråt`;
-=======
-      await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0 && getComputedStyle(document.getElementById('ff-min')).display !== 'none'; }, null, { timeout: T.step });
-      await vantaAnimationer(fp);
-      const m = await fp.evaluate(() => {
-        const b = document.getElementById('ff-min'), cs = getComputedStyle(b);
-        return { text: b.textContent.trim(), color: cs.color, fill: cs.backgroundColor, card: getComputedStyle(document.getElementById('funfact')).backgroundColor };
-      });
-      const nums = str => (str.match(/-?[\d.]+/g) ?? []).map(Number);
-      const kort = nums(m.card).slice(0, 3), fyll = nums(m.fill), skrift = nums(m.color).slice(0, 3);
-      const botten = blanda(fyll.slice(0, 3), kort, fyll.length > 3 ? fyll[3] : 1);
-      const c = kontrast(skrift, botten);
-      if (c < 4.5) throw new Error(`"${m.text}" (${m.color} mot ${m.fill} över ${m.card}) har kontrasten ${c.toFixed(2)}:1, under 4,5:1`);
-      return `"${m.text}": ${c.toFixed(1)}:1`;
->>>>>>> origin/main
     } finally { await fp.close(); }
   });
 
@@ -3591,36 +3576,6 @@ async function run(browser, vp) {
       }
       await fp.goto(`${BASE}?lang=sv`);
       await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      const syns = () => fp.evaluate(() => {
-        const vis = id => { const e = document.getElementById(id); if (!e || e.hidden) return false; const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && cs.display !== 'none' && e.getClientRects().length > 0; };
-        return { kort: vis('funfact'), flik: vis('ff-tab'), jamfor: document.getElementById('app').classList.contains('comparing') };
-      });
-      await fp.waitForFunction(() => { const f = document.getElementById('funfact'), t = document.getElementById('ff-tab'); return (f && !f.hidden && f.getClientRects().length > 0) || (t && !t.hidden && t.getClientRects().length > 0); }, null, { timeout: T.step });
-      await vantaAnimationer(fp);
-      const fore = await syns();
-      if (!fore.kort && !fore.flik) throw new Error(`Visste du?-kortet syns inte innan jämförelsen: ${JSON.stringify(fore)}`);
-      if (mobil) { await fp.click('#more-toggle'); await fp.waitForSelector('#btn-compare', { state: 'visible', timeout: T.step }); }
-      await fp.click('#btn-compare');
-      await fp.waitForSelector('#compare-bar', { state: 'visible', timeout: T.step });
-      await fp.waitForFunction(() => document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step });
-      const under = await syns();
-      if (under.kort || under.flik) throw new Error(`Visste du?-kortet syns i läget Jämför: ${JSON.stringify(under)}`);
-      // Stegknapparna får inget kort under sig: inget element från kortet ligger i tabbordningen eller svarar på tryck mitt över knapparna
-      const tryck = await fp.evaluate(() => {
-        const play = document.getElementById('btn-play');
-        if (!play) return { ok: true, skal: 'ingen spelknapp' };
-        const r = play.getBoundingClientRect(), el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-        return { ok: !el?.closest('#funfact, #ff-tab'), skal: el ? `${el.tagName}#${el.id}` : 'inget' };
-      });
-      if (!tryck.ok) throw new Error(`ett kort från Visste du? ligger över stegknapparna i läget Jämför (${tryck.skal})`);
-      await fp.click('#compare-exit');
-      await fp.waitForFunction(() => !document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step });
-      const efter = await syns();
-      if (efter.kort !== fore.kort || efter.flik !== fore.flik) throw new Error(`Visste du?-kortet kom inte tillbaka oförändrat: före ${JSON.stringify(fore)}, efter ${JSON.stringify(efter)}`);
-      return `kort ${fore.kort ? 'öppet' : 'som flik'} före, dolt under jämförelsen, tillbaka efteråt`;
-    } finally { await fp.close(); }
-  });
-
       await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0 && getComputedStyle(document.getElementById('ff-min')).display !== 'none'; }, null, { timeout: T.step });
       await vantaAnimationer(fp);
       const m = await fp.evaluate(() => {
