@@ -1,0 +1,113 @@
+{
+ "enhet": "iphone13",
+ "språk": "es",
+ "frö": 2,
+ "jitter": 8,
+ "handlingar": 18,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 129,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 24,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.glabel \"Los círculos de piedra de Senegambia, 30\"",
+    "tacks_av": "div.tour-foot \"Salir del recorrido\"",
+    "rutor": "238×24"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Carlomagno es coronado emperador, 25 de \"",
+    "tacks_av": "div.tour-head \"Paso 2 de 6 Escuchar ×\"",
+    "rutor": "359×24"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 2 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 acontecimientos cercanos: 1 acontecimi\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 acontecimie\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"3 acontecimientos cercanos: 1 acontecimi\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.glabel \"Los círculos de piedra de Senegambia, 30\"",
+    "storlek": "238×24"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Carlomagno es coronado emperador, 25 de \"",
+    "storlek": "359×24"
+   },
+   {
+    "knapp": "button.step.time-locked \"100 años hacia atrás\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 años hacia atrás\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 año hacia atrás\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button#btn-play.play.time-locked \"Continuar\"",
+    "storlek": "45×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"1 año hacia delante\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"10 años hacia delante\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button.step.time-locked \"100 años hacia delante\"",
+    "storlek": "41×34"
+   },
+   {
+    "knapp": "button#btn-speed.step.speed \"Velocidad de reproducción: 25 años/s. Pu\"",
+    "storlek": "50×34"
+   },
+   {
+    "knapp": "summary \"Leyenda\"",
+    "storlek": "56×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel \"Los círculos de piedra de Senegambia, 30\"",
+    "b": "section#tour-card.tour-card \"Paso 2 de 6 Escuchar × ¿Cómo lo sabemos?\"",
+    "yta": 5701
+   },
+   {
+    "a": "button.glabel \"Los círculos de piedra de Senegambia, 30\"",
+    "b": "div#tour-bar.tour-bar \"Seguir leyendo ↓ Continuar con una tarea\"",
+    "yta": 5414
+   },
+   {
+    "a": "button.glabel.glabel-near \"Carlomagno es coronado emperador, 25 de \"",
+    "b": "section#tour-card.tour-card \"Paso 2 de 6 Escuchar × ¿Cómo lo sabemos?\"",
+    "yta": 8471
+   }
+  ],
+  "fri_glob_procent": 24
+ }
+}

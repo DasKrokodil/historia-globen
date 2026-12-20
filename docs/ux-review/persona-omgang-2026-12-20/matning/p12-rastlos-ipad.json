@@ -1,0 +1,38 @@
+{
+ "enhet": "ipad",
+ "språk": "sv",
+ "frö": 3,
+ "jitter": 8,
+ "handlingar": 68,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 370,
+ "sista_mått": {
+  "vyn": "810×1080",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 41,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [],
+  "sma": [
+   {
+    "knapp": "button#ff-min.ff-min \"Hide the “Did you know?” card\"",
+    "storlek": "48×26"
+   },
+   {
+    "knapp": "button.level-btn.is-door \"←Before 3000 BC\"",
+    "storlek": "133×32"
+   },
+   {
+    "knapp": "button.level-btn \"3000 BC to today\"",
+    "storlek": "125×32"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 39
+ }
+}

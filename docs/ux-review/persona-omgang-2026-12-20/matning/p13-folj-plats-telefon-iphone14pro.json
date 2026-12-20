@@ -1,0 +1,58 @@
+{
+ "enhet": "iphone14pro",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 8,
+ "handlingar": 27,
+ "möjliga_döda_klick": 3,
+ "konsolfel": 0,
+ "tid_s": 301,
+ "sista_mått": {
+  "vyn": "393×660",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 18,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [],
+  "sma": [
+   {
+    "knapp": "button.qs-fold \"Visa Dagens citat\"",
+    "storlek": "109×28"
+   },
+   {
+    "knapp": "button.qs-close \"Dölj Dagens citat (finns kvar i Mer)\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "storlek": "42×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "storlek": "42×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "storlek": "42×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "storlek": "42×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "storlek": "42×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "storlek": "42×44"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 67
+ }
+}

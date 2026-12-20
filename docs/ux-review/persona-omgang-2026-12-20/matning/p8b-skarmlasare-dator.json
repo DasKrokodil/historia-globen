@@ -1,0 +1,83 @@
+{
+ "enhet": "dator",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 0,
+ "handlingar": 11,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 110,
+ "sista_mått": {
+  "vyn": "1440×900",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 39,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 religiös hä\"",
+    "tacks_av": "img",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 händelse i \"",
+    "tacks_av": "footer.timebar \"Turen: Hur vet vi det här? Sex saker mån\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Stora moskén i Córdoba byggs, 785–787: h\"",
+    "tacks_av": "div.tick.lvl3 \"1250\"",
+    "rutor": "282×24"
+   },
+   {
+    "knapp": "button.glabel \"Vattengraven i Levänluhta, cirka 300–800\"",
+    "tacks_av": "div.top-actions \"Avsluta presentationsläge SV SvenskaEngl\"",
+    "rutor": "174×24"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "p#tour-progress.tour-progress \"Steg 2 av 6\"",
+    "storlek": "11 px",
+    "text": "Steg 2 av 6"
+   },
+   {
+    "var": "h2#tour-name.tour-name \"Hur vet vi det här? Sex saker många tror\"",
+    "storlek": "11.5 px",
+    "text": "Hur vet vi det här? Sex saker "
+   },
+   {
+    "var": "p#tour-chapter.tour-chapter \"Gamla bilder, nya berättelser\"",
+    "storlek": "11 px",
+    "text": "Gamla bilder, nya berättelser"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel.glabel-near \"Stora moskén i Córdoba byggs, 785–787: h\"",
+    "b": "footer.timebar \"Turen: Hur vet vi det här? Sex saker mån\"",
+    "yta": 6771
+   },
+   {
+    "a": "button.glabel.glabel-near \"Karl den store kröns till kejsare, 25 de\"",
+    "b": "section#detail.detail.detail-card \"Om händelsen\"",
+    "yta": 2904
+   },
+   {
+    "a": "section#detail.detail.detail-card \"Om händelsen\"",
+    "b": "footer.timebar \"Turen: Hur vet vi det här? Sex saker mån\"",
+    "yta": 9485
+   }
+  ],
+  "fri_glob_procent": 40
+ }
+}

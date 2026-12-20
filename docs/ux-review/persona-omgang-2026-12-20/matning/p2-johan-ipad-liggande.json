@@ -1,0 +1,88 @@
+{
+ "enhet": "ipad-liggande",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 8,
+ "handlingar": 13,
+ "möjliga_döda_klick": 2,
+ "konsolfel": 0,
+ "tid_s": 120,
+ "sista_mått": {
+  "vyn": "1080×810",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 39,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "a.qs-source \"Källa\"",
+    "tacks_av": "span.ff-cap \"Första världskrigetLäs mer ›\"",
+    "rutor": "44×24"
+   },
+   {
+    "knapp": "button.qs-toggle \"Visa originalet (engelska)\"",
+    "tacks_av": "span.ff-cap \"Första världskrigetLäs mer ›\"",
+    "rutor": "138×24"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.qs-close \"Dölj Dagens citat (finns kvar i Mer)\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "a.qs-source \"Källa\"",
+    "storlek": "44×24"
+   },
+   {
+    "knapp": "button.qs-toggle \"Visa originalet (engelska)\"",
+    "storlek": "138×24"
+   },
+   {
+    "knapp": "button#ff-min.ff-min \"Dölj Visste du?-kortet\"",
+    "storlek": "44×26"
+   },
+   {
+    "knapp": "button.level-btn.is-door \"←Före 3000 f.Kr.\"",
+    "storlek": "126×32"
+   },
+   {
+    "knapp": "button.level-btn \"3000 f.Kr.–i dag\"",
+    "storlek": "113×32"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "span.ff-year \"1914\"",
+    "storlek": "11 px",
+    "text": "1914"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "header.masthead \"Historia-globen Före 1914 Efter 1900-tal\"",
+    "b": "section#funfact.funfact.ff-has-pics \"Visste du?-kortet\"",
+    "yta": 51716
+   },
+   {
+    "a": "header.masthead \"Historia-globen Före 1914 Efter 1900-tal\"",
+    "b": "span.ff-cap \"Första världskrigetLäs mer ›\"",
+    "yta": 8397
+   },
+   {
+    "a": "header.masthead \"Historia-globen Före 1914 Efter 1900-tal\"",
+    "b": "span.ff-cap \"Porjus kraftverk tas i brukLäs mer ›\"",
+    "yta": 10277
+   },
+   {
+    "a": "header.masthead \"Historia-globen Före 1914 Efter 1900-tal\"",
+    "b": "span.ff-cap \"Panamakanalen öppnasLäs mer ›\"",
+    "yta": 10278
+   }
+  ],
+  "fri_glob_procent": 29
+ }
+}

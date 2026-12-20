@@ -1,0 +1,25 @@
+{
+ "enhet": "dator",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 0,
+ "handlingar": 21,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 17,
+ "tid_s": 211,
+ "sista_mått": {
+  "vyn": "1440×900",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 40,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [],
+  "sma": [],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 64
+ }
+}
