@@ -6335,6 +6335,58 @@ async function run(browser, vp) {
     }
   });
 
+  // #4244: Glöm mina inställningar i Inställningar: efter en bekräftelse rensas allt sidan har sparat i webbläsaren; Escape avbryter bara frågan
+  await check('Inställningar: Glöm mina inställningar frågar först, Escape avbryter och Ja rensar sparade val (#4244)', async () => {
+    const lp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.goto(`${BASE}?ny=4244`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const seed = () => lp.evaluate(() => {
+        localStorage.setItem('hg-calm', '1'); localStorage.setItem('hg-lang', 'en'); localStorage.setItem('historia-globen.forvarning', '[]'); localStorage.setItem('annan-sida', 'kvar');
+        sessionStorage.setItem('hg-citat-utfallt', '1'); sessionStorage.setItem('hg-layer-customize', '1');
+      });
+      const left = () => lp.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].filter(k => k.startsWith('hg-') || k.startsWith('historia-globen.')));
+      await seed();
+      if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle'); else await lp.click('#btn-more');
+      await lp.click('#btn-settings');
+      await lp.waitForSelector('#settings:not([hidden])', { timeout: T.step });
+      const knapp = lp.locator('#settings-forget');
+      await knapp.scrollIntoViewIfNeeded();
+      if ((await knapp.textContent()).trim() !== 'Glöm mina inställningar') throw new Error('knappen heter fel');
+      if (await lp.isVisible('#settings-forget-confirm')) throw new Error('bekräftelsen syns innan man tryckt');
+      await knapp.click();
+      await lp.waitForSelector('#settings-forget-confirm', { state: 'visible', timeout: T.step });
+      if (await lp.evaluate(() => document.activeElement?.id) !== 'settings-forget-no') throw new Error('fokus ligger inte på Avbryt');
+      if ((await left()).length < 5) throw new Error('något rensades redan före bekräftelsen');
+      // Escape avbryter frågan men lämnar Inställningar öppna, och inget rensas
+      await lp.keyboard.press('Escape');
+      await lp.waitForSelector('#settings-forget-confirm', { state: 'hidden', timeout: T.step });
+      if (await lp.isHidden('#settings')) throw new Error('Escape stängde Inställningar i stället för bara frågan');
+      if (await lp.evaluate(() => document.activeElement?.id) !== 'settings-forget') throw new Error('fokus gick inte tillbaka till knappen');
+      if ((await left()).length < 5) throw new Error('Escape rensade sparade val');
+      // Avbryt gör detsamma
+      await knapp.click();
+      await lp.click('#settings-forget-no');
+      if (await lp.isVisible('#settings-forget-confirm') || (await left()).length < 5) throw new Error('Avbryt avbröt inte');
+      // Ja: allt med hg- (och förvarningen) i båda lagringarna rensas, annat lämnas, och sidan laddas om
+      await knapp.click();
+      await Promise.all([lp.waitForNavigation({ timeout: T.load }), lp.click('#settings-forget-yes')]);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      // Sidan skriver själv några tips-nycklar vid start (hg-ff-…), så det som såddes ska vara borta, inte allt med prefixet
+      const kvar = (await left()).filter(k => ['hg-calm', 'hg-lang', 'historia-globen.forvarning', 'hg-citat-utfallt', 'hg-layer-customize'].includes(k));
+      if (kvar.length) throw new Error(`sparade nycklar kvar efter Ja: ${kvar.join(', ')}`);
+      if (await lp.evaluate(() => localStorage.getItem('annan-sida')) !== 'kvar') throw new Error('en nyckel som inte hör till sidan rensades');
+      return 'frågan först, Escape och Avbryt rensar inget, Ja rensar hg-nycklarna i båda lagringarna';
+    } finally {
+      await lp.close();
+    }
+  });
+
   // #1571: i händelsens faktaruta är noten en hopfälld rad med synlig rubrik, och källor, hur vi vet, status, kopiera och
   // rapportera ligger i ett hopfällt avsnitt Om uppgifterna med antal källor och status på raden.
   await check('faktarutan: noten och Om uppgifterna är hopfällda och öppnas med tangentbord (#1571)', async () => {
@@ -24920,6 +24972,8 @@ async function run(browser, vp) {
       }, stang: '#detail .detail-close', kryss: true },
       help: { dialog: true, oppna: p => klick(p, '#btn-help'), stang: '#help-close', kryss: true },
       settings: { dialog: true, oppna: p => klick(p, '#btn-settings'), stang: '#settings-close', kryss: true },
+      // Bekräftelsen Glöm mina inställningar (#4244): en egen yta inne i Inställningar; Escape stänger den först
+      'settings-forget': { oppna: async p => { await klick(p, '#btn-settings'); await p.locator('#settings-forget').scrollIntoViewIfNeeded(); await p.click('#settings-forget'); }, stang: '#settings-forget-no', kryss: true },
       about: { dialog: true, oppna: p => klick(p, '#btn-about'), stang: '#about-close', kryss: true },
       teacher: { dialog: true, oppna: lärare, stang: '#teacher-close', kryss: true },
       sources: { dialog: true, oppna: p => klick(p, '#btn-sources'), stang: '#sources-close' },

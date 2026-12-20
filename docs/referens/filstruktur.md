@@ -79,6 +79,7 @@ js/ui/cluster-list.js lista över en klunga som inte kan delas av zoom: ett tryc
 js/ui/focusmenu.js    fokusmenyn: välj ett krig, rike eller en religion att följa
 js/ui/thememenu.js   knappen Teman: kortlista över temana med namn, antal händelser och tidsspann; ett val startar temafokus (#3465)
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
+js/ui/forget.js       knappen Glöm mina inställningar i Inställningar: tar bort allt sidan sparat i webbläsaren (#4244)
 js/ui/layers.js       lagerväljaren: slå av och på lager
 js/ui/sheet.js        faktarutan som ark nedifrån i mobilen (litet, halvt, helt)
 js/ui/viewmenu.js     mobilmenyn Meny (Lager, Fokus, Turer, Platt vy, Kom igång, Källor, Hjälp, #530)

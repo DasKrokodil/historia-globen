@@ -1287,6 +1287,13 @@ body {
 .settings-rows { margin-top: 4px; }
 .settings-rows .layer-row { padding: 9px 6px; }
 .settings-rows .layer-subheading { margin: 10px 6px 2px; }
+.forget-note { margin: 2px 6px 6px; }
+.forget-row { margin: 0 6px; }
+.forget-row .chip-btn, .forget-actions .chip-btn { min-height: 44px; }
+.forget-confirm[hidden] { display: none; }
+.forget-confirm { margin: 10px 6px 4px; padding: 10px 12px; border: 1px solid var(--brass-deep); border-radius: 8px; }
+.forget-text { margin: 0 0 10px; font: 400 14px/1.5 var(--f-body); color: var(--parchment); }
+.forget-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 760px) { .settings-card { width: auto; } .settings-card .panel-x { min-width: 44px; min-height: 44px; } .settings-rows .layer-row { min-height: 44px; } }
 .teacher-intro, .teacher-text { margin: 8px 0 0; font: 400 13px/1.45 var(--f-body); color: var(--parchment-dim); }
 .teacher-section { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
