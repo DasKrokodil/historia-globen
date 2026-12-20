@@ -7761,6 +7761,21 @@
       }
     },
     {
+      "eventId": "janitsarkaren-upplos-1826",
+      "eventTitle": "Janitsarkåren upplöses",
+      "file": "images/events/janitsarkaren-upplos-1826.webp",
+      "kind": "historisk",
+      "credit": "Christoph Weigel d.ä. / Caspar Luyken / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-janitsarkaren-upplos-1826",
+        "title": "Welt-Galleria T085 – Christoph Weigel the Elder / Caspar Luyken (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Welt-Galleria_T085.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-20"
+      }
+    },
+    {
       "eventId": "jantar-mantar-jaipur",
       "eventTitle": "Observatoriet Jantar Mantar byggs i Jaipur",
       "file": "images/events/jantar-mantar-jaipur.webp",
@@ -9945,6 +9960,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:LanseAuxMeadows_LargeBuilding.JPG",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "lantingji-xu-orkidepaviljongen-353",
+      "eventTitle": "Förordet till Orkidépaviljongens dikter (Lantingji Xu)",
+      "file": "images/events/lantingji-xu-orkidepaviljongen-353.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-lantingji-xu-orkidepaviljongen-353",
+        "title": "LangTingXu 3rd 1 before Restration – copyst after Wang Xizhi (ACE 303-361) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:LangTingXu_3rd_1_before_Restration.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-20"
       }
     },
     {
@@ -16380,6 +16410,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:%DA%A9%D8%A7%D8%AE_%D8%B3%D9%88%D8%AE%D8%AA%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AD%D8%AA%D9%87.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "shaka-bygger-zuluriket",
+      "eventTitle": "Shaka bygger upp Zuluriket",
+      "file": "images/events/shaka-bygger-zuluriket.webp",
+      "kind": "historisk",
+      "credit": "William Owen / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-shaka-bygger-zuluriket",
+        "title": "Owen - Zoeloekryger – Willam Owen (1774 - 1857) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Owen_-_Zoeloekryger.png",
+        "license": "Public domain",
+        "checked": "2026-12-20"
       }
     },
     {

@@ -2339,8 +2339,8 @@ ALLT_KVAR_MAPP = 'data/utkast/hamta-kvar'
 ALLT_KVAR = [
     ('artbilder-1', ['--artbilder'], 'artbilder: rekonstruktioner och skulpturer av människoarter (#3728, del av #1877)'),
     ('huvudstader-sista', ['--huvudstader', 'kvar', '--stader', '--hela'], 'huvudstäder för de riken som ännu saknar dem (#3074)'),
-    ('bilder-kvar-2', ['--bildsok', 'slaget-vid-maling-342-fkr,varusslaget,grekisk-eld-vid-konstantinopel-674,vaaringagardet-bildas-988,slaget-vid-legnica-1241,mamlukerna-tar-makten-i-egypten-1250,blomsterkrigen-borjar-1454,gurkhorna-i-brittisk-tjanst-1815,shaka-bygger-zuluriket,janitsarkaren-upplos-1826,tionde-kavalleriet-bildas-1866,haito-ediktet-1876,dahomeys-amazoner-upplos-1894,lantingji-xu-orkidepaviljongen-353,ajantagrottornas-vaggmalningar,jingdezhen-ugnscentrum-1004,yirrkala-barkpetitionerna-1963,fere-seyons-triptyk-etiopien', '--sok-om', '--per-handelse', '6'],
-     'andra bildsökningen för händelser som fortfarande saknar bild, med handskrivna söktermer ur data/utkast/bildsok-termer.json (#2655, #436, #2652)'),
+    ('bilder-kvar-3', ['--bildsok', 'slaget-vid-maling-342-fkr,mamlukerna-tar-makten-i-egypten-1250,haito-ediktet-1876,tionde-kavalleriet-bildas-1866,yirrkala-barkpetitionerna-1963,fere-seyons-triptyk-etiopien', '--sok-om', '--per-handelse', '6'],
+     'tredje bildsökningen för de sex händelser som fortfarande saknar bild, med nya handskrivna söktermer ur data/utkast/bildsok-termer.json (#2655, #436, #2652)'),
     ('ljud', ['--original', '--lista', 'data/utkast/ljud/hamta.txt'], 'ljudklippen till pilotens händelser, originalfiler från Commons (#2628, del av #2407; läses in med tools/ljud_in.py)'),
 ]
 

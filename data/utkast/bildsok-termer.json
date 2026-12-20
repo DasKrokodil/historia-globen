@@ -1,100 +1,49 @@
 {
  "schema": "historia-globen/bildsok-termer@1",
- "anmarkning": "Handskrivna söksträngar för Commons, per händelse-id. Läses av tools/bildkandidater.py (en sträng som börjar med Category: hämtar den kategorin). Bara förslag: licens och motiv kontrolleras av den som läser in bilderna (källpolicyn). Uppdrag #2655, #436, #2652.",
+ "anmarkning": "Handskrivna söksträngar för Commons, per händelse-id. Läses av tools/bildkandidater.py (en sträng som börjar med Category: hämtar den kategorin). Bara förslag: licens och motiv kontrolleras av den som läser in bilderna (källpolicyn). Tredje rundan för de sex händelser som fortfarande saknar bild (#2655, #436, #2652).",
  "termer": {
   "slaget-vid-maling-342-fkr": [
-   "Battle of Maling Sun Bin Pang Juan",
-   "Sun Bin Pang Juan Maling",
-   "Sun Bin strategist painting"
-  ],
-  "varusslaget": [
-   "Kalkriese Roman cavalry face mask",
-   "Kalkriese Varusschlacht Fund",
-   "Battle of the Teutoburg Forest painting",
-   "Varusschlacht Gemälde Teutoburger Wald"
-  ],
-  "grekisk-eld-vid-konstantinopel-674": [
-   "Greek fire Madrid Skylitzes",
-   "Greek fire Byzantine ship siphon",
-   "Siege of Constantinople 674 Greek fire"
-  ],
-  "vaaringagardet-bildas-988": [
-   "Varangian Guard Madrid Skylitzes",
-   "Varangian Guard Byzantine emperor miniature",
-   "Varangians Constantinople axe"
-  ],
-  "slaget-vid-legnica-1241": [
-   "Battle of Legnica Legend of Saint Hedwig",
-   "Hedwig Codex Schlackau Liegnitz 1241 Mongols",
-   "Schlacht bei Liegnitz 1241 Mongolen"
+   "Sun Bin Pang Juan Maling ambush",
+   "Battle of Maling Warring States",
+   "Pang Juan Maling",
+   "Sun Bin Art of War bamboo",
+   "Warring States crossbow Qi Wei"
   ],
   "mamlukerna-tar-makten-i-egypten-1250": [
-   "Mamluk cavalry furusiyya manuscript",
-   "Mamluk warrior miniature",
-   "Mamluk horseman lance training"
+   "Shajar al-Durr",
+   "Aybak Mamluk sultan",
+   "Baibars Mamluk",
+   "Bahri Mamluks",
+   "Mamluk Sultanate Cairo 13th century",
+   "Seventh Crusade Mansourah Mamluks"
   ],
-  "blomsterkrigen-borjar-1454": [
-   "Aztec warriors Florentine Codex",
-   "Xochiyaoyotl flower war",
-   "Codex Mendoza Aztec warriors captive"
-  ],
-  "gurkhorna-i-brittisk-tjanst-1815": [
-   "Anglo-Nepalese War Gurkha Kalunga",
-   "Gurkha soldiers 19th century",
-   "Gurkha kukri 19th century",
-   "Battle of Nalapani Kalunga"
-  ],
-  "shaka-bygger-zuluriket": [
-   "Shaka Zulu king Isaac 1836 engraving",
-   "Shaka kaSenzangakhona portrait",
-   "Zulu warriors shield assegai 19th century"
-  ],
-  "janitsarkaren-upplos-1826": [
-   "Auspicious Incident Janissaries 1826",
-   "Janissaries destruction Mahmud II 1826",
-   "Janissary Ottoman miniature",
-   "Vaka-i Hayriye"
+  "haito-ediktet-1876": [
+   "Haitorei sword ban Meiji",
+   "Samurai Meiji period photograph",
+   "Samurai Kusakabe Kimbei",
+   "Katana Meiji period sword",
+   "Samurai topknot Meiji restoration"
   ],
   "tionde-kavalleriet-bildas-1866": [
    "10th Cavalry Buffalo Soldiers Remington",
-   "Buffalo Soldiers 10th Cavalry photograph 1890",
-   "Buffalo Soldiers Library of Congress"
-  ],
-  "haito-ediktet-1876": [
-   "Haitōrei sword ban 1876",
-   "Samurai Meiji period photograph 1870s",
-   "Samurai topknot cut Meiji 1871"
-  ],
-  "dahomeys-amazoner-upplos-1894": [
-   "Dahomey Amazons Forbes 1851",
-   "Dahomey Amazons Illustrated London News",
-   "Dahomey female warriors 1890s photograph",
-   "Agojie Dahomey"
-  ],
-  "lantingji-xu-orkidepaviljongen-353": [
-   "Lantingji Xu Feng Chengsu copy",
-   "Lanting Xu Wang Xizhi preface",
-   "Orchid Pavilion Preface calligraphy"
-  ],
-  "ajantagrottornas-vaggmalningar": [
-   "Ajanta Cave 1 Padmapani fresco",
-   "Ajanta cave paintings fresco",
-   "Ajanta Bodhisattva painting"
-  ],
-  "jingdezhen-ugnscentrum-1004": [
-   "Jingdezhen kiln",
-   "Jingdezhen porcelain Yuan blue and white",
-   "Jingdezhen porcelain production Tiangong Kaiwu"
+   "10th Cavalry Regiment 1890s photograph",
+   "Buffalo Soldiers Fort Davis",
+   "Buffalo Soldiers Library of Congress 10th Cavalry",
+   "Troop 10th Cavalry Montana 1893"
   ],
   "yirrkala-barkpetitionerna-1963": [
-   "Yirrkala bark petitions",
-   "Yirrkala bark petition 1963 Parliament House",
-   "Yirrkala church panels"
+   "Yirrkala bark petition",
+   "Yirrkala petition Parliament House Canberra",
+   "Yirrkala church panels Mawalan Marika",
+   "Yolngu bark painting Yirrkala",
+   "Category:Yirrkala, Northern Territory"
   ],
   "fere-seyons-triptyk-etiopien": [
-   "Fere Seyon triptych Virgin Mary",
-   "Ethiopian triptych Virgin and Child 15th century",
-   "Fre Seyon Ethiopian icon"
+   "Fre Seyon Walters Art Museum",
+   "Fere Seyon Mary Christ Child",
+   "Ethiopian triptych Virgin Mary Child 15th century",
+   "Ethiopian icon Virgin and Child Fre Seyon style",
+   "Category:Fre Seyon"
   ]
  }
 }
