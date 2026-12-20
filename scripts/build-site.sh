@@ -5,6 +5,8 @@
 #   index.html            ikoner, stilmall och js/main.js (src/href)
 #   js/                   ES-moduler som importeras från js/main.js
 #   css/style.css         stilmallen (inga url() till lokala filer)
+#   fonts/                typsnitten (woff2), fonts.css med @font-face och OFL-licenserna, från egen domän (#4239)
+#   vendor/three/0.160.0/ three.module.min.js och MIT-licensen, three.js från egen domän (#4239)
 #   affisch-a.html, css/affisch-a.css, data/affisch-a.json  prototypen av affisch A, utskriftsvyn (#2582)
 #   img/                  sidans ikoner, markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
 #                         namnen kommer ur data och hämtas med fetch)
@@ -65,6 +67,13 @@ copy LICENSE
 copy data/LICENSE
 copy robots.txt
 copy sitemap.xml
+
+# Typsnitten och three.js från egen domän (#4239): inga anrop till Google Fonts eller jsDelivr
+copy fonts/fonts.css
+ls fonts/*.woff2 >/dev/null 2>&1 || fail "inga typsnitt i fonts/"
+for f in fonts/*.woff2 fonts/OFL-*.txt; do copy "$f"; done
+copy vendor/three/0.160.0/three.module.min.js
+copy vendor/three/0.160.0/LICENSE
 
 # Cache-regler för Cloudflare Pages: webbläsaren kontrollerar alltid om sidans filer har ändrats
 copy _headers

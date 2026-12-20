@@ -59,6 +59,8 @@ THIRD-PARTY-NOTICES.md licenser för externa komponenter och datakällor
 AGENTS.md             regler för Codex och andra agenter; pekar på CLAUDE.md
 _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
 css/style.css
+fonts/               typsnitten som woff2 (IM Fell English, Instrument Sans, IBM Plex Mono, latin och latin-ext), fonts.css med @font-face och OFL-licenserna, från egen domän (#4239)
+vendor/three/0.160.0/ three.module.min.js (three.js 0.160.0, samma fil som npm-paketet) och MIT-licensen, från egen domän (#4239)
 affisch-a.html       prototyp av affisch A, "Vad hände samtidigt?": HTML-utskriftsvy för A4 och A3 (?year=1000&lang=sv&size=a4), egen sida utan att röra nuvarande affisch (#2582)
 css/affisch-a.css     den ljusa utskriftsvyns stilmall och print-CSS (#2582)
 js/main.js            startar allt och kopplar ihop registret, tidslinjen och panelerna
@@ -474,7 +476,7 @@ Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna]
 - **Ljudklipp i faktarutan** (`audio/`, #2407, #2628, [beslut 2026-12-19](docs/beslut/2026-12-19-ljudklipp-falt-och-spelare-2627.md)): enskilda ljudfiler får vara CC BY-SA och behåller sin egen licens (beslut 2026-12-01); `data/LICENSE` gäller inte filerna. Filsidan på Wikimedia Commons är källa i `data/sources.json` och licens och talare visas i faktarutan. Filerna är omkodade från Ogg Vorbis till mono-mp3 (en bearbetning som licenserna tillåter). `audio/luxemburgska-blir-nationalsprak-1.mp3`: [Lb-lëtzebuergesch.ogg](https://commons.wikimedia.org/wiki/File:Lb-l%C3%ABtzebuergesch.ogg), CC0 1.0, Lëtzebuerger Online Dictionnaire. `audio/retoromanska-blir-nationalsprak-1.mp3`: [Roh-Sursilvan-Romontsch.ogg](https://commons.wikimedia.org/wiki/File:Roh-Sursilvan-Romontsch.ogg), CC BY-SA 3.0, Terfili (inspelning), talare från Brigels.
 - **Upptäcktsvyns kartbilder** (`images/karta/`) är beskurna detaljer ur Olaus Magnus *Carta marina* (1539) och Guillaume Brouscons världskarta (1543, Huntington Library), via [Wikimedia Commons](https://commons.wikimedia.org/), public domain. Ändringar: beskurna med mjuk oval kant och förminskade. Filsidorna finns i källregistret, och krediten står i teckenförklaringen när upptäcktsvyn är på.
 - **Dirigenten och orkestern** i `.orchestra/shared/` kommer från [solwation/dirigenten-och-orkestern](https://github.com/solwation/dirigenten-och-orkestern) och har MIT-licens. Det är instruktioner för AI-agenter, inte en del av sidan.
-- **three.js** laddas från jsDelivr och har MIT-licens. Typsnitten kommer från Google Fonts (SIL Open Font License).
+- **three.js** 0.160.0 ligger i `vendor/three/0.160.0/` och har MIT-licens. Typsnitten IM Fell English, Instrument Sans och IBM Plex Mono ligger i `fonts/` och har SIL Open Font License 1.1. Båda serveras från egen domän (#4239); licenstexterna följer med filerna och står i [tredjepartsnotiserna](THIRD-PARTY-NOTICES.md).
 - Händelsetexterna är egna sammanfattningar. Källorna, ofta Wikipedia (CC BY-SA), länkas från varje uppgift.
 - **Store norske leksikon** (snl.no) och **Lex** (lex.dk, Den Store Danske) används som länkade kontrollkällor för årtal och plats, till exempel för händelserna om Aotearoa/Nya Zeeland (#579). De flesta artiklarna har en begränsad licens; ingen text är kopierad, och artiklarna står i källregistret.
 - **Nobelstiftelsens webbplats** (nobelprize.org, © Nobel Prize Outreach) används som länkad kontrollkälla för årtal och plats, till exempel för Hideki Yukawas mesonteori (#86). Ingen text är kopierad.

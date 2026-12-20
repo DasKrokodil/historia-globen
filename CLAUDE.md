@@ -36,7 +36,7 @@ Full text: [docs/referens/arkitektur-beslut.md](docs/referens/arkitektur-beslut.
 3. **Ett tidsläge styr allt.** `Timeline` äger tiden (ett år i människans läge, miljoner år före nutid i jordens läge) och skickar `change`; lager och paneler lyssnar och ritar om (även tidsintervallet, de två tidsreglagen och fokusläget för korta krig, se arkitektur-beslut.md). Ett byte av tidsdomän avslutar tur, lektion, fokus och intervall.
 4. **Ekvirektangulär rendering.** Allt på klotet ritas först på en ekvirektangulär canvas (4096×2048) som läggs på sfären; klickbara markörer och bågar är 3D-objekt ovanpå. Grundkartan ritas om när skivan byts (en annan grundkarta, #1420; i dag ritas den en gång, i övrigt oförändrat). Bryt inte detta (regionvyn #1641 är en skärmbunden tredje ritväg som inte bryter mot det).
 5. **Lager som moduler.** Fem lagertyper (punkt, linje, område, bildlager, tur) med samma gränssnitt, `update(state)` och `drawOverlay(ctx, W, H)`, anmälda i `js/layers/registry.js`.
-6. **three.js 0.160.0** från jsDelivr, exakt version. Inga andra externa beroenden utan att fråga.
+6. **three.js 0.160.0**, serveras från egen domän (`vendor/three/0.160.0/`), exakt version. Inga andra externa beroenden utan att fråga (beslut 2026-12-20, #4239).
 
 Nya lager läggs i `js/layers/`, ny UI i `js/ui/`, ny data i `data/`. Uppdatera filstrukturen i README.md när den ändras.
 
@@ -86,7 +86,7 @@ Full text: [docs/referens/bilder.md](docs/referens/bilder.md). Riktig bild från
 Rikard gillar stilen. Behåll den:
 
 - Mörkt observatorietema (avsiktligt bara mörkt), pergamentfärgat land på djupblått hav, mässing som accent.
-- Typsnitt: IM Fell English (rubriker och årtal), Instrument Sans (brödtext), IBM Plex Mono (årtal och metadata).
+- Typsnitt: IM Fell English (rubriker och årtal), Instrument Sans (brödtext), IBM Plex Mono (årtal och metadata). De serveras från egen domän (`fonts/`, #4239), inte från Google Fonts.
 - Alla färger som CSS-variabler i `:root`. Kategorifärgerna finns i `model.js`.
 - Sidan ska fungera i mobilbredd (cirka 400 px) utan horisontell scroll.
 

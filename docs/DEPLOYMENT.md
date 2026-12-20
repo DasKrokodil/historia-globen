@@ -45,15 +45,11 @@ Alla ikoner i `img/icons/` publiceras, eftersom namnen kommer ur data och JS. I 
 
 **Publiceras aldrig via `dist/`:** `.claude/`, `.orchestra/`, `.github/`, `docs/`, `tools/`, `scripts/`, `functions/`, `tests/`, `data/utkast/`, `images/incoming/`, `CLAUDE.md`, `README.md`, Python- och skalskript, Markdown-filer och cachefiler. (`functions/` publiceras i stället av Cloudflare Pages direkt från repots rot, se [Besökarnas förslag](#besökarnas-förslag-pages-function).)
 
-**Externa resurser** som sidan hämtar vid körning och som inte finns i `dist/`:
-- three.js 0.160.0 från `cdn.jsdelivr.net` (`js/globe.js`)
-- typsnitten från Google Fonts, `fonts.googleapis.com` och `fonts.gstatic.com` (`index.html`)
-
-De måste vara nåbara från båda miljöerna. De står därför i Content-Security-Policy i `_headers`, och de måste också tillåtas om en Cloudflare-regel läggs till.
+**Externa resurser:** inga vid start (#4239, [beslut 2026-12-20](beslut/2026-12-20-egen-doman-typsnitt-three-4239.md)). three.js 0.160.0 (`vendor/three/0.160.0/three.module.min.js`) och typsnitten (`fonts/`) ligger i `dist/` och hämtas från sidans egen domän. Det enda undantaget är Cloudflare Turnstile (`challenges.cloudflare.com`) i förslagsformuläret, som står i Content-Security-Policy i `_headers`. Webbläsartestet räknar anropen till andra domäner (kontrollen "inga anrop till andra domäner").
 
 ### Säkerhetsheaders
 
-`_headers` skickar en skarp **Content-Security-Policy** för alla sidor (#707, [beslut 2026-11-06](beslut/2026-11-06-ingen-tredjepartsstatistik-skarp-csp.md); Report-Only från #392 till v5.0.0). Den begränsar resurser till den egna webbplatsen, jsDelivr (three.js), Google Fonts och Cloudflare Turnstile när förslagsformuläret används. `frame-ancestors 'none'` hindrar att sidan bäddas in i andra webbplatser, och `Permissions-Policy` stänger av kamera, mikrofon, plats och betalningar som sidan inte använder.
+`_headers` skickar en skarp **Content-Security-Policy** för alla sidor (#707, [beslut 2026-11-06](beslut/2026-11-06-ingen-tredjepartsstatistik-skarp-csp.md); Report-Only från #392 till v5.0.0). Den begränsar resurser till den egna webbplatsen och Cloudflare Turnstile när förslagsformuläret används (three.js och typsnitten ligger på egen domän sedan #4239; jsDelivr och Google Fonts togs bort ur CSP:n då). `frame-ancestors 'none'` hindrar att sidan bäddas in i andra webbplatser, och `Permissions-Policy` stänger av kamera, mikrofon, plats och betalningar som sidan inte använder.
 
 Regeln är skarp: webbläsaren blockerar allt som inte står i den och skriver felet i konsolen. Det gäller också skript som Cloudflare lägger in i sidan, till exempel Cloudflare Web Analytics (`static.cloudflareinsights.com`). Den ska vara avstängd i Cloudflares inställningar, eftersom sidan inte har något statistikskript (beslutet ovan, #466). Inställningen finns på domännivå, inte i Pages-projektets Settings: välj domänen `historiagloben.se` → Analytics & Logs → Web Analytics och stäng av eller ta bort sajten. Står den på igen (2026-11-09 föll rökprovet efter release på `static.cloudflareinsights.com/beacon.min.js` i kontrollen "inga fel i konsolen") är det samma ställe. Kontrollera konsolen på development efter varje ändring som lägger till en resurs eller ändrar formuläret, och på produktionen efter varje release. Ett CSP-fel betyder att något blockeras för besökaren. En ny extern källa kräver ett beslut (CLAUDE.md, arkitektur punkt 6) och läggs till i regeln i samma pull request. Turnstile (`challenges.cloudflare.com`) är tillåtet för förslagsformuläret.
 
@@ -105,7 +101,7 @@ NODE_PATH=/tmp/pw/node_modules node tests/webblasare.mjs 8000
 
 - Argumentet är porten (standard 8000). Orkesterns arbetare använder sin egen port (8001–8003).
 - `SKARMBILDER=<mapp>` väljer var skärmbilderna sparas (standard: en mapp i systemets tillfälliga katalog). Skriptet skriver ut var de hamnade.
-- `THREE_LOCAL=<sökväg till three.module.js>` ersätter three.js från jsdelivr med en lokal kopia (`three@0.160.0`) och avbryter Google Fonts. Det behövs i molnmiljön, som inte når jsdelivr. I GitHub används alltid den riktiga adressen.
+- `THREE_LOCAL=<sökväg till three.module.js>` behövs inte längre (#4239): three.js och typsnitten ligger på sidans egen domän, så testet når dem också i molnmiljön. Anges den ändå ersätter den `vendor/three/0.160.0/three.module.min.js` med en annan kopia av `three@0.160.0`.
 - Skriptet avslutas med kod 1 om någon kontroll misslyckas, och tar då en skärmbild som börjar på `FEL-`.
 
 ## Cloudflare Pages
@@ -186,8 +182,9 @@ Webbläsartestet väljer den publicerade sidan med `BASE_URL=https://historiaglo
 4. kör `tests/webblasare.mjs`, som öppnar sidan i datorbredd (1400 × 900) och mobilbredd (400 × 800). I Chromium-jobben styr `BREDD`, `ENDAST` och `UTAN` (se nedan) vilka kontroller jobbet kör; Firefox och WebKit kör allt
 
 Kontrollerna, i båda bredderna:
-- inga fel i konsolen och inga filer som inte går att ladda (bara avbrutna typsnitt från Google Fonts är tillåtna)
-- three.js laddas från jsdelivr (version 0.160.0, som på sidan) och globen startar: rutan "Laddar globen…" försvinner
+- inga fel i konsolen och inga filer som inte går att ladda
+- inga anrop till andra domäner, varken vid start eller i flödena som testet kör (#4239; bara Cloudflare Turnstile i formuläret är tillåtet)
+- three.js laddas från egen domän (`vendor/three/0.160.0/`, version 0.160.0) och globen startar: rutan "Laddar globen…" försvinner
 - tidslinjen går att flytta: ett klick på tidslinjen ändrar årtalet
 - Lager, Fokus, Platt vy och Källor öppnas; i Fokus följer testet ett rike och går sedan tillbaka
 - ett rike och en väg syns: i Platt vy år 1420 slår testet av och på Riken och Linjer (före #3468: Resor och handelsvägar) och kontrollerar att kartan ändras
@@ -503,4 +500,4 @@ Så länge källan är `main` kan `main` publiceras **publikt och utan Cloudflar
 - **dev.historiagloben.se och Cloudflare Access:** inte verifierat härifrån om domänen pekar på `main.historia-globen.pages.dev` och om Access skyddar den (förhandsadresserna på pages.dev är skyddade). Det ställs in i Cloudflare, inte i repot.
 - **DNS:** historiagloben.se och dev.historiagloben.se går inte att slå upp eller nå från arbetsmiljön, så DNS-posterna är inte kontrollerade härifrån.
 - **Bygginställningar i Cloudflare:** byggkommando och utdatakatalog står inte i repot; se [Cloudflare Pages](#cloudflare-pages).
-- **Externa resurser:** jsDelivr, Google Fonts och Turnstile är tillåtna i den skarpa CSP:n i `_headers` (#707).
+- **Externa resurser:** bara Turnstile är tillåtet i den skarpa CSP:n i `_headers` (#707; jsDelivr och Google Fonts togs bort i #4239).

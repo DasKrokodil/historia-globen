@@ -6,10 +6,12 @@ Licenserna nedan gäller respektive komponent eller datakälla, inte hela Histor
 
 | Komponent | Användning | Licens och källa |
 |---|---|---|
-| three.js 0.160.0 | 3D-globen, laddas från jsDelivr | [MIT-licens](https://github.com/mrdoob/three.js/blob/r160/LICENSE) |
-| IM Fell English | Typsnitt, laddas från Google Fonts | [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/imfellenglish/OFL.txt) |
-| Instrument Sans | Typsnitt, laddas från Google Fonts | [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/instrumentsans/OFL.txt) |
-| IBM Plex Mono | Typsnitt, laddas från Google Fonts | [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/ibmplexmono/OFL.txt) |
+| three.js 0.160.0 | 3D-globen, `vendor/three/0.160.0/three.module.min.js`, serveras från egen domän (#4239). Filen är byte för byte samma som `build/three.module.min.js` i npm-paketet three@0.160.0 | [MIT-licens](https://github.com/mrdoob/three.js/blob/r160/LICENSE), Copyright © 2010-2023 three.js authors; licenstexten ligger i `vendor/three/0.160.0/LICENSE` |
+| IM Fell English | Typsnitt (rubriker och årtal), `fonts/im-fell-english-*.woff2`, serveras från egen domän (#4239) | [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/imfellenglish/OFL.txt), Copyright (c) 2010, Igino Marini; licenstexten ligger i `fonts/OFL-im-fell-english.txt` |
+| Instrument Sans | Typsnitt (brödtext), `fonts/instrument-sans-*.woff2`, serveras från egen domän (#4239) | [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/instrumentsans/OFL.txt), Copyright 2022 The Instrument Sans Project Authors; licenstexten ligger i `fonts/OFL-instrument-sans.txt` |
+| IBM Plex Mono | Typsnitt (årtal och metadata), `fonts/ibm-plex-mono-*.woff2`, serveras från egen domän (#4239) | [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/ibmplexmono/OFL.txt), Copyright © 2017 IBM Corp. med det reserverade namnet "Plex"; licenstexten ligger i `fonts/OFL-ibm-plex-mono.txt` |
+
+Typsnittsfilerna är de woff2-filer (teckenintervallen latin och latin-ext) som Google Fonts serverade 2026-12-20, oförändrade. De är inte omdöpta inuti och inte bearbetade, så OFL:s regel om reserverade namn berörs inte.
 
 ## Kartdata
 

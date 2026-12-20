@@ -12,7 +12,7 @@
 //
 // Helbildens lagerbild får ett "hål" där utsnittets lagerbild ligger, så att halvgenomskinliga lager inte
 // ritas två gånger ovanpå varandra.
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from '../vendor/three/0.160.0/three.module.min.js';
 
 const FINE_LAND = 'data/land-10m.json'; // kustkartan 1:10m, bara för utsnittet (laddas första gången det används)
 const DEG = Math.PI / 180;
