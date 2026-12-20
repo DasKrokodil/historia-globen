@@ -14434,6 +14434,8 @@ async function run(browser, vp) {
   });
 
   await check('Visste du? väljer ett regionbalanserat kort och hoppar till dess år', async () => {
+    // En meny eller dialog som en tidigare kontroll öppnade har fällt ner arket på mobil (#4203): öppna det igen, kortet ska vara uppe här
+    if (await page.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-closed'))) await page.evaluate(() => document.getElementById('ff-handle').click());
     const surprise = page.locator('#ff-surprise');
     await surprise.waitFor({ state: 'visible', timeout: T.step });
     const forecast = await surprise.evaluate(async button => {
@@ -23342,11 +23344,14 @@ async function run(browser, vp) {
         // 4. Fokus på knappen längst ner rullar den i bild som förut (tonen ligger inte över den): från toppen, utan preventScroll
         await tp.evaluate(() => { document.getElementById('more-menu').scrollTop = 0; });
         await tp.waitForFunction(() => document.getElementById('more-menu').classList.contains('has-more-below'), null, { timeout: T.step });
-        await tp.evaluate(() => document.getElementById('btn-restart').focus());
-        await tp.waitForFunction(() => {
-          const m = document.getElementById('more-menu'), b = document.getElementById('btn-restart').getBoundingClientRect(), r = m.getBoundingClientRect();
+        // Den sista synliga knappen i menyn (förut Börja om från början, men menyn är sedan #4203 lika bred som de andra och kortare, så den ligger då i bild utan rullning)
+        const sista = () => [...document.getElementById('more-menu').querySelectorAll('button')].filter(b => b.getClientRects().length).pop();
+        await tp.evaluate(`(${sista.toString()})().focus()`);
+        await tp.waitForFunction(`(() => {
+          const sista = ${sista.toString()};
+          const m = document.getElementById('more-menu'), b = sista().getBoundingClientRect(), r = m.getBoundingClientRect();
           return m.scrollTop > 0 && b.bottom <= r.bottom + 1 && b.top >= r.top - 1;
-        }, null, { timeout: T.step });
+        })()`, null, { timeout: T.step });
         await tp.waitForFunction(() => !document.getElementById('more-menu').classList.contains('has-more-below'), null, { timeout: T.step });
         // 5. Stängd meny: ingen ledtråd. Öppnas den igen börjar den på nytt (menyn kan stå kvar rullad, då räknas den om)
         await tp.keyboard.press('Escape');
@@ -25389,6 +25394,141 @@ async function run(browser, vp) {
     if (fel.length) throw new Error(fel.join(' | '));
     return `${vp.width}px: ${delar.join('; ')}`;
   });
+  // #4203 (designgranskningen 2026-12-20, rekommendation 2, ID-04, GD-17, MD-06, MD-07, TG-09, ID-17): en sak i taget på mobil. (a) En öppnad meny,
+  // sidopanel, dialog eller popover (Meny, Lager, Samtidigt, Hjälp, För lärare, Språk, Hoppa till år) fäller ner Visste du?-arket till handtaget, och
+  // arket fälls inte upp av sig självt (inte av att menyn stängs och inte av ett nytt kort när året stegas); ett tryck på handtaget öppnar det.
+  // (b) Menyerna (Meny, Lager, Sök och följ, Teman, Turer) har samma bredd och kanter. (c) Menyer, Hjälp, För lärare och språklistan har täckande bakgrund
+  // (minst 0,96, variabeln --panel-opacity i :root). (d) Meny öppnas överst och har en synlig skugga nedtill när den går att rulla. På dator rörs
+  // inget av arket (det finns inte); bakgrunden och variabeln prövas där också.
+  await check('mobil: en sak i taget, Visste du?-arket fälls ner av menyer och dialoger, samma menybredd och täckande bakgrund (#4203)', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height }, { hasTouch: smal });
+    const fel = [], delar = [];
+    try {
+      tp.setDefaultTimeout(T.step);
+      await tp.addInitScript(() => { try { localStorage.removeItem('hg-ff-min'); } catch { /* utan lagring */ } });
+      await tp.goto(`${BASE}?lang=sv#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const klass = () => tp.evaluate(() => document.getElementById('funfact').className);
+      const stangd = async () => /ff-s-closed/.test(await klass());
+      const alfa = css => { const m = /\/\s*([\d.]+)\s*\)/.exec(css) || /rgba\([^)]*,\s*([\d.]+)\s*\)/.exec(css); return m ? Number(m[1]) : css.startsWith('rgb(') ? 1 : NaN; };
+      const visa = async sel => {
+        if (await tp.isVisible(sel)) return;
+        if (smal && await tp.isVisible('#more-toggle')) { if (await tp.getAttribute('#more-toggle', 'aria-expanded') !== 'true') await tp.click('#more-toggle'); }
+        else if (await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      };
+      const stang = async () => { await tp.keyboard.press('Escape'); await tp.waitForTimeout(150); };
+      const oppnaArk = async () => {
+        if (await tp.evaluate(() => !document.getElementById('funfact').classList.contains('ff-s-closed'))) return;
+        await tp.click('#ff-handle');
+        await tp.waitForFunction(() => document.getElementById('funfact').classList.contains('ff-s-half'), null, { timeout: T.step });
+      };
+      const root = await tp.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--panel-opacity').trim());
+      if (!/^0?\.9[67]\d*$|^9[67](\.\d+)?%$/.test(root)) fel.push(`--panel-opacity i :root är "${root}" (väntade 96–97 %)`);
+      // Täckande bakgrund: öppna ytan och läs den beräknade färgen
+      const bakgrund = async (sel, namn) => {
+        const a = alfa(await tp.evaluate(s => getComputedStyle(document.querySelector(s)).backgroundColor, sel));
+        if (!(a >= 0.96)) fel.push(`${namn} har täckning ${a} (minst 0,96)`);
+      };
+      if (smal) {
+        // (a) varje yta fäller ner arket, och arket står kvar nere
+        const ytor = [
+          ['Meny', async () => { await tp.click('#more-toggle'); }, '#more-menu', 'Meny'],
+          ['Lager', async () => { await visa('#btn-layers'); await tp.click('#btn-layers'); }, '#layer-menu', 'Lager'],
+          ['Samtidigt', async () => { await tp.click('#btn-panel'); }, '#panel', 'Samtidigt'],
+          ['Hoppa till år', async () => { await tp.click('#year-jump'); }, '#jump-pop', 'Hoppa till år'],
+          ['Hjälp', async () => { await visa('#btn-help'); await tp.click('#btn-help'); }, '#help', 'Hjälp'],
+          ['För lärare', async () => { await visa('#btn-teacher'); await tp.click('#btn-teacher'); }, '#teacher', 'För lärare'],
+          ['Språk', async () => { await tp.click('#btn-lang'); }, '#lang-menu', 'Språk'],
+        ];
+        for (const [namn, oppna, sel] of ytor) {
+          await oppnaArk();
+          if (await stangd()) { fel.push(`${namn}: arket gick inte att öppna före provet`); continue; }
+          await oppna();
+          await tp.waitForSelector(sel, { state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(200);
+          if (!await stangd()) fel.push(`${namn}: Visste du?-arket är kvar uppe när ytan öppnas (${await klass()})`);
+          if (['Meny', 'Lager', 'Hjälp', 'För lärare', 'Språk'].includes(namn)) await bakgrund(sel, namn);
+          await stang();
+          if (!await stangd()) fel.push(`${namn}: arket fälls upp igen av att ytan stängs`);
+        }
+        // arket fälls inte upp av ett nytt kort: stega året medan arket är nere
+        await oppnaArk();
+        await tp.click('#more-toggle');
+        await tp.waitForTimeout(200);
+        if (!await stangd()) fel.push('Meny: arket fälldes inte ner före stegen');
+        await stang();
+        for (const steg of ['100', '10', '-100', '-10']) {
+          await tp.click(`.step[data-step="${steg}"]`);
+          await tp.waitForTimeout(150);
+          if (!await stangd()) { fel.push(`arket fälls upp av sig självt när året stegas (${steg}): ${await klass()}`); break; }
+        }
+        // ett tryck på handtaget öppnar arket igen, som vanligt
+        await tp.click('#ff-handle');
+        await tp.waitForFunction(() => document.getElementById('funfact').classList.contains('ff-s-half'), null, { timeout: T.step })
+          .catch(() => fel.push('handtaget öppnar inte arket igen efter att en meny fällt ner det'));
+        // (b) samma bredd och kanter på menyerna
+        const rutor = [['Meny', '#more-menu', null], ['Lager', '#layer-menu', '#btn-layers'], ['Sök och följ', '#focus-menu', '#btn-focus'], ['Teman', '#theme-menu', '#btn-themes'], ['Turer', '#tour-menu', '#btn-tour']];
+        const mat = [];
+        for (const [namn, sel, knapp] of rutor) {
+          if (knapp) { await visa(knapp); await tp.click(knapp); } else if (!await tp.isVisible(sel)) await tp.click('#more-toggle');
+          await tp.waitForSelector(sel, { state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(250);
+          const r = await tp.evaluate(s => { const b = document.querySelector(s).getBoundingClientRect(); return { l: b.left, r: innerWidth - b.right, w: b.width }; }, sel);
+          mat.push(`${namn} ${Math.round(r.w)}`);
+          if (Math.abs(r.l - 16) > 1.5 || Math.abs(r.r - 16) > 1.5) fel.push(`${namn}: kanterna ligger ${r.l.toFixed(1)} och ${r.r.toFixed(1)} px från skärmkanten (väntade 16 och 16)`);
+          if (namn !== 'Meny') await bakgrund(sel, namn);
+          await stang();
+          await tp.waitForTimeout(150);
+        }
+        delar.push(`bredd ${mat.join(', ')}`);
+        // (d) Meny öppnas överst och har en synlig skugga nedtill
+        await tp.click('#more-toggle');
+        await tp.waitForSelector('#more-menu', { state: 'visible', timeout: T.step });
+        const rull = await tp.evaluate(() => {
+          const m = document.getElementById('more-menu');
+          const rullbar = m.scrollHeight > m.clientHeight + 2;
+          m.scrollTop = 300;
+          return { rullbar, top: m.scrollTop };
+        });
+        await tp.click('#more-toggle');
+        await tp.waitForSelector('#more-menu', { state: 'hidden', timeout: T.step });
+        await tp.click('#more-toggle');
+        await tp.waitForSelector('#more-menu', { state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(150);
+        const ny = await tp.evaluate(() => {
+          const m = document.getElementById('more-menu'), a = getComputedStyle(m, '::after');
+          return { top: m.scrollTop, cue: m.classList.contains('has-more-below'), bild: a.backgroundImage, hojd: parseFloat(a.height) };
+        });
+        if (rull.rullbar) {
+          if (rull.top < 1) fel.push('Meny gick inte att rulla i provet');
+          if (ny.top !== 0) fel.push(`Meny öppnas inte överst (scrollTop ${ny.top})`);
+          if (!ny.cue) fel.push('Meny går att rulla men har ingen skugga nedtill (has-more-below saknas)');
+          else if (!/gradient/.test(ny.bild) || !(ny.hojd >= 24)) fel.push(`skuggan nedtill syns inte: ${ny.bild} ${ny.hojd}px`);
+          // skuggan ska vara en annan ton än menyns bakgrund, annars syns den inte mot de mörka knapparna
+          const cue = await tp.evaluate(() => { const s = getComputedStyle(document.documentElement); const probe = document.createElement('i'); probe.style.color = s.getPropertyValue('--scroll-cue'); document.body.append(probe); const c = getComputedStyle(probe).color; probe.remove(); const bg = document.createElement('i'); bg.style.color = s.getPropertyValue('--night-2'); document.body.append(bg); const d = getComputedStyle(bg).color; bg.remove(); return { c, d }; });
+          if (cue.c === cue.d) fel.push('--scroll-cue är samma ton som menyns bakgrund');
+          delar.push('Meny öppnas överst och har skugga nedtill');
+        } else delar.push('Meny ryms utan rullning');
+        await stang();
+        delar.push('arket fälls ner av sju ytor och upp bara med handtaget');
+      } else {
+        // dator: arket finns inte som ark; bakgrunden är täckande också här
+        await tp.click('#btn-layers');
+        await tp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
+        await bakgrund('#layer-menu', 'Lager');
+        await stang();
+        await tp.click('#btn-lang');
+        await tp.waitForSelector('#lang-menu', { state: 'visible', timeout: T.step });
+        await bakgrund('#lang-menu', 'Språk');
+        await stang();
+        delar.push('bakgrunden är täckande i Lager och Språk');
+      }
+      if (errs.length) fel.push(`sidfel ${errs[0]}`);
+    } finally { await stangSida(tctx); }
+    if (fel.length) throw new Error(fel.join(' | '));
+    return `${vp.width}px: ${delar.join('; ')}`;
+  });
   // #1436: fokus flyttas direkt när faktarutan stängs, inte i nästa bildruta. Firefox lät det dolda Stäng-elementet vara aktivt i cirka
   // 1,7 s tills sidans requestAnimationFrame körde; en tangentbordsanvändare hamnade då utan synligt fokus. Här stängs requestAnimationFrame
   // (körs aldrig) precis före klicket, så kontrollen faller om rättningen bara ligger i en bildruta, i vilken webbläsare som helst.
@@ -25559,6 +25699,8 @@ async function run(browser, vp) {
       await ap.waitForSelector('#range-pop', { state: 'hidden', timeout: T.step });
       // 2 och 3. Faktarutan: ingen aria-live på kortet, rubriken går till statusraden, fokus går till Stäng och tillbaka till samma knapp
       if (await ap.getAttribute('#detail', 'aria-live') !== null) throw new Error('#detail har kvar aria-live');
+      // Intervallformuläret fäller ner Visste du?-arket på mobil (#4203): öppna det igen, kortet ska vara uppe här
+      if (await ap.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-closed'))) await ap.evaluate(() => document.getElementById('ff-handle').click());
       await ap.waitForSelector('#funfact .ff-chip', { state: 'visible', timeout: T.step });
       const chipId = await ap.evaluate(() => document.querySelector('#funfact .ff-chip').dataset.id);
       await ap.focus('#funfact .ff-chip');

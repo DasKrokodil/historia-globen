@@ -49,6 +49,9 @@
   --map-land-label: #e2d6b8;/* regionvyns grannländer (#1642): versaler med mörk kant */
   /* Lagerordning för ytorna (#894), lägst först. Siffrorna är oförändrade; namnen gör ordningen läsbar.
      kort < tur < panel (och faktaruta över turkort) < band (lektionsbandet, utfällda ark) < meny. */
+  --panel-opacity: 97%;    /* menyer, Hjälp, För lärare och språklistan på mobil (#4203, GD-17, MD-07): täckande, så att Visste du?-arket och tidsraden inte skymtar igenom */
+  --panel-bg: color-mix(in srgb, var(--night-2) var(--panel-opacity), transparent);
+  --scroll-cue: color-mix(in srgb, var(--brass) 38%, var(--night-2)); /* tonad nederkant när en meny går att rulla (#4203, TG-09): mässingston, så att den syns mot de mörka knapparna */
   --z-kort: 13;            /* faktarutan, jaktkortet och andra kort som ligger på kartan */
   --z-turkort: 14;         /* turkortet, ovanför faktarutan i vila */
   --z-panel: 15;           /* Samtidigt-panelen och andra sidopaneler (#887) */
@@ -288,7 +291,7 @@ body {
   position: absolute; top: 100%; left: 0; z-index: var(--z-poppa); margin-top: 10px; pointer-events: auto;
   width: min(360px, calc(100vw - 2 * var(--gut)));
   padding: 12px; border-radius: var(--r);
-  background: color-mix(in srgb, var(--night-2) 96%, transparent);
+  background: var(--panel-bg);
   border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0,0,0,.5);
 }
 .jump-pop[hidden] { display: none; }
@@ -584,7 +587,7 @@ body {
   min-width: 200px;
   max-width: calc(100vw - 32px);
   padding: 6px;
-  background: color-mix(in srgb, var(--night-2) 96%, transparent);
+  background: var(--panel-bg);
   border: 1px solid var(--line);
   border-radius: var(--r);
   backdrop-filter: blur(6px);
@@ -1167,7 +1170,7 @@ body {
   box-sizing: border-box; width: min(340px, calc(100vw - 32px));
   overflow-y: auto; overscroll-behavior: contain;
   padding: 12px 14px 12px 16px;
-  background: color-mix(in srgb, var(--night-2) 96%, transparent);
+  background: var(--panel-bg);
   border: 1px solid var(--brass-deep); border-radius: var(--r);
   box-shadow: 0 10px 30px rgba(0,0,0,.4);
   animation: ff-in .35s ease-out;
@@ -3308,14 +3311,14 @@ details.used-by summary:hover { color: var(--parchment); }
 .lang-menu {
   position: absolute; z-index: var(--z-meny); top: calc(100% + 8px); right: 0;
   display: flex; flex-direction: column; gap: 2px; min-width: 170px; margin: 0; padding: 6px; list-style: none;
-  background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r);
+  background: var(--panel-bg); border: 1px solid var(--line); border-radius: var(--r);
   box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
 }
 .lang-menu[hidden] { display: none; }
 .lang-notice { /* upplysningen efter byte till en ofärdig översättning (#1308) */
   position: absolute; z-index: var(--z-meny); top: calc(100% + 8px); right: 0;
   display: flex; align-items: flex-start; gap: 6px; width: min(280px, calc(100vw - 32px)); padding: 8px 6px 8px 12px;
-  background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--brass-deep); border-radius: var(--r);
+  background: var(--panel-bg); border: 1px solid var(--brass-deep); border-radius: var(--r);
   box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
 }
 .lang-notice p { margin: 0; font: 400 13px/1.4 var(--f-body); color: var(--parchment); }
@@ -3449,7 +3452,7 @@ details.used-by summary:hover { color: var(--parchment); }
   /* Låg höjd (#1712): alla val i Mer ska nås utan att flytta hela sidan. 124 px är den högsta
      toppraden i 800 px bred vy; 22 px lämnar 8 px vid nederkanten efter menyens kant och padding. */
   max-height: calc(100dvh - 146px); overflow-y: auto; overscroll-behavior: contain;
-  background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r);
+  background: var(--panel-bg); border: 1px solid var(--line); border-radius: var(--r);
   box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
 }
 .extra-open .extra-menu { display: flex; }
@@ -3518,9 +3521,9 @@ details.used-by summary:hover { color: var(--parchment); }
   .top-actions:has(#btn-flat[aria-pressed="true"], #btn-discovery[aria-pressed="true"]) .more-toggle:not([aria-expanded="true"]) { border-color: var(--brass); color: var(--brass); }
   .more-menu {
     display: none; position: absolute; z-index: var(--z-meny); top: calc(100% + 8px); right: 0;
-    flex-direction: column; gap: 10px; width: 260px; max-width: calc(100vw - 2 * var(--gut-r)); padding: 8px;
+    flex-direction: column; gap: 10px; width: calc(100vw - var(--gut) - var(--gut-r)); max-width: none; box-sizing: border-box; padding: 8px; /* samma bredd som Lager, Sök och följ, Teman och Turer (#4203, MD-06): knapparna ligger vid högerkanten, så vänsterkanten hamnar vid --gut */
     max-height: calc(100dvh - 180px); overflow-y: auto; overscroll-behavior: contain;
-    background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r);
+    background: var(--panel-bg); border: 1px solid var(--line); border-radius: var(--r);
     box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
   }
   .more-open .more-menu { display: flex; }
@@ -3530,8 +3533,11 @@ details.used-by summary:hover { color: var(--parchment); }
      Den tar inte emot tryck (knappar under tonen går att trycka) och bär ingen text, så skärmläsare märker den inte. */
   .more-menu.has-more-below::after {
     content: ""; flex: none; position: sticky; bottom: 0; height: 40px; margin: -50px -8px 0; pointer-events: none;
-    background: linear-gradient(to bottom, transparent, var(--night-2) 90%);
+    background: linear-gradient(to bottom, transparent, var(--scroll-cue)); /* mässingston mot de mörka knapparna (#4203, TG-09); den mörka tonen syntes inte */
+    border-radius: 0 0 var(--r) var(--r);
   }
+  /* En sak i taget (#4203, MD-06): Lager, Sök och följ, Teman och Turer har samma bredd som Meny, Hjälp och För lärare (hela bredden mellan kanterna) */
+  #layer-menu, .focus-menu, .theme-menu, .tour-menu { left: var(--gut); right: var(--gut-r); width: auto; max-width: none; }
   .more-menu .action-group, .more-menu .action-group:first-child, .more-menu .action-group:last-child {
     flex-direction: column; align-items: stretch; gap: 4px; flex-wrap: nowrap; max-width: none; padding: 0; border: 0; border-radius: 0;
   }
