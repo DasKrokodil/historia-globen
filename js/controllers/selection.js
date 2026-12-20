@@ -15,7 +15,8 @@ export function createSelection(app) {
     if (state.focus || timeline.playing || !flatMap.hidden || performance.now() - globe.lastUserInput < RECENT_TURN_MS) return;
     // `visible` är panelens nuvarande relevansordning. #508 ska ersätta den med den gemensamma
     // ordningen top, major, pågår och närmast i tid; håll urvalet på ett ställe tills dess.
-    const e = app.render.visible[0]?.e;
+    // Samtidigt-listans valda flik och dess mest framträdande händelse (#4267), så att globen och fliken visar samma världsdel
+    const e = panel.lead ?? app.render.visible[0]?.e;
     if (!e) return;
     const pointVisible = globe.isPointVisible(e._lat, e._lon);
     // En liten canvas-händelse beskriver vilket panelurval som orienteringen bedömde. Den gör
