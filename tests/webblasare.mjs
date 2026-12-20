@@ -25924,7 +25924,8 @@ async function run(browser, vp) {
             const body = fs.readFileSync(THREE_LOCAL, 'utf8');
             await pg.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
           }
-          if (fallback) await pg.route(u => isFont(u.href), r => r.abort());
+          // Utan webbtypsnitt: typsnitten ligger på egen domän sedan #4239 (fonts/), så de stoppas där (och hos Google, för äldre sidor)
+          if (fallback) await pg.route(u => isFont(u.href) || /\/fonts\/[^/]+\.(woff2|css)$/.test(u.pathname), r => r.abort());
           await pg.goto(`${BASE}?ny=1&lang=${lang}#t=${tour}&m=lektion&r=lararen`);
           await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
           await pg.waitForSelector('#lesson-print', { state: 'visible', timeout: T.load });
