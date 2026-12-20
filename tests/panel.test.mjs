@@ -313,3 +313,15 @@ test('ljudrutan ritas inte utan klipp, medan källorna laddas eller när filsida
   assert.equal(audioHtml({ id: 'x', audio: [clip] }, audioSrcs, true), '');
   assert.equal(audioHtml({ id: 'x', audio: [{ ...clip, source: 'saknas' }] }, audioSrcs), '');
 });
+
+test('en kort fakta om språket visas under klippet med källa, och ritas inte utan källa (#4199)', () => {
+  const withAbout = { ...clip, about: { text: { sv: 'Provfakta <b>om</b> språket' }, sources: ['a'] } };
+  const html = audioHtml({ id: 'prov', audio: [withAbout] }, audioSrcs);
+  assert.match(html, /class="audio-about"/);
+  assert.match(html, /Om språket:/);
+  assert.match(html, /Provfakta &lt;b&gt;om&lt;\/b&gt; språket/);
+  assert.ok(!html.includes('<b>om</b>'), 'texten ska undfly HTML');
+  assert.match(html, /audio-about-src[^>]*>[^<]*<a href="https:\/\/example\.org\/a"/);
+  assert.ok(!/audio-about/.test(audioHtml({ id: 'prov', audio: [clip] }, audioSrcs)), 'utan fält ingen rad');
+  assert.ok(!/audio-about/.test(audioHtml({ id: 'prov', audio: [{ ...withAbout, about: { text: { sv: 'x' }, sources: ['saknas'] } }] }, audioSrcs)), 'utan känd källa ingen rad');
+});

@@ -306,7 +306,7 @@ AUDIO_LICENSE_OK = re.compile(r'^(CC0|CC BY(?:-SA)? \d(?:\.\d)?(?: [A-Za-z]{2,3}
 def audio_problems(event, sources_by_id, audio_root=None):
     """Ljudklipp (#2407, #2627): källan (filsidan) finns och har en tillåten licens (PD, CC0, CC BY, CC BY-SA, aldrig NC), filen
     finns under audio/ med rätt namn och inte över storleksgränsen, ett rekonstruerat klipp har en rekonstruktion med öppnad källa,
-    och `reconstruction` står aldrig på en inspelning."""
+    och `reconstruction` står aldrig på en inspelning. about (#4199): varje källa finns och står i händelsens sources."""
     found = []
     clips = event.get('audio')
     if not isinstance(clips, list):
@@ -331,6 +331,15 @@ def audio_problems(event, sources_by_id, audio_root=None):
             found.append(f"{where}: reconstruction hör bara till ett rekonstruerat klipp (reconstructed true)")
         if isinstance(rec, dict) and isinstance(rec.get('source'), str) and rec['source'] not in sources_by_id:
             found.append(f"{where}: reconstruction.source {rec['source']} finns inte i sources.json")
+        about = clip.get('about')
+        if isinstance(about, dict):
+            for s in about.get('sources') or []:
+                if not isinstance(s, str):
+                    continue  # JSON Schema ger ett tydligare formfel.
+                if s not in sources_by_id:
+                    found.append(f"{where}: about.sources: källan {s} finns inte i sources.json")
+                elif s not in (event.get('sources') or []):
+                    found.append(f"{where}: about.sources: källan {s} saknas i händelsens sources")
         f = clip.get('file')
         if isinstance(f, str) and f.startswith('audio/') and audio_root is not None:
             path = (audio_root / f).resolve()

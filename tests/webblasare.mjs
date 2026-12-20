@@ -25753,7 +25753,7 @@ async function run(browser, vp) {
         const ev = doc.events?.['machu-picchu'];
         const src = ev?.sources?.[0] ?? 'wp-machu-picchu';
         if (ev) ev.audio = [
-          { file: 'audio/machu-picchu-1.mp3', source: src, speaker: 'Provtalare', lang: 'xx', text: 'Provord', translation: { sv: 'provbetydelse' }, reconstructed: false },
+          { file: 'audio/machu-picchu-1.mp3', source: src, speaker: 'Provtalare', lang: 'xx', text: 'Provord', translation: { sv: 'provbetydelse' }, reconstructed: false, about: { text: { sv: 'Provfakta om språket' }, sources: [src] } },
           { file: 'audio/machu-picchu-2.mp3', source: src, speaker: 'Provinspelare', lang: 'xx', text: 'Provord två', translation: { sv: 'provbetydelse två' }, reconstructed: true, reconstruction: { text: { sv: 'Provrekonstruktionen' }, source: src } }
         ];
         await route.fulfill({ response: res, json: doc });
@@ -25773,7 +25773,7 @@ async function run(browser, vp) {
       await auPage.waitForSelector('#detail .detail-audio', { timeout: T.step });
       const box = auPage.locator('#detail .detail-audio');
       const text = (await box.textContent()).replace(/\s+/g, ' ');
-      for (const need of ['Provord', 'provbetydelse', 'Provtalare', 'Rekonstruerat uttal enligt Provrekonstruktionen, ingen inspelning från tiden', 'Inspelning'])
+      for (const need of ['Provord', 'provbetydelse', 'Provtalare', 'Om språket:', 'Provfakta om språket', 'Rekonstruerat uttal enligt Provrekonstruktionen, ingen inspelning från tiden', 'Inspelning'])
         if (!text.includes(need)) throw new Error(`"${need}" saknas i ljudrutan: ${text.slice(0, 200)}`);
       if (await box.locator('audio').count() !== 2) throw new Error('två spelare ska finnas');
       const attrs = await box.locator('audio').evaluateAll(els => els.map(a => ({ controls: a.controls, preload: a.getAttribute('preload'), autoplay: a.autoplay, label: a.getAttribute('aria-label') })));
