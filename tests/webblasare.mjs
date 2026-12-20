@@ -6288,6 +6288,43 @@ async function run(browser, vp) {
     }
   });
 
+  // #4242: Cloudflare Turnstile laddas och körs först när man trycker Skicka, inte när formuläret öppnas
+  await check('förslagsformuläret: Turnstile laddas först när man trycker Skicka (#4242)', async () => {
+    const lp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      let tsHamtningar = 0;
+      await lp.route('https://challenges.cloudflare.com/**', r => {
+        tsHamtningar++;
+        r.fulfill({ status: 200, contentType: 'application/javascript', body: "window.turnstile = { render: (el, o) => { window.__tsRender = (window.__tsRender || 0) + 1; setTimeout(() => o.callback('test-token'), 0); return 1; }, remove() {}, reset() {} };" });
+      });
+      let skickade = 0;
+      await lp.route('**/api/feedback', r => { skickade++; r.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ ok: true }) }); });
+      await lp.goto(`${BASE}?ny=4242`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      // Provkontexten har en stub (stubbaTurnstile); den tas bort här så att sidan måste hämta skriptet själv
+      await lp.evaluate(() => { delete window.turnstile; const f = document.getElementById('feedback'); f.dataset.sitekey = 'test'; f.dataset.privacy = 'approved'; });
+      if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle'); else await lp.click('#btn-more');
+      await lp.click('#btn-feedback');
+      await lp.waitForSelector('#feedback:not([hidden])', { timeout: T.step });
+      await lp.selectOption('#fb-category', { index: 1 });
+      await lp.fill('#fb-description', 'Ett förslag som är längre än tio tecken.');
+      await lp.waitForTimeout(600);
+      if (tsHamtningar || await lp.evaluate(() => !!window.turnstile || document.querySelector('script[src*="challenges.cloudflare.com"]') !== null)) throw new Error('Turnstile laddades innan man tryckte Skicka');
+      await lp.click('#fb-submit');
+      await lp.waitForSelector('#fb-done:not([hidden])', { timeout: T.step });
+      if (tsHamtningar !== 1) throw new Error(`Turnstile hämtades ${tsHamtningar} gånger vid Skicka, väntade 1`);
+      if (skickade !== 1) throw new Error(`${skickade} anrop till /api/feedback, väntade 1`);
+      return 'ingen hämtning från Cloudflare före Skicka; en hämtning och ett anrop vid Skicka';
+    } finally {
+      await lp.close();
+    }
+  });
+
   // #1571: i händelsens faktaruta är noten en hopfälld rad med synlig rubrik, och källor, hur vi vet, status, kopiera och
   // rapportera ligger i ett hopfällt avsnitt Om uppgifterna med antal källor och status på raden.
   await check('faktarutan: noten och Om uppgifterna är hopfällda och öppnas med tangentbord (#1571)', async () => {
