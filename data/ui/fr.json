@@ -1857,5 +1857,10 @@
   "detail.audio.means": "signifie : « {text} »",
   "detail.audio.play": "Écouter : {text}",
   "detail.audio.speaker": "Voix : {speaker}",
-  "detail.audio.file": "Page du fichier"
+  "detail.audio.file": "Page du fichier",
+  "tk.figure.same": "En même temps",
+  "tk.figure.sameLabel": "au même moment",
+  "tk.figure.approx": "environ",
+  "tk.figure.years": "ans",
+  "tk.figure.apartLabel": "d’écart"
 }

@@ -1728,5 +1728,10 @@
   "detail.audio.means": "betyder: ”{text}”",
   "detail.audio.play": "Lyssna: {text}",
   "detail.audio.speaker": "Talare: {speaker}",
-  "detail.audio.file": "Filsida"
+  "detail.audio.file": "Filsida",
+  "tk.figure.same": "Samma tid",
+  "tk.figure.sameLabel": "pågick samtidigt",
+  "tk.figure.approx": "cirka",
+  "tk.figure.years": "år",
+  "tk.figure.apartLabel": "isär"
 }

@@ -1857,5 +1857,10 @@
   "detail.audio.means": "means: “{text}”",
   "detail.audio.play": "Listen: {text}",
   "detail.audio.speaker": "Speaker: {speaker}",
-  "detail.audio.file": "File page"
+  "detail.audio.file": "File page",
+  "tk.figure.same": "Same time",
+  "tk.figure.sameLabel": "happening together",
+  "tk.figure.approx": "about",
+  "tk.figure.years": "years",
+  "tk.figure.apartLabel": "apart"
 }

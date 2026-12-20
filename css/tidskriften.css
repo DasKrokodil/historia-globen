@@ -1,0 +1,346 @@
+/* ==========================================================================
+   PROTOTYP: "Tidskriften" (designalternativ 2026-12-20, inte beslutat)
+   Sidan som ett uppslag i en populärvetenskaplig tidskrift: globen är omslagsbilden,
+   Visste du? är huvudartikeln med stor bild, rubrik och faktaruta, faktarutan är ett
+   reportage med bilden först. Läggs efter css/style.css och skriver bara över utseende.
+   Typsnitt: Fraunces (SIL OFL 1.1), Instrument Sans (SIL OFL 1.1), IBM Plex Mono (SIL OFL 1.1).
+   ========================================================================== */
+:root {
+  /* Omslaget (mörkt) */
+  --tk-night: #0a1018;          /* omslagets botten */
+  --tk-night-2: #121b26;        /* mörka ytor */
+  --tk-on-night: #f4eee2;       /* text på mörkt: 16,5:1 mot --tk-night */
+  --tk-on-night-dim: #b5ab98;   /* sekundär text på mörkt: 8,4:1 mot --tk-night */
+  /* Papperet (ljusa kort) */
+  --tk-paper: #f7f2e8;          /* tidningspapper */
+  --tk-paper-2: #ede5d4;        /* faktarutans tonade botten */
+  --tk-ink: #16130e;            /* brödtext på papper: 16,6:1 */
+  --tk-ink-2: #574c3f;          /* bildtexter och metadata på papper: 7,5:1 (6,7:1 i faktarutan) */
+  --tk-rule: #d8cdb8;           /* tunna linjer på papper (dekor, inte text) */
+  /* Accenter */
+  --tk-red: #b3361c;            /* rubrikvinjett och siffror på papper: 5,4:1 mot --tk-paper, 4,8:1 mot --tk-paper-2; vit text på den: 6,1:1 */
+  --tk-red-light: #ff8a63;      /* samma accent på mörkt: 8,2:1 mot --tk-night */
+  --tk-brass: #d6b06a;          /* mässing från observatoriet: 9,3:1 mot --tk-night, bara på mörkt */
+  /* Typsnitt */
+  --tk-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --f-display: var(--tk-serif);  /* hela sidans rubriker och årtal byter till Fraunces */
+  /* Typskala (1,25) */
+  --tk-t-kicker: 12px;  /* versal överrubrik, spärrad */
+  --tk-t-meta: 13px;
+  --tk-t-body: 16px;
+  --tk-t-lede: 19px;
+  --tk-t-h3: 24px;
+  --tk-t-h2: 30px;
+  --tk-t-figure: 44px;  /* faktarutans stora siffra */
+  --tk-t-year: clamp(64px, 9vw, 112px);
+  --tk-r: 4px;          /* tidningen har nästan raka hörn */
+}
+
+/* ---------- Omslaget: nattblå med en svag vinjett, globen i mitten ---------- */
+.app { background: radial-gradient(ellipse at 55% 45%, #17283c 0%, var(--tk-night) 64%); }
+body { background: var(--tk-night); }
+
+/* ---------- Tidningshuvudet: namnplåt, nummer och årtalet som omslagssiffra ---------- */
+.masthead {
+  background: none; padding: 0; margin: 0; max-width: min(560px, 60vw);
+  text-shadow: 0 2px 18px rgba(5, 9, 14, .9);
+}
+.brand {
+  font: 700 13px/1 var(--f-body); letter-spacing: .32em; text-transform: uppercase; color: var(--tk-on-night);
+  display: flex; align-items: center; gap: 10px;
+}
+.brand::after { content: ""; flex: 0 0 48px; height: 2px; background: var(--tk-red-light); }
+.brand-tag { font: italic 400 16px/1.35 var(--tk-serif); color: var(--tk-on-night-dim); margin-top: 8px; max-width: 30ch; }
+.year-readout { margin-top: 10px; }
+.year-big {
+  font: 300 var(--tk-t-year)/.9 var(--tk-serif); letter-spacing: -.03em;
+  font-variation-settings: "opsz" 144, "SOFT" 30; color: var(--tk-on-night);
+}
+.year-era { font: italic 400 clamp(18px, 2.2vw, 26px)/1 var(--tk-serif); color: var(--tk-red-light); }
+.year-sub, #year-sub, .year-century { font: 600 var(--tk-t-kicker)/1.2 var(--f-body) !important; letter-spacing: .24em !important; color: var(--tk-on-night-dim) !important; }
+/* Dagens citat är redan på väg ut ur årtalsrutan (beslut 6, #4207): i tidskriften står det inte på omslaget */
+.quote-strip { display: none !important; }
+.masthead hr, .masthead .year-rule { display: none; }
+
+/* ---------- Innehållsförteckningen: knapparna blir textlänkar som i ett tidningshuvud ---------- */
+@media (min-width: 761px) {
+  .top-actions { gap: 4px 18px; align-items: center; }
+  .action-group { border: 0; padding: 0; gap: 2px; border-radius: 0; }
+  .action-group + .action-group { padding-left: 18px; border-left: 1px solid rgba(244, 238, 226, .18); }
+  .action-label { display: none; }
+  .top-actions .chip-btn {
+    background: transparent; border: 0; border-radius: 0; color: var(--tk-on-night);
+    font: 500 14px/1 var(--f-body); padding: 10px 9px; position: relative;
+  }
+  .top-actions .chip-btn::before {
+    content: ""; position: absolute; left: 9px; right: 9px; bottom: 3px; height: 2px;
+    background: var(--tk-red-light); transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+  }
+  .top-actions .chip-btn:hover::before, .top-actions .chip-btn[aria-expanded="true"]::before,
+  .top-actions .chip-btn[aria-pressed="true"]::before { transform: scaleX(1); }
+  .top-actions .chip-btn[aria-expanded="true"], .top-actions .chip-btn[aria-pressed="true"],
+  .view-mode .chip-btn[aria-pressed="true"], .style-mode .chip-btn[aria-pressed="true"] {
+    background: transparent; color: var(--tk-on-night); box-shadow: none; border: 0;
+  }
+  .top-actions .chip-btn .count { background: transparent; color: var(--tk-red-light); box-shadow: none; font: 600 13px/1 var(--f-body); padding: 0; min-width: 0; margin-left: 5px; }
+  .top-actions .chip-btn .count.is-off { color: var(--tk-on-night-dim); box-shadow: none; }
+  .lang-toggle { border: 1px solid rgba(244, 238, 226, .3) !important; border-radius: 999px !important; padding: 8px 12px !important; }
+  /* Kaffeknappen flyttas till Mer (beslut 9, #4210) */
+  .support-chip { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .top-actions .chip-btn::before { transition: none; } }
+
+/* ---------- Huvudartikeln: Visste du? som uppslag ---------- */
+.funfact {
+  background: var(--tk-paper); color: var(--tk-ink);
+  border-radius: var(--tk-r); padding: 18px 24px 16px;
+  width: min(440px, calc(100vw - 32px));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+.ff-pics { gap: 3px; margin: -18px -24px 16px; }
+.ff-pic.ff-pic { height: 180px; }
+.ff-cap { padding: 40px 12px 10px; background: linear-gradient(transparent, rgba(8, 10, 14, .85)); }
+.ff-name { font: 600 13px/1.25 var(--f-body); }
+.ff-more { font: 600 12px/1 var(--f-body); color: var(--tk-ink); background: var(--tk-paper); border-radius: 2px; padding: 5px 8px; }
+.ff-badge { border-radius: 2px; }
+.ff-eyebrow { color: var(--tk-red); font: 700 var(--tk-t-kicker)/1.3 var(--f-body); letter-spacing: .22em; }
+.ff-kind { color: var(--tk-red); }
+.ff-pager { color: var(--tk-ink-2); letter-spacing: .1em; }
+.ff-min { color: var(--tk-ink); border-color: var(--tk-rule); background: transparent; border-radius: 2px; }
+.ff-text {
+  margin: 10px 0 16px;
+  font: 500 24px/1.22 var(--tk-serif); letter-spacing: -.01em;
+  font-variation-settings: "opsz" 48; color: var(--tk-ink);
+}
+/* Faktarutan med siffran som sticker ut (tidskriften: js/ui/funfact.js, figureHtml) */
+.tk-figure {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: start;
+  margin: 0 0 14px; padding: 14px 16px; background: var(--tk-paper-2); border-top: 3px solid var(--tk-red);
+}
+.tk-figure-num { grid-row: span 2; margin: 0; font: 600 var(--tk-t-figure)/1 var(--tk-serif); color: var(--tk-red); font-variation-settings: "opsz" 144; letter-spacing: -.02em; white-space: nowrap; }
+.tk-figure-num small { display: block; margin-top: 6px; font: 700 11px/1.2 var(--f-body); letter-spacing: .2em; text-transform: uppercase; color: var(--tk-ink-2); }
+.tk-figure-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.tk-figure-list li { margin: 0; }
+.tk-figure-row {
+  display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; width: 100%; padding: 4px 0; text-align: left;
+  border: 0; border-bottom: 1px solid var(--tk-rule); background: none; color: var(--tk-ink); cursor: pointer;
+  font: 500 14px/1.3 var(--f-body);
+}
+.tk-figure-row:hover .tk-figure-title { text-decoration: underline; text-underline-offset: 3px; }
+.tk-figure-row:focus-visible { outline: 2px solid var(--tk-red); outline-offset: 2px; }
+.tk-figure-year { font: 600 13px/1.3 var(--f-mono); color: var(--tk-red); }
+.funfact:has(.tk-figure) .ff-events { display: none; }
+.funfact .review-badge, .ff-start { color: var(--tk-ink-2); }
+.funfact .link-btn { color: var(--tk-red); font-weight: 600; }
+.ff-start { border-top-color: var(--tk-rule); }
+.ff-foot { border-top: 1px solid var(--tk-rule); padding-top: 10px; }
+.ff-tab { background: var(--tk-paper); color: var(--tk-ink); border-radius: 2px; font: 700 12px/1 var(--f-body); letter-spacing: .18em; text-transform: uppercase; padding: 12px 14px; }
+.ff-tab .count { background: var(--tk-red); color: var(--tk-paper); }
+.funfact :focus-visible { outline: 2px solid var(--tk-red); outline-offset: 2px; }
+
+/* ---------- Reportaget: faktarutan med bilden först ---------- */
+#detail.detail-card {
+  --card-bg: var(--tk-paper); --card-ink: var(--tk-ink); --card-dim: var(--tk-ink-2); --card-accent: var(--tk-red); --card-line: var(--tk-rule);
+  display: flex; flex-direction: column;
+  background: var(--tk-paper); color: var(--tk-ink); border: 0; border-radius: var(--tk-r);
+  padding: 0 26px 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); backdrop-filter: none;
+  background-image: none; outline: 0;
+}
+@media (min-width: 761px) {
+  #detail.detail-card { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 260px); bottom: 150px; top: auto; }
+}
+#detail.detail-card > * { flex: none; }
+#detail .detail-fig { order: -3; margin: 0 -26px 16px; }
+#detail .detail-fig img { aspect-ratio: 16 / 10; height: auto; max-height: none; border: 0; }
+#detail .detail-fig figcaption { padding: 6px 26px 0; color: var(--tk-ink-2); font: 400 12px/1.4 var(--f-body); }
+#detail .detail-close {
+  order: -4; position: sticky; top: 10px; z-index: 5; align-self: flex-end; float: none;
+  margin: 10px -14px -46px 0; width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(10, 16, 24, .78); color: #fff; border: 1px solid rgba(255, 255, 255, .5); font-size: 18px;
+}
+#detail .meta-where {
+  order: -2; margin: 0 0 6px; font: 700 var(--tk-t-kicker)/1.3 var(--f-body); letter-spacing: .2em; text-transform: uppercase; color: var(--tk-red);
+}
+#detail h3 {
+  order: -1; margin: 0 0 6px; font: 600 30px/1.08 var(--tk-serif) !important; letter-spacing: -.015em;
+  font-variation-settings: "opsz" 96; color: var(--tk-ink);
+}
+#detail h3::first-letter { float: none !important; font-size: inherit !important; margin: 0 !important; color: inherit !important; line-height: inherit !important; }
+#detail .meta-when {
+  order: -1; align-self: flex-start; margin: 4px 0 14px; padding: 6px 10px;
+  font: 600 15px/1 var(--f-mono); color: var(--tk-paper); background: var(--tk-ink); border-radius: 2px;
+}
+#detail .meta-when + .meta-where { margin-top: 0; }
+#detail p, #detail .detail-text { font: 400 var(--tk-t-body)/1.6 var(--f-body); color: var(--tk-ink); }
+#detail .detail-fig + p, #detail .detail-fig ~ p:first-of-type { font-size: var(--tk-t-lede); line-height: 1.5; }
+#detail .detail-about, #detail .detail-note { border-color: var(--tk-rule) !important; background: var(--tk-paper-2) !important; color: var(--tk-ink); border-radius: 2px; }
+#detail .detail-about > summary, #detail .detail-note > summary { color: var(--tk-ink); font: 600 13px/1.4 var(--f-body); }
+#detail a, #detail .link-btn { color: var(--tk-red); }
+#detail .place-row { color: var(--tk-red); }
+#detail :focus-visible { outline: 2px solid var(--tk-red); outline-offset: 2px; }
+#detail .detail-sym { display: none; }
+#detail .fig-badge { border-radius: 2px; }
+
+/* ---------- I samma ögonblick: listan Samtidigt som ett register ---------- */
+#panel.panel {
+  --pn-bg: var(--tk-paper); --pn-ink: var(--tk-ink); --pn-dim: var(--tk-ink-2); --pn-accent: var(--tk-red);
+  --pn-control: #8a7b64; --pn-rule: var(--tk-rule); --pn-tint: var(--tk-paper-2);
+  border: 0; border-radius: var(--tk-r); box-shadow: 0 24px 60px rgba(0, 0, 0, .5); padding: 10px 18px;
+}
+#panel .panel-head h2 { font: 600 28px/1.1 var(--tk-serif); letter-spacing: -.01em; }
+#panel .panel-sec { font: 700 12px/1.3 var(--f-body); letter-spacing: .2em; }
+#panel .event-btn .ttl { font: 500 16px/1.3 var(--tk-serif); }
+#panel .panel-tab { border-radius: 2px; }
+#panel .panel-tab[aria-selected="true"] { background: var(--tk-ink); color: var(--tk-paper); border-color: var(--tk-ink); }
+
+/* ---------- Menyer: Lager som innehållssida ---------- */
+.layer-menu, .focus-menu, .theme-menu, .tour-menu, .extra-menu {
+  background: var(--tk-night-2) !important; border: 1px solid rgba(244, 238, 226, .16) !important; border-radius: var(--tk-r) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .6) !important;
+}
+.layer-menu h2, .layer-menu .lm-title, .layer-views-title, .layer-menu legend {
+  font: 700 var(--tk-t-kicker)/1.3 var(--f-body) !important; letter-spacing: .22em !important; color: var(--tk-red-light) !important;
+}
+.layer-menu .view-btn, .layer-menu .layer-view {
+  border-radius: 2px !important;
+}
+
+/* ---------- Reportageserien: turkortet ---------- */
+.tour-card {
+  background: var(--tk-paper); color: var(--tk-ink); border: 0; border-radius: var(--tk-r);
+  padding: 18px 24px 14px; width: min(440px, calc(100vw - 32px)); box-shadow: 0 24px 60px rgba(0, 0, 0, .5); backdrop-filter: none;
+}
+.tour-progress { font: 700 var(--tk-t-kicker)/1.3 var(--f-body) !important; letter-spacing: .22em; color: var(--tk-red) !important; }
+.tour-meter span, .tour-meter i, .tour-meter > * { background: var(--tk-rule) !important; border-radius: 0 !important; }
+.tour-meter .is-done, .tour-meter .done, .tour-meter [data-done], .tour-meter .is-current, .tour-meter .current { background: var(--tk-red) !important; }
+.tour-name { font: 600 12px/1.3 var(--f-body) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--tk-ink-2) !important; }
+.tour-chapter, .tour-part-label { color: var(--tk-ink-2) !important; }
+.tour-title { font: 600 30px/1.08 var(--tk-serif) !important; letter-spacing: -.015em; color: var(--tk-ink) !important; font-variation-settings: "opsz" 96; }
+.tour-text { font: 400 17px/1.55 var(--f-body) !important; color: var(--tk-ink) !important; }
+.tour-card .link-btn, .tour-card a { color: var(--tk-red) !important; }
+.tour-foot { border-top-color: var(--tk-rule); }
+.tour-next { background: var(--tk-red); border-color: var(--tk-red); color: #fff; border-radius: 2px; font: 700 14px/1 var(--f-body); letter-spacing: .04em; padding: 10px 20px; }
+.tour-end { color: var(--tk-ink-2); }
+.tour-end:hover { color: var(--tk-ink); }
+.tour-card :focus-visible { outline: 2px solid var(--tk-red) !important; }
+
+/* ---------- Tidslinjen: en linjal under omslaget ---------- */
+.timebar { background: linear-gradient(to top, var(--tk-night) 62%, transparent); }
+.controls { gap: 4px; }
+.step { background: transparent; border-color: rgba(244, 238, 226, .22); border-radius: 2px; color: var(--tk-on-night); }
+/* De stora stegen (±10, ±100) tas bort i tidskriften; Hoppa till ett år (tryck på årtalet) och dragning gör samma sak */
+.step[data-step="-100"], .step[data-step="100"], .step[data-step="-10"], .step[data-step="10"] { display: none; }
+.play { background: var(--tk-red-light); border-color: var(--tk-red-light); color: var(--tk-night); border-radius: 999px; min-width: 64px; height: 40px; }
+.level-btn { border-radius: 2px !important; }
+
+/* ---------- Mobil 400 px ---------- */
+@media (max-width: 760px) {
+  .brand { display: none; }
+  .year-big { font-size: 56px; }
+  .masthead { max-width: 52vw; }
+  .top-actions .chip-btn { background: rgba(10, 16, 24, .72); border-color: rgba(244, 238, 226, .3); border-radius: 999px; }
+  .top-actions .chip-btn .count { background: var(--tk-red-light); color: var(--tk-night); }
+  /* Meny som innehållssida: stora, numrerade rader */
+  .more-menu { width: min(340px, calc(100vw - 32px)); background: var(--tk-paper) !important; border: 0 !important; border-radius: var(--tk-r) !important; padding: 14px 18px !important; counter-reset: tk-toc; }
+  .more-menu .action-label, .more-menu .extra-label { color: var(--tk-red) !important; background: none !important; font: 700 11px/1.3 var(--f-body) !important; letter-spacing: .22em !important; }
+  .more-menu .action-group { border-color: var(--tk-rule) !important; }
+  .more-menu .chip-btn {
+    background: transparent !important; color: var(--tk-ink) !important; border: 0 !important; border-bottom: 1px solid var(--tk-rule) !important; border-radius: 0 !important;
+    font: 500 19px/1.2 var(--tk-serif) !important; text-align: left !important; justify-content: flex-start !important; padding: 10px 0 !important; min-height: 46px;
+  }
+  .more-menu .chip-btn[aria-pressed="true"] { color: var(--tk-red) !important; box-shadow: none !important; }
+  .more-menu .chip-btn[aria-pressed="true"]::after { content: " ●"; font-size: 12px; position: static; }
+  .more-menu .extra-sep { background: var(--tk-rule) !important; }
+  .more-menu.has-more-below::after { background: linear-gradient(to bottom, transparent, var(--tk-paper) 90%) !important; }
+
+  .funfact { padding: 0 18px 12px; border-radius: 14px 14px var(--tk-r) var(--tk-r); }
+  .ff-pics { margin: 0 -18px 12px; }
+  .ff-pic.ff-pic { height: 120px; }
+  .ff-text { font-size: 21px; }
+  .tk-figure-num { font-size: 34px; }
+
+  #detail.detail-card { padding: 0 18px 16px; border-radius: 14px 14px var(--tk-r) var(--tk-r); }
+  #detail .detail-fig { margin: 0 -18px 12px; }
+  #detail .detail-fig figcaption { padding: 6px 18px 0; }
+  #detail[data-sheet="half"] .detail-fig { display: block; }
+  #detail .detail-fig img { aspect-ratio: 16 / 9; max-height: 26vh; }
+  #detail h3 { font-size: 25px !important; }
+  #detail > .sheet-handle { order: -5; background: var(--tk-paper); width: auto; margin: 0 -18px; }
+  #detail .detail-close { order: -4; position: sticky; top: 4px; margin: -40px -6px 4px 0; background: rgba(10,16,24,.78); }
+  .top-actions .chip-btn[aria-expanded="true"] { background: var(--tk-red-light); color: var(--tk-night); border-color: var(--tk-red-light); }
+  .top-actions .chip-btn[aria-expanded="true"] .count { background: var(--tk-night); color: var(--tk-red-light); }
+
+  .tour-card { padding: 14px 18px 12px; }
+  .tour-title { font-size: 25px !important; }
+  .tour-text { font-size: 16px !important; }
+  .step[data-step="-1"], .step[data-step="1"] { min-width: 52px; }
+}
+
+/* ---------- Justeringar efter första skärmbilden ---------- */
+.brand-tag { max-width: 44ch; }
+@media (min-width: 761px) {
+  .funfact { max-height: calc(100dvh - 250px - 140px) !important; }
+  .tk-figure-row { grid-template-columns: 8.2em 1fr; }
+}
+@media (min-width: 761px) { .funfact { width: min(480px, calc(100vw - 32px)); } }
+@media (min-width: 761px) and (max-height: 900px) { .ff-pic.ff-pic { height: 112px; } .ff-text { font-size: 22px; } .tk-headline { font-size: 25px; } .tk-standfirst { font-size: 16px; } .tk-figure-num { font-size: 36px; } }
+.tk-figure-off { display: none; }
+.top-actions .chip-btn .count.is-off { background: transparent !important; color: var(--tk-on-night-dim) !important; box-shadow: inset 0 0 0 1px var(--tk-on-night-dim) !important; }
+@media (max-width: 760px) {
+  .tk-figure { grid-template-columns: 1fr; padding: 12px 14px; }
+  .tk-figure-num { grid-row: auto; display: flex; align-items: baseline; gap: 10px; }
+  .tk-figure-num small { display: inline; margin: 0; }
+  .tk-figure-row { grid-template-columns: 1fr; gap: 2px; }
+  #funfact.ff-s-half .ff-foot { background: var(--tk-paper); }
+  /* Stängt ark: bara överrubriken och siffran, som en löpsedel */
+  #funfact.ff-s-closed .tk-figure { display: flex; margin: 6px 0 0; padding: 0; background: none; border: 0; }
+  #funfact.ff-s-closed .tk-figure-list { display: none; }
+  #funfact.ff-s-closed .tk-figure-num { font-size: 26px; }
+  .ff-grip { background: rgba(22, 19, 14, .3); }
+  .ff-chev, .ff-drag-hint { border-color: var(--tk-ink-2); color: var(--tk-ink-2); }
+}
+
+/* ---------- Andra omgången ---------- */
+.tour-card .tour-bar { background: var(--tk-paper); }
+.tour-more { background: linear-gradient(to bottom, transparent, var(--tk-paper) 70%); color: var(--tk-red); }
+.tour-card .tour-question, .tour-card .tour-status { color: var(--tk-ink) !important; }
+.tour-thumb img, .tour-figure img { border-radius: 0; border: 0; }
+
+/* Lager som innehållssida: papper, raka kort, vald rad med röd kant */
+.layer-menu {
+  background: var(--tk-paper) !important; color: var(--tk-ink); color-scheme: light; padding: 10px 12px !important;
+}
+.layer-menu .layer-heading { color: var(--tk-red) !important; border-top-color: var(--tk-rule); font: 700 11px/1.3 var(--f-body) !important; letter-spacing: .22em !important; }
+.layer-menu .layer-heading.first { font: 600 24px/1.15 var(--tk-serif) !important; letter-spacing: -.01em !important; text-transform: none; color: var(--tk-ink) !important; border: 0; margin-bottom: 8px; }
+.view-chip { background: transparent !important; color: var(--tk-ink) !important; border: 0 !important; border-top: 1px solid var(--tk-rule) !important; border-radius: 0 !important; padding: 10px 8px 10px 12px !important; }
+.view-chip-name { font: 600 17px/1.2 var(--tk-serif); }
+.view-chip-desc { color: var(--tk-ink-2) !important; font-size: 13px !important; }
+.view-chip:hover { background: var(--tk-paper-2) !important; }
+.view-chip[aria-pressed="true"] { background: var(--tk-paper-2) !important; box-shadow: inset 4px 0 0 var(--tk-red); }
+.view-chip[aria-pressed="true"] .view-chip-name { color: var(--tk-red); }
+.layer-menu .layer-row { color: var(--tk-ink); }
+.layer-menu summary, .layer-menu .chip-btn, .layer-menu button { color: var(--tk-ink); }
+.layer-menu .chip-btn { background: transparent; border-color: var(--tk-rule); border-radius: 2px; }
+.layer-menu .menu-x { color: var(--tk-ink); border-color: var(--tk-rule); background: transparent; }
+.layer-menu :focus-visible { outline: 2px solid var(--tk-red) !important; }
+.layer-menu .layer-symbols, .layer-menu details { color: var(--tk-ink); }
+
+@media (max-width: 760px) {
+  .more-menu .extra-menu, .more-menu .extra-wrap { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .more-menu :focus-visible { outline: 2px solid var(--tk-red) !important; outline-offset: 2px; }
+  .more-menu .extra-label { display: block; margin-top: 8px; }
+  .more-menu a.chip-btn { display: flex; }
+}
+
+/* ---------- Rubrikförslagen (högst fem exempel, märkta) ---------- */
+.tk-headline { display: block; font: 600 28px/1.08 var(--tk-serif); letter-spacing: -.015em; font-variation-settings: "opsz" 96; color: var(--tk-ink); }
+.tk-proposal { display: inline-block; margin: 8px 0 10px; padding: 3px 7px; font: 600 11px/1.3 var(--f-body); letter-spacing: .04em; color: var(--tk-ink); background: #f1d27a; border-radius: 2px; }
+.tk-standfirst { display: block; font: 400 17px/1.45 var(--f-body); color: var(--tk-ink); }
+@media (max-width: 760px) { .tk-headline { font-size: 24px; } .tk-standfirst { font-size: 16px; } }
+.layer-menu .layer-customize { background: transparent !important; color: var(--tk-red) !important; border: 1px solid var(--tk-rule) !important; border-radius: 2px !important; font-weight: 600 !important; }
+@media (max-width: 760px) {
+  /* Halvt ark: rubriken hel, ingressen klipps; bilderna större än förut så att uppslaget syns */
+  #funfact.ff-s-half .ff-pic.ff-pic { height: 92px; }
+  .funfact.tk-has-headline .ff-text { display: block; -webkit-line-clamp: unset; }
+  #funfact.ff-s-half.tk-has-headline .tk-standfirst { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}

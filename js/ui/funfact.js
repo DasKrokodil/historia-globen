@@ -4,7 +4,7 @@
 // I smal skärm (högst 760 px) är kortet en panel underifrån med tre lägen (#239): stängd (handtag och
 // rubrikraden), halv och hel. Man drar i handtaget eller trycker på det, och kortet stängs när man drar i globen.
 import { CAT, CAT_ICON, REVIEW, REGIONS, region, t, formatYear, formatEventTime, styleFor, isVisibleReview, reviewLabel, REVIEW_SUBJECT_HELP, needDetails, pluralUi } from '../model.js';
-import { funfactTiming } from '../samtidighet.js';
+import { funfactTiming, spread, roundGap } from '../samtidighet.js';
 import { compare } from '../perspektiv.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { say, clearStatus } from './status.js';
@@ -22,6 +22,34 @@ export function relationLabel(f, byId) {
   if (relation === 'near') return pluralUi(approx ? 'ff.relation.nearApprox' : 'ff.relation.near', years);
   if (relation === 'apart') return ui('ff.relation.apart');
   return '';
+}
+
+/**
+ * PROTOTYP Tidskriften: exempel på lockande rubriker (högst fem, bara svenska). De är förslag till enklare text och ska
+ * källkontrolleras innan de används; varje påstående finns redan i kortets text eller i händelsernas summary i data/handelser/.
+ * I en riktig version ligger rubriken i data/funfacts.json (fältet headline), inte här.
+ */
+const TK_HEADLINES = {
+  'musa-battuta-tenochtitlan': 'Två pilgrimer mot Mecka och en ny stad på en ö',
+  'mammut-pyramid': 'Mammutarna levde när pyramiden byggdes',
+  'kleopatra-manen': 'Kleopatra levde närmare månlandningen än pyramiden',
+  'oxford-tenochtitlan': 'Oxford var redan gammalt när Tenochtitlan grundades',
+};
+
+/**
+ * PROTOTYP Tidskriften: faktarutan med en siffra som sticker ut. Allt räknas ur händelsernas årtal i datan
+ * (samma regel som relationLabel): "Samma tid" när de pågår samtidigt, annars avståndet i år, med "cirka" när
+ * ett årtal är ungefärligt. Under siffran står händelserna med sina årtal som knappar.
+ */
+export function figureHtml(f, evs, byId) {
+  const { relation, approx } = funfactTiming(f, byId);
+  if (!relation || evs.length < 2) return '';
+  const gap = roundGap(spread(evs), approx);
+  const num = relation === 'together' || gap === 0
+    ? `${esc(ui('tk.figure.same'))}<small>${esc(ui('tk.figure.sameLabel'))}</small>`
+    : `${approx ? `<span class="tk-ca">${esc(ui('tk.figure.approx'))} </span>` : ''}${esc(String(gap))} ${esc(ui('tk.figure.years'))}<small>${esc(ui('tk.figure.apartLabel'))}</small>`;
+  const rows = [...evs].sort((a, b) => a.start - b.start).map(e => `<li><button type="button" class="tk-figure-row" data-id="${esc(e.id)}"><span class="tk-figure-year">${esc(formatEventTime(e))}</span><span class="tk-figure-title">${esc(t(e.title))}</span></button></li>`).join('');
+  return `<p class="tk-figure-num">${num}</p><ol class="tk-figure-list">${rows}</ol>`;
 }
 
 /**
@@ -455,7 +483,7 @@ export class FunFacts {
     this.root.classList.remove('ff-open');
     // I stängd mobilpanel döljs typen och prefixet bär kortnamnet. På ett öppet vanligt kort finns namnet redan i typen.
     if (this.pre) this.pre.hidden = story || (!f.kind && !(asSheet && this.sheetState === 'closed'));
-    this.kind.textContent = story ? `${kindLabel(f.vanished ? 'vanished' : f.area ? 'area' : 'empire')} · ${f.empire}` : f.kind ? kindLabel(f.kind) : [kindLabel('funfact'), relationLabel(f, this.byId)].filter(Boolean).join(' · ');
+    this.kind.textContent = story ? `${kindLabel(f.vanished ? 'vanished' : f.area ? 'area' : 'empire')} · ${f.empire}` : f.kind ? kindLabel(f.kind) : kindLabel('funfact');
     const evs = f.events.map(id => this.byId[id]);
     // Bilderna står i händelsernas långa fält, som laddas per period (#337): kortet ritas om när de har kommit
     needDetails(evs, { sources: false })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
@@ -468,7 +496,17 @@ export class FunFacts {
       this.text.innerHTML = this.perspectiveHtml(f.perspective);
       // Källorna ligger i källregistret, som laddas vid första behov (#337): kortet ritas om när det har kommit
       needDetails([], { sources: true })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
-    } else this.text.textContent = t(f.text);
+    } else {
+      const head = LANG === 'sv' ? TK_HEADLINES[f.id] : '';
+      this.text.innerHTML = head ? `<span class="tk-headline">${esc(head)}</span><span class="tk-proposal">${esc('Förslag till enklare text, ska källkontrolleras')}</span><span class="tk-standfirst">${esc(t(f.text))}</span>` : esc(t(f.text));
+      this.root.classList.toggle('tk-has-headline', !!head);
+    }
+    // PROTOTYP Tidskriften: faktarutan under texten
+    if (!this.tkFigure) { this.tkFigure = document.createElement('div'); this.tkFigure.className = 'tk-figure'; this.text.after(this.tkFigure); }
+    const fig = story || f.kind ? '' : figureHtml(f, evs, this.byId);
+    this.tkFigure.innerHTML = fig; this.tkFigure.hidden = !fig;
+    if (fig) { this.tkFigure.className = 'tk-figure'; for (const b of this.tkFigure.querySelectorAll('.tk-figure-row')) b.addEventListener('click', () => this.onSelect(b.dataset.id)); }
+    else this.tkFigure.className = 'tk-figure-off';
     this.events.innerHTML = evs.map(e => `<button type="button" class="ff-chip" data-id="${esc(e.id)}">${e.image ? `<img class="ff-thumb" src="${esc(e.image.file)}" alt="" loading="lazy">` : `<span class="dot" style="background:${CAT[e.category]?.color}"></span>`}${f.kind === 'war' ? `<span class="ff-year">${esc(formatYear(e.start))}</span>` : ''}${esc(t(e.title))}</button>`).join('');
     for (const b of this.events.querySelectorAll('.ff-chip')) b.addEventListener('click', () => this.onSelect(b.dataset.id));
     const rv = REVIEW[f.review] ?? REVIEW.draft;
