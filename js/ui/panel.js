@@ -721,8 +721,8 @@ function metreRow(year) {
 }
 
 export class Panel {
-  constructor({ root, list, filters, chips, detail, sub, count, toggle, close }, { events, srcById, styles }, { empireLegend = {}, uncertainty = {}, panel = {}, tags = {} } = {}) {
-    Object.assign(this, { root, list, filtersEl: filters, detail, sub, count, toggle, srcById, styles, empireLegend, uncertainty });
+  constructor({ root, list, filters, chips, detail, sub, count, toggle, close, eventsToggle = null }, { events, srcById, styles }, { empireLegend = {}, uncertainty = {}, panel = {}, tags = {} } = {}) {
+    Object.assign(this, { root, list, filtersEl: filters, detail, sub, count, toggle, eventsToggle, srcById, styles, empireLegend, uncertainty });
     // Taggar (#555): texterna ur data/vyer.json, taggen som vyn visar och hur många synliga händelser som har varje tagg
     this.tags = tags ?? {};
     this.tag = null;
@@ -752,6 +752,7 @@ export class Panel {
     this.onOpen = () => {};
     this.onDetailChange = () => {};
     this.onEnableEvents = () => {};
+    this.onToggleEvents = null; // (på) => tänder eller släcker lagret Händelser (knappen Händelser bredvid Samtidigt, #4202); main.js kopplar den
     this.onYear = () => {};
     this.onReport = null; // (objekt, knapp) => öppnar formuläret "Rapportera faktafel" (js/ui/feedback.js)
     this.onShowPlace = null; // (händelse) => platsraden i mobil (#312): fäller ihop rutan och visar markören på globen
@@ -771,6 +772,7 @@ export class Panel {
     this.filterToggle = root.querySelector?.('#panel-filter-toggle') ?? null;
     this.tabs = root.querySelector?.('#panel-tabs') ?? null;
     this.region = null; // världsdelen som flikarna visar; behålls mellan omritningar tills den blir tom
+    this.regionChosen = false; // sant när besökaren själv har valt flik; annars är den valda fliken förvalet "I bild" (en tunn ram, inte en fylld knapp, #4202)
     this.filterToggle?.addEventListener('click', () => this.setFiltersOpen(!!this.chips?.hidden));
 
     // Visa bara kategorier som har händelser, i den fasta ordningen. Samma chips finns på två ställen:
@@ -798,12 +800,20 @@ export class Panel {
     this.syncFilterToggle();
     toggle.addEventListener('click', () => {
       if (this.waiting) { say(this.waitingText(), 'samtidigt', { priority: 1, immediate: true }); return; } // inaktiv under en tur (#1865)
-      // Ett tryck på Samtidigt slår på lagret Händelser när det är av, så att panelen inte öppnas tom (#4177, beslut 2026-12-20).
-      // Startvyn är orörd: lagret är fortfarande av vid start tills besökaren trycker.
+      // Listan öppnas för sig (#4202): Samtidigt öppnar och stänger bara panelen. Är Händelser av när listan öppnas tänds de ändå, så att listan inte
+      // öppnas tom (#4177, beslut 2026-12-20); knappen Händelser bredvid står då på. Startvyn är orörd: lagret är av vid start tills besökaren trycker.
       if (!root.classList.contains('open') && this.eventsOn === false) this.onEnableEvents();
       this.setOpen(!root.classList.contains('open'));
       if (root.classList.contains('open')) close?.focus({ preventScroll: true }); // fokus in i panelen (#246)
     });
+    // Händelser är en växel (#4202, beslut 1 i designgranskningen 2026-12-20): fylld och aria-pressed="true" när markörerna syns, och "av" går att nå igen.
+    eventsToggle?.addEventListener('click', () => {
+      if (this.waiting) { say(this.waitingText(), 'samtidigt', { priority: 1, immediate: true }); return; } // en tur väntar: samma förklaring som Samtidigt
+      const on = !(this.eventsOn !== false);
+      this.onToggleEvents?.(on);
+      say(t(this.copy[on ? 'eventsStatusOn' : 'eventsStatusOff']), 'samtidigt', { priority: 1, immediate: true });
+    });
+    this._initSheet();
     close?.addEventListener('click', () => this.setOpen(false));
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { this.setOpen(false); if (!detail.hidden) this.onSelect(null); } });
   }
@@ -843,8 +853,13 @@ export class Panel {
     on = !!on;
     if (this.waiting === on) return;
     this.waiting = on;
-    const { toggle } = this;
+    const { toggle, eventsToggle } = this;
     toggle.classList?.toggle('is-waiting', on);
+    if (eventsToggle) { // Händelser väntar med Samtidigt: en tur har valt vad kartan visar (#4202)
+      eventsToggle.classList?.toggle('is-waiting', on);
+      if (on) { eventsToggle.setAttribute('aria-disabled', 'true'); eventsToggle.setAttribute('title', this.waitingText()); eventsToggle.setAttribute('aria-label', this.waitingText()); }
+      else { eventsToggle.removeAttribute('aria-disabled'); this.syncEventsToggle(this.eventsOn !== false, this.count?.textContent ?? ''); }
+    }
     if (on) {
       toggle.setAttribute('aria-disabled', 'true');
       toggle.setAttribute('title', this.waitingText());
@@ -857,26 +872,98 @@ export class Panel {
     }
   }
 
+  /**
+   * Knappen Händelser (#4202): fylld och aria-pressed="true" när markörerna är på, vanlig knapp när de är av. Siffran (eller "av") står i knappen.
+   * Det tillgängliga namnet börjar med det synliga ordet (WCAG 2.5.3): i datorn "Händelser 18", i mobil bara siffran, som namnet också innehåller.
+   */
+  syncEventsToggle(eventsOn, badge) {
+    const b = this.eventsToggle;
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(!!eventsOn));
+    if (this.waiting) return; // väntetexten står kvar under en tur (setWaiting)
+    b.setAttribute('aria-label', (t(this.copy.eventsToggleLabel) || 'Händelser {badge}').replace('{badge}', badge));
+    b.setAttribute('title', t(this.copy.eventsToggleTitle) || '');
+  }
+
+  /**
+   * Smal skärm (#4202, MD-05): panelen öppnas först som ett kompakt ark (cirka 22 dvh: rubrik, världsdelsflikar och en rad) så att globen syns.
+   * Handtaget överst (tryck, pil upp och ner, eller drag) byter mellan kompakt och stort (som förut, högst 60 procent). Läget står i data-size.
+   * I datorbredd syns handtaget inte och panelen är oförändrad.
+   */
+  _initSheet() {
+    const { root } = this;
+    if (!root.insertBefore || typeof document === 'undefined' || !root.ownerDocument?.createElement) return;
+    const h = this.handle = root.ownerDocument.createElement('button');
+    h.type = 'button'; h.id = 'panel-handle'; h.className = 'panel-handle';
+    h.setAttribute('aria-controls', root.id || 'panel');
+    h.innerHTML = '<span class="panel-grip" aria-hidden="true"></span><span class="panel-chev" aria-hidden="true"></span>';
+    root.prepend(h);
+    root.dataset.size = 'compact';
+    this.syncSheet();
+    addEventListener('resize', () => this.fit()); // iPad vänds, tangentbordet fälls ut: höjden följer reglagens läge
+    let drag = null;
+    h.addEventListener('pointerdown', e => { h.setPointerCapture?.(e.pointerId); drag = { id: e.pointerId, y: e.clientY, moved: false }; });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      const dy = e.clientY - d.y;
+      if (Math.abs(dy) < 24) return; // ett tryck hanteras av click
+      this._dragged = true; // klicket som följer på ett drag ska inte också byta läge
+      this.setSize(dy < 0 ? 'full' : 'compact');
+    };
+    h.addEventListener('pointerup', end);
+    h.addEventListener('pointercancel', () => { drag = null; });
+    h.addEventListener('click', () => { if (this._dragged) { this._dragged = false; return; } this.setSize(root.dataset.size === 'full' ? 'compact' : 'full'); });
+    h.addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); this.setSize(e.key === 'ArrowUp' ? 'full' : 'compact'); }
+    });
+  }
+
+  setSize(size) {
+    this.root.dataset.size = size;
+    this.syncSheet();
+    this.fit();
+  }
+
+  syncSheet() {
+    const h = this.handle;
+    if (!h) return;
+    const full = this.root.dataset.size === 'full';
+    h.setAttribute('aria-expanded', String(full));
+    h.setAttribute('aria-label', t(this.copy[full ? 'handleLess' : 'handleMore']) || (full ? 'Gör listan liten' : 'Visa mer av listan'));
+  }
+
+  /**
+   * Panelens höjd. Den ligger under knappgruppen uppe till höger (som i smal skärm kan ha flera rader) och slutar ovanför reglagen:
+   * i dator ovanför stegknapparna (#4202, MD-16: på iPad stående täckte den dem, eftersom 150 px reserv inte räckte), i mobil ett kompakt ark
+   * (22 dvh, men minst så högt att rubrik och flikar ryms) eller stort (högst 60 procent). Anropas vid öppning, lägesbyte och storleksändring.
+   */
+  fit() {
+    const { root } = this;
+    if (!root.classList.contains('open')) return;
+    const r = (this.toggle.closest('.top-actions') ?? this.toggle).getBoundingClientRect();
+    root.style.top = `${r.bottom + 8}px`;
+    const narrow = innerWidth <= 760;
+    // Vid stor textzoom blir den effektiva höjden liten. Låt då listan använda nästan hela höjden och
+    // rulla ovanpå tidslinjen, i stället för att dess innehåll försvinner bakom det reserverade utrymmet.
+    // Samma sak i en bred men låg yta (liggande telefon, 800 × 360): med 150 px reserverade för tidsreglaget blev listan 93 px hög och
+    // rymde bara rubriken (#1932). Den ligger då över tidsreglaget, som i smal skärm.
+    if (innerHeight < 500) { root.style.maxHeight = `calc(100dvh - ${r.bottom + 16}px)`; return; }
+    // Överkanten på stegknapparna (raden med spela upp): panelen får inte nå ner till den
+    const controls = root.ownerDocument.querySelector('.controls')?.getBoundingClientRect();
+    const reserve = Math.max(150, controls && controls.height > 0 ? Math.ceil(innerHeight - controls.top) + 10 : 0);
+    if (!narrow) root.style.maxHeight = `calc(100dvh - ${r.bottom + reserve}px)`; // i dator går lådan ner till stegknapparna
+    else if (root.dataset.size === 'full') root.style.maxHeight = `min(60vh, calc(100dvh - ${r.bottom + reserve}px))`;
+    else root.style.maxHeight = 'max(168px, 22dvh)';
+  }
+
   /** Öppna eller stäng listan "Samtidigt i världen". */
   setOpen(open) {
     if (open && this.waiting) return;
-    if (open) {
-      // Under knappgruppen uppe till höger, som i smal skärm kan ligga på flera rader
-      const r = (this.toggle.closest('.top-actions') ?? this.toggle).getBoundingClientRect();
-      this.root.style.top = `${r.bottom + 8}px`;
-      // Vid stor textzoom blir den effektiva höjden liten. Låt då listan använda nästan hela höjden och
-      // rulla ovanpå tidslinjen, i stället för att dess innehåll försvinner bakom det reserverade utrymmet.
-      // Samma sak i en bred men låg yta (liggande telefon, 800 × 360): med 150 px reserverade för tidsreglaget blev listan 93 px hög och
-      // rymde bara rubriken (#1932). Den ligger då över tidsreglaget, som i smal skärm.
-      if (innerHeight < 500) {
-        this.root.style.maxHeight = `calc(100dvh - ${r.bottom + 16}px)`;
-      } else {
-        // I dator går lådan ner till tidslinjen, i mobil täcker den högst 60 procent.
-        this.root.style.maxHeight = innerWidth > 760 ? `calc(100dvh - ${r.bottom + 150}px)` : `min(60vh, calc(100dvh - ${r.bottom + 150}px))`;
-      }
-    }
+    if (open && !this.root.classList.contains('open') && this.handle) { this.root.dataset.size = 'compact'; this.syncSheet(); } // kompakt först (#4202)
     if (!open && this.root.contains(document.activeElement)) this.toggle.focus({ preventScroll: true }); // tillbaka till knappen (#246)
     this.root.classList.toggle('open', open);
+    this.fit();
     this.root.parentElement.classList.toggle('panel-open', open);
     this.toggle.setAttribute('aria-expanded', String(open));
     if (open) this.onOpen();
@@ -925,6 +1012,7 @@ export class Panel {
       // en förstagångsbesökare ser utan att öppna panelen att lagret är av. Märket tonas ned (.is-off) så att det inte ser ut som ett antal.
       this.count.textContent = t(this.copy.badgeOff) || 'av';
       this.count.classList?.add('is-off');
+      this.syncEventsToggle(false, this.count.textContent);
       this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOff)));
       this.sub.textContent = t(this.copy.eventsOff);
       const help = document.createElement('p');
@@ -957,6 +1045,7 @@ export class Panel {
     // Märket räknar bara det som pågår (#1320, beslut 2026-11-13): det som bara ligger nära i tid står i raden och listan
     this.count.textContent = String(inside);
     this.count.classList?.remove('is-off');
+    this.syncEventsToggle(true, this.count.textContent);
     if (this.countNote) this.countNote.hidden = !(near > 0);
     this.toggle.setAttribute('aria-label', this.accessibleName(summaryText));
     // at = "år 1879" eller "den 3 maj 1940" (fokusläget för korta krig, #204); bare = samma tid utan "år"/"den"
@@ -1046,6 +1135,7 @@ export class Panel {
     // (på globen) följer fliken med, en gång per val.
     if (!present.some(([name]) => name === this.region)) {
       this.region = present.length ? present.reduce((best, cur) => cur[1].filter(isInside).length > best[1].filter(isInside).length ? cur : best)[0] : null;
+      this.regionChosen = false;
     }
     const picked = this.selectedId && present.find(([, vs]) => vs.some(v => v.e.id === this.selectedId));
     if (picked && this.pickedId !== this.selectedId) this.region = picked[0];
@@ -1074,12 +1164,17 @@ export class Panel {
     if (this.tabs && present.length) {
       this.tabs.innerHTML = present.map(([name, vs]) => {
         const i = REGIONS.indexOf(name), on = name === this.region;
-        return `<button type="button" role="tab" class="panel-tab" id="panel-tab-${i}" data-tab="${esc(name)}" aria-selected="${on}" aria-controls="panel-sec-${i}" tabindex="${on ? 0 : -1}" aria-label="${esc(plural('panel.tabLabel', vs.length, { region: regionName(name), count: vs.length }))}"><span>${esc(regionName(name))}</span> <span class="region-count">${vs.length}</span></button>`;
+        // Förvalet (listan öppnades på världsdelen med flest som pågår) är en tunn ram med etiketten "I bild", inte en fylld knapp, så att det inte läses
+        // som ett filter (ID-09, TG-13, #4202). Fyllningen kommer först när besökaren själv väljer en flik; då står också en bock före namnet (inte bara färg).
+        const auto = on && !this.regionChosen, inView = t(this.copy.inView) || 'I bild';
+        const label = plural('panel.tabLabel', vs.length, { region: regionName(name), count: vs.length });
+        return `<button type="button" role="tab" class="panel-tab${auto ? ' is-auto' : ''}" id="panel-tab-${i}" data-tab="${esc(name)}" aria-selected="${on}" aria-controls="panel-sec-${i}" tabindex="${on ? 0 : -1}" aria-label="${esc(auto ? `${label}, ${inView}` : label)}"><span>${esc(regionName(name))}</span> <span class="region-count">${vs.length}</span>${auto ? `<span class="tab-note">${esc(inView)}</span>` : ''}</button>`;
       }).join('');
       this.tabs.hidden = false;
       const names = present.map(([name]) => name);
       const choose = name => {
         this.region = name;
+        this.regionChosen = true;
         this.render(visible, year, window, eventsOn, labels);
         this.list.scrollTop = 0;
         const tab = this.tabs.querySelector(`[data-tab="${name}"]`);

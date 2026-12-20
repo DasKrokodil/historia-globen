@@ -99,6 +99,8 @@ js/ui/species-mark.js  märke (form + bokstav) för människoarter i artbrickor 
 js/ui/funfact.js      Samtidigt-kortet (fun facts m.m.) och bågar
 js/ui/sources.js      sidan Om källorna
 js/ui/sources-batches.js  källregistret i omgångar: första vyn kort, Visa fler (#3529)
+js/ui/qr.js           egen QR-kodare (byte-läge, felkorrigering L och M, version 1–40, SVG med tyst zon), ren funktion utan beroenden; prov i tests/qr.test.mjs (#4185)
+js/ui/qr-sheet.js     QR-kod och länk i lektionsläget: dialogen som visar koden stort på projektorn, en yta i stängregistret (#4185)
 js/ui/moon.js         månvyn: Visa på månen öppnar en platt månkarta i en dialog, ingen ny renderingsväg (#1527)
 js/ui/lineage-sheet.js  släktträdet: ett ark (dialog) med föregångare, riket och efterföljare som SVG-grenar; följbara och grå noder (#3782, beslut 2026-12-15-slaktrad-alternativ-b)
 js/ui/flatmap.js      Platt vy: platt karta med zoom och panorering

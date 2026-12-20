@@ -14,7 +14,7 @@
 //             och Samtidigt-panelen stänger det bara i smal skärm (där de annars ligger på varandra). Turkortet är inte med: det är
 //             läget tur (MODE_RULES i js/state.js), inte en yta som en meny stänger; menyerna lämnar dess utgång fri (timebar-room.js)
 //   popover   årshoppet och intervallformuläret (#1141): de ligger i lagret --z-poppa ovanför menyerna och stänger varandra
-//   dialog    Källor, Hjälp, Kom igång, Quiz, förslagsformuläret (#1323) och månvyn (#1527): bara en åt gången. En öppen dialog pausar
+//   dialog    Källor, Hjälp, Kom igång, Quiz, förslagsformuläret (#1323), månvyn (#1527) och QR-koden i lektionsläget (#4185): bara en åt gången. En öppen dialog pausar
 //             uppspelningen och nedräkningen, och de fortsätter inte av sig själva (onDialogOpen). Stängregeln (#3495): en dialog ligger
 //             överst och ensam, så den stänger också sidopanelen och platskortet (Hjälp hamnade förut under Samtidigt-panelen). Ett
 //             platskort står kvar när dialogen öppnades inifrån kortet (Hjälpens ordförklaringar, #2471): close får då dialogens id
