@@ -1977,20 +1977,17 @@ async function run(browser, vp) {
       if (tip !== 'Dra, eller tryck på året för att hoppa') throw new Error(`engångstipset säger "${tip}"`);
       await fresh.click('#btn-panel');
       await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
-      const sub = (await fresh.textContent('#panel-sub')).trim(), help = (await fresh.textContent('#event-list .empty-note')).trim();
-      if (sub !== 'Händelser är avstängda, så listan är tom.') throw new Error(`panelens rubrik säger "${sub}"`);
-      if (help !== 'Listan visar bara lagret Händelser, som är av. Markeringarna från Visste du?-kortet hör inte hit.') throw new Error(`hjälptexten säger "${help}"`);
-      if (/\b(panel|top|scale|tip)\.[a-zA-Z]/.test(`${sub} ${help} ${tip}`)) throw new Error('en rå språknyckel syns');
-      await fresh.getByRole('button', { name: 'Slå på Händelser' }).click();
+      // Sedan #4177 slår trycket på Samtidigt på Händelser direkt, så panelen öppnas med en lista och märket blir en siffra
       await fresh.waitForFunction(() => /^\d+$/.test(document.getElementById('panel-count').textContent.trim()), null, { timeout: T.step });
-      return `märket "${start.badge}" i stället för 0, panelen och tipset har de nya texterna, och märket blir en siffra när Händelser slås på`;
+      if (/\b(panel|top|scale|tip)\.[a-zA-Z]/.test(`${await fresh.textContent('#panel-sub')} ${tip}`)) throw new Error('en rå språknyckel syns');
+      return `märket "${start.badge}" i stället för 0, tipset har den nya texten, och märket blir en siffra när Samtidigt trycks`;
     } finally { await fresh.close(); }
   });
 
   // #3498 (P4, beslut D2 a): Samtidigt första gången. Märket säger "av" i stället för ett streck, panelen har en ifylld knapp som
-  // slår på Händelser, och efter ett tryck till är listan där (två tryck från Samtidigt). Samtidigt slår inte på Händelser själv.
+  // slår på Händelser. Sedan #4177 slår ett tryck på Samtidigt på Händelser direkt, så listan är där efter ett tryck.
   // Förklaringen av flikarnas siffror står direkt under flikarna. Egen sida per storlek: dator 1280, mobil 400 och iPhone 390.
-  await check('Samtidigt-panelen första gången: märket säger av, en ifylld knapp och en lista på två tryck (#3498)', async () => {
+  await check('Samtidigt-panelen första gången: märket säger av och grått, ett tryck slår på Händelser och fyller listan (#3498, #4177)', async () => {
     const smal = page.viewportSize().width <= 760;
     const sizes = smal ? [{ width: 400, height: 800 }, { width: 390, height: 844 }] : [{ width: 1280, height: 800 }];
     const rapport = [];
@@ -2007,35 +2004,35 @@ async function run(browser, vp) {
         const start = await fresh.evaluate(() => { const c = document.getElementById('panel-count'); return { badge: c.textContent.trim(), off: c.classList.contains('is-off'), label: document.getElementById('btn-panel').getAttribute('aria-label') }; });
         if (start.badge !== 'av' || !start.off) throw new Error(`${bredd}: märket säger "${start.badge}" (is-off: ${start.off}), inte "av"`);
         if (!/^Samtidigt, .*avstängda/.test(start.label ?? '')) throw new Error(`${bredd}: knappens namn säger "${start.label}"`);
-        // 2. Tryck 1: panelen öppnas. Händelser är fortfarande av (Samtidigt slår inte på något själv) och knappen är ifylld
+        // 2. Tryck 1 (#4177, beslut 2026-12-20): Samtidigt slår på Händelser direkt. Listan är där, märket är en siffra och ingen "Slå på"-knapp behövs
+        const grå = await fresh.evaluate(() => getComputedStyle(document.getElementById('panel-count')).color);
+        if (grå !== 'rgb(169, 160, 140)') throw new Error(`${bredd}: märket "av" är inte grått (${grå})`);
         await fresh.click('#btn-panel');
         await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
-        const knapp = fresh.locator('#event-list .panel-enable-events');
-        await knapp.waitFor({ state: 'visible', timeout: T.step });
-        if ((await knapp.textContent()).trim() !== 'Slå på Händelser') throw new Error(`${bredd}: knappen säger "${await knapp.textContent()}"`);
-        const look = await knapp.evaluate(el => { const cs = getComputedStyle(el), r = el.getBoundingClientRect(); return { bg: cs.backgroundColor, h: r.height, w: r.width, tag: el.tagName, panel: document.getElementById('panel').getBoundingClientRect().width }; });
-        if (/rgba\(0, 0, 0, 0\)|transparent/.test(look.bg)) throw new Error(`${bredd}: knappen är inte ifylld (${look.bg})`);
-        if (look.h < 44) throw new Error(`${bredd}: knappen är ${Math.round(look.h)} px hög, under 44`);
-        if (await fresh.locator('#event-list .event-btn').count() !== 0) throw new Error(`${bredd}: listan har händelser innan Händelser slagits på`);
-        if ((await fresh.textContent('#panel-count')).trim() !== 'av') throw new Error(`${bredd}: Samtidigt ändrade märket innan Händelser slagits på`);
-        const help = (await fresh.textContent('#event-list .panel-off-help')).trim();
-        if (!/Händelser/.test(help) || /^panel\./.test(help)) throw new Error(`${bredd}: hjälptexten säger "${help}"`);
-        // 3. Tryck 2: listan är där, märket är en siffra och fokus står kvar i panelen (inte på Samtidigt-knappen utanför)
-        await knapp.click();
         await fresh.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
         const efter = await fresh.evaluate(() => {
           const a = document.activeElement, tabs = document.getElementById('panel-tabs'), note = document.getElementById('panel-count-note');
           return { badge: document.getElementById('panel-count').textContent.trim(), off: document.getElementById('panel-count').classList.contains('is-off'),
             inPanel: document.getElementById('panel').contains(a), focus: a?.id || a?.className || a?.tagName, items: document.querySelectorAll('#event-list .event-btn').length,
-            noteAfterTabs: tabs.nextElementSibling === note, label: document.getElementById('btn-panel').getAttribute('aria-label') };
+            noteAfterTabs: tabs.nextElementSibling === note, label: document.getElementById('btn-panel').getAttribute('aria-label'),
+            enable: document.querySelectorAll('#event-list .panel-enable-events').length };
         });
-        if (!/^\d+$/.test(efter.badge) || efter.off) throw new Error(`${bredd}: märket säger "${efter.badge}" efter att Händelser slagits på`);
-        if (!efter.items) throw new Error(`${bredd}: listan är tom efter två tryck`);
+        if (!/^\d+$/.test(efter.badge) || efter.off) throw new Error(`${bredd}: märket säger "${efter.badge}" efter ett tryck`);
+        if (!efter.items) throw new Error(`${bredd}: listan är tom efter ett tryck`);
+        if (efter.enable) throw new Error(`${bredd}: knappen Slå på Händelser står kvar`);
         if (!efter.inPanel) throw new Error(`${bredd}: fokus lämnade panelen (${efter.focus})`);
         if (/avstängda/.test(efter.label ?? '')) throw new Error(`${bredd}: knappens namn säger fortfarande avstängt`);
+        // 3. Stänger besökaren av Händelser medan panelen är öppen står den gamla texten och knappen kvar (och panelen stängs inte)
+        const av = await fresh.evaluate(async () => {
+          const b = document.querySelector('#layer-menu input[data-layer="events"]');
+          if (!b) return null;
+          b.click(); await new Promise(r => setTimeout(r, 300));
+          return { help: !!document.querySelector('#event-list .panel-off-help'), enable: !!document.querySelector('#event-list .panel-enable-events'), sub: document.getElementById('panel-sub').textContent.trim(), badge: document.getElementById('panel-count').textContent.trim() };
+        });
+        if (!av || !av.help || !av.enable || av.badge !== 'av' || !/^Här visas vad som pågick samtidigt/.test(av.sub)) throw new Error(`${bredd}: efter avstängning med öppen panel: ${JSON.stringify(av)}`);
         // 4. Förklaringen av flikarnas siffror står direkt efter flikarna, inte uppe i rubriken
         if (!efter.noteAfterTabs) throw new Error(`${bredd}: förklaringsraden ligger inte direkt efter flikarna`);
-        rapport.push(`${size.width} px: ${efter.items} rader efter två tryck`);
+        rapport.push(`${size.width} px: ${efter.items} rader efter ett tryck`);
       } finally { await fresh.close(); }
     }
     return rapport.join('; ');
@@ -14524,13 +14521,10 @@ async function run(browser, vp) {
       await hidden('#layer-menu');
       await page.click('#btn-panel');
       await visible('#panel');
-      if ((await page.locator('#panel-sub').textContent()).trim() !== 'Händelser är avstängda, så listan är tom.') {
-        throw new Error('Samtidigt förklarar inte att händelselagret är avstängt');
-      }
-      await page.getByRole('button', { name: 'Slå på Händelser' }).click();
-      if (!await page.locator(layerRow('events')).isChecked()) throw new Error('panelen slog inte på händelselagret');
+      // Samtidigt slår på händelselagret direkt (#4177)
+      if (!await page.locator(layerRow('events')).isChecked()) throw new Error('Samtidigt slog inte på händelselagret');
       // Fokus står kvar i panelen, på den valda världsdelens flik, i stället för att hoppa ut till Samtidigt-knappen (#3498)
-      if (!await page.evaluate(() => document.getElementById('panel').contains(document.activeElement))) throw new Error('fokus lämnade panelen när Händelser slogs på');
+      if (!await page.evaluate(() => document.getElementById('panel').contains(document.activeElement))) throw new Error('fokus lämnade panelen när Samtidigt slog på Händelser');
       await page.click('#btn-panel');
       await clickView('#btn-layers');
       await visible('#layer-menu');

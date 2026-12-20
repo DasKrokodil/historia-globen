@@ -798,6 +798,9 @@ export class Panel {
     this.syncFilterToggle();
     toggle.addEventListener('click', () => {
       if (this.waiting) { say(this.waitingText(), 'samtidigt', { priority: 1, immediate: true }); return; } // inaktiv under en tur (#1865)
+      // Ett tryck på Samtidigt slår på lagret Händelser när det är av, så att panelen inte öppnas tom (#4177, beslut 2026-12-20).
+      // Startvyn är orörd: lagret är fortfarande av vid start tills besökaren trycker.
+      if (!root.classList.contains('open') && this.eventsOn === false) this.onEnableEvents();
       this.setOpen(!root.classList.contains('open'));
       if (root.classList.contains('open')) close?.focus({ preventScroll: true }); // fokus in i panelen (#246)
     });
@@ -912,6 +915,7 @@ export class Panel {
    * mer exakt ut än den är (förstudien till #569).
    */
   render(visible, year, window, eventsOn = true, labels = null) {
+    this.eventsOn = eventsOn; // toggle-klicket slår på Händelser om lagret är av (#4177)
     this.updateTagNote(eventsOn);
     this.syncFilterToggle(); // texten följer språket
     if (this.tabs) this.tabs.hidden = true; // visas igen när listan har världsdelar att välja mellan
