@@ -205,6 +205,35 @@
       }
     },
     {
+      "id": "samtidighetsjakten-1636",
+      "kind": "hunt",
+      "lesson": "vasa-och-varlden",
+      "year": 1636,
+      "window": 0,
+      "count": 3,
+      "title": {
+        "sv": "Samtidighetsjakten: år 1636",
+        "en": "The same-time hunt: the year 1636",
+        "de": "Die Gleichzeitigkeitsjagd: das Jahr 1636",
+        "es": "La caza de la simultaneidad: el año 1636",
+        "fr": "La chasse au même moment : l’année 1636"
+      },
+      "task": {
+        "sv": "Hitta tre händelser i tre olika världsdelar som pågick år 1636. Öppna en händelse på globen eller i Samtidigt och tryck på Lägg till i jakten.",
+        "en": "Find three events on three different continents that were going on in 1636. Open an event on the globe or in Meanwhile and press Add to the hunt.",
+        "de": "Finde drei Ereignisse auf drei verschiedenen Kontinenten, die im Jahr 1636 stattfanden. Öffne ein Ereignis auf dem Globus oder unter Gleichzeitig und drücke auf Zur Jagd hinzufügen.",
+        "es": "Encuentra tres acontecimientos en tres continentes distintos que tuvieron lugar en 1636. Abre un acontecimiento en el globo o en Al mismo tiempo y pulsa Añadir a la caza.",
+        "fr": "Trouve trois événements sur trois continents différents qui ont eu lieu en 1636. Ouvre un événement sur le globe ou dans Au même moment et appuie sur Ajouter à la chasse."
+      },
+      "reflection": {
+        "sv": "Dina tre händelser pågick år 1636, i tre olika världsdelar. Vem bestämde över det som hände: en kung, en kejsare, en församling eller någon annan? Titta i faktarutan och i källorna nedan.",
+        "en": "Your three events were going on in 1636, on three different continents. Who was in charge of what happened: a king, an emperor, an assembly or someone else? Look at the fact box and the sources below.",
+        "de": "Deine drei Ereignisse fanden im Jahr 1636 auf drei verschiedenen Kontinenten statt. Wer bestimmte über das, was geschah: ein König, ein Kaiser, eine Versammlung oder jemand anderes? Sieh dir das Faktenfeld und die Quellen unten an.",
+        "es": "Tus tres acontecimientos tuvieron lugar en 1636, en tres continentes distintos. ¿Quién decidía sobre lo que pasaba: un rey, un emperador, una asamblea u otra persona? Mira la ficha y las fuentes de abajo.",
+        "fr": "Tes trois événements ont eu lieu en 1636, sur trois continents différents. Qui décidait de ce qui se passait : un roi, un empereur, une assemblée ou quelqu’un d’autre ? Regarde la fiche et les sources ci-dessous."
+      }
+    },
+    {
       "id": "samtidighetsjakten-1869",
       "kind": "hunt",
       "lesson": "tag-kanaler-och-emigranter",
