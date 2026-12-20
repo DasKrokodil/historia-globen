@@ -457,7 +457,11 @@ const reportBtn = ({ type, id, label }) => `<button type="button" class="link-bt
  * Rapportera faktafel direkt under raden Källor (#3405, U-15): knappen låg längst ned inne i det hopfällda avsnittet och hittades
  * först efter flera handlingar. Raden står utanför avsnittet och syns därför också när det är hopfällt.
  */
-const reportRow = html => `<div class="detail-report-row">${html}</div>`;
+/**
+ * Faktarutans fot (#4211): raden "Källor · Rapportera faktafel" längst ned, där påståendet står. Källor öppnar källregistret (som Om källorna i
+ * Mer), Rapportera faktafel öppnar förslagsformuläret. Raden är ett par knappar i kortet, inte en fast rad i ett hörn av globen.
+ */
+const reportRow = html => `<div class="detail-report-row"><button type="button" class="link-btn detail-foot-sources" data-foot-sources aria-haspopup="dialog" aria-controls="sources-dialog">${esc(ui('top.sources'))}</button><span class="detail-foot-sep" aria-hidden="true">·</span>${html}</div>`;
 
 /**
  * Ett avsnitt i faktarutan som fälls ut (Källor, Hur vet vi det, Källor och karta) rullas in i bild (#3405, U-15): annars fälls listan ut
@@ -1581,6 +1585,7 @@ export class Panel {
 
   /** Knappen "Rapportera faktafel" skickar bara objektets typ och id till formuläret. */
   bindReport(year) {
+    this.detail.querySelector('[data-foot-sources]')?.addEventListener('click', ev => this.onAboutSources(ev.currentTarget));
     this.detail.querySelector('[data-report-type]')?.addEventListener('click', ev => {
       const b = ev.currentTarget;
       this.onReport?.({ type: b.dataset.reportType, id: b.dataset.reportId, label: b.dataset.reportLabel, year }, b);
