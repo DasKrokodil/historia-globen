@@ -92,7 +92,13 @@ export function ui(key, vars) {
   const v = lookup(key);
   if (v == null) return key;
   if (typeof v !== 'string' || !vars) return v;
-  return v.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m));
+  // Slutar värdet på punkt (ett årtal som "2600 f.Kr.") och följs platshållaren av en punkt, skrivs bara en punkt (granskningen 2026-12-20, A3)
+  return v.replace(/\{(\w+)\}(\.(?!\.))?/g, (m, k, dot = '') => {
+    const x = vars[k];
+    if (x == null) return m;
+    const s = String(x);
+    return dot && s.endsWith('.') ? s : s + dot;
+  });
 }
 
 /** Byter sidans fasta texter (index.html) till valt språk. Gör inget på svenska. */

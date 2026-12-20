@@ -4570,6 +4570,85 @@ async function run(browser, vp) {
     }
   });
 
+  // Expertgranskningen 2026-12-20 (A1–A3): uppgiftsknappen i resans steg 1 tar emot ett tryck mitt på (Fortsätt läsa ligger inte över den),
+  // beskedet har en punkt efter "f.Kr.", och Escape med händelsekortet öppet inifrån turen stänger bara kortet; nästa Escape lämnar turen
+  await check('turkortet: Escape stänger bara händelsekortet, uppgiftsknappen nås och ingen dubbel punkt (granskning 2026-12-20)', async () => {
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      await lp.goto(`${BASE}?ny=granskning#t=mammuten-och-pyramiden`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForSelector('#tour-resume:not([hidden])', { timeout: T.step });
+      await lp.click('#tour-resume-restart');
+      // En sparad resa (ett tidigare prov i samma kontext) frågar först om man vill börja om
+      if (await lp.isVisible('#tour-resume-yes')) await lp.click('#tour-resume-yes');
+      await lp.waitForSelector('#tour-task-year:not([hidden])', { timeout: T.step });
+      await lp.waitForTimeout(400);
+      const hit = await lp.evaluate(() => { const b = document.getElementById('tour-task-year'); b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return b.contains(el) ? null : (el?.id || el?.className || 'inget'); });
+      if (hit) throw new Error(`ett tryck mitt på uppgiftsknappen träffar ${hit}`);
+      await lp.click('#tour-task-year');
+      await lp.waitForFunction(() => /Klart/.test(document.getElementById('tour-task-feedback').textContent), null, { timeout: T.step });
+      const fb = await lp.evaluate(() => document.getElementById('tour-task-feedback').textContent);
+      if (/\.\./.test(fb)) throw new Error(`dubbel punkt: ${fb}`);
+      await lp.click('#tour-next');
+      await lp.waitForSelector('#tour-read', { state: 'visible', timeout: T.step });
+      await lp.click('#tour-read');
+      await lp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
+      await lp.evaluate(() => document.getElementById('tour-next').focus());
+      await lp.keyboard.press('Escape');
+      await lp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
+      if (await lp.isHidden('#tour-card')) throw new Error('Escape avslutade turen när händelsekortet var öppet');
+      await lp.evaluate(() => document.getElementById('tour-next').focus());
+      await lp.keyboard.press('Escape');
+      await lp.waitForSelector('#tour-card', { state: 'hidden', timeout: T.step });
+      const notice = await lp.evaluate(() => document.getElementById('link-notice')?.textContent ?? '');
+      if (/\.\./.test(notice)) throw new Error(`dubbel punkt i beskedet: ${notice}`);
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return 'uppgiftsknappen nås, en punkt efter f.Kr., första Escape stänger kortet och nästa turen';
+    } finally {
+      await lp.close();
+    }
+  });
+
+  // Expertgranskningen 2026-12-20 (B1): tro utan stat nås med en länk (f=religion:<kort>) och från religionsförklaringen
+  await check('tro utan stat: länken öppnar kortet och religionsförklaringen listar det (granskning 2026-12-20)', async () => {
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      const title = 'Inuiternas berättartradition på Grönland';
+      const cardTitle = () => lp.evaluate(() => (document.getElementById('detail').hidden ? null : document.querySelector('#detail h2, #detail h3')?.textContent.trim()));
+      await lp.goto(`${BASE}?ny=granskning#y=1500&f=religion:inuit-gronland`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
+      if (await cardTitle() !== title) throw new Error(`länken öppnade "${await cardTitle()}"`);
+      if (await lp.isVisible('#focus-notice')) throw new Error('beskedet om att kortet inte går att följa visas fortfarande');
+      await lp.goto(`${BASE}?ny=granskning#y=1500&l=religions,events`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await lp.waitForSelector('#religion-legend:not([hidden])', { timeout: T.step });
+      if (await lp.getAttribute('#religion-legend .rl-toggle', 'aria-expanded') !== 'true') await lp.click('#religion-legend .rl-toggle');
+      const btn = lp.locator('#religion-legend [data-religion-card="inuit-gronland"]');
+      await btn.waitFor({ state: 'visible', timeout: T.step });
+      await btn.click();
+      await lp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
+      if (await cardTitle() !== title) throw new Error(`förklaringens knapp öppnade "${await cardTitle()}"`);
+      if (await lp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return 'länken och religionsförklaringen öppnar inuiternas kort';
+    } finally {
+      await lp.close();
+    }
+  });
+
   // #1873: turen om första världskriget. Stegets händelse har en riktig bild, som syns i faktarutan med bildtext och kredit
   // (i bred skärm öppnas faktarutan av steget, i smal skärm med Läs om händelsen)
   await check('turen om första världskriget: faktarutan i steget visar händelsens bild med bildtext och kredit (#1873)', async () => {
@@ -26885,6 +26964,8 @@ async function runHumor(browser) {
   const results = [];
   const base = JSON.parse(fs.readFileSync(new URL('../data/humor/humor.json', import.meta.url), 'utf8'));
   const styrd = JSON.stringify({ ...base, humor: { ...base.humor, cheopspyramiden: { ...base.humor.cheopspyramiden, approved: true }, 'mammutar-wrangel': { ...base.humor['mammutar-wrangel'], approved: false } } });
+  // Ingen godkänd variant alls (granskningen 2026-12-20, B2): kryssrutan ska då inte synas
+  const ingen = JSON.stringify({ ...base, humor: Object.fromEntries(Object.entries(base.humor).map(([k, v]) => [k, { ...v, approved: false }])) });
   const run = async (name, { pref, lang = 'sv', hash = '', approved = true }, check) => {
     const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, locale: lang === 'sv' ? 'sv-SE' : lang });
     await context.addInitScript(p => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); if (p != null) localStorage.setItem('hg-humor', p); } catch { /* utan lagring */ } }, pref ?? null);
@@ -26897,7 +26978,7 @@ async function runHumor(browser) {
       await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
       await page.route(u => isFont(u.href), r => r.abort());
     }
-    if (approved) await page.route(u => /data\/humor\/humor\.json$/.test(u.pathname), r => r.fulfill({ status: 200, contentType: 'application/json', body: styrd }));
+    if (approved) await page.route(u => /data\/humor\/humor\.json$/.test(u.pathname), r => r.fulfill({ status: 200, contentType: 'application/json', body: approved === 'none' ? ingen : styrd }));
     try {
       await page.goto(`${BASE}${lang === 'sv' ? '' : `?lang=${lang}`}${hash}`, { waitUntil: 'domcontentloaded', timeout: T.load });
       await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
@@ -26940,6 +27021,12 @@ async function runHumor(browser) {
     if (!order) throw new Error('satirrutan ligger inte efter faktatexten');
     const st = await setting(page);
     if (!st.checked || st.disabled) throw new Error(`inställningen: ${JSON.stringify(st)}`);
+    if (await page.evaluate(() => getComputedStyle(document.querySelector('#settings input[data-humor]').closest('.layer-row')).display === 'none')) throw new Error('kryssrutan är dold fast en variant är godkänd');
+  });
+  await run('humor utan godkänd variant: kryssrutan och rubriken Visning syns inte i Inställningar', { approved: 'none' }, async ({ page }) => {
+    await page.waitForTimeout(1200);
+    const d = await page.evaluate(() => { const i = document.querySelector('#settings input[data-humor]'), row = i.closest('.layer-row'); return [getComputedStyle(row).display, getComputedStyle(row.previousElementSibling).display]; });
+    if (d.some(x => x !== 'none')) throw new Error(`kryssrutan eller rubriken syns: ${d.join(', ')}`);
   });
   await run('humor av som standard: ingen satirruta och kryssrutan är av', {}, async ({ page, open }) => {
     await open('cheopspyramiden');

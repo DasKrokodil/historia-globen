@@ -124,8 +124,15 @@ export class TourPlayer {
       else if (s?.place) this.showPlace(s, true, true); // knappen är en uttrycklig handling: kortet får fokus (arket täcker annars knappen)
     });
     this.srcBtn.addEventListener('click', () => { const ids = this.step?.sources ?? []; app.openSources(ids); });
-    // Escape i en lektion avslutar inte turen: utgången är "Visa hela globen" i bandet (#795)
-    this.card.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); if (!app.lesson?.active) this.end(); } });
+    // Escape i en lektion avslutar inte turen: utgången är "Visa hela globen" i bandet (#795). Ligger något ovanpå turkortet (händelsekortet
+    // som Läs om händelsen öppnade, platskortet, Samtidigt-panelen eller en annan anmäld yta) stänger Escape bara det, med ytans egen
+    // lyssnare (panel.js); nästa Escape lämnar turen (expertgranskningen 2026-12-20, A1)
+    this.card.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      if (app.surfaces?.anyOpen() || !document.getElementById('detail')?.hidden) return;
+      e.stopPropagation();
+      if (!app.lesson?.active) this.end();
+    });
 
     const { timeline } = app;
     // Fortsätt i pausraden och spelknappen: nästa steg. Är det nära i tiden spelas tiden fram dit (change nedan).
@@ -821,11 +828,31 @@ export class TourPlayer {
     }
   }
 
+  /** Skulle Fortsätt läsa ligga över en synlig knapp eller länk i kortets innehåll (inte i den fastklistrade raden)? */
+  overButton() {
+    const more = this.more, bar = document.getElementById('tour-bar');
+    if (!more || !bar) return false;
+    const wasHidden = more.hidden;
+    more.hidden = false;
+    const m = more.getBoundingClientRect();
+    more.hidden = wasHidden;
+    if (!m.height) return false;
+    for (const el of this.card.querySelectorAll('button, a[href], input, select, summary, [role=button]')) {
+      if (bar.contains(el) || !el.getClientRects().length) continue;
+      const r = el.getBoundingClientRect();
+      if (r.height && r.top < m.bottom && r.bottom > m.top && r.left < m.right && r.right > m.left) return true;
+    }
+    return false;
+  }
+
   updateMore() {
     const more = this.more;
     if (!more) return;
     const c = this.card;
-    const show = !this.lowWindow.matches && !!this.tour && !c.hidden && c.scrollHeight - c.clientHeight - c.scrollTop > 16; // några pixlar över är bara marginal, ingen text
+    let show = !this.lowWindow.matches && !!this.tour && !c.hidden && c.scrollHeight - c.clientHeight - c.scrollTop > 16; // några pixlar över är bara marginal, ingen text
+    // Ligger raden över en knapp i kortet (uppgiftens Åk till år … i mobil, granskningen 2026-12-20, A2) döljs den, så att ett tryck på knappen
+    // träffar knappen. Den avskurna knappen i nederkanten visar då att kortet har mer.
+    if (show && this.overButton()) show = false;
     if (!show && !more.hidden && document.activeElement === more) this.next.focus({ preventScroll: true });
     more.hidden = !show;
     // Låg skärm (#2169): Fortsätt läsa är dold och foten rullar med texten. En tonad nederkant visar att mer finns. Foten (Nästa och

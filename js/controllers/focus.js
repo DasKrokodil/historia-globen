@@ -102,6 +102,13 @@ export function createFocus(app) {
       }
       return false;
     }
+    // Ett kort i stället för ett fokus (tro utan stat, granskningen 2026-12-20, B1): kortet öppnas och inget fokus börjar. 'card' är sant, så
+    // att adressen (js/controllers/address.js) inte säger att länken pekar på något som saknas
+    if (loaded.card) {
+      if (!app.store.current(ticket)) return false;
+      if (state.focus) endFocus(false);
+      return loaded.card() ? 'card' : false;
+    }
     const f = { type, id, ...loaded };
     if (origin?.key) f.origin = { key: origin.key, name: origin.name, label: origin.label };
     types.checkLoaded(post, f);

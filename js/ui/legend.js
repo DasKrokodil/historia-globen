@@ -53,6 +53,7 @@ export class ReligionLegend {
     this.onFacts = () => {};
     this.onKeep = () => {};
     this.onAbout = () => {}; // knappen "Läs om religionerna" (#308)
+    this.cards = []; // tro utan stat (#2615): kort utan område, listade under religionerna (sätts av js/controllers/facts.js, granskningen 2026-12-20, B1)
     this.onChooseLayers = () => {}; // knappen Välj lager under ett tema (#3467)
     this.hint = false;       // tipsraden visas (#308)
     // Hopfälld från början så att kartan är fri. Första gången religionslagret slås på öppnas den tillsammans med tipset (#1868).
@@ -66,6 +67,8 @@ export class ReligionLegend {
     legend.addEventListener('click', e => {
       if (e.target.closest('[data-hint-close]')) { this.closeHint(); return; }
       if (e.target.closest('[data-about]')) { this.onAbout(); return; }
+      const card = e.target.closest('[data-religion-card]');
+      if (card) { this.onFacts(card.dataset.religionCard); return; }
       if (e.target.closest('[data-choose-layers]')) { this.onChooseLayers(); return; }
       const keep = e.target.closest('[data-keep]');
       if (keep) { this.onKeep(keep.dataset.keep === '1'); return; }
@@ -193,6 +196,11 @@ export class ReligionLegend {
       ${n.credit ? `<p class="rl-note rl-image-credit" data-image-credit>${esc(n.credit)}</p>` : ''}</div>`; }).join('');
     // Vad symbolerna betyder (#271)
     const symbolsHtml = !items.length ? '' : `<p class="rl-note rl-sym-note">${esc(ui('legend.symbolsNote'))}</p>`;
+    // Tro utan stat (#2615) har inget område och syns därför aldrig i listan ovan: korten står under egen rubrik och öppnas med en knapp
+    // (granskningen 2026-12-20, B1), som i Lager → Religioner
+    const cards = items.length ? (this.cards ?? []) : [];
+    const cardsHtml = !cards.length ? '' : `<div class="rl-cards"><p class="rl-note">${esc(ui('facts.card.listTitle'))}</p>${cards.map(r =>
+      `<button type="button" class="info-btn rl-about" data-religion-card="${esc(r.id)}" aria-label="${esc(ui('layer.factsAbout', { name: t(r.name) }))}">${esc(t(r.name))}</button>`).join('')}</div>`;
     // Faktarutan på begäran (#308), när någon religion som syns har en
     const aboutHtml = !items.some(i => i.religion.facts) ? '' : `<button type="button" class="info-btn rl-about" data-about>${esc(ui('legend.aboutReligions'))}</button>`;
     // Tipsraden första gången lagret slås på (#308). Den står utanför den hopfällbara listan, så att den syns även i mobil.
@@ -230,7 +238,7 @@ export class ReligionLegend {
       items.length > shown.length ? `<span class="rl-more">+${items.length - shown.length}</span>` : ''}${
       war ? `<span class="rl-dot rl-hatch" style="--war:${esc(CAT.krig.color)}" title="${esc(ui('legend.warTheatre'))}"></span>` : ''}</span>`;
     const html = `<button type="button" class="rl-toggle" aria-expanded="${open}" aria-controls="rl-body"><span class="rl-title">${esc(title)}</span><span class="rl-chev" aria-hidden="true"></span>${dotsHtml}</button>${hintHtml}
-      <div id="rl-body" class="rl-body" ${open ? '' : 'hidden'}>${coverageHtml}${levelHtml}${discHtml}${noKnowledge}${aboutHtml}${religionsHtml}${symbolsHtml}${areasHtml}${warHtml}${spreadHtml}${imagesHtml}${creditHtml}${themeHtml}${fadeHtml}</div>`;
+      <div id="rl-body" class="rl-body" ${open ? '' : 'hidden'}>${coverageHtml}${levelHtml}${discHtml}${noKnowledge}${aboutHtml}${religionsHtml}${symbolsHtml}${cardsHtml}${areasHtml}${warHtml}${spreadHtml}${imagesHtml}${creditHtml}${themeHtml}${fadeHtml}</div>`;
     // Samma innehåll ritas inte om, så att musen och tangentbordets fokus ligger kvar på raden (#271)
     if (html !== this._html) {
       const focused = this.legend.contains(document.activeElement) && document.activeElement.dataset.religion;

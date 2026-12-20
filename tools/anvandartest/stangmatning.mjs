@@ -268,9 +268,19 @@ async function mataYta(page, id, r, grupp, pekenhet, enhetNamn, registrerad) {
 
   // Escape
   await page.keyboard.press('Escape');
-  const escStangd = await oppen.stangd(1800);
+  let escStangd = await oppen.stangd(1800);
+  let escTryck = 1;
+  // Escape stänger den översta ytan först (granskningen 2026-12-20, A1): stängde trycket något som låg ovanpå (till exempel händelsekortet över
+  // turkortet), trycks Escape igen, högst tre gånger, och antalet tryck står i esc.tryck
+  for (let fore = l.reg.length + l.ovriga.length; !escStangd && escTryck < 3; escTryck++) {
+    const nu = await lage(page), antal = nu.reg.length + nu.ovriga.length;
+    if (antal >= fore) break;
+    fore = antal;
+    await page.keyboard.press('Escape');
+    escStangd = await oppen.stangd(1800);
+  }
   await page.waitForTimeout(150);
-  let esc = { stanger: escStangd };
+  let esc = { stanger: escStangd, tryck: escTryck };
   if (escStangd) {
     const f = await fokusLage(page, r.rot, id, r.oppnare);
     // Fokus ska tillbaka till knappen som öppnade ytan. Är den inte synlig (Meny på mobil är hopfälld) finns inget att kräva.
@@ -287,7 +297,8 @@ async function mataYta(page, id, r, grupp, pekenhet, enhetNamn, registrerad) {
       const k = await page.evaluateHandle(([s, o, rg]) => window.__sm.hittaStang(s, o ? document.querySelector(o) : null, rg).el, [r.rot, r.oppnare, !!r.rullgardin]);
       const el = k.asElement();
       if (el) {
-        if (pekenhet) await el.tap({ timeout: 3000 }); else await el.click({ timeout: 3000 });
+        // noWaitAfter: Lämna turen skriver om adressen, och Playwright väntade då på en navigering som aldrig kom (klicket stängde turen men räknades som fel; granskningen 2026-12-20, A1)
+        if (pekenhet) await el.tap({ timeout: 3000, noWaitAfter: true }); else await el.click({ timeout: 3000, noWaitAfter: true });
         const st = await oppen.stangd(1800);
         await page.waitForTimeout(150);
         const f = await fokusLage(page, r.rot, id, r.oppnare);

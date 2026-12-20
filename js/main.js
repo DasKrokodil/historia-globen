@@ -1047,6 +1047,7 @@ async function start() {
     get places() { return app.places; }, // turens steg med en plats (#1163)
     get hunt() { return app.hunt; }, // en resa börjar inte tyst över en jakt (#2625)
     get linkNotice() { return app.linkNotice; }, // raden efter att turen lämnats (#1572)
+    surfaces: app.surfaces, // Escape i turkortet stänger först det som ligger ovanpå (granskningen 2026-12-20, A1)
     timeline, globe, flatMap, layers, narrow, root: $('app'), events: data.byId, srcById: data.srcById,
     layerIds: new Set(registry.entries.map(e => e.id)), controlled: registry.viewLayers(views?.groups), empires: new Set(data.empireGroups.map(g => g.id)),
     select: (id, jump) => app.select(id, jump),
