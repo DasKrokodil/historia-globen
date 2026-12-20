@@ -3601,6 +3601,45 @@ async function run(browser, vp) {
     } finally { await fp.close(); }
   });
 
+  // #4215: etiketten vid handtaget ("Visa mer") ska rymmas på iPhone SE (Playwrights enhet 'iPhone SE', 320 px) i alla fem språk, utan att klippas
+  // av kortets kant, och den ska passa både drag och tryck: handtaget är en knapp, så etiketten säger inte "Dra upp". Före ändringen klipptes
+  // "Dra upp för m…" (hela texten sträckte sig 16 px förbi kortets kant).
+  await check('handtagets etikett på iPhone SE rymms i alla språk och säger inte bara "dra" (#4215)', async () => {
+    if (vp.width > 760) return 'bara i mobilbredd';
+    const se = playwright.devices['iPhone SE'];
+    const sc = await newTestContext(browser, { ...se });
+    const mått = [];
+    try {
+      for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+        const fp = await sc.newPage();
+        try {
+          if (THREE_LOCAL) {
+            const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+            await fp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+            await fp.route(u => isFont(u.href), r => r.abort());
+          }
+          await fp.addInitScript(() => { try { localStorage.removeItem('hg-ff-drag-hint'); } catch { /* utan lagring */ } }); // en ny besökare ser etiketten
+          await fp.goto(`${BASE}?lang=${lang}`);
+          await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          await fp.waitForFunction(() => { const h = document.getElementById('ff-drag-hint'); return h && !h.hidden && h.getClientRects().length > 0; }, null, { timeout: T.step });
+          await vantaAnimationer(fp);
+          const m = await fp.evaluate(() => {
+            const h = document.getElementById('ff-drag-hint'), card = document.getElementById('funfact');
+            const hr = h.getBoundingClientRect(), cr = card.getBoundingClientRect();
+            return { text: h.textContent.trim(), vw: innerWidth, hintRight: hr.right, cardRight: cr.right, scrollW: h.scrollWidth, clientW: h.clientWidth, cardClip: getComputedStyle(card).overflowX };
+          });
+          if (m.vw !== 320) throw new Error(`iPhone SE ska vara 320 px bred, men fönstret är ${m.vw} px`);
+          if (!m.text) throw new Error(`${lang}: etiketten är tom`);
+          if (m.hintRight > m.cardRight - 6) throw new Error(`${lang}: "${m.text}" slutar vid x ${Math.round(m.hintRight)} men kortet slutar vid x ${Math.round(m.cardRight)} (minst 6 px luft krävs): texten klipps`);
+          if (m.scrollW > m.clientW + 1) throw new Error(`${lang}: "${m.text}" är bredare än sin ruta (${m.scrollW} mot ${m.clientW} px)`);
+          if (/\b(dra|drag|ziehen|arrastre|glissez)\b/i.test(m.text)) throw new Error(`${lang}: "${m.text}" nämner bara dragning, men handtaget är en knapp som också trycks`);
+          mått.push(`${lang} "${m.text}" ${Math.round(m.cardRight - m.hintRight)} px luft`);
+        } finally { await fp.close(); }
+      }
+    } finally { await sc.close(); }
+    return mått.join(', ');
+  });
+
   // #4214: knappen Dölj på Visste du?-kortet hade 4,2:1 (dämpad mässingsbrun text på knappens svagt mörkare fyllning). Provet mäter skriften mot
   // kortets bakgrund med knappens egen fyllning över, och kräver minst 4,5:1.
   await check('Visste du?-kortets knapp Dölj har minst 4,5:1 i kontrast (#4214)', async () => {
