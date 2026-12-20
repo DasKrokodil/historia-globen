@@ -183,6 +183,8 @@ Byt **inte** typsnitt eller tema nu. Om upptäckarbokens lekfullhet lockar, prö
 
 ## Beslut DasKrokodil behöver ta
 
+DasKrokodil svarade 2026-12-20: ja till 1–5 och 7–8, nej till 6 (inget test med en riktig klass först). Se [beslutsfilen](../beslut/2026-12-20-designalternativ-beslut.md).
+
 1. Ska observatoriet vara basen för den nya designen, alltså stilen behålls? (Rekommendation: ja.)
 2. Ska samtidighetslinjalen (staplarna) byggas först i Visste du?-kortet, som en del av dubbelspåret #4222? (Ja.)
 3. Ska Samtidigt och Turer synas utanför Meny, medan resten flyttar in i en enda meny på alla skärmstorlekar? (Ja, men testa menyn med riktiga användare först.)
