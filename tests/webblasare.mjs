@@ -25375,6 +25375,7 @@ async function run(browser, vp) {
         }
         await yAw.goto(`${BASE}?ny=1316#t=vikingatiden-och-varlden&m=lektion&r=lararen`);
         await yp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await yp.getByRole('button', { name: /Visa händelsen/ }).first().click({ timeout: T.step }); // kortet ligger bakom knappen i lektionen (#4180)
         await yp.waitForSelector('#detail .detail-myth', { timeout: T.load });
         const truth = (await yp.textContent('#detail .detail-myth .myth-truth')).replace(/\s+/g, ' ');
         if (!/Gjermundbu/.test(truth) || /rituella/.test(truth)) throw new Error(`missuppfattningen i lektionen visar inte den enklare texten: ${truth.slice(0, 120)}`);
