@@ -1728,5 +1728,7 @@
   "detail.audio.means": "betyder: ”{text}”",
   "detail.audio.play": "Lyssna: {text}",
   "detail.audio.speaker": "Talare: {speaker}",
-  "detail.audio.file": "Filsida"
+  "detail.audio.file": "Filsida",
+  "ub.moreWays": "Fler sätt att titta",
+  "ub.startHere": "Börja här!"
 }

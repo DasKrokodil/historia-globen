@@ -48,8 +48,10 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=IM+Fell+English:ital@0;1&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<!-- Prototyp: Upptäckarboken (designalternativ 2026-12-20). Ett tema ovanpå style.css; tas bort med en rad. -->
+<link rel="stylesheet" href="css/upptackarboken.css">
 </head>
 <body>
 <noscript>
@@ -202,26 +204,13 @@
     <div id="more-menu" class="more-menu">
       <!-- Vy och stil (#1577): Glob och Platt karta (#292) väljer yta. Upptäcktsresor (#101) är en stil som
            kan visas på båda ytorna; den styr lagret discovery med resorna (js/ui/viewmode.js). -->
-      <div class="action-group view-mode" role="group" aria-labelledby="ag-mode">
-        <span id="ag-mode" class="action-label" data-i18n="top.mode">Vy</span>
-        <button id="btn-globe" class="chip-btn" type="button" aria-pressed="true" data-i18n="top.globe">Glob</button>
-        <button id="btn-flat" class="chip-btn" type="button" aria-pressed="false" title="Visa världen som en platt karta" data-i18n-title="top.flatTitle" data-i18n="top.flat">Platt karta</button>
-      </div>
-      <div class="action-group style-mode" role="group" aria-labelledby="ag-style">
-        <span id="ag-style" class="action-label" data-i18n="top.style">Stil</span>
-        <button id="btn-discovery" data-human-only class="chip-btn" type="button" aria-pressed="false" title="Världen som européerna kände den, med dimma som resorna lyfter" data-i18n-title="top.discoveryTitle" data-i18n="top.discovery">Upptäckts&shy;resor</button>
-      </div>
       <div class="action-group" role="group" aria-labelledby="ag-explore">
         <span id="ag-explore" class="action-label" data-i18n="top.explore">Utforska</span>
         <button id="btn-panel" data-human-only class="chip-btn panel-toggle" type="button" aria-expanded="false" aria-controls="panel" data-i18n="top.panel">Samtidigt <span id="panel-count" class="count">0</span></button>
-        <!-- Teman (#3465, del av #3460): en kortlista med temana (namn, antal händelser och tidsspann); ett val startar temat som i Sök och följ (js/ui/thememenu.js) -->
-        <button id="btn-themes" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes">Teman</button>
         <!-- Sök och följ (#651): Fokus och Sök (#570) i en ruta. Händelser öppnas, krig, riken, länder, religioner och resor följs. -->
         <button id="btn-focus" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="focus-menu" data-i18n="top.focus">Sök och följ</button>
         <button id="btn-tour" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="tour-menu" hidden data-i18n="top.tours">Turer</button>
         <button id="btn-layers" class="chip-btn" type="button" aria-expanded="false" aria-controls="layer-menu" data-i18n="top.layers">Lager</button>
-        <!-- Jämför två tider (#3485, mobil #3550): döljs i låga fönster (liggande telefon, css); js/ui/comparebar.js hämtas vid första trycket -->
-        <button id="btn-compare" data-human-only class="chip-btn btn-compare" type="button" aria-pressed="false" title="Se två år på samma glob med ett reglage mellan" data-i18n-title="top.compareTitle" data-i18n="top.compare">Jämför</button>
       </div>
       <!-- Mer (#651): Källor, Hjälp och Dela (Språk står i översta raden sedan #1167). I datorn en liten meny bakom knappen Mer, i mobilen en rad
            längst ner i menyn (js/ui/viewmenu.js, ExtraMenu). -->
@@ -234,6 +223,21 @@
           <!-- Börja om från början (#4182, S-11; hette Återställ vyn #3501): överst i Mer, där besökare letar efter en väg hem. Samma funktion som knappen i raden Just nu (js/controllers/restart.js); läget blir som vid ett första besök, språk, Glob/Platt karta och Inställningar står kvar. -->
           <button id="btn-restart" data-human-only class="chip-btn" type="button" title="Tillbaka till startåret, startbilden, startförvalet i Lager och alla kategorier, som vid första besöket. Språk, Glob eller Platt karta och Inställningar står kvar." data-i18n-title="restart.title" data-i18n="restart.button">Börja om från början</button>
           <span class="extra-sep" role="separator" aria-hidden="true"></span>
+          <!-- Upptäckarboken: Glob och Platt karta, Upptäcktsresor, Teman och Jämför flyttade hit från sidhuvudet, så att bara fyra stora knappar står kvar där -->
+          <span class="extra-label" data-i18n="ub.moreWays">Fler sätt att titta</span>
+          <div class="action-group view-mode" role="group" aria-labelledby="ag-mode">
+            <span id="ag-mode" class="action-label" data-i18n="top.mode">Vy</span>
+            <button id="btn-globe" class="chip-btn" type="button" aria-pressed="true" data-i18n="top.globe">Glob</button>
+            <button id="btn-flat" class="chip-btn" type="button" aria-pressed="false" title="Visa världen som en platt karta" data-i18n-title="top.flatTitle" data-i18n="top.flat">Platt karta</button>
+          </div>
+          <div class="action-group style-mode" role="group" aria-labelledby="ag-style">
+            <span id="ag-style" class="action-label" data-i18n="top.style">Stil</span>
+            <button id="btn-discovery" data-human-only class="chip-btn" type="button" aria-pressed="false" title="Världen som européerna kände den, med dimma som resorna lyfter" data-i18n-title="top.discoveryTitle" data-i18n="top.discovery">Upptäckts&shy;resor</button>
+          </div>
+          <!-- Teman (#3465, del av #3460): en kortlista med temana (namn, antal händelser och tidsspann); ett val startar temat som i Sök och följ (js/ui/thememenu.js) -->
+          <button id="btn-themes" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes">Teman</button>
+          <!-- Jämför två tider (#3485, mobil #3550): döljs i låga fönster (liggande telefon, css); js/ui/comparebar.js hämtas vid första trycket -->
+          <button id="btn-compare" data-human-only class="chip-btn btn-compare" type="button" aria-pressed="false" title="Se två år på samma glob med ett reglage mellan" data-i18n-title="top.compareTitle" data-i18n="top.compare">Jämför</button>
           <span class="extra-label" data-i18n="more.help">Hjälp och guide</span>
           <button id="btn-help" class="chip-btn" type="button" aria-expanded="false" aria-controls="help" data-i18n="top.help">Hjälp</button>
           <!-- Kom igång (#996): introduktionen i tre stilla steg; öppnas aldrig av sig själv (#516) -->
@@ -715,6 +719,8 @@
 
   <section id="funfact" class="funfact" hidden aria-label="Visste du?-kortet" data-i18n-aria-label="ff.card">
     <button id="ff-handle" class="ff-handle" type="button" aria-expanded="true" aria-label="Visste du?-kortet: visa mer"><span class="ff-grip" aria-hidden="true"></span><span class="ff-chev" aria-hidden="true"></span><span id="ff-drag-hint" class="ff-drag-hint" aria-hidden="true" hidden data-i18n="ff.dragHint">Dra upp för mer</span></button>
+    <!-- Upptäckarboken: en klisterlapp som pekar ut var man börjar; döljs efter första valet (js/ui/upptackarboken.js) -->
+    <span id="ub-start" class="ub-start" aria-hidden="true" hidden data-i18n="ub.startHere">Börja här!</span>
     <div id="ff-pics" class="ff-pics" hidden></div>
     <div class="ff-eyebrow">
       <span><span class="ff-pre"><span data-i18n="ff.title">Visste du?</span> <span class="ff-sep">·</span> </span><span id="ff-kind" class="ff-kind">Fun fact</span><span id="ff-peek-count" class="ff-peek-count count"></span></span>
@@ -980,6 +986,7 @@
 </div>
 
 <script type="module" src="js/main.js"></script>
+<script type="module" src="js/ui/upptackarboken.js"></script>
   <!-- Utskriften av en lektionstur (#738): js/ui/print-sheet.js ritar elevbladet och lärarbladet här, och bara
        utskriften visar dem (@media print i css/style.css) -->
   <div id="print-sheet" class="print-sheet" hidden></div>

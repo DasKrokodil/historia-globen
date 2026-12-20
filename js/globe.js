@@ -56,14 +56,14 @@ export function paintBase(ctx, W, H, land, widths = {}) {
   const X = lon => (lon + 180) / 360 * W, Y = lat => (90 - lat) / 180 * H;
 
   const sea = ctx.createLinearGradient(0, 0, 0, H);
-  sea.addColorStop(0, '#1b3b55'); sea.addColorStop(0.5, '#15354f'); sea.addColorStop(1, '#1b3b55');
+  sea.addColorStop(0, '#22668c'); sea.addColorStop(0.5, '#1d5d84'); sea.addColorStop(1, '#22668c'); // Upptäckarboken: klarare atlasblått
   ctx.fillStyle = sea; ctx.fillRect(0, 0, W, H);
 
   // Gradnät var 15:e grad
-  ctx.strokeStyle = 'rgba(214,190,140,0.16)'; ctx.lineWidth = grid;
+  ctx.strokeStyle = 'rgba(255,240,205,0.17)'; ctx.lineWidth = grid;
   for (let lon = -180; lon <= 180; lon += 15) { ctx.beginPath(); ctx.moveTo(X(lon), 0); ctx.lineTo(X(lon), H); ctx.stroke(); }
   for (let lat = -75; lat <= 75; lat += 15) { ctx.beginPath(); ctx.moveTo(0, Y(lat)); ctx.lineTo(W, Y(lat)); ctx.stroke(); }
-  ctx.strokeStyle = 'rgba(214,176,106,0.35)'; ctx.lineWidth = equator;
+  ctx.strokeStyle = 'rgba(255,200,69,0.5)'; ctx.lineWidth = equator;
   ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(W, Y(0)); ctx.stroke();
 
   // Land: färdigprojicerad path (klippt vid datumlinjen) i 4096x2048
@@ -82,17 +82,17 @@ export function paintBase(ctx, W, H, land, widths = {}) {
       scaledPaths.set(land, cached = { kx, ky, path: p });
     }
     const scaled = cached.path;
-    ctx.fillStyle = '#cdb88d';
+    ctx.fillStyle = '#f2d89b';
     ctx.fill(scaled);
-    ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast;
+    ctx.strokeStyle = 'rgba(110,62,22,0.7)'; ctx.lineWidth = coast;
     ctx.stroke(scaled);
     return;
   }
   ctx.save();
   ctx.scale(W / land.width, H / land.height);
-  ctx.fillStyle = '#cdb88d';
+  ctx.fillStyle = '#f2d89b';
   ctx.fill(path);
-  ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast * land.width / W;
+  ctx.strokeStyle = 'rgba(110,62,22,0.7)'; ctx.lineWidth = coast * land.width / W;
   ctx.stroke(path);
   ctx.restore();
 }
@@ -143,7 +143,7 @@ export class Globe {
       new THREE.SphereGeometry(R * 1.12, 64, 32),
       new THREE.ShaderMaterial({
         side: THREE.BackSide, transparent: true, depthWrite: false,
-        uniforms: { c: { value: new THREE.Color('#7fa6c9') } },
+        uniforms: { c: { value: new THREE.Color('#e9ad7c') } },
         vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
         fragmentShader: 'uniform vec3 c; varying vec3 vN; void main(){ float i = pow(0.72 - dot(vN, vec3(0.0,0.0,1.0)), 3.0); gl_FragColor = vec4(c, clamp(i,0.0,1.0)*0.55); }',
       }),

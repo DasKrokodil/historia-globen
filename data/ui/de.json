@@ -1857,5 +1857,7 @@
   "detail.audio.means": "bedeutet: „{text}“",
   "detail.audio.play": "Anhören: {text}",
   "detail.audio.speaker": "Gesprochen von {speaker}",
-  "detail.audio.file": "Dateiseite"
+  "detail.audio.file": "Dateiseite",
+  "ub.moreWays": "Weitere Ansichten",
+  "ub.startHere": "Hier anfangen!"
 }

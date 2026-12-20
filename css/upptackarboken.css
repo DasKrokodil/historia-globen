@@ -1,0 +1,391 @@
+/* =====================================================================================================
+   UPPTÄCKARBOKEN – prototyp, designalternativ 2026-12-20 (gren prototyp/design-upptackarboken)
+   Ett tema ovanpå css/style.css. Sidan blir en illustrerad atlas att utforska: skymningsblå himmel,
+   varmt pappersgula kort med tydlig kontur, stora runda knappar med färgade ikonbrickor och lite liv.
+   Inga illustrationer som påstår fakta: bara former, ikoner, färg och de riktiga bilderna i data/.
+   Typsnitt: Fredoka (rubriker, årtal) och Nunito (brödtext), båda SIL Open Font License 1.1, Google Fonts.
+   ===================================================================================================== */
+
+:root {
+  /* Himlen (bakgrund och mörka ytor) */
+  --night: #1b1740;          /* skymningsindigo */
+  --night-2: #262057;        /* mörka knappar och menyer */
+  --night-3: #332b70;        /* hovring */
+  --line: #4b4392;
+  --control-line: #8f86d6;   /* 4,6:1 mot --night-2: kontrollramar ≥ 3:1 */
+  --parchment: #fff4de;      /* ljus text på himlen: 15,5:1 mot --night */
+  --parchment-dim: #cdc4ec;  /* dämpad text: 10,2:1 mot --night, 8,9:1 mot --night-2 */
+  --brass: #ffc845;          /* solgul huvudaccent: 10,9:1 mot --night */
+  --brass-deep: #e0a21a;
+  --brass-light: #ffe08a;    /* fokusring på himlen: 13,5:1 */
+
+  /* Papperet (alla kort) */
+  --ub-paper: #fff6e3;
+  --ub-paper-2: #fde9c4;
+  --ub-ink: #2a1c12;         /* 15,3:1 mot --ub-paper */
+  --ub-ink-soft: #6a4a2e;    /* 7,4:1 mot --ub-paper */
+  --ub-accent: #b23c17;      /* tegelröd länk/rubrik på papper: 5,5:1 */
+  --ub-edge: #2a1c12;        /* kortens kontur, som i en bilderbok */
+
+  /* Upptäckarfärgerna: ikonbrickor, märken och små belöningar (alltid med mörk ikon ovanpå: ≥ 7:1) */
+  --ub-sun: #ffc845;
+  --ub-coral: #ff8a65;
+  --ub-leaf: #5ccb8c;
+  --ub-sky: #6cc4f0;
+  --ub-grape: #b9a2f5;
+
+  /* Befintliga variabler som papperskorten läser */
+  --vellum: var(--ub-paper); --vellum-ink: var(--ub-ink); --rubric: var(--ub-accent);
+  --gold: #f2a541; --gold-deep: #8a4e0c;
+  --ff-ink-soft: var(--ub-ink-soft);
+
+  --f-display: "Fredoka", "Nunito", system-ui, sans-serif;
+  --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Nunito", system-ui, sans-serif;   /* inga skrivmaskinssiffror: barn läser Nunito lättare */
+  --r: 18px;
+  --ub-shadow: 0 5px 0 rgba(10, 6, 30, .55), 0 14px 30px rgba(0, 0, 0, .35); /* "tjock" skugga: kortet ligger på bordet */
+
+  /* Ikoner (rita själv inget som påstår fakta: bara enkla symboler, 24 × 24, mörkt bläck) */
+  --ico-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1c12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='13' r='6'/%3E%3Cpath d='M9 10v3l2 1.5'/%3E%3Cpath d='M15.5 4.6A6 6 0 0 1 21 10.5a6 6 0 0 1-3.2 5.3'/%3E%3Cpath d='M17 8v2.5'/%3E%3C/svg%3E");
+  --ico-path: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1c12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20c3 0 4-3 6-5s5-1 6-4' stroke-dasharray='2.5 3'/%3E%3Cpath d='M16 11V3l5 2.5L16 8'/%3E%3Ccircle cx='4' cy='20' r='1.6' fill='%232a1c12'/%3E%3C/svg%3E");
+  --ico-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1c12' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5.5 5.5'/%3E%3C/svg%3E");
+  --ico-layers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1c12' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M3 12.5l9 5 9-5'/%3E%3Cpath d='M3 16.5l9 5 9-5'/%3E%3C/svg%3E");
+  --ico-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='%23ffc845' stroke-width='2'/%3E%3Cpath d='M12 4l2.2 7.8L12 20l-2.2-8.2z' fill='%23ffc845'/%3E%3Cpath d='M12 4l2.2 7.8H9.8z' fill='%23ff8a65'/%3E%3C/svg%3E");
+  --ico-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1c12' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5 7h14M5 12h14M5 17h14'/%3E%3C/svg%3E");
+}
+
+body { font-size: 15px; font-variant-numeric: lining-nums; }
+:focus-visible { outline-color: var(--brass-light); }
+
+/* ---------- Himlen ---------- */
+.app {
+  background:
+    radial-gradient(1.2px 1.2px at 12% 18%, rgba(255,244,222,.7) 99%, transparent),
+    radial-gradient(1px 1px at 82% 12%, rgba(255,244,222,.6) 99%, transparent),
+    radial-gradient(1.4px 1.4px at 70% 78%, rgba(255,200,69,.55) 99%, transparent),
+    radial-gradient(1px 1px at 25% 72%, rgba(255,244,222,.5) 99%, transparent),
+    radial-gradient(1.2px 1.2px at 92% 55%, rgba(255,244,222,.55) 99%, transparent),
+    radial-gradient(1px 1px at 40% 8%, rgba(255,244,222,.45) 99%, transparent),
+    radial-gradient(ellipse at 50% 46%, #3d3285 0%, #261f5c 38%, var(--night) 70%);
+}
+
+/* ---------- Namnet och årtalet: en klisterlapp och en resväskeetikett ---------- */
+.masthead { background: none; padding: 0; margin: 0; }
+.brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 600 19px/1.1 var(--f-display); letter-spacing: .01em; color: var(--parchment);
+}
+.brand::before { content: ""; width: 26px; height: 26px; flex: none; background: var(--ico-compass) center / contain no-repeat; }
+.brand-tag { font-size: 14px; color: var(--parchment-dim); margin-top: 2px; }
+.year-readout { margin-top: 10px; }
+.year-jump {
+  padding: 8px 18px 6px 16px; border: 0 !important;
+  background: var(--ub-sun); border-radius: 16px 16px 16px 4px;
+  box-shadow: 0 5px 0 #b67d00, 0 12px 24px rgba(0,0,0,.35);
+  transform: rotate(-2deg); transform-origin: 0 100%;
+  transition: transform .2s ease;
+}
+.year-jump::after { /* hålet i etiketten */
+  content: ""; position: absolute; top: 50%; right: -7px; width: 12px; height: 12px; margin-top: -6px;
+  border-radius: 50%; background: var(--night); box-shadow: inset 0 0 0 3px #b67d00;
+}
+.year-jump:hover { transform: rotate(0deg) translateY(-2px); }
+.year-jump .year-big {
+  font: 600 clamp(42px, 6.2vw, 68px)/1 var(--f-display); color: var(--ub-ink);
+  font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; text-shadow: none !important;
+}
+.year-jump .year-era { font: 600 clamp(16px, 2vw, 22px)/1 var(--f-display); font-style: normal; color: var(--ub-ink); text-shadow: none !important; }
+.year-jump.fine .year-era { color: var(--ub-ink); }
+.year-jump .year-pen { filter: brightness(0); }
+.year-jump[aria-expanded="true"] { background: #fff; box-shadow: 0 5px 0 #b67d00, 0 0 0 4px var(--ub-sun); }
+.year-jump:focus-visible { outline: 3px solid var(--parchment); outline-offset: 5px; }
+.segment-note, #year-segment {
+  margin-top: 12px; font: 700 13px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--parchment-dim);
+}
+/* Dagens citat tar inte årtalets plats (designgranskningens beslut 6, #4207): det finns kvar i Mer */
+.quote-strip { display: none !important; }
+
+/* ---------- Knappar ---------- */
+.chip-btn {
+  font: 700 14.5px/1 var(--f-body);
+  min-height: 44px; padding: 10px 16px;
+  color: var(--parchment); background: var(--night-2);
+  border: 2px solid var(--line); border-radius: 999px;
+  transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.chip-btn:hover { border-color: var(--brass); transform: translateY(-1px); }
+.chip-btn:active { transform: translateY(1px); }
+.chip-btn[aria-pressed="true"], .chip-btn[aria-expanded="true"] { background: var(--ub-sun); color: var(--ub-ink); border-color: var(--ub-sun); }
+.chip-btn .count { font: 800 12.5px/1 var(--f-body); padding: 3px 7px; background: var(--ub-sun); color: var(--ub-ink); }
+.chip-btn[aria-expanded="true"] .count { background: var(--ub-ink); color: var(--ub-sun); }
+.link-btn { font-weight: 700; }
+
+/* De fyra stora: Samtidigt, Turer, Sök och följ, Lager. En färgad bricka med ikon framför texten. */
+#btn-panel, #btn-tour, #btn-focus, #btn-layers {
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 52px; padding: 6px 18px 6px 6px;
+  font: 600 16px/1 var(--f-display); letter-spacing: .01em;
+  background: var(--night-2); border-color: var(--line);
+  box-shadow: 0 4px 0 rgba(8, 5, 26, .7);
+}
+#btn-panel::before, #btn-tour::before, #btn-focus::before, #btn-layers::before {
+  content: ""; flex: none; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--ub-coral) var(--ico) center / 24px no-repeat;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.18);
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+#btn-panel { --ico: var(--ico-clock); }
+#btn-tour { --ico: var(--ico-path); } #btn-tour::before { background-color: var(--ub-leaf); }
+#btn-focus { --ico: var(--ico-search); } #btn-focus::before { background-color: var(--ub-sky); }
+#btn-layers { --ico: var(--ico-layers); } #btn-layers::before { background-color: var(--ub-grape); }
+#btn-panel:hover::before, #btn-tour:hover::before, #btn-focus:hover::before, #btn-layers:hover::before { transform: rotate(-12deg) scale(1.08); }
+#btn-panel[aria-expanded="true"], #btn-tour[aria-expanded="true"], #btn-focus[aria-expanded="true"], #btn-layers[aria-expanded="true"] {
+  background: var(--ub-paper); color: var(--ub-ink); border-color: var(--ub-paper);
+}
+#btn-panel .count { margin-left: 2px; }
+.support-chip { display: none !important; } /* kaffet står i Mer (beslut 9, #4210) */
+
+/* ---------- Sidhuvudet på dator: inga gruppramar, inga versaletiketter ---------- */
+@media (min-width: 761px) {
+  .top-actions { gap: 10px; align-items: center; }
+}
+@media (min-width: 1100px) {
+  .top-actions { max-width: calc(100% - var(--gut-r) - 400px) !important; }
+}
+@media (min-width: 761px) {
+  .more-menu .action-group { border: 0; padding: 0; gap: 10px; }
+  .more-menu > .action-group > .action-label { display: none; }
+  .extra-toggle { min-height: 52px; padding: 6px 18px; font: 600 16px/1 var(--f-display); box-shadow: 0 4px 0 rgba(8, 5, 26, .7); }
+  .lang-toggle { min-height: 52px; min-width: 52px; box-shadow: 0 4px 0 rgba(8, 5, 26, .7); }
+}
+
+/* ---------- Mer och menyerna: papper ---------- */
+.extra-menu, .layer-menu, .lang-menu, .jump-pop, .cluster-list, .religion-pop {
+  --parchment: var(--ub-ink); --parchment-dim: var(--ub-ink-soft);
+  --night: var(--ub-paper); --night-2: #fff; --night-3: var(--ub-paper-2);
+  --line: #e2c99a; --control-line: #b08a55; --brass: #c2410c; --brass-deep: #9a3412; --brass-light: #c2410c;
+  color: var(--ub-ink);
+  background: var(--ub-paper) !important;
+  border: 2px solid var(--ub-edge) !important; border-radius: 20px;
+  box-shadow: var(--ub-shadow); backdrop-filter: none;
+  color-scheme: light;
+}
+.extra-menu .chip-btn[aria-pressed="true"], .layer-menu .chip-btn[aria-pressed="true"],
+.extra-menu .chip-btn[aria-expanded="true"], .layer-menu .chip-btn[aria-expanded="true"] { background: var(--ub-sun); color: var(--ub-ink); border-color: var(--ub-ink); }
+.extra-menu { min-width: 260px; padding: 12px; gap: 6px; }
+.extra-menu .chip-btn { border-width: 2px; border-color: #ead3a6; background: #fff; min-height: 44px; }
+.extra-menu .chip-btn:hover { border-color: var(--ub-ink); }
+.extra-label { font: 800 12.5px/1.2 var(--f-body); letter-spacing: .08em; color: var(--ub-accent); padding-top: 10px; }
+.extra-menu .action-group { border: 0; padding: 0; gap: 6px; flex-wrap: nowrap; }
+.extra-menu .action-group > .action-label { display: none; }
+.extra-menu .action-group .chip-btn { flex: 1; text-align: center; }
+.extra-menu .view-mode .chip-btn[aria-pressed="true"], .extra-menu .style-mode .chip-btn[aria-pressed="true"] { background: var(--ub-sun); color: var(--ub-ink); border-color: var(--ub-ink); box-shadow: none; }
+.extra-sep { border-top: 2px dashed #e2c99a; }
+.layer-menu .menu-x, .panel-x, .detail-close { border-radius: 50%; }
+
+/* ---------- Visste du?: ett vykort med en stämpel ---------- */
+.funfact {
+  background: var(--ub-paper); color: var(--ub-ink);
+  border: 2.5px solid var(--ub-edge); border-radius: 22px;
+  box-shadow: var(--ub-shadow);
+  padding: 16px 18px 14px;
+  animation: ub-card-in .5s cubic-bezier(.3, 1.4, .5, 1);
+}
+@keyframes ub-card-in { from { transform: translateY(18px) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.ff-pics { margin: -16px -18px 12px; gap: 4px; border-radius: 20px 20px 0 0; overflow: hidden; border-bottom: 2.5px solid var(--ub-edge); }
+.ff-pic img { transition: transform .4s ease; }
+.ff-pic:hover img { transform: scale(1.06); }
+.ff-badge { font: 800 11px/1 var(--f-body); border-radius: 999px; }
+.ff-name { font: 700 13px/1.2 var(--f-body); }
+.ff-eyebrow { font: 800 12.5px/1.3 var(--f-body); letter-spacing: .06em; color: var(--ub-ink-soft); }
+.ff-eyebrow > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.ff-eyebrow > span:first-child::before { /* stämpeln: en korallröd bricka med en stjärna (bara form, ingen text) */
+  content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--ub-coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z' fill='%23fff6e3' stroke='%232a1c12' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") center / 22px no-repeat;
+  border: 2px solid var(--ub-edge); transform: rotate(-8deg);
+}
+.ff-kind { color: var(--ub-ink-soft); }
+.ff-text { font: 500 21px/1.3 var(--f-display); color: var(--ub-ink); margin: 12px 0 12px; }
+.ff-story-text { font: 400 15.5px/1.5 var(--f-body); }
+.ff-chip {
+  min-height: 36px; padding: 4px 12px 4px 6px; gap: 7px;
+  font: 700 13.5px/1.1 var(--f-body); color: var(--ub-ink);
+  background: #fff; border: 2px solid #e6cf9f; border-radius: 999px;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.ff-chip:hover { border-color: var(--ub-ink); transform: translateY(-1px) rotate(-1deg); }
+.ff-thumb { width: 30px; height: 26px; border-radius: 50%; margin: 0; }
+.ff-min { font: 700 13px/1 var(--f-body); background: #fff; border: 2px solid #e6cf9f; height: 32px; }
+.ff-start { border-top: 2px dashed #e6cf9f; font: 600 14px/1.4 var(--f-body); color: var(--ub-ink-soft); }
+.funfact .link-btn { color: var(--ub-accent); }
+.funfact .review-badge, .ff-year { color: var(--ub-ink-soft); }
+.funfact :focus-visible { outline: 3px solid var(--ub-ink); outline-offset: 2px; } /* TG-01: 15:1 mot papperet */
+.funfact.ub-new .ff-eyebrow > span:first-child::before { animation: ub-stamp .6s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes ub-stamp { 0% { transform: rotate(-30deg) scale(1.9); opacity: 0; } 60% { transform: rotate(4deg) scale(.9); opacity: 1; } 100% { transform: rotate(-8deg) scale(1); } }
+.ff-tab { font: 600 15px/1 var(--f-display); background: var(--ub-paper); color: var(--ub-ink); border: 2.5px solid var(--ub-edge); min-height: 48px; padding: 8px 12px 8px 16px; box-shadow: var(--ub-shadow); }
+
+/* "Börja här!": en klisterlapp som pekar på kortet i startvyn */
+.ub-start {
+  position: absolute; z-index: 3; top: 12px; right: 14px;
+  padding: 7px 12px 6px; font: 600 15px/1 var(--f-display); color: var(--ub-ink);
+  background: var(--ub-sun); border: 2px solid var(--ub-edge); border-radius: 10px;
+  transform: rotate(4deg); box-shadow: 0 3px 0 rgba(42,28,18,.45);
+  animation: ub-wiggle 2.6s ease-in-out 1s infinite; pointer-events: none;
+}
+.ub-start[hidden] { display: none; }
+@keyframes ub-wiggle { 0%, 80%, 100% { transform: rotate(4deg); } 85% { transform: rotate(-3deg) scale(1.06); } 90% { transform: rotate(6deg) scale(1.06); } 95% { transform: rotate(2deg); } }
+
+/* ---------- Faktarutan (detaljvyn): samma papper; tidsramarna (sten, papyrus, pergament) får ligga kvar ---------- */
+.detail-card {
+  --card-bg: var(--ub-paper); --card-ink: var(--ub-ink); --card-dim: var(--ub-ink-soft); --card-accent: var(--ub-accent); --card-line: #e2c99a;
+  border: 2.5px solid var(--ub-edge) !important; border-radius: 22px !important;
+  box-shadow: var(--ub-shadow) !important; color-scheme: light;
+  animation: ub-card-in .45s cubic-bezier(.3, 1.4, .5, 1);
+}
+.detail h3 { font: 600 24px/1.15 var(--f-display) !important; }
+.detail .meta { font: 700 13px/1.4 var(--f-body); }
+.detail p { font-size: 16px; line-height: 1.55; }
+.detail .src, .detail .detail-year-note { font-family: var(--f-body); font-size: 13.5px; }
+.detail :focus-visible { outline: 3px solid var(--ub-ink); outline-offset: 2px; }
+.detail-card img { border-radius: 14px; }
+
+/* ---------- Samtidigt i världen: en uppslagssida ---------- */
+.panel {
+  --pn-bg: var(--ub-paper); --pn-ink: var(--ub-ink); --pn-dim: var(--ub-ink-soft); --pn-accent: var(--ub-accent);
+  --pn-control: #b08a55; --pn-rule: #ead3a6; --pn-tint: #fdecc8;
+  border: 2.5px solid var(--ub-edge) !important; border-radius: 22px;
+  box-shadow: var(--ub-shadow) !important;
+  padding: 10px;
+}
+.panel-head h2 { font: 600 24px/1.15 var(--f-display); }
+.panel .panel-tab { min-height: 40px; padding: 6px 14px; border-width: 2px; border-radius: 999px; font: 700 14px/1 var(--f-body); }
+.panel .panel-tab[aria-selected="true"] { background: var(--ub-sun); border-color: var(--ub-ink); }
+.panel .panel-sec { font: 800 13px/1.2 var(--f-body); letter-spacing: .06em; }
+.panel .event-btn { border-radius: 14px; }
+.panel .event-btn .ttl { font: 700 15.5px/1.3 var(--f-body); }
+.panel .event-btn .meta { font: 600 13px/1.35 var(--f-body); }
+.panel .event-btn .dot { width: 14px; height: 14px; }
+.panel .panel-filter-toggle { border-radius: 999px; border-width: 2px; min-height: 40px; font-weight: 700; }
+
+/* ---------- Turen: en resedagbok ---------- */
+.tour-card {
+  --parchment: var(--ub-ink); --parchment-dim: var(--ub-ink-soft); --night: var(--ub-paper); --night-2: var(--ub-paper);
+  --night-3: var(--ub-paper-2); --line: #e2c99a; --control-line: #b08a55; --brass: #c2410c; --brass-deep: #9a3412; --brass-light: #c2410c;
+  background: var(--ub-paper); color: var(--ub-ink);
+  border: 2.5px solid var(--ub-edge); border-radius: 22px;
+  box-shadow: var(--ub-shadow); backdrop-filter: none; color-scheme: light;
+  padding: 16px 18px 12px;
+}
+.tour-card .tour-bar { background: var(--ub-paper); }
+.tour-name { font: 800 12.5px/1.3 var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--ub-ink-soft); }
+.tour-title { font: 600 25px/1.15 var(--f-display); color: var(--ub-ink); }
+.tour-text { font: 400 16px/1.55 var(--f-body); color: var(--ub-ink); }
+.tour-progress { font: 800 13px/1 var(--f-body); color: var(--ub-ink-soft); }
+.tour-meter { gap: 5px !important; }
+.tour-meter > * { height: 8px !important; border-radius: 999px !important; }
+.tour-next {
+  min-height: 50px; padding: 10px 22px; font: 600 17px/1 var(--f-display);
+  color: var(--ub-ink); background: var(--ub-leaf); border: 2.5px solid var(--ub-edge);
+  box-shadow: 0 4px 0 var(--ub-edge); transition: transform .12s ease, box-shadow .12s ease;
+}
+.tour-next:hover { transform: translateY(-1px); }
+.tour-next:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ub-edge); }
+.tour-card .chip-btn { color: var(--ub-ink); background: #fff; border-color: #e2c99a; }
+.tour-card .link-btn, .tour-end { color: var(--ub-accent); font-weight: 700; }
+.tour-card :focus-visible { outline: 3px solid var(--ub-ink); outline-offset: 2px; }
+.tour-figure img { border-radius: 14px; border: 2px solid var(--ub-edge); }
+
+/* ---------- Tidslinjen: en stig genom tiden ---------- */
+.step, .play {
+  font: 800 13.5px/1 var(--f-body);
+  height: 40px; min-width: 48px; border-radius: 999px; border-width: 2px; border-color: var(--line);
+  box-shadow: 0 3px 0 rgba(8, 5, 26, .7);
+  transition: transform .12s ease;
+}
+.step:active, .play:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(8, 5, 26, .7); }
+.play { min-width: 64px; height: 48px; margin-top: -4px; background: var(--ub-sun); color: var(--ub-ink); border: 2.5px solid var(--ub-edge); box-shadow: 0 4px 0 var(--ub-edge); }
+.play svg { width: 18px; height: 18px; }
+.controls { gap: 8px; align-items: center; }
+.level-btn { border-radius: 999px; border-width: 2px; min-height: 40px; font: 700 14px/1 var(--f-body); }
+.level-btn[aria-pressed="true"] { background: var(--ub-sun); color: var(--ub-ink); border-color: var(--ub-sun); }
+.track-segments { top: 12px; height: 12px; }
+.track-segments > * { border-radius: 999px; }
+.tff { background: var(--ub-sun); box-shadow: 0 0 0 1.5px var(--night); width: 11px; height: 11px; margin-left: -5.5px; }
+.thumb { top: 0; height: 36px; }
+.thumb-line { width: 6px; left: -3px; height: 36px; border-radius: 999px; background: var(--ub-coral); box-shadow: 0 0 0 3px var(--night), 0 0 0 5px rgba(255,138,101,.45); }
+.thumb::after { /* en liten flagga på tidsmarkören */
+  content: ""; position: absolute; left: 3px; top: -2px; width: 14px; height: 10px;
+  background: var(--ub-coral); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.tick { font: 700 12.5px/1 var(--f-body); }
+.timeline-legend { font: 600 12.5px/14px var(--f-body); }
+.timeline-legend summary { color: var(--ub-sun); }
+.year-tip {
+  font: 700 14px/1 var(--f-body) !important; color: var(--ub-ink) !important;
+  left: 50%; right: auto; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 2px);
+  height: 30px; padding: 0 4px 0 14px; background: var(--ub-sun); border-radius: 999px;
+  box-shadow: 0 3px 0 #b67d00;
+}
+.year-tip-close { color: var(--ub-ink); }
+
+/* ---------- Mobil (400 px): en sak i taget, stora tummar ---------- */
+@media (max-width: 760px) {
+  /* Knappraden står överst och årtalsetiketten under den, så att inget krockar på 400 px */
+  .masthead { top: calc(env(safe-area-inset-top, 0px) + 66px); }
+  .brand { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 14px); left: var(--gut); font-size: 0; display: block !important; margin: 0; width: auto; height: auto; clip: auto; overflow: visible; }
+  .brand::before { width: 34px; height: 34px; }
+  .year-readout { margin-top: 0; }
+  .year-jump { padding: 6px 14px 4px 12px; }
+  .year-jump .year-big { font-size: 34px; }
+  .year-jump::after { right: -6px; width: 10px; height: 10px; margin-top: -5px; }
+  .segment-note, #year-segment { margin-top: 10px; font-size: 11.5px; }
+  .top-actions { gap: 8px; }
+  #btn-panel { min-height: 48px; padding: 4px 14px 4px 4px; font-size: 15px; }
+  #btn-panel::before { width: 36px; height: 36px; background-size: 22px; }
+  .more-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 4px 14px 4px 4px; font: 600 15px/1 var(--f-display); }
+  .more-toggle::before { content: ""; width: 36px; height: 36px; border-radius: 50%; background: var(--ub-paper) var(--ico-menu) center / 20px no-repeat; }
+  .more-chev { display: none; }
+  .lang-toggle { min-height: 48px; min-width: 48px; }
+  /* Meny: stora brickor i två kolumner, täckande papper (designgranskningens rekommendation 2) */
+  .more-menu {
+    --parchment: var(--ub-ink); --parchment-dim: var(--ub-ink-soft); --night: var(--ub-paper); --night-2: #fff; --night-3: var(--ub-paper-2);
+    --line: #e2c99a; --control-line: #b08a55; --brass: #c2410c; --brass-deep: #9a3412;
+    background: var(--ub-paper) !important; color: var(--ub-ink);
+    border: 2.5px solid var(--ub-edge) !important; border-radius: 22px !important; box-shadow: var(--ub-shadow) !important;
+    color-scheme: light;
+  }
+  .more-menu > .action-group { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 10px; border: 0; padding: 4px 0 8px; }
+  .more-menu > .action-group > .action-label { display: none; }
+  .more-menu > .action-group > #btn-tour, .more-menu > .action-group > #btn-focus, .more-menu > .action-group > #btn-layers {
+    flex-direction: column; justify-content: center; gap: 8px; min-height: 104px; padding: 12px 8px;
+    font-size: 15.5px; text-align: center; white-space: normal;
+    background: #fff; color: var(--ub-ink); border: 2.5px solid var(--ub-edge); border-radius: 20px; box-shadow: 0 4px 0 var(--ub-edge);
+  }
+  .more-menu > .action-group > #btn-tour::before, .more-menu > .action-group > #btn-focus::before, .more-menu > .action-group > #btn-layers::before { width: 48px; height: 48px; background-size: 28px; }
+  .more-menu .extra-menu { border: 0 !important; box-shadow: none !important; padding: 0; background: transparent !important; }
+  .more-menu .extra-menu .action-group { display: flex; flex: 1 1 100%; width: 100%; }
+  .more-menu .extra-menu .action-group .chip-btn { border-radius: 999px; padding: 10px 8px; }
+  .more-menu .extra-menu > #btn-themes, .more-menu .extra-menu > #btn-compare { flex: 1 1 40%; }
+  /* Visste du? i halvt ark: samma papper och kontur */
+  .funfact { border-radius: 24px 24px 0 0; border-bottom-width: 0; }
+  .ub-start { top: 30px; right: 12px; font-size: 14px; }
+  #funfact.ff-s-closed .ub-start { display: none; }
+  .ff-text { font-size: 19px; }
+  /* Tidslinjen: färre små knappar. ±1 nås med piltangenterna och genom att dra; de stora hoppen och Spela blir kvar */
+  .controls .step[data-step="-1"], .controls .step[data-step="1"] { display: none; }
+  .step { min-width: 52px; height: 44px; font-size: 14px; }
+  .play { min-width: 64px; height: 52px; }
+  .year-tip { font-size: 13px !important; white-space: nowrap; }
+}
+
+/* ---------- Lugn rörelse och reducerad rörelse: allt står still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ub-start, .funfact, .detail-card, .funfact.ub-new .ff-eyebrow > span:first-child::before, .year-jump.ub-pop { animation: none !important; }
+  .chip-btn, .year-jump, .ff-chip, #btn-panel::before, #btn-tour::before, #btn-focus::before, #btn-layers::before { transition: none !important; }
+}
+html.calm .ub-start, html.calm .funfact, html.calm .detail-card, html.calm .year-jump.ub-pop { animation: none !important; }
+html.calm .chip-btn:hover, html.calm .ff-chip:hover, html.calm .year-jump:hover { transform: none; }
+html.calm .year-jump:hover { transform: rotate(-2deg); }
+
+/* Årtalet studsar lite när året byts för hand */
+.year-jump.ub-pop { animation: ub-pop .45s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes ub-pop { 0% { transform: rotate(-2deg) scale(1); } 40% { transform: rotate(1deg) scale(1.08); } 100% { transform: rotate(-2deg) scale(1); } }
