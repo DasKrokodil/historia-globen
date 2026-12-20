@@ -13342,6 +13342,35 @@ async function run(browser, vp) {
     }
   });
 
+  // #4181 (beslut 2026-12-20, S-24): Spela i Följ plats rullar i tempo fram till första händelsen i stället för att hoppa dit, och före start står en
+  // rad i läsbar storlek om att Spela stannar vid varje händelse. Raden försvinner när första stoppet visas.
+  await check('Följ plats: raden före start, och Spela rullar fram till första händelsen (#4181)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp.width <= 760 ? { width: 400, height: 852 } : vp);
+    try {
+      await tp.goto(`${BASE}?lang=sv&p=4181#y=1325&f=place:kazakstan`);
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.step });
+      if (await tp.locator('#detail').isVisible()) { await tp.locator('#detail [data-close]').click(); await tp.locator('#detail').waitFor({ state: 'hidden', timeout: T.step }); }
+      const hint = await tp.evaluate(() => { const h = document.getElementById('focus-play-hint'), r = h.getBoundingClientRect();
+        return { text: h.hidden ? null : h.textContent, size: parseFloat(getComputedStyle(h).fontSize), left: r.left, right: r.right, shown: h.getClientRects().length > 0, scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth }; });
+      if (hint.text !== 'Spela rullar fram till varje händelse och stannar där.' || !hint.shown) throw new Error(`raden före start saknas: ${JSON.stringify(hint)}`);
+      if (hint.size < 14) throw new Error(`raden före start är för liten: ${hint.size} px`);
+      if (hint.left < 0 || hint.right > hint.innerW || hint.scrollW > hint.innerW) throw new Error(`raden före start ger sidled: ${JSON.stringify(hint)}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-4181-fore-start.png`) });
+      // Året avläses i sidan var 16:e ms (en avläsning från provet hinner missa en rullning som tar under en sekund)
+      await tp.evaluate(() => { window.__ar = []; const t = document.getElementById('track'); window.__arT = setInterval(() => window.__ar.push(Number(t.getAttribute('aria-valuenow'))), 16); });
+      await tp.locator('#focus-action').click();
+      await tp.waitForFunction(() => !document.getElementById('pause-note').hidden && /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step })
+        .catch(async () => { throw new Error(`rullningen stannade inte med en paus: ${JSON.stringify(await tp.evaluate(() => ({ year: document.getElementById('track').getAttribute('aria-valuenow'), action: document.getElementById('focus-action').dataset.action, note: document.getElementById('pause-note').hidden ? null : document.getElementById('pause-text').textContent })))}`); });
+      const seen = await tp.evaluate(() => { clearInterval(window.__arT); return [...new Set(window.__ar)]; });
+      if (seen.length < 4) throw new Error(`Spela rullade inte i tempo (årtalen: ${seen.join(', ')})`);
+      const stop = await tp.evaluate(() => ({ text: document.getElementById('pause-text').textContent, hint: document.getElementById('focus-play-hint').hidden, action: document.getElementById('focus-action').dataset.action }));
+      if (!/Botaifolket/.test(stop.text) || !stop.hint || stop.action === 'pause') throw new Error(`rullningen stannade inte vid första händelsen: ${JSON.stringify(stop)}`);
+      if (errs.length) throw new Error(`konsolfel: ${errs.join(' | ')}`);
+      return `raden syns före start (${hint.size} px), rullar (${seen.length} olika årtal) och stannar vid ${stop.text}`;
+    } finally { await tctx.close(); }
+  });
+
   // #3563 (beslut 2026-12-13, del av #3557): när man följer en gles plats (färre än tolv händelser, med Föregående och Nästa händelse)
   // 1. väntar pausen vid en händelse alltid på Fortsätt: Småland står kvar minst 10 s utan nedräkning, med valet "Fortsätt själv" på (standard), och
   //    pausrutan och skärmläsaren säger att spelningen står still tills man trycker Fortsätt; Fortsätt går vidare;

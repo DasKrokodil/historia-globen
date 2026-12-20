@@ -389,6 +389,7 @@
   "play.pausedFf": "Pausad vid ett nytt Visste du?-kort",
   "play.autoIn": "Fortsätter själv om {secs} sekunder.",
   "play.countdown": "Fortsätter om {secs} …",
+  "focus.playHint": "Spela rullar fram till varje händelse och stannar där.",
   "play.waitsForContinue": "Står still tills du trycker Fortsätt.",
   "play.nextToday": "läget i dag",
   "play.nextWarEnd": "när kriget är slut",

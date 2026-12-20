@@ -622,6 +622,7 @@
   "play.pausedFf": "Paused at a new “Did you know?” card",
   "play.autoIn": "Continues on its own in {secs} seconds.",
   "play.countdown": "Continuing in {secs} …",
+  "focus.playHint": "Play rolls forward to each event and stops there.",
   "play.waitsForContinue": "Stays paused until you press Continue.",
   "play.nextToday": "the situation today",
   "play.nextWarEnd": "when the war is over",
