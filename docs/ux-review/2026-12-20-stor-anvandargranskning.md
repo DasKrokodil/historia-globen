@@ -59,11 +59,48 @@ Datum: 2026-12-20. Testad version: `main` 8cfe675. Metoden kommer från förstud
 
 ## Mätinstrumenten
 
-(fylls i)
+Körda utan agent på samma bygge (main `8cfe675`). Det som står här är **uppmätt** (Chromium med enhetsprofil, inte riktig Safari).
+
+**Kollisionskartan** ([kollisionskarta.md](persona-omgang-2026-12-20/kollisionskarta.md)): 27 lägen × 8 enheter (iPhone 13 stående och liggande, Android, iPad stående och liggande, dator 1366 och 1440, projektor 1920).
+
+- Ingen horisontell scroll, inga konsolfel och inget utanför skärmen i något läge.
+- Text under 12 px finns nu bara i läget Följ Småland på dator och projektor (ett element). Förra omgången (U-08) fanns det på alla datorstorlekar, så det är bättre. Turkortet och krigsfokus mäts inte av kollisionskartan; personornas instrument mätte 9,5–11,5 px där (S-07, S-08).
+- Fri glob vid start: 59 % iPhone, 47 % iPhone liggande, 58 % Android, 45 % iPad, 50 % iPad liggande, 59–74 % dator och projektor. Med Samtidigt öppen på iPhone liggande: 11 % (U-22 kvar).
+- Följ plats: pausen står kvar i 6 sekunder på alla enheter. Fri karta vid första pausen på telefon: 50–62 %.
+- Lägena "Visste du? → Läs mer" (alla enheter) och "Mer" (telefoner) nåddes inte av skriptet. Det beror på receptet i skriptet, inte på något fynd i sidan; se [tools/anvandartest/](../../tools/anvandartest/README.md).
+
+**Stängmätningen** ([rapport.md](persona-omgang-2026-12-20/stangmatning/rapport.md), [data.json](persona-omgang-2026-12-20/stangmatning/data.json)), jämförd med [baslinjen 2026-12-12](2026-12-12-stangmatning-baslinje.md):
+
+| | Dator 1280 | Mobil 400 | Baslinje 2026-12-12 (dator / mobil) |
+|---|---|---|---|
+| Ytor (registret + utanför) | 33, 32 nådda | 33, 32 nådda | 28 / 28 |
+| Utan problem | 23 | 25 | 21 / 19 |
+| Flera öppna samtidigt | 3 (händelsekortet, Månen, Släktlinjen) | 2 (Månen, Släktlinjen) | 0 / 0 |
+| Escape stänger inte | 1 (Stäng platsens karta) | 0 | 0 / 0 |
+| Stängsätt för litet | 0 | 1 (tidsintervallets kryss 43×44) | 0 / 2 |
+| Namnlösa knappar | 0 | 0 | 0 / 0 |
+| Par där Visste du?-kortets Dölj täcks efter B | 1 av 20 | 16 av 20 | 6 / 4 |
+
+- Ny yta utan recept: `cluster-list` (listan när man trycker på en grupp markörer). Den mäts inte förrän ett recept läggs till.
+- Släktlinjen kan ha fyra ytor öppna samtidigt.
+- På mobil täcker nästan varje meny eller panel Dölj-knappen på Visste du?-kortet. Det stämmer med personornas klagomål om rutor över rutor (S-02, S-03).
 
 ## Benchmark
 
-(fylls i)
+Hela rapporten: [docs/granskningar/2026-12-20-benchmark-globar-tidslinjer-spel.md](../granskningar/2026-12-20-benchmark-globar-tidslinjer-spel.md). 16 sidor öppnades i Chromium 2026-12-20 (Running Reality, OpenHistoricalMap, TimelineJS, HyperHistory, Chronas, NASA Eyes, earth.nullschool, Windy, Google Earth, Chronophoto, TimeGuessr, Wikitrivia, Kahoot, SO-rummet, Forum för levande historia, Rijksmuseum). Bara idéer, inget kopierat (beslut 2026-11-03). Tio sidor stoppades av bot-kontroll eller 403 och står i rapporten.
+
+Topp 10 idéer (alla utom den första kräver ditt beslut):
+
+1. **Lättare start.** Vår sida hämtar cirka 9,4 MB okomprimerat i 217 förfrågningar i testmiljön; Wikitrivia cirka 0,35 MB. Ladda data när den behövs och kontrollera komprimeringen i produktion (mät först mot den riktiga sidan).
+2. Pilar för att hoppa till början och slutet av ett rike, ett krig eller en lång händelse (Running Reality).
+3. I Dagens fråga: gissningen och facit på samma tidslinje ("cirka 56 år fel"), utan poäng (Chronophoto).
+4. En liten kurva över rikets storlek i rikeskortet, plus "Spela rikets historia" (Chronas).
+5. Globen först: inget täcker den vid första besöket (nullschool, Wikitrivia). Stöder S-02 och beslut 2.
+6. En rad under turens och lektionens rubrik: "cirka N minuter · Lyssna · Dela · Quiz" (SO-rummet).
+7. Quiz för de yngsta: frågan läses upp, och svaren skiljs åt med färg och form (Kahoot).
+8. "Vid den här tiden" i rikeskortet: händelser i rikets område nära det valda året (Chronas).
+9. Lättläst som eget språkval (Forum för levande historia). Stort.
+10. Källor och Rapportera fel som en liten fast rad i hörnet (Running Reality).
 
 ## Begränsningar (läs innan du litar på något)
 
