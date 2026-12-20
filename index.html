@@ -131,6 +131,8 @@
 
   <header class="masthead">
     <h1 class="brand">Historia-globen</h1>
+    <!-- Vad sidan är (#4182, S-22): en rad under titeln, bara på stor, hög skärm; döljs på mobil och iPad så att globen inte tappar plats -->
+    <p class="brand-tag" data-i18n="brand.tagline">Dra i tiden och se vad som hände samtidigt i världen.</p>
     <div class="year-readout">
       <button id="year-jump" data-human-only class="year-jump" type="button" aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title">
         <span class="year-side" hidden data-i18n="compare.before">Före</span>
@@ -228,6 +230,9 @@
         <div id="extra-menu" class="extra-menu" role="group" aria-label="Mer" data-i18n-aria-label="top.more">
           <!-- Mer i grupper (#1575, omgjord i #3500): Hjälp och guide överst, sedan För skolan, Läs mer, Anpassa och Dela och bidra. Börja om står sist, avskild med en linje, så att
                "Kom igång" (introduktionen, överst) och återställningen inte läses som samma sak. Stöd och Lämna förslag är egna, lågmälda rader. -->
+          <!-- Börja om från början (#4182, S-11; hette Återställ vyn #3501): överst i Mer, där besökare letar efter en väg hem. Samma funktion som knappen i raden Just nu (js/controllers/restart.js); läget blir som vid ett första besök, språk, Glob/Platt karta och Inställningar står kvar. -->
+          <button id="btn-restart" data-human-only class="chip-btn" type="button" title="Tillbaka till startåret, startbilden, startförvalet i Lager och alla kategorier, som vid första besöket. Språk, Glob eller Platt karta och Inställningar står kvar." data-i18n-title="restart.title" data-i18n="restart.button">Börja om från början</button>
+          <span class="extra-sep" role="separator" aria-hidden="true"></span>
           <span class="extra-label" data-i18n="more.help">Hjälp och guide</span>
           <button id="btn-help" class="chip-btn" type="button" aria-expanded="false" aria-controls="help" data-i18n="top.help">Hjälp</button>
           <!-- Kom igång (#996): introduktionen i tre stilla steg; öppnas aldrig av sig själv (#516) -->
@@ -251,9 +256,6 @@
           <button id="btn-feedback" class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button>
           <!-- Stöd (#1575): flyttat hit från Hjälp; en länk ut ur sidan, öppnas i en ny flik och döljs för elever i lektionsläget -->
           <a id="btn-support" class="chip-btn" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer"><svg class="support-cup" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 5h9v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5Zm9 1h1.5a2 2 0 0 1 0 4H11M1 15h13M4 1v2m3-2v2m3-2v2"/></svg><span data-i18n="more.supportCoffee">Bjud på en kaffe</span><span aria-hidden="true"> ↗</span> <span class="sr-only" data-i18n="legend.newTab">(öppnas i en ny flik)</span></a>
-          <!-- Återställ vyn (#3501, ersätter Börja om från #3415): den enda återställningen, samma funktion som knappen i raden Just nu; läget blir som vid ett första besök, språk, Glob/Platt karta och Inställningar står kvar (js/controllers/restart.js). Egen grupp sist, avskild med en linje (#3500). -->
-          <span class="extra-sep" role="separator" aria-hidden="true"></span>
-          <button id="btn-restart" data-human-only class="chip-btn" type="button" title="Tillbaka till startåret, startbilden, startförvalet i Lager och alla kategorier, som vid första besöket. Språk, Glob eller Platt karta och Inställningar står kvar." data-i18n-title="restart.title" data-i18n="restart.button">Återställ vyn</button>
         </div>
       </div>
     </div>

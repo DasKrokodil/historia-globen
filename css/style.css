@@ -240,6 +240,10 @@ body {
   letter-spacing: .02em;
   color: var(--parchment-dim);
 }
+.brand-tag { display: none; margin: 1px 0 0; font-family: var(--f-body, inherit); font-size: 13px; line-height: 1.3; color: var(--parchment-dim); } /* #4182 (S-22): bara på stor och hög skärm, aldrig på mobil, iPad eller låg skärm */
+@media (min-width: 1101px) and (min-height: 700px) {
+  .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing) .masthead .brand-tag { display: block; }
+}
 .year-readout { display: flex; align-items: baseline; gap: 10px; margin-top: 2px; }
 .year-big {
   font-family: var(--f-display);
@@ -1114,6 +1118,7 @@ body {
 
 /* Kortet växer uppåt men aldrig utanför skärmen: det rullar inuti (#169) */
 .funfact { max-height: calc(100dvh - 292px - 150px); overflow-y: auto; } /* ovanför årtalet uppe till vänster; 292 px: kortet börjar under citatraden och raden Tillbaka (#3558), som gör rubrikplattan cirka 110 px högre */
+@media (min-width: 1101px) and (min-height: 700px) { .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing) .funfact { max-height: calc(100dvh - 314px - 150px); } } /* raden under titeln (#4182) gör rubrikplattan cirka 22 px högre: kortet slutar före den, så att raden Tillbaka inte hamnar under bilderna */
 
 /* Händelsernas bilder överst i Samtidigt-kortet (#190), högst tre sida vid sida. Hela rutan är en Läs mer-knapp
    som öppnar faktarutan. Ramens färger kommer från .frame-* längre ner (som linje och bakgrund när bild saknas). */

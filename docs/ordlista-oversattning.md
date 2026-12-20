@@ -101,7 +101,7 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Just nu (raden med det du valt; inte *Samtidigt*) | Right now (de: *Gerade jetzt*) | Ahora mismo | En ce moment |
 | Dagens citat (#3485-raden; ett nytt citat varje dag) | Quote of the day (de: *Zitat des Tages*) | Cita del día | Citation du jour |
 | Dagens fråga (#2666, en fråga per kalenderdag utan poäng) | Question of the day (de: *Frage des Tages*) | Pregunta del día | Question du jour |
-| Återställ vyn (knappen, 2026-12-14; *vyn* är här allt du ställt in, inte Vy-gruppen) | Reset the view (de: *Ansicht zurücksetzen*) | Restablecer la vista | Réinitialiser la vue |
+| Börja om från början (knappen, 2026-12-20, #4182; hette Återställ vyn; *vyn* är här allt du ställt in, inte Vy-gruppen) | Start over from the beginning (de: *Von vorn beginnen*) | Empezar de nuevo desde el principio | Recommencer depuis le début |
 | Tonade markörer (markörer som hände en tid före eller efter året) | Faded markers (de: *Blasse Markierungen*) | Marcadores atenuados | Marqueurs estompés |
 | Reglage (jämförelsens reglage mellan de två tiderna, #3617; tidsreglaget är ett annat reglage) | slider (de: *Regler*) | control deslizante | curseur |
 | Förval (i Just nu-raden: *Valt förval i Lager*, #3617) | Preset | Preajuste | Préréglage |
