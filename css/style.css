@@ -75,7 +75,7 @@
   --print-ink: #111;       /* utskriften av en lektionstur (#738): svart text på vitt papper */
   --print-paper: #fff;
   --print-line: #666;      /* skrivrader och avdelare på papperet */
-  --ff-ink-soft: #7a5a1f;   /* Samtidigt-kortets dämpade bläck på pergament: pilen och "Dra upp för mer" (#310) */
+  --ff-ink-soft: #7a5a1f;   /* Samtidigt-kortets dämpade bläck på pergament: pilen och "Visa mer" (#310) */
   /* Upptäcktsvyn (#101), ritas på lagerbilden: åldrad papperskarta, dimma över det okända och portolanlinjer */
   --discovery-fog: #ddd3b7;          /* dimman över det okända */
   --discovery-ink: #4a3519;          /* bläck: kust, vattenlinjer, "Terra incognita", skraffering, huvudvindar */
@@ -3153,7 +3153,7 @@ details.used-by summary:hover { color: var(--parchment); }
     border: solid var(--ff-ink-soft); border-width: 1.5px 0 0 1.5px; transform: rotate(45deg); opacity: .8;
   }
   #funfact.ff-s-full .ff-chev { top: 5px; transform: rotate(225deg); }
-  /* "Dra upp för mer" första gången (funfact.js), försvinner efter första dragningen eller efter några sekunder */
+  /* "Visa mer" första gången (funfact.js; på iPhone SE, 320 px, måste texten rymmas mellan pilen och kortets kant, #4215), försvinner efter första dragningen eller efter några sekunder */
   .ff-drag-hint {
     position: absolute; left: calc(50% + 44px); top: 5px; white-space: nowrap;
     font: 500 10.5px/1 var(--f-mono); letter-spacing: .04em; color: var(--ff-ink-soft);
