@@ -2342,6 +2342,7 @@ ALLT_KVAR = [
     ('bilder-kvar-4', ['--bildsok', 'slaget-vid-maling-342-fkr,tionde-kavalleriet-bildas-1866', '--sok-om', '--per-handelse', '14'],
      'fjärde bildsökningen för de två händelser som fortfarande saknar bild (Maling och tionde kavalleriet), med kategorier och handskrivna söktermer ur data/utkast/bildsok-termer.json och fler kandidater per händelse (#2655, #436)'),
     ('ljud', ['--original', '--lista', 'data/utkast/ljud/hamta.txt'], 'ljudklippen till pilotens händelser, originalfiler från Commons (#2628, del av #2407; läses in med tools/ljud_in.py)'),
+    ('ljud-2', ['--original', '--lista', 'data/utkast/ljud/hamta-2.txt'], 'meningsklippet till luxemburgskan, originalfil från Commons (#4199, del av #2628; läses in med tools/ljud_in.py)'),
 ]
 
 

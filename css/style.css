@@ -1442,6 +1442,9 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
   .app.lesson .tour-question { font-size: 21px; }
 }
 .app.touring .funfact, .app.touring .ff-tab { display: none; }
+/* Jämför (#4216): ett kort i taget, som i månvyn och i turen. Visste du?-kortet och fliken göms medan jämförelsen är öppen (klassen comparing sätts i js/ui/comparebar.js)
+   och kommer tillbaka oförändrade när man lämnar den. visibility: hidden, inte display: kortet behåller sitt läge och sin höjd, och ligger inte kvar i tabbordningen. */
+.app.comparing :is(#funfact, #ff-tab) { visibility: hidden; }
 /* Turkortets Nästa är den enda framåtknappen och Avsluta finns där (#999): pausraden visar bara var i turen man är */
 .app.touring #pause-go { display: none !important; }
 .timebar .time-locked, .timebar .time-locked:hover { opacity: .35; cursor: default; }

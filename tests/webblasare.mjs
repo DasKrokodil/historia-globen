@@ -3558,6 +3558,49 @@ async function run(browser, vp) {
     } finally { await fp.close(); }
   });
 
+  // #4216: i läget Jämför låg Visste du?-kortet kvar, och stegknapparna la sig över det på mobil. Kortet (och fliken) ska vara dolda medan jämförelsen
+  // är öppen, utan att något annat flyttar sig, och komma tillbaka när man lämnar den (som månvyn och turen, ett kort i taget).
+  await check('Jämför döljer Visste du?-kortet och visar det igen när jämförelsen lämnas (#4216)', async () => {
+    const mobil = vp.width <= 760;
+    const fp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await fp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await fp.route(u => isFont(u.href), r => r.abort());
+      }
+      await fp.goto(`${BASE}?lang=sv`);
+      await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const syns = () => fp.evaluate(() => {
+        const vis = id => { const e = document.getElementById(id); if (!e || e.hidden) return false; const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && cs.display !== 'none' && e.getClientRects().length > 0; };
+        return { kort: vis('funfact'), flik: vis('ff-tab'), jamfor: document.getElementById('app').classList.contains('comparing') };
+      });
+      await fp.waitForFunction(() => { const f = document.getElementById('funfact'), t = document.getElementById('ff-tab'); return (f && !f.hidden && f.getClientRects().length > 0) || (t && !t.hidden && t.getClientRects().length > 0); }, null, { timeout: T.step });
+      await vantaAnimationer(fp);
+      const fore = await syns();
+      if (!fore.kort && !fore.flik) throw new Error(`Visste du?-kortet syns inte innan jämförelsen: ${JSON.stringify(fore)}`);
+      if (mobil) { await fp.click('#more-toggle'); await fp.waitForSelector('#btn-compare', { state: 'visible', timeout: T.step }); }
+      await fp.click('#btn-compare');
+      await fp.waitForSelector('#compare-bar', { state: 'visible', timeout: T.step });
+      await fp.waitForFunction(() => document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step });
+      const under = await syns();
+      if (under.kort || under.flik) throw new Error(`Visste du?-kortet syns i läget Jämför: ${JSON.stringify(under)}`);
+      // Stegknapparna får inget kort under sig: inget element från kortet ligger i tabbordningen eller svarar på tryck mitt över knapparna
+      const tryck = await fp.evaluate(() => {
+        const play = document.getElementById('btn-play');
+        if (!play) return { ok: true, skal: 'ingen spelknapp' };
+        const r = play.getBoundingClientRect(), el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return { ok: !el?.closest('#funfact, #ff-tab'), skal: el ? `${el.tagName}#${el.id}` : 'inget' };
+      });
+      if (!tryck.ok) throw new Error(`ett kort från Visste du? ligger över stegknapparna i läget Jämför (${tryck.skal})`);
+      await fp.click('#compare-exit');
+      await fp.waitForFunction(() => !document.getElementById('app').classList.contains('comparing'), null, { timeout: T.step });
+      const efter = await syns();
+      if (efter.kort !== fore.kort || efter.flik !== fore.flik) throw new Error(`Visste du?-kortet kom inte tillbaka oförändrat: före ${JSON.stringify(fore)}, efter ${JSON.stringify(efter)}`);
+      return `kort ${fore.kort ? 'öppet' : 'som flik'} före, dolt under jämförelsen, tillbaka efteråt`;
+    } finally { await fp.close(); }
+  });
+
   // #4214: knappen Dölj på Visste du?-kortet hade 4,2:1 (dämpad mässingsbrun text på knappens svagt mörkare fyllning). Provet mäter skriften mot
   // kortets bakgrund med knappens egen fyllning över, och kräver minst 4,5:1.
   await check('Visste du?-kortets knapp Dölj har minst 4,5:1 i kontrast (#4214)', async () => {
