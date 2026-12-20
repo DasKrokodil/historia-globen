@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Historia-globen · Samtidigt-tråden (prototyp)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/proto-samtidigt.css">
+</head>
+<body>
+<!-- PROTOTYP (stora grepp: samtidigheten, 2026-12-20). Inte en del av sidan. Allt innehåll läses ur data/. -->
+<canvas id="globe" aria-label="Jordglob med en tråd mellan platserna som jämförs"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header class="st-head">
+  <div class="st-brand">
+    <a href="index.html" class="st-name">Historia-globen</a>
+    <span class="st-tag">Två platser. Samma tid.</span>
+  </div>
+  <div class="st-year" aria-live="polite"><span id="year-big">–</span></div>
+  <nav class="st-modes" aria-label="Läge">
+    <button type="button" data-mode="trad" aria-pressed="true">Tråden</button>
+    <button type="button" data-mode="gissa" aria-pressed="false">Gissa först</button>
+    <button type="button" data-mode="medan" aria-pressed="false">Medan …</button>
+  </nav>
+  <div class="st-tools">
+    <button type="button" id="btn-vav" class="st-chip" aria-pressed="false" title="Trådarna du har knutit">Din väv <b id="vav-n">0</b></button>
+    <button type="button" id="btn-klass" class="st-chip" aria-pressed="false" title="Större text för projektor">Klassläge</button>
+    <a id="st-full" class="st-chip" href="index.html">Hela globen ↗</a>
+  </div>
+  <span class="st-proto" title="Det här är en prototyp för att känna på idén">Prototyp</span>
+</header>
+
+<section id="track" class="st-track" aria-label="Dubbelspåret: händelserna på var sitt spår, samma tidsaxel">
+  <div class="st-track-status" id="track-status"></div>
+  <div class="st-lanes" id="lanes"
+       role="slider" tabindex="0" aria-label="Året på dubbelspåret" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+    <div class="st-overlap" id="overlap"><span id="overlap-label"></span></div>
+    <div class="st-needle" id="needle"><span id="needle-year"></span></div>
+  </div>
+  <div class="st-axis" id="axis"></div>
+</section>
+
+<section id="card" class="st-card" aria-live="polite"></section>
+
+<script type="module" src="js/proto/samtidigt.js"></script>
+</body>
+</html>
