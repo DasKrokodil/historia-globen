@@ -43,6 +43,8 @@ export function empireStory(group, byId) {
 // Panelens lägen i smal skärm (#239), från minst till störst
 const SHEET = ['closed', 'half', 'full'];
 const narrow = matchMedia('(max-width: 760px)');
+// Surfplatta (#4179, S-16): 761-1100 px, och iPad med pekskärm upp till 1194 px (iPad Pro 11 liggande, 1180 px för iPad Air). Där börjar kortet också hopfällt.
+const tabletStart = matchMedia('(min-width: 761px) and (max-width: 1100px), (pointer: coarse) and (min-width: 761px) and (max-width: 1194px)');
 const HINT_KEY = 'hg-ff-drag-hint'; // "Dra upp för mer" har visats (#310)
 const HINT_MS = 6000;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -202,12 +204,12 @@ export class FunFacts {
   /**
    * Startvyn (#2559): vyn Visste du? visar bara kortet och dess egna händelser, och utan öppet kort vore kartan tom. Kortet öppnas
    * därför på samma villkor som vid Spela: inte sparat, och inte när besökaren själv har öppnat eller fällt ihop kortet (`chosen`).
-   * Vid själva starten (initial) i smal skärm öppnas inget (#3412).
+   * Vid själva starten (initial) i smal skärm och på surfplatta öppnas inget (#3412, #4179).
    */
   openForStart(initial = false) {
     // I smal skärm (högst 760 px) börjar kortet hopfällt (#3412, ändrar punkt 4 i beslutet 2026-12-10 för små skärmar): globen ska synas först,
     // och handtaget visar "Visste du? 1". Det gäller bara själva starten (initial); väljer besökaren vyn Visste du? i Lager öppnas kortet som förut.
-    if (initial && narrow.matches) return false;
+    if (initial && (narrow.matches || tabletStart.matches)) return false; // också surfplatta (#4179): kortet är då en flik som kan fällas ut
     return this.openForPlay();
   }
 

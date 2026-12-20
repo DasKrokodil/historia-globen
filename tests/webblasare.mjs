@@ -3748,6 +3748,56 @@ async function run(browser, vp) {
     }
   });
 
+  // Surfplatta (#4179, S-16): Visste du?-kortet börjar hopfällt (som flik) på iPad, stående och liggande, och går att fälla ut; dator oförändrad
+  await check('surfplatta: Visste du?-kortet börjar hopfällt på iPad och går att fälla ut, dator och mobil som förut (#4179)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const notes = [];
+    for (const [width, height, touch, open] of [[820, 1180, true, false], [1180, 820, true, false], [768, 1024, true, false], [1024, 768, false, false], [1280, 800, false, true]]) {
+      const tctx = await newTestContext(browser, { viewport: { width, height }, deviceScaleFactor: 1, hasTouch: touch, isMobile: touch });
+      const tp = await tctx.newPage();
+      const errs = [];
+      tp.on('pageerror', e => errs.push(e.message));
+      try {
+        // Ett nytt besök: inget eget val för kortet (kontextens startskript låtsas annars att kortet har öppnats)
+        await tp.addInitScript(() => { try { localStorage.removeItem('hg-ff-min'); localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring */ } });
+        if (THREE_LOCAL) {
+          await tp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+          await tp.route(u => isFont(u.href), r => r.abort());
+        }
+        await tp.goto(`${BASE}?ny=4179-${width}x${height}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        if (await tp.isVisible('#intro')) await tp.click('#intro-close');
+        await tp.waitForFunction(() => { const v = e => !e.hidden && e.getClientRects().length > 0; return v(document.getElementById('funfact')) || v(document.getElementById('ff-tab')); }, null, { timeout: T.step });
+        await tp.waitForTimeout(600); // en sen automatisk öppning (om någon fanns) ska hinna synas
+        const st = () => tp.evaluate(() => {
+          const ff = document.getElementById('funfact'), tab = document.getElementById('ff-tab');
+          const vis = e => !!e && !e.hidden && e.getClientRects().length > 0;
+          return { card: vis(ff), tab: vis(tab), coarse: matchMedia('(pointer: coarse)').matches, saved: localStorage.getItem('hg-ff-min'), wide: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > innerWidth };
+        });
+        const s0 = await st();
+        if (open) {
+          if (!s0.card || s0.tab) throw new Error(`${width}×${height}: på dator ska kortet vara öppet vid start: ${JSON.stringify(s0)}`);
+        } else {
+          if (touch && !s0.coarse) throw new Error(`${width}×${height}: provet fick inte pekskärm (pointer: coarse), kan inte pröva iPad-villkoret`);
+          if (s0.card || !s0.tab) throw new Error(`${width}×${height}: kortet ska börja hopfällt som flik på iPad: ${JSON.stringify(s0)}`);
+          if (s0.saved !== null) throw new Error(`${width}×${height}: startläget sparades som ett val: hg-ff-min=${s0.saved}`);
+          await tp.click('#ff-tab');
+          await tp.waitForFunction(() => { const f = document.getElementById('funfact'); return !f.hidden && f.getClientRects().length > 0; }, null, { timeout: T.step });
+          const s1 = await st();
+          if (!s1.card || s1.tab) throw new Error(`${width}×${height}: kortet gick inte att fälla ut: ${JSON.stringify(s1)}`);
+          const lap = await tp.evaluate(() => { const c = document.getElementById('funfact').getBoundingClientRect(), q = document.getElementById('quote-strip'); if (!q || q.hidden) return false; const b = q.getBoundingClientRect(); return c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top; });
+          if (lap) throw new Error(`${width}×${height}: det utfällda kortet ligger över citatraden`);
+        }
+        if (s0.wide) throw new Error(`${width}×${height}: horisontell scroll`);
+        if (errs.length) throw new Error(`${width}×${height}: sidfel: ${errs[0]}`);
+        notes.push(`${width}×${height} ${open ? 'öppet' : 'hopfällt, fälls ut'}`);
+      } finally {
+        await tctx.close();
+      }
+    }
+    return notes.join('; ');
+  });
+
   await check('områden som inte är en stat: mönster, teckenförklaring och faktaruta (#1300)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
     const ap = await context.newPage();
