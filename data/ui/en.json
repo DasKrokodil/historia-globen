@@ -172,6 +172,7 @@
   "top.menu": "Menu",
   "top.explore": "Explore",
   "top.panel": "Meanwhile",
+  "top.events": "Events",
   "top.layers": "Layers",
   "top.compare": "Compare",
   "top.compareTitle": "See two years on the same globe with a slider between them",
@@ -269,7 +270,7 @@
   "panel.filters": "Categories in the list and on the globe",
   "detail.label": "About the event",
   "ff.card": "The “Did you know?” card",
-  "ff.dragHint": "Drag up for more",
+  "ff.dragHint": "Show more",
   "ff.minLabel": "Hide the “Did you know?” card",
   "ff.min": "Hide",
   "common.next": "Next",
@@ -743,7 +744,7 @@
   ],
   "status.noCard": "No “Did you know?” card for this year.",
   "panel.near": "{count} more within {within}",
-  "panel.countNote": "The numbers on the tabs count what is under way and what is close in time. The number on the Meanwhile button counts only what is under way.",
+  "panel.countNote": "The numbers on the tabs count what is under way and what is close in time. The number on the Events button counts only what is under way.",
   "panel.earlier": [
     "{n} year before",
     "{n} years before"
@@ -1857,5 +1858,6 @@
   "detail.audio.means": "means: “{text}”",
   "detail.audio.play": "Listen: {text}",
   "detail.audio.speaker": "Speaker: {speaker}",
-  "detail.audio.file": "File page"
+  "detail.audio.file": "File page",
+  "detail.audio.about": "About the language:"
 }

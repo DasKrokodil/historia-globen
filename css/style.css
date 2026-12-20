@@ -14,6 +14,7 @@
   --qr-dark: #000;         /* QR-kodens mörka moduler (#4185): svart på vitt oavsett tema, annars går koden inte att skanna */
   --qr-light: #fff;        /* QR-kodens botten och tysta zon */
   --brass-deep: #9c7a3c;
+  --focus-ring: #4a2f10;   /* fokusring på ljusa ytor (pergamentkortet Visste du?, faktarutans ljusa ramar), #4212: mörkbrun, 9,3:1 mot --parchment och minst 7,7:1 mot de ljusa kortens bakgrunder; mörka ytor behåller mässingen (--brass, --brass-light) */
   --brass-light: color-mix(in srgb, var(--brass) 70%, #fff); /* ljusare mässing (#e2c897): fokusring, rubrik på epokgrupperna och hovring på fokusknappen (#1471). 11,6:1 mot --night, 10,6:1 mot --night-2 */
   --ocean: #13324a;
   --land: #c8b48a;
@@ -75,7 +76,7 @@
   --print-ink: #111;       /* utskriften av en lektionstur (#738): svart text på vitt papper */
   --print-paper: #fff;
   --print-line: #666;      /* skrivrader och avdelare på papperet */
-  --ff-ink-soft: #7a5a1f;   /* Samtidigt-kortets dämpade bläck på pergament: pilen och "Dra upp för mer" (#310) */
+  --ff-ink-soft: #7a5a1f;   /* Samtidigt-kortets dämpade bläck på pergament: pilen och "Visa mer" (#310) */
   /* Upptäcktsvyn (#101), ritas på lagerbilden: åldrad papperskarta, dimma över det okända och portolanlinjer */
   --discovery-fog: #ddd3b7;          /* dimman över det okända */
   --discovery-ink: #4a3519;          /* bläck: kust, vattenlinjer, "Terra incognita", skraffering, huvudvindar */
@@ -331,6 +332,8 @@ body {
 .help-history-date { display: grid; gap: 6px; margin: 10px 0; font: 400 13px/1.4 var(--f-body); color: var(--parchment); }
 .help-history-date input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid var(--control-line); border-radius: 8px; color: var(--parchment); background: var(--night); color-scheme: dark; font: inherit; }
 .help-history-date input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+/* Ljusa ytor (#4212): mässing på pergament är cirka 1,5:1, men fokusringen ska vara minst 3:1 (WCAG 2.2). Bilderna i kortet (.ff-pic) är mörka och behåller mässingen. */
+:is(.funfact, .frame-egypten, .frame-medeltid, .frame-renassans, .frame-1800-tal) :focus-visible:not(.ff-pic), .ff-tab:focus-visible { outline-color: var(--focus-ring); }
 .jump-date-event::after { content: "›"; flex: none; color: var(--brass); font-size: 16px; }
 .jump-date-event:hover { border-color: var(--brass-deep); }
 @media (max-width: 760px) { .jump-pop.has-date-result .jump-epochs { display: none; } }
@@ -1050,7 +1053,10 @@ body {
   left: var(--gut);
   bottom: 140px;
   width: min(380px, calc(100vw - 32px));
-  background: var(--parchment);
+  /* 99 % täckning i stället för helt ogenomskinligt (#4213): ett ogenomskinligt kort som rullar (overflow-y: auto) fick Chromium att släppa
+     delar av globens canvas bredvid och ovanför kortet. Glöden klipptes av en lodlinje vid kortets högerkant på dator, och på mobil försvann
+     hela klotet ovanför det öppna kortet. Skillnaden mot --parchment syns inte (1 % av nattbakgrunden). */
+  background: color-mix(in srgb, var(--parchment) 99%, transparent);
   color: #22190c;
   border-radius: var(--r);
   padding: 14px 16px 12px;
@@ -1439,6 +1445,9 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
   .app.lesson .tour-question { font-size: 21px; }
 }
 .app.touring .funfact, .app.touring .ff-tab { display: none; }
+/* Jämför (#4216): ett kort i taget, som i månvyn och i turen. Visste du?-kortet och fliken göms medan jämförelsen är öppen (klassen comparing sätts i js/ui/comparebar.js)
+   och kommer tillbaka oförändrade när man lämnar den. visibility: hidden, inte display: kortet behåller sitt läge och sin höjd, och ligger inte kvar i tabbordningen. */
+.app.comparing :is(#funfact, #ff-tab) { visibility: hidden; }
 /* Turkortets Nästa är den enda framåtknappen och Avsluta finns där (#999): pausraden visar bara var i turen man är */
 .app.touring #pause-go { display: none !important; }
 .timebar .time-locked, .timebar .time-locked:hover { opacity: .35; cursor: default; }
@@ -1470,7 +1479,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 /* Tomma rubriker i lektionsläget (#3407, U-10): raderna ovan döljs, men rubriken över dem stod kvar ("För skolan" över ingenting; "Utforska" i mobil, där Samtidigt
    ligger i översta raden och gruppen bara har rubriken kvar). Bara rubriker utan synligt innehåll döljs; "Lär dig", "Anpassa" och "Hjälp projektet" har kvar sina rader. */
 .app.lesson .extra-label:has(+ #btn-teacher) { display: none; }
-.app.lesson .action-group:has(> #ag-explore):not(:has(> #btn-panel)) { display: none; }
+.app.lesson .action-group:has(> #ag-explore):not(:has(> #samtidigt-split)) { display: none; }
 .tour-lesson-end { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--control-line); }
 .tour-lesson-end[hidden] { display: none; }
 .tour-lesson-end-label { margin: 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
@@ -2816,6 +2825,8 @@ details.used-by summary:hover { color: var(--parchment); }
 .audio-translation { color: var(--parchment-dim); }
 .audio-clip audio { display: block; width: 100%; max-width: 100%; height: 36px; margin: 6px 0; }
 .audio-credit { font-size: 12px; }
+.audio-about { font-size: 14px; margin-top: 6px; }
+.audio-about-src { display: block; font-size: 12px; }
 .detail-myth .myth-review { margin-top: 6px; }
 /* Samma krig, andra namn (#2610): ruta med en rad per sida, märkt experiment (text, inte bara färg) */
 .detail-perspectives h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
@@ -3153,7 +3164,7 @@ details.used-by summary:hover { color: var(--parchment); }
     border: solid var(--ff-ink-soft); border-width: 1.5px 0 0 1.5px; transform: rotate(45deg); opacity: .8;
   }
   #funfact.ff-s-full .ff-chev { top: 5px; transform: rotate(225deg); }
-  /* "Dra upp för mer" första gången (funfact.js), försvinner efter första dragningen eller efter några sekunder */
+  /* "Visa mer" första gången (funfact.js; på iPhone SE, 320 px, måste texten rymmas mellan pilen och kortets kant, #4215), försvinner efter första dragningen eller efter några sekunder */
   .ff-drag-hint {
     position: absolute; left: calc(50% + 44px); top: 5px; white-space: nowrap;
     font: 500 10.5px/1 var(--f-mono); letter-spacing: .04em; color: var(--ff-ink-soft);
@@ -5080,3 +5091,40 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
 }
 /* Liggande telefon (#4181): raden ryms inte (platsens karta behöver ytan, #1692); där säger pausens egen text att Spela står still tills Fortsätt */
 @media (max-height: 480px) and (orientation: landscape) { .focus-play-hint { display: none; } }
+
+/* ---------- Samtidigt: en växel och en lista (#4202, beslut 1 i designgranskningen 2026-12-20, ID-01, ID-02, ID-09, MD-05, MD-11, MD-16, TG-13) ----------
+   Samtidigt öppnar listan, Händelser tänder och släcker markörerna. De står ihop som en pillerform med en tunn skiljelinje. Händelser är fylld
+   (det vanliga aria-pressed-utseendet) och har siffran i en mörk bricka när den är på; av är den en vanlig knapp med "av" i en grå ram (#3498).
+   Ordet Händelser syns i bred skärm; i mobil och på surfplatta står bara siffran, och det tillgängliga namnet börjar ändå med ordet. */
+.split-btn { display: inline-flex; align-items: stretch; gap: 2px; }
+.split-btn > .chip-btn:first-child { border-radius: 999px 4px 4px 999px; }
+.split-btn > .chip-btn:last-child { border-radius: 4px 999px 999px 4px; }
+.events-toggle { display: inline-flex; align-items: center; gap: 6px; }
+.events-toggle .count { margin-left: 0; }
+.events-toggle[aria-pressed="true"] .count { background: var(--night); color: var(--brass); }
+.events-toggle.is-waiting { color: var(--parchment-dim); border-color: var(--line); cursor: default; }
+.events-toggle.is-waiting:hover { border-color: var(--line); }
+.events-toggle.is-waiting .count { background: var(--parchment-dim); }
+@media (max-width: 1000px) { .events-toggle .ev-word { display: none; } }
+@media (max-width: 760px) { .split-btn { flex: none; gap: 1px; } .top-actions .split-btn > .chip-btn { padding: 0 8px; } }
+
+/* Förvalet "I bild" i världsdelsflikarna: en tunn ram och en liten etikett i stället för en fylld knapp, så att det inte läses som ett filter (ID-09).
+   Först när besökaren väljer en flik själv fylls den, och då står en bock före namnet så att valet inte bara syns i färg (TG-13). */
+.panel .panel-tab.is-auto[aria-selected="true"] { background: transparent; border: 1.5px solid var(--pn-ink); color: var(--pn-ink); }
+.panel-tab .tab-note { font: 500 12px/1 var(--f-mono); letter-spacing: .02em; margin-left: 2px; padding-left: 8px; border-left: 1px solid currentColor; }
+.panel .panel-tab[aria-selected="true"]:not(.is-auto)::before { content: "✓"; content: "✓" / ""; font-weight: 700; margin-right: -2px; }
+
+/* Panelen som kompakt ark i smal skärm (MD-05): rubrik, världsdelsflikar och en rad, så att globen syns. Handtaget byter till det stora läget. */
+.panel-handle { display: none; }
+@media (max-width: 760px) {
+  .panel-handle { display: block; position: relative; flex: none; width: 100%; height: 28px; margin: 0; padding: 0; background: none; border: 0; color: var(--pn-ink); cursor: pointer; }
+  .panel-handle::after { content: ""; position: absolute; inset: -8px 0; } /* 28 px synligt, 44 px tryckyta */
+  .panel-handle:focus-visible { outline: 2px solid var(--pn-accent); outline-offset: -2px; border-radius: 10px; }
+  .panel-grip { display: block; width: 44px; height: 4px; margin: 8px auto 0; border-radius: 2px; background: color-mix(in srgb, var(--pn-ink) 45%, transparent); }
+  .panel-chev { position: absolute; top: 11px; left: calc(50% + 34px); width: 8px; height: 8px; border: solid currentColor; border-width: 1.5px 0 0 1.5px; transform: rotate(45deg); }
+  .panel[data-size="full"] .panel-chev { top: 7px; transform: rotate(225deg); }
+  .panel[data-size="compact"] :is(.panel-sub, .panel-filterbar, .panel-filters, .panel-count-note) { display: none; }
+  .panel[data-size="compact"] .panel-head { padding: 0 18px 8px; }
+  .panel[data-size="compact"] .panel-head h2 { font-size: 18px; }
+  .panel[data-size="compact"] .panel-head .panel-x { top: -2px; }
+}

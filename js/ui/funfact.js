@@ -45,7 +45,7 @@ const SHEET = ['closed', 'half', 'full'];
 const narrow = matchMedia('(max-width: 760px)');
 // Surfplatta (#4179, S-16): 761-1100 px, och iPad med pekskärm upp till 1194 px (iPad Pro 11 liggande, 1180 px för iPad Air). Där börjar kortet också hopfällt.
 const tabletStart = matchMedia('(min-width: 761px) and (max-width: 1100px), (pointer: coarse) and (min-width: 761px) and (max-width: 1194px)');
-const HINT_KEY = 'hg-ff-drag-hint'; // "Dra upp för mer" har visats (#310)
+const HINT_KEY = 'hg-ff-drag-hint'; // "Visa mer" vid handtaget har visats (#310, ny text #4215)
 const HINT_MS = 6000;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -115,7 +115,7 @@ export class FunFacts {
     // På bred skärm delar faktarutan och kortet samma läsyta (#998). Detta är
     // tillfälligt och ska därför inte skriva över besökarens sparade val ovan.
     this.detailOpen = false;
-    // "Dra upp för mer" vid handtaget första gången panelen visas (#310). Utan lagring visas den varje gång.
+    // "Visa mer" vid handtaget första gången panelen visas (#310). Utan lagring visas den varje gång.
     this.hint = this.root.querySelector('#ff-drag-hint');
     this.hintDone = false; this.hintTimer = 0;
     try { this.hintDone = localStorage.getItem(HINT_KEY) === '1'; } catch { /* utan lagring */ }
@@ -307,7 +307,7 @@ export class FunFacts {
     return out;
   }
 
-  /** Visa "Dra upp för mer" en gång, när panelen syns i smal skärm och kan dras upp. Försvinner av sig själv. */
+  /** Visa "Visa mer" (en etikett som passar både drag och tryck, #4215) en gång, när panelen syns i smal skärm och kan dras upp. Försvinner av sig själv. */
   _maybeHint() {
     if (!this.hint || this.hintDone) return;
     if (!this.hint.hidden) { if (this.sheetState === 'full' || !narrow.matches) this._hideHint(); return; }
