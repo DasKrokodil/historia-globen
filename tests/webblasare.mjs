@@ -3517,6 +3517,33 @@ async function run(browser, vp) {
     } finally { await fp.close(); }
   });
 
+  // #4214: knappen Dölj på Visste du?-kortet hade 4,2:1 (dämpad mässingsbrun text på knappens svagt mörkare fyllning). Provet mäter skriften mot
+  // kortets bakgrund med knappens egen fyllning över, och kräver minst 4,5:1.
+  await check('Visste du?-kortets knapp Dölj har minst 4,5:1 i kontrast (#4214)', async () => {
+    const fp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await fp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await fp.route(u => isFont(u.href), r => r.abort());
+      }
+      await fp.goto(`${BASE}?lang=sv`);
+      await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0 && getComputedStyle(document.getElementById('ff-min')).display !== 'none'; }, null, { timeout: T.step });
+      await vantaAnimationer(fp);
+      const m = await fp.evaluate(() => {
+        const b = document.getElementById('ff-min'), cs = getComputedStyle(b);
+        return { text: b.textContent.trim(), color: cs.color, fill: cs.backgroundColor, card: getComputedStyle(document.getElementById('funfact')).backgroundColor };
+      });
+      const nums = str => (str.match(/-?[\d.]+/g) ?? []).map(Number);
+      const kort = nums(m.card).slice(0, 3), fyll = nums(m.fill), skrift = nums(m.color).slice(0, 3);
+      const botten = blanda(fyll.slice(0, 3), kort, fyll.length > 3 ? fyll[3] : 1);
+      const c = kontrast(skrift, botten);
+      if (c < 4.5) throw new Error(`"${m.text}" (${m.color} mot ${m.fill} över ${m.card}) har kontrasten ${c.toFixed(2)}:1, under 4,5:1`);
+      return `"${m.text}": ${c.toFixed(1)}:1`;
+    } finally { await fp.close(); }
+  });
+
   // #1867 (beslut 2026-11-17): kortet öppnas när besökaren startar uppspelningen med Spela, och inte av något annat som flyttar tiden. Den
   // automatiska öppningen sparas inte som besökarens val (hg-ff-min), ett kort som besökaren stänger står stängt, ett medvetet ihopfällt kort
   // ger ingen paus och ett redan öppet kort förblir öppet.
