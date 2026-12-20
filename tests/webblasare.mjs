@@ -3622,6 +3622,49 @@ async function run(browser, vp) {
     } finally { await fp.close(); }
   });
 
+  // #4212: fokusringen på det ljusa pergamentkortet. Mässing på pergament är cirka 1,5:1, men en fokusmarkering ska vara minst 3:1 (WCAG 2.2).
+  // Provet går med Tab genom kortet, mäter ringens färg mot kortets bakgrund (blandad över nattbilden) och kräver minst 3:1 på varje stopp.
+  await check('Visste du?-kortets fokusring syns på pergamentet, minst 3:1 (#4212)', async () => {
+    const fp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await fp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await fp.route(u => isFont(u.href), r => r.abort());
+      }
+      await fp.goto(`${BASE}?lang=sv`);
+      await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0; }, null, { timeout: T.step });
+      await vantaAnimationer(fp);
+      const rgb = str => (str.match(/-?[\d.]+/g) ?? []).map(Number).slice(0, 3).map(v => (/^color\(/.test(str) ? v * 255 : v));
+      const token = await fp.evaluate(() => { const c = document.createElement('i'); c.style.color = 'var(--focus-ring)'; document.body.append(c); const v = getComputedStyle(c).color; c.remove(); return v; });
+      const pergament = rgb(await fp.evaluate(() => getComputedStyle(document.getElementById('funfact')).backgroundColor));
+      const tokenKontrast = kontrast(rgb(token), pergament);
+      if (tokenKontrast < 7) throw new Error(`--focus-ring (${token}) har kontrasten ${tokenKontrast.toFixed(2)}:1 mot pergamentet, under 7:1`);
+      await fp.evaluate(() => { document.activeElement?.blur?.(); });
+      const stopp = [];
+      for (let i = 0; i < 90 && stopp.length < 12; i++) {
+        await fp.keyboard.press('Tab');
+        const s = await fp.evaluate(() => {
+          const a = document.activeElement;
+          if (!a || !a.closest('#funfact, #ff-tab') || a.classList.contains('ff-pic')) return null; // bilderna är mörka och behåller mässingen
+          const cs = getComputedStyle(a), r = a.getBoundingClientRect();
+          return { namn: a.id || a.className, ring: cs.outlineColor, bredd: parseFloat(cs.outlineWidth), stil: cs.outlineStyle, synlig: a.matches(':focus-visible'), bg: getComputedStyle(a.closest('#funfact, #ff-tab')).backgroundColor, w: r.width };
+        });
+        if (s && !stopp.some(x => x.namn === s.namn)) stopp.push(s);
+      }
+      if (stopp.length < 3) throw new Error(`bara ${stopp.length} stopp med Tab i kortet`);
+      let lagsta = Infinity;
+      for (const s of stopp) {
+        if (!s.synlig || s.stil === 'none' || s.bredd < 2) throw new Error(`fokusringen saknas på ${s.namn}: ${s.stil} ${s.bredd} px`);
+        const c = kontrast(rgb(s.ring), rgb(s.bg));
+        lagsta = Math.min(lagsta, c);
+        if (c < 3) throw new Error(`fokusringen på ${s.namn} (${s.ring} mot ${s.bg}) har kontrasten ${c.toFixed(2)}:1, under 3:1`);
+      }
+      return `${stopp.length} stopp i kortet, lägsta kontrast ${lagsta.toFixed(1)}:1, --focus-ring ${tokenKontrast.toFixed(1)}:1 mot pergamentet`;
+    } finally { await fp.close(); }
+  });
+
   // #4213: med Visste du?-kortet öppet släppte Chromium delar av globens canvas ovanför och bredvid kortet (på dator klipptes glöden av en
   // lodlinje vid kortets högerkant, på mobil försvann klotet ovanför kortet). Orsaken var ett ogenomskinligt kort som rullar. Provet tar en
   // skärmbild med kortet och en utan (kortet dolt med visibility, så att inget flyttar sig), och jämför ytan ovanför kortet: där ska bilderna

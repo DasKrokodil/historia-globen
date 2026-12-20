@@ -14,6 +14,7 @@
   --qr-dark: #000;         /* QR-kodens mörka moduler (#4185): svart på vitt oavsett tema, annars går koden inte att skanna */
   --qr-light: #fff;        /* QR-kodens botten och tysta zon */
   --brass-deep: #9c7a3c;
+  --focus-ring: #4a2f10;   /* fokusring på ljusa ytor (pergamentkortet Visste du?, faktarutans ljusa ramar), #4212: mörkbrun, 9,3:1 mot --parchment och minst 7,7:1 mot de ljusa kortens bakgrunder; mörka ytor behåller mässingen (--brass, --brass-light) */
   --brass-light: color-mix(in srgb, var(--brass) 70%, #fff); /* ljusare mässing (#e2c897): fokusring, rubrik på epokgrupperna och hovring på fokusknappen (#1471). 11,6:1 mot --night, 10,6:1 mot --night-2 */
   --ocean: #13324a;
   --land: #c8b48a;
@@ -331,6 +332,8 @@ body {
 .help-history-date { display: grid; gap: 6px; margin: 10px 0; font: 400 13px/1.4 var(--f-body); color: var(--parchment); }
 .help-history-date input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid var(--control-line); border-radius: 8px; color: var(--parchment); background: var(--night); color-scheme: dark; font: inherit; }
 .help-history-date input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+/* Ljusa ytor (#4212): mässing på pergament är cirka 1,5:1, men fokusringen ska vara minst 3:1 (WCAG 2.2). Bilderna i kortet (.ff-pic) är mörka och behåller mässingen. */
+:is(.funfact, .frame-egypten, .frame-medeltid, .frame-renassans, .frame-1800-tal) :focus-visible:not(.ff-pic), .ff-tab:focus-visible { outline-color: var(--focus-ring); }
 .jump-date-event::after { content: "›"; flex: none; color: var(--brass); font-size: 16px; }
 .jump-date-event:hover { border-color: var(--brass-deep); }
 @media (max-width: 760px) { .jump-pop.has-date-result .jump-epochs { display: none; } }
