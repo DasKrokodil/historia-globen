@@ -203,7 +203,7 @@ test('turerna i data/turer/ följer formatet och pekar på befintliga händelser
 });
 
 test('lektionsturerna har lås, och intervallet har händelser från minst två världsdelar (#795)', () => {
-  for (const id of ['andra-varldskriget', 'vikingatiden-och-varlden']) {
+  for (const id of ['andra-varldskriget', 'vikingatiden-och-varlden', 'vasa-och-varlden']) {
     const t = read(`data/turer/${id}.json`);
     const years = t.lesson?.lock?.years;
     assert.ok(Array.isArray(years), `${id} saknar lesson.lock.years`);
