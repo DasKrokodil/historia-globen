@@ -17,6 +17,7 @@ import { Z } from './registry.js';
 import { ZOOM_LEVELS } from '../ui/zoomlevels.js';
 import { ui } from '../i18n.js';
 import { spanOf } from '../layer-coverage.js';
+import { groupsToPrefetch } from '../area-prefetch.js';
 import { isCapitalPointGroup, activeCapitalPoints, capitalPointSpan, drawRhombus, STATE_R, STATE_FLAT_MIN_PX, STATE_MIN_PX_TOUCH } from '../capital-point.js';
 
 /**
@@ -55,11 +56,14 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
   // bildruta: vid ett långt hopp (till exempel till andra världskriget) kommer över hundra filer nästan samtidigt,
   // och en hel omritning per fil låste sidan i över 20 sekunder utan grafikkort (#692).
   const loads = new Set();
-  const ensure = year => {
+  // Förhämtningens marginal (#4246): runt året hämtas bara rikesgrupper vars tid ligger inom PREFETCH_PAD år (js/area-prefetch.js), så att ett hopp (en
+  // lektion, ett tema, en sökträff) inte hämtar hundratals filer på en gång (Andra världskriget: 274 filer med ±100 år, 156 med ±25).
+  // Under uppspelning är marginalen längre, PLAY_PAD (högsta hastighet 100 år/s), så att filerna hinner komma före året: de hämtas
+  // då steg för steg med tiden, bara de som året närmar sig.
+  const ensure = (year, playing = false) => {
     if (!layer.enabled) return;
-    const pad = 100;
-    for (const g of data.empireGroups) {
-      if (loads.has(g.id) || year < g.from - pad || year > g.to + pad) continue;
+    for (const g of groupsToPrefetch(data.empireGroups, year, playing)) {
+      if (loads.has(g.id)) continue;
       loads.add(g.id);
       loadEmpire(g).then(ps => { layer.add(ps); refreshSoon(); }).catch(err => { console.error(err); loads.delete(g.id); });
     }
@@ -84,7 +88,7 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
       layer.showNames = s.labels.empireNames;
       layer.modernFlags = s.labels.modernFlags ?? true;
       layer.factsGroup = s.factsGroup ?? null; // rikets faktaruta är öppen (#3076): dess huvudstad visas
-      ensure(s.areaYear); // i ett tidsintervall slutåret (#756)
+      ensure(s.areaYear, s.playing); // i ett tidsintervall slutåret (#756)
       if (s.areaView) layer.setView(s.areaView); // den andra tiden i jämförelsen (#3484): zoomnivån nu, utan huvudtidens händelser; huvudtiden sätter sin vy i render.js efter sin update
       const out = views.update(layer, s.view, { year: s.areaYear, playing: s.playing });
       // layer.transition och layer.active är nu vyns egna tills nästa update: den andra tiden ritas direkt efter sin update (render.js)
