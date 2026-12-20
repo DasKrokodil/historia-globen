@@ -2501,6 +2501,9 @@ details.used-by summary:hover { color: var(--parchment); }
   .app:has(.flat-view:not([hidden])) .link-notice { left: var(--gut); transform: none; max-width: calc(100vw - var(--gut) - var(--gut-r) - 78px); }
 }
 .link-notice-text { margin: 0; flex: 1 1 auto; white-space: pre-line; overflow-wrap: anywhere; } /* pre-line: Dela visar länken på en egen rad (#4185) */
+/* Tillbaka till {året} och Starta om turen (#4208): texten får en egen rad och knapparna radbryts under den, så att raden ryms i 400 px */
+.link-notice-card:has(#link-notice-back:not([hidden])) { flex-wrap: wrap; row-gap: 0; }
+.link-notice-card:has(#link-notice-back:not([hidden])) .link-notice-text { flex-basis: 100%; }
 .link-notice-card .link-btn { flex: none; min-height: 32px; font: inherit; white-space: nowrap; }
 @media (max-width: 760px) { .link-notice-card .link-btn { min-height: 44px; } }
 /* Fokusåtgärden samlar uppspelningen i samma rad, så tidsraden inte visar två primära knappar. */
