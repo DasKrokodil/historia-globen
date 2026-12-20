@@ -1,49 +1,28 @@
 {
  "schema": "historia-globen/bildsok-termer@1",
- "anmarkning": "Handskrivna söksträngar för Commons, per händelse-id. Läses av tools/bildkandidater.py (en sträng som börjar med Category: hämtar den kategorin). Bara förslag: licens och motiv kontrolleras av den som läser in bilderna (källpolicyn). Tredje rundan för de sex händelser som fortfarande saknar bild (#2655, #436, #2652).",
+ "anmarkning": "Handskrivna söksträngar för Commons, per händelse-id. Läses av tools/bildkandidater.py (en sträng som börjar med Category: hämtar den kategorin). Bara förslag: licens och motiv kontrolleras av den som läser in bilderna (källpolicyn). Fjärde rundan för de två händelser som fortfarande saknar bild (#2655, #436): Maling och tionde kavalleriet.",
  "termer": {
   "slaget-vid-maling-342-fkr": [
+   "Category:Sun Bin",
+   "Category:Battle of Maling",
+   "Category:Pang Juan",
+   "Category:Art of War by Sun Bin",
+   "Sun Bin Qi general Warring States painting",
    "Sun Bin Pang Juan Maling ambush",
    "Battle of Maling Warring States",
-   "Pang Juan Maling",
-   "Sun Bin Art of War bamboo",
-   "Warring States crossbow Qi Wei"
-  ],
-  "mamlukerna-tar-makten-i-egypten-1250": [
-   "Shajar al-Durr",
-   "Aybak Mamluk sultan",
-   "Baibars Mamluk",
-   "Bahri Mamluks",
-   "Mamluk Sultanate Cairo 13th century",
-   "Seventh Crusade Mansourah Mamluks"
-  ],
-  "haito-ediktet-1876": [
-   "Haitorei sword ban Meiji",
-   "Samurai Meiji period photograph",
-   "Samurai Kusakabe Kimbei",
-   "Katana Meiji period sword",
-   "Samurai topknot Meiji restoration"
+   "Warring States period Qi Wei war illustration",
+   "Maling Road ambush crossbow Sun Bin"
   ],
   "tionde-kavalleriet-bildas-1866": [
-   "10th Cavalry Buffalo Soldiers Remington",
+   "Category:10th Cavalry Regiment (United States)",
+   "Category:Buffalo Soldiers",
+   "Category:Buffalo Soldiers in the American Old West",
+   "Captain Thomas C. Lebo 10th Cavalry Grabill",
+   "10th Cavalry ambulances Trexler",
    "10th Cavalry Regiment 1890s photograph",
-   "Buffalo Soldiers Fort Davis",
-   "Buffalo Soldiers Library of Congress 10th Cavalry",
+   "Buffalo Soldiers 10th Cavalry Library of Congress",
+   "10th Cavalry troopers Fort Concho",
    "Troop 10th Cavalry Montana 1893"
-  ],
-  "yirrkala-barkpetitionerna-1963": [
-   "Yirrkala bark petition",
-   "Yirrkala petition Parliament House Canberra",
-   "Yirrkala church panels Mawalan Marika",
-   "Yolngu bark painting Yirrkala",
-   "Category:Yirrkala, Northern Territory"
-  ],
-  "fere-seyons-triptyk-etiopien": [
-   "Fre Seyon Walters Art Museum",
-   "Fere Seyon Mary Christ Child",
-   "Ethiopian triptych Virgin Mary Child 15th century",
-   "Ethiopian icon Virgin and Child Fre Seyon style",
-   "Category:Fre Seyon"
   ]
  }
 }
