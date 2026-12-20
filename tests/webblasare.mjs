@@ -3533,7 +3533,6 @@ async function run(browser, vp) {
       }
       await fp.goto(`${BASE}?lang=sv`);
       await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-<<<<<<< HEAD
       await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0; }, null, { timeout: T.step });
       await vantaAnimationer(fp);
       const rgb = str => (str.match(/-?[\d.]+/g) ?? []).map(Number).slice(0, 3).map(v => (/^color\(/.test(str) ? v * 255 : v));
@@ -3562,20 +3561,6 @@ async function run(browser, vp) {
         if (c < 3) throw new Error(`fokusringen på ${s.namn} (${s.ring} mot ${s.bg}) har kontrasten ${c.toFixed(2)}:1, under 3:1`);
       }
       return `${stopp.length} stopp i kortet, lägsta kontrast ${lagsta.toFixed(1)}:1, --focus-ring ${tokenKontrast.toFixed(1)}:1 mot pergamentet`;
-=======
-      await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0 && getComputedStyle(document.getElementById('ff-min')).display !== 'none'; }, null, { timeout: T.step });
-      await vantaAnimationer(fp);
-      const m = await fp.evaluate(() => {
-        const b = document.getElementById('ff-min'), cs = getComputedStyle(b);
-        return { text: b.textContent.trim(), color: cs.color, fill: cs.backgroundColor, card: getComputedStyle(document.getElementById('funfact')).backgroundColor };
-      });
-      const nums = str => (str.match(/-?[\d.]+/g) ?? []).map(Number);
-      const kort = nums(m.card).slice(0, 3), fyll = nums(m.fill), skrift = nums(m.color).slice(0, 3);
-      const botten = blanda(fyll.slice(0, 3), kort, fyll.length > 3 ? fyll[3] : 1);
-      const c = kontrast(skrift, botten);
-      if (c < 4.5) throw new Error(`"${m.text}" (${m.color} mot ${m.fill} över ${m.card}) har kontrasten ${c.toFixed(2)}:1, under 4,5:1`);
-      return `"${m.text}": ${c.toFixed(1)}:1`;
->>>>>>> origin/main
     } finally { await fp.close(); }
   });
 
@@ -3591,37 +3576,6 @@ async function run(browser, vp) {
       }
       await fp.goto(`${BASE}?lang=sv`);
       await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0; }, null, { timeout: T.step });
-      await vantaAnimationer(fp);
-      const rgb = str => (str.match(/-?[\d.]+/g) ?? []).map(Number).slice(0, 3).map(v => (/^color\(/.test(str) ? v * 255 : v));
-      const token = await fp.evaluate(() => { const c = document.createElement('i'); c.style.color = 'var(--focus-ring)'; document.body.append(c); const v = getComputedStyle(c).color; c.remove(); return v; });
-      const pergament = rgb(await fp.evaluate(() => getComputedStyle(document.getElementById('funfact')).backgroundColor));
-      const tokenKontrast = kontrast(rgb(token), pergament);
-      if (tokenKontrast < 7) throw new Error(`--focus-ring (${token}) har kontrasten ${tokenKontrast.toFixed(2)}:1 mot pergamentet, under 7:1`);
-      await fp.evaluate(() => { document.activeElement?.blur?.(); });
-      const stopp = [];
-      for (let i = 0; i < 90 && stopp.length < 12; i++) {
-        await fp.keyboard.press('Tab');
-        const s = await fp.evaluate(() => {
-          const a = document.activeElement;
-          if (!a || !a.closest('#funfact, #ff-tab') || a.classList.contains('ff-pic')) return null; // bilderna är mörka och behåller mässingen
-          const cs = getComputedStyle(a), r = a.getBoundingClientRect();
-          return { namn: a.id || a.className, ring: cs.outlineColor, bredd: parseFloat(cs.outlineWidth), stil: cs.outlineStyle, synlig: a.matches(':focus-visible'), bg: getComputedStyle(a.closest('#funfact, #ff-tab')).backgroundColor, w: r.width };
-        });
-        if (s && !stopp.some(x => x.namn === s.namn)) stopp.push(s);
-      }
-      if (stopp.length < 3) throw new Error(`bara ${stopp.length} stopp med Tab i kortet`);
-      let lagsta = Infinity;
-      for (const s of stopp) {
-        if (!s.synlig || s.stil === 'none' || s.bredd < 2) throw new Error(`fokusringen saknas på ${s.namn}: ${s.stil} ${s.bredd} px`);
-        const c = kontrast(rgb(s.ring), rgb(s.bg));
-        lagsta = Math.min(lagsta, c);
-        if (c < 3) throw new Error(`fokusringen på ${s.namn} (${s.ring} mot ${s.bg}) har kontrasten ${c.toFixed(2)}:1, under 3:1`);
-      }
-      return `${stopp.length} stopp i kortet, lägsta kontrast ${lagsta.toFixed(1)}:1, --focus-ring ${tokenKontrast.toFixed(1)}:1 mot pergamentet`;
-    } finally { await fp.close(); }
-  });
-
       await fp.waitForFunction(() => { const f = document.getElementById('funfact'); return f && !f.hidden && f.getClientRects().length > 0 && getComputedStyle(document.getElementById('ff-min')).display !== 'none'; }, null, { timeout: T.step });
       await vantaAnimationer(fp);
       const m = await fp.evaluate(() => {
