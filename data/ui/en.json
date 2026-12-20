@@ -1077,6 +1077,12 @@
     "Close in time: about {n} years apart"
   ],
   "ff.relation.apart": "Comparing distances in time",
+  "ff.gap.approx": "about",
+  "ff.gap.unit": [
+    "year apart",
+    "years apart"
+  ],
+  "ff.ruler.label": "Timeline: when the events took place",
   "ff.sheet.closed": "closed",
   "ff.sheet.half": "half open",
   "ff.sheet.full": "fully open",

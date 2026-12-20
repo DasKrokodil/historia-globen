@@ -3569,6 +3569,82 @@ async function run(browser, vp) {
     } finally { await fp.close(); }
   });
 
+  // #4222: dubbelspåret i Visste du?-kortet (samtidighetslinjalen). Ett band per händelse på en gemensam skala, överlappet tonat, en årstråd
+  // som följer året, den stora siffran ("cirka 100 år isär") bara för "nära i tid" och "tidsavstånd", och bågen på globen som bara lyser när
+  // båda händelserna pågår vid det valda året. På dator och i mobil: inget överlapp i sidled, 400 px utan horisontell scroll, inga konsolfel.
+  await check('Visste du?-kortet: dubbelspåret, den stora siffran och bågen som lyser när båda pågår (#4222)', async () => {
+    const mobile = vp.width <= 760;
+    const fp = await context.newPage();
+    const fpAw = abortWatch(fp);
+    const errs = [];
+    fp.on('pageerror', e => { if (!fpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        await fp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await fp.route(u => isFont(u.href), r => r.abort());
+      }
+      const open = async y => {
+        await fpAw.goto(`${BASE}?ny=4222#y=${y}&l=events,funfacts`);
+        await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await fp.waitForSelector('#funfact:not([hidden])', { timeout: T.load });
+        if (mobile && (await fp.getAttribute('#funfact', 'class')).includes('ff-s-closed')) await fp.click('#ff-handle');
+      };
+      const show = async id => {
+        for (let i = 0; i < 12; i++) {
+          if (await fp.getAttribute('#funfact', 'data-funfact-id') === id) return;
+          if (await fp.isHidden('#ff-next')) break;
+          await fp.click('#ff-next');
+        }
+        if (await fp.getAttribute('#funfact', 'data-funfact-id') !== id) throw new Error(`kortet ${id} visas inte`);
+      };
+      const read = () => fp.evaluate(() => {
+        const ff = document.getElementById('funfact'), ev = ff.querySelector('.ff-events');
+        const box = el => { const r = el?.getBoundingClientRect(); return r ? { x: r.x, w: r.width, y: r.y, h: r.height } : null; };
+        const rows = [...ev.querySelectorAll('.ff-row')];
+        return {
+          ruler: ev.classList.contains('ff-ruler'), rows: rows.length, arcs: ff.dataset.arcs,
+          spans: rows.map(r => box(r.querySelector('.ff-span'))), bars: rows.map(r => box(r.querySelector('.ff-row-bar'))), ruleBox: box(ev.querySelector('.ff-ruler-rows')),
+          overlap: box(ev.querySelector('.ff-overlap')), now: box(ev.querySelector('.ff-now')), nowPct: parseFloat(ev.querySelector('.ff-now')?.style.left), nowLabel: ev.querySelector('.ff-now-label')?.textContent.trim(),
+          gap: ev.querySelector('.ff-gap')?.textContent.replace(/\s+/g, ' ').trim() ?? null, card: box(ff), scroll: document.documentElement.scrollWidth > innerWidth,
+          titles: rows.map(r => r.querySelector('.ff-row-title').textContent.trim()), row0: box(rows[0]),
+        };
+      });
+      // 1. Överlapp (mammut och Cheopspyramiden, "samtidigt"): bågen lyser bara det år pyramiden byggdes (-2599, båda pågår)
+      await open(-2599);
+      await show('mammut-pyramid');
+      let r = await read();
+      if (!r.ruler || r.rows !== 2) throw new Error(`dubbelspåret saknas på mammut-pyramid: ${JSON.stringify({ ruler: r.ruler, rows: r.rows })}`);
+      if (!r.overlap || r.overlap.w < 2) throw new Error('det gemensamma överlappet syns inte');
+      if (r.gap) throw new Error(`"samtidigt" ska inte få en stor siffra: "${r.gap}"`);
+      if (r.arcs !== '1') throw new Error(`bågen ska lysa när båda pågår (-2599) men lyser ${r.arcs}`);
+      for (const [i, s] of r.spans.entries()) {
+        if (!s || s.w < 5 || s.x < r.bars[i].x - 1 || s.x + s.w > r.bars[i].x + r.bars[i].w + 1) throw new Error(`bandet ${i} ligger utanför sitt spår: ${JSON.stringify({ s, bar: r.bars[i] })}`);
+      }
+      if (!r.now || r.now.x < r.ruleBox.x - 1 || r.now.x > r.ruleBox.x + r.ruleBox.w + 1) throw new Error(`årstråden ligger utanför spåret: ${JSON.stringify({ now: r.now, ruleBox: r.ruleBox })}`);
+      if (r.scroll || r.card.x + r.card.w > vp.width + 1) throw new Error(`kortet ger sidled-scroll: ${JSON.stringify({ scroll: r.scroll, card: r.card })}`);
+      for (const b of [...r.spans, r.row0]) if (b && b.x + b.w > r.card.x + r.card.w + 1) throw new Error('en rad går utanför kortet');
+      const x0 = r.nowPct;
+      // 2. Året flyttas före pyramidens år (mammuten pågår, pyramiden inte): tråden rör sig, kortet står kvar, bågen släcks (bara mammuten pågår)
+      await fp.evaluate(h => { location.hash = h; }, '#y=-2500&l=events,funfacts');
+      await fp.waitForFunction(() => document.getElementById('funfact').dataset.arcs === '0', null, { timeout: T.step });
+      r = await read();
+      if (!r.ruler || r.rows !== 2) throw new Error('kortet byttes när året flyttades');
+      if (!(r.nowPct < x0)) throw new Error(`årstråden följde inte året: ${x0} → ${r.nowPct}`);
+      await fp.evaluate(h => { location.hash = h; }, '#y=-2599&l=events,funfacts');
+      await fp.waitForFunction(() => document.getElementById('funfact').dataset.arcs === '1', null, { timeout: T.step });
+      // 3. Nära i tid: den stora siffran med "cirka" (ungefärliga årtal) och inget överlapp mellan alla tre
+      await open(-2500);
+      await show('indus-caral-pyramiden');
+      r = await read();
+      if (!r.gap || !/^cirka\s+100\s+år isär$/.test(r.gap)) throw new Error(`den stora siffran är inte "cirka 100 år isär": ${JSON.stringify(r.gap)}`);
+      if (r.rows !== 3) throw new Error(`tre rader väntades: ${r.rows}`);
+      if (r.scroll) throw new Error('sidled-scroll med den stora siffran');
+      errs.push(...fpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `${r.rows} rader, siffran "${r.gap}", bågen ${mobile ? 'i mobil' : 'på dator'} följer året`;
+    } finally { await fp.close(); }
+  });
+
   // #1867: Samtidigt-kortet heter Visste du? och startar litet. Knappen i verktygsfältet heter fortfarande Samtidigt och räknar pågående
   // händelser; kortets siffra räknar kort. En ny besökare ser globen först: i dator är kortet fliken "Visste du? 4", i mobil en stängd panel
   // med en rad. Ett tryck öppnar kortet, och ett eget val (öppnat eller ihopfällt) kommer tillbaka vid nästa besök. Namnet på fem språk.
