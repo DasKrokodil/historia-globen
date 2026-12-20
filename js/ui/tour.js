@@ -125,7 +125,14 @@ export class TourPlayer {
     });
     this.srcBtn.addEventListener('click', () => { const ids = this.step?.sources ?? []; app.openSources(ids); });
     // Escape i en lektion avslutar inte turen: utgången är "Visa hela globen" i bandet (#795)
-    this.card.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); if (!app.lesson?.active) this.end(); } });
+    // Escape i en tur (#4209): det som ligger överst stängs först (stängregistret i js/surfaces.js tar tangenten före kortet). Ligger inget
+    // ovanpå frågar kortet först ("Tryck Esc igen …", läses upp som status); ett andra Esc inom fem sekunder avslutar turen. Slutkortet avslutas direkt.
+    this.card.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      if (app.lesson?.active) return;
+      this.escapeTour();
+    });
 
     const { timeline } = app;
     // Fortsätt i pausraden och spelknappen: nästa steg. Är det nära i tiden spelas tiden fram dit (change nedan).
@@ -1037,8 +1044,26 @@ export class TourPlayer {
    * lagren och kameran men inte fokus, eftersom fokuset flyttar året och utgången ska behålla lektionens år (#881).
    * takenBy: läget som avslutade turen (till exempel 'fokus'); det tar då över sina egna delar.
    */
+  /** Esc i turens kort (#4209): första trycket frågar, ett andra inom ESC_WINDOW_MS avslutar. */
+  escapeTour() {
+    const hint = document.getElementById('tour-esc-hint');
+    if (this.ending || !hint || this._escArmed) { this.disarmEscape(); this.end(); return; }
+    this._escArmed = true;
+    hint.textContent = ui('tour.escAgain');
+    hint.hidden = false;
+    this._escTimer = setTimeout(() => this.disarmEscape(), 5000);
+  }
+
+  disarmEscape() {
+    clearTimeout(this._escTimer);
+    this._escArmed = false;
+    const hint = document.getElementById('tour-esc-hint');
+    if (hint) { hint.hidden = true; hint.textContent = ''; }
+  }
+
   end({ takenBy = null, done = false } = {}) {
     if (!this.tour) return;
+    this.disarmEscape();
     const { app } = this;
     const wasLesson = !!app.lesson?.active, tourId = this.tour.id;
     const restore = app.store?.leave(['tur', 'lektion'], takenBy) ?? {};

@@ -983,6 +983,7 @@
   "tour.lessonStart": "Starta som lektion",
   "tour.start": "Starta turen",
   "tour.startLabel": "Starta turen: {title}",
+  "tour.escAgain": "Tryck på Esc igen för att avsluta turen.",
   "tour.teacherLinkCopy": "Kopiera lärarlänk",
   "teacher.copyLabel": "Kopiera lärarlänk till lektionen {title}",
   "tour.teacherLinkCopied": "Lärarlänken är kopierad",

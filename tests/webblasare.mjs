@@ -3237,6 +3237,23 @@ async function run(browser, vp) {
     return 'tre svar, Enter svarar, årtal och källor efter svaret, Nästa fråga, Sant eller myt med facit och poäng, en tidsfråga med uträknat avstånd (#846), Ordna i tid med nummer, ångra och facit (#3539) och Sant eller myt med sant påstående (#3540), Escape och fokus tillbaka';
   }
 
+  await check('Esc i en tur frågar först och avslutar först vid ett andra tryck; turkortet är en region med turens namn (#4209)', async () => {
+    await clickView('#btn-tour');
+    await visible('#tour-menu');
+    await startFromMenu(page, 'tre-platser-1325');
+    await visible('#tour-card');
+    const card = await page.evaluate(() => { const c = document.getElementById('tour-card'); return { role: c.getAttribute('role'), name: document.getElementById(c.getAttribute('aria-labelledby'))?.textContent.trim() }; });
+    if (card.role !== 'region' || !card.name) throw new Error(`turkortet saknar roll eller namn: ${JSON.stringify(card)}`);
+    await page.focus('#tour-next');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#tour-esc-hint:not([hidden])', { timeout: T.step });
+    if (!(await page.isVisible('#tour-card'))) throw new Error('första Esc avslutade turen');
+    if (!(await page.textContent('#tour-esc-hint')).trim()) throw new Error('frågan om att avsluta är tom');
+    await page.keyboard.press('Escape');
+    await hidden('#tour-card');
+    return 'första Esc frågar (status), andra avslutar; kortet har role=region och namn';
+  });
+
   await check('en guidad tur går att spela steg för steg och återställer lagren (#47)', async () => {
     // Raderna i gruppen Mina lager (data-group="settings", till exempel Ögonblick #2605 och Behåll mina lager) är inställningar som en tur inte styr
     // (registry.viewLayers), så de räknas inte med: bara lagren som turens steg slår på och av (#2755)
