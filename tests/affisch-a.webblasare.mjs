@@ -131,6 +131,26 @@ for (const size of ['a4', 'a3']) {
 }
 
 // Gråskala: text mot bakgrund ska klara 4,5:1 på luminans (färgen bär ingen information ensam), mätt i utskriftsläget
+await check('utskrift: ingen text är mindre än 8 pt, på alla fem språk (granskningen 2026-12-19, #2582)', async () => {
+  for (const lang of LANGS) {
+    const { page, context } = await open(`?year=1000&lang=${lang}`);
+    await page.emulateMedia({ media: 'print' });
+    const small = await page.evaluate(() => {
+      const out = [];
+      for (const el of document.querySelectorAll('.sheet *')) {
+        if (!el.childNodes.length || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        const pt = parseFloat(cs.fontSize) * 0.75;
+        if (pt < 7.99) out.push(`${el.tagName.toLowerCase()}.${el.className}: ${pt.toFixed(2)} pt`);
+      }
+      return out;
+    });
+    await context.close();
+    assert.deepEqual(small.slice(0, 5), [], `${lang}: text under 8 pt`);
+  }
+});
+
 await check('gråskala: all text har minst 4,5:1 i luminans mot sin bakgrund i utskrift, och inget bärs av färg ensam', async () => {
   const { page, context } = await open('?year=1000&lang=sv');
   await page.emulateMedia({ media: 'print' });
