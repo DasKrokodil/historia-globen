@@ -480,6 +480,9 @@ async function run(browser, vp) {
     await pg.click(`#tour-menu .tour-start-btn[data-tour="${id}"]`);
   };
   const jumpTo = async y => {
+    // På mobil fäller Hoppa till år ner Visste du?-arket (#4203) och det fälls inte upp av sig självt. Kontrollerna som hoppar mellan år förutsätter
+    // att arket står som förut, så hjälpen öppnar det med handtaget igen om det var uppe före hoppet, som en besökare som vill se året.
+    const uppe = await page.evaluate(() => { const ff = document.getElementById('funfact'); return !!ff && !ff.hidden && !ff.classList.contains('ff-s-closed'); });
     await page.click('#year-jump');
     await visible('#jump-input');
     const text = y < 1 ? `${1 - y} f.Kr.` : String(y);
@@ -487,6 +490,7 @@ async function run(browser, vp) {
     await page.press('#jump-input', 'Enter');
     // Stora år visas med språkets tusentalsavgränsare (#1085), så mellanrum räknas inte
     await page.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === v, String(y < 1 ? 1 - y : y), { timeout: T.step });
+    if (uppe && vp.width <= 760 && await page.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-closed'))) await page.evaluate(() => document.getElementById('ff-handle').click());
   };
   // Återställer sidan till det tillstånd Samtidigt-kontrollerna utgår från (#2959): inga öppna ytor och ett år där Samtidigt-kortet har kort att visa.
   // Samtidighetsjakten och Samtidigt-kortet delar sida, och jakten (För lärare) startar alltid på 1500, där datan saknar fun facts, så #funfact
@@ -503,6 +507,8 @@ async function run(browser, vp) {
     if (await page.evaluate(() => document.querySelector('.top-actions')?.classList.contains('more-open')) && await page.isVisible('#more-toggle')) await page.click('#more-toggle', quick).catch(() => {});
     if (await year() !== String(SAMTIDIGT_ÅR)) await jumpTo(SAMTIDIGT_ÅR);
     await page.waitForFunction(() => !location.hash.includes('u='), null, { timeout: T.step });
+    // På mobil fäller en öppnad meny, panel eller dialog ner Visste du?-arket (#4203) och det fälls inte upp av sig självt: hjälpen öppnar det igen, som en besökare med handtaget
+    await page.evaluate(() => { const ff = document.getElementById('funfact'); if (matchMedia('(max-width: 760px)').matches && ff.classList.contains('ff-s-closed')) document.getElementById('ff-handle').click(); });
   };
   // Väntar tills den platta kartan står still (två bilder i rad nästan lika) och sparar den som jämförelsebild.
   const settleFlat = async () => {
@@ -14418,6 +14424,8 @@ async function run(browser, vp) {
     await shot('538-samtidigt-oppet');
     await page.click('#panel-close');
     await hidden('#panel');
+    // Panelen fällde ner Visste du?-arket på mobil (#4203) och det står kvar nere: öppna det med handtaget, som en besökare
+    if (await page.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-closed'))) await page.evaluate(() => document.getElementById('ff-handle').click());
     const next = page.locator('#ff-next');
     if (await next.isHidden()) throw new Error('Samtidigt-kortet saknar Nästa vid ett kort med flera händelser');
     const before = (await page.textContent('#ff-events')).replace(/\s+/g, ' ').trim();
@@ -14492,6 +14500,8 @@ async function run(browser, vp) {
       if (await calm.isChecked()) await calm.evaluate(input => input.click());
       await page.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
       await hidden('#layer-menu');
+      // Lager fällde ner arket (#4203): lämna det uppe som före kontrollen, för kontrollerna som följer
+      if (await page.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-closed'))) await page.evaluate(() => document.getElementById('ff-handle').click());
     }
     await page.keyboard.press('Escape'); // även den tillfälliga återgångsraden städas undan
     return `deterministiskt urval i ${selection.available} världsdelar, högst ${selection.mostRepeated} gånger samma fact på tio tryck; kortet hoppade till förhandsvisade ${expected}`;
