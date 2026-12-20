@@ -1050,7 +1050,10 @@ body {
   left: var(--gut);
   bottom: 140px;
   width: min(380px, calc(100vw - 32px));
-  background: var(--parchment);
+  /* 99 % täckning i stället för helt ogenomskinligt (#4213): ett ogenomskinligt kort som rullar (overflow-y: auto) fick Chromium att släppa
+     delar av globens canvas bredvid och ovanför kortet. Glöden klipptes av en lodlinje vid kortets högerkant på dator, och på mobil försvann
+     hela klotet ovanför det öppna kortet. Skillnaden mot --parchment syns inte (1 % av nattbakgrunden). */
+  background: color-mix(in srgb, var(--parchment) 99%, transparent);
   color: #22190c;
   border-radius: var(--r);
   padding: 14px 16px 12px;
