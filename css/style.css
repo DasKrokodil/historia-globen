@@ -2395,6 +2395,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .focus-state { font: 400 12px/1 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
 .focus-event-count { font: 400 12px/1 var(--f-mono); color: var(--parchment); white-space: nowrap; } /* Händelse n av Y i ett tema (#3650) */
 .focus-event-count[hidden] { display: none; }
+/* Före start i Följ plats (#4181): en rad i läsbar storlek (14 px, ljus text) om hur Spela fungerar; egen rad i fokusraden */
+.focus-play-hint { flex-basis: 100%; text-align: center; font: 400 14px/1.3 var(--f-body); color: var(--parchment); }
+.focus-play-hint[hidden] { display: none; }
 .focus-action {
   font: 600 12px/1 var(--f-mono); color: var(--night); background: var(--brass);
   border: 1px solid var(--brass); border-radius: 999px; padding: 7px 11px; cursor: pointer; white-space: nowrap;
@@ -5043,3 +5046,10 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #year-window-note
   #timeline-legend, #timeline-mark-note, #timeline-scale-note, #year-tip, #scale-switch) { display: none !important; }
 .domain-off, .domain-off:hover { opacity: .45; cursor: not-allowed; }
 .domain-off:focus-visible { opacity: .8; }
+
+/* Följarket (#4181): hjälptexten före start står där pausrutan står, på en egen rad över knapparna */
+@media (max-width: 760px) {
+  .app:is(.folj-plats, .region-view) .focus-bar > .focus-play-hint { grid-column: 1 / -1; grid-row: 2; text-align: left; padding: 0 4px 0 10px; border-left: 2px solid var(--brass); }
+}
+/* Liggande telefon (#4181): raden ryms inte (platsens karta behöver ytan, #1692); där säger pausens egen text att Spela står still tills Fortsätt */
+@media (max-height: 480px) and (orientation: landscape) { .focus-play-hint { display: none; } }

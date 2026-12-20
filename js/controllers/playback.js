@@ -35,6 +35,8 @@ export function createPlayback(app) {
     }
     return focus.type === 'theme' && !scrubbing ? themeSequence(focus.themeEvents) : null;
   };
+  const PLACE_ROLL_MS = 1800; // Följ plats (#4181): så lång tid rullar Spela fram till nästa händelse
+  const placeCalm = () => layers.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const activePlaceSequence = () => layers.pause.theme ? placeSequence(state.focus) : null;
   function nextPlaceEvent(events = activePlaceSequence()) {
     return events?.find(e => !shownStops.has(themeKey(e)) && e.start >= timeline.year) ?? null;
@@ -192,6 +194,9 @@ export function createPlayback(app) {
     const events = placeSequence(state.focus);
     const previous = $('focus-prev-event'), next = $('focus-next-event');
     previous.hidden = next.hidden = !events;
+    // Före start i Följ plats (#4181): säg i läsbar storlek hur Spela fungerar. Syns tills första stoppet har visats.
+    const hint = $('focus-play-hint');
+    if (hint) hint.hidden = !(state.focus?.type === 'place' && activePlaceSequence() && !timeline.playing && !timeline.resumable && shownStops.size === 0);
     // Spola tiden och "Händelse n av Y" (#3650): bara i ett tema
     const isTheme = state.focus?.type === 'theme' && !app.store.active('tur') && !app.store.active('lektion');
     const scrub = $('focus-scrub'), count = $('focus-event-count');
@@ -437,6 +442,28 @@ export function createPlayback(app) {
       // Från slutet (Spela igen), och första Spela när året står efter platsens första händelse (#3563): börja vid den första
       if (timeline.atEnd || firstPlaceEvent(events)) {
         shownStops = new Set();
+        // Följ plats (#4181): Spela rullar i tempo fram till första händelsen i stället för att hoppa dit. Rullningen kan gå bakåt (året ligger
+        // efter första händelsen), så stoppet visas när rullningen är klar. Teman hoppar som förut.
+        if (state.focus?.type === 'place' && !placeCalm() && timeline.year !== events[0].start) {
+          const first = events[0];
+          themeQueue = [];
+          fromFirst = false;
+          const arrived = () => { 
+            if (timeline.playing) return;
+            timeline.removeEventListener('playstate', arrived);
+            if (timeline.year !== first.start || shownStops.size) return; // pausad mitt i rullningen: inget stopp
+            // Efter pause(), som annars tömmer raden som stoppet skriver (pausen skickar playstate innan den rensar raden)
+            setTimeout(() => {
+              if (timeline.playing || timeline.year !== first.start || shownStops.size) return;
+              themeQueue = events.slice(1).filter(event => event.start === first.start);
+              showThemeStop(first);
+            }, 0);
+          };
+          timeline.addEventListener('playstate', arrived);
+          timeline.playTo(first.start, { duration: PLACE_ROLL_MS, byUser: !!e.detail?.byUser });
+          return;
+        }
+        // (lugnt läge: direkt till stoppet som förut)
         themeQueue = events.slice(1).filter(event => event.start === events[0].start);
         stopping = true;
         timeline.year = events[0].start;
@@ -448,8 +475,8 @@ export function createPlayback(app) {
       if (!next) return;
       if (next.start === timeline.year) showThemeStop(next);
       else {
-        const calm = layers.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
-        timeline.playTo(next.start, { duration: calm ? 0 : 350, byUser: !!e.detail?.byUser });
+        // En plats rullar i tempo (#4181): 350 ms blev ett hopp på 3 300 år på en sekund. Teman behåller den korta övergången.
+        timeline.playTo(next.start, { duration: placeCalm() ? 0 : state.focus?.type === 'place' ? PLACE_ROLL_MS : 350, byUser: !!e.detail?.byUser });
       }
       return;
     }
