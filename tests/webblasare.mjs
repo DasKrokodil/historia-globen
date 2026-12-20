@@ -20061,6 +20061,44 @@ async function run(browser, vp) {
     } finally { await dp.close(); }
   });
 
+  // #4211: faktarutans fot är en rad "Källor · Rapportera faktafel" längst ned i kortet, utanför de hopfällda avsnitten; Källor öppnar källregistret.
+  await check('Faktarutans fot: Källor och Rapportera faktafel står på en rad längst ned, och Källor öppnar källregistret (#4211)', async () => {
+    const dp = await context.newPage();
+    const dpAw = abortWatch(dp);
+    const errs = [];
+    dp.on('pageerror', e => { if (!dpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        await dp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await dp.route(u => isFont(u.href), r => r.abort());
+      }
+      await dpAw.goto(`${BASE}?ny=4211#y=-2599`);
+      await dp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await dp.isHidden('#panel')) await dp.click('#btn-panel');
+      await dp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+      const event = await panelEvent(dp, { text: 'Cheopspyramiden' });
+      await event.waitFor({ state: 'visible', timeout: T.step });
+      await event.click();
+      await dp.waitForSelector('#detail .detail-report-row', { state: 'visible', timeout: T.step });
+      const rad = await dp.evaluate(() => {
+        const r = document.querySelector('#detail .detail-report-row'), src = r.querySelector('[data-foot-sources]'), rep = r.querySelector('.report-btn');
+        const a = src?.getBoundingClientRect(), b = rep?.getBoundingClientRect();
+        return { src: src?.textContent.trim(), rep: rep?.textContent.trim(), isDetails: !!r.closest('details'), sammaRad: !!a && !!b && Math.abs(a.top - b.top) < 6, ordning: !!a && !!b && a.left < b.left };
+      });
+      if (!rad.src || /top\.sources/.test(rad.src)) throw new Error(`Källor saknas eller visar en rå nyckel i faktarutans fot: "${rad.src}"`);
+      if (!rad.rep) throw new Error('Rapportera faktafel saknas i faktarutans fot');
+      if (rad.isDetails) throw new Error('foten ligger inne i ett hopfällt avsnitt');
+      if (!rad.sammaRad || !rad.ordning) throw new Error(`Källor och Rapportera faktafel står inte på en rad med Källor först: ${JSON.stringify(rad)}`);
+      await dp.locator('#detail [data-foot-sources]').click();
+      await dp.waitForSelector('#sources-dialog', { state: 'visible', timeout: T.step });
+      await dp.keyboard.press('Escape');
+      await dp.waitForSelector('#sources-dialog', { state: 'hidden', timeout: T.step });
+      errs.push(...dpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `"${rad.src} · ${rad.rep}" på en rad; Källor öppnar källregistret`;
+    } finally { await dp.close(); }
+  });
+
   // #3414 (beslut 6 i #3394): Om projektet är ett eget menyval under Läs mer (hette Lär dig före #3500), med samma texter som överst i Om källorna
   await check('Om projektet: menyvalet under Läs mer öppnar kortet och ersätts av andra paneler (#3414)', async () => {
     const text = sel => page.locator(sel).textContent().then(x => x.replace(/\s+/g, ' ').trim()); // textContent: rubrikerna visas med versaler i CSS

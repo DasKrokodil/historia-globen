@@ -1024,9 +1024,13 @@ body {
 .review-explain { flex: 1 0 100%; order: 1; margin: 0; font: 400 12px/1.4 var(--f-body); color: var(--card-dim, var(--parchment-dim)); }
 .detail-actions .report-btn { order: 2; }
 /* Rapportera faktafel under raden Källor, utanför det hopfällda avsnittet (#3405, U-15) */
-.detail-report-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+.detail-report-row { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 8px; }
+.detail-foot-sources { font-size: 12px; color: var(--card-dim, var(--parchment-dim)); }
+.detail-foot-sources:hover { color: var(--card-accent, var(--brass)); }
+.detail-foot-sep { color: var(--card-dim, var(--parchment-dim)); opacity: .6; }
+.detail-report-row .report-btn { margin-left: 0; }
 /* Mobil: tryckytan (::after) får inte flyttas upp över raden Källor ovanför; regeln för alla knappar i faktarutan (#1309) sätter också en transform */
-@media (max-width: 760px) { #detail .detail-report-row .report-btn::after { transform: none; } }
+@media (max-width: 760px) { #detail .detail-report-row :is(.report-btn, .detail-foot-sources)::after { transform: none; } }
 .review-help {
   flex: 1 0 100%; order: 9; box-sizing: border-box; margin: 2px 0 0; padding: 6px 10px 4px;
   border-left: 2px solid var(--card-accent, var(--brass)); border-radius: 0 6px 6px 0;
@@ -3663,8 +3667,8 @@ details.used-by summary:hover { color: var(--parchment); }
   /* (i) och Rapportera faktafel: 44 px tryckyta utan att ytorna går in i varandra när raden bryts */
   #detail .detail-actions { min-height: 44px; gap: 22px 10px; }
   #detail .review-explain { margin-top: -12px; }
-  #detail .report-btn { position: relative; padding: 10px 0; }
-  #detail .report-btn::after { content: ""; position: absolute; inset: -6px -4px; }
+  #detail :is(.report-btn, .detail-foot-sources) { position: relative; padding: 10px 0; }
+  #detail :is(.report-btn, .detail-foot-sources)::after { content: ""; position: absolute; inset: -6px -4px; }
   #detail[data-sheet="full"], #detail.sheet-dragging { max-height: calc(100dvh - var(--ff-b) - 72px - env(safe-area-inset-top, 0px)); z-index: var(--z-band); }
   /* Under en tur (och i lektionsläget) öppnas faktarutan ovanpå turkortet (--z-turkort), annars täcker kortet rubrik, handtag och Stäng (#862, F7). Lektionsbandet (--z-band) ligger kvar överst. */
   .app.touring #detail { z-index: var(--z-kort-over-tur); }
