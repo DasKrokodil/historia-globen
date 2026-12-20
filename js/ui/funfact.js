@@ -348,8 +348,11 @@ export class FunFacts {
     this.root.classList.toggle('ff-has-pics', !!shown.length);
     this.root.classList.remove('ff-sym');
     if (!withImg.length && kind === 'war' && evs.length) return this._renderSymbol(evs[0]);
-    if (!shown.length) { this.pics.innerHTML = ''; return; }
+    if (!shown.length) { this.pics.innerHTML = ''; this.pics.classList.remove('ff-hero-2', 'ff-hero-3'); return; }
     this.pics.style.setProperty('--n', shown.length);
+    // Större bild först (#4264): den första riktiga bilden får mer av raden än de övriga (bredden sätts i CSS), samma radhöjd i smal skärm.
+    // Bara en bild som redan finns; en reservruta eller en ensam bild (som redan fyller raden) görs inte större.
+    for (const n of [2, 3]) this.pics.classList.toggle(`ff-hero-${n}`, shown.length === n && !!shown[0].image);
     this.pics.innerHTML = shown.map(e => {
       const st = styleFor(e, this.styles), img = e.image, reserve = !img;
       const icon = e.icon || CAT_ICON[e.category] || 'star';
@@ -376,6 +379,7 @@ export class FunFacts {
     const year = formatYear(e.start);
     this.pics.hidden = false;
     this.root.classList.add('ff-sym');
+    this.pics.classList.remove('ff-hero-2', 'ff-hero-3');
     this.pics.style.setProperty('--n', 1);
     this.pics.innerHTML = `<button type="button" class="ff-pic ff-symbol ff-reserve frame-${st.frame}" data-id="${esc(e.id)}" aria-label="${esc(`${category}, ${year}, ${t(e.title)}: ${ui('ff.readMoreAbout', { title: t(e.title) })}`)}" style="--ff-reserve-color:${esc(CAT[e.category]?.color || 'var(--brass)')}">
       <span class="ff-reserve-top" aria-hidden="true"><img class="ff-reserve-icon" src="img/icons/${esc(icon)}.svg" alt="" width="40" height="40"><span class="ff-reserve-year">${esc(year)}</span></span>

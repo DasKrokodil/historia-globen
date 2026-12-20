@@ -3645,6 +3645,43 @@ async function run(browser, vp) {
     } finally { await fp.close(); }
   });
 
+  // #4264: den första riktiga bilden i Visste du?-kortet får mer av bildraden än de övriga (tre delar mot två), samma radhöjd för alla bilder
+  // i raden, och i smal skärm blir raden inte högre än förut (74 px, 52 px i halvt läge, 120 px i helt läge). Inga nya bilder: samma filer som förut.
+  await check('Visste du?-kortet: den första bilden är större än de övriga och bilderna ligger inom kortet (#4264)', async () => {
+    const mobile = vp.width <= 760;
+    const fp = await context.newPage();
+    const fpAw = abortWatch(fp);
+    const errs = [];
+    fp.on('pageerror', e => { if (!fpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        await fp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await fp.route(u => isFont(u.href), r => r.abort());
+      }
+      await fpAw.goto(`${BASE}?ny=4264#y=-2599&l=events,funfacts`);
+      await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await fp.waitForSelector('#funfact:not([hidden])', { timeout: T.load });
+      if (mobile && (await fp.getAttribute('#funfact', 'class')).includes('ff-s-closed')) await fp.click('#ff-handle');
+      for (let i = 0; i < 12 && await fp.getAttribute('#funfact', 'data-funfact-id') !== 'mammut-pyramid'; i++) { if (await fp.isHidden('#ff-next')) break; await fp.click('#ff-next'); }
+      if (await fp.getAttribute('#funfact', 'data-funfact-id') !== 'mammut-pyramid') throw new Error('kortet mammut-pyramid visas inte');
+      await fp.waitForSelector('#funfact .ff-pic img', { timeout: T.load });
+      const r = await fp.evaluate(() => {
+        const pics = [...document.querySelectorAll('#funfact .ff-pics .ff-pic')].map(b => { const x = b.getBoundingClientRect(); return { w: x.width, h: x.height, img: !!b.querySelector('img:not(.ff-reserve-icon)') }; });
+        const card = document.getElementById('funfact').getBoundingClientRect();
+        return { pics, card: { w: card.width }, scroll: document.documentElement.scrollWidth > innerWidth };
+      });
+      if (r.pics.length !== 2 || !r.pics.every(p => p.img)) throw new Error(`två bilder väntades: ${JSON.stringify(r.pics)}`);
+      const [a, b] = r.pics;
+      if (!(a.w > b.w * 1.3)) throw new Error(`den första bilden är inte större: ${a.w} mot ${b.w}`);
+      if (Math.abs(a.h - b.h) > 1) throw new Error(`bilderna har olika höjd: ${a.h} och ${b.h}`);
+      if (mobile && a.h > 121) throw new Error(`bildraden är högre än förut i smal skärm: ${a.h} px`);
+      if (r.scroll) throw new Error('sidled-scroll med den större bilden');
+      errs.push(...fpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `första bilden ${Math.round(a.w)} px mot ${Math.round(b.w)} px, raden ${Math.round(a.h)} px hög ${mobile ? 'i mobil' : 'på dator'}`;
+    } finally { await fp.close(); }
+  });
+
   // #1867: Samtidigt-kortet heter Visste du? och startar litet. Knappen i verktygsfältet heter fortfarande Samtidigt och räknar pågående
   // händelser; kortets siffra räknar kort. En ny besökare ser globen först: i dator är kortet fliken "Visste du? 4", i mobil en stängd panel
   // med en rad. Ett tryck öppnar kortet, och ett eget val (öppnat eller ihopfällt) kommer tillbaka vid nästa besök. Namnet på fem språk.
