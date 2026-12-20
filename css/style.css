@@ -1150,6 +1150,7 @@ body {
 .ff-gap-n { font: 400 26px/1 var(--f-display); color: var(--ff-brass-deep); }
 .ff-gap-approx, .ff-gap-unit { font: 500 12px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ff-ink-soft); }
 .ff-gap-approx:empty { display: none; }
+.ff-distance { margin: 3px 0 0; font: 500 12px/1.3 var(--f-mono); letter-spacing: .06em; color: var(--ff-ink-soft); }
 @media (prefers-reduced-motion: reduce) { .ff-now { transition: none; } }
 @media (max-width: 760px) {
   .ff-gap { margin-top: 2px; }

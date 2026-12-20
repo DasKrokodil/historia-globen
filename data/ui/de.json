@@ -1082,6 +1082,7 @@
     "Jahr auseinander",
     "Jahre auseinander"
   ],
+  "ff.distance": "etwa {n} km zwischen den Orten",
   "ff.ruler.label": "Zeitspur: wann die Ereignisse stattfanden",
   "ff.sheet.closed": "geschlossen",
   "ff.sheet.half": "halb offen",

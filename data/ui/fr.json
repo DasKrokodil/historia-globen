@@ -1082,6 +1082,7 @@
     "an d’écart",
     "ans d’écart"
   ],
+  "ff.distance": "environ {n} km entre les lieux",
   "ff.ruler.label": "Frise : quand les événements ont eu lieu",
   "ff.sheet.closed": "fermé",
   "ff.sheet.half": "à moitié ouvert",
