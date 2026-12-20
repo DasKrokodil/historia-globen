@@ -167,6 +167,8 @@ export class FunFacts {
 
   /** themeIds: händelserna i temat man följer (#398), eller null. Då visas bara kort vars händelser alla ingår i temat. */
   update(year, filters, themeIds = null) {
+    this.year = year;
+    this._moveRuler();
     this._prepareSurprise();
     // Rikets berättelse hör till fokusläget och visas även när Samtidigt-lagret är av, först i kortet
     const story = this.story.filter(f => year >= f.show[0] && year <= f.show[1] && isVisibleReview(f.review));
@@ -437,6 +439,46 @@ export class FunFacts {
       + `<span class="ff-persp-calc"><b>${esc(ui('ff.perspective.calc'))}</b> ${esc(ui('ff.perspective.calcLine', { big: `${num(c.big.value)}\u00a0${t(c.big.unit)}`, small: `${num(c.small.value)}\u00a0${t(c.small.unit)}`, ratio: num(c.rounded) }))}</span>`;
   }
 
+  /**
+   * Prototyp observatoriet: samtidighetslinjalen. Varje händelse i kortet får en rad med namn, plats och tid, och ett band som
+   * visar när den pågick. En mässingslinje genom alla rader står på året som visas. Allt räknas ur händelsernas start och slut
+   * i data/events.json; inget skrivs för hand. Långa händelser klipps vid linjalens kant och får en tonad ände.
+   */
+  _rulerHtml(evs) {
+    const spans = evs.map(e => [e.start, Number.isFinite(e.end) ? e.end : e.start]);
+    let lo = Math.min(...spans.map(s => s[0])), hi = Math.max(...spans.map(s => s[1]));
+    const y = Number.isFinite(this.year) ? this.year : lo;
+    if (hi - lo > 600) { lo = Math.max(lo, y - 300); hi = Math.min(hi, y + 300); }
+    lo = Math.min(lo, y); hi = Math.max(hi, y);
+    const pad = Math.max(8, Math.round((hi - lo) * 0.08));
+    lo -= pad; hi += pad;
+    this._range = [lo, hi];
+    const pct = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
+    const rows = evs.map((e, i) => {
+      const [a, b] = spans[i];
+      const l = pct(a), r = pct(b), w = Math.max(0, r - l);
+      const cls = `ff-span${a < lo ? ' cut-l' : ''}${b > hi ? ' cut-r' : ''}${w < 1.2 ? ' is-point' : ''}`;
+      const place = e.place ? t(e.place) : '';
+      return `<button type="button" class="ff-row" data-id="${esc(e.id)}" style="--c:${esc(CAT[e.category]?.color || 'var(--brass)')}">
+        <span class="ff-row-head"><span class="ff-row-title">${esc(t(e.title))}</span><span class="ff-row-when">${esc(formatEventTime(e))}</span></span>
+        ${place ? `<span class="ff-row-place">${esc(place)}</span>` : ''}
+        <span class="ff-row-bar" aria-hidden="true"><i class="${cls}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%"></i></span>
+      </button>`;
+    }).join('');
+    return `<div class="ff-ruler-rows">${rows}<span class="ff-now" aria-hidden="true"><span class="ff-now-label"></span></span></div>
+      <div class="ff-ruler-axis" aria-hidden="true"><span>${esc(formatYear(Math.round(lo)))}</span><span>${esc(formatYear(Math.round(hi)))}</span></div>`;
+  }
+
+  /** Flyttar årslinjen i linjalen när året ändras utan att kortet byts. */
+  _moveRuler() {
+    const now = this.events?.querySelector('.ff-now');
+    if (!now || !this._range || !Number.isFinite(this.year)) return;
+    const [lo, hi] = this._range;
+    const p = Math.max(0, Math.min(100, (this.year - lo) / (hi - lo) * 100));
+    now.style.left = `${p}%`;
+    now.querySelector('.ff-now-label').textContent = formatYear(this.year);
+  }
+
   _show() {
     const f = this.active[this.index];
     // I smal skärm är det ihopfällda kortet en stängd panel, inte en flik (#239)
@@ -469,8 +511,17 @@ export class FunFacts {
       // Källorna ligger i källregistret, som laddas vid första behov (#337): kortet ritas om när det har kommit
       needDetails([], { sources: true })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
     } else this.text.textContent = t(f.text);
+    const ruler = !story && f.kind !== 'perspective' && f.kind !== 'war' && evs.length >= 1 && evs.length <= 4 ? this._rulerHtml(evs) : '';
+    if (ruler) {
+      this.events.innerHTML = ruler;
+      this.events.classList.add('ff-ruler');
+      for (const b of this.events.querySelectorAll('.ff-row')) b.addEventListener('click', () => this.onSelect(b.dataset.id));
+      this._moveRuler();
+    } else {
+    this.events.classList.remove('ff-ruler');
     this.events.innerHTML = evs.map(e => `<button type="button" class="ff-chip" data-id="${esc(e.id)}">${e.image ? `<img class="ff-thumb" src="${esc(e.image.file)}" alt="" loading="lazy">` : `<span class="dot" style="background:${CAT[e.category]?.color}"></span>`}${f.kind === 'war' ? `<span class="ff-year">${esc(formatYear(e.start))}</span>` : ''}${esc(t(e.title))}</button>`).join('');
     for (const b of this.events.querySelectorAll('.ff-chip')) b.addEventListener('click', () => this.onSelect(b.dataset.id));
+    }
     const rv = REVIEW[f.review] ?? REVIEW.draft;
     this.review.className = `review-badge ${rv.cls}`;
     const subject = story ? (f.vanished ? 'Landet' : f.area ? 'Området' : 'Riket') : f.kind === 'war' ? 'Kriget' : 'Fun facten';

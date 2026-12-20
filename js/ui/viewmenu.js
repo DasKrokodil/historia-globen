@@ -4,7 +4,8 @@
 // grupperna står i sidhuvudet (CSS: .more-menu är display: contents), med Mer som en liten egen meny.
 // Knapparna själva sköts av sina egna moduler; den här filen öppnar och stänger menyn, flyttar Samtidigt ut ur
 // gruppen i smal skärm och skickar fokus till Meny när en knapp som ligger i den stängda menyn ska få fokus.
-const narrow = matchMedia('(max-width: 760px)');
+// Prototyp observatoriet: Meny är den enda menyn på alla bredder, så att globen får vara ensam på scenen
+const narrow = matchMedia('(min-width: 0px)');
 
 export class ViewMenu {
   /** toggle: knappen Meny. menu: panelen. keep: knappen som står kvar i sidhuvudet i smal skärm (Samtidigt). */
@@ -62,6 +63,7 @@ export class ViewMenu {
 
   /** Samtidigt står bredvid Meny i smal skärm och i gruppen Utforska i datorn. */
   place() {
+    return; // Prototyp observatoriet: Samtidigt ligger kvar i menyn under Utforska
     if (!this.keep) return;
     const had = document.activeElement === this.keep;
     if (narrow.matches) { if (this.keep.nextElementSibling !== this.toggle) this.toggle.before(this.keep); }

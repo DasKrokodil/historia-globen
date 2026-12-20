@@ -448,7 +448,7 @@ export class Globe {
     this._applyView();
     // I smal, stående skärm (#361) får klotet nästan hela bredden (marginal cirka 5 procent i stället för 32),
     // eftersom bredden är det som begränsar. Datorn och liggande skärmar är som förut.
-    const k = w <= 760 && this.camera.aspect < 1 ? 1.1 : 1.32;
+    const k = w <= 760 && this.camera.aspect < 1 ? 1.06 : 1.25; // prototyp observatoriet: större glob, scenen
     // Ur den vanliga globens synfält, inte kamerans: i regionvyn är synfältet smalare, och zoomen ska betyda samma sak (#1644)
     const fit = R * k / Math.tan(BASE_FOV / 2 * DEG);
     this.baseDist = this.camera.aspect < 1 ? fit / this.camera.aspect : fit;
