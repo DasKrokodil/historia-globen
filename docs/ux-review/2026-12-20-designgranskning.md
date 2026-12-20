@@ -260,6 +260,8 @@ För varje fråga står först skälen för användarnas eller benchmarkens linj
 
 ## Beslut DasKrokodil behöver ta
 
+**DasKrokodil sa ja till alla tio 2026-12-20.** Besluten blev issue #4202–#4211 och felen issue #4212–#4216. Se [beslutsfilen](../beslut/2026-12-20-designgranskning-tio-beslut.md).
+
 1. **Ska Samtidigt delas upp i en växel som tänder och släcker markörerna och en panel för listan?** Rekommendation: **ja** (punkt 1).
 2. **Ska Händelser vara på redan när sidan öppnas?** Det ändrar startvalet från 2026-12-10. Rekommendation: **nej, inte nu.** Gör först punkt 1 och se i nästa användartest om globen fortfarande upplevs som tom.
 3. **Ska turkortet och faktarutan ligga som en panel till höger när telefonen ligger ned?** Rekommendation: **ja** (punkt 4).
