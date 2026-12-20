@@ -1,0 +1,106 @@
+{
+ "steps": [
+  [
+   "Visste du?",
+   true,
+   true
+  ],
+  [
+   "tur",
+   true
+  ],
+  [
+   "tur",
+   true
+  ],
+  [
+   "tur",
+   true
+  ],
+  [
+   "tur",
+   true
+  ],
+  [
+   "lektion (adress #t=andra-varldskriget&m=lektion)",
+   true
+  ],
+  [
+   "lektion (adress #t=andra-varldskriget&m=lektion)",
+   true
+  ],
+  [
+   "lektion (adress #t=andra-varldskriget&m=lektion)",
+   true
+  ],
+  [
+   "sök (Fokus)",
+   true
+  ],
+  [
+   "sök (Fokus)",
+   "ingen sökruta: locator.fill: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('in"
+  ],
+  [
+   "Platt vy",
+   true
+  ],
+  [
+   "Platt vy",
+   true
+  ],
+  [
+   "dela",
+   true
+  ],
+  [
+   "förslagsformulär (öppnas, skickas ej)",
+   true
+  ],
+  [
+   "förslagsformulär (öppnas, skickas ej)",
+   {
+    "hidden": false,
+    "ts": true,
+    "iframes": []
+   }
+  ]
+ ],
+ "console": [
+  {
+   "flow": "sidladdning",
+   "type": "warning",
+   "text": "[.WebGL-0x2c6c019d2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  },
+  {
+   "flow": "sidladdning",
+   "type": "warning",
+   "text": "[.WebGL-0x2c6c019d2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  },
+  {
+   "flow": "sidladdning",
+   "type": "warning",
+   "text": "[.WebGL-0x2c6c019d2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  },
+  {
+   "flow": "sidladdning",
+   "type": "warning",
+   "text": "[.WebGL-0x2c6c019d2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "warning",
+   "text": "No available adapters."
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "error",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "flow": "förslagsformulär (öppnas, skickas ej)",
+   "type": "warning",
+   "text": "[Cloudflare Turnstile] Error: 110200."
+  }
+ ]
+}
