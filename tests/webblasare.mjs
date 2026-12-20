@@ -24581,6 +24581,8 @@ async function run(browser, vp) {
       intro: { dialog: true, oppna: p => klick(p, '#btn-intro'), stang: '#intro-close', kryss: true },
       quiz: { dialog: true, oppna: async p => { await lärare(p); await p.click('#teacher-quiz'); }, stang: '#quiz-close', kryss: true },
       feedback: { dialog: true, oppna: async p => { await klick(p, '#btn-help'); await p.click('#help-feedback'); }, stang: '#fb-close', kryss: true },
+      // Förvarningen före tema och tur om Förintelsen (#4183) saknade recept när den kom in; Tillbaka är dess stängsätt (Esc gör detsamma)
+      'content-warning': { dialog: true, oppna: p => p.evaluate(h => window[h].app.contentWarning.ask('forintelsen', {}), '__stangregler'), stang: '#content-warning-back' },
       // QR-kod och länk i lektionsläget (#4185): öppnas med länken till vyn som den står
       qr: { dialog: true, oppna: p => p.evaluate(h => window[h].app.showQr(), '__stangregler'), stang: '#qr-close' },
       moon: { dialog: true, oppna: async p => {
