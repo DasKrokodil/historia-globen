@@ -205,6 +205,35 @@
       }
     },
     {
+      "id": "samtidighetsjakten-1869",
+      "kind": "hunt",
+      "lesson": "tag-kanaler-och-emigranter",
+      "year": 1869,
+      "window": 0,
+      "count": 3,
+      "title": {
+        "sv": "Samtidighetsjakten: år 1869",
+        "en": "The same-time hunt: the year 1869",
+        "de": "Die Gleichzeitigkeitsjagd: das Jahr 1869",
+        "es": "La caza de la simultaneidad: el año 1869",
+        "fr": "La chasse au même moment : l’année 1869"
+      },
+      "task": {
+        "sv": "Hitta tre händelser i tre olika världsdelar som pågick år 1869. Öppna en händelse på globen eller i Samtidigt och tryck på Lägg till i jakten.",
+        "en": "Find three events on three different continents that were going on in 1869. Open an event on the globe or in Meanwhile and press Add to the hunt.",
+        "de": "Finde drei Ereignisse auf drei verschiedenen Kontinenten, die im Jahr 1869 stattfanden. Öffne ein Ereignis auf dem Globus oder unter Gleichzeitig und drücke auf Zur Jagd hinzufügen.",
+        "es": "Encuentra tres acontecimientos en tres continentes distintos que tuvieron lugar en 1869. Abre un acontecimiento en el globo o en Al mismo tiempo y pulsa Añadir a la caza.",
+        "fr": "Trouve trois événements sur trois continents différents qui ont eu lieu en 1869. Ouvre un événement sur le globe ou dans Au même moment et appuie sur Ajouter à la chasse."
+      },
+      "reflection": {
+        "sv": "Dina tre händelser pågick år 1869, i tre olika världsdelar. Hade de något med resor, handel eller meddelanden att göra? Titta i faktarutan och i källorna nedan.",
+        "en": "Your three events were going on in 1869, on three different continents. Did they have anything to do with travel, trade or messages? Look at the fact box and the sources below.",
+        "de": "Deine drei Ereignisse fanden im Jahr 1869 auf drei verschiedenen Kontinenten statt. Hatten sie etwas mit Reisen, Handel oder Nachrichten zu tun? Sieh dir das Faktenfeld und die Quellen unten an.",
+        "es": "Tus tres acontecimientos tuvieron lugar en 1869, en tres continentes distintos. ¿Tenían algo que ver con viajes, comercio o mensajes? Mira la ficha y las fuentes de abajo.",
+        "fr": "Tes trois événements ont eu lieu en 1869, sur trois continents différents. Avaient-ils un rapport avec les voyages, le commerce ou les messages ? Regarde la fiche et les sources ci-dessous."
+      }
+    },
+    {
       "id": "samtidighetsjakten-1350",
       "kind": "hunt",
       "lesson": "stockholm-hansan-och-varlden",

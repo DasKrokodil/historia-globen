@@ -9,9 +9,9 @@
 // läge (controllers/render.js, placeHints), aldrig i tur, lektion eller intervall. Följer man platsen (Fokus, regionvyn) öppnar ett tryck
 // på den kortet igen (#1791). Ett tryck som träffar en
 // händelsemarkör, en väg eller en religion hanteras som förut (main.js) och kommer aldrig hit.
-import { loadPlaces, isVisibleReview, t } from '../model.js';
-import { placeAt, placeEvents, placeBounds } from '../place-geo.js';
-import { showPlaceCard, visibleEvents, ensurePlaceFacts, isBareCountry } from '../focus/place.js';
+import { loadPlaces, t } from '../model.js';
+import { placeAt, placeBounds } from '../place-geo.js';
+import { showPlaceCard, visibleEvents, warmVisibleEvents, ensurePlaceFacts, isBareCountry } from '../focus/place.js';
 import { ui } from '../i18n.js';
 import { say } from '../ui/status.js';
 import { createPlacesHere } from '../ui/places-here.js';
@@ -41,8 +41,9 @@ export function createPlaces(app) {
     const next = loadPlaces();
     if (next !== request) {
       request = next;
-      loading = request.then(list => {
-        cards = list.filter(p => placeEvents(p, data.events).some(e => isVisibleReview(e.review)) || isBareCountry(p, []));
+      loading = request.then(async list => {
+        await warmVisibleEvents(list, data.events); // i omgångar, så att sidan inte fryser (#4245); visibleEvents svarar sedan ur minnet
+        cards = list.filter(p => visibleEvents(p, data.events).length > 0 || isBareCountry(p, []));
         layer.cards = cards;
         app.compare?.invalidate(); // jämförelsens andra bild ritas om när platsernas gränser har laddats (#3485)
         if (state.labels?.placeHints && cards.length) app.refresh();
