@@ -50,6 +50,7 @@ test('chipsens av-läge syns inte bara med genomskinlighet, och chipsen är mins
 });
 
 test('Visste du?-kortet behåller pergamentet och stängknapparna i andra kort är orörda', () => {
-  assert.match(css, /\.funfact \{[^}]*background: var\(--parchment\)/);
+  // Pergamentet kan vara 99 % täckande (color-mix, #4213) så länge det är --parchment som blandas.
+  assert.match(css, /\.funfact \{[^}]*background: (?:var\(--parchment\)|color-mix\(in srgb, var\(--parchment\) 99%, transparent\))/);
   assert.doesNotMatch(css, /\n\.panel-x \{[^}]*--pn-/, 'bara .panel .panel-x ändras');
 });
