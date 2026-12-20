@@ -73,9 +73,11 @@ test('nutida referens för kroppskonturerna har källa, text på fem språk och 
   assert.equal(r.height.drawn, (r.height.women + r.height.men) / 2);
   for (const id of r.sources) assert.ok(sources.has(id), id);
   for (const lang of ['sv', 'en', 'de', 'es', 'fr']) { assert.ok(r.label[lang]?.trim(), lang); assert.ok(r.scope[lang]?.trim(), lang); }
-  // Smithsonian: LB1-skelettet, ett värde per mått
+  // LB1-skelettet: källorna skiljer sig (Smithsonian 106 cm och 30 kg, Jungers 2016 1,05 m och 27,5 kg, Baab 2016 1,00–1,09 m), så måtten är ett spann (DasKrokodils ja 2026-12-20, #3725)
   const fl = species.find(s => s.id === 'homo-floresiensis').size;
-  assert.deepEqual([fl.height.lo, fl.height.hi, fl.height.n, fl.mass.lo, fl.mass.hi, fl.mass.n], [106, 106, 1, 30, 30, 1]);
+  assert.deepEqual([fl.height.lo, fl.height.hi, fl.height.n, fl.mass.lo, fl.mass.hi, fl.mass.n], [100, 109, 1, 27.5, 30, 1]);
+  assert.deepEqual(fl.sources, ['si-humanorigins-floresiensis', 'jungers-2016-body-size', 'baab-2016-lb1']);
+  assert.match(fl.scope.sv, /Källorna skiljer sig/);
 });
 
 test('Homo naledi: längd och vikt ur Berger m.fl. 2015 (eLife, CC BY) och ett fynd i Dinaledikammaren (#3725)', () => {

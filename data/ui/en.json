@@ -1795,6 +1795,7 @@
   "geo.overview.phan": "The Phanerozoic, where the maps are, is the most recent {ma} million years or so, about {pct}% of the row.",
   "geo.overview.human": "Human history on the globe, about {years} years, is about {pct}% of the row and does not fit in a single pixel. That is why it is not drawn.",
   "speciesCompare.sizeOne": "{value} {unit} · one skeleton · estimated",
+  "speciesCompare.sizeSpanOne": "{lo}–{hi} {unit} · one skeleton, several estimates · estimated",
   "speciesCompare.shape": "Body outline",
   "speciesCompare.shapeCaption": "Outline at {cm} cm (middle of the range)",
   "speciesCompare.shapeKey": "Schematic outlines with the same body shape for every species, on the same height scale (0–200 cm). Grey outline: {label}. Coloured outline: the species, scaled to the middle of its range. The text in the table takes precedence over the picture.",

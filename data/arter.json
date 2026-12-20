@@ -226,29 +226,33 @@
       "image": null,
       "sources": [
         "kaifu-2024-mata-menge",
-        "curnoe-2025-gua-dagang"
+        "curnoe-2025-gua-dagang",
+        "jungers-2016-body-size",
+        "baab-2016-lb1"
       ],
       "review": "source-checked",
       "size": {
         "scope": {
-          "sv": "Gäller ett enda kvinnligt skelett, inte arten i stort: Smithsonian anger längd och vikt som uppskattning från det.",
-          "en": "Applies to a single female skeleton, not the species as a whole: the Smithsonian gives height and weight as an estimate from it.",
-          "de": "Gilt für ein einzelnes weibliches Skelett, nicht für die Art insgesamt: Das Smithsonian nennt Größe und Gewicht als Schätzung daraus.",
-          "es": "Se refiere a un solo esqueleto femenino, no a la especie en conjunto: el Smithsonian da la estatura y el peso como estimación a partir de él.",
-          "fr": "Concerne un seul squelette féminin, et non l’espèce entière : le Smithsonian donne la taille et le poids comme une estimation à partir de lui."
+          "sv": "Gäller ett enda kvinnligt skelett (LB1), inte arten i stort. Källorna skiljer sig: Smithsonian anger 106 cm och 30 kg som uppskattning, Jungers m.fl. 2016 anger 1,05 m och 27,5 kg, och Baab m.fl. 2016 anger längden 1,00–1,09 m. Spannet täcker dem alla.",
+          "en": "Applies to a single female skeleton (LB1), not the species as a whole. The sources differ: the Smithsonian gives 106 cm and 30 kg as an estimate, Jungers et al. 2016 give 1.05 m and 27.5 kg, and Baab et al. 2016 give a height of 1.00–1.09 m. The span covers all of them.",
+          "de": "Gilt für ein einzelnes weibliches Skelett (LB1), nicht für die Art insgesamt. Die Quellen weichen voneinander ab: Das Smithsonian nennt 106 cm und 30 kg als Schätzung, Jungers et al. 2016 nennen 1,05 m und 27,5 kg, und Baab et al. 2016 nennen eine Körperhöhe von 1,00–1,09 m. Die Spanne deckt alle ab.",
+          "es": "Se refiere a un solo esqueleto femenino (LB1), no a la especie en conjunto. Las fuentes difieren: el Smithsonian da 106 cm y 30 kg como estimación, Jungers et al. 2016 dan 1,05 m y 27,5 kg, y Baab et al. 2016 dan una estatura de 1,00–1,09 m. El intervalo las abarca todas.",
+          "fr": "Concerne un seul squelette féminin (LB1), et non l’espèce entière. Les sources diffèrent : le Smithsonian donne 106 cm et 30 kg comme estimation, Jungers et al. 2016 donnent 1,05 m et 27,5 kg, et Baab et al. 2016 donnent une taille de 1,00–1,09 m. La fourchette les couvre toutes."
         },
         "height": {
-          "lo": 106,
-          "hi": 106,
+          "lo": 100,
+          "hi": 109,
           "n": 1
         },
         "mass": {
-          "lo": 30,
+          "lo": 27.5,
           "hi": 30,
           "n": 1
         },
         "sources": [
-          "si-humanorigins-floresiensis"
+          "si-humanorigins-floresiensis",
+          "jungers-2016-body-size",
+          "baab-2016-lb1"
         ]
       }
     },
